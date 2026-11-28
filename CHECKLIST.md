@@ -104,7 +104,7 @@ Rules learned Nov 28: start crystals must buy the counters wave 1 needs; wave 1 
 Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderimp 4, balance E 0.58 / N 0.54 / H 0.49 / X 0.43.
 - [x] Prompts 1 to 5: sim, bot, Lab screen, calibration (real W3-L1 runs matched within 2 Anchor), learning reading model
 - [ ] Prompt 6: hero powers (Rally, Meteor, Freeze) in sim and bot; counter-aware bot (air, armor, swarm, resists); more runs per cell. First Lab run had none of these, so W2-L4 and W2-L5 lost even at 100% reading. Do NOT apply Lab suggestions until this is done
-- [x] Mr. Scott sanity check (Nov 28): W1-L3 Hard with Fluent button, lost twice on wave 4 (best run Anchor 20, 20, 14, 8, then fell; bats leaked; Rally and Meteor sat unused). Lab predicted Hard @ 100% = 50%W / 18%A, so the Lab is close to real play, maybe slightly harsh
+- [x] Mr. Scott sanity check (Nov 28): W1-L3 Hard with Fluent button, lost twice on wave 4 (best run Anchor 20, 20, 14, 8, then fell; bats leaked; Rally and Meteor sat unused). Lab predicted Hard @ 100% = 50%W / 18%A, so the Lab is close to real play. Third run using Rally, Meteor and Freeze: barely won, 1 star. That matches the Lab, so the Lab's numbers are trusted
 - [ ] Next: Claude reviews docs/BALANCE-RESULTS.md (Prompt 6 run) and writes the apply prompt, World 1 first, then Mr. Scott playtests W1-L3 Hard again. Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
 - [ ] Optional: W2-L4 Normal Fluent check
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
