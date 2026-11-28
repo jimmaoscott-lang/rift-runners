@@ -90,7 +90,7 @@ Use the model listed for the step. When a step is done, check it off here and ad
 ### Step 5. Small fixes from Test 1
 - [x] S-03: top bar fits small Chromebook screens; passed (Test 3, Nov 27)
 
-### Step 5b. Code cleanup (after Dec 2, one prompt at a time, game must play the same after each)
+### Step 5c. Code cleanup (after Dec 2, one prompt at a time, game must play the same after each)
 - [ ] C-1: Speech scoring rule table. Today `scoreAzureWord` in `src/lib/speech.ts` is one 750-line function with a hand-written block per sound family. Turn it into one shared checker plus a table of rules, so new sounds (Worlds 4 to 8) are new table rows (Opus designs the table)
 - [ ] C-2: Word lists out of `src/data/level1.ts` (4,300 lines) into one file per world, so Claude can run the decodability checker on them directly
 - [ ] C-3: Defender recipe format. Each defender's behavior is special-cased in about 26 places in `src/game/CanvasBattleEngine.ts` (4,860 lines); move to one recipe per defender
@@ -103,9 +103,10 @@ Pairing: Easy starts at 40% reading, Normal 60%, Hard 80%, Expert 100%; reading 
 Rules learned Nov 28: start crystals must buy the counters wave 1 needs; wave 1 needs only one counter type (W3-L1 wave 1 needed armor + swarm counters at once).
 Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderimp 4, balance E 0.58 / N 0.54 / H 0.49 / X 0.43.
 - [x] Prompts 1 to 5: sim, bot, Lab screen, calibration (real W3-L1 runs matched within 2 Anchor), learning reading model
-- [ ] Prompt 6: hero powers (Rally, Meteor, Freeze) in sim and bot; counter-aware bot (air, armor, swarm, resists); more runs per cell. First Lab run had none of these, so W2-L4 and W2-L5 lost even at 100% reading. Do NOT apply Lab suggestions until this is done
+- [x] Prompt 6 (synced Nov 28, 11:35): hero powers (Rally, Meteor, Freeze) in sim and bot; counter-aware bot (air, armor, swarm, resists); more runs per cell. First Lab run had none of these, so W2-L4 and W2-L5 lost even at 100% reading. Do NOT apply Lab suggestions until this is done
 - [x] Mr. Scott sanity check (Nov 28): W1-L3 Hard with Fluent button, lost twice on wave 4 (best run Anchor 20, 20, 14, 8, then fell; bats leaked; Rally and Meteor sat unused). Lab predicted Hard @ 100% = 50%W / 18%A, so the Lab is close to real play. Third run using Rally, Meteor and Freeze: barely won, 1 star. That matches the Lab, so the Lab's numbers are trusted
-- [ ] Next: Claude reviews docs/BALANCE-RESULTS.md (Prompt 6 run) and writes the apply prompt, World 1 first, then Mr. Scott playtests W1-L3 Hard again. Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
+- [ ] Mr. Scott: Builder Mode, Balance Lab, Run All, Copy results, paste into Claude chat (BALANCE-RESULTS.md is not in the repo yet)
+- [ ] Next: Claude reviews the Prompt 6 results and writes the apply prompt, World 1 first, then Mr. Scott playtests W1-L3 Hard again. Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
 - [ ] Optional: W2-L4 Normal Fluent check
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
 - [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level
