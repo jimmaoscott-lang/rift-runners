@@ -97,6 +97,17 @@ Use the model listed for the step. When a step is done, check it off here and ad
 - [ ] C-4: Small leftovers (World 1 names typed into save loading and fallbacks). Low priority
 - [ ] Rule added to BUILD.md with C-1: new sounds, defenders and levels use the shared formats; no new special-case blocks
 
+### Step 5b. Balance Lab (AI Studio builds, Claude reads results)
+Studio repo: src/balance/sim.ts (headless sim), bot.ts (robot player), labWorker.ts, BalanceLabScreen.tsx (Builder Mode only). Results: docs/BALANCE-RESULTS.md.
+Pairing: Easy starts at 40% reading, Normal 60%, Hard 80%, Expert 100%; reading rises 5% per wave (cap 95%). Green = within 10 points of W1-L1 (Mr. Scott says W1-L1 Hard and Expert feel right).
+Rules learned Nov 28: start crystals must buy the counters wave 1 needs; wave 1 needs only one counter type (W3-L1 wave 1 needed armor + swarm counters at once).
+Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderimp 4, balance E 0.58 / N 0.54 / H 0.49 / X 0.43.
+- [x] Prompts 1 to 5: sim, bot, Lab screen, calibration (real W3-L1 runs matched within 2 Anchor), learning reading model
+- [ ] Prompt 6: hero powers (Rally, Meteor, Freeze) in sim and bot; counter-aware bot (air, armor, swarm, resists); more runs per cell. First Lab run had none of these, so W2-L4 and W2-L5 lost even at 100% reading. Do NOT apply Lab suggestions until this is done
+- [ ] Mr. Scott sanity check: play one level the Lab calls lost (W2-L4 Normal, Fluent button). If he wins easily, the bot is still too weak
+- [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
+- [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level
+
 ### Step 6. Playtest (Mr. Scott)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
 
