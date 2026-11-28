@@ -1090,3 +1090,12 @@ Mr. Scott asked to skip ahead and build the game's last level so the December 2 
 
 **Open questions**
 - See DESIGN.md section 15.
+
+## Session: November 28, 2026 (Balance Lab Run 1 review, S-12)
+
+- Prompt 6 (hero powers, counter-aware bot, 5 seeds) confirmed in the Studio repo; checked off.
+- Mr. Scott pasted Lab Run 1 (all levels). Saved to docs/BALANCE-RESULTS.md.
+- Findings: World 1 falls off after Level 2 (W1-L3 to W1-L5 lose every target cell; W1-L5 Hard and Expert lose at 100% reading). World 1 has no Cinder Imps, so numbers alone can fix it. World 2 and W3-L1 need creature or wave changes (Imps resist slow 85% and fire 65%, fast, 12 to 32 per group).
+- Wrote S-12: Lab-tested balance for W1-L2 to W1-L5, W1-L5 startCrystals 440. Kept W1-L2 Normal and Expert at 1.0 (wins every game, only Anchor dents).
+- Renamed the duplicate Step 5b (code cleanup) to Step 5c.
+- Next: Mr. Scott runs S-12, reruns the Lab, playtests W1-L3 Hard. Then World 2 creature fix (Opus).

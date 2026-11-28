@@ -20,6 +20,49 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-12: World 1 balance from the Lab (health scale and start crystals)
+
+Status: ready
+Goes with: CHECKLIST Step 5b (apply prompt, World 1 first); docs/BALANCE-RESULTS.md Run 1
+
+Why: the Lab run with hero powers and the counter-aware robot shows World 1 getting much harder after Level 2. On W1-L3, W1-L4 and W1-L5 the robot loses every target cell, and on W1-L5 Hard and Expert it loses even at 100% reading. This matches Mr. Scott's W1-L3 Hard playtest (lost twice, then barely won using every hero power). World 1 has no Cinder Imps, so these levels can be fixed with numbers alone. World 2 waits for a creature fix.
+
+Claude's choices: take the Lab's tested values for every cell that lost games. W1-L2 Normal keeps 1.0, because the robot already wins every game there and only loses some Anchor health, which is fair challenge. W1-L2 Expert keeps 1.0 for the same reason. W1-L1 is the target and does not change.
+
+PASTE INTO AI STUDIO:
+
+```
+Task: set the balance numbers for World 1 Levels 2 to 5. Do only this task. Claude (the director) picked every number below from the Balance Lab; use them exactly.
+
+File: src/data/level1.ts only. In each level object below, set startCrystals to the number given and add (or replace) the balance line exactly as written. balance scales creature health for that level and difficulty (1.0 = no change). Change nothing else in these levels: waves, words, runes, pads, names and story stay the same.
+
+1. w1-l1: no change. Do not add a balance line.
+2. w1-l2: startCrystals 140 (unchanged).
+   balance: { easy: 1.0, normal: 1.0, hard: 0.70, expert: 1.0 },
+3. w1-l3: startCrystals 155 (unchanged).
+   balance: { easy: 0.40, normal: 0.40, hard: 0.40, expert: 0.40 },
+4. w1-l4: startCrystals 205 (unchanged).
+   balance: { easy: 0.40, normal: 0.40, hard: 0.44, expert: 0.40 },
+5. w1-l5: startCrystals 440 (was 255).
+   balance: { easy: 0.40, normal: 0.40, hard: 0.45, expert: 0.40 },
+
+Leave alone: every World 2 and World 3 level (W3-L1 keeps its current test values), CREATURES, DIFFICULTIES, the difficulty dials, src/game/CanvasBattleEngine.ts, everything in src/balance/, speech checking, voices, Spanish supports and save data.
+
+Housekeeping: run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-12: World 1 balance from the Lab (W1-L2 to W1-L5)". Do not add anything to the Mr. Scott's decisions list.
+```
+
+Done when (Mr. Scott checks):
+1. The game builds and W1-L1 plays the same as before.
+2. Builder Mode, Balance Lab, Run All, Copy results, paste into the next Claude chat.
+3. Play W1-L3 on Hard with the Fluent button. It should feel close to W1-L1 Hard: a real fight you can win without needing every hero power.
+
+CLAUDE TESTS AFTER:
+- level1.ts has exactly these values and no other level changed (git diff).
+- Lab rerun: every World 1 target cell is green or yellow, with no losses on the diagonal.
+- If W1-L3 to W1-L5 now feel too easy in Mr. Scott's playtest, raise balance in steps of 0.10 and rerun the Lab.
+
+---
+
 ## S-11: Word list fixes (choices, runes and a few words)
 
 Status: tested (passed, Claude Test 10, Nov 27)

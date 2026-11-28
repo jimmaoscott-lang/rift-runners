@@ -1,0 +1,159 @@
+# Balance Lab Results
+
+Newest at the top. Pasted by Mr. Scott from the Studio Balance Lab (Copy results). Claude reads these and writes the apply prompts.
+
+## Run 1: Prompt 6 Lab, all levels (Nov 28, before S-12)
+
+```
+Rift Runners Balance Lab Results
+Bot: Skilled student (Rally/Meteor/Freeze hero powers + counter-aware buying, 5 word-roll seeds per cell)
+Reading model: Starts at column accuracy, +5% after each wave (cap 95%; 100% stays 100%)
+W1-L1 targets: Easy (40%): 100%W / 100%A | Normal (60%): 100%W / 100%A | Hard (80%): 100%W / 95%A | Expert (100%): 100%W / 100%A
+Markers: [G] Within 10 pts of W1-L1, [Y] Within 20 pts, [R] Beyond 20 pts
+Suggestion bounds: startCrystals 1x to 2x, balance 0.40 to 1.20
+
+W1-L1 (World 1: The Thornwood Level 1: Thornwood Edge) | startCrystals 105 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G]   100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 94%A        100%W / 100%A [G]   100%W / 84%A        100%W / 100%A       
+Hard     0%W / 0%A           20%W / 14%A         100%W / 95%A [G]    100%W / 100%A       
+Expert   0%W / 0%A           0%W / 0%A           90%W / 67%A         100%W / 100%A [G]   
+
+W1-L2 (World 1: The Thornwood Level 2: Bramble Crossing) | startCrystals 140 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G]   100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 84%A        100%W / 72%A [R]    100%W / 99%A        100%W / 100%A       
+Hard     0%W / 0%A           0%W / 0%A           30%W / 19%A [R]     100%W / 100%A       
+Expert   0%W / 0%A           0%W / 0%A           10%W / 10%A         100%W / 80%A [Y]    
+Suggested changes for red target cells:
+  startCrystals: 140, balance: { easy: 1.00, normal: 0.40, hard: 0.70, expert: 1.00 }
+  Normal @ Starts at 60% (Too hard): startCrystals 140 -> 140, balance 1.00 -> 0.40 (est 100%W / 100%A Target)
+  Hard @ Starts at 80% (Too hard): startCrystals 140 -> 140, balance 1.00 -> 0.70 (est 100%W / 97%A Target)
+
+W1-L3 (World 1: The Thornwood Level 3: Hollow Bridge) | startCrystals 155 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     70%W / 54%A [R]     100%W / 99%A        100%W / 99%A        100%W / 100%A       
+Normal   0%W / 0%A           90%W / 76%A [R]     100%W / 85%A        100%W / 100%A       
+Hard     0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       50%W / 18%A         
+Expert   0%W / 0%A           0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       
+Suggested changes for red target cells:
+  startCrystals: 155, balance: { easy: 0.40, normal: 0.40, hard: 0.40, expert: 0.40 }
+  Easy @ Starts at 40% (Too hard): startCrystals 155 -> 155, balance 1.00 -> 0.40 (est 100%W / 100%A Target)
+  Normal @ Starts at 60% (Too hard): startCrystals 155 -> 155, balance 1.00 -> 0.40 (est 100%W / 100%A Target)
+  Hard @ Starts at 80% (Lost): startCrystals 155 -> 155, balance 1.00 -> 0.40 (est 100%W / 97%A Target)
+  Expert @ Starts at 100% (Lost): startCrystals 155 -> 155, balance 1.00 -> 0.40 (est 100%W / 99%A Target)
+
+W1-L4 (World 1: The Thornwood Level 4: Sunless Ruins) | startCrystals 205 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     50%W / 36%A [R]     90%W / 83%A         100%W / 99%A        100%W / 100%A       
+Normal   0%W / 0%A           60%W / 35%A [R]     90%W / 71%A         100%W / 100%A       
+Hard     0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       30%W / 13%A         
+Expert   0%W / 0%A           0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       
+Suggested changes for red target cells:
+  startCrystals: 205, balance: { easy: 0.40, normal: 0.40, hard: 0.44, expert: 0.40 }
+  Easy @ Starts at 40% (Too hard): startCrystals 205 -> 205, balance 1.00 -> 0.40 (est 100%W / 100%A Target)
+  Normal @ Starts at 60% (Too hard): startCrystals 205 -> 205, balance 1.00 -> 0.40 (est 100%W / 100%A Target)
+  Hard @ Starts at 80% (Lost): startCrystals 205 -> 205, balance 1.00 -> 0.44 (est 100%W / 96%A Target)
+  Expert @ Starts at 100% (Lost): startCrystals 205 -> 205, balance 1.00 -> 0.40 (est 100%W / 100%A Target)
+
+W1-L5 (World 1: The Thornwood Level 5: Thornking's Heart) | startCrystals 255 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     20%W / 9%A [R]      100%W / 42%A        100%W / 48%A        100%W / 99%A        
+Normal   0%W / 0%A           0%W / 0%A [R]       50%W / 23%A         100%W / 72%A        
+Hard     0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       0%W / 0%A           
+Expert   0%W / 0%A           0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       
+Suggested changes for red target cells:
+  startCrystals: 440, balance: { easy: 0.40, normal: 0.40, hard: 0.45, expert: 0.40 }
+  Easy @ Starts at 40% (Too hard): startCrystals 255 -> 255, balance 1.00 -> 0.40 (est 100%W / 96%A Target)
+  Normal @ Starts at 60% (Lost): startCrystals 255 -> 255, balance 1.00 -> 0.40 (est 100%W / 99%A Target)
+  Hard @ Starts at 80% (Lost): startCrystals 255 -> 440, balance 1.00 -> 0.45 (est 100%W / 97%A Target)
+  Expert @ Starts at 100% (Lost): startCrystals 255 -> 440, balance 1.00 -> 0.40 (est 100%W / 100%A Target)
+
+W2-L1 (World 2: The Sunken Foundry Level 1: Ashgate Outpost) | startCrystals 225 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     40%W / 29%A [R]     70%W / 61%A         100%W / 99%A        100%W / 100%A       
+Normal   0%W / 0%A           20%W / 15%A [R]     100%W / 74%A        100%W / 100%A       
+Hard     0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       0%W / 0%A           
+Expert   0%W / 0%A           0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       
+Suggested changes for red target cells:
+  startCrystals: 225, balance: { easy: 0.40, normal: 0.40, hard: 0.40, expert: 0.40 }
+  Easy @ Starts at 40% (Too hard): startCrystals 225 -> 225, balance 1.00 -> 0.40 (est 100%W / 98%A Target)
+  Normal @ Starts at 60% (Too hard): startCrystals 225 -> 225, balance 1.00 -> 0.40 (est 100%W / 98%A Target)
+  Hard @ Starts at 80% (Lost): startCrystals 225 -> 225, balance 1.00 -> 0.40 (est 100%W / 93%A Target)
+  Expert @ Starts at 100% (Lost): startCrystals 225 -> 225, balance 1.00 -> 0.40 (est 100%W / 96%A Target)
+
+W2-L2 (World 2: The Sunken Foundry Level 2: Smelter Causeway) | startCrystals 245 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     10%W / 4%A [R]      40%W / 14%A         100%W / 61%A        100%W / 97%A        
+Normal   0%W / 0%A           0%W / 0%A [R]       20%W / 3%A          100%W / 93%A        
+Hard     0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       0%W / 0%A           
+Expert   0%W / 0%A           0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       
+Suggested changes for red target cells:
+  startCrystals: 490, balance: { easy: 1.00, normal: 0.40, hard: 0.40, expert: 0.40 }
+  Easy @ Starts at 40% (Too hard): Needs wave redesign (most leaked: Cinder Imp)
+  Normal @ Starts at 60% (Lost): startCrystals 245 -> 340, balance 1.00 -> 0.40 (est 100%W / 97%A Target)
+  Hard @ Starts at 80% (Lost): startCrystals 245 -> 490, balance 1.00 -> 0.40 (est 100%W / 93%A Target)
+  Expert @ Starts at 100% (Lost): startCrystals 245 -> 420, balance 1.00 -> 0.40 (est 100%W / 93%A Target)
+
+W2-L3 (World 2: The Sunken Foundry Level 3: Ironrift Crossing) | startCrystals 255 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     0%W / 0%A [R]       50%W / 38%A         100%W / 80%A        100%W / 100%A       
+Normal   0%W / 0%A           0%W / 0%A [R]       50%W / 40%A         100%W / 93%A        
+Hard     0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       0%W / 0%A           
+Expert   0%W / 0%A           0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       
+Suggested changes for red target cells:
+  startCrystals: 510, balance: { easy: 0.48, normal: 0.40, hard: 0.45, expert: 0.40 }
+  Easy @ Starts at 40% (Lost): startCrystals 255 -> 255, balance 1.00 -> 0.48 (est 100%W / 100%A Target)
+  Normal @ Starts at 60% (Lost): startCrystals 255 -> 255, balance 1.00 -> 0.40 (est 100%W / 100%A Target)
+  Hard @ Starts at 80% (Lost): startCrystals 255 -> 510, balance 1.00 -> 0.45 (est 100%W / 93%A Target)
+  Expert @ Starts at 100% (Lost): startCrystals 255 -> 340, balance 1.00 -> 0.40 (est 100%W / 91%A Target)
+
+W2-L4 (World 2: The Sunken Foundry Level 4: Crucible Bastion) | startCrystals 265 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     0%W / 0%A [R]       0%W / 0%A           0%W / 0%A           0%W / 0%A           
+Normal   0%W / 0%A           0%W / 0%A [R]       0%W / 0%A           0%W / 0%A           
+Hard     0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       0%W / 0%A           
+Expert   0%W / 0%A           0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       
+Suggested changes for red target cells:
+  Easy @ Starts at 40% (Lost): Needs wave redesign (most leaked: Shieldbearer)
+  Normal @ Starts at 60% (Lost): Needs wave redesign (most leaked: Cinder Imp)
+  Hard @ Starts at 80% (Lost): Needs wave redesign (most leaked: Cinder Imp)
+  Expert @ Starts at 100% (Lost): Needs wave redesign (most leaked: Cinder Imp)
+
+W2-L5 (World 2: The Sunken Foundry Level 5: The Furnace Core) | startCrystals 280 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     0%W / 0%A [R]       0%W / 0%A           0%W / 0%A           0%W / 0%A           
+Normal   0%W / 0%A           0%W / 0%A [R]       0%W / 0%A           0%W / 0%A           
+Hard     0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       0%W / 0%A           
+Expert   0%W / 0%A           0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       
+Suggested changes for red target cells:
+  startCrystals: 480, balance: { easy: 1.00, normal: 0.40, hard: 1.00, expert: 1.00 }
+  Easy @ Starts at 40% (Lost): Needs wave redesign (most leaked: Cinder Imp)
+  Normal @ Starts at 60% (Lost): startCrystals 280 -> 480, balance 1.00 -> 0.40 (est 100%W / 100%A Target)
+  Hard @ Starts at 80% (Lost): Needs wave redesign (most leaked: Cinder Imp)
+  Expert @ Starts at 100% (Lost): Needs wave redesign (most leaked: Cinder Imp)
+
+W3-L1 (World 3: The Silver Spires Level 1: Dawnbreak Terrace) | startCrystals 520 | balance E 0.58 / N 0.54 / H 0.49 / X 0.43
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     10%W / 10%A [R]     100%W / 83%A        100%W / 99%A        100%W / 98%A        
+Normal   0%W / 0%A           40%W / 8%A [R]      100%W / 70%A        100%W / 84%A        
+Hard     0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       0%W / 0%A           
+Expert   0%W / 0%A           0%W / 0%A           0%W / 0%A           0%W / 0%A [R]       
+Suggested changes for red target cells:
+  startCrystals: 700, balance: { easy: 0.58, normal: 0.40, hard: 0.49, expert: 0.43 }
+  Easy @ Starts at 40% (Too hard): Needs wave redesign (most leaked: Gale Wraith)
+  Normal @ Starts at 60% (Too hard): startCrystals 520 -> 700, balance 0.54 -> 0.40 (est 100%W / 96%A Target)
+  Hard @ Starts at 80% (Lost): Needs wave redesign (most leaked: Gale Wraith)
+  Expert @ Starts at 100% (Lost): Needs wave redesign (most leaked: Cinder Imp)
+```

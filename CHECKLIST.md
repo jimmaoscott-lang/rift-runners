@@ -105,8 +105,10 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Prompts 1 to 5: sim, bot, Lab screen, calibration (real W3-L1 runs matched within 2 Anchor), learning reading model
 - [x] Prompt 6 (synced Nov 28, 11:35): hero powers (Rally, Meteor, Freeze) in sim and bot; counter-aware bot (air, armor, swarm, resists); more runs per cell. First Lab run had none of these, so W2-L4 and W2-L5 lost even at 100% reading. Do NOT apply Lab suggestions until this is done
 - [x] Mr. Scott sanity check (Nov 28): W1-L3 Hard with Fluent button, lost twice on wave 4 (best run Anchor 20, 20, 14, 8, then fell; bats leaked; Rally and Meteor sat unused). Lab predicted Hard @ 100% = 50%W / 18%A, so the Lab is close to real play. Third run using Rally, Meteor and Freeze: barely won, 1 star. That matches the Lab, so the Lab's numbers are trusted
-- [ ] Mr. Scott: Builder Mode, Balance Lab, Run All, Copy results, paste into Claude chat (BALANCE-RESULTS.md is not in the repo yet)
-- [ ] Next: Claude reviews the Prompt 6 results and writes the apply prompt, World 1 first, then Mr. Scott playtests W1-L3 Hard again. Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
+- [x] Mr. Scott ran the Lab and pasted the results (Nov 28; saved as Run 1 in this repo's docs/BALANCE-RESULTS.md)
+- [x] Claude reviewed Run 1 and wrote S-12 (World 1 balance, docs/STUDIO-PROMPTS.md)
+- [ ] Mr. Scott runs S-12, syncs, reruns the Lab (Run All, Copy results), playtests W1-L3 Hard with Fluent, pastes results to Claude
+- [ ] Claude checks S-12 and the rerun. Then the World 2 creature fix: Cinder Imps resist slow (85%) and fire (65%), are fast, and come 12 to 32 at a time; the Lab says W2-L2, W2-L4, W2-L5 and W3-L1 need wave or creature changes, not just numbers (Opus). Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
 - [ ] Optional: W2-L4 Normal Fluent check
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
 - [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level
