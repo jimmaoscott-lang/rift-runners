@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift Runners: Reading Game Preview</title>
+<meta name="description" content="Rift Runners is a tower defense game where reading words powers the defense. Designed for secondary students who read below grade level.">
+<meta property="og:title" content="Rift Runners: Reading Game Preview">
+<meta property="og:description" content="A tower defense game where reading powers the defense, with built-in supports for emergent bilingual students.">
+<meta property="og:image" content="https://jimmaoscott-lang.github.io/rift-runners/showcase/img/spires-battle.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident game-studio launch page, written for educators
+   IDEA: the game's own world: a purple rift tearing open, cyan anchor light holding it back
+   PICTURE: real screenshots and intro-video stills, large, framed like a game box
+   COLOUR and TYPE: night slate ground, rift violet, anchor cyan, ember gold; Cinzel titles, Lexend body (the game's reading font)
+   LAYOUT: full-bleed hero, then alternating bands: how it plays, action gallery, reading design, EB supports, for teachers */
+:root{--bg:#0b0d1c;--band:#121531;--card:#181c3d;--ink:#eef0ff;--soft:#c3c8ee;--violet:#b26bff;--cyan:#4fe3f0;--gold:#ffc85c;--line:#2b3170}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--cyan)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 14px;color:var(--soft);max-width:68ch}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.band.alt{background:var(--band)}
+.kicker{font-weight:700;color:var(--gold);font-size:15px;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px}
+.btn.go{background:var(--cyan);color:#06202a;box-shadow:0 0 30px #4fe3f055}
+.btn.ghost{border:2px solid var(--violet);color:var(--ink)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:flex-end;padding:clamp(28px,6vw,80px) max(5vw,18px);background:#06070f url(img/hero-rift.jpg) center 30%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0d1c00 25%,#0b0d1ccc 65%,#0b0d1c 100%),radial-gradient(ellipse at 50% 20%,#b26bff22,#0000 60%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1{font-size:clamp(46px,9vw,104px);letter-spacing:.02em;color:#fff;text-shadow:0 0 40px #4fe3f077,0 4px 0 #2a1450}
+.hero p{font-size:clamp(18px,2.2vw,22px);color:#e3e6ff;margin:16px 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* steps */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--violet);color:#fff;font-size:19px}
+.steps span{color:var(--soft)}.steps strong{color:var(--ink);display:block}
+.shot{border-radius:14px;overflow:hidden;border:2px solid var(--line);box-shadow:0 18px 50px #0008;background:#000;cursor:zoom-in;padding:0;width:100%}
+.shot img{width:100%;height:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.gallery figure:first-child{grid-column:1/-1}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{font-size:16px;margin:0}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 6px}
+.rung{border-radius:12px;padding:14px 16px;background:var(--card);border-top:4px solid var(--c)}
+.rung small{display:block;color:var(--c);font-weight:700;font-size:13px}
+.rung div{font-weight:700;font-size:18px}
+.rung span{font-size:15px;color:var(--soft)}
+/* EB */
+.eb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.eblist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.eblist li{background:var(--card);border-left:4px solid var(--cyan);border-radius:10px;padding:12px 16px}
+.eblist strong{display:block}.eblist em{color:var(--cyan);font-style:normal;font-size:14px}
+.eblist span{color:var(--soft);font-size:16px}
+.ebshots{display:grid;gap:16px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
+.note{border:1px dashed var(--gold);border-radius:12px;padding:16px 18px;color:#ffe6b0;font-size:16px;margin-top:22px;max-width:none}
+footer{padding:36px max(5vw,18px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+/* lightbox */
+dialog{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:#000d}
+dialog img{max-width:96vw;max-height:88vh;border-radius:10px}
+dialog button{margin:10px auto 0;display:block;min-height:44px;padding:8px 22px;border-radius:10px;border:0;font:700 16px Lexend,sans-serif;background:var(--cyan);color:#06202a;cursor:pointer}
+@media(max-width:820px){.split,.eb,.cards{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gallery,.pair{grid-template-columns:minmax(0,1fr)}.hero{min-height:82vh}}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:glow 4s ease-in-out infinite alternate}@keyframes glow{to{text-shadow:0 0 60px #b26bffaa,0 4px 0 #2a1450}}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">A reading game for secondary students</div>
+    <h1>Rift Runners</h1>
+    <p>A dimensional rift is tearing open, and the only way to hold it back is to read. Every word a student decodes earns crystals to build and upgrade defenders. Designed for secondary students who read below grade level, with built-in supports for emergent bilingual students.</p>
+    <div class="row">
+      <a class="btn go" href="https://jimmaoscott-lang.github.io/rift-runners-studio/">Play the preview</a>
+      <a class="btn ghost" href="#eb">See the EB supports</a>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">How it plays</div>
+      <h2>Reading is the power source</h2>
+      <p>Rift Runners is a tower defense game. Creatures pour out of the rift and march toward the Rift Anchor. Students hold the line with defenders, and every defender is paid for with reading.</p>
+      <ol class="steps">
+        <li><b>1</b><span><strong>Read a word</strong>Say it into the mic, or tap each sound to pick the match. Every word can be tapped to hear it.</span></li>
+        <li><b>2</b><span><strong>Earn crystals</strong>Correct words pay crystals. Reading streaks build toward a Mega Forge bonus.</span></li>
+        <li><b>3</b><span><strong>Build and upgrade</strong>Place golems, frost totems, cannons, tesla spires and rail turrets, and match them to creatures that resist fire or shock.</span></li>
+        <li><b>4</b><span><strong>Fill the rift locks</strong>Each level's locks fill as students master its sound patterns. Mastery closes the rift and wins the level.</span></li>
+      </ol>
+    </div>
+    <figure>
+      <button class="shot" data-full="img/basic-training.jpg" aria-label="Enlarge: Basic Training screen"><img src="img/basic-training.jpg" alt="Basic Training: the word map in the Rune Forge panel, a forest battlefield, and a step-by-step tutorial prompt" width="1366" height="768" loading="lazy"></button>
+      <figcaption>Basic Training. A short placement battle with a step-by-step tutorial finds each student's starting level.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="kicker">Late-game action</div>
+    <h2>It plays like a real game</h2>
+    <p>Students like a challenge, so later levels bring shielded brutes, flying bats, bosses and creatures that shrug off certain towers. Four difficulty settings, from Easy to Expert, let strong gamers push themselves while still reading the whole way.</p>
+    <div class="gallery">
+      <figure>
+        <button class="shot" data-full="img/spires-battle.jpg" aria-label="Enlarge: Stonewatch Pass battle"><img src="img/spires-battle.jpg" alt="Ember cannons exploding on a crowd of armored creatures along a winding mountain trail" width="1022" height="634" loading="lazy"></button>
+        <figcaption>World 3, Stonewatch Pass on Expert. Ember cannons and tesla spires light up a wave of shieldbearers, brutes and rift bats.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="img/furnace-rail.jpg" aria-label="Enlarge: Furnace Core rail turret"><img src="img/furnace-rail.jpg" alt="A rail turret firing a cyan beam across a lava furnace" width="1022" height="634" loading="lazy"></button>
+        <figcaption>The Furnace Core. A rail turret fires a beam across the lava pit.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="img/furnace-boss.jpg" aria-label="Enlarge: Iron Warden boss wave"><img src="img/furnace-boss.jpg" alt="Boss wave of armored creatures circling a lava furnace past stone golems and frost totems" width="1022" height="634" loading="lazy"></button>
+        <figcaption>World 2 boss level. The Iron Warden's wave meets stone golems on the trail.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="img/spires-blast.jpg" aria-label="Enlarge: shock resist creatures"><img src="img/spires-blast.jpg" alt="Creatures labeled Shock Resist pushing past golems, with a frost blast hitting a gale wraith" width="1022" height="634" loading="lazy"></button>
+        <figcaption>Shock Resist. Some creatures ignore lightning, so students have to plan their defense.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="img/warden.jpg" aria-label="Enlarge: the Warden from the intro video"><img src="img/warden.jpg" alt="The Warden, a red-haired fighter in armor holding a glowing staff in a misty forest" width="1200" height="675" loading="lazy"></button>
+        <figcaption>The Warden, from the game's 22-second intro video.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="kicker">How the reading works</div>
+    <h2>A structured phonics path under the action</h2>
+    <p>Each world teaches a set of sound patterns in order, and every word in a level uses only patterns taught so far. Students meet real words and made-up "runes." Runes check true decoding, since a student can't recognize them by sight.</p>
+    <div class="ladder">
+      <div class="rung" style="--c:#7ddc6a"><small>World 1: The Thornwood</small><div>Short vowels</div><span>a, i, o, u, e in three-letter words like map, job, web</span></div>
+      <div class="rung" style="--c:#ff8a4c"><small>World 2: The Sunken Foundry</small><div>Digraphs and blends</div><span>sh, ch, th, wh, ck, bl, cl, fr, gr, sp, st, nd, mp</span></div>
+      <div class="rung" style="--c:#7fd8ff"><small>World 3: The Silver Spires</small><div>Silent e</div><span>a_e, i_e, o_e in words like cake, kite, stone</span></div>
+    </div>
+    <p style="font-size:15px">Three worlds are playable now. More are planned along the same skill sequence.</p>
+    <div class="cards">
+      <div class="card"><h3>Every word can be heard</h3><p>Any word a student must read can be tapped to hear it, voiced by a clear recorded voice.</p></div>
+      <div class="card"><h3>No timers on reading</h3><p>The creatures keep moving, but no reading prompt ever times out.</p></div>
+      <div class="card"><h3>Speaking is optional</h3><p>Students can read aloud for a speech check, or tap the sounds instead. Tap mode works for everything.</p></div>
+      <div class="card"><h3>Teaching when it counts</h3><p>A first miss brings up a short card that teaches the sound rule. A second miss shows the answer so the student hears it and moves on. Students never lose crystals for a miss.</p></div>
+      <div class="card"><h3>Readable text first</h3><p>Words appear large and high contrast in Lexend, with OpenDyslexic as an option.</p></div>
+      <div class="card"><h3>Built for teens</h3><p>Adventure names, real game art and real challenge. Nothing points at a reading deficit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="eb">
+  <div class="wrap eb">
+    <div>
+      <div class="kicker">For emergent bilingual students</div>
+      <h2>Español / ELL Support</h2>
+      <p>One menu, five supports. Each can be turned on by itself, or all at once with one button. Settings stay saved on the student's device.</p>
+      <ul class="eblist">
+        <li><strong>Spanish voice fit <em>Ajuste de voz</em></strong><span>The speech check allows for common Spanish-to-English sound transfers (ch/sh, short i/ee, v/b, th/t/d, and "estop" for "stop") and still checks the rest of the word.</span></li>
+        <li><strong>Slow blend audio <em>Audio lento</em></strong><span>A Slow button plays each sound by itself, then blends the whole word.</span></li>
+        <li><strong>Spanish meanings <em>Significados</em></strong><span>Real words show a tappable Spanish translation, cognates and a short plain-English meaning. Made-up runes are clearly marked so students don't look for a meaning.</span></li>
+        <li><strong>Bilingual sound tips <em>Reglas en español</em></strong><span>Sound rule cards add a Spanish mouth-placement tip and an English-to-Spanish sound bridge with Spanish audio.</span></li>
+        <li><strong>Spanish captions <em>Subtítulos</em></strong><span>Spanish subtitles under English text in story scenes, the walkthrough, tower menus and tips.</span></li>
+      </ul>
+    </div>
+    <div class="ebshots">
+      <figure>
+        <button class="shot" data-full="img/espanol-menu.jpg" aria-label="Enlarge: Español menu"><img src="img/espanol-menu.jpg" alt="The Español / ELL Support menu with all five supports switched on" width="576" height="692" loading="lazy"></button>
+        <figcaption>The Español menu, all five supports on.</figcaption>
+      </figure>
+      <div class="pair">
+        <figure>
+          <button class="shot" data-full="img/forge-lamp.jpg" aria-label="Enlarge: word card with Spanish meaning"><img src="img/forge-lamp.jpg" alt="Word card for lamp showing lámpara marked as a cognate, a Slow button and Spanish L1 fit" width="338" height="218" loading="lazy"></button>
+          <figcaption>"lamp" with its cognate lámpara and the Slow button.</figcaption>
+        </figure>
+        <figure>
+          <button class="shot" data-full="img/spanish-towers.jpg" aria-label="Enlarge: Spanish tower names"><img src="img/spanish-towers.jpg" alt="Defender bar with Spanish names under each tower, such as Torre de Arqueros and Cañón de Brasas" width="480" height="136" loading="lazy"></button>
+          <figcaption>Spanish names under every defender.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">For teachers</div>
+      <h2>Simple to run, private by design</h2>
+      <p>Students pick a difficulty and play. Basic Training places each student, and the world map opens levels in order as students master them.</p>
+      <p>A teacher summary of active supports and recent reading sessions can be copied straight into IEP or ELL notes. Progress stays on the student's device. No names, scores or recordings are sent anywhere or stored online. Teacher tools sit behind a teacher lock.</p>
+      <p class="note">Rift Runners is in development and has not been tested in classrooms. It is designed to supplement reading instruction, and it was built for secondary students but may also work for elementary. Some story screens don't have voice yet. Best on a laptop or Chromebook; allow the microphone to try reading aloud.</p>
+      <div class="row" style="margin-top:20px"><a class="btn go" href="https://jimmaoscott-lang.github.io/rift-runners-studio/">Play the preview</a></div>
+    </div>
+    <figure>
+      <button class="shot" data-full="img/world-map.jpg" aria-label="Enlarge: world map"><img src="img/world-map.jpg" alt="Level select showing World 1 The Thornwood with five levels and difficulty buttons Easy, Normal, Hard and Expert" width="1366" height="768" loading="lazy"></button>
+      <figcaption>The world map. Levels unlock in order, each with its own sound patterns.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer><div class="wrap">Rift Runners, built by Mr. Scott, special education, Brazoswood High School. Screenshots are from the current preview build; battle shots were staged to show later levels.</div></footer>
+
+<dialog id="lb"><img id="lbimg" alt=""><button type="button" id="lbclose">Close</button></dialog>
+<script>
+{
+  const lb=document.getElementById('lb'),im=document.getElementById('lbimg');
+  document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{
+    im.src=b.dataset.full;im.alt=b.querySelector('img').alt;
+    if(lb.showModal)lb.showModal();else window.open(b.dataset.full);
+  }));
+  document.getElementById('lbclose').addEventListener('click',()=>lb.close());
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+}
+</script>
+</body>
+</html>
