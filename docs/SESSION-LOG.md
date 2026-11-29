@@ -28,7 +28,7 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - S-23: no full student playthrough needed after it, since it changes only the Builder Mode Lab. Claude checks that only Lab files changed, lint and build pass, and the game still loads; Mr. Scott pastes the Copy results.
 - Wrote the school guest login checklist for Nov 30 (five addresses, what to test on each, what to send Cameron Clark).
 - S-24 tested (f68e967): only clip and mix changed. S-23 was already built (324e92d); waiting on his Lab Copy results.
-- Mr. Scott reports baf and yit, read right, miss and open Voice Check. Cause: Spoken Runes is now on by default (a Studio migration turned it on for everyone), and Azure cannot judge those two (B5). Wrote S-25: baf and yit tap only; rune misses never count toward Voice Check.
+- Mr. Scott reports baf and yit, read right, miss and open Voice Check. Cause: Azure cannot judge those two (B5). Spoken Runes is on by default by Mr. Scott's choice (speech was balanced well enough); recorded as a decision. Wrote S-25: baf and yit tap only; rune misses never count toward Voice Check.
 - Decision (Mr. Scott): Voice Check and voice fits stay on; the benefit outweighs the risk of a student training a wrong reading. Added to AI-STUDIO.md and S-25.
 - Next: S-25, then a prompt to make Voice Check clearer once Mr. Scott says what confused him.
 

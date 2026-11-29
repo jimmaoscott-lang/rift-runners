@@ -52,3 +52,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - The Golem stays. A fire foam tower will be added in a later level that is not built yet. Wait for Claude's prompt before building it. (Nov 29)
 - W3-L2 Expert as it is now is close to the ceiling for Expert: plenty hard, winnable with the right build, placement, buying during waves and saved hero powers. Do not make Expert harder than this. The Balance Lab uses it as the top of the Expert scale. (Mr. Scott, Nov 29)
 - Voice Check and voice fits stay on. A student could train a voice fit to accept a wrong reading; Mr. Scott judges the benefit worth that risk. (Nov 29)
+- Spoken Runes is on by default. Speech checking was balanced well enough to turn it back on. Runes Azure cannot judge are tap only. (Nov 29)
