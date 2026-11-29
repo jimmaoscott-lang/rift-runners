@@ -49,3 +49,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - Current balance is good enough, even if a strong gamer keeps winning. Next work is building more levels; difficulty ramps up over a long game. S-18 is parked and the kill box Lab test (S-19) is on hold. Do not run either unless Mr. Scott asks. This replaces the earlier note about testing the kill box before retuning. (Nov 28)
 - World 3 Level 2 (Stonewatch Pass) teaches silent-e long o (o_e) with a_e and i_e as review locks. Its word list is Claude's and must not change without Claude (prompt S-20). (Nov 28)
 - Word voices are accepted as they are. Do not re-record word or sound clips unless Mr. Scott asks. (Nov 29)
+- The Golem stays. A fire foam tower will be added in a later level that is not built yet. Wait for Claude's prompt before building it. (Nov 29)

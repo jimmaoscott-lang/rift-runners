@@ -21,6 +21,14 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 44: November 29, 2026 (fire foam tower)
+
+- Mr. Scott's decision: keep the Golem; add the fire foam tower in later levels that are not built yet.
+- Noted: the Studio code already limits Golems to 2 (the parked S-18 change is in the game).
+- Next up (Opus, after Dec 2): design the tower and pick its debut level.
+
+---
+
 ## Session 43: November 29, 2026 (voice check closed)
 
 - S-22 synced (031949b). Test 15.

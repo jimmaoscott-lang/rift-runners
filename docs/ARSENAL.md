@@ -221,6 +221,8 @@ Shade Stalker plan (Mr. Scott's camo idea): one Shade Stalker scouts in wave 2 o
 ### Ideas waiting for a slot
 
 - **Sticky Foam Gun (Mr. Scott, November 22):** sprays a creature with sticky foam that slows it or holds it in place. Upgrades: longer-lasting foam; acid foam (Acid damage, eats armor and stops Regen); one shot coats several creatures. Claude's suggestion: it fits World 3 (Frostfang Pass) or World 4, where fast creatures and Regen show up, and it could take the place of a weaker control defender. Decide its slot when that world is built.
+  - **Decided (Mr. Scott, November 29):** keep the Golem. Add the foam tower with its fire upgrade in a later level that is not built yet (World 3 Level 3 or after). Built levels do not change.
+  - Starting ideas from Claude, not tested or approved: foam sticks to ground creatures and keeps slowing them after they walk away (Frost Totem only slows inside its ring). Basic hits up to 3; upgrades last longer; final choice of one: Wildfire Foam (foamed creatures burn) or Mega Splatter (up to 8). Slow and fire resists apply.
 
 ## 5. Build bar with 50 defenders: a "Gear Up" loadout
 

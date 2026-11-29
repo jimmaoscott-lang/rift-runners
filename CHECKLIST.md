@@ -141,6 +141,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] S-21: rebuild the whole word sound file from word-ipa.json (synced fe623a7; Test 14 passed the technical checks, Nov 29)
 - [x] Mr. Scott ran and synced S-22 (031949b). He called the voice check good: still a little off to his ear, but more re-records did not seem to be helping (Nov 29)
 - [ ] Claude tests S-20, then writes the Stonewatch Pass map and new creatures/defender prompt and the W3-L2 balance prompt (Sonnet for the test, Opus for creature and balance design)
+- [ ] Design the fire foam tower and pick its debut level, World 3 Level 3 or later; the Golem stays and built levels do not change (Mr. Scott, Nov 29; notes in ARSENAL.md) (Opus)
 - [ ] Claude picks the reading skills for World 3 Levels 2 to 5 and Worlds 4 to 8 from DESIGN.md, writes the word lists, and checks them before AI Studio builds each level (Opus)
 - [ ] Plan the World 2 patterns the Studio build skipped (ng, nk, tch, floss ff ll ss, three-letter blends, other l and r blends): extra World 2 levels or review in World 3 (Opus; Test 9 problem 6)
 
