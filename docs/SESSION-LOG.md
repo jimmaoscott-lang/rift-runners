@@ -28,6 +28,7 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - Copying his method, the Lab wins W3-L2 Expert in 3 of 500 variations. Most die in wave 2; flagged as a possible wall for Normal and Hard.
 - Rewrote S-23 (Lab only), on hold until after Dec 2. No game changes.
 - Test 20: Mr. Scott's second W3-L2 Expert win (Anchor 17) replayed in the real game (matched his screenshots) and the Lab. Found two more robot gaps: new towers always bought ahead of upgrades, and powers fired as soon as charged. The Final Wave swings 8 to 20 Anchor for his army in both. S-23 updated.
+- Decision (Mr. Scott): W3-L2 Expert is plenty hard, close to the Expert ceiling. Added to CHECKLIST, AI-STUDIO.md and S-23 (Lab uses it as the top of the Expert scale).
 - Next: after Dec 2, run S-23 (Sonnet can test it).
 
 ---
