@@ -156,7 +156,7 @@ A structured literacy sequence built for older readers. Each world adds to every
 - New words and choices use words that already have a clip in the Studio word sprite, or get one recorded in Leda's voice.
 - Check: `tools/studio-tests/word_check.py` (see its README) must show 0 flags before a level ships.
 
-**World 3 Level 2: Stonewatch Pass (Claude, Nov 28, prompt S-20):** new lock o_e (long o with silent e); a_e and i_e from Level 1 come back as review locks, following the plan's "+ o_e" step. Rune share 0.28 (Level 1 was 0.25). Locks carry over from Level 1 history, so a student who mastered a_e and i_e spends most words on o_e (the Forge focuses 75% of words on open locks).
+**World 3 Level 2: Stonewatch Pass (Claude, Nov 28, prompt S-20):** new lock o_e (long o with silent e); a_e and i_e from Level 1 come back as review locks, following the plan's "+ o_e" step. Rune share 0.28 (Level 1 was 0.25). Correction (Nov 29): the Studio build keeps lock progress per level, so a_e and i_e start at 0/9 in Level 2 and must be shown again. Kept on purpose: it makes Level 2 a real review, and 7 minimum waves of about 7 words each leave room for all three locks.
 - 14 o_e words: home, hope, note, rope, robe, code, zone, joke, vote, pole, stone, spoke, froze, chose. 3 a_e review: gate, name, tape. 3 i_e review: time, kite, ride.
 - 6 o_e runes: zote, vope, fobe, jome, dobe, tobe. Review runes: bape, zime.
 - Choices: where possible one choice is the short o word without the e (hop for hope, not for note, rob for robe, cod for code), so the silent e rule is what the student has to hear; the other choice changes the vowel.
