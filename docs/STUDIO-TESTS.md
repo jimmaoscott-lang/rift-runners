@@ -27,6 +27,31 @@ Real play on the live game, Builder Mode on (dial settings not confirmed). Read 
 
 ---
 
+## Test 17: W3-L2 Expert replay, Run 3 (November 29, 2026)
+
+Real play on the live game, Builder Mode on (dial settings not confirmed). Read from Mr. Scott's screenshots. His note "go beat on the last level" is read as "got beat". Anchor figures are what each screenshot shows before the named wave.
+
+| Before | Anchor | What is on the map |
+|---|---|---|
+| Wave 2 | 16/20 | 1 Rail Turret and 1 Archer Tower, both specialized; 122 crystals |
+| Wave 3 | 16/20 | Added a second Archer |
+| Wave 4 | 16/20 | Added a second Rail; Rally and Meteor ready |
+| Wave 5 | 16/20 | Added a third Rail and a Gravity Snare; all powers ready |
+| Wave 6 | 16/20 | Added a Golem; 480 crystals; all powers ready |
+| Final Wave | 14/20 | Added a Tesla Spire; 556 crystals; all three powers recharging from 0 |
+
+**Result:** defeat in the Final Wave, which took the last 14.
+
+**What it shows:** this start lost 4 Anchor before wave 2 and none in wave 2 (Run 2 lost 18 over the same stretch). So a different tower choice got through the early waves. No loss in waves 3 to 5, 2 in wave 6.
+
+**Correction to Test 16:** in the code, once all locks are full the Final Wave can be wave 7 or later (minWaves 7). In Runs 2 and 3 the screenshots go from "next is wave 6" to "next is Final Wave", so it was most likely wave 7. Read Test 16's "wave 8" as the Final Wave.
+
+**Final Wave list in code (before difficulty changes):** 18 Gale Wraiths, 13 Shieldbearers, 8 Forge Weavers, 16 Rift Shriekers, 6 Ironbark Brutes, 7 Rift Splitters, 26 Cinder Imps (94 creatures, plus the final health boost). W3-L2 uses W3-L1's waves.
+
+**Not known:** which creatures broke through, when the powers were used, and whether the 556 crystals were spent during the Final Wave.
+
+---
+
 ## Test 15: S-22 sync check (November 29, 2026)
 
 Studio commit 031949b. Studio repo only read. Changed files: sprite.mp3, manifest.json and the session log. check:audio, lint and build were run. Mr. Scott called the voice check good: still a little off to his ear, but he does not think more re-records are helping. Claude did not repeat the full timing measure or a play test, and cannot hear the clips.
