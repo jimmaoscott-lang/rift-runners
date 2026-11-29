@@ -30,6 +30,7 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - S-20 synced (8335f7d) and checked: words match exactly, 0 flags, 34 new clips present and loud enough.
 - Mr. Scott found the rune zime plays a wrong word (he hears "zoom"), with choices that do not match. Its clip is unchanged since W3-L1, so S-20 did not cause it. Made-up words read by a computer voice are the likely weak spot. Claude cannot transcribe audio here (speech-to-text model download blocked), so built word-sound-check.html: plays every word, choice and sound tile from the live Studio game, with Wrong buttons and a copyable list.
 - Mr. Scott marked 47 clips wrong (wrong word, missing sound tiles, delays, cut-offs). Claude measured all 512: 90 start late (up to 0.44 s), about 90 end while the word is still sounding, 18 near silent. Wrote docs/word-ipa.json (exact sounds for every clip) and replaced S-21 with a full rebuild of the sound file plus a check:audio script.
+- W3-L2 Lab run: 0% on Hard and Expert. Claude reran W3-L1 on current code (also 0%) and with S-18 limits off (still 0%). The robot cannot win World 3; not the third lock, not S-18. Test 13. Lab suggestions for World 3 not applied.
 - Next up: Mr. Scott syncs S-20, runs S-21, syncs, then a Sonnet chat tests both.
 
 ## Session 40: November 28, 2026 (World 3 Level 2 words, S-20 written)

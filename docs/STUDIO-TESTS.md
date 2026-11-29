@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 13: W3-L2 Balance Lab run, and why World 3 reads red (November 29, 2026)
+
+Studio commit 8335f7d. Studio repo only read; experiments ran on a scratch copy.
+
+Mr. Scott's Lab run on W3-L2: Hard and Expert 0% wins in every column, even for a perfect reader. He won W3-L2 Expert by hand on his second try, very close.
+
+What Claude ran (Studio's own Lab code, lab_variant.ts):
+| Run | Hard @ 80% | Expert @ 100% |
+|---|---|---|
+| W3-L1, current code | 0%W | 0%W |
+| W3-L1, S-18 limits switched off (scratch only) | 0%W | 0%W |
+
+Findings:
+1. **The Lab robot cannot win World 3 on Hard or Expert, whatever the level.** W3-L1 was already red in Test 12, before S-18, and Mr. Scott wins both levels by hand. So the third lock in W3-L2 and the S-18 limits are not the cause. Sure: high.
+2. **Likely cause (not proven):** World 3 brings in the Gale Wraith (Wind Dash). The robot's counter-aware buying (Prompt 6) covers air, armor, swarm and resists, and may not know what stops a dashing creature. Check before trusting any World 3 Lab number.
+3. **Decision for now:** do not apply the Lab's World 3 suggestions (they would cut health to 0.10). W3-L2 keeps the W3-L1 numbers; Mr. Scott's own Expert win (close, second try) matches the intended Expert feel.
+
+Not checked: real play by Claude, audio, mic.
+
+---
+
 ## Test 12: S-14 to S-17 sync check and Lab Run 4 (November 28, 2026)
 
 Latest Studio commit checked: a6f92b9. Studio repo only read.

@@ -135,7 +135,8 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 ### Step 8. More worlds  (NEXT, Mr. Scott Nov 28; start with World 3 Level 2, Opus)
 - [x] W3-L2 Stonewatch Pass: o_e new, a_e and i_e review; word list checked (0 flags); prompt S-20 written (Nov 28)
 - [x] Mr. Scott ran and synced S-20 (8335f7d, Nov 29). Claude checked: word list matches exactly, 0 flags, all 34 new clips present and loud enough, Azure benchmark 80/80 in the Studio log
-- [ ] Mr. Scott runs the Balance Lab on W3-L2 and pastes the results
+- [x] Mr. Scott ran the Lab on W3-L2 and won Expert by hand on his second try, very close (Nov 29). Lab robot loses every World 3 Hard and Expert cell, W3-L1 included, so World 3 Lab numbers are not trusted yet (Test 13). W3-L2 keeps W3-L1 numbers
+- [ ] Opus: find why the Lab robot cannot win World 3 (likely the Gale Wraith dash) and write the Lab fix prompt
 - [x] Mr. Scott listened through every clip (Nov 29); Claude measured start delay, cut-off ends and loudness on all 512 and wrote docs/word-ipa.json
 - [ ] S-21: rebuild the whole word sound file from word-ipa.json (replaces the quiet clips prompt)
 - [ ] Claude tests S-20, then writes the Stonewatch Pass map and new creatures/defender prompt and the W3-L2 balance prompt (Sonnet for the test, Opus for creature and balance design)
