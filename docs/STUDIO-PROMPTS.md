@@ -20,9 +20,40 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-12: World 1 balance from the Lab (health scale and start crystals)
+## S-13: W1-L5 start crystals bug, W1-L2 Normal nudge
 
 Status: ready
+Goes with: CHECKLIST Step 5b; docs/BALANCE-RESULTS.md Run 2
+
+Why: after S-12, Mr. Scott played W1-L5 and started with 520 crystals, but S-12 set W1-L5 startCrystals to 440 and the Lab ran it at 440 (Run 2 header). 520 is W3-L1's test value, so some code is likely giving W1-L5 (or every level) the wrong start. S-12 never reached GitHub (account was down), so Claude cannot see the code; AI Studio must find the cause. W1-L5 cannot be judged until real play matches the Lab. Also W1-L2 Normal @ 60% stays red (72% Anchor) in both runs, so it gets a small step down (0.80, not the Lab's 0.40).
+
+PASTE INTO AI STUDIO:
+
+```
+Task: fix a start crystals bug and change one balance number. Do only this task.
+
+1. Bug: World 1 Level 5 (w1-l5) has startCrystals 440 in src/data/level1.ts, but in real play the battle starts with 520 crystals (520 is W3-L1's startCrystals). Find the cause. Check: every place that sets crystals at battle start (App.tsx makeInitialSnapshot, CanvasBattleEngine constructor), whether the battle uses a stale or wrong level object, any leftover W3-L1 test value applied to other levels, and any bonus added at start. Fix it so every level starts every difficulty with exactly its own startCrystals, before any word is read. Do not change any startCrystals or balance number to hide the bug. If you find no bug and the 520 came from crystals earned by reading words before wave 1, change nothing for step 1 and say so.
+2. In src/data/level1.ts, w1-l2 balance becomes exactly:
+   balance: { easy: 1.0, normal: 0.80, hard: 0.70, expert: 1.0 },
+3. Change nothing else: other levels' startCrystals and balance, waves, words, creatures, defenders, DIFFICULTIES, dials, src/balance/, speech, voices, Spanish supports and save data.
+4. Housekeeping: run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-13: start crystals bug (cause: <one sentence>) and W1-L2 Normal 0.80". Do not add anything to the Mr. Scott's decisions list.
+```
+
+Done when (Mr. Scott checks):
+1. Start a battle on Hard and look at crystals before reading any word: W1-L1 shows 105, W1-L5 shows 440, W3-L1 shows 520.
+2. Sync to GitHub if the account is back.
+3. Play W1-L5 on Hard with the Fluent button and say whether it still feels too easy.
+
+CLAUDE TESTS AFTER:
+- Read the session log cause and the fix (git diff, once synced): only the start crystals code and the w1-l2 balance line changed.
+- If W1-L5 is still too easy at 440: raise W1-L5 hard balance in 0.10 steps (0.45 to 0.55) and rerun the Lab, keeping Hard @ 80% green or yellow.
+- Lab rerun (W1-L2 only is enough): Normal @ 60% should move to yellow or green.
+
+---
+
+## S-12: World 1 balance from the Lab (health scale and start crystals)
+
+Status: tested (Nov 28: Lab Run 2 shows W1-L3 and W1-L4 green or yellow; W1-L3 Hard playtest felt great; W1-L5 start crystals bug found, see S-13)
 Goes with: CHECKLIST Step 5b (apply prompt, World 1 first); docs/BALANCE-RESULTS.md Run 1
 
 Why: the Lab run with hero powers and the counter-aware robot shows World 1 getting much harder after Level 2. On W1-L3, W1-L4 and W1-L5 the robot loses every target cell, and on W1-L5 Hard and Expert it loses even at 100% reading. This matches Mr. Scott's W1-L3 Hard playtest (lost twice, then barely won using every hero power). World 1 has no Cinder Imps, so these levels can be fixed with numbers alone. World 2 waits for a creature fix.

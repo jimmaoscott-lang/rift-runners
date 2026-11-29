@@ -107,8 +107,10 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Mr. Scott sanity check (Nov 28): W1-L3 Hard with Fluent button, lost twice on wave 4 (best run Anchor 20, 20, 14, 8, then fell; bats leaked; Rally and Meteor sat unused). Lab predicted Hard @ 100% = 50%W / 18%A, so the Lab is close to real play. Third run using Rally, Meteor and Freeze: barely won, 1 star. That matches the Lab, so the Lab's numbers are trusted
 - [x] Mr. Scott ran the Lab and pasted the results (Nov 28; saved as Run 1 in this repo's docs/BALANCE-RESULTS.md)
 - [x] Claude reviewed Run 1 and wrote S-12 (World 1 balance, docs/STUDIO-PROMPTS.md)
-- [ ] Mr. Scott runs S-12, syncs, reruns the Lab (Run All, Copy results), playtests W1-L3 Hard with Fluent, pastes results to Claude
-- [ ] Claude checks S-12 and the rerun. Then the World 2 creature fix: Cinder Imps resist slow (85%) and fire (65%), are fast, and come 12 to 32 at a time; the Lab says W2-L2, W2-L4, W2-L5 and W3-L1 need wave or creature changes, not just numbers (Opus). Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
+- [x] Mr. Scott runs S-12, reruns the Lab, playtests W1-L3 Hard with Fluent (Nov 28: felt great). Not synced: GitHub account was down. Results saved as Run 2
+- [x] Claude checked the Run 2 results: W1-L3 green, W1-L4 fine. Found W1-L5 starts with 520 crystals in real play (Lab uses 440), and Mr. Scott found W1-L5 too easy. Wrote S-13 (start crystals bug, W1-L2 Normal 0.80)
+- [ ] Mr. Scott runs S-13, checks start crystals (W1-L1 105, W1-L5 440, W3-L1 520), syncs if GitHub is back, plays W1-L5 Hard with Fluent, tells Claude
+- [ ] Claude checks S-13 (if W1-L5 still too easy, raise its Hard balance in 0.10 steps). Then the World 2 creature fix: Cinder Imps resist slow (85%) and fire (65%), are fast, and come 12 to 32 at a time; the Lab says W2-L2, W2-L4, W2-L5 and W3-L1 need wave or creature changes, not just numbers (Opus). Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
 - [ ] Optional: W2-L4 Normal Fluent check
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
 - [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level
