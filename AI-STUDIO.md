@@ -46,3 +46,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - Phone layout, cross-device progress and the Unreal Engine move are on hold. (Nov 27)
 - Leda is the voice for new word readings and narration. (Studio decision, kept)
 - Words read during a wave count toward the next wave; every word still pays in full. A fast reader gets the next wave sooner instead of extra crystals per wave. (Nov 28)
+- The Balance Lab must test Mr. Scott's kill box (one Golem plus Tesla Spires and Ember Cannons, built as fast as possible) before levels are retuned. (Nov 28)

@@ -21,6 +21,13 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 38: November 28, 2026 (Mr. Scott's kill box, S-19 written)
+
+- Mr. Scott: one Golem in front of the bridge plus Tesla Spires and Ember Cannons along the road, built as fast as possible, should beat nearly every level, with little need to read between waves. Not yet tested by Claude.
+- Code read: the Lab clusters defenders in most random plans, buys only between waves, and models no reading during waves. In the game, Send now starts a wave with no words read; Rift Locks still need reading before the Final Wave.
+- Wrote S-19 (Kill box robot). Recorded partial Run 5.
+- Next up: Mr. Scott runs S-19, syncs, runs all levels with the Kill box robot. Then Opus decides the fix and retunes.
+
 ## Session 37: November 28, 2026 (S-14 to S-17 checked, Lab Run 4, Expert too easy)
 
 - S-14, S-15 and S-16 passed. S-17 synced (a6f92b9): code read, lint and build pass, not played by Claude. Test 12. Studio repo only read.

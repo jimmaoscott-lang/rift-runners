@@ -118,6 +118,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] S-16 synced and checked (Studio commit 6f95025, Nov 28)
 - [x] S-17 synced; Claude read the code, lint and build pass (a6f92b9, Nov 28)
 - [ ] Expert too easy for a fast perfect reader (W2-L4): Golem and Spike limits (S-18), Lab models extra words, retune Expert (Opus)
+- [ ] Mr. Scott runs S-19 (Kill box robot), syncs, runs all levels with it and pastes the results; decide the kill box fix before retuning (Opus)
 - [ ] Optional: W2-L4 Normal Fluent check
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
 - [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level

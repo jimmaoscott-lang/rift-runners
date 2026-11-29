@@ -20,6 +20,51 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-19: Kill box robot in the Balance Lab
+
+Status: ready
+Goes with: CHECKLIST Step 5b; Mr. Scott's report Nov 28
+
+Why: Mr. Scott beat W1-L5 without losing any Anchor using one Golem in front of the bridge and about 4 Tesla Spires and 4 Ember Cannons (difficulty not stated). He expects this to work on nearly every level. The Lab robot clusters defenders in most random plans but does not follow this recipe, and it buys only between waves.
+
+PASTE INTO AI STUDIO:
+
+```
+Task: add a "Kill box" robot to the Balance Lab. This is Mr. Scott's strategy. Do only this task.
+
+Files: src/balance/ and the Balance Lab screen only. Do not change the game itself.
+
+1. Add a Lab choice called "Robot style" with "Current" and "Kill box". Current must give the same results as before.
+2. Kill box defenders: one Stone Golem blocking the trail, then Tesla Spires and Ember Cannons on legal tower spots that cover the trail closest to that Golem. Up to 4 Tesla Spires and 4 Ember Cannons, built in turns (Tesla, Ember, Tesla, Ember). No other defenders. If a level has only Tesla or only Ember, use the one it has. If it has no Golem, or neither tower, show "not unlocked".
+3. Golem position: try every legal spot from 5 percent to 85 percent of the trail, in steps of 5 percent, measured from the Rift. Report the best one. Follow whatever placement limits the game has now.
+4. Spend as fast as possible: the Golem comes first. Then buy the next item as soon as it is affordable, at any moment, including during a wave. In Kill box style the simulation must allow building and upgrading during waves, using the same costs and rules as the game. Try three orders and report the best: (a) build all towers, then upgrade; (b) fully upgrade each tower before building the next; (c) build two towers, upgrade both, then repeat. Include specializations, trying both Golem choices and using the Lab's existing smart choice for towers.
+5. Hero powers work the same as in the Current robot.
+6. Reading: first use the Lab's current reading model unchanged. Then, for each difficulty's target cell only (Easy 40, Normal 60, Hard 80, Expert 100), run the best kill box again with the robot reading fewer words between waves: 5, 3, 1 and 0 (skip any number that is not lower than the level's normal count). The robot starts the next wave right away after those words. Keep all Rift Lock and Final Wave rules. If the locks never fill, stop at the Lab's wave limit and call it "did not finish". Report the lowest number that still wins at least 80 percent of runs, and the total words read.
+7. Results: use the same grid for the best kill box. Under each level list the Golem position (percent of trail), the build order, and the fewer-words results. The Copy results header must say "Robot: Kill box". Turn balance suggestions off for this style. Let Mr. Scott run one level or all levels.
+8. Do not change levels, creatures, defenders, costs, balance numbers, waves, words, the game engine's rules, speech, voices, Spanish supports, difficulty settings or save data. If the game and the Lab need a shared rule, read it from the game without changing how the game behaves.
+9. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-19: Kill box robot in the Balance Lab". Add to the Mr. Scott's decisions list in BUILD.md: "The Balance Lab must test Mr. Scott's kill box (one Golem plus Tesla Spires and Ember Cannons, built as fast as possible) before levels are retuned. (Nov 28)"
+```
+
+Done when (Mr. Scott checks):
+1. Balance Lab, Robot style Kill box, run W1-L5. The copied results say "Robot: Kill box".
+2. Run all levels and paste the results to Claude.
+3. Sync to GitHub.
+
+CLAUDE TESTS AFTER:
+- Only src/balance/, the Lab screen, BUILD.md and the session log changed.
+- Current robot results are unchanged.
+- Kill box buys during waves; compare W1-L5 with Mr. Scott's play.
+
+---
+
+## S-18: Limit trail defenders
+
+Status: given in chat; not seen on GitHub (ask Mr. Scott whether he ran it). Its limits do not stop a one-Golem kill box unless the Golem sits in the first 25 percent of the trail.
+
+Rules: at most 2 Stone Golems and 2 Spike Pits; no Golem, Spike Pit or Gravity Snare in the first 25 percent of the trail from the Rift; the Lab follows the same rules. Full prompt text was given in chat.
+
+---
+
 ## S-17: Words read during a wave count toward the next wave
 
 Status: synced (a6f92b9); code read, lint and build pass; play check from Mr. Scott

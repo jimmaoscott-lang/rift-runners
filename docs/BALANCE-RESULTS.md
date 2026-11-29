@@ -2,6 +2,19 @@
 
 Newest at the top. Pasted by Mr. Scott from the Studio Balance Lab (Copy results). Claude reads these and writes the apply prompts.
 
+## Run 5 (partial): W1-L5 only (Nov 28)
+
+Several cells differ from Run 4 although no new Studio commit is on GitHub (head a6f92b9). An unsynced change in AI Studio, possibly S-18, is the likely reason (inference).
+
+```
+W1-L5 (pasted alone, Nov 28, 10:23 PM) | startCrystals 440 | balance E 0.4 / N 0.4 / H 0.45 / X 0.4
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%
+Easy     100%W / 100%A [G]   100%W / 99%A        100%W / 100%A       100%W / 100%A
+Normal   100%W / 100%A       100%W / 98%A [G]    100%W / 100%A       100%W / 100%A
+Hard     30%W / 12%A         90%W / 70%A         100%W / 79%A [Y]    100%W / 100%A
+Expert   0%W / 0%A           80%W / 64%A         100%W / 89%A        100%W / 96%A [G]
+```
+
 ## Run 4: pasted by Mr. Scott after S-14 and S-15, all levels (Nov 28)
 
 Claude's read: all 80 World 2 cells match Run 3 exactly (18 target cells green, 2 yellow: W2-L4 Normal and Hard). World 1 matches Run 2 except W1-L2 Normal, which S-13 moved from red to green. W3-L1 is still red on all four target cells. Its suggestions (0.10 to 0.20) are not approved to apply yet. This run covers all levels.
