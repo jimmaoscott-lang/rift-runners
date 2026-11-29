@@ -27,6 +27,19 @@ Real play on the live game, Builder Mode on (dial settings not confirmed). Read 
 
 ---
 
+## Test 18: W3-L2 Expert win, reached Bonus Surge (November 29, 2026)
+
+One screenshot from the live game, sent with no note. It shows Expert, all three locks done, Bonus Surge active (Bonus 1/3 next, Finish button), so the Final Wave was cleared.
+
+- Anchor 15/20; 607 crystals unspent
+- On the map: 5 Rail Turrets, 1 Tesla Spire, 1 Gravity Snare, 2 Archer Towers. No Golem on the map at this point (whether one was used earlier is not known)
+- Rally and Meteor recharging from 0; Freeze ready
+- Builder Mode on
+
+**Not confirmed:** whether any extra crystals or test buttons were used, the dial settings, and how many restarts came first. If Mr. Scott confirms a fair run, it shows W3-L2 Expert can be won, which points back toward a Lab robot fault (Test 13). It would not rule out a difficulty problem for other players.
+
+---
+
 ## Correction to Tests 13, 16 and 17 (November 29, 2026)
 
 Mr. Scott says he may have accidentally given himself extra crystals on the run where he beat the level (read as his earlier W3-L2 Expert win). **Do not count that win as proof that Expert can be won.** Test 13 leaned on hand wins to say the Lab robot's World 3 numbers were wrong. That is now less certain: the robot may have a fault, the level may be too hard on Expert, or both. Both replays recorded in Tests 16 and 17 (Runs 2 and 3) ended in defeat. Whether any other World 3 hand win used extra crystals is not confirmed.
