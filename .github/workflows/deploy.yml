@@ -50,6 +50,7 @@ jobs:
           mkdir -p _site
           cp index.html progress.html progress.json sound-check.html sound-samples.html word-sound-check.html _site/
           cp -r game _site/game
+          cp -r showcase _site/showcase
           mkdir -p _site/assets
           cp -r assets/fonts _site/assets/fonts
           cp -r assets/art _site/assets/art
