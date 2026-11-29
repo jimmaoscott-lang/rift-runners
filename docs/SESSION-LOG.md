@@ -27,6 +27,8 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - He heard get and tape as silent and got and kite as faint. Claude measured every clip in the current sprite: 13 words and 5 snd clips near silent, 61 more quieter than the rest. Same problem as Test 10 problem 1, never fixed. Wrote S-21 (re-record the worst, even out the rest, add a check:audio script).
 - Seen in screenshots: the voice readout under a new word still shows the last word read ("Heard stone" under gate and tape). Small; fold into the mic work (B5).
 - Open question: Studio commit d3b4ce6 (Nov 28, 22:44) added the Golem and Spike Pit limits (S-18), which was parked. Asked Mr. Scott whether he meant to run it.
+- S-20 synced (8335f7d) and checked: words match exactly, 0 flags, 34 new clips present and loud enough.
+- Mr. Scott found the rune zime plays a wrong word (he hears "zoom"), with choices that do not match. Its clip is unchanged since W3-L1, so S-20 did not cause it. Made-up words read by a computer voice are the likely weak spot. Claude cannot transcribe audio here (speech-to-text model download blocked), so built word-sound-check.html: plays every word, choice and sound tile from the live Studio game, with Wrong buttons and a copyable list.
 - Next up: Mr. Scott syncs S-20, runs S-21, syncs, then a Sonnet chat tests both.
 
 ## Session 40: November 28, 2026 (World 3 Level 2 words, S-20 written)

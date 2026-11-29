@@ -79,6 +79,7 @@ Use the model listed for the step. When a step is done, check it off here and ad
 - [x] Claude checks every Studio word list with the decodability checker and the classroom-safe word check (Test 9, Nov 27; fixes picked)
 - [x] Mr. Scott runs S-11 (word list fixes) and syncs (Nov 27)
 - [x] Claude tests S-11: passed, word check shows 0 flags (Test 10, Nov 27)
+- [ ] Mr. Scott listens through word-sound-check.html (made Nov 29: every word, choice and sound tile from the live game, Wrong buttons, Copy my list) and pastes his list; Claude writes the re-record prompt. Found so far: zime rune says something like "zoom" (W3-L1 and W3-L2), and its choices did not match
 - [ ] Word session (Opus): Mr. Scott lists the words that sound wrong and Claude gets all the words correct, including the quiet clips in Test 10
 
 ### Step 4b. Expert grace
