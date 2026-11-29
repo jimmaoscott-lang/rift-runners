@@ -4,6 +4,36 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 12: S-14 to S-17 sync check and Lab Run 4 (November 28, 2026)
+
+Latest Studio commit checked: a6f92b9. Studio repo only read.
+
+| Prompt | Result |
+|---|---|
+| S-14 | Passed. All five World 2 balance lines and both 440 start crystal values are exact (45a0582) |
+| S-15 | Passed. Cinder Imp slowResist 0.5, fireResist removed, nothing else on the creature changed (45a0582) |
+| S-16 | Passed. Only the one constant and the session log (6f95025) |
+| S-17 | Synced (a6f92b9). Passed code read, lint and build. Not played by Claude |
+
+Lab Run 4 matches Run 3 on all 80 World 2 cells.
+
+Mr. Scott says S-17 was active when his son won W2-L4 Expert easily (screenshot: Anchor 20/20 in bonus surge, Builder Mode on, dial settings not confirmed). Mr. Scott thinks the Golem and Spike Pit combination is too strong; the son sold the Spike Pit just before winning.
+
+Ranked problems:
+
+1. **W2-L4 Expert is too easy for a strong reader (playtest).** Likely causes, share of each unknown:
+   - Kill box: the code has no limit on Golems or Spike Pits. Golems hold ground creatures and Spike Pits damage every ground creature in range.
+   - Tuning: the Lab predicted 100%W / 96%A for a perfect reader on this cell, and Claude marked it green against W1-L1. At starting accuracy 80% it predicts 100%W / 68%A.
+   - Income: words past the one-wave bank cap still pay full crystals and the Lab does not count them. The S-17 prompt rationale was wrong to say crystals per wave stay at the Lab figure.
+2. **W3-L1 is red on all four target cells.** Test numbers before applying the 0.10 to 0.20 suggestions.
+3. **Unprompted addition: a Wave 3s playtest button** (RuneForgePanel.tsx). It is inside the teacherMode check, so students do not see it (code read).
+
+Proposed in chat, not yet in STUDIO-PROMPTS.md and not confirmed as run: S-18 (at most 2 Golems and 2 Spike Pits; no Golem, Spike Pit or Gravity Snare in the first 25 percent of the trail; the Lab follows the same rules).
+
+Not checked: headless play, real play feel, audio, mic.
+
+---
+
 ## Test 11: S-13 sync and the World 2 Cinder Imp question (November 28, 2026)
 
 Studio commit e9698c7. **S-13 passed:** the diff from 25a1ebb shows only the w1-l2 balance line and the session log. The Studio repo was only read; all experiments ran on a scratch copy.

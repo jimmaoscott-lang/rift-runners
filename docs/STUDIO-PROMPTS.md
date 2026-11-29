@@ -22,7 +22,7 @@ CLAUDE TESTS AFTER:
 
 ## S-17: Words read during a wave count toward the next wave
 
-Status: ready (run after S-16)
+Status: synced (a6f92b9); code read, lint and build pass; play check from Mr. Scott
 Goes with: CHECKLIST Step 5b; Mr. Scott's decision Nov 28
 
 Why: words read during a wave pay full crystals but do not bring the next wave closer, so a fast reader earns far more per wave than the Balance Lab assumes (the Lab models only the words read between waves). Mr. Scott's son won Expert easily this way. With this change, every word still pays in full, crystals per wave stay what the Lab expects, and a fast reader simply gets the next wave sooner.
@@ -64,7 +64,7 @@ CLAUDE TESTS AFTER:
 
 ## S-14: World 2 creature health and start crystals
 
-Status: ready
+Status: tested (passed, Test 12, Studio commit 45a0582)
 Goes with: CHECKLIST Step 5b; docs/BALANCE-RESULTS.md Run 3 (Claude's sim)
 
 Why: World 2 still uses balance 1.0 (full creature health), while World 1 Levels 3 to 5 needed 0.40 to feel right. Claude ran the Studio's own Lab code (matches Run 2 exactly) with these numbers: every World 2 target cell comes out green or yellow, none red. W2-L4 and W2-L5 also need more start crystals (440, the same as W1-L5) so students can buy the armor and swarm counters their early waves need.
@@ -96,7 +96,7 @@ CLAUDE TESTS AFTER:
 
 ## S-15: Cinder Imps match what the game tells students
 
-Status: ready (run after S-14)
+Status: tested (passed, Test 12, Studio commit 45a0582)
 Goes with: CHECKLIST Step 5b
 
 Why: the W2-L1 briefing tells students Cinder Imps "resist half of slows" and to "blast clusters with Ember Cannons." The data says 85% slow resist and 65% fire resist, so the game's own advice does not work. Claude's sim shows the change below does not change win rates (World 2 stays green either way), so this is about the advice being true. Changing the data keeps the voiced briefing as is (cutscenes are paused).
@@ -123,7 +123,7 @@ CLAUDE TESTS AFTER:
 
 ## S-16: Balance Lab can suggest lower health
 
-Status: ready (run after S-15)
+Status: tested (passed, Test 12 follow-up, Studio commit 6f95025)
 Goes with: CHECKLIST Step 5b
 
 Why: the Lab never suggests a balance below 0.40. World 2 needed 0.25, so the Lab said "Needs wave redesign" for W2-L4 and W2-L5 when numbers alone fixed them (Claude tested 0.15 and 0.25 with the Lab code). A lower floor makes its suggestions useful for future levels.

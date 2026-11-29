@@ -21,6 +21,14 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 37: November 28, 2026 (S-14 to S-17 checked, Lab Run 4, Expert too easy)
+
+- S-14, S-15 and S-16 passed. S-17 synced (a6f92b9): code read, lint and build pass, not played by Claude. Test 12. Studio repo only read.
+- Lab Run 4 matches Run 3 on all World 2 cells. W3-L1 is the only red level in the Lab.
+- His son still won W2-L4 Expert easily with S-17 on. Causes and proposed S-18 are in Test 12.
+- Claude's recommendation: keep full pay for every word, have the Lab test a fast reader, then retune Expert.
+- Next up (Opus): check whether S-18 was run, add the fast reader test to the Lab, retune Expert, then W3-L1 numbers.
+
 ## Session 36: November 28, 2026 (S-13 checked, World 2 balance found, S-14 to S-16 written)
 
 - S-13 sync passed (Studio commit e9698c7). Studio repo only read.
