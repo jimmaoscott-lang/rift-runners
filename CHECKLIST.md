@@ -138,7 +138,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Mr. Scott ran the Lab on W3-L2 and won Expert by hand on his second try, very close (Nov 29). Lab robot loses every World 3 Hard and Expert cell, W3-L1 included, so World 3 Lab numbers are not trusted until S-23 (Tests 13, 19). W3-L2 keeps W3-L1 numbers
 - [x] Opus: found why the Lab robot cannot win World 3 (Test 19, corrected Nov 29). The Lab fights like the real game (checked side by side). The robot never buys during waves, never opens with several Rails, and stops spending. Copying Mr. Scott's method, the Lab wins W3-L2 Expert rarely, like his 10 to 12 tries. Fix prompt S-23 written (Lab only)
 - [ ] After Dec 2: Mr. Scott runs S-23 and syncs, runs the Lab on World 3 and pastes the results (no game change before the meeting)
-- [ ] Claude tests S-23, then decides whether World 3 wave 2 is too hard on Normal and Hard (Test 19 problem 2)
+- [ ] Claude tests S-23, then decides whether World 3 Hard is too hard (Test 19 problem 2: Hard at 80% won 0 of 500 played his way; Normal won 47%)
 - [x] Mr. Scott listened through every clip (Nov 29); Claude measured start delay, cut-off ends and loudness on all 512 and wrote docs/word-ipa.json
 - [x] S-21: rebuild the whole word sound file from word-ipa.json (synced fe623a7; Test 14 passed the technical checks, Nov 29)
 - [x] Mr. Scott ran and synced S-22 (031949b). He called the voice check good: still a little off to his ear, but more re-records did not seem to be helping (Nov 29)

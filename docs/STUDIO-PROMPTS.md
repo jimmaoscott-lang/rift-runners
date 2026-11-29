@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 Status: on hold until after the Dec 2 meeting (Mr. Scott: no game changes before then). Then ready.
 Goes with: CHECKLIST Step 8 (World 3 Lab robot); Test 19 (corrected)
 
-Why: the Lab fights like the real game (checked side by side), but the robot does not play like Mr. Scott. It buys only between waves, never opens with several Rails, and stops spending. Played his way, the Lab wins World 3 Expert, rarely, like his 10 to 12 tries (Test 19). This changes only the Builder Mode Balance Lab. Students and teachers never see it.
+Why: the Lab fights like the real game (checked side by side), but the robot does not play like Mr. Scott. It buys only between waves, never tries his openings (one Piercing Rail on Strong plus an Archer, or several Rails), and stops spending. Played his way, the Lab wins World 3 Expert, rarely, like his 10 to 12 tries (Test 19). This changes only the Builder Mode Balance Lab. Students and teachers never see it.
 
 PASTE INTO AI STUDIO:
 
@@ -39,7 +39,7 @@ Mr. Scott's method: press Fluent, build, start the wave, add towers during the w
 
 1. Buying during waves. In sim.ts run(), while a wave runs, check every 0.5 seconds of wave time and buy the robot's next planned builds and upgrades that it can pay for, in plan order. Planned items for the next wave may be bought during the current wave.
 2. Spend leftover crystals. Before every wave, after the planned buys, spend what is left on the cheapest upgrade of a defender the robot owns (level 2, then level 3, then the specialization the plan picked, else the Lab's smart choice). Repeat until nothing is affordable.
-3. Rail openings. In bot.ts generateRandomGenes, make 30 percent of random plans open with as many Rail Turrets as the start crystals plus one Fluent round can buy (at most 4), plus one Gravity Snare on the trail past the first quarter if crystals are left. The rest of those plans follows the normal counter-aware rules.
+3. Mr. Scott's openings. In bot.ts generateRandomGenes, make 40 percent of random plans start with one of these two openings (half each), then follow the normal counter-aware rules: (a) one Rail Turret upgraded all the way to Piercing Rail (spec a), target Strong, plus one Archer Tower upgraded as soon as crystals allow; (b) as many Rail Turrets as the start crystals plus one Fluent round can buy (at most 4), plus one Gravity Snare on the trail past the first quarter if crystals are left. Try many spots for the first towers: placement changes wave 1 losses from 1 to 14 Anchor.
 4. Better budget guess. In estimateCumulativeBudgetAtWave, replace the flat 75 kill crystals per wave with 0.9 times the shards of every creature in the wave before it. Raise maxTowers by 4 in each style (12, 14, 16) and let the spend loop take up to 14 steps per wave instead of 6.
 5. Old robot switch. Add a Lab setting "Robot" with "Current" and "Plays like Mr. Scott" (default). "Current" must give exactly the same results as before this task.
 6. W1-L1 targets. Green, yellow and red compare every level to W1-L1 measured by the same robot. Measure W1-L1 again with the chosen robot and use those targets (the same way custom dials already recompute them). Show them in the Copy results text, and put "Robot: Plays like Mr. Scott" or "Robot: Current" in its header.
@@ -54,7 +54,7 @@ Done when (Mr. Scott checks, after syncing):
 CLAUDE TESTS AFTER:
 - Only the listed files changed; nothing the game uses changed.
 - "Current" gives the same numbers as Test 13 (W3) and Run 4 (W2).
-- Compare W3-L2 and W3-L1 with Test 19; then decide whether World 3 wave 2 needs retuning (Test 19 problem 2).
+- Compare W3-L2 and W3-L1 with Test 19; then decide whether World 3 Hard needs retuning (Test 19 problem 2).
 
 ---
 

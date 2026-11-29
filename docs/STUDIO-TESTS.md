@@ -37,10 +37,25 @@ Studio commit 031949b. Studio repo only read. Experiments ran on a scratch copy 
 
 So the Lab can win World 3 when it plays like Mr. Scott, and it wins only rarely, which matches his 10 to 12 attempts. Most variations die in wave 2.
 
+**Mr. Scott's own opening (screenshot, Nov 29):** one Rail Turret fully upgraded to Piercing Rail (not Shatter Coil), set to Strong, plus an Archer Tower upgraded as soon as kill crystals came in. Wave 1 Anchor lost, same towers at six placements:
+
+| Placement | Real game | Lab, buys during wave | Lab, buys between waves only |
+|---|---|---|---|
+| 1 | 9 | 9 | 10 |
+| 2 | 5 | 5 | 8 |
+| 3 | 7 | 10 | 12 |
+| 4 | 14 | 9 | 9 |
+| 5 | 1 | 4 | 7 |
+| 6 | 3 | 3 | 5 |
+
+He lost 4 (Test 17). Real and Lab agree closely (the real game uses random creature lanes). Buying the Archer upgrades during the wave saves up to 3 Anchor; placement swings it from 1 to 14.
+
+Full level with this opening (500 variations of what comes after): W3-L2 Expert at 100% wins 2; **Hard at 80% wins 0**; Normal at 60% wins 235 (47%). In World 3, Hard creatures are almost as tough as Expert (health 0.92 x 0.49 = 0.45 against 1.0 x 0.43 = 0.43) with less reading income, so Hard is the likely wall, more than Normal.
+
 **Ranked problems:**
 
 1. **Lab robot (high confidence):** no buying during waves, no Rail-heavy openings, unspent crystals. Fix: S-23 (Lab only, on hold until after Dec 2).
-2. **World 3 wave 2 may be a wall (medium confidence).** Even playing his way, about 9 in 10 variations die in wave 2 on Expert, and Hard and Normal also die there most of the time. That fits Expert "very difficult", but Normal at 60% should not need one exact setup. These variations are one strategy, not a full search, so wait for the fixed Lab before retuning.
+2. **World 3 Hard may be too hard (medium confidence).** Played his way, Hard at 80% won 0 of 500 with his Rail and Archer opening and 6 of 500 with 4 Rails; most die in wave 2. Normal at 60% won 47% with his opening, which looks fine. Expert winning rarely fits "very difficult". These variations are one strategy, not a full search, so wait for the fixed Lab before retuning.
 3. **Students who read during waves get more crystals** (words past 7 still pay). With reading during waves added, the robot won W3-L2 Expert easily. That is a separate balance question (Test 12 problem 1), not the cause here.
 
 ---

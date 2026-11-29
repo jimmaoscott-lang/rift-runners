@@ -14,8 +14,15 @@ for (let i=0;i<N;i++){
     const ups:any[]=[]; if(upW!==null){ups.push({level:2,buyBeforeWave:upW},{level:3,buyBeforeWave:upW}); if(spec)ups.push({spec,buyBeforeWave:upW});}
     plan.push({type,position:{u:sp.u,v:sp.v},buyBeforeWave:w,upgrades:ups.length?ups:undefined,targetMode:type==='rail'?(R()<0.5?'strong':'first'):'first'}); };
   const rs = R()<0.5?'a':'b';
-  for (let k=0;k<4;k++) add('rail',1,rs,2);
-  add('gravity',1,R()<0.5?'a':null,R()<0.5?2:null);
+  if (process.env.OPEN==='scott17') {
+    // Mr. Scott's photo opening: one Rail fully upgraded to Piercing Rail (strong), one Archer upgraded as soon as money comes in
+    add('rail',1,'a',1); plan[plan.length-1].targetMode='strong';
+    add('archer',1,'a',2);
+    add('gravity',2,R()<0.5?'a':null,R()<0.5?2:null);
+  } else {
+    for (let k=0;k<4;k++) add('rail',1,rs,2);
+    add('gravity',1,R()<0.5?'a':null,R()<0.5?2:null);
+  }
   const extra = ['archer','archer','tesla','rail','rail','archer','rail'].sort(()=>R()-0.5);
   for (const t of extra) add(t,2,t==='archer'?(R()<0.5?'a':'b'):t==='tesla'?'a':rs,2);
   const r=simulateBattle({levelId:lvl,difficulty:diff,towerPlan:plan,readingAccuracy:acc,seed:1+i%5} as any);
