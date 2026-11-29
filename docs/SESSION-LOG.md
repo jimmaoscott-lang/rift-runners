@@ -21,6 +21,14 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 40: November 28, 2026 (World 3 Level 2 words, S-20 written)
+
+- Picked the skill for W3-L2 (Stonewatch Pass): silent-e long o (o_e), with a_e and i_e as review locks. Recorded in DESIGN.md section 5.
+- Wrote the word list (20 real, 8 runes) and checked it with word_check.py against the current Studio data plus the new level: 0 flags. Studio repo only read (commit a6f92b9).
+- Wrote S-20: words, o_e sound rule, Spanish, voice check profile, 33 Leda clips plus snd:o_e, and a level shell that borrows the W3-L1 map and waves until its own map, creatures and balance come.
+- Tool note: dump_words.ts looks for the Studio repo at /home/claude/jimmaoscott-lang/rift-runners-studio; a symlink to the clone works.
+- Next up: Mr. Scott runs S-20, plays it, runs the Lab on W3-L2, syncs. Then a Sonnet chat tests S-20.
+
 ## Session 39: November 28, 2026 (balance accepted, new levels next)
 
 - Mr. Scott played W3-L1. Claude read his report as: the kill box did not work as well there (his message said "did work as well", and he added that it may only be that world where it works so well).

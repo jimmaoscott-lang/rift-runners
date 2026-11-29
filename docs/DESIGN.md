@@ -156,6 +156,14 @@ A structured literacy sequence built for older readers. Each world adds to every
 - New words and choices use words that already have a clip in the Studio word sprite, or get one recorded in Leda's voice.
 - Check: `tools/studio-tests/word_check.py` (see its README) must show 0 flags before a level ships.
 
+**World 3 Level 2: Stonewatch Pass (Claude, Nov 28, prompt S-20):** new lock o_e (long o with silent e); a_e and i_e from Level 1 come back as review locks, following the plan's "+ o_e" step. Rune share 0.28 (Level 1 was 0.25). Locks carry over from Level 1 history, so a student who mastered a_e and i_e spends most words on o_e (the Forge focuses 75% of words on open locks).
+- 14 o_e words: home, hope, note, rope, robe, code, zone, joke, vote, pole, stone, spoke, froze, chose. 3 a_e review: gate, name, tape. 3 i_e review: time, kite, ride.
+- 6 o_e runes: zote, vope, fobe, jome, dobe, tobe. Review runes: bape, zime.
+- Choices: where possible one choice is the short o word without the e (hop for hope, not for note, rob for robe, cod for code), so the silent e rule is what the student has to hear; the other choice changes the vowel.
+- Consonants used: only what the Studio taught (single consonants, sh, ch, th, wh, ck, bl, cl, fr, gr, sp, st). No sm, br, dr, gl, sl, thr or qu yet.
+- Left out on purpose: o_e words that break the rule (come, some, done, gone, none, love, dove, shove, move, lose, whose); close (two pronunciations); shone (says it two ways); hose (sounds like a crude word); bone, hole, dope, coke, woke (slang); vape as a choice.
+- Check: word_check.py on the dump plus this list showed 0 flags (Nov 28). 33 new clips (14 words, 4 short o choices, 6 runes, 9 rune choices) plus snd:o_e, recorded in Leda's voice from IPA given in S-20.
+
 **Decodability checker:** `tools/check_decodable.py` checks every word and passage against the patterns taught so far plus allowed heart words, and flags anything that does not fit. All new content must pass it.
 
 ### 5.1 Mastery

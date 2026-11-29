@@ -20,6 +20,117 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-20: World 3 Level 2, Stonewatch Pass (silent e long o, o_e)
+
+Status: ready
+Goes with: CHECKLIST Step 8 (World 3 Level 2); DESIGN.md section 5, "World 3 Level 2 word list"
+
+Why: next level in the skill sequence. Long o with silent e (o_e) is the new lock; a_e and i_e from Level 1 come back as review locks. Claude wrote and checked the word list (word_check.py: 0 flags). This prompt adds the words, the sound rule and the level shell. The level borrows the Dawnbreak Terrace map and waves for now; its own map and new creatures come in a later prompt, and the Balance Lab sets its numbers.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-20: add World 3 Level 2, "Stonewatch Pass", with the silent e long o (o_e) words below. Do only this task.
+
+Files to change: src/data/level1.ts, src/data/ellSpanish.ts, src/components/QuickVoiceCheckModal.tsx, src/game/sprites.ts (MAP_URLS only), public/assets/audio/words/ (new clips added to the sprite and manifest), BUILD.md, docs/DESIGN.md, docs/SESSION-LOG.md.
+Leave alone: src/lib/speech.ts (it already has an o_e entry), src/data/placement.ts, src/balance/, the battle engine, every other level, defenders, creatures, costs, difficulty settings, save data and Builder Mode.
+
+1. Sound rule. In PATTERN_RULES add o_e: label "Long o (o_e)", shortLabel "o_e", show "/ō/", word "home", ruleAudioId "rule.magice.v1", ruleLine "When a silent e sits at the end, it makes the vowel say its long name."
+
+2. Spanish support. In ellSpanish.ts add o_e:
+   labelEs: 'Vocal larga "o_e" (e muda)'
+   tipEs: 'La "e" al final es muda y hace que la "o" diga su nombre en inglés: "ou".'
+   bridgeEs: 'Compara "hop" (o corta) con "hope" (o larga /ou/). Practica con "home", "note" y "rope".'
+
+3. Voice check profile. In QuickVoiceCheckModal.tsx add o_e: label "Long o (o_e)", soundTile "o_e", anchor "hope", contrast "hop", contrastPattern "o", tip "Let the silent e make the vowel say its long name, "oh", and round your lips as you say it.", swapHint "Round the vowel into its name ("oh") instead of the short "o" in hop."
+
+4. Words. Add W3_L2_REAL_WORDS exactly as listed (word, pattern, tiles, targetTileIdx, options, es). Mark cognate: true on note, code, zone and vote.
+   home  o_e  [h,o,m,e]   1  [hum, hike]   casa
+   hope  o_e  [h,o,p,e]   1  [hop, hate]   esperanza
+   note  o_e  [n,o,t,e]   1  [not, nine]   nota
+   rope  o_e  [r,o,p,e]   1  [rap, ride]   cuerda
+   robe  o_e  [r,o,b,e]   1  [rob, rib]    bata
+   code  o_e  [c,o,d,e]   1  [cod, cake]   código
+   zone  o_e  [z,o,n,e]   1  [zip, zap]    zona
+   joke  o_e  [j,o,k,e]   1  [jug, jab]    chiste
+   vote  o_e  [v,o,t,e]   1  [vat, vet]    votar
+   pole  o_e  [p,o,l,e]   1  [pot, pine]   poste
+   stone o_e  [st,o,n,e]  1  [stun, stem]  piedra
+   spoke o_e  [sp,o,k,e]  1  [spun, spin]  habló
+   froze o_e  [fr,o,z,e]  1  [frog, frill] se congeló
+   chose o_e  [ch,o,s,e]  1  [chop, chip]  eligió
+   gate  a_e  [g,a,t,e]   1  [got, get]    portón
+   name  a_e  [n,a,m,e]   1  [nine, nap]   nombre
+   tape  a_e  [t,a,p,e]   1  [tap, top]    cinta
+   time  i_e  [t,i,m,e]   1  [tame, tin]   tiempo
+   kite  i_e  [k,i,t,e]   1  [kit, cat]    cometa
+   ride  i_e  [r,i,d,e]   1  [rid, red]    montar
+   Add W3_L2_RUNES (kind rune, azureRef = the rune itself):
+   zote o_e [z,o,t,e] 1 [zot, zite]
+   vope o_e [v,o,p,e] 1 [vop, vipe]
+   fobe o_e [f,o,b,e] 1 [fob, fibe]
+   jome o_e [j,o,m,e] 1 [jom, jime]
+   dobe o_e [d,o,b,e] 1 [dob, dabe]
+   tobe o_e [t,o,b,e] 1 [tob, tibe]
+   bape a_e [b,a,p,e] 1 [bipe, bap]
+   zime i_e [z,i,m,e] 1 [zame, zim]
+   Do not add, drop or swap any word or choice. If one breaks something, stop and tell Mr. Scott instead of changing it.
+
+5. New clips in Leda's voice, added to the word sprite and manifest. Each is the word alone, no carrier phrase, clean start and end. Sounds (IPA):
+   home hoʊm, hope hoʊp, note noʊt, rope roʊp, robe roʊb, code koʊd, zone zoʊn, joke dʒoʊk, vote voʊt, pole poʊl, stone stoʊn, spoke spoʊk, froze froʊz, chose tʃoʊz,
+   hop hɑp, not nɑt, rob rɑb, cod kɑd,
+   zote zoʊt, vope voʊp, fobe foʊb, jome dʒoʊm, dobe doʊb, tobe toʊb,
+   vop vɑp, fob fɑb, jom dʒɑm, dob dɑb, tob tɑb, vipe vaɪp, fibe faɪb, jime dʒaɪm, dabe deɪb.
+   Also add snd:o_e: a pure long o sound /oʊ/, no schwa, made the same way as snd:a_e and snd:i_e (BUILD.md section 5).
+   Keep every existing clip exactly as it is.
+
+6. Level. Add W3_LEVEL2 by copying W3_LEVEL1, then change only these:
+   id 'w3-l2', num 2, name 'Stonewatch Pass'
+   headline 'Hold Stonewatch Pass'
+   description 'Wind-carved stone towers guard the high pass. Hold the road while you master silent-e long o (o_e) and keep your a_e and i_e skills sharp.'
+   wordsSummary 'silent-e long o (o_e), with a_e and i_e review, plus runes'
+   rewardSummary 'Long o (o_e) sealed'
+   vowels ['o_e', 'a_e', 'i_e'] (o_e first)
+   runeRate 0.28
+   realWords W3_L2_REAL_WORDS, runes W3_L2_RUNES
+   Keep the same map, backdrop, path, no-build areas, waves, defenders, startCrystals 520, minWaves 7 and balance numbers as W3-L1 for now.
+   Cutscenes: reuse W3-L1's existing images. No new images, no narration audio. Text only, one beat each:
+     opening: "Stonewatch Pass. Master silent-e long o (o_e) to seal the pass."
+     victory: "Stonewatch Pass is sealed. Long o (o_e) mastered."
+     defeat: "The rift creatures broke through the pass. Regroup and try again."
+   Spanish for those three lines:
+     "Paso de la Atalaya de Piedra. Domina la o larga con e muda ("o_e") para sellar el paso."
+     "El Paso de la Atalaya de Piedra está sellado. Dominaste la o larga ("o_e")."
+     "Las criaturas del rift cruzaron el paso. Reagrúpate e inténtalo de nuevo."
+   Set W3_LEVEL1.nextLevelId = 'w3-l2'. Add 'w3-l2' to the LevelId type, LEVELS, LEVEL_ORDER and WORLDS.w3.levelIds. Change WORLDS.w3.subtitle to 'Silent-E Long Vowels (a_e, i_e, o_e) · Free Placement'. In MAP_URLS set 'w3-l2' to the W3-L1 map image.
+   W3-L2 opens on the world map only after W3-L1 is won, like every other level.
+
+7. Must keep working: speech checking in speak mode (Azure first, Chrome fallback), tap mode, every word can be tapped to hear it, Spanish supports, rift locks, saved progress, the Balance Lab, Teacher Mode and Builder Mode.
+
+8. Run the multi-voice Azure speech benchmark (BUILD.md section 4) on the o_e words and the six o_e runes. Report any word or rune that fails when read correctly. Do not change speech.ts in this task; just list the failures in the session log.
+
+9. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-20: World 3 Level 2, Stonewatch Pass (o_e)". Update docs/DESIGN.md section 7 with the new level row. Add to the Mr. Scott's decisions list in BUILD.md: "World 3 Level 2 (Stonewatch Pass) teaches silent-e long o (o_e) with a_e and i_e as review locks. Its word list is Claude's and must not change without Claude. (Nov 28)"
+```
+
+Done when (Mr. Scott checks):
+1. Win W3-L1 (or use Unlock All Levels in Teacher Mode). Stonewatch Pass shows on the World 3 map.
+2. In the level, the Forge shows three locks: o_e, a_e, i_e.
+3. Tap the speaker on home, hope, stone and a rune like zote. Each sounds right in Leda's voice, long o clearly, not "hop".
+4. Miss an o_e word on purpose. The rule card says long o and plays the silent e rule.
+5. Spanish on: an o_e word shows its Spanish meaning.
+6. Run the Balance Lab on W3-L2 and paste the results to Claude.
+7. Sync to GitHub.
+
+CLAUDE TESTS AFTER:
+- Diff touches only the files listed, plus new audio.
+- Dump the words and run word_check.py: 0 flags, and W3-L2 matches this list word for word.
+- Every W3-L2 word and choice has a clip; snd:o_e exists.
+- W3-L1 plays the same as before. Lint and build pass.
+- Read the Azure benchmark results in the Studio session log.
+- Next prompt: Stonewatch Pass map, plus new creatures and a defender (Mr. Scott's rule: at least two new creatures and one new defender per level), then balance from the Lab run.
+
+---
+
 ## S-19: Kill box robot in the Balance Lab
 
 Status: on hold (Mr. Scott, Nov 28). Do not run unless he asks.
