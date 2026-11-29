@@ -67,7 +67,7 @@ CLAUDE TESTS AFTER:
 
 ## S-20: World 3 Level 2, Stonewatch Pass (silent e long o, o_e)
 
-Status: ready
+Status: built (synced 8335f7d, Nov 29; word list and new clips checked by Claude)
 Goes with: CHECKLIST Step 8 (World 3 Level 2); DESIGN.md section 5, "World 3 Level 2 word list"
 
 Why: next level in the skill sequence. Long o with silent e (o_e) is the new lock; a_e and i_e from Level 1 come back as review locks. Claude wrote and checked the word list (word_check.py: 0 flags). This prompt adds the words, the sound rule and the level shell. The level borrows the Dawnbreak Terrace map and waves for now; its own map and new creatures come in a later prompt, and the Balance Lab sets its numbers.

@@ -133,7 +133,8 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 
 ### Step 8. More worlds  (NEXT, Mr. Scott Nov 28; start with World 3 Level 2, Opus)
 - [x] W3-L2 Stonewatch Pass: o_e new, a_e and i_e review; word list checked (0 flags); prompt S-20 written (Nov 28)
-- [ ] Mr. Scott runs S-20, checks its "Done when" list, runs the Lab on W3-L2, pastes results, syncs
+- [x] Mr. Scott ran and synced S-20 (8335f7d, Nov 29). Claude checked: word list matches exactly, 0 flags, all 34 new clips present and loud enough, Azure benchmark 80/80 in the Studio log
+- [ ] Mr. Scott runs the Balance Lab on W3-L2 and pastes the results
 - [ ] S-21: fix quiet and silent word clips (Test 10 problem 1; Mr. Scott heard get and tape silent in W3-L2, Nov 29). Run after S-20 syncs
 - [ ] Claude tests S-20, then writes the Stonewatch Pass map and new creatures/defender prompt and the W3-L2 balance prompt (Sonnet for the test, Opus for creature and balance design)
 - [ ] Claude picks the reading skills for World 3 Levels 2 to 5 and Worlds 4 to 8 from DESIGN.md, writes the word lists, and checks them before AI Studio builds each level (Opus)
