@@ -1,5 +1,9 @@
 # Balance Lab Results
 
+## Losing is part of the fun (Mr. Scott, November 29, 2026)
+
+Winning every time is boring; losing, then figuring out how to win, is the fun part. The ramp below grades the robot's best plans (a student who has figured the level out). Add a second measure: the share of all plans the robot tried that won, as a stand-in for a student's first try. Proposed tries until a first win: Easy 1 to 2, Normal 2 to 3, Hard 3 to 5, Expert 8 to 12 (W3-L2 Expert took Mr. Scott 10 to 12). Exact "any plan wins" targets get set from W3-L2 Expert once the Lab reports it (bot.ts already counts totalWins over allEvaluated; Copy results does not show it). Waiting on Mr. Scott's OK of the tries table.
+
 ## Difficulty ramp, proposed by Claude (November 29, 2026; waiting on Mr. Scott)
 
 40 levels (8 worlds, 5 levels each in the Studio). Target is the Lab robot's average Anchor left; the robot should still win 90 to 100% of games on every difficulty. Lower Anchor means harder.

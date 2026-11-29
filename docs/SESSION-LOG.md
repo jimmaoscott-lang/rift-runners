@@ -31,6 +31,7 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - Mr. Scott reports baf and yit, read right, miss and open Voice Check. Cause: Azure cannot judge those two (B5). Spoken Runes is on by default by Mr. Scott's choice (speech was balanced well enough); recorded as a decision. Wrote S-25: baf and yit tap only; rune misses never count toward Voice Check.
 - Decision (Mr. Scott): Voice Check and voice fits stay on; the benefit outweighs the risk of a student training a wrong reading. Added to AI-STUDIO.md and S-25.
 - Lab results after S-23 saved. Proposed fixed targets (robot wins near 100% everywhere; Anchor left separates difficulties). Mr. Scott clarified the Expert decision: every Expert level should be about as hard as W3-L2 Expert (band 70 to 85% Anchor), a target and not only a limit. Updated AI-STUDIO.md, CHECKLIST.md, BALANCE-RESULTS.md. Fix order proposed: W3-L2 Easy, World 3 Hard, Worlds 1 and 2 Expert up to the target, then fixed targets in the Lab.
+- Graded the S-23 run against a proposed 40-level sawtooth ramp (tools/studio-tests/regrade_ramp.py). Decision (Mr. Scott): losing is part of the fun; students should lose some first tries on every difficulty. Proposed a second Lab measure, "any plan wins", and a tries-to-win table. Both waiting on his OK.
 - Next: S-25, then a prompt to make Voice Check clearer once Mr. Scott says what confused him.
 
 ---

@@ -53,3 +53,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - Expert target: every level on Expert should be about as hard as W3-L2 Expert is now (the robot reading every word right wins with about 78% Anchor left). The Lab aims every Expert level at that: wins 90 to 100%, Anchor left 70 to 85%. Clarified by Mr. Scott Nov 29; replaces "do not make Expert harder than this."
 - Voice Check and voice fits stay on. A student could train a voice fit to accept a wrong reading; Mr. Scott judges the benefit worth that risk. (Nov 29)
 - Spoken Runes is on by default. Speech checking was balanced well enough to turn it back on. Runes Azure cannot judge are tap only. (Nov 29)
+- Losing is part of the fun. Winning every time is boring; losing, then figuring out how to win, is the fun part. Students should lose some first tries on every difficulty, but never face a level so hard they lose dozens of times in a row. (Nov 29)
