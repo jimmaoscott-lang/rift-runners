@@ -20,6 +20,33 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-24: Two more cognate fixes (clip, mix)
+
+Status: ready (Nov 29)
+Goes with: Spanish supports; Claude's cognate check of src/data/ellSpanish.ts after the chat and pin fix (5dd3f6f)
+
+Why: a cognate tag tells a Spanish speaker "this English word looks and sounds like the Spanish one." For clip, the Spanish shown (sujetador / recortar) looks nothing like clip, though Spanish does use "clip" for a paper clip. For mix, mezclar is too far from mix in spelling and sound to help a reader. Reading call (Claude): show "clip" first for clip and keep its tag; remove the tag from mix.
+
+```
+S-24: Two more cognate fixes (clip, mix)
+
+PASTE INTO AI STUDIO:
+Change only src/data/ellSpanish.ts. Touch no other file except docs/SESSION-LOG.md.
+1. The clip entry: change es to 'clip / sujetador'. Keep enDef and keep cognate: true.
+2. The mix entry: remove cognate: true. Keep es 'mezclar' and keep enDef.
+3. Change nothing else in the file. Every other word, translation, definition and cognate tag stays exactly as it is.
+4. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-24: clip shows 'clip / sujetador'; mix is no longer marked as a cognate."
+```
+
+Done when (Mr. Scott checks, after syncing):
+1. Spanish supports on: the clip card shows "clip / sujetador" with the cognate tag.
+2. The mix card shows "mezclar" with no cognate tag.
+
+CLAUDE TESTS AFTER:
+- The diff touches only those two entries in ellSpanish.ts.
+
+---
+
 ## S-23: Lab robot buys during waves, tries Rail openings, spends its crystals
 
 Status: ready (Mr. Scott chose to run it before Dec 2, Nov 29; Lab only, behind Builder Mode)

@@ -21,6 +21,16 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 47: November 29, 2026 (cognates, guest login prep)
+
+- Word audio: Mr. Scott reports the "extra word at the start" clips ("on job") were awkward timing during playback, not bad files. No fix needed.
+- Checked the chat and pin fix in the Studio (5dd3f6f): neither is marked as a cognate now. Reviewed all 24 cognate tags. Two more slips: clip (Spanish shown looked nothing like clip) and mix (mezclar too far from mix). Wrote S-24 (word data only).
+- S-23: no full student playthrough needed after it, since it changes only the Builder Mode Lab. Claude checks that only Lab files changed, lint and build pass, and the game still loads; Mr. Scott pastes the Copy results.
+- Wrote the school guest login checklist for Nov 30 (five addresses, what to test on each, what to send Cameron Clark).
+- Next: Mr. Scott runs S-24 (quick) and S-23, then pastes the Lab results. Sonnet can test both.
+
+---
+
 ## Session 46: November 29, 2026 (World 3 Lab robot)
 
 - Test 19 (Opus). First answer blamed reading during waves; Mr. Scott corrected it (he used Fluent and bought during waves with kill crystals). Corrected the same session.

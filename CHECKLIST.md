@@ -38,6 +38,7 @@ Use the model listed for the step. When a step is done, check it off here and ad
   2. `rift-runners-speech.jimmaoscott.workers.dev`
   3. `fonts.googleapis.com`
   4. `fonts.gstatic.com`
+- [ ] Guest login test Nov 30: open the play link, Speak mode, fonts and aistudio.google.com on a school guest login; send Cameron Clark anything blocked
 - [ ] Present it as "designed to supplement reading instruction." No claims that it works yet.
 
 ## Done
