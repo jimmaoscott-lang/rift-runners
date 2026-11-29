@@ -100,7 +100,7 @@ Use the model listed for the step. When a step is done, check it off here and ad
 ### Step 5b. Balance Lab (AI Studio builds, Claude reads results)
 Studio repo: src/balance/sim.ts (headless sim), bot.ts (robot player), labWorker.ts, BalanceLabScreen.tsx (Builder Mode only). Results: docs/BALANCE-RESULTS.md.
 Pairing: Easy starts at 40% reading, Normal 60%, Hard 80%, Expert 100%; reading rises 5% per wave (cap 95%). Green = within 10 points of W1-L1 (Mr. Scott says W1-L1 Hard and Expert feel right).
-Rules learned Nov 28: start crystals must buy the counters wave 1 needs; wave 1 needs only one counter type (W3-L1 wave 1 needed armor + swarm counters at once).
+Rules learned Nov 28: each new world needs its own balance pass (World 2 sat at 1.0 when World 1 needed 0.40); "most leaked" points at the most numerous creature, so test before blaming it; start crystals must buy the counters wave 1 needs; wave 1 needs only one counter type (W3-L1 wave 1 needed armor + swarm counters at once).
 Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderimp 4, balance E 0.58 / N 0.54 / H 0.49 / X 0.43.
 - [x] Prompts 1 to 5: sim, bot, Lab screen, calibration (real W3-L1 runs matched within 2 Anchor), learning reading model
 - [x] Prompt 6 (synced Nov 28, 11:35): hero powers (Rally, Meteor, Freeze) in sim and bot; counter-aware bot (air, armor, swarm, resists); more runs per cell. First Lab run had none of these, so W2-L4 and W2-L5 lost even at 100% reading. Do NOT apply Lab suggestions until this is done
@@ -112,7 +112,9 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] S-12 synced (Nov 28, 18:13); Claude checked the diff: only the World 1 values changed, and no code gives W1-L5 520 crystals. The 520 was most likely 440 plus crystals from words read before wave 1
 - [x] Mr. Scott played W1-L5 Hard with Fluent (Nov 28): won, 100% first try, 6 waves, Anchor 19/20, one creature slipped through early, final push reached his last golem by the rift. "Pretty good." W1-L5 values stay
 - [x] Mr. Scott ran S-13 (Nov 28): AI Studio audited every start path and found no bug; set W1-L2 Normal 0.80; lint and build pass. Sync pending
-- [ ] Claude checks the S-13 sync (git diff: only the w1-l2 balance line and the session log). Then the World 2 creature fix: Cinder Imps resist slow (85%) and fire (65%), are fast, and come 12 to 32 at a time; the Lab says W2-L2, W2-L4, W2-L5 and W3-L1 need wave or creature changes, not just numbers (Opus). Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
+- [x] Claude checked the S-13 sync (Nov 28: only the w1-l2 line and the session log). Then tested the Cinder Imp idea in the real Lab code (Test 11, Run 3): Cinder Imps were not the cause. World 2 health was never tuned (1.0 against World 1's 0.40). Honest resists, balance 0.25 and 440 start crystals on W2-L4 and W2-L5 make every World 2 target cell green or yellow. Wrote S-14, S-15, S-16
+- [ ] Mr. Scott runs S-14, S-15, S-16 in order (sync after each), runs the Lab on World 2, pastes the results to Claude, and plays W2-L1 and W2-L4 on Hard with Fluent
+- [ ] Claude checks the three syncs and the pasted Lab run against Run 3
 - [ ] Optional: W2-L4 Normal Fluent check
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
 - [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level

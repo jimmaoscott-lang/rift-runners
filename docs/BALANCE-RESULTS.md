@@ -2,6 +2,68 @@
 
 Newest at the top. Pasted by Mr. Scott from the Studio Balance Lab (Copy results). Claude reads these and writes the apply prompts.
 
+## Run 3: Claude's sim of S-14 plus S-15, World 2 (Nov 28)
+
+Not a pasted run. Claude ran the Studio's own Lab code headlessly (tools/studio-tests/lab_variant.ts) on commit e9698c7. A baseline run of W2-L1 matched Run 2 exactly. Settings tested: Cinder Imp slowResist 0.5 with no fire resist; balance 0.25 on every World 2 level (W2-L5 Easy 0.15); W2-L4 and W2-L5 start with 440 crystals.
+
+Claude's read: every World 2 target cell is green or yellow, none red. Hard and Expert still lose at low reading accuracy, which is intended.
+
+What the experiments showed (all with the real Lab bot):
+- Cinder Imp resist change alone (slow 0.5, no fire): almost no change. World 2 Hard and Expert stayed at 0% wins.
+- 35% fewer Cinder Imps alone: almost no change.
+- Original Cinder Imps with balance 0.25: W2-L1 to W2-L3 all green. So Cinder Imps were the top leak only because they are the most numerous creature. The real cause: World 2 never got the health cut World 1 got (1.0 against World 1's 0.40).
+- W2-L4 and W2-L5 at balance 0.40 or 0.25 with their old 265 and 280 start crystals: Hard and Expert still red. At 0.15 they turn green, and at 0.25 with 440 start crystals they turn green. Claude picked 0.25 plus 440, so creatures keep some weight and tower choice still matters.
+- The Lab's "Needs wave redesign" notes for W2-L4 and W2-L5 came from its 0.40 suggestion floor (S-16 lowers it to 0.10).
+
+```
+Rift Runners Balance Lab Results
+Bot: Skilled student (Rally/Meteor/Freeze hero powers + counter-aware buying, 5 word-roll seeds per cell)
+Reading model: Starts at column accuracy, +5% after each wave (cap 95%; 100% stays 100%)
+W1-L1 targets: Easy (40%): 100%W / 100%A | Normal (60%): 100%W / 100%A | Hard (80%): 100%W / 95%A | Expert (100%): 100%W / 100%A
+Markers: [G] Within 10 pts of W1-L1, [Y] Within 20 pts, [R] Beyond 20 pts
+Suggestion bounds: startCrystals 1x to 2x, balance 0.40 to 1.20
+
+W2-L1 (World 2: The Sunken Foundry Level 1: Ashgate Outpost) | startCrystals 225 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G]   100%W / 93%A        100%W / 100%A       100%W / 100%A       
+Normal   100%W / 95%A        100%W / 99%A [G]    100%W / 100%A       100%W / 100%A       
+Hard     60%W / 57%A         100%W / 90%A        100%W / 100%A [G]   100%W / 100%A       
+Expert   100%W / 78%A        100%W / 97%A        100%W / 99%A        100%W / 100%A [G]   
+
+W2-L2 (World 2: The Sunken Foundry Level 2: Smelter Causeway) | startCrystals 245 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 90%A [G]    100%W / 96%A        100%W / 100%A       100%W / 100%A       
+Normal   100%W / 97%A        100%W / 100%A [G]   100%W / 100%A       100%W / 100%A       
+Hard     100%W / 80%A        100%W / 88%A        100%W / 96%A [G]    100%W / 99%A        
+Expert   50%W / 46%A         100%W / 80%A        100%W / 97%A        100%W / 100%A [G]   
+
+W2-L3 (World 2: The Sunken Foundry Level 3: Ironrift Crossing) | startCrystals 255 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 99%A [G]    100%W / 96%A        100%W / 100%A       100%W / 100%A       
+Normal   100%W / 99%A        100%W / 99%A [G]    100%W / 100%A       100%W / 100%A       
+Hard     90%W / 66%A         100%W / 92%A        100%W / 99%A [G]    100%W / 100%A       
+Expert   40%W / 33%A         90%W / 72%A         100%W / 100%A       100%W / 100%A [G]
+
+W2-L4 (World 2: The Sunken Foundry Level 4: Crucible Bastion) | startCrystals 440 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 93%A [G]    100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 99%A        100%W / 88%A [Y]    100%W / 100%A       100%W / 100%A       
+Hard     10%W / 1%A          70%W / 53%A         100%W / 81%A [Y]    100%W / 100%A       
+Expert   10%W / 1%A          10%W / 3%A          100%W / 68%A        100%W / 96%A [G]    
+
+W2-L5 (World 2: The Sunken Foundry Level 5: The Furnace Core) | startCrystals 440 | balance E 0.15 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 99%A [G]    100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 97%A        100%W / 98%A [G]    100%W / 100%A       100%W / 100%A       
+Hard     40%W / 25%A         100%W / 91%A        100%W / 98%A [G]    100%W / 100%A       
+Expert   10%W / 2%A          90%W / 63%A         90%W / 76%A         100%W / 90%A [G]
+```
+
 ## Run 2: after S-12, all levels (Nov 28)
 
 Claude's read: W1-L3 all green (Mr. Scott's W1-L3 Hard playtest felt great). W1-L4 Expert yellow, fine. W1-L5 Easy and Hard yellow, but in real play W1-L5 started with 520 crystals, not 440 (bug, S-13), and felt too easy. W1-L2 Normal @ 60% still red at 72% Anchor (S-13 sets 0.80). World 2 and W3-L1 unchanged from Run 1 (no S-12 changes there).

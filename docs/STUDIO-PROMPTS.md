@@ -20,9 +20,96 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-14: World 2 creature health and start crystals
+
+Status: ready
+Goes with: CHECKLIST Step 5b; docs/BALANCE-RESULTS.md Run 3 (Claude's sim)
+
+Why: World 2 still uses balance 1.0 (full creature health), while World 1 Levels 3 to 5 needed 0.40 to feel right. Claude ran the Studio's own Lab code (matches Run 2 exactly) with these numbers: every World 2 target cell comes out green or yellow, none red. W2-L4 and W2-L5 also need more start crystals (440, the same as W1-L5) so students can buy the armor and swarm counters their early waves need.
+
+PASTE INTO AI STUDIO:
+
+```
+Task: change World 2 balance numbers. Data only. Do only this task.
+
+1. In src/data/level1.ts, set these exact values:
+   - w2-l1: balance: { easy: 0.25, normal: 0.25, hard: 0.25, expert: 0.25 },
+   - w2-l2: balance: { easy: 0.25, normal: 0.25, hard: 0.25, expert: 0.25 },
+   - w2-l3: balance: { easy: 0.25, normal: 0.25, hard: 0.25, expert: 0.25 },
+   - w2-l4: balance: { easy: 0.25, normal: 0.25, hard: 0.25, expert: 0.25 }, and startCrystals: 440
+   - w2-l5: balance: { easy: 0.15, normal: 0.25, hard: 0.25, expert: 0.25 }, and startCrystals: 440
+   If a level has no balance line yet, add it next to startCrystals the same way World 1 levels have it.
+2. Change nothing else: World 1 and World 3 levels, waves, creatures (including Cinder Imps), defenders, words, DIFFICULTIES, dials, src/balance/, speech checking, voices, Spanish supports and save data.
+3. Housekeeping: run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-14: World 2 balance 0.25 (W2-L5 Easy 0.15), W2-L4 and W2-L5 start with 440 crystals". Do not add anything to the Mr. Scott's decisions list.
+```
+
+Done when (Mr. Scott checks):
+1. Start W2-L4 on Hard: 440 crystals before reading any word.
+2. Sync to GitHub.
+
+CLAUDE TESTS AFTER:
+- git diff: only the five World 2 balance lines, two startCrystals lines and the session log changed.
+
+---
+
+## S-15: Cinder Imps match what the game tells students
+
+Status: ready (run after S-14)
+Goes with: CHECKLIST Step 5b
+
+Why: the W2-L1 briefing tells students Cinder Imps "resist half of slows" and to "blast clusters with Ember Cannons." The data says 85% slow resist and 65% fire resist, so the game's own advice does not work. Claude's sim shows the change below does not change win rates (World 2 stays green either way), so this is about the advice being true. Changing the data keeps the voiced briefing as is (cutscenes are paused).
+
+PASTE INTO AI STUDIO:
+
+```
+Task: make the Cinder Imp match its briefing. Data only. Do only this task.
+
+1. In src/data/level1.ts, in CREATURES.cinderimp: change slowResist from 0.85 to 0.5, and delete the fireResist line. Leave hp, speed, anchor, shards, hit and size as they are.
+2. If src/balance/sim.ts or src/game/CanvasBattleEngine.ts has its own copy of Cinder Imp resist numbers, make it match. If both read CREATURES, change nothing there.
+3. Change nothing else: other creatures, waves, levels, balance numbers, briefing text, defenders, words, src/balance/ logic, speech checking, voices, Spanish supports and save data.
+4. Housekeeping: run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-15: Cinder Imp slowResist 0.5, no fire resist (matches the W2-L1 briefing)". Do not add anything to the Mr. Scott's decisions list.
+```
+
+Done when (Mr. Scott checks):
+1. Play W2-L1 a minute: Frost Totems visibly slow Cinder Imps, and Ember Cannon blasts take out imp packs.
+2. Sync to GitHub.
+
+CLAUDE TESTS AFTER:
+- git diff: only the cinderimp lines and the session log changed.
+
+---
+
+## S-16: Balance Lab can suggest lower health
+
+Status: ready (run after S-15)
+Goes with: CHECKLIST Step 5b
+
+Why: the Lab never suggests a balance below 0.40. World 2 needed 0.25, so the Lab said "Needs wave redesign" for W2-L4 and W2-L5 when numbers alone fixed them (Claude tested 0.15 and 0.25 with the Lab code). A lower floor makes its suggestions useful for future levels.
+
+PASTE INTO AI STUDIO:
+
+```
+Task: lower one Balance Lab limit. Do only this task.
+
+1. In src/balance/labTypes.ts, change SUGGEST_MIN_BALANCE from 0.4 to 0.1.
+2. Change nothing else: SUGGEST_MAX_BALANCE, the bot, the sim, the targets, the results format (it already prints the new floor), levels, creatures and everything in the game itself.
+3. Housekeeping: run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-16: Lab suggestion floor 0.10 (was 0.40)". Do not add anything to the Mr. Scott's decisions list.
+```
+
+Done when (Mr. Scott checks):
+1. Builder Mode, open the Balance Lab, run all levels (or only World 2 if the Lab lets you pick levels). The results header says "balance 0.10 to 1.20".
+2. Click Copy results and paste them into the next Claude chat.
+3. Sync to GitHub.
+
+CLAUDE TESTS AFTER:
+- git diff: only the one constant and the session log changed.
+- Compare the pasted World 2 run with Run 3 in docs/BALANCE-RESULTS.md: every target cell green or yellow.
+
+---
+
 ## S-13: W1-L5 start crystals bug, W1-L2 Normal nudge
 
-Status: built (Nov 28: no bug found, 520 came from words read before wave 1; W1-L2 Normal 0.80 set; sync pending)
+Status: tested (Nov 28: synced as e9698c7; diff shows only the w1-l2 balance line and the session log)
 Goes with: CHECKLIST Step 5b; docs/BALANCE-RESULTS.md Run 2
 
 Why: after S-12, Mr. Scott played W1-L5 and started with 520 crystals, but S-12 set W1-L5 startCrystals to 440 and the Lab ran it at 440 (Run 2 header). 520 is W3-L1's test value, so some code is likely giving W1-L5 (or every level) the wrong start. S-12 never reached GitHub (account was down), so Claude cannot see the code; AI Studio must find the cause. W1-L5 cannot be judged until real play matches the Lab. Also W1-L2 Normal @ 60% stays red (72% Anchor) in both runs, so it gets a small step down (0.80, not the Lab's 0.40).

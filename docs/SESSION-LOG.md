@@ -21,6 +21,14 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 36: November 28, 2026 (S-13 checked, World 2 balance found, S-14 to S-16 written)
+
+- S-13 sync passed (Studio commit e9698c7). Studio repo only read.
+- Ran the Studio's own Balance Lab code headlessly on a scratch copy (new tool `tools/studio-tests/lab_variant.ts`); baseline matched Run 2 exactly.
+- Found Cinder Imps were not the cause of World 2 losses. World 2 creature health was never tuned. Results saved as Run 3 and Test 11.
+- Wrote S-14 (World 2 balance 0.25, 440 start crystals on W2-L4 and W2-L5), S-15 (Cinder Imps match the briefing), S-16 (Lab suggestion floor 0.10).
+- Next up: Mr. Scott runs S-14, S-15, S-16 and the World 2 Lab run. Then a Sonnet chat checks them.
+
 ## Session 35: November 27, 2026 (S-11 tested)
 
 - S-11 passed (Test 10, Studio commit 0e92c26). Studio repo only read.

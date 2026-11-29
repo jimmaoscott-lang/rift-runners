@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 11: S-13 sync and the World 2 Cinder Imp question (November 28, 2026)
+
+Studio commit e9698c7. **S-13 passed:** the diff from 25a1ebb shows only the w1-l2 balance line and the session log. The Studio repo was only read; all experiments ran on a scratch copy.
+
+Method: ran the Studio's own Balance Lab code headlessly (tools/studio-tests/lab_variant.ts). The baseline W2-L1 run matched Mr. Scott's pasted Run 2 cell for cell. Full numbers are Run 3 in docs/BALANCE-RESULTS.md.
+
+Ranked problems:
+
+1. **World 2 creature health was never tuned (high confidence).** All of World 2 sits at balance 1.0. World 1 Levels 3 to 5 needed 0.40. At 1.0, a strong reader loses every World 2 level on Hard and Expert. Fix: S-14 (0.25, plus 440 start crystals on W2-L4 and W2-L5). Matters for students: World 2 is where the digraphs start, and a wall there would end the game for most of them.
+2. **The W2-L1 briefing gives advice that does not work (high confidence).** It says Cinder Imps resist half of slows and to use Ember Cannons; the data has 85% slow resist and 65% fire resist. Sim shows fixing the data does not change win rates. Fix: S-15. Matters because students learn to trust the briefings for tower choice.
+3. **The Lab cannot suggest balance below 0.40 (high confidence).** That made it report "Needs wave redesign" for W2-L4 and W2-L5 when numbers alone fix them. Fix: S-16.
+4. **The checklist idea "Cinder Imps are the problem" was wrong.** Resist and count changes alone did almost nothing. Cinder Imps top the leak list because they are the most numerous creature.
+5. **W3-L1 is still red** (not part of this step). Expect the same cause; handle it in the "rerun All levels" step once the floor is 0.10.
+
+Not checked headlessly: real play feel, audio, mic. Mr. Scott should play W2-L1 and W2-L4 on Hard with the Fluent button after S-14 and S-15.
+
+---
+
 ## Test 10: S-11 word list fixes (November 27, 2026)
 
 Studio commit 0e92c26. **S-11 passed.** The Studio repo was only read.
