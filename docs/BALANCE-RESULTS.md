@@ -2,7 +2,9 @@
 
 ## Losing is part of the fun (Mr. Scott, November 29, 2026)
 
-Winning every time is boring; losing, then figuring out how to win, is the fun part. The ramp below grades the robot's best plans (a student who has figured the level out). Add a second measure: the share of all plans the robot tried that won, as a stand-in for a student's first try. Proposed tries until a first win: Easy 1 to 2, Normal 2 to 3, Hard 3 to 5, Expert 8 to 12 (W3-L2 Expert took Mr. Scott 10 to 12). Exact "any plan wins" targets get set from W3-L2 Expert once the Lab reports it (bot.ts already counts totalWins over allEvaluated; Copy results does not show it). Waiting on Mr. Scott's OK of the tries table.
+Winning every time is boring; losing, then figuring out how to win, is the fun part. The ramp below grades the robot's best plans (a student who has figured the level out). Add a second measure: the share of all plans the robot tried that won, as a stand-in for a student's first try. Proposed tries until a first win: Easy 1 to 2, Normal 2 to 3, Hard 3 to 5, Expert 8 to 12 (W3-L2 Expert took Mr. Scott 10 to 12). Exact "any plan wins" targets get set from W3-L2 Expert once the Lab reports it (bot.ts already counts totalWins over allEvaluated; Copy results does not show it). Tries table OK'd by Mr. Scott.
+
+Feel per difficulty (Mr. Scott): Easy, just about any plan works if you play; Normal, a little strategy; Hard, a good strategy but a little forgiving; Expert, bring your A game. Claude's numbers for the share of all robot plans that win: Easy 75 to 90%, Normal 40 to 60%, Hard 15 to 30%, Expert 2 to 10%. Early levels sit at the top of each range, World 8 at the bottom. The best plan must still win on every level, with its Anchor on the ramp below.
 
 ## Difficulty ramp, proposed by Claude (November 29, 2026; waiting on Mr. Scott)
 

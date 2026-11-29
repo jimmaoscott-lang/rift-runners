@@ -54,3 +54,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - Voice Check and voice fits stay on. A student could train a voice fit to accept a wrong reading; Mr. Scott judges the benefit worth that risk. (Nov 29)
 - Spoken Runes is on by default. Speech checking was balanced well enough to turn it back on. Runes Azure cannot judge are tap only. (Nov 29)
 - Losing is part of the fun. Winning every time is boring; losing, then figuring out how to win, is the fun part. Students should lose some first tries on every difficulty, but never face a level so hard they lose dozens of times in a row. (Nov 29)
+- How each difficulty should feel (Mr. Scott, Nov 29): Easy, just about any plan works if you play. Normal, you need a little strategy. Hard, you need a good strategy but it is a little forgiving. Expert, bring your A game. Lose enough to stay interested and get the satisfaction of winning. Tries until a first win: Easy 1 to 2, Normal 2 to 3, Hard 3 to 5, Expert 8 to 12.
