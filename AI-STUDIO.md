@@ -45,3 +45,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - No student data in either repo, ever. Both repos are public. (Nov 27)
 - Phone layout, cross-device progress and the Unreal Engine move are on hold. (Nov 27)
 - Leda is the voice for new word readings and narration. (Studio decision, kept)
+- Words read during a wave count toward the next wave; every word still pays in full. A fast reader gets the next wave sooner instead of extra crystals per wave. (Nov 28)

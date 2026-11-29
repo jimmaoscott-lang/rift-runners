@@ -113,8 +113,8 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Mr. Scott played W1-L5 Hard with Fluent (Nov 28): won, 100% first try, 6 waves, Anchor 19/20, one creature slipped through early, final push reached his last golem by the rift. "Pretty good." W1-L5 values stay
 - [x] Mr. Scott ran S-13 (Nov 28): AI Studio audited every start path and found no bug; set W1-L2 Normal 0.80; lint and build pass. Sync pending
 - [x] Claude checked the S-13 sync (Nov 28: only the w1-l2 line and the session log). Then tested the Cinder Imp idea in the real Lab code (Test 11, Run 3): Cinder Imps were not the cause. World 2 health was never tuned (1.0 against World 1's 0.40). Honest resists, balance 0.25 and 440 start crystals on W2-L4 and W2-L5 make every World 2 target cell green or yellow. Wrote S-14, S-15, S-16
-- [ ] Mr. Scott runs S-14, S-15, S-16 in order (sync after each), runs the Lab on World 2, pastes the results to Claude, and plays W2-L1 and W2-L4 on Hard with Fluent
-- [ ] Claude checks the three syncs and the pasted Lab run against Run 3
+- [ ] Mr. Scott runs S-14, S-15, S-16, S-17 in order (sync after each; S-17: words read during a wave count toward the next wave, decided Nov 28 after his son won Expert easily by reading during waves), runs the Lab on World 2, pastes the results to Claude, and plays W2-L1 and W2-L4 on Hard with Fluent
+- [ ] Claude checks the four syncs and the pasted Lab run against Run 3
 - [ ] Optional: W2-L4 Normal Fluent check
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
 - [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level

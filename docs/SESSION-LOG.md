@@ -27,7 +27,8 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - Ran the Studio's own Balance Lab code headlessly on a scratch copy (new tool `tools/studio-tests/lab_variant.ts`); baseline matched Run 2 exactly.
 - Found Cinder Imps were not the cause of World 2 losses. World 2 creature health was never tuned. Results saved as Run 3 and Test 11.
 - Wrote S-14 (World 2 balance 0.25, 440 start crystals on W2-L4 and W2-L5), S-15 (Cinder Imps match the briefing), S-16 (Lab suggestion floor 0.10).
-- Next up: Mr. Scott runs S-14, S-15, S-16 and the World 2 Lab run. Then a Sonnet chat checks them.
+- Found words read during a wave pay crystals without counting toward the next wave, so fast readers out-earn the Lab (his son won Expert easily). Mr. Scott chose Claude's fix: in-wave words count toward the next wave, full pay kept. Wrote S-17.
+- Next up: Mr. Scott runs S-14 to S-17 and the World 2 Lab run. Then a Sonnet chat checks them.
 
 ## Session 35: November 27, 2026 (S-11 tested)
 

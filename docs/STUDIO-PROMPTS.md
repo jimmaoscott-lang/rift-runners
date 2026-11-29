@@ -20,6 +20,48 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-17: Words read during a wave count toward the next wave
+
+Status: ready (run after S-16)
+Goes with: CHECKLIST Step 5b; Mr. Scott's decision Nov 28
+
+Why: words read during a wave pay full crystals but do not bring the next wave closer, so a fast reader earns far more per wave than the Balance Lab assumes (the Lab models only the words read between waves). Mr. Scott's son won Expert easily this way. With this change, every word still pays in full, crystals per wave stay what the Lab expects, and a fast reader simply gets the next wave sooner.
+
+PASTE INTO AI STUDIO:
+
+```
+Task: let words read during a wave count toward the next wave. Do only this task.
+
+Files: src/game/CanvasBattleEngine.ts, and src/components/BattleHUD.tsx only if the wave chip needs it. Leave everything else alone.
+
+1. Add a private counter wordsBankedInWave (starts at 0). While phase is 'wave', every word that would count toward wordsUntilWave between waves (use the exact same rule as the existing code that does this.wordsForgedInWait += 1) adds 1 to wordsBankedInWave, up to a cap of getWordsPerWave(). Words past the cap still pay crystals and everything else as they do now; they just do not bank. Do not start a wave from inside a wave.
+2. Every word keeps paying exactly what it pays now, during waves and between waves: crystals, Mega Forge, hero power charge, Rift Lock and mastery credit. Do not reduce any payout.
+3. At both places where a cleared wave goes to phase 'between' (the normal wave clear and the bonus wave clear), replace the reset with:
+   this.wordsForgedInWait = this.wordsBankedInWave;
+   this.wordsUntilWave = Math.max(0, this.getWordsPerWave() - this.wordsBankedInWave);
+   this.wordsBankedInWave = 0;
+   Keep the wave bonus crystals and the toast as they are.
+4. If wordsUntilWave is 0 after step 3, the next wave starts on its own after 3 seconds. Show this toast at the moment of the wave clear: "Next wave words already read! Wave {n} starts in 3 seconds." where {n} is the next wave number. The 3 seconds run on game time: they stop while the game is paused, while the miss instruction card is up, and during Time Freeze, and they follow 2x speed. Students can still build, upgrade and use the Send button during those 3 seconds. If the next wave is the Final Wave, use the same rule.
+5. Reset wordsBankedInWave to 0 when a battle starts, when the final wave is cleared, and in startBonusSurge.
+6. During a wave, the wave chip in BattleHUD shows the countdown for the next wave the same way it does between waves (for example "W4 · 5w"), going down as words are banked. Only change BattleHUD if it does not already show this.
+7. Keep working exactly as now: the Wave 3s and Fluent playtest buttons (still in Teacher Mode only), speech checking, tap mode, voices, Spanish supports, save data, difficulty and dials, the Balance Lab (src/balance/ stays untouched), Expert grace and the miss instruction card.
+8. Housekeeping: run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-17: words read during a wave count toward the next wave (3 second start when already read)". Add this line to the Mr. Scott's decisions list in BUILD.md: "Words read during a wave count toward the next wave; every word still pays in full. A fast reader gets the next wave sooner instead of extra crystals per wave. (Nov 28)"
+```
+
+Done when (Mr. Scott checks):
+1. Play a World 1 level, keep reading during wave 1: the wave chip counts down during the wave, and after the wave clears, the toast says the next wave starts in 3 seconds and it does.
+2. Read nothing during a wave: after it clears, you still need the usual words before the next wave.
+3. Teacher Mode, Wave 3s button on an Expert level: it should no longer feel like an easy win.
+4. Your son replays an Expert level reading as fast as he can: still winnable, but hard.
+5. Sync to GitHub.
+
+CLAUDE TESTS AFTER:
+- git diff: only CanvasBattleEngine.ts (and BattleHUD.tsx if needed), BUILD.md and the session log.
+- Read the banking code: cap at one wave of words, payouts unchanged, 3 second start uses game time.
+- Headless play: read during a wave and check the next wave starts 3 seconds after the clear.
+
+---
+
 ## S-14: World 2 creature health and start crystals
 
 Status: ready
