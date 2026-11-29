@@ -1,0 +1,35 @@
+--- /home/claude/src/rift-runners-studio/src/balance/bot.ts	2026-11-29 11:31:31.059083575 -0600
++++ balance/bot.ts	2026-11-29 11:36:51.934798279 -0600
+@@ -853,7 +853,13 @@
+     total += level.waveEvery * (perWord + megaBonus);
+     if (w > 0) {
+       // Previous wave bonus + kill crystals estimate
+-      total += 15 + w * 5 + 75;
++      if (process.env.KILLEST) {
++        const prev = level.waves[Math.min(w - 1, level.waves.length - 1)];
++        let sh = 0; for (const g of prev.groups) sh += g.count * (CREATURES[g.type].shards || 0);
++        total += 15 + w * 5 + sh * 0.9;
++      } else {
++        total += 15 + w * 5 + 75;
++      }
+     }
+   }
+   if (waveNum >= 4) {
+@@ -953,7 +959,7 @@
+   const archetypeRoll = rng();
+   const maxTowers = Math.min(
+     towerSpots.length + trailSpots.length,
+-    archetypeRoll < 0.35 ? 8 : archetypeRoll < 0.78 ? 10 : 12
++    (archetypeRoll < 0.35 ? 8 : archetypeRoll < 0.78 ? 10 : 12) + Number(process.env.EXTRA_TOWERS || 0)
+   );
+ 
+   let plannedSpent = 0;
+@@ -1088,7 +1094,7 @@
+     // 5. After missing counters are owned, spend remaining wave budget on upgrades first,
+     //    then complementary towers (more DPS counters or non-resisted slow/hold support).
+     let safety = 0;
+-    while (plannedSpent < waveBudget - 45 && safety < 6) {
++    while (plannedSpent < waveBudget - 45 && safety < Number(process.env.SAFETY || 6)) {
+       safety += 1;
+       const upgradeable = ownedByWave().filter((g) => {
+         if (g.lv2Wave === null) return true;

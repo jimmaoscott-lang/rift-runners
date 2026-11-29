@@ -4,6 +4,40 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 19: Why the Lab robot cannot win World 3 (November 29, 2026)
+
+Studio commit 031949b. Studio repo only read. All experiments ran on a scratch copy of the Studio's own Lab code (scripts and patches in `tools/studio-tests/w3-lab-probe/`). Evidence used: Test 18's fair win (Mr. Scott: it took about 10 to 12 attempts), Tests 13, 16, 17 and the crystal correction.
+
+**Answer: the robot plays a different game than a real player, in two ways. The cause is found with high confidence. Both are Lab faults; neither is in the game students play.**
+
+1. **The robot never reads during a wave (high confidence).** The Lab code says so in a comment: "Pre-wave reading round (no reading during waves)". In the real game, a word read during a wave pays crystals right away, charges hero powers, counts toward the next wave, and words past the 7 still pay in full. So a real player can buy and upgrade in the middle of a wave. In World 1 and 2 the robot won anyway. World 3 wave 1 and 2 are too big for the 520 start crystals plus 7 words, so the robot dies there.
+   - Robot as it is now, W3-L2 Expert, perfect reader: 0 wins; the top 20 plans die in wave 2 or wave 4.
+   - Same robot reading one word every 6 to 10 seconds during waves and buying mid-wave: waves 1 to 6 lose 0 to 3 Anchor.
+   - This matches real play: Mr. Scott's losses (Tests 16, 17) were decided in waves 1 and 2, and his son's easy W2-L4 Expert win came from reading during waves (Test 12).
+2. **The robot stops spending (high confidence).** Its plans are made before the level from a budget guess that counts only 75 kill crystals per wave. In World 3 kills pay 200 to 600 per wave. The robot reaches the Final Wave with 1,000 to 2,600 crystals unspent and loses all its Anchor there. Mr. Scott's win (Test 18) ended with 5 Rails, a Tesla, a Snare and 2 Archers, and 607 left after the Final Wave.
+
+| W3-L2 Expert, perfect reader (robot runs) | Top 20 plans |
+|---|---|
+| Lab as it is now | 0 win (die wave 2 or 4) |
+| Spends leftover crystals, no reading in waves | 0 win (die wave 2 to 5) |
+| Reads in waves (every 6 s), buys mid-wave, plans as now | 0 win (die Final Wave, about 2,200 crystals unspent) |
+| Reads in waves (every 10 s), buys mid-wave, spends leftover, better budget | 20 of 20 win |
+| Same, reading every 15 s | 9 of 20 win |
+
+Other checks:
+- Creature health, speed, the Gale Wraith wind dash, and the path speed in the Lab match the game code line for line. Those are not the cause.
+- W3-L1 Hard at 80% with both fixes: 20 of 20 top plans win.
+- W1-L1 Expert and W2-L4 Expert still win with both fixes and get easier (W2-L4 all-plan win rate 52% to 80%). The Lab's green and red marks compare every level to W1-L1, so W1-L1's targets must be measured again with the new robot.
+
+Not settled (lower confidence, for after the fix):
+- How fast students read during a wave. The Lab result swings with it (10 s per word wins, 15 s per word wins half). Claude guessed 6 to 15 seconds.
+- W3-L2 **Hard** at 80% still loses in waves 2 to 4 even with both fixes at 10 s per word. In World 3, Hard creatures are almost as tough as Expert (health 0.92 x 0.49 = 0.45 against 1.0 x 0.43 = 0.43), with less reading income. This may be a real difficulty problem. Check with the fixed Lab before changing anything.
+- The robot searches with perfect knowledge of every wave, so a robot win is easier than a human win. Mr. Scott needed 10 to 12 tries, which fits "very difficult, always a path" on Expert, but one player is not enough to judge.
+
+Fix: S-23 (on hold until after the Dec 2 meeting, Lab only, no game change).
+
+---
+
 ## Test 16: Mr. Scott's W3-L2 Expert replays (November 29, 2026)
 
 Real play on the live game, Builder Mode on (dial settings not confirmed). Read from his screenshots and notes. Claude did not play these. Use for the World 3 Lab robot problem (Test 13).
@@ -38,7 +72,7 @@ One screenshot from the live game, sent with no note. It shows Expert, all three
 
 **Confirmed by Mr. Scott (Nov 29): this was a fair run.** W3-L2 Expert can be won, so a Lab robot that wins 0% (Test 13) is more likely at fault. That is not proven, and one win after earlier tries does not show how hard the level is for other players. This fair win replaces the doubtful earlier win as evidence.
 
-**Not known:** how many restarts came first and whether a Golem was used earlier in the run.
+**Not known:** whether a Golem was used earlier in the run. Mr. Scott (Nov 29): the win took him about 10 to 12 attempts to figure out.
 
 ---
 

@@ -20,6 +20,43 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-23: Lab robot reads during waves and spends its crystals
+
+Status: on hold until after the Dec 2 meeting (Mr. Scott: no game changes before then). Then ready.
+Goes with: CHECKLIST Step 8 (World 3 Lab robot); Test 19
+
+Why: the Lab robot reads only between waves and stops spending, so it loses every World 3 Hard and Expert cell while real players win (Test 19). This changes only the Builder Mode Balance Lab. Students and teachers never see it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-23: fix two ways the Balance Lab robot plays differently from a real player. Do only this task.
+
+Files to change: src/balance/sim.ts, src/balance/bot.ts, src/balance/labRunner.ts, src/balance/labTypes.ts, src/components/BalanceLabScreen.tsx, docs/SESSION-LOG.md.
+Leave alone: everything the game uses (CanvasBattleEngine.ts, RuneForgePanel.tsx, level data, creatures, defenders, costs, balance numbers, waves, words, speech, voices, Spanish supports, difficulty settings, save data).
+
+1. Reading during waves. Today sim.ts run() reads all words before the wave ("no reading during waves"). Add a Lab setting "Reading during waves" with choices Off, every 15 s, every 10 s, every 6 s. Default: every 10 s. While a wave runs, the robot reads one word at that pace, with the same accuracy, pay, Mega Forge streak, lock filling and hero power charge as a word read before the wave. Follow the game's rule in CanvasBattleEngine.onWordRead: words read during a wave count toward the next wave's words, up to getWordsPerWave(); words past that still pay in full. Before the next wave, the robot reads only the words still needed.
+2. Buying during waves. When "Reading during waves" is on, the robot buys its next planned build or upgrade as soon as it can pay, during the wave, in plan order.
+3. Spend leftover crystals. Before every wave, after the planned buys, the robot spends what is left on the cheapest upgrade of a defender it owns (level 2, then level 3, then the specialization the plan picked, else the Lab's smart choice). It never keeps more crystals than the cheapest upgrade costs, unless nothing is left to upgrade.
+4. Better budget guess. In bot.ts estimateCumulativeBudgetAtWave, replace the flat 75 kill crystals per wave with 0.9 times the shards of every creature in the wave before it. Raise the plan size limits: maxTowers gets 4 more in each style (12, 14, 16), and the spend loop may take up to 14 steps per wave instead of 6.
+5. Off must match today. With "Reading during waves" Off and leftover spending off, results must be the same as before this task. Add a second switch "Spend leftover" (default On) so this can be checked.
+6. W1-L1 targets. The green, yellow and red marks compare every level to W1-L1 measured by the same robot. Measure W1-L1 again with the current settings and use those as the targets (the same way custom dials already recompute them). Show the measured targets in the Copy results text.
+7. The Copy results header must list both settings, for example "Reading during waves: every 10 s. Spend leftover: On."
+8. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-23: Lab robot reads during waves and spends leftover crystals". Add to the Mr. Scott's decisions list in BUILD.md: "The Balance Lab robot reads and buys during waves and spends leftover crystals, like a real player. (Nov 29)"
+```
+
+Done when (Mr. Scott checks, after syncing):
+1. Builder Mode, Balance Lab: both new settings show. Run W3-L2 with the defaults.
+2. Expert at 100% wins some runs (today it wins 0).
+3. Click Copy results and paste them to Claude.
+
+CLAUDE TESTS AFTER:
+- Only the listed files changed; nothing the game uses changed.
+- Off plus Spend leftover off gives the same numbers as Test 13 (W3) and Run 4 (W2).
+- W3-L2 Expert at 100% with defaults is close to Test 19 (top plans win); compare W3-L2 Hard at 80%.
+
+---
+
 ## S-22: Re-record three wrong sounds (chib, grem, wh)
 
 Status: tested (031949b, Nov 29; voices accepted by Mr. Scott, no more re-records)
