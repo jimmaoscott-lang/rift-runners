@@ -1,5 +1,5 @@
 --- /home/claude/src/rift-runners-studio/src/balance/sim.ts	2026-11-29 11:31:31.061946422 -0600
-+++ balance/sim.ts	2026-11-29 11:48:54.643653404 -0600
++++ balance/sim.ts	2026-11-29 12:37:10.406017695 -0600
 @@ -845,8 +845,10 @@
      return Math.min(0.95, this.accuracy + this.wave * 0.05);
    }
@@ -13,7 +13,15 @@
      const curAccuracy = this.getCurrentReadingAccuracy();
      let readingCrystals = 0;
      let lockCrystals = 0;
-@@ -2113,10 +2115,28 @@
+@@ -1395,6 +1397,7 @@
+ 
+   private maybeCastHeroPowers(): void {
+     if (!this.useHeroPowers || this.creatures.length === 0) return;
++    if (process.env.SAVEPOWERS && !this.finalWave && !this.bonusActive) return;
+ 
+     const rallyReady =
+       this.powers.rally >= HERO_POWERS.rally.charge && this.rallyTimer <= 0;
+@@ -2113,10 +2116,28 @@
        const anchorBeforeWave = this.anchor;
  
        // 1. Pre-wave reading round (no reading during waves)
@@ -43,7 +51,7 @@
  
        // 3. Start wave and run fixed-step combat loop until cleared or anchor falls
        this.startNextWave();
-@@ -2126,9 +2146,23 @@
+@@ -2126,9 +2147,23 @@
  
        let tickStatus: 'running' | 'wave_cleared' | 'anchor_fell' = 'running';
        let elapsed = 0;
@@ -67,7 +75,7 @@
        }
  
        let waveBonusAwarded = 0;
-@@ -2286,3 +2320,4 @@
+@@ -2286,3 +2321,4 @@
  export function simulateBattle(input: SimInput): SimResult {
    return new HeadlessBattleSim(input).run();
  }

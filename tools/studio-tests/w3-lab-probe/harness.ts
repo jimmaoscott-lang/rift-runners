@@ -5,6 +5,7 @@ const cb: any = new Proxy({}, { get: () => noop });
 let E: any = null;
 (window as any).H = {
   make(levelId: string, diff: string) {
+    this.streak = 0;
     if (E) E.dispose();
     E = new (CanvasBattleEngine as any)(document.getElementById('c'), LEVELS[levelId], cb, diff);
     E.setPaused(true);
@@ -23,8 +24,10 @@ let E: any = null;
     const before = E.crystals; E.selectedDef = d; E.upgradeSelected(spec); E.selectedDef = null;
     return E.crystals < before ? 'ok' : 'poor';
   },
-  fluent() { // what the Fluent button does in App.tsx (7 clean spoken words)
-    E.grantCrystals(140); E.onSimulatedRound(7, E.locksReady, []);
+  streak: 0,
+  fluent() { // what the Fluent button does (RuneForgePanel computeSimRound): 7 clean words, Mega Forge every 8
+    const t = this.streak + 7; const megas = Math.floor(t / 8); this.streak = t % 8;
+    const c = 140 + megas * 115; E.grantCrystals(c); E.onSimulatedRound(7, E.locksReady, []); return c;
   },
   grant(n: number) { E.grantCrystals(n); },
   setLocks(v: boolean) { E.setLocksReady(v); },

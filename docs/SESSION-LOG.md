@@ -27,6 +27,7 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - Played the same openings in the real game engine (headless) and the Lab: wave 1 losses match. The Lab's fighting is right; the robot's choices are the fault (no buying during waves, no Rail openings, unspent crystals).
 - Copying his method, the Lab wins W3-L2 Expert in 3 of 500 variations. Most die in wave 2; flagged as a possible wall for Normal and Hard.
 - Rewrote S-23 (Lab only), on hold until after Dec 2. No game changes.
+- Test 20: Mr. Scott's second W3-L2 Expert win (Anchor 17) replayed in the real game (matched his screenshots) and the Lab. Found two more robot gaps: new towers always bought ahead of upgrades, and powers fired as soon as charged. The Final Wave swings 8 to 20 Anchor for his army in both. S-23 updated.
 - Next: after Dec 2, run S-23 (Sonnet can test it).
 
 ---

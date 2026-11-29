@@ -4,6 +4,42 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 20: Mr. Scott's second W3-L2 Expert win, replayed in the real game and the Lab (November 29, 2026)
+
+From 14 screenshots, Builder Mode on, Expert. Locks cleared before wave 1, Fluent before every wave, no reading during waves, towers bought during waves with kill crystals. **Won with Anchor 17/20; all 3 lost in wave 1.** Rally and Meteor were charged from wave 3 and saved for the Final Wave; Freeze was never used.
+
+**His build, in order** (map spots as u, v; checked against a screenshot of the real game):
+1. Rail at 0.371, 0.429 (below the first stretch), straight to Piercing Rail, Strong. Archer at 0.624, 0.618 (inside the lower S bend).
+2. During wave 1: Archer to level 2, then 3. Then Rail 2 at 0.535, 0.372 (inside the top bend).
+3. Archer to Volley Tower; Rail 2 to Piercing Rail, Strong.
+4. Rail 3 at 0.313, 0.290 (above the trail by the Rift) to Shatter Coil, Strong. Archer 2 at 0.733, 0.668 (by the Anchor), to Volley Tower.
+5. Rail 4 at 0.173, 0.403 (at the Rift mouth) to Piercing Rail. Gravity Snare on the trail at 0.453, 0.309, to Singularity Well.
+6. Rail 5 at 0.624, 0.385 (right side of the top bend) to Piercing Rail.
+7. Final Wave: second Snare on the trail at 0.641, 0.221 (level 1) and a Tesla Spire (level 3) at 0.696, 0.661.
+
+The shape: every Rail sits along the first two passes of the trail near the Rift, where its long range covers the trail twice; both Archers (Volley) guard the last stretch before the Anchor; the Snares sit on the trail between the Rails.
+
+**Replayed in the real game engine (headless, his order, Fluent including Mega Forge):** after wave 1, Anchor 17 and 94 crystals, the same as his second screenshot. Wins with Anchor 13 to 15 (3 runs).
+
+**Replayed in the Lab with the same build and order:**
+
+| Lab version | Wave 1 lost | Final Wave lost | Result (3 seeds) |
+|---|---|---|---|
+| As it is | 7 to 9 | 11 to 12 | 1 win |
+| Buys during waves | 7 to 9 | 11 to 12 | 1 win |
+| Buys during waves, upgrades allowed ahead of the next new tower | 4 | 11 to 16 | 1 win |
+| Same, powers saved for the Final Wave | 4 | 11 to 16 | 2 wins (Anchor 4, 5) |
+
+**Final Wave, his full army from the start, no other changes:** real game loses 10 or 19; Lab loses 10 to 20. With Rally, Meteor and Freeze fired at 4, 8, 15 or 25 seconds the real game still loses 8 to 17. So the Lab's Final Wave matches the real game. He lost 0, which no bot run did; aiming Meteor by hand is the likely difference (bots drop it at a default spot).
+
+**What this adds to Test 19 (high confidence):**
+1. **The Lab's buy list puts every new tower ahead of every upgrade in the same wave.** He upgraded his Archer during wave 1 while saving for Rail 2; the Lab waited for the Rail. Fixing that cut wave 1 losses from 7 to 9 down to 4.
+2. **The robot never tries his layout:** Rails along the first two passes near the Rift, Volley Archers by the Anchor, Snares on the trail between.
+3. **The robot fires powers as soon as they charge.** He saves them for the Final Wave. Small gain in the Lab.
+4. **The Final Wave decides Expert and swings 8 to 20 Anchor** even for his army. That fits "very difficult"; it also means Expert results will depend on hand-aimed powers that no robot copies.
+
+---
+
 ## Test 19: Why the Lab robot cannot win World 3 (November 29, 2026, corrected the same day)
 
 Studio commit 031949b. Studio repo only read. Experiments ran on a scratch copy of the Studio's own code: the Lab sim, the Lab robot, and the real game engine (CanvasBattleEngine) driven in headless Chrome. Scripts and patches: `tools/studio-tests/w3-lab-probe/`.
