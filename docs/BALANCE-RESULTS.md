@@ -1,6 +1,17 @@
 # Balance Lab Results
 
-## Fixed targets, proposed by Claude (November 29, 2026; waiting on Mr. Scott)
+## Difficulty ramp, proposed by Claude (November 29, 2026; waiting on Mr. Scott)
+
+40 levels (8 worlds, 5 levels each in the Studio). Target is the Lab robot's average Anchor left; the robot should still win 90 to 100% of games on every difficulty. Lower Anchor means harder.
+
+- Sawtooth: each level in a world is a bit harder; each new world starts easier than the last world's Level 5 but harder than its Level 1.
+- Easy: flat, 95% on every level (green 90 to 100).
+- Normal: starts 95, minus 0.5 per level and 0.5 per world (World 8 Level 5: 89.5).
+- Hard: starts 92, minus 1.5 per level and 1.5 per world (W8-L5: 75.5).
+- Expert: starts 86, minus 1.5 per level and 1.5 per world (W3-L2: 81.5, near today's 78; W8-L5: 69.5).
+- Grades: green within 5 points of the level's target, yellow within 10, red beyond, or under 90% wins.
+
+## Fixed targets, proposed by Claude (replaced by the ramp above) (November 29, 2026; waiting on Mr. Scott)
 
 Replaces comparing every level to W1-L1. The robot tests many plans and reports its best, so its wins stay near 100% on every difficulty; Anchor left separates them. Every Expert level aims at W3-L2 Expert (100%W / 78%A), per Mr. Scott's clarification.
 
