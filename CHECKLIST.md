@@ -111,8 +111,8 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Claude checked the Run 2 results: W1-L3 green, W1-L4 fine. Found W1-L5 starts with 520 crystals in real play (Lab uses 440), and Mr. Scott found W1-L5 too easy. Wrote S-13 (start crystals bug, W1-L2 Normal 0.80)
 - [x] S-12 synced (Nov 28, 18:13); Claude checked the diff: only the World 1 values changed, and no code gives W1-L5 520 crystals. The 520 was most likely 440 plus crystals from words read before wave 1
 - [x] Mr. Scott played W1-L5 Hard with Fluent (Nov 28): won, 100% first try, 6 waves, Anchor 19/20, one creature slipped through early, final push reached his last golem by the rift. "Pretty good." W1-L5 values stay
-- [ ] Mr. Scott runs S-13 (now mainly the W1-L2 Normal 0.80 change; the bug check should report no bug) and syncs
-- [ ] Claude checks S-13. Then the World 2 creature fix: Cinder Imps resist slow (85%) and fire (65%), are fast, and come 12 to 32 at a time; the Lab says W2-L2, W2-L4, W2-L5 and W3-L1 need wave or creature changes, not just numbers (Opus). Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
+- [x] Mr. Scott ran S-13 (Nov 28): AI Studio audited every start path and found no bug; set W1-L2 Normal 0.80; lint and build pass. Sync pending
+- [ ] Claude checks the S-13 sync (git diff: only the w1-l2 balance line and the session log). Then the World 2 creature fix: Cinder Imps resist slow (85%) and fire (65%), are fast, and come 12 to 32 at a time; the Lab says W2-L2, W2-L4, W2-L5 and W3-L1 need wave or creature changes, not just numbers (Opus). Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
 - [ ] Optional: W2-L4 Normal Fluent check
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
 - [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level

@@ -22,7 +22,7 @@ CLAUDE TESTS AFTER:
 
 ## S-13: W1-L5 start crystals bug, W1-L2 Normal nudge
 
-Status: ready
+Status: built (Nov 28: no bug found, 520 came from words read before wave 1; W1-L2 Normal 0.80 set; sync pending)
 Goes with: CHECKLIST Step 5b; docs/BALANCE-RESULTS.md Run 2
 
 Why: after S-12, Mr. Scott played W1-L5 and started with 520 crystals, but S-12 set W1-L5 startCrystals to 440 and the Lab ran it at 440 (Run 2 header). 520 is W3-L1's test value, so some code is likely giving W1-L5 (or every level) the wrong start. S-12 never reached GitHub (account was down), so Claude cannot see the code; AI Studio must find the cause. W1-L5 cannot be judged until real play matches the Lab. Also W1-L2 Normal @ 60% stays red (72% Anchor) in both runs, so it gets a small step down (0.80, not the Lab's 0.40).
