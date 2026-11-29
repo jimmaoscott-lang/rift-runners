@@ -118,7 +118,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] S-16 synced and checked (Studio commit 6f95025, Nov 28)
 - [x] S-17 synced; Claude read the code, lint and build pass (a6f92b9, Nov 28)
 - [ ] Expert too easy for a fast perfect reader (W2-L4): Golem and Spike limits (S-18), Lab models extra words, retune Expert (Opus)
-- [ ] Mr. Scott runs S-19 (Kill box robot), syncs, runs all levels with it and pastes the results; decide the kill box fix before retuning (Opus)
+- [x] Decision (Mr. Scott, Nov 28): balance is good enough for now, even if his son (a hardcore gamer who still found it fun) keeps winning. S-18 parked, S-19 on hold, kill box fix and Expert retune set aside. Next: Step 8, new levels. This replaces the open Expert item above and the remaining Step 5b items
 - [ ] Optional: W2-L4 Normal Fluent check
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
 - [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level
@@ -131,7 +131,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [ ] Teacher report with a simple progress graph (Copy Teacher Note already exists; check it against the IEP note format)
 - [ ] Creature intel cards that fade audio by world (ARSENAL.md)
 
-### Step 8. More worlds
+### Step 8. More worlds  (NEXT, Mr. Scott Nov 28; start with World 3 Level 2, Opus)
 - [ ] Claude picks the reading skills for World 3 Levels 2 to 5 and Worlds 4 to 8 from DESIGN.md, writes the word lists, and checks them before AI Studio builds each level (Opus)
 - [ ] Plan the World 2 patterns the Studio build skipped (ng, nk, tch, floss ff ll ss, three-letter blends, other l and r blends): extra World 2 levels or review in World 3 (Opus; Test 9 problem 6)
 

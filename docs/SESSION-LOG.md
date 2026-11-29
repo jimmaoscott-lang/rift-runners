@@ -21,6 +21,12 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 39: November 28, 2026 (balance accepted, new levels next)
+
+- Mr. Scott played W3-L1. Claude read his report as: the kill box did not work as well there (his message said "did work as well", and he added that it may only be that world where it works so well).
+- He decided to leave S-18 alone and build more levels. The balance is good enough even if his son keeps winning; his son still found it fun, difficulty will ramp up, and it is a long game. S-19 set on hold.
+- Next up (Opus): Step 8. World 3 Level 2 reading skill and word list, checked with the word tools, then the AI Studio prompt. Run the Lab on each new level.
+
 ## Session 38: November 28, 2026 (Mr. Scott's kill box, S-19 written)
 
 - Mr. Scott: one Golem in front of the bridge plus Tesla Spires and Ember Cannons along the road, built as fast as possible, should beat nearly every level, with little need to read between waves. Not yet tested by Claude.

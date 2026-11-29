@@ -22,7 +22,7 @@ CLAUDE TESTS AFTER:
 
 ## S-19: Kill box robot in the Balance Lab
 
-Status: ready
+Status: on hold (Mr. Scott, Nov 28). Do not run unless he asks.
 Goes with: CHECKLIST Step 5b; Mr. Scott's report Nov 28
 
 Why: Mr. Scott beat W1-L5 without losing any Anchor using one Golem in front of the bridge and about 4 Tesla Spires and 4 Ember Cannons (difficulty not stated). He expects this to work on nearly every level. The Lab robot clusters defenders in most random plans but does not follow this recipe, and it buys only between waves.
@@ -59,7 +59,7 @@ CLAUDE TESTS AFTER:
 
 ## S-18: Limit trail defenders
 
-Status: given in chat; not seen on GitHub (ask Mr. Scott whether he ran it). Its limits do not stop a one-Golem kill box unless the Golem sits in the first 25 percent of the trail.
+Status: parked (Mr. Scott, Nov 28). Do not run unless he asks.
 
 Rules: at most 2 Stone Golems and 2 Spike Pits; no Golem, Spike Pit or Gravity Snare in the first 25 percent of the trail from the Rift; the Lab follows the same rules. Full prompt text was given in chat.
 
