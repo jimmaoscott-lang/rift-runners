@@ -1,5 +1,92 @@
 # Balance Lab Results
 
+## Fixed targets, proposed by Claude (November 29, 2026; waiting on Mr. Scott)
+
+Replaces comparing every level to W1-L1. The robot tests many plans and reports its best, so its wins stay near 100% on every difficulty; Anchor left separates them. Expert never goes past the ceiling (W3-L2 Expert, 100%W / 78%A).
+
+| Difficulty | Robot reads | Wins | Anchor left |
+|---|---|---|---|
+| Easy | 40% | 100% | 90 to 100% |
+| Normal | 60% | 100% | 85 to 100% |
+| Hard | 80% | 90 to 100% | 80 to 92% |
+| Expert | 100% | 100% | 78 to 88% |
+
+Grades: G inside the range, Y within 10 points of it, R beyond (or Expert past the ceiling). Scored with tools/studio-tests/regrade_targets.py on the S-23 run below:
+
+```
+W1-L1
+  Easy    100%W  100%A  [G] 
+  Normal  100%W  100%A  [G] 
+  Hard     90%W   85%A  [G] 
+  Expert  100%W   95%A  [Y] too easy
+
+W1-L2
+  Easy    100%W  100%A  [G] 
+  Normal  100%W   93%A  [G] 
+  Hard    100%W   96%A  [Y] too easy
+  Expert  100%W   99%A  [R] too easy
+
+W1-L3
+  Easy    100%W   97%A  [G] 
+  Normal  100%W  100%A  [G] 
+  Hard    100%W   99%A  [Y] too easy
+  Expert  100%W   92%A  [Y] too easy
+
+W1-L4
+  Easy    100%W   96%A  [G] 
+  Normal  100%W   93%A  [G] 
+  Hard    100%W   93%A  [Y] too easy
+  Expert  100%W  100%A  [R] too easy
+
+W1-L5
+  Easy    100%W  100%A  [G] 
+  Normal  100%W  100%A  [G] 
+  Hard    100%W   86%A  [G] 
+  Expert  100%W   99%A  [R] too easy
+
+W2-L1
+  Easy    100%W  100%A  [G] 
+  Normal  100%W  100%A  [G] 
+  Hard    100%W   99%A  [Y] too easy
+  Expert  100%W  100%A  [R] too easy
+
+W2-L2
+  Easy    100%W   96%A  [G] 
+  Normal  100%W   99%A  [G] 
+  Hard    100%W   99%A  [Y] too easy
+  Expert  100%W   99%A  [R] too easy
+
+W2-L3
+  Easy    100%W  100%A  [G] 
+  Normal  100%W   97%A  [G] 
+  Hard    100%W  100%A  [Y] too easy
+  Expert  100%W   99%A  [R] too easy
+
+W2-L4
+  Easy    100%W  100%A  [G] 
+  Normal  100%W  100%A  [G] 
+  Hard    100%W   98%A  [Y] too easy
+  Expert  100%W   99%A  [R] too easy
+
+W2-L5
+  Easy    100%W   99%A  [G] 
+  Normal  100%W  100%A  [G] 
+  Hard    100%W   99%A  [Y] too easy
+  Expert  100%W   92%A  [Y] too easy
+
+W3-L1
+  Easy    100%W   98%A  [G] 
+  Normal  100%W   99%A  [G] 
+  Hard     50%W   38%A  [R] too hard
+  Expert   80%W   56%A  [R] too hard (past ceiling)
+
+W3-L2
+  Easy     50%W   50%A  [R] too hard
+  Normal  100%W   90%A  [G] 
+  Hard     50%W   36%A  [R] too hard
+  Expert  100%W   78%A  [G] 
+```
+
 ## Run after S-23 (Robot: Plays like Mr. Scott), November 29, 2026
 
 Pasted by Mr. Scott from Builder Mode, Balance Lab, Copy results. Built at 324e92d.
