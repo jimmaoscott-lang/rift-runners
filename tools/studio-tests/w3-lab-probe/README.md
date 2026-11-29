@@ -14,3 +14,8 @@ Switches (environment variables, all off by default, so off matches the real Lab
 - `KILLEST=1` bot budget counts kill crystals from the previous wave's real creature shards (0.9 of them) instead of a flat 75
 - `EXTRA_TOWERS=4`, `SAFETY=14` bigger plans
 - `SPENDALL=all` before every wave, spend leftover crystals on the cheapest upgrade (`final` = only before the Final Wave)
+- `MIDBUY_KILLS=1` robot buys planned items during the wave every 0.5 s with whatever crystals it has (Mr. Scott's method; no reading during waves)
+
+Mr. Scott's method: `MIDBUY_KILLS=1 SPENDALL=all npx tsx ../w3/greedy2.ts w3-l2 expert 500`
+
+Real game engine check (headless Chrome): copy `harness.html` to the scratch root and `harness.ts` to scratch `src/`, run `DISABLE_HMR=true npx vite --port 5199` there, then `python3 -I real.py w1b.js`. Compare with `npx tsx ../w3/w1b_sim.ts`.

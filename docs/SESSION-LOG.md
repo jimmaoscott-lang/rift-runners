@@ -23,9 +23,10 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ## Session 46: November 29, 2026 (World 3 Lab robot)
 
-- Test 19 (Opus). Ran the Studio's own Lab code on a scratch copy. The robot never reads during waves and stops spending its crystals. Fixing both lets it win W3-L2 Expert and W3-L1 Hard. Creature stats, wind dash and path speed match the game.
-- Mr. Scott: the Test 18 win took about 10 to 12 attempts.
-- Wrote S-23 (Lab only), on hold until after Dec 2. No game changes. Probe scripts in tools/studio-tests/w3-lab-probe/.
+- Test 19 (Opus). First answer blamed reading during waves; Mr. Scott corrected it (he used Fluent and bought during waves with kill crystals). Corrected the same session.
+- Played the same openings in the real game engine (headless) and the Lab: wave 1 losses match. The Lab's fighting is right; the robot's choices are the fault (no buying during waves, no Rail openings, unspent crystals).
+- Copying his method, the Lab wins W3-L2 Expert in 3 of 500 variations. Most die in wave 2; flagged as a possible wall for Normal and Hard.
+- Rewrote S-23 (Lab only), on hold until after Dec 2. No game changes.
 - Next: after Dec 2, run S-23 (Sonnet can test it).
 
 ---

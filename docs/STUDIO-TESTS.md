@@ -4,37 +4,44 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
-## Test 19: Why the Lab robot cannot win World 3 (November 29, 2026)
+## Test 19: Why the Lab robot cannot win World 3 (November 29, 2026, corrected the same day)
 
-Studio commit 031949b. Studio repo only read. All experiments ran on a scratch copy of the Studio's own Lab code (scripts and patches in `tools/studio-tests/w3-lab-probe/`). Evidence used: Test 18's fair win (Mr. Scott: it took about 10 to 12 attempts), Tests 13, 16, 17 and the crystal correction.
+Studio commit 031949b. Studio repo only read. Experiments ran on a scratch copy of the Studio's own code: the Lab sim, the Lab robot, and the real game engine (CanvasBattleEngine) driven in headless Chrome. Scripts and patches: `tools/studio-tests/w3-lab-probe/`.
 
-**Answer: the robot plays a different game than a real player, in two ways. The cause is found with high confidence. Both are Lab faults; neither is in the game students play.**
+**Correction from Mr. Scott (Nov 29):** on his fair win (Test 18) he did not read during waves. He pressed Fluent, built, added towers during the wave with crystals from kills, then Fluent and build again. It took about 10 to 12 attempts. The first version of this report blamed reading during waves; that was wrong for his win.
 
-1. **The robot never reads during a wave (high confidence).** The Lab code says so in a comment: "Pre-wave reading round (no reading during waves)". In the real game, a word read during a wave pays crystals right away, charges hero powers, counts toward the next wave, and words past the 7 still pay in full. So a real player can buy and upgrade in the middle of a wave. In World 1 and 2 the robot won anyway. World 3 wave 1 and 2 are too big for the 520 start crystals plus 7 words, so the robot dies there.
-   - Robot as it is now, W3-L2 Expert, perfect reader: 0 wins; the top 20 plans die in wave 2 or wave 4.
-   - Same robot reading one word every 6 to 10 seconds during waves and buying mid-wave: waves 1 to 6 lose 0 to 3 Anchor.
-   - This matches real play: Mr. Scott's losses (Tests 16, 17) were decided in waves 1 and 2, and his son's easy W2-L4 Expert win came from reading during waves (Test 12).
-2. **The robot stops spending (high confidence).** Its plans are made before the level from a budget guess that counts only 75 kill crystals per wave. In World 3 kills pay 200 to 600 per wave. The robot reaches the Final Wave with 1,000 to 2,600 crystals unspent and loses all its Anchor there. Mr. Scott's win (Test 18) ended with 5 Rails, a Tesla, a Snare and 2 Archers, and 607 left after the Final Wave.
+**What the evidence shows (high confidence):**
 
-| W3-L2 Expert, perfect reader (robot runs) | Top 20 plans |
-|---|---|
-| Lab as it is now | 0 win (die wave 2 or 4) |
-| Spends leftover crystals, no reading in waves | 0 win (die wave 2 to 5) |
-| Reads in waves (every 6 s), buys mid-wave, plans as now | 0 win (die Final Wave, about 2,200 crystals unspent) |
-| Reads in waves (every 10 s), buys mid-wave, spends leftover, better budget | 20 of 20 win |
-| Same, reading every 15 s | 9 of 20 win |
+1. **The Lab fights like the real game.** The same openings were played in the real game engine and in the Lab sim:
 
-Other checks:
-- Creature health, speed, the Gale Wraith wind dash, and the path speed in the Lab match the game code line for line. Those are not the cause.
-- W3-L1 Hard at 80% with both fixes: 20 of 20 top plans win.
-- W1-L1 Expert and W2-L4 Expert still win with both fixes and get easier (W2-L4 all-plan win rate 52% to 80%). The Lab's green and red marks compare every level to W1-L1, so W1-L1's targets must be measured again with the new robot.
+| W3-L2 Expert wave 1, 4 Rails + Gravity Snare, all 660 crystals spent | Real game | Lab |
+|---|---|---|
+| Placement A | lost 9 | lost 11 |
+| Placement B | lost 6 | lost 6 |
+| Placement C | lost 10 | lost 10 |
 
-Not settled (lower confidence, for after the fix):
-- How fast students read during a wave. The Lab result swings with it (10 s per word wins, 15 s per word wins half). Claude guessed 6 to 15 seconds.
-- W3-L2 **Hard** at 80% still loses in waves 2 to 4 even with both fixes at 10 s per word. In World 3, Hard creatures are almost as tough as Expert (health 0.92 x 0.49 = 0.45 against 1.0 x 0.43 = 0.43), with less reading income. This may be a real difficulty problem. Check with the fixed Lab before changing anything.
-- The robot searches with perfect knowledge of every wave, so a robot win is easier than a human win. Mr. Scott needed 10 to 12 tries, which fits "very difficult, always a path" on Expert, but one player is not enough to judge.
+   Mr. Scott lost 8 with this opening in Test 16. Creature stats, wind dash, path speed and tower code also match line for line.
 
-Fix: S-23 (on hold until after the Dec 2 meeting, Lab only, no game change).
+2. **The robot never buys during a wave.** Mr. Scott spends kill crystals mid-wave. The robot spends only between waves.
+3. **The robot never tries his kind of plan, and it stops spending.** It does not open with 4 Rails and a Snare, and its budget guess counts only 75 kill crystals per wave (World 3 kills pay 100 to 600). It reached the Final Wave with 1,000 to 2,600 crystals unspent.
+
+**Mr. Scott's method copied in the Lab** (Fluent only, 4 Rails + Snare first, then Archers, Tesla and more Rails, bought as soon as affordable, everything spent; 500 placement and order variations):
+
+| Cell | Buys during waves | Wins |
+|---|---|---|
+| W3-L2 Expert, 100% | yes | 3 of 500 (best: Anchor 6, army of 7 Rails, 3 Archers, Tesla, Snare) |
+| W3-L2 Expert, 100% | no | 0 of 300 |
+| W3-L1 Expert, 100% | yes | 3 of 500 |
+| W3-L2 Hard, 80% | yes | 6 of 500 |
+| W3-L2 Normal, 60% | yes | 13 of 300 |
+
+So the Lab can win World 3 when it plays like Mr. Scott, and it wins only rarely, which matches his 10 to 12 attempts. Most variations die in wave 2.
+
+**Ranked problems:**
+
+1. **Lab robot (high confidence):** no buying during waves, no Rail-heavy openings, unspent crystals. Fix: S-23 (Lab only, on hold until after Dec 2).
+2. **World 3 wave 2 may be a wall (medium confidence).** Even playing his way, about 9 in 10 variations die in wave 2 on Expert, and Hard and Normal also die there most of the time. That fits Expert "very difficult", but Normal at 60% should not need one exact setup. These variations are one strategy, not a full search, so wait for the fixed Lab before retuning.
+3. **Students who read during waves get more crystals** (words past 7 still pay). With reading during waves added, the robot won W3-L2 Expert easily. That is a separate balance question (Test 12 problem 1), not the cause here.
 
 ---
 

@@ -1,18 +1,19 @@
 --- /home/claude/src/rift-runners-studio/src/balance/sim.ts	2026-11-29 11:31:31.061946422 -0600
-+++ balance/sim.ts	2026-11-29 11:39:54.839797630 -0600
-@@ -845,8 +845,9 @@
++++ balance/sim.ts	2026-11-29 11:48:54.643653404 -0600
+@@ -845,8 +845,10 @@
      return Math.min(0.95, this.accuracy + this.wave * 0.05);
    }
  
 -  private runPreWaveReading(): { readingCrystals: number; lockCrystals: number } {
 -    const wordsCount = this.getWordsPerWave();
 +  public inWaveBanked = 0;
++  public mbClock = 0;
 +  private runPreWaveReading(countOverride?: number): { readingCrystals: number; lockCrystals: number } {
 +    const wordsCount = countOverride ?? this.getWordsPerWave();
      const curAccuracy = this.getCurrentReadingAccuracy();
      let readingCrystals = 0;
      let lockCrystals = 0;
-@@ -2113,10 +2114,28 @@
+@@ -2113,10 +2115,28 @@
        const anchorBeforeWave = this.anchor;
  
        // 1. Pre-wave reading round (no reading during waves)
@@ -42,7 +43,7 @@
  
        // 3. Start wave and run fixed-step combat loop until cleared or anchor falls
        this.startNextWave();
-@@ -2126,9 +2145,19 @@
+@@ -2126,9 +2146,23 @@
  
        let tickStatus: 'running' | 'wave_cleared' | 'anchor_fell' = 'running';
        let elapsed = 0;
@@ -50,6 +51,10 @@
        while (tickStatus === 'running' && elapsed < this.maxWaveDuration) {
          tickStatus = this.stepWaveTick(this.dt);
          elapsed += this.dt;
++        if (process.env.MIDBUY_KILLS) {
++          this.mbClock = (this.mbClock || 0) + this.dt;
++          if (this.mbClock >= 0.5) { this.mbClock = 0; this.executePlanBeforeWave(nextWaveNum + 1); }
++        }
 +        if (IW > 0) {
 +          iwClock += this.dt;
 +          if (iwClock >= IW) {
@@ -62,7 +67,7 @@
        }
  
        let waveBonusAwarded = 0;
-@@ -2286,3 +2315,4 @@
+@@ -2286,3 +2320,4 @@
  export function simulateBattle(input: SimInput): SimResult {
    return new HeadlessBattleSim(input).run();
  }
