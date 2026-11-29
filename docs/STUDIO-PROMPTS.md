@@ -20,6 +20,51 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-21: Fix quiet and silent word clips
+
+Status: ready (run after S-20 is synced)
+Goes with: Test 10 problem 1; Mr. Scott's W3-L2 test, Nov 29 (get and tape silent, got and kite faint)
+
+Why: Claude measured every clip in sprite.mp3 (Nov 29). Most words peak near -6 dB. 13 word clips and 5 sound clips are near silent or very faint, and 61 more are quieter than the rest. Students tapping these hear nothing or almost nothing, which breaks the "every word can be heard" rule.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-21: fix the quiet and silent clips in the word sound file. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3 and manifest.json, a new script scripts/check-audio.mjs, package.json (one new script line), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: all code in src/, word lists, levels, speech checking, UI sounds, voices for narration.
+
+1. Re-record these in Leda's voice (word alone, clean start and end, same style as the other clips). They are too quiet to fix by turning them up:
+   bamp, bite, bet, tape, dak, get, hate, bake, bipe, kide, bike, tame, rack
+   For these sound clips, record a pure sound with no schwa (BUILD.md section 5): snd:bl, snd:cl, snd:fr, snd:gr, snd:mp
+
+2. Even out every word clip (all keys without "snd:"): turn each one up or down so its loudest point is -3 dB. Do not raise any clip by more than 20 dB; if one needs more, re-record it instead and list it in the session log.
+   For "snd:" clips: turn each up or down so its loudest point is -6 dB, same 20 dB limit.
+
+3. Keep every clip's sound and timing otherwise the same. Update the start and length numbers in manifest.json for the rebuilt sprite. Every key that exists now must still exist and play the same word.
+
+4. Add scripts/check-audio.mjs and a package.json script "check:audio" that measures every clip in the manifest and prints any word clip whose loudest point is below -9 dB, or any "snd:" clip below -12 dB. It must print "0 quiet clips" after this task. Run it after any future change that adds word clips.
+
+5. Must keep working: tapping any word or choice plays the right word, the speaker on the word card, slow blend, sound tiles, speech checking, Spanish supports.
+
+6. Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-21: quiet word clips fixed" with the check:audio output. Add to the Mr. Scott's decisions list in BUILD.md: "Every word clip must be clearly audible. Run npm run check:audio after adding or changing word clips; it must show 0 quiet clips. (Nov 29)"
+```
+
+Done when (Mr. Scott checks):
+1. W3-L2: on "gate", all three choice buttons are clearly heard (gate, got, get).
+2. On "tape", all three are heard (tape, tap, top). "kite" and its choices are as loud as other words.
+3. W2-L3: tap a bl or cl word's sound tile; the bl and cl sounds play.
+4. A few World 1 words sound the same as before, just evenly loud.
+5. Sync to GitHub.
+
+CLAUDE TESTS AFTER:
+- Re-measure every clip with ffmpeg: word clips peak -3 dB plus or minus 1, snd clips -6 plus or minus 1, none below the check limits.
+- Manifest has the same keys as before plus S-20's new ones.
+- Diff touches only the listed files.
+
+---
+
 ## S-20: World 3 Level 2, Stonewatch Pass (silent e long o, o_e)
 
 Status: ready

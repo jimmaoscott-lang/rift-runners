@@ -21,6 +21,14 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 41: November 29, 2026 (W3-L2 playtest, S-21 written)
+
+- Mr. Scott tested S-20 before syncing. Same map as W3-L1 is expected (stand-in). o_e words read and checked fine in his screenshots.
+- He heard get and tape as silent and got and kite as faint. Claude measured every clip in the current sprite: 13 words and 5 snd clips near silent, 61 more quieter than the rest. Same problem as Test 10 problem 1, never fixed. Wrote S-21 (re-record the worst, even out the rest, add a check:audio script).
+- Seen in screenshots: the voice readout under a new word still shows the last word read ("Heard stone" under gate and tape). Small; fold into the mic work (B5).
+- Open question: Studio commit d3b4ce6 (Nov 28, 22:44) added the Golem and Spike Pit limits (S-18), which was parked. Asked Mr. Scott whether he meant to run it.
+- Next up: Mr. Scott syncs S-20, runs S-21, syncs, then a Sonnet chat tests both.
+
 ## Session 40: November 28, 2026 (World 3 Level 2 words, S-20 written)
 
 - Picked the skill for W3-L2 (Stonewatch Pass): silent-e long o (o_e), with a_e and i_e as review locks. Recorded in DESIGN.md section 5.
