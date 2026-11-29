@@ -20,9 +20,40 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-24: Two more cognate fixes (clip, mix)
+## S-25: Runes Azure cannot judge go tap only; rune misses never open Voice Check
 
 Status: ready (Nov 29)
+Goes with: B5 (Azure cannot judge "baf"); Mr. Scott's report Nov 29 that baf and yit are read right, miss, and open Voice Check
+
+Why: Azure scores a reading against how it thinks a word sounds. For a made-up word it guesses, and for baf and yit it guesses wrong, so a correct reading fails (B5). Three of those false misses open Voice Check, and a voice fit saved there would loosen that vowel for real words too. Reading call (Claude): voice fits get built only from real-word misses, where the checker knows the right sounds. Runes Azure cannot judge become tap only, like the old build did for baf. Mr. Scott decided Voice Check and voice fits stay on (Nov 29).
+
+```
+S-25: Runes Azure cannot judge go tap only; rune misses never open Voice Check
+
+PASTE INTO AI STUDIO:
+Change only src/data/level1.ts and src/components/RuneForgePanel.tsx, plus BUILD.md and docs/SESSION-LOG.md.
+1. In src/data/level1.ts add noSpeak: true to every entry whose w is 'baf' or 'yit' (today: baf near line 507, yit near line 1617, baf near line 1902). Keep every other field on those entries. These runes stay tap only even when the Spoken Runes setting is on.
+2. In src/components/RuneForgePanel.tsx, where a spoken miss adds to spokenMissCountRef.current[pat], count it only when the current word's kind is not 'rune'. A rune miss still shows the normal miss feedback and retry, and still counts as a miss in the stats. It just never moves toward opening Voice Check or the voice check offer.
+3. Leave everything else alone: src/lib/speech.ts, QuickVoiceCheckModal.tsx, saved voice fits, Spanish L1 Voice Fit, the Spoken Runes setting, tap mode, crystals and save data all work exactly as now.
+4. Add to the Mr. Scott's decisions list in BUILD.md: "Voice Check and voice fits stay on. A student could train a voice fit to accept a wrong reading; Mr. Scott judges the benefit worth that risk. (Nov 29)" and "Made-up runes Azure cannot judge (baf, yit) are tap only. Rune misses never open Voice Check; voice fits come only from real-word misses. (Nov 29)"
+5. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-25: baf and yit tap only; rune misses never open Voice Check."
+```
+
+Done when (Mr. Scott checks, after syncing):
+1. Spoken Runes on: baf and yit show no Say it button. Other runes still do.
+2. Say three runes wrong on purpose in one level: Voice Check does not open.
+3. Say three real short a words wrong on purpose in one level: Voice Check still opens.
+4. Write down any other rune you read right that still misses, so Claude can add it to the tap-only list.
+
+CLAUDE TESTS AFTER:
+- The diff touches only the three data entries and the miss counter.
+- Headless check that baf and yit come up tap only with Spoken Runes on.
+
+---
+
+## S-24: Two more cognate fixes (clip, mix)
+
+Status: tested (f68e967, Nov 29; only the two entries changed)
 Goes with: Spanish supports; Claude's cognate check of src/data/ellSpanish.ts after the chat and pin fix (5dd3f6f)
 
 Why: a cognate tag tells a Spanish speaker "this English word looks and sounds like the Spanish one." For clip, the Spanish shown (sujetador / recortar) looks nothing like clip, though Spanish does use "clip" for a paper clip. For mix, mezclar is too far from mix in spelling and sound to help a reader. Reading call (Claude): show "clip" first for clip and keep its tag; remove the tag from mix.
@@ -49,7 +80,7 @@ CLAUDE TESTS AFTER:
 
 ## S-23: Lab robot buys during waves, tries Rail openings, spends its crystals
 
-Status: ready (Mr. Scott chose to run it before Dec 2, Nov 29; Lab only, behind Builder Mode)
+Status: built (synced 324e92d, Nov 29; Lab only, behind Builder Mode; waiting on Mr. Scott's Copy results)
 Goes with: CHECKLIST Step 8 (World 3 Lab robot); Test 19 (corrected)
 
 Why: the Lab fights like the real game (checked side by side), but the robot does not play like Mr. Scott. It buys only between waves, puts new towers ahead of upgrades, never tries his openings or layout, fires powers as soon as they charge, and stops spending (Tests 19 and 20). Played his way, the Lab wins World 3 Expert, rarely, like his 10 to 12 tries (Test 19). This changes only the Builder Mode Balance Lab. Students and teachers never see it.
