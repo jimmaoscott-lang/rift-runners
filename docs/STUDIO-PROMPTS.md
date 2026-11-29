@@ -22,7 +22,7 @@ CLAUDE TESTS AFTER:
 
 ## S-23: Lab robot buys during waves, tries Rail openings, spends its crystals
 
-Status: on hold until after the Dec 2 meeting (Mr. Scott: no game changes before then). Then ready.
+Status: ready (Mr. Scott chose to run it before Dec 2, Nov 29; Lab only, behind Builder Mode)
 Goes with: CHECKLIST Step 8 (World 3 Lab robot); Test 19 (corrected)
 
 Why: the Lab fights like the real game (checked side by side), but the robot does not play like Mr. Scott. It buys only between waves, puts new towers ahead of upgrades, never tries his openings or layout, fires powers as soon as they charge, and stops spending (Tests 19 and 20). Played his way, the Lab wins World 3 Expert, rarely, like his 10 to 12 tries (Test 19). This changes only the Builder Mode Balance Lab. Students and teachers never see it.
