@@ -138,7 +138,8 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Mr. Scott ran the Lab on W3-L2 and won Expert by hand on his second try, very close (Nov 29). Lab robot loses every World 3 Hard and Expert cell, W3-L1 included, so World 3 Lab numbers are not trusted yet (Test 13). W3-L2 keeps W3-L1 numbers
 - [ ] Opus: find why the Lab robot cannot win World 3 (likely the Gale Wraith dash) and write the Lab fix prompt
 - [x] Mr. Scott listened through every clip (Nov 29); Claude measured start delay, cut-off ends and loudness on all 512 and wrote docs/word-ipa.json
-- [ ] S-21: rebuild the whole word sound file from word-ipa.json (replaces the quiet clips prompt)
+- [x] S-21: rebuild the whole word sound file from word-ipa.json (synced fe623a7; Test 14 passed the technical checks, Nov 29)
+- [ ] Mr. Scott runs S-22 (chib, grem, wh and w sounds), syncs, and rechecks them
 - [ ] Claude tests S-20, then writes the Stonewatch Pass map and new creatures/defender prompt and the W3-L2 balance prompt (Sonnet for the test, Opus for creature and balance design)
 - [ ] Claude picks the reading skills for World 3 Levels 2 to 5 and Worlds 4 to 8 from DESIGN.md, writes the word lists, and checks them before AI Studio builds each level (Opus)
 - [ ] Plan the World 2 patterns the Studio build skipped (ng, nk, tch, floss ff ll ss, three-letter blends, other l and r blends): extra World 2 levels or review in World 3 (Opus; Test 9 problem 6)

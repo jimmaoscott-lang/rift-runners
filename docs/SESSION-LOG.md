@@ -21,6 +21,15 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 42: November 29, 2026 (S-21 tested, S-22 written)
+
+- S-21 (fe623a7) passed the technical checks (Test 14). Studio repo only read.
+- Mr. Scott's sound check list: chib, grem, snd:wh wrong. Wrote S-22 to re-record them, plus snd:w, which is nearly the same audio as snd:wh.
+- Reading call: the /w/ tile should be a quick round-lip glide that ends before it opens into a vowel.
+- Next up: Mr. Scott runs S-22 and syncs, then a Sonnet chat tests it.
+
+---
+
 ## Session 41: November 29, 2026 (W3-L2 playtest, S-21 written)
 
 - Mr. Scott tested S-20 before syncing. Same map as W3-L1 is expected (stand-in). o_e words read and checked fine in his screenshots.

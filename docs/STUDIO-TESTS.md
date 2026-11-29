@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 14: S-21 word sound rebuild (November 29, 2026)
+
+Studio commit fe623a7. Studio repo only read. **S-21 passed the technical checks. Three sounds need a new recording (S-22).**
+
+| Checked | Result |
+|---|---|
+| Clip list | 512 English keys match docs/word-ipa.json, none missing or extra |
+| Spanish | 16 clips, same timings; audio matches the old clips (lowest correlation 0.996) |
+| Files changed | Only the listed files (sprite, manifest, check-audio.mjs, package.json, BUILD.md, session log) |
+| npm run check:audio, lint, build | All pass; 0 problem clips |
+| Late starts | None past 0.06 s at the check script's threshold (40 dB below peak). At a stricter 35 dB, dan, line, name, sag and tag read 0.08 s |
+| Loudness | Word peaks -4.2 to -1.0 dB; sound tile peaks -6.9 to -4.6 dB. A few peaks are over the -3 dB target; all pass the limits |
+| Game | Loads at 1366 x 768 and 1093 x 614; 3 minute scripted Level 1 Normal run (80% accuracy, 37 words, ended by the time limit). Console: missing local speech server and favicon (404), plus one blocked outside connection |
+
+Ranked problems:
+
+1. **chib, grem and snd:wh sound wrong (Mr. Scott).** All three pass timing and loudness. Claude cannot hear them. In a sound picture chib looks much like chip, so the b may sound like p (medium to low confidence). For grem the cause is unknown. snd:wh is nearly identical audio to snd:w (correlation 0.999) and its picture suggests it opens into a vowel (medium confidence). Matters because students match what they read to these sounds. Fix: S-22, which also replaces snd:w.
+2. **The cut-off check in check-audio.mjs cannot catch every chopped word (high confidence).** The clips end in added pure silence, so a word cut early and then padded would still pass. Claude also looked at the level just before the silence: most clips fade out well. son (-18 dB) and several held sound tiles (v, th, c, x, s, sh, gr, z) are still louder as they end. Pictures of v, th, s and sh show a short fade, which is expected for a held sound. Listen to son.
+
+Not checked: how any clip sounds, tapping each clip inside the game, slow blend, the rule card, real mic, speech worker, Spanish playback by ear.
+
+---
+
 ## Test 13: W3-L2 Balance Lab run, and why World 3 reads red (November 29, 2026)
 
 Studio commit 8335f7d. Studio repo only read; experiments ran on a scratch copy.

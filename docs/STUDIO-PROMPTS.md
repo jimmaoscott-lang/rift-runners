@@ -20,9 +20,48 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-22: Re-record three wrong sounds (chib, grem, wh)
+
+Status: ready
+Goes with: Test 14; Mr. Scott's listening check after S-21, Nov 29
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-22: re-record 4 clips in public/assets/audio/words/sprite.mp3. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section; "es" timings only if they have to move), docs/SESSION-LOG.md.
+Leave alone: everything in src/, scripts/, docs/word-ipa.json, all other word and sound clips, the "es" Spanish audio, UI sounds, narration, word lists and levels.
+
+Record in Leda's voice, American English, each from a new take. Mr. Scott marked the current clips wrong.
+
+1. "chib" /tʃɪb/. Made-up word. It rhymes with "rib" and "bib". The last sound is a clear voiced b with a slightly longer vowel before it. It must not sound like "chip". No "uh" after the b.
+2. "grem" /gɹɛm/. Made-up word. It rhymes with "them" and "stem", with the same vowel as "get" and "bed". It must not sound like "gram" or "grim".
+3. "snd:wh" and "snd:w" /w/. Use one new take for both. It is a quick glide that starts with round lips, like the very start of "wet". End it before the mouth opens into "ah" or "uh". Aim for about 0.2 seconds of sound.
+
+Clean them the same way as S-21: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB, "snd:" clips peak at -6 dB.
+
+Before packing, listen back to each new take (or have the model write down what it hears). If it does not match the notes above, record it again. In your reply, say how you checked each one.
+
+Must keep working: tapping any word, choice, sound tile and recent word; slow blend; the rule card; speech checking; Spanish clips; save data.
+
+Run npm run check:audio (0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-22: re-recorded chib, grem, snd:wh, snd:w" with the check:audio output.
+```
+
+Done when (Mr. Scott checks, after syncing):
+1. Open https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html.
+2. chib ends in b. grem has the short e in "get". The wh and w tiles sound right.
+3. Play chip, grid, when and whip to be sure they still sound right.
+
+CLAUDE TESTS AFTER:
+- Only the listed files changed; the 4 clips are new and the others keep the same lengths.
+- Timing and loudness measure on all 512 clips; Spanish clips unchanged.
+
+---
+
 ## S-21: Rebuild the word sound file (every clip, Leda, exact sounds)
 
-Status: ready (replaces the earlier S-21 quiet clips prompt, Nov 29)
+Status: tested (fe623a7, Test 14, Nov 29; follow-up S-22)
 Goes with: Test 10 problem 1; Mr. Scott's listening check with word-sound-check.html, Nov 29
 
 Why: Mr. Scott listened through every clip and Claude measured them all (Nov 29). Wrong words (zime says something else, so no button matches), 18 near-silent clips, 90 clips with up to 0.44 seconds of silence before the word (zap, pan, fan), and about 90 that end too soon (cap). Fixing one clip at a time would not end, so every clip is re-made the same way, from exact sounds Claude wrote for each one in docs/word-ipa.json. That is how the S-20 words were made, and they came out right.
