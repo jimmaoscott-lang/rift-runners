@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 16: Mr. Scott's W3-L2 Expert replays (November 29, 2026)
+
+Real play on the live game, Builder Mode on (dial settings not confirmed). Read from his screenshots and notes. Claude did not play these. Use for the World 3 Lab robot problem (Test 13).
+
+**Run 1 (lost on wave 2, reading "level two" as wave 2).** His note: 4 Rail Turrets (2 Strong, 2 First) and a Gravity Snare, level 1, then upgrades to three towers and the Snare. His screenshot shows Anchor 12/20 before wave 2. It is not confirmed which towers were bought before wave 1.
+
+**Run 2 (defeat, his "level 8", read as wave 8, the Final Wave).**
+
+| Screenshot taken before | Anchor | What is on the map or changed |
+|---|---|---|
+| Wave 2, first shot | 12/20 | 2 Rail Turrets (one upgraded), 1 Gravity Snare; 154 crystals |
+| Wave 2, second shot | 12/20 | Top Rail specialized; added Archer and Tesla; 19 crystals |
+| Wave 3 | 2/20 | Tesla specialized; Rally and Meteor ready |
+| Wave 4 | 2/20 | Added Rail near the Rift, Archer specialized; then Tesla near the Rift and Archer near the Anchor. All three powers ready |
+| Wave 6 | 2/20 | Second Snare; 517 crystals; Rally and Meteor recharging from 0 (used), Freeze ready |
+| Final Wave | 2/20 | Added Golem and a Rail near the Anchor, more upgrades; 324 crystals; Freeze ready |
+
+**What it shows:** 18 of the 20 Anchor lost in Run 2 were gone before wave 3 (8 before wave 2, 10 more before wave 3). No Anchor was lost from the wave 3 screenshot to the Final Wave screenshot. The last 2 went in the defeat.
+
+**Not known:** which creatures got through, the dial settings, and whether Freeze was used in the Final Wave. One run cannot show whether this is also why the Lab robot loses.
+
+---
+
 ## Test 15: S-22 sync check (November 29, 2026)
 
 Studio commit 031949b. Studio repo only read. Changed files: sprite.mp3, manifest.json and the session log. check:audio, lint and build were run. Mr. Scott called the voice check good: still a little off to his ear, but he does not think more re-records are helping. Claude did not repeat the full timing measure or a play test, and cannot hear the clips.
