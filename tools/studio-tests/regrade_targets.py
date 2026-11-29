@@ -1,5 +1,5 @@
 import re,sys
-T={'Easy':(40,(100,100),(90,100)),'Normal':(60,(100,100),(85,100)),'Hard':(80,(90,100),(80,92)),'Expert':(100,(100,100),(78,88))}
+T={'Easy':(40,(100,100),(90,100)),'Normal':(60,(100,100),(85,100)),'Hard':(80,(90,100),(80,92)),'Expert':(100,(90,100),(70,85))}
 col={40:0,60:1,80:2,100:3}
 lvl=None;out=[]
 for line in open(sys.argv[1]):
@@ -15,8 +15,7 @@ for line in open(sys.argv[1]):
     ow,oa=off(w,wl,wh),off(a,al,ah)
     worst=max(abs(ow),abs(oa))
     tag='G' if worst==0 else 'Y' if worst<=10 else 'R'
-    if d=='Expert' and (w<100 or a<78): tag='R';why='too hard (past ceiling)'
-    else: why='' if tag=='G' else ('too hard' if (ow<0 or oa<0) else 'too easy')
+    why='' if tag=='G' else ('too hard' if (ow<0 or oa<0) else 'too easy')
     out.append((lvl,d,w,a,tag,why))
 cur=None
 for l,d,w,a,t,y in out:

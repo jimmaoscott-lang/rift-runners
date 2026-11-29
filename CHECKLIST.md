@@ -27,7 +27,7 @@ Use the model listed for the step. When a step is done, check it off here and ad
 - [x] **Cutscenes paused:** AI Studio makes no new cutscenes until the rest of the build is done. Redoing all story scripts and cutscenes as static files is the last step; the look is still undecided. Nov 27
 - [x] **Expert grace:** approved (Nov 27). A word read right on the second try earns half crystals, and misses never end the level. Meaning (Mr. Scott, Nov 27): one miss never ends a level; missing many words can, and that is intended motivation. Prompt S-09 written (Step 4b); S-10 cancelled.
 
-- [x] **Expert ceiling:** W3-L2 Expert as it is now is close to the ceiling for Expert: plenty hard, winnable with the right build, placement, buying during waves and saved hero powers. Do not make Expert harder than this. The Balance Lab uses it as the top of the Expert scale. (Mr. Scott, Nov 29)
+- [x] **Expert target:** Expert target: every level on Expert should be about as hard as W3-L2 Expert is now (the robot reading every word right wins with about 78% Anchor left). The Lab aims every Expert level at that: wins 90 to 100%, Anchor left 70 to 85%. Clarified by Mr. Scott Nov 29; replaces "do not make Expert harder than this."
 
 ## Dec 2 meeting
 

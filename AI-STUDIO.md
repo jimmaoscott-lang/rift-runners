@@ -50,6 +50,6 @@ Settled. Do not change them unless Mr. Scott says so.
 - World 3 Level 2 (Stonewatch Pass) teaches silent-e long o (o_e) with a_e and i_e as review locks. Its word list is Claude's and must not change without Claude (prompt S-20). (Nov 28)
 - Word voices are accepted as they are. Do not re-record word or sound clips unless Mr. Scott asks. (Nov 29)
 - The Golem stays. A fire foam tower will be added in a later level that is not built yet. Wait for Claude's prompt before building it. (Nov 29)
-- W3-L2 Expert as it is now is close to the ceiling for Expert: plenty hard, winnable with the right build, placement, buying during waves and saved hero powers. Do not make Expert harder than this. The Balance Lab uses it as the top of the Expert scale. (Mr. Scott, Nov 29)
+- Expert target: every level on Expert should be about as hard as W3-L2 Expert is now (the robot reading every word right wins with about 78% Anchor left). The Lab aims every Expert level at that: wins 90 to 100%, Anchor left 70 to 85%. Clarified by Mr. Scott Nov 29; replaces "do not make Expert harder than this."
 - Voice Check and voice fits stay on. A student could train a voice fit to accept a wrong reading; Mr. Scott judges the benefit worth that risk. (Nov 29)
 - Spoken Runes is on by default. Speech checking was balanced well enough to turn it back on. Runes Azure cannot judge are tap only. (Nov 29)

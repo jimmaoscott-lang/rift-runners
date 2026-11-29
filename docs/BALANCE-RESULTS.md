@@ -2,16 +2,16 @@
 
 ## Fixed targets, proposed by Claude (November 29, 2026; waiting on Mr. Scott)
 
-Replaces comparing every level to W1-L1. The robot tests many plans and reports its best, so its wins stay near 100% on every difficulty; Anchor left separates them. Expert never goes past the ceiling (W3-L2 Expert, 100%W / 78%A).
+Replaces comparing every level to W1-L1. The robot tests many plans and reports its best, so its wins stay near 100% on every difficulty; Anchor left separates them. Every Expert level aims at W3-L2 Expert (100%W / 78%A), per Mr. Scott's clarification.
 
 | Difficulty | Robot reads | Wins | Anchor left |
 |---|---|---|---|
 | Easy | 40% | 100% | 90 to 100% |
 | Normal | 60% | 100% | 85 to 100% |
 | Hard | 80% | 90 to 100% | 80 to 92% |
-| Expert | 100% | 100% | 78 to 88% |
+| Expert | 100% | 90 to 100% | 70 to 85% |
 
-Grades: G inside the range, Y within 10 points of it, R beyond (or Expert past the ceiling). Scored with tools/studio-tests/regrade_targets.py on the S-23 run below:
+Grades: G inside the range, Y within 10 points of it, R beyond Scored with tools/studio-tests/regrade_targets.py on the S-23 run below:
 
 ```
 W1-L1
