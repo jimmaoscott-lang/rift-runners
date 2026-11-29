@@ -21,6 +21,14 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 43: November 29, 2026 (voice check closed)
+
+- S-22 synced (031949b). Test 15.
+- Mr. Scott's decision: the voice check is good for now. No more re-records unless he asks.
+- Next up: get ready for the Dec 2 meeting. After it, an Opus chat on why the Lab robot cannot win World 3.
+
+---
+
 ## Session 42: November 29, 2026 (S-21 tested, S-22 written)
 
 - S-21 (fe623a7) passed the technical checks (Test 14). Studio repo only read.

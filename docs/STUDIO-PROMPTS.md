@@ -22,7 +22,7 @@ CLAUDE TESTS AFTER:
 
 ## S-22: Re-record three wrong sounds (chib, grem, wh)
 
-Status: ready
+Status: tested (031949b, Nov 29; voices accepted by Mr. Scott, no more re-records)
 Goes with: Test 14; Mr. Scott's listening check after S-21, Nov 29
 
 PASTE INTO AI STUDIO:

@@ -48,3 +48,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - Words read during a wave count toward the next wave; every word still pays in full. A fast reader gets the next wave sooner instead of extra crystals per wave. (Nov 28)
 - Current balance is good enough, even if a strong gamer keeps winning. Next work is building more levels; difficulty ramps up over a long game. S-18 is parked and the kill box Lab test (S-19) is on hold. Do not run either unless Mr. Scott asks. This replaces the earlier note about testing the kill box before retuning. (Nov 28)
 - World 3 Level 2 (Stonewatch Pass) teaches silent-e long o (o_e) with a_e and i_e as review locks. Its word list is Claude's and must not change without Claude (prompt S-20). (Nov 28)
+- Word voices are accepted as they are. Do not re-record word or sound clips unless Mr. Scott asks. (Nov 29)

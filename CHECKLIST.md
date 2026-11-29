@@ -79,8 +79,8 @@ Use the model listed for the step. When a step is done, check it off here and ad
 - [x] Claude checks every Studio word list with the decodability checker and the classroom-safe word check (Test 9, Nov 27; fixes picked)
 - [x] Mr. Scott runs S-11 (word list fixes) and syncs (Nov 27)
 - [x] Claude tests S-11: passed, word check shows 0 flags (Test 10, Nov 27)
-- [ ] Mr. Scott listens through word-sound-check.html (made Nov 29: every word, choice and sound tile from the live game, Wrong buttons, Copy my list) and pastes his list; Claude writes the re-record prompt. Found so far: zime rune says something like "zoom" (W3-L1 and W3-L2), and its choices did not match
-- [ ] Word session (Opus): Mr. Scott lists the words that sound wrong and Claude gets all the words correct, including the quiet clips in Test 10
+- [x] Mr. Scott listens through word-sound-check.html (made Nov 29: every word, choice and sound tile from the live game, Wrong buttons, Copy my list) and pastes his list; Claude writes the re-record prompt. Found so far: zime rune says something like "zoom" (W3-L1 and W3-L2), and its choices did not match. Closed Nov 29: Mr. Scott called the voice check good
+- [x] Word session (Opus): Mr. Scott lists the words that sound wrong and Claude gets all the words correct, including the quiet clips in Test 10. Closed Nov 29: Mr. Scott called the voice check good
 
 ### Step 4b. Expert grace
 - [x] Claude checks how the Studio build handles misses (Test 7, Nov 27)
@@ -139,7 +139,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [ ] Opus: find why the Lab robot cannot win World 3 (likely the Gale Wraith dash) and write the Lab fix prompt
 - [x] Mr. Scott listened through every clip (Nov 29); Claude measured start delay, cut-off ends and loudness on all 512 and wrote docs/word-ipa.json
 - [x] S-21: rebuild the whole word sound file from word-ipa.json (synced fe623a7; Test 14 passed the technical checks, Nov 29)
-- [ ] Mr. Scott runs S-22 (chib, grem, wh and w sounds), syncs, and rechecks them
+- [x] Mr. Scott ran and synced S-22 (031949b). He called the voice check good: still a little off to his ear, but more re-records did not seem to be helping (Nov 29)
 - [ ] Claude tests S-20, then writes the Stonewatch Pass map and new creatures/defender prompt and the W3-L2 balance prompt (Sonnet for the test, Opus for creature and balance design)
 - [ ] Claude picks the reading skills for World 3 Levels 2 to 5 and Worlds 4 to 8 from DESIGN.md, writes the word lists, and checks them before AI Studio builds each level (Opus)
 - [ ] Plan the World 2 patterns the Studio build skipped (ng, nk, tch, floss ff ll ss, three-letter blends, other l and r blends): extra World 2 levels or review in World 3 (Opus; Test 9 problem 6)

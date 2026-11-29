@@ -4,6 +4,12 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 15: S-22 sync check (November 29, 2026)
+
+Studio commit 031949b. Studio repo only read. Changed files: sprite.mp3, manifest.json and the session log. check:audio, lint and build were run. Mr. Scott called the voice check good: still a little off to his ear, but he does not think more re-records are helping. Claude did not repeat the full timing measure or a play test, and cannot hear the clips.
+
+---
+
 ## Test 14: S-21 word sound rebuild (November 29, 2026)
 
 Studio commit fe623a7. Studio repo only read. **S-21 passed the technical checks. Three sounds need a new recording (S-22).**
