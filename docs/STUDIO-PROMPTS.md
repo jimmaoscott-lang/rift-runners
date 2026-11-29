@@ -20,6 +20,73 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-26: Lab grades every level on the difficulty ramp and reports "any plan wins"
+
+Status: ready (Nov 29)
+Goes with: CHECKLIST Step 8 (Lab targets); docs/BALANCE-RESULTS.md ("Losing is part of the fun" and the difficulty ramp, both OK'd by Mr. Scott Nov 29)
+
+Why: today the Lab compares every level to W1-L1, so a later level that is harder on purpose shows red. The ramp gives each level its own target: a little harder each level, each new world starting a bit easier than the last world's final level. The Lab also only grades the robot's best plans (a student who has figured the level out). Mr. Scott wants students to lose some first tries, so the Lab adds a second number: the share of the robot's random plans that win, as a stand-in for a first try. Measurement call (Claude): use the random plans only (bot.ts winRateRandom). The refined plans are small tweaks of the best plans and would make first tries look too easy. This changes only the Builder Mode Balance Lab.
+
+```
+Task S-26: grade the Balance Lab on the difficulty ramp and report "any plan wins". Do only this task.
+
+Files to change: src/balance/labTypes.ts, src/balance/labRunner.ts, src/components/BalanceLabScreen.tsx, docs/SESSION-LOG.md, BUILD.md (decisions list only).
+Leave alone: src/balance/sim.ts, src/balance/bot.ts, and everything the game uses (CanvasBattleEngine.ts, RuneForgePanel.tsx, App.tsx, level data, creatures, defenders, costs, balance numbers, waves, words, speech, voices, Spanish supports, difficulty settings, save data). Both robots must play exactly as now.
+
+1. Grading setting. Add a Lab setting "Grade against" next to "Robot", with "Ramp" (default) and "W1-L1 (old)". "W1-L1 (old)" must work and print exactly as now, Expert ceiling included. Steps 2 to 6 apply to Ramp only. In Ramp mode skip the W1-L1 calibration run.
+
+2. Ramp targets. In labTypes.ts add getRampTarget(levelId, difficulty). World number w comes from the level's worldId ('w3' is 3), level number n from level.num. Best-plan Anchor target, in percent:
+   Easy: 95 on every level.
+   Normal: 95 - 0.5*(n-1) - 0.5*(w-1).
+   Hard: 92 - 1.5*(n-1) - 1.5*(w-1).
+   Expert: 86 - 1.5*(n-1) - 1.5*(w-1), then kept between 70 and 85.
+   Check numbers: W1-L1 Hard 92, W1-L5 Hard 86, W2-L5 Expert 78.5, W3-L2 Expert 81.5, W1-L1 Expert 85.
+
+3. Ramp grade for each target cell (Easy at 40%, Normal at 60%, Hard at 80%, Expert at 100%), using the cell's winRate and anchorPct as today:
+   Red "Too hard" if winRate is under 90%.
+   Otherwise compare anchorPct to the ramp target: Green within 5 points; Yellow within 10; Red beyond 10. Yellow and Red are labeled "Too hard" when Anchor is below the target and "Too easy" when above.
+   In Ramp mode there is no separate Expert ceiling check (the ramp replaces it).
+
+4. Any plan wins. Add anyPlanWinRate to LabCellResult, set from report.winRateRandom in buildLabCell. Give each target cell a second grade against this per-difficulty table (put it in labTypes.ts as one table so it can be changed later):
+   Easy: top 90%, bottom 75%. Normal: top 60%, bottom 40%. Hard: top 30%, bottom 15%. Expert: top 10%, bottom 2%.
+   Level index i = 5*(w-1) + (n-1), from 0 (W1-L1) to 39 (W8-L5). Target = top - (top - bottom) * i / 39.
+   Green within 10 points of the target (Expert: within 4); Yellow within 20 (Expert: within 8); Red beyond. Label "Too hard" when below, "Too easy" when above.
+   This grade is report only. It does not change suggestions.
+
+5. Suggestions in Ramp mode. Red ramp cells get suggestions as today, aimed at the ramp target instead of W1-L1: a result counts as "easier than target" when winRate is 90% or more and anchorPct is above the ramp target; anything else counts as harder. Distance to target is the Anchor gap in points, plus 100 when winRate is under 90%. Keep the same search steps and the same bounds (startCrystals 1x to 2x, balance 0.10 to 1.20). Notes say "ramp" instead of "W1-L1 green band".
+
+6. Copy results text in Ramp mode:
+   Header lines: "Robot: ..." as now, then "Grading: Ramp", then
+   "Ramp (best plans, Anchor left): Easy 95 | Normal 95, -0.5 per level and per world | Hard 92, -1.5 per level and per world | Expert 86, -1.5 per level and per world, kept 70 to 85"
+   "Any plan wins (random plans that win; W1-L1 to W8-L5): Easy 90 to 75% | Normal 60 to 40% | Hard 30 to 15% | Expert 10 to 2%"
+   "Markers: first [G/Y/R] is the ramp (G within 5 pts, Y within 10, R beyond or wins under 90%); second is any plan wins"
+   Remove the "W1-L1 targets" and "Expert ceiling" lines in Ramp mode only.
+   Widen each column to 34 characters. Target cells print like this:
+   "100%W / 78%A [G] any 6% [G]"
+   Non-target cells print as now.
+   Under each level's table add one line per difficulty with the targets and grades, for example:
+   "  Expert target 81.5% Anchor (got 78%, G) | any plan wins target 8.4% (got 6%, G)"
+   Round targets to one decimal.
+
+7. Lab screen: in Ramp mode, the legend says "Green: within 5 pts of the ramp", "Yellow: within 10 pts", "Red: beyond 10 pts or wins under 90%", and the W1-L1 targets strip is replaced by the ramp and any-plan lines from step 6. Each target cell shows its any-plan number and color under its main number.
+
+8. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-26: Lab grades on the difficulty ramp; reports any plan wins." Add to the Mr. Scott's decisions list in BUILD.md: "The Balance Lab grades every level on the difficulty ramp, not against W1-L1: a little harder each level, each new world a bit easier than the last world's final level. Every Expert level stays about as hard as W3-L2 Expert (Anchor 70 to 85%). (Nov 29)" and "Losing is part of the fun. The Lab reports the share of random plans that win as a stand-in for a student's first try. Targets: Easy 90 to 75%, Normal 60 to 40%, Hard 30 to 15%, Expert 10 to 2%, from World 1 to World 8. (Nov 29)"
+```
+
+Done when (Mr. Scott checks, after syncing):
+1. Builder Mode, Balance Lab: "Grade against" shows, set to Ramp.
+2. Run All levels. Each target cell shows a second number ("any") with its own color.
+3. Under each level, the target lines show (for example "Expert target 81.5% Anchor").
+4. Switch to "W1-L1 (old)" and run W1-L1 only: it looks like before.
+5. Click Copy results (Ramp, all levels) and paste them to Claude.
+
+CLAUDE TESTS AFTER:
+- Only the listed files changed; sim.ts and bot.ts untouched, so wins and Anchor numbers match the S-23 run.
+- Regrade the pasted run with tools/studio-tests/regrade_ramp.py; the Lab's grades must match.
+- Read the any-plan numbers on W3-L2 Expert and set exact any-plan targets from it (BALANCE-RESULTS.md).
+
+---
+
 ## S-25: Runes Azure cannot judge go tap only; rune misses never open Voice Check
 
 Status: ready (Nov 29)

@@ -21,6 +21,15 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 48: November 29, 2026 (Lab ramp prompt)
+
+- Mr. Scott OK'd the difficulty ramp and the "any plan wins" measure. Wrote S-26 (Lab only): grade each level on the ramp, report the share of random plans that win, ramp-aimed suggestions, old W1-L1 grading kept as a switch.
+- Calls (Claude): any plan wins uses random plans only (refined plans are tweaks of the best ones). Expert ramp kept between 70 and 85% Anchor to match Mr. Scott's Expert decision, so W8-L5 Expert is 70 (was 69.5).
+- Committed tools/studio-tests/regrade_ramp.py (named in BALANCE-RESULTS.md but missing).
+- Next: Mr. Scott runs S-25, then S-26, then the Lab on All levels and pastes the results (Sonnet can check S-26; Opus for the rebalance prompt).
+
+---
+
 ## Session 47: November 29, 2026 (cognates, guest login prep)
 
 - Word audio: Mr. Scott reports the "extra word at the start" clips ("on job") were awkward timing during playback, not bad files. No fix needed.
