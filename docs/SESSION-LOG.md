@@ -26,7 +26,7 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - Mr. Scott OK'd the difficulty ramp and the "any plan wins" measure. Wrote S-26 (Lab only): grade each level on the ramp, report the share of random plans that win, ramp-aimed suggestions, old W1-L1 grading kept as a switch.
 - Calls (Claude): any plan wins uses random plans only (refined plans are tweaks of the best ones). Expert ramp kept between 70 and 85% Anchor to match Mr. Scott's Expert decision, so W8-L5 Expert is 70 (was 69.5).
 - Committed tools/studio-tests/regrade_ramp.py (named in BALANCE-RESULTS.md but missing).
-- Mr. Scott won W2-L5 Expert with no Anchor loss and no hero powers (bridge kill box). Build recorded in BALANCE-RESULTS.md for the Lab robot.
+- Mr. Scott won W2-L5 Expert with no Anchor loss and no hero powers (bridge kill box). Then W1-L4 Hard, Anchor 19/20, again no hero powers (kill box on the first quarter of the trail). Builds recorded in BALANCE-RESULTS.md for the Lab robot.
 - Next: Mr. Scott runs S-25, then S-26, then the Lab on All levels and pastes the results (Sonnet can check S-26; Opus for the rebalance prompt).
 
 ---

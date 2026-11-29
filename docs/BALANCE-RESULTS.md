@@ -2,6 +2,22 @@
 
 ## Mr. Scott's wins (screenshots for the Lab robot)
 
+### W1-L4 Sunless Ruins (map identified from screenshots), Hard, Nov 29: win with Anchor 19/20
+
+Fluent between waves, building during waves. Lost 1 Anchor in Wave 1, then nothing. Hero powers charged and never used. Went into the Bonus Surge with 418 crystals.
+
+Build by wave (end-of-wave screenshots):
+- Wave 1: Stone Golem and Spike Pit together on the trail at the first bend; Ember Cannon on the stone circle beside them.
+- Wave 2: Archer Tower beside the Rift, upgraded to Volley Tower.
+- Wave 3: second Archer below it along the first stretch; second Ember on the far side of the Rift.
+- Wave 4: third Archer, continuing the line down the first stretch.
+- Final Wave: third Ember at the bottom of the Archer line, beside the Golem.
+- Bonus: fourth Archer in the line.
+
+Strategy for the robot: same kill box idea. Everything sits along the first quarter of the trail, from the Rift down to the first bend, with the Golem and Spike Pit holding creatures where every tower reaches. The back half of the map is never used.
+
+Claude's read: the ramp target for W1-L4 Hard is 87.5% Anchor; he got 95% (19/20), and the Lab got 93%. Both say a little too easy (yellow). Two wins in a row without hero powers is a pattern: the powers are not needed on these levels.
+
 ### W2-L5 The Furnace Core, Expert, Nov 29: flawless win (Anchor 20/20)
 
 Played with Fluent between waves, building during waves. No creature crossed the first bridge or reached the Golem. Hero powers were charged from Wave 2 on and never used.
