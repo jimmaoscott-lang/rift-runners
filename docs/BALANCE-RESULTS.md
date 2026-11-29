@@ -11,6 +11,83 @@
 - Expert: starts 86, minus 1.5 per level and 1.5 per world (W3-L2: 81.5, near today's 78; W8-L5: 69.5).
 - Grades: green within 5 points of the level's target, yellow within 10, red beyond, or under 90% wins.
 
+S-23 run graded against the ramp (tools/studio-tests/regrade_ramp.py):
+
+```
+
+W1-L1
+  Easy    100%W  100%A  target  95.0  [G] 
+  Normal  100%W  100%A  target  95.0  [G] 
+  Hard     90%W   85%A  target  92.0  [Y] too hard
+  Expert  100%W   95%A  target  86.0  [Y] too easy
+
+W1-L2
+  Easy    100%W  100%A  target  95.0  [G] 
+  Normal  100%W   93%A  target  94.5  [G] 
+  Hard    100%W   96%A  target  90.5  [Y] too easy
+  Expert  100%W   99%A  target  84.5  [R] too easy
+
+W1-L3
+  Easy    100%W   97%A  target  95.0  [G] 
+  Normal  100%W  100%A  target  94.0  [Y] too easy
+  Hard    100%W   99%A  target  89.0  [Y] too easy
+  Expert  100%W   92%A  target  83.0  [Y] too easy
+
+W1-L4
+  Easy    100%W   96%A  target  95.0  [G] 
+  Normal  100%W   93%A  target  93.5  [G] 
+  Hard    100%W   93%A  target  87.5  [Y] too easy
+  Expert  100%W  100%A  target  81.5  [R] too easy
+
+W1-L5
+  Easy    100%W  100%A  target  95.0  [G] 
+  Normal  100%W  100%A  target  93.0  [Y] too easy
+  Hard    100%W   86%A  target  86.0  [G] 
+  Expert  100%W   99%A  target  80.0  [R] too easy
+
+W2-L1
+  Easy    100%W  100%A  target  95.0  [G] 
+  Normal  100%W  100%A  target  94.5  [Y] too easy
+  Hard    100%W   99%A  target  90.5  [Y] too easy
+  Expert  100%W  100%A  target  84.5  [R] too easy
+
+W2-L2
+  Easy    100%W   96%A  target  95.0  [G] 
+  Normal  100%W   99%A  target  94.0  [G] 
+  Hard    100%W   99%A  target  89.0  [Y] too easy
+  Expert  100%W   99%A  target  83.0  [R] too easy
+
+W2-L3
+  Easy    100%W  100%A  target  95.0  [G] 
+  Normal  100%W   97%A  target  93.5  [G] 
+  Hard    100%W  100%A  target  87.5  [R] too easy
+  Expert  100%W   99%A  target  81.5  [R] too easy
+
+W2-L4
+  Easy    100%W  100%A  target  95.0  [G] 
+  Normal  100%W  100%A  target  93.0  [Y] too easy
+  Hard    100%W   98%A  target  86.0  [R] too easy
+  Expert  100%W   99%A  target  80.0  [R] too easy
+
+W2-L5
+  Easy    100%W   99%A  target  95.0  [G] 
+  Normal  100%W  100%A  target  92.5  [Y] too easy
+  Hard    100%W   99%A  target  84.5  [R] too easy
+  Expert  100%W   92%A  target  78.5  [R] too easy
+
+W3-L1
+  Easy    100%W   98%A  target  95.0  [G] 
+  Normal  100%W   99%A  target  94.0  [G] 
+  Hard     50%W   38%A  target  89.0  [R] too hard (wins under 90%)
+  Expert   80%W   56%A  target  83.0  [R] too hard (wins under 90%)
+
+W3-L2
+  Easy     50%W   50%A  target  95.0  [R] too hard (wins under 90%)
+  Normal  100%W   90%A  target  93.5  [G] 
+  Hard     50%W   36%A  target  87.5  [R] too hard (wins under 90%)
+  Expert  100%W   78%A  target  81.5  [G] 
+```
+
 ## Fixed targets, proposed by Claude (replaced by the ramp above) (November 29, 2026; waiting on Mr. Scott)
 
 Replaces comparing every level to W1-L1. The robot tests many plans and reports its best, so its wins stay near 100% on every difficulty; Anchor left separates them. Every Expert level aims at W3-L2 Expert (100%W / 78%A), per Mr. Scott's clarification.
