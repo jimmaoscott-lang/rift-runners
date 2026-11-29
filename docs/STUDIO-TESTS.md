@@ -27,6 +27,12 @@ Real play on the live game, Builder Mode on (dial settings not confirmed). Read 
 
 ---
 
+## Correction to Tests 13, 16 and 17 (November 29, 2026)
+
+Mr. Scott says he may have accidentally given himself extra crystals on the run where he beat the level (read as his earlier W3-L2 Expert win). **Do not count that win as proof that Expert can be won.** Test 13 leaned on hand wins to say the Lab robot's World 3 numbers were wrong. That is now less certain: the robot may have a fault, the level may be too hard on Expert, or both. Both replays recorded in Tests 16 and 17 (Runs 2 and 3) ended in defeat. Whether any other World 3 hand win used extra crystals is not confirmed.
+
+---
+
 ## Test 17: W3-L2 Expert replay, Run 3 (November 29, 2026)
 
 Real play on the live game, Builder Mode on (dial settings not confirmed). Read from Mr. Scott's screenshots. His note "go beat on the last level" is read as "got beat". Anchor figures are what each screenshot shows before the named wave.
