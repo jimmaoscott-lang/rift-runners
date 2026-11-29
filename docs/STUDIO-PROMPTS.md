@@ -20,47 +20,54 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-21: Fix quiet and silent word clips
+## S-21: Rebuild the word sound file (every clip, Leda, exact sounds)
 
-Status: ready (run after S-20 is synced)
-Goes with: Test 10 problem 1; Mr. Scott's W3-L2 test, Nov 29 (get and tape silent, got and kite faint)
+Status: ready (replaces the earlier S-21 quiet clips prompt, Nov 29)
+Goes with: Test 10 problem 1; Mr. Scott's listening check with word-sound-check.html, Nov 29
 
-Why: Claude measured every clip in sprite.mp3 (Nov 29). Most words peak near -6 dB. 13 word clips and 5 sound clips are near silent or very faint, and 61 more are quieter than the rest. Students tapping these hear nothing or almost nothing, which breaks the "every word can be heard" rule.
+Why: Mr. Scott listened through every clip and Claude measured them all (Nov 29). Wrong words (zime says something else, so no button matches), 18 near-silent clips, 90 clips with up to 0.44 seconds of silence before the word (zap, pan, fan), and about 90 that end too soon (cap). Fixing one clip at a time would not end, so every clip is re-made the same way, from exact sounds Claude wrote for each one in docs/word-ipa.json. That is how the S-20 words were made, and they came out right.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-21: fix the quiet and silent clips in the word sound file. Do only this task.
+Task S-21: rebuild public/assets/audio/words/sprite.mp3 so every word and sound clip is correct, clear, even and tight. Do only this task.
 
-Files to change: public/assets/audio/words/sprite.mp3 and manifest.json, a new script scripts/check-audio.mjs, package.json (one new script line), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: all code in src/, word lists, levels, speech checking, UI sounds, voices for narration.
+Source of truth: docs/word-ipa.json in jimmaoscott-lang/rift-runners (read it from GitHub). It has one entry for every key in our manifest's "en" section: the key and its exact sounds in IPA. Use those sounds. Never guess a sound from the spelling, especially for made-up words.
 
-1. Re-record these in Leda's voice (word alone, clean start and end, same style as the other clips). They are too quiet to fix by turning them up:
-   bamp, bite, bet, tape, dak, get, hate, bake, bipe, kide, bike, tame, rack
-   For these sound clips, record a pure sound with no schwa (BUILD.md section 5): snd:bl, snd:cl, snd:fr, snd:gr, snd:mp
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section only), new scripts/check-audio.mjs, package.json (one script line), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything in src/, the "es" Spanish clips, UI sounds, narration, word lists and levels.
 
-2. Even out every word clip (all keys without "snd:"): turn each one up or down so its loudest point is -3 dB. Do not raise any clip by more than 20 dB; if one needs more, re-record it instead and list it in the session log.
-   For "snd:" clips: turn each up or down so its loudest point is -6 dB, same 20 dB limit.
+1. Record every "en" key again in Leda's voice from its IPA. Word alone, no carrier phrase, normal speed, American English.
+   For "snd:" keys record the pure sound with no added vowel (BUILD.md section 5). Stop sounds (b, c, d, g, k, p, t, ck) are one short clean burst. Long vowel keys (snd:a_e, snd:i_e, snd:o_e) are the vowel name only.
 
-3. Keep every clip's sound and timing otherwise the same. Update the start and length numbers in manifest.json for the rebuilt sprite. Every key that exists now must still exist and play the same word.
+2. Clean each clip:
+   - Start: cut silence so the sound begins within 0.03 seconds of the clip start.
+   - End: keep the whole word, including final sounds like the p in cap and the t in get. Leave 0.12 seconds of quiet after the sound fades out. Never cut while the word is still sounding.
+   - Loudness: word clips peak at -3 dB. "snd:" clips peak at -6 dB.
 
-4. Add scripts/check-audio.mjs and a package.json script "check:audio" that measures every clip in the manifest and prints any word clip whose loudest point is below -9 dB, or any "snd:" clip below -12 dB. It must print "0 quiet clips" after this task. Run it after any future change that adds word clips.
+3. Put all clips into one new sprite.mp3 (mono, 64 kbps or better) and rewrite the "en" start and length numbers in manifest.json. Same keys as now, no extras, none missing. Clips must not overlap.
 
-5. Must keep working: tapping any word or choice plays the right word, the speaker on the word card, slow blend, sound tiles, speech checking, Spanish supports.
+4. Add scripts/check-audio.mjs and the package.json script "check:audio". For every "en" key it measures and prints any clip that fails:
+   - word peak below -6 dB, or "snd:" peak below -9 dB
+   - more than 0.06 seconds of silence before the sound
+   - the last 0.05 seconds not quiet (louder than 40 dB below that clip's peak), which means the word is cut off
+   - a key in docs/word-ipa.json missing from the manifest
+   It must end by printing "0 problem clips".
 
-6. Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-21: quiet word clips fixed" with the check:audio output. Add to the Mr. Scott's decisions list in BUILD.md: "Every word clip must be clearly audible. Run npm run check:audio after adding or changing word clips; it must show 0 quiet clips. (Nov 29)"
+5. Must keep working: tapping any word, choice, sound tile or recent word plays the right clip; slow blend; the rule card; speech checking; Spanish clips; save data.
+
+6. Run npm run check:audio (it must show 0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-21: word sound file rebuilt from word-ipa.json" with the check:audio output. Add to the Mr. Scott's decisions list in BUILD.md: "Word clips are recorded in Leda's voice from the exact sounds in docs/word-ipa.json (jimmaoscott-lang/rift-runners). New words get their sounds from Claude first. Run npm run check:audio after any clip change; it must show 0 problem clips. (Nov 29)"
 ```
 
 Done when (Mr. Scott checks):
-1. W3-L2: on "gate", all three choice buttons are clearly heard (gate, got, get).
-2. On "tape", all three are heard (tape, tap, top). "kite" and its choices are as loud as other words.
-3. W2-L3: tap a bl or cl word's sound tile; the bl and cl sounds play.
-4. A few World 1 words sound the same as before, just evenly loud.
-5. Sync to GitHub.
+1. Open https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html after the sync (it plays the live game's sounds).
+2. Play the rows that were wrong before: zime, gate, tape, cap, zap, pan, and a few sound tiles (bl, cl, fr, m, r). Each says the right thing right away, is easy to hear, and is not cut off.
+3. Spot-check 10 other rows. Copy any new problems to Claude.
+4. Sync to GitHub.
 
 CLAUDE TESTS AFTER:
-- Re-measure every clip with ffmpeg: word clips peak -3 dB plus or minus 1, snd clips -6 plus or minus 1, none below the check limits.
-- Manifest has the same keys as before plus S-20's new ones.
+- Manifest "en" keys match docs/word-ipa.json exactly; "es" unchanged.
+- Re-run Claude's timing and loudness measure (start delay, end cut, peak) on every clip.
 - Diff touches only the listed files.
 
 ---
