@@ -109,8 +109,10 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Claude reviewed Run 1 and wrote S-12 (World 1 balance, docs/STUDIO-PROMPTS.md)
 - [x] Mr. Scott runs S-12, reruns the Lab, playtests W1-L3 Hard with Fluent (Nov 28: felt great). Not synced: GitHub account was down. Results saved as Run 2
 - [x] Claude checked the Run 2 results: W1-L3 green, W1-L4 fine. Found W1-L5 starts with 520 crystals in real play (Lab uses 440), and Mr. Scott found W1-L5 too easy. Wrote S-13 (start crystals bug, W1-L2 Normal 0.80)
-- [ ] Mr. Scott runs S-13, checks start crystals (W1-L1 105, W1-L5 440, W3-L1 520), syncs if GitHub is back, plays W1-L5 Hard with Fluent, tells Claude
-- [ ] Claude checks S-13 (if W1-L5 still too easy, raise its Hard balance in 0.10 steps). Then the World 2 creature fix: Cinder Imps resist slow (85%) and fire (65%), are fast, and come 12 to 32 at a time; the Lab says W2-L2, W2-L4, W2-L5 and W3-L1 need wave or creature changes, not just numbers (Opus). Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
+- [x] S-12 synced (Nov 28, 18:13); Claude checked the diff: only the World 1 values changed, and no code gives W1-L5 520 crystals. The 520 was most likely 440 plus crystals from words read before wave 1
+- [x] Mr. Scott played W1-L5 Hard with Fluent (Nov 28): won, 100% first try, 6 waves, Anchor 19/20, one creature slipped through early, final push reached his last golem by the rift. "Pretty good." W1-L5 values stay
+- [ ] Mr. Scott runs S-13 (now mainly the W1-L2 Normal 0.80 change; the bug check should report no bug) and syncs
+- [ ] Claude checks S-13. Then the World 2 creature fix: Cinder Imps resist slow (85%) and fire (65%), are fast, and come 12 to 32 at a time; the Lab says W2-L2, W2-L4, W2-L5 and W3-L1 need wave or creature changes, not just numbers (Opus). Cinder Imps are the top leak on most failing levels: consider a creature fix (lower count or resists) before raising numbers
 - [ ] Optional: W2-L4 Normal Fluent check
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
 - [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level
