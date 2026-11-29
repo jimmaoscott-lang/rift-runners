@@ -27,7 +27,7 @@ Real play on the live game, Builder Mode on (dial settings not confirmed). Read 
 
 ---
 
-## Test 18: W3-L2 Expert win, reached Bonus Surge (November 29, 2026)
+## Test 18: W3-L2 Expert fair win, reached Bonus Surge (November 29, 2026)
 
 One screenshot from the live game, sent with no note. It shows Expert, all three locks done, Bonus Surge active (Bonus 1/3 next, Finish button), so the Final Wave was cleared.
 
@@ -36,7 +36,9 @@ One screenshot from the live game, sent with no note. It shows Expert, all three
 - Rally and Meteor recharging from 0; Freeze ready
 - Builder Mode on
 
-**Not confirmed:** whether any extra crystals or test buttons were used, the dial settings, and how many restarts came first. If Mr. Scott confirms a fair run, it shows W3-L2 Expert can be won, which points back toward a Lab robot fault (Test 13). It would not rule out a difficulty problem for other players.
+**Confirmed by Mr. Scott (Nov 29): this was a fair run.** W3-L2 Expert can be won, so a Lab robot that wins 0% (Test 13) is more likely at fault. That is not proven, and one win after earlier tries does not show how hard the level is for other players. This fair win replaces the doubtful earlier win as evidence.
+
+**Not known:** how many restarts came first and whether a Golem was used earlier in the run.
 
 ---
 

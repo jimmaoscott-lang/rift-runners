@@ -21,6 +21,14 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 45: November 29, 2026 (W3-L2 Expert replays)
+
+- Tests 16 to 18. Two recorded replays lost. Mr. Scott then won W3-L2 Expert and confirmed it was a fair run: Anchor 15/20 after the Final Wave.
+- His earlier win may have had extra crystals, so it no longer counts as evidence.
+- No game changes. Next (Opus): find why the Lab robot cannot win World 3, starting from Test 18's setup. No game changes before the Dec 2 meeting.
+
+---
+
 ## Session 44: November 29, 2026 (fire foam tower)
 
 - Mr. Scott's decision: keep the Golem; add the fire foam tower in later levels that are not built yet.
