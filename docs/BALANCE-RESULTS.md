@@ -1,5 +1,23 @@
 # Balance Lab Results
 
+## Mr. Scott's wins (screenshots for the Lab robot)
+
+### W2-L5 The Furnace Core, Expert, Nov 29: flawless win (Anchor 20/20)
+
+Played with Fluent between waves, building during waves. No creature crossed the first bridge or reached the Golem. Hero powers were charged from Wave 2 on and never used.
+
+Build by wave (from his screenshots):
+- Wave 1: Tesla Spire on the pad beside the Rift (already level 3), Rail Turret on the first pad past the bridge.
+- Wave 2: Tesla to Storm Conduit. Ember Cannon on the pad at the Rift.
+- Wave 3: Stone Golem on the trail beside the Rail.
+- Wave 4: second Tesla (Storm Conduit) and second Rail on the pads right after the Rail, where the trail starts to wind.
+- Wave 5: Ember Cannon to Inferno Mortar; second Ember beside the first Rail.
+- Final Wave: third Tesla behind the cluster, going to a specialty.
+
+Strategy for the robot: a kill box at the mouth of the bridge. Every defender sits around the first 15% of the trail; the rest of the map is never used. Teslas (chain hits) plus Rails at the choke, the Golem holding them there, Ember behind.
+
+Claude's read: the Lab's best plan on this cell is 100%W / 92%A, and the ramp target is 78.5, so the Lab already calls W2-L5 Expert too easy. A no-loss win without hero powers confirms it. The rebalance after S-26 should fix it. The bridge kill box is the same pattern his son used, so the robot must try it on every level (S-23 opening template 3c covers the first 45% of the trail; check after S-26 that it finds this build).
+
 ## Losing is part of the fun (Mr. Scott, November 29, 2026)
 
 Winning every time is boring; losing, then figuring out how to win, is the fun part. The ramp below grades the robot's best plans (a student who has figured the level out). Add a second measure: the share of all plans the robot tried that won, as a stand-in for a student's first try. Proposed tries until a first win: Easy 1 to 2, Normal 2 to 3, Hard 3 to 5, Expert 8 to 12 (W3-L2 Expert took Mr. Scott 10 to 12). Exact "any plan wins" targets get set from W3-L2 Expert once the Lab reports it (bot.ts already counts totalWins over allEvaluated; Copy results does not show it). Tries table OK'd by Mr. Scott. Measurement call (Claude, S-26): "any plan wins" uses the robot's 200 random plans per cell (bot.ts winRateRandom). The refined plans are tweaks of the best plans and would make first tries look too easy. S-26 grades it against the ranges below until W3-L2 Expert gives real numbers.
