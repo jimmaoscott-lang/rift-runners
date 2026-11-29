@@ -1,5 +1,120 @@
 # Balance Lab Results
 
+## Run after S-23 (Robot: Plays like Mr. Scott), November 29, 2026
+
+Pasted by Mr. Scott from Builder Mode, Balance Lab, Copy results. Built at 324e92d.
+
+```
+Rift Runners Balance Lab Results
+Robot: Plays like Mr. Scott
+Bot: Skilled student (Hero Powers + counter-aware buying, 5 word-roll seeds per cell)
+Reading model: Starts at column accuracy, +5% after each wave (cap 95%; 100% stays 100%)
+W1-L1 targets: Easy (40%): 100%W / 100%A | Normal (60%): 100%W / 100%A | Hard (80%): 90%W / 85%A | Expert (100%): 100%W / 95%A
+Expert ceiling (W3-L2 @ 100%): 100%W / 78%A (harder Expert cells marked Too hard)
+Markers: [G] Within 10 pts of W1-L1, [Y] Within 20 pts, [R] Beyond 20 pts
+Suggestion bounds: startCrystals 1x to 2x, balance 0.10 to 1.20
+
+W1-L1 (World 1: The Thornwood Level 1: Thornwood Edge) | startCrystals 105 | balance 1.0 (default)
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G]   100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 78%A        100%W / 100%A [G]   70%W / 61%A         100%W / 100%A       
+Hard     0%W / 0%A           30%W / 18%A         90%W / 85%A [G]     100%W / 100%A       
+Expert   0%W / 0%A           0%W / 0%A           100%W / 85%A        100%W / 95%A [G]    
+
+W1-L2 (World 1: The Thornwood Level 2: Bramble Crossing) | startCrystals 140 | balance E 1 / N 0.8 / H 0.7 / X 1
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G]   60%W / 39%A         100%W / 100%A       100%W / 100%A       
+Normal   100%W / 100%A       100%W / 93%A [G]    100%W / 100%A       100%W / 100%A       
+Hard     60%W / 34%A         90%W / 78%A         100%W / 96%A [Y]    100%W / 99%A        
+Expert   0%W / 0%A           0%W / 0%A           10%W / 10%A         100%W / 99%A [G]    
+
+W1-L3 (World 1: The Thornwood Level 3: Hollow Bridge) | startCrystals 155 | balance E 0.4 / N 0.4 / H 0.4 / X 0.4
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 97%A [G]    100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 100%A       100%W / 100%A [G]   100%W / 100%A       100%W / 100%A       
+Hard     90%W / 72%A         100%W / 100%A       100%W / 99%A [Y]    100%W / 100%A       
+Expert   30%W / 13%A         100%W / 69%A        100%W / 100%A       100%W / 92%A [G]    
+
+W1-L4 (World 1: The Thornwood Level 4: Sunless Ruins) | startCrystals 205 | balance E 0.4 / N 0.4 / H 0.44 / X 0.4
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 96%A [G]    100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   80%W / 76%A         100%W / 93%A [G]    100%W / 100%A       100%W / 100%A       
+Hard     70%W / 58%A         90%W / 76%A         100%W / 93%A [G]    100%W / 99%A        
+Expert   30%W / 12%A         100%W / 77%A        100%W / 91%A        100%W / 100%A [G]   
+
+W1-L5 (World 1: The Thornwood Level 5: Thornking's Heart) | startCrystals 440 | balance E 0.4 / N 0.4 / H 0.45 / X 0.4
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G]   100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 100%A       100%W / 100%A [G]   100%W / 100%A       100%W / 100%A       
+Hard     80%W / 53%A         80%W / 70%A         100%W / 86%A [G]    100%W / 100%A       
+Expert   30%W / 27%A         90%W / 73%A         100%W / 89%A        100%W / 99%A [G]    
+
+W2-L1 (World 2: The Sunken Foundry Level 1: Ashgate Outpost) | startCrystals 225 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G]   100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 100%A       100%W / 100%A [G]   100%W / 99%A        100%W / 100%A       
+Hard     60%W / 60%A         100%W / 96%A        100%W / 99%A [Y]    100%W / 100%A       
+Expert   100%W / 92%A        100%W / 90%A        100%W / 100%A       100%W / 100%A [G]   
+
+W2-L2 (World 2: The Sunken Foundry Level 2: Smelter Causeway) | startCrystals 245 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 96%A [G]    100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 99%A        100%W / 99%A [G]    100%W / 98%A        100%W / 100%A       
+Hard     100%W / 76%A        100%W / 94%A        100%W / 99%A [Y]    100%W / 100%A       
+Expert   70%W / 40%A         100%W / 74%A        100%W / 99%A        100%W / 99%A [G]    
+
+W2-L3 (World 2: The Sunken Foundry Level 3: Ironrift Crossing) | startCrystals 255 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G]   100%W / 99%A        100%W / 100%A       100%W / 100%A       
+Normal   100%W / 100%A       100%W / 97%A [G]    100%W / 95%A        100%W / 100%A       
+Hard     100%W / 77%A        100%W / 99%A        100%W / 100%A [Y]   100%W / 100%A       
+Expert   90%W / 72%A         100%W / 87%A        100%W / 100%A       100%W / 99%A [G]    
+
+W2-L4 (World 2: The Sunken Foundry Level 4: Crucible Bastion) | startCrystals 440 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G]   100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 96%A        100%W / 100%A [G]   100%W / 100%A       100%W / 100%A       
+Hard     70%W / 43%A         90%W / 78%A         100%W / 98%A [Y]    100%W / 100%A       
+Expert   20%W / 10%A         60%W / 43%A         100%W / 83%A        100%W / 99%A [G]    
+
+W2-L5 (World 2: The Sunken Foundry Level 5: The Furnace Core) | startCrystals 440 | balance E 0.15 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 99%A [G]    100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   100%W / 100%A       100%W / 100%A [G]   100%W / 100%A       100%W / 99%A        
+Hard     100%W / 83%A        100%W / 89%A        100%W / 99%A [Y]    100%W / 99%A        
+Expert   60%W / 52%A         60%W / 53%A         90%W / 64%A         100%W / 92%A [G]    
+
+W3-L1 (World 3: The Silver Spires Level 1: Dawnbreak Terrace) | startCrystals 520 | balance E 0.58 / N 0.54 / H 0.49 / X 0.43
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     100%W / 98%A [G]    100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   60%W / 60%A         100%W / 99%A [G]    100%W / 100%A       100%W / 100%A       
+Hard     0%W / 0%A           20%W / 14%A         50%W / 38%A [R]     100%W / 81%A        
+Expert   0%W / 0%A           0%W / 0%A           70%W / 45%A         80%W / 56%A [R]     
+Suggested changes for red target cells:
+  startCrystals: 520, balance: { easy: 0.58, normal: 0.54, hard: 0.49, expert: 0.35 }
+  Hard @ Starts at 80% (Too hard): Needs wave redesign (most leaked: Gale Wraith)
+  Expert @ Starts at 100% (Too hard): startCrystals 520 -> 520, balance 0.43 -> 0.35 (est 100%W / 99%A Target)
+
+W3-L2 (World 3: The Silver Spires Level 2: Stonewatch Pass) | startCrystals 520 | balance E 0.58 / N 0.54 / H 0.49 / X 0.43
+Diff     Starts at 40%       Starts at 60%       Starts at 80%       Starts at 100%      
+-----------------------------------------------------------------------------------------
+Easy     50%W / 50%A [R]     100%W / 100%A       100%W / 100%A       100%W / 100%A       
+Normal   40%W / 15%A         100%W / 90%A [G]    100%W / 96%A        100%W / 100%A       
+Hard     0%W / 0%A           0%W / 0%A           50%W / 36%A [R]     100%W / 90%A        
+Expert   0%W / 0%A           10%W / 5%A          30%W / 21%A         100%W / 78%A [Y]
+```
+
 Newest at the top. Pasted by Mr. Scott from the Studio Balance Lab (Copy results). Claude reads these and writes the apply prompts.
 
 ## Run 5 (partial): W1-L5 only (Nov 28)
