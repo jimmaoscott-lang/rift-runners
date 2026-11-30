@@ -22,7 +22,7 @@ CLAUDE TESTS AFTER:
 
 ## S-26: Lab grades every level on the difficulty ramp and reports "any plan wins"
 
-Status: ready (Nov 29)
+Status: built (db8d5a7, Nov 30; code checked by Claude: formulas match, sim.ts and bot.ts untouched, lint and build pass; waiting on his Lab run)
 Goes with: CHECKLIST Step 8 (Lab targets); docs/BALANCE-RESULTS.md ("Losing is part of the fun" and the difficulty ramp, both OK'd by Mr. Scott Nov 29)
 
 Why: today the Lab compares every level to W1-L1, so a later level that is harder on purpose shows red. The ramp gives each level its own target: a little harder each level, each new world starting a bit easier than the last world's final level. The Lab also only grades the robot's best plans (a student who has figured the level out). Mr. Scott wants students to lose some first tries, so the Lab adds a second number: the share of the robot's random plans that win, as a stand-in for a first try. Measurement call (Claude): use the random plans only (bot.ts winRateRandom). The refined plans are small tweaks of the best plans and would make first tries look too easy. This changes only the Builder Mode Balance Lab.
@@ -89,7 +89,7 @@ CLAUDE TESTS AFTER:
 
 ## S-25: Runes Azure cannot judge go tap only; rune misses never open Voice Check
 
-Status: ready (Nov 29)
+Status: built (c4fc193, Nov 30; diff checked by Claude: only the three noSpeak entries and the rune miss guard; his mic checks pending)
 Goes with: B5 (Azure cannot judge "baf"); Mr. Scott's report Nov 29 that baf and yit are read right, miss, and open Voice Check
 
 Why: Azure scores a reading against how it thinks a word sounds. For a made-up word it guesses, and for baf and yit it guesses wrong, so a correct reading fails (B5). Three of those false misses open Voice Check, and a voice fit saved there would loosen that vowel for real words too. Reading call (Claude): voice fits get built only from real-word misses, where the checker knows the right sounds. Runes Azure cannot judge become tap only, like the old build did for baf. Mr. Scott decided Voice Check and voice fits stay on (Nov 29).

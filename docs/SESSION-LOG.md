@@ -21,6 +21,15 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 49: November 30, 2026 (S-25, S-26 check)
+
+- Mr. Scott: everything works on the school guest login.
+- S-25 (c4fc193): only baf and yit marked noSpeak, and rune misses no longer count toward Voice Check. Matches the prompt.
+- S-26 (db8d5a7): ramp and any-plan formulas match the prompt and regrade_ramp.py; sim.ts and bot.ts untouched; lint and build pass. labWorker.ts got one line to pass the grading setting (fine).
+- Next: Mr. Scott runs the Lab on All levels (Ramp) and pastes Copy results.
+
+---
+
 ## Session 48: November 29, 2026 (Lab ramp prompt)
 
 - Mr. Scott OK'd the difficulty ramp and the "any plan wins" measure. Wrote S-26 (Lab only): grade each level on the ramp, report the share of random plans that win, ramp-aimed suggestions, old W1-L1 grading kept as a switch.
