@@ -26,7 +26,8 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - S-27 and S-28 pass (Test 21). Lab run matches the sweep in 46 of 48 cells. Any-plan grades went from 10 green to 32 green.
 - Four-roll check on the 16 off cells: six are more than 10 points off. The Lab's suggestion estimates fail in full-size runs; do not apply them.
 - No new prompt. Calls (Claude): leave the game as is for the Dec 2 meeting, playtest first, then Opus picks numbers.
-- Next: Mr. Scott plays W1-L1 Easy, W3-L1 Hard, W2-L5 Expert.
+- Later the same day: Mr. Scott finished the checklist. The worlds he tested played as expected. No tries or Anchor numbers reported.
+- Next: Opus decides whether any of the six off cells need new numbers. The playtests did not cover those six.
 
 ---
 

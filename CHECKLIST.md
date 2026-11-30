@@ -147,7 +147,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Mr. Scott ran the Lab on All levels with Ramp grading (Nov 30; saved in BALANCE-RESULTS.md)
 - [x] Claude checked S-26 grades, calibrated any-plan targets from Mr. Scott's games, swept balance on every graded cell, and wrote S-27 (balance numbers) and S-28 (Lab targets) (Nov 30)
 - [x] Mr. Scott ran and synced S-27 (fa2ca86) and S-28 (abb7e51) and pasted the Lab run (Nov 30)
-- [ ] Mr. Scott plays the three checks: W1-L1 Easy, W3-L1 Hard, W2-L5 Expert
+- [x] Mr. Scott played the three checks (W1-L1 Easy, W3-L1 Hard, W2-L5 Expert): the worlds he tested played as expected (Nov 30)
 - [x] Claude compared that run with the sweep: 46 of 48 match, S-27 and S-28 pass (Test 21, Nov 30)
 - [ ] After the playtests, Opus picks numbers for the six cells still off, using several Lab rolls (BALANCE-RESULTS.md). Do not apply the Lab's suggestions
 - [x] (S-27 sets W3-L1 Hard to 0.30; check in his playtest) W3-L1 Hard is too hard: Mr. Scott lost in Wave 2 twice (Gale Wraiths in Wave 1), then in the Final Wave with a Rail-heavy layout (Anchor 18/20 before it), then about four more losses (7 in all, no win); the Lab agrees. In the rebalance prompt, soften Wave 1 and the Final Wave on Hard and keep the rest (Opus)
