@@ -6,6 +6,8 @@
 
 End of Wave 1: Anchor 13/20 (7 lost), 60 crystals. Build: Rail Turret beside the Rift (upgraded), Archer Tower at the middle bend.
 
+Second try: Rail Turret moved further down the first stretch, Archer inside the bend covering two passes. End of Wave 1: Anchor 16/20 (4 lost), 78 crystals. Lost in Wave 2 again.
+
 Claude's read: Wave 1 opens with 6 Gale Wraiths. They are fast (1.57), cost 2 Anchor each, shrug off a quarter of arrow damage and half of Tesla damage, so an Archer opening leaks them. The Lab agrees (Hard 50%W / 38%A, most leaked Gale Wraith; ramp target 89). Verdict: W3-L1 Hard is too hard, and the wall is Wave 1. The rebalance after S-26 fixes it, starting with fewer or slower Gale Wraiths in Wave 1 on Hard so a student has time to learn the counter.
 
 ### W1-L4 Sunless Ruins (map identified from screenshots), Hard, Nov 29: win with Anchor 19/20
