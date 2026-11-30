@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><link rel="icon" href="data:,"><title>Rift Runners: mic test</title>
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:Lexend;font-weight:700;src:url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2')}
+body{margin:0;background:#0b0e24;color:#fff;font-family:Lexend,sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 16px 60px}
+h1{color:#ffd76a;margin:0 0 4px;font-size:24px}p,li{color:#cfd6ff;line-height:1.45;margin:4px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button,select,input[type=text]{font:700 15px Lexend,sans-serif;border-radius:8px;border:0;padding:8px 12px}
+button{cursor:pointer;background:#2a3470;color:#fff}button:disabled{opacity:.4}
+.card{background:#141a33;border-radius:14px;padding:14px;text-align:center}
+#word{font-size:72px;font-weight:700;line-height:1.2}
+#say{font-size:24px;padding:14px 34px;background:#ffd76a;color:#201800}#say.live{background:#3ddc84}
+.bar{height:8px;background:#0b0e24;border-radius:4px;margin:10px 0 0;overflow:hidden}#meter{height:8px;width:0;background:#3ddc84}
+#verdict{font-size:30px;font-weight:700;border-radius:10px;padding:8px;margin:12px 0 6px}
+.yes{background:#1e7a45}.no{background:#9b2c3c}.meh{background:#7a5a10}
+table{margin:8px auto;border-collapse:collapse}td,th{border:1px solid #3a4590;padding:4px 12px;font-size:16px}
+#right{background:#1e4a2e}#bad{background:#4a1d2a}#right.on{background:#3ddc84;color:#032}#bad.on{background:#ff6b6b;color:#200}
+#right,#bad{font-size:19px;padding:12px 20px}
+#note{width:min(500px,90%);background:#0b0e24;color:#fff;border:1px solid #3a4590;font-weight:400}
+#grid{display:flex;gap:6px;flex-wrap:wrap}.chip{background:#1d2550;font-weight:400}
+.chip.yes{background:#1e7a45}.chip.no{background:#9b2c3c}.chip.meh{background:#7a5a10}
+.chip.flag{box-shadow:0 0 0 3px #ffd76a}.chip.now{outline:3px solid #fff}
+pre{text-align:left;font-size:12px;white-space:pre-wrap}
+#out{width:100%;height:140px;background:#141a33;color:#fff;font:12px monospace;border-radius:8px}
+.good{color:#7dffb0}.warn,#saveWarn{color:#ff9a9a;font-weight:700}
+</style></head><body><main>
+<h1>Mic test</h1>
+<ol>
+<li>Pick a level. Press <b>SAY IT</b> (or the space bar), wait for <b>SPEAK NOW</b>, and say the word.</li>
+<li>The page shows what the game would do. Then press <b>Game got it right</b> or <b>Game got it wrong</b>. Wrong means it turned away a good reading, or accepted a bad one.</li>
+<li>If you said a word wrong on purpose, type what you said in the note box before you mark it.</li>
+<li>When done, press <b>Copy only the wrong ones</b> and paste it to Claude. Press <b>Download all data</b> to keep everything.</li>
+</ol>
+<p>For your own voice only. No audio is saved. Results stay on this computer.</p>
+<p id="status">Connecting to Azure...</p><p id="saveWarn"></p>
+<div class="row"><label>Level <select id="level"></select></label>
+<label>Show <select id="show"><option value="all">All words</option><option value="untested">Not tried yet</option><option value="rejected">Last try not accepted</option><option value="wrong">Marked game wrong</option><option value="runes">Runes only</option></select></label>
+<label><input type="checkbox" id="auto" checked> Go to next word after I mark</label>
+<label><input type="checkbox" id="useSaved"> Use the voice settings saved in my game</label></div>
+<div class="card">
+<div id="word"></div><p id="meta"></p>
+<div class="row" style="justify-content:center"><button id="prev">&#9664; Back</button><button id="say">SAY IT</button><button id="next">Next &#9654;</button></div>
+<div class="bar"><div id="meter"></div></div>
+<div id="result" hidden>
+<div id="verdict"></div><p id="detail"></p>
+<table id="soundTable"><thead><tr><th>Sound</th><th>Score</th><th>Azure's top guesses</th></tr></thead><tbody id="sounds"></tbody></table>
+<div class="row" style="justify-content:center"><input type="text" id="note" placeholder="Note (optional): what did you say?"></div>
+<div class="row" style="justify-content:center"><button id="right">&#10004; Game got it right (R)</button><button id="bad">&#10006; Game got it wrong (W)</button></div>
+<details><summary>Full Azure data</summary><pre id="raw"></pre></details>
+</div></div>
+<p id="count"></p><div id="grid"></div>
+<p>Green: accepted. Red: not accepted. Brown: no score. Gold ring: you marked the game wrong.</p>
+<div class="row"><button id="copyWrong">Copy only the wrong ones</button><button id="copyAll">Copy all tries</button><button id="download">Download all data</button><button id="clear">Erase results</button><span id="copied"></span></div>
+<textarea id="out" readonly hidden></textarea>
+<p style="font-size:12px">Uses the speech code from game build __BUILD__.</p>
+</main>
+<script>__BUNDLE__</script>
+</body></html>

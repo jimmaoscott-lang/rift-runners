@@ -21,6 +21,15 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 52: November 30, 2026 (mic test page)
+
+- Mr. Scott may do mic work tonight. Built mic-test.html (tools/mic-test/): every word in the 12 built levels, the Studio game's own speech code (abb7e51), his right or wrong mark on each try, all Azure data kept on his computer, copy and download.
+- Tested headless with a fake mic and fake Azure replies. A real mic and the real speech server are untested.
+- The page reads the game's saved voice settings only when its box is ticked, and never writes them. Rebuild it with build.mjs after any Studio speech or word change.
+- Next: Mr. Scott pastes the wrong tries or attaches the download; Opus for any speech rule change.
+
+---
+
 ## Session 51: November 30, 2026 (S-27 and S-28 check)
 
 - S-27 and S-28 pass (Test 21). Lab run matches the sweep in 46 of 48 cells. Any-plan grades went from 10 green to 32 green.

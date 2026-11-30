@@ -1,0 +1,223 @@
+// Rift Runners mic test page (Claude, Nov 30, 2026). Built by build.mjs.
+// Uses the Studio game's own speech.ts (mic, Chrome backup, Azure call, pass rules), so results match the game.
+import { speech } from '@studio/lib/speech';
+import { LEVELS, LEVEL_ORDER } from '@studio/data/level1';
+import { PLACEMENT_STAGE_WORDS } from '@studio/data/placement';
+
+declare const GAME_BUILD: string;
+const KEY = 'rr-miclab-v1';
+const $ = (id: string) => document.getElementById(id) as any;
+
+// Keep a copy of exactly what Azure sends back for each try.
+let lastAzure: any = null;
+const realFetch = window.fetch.bind(window);
+window.fetch = async (input: any, init?: any) => {
+  const url = String(input && input.url ? input.url : input);
+  const isCheck = url.includes('/check?ref=');
+  try {
+    const res = await realFetch(input, init);
+    if (isCheck) {
+      const ref = decodeURIComponent(url.split('ref=')[1] || '');
+      let body: any = null;
+      try { body = await res.clone().json(); } catch { body = null; }
+      lastAzure = { ref, httpStatus: res.status, body };
+    }
+    return res;
+  } catch (err) {
+    if (isCheck) lastAzure = { error: String(err) };
+    throw err;
+  }
+};
+
+interface Item { id: string; group: string; groupName: string; entry: any; pattern: string; }
+const items: Item[] = [];
+const patternOf = (e: any, fallback: string) => e.pattern || (e.w.match(/[aeiou]/) || [fallback])[0];
+function addGroup(group: string, groupName: string, entries: any[], fallback: string) {
+  for (const entry of entries) {
+    const id = `${group}:${entry.kind}:${entry.w}`;
+    if (!items.some((x) => x.id === id)) items.push({ id, group, groupName, entry, pattern: patternOf(entry, fallback) });
+  }
+}
+for (const lid of LEVEL_ORDER as string[]) {
+  const lv: any = (LEVELS as any)[lid];
+  if (!lv || !lv.realWords?.length) continue;
+  const tag = lid.toUpperCase();
+  addGroup(lid, `${tag} ${lv.name}`, [...lv.realWords, ...lv.runes], lv.vowels[0]);
+}
+const inLevels = new Set(items.map((i) => i.entry.kind + i.entry.w));
+const extra = Object.values(PLACEMENT_STAGE_WORDS as any).flat().filter((e: any) => !inLevels.has(e.kind + e.w));
+addGroup('basic', 'Basic Training only', extra as any[], 'a');
+
+let tries: any[] = [];
+try { tries = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { tries = []; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(tries)); $('saveWarn').textContent = ''; }
+  catch { $('saveWarn').textContent = 'This computer could not save. Download your data now.'; }
+}
+
+let view: Item[] = [];
+let pos = 0;
+let listening = false;
+const triesFor = (id: string) => tries.filter((t) => t.id === id);
+const lastTry = (id: string) => triesFor(id).slice(-1)[0];
+
+function applyFilter(keepId?: string) {
+  const g = $('level').value, show = $('show').value;
+  view = items.filter((i) => {
+    if (g !== 'all' && i.group !== g) return false;
+    const t = lastTry(i.id);
+    if (show === 'untested') return !t;
+    if (show === 'wrong') return triesFor(i.id).some((x) => x.mark === 'wrong');
+    if (show === 'rejected') return Boolean(t) && t.outcome !== 'match';
+    if (show === 'runes') return i.entry.kind === 'rune';
+    return true;
+  });
+  const found = view.findIndex((i) => i.id === keepId);
+  pos = found >= 0 ? found : 0;
+  draw();
+}
+
+const el = (tag: string, text = '', cls = '') => {
+  const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n;
+};
+const verdictText = (t: any) =>
+  t.outcome === 'match' ? 'ACCEPTED' : t.outcome === 'miss' ? 'NOT ACCEPTED' :
+  t.outcome === 'nothing' ? 'HEARD NOTHING' : t.outcome === 'again' ? 'TRY AGAIN (no score)' : 'MIC NOT AVAILABLE';
+const soundsText = (t: any) => (t.azure?.body?.word?.phonemes || [])
+  .map((p: any) => `${p.p} ${Math.round(p.score)} [${(p.best || []).map((b: any) => `${b.p} ${Math.round(b.score)}`).join(', ')}]`).join(' | ');
+
+function draw() {
+  const item = view[pos];
+  $('word').textContent = item ? item.entry.w : 'No words here';
+  $('meta').textContent = item
+    ? `${item.groupName} | ${item.entry.kind === 'rune' ? 'rune (made-up word)' : 'real word'}${item.entry.noSpeak ? ' | TAP ONLY in the game' : ''} | ${pos + 1} of ${view.length}`
+    : 'Change the Level or Show boxes.';
+  $('say').disabled = !item;
+  const t = item ? lastTry(item.id) : null;
+  $('result').hidden = !t;
+  if (t) {
+    $('verdict').textContent = verdictText(t);
+    $('verdict').className = t.outcome === 'match' ? 'yes' : t.outcome === 'miss' ? 'no' : 'meh';
+    $('detail').textContent = `Try ${triesFor(item.id).length} | checked by ${t.engine} | heard: "${t.heard || ''}" | ${t.note}`;
+    const body = $('sounds'); body.textContent = '';
+    for (const p of t.azure?.body?.word?.phonemes || []) {
+      const tr = el('tr');
+      tr.append(el('td', p.p), el('td', String(Math.round(p.score))),
+        el('td', (p.best || []).map((b: any) => `${b.p} ${Math.round(b.score)}`).join(',  ')));
+      body.append(tr);
+    }
+    $('soundTable').hidden = !body.children.length;
+    $('raw').textContent = JSON.stringify(t.azure, null, 1);
+    $('right').classList.toggle('on', t.mark === 'right');
+    $('bad').classList.toggle('on', t.mark === 'wrong');
+    $('note').value = t.myNote || '';
+  }
+  const grid = $('grid'); grid.textContent = '';
+  view.forEach((i, n) => {
+    const last = lastTry(i.id);
+    const b = el('button', i.entry.w, 'chip' + (n === pos ? ' now' : '') +
+      (last ? (last.outcome === 'match' ? ' yes' : last.outcome === 'miss' ? ' no' : ' meh') : '') +
+      (triesFor(i.id).some((x) => x.mark === 'wrong') ? ' flag' : ''));
+    b.onclick = () => { if (!listening) { pos = n; draw(); } };
+    grid.append(b);
+  });
+  const tested = new Set(tries.map((x) => x.id)).size;
+  $('count').textContent = `${tested} of ${items.length} words tried | ${tries.length} tries | ${tries.filter((x) => x.mark === 'wrong').length} marked game wrong`;
+}
+
+async function say() {
+  const item = view[pos];
+  if (!item) return;
+  if (listening) { speech.submitNow(); return; }
+  listening = true; lastAzure = null;
+  $('result').hidden = true;
+  $('say').textContent = 'Opening mic... wait';
+  let peak = 0;
+  let res: any;
+  try {
+    res = await speech.listen({ ...item.entry, pattern: item.pattern }, {
+      onReady: () => { $('say').textContent = 'SPEAK NOW (press again to send)'; $('say').classList.add('live'); },
+      onLevel: (v: number) => { peak = Math.max(peak, v); $('meter').style.width = `${Math.round(v * 100)}%`; },
+    });
+  } catch (err) {
+    res = { outcome: 'down', engine: 'off', heard: '', note: String(err) };
+  }
+  listening = false;
+  $('say').textContent = 'SAY IT'; $('say').classList.remove('live'); $('meter').style.width = '0';
+  if (res.note === 'cancelled') { draw(); return; }
+  tries.push({
+    time: new Date().toISOString(), id: item.id, level: item.groupName, word: item.entry.w, kind: item.entry.kind,
+    pattern: item.pattern, tapOnly: Boolean(item.entry.noSpeak), outcome: res.outcome, engine: res.engine,
+    heard: res.heard, note: res.note, reason: res.reason, diagnostic: res.diagnostic, azure: lastAzure,
+    micPeak: Math.round(peak * 100) / 100, savedVoiceSettingsUsed: $('useSaved').checked, gameBuild: GAME_BUILD, mark: '', myNote: '',
+  });
+  save(); draw();
+}
+
+function mark(value: 'right' | 'wrong') {
+  const item = view[pos]; const t = item && lastTry(item.id);
+  if (!t || listening) return;
+  t.mark = value; save();
+  if ($('auto').checked && pos < view.length - 1) pos++;
+  draw();
+}
+const step = (d: number) => { if (!listening && view.length) { pos = (pos + d + view.length) % view.length; draw(); } };
+
+function report(onlyWrong: boolean) {
+  const list = onlyWrong ? tries.filter((t) => t.mark === 'wrong') : tries;
+  const head = [`Rift Runners mic test | game build ${GAME_BUILD} | ${list.length} tries${onlyWrong ? ' (game got it wrong only)' : ''}`,
+    'level | word | kind | game said | my mark | checked by | heard | game note | my note | Azure sounds: sound score [top guesses]'];
+  return head.concat(list.map((t) => [t.level.split(' ')[0], t.word, t.kind + (t.tapOnly ? ' tap-only' : ''), verdictText(t),
+    t.mark ? `game ${t.mark.toUpperCase()}` : 'not marked', t.engine + (t.savedVoiceSettingsUsed ? ' +saved voice settings' : ''),
+    t.heard || '', t.note, t.myNote || '', soundsText(t)].join(' | '))).join('\n');
+}
+async function copy(onlyWrong: boolean) {
+  const text = report(onlyWrong);
+  $('out').hidden = false; $('out').value = text;
+  try { await navigator.clipboard.writeText(text); $('copied').textContent = 'Copied. Paste it to Claude.'; }
+  catch { $('out').select(); $('copied').textContent = 'Press Ctrl+C to copy the selected text.'; }
+}
+function download() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ gameBuild: GAME_BUILD, tries }, null, 1)], { type: 'application/json' }));
+  a.download = `rift-mic-test-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+const sel = $('level');
+for (const g of Array.from(new Set(items.map((i) => i.group)))) {
+  const o = el('option', items.find((i) => i.group === g)!.groupName) as HTMLOptionElement; o.value = g; sel.append(o);
+}
+const all = el('option', 'All levels') as HTMLOptionElement; all.value = 'all'; sel.append(all);
+sel.onchange = () => applyFilter();
+$('show').onchange = () => applyFilter();
+$('say').onclick = say;
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('right').onclick = () => mark('right');
+$('bad').onclick = () => mark('wrong');
+$('note').oninput = () => { const t = view[pos] && lastTry(view[pos].id); if (t) { t.myNote = $('note').value; save(); } };
+$('copyAll').onclick = () => copy(false);
+$('copyWrong').onclick = () => copy(true);
+$('download').onclick = download;
+let armed = 0;
+$('clear').onclick = () => {
+  if (Date.now() - armed > 4000) { armed = Date.now(); $('clear').textContent = 'Press again to erase all results'; setTimeout(() => ($('clear').textContent = 'Erase results'), 4000); return; }
+  tries = []; save(); $('clear').textContent = 'Erase results'; applyFilter();
+};
+$('useSaved').checked = new URLSearchParams(location.search).get('saved') === '1';
+$('useSaved').onchange = () => { location.search = $('useSaved').checked ? '?saved=1' : ''; };
+document.addEventListener('keydown', (e) => {
+  if (/INPUT|TEXTAREA|SELECT/.test((e.target as any).tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); if (!$('say').disabled) say(); }
+  else if (e.key === 'r') mark('right');
+  else if (e.key === 'w') mark('wrong');
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
+document.addEventListener('click', (e) => { const b = (e.target as any).closest?.('button'); if (b) b.blur(); });
+applyFilter();
+speech.initAzure().then((ok) => {
+  $('status').textContent = ok ? 'Azure is connected.' : 'Azure is NOT connected. Results would come from Chrome only. Reload the page to try again.';
+  $('status').className = ok ? 'good' : 'warn';
+});
