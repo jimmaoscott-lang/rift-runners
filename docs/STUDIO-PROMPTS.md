@@ -22,7 +22,7 @@ CLAUDE TESTS AFTER:
 
 ## S-27: New creature health for every built level (balance numbers only)
 
-Status: ready (Nov 30)
+Status: tested (fa2ca86; Claude checked the diff, Nov 30: only the 12 balance lines and two docs; Lab run matches the sweep; playtests pending)
 Goes with: CHECKLIST Step 8 (rebalance); docs/BALANCE-RESULTS.md "Run after S-26" and "Sweep, Nov 30"
 
 Why: the S-26 run showed most random plans winning on Hard and Expert in Worlds 1 and 2 (up to 100%), while W3-L1 Hard could not be won (Mr. Scott lost about 7 times; the Lab won 0% of random plans). The old health cuts (0.25 to 0.45) were set for the weaker robot before S-23. Claude ran the Lab's own code headlessly on every graded cell, two seeds each, and picked the creature health (balance) that puts each cell near its tries-to-win target while the robot's best plans still win (Easy and Normal 100%, Hard and Expert 90% or more). Data only: no waves, creatures, defenders or costs change. W3-L2 Expert stays 0.43 (Mr. Scott's Expert reference). Start crystals stay as they are.
@@ -65,7 +65,7 @@ CLAUDE TESTS AFTER:
 
 ## S-28: Lab aims at tries-to-win, with targets measured from Mr. Scott's games
 
-Status: ready (Nov 30)
+Status: tested (abb7e51; Claude checked, Nov 30: only listed files, sim.ts and bot.ts untouched, grades match; Lab suggestion estimates are not reliable, see BALANCE-RESULTS.md)
 Goes with: docs/BALANCE-RESULTS.md "Calibrating any plan wins"
 
 Why: S-26's "any plan wins" targets were guesses. Mr. Scott's own games now calibrate them: W3-L2 Expert took him 10 to 12 tries and the Lab's random plans win 22%; W1-L4 Hard and W2-L5 Expert he won on his first try (Lab 96% and 79%); W3-L1 Hard he never won (Lab 0%). Fitting those gives new targets for his tries table. The Lab's suggestions should also aim at this number (how many tries a student needs), since that is the feel Mr. Scott asked for. Builder Mode Lab only.

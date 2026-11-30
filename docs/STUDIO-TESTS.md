@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 21: S-27 and S-28 (November 30, 2026)
+
+Studio commit abb7e51. Studio repo only read. **Both pass.** S-27 changed only the 12 balance lines and two docs. S-28 changed only the listed files; sim.ts and bot.ts untouched. Lint and build pass. Level 1 loads at 1366 x 768 and 1093 x 614 at about 60 frames a second headless. Missing files were only favicon.ico and /api/speech/health on the test server; one outside address was blocked from Claude's computer. Claude did not play a full level, hear audio or use a mic.
+
+Ranked problems:
+1. **Lab suggestions are unreliable (high).** They come from a 45-plan search; the table uses 200. Both numeric suggestions in this run fail in full-size runs. Do not apply them. No effect on students.
+2. **One Lab roll is too noisy to tune from (high).** Pick numbers from several rolls. No effect on students.
+3. **Six cells are more than 10 points off on a four-roll average (medium).** List in BALANCE-RESULTS.md. Students may find those too easy or too hard.
+4. **W2-L5 Expert: the robot's best plans win only 60 to 100% (medium).** Needs Mr. Scott's playtest.
+5. **BUILD.md still lists the older any-plan targets (Nov 29) above the new ones (low).** Fix with the next prompt.
+
+---
+
 ## Test 20: Mr. Scott's second W3-L2 Expert win, replayed in the real game and the Lab (November 29, 2026)
 
 From 14 screenshots, Builder Mode on, Expert. Locks cleared before wave 1, Fluent before every wave, no reading during waves, towers bought during waves with kill crystals. **Won with Anchor 17/20; all 3 lost in wave 1.** Rally and Meteor were charged from wave 3 and saved for the Final Wave; Freeze was never used.

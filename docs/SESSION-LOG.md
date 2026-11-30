@@ -21,6 +21,15 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 51: November 30, 2026 (S-27 and S-28 check)
+
+- S-27 and S-28 pass (Test 21). Lab run matches the sweep in 46 of 48 cells. Any-plan grades went from 10 green to 32 green.
+- Four-roll check on the 16 off cells: six are more than 10 points off. The Lab's suggestion estimates fail in full-size runs; do not apply them.
+- No new prompt. Calls (Claude): leave the game as is for the Dec 2 meeting, playtest first, then Opus picks numbers.
+- Next: Mr. Scott plays W1-L1 Easy, W3-L1 Hard, W2-L5 Expert.
+
+---
+
 ## Session 50: November 30, 2026 (rebalance from the Lab)
 
 - Mr. Scott pasted the S-26 run (Ramp). Most Worlds 1 and 2 cells: 75 to 100% of random plans win on Hard and Expert. W3-L1 Hard 0%; W1-L1 and W1-L2 Easy only about half.
