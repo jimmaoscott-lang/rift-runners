@@ -145,7 +145,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Ramp and "any plan wins" OK'd by Mr. Scott; Lab prompt S-26 written (Nov 29)
 - [ ] Mr. Scott runs S-25 and S-26 (sync after each), runs the Lab on All levels with Grade against: Ramp, and pastes Copy results
 - [ ] Claude checks S-26 grades with tools/studio-tests/regrade_ramp.py, sets exact any-plan targets from W3-L2 Expert, then writes one prompt moving every level onto the ramp (Opus)
-- [ ] W3-L1 Hard is too hard: Mr. Scott lost in Wave 2 twice (Anchor 13/20, then 16/20), then in the Final Wave with a Rail-heavy layout (18/20 before it); fix Wave 1 and the Final Wave on Hard, keep the rest ( after Wave 1, Gale Wraiths); the Lab agrees. Fix Wave 1 on Hard in the rebalance prompt (Opus)
+- [ ] W3-L1 Hard is too hard: Mr. Scott lost in Wave 2 twice (Gale Wraiths in Wave 1), then in the Final Wave with a Rail-heavy layout (Anchor 18/20 before it); the Lab agrees. In the rebalance prompt, soften Wave 1 and the Final Wave on Hard and keep the rest (Opus)
 - [ ] Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
 - [x] Mr. Scott listened through every clip (Nov 29); Claude measured start delay, cut-off ends and loudness on all 512 and wrote docs/word-ipa.json
 - [x] S-21: rebuild the whole word sound file from word-ipa.json (synced fe623a7; Test 14 passed the technical checks, Nov 29)
