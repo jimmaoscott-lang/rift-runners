@@ -21,6 +21,13 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## S-29 check and mic test rebuild (November 30, 2026, evening)
+
+- S-29 (e063468): diff, lint, build and the 78-try replay pass. 10 planted errors now miss, mib passes, two glitch tries get a free redo, no other result changed.
+- Rebuilt mic-test.html from e063468; fake mic test passes. Real mic check is Mr. Scott's. S-30 not run yet. Rebuild the page again after S-30.
+
+---
+
 ## Session 53: November 30, 2026 (mic test results, Opus)
 
 - Mr. Scott attached his mic test download (78 tries). Level 3 misreads passed because every one changed a consonant, and the game barely checks consonants.
