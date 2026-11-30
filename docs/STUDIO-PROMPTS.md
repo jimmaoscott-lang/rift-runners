@@ -101,7 +101,7 @@ CLAUDE TESTS AFTER:
 
 ## S-26: Lab grades every level on the difficulty ramp and reports "any plan wins"
 
-Status: tested (db8d5a7; Lab run pasted Nov 30, grades match regrade_ramp.py)
+Status: tested (db8d5a7; Lab run pasted Nov 30; 45 of 48 grades match regrade_ramp.py, the other 3 sit on a grade edge where the Lab uses unrounded Anchor, so the Lab is right)
 Goes with: CHECKLIST Step 8 (Lab targets); docs/BALANCE-RESULTS.md ("Losing is part of the fun" and the difficulty ramp, both OK'd by Mr. Scott Nov 29)
 
 Why: today the Lab compares every level to W1-L1, so a later level that is harder on purpose shows red. The ramp gives each level its own target: a little harder each level, each new world starting a bit easier than the last world's final level. The Lab also only grades the robot's best plans (a student who has figured the level out). Mr. Scott wants students to lose some first tries, so the Lab adds a second number: the share of the robot's random plans that win, as a stand-in for a first try. Measurement call (Claude): use the random plans only (bot.ts winRateRandom). The refined plans are small tweaks of the best plans and would make first tries look too easy. This changes only the Builder Mode Balance Lab.
