@@ -1,5 +1,242 @@
 # Balance Lab Results
 
+## Sweep and calibration, Nov 30 (Claude; prompts S-27 and S-28)
+
+### Calibrating "any plan wins" from Mr. Scott's games
+
+| Cell | Mr. Scott | Lab random plans that win |
+|---|---|---|
+| W1-L4 Hard (0.44) | won first try, 19/20 | about 96% |
+| W2-L5 Expert (0.25) | won first try, 20/20 | 79% |
+| W3-L2 Expert (0.43) | 10 to 12 tries | 22% |
+| W3-L1 Hard (0.49) | about 7 losses, no win | 0% |
+
+The Lab's random plans are stronger than a first try, so the S-26 guesses (Hard 30 to 15%, Expert 10 to 2%) were far too low. A curve through these points (tries about (1 / any)^1.6) turns his tries table into: Easy 1 to 2 tries = 95 to 80%, Normal 2 to 3 = 65 to 50%, Hard 3 to 5 = 50 to 36%, Expert 8 to 12 = 27 to 21%. Built on four games, so recheck as he plays more.
+
+Decision (Claude, balance call): tries to win is the main target. The Anchor ramp stays as a second check. When both cannot be met, a good plan must still win (Easy and Normal 100%, Hard and Expert 90%), and the any-plan target decides.
+
+### How the numbers were picked
+
+tools/studio-tests/balance_sweep.ts ran the Studio Lab's own bot (Plays like Mr. Scott, Lab seed 101) on every graded cell at 13 balance values, then 5 values around the best one with two seeds (101 and 202). Raw data: docs/balance-sweeps/2026-11-30-*.jsonl; picker: tools/studio-tests/balance_choose.py. The bot at seed 101 reproduced the pasted S-26 numbers exactly (W1-L4 Expert 100%W / 100%A, any 98%).
+
+Findings:
+- The old cuts (0.25 in World 2, 0.40 in World 1) were set for the weaker pre-S-23 robot; with the new robot most plans win. Most levels need more health.
+- W1-L1 and W1-L2 Easy were too hard for a 40% reader (only half of plans won); they get less health.
+- W3-L1 Hard falls off a cliff between 0.43 and 0.49 (all plans win to none). 0.30 matches his 7 losses.
+- Results swing a lot between nearby values and seeds (W1-L4 Hard, W2-L4 Normal, W3-L2 Normal). Where a cell sat on a cliff Claude picked the easier side.
+- W3-L2 Expert stays 0.43 (his Expert reference).
+
+Expected at the S-27 numbers (seed 101; t = new any-plan target):
+
+| Level | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| W1-L1 | 0.7 → 100%W/100%A, any 92% (t 95) | 1.0 → 100%W/100%A, any 57% (t 65) | 0.8 → 100%W/100%A, any 47% (t 50) | 1.05 → 100%W/100%A, any 25% (t 27) |
+| W1-L2 | 0.6 → 100%W/100%A, any 97% (t 95) | 0.95 → 100%W/100%A, any 62% (t 65) | 0.6 → 100%W/100%A, any 28% (t 50) | 0.9 → 100%W/100%A, any 27% (t 27) |
+| W1-L3 | 0.5 → 100%W/100%A, any 91% (t 94) | 0.75 → 100%W/97%A, any 73% (t 64) | 0.65 → 100%W/83%A, any 49% (t 49) | 0.7 → 100%W/82%A, any 36% (t 27) |
+| W1-L4 | 0.55 → 100%W/91%A, any 98% (t 94) | 0.75 → 100%W/87%A, any 61% (t 64) | 0.5 → 100%W/86%A, any 96% (t 49) | 0.65 → 100%W/89%A, any 32% (t 27) |
+| W1-L5 | 0.6 → 100%W/100%A, any 98% (t 93) | 0.7 → 100%W/99%A, any 73% (t 63) | 0.5 → 100%W/76%A, any 37% (t 49) | 0.55 → 90%W/74%A, any 41% (t 26) |
+| W2-L1 | 0.5 → 100%W/82%A, any 94% (t 93) | 0.6 → 100%W/100%A, any 74% (t 63) | 0.5 → 90%W/81%A, any 53% (t 48) | 0.55 → 100%W/96%A, any 37% (t 26) |
+| W2-L2 | 0.2 → 100%W/100%A, any 94% (t 93) | 0.45 → 100%W/99%A, any 62% (t 63) | 0.35 → 100%W/90%A, any 52% (t 48) | 0.5 → 100%W/70%A, any 31% (t 26) |
+| W2-L3 | 0.45 → 100%W/97%A, any 87% (t 92) | 0.5 → 100%W/100%A, any 68% (t 62) | 0.45 → 100%W/64%A, any 28% (t 47) | 0.55 → 100%W/65%A, any 25% (t 26) |
+| W2-L4 | 0.35 → 100%W/89%A, any 93% (t 92) | 0.37 → (2 seeds only) | 0.3 → 100%W/96%A, any 56% (t 47) | 0.4 → 100%W/69%A, any 25% (t 26) |
+| W2-L5 | 0.4 → 100%W/99%A, any 93% (t 92) | 0.45 → 100%W/96%A, any 73% (t 62) | 0.3 → 100%W/77%A, any 56% (t 47) | 0.35 → 80%W/68%A, any 34% (t 26) |
+| W3-L1 | 0.35 → 100%W/100%A, any 88% (t 91) | 0.48 → 100%W/96%A, any 48% (t 61) | 0.3 → 100%W/100%A, any 37% (t 46) | 0.4 → 100%W/95%A, any 21% (t 25) |
+| W3-L2 | 0.2 → 100%W/96%A, any 96% (t 91) | 0.35 → 100%W/84%A, any 91% (t 61) | 0.3 → 90%W/82%A, any 54% (t 46) | 0.43 → 100%W/78%A, any 22% (t 25) |
+
+
+## Run after S-26 (Ramp grading), November 30, 2026
+
+Pasted by Mr. Scott from Builder Mode, Balance Lab, Copy results. Built at db8d5a7. Balance as before S-27.
+
+```
+Rift Runners Balance Lab Results
+Robot: Plays like Mr. Scott
+Grading: Ramp
+Bot: Skilled student (Hero Powers + counter-aware buying, 5 word-roll seeds per cell)
+Reading model: Starts at column accuracy, +5% after each wave (cap 95%; 100% stays 100%)
+Ramp (best plans, Anchor left): Easy 95 | Normal 95, -0.5 per level and per world | Hard 92, -1.5 per level and per world | Expert 86, -1.5 per level and per world, kept 70 to 85
+Any plan wins (random plans that win; W1-L1 to W8-L5): Easy 90 to 75% | Normal 60 to 40% | Hard 30 to 15% | Expert 10 to 2%
+Markers: first [G/Y/R] is the ramp (G within 5 pts, Y within 10, R beyond or wins under 90%); second is any plan wins
+Suggestion bounds: startCrystals 1x to 2x, balance 0.10 to 1.20
+
+W1-L1 (World 1: The Thornwood Level 1: Thornwood Edge) | startCrystals 105 | balance 1.0 (default)
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G] any 50% [R]     100%W / 100%A                     100%W / 100%A                     100%W / 100%A                     
+Normal   100%W / 78%A                      100%W / 100%A [G] any 57% [G]     70%W / 61%A                       100%W / 100%A                     
+Hard     0%W / 0%A                         30%W / 18%A                       90%W / 85%A [Y] any 26% [G]       100%W / 100%A                     
+Expert   0%W / 0%A                         0%W / 0%A                         100%W / 85%A                      100%W / 95%A [Y] any 34% [R]      
+  Easy target 95.0% Anchor (got 100%, G) | any plan wins target 90.0% (got 50%, R)
+  Normal target 95.0% Anchor (got 100%, G) | any plan wins target 60.0% (got 57%, G)
+  Hard target 92.0% Anchor (got 85%, Y) | any plan wins target 30.0% (got 26%, G)
+  Expert target 85.0% Anchor (got 95%, Y) | any plan wins target 10.0% (got 34%, R)
+
+W1-L2 (World 1: The Thornwood Level 2: Bramble Crossing) | startCrystals 140 | balance E 1 / N 0.8 / H 0.7 / X 1
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G] any 59% [R]     60%W / 39%A                       100%W / 100%A                     100%W / 100%A                     
+Normal   100%W / 100%A                     100%W / 93%A [G] any 85% [R]      100%W / 100%A                     100%W / 100%A                     
+Hard     60%W / 34%A                       90%W / 78%A                       100%W / 96%A [G] any 8% [R]       100%W / 99%A                      
+Expert   0%W / 0%A                         0%W / 0%A                         10%W / 10%A                       100%W / 99%A [R] any 14% [Y]      
+  Easy target 95.0% Anchor (got 100%, G) | any plan wins target 89.6% (got 59%, R)
+  Normal target 94.5% Anchor (got 93%, G) | any plan wins target 59.5% (got 85%, R)
+  Hard target 90.5% Anchor (got 96%, G) | any plan wins target 29.6% (got 8%, R)
+  Expert target 84.5% Anchor (got 99%, R) | any plan wins target 9.8% (got 14%, Y)
+Suggested changes for red target cells:
+  Expert @ Starts at 100% (Too easy): Needs wave redesign (most leaked: Thornback)
+
+W1-L3 (World 1: The Thornwood Level 3: Hollow Bridge) | startCrystals 155 | balance E 0.4 / N 0.4 / H 0.4 / X 0.4
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 97%A [G] any 96% [G]      100%W / 100%A                     100%W / 100%A                     100%W / 100%A                     
+Normal   100%W / 100%A                     100%W / 100%A [Y] any 99% [R]     100%W / 100%A                     100%W / 100%A                     
+Hard     90%W / 72%A                       100%W / 100%A                     100%W / 99%A [Y] any 100% [R]     100%W / 100%A                     
+Expert   30%W / 13%A                       100%W / 69%A                      100%W / 100%A                     100%W / 92%A [Y] any 99% [R]      
+  Easy target 95.0% Anchor (got 97%, G) | any plan wins target 89.2% (got 96%, G)
+  Normal target 94.0% Anchor (got 100%, Y) | any plan wins target 59.0% (got 99%, R)
+  Hard target 89.0% Anchor (got 99%, Y) | any plan wins target 29.2% (got 100%, R)
+  Expert target 83.0% Anchor (got 92%, Y) | any plan wins target 9.6% (got 99%, R)
+
+W1-L4 (World 1: The Thornwood Level 4: Sunless Ruins) | startCrystals 205 | balance E 0.4 / N 0.4 / H 0.44 / X 0.4
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 96%A [G] any 100% [Y]     100%W / 100%A                     100%W / 100%A                     100%W / 100%A                     
+Normal   80%W / 76%A                       100%W / 93%A [G] any 98% [R]      100%W / 100%A                     100%W / 100%A                     
+Hard     70%W / 58%A                       90%W / 76%A                       100%W / 93%A [G] any 99% [R]      100%W / 99%A                      
+Expert   30%W / 12%A                       100%W / 77%A                      100%W / 91%A                      100%W / 100%A [R] any 98% [R]     
+  Easy target 95.0% Anchor (got 96%, G) | any plan wins target 88.8% (got 100%, Y)
+  Normal target 93.5% Anchor (got 93%, G) | any plan wins target 58.5% (got 98%, R)
+  Hard target 87.5% Anchor (got 93%, G) | any plan wins target 28.8% (got 99%, R)
+  Expert target 81.5% Anchor (got 100%, R) | any plan wins target 9.4% (got 98%, R)
+Suggested changes for red target cells:
+  startCrystals: 205, balance: { easy: 0.40, normal: 0.40, hard: 0.44, expert: 0.60 }
+  Expert @ Starts at 100% (Too easy): startCrystals 205 -> 205, balance 0.40 -> 0.60 (est 100%W / 84%A Target)
+
+W1-L5 (World 1: The Thornwood Level 5: Thornking's Heart) | startCrystals 440 | balance E 0.4 / N 0.4 / H 0.45 / X 0.4
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G] any 99% [Y]     100%W / 100%A                     100%W / 100%A                     100%W / 100%A                     
+Normal   100%W / 100%A                     100%W / 100%A [Y] any 100% [R]    100%W / 100%A                     100%W / 100%A                     
+Hard     80%W / 53%A                       80%W / 70%A                       100%W / 86%A [G] any 66% [R]      100%W / 100%A                     
+Expert   30%W / 27%A                       90%W / 73%A                       100%W / 89%A                      100%W / 99%A [R] any 95% [R]      
+  Easy target 95.0% Anchor (got 100%, G) | any plan wins target 88.5% (got 99%, Y)
+  Normal target 93.0% Anchor (got 100%, Y) | any plan wins target 57.9% (got 100%, R)
+  Hard target 86.0% Anchor (got 86%, G) | any plan wins target 28.5% (got 66%, R)
+  Expert target 80.0% Anchor (got 99%, R) | any plan wins target 9.2% (got 95%, R)
+Suggested changes for red target cells:
+  Expert @ Starts at 100% (Too easy): Needs wave redesign (most leaked: Rift Wisp)
+
+W2-L1 (World 2: The Sunken Foundry Level 1: Ashgate Outpost) | startCrystals 225 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G] any 100% [Y]    100%W / 100%A                     100%W / 100%A                     100%W / 100%A                     
+Normal   100%W / 100%A                     100%W / 100%A [Y] any 100% [R]    100%W / 99%A                      100%W / 100%A                     
+Hard     60%W / 60%A                       100%W / 96%A                      100%W / 99%A [Y] any 99% [R]      100%W / 100%A                     
+Expert   100%W / 92%A                      100%W / 90%A                      100%W / 100%A                     100%W / 100%A [R] any 100% [R]    
+  Easy target 95.0% Anchor (got 100%, G) | any plan wins target 88.1% (got 100%, Y)
+  Normal target 94.5% Anchor (got 100%, Y) | any plan wins target 57.4% (got 100%, R)
+  Hard target 90.5% Anchor (got 99%, Y) | any plan wins target 28.1% (got 99%, R)
+  Expert target 84.5% Anchor (got 100%, R) | any plan wins target 9.0% (got 100%, R)
+Suggested changes for red target cells:
+  startCrystals: 225, balance: { easy: 0.25, normal: 0.25, hard: 0.25, expert: 0.55 }
+  Expert @ Starts at 100% (Too easy): startCrystals 225 -> 225, balance 0.25 -> 0.55 (est 100%W / 80%A Target)
+
+W2-L2 (World 2: The Sunken Foundry Level 2: Smelter Causeway) | startCrystals 245 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 96%A [G] any 91% [G]      100%W / 100%A                     100%W / 100%A                     100%W / 100%A                     
+Normal   100%W / 99%A                      100%W / 99%A [G] any 90% [R]      100%W / 98%A                      100%W / 100%A                     
+Hard     100%W / 76%A                      100%W / 94%A                      100%W / 99%A [R] any 85% [R]      100%W / 100%A                     
+Expert   70%W / 40%A                       100%W / 74%A                      100%W / 99%A                      100%W / 99%A [R] any 96% [R]      
+  Easy target 95.0% Anchor (got 96%, G) | any plan wins target 87.7% (got 91%, G)
+  Normal target 94.0% Anchor (got 99%, G) | any plan wins target 56.9% (got 90%, R)
+  Hard target 89.0% Anchor (got 99%, R) | any plan wins target 27.7% (got 85%, R)
+  Expert target 83.0% Anchor (got 99%, R) | any plan wins target 8.8% (got 96%, R)
+Suggested changes for red target cells:
+  startCrystals: 245, balance: { easy: 0.25, normal: 0.25, hard: 0.31, expert: 0.43 }
+  Hard @ Starts at 80% (Too easy): startCrystals 245 -> 245, balance 0.25 -> 0.31 (est 100%W / 89%A Target)
+  Expert @ Starts at 100% (Too easy): startCrystals 245 -> 245, balance 0.25 -> 0.43 (est 100%W / 86%A Target)
+
+W2-L3 (World 2: The Sunken Foundry Level 3: Ironrift Crossing) | startCrystals 255 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G] any 98% [Y]     100%W / 99%A                      100%W / 100%A                     100%W / 100%A                     
+Normal   100%W / 100%A                     100%W / 97%A [G] any 99% [R]      100%W / 95%A                      100%W / 100%A                     
+Hard     100%W / 77%A                      100%W / 99%A                      100%W / 100%A [R] any 97% [R]     100%W / 100%A                     
+Expert   90%W / 72%A                       100%W / 87%A                      100%W / 100%A                     100%W / 99%A [R] any 99% [R]      
+  Easy target 95.0% Anchor (got 100%, G) | any plan wins target 87.3% (got 98%, Y)
+  Normal target 93.5% Anchor (got 97%, G) | any plan wins target 56.4% (got 99%, R)
+  Hard target 87.5% Anchor (got 100%, R) | any plan wins target 27.3% (got 97%, R)
+  Expert target 81.5% Anchor (got 99%, R) | any plan wins target 8.6% (got 99%, R)
+Suggested changes for red target cells:
+  startCrystals: 255, balance: { easy: 0.25, normal: 0.25, hard: 0.31, expert: 0.25 }
+  Hard @ Starts at 80% (Too easy): startCrystals 255 -> 255, balance 0.25 -> 0.31 (est 100%W / 89%A Target)
+  Expert @ Starts at 100% (Too easy): Needs wave redesign (most leaked: Cinder Imp)
+
+W2-L4 (World 2: The Sunken Foundry Level 4: Crucible Bastion) | startCrystals 440 | balance E 0.25 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 100%A [G] any 98% [Y]     100%W / 100%A                     100%W / 100%A                     100%W / 100%A                     
+Normal   100%W / 96%A                      100%W / 100%A [Y] any 100% [R]    100%W / 100%A                     100%W / 100%A                     
+Hard     70%W / 43%A                       90%W / 78%A                       100%W / 98%A [R] any 77% [R]      100%W / 100%A                     
+Expert   20%W / 10%A                       60%W / 43%A                       100%W / 83%A                      100%W / 99%A [R] any 75% [R]      
+  Easy target 95.0% Anchor (got 100%, G) | any plan wins target 86.9% (got 98%, Y)
+  Normal target 93.0% Anchor (got 100%, Y) | any plan wins target 55.9% (got 100%, R)
+  Hard target 86.0% Anchor (got 98%, R) | any plan wins target 26.9% (got 77%, R)
+  Expert target 80.0% Anchor (got 99%, R) | any plan wins target 8.4% (got 75%, R)
+Suggested changes for red target cells:
+  startCrystals: 440, balance: { easy: 0.25, normal: 0.25, hard: 0.31, expert: 0.37 }
+  Hard @ Starts at 80% (Too easy): startCrystals 440 -> 440, balance 0.25 -> 0.31 (est 100%W / 83%A Target)
+  Expert @ Starts at 100% (Too easy): startCrystals 440 -> 440, balance 0.25 -> 0.37 (est 100%W / 81%A Target)
+
+W2-L5 (World 2: The Sunken Foundry Level 5: The Furnace Core) | startCrystals 440 | balance E 0.15 / N 0.25 / H 0.25 / X 0.25
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 99%A [G] any 100% [Y]     100%W / 100%A                     100%W / 100%A                     100%W / 100%A                     
+Normal   100%W / 100%A                     100%W / 100%A [Y] any 97% [R]     100%W / 100%A                     100%W / 99%A                      
+Hard     100%W / 83%A                      100%W / 89%A                      100%W / 99%A [R] any 81% [R]      100%W / 99%A                      
+Expert   60%W / 52%A                       60%W / 53%A                       90%W / 64%A                       100%W / 92%A [R] any 79% [R]      
+  Easy target 95.0% Anchor (got 99%, G) | any plan wins target 86.5% (got 100%, Y)
+  Normal target 92.5% Anchor (got 100%, Y) | any plan wins target 55.4% (got 97%, R)
+  Hard target 84.5% Anchor (got 99%, R) | any plan wins target 26.5% (got 81%, R)
+  Expert target 78.5% Anchor (got 92%, R) | any plan wins target 8.2% (got 79%, R)
+Suggested changes for red target cells:
+  startCrystals: 440, balance: { easy: 0.15, normal: 0.25, hard: 0.31, expert: 0.25 }
+  Hard @ Starts at 80% (Too easy): startCrystals 440 -> 440, balance 0.25 -> 0.31 (est 100%W / 84%A Target)
+  Expert @ Starts at 100% (Too easy): Needs wave redesign (most leaked: Cinder Imp)
+
+W3-L1 (World 3: The Silver Spires Level 1: Dawnbreak Terrace) | startCrystals 520 | balance E 0.58 / N 0.54 / H 0.49 / X 0.43
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     100%W / 98%A [G] any 21% [R]      100%W / 100%A                     100%W / 100%A                     100%W / 100%A                     
+Normal   60%W / 60%A                       100%W / 99%A [G] any 36% [Y]      100%W / 100%A                     100%W / 100%A                     
+Hard     0%W / 0%A                         20%W / 14%A                       50%W / 38%A [R] any 0% [R]        100%W / 81%A                      
+Expert   0%W / 0%A                         0%W / 0%A                         70%W / 45%A                       80%W / 56%A [R] any 10% [G]       
+  Easy target 95.0% Anchor (got 98%, G) | any plan wins target 86.2% (got 21%, R)
+  Normal target 94.0% Anchor (got 99%, G) | any plan wins target 54.9% (got 36%, Y)
+  Hard target 89.0% Anchor (got 38%, R) | any plan wins target 26.2% (got 0%, R)
+  Expert target 83.0% Anchor (got 56%, R) | any plan wins target 7.9% (got 10%, G)
+Suggested changes for red target cells:
+  Hard @ Starts at 80% (Too hard): Needs wave redesign (most leaked: Gale Wraith)
+  Expert @ Starts at 100% (Too hard): Needs wave redesign (most leaked: Gale Wraith)
+
+W3-L2 (World 3: The Silver Spires Level 2: Stonewatch Pass) | startCrystals 520 | balance E 0.58 / N 0.54 / H 0.49 / X 0.43
+Diff     Starts at 40%                     Starts at 60%                     Starts at 80%                     Starts at 100%                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Easy     50%W / 50%A [R] any 31% [R]       100%W / 100%A                     100%W / 100%A                     100%W / 100%A                     
+Normal   40%W / 15%A                       100%W / 90%A [G] any 47% [G]      100%W / 96%A                      100%W / 100%A                     
+Hard     0%W / 0%A                         0%W / 0%A                         50%W / 36%A [R] any 11% [Y]       100%W / 90%A                      
+Expert   0%W / 0%A                         10%W / 5%A                        30%W / 21%A                       100%W / 78%A [G] any 22% [R]      
+  Easy target 95.0% Anchor (got 50%, R) | any plan wins target 85.8% (got 31%, R)
+  Normal target 93.5% Anchor (got 90%, G) | any plan wins target 54.4% (got 47%, G)
+  Hard target 87.5% Anchor (got 36%, R) | any plan wins target 25.8% (got 11%, Y)
+  Expert target 81.5% Anchor (got 78%, G) | any plan wins target 7.7% (got 22%, R)
+Suggested changes for red target cells:
+  startCrystals: 520, balance: { easy: 0.10, normal: 0.54, hard: 0.40, expert: 0.43 }
+  Easy @ Starts at 40% (Too hard): startCrystals 520 -> 520, balance 0.58 -> 0.10 (est 100%W / 100%A Target)
+  Hard @ Starts at 80% (Too hard): startCrystals 520 -> 520, balance 0.49 -> 0.40 (est 100%W / 84%A Target)
+```
+
 ## Mr. Scott's wins (screenshots for the Lab robot)
 
 ### W3-L1 Dawnbreak Terrace, Hard, Nov 29: lost (in Wave 2)

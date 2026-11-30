@@ -21,6 +21,15 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 50: November 30, 2026 (rebalance from the Lab)
+
+- Mr. Scott pasted the S-26 run (Ramp). Most Worlds 1 and 2 cells: 75 to 100% of random plans win on Hard and Expert. W3-L1 Hard 0%; W1-L1 and W1-L2 Easy only about half.
+- Calibrated any-plan targets from his own games (four data points). New targets: Easy 95 to 80%, Normal 65 to 50%, Hard 50 to 36%, Expert 27 to 21%. Decision (Claude): tries to win is the main target; the Anchor ramp is a second check.
+- Swept balance with the Lab's own code (616 grid runs, 480 refine runs, two seeds). Wrote S-27 (12 balance lines) and S-28 (Lab targets and suggestions). Tools saved: balance_sweep.ts, balance_choose.py.
+- Next: Mr. Scott runs S-27 then S-28, playtests, reruns the Lab.
+
+---
+
 ## Session 49: November 30, 2026 (S-25, S-26 check)
 
 - Mr. Scott: everything works on the school guest login.

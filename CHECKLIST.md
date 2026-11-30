@@ -144,9 +144,11 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [ ] Claude tests S-23, then sets the Lab's Expert ceiling from W3-L2 (S-23 step 6b) and decides whether World 3 Hard is too hard (Test 19 problem 2: Hard at 80% won 0 of 500 played his way; Normal won 47%)
 - [x] Ramp and "any plan wins" OK'd by Mr. Scott; Lab prompt S-26 written (Nov 29)
 - [x] Mr. Scott ran and synced S-25 (c4fc193) and S-26 (db8d5a7), Nov 30; Claude checked both diffs
-- [ ] Mr. Scott runs the Lab on All levels with Grade against: Ramp, and pastes Copy results
-- [ ] Claude checks S-26 grades with tools/studio-tests/regrade_ramp.py, sets exact any-plan targets from W3-L2 Expert, then writes one prompt moving every level onto the ramp (Opus)
-- [ ] W3-L1 Hard is too hard: Mr. Scott lost in Wave 2 twice (Gale Wraiths in Wave 1), then in the Final Wave with a Rail-heavy layout (Anchor 18/20 before it), then about four more losses (7 in all, no win); the Lab agrees. In the rebalance prompt, soften Wave 1 and the Final Wave on Hard and keep the rest (Opus)
+- [x] Mr. Scott ran the Lab on All levels with Ramp grading (Nov 30; saved in BALANCE-RESULTS.md)
+- [x] Claude checked S-26 grades, calibrated any-plan targets from Mr. Scott's games, swept balance on every graded cell, and wrote S-27 (balance numbers) and S-28 (Lab targets) (Nov 30)
+- [ ] Mr. Scott runs S-27 and S-28 (sync after each), plays the three Done when checks, runs the Lab on All levels and pastes Copy results
+- [ ] Claude compares that run with the Nov 30 sweep and fixes any cell still off (Sonnet can compare; Opus if numbers need picking)
+- [x] (S-27 sets W3-L1 Hard to 0.30; check in his playtest) W3-L1 Hard is too hard: Mr. Scott lost in Wave 2 twice (Gale Wraiths in Wave 1), then in the Final Wave with a Rail-heavy layout (Anchor 18/20 before it), then about four more losses (7 in all, no win); the Lab agrees. In the rebalance prompt, soften Wave 1 and the Final Wave on Hard and keep the rest (Opus)
 - [ ] Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
 - [x] Mr. Scott listened through every clip (Nov 29); Claude measured start delay, cut-off ends and loudness on all 512 and wrote docs/word-ipa.json
 - [x] S-21: rebuild the whole word sound file from word-ipa.json (synced fe623a7; Test 14 passed the technical checks, Nov 29)

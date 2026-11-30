@@ -20,6 +20,85 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-27: New creature health for every built level (balance numbers only)
+
+Status: ready (Nov 30)
+Goes with: CHECKLIST Step 8 (rebalance); docs/BALANCE-RESULTS.md "Run after S-26" and "Sweep, Nov 30"
+
+Why: the S-26 run showed most random plans winning on Hard and Expert in Worlds 1 and 2 (up to 100%), while W3-L1 Hard could not be won (Mr. Scott lost about 7 times; the Lab won 0% of random plans). The old health cuts (0.25 to 0.45) were set for the weaker robot before S-23. Claude ran the Lab's own code headlessly on every graded cell, two seeds each, and picked the creature health (balance) that puts each cell near its tries-to-win target while the robot's best plans still win (Easy and Normal 100%, Hard and Expert 90% or more). Data only: no waves, creatures, defenders or costs change. W3-L2 Expert stays 0.43 (Mr. Scott's Expert reference). Start crystals stay as they are.
+
+```
+Task S-27: set new creature health numbers for every built level. Do only this task.
+
+File to change: src/data/level1.ts (only the balance lines named below), plus docs/SESSION-LOG.md and BUILD.md (decisions list only).
+Leave alone: every other field in every level (startCrystals, waves, words, runes, defenders, anchor, maps), creatures, defenders, costs, difficulty settings, the Balance Lab code, speech, voices, Spanish supports, save data.
+
+1. Set each level's balance line to exactly these numbers (easy, normal, hard, expert):
+   W1-L1 Thornwood Edge: it has no balance line today. Add one right after its startCrystals line:
+     balance: { easy: 0.70, normal: 1.0, hard: 0.80, expert: 1.05 },
+   W1-L2 Bramble Crossing: balance: { easy: 0.60, normal: 0.95, hard: 0.60, expert: 0.90 },
+   W1-L3 Hollow Bridge: balance: { easy: 0.50, normal: 0.75, hard: 0.65, expert: 0.70 },
+   W1-L4 Sunless Ruins: balance: { easy: 0.55, normal: 0.75, hard: 0.50, expert: 0.65 },
+   W1-L5 Thornking's Heart: balance: { easy: 0.60, normal: 0.70, hard: 0.50, expert: 0.55 },
+   W2-L1 Ashgate Outpost: balance: { easy: 0.50, normal: 0.60, hard: 0.50, expert: 0.55 },
+   W2-L2 Smelter Causeway: balance: { easy: 0.20, normal: 0.45, hard: 0.35, expert: 0.50 },
+   W2-L3 Ironrift Crossing: balance: { easy: 0.45, normal: 0.50, hard: 0.45, expert: 0.55 },
+   W2-L4 Crucible Bastion: balance: { easy: 0.35, normal: 0.37, hard: 0.30, expert: 0.40 },
+   W2-L5 The Furnace Core: balance: { easy: 0.40, normal: 0.45, hard: 0.30, expert: 0.35 },
+   W3-L1 Dawnbreak Terrace: balance: { easy: 0.35, normal: 0.48, hard: 0.30, expert: 0.40 },
+   W3-L2 Stonewatch Pass: today it copies W3-L1's balance (balance: W3_LEVEL1.balance ? { ...W3_LEVEL1.balance } : undefined). Replace that line with its own:
+     balance: { easy: 0.20, normal: 0.35, hard: 0.30, expert: 0.43 },
+2. Change nothing else. The Lab and the game both read these lines, so no other file needs a change.
+3. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-27: new balance numbers for W1-L1 to W3-L2 from Claude's Lab sweep." Add to the Mr. Scott's decisions list in BUILD.md: "Level balance is set from the Lab so each difficulty matches its tries-to-win target: Easy 1 to 2 tries, Normal 2 to 3, Hard 3 to 5, Expert 8 to 12, while a good plan still wins. W3-L2 Expert stays the Expert reference. (Nov 30)"
+```
+
+Done when (Mr. Scott checks, after syncing):
+1. Play W1-L1 on Easy: it should feel easy.
+2. Play W3-L1 on Hard: it should be beatable in a few tries.
+3. Play one World 2 level on Expert: you should not win it without a loss on your first try.
+
+CLAUDE TESTS AFTER:
+- The diff changes only the 12 balance lines (11 edited, 1 added) and the two docs.
+- Run the Lab (All levels, Ramp) after S-28 and compare with the sweep.
+
+---
+
+## S-28: Lab aims at tries-to-win, with targets measured from Mr. Scott's games
+
+Status: ready (Nov 30)
+Goes with: docs/BALANCE-RESULTS.md "Calibrating any plan wins"
+
+Why: S-26's "any plan wins" targets were guesses. Mr. Scott's own games now calibrate them: W3-L2 Expert took him 10 to 12 tries and the Lab's random plans win 22%; W1-L4 Hard and W2-L5 Expert he won on his first try (Lab 96% and 79%); W3-L1 Hard he never won (Lab 0%). Fitting those gives new targets for his tries table. The Lab's suggestions should also aim at this number (how many tries a student needs), since that is the feel Mr. Scott asked for. Builder Mode Lab only.
+
+```
+Task S-28: update the Balance Lab's "any plan wins" targets and aim suggestions at them. Do only this task.
+
+Files to change: src/balance/labTypes.ts, src/balance/labRunner.ts, src/components/BalanceLabScreen.tsx (text only if needed), docs/SESSION-LOG.md, BUILD.md (decisions list only).
+Leave alone: src/balance/sim.ts, src/balance/bot.ts, level data, and everything the game uses. "W1-L1 (old)" grading works exactly as now.
+
+1. In labTypes.ts ANY_PLAN_WIN_TARGETS, set (top is W1-L1, bottom is W8-L5; tolerances unchanged):
+   easy: top 95, bottom 80. normal: top 65, bottom 50. hard: top 50, bottom 36. expert: top 27, bottom 21.
+2. Change ANY_PLAN_SUMMARY_LINE to:
+   "Any plan wins (random plans that win; W1-L1 to W8-L5): Easy 95 to 80% | Normal 65 to 50% | Hard 50 to 36% | Expert 27 to 21% (about 1 to 2, 2 to 3, 3 to 5 and 8 to 12 tries)"
+3. Suggestions in Ramp mode aim at the any-plan target instead of the Anchor ramp:
+   - Make a suggestion for a target cell when its any-plan grade is red, or its best plans win under 90%.
+   - "Easier than target" means the probe's report.winRateRandom is above the any-plan target and its best plans win 90% or more. Anything else is harder.
+   - Distance to target is the any-plan gap in points, plus 100 when best plans win under 90%.
+   - Keep the same search steps and bounds (startCrystals 1x to 2x, balance 0.10 to 1.20). Notes say "any plan wins target".
+4. The Anchor ramp grade stays in the table and the target lines exactly as now, as a second check. It no longer drives suggestions.
+5. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-28: any plan wins targets calibrated from Mr. Scott's games; suggestions aim at them." Add to the Mr. Scott's decisions list in BUILD.md: "Tries to win is the main balance target. The Lab's any plan wins targets come from Mr. Scott's own games: Easy 95 to 80%, Normal 65 to 50%, Hard 50 to 36%, Expert 27 to 21%. (Nov 30)"
+```
+
+Done when (Mr. Scott checks, after syncing):
+1. Balance Lab, Ramp: the header shows "Easy 95 to 80% | Normal 65 to 50% | Hard 50 to 36% | Expert 27 to 21%".
+2. Run All levels and paste Copy results to Claude.
+
+CLAUDE TESTS AFTER:
+- Only the listed files changed; sim.ts and bot.ts untouched.
+- Grades match tools/studio-tests/regrade_ramp.py with the new table, and each cell matches the Nov 30 sweep at the S-27 numbers.
+
+---
+
 ## S-26: Lab grades every level on the difficulty ramp and reports "any plan wins"
 
 Status: built (db8d5a7, Nov 30; code checked by Claude: formulas match, sim.ts and bot.ts untouched, lint and build pass; waiting on his Lab run)
