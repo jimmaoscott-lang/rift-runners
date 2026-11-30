@@ -127,6 +127,9 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [ ] Rerun All levels, save to docs/BALANCE-RESULTS.md; Claude writes one prompt setting startCrystals and balance for every level
 - [ ] Mr. Scott playtests 2 or 3 rebalanced levels; then the Lab check becomes a required step for every new level
 
+### Step 5d. Victory finish (Mr. Scott, Nov 30)
+- [ ] Today a win cuts away at once, before the player sees every creature defeated. Wanted: the battle plays until the last enemy is defeated, then a congratulations moment with a visual reward such as a star rating, then a smooth transition into the cutscene. Claude checks the Studio win code and existing star rating, then writes the prompt (the cutscene pause still applies: no new cutscene art or narration)
+
 ### Step 6. Playtest (Mr. Scott)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
 
