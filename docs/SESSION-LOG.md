@@ -21,6 +21,16 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 53: November 30, 2026 (mic test results, Opus)
+
+- Mr. Scott attached his mic test download (78 tries). Level 3 misreads passed because every one changed a consonant, and the game barely checks consonants.
+- Replayed every try through the Studio's own scoreAzureWord (matches the game exactly). Wrote S-29 (consonant swap rule plus a free redo for Azure glitches): catches 10 planted errors, keeps every good reading, fixes mib, map and mub. Wrote S-30: word voice fits saved after an Azure miss accepted every reading of that word; closed, and consonant misses no longer open Voice Check.
+- Saved tools/studio-tests/mic_replay.mts and the fixture. Test 22 in STUDIO-TESTS.md.
+- Mr. Scott did not remember three unnoted tries (bed 1, bed 3, fed); left as unknowns.
+- Next: Mr. Scott runs S-29, then S-30. Sonnet checks them with the replay tool and rebuilds mic-test.html.
+
+---
+
 ## Session 52: November 30, 2026 (mic test page)
 
 - Mr. Scott may do mic work tonight. Built mic-test.html (tools/mic-test/): every word in the 12 built levels, the Studio game's own speech code (abb7e51), his right or wrong mark on each try, all Azure data kept on his computer, copy and download.

@@ -1,0 +1,8250 @@
+{
+ "gameBuild": "abb7e51",
+ "tries": [
+  {
+   "time": "2026-11-30T19:55:56.936Z",
+   "id": "w1-l1:real:map",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "map",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "map",
+   "note": "vowel æ 28 (heard oʊ), cons 34/1, word 35",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short a",
+    "heard": "long o",
+    "score": 28,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 28,
+     "heardIpa": "oʊ",
+     "wordScore": 35
+    }
+   },
+   "azure": {
+    "ref": "map",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "map",
+     "score": {
+      "accuracy": 35,
+      "pron": 7,
+      "completeness": 0
+     },
+     "word": {
+      "w": "map",
+      "accuracy": 35,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 34,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 87
+         },
+         {
+          "p": "m",
+          "score": 46
+         },
+         {
+          "p": "ɹ",
+          "score": 46
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 28,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 86
+         },
+         {
+          "p": "ɪ",
+          "score": 53
+         },
+         {
+          "p": "n",
+          "score": 45
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 1,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 86
+         },
+         {
+          "p": "ɪ",
+          "score": 46
+         },
+         {
+          "p": "ə",
+          "score": 45
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.53,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T19:56:03.200Z",
+   "id": "w1-l1:real:map",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "map",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "map",
+   "note": "vowel æ 100 (heard æ), cons 100/75, word 90",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 90,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 100,
+     "heardIpa": "æ",
+     "wordScore": 90
+    }
+   },
+   "azure": {
+    "ref": "map",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "map",
+     "score": {
+      "accuracy": 90,
+      "pron": 94,
+      "completeness": 100
+     },
+     "word": {
+      "w": "map",
+      "accuracy": 90,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 100,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 18
+         },
+         {
+          "p": "oʊ",
+          "score": 17
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 25
+         },
+         {
+          "p": "ɛ",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 75,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 52
+         },
+         {
+          "p": "t",
+          "score": 43
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T19:56:16.415Z",
+   "id": "w1-l1:real:zap",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "zap",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "zap",
+   "note": "vowel æ 100 (heard æ), cons 100/67, word 88",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 88,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 100,
+     "heardIpa": "æ",
+     "wordScore": 88
+    }
+   },
+   "azure": {
+    "ref": "zap",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "zap",
+     "score": {
+      "accuracy": 88,
+      "pron": 92.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "zap",
+      "accuracy": 88,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "z",
+        "score": 100,
+        "best": [
+         {
+          "p": "z",
+          "score": 100
+         },
+         {
+          "p": "ð",
+          "score": 38
+         },
+         {
+          "p": "oʊ",
+          "score": 29
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 43
+         },
+         {
+          "p": "z",
+          "score": 34
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 67,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 66
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.81,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:11:22.639Z",
+   "id": "w1-l1:real:gas",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "gas",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "gas",
+   "note": "vowel æ 50 (heard ɛ), cons 21/66, word 68",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short a",
+    "heard": "short e",
+    "score": 50,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 50,
+     "heardIpa": "ɛ",
+     "wordScore": 68
+    }
+   },
+   "azure": {
+    "ref": "gas",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "gas",
+     "score": {
+      "accuracy": 68,
+      "pron": 80.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "gas",
+      "accuracy": 68,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "g",
+        "score": 21,
+        "best": [
+         {
+          "p": "s",
+          "score": 85
+         },
+         {
+          "p": "k",
+          "score": 69
+         },
+         {
+          "p": "j",
+          "score": 62
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 50,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 83
+         },
+         {
+          "p": "æ",
+          "score": 60
+         },
+         {
+          "p": "j",
+          "score": 60
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 66,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 57
+         },
+         {
+          "p": "z",
+          "score": 44
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.7,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:11:28.375Z",
+   "id": "w1-l1:real:gas",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "gas",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "gas",
+   "note": "vowel æ 100 (heard æ), cons 78/96, word 94",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 94,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 100,
+     "heardIpa": "æ",
+     "wordScore": 94
+    }
+   },
+   "azure": {
+    "ref": "gas",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "gas",
+     "score": {
+      "accuracy": 94,
+      "pron": 96.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "gas",
+      "accuracy": 94,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "g",
+        "score": 78,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 50
+         },
+         {
+          "p": "k",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 13
+         },
+         {
+          "p": "g",
+          "score": 7
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 96,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         },
+         {
+          "p": "t",
+          "score": 41
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:11:36.052Z",
+   "id": "w1-l1:real:lab",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "lab",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "lab",
+   "note": "vowel æ 100 (heard æ), cons 100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 100,
+     "heardIpa": "æ",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "lab",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "lab",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "lab",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 33
+         },
+         {
+          "p": "g",
+          "score": 25
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 8
+         },
+         {
+          "p": "ə",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 100,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 37
+         },
+         {
+          "p": "p",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:11:41.962Z",
+   "id": "w1-l1:real:cab",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "cab",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "cab",
+   "note": "vowel æ 100 (heard æ), cons 87/91, word 95",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 95,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 100,
+     "heardIpa": "æ",
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "cab",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "cab",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "cab",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 87,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 99
+         },
+         {
+          "p": "æ",
+          "score": 16
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 38
+         },
+         {
+          "p": "ɛ",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 91,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 48
+         },
+         {
+          "p": "p",
+          "score": 41
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:11:47.217Z",
+   "id": "w1-l1:real:jab",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "jab",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "jab",
+   "note": "vowel æ 100 (heard æ), cons 100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 100,
+     "heardIpa": "æ",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "jab",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "jab",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "jab",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 100,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "tʃ",
+          "score": 96
+         },
+         {
+          "p": "t",
+          "score": 53
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 31
+         },
+         {
+          "p": "ɑ",
+          "score": 29
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 100,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 44
+         },
+         {
+          "p": "oʊ",
+          "score": 35
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.62,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:11:52.547Z",
+   "id": "w1-l1:real:tag",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "tag",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "tag",
+   "note": "vowel æ 100 (heard æ), cons 87/100, word 97",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 97,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 100,
+     "heardIpa": "æ",
+     "wordScore": 97
+    }
+   },
+   "azure": {
+    "ref": "tag",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "tag",
+     "score": {
+      "accuracy": 97,
+      "pron": 98.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "tag",
+      "accuracy": 97,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "t",
+        "score": 87,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 43
+         },
+         {
+          "p": "k",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 45
+         },
+         {
+          "p": "g",
+          "score": 26
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 100,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 26
+         },
+         {
+          "p": "d",
+          "score": 23
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.86,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:11:57.394Z",
+   "id": "w1-l1:real:fan",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "fan",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fan",
+   "note": "vowel æ 69 (heard æ), cons 57/74, word 78",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 78,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 69,
+     "heardIpa": "æ",
+     "wordScore": 78
+    }
+   },
+   "azure": {
+    "ref": "fan",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fan",
+     "score": {
+      "accuracy": 78,
+      "pron": 86.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fan",
+      "accuracy": 78,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 57,
+        "best": [
+         {
+          "p": "æ",
+          "score": 93
+         },
+         {
+          "p": "b",
+          "score": 69
+         },
+         {
+          "p": "m",
+          "score": 66
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 69,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 49
+         },
+         {
+          "p": "n",
+          "score": 37
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 74,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 47
+         },
+         {
+          "p": "d",
+          "score": 32
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:12:02.251Z",
+   "id": "w1-l1:real:hit",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "hit",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "hit",
+   "note": "vowel ɪ 100 (heard ɪ), cons 79/82, word 87",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 87,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɪ",
+     "wordScore": 87
+    }
+   },
+   "azure": {
+    "ref": "hit",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "hit",
+     "score": {
+      "accuracy": 87,
+      "pron": 92.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "hit",
+      "accuracy": 87,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "h",
+        "score": 79,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 96
+         },
+         {
+          "p": "h",
+          "score": 96
+         },
+         {
+          "p": "oʊ",
+          "score": 33
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 57
+         },
+         {
+          "p": "t",
+          "score": 43
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 82,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 26
+         },
+         {
+          "p": "d",
+          "score": 25
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:12:06.945Z",
+   "id": "w1-l1:real:rip",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "rip",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "rip",
+   "note": "vowel ɪ 100 (heard ɪ), cons 100/70, word 86",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 86,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɪ",
+     "wordScore": 86
+    }
+   },
+   "azure": {
+    "ref": "rip",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "rip",
+     "score": {
+      "accuracy": 86,
+      "pron": 91.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "rip",
+      "accuracy": 86,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 36
+         },
+         {
+          "p": "ɪ",
+          "score": 33
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 24
+         },
+         {
+          "p": "ɛ",
+          "score": 9
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 70,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 42
+         },
+         {
+          "p": "t",
+          "score": 40
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:12:11.997Z",
+   "id": "w1-l1:real:dig",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "dig",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "dig",
+   "note": "vowel ɪ 80 (heard ɪ), cons 34/69, word 73",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 73,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 80,
+     "heardIpa": "ɪ",
+     "wordScore": 73
+    }
+   },
+   "azure": {
+    "ref": "dig",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "dig",
+     "score": {
+      "accuracy": 73,
+      "pron": 83.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "dig",
+      "accuracy": 73,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "d",
+        "score": 34,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 84
+         },
+         {
+          "p": "b",
+          "score": 66
+         },
+         {
+          "p": "oʊ",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 80,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "eɪ",
+          "score": 60
+         },
+         {
+          "p": "ɛ",
+          "score": 53
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 69,
+        "best": [
+         {
+          "p": "g",
+          "score": 92
+         },
+         {
+          "p": "k",
+          "score": 50
+         },
+         {
+          "p": "n",
+          "score": 49
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.76,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:12:16.497Z",
+   "id": "w1-l1:real:zip",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "zip",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "zip",
+   "note": "vowel ɪ 100 (heard ɪ), cons 100/75, word 88",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 88,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɪ",
+     "wordScore": 88
+    }
+   },
+   "azure": {
+    "ref": "zip",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "zip",
+     "score": {
+      "accuracy": 88,
+      "pron": 92.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "zip",
+      "accuracy": 88,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "z",
+        "score": 100,
+        "best": [
+         {
+          "p": "z",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 18
+         },
+         {
+          "p": "oʊ",
+          "score": 11
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 56
+         },
+         {
+          "p": "p",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 75,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 42
+         },
+         {
+          "p": "k",
+          "score": 29
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.72,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:12:21.230Z",
+   "id": "w1-l1:real:fit",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "fit",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fit",
+   "note": "vowel ɪ 100 (heard ɪ), cons 82/82, word 89",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 89,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɪ",
+     "wordScore": 89
+    }
+   },
+   "azure": {
+    "ref": "fit",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fit",
+     "score": {
+      "accuracy": 89,
+      "pron": 93.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fit",
+      "accuracy": 89,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 82,
+        "best": [
+         {
+          "p": "f",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 36
+         },
+         {
+          "p": "v",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 58
+         },
+         {
+          "p": "f",
+          "score": 39
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 82,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "θ",
+          "score": 29
+         },
+         {
+          "p": "p",
+          "score": 20
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:12:26.119Z",
+   "id": "w1-l1:real:win",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "win",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "win",
+   "note": "vowel ɪ 88 (heard ɛ), cons 58/76, word 80",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 80,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 88,
+     "heardIpa": "ɛ",
+     "wordScore": 80
+    }
+   },
+   "azure": {
+    "ref": "win",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "win",
+     "score": {
+      "accuracy": 80,
+      "pron": 88,
+      "completeness": 100
+     },
+     "word": {
+      "w": "win",
+      "accuracy": 80,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "w",
+        "score": 58,
+        "best": [
+         {
+          "p": "m",
+          "score": 95
+         },
+         {
+          "p": "w",
+          "score": 86
+         },
+         {
+          "p": "oʊ",
+          "score": 45
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 88,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 91
+         },
+         {
+          "p": "m",
+          "score": 72
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 76,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 38
+         },
+         {
+          "p": "oʊ",
+          "score": 38
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:12:30.657Z",
+   "id": "w1-l1:real:pin",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "pin",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "pin",
+   "note": "vowel ɪ 87 (heard ɪ), cons 78/77, word 84",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 84,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 87,
+     "heardIpa": "ɪ",
+     "wordScore": 84
+    }
+   },
+   "azure": {
+    "ref": "pin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "pin",
+     "score": {
+      "accuracy": 84,
+      "pron": 90.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "pin",
+      "accuracy": 84,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 78,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 76
+         },
+         {
+          "p": "t",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 87,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 96
+         },
+         {
+          "p": "ɛ",
+          "score": 92
+         },
+         {
+          "p": "æ",
+          "score": 58
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 77,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 44
+         },
+         {
+          "p": "oʊ",
+          "score": 43
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:12:34.623Z",
+   "id": "w1-l1:real:mix",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "mix",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "mix",
+   "note": "vowel ɪ 98 (heard ɪ), cons 62/78/62, word 77",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 77,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 98,
+     "heardIpa": "ɪ",
+     "wordScore": 77
+    }
+   },
+   "azure": {
+    "ref": "mix",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mix",
+     "score": {
+      "accuracy": 77,
+      "pron": 86.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mix",
+      "accuracy": 77,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 62,
+        "best": [
+         {
+          "p": "p",
+          "score": 77
+         },
+         {
+          "p": "m",
+          "score": 75
+         },
+         {
+          "p": "oʊ",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 98,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 93
+         },
+         {
+          "p": "k",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 78,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 59
+         },
+         {
+          "p": "t",
+          "score": 30
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 62,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 59
+         },
+         {
+          "p": "z",
+          "score": 49
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.31,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:12:42.584Z",
+   "id": "w1-l1:rune:mib",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "mib",
+   "kind": "rune",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "mib",
+   "note": "vowel ɪ 24 (heard j), cons 47/57, word 62",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short i",
+    "score": 24,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 24,
+     "heardIpa": "j",
+     "wordScore": 62
+    }
+   },
+   "azure": {
+    "ref": "mib",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mib",
+     "score": {
+      "accuracy": 62,
+      "pron": 77.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mib",
+      "accuracy": 62,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 47,
+        "best": [
+         {
+          "p": "j",
+          "score": 91
+         },
+         {
+          "p": "m",
+          "score": 73
+         },
+         {
+          "p": "b",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 24,
+        "best": [
+         {
+          "p": "j",
+          "score": 96
+         },
+         {
+          "p": "i",
+          "score": 86
+         },
+         {
+          "p": "ɪ",
+          "score": 75
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 57,
+        "best": [
+         {
+          "p": "b",
+          "score": 92
+         },
+         {
+          "p": "ə",
+          "score": 91
+         },
+         {
+          "p": "ɛ",
+          "score": 59
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:13:07.772Z",
+   "id": "w1-l1:rune:pid",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "pid",
+   "kind": "rune",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "pidd",
+   "note": "vowel ɪ 77 (heard ɪ), cons 87/74, word 84",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 84,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 77,
+     "heardIpa": "ɪ",
+     "wordScore": 84
+    }
+   },
+   "azure": {
+    "ref": "pidd",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "pidd",
+     "score": {
+      "accuracy": 84,
+      "pron": 90.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "pidd",
+      "accuracy": 84,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 87,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 45
+         },
+         {
+          "p": "b",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 77,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 99
+         },
+         {
+          "p": "i",
+          "score": 92
+         },
+         {
+          "p": "ɛ",
+          "score": 74
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 74,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 72
+         },
+         {
+          "p": "ɹ",
+          "score": 45
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.99,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:13:12.511Z",
+   "id": "w1-l1:rune:yat",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "yat",
+   "kind": "rune",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "yat",
+   "note": "vowel æ 100 (heard ɛ), cons 87/83, word 90",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 90,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 90
+    }
+   },
+   "azure": {
+    "ref": "yat",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "yat",
+     "score": {
+      "accuracy": 90,
+      "pron": 94,
+      "completeness": 100
+     },
+     "word": {
+      "w": "yat",
+      "accuracy": 90,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "j",
+        "score": 87,
+        "best": [
+         {
+          "p": "j",
+          "score": 100
+         },
+         {
+          "p": "i",
+          "score": 41
+         },
+         {
+          "p": "oʊ",
+          "score": 35
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 83,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 26
+         },
+         {
+          "p": "ɛ",
+          "score": 23
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.88,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:13:16.931Z",
+   "id": "w1-l1:rune:zim",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "zim",
+   "kind": "rune",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "zim",
+   "note": "vowel ɪ 80 (heard ɛ), cons 100/86, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 80,
+     "heardIpa": "ɛ",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "zim",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "zim",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "zim",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "z",
+        "score": 100,
+        "best": [
+         {
+          "p": "z",
+          "score": 100
+         },
+         {
+          "p": "v",
+          "score": 74
+         },
+         {
+          "p": "ð",
+          "score": 51
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 80,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 95
+         },
+         {
+          "p": "i",
+          "score": 88
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 86,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 39
+         },
+         {
+          "p": "oʊ",
+          "score": 38
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.55,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:13:21.422Z",
+   "id": "w1-l1:rune:baf",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "baf",
+   "kind": "rune",
+   "pattern": "a",
+   "tapOnly": true,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "baff",
+   "note": "vowel æ 68 (heard æ), cons 40/60, word 68",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 68,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 68,
+     "heardIpa": "æ",
+     "wordScore": 68
+    }
+   },
+   "azure": {
+    "ref": "baff",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "baff",
+     "score": {
+      "accuracy": 68,
+      "pron": 80.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "baff",
+      "accuracy": 68,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 40,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 87
+         },
+         {
+          "p": "n",
+          "score": 50
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 68,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 71
+         },
+         {
+          "p": "p",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "f",
+        "score": 60,
+        "best": [
+         {
+          "p": "f",
+          "score": 99
+         },
+         {
+          "p": "oʊ",
+          "score": 58
+         },
+         {
+          "p": "p",
+          "score": 46
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:13:26.318Z",
+   "id": "w1-l1:rune:jat",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "jat",
+   "kind": "rune",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "jat",
+   "note": "vowel ɑ 33 (heard æ), cons 72/48, word 65",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 65,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 33,
+     "heardIpa": "æ",
+     "wordScore": 65
+    }
+   },
+   "azure": {
+    "ref": "jat",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "jat",
+     "score": {
+      "accuracy": 65,
+      "pron": 79,
+      "completeness": 100
+     },
+     "word": {
+      "w": "jat",
+      "accuracy": 65,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 72,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 99
+         },
+         {
+          "p": "tʃ",
+          "score": 97
+         },
+         {
+          "p": "æ",
+          "score": 73
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 33,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 91
+         },
+         {
+          "p": "t",
+          "score": 3
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 48,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 22
+         },
+         {
+          "p": "d",
+          "score": 16
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.99,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:13:30.632Z",
+   "id": "w1-l1:rune:kib",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "kib",
+   "kind": "rune",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "kib",
+   "note": "vowel ɪ 92 (heard ɪ), cons 66/78, word 83",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 83,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 92,
+     "heardIpa": "ɪ",
+     "wordScore": 83
+    }
+   },
+   "azure": {
+    "ref": "kib",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "kib",
+     "score": {
+      "accuracy": 83,
+      "pron": 89.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "kib",
+      "accuracy": 83,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 66,
+        "best": [
+         {
+          "p": "k",
+          "score": 93
+         },
+         {
+          "p": "g",
+          "score": 87
+         },
+         {
+          "p": "j",
+          "score": 70
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 92,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "j",
+          "score": 80
+         },
+         {
+          "p": "ɛ",
+          "score": 75
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 78,
+        "best": [
+         {
+          "p": "b",
+          "score": 91
+         },
+         {
+          "p": "ə",
+          "score": 81
+         },
+         {
+          "p": "p",
+          "score": 72
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.9,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:13:55.681Z",
+   "id": "w1-l1:rune:mib",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "mib",
+   "kind": "rune",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "mib",
+   "note": "vowel ɪ 57 (heard ɪ), cons 61/78, word 80",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 80,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 57,
+     "heardIpa": "ɪ",
+     "wordScore": 80
+    }
+   },
+   "azure": {
+    "ref": "mib",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mib",
+     "score": {
+      "accuracy": 80,
+      "pron": 88,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mib",
+      "accuracy": 80,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 61,
+        "best": [
+         {
+          "p": "m",
+          "score": 76
+         },
+         {
+          "p": "ɪ",
+          "score": 75
+         },
+         {
+          "p": "ɛ",
+          "score": 55
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 57,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 99
+         },
+         {
+          "p": "ɛ",
+          "score": 93
+         },
+         {
+          "p": "æ",
+          "score": 62
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 78,
+        "best": [
+         {
+          "p": "b",
+          "score": 93
+         },
+         {
+          "p": "m",
+          "score": 88
+         },
+         {
+          "p": "p",
+          "score": 46
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:04.191Z",
+   "id": "w1-l2:real:cob",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "cob",
+   "kind": "real",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "cob",
+   "note": "vowel ɔ 61 (heard ɑ), cons 28/79, word 70",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 70,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 61,
+     "heardIpa": "ɑ",
+     "wordScore": 70
+    }
+   },
+   "azure": {
+    "ref": "cob",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "cob",
+     "score": {
+      "accuracy": 70,
+      "pron": 82,
+      "completeness": 100
+     },
+     "word": {
+      "w": "cob",
+      "accuracy": 70,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 28,
+        "best": [
+         {
+          "p": "k",
+          "score": 92
+         },
+         {
+          "p": "s",
+          "score": 73
+         },
+         {
+          "p": "t",
+          "score": 59
+         }
+        ]
+       },
+       {
+        "p": "ɔ",
+        "score": 61,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ʌ",
+          "score": 75
+         },
+         {
+          "p": "h",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 79,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 49
+         },
+         {
+          "p": "p",
+          "score": 44
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.75,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:09.071Z",
+   "id": "w1-l2:real:pod",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "pod",
+   "kind": "real",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "pod",
+   "note": "vowel ɑ 100 (heard ɑ), cons 96/85, word 94",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 94,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 100,
+     "heardIpa": "ɑ",
+     "wordScore": 94
+    }
+   },
+   "azure": {
+    "ref": "pod",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "pod",
+     "score": {
+      "accuracy": 94,
+      "pron": 96.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "pod",
+      "accuracy": 94,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 96,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "h",
+          "score": 53
+         },
+         {
+          "p": "ɑ",
+          "score": 39
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 53
+         },
+         {
+          "p": "n",
+          "score": 17
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 85,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 62
+         },
+         {
+          "p": "t",
+          "score": 44
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:13.355Z",
+   "id": "w1-l2:real:box",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "box",
+   "kind": "real",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "box",
+   "note": "vowel ɑ 100 (heard ɑ), cons 82/89/73, word 86",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 86,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 100,
+     "heardIpa": "ɑ",
+     "wordScore": 86
+    }
+   },
+   "azure": {
+    "ref": "box",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "box",
+     "score": {
+      "accuracy": 86,
+      "pron": 91.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "box",
+      "accuracy": 86,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 82,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 71
+         },
+         {
+          "p": "p",
+          "score": 62
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ʌ",
+          "score": 66
+         },
+         {
+          "p": "ɔ",
+          "score": 33
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 89,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 56
+         },
+         {
+          "p": "s",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 73,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 61
+         },
+         {
+          "p": "oʊ",
+          "score": 52
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.44,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:18.164Z",
+   "id": "w1-l2:real:fog",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "fog",
+   "kind": "real",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fog",
+   "note": "vowel ɔ 90 (heard ɔ), cons 67/96, word 89",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 89,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 90,
+     "heardIpa": "ɔ",
+     "wordScore": 89
+    }
+   },
+   "azure": {
+    "ref": "fog",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fog",
+     "score": {
+      "accuracy": 89,
+      "pron": 93.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fog",
+      "accuracy": 89,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 67,
+        "best": [
+         {
+          "p": "f",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 39
+         },
+         {
+          "p": "v",
+          "score": 20
+         }
+        ]
+       },
+       {
+        "p": "ɔ",
+        "score": 90,
+        "best": [
+         {
+          "p": "ɔ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 87
+         },
+         {
+          "p": "ʌ",
+          "score": 57
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 96,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 46
+         },
+         {
+          "p": "d",
+          "score": 43
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.73,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:23.511Z",
+   "id": "w1-l2:real:hot",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "hot",
+   "kind": "real",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "hot",
+   "note": "vowel ɑ 100 (heard ɑ), cons 100/88, word 94",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 94,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 100,
+     "heardIpa": "ɑ",
+     "wordScore": 94
+    }
+   },
+   "azure": {
+    "ref": "hot",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "hot",
+     "score": {
+      "accuracy": 94,
+      "pron": 96.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "hot",
+      "accuracy": 94,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "h",
+        "score": 100,
+        "best": [
+         {
+          "p": "h",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 28
+         },
+         {
+          "p": "oʊ",
+          "score": 21
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ʌ",
+          "score": 82
+         },
+         {
+          "p": "ɔ",
+          "score": 72
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 88,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 39
+         },
+         {
+          "p": "ʌ",
+          "score": 26
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.62,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:32.250Z",
+   "id": "w1-l2:real:job",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "job",
+   "kind": "real",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "job",
+   "note": "vowel ɑ 100 (heard ɑ), cons 100/81, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 100,
+     "heardIpa": "ɑ",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "job",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "job",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "job",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 100,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 56
+         },
+         {
+          "p": "t",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 67
+         },
+         {
+          "p": "ʌ",
+          "score": 37
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 81,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 50
+         },
+         {
+          "p": "p",
+          "score": 36
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:37.150Z",
+   "id": "w1-l2:real:log",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "log",
+   "kind": "real",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "log",
+   "note": "vowel ɔ 100 (heard ɔ), cons 100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 100,
+     "heardIpa": "ɔ",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "log",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "log",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "log",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 28
+         },
+         {
+          "p": "t",
+          "score": 12
+         }
+        ]
+       },
+       {
+        "p": "ɔ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɔ",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 18
+         },
+         {
+          "p": "g",
+          "score": 14
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 100,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "ŋ",
+          "score": 39
+         },
+         {
+          "p": "oʊ",
+          "score": 23
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:44.062Z",
+   "id": "w1-l2:real:top",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "top",
+   "kind": "real",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "top",
+   "note": "vowel ɑ 100 (heard ɑ), cons 100/85, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 100,
+     "heardIpa": "ɑ",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "top",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "top",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "top",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 27
+         },
+         {
+          "p": "tʃ",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 38
+         },
+         {
+          "p": "ɔ",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 85,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         },
+         {
+          "p": "t",
+          "score": 26
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:48.703Z",
+   "id": "w1-l2:real:cub",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "cub",
+   "kind": "real",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "cub",
+   "note": "vowel ʌ 100 (heard ʌ), cons 100/97, word 98",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 98,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 100,
+     "heardIpa": "ʌ",
+     "wordScore": 98
+    }
+   },
+   "azure": {
+    "ref": "cub",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "cub",
+     "score": {
+      "accuracy": 98,
+      "pron": 98.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "cub",
+      "accuracy": 98,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 50
+         },
+         {
+          "p": "t",
+          "score": 25
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 37
+         },
+         {
+          "p": "b",
+          "score": 33
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 97,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 34
+         },
+         {
+          "p": "m",
+          "score": 30
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:52.892Z",
+   "id": "w1-l2:real:dug",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "dug",
+   "kind": "real",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "dug",
+   "note": "vowel ʌ 100 (heard ʌ), cons 100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 100,
+     "heardIpa": "ʌ",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "dug",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "dug",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "dug",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "d",
+        "score": 100,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 40
+         },
+         {
+          "p": "n",
+          "score": 32
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 54
+         },
+         {
+          "p": "ɑ",
+          "score": 33
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 100,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 25
+         },
+         {
+          "p": "d",
+          "score": 16
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.35,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:19:57.309Z",
+   "id": "w1-l2:real:fun",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "fun",
+   "kind": "real",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fun",
+   "note": "vowel ʌ 73 (heard ʌ), cons 43/57, word 68",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 68,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 73,
+     "heardIpa": "ʌ",
+     "wordScore": 68
+    }
+   },
+   "azure": {
+    "ref": "fun",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fun",
+     "score": {
+      "accuracy": 68,
+      "pron": 80.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fun",
+      "accuracy": 68,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 43,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 69
+         },
+         {
+          "p": "ɔ",
+          "score": 66
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 73,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 62
+         },
+         {
+          "p": "ɑ",
+          "score": 55
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 57,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 64
+         },
+         {
+          "p": "t",
+          "score": 37
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:20:05.171Z",
+   "id": "w1-l2:real:hut",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "hut",
+   "kind": "real",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "hut",
+   "note": "vowel ʌ 96 (heard ʌ), cons 62/67, word 77",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 77,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 96,
+     "heardIpa": "ʌ",
+     "wordScore": 77
+    }
+   },
+   "azure": {
+    "ref": "hut",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "hut",
+     "score": {
+      "accuracy": 77,
+      "pron": 86.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "hut",
+      "accuracy": 77,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "h",
+        "score": 62,
+        "best": [
+         {
+          "p": "h",
+          "score": 97
+         },
+         {
+          "p": "oʊ",
+          "score": 54
+         },
+         {
+          "p": "æ",
+          "score": 40
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 96,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 99
+         },
+         {
+          "p": "ɛ",
+          "score": 64
+         },
+         {
+          "p": "ɹ",
+          "score": 57
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 67,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 49
+         },
+         {
+          "p": "d",
+          "score": 46
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:21:04.073Z",
+   "id": "w1-l2:real:jut",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "jut",
+   "kind": "real",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "jut",
+   "note": "vowel ʌ 61 (heard ɛ), cons 77/71, word 79",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 79,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 61,
+     "heardIpa": "ɛ",
+     "wordScore": 79
+    }
+   },
+   "azure": {
+    "ref": "jut",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "jut",
+     "score": {
+      "accuracy": 79,
+      "pron": 87.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "jut",
+      "accuracy": 79,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 77,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "tʃ",
+          "score": 94
+         },
+         {
+          "p": "ɛ",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 61,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 52
+         },
+         {
+          "p": "æ",
+          "score": 40
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 71,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 42
+         },
+         {
+          "p": "oʊ",
+          "score": 31
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.83,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:21:08.987Z",
+   "id": "w1-l2:real:pun",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "pun",
+   "kind": "real",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "pun",
+   "note": "vowel ʌ 69 (heard ʌ), cons 51/64, word 72",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 72,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 69,
+     "heardIpa": "ʌ",
+     "wordScore": 72
+    }
+   },
+   "azure": {
+    "ref": "pun",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "pun",
+     "score": {
+      "accuracy": 72,
+      "pron": 83.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "pun",
+      "accuracy": 72,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 51,
+        "best": [
+         {
+          "p": "h",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 66
+         },
+         {
+          "p": "ɑ",
+          "score": 55
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 69,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 94
+         },
+         {
+          "p": "ɑ",
+          "score": 92
+         },
+         {
+          "p": "n",
+          "score": 71
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 64,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 50
+         },
+         {
+          "p": "ŋ",
+          "score": 50
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:21:13.301Z",
+   "id": "w1-l2:real:sun",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "sun",
+   "kind": "real",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "sun",
+   "note": "vowel ʌ 100 (heard ʌ), cons 77/73, word 85",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 85,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 100,
+     "heardIpa": "ʌ",
+     "wordScore": 85
+    }
+   },
+   "azure": {
+    "ref": "sun",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "sun",
+     "score": {
+      "accuracy": 85,
+      "pron": 91,
+      "completeness": 100
+     },
+     "word": {
+      "w": "sun",
+      "accuracy": 85,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 77,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 54
+         },
+         {
+          "p": "oʊ",
+          "score": 42
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "aɪ",
+          "score": 62
+         },
+         {
+          "p": "ɑ",
+          "score": 51
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 73,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 50
+         },
+         {
+          "p": "d",
+          "score": 47
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.46,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:21:17.380Z",
+   "id": "w1-l2:real:tug",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "tug",
+   "kind": "real",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "tug",
+   "note": "vowel ʌ 100 (heard ʌ), cons 100/99, word 99",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 99,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 100,
+     "heardIpa": "ʌ",
+     "wordScore": 99
+    }
+   },
+   "azure": {
+    "ref": "tug",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "tug",
+     "score": {
+      "accuracy": 99,
+      "pron": 99.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "tug",
+      "accuracy": 99,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ʌ",
+          "score": 27
+         },
+         {
+          "p": "oʊ",
+          "score": 22
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 61
+         },
+         {
+          "p": "oʊ",
+          "score": 30
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 99,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 44
+         },
+         {
+          "p": "oʊ",
+          "score": 36
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:21:21.179Z",
+   "id": "w1-l2:rune:fot",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "fot",
+   "kind": "rune",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fot",
+   "note": "vowel ɑ 81 (heard ɑ), cons 52/80, word 76",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 76,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 81,
+     "heardIpa": "ɑ",
+     "wordScore": 76
+    }
+   },
+   "azure": {
+    "ref": "fot",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fot",
+     "score": {
+      "accuracy": 76,
+      "pron": 85.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fot",
+      "accuracy": 76,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 52,
+        "best": [
+         {
+          "p": "f",
+          "score": 89
+         },
+         {
+          "p": "p",
+          "score": 61
+         },
+         {
+          "p": "oʊ",
+          "score": 56
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 81,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 100
+         },
+         {
+          "p": "ʌ",
+          "score": 20
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 80,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 27
+         },
+         {
+          "p": "oʊ",
+          "score": 25
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.36,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:21:25.477Z",
+   "id": "w1-l2:rune:gos",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "gos",
+   "kind": "rune",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "goss",
+   "note": "vowel ɔ 98 (heard ɑ), cons 96/79, word 90",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 90,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 98,
+     "heardIpa": "ɑ",
+     "wordScore": 90
+    }
+   },
+   "azure": {
+    "ref": "goss",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "goss",
+     "score": {
+      "accuracy": 90,
+      "pron": 94,
+      "completeness": 100
+     },
+     "word": {
+      "w": "goss",
+      "accuracy": 90,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "g",
+        "score": 96,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 59
+         },
+         {
+          "p": "t",
+          "score": 54
+         }
+        ]
+       },
+       {
+        "p": "ɔ",
+        "score": 98,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 99
+         },
+         {
+          "p": "s",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 79,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 70
+         },
+         {
+          "p": "z",
+          "score": 47
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.29,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:21:30.576Z",
+   "id": "w1-l2:rune:mub",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "mub",
+   "kind": "rune",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "mub",
+   "note": "vowel ʌ 36 (heard ɑ), cons 54, word 55",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short u",
+    "heard": "short o",
+    "score": 36,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 36,
+     "heardIpa": "ɑ",
+     "wordScore": 55
+    }
+   },
+   "azure": {
+    "ref": "mub",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mub",
+     "score": {
+      "accuracy": 55,
+      "pron": 11,
+      "completeness": 0
+     },
+     "word": {
+      "w": "mub",
+      "accuracy": 55,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 54,
+        "best": [
+         {
+          "p": "m",
+          "score": 78
+         },
+         {
+          "p": "h",
+          "score": 61
+         },
+         {
+          "p": "oʊ",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 36,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 83
+         },
+         {
+          "p": "oʊ",
+          "score": 65
+         },
+         {
+          "p": "æ",
+          "score": 61
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.45,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:22:33.877Z",
+   "id": "w1-l2:rune:mub",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "mub",
+   "kind": "rune",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "mub",
+   "note": "vowel ʌ 83 (heard ʌ), cons 84/85, word 88",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 88,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 83,
+     "heardIpa": "ʌ",
+     "wordScore": 88
+    }
+   },
+   "azure": {
+    "ref": "mub",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mub",
+     "score": {
+      "accuracy": 88,
+      "pron": 92.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mub",
+      "accuracy": 88,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 84,
+        "best": [
+         {
+          "p": "m",
+          "score": 99
+         },
+         {
+          "p": "l",
+          "score": 85
+         },
+         {
+          "p": "b",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 83,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 98
+         },
+         {
+          "p": "ɑ",
+          "score": 78
+         },
+         {
+          "p": "æ",
+          "score": 53
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 85,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 46
+         },
+         {
+          "p": "ə",
+          "score": 35
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:22:38.911Z",
+   "id": "w1-l2:rune:buf",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "buf",
+   "kind": "rune",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "buf",
+   "note": "vowel ʌ 100 (heard ʌ), cons 76/65, word 79",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 79,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 100,
+     "heardIpa": "ʌ",
+     "wordScore": 79
+    }
+   },
+   "azure": {
+    "ref": "buf",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "buf",
+     "score": {
+      "accuracy": 79,
+      "pron": 87.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "buf",
+      "accuracy": 79,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 76,
+        "best": [
+         {
+          "p": "b",
+          "score": 94
+         },
+         {
+          "p": "ʌ",
+          "score": 59
+         },
+         {
+          "p": "p",
+          "score": 57
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 51
+         },
+         {
+          "p": "f",
+          "score": 43
+         }
+        ]
+       },
+       {
+        "p": "f",
+        "score": 65,
+        "best": [
+         {
+          "p": "f",
+          "score": 95
+         },
+         {
+          "p": "oʊ",
+          "score": 62
+         },
+         {
+          "p": "v",
+          "score": 58
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:22:43.861Z",
+   "id": "w1-l2:rune:fum",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "fum",
+   "kind": "rune",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fum",
+   "note": "vowel ʌ 84 (heard ʌ), cons 50/58, word 71",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 71,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 84,
+     "heardIpa": "ʌ",
+     "wordScore": 71
+    }
+   },
+   "azure": {
+    "ref": "fum",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fum",
+     "score": {
+      "accuracy": 71,
+      "pron": 82.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fum",
+      "accuracy": 71,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 50,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 72
+         },
+         {
+          "p": "f",
+          "score": 69
+         },
+         {
+          "p": "ɑ",
+          "score": 55
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 84,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 69
+         },
+         {
+          "p": "oʊ",
+          "score": 46
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 58,
+        "best": [
+         {
+          "p": "m",
+          "score": 93
+         },
+         {
+          "p": "oʊ",
+          "score": 72
+         },
+         {
+          "p": "n",
+          "score": 68
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:22:47.802Z",
+   "id": "w1-l2:rune:kub",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "kub",
+   "kind": "rune",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "kub",
+   "note": "vowel ʌ 100 (heard ʌ), cons 100/89, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 100,
+     "heardIpa": "ʌ",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "kub",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "kub",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "kub",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 23
+         },
+         {
+          "p": "ʌ",
+          "score": 17
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 37
+         },
+         {
+          "p": "ə",
+          "score": 27
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 89,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 54
+         },
+         {
+          "p": "oʊ",
+          "score": 42
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.83,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:22:51.462Z",
+   "id": "w1-l2:rune:zup",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "zup",
+   "kind": "rune",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "zup",
+   "note": "vowel ʌ 70 (heard ʌ), cons 41/53, word 60",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 60,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 70,
+     "heardIpa": "ʌ",
+     "wordScore": 60
+    }
+   },
+   "azure": {
+    "ref": "zup",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "zup",
+     "score": {
+      "accuracy": 60,
+      "pron": 76,
+      "completeness": 100
+     },
+     "word": {
+      "w": "zup",
+      "accuracy": 60,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "z",
+        "score": 41,
+        "best": [
+         {
+          "p": "s",
+          "score": 97
+         },
+         {
+          "p": "z",
+          "score": 49
+         },
+         {
+          "p": "oʊ",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 70,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 72
+         },
+         {
+          "p": "ɛ",
+          "score": 41
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 53,
+        "best": [
+         {
+          "p": "p",
+          "score": 97
+         },
+         {
+          "p": "k",
+          "score": 69
+         },
+         {
+          "p": "t",
+          "score": 64
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.32,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:22:59.487Z",
+   "id": "w1-l2:rune:lub",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "lub",
+   "kind": "rune",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "lub",
+   "note": "vowel ʌ 97 (heard ʌ), cons 92/85, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 97,
+     "heardIpa": "ʌ",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "lub",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "lub",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "lub",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "l",
+        "score": 92,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 44
+         },
+         {
+          "p": "oʊ",
+          "score": 35
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 97,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 48
+         },
+         {
+          "p": "l",
+          "score": 45
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 85,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "v",
+          "score": 55
+         },
+         {
+          "p": "p",
+          "score": 49
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:23:04.081Z",
+   "id": "w1-l2:rune:jub",
+   "level": "W1-L2 Bramble Crossing",
+   "word": "jub",
+   "kind": "rune",
+   "pattern": "u",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "jub",
+   "note": "vowel ʌ 100 (heard ʌ), cons 70/92, word 89",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 89,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʌ",
+     "targetScore": 100,
+     "heardIpa": "ʌ",
+     "wordScore": 89
+    }
+   },
+   "azure": {
+    "ref": "jub",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "jub",
+     "score": {
+      "accuracy": 89,
+      "pron": 93.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "jub",
+      "accuracy": 89,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 70,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 53
+         },
+         {
+          "p": "tʃ",
+          "score": 41
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 97
+         },
+         {
+          "p": "ɛ",
+          "score": 96
+         },
+         {
+          "p": "ɑ",
+          "score": 45
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 92,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 53
+         },
+         {
+          "p": "oʊ",
+          "score": 46
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:23:20.408Z",
+   "id": "w1-l3:real:jet",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "jet",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "jet",
+   "note": "vowel ɛ 100 (heard ɛ), cons 99/86, word 94",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 94,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 94
+    }
+   },
+   "azure": {
+    "ref": "jet",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "jet",
+     "score": {
+      "accuracy": 94,
+      "pron": 96.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "jet",
+      "accuracy": 94,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 99,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "tʃ",
+          "score": 90
+         },
+         {
+          "p": "oʊ",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 23
+         },
+         {
+          "p": "ɪ",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 86,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 36
+         },
+         {
+          "p": "p",
+          "score": 24
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:23:45.736Z",
+   "id": "w1-l3:real:jet",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "jet",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "jet",
+   "note": "vowel ɛ 100 (heard ɛ), cons 100/93, word 97",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 97,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 97
+    }
+   },
+   "azure": {
+    "ref": "jet",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "jet",
+     "score": {
+      "accuracy": 97,
+      "pron": 98.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "jet",
+      "accuracy": 97,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 100,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "tʃ",
+          "score": 69
+         },
+         {
+          "p": "t",
+          "score": 14
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 43
+         },
+         {
+          "p": "ɪ",
+          "score": 11
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 93,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 15
+         },
+         {
+          "p": "d",
+          "score": 15
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:23:50.468Z",
+   "id": "w1-l3:real:net",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "net",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "net",
+   "note": "vowel ɛ 99 (heard ɛ), cons 69/76, word 84",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 84,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 99,
+     "heardIpa": "ɛ",
+     "wordScore": 84
+    }
+   },
+   "azure": {
+    "ref": "net",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "net",
+     "score": {
+      "accuracy": 84,
+      "pron": 90.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "net",
+      "accuracy": 84,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 69,
+        "best": [
+         {
+          "p": "n",
+          "score": 91
+         },
+         {
+          "p": "m",
+          "score": 58
+         },
+         {
+          "p": "æ",
+          "score": 50
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 99,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 94
+         },
+         {
+          "p": "ɪ",
+          "score": 69
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 76,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 41
+         },
+         {
+          "p": "k",
+          "score": 41
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:23:54.463Z",
+   "id": "w1-l3:real:vet",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "vet",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "vet",
+   "note": "vowel ɛ 100 (heard ɛ), cons 70/70, word 80",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 80,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 80
+    }
+   },
+   "azure": {
+    "ref": "vet",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "vet",
+     "score": {
+      "accuracy": 80,
+      "pron": 88,
+      "completeness": 100
+     },
+     "word": {
+      "w": "vet",
+      "accuracy": 80,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "v",
+        "score": 70,
+        "best": [
+         {
+          "p": "b",
+          "score": 99
+         },
+         {
+          "p": "p",
+          "score": 79
+         },
+         {
+          "p": "v",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 90
+         },
+         {
+          "p": "ɪ",
+          "score": 73
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 70,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 56
+         },
+         {
+          "p": "d",
+          "score": 45
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.43,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:24:08.291Z",
+   "id": "w1-l3:real:web",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "web",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "web",
+   "note": "vowel ɛ 91 (heard ɛ), cons 19/82, word 84",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 84,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 91,
+     "heardIpa": "ɛ",
+     "wordScore": 84
+    }
+   },
+   "azure": {
+    "ref": "web",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "web",
+     "score": {
+      "accuracy": 84,
+      "pron": 90.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "web",
+      "accuracy": 84,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "w",
+        "score": 19,
+        "best": [
+         {
+          "p": "æ",
+          "score": 92
+         },
+         {
+          "p": "ɛ",
+          "score": 91
+         },
+         {
+          "p": "oʊ",
+          "score": 40
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 91,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 95
+         },
+         {
+          "p": "b",
+          "score": 60
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 82,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 69
+         },
+         {
+          "p": "p",
+          "score": 54
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "deb"
+  },
+  {
+   "time": "2026-11-30T21:24:20.108Z",
+   "id": "w1-l3:real:bed",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "bed",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "bed",
+   "note": "vowel ɛ 96 (heard ɛ), cons 87/73, word 86",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 86,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 96,
+     "heardIpa": "ɛ",
+     "wordScore": 86
+    }
+   },
+   "azure": {
+    "ref": "bed",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "bed",
+     "score": {
+      "accuracy": 86,
+      "pron": 91.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "bed",
+      "accuracy": 86,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 87,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 52
+         },
+         {
+          "p": "p",
+          "score": 50
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 96,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 97
+         },
+         {
+          "p": "b",
+          "score": 38
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 73,
+        "best": [
+         {
+          "p": "d",
+          "score": 97
+         },
+         {
+          "p": "t",
+          "score": 64
+         },
+         {
+          "p": "k",
+          "score": 52
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.83,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:24:38.198Z",
+   "id": "w1-l3:real:bed",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "bed",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "bed",
+   "note": "vowel ɛ 60 (heard ɛ), cons 11/75, word 65",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 65,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 60,
+     "heardIpa": "ɛ",
+     "wordScore": 65
+    }
+   },
+   "azure": {
+    "ref": "bed",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "bed",
+     "score": {
+      "accuracy": 65,
+      "pron": 79,
+      "completeness": 100
+     },
+     "word": {
+      "w": "bed",
+      "accuracy": 65,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 11,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 43
+         },
+         {
+          "p": "h",
+          "score": 42
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 60,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 49
+         },
+         {
+          "p": "n",
+          "score": 38
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 75,
+        "best": [
+         {
+          "p": "d",
+          "score": 97
+         },
+         {
+          "p": "n",
+          "score": 91
+         },
+         {
+          "p": "b",
+          "score": 47
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:24:45.253Z",
+   "id": "w1-l3:real:bed",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "bed",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "bed",
+   "note": "vowel ɛ 100 (heard ɛ), cons 90/93, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "bed",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "bed",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "bed",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 90,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 72
+         },
+         {
+          "p": "s",
+          "score": 63
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 74
+         },
+         {
+          "p": "ɪ",
+          "score": 34
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 93,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 64
+         },
+         {
+          "p": "t",
+          "score": 32
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.64,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "wed"
+  },
+  {
+   "time": "2026-11-30T21:24:56.625Z",
+   "id": "w1-l3:real:peg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "peg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "peg",
+   "note": "vowel ɛ 73 (heard ɛ), cons 23/64, word 68",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 68,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 73,
+     "heardIpa": "ɛ",
+     "wordScore": 68
+    }
+   },
+   "azure": {
+    "ref": "peg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "peg",
+     "score": {
+      "accuracy": 68,
+      "pron": 80.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "peg",
+      "accuracy": 68,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 23,
+        "best": [
+         {
+          "p": "h",
+          "score": 78
+         },
+         {
+          "p": "ɛ",
+          "score": 70
+         },
+         {
+          "p": "eɪ",
+          "score": 69
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 73,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "eɪ",
+          "score": 90
+         },
+         {
+          "p": "æ",
+          "score": 56
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 64,
+        "best": [
+         {
+          "p": "g",
+          "score": 93
+         },
+         {
+          "p": "i",
+          "score": 51
+         },
+         {
+          "p": "d",
+          "score": 47
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.36,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "meg"
+  },
+  {
+   "time": "2026-11-30T21:25:06.631Z",
+   "id": "w1-l3:real:fed",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "fed",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fed",
+   "note": "vowel ɛ 100 (heard ɛ), cons 70/97, word 93",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 93,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 93
+    }
+   },
+   "azure": {
+    "ref": "fed",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fed",
+     "score": {
+      "accuracy": 93,
+      "pron": 95.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fed",
+      "accuracy": 93,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 70,
+        "best": [
+         {
+          "p": "b",
+          "score": 99
+         },
+         {
+          "p": "s",
+          "score": 62
+         },
+         {
+          "p": "f",
+          "score": 56
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 56
+         },
+         {
+          "p": "ɪ",
+          "score": 14
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 97,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 42
+         },
+         {
+          "p": "t",
+          "score": 30
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.5,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:25:17.415Z",
+   "id": "w1-l3:real:red",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "red",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "red",
+   "note": "vowel ɛ 62 (heard ɛ), cons 18/89, word 80",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 80,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 62,
+     "heardIpa": "ɛ",
+     "wordScore": 80
+    }
+   },
+   "azure": {
+    "ref": "red",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "red",
+     "score": {
+      "accuracy": 80,
+      "pron": 88,
+      "completeness": 100
+     },
+     "word": {
+      "w": "red",
+      "accuracy": 80,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 18,
+        "best": [
+         {
+          "p": "f",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 58
+         },
+         {
+          "p": "v",
+          "score": 52
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 62,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 41
+         },
+         {
+          "p": "ɪ",
+          "score": 16
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 89,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 60
+         },
+         {
+          "p": "ɛ",
+          "score": 48
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "fed"
+  },
+  {
+   "time": "2026-11-30T21:26:41.793Z",
+   "id": "w1-l3:real:leg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "leg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "leg",
+   "note": "vowel ɛ 26 (heard ɪ), cons 0/57, word 60",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short e",
+    "heard": "short i",
+    "score": 26,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 26,
+     "heardIpa": "ɪ",
+     "wordScore": 60
+    }
+   },
+   "azure": {
+    "ref": "leg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "leg",
+     "score": {
+      "accuracy": 60,
+      "pron": 76,
+      "completeness": 100
+     },
+     "word": {
+      "w": "leg",
+      "accuracy": 60,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "l",
+        "score": 0,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 89
+         },
+         {
+          "p": "t",
+          "score": 52
+         },
+         {
+          "p": "p",
+          "score": 50
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 26,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "eɪ",
+          "score": 43
+         },
+         {
+          "p": "ɛ",
+          "score": 36
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 57,
+        "best": [
+         {
+          "p": "k",
+          "score": 87
+         },
+         {
+          "p": "oʊ",
+          "score": 62
+         },
+         {
+          "p": "g",
+          "score": 61
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.28,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": "deg"
+  },
+  {
+   "time": "2026-11-30T21:27:06.571Z",
+   "id": "w1-l3:real:set",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "set",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "set",
+   "note": "vowel ɛ 66 (heard ɛ), cons 4/90, word 84",
+   "diagnostic": {
+    "kind": "borderline",
+    "score": 47,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 66,
+     "heardIpa": "ɛ",
+     "wordScore": 84
+    }
+   },
+   "azure": {
+    "ref": "set",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "set",
+     "score": {
+      "accuracy": 84,
+      "pron": 90.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "set",
+      "accuracy": 84,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 4,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 77
+         },
+         {
+          "p": "v",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 66,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 9
+         },
+         {
+          "p": "æ",
+          "score": 3
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 90,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 31
+         },
+         {
+          "p": "oʊ",
+          "score": 28
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": "wet"
+  },
+  {
+   "time": "2026-11-30T21:27:20.202Z",
+   "id": "w1-l3:real:beg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "beg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "beg",
+   "note": "vowel ɛ 40 (heard ɛ), cons 91/8, word 40",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 40,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 40,
+     "heardIpa": "ɛ",
+     "wordScore": 40
+    }
+   },
+   "azure": {
+    "ref": "beg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "beg",
+     "score": {
+      "accuracy": 40,
+      "pron": 8,
+      "completeness": 0
+     },
+     "word": {
+      "w": "beg",
+      "accuracy": 40,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 91,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "v",
+          "score": 51
+         },
+         {
+          "p": "ɛ",
+          "score": 45
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 40,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 88
+         },
+         {
+          "p": "ɪ",
+          "score": 46
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 8,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 49
+         },
+         {
+          "p": "oʊ",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "bet"
+  },
+  {
+   "time": "2026-11-30T21:27:34.155Z",
+   "id": "w1-l3:real:let",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "let",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "let",
+   "note": "vowel ɛ 75 (heard ɛ), cons 95/22, word 70",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 70,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 75,
+     "heardIpa": "ɛ",
+     "wordScore": 70
+    }
+   },
+   "azure": {
+    "ref": "let",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "let",
+     "score": {
+      "accuracy": 70,
+      "pron": 82,
+      "completeness": 100
+     },
+     "word": {
+      "w": "let",
+      "accuracy": 70,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "l",
+        "score": 95,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 92
+         },
+         {
+          "p": "ɹ",
+          "score": 51
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 75,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 89
+         },
+         {
+          "p": "ɪ",
+          "score": 69
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 22,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 92
+         },
+         {
+          "p": "oʊ",
+          "score": 32
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "led"
+  },
+  {
+   "time": "2026-11-30T21:27:48.237Z",
+   "id": "w1-l3:real:pin",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "pin",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "pin",
+   "note": "vowel ɪ 95 (heard ɪ), cons 92/49, word 77",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 77,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 95,
+     "heardIpa": "ɪ",
+     "wordScore": 77
+    }
+   },
+   "azure": {
+    "ref": "pin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "pin",
+     "score": {
+      "accuracy": 77,
+      "pron": 86.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "pin",
+      "accuracy": 77,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 92,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 46
+         },
+         {
+          "p": "h",
+          "score": 39
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 95,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 84
+         },
+         {
+          "p": "æ",
+          "score": 71
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 49,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 52
+         },
+         {
+          "p": "oʊ",
+          "score": 38
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "pim"
+  },
+  {
+   "time": "2026-11-30T21:28:07.362Z",
+   "id": "w1-l3:real:fit",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "fit",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fit",
+   "note": "vowel ɪ 100 (heard ɪ), cons 84/45, word 76",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 76,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɪ",
+     "wordScore": 76
+    }
+   },
+   "azure": {
+    "ref": "fit",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fit",
+     "score": {
+      "accuracy": 76,
+      "pron": 85.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fit",
+      "accuracy": 76,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 84,
+        "best": [
+         {
+          "p": "f",
+          "score": 100
+         },
+         {
+          "p": "v",
+          "score": 51
+         },
+         {
+          "p": "p",
+          "score": 19
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 81
+         },
+         {
+          "p": "i",
+          "score": 60
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 45,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 72
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "fid"
+  },
+  {
+   "time": "2026-11-30T21:28:18.149Z",
+   "id": "w1-l3:real:rip",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "rip",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "rip",
+   "note": "vowel ɪ 45 (heard ɪ), cons 0/93, word 85",
+   "diagnostic": {
+    "kind": "borderline",
+    "score": 47,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 45,
+     "heardIpa": "ɪ",
+     "wordScore": 85
+    }
+   },
+   "azure": {
+    "ref": "rip",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "rip",
+     "score": {
+      "accuracy": 85,
+      "pron": 91,
+      "completeness": 100
+     },
+     "word": {
+      "w": "rip",
+      "accuracy": 85,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 0,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 99
+         },
+         {
+          "p": "ɛ",
+          "score": 1
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 45,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 6
+         },
+         {
+          "p": "t",
+          "score": 3
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 93,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 35
+         },
+         {
+          "p": "oʊ",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": "tip"
+  },
+  {
+   "time": "2026-11-30T21:28:28.703Z",
+   "id": "w1-l3:real:dig",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "dig",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "dig",
+   "note": "vowel ɪ 66 (heard ɪ), cons 41/100, word 88",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 88,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 66,
+     "heardIpa": "ɪ",
+     "wordScore": 88
+    }
+   },
+   "azure": {
+    "ref": "dig",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "dig",
+     "score": {
+      "accuracy": 88,
+      "pron": 92.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "dig",
+      "accuracy": 88,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "d",
+        "score": 41,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 63
+         },
+         {
+          "p": "p",
+          "score": 32
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 66,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 15
+         },
+         {
+          "p": "eɪ",
+          "score": 9
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 100,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 49
+         },
+         {
+          "p": "k",
+          "score": 42
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.55,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "big"
+  },
+  {
+   "time": "2026-11-30T21:28:41.909Z",
+   "id": "w1-l3:real:mix",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "mix",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "mix",
+   "note": "vowel ɪ 32 (heard ɪ), cons 93/0/0, word 71",
+   "diagnostic": {
+    "kind": "borderline",
+    "score": 31,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 32,
+     "heardIpa": "ɪ",
+     "wordScore": 71
+    }
+   },
+   "azure": {
+    "ref": "mix",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mix",
+     "score": {
+      "accuracy": 71,
+      "pron": 82.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mix",
+      "accuracy": 71,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 93,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 62
+         },
+         {
+          "p": "s",
+          "score": 60
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 32,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 93
+         },
+         {
+          "p": "t",
+          "score": 72
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 0,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 47
+         },
+         {
+          "p": "d",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 0,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 26
+         },
+         {
+          "p": "d",
+          "score": 16
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": "mit"
+  },
+  {
+   "time": "2026-11-30T21:28:53.781Z",
+   "id": "w1-l3:real:hit",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "hit",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "hit",
+   "note": "vowel ɪ 83 (heard ɪ), cons 46/86, word 82",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 82,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 83,
+     "heardIpa": "ɪ",
+     "wordScore": 82
+    }
+   },
+   "azure": {
+    "ref": "hit",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "hit",
+     "score": {
+      "accuracy": 82,
+      "pron": 89.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "hit",
+      "accuracy": 82,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "h",
+        "score": 46,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 55
+         },
+         {
+          "p": "f",
+          "score": 22
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 83,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 54
+         },
+         {
+          "p": "i",
+          "score": 12
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 86,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 31
+         },
+         {
+          "p": "d",
+          "score": 24
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.85,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "lit"
+  },
+  {
+   "time": "2026-11-30T21:29:06.230Z",
+   "id": "w1-l3:real:win",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "win",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "win",
+   "note": "vowel ɪ 44 (heard ɪ), cons 49/33, word 48",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 48,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 44,
+     "heardIpa": "ɪ",
+     "wordScore": 48
+    }
+   },
+   "azure": {
+    "ref": "win",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "win",
+     "score": {
+      "accuracy": 48,
+      "pron": 9.6,
+      "completeness": 0
+     },
+     "word": {
+      "w": "win",
+      "accuracy": 48,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "w",
+        "score": 49,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 58
+         },
+         {
+          "p": "v",
+          "score": 27
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 44,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 91
+         },
+         {
+          "p": "b",
+          "score": 38
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 33,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 57
+         },
+         {
+          "p": "n",
+          "score": 29
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.59,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "wid"
+  },
+  {
+   "time": "2026-11-30T21:29:17.805Z",
+   "id": "w1-l3:real:zip",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "zip",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "zip",
+   "note": "vowel ɪ 60 (heard ɪ), cons 100/18, word 69",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 69,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 60,
+     "heardIpa": "ɪ",
+     "wordScore": 69
+    }
+   },
+   "azure": {
+    "ref": "zip",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "zip",
+     "score": {
+      "accuracy": 69,
+      "pron": 81.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "zip",
+      "accuracy": 69,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "z",
+        "score": 100,
+        "best": [
+         {
+          "p": "z",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 36
+         },
+         {
+          "p": "i",
+          "score": 14
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 60,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "i",
+          "score": 92
+         },
+         {
+          "p": "m",
+          "score": 84
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 18,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 37
+         },
+         {
+          "p": "ə",
+          "score": 36
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "zim"
+  },
+  {
+   "time": "2026-11-30T21:29:46.753Z",
+   "id": "w1-l1:real:map",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "map",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "again",
+   "engine": "azure",
+   "heard": "map",
+   "note": "aligner glitch (vowel æ 0 (heard oʊ), cons 0/0, word 0)",
+   "azure": {
+    "ref": "map",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "map",
+     "score": {
+      "accuracy": 0,
+      "pron": 0,
+      "completeness": 0
+     },
+     "word": {
+      "w": "map",
+      "accuracy": 0,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 0,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 92
+         },
+         {
+          "p": "s",
+          "score": 41
+         },
+         {
+          "p": "n",
+          "score": 36
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 0,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 91
+         },
+         {
+          "p": "ɹ",
+          "score": 38
+         },
+         {
+          "p": "s",
+          "score": 36
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 0,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 91
+         },
+         {
+          "p": "ɹ",
+          "score": 37
+         },
+         {
+          "p": "n",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.56,
+   "savedVoiceSettingsUsed": true,
+   "gameBuild": "abb7e51",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:29:53.064Z",
+   "id": "w1-l1:real:map",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "map",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "map",
+   "note": "vowel æ 39 (heard æ), cons 90/19, word 60",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 60,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 39,
+     "heardIpa": "æ",
+     "wordScore": 60
+    }
+   },
+   "azure": {
+    "ref": "map",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "map",
+     "score": {
+      "accuracy": 60,
+      "pron": 76,
+      "completeness": 100
+     },
+     "word": {
+      "w": "map",
+      "accuracy": 60,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 90,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 60
+         },
+         {
+          "p": "æ",
+          "score": 43
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 39,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 79
+         },
+         {
+          "p": "d",
+          "score": 41
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 19,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 29
+         },
+         {
+          "p": "n",
+          "score": 16
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.79,
+   "savedVoiceSettingsUsed": true,
+   "gameBuild": "abb7e51",
+   "mark": "wrong",
+   "myNote": "mad"
+  },
+  {
+   "time": "2026-11-30T21:32:40.750Z",
+   "id": "w1-l1:real:zap",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "zap",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "nothing",
+   "engine": "azure",
+   "heard": "Map",
+   "note": "too quiet",
+   "diagnostic": {
+    "kind": "quiet"
+   },
+   "azure": null,
+   "micPeak": 0.08,
+   "savedVoiceSettingsUsed": true,
+   "gameBuild": "abb7e51",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-11-30T21:32:46.520Z",
+   "id": "w1-l1:real:zap",
+   "level": "W1-L1 Thornwood Edge",
+   "word": "zap",
+   "kind": "real",
+   "pattern": "a",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "zap",
+   "note": "vowel æ 84 (heard æ), cons 0/86, word 76",
+   "diagnostic": {
+    "kind": "borderline",
+    "score": 43,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "æ",
+     "targetScore": 84,
+     "heardIpa": "æ",
+     "wordScore": 76
+    }
+   },
+   "azure": {
+    "ref": "zap",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "zap",
+     "score": {
+      "accuracy": 76,
+      "pron": 85.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "zap",
+      "accuracy": 76,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "z",
+        "score": 0,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 52
+         },
+         {
+          "p": "æ",
+          "score": 21
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 84,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 23
+         },
+         {
+          "p": "ɑ",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 86,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 33
+         },
+         {
+          "p": "b",
+          "score": 29
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": true,
+   "gameBuild": "abb7e51",
+   "mark": "right",
+   "myNote": "tap"
+  }
+ ]
+}

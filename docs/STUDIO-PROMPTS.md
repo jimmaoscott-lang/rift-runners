@@ -20,6 +20,140 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-29: Speak mode catches wrong consonants; Azure glitches get a free redo
+
+Status: ready
+Goes with: Test 22 (Mr. Scott's mic test, Nov 30), problems 1 and 3
+
+Why: In Mr. Scott's mic test he misread Level 3 words on purpose and nearly all passed. Every one had the right vowel and a wrong consonant (let read as "led", dig as "big", pin as "pim"). Azure heard the wrong sound clearly (for "let" it rated d at 100 and t at 22), but the game checks consonants only with a floor of 8 and an average of 35, so the word passed. Claude replayed all 78 of his tries through the game's own scoring code with this change: it catches 10 of his planted errors, still accepts every good reading in the file, and also fixes three good readings that were turned away. Reading call (Claude): a decoding game must catch a wrong consonant as surely as a wrong vowel, but only when Azure is confident, so accents and soft final sounds still pass.
+
+```
+S-29: Speak mode catches wrong consonants; Azure glitches get a free redo
+
+PASTE INTO AI STUDIO:
+Change only src/lib/speech.ts, plus BUILD.md and docs/SESSION-LOG.md. Make exactly these four changes inside scoreAzureWord and the Azure result handling. Copy the code as written.
+
+1. Vowel guess ignores a consonant in first place. In scoreAzureWord, replace these two lines:
+     const bestList = Array.isArray(v.best) ? v.best : [];
+     const top = bestList[0]?.p || null;
+   with:
+     const rawBest = Array.isArray(v.best) ? v.best : [];
+     const vowelOnlyBest = rawBest.filter((b) => VOWELS.includes(b.p));
+     const bestList = rawBest[0] && !VOWELS.includes(rawBest[0].p) && vowelOnlyBest.length ? vowelOnlyBest : rawBest;
+     const top = bestList[0]?.p || null;
+   (Why: a "y" glide at the start made Azure's first guess for the vowel "j", so a correct "mib" failed.)
+
+2. Consonant swap check. Just after the line "const NASAL = ['m', 'n', 'ŋ'];" add:
+     const CONS_PLAIN: Record<string, string> = {
+       b: 'b', d: 'd', f: 'f', g: 'g', h: 'h', j: 'y', k: 'k', l: 'l', m: 'm', n: 'n', p: 'p', s: 's', t: 't',
+       v: 'v', w: 'w', z: 'z', ɹ: 'r', ŋ: 'ng', ʃ: 'sh', tʃ: 'ch', dʒ: 'j', θ: 'th', ð: 'th', ʒ: 'zh',
+     };
+   Then in scoreAzureWord replace the line:
+     const consPass = avg >= consAvgMin && consEachOK && !digraphSwapMiss;
+   with:
+     const CONS_SAME: Record<string, string[]> = spanishL1
+       ? { z: ['z', 's'], dʒ: ['dʒ', 'tʃ'], v: ['v', 'b'], b: ['b', 'v'], ð: ['ð', 'd'], d: ['d', 'ð'] }
+       : { z: ['z', 's'], dʒ: ['dʒ', 'tʃ'] };
+     let consSwap: { want: string; heard: string; score: number } | null = null;
+     for (let ci = 0; ci < consPh.length; ci++) {
+       const cp = consPh[ci];
+       if (cp.p === 'ʃ' || cp.p === 'tʃ') continue;
+       const nb = Array.isArray(cp.best) ? cp.best : [];
+       const t1 = nb[0];
+       if (!t1 || VOWELS.includes(t1.p)) continue;
+       const same = CONS_SAME[cp.p] || [cp.p];
+       if (same.includes(t1.p)) continue;
+       const selfInList = nb.find((b) => same.includes(b.p));
+       if ((t1.score || 0) >= 85 && (cp.score || 0) < 60 && !(selfInList && (selfInList.score || 0) >= 60)) {
+         consSwap = { want: cp.p, heard: t1.p, score: Math.round(cp.score || 0) };
+         break;
+       }
+     }
+     const consPass = avg >= consAvgMin && consEachOK && !digraphSwapMiss && !consSwap;
+   In the diagnostic chain, add this branch right after the "} else if (digraphSwapMiss) {" branch and before "} else if (!vowelPass) {":
+     } else if (consSwap && vowelPass) {
+       diagnostic = {
+         kind: 'consonant',
+         expected: CONS_PLAIN[consSwap.want] || consSwap.want,
+         heard: CONS_PLAIN[consSwap.heard] || consSwap.heard,
+         score: consSwap.score,
+         usedGrace: graceActive,
+         usedProfile: Boolean(activeProfile || usedSpanishL1),
+         observed: primaryObserved,
+       };
+   In the note line, put this right after ${digraphDetail}:
+     ${consSwap ? `, swap ${CONS_PLAIN[consSwap.want] || consSwap.want}>${CONS_PLAIN[consSwap.heard] || consSwap.heard}` : ''}
+   The numbers 85 and 60 are fixed. Voice fits, Mic Grace and voice profiles do not change them.
+
+3. Glitch flag. In scoreAzureWord, just before "const nasalSchwa =", add:
+     const tops = ph.map((p) => (Array.isArray(p.best) && p.best[0] ? p.best[0].p : ''));
+     const sameTopEverywhere = ph.length >= 2 && tops[0] !== '' && tops.every((x) => x === tops[0]) && !ph.some((p) => p.p === tops[0]);
+     const simpleWord = /^[a-z]+$/.test(targetCleanLower) && !/(sh|ch|th|wh|ck|ng|qu|ll|ss|ff|zz|ee|oo|ea|ai|oa|e$)/.test(targetCleanLower);
+     const expectedSounds = simpleWord ? targetCleanLower.length + (targetCleanLower.match(/x/g) || []).length : 0;
+     const glitchRedo = (sameTopEverywhere && Math.round(w.accuracy || 0) < 50) || (simpleWord && ph.length < expectedSounds);
+   Add glitchRedo?: boolean to the return type next to alignmentDrop, and return glitchRedo next to alignmentDrop.
+
+4. Glitch gets a free redo. In the Azure result handling (where scoreAzureWord's result is used, near the "aligner glitch" branch), add a new branch right after the spanishSBlendMatch branch and before the "scored.outcome === 'nothing'" branch:
+     } else if (scored.glitchRedo) {
+       finish({
+         outcome: 'again',
+         engine: 'azure',
+         heard: heardText,
+         note: `azure glitch (${scored.note})`,
+       });
+   This must never turn into a pass, and never into a miss. Leave the existing alignmentDrop branches as they are.
+
+Leave everything else alone: vowel rules, digraph rules, the soft final sound rule, SPEECH_SCORE_CONFIG numbers, Chrome fallback, warm mic and pre-roll, Mic Grace, voice profiles, word voice fits, Spanish L1 fit, noSpeak runes, tap mode, crystals and save data.
+
+5. Add to the Mr. Scott's decisions list in BUILD.md: "Speak mode fails a word when Azure clearly hears a different consonant (its first guess 85 or higher, the right sound under 60 and not a close second at 60 or higher). s and z, and ch and j, count as the same; in Spanish L1 mode b and v, and d and th, also count as the same. When Azure returns noise (every sound guessed the same) or loses part of a simple word, the student gets a free redo. (Claude, Nov 30, from Mr. Scott's mic test)"
+6. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-29: consonant swap check and Azure glitch redo in speech.ts."
+```
+
+Done when (Mr. Scott checks, after syncing, Speak mode on):
+1. Level 3: read "let" as "led", "dig" as "big", "pin" as "pim". Each one misses.
+2. Level 3: read every word correctly once. Nothing misses that passed before.
+3. Level 1 and 2: read the words correctly. Same results as your test today.
+4. Test mode readout on a consonant miss shows "swap" with the two sounds, for example "swap t>d".
+
+CLAUDE TESTS AFTER:
+- The diff touches only speech.ts, BUILD.md and the session log.
+- Replay all 78 tries in tools/studio-tests/mic-fixtures/2026-11-30.json through the new scoreAzureWord with tools/studio-tests/mic_replay.mts. Expected: 10 planted errors now miss, mib (9:12 pm) passes, map (7:55 pm) and mub (9:21 pm) give a free redo, every other good reading still passes, in plain, grace and Spanish L1 modes.
+- Rebuild mic-test.html (tools/mic-test/build.mjs) so the test page uses the new code.
+
+---
+
+## S-30: Voice fits can never switch the checker off; consonant misses never open Voice Check
+
+Status: ready (run after S-29)
+Goes with: Test 22, problem 2
+
+Why: When a student saves a word fit in Voice Check after an Azure miss, the game saves the text Azure "heard". With Azure, that text is always the target word itself (Azure scores against the word; it never writes down what was said). From then on every reading of that word passes, right or wrong, because Azure's text always matches. Mr. Scott decided voice fits stay on (Nov 29); this keeps them on and closes the hole. Also, a consonant swap from S-29 should not count toward Voice Check, since Voice Check tunes vowels and a fit saved there would loosen the vowel for no reason.
+
+```
+S-30: Voice fits can never switch the checker off; consonant misses never open Voice Check
+
+PASTE INTO AI STUDIO:
+Change only src/lib/speech.ts and src/components/RuneForgePanel.tsx, plus BUILD.md and docs/SESSION-LOG.md.
+1. In src/lib/speech.ts, in saveWordVoiceOverride, after "const tokens = normTokens(heardText).filter((t) => t.length >= 2);" drop any token equal to the word itself: filter out t === key. If no tokens and no heardIpa are left, return null as today.
+2. In matchesWordVoiceOverride, skip any accepted token equal to the target word (lowercase), so fits saved before this change stop matching everything. The heardIpa match stays.
+3. In matchesWordVoiceOverride, add a fourth optional parameter diagnosticKind?: string. If it is 'consonant', return null. In the Azure result handling, pass scored.diagnostic?.kind as that argument where learnedWordMatch is computed.
+4. In src/components/RuneForgePanel.tsx, where a spoken miss adds to spokenMissCountRef.current[pat], also skip the count when res.diagnostic?.kind === 'consonant' (same as rune misses today). The miss still shows normal feedback and retry and counts in stats.
+5. Leave everything else alone: Voice Check, Mic Grace, voice profiles, Spanish L1 fit, the S-29 rules, tap mode, crystals, save data.
+6. Add to the Mr. Scott's decisions list in BUILD.md: "A word voice fit never accepts the target word's own text, so it can widen the checker for a student's voice but never switch it off. Consonant swap misses do not count toward Voice Check. (Claude, Nov 30)"
+7. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-30: word voice fits cannot accept everything; consonant misses skip Voice Check."
+```
+
+Done when (Mr. Scott checks, after syncing):
+1. Miss a short a word three times on the vowel ("map" as "mop"): Voice Check still opens.
+2. Miss "let" three times as "led": Voice Check does not open.
+3. In Voice Check, save a word fit for "map". Then read "map" as "mad": it still misses.
+
+CLAUDE TESTS AFTER:
+- The diff touches only the listed functions.
+- Unit check: saveWordVoiceOverride('map', 'map', 'æ') stores no "map" token; matchesWordVoiceOverride('map', ['map']) returns null.
+
+---
+
 ## S-27: New creature health for every built level (balance numbers only)
 
 Status: tested (fa2ca86; Claude checked the diff, Nov 30: only the 12 balance lines and two docs; Lab run matches the sweep; Mr. Scott's playtests played as expected)

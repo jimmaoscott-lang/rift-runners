@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 22: Mr. Scott's mic test, Levels 1 to 3 (November 30, 2026)
+
+Studio commit abb7e51, mic-test.html, real mic and real Azure on his computer. 78 tries: Levels 1 and 2 read correctly, Level 3 misread on purpose. **Marks mean "was the game's call right"; notes are what he actually said.** Claude replayed every try through the game's own scoreAzureWord in Node (tools/studio-tests/mic_replay.mts, fixture mic-fixtures/2026-11-30.json); the replay matched the game's outcome on every try.
+
+Ranked problems:
+1. **Wrong consonants pass (high, sure).** All 16 of his Level 3 misreads kept the right vowel and changed a consonant; 13 passed. Azure often heard the wrong sound clearly (let as led: d 100, t 22), but consonants are only checked by a floor of 8 and an average of 35, and a good vowel skips the word score. Students who guess from the vowel and one letter would pass. Fix: S-29 (consonant swap rule). Replay: catches red, beg, let, pin, fit, dig, win, zip, map (as mad), and the bed with a "w"; every good reading in the file still passes, in plain, grace and Spanish L1 modes. Closest good reads to the line: pun (p was Azure's second guess at 66; line 60), vet (v scored 70; line 60), zup (z heard as s; s and z count as the same).
+2. **A word voice fit switches the checker off for that word (high, sure from code).** With Azure, the saved "heard" text is the target word itself, and Azure's text always equals the target, so every later reading passes. Not the cause of today's passes (no fits were used in Level 3). Fix: S-30.
+3. **Good readings turned away (medium).** mib (a "y" glide came first in Azure's vowel guesses), map (Azure noise: every sound guessed as long o, word 35, just above the existing glitch line of 30), mub (Azure returned 2 sounds for a 3-sound word). Fixed in S-29 (mib passes; map and mub get a free redo). gas (first try, read correctly per Mr. Scott): first sound heard as s and vowel nearer short e; looks like a clipped start; no safe rule rescues it, so it stays a miss.
+4. **Misreads no rule can catch (medium, sure).** web as deb, peg as meg, hit as lit: Azure never reported the wrong sound (it put a vowel or an h in that slot). Three more are unknown: bed try 1 and fed (marked wrong, no note) and bed try 3 (note "wed" but the data shows a clean b at 90). Mr. Scott does not remember these. fed looks the same as his correct "vet" (first sound heard as b at 99), so catching it would turn away good readings. Tap mode and the rule card stay the backstop.
+5. **Sample is one adult voice (medium).** The 85 and 60 lines were set from his tries only. Watch for false misses on consonants in student play, especially final sounds and students with speech goals.
+
+Not tested: student voices, Chromebook mics, Chrome fallback path.
+
+---
+
 ## Test 21: S-27 and S-28 (November 30, 2026)
 
 Studio commit abb7e51. Studio repo only read. **Both pass.** S-27 changed only the 12 balance lines and two docs. S-28 changed only the listed files; sim.ts and bot.ts untouched. Lint and build pass. Level 1 loads at 1366 x 768 and 1093 x 614 at about 60 frames a second headless. Missing files were only favicon.ico and /api/speech/health on the test server; one outside address was blocked from Claude's computer. Claude did not play a full level, hear audio or use a mic.
