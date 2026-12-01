@@ -20,6 +20,42 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-33: The wave button says which wave, in plain words
+
+Status: ready (Nov 30)
+Goes with: Mr. Scott's request, Nov 30 ("add the wave somewhere on the screen")
+
+Why: between waves the top bar button reads "W2 · 8w Send now". Students will not know that W2 means Wave 2 or that 8w means 8 more words before it starts, and there is no total, so nobody knows how far into the level they are. During a wave it reads "Wave 3" with no total. Claude read this in src/components/BattleHUD.tsx at 8656304.
+
+```
+Task S-33: show the wave number and total in plain words on the top bar. Do only this task.
+
+File to change: src/components/BattleHUD.tsx (the wave button and the in-wave wave label only), plus docs/SESSION-LOG.md.
+Leave alone: wave timing, wordsUntilWave, Send now behavior, the Finish button, bonus waves logic, speech, words, balance, save data.
+
+1. Use the HUD snapshot's totalWaves for the total. If totalWaves does not count the Final Wave, add 1 so the Final Wave is the last number (a level with 5 waves plus the Final Wave shows "of 6").
+2. Between waves (build or between phase), the button text becomes:
+   Normal wave: "Wave 2 of 6 · 8 words" then "Send now" as today.
+   Last word before the wave: "Build first! Wave 2 of 6 · 1 word".
+   Final Wave next: "Final Wave · 8 words".
+   Bonus: "Bonus 1 of 3 · 8 words".
+   Use "word" when the number is 1, "words" otherwise.
+3. During a wave the label becomes "Wave 3 of 6" (Final Wave and Bonus labels stay as they are, with "of" in place of "/").
+4. The top bar must still fit on one line at 1093 x 614 (Chromebook at 125% zoom) and 1366 x 768. If it does not fit at 1093 wide, use "Wave 2/6 · 8 words" at that width only.
+5. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-33: wave button shows Wave X of Y and words in plain words."
+```
+
+Done when (Mr. Scott checks, after syncing):
+1. Before Wave 1 the button reads "Wave 1 of ..." with the right total for that level.
+2. During a wave the top bar shows "Wave 2 of ..." (or whichever wave is running).
+3. On a Chromebook the top bar still fits on one line.
+
+CLAUDE TESTS AFTER:
+- Diff touches only BattleHUD.tsx wave text and the log.
+- Screenshot the top bar at 1093 x 614 and 1366 x 768.
+
+---
+
 ## S-32: Rift Locks start empty every time a level starts
 
 Status: ready

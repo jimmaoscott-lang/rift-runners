@@ -476,6 +476,12 @@ Suggested changes for red target cells:
 
 ## Mr. Scott's wins (screenshots for the Lab robot)
 
+### W1-L4 Sunless Ruins, Hard (balance 0.50, after S-27), Nov 30: flawless win, Anchor 20/20, no hero powers
+
+Build at the end: Golem at the first bend, about 9 Ember Cannons in a block around the Rift and the first bend, about 11 Archers lining the middle and last stretch. All hero powers charged and unused. 305 crystals in the Bonus Surge.
+
+Claude's read: still too easy on Hard, as the four-roll check said (any plan wins about 78%, target 49). Health alone could not fix this cell without the robot's good plans starting to lose, so it needs a wave change, not a balance number. Queue for the next balance prompt (Opus).
+
 ### W1-L2 Bramble Crossing, Expert (balance 0.90), Nov 30: won without the Golem, Anchor 3/20
 
 Build at the end: about 14 Archer Towers and 16 Ember Cannons packed along the whole trail from the Rift to the bridge, no Golem, no Spike Pit, no Frost. All three hero powers used (Rally, Meteor and Freeze all recharging at the end). Went into the Bonus Surge with 160 crystals.
