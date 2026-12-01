@@ -237,6 +237,65 @@ Suggested changes for red target cells:
 ```
 
 
+## Check after S-27 and S-28, Nov 30 (Claude ran the Lab code on the synced build, abb7e51+, seed 101, target cells)
+
+Matches the Nov 30 sweep exactly. Any-plan grades use the S-28 targets (green within 10 points, Expert within 4).
+
+| Level | Diff | Balance | Best wins | Anchor | Any plan wins (target) | Grade |
+|---|---|---|---|---|---|---|
+| W1-L1 | easy | 0.7 | 100% | 100% | 92% (95) | G |
+| W1-L1 | normal | 1 | 100% | 100% | 57% (65) | G |
+| W1-L1 | hard | 0.8 | 100% | 100% | 47% (50) | G |
+| W1-L1 | expert | 1.05 | 100% | 100% | 25% (27) | G |
+| W1-L2 | easy | 0.6 | 100% | 100% | 97% (94.6) | G |
+| W1-L2 | normal | 0.95 | 100% | 100% | 62% (64.6) | G |
+| W1-L2 | hard | 0.6 | 100% | 100% | 28% (49.6) | R |
+| W1-L2 | expert | 0.9 | 100% | 100% | 27% (26.8) | G |
+| W1-L3 | easy | 0.5 | 100% | 100% | 91% (94.2) | G |
+| W1-L3 | normal | 0.75 | 100% | 97% | 73% (64.2) | G |
+| W1-L3 | hard | 0.65 | 100% | 83% | 49% (49.3) | G |
+| W1-L3 | expert | 0.7 | 100% | 82% | 36% (26.7) | R |
+| W1-L4 | easy | 0.55 | 100% | 91% | 98% (93.8) | G |
+| W1-L4 | normal | 0.75 | 100% | 87% | 61% (63.8) | G |
+| W1-L4 | hard | 0.5 | 100% | 86% | 96% (48.9) | R |
+| W1-L4 | expert | 0.65 | 100% | 89% | 32% (26.5) | Y |
+| W1-L5 | easy | 0.6 | 100% | 100% | 98% (93.5) | G |
+| W1-L5 | normal | 0.7 | 100% | 99% | 73% (63.5) | G |
+| W1-L5 | hard | 0.5 | 100% | 76% | 37% (48.6) | Y |
+| W1-L5 | expert | 0.55 | 90% | 74% | 41% (26.4) | R |
+| W2-L1 | easy | 0.5 | 100% | 82% | 94% (93.1) | G |
+| W2-L1 | normal | 0.6 | 100% | 100% | 74% (63.1) | Y |
+| W2-L1 | hard | 0.5 | 90% | 81% | 53% (48.2) | G |
+| W2-L1 | expert | 0.55 | 100% | 96% | 37% (26.2) | R |
+| W2-L2 | easy | 0.2 | 100% | 100% | 94% (92.7) | G |
+| W2-L2 | normal | 0.45 | 100% | 99% | 62% (62.7) | G |
+| W2-L2 | hard | 0.35 | 100% | 90% | 52% (47.8) | G |
+| W2-L2 | expert | 0.5 | 100% | 70% | 31% (26.1) | Y |
+| W2-L3 | easy | 0.45 | 100% | 97% | 87% (92.3) | G |
+| W2-L3 | normal | 0.5 | 100% | 100% | 68% (62.3) | G |
+| W2-L3 | hard | 0.45 | 100% | 64% | 28% (47.5) | Y |
+| W2-L3 | expert | 0.55 | 100% | 65% | 25% (25.9) | G |
+| W2-L4 | easy | 0.35 | 100% | 89% | 93% (91.9) | G |
+| W2-L4 | normal | 0.37 | 100% | 89% | 92% (61.9) | R |
+| W2-L4 | hard | 0.3 | 100% | 96% | 56% (47.1) | G |
+| W2-L4 | expert | 0.4 | 100% | 69% | 25% (25.8) | G |
+| W2-L5 | easy | 0.4 | 100% | 99% | 93% (91.5) | G |
+| W2-L5 | normal | 0.45 | 100% | 96% | 73% (61.5) | Y |
+| W2-L5 | hard | 0.3 | 100% | 77% | 56% (46.8) | G |
+| W2-L5 | expert | 0.35 | 80% | 68% | 34% (25.6) | R |
+| W3-L1 | easy | 0.35 | 100% | 100% | 88% (91.2) | G |
+| W3-L1 | normal | 0.48 | 100% | 96% | 48% (61.2) | Y |
+| W3-L1 | hard | 0.3 | 100% | 100% | 37% (46.4) | G |
+| W3-L1 | expert | 0.4 | 100% | 95% | 21% (25.5) | Y |
+| W3-L2 | easy | 0.2 | 100% | 96% | 96% (90.8) | G |
+| W3-L2 | normal | 0.35 | 100% | 84% | 91% (60.8) | R |
+| W3-L2 | hard | 0.3 | 90% | 82% | 54% (46.1) | G |
+| W3-L2 | expert | 0.43 | 100% | 78% | 22% (25.3) | G |
+
+Totals: 32 green, 8 yellow, 8 red (before S-27: almost every Hard and Expert cell red).
+
+Reds left: W1-L2 Hard too hard (28 vs 50); too easy: W1-L4 Hard, W2-L4 Normal, W3-L2 Normal (cliff cells, the next step up loses best-plan wins), W1-L3, W1-L5, W2-L1, W2-L5 Expert (7 to 15 points over a tight Expert band).
+
 ## Sweep and calibration, Nov 30 (Claude; prompts S-27 and S-28)
 
 ### Calibrating "any plan wins" from Mr. Scott's games
