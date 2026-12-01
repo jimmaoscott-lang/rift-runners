@@ -166,6 +166,8 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Mr. Scott ran and synced S-27 (fa2ca86) and S-28 (abb7e51) and pasted the Lab run (Nov 30)
 - [x] Mr. Scott played the three checks (W1-L1 Easy, W3-L1 Hard, W2-L5 Expert): the worlds he tested played as expected (Nov 30)
 - [x] Claude compared that run with the sweep: 46 of 48 match, S-27 and S-28 pass (Test 21, Nov 30)
+- [ ] W1-L4 Hard still too easy after S-27 (Mr. Scott flawless, no powers, Nov 30); health alone cannot fix it, needs a wave change (Opus)
+- [ ] Mr. Scott runs S-33 (wave button shows "Wave X of Y" and words in plain words) after S-32
 - [ ] After the playtests, Opus picks numbers for the six cells still off, using several Lab rolls (BALANCE-RESULTS.md). Do not apply the Lab's suggestions
 - [x] (S-27 sets W3-L1 Hard to 0.30; check in his playtest) W3-L1 Hard is too hard: Mr. Scott lost in Wave 2 twice (Gale Wraiths in Wave 1), then in the Final Wave with a Rail-heavy layout (Anchor 18/20 before it), then about four more losses (7 in all, no win); the Lab agrees. In the rebalance prompt, soften Wave 1 and the Final Wave on Hard and keep the rest (Opus)
 - [ ] Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
