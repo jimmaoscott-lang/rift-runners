@@ -35,7 +35,8 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - f read as p or b still passes; left as a known limit (Test 23, problem 3).
 - S-30 (24a1063) and S-31 (8656304) built; diff checked and replay of both fixtures matches exactly. Student voices are not available; Mr. Scott's wife may test as a second voice.
 - Rebuilt mic-test.html from 8656304 (S-30 and S-31); page loads headless, build stamp shows.
-- Next: live mic check of S-31 and a second-voice test of correct readings.
+- Live check (Test 24): his planted vowel misreads all miss; his and his wife's correct readings all pass (her file not saved to the repo).
+- Next: mic test later levels as they are built.
 
 ---
 

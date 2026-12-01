@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 24: Live mic check of S-30 and S-31, plus a second voice (November 30, 2026)
+
+Mic test page built from 8656304. Replay matches the game on every try in both files.
+
+**Mr. Scott (fixture 2026-12-01b.json), Level 3:** planted vowel misreads all miss (peg/pig, beg/bag, mix/max, and rip, note says "rip" but marked as a correct miss, likely read as "rep"). Every Level 3 word and rune read correctly passed first try.
+
+**Second voice (Mr. Scott's wife), Levels 1 to 3, correct readings only. File kept off the repo.** Every real word passed on the first scored try (40 of 40). Two Azure glitches on "net" got the free redo, then passed. Runes: gos and fum each missed once (Azure heard long o and long u, so she likely gave the made-up word a long vowel) and passed on the next try. yit missed twice, but yit is tap only in the game, so it never reaches a student. The "use saved voice settings" box was on, but no saved fit or profile was applied to any try.
+
+Ranked problems:
+1. **None new for real words.** S-29, S-30 and S-31 hold up with a second, higher voice.
+2. **Runes with o and u can draw a long vowel reading (low).** Expected for made-up words; the miss card teaches the short vowel. Watch in student play.
+3. **Still untested:** student voices, Chromebook mics, levels past World 1 Level 3, f read as p or b (Test 23, problem 3).
+
+---
+
 ## Test 23: Mr. Scott's mic test after S-29 (November 30, 2026)
 
 Studio commit e063468 (S-29 built; S-30 not yet). 38 tries in Level 3: about 8 correct readings and 30 planted misreads, mostly one per word. Fixture: mic-fixtures/2026-12-01.json. Replay of the new code matches both test files exactly, so S-29 was built as written.
