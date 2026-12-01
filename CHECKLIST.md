@@ -131,9 +131,10 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [ ] Today a win cuts away at once, before the player sees every creature defeated. Wanted: the battle plays until the last enemy is defeated, then a congratulations moment with a visual reward such as a star rating, then a smooth transition into the cutscene. Claude checks the Studio win code and existing star rating, then writes the prompt (the cutscene pause still applies: no new cutscene art or narration)
 
 ### Step 5e. Speak mode catches wrong consonants (Mr. Scott's mic test, Nov 30; Test 22)
-- [ ] Mr. Scott runs S-29 (consonant swap rule, glitch redo), syncs, checks its Done when list
+- [x] Mr. Scott runs S-29 (consonant swap rule, glitch redo), syncs, checks its Done when list (Test 23: works)
 - [ ] Mr. Scott runs S-30 (word voice fits cannot accept everything), syncs, checks its Done when list
-- [ ] Claude replays the Nov 30 fixture on the new code and rebuilds mic-test.html
+- [ ] Mr. Scott runs S-31 (sure wrong vowel check), syncs, checks its Done when list
+- [ ] Claude replays both fixtures on the new code and rebuilds mic-test.html
 - [ ] Mr. Scott reruns the mic test page on Level 3 (planted errors plus a clean pass) and attaches the download
 
 ### Step 6. Playtest (Mr. Scott)

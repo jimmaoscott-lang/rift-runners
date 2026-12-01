@@ -20,6 +20,65 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-31: Speak mode catches wrong vowels Azure is sure about
+
+Status: ready (run after S-30)
+Goes with: Test 23 (Mr. Scott's mic test after S-29, Nov 30), problem 1
+
+Why: After S-29, Mr. Scott's second test showed that vowel mistakes between neighbors still pass: peg read as "pig" (twice), beg as "big" and "bag", rip as "rep", mix as "max" and "mex". In each, Azure's first vowel guess was the wrong vowel at 95 or higher, and the right vowel was weak (under 80) or not near the top. The game let them through because Azure's overall score for the vowel stayed above 60. The same test turned away a correct "net" where Azure could not split short e from short a (a 100, e 95). Claude replayed both of his test files (116 tries) with this change: all 7 vowel misreads now miss, the correct "net" passes, and nothing else changes, in plain, grace and Spanish L1 modes. Reading call (Claude): a short vowel is the heart of a CVC word, so a confident wrong vowel must fail. Vowels after j, ch, sh and y are left alone, because those sounds pull the vowel forward in Azure's ear (a correct "jut" looked like "jet").
+
+```
+S-31: Speak mode catches wrong vowels Azure is sure about
+
+PASTE INTO AI STUDIO:
+Change only src/lib/speech.ts, plus BUILD.md and docs/SESSION-LOG.md. Make exactly these changes inside scoreAzureWord.
+
+1. Just before the line "const vowelPass =", add:
+     const vowelCands = bestList.filter((b) => VOWELS.includes(b.p));
+     const targetCand = vowelCands.find((b) => ok.includes(b.p));
+     const targetCandScore = targetCand ? targetCand.score || 0 : 0;
+     const targetRank = targetCand ? vowelCands.indexOf(targetCand) : 99;
+     const prevSound = vi > 0 ? ph[vi - 1].p : '';
+     const palatalBefore = ['dʒ', 'tʃ', 'ʃ', 'j', 'ʒ'].includes(prevSound);
+     const sureOtherVowel =
+       !isRune && !offGuess && topOther && !relaxedShortIOK && !spanishShortIOK && !palatalBefore &&
+       (bestList[0]?.score || 0) >= 95 &&
+       (targetCandScore < 80 || targetRank >= 2);
+     const closeSecond = !isRune && !offGuess && topOther && targetRank === 1 && targetCandScore >= 90;
+
+2. Change the vowelPass statement so it reads:
+     const vowelPass =
+       !heardDroppedSilentE &&
+       !sureOtherVowel &&
+       (offGuess
+         ? topOK || runeSecondOK || spanishShortIOK
+         : spanishShortIOK ||
+           (topOK && vs >= 10) ||
+           relaxedShortIOK ||
+           (vs >= vowelMin && !(topOther && vs < vowelClearMiss && !closeSecond)));
+   Keep every other part of that statement exactly as it is now.
+
+3. A sureOtherVowel miss uses the existing vowel_swap diagnostic branch (it already runs when vowelPass is false), so the readout shows the vowel Azure heard. No new diagnostic kind.
+
+The numbers 95, 80 and 90 are fixed. Voice fits, Mic Grace and voice profiles do not change them, but a vowel a student's saved voice profile allows still counts as right (it is in ok).
+
+Leave everything else alone: the S-29 consonant swap rule and glitch redo, S-30 voice fit changes, digraph rules, silent e rule, nasal rules, rune rules, SPEECH_SCORE_CONFIG numbers, Chrome fallback, Mic Grace, Spanish L1 fit, tap mode, crystals and save data.
+
+4. Add to the Mr. Scott's decisions list in BUILD.md: "Speak mode fails a short vowel word when Azure's first vowel guess is a different vowel at 95 or higher and the right vowel scores under 80 or is not in its top two, unless the vowel follows j, ch, sh or y. When the right vowel is a close second (90 or higher), it is not called a swap. (Claude, Nov 30, from Mr. Scott's second mic test)"
+5. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-31: sure wrong vowel check in speech.ts."
+```
+
+Done when (Mr. Scott checks, after syncing, Speak mode on, Level 3):
+1. Read "peg" as "pig", "beg" as "bag", "rip" as "rep", "mix" as "max". Each one misses.
+2. Read every Level 3 word correctly once. Nothing misses.
+3. Read a few Level 2 short u words correctly, including "jut" and "jub". They pass.
+
+CLAUDE TESTS AFTER:
+- The diff touches only scoreAzureWord, BUILD.md and the session log.
+- Replay both fixtures (mic-fixtures/2026-11-30.json and 2026-12-01.json) with mic_replay.mts in plain, grace and Spanish modes. Expected: the 7 vowel misreads in 2026-12-01 miss, the 00:00:37 "net" passes, nothing else changes.
+
+---
+
 ## S-29: Speak mode catches wrong consonants; Azure glitches get a free redo
 
 Status: built (e063468; Claude checked Nov 30: only listed files, lint and build pass, replay of 78 tries matches expected in plain, grace and Spanish L1 modes; mic-test.html rebuilt; Mr. Scott's mic check pending)

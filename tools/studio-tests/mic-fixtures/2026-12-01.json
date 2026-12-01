@@ -1,0 +1,4129 @@
+{
+ "gameBuild": "e063468",
+ "tries": [
+  {
+   "time": "2026-11-30T23:58:12.969Z",
+   "id": "w1-l3:real:let",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "let",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "let",
+   "note": "vowel ɛ 100 (heard ɛ), swap t>d, cons 93/39, word 80",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "t",
+    "heard": "d",
+    "score": 39,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 80
+    }
+   },
+   "azure": {
+    "ref": "let",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "let",
+     "score": {
+      "accuracy": 80,
+      "pron": 88,
+      "completeness": 100
+     },
+     "word": {
+      "w": "let",
+      "accuracy": 80,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "l",
+        "score": 93,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "f",
+          "score": 44
+         },
+         {
+          "p": "g",
+          "score": 40
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 97
+         },
+         {
+          "p": "d",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 39,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 26
+         },
+         {
+          "p": "t",
+          "score": 24
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "led"
+  },
+  {
+   "time": "2026-11-30T23:58:34.212Z",
+   "id": "w1-l3:real:dig",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "dig",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "dig",
+   "note": "vowel ɪ 98 (heard ɪ), swap d>p, cons 33/99, word 86",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "d",
+    "heard": "p",
+    "score": 33,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 98,
+     "heardIpa": "ɪ",
+     "wordScore": 86
+    }
+   },
+   "azure": {
+    "ref": "dig",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "dig",
+     "score": {
+      "accuracy": 86,
+      "pron": 91.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "dig",
+      "accuracy": 86,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "d",
+        "score": 33,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 77
+         },
+         {
+          "p": "t",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 98,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 59
+         },
+         {
+          "p": "g",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 99,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 43
+         },
+         {
+          "p": "oʊ",
+          "score": 37
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "p[g"
+  },
+  {
+   "time": "2026-11-30T23:58:54.638Z",
+   "id": "w1-l3:real:fit",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "fit",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fit",
+   "note": "vowel ɪ 80 (heard ɪ), cons 64/82, word 83",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 83,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 80,
+     "heardIpa": "ɪ",
+     "wordScore": 83
+    }
+   },
+   "azure": {
+    "ref": "fit",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fit",
+     "score": {
+      "accuracy": 83,
+      "pron": 89.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fit",
+      "accuracy": 83,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 64,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 92
+         },
+         {
+          "p": "f",
+          "score": 37
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 80,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 85
+         },
+         {
+          "p": "n",
+          "score": 39
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 82,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 45
+         },
+         {
+          "p": "oʊ",
+          "score": 28
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "wrong",
+   "myNote": "pit"
+  },
+  {
+   "time": "2026-11-30T23:59:19.512Z",
+   "id": "w1-l3:real:pin",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "pin",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "pin",
+   "note": "vowel ɪ 68 (heard ɪ), swap n>m, cons 87/37, word 67",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "n",
+    "heard": "m",
+    "score": 37,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 68,
+     "heardIpa": "ɪ",
+     "wordScore": 67
+    }
+   },
+   "azure": {
+    "ref": "pin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "pin",
+     "score": {
+      "accuracy": 67,
+      "pron": 80.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "pin",
+      "accuracy": 67,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 87,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 95
+         },
+         {
+          "p": "k",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 68,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 75
+         },
+         {
+          "p": "æ",
+          "score": 67
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 37,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 44
+         },
+         {
+          "p": "n",
+          "score": 35
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "pim"
+  },
+  {
+   "time": "2026-12-01T00:00:08.045Z",
+   "id": "w1-l3:real:jet",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "jet",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "jet",
+   "note": "vowel ɛ 100 (heard ɛ), swap t>d, cons 89/35, word 79",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "t",
+    "heard": "d",
+    "score": 35,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 79
+    }
+   },
+   "azure": {
+    "ref": "jet",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "jet",
+     "score": {
+      "accuracy": 79,
+      "pron": 87.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "jet",
+      "accuracy": 79,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 89,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "tʃ",
+          "score": 73
+         },
+         {
+          "p": "t",
+          "score": 43
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 52
+         },
+         {
+          "p": "æ",
+          "score": 29
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 35,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 56
+         },
+         {
+          "p": "b",
+          "score": 21
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "jed"
+  },
+  {
+   "time": "2026-12-01T00:00:21.954Z",
+   "id": "w1-l3:real:jet",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "jet",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "jet",
+   "note": "vowel ɛ 44 (heard ɛ), swap t>n, cons 96/5, word 56",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "t",
+    "heard": "n",
+    "score": 5,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 44,
+     "heardIpa": "ɛ",
+     "wordScore": 56
+    }
+   },
+   "azure": {
+    "ref": "jet",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "jet",
+     "score": {
+      "accuracy": 56,
+      "pron": 11.2,
+      "completeness": 0
+     },
+     "word": {
+      "w": "jet",
+      "accuracy": 56,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 96,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 26
+         },
+         {
+          "p": "tʃ",
+          "score": 23
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 44,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 91
+         },
+         {
+          "p": "n",
+          "score": 76
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 5,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 22
+         },
+         {
+          "p": "m",
+          "score": 21
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "jen"
+  },
+  {
+   "time": "2026-12-01T00:00:37.073Z",
+   "id": "w1-l3:real:net",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "net",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "net",
+   "note": "vowel ɛ 58 (heard æ), cons 41/84, word 78",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short e",
+    "heard": "short a",
+    "score": 58,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 58,
+     "heardIpa": "æ",
+     "wordScore": 78
+    }
+   },
+   "azure": {
+    "ref": "net",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "net",
+     "score": {
+      "accuracy": 78,
+      "pron": 86.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "net",
+      "accuracy": 78,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 41,
+        "best": [
+         {
+          "p": "æ",
+          "score": 99
+         },
+         {
+          "p": "ɛ",
+          "score": 64
+         },
+         {
+          "p": "s",
+          "score": 45
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 58,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 95
+         },
+         {
+          "p": "ɪ",
+          "score": 18
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 84,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 42
+         },
+         {
+          "p": "tʃ",
+          "score": 37
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "wrong",
+   "myNote": "net"
+  },
+  {
+   "time": "2026-12-01T00:00:51.823Z",
+   "id": "w1-l3:real:net",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "net",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "net",
+   "note": "vowel ɛ 100 (heard ɛ), cons 100/88, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "net",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "net",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "net",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 26
+         },
+         {
+          "p": "ɛ",
+          "score": 20
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 46
+         },
+         {
+          "p": "t",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 88,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 41
+         },
+         {
+          "p": "k",
+          "score": 27
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-01T00:01:00.484Z",
+   "id": "w1-l3:real:net",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "net",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "net",
+   "note": "vowel ɛ 100 (heard ɛ), cons 93/83, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "net",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "net",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "net",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 93,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 43
+         },
+         {
+          "p": "oʊ",
+          "score": 29
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 42
+         },
+         {
+          "p": "æ",
+          "score": 42
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 83,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 43
+         },
+         {
+          "p": "oʊ",
+          "score": 31
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-01T00:01:18.883Z",
+   "id": "w1-l3:real:net",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "net",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "net",
+   "note": "vowel ɛ 23 (heard ɛ), swap n>p, cons 0/85, word 70",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "n",
+    "heard": "p",
+    "score": 0,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 23,
+     "heardIpa": "ɛ",
+     "wordScore": 70
+    }
+   },
+   "azure": {
+    "ref": "net",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "net",
+     "score": {
+      "accuracy": 70,
+      "pron": 82,
+      "completeness": 100
+     },
+     "word": {
+      "w": "net",
+      "accuracy": 70,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 0,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 94
+         },
+         {
+          "p": "ɪ",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 23,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 43
+         },
+         {
+          "p": "ɪ",
+          "score": 16
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 85,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 68
+         },
+         {
+          "p": "oʊ",
+          "score": 31
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "pet"
+  },
+  {
+   "time": "2026-12-01T00:01:29.944Z",
+   "id": "w1-l3:real:vet",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "vet",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "vet",
+   "note": "vowel ɛ 85 (heard ɛ), swap v>w, cons 34/89, word 79",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "v",
+    "heard": "w",
+    "score": 34,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 85,
+     "heardIpa": "ɛ",
+     "wordScore": 79
+    }
+   },
+   "azure": {
+    "ref": "vet",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "vet",
+     "score": {
+      "accuracy": 79,
+      "pron": 87.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "vet",
+      "accuracy": 79,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "v",
+        "score": 34,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 69
+         },
+         {
+          "p": "h",
+          "score": 43
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 85,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 8
+         },
+         {
+          "p": "t",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 89,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 32
+         },
+         {
+          "p": "ɛ",
+          "score": 25
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "wet"
+  },
+  {
+   "time": "2026-12-01T00:01:53.959Z",
+   "id": "w1-l3:real:web",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "web",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "web",
+   "note": "vowel ɛ 100 (heard ɛ), cons 81/100, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "web",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "web",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "web",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "w",
+        "score": 81,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "h",
+          "score": 71
+         },
+         {
+          "p": "oʊ",
+          "score": 45
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 23
+         },
+         {
+          "p": "b",
+          "score": 11
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 100,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 30
+         },
+         {
+          "p": "m",
+          "score": 20
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-01T00:02:01.501Z",
+   "id": "w1-l3:real:bed",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "bed",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "bed",
+   "note": "vowel ɛ 58 (heard ɛ), swap d>t, cons 70/38, word 61",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "d",
+    "heard": "t",
+    "score": 38,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 58,
+     "heardIpa": "ɛ",
+     "wordScore": 61
+    }
+   },
+   "azure": {
+    "ref": "bed",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "bed",
+     "score": {
+      "accuracy": 61,
+      "pron": 76.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "bed",
+      "accuracy": 61,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 70,
+        "best": [
+         {
+          "p": "b",
+          "score": 95
+         },
+         {
+          "p": "f",
+          "score": 61
+         },
+         {
+          "p": "oʊ",
+          "score": 52
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 58,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 80
+         },
+         {
+          "p": "ɪ",
+          "score": 66
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 38,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 38
+         },
+         {
+          "p": "oʊ",
+          "score": 38
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "bet"
+  },
+  {
+   "time": "2026-12-01T00:02:14.916Z",
+   "id": "w1-l3:real:peg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "peg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "peg",
+   "note": "vowel ɛ 79 (heard ɪ), cons 51/94, word 85",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 85,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 79,
+     "heardIpa": "ɪ",
+     "wordScore": 85
+    }
+   },
+   "azure": {
+    "ref": "peg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "peg",
+     "score": {
+      "accuracy": 85,
+      "pron": 91,
+      "completeness": 100
+     },
+     "word": {
+      "w": "peg",
+      "accuracy": 85,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 51,
+        "best": [
+         {
+          "p": "p",
+          "score": 72
+         },
+         {
+          "p": "t",
+          "score": 63
+         },
+         {
+          "p": "k",
+          "score": 59
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 79,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 72
+         },
+         {
+          "p": "ɹ",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 94,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 45
+         },
+         {
+          "p": "d",
+          "score": 36
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.73,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "wrong",
+   "myNote": "pig"
+  },
+  {
+   "time": "2026-12-01T00:02:26.739Z",
+   "id": "w1-l3:real:peg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "peg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "peg",
+   "note": "vowel ɛ 84 (heard ɪ), cons 71/96, word 90",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 90,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 84,
+     "heardIpa": "ɪ",
+     "wordScore": 90
+    }
+   },
+   "azure": {
+    "ref": "peg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "peg",
+     "score": {
+      "accuracy": 90,
+      "pron": 94,
+      "completeness": 100
+     },
+     "word": {
+      "w": "peg",
+      "accuracy": 90,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 71,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "f",
+          "score": 51
+         },
+         {
+          "p": "b",
+          "score": 50
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 84,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 39
+         },
+         {
+          "p": "p",
+          "score": 37
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 96,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         },
+         {
+          "p": "d",
+          "score": 36
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "wrong",
+   "myNote": "pig"
+  },
+  {
+   "time": "2026-12-01T00:02:39.687Z",
+   "id": "w1-l3:real:fed",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "fed",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fed",
+   "note": "vowel ɛ 100 (heard ɛ), cons 64/90, word 90",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 90,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 90
+    }
+   },
+   "azure": {
+    "ref": "fed",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fed",
+     "score": {
+      "accuracy": 90,
+      "pron": 94,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fed",
+      "accuracy": 90,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 64,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "f",
+          "score": 63
+         },
+         {
+          "p": "p",
+          "score": 59
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 92
+         },
+         {
+          "p": "b",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 90,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 42
+         },
+         {
+          "p": "oʊ",
+          "score": 37
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "wrong",
+   "myNote": "bed"
+  },
+  {
+   "time": "2026-12-01T00:02:55.251Z",
+   "id": "w1-l3:real:fed",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "fed",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "fed",
+   "note": "vowel ɛ 0 (heard u), cons 31/0, word 32",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short e",
+    "heard": "long u",
+    "score": 0,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 0,
+     "heardIpa": "u",
+     "wordScore": 32
+    }
+   },
+   "azure": {
+    "ref": "fed",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fed",
+     "score": {
+      "accuracy": 32,
+      "pron": 6.4,
+      "completeness": 0
+     },
+     "word": {
+      "w": "fed",
+      "accuracy": 32,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 31,
+        "best": [
+         {
+          "p": "j",
+          "score": 92
+         },
+         {
+          "p": "f",
+          "score": 83
+         },
+         {
+          "p": "k",
+          "score": 52
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 0,
+        "best": [
+         {
+          "p": "u",
+          "score": 100
+         },
+         {
+          "p": "j",
+          "score": 80
+         },
+         {
+          "p": "i",
+          "score": 69
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 0,
+        "best": [
+         {
+          "p": "u",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         },
+         {
+          "p": "i",
+          "score": 50
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "few"
+  },
+  {
+   "time": "2026-12-01T00:03:07.754Z",
+   "id": "w1-l3:real:fed",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "fed",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "fed",
+   "note": "vowel ɛ 44 (heard ɪ), swap d>m, cons 68/0, word 46",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short e",
+    "heard": "short i",
+    "score": 44,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 44,
+     "heardIpa": "ɪ",
+     "wordScore": 46
+    }
+   },
+   "azure": {
+    "ref": "fed",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fed",
+     "score": {
+      "accuracy": 46,
+      "pron": 9.2,
+      "completeness": 0
+     },
+     "word": {
+      "w": "fed",
+      "accuracy": 46,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 68,
+        "best": [
+         {
+          "p": "f",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 52
+         },
+         {
+          "p": "oʊ",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 44,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 91
+         },
+         {
+          "p": "m",
+          "score": 69
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 0,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 30
+         },
+         {
+          "p": "ə",
+          "score": 16
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "fem"
+  },
+  {
+   "time": "2026-12-01T00:03:22.244Z",
+   "id": "w1-l3:real:red",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "red",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "red",
+   "note": "vowel ɛ 36 (heard ɛ), swap d>k, cons 91/23, word 62",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "d",
+    "heard": "k",
+    "score": 23,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 36,
+     "heardIpa": "ɛ",
+     "wordScore": 62
+    }
+   },
+   "azure": {
+    "ref": "red",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "red",
+     "score": {
+      "accuracy": 62,
+      "pron": 77.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "red",
+      "accuracy": 62,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 91,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 42
+         },
+         {
+          "p": "s",
+          "score": 37
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 36,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 89
+         },
+         {
+          "p": "æ",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 23,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 72
+         },
+         {
+          "p": "ɪ",
+          "score": 55
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "rec"
+  },
+  {
+   "time": "2026-12-01T00:03:41.564Z",
+   "id": "w1-l3:real:red",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "red",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "red",
+   "note": "vowel ɛ 55 (heard ɛ), swap d>f, cons 98/22, word 78",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "d",
+    "heard": "f",
+    "score": 22,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 55,
+     "heardIpa": "ɛ",
+     "wordScore": 78
+    }
+   },
+   "azure": {
+    "ref": "red",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "red",
+     "score": {
+      "accuracy": 78,
+      "pron": 86.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "red",
+      "accuracy": 78,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 98,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 39
+         },
+         {
+          "p": "g",
+          "score": 38
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 55,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 93
+         },
+         {
+          "p": "ɪ",
+          "score": 65
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 22,
+        "best": [
+         {
+          "p": "f",
+          "score": 95
+         },
+         {
+          "p": "s",
+          "score": 88
+         },
+         {
+          "p": "ʃ",
+          "score": 59
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "ref"
+  },
+  {
+   "time": "2026-12-01T00:04:00.862Z",
+   "id": "w1-l3:real:leg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "leg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "leg",
+   "note": "vowel ɛ 3 (heard æ), swap g>t, cons 85/0, word 45",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short e",
+    "heard": "short a",
+    "score": 3,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 3,
+     "heardIpa": "æ",
+     "wordScore": 45
+    }
+   },
+   "azure": {
+    "ref": "leg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "leg",
+     "score": {
+      "accuracy": 45,
+      "pron": 9,
+      "completeness": 0
+     },
+     "word": {
+      "w": "leg",
+      "accuracy": 45,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "l",
+        "score": 85,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 29
+         },
+         {
+          "p": "g",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 3,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 26
+         },
+         {
+          "p": "ɛ",
+          "score": 25
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 0,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 28
+         },
+         {
+          "p": "d",
+          "score": 24
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "lat"
+  },
+  {
+   "time": "2026-12-01T00:04:26.903Z",
+   "id": "w1-l3:real:leg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "leg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "leg",
+   "note": "vowel ɛ 80 (heard ɛ), swap l>k, cons 0/100, word 90",
+   "diagnostic": {
+    "kind": "consonant",
+    "expected": "l",
+    "heard": "k",
+    "score": 0,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 80,
+     "heardIpa": "ɛ",
+     "wordScore": 90
+    }
+   },
+   "azure": {
+    "ref": "leg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "leg",
+     "score": {
+      "accuracy": 90,
+      "pron": 94,
+      "completeness": 100
+     },
+     "word": {
+      "w": "leg",
+      "accuracy": 90,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "l",
+        "score": 0,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 80,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 75
+         },
+         {
+          "p": "æ",
+          "score": 60
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 100,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 25
+         },
+         {
+          "p": "d",
+          "score": 20
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "keg"
+  },
+  {
+   "time": "2026-12-01T00:04:49.767Z",
+   "id": "w1-l3:real:set",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "set",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "set",
+   "note": "vowel ɛ 100 (heard ɛ), cons 73/90, word 88",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 88,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 88
+    }
+   },
+   "azure": {
+    "ref": "set",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "set",
+     "score": {
+      "accuracy": 88,
+      "pron": 92.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "set",
+      "accuracy": 88,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 73,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         },
+         {
+          "p": "f",
+          "score": 24
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 17
+         },
+         {
+          "p": "æ",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 90,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 24
+         },
+         {
+          "p": "oʊ",
+          "score": 21
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-01T00:04:57.774Z",
+   "id": "w1-l3:real:beg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "beg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "beg",
+   "note": "vowel ɛ 100 (heard ɛ), cons 76/93, word 93",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 93,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 93
+    }
+   },
+   "azure": {
+    "ref": "beg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "beg",
+     "score": {
+      "accuracy": 93,
+      "pron": 95.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "beg",
+      "accuracy": 93,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 76,
+        "best": [
+         {
+          "p": "p",
+          "score": 92
+         },
+         {
+          "p": "b",
+          "score": 92
+         },
+         {
+          "p": "s",
+          "score": 87
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 82
+         },
+         {
+          "p": "g",
+          "score": 54
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 93,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 43
+         },
+         {
+          "p": "oʊ",
+          "score": 33
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-01T00:05:12.508Z",
+   "id": "w1-l3:real:beg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "beg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "beg",
+   "note": "vowel ɛ 35 (heard ʌ), cons 49/74, word 68",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short e",
+    "heard": "short u",
+    "score": 35,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 35,
+     "heardIpa": "ʌ",
+     "wordScore": 68
+    }
+   },
+   "azure": {
+    "ref": "beg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "beg",
+     "score": {
+      "accuracy": 68,
+      "pron": 80.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "beg",
+      "accuracy": 68,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 49,
+        "best": [
+         {
+          "p": "b",
+          "score": 99
+         },
+         {
+          "p": "f",
+          "score": 81
+         },
+         {
+          "p": "w",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 35,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 12
+         },
+         {
+          "p": "g",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 74,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 34
+         },
+         {
+          "p": "k",
+          "score": 27
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "bug"
+  },
+  {
+   "time": "2026-12-01T00:05:34.129Z",
+   "id": "w1-l3:real:beg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "beg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "beg",
+   "note": "vowel ɛ 74 (heard ɪ), cons 56/95, word 86",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 86,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 74,
+     "heardIpa": "ɪ",
+     "wordScore": 86
+    }
+   },
+   "azure": {
+    "ref": "beg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "beg",
+     "score": {
+      "accuracy": 86,
+      "pron": 91.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "beg",
+      "accuracy": 86,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 56,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 58
+         },
+         {
+          "p": "oʊ",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 74,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 49
+         },
+         {
+          "p": "ɛ",
+          "score": 40
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 95,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 56
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.95,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "wrong",
+   "myNote": "big"
+  },
+  {
+   "time": "2026-12-01T00:05:59.371Z",
+   "id": "w1-l3:real:beg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "beg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "beg",
+   "note": "vowel ɛ 67 (heard æ), cons 70/90, word 83",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 83,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 67,
+     "heardIpa": "æ",
+     "wordScore": 83
+    }
+   },
+   "azure": {
+    "ref": "beg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "beg",
+     "score": {
+      "accuracy": 83,
+      "pron": 89.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "beg",
+      "accuracy": 83,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 70,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "f",
+          "score": 91
+         },
+         {
+          "p": "p",
+          "score": 35
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 67,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 53
+         },
+         {
+          "p": "g",
+          "score": 43
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 90,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 32
+         },
+         {
+          "p": "oʊ",
+          "score": 32
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "wrong",
+   "myNote": "bag"
+  },
+  {
+   "time": "2026-12-01T00:06:21.939Z",
+   "id": "w1-l3:real:beg",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "beg",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "beg",
+   "note": "vowel ɛ 28 (heard ɑ), cons 52/71, word 59",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short e",
+    "heard": "short o",
+    "score": 28,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 28,
+     "heardIpa": "ɑ",
+     "wordScore": 59
+    }
+   },
+   "azure": {
+    "ref": "beg",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "beg",
+     "score": {
+      "accuracy": 59,
+      "pron": 11.8,
+      "completeness": 0
+     },
+     "word": {
+      "w": "beg",
+      "accuracy": 59,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 52,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "f",
+          "score": 61
+         },
+         {
+          "p": "p",
+          "score": 61
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 28,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 97
+         },
+         {
+          "p": "ɔ",
+          "score": 93
+         },
+         {
+          "p": "ʌ",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 71,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 33
+         },
+         {
+          "p": "k",
+          "score": 19
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "bog"
+  },
+  {
+   "time": "2026-12-01T00:06:45.061Z",
+   "id": "w1-l3:real:rip",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "rip",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "rip",
+   "note": "vowel ɪ 100 (heard ɪ), cons 100/92, word 97",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 97,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɪ",
+     "wordScore": 97
+    }
+   },
+   "azure": {
+    "ref": "rip",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "rip",
+     "score": {
+      "accuracy": 97,
+      "pron": 98.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "rip",
+      "accuracy": 97,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 40
+         },
+         {
+          "p": "oʊ",
+          "score": 19
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 63
+         },
+         {
+          "p": "ɛ",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 92,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 29
+         },
+         {
+          "p": "t",
+          "score": 28
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-01T00:06:54.137Z",
+   "id": "w1-l3:real:rip",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "rip",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "rip",
+   "note": "vowel ɪ 85 (heard ɛ), cons 82/81, word 86",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 86,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 85,
+     "heardIpa": "ɛ",
+     "wordScore": 86
+    }
+   },
+   "azure": {
+    "ref": "rip",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "rip",
+     "score": {
+      "accuracy": 86,
+      "pron": 91.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "rip",
+      "accuracy": 86,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 82,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 27
+         },
+         {
+          "p": "oʊ",
+          "score": 27
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 85,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 96
+         },
+         {
+          "p": "p",
+          "score": 70
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 81,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 48
+         },
+         {
+          "p": "f",
+          "score": 31
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "wrong",
+   "myNote": "rep"
+  },
+  {
+   "time": "2026-12-01T00:07:07.654Z",
+   "id": "w1-l3:real:rip",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "rip",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "rip",
+   "note": "vowel ɪ 0 (heard ɑ), cons 41/23, word 35",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short i",
+    "heard": "short o",
+    "score": 0,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 0,
+     "heardIpa": "ɑ",
+     "wordScore": 35
+    }
+   },
+   "azure": {
+    "ref": "rip",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "rip",
+     "score": {
+      "accuracy": 35,
+      "pron": 7,
+      "completeness": 0
+     },
+     "word": {
+      "w": "rip",
+      "accuracy": 35,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 41,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 40
+         },
+         {
+          "p": "oʊ",
+          "score": 10
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 0,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 49
+         },
+         {
+          "p": "ɔ",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 23,
+        "best": [
+         {
+          "p": "p",
+          "score": 98
+         },
+         {
+          "p": "k",
+          "score": 81
+         },
+         {
+          "p": "b",
+          "score": 49
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "rop"
+  },
+  {
+   "time": "2026-12-01T00:07:30.923Z",
+   "id": "w1-l3:real:rip",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "rip",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "rip",
+   "note": "vowel ɪ 0 (heard æ), cons 44/29, word 39",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short i",
+    "heard": "short a",
+    "score": 0,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 0,
+     "heardIpa": "æ",
+     "wordScore": 39
+    }
+   },
+   "azure": {
+    "ref": "rip",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "rip",
+     "score": {
+      "accuracy": 39,
+      "pron": 7.8,
+      "completeness": 0
+     },
+     "word": {
+      "w": "rip",
+      "accuracy": 39,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 44,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 59
+         },
+         {
+          "p": "oʊ",
+          "score": 12
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 0,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 64
+         },
+         {
+          "p": "ɛ",
+          "score": 3
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 29,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 47
+         },
+         {
+          "p": "t",
+          "score": 38
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "rap"
+  },
+  {
+   "time": "2026-12-01T00:07:45.594Z",
+   "id": "w1-l3:real:rip",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "rip",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "rip",
+   "note": "vowel ɪ 0 (heard ʌ), cons 37/0, word 38",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short i",
+    "heard": "short u",
+    "score": 0,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 0,
+     "heardIpa": "ʌ",
+     "wordScore": 38
+    }
+   },
+   "azure": {
+    "ref": "rip",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "rip",
+     "score": {
+      "accuracy": 38,
+      "pron": 7.6,
+      "completeness": 0
+     },
+     "word": {
+      "w": "rip",
+      "accuracy": 38,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 37,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "ʌ",
+          "score": 53
+         },
+         {
+          "p": "oʊ",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 0,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 2
+         },
+         {
+          "p": "ɹ",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 0,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 5
+         },
+         {
+          "p": "ɑ",
+          "score": 2
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "rug"
+  },
+  {
+   "time": "2026-12-01T00:08:00.747Z",
+   "id": "w1-l3:real:mix",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "mix",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "mix",
+   "note": "vowel ɪ 61 (heard æ), cons 50/69/72, word 74",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 74,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 61,
+     "heardIpa": "æ",
+     "wordScore": 74
+    }
+   },
+   "azure": {
+    "ref": "mix",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mix",
+     "score": {
+      "accuracy": 74,
+      "pron": 84.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mix",
+      "accuracy": 74,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 50,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 49
+         },
+         {
+          "p": "b",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 61,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 70
+         },
+         {
+          "p": "k",
+          "score": 56
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 69,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 46
+         },
+         {
+          "p": "t",
+          "score": 39
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 72,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         },
+         {
+          "p": "z",
+          "score": 50
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.99,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "wrong",
+   "myNote": "max"
+  },
+  {
+   "time": "2026-12-01T00:08:15.156Z",
+   "id": "w1-l3:real:mix",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "mix",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "mix",
+   "note": "vowel ɪ 100 (heard ɛ), cons 81/90/78, word 88",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 88,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 88
+    }
+   },
+   "azure": {
+    "ref": "mix",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mix",
+     "score": {
+      "accuracy": 88,
+      "pron": 92.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mix",
+      "accuracy": 88,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 81,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 34
+         },
+         {
+          "p": "oʊ",
+          "score": 33
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 96
+         },
+         {
+          "p": "ɪ",
+          "score": 85
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 90,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 58
+         },
+         {
+          "p": "ɛ",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 78,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 60
+         },
+         {
+          "p": "t",
+          "score": 50
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "wrong",
+   "myNote": "mex"
+  },
+  {
+   "time": "2026-12-01T00:08:28.410Z",
+   "id": "w1-l3:real:mix",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "mix",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "mix",
+   "note": "vowel ɪ 100 (heard ɛ), cons 61/88/67, word 80",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 80,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 80
+    }
+   },
+   "azure": {
+    "ref": "mix",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mix",
+     "score": {
+      "accuracy": 80,
+      "pron": 88,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mix",
+      "accuracy": 80,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 61,
+        "best": [
+         {
+          "p": "m",
+          "score": 89
+         },
+         {
+          "p": "ɛ",
+          "score": 73
+         },
+         {
+          "p": "oʊ",
+          "score": 58
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 92
+         },
+         {
+          "p": "k",
+          "score": 57
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 88,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 91
+         },
+         {
+          "p": "t",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 67,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 49
+         },
+         {
+          "p": "oʊ",
+          "score": 49
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.73,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-01T00:08:41.700Z",
+   "id": "w1-l3:real:mix",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "mix",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "mix",
+   "note": "vowel ɪ 26 (heard ɑ), cons 50/55/73, word 66",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short i",
+    "heard": "short o",
+    "score": 26,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 26,
+     "heardIpa": "ɑ",
+     "wordScore": 66
+    }
+   },
+   "azure": {
+    "ref": "mix",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mix",
+     "score": {
+      "accuracy": 66,
+      "pron": 79.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mix",
+      "accuracy": 66,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 50,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 18
+         },
+         {
+          "p": "l",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 26,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 73
+         },
+         {
+          "p": "m",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 55,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 37
+         },
+         {
+          "p": "t",
+          "score": 34
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 73,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 65
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "mox"
+  },
+  {
+   "time": "2026-12-01T00:08:55.353Z",
+   "id": "w1-l3:real:mix",
+   "level": "W1-L3 Hollow Bridge",
+   "word": "mix",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "mix",
+   "note": "vowel ɪ 49 (heard ʌ), cons 51/68/69, word 72",
+   "diagnostic": {
+    "kind": "vowel_swap",
+    "expected": "short i",
+    "heard": "short u",
+    "score": 49,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 49,
+     "heardIpa": "ʌ",
+     "wordScore": 72
+    }
+   },
+   "azure": {
+    "ref": "mix",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mix",
+     "score": {
+      "accuracy": 72,
+      "pron": 83.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mix",
+      "accuracy": 72,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 51,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 42
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 49,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ʊ",
+          "score": 72
+         },
+         {
+          "p": "m",
+          "score": 54
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 68,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 43
+         },
+         {
+          "p": "g",
+          "score": 17
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 69,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 63
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "e063468",
+   "mark": "right",
+   "myNote": "mux"
+  }
+ ]
+}

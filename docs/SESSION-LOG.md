@@ -28,6 +28,15 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 54: November 30, 2026 (mic test after S-29, Opus)
+
+- Mr. Scott's second mic test (38 tries, Level 3) on e063468. S-29 built exactly as written and catches every consonant misread Azure could hear.
+- Vowel neighbor mistakes still passed (peg/pig, beg/bag, rip/rep, mix/max and others). Wrote S-31 (sure wrong vowel check plus close-second allowance); replay of both files: 7 caught, a correct "net" now passes, nothing else changes.
+- f read as p or b still passes; left as a known limit (Test 23, problem 3).
+- Next: Mr. Scott runs S-30, then S-31. Sonnet checks with the replay tool.
+
+---
+
 ## Session 53: November 30, 2026 (mic test results, Opus)
 
 - Mr. Scott attached his mic test download (78 tries). Level 3 misreads passed because every one changed a consonant, and the game barely checks consonants.

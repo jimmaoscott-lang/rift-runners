@@ -4,6 +4,22 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 23: Mr. Scott's mic test after S-29 (November 30, 2026)
+
+Studio commit e063468 (S-29 built; S-30 not yet). 38 tries in Level 3: about 8 correct readings and 30 planted misreads, mostly one per word. Fixture: mic-fixtures/2026-12-01.json. Replay of the new code matches both test files exactly, so S-29 was built as written.
+
+**S-29 works.** Every consonant misread Azure could hear now misses: let/led, dig/pig, pin/pim, jet/jed, jet/jen, net/pet, vet/wet, bed/bet, red/rec, red/ref, leg/keg. No correct reading was turned away by the consonant rule.
+
+Ranked problems:
+1. **Vowel mistakes between neighbors pass (high, sure).** peg/pig twice, beg/big, beg/bag, rip/rep, mix/max, mix/mex. Azure's first vowel guess was the wrong vowel at 95 or higher, but its overall vowel score stayed above 60, so the game passed it. Fix: S-31. Replay: catches all 7, nothing else changes in either file.
+2. **A correct "net" was turned away (medium).** Azure could not split short e from short a (a 100, e 95). Fixed in S-31 (a close second at 90 or higher is not a swap).
+3. **f read as p or b passes (low to medium, sure it is a limit).** fit/pit and fed/bed. Azure heard p or b first, but scored the f at 64, and correct readings look nearly the same (his correct "vet" had v at 70 with b heard first). No safe rule yet; needs more samples, ideally student voices. The vowel and the rest of the word still have to be right.
+4. **Closest good reads to the new vowel line:** zim (right vowel second at 95), mix (92), win (91). The line is 80, with room. jut is exempt because it follows j.
+
+Not tested: student voices, Chromebook mics, longer words.
+
+---
+
 ## Test 22: Mr. Scott's mic test, Levels 1 to 3 (November 30, 2026)
 
 Studio commit abb7e51, mic-test.html, real mic and real Azure on his computer. 78 tries: Levels 1 and 2 read correctly, Level 3 misread on purpose. **Marks mean "was the game's call right"; notes are what he actually said.** Claude replayed every try through the game's own scoreAzureWord in Node (tools/studio-tests/mic_replay.mts, fixture mic-fixtures/2026-11-30.json); the replay matched the game's outcome on every try.
