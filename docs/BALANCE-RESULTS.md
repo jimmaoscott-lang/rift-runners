@@ -476,6 +476,12 @@ Suggested changes for red target cells:
 
 ## Mr. Scott's wins (screenshots for the Lab robot)
 
+### W1-L2 Bramble Crossing, Expert (balance 0.90), Nov 30: won without the Golem, Anchor 3/20
+
+Build at the end: about 14 Archer Towers and 16 Ember Cannons packed along the whole trail from the Rift to the bridge, no Golem, no Spike Pit, no Frost. All three hero powers used (Rally, Meteor and Freeze all recharging at the end). Went into the Bonus Surge with 160 crystals.
+
+Claude's read: this is the Expert feel Mr. Scott asked for. A second plan wins, but only barely, and only with every hero power used. With the Golem it is easy (his words). Keep 0.90. The robot should learn "tower wall along the whole first half" as a plan type.
+
 ### W3-L1 Dawnbreak Terrace, Hard, Nov 29: lost (in Wave 2)
 
 End of Wave 1: Anchor 13/20 (7 lost), 60 crystals. Build: Rail Turret beside the Rift (upgraded), Archer Tower at the middle bend.
