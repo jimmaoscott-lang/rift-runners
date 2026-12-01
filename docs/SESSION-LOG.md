@@ -78,6 +78,14 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 51: November 30, 2026 (evening)
+
+- Confirmed S-27 and S-28 are synced (fa2ca86, abb7e51); all 12 balance lines match. Three speech commits came after (not from Claude's prompts); check them next session.
+- Mr. Scott: W1-L2 Expert is only winnable with the Golem, easy with it. Decision: keep it, no hints (they are on Expert). Recorded in AI-STUDIO.md.
+- Still waiting on his Lab run after S-27 and S-28.
+
+---
+
 ## Session 50: November 30, 2026 (rebalance from the Lab)
 
 - Mr. Scott pasted the S-26 run (Ramp). Most Worlds 1 and 2 cells: 75 to 100% of random plans win on Hard and Expert. W3-L1 Hard 0%; W1-L1 and W1-L2 Easy only about half.
