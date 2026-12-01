@@ -46,6 +46,7 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - Rebuilt mic-test.html from 8656304 (S-30 and S-31); page loads headless, build stamp shows.
 - Live check (Test 24): his planted vowel misreads all miss; his and his wife's correct readings all pass (her file not saved to the repo).
 - Next: mic test later levels as they are built.
+- Dec 1: Mr. Scott's W2 Hard playtest (Test 25): build-only Arrow/Ember line, no upgrades, wins Levels 2 to 4 with no Anchor lost; only the boss gets through on Level 5. Reserve tool (higher Hard and Expert prices) is now needed; next Opus session tunes it with the Lab.
 
 ---
 

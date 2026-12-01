@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 25: Mr. Scott's playtest, World 2 Levels 2 to 5 on Hard (December 1, 2026)
+
+Studio build 2a13cec or later. His report, with answers to Claude's questions:
+- Levels 2, 3 and 4 on Hard: he reused his World 2 Level 1 line (Arrow towers and Ember cannons, alternating) and **never lost an Anchor**. He read Fluent (every word right) between waves, **built only, no upgrades, no hero power**.
+- Level 5 on Hard: same plan, only the Storm King (boss) got through. He finds it hard to judge, since nothing earlier forced him to upgrade.
+
+Ranked problems:
+1. **World 2 Hard is too easy for a fluent reader (high, sure).** The Hard ramp expects even the best plan to lose some Anchor (about 85% left by World 2), and only 36 to 50% of random plans to win. A plain build-only line with no upgrades losing nothing on three levels is far above that. Likely cause: a fluent reader earns enough to build many base towers, so upgrades and counters never matter.
+2. **Trigger met for the reserve tool (CHECKLIST, Nov 30 idea):** higher tower and upgrade prices on Hard and Expert. Mr. Scott points to this as the likely fix. Easy and Normal stay as they are.
+3. **The Lab missed it (medium).** S-27 numbers came from the Lab sweep, so the robot's plans or its income model differ from his play. Next session should run the Lab with his exact plan (alternating Arrow and Ember, no upgrades, no hero power, Fluent) and use it as a "must lose some Anchor on Hard" check.
+
+Next step (Opus session): run the Lab on W2-L2 to W2-L5 Hard with his plan, pick a Hard and Expert price multiplier (towers and upgrades) that makes a build-only line lose Anchor and need upgrades by Level 3 or 4, check it does not break W1 or W3 targets, and write the AI Studio prompt.
+
+---
+
 ## Test 24: Live mic check of S-30 and S-31, plus a second voice (November 30, 2026)
 
 Mic test page built from 8656304. Replay matches the game on every try in both files.
