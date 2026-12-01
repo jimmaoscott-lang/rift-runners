@@ -22,7 +22,7 @@ CLAUDE TESTS AFTER:
 
 ## S-31: Speak mode catches wrong vowels Azure is sure about
 
-Status: ready (run after S-30)
+Status: tested (8656304, Nov 30; replay of both fixtures matches Claude's test exactly)
 Goes with: Test 23 (Mr. Scott's mic test after S-29, Nov 30), problem 1
 
 Why: After S-29, Mr. Scott's second test showed that vowel mistakes between neighbors still pass: peg read as "pig" (twice), beg as "big" and "bag", rip as "rep", mix as "max" and "mex". In each, Azure's first vowel guess was the wrong vowel at 95 or higher, and the right vowel was weak (under 80) or not near the top. The game let them through because Azure's overall score for the vowel stayed above 60. The same test turned away a correct "net" where Azure could not split short e from short a (a 100, e 95). Claude replayed both of his test files (116 tries) with this change: all 7 vowel misreads now miss, the correct "net" passes, and nothing else changes, in plain, grace and Spanish L1 modes. Reading call (Claude): a short vowel is the heart of a CVC word, so a confident wrong vowel must fail. Vowels after j, ch, sh and y are left alone, because those sounds pull the vowel forward in Azure's ear (a correct "jut" looked like "jet").
@@ -183,7 +183,7 @@ CLAUDE TESTS AFTER:
 
 ## S-30: Voice fits can never switch the checker off; consonant misses never open Voice Check
 
-Status: ready (run after S-29)
+Status: tested (24a1063, Nov 30; diff checked; a fit saved for "map" no longer accepts "map" text)
 Goes with: Test 22, problem 2
 
 Why: When a student saves a word fit in Voice Check after an Azure miss, the game saves the text Azure "heard". With Azure, that text is always the target word itself (Azure scores against the word; it never writes down what was said). From then on every reading of that word passes, right or wrong, because Azure's text always matches. Mr. Scott decided voice fits stay on (Nov 29); this keeps them on and closes the hole. Also, a consonant swap from S-29 should not count toward Voice Check, since Voice Check tunes vowels and a fit saved there would loosen the vowel for no reason.

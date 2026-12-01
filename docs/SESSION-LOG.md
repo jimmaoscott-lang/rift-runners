@@ -33,7 +33,8 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - Mr. Scott's second mic test (38 tries, Level 3) on e063468. S-29 built exactly as written and catches every consonant misread Azure could hear.
 - Vowel neighbor mistakes still passed (peg/pig, beg/bag, rip/rep, mix/max and others). Wrote S-31 (sure wrong vowel check plus close-second allowance); replay of both files: 7 caught, a correct "net" now passes, nothing else changes.
 - f read as p or b still passes; left as a known limit (Test 23, problem 3).
-- Next: Mr. Scott runs S-30, then S-31. Sonnet checks with the replay tool.
+- S-30 (24a1063) and S-31 (8656304) built; diff checked and replay of both fixtures matches exactly. Student voices are not available; Mr. Scott's wife may test as a second voice.
+- Next: live mic check of S-31 and a second-voice test of correct readings.
 
 ---
 

@@ -132,10 +132,11 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 
 ### Step 5e. Speak mode catches wrong consonants (Mr. Scott's mic test, Nov 30; Test 22)
 - [x] Mr. Scott runs S-29 (consonant swap rule, glitch redo), syncs, checks its Done when list (Test 23: works)
-- [ ] Mr. Scott runs S-30 (word voice fits cannot accept everything), syncs, checks its Done when list
-- [ ] Mr. Scott runs S-31 (sure wrong vowel check), syncs, checks its Done when list
-- [ ] Claude replays both fixtures on the new code and rebuilds mic-test.html
+- [x] Mr. Scott runs S-30 (word voice fits cannot accept everything), syncs, checks its Done when list
+- [x] Mr. Scott runs S-31 (sure wrong vowel check), syncs, checks its Done when list
+- [x] Claude replays both fixtures on the new code (Nov 30: exact match)
 - [ ] Mr. Scott reruns the mic test page on Level 3 (planted errors plus a clean pass) and attaches the download
+- [ ] Second voice: Mr. Scott's wife reads Levels 1 to 3 correctly on the mic test page (student voices not available)
 
 ### Step 6. Playtest (Mr. Scott)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
