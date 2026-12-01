@@ -20,6 +20,188 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-34: Rift Intel button beside Loadout, with a card for each creature
+
+Status: ready
+Goes with: Mr. Scott's request, Dec 1 ("a thing like the loadout screen right beside it ... a card for each type"); CHECKLIST "Creature intel cards that fade audio by world"; ARSENAL.md section 2 (reading levels and audio fade, approved Nov 22)
+
+Why: students win by matching towers to creatures, but nothing in the game tells them what each creature does. The card text is the reading: short in World 1, longer by World 3, per the ARSENAL.md grade ramp. Claude checked every fact on the cards against the Studio code at 2a13cec (CREATURES in src/data/level1.ts and the creature abilities in CanvasBattleEngine.ts).
+
+```
+Task S-34: add a Rift Intel button and creature cards. Do only this task.
+
+Files to add or change:
+- NEW src/data/intel.ts (card text below)
+- NEW src/components/RiftIntelModal.tsx
+- src/App.tsx (the button beside Loadout, open and close state, pause while open)
+- A small exported helper so the card picture uses the same drawing code as the battlefield (for example drawCreaturePortrait(ctx, type, size) beside drawCreatureSprite in src/game/CanvasBattleEngine.ts). No new image files.
+- docs/SESSION-LOG.md, and add this rule to "Mr. Scott's decisions" in BUILD.md: "Rift Intel button beside Loadout shows a card for every creature in the level (Dec 1). Card audio follows ARSENAL.md: Read all plus tap a word in Worlds 1 and 2, tap a word only in Worlds 3 and 4, no audio from World 5 on."
+
+Leave alone: CREATURES stats, waves, balance, prices, the Loadout modal itself, speech checking, word lists, the Forge, voice fits, save data, the Balance Lab.
+
+1. THE BUTTON
+- In the bottom defender bar, put a button right beside the Loadout button, same size and shape. Label "Intel", icon ScanEye (lucide), rose colors (border-rose-400/75, bg-rose-950/55, text-rose-200).
+- It shows in every battle, including levels where the Loadout button is hidden (then it sits where Loadout would be).
+- Tooltip: "See the creatures in this level".
+
+2. THE PANEL (RiftIntelModal)
+- Same look and size as the Loadout modal, with a rose border. Escape, the X button and tapping outside close it.
+- Opening it pauses the battle. Closing it un-pauses only if the battle was running when it opened.
+- Header: small label "RIFT INTEL", title "Creatures in This Level", line "Tap a creature to read its card."
+- When Spanish captions are on, add under the line: "Toca una criatura para leer su tarjeta."
+- Below: a grid of tiles, one per creature type that appears in this level's waves (include bonus and Final Waves, on the current difficulty), in the order they first appear. Each tile: the creature picture (about 72 px) and its name. Bosses get a small gold "BOSS" tag.
+- Tapping a tile opens that creature's card inside the same panel, with a "Back" button to the grid.
+
+3. THE CARD
+- Big picture (about 140 px), the name in large Lexend (or OpenDyslexic when chosen), then two parts with headings "What it does" and "What beats it", using the text from intel.ts exactly.
+- Text is large and high contrast, Lexend or OpenDyslexic, same as Forge words.
+- When Spanish captions are on, show the Spanish text from intel.ts under each English part, smaller, in cyan, like other Spanish captions.
+- No defender pictures on the card. Defender names appear in the text only.
+
+4. AUDIO (by the world of the current level: w1 = World 1, and so on)
+- Worlds 1 and 2: a "Read all" button reads the English card text with sound.speakUI('intel-' + creature id, full text). Every English word is also a button: tap it to hear that word with sound.speakWord(word).
+- Worlds 3 and 4: tap a word only. No Read all button.
+- World 5 and up: no card audio (the teacher setting in S-35 will turn it back on).
+- Tapping a word or Read all stops any card audio already playing. No narrator speaks when the panel opens.
+
+5. THE CARD TEXT (put in src/data/intel.ts keyed by creature id; copy exactly)
+
+wisp (Rift Wisp)
+ Does: It is small and fast. It comes in big packs.
+ Beats: Any tower can stop it.
+ ES does: Es pequeño y rápido. Llega en grupos grandes.
+ ES beats: Cualquier torre lo puede detener.
+
+thornback (Thornback)
+ Does: It is slow but tough. Thorns stop some arrows.
+ Beats: Spike Pits and Golems hit it hard.
+ ES does: Es lento pero fuerte. Sus espinas detienen algunas flechas.
+ ES beats: Los Spike Pits y los Golems le hacen mucho daño.
+
+bramble (Bramble Stalker)
+ Does: It runs fast and hits hard. Frost does not slow it much.
+ Beats: Use Ember Cannons and Archer Towers.
+ ES does: Corre rápido y golpea fuerte. El hielo casi no lo frena.
+ ES beats: Usa Ember Cannons y Archer Towers.
+
+bat (Rift Bat)
+ Does: It flies over the trail. Spike Pits and Golems can't reach it.
+ Beats: Archer Towers shoot it down.
+ ES does: Vuela sobre el camino. Los Spike Pits y los Golems no lo alcanzan.
+ ES beats: Las Archer Towers lo derriban.
+
+splitter (Rift Splitter)
+ Does: When it falls, it makes two Wisps. Shock does not hurt it much.
+ Beats: Ember Cannons burn it and the Wisps.
+ ES does: Cuando cae, se convierte en dos Wisps. Los rayos casi no le hacen daño.
+ ES beats: Los Ember Cannons lo queman a él y a los Wisps.
+
+brute (Ironbark Brute)
+ Does: It is big and slow. Bark armor blocks some harm.
+ Beats: Hit it hard and often. A Meteor cuts through the bark.
+ ES does: Es grande y lento. Su armadura de corteza bloquea parte del daño.
+ ES beats: Golpéalo fuerte y seguido. Un Meteor atraviesa la corteza.
+
+thornking (The Thornking)
+ Does: The Thornking rules the woods. Bark armor guards it. Frost slows it just a bit.
+ Beats: Build a long line of towers. Save a Meteor for the king.
+ ES does: The Thornking gobierna el bosque. Una armadura de corteza lo protege. El hielo lo frena solo un poco.
+ ES beats: Construye una larga fila de torres. Guarda un Meteor para el rey.
+
+cinderimp (Cinder Imp)
+ Does: Cinder Imps dash down the trail in fast swarms. Frost only slows them a little.
+ Beats: Archer Towers and Tesla Spires catch them quickly.
+ ES does: Los Cinder Imps corren por el camino en grupos rápidos. El hielo solo los frena un poco.
+ ES beats: Las Archer Towers y las Tesla Spires los atrapan rápido.
+
+shieldbearer (Shieldbearer)
+ Does: Its huge shield blocks half of most tower damage. Arrows barely hurt it.
+ Beats: The Rail Turret punches straight through the shield.
+ ES does: Su gran escudo bloquea la mitad del daño de casi todas las torres. Las flechas casi no le hacen daño.
+ ES beats: La Rail Turret atraviesa el escudo.
+
+shrieker (Rift Shrieker)
+ Does: Shriekers fly over the trail in armored shells. Spike Pits and Golems can't touch them.
+ Beats: Rail Turrets pierce their armor, and Archers help.
+ ES does: Los Shriekers vuelan sobre el camino con caparazones blindados. Los Spike Pits y los Golems no los alcanzan.
+ ES beats: Las Rail Turrets atraviesan su armadura, y los Archers ayudan.
+
+weaver (Forge Weaver)
+ Does: The Weaver heals the creatures around it. It also gives them a short shield. Fire barely burns it.
+ Beats: Take out the Weaver first with Rail Turrets.
+ ES does: El Weaver cura a las criaturas a su alrededor. También les da un escudo corto. El fuego casi no lo quema.
+ ES beats: Elimina primero al Weaver con Rail Turrets.
+
+ironwarden (The Iron Warden)
+ Does: The Iron Warden rules the Foundry. It shields nearby creatures and calls in Cinder Imps. Fire and frost barely hurt it.
+ Beats: Rail Turrets pierce its armor. Keep fast towers ready for the Imps.
+ ES does: The Iron Warden gobierna la Fundición. Protege a las criaturas cercanas y llama a Cinder Imps. El fuego y el hielo casi no le hacen daño.
+ ES beats: Las Rail Turrets atraviesan su armadura. Ten torres rápidas listas para los Imps.
+
+galewraith (Gale Wraith)
+ Does: The Gale Wraith rides the wind. Every few seconds it dashes ahead in a burst of speed, but cold stops the dash. Shock and gravity barely hurt it.
+ Beats: Chill it with a Frost Totem, because a cold Wraith cannot dash. Then burn it with Ember Cannons.
+ ES does: The Gale Wraith viaja con el viento. Cada pocos segundos se lanza hacia adelante con mucha velocidad, pero el frío detiene el impulso. Los rayos y la gravedad casi no le hacen daño.
+ ES beats: Enfríalo con un Frost Totem, porque un Wraith frío no puede lanzarse. Luego quémalo con Ember Cannons.
+
+If any creature in CREATURES has no entry here, show its name and picture with the line "Intel coming soon." and log a console warning. Do not write new card text yourself.
+
+6. HOUSEKEEPING
+- Run npm run lint and npm run build. Fix anything they flag.
+- Add a docs/SESSION-LOG.md entry.
+
+DONE WHEN:
+- An "Intel" button sits beside Loadout in every battle, W1-L1 through W3-L2, and shows on levels with no Loadout button.
+- W1-L1 shows exactly two tiles: Rift Wisp and Thornback. W2-L5 shows seven, with BOSS on The Iron Warden.
+- Each card shows the picture, name and the exact text above. Spanish lines show only when Spanish captions are on.
+- Opening the panel during a wave freezes the battle; closing it resumes. Opening it while already paused leaves it paused after closing.
+- W1 and W2 cards have Read all and tappable words. W3 cards have tappable words and no Read all.
+- Escape, X and tapping outside all close the panel.
+- Battle, Forge, speech checking, Loadout and save data work as before. Lint and build pass.
+```
+
+CLAUDE TESTS AFTER:
+- Headless at 1366 x 768 and 1093 x 614: button present on all 12 levels, tile lists match each level's waves, panel pauses and resumes, no console errors.
+- Card text in the build matches this prompt word for word (script compare against intel.ts).
+- Reading check of the English card text against the ARSENAL.md grade targets.
+- Mr. Scott checks by hand: Read all and tapped words play audio; pictures look like the battlefield creatures.
+
+---
+
+## S-35: Teacher setting "Read intel cards aloud"
+
+Status: ready (run after S-34 is built and synced)
+Goes with: ARSENAL.md section 2 item 4 (approved Nov 22); hard rule "Every word can be heard" (intel cards are the approved exception, and this setting keeps the read-aloud accommodation)
+
+Why: students whose IEP lists read-aloud, or whose EB plan calls for it, must still get full audio on intel cards in every world.
+
+```
+Task S-35: add the teacher setting "Read intel cards aloud". Do only this task.
+
+Files to change: the settings type and default settings (where spokenRunes or other teacher-only settings live), src/components/SettingsModal.tsx (teacher mode section only), src/components/RiftIntelModal.tsx (audio rule only), docs/SESSION-LOG.md, BUILD.md decisions.
+Leave alone: card text, the Intel button, pause behavior, speech checking, words, balance, save data format other than adding this one setting.
+
+1. Add a boolean setting readIntelAloud, default false, saved with the other settings. Old saves without it load as false.
+2. In Settings, teacher mode only (behind the teacher lock), add a toggle:
+   Label: "Read intel cards aloud"
+   Help line: "For students with read-aloud on their IEP or EB plan. Intel cards keep Read all and tap-a-word in every world."
+   Spanish help line (when Spanish captions are on): "Para estudiantes con lectura en voz alta en su IEP o plan EB. Las tarjetas de Intel mantienen Leer todo y tocar una palabra en todos los mundos."
+3. In RiftIntelModal: when readIntelAloud is true, every world gets Read all plus tap-a-word. When false, keep the S-34 rule (Worlds 1 and 2 both, Worlds 3 and 4 tap only, World 5 and up none).
+4. Students cannot see or change this toggle outside teacher mode.
+5. Add to "Mr. Scott's decisions" in BUILD.md: "Teacher setting Read intel cards aloud, off by default, gives full card audio in every world (accommodation)."
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
+
+DONE WHEN:
+- The toggle shows only in teacher mode and is off on a fresh save and an old save.
+- With it on, a W3 card shows Read all. With it off, a W3 card shows no Read all but words still tap to speak.
+- Everything from S-34 still works. Lint and build pass.
+```
+
+CLAUDE TESTS AFTER:
+- Toggle hidden for students, present in teacher mode, default off, saved across reload; W3 card Read all appears only when on.
+
+---
+
 ## S-33: The wave button says which wave, in plain words
 
 Status: cancelled (Nov 30). Mr. Scott ran it in AI Studio, did not sync, and undid it: he likes the old button font and look. What he wanted was the level shown on screen so Claude can tell which level a screenshot is from. Do not run.

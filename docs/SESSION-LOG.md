@@ -28,6 +28,7 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - Any price raise drops most Hard cells below target for the 80% reader, and Expert cannot rise without breaking the W3-L2 ceiling. Claude's call: no price change, no prompt. Tool stays in reserve.
 - Mr. Scott decided: World 1 Hard stays an easier warm-up (added to AI-STUDIO.md). Lab check: today's x1.0 cells match the Nov 30 seed 101 numbers exactly, so the in-game Lab is unchanged since S-27 and S-28.
 - Studio repo only read.
+- Later the same session: Mr. Scott asked for an Intel button beside Loadout with a card for each creature in the level. Wrote S-34 (button, panel, 13 cards in English and Spanish at the ARSENAL.md reading levels, audio fade by world) and S-35 (teacher setting Read intel cards aloud). Card facts checked against Studio 2a13cec.
 
 ---
 
