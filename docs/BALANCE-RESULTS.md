@@ -478,9 +478,9 @@ Suggested changes for red target cells:
 
 ### W3-L1 Dawnbreak Terrace, Hard (balance 0.30, after S-27), Nov 30: won with a mass build, Anchor 7/20
 
-Every tower at level 1: about 20 Ember Cannons and 18 Rail Turrets along the whole trail, one Gravity Snare, one Spike Pit by the Anchor. Used Rally twice. 602 crystals unspent in the Bonus Surge.
+Every tower at level 1: about 20 Ember Cannons and 18 Rail Turrets along the whole trail, one Gravity Snare, one Spike Pit by the Anchor. Used Rally twice. 602 crystals unspent in the Bonus Surge. His first try after S-27 (he had already lost this map 7 times before S-27, so he knew it).
 
-Claude's read: after S-27 this level is winnable on Hard (it was 7 losses before). Mass building does not break it: the win was tight and needed hero powers, which is how Hard should feel. So the mass-build problem is W1-L4 Hard (and maybe other early levels), not every level. The 602 unspent crystals show crystals still pile up late in a level.
+Claude's read: after S-27 this level is winnable on Hard (it was 7 losses before). Mass building does not break it: the win was tight and needed hero powers, which is how Hard should feel. A first-try win sits under the Hard target of 3 to 5 tries, but he already knew the map and the Gale Wraith counters, and the win was close; a new student should take more tries. Leave 0.30. So the mass-build problem is W1-L4 Hard (and maybe other early levels), not every level. The 602 unspent crystals show crystals still pile up late in a level.
 
 ### W1-L4 Sunless Ruins, Hard (balance 0.50, after S-27), Nov 30: flawless win, Anchor 20/20, no hero powers
 
