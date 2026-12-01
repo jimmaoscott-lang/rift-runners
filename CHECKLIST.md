@@ -139,6 +139,11 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Second voice: Mr. Scott's wife reads Levels 1 to 3 correctly on the mic test page (Test 24: 40 of 40 real words pass)
 - [ ] Mic test of later levels (blends, digraphs, long vowels) as they are built
 
+### Step 5f. Rift Locks reset on every level start (Mr. Scott, Nov 30)
+- [x] Claude confirms the cause in the Studio code and writes prompt S-32 (Nov 30)
+- [ ] Mr. Scott runs S-32, checks its Done when list, and syncs
+- [ ] Claude tests S-32
+
 ### Step 6. Playtest (Mr. Scott)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
 

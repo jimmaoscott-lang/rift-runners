@@ -20,6 +20,51 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-32: Rift Locks start empty every time a level starts
+
+Status: ready
+Goes with: CHECKLIST Step 5f (Mr. Scott's request, Nov 30)
+
+Why: Rift Locks are saved per level on the device, and starting a level does not reset them. The lock bonus pays only when a lock goes from open to filled, so a replay earns no bonus. Claude confirmed this by reading the Studio code at 8656304 (not by playing it). Mr. Scott first asked for a reset after a loss, then chose a reset on every start. Only this version should be built.
+
+```
+S-32: Rift Locks start empty every time a level starts
+
+PASTE INTO AI STUDIO:
+Why: Rift Locks stay saved on the device, so on a replay the student cannot earn the lock bonus again.
+
+This replaces any earlier S-32 rule that reset locks only after a loss. If that rule was already built, remove its win or loss check and any matching line in BUILD.md.
+
+Change only src/App.tsx, plus BUILD.md and docs/SESSION-LOG.md.
+
+1. In src/App.tsx, in the effect that creates the new BattleEngine for a battle, before the engine's starting lock state is worked out: for every campaign level (not placement), call clearPatternLocks(progressRef.current, undefined, lv.id). Do this every time, whether the last attempt was a win, a loss, unfinished, or there was no earlier attempt. Put the result in progressRef.current and pass it to setProgress.
+2. Use this up-to-date progress (progressRef.current) in the getPatternLocks call that sets engine.setLocksReady, so the engine and the lock bar both start with open locks.
+
+Rules:
+- Reset only the locks for the level being started. Do not change other levels' locks, progress.patterns (overall reading history), totalForged, battles, stars or wins.
+- Do not clear anything when a battle ends. The results screen and Teacher Note must still show the locks from that attempt.
+- Locks must not reset during a battle that is still running, including between waves, when paused, or during bonus waves.
+- Do not change the lock bonus amount, lock requirements, balance numbers or Teacher Mode tools.
+
+Run npm run lint and npm run build and fix anything they report. Add to "Mr. Scott's decisions" in BUILD.md: "Rift Locks start empty every time a level is started or restarted, so the lock bonus can be earned again. (Nov 30)" Add a docs/SESSION-LOG.md entry: "S-32: Rift Locks reset every time a level starts."
+```
+
+Done when (Mr. Scott checks, then syncs):
+1. Fill a lock and lose. The results screen still shows the lock progress. Press Play Again: the locks are empty.
+2. Fill a lock again: the +100 crystal bonus pays.
+3. Fill a lock, leave before the battle ends, start that level again: the locks are empty.
+4. Replay a level already won: the locks are empty.
+5. In one battle, pause and play into the next wave: filled locks stay filled.
+
+The title screen may still show the last locks until the level starts.
+
+CLAUDE TESTS AFTER:
+- Only src/App.tsx, BUILD.md and the Studio session log changed; lint and build pass.
+- Seed saved filled locks on two levels, start one: only that level's locks clear, and progress.patterns, battles, stars and wins are unchanged.
+- Opening Settings or other overlays during a battle does not reset the locks.
+
+---
+
 ## S-31: Speak mode catches wrong vowels Azure is sure about
 
 Status: tested (8656304, Nov 30; replay of both fixtures matches Claude's test exactly)

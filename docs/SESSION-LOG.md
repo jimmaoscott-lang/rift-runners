@@ -21,6 +21,15 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## S-32 prompt: Rift Locks reset on every level start (November 30, 2026, evening, Sonnet)
+
+- Mr. Scott: locks must clear so a replay can earn the lock bonus. Cause (read in the Studio code at 8656304): filled locks are saved per level and never reset at level start.
+- First draft reset only after a loss. Mr. Scott then chose a reset on every start or restart. S-32 in STUDIO-PROMPTS.md is that final version. Added Step 5f to CHECKLIST.md and the decision to AI-STUDIO.md.
+- The Studio repo was only read.
+- Next: Mr. Scott runs S-32 and syncs; Claude tests it (Sonnet). Step 6 playtest is still open.
+
+---
+
 ## S-29 check and mic test rebuild (November 30, 2026, evening)
 
 - S-29 (e063468): diff, lint, build and the 78-try replay pass. 10 planted errors now miss, mib passes, two glitch tries get a free redo, no other result changed.
