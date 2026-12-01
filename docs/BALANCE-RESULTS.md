@@ -480,7 +480,9 @@ Suggested changes for red target cells:
 
 Build at the end: Golem at the first bend, about 9 Ember Cannons in a block around the Rift and the first bend, about 11 Archers lining the middle and last stretch. All hero powers charged and unused. 305 crystals in the Bonus Surge.
 
-Claude's read: still too easy on Hard, as the four-roll check said (any plan wins about 78%, target 49). Health alone could not fix this cell without the robot's good plans starting to lose, so it needs a wave change, not a balance number. Queue for the next balance prompt (Opus).
+Second win the same night: no Golem, every tower left at level 1 (no upgrades), about 25 Ember Cannons and 14 Archers plus one Spike Pit by the Anchor. Anchor 20/20, no hero powers, 295 crystals left.
+
+Claude's read: still too easy on Hard, as the four-roll check said (any plan wins about 78%, target 49). Health alone could not fix this cell without the robot's good plans starting to lose, so it needs a wave change, not a balance number. The second win points at the real cause: crystals buy so many cheap towers that upgrades and tower choice do not matter. Mass building beats health changes. Options for Mr. Scott: a tower limit per level, or each extra tower of the same kind costing more. Queue for the next balance prompt (Opus).
 
 ### W1-L2 Bramble Crossing, Expert (balance 0.90), Nov 30: won without the Golem, Anchor 3/20
 
