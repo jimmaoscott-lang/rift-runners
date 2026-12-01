@@ -4,7 +4,42 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 25b: Price check with the Lab, and a correction (December 1, 2026, Opus)
+
+**Correction from Mr. Scott:** the build-only wins in Test 25 below were **World 1** Levels 2 to 5, not World 2. In World 2 the same line fails around Wave 2 (his retest, same day).
+
+Studio 2a13cec, read only. Scratch runs of the Studio's own sim and Lab robot; one line also checked in the real game engine headless. Scripts: `tools/studio-tests/test25/`. Raw numbers: `docs/balance-sweeps/2026-12-01-price-sweep.txt`.
+
+**His plan in the Lab** (Archer and Ember alternating, no upgrades, no powers, Fluent, buys as soon as affordable, best placement found from a dense spot search):
+
+| Level, Hard | Prices x1.0 | x1.1 | x1.2 |
+|---|---|---|---|
+| W1-L2 | wins, 0 lost | wins, 0 lost | wins, 0 lost |
+| W1-L3 | wins, 0 lost | wins, 0 lost | wins, 0 lost |
+| W1-L4 | wins, 0 lost | wins, 0 lost | wins, 0 lost |
+| W1-L5 | wins, 0 lost | wins, 0 lost | wins, 8 lost |
+| W2-L2 | wins, 0 lost | wins, 3 to 6 lost | dies in Wave 1 or 2 |
+| W2-L3 to L5 | dies in Wave 1 to 3 | dies | dies |
+
+The Lab matches what he saw in both worlds. A real-engine replay of a W2-L3 line also lost.
+
+**The Lab's graded cells with higher prices** (Hard graded at 80% reading, target any-plan about 48%; Expert at 100%, target about 26%):
+- Hard x1.1: any-plan drops below target on 10 of 12 levels (W1-L2 28 to 11%, W1-L5 37 to 8%, W2-L5 56 to 2%, W3-L1 37 to 5%). Even x1.05 drops most cells.
+- Expert x1.05: W2-L5 any-plan 34 to 2%, best plan Anchor 71 to 40%; W3-L2 any-plan 22 to 8%. x1.1: W2-L5 best plan wins only 20%. This breaks the decision that W3-L2 Expert is the Expert ceiling.
+- Hard at 100% reading (how he plays) with x1.1: W2 best plans still win with Anchor 78 to 100%.
+
+**Ranked problems:**
+1. **Higher prices are the wrong tool (high, sure).** They hit the 80% reader that Hard is tuned for much harder than the fluent reader they are aimed at. A price that stops his World 1 line (x1.2 or more) makes most Hard cells far harder than target and World 2 and 3 Hard very hard. Expert cannot go up at all without breaking the W3-L2 ceiling. **Claude's call: do not raise prices now.** The tool stays in reserve.
+2. **World 1 Hard is easy for a fluent reader (medium, sure it happens; game-feel call is his).** The ramp makes World 1 the gentlest world, and Hard is graded for an 80% reader, who earns about 25% fewer crystals than Fluent. World 2 already stops build-only at Wave 2, so the game does force upgrades and counters from World 2 on. W1-L4 Hard is still the one World 1 cell the Lab calls too easy at 80% (already on the checklist; needs a wave change).
+3. **Lab roll noise (medium).** Single rolls swing a lot (Test 21). Numbers above are one roll each; the direction is the same on every level.
+
+No new prompt this session.
+
+---
+
 ## Test 25: Mr. Scott's playtest, World 2 Levels 2 to 5 on Hard (December 1, 2026)
+
+**Corrected in Test 25b: these were World 1 levels.**
 
 Studio build 2a13cec or later. His report, with answers to Claude's questions:
 - Levels 2, 3 and 4 on Hard: he reused his World 2 Level 1 line (Arrow towers and Ember cannons, alternating) and **never lost an Anchor**. He read Fluent (every word right) between waves, **built only, no upgrades, no hero power**.

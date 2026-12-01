@@ -21,6 +21,16 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 55: December 1, 2026 (Test 25b price check, Opus)
+
+- Ran Mr. Scott's build-only Archer and Ember line in the Studio sim and Lab with tower and upgrade prices at x1.0 to x1.25 (scripts in tools/studio-tests/test25/).
+- Mr. Scott corrected Test 25: his flawless build-only wins were World 1, and in World 2 the line breaks at Wave 2. The Lab agrees with both.
+- Any price raise drops most Hard cells below target for the 80% reader, and Expert cannot rise without breaking the W3-L2 ceiling. Claude's call: no price change, no prompt. Tool stays in reserve.
+- Open for Mr. Scott: keep World 1 Hard as an on-ramp for fluent readers, or tune it harder.
+- Studio repo only read.
+
+---
+
 ## S-32 prompt: Rift Locks reset on every level start (November 30, 2026, evening, Sonnet)
 
 - Mr. Scott: locks must clear so a replay can earn the lock bonus. Cause (read in the Studio code at 8656304): filled locks are saved per level and never reset at level start.
