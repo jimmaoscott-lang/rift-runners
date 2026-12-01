@@ -167,7 +167,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Mr. Scott played the three checks (W1-L1 Easy, W3-L1 Hard, W2-L5 Expert): the worlds he tested played as expected (Nov 30)
 - [x] Claude compared that run with the sweep: 46 of 48 match, S-27 and S-28 pass (Test 21, Nov 30)
 - [x] Test 25b (Dec 1, Opus): ran Mr. Scott's build-only plan in the Lab. His wins were World 1, not World 2 (his correction); World 2 already stops that line at Wave 2. Any price raise drops most Hard cells below target for the 80% reader and breaks the W3-L2 Expert ceiling. Claude's call: no price change; tool stays in reserve
-- [ ] Mr. Scott decides: should World 1 Hard stay an easier on-ramp for fluent readers, or be tuned for a fluent reader (Test 25b problem 2)
+- [x] Mr. Scott decided (Dec 1): World 1 Hard stays an easier warm-up for fluent readers; he only wanted to be sure build-only does not win all the way through (it does not past World 2 Wave 2)
 - [ ] Tool in reserve (Mr. Scott's idea, Nov 30): higher tower and upgrade prices on Hard and Expert. Lab says not needed now (Test 25b); recheck when Worlds 4 and up are built
 - [ ] W1-L4 Hard still too easy after S-27 (Mr. Scott flawless, no powers, Nov 30); health alone cannot fix it, needs a wave change (Opus)
 - [x] S-33 cancelled (Nov 30): he undid it in AI Studio before syncing. Real request: show the level on screen so screenshots say which level they are from

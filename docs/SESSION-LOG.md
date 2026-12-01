@@ -26,7 +26,7 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - Ran Mr. Scott's build-only Archer and Ember line in the Studio sim and Lab with tower and upgrade prices at x1.0 to x1.25 (scripts in tools/studio-tests/test25/).
 - Mr. Scott corrected Test 25: his flawless build-only wins were World 1, and in World 2 the line breaks at Wave 2. The Lab agrees with both.
 - Any price raise drops most Hard cells below target for the 80% reader, and Expert cannot rise without breaking the W3-L2 ceiling. Claude's call: no price change, no prompt. Tool stays in reserve.
-- Open for Mr. Scott: keep World 1 Hard as an on-ramp for fluent readers, or tune it harder.
+- Mr. Scott decided: World 1 Hard stays an easier warm-up (added to AI-STUDIO.md). Lab check: today's x1.0 cells match the Nov 30 seed 101 numbers exactly, so the in-game Lab is unchanged since S-27 and S-28.
 - Studio repo only read.
 
 ---
