@@ -168,7 +168,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Claude compared that run with the sweep: 46 of 48 match, S-27 and S-28 pass (Test 21, Nov 30)
 - [ ] Tool in reserve (Mr. Scott's idea, Nov 30): higher tower and upgrade prices on Hard and Expert, if later levels show crystals piling up or mass building winning easily. Not built yet; use it when the Lab or his play shows the need
 - [ ] W1-L4 Hard still too easy after S-27 (Mr. Scott flawless, no powers, Nov 30); health alone cannot fix it, needs a wave change (Opus)
-- [ ] Mr. Scott runs S-33 (wave button shows "Wave X of Y" and words in plain words) after S-32
+- [x] S-33 cancelled (Nov 30): he undid it in AI Studio before syncing. Real request: show the level on screen so screenshots say which level they are from
 - [ ] After the playtests, Opus picks numbers for the six cells still off, using several Lab rolls (BALANCE-RESULTS.md). Do not apply the Lab's suggestions
 - [x] (S-27 sets W3-L1 Hard to 0.30; check in his playtest) W3-L1 Hard is too hard: Mr. Scott lost in Wave 2 twice (Gale Wraiths in Wave 1), then in the Final Wave with a Rail-heavy layout (Anchor 18/20 before it), then about four more losses (7 in all, no win); the Lab agrees. In the rebalance prompt, soften Wave 1 and the Final Wave on Hard and keep the rest (Opus)
 - [ ] Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)

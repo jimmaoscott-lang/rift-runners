@@ -22,7 +22,7 @@ CLAUDE TESTS AFTER:
 
 ## S-33: The wave button says which wave, in plain words
 
-Status: ready (Nov 30)
+Status: cancelled (Nov 30). Mr. Scott ran it in AI Studio, did not sync, and undid it: he likes the old button font and look. What he wanted was the level shown on screen so Claude can tell which level a screenshot is from. Do not run.
 Goes with: Mr. Scott's request, Nov 30 ("add the wave somewhere on the screen")
 
 Why: between waves the top bar button reads "W2 · 8w Send now". Students will not know that W2 means Wave 2 or that 8w means 8 more words before it starts, and there is no total, so nobody knows how far into the level they are. During a wave it reads "Wave 3" with no total. Claude read this in src/components/BattleHUD.tsx at 8656304.
