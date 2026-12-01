@@ -21,6 +21,15 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 56: December 1, 2026 (S-36 tutorial prompt, Opus)
+
+- Mr. Scott playtested Rift Runners with a student: the student loved it, missed words were caught and corrected, gameplay worked. Short test, very encouraging.
+- He asked to drop Basic Training and make Level 1 a full tutorial like Hold the Keep's: screen greyed out, the spot to look at spotlighted, voice paired with the text. Not to run now.
+- Wrote S-36 (on hold). Claude's call: everyone starts at W1-L1, Teacher Mode "Starting level" replaces placement, placement code stays unused. Read the Studio code (App.tsx walkthrough, placement.ts, metrics.ts unlocks, audio.ts speakNarration) to place the changes.
+- Added Step 5g to CHECKLIST.md and the decision to AI-STUDIO.md. Studio repo only read.
+
+---
+
 ## Session 55: December 1, 2026 (Test 25b price check, Opus)
 
 - Ran Mr. Scott's build-only Archer and Ember line in the Studio sim and Lab with tower and upgrade prices at x1.0 to x1.25 (scripts in tools/studio-tests/test25/).

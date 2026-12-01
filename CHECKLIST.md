@@ -144,6 +144,11 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [ ] Mr. Scott runs S-32, checks its Done when list, and syncs
 - [ ] Claude tests S-32
 
+### Step 5g. Level 1 spotlight tutorial, Basic Training out (Mr. Scott, Dec 1, after his first student playtest)
+- [x] Claude writes prompt S-36 (Dec 1): dimmed screen with one spotlighted spot, Leda voice paired with the card text, 15 steps, Basic Training removed, Teacher Mode starting level
+- [ ] Mr. Scott runs S-36 when he is ready (on hold, not before Dec 2), checks its Done when list, and syncs
+- [ ] Claude tests S-36
+
 ### Step 6. Playtest (Mr. Scott)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
 

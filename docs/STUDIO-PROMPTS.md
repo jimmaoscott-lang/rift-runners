@@ -20,6 +20,117 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-36: Level 1 becomes a spotlight tutorial with voice; Basic Training goes away
+
+Status: ready, on hold (Mr. Scott runs it when he is ready; not before the Dec 2 meeting)
+Goes with: Mr. Scott's request, Dec 1, after his first student playtest ("do away with the basic training and just turn level one into great tutorials ... the screen is greyed out and the area you need to look at is spotlighted ... voice to walk them through paired with the text"); replaces the Nov 27 rule that the walkthrough runs inside Basic Training
+
+Why: the first student playtest went well, and Basic Training is an extra step before the fun starts. Level 1 (Thornwood Edge) now teaches everything, one spotlight at a time, like Mr. Scott's Hold the Keep tutorial: the whole screen dims, one spot stays bright, and a voice reads the same words shown on the card. Students who are ahead get moved up by the teacher instead of by a placement test.
+
+Claude's call on placement (Mr. Scott can change it): every student starts at World 1 Level 1. A new Teacher Mode setting opens levels up to a chosen level for a student who is ahead. The placement code stays in the files, unused, so it can come back.
+
+```
+Task S-36: turn World 1 Level 1 into a spotlight tutorial with voice, and take Runner Basic Training out of the student path. Do only this task.
+
+Files to add or change:
+- NEW src/components/SpotlightTutorial.tsx (the dim layer, the bright cutout, the card)
+- NEW src/data/tutorial.ts (the 15 steps below, English and Spanish)
+- src/App.tsx (start, advance, skip, replay; remove the old WALKTHROUGH_STEPS card)
+- src/components/BattleHUD.tsx (a data-tut="..." attribute on each target listed below; remove the old walkthrough card and its pulse rings)
+- src/game/CanvasBattleEngine.ts (a small exported helper that returns screen boxes for battlefield targets, and a tutorial freeze)
+- src/components/TitleScreen.tsx, src/lib/metrics.ts, src/components/SettingsModal.tsx (Basic Training removal, teacher starting level, Replay tutorial)
+- src/data/level1.ts (w1-l1 hasWalkthrough true) and src/data/placement.ts (hasWalkthrough false; otherwise leave the file alone)
+- public/assets/audio/tts-cache/ (15 new Leda clips)
+- docs/SESSION-LOG.md and BUILD.md (decisions below)
+
+Leave alone: word lists, runes, speech checking, voice fits, balance, waves, prices, creature stats, the Loadout and Intel panels, the Balance Lab, the intro video file, the miss instruction card.
+
+1. TAKE BASIC TRAINING OUT
+- Title screen: remove the Runner Basic Training strip and the Start Basic Training and Retake Basic Training buttons. The main start button starts the selected level. Change the locked-level line "Pass earlier skills in Runner Basic Training or seal the prior level to open ..." to "Win the level before this one to open ...".
+- Level select and the world map never show the placement level.
+- getUnlockedLevelIds: start from w1-l1 only (drop 'placement'). Keep reading progress.placement.unlockedLevelIds so no student loses levels they already opened.
+- The intro video (rift-intro.mp4) now plays the first time a student starts World 1 Level 1 on this device, then the battle opens with the tutorial. Keep any existing Watch Intro or replay button working.
+- Do not delete src/data/placement.ts, the placement report code or the placement types. They stay unused.
+- Teacher note: leave out the placement report lines when there is no placement data.
+
+2. TEACHER STARTING LEVEL
+- In Teacher Mode settings, add "Starting level" with a dropdown of every campaign level in order. Default: World 1, Level 1.
+- Choosing a level opens every level up to and including it on this device. It never locks a level that is already open.
+- Students never see this setting.
+
+3. THE SPOTLIGHT (SpotlightTutorial)
+- A layer over the whole game. Everything is dimmed (black at about 72%) except one rounded cutout around the current target, padded about 12 px, with a soft amber glow ring that pulses slowly.
+- Only the cutout and the tutorial card take clicks and taps. Taps anywhere else do nothing.
+- The cutout follows its target when the window resizes or the target moves. Read the box every animation frame while a step is open.
+- HUD targets: find them by data-tut attribute (getBoundingClientRect). Battlefield targets (spawn, anchor, a stretch of trail, open ground beside the trail, a placed defender): get a screen box from a new exported helper in CanvasBattleEngine, for example getTutorialTargetRect(name).
+- If a target is missing (for example no Intel button), skip that step.
+- The card sits beside the cutout on the side with the most room and never covers the cutout. It shows "Step X of 15", the step text in large high-contrast Lexend (or OpenDyslexic when chosen), the Spanish text under it in smaller cyan when Spanish captions are on, a speaker button to replay the voice, and a Next button only on steps that use Next.
+- A small "Skip tutorial" button sits in the top right corner during every step. It opens an in-game Yes/No box (never a browser confirm). Yes removes the tutorial and the battle runs normally.
+- Must fit at 1366 x 768 and at 1093 x 614 (Chromebook at 125% zoom) with nothing cut off.
+
+4. THE VOICE
+- Each step's text is spoken in Leda when the step opens, through audioManager.speakNarration with ids tut.01 to tut.15. The words spoken are exactly the words on the card.
+- Pre-record the 15 clips into public/assets/audio/tts-cache/ (64 kbps mono mp3, the same way as other cached clips) so the tutorial never spends live TTS quota.
+- A new step stops the old step's voice. The voice never plays over a word reading or a sound button: word audio wins, and the step voice waits until it ends.
+- The speaker button replays the step voice. The volume slider controls it like other narration.
+- When Spanish captions are on, a small tap-to-hear button plays the Spanish line (live TTS is fine for Spanish, as the old walkthrough did).
+
+5. THE BATTLE DURING THE TUTORIAL
+- No creatures move and the wave timer does not run until step 15 sends Wave 1. The Forge, building, upgrading and selling all work.
+- Crystals earned in the tutorial count. Words read in the tutorial count toward the Rift Locks (decided Nov 27). A missed word shows the normal miss instruction card; the tutorial waits under it.
+- The tutorial runs by itself the first time a student plays World 1 Level 1 on this device. Save tutorialDone when it finishes or is skipped. Restarting the level does not replay it.
+- Settings gets a "Replay tutorial" button (students can see it). It restarts World 1 Level 1 with the tutorial.
+
+6. THE 15 STEPS (src/data/tutorial.ts). Use this text exactly.
+
+| # | Spotlight (data-tut or battlefield target) | English text (card and voice) | Spanish caption | Moves on when |
+|---|---|---|---|---|
+| 1 | spawn (battlefield) | Welcome, Runner. Creatures come out of the rift right here. | Bienvenido, Runner. Las criaturas salen de la grieta justo aquí. | Next |
+| 2 | anchor (battlefield) | They follow the trail to your Rift Anchor. Do not let them reach it. | Siguen el camino hasta tu Ancla de la Grieta. No dejes que lleguen. | Next |
+| 3 | anchor-health (top bar) | This shows your Anchor's health. If it hits zero, you lose the level. | Esto muestra la salud de tu Ancla. Si llega a cero, pierdes el nivel. | Next |
+| 4 | crystals (top bar) | These are your crystals. You spend them to build defenders. | Estos son tus cristales. Los usas para construir defensores. | Next |
+| 5 | forge (Rune Forge panel) | This is the Rune Forge. Read words here to earn crystals. | Esta es la Forja de Runas. Lee palabras aquí para ganar cristales. | Next |
+| 6 | forge-controls (Say It and sound buttons) | Press Say It and read the word out loud. Or tap each sound, then press Forge. | Presiona Say It y lee la palabra en voz alta. O toca cada sonido y luego presiona Forge. | One word forged right |
+| 7 | def-archer (bottom bar) | Nice reading! Now tap the Archer Tower. | ¡Buena lectura! Ahora toca la Torre de Arqueros. | Archer selected |
+| 8 | open-ground (battlefield, beside the first bend) | Tap open ground beside the trail. Green means you can build there. | Toca el terreno libre junto al camino. Verde significa que puedes construir ahí. | One defender placed |
+| 9 | def-spike (bottom bar, then the trail) | Spike Pits go on the trail. Tap Spike Pit, then tap the trail. | Las trampas de púas van en el camino. Toca Spike Pit y luego toca el camino. | Spike Pit placed, or Next if crystals are short |
+| 10 | placed-archer (battlefield) | Tap your Archer Tower. You can make it stronger, or sell it to build somewhere else. | Toca tu Torre de Arqueros. Puedes hacerla más fuerte o venderla para construir en otro lugar. | Its popup opens, then Next |
+| 11 | defender-bar (bottom bar) | More defenders are here. Each one is good against different creatures. | Aquí hay más defensores. Cada uno es bueno contra criaturas diferentes. | Next |
+| 12 | intel-button (bottom bar; skip if missing) | Tap Intel to see the creatures in this level and what beats them. | Toca Intel para ver las criaturas de este nivel y qué las vence. | Next |
+| 13 | locks (left side) | Read words right to fill the Rift Locks. Full locks open the final wave. | Lee bien las palabras para llenar los Candados de la Grieta. Los candados llenos abren la ola final. | Next |
+| 14 | hero-powers (top bar, with the volume slider in the same cutout if they sit together; otherwise powers only) | When these glow, tap them for a big boost. Turn the sound up or down here. | Cuando brillen, tócalos para un gran impulso. Sube o baja el sonido aquí. | Next |
+| 15 | wave-button (top bar) | Ready? Tap here to send the first wave. Keep reading during the battle to earn more crystals. | ¿Listo? Toca aquí para enviar la primera ola. Sigue leyendo durante la batalla para ganar más cristales. | Wave 1 sent; the tutorial ends |
+
+If the volume slider is not near the hero powers, drop "Turn the sound up or down here." from step 14 (card and voice) and its Spanish sentence.
+
+7. REMOVE THE OLD WALKTHROUGH
+- Remove WALKTHROUGH_STEPS, the small purple walkthrough card in BattleHUD, its Show/Hide Walkthrough button and the tutorial pulse rings. Leave SPANISH_WALKTHROUGH_STEPS in ellSpanish.ts if anything else uses it; otherwise remove it too.
+
+8. HOUSEKEEPING
+- Run npm run lint and npm run build and fix anything they report.
+- docs/SESSION-LOG.md entry: "S-36: Level 1 spotlight tutorial with Leda voice; Basic Training removed from the student path; Teacher Mode starting level."
+- In BUILD.md "Mr. Scott's decisions", replace the Nov 27 line "the guided walkthrough tutorial now runs inside Runner Basic Training ..." with: "World 1 Level 1 is the tutorial: dimmed screen, one spotlighted spot, Leda voice reading the same words as the card. Runner Basic Training is out of the student path; its code stays unused. Every student starts at World 1 Level 1; the teacher can open levels up to a chosen level in Teacher Mode. (Dec 1)" Also update the Nov 27 intro video note: the intro now plays the first time World 1 Level 1 starts.
+
+Done when:
+- A fresh device (cleared site data) shows no Basic Training anywhere. Start goes to the intro video, then World 1 Level 1 with step 1 spotlighted and spoken.
+- All 15 steps run in order, each with the right spot bright and everything else dim, and taps outside the bright spot do nothing.
+- Each step's voice matches its card word for word, never talks over a word reading, and stops when the next step opens.
+- No creature moves before step 15. Wave 1 starts when the wave button is tapped in step 15.
+- Skip tutorial asks Yes/No, then the battle plays normally. Restarting the level does not replay it. Replay tutorial in Settings does.
+- Teacher Mode Starting level opens levels up to the one picked and never locks an open level.
+- Everything fits at 1093 x 614. Spanish captions show under each step when turned on.
+- Lint and build pass.
+```
+
+CLAUDE TESTS AFTER:
+- Fresh profile in headless Chrome at 1366 x 768 and 1093 x 614: screenshot every step; check the cutout sits on the right target and the card never covers it.
+- Click outside the cutout on each step and confirm nothing happens; confirm creature positions do not change before step 15.
+- Check the 15 tts-cache clips exist, are Leda, and match the step text (listen to a sample).
+- Saved progress with an old placement: those levels stay open. Teacher starting level opens the right set.
+- Console clean. Balance Lab still runs.
+
+---
+
 ## S-34: Rift Intel button beside Loadout, with a card for each creature
 
 Status: ready
