@@ -166,6 +166,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Mr. Scott ran and synced S-27 (fa2ca86) and S-28 (abb7e51) and pasted the Lab run (Nov 30)
 - [x] Mr. Scott played the three checks (W1-L1 Easy, W3-L1 Hard, W2-L5 Expert): the worlds he tested played as expected (Nov 30)
 - [x] Claude compared that run with the sweep: 46 of 48 match, S-27 and S-28 pass (Test 21, Nov 30)
+- [ ] Tool in reserve (Mr. Scott's idea, Nov 30): higher tower and upgrade prices on Hard and Expert, if later levels show crystals piling up or mass building winning easily. Not built yet; use it when the Lab or his play shows the need
 - [ ] W1-L4 Hard still too easy after S-27 (Mr. Scott flawless, no powers, Nov 30); health alone cannot fix it, needs a wave change (Opus)
 - [ ] Mr. Scott runs S-33 (wave button shows "Wave X of Y" and words in plain words) after S-32
 - [ ] After the playtests, Opus picks numbers for the six cells still off, using several Lab rolls (BALANCE-RESULTS.md). Do not apply the Lab's suggestions
