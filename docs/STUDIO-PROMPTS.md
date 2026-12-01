@@ -27,7 +27,7 @@ Goes with: Mr. Scott's request, Dec 1, after his first student playtest ("do awa
 
 Why: the first student playtest went well, and Basic Training is an extra step before the fun starts. Level 1 (Thornwood Edge) now teaches everything, one spotlight at a time, like Mr. Scott's Hold the Keep tutorial: the whole screen dims, one spot stays bright, and a voice reads the same words shown on the card. Students who are ahead get moved up by the teacher instead of by a placement test.
 
-Claude's call on placement (Mr. Scott can change it): every student starts at World 1 Level 1. A new Teacher Mode setting opens levels up to a chosen level for a student who is ahead. The placement code stays in the files, unused, so it can come back.
+Placement (Claude's call, confirmed by Mr. Scott Dec 1): every student starts at World 1 Level 1, since the easier levels build confidence and teach how the game works. A new Teacher Mode setting opens levels up to a chosen level for a student who is ahead. The placement code stays in the files, unused, so it can come back.
 
 ```
 Task S-36: turn World 1 Level 1 into a spotlight tutorial with voice, and take Runner Basic Training out of the student path. Do only this task.
