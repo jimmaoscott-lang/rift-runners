@@ -2,6 +2,23 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## Full Lab run after S-43, and W1-L4 Hard tries (December 2, 2026)
+
+Full run and W1-L4 reruns saved in `docs/balance-sweeps/2026-12-02-full-run-after-S-43.md`. Start the wave redesign from that file.
+
+- S-43 passed: W2-L4 Normal at 0.51 gives best plan 100% wins / 91% Anchor (G), random plans win 73% (Y).
+- countScale cells: W2-L5 Normal and W3-L2 Normal are fine (no red). W1-L4 Hard could not be tuned by balance:
+
+| W1-L4 Hard | Best plan Anchor (target 87.5) | Random plans win (target 49) |
+|---|---|---|
+| 0.63 | 74% R | 45% G |
+| 0.57 (S-44) | 83% G | 71% R |
+| 0.60 (S-45) | 64% R, 80% wins | 58% G |
+
+Mr. Scott's decision (Dec 2): W1-L4 Hard stays at 0.60 until the wave redesign.
+
+Wave redesign list: Hard W1-L4 (Rift Splitter), W1-L2 (Bramble Stalker); Expert W1-L3, W1-L5, W2-L1, W2-L2, W2-L3, W2-L4, W2-L5, W3-L1.
+
 ## W2-L4 Normal recheck after S-42 (December 2, 2026, Test 29)
 
 Eight rolls, random plans that win: 0.49 = 69%, 0.50 = 66%, 0.51 = 63% (target 62%). Best plan wins every roll at 0.51. Set by S-43.

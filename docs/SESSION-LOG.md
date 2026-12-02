@@ -6,6 +6,14 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session 64: December 2, 2026 (S-43 check, S-44 and S-45, Opus)
+
+- S-43 passed in Mr. Scott's full Lab run (W2-L4 Normal 0.51: 91% Anchor, random 73%).
+- W1-L4 Hard tried at 0.57 (S-44) and 0.60 (S-45); results swing too much to tune by balance. Mr. Scott left it at 0.60 for the wave redesign.
+- Full run and reruns saved to docs/balance-sweeps/2026-12-02-full-run-after-S-43.md; summary in BALANCE-RESULTS.md; wave redesign added to CHECKLIST.md.
+- Studio repo only read.
+- Next: wave redesign in a fresh Opus chat.
+
 ## Session 63: December 2, 2026 (Test 29: S-42, Sonnet)
 
 - S-42 passed. W2-L4 Normal on eight rolls: 69% against a 62% target. Claude's balance call: 0.51. Wrote S-43.
