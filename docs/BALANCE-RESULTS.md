@@ -501,6 +501,14 @@ Game 2, Fluent and Steady alternating (stand-in for the 80% reader): lost the fi
 
 Claude's read: the change works. Spam still wins for a fluent reader (his World 1 warm-up call) but now needs a power, and the 80% reader needs the right opening. Two tries is a little under the Hard target of 3 to 5, but he knows this map well. Keep S-41.
 
+### W3-L2 Stonewatch Pass, Normal (after S-41: 0.45, countScale 0.77), Dec 2
+
+Game 1, his best plan (kill box at the bends: Rails, Teslas, Embers, Frost, Gravity Snare), Steady until the locks stalled around Wave 10, then Fluent: won, Anchor 20/20, no powers, 953 crystals left.
+
+Game 2, looser layout (about 14 towers, Golem and Gravity Snare in the middle bend), 3 rounds Steady then Fluent: won, Anchor 20/20, used Rally once.
+
+Claude's read: easy for him, but both games ran mostly on Fluent income, and Normal is tuned for a 60% reader. Not enough to change S-41. If he tests again: Steady every round through Wave 7, then Fluent to close the locks. A third easy 20/20 that way raises W3-L2 Normal to 0.48.
+
 ### W3-L1 Dawnbreak Terrace, Hard (balance 0.30, after S-27), Nov 30: won with a mass build, Anchor 7/20
 
 Every tower at level 1: about 20 Ember Cannons and 18 Rail Turrets along the whole trail, one Gravity Snare, one Spike Pit by the Anchor. Used Rally twice. 602 crystals unspent in the Bonus Surge. His first try after S-27 (he had already lost this map 7 times before S-27, so he knew it).
