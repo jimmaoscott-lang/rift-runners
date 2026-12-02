@@ -23,9 +23,108 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-51: World 2 Expert: a fair Wave 1 (Levels 2 to 5)
+
+Status: ready (run after S-50; last of the batch, sync after it)
+Goes with: CHECKLIST "Wave redesign", Expert W2-L2, W2-L3, W2-L4, W2-L5
+
+Why: on Expert in World 2, most Anchor loss came in Wave 1, when Cinder Imps (fastest ground creature) arrived before any plan could have towers ready. Every plan paid it, so health could not separate good plans from careless ones. On W2-L5 a heavy Wave 1 also wiped out the best plan on 1 reading roll in 5. Fix: each level's Expert list is its main waves with only Wave 1 changed, then health goes up. Claude's 8-roll checks: W2-L2 0.53 random 27% / Lab 98W/74A; W2-L3 0.56 29% / 99W/79A; W2-L4 0.39 25% / 100W/83A; W2-L5 0.39 28% / 99W/85A (targets about 26% random, Anchor 78 to 83%).
+
+```
+Task S-51: give four World 2 levels an Expert wave list that changes only Wave 1, and raise their Expert health. Do only this task. S-46 (wavesByDifficulty) is already built.
+
+Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every level's main waves list, Easy, Normal and Hard numbers, every other level, countScale, creatures, defenders, costs, the Balance Lab code, Intel cards, words, speech, audio, the tutorial, save data.
+
+1. In src/data/level1.ts, change these Expert balance numbers (keep easy, normal and hard as they are):
+   - W2_LEVEL2 (w2-l2): balance.expert 0.50 to 0.53
+   - W2_LEVEL3 (w2-l3): balance.expert 0.55 to 0.56
+   - W2_LEVEL4 (w2-l4): balance.expert 0.40 to 0.39
+   - W2_LEVEL5 (w2-l5): balance.expert 0.35 to 0.39
+2. In src/data/level1.ts, right above "export const LEVELS", add these lines exactly. Each Expert list is that level's main waves with a new Wave 1:
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+  { hp: 1.0, groups: [
+    { type: 'shieldbearer', count: 5, gap: 3.1 },
+    { type: 'bat', count: 6, gap: 0.95, delay: 5 },
+  ] },
+  ...W2_LEVEL2.waves.slice(1),
+] };
+W2_LEVEL3.wavesByDifficulty = { ...W2_LEVEL3.wavesByDifficulty, expert: [
+  { hp: 1.0, groups: [
+    { type: 'shrieker', count: 6, gap: 2.3 },
+    { type: 'cinderimp', count: 5, gap: 0.78, delay: 10 },
+  ] },
+  ...W2_LEVEL3.waves.slice(1),
+] };
+W2_LEVEL4.wavesByDifficulty = { ...W2_LEVEL4.wavesByDifficulty, expert: [
+  { hp: 1.05, groups: [
+    { type: 'shieldbearer', count: 5, gap: 2.6 },
+    { type: 'weaver', count: 2, gap: 4.2, delay: 3.0 },
+    { type: 'cinderimp', count: 5, gap: 0.78, delay: 10 },
+  ] },
+  ...W2_LEVEL4.waves.slice(1),
+] };
+W2_LEVEL5.wavesByDifficulty = { ...W2_LEVEL5.wavesByDifficulty, expert: [
+  { hp: 1.08, groups: [
+    { type: 'shieldbearer', count: 4, gap: 2.5 },
+    { type: 'weaver', count: 1, gap: 3.8, delay: 3.0 },
+    { type: 'shrieker', count: 5, gap: 1.95, delay: 5.5 },
+    { type: 'cinderimp', count: 4, gap: 0.65, delay: 10 },
+  ] },
+  ...W2_LEVEL5.waves.slice(1),
+] };
+
+3. In BUILD.md, Mr. Scott's decisions: in the Dec 2 balance line add " W2-L2 Expert 0.53, W2-L3 Expert 0.56, W2-L4 Expert 0.39, W2-L5 Expert 0.39, each with an Expert list that changes only Wave 1 (S-51);". Then add: "World 2 Expert lists (W2-L2 to W2-L5) are the main waves with a lighter Wave 1, so Cinder Imps do not leak before any plan can build. If a main wave changes, Expert follows it except Wave 1. Do not change without Claude. (Claude, Dec 2, S-51)"
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-51: World 2 Expert Wave 1 lists and Expert balance for W2-L2 to W2-L5."
+5. This is the last prompt of the batch: remind Mr. Scott to sync now.
+
+Done when:
+- Lint and build pass.
+- Balance Lab, seed 101: Easy, Normal and Hard rows of W2-L2 to W2-L5 are the same as before. Expert, Starts at 100%, shows about:
+  - W2-L2: random 32%, 100%W / 85%A
+  - W2-L3: random 27%, 100%W / 81%A
+  - W2-L4: random 31%, 100%W / 89%A
+  - W2-L5: random 31%, 100%W / 81%A
+```
+
+CLAUDE TESTS AFTER: diff touches only the four balance.expert numbers, the four assignments above LEVELS, BUILD.md and the log; diag2 seed 101 and 8 rolls match.
+
+---
+
+## S-50: Expert health for W1-L5 and W2-L1
+
+Status: ready (first of a two-prompt batch; no sync yet)
+Goes with: CHECKLIST "Wave redesign", Expert W1-L5 and W2-L1
+
+Why: both are a little easy on Expert, and an Expert reader reads every word right, so health alone fixes them. Claude's 8-roll checks: W1-L5 0.56 random 25% (target 26), Lab 98W/81A (target 80); W2-L1 0.57 random 25%, Lab 100W/92A.
+
+```
+Task S-50: change two Expert balance numbers. Do only this task.
+
+Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other level and difficulty, waves, wavesByDifficulty, countScale, creatures, defenders, costs, the Balance Lab, words, speech, audio, the tutorial, save data.
+
+1. In src/data/level1.ts:
+   - level w1-l5: balance.expert 0.55 to 0.56. Keep easy 0.60, normal 0.70, hard 0.48.
+   - level w2-l1: balance.expert 0.55 to 0.57. Keep easy 0.50, normal 0.60, hard 0.50.
+2. In BUILD.md, Mr. Scott's decisions, in the Dec 2 balance line, after "W1-L3 Expert 0.72 (S-49);" add " W1-L5 Expert 0.56 and W2-L1 Expert 0.57 (S-50);".
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-50: W1-L5 Expert 0.56, W2-L1 Expert 0.57."
+4. S-51 comes next in this batch: no sync yet.
+
+Done when:
+- Lint and build pass.
+- (Checked after S-51, in one Lab run) Balance Lab, seed 101, Expert, Starts at 100%: W1-L5 random about 37%, 90%W / 72%A; W2-L1 random about 28%, 100%W / 81%A. Other rows the same as before.
+```
+
+CLAUDE TESTS AFTER: two numbers changed plus BUILD.md and the log; seed 101 matches.
+
+---
+
 ## S-49: World 1 Level 3 Expert a little harder
 
-Status: ready (one-prompt batch: sync after it)
+Status: tested (passed Dec 2: Lab seed 101 Expert 100%W / 85%A, random 30%, as predicted)
 Goes with: CHECKLIST "Wave redesign", Expert W1-L3
 
 Why: Expert was a little easy (8 rolls at 0.70: random plans win 32% against 27%, Anchor 90% against 83%). An Expert reader reads every word right, so there is no reading-luck swing, and health alone fixes it. No new waves. 8 rolls at 0.72: random plans win 25% (rolls 21 to 31), best plan 100% wins, Lab Anchor 86%.

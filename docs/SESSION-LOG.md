@@ -17,6 +17,7 @@ Sessions before December 1, the November 22 bug table and older plans are in `do
 - S-46 and S-47 built in one commit (e9a3378). Lab seed 101 matched the prediction exactly; synced code 8 rolls 49% / 91%W / 78%A. Passed. S-46 missed the BUILD.md sync rule; S-48 carries it.
 - W1-L2 Hard: same reading-luck cause. Designed a Hard list (0.63): 8 rolls 51% random, best plan 100%, Lab Anchor 97%. Wrote S-48.
 - S-48 passed (Lab seed 101 as predicted; sync rule fixed in BUILD.md, 72b5c31). W1-L3 Expert: health alone works (no reading luck on Expert); 0.72 gives 25% random, 86% Anchor over 8 rolls. Wrote S-49.
+- S-49 passed. Mr. Scott asked for more efficiency: Claude tuned all remaining Expert cells in one go. W1-L5 and W2-L1 health only (S-50); W2-L2 to W2-L5 needed a fair Expert Wave 1, since early Cinder Imps leaked before any plan could build (S-51). W3-L1 Expert moved to the hero power item. Wrote the wave design rules into BALANCE-RESULTS.md; added the Lab fix to the checklist.
 - Next (old line): Mr. Scott runs S-46 and S-47, syncs once, pastes the W1-L4 Lab results. Then W1-L2 Hard.
 
 ## Session 64: December 2, 2026 (S-43 check, S-44 and S-45, Opus)

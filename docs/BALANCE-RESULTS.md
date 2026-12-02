@@ -2,6 +2,35 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## Wave design rules (Claude, Dec 2, from the wave redesign)
+
+Use these for every new level so it starts close to target. Then check it on the robot (tools/studio-tests: diag2.ts over 8 rolls, diag3.ts or diag5.ts to see where plans lose) before writing the prompt.
+
+1. Look at where plans lose before touching health. If random plans lose in Waves 1 and 2, the level is decided by reading luck (Hard) or by an opening no plan can hold (Expert); health cannot fix that.
+2. Hard openings must hold without a Mega Forge. About 1 roll in 6 at 80% gets 8 clean reads before Wave 1 (+115 crystals). Waves 1 and 2 must be beatable on about 120 crystals of reading plus startCrystals.
+3. The plan should decide in the late waves. Ramp smoothly through Wave 4, put weight in Waves 5 and 6, and close with a tight rush of the level's signature creature (Splitter rush on W1-L4, Bramble Stalker rush on W1-L2: 5 to 6 creatures, gap 1.0 to 1.2, delay 20).
+4. No fast creatures early. Cinder Imps (or any creature as fast as about 2.7) in Wave 1 leak before any plan can build, which costs every plan Anchor alike. Keep Wave 1 fast packs to 4 or 5, delayed to about 10 seconds, or leave them out.
+5. Expert (100% reader) has no reading luck, so health alone often works. Its window is narrow: check 0.01 to 0.02 steps.
+6. When one difficulty needs different waves, give that difficulty its own list (wavesByDifficulty) and leave the others alone. Use only creatures already in the main waves. For a Wave 1 fix, use the main waves with only Wave 1 replaced.
+7. Judge by 8 rolls; give Mr. Scott the seed 101 numbers as the Done when check, and say when seed 101 is a lucky or unlucky roll.
+8. Tries to win is the main target. A good plan must still win (Hard and Expert 90%). Anchor is the second check.
+
+## Expert batch: W1-L5, W2-L1 to W2-L5, W3-L1 (December 2, 2026, Opus; prompts S-50 and S-51)
+
+S-49 passed: Mr. Scott's Lab, seed 101, W1-L3 Expert 100%W / 85%A, random 30%, as predicted.
+
+| Expert cell, 8 rolls | Change | Random plans win (target) | Lab W / A (target A) | Seed 101 |
+|---|---|---|---|---|
+| W1-L5 | 0.55 to 0.56 | 25% (26) | 98W / 81A (80) | 37%, 90W / 72A |
+| W2-L1 | 0.55 to 0.57 | 25% (26) | 100W / 92A (84.5) | 28%, 100W / 81A |
+| W2-L2 | 0.50 to 0.53, Wave 1 with no imps | 27% (26) | 98W / 74A (83) | 32%, 100W / 85A |
+| W2-L3 | 0.55 to 0.56, Wave 1 imps 5 at delay 10 | 29% (26) | 99W / 79A (81.5) | 27%, 100W / 81A |
+| W2-L4 | 0.40 to 0.39, Wave 1 imps 5 at delay 10 | 25% (26) | 100W / 83A (80) | 31%, 100W / 89A |
+| W2-L5 | 0.35 to 0.39, lighter Wave 1 | 28% (26) | 99W / 85A (78.5) | 31%, 100W / 81A |
+| W3-L1 | none | 23 to 25% (25) | 100W / 96A (83) | moved to the hero power item |
+
+Health alone, 4 rolls, before the Wave 1 fix: W2-L2 0.45 any 46 / 83A, 0.50 any 29 / 68A, 0.55 any 11 / 44A; W2-L3 0.50 any 37 / 81A, 0.55 any 26 / 52A; W2-L4 0.35 any 31 / 76A, 0.40 any 24 / 61A; W2-L5 best plan won only 80% at every health (one roll lost all 20 Anchor in Wave 1). Most Anchor loss was Wave 1 Cinder Imps.
+
 ## W1-L3 Expert (December 2, 2026, Opus; prompt S-49)
 
 S-48 passed: Mr. Scott's Lab, seed 101, W1-L2 Hard 100%W / 100%A, random 51%, exactly as predicted; other rows unchanged.

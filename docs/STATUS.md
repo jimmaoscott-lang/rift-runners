@@ -13,8 +13,8 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 - S-43 passed. Wave redesign started (Dec 2): W1-L4 Hard was decided by reading luck before Wave 1, so it gets its own Hard waves (S-46 adds the feature, S-47 the waves).
 
 ## Do next
-1. Mr. Scott runs S-49 (W1-L3 Expert 0.72), syncs, runs the Lab on W1-L3 and pastes the results to Claude.
-2. Claude checks them and writes the next prompt (W1-L5 Expert).
+1. Mr. Scott runs S-50, then S-51, syncs once, runs the Lab on W1-L5 and World 2, and pastes the results to Claude.
+2. Claude checks them, then writes the Lab fix prompt and the Expert hero power work.
 3. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
 
 ## Coming up
