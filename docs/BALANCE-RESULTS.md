@@ -493,6 +493,14 @@ Suggested changes for red target cells:
 
 ## Mr. Scott's wins (screenshots for the Lab robot)
 
+### W1-L4 Sunless Ruins, Hard (after S-41: 0.63, countScale 0.77), Dec 2
+
+Game 1, Fluent every round, tower spam (Golem at the first bend, about 20 Ember Cannons and 17 Archers, no upgrades): won, Anchor 19/20, needed Rally in the Final Wave. On Nov 30 the same build won 20/20 with no powers.
+
+Game 2, Fluent and Steady alternating (stand-in for the 80% reader): lost the first try (Golem not set up first), won the second, Anchor 16/20, used Rally.
+
+Claude's read: the change works. Spam still wins for a fluent reader (his World 1 warm-up call) but now needs a power, and the 80% reader needs the right opening. Two tries is a little under the Hard target of 3 to 5, but he knows this map well. Keep S-41.
+
 ### W3-L1 Dawnbreak Terrace, Hard (balance 0.30, after S-27), Nov 30: won with a mass build, Anchor 7/20
 
 Every tower at level 1: about 20 Ember Cannons and 18 Rail Turrets along the whole trail, one Gravity Snare, one Spike Pit by the Anchor. Used Rally twice. 602 crystals unspent in the Bonus Surge. His first try after S-27 (he had already lost this map 7 times before S-27, so he knew it).
