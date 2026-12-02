@@ -23,9 +23,36 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-48: World 1 Level 2 Hard gets its own waves
+## S-49: World 1 Level 3 Expert a little harder
 
 Status: ready (one-prompt batch: sync after it)
+Goes with: CHECKLIST "Wave redesign", Expert W1-L3
+
+Why: Expert was a little easy (8 rolls at 0.70: random plans win 32% against 27%, Anchor 90% against 83%). An Expert reader reads every word right, so there is no reading-luck swing, and health alone fixes it. No new waves. 8 rolls at 0.72: random plans win 25% (rolls 21 to 31), best plan 100% wins, Lab Anchor 86%.
+
+```
+Task S-49: change one balance number. Do only this task.
+
+Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other level and difficulty, waves, wavesByDifficulty, countScale, creatures, defenders, costs, the Balance Lab, words, speech, audio, the tutorial, save data.
+
+1. In src/data/level1.ts, in level w1-l3, change balance.expert from 0.70 to 0.72. Keep easy 0.50, normal 0.75, hard 0.65.
+2. In BUILD.md, Mr. Scott's decisions, in the Dec 2 balance line, after "W1-L2 Hard 0.63 with its own Hard waves (S-48);" add " W1-L3 Expert 0.72 (S-49);".
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-49: W1-L3 Expert balance 0.72."
+4. This is the last prompt of the batch: remind Mr. Scott to sync now.
+
+Done when:
+- Lint and build pass.
+- Balance Lab, seed 101, World 1 Level 3: Easy, Normal and Hard rows are the same as before; Expert, Starts at 100%: random plans win about 30%, best plan 100% wins / 85% Anchor.
+```
+
+CLAUDE TESTS AFTER: diff is one number plus BUILD.md and the log; diag2 seed 101 and 8 rolls match.
+
+---
+
+## S-48: World 1 Level 2 Hard gets its own waves
+
+Status: tested (passed Dec 2: Lab seed 101 Hard 100%W / 100%A, random 51%, as predicted; other rows unchanged; BUILD.md sync rule fixed, 72b5c31)
 Goes with: CHECKLIST "Wave redesign", W1-L2 Hard (Bramble Stalker)
 
 Why: same cause as W1-L4. Random plans lost in Waves 2 and 3 on unlucky reading rolls, so "random plans win" swung from 28% to 94% between rolls (seed 101 is an unlucky one, 28%). The new list is lighter in Waves 1 to 3, heavier in Waves 4 to 6, and closes Waves 5 and 6 with a Bramble Stalker rush. Random plans now lose in Wave 5, where the plan decides. 8 rolls at 0.63: random plans win 51% (target 50), best plan 100% wins, Lab Anchor 97%.

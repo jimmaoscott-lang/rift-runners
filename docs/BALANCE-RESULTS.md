@@ -2,6 +2,23 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W1-L3 Expert (December 2, 2026, Opus; prompt S-49)
+
+S-48 passed: Mr. Scott's Lab, seed 101, W1-L2 Hard 100%W / 100%A, random 51%, exactly as predicted; other rows unchanged.
+
+W1-L3 Expert needs no new waves. Expert reads every word right, so there is no reading-luck swing; health alone works, but the window is narrow (a cliff past 0.74).
+
+| W1-L3 Expert, 8 rolls | Random plans win (target 27) | Best plan wins | Lab Anchor (target 83) |
+|---|---|---|---|
+| 0.70 (now) | 32% (27 to 40) | 100% | 90% |
+| 0.72 (S-49) | 25% (21 to 31) | 100% | 86% |
+| 0.73 | 20% | 99% | 81% |
+| 0.74 | 19% | 96% | 78% |
+| 0.76 | 14% | 99% | 77% |
+| 0.82 | 7% | 90% | 60% |
+
+Seed 101 at 0.72: random 30%, 100%W / 85%A.
+
 ## Wave redesign, W1-L2 Hard (December 2, 2026, Opus; prompt S-48)
 
 Same cause as W1-L4: random plans lost in Waves 2 and 3 on unlucky reading rolls. Seed 101 is unlucky here (income before Wave 1: 109). New Hard list: lighter Waves 1 to 3, heavier Waves 4 to 6, a Bramble Stalker rush closing Waves 5 and 6. Random plans now mostly lose in Wave 5.
