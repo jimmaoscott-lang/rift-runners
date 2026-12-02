@@ -21,6 +21,12 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 59: December 2, 2026 (Test 26: S-37 and S-36)
+
+- S-37 passed. S-36 works; right-click at step 8 traps the student. Tapped intel words mostly use the computer voice.
+- Wrote S-38 and S-39. Studio repo only read.
+- Next: Mr. Scott runs S-38, then S-39, syncing after each, then a Sonnet chat tests both.
+
 ## Session 58: December 2, 2026 (S-32 check)
 
 - S-32 was built and synced Nov 30 (2a13cec). Claude read the diff: matches the prompt, touched only allowed files. Checked off.

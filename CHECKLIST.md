@@ -148,8 +148,9 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 
 ### Step 5g. Level 1 spotlight tutorial, Basic Training out (Mr. Scott, Dec 1, after his first student playtest)
 - [x] Claude writes prompt S-36 (Dec 1): dimmed screen with one spotlighted spot, Leda voice paired with the card text, 15 steps, Basic Training removed, Teacher Mode starting level
-- [ ] Mr. Scott runs S-36 when he is ready (on hold, not before Dec 2), checks its Done when list, and syncs
-- [ ] Claude tests S-36
+- [x] Mr. Scott ran and synced S-36 (093f807, Dec 2)
+- [x] Claude tests S-36: works at both screen sizes; one trap at step 8 (Test 26)
+- [ ] Mr. Scott runs S-38 (step 8 trap fix) and syncs
 
 ### Step 6. Playtest (Mr. Scott)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
@@ -158,7 +159,8 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")
 - [ ] Teacher report with a simple progress graph (Copy Teacher Note already exists; check it against the IEP note format)
 - [ ] Creature intel cards that fade audio by world (ARSENAL.md). Mr. Scott asked Dec 1 for an Intel button beside Loadout with a card per creature: prompts S-34 (button and cards) and S-35 (teacher read-aloud setting) built and synced Dec 1 (543f682, feddb6c). S-34 passed Mr. Scott's check (Dec 2). S-35 setting works, but Read all used the robot voice: no recorded clips. S-37 written to record the 13 card lines in Leda.
-- [ ] Mr. Scott runs S-37, checks its Done when list, and syncs Still to come: scout-then-card pop-up after a new creature's first wave, Bestiary in the pause menu, tools/check_intel.py
+- [x] Mr. Scott ran and synced S-37 (c7a3868); Claude tests passed (Test 26)
+- [ ] Mr. Scott runs S-39 (record intel card words) and syncs. Still to come: scout-then-card pop-up after a new creature's first wave, Bestiary in the pause menu, tools/check_intel.py
 
 ### Step 8. More worlds  (NEXT, Mr. Scott Nov 28; start with World 3 Level 2, Opus)
 - [x] W3-L2 Stonewatch Pass: o_e new, a_e and i_e review; word list checked (0 flags); prompt S-20 written (Nov 28)

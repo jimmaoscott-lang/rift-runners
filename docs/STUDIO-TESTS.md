@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 26: S-37 and S-36 (December 2, 2026)
+
+Studio c7a3868, read only. Lint, build and check:audio pass (the audio check covers the word sprite; the UI sprite was checked separately). Headless Chrome at 1366 x 768 and 1093 x 614.
+
+**S-37 passed.** Only the UI sprite, UI manifest and session log changed. 13 new ids, no old clip moved or altered. Read all played the recorded clip for all 13 creatures, no robot voice. A rough machine transcription of each clip follows its card text. Claude cannot judge the voice by ear. The first Read all after loading can take a few seconds to start.
+
+**S-36 passed except one trap.** All 15 steps run in order at both sizes, cards on screen and never over the spotlight, outside clicks ignored, 15 clips play once each, no robot voice. Missed word shows the rule card above the tutorial and the tutorial continues after Got it. Skip (No and Yes), no replay after reload, Replay tutorial in Settings, Spanish captions (steps 1 to 6 checked), Teacher Starting level (never locks), old placement unlocks kept, Basic Training gone from the title: all work. Balance files unchanged; Lab not rerun. Wave 1 starts from step 15.
+
+Ranked problems:
+1. **Right-click (two-finger tap) at step 8 traps the student (high, reproduced).** It cancels the Archer selection, the Archer button is dimmed, and only Skip tutorial gets out. Fix: S-38.
+2. **Most tapped words on intel cards use the computer voice (medium, reproduced on "small", "comes", "tower").** About 133 of the 146 different words in the card text have no clip under that spelling. Older than S-37. Fix: S-39.
+3. Small: selling the Archer at step 10 moves the spotlight to the Spike Pit while the card still says Archer (can continue). Skip tutorial button covers part of the Rune Forge header.
+
+By hand: listen to the tutorial and two intel cards; try it on a Chromebook; Say It at step 6 (no mic here).
+
+---
+
 ## Test 25b: Price check with the Lab, and a correction (December 1, 2026, Opus)
 
 **Correction from Mr. Scott:** the build-only wins in Test 25 below were **World 1** Levels 2 to 5, not World 2. In World 2 the same line fails around Wave 2 (his retest, same day).

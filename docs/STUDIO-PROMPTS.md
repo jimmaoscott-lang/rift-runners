@@ -20,9 +20,55 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-37: Intel cards read aloud in Leda's recorded voice
+## S-38: Tutorial cannot trap a student who cancels the Archer
 
 Status: ready
+Goes with: Test 26 problem 1
+
+```
+Task S-38: fix a trap in the Level 1 tutorial. Do only this task.
+
+Problem: at step 8, a right-click or two-finger tap on the battlefield cancels the Archer Tower selection. The Archer button is dimmed, so only Skip tutorial gets out.
+
+Files to change: src/App.tsx (tutorial advancement), docs/SESSION-LOG.md.
+Leave alone: right-click cancel outside the tutorial, all other tutorial steps and text, voice clips, balance, words, speech.
+
+1. While the tutorial is on step 8 (advance "defenderPlaced"), if no defender has been placed and the build selection is no longer "archer", go back to step 7 so the Archer Tower button is spotlighted again.
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-38: tutorial returns to step 7 if the Archer selection is cancelled."
+
+Done when:
+- At step 8, two-finger tap the battlefield: step 7 comes back, tapping Archer Tower returns to step 8, and placing it moves to step 9.
+- Placing the tower normally still goes straight to step 9.
+```
+
+---
+
+## S-39: Recorded voice for every word on the intel cards
+
+Status: ready
+Goes with: Test 26 problem 2
+
+```
+Task S-39: give every word on the intel cards a recorded Leda clip. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json, docs/SESSION-LOG.md.
+Leave alone: all code, card text, existing clips and their timing, the UI sprite.
+
+1. List every different English word in the does and beats text in src/data/intel.ts and in the creature names. Lowercase, punctuation removed, apostrophes kept (can't).
+2. For each word with no entry under "en" in the words manifest, record it in Leda, one clear word, and add it under that exact lowercase key. About 130 words are missing. Do not replace any existing entry.
+3. Batch the TTS requests. Keep 64 kbps mono. Keep this sync under 15 MB.
+4. Run npm run check:audio (0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-39: intel card words recorded in Leda."
+
+Done when:
+- Open Intel in Level 1 and tap "small", "comes" and "tower": Leda says each one, no robot voice.
+- Forge words sound the same as before.
+```
+
+---
+
+## S-37: Intel cards read aloud in Leda's recorded voice
+
+Status: tested, passed (Test 26)
 Goes with: CHECKLIST Step 7 (Mr. Scott found the robot voice on Read all, Dec 2)
 
 Why: Read all on an intel card calls speakUI("intel-<creature id>"). No clip with that id exists in the UI manifest, so the game falls back to the browser's robot voice. Claude confirmed this in src/components/RiftIntelModal.tsx (handleReadAll) and src/lib/audio.ts (speakUI) at feddb6c. Adding the clips under those exact ids fixes it with no code change.
@@ -65,7 +111,7 @@ CLAUDE TESTS AFTER:
 
 ## S-36: Level 1 becomes a spotlight tutorial with voice; Basic Training goes away
 
-Status: ready, on hold (Mr. Scott runs it when he is ready; not before the Dec 2 meeting)
+Status: tested (Test 26); one trap, fixed by S-38
 Goes with: Mr. Scott's request, Dec 1, after his first student playtest ("do away with the basic training and just turn level one into great tutorials ... the screen is greyed out and the area you need to look at is spotlighted ... voice to walk them through paired with the text"); replaces the Nov 27 rule that the walkthrough runs inside Basic Training
 
 Why: the first student playtest went well, and Basic Training is an extra step before the fun starts. Level 1 (Thornwood Edge) now teaches everything, one spotlight at a time, like Mr. Scott's Hold the Keep tutorial: the whole screen dims, one spot stays bright, and a voice reads the same words shown on the card. Students who are ahead get moved up by the teacher instead of by a placement test.
