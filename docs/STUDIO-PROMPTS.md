@@ -1,6 +1,6 @@
 # AI Studio Prompts
 
-Claude writes each prompt. Mr. Scott copies everything inside the prompt box into Google AI Studio (the `rift-runners-studio` app), lets it build, plays the change, then syncs to GitHub. The next Claude chat tests it against the "Done when" list. Rules for writing prompts are in `CLAUDE.md` ("Writing AI Studio prompts").
+Claude writes each prompt. Mr. Scott copies everything inside the prompt box into Google AI Studio (the `rift-runners-studio` app), lets it build, plays the change, and syncs to GitHub after the last prompt of the batch (or right away when a prompt says "Sync now"). The next Claude chat tests it against the "Done when" list. Rules for writing prompts are in `CLAUDE.md` ("Writing AI Studio prompts").
 
 Newest at the top.
 
@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-47: World 1 Level 4 Hard gets its own waves
 
-Status: ready (run after S-46)
+Status: ready (run after S-46; last of the batch, sync after it)
 Goes with: CHECKLIST "Wave redesign", first cell (W1-L4 Hard, Rift Splitter)
 
 Why: on Hard, reading luck before Wave 1 decided the level. About 1 roll in 6 gets a Mega Forge (8 clean reads in a row, +115) before Wave 1; without one, most plans fell in Wave 2 no matter how they were built. The new list opens light, ramps smoothly, and ends the Final Wave with a tight Rift Splitter rush that a planned defense handles and a careless one does not. Claude tested it on the Lab robot over 8 rolls (BALANCE-RESULTS.md, Dec 2 wave redesign).
@@ -78,6 +78,7 @@ Leave alone: the main waves list of w1-l4 and its Easy, Normal and Expert number
 
 2. In BUILD.md, Mr. Scott's decisions: in the Dec 2 balance line, change "W1-L4 Hard 0.60 with countScale 0.77" to "W1-L4 Hard 0.66 with its own Hard waves (S-47)". Then add: "W1-L4 Hard has its own wave list: a light opening so a student without an early Mega Forge can hold, and a Rift Splitter rush at the end of the Final Wave that a planned defense handles. Do not change it without Claude. (Claude, Dec 2, S-47)"
 3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-47: W1-L4 Hard wave list, balance 0.66, countScale removed."
+4. This is the last prompt of the batch: remind Mr. Scott to sync to GitHub now (one sync covers S-46 and S-47).
 
 Done when:
 - Lint and build pass.
@@ -118,16 +119,21 @@ Leave alone: every level's numbers and waves, src/data/intel.ts, creatures, defe
    - App.tsx: totalWaves in the starting battle snapshot.
 4. Keep src/data/intel.ts reading level.waves. A difficulty's list may use only creature types that are already in level.waves, so the Intel cards stay correct.
 5. countScale still applies on top of a difficulty's list (leave that code as it is).
-6. In BUILD.md, Mr. Scott's decisions, add: "A level may give one difficulty its own wave list (wavesByDifficulty). It uses only creatures already in the level's main waves, so Intel cards stay right. Claude designs these lists from the Balance Lab. (Claude, Dec 2, S-46)"
+6. In BUILD.md, Mr. Scott's decisions:
+   a. Replace the line "Sync to GitHub after every build. (Nov 27)" with: "Sync to GitHub once per batch, after the batch's last prompt. Sync right away only when a prompt says 'Sync now' (prompts that add art or audio, or change many files). Everything in one sync stays under 150 files and 15 MB. (Mr. Scott, Dec 2; replaces 'sync after every build')"
+   b. In section 1, change step 5 to: "After every build: if the prompt says Sync now, remind Mr. Scott to sync. Otherwise remind him to sync after the last prompt of the batch."
+   c. In section 6, change the Push Reminder Rule the same way.
+   d. Add: "A level may give one difficulty its own wave list (wavesByDifficulty). It uses only creatures already in the level's main waves, so Intel cards stay right. Claude designs these lists from the Balance Lab. (Claude, Dec 2, S-46)"
 7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-46: wavesByDifficulty and getLevelWaves; no level uses it yet."
 
 Done when:
 - Lint and build pass.
 - No level has wavesByDifficulty yet, and battles look and play as before (wave count on the top bar is the same).
-- Balance Lab, seed 101, World 1 Level 4 Hard still shows: random plans win 58%, best plan 80% wins / 64% Anchor.
+- BUILD.md has the new sync rule.
+- No sync needed yet. Go straight on to S-47.
 ```
 
-CLAUDE TESTS AFTER: every battle, sim and bot read of level.waves goes through getLevelWaves (grep); intel.ts unchanged; Lab numbers unchanged on a W1-L4 run.
+CLAUDE TESTS AFTER: BUILD.md sync rule changed in all three places; every battle, sim and bot read of level.waves goes through getLevelWaves (grep); intel.ts unchanged; Lab numbers unchanged on a W1-L4 run.
 
 ---
 

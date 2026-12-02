@@ -23,7 +23,7 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
 
 ## How each session runs
 
-**Batch loop (approved Nov 27):** Claude writes 2 to 4 small prompts at once, in order. Mr. Scott runs them one at a time in AI Studio, checks each "Done when" list himself, and syncs to GitHub after each. He comes back to Claude after the batch, or sooner if something breaks. Small cosmetic changes (a color, a button spot, a typo) he gives AI Studio directly. Claude handles anything touching words and runes, speech checking, balance, difficulty or these rules.
+**Batch loop (approved Nov 27):** Claude writes 2 to 4 small prompts at once, in order. Mr. Scott runs them one at a time in AI Studio, checks each "Done when" list himself, and syncs to GitHub once after the batch (Dec 2). A prompt that adds art or audio, or changes many files, says "Sync now" and is synced right away. He comes back to Claude after the batch, or sooner if something breaks. Small cosmetic changes (a color, a button spot, a typo) he gives AI Studio directly. Claude handles anything touching words and runes, speech checking, balance, difficulty or these rules.
 
 **AI Studio reads this repo (read only).** `AI-STUDIO.md` is its guide. Mr. Scott can say "Run S-##" in AI Studio instead of pasting. Keep each prompt's Status line current (ready, sent, built, tested) so AI Studio never redoes or skips one. When Mr. Scott makes a decision, add it to the decisions list in `AI-STUDIO.md` too.
 
@@ -51,6 +51,7 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 - **Include a "Done when" list** Claude can test and Mr. Scott can check.
 - **Tell AI Studio to finish its own housekeeping:** run `npm run lint` and `npm run build`, add a `docs/SESSION-LOG.md` entry in its repo, and update its `BUILD.md` or `docs/DESIGN.md` if a rule changed.
 - **Keep the GitHub sync working:**
+  - **When to sync:** once per batch. Add "Sync now" to the Done when list of any prompt that adds art or audio or changes many files, so that prompt gets its own save point.
   - **Each sync:** change fewer than 150 files and less than 15 MB (added and changed files, full size). These are cautious project numbers; no published source gives the exact limit. Split bigger work into more than one task and sync.
   - **Whole repo:** the 150 file and 15 MB numbers do not apply to the total. Stay under 1,000 files (AI Studio's reported GitHub import limit), keep every file under 50 MB, and keep the published site under 1 GB.
   - Still ask for compressed art and packed audio sprites, so syncs stay small and the game loads well on Chromebooks. Sources are in `docs/STUDIO-TESTS.md`, Test 5.

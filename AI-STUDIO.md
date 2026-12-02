@@ -28,7 +28,7 @@ Rules:
 - Only run a prompt when Mr. Scott names it. Never run ahead to other prompts in the file.
 - If a prompt's Status line says "tested", it is finished. Do not redo it.
 - If a prompt conflicts with something in your BUILD.md, stop and ask Mr. Scott instead of guessing.
-- Mr. Scott syncs to GitHub after every task. Keep each task small enough to sync cleanly.
+- Mr. Scott syncs to GitHub once per batch, or right away when a prompt says "Sync now". Keep each batch small enough to sync cleanly.
 
 ## Mr. Scott's decisions (copy these into your BUILD.md)
 
@@ -40,7 +40,7 @@ Settled. Do not change them unless Mr. Scott says so.
 - A few crystals per creature kill and a small wave-clear bonus are fine. Reading stays the main income. (Nov 27)
 - A miss lowering a lock's count is fine. (Nov 27)
 - Expert grace: a word read right on the second try earns half crystals, and misses never end the level. Built by prompt S-09. One miss never ends a level; missing many words can, and that is intended. S-10 is cancelled. (Nov 27)
-- Sync to GitHub after every build. (Nov 27)
+- Sync to GitHub once per batch, after the batch's last prompt. Sync right away only when a prompt says "Sync now" (prompts that add art or audio, or change many files). Everything in one sync stays under 150 files and 15 MB. (Mr. Scott, Dec 2; replaces "sync after every build")
 - The 150 file and 15 MB numbers apply to each sync, not to the whole repo. Details are in prompt S-08. Where an older prompt says to keep the whole repo under 150 files, this replaces it. (Nov 27)
 - Cutscene pause: no new cutscene images, narration or story scripts until the rest of the build is finished. All story scripts and cutscenes will be redone as static files as the last step. (Nov 27)
 - Student screens show no test or setup tools; those go behind Teacher Mode. (Nov 27)

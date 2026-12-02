@@ -13,7 +13,7 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 - S-43 passed. Wave redesign started (Dec 2): W1-L4 Hard was decided by reading luck before Wave 1, so it gets its own Hard waves (S-46 adds the feature, S-47 the waves).
 
 ## Do next
-1. Mr. Scott runs S-46, syncs, runs S-47, syncs, then runs the Lab on W1-L4 and pastes the results to Claude.
+1. Mr. Scott runs S-46, then S-47, syncs once, then runs the Lab on W1-L4 and pastes the results to Claude.
 2. Claude checks them and writes the next level's wave prompt (W1-L2 Hard).
 3. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
 

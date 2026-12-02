@@ -12,8 +12,9 @@ Sessions before December 1, the November 22 bug table and older plans are in `do
 - Found why balance alone failed: a Mega Forge before Wave 1 on about 1 roll in 6 doubles early income, and the Lab shares one word roll across all random plans, so random wins swung 11% to 91%. Lab seed 101 is a lucky roll.
 - Designed a Hard-only wave list for W1-L4 (light opening, Splitter rush to close the Final Wave), balance 0.66: 8 rolls give random plans 50%, best plan 91% wins, Anchor 78%. Shared waves would have made Expert far too easy.
 - Wrote S-46 (wavesByDifficulty) and S-47 (W1-L4 Hard waves). Saved the sweep, new tools (diag2.ts, diag3.ts, runv.py, mk.py), updated CHECKLIST, BALANCE-RESULTS, STATUS, AI-STUDIO decisions.
+- Mr. Scott's decision: sync once per batch, or right away when a prompt says "Sync now". Updated CLAUDE.md, AI-STUDIO.md, CHECKLIST.md; S-46 updates the Studio BUILD.md.
 - Studio repo only read.
-- Next: Mr. Scott runs S-46 and S-47, syncs after each, pastes the W1-L4 Lab results. Then W1-L2 Hard.
+- Next: Mr. Scott runs S-46 and S-47, syncs once, pastes the W1-L4 Lab results. Then W1-L2 Hard.
 
 ## Session 64: December 2, 2026 (S-43 check, S-44 and S-45, Opus)
 
