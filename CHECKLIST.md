@@ -21,9 +21,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 ## Balance and playtests
 
 - [ ] Wave redesign (Opus): start from docs/balance-sweeps/2026-12-02-full-run-after-S-43.md. One level at a time; Claude tests each wave list on the Lab robot (8 rolls) before writing its prompt. Each level gets its own list for that one difficulty, so its other difficulties do not move.
-  - [ ] Mr. Scott runs S-46 (a level can have its own wave list for one difficulty; also updates the sync rule in BUILD.md)
-  - [ ] Mr. Scott runs S-47 (W1-L4 Hard waves, balance 0.66), syncs once for both, then runs the Lab on W1-L4 and pastes the results
-  - [ ] Hard W1-L2 (Bramble Stalker)
+  - [x] S-46 (a level can have its own wave list for one difficulty) and S-47 (W1-L4 Hard waves, 0.66): passed Dec 2
+  - [ ] Mr. Scott runs S-48 (W1-L2 Hard waves, 0.63; also fixes the BUILD.md sync rule), syncs, runs the Lab on W1-L2 and pastes the results
   - [ ] Expert W1-L3, W1-L5, W2-L1, W2-L2, W2-L3, W2-L4, W2-L5, W3-L1 (one prompt each, in that order)
 - [ ] Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty

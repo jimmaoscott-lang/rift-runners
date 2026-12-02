@@ -2,6 +2,24 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## Wave redesign, W1-L2 Hard (December 2, 2026, Opus; prompt S-48)
+
+Same cause as W1-L4: random plans lost in Waves 2 and 3 on unlucky reading rolls. Seed 101 is unlucky here (income before Wave 1: 109). New Hard list: lighter Waves 1 to 3, heavier Waves 4 to 6, a Bramble Stalker rush closing Waves 5 and 6. Random plans now mostly lose in Wave 5.
+
+| W1-L2 Hard, 8 rolls | Random plans win (target 50) | Best plan wins | Lab Anchor (target 90.5) | Seed 101 |
+|---|---|---|---|---|
+| Now (0.60) | 60% (rolls 28 to 94) | 100% | 91% | 28%, 100W/100A |
+| New list 0.60 | 60% | 100% | 93% | |
+| New list 0.63 (S-48) | 51% (rolls 25 to 82) | 100% | 97% | 51%, 100W/100A |
+| New list 0.66 | 44% | 100% | 94% | |
+| New list 0.72 | 33% | 95% | 90% | |
+
+Other readers at 0.63 (4 rolls): 60% reader random 11% (was 20), best plan still 100% wins; 100% reader random 91% (was 98).
+
+## W1-L4 Hard result after S-46 and S-47 (December 2, 2026)
+
+Mr. Scott's Lab, seed 101: Hard 80%W / 75%A [R], random 68% [Y], exactly as predicted; Easy, Normal, Expert unchanged. Synced code (e9a3378), 8 rolls: random 49%, best plan 98% wins, Lab 91W/78A. Passed. The Lab's suggestion (0.59) comes from the lucky seed 101 roll; ignore it.
+
 ## Wave redesign, W1-L4 Hard (December 2, 2026, Opus; prompts S-46 and S-47)
 
 Raw data: docs/balance-sweeps/2026-12-02-wave-redesign-w1l4-hard.txt. Tools: tools/studio-tests/diag2.ts, diag3.ts, runv.py.

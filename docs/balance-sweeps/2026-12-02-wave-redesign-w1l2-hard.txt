@@ -1,0 +1,8 @@
+Dec 2, 2026. W1-L2 Hard wave redesign. Studio e9a3378 (S-46, S-47). Lab robot "Plays like Mr. Scott", Hard @ 80%.
+now 0.60, 8 rolls | any 60 | best 100w/99a | good 88w/83a | lab 94W/91A (t 90.5); per roll any 28 68 56 42 94 84 48 62
+  seed 101: lost at wave 2: 42, wave 3: 93 of 200; income before Wave 1 = 109
+F (lighter W1-W3, heavier W4-W6, bramble rush 5 and 6 at delay 20 gap 1.0 in W5 and W6):
+  0.60 any 60 | lab 98W/93A ; 0.66 any 44 | 96W/94A ; 0.72 any 33 | 94W/90A ; 0.78 any 22 | 98W/86A
+  0.63 any 51 | best 100w/100a | good 98w/94a | lab 99W/97A ; per roll any 51 48 40 73 82 49 25 42
+  0.63 seed 101: lost at wave 5: 78 of the losses (2: 2, 3: 12, 4: 6)
+Other readers 0.63 (4 rolls): acc 0.6 any 11, lab 95W/84A (now 20, 95W/95A); acc 1.0 any 91 (now 98).

@@ -14,7 +14,9 @@ Sessions before December 1, the November 22 bug table and older plans are in `do
 - Wrote S-46 (wavesByDifficulty) and S-47 (W1-L4 Hard waves). Saved the sweep, new tools (diag2.ts, diag3.ts, runv.py, mk.py), updated CHECKLIST, BALANCE-RESULTS, STATUS, AI-STUDIO decisions.
 - Mr. Scott's decision: sync once per batch, or right away when a prompt says "Sync now". Updated CLAUDE.md, AI-STUDIO.md, CHECKLIST.md; S-46 updates the Studio BUILD.md.
 - Studio repo only read.
-- Next: Mr. Scott runs S-46 and S-47, syncs once, pastes the W1-L4 Lab results. Then W1-L2 Hard.
+- S-46 and S-47 built in one commit (e9a3378). Lab seed 101 matched the prediction exactly; synced code 8 rolls 49% / 91%W / 78%A. Passed. S-46 missed the BUILD.md sync rule; S-48 carries it.
+- W1-L2 Hard: same reading-luck cause. Designed a Hard list (0.63): 8 rolls 51% random, best plan 100%, Lab Anchor 97%. Wrote S-48.
+- Next (old line): Mr. Scott runs S-46 and S-47, syncs once, pastes the W1-L4 Lab results. Then W1-L2 Hard.
 
 ## Session 64: December 2, 2026 (S-43 check, S-44 and S-45, Opus)
 

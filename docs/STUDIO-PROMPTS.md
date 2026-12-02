@@ -23,9 +23,85 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-48: World 1 Level 2 Hard gets its own waves
+
+Status: ready (one-prompt batch: sync after it)
+Goes with: CHECKLIST "Wave redesign", W1-L2 Hard (Bramble Stalker)
+
+Why: same cause as W1-L4. Random plans lost in Waves 2 and 3 on unlucky reading rolls, so "random plans win" swung from 28% to 94% between rolls (seed 101 is an unlucky one, 28%). The new list is lighter in Waves 1 to 3, heavier in Waves 4 to 6, and closes Waves 5 and 6 with a Bramble Stalker rush. Random plans now lose in Wave 5, where the plan decides. 8 rolls at 0.63: random plans win 51% (target 50), best plan 100% wins, Lab Anchor 97%.
+
+Also fixes a step S-46 missed: the sync rule in BUILD.md.
+
+```
+Task S-48: give World 1 Level 2 (Bramble Crossing) its own Hard wave list, and update the sync rule in BUILD.md. Do only this task.
+
+Files to change: src/data/level1.ts (level w1-l2 only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: the main waves list of w1-l2 and its Easy, Normal and Expert numbers, every other level, creatures, defenders, costs, the Balance Lab code, Intel cards, words, speech, audio, the tutorial, save data.
+
+1. In src/data/level1.ts, in level w1-l2:
+   a. Change balance.hard from 0.60 to 0.63. Keep easy 0.60, normal 0.95, expert 0.90.
+   b. Add this field after the waves list, exactly:
+
+  wavesByDifficulty: {
+    hard: [
+      { hp: 1.0, groups: [
+        { type: 'wisp', count: 10, gap: 1.25 },
+        { type: 'thornback', count: 4, gap: 3.1, delay: 6 },
+      ] },
+      { hp: 1.12, groups: [
+        { type: 'bramble', count: 3, gap: 3.1 },
+        { type: 'wisp', count: 12, gap: 0.85, delay: 5 },
+        { type: 'thornback', count: 4, gap: 2.9, delay: 11 },
+      ] },
+      { hp: 1.32, groups: [
+        { type: 'wisp', count: 16, gap: 0.72 },
+        { type: 'bramble', count: 5, gap: 2.5, delay: 4.5 },
+        { type: 'thornback', count: 6, gap: 2.5, delay: 10.5 },
+      ] },
+      { hp: 1.7, groups: [
+        { type: 'bramble', count: 10, gap: 2.15 },
+        { type: 'thornback', count: 10, gap: 2.2, delay: 4 },
+        { type: 'wisp', count: 18, gap: 0.7, delay: 10 },
+      ] },
+      { hp: 2.0, groups: [
+        { type: 'bramble', count: 12, gap: 1.85 },
+        { type: 'wisp', count: 22, gap: 0.62, delay: 4 },
+        { type: 'thornback', count: 11, gap: 1.95, delay: 9.5 },
+        { type: 'bramble', count: 5, gap: 1.0, delay: 20 },
+      ] },
+      { hp: 2.3, groups: [
+        { type: 'bramble', count: 14, gap: 1.7 },
+        { type: 'thornback', count: 13, gap: 1.8, delay: 4 },
+        { type: 'wisp', count: 24, gap: 0.55, delay: 9 },
+        { type: 'bramble', count: 6, gap: 1.0, delay: 20 },
+      ] },
+    ],
+  },
+
+2. In BUILD.md, Mr. Scott's decisions:
+   a. In the Dec 2 balance line, after "W1-L4 Hard 0.66 with its own Hard waves (S-47);" add " W1-L2 Hard 0.63 with its own Hard waves (S-48);".
+   b. Add: "W1-L2 Hard has its own wave list: lighter Waves 1 to 3, heavier Waves 4 to 6, and a Bramble Stalker rush closing Waves 5 and 6. Do not change it without Claude. (Claude, Dec 2, S-48)"
+   c. Replace the line "Sync to GitHub after every build. (Nov 27)" with: "Sync to GitHub once per batch, after the batch's last prompt. Sync right away only when a prompt says 'Sync now' (prompts that add art or audio, or change many files). Everything in one sync stays under 150 files and 15 MB. (Mr. Scott, Dec 2; replaces 'sync after every build')"
+   d. In section 1, change step 5 to: "After every build: if the prompt says Sync now, or it is the last prompt of the batch, remind Mr. Scott to sync."
+   e. In section 6, change the Push Reminder Rule to the same wording as step 5.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-48: W1-L2 Hard wave list, balance 0.63; sync rule updated."
+4. This is the last prompt of the batch: remind Mr. Scott to sync now.
+
+Done when:
+- Lint and build pass.
+- BUILD.md has the new sync rule in all three places.
+- Balance Lab, seed 101, World 1 Level 2:
+  - Easy, Normal and Expert rows are the same as before (Easy 100%W / 100%A any 97%, Normal 100%W / 100%A any 62%, Expert 100%W / 100%A any 27%).
+  - Hard, Starts at 80%: random plans win about 51%, best plan 100% wins / 100% Anchor.
+```
+
+CLAUDE TESTS AFTER: diff touches only w1-l2 (balance.hard, wavesByDifficulty.hard matches), BUILD.md (three sync spots plus two balance lines) and the log; diag2 on the synced repo reproduces seed 101 and the 8-roll average.
+
+---
+
 ## S-47: World 1 Level 4 Hard gets its own waves
 
-Status: ready (run after S-46; last of the batch, sync after it)
+Status: tested (passed Dec 2: Lab seed 101 68% / 80%W / 75%A as predicted; synced code 8 rolls 49% / 91%W / 78%A)
 Goes with: CHECKLIST "Wave redesign", first cell (W1-L4 Hard, Rift Splitter)
 
 Why: on Hard, reading luck before Wave 1 decided the level. About 1 roll in 6 gets a Mega Forge (8 clean reads in a row, +115) before Wave 1; without one, most plans fell in Wave 2 no matter how they were built. The new list opens light, ramps smoothly, and ends the Final Wave with a tight Rift Splitter rush that a planned defense handles and a careless one does not. Claude tested it on the Lab robot over 8 rolls (BALANCE-RESULTS.md, Dec 2 wave redesign).
@@ -93,7 +169,7 @@ CLAUDE TESTS AFTER: diff touches only w1-l4 (balance.hard, countScale gone, wave
 
 ## S-46: A level can have its own wave list for one difficulty
 
-Status: ready
+Status: tested (passed Dec 2, e9a3378; the BUILD.md sync rule step was missed, carried into S-48)
 Goes with: CHECKLIST "Wave redesign" (needed by every cell in it)
 
 Why: waves are shared by all four difficulties. Changing W1-L4's waves for Hard would also make its Expert far too easy (Lab robot: random plans win 49% against a 27% target). Same idea as countScale (S-40): a level can carry one extra setting for one difficulty.
