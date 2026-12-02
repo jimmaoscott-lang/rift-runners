@@ -21,6 +21,13 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 60: December 2, 2026 (Test 27: S-38, S-39, six balance cells, Opus)
+
+- S-38 passed. S-39 passed; added 145 intel words to docs/word-ipa.json so check:audio shows 0.
+- Lab, eight rolls per cell: fewer, tougher creatures fixes W1-L4 Hard and the Normal cells health could not. Wrote S-40 (countScale setting) and S-41 (six cells).
+- Studio repo only read.
+- Next: Mr. Scott runs S-40, syncs, runs S-41, syncs; then a Sonnet chat tests both.
+
 ## Session 59: December 2, 2026 (Test 26: S-37 and S-36)
 
 - S-37 passed. S-36 works; right-click at step 8 traps the student. Tapped intel words mostly use the computer voice.

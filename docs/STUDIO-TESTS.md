@@ -4,6 +4,35 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 27: S-38, S-39 and the six balance cells (December 2, 2026, Opus)
+
+Studio 84852ed, read only. Lint and build pass. Headless Chrome at 1366 x 768 and 1093 x 614.
+
+**S-38 passed.** Only App.tsx and the session log changed. At step 8 a right-click inside the spotlight cancels the Archer and step 7 comes back; tapping Archer returns to step 8; placing it moves to step 9. Normal placement still goes straight to step 9. Same at both sizes. (Escape does nothing during the tutorial, as before.)
+
+**S-39 passed.** Only the word sprite, its manifest and the session log changed. 145 new word clips; all 512 old clips are the same sound (decoded and compared one by one) at the same spots. All 159 different words on the 13 intel cards now have a clip. In Level 1, every tapped card word (including "small", "comes", "tower") played a recorded clip, no computer voice. One gap from Claude's prompt: npm run check:audio reported 145 problems because the new words had no entry in this repo's docs/word-ipa.json. Claude added their sounds (Dec 2); the check now shows 0 problem clips. The intel words were recorded from plain text, which is fine for common English words.
+
+**Balance (Lab robot, eight rolls per cell; raw data docs/balance-sweeps/2026-12-02-wave-check.txt).** Six cells were more than 10 points from target. Health alone could not fix four of them, so Claude tested wave changes. Fewer creatures with more health each (counts x0.77) works best: careless builds leak, planned builds still win. More bats, more Brambles, tighter spacing and a heavier start were weaker or made good plans lose. Prompts S-40 (the setting) and S-41 (the numbers).
+
+| Cell | Now | New | Random plans that win (8 rolls) | Target | Best plan wins |
+|---|---|---|---|---|---|
+| W1-L4 Hard | 0.50 | 0.63, counts x0.77 | 71% -> 51% | 49% | 96% avg |
+| W1-L5 Hard | 0.50 | 0.48 | 40% -> 51% | 49% | 94% avg |
+| W2-L4 Normal | 0.37 | 0.49, counts x0.77 | 83% -> 67% | 62% | 100% |
+| W2-L5 Normal | 0.45 | 0.56, counts x0.77 | 78% -> 58% | 62% | 98% avg |
+| W3-L1 Normal | 0.48 | 0.44 | 50% -> 59% | 61% | 100% |
+| W3-L2 Normal | 0.35 | 0.45, counts x0.77 | 87% -> 60% | 61% | 98% avg |
+
+Ranked problems:
+1. **Six balance cells off (medium, sure from the Lab).** Fix: S-40, then S-41.
+2. **W1-L4 Hard for a fluent reader (low, his call stands).** Mr. Scott's build-only line (Fluent, no upgrades, no powers) still wins with no Anchor lost after S-41. That fits his Dec 1 decision that World 1 Hard is a warm-up for fluent readers. S-41 targets the 80% reader Hard is tuned for.
+3. **W3-L2 uses the same seven waves as W3-L1 (low, noted).** Its own waves come with the Stonewatch Pass creature prompt (Step 8).
+4. One roll in eight still shows best plans winning 80% on W1-L4 Hard and W3-L2 Normal; Lab noise, the same as the current numbers.
+
+By hand: listen to two intel cards' tapped words; after S-41, play W1-L4 Hard the way he did Nov 30.
+
+---
+
 ## Test 26: S-37 and S-36 (December 2, 2026)
 
 Studio c7a3868, read only. Lint, build and check:audio pass (the audio check covers the word sprite; the UI sprite was checked separately). Headless Chrome at 1366 x 768 and 1093 x 614.

@@ -20,9 +20,78 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-38: Tutorial cannot trap a student who cancels the Archer
+## S-40: Fewer, tougher creatures setting (countScale), code only
 
 Status: ready
+Goes with: CHECKLIST Step 8 (W1-L4 Hard needs a wave change; six cells still off), Test 27
+
+Why: health alone cannot fix W1-L4 Hard, W2-L4 Normal, W2-L5 Normal or W3-L2 Normal. Raising health makes good plans lose before random plans stop winning. Claude's Lab tests (Dec 2) found that fewer creatures with more health each (about the same total health) works: a careless build lets them through, a planned build still wins. This prompt adds the setting only. Nothing changes in the game until S-41 uses it.
+
+```
+Task S-40: add a per-level, per-difficulty creature count setting. Code only; no level uses it yet. Do only this task.
+
+Files to change: src/data/level1.ts (LevelConfig type only), src/game/CanvasBattleEngine.ts, src/balance/sim.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every level's numbers, waves, balance values, DIFFICULTIES, Builder Mode dials, the Lab screen, words, speech, audio, the tutorial, save data.
+
+1. In the LevelConfig interface in src/data/level1.ts, right under the balance field, add:
+   // Per-level creature count scale for one difficulty. 1.0 = no change. Bosses are never scaled.
+   countScale?: Partial<Record<DifficultyId, number>>;
+2. In CanvasBattleEngine.ts, where each wave group's spawn count is worked out (the line with baseCount * diffCfg.countMult * dial.countPct), multiply by the level's count scale for the current difficulty:
+   const levelCount = this.level.countScale?.[this.difficulty] ?? 1;
+   count = Math.max(1, Math.round((baseCount * diffCfg.countMult * levelCount * dial.countPct) / 100));
+   Bosses keep baseCount, as now. Splitter children (Rift Wisps from a Splitter) are not scaled.
+3. Make the same change in src/balance/sim.ts at the matching line (baseCount * diffCfg.countMult * this.dial.countPct), so the Balance Lab plays exactly like the game. Keep the "Keep in sync with CanvasBattleEngine.ts" rule.
+4. Add to "Mr. Scott's decisions" in BUILD.md: "When health alone cannot balance a level on one difficulty, Claude may set countScale (fewer, tougher creatures) for that difficulty. The game and the Balance Lab both read it. (Dec 2, S-40)"
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-40: countScale setting added (no level uses it yet)."
+
+Done when:
+- No level has countScale, so every level plays exactly as before. Spot check: W1-L4 Hard Wave 1 still sends 4 Rift Splitters and 10 Rift Bats.
+- Lint and build pass.
+```
+
+CLAUDE TESTS AFTER: diff touches only the files above; both count lines match; Lab rerun at seed 101 matches the Dec 2 baseline on W1-L4 Hard (any 96%, best plan 100%W / 86%A).
+
+---
+
+## S-41: Balance numbers for the six cells still off (W1-L4 Hard included)
+
+Status: ready (run after S-40 is synced)
+Goes with: CHECKLIST Step 8 (W1-L4 Hard wave change; "Opus picks numbers for the six cells still off"), Test 27
+
+Why: Claude reran the Lab robot on eight rolls per cell (Dec 2). These six cells were more than 10 points from their "any plan wins" target. W1-L4 Hard was the biggest miss (71% of random plans won, target 49%).
+
+```
+Task S-41: change balance numbers on six level and difficulty cells. Data only. Do only this task. S-40 must already be built.
+
+Files to change: src/data/level1.ts (only the balance and countScale lines of the levels below), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: all waves, all other levels and difficulties, startCrystals, DIFFICULTIES, prices, code, words, speech, audio, the tutorial.
+
+Set exactly these values (other difficulties in each balance line stay as they are):
+1. w1-l4 (Sunless Ruins): balance hard 0.50 -> 0.63. Add countScale: { hard: 0.77 }
+2. w1-l5 (Thornking's Heart): balance hard 0.50 -> 0.48
+3. w2-l4 (Crucible Bastion): balance normal 0.37 -> 0.49. Add countScale: { normal: 0.77 }
+4. w2-l5 (The Furnace Core): balance normal 0.45 -> 0.56. Add countScale: { normal: 0.77 }
+5. w3-l1 (Dawnbreak Terrace): balance normal 0.48 -> 0.44
+6. w3-l2 (Stonewatch Pass): balance normal 0.35 -> 0.45. Add countScale: { normal: 0.77 }
+
+Add to "Mr. Scott's decisions" in BUILD.md: "Dec 2 balance (Claude, S-41): W1-L4 Hard 0.63 with countScale 0.77; W1-L5 Hard 0.48; W2-L4 Normal 0.49, W2-L5 Normal 0.56 and W3-L2 Normal 0.45, each with countScale 0.77; W3-L1 Normal 0.44. Do not change these without Claude."
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-41: six balance cells set (Claude's Dec 2 Lab check)."
+
+Done when:
+- W1-L4 Hard Wave 1 sends 3 Rift Splitters and 8 Rift Bats (was 4 and 10). W1-L4 Normal Wave 1 still sends 4 and 10.
+- W2-L4 Normal Wave 1 sends 4 Shieldbearers, 2 Forge Weavers and 8 Cinder Imps. W2-L4 Hard is unchanged.
+- The Iron Warden still comes once in W2-L5 Waves 5 and 7 on Normal.
+- In Builder Mode, the Balance Lab on these six cells (seed 101) shows about: W1-L4 Hard any 45%, best plan 90%W / 74%A; W1-L5 Hard any 49%, 100%W / 89%A; W2-L4 Normal any 78%, 100%W / 95%A; W2-L5 Normal any 47%, 100%W / 97%A; W3-L1 Normal any 59%, 100%W / 99%A; W3-L2 Normal any 65%, 100%W / 100%A.
+```
+
+CLAUDE TESTS AFTER: diff is only these six lines plus docs; spawn counts in the real engine headless; Lab cells match the numbers above. Then Mr. Scott plays W1-L4 Hard the way he did Nov 30.
+
+---
+
+## S-38: Tutorial cannot trap a student who cancels the Archer
+
+Status: tested (Test 27, passed)
 Goes with: Test 26 problem 1
 
 ```
@@ -45,7 +114,7 @@ Done when:
 
 ## S-39: Recorded voice for every word on the intel cards
 
-Status: ready
+Status: tested (Test 27, passed; Claude added the 145 new words to docs/word-ipa.json so check:audio shows 0)
 Goes with: Test 26 problem 2
 
 ```

@@ -150,7 +150,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Claude writes prompt S-36 (Dec 1): dimmed screen with one spotlighted spot, Leda voice paired with the card text, 15 steps, Basic Training removed, Teacher Mode starting level
 - [x] Mr. Scott ran and synced S-36 (093f807, Dec 2)
 - [x] Claude tests S-36: works at both screen sizes; one trap at step 8 (Test 26)
-- [ ] Mr. Scott runs S-38 (step 8 trap fix) and syncs
+- [x] Mr. Scott runs S-38 (step 8 trap fix) and syncs (e473e54); Claude tests passed (Test 27)
 
 ### Step 6. Playtest (Mr. Scott)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
@@ -160,7 +160,8 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [ ] Teacher report with a simple progress graph (Copy Teacher Note already exists; check it against the IEP note format)
 - [ ] Creature intel cards that fade audio by world (ARSENAL.md). Mr. Scott asked Dec 1 for an Intel button beside Loadout with a card per creature: prompts S-34 (button and cards) and S-35 (teacher read-aloud setting) built and synced Dec 1 (543f682, feddb6c). S-34 passed Mr. Scott's check (Dec 2). S-35 setting works, but Read all used the robot voice: no recorded clips. S-37 written to record the 13 card lines in Leda.
 - [x] Mr. Scott ran and synced S-37 (c7a3868); Claude tests passed (Test 26)
-- [ ] Mr. Scott runs S-39 (record intel card words) and syncs. Still to come: scout-then-card pop-up after a new creature's first wave, Bestiary in the pause menu, tools/check_intel.py
+- [x] Mr. Scott runs S-39 (record intel card words) and syncs (84852ed); Claude tests passed, IPA added for check:audio (Test 27)
+- [ ] Still to come: scout-then-card pop-up after a new creature's first wave, Bestiary in the pause menu, tools/check_intel.py
 
 ### Step 8. More worlds  (NEXT, Mr. Scott Nov 28; start with World 3 Level 2, Opus)
 - [x] W3-L2 Stonewatch Pass: o_e new, a_e and i_e review; word list checked (0 flags); prompt S-20 written (Nov 28)
@@ -179,9 +180,11 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Test 25b (Dec 1, Opus): ran Mr. Scott's build-only plan in the Lab. His wins were World 1, not World 2 (his correction); World 2 already stops that line at Wave 2. Any price raise drops most Hard cells below target for the 80% reader and breaks the W3-L2 Expert ceiling. Claude's call: no price change; tool stays in reserve
 - [x] Mr. Scott decided (Dec 1): World 1 Hard stays an easier warm-up for fluent readers; he only wanted to be sure build-only does not win all the way through (it does not past World 2 Wave 2)
 - [ ] Tool in reserve (Mr. Scott's idea, Nov 30): higher tower and upgrade prices on Hard and Expert. Lab says not needed now (Test 25b); recheck when Worlds 4 and up are built
-- [ ] W1-L4 Hard still too easy after S-27 (Mr. Scott flawless, no powers, Nov 30); health alone cannot fix it, needs a wave change (Opus)
+- [x] W1-L4 Hard still too easy after S-27 (Mr. Scott flawless, no powers, Nov 30); health alone cannot fix it, needs a wave change. Claude tested wave changes in the Lab: fewer, tougher creatures on Hard (Test 27)
 - [x] S-33 cancelled (Nov 30): he undid it in AI Studio before syncing. Real request: show the level on screen so screenshots say which level they are from
-- [ ] After the playtests, Opus picks numbers for the six cells still off, using several Lab rolls (BALANCE-RESULTS.md). Do not apply the Lab's suggestions
+- [x] Opus picks numbers for the six cells still off, using eight Lab rolls (Test 27, Dec 2): prompts S-40 (countScale setting) and S-41 (numbers)
+- [ ] Mr. Scott runs S-40, syncs, then S-41, syncs
+- [ ] Claude tests S-40 and S-41 (Sonnet), then Mr. Scott plays W1-L4 Hard and one changed Normal level
 - [x] (S-27 sets W3-L1 Hard to 0.30; check in his playtest) W3-L1 Hard is too hard: Mr. Scott lost in Wave 2 twice (Gale Wraiths in Wave 1), then in the Final Wave with a Rail-heavy layout (Anchor 18/20 before it), then about four more losses (7 in all, no win); the Lab agrees. In the rebalance prompt, soften Wave 1 and the Final Wave on Hard and keep the rest (Opus)
 - [ ] Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
 - [x] Mr. Scott listened through every clip (Nov 29); Claude measured start delay, cut-off ends and loudness on all 512 and wrote docs/word-ipa.json

@@ -1,5 +1,22 @@
 # Balance Lab Results
 
+## Six cells, eight rolls, wave check (December 2, 2026, Opus; prompts S-40 and S-41)
+
+Raw data: docs/balance-sweeps/2026-12-02-wave-check.txt. Tool: tools/studio-tests/wavevar.ts.
+
+Health alone could not fix W1-L4 Hard, W2-L4 Normal, W2-L5 Normal or W3-L2 Normal. Fewer, tougher creatures (counts x0.77, health raised) separates planned builds from careless ones. New setting countScale (S-40), numbers in S-41:
+
+| Cell | New | Random plans that win, 8 rolls (was) | Target |
+|---|---|---|---|
+| W1-L4 Hard | 0.63, countScale 0.77 | 51% (71%) | 49% |
+| W1-L5 Hard | 0.48 | 51% (40%) | 49% |
+| W2-L4 Normal | 0.49, countScale 0.77 | 67% (83%, 4 rolls) | 62% |
+| W2-L5 Normal | 0.56, countScale 0.77 | 58% (78%, 4 rolls) | 62% |
+| W3-L1 Normal | 0.44 | 59% (50%) | 61% |
+| W3-L2 Normal | 0.45, countScale 0.77 | 60% (87%, 4 rolls) | 61% |
+
+Mr. Scott's World 1 build-only line still wins W1-L4 Hard for a fluent reader (his Dec 1 call: World 1 Hard is a warm-up).
+
 ## Run after S-27 and S-28, and four-roll check (November 30, 2026)
 
 Studio abb7e51. Claude's check of Mr. Scott's pasted run (below).

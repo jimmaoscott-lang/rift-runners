@@ -18,3 +18,6 @@ Scripts (run with `python3 -I`, Playwright plus `/usr/bin/google-chrome`):
 
 Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word and sound choices by reading the game's React state; if a Studio update renames those, fix the script before trusting a result.
 - `lab_variant.ts`: headless Balance Lab what-if runs (Nov 28). Runs the Studio's own sim and bot on a scratch copy with a changed Cinder Imp, Cinder Imp count, balance or startCrystals. Usage is in the file header. Its baseline output matched Mr. Scott's pasted Run 2 exactly, so it can test a balance idea before any prompt is written.
+- `wavevar.ts` and `runvars.py` (Dec 2): wave what-ifs. `wavevar.ts` runs the Lab robot on one cell over several rolls with a JavaScript patch applied to the level (`L`), for example fewer creatures per group. `runvars.py LEVEL DIFF FILE` runs a list of `BAL|TAG|PATCH` lines two at a time (env `SEEDS=101,...,808`). Copy both to `/home/claude/tests/` and run from there.
+- `tutorial_cancel_check.py W H TAG` (Dec 2): S-38. Plays the Level 1 tutorial to step 8, right-clicks inside the spotlight, checks step 7 comes back, then places the Archer.
+- `intel_word_voice_check.py W H` (Dec 2): S-39. Opens Intel in Level 1 and taps every card word; reports any computer voice.
