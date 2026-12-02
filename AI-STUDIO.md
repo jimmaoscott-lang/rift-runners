@@ -7,6 +7,7 @@ You are building Rift Runners in the `jimmaoscott-lang/rift-runners-studio` repo
 | File | Why |
 |---|---|
 | `AI-STUDIO.md` | This guide |
+| `docs/STATUS.md` | One page: where the project is now |
 | `docs/STUDIO-PROMPTS.md` | Your build tasks, numbered S-01, S-02 and so on, newest at the top |
 | `docs/STUDIO-TESTS.md` | Claude's test reports on your build, with ranked problems |
 | `CHECKLIST.md` | The overall plan and Mr. Scott's decisions |
@@ -23,6 +24,7 @@ You can skip `CLAUDE.md`; it is Claude's own instructions.
 5. Report back using the prompt's "Done when" list: what you checked and anything you could not do.
 
 Rules:
+- If the S number is not in `docs/STUDIO-PROMPTS.md`, it is in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Those are finished or cancelled. Do not run them.
 - Only run a prompt when Mr. Scott names it. Never run ahead to other prompts in the file.
 - If a prompt's Status line says "tested", it is finished. Do not redo it.
 - If a prompt conflicts with something in your BUILD.md, stop and ask Mr. Scott instead of guessing.

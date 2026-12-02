@@ -1,6 +1,6 @@
 # Project Directions: Rift Runners
 
-Read this file first in every session. Then read `CHECKLIST.md` (the master plan; do the next unchecked step unless Mr. Scott says otherwise), the newest entry in `docs/SESSION-LOG.md`, and the newest test report in `docs/STUDIO-TESTS.md`.
+Read this file first in every session. Then read `docs/STATUS.md` (where we are now), `CHECKLIST.md` (the master plan; do the next unchecked step unless Mr. Scott says otherwise), the newest entry in `docs/SESSION-LOG.md`, and the newest test report in `docs/STUDIO-TESTS.md`.
 
 ## The arrangement (decided November 27, 2026)
 
@@ -29,13 +29,13 @@ Read this file first in every session. Then read `CHECKLIST.md` (the master plan
 
 **One decision record:** Mr. Scott's decisions live in a "Mr. Scott's decisions" section of the Studio repo's `BUILD.md`, which AI Studio reads every time. Every prompt that follows a new decision tells AI Studio to add it there. Claude reads that section at the start of every session and never re-flags a decided item.
 
-1. Read this file, `CHECKLIST.md`, the newest SESSION-LOG entry, the newest test report, and the "Mr. Scott's decisions" section of the Studio `BUILD.md`.
+1. Read this file, `docs/STATUS.md`, `CHECKLIST.md`, the newest SESSION-LOG entry, the newest test report, and the "Mr. Scott's decisions" section of the Studio `BUILD.md`.
 2. **Get the latest Studio build:** clone or pull `jimmaoscott-lang/rift-runners-studio` (read only), then run `npm install --legacy-peer-deps`, `npm run lint` and a build with `VITE_BASE_PATH=/rift-runners-studio/`.
 3. **Test it** the way students will meet it: serve the built `dist` folder under `/rift-runners-studio/`, play it in headless Chrome at 1366 x 768 and at 1093 x 614 (a Chromebook at 125% zoom), check the console, and play through what the last prompt changed. Keep test scripts outside the Studio folder (for example `/home/claude/tests/`).
 4. **Check the last prompt's results** against its "Done when" list. Mark it done, or write a follow-up fix prompt.
 5. **Write a ranked problem list** into `docs/STUDIO-TESTS.md` (newest at the top): what broke, why it matters for students, and how sure Claude is.
 6. **Write the next batch of prompts** (2 to 4) in `docs/STUDIO-PROMPTS.md` and give them to Mr. Scott in chat, ready to copy, in order. Test scripts are in `tools/studio-tests/`; reuse them.
-7. Update `CHECKLIST.md` and add a SESSION-LOG entry. Commit and push this repo.
+7. Update `docs/STATUS.md` and `CHECKLIST.md`, and add a SESSION-LOG entry. When files grow long, move finished prompts, old entries, old tests, old balance runs and checked-off items into `docs/archive/` (move, never delete). Commit and push this repo.
 8. End by telling him which model to start the next chat with, plus a one-line starting message.
 
 Headless testing has limits: it cannot hear audio, use a real mic, or reach the speech worker from Claude's computer. Say so in the report, and list what Mr. Scott should check by hand.
@@ -83,13 +83,15 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | Path | Contents |
 |---|---|
 | `CLAUDE.md` | These directions |
-| `CHECKLIST.md` | The master plan |
+| `CHECKLIST.md` | The master plan (open items) |
+| `docs/STATUS.md` | One page: where we are now |
+| `docs/BALANCE-RESULTS.md` | Balance targets and recent Lab runs |
+| `docs/archive/` | Finished prompts, old log entries, tests, balance runs, checklist and work orders |
 | `AI-STUDIO.md` | Guide for AI Studio: what to read, how to run a prompt, the decisions list |
 | `docs/STUDIO-PROMPTS.md` | Copy-paste prompts for AI Studio, newest at the top |
 | `docs/STUDIO-TESTS.md` | Test reports and ranked problem lists for the Studio build |
 | `docs/SESSION-LOG.md` | One entry per Claude session |
 | `docs/DESIGN.md` | Reading-instruction design and skill sequence (source of truth for word content) |
 | `docs/ARSENAL.md` | Creature and defender design notes |
-| `docs/WORK-ORDERS.md` | Older art work orders (replaced by STUDIO-PROMPTS.md) |
 | `tools/` | Decodability checker and other helpers |
 | `game/` | The frozen old build (archive) |
