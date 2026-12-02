@@ -143,8 +143,8 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 
 ### Step 5f. Rift Locks reset on every level start (Mr. Scott, Nov 30)
 - [x] Claude confirms the cause in the Studio code and writes prompt S-32 (Nov 30)
-- [ ] Mr. Scott runs S-32, checks its Done when list, and syncs
-- [ ] Claude tests S-32
+- [x] Mr. Scott runs S-32, checks its Done when list, and syncs (2a13cec, Nov 30)
+- [x] Claude checks S-32 (Dec 2, code read): only App.tsx, BUILD.md and the session log changed; locks clear for the started level only; the reset runs only when a battle starts (scene, battle or level change), so pausing, Settings and overlays cannot clear locks
 
 ### Step 5g. Level 1 spotlight tutorial, Basic Training out (Mr. Scott, Dec 1, after his first student playtest)
 - [x] Claude writes prompt S-36 (Dec 1): dimmed screen with one spotlighted spot, Leda voice paired with the card text, 15 steps, Basic Training removed, Teacher Mode starting level
@@ -157,7 +157,7 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 ### Step 7. Bring over the best of the old build (Claude describes, AI Studio builds)
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")
 - [ ] Teacher report with a simple progress graph (Copy Teacher Note already exists; check it against the IEP note format)
-- [ ] Creature intel cards that fade audio by world (ARSENAL.md). Mr. Scott asked Dec 1 for an Intel button beside Loadout with a card per creature: prompts S-34 (button and cards) and S-35 (teacher read-aloud setting) written, ready to run. Still to come: scout-then-card pop-up after a new creature's first wave, Bestiary in the pause menu, tools/check_intel.py
+- [ ] Creature intel cards that fade audio by world (ARSENAL.md). Mr. Scott asked Dec 1 for an Intel button beside Loadout with a card per creature: prompts S-34 (button and cards) and S-35 (teacher read-aloud setting) built and synced Dec 1 (543f682, feddb6c); Claude still needs to test them. Still to come: scout-then-card pop-up after a new creature's first wave, Bestiary in the pause menu, tools/check_intel.py
 
 ### Step 8. More worlds  (NEXT, Mr. Scott Nov 28; start with World 3 Level 2, Opus)
 - [x] W3-L2 Stonewatch Pass: o_e new, a_e and i_e review; word list checked (0 flags); prompt S-20 written (Nov 28)

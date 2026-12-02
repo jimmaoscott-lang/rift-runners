@@ -21,6 +21,12 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 58: December 2, 2026 (S-32 check)
+
+- S-32 was built and synced Nov 30 (2a13cec). Claude read the diff: matches the prompt, touched only allowed files. Checked off.
+- Found S-34 (Intel button and cards) and S-35 (teacher read-aloud) already synced Dec 1; marked built, still need a Claude test.
+- Next: Mr. Scott runs S-36, syncs, then a Sonnet chat tests S-34, S-35 and S-36 together.
+
 ## Session 57: December 2, 2026 (meeting outcome, checklist update)
 
 - Dec 2 meeting went well. IT had a conflict and did not attend. Mr. Scott is moving forward with Rift Runners regardless.

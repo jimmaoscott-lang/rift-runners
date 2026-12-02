@@ -133,7 +133,7 @@ CLAUDE TESTS AFTER:
 
 ## S-34: Rift Intel button beside Loadout, with a card for each creature
 
-Status: ready
+Status: built (543f682, Dec 1); Claude test pending
 Goes with: Mr. Scott's request, Dec 1 ("a thing like the loadout screen right beside it ... a card for each type"); CHECKLIST "Creature intel cards that fade audio by world"; ARSENAL.md section 2 (reading levels and audio fade, approved Nov 22)
 
 Why: students win by matching towers to creatures, but nothing in the game tells them what each creature does. The card text is the reading: short in World 1, longer by World 3, per the ARSENAL.md grade ramp. Claude checked every fact on the cards against the Studio code at 2a13cec (CREATURES in src/data/level1.ts and the creature abilities in CanvasBattleEngine.ts).
@@ -281,7 +281,7 @@ CLAUDE TESTS AFTER:
 
 ## S-35: Teacher setting "Read intel cards aloud"
 
-Status: ready (run after S-34 is built and synced)
+Status: built (feddb6c, Dec 1); Claude test pending
 Goes with: ARSENAL.md section 2 item 4 (approved Nov 22); hard rule "Every word can be heard" (intel cards are the approved exception, and this setting keeps the read-aloud accommodation)
 
 Why: students whose IEP lists read-aloud, or whose EB plan calls for it, must still get full audio on intel cards in every world.
@@ -351,7 +351,7 @@ CLAUDE TESTS AFTER:
 
 ## S-32: Rift Locks start empty every time a level starts
 
-Status: ready
+Status: tested (code read, Dec 2; built 2a13cec)
 Goes with: CHECKLIST Step 5f (Mr. Scott's request, Nov 30)
 
 Why: Rift Locks are saved per level on the device, and starting a level does not reset them. The lock bonus pays only when a lock goes from open to filled, so a replay earns no bonus. Claude confirmed this by reading the Studio code at 8656304 (not by playing it). Mr. Scott first asked for a reset after a loss, then chose a reset on every start. Only this version should be built.
