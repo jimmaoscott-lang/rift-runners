@@ -1449,3 +1449,28 @@ CLAUDE TESTS AFTER:
 - Scripted run of Level 1 still forges words, builds defenders and launches waves. No new console errors.
 - Diff check: only the files named above changed, and no localStorage key was renamed.
 - Repo still under 150 files and its size did not grow.
+
+## S-42: Bot crystal estimate and wave length estimate use countScale
+
+Status: tested (0e4519f, Dec 2, Test 29)
+Goes with: Test 28 problem 1
+
+```
+Task S-42: make two estimates respect countScale. Do only this task.
+
+Files to change: src/balance/bot.ts, src/components/RuneForgePanel.tsx, docs/SESSION-LOG.md.
+Leave alone: all level data and balance numbers, CanvasBattleEngine.ts, sim.ts, words, speech, audio, the tutorial, save data.
+
+1. In computeWaveShardsEstimate in src/balance/bot.ts, multiply the non-boss count by (level.countScale?.[difficulty] ?? 1), along with diffCfg.countMult and countPct.
+2. In estimateAverageWaveSeconds in src/components/RuneForgePanel.tsx, multiply the non-boss count by (level.countScale?.[difficulty] ?? 1), along with diffCfg.countMult.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-42: bot crystal estimate and wave length estimate now use countScale."
+
+Done when:
+- Lint and build pass.
+- Balance Lab, seed 101, shows about: W1-L4 Hard random wins 45%, best plan 90% wins / 74% Anchor; W2-L5 Normal 47%, 100% / 97%.
+```
+
+CLAUDE TESTS AFTER: diff touches only those files; those two Lab cells match; W2-L4 Normal rechecked on eight rolls.
+
+---
+

@@ -6,6 +6,13 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session 63: December 2, 2026 (Test 29: S-42, Sonnet)
+
+- S-42 passed. W2-L4 Normal on eight rolls: 69% against a 62% target. Claude's balance call: 0.51. Wrote S-43.
+- playtest_level.py now skips the Level 1 tutorial.
+- Studio repo only read.
+- Next: Mr. Scott runs S-43 and syncs, then a Sonnet chat tests it.
+
 ## Session 62: December 2, 2026 (repo cleanup)
 
 - Moved finished prompts, older log entries, tests and balance runs, and WORK-ORDERS into docs/archive/. Nothing deleted.

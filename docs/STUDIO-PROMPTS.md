@@ -5,7 +5,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 Newest at the top.
 
 Finished and cancelled prompts are in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Do not run them again.
-Archived: S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41.
+Archived: S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42.
 
 ## Template
 
@@ -23,27 +23,27 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-42: Bot crystal estimate and wave length estimate use countScale
+## S-43: World 2 Level 4 Normal a little harder
 
 Status: ready
-Goes with: Test 28 problem 1
+Goes with: Test 29 problem 1
 
 ```
-Task S-42: make two estimates respect countScale. Do only this task.
+Task S-43: change one balance number. Do only this task.
 
-Files to change: src/balance/bot.ts, src/components/RuneForgePanel.tsx, docs/SESSION-LOG.md.
-Leave alone: all level data and balance numbers, CanvasBattleEngine.ts, sim.ts, words, speech, audio, the tutorial, save data.
+Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other level and difficulty, countScale, waves, creatures, defenders, costs, the Balance Lab, words, speech, audio, the tutorial, save data.
 
-1. In computeWaveShardsEstimate in src/balance/bot.ts, multiply the non-boss count by (level.countScale?.[difficulty] ?? 1), along with diffCfg.countMult and countPct.
-2. In estimateAverageWaveSeconds in src/components/RuneForgePanel.tsx, multiply the non-boss count by (level.countScale?.[difficulty] ?? 1), along with diffCfg.countMult.
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-42: bot crystal estimate and wave length estimate now use countScale."
+1. In src/data/level1.ts, in level w2-l4, change balance.normal from 0.49 to 0.51. Keep easy 0.35, hard 0.30, expert 0.40 and countScale normal 0.77.
+2. In BUILD.md, in Mr. Scott's decisions section, where the Dec 2 balance numbers list W2-L4 Normal 0.49, change it to 0.51. If that line is not there, add: "W2-L4 Normal balance is 0.51 with countScale 0.77. (Claude, Dec 2)"
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-43: W2-L4 Normal balance 0.51."
 
 Done when:
 - Lint and build pass.
-- Balance Lab, seed 101, shows about: W1-L4 Hard random wins 45%, best plan 90% wins / 74% Anchor; W2-L5 Normal 47%, 100% / 97%.
+- Balance Lab, seed 101, W2-L4 Normal shows about: random plans win 73%, best plan 100% wins / 73% Anchor.
 ```
 
-CLAUDE TESTS AFTER: diff touches only those files; those two Lab cells match; W2-L4 Normal rechecked on eight rolls.
+CLAUDE TESTS AFTER: diff touches only those files; one balance number changed; that Lab cell matches.
 
 ---
 

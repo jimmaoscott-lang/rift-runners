@@ -6,6 +6,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 29: S-42 and W2-L4 Normal on eight rolls (December 2, 2026, Sonnet)
+
+Studio 0e4519f, read only. Lint, build and check:audio pass (657 clips, 0 problem clips).
+
+**S-42 passed.** Only bot.ts, RuneForgePanel.tsx and the session log changed. All four places that use countMult now use countScale too. Lab, seed 101: W1-L4 Hard 45% random, best plan 90% wins / 74% Anchor; W2-L5 Normal 47%, 100% / 97%. Both match. The wave length estimate was checked by reading the code.
+
+W2-L4 Normal, eight rolls (seeds 101 to 808), target 62% random plans win:
+
+| Balance | Random plans that win, average | Range | Best plan wins, lowest roll |
+|---|---|---|---|
+| 0.49 (now) | 69% | 51 to 90 | 90% |
+| 0.50 | 66% | 49 to 87 | 90% |
+| 0.51 | 63% | 46 to 85 | 100% |
+
+Ranked problems:
+1. **W2-L4 Normal is a little easy (low, eight rolls, fairly sure of direction).** 69% sits just above the Normal range of 50 to 65%. 0.51 lands on target and the best plan still wins every roll. Fix: S-43. Best plan Anchor swings by roll (73 to 100%) against a ramp target of 93%.
+
+Headless play: loads at 1366 x 768 and 1093 x 614. A scripted perfect reader played Level 1 Normal after skipping the tutorial, forged 37 words and placed 16 defenders, then lost around the Final Wave. The script never upgrades, and S-42 changes no Level 1 number (no countScale there). Console: three missing files (the traced ones are the speech health check, which the local server does not have, and the favicon) and one blocked outside connection.
+
+Test script note: playtest_level.py does not skip the Level 1 spotlight tutorial. Fixed in this session.
+
+---
+
 ## Test 28: S-40 and S-41 (December 2, 2026, Sonnet)
 
 Studio 23b671f, read only. Lint, build and check:audio pass (0 problem clips).

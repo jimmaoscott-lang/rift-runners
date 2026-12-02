@@ -14,7 +14,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 ## Do next
 
-- [ ] Mr. Scott runs S-42 and syncs; Claude tests it and rechecks W2-L4 Normal on eight rolls (Sonnet)
+- [ ] Mr. Scott runs S-43 and syncs; Claude tests it (Sonnet)
 - [ ] Mr. Scott emails IT (Dec 2): unblock the four addresses above, a student login, and a student Chromebook for testing
   - The four addresses: `jimmaoscott-lang.github.io`, `rift-runners-speech.jimmaoscott.workers.dev`, `fonts.googleapis.com`, `fonts.gstatic.com`
 

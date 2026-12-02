@@ -10,11 +10,11 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 - December 2 meeting went well. IT had a conflict and did not attend. Mr. Scott is moving forward.
 - A first student playtest (December 1) was short and very encouraging.
 - Guest login test (November 30): everything worked at school.
-- Test 28: S-40 and S-41 pass in the game. The Balance Lab's crystal estimate misses the new countScale setting.
+- Test 29: S-42 passes. World 2 Level 4 Normal is a little easy; S-43 raises it from 0.49 to 0.51.
 
 ## Do next
-1. Mr. Scott runs S-42 in AI Studio and syncs.
-2. A Sonnet chat tests S-42 and rechecks World 2 Level 4 Normal on eight rolls.
+1. Mr. Scott runs S-43 in AI Studio and syncs.
+2. A Sonnet chat tests S-43.
 3. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
 
 ## Coming up

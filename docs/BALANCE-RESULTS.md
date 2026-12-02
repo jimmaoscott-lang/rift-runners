@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W2-L4 Normal recheck after S-42 (December 2, 2026, Test 29)
+
+Eight rolls, random plans that win: 0.49 = 69%, 0.50 = 66%, 0.51 = 63% (target 62%). Best plan wins every roll at 0.51. Set by S-43.
+
 ## S-40 and S-41 check (December 2, 2026, Test 28)
 
 | Cell | Predicted | Studio 23b671f | With bot fix (test copy) |
