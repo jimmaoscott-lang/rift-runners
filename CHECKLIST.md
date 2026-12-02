@@ -40,6 +40,8 @@ Use the model listed for the step. When a step is done, check it off here and ad
   4. `fonts.gstatic.com`
 - [x] Guest login test Nov 30 (everything works at school): open the play link, Speak mode, fonts and aistudio.google.com on a school guest login; send Cameron Clark anything blocked
 - [ ] Present it as "designed to supplement reading instruction." No claims that it works yet.
+- [x] Meeting held Dec 2: went well. IT had a conflict and did not attend. Mr. Scott is moving forward with Rift Runners either way. The district asked him to build an ELL compliance tracker (a smaller SpEd Log Pro); that is a separate project.
+- [ ] Mr. Scott emails IT (Dec 2): unblock the four addresses above, a student login, and a student Chromebook for testing
 
 ## Done
 
