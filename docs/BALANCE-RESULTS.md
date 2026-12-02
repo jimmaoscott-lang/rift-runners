@@ -2,6 +2,27 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## Wave redesign, W1-L4 Hard (December 2, 2026, Opus; prompts S-46 and S-47)
+
+Raw data: docs/balance-sweeps/2026-12-02-wave-redesign-w1l4-hard.txt. Tools: tools/studio-tests/diag2.ts, diag3.ts, runv.py.
+
+Why balance alone failed: the Mega Forge (8 clean reads in a row, +115) lands before Wave 1 on about 1 roll in 6 for an 80% reader. Income before Wave 1 is about 120 without it and 280 with it. The Lab gives all 200 random plans one shared word roll, so "random plans win" swung from 11% to 91% between rolls. Without the Mega Forge most plans fell in Wave 2 however they were built. Lab seed 101 (Mr. Scott's Lab) is a lucky roll.
+
+Fix: Hard gets its own wave list. Light Waves 1 and 2, smooth ramp, heavy Wave 5, and a 6-Splitter rush closing the Final Wave. countScale removed (counts are written in), balance 0.66.
+
+| W1-L4 Hard, 8 rolls | Random plans win (target 49) | Best plan wins | Lab Anchor (target 87.5) |
+|---|---|---|---|
+| Now (0.60, countScale 0.77) | 58% (rolls 11 to 91) | 91% | 66% |
+| New list, 0.64 | 55% | 96% | 82% |
+| New list, 0.66 (S-47) | 50% | 91% (7 of 8 rolls 100%) | 78% |
+| New list, 0.68 | 42% | 95% | 82% |
+
+Seed 101 at 0.66 should read: random plans win 68%, best plan 80% wins / 75% Anchor.
+
+Same waves for every difficulty would make W1-L4 Expert far too easy (random plans win 49%, target 27%), so the list is Hard only (S-46 adds wavesByDifficulty).
+
+Lesson for the rest of the redesign: check each new list over 8 rolls and look at where random plans lose. A cell whose losses all happen in Waves 1 and 2 is decided by reading luck, not by the plan.
+
 ## Full Lab run after S-43, and W1-L4 Hard tries (December 2, 2026)
 
 Full run and W1-L4 reruns saved in `docs/balance-sweeps/2026-12-02-full-run-after-S-43.md`. Start the wave redesign from that file.

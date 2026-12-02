@@ -23,9 +23,117 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-43: World 2 Level 4 Normal a little harder
+## S-47: World 1 Level 4 Hard gets its own waves
+
+Status: ready (run after S-46)
+Goes with: CHECKLIST "Wave redesign", first cell (W1-L4 Hard, Rift Splitter)
+
+Why: on Hard, reading luck before Wave 1 decided the level. About 1 roll in 6 gets a Mega Forge (8 clean reads in a row, +115) before Wave 1; without one, most plans fell in Wave 2 no matter how they were built. The new list opens light, ramps smoothly, and ends the Final Wave with a tight Rift Splitter rush that a planned defense handles and a careless one does not. Claude tested it on the Lab robot over 8 rolls (BALANCE-RESULTS.md, Dec 2 wave redesign).
+
+```
+Task S-47: give World 1 Level 4 (Sunless Ruins) its own Hard wave list. Do only this task. S-46 must already be built.
+
+Files to change: src/data/level1.ts (level w1-l4 only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: the main waves list of w1-l4 and its Easy, Normal and Expert numbers, every other level, creatures, defenders, costs, the Balance Lab code, Intel cards, words, speech, audio, the tutorial, save data.
+
+1. In src/data/level1.ts, in level w1-l4:
+   a. Change balance.hard from 0.60 to 0.66. Keep easy 0.55, normal 0.75, expert 0.65.
+   b. Delete the line countScale: { hard: 0.77 }. (Hard counts are now written into the list below.)
+   c. Add this field, exactly:
+
+  wavesByDifficulty: {
+    hard: [
+      { hp: 1.0, groups: [
+        { type: 'splitter', count: 2, gap: 3.4 },
+        { type: 'bat', count: 5, gap: 1.1, delay: 5.5 },
+      ] },
+      { hp: 1.05, groups: [
+        { type: 'splitter', count: 3, gap: 2.9 },
+        { type: 'bramble', count: 2, gap: 2.7, delay: 5 },
+        { type: 'bat', count: 5, gap: 0.95, delay: 9.5 },
+      ] },
+      { hp: 1.3, groups: [
+        { type: 'splitter', count: 5, gap: 2.5 },
+        { type: 'bat', count: 10, gap: 0.8, delay: 4.5 },
+        { type: 'bramble', count: 5, gap: 2.3, delay: 10 },
+      ] },
+      { hp: 1.5, groups: [
+        { type: 'splitter', count: 6, gap: 2.2 },
+        { type: 'bramble', count: 6, gap: 2.05, delay: 4.5 },
+        { type: 'bat', count: 11, gap: 0.72, delay: 10 },
+      ] },
+      { hp: 2.0, groups: [
+        { type: 'splitter', count: 10, gap: 1.6 },
+        { type: 'bat', count: 16, gap: 0.65, delay: 4 },
+        { type: 'bramble', count: 9, gap: 1.85, delay: 9.5 },
+      ] },
+      { hp: 2.3, groups: [
+        { type: 'splitter', count: 10, gap: 1.8 },
+        { type: 'bramble', count: 11, gap: 1.75, delay: 3.5 },
+        { type: 'bat', count: 19, gap: 0.6, delay: 9 },
+        { type: 'splitter', count: 6, gap: 1.2, delay: 20 },
+      ] },
+    ],
+  },
+
+2. In BUILD.md, Mr. Scott's decisions: in the Dec 2 balance line, change "W1-L4 Hard 0.60 with countScale 0.77" to "W1-L4 Hard 0.66 with its own Hard waves (S-47)". Then add: "W1-L4 Hard has its own wave list: a light opening so a student without an early Mega Forge can hold, and a Rift Splitter rush at the end of the Final Wave that a planned defense handles. Do not change it without Claude. (Claude, Dec 2, S-47)"
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-47: W1-L4 Hard wave list, balance 0.66, countScale removed."
+
+Done when:
+- Lint and build pass.
+- Balance Lab, seed 101, World 1 Level 4:
+  - Easy, Normal and Expert rows are the same as before (Easy 100%W / 91%A any 98%, Normal 100%W / 87%A any 61%, Expert 100%W / 89%A any 32%).
+  - Hard, Starts at 80%: random plans win about 68%, best plan about 80% wins / 75% Anchor. Seed 101 is a lucky reading roll for this level, so these look easier than the true average; Claude judges the level from 8 rolls (random plans win 50%, Anchor about 78 to 82%).
+```
+
+CLAUDE TESTS AFTER: diff touches only w1-l4 (balance.hard, countScale gone, wavesByDifficulty.hard matches the list), BUILD.md and the log. wavevar/diag2 on the synced Studio repo reproduces seed 101 (68 / 80 / 75) and the 8-roll average.
+
+---
+
+## S-46: A level can have its own wave list for one difficulty
 
 Status: ready
+Goes with: CHECKLIST "Wave redesign" (needed by every cell in it)
+
+Why: waves are shared by all four difficulties. Changing W1-L4's waves for Hard would also make its Expert far too easy (Lab robot: random plans win 49% against a 27% target). Same idea as countScale (S-40): a level can carry one extra setting for one difficulty.
+
+```
+Task S-46: let a level have its own wave list for one difficulty. Do only this task. No level gets a new list yet, so the game must play exactly as before.
+
+Files to change: src/data/level1.ts (the LevelConfig type and one new helper only), src/game/CanvasBattleEngine.ts, src/balance/sim.ts, src/balance/bot.ts, src/components/RuneForgePanel.tsx, src/App.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every level's numbers and waves, src/data/intel.ts, creatures, defenders, costs, countScale, words, speech, audio, the tutorial, save data.
+
+1. In the LevelConfig type in src/data/level1.ts, add an optional field next to countScale:
+   // Optional wave list for one difficulty. Uses only creature types already in waves. Missing = use waves.
+   wavesByDifficulty?: Partial<Record<DifficultyId, WaveDef[]>>;
+2. In src/data/level1.ts, add and export:
+   export function getLevelWaves(level: LevelConfig, difficulty: DifficultyId): WaveDef[] {
+     return level.wavesByDifficulty?.[difficulty] ?? level.waves;
+   }
+3. Everywhere a battle, the Lab sim or the Lab bot reads level.waves, use getLevelWaves(level, difficulty) instead:
+   - CanvasBattleEngine.ts: the wave start code (regular waves, Final Wave and Bonus Surge) and totalWaves in the battle snapshot.
+   - sim.ts: startNextWave (regular and Bonus Surge) and chooseDefaultSmartSpec.
+   - bot.ts: analyzeWaveThreats (add a difficulty parameter and pass it from every caller), computeWaveShardsEstimate, each planHorizon line, the random buyWave line, and maxPlanWave in runBalanceBot.
+   - RuneForgePanel.tsx: estimateAverageWaveSeconds.
+   - App.tsx: totalWaves in the starting battle snapshot.
+4. Keep src/data/intel.ts reading level.waves. A difficulty's list may use only creature types that are already in level.waves, so the Intel cards stay correct.
+5. countScale still applies on top of a difficulty's list (leave that code as it is).
+6. In BUILD.md, Mr. Scott's decisions, add: "A level may give one difficulty its own wave list (wavesByDifficulty). It uses only creatures already in the level's main waves, so Intel cards stay right. Claude designs these lists from the Balance Lab. (Claude, Dec 2, S-46)"
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-46: wavesByDifficulty and getLevelWaves; no level uses it yet."
+
+Done when:
+- Lint and build pass.
+- No level has wavesByDifficulty yet, and battles look and play as before (wave count on the top bar is the same).
+- Balance Lab, seed 101, World 1 Level 4 Hard still shows: random plans win 58%, best plan 80% wins / 64% Anchor.
+```
+
+CLAUDE TESTS AFTER: every battle, sim and bot read of level.waves goes through getLevelWaves (grep); intel.ts unchanged; Lab numbers unchanged on a W1-L4 run.
+
+---
+
+## S-43: World 2 Level 4 Normal a little harder
+
+Status: tested (passed, Dec 2)
 Goes with: Test 29 problem 1
 
 ```

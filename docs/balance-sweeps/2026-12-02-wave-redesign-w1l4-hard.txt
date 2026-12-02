@@ -1,0 +1,30 @@
+Dec 2, 2026. Wave redesign, W1-L4 Hard. Studio b0f2905. Lab robot "Plays like Mr. Scott", Hard @ 80% reader.
+Tools: tools/studio-tests/diag2.ts (best and good plan split), diag3.ts (where random plans lose; needs the scratch bot.ts to return allEvaluated), runv.py, mk.py.
+Lab "Anchor" = average of the best plan and the 75th-percentile ("good") plan over 5 word rolls.
+Seeds below are Lab seeds (101 = Mr. Scott's Lab).
+
+Finding: the Mega Forge (8 clean reads in a row, +115) lands before Wave 1 on about 1 roll in 6 at 80%.
+Income before Wave 1: 117 to 130 without it, 266 to 294 with it. The Lab shares one word roll across all 200 random plans,
+so "random plans win" swung 11% to 91% between rolls. Without the Mega Forge most random plans lost in Wave 2 (seed 404: 112 of 200).
+Seeds 101 and 202 are lucky rolls.
+
+Baseline (0.60, countScale 0.77), 8 rolls:
+now 0.60 | any 58 | best 100w/80a | good 83w/52a | lab 91W/66A (t 87.5)
+  per roll any: 58 79 57 26 91 11 61 85
+
+Variants (6 or 8 rolls):
+A soft open (W1 2 spl/6 bat, W2 3/3/6), rest = old x0.77, countScale off
+  0.60 any 70 | lab 98W/83A ; 0.66 any 54 | lab 95W/75A
+B softer open + heavier W4 to W6
+  0.62 any 70 | lab 93W/80A ; 0.68 any 48 | lab 93W/77A  (W4 became a wall: seed 404 lost 109 of 200 there)
+C smoothed W3/W4, heavy W5/W6
+  0.66 any 48 | lab 89W/74A ; 0.70 any 37 | lab 84W/67A
+D = C plus a 6-Splitter rush (gap 1.2, delay 20) closing the Final Wave, W5 hp 2.0 with 10 Splitters  <- PICK
+  0.64 any 55 | lab 96W/82A ; 0.66 any 50 | 91W/78A ; 0.68 any 42 | lab 95W/82A
+  0.66 per roll: 101 any 68 80W/75A | 202 79 50W/43A | 303 44 100W/80A | 404 38 100W/91A | 505 64 100W/85A | 606 27 100W/91A | 707 47 100W/82A | 808 30 100W/76A
+E = D with an 8-Splitter rush, fewer bats
+  0.64 any 61 | lab ~89W/77A ; 0.68 any 47 | lab 90W/78A (seed 101 60W/57A)
+
+D at 0.66, other readers (4 rolls): 60% reader any 4, lab 48W/34A (now 0.60: any 2, 45W/26A); 100% reader any 89, 100W/100A (now: 97, 100W/98A).
+Shared waves check (D used for every difficulty, 4 rolls): Easy any 91 (t 94) ok; Normal any 80 (now 74, t 64) easier; Expert any 49 (now 27, t 27) far too easy.
+So Hard gets its own list (S-46 wavesByDifficulty, S-47 data).

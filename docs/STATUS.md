@@ -10,11 +10,11 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 - December 2 meeting went well. IT had a conflict and did not attend. Mr. Scott is moving forward.
 - A first student playtest (December 1) was short and very encouraging.
 - Guest login test (November 30): everything worked at school.
-- Test 29: S-42 passes. World 2 Level 4 Normal is a little easy; S-43 raises it from 0.49 to 0.51.
+- S-43 passed. Wave redesign started (Dec 2): W1-L4 Hard was decided by reading luck before Wave 1, so it gets its own Hard waves (S-46 adds the feature, S-47 the waves).
 
 ## Do next
-1. Mr. Scott runs S-43 in AI Studio and syncs.
-2. A Sonnet chat tests S-43.
+1. Mr. Scott runs S-46, syncs, runs S-47, syncs, then runs the Lab on W1-L4 and pastes the results to Claude.
+2. Claude checks them and writes the next level's wave prompt (W1-L2 Hard).
 3. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
 
 ## Coming up
