@@ -20,6 +20,49 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-37: Intel cards read aloud in Leda's recorded voice
+
+Status: ready
+Goes with: CHECKLIST Step 7 (Mr. Scott found the robot voice on Read all, Dec 2)
+
+Why: Read all on an intel card calls speakUI("intel-<creature id>"). No clip with that id exists in the UI manifest, so the game falls back to the browser's robot voice. Claude confirmed this in src/components/RiftIntelModal.tsx (handleReadAll) and src/lib/audio.ts (speakUI) at feddb6c. Adding the clips under those exact ids fixes it with no code change.
+
+```
+Task S-37: record the 13 intel card lines in the Leda voice. Do only this task.
+
+Files to change: public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
+Leave alone: all code, card text in src/data/intel.ts, the Intel button, the S-35 setting, word clips, cutscenes.
+
+1. Generate these clips with Leda, the same calm, clear voice as the walkthrough and hero power lines. Say exactly the text after the colon, nothing added. The id is the text before the colon.
+   intel-wisp: Rift Wisp. It is small and fast. It comes in big packs. Any tower can stop it.
+   intel-thornback: Thornback. It is slow but tough. Thorns stop some arrows. Spike Pits and Golems hit it hard.
+   intel-bramble: Bramble Stalker. It runs fast and hits hard. Frost does not slow it much. Use Ember Cannons and Archer Towers.
+   intel-bat: Rift Bat. It flies over the trail. Spike Pits and Golems can't reach it. Archer Towers shoot it down.
+   intel-splitter: Rift Splitter. When it falls, it makes two Wisps. Shock does not hurt it much. Ember Cannons burn it and the Wisps.
+   intel-brute: Ironbark Brute. It is big and slow. Bark armor blocks some harm. Hit it hard and often. A Meteor cuts through the bark.
+   intel-thornking: The Thornking. The Thornking rules the woods. Bark armor guards it. Frost slows it just a bit. Build a long line of towers. Save a Meteor for the king.
+   intel-cinderimp: Cinder Imp. Cinder Imps dash down the trail in fast swarms. Frost only slows them a little. Archer Towers and Tesla Spires catch them quickly.
+   intel-shieldbearer: Shieldbearer. Its huge shield blocks half of most tower damage. Arrows barely hurt it. The Rail Turret punches straight through the shield.
+   intel-shrieker: Rift Shrieker. Shriekers fly over the trail in armored shells. Spike Pits and Golems can't touch them. Rail Turrets pierce their armor, and Archers help.
+   intel-weaver: Forge Weaver. The Weaver heals the creatures around it. It also gives them a short shield. Fire barely burns it. Take out the Weaver first with Rail Turrets.
+   intel-ironwarden: The Iron Warden. The Iron Warden rules the Foundry. It shields nearby creatures and calls in Cinder Imps. Fire and frost barely hurt it. Rail Turrets pierce its armor. Keep fast towers ready for the Imps.
+   intel-galewraith: Gale Wraith. The Gale Wraith rides the wind. Every few seconds it dashes ahead in a burst of speed, but cold stops the dash. Shock and gravity barely hurt it. Chill it with a Frost Totem, because a cold Wraith cannot dash. Then burn it with Ember Cannons.
+2. Before recording, check each line against src/data/intel.ts and the creature names in src/data/level1.ts. If any card text or name differs, record what the game shows and note the difference in the session log.
+3. Batch the lines into as few TTS requests as you can. Add them to public/assets/audio/ui/sprite.mp3 (64 kbps mono) with entries under "en" in public/assets/audio/ui/manifest.json using those exact ids. Do not shift or change any existing clip.
+4. Run npm run check:audio (must show 0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-37: intel card Read all lines recorded in Leda."
+```
+
+Done when (Mr. Scott checks, then syncs):
+1. Turn on Teacher Mode, then "Read intel cards aloud". Open Intel in a World 3 level and press Read all on two creatures: Leda reads them, no robot voice.
+2. In a World 1 level, Read all on the Rift Wisp and the Thornking: Leda reads them.
+3. Tap a single word on a card: it still speaks. Tell Claude if a tapped word sounds robotic.
+4. Hero power and walkthrough voices sound the same as before.
+
+CLAUDE TESTS AFTER:
+- Only the UI sprite, UI manifest and session log changed; 13 new ids present; check:audio 0 problems; existing clip offsets unchanged.
+
+---
+
 ## S-36: Level 1 becomes a spotlight tutorial with voice; Basic Training goes away
 
 Status: ready, on hold (Mr. Scott runs it when he is ready; not before the Dec 2 meeting)
@@ -133,7 +176,7 @@ CLAUDE TESTS AFTER:
 
 ## S-34: Rift Intel button beside Loadout, with a card for each creature
 
-Status: built (543f682, Dec 1); Claude test pending
+Status: tested by Mr. Scott (Dec 2: good)
 Goes with: Mr. Scott's request, Dec 1 ("a thing like the loadout screen right beside it ... a card for each type"); CHECKLIST "Creature intel cards that fade audio by world"; ARSENAL.md section 2 (reading levels and audio fade, approved Nov 22)
 
 Why: students win by matching towers to creatures, but nothing in the game tells them what each creature does. The card text is the reading: short in World 1, longer by World 3, per the ARSENAL.md grade ramp. Claude checked every fact on the cards against the Studio code at 2a13cec (CREATURES in src/data/level1.ts and the creature abilities in CanvasBattleEngine.ts).
@@ -281,7 +324,7 @@ CLAUDE TESTS AFTER:
 
 ## S-35: Teacher setting "Read intel cards aloud"
 
-Status: built (feddb6c, Dec 1); Claude test pending
+Status: built (feddb6c). Setting works, but Read all used the robot voice; fixed by S-37
 Goes with: ARSENAL.md section 2 item 4 (approved Nov 22); hard rule "Every word can be heard" (intel cards are the approved exception, and this setting keeps the read-aloud accommodation)
 
 Why: students whose IEP lists read-aloud, or whose EB plan calls for it, must still get full audio on intel cards in every world.

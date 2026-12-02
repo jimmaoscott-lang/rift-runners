@@ -25,7 +25,8 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 - S-32 was built and synced Nov 30 (2a13cec). Claude read the diff: matches the prompt, touched only allowed files. Checked off.
 - Found S-34 (Intel button and cards) and S-35 (teacher read-aloud) already synced Dec 1; marked built, still need a Claude test.
-- Next: Mr. Scott runs S-36, syncs, then a Sonnet chat tests S-34, S-35 and S-36 together.
+- Mr. Scott checked S-34: good. S-35 read cards in the robot voice. Cause: Read all asks for clip ids intel-<creature> that were never recorded, so the browser voice fills in. Wrote S-37 (record 13 lines in Leda, no code change).
+- Next: Mr. Scott runs S-37 and S-36, syncing after each, then a Sonnet chat tests both.
 
 ## Session 57: December 2, 2026 (meeting outcome, checklist update)
 
