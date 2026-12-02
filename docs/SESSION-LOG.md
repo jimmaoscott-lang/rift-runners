@@ -21,6 +21,13 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 61: December 2, 2026 (Test 28: S-40 and S-41, Sonnet)
+
+- Game passes both. Lab bot crystal estimate ignores countScale; wrote S-42.
+- S-41 numbers stay.
+- Studio repo only read.
+- Next: Mr. Scott runs S-42 and syncs, then a Sonnet chat tests it.
+
 ## Session 60: December 2, 2026 (Test 27: S-38, S-39, six balance cells, Opus)
 
 - S-38 passed. S-39 passed; added 145 intel words to docs/word-ipa.json so check:audio shows 0.

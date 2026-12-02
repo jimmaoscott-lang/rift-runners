@@ -4,6 +4,35 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 28: S-40 and S-41 (December 2, 2026, Sonnet)
+
+Studio 23b671f, read only. Lint, build and check:audio pass (0 problem clips).
+
+**S-40 passed for the game.** Only the expected files changed. Both spawn lines match. Before S-41, W1-L4 Hard matched the Dec 2 baseline (any 96%, best plan 100%W / 86%A).
+
+**S-41 passed for the game.** All six settings match. Spawn counts run through the real engine code: W1-L4 Hard Wave 1 is 3 Splitters and 8 Bats (Normal 4 and 10); W2-L4 Normal Wave 1 is 4 Shieldbearers, 2 Weavers, 8 Cinder Imps; the Iron Warden comes once in W2-L5 Waves 5 and 7 on Normal.
+
+| Cell | Predicted | Studio 23b671f | With bot fix (test copy) |
+|---|---|---|---|
+| W1-L4 Hard | 45 / 90 / 74 | 52 / 100 / 83 | 45 / 90 / 74 |
+| W1-L5 Hard | 49 / 100 / 89 | 49 / 100 / 89 | not affected |
+| W2-L4 Normal | 78 / 100 / 95 | 75 / 100 / 81 | 79 / 90 / 73 |
+| W2-L5 Normal | 47 / 100 / 97 | 51 / 100 / 91 | 47 / 100 / 97 |
+| W3-L1 Normal | 59 / 100 / 99 | 59 / 100 / 99 | not affected |
+| W3-L2 Normal | 65 / 100 / 100 | 69 / 100 / 100 | 60 / 100 / 100 |
+
+Columns: random plans that win / best plan wins / Anchor left, percent, seed 101.
+
+W2-L4 and W3-L2 predictions were reproduced exactly by repeating the Dec 2 method (wave lists trimmed in the data), so the rest of the gap comes from that method.
+
+Ranked problems:
+1. **The Lab bot's kill crystal estimate ignores countScale (medium, reproduced).** computeWaveShardsEstimate in bot.ts. Claude's S-40 prompt missed it. estimateAverageWaveSeconds in RuneForgePanel.tsx also ignores it (small, code read). Fix: S-42.
+2. **W2-L4 Normal may still be easy (low, one roll).** 79% of random plans win with the fix, target 62%. Recheck on eight rolls after S-42. Numbers stay for now.
+
+Not done: no full playthrough. The screen check at 1366 x 768 and 1093 x 614 loaded, with some failed file loads in the console that were not traced.
+
+---
+
 ## Test 27: S-38, S-39 and the six balance cells (December 2, 2026, Opus)
 
 Studio 84852ed, read only. Lint and build pass. Headless Chrome at 1366 x 768 and 1093 x 614.

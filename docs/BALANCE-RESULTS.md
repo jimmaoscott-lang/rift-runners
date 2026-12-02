@@ -1,5 +1,20 @@
 # Balance Lab Results
 
+## S-40 and S-41 check (December 2, 2026, Test 28)
+
+| Cell | Predicted | Studio 23b671f | With bot fix (test copy) |
+|---|---|---|---|
+| W1-L4 Hard | 45 / 90 / 74 | 52 / 100 / 83 | 45 / 90 / 74 |
+| W1-L5 Hard | 49 / 100 / 89 | 49 / 100 / 89 | not affected |
+| W2-L4 Normal | 78 / 100 / 95 | 75 / 100 / 81 | 79 / 90 / 73 |
+| W2-L5 Normal | 47 / 100 / 97 | 51 / 100 / 91 | 47 / 100 / 97 |
+| W3-L1 Normal | 59 / 100 / 99 | 59 / 100 / 99 | not affected |
+| W3-L2 Normal | 65 / 100 / 100 | 69 / 100 / 100 | 60 / 100 / 100 |
+
+Columns: random plans that win / best plan wins / Anchor left, percent, seed 101.
+
+Keep the S-41 numbers. Recheck W2-L4 Normal after S-42.
+
 ## Six cells, eight rolls, wave check (December 2, 2026, Opus; prompts S-40 and S-41)
 
 Raw data: docs/balance-sweeps/2026-12-02-wave-check.txt. Tool: tools/studio-tests/wavevar.ts.

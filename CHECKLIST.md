@@ -185,7 +185,9 @@ Test values in the game now (not final): W3-L1 startCrystals 520, wave 1 cinderi
 - [x] Opus picks numbers for the six cells still off, using eight Lab rolls (Test 27, Dec 2): prompts S-40 (countScale setting) and S-41 (numbers)
 - [x] Mr. Scott ran and synced S-40 and S-41 (Dec 2)
 - [x] Mr. Scott played W1-L4 Hard (Dec 2): spam build with Fluent won 19/20 but needed Rally; Fluent and Steady alternating lost once (no early Golem), then won 16/20 with Rally. Keep S-41
-- [ ] Claude tests S-40 and S-41 code (Sonnet); Mr. Scott plays one changed Normal level (W2-L4, W2-L5 or W3-L2)
+- [x] Claude tests S-40 and S-41 code (Test 28, Dec 2): game passes; Lab bot estimate misses countScale, fix S-42
+- [x] Mr. Scott plays one changed Normal level (W3-L2, two wins, Dec 2; BALANCE-RESULTS.md)
+- [ ] Mr. Scott runs S-42 and syncs; Claude tests it and rechecks W2-L4 Normal on eight rolls (Sonnet)
 - [x] (S-27 sets W3-L1 Hard to 0.30; check in his playtest) W3-L1 Hard is too hard: Mr. Scott lost in Wave 2 twice (Gale Wraiths in Wave 1), then in the Final Wave with a Rail-heavy layout (Anchor 18/20 before it), then about four more losses (7 in all, no win); the Lab agrees. In the rebalance prompt, soften Wave 1 and the Final Wave on Hard and keep the rest (Opus)
 - [ ] Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
 - [x] Mr. Scott listened through every clip (Nov 29); Claude measured start delay, cut-off ends and loudness on all 512 and wrote docs/word-ipa.json

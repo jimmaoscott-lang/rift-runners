@@ -20,9 +20,33 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-40: Fewer, tougher creatures setting (countScale), code only
+## S-42: Bot crystal estimate and wave length estimate use countScale
 
 Status: ready
+Goes with: Test 28 problem 1
+
+```
+Task S-42: make two estimates respect countScale. Do only this task.
+
+Files to change: src/balance/bot.ts, src/components/RuneForgePanel.tsx, docs/SESSION-LOG.md.
+Leave alone: all level data and balance numbers, CanvasBattleEngine.ts, sim.ts, words, speech, audio, the tutorial, save data.
+
+1. In computeWaveShardsEstimate in src/balance/bot.ts, multiply the non-boss count by (level.countScale?.[difficulty] ?? 1), along with diffCfg.countMult and countPct.
+2. In estimateAverageWaveSeconds in src/components/RuneForgePanel.tsx, multiply the non-boss count by (level.countScale?.[difficulty] ?? 1), along with diffCfg.countMult.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-42: bot crystal estimate and wave length estimate now use countScale."
+
+Done when:
+- Lint and build pass.
+- Balance Lab, seed 101, shows about: W1-L4 Hard random wins 45%, best plan 90% wins / 74% Anchor; W2-L5 Normal 47%, 100% / 97%.
+```
+
+CLAUDE TESTS AFTER: diff touches only those files; those two Lab cells match; W2-L4 Normal rechecked on eight rolls.
+
+---
+
+## S-40: Fewer, tougher creatures setting (countScale), code only
+
+Status: tested (Test 28; follow-up S-42)
 Goes with: CHECKLIST Step 8 (W1-L4 Hard needs a wave change; six cells still off), Test 27
 
 Why: health alone cannot fix W1-L4 Hard, W2-L4 Normal, W2-L5 Normal or W3-L2 Normal. Raising health makes good plans lose before random plans stop winning. Claude's Lab tests (Dec 2) found that fewer creatures with more health each (about the same total health) works: a careless build lets them through, a planned build still wins. This prompt adds the setting only. Nothing changes in the game until S-41 uses it.
@@ -55,7 +79,7 @@ CLAUDE TESTS AFTER: diff touches only the files above; both count lines match; L
 
 ## S-41: Balance numbers for the six cells still off (W1-L4 Hard included)
 
-Status: ready (run after S-40 is synced)
+Status: tested (Test 28; follow-up S-42)
 Goes with: CHECKLIST Step 8 (W1-L4 Hard wave change; "Opus picks numbers for the six cells still off"), Test 27
 
 Why: Claude reran the Lab robot on eight rolls per cell (Dec 2). These six cells were more than 10 points from their "any plan wins" target. W1-L4 Hard was the biggest miss (71% of random plans won, target 49%).
