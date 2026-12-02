@@ -21,6 +21,13 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 
 ---
 
+## Session 57: December 2, 2026 (meeting outcome, checklist update)
+
+- Dec 2 meeting went well. IT had a conflict and did not attend. Mr. Scott is moving forward with Rift Runners regardless.
+- Mr. Scott emails IT today for: the four unblocks, a student login, and a student Chromebook for testing.
+- The district asked him to build an ELL compliance tracker (separate project, not in this repo).
+- Next: Mr. Scott runs S-32 and S-36 in AI Studio and syncs after each, then a Sonnet chat tests both.
+
 ## Session 56: December 1, 2026 (S-36 tutorial prompt, Opus)
 
 - Mr. Scott playtested Rift Runners with a student: the student loved it, missed words were caught and corrected, gameplay worked. Short test, very encouraging.
