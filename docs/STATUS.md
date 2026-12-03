@@ -32,7 +32,8 @@ Updated December 3, 2026 (afternoon). Keep this to one page. Replace old facts i
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
 - S-72 and S-73 passed (Test 43). Skyreach Bridge has its own waves and balance. Mr. Scott still to play it once on Normal.
 - Small cosmetic items: Loadout covers the Fire Foam Tower card at 1093 wide with Spanish on; the placement hint text is now hidden below 1536 wide.
-- Next: W3-L4 Mistveil Gorge (Opus).
+- Dec 3 playtest: foam look disappointing; Rail piercing too strong on Expert (notes at the top of STUDIO-TESTS.md). Son plays tonight.
+- Next (Opus): fix the foam look and Rail on Skyreach Bridge, then W3-L4 Mistveil Gorge.
 
 ## Coming up
 - Expert hero power work (on hold).

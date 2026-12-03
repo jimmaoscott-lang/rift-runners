@@ -6,6 +6,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Mr. Scott playtest: Skyreach Bridge (December 3, 2026, after Test 43)
+
+Expert, Fluent income every round (Builder Mode).
+
+- First game: won with 7 Anchor left without much difficulty.
+- Second game (screenshots in chat): Anchor 20/20 into the Final Wave, 18/20 at Bonus Surge. Build: one Fire Foam Tower by the Rift and Rail Turrets (piercing specialty) grouped where the first bridge meets the center spire, two more added by the Rift for Waves 6 and 7, a Tesla Spire at Bonus Surge. One leak while he tried to show the fire effect.
+- Rail piercing "wiped out everyone". Rime Hounds were never a real challenge against a Rail array.
+- Fire Foam is disappointing. He expects globs that visibly coat creatures like the Bloons glue gunner, then flames bursting out after a few seconds at full upgrade. Now it looks like creatures carry a flashlight (small orange dots). Mega Splatter shows no visible splatter. Wildfire looks "pretty bleh".
+- His son will play test tonight for a second opinion.
+
+For the next session (Opus):
+1. Foam look prompt: coating on the creature body, splat burst for Mega Splatter, delayed flames for Wildfire. Test 42 checked foam mechanics and did not judge the look well enough.
+2. Rail piercing on Expert: the straight first bridge may let one shot pass through the whole line. Compare a Rail stack plan on the Lab robot with the best plan before changing numbers. Test 43 already showed Expert best plan 100% wins and 99 Anchor.
+3. Wait for the son's result before final balance numbers.
+
+---
+
 ## Test 43: S-72 and S-73 synced (December 3, 2026, Sonnet)
 
 Both passed (Studio 5e00104 and 7204e09). Lint, build and check:audio pass (704 clips, 0 problem clips). No console errors apart from the expected offline ones.
