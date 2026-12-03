@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## Expert batch result (December 2, 2026)
+
+S-50 and S-51 passed (Studio d4e3c23). Mr. Scott's Lab, seed 101, W1-L5 Expert: random 37%, 90%W / 72%A [Y][R], exactly as predicted; seed 101 is a lucky roll there (8 rolls: 25%, 98W / 81A). Ignore its "Needs wave redesign" note. Claude ran World 2 Expert on the synced code, seed 101: W2-L1 28% 100W/81A, W2-L2 32% 100W/85A, W2-L3 27% 100W/81A, W2-L4 31% 100W/89A, W2-L5 31% 100W/81A, all as predicted.
+
 ## Wave design rules (Claude, Dec 2, from the wave redesign)
 
 Use these for every new level so it starts close to target. Then check it on the robot (tools/studio-tests: diag2.ts over 8 rolls, diag3.ts or diag5.ts to see where plans lose) before writing the prompt.

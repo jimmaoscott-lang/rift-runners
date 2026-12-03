@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-51: World 2 Expert: a fair Wave 1 (Levels 2 to 5)
 
-Status: ready (run after S-50; last of the batch, sync after it)
+Status: tested (passed Dec 2, d4e3c23: synced code seed 101 matches every prediction)
 Goes with: CHECKLIST "Wave redesign", Expert W2-L2, W2-L3, W2-L4, W2-L5
 
 Why: on Expert in World 2, most Anchor loss came in Wave 1, when Cinder Imps (fastest ground creature) arrived before any plan could have towers ready. Every plan paid it, so health could not separate good plans from careless ones. On W2-L5 a heavy Wave 1 also wiped out the best plan on 1 reading roll in 5. Fix: each level's Expert list is its main waves with only Wave 1 changed, then health goes up. Claude's 8-roll checks: W2-L2 0.53 random 27% / Lab 98W/74A; W2-L3 0.56 29% / 99W/79A; W2-L4 0.39 25% / 100W/83A; W2-L5 0.39 28% / 99W/85A (targets about 26% random, Anchor 78 to 83%).
@@ -95,7 +95,7 @@ CLAUDE TESTS AFTER: diff touches only the four balance.expert numbers, the four 
 
 ## S-50: Expert health for W1-L5 and W2-L1
 
-Status: ready (first of a two-prompt batch; no sync yet)
+Status: tested (passed Dec 2, d4e3c23: Mr. Scott's Lab W1-L5 Expert 90%W / 72%A, random 37%, as predicted)
 Goes with: CHECKLIST "Wave redesign", Expert W1-L5 and W2-L1
 
 Why: both are a little easy on Expert, and an Expert reader reads every word right, so health alone fixes them. Claude's 8-roll checks: W1-L5 0.56 random 25% (target 26), Lab 98W/81A (target 80); W2-L1 0.57 random 25%, Lab 100W/92A.

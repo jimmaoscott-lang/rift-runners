@@ -20,11 +20,11 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 ## Balance and playtests
 
-- [ ] Wave redesign (Opus): start from docs/balance-sweeps/2026-12-02-full-run-after-S-43.md. One level at a time; Claude tests each wave list on the Lab robot (8 rolls) before writing its prompt. Each level gets its own list for that one difficulty, so its other difficulties do not move.
+- [x] Wave redesign (Opus): done Dec 2 (S-46 to S-51). start from docs/balance-sweeps/2026-12-02-full-run-after-S-43.md. One level at a time; Claude tests each wave list on the Lab robot (8 rolls) before writing its prompt. Each level gets its own list for that one difficulty, so its other difficulties do not move.
   - [x] S-46 (a level can have its own wave list for one difficulty) and S-47 (W1-L4 Hard waves, 0.66): passed Dec 2
   - [x] S-48 (W1-L2 Hard waves, 0.63; BUILD.md sync rule): passed Dec 2
   - [x] S-49 (W1-L3 Expert 0.72): passed Dec 2
-  - [ ] Mr. Scott runs S-50 then S-51, syncs once, runs the Lab on W1-L5 and World 2, pastes the results (Expert W1-L5, W2-L1 health; W2-L2 to W2-L5 Expert Wave 1 lists)
+  - [x] S-50 and S-51 (Expert W1-L5, W2-L1 health; W2-L2 to W2-L5 Expert Wave 1 lists): passed Dec 2
   - W3-L1 Expert moved to the hero power item: random wins already on target (23 to 25%); only its Anchor is too high (90 to 97%)
 - [ ] Lab fix: give the 200 random plans different word rolls, so one Lab run shows the true average instead of one lucky or unlucky roll (Claude tests it on the robot first; one prompt). Mr. Scott approved Dec 2
 - [x] Wave design rules written in BALANCE-RESULTS.md (Dec 2), so new levels start on target
