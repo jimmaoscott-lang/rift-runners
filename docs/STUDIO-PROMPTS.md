@@ -23,6 +23,53 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-55: Victory finish (watch the last creature fall, earn stars, fade into the cutscene)
+
+Status: ready (run after S-54 has passed its test)
+Goes with: CHECKLIST victory finish (Mr. Scott, Nov 30)
+
+Why: when the last creature dies, the game jumps away in the same instant. The student never sees the battle end. Wanted: the last creature falls, a short celebration with stars, then a smooth fade into the victory cutscene.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-55: add a victory finish. Do only this task.
+
+Files to change: src/game/CanvasBattleEngine.ts, src/components/BattleHUD.tsx, src/App.tsx (wiring and the new phase only), src/components/CutscenePlayer.tsx (victory fade-in only), src/index.css, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance (the Balance Lab), level data, balance, waves, star thresholds, crystals, words, speech, audio files, cutscene art and narration, the tutorial, ResultsScreen, save data, and everything about losing.
+
+1. In CanvasBattleEngine.ts add a new phase 'victory'. Use it in two places in the wave completion check: (a) the Final Wave is cleared, (b) the last Bonus Surge wave is cleared. Bank the win, stars, anchor and wave bonus exactly as now, but do not show the milestone panel or call finishBattle yet.
+2. While the phase is 'victory': keep drawing and keep running effects (stepEffects) so the last death, explosions and sparks finish. Do not run stepSimulation. Clear projectiles still in the air. Clear the selected tower and build selection. Ignore battlefield clicks, hero powers, Send Wave, upgrade, sell and Start Bonus Surge. Set music to calm and play sfx('win') once (remove the second 'win' sound when the milestone panel opens). Add gold and cyan spawnBurst effects at the Anchor, except in Focus Mode or Reduced Motion.
+3. Run a victory hold timer of 1.5 real seconds (not affected by game speed; it waits while paused or while Settings is open).
+   - After the hold, if this was the Final Wave and the level has Bonus Surge waves: switch to phase 'milestone' (the existing panel).
+   - Otherwise (no Bonus Surge on this level, or the last Bonus wave was just cleared): stay in 'victory' and set a snapshot flag victoryReady = true.
+4. In BattleHUD.tsx, when phase is 'victory' and victoryReady is true, show a centered panel in the same style as the milestone panel:
+   - Three large stars. Earned stars pop in one at a time, 0.45 seconds apart, each with sfx('tap'). Stars not earned stay gray.
+   - Title: "Rift Sealed!" and, when Spanish captions are on, "¡Grieta sellada!" under it.
+   - One large button: "Continue" (Spanish captions on: "Continue · Continuar"). The panel waits for the button. No countdown.
+   - The stars shown are the same number the results screen will show.
+5. In the existing milestone panel, pop its earned stars in the same way.
+6. Fade out: pressing Continue, or "Seal the Rift & Finish Level" on the milestone panel, fades the battle screen to black over 0.6 seconds, then finishes the level the same way as now (finishBattle with a win). Block double presses. The victory cutscene then fades in from black over 0.6 seconds. The defeat cutscene is unchanged.
+7. If the Anchor falls (including during Bonus Surge), behave exactly as now: no victory finish.
+8. Reduced Motion or Focus Mode: no pop animation, no bursts, no fades. Stars appear at once. The 1.5 second hold stays.
+9. In BUILD.md, Mr. Scott's decisions, add: "Victory finish (Mr. Scott, Nov 30; Claude, S-55): after the last creature falls the battle holds 1.5 seconds, then shows stars, then fades into the victory cutscene when the student continues. No countdown."
+10. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-55: victory finish with a short hold, star celebration and fade into the victory cutscene."
+11. This is the only prompt in the batch: remind Mr. Scott to sync.
+
+Done when:
+- Lint and build pass.
+- Win a level with Bonus Surge (World 1 Level 1): you see the last creature die, about 1.5 seconds pass, then the milestone panel appears with stars popping in. "Seal the Rift & Finish Level" fades into the victory cutscene, then results with the same stars.
+- Choose Bonus Surge and clear all 3 waves: hold, star panel with Continue, fade, cutscene, results.
+- Win World 1 Level 5 (no Bonus Surge): hold, star panel with Continue, fade, cutscene, results.
+- Losing looks the same as before.
+- With Reduced Motion on, the stars and screens appear without animation.
+- Synced to GitHub.
+```
+
+CLAUDE TESTS AFTER: diff touches only the listed files; headless at 1366 x 768 and 1093 x 614, force a win with and without Bonus Surge and a finished Bonus Surge; screenshot the hold and both panels; check the win and stars save once; check a loss, Reduced Motion and the console. Mr. Scott checks by hand: sound and feel.
+
+---
+
 ## S-54: Tutorial ends with "keep reading" instead of forcing Wave 1
 
 Status: ready

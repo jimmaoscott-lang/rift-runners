@@ -21,6 +21,9 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 5. S-54 (tutorial fix): ready to run; it adds 2 voice clips, so sync right after it.
 6. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
 
+## Victory finish
+- S-55 is written. Run it after S-54 passes its test, then sync.
+
 ## Coming up
 - Expert hero power work (on hold).
 - Victory finish after a win.
