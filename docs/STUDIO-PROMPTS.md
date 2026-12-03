@@ -23,6 +23,133 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-74: Fire Foam coats creatures (look only)
+
+Status: ready
+Goes with: Mr. Scott playtest Dec 3 (foam looks like "a flashlight"); STUDIO-TESTS problem 1 of Test 44
+
+Why: Today a foamed creature shows four small dots at a fixed spot, the same size on a wisp and a brute, so it reads as a light, not foam. Mr. Scott wants foam that visibly coats the creature, like the glue in Bloons. This prompt changes only how foam looks. No numbers change, so the Balance Lab stays the same.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-74: make Fire Foam visibly coat the creatures it hits, and leave foam splats on the ground. Look only. Do only this task.
+
+Files to change: src/game/CanvasBattleEngine.ts (drawCreatureSprite foam drawing, the foam projectile hit, a new foamSplats list drawn like craters), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every number in DEFENDERS.foam, how foam slows and burns, src/balance/sim.ts, src/balance/bot.ts, every other defender and creature, waves and balance, words, speech, audio, the tutorial, the victory finish, save data.
+
+1. In drawCreatureSprite, delete the block that starts "Sticky white foam blobs while foamed" (the four small blobs and small flames). Replace it with a foam coat drawn while cr.foamTimer is above 0. Everything below is sized from the creature's drawW and drawH, so a Brute gets a big coat and a Wisp a small one. Let coat = Math.min(1, cr.foamTimer / 1.0), so the coat fades out over its last second.
+   a. Foam skin: for each creature sprite, build once and cache (a Map keyed by creature type) a cream copy of the sprite: an offscreen canvas the size of sprite.canvas, draw the sprite, then globalCompositeOperation 'source-in' and fill '#fff3dc'. Draw this copy inside the same transform as the sprite (right after the sprite's drawImage, before its ctx.restore), same rectangle, at globalAlpha 0.62 x coat. It must flip, bob and tilt with the creature.
+   b. Goo cap: over the top 45% of the body, a lumpy cream cap made of 6 overlapping circles spread across 0.85 x drawW, each radius 0.16 to 0.22 x drawW. Fill '#fff7ed', outline '#fdba74' 2 px, alpha coat.
+   c. Drips: 3 rounded drips hang from the lower edge of the cap, each 0.06 x drawW wide. Add a visual-only number to CreatureRuntime, foamAge: it counts up every frame while foamTimer is above 0 and goes back to 0 when foamTimer reaches 0. Each drip's length grows from 0.08 x drawH to 0.22 x drawH over the first 1.5 seconds of foamAge.
+   d. Two small white shine arcs on the cap.
+   e. Foam puddle: a cream ellipse under the creature's feet (drawn with the shadow, before the sprite), width 1.8 x the shadow radius, alpha 0.45 x coat.
+   f. Falling drops: every 0.35 seconds while foamed, one cream drop falls from the cap to the creature's feet (reuse pushParticle).
+   g. Reduced Motion and Focus Mode: draw the skin, cap, drips (at full length, still) and puddle. Skip the falling drops.
+   h. Wildfire Foam keeps its current small flames for now, drawn on top of the cap (S-75 replaces them).
+2. Foam splats on the ground: add a foamSplats list that works like craters (at most 18, oldest removed first, drawn on the ground layer where craters are drawn, under creatures, skipped in Focus Mode like craters). When a foam glob lands, add one splat at the landing point: an irregular blob of 7 lobes, radius 0.55 x the glob's splash radius, fill '#fff7ed' at alpha 0.75 with an orange rim '#fb923c' 2 px, life 2.5 seconds, fading over the last 1 second.
+3. In BUILD.md, Mr. Scott's decisions, add: "Fire Foam look (S-74): foam coats the creature (cream skin over the sprite, goo cap, drips, puddle) and leaves splats on the ground. Look only; numbers unchanged."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-74: Fire Foam visibly coats creatures and splats the ground (look only)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On Skyreach Bridge, a creature hit by foam looks covered in cream goo with drips, not a few dots. A big creature gets a big coat.
+3. The coat fades away about a second before the slow ends.
+4. Each glob leaves a splat on the road that fades in a couple of seconds.
+5. With Reduced Motion on, the coat still shows, without falling drops.
+
+CLAUDE TESTS AFTER: diff touches only CanvasBattleEngine.ts, BUILD.md and the log; no change to sim.ts, bot.ts or DEFENDERS; screenshots of a foamed Brute, Wisp, Rime Hound and Crag Troll at both sizes, normal and Reduced Motion; frame rate with 20 foamed creatures; Lab W3-L3 rows identical.
+
+---
+
+## S-75: Mega Splatter splats, Wildfire bursts into flame after 2 seconds
+
+Status: ready (after S-74)
+Goes with: Mr. Scott playtest Dec 3 (no visible splatter; Wildfire "pretty bleh")
+
+Why: Mega Splatter should look like one huge glob bursting over a crowd. Wildfire Foam should look like foam that catches fire: coat first, then flames burst out. That is a small rule change for Wildfire: the burn starts 2 seconds after a creature is first coated, instead of right away. Claude ran this in the Lab on Skyreach Bridge Normal and Hard: every number matched today's (the robot rarely picks Wildfire), so no balance change is needed.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-75: give Mega Splatter a big splat and make Wildfire Foam burst into flame 2 seconds after it coats a creature. Do only this task. S-74 must be done first.
+
+Files to change: src/game/CanvasBattleEngine.ts (foam projectile drawing and hit, the foam timer, drawCreatureSprite foam drawing), src/balance/sim.ts (the Wildfire burn start only), src/data/level1.ts (Wildfire desc only), src/data/ellSpanish.ts (Wildfire Spanish desc only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every number in DEFENDERS.foam, the slow, maxHits, foam length, Mega Splatter's rules, src/balance/bot.ts, every other defender and creature, waves and balance, words, speech, audio clips, the tutorial, the victory finish, save data.
+
+1. Mega Splatter (foam specialty b), look only:
+   a. Its flying glob is twice the size of the normal glob (core 16 px, glow 40 px) and wobbles as it flies.
+   b. On landing: one big splat on the ground (the S-74 foamSplats list) with radius equal to the full splash radius and 12 lobes, plus 8 thin streaks flung outward from the center. Screen shake 3. Play sound.sfx('cannon', 80).
+   c. For each creature it coats, a foam droplet flies in a short arc from the landing point to that creature over 0.25 seconds. The foam rules still apply at the moment of landing, as now; the droplets are only the look. Skip the droplets in Reduced Motion.
+2. Wildfire Foam (foam specialty a), rule change in BOTH the engine and sim.ts, exactly the same:
+   a. Use foamAge (S-74) in sim.ts too: it counts up while foamTimer is above 0 and goes back to 0 when foamTimer reaches 0. A new foam hit refreshes foamTimer but does not reset foamAge.
+   b. The burn (burnDps damage each second) applies only while foamTimer is above 0 AND foamAge is 2.0 seconds or more. burnDps stays 10.
+   c. The glob's own hit stays damage type 'fire', so a Crag Troll still stops healing as soon as it is hit. Do not change that.
+3. Wildfire look in drawCreatureSprite:
+   a. Before it lights (foamAge under 2.0): the normal cream coat from S-74 with a faint orange glow and 2 thin smoke wisps rising, so the student sees it is about to catch.
+   b. The moment it lights (foamAge crosses 2.0): a flame burst on the creature, spawnExplosion at the middle of its body, size 40, 'fire', shake 0, plus a quick orange ring.
+   c. While burning: the coat turns dark orange (draw the S-74 skin again tinted '#c2410c' at alpha 0.5), 4 to 5 flames rise from the cap, each 0.35 to 0.6 x drawH tall, flickering, with embers rising. This replaces the small flames from S-70.
+   d. Reduced Motion: still show the tint and still flames, no flicker, embers or smoke.
+4. New Wildfire text. level1.ts desc: "The foam bursts into flame 2 seconds after it lands. Burning creatures take damage, and fire stops healing." ellSpanish.ts: "La espuma estalla en llamas 2 segundos después de caer. Las criaturas en llamas reciben daño, y el fuego detiene la curación."
+5. In BUILD.md, Mr. Scott's decisions, add: "Wildfire Foam (S-75): foam bursts into flame 2 seconds after it first coats a creature; the burn waits for that, the glob's own hit still stops Regen at once. Mega Splatter shows one big splat with droplets flying to each coated creature. Claude's Lab check: no balance change."
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-75: Mega Splatter splat; Wildfire Foam bursts into flame after 2 seconds."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Mega Splatter: one huge glob, a big splat on the road, foam droplets flying onto the crowd.
+3. Wildfire Foam: creatures look coated and smoking, then about 2 seconds later burst into flames and keep burning while coated.
+4. A Crag Troll hit by Wildfire stops showing green healing sparks right away.
+5. Synced to GitHub (end of batch).
+
+CLAUDE TESTS AFTER: engine and sim foamAge and burn start match line for line; s69_71.py Wildfire timeline (no burn damage before 2.0 s, burn after; troll regen stops at hit); Mega Splatter still coats 12 of 15; Lab W3-L3 rows match docs/balance-sweeps/2026-12-03-rail-foam.md; screenshots before and after ignition.
+
+---
+
+## S-76: Rail Turret trial on Skyreach Bridge Expert (pierce weakens, each extra Rail costs more)
+
+Status: ready (independent of S-74 and S-75)
+Goes with: Mr. Scott playtest Dec 3 (Rail stack "massacres everything" on Expert); docs/balance-sweeps/2026-12-03-rail-foam.md
+
+Why: Claude tested a Rail wall on the Lab robot before changing anything. With today's numbers, six Piercing Rails and nothing else win Skyreach Bridge Expert every time. The piercing is the whole trick: with no pierce, the same wall loses by Wave 4. A higher price alone does not stop it (even 80 more per Rail, the wall still wins every time). Both ideas together do. This is a trial on Skyreach Bridge Expert only, because the whole game leans on the Piercing Rail: making the change everywhere dropped every Expert level with Rails far below target, and World 3 Level 1 Expert became unwinnable. If it feels right, Claude retunes it for every Expert level later.
+
+Lab results (8 rolls, Expert): today, Rail wall wins 100% keeping 63% of the Anchor; best plan 100% wins, 100% Anchor; random plans 26%. With this prompt (health 0.34): Rail wall wins 88% but keeps only 25% of the Anchor; best plan (3 to 4 Rails mixed with other towers) wins 100% keeping 72% (the Expert reference is 100% and 78%); random plans 1%.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-76: on World 3 Level 3 (Skyreach Bridge) Expert only, make Piercing Rail hits weaken as they pass through creatures and make each extra Rail Turret cost more. Do only this task.
+
+Files to change: src/data/level1.ts (LevelConfig, W3_LEVEL3, a new helper), src/game/CanvasBattleEngine.ts (Rail firing, building, the snapshot), src/App.tsx (bottom bar and Loadout prices), src/balance/sim.ts and src/balance/bot.ts (the same rules, so the Balance Lab matches the game), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: DEFENDERS.rail numbers, every other level and difficulty (they must play exactly as now), every other defender and creature, W3_LEVEL3 waves and its easy, normal and hard balance, words, speech, audio, the tutorial, the victory finish, save data, EXPERT_CEILING.
+
+1. In LevelConfig add an optional setting:
+   railRules?: Partial<Record<DifficultyId, { pierceFalloff: number; extraCostPerRail: number }>>;
+   In W3_LEVEL3 add: railRules: { expert: { pierceFalloff: 0.6, extraCostPerRail: 50 } },
+   and change W3_LEVEL3 balance expert from 0.35 to 0.34. Easy, normal and hard stay 0.34, 0.49, 0.31.
+2. Add a helper in level1.ts, used by the engine, sim.ts and bot.ts:
+   getDefenderBuildCost(level, difficulty, type, railsOnField) returns DEFENDERS[type].cost, except for 'rail' when level.railRules?.[difficulty] exists: DEFENDERS.rail.cost + extraCostPerRail x railsOnField (railsOnField = Rail Turrets already on the field). So on Skyreach Bridge Expert the first Rail costs 135, the second 185, the third 235. Selling a Rail lowers the next price again.
+3. Building (engine): every place that checks or charges cfg.cost for a build uses the helper. The extra cost goes into def.spent, so selling refunds 70% of what was paid. The build toast reads: "Rail Turret (185 crystals). On Expert here, each extra Rail costs 50 more." Upgrade and specialty prices do not change.
+4. Prices on screen: add the current build price for each defender to the battle snapshot, and have the bottom bar and the Loadout in App.tsx show that price (and use it for the can-afford check) instead of def.cost.
+5. Pierce (engine and sim.ts, the same): in Rail firing, today the first creature takes full damage and every creature after it takes 85%. When level.railRules?.[difficulty] exists, creature number k after the first (k = 1, 2, 3) takes Math.round(baseDmg x pierceFalloff^k): Piercing Rail 62, then 37, 22, 13. Without railRules, keep 85% exactly as now. Look: the hit flash on each later creature is smaller by the same factor, so the student can see the shot weakening.
+6. Balance Lab: sim.ts charges builds with the helper. bot.ts uses the helper wherever it estimates what a plan can afford, counting Rails already planned.
+7. In BUILD.md, Mr. Scott's decisions, add: "Rail trial (S-76, Claude, Dec 3): on Skyreach Bridge Expert only, Piercing Rail hits weaken 40% per creature (62, 37, 22, 13) and each extra Rail Turret costs 50 more crystals. Expert balance 0.34. Lab (8 rolls): Rail wall wins 88% keeping 25% Anchor; best plan 100% wins, 72% Anchor; random plans 1%. Mr. Scott and his son judge it by playing. Do not spread it to other levels without Claude."
+8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-76: Rail trial on Skyreach Bridge Expert (pierce weakens, each extra Rail costs 50 more)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Skyreach Bridge Expert: the Rail button shows 135, then 185 after one Rail is placed, 235 after two. Selling one brings the price back down.
+3. Skyreach Bridge Normal, and Stonewatch Pass Expert: Rail always shows 135.
+4. A Piercing Rail shot shows smaller hit flashes on the creatures behind the first.
+5. Balance Lab, seed 101: only the Skyreach Bridge Expert row changes; every other row matches its last run.
+6. Synced to GitHub (end of batch).
+
+CLAUDE TESTS AFTER: diff touches only the listed files; allcells.ts on every level (all rows except W3-L3 Expert identical to Test 43); diag2.ts W3-L3 Expert 0.34 over 8 rolls matches docs/balance-sweeps/2026-12-03-rail-foam.md; rail_stack.ts wall plans in the real build; headless price check on the bottom bar and Loadout at both sizes, Spanish on and off; Mr. Scott and his son play Expert.
+
+---
+
 ## S-73: Skyreach Bridge gets its own waves and balance (Rime Hounds and Spire Wyverns join the fight)
 
 Status: tested (Test 43, passed)

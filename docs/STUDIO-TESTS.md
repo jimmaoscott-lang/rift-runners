@@ -6,6 +6,26 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 44: Rail stack and Fire Foam look, Skyreach Bridge (December 3, 2026, Opus)
+
+No new Studio build (still 7204e09). Lint and build pass. Lab work on a scratch copy only; numbers in docs/balance-sweeps/2026-12-03-rail-foam.md.
+
+- Rail stack confirmed on the robot: six Piercing Rails and nothing else win Expert 8 of 8, losing Anchor only in Wave 1. With no pierce the same wall loses by Wave 4. A higher Rail price alone never stops it. Pierce weakening 40% per creature plus 50 more per extra Rail does (wall 25% wins at health 0.35, 88% with only 25% Anchor at 0.34).
+- Every winning robot plan in every Rail level uses 3 to 5 Rails. Weakening pierce game-wide dropped all six Expert levels with Rails far below target and made W3-L1 Expert unwinnable, so the fix is a Skyreach Bridge Expert trial first (S-76).
+- Fire Foam look, from the code: a foamed creature gets four fixed dots 5 to 7 px wide at mid body, the same on every creature, and no tint. That is the "flashlight". Mega Splatter has no look of its own beyond a bigger ring. Wildfire flames are 7 to 8 px tall. Fix: S-74 and S-75. Wildfire waiting 2 seconds to light changes no Lab number.
+- Not done: headless screenshots of the foam. The local test web server was refused by this session's safety check, so nothing was played in Chrome this session.
+
+Ranked problems:
+1. Rail stack wins Expert with no other plan (high confidence, Lab and Mr. Scott's play agree). Trial: S-76.
+2. Fire Foam does not look like foam (high confidence, code and Mr. Scott). S-74, S-75.
+3. Fire Foam is weak in Lab plans: no best or good plan buys it, and Mr. Scott's build with foam did worse than Rails alone (medium confidence). Watch after S-74 to S-76; retune with the son's result.
+
+Mr. Scott should check by hand: the foam coat and Wildfire after S-74 and S-75; Expert after S-76 (he and his son).
+
+Headless limits: nothing played in Chrome this session; no audio, no real mic, no speech worker.
+
+---
+
 ## Mr. Scott playtest: Skyreach Bridge (December 3, 2026, after Test 43)
 
 Expert, Fluent income every round (Builder Mode).

@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 3, 2026 (afternoon). Keep this to one page. Replace old facts instead of adding to them.
+Updated December 3, 2026 (evening). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -18,6 +18,7 @@ Updated December 3, 2026 (afternoon). Keep this to one page. Replace old facts i
 - Dec 3: S-64 to S-67 passed (Test 41): u_e and e_e speech, Skyreach Bridge words and clips, Free Placement wording, win badges.
 - Dec 3: S-68 to S-71 passed (Test 42): cub no longer passes for cube; Skyreach Bridge map; Fire Foam Tower; Rime Hound and Spire Wyvern.
 - Dec 3: S-72 and S-73 passed (Test 43).
+- Dec 3 (Test 44): Rail wall tested on the robot; wrote S-74 (foam coat look), S-75 (Mega Splatter splat, Wildfire lights after 2 seconds) and S-76 (Rail trial on Skyreach Bridge Expert).
 - Dec 3: the S-71 robot rule shifted older Lab numbers (Claude's wording). Fix: S-72. W3-L3 waves designed on the robot: S-73.
 
 ## Do next
@@ -33,7 +34,7 @@ Updated December 3, 2026 (afternoon). Keep this to one page. Replace old facts i
 - S-72 and S-73 passed (Test 43). Skyreach Bridge has its own waves and balance. Mr. Scott still to play it once on Normal.
 - Small cosmetic items: Loadout covers the Fire Foam Tower card at 1093 wide with Spanish on; the placement hint text is now hidden below 1536 wide.
 - Dec 3 playtest: foam look disappointing; Rail piercing too strong on Expert (notes at the top of STUDIO-TESTS.md). Son plays tonight.
-- Next (Opus): fix the foam look and Rail on Skyreach Bridge, then W3-L4 Mistveil Gorge.
+- Next: Mr. Scott runs S-74, S-75, S-76 and syncs once; Claude tests (Sonnet is fine); he and his son play Expert; then W3-L4 Mistveil Gorge (Opus). Its camo creatures cannot be seen by Rails without a Sentinel Lens, a natural check on Rail walls.
 
 ## Coming up
 - Expert hero power work (on hold).

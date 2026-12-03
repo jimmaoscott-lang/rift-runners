@@ -6,6 +6,13 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 44: Rail stack and foam look, December 3, 2026, Opus)
+
+- Tested the Rail wall on the Lab robot before changing numbers (rail_stack.ts, allcells_rail.ts, diag2_rail.ts, rail_knobs.py on a scratch copy). Pierce is the trick; cost alone fails; pierce weakening plus a Rail price step works. Game-wide it breaks every Expert level with Rails, so S-76 is a Skyreach Bridge Expert trial.
+- Wrote S-74 (foam coat look), S-75 (Mega Splatter splat, Wildfire lights after 2 seconds; Lab unchanged) and S-76. Data: docs/balance-sweeps/2026-12-03-rail-foam.md.
+- The local test web server was refused this session, so no Chrome screenshots.
+- Studio repo only read.
+
 ## Session (Test 42: S-68 to S-71, S-72 and S-73 design, December 3, 2026, Opus)
 
 - S-68, S-69, S-70 and S-71 passed (Studio aaab1bb, 3813bd8, 09af1f4). cub, cab, cut and hub miss in speak mode; saved mic tries unchanged. New map traced well; foam, frostproof and wyvern rules work in game and Lab alike.
