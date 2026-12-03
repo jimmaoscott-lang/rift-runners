@@ -37,6 +37,10 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [ ] Tool in reserve (Mr. Scott's idea, Nov 30): higher tower and upgrade prices on Hard and Expert. Lab says not needed now (Test 25b); recheck when Worlds 4 and up are built
 - [ ] Before release: remove Builder Mode and the dials (one prompt)
 
+## Tutorial
+
+- [ ] Mr. Scott runs S-54 (tutorial ends with "keep reading" instead of forcing Wave 1; reported Dec 2) and syncs now; Claude tests it
+
 ## Victory finish
 
 - [ ] Today a win cuts away at once, before the player sees every creature defeated. Wanted: the battle plays until the last enemy is defeated, then a congratulations moment with a visual reward such as a star rating, then a smooth transition into the cutscene. Claude checks the Studio win code and existing star rating, then writes the prompt (the cutscene pause still applies: no new cutscene art or narration)

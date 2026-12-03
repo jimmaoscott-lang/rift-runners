@@ -14,6 +14,7 @@ Sessions before December 1, the November 22 bug table and older plans are in `do
 - Notes: W2-L5 Hard Anchor stays low (75A, Cinder Imps); seed 101 is an unlucky Anchor roll for W1-L3 Normal.
 - Studio repo only read.
 - Next: Mr. Scott runs S-53 and syncs; Sonnet chat tests it with a full Lab run.
+- Mr. Scott reported the tutorial forces Wave 1 before the student can afford the upgrade it mentions. Confirmed in code (Test 33); wrote S-54.
 
 ## Session 67: December 2, 2026 (S-52 check and full Lab run, Opus)
 

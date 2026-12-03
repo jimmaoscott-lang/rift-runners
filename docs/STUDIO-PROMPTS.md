@@ -23,6 +23,43 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-54: Tutorial ends with "keep reading" instead of forcing Wave 1
+
+Status: ready
+Goes with: Mr. Scott's tutorial report (Dec 2), Test 33
+
+Why: World 1 Level 1 starts with 105 crystals. The tutorial has the student read 1 word (+12), build an Archer (60) and a Spike Pit (40), which leaves about 17. Step 10 then says the Archer can be made stronger, but an upgrade costs 145. Step 15 is the only way out and it forces Wave 1, so the student starts the first battle broke, with 7 words still left before the wave would normally come. Fix: step 10 says upgrades come later, and step 15 points at the Rune Forge, tells the student to keep reading, and ends the tutorial with a button. Wave 1 then comes the normal way (after the level's words, or when the student taps the wave button).
+
+```
+Task S-54: fix the end of the World 1 Level 1 tutorial. Do only this task.
+
+Files to change: src/data/tutorial.ts, src/components/SpotlightTutorial.tsx (button label only), public/assets/audio/tts-cache/Leda_tut_10.mp3, public/assets/audio/tts-cache/Leda_tut_15.mp3, docs/SESSION-LOG.md.
+Leave alone: steps 1 to 9 and 11 to 14, src/App.tsx tutorial advance logic, the engine (CanvasBattleEngine.ts), costs, startCrystals, balance, waves, words, speech, the Skip tutorial button, save data.
+
+1. In src/data/tutorial.ts, step tut-10: keep primaryTarget, secondaryTarget and advance ('popupThenNext'). Change the text to exactly:
+   en: "Tap your Archer Tower. Later, when you have more crystals, you can make it stronger here. You can also sell it to build somewhere else."
+   es: "Toca tu Torre de Arqueros. Más tarde, cuando tengas más cristales, puedes hacerla más fuerte aquí. También puedes venderla para construir en otro lugar."
+2. In src/data/tutorial.ts, step tut-15: change primaryTarget to { kind: 'dom', target: 'forge' } and advance to 'next'. Change the text to exactly:
+   en: "Keep reading to earn more crystals. The first wave comes after a few more words. You can also tap the wave button when you are ready."
+   es: "Sigue leyendo para ganar más cristales. La primera ola llega después de unas palabras más. También puedes tocar el botón de ola cuando estés listo."
+3. In src/components/SpotlightTutorial.tsx, on the last step only, the Next button reads "Got it" (Spanish caption mode: "Entendido"). Pressing it ends the tutorial the same way Next on the last step already does (completeTutorial). Do not change the button on other steps.
+4. Re-record Leda_tut_10.mp3 and Leda_tut_15.mp3 in Leda's voice with the new English text, the same way as the other tts-cache clips (64 kbps mono mp3), replacing the old files. No live TTS for these steps.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-54: tutorial step 10 says upgrades come later; step 15 points at the Rune Forge and ends with Got it instead of forcing Wave 1."
+6. This prompt adds audio: remind Mr. Scott to sync now.
+
+Done when:
+- Lint and build pass.
+- Play World 1 Level 1 from the start (fresh save or Teacher Mode reset). Step 10 shows and speaks the new text. Step 15 spotlights the Rune Forge, shows the new text, and the voice matches it.
+- Tapping Got it closes the tutorial. No wave starts. The wave counter shows 7 words to go (8 minus the 1 tutorial word).
+- Reading 7 more words starts Wave 1 the normal way; tapping the wave button before that starts it early.
+- Skip tutorial still works at any step.
+- Synced to GitHub (Sync now).
+```
+
+CLAUDE TESTS AFTER: diff touches only the listed files; play the tutorial headless at 1366 x 768 and 1093 x 614 through Got it; check no wave starts and the counter reads 7; read words until Wave 1 starts; check both clips exist and are new.
+
+---
+
 ## S-53: Retune 8 balance numbers (random plans win on target)
 
 Status: ready

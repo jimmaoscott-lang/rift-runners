@@ -6,7 +6,15 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
-## Test 32: retune of the 8 off-target cells (December 2, 2026, Opus)
+## Test 33: tutorial forces Wave 1 before the student can earn (December 2, 2026, Opus)
+
+Reported by Mr. Scott. Confirmed in the Studio code (2c2f9bc), no play test needed.
+
+1. **The tutorial sends a broke student into Wave 1** (high confidence). World 1 Level 1 starts with 105 crystals; after the tutorial's 1 word, Archer (60) and Spike Pit (40), about 17 are left. Step 10 promises an upgrade that costs 145. Step 15 (advance 'waveSent') has no other exit, so Wave 1 starts with 7 of its 8 words unread. A new student's first battle starts with a broken promise and an empty purse. Fix: S-54.
+
+---
+
+ retune of the 8 off-target cells (December 2, 2026, Opus)
 
 No new Studio build to test (still 2c2f9bc; lint passes). Ran the Lab robot (diag2.ts) on each of the 8 cells: a wide sweep on 4 rolls, then 3 values per cell on 8 rolls. Health alone puts every cell on target; no wave lists needed. Picks are in S-53; raw data in docs/balance-sweeps/2026-12-02-retune-8-cells.md.
 
