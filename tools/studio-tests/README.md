@@ -29,3 +29,5 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `w3l2_open.py` (Dec 2): helper. `open_level(browser, W, H, world, level, diff, reduced)` unlocks all levels through save data, opens that level and finds the engine as `window.__eng`. Reuse it for any level test.
 - `s56_58_engine.py W H TAG` (Dec 2, Test 37): W3-L2 placement grid and Spike Pit check drawn on the map (shots/s56_place_TAG.png), creature walk, armor and acid damage table, troll healing timeline, acid never hitting fliers. `s57_spec.py`: buys both Acid specialties. `s58_sparks.py`: healing sparks with and without Reduced Motion. `overlay.py`: draws a level's road and no-build boxes on its map image (edit the level name inside).
 - `w3l2_waves_s59.js`: the S-59 Stonewatch Pass wave list as a `wavevar.ts` patch.
+- `s59_61.py` (Dec 3, Test 38): screenshots of W3-L2, W3-L1 and W1-L1 at both sizes, Loadout pictures, Wave 1 and 2 scout timing.
+- `bar_check.py` (Dec 3): measures the bottom bar at both sizes, Spanish captions off and on (its in-page FIX block is the S-62 trial).

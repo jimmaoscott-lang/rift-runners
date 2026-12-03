@@ -6,6 +6,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 38: S-59, S-60, S-61 synced (December 3, 2026, Sonnet)
+
+All three passed (Studio 075aac8). The diff matches the prompts. Lint, build and check:audio pass (657 clips, 0 problem clips). No console errors from the game.
+
+- S-59: the wave list and balance match the prompt; World 3 Level 1 untouched. Wave 1 sends one Crag Troll (8 s), Wave 2 one Granite Shellback (10 s). Lab seed 101: Easy 93% random (80W / 75A), Normal 58% (100 / 92), Hard 43% (100 / 100), Expert 23% (100 / 83). 8 rolls: random plans 94 / 60 / 44 / 21, matching the design.
+- S-60: the Acid Sprayer picture shows in the build bar and the Loadout.
+- S-61: the Stonewatch Pass Rift label sits below the gate. It also moved below the gate on World 3 Level 1 and the other levels with a high Rift. That is better there too. The prompt's "World 3 Level 1 label stays put" line was Claude's mistake. World 1 Level 1 is unchanged.
+
+Ranked problems (both older than this batch):
+1. At 1093 x 614 the bottom bar scrolls sideways and Loadout and Intel are off screen (high confidence; students cannot find them; Stonewatch Pass also cuts off the Acid Sprayer card). With Spanish captions on, the bar is also slightly too wide at 1366 x 768. Fix: S-62.
+2. At 1093 x 614 on World 2 Levels 3 to 5 the Rift Anchor label runs under the Rune Forge panel (high confidence; students cannot read lives left). Fix: S-63.
+
+Mr. Scott should check by hand: play Stonewatch Pass once on Normal (map feel, troll and Shellback fairness).
+
+Headless limits: no audio, no real mic, no speech worker.
+
+---
+
 ## Test 37: S-56, S-56b, S-57, S-58 synced (December 2, 2026, Opus)
 
 All four passed (Studio 07e95c5). Each diff touches only its listed files. Lint, build and check:audio pass (657 clips, 0 problem clips). Tested headless at 1366 x 768 and 1093 x 614 with all levels unlocked (`tools/studio-tests/s56_58_engine.py`, `s58_sparks.py`, `s57_spec.py`, helper `w3l2_open.py`).

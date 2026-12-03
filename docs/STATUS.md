@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 2, 2026 (late evening). Keep this to one page. Replace old facts instead of adding to them.
+Updated December 3, 2026 (morning). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -12,7 +12,7 @@ Updated December 2, 2026 (late evening). Keep this to one page. Replace old fact
 - Guest login test (November 30): everything worked at school.
 - Wave redesign done (S-46 to S-51). Lab fix S-52 passed: random plans win now averages over 200 word rolls.
 - Victory finish (S-55) passed (Test 36).
-- S-56, S-56b, S-57, S-58 passed (Test 37). The new map made W3-L2 harder; S-59 sets new waves and numbers, tested on the robot over 8 rolls.
+- S-56, S-56b, S-57, S-58 passed (Test 37). The new map made W3-L2 harder; S-59 to S-61 passed (Test 38); Stonewatch Pass numbers are on target.
 
 ## Do next
 1. Wave redesign is done (S-46 to S-51, all passed Dec 2).
@@ -24,9 +24,8 @@ Updated December 2, 2026 (late evening). Keep this to one page. Replace old fact
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
-- Next batch, in order, sync once at the end: S-59 (W3-L2 waves and balance 0.20 / 0.44 / 0.28 / 0.30), S-60 (Acid Sprayer button picture), S-61 (Rift label below the Rift near the top edge).
-- Then Claude tests the batch and starts W3-L3 Skyreach Bridge (word lists first, then map, Fire Foam Tower, two creatures).
-- New W3-L2 Expert lands inside the old reference (21% random plans win, best plan 100%, Anchor 84%).
+- Next batch, in order, sync once at the end: S-62 (Loadout and Intel stay on screen), S-63 (Rift Anchor label stays on screen).
+- Then Claude tests the batch and starts W3-L3 Skyreach Bridge (word lists first, then map, Fire Foam Tower, two creatures; Opus).
 
 ## Coming up
 - Expert hero power work (on hold).

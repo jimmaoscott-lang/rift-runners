@@ -5,7 +5,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 Newest at the top.
 
 Finished and cancelled prompts are in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Do not run them again.
-Archived: S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42.
+Archived: S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61.
 
 ## Template
 
@@ -23,290 +23,65 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-59: Stonewatch Pass waves and balance (Crag Troll and Granite Shellback join the fight)
+## S-62: Loadout and Intel always on screen (Chromebook at 125% zoom)
 
 Status: ready (run first in this batch)
-Goes with: CHECKLIST "Stonewatch Pass rebuild", Test 37, docs/WORLD3-PLAN.md
+Goes with: Test 38 problem 1
 
-Why: the new map made Stonewatch Pass harder (Expert went from about 20% of random plans winning to 0% with the old waves). This gives the level its own waves with the two new creatures and sets new health numbers. Claude tested this exact list on the Lab robot over 8 rolls.
+Why: at 1093 x 614 the bottom bar is too wide. Loadout and Intel sit off the right edge until a student swipes the bar sideways, so most students will never find them.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-59: give World 3 Level 2 (Stonewatch Pass) its own wave list and new balance numbers. Do only this task.
+Task S-62: keep the Loadout and Intel buttons on screen at 1093 x 614. Do only this task.
 
-Files to change: src/data/level1.ts (W3_LEVEL2 only: waves, balance, enemiesSummary), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: W3_LEVEL1 (including W3_LEVEL1.waves, which W3_LEVEL2 copies today), every other level, countScale, startCrystals, waveEvery, words, runes, the map, every creature and defender number, the Balance Lab code, EXPERT_CEILING, speech, audio, the tutorial, the victory finish, save data.
+Files to change: src/App.tsx (the bottom defender bar footer only), docs/SESSION-LOG.md.
+Leave alone: what every button does, the tutorial steps and data-tut names, the Loadout and Intel pop-ups, the engine, the top bar, the Rune Forge, save data.
 
-1. In W3_LEVEL2 replace "waves: W3_LEVEL1.waves" with its own list. Exactly these 7 waves (gap and delay in seconds; a group with no delay starts at 0):
-   Wave 1, hp 1.12: shieldbearer 4 gap 2.7; galewraith 4 gap 2.1 delay 3.5; cragtroll 1 gap 1 delay 8; cinderimp 4 gap 0.72 delay 11.
-   Wave 2, hp 1.3: galewraith 6 gap 1.75; shrieker 4 gap 1.85 delay 3; shieldbearer 5 gap 2.4 delay 6.5; shellback 1 gap 1 delay 10; cinderimp 8 gap 0.6 delay 13.
-   Wave 3, hp 1.5: galewraith 8 gap 1.5; weaver 4 gap 3 delay 2.5; shrieker 6 gap 1.55 delay 5.5; cragtroll 2 gap 3 delay 8; splitter 5 gap 2.2 delay 10.
-   Wave 4, hp 1.74: shieldbearer 6 gap 1.95; shellback 3 gap 2.6 delay 2.5; galewraith 9 gap 1.35 delay 4.5; weaver 4 gap 2.7 delay 7; shrieker 7 gap 1.4 delay 9; cinderimp 10 gap 0.5 delay 12.
-   Wave 5, hp 2.0: galewraith 10 gap 1.2; shellback 4 gap 2.4 delay 2.2; cragtroll 3 gap 2.6 delay 5; weaver 5 gap 2.5 delay 7.5; shrieker 8 gap 1.3 delay 9.5; brute 3 gap 2.8 delay 12; splitter 5 gap 2 delay 14.
-   Wave 6, hp 2.28: galewraith 12 gap 1.1; shieldbearer 8 gap 1.7 delay 2; shellback 5 gap 2.2 delay 4.5; weaver 6 gap 2.3 delay 7; shrieker 9 gap 1.2 delay 9; cragtroll 4 gap 2.2 delay 11.5; cinderimp 12 gap 0.44 delay 14.5.
-   Wave 7, hp 2.55: galewraith 12 gap 1; shellback 6 gap 2 delay 2; shieldbearer 8 gap 1.6 delay 4; weaver 6 gap 2.1 delay 6.5; shrieker 10 gap 1.12 delay 8.5; brute 4 gap 2.35 delay 11; cinderimp 12 gap 0.4 delay 14; cragtroll 6 gap 1.1 delay 20.
-   Write them in the same format as the other levels' waves ({ hp, groups: [{ type, count, gap, delay }] }), in this order.
-2. Set W3_LEVEL2.balance to { easy: 0.20, normal: 0.44, hard: 0.28, expert: 0.30 }. countScale stays { normal: 0.77 }.
-3. Set W3_LEVEL2.enemiesSummary to: "Crag Trolls, Granite Shellbacks, Gale Wraiths, Shieldbearers, Rift Shriekers, Forge Weavers, Cinder Imps, Rift Splitters, and Ironbark Brutes"
-4. In BUILD.md, Mr. Scott's decisions, add: "Stonewatch Pass (W3-L2) has its own waves (S-59): a Crag Troll scouts alone in Wave 1, a Granite Shellback in Wave 2, and Wave 7 closes with a Crag Troll rush. Balance easy 0.20, normal 0.44, hard 0.28, expert 0.30 (Claude, Dec 2). The new Expert lands in the EXPERT_CEILING range. Do not change them without Claude."
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-59: Stonewatch Pass waves with Crag Trolls and Granite Shellbacks; balance 0.20, 0.44, 0.28, 0.30."
+1. Move the Loadout button out of the scrolling area. Only the defender cards scroll sideways (give that area min-w-0 and overflow-x-auto, and keep data-tut="defender-bar" on it). Loadout and Intel sit right after it with shrink-0, so they never scroll away. Give the left group min-w-0.
+2. The placement hint on the right ("Tap a defender to place") shows only at xl width and up (hidden xl:flex instead of hidden lg:flex).
+3. Below xl width, make the defender cards a little tighter: px-1.5 instead of px-2.5, gap-1 inside each card, gap-1.5 between cards. At xl and up they look as they do now.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-62: Loadout and Intel stay on screen on small Chromebook windows."
 
 Done when:
 - Lint and build pass.
-- World 3 Level 1 waves and numbers are unchanged.
-- Stonewatch Pass Wave 1 sends one Crag Troll by itself after the first creatures, and Wave 2 sends one Granite Shellback by itself.
-- Balance Lab, seed 101, Plays like Mr. Scott, W3-L2: Easy random plans about 93% (that seed is an unlucky roll for the Lab's own plan, about 80W / 75A); Normal about 58%, 100W / 92A; Hard about 43%, 100W / 100A; Expert about 23%, 100W / 83A. Within 5 points is fine.
+- At 1093 x 614 on Stonewatch Pass, all six defender cards, Loadout and Intel are fully visible with Spanish captions off.
+- With Spanish captions on, Loadout and Intel are still fully visible; only the defender cards scroll.
+- At 1366 x 768 the bar looks as before, with the hint on the right.
+- The Level 1 tutorial still spotlights the defender buttons and Intel correctly.
 ```
 
-CLAUDE TESTS AFTER: diff touches only W3_LEVEL2 fields, BUILD.md and the log; dump W3_LEVEL2 and compare to this list; W3_LEVEL1 waves byte-for-byte the same; allcells on w3-l2 seed 101 and 8 rolls on Hard and Expert; headless play to Wave 2 on Normal to see the two scouts walk the switchbacks.
+CLAUDE TESTS AFTER: tools/studio-tests/bar_check.py at both sizes, Spanish on and off; tutorial_end_check.py.
 
 ---
 
-## S-60: Acid Sprayer picture on its button (build bar and Loadout)
+## S-63: Rift Anchor count stays on screen
 
-Status: ready (run second; sync once after S-61)
-Goes with: Test 37 problem 1
+Status: ready (run second; then sync)
+Goes with: Test 38 problem 2
 
-Why: every defender button shows its picture except the Acid Sprayer, which shows an empty purple square. The picture list in App.tsx names each defender by hand and S-57 did not touch that file.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-60: the Acid Sprayer button shows an empty square instead of its picture. Do only this task.
-
-File to change: src/App.tsx (the setDefenderThumbs call inside loadGameSprites().then, about line 532), docs/SESSION-LOG.md.
-Leave alone: everything else, including the sprites, the engine and the Balance Lab.
-
-1. Today setDefenderThumbs lists archer, spike, golem, frost, ember, tesla, rail and gravity by hand. Build the object from ALL_DEFENDER_ORDER instead: for each defender id, if bank.sprites[id] exists, use bank.sprites[id].dataUrl. That way every future defender gets its picture without another change here. Import ALL_DEFENDER_ORDER from src/data/level1.ts if App.tsx does not already.
-2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-60: defender button pictures come from ALL_DEFENDER_ORDER (Acid Sprayer picture fixed)."
-
-Done when:
-- Lint and build pass.
-- On Stonewatch Pass the Acid Sprayer button in the build bar and in the Loadout shows the green tank picture.
-- Every other defender button looks the same as before.
-```
-
-CLAUDE TESTS AFTER: screenshot of the build bar and Loadout on W3-L2 at both sizes; every button has a picture.
-
----
-
-## S-61: Rift label moves below the Rift when it is near the top edge
-
-Status: ready (run third; then sync)
-Goes with: Test 37 problem 2
-
-Why: on Stonewatch Pass the Rift sits near the top of the map. Its label ("The Rift · wave incoming") is drawn above it, so on a Chromebook (1093 x 614) it slides under the Pause and Stop buttons.
+Why: at 1093 x 614 on World 2 Levels 3 to 5 the "Rift Anchor 20/20" label runs under the Rune Forge panel, so students cannot read how many lives are left.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-61: keep the Rift label clear of the top buttons. Do only this task.
+Task S-63: keep the battlefield labels fully on screen. Do only this task.
 
-File to change: src/game/CanvasBattleEngine.ts (drawLandmarkBadges only), docs/SESSION-LOG.md.
-Leave alone: everything else, including the Rift Anchor label, the map data and the Balance Lab.
+File to change: src/game/CanvasBattleEngine.ts (drawWorldPill only), docs/SESSION-LOG.md.
+Leave alone: everything else, including the camera, handleResize, the map data and the S-61 rule for the Rift label.
 
-1. In drawLandmarkBadges the Rift pill is drawn at (riftPos.x + 28, riftPos.y - 62). If riftPos.y - 62 is less than 130 (world pixels), draw it at (riftPos.x + 28, riftPos.y + 74) instead, below the Rift. Every level whose Rift is lower on the map keeps the label where it is now.
-2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-61: Rift label moves below the Rift when the Rift is near the top edge."
-3. Remind Mr. Scott to sync now (end of the S-59 to S-61 batch).
+1. In drawWorldPill, after the pill width w is measured, keep the pill's center x inside the visible battlefield: no less than this.screenToWorld(0, 0).x + w / 2 + 8 and no more than this.screenToWorld(this.viewW, 0).x - w / 2 - 8. Use that x for both the pill and its text. A label that already fits does not move.
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-63: battlefield labels stay inside the visible map."
+3. Remind Mr. Scott to sync now (end of the S-62 and S-63 batch).
 
 Done when:
 - Lint and build pass.
-- On Stonewatch Pass the Rift label sits just below the Rift gate and does not touch the top buttons at 1366 x 768 or 1093 x 614.
-- On World 3 Level 1 and World 1 Level 1 the Rift label is where it was.
+- At 1093 x 614 on World 2 Levels 3, 4 and 5, the whole "Rift Anchor 20/20" label and the whole Rift label are readable.
+- On World 3 Level 1 at 1366 x 768 the labels are where they were.
 - Synced to GitHub.
 ```
 
-CLAUDE TESTS AFTER: screenshots of W3-L2, W3-L1 and W1-L1 at both sizes.
-
----
-
-## S-56b: Balance Lab robot spots for the new Stonewatch map
-
-Status: tested (passed Dec 2, Test 37)
-Goes with: S-56. Mr. Scott ran S-56 before step 5 (the robot spots) was added to it.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-56b: one small Balance Lab fix that goes with S-56. Do only this task.
-
-File to change: src/balance/bot.ts (one condition), docs/SESSION-LOG.md.
-Leave alone: everything else, including the new Stonewatch Pass map from S-56 and EXPERT_CEILING.
-
-1. In src/balance/bot.ts, augmentSpotsForMrScott uses MR_SCOTT_W3_EXACT_SPOTS when level.id is 'w3-l1' or 'w3-l2'. Those are Mr. Scott's tower spots on the Dawnbreak Terrace map, and Stonewatch Pass now has its own map. Change the condition to 'w3-l1' only.
-2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-56b: Lab robot uses the Dawnbreak tower spots on W3-L1 only."
-3. Remind Mr. Scott to sync now (this sync also carries S-56).
-
-Done when:
-- Lint and build pass.
-- The Balance Lab runs W3-L1 and W3-L2 with no errors.
-- Synced to GitHub.
-```
-
-CLAUDE TESTS AFTER: tested together with S-56.
-
----
-
-## S-57: Acid Sprayer (new defender for Stonewatch Pass)
-
-Status: tested (passed Dec 2, Test 37; button picture fixed in S-60)
-Goes with: docs/WORLD3-PLAN.md (Stonewatch Pass), Mr. Scott approved the plan (Dec 2)
-
-Why: Stonewatch Pass gets one new defender. The Acid Sprayer does little damage but strips armor for a few seconds, so other towers hit at full power. In S-58 its acid also stops the Crag Troll from healing.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-57: add a new defender, the Acid Sprayer, unlocked in World 3 Level 2 (Stonewatch Pass). Do only this task.
-
-Files to change: src/data/level1.ts (DefenderType, DEFENDERS, ALL_DEFENDER_ORDER, W3_LEVEL2.defenders), src/game/CanvasBattleEngine.ts (firing, the new damage type, drawing), src/balance/sim.ts and src/balance/bot.ts (the same rules, so the Balance Lab matches the game), src/game/sprites.ts (new sprite), one new sprite image in src/assets/images, src/data/ellSpanish.ts (Spanish name and descriptions), BattleHUD.tsx only if a defender list there needs the new type, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every other defender and creature, every level's waves and balance numbers, W3_LEVEL1 and every level before Stonewatch Pass, words, speech, audio clips, the tutorial, the victory finish, save data, EXPERT_CEILING.
-
-1. Add DefenderType 'acid', named "Acid Sprayer", shortName "Acid", kind 'tower'. Add it to the end of ALL_DEFENDER_ORDER.
-   desc: "Sprays acid that melts armor for a few seconds, so your other towers hit at full power. Ground creatures only."
-2. Numbers (these are starting numbers; Claude retunes them after testing):
-   - cost 115, up [80, 120]
-   - Level 1: dmg 6, range 5.0, rate 1.2, splash 1.6, armorShred 2.5
-   - Level 2: dmg 8, range 5.4, rate 1.3, splash 1.8, armorShred 3.0
-   - Level 3: dmg 11, range 5.8, rate 1.4, splash 2.0, armorShred 3.5
-   - Specialty a, "Caustic Cloud", cost 175: dmg 12, range 6.2, rate 1.4, splash 2.8, armorShred 4.0. desc: "A wide burst of acid that melts the armor of a whole pack."
-   - Specialty b, "Melt Jet", cost 175: dmg 34, range 6.4, rate 1.1, no splash (one target), armorShred 6.0. desc: "A focused stream that melts one big creature's armor for a long time."
-3. How it fires: like the Ember Cannon's lobbed shell (copy that code path), with these differences:
-   - It never targets flying creatures.
-   - A new damage type 'acid'. Acid damage ignores armor and has no resist.
-   - Every creature in the splash gets armorShred for the listed seconds (use the existing armorShredTimer, the same one Rail Shatter Coil uses).
-   - Also set a new creature timer, corrodeTimer, to the same seconds (in CreatureRuntime in the engine and in sim.ts). Count it down like armorShredTimer. Nothing reads it yet; S-58 uses it to stop healing.
-   - Look: a bright green glob and a green splash. A corroded creature gets a faint green drip or tint while corrodeTimer is above 0. No effect in Focus Mode or Reduced Motion beyond the tint.
-4. Sprite: a 1:1 hand-inked sprite on a pure white background, matching the other World 3 towers: a squat stone and brass tank with a nozzle on a swivel, green glowing liquid in glass panels. Under 120 KB. Use the same sprite for all levels of the tower, the way the other towers do.
-5. Unlock: add 'acid' to the end of W3_LEVEL2.defenders. No other level gets it yet.
-6. Spanish (ellSpanish.ts): nameEs "Rociador de Ácido", descEs "Rocía ácido que derrite la armadura por unos segundos, para que tus otras torres hagan daño completo. Solo criaturas de tierra." Specialty a: "Nube Cáustica", "Una ráfaga amplia de ácido que derrite la armadura de todo un grupo." Specialty b: "Chorro Derretidor", "Un chorro concentrado que derrite la armadura de una criatura grande por mucho tiempo."
-7. Balance Lab: sim.ts plays the Acid Sprayer exactly like the game (same targeting, splash, shred, corrodeTimer, no fliers). In bot.ts, random plans may pick it whenever the level offers it. The counter-aware buyer treats it as a counter for armored creatures (armor 0.3 or more), the same way it treats the Rail Turret.
-8. In BUILD.md, Mr. Scott's decisions, add: "Acid Sprayer (S-57): World 3 Level 2's new defender. Acid damage ignores armor, never hits fliers, strips armor (armorShredTimer) and sets corrodeTimer. Starting numbers; Claude tunes them. One new defender and two new creatures in every new level (Mr. Scott, Dec 2)."
-9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-57: Acid Sprayer added to Stonewatch Pass."
-10. This prompt adds art: remind Mr. Scott to sync now.
-
-Done when:
-- Lint and build pass.
-- Stonewatch Pass shows the Acid Sprayer in the Loadout; World 3 Level 1 and earlier levels do not.
-- It fires green globs at ground creatures only and never at fliers.
-- Creatures it hits show the green tint, and an Archer then hits a Shieldbearer for clearly more damage while the tint lasts.
-- Both specialties can be bought and work.
-- Spanish captions show the Spanish name and description.
-- The Balance Lab runs W3-L2 on all four difficulties with no errors.
-- Synced to GitHub.
-```
-
-CLAUDE TESTS AFTER: diff touches only the listed files; headless: place an Acid Sprayer, force-spawn Shieldbearers and Shriekers, check no shots at fliers, armorShredTimer and corrodeTimer set, damage with and without shred; compare the game and the Lab sim on one fixed wave; sprite size and white keying; Spanish text.
-
----
-
-## S-58: Crag Troll and Granite Shellback (new creatures for Stonewatch Pass)
-
-Status: tested (passed Dec 2, Test 37)
-Goes with: docs/WORLD3-PLAN.md (Stonewatch Pass)
-
-Why: Stonewatch Pass gets two new creatures that need the right defenders. The Crag Troll heals unless fire or acid stops it. The Granite Shellback has a thick stone shell that acid or the Rail Turret breaks. This prompt adds them to the game and the Lab with Intel cards. They do not go into any wave yet; S-59 does that after Claude tests the waves on the Lab robot.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-58: add two new creatures, the Crag Troll and the Granite Shellback. Do only this task. Do not put them in any wave yet.
-
-Files to change: src/data/level1.ts (CreatureType, CreatureDef, CREATURES), src/game/CanvasBattleEngine.ts (regen and burn timer, drawing), src/balance/sim.ts and src/balance/bot.ts (same rules), src/game/sprites.ts (two new sprites), two new sprite images in src/assets/images, src/data/intel.ts (two cards), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every existing creature and defender, every level's waves and balance numbers, words, speech, audio clips, the tutorial, the victory finish, save data, EXPERT_CEILING.
-
-1. Add to CreatureDef an optional field regen (share of max health healed per second).
-2. Add to CreatureRuntime (engine and sim.ts) a burnTimer. Any hit with damageType 'fire' sets burnTimer to 2.0 seconds. Count it down every frame.
-3. Regen rule (engine and sim.ts, same code): a creature with regen heals regen x maxHp x dt each frame, never above maxHp, unless corrodeTimer > 0 (acid, from S-57) or burnTimer > 0. While it is healing, show small green plus sparks rising from it (none in Focus Mode or Reduced Motion). While corroded or burning, no sparks.
-4. Crag Troll: id 'cragtroll', name "Crag Troll", hp 210, speed 1.0, anchor 3, shards 6, hit 16, size 1.22, armor 0.15, slowResist 0.2, regen 0.06.
-   Sprite: a hulking mossy mountain troll with gray stone skin and a club made of rock, hand-inked, 1:1 on pure white, facing the same way as the other walking creatures. Under 120 KB.
-5. Granite Shellback: id 'shellback', name "Granite Shellback", hp 240, speed 0.85, anchor 3, shards 7, hit 18, size 1.2, armor 0.6, fireResist 0.4, electricResist 0.3, slowResist 0.3, gravityResist 0.6.
-   Sprite: a low, wide beast like a giant armadillo or tortoise whose shell is cracked gray granite with glowing purple rift veins, hand-inked, 1:1 on pure white, same facing. Under 120 KB.
-6. Intel cards in src/data/intel.ts (exact text):
-   cragtroll:
-     does: "The Crag Troll heals itself very fast. If you only hit it a little, it will be fine again in a few seconds."
-     beats: "Fire and acid stop the healing, so spray it with an Acid Sprayer or burn it with an Ember Cannon first."
-     esDoes: "El Crag Troll se cura muy rápido. Si solo lo golpeas un poco, en unos segundos estará bien otra vez."
-     esBeats: "El fuego y el ácido detienen la curación, así que rocíalo con un Acid Sprayer o quémalo con un Ember Cannon primero."
-   shellback:
-     does: "This creature wears a thick stone shell. Arrows, fire and lightning barely scratch it."
-     beats: "Acid melts the shell, so every tower hits it at full power. A Rail Turret can also punch right through it."
-     esDoes: "Esta criatura lleva un caparazón grueso de piedra. Las flechas, el fuego y los rayos casi no le hacen daño."
-     esBeats: "El ácido derrite el caparazón, así que todas las torres le hacen daño completo. Una Rail Turret también lo atraviesa."
-   World 3 cards use tap-a-word audio. Every word on these cards must play in Leda's voice when tapped. If a word has no clip yet, record it in Leda's voice and run npm run check:audio (0 problem clips).
-7. Balance Lab: sim.ts heals and burns exactly like the game. In bot.ts the counter-aware buyer treats a level with regen creatures as needing fire or acid, and a level with armor 0.5 or more as needing acid or rail.
-8. In BUILD.md, Mr. Scott's decisions, add: "Crag Troll (regen 6% a second, stopped by fire or acid for 2 seconds after a hit) and Granite Shellback (armor 0.6, resists fire, shock and gravity) are Stonewatch Pass's new creatures (S-58). Starting numbers; Claude tunes them and places them in waves (S-59)."
-9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-58: Crag Troll and Granite Shellback added (not in waves yet)."
-10. This prompt adds art and audio: remind Mr. Scott to sync now.
-
-Done when:
-- Lint and build pass, and npm run check:audio shows 0 problem clips.
-- No level's waves changed: every level plays exactly as before.
-- In Teacher Mode, the Intel card text is correct for both creatures, and every word on the cards plays in Leda's voice when tapped.
-- Both sprites show on a clean background (no white box).
-- The Balance Lab runs W3-L2 with no errors.
-- Synced to GitHub.
-```
-
-CLAUDE TESTS AFTER: diff touches only the listed files; headless: force-spawn each creature on Stonewatch Pass, check troll healing on and off with Ember and Acid hits, sparks off in Reduced Motion, Shellback damage from Archer, Rail and Acid-then-Archer; game and Lab sim heal the same on one fixed setup; word clips on the cards; then design the S-59 waves on the Lab robot over 8 rolls.
-
----
-
-## S-56: Stonewatch Pass gets its own map (switchbacks down the pass)
-
-Status: tested (passed Dec 2, Test 37)
-Goes with: docs/WORLD3-PLAN.md (Stonewatch Pass), Mr. Scott (Dec 2: "I don't like the repeat map")
-
-Why: World 3 Level 2 reuses the Dawnbreak Terrace map from Level 1. This prompt gives it its own map only. Waves, creatures, words and balance stay as they are for now; new creatures, a new defender and new waves come in later prompts.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-56: give World 3 Level 2 (Stonewatch Pass) its own battlefield map. Do only this task.
-
-Files to change: src/data/level1.ts (W3_LEVEL2 map fields only), src/game/sprites.ts (the 'w3-l2' map entry only), src/balance/bot.ts (one condition, step 5), one new image in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: W3_LEVEL1 and its map, every other level, W3_LEVEL2 waves, balance, countScale, words, runes, cutscenes, creatures, defenders, speech, audio, the tutorial, the victory finish, save data, and the Balance Lab code. Do not change EXPERT_CEILING in src/balance/labTypes.ts: it keeps the old Stonewatch Pass numbers (100% win, 78% Anchor) as the Expert reference.
-
-1. Make a new battlefield image: src/assets/images/map_w3_l2_stonewatch_pass_<id>.jpg, 1400 x 782, JPG, under 300 KB.
-   Style: the same World 3 look as map_w3_l1_dawnbreak_terrace (2.5D top-down hand-inked illustration, sunlit alpine terraces, pale cobblestone road the same width as Dawnbreak, clouds past the cliff edges). Open buildable grass, no painted tower pads.
-   Layout (positions are fractions of width and height, measured from the top left):
-   - The purple rift swirls inside the arch of a ruined stone watchtower gate at the upper right (about 0.84, 0.15).
-   - The road leaves the gate heading left along a cliff ledge (about y 0.20), to a tight hairpin turn on the left side (about x 0.21, y 0.33).
-   - It runs back right across a wide grassy terrace (about y 0.43), to a second tight hairpin on the right side (about x 0.77, y 0.56).
-   - It turns left and down through a narrow rocky gorge between two tall carved stone watchtowers (about x 0.56 to 0.66, y 0.62 to 0.67).
-   - It crosses a short stone arch bridge over a misty chasm (about x 0.48, y 0.72 to 0.78).
-   - It ends at the Rift Anchor (tall carved dark stone obelisk with a glowing cyan runic orb, on a round stone platform) at the lower center (about 0.47, 0.85).
-   - The grass inside both hairpins is open and wide enough for several towers.
-   - Keep the bottom-left corner (left 28 percent, bottom 18 percent) plain grass or cliff with no road, so the Rift Locks bar stays clear.
-   - No text, labels or UI in the image.
-2. In src/game/sprites.ts point 'w3-l2' at the new image. 'w3-l1' stays on the Dawnbreak image.
-3. In W3_LEVEL2 (src/data/level1.ts) give the level its own map fields instead of copying W3_LEVEL1:
-   - pathUv: trace the center line of the painted road from the rift gate to the Anchor platform, 18 to 26 points, so creatures walk on the road.
-   - riftUv at the gate arch, campUv on the Anchor platform, wardenUv on open ground just right of the Anchor.
-   - riverUv: [].
-   - noBuildPolys: the cliff drops and cloud edges, the watchtower gate, both gorge walls and the two watchtowers, and the chasm under the bridge. Label each one. Towers may still go on all open grass, including inside both hairpins.
-   - backdropImage: the new image.
-   - description: "Wind-carved watchtowers guard the switchbacks of Stonewatch Pass. Build inside the hairpin turns to cover two roads at once while you master silent-e long o (o_e) and keep your a_e and i_e skills sharp."
-4. Trail defenders (Spike Pit, Golem, Gravity Snare) must still snap to the road, including on the bridge and in the gorge. The existing rule stays: no trail defenders in the first quarter of the trail.
-5. In src/balance/bot.ts, augmentSpotsForMrScott uses MR_SCOTT_W3_EXACT_SPOTS for both 'w3-l1' and 'w3-l2'. Those spots are Mr. Scott's tower spots on the Dawnbreak map. Change the condition so they apply to 'w3-l1' only. Change nothing else in the Balance Lab.
-6. In BUILD.md, Mr. Scott's decisions, add: "Every level has its own map; no reused maps (Mr. Scott, Dec 2). Stonewatch Pass (W3-L2) map: switchbacks down the pass, two hairpins, a gorge and a bridge (S-56). EXPERT_CEILING keeps the old Stonewatch Pass numbers (100% win, 78% Anchor) as the Expert reference."
-7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-56: Stonewatch Pass has its own switchback map; waves and balance unchanged."
-8. This prompt adds art: remind Mr. Scott to sync now.
-
-Done when:
-- Lint and build pass.
-- World 3 Level 2 shows the new switchback map; World 3 Level 1 still shows Dawnbreak Terrace.
-- Creatures walk on the painted road the whole way, from the gate to the Anchor.
-- Towers cannot be placed on cliffs, the gorge walls, the watchtowers or the chasm; they can be placed inside both hairpins.
-- Spike Pits snap onto the bridge and the gorge road.
-- Nothing important sits under the Rift Locks bar in the bottom-left corner.
-- The image is under 300 KB.
-- Balance Lab: Expert ceiling still reads W3-L2, 100% win, 78% Anchor. The Lab runs W3-L2 without errors.
-- Synced to GitHub.
-```
-
-CLAUDE TESTS AFTER: diff touches only the listed files; overlay pathUv and noBuildPolys on the image at 1366 x 768 and 1093 x 614 and check the road match; force-spawn creatures and watch them walk it; try tower and trail placement on every no-build area and both hairpins; full Lab run on W3-L2 (all four difficulties, 8 rolls) to see how far the new map moves balance before S-59. Mr. Scott checks by hand: does the map look good and feel different from Level 1.
+CLAUDE TESTS AFTER: screenshots of W2-L3, W2-L4, W2-L5 and W3-L1 at both sizes.
 
 ---
 

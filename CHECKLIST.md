@@ -56,7 +56,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] S-57 Acid Sprayer: passed Dec 2, Test 37 (button picture missing; S-60)
   - [x] S-58 Crag Troll (Regen) and Granite Shellback: passed Dec 2, Test 37
   - [x] S-59 waves and balance designed on the robot over 8 rolls (Dec 2)
-  - [ ] Mr. Scott runs S-59, S-60 (Acid button picture), S-61 (Rift label), then syncs once; Claude tests the batch
+  - [x] S-59, S-60, S-61: passed Dec 3, Test 38
+  - [ ] Mr. Scott runs S-62 (Loadout and Intel on screen) and S-63 (Anchor label), then syncs once; Claude tests the batch
   - [ ] Mr. Scott plays Stonewatch Pass once on Normal: does the map feel different, and do the troll and Shellback feel fair
 - [ ] Chromebook speed check (when the student Chromebook arrives): play Stonewatch Pass Expert into Wave 6 or 7 and watch for choppy movement or slow word taps; if choppy, try Reduced Motion; if still choppy, Claude writes a Low graphics teacher setting (turns off creature tints and extra effects)
 - [ ] W3-L3 Skyreach Bridge: u_e and e_e, Fire Foam Tower, Rime Hound, Spire Wyvern

@@ -6,6 +6,13 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 38: S-59 to S-61, December 3, 2026, Sonnet)
+
+- S-59, S-60, S-61 passed (Studio 075aac8). Lab numbers match the design.
+- Found at 1093 x 614: Loadout and Intel off screen; Rift Anchor label cut off on World 2 Levels 3 to 5. Wrote S-62 and S-63. Added tools/studio-tests/s59_61.py and bar_check.py.
+- Studio repo only read.
+- Next: Mr. Scott runs S-62 and S-63 and syncs once; Claude tests, then W3-L3 word lists (Opus).
+
 ## Session (Test 37: S-56 to S-58, S-59 design, December 2, 2026, Opus)
 
 - S-56, S-56b, S-57, S-58 passed (Studio 07e95c5). Added test scripts (w3l2_open.py helper, s56_58_engine.py, s57_spec.py, s58_sparks.py, overlay.py).
