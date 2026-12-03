@@ -50,15 +50,16 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, Dec 2).
 
 - [ ] World 4: design maps with multiple rift openings. Multiple rift openings (more than one creature entrance) are fine, saved for World 4 (Mr. Scott, Dec 2). Worlds 1 to 3, including the new W3-L2 map, keep one rift opening.
-- [ ] Mr. Scott answers the plan questions (defender picks, camo, map wishes)
+- [x] Mr. Scott approved the plan (Dec 2), plus a Flamethrower for the World 3 boss level
 - [ ] Stonewatch Pass rebuild (W3-L2), Expert stays at the old reference
   - [ ] S-56 new map (ready; sync now); Claude tests and runs the Lab on the new map
-  - [ ] S-57 Acid Sprayer (after plan OK)
-  - [ ] S-58 Crag Troll (Regen) and Granite Shellback (after plan OK)
+  - [ ] S-57 Acid Sprayer (ready; sync now)
+  - [ ] S-58 Crag Troll (Regen) and Granite Shellback (ready; sync now)
   - [ ] S-59 waves and balance, designed on the robot over 8 rolls
 - [ ] W3-L3 Skyreach Bridge: u_e and e_e, Fire Foam Tower, Rime Hound, Spire Wyvern
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram
 - [ ] W3-L5 The Silver Crown: mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
+- [ ] W3 boss level: Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
 
 - [x] Fire foam tower placed in W3-L3 (plan, Dec 2); final numbers set on the robot before its prompt
 - [ ] Claude picks the reading skills for World 3 Levels 2 to 5 and Worlds 4 to 8 from DESIGN.md, writes the word lists, and checks them before AI Studio builds each level (Opus)

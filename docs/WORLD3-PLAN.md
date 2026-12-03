@@ -1,6 +1,6 @@
 # World 3 Plan: Levels 2 to 5 (The Silver Spires)
 
-Written December 2, 2026 (Claude, Opus). Status: **waiting for Mr. Scott's OK** on the defenders, creatures and map ideas. Reading content is Claude's call (DESIGN.md) and is final once the word lists pass `word_check.py`.
+Written December 2, 2026 (Claude, Opus). Status: **approved by Mr. Scott (Dec 2)** as written, plus a flamethrower defender for the World 3 boss level. Reading content is Claude's call (DESIGN.md) and is final once the word lists pass `word_check.py`.
 
 ## What Mr. Scott asked for (Dec 2)
 
@@ -55,10 +55,10 @@ Why it plays differently: a tower placed inside a hairpin can reach two legs of 
 | | |
 |---|---|
 | Kind | Tower, ground creatures only |
-| What it does | Short-range spray that splashes a few creatures. Low damage, but sprayed creatures are **corroded** for a few seconds: their armor is cut in half and they cannot heal. |
+| What it does | Short-range spray that splashes a few creatures. Low damage, but sprayed creatures are **corroded** for a few seconds: their armor is stripped (the same armor crack as Rail Shatter Coil) and they cannot heal. |
 | Why now | Both new creatures need it or a costly answer. It is the first defender that helps other towers instead of just doing damage. |
 | Starting numbers (Claude tunes on the robot) | Cost 115. Damage 6, range 5.0, rate 1.2, splash 1.6, corrode 2.5 s. Upgrades 80 and 120. |
-| Specialty A: Caustic Fog | Leaves a green cloud on the road for 3 seconds that corrodes everything walking through. |
+| Specialty A: Caustic Cloud | A wide burst that corrodes a whole pack. |
 | Specialty B: Melt Jet | One target, longer corrode (5 s), more damage. For the big armored ones. |
 
 Engine note: the Studio game already has `armorShred` (Rail Shatter Coil, Gravity Singularity Well). Corrode reuses it and adds "stops healing".
@@ -87,7 +87,7 @@ Intel card drafts (grade 4, tap-a-word audio):
 | S-58 | Crag Troll (Regen) and Granite Shellback: game, Lab sim, sprites, intel cards. Not placed in any wave yet. | Sync now (art) |
 | S-59 | W3-L2 waves and the four balance numbers (Claude designs them on the robot after S-56 to S-58 are synced). | Batch sync |
 
-S-56 is written and ready. S-57 to S-59 get written after Mr. Scott OKs this plan, and S-59 after Claude runs the robot on the synced build.
+S-56, S-57 and S-58 are written and ready. S-59 gets written after Claude runs the robot on the synced build.
 
 ---
 
@@ -131,7 +131,11 @@ Signature rush: Mist Stalkers.
 - **Storm Hawk** (flying, fast 2.8, low health, flocks of 8 to 10). Counter: Flak, Tesla.
 - **Ice Gargoyle** (flying, armor 0.5, health 260). Counter: Flak or Rail (Acid sprays the ground only). No new mechanic.
 
-Signature rush: Storm Hawk flock. This is the last regular level of World 3; a boss level is not planned yet.
+Signature rush: Storm Hawk flock. This is the last regular level of World 3.
+
+## World 3 Boss level
+
+**New defender: Flamethrower** (Mr. Scott, Dec 2). Short-range cone of fire that burns packs and stops Regen. The boss creature and its map get planned after Level 5 is built.
 
 ---
 
@@ -141,9 +145,9 @@ Each level needs: 1 map (1400 x 782 JPG, under 300 KB), 1 defender sprite set, 2
 
 By Level 5 the student owns 12 defenders. The Loadout already handles more than 6 (Nov 28 decision), so nothing new is needed there.
 
-## Questions for Mr. Scott (game feel)
+## Mr. Scott's answers (Dec 2)
 
-1. Stonewatch Pass defender: Acid Sprayer (Claude's pick), or something else?
-2. Fire Foam Tower in Level 3 as planned on Nov 29?
-3. Camo creatures and the Sentinel Lens in Level 4: yes?
-4. Anything you want on the new maps (a landmark, a weather effect)?
+1. Acid Sprayer for Stonewatch Pass: yes.
+2. Fire Foam Tower in Level 3: yes.
+3. Camo creatures and the Sentinel Lens in Level 4: yes.
+4. Flamethrower ("flame guy") as the new defender in the World 3 boss level.

@@ -23,9 +23,9 @@ Updated December 2, 2026 (evening). Keep this to one page. Replace old facts ins
 6. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
 
 ## World 3
-- Mr. Scott answers the 4 questions at the end of `docs/WORLD3-PLAN.md`.
-- S-56 (Stonewatch Pass map) is ready. Sync now after it.
-- Then S-57 (Acid Sprayer), S-58 (Crag Troll, Granite Shellback), S-59 (waves and balance).
+- Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
+- Ready to run in order, syncing after each: S-56 (Stonewatch map), S-57 (Acid Sprayer), S-58 (Crag Troll, Granite Shellback).
+- Then Claude tests, runs the Lab, and writes S-59 (waves and balance).
 - Old W3-L2 Expert stays the Expert reference (100% win, 78% Anchor, about 20% random plans win).
 
 ## Coming up

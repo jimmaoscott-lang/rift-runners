@@ -23,6 +23,111 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-57: Acid Sprayer (new defender for Stonewatch Pass)
+
+Status: ready (run after S-56 is synced)
+Goes with: docs/WORLD3-PLAN.md (Stonewatch Pass), Mr. Scott approved the plan (Dec 2)
+
+Why: Stonewatch Pass gets one new defender. The Acid Sprayer does little damage but strips armor for a few seconds, so other towers hit at full power. In S-58 its acid also stops the Crag Troll from healing.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-57: add a new defender, the Acid Sprayer, unlocked in World 3 Level 2 (Stonewatch Pass). Do only this task.
+
+Files to change: src/data/level1.ts (DefenderType, DEFENDERS, ALL_DEFENDER_ORDER, W3_LEVEL2.defenders), src/game/CanvasBattleEngine.ts (firing, the new damage type, drawing), src/balance/sim.ts and src/balance/bot.ts (the same rules, so the Balance Lab matches the game), src/game/sprites.ts (new sprite), one new sprite image in src/assets/images, src/data/ellSpanish.ts (Spanish name and descriptions), BattleHUD.tsx only if a defender list there needs the new type, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other defender and creature, every level's waves and balance numbers, W3_LEVEL1 and every level before Stonewatch Pass, words, speech, audio clips, the tutorial, the victory finish, save data, EXPERT_CEILING.
+
+1. Add DefenderType 'acid', named "Acid Sprayer", shortName "Acid", kind 'tower'. Add it to the end of ALL_DEFENDER_ORDER.
+   desc: "Sprays acid that melts armor for a few seconds, so your other towers hit at full power. Ground creatures only."
+2. Numbers (these are starting numbers; Claude retunes them after testing):
+   - cost 115, up [80, 120]
+   - Level 1: dmg 6, range 5.0, rate 1.2, splash 1.6, armorShred 2.5
+   - Level 2: dmg 8, range 5.4, rate 1.3, splash 1.8, armorShred 3.0
+   - Level 3: dmg 11, range 5.8, rate 1.4, splash 2.0, armorShred 3.5
+   - Specialty a, "Caustic Cloud", cost 175: dmg 12, range 6.2, rate 1.4, splash 2.8, armorShred 4.0. desc: "A wide burst of acid that melts the armor of a whole pack."
+   - Specialty b, "Melt Jet", cost 175: dmg 34, range 6.4, rate 1.1, no splash (one target), armorShred 6.0. desc: "A focused stream that melts one big creature's armor for a long time."
+3. How it fires: like the Ember Cannon's lobbed shell (copy that code path), with these differences:
+   - It never targets flying creatures.
+   - A new damage type 'acid'. Acid damage ignores armor and has no resist.
+   - Every creature in the splash gets armorShred for the listed seconds (use the existing armorShredTimer, the same one Rail Shatter Coil uses).
+   - Also set a new creature timer, corrodeTimer, to the same seconds (in CreatureRuntime in the engine and in sim.ts). Count it down like armorShredTimer. Nothing reads it yet; S-58 uses it to stop healing.
+   - Look: a bright green glob and a green splash. A corroded creature gets a faint green drip or tint while corrodeTimer is above 0. No effect in Focus Mode or Reduced Motion beyond the tint.
+4. Sprite: a 1:1 hand-inked sprite on a pure white background, matching the other World 3 towers: a squat stone and brass tank with a nozzle on a swivel, green glowing liquid in glass panels. Under 120 KB. Use the same sprite for all levels of the tower, the way the other towers do.
+5. Unlock: add 'acid' to the end of W3_LEVEL2.defenders. No other level gets it yet.
+6. Spanish (ellSpanish.ts): nameEs "Rociador de Ácido", descEs "Rocía ácido que derrite la armadura por unos segundos, para que tus otras torres hagan daño completo. Solo criaturas de tierra." Specialty a: "Nube Cáustica", "Una ráfaga amplia de ácido que derrite la armadura de todo un grupo." Specialty b: "Chorro Derretidor", "Un chorro concentrado que derrite la armadura de una criatura grande por mucho tiempo."
+7. Balance Lab: sim.ts plays the Acid Sprayer exactly like the game (same targeting, splash, shred, corrodeTimer, no fliers). In bot.ts, random plans may pick it whenever the level offers it. The counter-aware buyer treats it as a counter for armored creatures (armor 0.3 or more), the same way it treats the Rail Turret.
+8. In BUILD.md, Mr. Scott's decisions, add: "Acid Sprayer (S-57): World 3 Level 2's new defender. Acid damage ignores armor, never hits fliers, strips armor (armorShredTimer) and sets corrodeTimer. Starting numbers; Claude tunes them. One new defender and two new creatures in every new level (Mr. Scott, Dec 2)."
+9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-57: Acid Sprayer added to Stonewatch Pass."
+10. This prompt adds art: remind Mr. Scott to sync now.
+
+Done when:
+- Lint and build pass.
+- Stonewatch Pass shows the Acid Sprayer in the Loadout; World 3 Level 1 and earlier levels do not.
+- It fires green globs at ground creatures only and never at fliers.
+- Creatures it hits show the green tint, and an Archer then hits a Shieldbearer for clearly more damage while the tint lasts.
+- Both specialties can be bought and work.
+- Spanish captions show the Spanish name and description.
+- The Balance Lab runs W3-L2 on all four difficulties with no errors.
+- Synced to GitHub.
+```
+
+CLAUDE TESTS AFTER: diff touches only the listed files; headless: place an Acid Sprayer, force-spawn Shieldbearers and Shriekers, check no shots at fliers, armorShredTimer and corrodeTimer set, damage with and without shred; compare the game and the Lab sim on one fixed wave; sprite size and white keying; Spanish text.
+
+---
+
+## S-58: Crag Troll and Granite Shellback (new creatures for Stonewatch Pass)
+
+Status: ready (run after S-57; sync at the end of this batch)
+Goes with: docs/WORLD3-PLAN.md (Stonewatch Pass)
+
+Why: Stonewatch Pass gets two new creatures that need the right defenders. The Crag Troll heals unless fire or acid stops it. The Granite Shellback has a thick stone shell that acid or the Rail Turret breaks. This prompt adds them to the game and the Lab with Intel cards. They do not go into any wave yet; S-59 does that after Claude tests the waves on the Lab robot.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-58: add two new creatures, the Crag Troll and the Granite Shellback. Do only this task. Do not put them in any wave yet.
+
+Files to change: src/data/level1.ts (CreatureType, CreatureDef, CREATURES), src/game/CanvasBattleEngine.ts (regen and burn timer, drawing), src/balance/sim.ts and src/balance/bot.ts (same rules), src/game/sprites.ts (two new sprites), two new sprite images in src/assets/images, src/data/intel.ts (two cards), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every existing creature and defender, every level's waves and balance numbers, words, speech, audio clips, the tutorial, the victory finish, save data, EXPERT_CEILING.
+
+1. Add to CreatureDef an optional field regen (share of max health healed per second).
+2. Add to CreatureRuntime (engine and sim.ts) a burnTimer. Any hit with damageType 'fire' sets burnTimer to 2.0 seconds. Count it down every frame.
+3. Regen rule (engine and sim.ts, same code): a creature with regen heals regen x maxHp x dt each frame, never above maxHp, unless corrodeTimer > 0 (acid, from S-57) or burnTimer > 0. While it is healing, show small green plus sparks rising from it (none in Focus Mode or Reduced Motion). While corroded or burning, no sparks.
+4. Crag Troll: id 'cragtroll', name "Crag Troll", hp 210, speed 1.0, anchor 3, shards 6, hit 16, size 1.22, armor 0.15, slowResist 0.2, regen 0.06.
+   Sprite: a hulking mossy mountain troll with gray stone skin and a club made of rock, hand-inked, 1:1 on pure white, facing the same way as the other walking creatures. Under 120 KB.
+5. Granite Shellback: id 'shellback', name "Granite Shellback", hp 240, speed 0.85, anchor 3, shards 7, hit 18, size 1.2, armor 0.6, fireResist 0.4, electricResist 0.3, slowResist 0.3, gravityResist 0.6.
+   Sprite: a low, wide beast like a giant armadillo or tortoise whose shell is cracked gray granite with glowing purple rift veins, hand-inked, 1:1 on pure white, same facing. Under 120 KB.
+6. Intel cards in src/data/intel.ts (exact text):
+   cragtroll:
+     does: "The Crag Troll heals itself very fast. If you only hit it a little, it will be fine again in a few seconds."
+     beats: "Fire and acid stop the healing, so spray it with an Acid Sprayer or burn it with an Ember Cannon first."
+     esDoes: "El Crag Troll se cura muy rápido. Si solo lo golpeas un poco, en unos segundos estará bien otra vez."
+     esBeats: "El fuego y el ácido detienen la curación, así que rocíalo con un Acid Sprayer o quémalo con un Ember Cannon primero."
+   shellback:
+     does: "This creature wears a thick stone shell. Arrows, fire and lightning barely scratch it."
+     beats: "Acid melts the shell, so every tower hits it at full power. A Rail Turret can also punch right through it."
+     esDoes: "Esta criatura lleva un caparazón grueso de piedra. Las flechas, el fuego y los rayos casi no le hacen daño."
+     esBeats: "El ácido derrite el caparazón, así que todas las torres le hacen daño completo. Una Rail Turret también lo atraviesa."
+   World 3 cards use tap-a-word audio. Every word on these cards must play in Leda's voice when tapped. If a word has no clip yet, record it in Leda's voice and run npm run check:audio (0 problem clips).
+7. Balance Lab: sim.ts heals and burns exactly like the game. In bot.ts the counter-aware buyer treats a level with regen creatures as needing fire or acid, and a level with armor 0.5 or more as needing acid or rail.
+8. In BUILD.md, Mr. Scott's decisions, add: "Crag Troll (regen 6% a second, stopped by fire or acid for 2 seconds after a hit) and Granite Shellback (armor 0.6, resists fire, shock and gravity) are Stonewatch Pass's new creatures (S-58). Starting numbers; Claude tunes them and places them in waves (S-59)."
+9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-58: Crag Troll and Granite Shellback added (not in waves yet)."
+10. This prompt adds art and audio: remind Mr. Scott to sync now.
+
+Done when:
+- Lint and build pass, and npm run check:audio shows 0 problem clips.
+- No level's waves changed: every level plays exactly as before.
+- In Teacher Mode, the Intel card text is correct for both creatures, and every word on the cards plays in Leda's voice when tapped.
+- Both sprites show on a clean background (no white box).
+- The Balance Lab runs W3-L2 with no errors.
+- Synced to GitHub.
+```
+
+CLAUDE TESTS AFTER: diff touches only the listed files; headless: force-spawn each creature on Stonewatch Pass, check troll healing on and off with Ember and Acid hits, sparks off in Reduced Motion, Shellback damage from Archer, Rail and Acid-then-Archer; game and Lab sim heal the same on one fixed setup; word clips on the cards; then design the S-59 waves on the Lab robot over 8 rolls.
+
+---
+
 ## S-56: Stonewatch Pass gets its own map (switchbacks down the pass)
 
 Status: ready
@@ -35,7 +140,7 @@ PASTE INTO AI STUDIO:
 ```
 Task S-56: give World 3 Level 2 (Stonewatch Pass) its own battlefield map. Do only this task.
 
-Files to change: src/data/level1.ts (W3_LEVEL2 map fields only), src/game/sprites.ts (the 'w3-l2' map entry only), one new image in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
+Files to change: src/data/level1.ts (W3_LEVEL2 map fields only), src/game/sprites.ts (the 'w3-l2' map entry only), src/balance/bot.ts (one condition, step 5), one new image in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
 Leave alone: W3_LEVEL1 and its map, every other level, W3_LEVEL2 waves, balance, countScale, words, runes, cutscenes, creatures, defenders, speech, audio, the tutorial, the victory finish, save data, and the Balance Lab code. Do not change EXPERT_CEILING in src/balance/labTypes.ts: it keeps the old Stonewatch Pass numbers (100% win, 78% Anchor) as the Expert reference.
 
 1. Make a new battlefield image: src/assets/images/map_w3_l2_stonewatch_pass_<id>.jpg, 1400 x 782, JPG, under 300 KB.
@@ -59,9 +164,10 @@ Leave alone: W3_LEVEL1 and its map, every other level, W3_LEVEL2 waves, balance,
    - backdropImage: the new image.
    - description: "Wind-carved watchtowers guard the switchbacks of Stonewatch Pass. Build inside the hairpin turns to cover two roads at once while you master silent-e long o (o_e) and keep your a_e and i_e skills sharp."
 4. Trail defenders (Spike Pit, Golem, Gravity Snare) must still snap to the road, including on the bridge and in the gorge. The existing rule stays: no trail defenders in the first quarter of the trail.
-5. In BUILD.md, Mr. Scott's decisions, add: "Every level has its own map; no reused maps (Mr. Scott, Dec 2). Stonewatch Pass (W3-L2) map: switchbacks down the pass, two hairpins, a gorge and a bridge (S-56). EXPERT_CEILING keeps the old Stonewatch Pass numbers (100% win, 78% Anchor) as the Expert reference."
-6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-56: Stonewatch Pass has its own switchback map; waves and balance unchanged."
-7. This prompt adds art: remind Mr. Scott to sync now.
+5. In src/balance/bot.ts, augmentSpotsForMrScott uses MR_SCOTT_W3_EXACT_SPOTS for both 'w3-l1' and 'w3-l2'. Those spots are Mr. Scott's tower spots on the Dawnbreak map. Change the condition so they apply to 'w3-l1' only. Change nothing else in the Balance Lab.
+6. In BUILD.md, Mr. Scott's decisions, add: "Every level has its own map; no reused maps (Mr. Scott, Dec 2). Stonewatch Pass (W3-L2) map: switchbacks down the pass, two hairpins, a gorge and a bridge (S-56). EXPERT_CEILING keeps the old Stonewatch Pass numbers (100% win, 78% Anchor) as the Expert reference."
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-56: Stonewatch Pass has its own switchback map; waves and balance unchanged."
+8. This prompt adds art: remind Mr. Scott to sync now.
 
 Done when:
 - Lint and build pass.
@@ -71,7 +177,7 @@ Done when:
 - Spike Pits snap onto the bridge and the gorge road.
 - Nothing important sits under the Rift Locks bar in the bottom-left corner.
 - The image is under 300 KB.
-- Balance Lab: Expert ceiling still reads W3-L2, 100% win, 78% Anchor.
+- Balance Lab: Expert ceiling still reads W3-L2, 100% win, 78% Anchor. The Lab runs W3-L2 without errors.
 - Synced to GitHub.
 ```
 

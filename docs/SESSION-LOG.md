@@ -13,7 +13,8 @@ Sessions before December 1, the November 22 bug table and older plans are in `do
 - Old W3-L2 Expert numbers kept as the Expert reference (Lab EXPERT_CEILING stays fixed).
 - Wrote S-56 (new Stonewatch map only).
 - Studio repo only read.
-- Next: Mr. Scott answers the plan questions and runs S-56 (sync now); Claude tests it, runs the Lab on the new map, writes S-57 and S-58.
+- Mr. Scott approved the plan, plus a Flamethrower for the World 3 boss level. Wrote S-57 (Acid Sprayer) and S-58 (Crag Troll, Granite Shellback). Added to S-56: the Lab robot's Dawnbreak tower spots apply to W3-L1 only.
+- Next: Mr. Scott runs S-56, S-57, S-58, syncing after each; Claude tests all three, runs the Lab, writes S-59.
 
 ## Session (Test 35: S-54, December 2, 2026, Sonnet)
 
