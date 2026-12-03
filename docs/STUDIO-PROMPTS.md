@@ -23,9 +23,56 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-67: Win badges for each difficulty on the level cards
+
+Status: ready (run after S-66)
+Goes with: Mr. Scott's choice Dec 3 (badges on today's title page instead of a world map for now; mockup Level-cards-with-wins.png)
+
+Why: students can't see which difficulties they have beaten. A lit badge per difficulty gives a reason to replay a level on Hard or Expert. The game saves only one star score per level today, so it first needs to save wins by difficulty. This is also the first step if a painted world map is added later.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-67: save wins by difficulty and show them on the title page level cards and difficulty buttons. Do only this task.
+
+Files to change: src/lib/metrics.ts (StoredProgress, defaultProgress, loadProgress), src/App.tsx (the battle-finished progress update only), src/components/TitleScreen.tsx (level cards and the difficulty selector only), docs/SESSION-LOG.md, BUILD.md.
+Leave alone: levelStars, levelWins, wins, losses, battles, unlock rules, the battle engine, the Balance Lab, words, Teacher Mode tools, and every other screen.
+
+1. Save data (metrics.ts). Add to StoredProgress:
+   levelDifficultyStars: Record<string, Partial<Record<DifficultyId, number>>>
+   It holds the best stars for each level and difficulty the student has WON. Default {}.
+   loadProgress: read it if present (keep only easy, normal, hard, expert with numbers 1 to 3). If it is missing (older saves), build it once: for every level with levelWins above 0 (or levelStars above 0), set { easy: that level's levelStars, at least 1 }. Older wins did not record a difficulty, so they count as Easy wins and nothing claims more than we know.
+
+2. Saving a win (App.tsx, where levelStars and levelWins are updated after a battle). When res.win is true and the level is not the placement level, set levelDifficultyStars[lv.id][difficulty] to the higher of its old value and res.stars, using the difficulty the battle was played on (settings.difficulty, default 'normal'). A loss changes nothing.
+
+3. Level cards (TitleScreen.tsx). Under the sounds line of every unlocked level card, add a row of four small badges in DIFFICULTY_ORDER, labeled E, N, H, EX. Size about 26 x 16 px, rounded, text 10 px extra bold.
+   Won on that difficulty: filled in the difficulty's own color from the selector (easy emerald-400, normal cyan-400, hard amber-400, expert rose-400), dark text, a soft glow.
+   Not won yet: dark fill (#151a2e), border slate-700, text slate-500.
+   Each badge has a title and aria-label, for example "Hard: won, 2 stars" or "Expert: not won yet".
+   Locked and Coming Soon cards show no badges. The stars at the top right stay as they are.
+
+4. Difficulty selector (TitleScreen.tsx). Under each difficulty name, add a second small line (10 px, semibold) for the selected level: "✓ won" when levelDifficultyStars has that difficulty for the selected level, "not yet" otherwise. "✓ won" uses the difficulty's color when the button is not selected and dark text when it is selected; "not yet" is slate-500 (dark text when selected). Button sizes may grow to fit the second line; keep them in one row at 1093 x 614.
+
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-67: wins saved by difficulty; E N H EX badges on level cards and won/not yet under the difficulty buttons." Add to the Mr. Scott's decisions list in BUILD.md: "The title page shows which difficulties each level has been won on (E N H EX badges, won/not yet on the difficulty buttons). Wins from before Dec 3 count as Easy wins. A painted world map may replace the level cards later; it would read the same save data. (Mr. Scott, Dec 3, S-67)"
+```
+
+Done when (Mr. Scott checks):
+1. On the title page, levels you already beat show a green E badge; the other badges are dark.
+2. Pick a level, choose Hard, win it. Back on the title page that level's H badge is lit orange and the Hard button says "✓ won".
+3. Lose a level on Expert: nothing new lights.
+4. Reload the page: the badges are still there.
+5. Sync (end of the S-64 to S-67 batch).
+
+CLAUDE TESTS AFTER:
+- Load an older save (no levelDifficultyStars) in headless Chrome: beaten levels show only E lit; nothing else in the save changes.
+- Force a win on Hard through the engine: H lights, stars saved, reload keeps it; a forced loss lights nothing.
+- Screenshots at 1366 x 768 and 1093 x 614: badges fit on every card in Worlds 1 to 3, difficulty buttons stay in one row.
+
+---
+
 ## S-66: Free Placement is in every level now: remove the leftover "unlock" wording
 
-Status: ready (run after S-65)
+Status: ready (run after S-65; no sync needed until after S-67)
 Goes with: Mr. Scott's report Dec 3 (World 3 Level 1 results screen says "Free Placement unlocked for World 3"); Test 40 problem 1 and 2
 
 Why: Free Placement now works in every level, but World 3 Level 1 still tells students they just earned it (results screen, level card, opening scene, defeat tip), and World 2 Level 5 promises it as a reward. Students who placed towers freely since World 1 will be confused. Also, at 1366 x 768 with Spanish captions on, the placement hint pushes the newest defender card partly off the bar.
@@ -153,7 +200,7 @@ CLAUDE TESTS AFTER:
 Status: sent (Mr. Scott running it Dec 3; Sync now)
 Goes with: CHECKLIST "W3-L3 Skyreach Bridge"; DESIGN.md "World 3 Level 3"
 
-Why: the word list for World 3 Level 3. Claude chose and checked it (word_check.py: 0 flags). This prompt adds the words, 47 new clips and the level. The level borrows the Stonewatch Pass map, waves and creatures for now so the words can be heard and played; its own map (S-67), the Fire Foam Tower, the Rime Hound and the Spire Wyvern come in the next prompts, before any student reaches it.
+Why: the word list for World 3 Level 3. Claude chose and checked it (word_check.py: 0 flags). This prompt adds the words, 47 new clips and the level. The level borrows the Stonewatch Pass map, waves and creatures for now so the words can be heard and played; its own map (S-68), the Fire Foam Tower, the Rime Hound and the Spire Wyvern come in the next prompts, before any student reaches it.
 
 PASTE INTO AI STUDIO:
 
@@ -248,7 +295,7 @@ CLAUDE TESTS AFTER:
 - Every W3-L3 word and choice has a clip; snd:u_e, snd:u_e_oo, snd:e_e and rule.magice.uoo.v1 exist; check:audio passes.
 - Play the level headless at both sizes; tiles and the rule card call the right sound keys.
 - Read the Azure benchmark results in the Studio session log.
-- Next prompts: Skyreach Bridge map (S-67, Sync now), Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot.
+- Next prompts: Skyreach Bridge map (S-68, Sync now), Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot.
 
 ---
 

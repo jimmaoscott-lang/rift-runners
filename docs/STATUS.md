@@ -15,6 +15,7 @@ Updated December 3, 2026 (mid-morning). Keep this to one page. Replace old facts
 - S-56, S-56b, S-57, S-58 passed (Test 37). The new map made W3-L2 harder; S-59 to S-61 passed (Test 38); Stonewatch Pass numbers are on target.
 - Dec 3: S-62 and S-63 passed (Test 40). S-66 written: removes leftover "Free Placement unlocked" wording.
 - Dec 3: W3-L3 Skyreach Bridge word list done (0 flags). Prompts S-64 and S-65 written.
+- Dec 3: Mr. Scott chose win badges by difficulty on today's title page (S-67) over a painted world map for now. Mockups in `mockups/`.
 
 ## Do next
 1. Wave redesign is done (S-46 to S-51, all passed Dec 2).
@@ -26,8 +27,8 @@ Updated December 3, 2026 (mid-morning). Keep this to one page. Replace old facts
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
-- Batch now: S-64 built, S-65 running (Sync now), then S-66 (Free Placement wording; sync).
-- Then Claude tests all three, and writes S-67 (Skyreach Bridge map), then Fire Foam Tower, Rime Hound and Spire Wyvern (Opus).
+- Batch now: S-64 built, S-65 running (Sync now), then S-66 (Free Placement wording) and S-67 (win badges by difficulty), then sync.
+- Then Claude tests all four, and writes S-68 (Skyreach Bridge map), then Fire Foam Tower, Rime Hound and Spire Wyvern (Opus).
 
 ## Coming up
 - Expert hero power work (on hold).

@@ -9,7 +9,8 @@ Sessions before December 1, the November 22 bug table and older plans are in `do
 ## Session (Test 40: S-62 and S-63, December 3, 2026, Opus)
 
 - S-62 and S-63 passed (Studio 5474a70). Archived both prompts. Added tools/studio-tests/s62_63.py.
-- Mr. Scott found the W3-L1 results screen saying "Free Placement unlocked for World 3"; found five more leftovers and wrote S-66 (plus the 1366 Spanish bar fix). The Skyreach Bridge map moves to S-67.
+- Mr. Scott found the W3-L1 results screen saying "Free Placement unlocked for World 3"; found five more leftovers and wrote S-66 (plus the 1366 Spanish bar fix). The Skyreach Bridge map moves to S-68.
+- Mr. Scott asked about bringing back the world map. Made two mockups (mockups/); he chose win badges by difficulty on today's title page. Wrote S-67 (wins saved by difficulty; older wins count as Easy).
 - Mr. Scott is running S-65 (S-64 built).
 
 ## Session (Test 39: W3-L3 words, December 3, 2026, Opus)
