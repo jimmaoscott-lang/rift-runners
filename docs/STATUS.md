@@ -10,13 +10,13 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 - December 2 meeting went well. IT had a conflict and did not attend. Mr. Scott is moving forward.
 - A first student playtest (December 1) was short and very encouraging.
 - Guest login test (November 30): everything worked at school.
-- S-43 passed. Wave redesign started (Dec 2): W1-L4 Hard was decided by reading luck before Wave 1, so it gets its own Hard waves (S-46 adds the feature, S-47 the waves).
+- Wave redesign done (S-46 to S-51). Lab fix S-52 written: random plans win now averages over 200 word rolls, so one Lab run can be trusted.
 
 ## Do next
 1. Wave redesign is done (S-46 to S-51, all passed Dec 2).
-2. Next chat (Opus): the Lab fix (random plans spread over word rolls), tested on the robot first, then one prompt.
-3. Then the Expert hero power item (includes W3-L1 Expert, whose Anchor is too high).
-3. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
+2. Lab fix tested and written (S-52). Mr. Scott runs S-52, syncs, runs the Lab on seed 101, then a Sonnet chat tests it.
+3. Then retune the cells the true numbers show off target (Opus), then the Expert hero power item (includes W3-L1 Expert).
+4. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
 
 ## Coming up
 - Expert should need a well-timed hero power.

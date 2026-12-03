@@ -6,6 +6,15 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session 66: December 2, 2026 (Lab fix, Opus)
+
+- Found the cause in Studio bot.ts Phase 1: all 200 random plans share one word roll.
+- Tested two fixes on a copy of the Studio Lab (d4e3c23). Chose A: each random plan also plays its own roll, and only that counts. W1-L4 Hard per-seed spread 27 to 79 became 38 to 49; best plan and Anchor identical in all 48 cells; Lab about 1.3x slower.
+- Wrote S-52 (exact code, tested on a fresh copy) and Test 30. Saved the seed 101 grid in BALANCE-RESULTS.md and tools/studio-tests/allcells.ts.
+- Finding: the true random-plan numbers are off target in several Hard and Normal cells. Added a retune step to CHECKLIST.
+- Studio repo only read.
+- Next: Mr. Scott runs S-52 and syncs; a Sonnet chat tests it; then an Opus chat retunes.
+
 ## Session 65: December 2, 2026 (wave redesign begins: W1-L4 Hard, Opus)
 
 - Ran the Studio Lab robot locally (Studio b0f2905); seed 101 matched Mr. Scott's W1-L4 Hard result exactly (58% / 80% / 64%).

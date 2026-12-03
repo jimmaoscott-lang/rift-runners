@@ -6,6 +6,34 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 30: Lab fix, random plans on their own word rolls (December 2, 2026, Opus)
+
+Tested on Claude's copy of the Studio Lab (d4e3c23) before writing S-52. No game change.
+
+What was wrong: Phase 1 of `runBalanceBot` (src/balance/bot.ts) plays all 200 random plans on one shared word roll. On Hard, about 1 roll in 6 gets an early Mega Forge, so "random plans win" for one Lab seed was really a reading of that one roll. W1-L4 Hard at 0.66, 8 seeds: 68, 79, 44, 38, 64, 27, 47, 30.
+
+Two fixes tried, 8 seeds, W1-L4 Hard 0.66:
+
+| Version | Random plans win, per seed | Average | Best plan and Anchor | Lab time |
+|---|---|---|---|---|
+| Now (one shared roll) | 27 to 79 | 49 | 91W / 78A | 1.0x |
+| A: each plan also plays its own roll, only that counts (S-52) | 38 to 49 | 42 | 91W / 78A (identical, every seed) | about 1.3x |
+| B: each plan plays only its own roll, used for ranking too | 38 to 49 | 42 | 94W / 80A (shifts per seed) | 1.0x |
+
+Claude's call: A. It fixes the number and leaves every best plan and Anchor result exactly where the wave redesign put it. B is faster but moves every Anchor number, so all recent Done when checks would change.
+
+Stability with A, 5 Lab seeds (101 to 505): W1-L3 Easy 92 to 96, Normal 71 to 75, Hard 30 to 35, Expert 24 to 28; W2-L3 Easy 82 to 88, Normal 78 to 82, Hard 37 to 42, Expert 23 to 37 (Expert spread is plan sampling, not reading luck). The exact S-52 code was applied to a fresh copy: lint passes and results match version A.
+
+Ranked problems:
+1. **The true random-plan numbers are off target in several cells** (seed 101, high confidence it is real, a few points of noise): Hard W1-L1 39, W1-L3 32, W1-L4 38, W2-L1 34, W2-L3 38 (targets 46 to 50, too hard); Hard W2-L2 63, W2-L5 65 (target 47 to 48, too easy); Normal W1-L2 51 (65), W2-L2 73, W2-L3 79 (62 to 63). The 8-roll averages used in the wave redesign carried about 7 points of roll noise. Retune after S-52 is synced and a full Lab run confirms (checklist item added). Best plan and Anchor targets are not affected.
+2. The Lab is about a third slower. Fine for a builder tool.
+
+Full seed 101 grid (before and after) is in BALANCE-RESULTS.md. Tool: tools/studio-tests/allcells.ts (env LABSEED, LEVELS).
+
+Hand check for Mr. Scott after S-52: run the Lab, seed 101, and compare the four Done when rows.
+
+---
+
 ## Test 29: S-42 and W2-L4 Normal on eight rolls (December 2, 2026, Sonnet)
 
 Studio 0e4519f, read only. Lint, build and check:audio pass (657 clips, 0 problem clips).

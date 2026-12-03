@@ -2,6 +2,63 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## Lab fix: random plans on their own word rolls (December 2, 2026, Opus; prompt S-52, Test 30)
+
+After S-52, "random plans win" counts each of the 200 random plans on its own word roll. Best plan and Anchor do not change. Expect the numbers below for Lab seed 101. A single Lab run is now enough to judge random plans win (a few points of noise); the 8-roll rule (wave rule 7) is still needed for best plan and Anchor.
+
+| Cell | Target | Now (shared roll) | After S-52 | Lab W / A (both) |
+|---|---|---|---|---|
+| W1-L1 Easy | 95 | 92 | 95 | 100W / 100A |
+| W1-L1 Normal | 65 | 57 | 56 | 100W / 100A |
+| W1-L1 Hard | 50 | 47 | 39 | 100W / 100A |
+| W1-L1 Expert | 27 | 25 | 31 | 100W / 100A |
+| W1-L2 Easy | 95 | 97 | 96 | 100W / 100A |
+| W1-L2 Normal | 65 | 62 | 51 | 100W / 100A |
+| W1-L2 Hard | 50 | 51 | 50 | 100W / 100A |
+| W1-L2 Expert | 27 | 27 | 28 | 100W / 100A |
+| W1-L3 Easy | 94 | 91 | 92 | 100W / 100A |
+| W1-L3 Normal | 64 | 73 | 75 | 100W / 97A |
+| W1-L3 Hard | 49 | 49 | 32 | 100W / 83A |
+| W1-L3 Expert | 27 | 30 | 28 | 100W / 85A |
+| W1-L4 Easy | 94 | 98 | 96 | 100W / 91A |
+| W1-L4 Normal | 64 | 61 | 66 | 100W / 87A |
+| W1-L4 Hard | 49 | 68 | 38 | 80W / 75A |
+| W1-L4 Expert | 27 | 32 | 27 | 100W / 89A |
+| W1-L5 Easy | 93 | 98 | 95 | 100W / 100A |
+| W1-L5 Normal | 63 | 73 | 73 | 100W / 99A |
+| W1-L5 Hard | 49 | 49 | 54 | 100W / 89A |
+| W1-L5 Expert | 26 | 37 | 29 | 90W / 72A |
+| W2-L1 Easy | 93 | 94 | 92 | 100W / 82A |
+| W2-L1 Normal | 63 | 74 | 65 | 100W / 100A |
+| W2-L1 Hard | 48 | 53 | 34 | 90W / 81A |
+| W2-L1 Expert | 26 | 28 | 27 | 100W / 81A |
+| W2-L2 Easy | 93 | 94 | 90 | 100W / 100A |
+| W2-L2 Normal | 63 | 62 | 73 | 100W / 99A |
+| W2-L2 Hard | 48 | 52 | 63 | 100W / 90A |
+| W2-L2 Expert | 26 | 32 | 31 | 100W / 85A |
+| W2-L3 Easy | 92 | 87 | 82 | 100W / 97A |
+| W2-L3 Normal | 62 | 68 | 79 | 100W / 100A |
+| W2-L3 Hard | 47 | 28 | 38 | 100W / 64A |
+| W2-L3 Expert | 26 | 27 | 28 | 100W / 81A |
+| W2-L4 Easy | 92 | 93 | 92 | 100W / 89A |
+| W2-L4 Normal | 62 | 73 | 53 | 100W / 73A |
+| W2-L4 Hard | 47 | 56 | 52 | 100W / 96A |
+| W2-L4 Expert | 26 | 31 | 28 | 100W / 89A |
+| W2-L5 Easy | 92 | 93 | 90 | 100W / 99A |
+| W2-L5 Normal | 62 | 47 | 56 | 100W / 97A |
+| W2-L5 Hard | 47 | 56 | 65 | 100W / 77A |
+| W2-L5 Expert | 26 | 31 | 29 | 100W / 81A |
+| W3-L1 Easy | 91 | 88 | 90 | 100W / 100A |
+| W3-L1 Normal | 61 | 59 | 57 | 100W / 99A |
+| W3-L1 Hard | 46 | 37 | 47 | 100W / 100A |
+| W3-L1 Expert | 25 | 21 | 23 | 100W / 95A |
+| W3-L2 Easy | 91 | 96 | 97 | 100W / 96A |
+| W3-L2 Normal | 61 | 60 | 63 | 100W / 100A |
+| W3-L2 Hard | 46 | 54 | 43 | 90W / 82A |
+| W3-L2 Expert | 25 | 22 | 19 | 100W / 78A |
+
+Cells now clearly off the random-plans target (more than about 8 points): Hard W1-L1, W1-L3, W1-L4, W2-L1, W2-L3 too hard; Hard W2-L2, W2-L5 too easy; Normal W1-L2 too hard; Normal W2-L2, W2-L3, W2-L4 off. Retune after a full Lab run on the synced S-52 code.
+
 ## Expert batch result (December 2, 2026)
 
 S-50 and S-51 passed (Studio d4e3c23). Mr. Scott's Lab, seed 101, W1-L5 Expert: random 37%, 90%W / 72%A [Y][R], exactly as predicted; seed 101 is a lucky roll there (8 rolls: 25%, 98W / 81A). Ignore its "Needs wave redesign" note. Claude ran World 2 Expert on the synced code, seed 101: W2-L1 28% 100W/81A, W2-L2 32% 100W/85A, W2-L3 27% 100W/81A, W2-L4 31% 100W/89A, W2-L5 31% 100W/81A, all as predicted.

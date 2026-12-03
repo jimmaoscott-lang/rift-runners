@@ -23,6 +23,60 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-52: Balance Lab: each random plan gets its own word roll
+
+Status: ready
+Goes with: CHECKLIST "Lab fix" (Mr. Scott approved Dec 2), Test 30
+
+Why: the Lab plays all 200 random plans on one shared word roll. A lucky roll (an early Mega Forge) lets most plans win, an unlucky one sinks most of them, so "random plans win" swung from 27% to 79% on W1-L4 Hard depending on the seed, and the Lab's balance suggestions swung with it. Fix: each random plan also plays once on its own word roll, and only that result counts toward "random plans win". Ranking, refining, the best plan, the good plan and Anchor stay on the shared roll, so those numbers do not move at all. Claude tested the exact code: best plan and Anchor match in all 48 cells; random plans win now stays within a few points across Lab seeds (W1-L4 Hard 38 to 49, was 27 to 79). The Lab takes about a third longer.
+
+```
+Task S-52: in the Balance Lab, count each random plan's win on its own word roll. Do only this task.
+
+Files to change: src/balance/bot.ts, src/balance/labTypes.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/sim.ts, src/balance/labRunner.ts, the Lab screen, every level, wave list, balance number, creature, defender and cost, words, speech, audio, the tutorial, save data.
+
+1. In src/balance/bot.ts, inside runBalanceBot, in "Phase 1: Evaluate counter-aware random plans", find these lines:
+
+    const entry = evaluateGenes(genes, 'random', saveHeroPowers);
+    allEvaluated.push(entry.evalPlan);
+    if (entry.evalPlan.result.win) randomWins += 1;
+    candidates.push(entry);
+
+   Replace them with exactly:
+
+    const entry = evaluateGenes(genes, 'random', saveHeroPowers);
+    allEvaluated.push(entry.evalPlan);
+    // S-52: count this plan's win on its own word roll, so "random plans win"
+    // averages over 200 different rolls instead of one shared roll.
+    // Ranking and refining still use the shared roll above.
+    const ownRollSeed = ((seed * 2654435761 + (i + 1) * 2246822519 + 374761393) >>> 0) || i + 7;
+    const ownRollResult = runSimWithSeed(entry.evalPlan.plan, ownRollSeed, saveHeroPowers);
+    completedEvals += 1;
+    if (ownRollResult.win) randomWins += 1;
+    candidates.push(entry);
+
+   Do not change evaluateGenes, the shared roll (primarySimSeed), the order plans are made, or anything in Phase 2 or Phase 3.
+2. In the same function, in totalPlannedEvals, change "randomPlans +" to "randomPlans * 2 +" so the progress bar stays right.
+3. In src/balance/labTypes.ts, the results header has this text twice: "word-roll seeds per cell)". Change both to "word-roll seeds per cell; each random plan on its own word roll)".
+4. In BUILD.md, Mr. Scott's decisions, add: "The Balance Lab plays each random plan once on its own word roll and counts only that result for random plans win, so one lucky or unlucky roll cannot swing it. Ranking, the best plan, the good plan and Anchor stay on the shared roll. (Claude, Dec 2, S-52)"
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-52: Balance Lab counts each random plan on its own word roll."
+6. This is the only prompt in this batch: remind Mr. Scott to sync now.
+
+Done when:
+- Lint and build pass. The game plays the same (this touches only the Lab).
+- Balance Lab, seed 101, Plays like Mr. Scott: every W (wins) and A (Anchor) number is the same as before. Only "random plans win" changes. These rows should read about:
+  - W1-L4 Hard: random 38% (was 68%), 80%W / 75%A
+  - W1-L3 Hard: random 32% (was 49%), 100%W / 83%A
+  - W2-L3 Hard: random 38% (was 28%), 100%W / 64%A
+  - W2-L4 Normal: random 53% (was 73%), 100%W / 73%A
+- The results header says "each random plan on its own word roll".
+```
+
+CLAUDE TESTS AFTER: diff touches only the Phase 1 lines and totalPlannedEvals in bot.ts, the two header strings, BUILD.md and the log; tools/studio-tests/allcells.ts on the synced code matches the seed 101 grid in BALANCE-RESULTS.md (Test 30); then rerun 4 Lab seeds on two levels to confirm the spread stays small.
+
+---
+
 ## S-51: World 2 Expert: a fair Wave 1 (Levels 2 to 5)
 
 Status: tested (passed Dec 2, d4e3c23: synced code seed 101 matches every prediction)
