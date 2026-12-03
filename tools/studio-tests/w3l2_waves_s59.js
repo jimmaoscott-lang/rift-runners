@@ -1,0 +1,9 @@
+L.waves = [
+ {hp:1.12, groups:[{type:'shieldbearer',count:4,gap:2.7},{type:'galewraith',count:4,gap:2.1,delay:3.5},{type:'cragtroll',count:1,gap:1,delay:8},{type:'cinderimp',count:4,gap:0.72,delay:11}]},
+ {hp:1.3, groups:[{type:'galewraith',count:6,gap:1.75},{type:'shrieker',count:4,gap:1.85,delay:3},{type:'shieldbearer',count:5,gap:2.4,delay:6.5},{type:'shellback',count:1,gap:1,delay:10},{type:'cinderimp',count:8,gap:0.6,delay:13}]},
+ {hp:1.5, groups:[{type:'galewraith',count:8,gap:1.5},{type:'weaver',count:4,gap:3,delay:2.5},{type:'shrieker',count:6,gap:1.55,delay:5.5},{type:'cragtroll',count:2,gap:3,delay:8},{type:'splitter',count:5,gap:2.2,delay:10}]},
+ {hp:1.74, groups:[{type:'shieldbearer',count:6,gap:1.95},{type:'shellback',count:3,gap:2.6,delay:2.5},{type:'galewraith',count:9,gap:1.35,delay:4.5},{type:'weaver',count:4,gap:2.7,delay:7},{type:'shrieker',count:7,gap:1.4,delay:9},{type:'cinderimp',count:10,gap:0.5,delay:12}]},
+ {hp:2.0, groups:[{type:'galewraith',count:10,gap:1.2},{type:'shellback',count:4,gap:2.4,delay:2.2},{type:'cragtroll',count:3,gap:2.6,delay:5},{type:'weaver',count:5,gap:2.5,delay:7.5},{type:'shrieker',count:8,gap:1.3,delay:9.5},{type:'brute',count:3,gap:2.8,delay:12},{type:'splitter',count:5,gap:2,delay:14}]},
+ {hp:2.28, groups:[{type:'galewraith',count:12,gap:1.1},{type:'shieldbearer',count:8,gap:1.7,delay:2},{type:'shellback',count:5,gap:2.2,delay:4.5},{type:'weaver',count:6,gap:2.3,delay:7},{type:'shrieker',count:9,gap:1.2,delay:9},{type:'cragtroll',count:4,gap:2.2,delay:11.5},{type:'cinderimp',count:12,gap:0.44,delay:14.5}]},
+ {hp:2.55, groups:[{type:'galewraith',count:12,gap:1},{type:'shellback',count:6,gap:2,delay:2},{type:'shieldbearer',count:8,gap:1.6,delay:4},{type:'weaver',count:6,gap:2.1,delay:6.5},{type:'shrieker',count:10,gap:1.12,delay:8.5},{type:'brute',count:4,gap:2.35,delay:11},{type:'cinderimp',count:12,gap:0.4,delay:14},{type:'cragtroll',count:6,gap:1.1,delay:20}]},
+];

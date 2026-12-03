@@ -6,6 +6,41 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 37: S-56, S-56b, S-57, S-58 synced (December 2, 2026, Opus)
+
+All four passed (Studio 07e95c5). Each diff touches only its listed files. Lint, build and check:audio pass (657 clips, 0 problem clips). Tested headless at 1366 x 768 and 1093 x 614 with all levels unlocked (`tools/studio-tests/s56_58_engine.py`, `s58_sparks.py`, `s57_spec.py`, helper `w3l2_open.py`).
+
+S-56 and S-56b (map):
+- Stonewatch Pass shows the new switchback map; World 3 Level 1 still shows Dawnbreak. Image 213 KB.
+- A creature walked from the gate to the Anchor on the painted road the whole way.
+- Towers are blocked on the cliffs, gorge walls, watchtowers and chasm, and allowed inside both hairpins. Spike Pits snap onto the bridge and the gorge road. The top road counts as the first quarter of the trail, so trail defenders are blocked there (existing rule).
+- Nothing important under the Rift Locks bar. The Lab robot uses the Dawnbreak spots on W3-L1 only.
+
+S-57 (Acid Sprayer):
+- In the W3-L2 Loadout and build bar; not in W3-L1. Never fired at a lone Rift Shrieker (0 shots in 3 seconds).
+- Acid ignores armor and sets armor shred and corrode for 2.5 seconds. An Archer hit for 20 does 6 to a Shieldbearer, 11 after acid; a Granite Shellback 8, then 20.
+- Both specialties buy (375 crystals for the two upgrades plus the specialty) and work: Caustic Cloud hit all 3 of a pack (3.9 s shred); Melt Jet hit one for 170 with a 6 s shred.
+- The game and the Lab use the same code for firing, splash, shred and corrode. Spanish name and descriptions match the prompt.
+
+S-58 (Crag Troll, Granite Shellback):
+- Troll heals 6% a second, stops for 2 seconds after a fire hit and 2.5 seconds after acid, never above full. Same rule in the Lab.
+- Healing sparks show, and none with Reduced Motion. Both sprites have clean backgrounds in battle. No level's waves changed.
+- Every word on both Intel cards has a clip (word list or Leda file). Card text matches the prompt.
+
+Lab on the new map (old waves, seed 101): Easy 97%, Normal 57%, Hard 37%, Expert 0% (the best plan lost too). The new road is harder than Dawnbreak's; Expert needs about 0.30 instead of 0.43. S-59 sets new waves and numbers (BALANCE-RESULTS.md).
+
+Ranked problems:
+1. The Acid Sprayer button shows an empty purple square in the build bar and the Loadout (high confidence; students cannot tell what the button is). The picture list in App.tsx names each defender by hand, and that file was not in S-57. Fix: S-60.
+2. At 1093 x 614 the "The Rift · wave incoming" label slides under the Pause and Stop buttons, because this Rift sits near the top edge (high confidence, low harm). Fix: S-61.
+3. The watchtower no-build boxes reach over the road where it passes the towers. Trail defenders ignore no-build boxes, so nothing is blocked (no fix needed).
+4. A strip of grass at the far left (around x 0.05 to 0.10) is inside a cliff box (low harm; plenty of open ground).
+
+Mr. Scott should check by hand: does the map look good and feel different from Level 1; the acid and healing sounds; tap a few words on the two new Intel cards in Teacher Mode.
+
+Headless limits: no audio, no real mic, no speech worker.
+
+---
+
 ## Test 36: S-55 synced, victory finish (December 2, 2026, Opus)
 
 S-55 passed (Studio 17b6b25). The diff is only the seven listed files. Lint and build pass. Forced each ending through the game engine headless at 1366 x 768 and 1093 x 614 (`tools/studio-tests/victory_finish_check.py`).

@@ -2,6 +2,23 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## Stonewatch Pass on the new map (December 2, 2026, Opus; prompt S-59, Test 37)
+
+Synced code 07e95c5 (new map, Acid Sprayer, Crag Troll, Granite Shellback). Plays like Mr. Scott, target reader per difficulty. Raw data: docs/balance-sweeps/2026-12-02-w3l2-new-map.md.
+
+Old waves on the new map, seed 101: Easy 97% random, Normal 57%, Hard 37%, Expert 0% (best plan 0%). Expert with old waves: 0.30 gives 26%, 0.15 gives 99%. The map, not the creatures, moved the numbers.
+
+New waves (S-59): troll scout alone in Wave 1, Shellback scout alone in Wave 2, troll rush closes Wave 7 (6, gap 1.1, delay 20). The first draft lost the best plan to Rift Shriekers on Normal (the robot spends on acid, which cannot hit fliers), so Shriekers were cut by about a third and late Cinder Imps by about a quarter.
+
+| Cell, 8 rolls | Health | Random plans win (target) | Lab W / A (target A) | Seed 101 |
+|---|---|---|---|---|
+| Easy | 0.20 | 94 (91) | 95 / 89 (95) | 93, 80 / 75 (unlucky roll) |
+| Normal | 0.44 | 60 (61) | 98 / 93 (93.5) | 58, 100 / 92 |
+| Hard | 0.28 | 44 (46) | 99 / 93 (87.5) | 43, 100 / 100 |
+| Expert | 0.30 | 21 (19 to 25, reference) | 100 / 84 (70 to 85) | 23, 100 / 83 |
+
+Hard 0.27 gave 50%. Expert 0.29 gave 28% (4 rolls), 0.31 gave 16% with the best plan losing 1 roll in 10. The new Expert sits inside the old W3-L2 reference.
+
 ## S-53 check (December 2, 2026, Sonnet; Test 34)
 
 S-53 passed on Studio 513f20f. Tables are in STUDIO-TESTS.md, Test 34. Ten borderline cells checked on 8 rolls and left as they are.

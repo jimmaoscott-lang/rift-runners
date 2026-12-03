@@ -6,6 +6,14 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 37: S-56 to S-58, S-59 design, December 2, 2026, Opus)
+
+- S-56, S-56b, S-57, S-58 passed (Studio 07e95c5). Added test scripts (w3l2_open.py helper, s56_58_engine.py, s57_spec.py, s58_sparks.py, overlay.py).
+- Problems: Acid Sprayer button has no picture (App.tsx list by hand; S-60), Rift label under the top buttons at 1093 x 614 on this map (S-61).
+- The new map made W3-L2 harder (Expert 0% with old waves). Designed new waves on the robot over 8 rolls: troll and Shellback scouts, troll rush, fewer Shriekers and Imps. Balance 0.20 / 0.44 / 0.28 / 0.30. Wrote S-59, S-60, S-61.
+- Studio repo only read.
+- Next: Mr. Scott runs S-59, S-60, S-61 and syncs once; Claude tests the batch (Sonnet is fine).
+
 ## Session (Test 36: S-55, World 3 plan, December 2, 2026, Opus)
 
 - S-55 passed (Studio 17b6b25). Added tools/studio-tests/victory_finish_check.py.

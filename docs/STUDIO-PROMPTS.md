@@ -23,9 +23,107 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-59: Stonewatch Pass waves and balance (Crag Troll and Granite Shellback join the fight)
+
+Status: ready (run first in this batch)
+Goes with: CHECKLIST "Stonewatch Pass rebuild", Test 37, docs/WORLD3-PLAN.md
+
+Why: the new map made Stonewatch Pass harder (Expert went from about 20% of random plans winning to 0% with the old waves). This gives the level its own waves with the two new creatures and sets new health numbers. Claude tested this exact list on the Lab robot over 8 rolls.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-59: give World 3 Level 2 (Stonewatch Pass) its own wave list and new balance numbers. Do only this task.
+
+Files to change: src/data/level1.ts (W3_LEVEL2 only: waves, balance, enemiesSummary), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: W3_LEVEL1 (including W3_LEVEL1.waves, which W3_LEVEL2 copies today), every other level, countScale, startCrystals, waveEvery, words, runes, the map, every creature and defender number, the Balance Lab code, EXPERT_CEILING, speech, audio, the tutorial, the victory finish, save data.
+
+1. In W3_LEVEL2 replace "waves: W3_LEVEL1.waves" with its own list. Exactly these 7 waves (gap and delay in seconds; a group with no delay starts at 0):
+   Wave 1, hp 1.12: shieldbearer 4 gap 2.7; galewraith 4 gap 2.1 delay 3.5; cragtroll 1 gap 1 delay 8; cinderimp 4 gap 0.72 delay 11.
+   Wave 2, hp 1.3: galewraith 6 gap 1.75; shrieker 4 gap 1.85 delay 3; shieldbearer 5 gap 2.4 delay 6.5; shellback 1 gap 1 delay 10; cinderimp 8 gap 0.6 delay 13.
+   Wave 3, hp 1.5: galewraith 8 gap 1.5; weaver 4 gap 3 delay 2.5; shrieker 6 gap 1.55 delay 5.5; cragtroll 2 gap 3 delay 8; splitter 5 gap 2.2 delay 10.
+   Wave 4, hp 1.74: shieldbearer 6 gap 1.95; shellback 3 gap 2.6 delay 2.5; galewraith 9 gap 1.35 delay 4.5; weaver 4 gap 2.7 delay 7; shrieker 7 gap 1.4 delay 9; cinderimp 10 gap 0.5 delay 12.
+   Wave 5, hp 2.0: galewraith 10 gap 1.2; shellback 4 gap 2.4 delay 2.2; cragtroll 3 gap 2.6 delay 5; weaver 5 gap 2.5 delay 7.5; shrieker 8 gap 1.3 delay 9.5; brute 3 gap 2.8 delay 12; splitter 5 gap 2 delay 14.
+   Wave 6, hp 2.28: galewraith 12 gap 1.1; shieldbearer 8 gap 1.7 delay 2; shellback 5 gap 2.2 delay 4.5; weaver 6 gap 2.3 delay 7; shrieker 9 gap 1.2 delay 9; cragtroll 4 gap 2.2 delay 11.5; cinderimp 12 gap 0.44 delay 14.5.
+   Wave 7, hp 2.55: galewraith 12 gap 1; shellback 6 gap 2 delay 2; shieldbearer 8 gap 1.6 delay 4; weaver 6 gap 2.1 delay 6.5; shrieker 10 gap 1.12 delay 8.5; brute 4 gap 2.35 delay 11; cinderimp 12 gap 0.4 delay 14; cragtroll 6 gap 1.1 delay 20.
+   Write them in the same format as the other levels' waves ({ hp, groups: [{ type, count, gap, delay }] }), in this order.
+2. Set W3_LEVEL2.balance to { easy: 0.20, normal: 0.44, hard: 0.28, expert: 0.30 }. countScale stays { normal: 0.77 }.
+3. Set W3_LEVEL2.enemiesSummary to: "Crag Trolls, Granite Shellbacks, Gale Wraiths, Shieldbearers, Rift Shriekers, Forge Weavers, Cinder Imps, Rift Splitters, and Ironbark Brutes"
+4. In BUILD.md, Mr. Scott's decisions, add: "Stonewatch Pass (W3-L2) has its own waves (S-59): a Crag Troll scouts alone in Wave 1, a Granite Shellback in Wave 2, and Wave 7 closes with a Crag Troll rush. Balance easy 0.20, normal 0.44, hard 0.28, expert 0.30 (Claude, Dec 2). The new Expert lands in the EXPERT_CEILING range. Do not change them without Claude."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-59: Stonewatch Pass waves with Crag Trolls and Granite Shellbacks; balance 0.20, 0.44, 0.28, 0.30."
+
+Done when:
+- Lint and build pass.
+- World 3 Level 1 waves and numbers are unchanged.
+- Stonewatch Pass Wave 1 sends one Crag Troll by itself after the first creatures, and Wave 2 sends one Granite Shellback by itself.
+- Balance Lab, seed 101, Plays like Mr. Scott, W3-L2: Easy random plans about 93% (that seed is an unlucky roll for the Lab's own plan, about 80W / 75A); Normal about 58%, 100W / 92A; Hard about 43%, 100W / 100A; Expert about 23%, 100W / 83A. Within 5 points is fine.
+```
+
+CLAUDE TESTS AFTER: diff touches only W3_LEVEL2 fields, BUILD.md and the log; dump W3_LEVEL2 and compare to this list; W3_LEVEL1 waves byte-for-byte the same; allcells on w3-l2 seed 101 and 8 rolls on Hard and Expert; headless play to Wave 2 on Normal to see the two scouts walk the switchbacks.
+
+---
+
+## S-60: Acid Sprayer picture on its button (build bar and Loadout)
+
+Status: ready (run second; sync once after S-61)
+Goes with: Test 37 problem 1
+
+Why: every defender button shows its picture except the Acid Sprayer, which shows an empty purple square. The picture list in App.tsx names each defender by hand and S-57 did not touch that file.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-60: the Acid Sprayer button shows an empty square instead of its picture. Do only this task.
+
+File to change: src/App.tsx (the setDefenderThumbs call inside loadGameSprites().then, about line 532), docs/SESSION-LOG.md.
+Leave alone: everything else, including the sprites, the engine and the Balance Lab.
+
+1. Today setDefenderThumbs lists archer, spike, golem, frost, ember, tesla, rail and gravity by hand. Build the object from ALL_DEFENDER_ORDER instead: for each defender id, if bank.sprites[id] exists, use bank.sprites[id].dataUrl. That way every future defender gets its picture without another change here. Import ALL_DEFENDER_ORDER from src/data/level1.ts if App.tsx does not already.
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-60: defender button pictures come from ALL_DEFENDER_ORDER (Acid Sprayer picture fixed)."
+
+Done when:
+- Lint and build pass.
+- On Stonewatch Pass the Acid Sprayer button in the build bar and in the Loadout shows the green tank picture.
+- Every other defender button looks the same as before.
+```
+
+CLAUDE TESTS AFTER: screenshot of the build bar and Loadout on W3-L2 at both sizes; every button has a picture.
+
+---
+
+## S-61: Rift label moves below the Rift when it is near the top edge
+
+Status: ready (run third; then sync)
+Goes with: Test 37 problem 2
+
+Why: on Stonewatch Pass the Rift sits near the top of the map. Its label ("The Rift · wave incoming") is drawn above it, so on a Chromebook (1093 x 614) it slides under the Pause and Stop buttons.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-61: keep the Rift label clear of the top buttons. Do only this task.
+
+File to change: src/game/CanvasBattleEngine.ts (drawLandmarkBadges only), docs/SESSION-LOG.md.
+Leave alone: everything else, including the Rift Anchor label, the map data and the Balance Lab.
+
+1. In drawLandmarkBadges the Rift pill is drawn at (riftPos.x + 28, riftPos.y - 62). If riftPos.y - 62 is less than 130 (world pixels), draw it at (riftPos.x + 28, riftPos.y + 74) instead, below the Rift. Every level whose Rift is lower on the map keeps the label where it is now.
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-61: Rift label moves below the Rift when the Rift is near the top edge."
+3. Remind Mr. Scott to sync now (end of the S-59 to S-61 batch).
+
+Done when:
+- Lint and build pass.
+- On Stonewatch Pass the Rift label sits just below the Rift gate and does not touch the top buttons at 1366 x 768 or 1093 x 614.
+- On World 3 Level 1 and World 1 Level 1 the Rift label is where it was.
+- Synced to GitHub.
+```
+
+CLAUDE TESTS AFTER: screenshots of W3-L2, W3-L1 and W1-L1 at both sizes.
+
+---
+
 ## S-56b: Balance Lab robot spots for the new Stonewatch map
 
-Status: ready (run right after S-56, before syncing)
+Status: tested (passed Dec 2, Test 37)
 Goes with: S-56. Mr. Scott ran S-56 before step 5 (the robot spots) was added to it.
 
 PASTE INTO AI STUDIO:
@@ -52,7 +150,7 @@ CLAUDE TESTS AFTER: tested together with S-56.
 
 ## S-57: Acid Sprayer (new defender for Stonewatch Pass)
 
-Status: ready (run after S-56 is synced)
+Status: tested (passed Dec 2, Test 37; button picture fixed in S-60)
 Goes with: docs/WORLD3-PLAN.md (Stonewatch Pass), Mr. Scott approved the plan (Dec 2)
 
 Why: Stonewatch Pass gets one new defender. The Acid Sprayer does little damage but strips armor for a few seconds, so other towers hit at full power. In S-58 its acid also stops the Crag Troll from healing.
@@ -105,7 +203,7 @@ CLAUDE TESTS AFTER: diff touches only the listed files; headless: place an Acid 
 
 ## S-58: Crag Troll and Granite Shellback (new creatures for Stonewatch Pass)
 
-Status: ready (run after S-57; sync at the end of this batch)
+Status: tested (passed Dec 2, Test 37)
 Goes with: docs/WORLD3-PLAN.md (Stonewatch Pass)
 
 Why: Stonewatch Pass gets two new creatures that need the right defenders. The Crag Troll heals unless fire or acid stops it. The Granite Shellback has a thick stone shell that acid or the Rail Turret breaks. This prompt adds them to the game and the Lab with Intel cards. They do not go into any wave yet; S-59 does that after Claude tests the waves on the Lab robot.
@@ -157,7 +255,7 @@ CLAUDE TESTS AFTER: diff touches only the listed files; headless: force-spawn ea
 
 ## S-56: Stonewatch Pass gets its own map (switchbacks down the pass)
 
-Status: built by Mr. Scott (Dec 2) from the version without step 5; S-56b adds step 5
+Status: tested (passed Dec 2, Test 37)
 Goes with: docs/WORLD3-PLAN.md (Stonewatch Pass), Mr. Scott (Dec 2: "I don't like the repeat map")
 
 Why: World 3 Level 2 reuses the Dawnbreak Terrace map from Level 1. This prompt gives it its own map only. Waves, creatures, words and balance stay as they are for now; new creatures, a new defender and new waves come in later prompts.
