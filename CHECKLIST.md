@@ -67,7 +67,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude wrote S-69 (map), S-70 (Fire Foam Tower), S-71 (Rime Hound, Spire Wyvern) (Dec 3)
   - [x] Mr. Scott ran S-69, S-70, S-71; all passed (Test 42, Dec 3)
   - [x] Claude designed W3-L3 waves on the robot over 8 rolls (Dec 3) and wrote S-72 (robot fast-pack fix) and S-73 (waves and balance)
-  - [ ] Mr. Scott runs S-72 then S-73 and syncs; Claude tests them
+  - [x] Mr. Scott ran S-72 and S-73 and synced; both passed (Test 43, Dec 3)
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

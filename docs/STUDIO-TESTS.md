@@ -6,6 +6,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 43: S-72 and S-73 synced (December 3, 2026, Sonnet)
+
+Both passed (Studio 5e00104 and 7204e09). Lint, build and check:audio pass (704 clips, 0 problem clips). No console errors apart from the expected offline ones.
+
+- S-72: the two bot.ts lines match. All 48 rows for W1-L1 to W3-L2 (seed 101) are identical to a fresh run of the pre-S-71 robot (3813bd8). The same commit also changed src/App.tsx (bottom bar spacing), the small Loadout cover fix.
+- S-73: only W3_LEVEL3 waves and balance changed. Seed 101: Easy 92 random (100W / 100A), Normal 61 (90 / 87), Hard 54 (100 / 100), Expert 22 (100 / 99). 8 rolls: random plans 91 / 65 / 46 / 26, matching the design.
+- Headless at both sizes: one Rime Hound at 9 s in Wave 1, one Spire Wyvern at 10 s in Wave 2; Stonewatch Pass keeps its own waves. Frostproof, foam and wyvern rules hold.
+- Intel cards: every tapped word plays a clip. "run" showed nothing on its first tap while the word sound file was still loading; it played on three later taps.
+
+Ranked problems (cosmetic):
+1. At 1093 x 614 with Spanish on, the bottom bar is 16 px too wide and Loadout covers the end of the Fire Foam Tower card (high confidence). Fixed at 1366 and at 1093 in English.
+2. The Loadout fix also hides the placement hint text at the right of the bottom bar on screens narrower than 1536 px, which includes school Chromebooks (from the code; high confidence). That text includes the "Placing ..." guidance. Ask Mr. Scott whether he misses it.
+
+Mr. Scott should check by hand: play Skyreach Bridge once on Normal; look and sound of hounds and wyverns.
+
+Headless limits: no audio heard, no real mic, no speech worker.
+
+---
+
 ## Test 42: S-68, S-69, S-70, S-71 synced (December 3, 2026, Opus)
 
 All four passed their own checks (Studio aaab1bb holds S-68 and S-69, 3813bd8 S-70, 09af1f4 S-71). Each diff touches only its listed files plus new art and 24 card word clips. Lint, build and check:audio pass (704 sprite clips, 0 problem clips). Console clean apart from the expected offline errors. One problem found in the Lab robot (problem 1), caused by Claude's own S-71 wording.

@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-73: Skyreach Bridge gets its own waves and balance (Rime Hounds and Spire Wyverns join the fight)
 
-Status: ready (run after S-72)
+Status: tested (Test 43, passed)
 Goes with: CHECKLIST W3-L3; Test 42; docs/balance-sweeps/2026-12-03-w3l3-s73.md
 
 Why: Skyreach Bridge still borrows the Stonewatch Pass waves, so the new creatures never appear. This list follows the wave design rules: a lone Rime Hound scouts Wave 1, a lone Spire Wyvern scouts Wave 2, small hound packs from Wave 2 on, weight in Waves 5 and 6, and a Rime Hound rush closes Wave 7. Cinder Imps and Splitters are out (the hounds are this level's fast creature). Claude tested it on the Lab robot over 8 rolls with S-72 in place; all four difficulties land on target.
@@ -70,7 +70,7 @@ CLAUDE TESTS AFTER: diff touches only W3_LEVEL3 waves and balance; W3_LEVEL2 unc
 
 ## S-72: Lab robot: the "fast pack" rule is for frostproof creatures only
 
-Status: ready (run next; code only, small)
+Status: tested (Test 43, passed)
 Goes with: Test 42 problem 1
 
 Why: S-71 taught the Lab robot to answer fast packs (speed 2.0 or more) with Fire Foam, a Golem or a Tesla Spire. Claude's prompt set that line at speed 2.0, which also catches Wisps, Bats and Cinder Imps. So the robot now builds differently in every World 1 to World 3 level, and its numbers drifted far from the tuned ones (for example World 1 Level 2 Normal: random plans 66% to 52%, best plan 100% to 70%). The game itself did not change; only the robot's measuring did. Claude tried this fix on a copy: all 48 older rows match the old robot exactly again.

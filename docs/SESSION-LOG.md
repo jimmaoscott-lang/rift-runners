@@ -192,6 +192,12 @@ Sessions before December 1, the November 22 bug table and older plans are in `do
 
 ---
 
+## Session (Test 43: S-72 and S-73, December 3, 2026, Sonnet)
+
+- Both passed (Studio 5e00104, 7204e09). 48 older Lab rows identical to the pre-S-71 robot; W3-L3 matches the design over 8 rolls.
+- Two cosmetic notes in Test 43. Next: W3-L4 Mistveil Gorge (Opus).
+- Studio repo only read.
+
 ## Session 55: December 1, 2026 (Test 25b price check, Opus)
 
 - Ran Mr. Scott's build-only Archer and Ember line in the Studio sim and Lab with tower and upgrade prices at x1.0 to x1.25 (scripts in tools/studio-tests/test25/).

@@ -17,6 +17,7 @@ Updated December 3, 2026 (afternoon). Keep this to one page. Replace old facts i
 - Dec 3: S-62 and S-63 passed (Test 40). S-66 written: removes leftover "Free Placement unlocked" wording.
 - Dec 3: S-64 to S-67 passed (Test 41): u_e and e_e speech, Skyreach Bridge words and clips, Free Placement wording, win badges.
 - Dec 3: S-68 to S-71 passed (Test 42): cub no longer passes for cube; Skyreach Bridge map; Fire Foam Tower; Rime Hound and Spire Wyvern.
+- Dec 3: S-72 and S-73 passed (Test 43).
 - Dec 3: the S-71 robot rule shifted older Lab numbers (Claude's wording). Fix: S-72. W3-L3 waves designed on the robot: S-73.
 
 ## Do next
@@ -29,9 +30,9 @@ Updated December 3, 2026 (afternoon). Keep this to one page. Replace old facts i
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
-- Batch ready, in order: S-72 (Lab robot fix, code only), S-73 (Skyreach Bridge waves and balance). Sync once after S-73.
-- Small cosmetic fix to give AI Studio directly: the Loadout button covers the end of the Fire Foam Tower card at 1366 wide.
-- Then Claude tests the batch (Sonnet is enough) and moves to W3-L4 Mistveil Gorge (Opus).
+- S-72 and S-73 passed (Test 43). Skyreach Bridge has its own waves and balance. Mr. Scott still to play it once on Normal.
+- Small cosmetic items: Loadout covers the Fire Foam Tower card at 1093 wide with Spanish on; the placement hint text is now hidden below 1536 wide.
+- Next: W3-L4 Mistveil Gorge (Opus).
 
 ## Coming up
 - Expert hero power work (on hold).
