@@ -6,6 +6,15 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 36: S-55, World 3 plan, December 2, 2026, Opus)
+
+- S-55 passed (Studio 17b6b25). Added tools/studio-tests/victory_finish_check.py.
+- Mr. Scott does not like Stonewatch Pass reusing the Dawnbreak map. Wrote docs/WORLD3-PLAN.md: new Stonewatch map, Acid Sprayer, Crag Troll, Granite Shellback; Levels 3 to 5 (Fire Foam Tower, Sentinel Lens and camo, Flak Cannon; reading u_e and e_e, contrast pairs, mixed with soft c and g and the skipped blends).
+- Old W3-L2 Expert numbers kept as the Expert reference (Lab EXPERT_CEILING stays fixed).
+- Wrote S-56 (new Stonewatch map only).
+- Studio repo only read.
+- Next: Mr. Scott answers the plan questions and runs S-56 (sync now); Claude tests it, runs the Lab on the new map, writes S-57 and S-58.
+
 ## Session (Test 35: S-54, December 2, 2026, Sonnet)
 
 - S-54 passed (Studio e5d8abf). Added tools/studio-tests/tutorial_end_check.py.

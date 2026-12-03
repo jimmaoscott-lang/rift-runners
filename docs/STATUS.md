@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 2, 2026. Keep this to one page. Replace old facts instead of adding to them.
+Updated December 2, 2026 (evening). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -11,7 +11,8 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 - A first student playtest (December 1) was short and very encouraging.
 - Guest login test (November 30): everything worked at school.
 - Wave redesign done (S-46 to S-51). Lab fix S-52 passed: random plans win now averages over 200 word rolls.
-- S-53 written: 8 balance numbers retuned, all within 3 points of target on the Lab robot.
+- Victory finish (S-55) passed (Test 36).
+- World 3 plan written (`docs/WORLD3-PLAN.md`): Stonewatch Pass gets its own map, a new defender and two new creatures; Levels 3 to 5 planned.
 
 ## Do next
 1. Wave redesign is done (S-46 to S-51, all passed Dec 2).
@@ -21,14 +22,16 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 5. S-54 (tutorial fix) passed (Test 35).
 6. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
 
-## Victory finish
-- S-55 is ready to run (S-54 passed). Sync after it.
+## World 3
+- Mr. Scott answers the 4 questions at the end of `docs/WORLD3-PLAN.md`.
+- S-56 (Stonewatch Pass map) is ready. Sync now after it.
+- Then S-57 (Acid Sprayer), S-58 (Crag Troll, Granite Shellback), S-59 (waves and balance).
+- Old W3-L2 Expert stays the Expert reference (100% win, 78% Anchor, about 20% random plans win).
 
 ## Coming up
 - Expert hero power work (on hold).
 - Multiple rift openings (more than one creature entrance) are fine, saved for World 4 (Mr. Scott, Dec 2). Worlds 1 to 3, including the new W3-L2 map, keep one rift opening.
-- Victory finish after a win.
-- Fire foam tower, then more World 3 levels and Worlds 4 to 8.
+- World 3 Levels 3 to 5 (plan in `docs/WORLD3-PLAN.md`), then Worlds 4 to 8.
 
 ## Separate project
 - The district asked for an ELL compliance tracker. It does not belong in this repo.
@@ -42,4 +45,5 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 | Recent tests | `docs/STUDIO-TESTS.md` |
 | Recent sessions | `docs/SESSION-LOG.md` |
 | Balance targets and recent runs | `docs/BALANCE-RESULTS.md` |
+| World 3 plan (Levels 2 to 5) | `docs/WORLD3-PLAN.md` |
 | Anything older | `docs/archive/` |

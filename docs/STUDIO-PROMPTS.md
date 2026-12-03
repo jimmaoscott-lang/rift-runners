@@ -23,9 +23,65 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-56: Stonewatch Pass gets its own map (switchbacks down the pass)
+
+Status: ready
+Goes with: docs/WORLD3-PLAN.md (Stonewatch Pass), Mr. Scott (Dec 2: "I don't like the repeat map")
+
+Why: World 3 Level 2 reuses the Dawnbreak Terrace map from Level 1. This prompt gives it its own map only. Waves, creatures, words and balance stay as they are for now; new creatures, a new defender and new waves come in later prompts.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-56: give World 3 Level 2 (Stonewatch Pass) its own battlefield map. Do only this task.
+
+Files to change: src/data/level1.ts (W3_LEVEL2 map fields only), src/game/sprites.ts (the 'w3-l2' map entry only), one new image in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: W3_LEVEL1 and its map, every other level, W3_LEVEL2 waves, balance, countScale, words, runes, cutscenes, creatures, defenders, speech, audio, the tutorial, the victory finish, save data, and the Balance Lab code. Do not change EXPERT_CEILING in src/balance/labTypes.ts: it keeps the old Stonewatch Pass numbers (100% win, 78% Anchor) as the Expert reference.
+
+1. Make a new battlefield image: src/assets/images/map_w3_l2_stonewatch_pass_<id>.jpg, 1400 x 782, JPG, under 300 KB.
+   Style: the same World 3 look as map_w3_l1_dawnbreak_terrace (2.5D top-down hand-inked illustration, sunlit alpine terraces, pale cobblestone road the same width as Dawnbreak, clouds past the cliff edges). Open buildable grass, no painted tower pads.
+   Layout (positions are fractions of width and height, measured from the top left):
+   - The purple rift swirls inside the arch of a ruined stone watchtower gate at the upper right (about 0.84, 0.15).
+   - The road leaves the gate heading left along a cliff ledge (about y 0.20), to a tight hairpin turn on the left side (about x 0.21, y 0.33).
+   - It runs back right across a wide grassy terrace (about y 0.43), to a second tight hairpin on the right side (about x 0.77, y 0.56).
+   - It turns left and down through a narrow rocky gorge between two tall carved stone watchtowers (about x 0.56 to 0.66, y 0.62 to 0.67).
+   - It crosses a short stone arch bridge over a misty chasm (about x 0.48, y 0.72 to 0.78).
+   - It ends at the Rift Anchor (tall carved dark stone obelisk with a glowing cyan runic orb, on a round stone platform) at the lower center (about 0.47, 0.85).
+   - The grass inside both hairpins is open and wide enough for several towers.
+   - Keep the bottom-left corner (left 28 percent, bottom 18 percent) plain grass or cliff with no road, so the Rift Locks bar stays clear.
+   - No text, labels or UI in the image.
+2. In src/game/sprites.ts point 'w3-l2' at the new image. 'w3-l1' stays on the Dawnbreak image.
+3. In W3_LEVEL2 (src/data/level1.ts) give the level its own map fields instead of copying W3_LEVEL1:
+   - pathUv: trace the center line of the painted road from the rift gate to the Anchor platform, 18 to 26 points, so creatures walk on the road.
+   - riftUv at the gate arch, campUv on the Anchor platform, wardenUv on open ground just right of the Anchor.
+   - riverUv: [].
+   - noBuildPolys: the cliff drops and cloud edges, the watchtower gate, both gorge walls and the two watchtowers, and the chasm under the bridge. Label each one. Towers may still go on all open grass, including inside both hairpins.
+   - backdropImage: the new image.
+   - description: "Wind-carved watchtowers guard the switchbacks of Stonewatch Pass. Build inside the hairpin turns to cover two roads at once while you master silent-e long o (o_e) and keep your a_e and i_e skills sharp."
+4. Trail defenders (Spike Pit, Golem, Gravity Snare) must still snap to the road, including on the bridge and in the gorge. The existing rule stays: no trail defenders in the first quarter of the trail.
+5. In BUILD.md, Mr. Scott's decisions, add: "Every level has its own map; no reused maps (Mr. Scott, Dec 2). Stonewatch Pass (W3-L2) map: switchbacks down the pass, two hairpins, a gorge and a bridge (S-56). EXPERT_CEILING keeps the old Stonewatch Pass numbers (100% win, 78% Anchor) as the Expert reference."
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-56: Stonewatch Pass has its own switchback map; waves and balance unchanged."
+7. This prompt adds art: remind Mr. Scott to sync now.
+
+Done when:
+- Lint and build pass.
+- World 3 Level 2 shows the new switchback map; World 3 Level 1 still shows Dawnbreak Terrace.
+- Creatures walk on the painted road the whole way, from the gate to the Anchor.
+- Towers cannot be placed on cliffs, the gorge walls, the watchtowers or the chasm; they can be placed inside both hairpins.
+- Spike Pits snap onto the bridge and the gorge road.
+- Nothing important sits under the Rift Locks bar in the bottom-left corner.
+- The image is under 300 KB.
+- Balance Lab: Expert ceiling still reads W3-L2, 100% win, 78% Anchor.
+- Synced to GitHub.
+```
+
+CLAUDE TESTS AFTER: diff touches only the listed files; overlay pathUv and noBuildPolys on the image at 1366 x 768 and 1093 x 614 and check the road match; force-spawn creatures and watch them walk it; try tower and trail placement on every no-build area and both hairpins; full Lab run on W3-L2 (all four difficulties, 8 rolls) to see how far the new map moves balance before S-59. Mr. Scott checks by hand: does the map look good and feel different from Level 1.
+
+---
+
 ## S-55: Victory finish (watch the last creature fall, earn stars, fade into the cutscene)
 
-Status: ready (S-54 passed, Test 35)
+Status: tested (passed, Test 36)
 Goes with: CHECKLIST victory finish (Mr. Scott, Nov 30)
 
 Why: when the last creature dies, the game jumps away in the same instant. The student never sees the battle end. Wanted: the last creature falls, a short celebration with stars, then a smooth fade into the victory cutscene.

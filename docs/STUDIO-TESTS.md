@@ -6,6 +6,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 36: S-55 synced, victory finish (December 2, 2026, Opus)
+
+S-55 passed (Studio 17b6b25). The diff is only the seven listed files. Lint and build pass. Forced each ending through the game engine headless at 1366 x 768 and 1093 x 614 (`tools/studio-tests/victory_finish_check.py`).
+
+- Final Wave on a Bonus Surge level: battle holds 1.5 seconds (phase victory, no panel, no hero powers or wave button), then the milestone panel with 3 stars. Seal the Rift fades to black, the victory cutscene fades in, results show the same 3 stars.
+- Bonus Surge cleared, and a level with no Bonus Surge: hold, then the "Rift Sealed!" panel with stars and Continue, fade, cutscene, results.
+- The hold waits while paused (2 seconds paused, still holding).
+- The win is reported once, even with a double press. Projectiles clear at the hold.
+- Reduced Motion: hold still 1.5 seconds, stars appear at once, no fades.
+- Loss: the Anchor falling goes straight to the defeat cutscene, as before.
+- Panels fit at both window sizes. No console errors from the game.
+
+Ranked notes (no prompt needed):
+1. "Rift Sealed!" uses a serif font, like the milestone panel did before S-55 (low harm; a cosmetic fix he can give AI Studio directly if he wants Lexend there).
+
+Headless limits: the sounds (win chime, star taps) and the feel of the timing need Mr. Scott's ears and eyes.
+
+---
+
 ## Test 35: S-54 synced, tutorial ending (December 2, 2026, Sonnet)
 
 S-54 passed (Studio e5d8abf). The diff is only the five listed files. Lint, build and check:audio pass (657 clips, 0 problem clips). Played the tutorial headless at 1366 x 768 and 1093 x 614 (`tools/studio-tests/tutorial_end_check.py`).

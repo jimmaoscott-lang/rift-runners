@@ -43,12 +43,24 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 ## Victory finish
 
-- [ ] S-55 written (Dec 2): ready to run (S-54 passed). Mr. Scott runs it, syncs, Claude tests it. Today a win cuts away at once, before the player sees every creature defeated. Wanted: the battle plays until the last enemy is defeated, then a congratulations moment with a visual reward such as a star rating, then a smooth transition into the cutscene. Claude checks the Studio win code and existing star rating, then writes the prompt (the cutscene pause still applies: no new cutscene art or narration)
+- [x] S-55 victory finish: passed (Dec 2, Test 36)
 
 ## New levels and towers
 
+Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, Dec 2).
+
 - [ ] World 4: design maps with multiple rift openings. Multiple rift openings (more than one creature entrance) are fine, saved for World 4 (Mr. Scott, Dec 2). Worlds 1 to 3, including the new W3-L2 map, keep one rift opening.
-- [ ] Design the fire foam tower and pick its debut level, World 3 Level 3 or later; the Golem stays and built levels do not change (Mr. Scott, Nov 29; notes in ARSENAL.md) (Opus)
+- [ ] Mr. Scott answers the plan questions (defender picks, camo, map wishes)
+- [ ] Stonewatch Pass rebuild (W3-L2), Expert stays at the old reference
+  - [ ] S-56 new map (ready; sync now); Claude tests and runs the Lab on the new map
+  - [ ] S-57 Acid Sprayer (after plan OK)
+  - [ ] S-58 Crag Troll (Regen) and Granite Shellback (after plan OK)
+  - [ ] S-59 waves and balance, designed on the robot over 8 rolls
+- [ ] W3-L3 Skyreach Bridge: u_e and e_e, Fire Foam Tower, Rime Hound, Spire Wyvern
+- [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram
+- [ ] W3-L5 The Silver Crown: mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
+
+- [x] Fire foam tower placed in W3-L3 (plan, Dec 2); final numbers set on the robot before its prompt
 - [ ] Claude picks the reading skills for World 3 Levels 2 to 5 and Worlds 4 to 8 from DESIGN.md, writes the word lists, and checks them before AI Studio builds each level (Opus)
 - [ ] Plan the World 2 patterns the Studio build skipped (ng, nk, tch, floss ff ll ss, three-letter blends, other l and r blends): extra World 2 levels or review in World 3 (Opus; Test 9 problem 6)
 
