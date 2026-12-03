@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-52: Balance Lab: each random plan gets its own word roll
 
-Status: ready
+Status: tested (passed Dec 2, 2c2f9bc: code identical to Claude's tested copy; seed 101 matches all 48 cells)
 Goes with: CHECKLIST "Lab fix" (Mr. Scott approved Dec 2), Test 30
 
 Why: the Lab plays all 200 random plans on one shared word roll. A lucky roll (an early Mega Forge) lets most plans win, an unlucky one sinks most of them, so "random plans win" swung from 27% to 79% on W1-L4 Hard depending on the seed, and the Lab's balance suggestions swung with it. Fix: each random plan also plays once on its own word roll, and only that result counts toward "random plans win". Ranking, refining, the best plan, the good plan and Anchor stay on the shared roll, so those numbers do not move at all. Claude tested the exact code: best plan and Anchor match in all 48 cells; random plans win now stays within a few points across Lab seeds (W1-L4 Hard 38 to 49, was 27 to 79). The Lab takes about a third longer.

@@ -2,6 +2,63 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## Full Lab run after S-52 (December 2, 2026, Opus; Test 31)
+
+Synced code 2c2f9bc, Plays like Mr. Scott, target reader per difficulty. Random plans win now uses 200 word rolls. Seed 101 matches the Test 30 prediction in every cell.
+
+| Cell | Target | Seed 101 | Seed 202 | Average | Lab W / A |
+|---|---|---|---|---|---|
+| W1-L1 Easy | 95 | 95 | 96 | 95.5 | 100W / 100A |
+| W1-L1 Normal | 65 | 56 | 59 | 57.5 | 100W / 100A |
+| W1-L1 Hard | 50 | 39 | 46 | 42.5 | 100W / 100A |
+| W1-L1 Expert | 27 | 31 | 28 | 29.5 | 100W / 100A |
+| W1-L2 Easy | 95 | 96 | 96 | 96 | 100W / 100A |
+| W1-L2 Normal | 65 | 51 | 49 | 50 | 100W / 100A |
+| W1-L2 Hard | 50 | 50 | 47 | 48.5 | 100W / 100A |
+| W1-L2 Expert | 27 | 28 | 27 | 27.5 | 100W / 100A |
+| W1-L3 Easy | 94 | 92 | 96 | 94 | 100W / 100A |
+| W1-L3 Normal | 64 | 75 | 74 | 74.5 | 100W / 97A |
+| W1-L3 Hard | 49 | 32 | 31 | 31.5 | 100W / 83A |
+| W1-L3 Expert | 27 | 28 | 24 | 26 | 100W / 85A |
+| W1-L4 Easy | 94 | 96 | 93 | 94.5 | 100W / 91A |
+| W1-L4 Normal | 64 | 66 | 74 | 70 | 100W / 87A |
+| W1-L4 Hard | 49 | 38 | 49 | 43.5 | 80W / 75A |
+| W1-L4 Expert | 27 | 27 | 23 | 25 | 100W / 89A |
+| W1-L5 Easy | 93 | 95 | 94 | 94.5 | 100W / 100A |
+| W1-L5 Normal | 63 | 73 | 73 | 73 | 100W / 99A |
+| W1-L5 Hard | 49 | 54 | 55 | 54.5 | 100W / 89A |
+| W1-L5 Expert | 26 | 29 | 25 | 27 | 90W / 72A |
+| W2-L1 Easy | 93 | 92 | 90 | 91 | 100W / 82A |
+| W2-L1 Normal | 63 | 65 | 74 | 69.5 | 100W / 100A |
+| W2-L1 Hard | 48 | 34 | 30 | 32 | 90W / 81A |
+| W2-L1 Expert | 26 | 27 | 23 | 25 | 100W / 81A |
+| W2-L2 Easy | 93 | 90 | 92 | 91 | 100W / 100A |
+| W2-L2 Normal | 63 | 73 | 66 | 69.5 | 100W / 99A |
+| W2-L2 Hard | 48 | 63 | 65 | 64 | 100W / 90A |
+| W2-L2 Expert | 26 | 31 | 32 | 31.5 | 100W / 85A |
+| W2-L3 Easy | 92 | 82 | 88 | 85 | 100W / 97A |
+| W2-L3 Normal | 62 | 79 | 80 | 79.5 | 100W / 100A |
+| W2-L3 Hard | 47 | 38 | 41 | 39.5 | 100W / 64A |
+| W2-L3 Expert | 26 | 28 | 28 | 28 | 100W / 81A |
+| W2-L4 Easy | 92 | 92 | 89 | 90.5 | 100W / 89A |
+| W2-L4 Normal | 62 | 53 | 58 | 55.5 | 100W / 73A |
+| W2-L4 Hard | 47 | 52 | 53 | 52.5 | 100W / 96A |
+| W2-L4 Expert | 26 | 28 | 18 | 23 | 100W / 89A |
+| W2-L5 Easy | 92 | 90 | 91 | 90.5 | 100W / 99A |
+| W2-L5 Normal | 62 | 56 | 53 | 54.5 | 100W / 97A |
+| W2-L5 Hard | 47 | 65 | 62 | 63.5 | 100W / 77A |
+| W2-L5 Expert | 26 | 29 | 30 | 29.5 | 100W / 81A |
+| W3-L1 Easy | 91 | 90 | 94 | 92 | 100W / 100A |
+| W3-L1 Normal | 61 | 57 | 70 | 63.5 | 100W / 99A |
+| W3-L1 Hard | 46 | 47 | 36 | 41.5 | 100W / 100A |
+| W3-L1 Expert | 25 | 23 | 28 | 25.5 | 100W / 95A |
+| W3-L2 Easy | 91 | 97 | 98 | 97.5 | 100W / 96A |
+| W3-L2 Normal | 61 | 63 | 67 | 65 | 100W / 100A |
+| W3-L2 Hard | 46 | 43 | 50 | 46.5 | 90W / 82A |
+| W3-L2 Expert | 25 | 19 | 18 | 18.5 | 100W / 78A |
+
+Retune list (10+ points off, average of both seeds): W1-L2 Normal (50, target 65), W1-L3 Hard (31.5, 49), W2-L1 Hard (32, 48) are too hard; W1-L3 Normal (74.5, 64), W1-L5 Normal (73, 63), W2-L2 Hard (64, 48), W2-L3 Normal (79.5, 62), W2-L5 Hard (63.5, 47) are too easy.
+
 ## Lab fix: random plans on their own word rolls (December 2, 2026, Opus; prompt S-52, Test 30)
 
 After S-52, "random plans win" counts each of the 200 random plans on its own word roll. Best plan and Anchor do not change. Expect the numbers below for Lab seed 101. A single Lab run is now enough to judge random plans win (a few points of noise); the 8-roll rule (wave rule 7) is still needed for best plan and Anchor.

@@ -6,6 +6,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 31: S-52 synced, full Lab run (December 2, 2026, Opus)
+
+S-52 passed (Studio 2c2f9bc). bot.ts and labTypes.ts are identical to the copy Claude tested; BUILD.md decision added; lint and build pass. Lab robot run on every cell at Lab seeds 101 and 202: seed 101 matches the Test 30 prediction exactly, and every best plan and Anchor number is unchanged. Grid in BALANCE-RESULTS.md.
+
+Ranked problems:
+1. **Eight cells are 10 or more points off the random-plans target** (average of both seeds; high confidence): W1-L2 Normal (50, target 65), W1-L3 Hard (31.5, 49), W2-L1 Hard (32, 48) are too hard; W1-L3 Normal (74.5, 64), W1-L5 Normal (73, 63), W2-L2 Hard (64, 48), W2-L3 Normal (79.5, 62), W2-L5 Hard (63.5, 47) are too easy. Best plan still wins 90 to 100% everywhere, so these are retune jobs, with no game breaking.
+2. Borderline (6 to 8 points, recheck after the retune): W1-L1 Normal and Hard, W1-L4 Hard, W2-L3 Easy and Hard, W2-L4 Normal. W3-L2 Expert (18.5) is the decided Expert reference and stays.
+3. Single seeds still differ by up to about 12 points in a few cells (plan sampling, not reading luck). Use the average of 2 seeds when tuning.
+
+All Expert cells are on target.
+
+---
+
 ## Test 30: Lab fix, random plans on their own word rolls (December 2, 2026, Opus)
 
 Tested on Claude's copy of the Studio Lab (d4e3c23) before writing S-52. No game change.

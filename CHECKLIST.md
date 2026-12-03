@@ -28,8 +28,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - W3-L1 Expert moved to the hero power item: random wins already on target (23 to 25%); only its Anchor is too high (90 to 97%)
 - [ ] Lab fix: give the 200 random plans different word rolls, so one Lab run shows the true average instead of one lucky or unlucky roll. Mr. Scott approved Dec 2
   - [x] Claude tested it on the robot (Test 30) and wrote S-52 (Dec 2)
-  - [ ] Mr. Scott runs S-52, syncs, runs the Lab (seed 101) and checks the four Done when rows; Claude tests it
-  - [ ] Retune random plans win from one full Lab run: several Hard and Normal cells are off target now that the number is true (list in BALANCE-RESULTS.md) (Opus)
+  - [x] Mr. Scott ran S-52 and synced; Claude ran the full Lab on seeds 101 and 202 (passed Dec 2, Test 31)
+  - [ ] Retune the 8 cells 10+ points off random plans win (list in Test 31 and BALANCE-RESULTS.md), averaging 2 seeds per check (Opus)
 - [x] Wave design rules written in BALANCE-RESULTS.md (Dec 2), so new levels start on target
 - [ ] Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty

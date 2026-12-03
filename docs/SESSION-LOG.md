@@ -6,6 +6,14 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session 67: December 2, 2026 (S-52 check and full Lab run, Opus)
+
+- S-52 synced (2c2f9bc): code identical to the tested copy; lint and build pass.
+- Ran the Lab robot on all 48 cells, seeds 101 and 202. Seed 101 matches the prediction exactly; best plan and Anchor unchanged.
+- Eight cells are 10+ points off random plans win: 3 too hard (W1-L2 Normal, W1-L3 Hard, W2-L1 Hard), 5 too easy (W1-L3 Normal, W1-L5 Normal, W2-L2 Hard, W2-L3 Normal, W2-L5 Hard). All Expert cells on target.
+- Wrote Test 31. Studio repo only read.
+- Next: Opus chat retunes the 8 cells.
+
 ## Session 66: December 2, 2026 (Lab fix, Opus)
 
 - Found the cause in Studio bot.ts Phase 1: all 200 random plans share one word roll.
