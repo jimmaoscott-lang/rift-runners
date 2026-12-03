@@ -1,10 +1,10 @@
 # Where We Are Now
 
-Updated December 3, 2026 (late morning). Keep this to one page. Replace old facts instead of adding to them.
+Updated December 3, 2026 (afternoon). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
-- Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 3. Stonewatch Pass (W3-L2) has its own map, the Acid Sprayer, the Crag Troll and the Granite Shellback. Skyreach Bridge (W3-L3) has its words and clips but still borrows the Stonewatch Pass map, waves and creatures.
+- Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 3. Stonewatch Pass (W3-L2) has its own map, the Acid Sprayer, the Crag Troll and the Granite Shellback. Skyreach Bridge (W3-L3) has its words, clips, its own three-spire map, the Fire Foam Tower, the Rime Hound and the Spire Wyvern; it still borrows the Stonewatch Pass waves until S-73.
 - The title page shows wins by difficulty (E N H EX badges).
 
 ## Latest news
@@ -16,7 +16,8 @@ Updated December 3, 2026 (late morning). Keep this to one page. Replace old fact
 - S-56, S-56b, S-57, S-58 passed (Test 37). The new map made W3-L2 harder; S-59 to S-61 passed (Test 38); Stonewatch Pass numbers are on target.
 - Dec 3: S-62 and S-63 passed (Test 40). S-66 written: removes leftover "Free Placement unlocked" wording.
 - Dec 3: S-64 to S-67 passed (Test 41): u_e and e_e speech, Skyreach Bridge words and clips, Free Placement wording, win badges.
-- Dec 3: one gap found: speak mode lets "cub" pass for "cube" (Azure's combined "ju" sound). Fix written: S-68.
+- Dec 3: S-68 to S-71 passed (Test 42): cub no longer passes for cube; Skyreach Bridge map; Fire Foam Tower; Rime Hound and Spire Wyvern.
+- Dec 3: the S-71 robot rule shifted older Lab numbers (Claude's wording). Fix: S-72. W3-L3 waves designed on the robot: S-73.
 
 ## Do next
 1. Wave redesign is done (S-46 to S-51, all passed Dec 2).
@@ -28,9 +29,9 @@ Updated December 3, 2026 (late morning). Keep this to one page. Replace old fact
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
-- AI Studio Build stopped responding Dec 3 late morning (Google side; Gemini app works). Wait and retry in a fresh chat.
-- Batch ready, in order: S-68 (long u speech fix; skip its benchmark step), S-69 (Skyreach Bridge map, Sync now), S-70 (Fire Foam Tower, Sync now), S-71 (Rime Hound and Spire Wyvern, Sync now).
-- Then Claude tests the batch and designs S-72 (W3-L3 waves and balance) on the Lab robot (Opus).
+- Batch ready, in order: S-72 (Lab robot fix, code only), S-73 (Skyreach Bridge waves and balance). Sync once after S-73.
+- Small cosmetic fix to give AI Studio directly: the Loadout button covers the end of the Fire Foam Tower card at 1366 wide.
+- Then Claude tests the batch (Sonnet is enough) and moves to W3-L4 Mistveil Gorge (Opus).
 
 ## Coming up
 - Expert hero power work (on hold).

@@ -1827,3 +1827,278 @@ CLAUDE TESTS AFTER: screenshots of W2-L3, W2-L4, W2-L5 and W3-L1 at both sizes.
 
 ---
 
+## S-67: Win badges for each difficulty on the level cards
+
+Status: tested (passed, Test 41)
+Goes with: Mr. Scott's choice Dec 3 (badges on today's title page instead of a world map for now; mockup Level-cards-with-wins.png)
+
+Why: students can't see which difficulties they have beaten. A lit badge per difficulty gives a reason to replay a level on Hard or Expert. The game saves only one star score per level today, so it first needs to save wins by difficulty. This is also the first step if a painted world map is added later.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-67: save wins by difficulty and show them on the title page level cards and difficulty buttons. Do only this task.
+
+Files to change: src/lib/metrics.ts (StoredProgress, defaultProgress, loadProgress), src/App.tsx (the battle-finished progress update only), src/components/TitleScreen.tsx (level cards and the difficulty selector only), docs/SESSION-LOG.md, BUILD.md.
+Leave alone: levelStars, levelWins, wins, losses, battles, unlock rules, the battle engine, the Balance Lab, words, Teacher Mode tools, and every other screen.
+
+1. Save data (metrics.ts). Add to StoredProgress:
+   levelDifficultyStars: Record<string, Partial<Record<DifficultyId, number>>>
+   It holds the best stars for each level and difficulty the student has WON. Default {}.
+   loadProgress: read it if present (keep only easy, normal, hard, expert with numbers 1 to 3). If it is missing (older saves), build it once: for every level with levelWins above 0 (or levelStars above 0), set { easy: that level's levelStars, at least 1 }. Older wins did not record a difficulty, so they count as Easy wins and nothing claims more than we know.
+
+2. Saving a win (App.tsx, where levelStars and levelWins are updated after a battle). When res.win is true and the level is not the placement level, set levelDifficultyStars[lv.id][difficulty] to the higher of its old value and res.stars, using the difficulty the battle was played on (settings.difficulty, default 'normal'). A loss changes nothing.
+
+3. Level cards (TitleScreen.tsx). Under the sounds line of every unlocked level card, add a row of four small badges in DIFFICULTY_ORDER, labeled E, N, H, EX. Size about 26 x 16 px, rounded, text 10 px extra bold.
+   Won on that difficulty: filled in the difficulty's own color from the selector (easy emerald-400, normal cyan-400, hard amber-400, expert rose-400), dark text, a soft glow.
+   Not won yet: dark fill (#151a2e), border slate-700, text slate-500.
+   Each badge has a title and aria-label, for example "Hard: won, 2 stars" or "Expert: not won yet".
+   Locked and Coming Soon cards show no badges. The stars at the top right stay as they are.
+
+4. Difficulty selector (TitleScreen.tsx). Under each difficulty name, add a second small line (10 px, semibold) for the selected level: "✓ won" when levelDifficultyStars has that difficulty for the selected level, "not yet" otherwise. "✓ won" uses the difficulty's color when the button is not selected and dark text when it is selected; "not yet" is slate-500 (dark text when selected). Button sizes may grow to fit the second line; keep them in one row at 1093 x 614.
+
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-67: wins saved by difficulty; E N H EX badges on level cards and won/not yet under the difficulty buttons." Add to the Mr. Scott's decisions list in BUILD.md: "The title page shows which difficulties each level has been won on (E N H EX badges, won/not yet on the difficulty buttons). Wins from before Dec 3 count as Easy wins. A painted world map may replace the level cards later; it would read the same save data. (Mr. Scott, Dec 3, S-67)"
+```
+
+Done when (Mr. Scott checks):
+1. On the title page, levels you already beat show a green E badge; the other badges are dark.
+2. Pick a level, choose Hard, win it. Back on the title page that level's H badge is lit orange and the Hard button says "✓ won".
+3. Lose a level on Expert: nothing new lights.
+4. Reload the page: the badges are still there.
+5. Sync (end of the S-64 to S-67 batch).
+
+CLAUDE TESTS AFTER:
+- Load an older save (no levelDifficultyStars) in headless Chrome: beaten levels show only E lit; nothing else in the save changes.
+- Force a win on Hard through the engine: H lights, stars saved, reload keeps it; a forced loss lights nothing.
+- Screenshots at 1366 x 768 and 1093 x 614: badges fit on every card in Worlds 1 to 3, difficulty buttons stay in one row.
+
+---
+
+## S-66: Free Placement is in every level now: remove the leftover "unlock" wording
+
+Status: tested (passed, Test 41)
+Goes with: Mr. Scott's report Dec 3 (World 3 Level 1 results screen says "Free Placement unlocked for World 3"); Test 40 problem 1 and 2
+
+Why: Free Placement now works in every level, but World 3 Level 1 still tells students they just earned it (results screen, level card, opening scene, defeat tip), and World 2 Level 5 promises it as a reward. Students who placed towers freely since World 1 will be confused. Also, at 1366 x 768 with Spanish captions on, the placement hint pushes the newest defender card partly off the bar.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-66: Free Placement is in every level now. Remove the leftover wording that calls it a World 3 unlock, and fix one bottom bar spacing case. Do only this task.
+
+Files to change: src/data/level1.ts (the lines below only), src/data/ellSpanish.ts (the w3-l01-open-v1-2 captions only), src/App.tsx (the placement hint class only), docs/SESSION-LOG.md.
+Leave alone: freePlacement flags and placement code, every word list, waves, balance, cutscene images, audio files, and everything else.
+
+1. src/data/level1.ts:
+   a. W2_LEVEL5.rewardSummary: change 'World 3: The Silver Spires + Free Placement unlock' to 'World 3: The Silver Spires Unlocked'.
+   b. W3_LEVEL1.headline: change 'Free Placement at Dawnbreak Terrace' to 'Hold Dawnbreak Terrace'.
+   c. W3_LEVEL1.rewardSummary: change 'Free Placement unlocked for World 3' to 'Stonewatch Pass road opens ahead'.
+   d. W3-L1 opening cutscene, beat 'w3-l01-open-v1-2':
+      voiceText becomes 'Watch for silent e in the Rune Forge. It makes the vowel say its long name. Lock in long a and long i to seal Dawnbreak Terrace.'
+      captions become ['Watch for silent e in the Rune Forge.', 'Master silent-e long vowels (a_e and i_e) to seal Dawnbreak Terrace.']
+      voiceStyle becomes 'Encouraging, energetic mentor.'
+   e. W3-L1 defeat cutscene: in its voiceText, change 'With Free Placement, cluster a Frost Totem' to 'Cluster a Frost Totem'. Captions stay.
+   f. WORLDS.w3.subtitle: remove ' · Free Placement' from the end, so it reads 'Silent-E Long Vowels (a_e, i_e, o_e, u_e, e_e)'.
+   If any of these lines has a cached voice clip, delete only that clip's manifest entry so the new text is read instead. This is a correction of wrong text; it does not lift the cutscene pause.
+
+2. src/data/ellSpanish.ts, key 'w3-l01-open-v1-2': the captions become
+   ['Busca la e muda en la Forja de Runas.', 'Domina las vocales largas con e muda ("a_e" e "i_e") para sellar la Terraza del Alba.']
+
+3. src/App.tsx, the placement hint at the right of the bottom bar ("Tap a defender to place"): when Spanish captions are on, show it only at 2xl width and up ('hidden 2xl:flex'); when they are off, keep 'hidden xl:flex' as now.
+
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-66: removed leftover Free Placement unlock wording; Spanish bar fits at 1366."
+```
+
+Done when (Mr. Scott checks):
+1. Win World 3 Level 1 (or check the level card on the World 3 map): no line says Free Placement was unlocked; the results screen says "Stonewatch Pass road opens ahead".
+2. The World 2 Level 5 results screen says "World 3: The Silver Spires Unlocked".
+3. At a normal laptop size with Spanish captions on, every defender card in Stonewatch Pass shows in full beside Loadout and Intel.
+
+CLAUDE TESTS AFTER:
+- grep the Studio data for "Free Placement unlock" and "You earned Free Placement": none left.
+- tools/studio-tests (Test 40 script s62_63.py): at 1366 x 768 Spanish, the defender bar no longer scrolls.
+
+---
+
+## S-64: Teach the game two new silent e sounds (u_e and e_e)
+
+Status: tested (passed, Test 41; Azure ju gap fixed in S-68)
+Goes with: CHECKLIST "W3-L3 Skyreach Bridge"; DESIGN.md "World 3 Level 3"
+
+Why: Skyreach Bridge teaches long u (cube, rule) and long e (these, theme) with silent e. The game only knows silent e for a, i and o. Today a long e word like "theme" would be checked as if any vowel were fine, "them" would not be caught as the dropped-e mistake, and "use" would be blended letter by letter. Long u also has two sounds: /yoo/ in cube and /oo/ in rule, so each word needs to play its own vowel sound. This prompt changes code only. The words, clips and level come in S-65.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-64: teach the game silent e long u (u_e, two sounds) and silent e long e (e_e). Code only. Do only this task.
+
+Files to change: src/lib/speech.ts, src/lib/audio.ts, src/data/level1.ts (the WordEntry and PatternRule types and PATTERN_RULES only), src/components/RuneForgePanel.tsx, src/components/SoundRuleModal.tsx, src/components/BattleHUD.tsx (VOWEL_LOCK_STYLES only), src/components/QuickVoiceCheckModal.tsx, src/data/ellSpanish.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every word list and level, the engine, the Balance Lab, src/data/placement.ts, audio files, save data, every existing pattern rule and Spanish tip.
+
+1. New optional field on WordEntry: vowelSound?: string. It names the sound clip the word's vowel tile plays. When it is missing, the vowel tile plays the word's pattern, exactly as today. Only long u words that say /oo/ will set it, to 'u_e_oo'.
+
+2. New optional field on PatternRule: sound?: string, the sound clip the rule card plays for "/sound/ as in key word". When it is missing, use shortLabel as today.
+
+3. PATTERN_RULES: add three entries.
+   u_e:    label 'Long u (u_e)', shortLabel 'u_e', show '/ū/', word 'cube', ruleAudioId 'rule.magice.v1', ruleLine 'When a silent e sits at the end, it makes the vowel say its long name.'
+   u_e_oo: label 'Long u (u_e)', shortLabel 'u_e', sound 'u_e_oo', show '/oo/', word 'rule', ruleAudioId 'rule.magice.uoo.v1', ruleLine 'With a silent e at the end, u can also say oo, like in rule.'
+   e_e:    label 'Long e (e_e)', shortLabel 'e_e', show '/ē/', word 'these', ruleAudioId 'rule.magice.v1', ruleLine 'When a silent e sits at the end, it makes the vowel say its long name.'
+   (The clips snd:u_e, snd:u_e_oo, snd:e_e, the key words and rule.magice.uoo.v1 arrive in S-65. Until then the game falls back to the computer voice for them. That is expected.)
+
+4. Silent e now includes e. Change /^[aiou]_e$/ to /^[aeiou]_e$/ in all three places in SoundRuleModal.tsx and in RuneForgePanel.tsx.
+
+5. Rule card and tiles use the word's own vowel sound.
+   a. RuneForgePanel.tsx: add vowelSound?: string to the ruleModal state, set it from cur.vowelSound in openRuleForCurrent, and pass it to SoundRuleModal as a new prop.
+   b. SoundRuleModal.tsx: rule = getPatternRule(vowelSound || pattern). The Spanish tip still uses pattern. The "/sound/ as in" step plays rule.sound || patternDisplay. In the sound-by-sound blend and on the tiles, the target tile plays vowelSound || pattern.
+   c. RuneForgePanel.tsx word tiles: the target tile and the silent e tile play cur.vowelSound || curPat.
+
+6. Slow blend (src/lib/audio.ts speakWordSlow):
+   a. Add an optional fourth argument vowelSound?: string. RuneForgePanel passes cur.vowelSound.
+   b. Treat a word as silent e when it has 3 or more parts (today 4 or more, so "use" was missed), the last part is e, the part two from the end is a, e, i, o or u (today a, i, o or u), and the part before the e is a consonant.
+   c. The vowel tile plays vowelSound when given, otherwise `${vowel}_e` as today.
+   d. In phonemeFallbackText add e_e: 'ee', u_e_oo: 'oo', and change u_e to 'you'.
+
+7. Speech checking (src/lib/speech.ts). Use this pattern for a silent e word in all three places (inferWordPatterns, shortVowel, isVceTarget):
+   /^[bcdfghjklmnpqrstvwxyz]*([aeiou])[bcdfghjklmnpqstvxz]e$/
+   Changes from today: zero starting consonants are allowed (use), e counts as a silent e vowel (theme, these), and r, w and y never count as the consonant right before the final e (here and were are not silent e words). r, w and y still count as starting consonants (ride, rope, rule). In isVceTarget the vowel group can stay without parentheses.
+   a. LONG_VCE: add e: 'i'. Keep u: 'u' (both /yoo/ and /oo/ have the vowel u).
+   b. DEFAULT_PATTERN_FLOOR (the table with u_e): add e_e: { base: 52, min: 28, forbiddenSwaps: ['ɛ', 'ɪ', 'æ', 'eɪ', 'aɪ', 'ɑ', 'ʌ', 'oʊ'] }.
+   c. Add 'e_e' to the vowel pattern list ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e'] in scoreAzureWord.
+   d. acceptsWord (pin and pen support): skip a vowel that is part of a silent e word, so theme never also accepts "thime".
+   e. The dropped silent e catch now also covers e: "them" heard for "theme" is a miss unless the long e scores 84 or more (74 with grace), the same numbers as a, i, o and u.
+
+8. Lock color: in BattleHUD.tsx VOWEL_LOCK_STYLES add e_e: LOCK_STYLE_PALETTE[0].
+
+9. Voice check profiles (QuickVoiceCheckModal.tsx), same shape as o_e:
+   u_e: label 'Long u (u_e)', soundTile 'u_e', anchor 'cube', contrast 'cub', contrastPattern 'u', tip 'Let the silent e make the u say its long name, "you", or "oo" like in rule. Round your lips.', swapHint 'Say "you" or "oo" instead of the short "u" in cub.'
+   e_e: label 'Long e (e_e)', soundTile 'e_e', anchor 'theme', contrast 'them', contrastPattern 'e', tip 'Let the silent e make the e say its long name, "ee". Smile as you say it.', swapHint 'Stretch the vowel into "ee" instead of the short "e" in them.'
+
+10. Spanish (ellSpanish.ts), same shape as o_e:
+   u_e: labelEs 'Vocal larga "u_e" (e muda)'
+        tipEs 'La "e" al final es muda. La "u" dice su nombre en inglés, "iu", como en "cube", o dice "u", como en "rule".'
+        bridgeEs 'Compara "cub" (u corta) con "cube" (u larga). Practica con "cute", "tube" y "rule".'
+   e_e: labelEs 'Vocal larga "e_e" (e muda)'
+        tipEs 'La "e" al final es muda y hace que la primera "e" diga su nombre en inglés: "i", como la "i" de "sí".'
+        bridgeEs 'Compara "them" (e corta) con "theme" (e larga). Practica con "these" y "theme".'
+
+11. Must keep working: every a_e, i_e and o_e word in World 3 Levels 1 and 2 plays, blends and is checked exactly as before; short vowel words in Worlds 1 and 2 are checked exactly as before; tap mode, Spanish supports, voice fits, rift locks and saved progress.
+
+12. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-64: silent e long u (two sounds) and long e added to speech checking, rule cards and blends." In BUILD.md section 4 C, change the Silent-E line to cover a_e, i_e, o_e, u_e and e_e (long e is IPA i), and say that long u may be /ju/ or /u/ and each word names its sound with vowelSound. Add to the Mr. Scott's decisions list: "Silent e long u has two sounds, /yoo/ (cube) and /oo/ (rule); each u_e word that says /oo/ sets vowelSound 'u_e_oo' so its tiles, blend and rule card play /oo/. Silent e long e (e_e) is checked like the other silent e vowels. (Claude, Dec 3, S-64)"
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play World 3 Level 1 for a minute: tap a word's tiles and the Slow button; a_e and i_e words sound and blend the same as before.
+3. Miss an a_e word on purpose: the rule card looks and sounds the same as before.
+
+CLAUDE TESTS AFTER:
+- Diff touches only the listed files.
+- A small script feeds scoreAzureWord made-up Azure results: "theme" read with i passes, "theme" heard as "them" with a weak long e misses, "cube" with j then u passes, "tube" with u passes, "cub" for "cube" misses; World 1 and World 3 Level 1 words score exactly as on the old build (same results on a fixed set of saved Azure results in tools/studio-tests/mic-fixtures).
+- shortVowel and inferWordPatterns give e_e for these, theme, zede; u_e for use; nothing new for here, were, the.
+- Slow blend splits "use" as u, s with the e silent.
+
+---
+
+## S-65: Skyreach Bridge words and clips (World 3 Level 3, u_e and e_e)
+
+Status: tested (passed, Test 41; cub for cube gap fixed in S-68)
+Goes with: CHECKLIST "W3-L3 Skyreach Bridge"; DESIGN.md "World 3 Level 3"
+
+Why: the word list for World 3 Level 3. Claude chose and checked it (word_check.py: 0 flags). This prompt adds the words, 47 new clips and the level. The level borrows the Stonewatch Pass map, waves and creatures for now so the words can be heard and played; its own map (S-68), the Fire Foam Tower, the Rime Hound and the Spire Wyvern come in the next prompts, before any student reaches it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-65: add World 3 Level 3, "Skyreach Bridge", with the silent e long u (u_e) and long e (e_e) words below. Do only this task. S-64 must already be built.
+
+Files to change: src/data/level1.ts, src/data/ellSpanish.ts, src/game/sprites.ts (MAP_URLS only), public/assets/audio/words/ (new clips in the sprite and manifest), public/assets/audio/ui/ (one rule clip), BUILD.md, docs/DESIGN.md, docs/SESSION-LOG.md.
+Leave alone: src/lib/speech.ts, src/data/placement.ts, src/balance/, the battle engine, every other level, defenders, creatures, costs, difficulty settings, save data and Builder Mode.
+
+1. Words. Add W3_L3_REAL_WORDS exactly as listed (word, pattern, tiles, targetTileIdx, options, es). vowelSound is set only where shown. Mark cognate: true on cube, mule, fuse, use, tube, dune and theme.
+   cube  u_e [c,u,b,e]  1 [cub, cab]    cubo
+   cute  u_e [c,u,t,e]  1 [cut, cat]    lindo
+   mule  u_e [m,u,l,e]  1 [mull, made]  mula
+   mute  u_e [m,u,t,e]  1 [mutt, mat]   silenciar
+   fuse  u_e [f,u,s,e]  1 [fuzz, fan]   fusible
+   fume  u_e [f,u,m,e]  1 [fum, fin]    humo
+   use   u_e [u,s,e]    0 [up, yes]     usar
+   tube  u_e [t,u,b,e]  1 [tub, tab]    tubo      vowelSound 'u_e_oo'
+   tune  u_e [t,u,n,e]  1 [tone, tan]   melodía   vowelSound 'u_e_oo'
+   dune  u_e [d,u,n,e]  1 [den, dime]   duna      vowelSound 'u_e_oo'
+   rude  u_e [r,u,d,e]  1 [rod, ride]   grosero   vowelSound 'u_e_oo'
+   rule  u_e [r,u,l,e]  1 [role, rail]  regla     vowelSound 'u_e_oo'
+   dude  u_e [d,u,d,e]  1 [dud, dig]    tipo      vowelSound 'u_e_oo'
+   these e_e [th,e,s,e] 1 [those, this] estos
+   theme e_e [th,e,m,e] 1 [them, thin]  tema
+   Then add these six review words by copying their entries exactly from W3_L1_REAL_WORDS and W3_L2_REAL_WORDS (same options and Spanish): cake, bike, gate, time (a_e and i_e), hope, stone (o_e).
+   Add W3_L3_RUNES (kind rune, azureRef = the rune itself):
+   pume u_e [p,u,m,e] 1 [pum, pime]
+   vune u_e [v,u,n,e] 1 [vun, vane]
+   hube u_e [h,u,b,e] 1 [hub, hike]
+   rupe u_e [r,u,p,e] 1 [rup, ripe]  vowelSound 'u_e_oo'
+   zede e_e [z,e,d,e] 1 [zed, zade]
+   kete e_e [k,e,t,e] 1 [ket, kite]
+   vede e_e [v,e,d,e] 1 [ved, vade]
+   zeme e_e [z,e,m,e] 1 [zem, zome]
+   tepe e_e [t,e,p,e] 1 [tep, tape]
+   Do not add, drop or swap any word or choice. If one breaks something, stop and tell Mr. Scott instead of changing it.
+
+2. New clips in Leda's voice, in the word sprite and manifest. Each is the word alone, no carrier phrase, clean start and end. Take the sounds from docs/word-ipa.json in jimmaoscott-lang/rift-runners (Claude added all 47 there). The list:
+   Words: cube, cute, mule, mute, fuse, fume, tube, tune, dune, rude, rule, dude, these, theme.
+   Choices: mull, mutt, fuzz, yes, tone, role, dud, those.
+   Runes: pume, vune, hube, rupe, zede, kete, vede, zeme, tepe.
+   Rune choices: pum, pime, vun, vane, hub, ripe, zed, zade, ket, ved, vade, zome, tep.
+   Sounds: snd:u_e (/ju/ as in cube), snd:u_e_oo (/u/ as in rule), snd:e_e (/i/ as in these). Pure sounds with no schwa, made the same way as snd:o_e (BUILD.md section 5).
+   "use" already has a clip; keep it. Keep every existing clip exactly as it is.
+   Watch these: cube, cute, mule, mute, fuse, fume and use start the vowel with a y sound (/kjub/); tube, tune, dune, rude, rule, dude and rupe do not (/tub/, not /tjub/). "these" starts with the buzzing th (/ð/); "theme" with the quiet th (/θ/).
+
+3. One rule clip in the ui manifest, same voice and style as rule.magice.v1: rule.magice.uoo.v1, saying "With a silent e at the end, u can also say oo, like in rule."
+
+4. Level. Add W3_LEVEL3 by copying W3_LEVEL2, then change only these:
+   id 'w3-l3', num 3, name 'Skyreach Bridge'
+   headline 'Cross Skyreach Bridge'
+   description 'Rope bridges swing between three stone spires above the clouds. Hold the crossing while you master silent-e long u (u_e) and long e (e_e).'
+   wordsSummary 'silent-e long u (u_e) and long e (e_e), with a_e, i_e and o_e review, plus runes'
+   rewardSummary 'Long u and long e sealed'
+   vowels ['u_e', 'e_e'] (the six review words have no lock)
+   runeRate 0.30
+   realWords W3_L3_REAL_WORDS, runes W3_L3_RUNES
+   Keep the W3-L2 map, backdrop, path, no-build areas, waves, defenders, startCrystals, minWaves 7 and balance for now. The next prompts replace them.
+   Cutscenes: reuse W3-L2's existing images. No new images, no narration audio. Text only, one beat each:
+     opening: "Skyreach Bridge. Master silent-e long u (u_e) and long e (e_e) to cross the spires."
+     victory: "Skyreach Bridge is sealed. Long u and long e mastered."
+     defeat: "The rift creatures took the bridge. Regroup and try again."
+   Spanish for those three lines:
+     "Puente del Alcance Celeste. Domina la u larga ("u_e") y la e larga ("e_e") con e muda para cruzar las agujas."
+     "El Puente del Alcance Celeste está sellado. Dominaste la u larga y la e larga."
+     "Las criaturas del rift tomaron el puente. Reagrúpate e inténtalo de nuevo."
+   Set W3_LEVEL2.nextLevelId = 'w3-l3'. Add 'w3-l3' to the LevelId type, LEVELS, LEVEL_ORDER and WORLDS.w3.levelIds. Change WORLDS.w3.subtitle to 'Silent-E Long Vowels (a_e, i_e, o_e, u_e, e_e) · Free Placement'. In MAP_URLS set 'w3-l3' to the W3-L2 map image for now.
+   W3-L3 opens on the world map only after W3-L2 is won, like every other level.
+
+5. Must keep working: speech checking in speak mode (Azure first, Chrome fallback), tap mode, every word can be tapped to hear it, Spanish supports, rift locks, saved progress, the Balance Lab, Teacher Mode and Builder Mode. World 3 Levels 1 and 2 play exactly as before.
+
+6. Run the multi-voice Azure speech benchmark (BUILD.md section 4 B) on the 15 u_e and e_e words and the 9 runes, plus these swaps that must miss: cub for cube, cut for cute, tub for tube, them for theme, zed for zede. Report any word or rune that fails when read correctly, and any swap that passes. Do not change speech.ts in this task; list the results in the session log. A rune Azure cannot judge goes on the tap only list, as for baf (BUILD.md decisions, Nov 29).
+
+7. Run npm run check:audio (0 problem clips), npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-65: World 3 Level 3, Skyreach Bridge words (u_e, e_e)". Update docs/DESIGN.md with the new level row. Add to the Mr. Scott's decisions list in BUILD.md: "World 3 Level 3 (Skyreach Bridge) teaches silent-e long u (u_e, both /yoo/ and /oo/) and long e (e_e) as its two locks, with a_e, i_e and o_e review words that have no lock. Its word list is Claude's and must not change without Claude. It borrows the Stonewatch Pass map until its own map is built. (Dec 3)"
+
+8. Sync now (this prompt adds audio).
+```
+
+Done when (Mr. Scott checks):
+1. Teacher Mode, Unlock All Levels. Skyreach Bridge shows on the World 3 map after Stonewatch Pass.
+2. In the level, the Forge shows two locks: u_e and e_e.
+3. Tap the speaker on cube, tube, rule, these and the rune zede. cube says "kyoob", tube says "toob" (no y), these says "theez", zede says "zeed".
+4. Tap the tiles of rule: the u tile says "oo". Tap the tiles of cube: the u tile says "you". Try the Slow button on use.
+5. Miss "rule" on purpose: the card says the oo rule with key word rule. Miss "cube" on purpose: the card says long u, as in cube.
+6. Spanish on: a word shows its Spanish meaning.
+7. Synced to GitHub.
+
+CLAUDE TESTS AFTER:
+- Diff touches only the files listed, plus new audio.
+- Dump the words and run word_check.py: 0 flags, and W3-L3 matches this list word for word (tools/studio-tests/w3l3_list.py).
+- Every W3-L3 word and choice has a clip; snd:u_e, snd:u_e_oo, snd:e_e and rule.magice.uoo.v1 exist; check:audio passes.
+- Play the level headless at both sizes; tiles and the rule card call the right sound keys.
+- Read the Azure benchmark results in the Studio session log.
+- Next prompts: Skyreach Bridge map (S-69, Sync now), Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot.
+
+---

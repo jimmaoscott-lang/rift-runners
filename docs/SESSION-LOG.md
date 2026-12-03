@@ -6,6 +6,14 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 42: S-68 to S-71, S-72 and S-73 design, December 3, 2026, Opus)
+
+- S-68, S-69, S-70 and S-71 passed (Studio aaab1bb, 3813bd8, 09af1f4). cub, cab, cut and hub miss in speak mode; saved mic tries unchanged. New map traced well; foam, frostproof and wyvern rules work in game and Lab alike.
+- Found: the S-71 robot fast-pack rule (speed 2.0) also fires on Wisps, Bats and Cinder Imps and moved older Lab rows. Full Lab run old robot vs new robot on all 13 levels; with the frostproof-only fix every older row matches exactly. Wrote S-72.
+- Designed W3-L3 waves on the robot (8 rolls, health sweeps): hound scout Wave 1, wyvern scout Wave 2, hound rush closes Wave 7. Balance 0.34 / 0.49 / 0.31 / 0.35. Wrote S-73. Data: docs/balance-sweeps/2026-12-03-w3l3-s73.md.
+- Added s69_71.py, s70_bar.py, s71_intel.py, rund.py, w3l3_waves_s73.js. Archived S-64 to S-67.
+- Studio repo only read.
+
 ## Session (Test 41: S-64 to S-67, December 3, 2026, Opus)
 
 - S-64, S-65, S-66 and S-67 passed (Studio 688d063 and 2f30322). W3-L3 words match Claude's list word for word; 0 word flags; every clip present; tiles, Slow blend and rule cards play the right u_e, u_e_oo and e_e sounds.

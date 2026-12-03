@@ -6,6 +6,26 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 42: S-68, S-69, S-70, S-71 synced (December 3, 2026, Opus)
+
+All four passed their own checks (Studio aaab1bb holds S-68 and S-69, 3813bd8 S-70, 09af1f4 S-71). Each diff touches only its listed files plus new art and 24 card word clips. Lint, build and check:audio pass (704 sprite clips, 0 problem clips). Console clean apart from the expected offline errors. One problem found in the Lab robot (problem 1), caused by Claude's own S-71 wording.
+
+- S-68: only the one line in speech.ts changed. `s65_ju.mts`: cube passes; cub, cab, cut and hub (for hube) now miss (all passed before). `s64_speech.mts`: all 24 cases as expected. `mic_replay.mts`: 150 saved tries in plain, grace and Spanish modes score exactly as before. The benchmark step was skipped (AI Studio stall), so Mr. Scott should still say cube and cub once.
+- S-69: AI Studio's painting has its own layout (rift top left, a question-mark road that loops over the big center spire, a straight second bridge down to the Anchor on the lower spire). Different from the prompt's sketch and fine. The road traced in pathUv sits on the painted road the whole way, both bridges included (`overlay_w3l3.png`). No-build areas cover clouds, cliffs, both bridges and the arch; towers fit on all three spire tops and inside the loop. The first bridge falls inside the first quarter of the trail, so trail defenders cannot go there (existing rule); the second bridge takes a Spike Pit. Rift Locks corner is clouds only. Road length 1,957 px (Stonewatch Pass 3,300), so creatures cross faster: a brute takes 22 s at Normal, a Rime Hound 9 s.
+- S-70 (`s69_71.py`, both sizes): Fire Foam never shoots fliers; Level 1 foams exactly 3 of 6 bunched creatures for 2.5 s at slow 0.55; the slow lasts 2.5 s after the tower is removed, then ends; Wildfire Foam burns a Crag Troll about 13 HP per second with no healing while foamed, and healing returns after foam and burn end; Mega Splatter foams exactly 12 of 15. Game and Lab sim code match line for line. Sprite keyed cleanly; foam blobs and flames draw on creatures.
+- S-71: Rime Hound ignores the Frost ring (slow 1.0, "Frostproof!" shown once), the Glacier freeze (0 frozen frames, brute 88) and Time Freeze; Blizzard damage still hurts it; Fire Foam slows it. Spire Wyvern takes no damage from Foam, Acid, Spike Pit or Golem; Archer, Tesla and Rail hit it; armor 0.3 (20 arrow damage does 14). Intel card text matches the prompt. The cards do not appear yet because the creatures are in no wave (expected until S-73).
+
+Ranked problems:
+1. The Lab robot's new fast-pack rule (speed 2.0 or more) also fires on Wisps, Bats and Cinder Imps, so the robot builds differently in older levels and their Lab numbers drift from the tuning (high confidence; Claude's prompt wording). Seed 101 before and after: W1-L2 Normal random 66 to 52 and best plan 100W/99A to 70W/62A; W1-L1 Normal 56 to 47; W1-L2 Expert 28 to 39. The game is unchanged; only the measuring moved. Fix: S-72 (two lines). Tried on a copy: all 48 older rows match the old robot exactly.
+2. At 1366 x 768 (Spanish off) and 1093 x 614 (Spanish on) the Loadout button covers the right end of the Fire Foam Tower card by 8 to 12 px, cutting its name to "Fire Foam Towe" (high confidence, cosmetic; the card still works). Small enough for Mr. Scott to give AI Studio directly.
+3. Skyreach Bridge still uses the Stonewatch waves, so the new creatures never appear (expected). Fix: S-73, designed on the robot with S-72 in place.
+
+Mr. Scott should check by hand: speak mode cube and cub; how the hounds and the wyvern look moving; the foam splash and burn look.
+
+Headless limits: no audio heard, no real mic, no speech worker.
+
+---
+
 ## Test 41: S-64, S-65, S-66, S-67 synced (December 3, 2026, Opus)
 
 All four passed (Studio 688d063 for S-64 and S-65, 2f30322 for S-66 and S-67). Each diff touches only its listed files plus new audio. Lint, build and check:audio pass (704 clips, 47 new, 0 problem clips). Console shows only the expected offline errors (Google Fonts, speech worker health).
