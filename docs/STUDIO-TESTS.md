@@ -6,6 +6,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 39: S-62 and S-63 not on GitHub; W3-L3 word list (December 3, 2026, Opus)
+
+No build test this session. Mr. Scott ran S-62 and S-63 and synced, but GitHub's newest Studio commit is still 075aac8 (S-59 to S-61, 5:46 a.m.). The App.tsx bar still has `hidden lg:flex` and drawWorldPill has no clamp, so neither change reached GitHub. Mr. Scott is re-syncing. Test S-62 and S-63 as soon as a newer commit shows.
+
+W3-L3 Skyreach Bridge word list written and checked (word_check.py: 0 flags; tools/studio-tests/w3l3_list.py). Reading the Studio code for the level turned up five gaps a long e or long u word would hit, now fixed in S-64:
+1. Speech checking only knew silent e for a, i, o, u with at least one starting consonant. "theme" and "these" got no long vowel check, "them" for "theme" was not caught, and "use" was skipped (high confidence, read from speech.ts).
+2. Long u has two sounds, but the game has one u_e sound clip, so "rule" would blend as "r, you, l" (high confidence).
+3. Slow blend needs 4 tiles to treat a word as silent e, so "use" would be spelled out letter by letter (high confidence).
+4. Rule card, tiles and lock colors list only a, i, o, u for silent e (high confidence).
+5. word_check.py flagged review words with no lock; fixed in the checker (review patterns from earlier levels are allowed).
+
+Mr. Scott should check by hand after S-65: the clips for cube (with a y sound), tube (no y sound), these, theme and zede.
+
+---
+
 ## Test 38: S-59, S-60, S-61 synced (December 3, 2026, Sonnet)
 
 All three passed (Studio 075aac8). The diff matches the prompts. Lint, build and check:audio pass (657 clips, 0 problem clips). No console errors from the game.

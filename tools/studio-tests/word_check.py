@@ -5,7 +5,7 @@ and checks every level against the skill sequence the Studio build uses:
 
   World 1: single consonants and short vowels (CVC), vowels added level by level
   World 2: sh, ch, th, wh, ck, then the blends bl, cl, fr, gr, sp, st, nd, mp
-  World 3: silent e (a_e, i_e so far)
+  World 3: silent e (a_e, i_e, o_e, then u_e and e_e)
 
 What it checks:
   - Target words (shown on screen) use only patterns taught by that level, plus heart words
@@ -144,6 +144,7 @@ def main(path):
 
     for lid in order:
         lv = d["levels"][lid]
+        taught_before = set(taught)  # review words may use a pattern from an earlier level with no lock (W3-L3 on)
         taught |= set(lv["vowels"])
         for group in ("realWords", "runes"):
             seen = set()
@@ -161,7 +162,7 @@ def main(path):
                 if missing:
                     add(lid, w, "uses " + ", ".join(sorted(missing)) + " before it is taught", "decode")
                 pat = e.get("pattern")
-                if pat and pat not in lv["vowels"]:
+                if pat and pat not in lv["vowels"] and pat not in taught_before:
                     add(lid, w, f"pattern '{pat}' is not one of this level's patterns", "data")
                 tiles = e.get("tiles")
                 if tiles:

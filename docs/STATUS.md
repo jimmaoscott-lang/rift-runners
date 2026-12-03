@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 3, 2026 (morning). Keep this to one page. Replace old facts instead of adding to them.
+Updated December 3, 2026 (mid-morning). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -13,6 +13,8 @@ Updated December 3, 2026 (morning). Keep this to one page. Replace old facts ins
 - Wave redesign done (S-46 to S-51). Lab fix S-52 passed: random plans win now averages over 200 word rolls.
 - Victory finish (S-55) passed (Test 36).
 - S-56, S-56b, S-57, S-58 passed (Test 37). The new map made W3-L2 harder; S-59 to S-61 passed (Test 38); Stonewatch Pass numbers are on target.
+- Dec 3: S-62 and S-63 were run, but the sync did not reach GitHub. Mr. Scott is re-syncing.
+- Dec 3: W3-L3 Skyreach Bridge word list done (0 flags). Prompts S-64 and S-65 written.
 
 ## Do next
 1. Wave redesign is done (S-46 to S-51, all passed Dec 2).
@@ -24,8 +26,8 @@ Updated December 3, 2026 (morning). Keep this to one page. Replace old facts ins
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
-- Next batch, in order, sync once at the end: S-62 (Loadout and Intel stay on screen), S-63 (Rift Anchor label stays on screen).
-- Then Claude tests the batch and starts W3-L3 Skyreach Bridge (word lists first, then map, Fire Foam Tower, two creatures; Opus).
+- Batch now: re-sync S-62 and S-63 (already run). Then run S-64 (code for long u and long e) and S-65 (Skyreach Bridge words and clips; Sync now).
+- Then Claude tests all four, and writes S-66 (Skyreach Bridge map), then Fire Foam Tower, Rime Hound and Spire Wyvern (Opus).
 
 ## Coming up
 - Expert hero power work (on hold).

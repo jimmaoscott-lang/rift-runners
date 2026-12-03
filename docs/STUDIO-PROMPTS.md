@@ -23,9 +23,192 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-64: Teach the game two new silent e sounds (u_e and e_e)
+
+Status: ready (run third, after S-62 and S-63 are synced)
+Goes with: CHECKLIST "W3-L3 Skyreach Bridge"; DESIGN.md "World 3 Level 3"
+
+Why: Skyreach Bridge teaches long u (cube, rule) and long e (these, theme) with silent e. The game only knows silent e for a, i and o. Today a long e word like "theme" would be checked as if any vowel were fine, "them" would not be caught as the dropped-e mistake, and "use" would be blended letter by letter. Long u also has two sounds: /yoo/ in cube and /oo/ in rule, so each word needs to play its own vowel sound. This prompt changes code only. The words, clips and level come in S-65.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-64: teach the game silent e long u (u_e, two sounds) and silent e long e (e_e). Code only. Do only this task.
+
+Files to change: src/lib/speech.ts, src/lib/audio.ts, src/data/level1.ts (the WordEntry and PatternRule types and PATTERN_RULES only), src/components/RuneForgePanel.tsx, src/components/SoundRuleModal.tsx, src/components/BattleHUD.tsx (VOWEL_LOCK_STYLES only), src/components/QuickVoiceCheckModal.tsx, src/data/ellSpanish.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every word list and level, the engine, the Balance Lab, src/data/placement.ts, audio files, save data, every existing pattern rule and Spanish tip.
+
+1. New optional field on WordEntry: vowelSound?: string. It names the sound clip the word's vowel tile plays. When it is missing, the vowel tile plays the word's pattern, exactly as today. Only long u words that say /oo/ will set it, to 'u_e_oo'.
+
+2. New optional field on PatternRule: sound?: string, the sound clip the rule card plays for "/sound/ as in key word". When it is missing, use shortLabel as today.
+
+3. PATTERN_RULES: add three entries.
+   u_e:    label 'Long u (u_e)', shortLabel 'u_e', show '/ū/', word 'cube', ruleAudioId 'rule.magice.v1', ruleLine 'When a silent e sits at the end, it makes the vowel say its long name.'
+   u_e_oo: label 'Long u (u_e)', shortLabel 'u_e', sound 'u_e_oo', show '/oo/', word 'rule', ruleAudioId 'rule.magice.uoo.v1', ruleLine 'With a silent e at the end, u can also say oo, like in rule.'
+   e_e:    label 'Long e (e_e)', shortLabel 'e_e', show '/ē/', word 'these', ruleAudioId 'rule.magice.v1', ruleLine 'When a silent e sits at the end, it makes the vowel say its long name.'
+   (The clips snd:u_e, snd:u_e_oo, snd:e_e, the key words and rule.magice.uoo.v1 arrive in S-65. Until then the game falls back to the computer voice for them. That is expected.)
+
+4. Silent e now includes e. Change /^[aiou]_e$/ to /^[aeiou]_e$/ in all three places in SoundRuleModal.tsx and in RuneForgePanel.tsx.
+
+5. Rule card and tiles use the word's own vowel sound.
+   a. RuneForgePanel.tsx: add vowelSound?: string to the ruleModal state, set it from cur.vowelSound in openRuleForCurrent, and pass it to SoundRuleModal as a new prop.
+   b. SoundRuleModal.tsx: rule = getPatternRule(vowelSound || pattern). The Spanish tip still uses pattern. The "/sound/ as in" step plays rule.sound || patternDisplay. In the sound-by-sound blend and on the tiles, the target tile plays vowelSound || pattern.
+   c. RuneForgePanel.tsx word tiles: the target tile and the silent e tile play cur.vowelSound || curPat.
+
+6. Slow blend (src/lib/audio.ts speakWordSlow):
+   a. Add an optional fourth argument vowelSound?: string. RuneForgePanel passes cur.vowelSound.
+   b. Treat a word as silent e when it has 3 or more parts (today 4 or more, so "use" was missed), the last part is e, the part two from the end is a, e, i, o or u (today a, i, o or u), and the part before the e is a consonant.
+   c. The vowel tile plays vowelSound when given, otherwise `${vowel}_e` as today.
+   d. In phonemeFallbackText add e_e: 'ee', u_e_oo: 'oo', and change u_e to 'you'.
+
+7. Speech checking (src/lib/speech.ts). Use this pattern for a silent e word in all three places (inferWordPatterns, shortVowel, isVceTarget):
+   /^[bcdfghjklmnpqrstvwxyz]*([aeiou])[bcdfghjklmnpqstvxz]e$/
+   Changes from today: zero starting consonants are allowed (use), e counts as a silent e vowel (theme, these), and r, w and y never count as the consonant right before the final e (here and were are not silent e words). r, w and y still count as starting consonants (ride, rope, rule). In isVceTarget the vowel group can stay without parentheses.
+   a. LONG_VCE: add e: 'i'. Keep u: 'u' (both /yoo/ and /oo/ have the vowel u).
+   b. DEFAULT_PATTERN_FLOOR (the table with u_e): add e_e: { base: 52, min: 28, forbiddenSwaps: ['ɛ', 'ɪ', 'æ', 'eɪ', 'aɪ', 'ɑ', 'ʌ', 'oʊ'] }.
+   c. Add 'e_e' to the vowel pattern list ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e'] in scoreAzureWord.
+   d. acceptsWord (pin and pen support): skip a vowel that is part of a silent e word, so theme never also accepts "thime".
+   e. The dropped silent e catch now also covers e: "them" heard for "theme" is a miss unless the long e scores 84 or more (74 with grace), the same numbers as a, i, o and u.
+
+8. Lock color: in BattleHUD.tsx VOWEL_LOCK_STYLES add e_e: LOCK_STYLE_PALETTE[0].
+
+9. Voice check profiles (QuickVoiceCheckModal.tsx), same shape as o_e:
+   u_e: label 'Long u (u_e)', soundTile 'u_e', anchor 'cube', contrast 'cub', contrastPattern 'u', tip 'Let the silent e make the u say its long name, "you", or "oo" like in rule. Round your lips.', swapHint 'Say "you" or "oo" instead of the short "u" in cub.'
+   e_e: label 'Long e (e_e)', soundTile 'e_e', anchor 'theme', contrast 'them', contrastPattern 'e', tip 'Let the silent e make the e say its long name, "ee". Smile as you say it.', swapHint 'Stretch the vowel into "ee" instead of the short "e" in them.'
+
+10. Spanish (ellSpanish.ts), same shape as o_e:
+   u_e: labelEs 'Vocal larga "u_e" (e muda)'
+        tipEs 'La "e" al final es muda. La "u" dice su nombre en inglés, "iu", como en "cube", o dice "u", como en "rule".'
+        bridgeEs 'Compara "cub" (u corta) con "cube" (u larga). Practica con "cute", "tube" y "rule".'
+   e_e: labelEs 'Vocal larga "e_e" (e muda)'
+        tipEs 'La "e" al final es muda y hace que la primera "e" diga su nombre en inglés: "i", como la "i" de "sí".'
+        bridgeEs 'Compara "them" (e corta) con "theme" (e larga). Practica con "these" y "theme".'
+
+11. Must keep working: every a_e, i_e and o_e word in World 3 Levels 1 and 2 plays, blends and is checked exactly as before; short vowel words in Worlds 1 and 2 are checked exactly as before; tap mode, Spanish supports, voice fits, rift locks and saved progress.
+
+12. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-64: silent e long u (two sounds) and long e added to speech checking, rule cards and blends." In BUILD.md section 4 C, change the Silent-E line to cover a_e, i_e, o_e, u_e and e_e (long e is IPA i), and say that long u may be /ju/ or /u/ and each word names its sound with vowelSound. Add to the Mr. Scott's decisions list: "Silent e long u has two sounds, /yoo/ (cube) and /oo/ (rule); each u_e word that says /oo/ sets vowelSound 'u_e_oo' so its tiles, blend and rule card play /oo/. Silent e long e (e_e) is checked like the other silent e vowels. (Claude, Dec 3, S-64)"
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play World 3 Level 1 for a minute: tap a word's tiles and the Slow button; a_e and i_e words sound and blend the same as before.
+3. Miss an a_e word on purpose: the rule card looks and sounds the same as before.
+
+CLAUDE TESTS AFTER:
+- Diff touches only the listed files.
+- A small script feeds scoreAzureWord made-up Azure results: "theme" read with i passes, "theme" heard as "them" with a weak long e misses, "cube" with j then u passes, "tube" with u passes, "cub" for "cube" misses; World 1 and World 3 Level 1 words score exactly as on the old build (same results on a fixed set of saved Azure results in tools/studio-tests/mic-fixtures).
+- shortVowel and inferWordPatterns give e_e for these, theme, zede; u_e for use; nothing new for here, were, the.
+- Slow blend splits "use" as u, s with the e silent.
+
+---
+
+## S-65: Skyreach Bridge words and clips (World 3 Level 3, u_e and e_e)
+
+Status: ready (run fourth, after S-64; Sync now)
+Goes with: CHECKLIST "W3-L3 Skyreach Bridge"; DESIGN.md "World 3 Level 3"
+
+Why: the word list for World 3 Level 3. Claude chose and checked it (word_check.py: 0 flags). This prompt adds the words, 47 new clips and the level. The level borrows the Stonewatch Pass map, waves and creatures for now so the words can be heard and played; its own map, the Fire Foam Tower, the Rime Hound and the Spire Wyvern come in the next prompts, before any student reaches it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-65: add World 3 Level 3, "Skyreach Bridge", with the silent e long u (u_e) and long e (e_e) words below. Do only this task. S-64 must already be built.
+
+Files to change: src/data/level1.ts, src/data/ellSpanish.ts, src/game/sprites.ts (MAP_URLS only), public/assets/audio/words/ (new clips in the sprite and manifest), public/assets/audio/ui/ (one rule clip), BUILD.md, docs/DESIGN.md, docs/SESSION-LOG.md.
+Leave alone: src/lib/speech.ts, src/data/placement.ts, src/balance/, the battle engine, every other level, defenders, creatures, costs, difficulty settings, save data and Builder Mode.
+
+1. Words. Add W3_L3_REAL_WORDS exactly as listed (word, pattern, tiles, targetTileIdx, options, es). vowelSound is set only where shown. Mark cognate: true on cube, mule, fuse, use, tube, dune and theme.
+   cube  u_e [c,u,b,e]  1 [cub, cab]    cubo
+   cute  u_e [c,u,t,e]  1 [cut, cat]    lindo
+   mule  u_e [m,u,l,e]  1 [mull, made]  mula
+   mute  u_e [m,u,t,e]  1 [mutt, mat]   silenciar
+   fuse  u_e [f,u,s,e]  1 [fuzz, fan]   fusible
+   fume  u_e [f,u,m,e]  1 [fum, fin]    humo
+   use   u_e [u,s,e]    0 [up, yes]     usar
+   tube  u_e [t,u,b,e]  1 [tub, tab]    tubo      vowelSound 'u_e_oo'
+   tune  u_e [t,u,n,e]  1 [tone, tan]   melodía   vowelSound 'u_e_oo'
+   dune  u_e [d,u,n,e]  1 [den, dime]   duna      vowelSound 'u_e_oo'
+   rude  u_e [r,u,d,e]  1 [rod, ride]   grosero   vowelSound 'u_e_oo'
+   rule  u_e [r,u,l,e]  1 [role, rail]  regla     vowelSound 'u_e_oo'
+   dude  u_e [d,u,d,e]  1 [dud, dig]    tipo      vowelSound 'u_e_oo'
+   these e_e [th,e,s,e] 1 [those, this] estos
+   theme e_e [th,e,m,e] 1 [them, thin]  tema
+   Then add these six review words by copying their entries exactly from W3_L1_REAL_WORDS and W3_L2_REAL_WORDS (same options and Spanish): cake, bike, gate, time (a_e and i_e), hope, stone (o_e).
+   Add W3_L3_RUNES (kind rune, azureRef = the rune itself):
+   pume u_e [p,u,m,e] 1 [pum, pime]
+   vune u_e [v,u,n,e] 1 [vun, vane]
+   hube u_e [h,u,b,e] 1 [hub, hike]
+   rupe u_e [r,u,p,e] 1 [rup, ripe]  vowelSound 'u_e_oo'
+   zede e_e [z,e,d,e] 1 [zed, zade]
+   kete e_e [k,e,t,e] 1 [ket, kite]
+   vede e_e [v,e,d,e] 1 [ved, vade]
+   zeme e_e [z,e,m,e] 1 [zem, zome]
+   tepe e_e [t,e,p,e] 1 [tep, tape]
+   Do not add, drop or swap any word or choice. If one breaks something, stop and tell Mr. Scott instead of changing it.
+
+2. New clips in Leda's voice, in the word sprite and manifest. Each is the word alone, no carrier phrase, clean start and end. Take the sounds from docs/word-ipa.json in jimmaoscott-lang/rift-runners (Claude added all 47 there). The list:
+   Words: cube, cute, mule, mute, fuse, fume, tube, tune, dune, rude, rule, dude, these, theme.
+   Choices: mull, mutt, fuzz, yes, tone, role, dud, those.
+   Runes: pume, vune, hube, rupe, zede, kete, vede, zeme, tepe.
+   Rune choices: pum, pime, vun, vane, hub, ripe, zed, zade, ket, ved, vade, zome, tep.
+   Sounds: snd:u_e (/ju/ as in cube), snd:u_e_oo (/u/ as in rule), snd:e_e (/i/ as in these). Pure sounds with no schwa, made the same way as snd:o_e (BUILD.md section 5).
+   "use" already has a clip; keep it. Keep every existing clip exactly as it is.
+   Watch these: cube, cute, mule, mute, fuse, fume and use start the vowel with a y sound (/kjub/); tube, tune, dune, rude, rule, dude and rupe do not (/tub/, not /tjub/). "these" starts with the buzzing th (/ð/); "theme" with the quiet th (/θ/).
+
+3. One rule clip in the ui manifest, same voice and style as rule.magice.v1: rule.magice.uoo.v1, saying "With a silent e at the end, u can also say oo, like in rule."
+
+4. Level. Add W3_LEVEL3 by copying W3_LEVEL2, then change only these:
+   id 'w3-l3', num 3, name 'Skyreach Bridge'
+   headline 'Cross Skyreach Bridge'
+   description 'Rope bridges swing between three stone spires above the clouds. Hold the crossing while you master silent-e long u (u_e) and long e (e_e).'
+   wordsSummary 'silent-e long u (u_e) and long e (e_e), with a_e, i_e and o_e review, plus runes'
+   rewardSummary 'Long u and long e sealed'
+   vowels ['u_e', 'e_e'] (the six review words have no lock)
+   runeRate 0.30
+   realWords W3_L3_REAL_WORDS, runes W3_L3_RUNES
+   Keep the W3-L2 map, backdrop, path, no-build areas, waves, defenders, startCrystals, minWaves 7 and balance for now. The next prompts replace them.
+   Cutscenes: reuse W3-L2's existing images. No new images, no narration audio. Text only, one beat each:
+     opening: "Skyreach Bridge. Master silent-e long u (u_e) and long e (e_e) to cross the spires."
+     victory: "Skyreach Bridge is sealed. Long u and long e mastered."
+     defeat: "The rift creatures took the bridge. Regroup and try again."
+   Spanish for those three lines:
+     "Puente del Alcance Celeste. Domina la u larga ("u_e") y la e larga ("e_e") con e muda para cruzar las agujas."
+     "El Puente del Alcance Celeste está sellado. Dominaste la u larga y la e larga."
+     "Las criaturas del rift tomaron el puente. Reagrúpate e inténtalo de nuevo."
+   Set W3_LEVEL2.nextLevelId = 'w3-l3'. Add 'w3-l3' to the LevelId type, LEVELS, LEVEL_ORDER and WORLDS.w3.levelIds. Change WORLDS.w3.subtitle to 'Silent-E Long Vowels (a_e, i_e, o_e, u_e, e_e) · Free Placement'. In MAP_URLS set 'w3-l3' to the W3-L2 map image for now.
+   W3-L3 opens on the world map only after W3-L2 is won, like every other level.
+
+5. Must keep working: speech checking in speak mode (Azure first, Chrome fallback), tap mode, every word can be tapped to hear it, Spanish supports, rift locks, saved progress, the Balance Lab, Teacher Mode and Builder Mode. World 3 Levels 1 and 2 play exactly as before.
+
+6. Run the multi-voice Azure speech benchmark (BUILD.md section 4 B) on the 15 u_e and e_e words and the 9 runes, plus these swaps that must miss: cub for cube, cut for cute, tub for tube, them for theme, zed for zede. Report any word or rune that fails when read correctly, and any swap that passes. Do not change speech.ts in this task; list the results in the session log. A rune Azure cannot judge goes on the tap only list, as for baf (BUILD.md decisions, Nov 29).
+
+7. Run npm run check:audio (0 problem clips), npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-65: World 3 Level 3, Skyreach Bridge words (u_e, e_e)". Update docs/DESIGN.md with the new level row. Add to the Mr. Scott's decisions list in BUILD.md: "World 3 Level 3 (Skyreach Bridge) teaches silent-e long u (u_e, both /yoo/ and /oo/) and long e (e_e) as its two locks, with a_e, i_e and o_e review words that have no lock. Its word list is Claude's and must not change without Claude. It borrows the Stonewatch Pass map until its own map is built. (Dec 3)"
+
+8. Sync now (this prompt adds audio).
+```
+
+Done when (Mr. Scott checks):
+1. Teacher Mode, Unlock All Levels. Skyreach Bridge shows on the World 3 map after Stonewatch Pass.
+2. In the level, the Forge shows two locks: u_e and e_e.
+3. Tap the speaker on cube, tube, rule, these and the rune zede. cube says "kyoob", tube says "toob" (no y), these says "theez", zede says "zeed".
+4. Tap the tiles of rule: the u tile says "oo". Tap the tiles of cube: the u tile says "you". Try the Slow button on use.
+5. Miss "rule" on purpose: the card says the oo rule with key word rule. Miss "cube" on purpose: the card says long u, as in cube.
+6. Spanish on: a word shows its Spanish meaning.
+7. Synced to GitHub.
+
+CLAUDE TESTS AFTER:
+- Diff touches only the files listed, plus new audio.
+- Dump the words and run word_check.py: 0 flags, and W3-L3 matches this list word for word (tools/studio-tests/w3l3_list.py).
+- Every W3-L3 word and choice has a clip; snd:u_e, snd:u_e_oo, snd:e_e and rule.magice.uoo.v1 exist; check:audio passes.
+- Play the level headless at both sizes; tiles and the rule card call the right sound keys.
+- Read the Azure benchmark results in the Studio session log.
+- Next prompts: Skyreach Bridge map (S-66, Sync now), Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot.
+
+---
+
 ## S-62: Loadout and Intel always on screen (Chromebook at 125% zoom)
 
-Status: ready (run first in this batch)
+Status: built (Mr. Scott ran it Dec 3; not on GitHub yet, re-sync)
 Goes with: Test 38 problem 1
 
 Why: at 1093 x 614 the bottom bar is too wide. Loadout and Intel sit off the right edge until a student swipes the bar sideways, so most students will never find them.
@@ -57,7 +240,7 @@ CLAUDE TESTS AFTER: tools/studio-tests/bar_check.py at both sizes, Spanish on an
 
 ## S-63: Rift Anchor count stays on screen
 
-Status: ready (run second; then sync)
+Status: built (Mr. Scott ran it Dec 3; not on GitHub yet, re-sync)
 Goes with: Test 38 problem 2
 
 Why: at 1093 x 614 on World 2 Levels 3 to 5 the "Rift Anchor 20/20" label runs under the Rune Forge panel, so students cannot read how many lives are left.

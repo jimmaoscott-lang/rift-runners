@@ -31,3 +31,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `w3l2_waves_s59.js`: the S-59 Stonewatch Pass wave list as a `wavevar.ts` patch.
 - `s59_61.py` (Dec 3, Test 38): screenshots of W3-L2, W3-L1 and W1-L1 at both sizes, Loadout pictures, Wave 1 and 2 scout timing.
 - `bar_check.py` (Dec 3): measures the bottom bar at both sizes, Spanish captions off and on (its in-page FIX block is the S-62 trial).
+- `w3l3_list.py` (Dec 3): the W3-L3 Skyreach Bridge list (S-65) with IPA and each word's vowel sound key. Adds it to the dump as w3-l3, runs word_check.py and lists clips missing from the manifest. `word_check.py` now allows review words whose pattern was taught in an earlier level (no lock).

@@ -93,7 +93,7 @@ S-56, S-57 and S-58 are written and ready. S-59 gets written after Claude runs t
 
 ## World 3 Level 3: Skyreach Bridge
 
-**Reading (Claude's call):** new locks u_e and e_e. u_e words: cube, cute, mule, tube, tune, rude, rule, dune, fume, fuse, mute, use. e_e has only a few safe real words (these, theme, eve), so its lock leans on runes (teme, zede, bede, kete; checked before shipping). a_e, i_e, o_e words appear as review but get no lock. Rune share 0.30. Draft only: `word_check.py` and Leda clips come before the prompt.
+**Reading (Claude's call, final Dec 3):** new locks u_e (both /yoo/ and /oo/) and e_e. 13 u_e words, 2 e_e words (these, theme), 6 review words with no lock, 9 runes, rune share 0.30. The full list, reasons and left-out words are in DESIGN.md, "World 3 Level 3". Prompts S-64 (code) and S-65 (words, clips, level using the Stonewatch Pass map until its own is built). word_check.py: 0 flags.
 
 **Map:** long rope-and-plank bridges between three stone spires above the clouds. The road crosses two bridges; bridges are trail-only (no towers), spire tops are open ground.
 

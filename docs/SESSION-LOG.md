@@ -6,6 +6,14 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 39: W3-L3 words, December 3, 2026, Opus)
+
+- S-62 and S-63 are not on GitHub (newest Studio commit still 075aac8). Mr. Scott is re-syncing; not tested.
+- Wrote the W3-L3 Skyreach Bridge word list: u_e with both /yoo/ and /oo/, e_e leaning on runes, six review words with no lock. word_check.py: 0 flags. Decisions in DESIGN.md; 47 new sounds in docs/word-ipa.json.
+- Wrote S-64 (speech checking, rule cards, blends and tiles for u_e and e_e) and S-65 (words, clips, level on the borrowed Stonewatch Pass map). Added tools/studio-tests/w3l3_list.py; word_check.py allows lockless review words.
+- Studio repo only read.
+- Next: test S-62 and S-63 once synced, then S-64 and S-65; then the Skyreach Bridge map prompt (S-66).
+
 ## Session (Test 38: S-59 to S-61, December 3, 2026, Sonnet)
 
 - S-59, S-60, S-61 passed (Studio 075aac8). Lab numbers match the design.
