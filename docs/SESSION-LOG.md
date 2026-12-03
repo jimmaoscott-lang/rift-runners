@@ -11,7 +11,8 @@ Sessions before December 1, the November 22 bug table and older plans are in `do
 - S-53 passed (Studio 513f20f). Full Lab on seeds 101 and 202; seeds 303 to 808 on ten borderline cells.
 - Borderline cells left as they are.
 - Studio repo only read.
-- Next: Mr. Scott runs S-54 and syncs now; then an Opus chat for the Expert hero power item.
+- Next: Mr. Scott runs S-54 and syncs now; then the next unchecked checklist step.
+- Mr. Scott put the Expert hero power item on hold (Dec 2).
 
 ## Session 68: December 2, 2026 (retune of 8 cells, Opus)
 

@@ -17,12 +17,12 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 1. Wave redesign is done (S-46 to S-51, all passed Dec 2).
 2. Lab fix S-52 passed (Test 31). The Lab now shows true random-plan numbers.
 3. S-53 passed the full Lab run (Test 34). Borderline cells checked on 8 rolls and left as they are.
-4. Next (Opus): the Expert hero power item (includes W3-L1 Expert).
+4. The Expert hero power item (includes W3-L1 Expert) is on hold (Mr. Scott, Dec 2). Do not start it until he asks.
 5. S-54 (tutorial fix): ready to run; it adds 2 voice clips, so sync right after it.
 6. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
 
 ## Coming up
-- Expert should need a well-timed hero power.
+- Expert hero power work (on hold).
 - Victory finish after a win.
 - Fire foam tower, then more World 3 levels and Worlds 4 to 8.
 

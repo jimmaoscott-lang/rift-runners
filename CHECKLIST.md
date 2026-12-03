@@ -32,7 +32,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - [x] Retune the 8 cells 10+ points off random plans win: Claude tested on 8 rolls and wrote S-53 (Dec 2, Test 32)
   - [x] Mr. Scott ran S-53 and synced; full Lab run passed and borderline cells left as they are (Dec 2, Test 34)
 - [x] Wave design rules written in BALANCE-RESULTS.md (Dec 2), so new levels start on target
-- [ ] Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
+- [ ] ON HOLD (Mr. Scott, Dec 2): do not start until he asks. Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
 - [ ] Tool in reserve (Mr. Scott's idea, Nov 30): higher tower and upgrade prices on Hard and Expert. Lab says not needed now (Test 25b); recheck when Worlds 4 and up are built
 - [ ] Before release: remove Builder Mode and the dials (one prompt)
