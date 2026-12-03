@@ -2,6 +2,23 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## Retune of 8 cells (December 2, 2026, Opus; prompt S-53, Test 32)
+
+Health only, 8 rolls (seeds 101 to 808). Raw data: docs/balance-sweeps/2026-12-02-retune-8-cells.md.
+
+| Cell | Old to new | Random plans win, 8 rolls (target) | Lab W / A, 8 rolls | Seed 101: random, W / A |
+|---|---|---|---|---|
+| W1-L2 Normal | 0.95 to 0.87 | 65 (65) | 98 / 94 | 66, 100 / 99 |
+| W1-L3 Normal | 0.75 to 0.81 | 64 (64) | 100 / 92 | 66, 100 / 76 (unlucky roll) |
+| W1-L3 Hard | 0.65 to 0.59 | 48 (49) | 93 / 81 | 49, 100 / 96 |
+| W1-L5 Normal | 0.70 to 0.74 | 65 (63) | 99 / 91 | 64, 100 / 97 |
+| W2-L1 Hard | 0.50 to 0.45 | 48 (48) | 96 / 91 | 52, 100 / 96 |
+| W2-L2 Hard | 0.35 to 0.39 | 49 (48) | 100 / 85 | 53, 100 / 84 |
+| W2-L3 Normal | 0.50 to 0.57 | 61 (62) | 99 / 89 | 60, 100 / 96 |
+| W2-L5 Hard | 0.30 to 0.33 | 49 (47) | 98 / 75 | 53, 100 / 77 |
+
+Slopes run about 3 to 4 points of random plans win per 0.01 of health (W2-L5 Hard about 6). Use 0.01 steps when tuning.
+
 ## Full Lab run after S-52 (December 2, 2026, Opus; Test 31)
 
 Synced code 2c2f9bc, Plays like Mr. Scott, target reader per difficulty. Random plans win now uses 200 word rolls. Seed 101 matches the Test 30 prediction in every cell.

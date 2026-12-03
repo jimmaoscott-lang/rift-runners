@@ -6,6 +6,20 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 32: retune of the 8 off-target cells (December 2, 2026, Opus)
+
+No new Studio build to test (still 2c2f9bc; lint passes). Ran the Lab robot (diag2.ts) on each of the 8 cells: a wide sweep on 4 rolls, then 3 values per cell on 8 rolls. Health alone puts every cell on target; no wave lists needed. Picks are in S-53; raw data in docs/balance-sweeps/2026-12-02-retune-8-cells.md.
+
+Ranked notes:
+1. **All 8 cells land within 3 points of target** (8 rolls; high confidence). Best plan wins 98 to 100% in each. Slopes are steep (W2-L5 Hard drops from 57% to 38% between 0.31 and 0.34), so the numbers are set to 0.01.
+2. **W2-L5 Hard Anchor stays low** (Lab 98W / 75A, target 84.5; medium confidence it matters). Cinder Imps leak in every roll. It was already 77A before; the retune barely moves it. Tries to win is the main target, so leave it; look again if Mr. Scott finds Hard there feels unfair.
+3. **Seed 101 is an unlucky roll for W1-L3 Normal Anchor** (76A on seed 101, 92A over 8 rolls). Ignore a yellow or red Anchor there in Mr. Scott's Lab.
+4. Borderline cells from Test 31 (W1-L1 Normal and Hard, W1-L4 Hard, W2-L3 Easy and Hard, W2-L4 Normal) are not touched by S-53. Recheck them in the full Lab run after S-53 syncs and decide then.
+
+Headless limits: Lab numbers only; no audio, mic or play feel checked. Mr. Scott can spot-check by playing W1-L2 Normal or W2-L1 Hard once.
+
+---
+
 ## Test 31: S-52 synced, full Lab run (December 2, 2026, Opus)
 
 S-52 passed (Studio 2c2f9bc). bot.ts and labTypes.ts are identical to the copy Claude tested; BUILD.md decision added; lint and build pass. Lab robot run on every cell at Lab seeds 101 and 202: seed 101 matches the Test 30 prediction exactly, and every best plan and Anchor number is unchanged. Grid in BALANCE-RESULTS.md.

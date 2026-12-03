@@ -23,6 +23,56 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-53: Retune 8 balance numbers (random plans win on target)
+
+Status: ready
+Goes with: CHECKLIST "Retune the 8 cells", Test 32, Test 31 problem 1
+
+Why: after S-52 the Lab shows the true random-plans numbers, and 8 cells were 10 or more points off their target. Health alone fixes all 8. Claude checked every new number on the Lab robot over 8 word rolls: random plans win lands within 3 points of target in every cell, and the best plan still wins 98 to 100%. No waves, countScale or other difficulties change.
+
+| Cell | Now | New | Random plans win, 8 rolls (target) | Lab W / A, 8 rolls |
+|---|---|---|---|---|
+| W1-L2 Normal | 0.95 | 0.87 | 65% (65) | 98W / 94A |
+| W1-L3 Normal | 0.75 | 0.81 | 64% (64) | 100W / 92A |
+| W1-L3 Hard | 0.65 | 0.59 | 48% (49) | 93W / 81A |
+| W1-L5 Normal | 0.70 | 0.74 | 65% (63) | 99W / 91A |
+| W2-L1 Hard | 0.50 | 0.45 | 48% (48) | 96W / 91A |
+| W2-L2 Hard | 0.35 | 0.39 | 49% (48) | 100W / 85A |
+| W2-L3 Normal | 0.50 | 0.57 | 61% (62) | 99W / 89A |
+| W2-L5 Hard | 0.30 | 0.33 | 49% (47) | 98W / 75A |
+
+```
+Task S-53: change eight balance numbers. Do only this task.
+
+Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other number in each balance line, waves, wavesByDifficulty, countScale, creatures, defenders, costs, startCrystals, the Balance Lab code, words, speech, audio, the tutorial, save data.
+
+1. In src/data/level1.ts, change only these numbers in each level's balance line:
+   - level w1-l2: balance.normal 0.95 to 0.87. Keep easy 0.60, hard 0.63, expert 0.90.
+   - level w1-l3: balance.normal 0.75 to 0.81 and balance.hard 0.65 to 0.59. Keep easy 0.50, expert 0.72.
+   - level w1-l5: balance.normal 0.70 to 0.74. Keep easy 0.60, hard 0.48, expert 0.56.
+   - level w2-l1: balance.hard 0.50 to 0.45. Keep easy 0.50, normal 0.60, expert 0.57.
+   - level w2-l2: balance.hard 0.35 to 0.39. Keep easy 0.20, normal 0.45, expert 0.53.
+   - level w2-l3: balance.normal 0.50 to 0.57. Keep easy 0.45, hard 0.45, expert 0.56.
+   - level w2-l5: balance.hard 0.30 to 0.33. Keep easy 0.40, normal 0.56, expert 0.39, countScale normal 0.77.
+2. In BUILD.md, Mr. Scott's decisions, add this line at the end of the list:
+   "- Dec 2 retune (Claude, S-53, from the Lab after S-52): W1-L2 Normal 0.87; W1-L3 Normal 0.81 and Hard 0.59; W1-L5 Normal 0.74; W2-L1 Hard 0.45; W2-L2 Hard 0.39; W2-L3 Normal 0.57; W2-L5 Hard 0.33. These replace the older numbers for those cells. Do not change them without Claude."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-53: retuned 8 balance numbers from the Balance Lab (W1-L2 Normal, W1-L3 Normal and Hard, W1-L5 Normal, W2-L1 Hard, W2-L2 Hard, W2-L3 Normal, W2-L5 Hard)."
+4. This is the only prompt in the batch: remind Mr. Scott to sync.
+
+Done when:
+- Lint and build pass. Only the eight numbers above changed in src/data/level1.ts.
+- Balance Lab, seed 101, all levels, Plays like Mr. Scott, target reader. Random plans win should read about:
+  W1-L2 Normal 66%, W1-L3 Normal 66%, W1-L3 Hard 49%, W1-L5 Normal 64%, W2-L1 Hard 52%, W2-L2 Hard 53%, W2-L3 Normal 60%, W2-L5 Hard 53%.
+  Lab W / A about: W1-L2 Normal 100/99, W1-L3 Normal 100/76, W1-L3 Hard 100/96, W1-L5 Normal 100/97, W2-L1 Hard 100/96, W2-L2 Hard 100/84, W2-L3 Normal 100/96, W2-L5 Hard 100/77.
+  Every other row the same as before (Test 31 seed 101 column).
+- Synced to GitHub.
+```
+
+CLAUDE TESTS AFTER: diff of level1.ts shows only the 8 numbers; BUILD.md line and log entry; full Lab run on seeds 101 and 202 (allcells.ts). Seed 101 is an unlucky roll for W1-L3 Normal Anchor (76A; 8-roll average 92A), so do not retune that from seed 101 alone.
+
+---
+
 ## S-52: Balance Lab: each random plan gets its own word roll
 
 Status: tested (passed Dec 2, 2c2f9bc: code identical to Claude's tested copy; seed 101 matches all 48 cells)

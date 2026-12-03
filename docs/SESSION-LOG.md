@@ -6,6 +6,15 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session 68: December 2, 2026 (retune of 8 cells, Opus)
+
+- Studio still 2c2f9bc; lint passes. Lab robot reproduced Test 31 (W1-L2 Normal seed 101 = 51%).
+- Swept the 8 off-target cells on 4 rolls, then 3 values each on 8 rolls. Health alone puts all 8 within 3 points of target; best plan wins 98 to 100%.
+- Wrote S-53 (8 numbers) and Test 32. Saved the sweep in docs/balance-sweeps/2026-12-02-retune-8-cells.md. Updated BALANCE-RESULTS, STATUS, CHECKLIST, AI-STUDIO decisions.
+- Notes: W2-L5 Hard Anchor stays low (75A, Cinder Imps); seed 101 is an unlucky Anchor roll for W1-L3 Normal.
+- Studio repo only read.
+- Next: Mr. Scott runs S-53 and syncs; Sonnet chat tests it with a full Lab run.
+
 ## Session 67: December 2, 2026 (S-52 check and full Lab run, Opus)
 
 - S-52 synced (2c2f9bc): code identical to the tested copy; lint and build pass.
