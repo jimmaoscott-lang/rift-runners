@@ -70,6 +70,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott ran S-72 and S-73 and synced; both passed (Test 43, Dec 3)
   - [x] Claude tested the Rail stack on the robot and wrote S-74, S-75, S-76 (Dec 3, Test 44)
   - [ ] Mr. Scott runs S-74, S-75, S-76, syncs once; Claude tests the batch
+  - [ ] Fable review of the battle simulator (docs/FABLE-REVIEW.md); Claude reads docs/FABLE-RECOMMENDATIONS.md before any more balancing
   - [ ] Mr. Scott and his son play Expert after S-76; if the Rail trial feels right, Claude retunes it for every Expert level with Rails
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
