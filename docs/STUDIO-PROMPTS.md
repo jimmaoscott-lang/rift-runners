@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-55: Victory finish (watch the last creature fall, earn stars, fade into the cutscene)
 
-Status: ready (run after S-54 has passed its test)
+Status: ready (S-54 passed, Test 35)
 Goes with: CHECKLIST victory finish (Mr. Scott, Nov 30)
 
 Why: when the last creature dies, the game jumps away in the same instant. The student never sees the battle end. Wanted: the last creature falls, a short celebration with stars, then a smooth fade into the victory cutscene.
@@ -72,7 +72,7 @@ CLAUDE TESTS AFTER: diff touches only the listed files; headless at 1366 x 768 a
 
 ## S-54: Tutorial ends with "keep reading" instead of forcing Wave 1
 
-Status: ready
+Status: tested (passed, Test 35)
 Goes with: Mr. Scott's tutorial report (Dec 2), Test 33
 
 Why: World 1 Level 1 starts with 105 crystals. The tutorial has the student read 1 word (+12), build an Archer (60) and a Spike Pit (40), which leaves about 17. Step 10 then says the Archer can be made stronger, but an upgrade costs 145. Step 15 is the only way out and it forces Wave 1, so the student starts the first battle broke, with 7 words still left before the wave would normally come. Fix: step 10 says upgrades come later, and step 15 points at the Rune Forge, tells the student to keep reading, and ends the tutorial with a button. Wave 1 then comes the normal way (after the level's words, or when the student taps the wave button).

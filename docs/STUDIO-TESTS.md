@@ -6,6 +6,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 35: S-54 synced, tutorial ending (December 2, 2026, Sonnet)
+
+S-54 passed (Studio e5d8abf). The diff is only the five listed files. Lint, build and check:audio pass (657 clips, 0 problem clips). Played the tutorial headless at 1366 x 768 and 1093 x 614 (`tools/studio-tests/tutorial_end_check.py`).
+
+- Steps 10 and 15 show the new text. Step 15 spotlights the Rune Forge and the card does not cover it.
+- Got it closes the tutorial, no wave starts, counter reads 7 words. The 7th word starts Wave 1. The wave button starts it early. Skip tutorial at step 15 works.
+- Both clips are new (64 kbps mono). Offline speech recognition matches the new text apart from two likely recognizer slips near the end of step 15.
+- Spanish "Entendido" checked in code only.
+
+Ranked notes (no prompt needed):
+1. Words read while step 15 is up count down to 1 and hold there. The first word after Got it starts Wave 1. Extra crystals are kept (high confidence, low harm).
+2. The step 15 clip is a little quieter than its neighbors (-19.6 LUFS against about -16 to -18). Mr. Scott should listen once.
+3. At 1093 x 614 the Skip tutorial button covers part of the Espanol button while the tutorial is up.
+
+Headless limits: no listening, mic or play feel checked. Console errors seen come from the test computer (no speech server or Google Fonts).
+
+---
+
 ## Test 34: S-53 synced, full Lab run and borderline cells (December 2, 2026, Sonnet)
 
 S-53 passed (Studio 513f20f). The diff is the 8 numbers, the BUILD.md line and the log entry. Lint, build and check:audio pass (657 clips, 0 problem clips). Full Lab run, all 48 cells, seeds 101 and 202: seed 101 matches every S-53 prediction on the 8 cells, and the other 40 cells match Test 31.

@@ -6,6 +6,12 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 35: S-54, December 2, 2026, Sonnet)
+
+- S-54 passed (Studio e5d8abf). Added tools/studio-tests/tutorial_end_check.py.
+- Studio repo only read.
+- Next: Mr. Scott runs S-55 and syncs; Claude tests it.
+
 ## Session (victory finish plan, December 2, 2026, Sonnet)
 
 - Read the Studio win code (e5d8abf): a level ends in the same step the last creature dies.

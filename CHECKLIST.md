@@ -39,11 +39,11 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 ## Tutorial
 
-- [ ] Mr. Scott runs S-54 (tutorial ends with "keep reading" instead of forcing Wave 1; reported Dec 2) and syncs now; Claude tests it
+- [x] Mr. Scott runs S-54 (tutorial ends with "keep reading" instead of forcing Wave 1; reported Dec 2) and syncs now; Claude tests it (passed Dec 2, Test 35)
 
 ## Victory finish
 
-- [ ] S-55 written (Dec 2): Mr. Scott runs it after S-54 passes, syncs, Claude tests it. Today a win cuts away at once, before the player sees every creature defeated. Wanted: the battle plays until the last enemy is defeated, then a congratulations moment with a visual reward such as a star rating, then a smooth transition into the cutscene. Claude checks the Studio win code and existing star rating, then writes the prompt (the cutscene pause still applies: no new cutscene art or narration)
+- [ ] S-55 written (Dec 2): ready to run (S-54 passed). Mr. Scott runs it, syncs, Claude tests it. Today a win cuts away at once, before the player sees every creature defeated. Wanted: the battle plays until the last enemy is defeated, then a congratulations moment with a visual reward such as a star rating, then a smooth transition into the cutscene. Claude checks the Studio win code and existing star rating, then writes the prompt (the cutscene pause still applies: no new cutscene art or narration)
 
 ## New levels and towers
 
