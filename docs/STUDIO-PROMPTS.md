@@ -23,6 +23,168 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-71: Rime Hound and Spire Wyvern (new creatures for Skyreach Bridge)
+
+Status: ready (run after S-70)
+Goes with: docs/WORLD3-PLAN.md (Skyreach Bridge)
+
+Why: Skyreach Bridge gets two new creatures that need a mix of defenders. Rime Hounds run in fast packs and shrug off ice, so the Frost Totem stops working on them and the new Fire Foam Tower earns its place. The Spire Wyvern flies over the bridges, so foam and trail defenders cannot touch it. This prompt adds them to the game and the Lab with Intel cards. They do not go into any wave yet; S-72 does that after Claude tests the waves on the Lab robot.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-71: add two new creatures, the Rime Hound and the Spire Wyvern. Do only this task. Do not put them in any wave yet.
+
+Files to change: src/data/level1.ts (CreatureType, CreatureDef, CREATURES), src/game/CanvasBattleEngine.ts (the frostproof rule, drawing), src/balance/sim.ts and src/balance/bot.ts (same rules), src/game/sprites.ts (two new sprites), two new sprite images in src/assets/images, src/data/intel.ts (two cards), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every existing creature and defender, every level's waves and balance numbers, words, speech, the tutorial, the victory finish, save data, EXPERT_CEILING.
+
+1. Add to CreatureDef an optional field frostproof?: boolean.
+2. Frostproof rule (engine and sim.ts, same code). A frostproof creature is never slowed or frozen by:
+   - the Frost Totem ring (all levels, Glacier Totem and Blizzard Totem). Blizzard Totem's damage still hurts it.
+   - the Glacier Totem's freeze (freezeEvery).
+   - the Time Freeze hero power (it keeps running while others are frozen).
+   Every other slow still works on it: Fire Foam, Spike Pit slow, Gravity Snare, Gravity Well.
+   Look: no frost tint on a frostproof creature inside a Frost ring. The first time one walks into a Frost ring in a battle, show floating text "Frostproof!" over it once.
+3. Rime Hound: id 'rimehound', name "Rime Hound", hp 80, speed 2.4, anchor 1, shards 3, hit 8, size 0.9, frostproof true.
+   Sprite: a lean wolf-like hound with pale blue frost-crusted fur, icicle spikes along its back and glowing cyan eyes, hand-inked, 1:1 on pure white, facing the same way as the other walking creatures. Under 120 KB.
+4. Spire Wyvern: id 'wyvern', name "Spire Wyvern", hp 150, speed 1.35, anchor 2, shards 6, hit 14, size 1.15, flying true, armor 0.3, gravityResist 0.6.
+   Sprite: a lean gray-silver wyvern with leathery wings, stone-colored scales and purple rift light in its wing veins, hand-inked, 1:1 on pure white, same facing as the other fliers. Under 120 KB.
+5. Intel cards in src/data/intel.ts (exact text):
+   rimehound:
+     does: "Rime Hounds run in fast packs. Ice cannot slow them, so a Frost Totem and Time Freeze do nothing to them."
+     beats: "Sticky foam still slows them down. A Golem can block the pack, and a Tesla Spire can zap the whole group."
+     esDoes: "Los Rime Hounds corren en grupos rápidos. El hielo no los frena, así que un Frost Totem y Time Freeze no les hacen nada."
+     esBeats: "La espuma pegajosa sí los frena. Un Golem puede bloquear al grupo, y una Tesla Spire puede electrocutar a todos."
+   wyvern:
+     does: "The Spire Wyvern flies over the bridges, so foam, spikes and Golems cannot touch it. Its scales block some damage."
+     beats: "Archers, Tesla Spires and Rail Turrets can hit it in the air, so mix them in with your foam."
+     esDoes: "El Spire Wyvern vuela sobre los puentes, así que la espuma, los pinchos y los Golems no lo tocan. Sus escamas bloquean algo de daño."
+     esBeats: "Los Archers, las Tesla Spires y las Rail Turrets pueden darle en el aire, así que combínalos con tu espuma."
+   World 3 cards use tap-a-word audio. Every word on these cards must play in Leda's voice when tapped. If a word has no clip yet, record it in Leda's voice and run npm run check:audio (0 problem clips).
+6. Balance Lab: sim.ts applies the frostproof rule exactly like the game. In bot.ts the counter-aware buyer does not count the Frost Totem as a slow for a level whose creatures are mostly frostproof, and treats Fire Foam, Golem and Tesla as counters for fast packs (speed 2.0 or more). Fliers already need Archer, Tesla or Rail; keep that rule.
+7. In BUILD.md, Mr. Scott's decisions, add: "Rime Hound (fast packs, frostproof: Frost Totem, Glacier freeze and Time Freeze do not slow it; foam, spikes and gravity still do) and Spire Wyvern (flier, armor 0.3) are Skyreach Bridge's new creatures (S-71). Starting numbers; Claude tunes them and places them in waves (S-72)."
+8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-71: Rime Hound and Spire Wyvern added (not in waves yet)."
+9. This prompt adds art and audio: remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and npm run check:audio shows 0 problem clips.
+2. No level's waves changed: every level plays exactly as before.
+3. In Teacher Mode, the Intel card text is correct for both creatures, and every word on the cards plays in Leda's voice when tapped.
+4. Both sprites show on a clean background (no white box).
+5. Synced to GitHub.
+
+CLAUDE TESTS AFTER: diff touches only the listed files; headless on Skyreach Bridge: force-spawn Rime Hounds into a Frost ring, a Glacier freeze and Time Freeze (no slow, "Frostproof!" once), then into foam and a Spike Pit (slowed); Spire Wyvern never targeted by Foam, Spike, Golem or Acid; game and Lab sim match on one fixed setup; card word clips; then design the S-72 waves on the Lab robot over 8 rolls.
+
+---
+
+## S-70: Fire Foam Tower (new defender for Skyreach Bridge)
+
+Status: ready (run after S-69)
+Goes with: docs/WORLD3-PLAN.md (Skyreach Bridge), Mr. Scott's tower idea (Nov 29)
+
+Why: Mr. Scott's own tower idea. It sprays sticky foam that keeps slowing creatures after they walk away, which the Frost Totem cannot do. The Rime Hounds in S-71 shrug off ice, so the foam becomes the student's main slow in this level. Upgrades make the foam last longer; one specialty sets it on fire, the other splatters a whole crowd.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-70: add a new defender, the Fire Foam Tower, unlocked in World 3 Level 3 (Skyreach Bridge). Do only this task.
+
+Files to change: src/data/level1.ts (DefenderType, DEFENDERS, ALL_DEFENDER_ORDER, W3_LEVEL3.defenders), src/game/CanvasBattleEngine.ts (firing, the foam timer, drawing), src/balance/sim.ts and src/balance/bot.ts (the same rules, so the Balance Lab matches the game), src/game/sprites.ts (new sprite), one new sprite image in src/assets/images, src/data/ellSpanish.ts (Spanish name and descriptions), BattleHUD.tsx only if a defender list there needs the new type, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other defender and creature, every level's waves and balance numbers, World 3 Levels 1 and 2 and every earlier level, words, speech, audio clips, the tutorial, the victory finish, save data, EXPERT_CEILING.
+
+1. Add DefenderType 'foam', named "Fire Foam Tower", shortName "Foam", kind 'tower'. Add it to the end of ALL_DEFENDER_ORDER.
+   desc: "Sprays sticky foam that keeps slowing creatures even after they walk away. Ground creatures only."
+2. Numbers (starting numbers; Claude retunes them after testing):
+   - cost 105, up [70, 110]
+   - Level 1: dmg 4, range 5.4, rate 0.9, splash 1.5, maxHits 3, foam 2.5, slow 0.45
+   - Level 2: dmg 5, range 5.8, rate 0.95, splash 1.6, maxHits 3, foam 3.0, slow 0.48
+   - Level 3: dmg 6, range 6.2, rate 1.0, splash 1.7, maxHits 4, foam 3.5, slow 0.5
+   - Specialty a, "Wildfire Foam", cost 170: dmg 6, range 6.4, rate 1.0, splash 1.8, maxHits 4, foam 3.5, slow 0.5, burnDps 10. desc: "The foam catches fire. Foamed creatures burn, and burning stops healing."
+   - Specialty b, "Mega Splatter", cost 170: dmg 5, range 6.6, rate 0.55, splash 3.2, maxHits 12, foam 3.5, slow 0.5. desc: "One huge glob coats a whole crowd in foam."
+3. How it fires: like the Acid Sprayer's lobbed glob (copy that code path), with these differences:
+   - It never targets flying creatures.
+   - Damage type 'physical'. Wildfire Foam's damage type is 'fire' (so it sets burnTimer and stops Regen, like the Ember Cannon).
+   - It hits at most maxHits creatures in the splash, the ones nearest the landing point.
+   - Add a new creature timer, foamTimer (in CreatureRuntime in the engine and in sim.ts). Every creature hit gets foamTimer = foam seconds, times (1 - slowResist x 0.5).
+   - While foamTimer is above 0 the creature is slowed: slowMult is at most 1 - slow x (1 - slowResist), the same formula the Frost Totem uses. Count foamTimer down every frame. A stronger slow from another defender still wins, the same as today.
+   - Wildfire Foam only: while foamTimer is above 0 the creature takes burnDps fire damage per second (damage type 'fire', so burnTimer stays set).
+   - Look: a white-orange foam glob and a foam splash. A foamed creature shows white foam blobs on it while foamTimer is above 0, with small flames for Wildfire Foam. No extra effect in Focus Mode or Reduced Motion beyond the blobs.
+4. Sprite: a 1:1 hand-inked sprite on a pure white background, matching the other World 3 towers: a stout brass and stone tower with a wide nozzle on top, a glass tank of glowing orange foam, and small vents. Under 120 KB. Same sprite for all levels of the tower, the way the other towers do.
+5. Unlock: add 'foam' to the end of W3_LEVEL3.defenders. No other level gets it yet.
+6. Spanish (ellSpanish.ts): nameEs "Torre de Espuma de Fuego", descEs "Rocía espuma pegajosa que sigue frenando a las criaturas aunque se alejen. Solo criaturas de tierra." Specialty a: "Espuma Incendiaria", "La espuma se prende fuego. Las criaturas con espuma se queman, y el fuego detiene la curación." Specialty b: "Mega Salpicadura", "Una bola enorme cubre de espuma a todo un grupo."
+7. Balance Lab: sim.ts plays the Fire Foam Tower exactly like the game (same targeting, maxHits, foamTimer, slow, Wildfire burn, no fliers). In bot.ts, random plans may pick it whenever the level offers it. The counter-aware buyer treats it as a slow (like Frost) and Wildfire Foam as a counter for regen creatures (like Ember and Acid).
+8. In BUILD.md, Mr. Scott's decisions, add: "Fire Foam Tower (S-70): Mr. Scott's tower idea, World 3 Level 3's new defender. Sticky foam slows ground creatures and lasts 2.5 to 3.5 seconds after a hit; Wildfire Foam burns and stops Regen; Mega Splatter coats up to 12. Starting numbers; Claude tunes them."
+9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-70: Fire Foam Tower added to Skyreach Bridge."
+10. This prompt adds art: remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Skyreach Bridge shows the Fire Foam Tower in the Loadout; Stonewatch Pass and earlier levels do not.
+3. It shoots foam at ground creatures only. Creatures it hits show foam and stay slow for a couple of seconds after they leave its range.
+4. Wildfire Foam makes foamed creatures burn; a Crag Troll stops showing green healing sparks while foamed.
+5. Mega Splatter coats a big group with one shot.
+6. Spanish captions show the Spanish name and description.
+7. Synced to GitHub.
+
+CLAUDE TESTS AFTER: diff touches only the listed files; headless on Skyreach Bridge: place a Foam Tower, force-spawn ground creatures and a flier, check no shots at fliers, maxHits, foamTimer length with and without slowResist, slow lasting after leaving range, Wildfire burn and burnTimer against a Crag Troll, Mega Splatter count; game and Lab sim match on one fixed wave; sprite size and keying; Spanish text.
+
+---
+
+## S-69: Skyreach Bridge gets its own map (three spires, two rope bridges)
+
+Status: ready (run after S-68)
+Goes with: docs/WORLD3-PLAN.md (Skyreach Bridge), Mr. Scott (Dec 2: no reused maps)
+
+Why: World 3 Level 3 borrows the Stonewatch Pass map. This prompt gives it its own map only. Waves, creatures and balance stay borrowed for now; the new defender (S-70), creatures (S-71) and waves (S-72) come next.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-69: give World 3 Level 3 (Skyreach Bridge) its own battlefield map. Do only this task.
+
+Files to change: src/data/level1.ts (W3_LEVEL3 map fields only), src/game/sprites.ts (the 'w3-l3' map entry only), one new image in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: W3_LEVEL1, W3_LEVEL2 and their maps, every other level, W3_LEVEL3 words, runes, waves, balance, defender list, cutscenes and locks, every creature and defender, speech, audio, the tutorial, the victory finish, save data, the Balance Lab code and EXPERT_CEILING.
+
+1. Make a new battlefield image: src/assets/images/map_w3_l3_skyreach_bridge_<id>.jpg, 1400 x 782, JPG, under 300 KB.
+   Style: the same World 3 look as the Dawnbreak Terrace and Stonewatch Pass maps (2.5D top-down hand-inked illustration, sunlit, pale cobblestone road the same width). This level is high above the clouds: three flat-topped stone spires with grass on top, rising out of a sea of white clouds. Open buildable grass on the spire tops, no painted tower pads.
+   Layout (positions are fractions of width and height, measured from the top left):
+   - Left spire (top roughly x 0.06 to 0.32, y 0.08 to 0.42). The purple rift swirls inside a broken stone arch near its top left (about 0.12, 0.16). The road leaves the arch, curves across the spire top and reaches its right edge (about 0.31, 0.34).
+   - First rope-and-plank bridge: from (0.31, 0.34) down and right across the clouds to the center spire (about 0.43, 0.42).
+   - Center spire, the biggest (top roughly x 0.42 to 0.70, y 0.28 to 0.66). The road makes a wide loop around it: it arrives at the upper left (about 0.44, 0.40), runs right across the top (about y 0.34), down the right side (about x 0.66), and back left along the bottom (about y 0.60) to the lower left of the spire (about 0.47, 0.62). The open grass inside the loop is wide enough for several towers.
+   - Second rope-and-plank bridge: from (0.47, 0.62) down and slightly left across the clouds to the lower spire (about 0.42, 0.72).
+   - Lower spire (top roughly x 0.32 to 0.56, y 0.70 to 0.95). The road ends at the Rift Anchor (tall carved dark stone obelisk with a glowing cyan runic orb, on a round stone platform) at about (0.45, 0.85).
+   - Both bridges are narrow planks on ropes with clouds below. Nothing but clouds under and beside them.
+   - Keep the bottom-left corner (left 28 percent, bottom 18 percent) clouds only, so the Rift Locks bar stays clear. Keep the right 12 percent of the image clouds or a distant spire, with nothing the student needs there.
+   - No text, labels or UI in the image.
+2. In src/game/sprites.ts point 'w3-l3' at the new image. 'w3-l2' stays on the Stonewatch Pass image.
+3. In W3_LEVEL3 (src/data/level1.ts) give the level its own map fields instead of copying W3_LEVEL2:
+   - pathUv: trace the center line of the painted road from the rift arch to the Anchor platform, 22 to 30 points, so creatures walk on the road and across both bridges.
+   - riftUv at the arch, campUv on the Anchor platform, wardenUv on open ground just right of the Anchor.
+   - riverUv: [].
+   - noBuildPolys: all the clouds around and between the spires, the spire cliff edges, the rift arch, and the clouds under both bridges. Label each one. Towers may go on all open grass on the three spire tops, including inside the center loop. Towers can never sit on a bridge.
+   - backdropImage: the new image.
+4. Trail defenders (Spike Pit, Golem, Gravity Snare) must snap to the road, including onto both bridges. The existing rule stays: no trail defenders in the first quarter of the trail.
+5. If src/balance/bot.ts has map-specific tower spots for 'w3-l3' (it should not), remove only that. Change nothing else in the Balance Lab.
+6. In BUILD.md, Mr. Scott's decisions, add: "Skyreach Bridge (W3-L3) map: three spires above the clouds joined by two rope bridges; the road loops around the center spire; bridges are trail only (S-69)."
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-69: Skyreach Bridge has its own three-spire map; waves and balance unchanged."
+8. This prompt adds art: remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Skyreach Bridge shows the new spire map; Stonewatch Pass still shows its switchbacks.
+3. Creatures walk on the painted road the whole way, including across both bridges.
+4. Towers cannot go on the clouds or the bridges; they can go on all three spire tops and inside the center loop.
+5. A Spike Pit snaps onto a bridge.
+6. Nothing important sits under the Rift Locks bar in the bottom-left corner.
+7. Synced to GitHub.
+
+CLAUDE TESTS AFTER: diff touches only the listed files; overlay pathUv and noBuildPolys on the image (tools/studio-tests/overlay.py) at both sizes and check the road match; force-spawn creatures and watch them cross both bridges; try towers on every no-build area, both bridges and inside the loop; Spike Pit on each bridge; Lab run on W3-L3 (all four difficulties) to see where the borrowed waves land before S-72.
+
+---
+
 ## S-68: Speak mode checks the long u in cube, cute and use
 
 Status: ready (run next; small, no sync needed until the end of the next batch)

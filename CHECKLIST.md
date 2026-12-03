@@ -64,7 +64,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude wrote and checked the word list (Dec 3, 0 flags) and wrote S-64 (code for u_e and e_e) and S-65 (words, clips, level on the borrowed map)
   - [x] Mr. Scott ran S-64 to S-67; all passed (Test 41, Dec 3)
   - [ ] S-68: speak mode checks the long u in cube, cute, use (Azure "ju" sound); Claude tests
-  - [ ] S-69 Skyreach Bridge map (Sync now), then Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot (Opus)
+  - [x] Claude wrote S-69 (map), S-70 (Fire Foam Tower), S-71 (Rime Hound, Spire Wyvern) (Dec 3)
+  - [ ] Mr. Scott runs S-69, S-70, S-71 in order, each Sync now; Claude tests them
+  - [ ] S-72: W3-L3 waves and balance, designed on the Lab robot after S-71 is synced (Opus)
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram
 - [ ] W3-L5 The Silver Crown: mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
 - [ ] W3 boss level: Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5

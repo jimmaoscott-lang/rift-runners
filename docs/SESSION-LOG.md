@@ -12,6 +12,8 @@ Sessions before December 1, the November 22 bug table and older plans are in `do
 - Found from the S-65 Azure benchmark and confirmed in code: Azure's combined "ju" sound skips the vowel check, so cub passes for cube. Tried a one-line fix on a scratch copy (no Studio edits) and wrote S-68. Skyreach Bridge map moves to S-69.
 - Added s64_speech.mts, s65_ju.mts, s65_compare.py, s65_soundkeys.py, s67_badges.py; w3l2_open.py matches the new difficulty button names.
 - Studio repo only read.
+- AI Studio Build stalled on S-68 (47 min, then no reply even in a new app; Gemini app fine, Google status green). Told Mr. Scott to skip the S-68 benchmark step and retry in a fresh chat later.
+- While waiting, wrote S-69 (Skyreach Bridge three-spire map), S-70 (Fire Foam Tower: foamTimer slow that lingers, Wildfire burn, Mega Splatter) and S-71 (Rime Hound frostproof packs, Spire Wyvern flier). S-72 waves after the robot runs on the synced build.
 
 ## Session (Test 40: S-62 and S-63, December 3, 2026, Opus)
 
