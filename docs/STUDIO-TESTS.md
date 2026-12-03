@@ -6,6 +6,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 40: S-62 and S-63 synced (December 3, 2026, Opus)
+
+Both passed (Studio 5474a70, synced 8:17 a.m.; Test 39 checked before it arrived). The diff touches only App.tsx, CanvasBattleEngine.ts (drawWorldPill) and the session log. Lint and build pass. Console shows only the expected offline errors (Google Fonts, speech worker health).
+
+- S-62: at 1093 x 614 on Stonewatch Pass all six defender cards, Loadout and Intel are fully on screen, Spanish captions off and on. At 1366 x 768 the bar looks as before with the hint on the right.
+- S-63: at 1093 x 614 the "Rift Anchor 20/20" label is whole on World 2 Levels 3 to 5; World 3 Levels 1 and 2 unchanged at 1366 x 768.
+
+Ranked problems:
+1. World 3 Level 1 still calls Free Placement a World 3 unlock: results screen "Free Placement unlocked for World 3" (Mr. Scott's screenshot), the level card headline, the opening scene line and caption, a defeat tip, World 2 Level 5's reward line and the World 3 subtitle. Free Placement is in every level now (high confidence; confusing for students). Fix: S-66.
+2. At 1366 x 768 with Spanish captions on, the placement hint pushes the defender cards 42 px into scrolling, so the newest card (Acid Sprayer) is cut off (high confidence, small). Fix: S-66 step 3.
+
+Headless limits: no audio, no real mic, no speech worker.
+
+---
+
 ## Test 39: S-62 and S-63 not on GitHub; W3-L3 word list (December 3, 2026, Opus)
 
 No build test this session. Mr. Scott ran S-62 and S-63 and synced, but GitHub's newest Studio commit is still 075aac8 (S-59 to S-61, 5:46 a.m.). The App.tsx bar still has `hidden lg:flex` and drawWorldPill has no clamp, so neither change reached GitHub. Mr. Scott is re-syncing. Test S-62 and S-63 as soon as a newer commit shows.

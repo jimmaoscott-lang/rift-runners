@@ -6,6 +6,12 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 40: S-62 and S-63, December 3, 2026, Opus)
+
+- S-62 and S-63 passed (Studio 5474a70). Archived both prompts. Added tools/studio-tests/s62_63.py.
+- Mr. Scott found the W3-L1 results screen saying "Free Placement unlocked for World 3"; found five more leftovers and wrote S-66 (plus the 1366 Spanish bar fix). The Skyreach Bridge map moves to S-67.
+- Mr. Scott is running S-65 (S-64 built).
+
 ## Session (Test 39: W3-L3 words, December 3, 2026, Opus)
 
 - S-62 and S-63 are not on GitHub (newest Studio commit still 075aac8). Mr. Scott is re-syncing; not tested.

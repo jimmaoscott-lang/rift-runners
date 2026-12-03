@@ -5,7 +5,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 Newest at the top.
 
 Finished and cancelled prompts are in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Do not run them again.
-Archived: S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61.
+Archived: S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63.
 
 ## Template
 
@@ -23,9 +23,55 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-66: Free Placement is in every level now: remove the leftover "unlock" wording
+
+Status: ready (run after S-65)
+Goes with: Mr. Scott's report Dec 3 (World 3 Level 1 results screen says "Free Placement unlocked for World 3"); Test 40 problem 1 and 2
+
+Why: Free Placement now works in every level, but World 3 Level 1 still tells students they just earned it (results screen, level card, opening scene, defeat tip), and World 2 Level 5 promises it as a reward. Students who placed towers freely since World 1 will be confused. Also, at 1366 x 768 with Spanish captions on, the placement hint pushes the newest defender card partly off the bar.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-66: Free Placement is in every level now. Remove the leftover wording that calls it a World 3 unlock, and fix one bottom bar spacing case. Do only this task.
+
+Files to change: src/data/level1.ts (the lines below only), src/data/ellSpanish.ts (the w3-l01-open-v1-2 captions only), src/App.tsx (the placement hint class only), docs/SESSION-LOG.md.
+Leave alone: freePlacement flags and placement code, every word list, waves, balance, cutscene images, audio files, and everything else.
+
+1. src/data/level1.ts:
+   a. W2_LEVEL5.rewardSummary: change 'World 3: The Silver Spires + Free Placement unlock' to 'World 3: The Silver Spires Unlocked'.
+   b. W3_LEVEL1.headline: change 'Free Placement at Dawnbreak Terrace' to 'Hold Dawnbreak Terrace'.
+   c. W3_LEVEL1.rewardSummary: change 'Free Placement unlocked for World 3' to 'Stonewatch Pass road opens ahead'.
+   d. W3-L1 opening cutscene, beat 'w3-l01-open-v1-2':
+      voiceText becomes 'Watch for silent e in the Rune Forge. It makes the vowel say its long name. Lock in long a and long i to seal Dawnbreak Terrace.'
+      captions become ['Watch for silent e in the Rune Forge.', 'Master silent-e long vowels (a_e and i_e) to seal Dawnbreak Terrace.']
+      voiceStyle becomes 'Encouraging, energetic mentor.'
+   e. W3-L1 defeat cutscene: in its voiceText, change 'With Free Placement, cluster a Frost Totem' to 'Cluster a Frost Totem'. Captions stay.
+   f. WORLDS.w3.subtitle: remove ' · Free Placement' from the end, so it reads 'Silent-E Long Vowels (a_e, i_e, o_e, u_e, e_e)'.
+   If any of these lines has a cached voice clip, delete only that clip's manifest entry so the new text is read instead. This is a correction of wrong text; it does not lift the cutscene pause.
+
+2. src/data/ellSpanish.ts, key 'w3-l01-open-v1-2': the captions become
+   ['Busca la e muda en la Forja de Runas.', 'Domina las vocales largas con e muda ("a_e" e "i_e") para sellar la Terraza del Alba.']
+
+3. src/App.tsx, the placement hint at the right of the bottom bar ("Tap a defender to place"): when Spanish captions are on, show it only at 2xl width and up ('hidden 2xl:flex'); when they are off, keep 'hidden xl:flex' as now.
+
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-66: removed leftover Free Placement unlock wording; Spanish bar fits at 1366."
+```
+
+Done when (Mr. Scott checks):
+1. Win World 3 Level 1 (or check the level card on the World 3 map): no line says Free Placement was unlocked; the results screen says "Stonewatch Pass road opens ahead".
+2. The World 2 Level 5 results screen says "World 3: The Silver Spires Unlocked".
+3. At a normal laptop size with Spanish captions on, every defender card in Stonewatch Pass shows in full beside Loadout and Intel.
+
+CLAUDE TESTS AFTER:
+- grep the Studio data for "Free Placement unlock" and "You earned Free Placement": none left.
+- tools/studio-tests (Test 40 script s62_63.py): at 1366 x 768 Spanish, the defender bar no longer scrolls.
+
+---
+
 ## S-64: Teach the game two new silent e sounds (u_e and e_e)
 
-Status: ready (run third, after S-62 and S-63 are synced)
+Status: built (Dec 3; Claude tests with S-65)
 Goes with: CHECKLIST "W3-L3 Skyreach Bridge"; DESIGN.md "World 3 Level 3"
 
 Why: Skyreach Bridge teaches long u (cube, rule) and long e (these, theme) with silent e. The game only knows silent e for a, i and o. Today a long e word like "theme" would be checked as if any vowel were fine, "them" would not be caught as the dropped-e mistake, and "use" would be blended letter by letter. Long u also has two sounds: /yoo/ in cube and /oo/ in rule, so each word needs to play its own vowel sound. This prompt changes code only. The words, clips and level come in S-65.
@@ -104,10 +150,10 @@ CLAUDE TESTS AFTER:
 
 ## S-65: Skyreach Bridge words and clips (World 3 Level 3, u_e and e_e)
 
-Status: ready (run fourth, after S-64; Sync now)
+Status: sent (Mr. Scott running it Dec 3; Sync now)
 Goes with: CHECKLIST "W3-L3 Skyreach Bridge"; DESIGN.md "World 3 Level 3"
 
-Why: the word list for World 3 Level 3. Claude chose and checked it (word_check.py: 0 flags). This prompt adds the words, 47 new clips and the level. The level borrows the Stonewatch Pass map, waves and creatures for now so the words can be heard and played; its own map, the Fire Foam Tower, the Rime Hound and the Spire Wyvern come in the next prompts, before any student reaches it.
+Why: the word list for World 3 Level 3. Claude chose and checked it (word_check.py: 0 flags). This prompt adds the words, 47 new clips and the level. The level borrows the Stonewatch Pass map, waves and creatures for now so the words can be heard and played; its own map (S-67), the Fire Foam Tower, the Rime Hound and the Spire Wyvern come in the next prompts, before any student reaches it.
 
 PASTE INTO AI STUDIO:
 
@@ -202,69 +248,7 @@ CLAUDE TESTS AFTER:
 - Every W3-L3 word and choice has a clip; snd:u_e, snd:u_e_oo, snd:e_e and rule.magice.uoo.v1 exist; check:audio passes.
 - Play the level headless at both sizes; tiles and the rule card call the right sound keys.
 - Read the Azure benchmark results in the Studio session log.
-- Next prompts: Skyreach Bridge map (S-66, Sync now), Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot.
-
----
-
-## S-62: Loadout and Intel always on screen (Chromebook at 125% zoom)
-
-Status: built (Mr. Scott ran it Dec 3; not on GitHub yet, re-sync)
-Goes with: Test 38 problem 1
-
-Why: at 1093 x 614 the bottom bar is too wide. Loadout and Intel sit off the right edge until a student swipes the bar sideways, so most students will never find them.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-62: keep the Loadout and Intel buttons on screen at 1093 x 614. Do only this task.
-
-Files to change: src/App.tsx (the bottom defender bar footer only), docs/SESSION-LOG.md.
-Leave alone: what every button does, the tutorial steps and data-tut names, the Loadout and Intel pop-ups, the engine, the top bar, the Rune Forge, save data.
-
-1. Move the Loadout button out of the scrolling area. Only the defender cards scroll sideways (give that area min-w-0 and overflow-x-auto, and keep data-tut="defender-bar" on it). Loadout and Intel sit right after it with shrink-0, so they never scroll away. Give the left group min-w-0.
-2. The placement hint on the right ("Tap a defender to place") shows only at xl width and up (hidden xl:flex instead of hidden lg:flex).
-3. Below xl width, make the defender cards a little tighter: px-1.5 instead of px-2.5, gap-1 inside each card, gap-1.5 between cards. At xl and up they look as they do now.
-4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-62: Loadout and Intel stay on screen on small Chromebook windows."
-
-Done when:
-- Lint and build pass.
-- At 1093 x 614 on Stonewatch Pass, all six defender cards, Loadout and Intel are fully visible with Spanish captions off.
-- With Spanish captions on, Loadout and Intel are still fully visible; only the defender cards scroll.
-- At 1366 x 768 the bar looks as before, with the hint on the right.
-- The Level 1 tutorial still spotlights the defender buttons and Intel correctly.
-```
-
-CLAUDE TESTS AFTER: tools/studio-tests/bar_check.py at both sizes, Spanish on and off; tutorial_end_check.py.
-
----
-
-## S-63: Rift Anchor count stays on screen
-
-Status: built (Mr. Scott ran it Dec 3; not on GitHub yet, re-sync)
-Goes with: Test 38 problem 2
-
-Why: at 1093 x 614 on World 2 Levels 3 to 5 the "Rift Anchor 20/20" label runs under the Rune Forge panel, so students cannot read how many lives are left.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-63: keep the battlefield labels fully on screen. Do only this task.
-
-File to change: src/game/CanvasBattleEngine.ts (drawWorldPill only), docs/SESSION-LOG.md.
-Leave alone: everything else, including the camera, handleResize, the map data and the S-61 rule for the Rift label.
-
-1. In drawWorldPill, after the pill width w is measured, keep the pill's center x inside the visible battlefield: no less than this.screenToWorld(0, 0).x + w / 2 + 8 and no more than this.screenToWorld(this.viewW, 0).x - w / 2 - 8. Use that x for both the pill and its text. A label that already fits does not move.
-2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-63: battlefield labels stay inside the visible map."
-3. Remind Mr. Scott to sync now (end of the S-62 and S-63 batch).
-
-Done when:
-- Lint and build pass.
-- At 1093 x 614 on World 2 Levels 3, 4 and 5, the whole "Rift Anchor 20/20" label and the whole Rift label are readable.
-- On World 3 Level 1 at 1366 x 768 the labels are where they were.
-- Synced to GitHub.
-```
-
-CLAUDE TESTS AFTER: screenshots of W2-L3, W2-L4, W2-L5 and W3-L1 at both sizes.
+- Next prompts: Skyreach Bridge map (S-67, Sync now), Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot.
 
 ---
 

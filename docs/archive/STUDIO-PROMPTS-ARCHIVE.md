@@ -1763,3 +1763,67 @@ CLAUDE TESTS AFTER: diff touches only the listed files; overlay pathUv and noBui
 
 ---
 
+---
+
+## S-62: Loadout and Intel always on screen (Chromebook at 125% zoom)
+
+Status: tested (passed Dec 3, Test 40)
+Goes with: Test 38 problem 1
+
+Why: at 1093 x 614 the bottom bar is too wide. Loadout and Intel sit off the right edge until a student swipes the bar sideways, so most students will never find them.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-62: keep the Loadout and Intel buttons on screen at 1093 x 614. Do only this task.
+
+Files to change: src/App.tsx (the bottom defender bar footer only), docs/SESSION-LOG.md.
+Leave alone: what every button does, the tutorial steps and data-tut names, the Loadout and Intel pop-ups, the engine, the top bar, the Rune Forge, save data.
+
+1. Move the Loadout button out of the scrolling area. Only the defender cards scroll sideways (give that area min-w-0 and overflow-x-auto, and keep data-tut="defender-bar" on it). Loadout and Intel sit right after it with shrink-0, so they never scroll away. Give the left group min-w-0.
+2. The placement hint on the right ("Tap a defender to place") shows only at xl width and up (hidden xl:flex instead of hidden lg:flex).
+3. Below xl width, make the defender cards a little tighter: px-1.5 instead of px-2.5, gap-1 inside each card, gap-1.5 between cards. At xl and up they look as they do now.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-62: Loadout and Intel stay on screen on small Chromebook windows."
+
+Done when:
+- Lint and build pass.
+- At 1093 x 614 on Stonewatch Pass, all six defender cards, Loadout and Intel are fully visible with Spanish captions off.
+- With Spanish captions on, Loadout and Intel are still fully visible; only the defender cards scroll.
+- At 1366 x 768 the bar looks as before, with the hint on the right.
+- The Level 1 tutorial still spotlights the defender buttons and Intel correctly.
+```
+
+CLAUDE TESTS AFTER: tools/studio-tests/bar_check.py at both sizes, Spanish on and off; tutorial_end_check.py.
+
+---
+
+## S-63: Rift Anchor count stays on screen
+
+Status: tested (passed Dec 3, Test 40)
+Goes with: Test 38 problem 2
+
+Why: at 1093 x 614 on World 2 Levels 3 to 5 the "Rift Anchor 20/20" label runs under the Rune Forge panel, so students cannot read how many lives are left.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-63: keep the battlefield labels fully on screen. Do only this task.
+
+File to change: src/game/CanvasBattleEngine.ts (drawWorldPill only), docs/SESSION-LOG.md.
+Leave alone: everything else, including the camera, handleResize, the map data and the S-61 rule for the Rift label.
+
+1. In drawWorldPill, after the pill width w is measured, keep the pill's center x inside the visible battlefield: no less than this.screenToWorld(0, 0).x + w / 2 + 8 and no more than this.screenToWorld(this.viewW, 0).x - w / 2 - 8. Use that x for both the pill and its text. A label that already fits does not move.
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-63: battlefield labels stay inside the visible map."
+3. Remind Mr. Scott to sync now (end of the S-62 and S-63 batch).
+
+Done when:
+- Lint and build pass.
+- At 1093 x 614 on World 2 Levels 3, 4 and 5, the whole "Rift Anchor 20/20" label and the whole Rift label are readable.
+- On World 3 Level 1 at 1366 x 768 the labels are where they were.
+- Synced to GitHub.
+```
+
+CLAUDE TESTS AFTER: screenshots of W2-L3, W2-L4, W2-L5 and W3-L1 at both sizes.
+
+---
+
