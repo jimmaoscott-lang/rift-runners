@@ -26,6 +26,7 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 
 ## Coming up
 - Expert hero power work (on hold).
+- Multiple rift openings (more than one creature entrance) are fine, saved for World 4 (Mr. Scott, Dec 2). Worlds 1 to 3, including the new W3-L2 map, keep one rift opening.
 - Victory finish after a win.
 - Fire foam tower, then more World 3 levels and Worlds 4 to 8.
 

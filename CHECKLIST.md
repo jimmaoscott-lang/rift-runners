@@ -47,6 +47,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 ## New levels and towers
 
+- [ ] World 4: design maps with multiple rift openings. Multiple rift openings (more than one creature entrance) are fine, saved for World 4 (Mr. Scott, Dec 2). Worlds 1 to 3, including the new W3-L2 map, keep one rift opening.
 - [ ] Design the fire foam tower and pick its debut level, World 3 Level 3 or later; the Golem stays and built levels do not change (Mr. Scott, Nov 29; notes in ARSENAL.md) (Opus)
 - [ ] Claude picks the reading skills for World 3 Levels 2 to 5 and Worlds 4 to 8 from DESIGN.md, writes the word lists, and checks them before AI Studio builds each level (Opus)
 - [ ] Plan the World 2 patterns the Studio build skipped (ng, nk, tch, floss ff ll ss, three-letter blends, other l and r blends): extra World 2 levels or review in World 3 (Opus; Test 9 problem 6)
