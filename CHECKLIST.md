@@ -62,8 +62,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Chromebook speed check (when the student Chromebook arrives): play Stonewatch Pass Expert into Wave 6 or 7 and watch for choppy movement or slow word taps; if choppy, try Reduced Motion; if still choppy, Claude writes a Low graphics teacher setting (turns off creature tints and extra effects)
 - [ ] W3-L3 Skyreach Bridge: u_e and e_e, Fire Foam Tower, Rime Hound, Spire Wyvern
   - [x] Claude wrote and checked the word list (Dec 3, 0 flags) and wrote S-64 (code for u_e and e_e) and S-65 (words, clips, level on the borrowed map)
-  - [ ] Mr. Scott runs S-64, then S-65 (Sync now), then S-66 (Free Placement wording, Dec 3); Claude tests all three
-  - [ ] S-68 Skyreach Bridge map (Sync now), then Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot (Opus)
+  - [x] Mr. Scott ran S-64 to S-67; all passed (Test 41, Dec 3)
+  - [ ] S-68: speak mode checks the long u in cube, cute, use (Azure "ju" sound); Claude tests
+  - [ ] S-69 Skyreach Bridge map (Sync now), then Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot (Opus)
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram
 - [ ] W3-L5 The Silver Crown: mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
 - [ ] W3 boss level: Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
@@ -74,7 +75,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 
 ## Features still to come
 
-- [ ] S-67 win badges by difficulty on the title page level cards (Mr. Scott chose this over a world map, Dec 3; mockups/Level-cards-with-wins.png); Claude tests after the batch sync
+- [x] S-67 win badges by difficulty on the title page level cards (passed, Test 41)
 - [ ] Later, maybe: painted world map per world (mockups/World-map-mockup.png), reading the same save data as S-67; needs one Gemini map painting per world
 
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")

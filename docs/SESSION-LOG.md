@@ -6,6 +6,13 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 41: S-64 to S-67, December 3, 2026, Opus)
+
+- S-64, S-65, S-66 and S-67 passed (Studio 688d063 and 2f30322). W3-L3 words match Claude's list word for word; 0 word flags; every clip present; tiles, Slow blend and rule cards play the right u_e, u_e_oo and e_e sounds.
+- Found from the S-65 Azure benchmark and confirmed in code: Azure's combined "ju" sound skips the vowel check, so cub passes for cube. Tried a one-line fix on a scratch copy (no Studio edits) and wrote S-68. Skyreach Bridge map moves to S-69.
+- Added s64_speech.mts, s65_ju.mts, s65_compare.py, s65_soundkeys.py, s67_badges.py; w3l2_open.py matches the new difficulty button names.
+- Studio repo only read.
+
 ## Session (Test 40: S-62 and S-63, December 3, 2026, Opus)
 
 - S-62 and S-63 passed (Studio 5474a70). Archived both prompts. Added tools/studio-tests/s62_63.py.

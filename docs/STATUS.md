@@ -1,10 +1,11 @@
 # Where We Are Now
 
-Updated December 3, 2026 (mid-morning). Keep this to one page. Replace old facts instead of adding to them.
+Updated December 3, 2026 (late morning). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
-- Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 and 2. Stonewatch Pass (W3-L2) now has its own map, the Acid Sprayer, the Crag Troll and the Granite Shellback.
+- Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 3. Stonewatch Pass (W3-L2) has its own map, the Acid Sprayer, the Crag Troll and the Granite Shellback. Skyreach Bridge (W3-L3) has its words and clips but still borrows the Stonewatch Pass map, waves and creatures.
+- The title page shows wins by difficulty (E N H EX badges).
 
 ## Latest news
 - December 2 meeting went well. IT had a conflict and did not attend. Mr. Scott is moving forward.
@@ -14,8 +15,8 @@ Updated December 3, 2026 (mid-morning). Keep this to one page. Replace old facts
 - Victory finish (S-55) passed (Test 36).
 - S-56, S-56b, S-57, S-58 passed (Test 37). The new map made W3-L2 harder; S-59 to S-61 passed (Test 38); Stonewatch Pass numbers are on target.
 - Dec 3: S-62 and S-63 passed (Test 40). S-66 written: removes leftover "Free Placement unlocked" wording.
-- Dec 3: W3-L3 Skyreach Bridge word list done (0 flags). Prompts S-64 and S-65 written.
-- Dec 3: Mr. Scott chose win badges by difficulty on today's title page (S-67) over a painted world map for now. Mockups in `mockups/`.
+- Dec 3: S-64 to S-67 passed (Test 41): u_e and e_e speech, Skyreach Bridge words and clips, Free Placement wording, win badges.
+- Dec 3: one gap found: speak mode lets "cub" pass for "cube" (Azure's combined "ju" sound). Fix written: S-68.
 
 ## Do next
 1. Wave redesign is done (S-46 to S-51, all passed Dec 2).
@@ -27,8 +28,8 @@ Updated December 3, 2026 (mid-morning). Keep this to one page. Replace old facts
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
-- Batch now: S-64 built, S-65 running (Sync now), then S-66 (Free Placement wording) and S-67 (win badges by difficulty), then sync.
-- Then Claude tests all four, and writes S-68 (Skyreach Bridge map), then Fire Foam Tower, Rime Hound and Spire Wyvern (Opus).
+- Next: Mr. Scott runs S-68 (long u speech fix), then Claude tests it.
+- Then S-69 (Skyreach Bridge map, Sync now), then Fire Foam Tower, Rime Hound and Spire Wyvern (Opus).
 
 ## Coming up
 - Expert hero power work (on hold).

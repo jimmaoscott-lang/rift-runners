@@ -6,6 +6,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 41: S-64, S-65, S-66, S-67 synced (December 3, 2026, Opus)
+
+All four passed (Studio 688d063 for S-64 and S-65, 2f30322 for S-66 and S-67). Each diff touches only its listed files plus new audio. Lint, build and check:audio pass (704 clips, 47 new, 0 problem clips). Console shows only the expected offline errors (Google Fonts, speech worker health).
+
+- S-64: code matches the prompt. 150 saved mic tries (3 fixtures, plain, grace and Spanish modes) score exactly as on the old build. Made-up Azure results (`s64_speech.mts`, 24 cases): theme, these, cube, tube, use, rule and zede pass; "them" for theme, "zed" for zede, cub for cube (separate j and u) and tub for tube miss; every a_e, i_e, o_e and short vowel case matches the old build. Two new catches the old build missed: "them" for theme and "zed" for zede. Pin/pen support no longer turns theme into "thime".
+- S-65: W3-L3 matches Claude's list word for word (21 words, 9 runes, choices, Spanish, vowelSound on the six /oo/ words and rupe, cognates); word_check.py 0 flags; every word, choice, rune, snd:u_e, snd:u_e_oo, snd:e_e and rule.magice.uoo.v1 has a clip. Locks show u_e and e_e. Sound keys played (`s65_soundkeys.py`): cube blends c, u_e, b; rule and tube blend with u_e_oo; use blends u_e, s; these and theme with e_e; no computer voice. Rule card after a miss: rule plays the oo rule line, /oo/ and "as in rule"; theme plays "long e as in these"; cake unchanged. rupe and vede went tap only (Azure expects a final /i/), as the rule allows.
+- S-66: no "Free Placement unlock" or "earned Free Placement" text left; W3-L1 headline, reward line, opening scene (English and Spanish), defeat tip and World 3 subtitle match the prompt. With Spanish captions on, the Stonewatch Pass and Skyreach Bridge bars fit with nothing off screen at 1366 x 768 and 1093 x 614.
+- S-67 (`s67_badges.py`): an older save shows only E lit on beaten levels, with the stars as stars; wins, losses and battles unchanged. A forced Hard win at half the Anchor saved hard 2 stars; a later 3-star win raised it to 3; a 1-star win kept 3; a forced Expert loss saved nothing. Reload keeps everything. All badges sit inside their cards in Worlds 1 to 3 at both sizes; the difficulty buttons stay in one row with "✓ won" or "not yet" under each.
+
+Ranked problems:
+1. Speak mode skips the vowel check on long u words that start with a y sound: cube, cute, mule, mute, fuse, fume, use and the runes pume, vune, hube (high confidence). Azure sends that sound as one "ju" token, which is not in the game's vowel list, so any try Azure scores 40 or more passes. AI Studio's own S-65 benchmark had "cub" pass for "cube" 4 out of 4 times; a made-up "cab" for cube also passes. Students who drop the silent e still earn the word. Fix: S-68 (one line, tried on a copy: cub, cab, cut and hub miss, correct cube passes, all saved tries unchanged).
+
+Mr. Scott should check by hand: the clips for cube (with a y sound), tube (no y sound), these and theme; speak mode on cube and cub after S-68.
+
+Headless limits: no audio heard, no real mic, no speech worker.
+
+---
+
 ## Test 40: S-62 and S-63 synced (December 3, 2026, Opus)
 
 Both passed (Studio 5474a70, synced 8:17 a.m.; Test 39 checked before it arrived). The diff touches only App.tsx, CanvasBattleEngine.ts (drawWorldPill) and the session log. Lint and build pass. Console shows only the expected offline errors (Google Fonts, speech worker health).

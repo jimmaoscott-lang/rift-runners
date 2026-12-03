@@ -33,3 +33,9 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `bar_check.py` (Dec 3): measures the bottom bar at both sizes, Spanish captions off and on (its in-page FIX block is the S-62 trial).
 - `w3l3_list.py` (Dec 3): the W3-L3 Skyreach Bridge list (S-65) with IPA and each word's vowel sound key. Adds it to the dump as w3-l3, runs word_check.py and lists clips missing from the manifest. `word_check.py` now allows review words whose pattern was taught in an earlier level (no lock).
 - `s62_63.py` (Dec 3, Test 40): bottom bar buttons on or off screen at both sizes, Spanish captions off and on; screenshots of W2-L3 to W2-L5, W3-L1 and W3-L2 for the Rift Anchor and Rift labels.
+- `s64_speech.mts OLD NEW` (Dec 3, Test 41): made-up Azure results for u_e, e_e, a_e, i_e, o_e and short vowel words through two copies of speech.ts. Make the old copy with `git archive <commit>^ src` into a scratch folder with a node_modules link.
+- `s65_ju.mts SPEECH` (Dec 3): the same with Azure's combined "ju" sound (cube, cut for cute, hub for hube). Before S-68 every case passes; after S-68 only cube should.
+- `s65_compare.py` (Dec 3): compares the dumped w3-l3 with `w3l3_list.py` field by field and lists missing clips. Run dump_words.ts first (it expects the Studio at /home/claude/jimmaoscott-lang/rift-runners-studio; a symlink works).
+- `s65_soundkeys.py` (Dec 3): records which sprite clips play for Slow blend, Forge tiles and the rule card after a miss, by hooking AudioBufferSourceNode.start and matching offsets to both manifests. Swaps in a word through the Forge's React state.
+- `s67_badges.py` (Dec 3): old save migration, forced wins and losses by difficulty (`finishBattle`), reload, badge and difficulty button layout at both sizes.
+- `w3l2_open.py` now matches difficulty buttons by the start of their name (S-67 added "✓ won" and "not yet" to them).

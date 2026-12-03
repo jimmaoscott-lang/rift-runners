@@ -1,5 +1,5 @@
 # Shared helper: open World 3 Level 2 battle with all levels unlocked. Returns page with window.__eng.
-import asyncio, json
+import asyncio, json, re
 URL="http://localhost:8765/rift-runners-studio/"
 KEY='rift_runners_gemini_w1l1_v1'
 FIND = r"""() => {
@@ -34,7 +34,7 @@ async def open_level(b, W, H, world=3, level=2, diff='Normal', reduced=False, ex
   await pg.locator("button").filter(has_text=f"{level} ").nth(0).click() if False else None
   ok=await pg.evaluate("(n)=>{const b=[...document.querySelectorAll('button')].find(e=>e.offsetParent && e.innerText.trim().startsWith(n+' ') || (e.offsetParent && e.innerText.trim().startsWith(n+'\\n'))); if(b){b.click();return b.innerText.replace(/\\s+/g,' ')} return null}", str(level))
   pg._picked=ok; await pg.wait_for_timeout(300)
-  await pg.get_by_role("button",name=diff,exact=True).first.click()
+  await pg.get_by_role("button",name=re.compile("^"+diff+"\\b")).first.click()
   await pg.get_by_role("button",name="Jump Straight to Battle").click()
   for _ in range(40):
     await pg.wait_for_timeout(400)

@@ -23,9 +23,52 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-68: Speak mode checks the long u in cube, cute and use
+
+Status: ready (run next; small, no sync needed until the end of the next batch)
+Goes with: Test 41 problem 1; S-65 Azure benchmark (Studio SESSION-LOG, Dec 3)
+
+Why: Azure sends the long u in cube, cute, mule, mute, fuse, fume, use and the runes pume, vune and hube as one combined sound, "ju". The game's vowel list has no "ju", so speak mode skips the vowel check for those words and passes anything Azure scores 40 or more. The S-65 benchmark proved it: "cub" passed for "cube" 4 out of 4 times. A student who drops the silent e still earns the word. Claude tried this one change on a copy of the Studio code: cub, cab and cut now miss, a correct cube still passes, and the 150 saved mic tries from World 1 and 2 score exactly the same.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-68: score Azure's combined "ju" sound as the vowel u, so speak mode checks the long u in cube, cute, mule, mute, fuse, fume, use, pume, vune and hube. Do only this task.
+
+Files to change: src/lib/speech.ts (scoreAzureWord only), BUILD.md (section 4 C only), docs/SESSION-LOG.md.
+Leave alone: every word list, the tap-only (noSpeak) list, PATTERN_RULES, audio, the engine, the Balance Lab, every other function in speech.ts.
+
+1. In scoreAzureWord, find this line:
+     const ph: Array<{ p: string; score: number; best?: Array<{ p: string; score: number }> }> = w.phonemes || [];
+   Replace it with:
+     // Azure sends long u after a y sound (cube, use) as one combined 'ju' sound. Score it as the vowel u.
+     const juToU = (q: string) => (q === 'ju' ? 'u' : q);
+     const ph: Array<{ p: string; score: number; best?: Array<{ p: string; score: number }> }> = (w.phonemes || []).map(
+       (q: any) => ({ ...q, p: juToU(q.p), best: Array.isArray(q.best) ? q.best.map((b: any) => ({ ...b, p: juToU(b.p) })) : q.best })
+     );
+   Change nothing else in speech.ts.
+
+2. Rerun the multi-voice Azure speech benchmark (BUILD.md section 4 B) on cube, cute, mule, mute, fuse, fume, use, pume, vune, hube, tube and rule read correctly, plus these swaps that must miss: cub for cube, cut for cute, mutt for mute, fuzz for fuse, up for use, hub for hube. List every result in the session log. If a correct reading now fails, or a swap still passes, stop and report it to Mr. Scott; do not change anything else to fix it.
+
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-68: Azure's combined ju sound is scored as long u; cub for cube now misses." In BUILD.md section 4 C, add to the Silent-E line: "Azure's combined 'ju' sound (cube, use) is scored as the vowel u."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and the session log lists the benchmark results with every swap missing.
+2. Speak mode in Skyreach Bridge: say "cube" clearly and it passes; say "cub" for cube and it misses.
+3. A World 1 short u word (like "cub" or "sun") still passes when read right.
+
+CLAUDE TESTS AFTER:
+- Diff touches only the listed files and only that line in speech.ts.
+- tools/studio-tests/s65_ju.mts: cube passes; cub, cab, cut and hub miss.
+- mic_replay.mts on all three fixtures in plain, grace and Spanish modes: same results as before S-68.
+- s64_speech.mts: all 24 cases as expected.
+
+---
+
 ## S-67: Win badges for each difficulty on the level cards
 
-Status: ready (run after S-66)
+Status: tested (passed, Test 41)
 Goes with: Mr. Scott's choice Dec 3 (badges on today's title page instead of a world map for now; mockup Level-cards-with-wins.png)
 
 Why: students can't see which difficulties they have beaten. A lit badge per difficulty gives a reason to replay a level on Hard or Expert. The game saves only one star score per level today, so it first needs to save wins by difficulty. This is also the first step if a painted world map is added later.
@@ -72,7 +115,7 @@ CLAUDE TESTS AFTER:
 
 ## S-66: Free Placement is in every level now: remove the leftover "unlock" wording
 
-Status: ready (run after S-65; no sync needed until after S-67)
+Status: tested (passed, Test 41)
 Goes with: Mr. Scott's report Dec 3 (World 3 Level 1 results screen says "Free Placement unlocked for World 3"); Test 40 problem 1 and 2
 
 Why: Free Placement now works in every level, but World 3 Level 1 still tells students they just earned it (results screen, level card, opening scene, defeat tip), and World 2 Level 5 promises it as a reward. Students who placed towers freely since World 1 will be confused. Also, at 1366 x 768 with Spanish captions on, the placement hint pushes the newest defender card partly off the bar.
@@ -118,7 +161,7 @@ CLAUDE TESTS AFTER:
 
 ## S-64: Teach the game two new silent e sounds (u_e and e_e)
 
-Status: built (Dec 3; Claude tests with S-65)
+Status: tested (passed, Test 41; Azure ju gap fixed in S-68)
 Goes with: CHECKLIST "W3-L3 Skyreach Bridge"; DESIGN.md "World 3 Level 3"
 
 Why: Skyreach Bridge teaches long u (cube, rule) and long e (these, theme) with silent e. The game only knows silent e for a, i and o. Today a long e word like "theme" would be checked as if any vowel were fine, "them" would not be caught as the dropped-e mistake, and "use" would be blended letter by letter. Long u also has two sounds: /yoo/ in cube and /oo/ in rule, so each word needs to play its own vowel sound. This prompt changes code only. The words, clips and level come in S-65.
@@ -197,7 +240,7 @@ CLAUDE TESTS AFTER:
 
 ## S-65: Skyreach Bridge words and clips (World 3 Level 3, u_e and e_e)
 
-Status: sent (Mr. Scott running it Dec 3; Sync now)
+Status: tested (passed, Test 41; cub for cube gap fixed in S-68)
 Goes with: CHECKLIST "W3-L3 Skyreach Bridge"; DESIGN.md "World 3 Level 3"
 
 Why: the word list for World 3 Level 3. Claude chose and checked it (word_check.py: 0 flags). This prompt adds the words, 47 new clips and the level. The level borrows the Stonewatch Pass map, waves and creatures for now so the words can be heard and played; its own map (S-68), the Fire Foam Tower, the Rime Hound and the Spire Wyvern come in the next prompts, before any student reaches it.
@@ -295,7 +338,7 @@ CLAUDE TESTS AFTER:
 - Every W3-L3 word and choice has a clip; snd:u_e, snd:u_e_oo, snd:e_e and rule.magice.uoo.v1 exist; check:audio passes.
 - Play the level headless at both sizes; tiles and the rule card call the right sound keys.
 - Read the Azure benchmark results in the Studio session log.
-- Next prompts: Skyreach Bridge map (S-68, Sync now), Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot.
+- Next prompts: Skyreach Bridge map (S-69, Sync now), Fire Foam Tower, Rime Hound and Spire Wyvern, then waves and balance on the robot.
 
 ---
 
