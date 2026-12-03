@@ -24,7 +24,7 @@ Updated December 2, 2026 (evening). Keep this to one page. Replace old facts ins
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
-- Ready to run in order, syncing after each: S-56 (Stonewatch map), S-57 (Acid Sprayer), S-58 (Crag Troll, Granite Shellback).
+- S-56 built, not synced yet. Next in order, syncing after each: S-56b (Lab robot spots; sync carries S-56 too), S-57 (Acid Sprayer), S-58 (Crag Troll, Granite Shellback).
 - Then Claude tests, runs the Lab, and writes S-59 (waves and balance).
 - Old W3-L2 Expert stays the Expert reference (100% win, 78% Anchor, about 20% random plans win).
 

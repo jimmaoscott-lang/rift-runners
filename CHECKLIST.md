@@ -52,7 +52,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] World 4: design maps with multiple rift openings. Multiple rift openings (more than one creature entrance) are fine, saved for World 4 (Mr. Scott, Dec 2). Worlds 1 to 3, including the new W3-L2 map, keep one rift opening.
 - [x] Mr. Scott approved the plan (Dec 2), plus a Flamethrower for the World 3 boss level
 - [ ] Stonewatch Pass rebuild (W3-L2), Expert stays at the old reference
-  - [ ] S-56 new map (ready; sync now); Claude tests and runs the Lab on the new map
+  - [ ] S-56 new map (built Dec 2) and S-56b (Lab robot spots); sync; Claude tests and runs the Lab on the new map
   - [ ] S-57 Acid Sprayer (ready; sync now)
   - [ ] S-58 Crag Troll (Regen) and Granite Shellback (ready; sync now)
   - [ ] S-59 waves and balance, designed on the robot over 8 rolls

@@ -23,6 +23,33 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-56b: Balance Lab robot spots for the new Stonewatch map
+
+Status: ready (run right after S-56, before syncing)
+Goes with: S-56. Mr. Scott ran S-56 before step 5 (the robot spots) was added to it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-56b: one small Balance Lab fix that goes with S-56. Do only this task.
+
+File to change: src/balance/bot.ts (one condition), docs/SESSION-LOG.md.
+Leave alone: everything else, including the new Stonewatch Pass map from S-56 and EXPERT_CEILING.
+
+1. In src/balance/bot.ts, augmentSpotsForMrScott uses MR_SCOTT_W3_EXACT_SPOTS when level.id is 'w3-l1' or 'w3-l2'. Those are Mr. Scott's tower spots on the Dawnbreak Terrace map, and Stonewatch Pass now has its own map. Change the condition to 'w3-l1' only.
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-56b: Lab robot uses the Dawnbreak tower spots on W3-L1 only."
+3. Remind Mr. Scott to sync now (this sync also carries S-56).
+
+Done when:
+- Lint and build pass.
+- The Balance Lab runs W3-L1 and W3-L2 with no errors.
+- Synced to GitHub.
+```
+
+CLAUDE TESTS AFTER: tested together with S-56.
+
+---
+
 ## S-57: Acid Sprayer (new defender for Stonewatch Pass)
 
 Status: ready (run after S-56 is synced)
@@ -130,7 +157,7 @@ CLAUDE TESTS AFTER: diff touches only the listed files; headless: force-spawn ea
 
 ## S-56: Stonewatch Pass gets its own map (switchbacks down the pass)
 
-Status: ready
+Status: built by Mr. Scott (Dec 2) from the version without step 5; S-56b adds step 5
 Goes with: docs/WORLD3-PLAN.md (Stonewatch Pass), Mr. Scott (Dec 2: "I don't like the repeat map")
 
 Why: World 3 Level 2 reuses the Dawnbreak Terrace map from Level 1. This prompt gives it its own map only. Waves, creatures, words and balance stay as they are for now; new creatures, a new defender and new waves come in later prompts.
