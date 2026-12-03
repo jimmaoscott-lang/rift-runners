@@ -6,6 +6,47 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
+## Test 34: S-53 synced, full Lab run and borderline cells (December 2, 2026, Sonnet)
+
+S-53 passed (Studio 513f20f). The diff is the 8 numbers, the BUILD.md line and the log entry. Lint, build and check:audio pass (657 clips, 0 problem clips). Full Lab run, all 48 cells, seeds 101 and 202: seed 101 matches every S-53 prediction on the 8 cells, and the other 40 cells match Test 31.
+
+| Retuned cell | Target | Seed 101 | Seed 202 | Average |
+|---|---|---|---|---|
+| W1-L2 Normal | 65 | 66 | 62 | 64 |
+| W1-L3 Normal | 64 | 66 | 63 | 64.5 |
+| W1-L3 Hard | 49 | 49 | 48 | 48.5 |
+| W1-L5 Normal | 63 | 64 | 63 | 63.5 |
+| W2-L1 Hard | 48 | 52 | 48 | 50 |
+| W2-L2 Hard | 48 | 53 | 53 | 53 |
+| W2-L3 Normal | 62 | 60 | 59 | 59.5 |
+| W2-L5 Hard | 47 | 53 | 49 | 51 |
+
+Borderline cells, 8 rolls (seeds 101 to 808):
+
+| Cell | Target | Random plans win | Off by | Lab W / A |
+|---|---|---|---|---|
+| W1-L1 Normal | 65 | 59 | -6 | 100 / 98 |
+| W1-L1 Hard | 50 | 42.5 | -7.5 | 99 / 96 |
+| W1-L4 Normal | 64 | 71 | +7 | 94 / 84 |
+| W1-L4 Hard | 49 | 42 | -7 | 91 / 78 |
+| W2-L1 Normal | 63 | 71 | +8 | 99 / 95 |
+| W2-L2 Normal | 63 | 70 | +7 | 100 / 96 |
+| W2-L3 Easy | 92 | 87 | -5 | 100 / 98 |
+| W2-L3 Hard | 47 | 40 | -7 | 95 / 66 |
+| W2-L4 Normal | 62 | 54 | -8 | 100 / 90 |
+| W2-L5 Normal | 62 | 57 | -5 | 99 / 92 |
+
+Decision (Claude): leave all ten. None is more than about 8 points off, every Hard cell stays inside the 36 to 50 tries band, and the average best plan still wins at least 90%. Recheck a cell only if play shows a problem.
+
+Ranked notes:
+1. W2-L3 Hard Anchor is low (66) and it is a little hard (40). First one to look at if Mr. Scott finds it unfair.
+2. Single rolls can still be rough: best plan wins as low as 50% on one W1-L4 Hard roll and 70% on one W1-L4 Normal roll.
+3. W1-L2 Normal seed 202 shows 90W / 71A. The 8-roll check in Test 32 was 98 / 94, so one seed is not a reason to retune.
+
+Headless limits: Lab numbers only; no audio, mic or play feel checked.
+
+---
+
 ## Test 33: tutorial forces Wave 1 before the student can earn (December 2, 2026, Opus)
 
 Reported by Mr. Scott. Confirmed in the Studio code (2c2f9bc), no play test needed.

@@ -62,7 +62,7 @@ CLAUDE TESTS AFTER: diff touches only the listed files; play the tutorial headle
 
 ## S-53: Retune 8 balance numbers (random plans win on target)
 
-Status: ready
+Status: tested (passed, Test 34)
 Goes with: CHECKLIST "Retune the 8 cells", Test 32, Test 31 problem 1
 
 Why: after S-52 the Lab shows the true random-plans numbers, and 8 cells were 10 or more points off their target. Health alone fixes all 8. Claude checked every new number on the Lab robot over 8 word rolls: random plans win lands within 3 points of target in every cell, and the best plan still wins 98 to 100%. No waves, countScale or other difficulties change.

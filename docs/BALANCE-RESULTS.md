@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## S-53 check (December 2, 2026, Sonnet; Test 34)
+
+S-53 passed on Studio 513f20f. Tables are in STUDIO-TESTS.md, Test 34. Ten borderline cells checked on 8 rolls and left as they are.
+
 ## Retune of 8 cells (December 2, 2026, Opus; prompt S-53, Test 32)
 
 Health only, 8 rolls (seeds 101 to 808). Raw data: docs/balance-sweeps/2026-12-02-retune-8-cells.md.

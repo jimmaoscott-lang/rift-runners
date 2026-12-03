@@ -16,9 +16,9 @@ Updated December 2, 2026. Keep this to one page. Replace old facts instead of ad
 ## Do next
 1. Wave redesign is done (S-46 to S-51, all passed Dec 2).
 2. Lab fix S-52 passed (Test 31). The Lab now shows true random-plan numbers.
-3. Retune of the 8 off-target cells is written as S-53 (Test 32). Mr. Scott runs S-53 and syncs.
-4. Next (Sonnet): test S-53 with a full Lab run on seeds 101 and 202, decide the borderline cells. Then (Opus) the Expert hero power item (includes W3-L1 Expert).
-5. S-54 (tutorial fix): run after S-53; it adds 2 voice clips, so sync right after it.
+3. S-53 passed the full Lab run (Test 34). Borderline cells checked on 8 rolls and left as they are.
+4. Next (Opus): the Expert hero power item (includes W3-L1 Expert).
+5. S-54 (tutorial fix): ready to run; it adds 2 voice clips, so sync right after it.
 6. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
 
 ## Coming up

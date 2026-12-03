@@ -30,7 +30,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - [x] Claude tested it on the robot (Test 30) and wrote S-52 (Dec 2)
   - [x] Mr. Scott ran S-52 and synced; Claude ran the full Lab on seeds 101 and 202 (passed Dec 2, Test 31)
   - [x] Retune the 8 cells 10+ points off random plans win: Claude tested on 8 rolls and wrote S-53 (Dec 2, Test 32)
-  - [ ] Mr. Scott runs S-53 and syncs; Claude runs the full Lab on seeds 101 and 202 and decides the borderline cells (Sonnet)
+  - [x] Mr. Scott ran S-53 and synced; full Lab run passed and borderline cells left as they are (Dec 2, Test 34)
 - [x] Wave design rules written in BALANCE-RESULTS.md (Dec 2), so new levels start on target
 - [ ] Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
