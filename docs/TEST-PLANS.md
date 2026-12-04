@@ -22,18 +22,21 @@ E, N, H, X = Easy, Normal, Hard, Expert.
 | 12 | One of each | One of every tower, spread out | Wins E. Loses H, X. |
 | 13 | Build only | Many level-1 towers, no upgrades | Loses from World 2 on. |
 | 14 | Random | Truly random towers and spots | Wins E sometimes, rarely anything else. |
+| 15 | Strong and weak pairs | Buy one strong tower (most expensive) and one weak tower (cheapest), upgrade both to max, repeat until the level ends | Wins E, N. Close on H. |
+| 16 | Rift max stack | As many fully maxed towers as crystals allow, all right at the rift opening | Loses X. Wins E, N. |
 
 ## B. Tower checks (is any tower too strong or required)
 
 | # | Check | What it is | Want |
 |---|---|---|---|
-| 15 | All one tower | Run once per tower type, only that tower | Loses H and X for every tower. |
-| 16 | Leave one out | Best plan with one tower type banned, once per type | Still wins every difficulty. |
-| 17 | Newest only | Only the towers new to this level | Cannot win H, X alone. |
-| 18 | Old favorites | Only towers from earlier worlds | Loses H, X. |
+| 17 | All one tower | Run once per tower type, only that tower | Loses H and X for every tower. |
+| 18 | Leave one out | Best plan with one tower type banned, once per type | Still wins every difficulty. |
+| 19 | Newest only | Only the towers new to this level | Cannot win H, X alone. |
+| 20 | Old favorites | Only towers from earlier worlds | Loses H, X. |
 
 ## C. Settings every plan runs with
 
+- **Spend everything:** every plan spends all its crystals on towers and upgrades as soon as it can afford them. No crystals left over at the end of a wave. The report shows crystals left unspent, which should be near zero.
 - **Build order:** finish upgrading one tower before starting the next (Mr. Scott's way). Plans 1 to 12 also run once buying all towers first, to compare.
 - **Targeting:** each plan runs with its set targeting, then again with targeting varied (First, Last, Strong) across its towers.
 - **Reader:** the difficulty's own reader. Plans 10 and 11 also run with a struggling reader (60%) and should still win E and N.
@@ -45,4 +48,5 @@ E, N, H, X = Easy, Normal, Hard, Expert.
 - "Cluster around Frost or Gravity" became plans 3 and 4.
 - "Gravity and Spike with Golems" and "two Golems at a choke" became plan 2.
 - "Upgrade one before the next" and "vary targeting" became settings that apply to every plan.
+- Plan 16 differs from plan 3: plan 3 is a Frost Totem plus damage towers; plan 16 is every tower, fully maxed, at the rift.
 - "Front stack" became plan 3. "Back stack" became plan 7.
