@@ -23,6 +23,50 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-77: Playtest buttons: 1st try, 2nd try, 2 misses (one word per press)
+
+Status: ready (independent of S-74 to S-76)
+Goes with: Mr. Scott request Dec 3
+
+Why: The Teacher Mode playtest row has four whole-round buttons (Wave 3s, Fluent, Steady, Guided) that use their own made-up pay math. Mr. Scott wants three buttons that each play one word the way a real student would: right the first time, right on the second try, or missed twice. Running them through the real word code means crystals, the Mega Forge streak, Rift Locks and the wave count all behave exactly as in a real read. The Balance Lab robot has its own reading model and does not use these buttons.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-77: replace the four Teacher Mode playtest buttons in the Rune Forge (Wave 3s, Fluent, Steady, Guided) with three buttons that each play one word. Do only this task.
+
+Files to change: src/components/RuneForgePanel.tsx (the "Playtest Economy Simulator" block and the code behind it), src/App.tsx only to remove what becomes unused, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: FORGE_CONFIG numbers, completeForge's pay rules, speech checking, voice fits and saved mic tries, the rule card, Voice Check, Rift Lock rules, the wave count rule (words read during a wave count toward the next wave), the Balance Lab (src/balance), save data, the tutorial, Spanish supports. Student screens must not change: the row stays Teacher Mode only.
+
+1. In the Teacher Mode playtest block, show three buttons in one row (grid-cols-3) instead of four:
+   - "1st try" (green): the word on screen is read right on the first try.
+   - "2nd try" (blue): the word is missed once, then read right on the second try.
+   - "2 misses" (amber): the word is missed twice and shown to the student.
+   Header text: "Playtest · one word per press". Keep "Won't launch wave".
+2. Each press plays exactly one word, the word on screen, through the same code a real read uses (completeForge), set up as if it really happened:
+   - 1st try: tries 0, no help, not revealed.
+   - 2nd try: tries 1, no help, not revealed.
+   - 2 misses: tries 2, revealed.
+   Use mode 'speak' when the student is in speak mode (Say It), otherwise 'tap'. So pay, the Mega Forge streak (only first tries build it; anything else resets it), Expert's half pay on a second try, the shown word going back into the practice queue, Rift Lock progress, the words-until-wave count, the results screen stats and the recent list all match a real read. Then move to the next word the same way a real read does.
+3. A simulated miss applies the same Rift Lock effect as a real miss (a miss may lower a lock count). It must NOT open the rule card, Voice Check or Listen and Pick, must not start the mic, overheat the forge, play word audio, or change voice fits or saved mic tries.
+4. Under each button show the crystals that press would pay for the word on screen right now, from the same payout logic (for example 1st try 18 for a spoken real word, 25 for a rune; 2nd try 6 on Expert, otherwise 4 for a real word; 2 misses 3). Tooltip on each: "Play this word as [1st try / 2nd try / 2 misses]: +N crystals".
+5. Remove the old round simulator if nothing else uses it: computeSimRound, SimProfileId, SimRoundResult, simPreviews, estimateAverageWaveSeconds, onSimulateRound and handleSimulateRound in App.tsx. If Basic Training placement code still needs any of it, leave that part and say so in the log.
+6. In BUILD.md, Mr. Scott's decisions, add: "Teacher Mode playtest row (S-77, Mr. Scott, Dec 3): three one-word buttons, 1st try, 2nd try and 2 misses, run through the real word code. They replace Wave 3s, Fluent, Steady and Guided."
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-77: playtest row is now 1st try, 2nd try, 2 misses (one word per press)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Teacher Mode, the playtest row shows three buttons with crystal numbers under them. With Teacher Mode off, students see no playtest row.
+3. 1st try pays full and fills a Mega Forge pip; 8 in a row fires a Mega Forge.
+4. 2nd try pays less (half on Expert) and resets the Mega Forge pips.
+5. 2 misses pays 3, no rule card or Voice Check pops up, and the word comes back later.
+6. Each press moves to the next word and counts toward the next wave.
+
+CLAUDE TESTS AFTER: diff touches only the listed files; headless in Teacher Mode on W1-L1 and W3-L3 (Normal and Expert): each button's pay against FORGE_CONFIG, streak and Mega Forge, lock counts, words until wave, practice queue, no modal, no mic; Teacher Mode off shows no row; lint and build.
+
+---
+
 ## S-74: Fire Foam coats creatures (look only)
 
 Status: ready
