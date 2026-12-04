@@ -209,7 +209,7 @@ CLAUDE TESTS AFTER: engine and sim foamAge and burn start match line for line; s
 
 ## S-76: Rail Turret trial on Skyreach Bridge Expert (pierce weakens, each extra Rail costs more)
 
-Status: ready (independent of S-74 and S-75)
+Status: on hold (Mr. Scott, Dec 3: wait for the Fable review)
 Goes with: Mr. Scott playtest Dec 3 (Rail stack "massacres everything" on Expert); docs/balance-sweeps/2026-12-03-rail-foam.md
 
 Why: Claude tested a Rail wall on the Lab robot before changing anything. With today's numbers, six Piercing Rails and nothing else win Skyreach Bridge Expert every time. The piercing is the whole trick: with no pierce, the same wall loses by Wave 4. A higher price alone does not stop it (even 80 more per Rail, the wall still wins every time). Both ideas together do. This is a trial on Skyreach Bridge Expert only, because the whole game leans on the Piercing Rail: making the change everywhere dropped every Expert level with Rails far below target, and World 3 Level 1 Expert became unwinnable. If it feels right, Claude retunes it for every Expert level later.
