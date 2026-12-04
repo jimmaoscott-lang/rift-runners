@@ -25,7 +25,8 @@ CLAUDE TESTS AFTER:
 
 ## S-80: Lab robot version stamp and truer numbers for target cells (robot fix plan step 2, part 1)
 
-Status: ready
+Status: built
+Status note (Dec 4): built in AI Studio, not synced. Claude checked Mr. Scott's pasted Skyreach Bridge results: version line present; all four checks blocks match proto_step2.ts at seed 101 exactly; old numbers (random plans win 91 / 56 / 48 / 24) match b046104. Full Lab and character-for-character check after sync.
 Goes with: docs/BOT-FIX-PLAN.md step 2 (ideas 4, 5, 10, 11, 13, 14, 16, 45); docs/FABLE-RECOMMENDATIONS.md R5, R7, R9
 
 Why: The Lab picks its best plan on the same five word rolls it then reports, so the best plan reads high. Claude tried it on a scratch copy (seed 101): on 20 fresh rolls the best plan's Anchor drops from 89 to 63 on W2-L5 Normal, 96 to 80 on W1-L3 Hard, and 100 to 96 on Skyreach Bridge Expert. The "good plan" today is mostly a refined copy of the best plan. This prompt adds new report lines only. Every number the Lab prints today, every grade and every suggestion stays exactly the same, so nothing is retuned until step 7. Run time goes up about 2 to 3 seconds per target cell.

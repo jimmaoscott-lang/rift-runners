@@ -24,6 +24,8 @@ Scratch prototype of step 2 (`tools/studio-tests/proto_step2.ts`, seed 101, 20 f
 - Extra cost per target cell about 2 seconds (Lab search about 8 seconds).
 - Golden plans saved for b046104 (`tools/studio-tests/golden_plans.ts`, `tools/studio-tests/golden_b046104.json`): best plan and good first try for every target cell, 20 fixed rolls each. Run `check` after every sync.
 
+S-80 early check (Mr. Scott's pasted Skyreach Bridge results, before sync): version line present; every checks number matches the prototype. Normal shows the robot's "best plan" (65W / 58A, break-even 1.04x) doing worse than its good first try (100W / 94A): the search ranks plans on one roll. Feeds step 5.
+
 Ranked problems:
 1. Best-plan Anchor is measured on the rolls it was picked on (high confidence). Fix: S-80 reports fresh rolls; grading switches at step 7.
 2. Skyreach Bridge Expert is easy for a strong player (high confidence; Mr. Scott and Lab agree). Waits for step 7.
