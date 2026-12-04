@@ -6,6 +6,13 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 46 and step 3 prompts, December 4, 2026)
+
+- S-80 and S-81 passed (Studio cb9f99c). Golden plans: 104 same, 0 moved.
+- Drafted test plans 1 to 16 and tower checks 17 to 20 (testPlans_proto.ts), ran them on W1-L1, W2-L3 and W3-L3, and wrote S-82 and S-83.
+- Archived S-77 to S-81. Added s81_screen.py and pool_any.ts.
+- Studio repo only read.
+
 ## Session (robot fix plan step 2 prompts, December 4, 2026, Opus)
 
 - Mr. Scott's label fix seen in his screenshot; not on GitHub yet (syncs with the batch).

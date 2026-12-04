@@ -2,6 +2,257 @@
 
 Prompts that were tested or cancelled. Kept for history. Do not run any of these. Moved December 2, 2026.
 
+## S-80: Lab robot version stamp and truer numbers for target cells (robot fix plan step 2, part 1)
+
+Status: tested (Test 46, Studio cb9f99c)
+Status note (Dec 4): built in AI Studio, not synced. Claude checked Mr. Scott's pasted Skyreach Bridge results: version line present; all four checks blocks match proto_step2.ts at seed 101 exactly; old numbers (random plans win 91 / 56 / 48 / 24) match b046104. Full Lab and character-for-character check after sync.
+Goes with: docs/BOT-FIX-PLAN.md step 2 (ideas 4, 5, 10, 11, 13, 14, 16, 45); docs/FABLE-RECOMMENDATIONS.md R5, R7, R9
+
+Why: The Lab picks its best plan on the same five word rolls it then reports, so the best plan reads high. Claude tried it on a scratch copy (seed 101): on 20 fresh rolls the best plan's Anchor drops from 89 to 63 on W2-L5 Normal, 96 to 80 on W1-L3 Hard, and 100 to 96 on Skyreach Bridge Expert. The "good plan" today is mostly a refined copy of the best plan. This prompt adds new report lines only. Every number the Lab prints today, every grade and every suggestion stays exactly the same, so nothing is retuned until step 7. Run time goes up about 2 to 3 seconds per target cell.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-80: give the Balance Lab a robot version stamp and add new measures for each target cell. Lab only. Do only this task. No game change.
+
+Files to change: src/balance/bot.ts (one new field in the returned report, nothing else), src/balance/labTypes.ts, src/balance/labRunner.ts, a new file src/balance/labExtras.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/sim.ts, the game engine, every level, defender and creature number, the robot's plan writing, search, refining and scoring, MAIN_RANDOM_PLANS and the other run sizes, every existing number, grade, marker and suggestion the Lab prints today, the Lab screen layout (S-81 does the screen), words, speech, audio, save data.
+
+Most important rule: every number the Lab prints today must come out exactly the same as before this task, at the same seed. The new measures use their own word-roll seeds and never touch the robot's random number generator.
+
+1. Version stamp. In labTypes.ts add:
+   export const LAB_ROBOT_VERSION = 'v2 (S-80, Dec 4 2026)';
+   Print it as the second line of the copied results: "Robot version: v2 (S-80, Dec 4 2026)". Older results had no stamp; treat them as v1.
+   In BUILD.md add the rule: "Any prompt that changes how the Lab robot plans, buys, places or measures raises LAB_ROBOT_VERSION. Numbers from different robot versions are never compared."
+
+2. bot.ts: add one field to BotSearchReport, randomPlansEvaluated: EvaluatedPlan[], holding the 200 random plans in the order they were made (the same objects already pushed to allEvaluated with origin 'random'). Return it. Change nothing else in bot.ts.
+
+3. New file src/balance/labExtras.ts with export function computeTargetCellExtras(level, difficulty, readingAccuracy, report, cellSeed, dials). It runs only for target cells. Every sim run uses simulateBattle with the same options the robot uses for a "Plays like Mr. Scott" run: dt 0.05, readMode 'speak', playBonusSurge false, maxWaves 25, strictBuildOrder false, validatePlacement true, useHeroPowers true, buyDuringWaves true, spendLeftoverCrystals true, preservePlanOrder true, saveHeroPowersForFinal set from that plan's saveHeroPowers, plus the run's dials.
+   a. Fresh rolls: 20 word-roll seeds the search never used. Seed i (i = 0 to 19) is ((cellSeed * 40503 + (i + 1) * 2654435761 + 12345) >>> 0) || (i + 99).
+   b. Best plan on fresh rolls: run report.optimal.plan on all 20 fresh rolls. Record win rate, average Anchor percent, average Anchor lost in each wave (by wave number), how many rolls were lost and on which wave (the last wave in that roll's waves list; call it "Final" when isFinalWave is true), average finalCrystals (unspent crystals at the end), average totalWavesRun, and the number of towers in the plan.
+   c. Good first try (replaces nothing; new line): sort report.randomPlansEvaluated by score from low to high and take the plan at index Math.floor(0.9 * (count - 1)), the 90th percentile of the robot's first tries. Run it on the same 20 fresh rolls and record the same numbers as b.
+   d. Kill share for the best plan: over its 20 fresh rolls, add up crystalsFromKills plus crystalsFromWaveBonus, and crystalsFromReading plus crystalsFromLocks, from every wave record. Kill share = kills part / (kills part + reading part), as a whole percent.
+   e. Break-even health for the best plan: the creature health scale where the best plan wins half its rolls. Use the first 8 fresh rolls and overrideBalanceScale. Start with lo = 0.5 x today's balance for this difficulty and hi = 3 x today's balance. If the plan wins fewer than 4 of 8 at lo, report "under 0.50x". If it wins 4 or more of 8 at hi, report "over 3.00x". Otherwise repeat 7 times: mid = (lo + hi) / 2; if it wins 4 or more of 8 at mid, lo = mid, else hi = mid. Report ((lo + hi) / 2) / today's balance with 2 decimals, for example "1.23x". Above 1 means the best plan still has room; 1.00x means it just barely wins.
+   f. Waves needed to finish: from report.randomPlansEvaluated (their stored result), for the plans that won: average totalWavesRun (1 decimal) and the longest. Also count random plans whose outcome is 'max_waves' or 'wave_timeout' (they never finished).
+
+4. labTypes.ts: add an optional field extras to LabCellResult holding these numbers. labRunner.ts: call computeTargetCellExtras for each target cell right after buildLabCell, with that cell's seed, and attach the result. Do not call it for the 12 non-target cells or for suggestion probes. Count its sim runs in the progress bar (about 160 per target cell).
+
+5. In formatLabResultsPlainText, after each level's four target detail lines, add one block per target cell, exactly in this form (numbers are examples):
+  Normal checks (Robot v2, 20 fresh rolls):
+    Best plan 95W / 63A (on Lab rolls 100W / 89A), 6 towers, break-even health 1.21x
+    Good first try (90th pct random plan) 95W / 66A, 6 towers
+    Best plan Anchor lost per wave: 0 0 0 1.2 0 3.5 4.0 | lost rolls: none
+    Kill share 54% | unspent crystals at the end: best 1486, good first try 1167
+    Random plans that won: 7.9 waves on average, 12 longest | never finished: 0 of 200
+   Round Anchor lost per wave to 1 decimal and print 0 as "0". For lost rolls write each wave and count, for example "Final x20" or "4 x2, Final x1".
+
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-80: Lab robot v2 stamp; fresh-roll best plan, good first try, break-even health, Anchor per wave, kill share, unspent crystals, waves to finish (report lines only)." In BUILD.md Mr. Scott's decisions add: "Lab robot fix plan step 2 (Dec 4, S-80 and S-81): new Lab measures are report lines only until Claude's one retune pass (step 7)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Builder Mode, Balance Lab, run Skyreach Bridge only, press Copy results: the second line says "Robot version: v2 (S-80, Dec 4 2026)", and each difficulty has a "checks" block of five lines.
+3. Sync after S-81 (one sync for the batch).
+
+CLAUDE TESTS AFTER:
+- Every old number in the copied results matches the pre-S-80 build (b046104) at seed 101 for W1-L1, W3-L3 and one World 2 level, character for character apart from the new lines.
+- The new numbers match Claude's scratch prototype (`tools/studio-tests/proto_step2.ts`) for the same cells.
+- Full Lab run time grows by no more than about 15%.
+
+---
+
+## S-81: Lab error bars, extra seeds near a band edge, random plans win in every cell, tap reader rows, and the screen (robot fix plan step 2, part 2)
+
+Status: tested (Test 46, Studio cb9f99c)
+Goes with: docs/BOT-FIX-PLAN.md step 2 (ideas 12, 39, 41); docs/FABLE-RECOMMENDATIONS.md R5, R7
+
+Why: One Lab seed is good to about 5 to 7 points on "random plans win" (Fable, 24 seeds), and the Expert green band is only 4 points either way, so one run cannot place an Expert cell. Mr. Scott often tests with every word right on the first try, a 100% reader; the Lab already runs that reader in its "Starts at 100%" column but does not print random plans win there. Tap readers earn less per word than speakers, and the Lab never shows them. The new lines from S-80 also need to be readable on the Lab screen.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-81: add error bars and automatic extra seeds to "random plans win", show random plans win in every cell, add optional tap reader rows, and show the S-80 checks on the Lab screen. Lab only. Do only this task. No game change. S-80 must be built first.
+
+Files to change: src/balance/labTypes.ts, src/balance/labRunner.ts, src/balance/labExtras.ts, src/balance/labWorker.ts (pass the new option), src/components/BalanceLabScreen.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/bot.ts, src/balance/sim.ts, the game engine, every level, defender and creature number, the robot's planning and search, the suggestion probes, words, speech, audio, save data, and how Lab Anchor (the W / A numbers) and its ramp grade are worked out.
+
+1. Raise LAB_ROBOT_VERSION to 'v2.1 (S-81, Dec 4 2026)'.
+
+2. Error bar on random plans win, target cells only. With p = random plans win as a fraction and n = number of random plans counted (200 per seed), the error bar is 2 x the square root of (p x (1 - p) / n), in points, rounded to a whole number, with a smallest value of 1. Print it as "any 24% +-6".
+
+3. Extra seeds near a band edge, target cells only. After a target cell finishes, find the edges of its green band for random plans win (target minus greenTolerance and target plus greenTolerance, from ANY_PLAN_WIN_TARGETS). If either edge lies inside the error bar (from p - bar to p + bar), run the robot again for this cell with 3 more Lab seeds: the same cell seed rule with the base seed plus 1000, 2000 and 3000. Count random plans win over all 4 runs together (800 plans) and work out a new error bar. If an edge is still inside it, add 4 more seeds (base plus 4000 to 7000), so 8 in all, and stop there. Only random plans win, its error bar and its any-plan grade use the pooled number. Lab Anchor, W, the ramp grade, the S-80 checks and the suggestions still come from the first seed only. Print the seed count after the bar when more than 1 seed was used: "any 22% +-3 (4 seeds)".
+
+4. Random plans win in every cell. Non-target cells print it too, with no grade and no error bar: "100W / 96A any 88%". This shows the fluent reader (the Starts at 100% column) for Normal and Hard, which is how Mr. Scott often tests.
+
+5. Tap reader rows (optional). Add a checkbox to the Lab controls, off by default: "Extra rows: tap reader (slower)". When on, each level runs its four target cells again with readMode 'tap' (tap-only pay for every word) and prints one more row under the grid, in this form:
+   Tap     Easy any 85% +-5 | Normal any 51% +-7 | Hard any 38% +-7 | Expert any 12% +-5
+   Tap rows use the same cell seeds as the speak rows, no extra seeds, no grades, no suggestions. bot.ts already accepts readMode.
+
+6. Lab screen. Under each level's grid, show the S-80 checks block for each difficulty in a small monospace box that can be opened and closed, closed by default, titled "Checks (Robot v2.1)". Show the robot version in the Lab header next to "Builder Mode only". At 1366 x 768 and 1093 x 614 nothing may run off the screen; long lines wrap.
+
+7. In BUILD.md add: "Lab random plans win carries an error bar; the Lab adds seeds (up to 8) when a band edge is inside it (S-81)."
+
+8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-81: Lab error bars, extra seeds near band edges, random plans win in every cell, optional tap rows, checks on the Lab screen."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Balance Lab, Skyreach Bridge: the header shows the robot version; target cells show "any NN% +-N"; the 100% column shows "any NN%"; opening "Checks (Robot v2.1)" shows five lines per difficulty. Mr. Scott says whether he can read it.
+3. Tick "Extra rows: tap reader", run Skyreach Bridge again: a Tap row appears under the grid.
+4. Sync now (end of batch).
+
+CLAUDE TESTS AFTER:
+- Lab Anchor, W, ramp grades and suggestions match S-80 at seed 101; pooled random plans win matches Claude's own 4 or 8 seed runs (`diag2.ts`).
+- Error bar math checked by hand on three cells.
+- Tap row numbers match `proto_step2.ts LEVEL DIFF 101 ACC tap` style runs.
+- Screen at 1366 x 768 and 1093 x 614.
+
+---
+
+## S-79: Rail Turrets limited to 3 on the field (replaces S-76)
+
+Status: tested (Test 45, Studio b046104)
+Goes with: docs/BOT-FIX-PLAN.md step 1; docs/FABLE-CHECK.md R1 (Mr. Scott Dec 4: drop S-76, limit Rails to 3)
+
+Why: Every winning robot plan leans on 3 to 5 Piercing Rails, and six Rails alone win Skyreach Bridge Expert. Fable and Claude both found that a field limit of 3 ends the Rail wall with one number, using a rule students already know from Golems and Spike Pits. S-76 weakened the shot and raised the price, but once health was lowered to fix it the best plans held 4 Rails again. The game and the Lab robot read the same limit list, so they stay in step. Lab (Skyreach Bridge Expert, health 0.35, seeds 101 and 202): random plans win 22% (today 24%), best plan 100% wins, 100% Anchor. Level health does not change here; every level is retuned once after the robot is fixed (BOT-FIX-PLAN step 7).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-79: limit Rail Turrets to 3 on the field at a time, the same way Stone Golems and Spike Pits are limited to 2. Do only this task. S-76 (the Rail trial) is cancelled: do not build any part of it.
+
+Files to change: src/balance/sim.ts (DEFENDER_FIELD_LIMITS only), src/game/CanvasBattleEngine.ts (getDefenderLimitToast only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/bot.ts (it already reads DEFENDER_FIELD_LIMITS through canAddDefenderType), every number in DEFENDERS.rail (cost, upgrade costs, damage, range, rate, pierceCount, armorPierce, armorShred), the Golem and Spike Pit limits, every other defender and creature, every level's waves and balance numbers, Rail card text in level1.ts and ellSpanish.ts, words, speech, audio, the tutorial, the victory finish, save data, EXPERT_CEILING.
+
+1. In src/balance/sim.ts, change DEFENDER_FIELD_LIMITS to:
+   golem: 2,
+   spike: 2,
+   rail: 3,
+   Nothing else in sim.ts changes.
+2. In CanvasBattleEngine.ts getDefenderLimitToast, add a line for the Rail next to the Golem and Spike Pit lines:
+   if (type === 'rail') {
+     return 'You can have 3 Rail Turrets at a time. Sell one to move it.';
+   }
+   The engine already blocks the build and shows this toast when the limit is reached. Do not add any other new rule.
+3. Selling a Rail Turret frees its spot, so a new one can be built right after (same as Golems today).
+4. In BUILD.md, change the line "At most 2 Golems and 2 Spike Pits; no trail defenders in the first quarter of the trail. (Nov 28)" to:
+   "At most 2 Golems, 2 Spike Pits and 3 Rail Turrets; no trail defenders in the first quarter of the trail. (Nov 28; Rail limit Dec 4, S-79)"
+   In Mr. Scott's decisions, add: "Rail Turret field limit 3 (Mr. Scott, Dec 4, S-79): replaces the S-76 Rail trial, which is cancelled. Game and Balance Lab share DEFENDER_FIELD_LIMITS. Level health is not changed here; Claude retunes every level once after the Lab robot is fixed."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-79: Rail Turrets limited to 3 on the field (S-76 cancelled)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Skyreach Bridge Expert: the 4th Rail Turret will not build, and the toast reads "You can have 3 Rail Turrets at a time. Sell one to move it."
+3. Sell a Rail, and a new one builds.
+4. Golems and Spike Pits still stop at 2.
+5. Mr. Scott and his son play Skyreach Bridge Expert and say how it feels.
+6. Synced to GitHub (end of batch).
+
+CLAUDE TESTS AFTER: diff touches only the four files; rail_stack.ts PLANS=wall6 refuses the 4th Rail and logs "Field limit reached for rail (max 3)"; diag2.ts W3-L3 Expert 0.35, seeds 101 and 202, random plans near 22% (FABLE-CHECK.md); allcells.ts W2-L2 to W3-L3 before and after, saved for the step 7 retune (about 7 cells may move 10 points or more, expected).
+
+---
+
+## S-78: Fire Foam Tower becomes the Rift Crystal Launcher (same numbers, new look)
+
+Status: tested (Test 45; replaces S-74 and S-75)
+Goes with: Mr. Scott Dec 3: the foam coat looked like a hat; he chose the Rift Crystal Launcher
+
+Why: The foam idea is not reading well on screen. Mr. Scott chose a new tower theme with the same job: shards grow rift crystals on a creature's legs and back, weighing it down after it walks away (the foam slow), Ember Crystals glow red-hot and burn (Wildfire), and Crystal Bloom bursts over a crowd (Mega Splatter). Every number and rule stays, and the code name 'foam' stays, so the Balance Lab does not change. One small rule from S-75 comes along: the burn starts 2 seconds after the crystals grow; Claude's Lab check showed no change on Skyreach Bridge.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-78: turn the Fire Foam Tower into the Rift Crystal Launcher. Same numbers and rules, new name, art and effects. Do only this task. If S-74, S-75 or S-74b were built, their foam coat, cap, blobs, drips, puddles, falling drops, foam splats and foam flames are all replaced by this task.
+
+Files to change: src/data/level1.ts (DEFENDERS.foam text only), src/data/ellSpanish.ts (foam entry), src/data/intel.ts (three foam lines), src/game/CanvasBattleEngine.ts (foam projectile look, hit effects, the creature effect in drawCreatureSprite, ground decals, the foamAge burn start), src/balance/sim.ts (the foamAge burn start only), src/game/sprites.ts (new sprite path), one new sprite in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: the code name 'foam' and every field name (foamTimer, foamSlow, foamBurnDps, foamAge), every number in DEFENDERS.foam (cost, upgrade costs, damage, range, rate, splash, maxHits, foam length, slow, burnDps), ground creatures only, src/balance/bot.ts, every other defender and creature, waves and balance, words lists, speech, the tutorial, the victory finish, save data.
+
+1. Names and text (level1.ts):
+   - name "Rift Crystal Launcher", shortName "Crystal".
+   - desc: "Fires rift shards that grow crystals on creatures and weigh them down, even after they walk away. Ground creatures only."
+   - Specialty a name "Ember Crystals", desc: "The crystals glow red-hot 2 seconds after they grow. Burning creatures take damage, and fire stops healing."
+   - Specialty b name "Crystal Bloom", desc: "One huge shard bursts into crystals across a whole crowd."
+2. Spanish (ellSpanish.ts, foam entry): nameEs "Lanzador de Cristales de la Grieta", descEs "Dispara fragmentos de la grieta que hacen crecer cristales sobre las criaturas y las frenan aunque se alejen. Solo criaturas de tierra." Specialty a "Cristales Ardientes", "Los cristales se ponen al rojo vivo 2 segundos después de crecer. Las criaturas en llamas reciben daño, y el fuego detiene la curación." Specialty b "Floración de Cristal", "Un fragmento enorme estalla en cristales sobre todo un grupo."
+3. Intel cards (intel.ts), change only these lines:
+   - rimehound beats: "Rift crystals still slow them down. A Golem can block the pack, and a Tesla Spire can zap the whole group." esBeats: "Los cristales de la grieta sí los frenan. Un Golem puede bloquear al grupo, y una Tesla Spire puede electrocutar a todos."
+   - wyvern does: "The Spire Wyvern flies over the bridges, so crystals, spikes and Golems cannot touch it. Its scales block some damage." esDoes: "El Spire Wyvern vuela sobre los puentes, así que los cristales, los pinchos y los Golems no lo tocan. Sus escamas bloquean algo de daño."
+   - wyvern beats: "Archers, Tesla Spires and Rail Turrets can hit it in the air, so mix them in with your crystals." esBeats: "Los Archers, las Tesla Spires y las Rail Turrets pueden darle en el aire, así que combínalos con tus cristales."
+   Every word on these cards must play in Leda's voice when tapped. Record any missing word (for example "crystals", "rift") in Leda's voice and run npm run check:audio (0 problem clips).
+4. Burn start (engine AND sim.ts, exactly the same): add foamAge to each creature if it is not there yet. It counts up while foamTimer is above 0 and goes back to 0 when foamTimer reaches 0; a new hit refreshes foamTimer but does not reset foamAge. The Ember Crystals burn (burnDps per second, damage type 'fire') applies only while foamTimer is above 0 and foamAge is 2.0 or more. The shard's own hit stays damage type 'fire' for Ember Crystals, so a Crag Troll stops healing as soon as it is hit.
+5. The shot: a spinning violet shard (core '#a78bfa', bright edge '#e0e7ff', cyan glow '#67e8f9') with a short sparkle trail, in place of the foam glob. Crystal Bloom's shard is twice as big.
+6. Crystals on a creature (drawCreatureSprite, while foamTimer is above 0). Delete every foam drawing first. Then:
+   a. Pick spots on the creature: when a creature type's sprite is first drawn, find solid pixels on the sprite and cache 6 spots in the lower 60% of the body (legs, belly, back). Spots must sit on the body.
+   b. At each spot draw a cluster of 2 to 3 crystal spikes: long six-sided points 0.12 to 0.22 x drawH tall, leaning outward and up, fill '#8b5cf6' to '#c4b5fd' (lighter tip), thin '#e0e7ff' edge line and one white facet line. Draw them inside the same transform as the sprite so they flip, bob and tilt with the creature.
+   c. They grow in: size goes from 0 to full over the first 0.3 seconds of foamAge.
+   d. A soft violet glow on the ground under the creature, alpha 0.35.
+   e. When foamTimer reaches 0 the crystals shatter: 8 small violet shard particles fall and fade.
+   f. Ember Crystals: before foamAge 2.0 the crystals show a faint orange glow at the base. At 2.0 they flare: spawnExplosion at the creature's middle, size 36, 'fire', shake 0, plus a quick orange ring. From then on the crystals are red-hot (fill '#f97316' to '#fde047' tip), with small flames licking off the tips and embers rising.
+   g. Reduced Motion and Focus Mode: show the crystals at full size and the red-hot color; no grow-in, shatter, flames flicker or embers.
+7. Ground: where a shard lands, a small ring of crystal spikes pokes out of the ground and fades over 2 seconds (at most 18 at a time, drawn under creatures, skipped in Focus Mode). Crystal Bloom: on landing, a burst of crystals across the full splash radius, screen shake 3, sound.sfx('cannon', 80), and a small shard flies from the landing point to each creature it coats over 0.25 seconds (look only; the rules still apply at landing). Skip the flying shards in Reduced Motion.
+8. Sprite: a 1:1 hand-inked sprite on a pure white background, matching the other World 3 towers: a stone and brass launcher on a short tower, with a large glowing violet rift crystal in a cradle on top and a few loose shards. Under 120 KB. Point sprites.ts foam at it and remove the old Fire Foam sprite file.
+9. In BUILD.md, Mr. Scott's decisions, add: "Fire Foam Tower is now the Rift Crystal Launcher (Mr. Scott, Dec 3, S-78): same code name 'foam' and the same numbers; crystals grow on ground creatures and weigh them down; Ember Crystals burn 2 seconds after the crystals grow; Crystal Bloom covers a crowd. S-74 and S-75 are replaced."
+10. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-78: Rift Crystal Launcher replaces the Fire Foam Tower look (numbers unchanged)."
+11. This task adds art and audio: remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; npm run check:audio shows 0 problem clips.
+2. Skyreach Bridge Loadout shows "Rift Crystal Launcher" with the new crystal tower picture; English and Spanish names and descriptions match.
+3. Creatures hit grow violet crystals on their legs and back (no hat), stay slow for a couple of seconds, then the crystals shatter.
+4. Ember Crystals: crystals glow, then about 2 seconds later flare red-hot and burn. A Crag Troll stops healing right away.
+5. Crystal Bloom: one big shard bursts into crystals across a crowd.
+6. Rime Hound and Spire Wyvern intel cards say crystals, and tapped words play in Leda's voice.
+7. Synced to GitHub right away.
+
+CLAUDE TESTS AFTER: diff keeps every DEFENDERS.foam number; engine and sim foamAge burn start match; Lab W3-L3 rows match Test 43 and docs/balance-sweeps/2026-12-03-rail-foam.md; s69_71.py foam checks still pass (fliers, maxHits, timer, lingering slow, troll regen, 12 of 15); screenshots of crystals on a Brute, Wisp, Rime Hound and Crag Troll at both sizes, normal and Reduced Motion; s71_intel.py taps every card word; sprite size and keying.
+
+---
+
+## S-77: Playtest buttons: 1st try, 2nd try, 2 misses (one word per press)
+
+Status: tested (Test 45)
+Goes with: Mr. Scott request Dec 3
+
+Why: The Teacher Mode playtest row has four whole-round buttons (Wave 3s, Fluent, Steady, Guided) that use their own made-up pay math. Mr. Scott wants three buttons that each play one word the way a real student would: right the first time, right on the second try, or missed twice. Running them through the real word code means crystals, the Mega Forge streak, Rift Locks and the wave count all behave exactly as in a real read. The Balance Lab robot has its own reading model and does not use these buttons.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-77: replace the four Teacher Mode playtest buttons in the Rune Forge (Wave 3s, Fluent, Steady, Guided) with three buttons that each play one word. Do only this task.
+
+Files to change: src/components/RuneForgePanel.tsx (the "Playtest Economy Simulator" block and the code behind it), src/App.tsx only to remove what becomes unused, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: FORGE_CONFIG numbers, completeForge's pay rules, speech checking, voice fits and saved mic tries, the rule card, Voice Check, Rift Lock rules, the wave count rule (words read during a wave count toward the next wave), the Balance Lab (src/balance), save data, the tutorial, Spanish supports. Student screens must not change: the row stays Teacher Mode only.
+
+1. In the Teacher Mode playtest block, show three buttons in one row (grid-cols-3) instead of four:
+   - "1st try" (green): the word on screen is read right on the first try.
+   - "2nd try" (blue): the word is missed once, then read right on the second try.
+   - "2 misses" (amber): the word is missed twice and shown to the student.
+   Header text: "Playtest · one word per press". Keep "Won't launch wave".
+2. Each press plays exactly one word, the word on screen, through the same code a real read uses (completeForge), set up as if it really happened:
+   - 1st try: tries 0, no help, not revealed.
+   - 2nd try: tries 1, no help, not revealed.
+   - 2 misses: tries 2, revealed.
+   Use mode 'speak' when the student is in speak mode (Say It), otherwise 'tap'. So pay, the Mega Forge streak (only first tries build it; anything else resets it), Expert's half pay on a second try, the shown word going back into the practice queue, Rift Lock progress, the words-until-wave count, the results screen stats and the recent list all match a real read. Then move to the next word the same way a real read does.
+3. A simulated miss applies the same Rift Lock effect as a real miss (a miss may lower a lock count). It must NOT open the rule card, Voice Check or Listen and Pick, must not start the mic, overheat the forge, play word audio, or change voice fits or saved mic tries.
+4. Under each button show the crystals that press would pay for the word on screen right now, from the same payout logic (for example 1st try 18 for a spoken real word, 25 for a rune; 2nd try 6 on Expert, otherwise 4 for a real word; 2 misses 3). Tooltip on each: "Play this word as [1st try / 2nd try / 2 misses]: +N crystals".
+5. Remove the old round simulator if nothing else uses it: computeSimRound, SimProfileId, SimRoundResult, simPreviews, estimateAverageWaveSeconds, onSimulateRound and handleSimulateRound in App.tsx. If Basic Training placement code still needs any of it, leave that part and say so in the log.
+6. In BUILD.md, Mr. Scott's decisions, add: "Teacher Mode playtest row (S-77, Mr. Scott, Dec 3): three one-word buttons, 1st try, 2nd try and 2 misses, run through the real word code. They replace Wave 3s, Fluent, Steady and Guided."
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-77: playtest row is now 1st try, 2nd try, 2 misses (one word per press)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Teacher Mode, the playtest row shows three buttons with crystal numbers under them. With Teacher Mode off, students see no playtest row.
+3. 1st try pays full and fills a Mega Forge pip; 8 in a row fires a Mega Forge.
+4. 2nd try pays less (half on Expert) and resets the Mega Forge pips.
+5. 2 misses pays 3, no rule card or Voice Check pops up, and the word comes back later.
+6. Each press moves to the next word and counts toward the next wave.
+
+CLAUDE TESTS AFTER: diff touches only the listed files; headless in Teacher Mode on W1-L1 and W3-L3 (Normal and Expert): each button's pay against FORGE_CONFIG, streak and Mega Forge, lock counts, words until wave, practice queue, no modal, no mic; Teacher Mode off shows no row; lint and build.
+
+---
+
 ## S-40: Fewer, tougher creatures setting (countScale), code only
 
 Status: tested (Test 28; follow-up S-42)

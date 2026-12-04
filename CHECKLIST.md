@@ -72,10 +72,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] S-74 and S-75 cancelled (replaced by S-78); S-76 cancelled (replaced by S-79) (Dec 3 and 4)
   - [x] Fable review of the battle simulator in and checked (docs/FABLE-RECOMMENDATIONS.md, docs/FABLE-CHECK.md, Dec 3)
   - [x] Claude wrote the robot fix plan (docs/BOT-FIX-PLAN.md) and step 1 as S-79, Rail field limit 3 (Dec 4)
-  - [ ] Mr. Scott runs S-78 and syncs now; then S-77 and S-79 and syncs once; Claude tests the batch
+  - [x] S-77, S-78 and S-79 run, synced and passed (Test 45)
   - [ ] Mr. Scott and his son play Skyreach Bridge Expert after S-79
   - [x] Step 2 prototyped on scratch; S-80 and S-81 written; golden plans saved (Dec 4)
-  - [ ] Mr. Scott runs S-80, then S-81, syncs once; Claude tests (Sonnet) and runs golden_plans.ts check
+  - [x] S-80 and S-81 passed; golden plans 0 moved (Test 46)
+  - [x] Claude drafted the test plans and wrote S-82 and S-83 (step 3, Dec 4)
+  - [ ] Mr. Scott runs S-82, then S-83, and syncs once; Claude tests (Sonnet)
   - [ ] Robot fix plan steps 3 to 8 (docs/BOT-FIX-PLAN.md), then one retune of every level
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide

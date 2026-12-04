@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 46: S-80 and S-81, Lab robot v2.1 (December 4, 2026)
+
+Both passed (Studio cb9f99c). Lint, build and check:audio pass (704 clips, 0 problem clips).
+
+- Old numbers: W1-L1, W2-L5 and W3-L3 at seed 101 compared with b046104: all 48 cells match on Lab W and Anchor, best and good plan numbers, grades and plans counted; suggestions match.
+- Random plans win changes only on target cells that earned extra seeds. W2-L5 Normal reads 48% on 8 seeds (single seed 54%) and turns from green to yellow.
+- Claude's own 8 seed runs (pool_any.ts): W3-L3 Expert 23.1 +-2, W2-L5 Normal 47.8 +-2, W1-L1 Hard 40.9 +-2, all matching. Tap row 88 / 50 / 38 / 16 matches. S-80 lines for W2-L5 Normal and W3-L3 Expert best plan match proto_step2.ts.
+- Screen, Skyreach Bridge with tap rows, 1366 x 768 and 1093 x 614: version in the header, error bars, Tap row, Checks box closed by default and opening. Run took 185 s in headless Chrome.
+- Golden plans check against b046104: all 104 plans the same, 0 moved.
+- Bottom bar change Mr. Scott made directly (f990e53), W3-L3 at 1093 wide with Spanish on: all cards, Loadout and Intel on screen, no clipped text. The "Won't launch wave" label is gone.
+- Console: only 404 and blocked network messages expected offline.
+
+Ranked problems:
+1. The full Lab runs longer: three levels took 394 s before and 650 s now on Claude's computer, about 65% more (high confidence). Cause: extra seeds fired on 9 of 12 target cells. This is what S-81 asked for.
+
+Step 3 draft findings (testPlans_proto.ts, docs/balance-sweeps/2026-12-04-test-plans.md):
+- Archers alone win W1-L1 Expert 8 of 8.
+- Skyreach Bridge Normal and Hard: the robot's best plan wins 0 of 8 with its Rails swapped out.
+- Skyreach Bridge: of the fixed plans, Gravity cluster is far the best on Normal; none wins Hard 6 of 8, while the robot's best plan wins 8 of 8.
+
+Not tested: audio, real mic, speech worker.
+
+---
+
+
 ## Mr. Scott playtest and step 2 prep: Skyreach Bridge Expert after the Rail limit (December 4, 2026, Opus)
 
 No new Studio build on GitHub (still b046104). Mr. Scott's label fix (remove "Won't launch wave") was made directly in AI Studio and shows correctly in his screenshot; it reaches GitHub with the next sync.

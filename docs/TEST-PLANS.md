@@ -52,3 +52,15 @@ E, N, H, X = Easy, Normal, Hard, Expert.
 - "Upgrade one before the next" and "vary targeting" became settings that apply to every plan.
 - Plan 16 differs from plan 3: plan 3 is a Frost Totem plus damage towers; plan 16 is every tower, fully maxed, at the rift.
 - "Front stack" became plan 3. "Back stack" became plan 7.
+
+## How the plans are built (December 4, prompts S-82 and S-83)
+
+Claude's choices while drafting, tested on a scratch copy (tools/studio-tests/testPlans_proto.ts):
+
+- Each plan is tried "tall" (3 openers, then finish one tower at a time) and "wide" (all towers, then upgrades), with set and varied targeting. The best of the four is picked on 4 rolls and reported on 8 other rolls.
+- Plan 15 picks its strong and weak towers from towers without a field limit.
+- Plan 9 is skipped on levels with no fliers.
+- Plan 14 passes on Easy with any win in 40, elsewhere with 4 or fewer.
+- Wins means 6 of 8 or better; loses means 2 or fewer.
+- Plan 21 starts empty. Six Rails are no longer legal (limit 3), and Claude's copy of a 3 Rail layout lost on the robot. Saved layouts from Mr. Scott or his son get added later.
+

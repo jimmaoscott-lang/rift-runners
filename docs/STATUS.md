@@ -22,12 +22,11 @@ Updated December 4, 2026 (afternoon). Keep this to one page. Replace old facts i
 - Dec 3: the S-71 robot rule shifted older Lab numbers (Claude's wording). Fix: S-72. W3-L3 waves designed on the robot: S-73.
 
 ## Do next
-1. Wave redesign is done (S-46 to S-51, all passed Dec 2).
-2. Lab fix S-52 passed (Test 31). The Lab now shows true random-plan numbers.
-3. S-53 passed the full Lab run (Test 34). Borderline cells checked on 8 rolls and left as they are.
-4. The Expert hero power item (includes W3-L1 Expert) is on hold (Mr. Scott, Dec 2). Do not start it until he asks.
-5. S-54 (tutorial fix) passed (Test 35).
-6. Mr. Scott emails IT (if not sent yet): unblock four addresses (listed in `CHECKLIST.md`), a student login, a student Chromebook.
+1. Mr. Scott runs S-82, then S-83, in AI Studio and syncs once.
+2. Claude tests both (Sonnet) and runs golden_plans.ts check.
+3. Then robot fix plan step 4, take the scripted Rail openings out of the random plans (Opus).
+4. The Expert hero power item is on hold (Mr. Scott, Dec 2).
+5. Mr. Scott emails IT (if not sent yet): the four addresses in `CHECKLIST.md`, a student login, a student Chromebook.
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
@@ -42,6 +41,8 @@ Updated December 4, 2026 (afternoon). Keep this to one page. Replace old facts i
 - Dec 4: S-77, S-78 and S-79 passed (Test 45). Mr. Scott and his son play Skyreach Bridge Expert next. Then robot fix plan step 2 (Lab reports). Level retune waits for step 7.
 - Dec 4 (later): Mr. Scott won Skyreach Bridge Expert first try with 17 of 20 Anchor after the Rail limit; still easy (retune at step 7). His "Won't launch wave" label fix works in AI Studio and syncs with the next batch. Step 2 written: S-80 then S-81 (Lab only). Golden plans saved for b046104.
 - Later: W3-L4 Mistveil Gorge (Opus). Its camo creatures cannot be seen by Rails without a Sentinel Lens, a natural check on Rail walls.
+
+- Dec 4: S-80 and S-81 passed (Test 46, Studio cb9f99c); golden plans unchanged. Step 3 written: S-82 and S-83 (Lab only).
 
 ## Coming up
 - Expert hero power work (on hold).
