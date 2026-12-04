@@ -4,6 +4,26 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 45: S-77, S-78 and S-79 synced (December 4, 2026, Sonnet)
+
+All three passed (Studio c50ffd4, 5090c74, b046104). Lint, build and check:audio pass (704 clips, 0 problem clips). No console errors in the Chrome runs apart from the expected offline ones. Tested on Skyreach Bridge at 1366 x 768 and 1093 x 614; W1-L1 was not run.
+
+- S-77: student view has no playtest row; Teacher Mode shows three buttons. Normal and Expert: pay matches FORGE_CONFIG (speak 18, rune 25, tap-only word 12; 2nd try 4, Expert 6 real and 13 rune; 2 misses 3), 8th clean word adds 115, a miss resets the streak and lowers the lock count, missed-twice words enter the practice queue and come back, no dialog, 0 mic requests.
+- S-78: every DEFENDERS.foam number unchanged; s69_71.py foam, frostproof and wyvern results hold; Ember burn starts after 2 s and the Crag Troll stops healing at once. W3-L3 Lab (seed 101) matches 7204e09 except Easy random 92 to 91. Crystals sit on the body (Brute, Wisp, Rime Hound, Crag Troll), red-hot when Ember, shown in Reduced Motion. Rime Hound and Spire Wyvern cards: 81 words tapped, 0 without a clip. Sprite 38 KB.
+- S-79: diff touches only the four files. 4th Rail refused by engine and by a real click, with the toast; selling one frees a spot; Golem and Spike Pit stay at 2; wall6 now logs the limit and wins 0 of 8; W3-L3 Expert 0.35 random plans 22% (predicted 22), best plan 100W/100A.
+- AI Studio also built the cancelled S-74 look inside c50ffd4. S-78 replaced it. BUILD.md still carries the old S-74 line, followed by the S-78 line that replaces it.
+- Lab shift from the Rail limit (docs/balance-sweeps/2026-12-04-rail-limit.md): biggest drops in random plans win are W3-L1 Expert 24 to 12, W3-L2 Expert 23 to 11, W3-L2 Normal 57 to 44. W3-L1 Normal rose 56 to 71. Expected; retune once at BOT-FIX-PLAN step 7.
+
+Ranked problems:
+1. The playtest row says "Won't launch wave", but a press counts like a real read, so the last word before a wave launches it (high confidence; Claude's S-77 prompt asked for both). Fix: remove that label (small, direct to AI Studio).
+2. At 1093 x 614 with all Spanish supports on, Loadout covers the end of the Rift Crystal Launcher card (high confidence, cosmetic; same as Test 43).
+
+Mr. Scott should check by hand: crystal grow, shatter and Crystal Bloom in motion; Skyreach Bridge Expert with his son; sound of the new intel card clips.
+
+Headless limits: no audio heard, no real mic, no speech worker.
+
+---
+
 Tests 1 to 24 and the code structure review are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`.
 
 ## Test 44: Rail stack and Fire Foam look, Skyreach Bridge (December 3, 2026, Opus)

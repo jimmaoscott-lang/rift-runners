@@ -6,6 +6,12 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Test 45: S-77 to S-79, December 4, 2026, Sonnet)
+
+- S-77, S-78 and S-79 passed (Studio b046104). Saved Lab before and after the Rail limit. Added s77_buttons.py and s78_look.py.
+- Cosmetic: "Won't launch wave" label is wrong; Spanish bottom bar still tight at 1093.
+- Studio repo only read.
+
 ## Session (Robot fix step 1, December 4, 2026, Opus)
 
 - Read docs/BOT-FIX-PLAN.md and docs/FABLE-CHECK.md. Mr. Scott chose the Rail limit: S-76 cancelled.

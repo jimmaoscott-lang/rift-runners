@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-79: Rail Turrets limited to 3 on the field (replaces S-76)
 
-Status: sent (Dec 4)
+Status: tested (Test 45, Studio b046104)
 Goes with: docs/BOT-FIX-PLAN.md step 1; docs/FABLE-CHECK.md R1 (Mr. Scott Dec 4: drop S-76, limit Rails to 3)
 
 Why: Every winning robot plan leans on 3 to 5 Piercing Rails, and six Rails alone win Skyreach Bridge Expert. Fable and Claude both found that a field limit of 3 ends the Rail wall with one number, using a rule students already know from Golems and Spike Pits. S-76 weakened the shot and raised the price, but once health was lowered to fix it the best plans held 4 Rails again. The game and the Lab robot read the same limit list, so they stay in step. Lab (Skyreach Bridge Expert, health 0.35, seeds 101 and 202): random plans win 22% (today 24%), best plan 100% wins, 100% Anchor. Level health does not change here; every level is retuned once after the robot is fixed (BOT-FIX-PLAN step 7).
@@ -69,7 +69,7 @@ CLAUDE TESTS AFTER: diff touches only the four files; rail_stack.ts PLANS=wall6 
 
 ## S-78: Fire Foam Tower becomes the Rift Crystal Launcher (same numbers, new look)
 
-Status: built (Studio 5090c74, Dec 4; replaces S-74 and S-75)
+Status: tested (Test 45; replaces S-74 and S-75)
 Goes with: Mr. Scott Dec 3: the foam coat looked like a hat; he chose the Rift Crystal Launcher
 
 Why: The foam idea is not reading well on screen. Mr. Scott chose a new tower theme with the same job: shards grow rift crystals on a creature's legs and back, weighing it down after it walks away (the foam slow), Ember Crystals glow red-hot and burn (Wildfire), and Crystal Bloom bursts over a crowd (Mega Splatter). Every number and rule stays, and the code name 'foam' stays, so the Balance Lab does not change. One small rule from S-75 comes along: the burn starts 2 seconds after the crystals grow; Claude's Lab check showed no change on Skyreach Bridge.
@@ -125,7 +125,7 @@ CLAUDE TESTS AFTER: diff keeps every DEFENDERS.foam number; engine and sim foamA
 
 ## S-77: Playtest buttons: 1st try, 2nd try, 2 misses (one word per press)
 
-Status: built (Studio c50ffd4, Dec 4)
+Status: tested (Test 45)
 Goes with: Mr. Scott request Dec 3
 
 Why: The Teacher Mode playtest row has four whole-round buttons (Wave 3s, Fluent, Steady, Guided) that use their own made-up pay math. Mr. Scott wants three buttons that each play one word the way a real student would: right the first time, right on the second try, or missed twice. Running them through the real word code means crystals, the Mega Forge streak, Rift Locks and the wave count all behave exactly as in a real read. The Balance Lab robot has its own reading model and does not use these buttons.
