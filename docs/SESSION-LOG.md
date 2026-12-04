@@ -6,6 +6,14 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (robot fix plan step 4, December 4, 2026, Opus)
+
+- Tested step 4 on a scratch copy of 3098c5c: all 24 Rail level cells, today vs openings off, plus each opening alone. Random plans win falls 10 to 37 points on Normal, Hard and Expert. Openings off in the search too collapses the best plan on W3-L1 Expert (100 to 40 wins).
+- Design chosen: openings leave the random pool, stay in the search as 60 starting plans on their own random stream, and print as a Rail openings row. Wrote S-84.
+- Found: every random plan still buys a Rail through the armor counter rule (step 5). Any-plan targets need re-picking before step 7.
+- Added step4_patch.py, step4.ts, step4b.ts. Data: docs/balance-sweeps/2026-12-04-step4-openings.md.
+- No new Studio build since Test 47, so no Chrome test this session. Studio repo only read.
+
 ## December 4, 2026: S-82 and S-83 tested (Sonnet)
 
 Both passed (Test 47). Golden plans unchanged. Robot fix plan step 3 done. Next: step 4 (Opus).

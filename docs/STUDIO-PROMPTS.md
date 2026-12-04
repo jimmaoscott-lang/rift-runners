@@ -23,6 +23,64 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-84: Rail openings leave the random plans and get their own row (robot fix plan step 4)
+
+Status: ready
+Goes with: docs/BOT-FIX-PLAN.md step 4 (idea 17); docs/FABLE-CHECK.md R2; data in docs/balance-sweeps/2026-12-04-step4-openings.md
+
+Why: 65% of the robot's "random" plans start with one of three scripted Rail openings copied from Mr. Scott's own play. That makes "random plans win" measure his strategy, not a student trying things. Claude tested the change on a scratch copy of 3098c5c. With the openings out, random plans win drops 10 to 30 points on Normal, Hard and Expert of every Rail level (Skyreach Bridge Expert 24% to 2%). Taking them out of the search as well made the robot's best plan collapse on two Expert levels (Gloomfen W3-L1 Expert 100 wins to 40), so the openings stay in the search as extra starting plans. They are reported in their own row and never counted as random plans.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-84: take the three scripted Rail openings out of the robot's random plans and report them as their own row. Lab only. Do only this task. No game change.
+
+Files to change: src/balance/bot.ts, src/balance/labRunner.ts, src/balance/labTypes.ts, src/components/BalanceLabScreen.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/sim.ts, src/balance/labExtras.ts, src/balance/testPlans.ts, src/balance/bestKnownPlans.ts, the game engine, every level, tower and creature number, words, speech, audio, save data.
+
+1. Raise LAB_ROBOT_VERSION in labTypes.ts to 'v2.4 (S-84, Dec 4 2026)'.
+
+2. bot.ts, generateRandomGenesMrScott: add a last parameter opening: 'none' | 'a' | 'b' | 'c' = 'none'. Change the start of the "Mr. Scott's Openings" block from
+     if (hasRail) {
+       const openRoll = rng();
+   to
+     if (hasRail && opening !== 'none') {
+       const openRoll = opening === 'a' ? 0.1 : opening === 'b' ? 0.3 : 0.5;
+   Keep the three opening branches (a), (b) and (c) exactly as they are. With 'none' no random number is drawn for the opening.
+
+3. bot.ts, runBalanceBot, Phase 1: the random plan loop keeps calling generateRandomGenesMrScott with opening 'none'. Nothing else in that loop changes.
+
+4. bot.ts, runBalanceBot: right after the Phase 1 loop and before "candidates.sort", add the Rail openings set. Run it only when robotMode is 'mr_scott', the level's defenders include 'rail', and refineRounds is more than 0.
+   - Make a separate random stream: openingRng = createRng(((seed ^ 0x9e3779b9) >>> 0) || 3). Never use the main rng here.
+   - k = 0. For kind in the order 'a', 'b', 'c', make 20 plans each (60 in all): generateRandomGenesMrScott(openingRng, level, towerSpots, trailSpots, input.readingAccuracy, maxPlanWave, readMode, input.difficulty, input.dials, input.overrideStartCrystals, kind).
+   - Score each with evaluateGenes on the shared roll, with a new origin 'opening' (add 'opening' to the origin type). Push it into candidates so the search can start from it. Do not push it into allEvaluated or randomPlansEvaluated.
+   - Then k += 1 and play it once on its own roll: rollSeed = ((seed * 2654435761 + k * 3266489917 + 668265263) >>> 0) || k + 11, using runSimWithSeed with that plan's saveHeroPowers. Count wins per kind.
+   - Add to the report: railOpenings?: { wins: number; count: number; a: [number, number]; b: [number, number]; c: [number, number] } (each pair is wins, plans). Leave it undefined when the set did not run.
+   - Count the 120 extra sims in totalPlannedEvals so the progress bar still ends at 100%.
+
+5. labRunner.ts: copy report.railOpenings onto the cell result (new optional field railOpenings on LabCellResult in labTypes.ts). Cached reports carry it too.
+
+6. Text report (labTypes.ts), right after the Tap line, only on levels that have the Rail Turret, add one line built from each difficulty's target cell:
+   Rail openings  Easy 92 +-4 (a85 b90 c100) | Normal 75 +-6 (a90 b35 c100) | Hard ... | Expert ...
+   The first number is wins / count as a whole percent, the error bar is computeAnyPlanErrorBarPts(wins / count, count), and a, b, c are each opening's whole percent. Show "..." for a difficulty not run yet.
+   Screen (BalanceLabScreen.tsx): the same line under the Tap row, same style. At 1366 x 768 and 1093 x 614 nothing may run off the screen.
+
+7. Expected: random plans win falls a lot on every Rail level, so most Rail level cells will show as too hard. That is correct. Do not change any level, wave, health, crystal or target number because of it. Claude retunes every level once, later (robot fix plan step 7).
+
+8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-84: Rail openings out of the random plans, own row in the Lab (robot v2.4)." In BUILD.md add under Mr. Scott's decisions: "Dec 4: the robot's scripted Rail openings are no longer counted as random plans. They stay in the search as starting plans and print as their own Rail openings row (S-84)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Balance Lab, pick Skyreach Bridge, press Run: the header says Robot v2.4, and a "Rail openings" line shows under Tap.
+3. Random plans win on Skyreach Bridge Expert is now very low (about 2%) and the cell looks red. That is expected. Do not fix it.
+4. Thornwood Edge (W1-L1) shows the same numbers as before. World 1 has no Rail Turret.
+5. Sync after this prompt.
+
+CLAUDE TESTS AFTER: Lab at seed 101 matches docs/balance-sweeps/2026-12-04-step4-openings.md (W3-L3 any 86 / 31 / 15 / 2 on the main seed; Rail openings Expert 33 (a30 b0 c70); best plan Expert 100W). Worlds 1 and W2-L1 unchanged from 3098c5c, number for number. Golden plans check: 104 the same, 0 moved (no game change). Test plans check 18b may move (robot best plan changes); note it. Screen at both sizes.
+
+---
+
 ## S-82: Robot test plans 1 to 16 in the Balance Lab (robot fix plan step 3, part 1)
 
 Status: tested
