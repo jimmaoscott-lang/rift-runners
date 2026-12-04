@@ -6,6 +6,15 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (robot fix plan step 2 prompts, December 4, 2026, Opus)
+
+- Mr. Scott's label fix seen in his screenshot; not on GitHub yet (syncs with the batch).
+- His Skyreach Bridge Expert playtest: won first try, 17 of 20 Anchor; still easy. Logged; retune waits for step 7.
+- Prototyped step 2 on a scratch copy: best plan Anchor drops 4 to 26 points on fresh rolls; break-even 1.2 to 1.4x.
+- Wrote S-80 (version stamp, fresh-roll measures) and S-81 (error bars, extra seeds, any% everywhere, tap rows, screen).
+- Added golden_plans.ts (saved b046104 plans) and proto_step2.ts to tools/studio-tests.
+- Studio repo only read.
+
 ## Session (Test 45: S-77 to S-79, December 4, 2026, Sonnet)
 
 - S-77, S-78 and S-79 passed (Studio b046104). Saved Lab before and after the Rail limit. Added s77_buttons.py and s78_look.py.

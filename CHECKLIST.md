@@ -74,7 +74,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude wrote the robot fix plan (docs/BOT-FIX-PLAN.md) and step 1 as S-79, Rail field limit 3 (Dec 4)
   - [ ] Mr. Scott runs S-78 and syncs now; then S-77 and S-79 and syncs once; Claude tests the batch
   - [ ] Mr. Scott and his son play Skyreach Bridge Expert after S-79
-  - [ ] Robot fix plan steps 2 to 8 (docs/BOT-FIX-PLAN.md), then one retune of every level
+  - [x] Step 2 prototyped on scratch; S-80 and S-81 written; golden plans saved (Dec 4)
+  - [ ] Mr. Scott runs S-80, then S-81, syncs once; Claude tests (Sonnet) and runs golden_plans.ts check
+  - [ ] Robot fix plan steps 3 to 8 (docs/BOT-FIX-PLAN.md), then one retune of every level
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

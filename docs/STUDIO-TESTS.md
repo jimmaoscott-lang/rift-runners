@@ -4,6 +4,32 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Mr. Scott playtest and step 2 prep: Skyreach Bridge Expert after the Rail limit (December 4, 2026, Opus)
+
+No new Studio build on GitHub (still b046104). Mr. Scott's label fix (remove "Won't launch wave") was made directly in AI Studio and shows correctly in his screenshot; it reaches GitHub with the next sync.
+
+Playtest (screenshot, Builder Mode, playtest buttons): Skyreach Bridge Expert won on the first try, Rift Anchor 17 of 20 (85%) going into the Bonus Surge. Build: 3 Rail Turrets around the first bridge, Ember Cannons in the center, a Rift Crystal Launcher by the Rift. He says the level is still pretty easy. This agrees with the Lab: Expert ramp target about 80% Anchor, Lab Anchor 100. No retune now: the level is retuned once at BOT-FIX-PLAN step 7.
+
+Scratch prototype of step 2 (`tools/studio-tests/proto_step2.ts`, seed 101, 20 fresh rolls):
+
+| Cell | Best plan on Lab rolls | Best plan on fresh rolls | Old good plan | Good first try (90th pct random) | Break-even health | Kill share | Random plans win |
+|---|---|---|---|---|---|---|---|
+| W3-L3 Expert | 100W / 100A | 100W / 96A | 100W / 98A | 100W / 78A | 1.23x | 47% | 24 |
+| W2-L5 Normal | 100W / 89A | 95W / 63A | 100W / 80A | 95W / 66A | 1.21x | 54% | 54 |
+| W1-L3 Hard | 100W / 96A | 100W / 80A | 95W / 69A | 100W / 84A | 1.39x | 30% | 49 |
+
+- The best plan reads high on its own rolls, by 4 to 26 Anchor points. Today's Anchor grades are inflated.
+- Break-even 1.2 to 1.4x: the robot's best plans still win with 20 to 40% more creature health.
+- The 75th percentile of random plans loses W3-L3 Expert every time; the 90th percentile is a fair "good first try".
+- Extra cost per target cell about 2 seconds (Lab search about 8 seconds).
+- Golden plans saved for b046104 (`tools/studio-tests/golden_plans.ts`, `tools/studio-tests/golden_b046104.json`): best plan and good first try for every target cell, 20 fixed rolls each. Run `check` after every sync.
+
+Ranked problems:
+1. Best-plan Anchor is measured on the rolls it was picked on (high confidence). Fix: S-80 reports fresh rolls; grading switches at step 7.
+2. Skyreach Bridge Expert is easy for a strong player (high confidence; Mr. Scott and Lab agree). Waits for step 7.
+
+---
+
 ## Test 45: S-77, S-78 and S-79 synced (December 4, 2026, Sonnet)
 
 All three passed (Studio c50ffd4, 5090c74, b046104). Lint, build and check:audio pass (704 clips, 0 problem clips). No console errors in the Chrome runs apart from the expected offline ones. Tested on Skyreach Bridge at 1366 x 768 and 1093 x 614; W1-L1 was not run.

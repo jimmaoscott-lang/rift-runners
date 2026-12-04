@@ -4,6 +4,11 @@ Written December 3, 2026 by Claude (director). Sources: `docs/FABLE-RECOMMENDATI
 
 Goal (Mr. Scott): stop retuning every level. The robot sets every level's numbers, so the robot gets fixed first, then every level is retuned once.
 
+## Progress
+
+- Step 1: done (S-79, Test 45).
+- Step 2: S-80 and S-81 written Dec 4; golden plans tool (idea 48) done. Idea 47 (game vs Lab side by side) still needs a script in tools/studio-tests; Fable's harness is not in the repo.
+
 ## Rules for this work
 
 - Robot changes and game changes go in separate prompts and separate syncs, so any number that moves has one cause (lesson of Test 42).

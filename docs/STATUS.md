@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 4, 2026. Keep this to one page. Replace old facts instead of adding to them.
+Updated December 4, 2026 (afternoon). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -40,6 +40,7 @@ Updated December 4, 2026. Keep this to one page. Replace old facts instead of ad
 - Dec 3: robot fix plan written (docs/BOT-FIX-PLAN.md, with docs/TEST-PLANS.md). Order: Rail limit, Lab reporting, test plans, remove Rail openings, robot habits, health spread, then one retune of every level.
 - Dec 4: Mr. Scott chose the Rail limit. S-76 cancelled; S-79 written (Rail Turrets limited to 3 on the field, step 1 of the robot fix plan). Last prompt run and synced: S-73 (Studio 7204e09).
 - Dec 4: S-77, S-78 and S-79 passed (Test 45). Mr. Scott and his son play Skyreach Bridge Expert next. Then robot fix plan step 2 (Lab reports). Level retune waits for step 7.
+- Dec 4 (later): Mr. Scott won Skyreach Bridge Expert first try with 17 of 20 Anchor after the Rail limit; still easy (retune at step 7). His "Won't launch wave" label fix works in AI Studio and syncs with the next batch. Step 2 written: S-80 then S-81 (Lab only). Golden plans saved for b046104.
 - Later: W3-L4 Mistveil Gorge (Opus). Its camo creatures cannot be seen by Rails without a Sentinel Lens, a natural check on Rail walls.
 
 ## Coming up

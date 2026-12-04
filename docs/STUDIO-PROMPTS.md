@@ -23,6 +23,112 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-80: Lab robot version stamp and truer numbers for target cells (robot fix plan step 2, part 1)
+
+Status: ready
+Goes with: docs/BOT-FIX-PLAN.md step 2 (ideas 4, 5, 10, 11, 13, 14, 16, 45); docs/FABLE-RECOMMENDATIONS.md R5, R7, R9
+
+Why: The Lab picks its best plan on the same five word rolls it then reports, so the best plan reads high. Claude tried it on a scratch copy (seed 101): on 20 fresh rolls the best plan's Anchor drops from 89 to 63 on W2-L5 Normal, 96 to 80 on W1-L3 Hard, and 100 to 96 on Skyreach Bridge Expert. The "good plan" today is mostly a refined copy of the best plan. This prompt adds new report lines only. Every number the Lab prints today, every grade and every suggestion stays exactly the same, so nothing is retuned until step 7. Run time goes up about 2 to 3 seconds per target cell.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-80: give the Balance Lab a robot version stamp and add new measures for each target cell. Lab only. Do only this task. No game change.
+
+Files to change: src/balance/bot.ts (one new field in the returned report, nothing else), src/balance/labTypes.ts, src/balance/labRunner.ts, a new file src/balance/labExtras.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/sim.ts, the game engine, every level, defender and creature number, the robot's plan writing, search, refining and scoring, MAIN_RANDOM_PLANS and the other run sizes, every existing number, grade, marker and suggestion the Lab prints today, the Lab screen layout (S-81 does the screen), words, speech, audio, save data.
+
+Most important rule: every number the Lab prints today must come out exactly the same as before this task, at the same seed. The new measures use their own word-roll seeds and never touch the robot's random number generator.
+
+1. Version stamp. In labTypes.ts add:
+   export const LAB_ROBOT_VERSION = 'v2 (S-80, Dec 4 2026)';
+   Print it as the second line of the copied results: "Robot version: v2 (S-80, Dec 4 2026)". Older results had no stamp; treat them as v1.
+   In BUILD.md add the rule: "Any prompt that changes how the Lab robot plans, buys, places or measures raises LAB_ROBOT_VERSION. Numbers from different robot versions are never compared."
+
+2. bot.ts: add one field to BotSearchReport, randomPlansEvaluated: EvaluatedPlan[], holding the 200 random plans in the order they were made (the same objects already pushed to allEvaluated with origin 'random'). Return it. Change nothing else in bot.ts.
+
+3. New file src/balance/labExtras.ts with export function computeTargetCellExtras(level, difficulty, readingAccuracy, report, cellSeed, dials). It runs only for target cells. Every sim run uses simulateBattle with the same options the robot uses for a "Plays like Mr. Scott" run: dt 0.05, readMode 'speak', playBonusSurge false, maxWaves 25, strictBuildOrder false, validatePlacement true, useHeroPowers true, buyDuringWaves true, spendLeftoverCrystals true, preservePlanOrder true, saveHeroPowersForFinal set from that plan's saveHeroPowers, plus the run's dials.
+   a. Fresh rolls: 20 word-roll seeds the search never used. Seed i (i = 0 to 19) is ((cellSeed * 40503 + (i + 1) * 2654435761 + 12345) >>> 0) || (i + 99).
+   b. Best plan on fresh rolls: run report.optimal.plan on all 20 fresh rolls. Record win rate, average Anchor percent, average Anchor lost in each wave (by wave number), how many rolls were lost and on which wave (the last wave in that roll's waves list; call it "Final" when isFinalWave is true), average finalCrystals (unspent crystals at the end), average totalWavesRun, and the number of towers in the plan.
+   c. Good first try (replaces nothing; new line): sort report.randomPlansEvaluated by score from low to high and take the plan at index Math.floor(0.9 * (count - 1)), the 90th percentile of the robot's first tries. Run it on the same 20 fresh rolls and record the same numbers as b.
+   d. Kill share for the best plan: over its 20 fresh rolls, add up crystalsFromKills plus crystalsFromWaveBonus, and crystalsFromReading plus crystalsFromLocks, from every wave record. Kill share = kills part / (kills part + reading part), as a whole percent.
+   e. Break-even health for the best plan: the creature health scale where the best plan wins half its rolls. Use the first 8 fresh rolls and overrideBalanceScale. Start with lo = 0.5 x today's balance for this difficulty and hi = 3 x today's balance. If the plan wins fewer than 4 of 8 at lo, report "under 0.50x". If it wins 4 or more of 8 at hi, report "over 3.00x". Otherwise repeat 7 times: mid = (lo + hi) / 2; if it wins 4 or more of 8 at mid, lo = mid, else hi = mid. Report ((lo + hi) / 2) / today's balance with 2 decimals, for example "1.23x". Above 1 means the best plan still has room; 1.00x means it just barely wins.
+   f. Waves needed to finish: from report.randomPlansEvaluated (their stored result), for the plans that won: average totalWavesRun (1 decimal) and the longest. Also count random plans whose outcome is 'max_waves' or 'wave_timeout' (they never finished).
+
+4. labTypes.ts: add an optional field extras to LabCellResult holding these numbers. labRunner.ts: call computeTargetCellExtras for each target cell right after buildLabCell, with that cell's seed, and attach the result. Do not call it for the 12 non-target cells or for suggestion probes. Count its sim runs in the progress bar (about 160 per target cell).
+
+5. In formatLabResultsPlainText, after each level's four target detail lines, add one block per target cell, exactly in this form (numbers are examples):
+  Normal checks (Robot v2, 20 fresh rolls):
+    Best plan 95W / 63A (on Lab rolls 100W / 89A), 6 towers, break-even health 1.21x
+    Good first try (90th pct random plan) 95W / 66A, 6 towers
+    Best plan Anchor lost per wave: 0 0 0 1.2 0 3.5 4.0 | lost rolls: none
+    Kill share 54% | unspent crystals at the end: best 1486, good first try 1167
+    Random plans that won: 7.9 waves on average, 12 longest | never finished: 0 of 200
+   Round Anchor lost per wave to 1 decimal and print 0 as "0". For lost rolls write each wave and count, for example "Final x20" or "4 x2, Final x1".
+
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-80: Lab robot v2 stamp; fresh-roll best plan, good first try, break-even health, Anchor per wave, kill share, unspent crystals, waves to finish (report lines only)." In BUILD.md Mr. Scott's decisions add: "Lab robot fix plan step 2 (Dec 4, S-80 and S-81): new Lab measures are report lines only until Claude's one retune pass (step 7)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Builder Mode, Balance Lab, run Skyreach Bridge only, press Copy results: the second line says "Robot version: v2 (S-80, Dec 4 2026)", and each difficulty has a "checks" block of five lines.
+3. Sync after S-81 (one sync for the batch).
+
+CLAUDE TESTS AFTER:
+- Every old number in the copied results matches the pre-S-80 build (b046104) at seed 101 for W1-L1, W3-L3 and one World 2 level, character for character apart from the new lines.
+- The new numbers match Claude's scratch prototype (`tools/studio-tests/proto_step2.ts`) for the same cells.
+- Full Lab run time grows by no more than about 15%.
+
+---
+
+## S-81: Lab error bars, extra seeds near a band edge, random plans win in every cell, tap reader rows, and the screen (robot fix plan step 2, part 2)
+
+Status: ready (run after S-80)
+Goes with: docs/BOT-FIX-PLAN.md step 2 (ideas 12, 39, 41); docs/FABLE-RECOMMENDATIONS.md R5, R7
+
+Why: One Lab seed is good to about 5 to 7 points on "random plans win" (Fable, 24 seeds), and the Expert green band is only 4 points either way, so one run cannot place an Expert cell. Mr. Scott often tests with every word right on the first try, a 100% reader; the Lab already runs that reader in its "Starts at 100%" column but does not print random plans win there. Tap readers earn less per word than speakers, and the Lab never shows them. The new lines from S-80 also need to be readable on the Lab screen.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-81: add error bars and automatic extra seeds to "random plans win", show random plans win in every cell, add optional tap reader rows, and show the S-80 checks on the Lab screen. Lab only. Do only this task. No game change. S-80 must be built first.
+
+Files to change: src/balance/labTypes.ts, src/balance/labRunner.ts, src/balance/labExtras.ts, src/balance/labWorker.ts (pass the new option), src/components/BalanceLabScreen.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/bot.ts, src/balance/sim.ts, the game engine, every level, defender and creature number, the robot's planning and search, the suggestion probes, words, speech, audio, save data, and how Lab Anchor (the W / A numbers) and its ramp grade are worked out.
+
+1. Raise LAB_ROBOT_VERSION to 'v2.1 (S-81, Dec 4 2026)'.
+
+2. Error bar on random plans win, target cells only. With p = random plans win as a fraction and n = number of random plans counted (200 per seed), the error bar is 2 x the square root of (p x (1 - p) / n), in points, rounded to a whole number, with a smallest value of 1. Print it as "any 24% +-6".
+
+3. Extra seeds near a band edge, target cells only. After a target cell finishes, find the edges of its green band for random plans win (target minus greenTolerance and target plus greenTolerance, from ANY_PLAN_WIN_TARGETS). If either edge lies inside the error bar (from p - bar to p + bar), run the robot again for this cell with 3 more Lab seeds: the same cell seed rule with the base seed plus 1000, 2000 and 3000. Count random plans win over all 4 runs together (800 plans) and work out a new error bar. If an edge is still inside it, add 4 more seeds (base plus 4000 to 7000), so 8 in all, and stop there. Only random plans win, its error bar and its any-plan grade use the pooled number. Lab Anchor, W, the ramp grade, the S-80 checks and the suggestions still come from the first seed only. Print the seed count after the bar when more than 1 seed was used: "any 22% +-3 (4 seeds)".
+
+4. Random plans win in every cell. Non-target cells print it too, with no grade and no error bar: "100W / 96A any 88%". This shows the fluent reader (the Starts at 100% column) for Normal and Hard, which is how Mr. Scott often tests.
+
+5. Tap reader rows (optional). Add a checkbox to the Lab controls, off by default: "Extra rows: tap reader (slower)". When on, each level runs its four target cells again with readMode 'tap' (tap-only pay for every word) and prints one more row under the grid, in this form:
+   Tap     Easy any 85% +-5 | Normal any 51% +-7 | Hard any 38% +-7 | Expert any 12% +-5
+   Tap rows use the same cell seeds as the speak rows, no extra seeds, no grades, no suggestions. bot.ts already accepts readMode.
+
+6. Lab screen. Under each level's grid, show the S-80 checks block for each difficulty in a small monospace box that can be opened and closed, closed by default, titled "Checks (Robot v2.1)". Show the robot version in the Lab header next to "Builder Mode only". At 1366 x 768 and 1093 x 614 nothing may run off the screen; long lines wrap.
+
+7. In BUILD.md add: "Lab random plans win carries an error bar; the Lab adds seeds (up to 8) when a band edge is inside it (S-81)."
+
+8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-81: Lab error bars, extra seeds near band edges, random plans win in every cell, optional tap rows, checks on the Lab screen."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Balance Lab, Skyreach Bridge: the header shows the robot version; target cells show "any NN% +-N"; the 100% column shows "any NN%"; opening "Checks (Robot v2.1)" shows five lines per difficulty. Mr. Scott says whether he can read it.
+3. Tick "Extra rows: tap reader", run Skyreach Bridge again: a Tap row appears under the grid.
+4. Sync now (end of batch).
+
+CLAUDE TESTS AFTER:
+- Lab Anchor, W, ramp grades and suggestions match S-80 at seed 101; pooled random plans win matches Claude's own 4 or 8 seed runs (`diag2.ts`).
+- Error bar math checked by hand on three cells.
+- Tap row numbers match `proto_step2.ts LEVEL DIFF 101 ACC tap` style runs.
+- Screen at 1366 x 768 and 1093 x 614.
+
+---
+
 ## S-79: Rail Turrets limited to 3 on the field (replaces S-76)
 
 Status: tested (Test 45, Studio b046104)
