@@ -84,7 +84,7 @@ CLAUDE TESTS AFTER:
 
 ## S-81: Lab error bars, extra seeds near a band edge, random plans win in every cell, tap reader rows, and the screen (robot fix plan step 2, part 2)
 
-Status: ready (run after S-80)
+Status: built (Dec 4, not synced). Claude checked Mr. Scott's Skyreach Bridge screenshot: all 8 error bars match the formula; extra seeds fired for Normal (4) and Expert (8) only, as the edge rule says; Tap row and Checks box present.
 Goes with: docs/BOT-FIX-PLAN.md step 2 (ideas 12, 39, 41); docs/FABLE-RECOMMENDATIONS.md R5, R7
 
 Why: One Lab seed is good to about 5 to 7 points on "random plans win" (Fable, 24 seeds), and the Expert green band is only 4 points either way, so one run cannot place an Expert cell. Mr. Scott often tests with every word right on the first try, a 100% reader; the Lab already runs that reader in its "Starts at 100%" column but does not print random plans win there. Tap readers earn less per word than speakers, and the Lab never shows them. The new lines from S-80 also need to be readable on the Lab screen.

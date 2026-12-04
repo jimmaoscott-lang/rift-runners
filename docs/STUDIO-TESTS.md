@@ -26,6 +26,8 @@ Scratch prototype of step 2 (`tools/studio-tests/proto_step2.ts`, seed 101, 20 f
 
 S-80 early check (Mr. Scott's pasted Skyreach Bridge results, before sync): version line present; every checks number matches the prototype. Normal shows the robot's "best plan" (65W / 58A, break-even 1.04x) doing worse than its good first try (100W / 94A): the search ranks plans on one roll. Feeds step 5.
 
+S-81 early check (screenshot, before sync): error bars correct on all 8 numbers; pooled Normal 60% +-3 (4 seeds), Expert 23% +-2 (8 seeds), both green. Tap readers: Easy 88, Normal 50, Hard 38, Expert 16 (speak 91, 56, 48, 24). Tap readers win Expert about a third less often; note for step 7.
+
 Ranked problems:
 1. Best-plan Anchor is measured on the rolls it was picked on (high confidence). Fix: S-80 reports fresh rolls; grading switches at step 7.
 2. Skyreach Bridge Expert is easy for a strong player (high confidence; Mr. Scott and Lab agree). Waits for step 7.
