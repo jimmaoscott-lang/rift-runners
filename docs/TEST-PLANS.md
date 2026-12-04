@@ -33,6 +33,7 @@ E, N, H, X = Easy, Normal, Hard, Expert.
 | 18 | Leave one out | Best plan with one tower type banned, once per type | Still wins every difficulty. |
 | 19 | Newest only | Only the towers new to this level | Cannot win H, X alone. |
 | 20 | Old favorites | Only towers from earlier worlds | Loses H, X. |
+| 21 | Best known plan | The strongest plan anyone has found for the level (robot, Mr. Scott or his son), saved in a file. When a stronger plan is found, it replaces the old one. Starts with Fable's six hand-placed Piercing Rails on Skyreach Bridge. | The robot's best plan is at least this strong on every level. |
 
 ## C. Settings every plan runs with
 

@@ -1,6 +1,6 @@
 # Plan to fix the Lab robot (battle bot)
 
-Written December 3, 2026 by Claude (director). Sources: `docs/FABLE-RECOMMENDATIONS.md` (R2, R5, R7), Fable's battle bot ideas note (66 ideas, given in chat by Mr. Scott), `docs/FABLE-CHECK.md`, and `docs/TEST-PLANS.md` (our 20 test plans, which replace Fable's 5 to 6 named plans).
+Written December 3, 2026 by Claude (director). Sources: `docs/FABLE-RECOMMENDATIONS.md` (R2, R5, R7), Fable's battle bot ideas note (66 ideas, given in chat by Mr. Scott), `docs/FABLE-CHECK.md`, and `docs/TEST-PLANS.md` (our 21 test plans, which replace Fable's 5 to 6 named plans).
 
 Goal (Mr. Scott): stop retuning every level. The robot sets every level's numbers, so the robot gets fixed first, then every level is retuned once.
 
@@ -17,7 +17,7 @@ Goal (Mr. Scott): stop retuning every level. The robot sets every level's number
 |---|---|---|---|
 | 1 | Rail limit of 3 on the field (replaces S-76) | Game, 1 prompt | Mr. Scott and son play Skyreach Bridge Expert |
 | 2 | Lab reports the truth: version stamp, break-even health, Anchor lost per wave, unspent crystals, kill share, error bars with extra seeds near a band edge, fresh rolls for best and good plans, a better good plan, fluent-reader and tap-pay rows, waves needed to finish | Lab only, 2 prompts | Mr. Scott opens the Lab and says whether the report is readable |
-| 3 | Our 20 test plans and their pass or fail checks (`docs/TEST-PLANS.md`), plus the monoculture, dead tower and must-have alarms | Lab only, 2 prompts | Mr. Scott reads one level's pass or fail list |
+| 3 | Our 21 test plans and their pass or fail checks (`docs/TEST-PLANS.md`), plus the monoculture, dead tower and must-have alarms | Lab only, 2 prompts | Mr. Scott reads one level's pass or fail list |
 | 4 | Take the three scripted Rail openings out of the random plans; report them as their own row | Lab only, 1 prompt | None |
 | 5 | Better robot habits, tested first in scratch: counters worked out from the game's own damage code (drop the hand lists and the Rail and Acid bonus), finish one tower before the next, slows just ahead of damage, kill zone first, search picks specialties and targeting, about 100 placement spots, search starts from the test plans, keep the best plan of each style | Lab only, 2 to 3 prompts | None |
 | 6 | Small random spread in creature health (about 8% either way), game and Lab together | Game, 1 prompt | Play one level per world |
@@ -44,7 +44,7 @@ Piles: **Now** (in steps 1 to 4), **Test first** (step 5 or 6, scratch test befo
 
 | # | Idea | Pile | Reason |
 |---|---|---|---|
-| 1 | Plan ladder | Skip | Replaced by our 20 test plans |
+| 1 | Plan ladder | Skip | Replaced by our 21 test plans; the best known plan is plan 21 |
 | 2 | Student personas | Skip | Covered by our test plans (build only, tall, one tower, newest only) |
 | 3 | Tries to a first win | Test first | Useful, but the learner needs its own rules; try in scratch |
 | 4 | Break-even health as main number | Now | Moves smoothly where win or lose jumps |
