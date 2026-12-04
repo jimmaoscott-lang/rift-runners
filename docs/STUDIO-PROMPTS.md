@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-82: Robot test plans 1 to 16 in the Balance Lab (robot fix plan step 3, part 1)
 
-Status: ready
+Status: tested
 Goes with: docs/BOT-FIX-PLAN.md step 3; docs/TEST-PLANS.md plans 1 to 16
 
 Why: Today a level is judged mostly by the robot's own random plans. Fixed plans show whether a level rewards good strategy and punishes bad strategy. Claude built and ran a working draft on a scratch copy; it takes about 20 to 40 seconds a level.
@@ -67,7 +67,7 @@ CLAUDE TESTS AFTER: W1-L1, W2-L3 and W3-L3 lines match testPlans_proto.ts (docs/
 
 ## S-83: Tower checks and alarms (robot fix plan step 3, part 2)
 
-Status: ready
+Status: tested
 Goes with: docs/BOT-FIX-PLAN.md step 3 (ideas 6 to 9, 66); docs/TEST-PLANS.md checks 17 to 21
 
 Why: These checks show when one tower is too strong, never needed, or required to win. Claude's draft already found two real cases: Archers alone win Thornwood Edge (W1-L1) Expert, and on Skyreach Bridge Normal and Hard the robot's best plan wins no rolls once its Rail Turrets are swapped out.

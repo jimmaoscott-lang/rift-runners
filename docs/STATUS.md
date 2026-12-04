@@ -22,11 +22,9 @@ Updated December 4, 2026 (afternoon). Keep this to one page. Replace old facts i
 - Dec 3: the S-71 robot rule shifted older Lab numbers (Claude's wording). Fix: S-72. W3-L3 waves designed on the robot: S-73.
 
 ## Do next
-1. Mr. Scott runs S-82, then S-83, in AI Studio and syncs once.
-2. Claude tests both (Sonnet) and runs golden_plans.ts check.
-3. Then robot fix plan step 4, take the scripted Rail openings out of the random plans (Opus).
-4. The Expert hero power item is on hold (Mr. Scott, Dec 2).
-5. Mr. Scott emails IT (if not sent yet): the four addresses in `CHECKLIST.md`, a student login, a student Chromebook.
+1. Robot fix plan step 4: take the scripted Rail openings out of the random plans (Opus).
+2. The Expert hero power item is on hold (Mr. Scott, Dec 2).
+3. Mr. Scott emails IT (if not sent yet): the four addresses in `CHECKLIST.md`, a student login, a student Chromebook.
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
@@ -43,6 +41,7 @@ Updated December 4, 2026 (afternoon). Keep this to one page. Replace old facts i
 - Later: W3-L4 Mistveil Gorge (Opus). Its camo creatures cannot be seen by Rails without a Sentinel Lens, a natural check on Rail walls.
 
 - Dec 4: S-80 and S-81 passed (Test 46, Studio cb9f99c); golden plans unchanged. Step 3 written: S-82 and S-83 (Lab only).
+- Dec 4: S-82 and S-83 passed (Test 47, Studio 3098c5c); golden plans 104 same, 0 moved. Step 3 done. Skyreach Bridge alarms: Rail Turret required on Hard; Spike Pit and Rift Crystal Launcher unused.
 
 ## Coming up
 - Expert hero power work (on hold).

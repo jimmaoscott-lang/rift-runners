@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 47: S-82 and S-83, test plans and tower alarms (December 4, 2026)
+
+Both passed (Studio 3098c5c). Lint, build and check:audio pass (704 clips, 0 problem clips). Only Lab files changed.
+
+- Plans 1 to 16 (W1-L1, W2-L3, W3-L3): 187 of 188 draft lines match. The one difference is W2-L3 Hard plan 6: Studio says FAIL, the draft said PASS. Studio is right. The draft judged plan 6 before plan 7 had run.
+- Checks 17 to 20: all 80 lines match.
+- Alarms worked from the check lines: W1-L1 Archer too strong alone (Hard, Expert) and required (Easy, Normal, Hard). W2-L3 Rail required on Hard, Spike Pit unused. W3-L3 Rail required on Hard, Spike Pit and Rift Crystal Launcher unused. Mr. Scott's W3-L3 alarms match.
+- Old Run, W3-L3 seed 101, compared with cb9f99c: only the robot version text differs.
+- Screen, W3-L3: Stop works, Copy test plans matches the headless text, nothing off screen at 1366 x 768 or 1093 x 614, no page errors. The run took about 80 s.
+- Golden plans check against b046104: 104 plans the same, 0 moved.
+
+Ranked problems:
+1. W3-L3 Hard needs the Rail Turret: the robot's best plan wins 8 of 8 with it and 0 of 8 without (high confidence in the Lab, not checked by a person). Judge at steps 5 and 7.
+2. The Rift Crystal Launcher, the new tower on W3-L3, is in no winning plan on Normal, Hard or Expert (medium confidence: few fixed plans use it and the robot may play it poorly). Look at step 5.
+
+Not tested: audio, real mic, speech worker.
+
+---
+
 ## Test 46: S-80 and S-81, Lab robot v2.1 (December 4, 2026)
 
 Both passed (Studio cb9f99c). Lint, build and check:audio pass (704 clips, 0 problem clips).

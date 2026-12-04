@@ -6,6 +6,10 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## December 4, 2026: S-82 and S-83 tested (Sonnet)
+
+Both passed (Test 47). Golden plans unchanged. Robot fix plan step 3 done. Next: step 4 (Opus).
+
 ## Session (Test 46 and step 3 prompts, December 4, 2026)
 
 - S-80 and S-81 passed (Studio cb9f99c). Golden plans: 104 same, 0 moved.

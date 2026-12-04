@@ -77,7 +77,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Step 2 prototyped on scratch; S-80 and S-81 written; golden plans saved (Dec 4)
   - [x] S-80 and S-81 passed; golden plans 0 moved (Test 46)
   - [x] Claude drafted the test plans and wrote S-82 and S-83 (step 3, Dec 4)
-  - [ ] Mr. Scott runs S-82, then S-83, and syncs once; Claude tests (Sonnet)
+  - [x] Mr. Scott ran S-82 and S-83 and synced; Claude tested both (Test 47, Dec 4)
   - [ ] Robot fix plan steps 3 to 8 (docs/BOT-FIX-PLAN.md), then one retune of every level
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
