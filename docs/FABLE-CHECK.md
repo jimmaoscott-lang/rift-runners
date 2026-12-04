@@ -40,3 +40,10 @@ Fable's numbers for the same rows: 26 or 27, then 24, then 2. My two-seed number
 
 - I did not rerun the game-vs-Lab comparison (R3) or any of R4 to R13.
 - I did not test the limit on other levels. Fable's table shows 7 of 28 level-and-difficulty cells moving 10 points or more, so the prompt needs a retune pass afterward.
+
+## Decisions for Mr. Scott
+
+1. Drop S-76 and limit Rail Turrets to 3 on the field? (Claude recommends yes.)
+2. Skyreach Bridge Expert: keep about 25% of random plans winning (a strong player stays comfortable), or raise health until a strong player loses real Anchor (Fable's choice B)?
+3. Kills now pay about as much as reading in World 3. Keep it that way, or cut kill pay so reading stays the main income?
+4. Give the Rift Crystal Launcher a job the Frost Totem cannot do? (Its idea can wait.)
