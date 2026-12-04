@@ -23,6 +23,50 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-79: Rail Turrets limited to 3 on the field (replaces S-76)
+
+Status: ready (independent of S-77 and S-78)
+Goes with: docs/BOT-FIX-PLAN.md step 1; docs/FABLE-CHECK.md R1 (Mr. Scott Dec 4: drop S-76, limit Rails to 3)
+
+Why: Every winning robot plan leans on 3 to 5 Piercing Rails, and six Rails alone win Skyreach Bridge Expert. Fable and Claude both found that a field limit of 3 ends the Rail wall with one number, using a rule students already know from Golems and Spike Pits. S-76 weakened the shot and raised the price, but once health was lowered to fix it the best plans held 4 Rails again. The game and the Lab robot read the same limit list, so they stay in step. Lab (Skyreach Bridge Expert, health 0.35, seeds 101 and 202): random plans win 22% (today 24%), best plan 100% wins, 100% Anchor. Level health does not change here; every level is retuned once after the robot is fixed (BOT-FIX-PLAN step 7).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-79: limit Rail Turrets to 3 on the field at a time, the same way Stone Golems and Spike Pits are limited to 2. Do only this task. S-76 (the Rail trial) is cancelled: do not build any part of it.
+
+Files to change: src/balance/sim.ts (DEFENDER_FIELD_LIMITS only), src/game/CanvasBattleEngine.ts (getDefenderLimitToast only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/bot.ts (it already reads DEFENDER_FIELD_LIMITS through canAddDefenderType), every number in DEFENDERS.rail (cost, upgrade costs, damage, range, rate, pierceCount, armorPierce, armorShred), the Golem and Spike Pit limits, every other defender and creature, every level's waves and balance numbers, Rail card text in level1.ts and ellSpanish.ts, words, speech, audio, the tutorial, the victory finish, save data, EXPERT_CEILING.
+
+1. In src/balance/sim.ts, change DEFENDER_FIELD_LIMITS to:
+   golem: 2,
+   spike: 2,
+   rail: 3,
+   Nothing else in sim.ts changes.
+2. In CanvasBattleEngine.ts getDefenderLimitToast, add a line for the Rail next to the Golem and Spike Pit lines:
+   if (type === 'rail') {
+     return 'You can have 3 Rail Turrets at a time. Sell one to move it.';
+   }
+   The engine already blocks the build and shows this toast when the limit is reached. Do not add any other new rule.
+3. Selling a Rail Turret frees its spot, so a new one can be built right after (same as Golems today).
+4. In BUILD.md, change the line "At most 2 Golems and 2 Spike Pits; no trail defenders in the first quarter of the trail. (Nov 28)" to:
+   "At most 2 Golems, 2 Spike Pits and 3 Rail Turrets; no trail defenders in the first quarter of the trail. (Nov 28; Rail limit Dec 4, S-79)"
+   In Mr. Scott's decisions, add: "Rail Turret field limit 3 (Mr. Scott, Dec 4, S-79): replaces the S-76 Rail trial, which is cancelled. Game and Balance Lab share DEFENDER_FIELD_LIMITS. Level health is not changed here; Claude retunes every level once after the Lab robot is fixed."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-79: Rail Turrets limited to 3 on the field (S-76 cancelled)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Skyreach Bridge Expert: the 4th Rail Turret will not build, and the toast reads "You can have 3 Rail Turrets at a time. Sell one to move it."
+3. Sell a Rail, and a new one builds.
+4. Golems and Spike Pits still stop at 2.
+5. Mr. Scott and his son play Skyreach Bridge Expert and say how it feels.
+6. Synced to GitHub (end of batch).
+
+CLAUDE TESTS AFTER: diff touches only the four files; rail_stack.ts PLANS=wall6 refuses the 4th Rail and logs "Field limit reached for rail (max 3)"; diag2.ts W3-L3 Expert 0.35, seeds 101 and 202, random plans near 22% (FABLE-CHECK.md); allcells.ts W2-L2 to W3-L3 before and after, saved for the step 7 retune (about 7 cells may move 10 points or more, expected).
+
+---
+
 ## S-78: Fire Foam Tower becomes the Rift Crystal Launcher (same numbers, new look)
 
 Status: ready (replaces S-74 and S-75)
@@ -209,7 +253,7 @@ CLAUDE TESTS AFTER: engine and sim foamAge and burn start match line for line; s
 
 ## S-76: Rail Turret trial on Skyreach Bridge Expert (pierce weakens, each extra Rail costs more)
 
-Status: on hold (Mr. Scott, Dec 3: wait for the Fable review)
+Status: cancelled (replaced by S-79, Rail field limit 3; Mr. Scott Dec 4)
 Goes with: Mr. Scott playtest Dec 3 (Rail stack "massacres everything" on Expert); docs/balance-sweeps/2026-12-03-rail-foam.md
 
 Why: Claude tested a Rail wall on the Lab robot before changing anything. With today's numbers, six Piercing Rails and nothing else win Skyreach Bridge Expert every time. The piercing is the whole trick: with no pierce, the same wall loses by Wave 4. A higher price alone does not stop it (even 80 more per Rail, the wall still wins every time). Both ideas together do. This is a trial on Skyreach Bridge Expert only, because the whole game leans on the Piercing Rail: making the change everywhere dropped every Expert level with Rails far below target, and World 3 Level 1 Expert became unwinnable. If it feels right, Claude retunes it for every Expert level later.

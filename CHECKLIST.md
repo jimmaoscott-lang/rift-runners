@@ -69,9 +69,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude designed W3-L3 waves on the robot over 8 rolls (Dec 3) and wrote S-72 (robot fast-pack fix) and S-73 (waves and balance)
   - [x] Mr. Scott ran S-72 and S-73 and synced; both passed (Test 43, Dec 3)
   - [x] Claude tested the Rail stack on the robot and wrote S-74, S-75, S-76 (Dec 3, Test 44)
-  - [ ] Mr. Scott runs S-74, S-75, S-76, syncs once; Claude tests the batch
-  - [ ] Fable review of the battle simulator (docs/FABLE-REVIEW.md); Claude reads docs/FABLE-RECOMMENDATIONS.md before any more balancing
-  - [ ] Mr. Scott and his son play Expert after S-76; if the Rail trial feels right, Claude retunes it for every Expert level with Rails
+  - [x] S-74 and S-75 cancelled (replaced by S-78); S-76 cancelled (replaced by S-79) (Dec 3 and 4)
+  - [x] Fable review of the battle simulator in and checked (docs/FABLE-RECOMMENDATIONS.md, docs/FABLE-CHECK.md, Dec 3)
+  - [x] Claude wrote the robot fix plan (docs/BOT-FIX-PLAN.md) and step 1 as S-79, Rail field limit 3 (Dec 4)
+  - [ ] Mr. Scott runs S-78 and syncs now; then S-77 and S-79 and syncs once; Claude tests the batch
+  - [ ] Mr. Scott and his son play Skyreach Bridge Expert after S-79
+  - [ ] Robot fix plan steps 2 to 8 (docs/BOT-FIX-PLAN.md), then one retune of every level
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

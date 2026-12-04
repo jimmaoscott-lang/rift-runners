@@ -77,3 +77,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - Free Placement is in every level (Dec 3). No text may call it a World 3 unlock or reward (S-66).
 - World 3 Level 3 (Skyreach Bridge) word list is Claude's (Dec 3, S-65): locks u_e (both /yoo/ and /oo/; /oo/ words set vowelSound 'u_e_oo') and e_e, with six review words that have no lock. Do not change it without Claude. Until its own map is built it borrows the Stonewatch Pass map.
 - World 3 plan approved (Mr. Scott, Dec 2; docs/WORLD3-PLAN.md): Stonewatch Pass gets the Acid Sprayer, Crag Troll and Granite Shellback; Level 3 the Fire Foam Tower; Level 4 camo creatures and the Sentinel Lens; Level 5 the Flak Cannon; the World 3 boss level a Flamethrower. Run the prompts only when Mr. Scott names them.
+- Rail Turrets are limited to 3 on the field, like Golems and Spike Pits at 2 (Mr. Scott, Dec 4, S-79). The S-76 Rail trial is cancelled.

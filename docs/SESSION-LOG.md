@@ -6,6 +6,13 @@ Newest entry at the top. Each session adds one entry.
 
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
+## Session (Robot fix step 1, December 4, 2026, Opus)
+
+- Read docs/BOT-FIX-PLAN.md and docs/FABLE-CHECK.md. Mr. Scott chose the Rail limit: S-76 cancelled.
+- Wrote S-79: Rail Turrets limited to 3 on the field (one entry in DEFENDER_FIELD_LIMITS, plus a Rail toast). Checked the Studio code at 7204e09: the engine and the robot already read that list.
+- Last prompt run and synced: S-73. S-77 and S-78 are still ready; run order S-78 (sync now), then S-77 and S-79.
+- Studio repo only read.
+
 ## Session (Test 44: Rail stack and foam look, December 3, 2026, Opus)
 
 - Tested the Rail wall on the Lab robot before changing numbers (rail_stack.ts, allcells_rail.ts, diag2_rail.ts, rail_knobs.py on a scratch copy). Pierce is the trick; cost alone fails; pierce weakening plus a Rail price step works. Game-wide it breaks every Expert level with Rails, so S-76 is a Skyreach Bridge Expert trial.
