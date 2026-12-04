@@ -23,6 +23,62 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-78: Fire Foam Tower becomes the Rift Crystal Launcher (same numbers, new look)
+
+Status: ready (replaces S-74 and S-75)
+Goes with: Mr. Scott Dec 3: the foam coat looked like a hat; he chose the Rift Crystal Launcher
+
+Why: The foam idea is not reading well on screen. Mr. Scott chose a new tower theme with the same job: shards grow rift crystals on a creature's legs and back, weighing it down after it walks away (the foam slow), Ember Crystals glow red-hot and burn (Wildfire), and Crystal Bloom bursts over a crowd (Mega Splatter). Every number and rule stays, and the code name 'foam' stays, so the Balance Lab does not change. One small rule from S-75 comes along: the burn starts 2 seconds after the crystals grow; Claude's Lab check showed no change on Skyreach Bridge.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-78: turn the Fire Foam Tower into the Rift Crystal Launcher. Same numbers and rules, new name, art and effects. Do only this task. If S-74, S-75 or S-74b were built, their foam coat, cap, blobs, drips, puddles, falling drops, foam splats and foam flames are all replaced by this task.
+
+Files to change: src/data/level1.ts (DEFENDERS.foam text only), src/data/ellSpanish.ts (foam entry), src/data/intel.ts (three foam lines), src/game/CanvasBattleEngine.ts (foam projectile look, hit effects, the creature effect in drawCreatureSprite, ground decals, the foamAge burn start), src/balance/sim.ts (the foamAge burn start only), src/game/sprites.ts (new sprite path), one new sprite in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: the code name 'foam' and every field name (foamTimer, foamSlow, foamBurnDps, foamAge), every number in DEFENDERS.foam (cost, upgrade costs, damage, range, rate, splash, maxHits, foam length, slow, burnDps), ground creatures only, src/balance/bot.ts, every other defender and creature, waves and balance, words lists, speech, the tutorial, the victory finish, save data.
+
+1. Names and text (level1.ts):
+   - name "Rift Crystal Launcher", shortName "Crystal".
+   - desc: "Fires rift shards that grow crystals on creatures and weigh them down, even after they walk away. Ground creatures only."
+   - Specialty a name "Ember Crystals", desc: "The crystals glow red-hot 2 seconds after they grow. Burning creatures take damage, and fire stops healing."
+   - Specialty b name "Crystal Bloom", desc: "One huge shard bursts into crystals across a whole crowd."
+2. Spanish (ellSpanish.ts, foam entry): nameEs "Lanzador de Cristales de la Grieta", descEs "Dispara fragmentos de la grieta que hacen crecer cristales sobre las criaturas y las frenan aunque se alejen. Solo criaturas de tierra." Specialty a "Cristales Ardientes", "Los cristales se ponen al rojo vivo 2 segundos después de crecer. Las criaturas en llamas reciben daño, y el fuego detiene la curación." Specialty b "Floración de Cristal", "Un fragmento enorme estalla en cristales sobre todo un grupo."
+3. Intel cards (intel.ts), change only these lines:
+   - rimehound beats: "Rift crystals still slow them down. A Golem can block the pack, and a Tesla Spire can zap the whole group." esBeats: "Los cristales de la grieta sí los frenan. Un Golem puede bloquear al grupo, y una Tesla Spire puede electrocutar a todos."
+   - wyvern does: "The Spire Wyvern flies over the bridges, so crystals, spikes and Golems cannot touch it. Its scales block some damage." esDoes: "El Spire Wyvern vuela sobre los puentes, así que los cristales, los pinchos y los Golems no lo tocan. Sus escamas bloquean algo de daño."
+   - wyvern beats: "Archers, Tesla Spires and Rail Turrets can hit it in the air, so mix them in with your crystals." esBeats: "Los Archers, las Tesla Spires y las Rail Turrets pueden darle en el aire, así que combínalos con tus cristales."
+   Every word on these cards must play in Leda's voice when tapped. Record any missing word (for example "crystals", "rift") in Leda's voice and run npm run check:audio (0 problem clips).
+4. Burn start (engine AND sim.ts, exactly the same): add foamAge to each creature if it is not there yet. It counts up while foamTimer is above 0 and goes back to 0 when foamTimer reaches 0; a new hit refreshes foamTimer but does not reset foamAge. The Ember Crystals burn (burnDps per second, damage type 'fire') applies only while foamTimer is above 0 and foamAge is 2.0 or more. The shard's own hit stays damage type 'fire' for Ember Crystals, so a Crag Troll stops healing as soon as it is hit.
+5. The shot: a spinning violet shard (core '#a78bfa', bright edge '#e0e7ff', cyan glow '#67e8f9') with a short sparkle trail, in place of the foam glob. Crystal Bloom's shard is twice as big.
+6. Crystals on a creature (drawCreatureSprite, while foamTimer is above 0). Delete every foam drawing first. Then:
+   a. Pick spots on the creature: when a creature type's sprite is first drawn, find solid pixels on the sprite and cache 6 spots in the lower 60% of the body (legs, belly, back). Spots must sit on the body.
+   b. At each spot draw a cluster of 2 to 3 crystal spikes: long six-sided points 0.12 to 0.22 x drawH tall, leaning outward and up, fill '#8b5cf6' to '#c4b5fd' (lighter tip), thin '#e0e7ff' edge line and one white facet line. Draw them inside the same transform as the sprite so they flip, bob and tilt with the creature.
+   c. They grow in: size goes from 0 to full over the first 0.3 seconds of foamAge.
+   d. A soft violet glow on the ground under the creature, alpha 0.35.
+   e. When foamTimer reaches 0 the crystals shatter: 8 small violet shard particles fall and fade.
+   f. Ember Crystals: before foamAge 2.0 the crystals show a faint orange glow at the base. At 2.0 they flare: spawnExplosion at the creature's middle, size 36, 'fire', shake 0, plus a quick orange ring. From then on the crystals are red-hot (fill '#f97316' to '#fde047' tip), with small flames licking off the tips and embers rising.
+   g. Reduced Motion and Focus Mode: show the crystals at full size and the red-hot color; no grow-in, shatter, flames flicker or embers.
+7. Ground: where a shard lands, a small ring of crystal spikes pokes out of the ground and fades over 2 seconds (at most 18 at a time, drawn under creatures, skipped in Focus Mode). Crystal Bloom: on landing, a burst of crystals across the full splash radius, screen shake 3, sound.sfx('cannon', 80), and a small shard flies from the landing point to each creature it coats over 0.25 seconds (look only; the rules still apply at landing). Skip the flying shards in Reduced Motion.
+8. Sprite: a 1:1 hand-inked sprite on a pure white background, matching the other World 3 towers: a stone and brass launcher on a short tower, with a large glowing violet rift crystal in a cradle on top and a few loose shards. Under 120 KB. Point sprites.ts foam at it and remove the old Fire Foam sprite file.
+9. In BUILD.md, Mr. Scott's decisions, add: "Fire Foam Tower is now the Rift Crystal Launcher (Mr. Scott, Dec 3, S-78): same code name 'foam' and the same numbers; crystals grow on ground creatures and weigh them down; Ember Crystals burn 2 seconds after the crystals grow; Crystal Bloom covers a crowd. S-74 and S-75 are replaced."
+10. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-78: Rift Crystal Launcher replaces the Fire Foam Tower look (numbers unchanged)."
+11. This task adds art and audio: remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; npm run check:audio shows 0 problem clips.
+2. Skyreach Bridge Loadout shows "Rift Crystal Launcher" with the new crystal tower picture; English and Spanish names and descriptions match.
+3. Creatures hit grow violet crystals on their legs and back (no hat), stay slow for a couple of seconds, then the crystals shatter.
+4. Ember Crystals: crystals glow, then about 2 seconds later flare red-hot and burn. A Crag Troll stops healing right away.
+5. Crystal Bloom: one big shard bursts into crystals across a crowd.
+6. Rime Hound and Spire Wyvern intel cards say crystals, and tapped words play in Leda's voice.
+7. Synced to GitHub right away.
+
+CLAUDE TESTS AFTER: diff keeps every DEFENDERS.foam number; engine and sim foamAge burn start match; Lab W3-L3 rows match Test 43 and docs/balance-sweeps/2026-12-03-rail-foam.md; s69_71.py foam checks still pass (fliers, maxHits, timer, lingering slow, troll regen, 12 of 15); screenshots of crystals on a Brute, Wisp, Rime Hound and Crag Troll at both sizes, normal and Reduced Motion; s71_intel.py taps every card word; sprite size and keying.
+
+---
+
 ## S-77: Playtest buttons: 1st try, 2nd try, 2 misses (one word per press)
 
 Status: ready (independent of S-74 to S-76)
@@ -69,7 +125,7 @@ CLAUDE TESTS AFTER: diff touches only the listed files; headless in Teacher Mode
 
 ## S-74: Fire Foam coats creatures (look only)
 
-Status: ready
+Status: cancelled (replaced by S-78; the coat read as a hat, Mr. Scott Dec 3)
 Goes with: Mr. Scott playtest Dec 3 (foam looks like "a flashlight"); STUDIO-TESTS problem 1 of Test 44
 
 Why: Today a foamed creature shows four small dots at a fixed spot, the same size on a wisp and a brute, so it reads as a light, not foam. Mr. Scott wants foam that visibly coats the creature, like the glue in Bloons. This prompt changes only how foam looks. No numbers change, so the Balance Lab stays the same.
@@ -109,7 +165,7 @@ CLAUDE TESTS AFTER: diff touches only CanvasBattleEngine.ts, BUILD.md and the lo
 
 ## S-75: Mega Splatter splats, Wildfire bursts into flame after 2 seconds
 
-Status: ready (after S-74)
+Status: cancelled (folded into S-78)
 Goes with: Mr. Scott playtest Dec 3 (no visible splatter; Wildfire "pretty bleh")
 
 Why: Mega Splatter should look like one huge glob bursting over a crowd. Wildfire Foam should look like foam that catches fire: coat first, then flames burst out. That is a small rule change for Wildfire: the burn starts 2 seconds after a creature is first coated, instead of right away. Claude ran this in the Lab on Skyreach Bridge Normal and Hard: every number matched today's (the robot rarely picks Wildfire), so no balance change is needed.
