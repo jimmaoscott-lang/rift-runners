@@ -1,0 +1,48 @@
+# Robot test plans (draft, Mr. Scott and Claude, Dec 3)
+
+Fixed plans the Balance Lab robot runs on every level, in place of judging a level only by its own random plans. Each plan prints pass or fail against its "Want" line. Not built yet; this list feeds the robot-fix prompts.
+
+E, N, H, X = Easy, Normal, Hard, Expert.
+
+## A. Strategy plans (where towers go)
+
+| # | Plan | What it is | Want |
+|---|---|---|---|
+| 1 | Kill box | One Golem at a choke point, Teslas and Embers around it (Mr. Scott's play) | Wins E, N, H. Expert only with good placement. |
+| 2 | Golem trap | Two Golems stacked at a choke, a Gravity Well pulling creatures in, Spike Pits under them, damage towers around | Wins E, N, H. Close on X. |
+| 3 | Frost ambush | Frost Totem by the rift opening, damage towers packed next to it | Wins E, N, H. Close on X. |
+| 4 | Gravity cluster | Gravity Well mid-road, towers clustered around it | Wins E, N. Close on H. |
+| 5 | Rail sniper | Rails along straight stretches set to target Last, other towers elsewhere | Wins E, N. Must not win X alone. |
+| 6 | Two lines | Half the towers near the rift, half near the Anchor | Beats plans 7 and 3 alone on H and X. |
+| 7 | Last stand | Everything near the Anchor | Loses X. |
+| 8 | Air heavy | Mostly towers that hit fliers | Loses H, X to ground waves. |
+| 9 | Ground heavy | Mostly towers that cannot hit fliers | Loses H, X to flier waves. |
+| 10 | Counter plan | For each creature, the tower that beats it | Wins E, N, H. Close on X. |
+| 11 | Intel cards | Exactly what the creature cards suggest | Wins E, N. Close on H. |
+| 12 | One of each | One of every tower, spread out | Wins E. Loses H, X. |
+| 13 | Build only | Many level-1 towers, no upgrades | Loses from World 2 on. |
+| 14 | Random | Truly random towers and spots | Wins E sometimes, rarely anything else. |
+
+## B. Tower checks (is any tower too strong or required)
+
+| # | Check | What it is | Want |
+|---|---|---|---|
+| 15 | All one tower | Run once per tower type, only that tower | Loses H and X for every tower. |
+| 16 | Leave one out | Best plan with one tower type banned, once per type | Still wins every difficulty. |
+| 17 | Newest only | Only the towers new to this level | Cannot win H, X alone. |
+| 18 | Old favorites | Only towers from earlier worlds | Loses H, X. |
+
+## C. Settings every plan runs with
+
+- **Build order:** finish upgrading one tower before starting the next (Mr. Scott's way). Plans 1 to 12 also run once buying all towers first, to compare.
+- **Targeting:** each plan runs with its set targeting, then again with targeting varied (First, Last, Strong) across its towers.
+- **Reader:** the difficulty's own reader. Plans 10 and 11 also run with a struggling reader (60%) and should still win E and N.
+- **Hero powers:** on. The best plan also runs with them off and should lose only a little Anchor.
+
+## Merged from earlier drafts
+
+- "Towers next to the rift" and "Frost Totem by the rift" became plan 3.
+- "Cluster around Frost or Gravity" became plans 3 and 4.
+- "Gravity and Spike with Golems" and "two Golems at a choke" became plan 2.
+- "Upgrade one before the next" and "vary targeting" became settings that apply to every plan.
+- "Front stack" became plan 3. "Back stack" became plan 7.
