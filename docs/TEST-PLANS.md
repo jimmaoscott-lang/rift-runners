@@ -37,6 +37,7 @@ E, N, H, X = Easy, Normal, Hard, Expert.
 ## C. Settings every plan runs with
 
 - **Spend everything:** every plan spends all its crystals on towers and upgrades as soon as it can afford them. No crystals left over at the end of a wave. The report shows crystals left unspent, which should be near zero.
+- **Upgrade first (half the tries):** on half of each plan's tries, every turn the robot first upgrades its towers toward max wherever it can afford to, then buys new towers with whatever is left. The other half follow the plan's own build order. The report shows both halves.
 - **Build order:** finish upgrading one tower before starting the next (Mr. Scott's way). Plans 1 to 12 also run once buying all towers first, to compare.
 - **Targeting:** each plan runs with its set targeting, then again with targeting varied (First, Last, Strong) across its towers.
 - **Reader:** the difficulty's own reader. Plans 10 and 11 also run with a struggling reader (60%) and should still win E and N.
