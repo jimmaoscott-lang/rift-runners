@@ -7,7 +7,9 @@ Goal (Mr. Scott): stop retuning every level. The robot sets every level's number
 ## Progress
 
 - Step 1: done (S-79, Test 45).
-- Step 2: S-80 and S-81 written Dec 4; golden plans tool (idea 48) done. Idea 47 (game vs Lab side by side) still needs a script in tools/studio-tests; Fable's harness is not in the repo.
+- Step 2: S-80 and S-81 built and synced Dec 4 (Studio cb9f99c); golden plans tool (idea 48) done. Idea 47 (game vs Lab side by side) still needs a script in tools/studio-tests; Fable's harness is not in the repo.
+
+- Found Dec 4 (unspent_check.ts, Skyreach Bridge): the robot only spends leftovers on upgrades for towers already in its plan. Once those are maxed it stops spending (Easy best plan: 1,337 then 2,190 crystals piling up in the last two waves). Add to step 5: when every planned tower is maxed, buy the next tower the counter rules pick. Crystals earned in the final wave cannot be spent and are expected (Expert: 393 of its 488).
 
 ## Rules for this work
 
