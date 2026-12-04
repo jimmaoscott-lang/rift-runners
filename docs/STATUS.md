@@ -37,6 +37,7 @@ Updated December 3, 2026 (evening). Keep this to one page. Replace old facts ins
 - Dec 3: Mr. Scott is asking his son to run Claude Fable on an outside review of the battle simulator (directions in docs/FABLE-REVIEW.md; results come back as docs/FABLE-RECOMMENDATIONS.md). No more balancing until Claude reads it.
 - Dec 3: Fire Foam look read as a hat; Mr. Scott chose to retheme it as the Rift Crystal Launcher (S-78, same numbers). S-74 and S-75 cancelled. S-77 written (playtest row: 1st try, 2nd try, 2 misses).
 - Dec 3: Fable review is in (docs/FABLE-RECOMMENDATIONS.md) and Claude checked it (docs/FABLE-CHECK.md). Top two findings confirmed on the Lab. Claude recommends dropping S-76 and limiting Rail Turrets to 3 on the field instead. Waiting on Mr. Scott's decisions (listed in FABLE-CHECK.md) before any new prompt.
+- Dec 3: robot fix plan written (docs/BOT-FIX-PLAN.md, with docs/TEST-PLANS.md). Order: Rail limit, Lab reporting, test plans, remove Rail openings, robot habits, health spread, then one retune of every level.
 - Next: Mr. Scott runs S-78 (sync now) and S-77. S-76 stays on hold until he decides.
 - Old: Mr. Scott runs S-74, S-75, S-76 and syncs once; Claude tests (Sonnet is fine); he and his son play Expert; then W3-L4 Mistveil Gorge (Opus). Its camo creatures cannot be seen by Rails without a Sentinel Lens, a natural check on Rail walls.
 
