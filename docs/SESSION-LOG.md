@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 5, 2026 (Sonnet): S-98 and S-99 check
+
+- S-98 and S-99 synced (Studio 989a9fa); numbers and code match the prompts; type check passes.
+- Deep Lurker Size Check (13 maps) passes; table added to docs/balance-sweeps/2026-12-05-lab-w5-8.md.
+- Next: Power Plan early checks, then Run all Worlds 5 to 8.
+
 ## Session (Power Plan, Worlds 5 to 8 Lab review, December 5, 2026, Sonnet)
 
 - Parsed Mr. Scott's Lab run by script. Ramp 26 pass, 6 near, 8 fail; rule 3 Hard 11/20, Expert 17/20. W4-L1 Expert check matches Claude's numbers.

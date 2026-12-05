@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-98: Power Plan Lab, Worlds 5 to 8 resize and wave fixes (Lab only)
 
-Status: ready. Sync now.
+Status: built and checked in code (Studio 989a9fa, Dec 5)
 Goes with: docs/balance-sweeps/2026-12-05-lab-w5-8.md
 
 PASTE INTO AI STUDIO:
@@ -71,7 +71,7 @@ CLAUDE TESTS AFTER: compare plannedDefs and wave counts to this prompt; golden p
 
 ## S-99: Lab Size Check uses Power Plan rules; Tune gets 6 tries (Lab only)
 
-Status: ready
+Status: built and checked in code (Studio 989a9fa, Dec 5)
 Goes with: docs/balance-sweeps/2026-12-05-lab-w5-8.md
 
 PASTE INTO AI STUDIO:
