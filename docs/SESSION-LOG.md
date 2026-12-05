@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Level Report plan, December 5, 2026, Opus)
+
+- Researched how tower defense games show kill counts (Bloons damage count on the tower panel, Dungeon Defenders and The Tower end screens).
+- Mr. Scott decided an end-of-level report (win or loss, before the cutscene) with kills per weapon, "Got past" creatures, Hide/Show setting and side panel totals. Mockups approved on the Design canvas. Spec: docs/LEVEL-REPORT.md.
+- Wrote S-90 to S-93. Mr. Scott ran S-90. S-93 asks AI Studio how progress is saved (Chromebook sign-out risk).
+
+---
+
 ## Session (Power Plan step 2, World 4 rerun, December 5, 2026, Opus)
 
 - Modeled Overcharge Beam armor pierce and Grounding Nets in the scratch sim (second_answers_patch.py; probe: 95 groundings in one battle). Taught the robot to pick them (robot_knows_patch.py, rule 7). Flamethrower added to the alarm.

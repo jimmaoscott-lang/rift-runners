@@ -8,6 +8,7 @@ Updated December 5, 2026 (Power Plan step 2: World 4 rerun after fix D). Keep th
 - The title page shows wins by difficulty (E N H EX badges).
 
 ## Latest news
+- Dec 5: Level Report planned and mockups approved (docs/LEVEL-REPORT.md). Mr. Scott ran S-90 (kill tracking); S-91, S-92 and S-93 are ready. Display only, runs alongside the Power Plan.
 - December 2 meeting went well. IT had a conflict and did not attend. Mr. Scott is moving forward.
 - A first student playtest (December 1) was short and very encouraging.
 - Guest login test (November 30): everything worked at school.
@@ -28,6 +29,7 @@ Updated December 5, 2026 (Power Plan step 2: World 4 rerun after fix D). Keep th
 2b. (old) Mr. Scott runs S-89 (World 3 Expert harder: Stonewatch Pass 0.31, Skyreach Bridge 0.38) and syncs. Then plays Stonewatch Pass and Skyreach Bridge Expert (tries to a first win, Anchor left) and Dawnbreak Terrace Expert once (Anchor left).
 3. Next Claude session (Sonnet): test S-89, golden check. Then rest of step 7 (Opus): re-pick any-plan targets, retune Easy, Normal, Hard; Dawnbreak Terrace Expert from his Anchor.
 4. The Expert hero power item is on hold (Mr. Scott, Dec 2).
+4b. Level Report (docs/LEVEL-REPORT.md): Mr. Scott runs S-91, then S-92 (S-90 already run), syncs; next Claude session (Sonnet) tests S-90 to S-92. S-93 (save report, no code changes) any time.
 5. Mr. Scott emails IT (if not sent yet): the four addresses in `CHECKLIST.md`, a student login, a student Chromebook.
 
 ## World 3
@@ -64,6 +66,7 @@ Updated December 5, 2026 (Power Plan step 2: World 4 rerun after fix D). Keep th
 - The district asked for an ELL compliance tracker. It does not belong in this repo.
 
 ## Where things are
+- Level Report plan: `docs/LEVEL-REPORT.md`
 | Need | File |
 |---|---|
 | Rules | `CLAUDE.md` |

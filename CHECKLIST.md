@@ -120,7 +120,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 ## Features still to come
 
 - [x] S-67 win badges by difficulty on the title page level cards (passed, Test 41)
-- [ ] Level report (Mr. Scott, Dec 5): after every win or loss, before the cutscene, a short report with kills per weapon ("Kills", "Slow", "Stop") and what got past; Hide report button (default on, saved) and Show level report button; weapon Totals in the side panel; tap a tower for its kills. Mockups approved Dec 5 (Design canvas "Rift Runners Wave Report Mockups"). Display only, no balance change
+- [ ] Level report (Mr. Scott, Dec 5; full plan in docs/LEVEL-REPORT.md): after every win or loss, before the cutscene, a short report with kills per weapon ("Kills", "Slow", "Stop") and what got past; Hide report button (default on, saved) and Show level report button; weapon Totals in the side panel; tap a tower for its kills. Mockups approved Dec 5 (Design canvas "Rift Runners Wave Report Mockups"). Display only, no balance change
   - [ ] S-90 kill and leak tracking (Mr. Scott ran it Dec 5; not yet tested)
   - [ ] S-91 level report screen (includes stopping the battle loop behind it)
   - [ ] S-92 hide and show setting, side panel totals
