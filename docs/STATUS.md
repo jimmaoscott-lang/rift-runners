@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 5, 2026 (Power Plan steps 1, 1b, start of 2). Keep this to one page. Replace old facts instead of adding to them.
+Updated December 5, 2026 (Power Plan step 2: range fixes tested). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -24,7 +24,7 @@ Updated December 5, 2026 (Power Plan steps 1, 1b, start of 2). Keep this to one 
 ## Do next
 1. Done: Mr. Scott played Expert after S-88 (notes in docs/BOT-FIX-PLAN.md): W3 won first try twice with 3 Rails; W2 and W1 about 3 tries.
 2. Done: S-89 synced (c997ad9). Mr. Scott still won all three World 3 Expert levels first try (20/20, 20/20, 18/20), all with 3 Rails. Robot test: Piercing Rail carries every Rail-era Expert level (docs/balance-sweeps/2026-12-04-step8-rail.md). Step 8 (Rail) now comes before the rest of step 7. Waiting on Mr. Scott: when Piercing Rail unlocks.
-2c. Power Plan (docs/POWER-PLAN.md, Progress section). Step 1 sheet done: https://claude.ai/artifact/4nC1j7Xto4nPVeztX3Jn6R. Economy decided (reading 60%+, kill cap 40 a wave, reading pay x1.15 a world from World 4). Step 1b map scores done: range and trail length matter a lot. Step 2 World 4 first pass: Rails still carry; range needs a price. Next Claude session (Opus): test range fixes on the robot, then bring Mr. Scott decision A. New levels, retunes and the Rail prompt still wait.
+2c. Power Plan (docs/POWER-PLAN.md, Progress section). Step 1 sheet done: https://claude.ai/artifact/4nC1j7Xto4nPVeztX3Jn6R. Economy decided (reading 60%+, kill cap 40 a wave, reading pay x1.15 a world from World 4). Step 1b map scores done: range and trail length matter a lot. Step 2 World 4 first pass: Rails still carry. Range fixes tested (docs/balance-sweeps/2026-12-05-step2-range-fixes.md): long-range towers hitting softer by their extra time in reach (fix D) works; price and a Piercing Rail lock do not. **Waiting on Mr. Scott: decision A (approve fix D).** Then next Claude session (Opus): apply D to the sheet, rerun World 4, Worlds 5 to 8. New levels, retunes and the Rail prompt still wait.
 2b. (old) Mr. Scott runs S-89 (World 3 Expert harder: Stonewatch Pass 0.31, Skyreach Bridge 0.38) and syncs. Then plays Stonewatch Pass and Skyreach Bridge Expert (tries to a first win, Anchor left) and Dawnbreak Terrace Expert once (Anchor left).
 3. Next Claude session (Sonnet): test S-89, golden check. Then rest of step 7 (Opus): re-pick any-plan targets, retune Easy, Normal, Hard; Dawnbreak Terrace Expert from his Anchor.
 4. The Expert hero power item is on hold (Mr. Scott, Dec 2).

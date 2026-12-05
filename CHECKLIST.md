@@ -94,7 +94,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Step 1b: map coverage score for every built map (Dec 5, Maps tab)
   - [ ] Step 2: robot test of the plan on a scratch copy, world by world (Opus)
     - [x] World 4 first pass (Dec 5): ramp reachable; Rails carry, Fog must-have on L4, Net unused
-    - [ ] Test range fixes (long-range price, long-range damage, later Piercing Rail) and bring Mr. Scott numbers (decision A)
+    - [x] Test range fixes (Dec 5): damage matched to time in reach (fix D) wins; price and Piercing Rail lock do not (docs/balance-sweeps/2026-12-05-step2-range-fixes.md)
+    - [ ] Mr. Scott: decision A (approve fix D)
+    - [ ] Apply D to the sheet; resize planned Harpoon, Flak, Mortar; second armor plus flier answer for W2-L5 and W4-L1
     - [ ] Rerun World 4 after the fix, then Worlds 5 to 8
     - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels to the robot and the sheet (POWER-PLAN.md, Gemini report gaps 2 and 3)
   - [ ] Step 3: Mr. Scott decides game-feel items (reward unlocks, timing, breather waves: POWER-PLAN.md Gemini report gap 1)

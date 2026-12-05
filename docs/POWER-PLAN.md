@@ -79,7 +79,9 @@ Not adopted from the report: its damage-margin rule (1.15x to 1.35x), its budget
 - **Step 1b done (Dec 5):** Maps tab. Every trail takes the same time to walk in this game (pathUnitFactor 0.055), so a longer trail means less time inside each tower's reach; switchbacks add reach. Coverage score 0.74 (Stonewatch Pass) to 1.21 (Bramble Crossing). Planned maps get a target of 0.9 to 1.1. Tower power in the sheet now includes time in reach.
 - **Biggest finding:** range is unpriced. Long-range towers get about 1.35x the time in reach of medium ones at no extra cost. That explains Inferno Mortar in World 1, Shatter Coil in Worlds 2 and 3, and Piercing Rail everywhere.
 - **Step 2 started (Dec 5): World 4** on stand-in maps (docs/balance-sweeps/2026-12-05-power-plan-w4.md). Ramp reachable on all 20 cells, but rule 3 fails: Rails carry W4-L1, W4-L2 Expert and W4-L4; Poison Fog is a must-have on W4-L4; Net Launcher is unused.
-- **Next (Opus):** test range fixes on the robot (long-range price, long-range damage, later Piercing Rail), bring Mr. Scott the numbers (decision A), give Barnacle Brutes a second answer, give the Net Launcher a job, rerun World 4, then Worlds 5 to 8.
+- **Range fixes tested (Dec 5, docs/balance-sweeps/2026-12-05-step2-range-fixes.md):** long-range damage matched to time in reach (fix D) clears rule 3 on 9 of 10 World 4 cells and 4 of 5 World 2 to 3 Expert levels; Poison Fog stops being a must-have. Price (P) and locking Piercing Rail (L) do not. Half-strength D is not enough. Cost: World 2 and 3 Expert health drops about 40 to 55% at step 5. Leftovers W2-L5 and W4-L1 need a second armor plus flier answer (content). Planned Harpoon, Flak and Mortar get resized under D.
+- **Waiting: decision A (Mr. Scott).** Approve fix D or not.
+- **Next after decision A (Opus):** apply D to the sheet, resize the planned long-range towers, give W2-L5 and W4-L1 a second answer, give Barnacle Brutes a second answer and the Net Launcher a job, rerun World 4, then Worlds 5 to 8.
 
 ## Known so far (Dec 4)
 

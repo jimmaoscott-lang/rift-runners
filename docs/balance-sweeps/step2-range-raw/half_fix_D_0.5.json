@@ -1,0 +1,307 @@
+{
+ "w2-l4:expert": {
+  "bal": 0.231,
+  "tune": [
+   [
+    0.3,
+    20.0,
+    7.0
+   ],
+   [
+    0.231,
+    100.0,
+    85.0
+   ]
+  ],
+  "no_rail": [
+   75.0,
+   56.0
+  ],
+  "plans": [
+   "  101: any 6 best 100/97 rail1 tesla4 archer4 ember2 frost2 golem2 spike2 gravity2  good 100/91\n  202: any 4 best 100/95 rail2 archer2 frost2 ember1 gravity1 tesla3 golem2  good 100/56\nw2-l4 expert 0.231 | any 5 | best 100w/96a | good 100w/73a | lab 100W/85A | ramp 80\n",
+   "  101: any 2 best 100/100 frost1 tesla5 ember4 archer4  good 100/31\n  202: any 1 best 100/93 golem2 ember3 frost2 tesla4 archer2 spike2  good 0/0\nw2-l4 expert 0.231 | any 1 | best 100w/97a | good 50w/16a | lab 75W/56A | ramp 80\n"
+  ]
+ },
+ "w2-l5:expert": {
+  "bal": 0.264,
+  "tune": [
+   [
+    0.3,
+    80.0,
+    46.0
+   ],
+   [
+    0.231,
+    100.0,
+    96.0
+   ],
+   [
+    0.25,
+    100.0,
+    94.0
+   ],
+   [
+    0.264,
+    100.0,
+    81.0
+   ]
+  ],
+  "no_rail": [
+   35.0,
+   22.0
+  ],
+  "plans": [
+   "  101: any 4 best 100/86 tesla4 rail3 spike2 ember2 archer3 golem2 gravity1  good 100/70\n  202: any 5 best 100/92 rail2 tesla5 frost1 spike1 golem2 ember1  good 100/75\nw2-l5 expert 0.264 | any 4 | best 100w/89a | good 100w/73a | lab 100W/81A | ramp 78.5\n",
+   "  101: any 1 best 100/78 tesla7 archer4 golem2 spike2 gravity1 ember1  good 0/0\n  202: any 0 best 40/11 tesla5 frost1 archer5 spike2 golem2  good 0/0\nw2-l5 expert 0.264 | any 0 | best 70w/45a | good 0w/0a | lab 35W/22A | ramp 78.5\n"
+  ]
+ },
+ "w3-l1:expert": {
+  "bal": 0.183,
+  "tune": [
+   [
+    0.3,
+    0.0,
+    0.0
+   ],
+   [
+    0.231,
+    30.0,
+    29.0
+   ],
+   [
+    0.178,
+    100.0,
+    94.0
+   ],
+   [
+    0.183,
+    100.0,
+    82.0
+   ]
+  ],
+  "no_rail": [
+   100.0,
+   99.0
+  ],
+  "plans": [
+   "  101: any 8 best 100/70 rail3 tesla3 spike1 gravity1 archer2 frost1 golem1 ember1  good 100/66\n  202: any 7 best 100/100 rail2 golem2 frost3 tesla5 spike2 ember1  good 100/90\nw3-l1 expert 0.183 | any 8 | best 100w/85a | good 100w/78a | lab 100W/82A | ramp 83\n",
+   "  101: any 6 best 100/100 golem2 ember3 frost1 archer3 spike2 tesla5 gravity1  good 100/100\n  202: any 10 best 100/98 tesla8 spike1 gravity1 frost1 archer2 golem2 ember2  good 100/98\nw3-l1 expert 0.183 | any 8 | best 100w/99a | good 100w/99a | lab 100W/99A | ramp 83\n"
+  ]
+ },
+ "w3-l2:expert": {
+  "bal": 0.177,
+  "tune": [
+   [
+    0.22,
+    50.0,
+    36.0
+   ],
+   [
+    0.169,
+    100.0,
+    97.0
+   ],
+   [
+    0.177,
+    100.0,
+    93.0
+   ],
+   [
+    0.183,
+    100.0,
+    93.0
+   ]
+  ],
+  "no_rail": [
+   100.0,
+   95.0
+  ],
+  "plans": [
+   "  101: any 15 best 100/100 tesla6 ember4 rail3 acid2 golem2  good 100/91\n  202: any 13 best 100/100 tesla3 frost1 acid5 archer3 rail2 golem2 gravity1 spike1 ember1  good 100/82\nw3-l2 expert 0.177 | any 14 | best 100w/100a | good 100w/87a | lab 100W/93A | ramp 81.5\n",
+   "  101: any 7 best 100/100 frost1 tesla4 ember3 acid3 archer3  good 100/90\n  202: any 10 best 100/100 frost1 tesla4 archer3 acid3 ember2  good 100/90\nw3-l2 expert 0.177 | any 8 | best 100w/100a | good 100w/90a | lab 100W/95A | ramp 81.5\n"
+  ]
+ },
+ "w3-l3:expert": {
+  "bal": 0.24,
+  "tune": [
+   [
+    0.29,
+    25.0,
+    23.0
+   ],
+   [
+    0.223,
+    100.0,
+    97.0
+   ],
+   [
+    0.232,
+    100.0,
+    97.0
+   ],
+   [
+    0.24,
+    100.0,
+    84.0
+   ]
+  ],
+  "no_rail": [
+   90.0,
+   62.0
+  ],
+  "plans": [
+   "  101: any 5 best 100/100 rail3 archer4 gravity1 golem2 tesla1 ember2 acid1  good 100/82\n  202: any 1 best 100/100 rail3 golem1 archer2 gravity1 tesla1 acid1 ember2  good 100/52\nw3-l3 expert 0.240 | any 3 | best 100w/100a | good 100w/67a | lab 100W/84A | ramp 80\n",
+   "  101: any 4 best 100/95 acid2 ember6 frost2 tesla3 golem1 archer1 spike2  good 100/16\n  202: any 5 best 100/97 acid3 golem2 frost3 archer1 ember3 spike2  good 60/41\nw3-l3 expert 0.240 | any 5 | best 100w/96a | good 80w/28a | lab 90W/62A | ramp 80\n"
+  ]
+ },
+ "w4-l1:expert": {
+  "bal": 0.36,
+  "tune": [
+   [
+    0.36,
+    100.0,
+    80.0
+   ]
+  ],
+  "no_newest": [
+   95.0,
+   81.0
+  ],
+  "plans": [
+   "  101: any 0 best 100/100 rail1 archer1 flame5 tesla2 frost2  good 100/69\n  202: any 0 best 100/100 rail3 archer2 gravity2 golem1 flame4  good 100/50\nw4-l1 expert 0.360 | any 0 | best 100w/100a | good 100w/60a | lab 100W/80A | ramp 81.5\n",
+   "  101: any 0 best 100/100 rail1 archer1 flame5 tesla2 frost2  good 100/76\n  202: any 0 best 100/100 rail3 archer2 gravity2 golem1 flame4  good 80/48\nw4-l1 expert 0.360 | any 0 | best 100w/100a | good 90w/62a | lab 95W/81A | ramp 81.5\n",
+   "  101: any 0 best 0/0 tesla6 ember6 acid6 archer6  good 0/0\n  202: any 0 best 100/86 gravity1 tesla4 flame2 acid4 ember2 archer2  good 0/0\nw4-l1 expert 0.360 | any 0 | best 50w/43a | good 0w/0a | lab 25W/22A | ramp 81.5\n"
+  ],
+  "no_rail": [
+   25.0,
+   22.0
+  ]
+ },
+ "w4-l2:expert": {
+  "bal": 0.33,
+  "tune": [
+   [
+    0.33,
+    95.0,
+    76.0
+   ]
+  ],
+  "no_newest": [
+   100.0,
+   76.0
+  ],
+  "plans": [
+   "  101: any 1 best 100/100 golem2 gravity1 spike2 rail2 tesla2 ember2 acid2 archer1 flame2  good 100/48\n  202: any 1 best 100/100 rail3 tesla4 ember2 flame1 archer2 acid1  good 80/57\nw4-l2 expert 0.330 | any 1 | best 100w/100a | good 90w/53a | lab 95W/76A | ramp 80\n",
+   "  101: any 1 best 100/97 rail1 archer1 frost1 spike1 golem1 tesla1 flame5  good 100/46\n  202: any 3 best 100/100 rail2 tesla4 ember2 acid2 archer2 flame1  good 100/62\nw4-l2 expert 0.330 | any 2 | best 100w/99a | good 100w/54a | lab 100W/76A | ramp 80\n",
+   "  101: any 0 best 100/100 golem1 flame1 ember6 tesla6  good 40/7\n  202: any 1 best 100/94 golem2 gravity1 spike2 tesla3 ember1 acid2 archer2  good 20/1\nw4-l2 expert 0.330 | any 0 | best 100w/97a | good 30w/4a | lab 65W/50A | ramp 80\n"
+  ],
+  "no_rail": [
+   65.0,
+   50.0
+  ]
+ },
+ "w4-l3:expert": {
+  "bal": 0.318,
+  "tune": [
+   [
+    0.29,
+    100.0,
+    97.0
+   ],
+   [
+    0.342,
+    95.0,
+    64.0
+   ],
+   [
+    0.318,
+    95.0,
+    80.0
+   ]
+  ],
+  "no_newest": [
+   100.0,
+   89.0
+  ],
+  "plans": [
+   "  101: any 2 best 100/100 rail2 archer3 flame6 gravity1  good 80/38\n  202: any 1 best 100/100 rail3 archer2 flame5 gravity1  good 100/80\nw4-l3 expert 0.318 | any 1 | best 100w/100a | good 90w/59a | lab 95W/80A | ramp 78.5\n",
+   "  101: any 2 best 100/100 rail2 archer2 flame6 gravity1  good 100/83\n  202: any 1 best 100/100 rail3 archer2 flame5 gravity1  good 100/73\nw4-l3 expert 0.318 | any 1 | best 100w/100a | good 100w/78a | lab 100W/89A | ramp 78.5\n",
+   "  101: any 1 best 100/85 golem2 gravity1 spike2 tesla3 ember2 acid1 archer2 flame1  good 80/18\n  202: any 1 best 100/75 flame5 laser1 gravity3 foam1 mortar1 archer1  good 100/18\nw4-l3 expert 0.318 | any 1 | best 100w/80a | good 90w/18a | lab 95W/49A | ramp 78.5\n"
+  ],
+  "no_rail": [
+   95.0,
+   49.0
+  ]
+ },
+ "w4-l4:expert": {
+  "bal": 0.344,
+  "tune": [
+   [
+    0.33,
+    100.0,
+    93.0
+   ],
+   [
+    0.389,
+    70.0,
+    52.0
+   ],
+   [
+    0.344,
+    100.0,
+    81.0
+   ]
+  ],
+  "no_newest": [
+   90.0,
+   73.0
+  ],
+  "plans": [
+   "  101: any 0 best 100/99 rail3 archer2 gravity1 fog2 flame5 golem1  good 100/74\n  202: any 0 best 100/100 fog2 archer2 rail3 gravity1 flame5  good 100/51\nw4-l4 expert 0.344 | any 0 | best 100w/100a | good 100w/63a | lab 100W/81A | ramp 77\n",
+   "  101: any 0 best 100/100 rail2 archer2 flame7 gravity1  good 60/27\n  202: any 0 best 100/99 rail1 archer2 flame6 gravity1 golem1 foam1  good 100/67\nw4-l4 expert 0.344 | any 0 | best 100w/100a | good 80w/47a | lab 90W/73A | ramp 77\n",
+   "  101: any 0 best 100/96 frost1 tesla3 ember3 acid3 flame2 archer2  good 0/0\n  202: any 0 best 100/100 frost1 flame1 ember3 acid3 archer3 tesla3  good 0/0\nw4-l4 expert 0.344 | any 0 | best 100w/98a | good 0w/0a | lab 50W/49A | ramp 77\n"
+  ],
+  "no_rail": [
+   50.0,
+   49.0
+  ]
+ },
+ "w4-l5:expert": {
+  "bal": 0.281,
+  "tune": [
+   [
+    0.28,
+    100.0,
+    83.0
+   ],
+   [
+    0.302,
+    75.0,
+    54.0
+   ],
+   [
+    0.283,
+    95.0,
+    60.0
+   ],
+   [
+    0.281,
+    95.0,
+    70.0
+   ]
+  ],
+  "no_newest": [
+   100.0,
+   64.0
+  ],
+  "plans": [
+   "  101: any 4 best 100/100 tesla2 ember1 gravity1 frost2 flame3 spike1 rail1 fog1  good 100/26\n  202: any 8 best 100/100 archer1 fog2 laser1 tesla3 flame4 ember1 net1 golem1 acid1  good 80/54\nw4-l5 expert 0.281 | any 6 | best 100w/100a | good 90w/40a | lab 95W/70A | ramp 75.5\n",
+   "  101: any 2 best 100/100 tesla2 ember1 rail1 golem2 flame2 frost1 fog1 acid1  good 100/22\n  202: any 4 best 100/96 tesla2 ember3 foam1 golem2 gravity1 flame4 frost1 fog2 acid1 rail1  good 100/38\nw4-l5 expert 0.281 | any 3 | best 100w/98a | good 100w/30a | lab 100W/64A | ramp 75.5\n",
+   "  101: any 4 best 100/100 laser1 tesla1 ember1 gravity1 flame5 frost1 fog2 golem1 acid2  good 100/58\n  202: any 5 best 100/100 ember2 tesla3 frost3 golem1 fog2 flame5  good 100/70\nw4-l5 expert 0.281 | any 4 | best 100w/100a | good 100w/64a | lab 100W/82A | ramp 75.5\n"
+  ],
+  "no_rail": [
+   100.0,
+   82.0
+  ]
+ }
+}

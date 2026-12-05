@@ -4,6 +4,13 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Power Plan step 2, range fixes, December 5, 2026, Opus)
+
+- Tested three range fixes on the robot (scratch copy of Studio c997ad9, World 4 stand-in plus World 2 to 3 Expert), each retuned to the ramp before the must-have alarm. Tools: tools/power-plan/fix.ts, fixrun.py, fixrun2.py.
+- Damage matched to time in reach (fix D) clears rule 3 on 9 of 10 World 4 cells and 4 of 5 World 2 to 3 Expert levels; Poison Fog no longer a must-have. Price made it worse (6 of 10 still need Rails); Piercing Rail lock alone left 4. Half-strength D left 6 of 10.
+- Cost of D: World 2 and 3 Expert health about 40 to 55% lower at the step 5 retune. Leftovers W2-L5 and W4-L1 need a second armor plus flier answer. Data: docs/balance-sweeps/2026-12-05-step2-range-fixes.md.
+- Waiting on Mr. Scott: decision A.
+
 ## Session (Gemini balance report check, December 5, 2026, Opus)
 
 - Mr. Scott shared a Gemini report on tower defense wave balancing. Claude checked it against POWER-PLAN.md and the Studio code. Most of it was already covered.

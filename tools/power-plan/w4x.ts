@@ -4,6 +4,8 @@ import { getLabCellSeed, MAIN_RANDOM_PLANS, MAIN_TOP_K, MAIN_REFINE_ROUNDS, MAIN
 import { TARGET_ACCURACY_BY_DIFF, LAB_ACCURACIES, LAB_WORD_ROLL_SEEDS, getRampTarget } from './scratch/src/balance/labTypes';
 import { DIFFICULTY_ORDER, LEVELS } from './scratch/src/data/level1';
 import { testPlanStarts } from './scratch/src/balance/testPlans';
+import { applyFix } from './fix';
+applyFix();
 const [levelId, diff, bal, seedsArg] = process.argv.slice(2) as any;
 if (process.env.EXCLUDE) { const L: any = (LEVELS as any)[levelId]; L.defenders = L.defenders.filter((d: string) => !process.env.EXCLUDE!.split(',').includes(d)); }
 const seeds = String(seedsArg || '101,202').split(',').map(Number);
