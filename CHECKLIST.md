@@ -86,8 +86,15 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott runs S-88 and syncs; Claude tests it (passed Dec 4, Test 50)
   - [x] Mr. Scott plays one level per world on the new build (Expert, Dec 4)
   - [x] Robot fix plan step 7, first part: World 3 Expert, S-89 written (Dec 4)
-  - [ ] Mr. Scott runs S-89, syncs, plays World 3 Expert (Stonewatch Pass, Skyreach Bridge, and Dawnbreak Terrace once)
-  - [ ] Robot fix plan steps 7 (rest) and 8 (docs/BOT-FIX-PLAN.md): one retune of every level, then the Rail question
+  - [x] Mr. Scott runs S-89, syncs, plays World 3 Expert (all three first try, Dec 4)
+  - [ ] Robot fix plan steps 7 (rest) and 8: replaced by the Power Plan below
+- [ ] **Power Plan (docs/POWER-PLAN.md, approved Dec 4). Do this before any new level or retune.**
+  - [ ] Step 1: power sheet for all 8 worlds (Opus, Sheets artifact)
+  - [ ] Step 2: robot test of the plan on a scratch copy, world by world (Opus)
+  - [ ] Step 3: Mr. Scott decides game-feel items (reward unlocks, timing)
+  - [ ] Step 4: lock the plan
+  - [ ] Step 5: retune Worlds 1 to 3 once, to the plan (includes Piercing Rail timing)
+  - [ ] Step 6: build the rest of World 3, then Worlds 4 to 8 from the plan
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

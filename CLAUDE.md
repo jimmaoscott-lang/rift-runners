@@ -87,6 +87,7 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `CHECKLIST.md` | The master plan (open items) |
 | `docs/STATUS.md` | One page: where we are now |
 | `docs/BALANCE-RESULTS.md` | Balance targets and recent Lab runs |
+| `docs/POWER-PLAN.md` | The 8-world difficulty plan (do first) |
 | `docs/archive/` | Finished prompts, old log entries, tests, balance runs, checklist and work orders |
 | `AI-STUDIO.md` | Guide for AI Studio: what to read, how to run a prompt, the decisions list |
 | `docs/STUDIO-PROMPTS.md` | Copy-paste prompts for AI Studio, newest at the top |

@@ -24,6 +24,7 @@ Updated December 4, 2026 (step 7, World 3 Expert). Keep this to one page. Replac
 ## Do next
 1. Done: Mr. Scott played Expert after S-88 (notes in docs/BOT-FIX-PLAN.md): W3 won first try twice with 3 Rails; W2 and W1 about 3 tries.
 2. Done: S-89 synced (c997ad9). Mr. Scott still won all three World 3 Expert levels first try (20/20, 20/20, 18/20), all with 3 Rails. Robot test: Piercing Rail carries every Rail-era Expert level (docs/balance-sweeps/2026-12-04-step8-rail.md). Step 8 (Rail) now comes before the rest of step 7. Waiting on Mr. Scott: when Piercing Rail unlocks.
+2c. Dec 4 (late): Mr. Scott approved the Power Plan (docs/POWER-PLAN.md). Next Claude session (Opus): step 1, the power sheet for all 8 worlds. New levels, retunes and the Rail prompt wait until the plan is locked.
 2b. (old) Mr. Scott runs S-89 (World 3 Expert harder: Stonewatch Pass 0.31, Skyreach Bridge 0.38) and syncs. Then plays Stonewatch Pass and Skyreach Bridge Expert (tries to a first win, Anchor left) and Dawnbreak Terrace Expert once (Anchor left).
 3. Next Claude session (Sonnet): test S-89, golden check. Then rest of step 7 (Opus): re-pick any-plan targets, retune Easy, Normal, Hard; Dawnbreak Terrace Expert from his Anchor.
 4. The Expert hero power item is on hold (Mr. Scott, Dec 2).

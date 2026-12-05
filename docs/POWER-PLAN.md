@@ -1,0 +1,38 @@
+# Power Plan: one difficulty curve for all 8 worlds
+
+Approved by Mr. Scott, December 4, 2026. Written by Claude (director, Opus).
+
+## Why
+
+Each level has been tuned on its own, and every time a new tower shows up something breaks (Golem kill box, then the Rail wall, now Piercing Rail carrying every Rail-era Expert level). Mr. Scott: the game has to feel the same all the way through, never too easy then too hard, or kids quit. So the whole curve gets planned on paper first, the robot tests the plan, and then levels are built from it.
+
+## Rules the plan must meet
+
+1. **Steady ramp.** Each difficulty has one target, the same in every level: Expert about 8 to 12 tries for a strong player, Hard 3 to 5, Normal 2 to 3, Easy 1 to 2. Robot best plan Anchor follows the ramp in `docs/BALANCE-RESULTS.md`.
+2. **Every world adds a new problem, and gives the tool to solve it.** Fliers, armor, healers, camo, splitters, swarms, bosses. Creatures get stronger, and so do towers.
+3. **No tower carries a world.** The robot's must-have alarm (leave-one-out) must pass: every level on Hard and Expert has at least two different winning plans, and at least one without the newest tower.
+4. **Big upgrades are rewards.** Top specialties (Piercing Rail first) unlock at a planned point, not on day one. Each unlock is placed where the next world's creatures need it.
+5. **Reading stays the main income.** The plan counts crystals from reading at 40, 60, 80 and 100% accuracy, then sizes waves to that income.
+6. **Expert is hard for Mr. Scott,** the strongest player we have. Where the robot and his play disagree, his play wins, and the robot gets fixed.
+
+## Steps
+
+1. **Power sheet (Opus, one session).** A spreadsheet (Sheets artifact) with one row per level for all 8 worlds:
+   - towers and upgrades available (new this level, unlocked as a reward),
+   - creatures and their traits (health, armor, speed, flying, camo, healing),
+   - the problem this level teaches and the counter that answers it,
+   - crystals earned per reader, the total creature health per wave, and the damage a fair plan can buy (power budget),
+   - difficulty targets per level.
+   Sources: `docs/ARSENAL.md` (schedule for Worlds 1 to 8), `docs/ROSTER.md` (built numbers), `docs/WORLD3-PLAN.md`, today's game data.
+2. **Robot test on paper (Opus, one or two sessions).** Put the planned towers and creatures into a scratch copy of the Studio code, run each planned world on today's maps as stand-ins, all four difficulties. Check: ramp, must-have alarm, dead towers, and that each unlock lands where it is needed. Fix the sheet until every world passes.
+3. **Mr. Scott decides game feel.** Which upgrades are rewards and when, which towers feel too early, anything the sheet leaves to taste. Claude sets the numbers.
+4. **Lock the plan.** The sheet becomes the source of truth. AI Studio gets the numbers with each level's prompt.
+5. **Retune Worlds 1 to 3 once, to the plan.** This replaces the rest of robot fix plan step 7 and step 8 (Piercing Rail timing, Rail limits).
+6. **Build World 3 Levels 4 and 5, the boss level, then Worlds 4 to 8** from the locked plan. Each level arrives with its numbers set; tuning is one health number per difficulty plus Mr. Scott's playtest.
+
+## Known so far (Dec 4)
+
+- Piercing Rail carries Rail-era Expert (W2-L2 to W3-L3); without it the robot cannot win W2-L4, W2-L5 or W3-L1 Expert at today's health (`docs/balance-sweeps/2026-12-04-step8-rail.md`).
+- Mr. Scott wins all World 3 Expert levels first try with 3 Rails; World 1 and 2 Expert feel right (about 3 tries).
+- Mr. Scott's idea: a tower may come too early; it could start weaker and get its power back later as a reward, and the same could apply to other weapons.
+- Paused until the plan is locked: new level prompts, level retunes, the Rail prompt.

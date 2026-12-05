@@ -4,6 +4,10 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Power Plan approved, December 4, 2026, Opus)
+
+- Mr. Scott asked how to stop level-by-level retuning. Plan approved: plan the whole 8-world power curve in a sheet, robot-test it on a scratch copy, lock it, retune Worlds 1 to 3 once, then build from it. Written as docs/POWER-PLAN.md; CHECKLIST and STATUS updated.
+
 ## Session (S-89 check and Rail first look, December 4, 2026, Opus)
 
 - S-89 synced as c997ad9; diff is only the two numbers, BUILD.md and the log. Golden check not run (no other change).
