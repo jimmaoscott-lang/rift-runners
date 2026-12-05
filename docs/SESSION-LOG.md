@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Test 48: S-84, December 4, 2026, Sonnet)
+
+- S-84 passed (Studio 1326f08). Lab numbers match the scratch table; World 1 and W2-L1 unchanged; golden plans 104 same.
+- Added s84_cells.ts and s84_screen.py. Studio repo only read.
+- Next: robot fix plan step 5 (Opus).
+
 Sessions before December 1, the November 22 bug table and older plans are in `docs/archive/SESSION-LOG-ARCHIVE.md` (including Session 11, speech worker setup).
 
 ## Session (robot fix plan step 4, December 4, 2026, Opus)

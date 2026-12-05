@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 48: S-84, Rail openings out of the random plans (December 4, 2026, Sonnet)
+
+Passed (Studio 1326f08). Lint, build and check:audio pass (704 clips, 0 problem clips). Only Lab files, BUILD.md and the session log changed.
+
+- Seed 101, main seed: W3-L3 any 86 / 31 / 15 / 2. W3-L3 (all four), W3-L1 Expert, W2-L4 Expert, W2-L5 Expert and W2-L3 Hard match the scratch table on random win, Lab W and A, best, good and the Rail openings row.
+- World 1 and W2-L1: all 24 target cells identical to 3098c5c (random win, Lab, best, good, plans counted). No Rail openings row.
+- Golden plans against b046104: 104 same, 0 moved.
+- Screen, Skyreach Bridge at 1366 x 768 and 1093 x 614: robot v2.4, Rail openings line under Tap's place and fully on screen, Copy results includes it. W1-L1 prints no such line.
+- Test plans, W3-L3, against 3098c5c: only the version and "#18 robot best without" lines differ (robot best plan changed, as expected). Alarms unchanged: Rail Turret required on Hard; Spike Pit and Rift Crystal Launcher unused.
+
+Ranked problems:
+1. Most Rail levels now read "Too hard" on random plans. Expected. No level changes until step 7, after the targets are re-picked.
+2. W3-L3 best plan without the Rail wins 0 of 8 on Normal, Hard and Expert (medium confidence, Lab only). Step 5.
+3. At 1093 wide in Builder Mode, the top bar behind the Lab runs 47 px wide and pushes the Settings button off the edge (high confidence). Builder only; S-84 did not touch that file. Small, fix later.
+
+Not tested: audio, real mic, speech worker, Tap extra row.
+
+---
+
 ## Test 47: S-82 and S-83, test plans and tower alarms (December 4, 2026)
 
 Both passed (Studio 3098c5c). Lint, build and check:audio pass (704 clips, 0 problem clips). Only Lab files changed.

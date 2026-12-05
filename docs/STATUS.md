@@ -22,8 +22,8 @@ Updated December 4, 2026 (evening). Keep this to one page. Replace old facts ins
 - Dec 3: the S-71 robot rule shifted older Lab numbers (Claude's wording). Fix: S-72. W3-L3 waves designed on the robot: S-73.
 
 ## Do next
-1. Mr. Scott runs S-84 in AI Studio and syncs (robot fix plan step 4, Lab only). Then a Sonnet chat tests it.
-2. Robot fix plan step 5: better robot habits (Opus).
+1. S-84 passed (Test 48, Studio 1326f08). Robot fix plan step 4 done.
+2. Next: robot fix plan step 5, better robot habits (Opus).
 3. The Expert hero power item is on hold (Mr. Scott, Dec 2).
 4. Mr. Scott emails IT (if not sent yet): the four addresses in `CHECKLIST.md`, a student login, a student Chromebook.
 

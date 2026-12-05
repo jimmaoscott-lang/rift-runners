@@ -9,7 +9,7 @@ Goal (Mr. Scott): stop retuning every level. The robot sets every level's number
 - Step 1: done (S-79, Test 45).
 - Step 2: done (S-80 and S-81 passed, Test 46, Studio cb9f99c); golden plans tool (idea 48) done. Idea 47 (game vs Lab side by side) still needs a script in tools/studio-tests; Fable's harness is not in the repo.
 - Step 3: done (S-82 and S-83, Test 47, Studio 3098c5c).
-- Step 4: written as S-84 (Dec 4). Tested on scratch first (docs/balance-sweeps/2026-12-04-step4-openings.md). Openings leave the random pool but stay in the search as 60 starting plans, because removing them from the search collapsed the best plan on W3-L1 Expert. Every random plan still buys a Rail through the armor counter rule; step 5 fixes that.
+- Step 4: done (S-84, Test 48, Studio 1326f08). Written Dec 4. Tested on scratch first (docs/balance-sweeps/2026-12-04-step4-openings.md). Openings leave the random pool but stay in the search as 60 starting plans, because removing them from the search collapsed the best plan on W3-L1 Expert. Every random plan still buys a Rail through the armor counter rule; step 5 fixes that.
 - Step 7 note: re-pick the any-plan targets for the clean random pool before retuning (they were set when 65% of random plans were Mr. Scott's openings).
 
 - Found Dec 4 (unspent_check.ts, Skyreach Bridge): the robot only spends leftovers on upgrades for towers already in its plan. Once those are maxed it stops spending (Easy best plan: 1,337 then 2,190 crystals piling up in the last two waves). Add to step 5: when every planned tower is maxed, buy the next tower the counter rules pick. Crystals earned in the final wave cannot be spent and are expected (Expert: 393 of its 488).
