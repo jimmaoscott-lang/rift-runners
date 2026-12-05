@@ -89,8 +89,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott runs S-89, syncs, plays World 3 Expert (all three first try, Dec 4)
   - [ ] Robot fix plan steps 7 (rest) and 8: replaced by the Power Plan below
 - [ ] **Power Plan (docs/POWER-PLAN.md, approved Dec 4). Do this before any new level or retune.**
-  - [ ] Step 1: power sheet for all 8 worlds (Opus, Sheets artifact)
+  - [x] Step 1: power sheet for all 8 worlds (Opus, Sheets artifact, Dec 5): https://claude.ai/artifact/4nC1j7Xto4nPVeztX3Jn6R
+  - [x] Economy decided (Mr. Scott, Dec 4): reading 60%+ of crystals everywhere, kill cap 40 a wave, reading pay x1.15 a world from World 4
+  - [x] Step 1b: map coverage score for every built map (Dec 5, Maps tab)
   - [ ] Step 2: robot test of the plan on a scratch copy, world by world (Opus)
+    - [x] World 4 first pass (Dec 5): ramp reachable; Rails carry, Fog must-have on L4, Net unused
+    - [ ] Test range fixes (long-range price, long-range damage, later Piercing Rail) and bring Mr. Scott numbers (decision A)
+    - [ ] Rerun World 4 after the fix, then Worlds 5 to 8
   - [ ] Step 3: Mr. Scott decides game-feel items (reward unlocks, timing)
   - [ ] Step 4: lock the plan
   - [ ] Step 5: retune Worlds 1 to 3 once, to the plan (includes Piercing Rail timing)

@@ -61,6 +61,15 @@ Student side:
 - First meeting with a new creature: scout alone first, intel card, then the real wave.
 - Chromebook screen (1093 x 614): every good spot must be easy to see and tap.
 
+## Progress
+
+- **Step 1 done (Dec 4-5):** sheet "Rift Runners Power Plan" (Sheets artifact, https://claude.ai/artifact/4nC1j7Xto4nPVeztX3Jn6R; copy in docs/power-plan.xlsx). 41 levels, 39 defenders, 73 creatures, targets and notes. Tools: tools/power-plan/.
+- **Economy decided (Mr. Scott, Dec 4):** reading and lock bonuses earn at least 60% of crystals earned on every level and difficulty; kill crystals capped at 40 per wave; reading pay x1.0 in Worlds 1 to 3, then x1.15 a world (cap rises with it). With these, reading earns 78 to 85% on Expert and at least 61% everywhere.
+- **Step 1b done (Dec 5):** Maps tab. Every trail takes the same time to walk in this game (pathUnitFactor 0.055), so a longer trail means less time inside each tower's reach; switchbacks add reach. Coverage score 0.74 (Stonewatch Pass) to 1.21 (Bramble Crossing). Planned maps get a target of 0.9 to 1.1. Tower power in the sheet now includes time in reach.
+- **Biggest finding:** range is unpriced. Long-range towers get about 1.35x the time in reach of medium ones at no extra cost. That explains Inferno Mortar in World 1, Shatter Coil in Worlds 2 and 3, and Piercing Rail everywhere.
+- **Step 2 started (Dec 5): World 4** on stand-in maps (docs/balance-sweeps/2026-12-05-power-plan-w4.md). Ramp reachable on all 20 cells, but rule 3 fails: Rails carry W4-L1, W4-L2 Expert and W4-L4; Poison Fog is a must-have on W4-L4; Net Launcher is unused.
+- **Next (Opus):** test range fixes on the robot (long-range price, long-range damage, later Piercing Rail), bring Mr. Scott the numbers (decision A), give Barnacle Brutes a second answer, give the Net Launcher a job, rerun World 4, then Worlds 5 to 8.
+
 ## Known so far (Dec 4)
 
 - Piercing Rail carries Rail-era Expert (W2-L2 to W3-L3); without it the robot cannot win W2-L4, W2-L5 or W3-L1 Expert at today's health (`docs/balance-sweeps/2026-12-04-step8-rail.md`).

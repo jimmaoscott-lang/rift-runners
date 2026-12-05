@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Power Plan steps 1, 1b, start of 2, December 4-5, 2026, Opus)
+
+- Built the power sheet (Sheets artifact, copy docs/power-plan.xlsx): 41 levels with towers, rewards, creatures, problem and counter, income, pressure, target health, suggested balance, ramp; Defenders, Creatures, Maps, W4 robot test and Targets and notes tabs. Tools in tools/power-plan/.
+- Found: Piercing Rail carries W2-L2 to W3-L3 on paper too; reading fell to 37% of income on Expert (20% on Easy). Mr. Scott decided the economy mid-session: reading 60%+, kill cap per wave, reading pay by world. Claude set 40 a wave and x1.15 a world from World 4.
+- Step 1b (added by another session mid-way): every trail takes the same time to walk (pathUnitFactor 0.055), so long trails cut time in reach; switchbacks add it. Map scores 0.74 to 1.21. Range is unpriced: long-range towers get about 1.35x the time in reach.
+- Step 2 World 4 on stand-in maps, all four difficulties, plus the must-have alarm: ramp reachable; Rails carry 3 levels, Poison Fog must-have on W4-L4, Net Launcher unused. Data: docs/balance-sweeps/2026-12-05-power-plan-w4.md. AI-STUDIO.md decisions list has the economy (marked not built yet).
+- Next: Opus tests range fixes and brings decision A.
+
 ## Session (Power Plan approved, December 4, 2026, Opus)
 
 - Mr. Scott asked how to stop level-by-level retuning. Plan approved: plan the whole 8-world power curve in a sheet, robot-test it on a scratch copy, lock it, retune Worlds 1 to 3 once, then build from it. Written as docs/POWER-PLAN.md; CHECKLIST and STATUS updated.
