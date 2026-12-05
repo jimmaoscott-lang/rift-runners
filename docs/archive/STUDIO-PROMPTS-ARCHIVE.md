@@ -2,6 +2,143 @@
 
 Prompts that were tested or cancelled. Kept for history. Do not run any of these. Moved December 2, 2026.
 
+## S-85: Robot picks counters from the game's damage numbers (robot fix plan step 5, part 1)
+
+Status: tested (passed, Test 49, Studio f257463)
+Goes with: docs/BOT-FIX-PLAN.md step 5 (ideas 21, 22); data in docs/balance-sweeps/2026-12-04-step5-habits.md
+
+Why: The robot chooses towers from hand-written lists and bonuses. A hidden "armor needs a Rail or Acid" rule made every random plan on every Rail level buy a Rail. Claude tested a version that works out each tower's damage per crystal from the tower and creature numbers, using the same armor and resist math as the battle sim, on a scratch copy of 1326f08. New towers then need no robot edits. Run order: S-85, S-86, S-87, then sync once.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-85: the Lab robot picks counters from the game's damage numbers. Lab only. Do only this task. No game change.
+
+Reference code: tools/studio-tests/step5_patch.py in the jimmaoscott-lang/rift-runners repo (read only). Claude ran it on a scratch copy of this repo. It holds TypeScript inside Python strings, each piece behind a switch such as __H('ctr'). This task uses only the pieces behind 'ctr', 'arm5' and 'soft', always on. Do not add globalThis switches. Copy the logic exactly, in the same order; the order of random draws decides the numbers Claude checks.
+
+Files to change: src/balance/bot.ts, src/balance/labTypes.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/sim.ts, src/balance/labRunner.ts, src/balance/testPlans.ts, src/balance/labExtras.ts, the game engine, every level, tower and creature number, words, speech, audio, save data.
+
+1. Raise LAB_ROBOT_VERSION to 'v2.5 (S-85, Dec 4 2026)'.
+
+2. bot.ts: add the helper functions from the reference (S5_DMG_TYPE, s5Top, s5Cost, s5HitsAir, s5Mult, s5Power, s5Shreds, s5Effect, s5IsDamage, s5IsPack, s5IsFastAnswer, s5StopsRegen). Give them plain names if you like, for example towerDamageMult and towerPowerPerCrystal. Skip s5Support (not used). In short: s5Mult is the damage share the sim's damageCreature lets through (armor unless the tower pierces or is acid, the matching resist, never under 0.22, and 0 when the tower cannot hit a flier). s5Power is level 3 damage per second divided by the crystals to reach level 3, with splash, chain and trail area counted against packs.
+
+3. getTowerEffectiveness(type, creatures, preferMulti) returns s5Effect(type, creatures, preferMulti) * 10. Remove the old body and its hand bonuses (support 0.45, gravity 0.65, multi 1.35 and 1.1, fast pack 1.35, Rail and Acid armor 1.45 and 1.25, regen 1.45, flier 1.15).
+
+4. pickWeightedCounterType: after scoring, keep the counters that score at least 45% of the top score and pick one at random with chance in proportion to its score (one rng() draw, walk the list in score order). This replaces the old "top 72% plus 62% best" rule.
+
+5. generateRandomGenesMrScott, the wave loop, step 2 (armor). Replace both blocks (heavy armor, then armored) with the reference block behind __H('ctr'), using 0.5 as the line (the 'arm5' value): for the heavy armor list, then the armored list, the wave is answered when an owned tower's level stats crack armor (s5Shreds) or an owned damage tower lets through at least 50% against every creature in that list. If not answered, add the pickWeightedCounterType choice for that list, with preferMulti false, from the damage towers that were not at their field limit when the step began (the list is made once, before the heavy armor check).
+
+6. Same function: the regen pool is towers whose damage is fire or acid, or whose specialty a has burnDps. The swarm pool is damage towers with s5IsPack. The fast pack pool is towers whose level 3 stats have hold, foam, or chain above 1. Everything else in the wave loop stays as it is.
+
+7. generateRandomGenes (the old 'current' robot, not used by the Lab) may keep its own rules.
+
+8. Expected: random plans win moves on most levels, in World 1 too. That is correct. Do not change any level, wave, health, crystal or target number because of it. Claude retunes every level once after step 5 (robot fix plan step 7).
+
+9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-85: robot picks counters from the damage numbers (robot v2.5)." In BUILD.md add under Mr. Scott's decisions: "Dec 4: the Lab robot works out counters from the tower and creature numbers with the sim's own armor and resist math. No hand lists and no Rail or Acid bonus (S-85)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Balance Lab, pick Stonewatch Pass, press Run: the header says Robot v2.5 and the run finishes.
+3. Go straight on to S-86. Sync after S-87.
+
+CLAUDE TESTS AFTER: together with S-86 and S-87 (see S-87).
+
+---
+
+## S-86: Robot builds a kill zone first and spends its leftovers (robot fix plan step 5, part 2)
+
+Status: tested (passed, Test 49, Studio f257463)
+Goes with: docs/BOT-FIX-PLAN.md step 5 (idea 20, and the leftover crystals found Dec 4); S-85 must be built first
+
+Why: Mr. Scott builds his kill zone first; the robot did that in 7 of 10 plans and often put its first two towers elsewhere. And once every tower in its plan was maxed, the robot stopped spending (Skyreach Bridge Easy left 1,337 then 2,190 crystals in the last two waves). On the scratch copy, kill zone first raised random plans win 3 to 10 points on most cells, and reserve towers cut unspent crystals about in half.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-86: the Lab robot builds its kill zone first and spends its leftover crystals. Lab only. Do only this task. S-85 must be built first. No game change.
+
+Reference code: tools/studio-tests/step5_patch.py in the jimmaoscott-lang/rift-runners repo (read only). This task uses only the pieces behind 'kz' and 'leftover', always on, no globalThis switches. Do not add the pieces behind 'slow' or 'finish' (Claude tested them and dropped them). Copy the logic exactly, in the same order of random draws.
+
+Files to change: src/balance/bot.ts, src/balance/sim.ts (the Lab's battle sim only), src/balance/labTypes.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: the game engine (CanvasBattleEngine and everything students play), src/balance/labRunner.ts, src/balance/testPlans.ts, every level, tower and creature number, words, speech, audio, save data.
+
+1. Raise LAB_ROBOT_VERSION to 'v2.6 (S-86, Dec 4 2026)'.
+
+2. Kill zone first (bot.ts, generateRandomGenesMrScott):
+   - useKillbox = rng() < 0.9 (was 0.7).
+   - addTower: when useKillbox is true, every tower goes through pickSpot (the kill zone), the first two included. When useKillbox is false, keep today's rule (first two towers 55% pickDiverseRailSpot). In code: useKillbox ? pickSpot(kind) : (genes.length < 2 && kind is tower && rng() < 0.55 ? pickDiverseRailSpot(false) : pickSpot(kind)).
+
+3. Reserve towers (bot.ts, generateRandomGenesMrScott):
+   - maxTowers gets 3 more: Math.min(spots, (12, 14 or 16 as today) + 3).
+   - In the step 5 spend loop only, the "genes.length < maxTowers" check becomes "genes.length < maxTowers - 3", so ordinary buying is unchanged.
+   - After the late upgrade pass and before the return, add up to 3 reserve towers exactly as the reference does: pickWeightedCounterType among damage towers not at their field limit, against every creature in the level, preferMulti when any wave has a swarm; spot from pickSpot; addTowerAtSpot with buyBeforeWave, lv2Wave, lv3Wave and specWave all set to the last planned wave, spec from chooseSmartSpec, interleaveImmediate true. Mark the gene reserve: true. Stop early when no tower can be added.
+   - Add reserve?: boolean to InternalTowerGene and to TowerPlanItem in sim.ts. genesToTowerPlan copies it. cloneGenes keeps it.
+
+4. Spend leftovers (sim.ts, spendLeftoverCrystalsBeforeWave): when no upgrade can be bought, and every built defender already has its specialty, find the first pending build action whose plan item has reserve. If that tower type is at its field limit, drop the action and look again. If crystals are short, stop. Otherwise place it (resolvePadForPlan, placeDefender, defendersByPlan) and keep looping, so the same pass upgrades it when crystals allow. Its queued upgrade actions stay where they are. This runs only when spendLeftoverCrystals is on (the Lab robot).
+
+5. Expected: random plans win rises on many cells and unspent crystals fall. Do not change any level number because of it.
+
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-86: robot builds its kill zone first and spends leftovers on reserve towers (robot v2.6)." In BUILD.md add: "Dec 4: the Lab robot builds its kill zone first in 9 of 10 plans and keeps 3 reserve towers it builds once every tower is maxed, so it spends everything (S-86)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Balance Lab, pick Skyreach Bridge, press Run: header says Robot v2.6.
+3. Go straight on to S-87. Sync after S-87.
+
+CLAUDE TESTS AFTER: together with S-85 and S-87 (see S-87).
+
+---
+
+## S-87: Robot search tries specialties, targeting and the test plans, and shows its best plan without Rails (robot fix plan step 5, part 3)
+
+Status: tested (passed, Test 49, Studio f257463)
+Goes with: docs/BOT-FIX-PLAN.md step 5 (ideas 23, 24, 33, 34); S-85 and S-86 must be built first
+
+Why: The search never tried a different specialty or targeting on its own, so towers like the Shatter Coil were rarely tested. Starting the search from the 16 test plans gives it strong plans without Rails to improve. A "Best without Rail" line shows how far a plan without Rails gets on each level, which Claude needs for the Rail question (step 8).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-87: the Lab robot's search tries specialties, targeting and the test plans, and the Lab shows the best plan without Rails. Lab only. Do only this task. S-85 and S-86 must be built first. No game change.
+
+Reference code: tools/studio-tests/step5_patch.py and tools/studio-tests/step5.ts in the jimmaoscott-lang/rift-runners repo (read only). This task uses only the pieces behind 'spec', 'seedtp' and 'style', always on, no globalThis switches. Do not add 'spots100' (placement spots stay at 50). Copy the logic exactly.
+
+Files to change: src/balance/bot.ts, src/balance/testPlans.ts, src/balance/labRunner.ts, src/balance/labTypes.ts, src/components/BalanceLabScreen.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/sim.ts, the game engine, every level, tower and creature number, words, speech, audio, save data.
+
+1. Raise LAB_ROBOT_VERSION to 'v2.7 (S-87, Dec 4 2026)'.
+
+2. Specialty and targeting (bot.ts, mutateGenes): at the start of each of the 1 or 2 mutations, with chance 0.18 (one rng() draw) pick one tower at random. Then one more rng() draw: under 0.5, give it a specialty if it has none (a or b at random, level 2 and 3 filled in, specialty one wave after level 3) or swap a and b; otherwise change its targeting to one of the other two of first, strong, last. Normalize the timing and go to the next mutation. Otherwise the mutation runs as today.
+
+3. Test plans as starting plans:
+   - testPlans.ts: export testPlanStarts(levelId, difficulty): for each plan from plansFor(levelId, difficulty) that has wants, add buildTestPlan(levelId, wants, 'tall', false, noUp) and then buildTestPlan(levelId, wants, 'wide', false, noUp). Same as __TP_PLANS in step5.ts.
+   - bot.ts: add startPlans?: TowerPlanItem[][] to BotSearchInput. In runBalanceBot, in 'mr_scott' mode, after the Rail openings and before candidates.sort, turn each start plan into genes and score it as in the reference ('seedtp' block): find its spot among the robot's spots by pad id or u and v; if it is missing, take it from samplePlacementSpots(levelId, 50), give it id 'tp-' + its id, and add it to the tower or trail spots; copy type, wave, level 2, level 3, specialty, targeting and order. Score with evaluateGenes, origin 'opening', and push into candidates only (never into allEvaluated or randomPlansEvaluated, never counted as random plans). Count these sims in totalPlannedEvals.
+   - labRunner.ts and testPlans.ts (check 18b): pass startPlans: testPlanStarts(levelId, difficulty) in every runBalanceBot call with robotMode 'mr_scott'.
+
+4. Best without Rail (bot.ts, runBalanceBot): on levels that have the Rail Turret, after the good plan, take the highest scoring plan with no Rail Turret among everything the search scored (allEvaluated plus candidates). Play it on the word rolls with evalMultiSeed. Add to the report: noRailBest?: { winRate: number; anchorPct: number; towers: number }. Leave it undefined on levels without the Rail Turret or when no such plan exists. Copy it onto the Lab cell result (cached reports too).
+
+5. Text report (labTypes.ts), right after the Rail openings line, only on Rail levels, one line from each difficulty's target cell:
+   Best without Rail  Easy 100W 100A | Normal 100W 97A | Hard 80W 51A | Expert 0W 0A
+   W and A are whole percents over the word rolls. Show "none" when no plan without a Rail was scored and "..." for a difficulty not run yet. Screen (BalanceLabScreen.tsx): the same line under the Rail openings row, same style. At 1366 x 768 and 1093 x 614 nothing may run off the screen.
+
+6. Expected: random plans win does not change from S-86 (the search does not touch random plans). Best plans may get a little stronger. Do not change any level number.
+
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-87: robot search tries specialties, targeting and the test plans; Best without Rail line (robot v2.7)." In BUILD.md add: "Dec 4: the Lab robot's search also starts from the test plans and tries other specialties and targeting. The Lab shows the best plan without Rails on Rail levels (S-87). New robot measures stay report only until Claude's retune pass."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Balance Lab, pick Skyreach Bridge, press Run: header says Robot v2.7, and a "Best without Rail" line shows under Rail openings.
+3. Thornwood Edge (W1-L1) shows no Best without Rail line (no Rail Turret there).
+4. Sync now (once, for S-85, S-86 and S-87 together).
+
+CLAUDE TESTS AFTER: Lab main row at seeds 101 and 202 matches docs/balance-sweeps/2026-12-04-step5-habits.md, "New" columns (for example W3-L3 random plans win 78 / 24 / 10 / 2 on seed 101; W2-L2 Normal 77; W1-L2 Expert 56; Best without Rail on W3-L1 Normal 100W 100A). Small gaps are fine if the Lab's other calls draw random numbers in another order; any gap over 3 points gets traced. Unspent crystals about half of v2.4. Golden plans: 104 the same, 0 moved (no game change). Test plans 1 to 16 unchanged; check 18b may move. Screen at both sizes.
+
+---
+
 ## S-84: Rail openings leave the random plans and get their own row (robot fix plan step 4)
 
 Status: tested

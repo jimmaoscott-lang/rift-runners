@@ -83,7 +83,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude tested step 5 habits on a scratch copy and wrote S-85, S-86 and S-87 (Dec 4)
   - [x] Mr. Scott runs S-85, S-86 and S-87, then syncs once; Claude tests them (passed, Test 49)
   - [x] Robot fix plan step 6 tested on scratch and written as S-88 (creature health spread, Dec 4)
-  - [ ] Mr. Scott runs S-88 and syncs; Claude tests it (Test 50); Mr. Scott plays one level per world
+  - [x] Mr. Scott runs S-88 and syncs; Claude tests it (passed Dec 4, Test 50)
+  - [ ] Mr. Scott plays one level per world on the new build
   - [ ] Robot fix plan steps 7 and 8 (docs/BOT-FIX-PLAN.md): one retune of every level, then the Rail question
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide

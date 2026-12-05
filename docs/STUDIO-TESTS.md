@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 50: S-88, creature health spread, robot fix plan step 6 (December 4, 2026, Sonnet)
+
+Passed (Studio 9fe0712, robot v2.8). Lint, build and check:audio pass (704 clips, 0 problem clips). Only the six named files changed, and the decision is in BUILD.md.
+
+- Every target cell, Lab seeds 101 and 202 (104 cells): all identical to docs/balance-sweeps/step6-raw/sp08_101.txt and sp08_202.txt (run time column aside). Studio runs: step6-raw/studio_v28_101.txt and studio_v28_202.txt.
+- Golden plans against b046104: 83 same, 21 moved, every line identical to step6-raw/golden_08.txt. New golden set saved for 9fe0712 (tools/studio-tests/golden_9fe0712.json); it replays with 0 moved.
+- Browser, W1-L1 and W3-L3 on Normal at 1366 x 768 and 1093 x 614, 200 spawns per type: W1-L1 Wisp 8 to 10, Rift Splitter 65 to 76; W3-L3 Rime Hound 18 to 21, Rift Splitter 32 to 37. Thornking and Iron Warden are the same number every time. Health bars start full. Natural Wave 1 creatures show the spread. Only the usual offline 404 and blocked network errors.
+- Split children get no roll: every Wisp from a split had the same health (9 in W1-L1, 4 in W3-L3). They do not follow the parent's spread there, because the existing split rule never scales a child below its base (the parent has less than its base 140 on these levels). S-88 did not change that rule.
+- The scripted student (playtest_level.py, Level 1 Normal, every word right) lost on this build (2 of 2) and also on the build before S-88 (f257463, 2 of 2). The script never upgrades, so this is no sign of a change from S-88.
+
+Ranked problems:
+1. None from S-88.
+2. To watch (low confidence): the scripted student losing Level 1 Normal with perfect reading. The Lab and golden plans win it easily. Check a real first try on Level 1 with a student, or rework the script, before changing anything.
+
+Not tested: audio, real mic, speech worker, Tap extra row, how the spread feels to a person.
+
+---
+
 ## Test 49: S-85, S-86 and S-87, robot fix plan step 5 (December 4, 2026, Opus)
 
 All three passed (Studio f257463, robot v2.7). Lint, build and check:audio pass (0 problem clips). Only Lab files, BUILD.md and the session log changed; the game engine was not touched. The sim.ts change sits inside the Lab's leftover spending only. Three decisions are in BUILD.md.

@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Test 50: S-88, December 4, 2026, Sonnet)
+
+- S-88 passed (Studio 9fe0712, robot v2.8). 104 Lab cells identical to the step 6 scratch run; golden plans moved exactly the 21 predicted lines; health spread, bosses and split children checked in the browser.
+- Saved golden_9fe0712.json; added s88_browser.py; archived S-85 to S-87. Studio repo only read.
+- Next: Mr. Scott plays one level per world, then step 7 (Opus).
+
 ## Session (robot fix plan step 6, December 4, 2026, Opus)
 
 - No new Studio build since Test 49 (f257463), so no Chrome test. Lint passes.
