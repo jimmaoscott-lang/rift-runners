@@ -41,7 +41,7 @@ Map:
 - Chokepoints (bridges, narrow passes) where a Golem or trap holds a whole group.
 - Number of good build spots near the trail, and room left after the field limits.
 - Distance from the rift to the first good kill zone (early waves) and from the last kill zone to the Anchor (no backup).
-- Fliers: check whether they follow the trail or cut across; if they cut across, trail length does not slow them.
+- Fliers follow the trail (Mr. Scott, Dec 4), so trail length and switchbacks count for them too. What changes is which towers can hit them.
 - Later: more than one rift opening (World 4).
 
 Creatures and waves:
