@@ -96,10 +96,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] World 4 first pass (Dec 5): ramp reachable; Rails carry, Fog must-have on L4, Net unused
     - [ ] Test range fixes (long-range price, long-range damage, later Piercing Rail) and bring Mr. Scott numbers (decision A)
     - [ ] Rerun World 4 after the fix, then Worlds 5 to 8
-  - [ ] Step 3: Mr. Scott decides game-feel items (reward unlocks, timing)
+    - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels to the robot and the sheet (POWER-PLAN.md, Gemini report gaps 2 and 3)
+  - [ ] Step 3: Mr. Scott decides game-feel items (reward unlocks, timing, breather waves: POWER-PLAN.md Gemini report gap 1)
   - [ ] Step 4: lock the plan
   - [ ] Step 5: retune Worlds 1 to 3 once, to the plan (includes Piercing Rail timing)
   - [ ] Step 6: build the rest of World 3, then Worlds 4 to 8 from the plan
+    - [ ] World 4: first waves after a second rift opening come one opening at a time or carry 20 to 30% less power (POWER-PLAN.md, Gemini report gap 4)
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

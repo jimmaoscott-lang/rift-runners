@@ -61,6 +61,17 @@ Student side:
 - First meeting with a new creature: scout alone first, intel card, then the real wave.
 - Chromebook screen (1093 x 614): every good spot must be easy to see and tap.
 
+## Gaps found in the Gemini balance report (Dec 5)
+
+Mr. Scott had Claude check a Gemini report on tower defense wave balancing against this plan. Most of it was already covered (time in reach, power budget, spawn groups with gap and delay, reading-first economy, map coverage, armor cap, the Balance Lab). Four items were missing; Mr. Scott approved adding them (Dec 5).
+
+1. **Breather waves (Step 3, Mr. Scott decides).** Inside every level, wave health only climbs (W1 waves run 1.0, 1.18, 1.4, 1.65, 1.95, 2.25). There is no easier wave after a hard one. Option: a sawtooth, where a lighter wave (or a swarm that pays well) follows each spike, so students get a win, rebuild and feel strong. Ties to rule 1 (kids quit when difficulty feels uneven). Decide whether to use it, and where (inside levels, between levels, or both).
+2. **Closest-call number (Step 2, add to the robot).** The Lab records Anchor lost per wave, but not how far the lead creature got. A wave won with no Anchor lost might have been close or a walkover, and the Lab cannot tell. Add the furthest point any creature reached (0 to 1 along the trail) to each wave's results. Starting targets: 0.35 to 0.60 on normal waves, 0.65 to 0.85 on spike and boss waves. This may explain why the robot reads a little easy next to Mr. Scott's play.
+3. **A job for every wave (Step 2, add to the sheet and the robot).** Label each wave: intro, normal, test (mixes known creatures), breather, spike or boss. The Lab grades each wave against the target for its label (item 2) instead of one target for the whole level. Labels go in the power sheet first, then in the level data when levels are retuned (Step 5).
+4. **World 4 rift openings (Step 6, World 4 plan).** When a second rift opening first appears, its early waves either come from one opening at a time or carry 20 to 30% less creature power, since covering two paths costs more crystals early.
+
+Not adopted from the report: its damage-margin rule (1.15x to 1.35x), its budget formula and its +8 to 12% health per wave. The Lab tests real plans, which is a better measure than those rules of thumb.
+
 ## Progress
 
 - **Step 1 done (Dec 4-5):** sheet "Rift Runners Power Plan" (Sheets artifact, https://claude.ai/artifact/4nC1j7Xto4nPVeztX3Jn6R; copy in docs/power-plan.xlsx). 41 levels, 39 defenders, 73 creatures, targets and notes. Tools: tools/power-plan/.

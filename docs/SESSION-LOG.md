@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Gemini balance report check, December 5, 2026, Opus)
+
+- Mr. Scott shared a Gemini report on tower defense wave balancing. Claude checked it against POWER-PLAN.md and the Studio code. Most of it was already covered.
+- Four gaps added to POWER-PLAN.md and CHECKLIST.md (approved by Mr. Scott): breather waves (Step 3 decision), closest-call number per wave and wave labels (Step 2 robot work), and gentler first waves at World 4's second rift opening (Step 6).
+- No code or level numbers changed.
+
 ## Session (Power Plan steps 1, 1b, start of 2, December 4-5, 2026, Opus)
 
 - Built the power sheet (Sheets artifact, copy docs/power-plan.xlsx): 41 levels with towers, rewards, creatures, problem and counter, income, pressure, target health, suggested balance, ramp; Defenders, Creatures, Maps, W4 robot test and Targets and notes tabs. Tools in tools/power-plan/.
