@@ -1,0 +1,105 @@
+same  w1-l1 easy best: was 20/20 100%, now 20/20 100%
+same  w1-l1 easy first-try p90: was 20/20 100%, now 20/20 100%
+same  w1-l1 normal best: was 20/20 100%, now 20/20 99%
+MOVED w1-l1 normal first-try p90: was 19/20 82%, now 19/20 72%
+same  w1-l1 hard best: was 20/20 100%, now 20/20 100%
+same  w1-l1 hard first-try p90: was 20/20 78%, now 20/20 82%
+same  w1-l1 expert best: was 20/20 100%, now 20/20 99%
+same  w1-l1 expert first-try p90: was 20/20 58%, now 20/20 59%
+same  w1-l2 easy best: was 20/20 100%, now 20/20 100%
+same  w1-l2 easy first-try p90: was 20/20 100%, now 20/20 100%
+same  w1-l2 normal best: was 20/20 99%, now 20/20 96%
+same  w1-l2 normal first-try p90: was 20/20 99%, now 20/20 99%
+same  w1-l2 hard best: was 20/20 100%, now 20/20 100%
+same  w1-l2 hard first-try p90: was 20/20 100%, now 20/20 100%
+same  w1-l2 expert best: was 20/20 100%, now 20/20 100%
+same  w1-l2 expert first-try p90: was 20/20 79%, now 20/20 79%
+same  w1-l3 easy best: was 20/20 100%, now 20/20 100%
+same  w1-l3 easy first-try p90: was 20/20 95%, now 20/20 96%
+same  w1-l3 normal best: was 19/20 66%, now 20/20 71%
+same  w1-l3 normal first-try p90: was 17/20 52%, now 18/20 54%
+same  w1-l3 hard best: was 19/20 71%, now 18/20 71%
+same  w1-l3 hard first-try p90: was 18/20 63%, now 17/20 67%
+same  w1-l3 expert best: was 20/20 85%, now 20/20 85%
+MOVED w1-l3 expert first-try p90: was 12/20 27%, now 10/20 26%
+same  w1-l4 easy best: was 19/20 80%, now 19/20 83%
+same  w1-l4 easy first-try p90: was 19/20 82%, now 19/20 81%
+same  w1-l4 normal best: was 20/20 92%, now 20/20 93%
+same  w1-l4 normal first-try p90: was 20/20 88%, now 20/20 89%
+same  w1-l4 hard best: was 20/20 92%, now 20/20 94%
+same  w1-l4 hard first-try p90: was 18/20 61%, now 18/20 58%
+same  w1-l4 expert best: was 20/20 88%, now 20/20 86%
+MOVED w1-l4 expert first-try p90: was 20/20 69%, now 20/20 60%
+MOVED w1-l5 easy best: was 19/20 85%, now 17/20 83%
+same  w1-l5 easy first-try p90: was 20/20 100%, now 20/20 100%
+same  w1-l5 normal best: was 20/20 98%, now 20/20 99%
+same  w1-l5 normal first-try p90: was 19/20 73%, now 18/20 70%
+same  w1-l5 hard best: was 20/20 97%, now 20/20 98%
+same  w1-l5 hard first-try p90: was 20/20 90%, now 20/20 92%
+same  w1-l5 expert best: was 20/20 86%, now 20/20 88%
+same  w1-l5 expert first-try p90: was 20/20 58%, now 19/20 54%
+same  w2-l1 easy best: was 20/20 98%, now 20/20 98%
+same  w2-l1 easy first-try p90: was 20/20 97%, now 20/20 97%
+same  w2-l1 normal best: was 20/20 100%, now 20/20 100%
+MOVED w2-l1 normal first-try p90: was 20/20 97%, now 20/20 89%
+same  w2-l1 hard best: was 20/20 96%, now 20/20 95%
+same  w2-l1 hard first-try p90: was 20/20 69%, now 19/20 68%
+same  w2-l1 expert best: was 20/20 88%, now 20/20 91%
+MOVED w2-l1 expert first-try p90: was 18/20 30%, now 13/20 27%
+same  w2-l2 easy best: was 20/20 98%, now 20/20 98%
+same  w2-l2 easy first-try p90: was 20/20 98%, now 20/20 98%
+same  w2-l2 normal best: was 20/20 91%, now 20/20 87%
+same  w2-l2 normal first-try p90: was 20/20 95%, now 20/20 94%
+same  w2-l2 hard best: was 20/20 90%, now 20/20 88%
+same  w2-l2 hard first-try p90: was 19/20 45%, now 20/20 45%
+same  w2-l2 expert best: was 20/20 98%, now 20/20 98%
+MOVED w2-l2 expert first-try p90: was 12/20 21%, now 14/20 27%
+MOVED w2-l3 easy best: was 20/20 96%, now 20/20 90%
+same  w2-l3 easy first-try p90: was 20/20 96%, now 20/20 96%
+MOVED w2-l3 normal best: was 19/20 86%, now 19/20 78%
+same  w2-l3 normal first-try p90: was 20/20 83%, now 20/20 83%
+MOVED w2-l3 hard best: was 19/20 76%, now 19/20 69%
+same  w2-l3 hard first-try p90: was 19/20 56%, now 19/20 52%
+same  w2-l3 expert best: was 20/20 91%, now 20/20 87%
+same  w2-l3 expert first-try p90: was 20/20 73%, now 20/20 70%
+same  w2-l4 easy best: was 17/20 85%, now 18/20 86%
+same  w2-l4 easy first-try p90: was 20/20 100%, now 20/20 100%
+same  w2-l4 normal best: was 20/20 81%, now 20/20 76%
+same  w2-l4 normal first-try p90: was 19/20 87%, now 18/20 86%
+MOVED w2-l4 hard best: was 19/20 84%, now 18/20 75%
+same  w2-l4 hard first-try p90: was 20/20 90%, now 20/20 91%
+MOVED w2-l4 expert best: was 20/20 84%, now 20/20 72%
+same  w2-l4 expert first-try p90: was 20/20 76%, now 20/20 74%
+MOVED w2-l5 easy best: was 18/20 61%, now 18/20 54%
+same  w2-l5 easy first-try p90: was 20/20 99%, now 20/20 95%
+same  w2-l5 normal best: was 17/20 67%, now 17/20 66%
+same  w2-l5 normal first-try p90: was 17/20 61%, now 17/20 62%
+MOVED w2-l5 hard best: was 20/20 79%, now 20/20 52%
+MOVED w2-l5 hard first-try p90: was 19/20 51%, now 18/20 38%
+same  w2-l5 expert best: was 20/20 87%, now 20/20 84%
+same  w2-l5 expert first-try p90: was 20/20 68%, now 20/20 67%
+MOVED w3-l1 easy best: was 19/20 93%, now 18/20 87%
+MOVED w3-l1 easy first-try p90: was 18/20 85%, now 19/20 92%
+same  w3-l1 normal best: was 19/20 90%, now 19/20 88%
+same  w3-l1 normal first-try p90: was 20/20 100%, now 20/20 100%
+same  w3-l1 hard best: was 20/20 96%, now 20/20 96%
+same  w3-l1 hard first-try p90: was 20/20 100%, now 20/20 99%
+MOVED w3-l1 expert best: was 20/20 99%, now 20/20 91%
+MOVED w3-l1 expert first-try p90: was 4/20 2%, now 9/20 10%
+same  w3-l2 easy best: was 18/20 78%, now 18/20 78%
+same  w3-l2 easy first-try p90: was 20/20 95%, now 20/20 95%
+same  w3-l2 normal best: was 19/20 86%, now 19/20 89%
+MOVED w3-l2 normal first-try p90: was 13/20 36%, now 14/20 44%
+same  w3-l2 hard best: was 19/20 94%, now 19/20 91%
+same  w3-l2 hard first-try p90: was 20/20 91%, now 20/20 90%
+same  w3-l2 expert best: was 20/20 95%, now 20/20 96%
+same  w3-l2 expert first-try p90: was 0/20 0%, now 0/20 0%
+same  w3-l3 easy best: was 20/20 99%, now 20/20 100%
+same  w3-l3 easy first-try p90: was 20/20 100%, now 20/20 99%
+same  w3-l3 normal best: was 14/20 57%, now 13/20 54%
+same  w3-l3 normal first-try p90: was 20/20 99%, now 20/20 100%
+same  w3-l3 hard best: was 19/20 95%, now 20/20 99%
+same  w3-l3 hard first-try p90: was 20/20 96%, now 20/20 94%
+same  w3-l3 expert best: was 20/20 98%, now 20/20 94%
+MOVED w3-l3 expert first-try p90: was 20/20 82%, now 20/20 67%
+21 plan(s) moved

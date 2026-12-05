@@ -4,6 +4,13 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (robot fix plan step 6, December 4, 2026, Opus)
+
+- No new Studio build since Test 49 (f257463), so no Chrome test. Lint passes.
+- Tested an 8% creature health spread on a scratch copy (bosses and split children excluded, own random stream): all 52 cells at Lab seeds 101 and 202, golden plans, health curves at 1% steps, and a 3-Rail Skyreach Bridge Expert probe. Data: docs/balance-sweeps/2026-12-04-step6-health-spread.md (raw in step6-raw/).
+- Lab numbers move within noise; the worst 1% health step on the 3-Rail plan drops from 37 to 20 Anchor points. Wrote S-88 (game and Lab, robot v2.8).
+- Added step6_patch.py, s6cells.ts, s6cmp.py, s6curve.ts, s6fine.ts, s6rail.sh; rail_stack.ts gained plans rail3 and rail3f. Studio repo only read.
+
 ## Session (Test 49: S-85 to S-87, December 4, 2026, Opus)
 
 - S-85, S-86 and S-87 passed (Studio f257463, robot v2.7). All 104 target cells on Lab seeds 101 and 202 identical to the step 5 scratch run. Golden plans 104 same, 0 moved. Lab screen fine at both sizes; Best without Rail line shows on Skyreach Bridge, not on Thornwood Edge.

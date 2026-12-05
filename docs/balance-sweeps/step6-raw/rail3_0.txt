@@ -1,0 +1,10 @@
+0.28 base expert rail3: win 100% anchor 74% | 1:W12 2:W13 3:W10 4
+0.29 base expert rail3: win 96% anchor 61% | 1:W11 2:W10 3:W7 4:W
+0.3 base expert rail3: win 100% anchor 59% | 1:W14 2:W14 3:W6 4:
+0.31 base expert rail3: win 67% anchor 22% | 1:L0 2:L0 3:W4 4:W10
+0.32 base expert rail3: win 50% anchor 17% | 1:L0 2:L0 3:W5 4:L0 
+0.33 base expert rail3: win 33% anchor 19% | 1:L0 2:L0 3:W19 4:L0
+0.34 base expert rail3: win 8% anchor 4% | 1:L0 2:L0 3:L0 4:L0 5:
+0.35 base expert rail3: win 4% anchor 2% | 1:L0 2:L0 3:L0 4:L0 5:
+0.36 base expert rail3: win 0% anchor 0% | 1:L0 2:L0 3:L0 4:L0 5:
+0.37 base expert rail3: win 0% anchor 0% | 1:L0 2:L0 3:L0 4:L0 5:

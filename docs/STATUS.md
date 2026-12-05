@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 4, 2026 (night). Keep this to one page. Replace old facts instead of adding to them.
+Updated December 4, 2026 (late night). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -22,9 +22,10 @@ Updated December 4, 2026 (night). Keep this to one page. Replace old facts inste
 - Dec 3: the S-71 robot rule shifted older Lab numbers (Claude's wording). Fix: S-72. W3-L3 waves designed on the robot: S-73.
 
 ## Do next
-1. Next Claude session (Opus): robot fix plan step 6 (creature health spread), tested on scratch first.
-2. The Expert hero power item is on hold (Mr. Scott, Dec 2).
-3. Mr. Scott emails IT (if not sent yet): the four addresses in `CHECKLIST.md`, a student login, a student Chromebook.
+1. Mr. Scott runs S-88 in AI Studio and syncs (one prompt, "Sync now").
+2. Next Claude session (Sonnet): test S-88 (Test 50) against docs/balance-sweeps/step6-raw/, re-save golden plans. Then Mr. Scott plays one level per world. Then step 7 (Opus).
+3. The Expert hero power item is on hold (Mr. Scott, Dec 2).
+4. Mr. Scott emails IT (if not sent yet): the four addresses in `CHECKLIST.md`, a student login, a student Chromebook.
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
@@ -45,6 +46,7 @@ Updated December 4, 2026 (night). Keep this to one page. Replace old facts inste
 - Dec 4 (late): step 5 tested on scratch and written as S-85 (counters from the damage numbers), S-86 (kill zone first, reserve towers for leftovers) and S-87 (search tries specialties, targeting and the test plans; Best without Rail line). Seeds agree better (2.0 points apart on average, was 3.1), unspent crystals halved, best plans a bit stronger. Random plans win moves -22 to +29 points per cell; expected, fixed at step 7. Dropped: finish one tower first, slows ahead, 100 spots.
 - Dec 4 (night): S-85, S-86 and S-87 passed (Test 49, Studio f257463, robot v2.7). All 104 Lab cells on seeds 101 and 202 match the step 5 scratch run exactly; golden plans 104 same, 0 moved. Step 5 done. Best without Rail line works; no plan without a Rail wins any Expert level except W2-L2 (evidence for step 8).
 - Dec 4: step 4 tested on scratch and written as S-84. Random plans win drops 10 to 37 points on Rail levels (Skyreach Bridge Expert 24% to 2%); the Lab will show most Rail levels as too hard. Expected; no level changes until step 7, and the any-plan targets get re-picked first.
+- Dec 4 (night, later): step 6 tested on scratch and written as S-88 (creature health varies 8% either way; bosses and split children excluded; robot v2.8). Lab random plans win moves 0.8 points on average; 21 of 104 golden plans move a little. It softens one-hit kill lines (37 to 20 Anchor points in the worst 1% step on a 3-Rail Skyreach Bridge plan). No level changes until step 7.
 
 ## Coming up
 - Expert hero power work (on hold).

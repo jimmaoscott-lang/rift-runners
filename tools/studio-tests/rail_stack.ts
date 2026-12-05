@@ -26,6 +26,8 @@ const plans: Record<string, any[]> = {
   // Rails only: 6 Piercing Rails, nothing else
   wall6: (() => { order = 0; return [rail('tw-7', 1), rail('tw-9', 2), rail('tw-6', 3), rail('tw-11', 4), rail('tw-5', 5), rail('tw-2', 6)]; })(),
   wall8: (() => { order = 0; return [rail('tw-7', 1), rail('tw-9', 2), rail('tw-6', 3), rail('tw-11', 4), rail('tw-5', 5), rail('tw-2', 5), rail('tw-12', 6), rail('tw-13', 6)]; })(),
+  rail3: (() => { order = 0; return [rail('tw-7', 1), rail('tw-9', 2), rail('tw-6', 3)]; })(),
+  rail3f: (() => { order = 0; return [foam('tw-4', 1), rail('tw-7', 1), rail('tw-9', 2), rail('tw-6', 3)]; })(),
   // One Rail: a single Piercing Rail plus foam (to check one Rail still feels strong in a mixed plan)
   one: (() => { order = 0; return [rail('tw-7', 1), foam('tw-4', 1, 'a')]; })(),
 };

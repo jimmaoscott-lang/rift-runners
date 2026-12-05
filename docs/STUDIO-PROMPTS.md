@@ -23,6 +23,60 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-88: Small random spread in creature health, game and Lab together (robot fix plan step 6)
+
+Status: ready
+Goes with: docs/BOT-FIX-PLAN.md step 6 (idea 57, Fable R4); data in docs/balance-sweeps/2026-12-04-step6-health-spread.md
+
+Why: Every creature of one type has exactly the same health. When a tower's hit lands right at that number, a 1% health change flips every one of them from one hit to two at once, and the result jumps (37 Anchor points in one 1% step with 3 Piercing Rails on Skyreach Bridge Expert). A spread of 8% either way softens that to 20 points. Claude tested it on a scratch copy of f257463: Lab random plans win moves 0.8 points on average (largest 2.5), so no level needs retuning because of it. One prompt, then sync.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-88: small random spread in creature health, in the game and the Lab together. Do only this task.
+
+Reference code: tools/studio-tests/step6_patch.py in the jimmaoscott-lang/rift-runners repo (read only). Claude ran it on a scratch copy of this repo. Copy its sim.ts logic exactly, in the same order, without the process.env switch; the order of random draws decides the numbers Claude checks.
+
+Files to change: src/data/level1.ts, src/game/CanvasBattleEngine.ts, src/balance/sim.ts, src/balance/labTypes.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/bot.ts, labRunner.ts, testPlans.ts, labExtras.ts, every level, wave, tower and creature number, the difficulty dials, words, speech, audio, save data, the Spanish supports.
+
+1. src/data/level1.ts: add and export
+   export const CREATURE_HEALTH_SPREAD = 0.08;
+   with the comment: "Each creature's health is multiplied by a random number from 1 - spread to 1 + spread when it spawns. Bosses and split children get no roll (Mr. Scott's robot fix plan step 6, S-88)."
+
+2. src/game/CanvasBattleEngine.ts, spawnCreature: add a fifth parameter isSplitChild = false. Inside, before scaledHp:
+   const spreadRoll = Math.random();
+   const spread = (cfg.isBoss || isSplitChild) ? 1 : 1 + (spreadRoll * 2 - 1) * CREATURE_HEALTH_SPREAD;
+   Multiply the existing product inside Math.round(...) by spread, as the last factor. hp and maxHp both use the new scaledHp.
+   In the split code (cfg.splitsInto, where childHpMult is worked out) pass true as the fifth argument. Do not change childHpMult. Leave the wave spawn and the Cinder Imp summon calls as they are (they get a roll).
+
+3. src/balance/sim.ts, the same change with its own random stream:
+   a. Next to "private readonly rng: () => number;" add "private readonly hpRng: () => number;".
+   b. Right after "this.rng = createRng(input.seed ?? 1);" add
+      this.hpRng = createRng((((input.seed ?? 1) ^ 0x5bd1e995) >>> 0) || 7);
+   c. spawnCreature: fifth parameter isSplitChild = false. Draw "const spreadRoll = this.hpRng();" on every call, bosses and split children included, then the same spread line as step 2 and the same last factor inside Math.round. Never use this.rng for the spread; word rolls and lanes must not shift.
+   d. Pass true as the fifth argument in the split code.
+
+4. src/balance/labTypes.ts: raise LAB_ROBOT_VERSION to 'v2.8 (S-88, Dec 4 2026)'. The robot did not change, but the battle did, so Lab numbers before and after must not be compared.
+
+5. Health bars still show the share left of each creature's own maxHp. No screen shows health numbers today; do not add any.
+
+6. Expected: Lab numbers move by about 1 point on average, up to about 3. That is correct. Do not change any level, wave, health, crystal or target number because of it.
+
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-88: creature health varies 8% either way (bosses and split children excluded), game and Lab; robot v2.8." In BUILD.md add under Mr. Scott's decisions: "Dec 4: each creature's health varies at random by up to 8% either way when it spawns, in the game and the Lab. Bosses and creatures born from a split get no roll (robot fix plan step 6, S-88)."
+
+Done when:
+- Lint and build pass.
+- In the game, Normal on Level 1 and one World 3 level: creatures of one type no longer all die to the exact same number of hits; health bars look normal; bosses are unchanged.
+- The Lab header says Robot v2.8.
+- Only the six files above changed.
+- Sync now.
+```
+
+CLAUDE TESTS AFTER: diff touches only the six files. `s87_cells.ts` on the real Studio at Lab seeds 101 and 202 matches docs/balance-sweeps/step6-raw/sp08_101.txt and sp08_202.txt exactly (any gap means the draw order differs; trace it). Golden plans check: the 21 MOVED lines in step6-raw/golden_08.txt and no others; then re-save the golden set for the new build. In the browser, W1-L1 and W3-L3 at both sizes: read maxHp of 20 creatures of one type from the engine (spread within 0.92 to 1.08 of the base), bosses exact, Rift Splitter children (Wisps) carry the parent's health, health bars full at spawn, no page errors. Then play one level per world (Mr. Scott, by hand).
+
+---
+
 ## S-85: Robot picks counters from the game's damage numbers (robot fix plan step 5, part 1)
 
 Status: tested (passed, Test 49, Studio f257463)
