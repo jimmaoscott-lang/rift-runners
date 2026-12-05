@@ -32,6 +32,35 @@ Each level has been tuned on its own, and every time a new tower shows up someth
 5. **Retune Worlds 1 to 3 once, to the plan.** This replaces the rest of robot fix plan step 7 and step 8 (Piercing Rail timing, Rail limits).
 6. **Build World 3 Levels 4 and 5, the boss level, then Worlds 4 to 8** from the locked plan. Each level arrives with its numbers set; tuning is one health number per difficulty plus Mr. Scott's playtest.
 
+## Everything the sheet measures (Mr. Scott and Claude, Dec 4)
+
+Map:
+- Trail length, turned into seconds on the trail for each creature speed.
+- Switchbacks: spots where one tower reaches two or more stretches of trail, turned into seconds in reach.
+- Long straight runs: line towers (Piercing Rail) hit everything in a row, so straight trail feeds them the way switchbacks feed round towers. Likely part of why the Rail is so strong.
+- Chokepoints (bridges, narrow passes) where a Golem or trap holds a whole group.
+- Number of good build spots near the trail, and room left after the field limits.
+- Distance from the rift to the first good kill zone (early waves) and from the last kill zone to the Anchor (no backup).
+- Fliers: check whether they follow the trail or cut across; if they cut across, trail length does not slow them.
+- Later: more than one rift opening (World 4).
+
+Creatures and waves:
+- Health, armor, speed, flying, camo, healing, splitting, per world.
+- Bunching: tight groups feed splash towers, spread-out groups starve them.
+- Speed mix: fast creatures that pass slow ones arrive together at the Anchor.
+- Anchor cost per creature that gets through.
+- Time between waves, and crystals before Wave 1.
+
+Player side:
+- Crystals per minute from reading at 40, 60, 80 and 100% accuracy, including Mega Forge streaks and second-try pay.
+- Tower damage, range, price, upgrade price, field limits, and which counters each creature.
+- Hero powers (Rally, Meteor, Freeze): how much a well-timed one is worth, so Expert can ask for one.
+- Kill crystals and wave-clear bonus (kept small, reading stays the main income).
+
+Student side:
+- First meeting with a new creature: scout alone first, intel card, then the real wave.
+- Chromebook screen (1093 x 614): every good spot must be easy to see and tap.
+
 ## Known so far (Dec 4)
 
 - Piercing Rail carries Rail-era Expert (W2-L2 to W3-L3); without it the robot cannot win W2-L4, W2-L5 or W3-L1 Expert at today's health (`docs/balance-sweeps/2026-12-04-step8-rail.md`).
