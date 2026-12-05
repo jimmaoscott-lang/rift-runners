@@ -18,7 +18,7 @@ export function applyFix(levelId?: string) {
       d.up = d.up.map((c: number, i: number) => Math.round(c * m(rs[i + 1])));
       for (const s of ['a', 'b']) if (d.spec?.[s]) d.spec[s].cost = Math.round(d.spec[s].cost * m(d.spec[s].stats.range ?? rs[2]));
     }
-    if (fx.includes('D')) {
+    if (fx.includes('D') && !d.behavior) { // planned stand-ins (behavior set) are already sized with time in reach (Dec 5)
       for (const l of d.levels) if (l.dmg != null || l.damage != null) { const f = m(l.range); if (l.dmg != null) l.dmg /= f; if (l.damage != null) l.damage /= f; }
       for (const s of ['a', 'b']) { const st = d.spec?.[s]?.stats; if (!st) continue; const f = m(st.range ?? rs[2]); if (st.dmg != null) st.dmg /= f; if (st.burnDps != null) st.burnDps /= f; }
     }

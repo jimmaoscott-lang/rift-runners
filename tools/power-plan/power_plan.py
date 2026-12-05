@@ -1,5 +1,5 @@
 """Power Plan step 1: one row per level and difficulty for all 8 worlds. Writes power_rows.json."""
-import json, copy
+import json, copy, os
 import power_model as pm
 from power_plan_spec import NEW_DEF, NEW_CR, LEVELS, mix
 
@@ -12,10 +12,35 @@ for k, d in NEW_DEF.items():
 ORDER = [r['id'] for r in pm.D['levels'] if r['diff'] == 'easy'] + [l[0] for l in LEVELS]
 IDX = {k: i for i, k in enumerate(ORDER)}
 
-defs = copy.deepcopy(pm.DEF); defs.update(copy.deepcopy(NEW_DEF))
+defs = copy.deepcopy(pm.DEF)
+# Fix D (Mr. Scott approved decision A, Dec 5): long-range towers hit softer by their extra time in reach, so damage
+# times time in reach matches a range 8.6 tower on a middle map. Built towers only: planned towers are already sized
+# with time in reach counted (yardstick below), so applying D to them again would count it twice.
+FIX_D = os.environ.get('FIX_D', '1') == '1'
+def reach_ratio(r):
+    if not r or r <= 8.6: return 1.0
+    v = 0.414 + (0.581 - 0.414) * (r - 8.6) / 2.4 if r <= 11 else 0.581 + (0.581 - 0.414) * (r - 11) / 2.4
+    return min(v, 1.0) / 0.414
+def apply_d(d):
+    if d.get('kind') != 'tower' or not d['levels'][0].get('range'): return
+    rs = [l.get('range') for l in d['levels']]
+    for l in d['levels']:
+        f = reach_ratio(l.get('range'))
+        for k in ('dmg', 'damage'):
+            if l.get(k) is not None: l[k] = round(l[k] / f, 1)
+    for sk in ('a', 'b'):
+        st = d.get('spec', {}).get(sk, {}).get('stats')
+        if not st: continue
+        f = reach_ratio(st.get('range', rs[2]))
+        for k in ('dmg', 'burnDps'):
+            if st.get(k) is not None: st[k] = round(st[k] / f, 1)
+if FIX_D:
+    for d in defs.values(): apply_d(d)
+# Second armor plus flier answer (Claude, Dec 5): Overcharge Beam (Tesla) burns through armor.
+defs['tesla']['spec']['b']['stats']['armorPierce'] = True
+defs.update(copy.deepcopy(NEW_DEF))
 # Piercing Rail comes back as a reward with pierce 3 (was 4).
 defs['rail']['spec']['a']['stats']['pierceCount'] = 3
-import os
 UTILITY = {'lens', 'net', 'chrono', 'radar', 'sonic'}
 SCALE = json.load(open('/home/claude/tests/scale.json')) if os.path.exists('/home/claude/tests/scale.json') else {}
 for k, f in SCALE.items():
@@ -59,7 +84,7 @@ def p_target(lid, diff):
     return P_BASE[diff] * (1 + 0.03 * (w - 1) + 0.02 * (n - 1))
 
 
-def mult_plan(t, c, owned):
+def mult_plan(t, c, owned, spec=None):
     cfg = crs[c]; d = defs[t]
     if t in SLOW: return 0
     fly = cfg.get('flying')
@@ -71,7 +96,7 @@ def mult_plan(t, c, owned):
     camo = 1.0
     if cfg.get('camo') and not d.get('detects'):
         camo = 0.75 if any(defs[o].get('detects') for o in owned) else 0.15
-    pierce = any(l.get('armorPierce') for l in d['levels']) or dt in ('acid', 'true') or t in ('rail',)
+    pierce = any(l.get('armorPierce') for l in d['levels']) or dt in ('acid', 'true') or t in ('rail',) or bool(spec and d['spec'][spec]['stats'].get('armorPierce'))
     armor = min(0.65, cfg.get('armor', 0))
     af = 1 if pierce else 1 - armor
     res = {'fire': cfg.get('fireResist'), 'electric': cfg.get('electricResist'), 'arrow': cfg.get('arrowResist'),
@@ -113,7 +138,7 @@ def eff_plan(t, hp, spec, owned, lid=None):
     pf = pm.pack_factor(t, st, defs)
     tot = sum(hp.values()) or 1; v = 0
     for c, h in hp.items():
-        m = mult_plan(t, c, owned)
+        m = mult_plan(t, c, owned, spec)
         x = dps * m * (1 if crs[c].get('isBoss') else pf)
         dt = d.get('damageType') or pm.DTYPE.get(t)
         if crs[c].get('regen') and dt in ('fire', 'acid') and m > 0: x *= 1.4
@@ -195,7 +220,7 @@ for lid in ORDER:
         # counters for each new creature: owned towers (any form) at 60%+ damage and not a slow-only tower
         counters = {}
         for c in new_crs:
-            cs = [t for t in owned if t not in SLOW and mult_plan(t, c, owned) >= 0.6]
+            cs = [t for t in owned if t not in SLOW and max(mult_plan(t, c, owned, s2) for s2 in forms(t, lid)) >= 0.6]
             counters[crs[c]['name']] = [defs[t]['name'] for t in cs]
         nb = max((eff_plan(newest, hp, s2, owned, lid) for s2 in forms(newest, lid)), default=0) if newest else 0
         pt = p_target(lid, diff)

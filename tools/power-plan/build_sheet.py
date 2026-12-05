@@ -37,9 +37,9 @@ BM = {
  'w1-l5': ('Armored brutes and the Thornking', 'Tesla chains; Ember; Golem holds the king', 'boss and armor', 'The Thornking'),
  'w2-l1': ('Cinder Imp swarms', 'Tesla chains and Ember splash', 'none', 'Imp swarm'),
  'w2-l2': ('Shieldbearers: heavy armor that stops arrows', 'Rail Turret ignores armor', 'heavy armor', 'Shieldbearer wall'),
- 'w2-l3': ('Armored fliers', 'Rail and Tesla', 'armored fliers', 'Shrieker flight'),
+ 'w2-l3': ('Armored fliers', 'Rail and Tesla; Overcharge Beam pierces armor', 'armored fliers', 'Shrieker flight'),
  'w2-l4': ('Forge Weavers resist fire and shock', 'Rail; Gravity Snare pulls them back', 'resist mix', 'Weaver line'),
- 'w2-l5': ('The Iron Warden boss', 'Rail and Gravity', 'boss', 'The Iron Warden'),
+ 'w2-l5': ('The Iron Warden boss, armored fliers', 'Rail and Gravity; Overcharge Beam (pierces armor, hits fliers) is the second answer', 'boss', 'The Iron Warden'),
  'w3-l1': ('Gale Wraiths resist arrows, shock and pulls', 'Ember and Rail', 'none', 'Wraith pack'),
  'w3-l2': ('Healing trolls and stone shells', 'Acid Sprayer stops healing and strips armor', 'regen', 'Troll rush'),
  'w3-l3': ('Frostproof hounds and armored wyverns', 'Crystal Launcher, Golem, Tesla; Archer and Rail for wyverns', 'frostproof', 'Hound pack'),
@@ -92,9 +92,24 @@ ws.freeze_panes = 'D2'
 # ---------- Defenders ----------
 wd = wb.create_sheet('Defenders')
 dh = ['Defender', 'Arrives', 'Status', 'Kind', 'Damage type', 'Hits fliers', 'Cost', 'Upgrades', 'Level 3 stats', 'Specialty A', 'Specialty B',
-      'Reward lock', 'Power vs reference mix (best form, per 100 crystals)', 'Step 2 stand-in uses the code of', 'Key']
+      'Reward lock', 'Power vs reference mix (best form, per 100 crystals)', 'Step 2 stand-in uses the code of', 'Key', 'Changed by fix D or second answers (Dec 5)']
 wd.append(dh)
 def fmt(st): return ', '.join(f"{k} {v}" for k, v in st.items())
+def changed(t):
+    if t not in pp.pm.DEF:
+        out = []
+        if t in ('harpoon',): out.append('Anchor Harpoon pierces armor')
+        if t == 'net': out.append('Specialty A is now Grounding Nets (pulls netted fliers to the ground for 2.5 s every 5 s)')
+        return '; '.join(out + ['resized: yardstick 15.5 (was 17)'])
+    o, n = pp.pm.DEF[t], pp.defs[t]; out = []
+    for i in range(3):
+        a, b = o['levels'][i].get('dmg'), n['levels'][i].get('dmg')
+        if a is not None and abs(a - b) > 0.05: out.append(f"level {i+1} damage {a} to {b}")
+    for sk in 'ab':
+        a, b = o['spec'][sk]['stats'].get('dmg'), n['spec'][sk]['stats'].get('dmg')
+        if a is not None and abs(a - b) > 0.05: out.append(f"{n['spec'][sk]['name']} damage {a} to {b}")
+    if t == 'tesla': out.append('Overcharge Beam pierces armor')
+    return '; '.join(out)
 first = {}
 for lid in pp.ORDER:
     for t in pp.defs:
@@ -113,7 +128,7 @@ for t, d in pp.defs.items():
     wd.append([d['name'], arr.upper(), 'built' if t in built_first else 'planned', d['kind'], dt, air, d['cost'], f"{d['up'][0]}, {d['up'][1]}",
                fmt(d['levels'][2]), f"{d['spec']['a']['name']} ({d['spec']['a']['cost']}): {fmt(d['spec']['a']['stats'])}",
                f"{d['spec']['b']['name']} ({d['spec']['b']['cost']}): {fmt(d['spec']['b']['stats'])}", lock, round(pw, 1),
-               '' if t in built_first else d.get('behavior', ''), t])
+               '' if t in built_first else d.get('behavior', ''), t, changed(t)])
 wd.append([]); wd.append(['Piercing Rail is built with pierce 4. The plan brings it back as a reward at W4-L1 with pierce 3.'])
 for i, h in enumerate(dh, 1):
     wd.cell(1, i).font = B; wd.cell(1, i).alignment = WRAP
@@ -170,15 +185,16 @@ notes = [
  ['Income', 'Built levels: crystals measured by replaying the saved best plans, with the economy below applied. Planned levels: World 3 average with the economy below, plus 60 more start crystals a world. Reading share counts crystals earned during the level (start crystals left out).'],
  [],
  ['What the sheet found'],
- ['1', 'Range is the hidden power. A long-range tower keeps creatures in reach on about 55% of the trail, a medium one about 40%, a short one about 25%. Prices do not charge for it. That is why Inferno Mortar (range 10.8) leads World 1, Shatter Coil leads Worlds 2 and 3 even with Piercing Rail locked, and Piercing Rail (range 11.8, hits a line) carries everything from W2-L2 on.'],
- ['2', 'Piercing Rail brought back at World 4, even hitting 3 instead of 4, still carries World 4 (1.6 to 1.9). The robot agrees: Rails are in all 20 World 4 best plans, and taking Rails away loses W4-L1, W4-L2 Expert and W4-L4.'],
+ ['1', 'FIXED BY D (Dec 5). Range was the hidden power. A long-range tower keeps creatures in reach on about 55% of the trail, a medium one about 40%, a short one about 25%. Prices do not charge for it. That is why Inferno Mortar (range 10.8) leads World 1, Shatter Coil leads Worlds 2 and 3 even with Piercing Rail locked, and Piercing Rail (range 11.8, hits a line) carries everything from W2-L2 on.'],
+ ['2', 'Before D, Piercing Rail carried World 4 (1.6 to 1.9) and the robot could not win W4-L1, W4-L2 Expert or W4-L4 without Rails. With D on the sheet, only three levels still have a carry ratio over 1.35: W1-L2 and W1-L3 (Ember Cannon, a range 8.6 tower on generous maps; step 5 retune) and W7-L5 (Void Round, planned, resized at that world\'s robot test).'],
  ['3', 'Before the economy change, reading fell from 74% of income (W1-L1 Expert) to 37% (W3-L1), and to about 20% on Easy. With the kill cap and world pay, reading earns 78 to 85% on Expert and at least 61% everywhere (lowest: W3-L3 Easy).'],
  ['4', 'Maps vary a lot: coverage score 0.74 (Stonewatch Pass, the longest trail at 3,322 px) to 1.21 (Bramble Crossing). The same health is about 25% harder or easier depending on the map, so every new map gets a target score before art is made.'],
- ['5', 'Planned towers are sized on one yardstick (17 power per 100 crystals at W3-L4, plus 8% a world and 1.5% a level), now including time in reach, so a planned long-range tower gets less damage than a short-range one.'],
- ['6', 'World 4 robot test (stand-in maps): see the W4 robot test tab. Net Launcher is nearly unused, Poison Fog is a must-have on W4-L4, Flamethrower is in 17 of 20 best plans.'],
+ ['5', 'Planned towers are sized on one yardstick: 15.5 power per 100 crystals at W3-L4 (was 17 before D; the best built towers dropped by the same 9%), plus 8% a world and 1.5% a level, with time in reach counted. So D is already inside every planned number and is not applied to them a second time. The Dec 5 range-fix robot run did apply it twice, which is why Harpoon, Flak and Mortar looked unused there.'],
+ ['6', 'World 4 robot test (stand-in maps): see the W4 robot test tab. Under D, Poison Fog is no longer a must-have. Flamethrower is in 17 of 20 best plans in every run (it gets 9% weaker with the new yardstick; it goes into the leave-one-out alarm at the World 4 rerun).'],
+ ['7', 'Second answers (Dec 5, Claude): Overcharge Beam (Tesla) pierces armor, so W2-L5 and W4-L1 have a second tower that answers armor and fliers together. Anchor Harpoon pierces armor too. Barnacle Brutes (W4-L4) now have four answers: Rail, Acid Sprayer, Poison Fog, Overcharge Beam. Net Launcher gets a job: Grounding Nets pull netted fliers down for 2.5 seconds, so ground towers can hit them (W4-L5 wraiths).'],
  [],
  ['Decisions for Mr. Scott (step 3)'],
- ['A', 'Range has to cost something. Options: long-range towers cost more; long-range towers do less damage; or Piercing Rail stays locked longer. Claude will test these on the robot next session and bring numbers before asking.'],
+ ['A', 'DECIDED (Mr. Scott, Dec 5): fix D. Long-range towers hit softer by their extra time in reach, so damage times time in reach matches a range 8.6 tower. Prices unchanged. Built numbers in the Defenders tab; the game changes at the step 5 retune.'],
  ['B', 'Each new tower from World 3 Level 5 on arrives with one specialty open; its big-crowd specialty unlocks as the next world\'s reward (listed in Defenders, Reward lock).'],
  ['C', 'DECIDED (Mr. Scott, Dec 4): reading earns at least 60% of crystals on every level and difficulty; kill crystals capped at a fixed amount per wave; reading pay rises by world. Numbers in Economy below (Claude\'s call).'],
  ['D', 'Worlds 4 to 8 have 5 levels each, the last a boss level (as Worlds 1 and 2). World 3 keeps its approved 6 (Levels 4 and 5 plus the boss level). 41 levels in all.'],
@@ -212,7 +228,8 @@ w4.append(['Level', 'Difficulty', 'Balance found', 'Robot wins %', 'Robot Anchor
 for r in W4ROWS: w4.append(r)
 w4.append([])
 w4.append(['Best plans (20, Hard and Expert): towers used', ', '.join(f'{k} {v}' for k, v in W4USE)])
-w4.append(['Read', 'Rails are in every best plan and three levels cannot be won without them: the Rail problem moves into World 4 unless range is priced (decision A). Poison Fog is required on W4-L4 (needs a second answer to Barnacle Brutes). Net Launcher is almost never built (needs a real job). Removing a tower sometimes scores higher: robot search noise.'])
+w4.append(['After fix D (Dec 5 range-fix run)', 'Rails needed on 1 of 10 Hard and Expert cells (W4-L1 Expert 60/48 without Rails), Poison Fog no longer a must-have. That run also cut the planned long-range towers a second time (fixed). Full World 4 rerun with the new numbers is the next step.'])
+w4.append(['Read (first pass, before D)', 'Rails are in every best plan and three levels cannot be won without them: the Rail problem moves into World 4 unless range is priced (decision A). Poison Fog is required on W4-L4 (needs a second answer to Barnacle Brutes). Net Launcher is almost never built (needs a real job). Removing a tower sometimes scores higher: robot search noise.'])
 for i, w in enumerate([14, 11, 13, 12, 13, 11, 30, 26], 1): w4.column_dimensions[L(i)].width = w
 w4.cell(1, 1).font = B; [setattr(w4.cell(3, i), 'font', B) for i in range(1, 9)]
 wb.save('/home/claude/tests/Rift Runners Power Plan.xlsx')

@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Power Plan step 2, fix D applied to the sheet, December 5, 2026, Opus)
+
+- Mr. Scott approved decision A (fix D). Applied it to the power sheet: built long-range towers take their D numbers (Rail Turret 29 and 35, Piercing Rail 40, Shatter Coil 58, Sharpshooter 21, Inferno Mortar 36.5, Overcharge Beam 22.7). Carry over 1.35 now only on W1-L2, W1-L3 and W7-L5.
+- Found the range-fix robot run applied D twice to planned towers (already sized with time in reach). fix.ts now skips planned stand-ins. Planned yardstick 17 to 15.5 (best built towers dropped 9% under D). New tools/power-plan/tune.py writes scale.json.
+- Second answers (Claude's call): Overcharge Beam and Anchor Harpoon pierce armor; Net Launcher specialty A becomes Grounding Nets (netted fliers pulled down 2.5 s every 5). Iron Warden and Barnacle Brute no longer thin on counters.
+- Sheet updated in place (same link, new tabs imported, old tabs replaced); copy in docs/power-plan.xlsx. Decision added to AI-STUDIO.md (not built yet).
+- Next (Opus): World 4 robot rerun, modeling Overcharge pierce and Grounding Nets first; Flamethrower into the leave-one-out alarm.
+
+---
+
 ## Session (Power Plan step 2, range fixes, December 5, 2026, Opus)
 
 - Tested three range fixes on the robot (scratch copy of Studio c997ad9, World 4 stand-in plus World 2 to 3 Expert), each retuned to the ramp before the must-have alarm. Tools: tools/power-plan/fix.ts, fixrun.py, fixrun2.py.
