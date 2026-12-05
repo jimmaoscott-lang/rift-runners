@@ -100,7 +100,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Rerun World 4 after the fix (Dec 5): Overcharge pierce and Grounding Nets modeled, Flamethrower in the alarm (not a must-have). Rails still the easy answer on W4-L1 and W4-L4; Mortar, Flak, Harpoon, Net nearly unused (docs/balance-sweeps/2026-12-05-step2-w4-rerun.md)
     - [x] Size check planned towers against built ones under D (Dec 5): Flak damage x2.1, Mortar x1.8, Net price x0.88; Harpoon level (docs/balance-sweeps/2026-12-05-step2-size-check.md)
     - [x] Rail Turret limit 2 and Barnacle Brute armor 0.4 tested (Dec 5): neither helps, both dropped. World 4 Hard and Expert rerun on 4 seeds: no-Rail rule passes 8 of 10 (fails W4-L1 and W4-L4 Expert only)
-    - [ ] Mr. Scott: rule 3 on Expert. Claude recommends: Expert passes when the robot's best plan wins without the tower; Hard keeps the strict rule
+    - [x] Rule 3 on Expert decided (Mr. Scott, Dec 5): Expert passes when a well-planned defense wins without the tower; Hard keeps the strict rule. Lab confirmed Claude's W4-L1 Expert numbers (100/87, without Rails 60/50)
     - [x] S-94 to S-97 built (Studio d263322, Dec 5)
     - [ ] Handoff (Dec 5, saves Claude credits): Mr. Scott runs the Lab tabs from S-94 to S-97 in AI Studio (Lab Size Check, planned towers, World 4 and Worlds 5 to 8 Power Plan tabs), then pastes Copy results to a short Sonnet chat
     - [ ] Fix the paper splash credit for slow shells (power_model.py); size check the Worlds 5 to 8 shell towers; give the Harpoon its own job or cut it (Opus)
