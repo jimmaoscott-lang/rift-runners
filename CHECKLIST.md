@@ -120,6 +120,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 ## Features still to come
 
 - [x] S-67 win badges by difficulty on the title page level cards (passed, Test 41)
+- [ ] Level report (Mr. Scott, Dec 5): after every win or loss, before the cutscene, a short report with kills per weapon ("Kills", "Slow", "Stop") and what got past; Hide report button (default on, saved) and Show level report button; weapon Totals in the side panel; tap a tower for its kills. Mockups approved Dec 5 (Design canvas "Rift Runners Wave Report Mockups"). Display only, no balance change
+  - [ ] S-90 kill and leak tracking (Mr. Scott ran it Dec 5; not yet tested)
+  - [ ] S-91 level report screen (includes stopping the battle loop behind it)
+  - [ ] S-92 hide and show setting, side panel totals
+- [ ] Save check (Mr. Scott, Dec 5): run S-93 (AI Studio reports where and how progress is saved, no changes). Then, with the student Chromebook login: play one level, sign out, sign back in, and confirm progress and weapon totals are still there. If progress is lost, plan a cloud save (also needed for progress across devices)
 - [ ] Later, maybe: painted world map per world (mockups/World-map-mockup.png), reading the same save data as S-67; needs one Gemini map painting per world
 
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")

@@ -23,6 +23,84 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-93: Report how progress is saved (look only, no changes)
+
+Status: ready
+Goes with: CHECKLIST "Features still to come", student Chromebook login test (Dec 5)
+
+Why: Mr. Scott asked (Dec 5) whether saved progress can hit browser limits. Kill counts are tiny, so no. The real risk is school Chromebooks clearing browser data at sign-out, and progress needs to carry between devices anyway. This prompt only asks AI Studio to explain the current save system.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-93: report only. Do not change any code.
+
+Tell me exactly how Rift Runners saves student progress today:
+1. Where is it stored (localStorage, IndexedDB, a cloud database, or something else)? Name the file(s) and function(s).
+2. What is saved (levels, badges, settings, kill totals, word history), and about how many bytes per student after a lot of play?
+3. Does anything in the save grow without limit (for example, a log of every word attempt)?
+4. Does progress carry to a different device today? If not, what would be needed?
+5. What happens to progress if the Chromebook clears browsing data at sign-out?
+Write the answer in docs/SAVE-REPORT.md and add one line to docs/SESSION-LOG.md. Change nothing else.
+```
+
+CLAUDE TESTS AFTER:
+- Read docs/SAVE-REPORT.md; confirm no code files changed.
+- If progress is browser-only, plan the cloud save with Mr. Scott before anything else on saves.
+
+---
+
+## S-92: Level report hide and show setting, side panel totals
+
+Status: ready (run after S-91)
+Goes with: CHECKLIST "Level report"; mockups approved Dec 5 (Design canvas "Rift Runners Wave Report Mockups")
+
+PASTE INTO AI STUDIO:
+
+```
+Add a large, easy-to-see "Hide report" button at the top right of the Level Report. Tapping it hides the report and saves the choice with the student's progress, so later levels skip it too. The default is on. When the report is hidden, show a "Show level report" button at the bottom of the end screen; tapping it opens the report and turns the setting back on. Also show each weapon's all-time count as "Total" plus the number in the weapons side panel, and when a student taps a placed tower during a level, show "Kills" plus that tower's count for this level.
+```
+
+CLAUDE TESTS AFTER:
+- Setting saved with progress, default on; Show level report turns it back on.
+- No balance, timing or crystal values changed.
+
+---
+
+## S-91: Level report screen (win and loss, before the cutscene)
+
+Status: ready (run after S-90)
+Goes with: CHECKLIST "Level report"; mockups approved Dec 5
+
+PASTE INTO AI STUDIO:
+
+```
+Using the counts from the last change, show a Level Report after every level ends, win or loss, before the cutscene. It never appears during a wave. Keep the battlefield frozen with all placed towers and put one dark see-through layer over it (about 70% dark). Show the report cards solid on top. Short words for low readers, no sentences. Title "You win!" or "Try again!" plus the world, level and difficulty. Left card "This level": one row per weapon used, icon first, small name, then a big number labeled "Kills", "Slow" or "Stop", sorted most to least. Right card "Got past", only if something got through: creature icon, name, big number; tapping a row opens that creature's existing intel card. No hints or tower suggestions. Keep the existing mastery summary on this screen. Buttons: on a win "Next" (goes to the cutscene); on a loss "Map" (opens the level select: the title page level cards for now, the world map once it is built) and "Play again". No narrator audio.
+
+While the Level Report or end screen is showing, stop the battle animation loop and show the battlefield as a frozen still image. Free any creature and effect objects from the finished level before the cutscene starts.
+```
+
+CLAUDE TESTS AFTER:
+- Report only at level end; battle loop stopped behind it; no change to wave timing.
+
+---
+
+## S-90: Kill and leak tracking (data only)
+
+Status: sent (Mr. Scott ran it Dec 5)
+Goes with: CHECKLIST "Level report"
+
+PASTE INTO AI STUDIO:
+
+```
+Add kill tracking to Rift Runners. Count kills per weapon type for the current level and all time per student. Save the all-time counts with the student's progress so they carry between devices. For support towers that slow or hold creatures (Frost Totem, Golem, and any future slow or block tower), count creatures slowed or held instead, since they rarely land the final hit. Also count which creature types get through to the anchor during the level, and how many of each. Do not change any balance, damage, timing, or crystal values. No visible changes yet except a debug log of the counts at the end of each level.
+```
+
+CLAUDE TESTS AFTER:
+- git diff: counting only; Balance Lab results unchanged on one known level.
+
+---
+
 ## S-89: World 3 Expert harder, two health numbers (robot fix plan step 7, first part)
 
 Status: built and synced (Studio c997ad9; diff checked: only the two numbers, BUILD.md and the log)
