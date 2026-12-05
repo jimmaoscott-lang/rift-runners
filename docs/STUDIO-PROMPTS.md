@@ -23,6 +23,113 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-97: Power Plan robot, Worlds 5 to 8 stand-in levels (Lab only)
+
+Status: ready (run after S-96 passes)
+Goes with: CHECKLIST Power Plan step 2 "Worlds 5 to 8 on the robot"
+
+Why: same as S-96 for the rest of the game, so the whole 8-world curve can be checked in the Lab.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-97: add Worlds 5 to 8 stand-in levels to the Power Plan Lab tab from S-96. Lab only; nothing new appears in the game.
+
+1. Read tools/power-plan/power_plan_spec.py (LEVELS, NEW_DEF, NEW_CR) in the jimmaoscott-lang/rift-runners repo. For every World 5 to 8 level, build a stand-in level in src/balance/planned/plannedLevels.ts the same way S-96 built World 4: today's built maps as stand-ins (reuse each map no more than twice per world), the towers available by that level, its creatures, start crystals and economy (reading pay x1.15 per world after World 3, kill cap 40 x the same factor).
+2. Waves: 7 waves per level. Use the creature mix that power_plan_spec.py lists for the level; wave health climbs 1.0, 1.18, 1.4, 1.65, 1.95, 2.25, 2.6 (the World 1 pattern), new creatures scout alone in their first wave.
+3. Starting health number per difficulty: 0.30 Expert, 0.30 Hard, 0.40 Normal, 0.25 Easy. The Tune button from S-96 finds the real numbers.
+4. In the tab, add a "Run all Worlds 5 to 8" button (Hard and Expert, 4 seeds, tune then alarm) that saves progress after each level, so closing the tab does not lose finished levels. Copy results works as in S-96.
+5. npm run lint and npm run build pass. Add a docs/SESSION-LOG.md entry.
+
+Done when: the four worlds show in the tab; each level runs; Run all can be stopped and resumed; nothing changed for students.
+```
+
+CLAUDE TESTS AFTER: Mr. Scott pastes the Copy results text into a short Claude chat (Sonnet). Claude reads ramp, alarms and dead towers per world and says which planned towers to resize.
+
+---
+
+## S-96: Power Plan robot, World 4 stand-in levels (Lab only)
+
+Status: ready (run after S-95 passes)
+Goes with: CHECKLIST Power Plan step 2 (moves Claude's scratch robot runs into the Lab, Dec 5)
+
+Why: the robot runs Claude did on its own computer (about an hour of Claude time each) can run in the Lab in Mr. Scott's browser for free.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-96: add World 4 stand-in levels and a Power Plan tab to the Balance Lab. Lab only: students never see these levels, and the real level list, LEVEL_ORDER, title page and save data do not change.
+
+Read these files in the jimmaoscott-lang/rift-runners repo first: tools/power-plan/w4_patch.py, w4_waves.json, second_answers_patch.py, robot_knows_patch.py, fix.ts, rerun.py, w4x.ts, and docs/balance-sweeps/2026-12-05-step2-size-check.md.
+
+1. In src/balance/planned/plannedLevels.ts, build levels w4-l1 to w4-l5 exactly as w4_patch.py does: the map each borrows, defenders available, waves and start crystals from w4_waves.json, lockedSpecs (harpoon a, laser a, mortar a), the World 4 economy (reading pay x1.15, kill cap 46 a wave).
+2. Model the second answers from second_answers_patch.py: Overcharge Beam (Tesla specialty b) pierces armor; Grounding Nets pull a flier inside the Net Launcher's reach to the ground for 2.5 seconds, at most once every 5 seconds; while grounded it counts as a ground creature for every tower. Teach the robot to pick them (robot_knows_patch.py). Lab sim only.
+3. Fix D (fix.ts): for these Lab runs, built towers with range over 8.6 have damage divided by the reach ratio in fix.ts. Planned towers are not cut again.
+4. Add a "Power Plan" tab to BalanceLabScreen (builder access only). For a chosen W4 level and difficulty: Run (4 seeds: 101, 202, 303, 404) showing best plan, 75th-percentile plan win % and Anchor %, the ramp target, and the towers in each best plan. Buttons: "Without newest tower", "Without Rail Turret", "Without Flamethrower" (the leave-one-out alarm), and "Tune to ramp" (the search in rerun.py, up to 4 tries). "Copy results" copies everything as text.
+5. Run it in a Web Worker so the screen does not freeze. Save each finished run so a refresh does not lose it.
+6. npm run lint and npm run build pass. Add a docs/SESSION-LOG.md entry.
+
+Done when: W4-L1 Expert at health 0.311 on 4 seeds shows about 100 win / 87 Anchor for all towers and about 60 / 50 without Rail Turrets (Claude's numbers; within 8 points is fine); the five W4 levels never show outside the Lab; golden plans for Worlds 1 to 3 unchanged.
+```
+
+CLAUDE TESTS AFTER: compare a few cells with docs/balance-sweeps/2026-12-05-step2-size-check.md.
+
+---
+
+## S-95: Planned towers and creatures for the Lab only (Worlds 4 to 8)
+
+Status: ready (run after S-94 passes)
+Goes with: CHECKLIST Power Plan step 2
+
+Why: the Lab needs the planned towers and creatures to test them. They must never show in the game until their level is built.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-95: add the planned towers and creatures as Lab-only data.
+
+1. Read tools/power-plan/power_plan_spec.py (NEW_DEF, NEW_CR), tools/power-plan/scale.json and tools/power-plan/w4_patch.py in the jimmaoscott-lang/rift-runners repo.
+2. Create src/balance/planned/plannedDefs.ts with every planned defender. Numbers: power_plan_spec.py values times its scale.json factor (dmg, dps, burnDps), the same way w4_patch.py does. Each reuses a built defender's code through a "behavior" field (flak, flame, mortar use the Ember code; harpoon the Rail code; laser the Tesla code; fog the Spike Pit code; net the Frost code), keeps its own damage type and air rules (Flak hits fliers only; Flamethrower, Mortar, Fog hit ground only; Harpoon x1.6 on fliers). Net Launcher prices: 88, upgrades 62 and 92, specialties 145.
+3. Create src/balance/planned/plannedCreatures.ts the same way from NEW_CR.
+4. These files are imported only by the Balance Lab and its worker. The game's DEFENDERS, CREATURES, Loadout, Arsenal and Rift Intel must not list them.
+5. Add a checkbox "Include planned towers" to the S-94 Size Check. When on, planned towers and creatures appear in its lists.
+6. npm run lint and npm run build pass. Add a docs/SESSION-LOG.md entry.
+
+Done when: Size Check with planned towers shows Flak about 1.9 damage per crystal on Gull Swarm-type fliers and Mortar about 2.4 on ground streams (Claude's numbers, within 20%); no planned tower or creature appears anywhere students can reach.
+```
+
+CLAUDE TESTS AFTER: grep the built game bundle for planned tower names outside the Lab chunk.
+
+---
+
+## S-94: Tower Size Check in the Balance Lab (builder only)
+
+Status: ready
+Goes with: CHECKLIST Power Plan step 2; docs/balance-sweeps/2026-12-05-step2-size-check.md
+
+Why: Claude's size check (one tower alone against a stream of creatures) found Flak and Mortar at half strength. It runs in seconds. In the Lab, Mr. Scott can rerun it any time without Claude credits.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-94: add a "Size Check" tab to the Balance Lab (BalanceLabScreen.tsx), visible only with builder access like the other Lab tools.
+
+Read tools/power-plan/size.ts and tools/power-plan/net.ts in the jimmaoscott-lang/rift-runners repo; copy their method exactly.
+
+1. Damage check: pick a level (map), a creature, a count (default 12) and a gap in seconds (default 1.2), and tick the towers to test. For each tower and each form (Level 3, specialty a, specialty b): place one tower alone at each legal spot from samplePlacementSpots(level, 70), fully upgraded before Wave 1 (start crystals 5000), one wave of that creature with health x200 (overrideBalanceScale 200) and Anchor damage 0, so the whole stream walks the trail. Count all damage dealt (wrap damageCreature). Keep the best spot. Show damage, crystals spent, and damage per crystal.
+2. Support check (for Frost Totem and slow towers): partner tower at its best spot, then the support tower at each spot; show extra partner damage per support crystal.
+3. A "Run all maps" button repeats the check on every built map and shows the average per tower.
+4. "Copy results" copies the table as text.
+5. Run it in the Lab Web Worker so the screen does not freeze. Change nothing in sim.ts behavior, the robot or any level numbers.
+6. npm run lint and npm run build pass. Add a docs/SESSION-LOG.md entry.
+
+Done when: the tab runs a 12-tower check on one map in under a minute; Copy results works; students cannot reach it; Lab golden plans unchanged.
+```
+
+CLAUDE TESTS AFTER: run size.ts on the same map and compare a few rows.
+
+---
+
 ## S-93: Report how progress is saved (look only, no changes)
 
 Status: ready
