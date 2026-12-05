@@ -102,9 +102,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Rail Turret limit 2 and Barnacle Brute armor 0.4 tested (Dec 5): neither helps, both dropped. World 4 Hard and Expert rerun on 4 seeds: no-Rail rule passes 8 of 10 (fails W4-L1 and W4-L4 Expert only)
     - [x] Rule 3 on Expert decided (Mr. Scott, Dec 5): Expert passes when a well-planned defense wins without the tower; Hard keeps the strict rule. Lab confirmed Claude's W4-L1 Expert numbers (100/87, without Rails 60/50)
     - [x] S-94 to S-97 built (Studio d263322, Dec 5)
-    - [ ] Handoff (Dec 5, saves Claude credits): Mr. Scott runs the Lab tabs from S-94 to S-97 in AI Studio (Lab Size Check, planned towers, World 4 and Worlds 5 to 8 Power Plan tabs), then pastes Copy results to a short Sonnet chat
-    - [ ] Fix the paper splash credit for slow shells (power_model.py); size check the Worlds 5 to 8 shell towers; give the Harpoon its own job or cut it (Opus)
-    - [ ] Worlds 5 to 8 on the robot (Opus)
+    - [x] Handoff (Dec 5, saves Claude credits): Mr. Scott runs the Lab tabs from S-94 to S-97 in AI Studio (Lab Size Check, planned towers, World 4 and Worlds 5 to 8 Power Plan tabs), then pastes Copy results to a short Sonnet chat
+    - [x] Claude reviewed the Worlds 5 to 8 Lab run and wrote S-98 and S-99 (Dec 5, docs/balance-sweeps/2026-12-05-lab-w5-8.md)
+    - [ ] Mr. Scott runs S-98 (sync now), then S-99 (sync)
+    - [ ] Mr. Scott reruns Size Check and Power Plan Worlds 5 to 8; a Sonnet chat reviews Copy results
+    - [ ] Fix the paper splash credit for slow shells (power_model.py); give the Harpoon its own job or cut it (Opus). Worlds 5 to 8 shell size check done Dec 5 (lab-w5-8 report)
+    - [ ] Worlds 5 to 8 on the robot: first run reviewed Dec 5; passes only after S-98 and a rerun
     - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels to the robot and the sheet (POWER-PLAN.md, Gemini report gaps 2 and 3)
   - [ ] Step 3: Mr. Scott decides game-feel items (reward unlocks, timing, breather waves: POWER-PLAN.md Gemini report gap 1)
   - [ ] Step 4: lock the plan

@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Power Plan, Worlds 5 to 8 Lab review, December 5, 2026, Sonnet)
+
+- Parsed Mr. Scott's Lab run by script. Ramp 26 pass, 6 near, 8 fail; rule 3 Hard 11/20, Expert 17/20. W4-L1 Expert check matches Claude's numbers.
+- Scratch copy of Studio d263322: size check with Fix D and Power Plan rules (the shipped Size Check tab leaves them off); short wave tests for W7-L4, W8-L1, W8-L2. Studio repo only read.
+- Report: docs/balance-sweeps/2026-12-05-lab-w5-8.md. Wrote S-98 (resize, waves, starting health) and S-99 (Size Check rules, 6 Tune tries). Updated POWER-PLAN, STATUS, CHECKLIST.
+
+---
+
 ## Session (Power Plan step 2, size check of planned towers, December 5, 2026, Opus)
 
 - One-tower size check in the scratch sim (size.ts, net.ts): Flak and Mortar did about half the damage per crystal of built towers in their role (slow shells land less splash than the paper model credits). Resized Flak x2.1, Mortar x1.8; Net Launcher price x0.88 (help per crystal matches Frost). Harpoon, Laser, Flamethrower, Fog already level.

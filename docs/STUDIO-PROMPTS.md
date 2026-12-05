@@ -23,6 +23,73 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-98: Power Plan Lab, Worlds 5 to 8 resize and wave fixes (Lab only)
+
+Status: ready. Sync now.
+Goes with: docs/balance-sweeps/2026-12-05-lab-w5-8.md
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-98: Balance Lab numbers for Worlds 5 to 8. Lab only. Touch only src/balance/planned/plannedDefs.ts, src/balance/planned/plannedLevels.ts and, for step 4, src/components/PowerPlanPanel.tsx. Do not change sim.ts, bot.ts, the game's levels, towers, words or save data.
+
+1. In plannedDefs.ts multiply every dmg value (all 3 levels and both specialties) by this factor, rounded to 1 decimal. Change nothing else: cryo 1.2, rocket 1.3, prism 1.3, plasma 1.5, drone 1.2, arclance 1.35, missile 1.9, starfall 1.4, fortress 1.25, nanite 0.8, nova 0.8, photonspire 0.8. Exact results:
+| Tower | Factor | Level 1 / 2 / 3 damage | Specialty a / b damage |
+|---|---|---|---|
+| cryo | x1.2 | 33.8 to 40.6 / 48.7 to 58.4 / 67.7 to 81.2 | 72.9 to 87.5 / 123.6 to 148.3 |
+| rocket | x1.3 | 24 to 31.2 / 34.6 to 45 / 48.1 to 62.5 | 28.3 to 36.8 / 91.9 to 119.5 |
+| prism | x1.3 | 10.4 to 13.5 / 15 to 19.5 / 20.8 to 27 | 22.1 to 28.7 / 29.4 to 38.2 |
+| plasma | x1.5 | 36.5 to 54.8 / 52.5 to 78.8 / 73 to 109.5 | 76 to 114 / 139.8 to 209.7 |
+| drone | x1.2 | 9.1 to 10.9 / 13 to 15.6 / 18.1 to 21.7 | 17.1 to 20.5 / 35.2 to 42.2 |
+| arclance | x1.35 | 28.7 to 38.7 / 41.3 to 55.8 / 57.3 to 77.4 | 62.5 to 84.4 / 93.8 to 126.6 |
+| missile | x1.9 | 37.9 to 72 / 54.6 to 103.7 / 75.8 to 144 | 75.8 to 144 / 142.7 to 271.1 |
+| starfall | x1.4 | 25.5 to 35.7 / 36.7 to 51.4 / 50.9 to 71.3 | 53.8 to 75.3 / 107.5 to 150.5 |
+| fortress | x1.25 | 127.2 to 159 / 183.2 to 229 / 254.4 to 318 | 271.4 to 339.2 / 466.4 to 583 |
+| nanite | x0.8 | 25.2 to 20.2 / 36.3 to 29 / 50.5 to 40.4 | 55.5 to 44.4 / 88.3 to 70.6 |
+| nova | x0.8 | 193.6 to 154.9 / 278.8 to 223 / 387.2 to 309.8 | 424.1 to 339.3 / 645.4 to 516.3 |
+| photonspire | x0.8 | 25.3 to 20.2 / 36.4 to 29.1 / 50.5 to 40.4 | 52 to 41.6 / 79.4 to 63.5 |
+
+2. In plannedLevels.ts change wave groups after they are built, for these levels only. Counts are rounded, never below 1.
+   w7-l4: sandwraith x0.4, shadowtwin x0.4, glyphwisp x0.5; every crystalspider group becomes gildedbeetle with count = original count divided by 3, rounded up.
+   w8-l1: sandwraith x0.4, riftwraith x0.4, shadowtwin x0.5, vaultdrake x0.5.
+   w8-l2: riftwraith x0.5, vaultdrake x0.5, nullswarm x0.5.
+   Waves of all other levels must stay exactly as they are now.
+3. Set these starting health numbers (Hard / Expert). Leave World 4, Normal and Easy as they are.
+   w5-l1 0.206/0.231, w5-l2 0.304/0.328, w5-l3 0.268/0.231, w5-l4 0.253/0.266, w5-l5 0.384/0.40,
+   w6-l1 0.244/0.252, w6-l2 0.231/0.251, w6-l3 0.370/0.354, w6-l4 0.300/0.300, w6-l5 0.258/0.254,
+   w7-l1 0.37/0.354, w7-l2 0.50/0.45, w7-l3 0.60/0.58, w7-l4 0.12/0.115, w7-l5 0.178/0.155,
+   w8-l1 0.38/0.37, w8-l2 0.355/0.33, w8-l3 0.44/0.367, w8-l4 0.493/0.493, w8-l5 0.255/0.265.
+4. Saved Power Plan results from before this change must not be reused: change both saved-results storage keys in PowerPlanPanel.tsx (add "_s98") so Run all Worlds 5 to 8 starts fresh.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
+
+Done when: lint and build pass; the Power Plan tab opens with the new starting health numbers and no old results; the game itself is unchanged; sync to GitHub now.
+```
+
+CLAUDE TESTS AFTER: compare plannedDefs and wave counts to this prompt; golden plans unchanged.
+
+---
+
+## S-99: Lab Size Check uses Power Plan rules; Tune gets 6 tries (Lab only)
+
+Status: ready
+Goes with: docs/balance-sweeps/2026-12-05-lab-w5-8.md
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-99: two Balance Lab fixes. Lab only.
+
+1. src/balance/sizeCheck.ts: when planned towers are included, use buildPowerPlanDefenders(true) from planned/plannedLevels.ts as extraDefenders (instead of PLANNED_DEFENDERS), and pass powerPlanRules: true to every simulateBattle call in this file. When planned towers are not included, behave as now.
+2. src/balance/powerPlanRunner.ts: change POWER_PLAN_TUNE_MAX_TRIES from 4 to 6. Keep the early stop.
+3. Do not change sim.ts, bot.ts or any level or tower numbers. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
+
+Done when: lint and build pass; Size Check with "Include planned towers" on runs; Tune can show up to 6 tries.
+```
+
+CLAUDE TESTS AFTER: Size Check on w3-l1 Deep Lurker matches Claude's scratch run.
+
+---
+
 ## S-97: Power Plan robot, Worlds 5 to 8 stand-in levels (Lab only)
 
 Status: built (Studio d263322, Dec 5). Quick check passed: lint and build pass, planned towers and creatures only in Lab files, golden plans unchanged except the 2 S-89 cells. Lab numbers not yet compared with Claude's.
