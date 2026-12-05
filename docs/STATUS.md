@@ -22,7 +22,7 @@ Updated December 4, 2026 (late night). Keep this to one page. Replace old facts 
 - Dec 3: the S-71 robot rule shifted older Lab numbers (Claude's wording). Fix: S-72. W3-L3 waves designed on the robot: S-73.
 
 ## Do next
-1. Mr. Scott plays one level per world on the new build (S-88) and says whether anything feels off.
+1. Done: Mr. Scott played Expert after S-88 (notes in docs/BOT-FIX-PLAN.md): W3 won first try twice with 3 Rails; W2 and W1 about 3 tries.
 2. Next Claude session (Opus): robot fix plan step 7 (re-pick any-plan targets, then one retune of every level; W1 and W2 Expert stay where they play, W3 Expert gets harder).
 3. The Expert hero power item is on hold (Mr. Scott, Dec 2).
 4. Mr. Scott emails IT (if not sent yet): the four addresses in `CHECKLIST.md`, a student login, a student Chromebook.
