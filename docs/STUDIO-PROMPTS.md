@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-89: World 3 Expert harder, two health numbers (robot fix plan step 7, first part)
 
-Status: ready
+Status: built and synced (Studio c997ad9; diff checked: only the two numbers, BUILD.md and the log)
 Goes with: docs/BOT-FIX-PLAN.md step 7; Mr. Scott's Expert playtests Dec 4; data in docs/balance-sweeps/2026-12-04-step7-w3-expert.md
 
 Why: Mr. Scott won every World 3 Expert level on the first try (Skyreach Bridge with 17 of 20 Anchor). World 1 and 2 Expert feel good and stay as they are. Claude ran the fixed robot (v2.8) on 8 Lab seeds per health number. Skyreach Bridge Expert has room: 0.35 to 0.38 drops the robot's best plan from 91 to 78 Anchor on fresh rolls (ramp target 80) and it still wins 99%. Stonewatch Pass Expert has little room: 0.30 to 0.31 drops it from 81 to 72 Anchor and it still wins 93%; 0.32 falls to 75% wins. Dawnbreak Terrace (W3-L1) Expert has no room on the robot (best plan already wins only 86% at 0.40), so it stays until Mr. Scott plays it again. Game numbers only; no Lab or robot change in this prompt.

@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (S-89 check and Rail first look, December 4, 2026, Opus)
+
+- S-89 synced as c997ad9; diff is only the two numbers, BUILD.md and the log. Golden check not run (no other change).
+- Mr. Scott: all three World 3 Expert levels first try with 3 Rails (20/20, 20/20, 18/20).
+- Tested Rail options on a scratch copy (limit 2, no fliers, Piercing Rail locked, pierce 2). Piercing Rail carries the Rail-era Expert tuning. Step 8 now before the rest of step 7. Waiting on his unlock choice.
+
 ## Session (robot fix plan step 7, World 3 Expert, December 4, 2026, Opus)
 
 - Studio 9fe0712 read only (no new sync since Test 50). Ran the robot on all three World 3 Expert cells over 8 Lab seeds at several health numbers (w3x.ts, sweep.sh added). Data: docs/balance-sweeps/2026-12-04-step7-w3-expert.md.
