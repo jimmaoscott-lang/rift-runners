@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-97: Power Plan robot, Worlds 5 to 8 stand-in levels (Lab only)
 
-Status: ready (run after S-96 passes)
+Status: built (Studio d263322, Dec 5). Quick check passed: lint and build pass, planned towers and creatures only in Lab files, golden plans unchanged except the 2 S-89 cells. Lab numbers not yet compared with Claude's.
 Goes with: CHECKLIST Power Plan step 2 "Worlds 5 to 8 on the robot"
 
 Why: same as S-96 for the rest of the game, so the whole 8-world curve can be checked in the Lab.
@@ -50,7 +50,7 @@ CLAUDE TESTS AFTER: Mr. Scott pastes the Copy results text into a short Claude c
 
 ## S-96: Power Plan robot, World 4 stand-in levels (Lab only)
 
-Status: ready (run after S-95 passes)
+Status: built (Studio d263322, Dec 5). Quick check passed: lint and build pass, planned towers and creatures only in Lab files, golden plans unchanged except the 2 S-89 cells. Lab numbers not yet compared with Claude's.
 Goes with: CHECKLIST Power Plan step 2 (moves Claude's scratch robot runs into the Lab, Dec 5)
 
 Why: the robot runs Claude did on its own computer (about an hour of Claude time each) can run in the Lab in Mr. Scott's browser for free.
@@ -79,7 +79,7 @@ CLAUDE TESTS AFTER: compare a few cells with docs/balance-sweeps/2026-12-05-step
 
 ## S-95: Planned towers and creatures for the Lab only (Worlds 4 to 8)
 
-Status: ready (run after S-94 passes)
+Status: built (Studio d263322, Dec 5). Quick check passed: lint and build pass, planned towers and creatures only in Lab files, golden plans unchanged except the 2 S-89 cells. Lab numbers not yet compared with Claude's.
 Goes with: CHECKLIST Power Plan step 2
 
 Why: the Lab needs the planned towers and creatures to test them. They must never show in the game until their level is built.
@@ -105,7 +105,7 @@ CLAUDE TESTS AFTER: grep the built game bundle for planned tower names outside t
 
 ## S-94: Tower Size Check in the Balance Lab (builder only)
 
-Status: ready
+Status: built (Studio d263322, Dec 5). Quick check passed: lint and build pass, planned towers and creatures only in Lab files, golden plans unchanged except the 2 S-89 cells. Lab numbers not yet compared with Claude's.
 Goes with: CHECKLIST Power Plan step 2; docs/balance-sweeps/2026-12-05-step2-size-check.md
 
 Why: Claude's size check (one tower alone against a stream of creatures) found Flak and Mortar at half strength. It runs in seconds. In the Lab, Mr. Scott can rerun it any time without Claude credits.
