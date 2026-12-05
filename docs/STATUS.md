@@ -9,7 +9,7 @@ Updated December 5, 2026 (Power Plan step 2: size check of planned towers). Keep
 
 ## Latest news
 - Dec 5: Mr. Scott synced the kill tracking work (Studio 0b59a4f and dccbb86). Lint and build pass; Claude has not yet tested it against the S-90 to S-92 Done when lists. Not yet in the robot; his report screenshots will be compared with the robot's best plans (rule 7).
-- Dec 5: Level Report planned and mockups approved (docs/LEVEL-REPORT.md). Mr. Scott ran S-90 (kill tracking); S-91, S-92 and S-93 are ready. Display only, runs alongside the Power Plan.
+- Dec 5: Level Report planned and mockups approved (docs/LEVEL-REPORT.md). S-90, S-91 and S-92 are built and live (Studio 0b59a4f, dccbb86). S-93 (save report, look only) is ready. Display only, runs alongside the Power Plan.
 - December 2 meeting went well. IT had a conflict and did not attend. Mr. Scott is moving forward.
 - A first student playtest (December 1) was short and very encouraging.
 - Guest login test (November 30): everything worked at school.
