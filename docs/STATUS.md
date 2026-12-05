@@ -47,6 +47,7 @@ Updated December 4, 2026 (late night). Keep this to one page. Replace old facts 
 - Dec 4 (night): S-85, S-86 and S-87 passed (Test 49, Studio f257463, robot v2.7). All 104 Lab cells on seeds 101 and 202 match the step 5 scratch run exactly; golden plans 104 same, 0 moved. Step 5 done. Best without Rail line works; no plan without a Rail wins any Expert level except W2-L2 (evidence for step 8).
 - Dec 4: step 4 tested on scratch and written as S-84. Random plans win drops 10 to 37 points on Rail levels (Skyreach Bridge Expert 24% to 2%); the Lab will show most Rail levels as too hard. Expected; no level changes until step 7, and the any-plan targets get re-picked first.
 - Dec 4 (night, later): step 6 tested on scratch and written as S-88 (creature health varies 8% either way; bosses and split children excluded; robot v2.8). Lab random plans win moves 0.8 points on average; 21 of 104 golden plans move a little. It softens one-hit kill lines (37 to 20 Anchor points in the worst 1% step on a 3-Rail Skyreach Bridge plan). No level changes until step 7.
+- Mr. Scott playtest, Dec 4 night (before S-88): every Expert level in Worlds 1 and 2 felt good. World 3 Expert: still won every level on the first play, but needed three Rail Turrets (the field limit) each time. Used at step 7 (W1 and W2 Expert stay, W3 Expert gets harder) and step 8 (Rail question).
 
 ## Coming up
 - Expert hero power work (on hold).
