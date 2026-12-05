@@ -37,8 +37,8 @@ NEW_DEF = {
  'fog': D('Poison Fog', 'w4-l4', 'spike', 'acid', 'trail', 110, [75, 115], dict(dps=24, radius=3.0, armorShred=3),
           ('Dense Fog', 175, dict(dps=27, radius=3.8, armorShred=3)), ('Corrosive Fog', 175, dict(dps=38, radius=3.0, armorShred=5)),
           air=False, extra=dict(fieldLimit=2)),
- 'net': D('Net Launcher', 'w4-l5', 'frost', 'physical', 'tower', 100, [70, 105], dict(range=8.0, slow=0.5),
-          ('Grounding Nets', 165, dict(range=8.5, slow=0.55, groundsAir=2.5, groundEvery=5)), ('Barbed Nets', 165, dict(range=8.5, slow=0.5, dps=10)),
+ 'net': D('Net Launcher', 'w4-l5', 'frost', 'physical', 'tower', 88, [62, 92], dict(range=8.0, slow=0.5),
+          ('Grounding Nets', 145, dict(range=8.5, slow=0.55, groundsAir=2.5, groundEvery=5)), ('Barbed Nets', 145, dict(range=8.5, slow=0.5, dps=10)),
           extra=dict(slowsAir=True, problem='fliers: Grounding Nets pull netted fliers to the ground for 2.5 seconds, so ground towers (Flamethrower, Mortar, Poison Fog, traps) can hit them')),
  # World 5: Ashfall
  'cryo': D('Cryo Cannon', 'w5-l1', 'ember', 'frost', 'tower', 150, [100, 150], dict(dmg=52, range=9.5, rate=0.6, splash=2.4, slow=0.5),

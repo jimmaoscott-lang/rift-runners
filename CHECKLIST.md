@@ -98,8 +98,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott: decision A (approve fix D) (approved Dec 5)
     - [x] Apply D to the sheet; resize planned Harpoon, Flak, Mortar; second armor plus flier answer for W2-L5 and W4-L1 (Dec 5: Overcharge Beam and Anchor Harpoon pierce armor; Grounding Nets; yardstick 15.5)
     - [x] Rerun World 4 after the fix (Dec 5): Overcharge pierce and Grounding Nets modeled, Flamethrower in the alarm (not a must-have). Rails still the easy answer on W4-L1 and W4-L4; Mortar, Flak, Harpoon, Net nearly unused (docs/balance-sweeps/2026-12-05-step2-w4-rerun.md)
-    - [ ] Size check planned towers against built ones under D; resize Mortar, Flak, Harpoon, Net (Opus)
-    - [ ] Test Rail Turret limit 2 from World 4 and Barnacle Brute armor 0.4; rerun World 4 Hard and Expert on 4 Lab seeds (Opus)
+    - [x] Size check planned towers against built ones under D (Dec 5): Flak damage x2.1, Mortar x1.8, Net price x0.88; Harpoon level (docs/balance-sweeps/2026-12-05-step2-size-check.md)
+    - [x] Rail Turret limit 2 and Barnacle Brute armor 0.4 tested (Dec 5): neither helps, both dropped. World 4 Hard and Expert rerun on 4 seeds: no-Rail rule passes 8 of 10 (fails W4-L1 and W4-L4 Expert only)
+    - [ ] Mr. Scott: rule 3 on Expert. Claude recommends: Expert passes when the robot's best plan wins without the tower; Hard keeps the strict rule
+    - [ ] Fix the paper splash credit for slow shells (power_model.py); size check the Worlds 5 to 8 shell towers; give the Harpoon its own job or cut it (Opus)
     - [ ] Worlds 5 to 8 on the robot (Opus)
     - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels to the robot and the sheet (POWER-PLAN.md, Gemini report gaps 2 and 3)
   - [ ] Step 3: Mr. Scott decides game-feel items (reward unlocks, timing, breather waves: POWER-PLAN.md Gemini report gap 1)

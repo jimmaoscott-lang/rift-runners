@@ -5553,19 +5553,19 @@
     15.2
    ],
    [
-    "Ember Cannon",
-    12.7
+    "Seeker Flak",
+    14.9
    ],
    [
-    "Shatter Coil",
-    11.8
+    "Ember Cannon",
+    12.7
    ]
   ],
-  "fair": 13.3,
-  "carry": 1.2,
+  "fair": 14.3,
+  "carry": 1.02,
   "newest": "Flak Cannon",
   "fair_wo_newest": 13.3,
-  "wo_ratio": 1.0,
+  "wo_ratio": 0.93,
   "counters": {
    "Storm Hawk": [
     "Archer Tower",
@@ -5587,10 +5587,10 @@
    ]
   },
   "p_target": 11.4,
-  "target_hp": 4613,
+  "target_hp": 4964,
   "hp_now": null,
-  "newest_eff": 7.1,
-  "newest_vs_fair": 0.53,
+  "newest_eff": 14.9,
+  "newest_vs_fair": 1.04,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -5653,19 +5653,19 @@
     15.2
    ],
    [
-    "Ember Cannon",
-    12.7
+    "Seeker Flak",
+    14.9
    ],
    [
-    "Shatter Coil",
-    11.8
+    "Ember Cannon",
+    12.7
    ]
   ],
-  "fair": 13.3,
-  "carry": 1.2,
+  "fair": 14.3,
+  "carry": 1.02,
   "newest": "Flak Cannon",
   "fair_wo_newest": 13.3,
-  "wo_ratio": 1.0,
+  "wo_ratio": 0.93,
   "counters": {
    "Storm Hawk": [
     "Archer Tower",
@@ -5687,10 +5687,10 @@
    ]
   },
   "p_target": 28.5,
-  "target_hp": 9622,
+  "target_hp": 10354,
   "hp_now": null,
-  "newest_eff": 7.1,
-  "newest_vs_fair": 0.53,
+  "newest_eff": 14.9,
+  "newest_vs_fair": 1.04,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 92.0,
@@ -5753,19 +5753,19 @@
     15.2
    ],
    [
-    "Ember Cannon",
-    12.7
+    "Seeker Flak",
+    14.9
    ],
    [
-    "Shatter Coil",
-    11.8
+    "Ember Cannon",
+    12.7
    ]
   ],
-  "fair": 13.3,
-  "carry": 1.2,
+  "fair": 14.3,
+  "carry": 1.02,
   "newest": "Flak Cannon",
   "fair_wo_newest": 13.3,
-  "wo_ratio": 1.0,
+  "wo_ratio": 0.93,
   "counters": {
    "Storm Hawk": [
     "Archer Tower",
@@ -5787,10 +5787,10 @@
    ]
   },
   "p_target": 41.0,
-  "target_hp": 14427,
+  "target_hp": 15525,
   "hp_now": null,
-  "newest_eff": 7.1,
-  "newest_vs_fair": 0.53,
+  "newest_eff": 14.9,
+  "newest_vs_fair": 1.04,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 83.0,
@@ -5853,19 +5853,19 @@
     15.2
    ],
    [
-    "Ember Cannon",
-    12.7
+    "Seeker Flak",
+    14.9
    ],
    [
-    "Shatter Coil",
-    11.8
+    "Ember Cannon",
+    12.7
    ]
   ],
-  "fair": 13.3,
-  "carry": 1.2,
+  "fair": 14.3,
+  "carry": 1.02,
   "newest": "Flak Cannon",
   "fair_wo_newest": 13.3,
-  "wo_ratio": 1.0,
+  "wo_ratio": 0.93,
   "counters": {
    "Storm Hawk": [
     "Archer Tower",
@@ -5887,10 +5887,10 @@
    ]
   },
   "p_target": 53.6,
-  "target_hp": 20747,
+  "target_hp": 22325,
   "hp_now": null,
-  "newest_eff": 7.1,
-  "newest_vs_fair": 0.53,
+  "newest_eff": 14.9,
+  "newest_vs_fair": 1.04,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 77.0,
@@ -6383,15 +6383,15 @@
     15.2
    ],
    [
-    "Anchor Harpoon",
-    14.5
+    "Seeker Flak",
+    14.7
    ]
   ],
-  "fair": 16.1,
+  "fair": 16.2,
   "carry": 1.23,
   "newest": "Harpoon Gun",
-  "fair_wo_newest": 15.4,
-  "wo_ratio": 0.95,
+  "fair_wo_newest": 16.2,
+  "wo_ratio": 1.0,
   "counters": {
    "Reef Crab": [
     "Tesla Spire",
@@ -6411,7 +6411,7 @@
    ]
   },
   "p_target": 10.9,
-  "target_hp": 6003,
+  "target_hp": 6022,
   "hp_now": null,
   "newest_eff": 14.5,
   "newest_vs_fair": 0.9,
@@ -6487,15 +6487,15 @@
     15.2
    ],
    [
-    "Anchor Harpoon",
-    14.5
+    "Seeker Flak",
+    14.7
    ]
   ],
-  "fair": 16.1,
+  "fair": 16.2,
   "carry": 1.23,
   "newest": "Harpoon Gun",
-  "fair_wo_newest": 15.4,
-  "wo_ratio": 0.95,
+  "fair_wo_newest": 16.2,
+  "wo_ratio": 1.0,
   "counters": {
    "Reef Crab": [
     "Tesla Spire",
@@ -6515,7 +6515,7 @@
    ]
   },
   "p_target": 27.3,
-  "target_hp": 12587,
+  "target_hp": 12627,
   "hp_now": null,
   "newest_eff": 14.5,
   "newest_vs_fair": 0.9,
@@ -6591,15 +6591,15 @@
     15.2
    ],
    [
-    "Anchor Harpoon",
-    14.5
+    "Seeker Flak",
+    14.7
    ]
   ],
-  "fair": 16.1,
+  "fair": 16.2,
   "carry": 1.23,
   "newest": "Harpoon Gun",
-  "fair_wo_newest": 15.4,
-  "wo_ratio": 0.95,
+  "fair_wo_newest": 16.2,
+  "wo_ratio": 1.0,
   "counters": {
    "Reef Crab": [
     "Tesla Spire",
@@ -6619,7 +6619,7 @@
    ]
   },
   "p_target": 39.2,
-  "target_hp": 18944,
+  "target_hp": 19006,
   "hp_now": null,
   "newest_eff": 14.5,
   "newest_vs_fair": 0.9,
@@ -6695,15 +6695,15 @@
     15.2
    ],
    [
-    "Anchor Harpoon",
-    14.5
+    "Seeker Flak",
+    14.7
    ]
   ],
-  "fair": 16.1,
+  "fair": 16.2,
   "carry": 1.23,
   "newest": "Harpoon Gun",
-  "fair_wo_newest": 15.4,
-  "wo_ratio": 0.95,
+  "fair_wo_newest": 16.2,
+  "wo_ratio": 1.0,
   "counters": {
    "Reef Crab": [
     "Tesla Spire",
@@ -6723,7 +6723,7 @@
    ]
   },
   "p_target": 51.2,
-  "target_hp": 27314,
+  "target_hp": 27402,
   "hp_now": null,
   "newest_eff": 14.5,
   "newest_vs_fair": 0.9,
@@ -7245,23 +7245,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.5
+   ],
+   [
     "Piercing Rail",
     18.1
    ],
    [
     "Storm Conduit",
     16.2
-   ],
-   [
-    "Siege Mortar",
-    15.8
    ]
   ],
-  "fair": 16.7,
-  "carry": 1.12,
+  "fair": 20.9,
+  "carry": 1.58,
   "newest": "Mortar",
   "fair_wo_newest": 16.2,
-  "wo_ratio": 0.97,
+  "wo_ratio": 0.77,
   "counters": {
    "Siren": [
     "Archer Tower",
@@ -7297,10 +7297,10 @@
    ]
   },
   "p_target": 11.3,
-  "target_hp": 6437,
+  "target_hp": 8067,
   "hp_now": null,
-  "newest_eff": 15.8,
-  "newest_vs_fair": 0.95,
+  "newest_eff": 28.5,
+  "newest_vs_fair": 1.36,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -7363,23 +7363,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.5
+   ],
+   [
     "Piercing Rail",
     18.1
    ],
    [
     "Storm Conduit",
     16.2
-   ],
-   [
-    "Siege Mortar",
-    15.8
    ]
   ],
-  "fair": 16.7,
-  "carry": 1.12,
+  "fair": 20.9,
+  "carry": 1.58,
   "newest": "Mortar",
   "fair_wo_newest": 16.2,
-  "wo_ratio": 0.97,
+  "wo_ratio": 0.77,
   "counters": {
    "Siren": [
     "Archer Tower",
@@ -7415,10 +7415,10 @@
    ]
   },
   "p_target": 28.3,
-  "target_hp": 13496,
+  "target_hp": 16913,
   "hp_now": null,
-  "newest_eff": 15.8,
-  "newest_vs_fair": 0.95,
+  "newest_eff": 28.5,
+  "newest_vs_fair": 1.36,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 92.5,
@@ -7481,23 +7481,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.5
+   ],
+   [
     "Piercing Rail",
     18.1
    ],
    [
     "Storm Conduit",
     16.2
-   ],
-   [
-    "Siege Mortar",
-    15.8
    ]
   ],
-  "fair": 16.7,
-  "carry": 1.12,
+  "fair": 20.9,
+  "carry": 1.58,
   "newest": "Mortar",
   "fair_wo_newest": 16.2,
-  "wo_ratio": 0.97,
+  "wo_ratio": 0.77,
   "counters": {
    "Siren": [
     "Archer Tower",
@@ -7533,10 +7533,10 @@
    ]
   },
   "p_target": 40.7,
-  "target_hp": 20314,
+  "target_hp": 25457,
   "hp_now": null,
-  "newest_eff": 15.8,
-  "newest_vs_fair": 0.95,
+  "newest_eff": 28.5,
+  "newest_vs_fair": 1.36,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 84.5,
@@ -7599,23 +7599,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.5
+   ],
+   [
     "Piercing Rail",
     18.1
    ],
    [
     "Storm Conduit",
     16.2
-   ],
-   [
-    "Siege Mortar",
-    15.8
    ]
   ],
-  "fair": 16.7,
-  "carry": 1.12,
+  "fair": 20.9,
+  "carry": 1.58,
   "newest": "Mortar",
   "fair_wo_newest": 16.2,
-  "wo_ratio": 0.97,
+  "wo_ratio": 0.77,
   "counters": {
    "Siren": [
     "Archer Tower",
@@ -7651,10 +7651,10 @@
    ]
   },
   "p_target": 53.1,
-  "target_hp": 29288,
+  "target_hp": 36703,
   "hp_now": null,
-  "newest_eff": 15.8,
-  "newest_vs_fair": 0.95,
+  "newest_eff": 28.5,
+  "newest_vs_fair": 1.36,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 78.5,
@@ -7718,23 +7718,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    24.0
+   ],
+   [
     "Poison Fog",
     18.6
    ],
    [
     "Piercing Rail",
     18.3
-   ],
-   [
-    "Ember Cannon",
-    13.8
    ]
   ],
-  "fair": 16.9,
-  "carry": 1.02,
+  "fair": 20.3,
+  "carry": 1.29,
   "newest": "Poison Fog",
-  "fair_wo_newest": 15.1,
-  "wo_ratio": 0.9,
+  "fair_wo_newest": 18.7,
+  "wo_ratio": 0.92,
   "counters": {
    "Barnacle Brute": [
     "Tesla Spire",
@@ -7755,10 +7755,10 @@
    ]
   },
   "p_target": 11.5,
-  "target_hp": 6625,
+  "target_hp": 7959,
   "hp_now": null,
   "newest_eff": 18.6,
-  "newest_vs_fair": 1.1,
+  "newest_vs_fair": 0.92,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -7822,23 +7822,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    24.0
+   ],
+   [
     "Poison Fog",
     18.6
    ],
    [
     "Piercing Rail",
     18.3
-   ],
-   [
-    "Ember Cannon",
-    13.8
    ]
   ],
-  "fair": 16.9,
-  "carry": 1.02,
+  "fair": 20.3,
+  "carry": 1.29,
   "newest": "Poison Fog",
-  "fair_wo_newest": 15.1,
-  "wo_ratio": 0.9,
+  "fair_wo_newest": 18.7,
+  "wo_ratio": 0.92,
   "counters": {
    "Barnacle Brute": [
     "Tesla Spire",
@@ -7859,10 +7859,10 @@
    ]
   },
   "p_target": 28.8,
-  "target_hp": 13891,
+  "target_hp": 16688,
   "hp_now": null,
   "newest_eff": 18.6,
-  "newest_vs_fair": 1.1,
+  "newest_vs_fair": 0.92,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 92.0,
@@ -7926,23 +7926,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    24.0
+   ],
+   [
     "Poison Fog",
     18.6
    ],
    [
     "Piercing Rail",
     18.3
-   ],
-   [
-    "Ember Cannon",
-    13.8
    ]
   ],
-  "fair": 16.9,
-  "carry": 1.02,
+  "fair": 20.3,
+  "carry": 1.29,
   "newest": "Poison Fog",
-  "fair_wo_newest": 15.1,
-  "wo_ratio": 0.9,
+  "fair_wo_newest": 18.7,
+  "wo_ratio": 0.92,
   "counters": {
    "Barnacle Brute": [
     "Tesla Spire",
@@ -7963,10 +7963,10 @@
    ]
   },
   "p_target": 41.4,
-  "target_hp": 20907,
+  "target_hp": 25117,
   "hp_now": null,
   "newest_eff": 18.6,
-  "newest_vs_fair": 1.1,
+  "newest_vs_fair": 0.92,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 83.0,
@@ -8030,23 +8030,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    24.0
+   ],
+   [
     "Poison Fog",
     18.6
    ],
    [
     "Piercing Rail",
     18.3
-   ],
-   [
-    "Ember Cannon",
-    13.8
    ]
   ],
-  "fair": 16.9,
-  "carry": 1.02,
+  "fair": 20.3,
+  "carry": 1.29,
   "newest": "Poison Fog",
-  "fair_wo_newest": 15.1,
-  "wo_ratio": 0.9,
+  "fair_wo_newest": 18.7,
+  "wo_ratio": 0.92,
   "counters": {
    "Barnacle Brute": [
     "Tesla Spire",
@@ -8067,10 +8067,10 @@
    ]
   },
   "p_target": 54.1,
-  "target_hp": 30144,
+  "target_hp": 36213,
   "hp_now": null,
   "newest_eff": 18.6,
-  "newest_vs_fair": 1.1,
+  "newest_vs_fair": 0.92,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 77.0,
@@ -8135,22 +8135,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    15.6
+   ],
+   [
     "Piercing Rail",
     15.1
    ],
    [
     "Focus Laser",
     13.3
-   ],
-   [
-    "Poison Fog",
-    12.9
    ]
   ],
-  "fair": 13.8,
-  "carry": 1.14,
+  "fair": 14.7,
+  "carry": 1.04,
   "newest": "Net Launcher",
-  "fair_wo_newest": 13.8,
+  "fair_wo_newest": 14.7,
   "wo_ratio": 1.0,
   "counters": {
    "The Leviathan": [
@@ -8172,7 +8172,7 @@
    ]
   },
   "p_target": 11.7,
-  "target_hp": 5684,
+  "target_hp": 6056,
   "hp_now": null,
   "newest_eff": 0.0,
   "newest_vs_fair": 0.0,
@@ -8240,22 +8240,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    15.6
+   ],
+   [
     "Piercing Rail",
     15.1
    ],
    [
     "Focus Laser",
     13.3
-   ],
-   [
-    "Poison Fog",
-    12.9
    ]
   ],
-  "fair": 13.8,
-  "carry": 1.14,
+  "fair": 14.7,
+  "carry": 1.04,
   "newest": "Net Launcher",
-  "fair_wo_newest": 13.8,
+  "fair_wo_newest": 14.7,
   "wo_ratio": 1.0,
   "counters": {
    "The Leviathan": [
@@ -8277,7 +8277,7 @@
    ]
   },
   "p_target": 29.3,
-  "target_hp": 11995,
+  "target_hp": 12781,
   "hp_now": null,
   "newest_eff": 0.0,
   "newest_vs_fair": 0.0,
@@ -8345,22 +8345,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    15.6
+   ],
+   [
     "Piercing Rail",
     15.1
    ],
    [
     "Focus Laser",
     13.3
-   ],
-   [
-    "Poison Fog",
-    12.9
    ]
   ],
-  "fair": 13.8,
-  "carry": 1.14,
+  "fair": 14.7,
+  "carry": 1.04,
   "newest": "Net Launcher",
-  "fair_wo_newest": 13.8,
+  "fair_wo_newest": 14.7,
   "wo_ratio": 1.0,
   "counters": {
    "The Leviathan": [
@@ -8382,7 +8382,7 @@
    ]
   },
   "p_target": 42.1,
-  "target_hp": 18023,
+  "target_hp": 19204,
   "hp_now": null,
   "newest_eff": 0.0,
   "newest_vs_fair": 0.0,
@@ -8450,22 +8450,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    15.6
+   ],
+   [
     "Piercing Rail",
     15.1
    ],
    [
     "Focus Laser",
     13.3
-   ],
-   [
-    "Poison Fog",
-    12.9
    ]
   ],
-  "fair": 13.8,
-  "carry": 1.14,
+  "fair": 14.7,
+  "carry": 1.04,
   "newest": "Net Launcher",
-  "fair_wo_newest": 13.8,
+  "fair_wo_newest": 14.7,
   "wo_ratio": 1.0,
   "counters": {
    "The Leviathan": [
@@ -8487,7 +8487,7 @@
    ]
   },
   "p_target": 55.0,
-  "target_hp": 25891,
+  "target_hp": 27587,
   "hp_now": null,
   "newest_eff": 0.0,
   "newest_vs_fair": 0.0,
@@ -8560,22 +8560,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    18.0
+   ],
+   [
     "Piercing Rail",
     18.0
    ],
    [
     "Chain Harpoon",
     17.5
-   ],
-   [
-    "Focus Laser",
-    16.2
    ]
   ],
-  "fair": 17.2,
-  "carry": 1.03,
+  "fair": 17.8,
+  "carry": 1.0,
   "newest": "Cryo Cannon",
-  "fair_wo_newest": 17.2,
+  "fair_wo_newest": 17.8,
   "wo_ratio": 1.0,
   "counters": {
    "Magma Slug": [
@@ -8606,10 +8606,10 @@
    ]
   },
   "p_target": 11.2,
-  "target_hp": 7372,
+  "target_hp": 7637,
   "hp_now": null,
   "newest_eff": 8.8,
-  "newest_vs_fair": 0.51,
+  "newest_vs_fair": 0.49,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -8679,22 +8679,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    18.0
+   ],
+   [
     "Piercing Rail",
     18.0
    ],
    [
     "Chain Harpoon",
     17.5
-   ],
-   [
-    "Focus Laser",
-    16.2
    ]
   ],
-  "fair": 17.2,
-  "carry": 1.03,
+  "fair": 17.8,
+  "carry": 1.0,
   "newest": "Cryo Cannon",
-  "fair_wo_newest": 17.2,
+  "fair_wo_newest": 17.8,
   "wo_ratio": 1.0,
   "counters": {
    "Magma Slug": [
@@ -8725,10 +8725,10 @@
    ]
   },
   "p_target": 28.0,
-  "target_hp": 15526,
+  "target_hp": 16083,
   "hp_now": null,
   "newest_eff": 8.8,
-  "newest_vs_fair": 0.51,
+  "newest_vs_fair": 0.49,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 93.0,
@@ -8798,22 +8798,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    18.0
+   ],
+   [
     "Piercing Rail",
     18.0
    ],
    [
     "Chain Harpoon",
     17.5
-   ],
-   [
-    "Focus Laser",
-    16.2
    ]
   ],
-  "fair": 17.2,
-  "carry": 1.03,
+  "fair": 17.8,
+  "carry": 1.0,
   "newest": "Cryo Cannon",
-  "fair_wo_newest": 17.2,
+  "fair_wo_newest": 17.8,
   "wo_ratio": 1.0,
   "counters": {
    "Magma Slug": [
@@ -8844,10 +8844,10 @@
    ]
   },
   "p_target": 40.3,
-  "target_hp": 23452,
+  "target_hp": 24293,
   "hp_now": null,
   "newest_eff": 8.8,
-  "newest_vs_fair": 0.51,
+  "newest_vs_fair": 0.49,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 86.0,
@@ -8917,22 +8917,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    18.0
+   ],
+   [
     "Piercing Rail",
     18.0
    ],
    [
     "Chain Harpoon",
     17.5
-   ],
-   [
-    "Focus Laser",
-    16.2
    ]
   ],
-  "fair": 17.2,
-  "carry": 1.03,
+  "fair": 17.8,
+  "carry": 1.0,
   "newest": "Cryo Cannon",
-  "fair_wo_newest": 17.2,
+  "fair_wo_newest": 17.8,
   "wo_ratio": 1.0,
   "counters": {
    "Magma Slug": [
@@ -8963,10 +8963,10 @@
    ]
   },
   "p_target": 52.6,
-  "target_hp": 33900,
+  "target_hp": 35116,
   "hp_now": null,
   "newest_eff": 8.8,
-  "newest_vs_fair": 0.51,
+  "newest_vs_fair": 0.49,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 80.0,
@@ -9048,8 +9048,8 @@
   "fair": 17.4,
   "carry": 1.04,
   "newest": "Rocket Launcher",
-  "fair_wo_newest": 17.0,
-  "wo_ratio": 0.98,
+  "fair_wo_newest": 17.4,
+  "wo_ratio": 1.0,
   "counters": {
    "Lava Drake": [
     "Tesla Spire",
@@ -9160,8 +9160,8 @@
   "fair": 17.4,
   "carry": 1.04,
   "newest": "Rocket Launcher",
-  "fair_wo_newest": 17.0,
-  "wo_ratio": 0.98,
+  "fair_wo_newest": 17.4,
+  "wo_ratio": 1.0,
   "counters": {
    "Lava Drake": [
     "Tesla Spire",
@@ -9272,8 +9272,8 @@
   "fair": 17.4,
   "carry": 1.04,
   "newest": "Rocket Launcher",
-  "fair_wo_newest": 17.0,
-  "wo_ratio": 0.98,
+  "fair_wo_newest": 17.4,
+  "wo_ratio": 1.0,
   "counters": {
    "Lava Drake": [
     "Tesla Spire",
@@ -9384,8 +9384,8 @@
   "fair": 17.4,
   "carry": 1.04,
   "newest": "Rocket Launcher",
-  "fair_wo_newest": 17.0,
-  "wo_ratio": 0.98,
+  "fair_wo_newest": 17.4,
+  "wo_ratio": 1.0,
   "counters": {
    "Lava Drake": [
     "Tesla Spire",
@@ -9482,22 +9482,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    25.1
+   ],
+   [
     "Storm Conduit",
     16.1
    ],
    [
     "Rocket Launcher",
     15.8
-   ],
-   [
-    "Piercing Rail",
-    15.6
    ]
   ],
-  "fair": 15.9,
-  "carry": 1.02,
+  "fair": 19.0,
+  "carry": 1.56,
   "newest": "Prism Tower",
-  "fair_wo_newest": 15.9,
+  "fair_wo_newest": 19.0,
   "wo_ratio": 1.0,
   "counters": {
    "Obsidian Knight": [
@@ -9530,10 +9530,10 @@
    ]
   },
   "p_target": 11.6,
-  "target_hp": 7025,
+  "target_hp": 8432,
   "hp_now": null,
   "newest_eff": 14.6,
-  "newest_vs_fair": 0.92,
+  "newest_vs_fair": 0.77,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -9601,22 +9601,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    25.1
+   ],
+   [
     "Storm Conduit",
     16.1
    ],
    [
     "Rocket Launcher",
     15.8
-   ],
-   [
-    "Piercing Rail",
-    15.6
    ]
   ],
-  "fair": 15.9,
-  "carry": 1.02,
+  "fair": 19.0,
+  "carry": 1.56,
   "newest": "Prism Tower",
-  "fair_wo_newest": 15.9,
+  "fair_wo_newest": 19.0,
   "wo_ratio": 1.0,
   "counters": {
    "Obsidian Knight": [
@@ -9649,10 +9649,10 @@
    ]
   },
   "p_target": 29.0,
-  "target_hp": 14795,
+  "target_hp": 17757,
   "hp_now": null,
   "newest_eff": 14.6,
-  "newest_vs_fair": 0.92,
+  "newest_vs_fair": 0.77,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 92.0,
@@ -9720,22 +9720,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    25.1
+   ],
+   [
     "Storm Conduit",
     16.1
    ],
    [
     "Rocket Launcher",
     15.8
-   ],
-   [
-    "Piercing Rail",
-    15.6
    ]
   ],
-  "fair": 15.9,
-  "carry": 1.02,
+  "fair": 19.0,
+  "carry": 1.56,
   "newest": "Prism Tower",
-  "fair_wo_newest": 15.9,
+  "fair_wo_newest": 19.0,
   "wo_ratio": 1.0,
   "counters": {
    "Obsidian Knight": [
@@ -9768,10 +9768,10 @@
    ]
   },
   "p_target": 41.8,
-  "target_hp": 22348,
+  "target_hp": 26822,
   "hp_now": null,
   "newest_eff": 14.6,
-  "newest_vs_fair": 0.92,
+  "newest_vs_fair": 0.77,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 83.0,
@@ -9839,22 +9839,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    25.1
+   ],
+   [
     "Storm Conduit",
     16.1
    ],
    [
     "Rocket Launcher",
     15.8
-   ],
-   [
-    "Piercing Rail",
-    15.6
    ]
   ],
-  "fair": 15.9,
-  "carry": 1.02,
+  "fair": 19.0,
+  "carry": 1.56,
   "newest": "Prism Tower",
-  "fair_wo_newest": 15.9,
+  "fair_wo_newest": 19.0,
   "wo_ratio": 1.0,
   "counters": {
    "Obsidian Knight": [
@@ -9887,10 +9887,10 @@
    ]
   },
   "p_target": 54.5,
-  "target_hp": 32305,
+  "target_hp": 38771,
   "hp_now": null,
   "newest_eff": 14.6,
-  "newest_vs_fair": 0.92,
+  "newest_vs_fair": 0.77,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 77.0,
@@ -9959,23 +9959,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.7
+   ],
+   [
     "Overload Trap",
     17.4
    ],
    [
     "Piercing Rail",
     16.7
-   ],
-   [
-    "Poison Fog",
-    16.4
    ]
   ],
-  "fair": 16.8,
-  "carry": 1.04,
+  "fair": 20.9,
+  "carry": 1.65,
   "newest": "Shock Trap",
-  "fair_wo_newest": 16.3,
-  "wo_ratio": 0.97,
+  "fair_wo_newest": 20.6,
+  "wo_ratio": 0.98,
   "counters": {
    "Rock Charger": [
     "Tesla Spire",
@@ -10005,10 +10005,10 @@
    ]
   },
   "p_target": 11.8,
-  "target_hp": 7586,
+  "target_hp": 9433,
   "hp_now": null,
   "newest_eff": 17.4,
-  "newest_vs_fair": 1.03,
+  "newest_vs_fair": 0.83,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -10077,23 +10077,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.7
+   ],
+   [
     "Overload Trap",
     17.4
    ],
    [
     "Piercing Rail",
     16.7
-   ],
-   [
-    "Poison Fog",
-    16.4
    ]
   ],
-  "fair": 16.8,
-  "carry": 1.04,
+  "fair": 20.9,
+  "carry": 1.65,
   "newest": "Shock Trap",
-  "fair_wo_newest": 16.3,
-  "wo_ratio": 0.97,
+  "fair_wo_newest": 20.6,
+  "wo_ratio": 0.98,
   "counters": {
    "Rock Charger": [
     "Tesla Spire",
@@ -10123,10 +10123,10 @@
    ]
   },
   "p_target": 29.5,
-  "target_hp": 15975,
+  "target_hp": 19866,
   "hp_now": null,
   "newest_eff": 17.4,
-  "newest_vs_fair": 1.03,
+  "newest_vs_fair": 0.83,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 91.5,
@@ -10195,23 +10195,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.7
+   ],
+   [
     "Overload Trap",
     17.4
    ],
    [
     "Piercing Rail",
     16.7
-   ],
-   [
-    "Poison Fog",
-    16.4
    ]
   ],
-  "fair": 16.8,
-  "carry": 1.04,
+  "fair": 20.9,
+  "carry": 1.65,
   "newest": "Shock Trap",
-  "fair_wo_newest": 16.3,
-  "wo_ratio": 0.97,
+  "fair_wo_newest": 20.6,
+  "wo_ratio": 0.98,
   "counters": {
    "Rock Charger": [
     "Tesla Spire",
@@ -10241,10 +10241,10 @@
    ]
   },
   "p_target": 42.5,
-  "target_hp": 24131,
+  "target_hp": 30007,
   "hp_now": null,
   "newest_eff": 17.4,
-  "newest_vs_fair": 1.03,
+  "newest_vs_fair": 0.83,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 81.5,
@@ -10313,23 +10313,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.7
+   ],
+   [
     "Overload Trap",
     17.4
    ],
    [
     "Piercing Rail",
     16.7
-   ],
-   [
-    "Poison Fog",
-    16.4
    ]
   ],
-  "fair": 16.8,
-  "carry": 1.04,
+  "fair": 20.9,
+  "carry": 1.65,
   "newest": "Shock Trap",
-  "fair_wo_newest": 16.3,
-  "wo_ratio": 0.97,
+  "fair_wo_newest": 20.6,
+  "wo_ratio": 0.98,
   "counters": {
    "Rock Charger": [
     "Tesla Spire",
@@ -10359,10 +10359,10 @@
    ]
   },
   "p_target": 55.5,
-  "target_hp": 34881,
+  "target_hp": 43375,
   "hp_now": null,
   "newest_eff": 17.4,
-  "newest_vs_fair": 1.03,
+  "newest_vs_fair": 0.83,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 75.5,
@@ -10432,22 +10432,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.2
+   ],
+   [
     "Cryo Cannon",
     20.1
    ],
    [
     "Poison Fog",
     17.7
-   ],
-   [
-    "Overload Trap",
-    17.3
    ]
   ],
-  "fair": 18.4,
-  "carry": 1.13,
+  "fair": 22.0,
+  "carry": 1.4,
   "newest": "Plasma Cannon",
-  "fair_wo_newest": 18.4,
+  "fair_wo_newest": 22.0,
   "wo_ratio": 1.0,
   "counters": {
    "The Ashfall Titan": [
@@ -10478,10 +10478,10 @@
    ]
   },
   "p_target": 12.0,
-  "target_hp": 8690,
+  "target_hp": 10414,
   "hp_now": null,
   "newest_eff": 6.0,
-  "newest_vs_fair": 0.33,
+  "newest_vs_fair": 0.27,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -10551,22 +10551,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.2
+   ],
+   [
     "Cryo Cannon",
     20.1
    ],
    [
     "Poison Fog",
     17.7
-   ],
-   [
-    "Overload Trap",
-    17.3
    ]
   ],
-  "fair": 18.4,
-  "carry": 1.13,
+  "fair": 22.0,
+  "carry": 1.4,
   "newest": "Plasma Cannon",
-  "fair_wo_newest": 18.4,
+  "fair_wo_newest": 22.0,
   "wo_ratio": 1.0,
   "counters": {
    "The Ashfall Titan": [
@@ -10597,10 +10597,10 @@
    ]
   },
   "p_target": 30.0,
-  "target_hp": 18404,
+  "target_hp": 22057,
   "hp_now": null,
   "newest_eff": 6.0,
-  "newest_vs_fair": 0.33,
+  "newest_vs_fair": 0.27,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 91.0,
@@ -10670,22 +10670,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.2
+   ],
+   [
     "Cryo Cannon",
     20.1
    ],
    [
     "Poison Fog",
     17.7
-   ],
-   [
-    "Overload Trap",
-    17.3
    ]
   ],
-  "fair": 18.4,
-  "carry": 1.13,
+  "fair": 22.0,
+  "carry": 1.4,
   "newest": "Plasma Cannon",
-  "fair_wo_newest": 18.4,
+  "fair_wo_newest": 22.0,
   "wo_ratio": 1.0,
   "counters": {
    "The Ashfall Titan": [
@@ -10716,10 +10716,10 @@
    ]
   },
   "p_target": 43.2,
-  "target_hp": 27753,
+  "target_hp": 33261,
   "hp_now": null,
   "newest_eff": 6.0,
-  "newest_vs_fair": 0.33,
+  "newest_vs_fair": 0.27,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 80.0,
@@ -10789,22 +10789,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.2
+   ],
+   [
     "Cryo Cannon",
     20.1
    ],
    [
     "Poison Fog",
     17.7
-   ],
-   [
-    "Overload Trap",
-    17.3
    ]
   ],
-  "fair": 18.4,
-  "carry": 1.13,
+  "fair": 22.0,
+  "carry": 1.4,
   "newest": "Plasma Cannon",
-  "fair_wo_newest": 18.4,
+  "fair_wo_newest": 22.0,
   "wo_ratio": 1.0,
   "counters": {
    "The Ashfall Titan": [
@@ -10835,10 +10835,10 @@
    ]
   },
   "p_target": 56.4,
-  "target_hp": 39984,
+  "target_hp": 47919,
   "hp_now": null,
   "newest_eff": 6.0,
-  "newest_vs_fair": 0.33,
+  "newest_vs_fair": 0.27,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 74.0,
@@ -10914,22 +10914,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.6
+   ],
+   [
     "Cryo Cannon",
     19.1
    ],
    [
     "Storm Conduit",
     17.8
-   ],
-   [
-    "Rocket Launcher",
-    17.5
    ]
   ],
-  "fair": 18.1,
-  "carry": 1.07,
+  "fair": 21.8,
+  "carry": 1.5,
   "newest": "Drone Bay",
-  "fair_wo_newest": 18.1,
+  "fair_wo_newest": 21.8,
   "wo_ratio": 1.0,
   "counters": {
    "Sky Glider": [
@@ -10961,10 +10961,10 @@
    ]
   },
   "p_target": 11.5,
-  "target_hp": 8925,
+  "target_hp": 10743,
   "hp_now": null,
   "newest_eff": 11.5,
-  "newest_vs_fair": 0.64,
+  "newest_vs_fair": 0.53,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -11040,22 +11040,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.6
+   ],
+   [
     "Cryo Cannon",
     19.1
    ],
    [
     "Storm Conduit",
     17.8
-   ],
-   [
-    "Rocket Launcher",
-    17.5
    ]
   ],
-  "fair": 18.1,
-  "carry": 1.07,
+  "fair": 21.8,
+  "carry": 1.5,
   "newest": "Drone Bay",
-  "fair_wo_newest": 18.1,
+  "fair_wo_newest": 21.8,
   "wo_ratio": 1.0,
   "counters": {
    "Sky Glider": [
@@ -11087,10 +11087,10 @@
    ]
   },
   "p_target": 28.7,
-  "target_hp": 18864,
+  "target_hp": 22707,
   "hp_now": null,
   "newest_eff": 11.5,
-  "newest_vs_fair": 0.64,
+  "newest_vs_fair": 0.53,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 92.5,
@@ -11166,22 +11166,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.6
+   ],
+   [
     "Cryo Cannon",
     19.1
    ],
    [
     "Storm Conduit",
     17.8
-   ],
-   [
-    "Rocket Launcher",
-    17.5
    ]
   ],
-  "fair": 18.1,
-  "carry": 1.07,
+  "fair": 21.8,
+  "carry": 1.5,
   "newest": "Drone Bay",
-  "fair_wo_newest": 18.1,
+  "fair_wo_newest": 21.8,
   "wo_ratio": 1.0,
   "counters": {
    "Sky Glider": [
@@ -11213,10 +11213,10 @@
    ]
   },
   "p_target": 41.4,
-  "target_hp": 28590,
+  "target_hp": 34414,
   "hp_now": null,
   "newest_eff": 11.5,
-  "newest_vs_fair": 0.64,
+  "newest_vs_fair": 0.53,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 84.5,
@@ -11292,22 +11292,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.6
+   ],
+   [
     "Cryo Cannon",
     19.1
    ],
    [
     "Storm Conduit",
     17.8
-   ],
-   [
-    "Rocket Launcher",
-    17.5
    ]
   ],
-  "fair": 18.1,
-  "carry": 1.07,
+  "fair": 21.8,
+  "carry": 1.5,
   "newest": "Drone Bay",
-  "fair_wo_newest": 18.1,
+  "fair_wo_newest": 21.8,
   "wo_ratio": 1.0,
   "counters": {
    "Sky Glider": [
@@ -11339,10 +11339,10 @@
    ]
   },
   "p_target": 54.0,
-  "target_hp": 41433,
+  "target_hp": 49873,
   "hp_now": null,
   "newest_eff": 11.5,
-  "newest_vs_fair": 0.64,
+  "newest_vs_fair": 0.53,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 78.5,
@@ -11414,22 +11414,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    23.1
+   ],
+   [
     "Storm Conduit",
     16.9
    ],
    [
     "Cryo Cannon",
     16.8
-   ],
-   [
-    "Rocket Launcher",
-    16.6
    ]
   ],
-  "fair": 16.8,
-  "carry": 1.01,
+  "fair": 19.0,
+  "carry": 1.37,
   "newest": "Sonic Cannon",
-  "fair_wo_newest": 16.8,
+  "fair_wo_newest": 19.0,
   "wo_ratio": 1.0,
   "counters": {
    "Jet Trooper": [
@@ -11462,10 +11462,10 @@
    ]
   },
   "p_target": 11.7,
-  "target_hp": 8415,
+  "target_hp": 9500,
   "hp_now": null,
   "newest_eff": 5.3,
-  "newest_vs_fair": 0.32,
+  "newest_vs_fair": 0.28,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -11537,22 +11537,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    23.1
+   ],
+   [
     "Storm Conduit",
     16.9
    ],
    [
     "Cryo Cannon",
     16.8
-   ],
-   [
-    "Rocket Launcher",
-    16.6
    ]
   ],
-  "fair": 16.8,
-  "carry": 1.01,
+  "fair": 19.0,
+  "carry": 1.37,
   "newest": "Sonic Cannon",
-  "fair_wo_newest": 16.8,
+  "fair_wo_newest": 19.0,
   "wo_ratio": 1.0,
   "counters": {
    "Jet Trooper": [
@@ -11585,10 +11585,10 @@
    ]
   },
   "p_target": 29.2,
-  "target_hp": 17785,
+  "target_hp": 20079,
   "hp_now": null,
   "newest_eff": 5.3,
-  "newest_vs_fair": 0.32,
+  "newest_vs_fair": 0.28,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 92.0,
@@ -11660,22 +11660,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    23.1
+   ],
+   [
     "Storm Conduit",
     16.9
    ],
    [
     "Cryo Cannon",
     16.8
-   ],
-   [
-    "Rocket Launcher",
-    16.6
    ]
   ],
-  "fair": 16.8,
-  "carry": 1.01,
+  "fair": 19.0,
+  "carry": 1.37,
   "newest": "Sonic Cannon",
-  "fair_wo_newest": 16.8,
+  "fair_wo_newest": 19.0,
   "wo_ratio": 1.0,
   "counters": {
    "Jet Trooper": [
@@ -11708,10 +11708,10 @@
    ]
   },
   "p_target": 42.1,
-  "target_hp": 26954,
+  "target_hp": 30431,
   "hp_now": null,
   "newest_eff": 5.3,
-  "newest_vs_fair": 0.32,
+  "newest_vs_fair": 0.28,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 83.0,
@@ -11783,22 +11783,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    23.1
+   ],
+   [
     "Storm Conduit",
     16.9
    ],
    [
     "Cryo Cannon",
     16.8
-   ],
-   [
-    "Rocket Launcher",
-    16.6
    ]
   ],
-  "fair": 16.8,
-  "carry": 1.01,
+  "fair": 19.0,
+  "carry": 1.37,
   "newest": "Sonic Cannon",
-  "fair_wo_newest": 16.8,
+  "fair_wo_newest": 19.0,
   "wo_ratio": 1.0,
   "counters": {
    "Jet Trooper": [
@@ -11831,10 +11831,10 @@
    ]
   },
   "p_target": 55.0,
-  "target_hp": 39062,
+  "target_hp": 44101,
   "hp_now": null,
   "newest_eff": 5.3,
-  "newest_vs_fair": 0.32,
+  "newest_vs_fair": 0.28,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 77.0,
@@ -11911,18 +11911,18 @@
     15.8
    ],
    [
-    "Rocket Launcher",
-    15.1
+    "Siege Mortar",
+    15.4
    ],
    [
-    "Piercing Rail",
-    15.0
+    "Rocket Launcher",
+    15.1
    ]
   ],
-  "fair": 15.3,
-  "carry": 1.04,
+  "fair": 15.4,
+  "carry": 1.02,
   "newest": "Radar Tower",
-  "fair_wo_newest": 15.3,
+  "fair_wo_newest": 15.4,
   "wo_ratio": 1.0,
   "counters": {
    "Cloud Ray": [
@@ -11967,10 +11967,10 @@
    ]
   },
   "p_target": 11.9,
-  "target_hp": 7794,
+  "target_hp": 7853,
   "hp_now": null,
   "newest_eff": 12.2,
-  "newest_vs_fair": 0.8,
+  "newest_vs_fair": 0.79,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -12047,18 +12047,18 @@
     15.8
    ],
    [
-    "Rocket Launcher",
-    15.1
+    "Siege Mortar",
+    15.4
    ],
    [
-    "Piercing Rail",
-    15.0
+    "Rocket Launcher",
+    15.1
    ]
   ],
-  "fair": 15.3,
-  "carry": 1.04,
+  "fair": 15.4,
+  "carry": 1.02,
   "newest": "Radar Tower",
-  "fair_wo_newest": 15.3,
+  "fair_wo_newest": 15.4,
   "wo_ratio": 1.0,
   "counters": {
    "Cloud Ray": [
@@ -12103,10 +12103,10 @@
    ]
   },
   "p_target": 29.8,
-  "target_hp": 16472,
+  "target_hp": 16598,
   "hp_now": null,
   "newest_eff": 12.2,
-  "newest_vs_fair": 0.8,
+  "newest_vs_fair": 0.79,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 91.5,
@@ -12183,18 +12183,18 @@
     15.8
    ],
    [
-    "Rocket Launcher",
-    15.1
+    "Siege Mortar",
+    15.4
    ],
    [
-    "Piercing Rail",
-    15.0
+    "Rocket Launcher",
+    15.1
    ]
   ],
-  "fair": 15.3,
-  "carry": 1.04,
+  "fair": 15.4,
+  "carry": 1.02,
   "newest": "Radar Tower",
-  "fair_wo_newest": 15.3,
+  "fair_wo_newest": 15.4,
   "wo_ratio": 1.0,
   "counters": {
    "Cloud Ray": [
@@ -12239,10 +12239,10 @@
    ]
   },
   "p_target": 42.8,
-  "target_hp": 24965,
+  "target_hp": 25156,
   "hp_now": null,
   "newest_eff": 12.2,
-  "newest_vs_fair": 0.8,
+  "newest_vs_fair": 0.79,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 81.5,
@@ -12319,18 +12319,18 @@
     15.8
    ],
    [
-    "Rocket Launcher",
-    15.1
+    "Siege Mortar",
+    15.4
    ],
    [
-    "Piercing Rail",
-    15.0
+    "Rocket Launcher",
+    15.1
    ]
   ],
-  "fair": 15.3,
-  "carry": 1.04,
+  "fair": 15.4,
+  "carry": 1.02,
   "newest": "Radar Tower",
-  "fair_wo_newest": 15.3,
+  "fair_wo_newest": 15.4,
   "wo_ratio": 1.0,
   "counters": {
    "Cloud Ray": [
@@ -12375,10 +12375,10 @@
    ]
   },
   "p_target": 55.9,
-  "target_hp": 36179,
+  "target_hp": 36456,
   "hp_now": null,
   "newest_eff": 12.2,
-  "newest_vs_fair": 0.8,
+  "newest_vs_fair": 0.79,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 75.5,
@@ -12452,23 +12452,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Seeker Flak",
+    19.3
+   ],
+   [
     "Chain Harpoon",
     16.9
    ],
    [
     "Piercing Rail",
     16.7
-   ],
-   [
-    "Missile Silo",
-    16.2
    ]
   ],
-  "fair": 16.6,
-  "carry": 1.01,
+  "fair": 17.6,
+  "carry": 1.15,
   "newest": "Missile Silo",
-  "fair_wo_newest": 16.3,
-  "wo_ratio": 0.98,
+  "fair_wo_newest": 17.6,
+  "wo_ratio": 1.0,
   "counters": {
    "Airship": [
     "Archer Tower",
@@ -12508,10 +12508,10 @@
    ]
   },
   "p_target": 12.1,
-  "target_hp": 8598,
+  "target_hp": 9133,
   "hp_now": null,
   "newest_eff": 16.2,
-  "newest_vs_fair": 0.98,
+  "newest_vs_fair": 0.92,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -12585,23 +12585,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Seeker Flak",
+    19.3
+   ],
+   [
     "Chain Harpoon",
     16.9
    ],
    [
     "Piercing Rail",
     16.7
-   ],
-   [
-    "Missile Silo",
-    16.2
    ]
   ],
-  "fair": 16.6,
-  "carry": 1.01,
+  "fair": 17.6,
+  "carry": 1.15,
   "newest": "Missile Silo",
-  "fair_wo_newest": 16.3,
-  "wo_ratio": 0.98,
+  "fair_wo_newest": 17.6,
+  "wo_ratio": 1.0,
   "counters": {
    "Airship": [
     "Archer Tower",
@@ -12641,10 +12641,10 @@
    ]
   },
   "p_target": 30.2,
-  "target_hp": 18173,
+  "target_hp": 19303,
   "hp_now": null,
   "newest_eff": 16.2,
-  "newest_vs_fair": 0.98,
+  "newest_vs_fair": 0.92,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 91.0,
@@ -12718,23 +12718,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Seeker Flak",
+    19.3
+   ],
+   [
     "Chain Harpoon",
     16.9
    ],
    [
     "Piercing Rail",
     16.7
-   ],
-   [
-    "Missile Silo",
-    16.2
    ]
   ],
-  "fair": 16.6,
-  "carry": 1.01,
+  "fair": 17.6,
+  "carry": 1.15,
   "newest": "Missile Silo",
-  "fair_wo_newest": 16.3,
-  "wo_ratio": 0.98,
+  "fair_wo_newest": 17.6,
+  "wo_ratio": 1.0,
   "counters": {
    "Airship": [
     "Archer Tower",
@@ -12774,10 +12774,10 @@
    ]
   },
   "p_target": 43.6,
-  "target_hp": 27542,
+  "target_hp": 29255,
   "hp_now": null,
   "newest_eff": 16.2,
-  "newest_vs_fair": 0.98,
+  "newest_vs_fair": 0.92,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 80.0,
@@ -12851,23 +12851,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Seeker Flak",
+    19.3
+   ],
+   [
     "Chain Harpoon",
     16.9
    ],
    [
     "Piercing Rail",
     16.7
-   ],
-   [
-    "Missile Silo",
-    16.2
    ]
   ],
-  "fair": 16.6,
-  "carry": 1.01,
+  "fair": 17.6,
+  "carry": 1.15,
   "newest": "Missile Silo",
-  "fair_wo_newest": 16.3,
-  "wo_ratio": 0.98,
+  "fair_wo_newest": 17.6,
+  "wo_ratio": 1.0,
   "counters": {
    "Airship": [
     "Archer Tower",
@@ -12907,10 +12907,10 @@
    ]
   },
   "p_target": 56.9,
-  "target_hp": 39914,
+  "target_hp": 42396,
   "hp_now": null,
   "newest_eff": 16.2,
-  "newest_vs_fair": 0.98,
+  "newest_vs_fair": 0.92,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 74.0,
@@ -12985,23 +12985,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Seeker Flak",
+    15.1
+   ],
+   [
     "Piercing Rail",
     14.6
    ],
    [
     "Chain Harpoon",
     13.5
-   ],
-   [
-    "Focused Orbit",
-    13.4
    ]
   ],
-  "fair": 13.8,
-  "carry": 1.08,
+  "fair": 14.4,
+  "carry": 1.03,
   "newest": "Orbital Laser",
-  "fair_wo_newest": 13.8,
-  "wo_ratio": 0.99,
+  "fair_wo_newest": 14.4,
+  "wo_ratio": 1.0,
   "counters": {
    "The Skyport Overlord": [
     "Ember Cannon",
@@ -13036,10 +13036,10 @@
    ]
   },
   "p_target": 12.3,
-  "target_hp": 7497,
+  "target_hp": 7803,
   "hp_now": null,
   "newest_eff": 13.4,
-  "newest_vs_fair": 0.97,
+  "newest_vs_fair": 0.93,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -13114,23 +13114,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Seeker Flak",
+    15.1
+   ],
+   [
     "Piercing Rail",
     14.6
    ],
    [
     "Chain Harpoon",
     13.5
-   ],
-   [
-    "Focused Orbit",
-    13.4
    ]
   ],
-  "fair": 13.8,
-  "carry": 1.08,
+  "fair": 14.4,
+  "carry": 1.03,
   "newest": "Orbital Laser",
-  "fair_wo_newest": 13.8,
-  "wo_ratio": 0.99,
+  "fair_wo_newest": 14.4,
+  "wo_ratio": 1.0,
   "counters": {
    "The Skyport Overlord": [
     "Ember Cannon",
@@ -13165,10 +13165,10 @@
    ]
   },
   "p_target": 30.8,
-  "target_hp": 15925,
+  "target_hp": 16575,
   "hp_now": null,
   "newest_eff": 13.4,
-  "newest_vs_fair": 0.97,
+  "newest_vs_fair": 0.93,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 90.5,
@@ -13243,23 +13243,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Seeker Flak",
+    15.1
+   ],
+   [
     "Piercing Rail",
     14.6
    ],
    [
     "Chain Harpoon",
     13.5
-   ],
-   [
-    "Focused Orbit",
-    13.4
    ]
   ],
-  "fair": 13.8,
-  "carry": 1.08,
+  "fair": 14.4,
+  "carry": 1.03,
   "newest": "Orbital Laser",
-  "fair_wo_newest": 13.8,
-  "wo_ratio": 0.99,
+  "fair_wo_newest": 14.4,
+  "wo_ratio": 1.0,
   "counters": {
    "The Skyport Overlord": [
     "Ember Cannon",
@@ -13294,10 +13294,10 @@
    ]
   },
   "p_target": 44.3,
-  "target_hp": 24097,
+  "target_hp": 25080,
   "hp_now": null,
   "newest_eff": 13.4,
-  "newest_vs_fair": 0.97,
+  "newest_vs_fair": 0.93,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 78.5,
@@ -13372,23 +13372,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Seeker Flak",
+    15.1
+   ],
+   [
     "Piercing Rail",
     14.6
    ],
    [
     "Chain Harpoon",
     13.5
-   ],
-   [
-    "Focused Orbit",
-    13.4
    ]
   ],
-  "fair": 13.8,
-  "carry": 1.08,
+  "fair": 14.4,
+  "carry": 1.03,
   "newest": "Orbital Laser",
-  "fair_wo_newest": 13.8,
-  "wo_ratio": 0.99,
+  "fair_wo_newest": 14.4,
+  "wo_ratio": 1.0,
   "counters": {
    "The Skyport Overlord": [
     "Ember Cannon",
@@ -13423,10 +13423,10 @@
    ]
   },
   "p_target": 57.8,
-  "target_hp": 34815,
+  "target_hp": 36237,
   "hp_now": null,
   "newest_eff": 13.4,
-  "newest_vs_fair": 0.97,
+  "newest_vs_fair": 0.93,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 72.5,
@@ -14083,22 +14083,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    20.9
+   ],
+   [
     "Sun Core",
     15.8
    ],
    [
     "Piercing Rail",
     15.6
-   ],
-   [
-    "Missile Silo",
-    15.4
    ]
   ],
-  "fair": 15.6,
-  "carry": 1.02,
+  "fair": 17.4,
+  "carry": 1.32,
   "newest": "Arc Lance",
-  "fair_wo_newest": 15.6,
+  "fair_wo_newest": 17.4,
   "wo_ratio": 1.0,
   "counters": {
    "Rune Golem": [
@@ -14145,10 +14145,10 @@
    ]
   },
   "p_target": 12.0,
-  "target_hp": 9002,
+  "target_hp": 10052,
   "hp_now": null,
   "newest_eff": 10.7,
-  "newest_vs_fair": 0.68,
+  "newest_vs_fair": 0.61,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -14225,22 +14225,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    20.9
+   ],
+   [
     "Sun Core",
     15.8
    ],
    [
     "Piercing Rail",
     15.6
-   ],
-   [
-    "Missile Silo",
-    15.4
    ]
   ],
-  "fair": 15.6,
-  "carry": 1.02,
+  "fair": 17.4,
+  "carry": 1.32,
   "newest": "Arc Lance",
-  "fair_wo_newest": 15.6,
+  "fair_wo_newest": 17.4,
   "wo_ratio": 1.0,
   "counters": {
    "Rune Golem": [
@@ -14287,10 +14287,10 @@
    ]
   },
   "p_target": 30.0,
-  "target_hp": 19083,
+  "target_hp": 21309,
   "hp_now": null,
   "newest_eff": 10.7,
-  "newest_vs_fair": 0.68,
+  "newest_vs_fair": 0.61,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 91.5,
@@ -14367,22 +14367,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    20.9
+   ],
+   [
     "Sun Core",
     15.8
    ],
    [
     "Piercing Rail",
     15.6
-   ],
-   [
-    "Missile Silo",
-    15.4
    ]
   ],
-  "fair": 15.6,
-  "carry": 1.02,
+  "fair": 17.4,
+  "carry": 1.32,
   "newest": "Arc Lance",
-  "fair_wo_newest": 15.6,
+  "fair_wo_newest": 17.4,
   "wo_ratio": 1.0,
   "counters": {
    "Rune Golem": [
@@ -14429,10 +14429,10 @@
    ]
   },
   "p_target": 43.2,
-  "target_hp": 29013,
+  "target_hp": 32398,
   "hp_now": null,
   "newest_eff": 10.7,
-  "newest_vs_fair": 0.68,
+  "newest_vs_fair": 0.61,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 81.5,
@@ -14509,22 +14509,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    20.9
+   ],
+   [
     "Sun Core",
     15.8
    ],
    [
     "Piercing Rail",
     15.6
-   ],
-   [
-    "Missile Silo",
-    15.4
    ]
   ],
-  "fair": 15.6,
-  "carry": 1.02,
+  "fair": 17.4,
+  "carry": 1.32,
   "newest": "Arc Lance",
-  "fair_wo_newest": 15.6,
+  "fair_wo_newest": 17.4,
   "wo_ratio": 1.0,
   "counters": {
    "Rune Golem": [
@@ -14571,10 +14571,10 @@
    ]
   },
   "p_target": 56.4,
-  "target_hp": 42152,
+  "target_hp": 47069,
   "hp_now": null,
   "newest_eff": 10.7,
-  "newest_vs_fair": 0.68,
+  "newest_vs_fair": 0.61,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 75.5,
@@ -14652,23 +14652,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.5
+   ],
+   [
     "Devourer Hive",
     25.8
    ],
    [
     "Poison Fog",
     19.8
-   ],
-   [
-    "Overload Trap",
-    18.7
    ]
   ],
-  "fair": 21.5,
-  "carry": 1.3,
+  "fair": 24.7,
+  "carry": 1.1,
   "newest": "Nanite Hive",
-  "fair_wo_newest": 18.8,
-  "wo_ratio": 0.88,
+  "fair_wo_newest": 22.3,
+  "wo_ratio": 0.9,
   "counters": {
    "Gilded Beetle": [
     "Tesla Spire",
@@ -14706,10 +14706,10 @@
    ]
   },
   "p_target": 12.2,
-  "target_hp": 12569,
+  "target_hp": 14471,
   "hp_now": null,
   "newest_eff": 25.8,
-  "newest_vs_fair": 1.2,
+  "newest_vs_fair": 1.04,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -14787,23 +14787,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.5
+   ],
+   [
     "Devourer Hive",
     25.8
    ],
    [
     "Poison Fog",
     19.8
-   ],
-   [
-    "Overload Trap",
-    18.7
    ]
   ],
-  "fair": 21.5,
-  "carry": 1.3,
+  "fair": 24.7,
+  "carry": 1.1,
   "newest": "Nanite Hive",
-  "fair_wo_newest": 18.8,
-  "wo_ratio": 0.88,
+  "fair_wo_newest": 22.3,
+  "wo_ratio": 0.9,
   "counters": {
    "Gilded Beetle": [
     "Tesla Spire",
@@ -14841,10 +14841,10 @@
    ]
   },
   "p_target": 30.5,
-  "target_hp": 26644,
+  "target_hp": 30675,
   "hp_now": null,
   "newest_eff": 25.8,
-  "newest_vs_fair": 1.2,
+  "newest_vs_fair": 1.04,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 91.0,
@@ -14922,23 +14922,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.5
+   ],
+   [
     "Devourer Hive",
     25.8
    ],
    [
     "Poison Fog",
     19.8
-   ],
-   [
-    "Overload Trap",
-    18.7
    ]
   ],
-  "fair": 21.5,
-  "carry": 1.3,
+  "fair": 24.7,
+  "carry": 1.1,
   "newest": "Nanite Hive",
-  "fair_wo_newest": 18.8,
-  "wo_ratio": 0.88,
+  "fair_wo_newest": 22.3,
+  "wo_ratio": 0.9,
   "counters": {
    "Gilded Beetle": [
     "Tesla Spire",
@@ -14976,10 +14976,10 @@
    ]
   },
   "p_target": 43.9,
-  "target_hp": 40508,
+  "target_hp": 46637,
   "hp_now": null,
   "newest_eff": 25.8,
-  "newest_vs_fair": 1.2,
+  "newest_vs_fair": 1.04,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 80.0,
@@ -15057,23 +15057,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.5
+   ],
+   [
     "Devourer Hive",
     25.8
    ],
    [
     "Poison Fog",
     19.8
-   ],
-   [
-    "Overload Trap",
-    18.7
    ]
   ],
-  "fair": 21.5,
-  "carry": 1.3,
+  "fair": 24.7,
+  "carry": 1.1,
   "newest": "Nanite Hive",
-  "fair_wo_newest": 18.8,
-  "wo_ratio": 0.88,
+  "fair_wo_newest": 22.3,
+  "wo_ratio": 0.9,
   "counters": {
    "Gilded Beetle": [
     "Tesla Spire",
@@ -15111,10 +15111,10 @@
    ]
   },
   "p_target": 57.3,
-  "target_hp": 58852,
+  "target_hp": 67757,
   "hp_now": null,
   "newest_eff": 25.8,
-  "newest_vs_fair": 1.2,
+  "newest_vs_fair": 1.04,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 74.0,
@@ -15193,22 +15193,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    23.4
+   ],
+   [
     "Devourer Hive",
     18.4
    ],
    [
     "Overload Trap",
     14.1
-   ],
-   [
-    "Poison Fog",
-    13.6
    ]
   ],
-  "fair": 15.4,
-  "carry": 1.3,
+  "fair": 18.6,
+  "carry": 1.27,
   "newest": "Ion Beam",
-  "fair_wo_newest": 15.4,
+  "fair_wo_newest": 18.6,
   "wo_ratio": 1.0,
   "counters": {
    "Sand Wraith": [
@@ -15249,10 +15249,10 @@
    ]
   },
   "p_target": 12.4,
-  "target_hp": 9147,
+  "target_hp": 11088,
   "hp_now": null,
   "newest_eff": 13.4,
-  "newest_vs_fair": 0.87,
+  "newest_vs_fair": 0.72,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -15331,22 +15331,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    23.4
+   ],
+   [
     "Devourer Hive",
     18.4
    ],
    [
     "Overload Trap",
     14.1
-   ],
-   [
-    "Poison Fog",
-    13.6
    ]
   ],
-  "fair": 15.4,
-  "carry": 1.3,
+  "fair": 18.6,
+  "carry": 1.27,
   "newest": "Ion Beam",
-  "fair_wo_newest": 15.4,
+  "fair_wo_newest": 18.6,
   "wo_ratio": 1.0,
   "counters": {
    "Sand Wraith": [
@@ -15387,10 +15387,10 @@
    ]
   },
   "p_target": 31.0,
-  "target_hp": 19389,
+  "target_hp": 23505,
   "hp_now": null,
   "newest_eff": 13.4,
-  "newest_vs_fair": 0.87,
+  "newest_vs_fair": 0.72,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 90.5,
@@ -15469,22 +15469,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    23.4
+   ],
+   [
     "Devourer Hive",
     18.4
    ],
    [
     "Overload Trap",
     14.1
-   ],
-   [
-    "Poison Fog",
-    13.6
    ]
   ],
-  "fair": 15.4,
-  "carry": 1.3,
+  "fair": 18.6,
+  "carry": 1.27,
   "newest": "Ion Beam",
-  "fair_wo_newest": 15.4,
+  "fair_wo_newest": 18.6,
   "wo_ratio": 1.0,
   "counters": {
    "Sand Wraith": [
@@ -15525,10 +15525,10 @@
    ]
   },
   "p_target": 44.6,
-  "target_hp": 29478,
+  "target_hp": 35736,
   "hp_now": null,
   "newest_eff": 13.4,
-  "newest_vs_fair": 0.87,
+  "newest_vs_fair": 0.72,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 78.5,
@@ -15607,22 +15607,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    23.4
+   ],
+   [
     "Devourer Hive",
     18.4
    ],
    [
     "Overload Trap",
     14.1
-   ],
-   [
-    "Poison Fog",
-    13.6
    ]
   ],
-  "fair": 15.4,
-  "carry": 1.3,
+  "fair": 18.6,
+  "carry": 1.27,
   "newest": "Ion Beam",
-  "fair_wo_newest": 15.4,
+  "fair_wo_newest": 18.6,
   "wo_ratio": 1.0,
   "counters": {
    "Sand Wraith": [
@@ -15663,10 +15663,10 @@
    ]
   },
   "p_target": 58.3,
-  "target_hp": 42827,
+  "target_hp": 51920,
   "hp_now": null,
   "newest_eff": 13.4,
-  "newest_vs_fair": 0.87,
+  "newest_vs_fair": 0.72,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 72.5,
@@ -15750,19 +15750,19 @@
     18.2
    ],
    [
-    "Devourer Hive",
-    13.4
+    "Siege Mortar",
+    14.0
    ],
    [
-    "Ion Spear",
-    12.6
+    "Devourer Hive",
+    13.4
    ]
   ],
-  "fair": 14.7,
-  "carry": 1.36,
+  "fair": 15.2,
+  "carry": 1.3,
   "newest": "Phase Sniper",
-  "fair_wo_newest": 12.7,
-  "wo_ratio": 0.86,
+  "fair_wo_newest": 13.3,
+  "wo_ratio": 0.88,
   "counters": {
    "The Vault Keeper": [
     "Tesla Spire",
@@ -15779,10 +15779,10 @@
    ]
   },
   "p_target": 12.6,
-  "target_hp": 9131,
+  "target_hp": 9415,
   "hp_now": null,
   "newest_eff": 18.2,
-  "newest_vs_fair": 1.23,
+  "newest_vs_fair": 1.2,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -15866,19 +15866,19 @@
     18.2
    ],
    [
-    "Devourer Hive",
-    13.4
+    "Siege Mortar",
+    14.0
    ],
    [
-    "Ion Spear",
-    12.6
+    "Devourer Hive",
+    13.4
    ]
   ],
-  "fair": 14.7,
-  "carry": 1.36,
+  "fair": 15.2,
+  "carry": 1.3,
   "newest": "Phase Sniper",
-  "fair_wo_newest": 12.7,
-  "wo_ratio": 0.86,
+  "fair_wo_newest": 13.3,
+  "wo_ratio": 0.88,
   "counters": {
    "The Vault Keeper": [
     "Tesla Spire",
@@ -15895,10 +15895,10 @@
    ]
   },
   "p_target": 31.5,
-  "target_hp": 19441,
+  "target_hp": 20046,
   "hp_now": null,
   "newest_eff": 18.2,
-  "newest_vs_fair": 1.23,
+  "newest_vs_fair": 1.2,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 90.0,
@@ -15982,19 +15982,19 @@
     18.2
    ],
    [
-    "Devourer Hive",
-    13.4
+    "Siege Mortar",
+    14.0
    ],
    [
-    "Ion Spear",
-    12.6
+    "Devourer Hive",
+    13.4
    ]
   ],
-  "fair": 14.7,
-  "carry": 1.36,
+  "fair": 15.2,
+  "carry": 1.3,
   "newest": "Phase Sniper",
-  "fair_wo_newest": 12.7,
-  "wo_ratio": 0.86,
+  "fair_wo_newest": 13.3,
+  "wo_ratio": 0.88,
   "counters": {
    "The Vault Keeper": [
     "Tesla Spire",
@@ -16011,10 +16011,10 @@
    ]
   },
   "p_target": 45.4,
-  "target_hp": 29513,
+  "target_hp": 30431,
   "hp_now": null,
   "newest_eff": 18.2,
-  "newest_vs_fair": 1.23,
+  "newest_vs_fair": 1.2,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 77.0,
@@ -16098,19 +16098,19 @@
     18.2
    ],
    [
-    "Devourer Hive",
-    13.4
+    "Siege Mortar",
+    14.0
    ],
    [
-    "Ion Spear",
-    12.6
+    "Devourer Hive",
+    13.4
    ]
   ],
-  "fair": 14.7,
-  "carry": 1.36,
+  "fair": 15.2,
+  "carry": 1.3,
   "newest": "Phase Sniper",
-  "fair_wo_newest": 12.7,
-  "wo_ratio": 0.86,
+  "fair_wo_newest": 13.3,
+  "wo_ratio": 0.88,
   "counters": {
    "The Vault Keeper": [
     "Tesla Spire",
@@ -16127,10 +16127,10 @@
    ]
   },
   "p_target": 59.2,
-  "target_hp": 42760,
+  "target_hp": 44089,
   "hp_now": null,
   "newest_eff": 18.2,
-  "newest_vs_fair": 1.23,
+  "newest_vs_fair": 1.2,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 71.0,
@@ -16720,23 +16720,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    21.8
+   ],
+   [
     "Ghost Round",
     21.7
    ],
    [
     "Photon Web",
     21.3
-   ],
-   [
-    "Photon Lance",
-    21.0
    ]
   ],
-  "fair": 21.3,
-  "carry": 1.02,
+  "fair": 21.6,
+  "carry": 1.01,
   "newest": "Photon Spire",
-  "fair_wo_newest": 20.3,
-  "wo_ratio": 0.95,
+  "fair_wo_newest": 21.5,
+  "wo_ratio": 1.0,
   "counters": {
    "Null Swarm": [
     "Archer Tower",
@@ -16788,10 +16788,10 @@
    ]
   },
   "p_target": 12.3,
-  "target_hp": 14132,
+  "target_hp": 14320,
   "hp_now": null,
   "newest_eff": 21.3,
-  "newest_vs_fair": 1.0,
+  "newest_vs_fair": 0.99,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -16873,23 +16873,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    21.8
+   ],
+   [
     "Ghost Round",
     21.7
    ],
    [
     "Photon Web",
     21.3
-   ],
-   [
-    "Photon Lance",
-    21.0
    ]
   ],
-  "fair": 21.3,
-  "carry": 1.02,
+  "fair": 21.6,
+  "carry": 1.01,
   "newest": "Photon Spire",
-  "fair_wo_newest": 20.3,
-  "wo_ratio": 0.95,
+  "fair_wo_newest": 21.5,
+  "wo_ratio": 1.0,
   "counters": {
    "Null Swarm": [
     "Archer Tower",
@@ -16941,10 +16941,10 @@
    ]
   },
   "p_target": 30.8,
-  "target_hp": 30029,
+  "target_hp": 30429,
   "hp_now": null,
   "newest_eff": 21.3,
-  "newest_vs_fair": 1.0,
+  "newest_vs_fair": 0.99,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 91.0,
@@ -17026,23 +17026,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    21.8
+   ],
+   [
     "Ghost Round",
     21.7
    ],
    [
     "Photon Web",
     21.3
-   ],
-   [
-    "Photon Lance",
-    21.0
    ]
   ],
-  "fair": 21.3,
-  "carry": 1.02,
+  "fair": 21.6,
+  "carry": 1.01,
   "newest": "Photon Spire",
-  "fair_wo_newest": 20.3,
-  "wo_ratio": 0.95,
+  "fair_wo_newest": 21.5,
+  "wo_ratio": 1.0,
   "counters": {
    "Null Swarm": [
     "Archer Tower",
@@ -17094,10 +17094,10 @@
    ]
   },
   "p_target": 44.3,
-  "target_hp": 45789,
+  "target_hp": 46399,
   "hp_now": null,
   "newest_eff": 21.3,
-  "newest_vs_fair": 1.0,
+  "newest_vs_fair": 0.99,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 80.0,
@@ -17179,23 +17179,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    21.8
+   ],
+   [
     "Ghost Round",
     21.7
    ],
    [
     "Photon Web",
     21.3
-   ],
-   [
-    "Photon Lance",
-    21.0
    ]
   ],
-  "fair": 21.3,
-  "carry": 1.02,
+  "fair": 21.6,
+  "carry": 1.01,
   "newest": "Photon Spire",
-  "fair_wo_newest": 20.3,
-  "wo_ratio": 0.95,
+  "fair_wo_newest": 21.5,
+  "wo_ratio": 1.0,
   "counters": {
    "Null Swarm": [
     "Archer Tower",
@@ -17247,10 +17247,10 @@
    ]
   },
   "p_target": 57.8,
-  "target_hp": 66688,
+  "target_hp": 67576,
   "hp_now": null,
   "newest_eff": 21.3,
-  "newest_vs_fair": 1.0,
+  "newest_vs_fair": 0.99,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 74.0,
@@ -17333,22 +17333,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.2
+   ],
+   [
     "Ghost Round",
     21.7
    ],
    [
     "Devourer Hive",
     21.4
-   ],
-   [
-    "Star Spear",
-    21.1
    ]
   ],
-  "fair": 21.4,
-  "carry": 1.02,
+  "fair": 23.7,
+  "carry": 1.3,
   "newest": "Starfall Array",
-  "fair_wo_newest": 21.3,
+  "fair_wo_newest": 23.7,
   "wo_ratio": 1.0,
   "counters": {
    "Rift Hydra": [
@@ -17406,10 +17406,10 @@
    ]
   },
   "p_target": 12.5,
-  "target_hp": 14420,
+  "target_hp": 16005,
   "hp_now": null,
   "newest_eff": 21.1,
-  "newest_vs_fair": 0.99,
+  "newest_vs_fair": 0.89,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -17492,22 +17492,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.2
+   ],
+   [
     "Ghost Round",
     21.7
    ],
    [
     "Devourer Hive",
     21.4
-   ],
-   [
-    "Star Spear",
-    21.1
    ]
   ],
-  "fair": 21.4,
-  "carry": 1.02,
+  "fair": 23.7,
+  "carry": 1.3,
   "newest": "Starfall Array",
-  "fair_wo_newest": 21.3,
+  "fair_wo_newest": 23.7,
   "wo_ratio": 1.0,
   "counters": {
    "Rift Hydra": [
@@ -17565,10 +17565,10 @@
    ]
   },
   "p_target": 31.2,
-  "target_hp": 30640,
+  "target_hp": 34008,
   "hp_now": null,
   "newest_eff": 21.1,
-  "newest_vs_fair": 0.99,
+  "newest_vs_fair": 0.89,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 90.5,
@@ -17651,22 +17651,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.2
+   ],
+   [
     "Ghost Round",
     21.7
    ],
    [
     "Devourer Hive",
     21.4
-   ],
-   [
-    "Star Spear",
-    21.1
    ]
   ],
-  "fair": 21.4,
-  "carry": 1.02,
+  "fair": 23.7,
+  "carry": 1.3,
   "newest": "Starfall Array",
-  "fair_wo_newest": 21.3,
+  "fair_wo_newest": 23.7,
   "wo_ratio": 1.0,
   "counters": {
    "Rift Hydra": [
@@ -17724,10 +17724,10 @@
    ]
   },
   "p_target": 45.0,
-  "target_hp": 46721,
+  "target_hp": 51856,
   "hp_now": null,
   "newest_eff": 21.1,
-  "newest_vs_fair": 0.99,
+  "newest_vs_fair": 0.89,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 78.5,
@@ -17810,22 +17810,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.2
+   ],
+   [
     "Ghost Round",
     21.7
    ],
    [
     "Devourer Hive",
     21.4
-   ],
-   [
-    "Star Spear",
-    21.1
    ]
   ],
-  "fair": 21.4,
-  "carry": 1.02,
+  "fair": 23.7,
+  "carry": 1.3,
   "newest": "Starfall Array",
-  "fair_wo_newest": 21.3,
+  "fair_wo_newest": 23.7,
   "wo_ratio": 1.0,
   "counters": {
    "Rift Hydra": [
@@ -17883,10 +17883,10 @@
    ]
   },
   "p_target": 58.8,
-  "target_hp": 68045,
+  "target_hp": 75524,
   "hp_now": null,
   "newest_eff": 21.1,
-  "newest_vs_fair": 0.99,
+  "newest_vs_fair": 0.89,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 72.5,
@@ -17970,23 +17970,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.9
+   ],
+   [
     "Nova Shell",
     21.9
    ],
    [
     "Ghost Round",
     21.7
-   ],
-   [
-    "Star Spear",
-    21.6
    ]
   ],
-  "fair": 21.7,
-  "carry": 1.01,
+  "fair": 24.2,
+  "carry": 1.32,
   "newest": "Nova Bomb",
-  "fair_wo_newest": 21.5,
-  "wo_ratio": 0.99,
+  "fair_wo_newest": 24.0,
+  "wo_ratio": 1.0,
   "counters": {
    "Rift Leech": [
     "Archer Tower",
@@ -18047,10 +18047,10 @@
    ]
   },
   "p_target": 12.7,
-  "target_hp": 14871,
+  "target_hp": 16542,
   "hp_now": null,
   "newest_eff": 21.9,
-  "newest_vs_fair": 1.01,
+  "newest_vs_fair": 0.91,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -18134,23 +18134,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.9
+   ],
+   [
     "Nova Shell",
     21.9
    ],
    [
     "Ghost Round",
     21.7
-   ],
-   [
-    "Star Spear",
-    21.6
    ]
   ],
-  "fair": 21.7,
-  "carry": 1.01,
+  "fair": 24.2,
+  "carry": 1.32,
   "newest": "Nova Bomb",
-  "fair_wo_newest": 21.5,
-  "wo_ratio": 0.99,
+  "fair_wo_newest": 24.0,
+  "wo_ratio": 1.0,
   "counters": {
    "Rift Leech": [
     "Archer Tower",
@@ -18211,10 +18211,10 @@
    ]
   },
   "p_target": 31.8,
-  "target_hp": 31599,
+  "target_hp": 35150,
   "hp_now": null,
   "newest_eff": 21.9,
-  "newest_vs_fair": 1.01,
+  "newest_vs_fair": 0.91,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 90.0,
@@ -18298,23 +18298,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.9
+   ],
+   [
     "Nova Shell",
     21.9
    ],
    [
     "Ghost Round",
     21.7
-   ],
-   [
-    "Star Spear",
-    21.6
    ]
   ],
-  "fair": 21.7,
-  "carry": 1.01,
+  "fair": 24.2,
+  "carry": 1.32,
   "newest": "Nova Bomb",
-  "fair_wo_newest": 21.5,
-  "wo_ratio": 0.99,
+  "fair_wo_newest": 24.0,
+  "wo_ratio": 1.0,
   "counters": {
    "Rift Leech": [
     "Archer Tower",
@@ -18375,10 +18375,10 @@
    ]
   },
   "p_target": 45.7,
-  "target_hp": 48184,
+  "target_hp": 53598,
   "hp_now": null,
   "newest_eff": 21.9,
-  "newest_vs_fair": 1.01,
+  "newest_vs_fair": 0.91,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 77.0,
@@ -18462,23 +18462,23 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    28.9
+   ],
+   [
     "Nova Shell",
     21.9
    ],
    [
     "Ghost Round",
     21.7
-   ],
-   [
-    "Star Spear",
-    21.6
    ]
   ],
-  "fair": 21.7,
-  "carry": 1.01,
+  "fair": 24.2,
+  "carry": 1.32,
   "newest": "Nova Bomb",
-  "fair_wo_newest": 21.5,
-  "wo_ratio": 0.99,
+  "fair_wo_newest": 24.0,
+  "wo_ratio": 1.0,
   "counters": {
    "Rift Leech": [
     "Archer Tower",
@@ -18539,10 +18539,10 @@
    ]
   },
   "p_target": 59.7,
-  "target_hp": 70176,
+  "target_hp": 78061,
   "hp_now": null,
   "newest_eff": 21.9,
-  "newest_vs_fair": 1.01,
+  "newest_vs_fair": 0.91,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 71.0,
@@ -18627,22 +18627,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    22.9
+   ],
+   [
     "Devourer Hive",
     19.1
    ],
    [
     "Ghost Round",
     19.1
-   ],
-   [
-    "Final Light",
-    18.9
    ]
   ],
-  "fair": 19.0,
-  "carry": 1.0,
+  "fair": 20.4,
+  "carry": 1.2,
   "newest": "Photon Fortress",
-  "fair_wo_newest": 19.0,
+  "fair_wo_newest": 20.4,
   "wo_ratio": 1.0,
   "counters": {
    "The Heart of the Rift": [
@@ -18669,10 +18669,10 @@
    ]
   },
   "p_target": 12.9,
-  "target_hp": 13547,
+  "target_hp": 14503,
   "hp_now": null,
   "newest_eff": 18.9,
-  "newest_vs_fair": 0.99,
+  "newest_vs_fair": 0.93,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 95,
@@ -18757,22 +18757,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    22.9
+   ],
+   [
     "Devourer Hive",
     19.1
    ],
    [
     "Ghost Round",
     19.1
-   ],
-   [
-    "Final Light",
-    18.9
    ]
   ],
-  "fair": 19.0,
-  "carry": 1.0,
+  "fair": 20.4,
+  "carry": 1.2,
   "newest": "Photon Fortress",
-  "fair_wo_newest": 19.0,
+  "fair_wo_newest": 20.4,
   "wo_ratio": 1.0,
   "counters": {
    "The Heart of the Rift": [
@@ -18799,10 +18799,10 @@
    ]
   },
   "p_target": 32.2,
-  "target_hp": 28896,
+  "target_hp": 30935,
   "hp_now": null,
   "newest_eff": 18.9,
-  "newest_vs_fair": 0.99,
+  "newest_vs_fair": 0.93,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 89.5,
@@ -18887,22 +18887,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    22.9
+   ],
+   [
     "Devourer Hive",
     19.1
    ],
    [
     "Ghost Round",
     19.1
-   ],
-   [
-    "Final Light",
-    18.9
    ]
   ],
-  "fair": 19.0,
-  "carry": 1.0,
+  "fair": 20.4,
+  "carry": 1.2,
   "newest": "Photon Fortress",
-  "fair_wo_newest": 19.0,
+  "fair_wo_newest": 20.4,
   "wo_ratio": 1.0,
   "counters": {
    "The Heart of the Rift": [
@@ -18929,10 +18929,10 @@
    ]
   },
   "p_target": 46.4,
-  "target_hp": 43998,
+  "target_hp": 47104,
   "hp_now": null,
   "newest_eff": 18.9,
-  "newest_vs_fair": 0.99,
+  "newest_vs_fair": 0.93,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 75.5,
@@ -19017,22 +19017,22 @@
   "read_share_min": null,
   "top": [
    [
+    "Siege Mortar",
+    22.9
+   ],
+   [
     "Devourer Hive",
     19.1
    ],
    [
     "Ghost Round",
     19.1
-   ],
-   [
-    "Final Light",
-    18.9
    ]
   ],
-  "fair": 19.0,
-  "carry": 1.0,
+  "fair": 20.4,
+  "carry": 1.2,
   "newest": "Photon Fortress",
-  "fair_wo_newest": 19.0,
+  "fair_wo_newest": 20.4,
   "wo_ratio": 1.0,
   "counters": {
    "The Heart of the Rift": [
@@ -19059,10 +19059,10 @@
    ]
   },
   "p_target": 60.6,
-  "target_hp": 63920,
+  "target_hp": 68431,
   "hp_now": null,
   "newest_eff": 18.9,
-  "newest_vs_fair": 0.99,
+  "newest_vs_fair": 0.93,
   "pressure_now": null,
   "balance_now": null,
   "ramp": 70,

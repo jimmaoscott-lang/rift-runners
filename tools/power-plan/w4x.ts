@@ -5,6 +5,8 @@ import { TARGET_ACCURACY_BY_DIFF, LAB_ACCURACIES, LAB_WORD_ROLL_SEEDS, getRampTa
 import { DIFFICULTY_ORDER, LEVELS } from './scratch/src/data/level1';
 import { testPlanStarts } from './scratch/src/balance/testPlans';
 import { applyFix } from './fix';
+import { DEFENDER_FIELD_LIMITS as __LIM } from './scratch/src/balance/sim';
+for (const m of (process.env.LIMIT || '').split(',').filter(Boolean)) { const [t, v] = m.split('='); (__LIM as any)[t] = Number(v); }
 applyFix();
 import { CREATURES } from './scratch/src/data/level1';
 import { DEFENDERS as __D } from './scratch/src/data/level1';

@@ -1,0 +1,160 @@
+[
+ {
+  "job": [
+   "hpierce all",
+   "w4-l1",
+   "expert",
+   0.311,
+   {
+    "PIERCE": "harpoon"
+   }
+  ],
+  "v": [
+   1.0,
+   100.0,
+   100.0,
+   100.0,
+   71.0,
+   100.0,
+   85.0,
+   81.5
+  ],
+  "out": "  101: any 1 best 100/100 rail3 archer2 gravity1 golem1 flame2 tesla.a:1 ember1  good 100/67\n  202: any 3 best 100/100 rail3 archer2 gravity1 flame3 golem1 tesla.b:1  good 100/92\n  303: any 0 best 100/98 rail3 archer2 gravity1 golem2 flame2 ember1  good 100/46\n  404: any 0 best 100/100 rail3 archer2 gravity1 ember4 golem1  good 100/78\nw4-l1 expert 0.311 | any 1 | best 100w/100a | good 100w/71a | lab 100W/85A | ramp 81.5\n"
+ },
+ {
+  "job": [
+   "hpierce noRail",
+   "w4-l1",
+   "expert",
+   0.311,
+   {
+    "PIERCE": "harpoon",
+    "EXCLUDE": "rail"
+   }
+  ],
+  "v": [
+   1.0,
+   100.0,
+   95.0,
+   25.0,
+   6.0,
+   63.0,
+   51.0,
+   81.5
+  ],
+  "out": "  101: any 0 best 100/88 frost1 tesla.a:4 ember2 acid3 archer2 flame1  good 0/0\n  202: any 2 best 100/98 spike1 tesla.a:4 ember3 acid3 frost1 archer2  good 100/24\n  303: any 1 best 100/100 frost1 flame1 ember3 acid3 archer3 tesla.a:3  good 0/0\n  404: any 1 best 100/94 harpoon.b:1 flame2 acid2 frost1 tesla.a:1 ember3  good 0/0\nw4-l1 expert 0.311 | any 1 | best 100w/95a | good 25w/6a | lab 63W/51A | ramp 81.5\n"
+ },
+ {
+  "job": [
+   "hpierce all",
+   "w4-l1",
+   "hard",
+   0.306,
+   {
+    "PIERCE": "harpoon"
+   }
+  ],
+  "v": [
+   2.0,
+   100.0,
+   97.0,
+   90.0,
+   69.0,
+   95.0,
+   83.0,
+   87.5
+  ],
+  "out": "  101: any 2 best 100/100 rail2 archer1 tesla.a:2 frost1 flame2 foam1 tesla.b:1  good 100/97\n  202: any 2 best 100/100 rail1 archer1 flame2 tesla.b:1 frost1 tesla.a:1 ember2  good 60/29\n  303: any 2 best 100/86 rail3 archer2 gravity1 golem1 flame2 tesla.b:1 ember1  good 100/63\n  404: any 1 best 100/100 rail3 gravity1 flame2 ember2 frost1 tesla.a:1 golem1 acid1 tesla1 tesla.b:1  good 100/85\nw4-l1 hard 0.306 | any 2 | best 100w/97a | good 90w/69a | lab 95W/83A | ramp 87.5\n"
+ },
+ {
+  "job": [
+   "hpierce noRail",
+   "w4-l1",
+   "hard",
+   0.306,
+   {
+    "PIERCE": "harpoon",
+    "EXCLUDE": "rail"
+   }
+  ],
+  "v": [
+   1.0,
+   100.0,
+   97.0,
+   85.0,
+   46.0,
+   93.0,
+   72.0,
+   87.5
+  ],
+  "out": "  101: any 2 best 100/100 harpoon1 flame4 golem2 frost1 ember4 tesla.a:1 gravity1 tesla1 acid1  good 100/26\n  202: any 2 best 100/100 flame1 ember4 frost3 acid4 tesla.a:1 archer1  good 100/66\n  303: any 1 best 100/89 harpoon.a:1 flame6 foam1 ember3 tesla1 gravity2 acid2 golem2 tesla.b:1  good 60/49\n  404: any 1 best 100/100 golem1 gravity1 spike2 tesla.a:3 ember2 acid2 archer2  good 80/42\nw4-l1 hard 0.306 | any 1 | best 100w/97a | good 85w/46a | lab 93W/72A | ramp 87.5\n"
+ },
+ {
+  "job": [
+   "hpierce all",
+   "w4-l4",
+   "expert",
+   0.308,
+   {
+    "PIERCE": "harpoon"
+   }
+  ],
+  "v": [
+   0.0,
+   100.0,
+   100.0,
+   100.0,
+   61.0,
+   100.0,
+   80.0,
+   77.0
+  ],
+  "out": "  101: any 0 best 100/100 frost1 ember3 tesla.a:3 acid2 archer2 flame1 rail2  good 100/42\n  202: any 0 best 100/100 rail3 gravity1 flame4 fog2 archer1 acid1 frost1 mortar4  good 100/86\n  303: any 0 best 100/100 rail2 archer2 gravity1 fog2 flame3 spike1 mortar1  good 100/57\n  404: any 0 best 100/100 rail2 archer2 fog2 gravity1 flame2 mortar2  good 100/58\nw4-l4 expert 0.308 | any 0 | best 100w/100a | good 100w/61a | lab 100W/80A | ramp 77\n"
+ },
+ {
+  "job": [
+   "hpierce noRail",
+   "w4-l4",
+   "expert",
+   0.308,
+   {
+    "PIERCE": "harpoon",
+    "EXCLUDE": "rail"
+   }
+  ],
+  "v": [
+   0.0,
+   100.0,
+   100.0,
+   5.0,
+   1.0,
+   53.0,
+   50.0,
+   77.0
+  ],
+  "out": "  101: any 0 best 100/100 frost1 tesla.a:3 foam1 acid3 archer3 flame1 ember2  good 0/0\n  202: any 0 best 100/100 frost1 flame1 ember3 acid3 archer3 tesla.a:3  good 0/0\n  303: any 0 best 100/100 gravity1 tesla.a:4 ember3 acid3 flame1 archer2  good 0/0\n  404: any 0 best 100/100 gravity1 fog2 ember3 archer3 tesla.a:3 acid2  good 20/2\nw4-l4 expert 0.308 | any 0 | best 100w/100a | good 5w/1a | lab 53W/50A | ramp 77\n"
+ },
+ {
+  "job": [
+   "hpierce noFog",
+   "w4-l4",
+   "expert",
+   0.308,
+   {
+    "PIERCE": "harpoon",
+    "EXCLUDE": "fog"
+   }
+  ],
+  "v": [
+   0.0,
+   100.0,
+   92.0,
+   75.0,
+   47.0,
+   88.0,
+   70.0,
+   77.0
+  ],
+  "out": "  101: any 0 best 100/96 rail3 gravity1 acid1 flame8 frost1 tesla.b:1  good 100/48\n  202: any 0 best 100/87 rail3 archer1 flame4 gravity1 mortar2 flak1  good 100/70\n  303: any 0 best 100/86 rail1 archer1 acid1 gravity1 flame8 laser1 mortar1  good 100/70\n  404: any 0 best 100/100 gravity1 flame1 tesla.a:3 ember3 acid2 archer2 rail2  good 0/0\nw4-l4 expert 0.308 | any 0 | best 100w/92a | good 75w/47a | lab 88W/70A | ramp 77\n"
+ }
+]

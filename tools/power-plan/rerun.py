@@ -16,7 +16,7 @@ RE = re.compile(r'any (\d+) \| best (\d+)w/(\d+)a \| good (\d+)w/(\d+)a \| lab (
 def run(l, d, b, ex=None):
     env = {**os.environ, 'V': '1', 'FIX': 'D', 'K': '1'}
     if ex: env['EXCLUDE'] = ex
-    r = subprocess.run(['node_modules/.bin/tsx', 'w4x.ts', l, d, f'{b:.3f}', '101,202'], capture_output=True, text=True, env=env)
+    r = subprocess.run(['node_modules/.bin/tsx', 'w4x.ts', l, d, f'{b:.3f}', os.environ.get('SEEDS', '101,202')], capture_output=True, text=True, env=env)
     m = RE.search(r.stdout)
     if not m: return None, r.stdout + r.stderr[-300:]
     return dict(zip(['any', 'bw', 'ba', 'gw', 'ga', 'lw', 'la', 'ramp'], map(float, m.groups()))), r.stdout

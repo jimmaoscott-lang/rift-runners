@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Power Plan step 2, size check of planned towers, December 5, 2026, Opus)
+
+- One-tower size check in the scratch sim (size.ts, net.ts): Flak and Mortar did about half the damage per crystal of built towers in their role (slow shells land less splash than the paper model credits). Resized Flak x2.1, Mortar x1.8; Net Launcher price x0.88 (help per crystal matches Frost). Harpoon, Laser, Flamethrower, Fog already level.
+- Rail limit 2, Barnacle Brute 0.4 and Harpoon pierce from Level 1 tested; none helps (0.4 crosses the robot's heavy-armor line, so not trustworthy). All dropped.
+- World 4 Hard and Expert rerun on 4 seeds: ramp reachable; Mortar 16, Flak 9, Net 5 of 40 best plans (were 0, 0, 1); no-Rail rule 8 of 10 (fails W4-L1 and W4-L4 Expert, best plan still wins there). Harpoon unused. Data: docs/balance-sweeps/2026-12-05-step2-size-check.md. Sheet tools and docs/power-plan.xlsx updated (Sheets artifact not reimported yet).
+- Mr. Scott synced the kill tracking work (Studio dccbb86); lint and build pass, not yet tested against S-90 to S-92. Studio repo only read.
+- Waiting on Mr. Scott: rule 3 on Expert. Next (Opus): paper splash fix, Worlds 5 to 8 shell size check, Harpoon job, then Worlds 5 to 8.
+
+---
+
 ## Session (Level Report plan, December 5, 2026, Opus)
 
 - Researched how tower defense games show kill counts (Bloons damage count on the tower panel, Dungeon Defenders and The Tower end screens).

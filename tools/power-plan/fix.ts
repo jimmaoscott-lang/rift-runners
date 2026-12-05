@@ -23,5 +23,12 @@ export function applyFix(levelId?: string) {
       for (const s of ['a', 'b']) { const st = d.spec?.[s]?.stats; if (!st) continue; const f = m(st.range ?? rs[2]); if (st.dmg != null) st.dmg /= f; if (st.burnDps != null) st.burnDps /= f; }
     }
   }
+  // CAL=type=factor,... battle calibration of planned towers from the one-tower size check (Dec 5): damage x factor.
+  // PRICE=type=factor,... scales build, upgrade and specialty prices.
+  for (const m of (process.env.CAL || '').split(',').filter(Boolean)) { const [t, f] = m.split('='); const d: any = (DEFENDERS as any)[t]; if (!d) continue;
+    for (const st of [...d.levels, d.spec.a.stats, d.spec.b.stats]) for (const k of ['dmg', 'dps', 'burnDps', 'damage']) if (st[k] != null) st[k] *= Number(f); }
+  for (const m of (process.env.PRICE || '').split(',').filter(Boolean)) { const [t, f] = m.split('='); const d: any = (DEFENDERS as any)[t]; if (!d) continue;
+    d.cost = Math.round(d.cost * Number(f)); d.up = d.up.map((c: number) => Math.round(c * Number(f))); for (const s of ['a', 'b']) d.spec[s].cost = Math.round(d.spec[s].cost * Number(f)); }
+  for (const t of (process.env.PIERCE || '').split(',').filter(Boolean)) { const d: any = (DEFENDERS as any)[t]; for (const st of [...d.levels, d.spec.a.stats, d.spec.b.stats]) st.armorPierce = true; }
   if (fx.includes('L')) for (const L of Object.values(LEVELS as any) as any[]) L.lockedSpecs = { ...(L.lockedSpecs || {}), rail: 'a' };
 }
