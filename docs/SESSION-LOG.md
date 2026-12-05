@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Test 49: S-85 to S-87, December 4, 2026, Opus)
+
+- S-85, S-86 and S-87 passed (Studio f257463, robot v2.7). All 104 target cells on Lab seeds 101 and 202 identical to the step 5 scratch run. Golden plans 104 same, 0 moved. Lab screen fine at both sizes; Best without Rail line shows on Skyreach Bridge, not on Thornwood Edge.
+- Added s87_cells.ts (every target cell on the real Studio robot) and s87_screen.py. Raw runs in docs/balance-sweeps/step5-raw/studio_v27_*.txt.
+- Step 5 done. Next: step 6 (creature health spread, Opus). Studio repo only read.
+
 ## Session (robot fix plan step 5, December 4, 2026, Opus)
 
 - Tested ten robot habits one at a time on a scratch copy of 1326f08 (20 cells), then the kept set on all 52 cells at Lab seeds 101 and 202 against today's robot. Data: docs/balance-sweeps/2026-12-04-step5-habits.md (raw runs in step5-raw/).

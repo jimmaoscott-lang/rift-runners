@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 49: S-85, S-86 and S-87, robot fix plan step 5 (December 4, 2026, Opus)
+
+All three passed (Studio f257463, robot v2.7). Lint, build and check:audio pass (0 problem clips). Only Lab files, BUILD.md and the session log changed; the game engine was not touched. The sim.ts change sits inside the Lab's leftover spending only. Three decisions are in BUILD.md.
+
+- Every target cell, Lab seeds 101 and 202 (104 cells), against the "New" columns of docs/balance-sweeps/2026-12-04-step5-habits.md: all 104 identical. Random plans win, Rail share, no-Rail wins, best plan (and its towers), good plan, unspent crystals and Best without Rail all match. Raw output: docs/balance-sweeps/step5-raw/studio_v27_101.txt and studio_v27_202.txt.
+- Examples: W3-L3 any 78 / 24 / 10 / 2 (seed 101); W2-L2 Normal 77; W1-L2 Expert 56; W3-L1 Normal Best without Rail 100W 100A.
+- Golden plans against b046104: 104 same, 0 moved (no game change).
+- Screen, Skyreach Bridge at 1366 x 768 and 1093 x 614: header says Robot v2.7; "Best without Rail  Easy 100W 96A | Normal 60W 56A | Hard 0W 0A | Expert 0W 0A" sits under the Rail openings row, fully on screen at both sizes, and Copy results includes it. W1-L1 shows no such line. No page errors (only the usual offline 404 and blocked network messages). The run took about 4 minutes in the browser.
+
+Ranked problems:
+1. On Hard and Expert, no plan without a Rail Turret wins W2-L3, W2-L5, W3-L3 or any Expert level except W2-L2 (20% wins). High confidence in the Lab. This is the evidence for step 8 (the bigger Rail question), not a bug.
+2. Most Rail levels still read "Too hard" on random plans, and World 1 numbers moved (W1-L2 Expert 28 to 56, W1-L3 Expert 28 to 16). Expected; targets get re-picked and every level retuned once at step 7.
+3. Builder Mode at 1093 wide: the page behind the Lab still runs 47 px wide (same as Test 48 problem 3). Builder only. Small, fix later.
+
+Not tested: audio, real mic, speech worker, Tap extra row.
+
+---
+
 ## Test 48: S-84, Rail openings out of the random plans (December 4, 2026, Sonnet)
 
 Passed (Studio 1326f08). Lint, build and check:audio pass (704 clips, 0 problem clips). Only Lab files, BUILD.md and the session log changed.

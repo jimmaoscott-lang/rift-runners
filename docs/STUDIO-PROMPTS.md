@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-85: Robot picks counters from the game's damage numbers (robot fix plan step 5, part 1)
 
-Status: ready
+Status: tested (passed, Test 49, Studio f257463)
 Goes with: docs/BOT-FIX-PLAN.md step 5 (ideas 21, 22); data in docs/balance-sweeps/2026-12-04-step5-habits.md
 
 Why: The robot chooses towers from hand-written lists and bonuses. A hidden "armor needs a Rail or Acid" rule made every random plan on every Rail level buy a Rail. Claude tested a version that works out each tower's damage per crystal from the tower and creature numbers, using the same armor and resist math as the battle sim, on a scratch copy of 1326f08. New towers then need no robot edits. Run order: S-85, S-86, S-87, then sync once.
@@ -70,7 +70,7 @@ CLAUDE TESTS AFTER: together with S-86 and S-87 (see S-87).
 
 ## S-86: Robot builds a kill zone first and spends its leftovers (robot fix plan step 5, part 2)
 
-Status: ready
+Status: tested (passed, Test 49, Studio f257463)
 Goes with: docs/BOT-FIX-PLAN.md step 5 (idea 20, and the leftover crystals found Dec 4); S-85 must be built first
 
 Why: Mr. Scott builds his kill zone first; the robot did that in 7 of 10 plans and often put its first two towers elsewhere. And once every tower in its plan was maxed, the robot stopped spending (Skyreach Bridge Easy left 1,337 then 2,190 crystals in the last two waves). On the scratch copy, kill zone first raised random plans win 3 to 10 points on most cells, and reserve towers cut unspent crystals about in half.
@@ -115,7 +115,7 @@ CLAUDE TESTS AFTER: together with S-85 and S-87 (see S-87).
 
 ## S-87: Robot search tries specialties, targeting and the test plans, and shows its best plan without Rails (robot fix plan step 5, part 3)
 
-Status: ready
+Status: tested (passed, Test 49, Studio f257463)
 Goes with: docs/BOT-FIX-PLAN.md step 5 (ideas 23, 24, 33, 34); S-85 and S-86 must be built first
 
 Why: The search never tried a different specialty or targeting on its own, so towers like the Shatter Coil were rarely tested. Starting the search from the 16 test plans gives it strong plans without Rails to improve. A "Best without Rail" line shows how far a plan without Rails gets on each level, which Claude needs for the Rail question (step 8).
