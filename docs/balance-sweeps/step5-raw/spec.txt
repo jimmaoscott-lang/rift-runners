@@ -1,0 +1,20 @@
+w1-l5 | easy | tgt93 | any 83 | railPl 0 | noRailWin 85(200) | best 100/100 emb2tes1fro2 | good 80/63 | left 528 |  | 17s
+w1-l5 | normal | tgt63 | any 52 | railPl 0 | noRailWin 46(200) | best 100/100 emb2tes3spi1 | good 100/98 | left 147 |  | 9s
+w1-l5 | hard | tgt49 | any 36 | railPl 0 | noRailWin 29(200) | best 100/79 arc2emb2gol1fro1spi1 | good 100/77 | left 66 |  | 7s
+w1-l5 | expert | tgt26 | any 23 | railPl 0 | noRailWin 21(200) | best 100/100 tes5spi2fro2gol1emb2arc3 | good 100/72 | left 62 |  | 8s
+w2-l3 | easy | tgt92 | any 88 | railPl 95 | noRailWin 55(11) | best 100/100 fro1tes2 | good 100/100 | left 1513 | noRailBest 100/100 | 21s
+w2-l3 | normal | tgt62 | any 65 | railPl 92 | noRailWin 29(17) | best 100/91 rai2tes2 | good 100/90 | left 173 | noRailBest 100/88 | 11s
+w2-l3 | hard | tgt47 | any 28 | railPl 96 | noRailWin 0(8) | best 100/95 rai1tes1fro1spi2emb1 | good 100/57 | left 94 | noRailBest 100/19 | 6s
+w2-l3 | expert | tgt26 | any 2 | railPl 98 | noRailWin 0(4) | best 100/90 rai3gol1arc2spi1emb2 | good 100/70 | left 54 | noRailBest 0/0 | 6s
+w3-l1 | easy | tgt91 | any 83 | railPl 100 | noRailWin -(0) | best 100/100 spi2emb3gol1arc1fro1 | good 100/91 | left 2825 | noRailBest 100/100 | 48s
+w3-l1 | normal | tgt61 | any 26 | railPl 100 | noRailWin -(0) | best 100/94 rai3arc2gra1 | good 100/98 | left 130 | noRailBest 0/0 | 13s
+w3-l1 | hard | tgt46 | any 15 | railPl 100 | noRailWin -(0) | best 100/100 rai1arc1tes1emb1fro1gol1spi1 | good 100/100 | left 55 | noRailBest 0/0 | 11s
+w3-l1 | expert | tgt25 | any 0 | railPl 100 | noRailWin -(0) | best 100/100 rai3arc2gra1fro1emb2 | good 20/3 | left 42 |  | 8s
+w3-l2 | easy | tgt91 | any 88 | railPl 91 | noRailWin 83(18) | best 100/96 rai2arc1emb2 | good 100/93 | left 1522 | noRailBest 100/64 | 22s
+w3-l2 | normal | tgt61 | any 22 | railPl 89 | noRailWin 0(23) | best 100/76 rai1arc1aci2fro2emb1spi1gra1 | good 60/58 | left 143 | noRailBest 100/71 | 15s
+w3-l2 | hard | tgt46 | any 14 | railPl 92 | noRailWin 0(16) | best 100/100 rai3arc2spi1emb1 | good 100/100 | left 93 | noRailBest 0/0 | 10s
+w3-l2 | expert | tgt25 | any 3 | railPl 92 | noRailWin 0(16) | best 100/88 rai3aci1gol2emb1spi1tes1fro1 | good 40/10 | left 54 | noRailBest 0/0 | 10s
+w3-l3 | easy | tgt90 | any 70 | railPl 88 | noRailWin 48(25) | best 100/100 spi2tes1gra1gol1fro1aci1 | good 100/100 | left 1339 | noRailBest 100/100 | 34s
+w3-l3 | normal | tgt60 | any 22 | railPl 89 | noRailWin 14(22) | best 80/74 rai2arc1tes1aci1spi1 | good 60/45 | left 103 | noRailBest 100/86 | 12s
+w3-l3 | hard | tgt46 | any 10 | railPl 94 | noRailWin 8(13) | best 100/100 rai2tes1gol1gra1emb1 | good 100/100 | left 55 | noRailBest 100/51 | 10s
+w3-l3 | expert | tgt25 | any 0 | railPl 96 | noRailWin 0(8) | best 100/100 rai3arc2gra1spi1emb1 | good 100/82 | left 48 | noRailBest 0/0 | 8s

@@ -2,6 +2,151 @@
 
 Prompts that were tested or cancelled. Kept for history. Do not run any of these. Moved December 2, 2026.
 
+## S-84: Rail openings leave the random plans and get their own row (robot fix plan step 4)
+
+Status: tested
+Goes with: docs/BOT-FIX-PLAN.md step 4 (idea 17); docs/FABLE-CHECK.md R2; data in docs/balance-sweeps/2026-12-04-step4-openings.md
+
+Why: 65% of the robot's "random" plans start with one of three scripted Rail openings copied from Mr. Scott's own play. That makes "random plans win" measure his strategy, not a student trying things. Claude tested the change on a scratch copy of 3098c5c. With the openings out, random plans win drops 10 to 30 points on Normal, Hard and Expert of every Rail level (Skyreach Bridge Expert 24% to 2%). Taking them out of the search as well made the robot's best plan collapse on two Expert levels (Gloomfen W3-L1 Expert 100 wins to 40), so the openings stay in the search as extra starting plans. They are reported in their own row and never counted as random plans.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-84: take the three scripted Rail openings out of the robot's random plans and report them as their own row. Lab only. Do only this task. No game change.
+
+Files to change: src/balance/bot.ts, src/balance/labRunner.ts, src/balance/labTypes.ts, src/components/BalanceLabScreen.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/sim.ts, src/balance/labExtras.ts, src/balance/testPlans.ts, src/balance/bestKnownPlans.ts, the game engine, every level, tower and creature number, words, speech, audio, save data.
+
+1. Raise LAB_ROBOT_VERSION in labTypes.ts to 'v2.4 (S-84, Dec 4 2026)'.
+
+2. bot.ts, generateRandomGenesMrScott: add a last parameter opening: 'none' | 'a' | 'b' | 'c' = 'none'. Change the start of the "Mr. Scott's Openings" block from
+     if (hasRail) {
+       const openRoll = rng();
+   to
+     if (hasRail && opening !== 'none') {
+       const openRoll = opening === 'a' ? 0.1 : opening === 'b' ? 0.3 : 0.5;
+   Keep the three opening branches (a), (b) and (c) exactly as they are. With 'none' no random number is drawn for the opening.
+
+3. bot.ts, runBalanceBot, Phase 1: the random plan loop keeps calling generateRandomGenesMrScott with opening 'none'. Nothing else in that loop changes.
+
+4. bot.ts, runBalanceBot: right after the Phase 1 loop and before "candidates.sort", add the Rail openings set. Run it only when robotMode is 'mr_scott', the level's defenders include 'rail', and refineRounds is more than 0.
+   - Make a separate random stream: openingRng = createRng(((seed ^ 0x9e3779b9) >>> 0) || 3). Never use the main rng here.
+   - k = 0. For kind in the order 'a', 'b', 'c', make 20 plans each (60 in all): generateRandomGenesMrScott(openingRng, level, towerSpots, trailSpots, input.readingAccuracy, maxPlanWave, readMode, input.difficulty, input.dials, input.overrideStartCrystals, kind).
+   - Score each with evaluateGenes on the shared roll, with a new origin 'opening' (add 'opening' to the origin type). Push it into candidates so the search can start from it. Do not push it into allEvaluated or randomPlansEvaluated.
+   - Then k += 1 and play it once on its own roll: rollSeed = ((seed * 2654435761 + k * 3266489917 + 668265263) >>> 0) || k + 11, using runSimWithSeed with that plan's saveHeroPowers. Count wins per kind.
+   - Add to the report: railOpenings?: { wins: number; count: number; a: [number, number]; b: [number, number]; c: [number, number] } (each pair is wins, plans). Leave it undefined when the set did not run.
+   - Count the 120 extra sims in totalPlannedEvals so the progress bar still ends at 100%.
+
+5. labRunner.ts: copy report.railOpenings onto the cell result (new optional field railOpenings on LabCellResult in labTypes.ts). Cached reports carry it too.
+
+6. Text report (labTypes.ts), right after the Tap line, only on levels that have the Rail Turret, add one line built from each difficulty's target cell:
+   Rail openings  Easy 92 +-4 (a85 b90 c100) | Normal 75 +-6 (a90 b35 c100) | Hard ... | Expert ...
+   The first number is wins / count as a whole percent, the error bar is computeAnyPlanErrorBarPts(wins / count, count), and a, b, c are each opening's whole percent. Show "..." for a difficulty not run yet.
+   Screen (BalanceLabScreen.tsx): the same line under the Tap row, same style. At 1366 x 768 and 1093 x 614 nothing may run off the screen.
+
+7. Expected: random plans win falls a lot on every Rail level, so most Rail level cells will show as too hard. That is correct. Do not change any level, wave, health, crystal or target number because of it. Claude retunes every level once, later (robot fix plan step 7).
+
+8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-84: Rail openings out of the random plans, own row in the Lab (robot v2.4)." In BUILD.md add under Mr. Scott's decisions: "Dec 4: the robot's scripted Rail openings are no longer counted as random plans. They stay in the search as starting plans and print as their own Rail openings row (S-84)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Balance Lab, pick Skyreach Bridge, press Run: the header says Robot v2.4, and a "Rail openings" line shows under Tap.
+3. Random plans win on Skyreach Bridge Expert is now very low (about 2%) and the cell looks red. That is expected. Do not fix it.
+4. Thornwood Edge (W1-L1) shows the same numbers as before. World 1 has no Rail Turret.
+5. Sync after this prompt.
+
+CLAUDE TESTS AFTER: Lab at seed 101 matches docs/balance-sweeps/2026-12-04-step4-openings.md (W3-L3 any 86 / 31 / 15 / 2 on the main seed; Rail openings Expert 33 (a30 b0 c70); best plan Expert 100W). Worlds 1 and W2-L1 unchanged from 3098c5c, number for number. Golden plans check: 104 the same, 0 moved (no game change). Test plans check 18b may move (robot best plan changes); note it. Screen at both sizes.
+
+---
+
+## S-82: Robot test plans 1 to 16 in the Balance Lab (robot fix plan step 3, part 1)
+
+Status: tested
+Goes with: docs/BOT-FIX-PLAN.md step 3; docs/TEST-PLANS.md plans 1 to 16
+
+Why: Today a level is judged mostly by the robot's own random plans. Fixed plans show whether a level rewards good strategy and punishes bad strategy. Claude built and ran a working draft on a scratch copy; it takes about 20 to 40 seconds a level.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-82: add "robot test plans" to the Balance Lab. Lab only. Do only this task. No game change.
+
+Reference code: read tools/studio-tests/testPlans_proto.ts in the jimmaoscott-lang/rift-runners repo (read only). Claude wrote and ran it against this repo at cb9f99c. Move its plan building, plan list, sim settings and pass or fail rules for plans 1 to 16 into a new file src/balance/testPlans.ts, with the same numbers, seeds and order. Do not copy its checks() function (that is S-83), its command line part, its environment variables or its globalThis switches; pass those as normal function arguments.
+
+Files to change: new src/balance/testPlans.ts, src/balance/labTypes.ts, src/balance/labWorker.ts, src/components/BalanceLabScreen.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/balance/sim.ts, src/balance/bot.ts (import samplePlacementSpots from it, change nothing), src/balance/labRunner.ts, src/balance/labExtras.ts, the game engine, every level, tower and creature number, words, speech, audio, save data.
+
+Most important rule: the existing Run button and everything it prints stay exactly the same, apart from the robot version line.
+
+1. Raise LAB_ROBOT_VERSION to 'v2.2 (S-82, Dec 4 2026)'.
+2. Add a second button beside Run: "Run test plans". It uses the same Level picker and runs in the worker, with the progress bar and Stop working as they do for Run.
+3. Plans: 1 Kill box, 2 Golem trap, 3 Frost ambush, 4 Gravity cluster, 5 Rail sniper, 6 Two lines, 7 Last stand, 8 Air heavy, 9 Ground heavy, 10 Counter plan, 11 Intel cards, 12 One of each, 13 Build only, 14 Random, 15 Strong and weak pairs, 16 Rift max stack. A plan whose towers a level does not have prints "not available". Plan 9 is also "not available" when the level has no flying creature.
+4. Each of plans 1 to 13, 15 and 16 is tried in these variants: build order "tall" (open with up to 3 towers, damage towers first, then finish one tower before starting the next) or "wide" (buy all towers, then upgrade), and targeting "set" or "varied". Plan 13 never upgrades and uses wide only. Pick the best variant on the 4 selection rolls (5003, 12922, 20841, 28760), then report it on the 8 report rolls (7001 + i x 7919, i = 0 to 7).
+5. Plan 14: 40 truly random plans per difficulty, one roll each, exactly as in the reference.
+6. Extra rows: plans 10 and 11 again with a 60% reader on Easy and Normal (want: win), and the strongest test plan of each difficulty run again with hero powers off.
+7. Pass or fail, using wins out of 8: "Wins" passes at 6 or more. "Loses" and "Must not win alone" pass at 2 or fewer. "Close" passes when the plan is not an easy win (6 or fewer wins, or average Anchor 50% or less) and not hopeless (at least 1 win, or at least 4 rolls reach the final wave). Plan 6 passes on Hard and Expert only when it scores higher than both plan 3 and plan 7. Plan 14 passes on Easy with at least 1 win of 40, and on Normal, Hard and Expert with 4 or fewer. Cells with no want print "info". The want for every plan and difficulty is in the reference plan list.
+8. Screen: under the level, a table with one row per plan and the columns Easy, Normal, Hard, Expert. Each cell reads like "PASS 8/8 91A" or "FAIL (easy) 8/8 74A", green for PASS, red for FAIL, grey for info. Add its own "Copy test plans" button. The copied text starts with "Rift Runners Test Plans", then the robot version line, then one line per level, difficulty and plan in this form:
+   W3-L3 normal #4 Gravity cluster: 8/8 wins 91A, 14 towers, unspent 122, tall/set [W] PASS
+   At 1366 x 768 and 1093 x 614 nothing may run off the screen.
+9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-82: robot test plans 1 to 16 in the Balance Lab (separate button)." In BUILD.md add: "Balance Lab test plans (S-82) are report only. They change no level number until Claude's one retune pass."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Balance Lab, pick Skyreach Bridge, press "Run test plans": a pass or fail table appears in about a minute or two.
+3. Copy test plans gives readable text.
+4. The old Run button still works.
+
+CLAUDE TESTS AFTER: W1-L1, W2-L3 and W3-L3 lines match testPlans_proto.ts (docs/balance-sweeps/2026-12-04-test-plans.md); old Run output at seed 101 unchanged; screen at both sizes.
+
+---
+
+## S-83: Tower checks and alarms (robot fix plan step 3, part 2)
+
+Status: tested
+Goes with: docs/BOT-FIX-PLAN.md step 3 (ideas 6 to 9, 66); docs/TEST-PLANS.md checks 17 to 21
+
+Why: These checks show when one tower is too strong, never needed, or required to win. Claude's draft already found two real cases: Archers alone win Thornwood Edge (W1-L1) Expert, and on Skyreach Bridge Normal and Hard the robot's best plan wins no rolls once its Rail Turrets are swapped out.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-83: add tower checks and alarms to "Run test plans". Lab only. Do only this task. S-82 must be built first. No game change.
+
+Reference code: the checks() function in tools/studio-tests/testPlans_proto.ts in the jimmaoscott-lang/rift-runners repo (read only). Use the same numbers, seeds and order.
+
+Files to change: src/balance/testPlans.ts, new file src/balance/bestKnownPlans.ts, src/balance/labTypes.ts, src/balance/labWorker.ts, src/components/BalanceLabScreen.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: sim.ts, bot.ts (call runBalanceBot, change nothing), labRunner.ts, labExtras.ts, the game engine, every level, tower and creature number, plans 1 to 16 from S-82, words, speech, audio, save data.
+
+1. Raise LAB_ROBOT_VERSION to 'v2.3 (S-83, Dec 4 2026)'.
+2. Check 17, All one tower: for each tower on the level, a plan of only that tower (up to 14, field limits apply), best variant, 8 report rolls.
+3. Check 19, Newest only: only the towers this level adds over the level before it. Skip when there are none.
+4. Check 20, Old favorites: only towers that appear in an earlier world. Skip in World 1.
+5. Check 18, Leave one out, once per tower type, two ways:
+   a. Every test plan from 1 to 12, 15 and 16 that won 6 or more of 8 on that difficulty, rebuilt with the banned tower swapped for the other damage towers in turn (dropped when there is none). Stop at the first rebuilt plan that wins 6 or more.
+   b. Run the robot once for the difficulty (the Lab's main settings at base seed 101). In its best plan, swap the banned tower for another damage tower that is not the Rail Turret; drop it when it is a trail defender or there is no other. Run it on the 8 report rolls.
+6. Check 21, Best known plan: bestKnownPlans.ts exports an empty list of { levelId, difficulty, name, plan: TowerPlanItem[] }. When a saved plan exists for the cell, run it on the 8 report rolls and print it beside the robot's best plan. When none exists print "no saved plan yet". Claude adds plans later.
+7. Alarms, printed at the top of each level in plain words:
+   - Too strong alone: a check 17 tower wins 6 or more of 8 on Hard or Expert. Example: "ALARM too strong alone: Archer Tower on Expert (8/8)".
+   - Required tower: on Easy, Normal or Hard, some plan wins 6 or more of 8, and without that tower neither 5a nor 5b reaches 6. Example: "ALARM required tower: Rail Turret on Hard". Add "(new tower)" when it is new to this level. Expert may require a tower (Mr. Scott, Nov 30), so no alarm there.
+   - Unused tower: the tower is in no test plan that wins 6 or more, and not in the robot's best plan, on Normal, Hard and Expert. Example: "ALARM unused tower: Spike Pit".
+   - No alarm: "No tower alarms".
+8. Add the checks and alarms to the screen (alarms first, the check rows in a box that opens and closes) and to "Copy test plans".
+9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-83: tower checks 17 to 21 and tower alarms." Remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. "Run test plans" on Skyreach Bridge shows alarms at the top (expect Rail Turret required on Hard). It may take 3 to 4 minutes.
+3. Mr. Scott says whether he can read one level's pass or fail list.
+4. Sync now (end of batch).
+
+CLAUDE TESTS AFTER: checks 17 to 20 match docs/balance-sweeps/2026-12-04-test-plans.md; alarm lines worked by hand for W1-L1 and W3-L3; golden_plans.ts check.
+
+---
+
+
 ## S-80: Lab robot version stamp and truer numbers for target cells (robot fix plan step 2, part 1)
 
 Status: tested (Test 46, Studio cb9f99c)

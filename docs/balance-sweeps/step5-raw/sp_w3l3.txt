@@ -1,0 +1,4 @@
+w3-l3 | easy | tgt90 | any 73 | railPl 91 | noRailWin 74(19) | best 100/100 tes3aci1gol1rai1emb1 | good 100/100 | left 602 | noRailBest 100/88 | 50s
+w3-l3 | normal | tgt60 | any 26 | railPl 94 | noRailWin 0(12) | best 100/100 rai3arc1fro1tes1aci1 | good 100/100 | left 67 | noRailBest 0/0 | 16s
+w3-l3 | hard | tgt46 | any 7 | railPl 93 | noRailWin 0(15) | best 100/100 rai2arc2gol2emb1fro1gra1tes1 | good 100/100 | left 54 | noRailBest 0/0 | 10s
+w3-l3 | expert | tgt25 | any 2 | railPl 95 | noRailWin 9(11) | best 100/100 rai3arc3gra1gol2aci2fro1tes1spi1 | good 100/100 | left 45 | noRailBest 60/27 | 9s

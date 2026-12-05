@@ -4,6 +4,13 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (robot fix plan step 5, December 4, 2026, Opus)
+
+- Tested ten robot habits one at a time on a scratch copy of 1326f08 (20 cells), then the kept set on all 52 cells at Lab seeds 101 and 202 against today's robot. Data: docs/balance-sweeps/2026-12-04-step5-habits.md (raw runs in step5-raw/).
+- Kept: counters from the damage numbers with a 50% armor line and a softer pick, kill zone first, 3 reserve towers for leftovers, specialty and targeting mutations, search starts from the test plans, Best without Rail row. Dropped: finish one tower first, slows ahead, 100 spots.
+- Wrote S-85, S-86, S-87 (robot v2.5 to v2.7). Archived S-82 to S-84.
+- Added step5_patch.py, step5.ts, s5run.sh, repatch.sh to tools/studio-tests. No new Studio build, so no Chrome test. Studio repo only read.
+
 ## Session (Test 48: S-84, December 4, 2026, Sonnet)
 
 - S-84 passed (Studio 1326f08). Lab numbers match the scratch table; World 1 and W2-L1 unchanged; golden plans 104 same.
