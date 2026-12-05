@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (Power Plan step 2, World 4 rerun, December 5, 2026, Opus)
+
+- Modeled Overcharge Beam armor pierce and Grounding Nets in the scratch sim (second_answers_patch.py; probe: 95 groundings in one battle). Taught the robot to pick them (robot_knows_patch.py, rule 7). Flamethrower added to the alarm.
+- Retuned all 20 World 4 cells to the ramp, then the alarm on Hard and Expert (rerun.py, realarm.py). Data: docs/balance-sweeps/2026-12-05-step2-w4-rerun.md.
+- Ramp reachable everywhere. Flamethrower popular, not required. Robot's best plan wins every cell without Rails, but the average plan fails without them on W4-L1 and W4-L4. Fog must-have on W4-L4 Expert. Mortar, Flak, Harpoon, Net nearly unused.
+- Side tests: lighter crab or gargoyle armor does not free W4-L1 from Rails; Barnacle Brute armor 0.4 frees W4-L4 from Fog.
+- Next (Opus): size check of planned towers, Rail limit 2 test, World 4 rerun on 4 seeds, then Worlds 5 to 8. Nothing for Mr. Scott. Studio repo only read.
+
+---
+
 ## Session (Power Plan step 2, fix D applied to the sheet, December 5, 2026, Opus)
 
 - Mr. Scott approved decision A (fix D). Applied it to the power sheet: built long-range towers take their D numbers (Rail Turret 29 and 35, Piercing Rail 40, Shatter Coil 58, Sharpshooter 21, Inferno Mortar 36.5, Overcharge Beam 22.7). Carry over 1.35 now only on W1-L2, W1-L3 and W7-L5.

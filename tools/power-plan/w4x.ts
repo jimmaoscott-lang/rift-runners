@@ -6,11 +6,15 @@ import { DIFFICULTY_ORDER, LEVELS } from './scratch/src/data/level1';
 import { testPlanStarts } from './scratch/src/balance/testPlans';
 import { applyFix } from './fix';
 applyFix();
+import { CREATURES } from './scratch/src/data/level1';
+import { DEFENDERS as __D } from './scratch/src/data/level1';
+for (const m of (process.env.DEFMOD || '').split(',').filter(Boolean)) { const [k, v] = m.split('='); const [c, f] = k.split('.'); (__D as any)[c][f] = v === 'true' ? true : Number(v); }
+for (const m of (process.env.CRMOD || '').split(',').filter(Boolean)) { const [k, v] = m.split('='); const [c, f] = k.split('.'); (CREATURES as any)[c][f] = Number(v); }
 const [levelId, diff, bal, seedsArg] = process.argv.slice(2) as any;
 if (process.env.EXCLUDE) { const L: any = (LEVELS as any)[levelId]; L.defenders = L.defenders.filter((d: string) => !process.env.EXCLUDE!.split(',').includes(d)); }
 const seeds = String(seedsArg || '101,202').split(',').map(Number);
 const f = (x: number) => Math.round(x * 100);
-const types = (plan: any[]) => { const m: any = {}; for (const p of plan) m[p.type] = (m[p.type] || 0) + 1; return Object.entries(m).map(([k, v]) => k + v + ' ').join(''); };
+const types = (plan: any[]) => { const m: any = {}; for (const p of plan) { const sp = (p.upgrades || []).find((u: any) => u.spec)?.spec; const k = ['net', 'tesla', 'harpoon'].includes(p.type) && sp ? p.type + '.' + sp + ':' : p.type; m[k] = (m[k] || 0) + 1; } return Object.entries(m).map(([k, v]) => k + v + ' ').join(''); };
 const acc = TARGET_ACCURACY_BY_DIFF[diff];
 const agg: any = { any: 0, bw: 0, ba: 0, gw: 0, ga: 0, lw: 0, la: 0 };
 for (const s of seeds) {
@@ -21,6 +25,7 @@ for (const s of seeds) {
     ...(bal === 'cur' ? {} : { overrideBalanceScale: Number(bal) }) } as any);
   const v = { any: r.winRateRandom, bw: r.optimalWinRate, ba: r.optimalAnchorPct, gw: r.goodWinRate, ga: r.goodAnchorPct, lw: r.balanceTarget?.winRate ?? 0, la: r.balanceTarget?.anchorPct ?? 0 };
   for (const k in v) agg[k] += (v as any)[k] / seeds.length;
+  if (process.env.LEAK) console.log('  leak', s, JSON.stringify(r.mostLeakedCreature));
   if (process.env.V) console.log(`  ${s}: any ${f(v.any)} best ${f(v.bw)}/${f(v.ba)} ${types(r.optimal.plan)} good ${f(v.gw)}/${f(v.ga)}`);
 }
 console.log(`${levelId} ${diff} ${bal} | any ${f(agg.any)} | best ${f(agg.bw)}w/${f(agg.ba)}a | good ${f(agg.gw)}w/${f(agg.ga)}a | lab ${f(agg.lw)}W/${f(agg.la)}A | ramp ${getRampTarget(levelId, diff)}`);
