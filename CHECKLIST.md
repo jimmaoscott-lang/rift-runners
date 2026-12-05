@@ -85,7 +85,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Robot fix plan step 6 tested on scratch and written as S-88 (creature health spread, Dec 4)
   - [x] Mr. Scott runs S-88 and syncs; Claude tests it (passed Dec 4, Test 50)
   - [x] Mr. Scott plays one level per world on the new build (Expert, Dec 4)
-  - [ ] Robot fix plan steps 7 and 8 (docs/BOT-FIX-PLAN.md): one retune of every level, then the Rail question
+  - [x] Robot fix plan step 7, first part: World 3 Expert, S-89 written (Dec 4)
+  - [ ] Mr. Scott runs S-89, syncs, plays World 3 Expert (Stonewatch Pass, Skyreach Bridge, and Dawnbreak Terrace once)
+  - [ ] Robot fix plan steps 7 (rest) and 8 (docs/BOT-FIX-PLAN.md): one retune of every level, then the Rail question
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

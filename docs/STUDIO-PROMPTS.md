@@ -23,6 +23,44 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-89: World 3 Expert harder, two health numbers (robot fix plan step 7, first part)
+
+Status: ready
+Goes with: docs/BOT-FIX-PLAN.md step 7; Mr. Scott's Expert playtests Dec 4; data in docs/balance-sweeps/2026-12-04-step7-w3-expert.md
+
+Why: Mr. Scott won every World 3 Expert level on the first try (Skyreach Bridge with 17 of 20 Anchor). World 1 and 2 Expert feel good and stay as they are. Claude ran the fixed robot (v2.8) on 8 Lab seeds per health number. Skyreach Bridge Expert has room: 0.35 to 0.38 drops the robot's best plan from 91 to 78 Anchor on fresh rolls (ramp target 80) and it still wins 99%. Stonewatch Pass Expert has little room: 0.30 to 0.31 drops it from 81 to 72 Anchor and it still wins 93%; 0.32 falls to 75% wins. Dawnbreak Terrace (W3-L1) Expert has no room on the robot (best plan already wins only 86% at 0.40), so it stays until Mr. Scott plays it again. Game numbers only; no Lab or robot change in this prompt.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-89: make World 3 Expert a little harder. Do only this task.
+
+Files to change: src/data/level1.ts (two numbers), BUILD.md, docs/SESSION-LOG.md. Leave every other file alone.
+
+1. In src/data/level1.ts, level 'w3-l2' (Stonewatch Pass): change balance.expert from 0.30 to 0.31. Leave easy, normal and hard as they are.
+2. In src/data/level1.ts, level 'w3-l3' (Skyreach Bridge): change balance.expert from 0.35 to 0.38. Leave easy, normal and hard as they are.
+3. Change nothing else: no wave lists, no creature or defender numbers, no other level, no Lab or robot code (src/balance/ stays as it is). Level 'w3-l1' keeps expert 0.40.
+4. In BUILD.md, "Mr. Scott's decisions", add: "World 1 and 2 Expert stay where they play now (Mr. Scott's playtest, Dec 4). World 3 Expert gets harder: Stonewatch Pass Expert 0.31, Skyreach Bridge Expert 0.38 (S-89). Dawnbreak Terrace Expert stays 0.40 until Mr. Scott plays it again. The robot fix plan step 8 (Rail question) waits until after this playtest."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
+
+Must keep working: speech checking, tap mode, word audio, Spanish supports, save data and win badges, the Rail limit of 3, the 8% health spread, Teacher Mode playtest buttons, Balance Lab (it will now show Stonewatch Pass Expert below the old Expert ceiling line; that is expected).
+
+Done when:
+- w3-l2 balance is { easy: 0.20, normal: 0.44, hard: 0.28, expert: 0.31 }.
+- w3-l3 balance is { easy: 0.34, normal: 0.49, hard: 0.31, expert: 0.38 }.
+- No other file in src/ changed.
+- Lint and build pass; BUILD.md decision added; session log entry added.
+- Sync to GitHub (this is the whole batch).
+```
+
+CLAUDE TESTS AFTER:
+- git diff of the sync: only the two numbers in src/data/level1.ts plus BUILD.md and the log.
+- `golden_plans.ts check golden_9fe0712.json`: only w3-l2 and w3-l3 Expert lines may move.
+- `w3x.ts` on w3-l2 Expert 0.31 and w3-l3 Expert 0.38, 8 seeds, matches the table in the step 7 sweep file (W3-L2 93W/72A, W3-L3 99W/78A).
+- Mr. Scott plays Stonewatch Pass and Skyreach Bridge Expert (tries to a first win, Anchor left, towers used) and Dawnbreak Terrace Expert once more (Anchor left).
+
+---
+
 ## S-88: Small random spread in creature health, game and Lab together (robot fix plan step 6)
 
 Status: tested (passed, Test 50, Studio 9fe0712)

@@ -2,6 +2,18 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## World 3 Expert, robot fix plan step 7 first part (December 4, 2026, Opus; prompt S-89)
+
+Robot v2.8, 8 Lab seeds, Lab W / A = best plan on fresh rolls. Full table and calls: docs/balance-sweeps/2026-12-04-step7-w3-expert.md.
+
+| Cell | Old to new | Lab W / A (ramp A) |
+|---|---|---|
+| W3-L1 Expert | 0.40 stays | 86 / 70 (83) |
+| W3-L2 Expert | 0.30 to 0.31 | 99 / 81.5 to 93 / 72 (81.5) |
+| W3-L3 Expert | 0.35 to 0.38 | 97.5 / 91 to 99 / 78 (80) |
+
+The old Expert ceiling (W3-L2, 78 Anchor) is retired by Mr. Scott's playtest. Random plans win is 0 to 4% on every World 3 Expert cell and is not used to grade them.
+
 ## Stonewatch Pass on the new map (December 2, 2026, Opus; prompt S-59, Test 37)
 
 Synced code 07e95c5 (new map, Acid Sprayer, Crag Troll, Granite Shellback). Plays like Mr. Scott, target reader per difficulty. Raw data: docs/balance-sweeps/2026-12-02-w3l2-new-map.md.

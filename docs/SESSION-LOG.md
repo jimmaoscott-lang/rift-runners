@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Session (robot fix plan step 7, World 3 Expert, December 4, 2026, Opus)
+
+- Studio 9fe0712 read only (no new sync since Test 50). Ran the robot on all three World 3 Expert cells over 8 Lab seeds at several health numbers (w3x.ts, sweep.sh added). Data: docs/balance-sweeps/2026-12-04-step7-w3-expert.md.
+- Wrote S-89: Stonewatch Pass Expert 0.31, Skyreach Bridge Expert 0.38. Dawnbreak Terrace Expert stays 0.40 (robot best plan already at 86% wins). W1 and W2 Expert unchanged.
+- Rail question (step 8) can wait: Rail is a must-have on World 3 Expert but health still bites through 3 Rails.
+
 ## Session (Test 50: S-88, December 4, 2026, Sonnet)
 
 - S-88 passed (Studio 9fe0712, robot v2.8). 104 Lab cells identical to the step 6 scratch run; golden plans moved exactly the 21 predicted lines; health spread, bosses and split children checked in the browser.

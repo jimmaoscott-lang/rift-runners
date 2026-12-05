@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 4, 2026 (late night). Keep this to one page. Replace old facts instead of adding to them.
+Updated December 4, 2026 (step 7, World 3 Expert). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -23,9 +23,10 @@ Updated December 4, 2026 (late night). Keep this to one page. Replace old facts 
 
 ## Do next
 1. Done: Mr. Scott played Expert after S-88 (notes in docs/BOT-FIX-PLAN.md): W3 won first try twice with 3 Rails; W2 and W1 about 3 tries.
-2. Next Claude session (Opus): robot fix plan step 7 (re-pick any-plan targets, then one retune of every level; W1 and W2 Expert stay where they play, W3 Expert gets harder).
-3. The Expert hero power item is on hold (Mr. Scott, Dec 2).
-4. Mr. Scott emails IT (if not sent yet): the four addresses in `CHECKLIST.md`, a student login, a student Chromebook.
+2. Mr. Scott runs S-89 (World 3 Expert harder: Stonewatch Pass 0.31, Skyreach Bridge 0.38) and syncs. Then plays Stonewatch Pass and Skyreach Bridge Expert (tries to a first win, Anchor left) and Dawnbreak Terrace Expert once (Anchor left).
+3. Next Claude session (Sonnet): test S-89, golden check. Then rest of step 7 (Opus): re-pick any-plan targets, retune Easy, Normal, Hard; Dawnbreak Terrace Expert from his Anchor.
+4. The Expert hero power item is on hold (Mr. Scott, Dec 2).
+5. Mr. Scott emails IT (if not sent yet): the four addresses in `CHECKLIST.md`, a student login, a student Chromebook.
 
 ## World 3
 - Plan approved (Dec 2), with a Flamethrower for the World 3 boss level.
@@ -49,6 +50,8 @@ Updated December 4, 2026 (late night). Keep this to one page. Replace old facts 
 - Dec 4 (night, last): S-88 passed (Test 50, Studio 9fe0712, robot v2.8). All 104 Lab cells match the scratch run; golden plans moved exactly the 21 predicted lines; new golden set saved. Step 6 done.
 - Dec 4 (night, later): step 6 tested on scratch and written as S-88 (creature health varies 8% either way; bosses and split children excluded; robot v2.8). Lab random plans win moves 0.8 points on average; 21 of 104 golden plans move a little. It softens one-hit kill lines (37 to 20 Anchor points in the worst 1% step on a 3-Rail Skyreach Bridge plan). No level changes until step 7.
 - Mr. Scott playtest, Dec 4 night (before S-88): every Expert level in Worlds 1 and 2 felt good. World 3 Expert: still won every level on the first play, but needed three Rail Turrets (the field limit) each time. Used at step 7 (W1 and W2 Expert stay, W3 Expert gets harder) and step 8 (Rail question).
+
+- Dec 4 (step 7, first part): World 3 Expert tuned on the robot's best plan (fresh rolls) plus Mr. Scott's feel; S-89 written (two numbers). Dawnbreak Terrace Expert stays 0.40 (robot already wins only 86% there). Random plans win reads 0 to 4% on all World 3 Expert cells and cannot grade them. Rail question (step 8) waits until after the S-89 playtest. Data: docs/balance-sweeps/2026-12-04-step7-w3-expert.md.
 
 ## Coming up
 - Expert hero power work (on hold).
