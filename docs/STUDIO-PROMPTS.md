@@ -5,7 +5,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 Newest at the top.
 
 Finished and cancelled prompts are in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Do not run them again.
-Archived: S-106, S-107, S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
+Archived: S-114, S-115, S-116, S-106, S-107, S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
 
 ## Template
 
@@ -23,9 +23,45 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-117: Long vowel words must be read with the long vowel (speech check, one line)
+## S-118: Turn the background music off until we have real music
 
 Status: ready
+Goes with: Test 58 problem 1 (S-114 made the buzz worse; Mr. Scott, Dec 6)
+
+Why: the background music is a made-up chord of pure tones. S-114 raised and cleaned it and Mr. Scott heard it as louder and buzzier on a laptop. Two tries have failed, and a constant hum is hard on students who are sensitive to sound. Until real music exists (it is on AI Studio's backlog in docs/DESIGN.md), the game plays no background music at all. Voice, word clips and sound effects are not touched.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-118: stop the background music drone. Do only this task.
+
+Files to change: src/lib/audio.ts (setMusic and applyMusicGain only), src/components/SettingsModal.tsx (the "Ambient Music" row only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: sound effects, the sfx function, voice playback, word and sound clips, ducking of other sounds, speech checking, Spanish supports, save data, and every place that calls setMusic (keep those calls exactly as they are).
+
+1. In src/lib/audio.ts, make setMusic create no oscillators, no filters and no music gain node at all. It still records the mood it was given (this.musicMood) so the calls keep working, and if an old music chain exists it fades it out and disconnects it as S-114 does. Leave a short comment: "No background music until real tracks exist (S-118)." Do not delete the music volume setting from the saved data (keep settings.musicVol in saves so nothing breaks), and keep applyMusicGain safe when there are no music nodes.
+
+2. In the Settings screen, hide the "Ambient Music" slider row (do not remove its saved value). Nothing else in Settings moves.
+
+3. Must keep working: voice lines, word clips, Slow blend, the tile sounds, rule cards, sound effects (taps, hits, forge, win and lose sounds), the Voice, Effects sliders, ducking, tap mode, speak mode, Spanish supports, saved progress. The game must start and play with no console errors.
+
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-118: background music drone turned off until real music exists." In BUILD.md Mr. Scott's decisions list add: "No background music plays until real tracks exist; the Ambient Music slider is hidden. The drone (S-114) made the hum worse on laptop speakers. (Mr. Scott and Claude, Dec 6, S-118)"
+
+Done when:
+- On the title screen, the map and in battle there is no music and no hum at any volume.
+- The page never creates an oscillator for music (setMusic makes none).
+- Settings has no "Ambient Music" slider; Voice and Effects sliders still work.
+- Sound effects, voice lines and word clips still play.
+- Lint and build pass.
+```
+
+CLAUDE TESTS AFTER:
+- In headless Chrome at 1366 x 768 and 1093 x 614, hook `createOscillator` on the title screen, the map and in a battle: 0 oscillators made for music. Settings has no Ambient Music row. Console clean. Voice and effects paths unchanged (diff of audio.ts touches only setMusic and applyMusicGain).
+
+---
+
+## S-117: Long vowel words must be read with the long vowel (speech check, one line)
+
+Status: ready (not yet run; the Dec 6 sync had S-115, S-116, S-114 but not this one)
 Goes with: Test 56 problem 3 (odd passed for old on one of four voice profiles in AI Studio's S-107 benchmark)
 
 Why: for the long vowel words with no silent e (find, kind, mind, child, wild, old, told, hold, gold, cold, bolt, most, post, troll), S-106 made the speech check trust whatever vowel Azure lists in the word, instead of the vowel the word should have. If Azure lists the wrong vowel for the word (it did for "odd" said for "old" on the male test voice), a short vowel reading passes. Claude tested the one-line fix below on a scratch copy of speech.ts: the logged "odd for old" reading now misses, every correct reading, every other swap and all 150 saved mic readings score exactly as before.
@@ -56,161 +92,6 @@ CLAUDE TESTS AFTER:
 - The line in speech.ts is exactly as written and nothing else in the file changed (diff against e34f25e).
 - Claude's scratch table (tools/studio-tests/s117_long_closed.mts in this repo): odd for old, "kihnd" and "kin" miss; every correct long vowel reading passes; all 150 saved mic readings and the 92 start-blend readings score the same in plain, grace and Spanish modes.
 - AI Studio's benchmark in the session log: 14 of 14 correct words pass 4 of 4; odd for old misses 4 of 4.
-
----
-
-## S-116: Say the right sounds for soft c, soft g and long vowels when a student taps a tile or plays Slow blend
-
-Status: ready (run after S-115)
-Goes with: Test 56 problem 2
-
-Why: S-106 expected the game to play /s/ for the c in place and the long vowel in kind. It does not. In The Silver Crown today: Slow blend for place plays "pl, s, c, place" (the vowel tile says s, the c says k). Tapping the c in place plays the hard c. Tapping the i in kind plays short i, and Slow blend for kind plays short i too. This is the opposite of what the level teaches. Words with a silent e and a soft letter (place, face, nice, race, ice, price, space, twice, slice, age, page, stage, huge, cage, and the runes prace and thace) are hit hardest. The other silent e words in this level (strike, stroke, stripe, scrape, throne, brave, drive, globe, smile, flame) play the long vowel in Slow blend but a short vowel when the vowel tile is tapped.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-116: fix the sounds that play for tiles in the Rune Forge and the Sound Rule card for soft c, soft g, long vowels with no silent e, and silent e words that are not in a silent e level. Do only this task. S-115 must already be built.
-
-Files to change: src/lib/audio.ts (speakWordSlow only), src/components/RuneForgePanel.tsx (the tile button and the call to speakWordSlow only), src/components/SoundRuleModal.tsx (the tile sounds only), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: speech checking, word lists, levels, audio files, every existing silent e pattern (a_e, i_e, o_e, u_e, e_e), every other pattern, save data, the Balance Lab.
-
-The problem: the code that picks which clip a tile plays only uses a word's vowelSound when the word's pattern is a_e, i_e, o_e, u_e or e_e. In the new level the vowelSound of a soft c or soft g word is s or j (the sound of the c or g tile), and the vowelSound of a long vowel word is i_e or o_e (the sound of the vowel tile). Slow blend also treats any word shaped like consonant, vowel, consonant, e as a silent e word and puts the vowelSound on the vowel tile.
-
-Add one helper, tileSoundKey, that returns the clip key for tile number idx of a word, and use it for all three places that play a tile (Slow blend in speakWordSlow, the tile buttons in the Rune Forge, and the tile buttons and the play sequence in the Sound Rule card). Rules, in this order:
-1. If the word's pattern is a_e, i_e, o_e, u_e or e_e: exactly what the code does today.
-2. Otherwise, a silent e shape is a word whose last tile is e, whose tile before it is one consonant tile (a tile that is not a vowel letter), and whose tile before that is one vowel letter (a, e, i, o or u). Examples: place (pl a c e), ice (i c e), age (a g e), huge (h u g e), strike (str i k e), brave (br a v e).
-3. If the word's pattern is soft_c or soft_g: the tile at targetTileIdx plays the word's vowelSound (s for soft c, j for soft g). In a silent e shape word, the vowel tile plays the long vowel (a_e, i_e, o_e, u_e, e_e, by its letter) and the final e is silent (Slow blend skips it; tapping it plays the same long vowel, as for silent e words today). Every other tile plays its own sound.
-4. If the word's pattern is long_closed: the tile at targetTileIdx plays the word's vowelSound (i_e for i words, o_e for o words). Every other tile plays its own sound.
-5. If the word's pattern is blend3 or any start blend (br cr dr tr pr gl pl sl sm sn sw sk sc fl tw) and the word is a silent e shape: the vowel tile plays the long vowel by its letter, and the final e is silent.
-6. Everything else: the tile plays its own sound, as today (ll plays l, ss plays s, ff plays f, zz plays z).
-
-Expected clip keys, which the tests will check:
-   place: snd:pl, snd:a_e, snd:s (the final e is silent)
-   ice: snd:i_e, snd:s
-   age: snd:a_e, snd:j
-   huge: snd:h, snd:u_e, snd:j
-   judge: snd:j, snd:u, snd:dge (unchanged)
-   since: snd:s, snd:i, snd:n, snd:ce (unchanged)
-   plunge: snd:pl, snd:u, snd:n, snd:ge (unchanged)
-   kind: snd:k, snd:i_e, snd:nd
-   old: snd:o_e, snd:ld
-   most: snd:m, snd:o_e, snd:st
-   troll: snd:tr, snd:o_e, snd:l
-   strike: snd:str, snd:i_e, snd:k
-   brave: snd:br, snd:a_e, snd:v
-   Tapping a tile plays that tile's key from the same list. Tapping the silent e of place plays snd:a_e. After the tiles, Slow blend plays the whole word, as today.
-
-Must keep working: Slow blend, tile taps and the Sound Rule card for every word in World 1, World 2 and World 3 Levels 1 to 4 sound exactly as before; tap mode; speak mode; Spanish supports; every word can be tapped to hear it; save data.
-
-Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-116: tile sounds for soft c, soft g, long vowels with no silent e, and silent e words in blend levels." In BUILD.md section 5 add one line: "Tile sounds come from tileSoundKey; vowelSound is the sound of the target tile (c or g for soft c and soft g, the vowel for long_closed). (Claude, Dec 6, S-116)"
-```
-
-CLAUDE TESTS AFTER:
-- Browser run (tools/studio-tests/s102_soundkeys.py 5 with the 13 words above) at 1366 x 768 and 1093 x 614: the clip keys for Slow blend, Forge tiles and the rule card tiles match the expected list; W3-L1 to W3-L4 and W1-L1 words play the same keys as before.
-
----
-
-## S-115: Fix the Sound Rule card and the miss hint for soft c, soft g and long vowels
-
-Status: ready
-Goes with: Test 56 problem 1
-
-Why: when a student misses a soft c, soft g or long vowel word in The Silver Crown, the Sound Rule card shows the wrong rule. Soft c shows only the letter s with "Key word: s" and the generic line "Listen to each sound tile and blend the word together." Soft g shows only j. The long vowel card (kind) shows the silent e rule: "When a silent e sits at the end, it makes the vowel say its long name" with the key word bike, and kind has no silent e. The cause is that the card looks up the rule by the word's vowelSound (s, j, i_e, o_e), which was made for silent e words, instead of by the word's own pattern. The hint under the Forge also shows the game's inside names: 'Look at the "soft_c" sound, then try again.' and the same for soft_g, blend3 and long_closed. The three-letter blend card (strike) already works.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-115: fix the Sound Rule card and the Forge miss hint for soft c, soft g and long vowels with no silent e. Do only this task.
-
-Files to change: src/components/SoundRuleModal.tsx, src/components/RuneForgePanel.tsx (hintSoundName and the line that builds the hint text only), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: src/data/level1.ts (the rules and words are right), speech checking, audio files, every existing pattern's card, the silent e cards, save data.
-
-1. Rule lookup in SoundRuleModal.tsx. Today: const rule = getPatternRule(vowelSound || pattern). Change it so the rule comes from the word's own pattern when the pattern is soft_c, soft_g or long_closed, and stays exactly as it is for every other pattern:
-   const useOwnPattern = pattern === 'soft_c' || pattern === 'soft_g' || pattern === 'long_closed';
-   const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
-   (The Spanish tip already uses the pattern.)
-
-2. What each card shows:
-   soft_c: the rule line "When c comes before e, i or y, it says s, like in ice and fence." plays its clip (rule.softc.v1). Top row: a c tile, then /s/, then Key word: ice with the c lit. Pressing the c tile or /s/ plays snd:s. Then the key word, then the student's word tiles, then the word.
-   soft_g: the rule line plays rule.softg.v1. Top row: a g tile, then /j/, then Key word: page with the g lit. Pressing the g tile or /j/ plays snd:j.
-   long_closed: the rule line plays rule.longclosed.v1. Top row: use the vowel in the student's word. For an i word (kind, find, mind, child, wild): an i tile, then /ī/, then Key word: kind with the i lit, and the tile plays snd:i_e. For an o word (old, told, hold, gold, cold, bolt, most, post, troll): an o tile, then /ō/, then Key word: old with the o lit, and the tile plays snd:o_e.
-   blend3 already works; do not change it.
-   Do this with the smallest change: for long_closed build the row from a small local object (letter, show, sound clip key, key word) chosen by the word's vowelSound (i_e or o_e); do not change PATTERN_RULES.
-   In the play sequence, the sound step uses the same clip key as the tile in the top row (snd:s, snd:j, snd:i_e or snd:o_e), never the text "i o".
-
-3. Forge miss hint in RuneForgePanel.tsx. Today it says: Look at the "soft_c" sound, then try again. Replace the text for these four patterns only:
-   soft_c: Look at the soft c, then try again.
-   soft_g: Look at the soft g, then try again.
-   long_closed: Look at the long vowel, then try again.
-   blend3: Look at the "str" sound, then try again. (use the word's target tile in the quotes, as the code does for floss and the end blends: spr, scr, spl, thr, shr or str)
-   Every other pattern's hint stays exactly as it is.
-
-4. Must keep working: the cards for every other pattern (a_e and the other silent e patterns, floss, ng, nk, tch, end blends, start blends, digraphs, short vowels), tap mode, speak mode, Spanish supports (the Spanish tip still shows under the card), every word can be tapped to hear it, save data. World 1, World 2 and World 3 Levels 1 to 4 show exactly the same cards as before.
-
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-115: Sound Rule card and miss hint fixed for soft c, soft g and long vowels." In BUILD.md Mr. Scott's decisions list, add: "The Sound Rule card for soft c, soft g and long vowels with no silent e looks up its rule by the word's pattern, not its vowelSound. (Claude, Dec 6, S-115)"
-```
-
-CLAUDE TESTS AFTER:
-- Browser run at 1366 x 768 and 1093 x 614 (tools/studio-tests/s102_soundkeys.py 5 place judge kind old strike): after a miss, the card shows the new rule line, the c, g, i or o tile and the right key word with the right letter lit; the rule clip plays (rule.softc.v1, rule.softg.v1, rule.longclosed.v1); the hint text has no inside names. W3-L3 and W3-L4 cards unchanged.
-
----
-
-## S-114: Clean up the background music buzz
-
-Status: ready
-Goes with: Test 55 problem 1 (buzz in the background music, reported by Mr. Scott Dec 6)
-
-Run this on its own, before or after any batch. It touches one function in one file.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-114: Remove the buzz from the background music. Touch only src/lib/audio.ts, and inside it only the functions setMusic and applyMusicGain. Do not touch sound effects (the sfx function, the noise buffer, the effects compressor), voice playback, phonics clips, speech checking, Spanish supports, the Settings sliders or save data. Do not change where setMusic is called from.
-
-Why: the music is a drone built from very low tones (73 Hz triangle wave, plus 110, 147 and 175 Hz). A low triangle wave sounds buzzy by itself, and laptop and Chromebook speakers cannot play tones that low, so they rattle. The tones are also detuned against each other, which adds a wobble. Turning the music down hides it; we want it clean at every volume.
-
-Make these exact changes in setMusic:
-1. Every music oscillator is type 'sine'. No triangle, square or sawtooth.
-2. Raise the notes one octave. Calm: [146.83, 220.00, 293.66]. Battle: [146.83, 220.00, 293.66, 349.23].
-3. Remove the detune. Every oscillator has detune 0.
-4. Give each oscillator its own gain node before the filter, at these levels: first note 1.0, second 0.7, third 0.5, fourth 0.35.
-5. Add a highpass filter at 110 Hz (Q 0.7) in front of the existing lowpass filter. Change the lowpass to 900 Hz for calm and 1200 Hz for battle, Q 0.7. Chain: oscillators, their gain nodes, highpass, lowpass, music gain, ctx.destination.
-6. Stopping old music must not click. When setMusic switches mood or turns music off, fade the old music gain to 0 with setTargetAtTime(0, now, 0.08), stop its oscillators at now + 0.4 seconds, and disconnect its nodes after they stop (use the oscillator onended event). The new music starts at gain 0.0001 and fades up through applyMusicGain as it does today.
-
-In applyMusicGain:
-7. Change the music ceiling from 0.085 to 0.06 (higher notes sound louder at the same level). Keep the ducking rules exactly as they are (duck level 1 = 30 percent, level 2 = silent).
-
-Keep: music volume 0 means silent; the Music slider in Settings changes the music right away; ducking during voice lines still works; calm and battle music still switch at the same moments.
-
-Housekeeping: run npm run lint and npm run build, and add an entry to docs/SESSION-LOG.md in your repo. No BUILD.md change is needed.
-
-Done when:
-- Background music plays on the title screen and in battle with no buzz or rattle, with Music at 10 and device volume high.
-- Every music oscillator is a sine wave and the lowest music note is 146.83 Hz.
-- No click or pop when a battle starts, when a battle ends, or when you leave to the map.
-- Music slider at 0 is silent; at 10 it is clearly audible but softer than voice.
-- Voice lines still lower the music while they play.
-- Sound effects sound the same as before.
-- npm run lint and npm run build pass.
-```
-
-CLAUDE TESTS AFTER:
-- Read setMusic and applyMusicGain: all sines, notes and gains as listed, highpass 110 Hz, lowpass 900/1200, ceiling 0.06, fade-out then stop.
-- Render the calm and battle music offline (OfflineAudioContext in headless Chrome) and check that nothing below 120 Hz carries real energy and nothing above 1.5 kHz either.
-- Check no other function in audio.ts changed (diff).
-- Mr. Scott checks by ear on a Chromebook: Music at 10, no buzz, no clicks between screens.
-
----
-
-## Lab speed prompts S-108 to S-113 (from Fable review 2)
-
-Source: `docs/FABLE-LAB-SPEED-RECOMMENDATIONS.md` (Fable, Dec 6) and Claude's repeat of its checks (Test 54 in `docs/STUDIO-TESTS.md`). Exact scratch edits are in `tools/lab-speed/fast_patch.py` and `tools/lab-speed/par_patch.py`.
-
-The one rule for all six: **same inputs, same numbers.** These prompts make the Balance Lab faster. They must not move a single number the Lab prints. Claude checks every result field against the old code after each sync.
-
-Order: run these after the W3-L5 prompts S-106 and S-107 are synced (they touch different files, so they cannot collide). **Batch A** is S-108, S-109, S-110 (all in `src/balance/sim.ts`). Sync once after S-110. Claude checks numbers. **Batch B** is S-111, S-112, S-113 (the Power Plan uses every processor core, and the tab stays awake). Run Batch B after Claude passes Batch A. Run both before fix round 3, so fix round 3's 8-seed runs are fast.
-
-Not included (Claude's call, Dec 6): speedup F (trail search starts at the last piece; gain was within noise on Power Plan runs), the early stop for break-even health (prints the same label but plays fewer battles, so it breaks "same number of rolls"), exact-repeat battle lookup (1 to 2%), and splitting one robot search across workers (large change to bot.ts, little gain once S-112 is in). The main Lab tab (built levels) gets its own worker pool later if Mr. Scott wants it.
 
 ---
 
@@ -384,7 +265,7 @@ CLAUDE TESTS AFTER: sim.ts diff against fast_patch.py E and D; full same-number 
 
 ## S-111: Lab speed 4: Power Plan seed work split out (no workers yet) (Lab only)
 
-Status: ready (run after Claude passes Batch A)
+Status: tested (Test 57, Studio 9e5f352)
 Goes with: Fable Lab speed review 3.1, first half
 
 PASTE INTO AI STUDIO:
@@ -452,7 +333,7 @@ CLAUDE TESTS AFTER: W4-L1 Expert and W8-L1 Hard Tune to ramp (4 seeds) and W8-L1
 
 ## S-112: Lab speed 5: Power Plan uses every processor core (Lab only)
 
-Status: ready (run after S-111)
+Status: tested (Test 57, Studio 9e5f352)
 Goes with: Fable Lab speed review 3.1, second half
 
 PASTE INTO AI STUDIO:
@@ -490,7 +371,7 @@ CLAUDE TESTS AFTER: headless Chrome with real workers: W8-L1 Hard Tune to ramp a
 
 ## S-113: Lab stays awake during long runs; save warning (Lab only)
 
-Status: ready (run after S-112)
+Status: tested (Test 57, Studio 9e5f352)
 Goes with: Fable Lab speed review 3.3 and 3.4
 
 PASTE INTO AI STUDIO:

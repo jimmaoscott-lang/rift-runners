@@ -195,7 +195,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Watch: grace mode passes a swapped first letter (plack, vrog) at 84 or more; check real mic tries before changing (Test 52 problem 3)
 - [x] Sonnet: W3-L5 word-list prompts written (S-106 code, S-107 words), Dec 6
 - [x] Mr. Scott ran S-106 and S-107 and synced (Studio e34f25e); Sonnet tested both (Test 56, Dec 6): list and clips match, three follow-ups found
-- [ ] Mr. Scott runs S-115 (Sound Rule card and hint), S-116 (tile sounds), S-117 (long vowel speech check), then S-114 (music buzz), and syncs once; Sonnet tests them
+- [x] S-115 and S-116 run and passed (Test 58); S-114 music made the buzz worse
+- [ ] Mr. Scott runs S-117 (long vowel speech check) and S-118 (music off), syncs; Sonnet tests them
 - [ ] Opus, later: write the battle orders, scout reports and Rift Seal passages from the verb and noun banks
 
 ## On hold

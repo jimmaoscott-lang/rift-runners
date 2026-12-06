@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 58: S-115, S-116 passed; S-117 not built; S-114 music made it worse (December 6, 2026, Sonnet)
+
+Studio 0a93ae9 (S-115 and S-116 in one commit; S-114 is e5f5c41; S-108 to S-110 are 9e5f352 and were tested separately in Test 57). Lint and build pass. Played in Chrome at 1366 x 768 and 1093 x 614; clip keys captured (headless Chrome cannot hear audio).
+
+**Passed**
+- **S-115 (rule card and hint):** missing "place" shows "When c comes before e, i or y, it says s, like in ice and fence", a c tile, /s/, key word ice with the c lit, and plays rule.softc.v1. "kind" shows "Before ld, nd, st and lt, the vowels i and o often say their names", an i tile, /ī/, key word kind, and plays rule.longclosed.v1 (it showed the silent e rule before). The hint reads "Look at the soft c", "soft g", "long vowel" or the blend tile in quotes (code).
+- **S-116 (tile sounds):** all 13 words give exactly the clip keys the prompt listed, for Slow blend and for the tile taps: place pl, a_e, s; ice i_e, s; age a_e, j; huge h, u_e, j; judge j, u, j; kind k, i_e, nd; old o_e, ld; most m, o_e, st; troll tr, o_e, l; strike str, i_e, k (tap now long too); brave br, a_e, v. W3-L1, W3-L2 and W3-L4 sample words (cake, bike, home, rope, sing and others) give the same keys as before.
+- **S-108 to S-110:** another session tested them (Test 57, on main): identical Lab numbers, 1.7 times faster. Not repeated here.
+
+**Ranked problems**
+1. **Background music is worse (Mr. Scott heard it).** S-114 built what the prompt said; the louder, higher steady chord hummed more on a laptop. AI Studio logged a backlog item for real music. A made-up chord has now failed twice. Fix: S-118 turns the drone off and hides the Music slider until real music exists. Mr. Scott can change this decision.
+2. **S-117 (odd must not pass for old) is not in the Studio.** speech.ts still has the old line. Not run or not synced. The prompt is unchanged and ready.
+3. Watch (unchanged): scrape clip tail is 1 dB over the limit on Claude's computer.
+
+Not tested: audio by ear, real mic, Voice Check and Spanish tips in the browser, W3-L3 and W3-L4 old-build comparison for every word (only L1, L2 and sample L4 words compared).
+
+---
+
 ## Test 57: S-108 to S-110 tested, Lab speed Batch A (December 6, 2026, Sonnet)
 
 Studio 9e5f352 (one commit, all three prompts). Lint and build pass. Read only; nothing in the Studio changed.

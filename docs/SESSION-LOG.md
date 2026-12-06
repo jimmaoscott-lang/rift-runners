@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Sonnet): Test 58, S-115 and S-116 tested; S-118 written
+
+- Mr. Scott ran this session.
+- Pulled the Studio (0a93ae9). S-115 and S-116 pass in Chrome: rule cards and clip keys match the prompts for all 13 words. S-117 was not in the build. S-114 made the music hum worse, so wrote S-118 (drone off, Music slider hidden). Archived S-114, S-115, S-116.
+- Another session already tested S-108 to S-110 (Test 57, on main), so Claude stopped its own Lab run and did not repeat it.
+- Not done: no audio heard; old-versus-new key comparison only for W3-L1, L2 and sample L4 words.
+
+---
+
 ## December 6, 2026 (Sonnet): Test 57, Lab speed Batch A (S-108 to S-110) tested
 
 - Mr. Scott ran this session.
