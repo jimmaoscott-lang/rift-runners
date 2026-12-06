@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Opus): Test 51, S-101 and S-102 tested; S-103 to S-105 written
+
+- Hayden (Mr. Scott's son) set new session rules: pull first, tell him the next step and wait for his OK, small commits starting with the prompt number, never force push, stop on a conflict. Also set up the personal cloud environment "rift-runners" (setup script installs the test tools and a read-only Studio clone).
+- Studio pulled read only (280360f). S-101 and S-102 had both been run and synced, though S-102 was marked on hold for the Power Plan. Hayden is checking with Mr. Scott.
+- Tested both (Test 51): lint, build, check:audio pass; mic fixtures identical; 32 made-up speech cases right; W3-L4 matches w3l4_list.py word for word; golden plans unchanged by these prompts; browser tiles, Slow blend and rule cards right at both sizes.
+- Problems found: blank and blink fail when read right (start-blend lead check, from AI Studio's benchmark); lenth passes for length in Azure; the Forge hint shows "floss", "sk_end" and "st_end".
+- Claude's calls (reading instruction): drop length from W3-L4 (many students say "lenth"; Azure accepts it) and remove it from w3l4_list.py and the word plan (all checkers 0 flags). Keep the Spanish-mode ch and sh overlap for tch words, as in World 2. Keep theng, tenk and jonk as tap-only runes.
+- Wrote S-103 (measure, then fix the start-blend check), S-104 (hint names) and S-105 (drop length). One sync after S-105.
+- New scripts: s101_speech.mts, s102_compare.py, s102_soundkeys.py, s103_trial.mts.
+- Not tested: clip sound quality, real mic, speech worker.
+
 ## December 6, 2026 (Sonnet): W3-L4 Mistveil Gorge word-list prompts (S-101, S-102)
 
 - Read CLAUDE.md, STATUS and WORD-PLAN; read the Studio code (Studio 37949df) for pattern rules, speech checking, tile sounds and the W3-L3 level as the model. Studio repo only read.

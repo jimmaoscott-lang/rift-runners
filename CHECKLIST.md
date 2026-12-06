@@ -107,7 +107,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott runs S-98 (sync now), then S-99 (sync); checked Dec 5, Deep Lurker Size Check passes
     - [x] Worlds 5 to 8 rerun after S-98, run by Claude (Dec 5)
     - [x] Opus: second fix round decided and tested on scratch (Dec 5, docs/balance-sweeps/2026-12-05-fix-round-2.md); prompt S-100
-    - [ ] Mr. Scott runs S-100 (sync now); Sonnet checks it and reruns all Worlds 5 to 8 with the control rule
+    - [x] Mr. Scott runs S-100 (sync now); Sonnet checks it and reruns all Worlds 5 to 8 with the control rule (done Dec 6, docs/balance-sweeps/2026-12-06-lab-w5-8-s100-review.md)
     - [ ] Round 3 leftovers: W7-L1 Chrono on Hard, W8-L2 borderline, Ion Beam needs its own job, little-used Fortress, Radar, Drone, Phase Sniper; rerun World 4 once (Flamethrower x0.8)
     - [ ] Mr. Scott reruns Size Check and Power Plan Worlds 5 to 8; a Sonnet chat reviews Copy results
     - [ ] Fix the paper splash credit for slow shells (power_model.py); give the Harpoon its own job or cut it (Opus). Worlds 5 to 8 shell size check done Dec 5 (lab-w5-8 report)
@@ -178,7 +178,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Opus: word plan for W3-L4 to W8-L5 (Dec 6): docs/WORD-PLAN.md and docs/word-plan.json. Every pool 0 flags in check_decodable.py --plan and word_check.py. Includes heart words and verb and noun banks per world
 - [ ] Balance Lab rule for battle orders, Seals and scout reports before W3-L5 is balanced: count each as a fixed number of word reads (crystals only)
 - [x] Sonnet: W3-L4 word-list prompt from docs/WORD-PLAN.md (Dec 6): S-101 (rules, speech, Spanish for the new endings) and S-102 (words, clips, level), list checked by tools/studio-tests/w3l4_list.py
-- [ ] Mr. Scott runs S-101 (any time), then S-102 once the Power Plan allows new levels; a Sonnet chat tests both
+- [x] Mr. Scott runs S-101 (any time), then S-102 once the Power Plan allows new levels; a Sonnet chat tests both (both run Dec 6; Opus tested them in Test 51: passed, three follow-ups)
+- [ ] Mr. Scott runs S-103 (blank and blink speech fix), S-104 (Forge hint names) and S-105 (drop length), then syncs once; a Sonnet chat tests them
 - [ ] Sonnet: W3-L5 word-list prompt from docs/WORD-PLAN.md
 - [ ] Opus, later: write the battle orders, scout reports and Rift Seal passages from the verb and noun banks
 

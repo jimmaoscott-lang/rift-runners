@@ -23,9 +23,138 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-103: Start blends: stop failing blank and blink when read right
+
+Status: ready (batch S-103 to S-105; run first)
+Goes with: Test 51 problem 1
+
+Why: AI Studio's S-102 benchmark showed blank passing in only 1 of 4 voices, blink in 2 of 4 and the rune freng in 2 of 4, even though the rest of each word scored 92 to 100. The start-blend check fails any bl, cl, fr and similar blend when Azure's top guess for the first letter is the l or r that comes right after it, unless that letter scores 99. In blank the b and l run together, so Azure often guesses l for the b. A student who reads blank right is told it is wrong. This prompt first measures the scores, then lets a clean blend pass. Claude tested the rule on made-up results: blank, blink and freng pass, and lack for black, lank for blank, link for blink, back for black, bank for blank and rog for frog still miss.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-103: stop the start-blend check from failing blank, blink and freng when they are read right. Do only this task.
+
+Files to change: src/lib/speech.ts (the initial L-blend and R-blend check in scoreAzureWord only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every word list and level, every other speech check (sh, ch, th, wh, ck, ng, nk, s-blends, end blends, vowels, silent e), src/lib/audio.ts, the battle engine, src/balance/, save data, voice fits.
+
+1. Measure first. Change no code in this step. Run the multi-voice Azure benchmark (BUILD.md section 4 B, the same 4 profiles as S-102) and for every reading log: the lead consonant's score (effectiveCons[0]), Azure's top guess for the lead, the liquid's score (effectiveCons[1]) and top guess, the word accuracy, the heard text, and the outcome.
+   Correct readings: blank, blink, cling, class, clutch, black, clap, frog, grab, and the runes freng, frung, fraff, grank, grong, clitch.
+   Dropped-letter readings that must miss: lack for black, lank for blank, link for blink, lock for block, ling for cling, fog for frog, feng for freng, gab for grab.
+   Put the table in the session log.
+
+2. Set the cutoff from the table. Call it BLEND_LEAD_BLUR_FLOOR.
+   Take every dropped-letter reading where Azure's top guess for the lead was the l or r. BLEND_LEAD_BLUR_FLOOR = the highest lead score among them, plus 5, rounded to a whole number, and never below 40 or above 60. If none of them had the l or r as the top guess, use 50.
+   If any correct reading of blank, blink or freng that failed in step 1 has a lead score below BLEND_LEAD_BLUR_FLOOR, stop here: change no code, write the table and the reason in the session log, and tell Mr. Scott that Claude needs the numbers.
+
+3. Code. In scoreAzureWord, in the initial L-blend and R-blend check, the lead branch is the "else if" that tests leadSc < leadFloor, mismatchedLead and leadSwallowedByLiquid. Add a constant BLEND_LEAD_BLUR_FLOOR with the number from step 2 and a comment naming S-103. Inside that branch, before it sets digraphSwapMiss, add:
+   const leadBlurredIntoLiquid = leadSwallowedByLiquid && !heardSingleWord && liqSc >= 80 && (!liqTop || liqTop === expectedLiquid) && (w.accuracy || 0) >= 88 && leadSc >= BLEND_LEAD_BLUR_FLOOR;
+   Set digraphSwapMiss, digraphBorderlineMiss, digraphExpected, digraphHeard and digraphScore only when leadBlurredIntoLiquid is false. Change nothing else in the blend check.
+
+4. Run the benchmark from step 1 again with the change. Report in the session log: each correct reading (should now pass in at least 3 of 4 voices) and each dropped-letter reading (must still miss in all 4). If any dropped-letter reading now passes, undo step 3 and report.
+
+5. Must keep working: speech checking for every word in Worlds 1 to 3 (the saved Azure results in tools/studio-tests/mic-fixtures in jimmaoscott-lang/rift-runners must score exactly the same), tap mode, Spanish supports, voice fits and Voice Check, rift locks, saved progress, the Balance Lab and Builder Mode.
+
+6. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-103: start blend check no longer fails a clean blend where Azure hears the first letter as the l or r (blank, blink, freng)." In BUILD.md section 4 C add one line: "Start blends: when Azure's top guess for the first letter is the l or r after it, the reading still passes if the l or r is clean (80 or more), the word scores 88 or more, Azure did not hear the dropped-letter word, and the first letter scores at least BLEND_LEAD_BLUR_FLOOR (S-103)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The session log shows the measurement table, the cutoff chosen, and the after results: blank, blink and freng pass in at least 3 of 4 voices, and every dropped-letter reading still misses.
+3. Play a World 2 blend level for a minute: words read right still pass.
+
+CLAUDE TESTS AFTER:
+- Diff touches only speech.ts (blend check), BUILD.md and the session log.
+- tools/studio-tests/mic_replay.mts on all fixtures, three modes: identical to Test 51.
+- Made-up results: blank, blink and freng with a blurred lead above the cutoff pass; lack, lank, link, back, bank and rog still miss (tools/studio-tests/s103_trial.mts).
+- Read the measurement table and check the cutoff math.
+
+---
+
+## S-104: Forge hint shows the sound students see, never an internal name
+
+Status: ready (batch S-103 to S-105; run second)
+Goes with: Test 51 problem 3
+
+Why: after a miss on hill, cliff or moss the Forge says 'Look at the "floss" sound, then try again.' "floss" is the code's name for double letters, and students have never seen it. desk and mist would show "sk_end" and "st_end". The hint should name the letters on the highlighted tile (ll, ff, ss, sk, st), the same letters the tile shows.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-104: make the Forge's try-again hints name the letters students see. Do only this task.
+
+Files to change: src/components/RuneForgePanel.tsx (the two try-again hint lines only), docs/SESSION-LOG.md.
+Leave alone: every word list and level, src/lib/speech.ts, src/lib/audio.ts, src/data/level1.ts, the rule cards, Spanish supports, the battle engine, src/balance/, save data.
+
+1. In RuneForgePanel.tsx add a small helper next to getWordPattern:
+   function hintSoundName(entry: WordEntry, pat: string): string {
+     if (pat === 'floss' || pat.endsWith('_end')) {
+       const tile = entry.tiles && typeof entry.targetTileIdx === 'number' ? entry.tiles[entry.targetTileIdx] : undefined;
+       return tile || getPatternRule(pat as PatternKey).shortLabel;
+     }
+     return pat;
+   }
+2. Use it in the two hint lines, so they read:
+   `Look at the "${hintSoundName(cur, pat)}" sound, then try again.`
+   `Let's check the "${hintSoundName(cur, pat)}" sound, then read it again.`
+   Keep the pat.length > 1 test and the vowel lines exactly as they are. Every other pattern (sh, ch, bl, nd, a_e, ng, nk, tch, lp, ft, xt and the rest) shows exactly what it shows today.
+
+3. Must keep working: the rule card after a miss, tile sounds, speech checking, tap mode, Spanish supports, rift locks, saved progress.
+
+4. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-104: Forge try-again hints show the tile letters (ll, ff, ss, sk, st) instead of floss, sk_end and st_end."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Teacher Mode, Unlock All Levels, Mistveil Gorge. Tap a wrong choice on hill: the hint says 'Look at the "ll" sound, then try again.'
+3. In Skyreach Bridge, miss a word on purpose: the hint reads the same as before (for example "u_e").
+
+CLAUDE TESTS AFTER:
+- Diff touches only the two hint lines, the helper and the session log.
+- Browser: misses on hill (ll), cliff (ff), moss (ss), desk (sk), mist (st), match (tch) and cube (u_e) show those names.
+
+---
+
+## S-105: Drop "length" from Mistveil Gorge
+
+Status: ready (batch S-103 to S-105; run last, then sync)
+Goes with: Test 51 problem 2
+
+Why: Azure's dictionary accepts "lenth" as a way to say length, so the game cannot tell length from lenth in speak mode, and "lenth" is a tap choice students are told is wrong. Many speakers, including many in the Gulf South, say "lenth." Claude's call: drop the word. The -ng lock keeps 12 words, more than its 9 reads. The length clips stay in the sprite, unused.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-105: remove the word length from World 3 Level 4 (Mistveil Gorge). Do only this task.
+
+Files to change: src/data/level1.ts (the length row in W3_L4_REAL_WORDS only), BUILD.md, docs/DESIGN.md, docs/SESSION-LOG.md.
+Leave alone: every other word, rune and choice, the audio files and manifests (keep the length and lenth clips), src/data/ellSpanish.ts, src/lib/speech.ts, every other level, the battle engine, src/balance/, save data.
+
+1. Delete the one W3_L4_REAL_WORDS entry whose w is 'length'. Change nothing else in the list.
+
+2. In BUILD.md, Mr. Scott's decisions, add one line: "length was dropped from World 3 Level 4 (Claude, Dec 6, S-105): Azure accepts lenth for it, and many students say it that way. Mistveil Gorge has 62 real words; the -ng lock has 12."
+   In docs/DESIGN.md, in the World 3 Level 4 row, change the word count to 62 real words (12 ng).
+
+3. Must keep working: every other Mistveil Gorge word, the four locks, tile sounds, rule cards, speech checking, tap mode, Spanish supports, saved progress, the Balance Lab.
+
+4. Run npm run check:audio (0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-105: length removed from Mistveil Gorge."
+
+5. This is the last prompt of the batch: remind Mr. Scott to sync to GitHub.
+```
+
+Done when (Mr. Scott checks):
+1. Lint, build and check:audio pass.
+2. Play Mistveil Gorge for a minute: length never comes up; other -ng words do.
+3. Synced to GitHub (once, for S-103 to S-105).
+
+CLAUDE TESTS AFTER:
+- Dump the words: W3-L4 has 62 real words and no length; everything else matches w3l4_list.py (length removed there too); word_check.py 0 flags.
+
+---
+
 ## S-102: Mistveil Gorge words and clips (World 3 Level 4, ng nk tch and double letters)
 
-Status: ready, on hold (run only after S-101, and only when Mr. Scott says the Power Plan lets new levels start)
+Status: tested (Test 51, Dec 6; built and synced as Studio 280360f). Follow-ups: S-103 to S-105
 Goes with: CHECKLIST "W3-L4 Mistveil Gorge"; docs/WORD-PLAN.md "W3-L4"; DESIGN.md "World 3 Level 4"
 
 Why: the word list for World 3 Level 4. Claude chose and checked it (tools/studio-tests/w3l4_list.py: 0 flags in word_check.py, planned-level mode). The level is short versus long: the locks are short vowel endings (ng, nk, tch, and ff ll ss), the other end blends and six silent e words come back as review with no lock, and each silent e word's tap choice is its short partner (hope: hop) so the contrast is heard. This prompt adds the words, the new clips and the level. The level borrows the Skyreach Bridge map, waves and creatures for now so the words can be heard and played. Its own map, the Sentinel Lens, the Mist Stalker (camo) and the Avalanche Ram come in later prompts, before any student reaches it.
@@ -200,7 +329,7 @@ CLAUDE TESTS AFTER:
 
 ## S-101: Teach the game the Mistveil Gorge endings (ng, nk, tch, double letters, end blends)
 
-Status: ready
+Status: tested (Test 51, Dec 6; Studio 11be3a6)
 Goes with: CHECKLIST "W3-L4 Mistveil Gorge"; docs/WORD-PLAN.md "W3-L4"; S-102 comes right after
 
 Why: Mistveil Gorge teaches the endings ng (sing), nk (think), tch (match) and the doubled endings ff, ll, ss (still), with the end blends lp, ft, xt, sk and st as review. The game has rule cards, sounds and speech checks for none of them. Today a student who says "sin" for "sing" would pass. This prompt changes code only. The words, clips and level come in S-102. Nothing a student sees in an existing level changes.

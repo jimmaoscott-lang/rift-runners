@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 6, 2026 (S-100 run reviewed; fix round 3 next). Keep this to one page. Replace old facts instead of adding to them.
+Updated December 6, 2026 (S-101 and S-102 tested; S-103 to S-105 ready; fix round 3 after Dec 9). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -8,6 +8,7 @@ Updated December 6, 2026 (S-100 run reviewed; fix round 3 next). Keep this to on
 - The title page shows wins by difficulty (E N H EX badges).
 
 ## Latest news
+- Dec 6 (Test 51): S-101 and S-102 were run and synced (Studio 280360f) and passed: Mistveil Gorge (W3-L4) is playable on the borrowed Skyreach Bridge map, and its list matches Claude's word for word. Three follow-ups written: S-103 (blank and blink fail when read right; start-blend speech fix), S-104 (Forge hint says "floss" and "sk_end"), S-105 (drop length; Azure accepts lenth). S-102 was marked on hold for the Power Plan; Hayden is checking with Mr. Scott.
 - Dec 6: W3-L4 Mistveil Gorge word-list prompts written (docs/STUDIO-PROMPTS.md): S-101 teaches the game ng, nk, tch, double letters and the end blends (code only, can run any time); S-102 adds the words, 163 clips and the level on the borrowed Skyreach Bridge map (on hold until the Power Plan allows new levels). Word list checked: 0 flags.
 - Dec 6: Word plan done for W3-L4 to W8-L5 (docs/WORD-PLAN.md): locks, rune share, pool sizes, about 60 real words and 18 to 25 runes per level, Spanish swap tap sets, heart words and verb and noun banks per world. Every pool shows 0 flags in check_decodable.py --plan and word_check.py (both checkers now read Worlds 4 to 8 patterns). Leftover World 2 patterns placed in W3-L4 and W3-L5.
 - Dec 6: Mr. Scott decided the fluency and comprehension checks: battle orders pay crystals plus cosmetics; the Rift Seal is the boss level's final read, grows from about 40 to 150 words, has no battle effect and a Teacher length setting; scout reports grow from 1 to 4 sentences with one question whose type rotates by world. None of them change the battle, so balance models stay as they are.
@@ -27,6 +28,7 @@ Updated December 6, 2026 (S-100 run reviewed; fix round 3 next). Keep this to on
 - Dec 3: the S-71 robot rule shifted older Lab numbers (Claude's wording). Fix: S-72. W3-L3 waves designed on the robot: S-73.
 
 ## Do next
+00. **Mr. Scott runs S-103, S-104, S-105** (in order, sync once after S-105). A Sonnet chat tests them. Mr. Scott also listens to a few new Mistveil Gorge clips (sing, think, match, hill, off) and tries blank and blink on a real mic after S-103.
 0. **Now (Dec 5):** Fix round 2 decided and tested on scratch (docs/balance-sweeps/2026-12-05-fix-round-2.md): Rail takes the physical resist, Flamethrower x0.8, Nova back, Photon Spire x0.8, Starfall x0.857, W8-L3 wave cut, control run and 8 seeds for the Hard alarm. Fixed W7-L1 Rail, W7-L3 Flame, W8-L3 ramp and Starfall, W8-L5 Rail; W8-L2 borderline; W7-L1 Chrono still open. **Mr. Scott runs S-100 (sync now).** S-100 synced and checked; Sonnet reviewed the full run (Dec 6, docs/balance-sweeps/2026-12-06-lab-w5-8-s100-review.md): ramp 18 of 20 green on Hard and Expert (misses are noisy tuning), rule 3 Hard fails W8-L1 Photon Cannon, W8-L4 Nova, W7-L1 Chrono, W8-L2 Photon Spire (on the line), Expert passes 20 of 20. **Next: Opus, fix round 3** (8-seed tune, second answers for the World 8 true damage towers, Chrono, then rerun Worlds 5 to 8 and World 4). Dec 6: Opus verdict: Expert and ramp are close enough; must fix W8-L1 Photon Cannon (33 gap), W8-L4 Nova (23 gap) and the 4-seed tuner; W8-L2 Spire and W7-L1 Chrono are watch items (recheck after the tuner fix). Mr. Scott chose to wait on fix round 3 until after his credit reset (Wed Dec 9). It only touches World 7 and 8 towers and the robot, so lower-level Studio work can go ahead.
 1. Done: Mr. Scott played Expert after S-88 (notes in docs/BOT-FIX-PLAN.md): W3 won first try twice with 3 Rails; W2 and W1 about 3 tries.
 2. Done: S-89 synced (c997ad9). Mr. Scott still won all three World 3 Expert levels first try (20/20, 20/20, 18/20), all with 3 Rails. Robot test: Piercing Rail carries every Rail-era Expert level (docs/balance-sweeps/2026-12-04-step8-rail.md). Step 8 (Rail) now comes before the rest of step 7. Waiting on Mr. Scott: when Piercing Rail unlocks.
