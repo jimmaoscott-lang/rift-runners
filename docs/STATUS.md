@@ -21,9 +21,9 @@ Updated December 6, 2026 (late): eight prompts are waiting with prewritten, test
    - S-112, then S-113, then sync (finishes Lab speed Batch B).
    - S-123 (Level Report buttons), S-119 (boss level code). Sync with the next item.
    - S-120 (boss level words and 115 clips; Sync now).
-   - S-121, then S-122 (IT Stage 1), then sync. After S-121 the mic is off until you turn Tap only mode off in Settings, Teacher Tools, on each device where you test the mic.
+   - S-121, then S-122 (IT Stage 1), then sync.
    - S-124 (Lab rule) only after a Claude session has tested S-112 and S-113.
-2. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode ON by default; no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up (4, 5, then every gap); Level Report rows stay as built. S-121 and S-122 are ready to run, any time, S-121 first.
+2. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default (the mic stays on; a teacher turns it off if IT asks); no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up (4, 5, then every gap); Level Report rows stay as built. S-121 and S-122 are ready to run, any time, S-121 first.
 3. **Next Claude session (Sonnet):** pull the Studio and test whatever was synced against each prompt's Done when list and the files in `studio-code/`.
 4. **After Wed Dec 9 (Opus):** fix round 3 (8-seed tune, W8-L1 Photon Cannon, W8-L4 Nova, World 8 second answers, Chrono), after S-124 so nothing is tuned twice.
 5. **Mr. Scott by hand, no AI Studio needed:** play The Silver Crown; listen to Slow blend on place and kind; say "odd" for "old" on the mic; at 125% zoom win Level 1 and look for the Next button; email IT if not sent.

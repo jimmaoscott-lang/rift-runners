@@ -334,7 +334,7 @@ Batch order and sync: run S-121, then S-122, then sync to GitHub once (both are 
 
 ## S-121: Stage 1 setting "Tap only mode (no microphone)"
 
-Status: ready (Mr. Scott confirmed Dec 6: Tap only mode is ON by default on every device). Decisions list: docs/IT-STAGE1-CHECK.md
+Status: hold. Mr. Scott changed the default to OFF (Dec 6, later); Claude is retesting the prewritten code. Do not run until this line says ready.
 Goes with: docs/IT-PROPOSAL.md "Owed before Stage 1", item 1 (and item 5, the live address check)
 Prewritten code: yes (tested on Studio 82d82d1). Folder: `studio-code/S-121/` in this repo. Its README says what each file is and what Claude tested.
 
