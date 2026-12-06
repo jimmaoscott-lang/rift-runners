@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Opus): Test 61, Mr. Scott's mic test on 82d82d1; S-125 written
+
+- Mr. Scott ran this session. He attached his mic test download from the rebuilt page (294 tries on 82d82d1, many blends) and said the older-build tries in the file are mostly fixed already.
+- Replayed every try through the game's scoreAzureWord (matched the game every time). The game was wrong on 32 marked tries plus one unmarked jetch. Causes and ranking in Test 61. Saved the file as mic-fixtures/2026-12-06.json.
+- Claude's speech calls (DESIGN.md section 18): first consonant swap limit 45 (was 60); ch, sh and tch pass when Azure's own first guess is right at 90 or more; x misses when its k is missing; veng and freng tap only. Kept as decided: the vowel-after-j exemption (jab/job, jitch) and s equal to z (zess/sess). Tried and dropped: making the j exemption need the right vowel in the top two (broke correct "jut") and the vowel swap check for runes (no effect on the data).
+- Wrote S-125 with prewritten code (studio-code/S-125). On a scratch copy of 82d82d1: 454 to 462 right of 483 marked tries; older fixtures identical in three modes; 92 start-blend readings unchanged; lint and build pass; applies after every waiting prompt.
+- New tools: mic_eval.mts (scores all marked tries), s125_speech.mts (37 cases, 0 problems).
+- Found: Azure returned 429 for over a minute at about 5 tries a minute, and the page fell back to Chrome, which cannot judge runes. Added a CHECKLIST item to check the Azure plan before a full class uses speak mode.
+- Not done: nothing heard; the speech worker cannot be reached from Claude's computer.
+
+---
+
 ## December 6, 2026 (Opus): mic test page rebuilt from Studio 82d82d1
 
 - Mr. Scott ran this session.

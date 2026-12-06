@@ -4,6 +4,42 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 61: Mr. Scott's real mic test on 82d82d1 (December 6, 2026, Opus)
+
+Source: Mr. Scott's export from the mic test page built on Studio 82d82d1, real mic and real Azure on his computer (saved as `tools/studio-tests/mic-fixtures/2026-12-06.json`). 294 tries on 82d82d1 across W1-L4, W1-L5, W2-L1 to W2-L3, W3-L3 to W3-L5. The 91 older tries in the same file (build 8656304, Dec 1) were used only as extra checks. Claude replayed every try through the game's own `scoreAzureWord` in Node; the replay matched the game's call on every Azure try. Marks mean "the game's call was right".
+
+**The game was wrong on 32 marked tries (27 correct readings missed, 5 misreads passed), plus one unmarked jetch.**
+
+| Group | Tries | Why, from the Azure sound scores | What happens |
+|---|---|---|---|
+| Test page only: Azure busy | freng 4, veng 2 | Azure said "too many requests" (429) at 22:40 and again at 22:41. The page fell back to Chrome, which cannot judge made-up words, and Chrome heard other speech in the room ("Potential European UK"). | Not a game bug: the game makes runes tap only while Azure is paused. But see problem 5. |
+| Test page only: tap-only words | baf 3, theng 2 | The page lets you speak words the game keeps tap only. | No change. |
+| First sound clipped | peg, bike, vodge | First consonant 50, 54 and 55, with a neighbor sound first (h, m, l). Real first-sound misreads in every saved test scored 0 to 3. | **Fixed by S-125.** |
+| tch | jetch 4 (+1 unmarked) | tch scored 66, 66, 66, 46 while Azure's own first guess was tch at 92 to 100. | **Fixed by S-125.** |
+| ng after short e | veng 2 | ng 22 and 3, Azure heard n at 96 to 99. theng (already tap only) the same. | **S-125 makes veng and freng tap only.** |
+| x | "nest" for next 2 (passed) | k 46 and 63, and Azure's guesses for that sound were e and s, no k. | **Fixed by S-125.** |
+| Vowel after j | "job" for jab 2 (passed) | a scored 60 and 79 with Azure's first vowel guess o at 100, but the vowel after j is exempt from the swap check (Nov 30 rule). | Known limit; not changed (problem 6). |
+| s and z | "sess" for zess (passed) | s and z count as the same sound (recorded decision). | Not changed. |
+| Watch only | pin, chib, chot 2, moth, thab, grip | pin: broken capture (completeness 0, everything low). chib: last b heard as m (36). chot: Azure looks up "chott" as "shott" (once), last t heard as p 49 (once). moth: th heard as t (49). thab: first sound heard as a vowel. grip: g swallowed into the r (50, under the 92 start-blend limit). | One try each; no change yet. |
+
+**Compared with the saved fixtures (Nov 30, Dec 1, Dec 1b; 150 readings).** The same first-sound weakness shows there: correct "fan", "fun", "dig" and "mep" had first sounds of 28 to 57, and misreads like "lit" for hit (46), "pit" for fit (64), "bed" for fed (64) and "wed" for bed already pass, because Azure often scores a real first-sound swap high. So lowering the first-sound limit to 45 loses no catch the game was making. No saved fixture has a tch, x or ng word, which is why these never showed before. The saved "jut" read right is the one reading the j exemption protects.
+
+**Ranked problems**
+
+1. **jetch fails when read right, every time** (high confidence; 5 of 5 tries). Students reading the tch runes correctly lose the word. Fix: S-125.
+2. **First sound clipped turns a correct word into a miss** (high confidence on the cause, from the scores; 3 tries today, the same pattern in older fixtures). Affects any word in any world. Fix: S-125.
+3. **"nest" passes for "next"** (high confidence; 2 of 2). The xt lock in Mistveil Gorge does not check the k. Fix: S-125.
+4. **veng cannot pass when read right** (high confidence for Mr. Scott's voice; 2 of 2, and theng the same). freng had no Azure try today; Claude makes it tap only for the same spelling and the same sound. Fix: S-125.
+5. **Azure refused checks (429) for more than a minute at about 5 tries a minute** (medium confidence on the cause). Network timeouts also hit lock and dock at 22:27 to 22:28. A class of 25 sends far more than 5 tries a minute, so if this is the Azure free tier's limit, most speak tries in a full class will fall back to Chrome (real words) or tap (runes). Not a speech rule; needs a check of the Azure plan before classroom use (CHECKLIST).
+6. **"job" passes for "jab", and "jitch" will pass for "jetch" after S-125** (medium confidence). Both come from the Nov 30 rule that skips the vowel check after j, ch, sh and y. Saved data: it saves 1 correct reading (jut) and lets 3 misreads through. Too little to change the rule. Mr. Scott: 5 correct tries each of jut, jab, jog, chop, shut, shop, and 2 planted vowel misreads of each, on the mic test page.
+7. Watch: grip, moth, chib, chot, thab (one try each).
+
+**S-125 on a scratch copy (all marked tries, tap-only words left out, 483 tries):** plain mode 454 right, 16 missed, 13 passed before; 462, 9, 12 after. Grace and Spanish improve the same way. Older fixtures: every outcome identical in three modes. 92 start-blend readings: 90 of 92, 0 dropped-letter passes, as before. Lint and build pass.
+
+**Not tested here:** nothing was heard; Claude's computer cannot reach the speech worker. After S-125 is synced, Mr. Scott checks by hand on the rebuilt mic test page: peg, bike, vodge, jetch, next and "nest" for next.
+
+---
+
 ## Test 60: S-90 to S-92 tested (Level Report), S-111 checked, new golden plans (December 6, 2026, Sonnet)
 
 Studio 82d82d1 (the Level Report is in 0b59a4f and dccbb86; S-111 is 82d82d1, last tested commit 1ebcb62). Lint and build were done on the Studio folder before this test. Read only; nothing in the Studio was changed. Played the built `dist` served under `/rift-runners-studio/` in headless Chrome at 1366 x 768 and 1093 x 614 (a Chromebook at 125% zoom). Headless Chrome cannot hear audio, use a real mic or reach the speech worker, so nothing below says anything about sound.

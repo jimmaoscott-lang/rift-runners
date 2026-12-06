@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 6, 2026 (late): eight prompts are waiting with prewritten, tested code; Test 60 passed. Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 6, 2026 (night): nine prompts are waiting with prewritten, tested code; Test 61 (Mr. Scott's mic test) done. Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -9,6 +9,7 @@ Updated December 6, 2026 (late): eight prompts are waiting with prewritten, test
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 6 (night, Test 61): Mr. Scott's real mic test on 82d82d1 (294 tries). The game was wrong on 32 marked tries. Fixable speech causes: first sound clipped (peg, bike, vodge), tch scored low while Azure's own guess was right (jetch, 5 tries), ng after short e heard as n (veng), and no check on the k in x ("nest" passed for next). Fix S-125 written with prewritten code. 11 of the 32 were test page only (Azure busy, tap-only words). Azure said "too many requests" for over a minute at about 5 tries a minute: check before a full class uses speak mode.
 - Dec 6 (late): Mr. Scott decided Claude prewrites and tests logic and data code, stores it in `studio-code/` in this repo, and AI Studio copies it when a prompt says so. AI Studio keeps everything a student sees. Rules: `studio-code/README.md`.
 - Dec 6 (Test 60): the Level Report (S-90 to S-92) passed. One problem: after a win at 1093 x 614 the Next button is below the screen (fix S-123). S-111 passed with the same Power Plan numbers. New golden plan set saved for 82d82d1 (120 plans).
 - Dec 6: prompts written this session: S-119 and S-120 (World 3 boss level words, draft name Stormspire Keep, 61 words, 23 runes, 0 flags), S-121 and S-122 (IT Stage 1: tap only setting, safer teacher code), S-123 (Level Report buttons), S-124 (Lab rule for battle orders, scout reports and Rift Seals). S-112 and S-113 were rewritten to use prewritten code.
@@ -23,15 +24,16 @@ Updated December 6, 2026 (late): eight prompts are waiting with prewritten, test
    - S-120 (boss level words and 115 clips; Sync now).
    - S-121, then S-122 (IT Stage 1), then sync.
    - S-124 (Lab rule) only after a Claude session has tested S-112 and S-113.
+   - S-125 (speech fixes from the mic test) any time; sync with the next batch.
 2. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default (the mic stays on; a teacher turns it off if IT asks); no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up (4, 5, then every gap); Level Report rows stay as built. S-121 and S-122 are ready to run, any time, S-121 first.
 3. **Next Claude session (Sonnet):** pull the Studio and test whatever was synced against each prompt's Done when list and the files in `studio-code/`.
 4. **After Wed Dec 9 (Opus):** fix round 3 (8-seed tune, W8-L1 Photon Cannon, W8-L4 Nova, World 8 second answers, Chrono), after S-124 so nothing is tuned twice.
-5. **Mr. Scott by hand, no AI Studio needed:** play The Silver Crown; listen to Slow blend on place and kind; say "odd" for "old" on the mic; at 125% zoom win Level 1 and look for the Next button; email IT if not sent.
+5. **Mr. Scott by hand, no AI Studio needed:** on the mic test page, 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each (for the vowel-after-j rule); play The Silver Crown; listen to Slow blend on place and kind; say "odd" for "old" on the mic; at 125% zoom win Level 1 and look for the Next button; email IT if not sent.
 
 ## Waiting or on hold
 - S-118 (music off) on hold. Expert hero power on hold. S-93 (save report, look only) any time.
 - Power Plan: steps 2 (round 3 leftovers) to 6 still open; new maps, towers and creatures for W3-L4, W3-L5 and the boss wait for the plan to lock.
-- Watch items: grong on the mic; the 92 start-blend limit; grace mode swapped first letter; Slow and Stop rows ranking above Kills on the Level Report.
+- Watch items: grong on the mic; grip, moth, chib, chot and thab (Test 61); "job" passes for jab (vowel after j); the 92 start-blend limit; grace mode swapped first letter; Slow and Stop rows ranking above Kills on the Level Report.
 - Before release: remove Builder Mode and the dials.
 
 ## Separate project

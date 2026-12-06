@@ -1,0 +1,69 @@
+EDITS FOR src/lib/speech.ts  (4 edits)
+Written and tested by Claude on Studio commit 82d82d1. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 737; top of file, after BLEND_LEAD_SWALLOW_FLOOR) =====
+----- FIND this exact text (it appears once; keep every space) -----
+const BLEND_LEAD_SWALLOW_FLOOR = 92;
+----- REPLACE it with this exact text -----
+const BLEND_LEAD_SWALLOW_FLOOR = 92;
+// S-125 (Claude, Dec 6, from Mr. Scott's 82d82d1 mic test).
+const ONSET_SWAP_MAX = 45; // first consonant of the word counts as swapped only under this score
+const SH_CH_OWN_FIRST_MIN = 90; // ch, sh or tch passes when Azure's first guess is that sound at this score or more...
+const SH_CH_OWN_FIRST_FLOOR = 40; // ...and the sound itself scored at least this
+const X_K_MIN = 70; // the k in x fails under this score when Azure did not guess k or g at all
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 1035; inside scoreAzureWord, the sh and ch check) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const swapFloor = dgGrace ? 78 : 82;
+          if (sc < baseFloor || (swappedWithNeighbor && sc < swapFloor)) {
+----- REPLACE it with this exact text -----
+          const swapFloor = dgGrace ? 78 : 82;
+          // S-125: Azure's own first guess is the right sound at 90 or more (jetch: tʃ 66 but tʃ 93 first).
+          const ownSoundFirst = topC === expected && ((cp.best?.[0]?.score) || 0) >= SH_CH_OWN_FIRST_MIN && sc >= SH_CH_OWN_FIRST_FLOOR;
+          if (!ownSoundFirst && (sc < baseFloor || (swappedWithNeighbor && sc < swapFloor))) {
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 1637; inside scoreAzureWord, just before the consonant average) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const avg = effectiveCons.length
+----- REPLACE it with this exact text -----
+  // S-125: x says k + s. A missing k (under 70 and not in Azure's guesses at all, nest for next) is a consonant miss.
+  let xKMissing: { want: string; heard: string; score: number } | null = null;
+  if (targetLower.includes('x')) {
+    for (let ci = 0; ci < consPh.length - 1; ci++) {
+      const kp = consPh[ci];
+      if (kp.p !== 'k' || consPh[ci + 1].p !== 's') continue;
+      const kBest = Array.isArray(kp.best) ? kp.best.map((b) => b.p) : [];
+      if ((effectiveCons[ci] ?? 0) < X_K_MIN && !kBest.includes('k') && !kBest.includes('g')) {
+        xKMissing = { want: 'k', heard: 's', score: Math.round(kp.score || 0) };
+        digraphDetail += `, x k ${Math.round(kp.score || 0)} (missing)`;
+      }
+      break;
+    }
+  }
+
+  const avg = effectiveCons.length
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 1692; inside scoreAzureWord, the consonant swap loop) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if ((t1.score || 0) >= 85 && (cp.score || 0) < 60 && !(selfInList && (selfInList.score || 0) >= 60)) {
+      consSwap = { want: cp.p, heard: t1.p, score: Math.round(cp.score || 0) };
+      break;
+    }
+  }
+----- REPLACE it with this exact text -----
+    // S-125: Azure scores the first sound low when the mic clips the start; the word's first consonant needs under 45 to count as a swap.
+    const swapLimit = ci === 0 && vi > 0 ? ONSET_SWAP_MAX : 60;
+    if ((t1.score || 0) >= 85 && (cp.score || 0) < swapLimit && !(selfInList && (selfInList.score || 0) >= 60)) {
+      consSwap = { want: cp.p, heard: t1.p, score: Math.round(cp.score || 0) };
+      break;
+    }
+  }
+  if (!consSwap && xKMissing) consSwap = xKMissing;
+----- END EDIT -----
+
