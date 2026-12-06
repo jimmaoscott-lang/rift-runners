@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-103: Start blends: stop failing blank and blink when read right
 
-Status: ready (batch S-103 to S-105; run first)
+Status: stopped at step 2, no code changed (Dec 6). The first-letter scores overlap: lack read for black scored 88 on the b with l heard, while a correct teen blink scored 57, and blink and freng failed with top guesses other than l or r. Do not run again. Claude writes a new S-103 from the full table in the Studio session log after the next sync
 Goes with: Test 51 problem 1
 
 Why: AI Studio's S-102 benchmark showed blank passing in only 1 of 4 voices, blink in 2 of 4 and the rune freng in 2 of 4, even though the rest of each word scored 92 to 100. The start-blend check fails any bl, cl, fr and similar blend when Azure's top guess for the first letter is the l or r that comes right after it, unless that letter scores 99. In blank the b and l run together, so Azure often guesses l for the b. A student who reads blank right is told it is wrong. This prompt first measures the scores, then lets a clean blend pass. Claude tested the rule on made-up results: blank, blink and freng pass, and lack for black, lank for blank, link for blink, back for black, bank for blank and rog for frog still miss.
@@ -73,7 +73,7 @@ CLAUDE TESTS AFTER:
 
 ## S-104: Forge hint shows the sound students see, never an internal name
 
-Status: ready (batch S-103 to S-105; run second)
+Status: ready (run before S-105; S-103 is on hold)
 Goes with: Test 51 problem 3
 
 Why: after a miss on hill, cliff or moss the Forge says 'Look at the "floss" sound, then try again.' "floss" is the code's name for double letters, and students have never seen it. desk and mist would show "sk_end" and "st_end". The hint should name the letters on the highlighted tile (ll, ff, ss, sk, st), the same letters the tile shows.
@@ -117,7 +117,7 @@ CLAUDE TESTS AFTER:
 
 ## S-105: Drop "length" from Mistveil Gorge
 
-Status: ready (batch S-103 to S-105; run last, then sync)
+Status: ready (run after S-104, then sync)
 Goes with: Test 51 problem 2
 
 Why: Azure's dictionary accepts "lenth" as a way to say length, so the game cannot tell length from lenth in speak mode, and "lenth" is a tap choice students are told is wrong. Many speakers, including many in the Gulf South, say "lenth." Claude's call: drop the word. The -ng lock keeps 12 words, more than its 9 reads. The length clips stay in the sprite, unused.
