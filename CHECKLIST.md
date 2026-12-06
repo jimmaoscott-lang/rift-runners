@@ -139,6 +139,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Later, maybe: painted world map per world (mockups/World-map-mockup.png), reading the same save data as S-67; needs one Gemini map painting per world
 
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")
+- [ ] IT proposal (docs/IT-PROPOSAL.md, Dec 6): before it goes to IT, a teacher-locked Stage 1 setting (speak buttons hidden, no speech worker check), a changeable teacher lock code, Mr. Scott's call on the Chrome backup engine, and a live browser check of the addresses
+- [ ] Dashboards (plan in docs/IT-PROPOSAL.md, Dec 6): on-device teacher report first, then Google Sheet reports and an admin totals sheet once the district approves
 - [ ] Teacher report with a simple progress graph (Copy Teacher Note already exists; check it against the IEP note format)
 - [ ] Creature intel cards that fade audio by world (ARSENAL.md). Mr. Scott asked Dec 1 for an Intel button beside Loadout with a card per creature: prompts S-34 (button and cards) and S-35 (teacher read-aloud setting) built and synced Dec 1 (543f682, feddb6c). S-34 passed Mr. Scott's check (Dec 2). S-35 setting works, but Read all used the robot voice: no recorded clips. S-37 written to record the 13 card lines in Leda.
 - [ ] Still to come: scout-then-card pop-up after a new creature's first wave, Bestiary in the pause menu, tools/check_intel.py

@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Fable): IT proposal, dashboard plan, school sign-in option
+
+- Mr. Scott ran this session.
+- Planned the teacher and admin dashboards from DESIGN.md sections 11 and 12 (the admin view is new; no doc had one).
+- Wrote the IT proposal as a Claude doc: https://claude.ai/artifact/FAqd9Pu8RVHYaUwEzhrT2H. Three stages (tap mode, read aloud, reports), FERPA and COPPA sections, open questions for IT.
+- Mr. Scott's decisions: offer school Google sign-in to IT as a Stage 3 option; the developer retains all rights to the program.
+- Read the Sonnet session's code check and corrected the proposal to match: fonts are Cinzel and JetBrains Mono; speak buttons are offered today; the speech worker is contacted on every load; the teacher lock's starting code is public.
+- Filled in `docs/IT-PROPOSAL.md` (proposal summary, dashboard plan, sign-in option, what is owed before Stage 1).
+- Not done: no Studio prompts written; no law or vendor terms looked up; nothing tested in a browser.
+
+---
+
 ## December 6, 2026 (Sonnet): Studio check against the IT proposal
 
 - Mr. Scott ran this session.

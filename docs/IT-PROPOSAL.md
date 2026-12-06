@@ -4,11 +4,11 @@ Started December 6, 2026. This file holds three things for the school IT convers
 
 ## Status of the three items
 
-| Item | In this repo? | Notes |
+| Item | Where | Notes |
 |---|---|---|
-| IT proposal | Text not yet logged | The wording was not in the chat or the repo when this was started. Paste it and Claude adds it under "Proposal text" below. |
-| Dashboard plan | Text not yet logged | Same. |
-| School sign-in option | Text not yet logged | Same. |
+| IT proposal | Claude doc: https://claude.ai/artifact/FAqd9Pu8RVHYaUwEzhrT2H | Full text lives in the doc (Mr. Scott edits it there). Summary under "Proposal text" below. Updated Dec 6 with the code check findings from this file. |
+| Dashboard plan | This file, "Dashboard plan" | Planned, not built. |
+| School sign-in option | This file, "School sign-in option" | Offered to IT as a choice for Stage 3. |
 
 Related open item: CHECKLIST.md, "Mr. Scott emails IT" (the four addresses, a student login, a student Chromebook).
 
@@ -52,10 +52,42 @@ Yes.
 - The teacher lock code is a default in the public source (`teacherCode: 'rift2026'` in `DEFAULT_SETTINGS`). Anyone reading the repo can see it. Fine for keeping students out of developer tools; not a security control. Consider letting the teacher change it on first use.
 
 ## Proposal text
-(Paste here.)
+
+The full proposal is the Claude doc linked above ("Rift Runners: Proposal for IT and Student Data Privacy Review"). Summary:
+
+- **Three stages, approved one at a time.** Stage 1: tap mode, mic off, no student information leaves the Chromebook; IT unblocks `jimmaoscott-lang.github.io` and the two Google Fonts addresses. Stage 2: read aloud (voice clips to Azure through the Cloudflare worker, never kept); needs a privacy review and a parent notice or consent decision. Stage 3: reports to a Google Sheet in the district's Google Workspace.
+- **Stated plainly to IT:** the worker and Azure resource are on Mr. Scott's personal free accounts; Chrome's backup engine sends audio to Google; the teacher lock's starting code is public and is not a security control.
+- **Rights (Mr. Scott, Dec 6):** the developer retains all rights to the program; district approval transfers none.
+- **Limits:** the proposal is a design description, not legal advice. Claude did not look up current FERPA, COPPA, Texas law or vendor audio retention terms; the district privacy officer confirms those.
+
+**Owed before Stage 1 (from the code check above):**
+1. A teacher-locked Stage 1 setting: speak buttons hidden and no `/health` call to the speech worker. Needs a Studio prompt.
+2. Teacher can change the teacher lock code. Needs a Studio prompt.
+3. Mr. Scott decides: Chrome backup engine off when Azure is online, or off entirely.
+4. Optional: bundle Cinzel and JetBrains Mono in the game to drop the two font addresses.
+5. A live browser test that only the Stage 1 addresses are contacted.
 
 ## Dashboard plan
-(Paste here.)
+
+Based on `docs/DESIGN.md` sections 11 and 12 (written for the old build, never built). No admin view existed in any doc before Dec 6; the admin part is new.
+
+| Phase | What gets built | Data leaves the device? |
+|---|---|---|
+| 0 | Run S-93. List what the Studio build records today against DESIGN.md section 12.2. | No |
+| 1 | Teacher screen on the device, behind the teacher lock: one student's report with a progress graph, the IEP-style summary, print or download. Closes the checklist line "Teacher report with a simple progress graph". | No |
+| 2 | Student code entry, and a record sent to the teacher's Google Sheet at level end (Apps Script). Records wait on the device when offline. The sheet's address is typed into teacher settings, never stored in the code. | Yes, to the district's Google account only |
+| 3 | Teacher dashboard in the sheet: class overview, flags (7 days without play, stuck on one pattern), student report, date filter, scoring note on every WCPM number. | Same |
+| 4 | Admin dashboard: a second sheet with totals only by class (students active, minutes per week, levels finished, patterns mastered). No single-student rows; small groups hidden or combined. | Same |
+
+Blocked until: S-93 save check, IT unblocks the addresses, district approves a Google Sheet for progress records.
+
+Decisions still open for Mr. Scott: who the admin is and what they want to see; totals only (Claude's recommendation) or single students by code; whether other teachers will use the game.
 
 ## School sign-in option
-(Paste here.)
+
+Offered to IT in the proposal as a choice for Stage 3 (Mr. Scott, Dec 6). Stage 1 stays without sign-in.
+
+- Students sign in with their district Google account in place of a student code. IT can limit it to Brazoswood students in the Google admin console, and ideally registers the sign-in inside the district's own Google account.
+- Gains: progress follows the student across Chromebooks; no code-to-name list; the reports sheet accepts records only from signed-in district accounts.
+- Costs: the game then handles a school email (a direct identifier), so "no accounts, no names" holds for Stages 1 and 2 only; IT must approve the sign-in for student accounts; the email may go only to Google and the district sheet, never to the speech worker or either repo.
+- If IT picks sign-in, the rule "progress stays on the student's device" changes and goes on Mr. Scott's decisions list.
