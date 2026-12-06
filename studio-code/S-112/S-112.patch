@@ -1,0 +1,668 @@
+diff --git a/src/balance/labTypes.ts b/src/balance/labTypes.ts
+index 7c218e2..88c661d 100644
+--- a/src/balance/labTypes.ts
++++ b/src/balance/labTypes.ts
+@@ -14,6 +14,8 @@ import type { SizeCheckConfig, SizeCheckMapResult } from './sizeCheck';
+ import type {
+   PowerPlanRunConfig,
+   PowerPlanRunResult,
++  PowerPlanSeedJob,
++  PowerPlanSeedPart,
+ } from './powerPlanRunner';
+ 
+ export const LAB_ROBOT_VERSION = 'v2.8 (S-88, Dec 4 2026)';
+@@ -619,11 +621,20 @@ export interface LabWorkerPowerPlanRequest {
+   config: PowerPlanRunConfig;
+ }
+ 
++export interface LabWorkerPowerPlanSeedRequest {
++  type: 'run_power_plan_seed';
++  runId: number;
++  jobId: number;
++  job: PowerPlanSeedJob;
++  baseSeed: number;
++}
++
+ export type LabWorkerRequest =
+   | LabWorkerRunRequest
+   | LabWorkerTestPlansRequest
+   | LabWorkerSizeCheckRequest
+-  | LabWorkerPowerPlanRequest;
++  | LabWorkerPowerPlanRequest
++  | LabWorkerPowerPlanSeedRequest;
+ 
+ export type LabWorkerMessage =
+   | {
+@@ -726,6 +737,12 @@ export type LabWorkerMessage =
+       runId: number;
+       result: PowerPlanRunResult;
+     }
++  | {
++      type: 'power_plan_seed_done';
++      runId: number;
++      jobId: number;
++      part: PowerPlanSeedPart;
++    }
+   | {
+       type: 'error';
+       runId: number;
+diff --git a/src/balance/labWorker.ts b/src/balance/labWorker.ts
+index 392f32e..f329131 100644
+--- a/src/balance/labWorker.ts
++++ b/src/balance/labWorker.ts
+@@ -5,7 +5,7 @@
+ 
+ import { runBalanceLab } from './labRunner';
+ import { LabWorkerMessage, LabWorkerRequest } from './labTypes';
+-import { runPowerPlan } from './powerPlanRunner';
++import { computePowerPlanSeedPart, runPowerPlan } from './powerPlanRunner';
+ import { runSizeCheck } from './sizeCheck';
+ import { runTestPlans } from './testPlans';
+ 
+@@ -80,6 +80,15 @@ self.onmessage = async (event: MessageEvent<LabWorkerRequest>) => {
+         runId: req.runId,
+         result,
+       });
++    } else if (req.type === 'run_power_plan_seed') {
++      // One seed of a Power Plan pass (S-112). The part is posted exactly as computed.
++      const part = computePowerPlanSeedPart(req.job, req.baseSeed);
++      post({
++        type: 'power_plan_seed_done',
++        runId: req.runId,
++        jobId: req.jobId,
++        part,
++      });
+     }
+   } catch (err) {
+     post({
+diff --git a/src/balance/powerPlanPool.ts b/src/balance/powerPlanPool.ts
+new file mode 100644
+index 0000000..15bef9f
+--- /dev/null
++++ b/src/balance/powerPlanPool.ts
+@@ -0,0 +1,159 @@
++// A pool of Web Workers for the Power Plan (Lab only, S-112).
++// Each seed's work (computePowerPlanSeedPart) goes to the next free worker.
++// The parts always come back in the order of the seeds list, never in the order
++// the workers finish, so every number matches a single-worker run exactly.
++// Parts are posted back as they are (no rounding, no JSON text).
++
++import type { LabWorkerMessage, LabWorkerRequest } from './labTypes';
++import type {
++  PowerPlanSeedJob,
++  PowerPlanSeedPart,
++  SeedPartsFn,
++} from './powerPlanRunner';
++
++export interface PowerPlanSeedPool {
++  size: number;
++  getParts: SeedPartsFn;
++  terminate: () => void;
++}
++
++interface CallState {
++  failed: boolean;
++  onSeedDone: () => void;
++}
++
++interface PendingJob {
++  jobId: number;
++  job: PowerPlanSeedJob;
++  baseSeed: number;
++  call: CallState;
++  resolve: (part: PowerPlanSeedPart) => void;
++  reject: (err: Error) => void;
++}
++
++interface Slot {
++  worker: Worker;
++  active: PendingJob | null;
++}
++
++let nextPoolId = 1;
++
++export function createPowerPlanSeedPool(size: number): PowerPlanSeedPool {
++  const poolSize = Math.max(1, Math.floor(size) || 1);
++  const poolId = nextPoolId++;
++  const slots: Slot[] = [];
++  const queue: PendingJob[] = [];
++  let nextJobId = 1;
++  let terminated = false;
++
++  function failJob(job: PendingJob, err: Error): void {
++    job.call.failed = true;
++    job.reject(err);
++  }
++
++  function pump(): void {
++    if (terminated) return;
++    // Drop queued jobs that belong to a call that already failed.
++    for (let i = queue.length - 1; i >= 0; i--) {
++      if (queue[i].call.failed) queue.splice(i, 1);
++    }
++    while (queue.length > 0) {
++      let slot = slots.find((s) => s.active === null);
++      if (!slot && slots.length < poolSize) {
++        slot = startSlot();
++      }
++      if (!slot) return;
++      const job = queue.shift() as PendingJob;
++      slot.active = job;
++      const req: LabWorkerRequest = {
++        type: 'run_power_plan_seed',
++        runId: poolId,
++        jobId: job.jobId,
++        job: job.job,
++        baseSeed: job.baseSeed,
++      };
++      slot.worker.postMessage(req);
++    }
++  }
++
++  function startSlot(): Slot {
++    const worker = new Worker(new URL('./labWorker.ts', import.meta.url), {
++      type: 'module',
++    });
++    const slot: Slot = { worker, active: null };
++    slots.push(slot);
++
++    worker.onmessage = (event: MessageEvent<LabWorkerMessage>) => {
++      const msg = event.data;
++      if (terminated || !msg || msg.runId !== poolId) return;
++      const job = slot.active;
++      if (!job) return;
++      if (msg.type === 'power_plan_seed_done' && msg.jobId === job.jobId) {
++        slot.active = null;
++        if (!job.call.failed) {
++          job.call.onSeedDone();
++          job.resolve(msg.part);
++        }
++        pump();
++      } else if (msg.type === 'error') {
++        slot.active = null;
++        failJob(job, new Error(msg.message));
++        pump();
++      }
++    };
++
++    worker.onerror = (err) => {
++      if (terminated) return;
++      const job = slot.active;
++      slot.active = null;
++      if (job) {
++        failJob(job, new Error(err.message || 'Power Plan worker encountered an error.'));
++      }
++      pump();
++    };
++
++    return slot;
++  }
++
++  const getParts: SeedPartsFn = (job, seeds, onSeedDone) => {
++    if (terminated) return Promise.reject(new Error('stopped'));
++    const call: CallState = { failed: false, onSeedDone };
++    const promises = seeds.map(
++      (baseSeed) =>
++        new Promise<PowerPlanSeedPart>((resolve, reject) => {
++          queue.push({
++            jobId: nextJobId++,
++            job: { ...job, excludedTypes: [...job.excludedTypes] },
++            baseSeed,
++            call,
++            resolve,
++            reject,
++          });
++        })
++    );
++    pump();
++    // Promise.all keeps the order of the seeds list, whatever order the workers finish in.
++    return Promise.all(promises);
++  };
++
++  const terminate = (): void => {
++    if (terminated) return;
++    terminated = true;
++    const stopped = new Error('stopped');
++    for (const slot of slots) {
++      slot.worker.terminate();
++      if (slot.active) {
++        slot.active.call.failed = true;
++        slot.active.reject(stopped);
++        slot.active = null;
++      }
++    }
++    slots.length = 0;
++    for (const job of queue.splice(0, queue.length)) {
++      job.call.failed = true;
++      job.reject(stopped);
++    }
++  };
++
++  return { size: poolSize, getParts, terminate };
++}
+diff --git a/src/components/PowerPlanPanel.tsx b/src/components/PowerPlanPanel.tsx
+index 3a2affd..3ad81e5 100644
+--- a/src/components/PowerPlanPanel.tsx
++++ b/src/components/PowerPlanPanel.tsx
+@@ -11,7 +11,8 @@ import {
+   X,
+ } from 'lucide-react';
+ import { DIFFICULTIES, DIFFICULTY_ORDER, DifficultyId, LevelId } from '../data/level1';
+-import { getRampTarget, LabWorkerMessage, TargetStatus } from '../balance/labTypes';
++import { getRampTarget, TargetStatus } from '../balance/labTypes';
++import { createPowerPlanSeedPool, PowerPlanSeedPool } from '../balance/powerPlanPool';
+ import {
+   buildPowerPlanDefenders,
+   PLANNED_DEFAULT_BALANCE,
+@@ -36,12 +37,18 @@ import {
+   PowerPlanBatchStep,
+   PowerPlanMode,
+   PowerPlanRunResult,
++  runPowerPlan,
+ } from '../balance/powerPlanRunner';
+ 
+ const STORAGE_KEY = 'rift_runners_lab_power_plan_v1_s100';
+ const BATCH_STORAGE_KEY = 'rift_runners_lab_power_plan_batch_v1_s100';
+ const MAX_SAVED_RUNS = 250;
+ 
++// One Web Worker per processor core, at least 1, at most 8 (S-112).
++function getPoolSize(): number {
++  return Math.max(1, Math.min(navigator.hardwareConcurrency || 2, 8));
++}
++
+ interface PowerPlanPanelProps {
+   copyTextToClipboard: (text: string) => Promise<void>;
+ }
+@@ -168,11 +175,13 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+     phase: 'idle',
+   });
+ 
+-  const workerRef = useRef<Worker | null>(null);
++  const [poolCores, setPoolCores] = useState<number | null>(null);
++
++  const poolRef = useRef<PowerPlanSeedPool | null>(null);
++  // Bumped on every start, Stop and close. A run whose number no longer matches is stale and saves nothing.
+   const runIdRef = useRef<number>(0);
+   const startedAtRef = useRef<number>(0);
+   const batchStateRef = useRef<PowerPlanBatchState>(batchState);
+-  const batchCancelledRef = useRef<boolean>(false);
+ 
+   useEffect(() => {
+     batchStateRef.current = batchState;
+@@ -228,19 +237,19 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+     return runs.filter((r) => PLANNED_LEVELS[r.levelId]?.worldId === worldFilter);
+   }, [runs, worldFilter]);
+ 
+-  const terminateWorker = useCallback(() => {
+-    if (workerRef.current) {
+-      workerRef.current.terminate();
+-      workerRef.current = null;
++  const terminatePool = useCallback(() => {
++    if (poolRef.current) {
++      poolRef.current.terminate();
++      poolRef.current = null;
+     }
+   }, []);
+ 
+   useEffect(() => {
+     return () => {
+-      batchCancelledRef.current = true;
+-      terminateWorker();
++      runIdRef.current += 1;
++      terminatePool();
+     };
+-  }, [terminateWorker]);
++  }, [terminatePool]);
+ 
+   useEffect(() => {
+     if (!running) return;
+@@ -267,8 +276,8 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+   );
+ 
+   const handleStop = useCallback(() => {
+-    batchCancelledRef.current = true;
+-    terminateWorker();
++    runIdRef.current += 1;
++    terminatePool();
+     setRunning(false);
+     setBatchRunning(false);
+     setActiveMode(null);
+@@ -279,12 +288,11 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+         : 'Stopped early.',
+       phase: 'stopped',
+     }));
+-  }, [batchLevelStatus.doneLevels, batchLevelStatus.totalLevels, batchRunning, terminateWorker]);
++  }, [batchLevelStatus.doneLevels, batchLevelStatus.totalLevels, batchRunning, terminatePool]);
+ 
+   const startRun = useCallback(
+     (mode: PowerPlanMode) => {
+-      batchCancelledRef.current = true;
+-      terminateWorker();
++      terminatePool();
+       setErrorMsg(null);
+       setCopied(false);
+ 
+@@ -312,25 +320,35 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+         phase: 'running',
+       });
+ 
+-      const worker = new Worker(
+-        new URL('../balance/labWorker.ts', import.meta.url),
+-        { type: 'module' }
+-      );
+-      workerRef.current = worker;
+-
+-      worker.onmessage = (event: MessageEvent<LabWorkerMessage>) => {
+-        const msg = event.data;
+-        if (!msg || msg.runId !== runIdRef.current) return;
+-
+-        if (msg.type === 'power_plan_progress') {
+-          setProgress({
+-            completedUnits: msg.completedUnits,
+-            totalUnits: Math.max(1, msg.totalUnits),
+-            label: msg.label,
+-            phase: 'running',
+-          });
+-        } else if (msg.type === 'power_plan_done') {
+-          const result = msg.result;
++      // The seeds of one run go to a pool of workers, one per core. The tune loop
++      // and the combining of results stay here, in order (S-112).
++      const pool = createPowerPlanSeedPool(getPoolSize());
++      poolRef.current = pool;
++      setPoolCores(pool.size);
++
++      void (async () => {
++        try {
++          const result = await runPowerPlan(
++            {
++              config: {
++                levelId,
++                difficulty,
++                balanceScale,
++                mode,
++              },
++              onProgress: (info) => {
++                if (runIdRef.current !== nextRunId) return;
++                setProgress({
++                  completedUnits: info.completedUnits,
++                  totalUnits: Math.max(1, info.totalUnits),
++                  label: info.label,
++                  phase: 'running',
++                });
++              },
++            },
++            pool.getParts
++          );
++          if (runIdRef.current !== nextRunId) return;
+           setRuns((prev) => {
+             const next = [result, ...prev].slice(0, MAX_SAVED_RUNS);
+             saveRunsToStorage(next);
+@@ -348,97 +366,96 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+           }));
+           setRunning(false);
+           setActiveMode(null);
+-          terminateWorker();
+-        } else if (msg.type === 'error') {
+-          setErrorMsg(msg.message);
++        } catch (err) {
++          if (runIdRef.current !== nextRunId) return;
++          setErrorMsg(
++            err instanceof Error && err.message
++              ? err.message
++              : 'Power Plan worker encountered an error.'
++          );
+           setRunning(false);
+           setActiveMode(null);
+           setProgress((prev) => ({ ...prev, phase: 'stopped' }));
+-          terminateWorker();
++        } finally {
++          pool.terminate();
++          if (poolRef.current === pool) poolRef.current = null;
+         }
+-      };
+-
+-      worker.onerror = (err) => {
+-        setErrorMsg(err.message || 'Power Plan worker encountered an error.');
+-        setRunning(false);
+-        setActiveMode(null);
+-        setProgress((prev) => ({ ...prev, phase: 'stopped' }));
+-        terminateWorker();
+-      };
+-
+-      worker.postMessage({
+-        type: 'run_power_plan',
+-        runId: nextRunId,
+-        config: {
+-          levelId,
+-          difficulty,
+-          balanceScale,
+-          mode,
+-        },
+-      });
++      })();
+     },
+-    [balanceInput, defaultBalanceForCell, difficulty, levelId, terminateWorker]
++    [balanceInput, defaultBalanceForCell, difficulty, levelId, terminatePool]
+   );
+ 
+-  // Batch runner for Worlds 5 to 8 (Hard & Expert, 4-seed tune then 8-seed alarms + control), saving after every step
+-  const runNextBatchStep = useCallback(
+-    (worker: Worker, stepList: PowerPlanBatchStep[]) => {
+-      if (batchCancelledRef.current) return;
+-      const curState = batchStateRef.current;
+-      const doneSet = new Set(curState.completedStepKeys);
+-      const nextStepIdx = stepList.findIndex((s) => !doneSet.has(s.key));
+-
+-      if (nextStepIdx < 0) {
+-        setRunning(false);
+-        setBatchRunning(false);
+-        setActiveMode(null);
+-        setProgress({
+-          completedUnits: stepList.length,
+-          totalUnits: stepList.length,
+-          label: `Finished all ${PLANNED_W5_TO_W8_ORDER.length} Worlds 5 to 8 levels (Hard & Expert tune + alarms).`,
+-          phase: 'done',
+-        });
+-        terminateWorker();
+-        return;
+-      }
+-
+-      const step = stepList[nextStepIdx];
+-      const cellKey = `${step.levelId}:${step.difficulty}`;
+-      const scale =
+-        step.mode === 'tune'
+-          ? PLANNED_DEFAULT_BALANCE[step.levelId][step.difficulty]
+-          : (curState.tunedScales[cellKey] ??
+-            PLANNED_DEFAULT_BALANCE[step.levelId][step.difficulty]);
+-
+-      const nextRunId = runIdRef.current + 1;
+-      runIdRef.current = nextRunId;
+-      setActiveMode(step.mode);
++  // Batch runner for Worlds 5 to 8 (Hard & Expert, 4-seed tune then 8-seed alarms + control), saving after every step.
++  // One pool of workers serves the whole batch. The steps run one after another; only the seeds inside a step run side by side.
++  const runBatch = useCallback(
++    async (pool: PowerPlanSeedPool, stepList: PowerPlanBatchStep[], myRunId: number) => {
++      const isStale = () => runIdRef.current !== myRunId;
++      try {
++        for (;;) {
++          if (isStale()) return;
++          const curState = batchStateRef.current;
++          const doneSet = new Set(curState.completedStepKeys);
++          const nextStepIdx = stepList.findIndex((s) => !doneSet.has(s.key));
++
++          if (nextStepIdx < 0) {
++            setRunning(false);
++            setBatchRunning(false);
++            setActiveMode(null);
++            setProgress({
++              completedUnits: stepList.length,
++              totalUnits: stepList.length,
++              label: `Finished all ${PLANNED_W5_TO_W8_ORDER.length} Worlds 5 to 8 levels (Hard & Expert tune + alarms).`,
++              phase: 'done',
++            });
++            return;
++          }
+ 
+-      const stepNum = doneSet.size + 1;
+-      const prefix = `W5-W8 batch (${stepNum}/${stepList.length}) · ${step.levelId.toUpperCase()} ${DIFFICULTIES[step.difficulty].label} · `;
++          const step = stepList[nextStepIdx];
++          const cellKey = `${step.levelId}:${step.difficulty}`;
++          const scale =
++            step.mode === 'tune'
++              ? PLANNED_DEFAULT_BALANCE[step.levelId][step.difficulty]
++              : (curState.tunedScales[cellKey] ??
++                PLANNED_DEFAULT_BALANCE[step.levelId][step.difficulty]);
+ 
+-      setProgress({
+-        completedUnits: doneSet.size,
+-        totalUnits: stepList.length,
+-        label: `${prefix}${step.mode}...`,
+-        phase: 'running',
+-      });
++          setActiveMode(step.mode);
+ 
+-      worker.onmessage = (event: MessageEvent<LabWorkerMessage>) => {
+-        const msg = event.data;
+-        if (!msg || msg.runId !== runIdRef.current || batchCancelledRef.current) return;
++          const stepNum = doneSet.size + 1;
++          const prefix = `W5-W8 batch (${stepNum}/${stepList.length}) · ${step.levelId.toUpperCase()} ${DIFFICULTIES[step.difficulty].label} · `;
+ 
+-        if (msg.type === 'power_plan_progress') {
+-          const frac =
+-            msg.totalUnits > 0 ? Math.min(0.99, msg.completedUnits / msg.totalUnits) : 0;
+           setProgress({
+-            completedUnits: doneSet.size + frac,
++            completedUnits: doneSet.size,
+             totalUnits: stepList.length,
+-            label: `${prefix}${msg.label}`,
++            label: `${prefix}${step.mode}...`,
+             phase: 'running',
+           });
+-        } else if (msg.type === 'power_plan_done') {
+-          const result = msg.result;
++
++          const result = await runPowerPlan(
++            {
++              config: {
++                levelId: step.levelId,
++                difficulty: step.difficulty,
++                balanceScale: scale,
++                mode: step.mode,
++              },
++              onProgress: (info) => {
++                if (isStale()) return;
++                const frac =
++                  info.totalUnits > 0
++                    ? Math.min(0.99, info.completedUnits / info.totalUnits)
++                    : 0;
++                setProgress({
++                  completedUnits: doneSet.size + frac,
++                  totalUnits: stepList.length,
++                  label: `${prefix}${info.label}`,
++                  phase: 'running',
++                });
++              },
++            },
++            pool.getParts
++          );
++          if (isStale()) return;
++
+           setRuns((prev) => {
+             const next = [result, ...prev].slice(0, MAX_SAVED_RUNS);
+             saveRunsToStorage(next);
+@@ -460,47 +477,34 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+           batchStateRef.current = nextBatchState;
+           saveBatchState(nextBatchState);
+           setBatchState(nextBatchState);
+-
+-          runNextBatchStep(worker, stepList);
+-        } else if (msg.type === 'error') {
+-          setErrorMsg(msg.message);
+-          setRunning(false);
+-          setBatchRunning(false);
+-          setActiveMode(null);
+-          setProgress((prev) => ({ ...prev, phase: 'stopped' }));
+-          terminateWorker();
+         }
+-      };
+-
+-      worker.onerror = (err) => {
+-        setErrorMsg(err.message || 'Power Plan batch worker encountered an error.');
++      } catch (err) {
++        if (isStale()) return;
++        setErrorMsg(
++          err instanceof Error && err.message
++            ? err.message
++            : 'Power Plan batch worker encountered an error.'
++        );
+         setRunning(false);
+         setBatchRunning(false);
+         setActiveMode(null);
+         setProgress((prev) => ({ ...prev, phase: 'stopped' }));
+-        terminateWorker();
+-      };
+-
+-      worker.postMessage({
+-        type: 'run_power_plan',
+-        runId: nextRunId,
+-        config: {
+-          levelId: step.levelId,
+-          difficulty: step.difficulty,
+-          balanceScale: scale,
+-          mode: step.mode,
+-        },
+-      });
++      } finally {
++        pool.terminate();
++        if (poolRef.current === pool) poolRef.current = null;
++      }
+     },
+-    [terminateWorker]
++    []
+   );
+ 
+   const handleStartOrResumeBatch = useCallback(
+     (forceRestart = false) => {
+-      terminateWorker();
++      terminatePool();
+       setErrorMsg(null);
+       setCopied(false);
+-      batchCancelledRef.current = false;
++
++      const nextRunId = runIdRef.current + 1;
++      runIdRef.current = nextRunId;
+ 
+       if (forceRestart || batchLevelStatus.doneSteps >= allBatchSteps.length) {
+         const fresh = { ...EMPTY_BATCH_STATE, updatedAt: new Date().toISOString() };
+@@ -514,14 +518,12 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+       startedAtRef.current = Date.now();
+       setElapsedMs(0);
+ 
+-      const worker = new Worker(
+-        new URL('../balance/labWorker.ts', import.meta.url),
+-        { type: 'module' }
+-      );
+-      workerRef.current = worker;
+-      runNextBatchStep(worker, allBatchSteps);
++      const pool = createPowerPlanSeedPool(getPoolSize());
++      poolRef.current = pool;
++      setPoolCores(pool.size);
++      void runBatch(pool, allBatchSteps, nextRunId);
+     },
+-    [allBatchSteps, batchLevelStatus.doneSteps, runNextBatchStep, terminateWorker]
++    [allBatchSteps, batchLevelStatus.doneSteps, runBatch, terminatePool]
+   );
+ 
+   const handleResetBatch = useCallback(() => {
+@@ -836,6 +838,11 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+             <div className="flex items-center gap-3 font-mono tabular-nums text-slate-300 shrink-0">
+               <span>{pctDisplay}%</span>
+               <span className="text-slate-500">{(elapsedMs / 1000).toFixed(1)}s</span>
++              {running && poolCores !== null && (
++                <span className="text-slate-500">
++                  Using {poolCores} {poolCores === 1 ? 'core' : 'cores'}
++                </span>
++              )}
+             </div>
+           </div>
+           <div className="h-1.5 w-full overflow-hidden rounded-sm bg-slate-800">

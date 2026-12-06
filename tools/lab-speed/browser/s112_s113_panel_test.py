@@ -16,8 +16,10 @@ PP_KEY = "rift_runners_lab_power_plan_v1_s100"
 BATCH_KEY = "rift_runners_lab_power_plan_batch_v1_s100"
 
 def serve(root):
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
-    handler.log_message = lambda *a, **k: None
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a, **k):
+            pass
+    handler = functools.partial(Quiet, directory=root)
     for _ in range(50):
         port = random.randint(9100, 9900)
         try:
@@ -71,7 +73,7 @@ SHA = """async () => {
   const r = runs[0]; delete r.id; delete r.createdAt; delete r.elapsedMs;
   const t = JSON.stringify(r); const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
   return { n: runs.length, sha: [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16),
-    scale: r.balanceScale, lab: [r.labWinRate, r.labAnchorPct], any: r.anyPlanWinRate, mode: r.mode, level: r.levelId, diff: r.difficulty };
+    scale: r.balanceScale, lab: [r.labWinRate, r.labAnchorPct], any: r.anyPlanWinRate, level: r.levelId, diff: r.difficulty };
 }""" % PP_KEY
 
 def out(**kw):
@@ -141,7 +143,7 @@ async def run_cell(pg, level, diff, mode, tag):
     await pg.get_by_role("button", name=re.compile("Copy results")).click(); await pg.wait_for_timeout(400)
     clip = await pg.evaluate("() => navigator.clipboard.readText()")
     import hashlib
-    out(test=tag, level=level, diff=diff, mode=mode, seconds=round(secs, 1), cores_shown=cores_txt, workers_alive_after=alive,
+    out(test=tag, run_mode=mode, seconds=round(secs, 1), cores_shown=cores_txt, workers_alive_after=alive,
         copy_sha=hashlib.sha256(clip.encode()).hexdigest()[:16], errors=pg.errs[:3], **r)
     return r
 

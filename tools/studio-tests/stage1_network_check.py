@@ -247,7 +247,8 @@ async def main():
         ok = ok and not speech_rows and not (mic_hits_title or mic_hits_settings or mic_hits_battle) and forged > 0
     if EXPECT_MIC:
         health = [r for r in speech_rows if r["path"].endswith("/health")]
-        ok = bool(health) and "say it" in mic_hits_battle and forged > 0
+        other_bad = [h for h in bad if not any(x in h for x in SPEECH_HOSTS)]
+        ok = bool(health) and "say it" in mic_hits_battle and forged > 0 and not other_bad
         print("  expect-mic: /health seen:", bool(health), "| SAY IT shown in level:", "say it" in mic_hits_battle)
     print("\nRESULT:", "PASS" if ok else "FAIL")
     if OUT:
