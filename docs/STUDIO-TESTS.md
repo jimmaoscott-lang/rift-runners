@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 52: S-104 and S-105, Forge hint names and length dropped; new S-103 written (December 6, 2026, Opus)
+
+Both passed their "Done when" lists (Studio 74bf4c4, one sync for both). Lint, build and check:audio pass (878 clips, 0 problem clips). The diff touches only the files each prompt named.
+
+S-104 (Forge hint names):
+- The diff adds hintSoundName next to getWordPattern and changes only the two hint lines, as written in the prompt.
+- Browser, tap a wrong choice then Forge (tools/studio-tests/s104_hint.py), 1366 x 768: hill shows "ll", cliff "ff", moss "ss", desk "sk", mist "st", match "tch", sing "ng", and Skyreach Bridge cube still shows "u_e". 1093 x 614: hill, cliff and cube the same. The rule card still opens after the miss. Only the usual offline 404 and blocked network messages.
+
+S-105 (drop length):
+- Only the length row left level1.ts. W3-L4 now has 62 real words (12 ng) and 24 runes and matches tools/studio-tests/w3l4_list.py word for word (s102_compare.py, 0 problems). word_check.py in planned-level mode: 0 flags over 2,787 words in 42 levels. The length and lenth clips stay in the sprite, as asked. BUILD.md and DESIGN.md lines are in.
+
+S-103 (the stopped first version, read from the Studio session log):
+- AI Studio measured 92 readings and stopped at step 2, as the prompt told it to. Its table shows the first version would have been wrong in two ways: it would have let lack pass for black in three voices and lock for block in one, and it would not have fixed blink, frog or freng, because Azure's top guess for their first letter was u, sh or t, not l or r.
+- Claude loaded all 92 rows as made-up Azure results (tools/studio-tests/s103_table.py and s103_table.mts). The current code gives exactly AI Studio's 92 outcomes, so the test copy is faithful.
+- New rule (Claude's numbers): first letter heard as the l or r needs 92 (was 99; correct blank 94 and 95, worst dropped-letter reading 88); first letter heard as another sound needs 75 when the l or r is clean (95 or more), with real swaps (b and p, f and v, k and g and the like) kept at 95; any reading where Azure heard the word without its first letter misses. On a scratch copy that compiles: 58 of 60 correct readings pass (was 51), 0 of 32 dropped-letter readings pass, in plain, grace and Spanish modes. Room on both sides: the 92 can move anywhere from 89 to 94, and the clean l or r line can go from 93 up, with the same zero dropped-letter passes (above 95 it starts failing correct freng readings again). 21 made-up cases (tools/studio-tests/s103b_trial.mts), including plack, dlack, vrog and glap: 0 problems. Mr. Scott's 150 saved mic readings: identical in all three modes. Written as the new S-103.
+
+Ranked problems:
+1. **blank, blink, frog, freng and frung fail when read right** (high confidence, from AI Studio's real Azure table: 9 of 60 correct readings). Fix: the new S-103.
+2. **Grace mode lets lack pass for black today** (high confidence on the table: teen voice, b scored 88 heard as l, and grace only asks for 84). A student on grace who drops the b is told it is right. The new S-103 closes it (92 in every mode).
+3. To watch: grace mode also passes a swapped first letter at 84 or more (made-up plack, dlack, vrog and glap at 85 pass in grace, before and after S-103). That is the older grace rule, out of this prompt's scope; check on real mic tries before changing it.
+4. To watch: teen blink (Azure heard the l as r at 58) and male freng (r at 82) still miss after S-103. Both are pitch-shifted test voices; check on a real student mic before acting.
+5. To watch (carried from Test 51): theng, tenk and jonk are tap only; the golden plan set predates the Power Plan prompts.
+
+Not tested (Mr. Scott checks by hand): sound of the new clips, a real mic on blank, blink, frog and black (after S-103), the speak-mode hint wording on a real mic (same helper as the tap hint, so it should match).
+
+---
+
 ## Test 51: S-101 and S-102, Mistveil Gorge endings and words (December 6, 2026, Opus)
 
 Both passed their "Done when" lists (Studio 11be3a6 for S-101, 280360f for S-102), with three follow-ups (S-103 to S-105). Lint, build and check:audio pass (878 clips, 0 problem clips). S-102 was marked "on hold until the Power Plan allows new levels" but was run and synced; Mr. Scott's son is checking with Mr. Scott.

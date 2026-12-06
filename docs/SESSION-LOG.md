@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Opus): Test 52, S-104 and S-105 tested; new S-103 written
+
+- Mr. Scott ran this session.
+- Studio pulled read only (74bf4c4). Lint, build and check:audio pass (878 clips, 0 problem clips).
+- S-104 passed: the Forge try-again hint shows ll, ff, ss, sk, st, tch and ng at both sizes; Skyreach Bridge still shows u_e. S-105 passed: length gone, W3-L4 62 real words (12 ng), matches w3l4_list.py, word_check.py 0 flags.
+- Read AI Studio's 92-reading start-blend table (first S-103, stopped at step 2). The first rule would have let lack pass for black in three voices and would not have fixed blink, frog or freng.
+- Claude's call (speech checking): first letter heard as the l or r needs 92 (was 99) in every mode, which also closes a grace-mode gap where lack passes for black; first letter heard as another sound needs 75 when the l or r is clean (95 or more), with real letter swaps kept at 95; a reading where Azure heard the word without its first letter misses. On a compiled scratch copy: 58 of 60 correct readings pass (was 51), 0 of 32 dropped-letter readings pass, plain, grace and Spanish; Mr. Scott's 150 saved mic readings identical. Written as the new S-103; the first version moved to the archive with S-101, S-102, S-104 and S-105.
+- New scripts: s103_table.py, s103_table.mts, s103b_trial.mts, s104_hint.py.
+- Not tested: clip sound, real mic, speech worker.
+
 ## December 6, 2026 (Opus): Test 51, S-101 and S-102 tested; S-103 to S-105 written
 
 - Mr. Scott's son ran this session and set new session rules: pull first, tell him the next step and wait for his OK, small commits starting with the prompt number, never force push, stop on a conflict. Also set up the personal cloud environment "rift-runners" (setup script installs the test tools and a read-only Studio clone).

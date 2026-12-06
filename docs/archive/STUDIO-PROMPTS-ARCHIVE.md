@@ -2,6 +2,408 @@
 
 Prompts that were tested or cancelled. Kept for history. Do not run any of these. Moved December 2, 2026.
 
+## S-105: Drop "length" from Mistveil Gorge
+
+Status: tested (Test 52, Dec 6; Studio 74bf4c4)
+Goes with: Test 51 problem 2
+
+Why: Azure's dictionary accepts "lenth" as a way to say length, so the game cannot tell length from lenth in speak mode, and "lenth" is a tap choice students are told is wrong. Many speakers, including many in the Gulf South, say "lenth." Claude's call: drop the word. The -ng lock keeps 12 words, more than its 9 reads. The length clips stay in the sprite, unused.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-105: remove the word length from World 3 Level 4 (Mistveil Gorge). Do only this task.
+
+Files to change: src/data/level1.ts (the length row in W3_L4_REAL_WORDS only), BUILD.md, docs/DESIGN.md, docs/SESSION-LOG.md.
+Leave alone: every other word, rune and choice, the audio files and manifests (keep the length and lenth clips), src/data/ellSpanish.ts, src/lib/speech.ts, every other level, the battle engine, src/balance/, save data.
+
+1. Delete the one W3_L4_REAL_WORDS entry whose w is 'length'. Change nothing else in the list.
+
+2. In BUILD.md, Mr. Scott's decisions, add one line: "length was dropped from World 3 Level 4 (Claude, Dec 6, S-105): Azure accepts lenth for it, and many students say it that way. Mistveil Gorge has 62 real words; the -ng lock has 12."
+   In docs/DESIGN.md, in the World 3 Level 4 row, change the word count to 62 real words (12 ng).
+
+3. Must keep working: every other Mistveil Gorge word, the four locks, tile sounds, rule cards, speech checking, tap mode, Spanish supports, saved progress, the Balance Lab.
+
+4. Run npm run check:audio (0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-105: length removed from Mistveil Gorge."
+
+5. This is the last prompt of the batch: remind Mr. Scott to sync to GitHub.
+```
+
+Done when (Mr. Scott checks):
+1. Lint, build and check:audio pass.
+2. Play Mistveil Gorge for a minute: length never comes up; other -ng words do.
+3. Synced to GitHub (once, for S-103 to S-105).
+
+CLAUDE TESTS AFTER:
+- Dump the words: W3-L4 has 62 real words and no length; everything else matches w3l4_list.py (length removed there too); word_check.py 0 flags.
+
+---
+
+## S-104: Forge hint shows the sound students see, never an internal name
+
+Status: tested (Test 52, Dec 6; Studio 74bf4c4)
+Goes with: Test 51 problem 3
+
+Why: after a miss on hill, cliff or moss the Forge says 'Look at the "floss" sound, then try again.' "floss" is the code's name for double letters, and students have never seen it. desk and mist would show "sk_end" and "st_end". The hint should name the letters on the highlighted tile (ll, ff, ss, sk, st), the same letters the tile shows.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-104: make the Forge's try-again hints name the letters students see. Do only this task.
+
+Files to change: src/components/RuneForgePanel.tsx (the two try-again hint lines only), docs/SESSION-LOG.md.
+Leave alone: every word list and level, src/lib/speech.ts, src/lib/audio.ts, src/data/level1.ts, the rule cards, Spanish supports, the battle engine, src/balance/, save data.
+
+1. In RuneForgePanel.tsx add a small helper next to getWordPattern:
+   function hintSoundName(entry: WordEntry, pat: string): string {
+     if (pat === 'floss' || pat.endsWith('_end')) {
+       const tile = entry.tiles && typeof entry.targetTileIdx === 'number' ? entry.tiles[entry.targetTileIdx] : undefined;
+       return tile || getPatternRule(pat as PatternKey).shortLabel;
+     }
+     return pat;
+   }
+2. Use it in the two hint lines, so they read:
+   `Look at the "${hintSoundName(cur, pat)}" sound, then try again.`
+   `Let's check the "${hintSoundName(cur, pat)}" sound, then read it again.`
+   Keep the pat.length > 1 test and the vowel lines exactly as they are. Every other pattern (sh, ch, bl, nd, a_e, ng, nk, tch, lp, ft, xt and the rest) shows exactly what it shows today.
+
+3. Must keep working: the rule card after a miss, tile sounds, speech checking, tap mode, Spanish supports, rift locks, saved progress.
+
+4. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-104: Forge try-again hints show the tile letters (ll, ff, ss, sk, st) instead of floss, sk_end and st_end."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Teacher Mode, Unlock All Levels, Mistveil Gorge. Tap a wrong choice on hill: the hint says 'Look at the "ll" sound, then try again.'
+3. In Skyreach Bridge, miss a word on purpose: the hint reads the same as before (for example "u_e").
+
+CLAUDE TESTS AFTER:
+- Diff touches only the two hint lines, the helper and the session log.
+- Browser: misses on hill (ll), cliff (ff), moss (ss), desk (sk), mist (st), match (tch) and cube (u_e) show those names.
+
+---
+
+## S-103 (first version, stopped): Start blends: stop failing blank and blink when read right
+
+Status: stopped at step 2, no code changed (Dec 6). Replaced by the new S-103 in docs/STUDIO-PROMPTS.md. Do not run this version.
+Goes with: Test 51 problem 1
+
+Why: AI Studio's S-102 benchmark showed blank passing in only 1 of 4 voices, blink in 2 of 4 and the rune freng in 2 of 4, even though the rest of each word scored 92 to 100. The start-blend check fails any bl, cl, fr and similar blend when Azure's top guess for the first letter is the l or r that comes right after it, unless that letter scores 99. In blank the b and l run together, so Azure often guesses l for the b. A student who reads blank right is told it is wrong. This prompt first measures the scores, then lets a clean blend pass. Claude tested the rule on made-up results: blank, blink and freng pass, and lack for black, lank for blank, link for blink, back for black, bank for blank and rog for frog still miss.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-103: stop the start-blend check from failing blank, blink and freng when they are read right. Do only this task.
+
+Files to change: src/lib/speech.ts (the initial L-blend and R-blend check in scoreAzureWord only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every word list and level, every other speech check (sh, ch, th, wh, ck, ng, nk, s-blends, end blends, vowels, silent e), src/lib/audio.ts, the battle engine, src/balance/, save data, voice fits.
+
+1. Measure first. Change no code in this step. Run the multi-voice Azure benchmark (BUILD.md section 4 B, the same 4 profiles as S-102) and for every reading log: the lead consonant's score (effectiveCons[0]), Azure's top guess for the lead, the liquid's score (effectiveCons[1]) and top guess, the word accuracy, the heard text, and the outcome.
+   Correct readings: blank, blink, cling, class, clutch, black, clap, frog, grab, and the runes freng, frung, fraff, grank, grong, clitch.
+   Dropped-letter readings that must miss: lack for black, lank for blank, link for blink, lock for block, ling for cling, fog for frog, feng for freng, gab for grab.
+   Put the table in the session log.
+
+2. Set the cutoff from the table. Call it BLEND_LEAD_BLUR_FLOOR.
+   Take every dropped-letter reading where Azure's top guess for the lead was the l or r. BLEND_LEAD_BLUR_FLOOR = the highest lead score among them, plus 5, rounded to a whole number, and never below 40 or above 60. If none of them had the l or r as the top guess, use 50.
+   If any correct reading of blank, blink or freng that failed in step 1 has a lead score below BLEND_LEAD_BLUR_FLOOR, stop here: change no code, write the table and the reason in the session log, and tell Mr. Scott that Claude needs the numbers.
+
+3. Code. In scoreAzureWord, in the initial L-blend and R-blend check, the lead branch is the "else if" that tests leadSc < leadFloor, mismatchedLead and leadSwallowedByLiquid. Add a constant BLEND_LEAD_BLUR_FLOOR with the number from step 2 and a comment naming S-103. Inside that branch, before it sets digraphSwapMiss, add:
+   const leadBlurredIntoLiquid = leadSwallowedByLiquid && !heardSingleWord && liqSc >= 80 && (!liqTop || liqTop === expectedLiquid) && (w.accuracy || 0) >= 88 && leadSc >= BLEND_LEAD_BLUR_FLOOR;
+   Set digraphSwapMiss, digraphBorderlineMiss, digraphExpected, digraphHeard and digraphScore only when leadBlurredIntoLiquid is false. Change nothing else in the blend check.
+
+4. Run the benchmark from step 1 again with the change. Report in the session log: each correct reading (should now pass in at least 3 of 4 voices) and each dropped-letter reading (must still miss in all 4). If any dropped-letter reading now passes, undo step 3 and report.
+
+5. Must keep working: speech checking for every word in Worlds 1 to 3 (the saved Azure results in tools/studio-tests/mic-fixtures in jimmaoscott-lang/rift-runners must score exactly the same), tap mode, Spanish supports, voice fits and Voice Check, rift locks, saved progress, the Balance Lab and Builder Mode.
+
+6. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-103: start blend check no longer fails a clean blend where Azure hears the first letter as the l or r (blank, blink, freng)." In BUILD.md section 4 C add one line: "Start blends: when Azure's top guess for the first letter is the l or r after it, the reading still passes if the l or r is clean (80 or more), the word scores 88 or more, Azure did not hear the dropped-letter word, and the first letter scores at least BLEND_LEAD_BLUR_FLOOR (S-103)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The session log shows the measurement table, the cutoff chosen, and the after results: blank, blink and freng pass in at least 3 of 4 voices, and every dropped-letter reading still misses.
+3. Play a World 2 blend level for a minute: words read right still pass.
+
+CLAUDE TESTS AFTER:
+- Diff touches only speech.ts (blend check), BUILD.md and the session log.
+- tools/studio-tests/mic_replay.mts on all fixtures, three modes: identical to Test 51.
+- Made-up results: blank, blink and freng with a blurred lead above the cutoff pass; lack, lank, link, back, bank and rog still miss (tools/studio-tests/s103_trial.mts).
+- Read the measurement table and check the cutoff math.
+
+---
+
+## S-102: Mistveil Gorge words and clips (World 3 Level 4, ng nk tch and double letters)
+
+Status: tested (Test 51, Dec 6; built and synced as Studio 280360f). Follow-ups: S-103 to S-105
+Goes with: CHECKLIST "W3-L4 Mistveil Gorge"; docs/WORD-PLAN.md "W3-L4"; DESIGN.md "World 3 Level 4"
+
+Why: the word list for World 3 Level 4. Claude chose and checked it (tools/studio-tests/w3l4_list.py: 0 flags in word_check.py, planned-level mode). The level is short versus long: the locks are short vowel endings (ng, nk, tch, and ff ll ss), the other end blends and six silent e words come back as review with no lock, and each silent e word's tap choice is its short partner (hope: hop) so the contrast is heard. This prompt adds the words, the new clips and the level. The level borrows the Skyreach Bridge map, waves and creatures for now so the words can be heard and played. Its own map, the Sentinel Lens, the Mist Stalker (camo) and the Avalanche Ram come in later prompts, before any student reaches it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-102: add World 3 Level 4, "Mistveil Gorge", with the endings ng, nk, tch and double letters (ff, ll, ss). Do only this task. S-101 must already be built.
+
+Files to change: src/data/level1.ts, src/data/ellSpanish.ts, src/game/sprites.ts (MAP_URLS only), public/assets/audio/words/ (new clips in the sprite and manifest), public/assets/audio/ui/ (four rule clips), BUILD.md, docs/DESIGN.md, docs/SESSION-LOG.md.
+Leave alone: src/lib/speech.ts, src/lib/audio.ts, src/data/placement.ts, src/balance/, the battle engine, every other level, defenders, creatures, costs, difficulty settings, save data and Builder Mode.
+
+1. Words. Add W3_L4_REAL_WORDS exactly as listed, one entry each: word, pattern, tiles, targetTileIdx, options, es. Each row below reads: word, pattern, tiles, targetTileIdx, [two tap choices], Spanish. Where a row ends with vowelSound 'xx', set vowelSound to that value. Mark cognate: true on bank, tank, blank and class.
+   long    ng      [l,o,ng]               2 [lang, ling]  largo
+   thing   ng      [th,i,ng]              2 [thin, thick]  cosa
+   song    ng      [s,o,ng]               2 [sang, sing]  canción
+   king    ng      [k,i,ng]               2 [kin, kid]  rey
+   ring    ng      [r,i,ng]               2 [rin, rip]  anillo
+   wing    ng      [w,i,ng]               2 [win, wig]  ala
+   hang    ng      [h,a,ng]               2 [hong, hing]  colgar
+   sing    ng      [s,i,ng]               2 [sin, sip]  cantar
+   lung    ng      [l,u,ng]               2 [lun, lug]  pulmón
+   sting   ng      [st,i,ng]              2 [stin, stick]  picadura o picar
+   cling   ng      [cl,i,ng]              2 [clin, clip]  aferrarse
+   fang    ng      [f,a,ng]               2 [fong, fung]  colmillo
+   length  ng      [l,e,ng,th]            2 [lenth, lent]  largo o longitud
+   think   nk      [th,i,nk]              2 [thing, thick]  pensar
+   thank   nk      [th,a,nk]              2 [thonk, think]  agradecer
+   bank    nk      [b,a,nk]               2 [vank, bunk]  banco
+   link    nk      [l,i,nk]               2 [ling, lip]  eslabón o enlace
+   tank    nk      [t,a,nk]               2 [tang, tap]  tanque
+   sink    nk      [s,i,nk]               2 [sing, sit]  hundirse
+   rank    nk      [r,a,nk]               2 [rang, rat]  rango
+   blank   nk      [bl,a,nk]              2 [vlank, blink]  en blanco
+   blink   nk      [bl,i,nk]              2 [vlink, blank]  parpadear
+   ink     nk      [i,nk]                 1 [in, it]  tinta
+   chunk   nk      [ch,u,nk]              2 [chuck, chug]  trozo
+   sank    nk      [s,a,nk]               2 [sang, sad]  se hundió
+   match   tch     [m,a,tch]              2 [mash, mutch]  fósforo o partido
+   catch   tch     [c,a,tch]              2 [cash, citch]  atrapar
+   pitch   tch     [p,i,tch]              2 [pish, patch]  lanzar
+   patch   tch     [p,a,tch]              2 [pash, pitch]  parche
+   ditch   tch     [d,i,tch]              2 [detch, datch]  zanja
+   hatch   tch     [h,a,tch]              2 [hash, hat]  escotilla
+   fetch   tch     [f,e,tch]              2 [fesh, fed]  ir a traer
+   notch   tch     [n,o,tch]              2 [nosh, not]  muesca
+   latch   tch     [l,a,tch]              2 [lash, lap]  pestillo
+   clutch  tch     [cl,u,tch]             2 [clush, club]  agarrar fuerte
+   stitch  tch     [st,i,tch]             2 [stetch, statch]  puntada
+   batch   tch     [b,a,tch]              2 [bash, bat]  tanda
+   still   floss   [st,i,ll]              2 [stell, stall]  quieto o todavía   vowelSound 'll'
+   well    floss   [w,e,ll]               2 [will, woll]  bien o pozo   vowelSound 'll'
+   off     floss   [o,ff]                 1 [on, at]  apagado o fuera   vowelSound 'ff'
+   tell    floss   [t,e,ll]               2 [tall, ten]  decir   vowelSound 'll'
+   less    floss   [l,e,ss]               2 [loss, let]  menos   vowelSound 'ss'
+   class   floss   [cl,a,ss]              2 [clash, clap]  clase   vowelSound 'ss'
+   miss    floss   [m,i,ss]               2 [mess, mill]  extrañar o fallar   vowelSound 'ss'
+   hill    floss   [h,i,ll]               2 [hall, hit]  colina   vowelSound 'll'
+   shell   floss   [sh,e,ll]              2 [shall, shed]  concha   vowelSound 'll'
+   grass   floss   [gr,a,ss]              2 [gross, grab]  pasto   vowelSound 'ss'
+   spell   floss   [sp,e,ll]              2 [spill, spend]  hechizo o deletrear   vowelSound 'll'
+   cliff   floss   [cl,i,ff]              2 [cuff, clip]  acantilado   vowelSound 'ff'
+   moss    floss   [m,o,ss]               2 [mass, mob]  musgo   vowelSound 'ss'
+   chill   floss   [ch,i,ll]              2 [chip, chat]  frío o escalofrío   vowelSound 'll'
+   help    lp      [h,e,lp]               2 [held, hop]  ayudar
+   gift    ft      [g,i,ft]               2 [gill, gap]  regalo
+   left    ft      [l,e,ft]               2 [lift, let]  izquierda o se fue
+   desk    sk_end  [d,e,sk]               2 [disk, dust]  escritorio
+   next    xt      [n,e,xt]               2 [net, nest]  siguiente
+   mist    st_end  [m,i,st]               2 [mitt, mix]  neblina
+   Then add these six review words with no lock by copying their entries exactly from the earlier levels (same tiles, options and Spanish): cape, kite, ride (from W3_L1_REAL_WORDS), hope, note (from W3_L2_REAL_WORDS), cube (from W3_L3_REAL_WORDS).
+   The pattern keys lp, ft, xt, sk_end and st_end are review only: they are not locks.
+   Add W3_L4_RUNES (kind rune, azureRef = the rune itself), same row shape without Spanish:
+   freng   ng      [fr,e,ng]              2 [fren, frog]
+   sping   ng      [sp,i,ng]              2 [spin, spit]
+   grong   ng      [gr,o,ng]              2 [gron, grog]
+   veng    ng      [v,e,ng]               2 [ven, vet]
+   frung   ng      [fr,u,ng]              2 [frun, frug]
+   theng   ng      [th,e,ng]              2 [then, thud]
+   grank   nk      [gr,a,nk]              2 [gran, grab]
+   tenk    nk      [t,e,nk]               2 [teng, tep]
+   nonk    nk      [n,o,nk]               2 [nong, nop]
+   nank    nk      [n,a,nk]               2 [nang, nap]
+   jonk    nk      [j,o,nk]               2 [jong, job]
+   venk    nk      [v,e,nk]               2 [ven, vet]
+   clitch  tch     [cl,i,tch]             2 [clish, clip]
+   sputch  tch     [sp,u,tch]             2 [spush, spud]
+   shatch  tch     [sh,a,tch]             2 [shash, shad]
+   jotch   tch     [j,o,tch]              2 [josh, job]
+   jetch   tch     [j,e,tch]              2 [jesh, jet]
+   stetch  tch     [st,e,tch]             2 [stesh, step]
+   fraff   floss   [fr,a,ff]              2 [frap, frat]   vowelSound 'ff'
+   juff    floss   [j,u,ff]               2 [jug, jut]   vowelSound 'ff'
+   zess    floss   [z,e,ss]               2 [zet, zed]   vowelSound 'ss'
+   peff    floss   [p,e,ff]               2 [pet, peg]   vowelSound 'ff'
+   thuss   floss   [th,u,ss]              2 [thud, thug]   vowelSound 'ss'
+   vuss    floss   [v,u,ss]               2 [vud, vug]   vowelSound 'ss'
+   Do not add, drop or swap any word, rune or choice. If one breaks something, stop and tell Mr. Scott instead of changing it.
+   Add a Spanish meaning and an English definition line to src/data/ellSpanish.ts for every new real word that is not already in it, same shape as the other entries. Use the Spanish in the rows above.
+
+2. New clips in Leda's voice, in the word sprite and manifest. Each is the word alone, no carrier phrase, clean start and end. Take the sounds from docs/word-ipa.json in jimmaoscott-lang/rift-runners (Claude added all 169 there). Make them in batches of about 40 per TTS request (BUILD.md section 5, TTS quota hygiene). The list:
+   Words (49): thing, song, ring, wing, hang, sing, lung, sting, cling, fang, length, think, thank, bank, tank, rank, blank, ink, chunk, sank, match, pitch, patch, ditch, hatch, fetch, notch, latch, clutch, stitch, batch, still, well, off, tell, less, class, miss, hill, shell, grass, spell, cliff, moss, gift, left, desk, next, mist.
+   Choices (63): lang, ling, thick, sang, kin, rin, hong, hing, lun, stin, stick, clin, fong, fung, lenth, lent, thonk, vank, bunk, tang, rang, vlank, vlink, chuck, mutch, citch, pish, pash, detch, datch, hash, fesh, nosh, lash, clush, stetch, statch, bash, stell, stall, will, woll, tall, loss, clash, mess, mill, hall, shall, gross, spill, spend, cuff, mass, mob, held, gill, gap, lift, disk, dust, nest, mitt.
+   Runes (24): freng, sping, grong, veng, frung, theng, grank, tenk, nonk, nank, jonk, venk, clitch, sputch, shatch, jotch, jetch, stetch, fraff, juff, zess, peff, thuss, vuss.
+   Rune choices (28): fren, gron, grog, ven, frun, frug, thud, gran, teng, nong, nop, nang, jong, clish, spush, spud, shash, shad, josh, jesh, stesh, frap, frat, zet, pet, thug, vud, vug.
+   Sounds: snd:ng (/ng/ as in sing), snd:nk (/ngk/ as in think), snd:lp, snd:ft, snd:sk, snd:xt (/kst/ as in next). Pure sounds with no schwa, made the same way as snd:nd and snd:mp (BUILD.md section 5).
+   Sound aliases, no new audio: register snd:tch as a copy of the snd:ch entry, and snd:ff, snd:ll, snd:ss and snd:zz as copies of the snd:f, snd:l, snd:s and snd:z entries.
+   Keep every existing clip exactly as it is (long, king, link, sink, blink, catch, chill, help, hope, note, cape, kite, cube and ride already have clips).
+   Watch these:
+   - Words that end in ng say one back-of-the-mouth sound and no hard g: sing is /sɪŋ/, never "sing-guh". The n choices (sin, kin, win, rin, lun, stin, clin, thin, fren, gron, frun, ven, then, gran) end in a clear n.
+   - length is /lɛŋθ/ (l, e, ng, th). lenth ends in n then th (/lɛnθ/).
+   - Every short o word, choice and rune says the short o of top (/ɑ/), including off, moss, notch, nosh, josh and mob. The only exceptions are the o words that end in ng (long, song, hong, fong, jong, nong, grong), which say the o of song (/ɔ/). tall, stall, hall and loss say the aw sound of tall (/ɔ/).
+   - tch words and choices end in a crisp ch (/tʃ/). The sh choices (mash, cash, pish, pash, hash, fesh, nosh, lash, clush, bash, clish, spush, shash, josh, jesh, stesh) end in a soft sh (/ʃ/).
+   - Every th in thing, thick, think, thank, thonk, theng, thud, thug, thuss, length and lenth is the quiet th (/θ/).
+   - nk words say the ng hum and then a k: bank is /bæŋk/.
+
+3. Four rule clips in the ui manifest, same voice and style as rule.endblend.v2:
+   rule.ng.v1: "At the end of a word, n and g team up to make one sound, like in sing. The g stays quiet."
+   rule.nk.v1: "At the end of a word, n and k make the ng sound and then a k, like in think. Say both."
+   rule.tch.v1: "After a short vowel, t, c and h team up to make one ch sound, like in match. The t stays quiet."
+   rule.floss.v1: "After a short vowel, a double f, l, s or z at the end makes just one sound, like in hill."
+
+4. Level. Add W3_LEVEL4 by copying W3_LEVEL3, then change only these:
+   id 'w3-l4', num 4, name 'Mistveil Gorge'
+   headline 'Hold Mistveil Gorge'
+   description 'A road winds along the bottom of a misty gorge, past a roaring waterfall. Hold the pass while you master the endings ng, nk, tch and double letters.'
+   wordsSummary 'the endings ng, nk, tch and double letters (ff, ll, ss), with other end blends and silent e review, plus runes'
+   rewardSummary 'Gorge endings sealed'
+   nextLevelId undefined
+   vowels ['ng', 'nk', 'tch', 'floss'] (the review words have no lock)
+   runeRate 0.32
+   realWords W3_L4_REAL_WORDS, runes W3_L4_RUNES
+   Keep the W3-L3 map, backdrop, path, no-build areas, waves, defenders, startCrystals, minWaves 7 and balance for now. The next prompts replace them. Add no new creature or defender in this task.
+   Cutscenes: add W3_L4_CUTSCENES by reusing W3-L3's existing images. No new images, no narration audio. Text only, one beat each:
+     opening: "Mistveil Gorge. Master the endings ng, nk, tch and double letters to hold the pass."
+     victory: "Mistveil Gorge is sealed. The gorge endings are mastered."
+     defeat: "The rift creatures flooded the gorge. Regroup and try again."
+   Spanish for those three lines:
+     "Desfiladero Velo de Bruma. Domina las terminaciones (ng, nk, tch) y las letras dobles para defender el paso."
+     "El Desfiladero Velo de Bruma está sellado. Dominaste las terminaciones del desfiladero."
+     "Las criaturas del rift inundaron el desfiladero. Reagrúpate e inténtalo de nuevo."
+   Set W3_LEVEL3.nextLevelId = 'w3-l4'. Add 'w3-l4' to the LevelId type, LEVELS, LEVEL_ORDER and WORLDS.w3.levelIds. Change WORLDS.w3.subtitle to 'Silent-E Long Vowels and Short Endings · Free Placement'. In MAP_URLS set 'w3-l4' to the W3-L3 map image for now.
+   W3-L4 opens on the world map only after W3-L3 is won, like every other level.
+
+5. Must keep working: speech checking in speak mode (Azure first, Chrome fallback), tap mode, every word can be tapped to hear it, Spanish supports, rift locks, saved progress, the Balance Lab, Teacher Mode and Builder Mode. World 3 Levels 1 to 3 play exactly as before. The Balance Lab and its golden plans must not change for any other level.
+
+6. Run the multi-voice Azure speech benchmark (BUILD.md section 4 B) on the new real words and runes, plus these swaps that must miss: sin for sing, thin for thing, thin for think, thing for think, sing for sink, mash for match, cash for catch, hash for hatch, bash for batch, lenth for length, held for help, net for next, disk for desk. Report any word or rune that fails when read correctly, and any swap that passes. Do not change speech.ts in this task; list the results in the session log. A rune Azure cannot judge goes on the tap only list, as for baf (BUILD.md decisions, Nov 29).
+
+7. Run npm run check:audio (0 problem clips), npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-102: World 3 Level 4, Mistveil Gorge words (ng, nk, tch, double letters)". Update docs/DESIGN.md with the new level row. Add to Mr. Scott's decisions list in BUILD.md: "World 3 Level 4 (Mistveil Gorge) teaches the endings ng, nk, tch and double letters (ff, ll, ss) as its four locks, with the end blends lp, ft, xt, sk, st and six silent e words as review with no lock. Its word list is Claude's and must not change without Claude. It borrows the Skyreach Bridge map and waves until its own are built. (Dec 6)"
+
+8. Sync now (this prompt adds audio). The word sprite grows by about 1.3 MB, so the sync stays well under 15 MB.
+```
+
+Done when (Mr. Scott checks):
+1. Teacher Mode, Unlock All Levels. Mistveil Gorge shows on the World 3 map after Skyreach Bridge.
+2. In the level, the Forge shows four locks: ng, nk, tch and the double letters.
+3. Tap the speaker on sing, think, match, hill and the rune freng. sing ends with one hum and no hard g, think has the hum and then a k, match ends in ch, hill says "hil" with one l.
+4. Tap the tiles of sing: the ng tile says the ng hum. Tap the tiles of hill: the ll tile says one l. Try the Slow button on help.
+5. Miss "sing" on purpose: the card says the -ng rule with key word sing. Miss "hill": the card says the double l rule.
+6. Spanish on: a word shows its Spanish meaning, and a rule card shows the Spanish tip.
+7. Synced to GitHub.
+
+CLAUDE TESTS AFTER:
+- Diff touches only the files listed, plus new audio.
+- Dump the words and run word_check.py: 0 flags, and W3-L4 matches tools/studio-tests/w3l4_list.py word for word (tap choices and Spanish included).
+- Every W3-L4 word and choice has a clip; snd:ng, snd:nk, snd:lp, snd:ft, snd:sk, snd:xt, the aliases and the four rule clips exist; check:audio passes.
+- Play the level headless at both sizes; tiles and rule cards call the right sound keys, including the ff, ll and ss tiles.
+- Read the Azure benchmark results in the Studio session log.
+- Next prompts: Mistveil Gorge map (Sync now), Sentinel Lens, Mist Stalker and Avalanche Ram, then waves and balance on the robot. The Lab needs a rule for battle orders before W3-L5.
+
+---
+
+## S-101: Teach the game the Mistveil Gorge endings (ng, nk, tch, double letters, end blends)
+
+Status: tested (Test 51, Dec 6; Studio 11be3a6)
+Goes with: CHECKLIST "W3-L4 Mistveil Gorge"; docs/WORD-PLAN.md "W3-L4"; S-102 comes right after
+
+Why: Mistveil Gorge teaches the endings ng (sing), nk (think), tch (match) and the doubled endings ff, ll, ss (still), with the end blends lp, ft, xt, sk and st as review. The game has rule cards, sounds and speech checks for none of them. Today a student who says "sin" for "sing" would pass. This prompt changes code only. The words, clips and level come in S-102. Nothing a student sees in an existing level changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-101: teach the game the endings ng, nk, tch, double letters (ff, ll, ss) and the end blends lp, ft, xt, sk and st. Code only. Do only this task. S-64 must already be built.
+
+Files to change: src/data/level1.ts (PATTERN_RULES only), src/lib/speech.ts, src/components/BattleHUD.tsx (VOWEL_LOCK_STYLES only), src/components/QuickVoiceCheckModal.tsx, src/data/ellSpanish.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every word list and level, src/lib/audio.ts, the battle engine, src/balance/, src/data/placement.ts, audio files, save data, every existing pattern rule, Spanish tip and speech rule.
+
+1. PATTERN_RULES: add these entries with exactly this text. (The clips named here arrive in S-102. Until then the game falls back to the computer voice for them. That is expected.)
+   ng:  label '-ng ending', shortLabel 'ng', show '/ng/', word 'sing', ruleAudioId 'rule.ng.v1', ruleLine 'At the end of a word, n and g team up to make one sound. The g stays quiet.'
+   nk:  label '-nk ending', shortLabel 'nk', show '/ngk/', word 'think', ruleAudioId 'rule.nk.v1', ruleLine 'At the end of a word, n and k make the ng sound and then a k. Say both.'
+   tch: label '-tch ending', shortLabel 'tch', sound 'ch', show '/ch/', word 'match', ruleAudioId 'rule.tch.v1', ruleLine 'After a short vowel, t, c and h team up to make one ch sound. The t stays quiet.'
+   floss: label 'Double ending (ff, ll, ss, zz)', shortLabel 'll', sound 'l', show '/l/', word 'hill', ruleAudioId 'rule.floss.v1', ruleLine 'After a short vowel, a double f, l, s or z at the end makes just one sound.'
+   ff:  label 'Double f (ff)', shortLabel 'ff', sound 'f', show '/f/', word 'cliff', ruleAudioId 'rule.floss.v1', same ruleLine as floss
+   ll:  label 'Double l (ll)', shortLabel 'll', sound 'l', show '/l/', word 'hill', ruleAudioId 'rule.floss.v1', same ruleLine as floss
+   ss:  label 'Double s (ss)', shortLabel 'ss', sound 's', show '/s/', word 'moss', ruleAudioId 'rule.floss.v1', same ruleLine as floss
+   lp:  label '-lp blend', shortLabel 'lp', show '/lp/', word 'help'
+   ft:  label '-ft blend', shortLabel 'ft', show '/ft/', word 'gift'
+   xt:  label '-xt blend', shortLabel 'xt', show '/kst/', word 'next'
+   sk_end: label '-sk blend', shortLabel 'sk', sound 'sk', show '/sk/', word 'desk'
+   st_end: label '-st blend', shortLabel 'st', sound 'st', show '/st/', word 'mist'
+   For lp, ft, xt, sk_end and st_end use ruleAudioId 'rule.endblend.v2' and the ruleLine of the nd entry ('Two consonants blend smoothly together at the end of a word, and you hear both sounds.'). The keys sk_end and st_end are named that way because sk and st already mean the start blends.
+   Words that end in a doubled letter will set vowelSound to ff, ll or ss (S-64 already sends vowelSound to the rule card and to the target tile). Nothing else is needed for that.
+
+2. Speech checking (src/lib/speech.ts). Change nothing that exists today.
+   a. inferWordPatterns: add these keys for the target word t. ng when t ends in ng or ngth. tch when t ends in tch. floss when t ends in a vowel followed by ff, ll, ss or zz. nk, ft and the other end blends: change the end blend pattern to /(nd|mp|nt|nk|ft|lt|lp|xt)$/. sk_end when t ends in sk. st_end when t ends in a vowel followed by st.
+   b. DEFAULT_PATTERN_FLOOR: add
+      ng: { base: 50, min: 28, forbiddenSwaps: ['n', 'm'] },
+      nk: { base: 48, min: 26, forbiddenSwaps: ['n'] },
+      tch: { base: 70, min: 36, forbiddenSwaps: ['ʃ'] },
+      floss: { base: 50, min: 28, forbiddenSwaps: [] },
+      lp: { base: 42, min: 24, forbiddenSwaps: [] }, ft, xt, sk_end and st_end the same as lp.
+   c. Final nasal check for ng and nk. In scoreAzureWord, in the consonant loop that holds the sh, ch, th, wh and ck branches, add one more branch right after the ck branch, modeled on it (same getDigraphProfile lookup, same grace handling, same observedDigraph and digraphDetail fields).
+      It runs when cp.p is 'ŋ' and the target ends in ng, ngth or nk. The expected key is 'ng' for ng and ngth, 'nk' for nk. observedDigraph targetIpa is 'ŋ'.
+      swapped = the top heard phoneme is n, m or ɲ and is not in the profile's allowedHeard.
+      baseFloor = the profile's targetFloor, or 40 with grace, or 52. swapFloor = 66 with grace, or 70.
+      It is a miss (digraphSwapMiss true; digraphBorderlineMiss true when not swapped and the score is 26 or more) when the score is under baseFloor, or when swapped and under swapFloor. Set digraphExpected, digraphHeard and digraphScore as the ck branch does.
+      Result: "sin" for "sing", "thin" for "thing" and "thin" for "think" now miss.
+      If Azure does not label the nasal as ŋ in these words, say so in the session log and leave the branch in place.
+   d. tch needs no new branch: the existing ch branch treats a final ch as tʃ and tch words end in ch. The floss words and the end blends use the ordinary per-sound scoring.
+
+3. Lock colors: in BattleHUD.tsx VOWEL_LOCK_STYLES add ng: LOCK_STYLE_PALETTE[2], nk: LOCK_STYLE_PALETTE[0], tch: LOCK_STYLE_PALETTE[4], floss: LOCK_STYLE_PALETTE[3].
+
+4. Voice check profiles (QuickVoiceCheckModal.tsx), same shape as nd:
+   ng:  label '-ng Sound', soundTile 'ng', anchor 'sing', contrast 'sin', contrastPattern 'n', tip 'Let the sound hum in the back of your mouth and your nose. Keep the tip of your tongue down.', swapHint 'Finish with the back-of-the-mouth hum of sing, so it does not turn into the n of sin.'
+   nk:  label '-nk Sound', soundTile 'nk', anchor 'think', contrast 'thing', contrastPattern 'g', tip 'Hum the ng in the back of your mouth, then pop a quick k.', swapHint 'Finish with a crisp k after the hum, so think does not turn into thing.'
+   tch: label '-tch Sound', soundTile 'tch', anchor 'match', contrast 'mash', contrastPattern 'sh', tip 'Start with a quick t pop and slide into a crisp ch.', swapHint 'Finish with the crisp ch of chip, so match does not turn into mash.'
+   floss: label 'Double Ending', soundTile 'll', anchor 'hill', contrast 'hit', contrastPattern 't', tip 'Say the last sound one time and hold it a moment so it rings clear.', swapHint 'Keep the last l, s or f clear before you stop.'
+   lp: label '-lp Blend', soundTile 'lp', anchor 'help', contrast 'hell', contrastPattern 'l', tip 'Hold the l, then close your lips for a clean p.', swapHint 'Close your lips on the p at the end.'
+   ft: label '-ft Blend', soundTile 'ft', anchor 'left', contrast 'let', contrastPattern 't', tip 'Let the f hiss, then tap a clean t.', swapHint 'Make sure both the f and the t come through.'
+   xt: label '-xt Blend', soundTile 'xt', anchor 'next', contrast 'net', contrastPattern 't', tip 'Say k, s and t quickly with no vowel between them.', swapHint 'Make sure the k, the s and the t all come through.'
+   sk_end: label '-sk Blend', soundTile 'sk', anchor 'desk', contrast 'deck', contrastPattern 'ck', tip 'Hiss the s, then finish with a dry k.', swapHint 'Hiss the s before the k so desk does not turn into deck.'
+   st_end: label '-st Blend', soundTile 'st', anchor 'mist', contrast 'miss', contrastPattern 's', tip 'Hiss the s, then tap a clean t.', swapHint 'Tap the t after the s so mist does not turn into miss.'
+
+5. Spanish (ellSpanish.ts), same shape as nd:
+   ng:  labelEs 'Sonido final "-ng"'
+        tipEs 'Deja que el sonido vibre en la parte de atrás de la boca y en la nariz. La "g" queda en silencio.'
+        bridgeEs 'Es la "n" de "banco" o "tengo", pero al final de la palabra. Compara "sin" con "sing" y "thin" con "thing".'
+   nk:  labelEs 'Sonido final "-nk"'
+        tipEs 'Di el sonido "ng" en la parte de atrás de la boca y termina enseguida con una "k" clara.'
+        bridgeEs 'Es la "n" de "banco" seguida de una "k". En inglés "bank" suena casi igual que "banco". Practica con "think", "sink" y "tank".'
+   tch: labelEs 'Sonido final "-tch"'
+        tipEs 'Las tres letras hacen un solo sonido "ch". La "t" no se dice por separado.'
+        bridgeEs 'Suena como la "ch" de "chico" al final de la palabra, como en "match", "catch" y "pitch".'
+   floss: labelEs 'Letras dobles al final ("ff", "ll", "ss")'
+        tipEs 'Las letras dobles se dicen una sola vez. Mantén el sonido final claro antes de parar.'
+        bridgeEs 'En inglés la "ll" suena como una "l" normal, sin la "y" de "calle". Practica con "hill", "well" y "still".'
+   lp:  labelEs 'Combinación final "-lp"', tipEs 'Deja sonar la "l" y cierra con una "p" clara.', bridgeEs 'Pronuncia las dos letras al final, como en "help".'
+   ft:  labelEs 'Combinación final "-ft"', tipEs 'Deja sonar la "f" y termina con una "t" clara.', bridgeEs 'Pronuncia las dos letras al final, como en "gift" y "left".'
+   xt:  labelEs 'Combinación final "-xt"', tipEs 'Suena "kst". Junta la "k", la "s" y la "t" sin vocales entre ellas.', bridgeEs 'Escucha las tres consonantes al final de "next".'
+   sk_end: labelEs 'Combinación final "-sk"', tipEs 'Haz una "s" larga y cierra con una "k" seca.', bridgeEs 'Pronuncia las dos letras al final de la palabra, como en "desk". En inglés no se agrega una "e" al final.'
+   st_end: labelEs 'Combinación final "-st"', tipEs 'Haz una "s" y toca la "t" enseguida.', bridgeEs 'Pronuncia las dos letras al final, como en "mist".'
+
+6. Must keep working: speech checking for every sh, ch, th, wh, ck, blend, short vowel and silent e word that exists today (same scores as before on the saved Azure results in tools/studio-tests/mic-fixtures), tap mode, Spanish supports, voice fits, rift locks, saved progress, the Balance Lab and Builder Mode. World 1, World 2 and World 3 Levels 1 to 3 play exactly as before.
+
+7. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-101: ng, nk, tch, double letters and end blends added to rule cards, speech checking, voice checks and Spanish tips." In BUILD.md section 4 C add a line for the new endings (ng and nk are checked for the n swap; tch rides on the ch check; double letters and the end blends use ordinary per-sound scoring). Add to Mr. Scott's decisions list: "The endings ng, nk, tch, ff, ll, ss and the end blends lp, ft, xt, sk, st are taught in World 3 Level 4 (Mistveil Gorge). A word with a doubled ending sets vowelSound to ff, ll or ss so its rule card and tile play the single sound. Keys sk_end and st_end mean the end blends; sk and st mean the start blends. (Claude, Dec 6, S-101)"
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play World 2 Level 4 and World 3 Level 3 for a minute: tiles, the Slow button and rule cards sound and look the same as before.
+3. Nothing new shows yet. The new endings appear with S-102.
+
+CLAUDE TESTS AFTER:
+- Diff touches only the listed files.
+- A small script feeds scoreAzureWord made-up Azure results: "sing" with a clear ŋ passes; "sing" heard as "sin" misses; "think" heard as "thin" and as "thing" miss; "match" heard as "mash" misses (ch branch); "hill" and "help" pass when read right; the same saved Azure results as before score exactly the same for sh, ch, th, wh, ck, blends and silent e words (tools/studio-tests/mic-fixtures).
+- inferWordPatterns gives ng for sing and length, nk for think, tch for match, floss for hill, lp for help, sk_end for desk, st_end for mist; nothing new for words that exist today.
+- getPatternRule returns the new entries; the sk_end entry plays the sound 'sk'.
+
+---
+
 ## S-85: Robot picks counters from the game's damage numbers (robot fix plan step 5, part 1)
 
 Status: tested (passed, Test 49, Studio f257463)

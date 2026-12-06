@@ -1,4 +1,4 @@
-// S-103 check: made-up Azure results for the start-blend lead fix (blank, blink, freng) and dropped-letter misreadings.
+// S-103 check (first version, stopped Dec 6; the new S-103 uses s103_table.mts and s103b_trial.mts): made-up Azure results for the start-blend lead fix (blank, blink, freng) and dropped-letter misreadings.
 // Usage (from the Studio clone): node_modules/.bin/tsx s103_trial.mts BEFORE_SPEECH AFTER_SPEECH
 (globalThis as any).localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 (globalThis as any).window = Object.assign(globalThis, { location: { hostname: 'x.github.io', pathname: '/' } });
