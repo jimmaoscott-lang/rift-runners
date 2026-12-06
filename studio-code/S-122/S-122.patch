@@ -1,0 +1,334 @@
+diff --git a/src/components/SettingsModal.tsx b/src/components/SettingsModal.tsx
+index ac23a37..c04a26e 100644
+--- a/src/components/SettingsModal.tsx
++++ b/src/components/SettingsModal.tsx
+@@ -1,4 +1,4 @@
+-import React, { useMemo, useState } from 'react';
++import React, { useEffect, useMemo, useState } from 'react';
+ import {
+   Check,
+   ClipboardCopy,
+@@ -43,6 +43,12 @@ import {
+   StoredProgress,
+ } from '../lib/metrics';
+ import { PatternVoiceProfile, speech, WordVoiceOverride } from '../lib/speech';
++import {
++  checkTeacherCodeChange,
++  TEACHER_CODE_SUCCESS_MESSAGE,
++  unlockResult,
++  usesStartingCode,
++} from '../lib/teacherCode';
+ import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+ 
+ interface SettingsModalProps {
+@@ -122,9 +128,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
+   const [showTeacherPrompt, setShowTeacherPrompt] = useState(false);
+   const [codeInput, setCodeInput] = useState('');
+   const [codeError, setCodeError] = useState('');
+-  const [newCodeInput, setNewCodeInput] = useState(settings.teacherCode || 'rift2026');
++  const [currentCodeInput, setCurrentCodeInput] = useState('');
++  const [newCodeInput, setNewCodeInput] = useState('');
++  const [newCodeAgainInput, setNewCodeAgainInput] = useState('');
++  const [showCodes, setShowCodes] = useState(false);
+   const [changeCodeMsg, setChangeCodeMsg] = useState<{ ok: boolean; text: string } | null>(null);
+ 
++  // Whenever Teacher Mode turns on or off, the code form starts empty again.
++  useEffect(() => {
++    setCurrentCodeInput('');
++    setNewCodeInput('');
++    setNewCodeAgainInput('');
++    setShowCodes(false);
++    setChangeCodeMsg(null);
++  }, [teacherMode]);
++
+   const refreshVoiceAdaptations = () => {
+     setGraceList(speech.getAllPatternGrace());
+     setVoiceProfiles(speech.getAllVoiceProfiles());
+@@ -1344,6 +1362,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
+                       setShowTeacherPrompt(false);
+                       setCodeInput('');
+                       setCodeError('');
++                      setCurrentCodeInput('');
++                      setNewCodeInput('');
++                      setNewCodeAgainInput('');
++                      setShowCodes(false);
+                       setChangeCodeMsg(null);
+                       setDialDrafts({});
+                     }}
+@@ -1356,50 +1378,104 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
+                 <form
+                   onSubmit={(e) => {
+                     e.preventDefault();
+-                    const cleaned = newCodeInput.trim();
+-                    if (!/^[A-Za-z0-9]{4,20}$/.test(cleaned)) {
+-                      setChangeCodeMsg({
+-                        ok: false,
+-                        text: 'Use 4 to 20 letters or numbers.',
+-                      });
++                    const result = checkTeacherCodeChange(
++                      settings.teacherCode,
++                      currentCodeInput,
++                      newCodeInput,
++                      newCodeAgainInput
++                    );
++                    if (!result.ok) {
++                      setChangeCodeMsg({ ok: false, text: result.message });
+                       return;
+                     }
+                     sound.sfx('select');
+-                    update('teacherCode', cleaned);
+-                    setNewCodeInput(cleaned);
+-                    setChangeCodeMsg({ ok: true, text: 'Teacher code saved.' });
++                    update('teacherCode', result.code);
++                    setCurrentCodeInput('');
++                    setNewCodeInput('');
++                    setNewCodeAgainInput('');
++                    setShowCodes(false);
++                    setChangeCodeMsg({ ok: true, text: TEACHER_CODE_SUCCESS_MESSAGE });
+                   }}
+                   className="space-y-2 pt-2 border-t border-amber-400/20"
+                 >
+-                  <label
+-                    htmlFor="change-teacher-code-input"
+-                    className="block text-xs font-semibold text-amber-100"
+-                  >
+-                    Change teacher code
+-                  </label>
+-                  <div className="flex flex-wrap items-center gap-2">
++                  <div className="text-xs font-semibold text-amber-100">Teacher code</div>
++                  {usesStartingCode(settings.teacherCode) && (
++                    <p className="text-xs font-semibold text-amber-300">
++                      This device still uses the starting teacher code. It is published in the game&apos;s public source, so students could find it. Choose your own code below.
++                    </p>
++                  )}
++                  <div className="space-y-2">
++                    <div>
++                      <label
++                        htmlFor="current-teacher-code-input"
++                        className="block text-xs font-semibold text-amber-100"
++                      >
++                        Current teacher code
++                      </label>
++                      <input
++                        id="current-teacher-code-input"
++                        type={showCodes ? 'text' : 'password'}
++                        value={currentCodeInput}
++                        onChange={(e) => setCurrentCodeInput(e.target.value)}
++                        maxLength={20}
++                        autoComplete="off"
++                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
++                      />
++                    </div>
++                    <div>
++                      <label
++                        htmlFor="new-teacher-code-input"
++                        className="block text-xs font-semibold text-amber-100"
++                      >
++                        New teacher code
++                      </label>
++                      <input
++                        id="new-teacher-code-input"
++                        type={showCodes ? 'text' : 'password'}
++                        value={newCodeInput}
++                        onChange={(e) => setNewCodeInput(e.target.value)}
++                        maxLength={20}
++                        placeholder="4 to 20 letters or numbers"
++                        autoComplete="off"
++                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
++                      />
++                    </div>
++                    <div>
++                      <label
++                        htmlFor="new-teacher-code-again-input"
++                        className="block text-xs font-semibold text-amber-100"
++                      >
++                        Type the new code again
++                      </label>
++                      <input
++                        id="new-teacher-code-again-input"
++                        type={showCodes ? 'text' : 'password'}
++                        value={newCodeAgainInput}
++                        onChange={(e) => setNewCodeAgainInput(e.target.value)}
++                        maxLength={20}
++                        autoComplete="off"
++                        className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
++                      />
++                    </div>
++                  </div>
++                  <label className="flex items-center gap-2 text-xs font-medium text-slate-200 cursor-pointer">
+                     <input
+-                      id="change-teacher-code-input"
+-                      type="text"
+-                      value={newCodeInput}
+-                      onChange={(e) => {
+-                        setNewCodeInput(e.target.value);
+-                        if (changeCodeMsg) setChangeCodeMsg(null);
+-                      }}
+-                      minLength={4}
+-                      maxLength={20}
+-                      placeholder="4 to 20 letters or numbers"
+-                      autoComplete="off"
+-                      className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
++                      type="checkbox"
++                      checked={showCodes}
++                      onChange={(e) => setShowCodes(e.target.checked)}
++                      className="h-4 w-4 cursor-pointer"
+                     />
+-                    <button
+-                      type="submit"
+-                      className="rounded-lg border border-amber-400/70 bg-amber-500/20 px-3.5 py-2 text-xs font-bold text-amber-100 hover:bg-amber-500/30 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+-                    >
+-                      Save code
+-                    </button>
+-                  </div>
+-                  <p className="text-[11px] text-slate-400">4 to 20 letters or numbers.</p>
++                    <span>Show codes</span>
++                  </label>
++                  <button
++                    type="submit"
++                    className="rounded-lg border border-amber-400/70 bg-amber-500/20 px-3.5 py-2 text-xs font-bold text-amber-100 hover:bg-amber-500/30 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
++                  >
++                    Change code
++                  </button>
++                  <p className="text-[11px] text-slate-400">
++                    Letters and numbers only, 4 to 20 characters. Capital letters count.
++                  </p>
+                   {changeCodeMsg && (
+                     <p
+                       className={`text-xs font-semibold ${
+@@ -1409,27 +1485,27 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
+                       {changeCodeMsg.text}
+                     </p>
+                   )}
++                  <p className="text-[11px] leading-relaxed text-slate-400">
++                    If you forget the code, there is no reset inside the game, so students cannot use one either. The only way back in is to clear this site&apos;s data in Chrome (Settings, Privacy and security, Site settings, View permissions and data stored across sites). That erases this device&apos;s saved progress and puts the starting code back. This lock keeps students out of teacher tools during normal play. It is not a security system.
++                  </p>
+                 </form>
+               </div>
+             ) : showTeacherPrompt ? (
+               <form
+                 onSubmit={(e) => {
+                   e.preventDefault();
+-                  const entered = codeInput.trim();
+-                  const expected = settings.teacherCode || 'rift2026';
+-                  if (entered === BUILDER_CODE) {
++                  const outcome = unlockResult(settings.teacherCode, codeInput, BUILDER_CODE);
++                  if (outcome === 'builder') {
+                     sound.sfx('select');
+                     setCodeInput('');
+                     setCodeError('');
+                     setShowTeacherPrompt(false);
+-                    setNewCodeInput(expected);
+                     onEnterBuilderMode();
+-                  } else if (entered === expected) {
++                  } else if (outcome === 'teacher') {
+                     sound.sfx('select');
+                     setCodeInput('');
+                     setCodeError('');
+                     setShowTeacherPrompt(false);
+-                    setNewCodeInput(expected);
+                     onEnterTeacherMode();
+                   } else {
+                     sound.sfx('tap');
+diff --git a/src/lib/teacherCode.ts b/src/lib/teacherCode.ts
+new file mode 100644
+index 0000000..3dc4c30
+--- /dev/null
++++ b/src/lib/teacherCode.ts
+@@ -0,0 +1,96 @@
++// src/lib/teacherCode.ts  (new file for the Rift Runners Studio build)
++//
++// The rules for the teacher code, kept in one small file with no imports so they can be tested
++// on their own. Nothing here saves, sends, logs or shows a code. The caller (SettingsModal.tsx)
++// passes the codes in and gets a plain answer back.
++//
++// Written and tested by Claude (the director) for task S-122. Copy this file exactly.
++
++/** The starting teacher code. It is public (it is in the game's source). Same value as DEFAULT_SETTINGS.teacherCode. */
++export const STARTING_TEACHER_CODE = 'rift2026';
++
++/** A teacher code is 4 to 20 letters or numbers. Capital letters count as different letters. */
++export const TEACHER_CODE_PATTERN = /^[A-Za-z0-9]{4,20}$/;
++
++/** The five messages, in the order they are checked. */
++export const TEACHER_CODE_MESSAGES = {
++  wrongCurrent: 'The current code is not right.',
++  badFormat: 'Use 4 to 20 letters or numbers. Capital letters count.',
++  startingCode: 'That is the starting code, and it is public. Choose a different one.',
++  sameAsCurrent: 'That is the code you already use. Choose a new one.',
++  mismatch: 'The two new codes do not match. Type them again.',
++} as const;
++
++export const TEACHER_CODE_SUCCESS_MESSAGE =
++  'Teacher code changed. It is saved on this device only. Rift Runners cannot show it to you again, so write it down and keep it somewhere safe.';
++
++export type TeacherCodeChangeResult = { ok: true; code: string } | { ok: false; message: string };
++
++/** The code that is really in force: the saved one, or the starting code when nothing valid is saved. */
++export function effectiveTeacherCode(savedCode: string | null | undefined): string {
++  return savedCode || STARTING_TEACHER_CODE;
++}
++
++/** True while this device still uses the starting code (nothing saved, or the starting code itself). */
++export function usesStartingCode(savedCode: string | null | undefined): boolean {
++  return effectiveTeacherCode(savedCode) === STARTING_TEACHER_CODE;
++}
++
++/**
++ * Checks a request to change the teacher code. Returns the first problem only, in this order:
++ *   1. the current code is not the saved code
++ *   2. the new code is not 4 to 20 letters or numbers
++ *   3. the new code is the starting code
++ *   4. the new code is the code already in use
++ *   5. the two new entries differ
++ * The current entry is trimmed (the unlock box trims too). The new entries are not trimmed,
++ * so a code with a space in it is refused by step 2.
++ */
++export function checkTeacherCodeChange(
++  savedCode: string | null | undefined,
++  currentEntry: string,
++  newEntry: string,
++  newEntryAgain: string
++): TeacherCodeChangeResult {
++  const inForce = effectiveTeacherCode(savedCode);
++  if (currentEntry.trim() !== inForce) {
++    return { ok: false, message: TEACHER_CODE_MESSAGES.wrongCurrent };
++  }
++  if (!TEACHER_CODE_PATTERN.test(newEntry)) {
++    return { ok: false, message: TEACHER_CODE_MESSAGES.badFormat };
++  }
++  if (newEntry === STARTING_TEACHER_CODE) {
++    return { ok: false, message: TEACHER_CODE_MESSAGES.startingCode };
++  }
++  if (newEntry === inForce) {
++    return { ok: false, message: TEACHER_CODE_MESSAGES.sameAsCurrent };
++  }
++  if (newEntry !== newEntryAgain) {
++    return { ok: false, message: TEACHER_CODE_MESSAGES.mismatch };
++  }
++  return { ok: true, code: newEntry };
++}
++
++/** The Builder code works only while the starting teacher code is still in place. */
++export function builderCodeAllowed(savedCode: string | null | undefined): boolean {
++  return usesStartingCode(savedCode);
++}
++
++/**
++ * Decides what the unlock box does with what was typed.
++ *   'builder' : open Builder Mode (only while the starting code is in place)
++ *   'teacher' : open Teacher Mode
++ *   'wrong'   : show "That code did not work."
++ * The entry is trimmed, as the unlock box did before. The Builder code is passed in so this file
++ * does not have to know it.
++ */
++export function unlockResult(
++  savedCode: string | null | undefined,
++  entry: string,
++  builderCode: string
++): 'builder' | 'teacher' | 'wrong' {
++  const entered = entry.trim();
++  if (entered === builderCode && builderCodeAllowed(savedCode)) return 'builder';
++  if (entered === effectiveTeacherCode(savedCode)) return 'teacher';
++  return 'wrong';
++}

@@ -78,6 +78,13 @@ GET_STATE = r"""() => {
   return { word, choices };
 }"""
 
+async def fake_worker(route):
+    """Pretend the speech worker answers /health (the container proxy blocks the real one)."""
+    if route.request.url.endswith("/health"):
+        await route.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body='{"ok":true,"region":"test"}')
+    else:
+        await route.abort()
+
 results = []
 def check(name, ok, detail=""):
     results.append((name, bool(ok)))
@@ -146,6 +153,18 @@ async def start_level(page):
     await btn(page, "Jump Straight to Battle"); await page.wait_for_timeout(2500)
     await btn(page, "Skip"); await page.wait_for_timeout(800)
 
+async def skip_tutorial(page):
+    for _ in range(6):
+        st = page.get_by_role("button", name="Skip tutorial")
+        if not await st.count():
+            break
+        try:
+            await st.first.click(timeout=1500)
+        except Exception:
+            pass
+        await page.wait_for_timeout(800)
+        await btn(page, "Yes, skip"); await page.wait_for_timeout(1000)
+
 async def go_to_step6(page):
     """Click through tutorial steps 1 to 5. Returns the text shown on step 6."""
     for _ in range(40):
@@ -204,9 +223,7 @@ async def main():
         forged = await tap_words(page, 1)
         body_t = (await body(page))
         # finish tutorial (skip) then play
-        st = page.get_by_role("button", name="Skip tutorial")
-        if await st.count():
-            await st.first.click(); await page.wait_for_timeout(700); await btn(page, "Yes, skip"); await page.wait_for_timeout(800)
+        await skip_tutorial(page)
         forged += await tap_words(page, 8)
         bt = (await body(page)).lower()
         check("A level: no SAY IT, no Voice check line, no 'tap mode active'", "say it" not in bt and "voice check" not in bt and "tap mode active" not in bt)
@@ -238,12 +255,6 @@ async def main():
         errs = []
         ctx, page = await new_page(b, errs)
         # Pretend the speech worker answers (the container proxy blocks it), so the Azure path is live.
-        async def fake_worker(route):
-            u = route.request.url
-            if u.endswith("/health"):
-                await route.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body='{"ok":true,"region":"test"}')
-            else:
-                await route.abort()
         await page.route(re.compile(r"https://rift-runners-speech\.jimmaoscott\.workers\.dev/.*"), fake_worker)
         await page.goto(URL, wait_until="domcontentloaded"); await page.wait_for_timeout(5500)
         n0 = len(speech_reqs(page))
@@ -257,7 +268,7 @@ async def main():
         check("C OFF: Progress Note no longer lists tap only", not await note_has(page, "Tap only mode (no microphone)"))
         await close_settings(page)
         await start_level(page)
-        await btn(page, "Skip tutorial", timeout=800); await page.wait_for_timeout(600); await btn(page, "Yes, skip"); await page.wait_for_timeout(1200)
+        await skip_tutorial(page)
         t = (await body(page)).lower()
         check("C OFF: SAY IT and Voice check line in the level", "say it" in t and "voice check:" in t)
         # positive control: pressing SAY IT reaches the mic / speech engine
@@ -304,6 +315,30 @@ async def main():
         t = await go_to_step6(page)
         check("D OFF: tutorial step 6 shows the original text", "Press Say It and read the word out loud. Or tap each sound, then press Forge." in t, t[t.find("STEP"):t.find("STEP")+140].replace("\n", " | "))
         check("D no console or page errors", not errs, "; ".join(errs[:3]))
+        await ctx.close()
+
+        # ---- E microphone tester running in Settings when the teacher turns it ON
+        errs = []
+        ctx, page = await new_page(b, errs)
+        await page.route(re.compile(r"https://rift-runners-speech\.jimmaoscott\.workers\.dev/.*"), fake_worker)
+        await page.goto(URL, wait_until="domcontentloaded"); await page.wait_for_timeout(5000)
+        await open_settings(page); await unlock(page)
+        tog = page.get_by_role("button", name="Tap only mode (no microphone)")
+        await tog.scroll_into_view_if_needed(); await tog.click(); await page.wait_for_timeout(1200)
+        test = page.get_by_role("button", name=re.compile(r'^Test "'))
+        await test.first.scroll_into_view_if_needed(); await test.first.click(); await page.wait_for_timeout(1500)
+        m = await mic(page)
+        listening = await page.get_by_role("button", name=re.compile(r"^Listening \(")).count()
+        check("E tester running with the setting OFF (live mic stream, button says Listening)", m["live"] >= 1 and listening == 1, str(m))
+        tog = page.get_by_role("button", name="Tap only mode (no microphone)")
+        await tog.scroll_into_view_if_needed(); await tog.click(); await page.wait_for_timeout(1500)
+        m = await mic(page)
+        t = await body(page)
+        check("E ON while tester runs: microphone released, tester gone, no result text left", m["live"] == 0 and "Listening (" not in t and "MISS on" not in t and "PASS on" not in t, str(m))
+        await tog.click(); await page.wait_for_timeout(800)  # OFF again
+        t = await body(page)
+        check("E OFF again: tester is idle and shows no stale message", "Listening (" not in t and "MISS on" not in t and 'Listening... Say' not in t)
+        check("E no console or page errors", not errs, "; ".join(errs[:3]))
         await ctx.close()
         await b.close()
 

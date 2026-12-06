@@ -704,39 +704,42 @@ CLAUDE TESTS AFTER: W4-L1 Expert and W8-L1 Hard Tune to ramp (4 seeds) and W8-L1
 
 ## S-112: Lab speed 5: Power Plan uses every processor core (Lab only)
 
-Status: ready (run after S-111)
+Status: ready (run after S-111, which is built, tested and already synced)
 Goes with: Fable Lab speed review 3.1, second half
+Prewritten code: yes (tested on Studio 82d82d1). The code is in `studio-code/S-112/` in this repo (main branch). AI Studio copies it exactly.
+
+What this does, in plain words: today one worker does all the seeds of a Power Plan run, one after another. After this prompt a small team of workers (one per processor core, up to 8) does the seeds at the same time. The answers are put back in the original seed order, so every number comes out the same to the last digit. Only the speed changes. Claude measured 1.7x to 2.5x faster on a 4 core machine that other jobs were also using (rough, the timing moves by 20 to 30 percent).
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-112: Run the Power Plan's seeds side by side, one Web Worker per processor core. Lab only, no change to any result. Touch only src/balance/labWorker.ts, src/balance/labTypes.ts, src/components/PowerPlanPanel.tsx and one new file, src/balance/powerPlanPool.ts. Do not touch sim.ts, bot.ts, powerPlanRunner.ts (S-111 finished it), labRunner.ts, BalanceLabScreen.tsx, the game, levels, towers, creatures, words, speech checking, Spanish supports or save data.
+Task S-112: Run the Power Plan's seeds side by side, one Web Worker per processor core. Lab only, no change to any result.
+
+Claude has written and tested this code on Studio 82d82d1. Copy it exactly from the studio-code/S-112/ folder in jimmaoscott-lang/rift-runners (main branch, read only). Do not retype it, reformat it or reorder it. Read studio-code/S-112/README.md first.
+
+Touch only these files:
+- src/balance/powerPlanPool.ts (new file): copy studio-code/S-112/powerPlanPool.ts
+- src/balance/labTypes.ts: copy studio-code/S-112/labTypes.ts
+- src/balance/labWorker.ts: copy studio-code/S-112/labWorker.ts
+- src/components/PowerPlanPanel.tsx: copy studio-code/S-112/PowerPlanPanel.tsx
+Do not touch sim.ts, bot.ts, powerPlanRunner.ts (S-111 finished it), labRunner.ts, BalanceLabScreen.tsx, the game, levels, towers, creatures, words, speech checking, Spanish supports or save data.
 
 The rule: every number the Power Plan prints, and every field Copy results shows, must stay exactly the same as with one worker.
 
-1. labTypes.ts: add a request { type: 'run_power_plan_seed'; runId: number; jobId: number; job: PowerPlanSeedJob; baseSeed: number } to LabWorkerRequest, and a message { type: 'power_plan_seed_done'; runId: number; jobId: number; part: PowerPlanSeedPart } to LabWorkerMessage.
+Steps:
+1. Create src/balance/powerPlanPool.ts from the file in the folder, whole file.
+2. For labTypes.ts, labWorker.ts and PowerPlanPanel.tsx: the folder holds the complete patched file, made from Studio 82d82d1, and studio-code/S-112/S-112.patch shows exactly what changed. Before you replace a file, check that the lines the patch shows as unchanged (the ones without a + or -) match your file. If they match, replace your file with the complete copy. If your file has changed since 82d82d1 in a way the patch does not expect, or if any file in the folder is missing, do not overwrite anything. Make the same changes by hand, following the patch file, and tell Mr. Scott what was different.
+3. What the code does, so you can check it afterwards:
+   a. labTypes.ts: a new request 'run_power_plan_seed' (runId, jobId, job, baseSeed) and a new message 'power_plan_seed_done' (runId, jobId, part).
+   b. labWorker.ts: on 'run_power_plan_seed' it calls computePowerPlanSeedPart(req.job, req.baseSeed) and posts the part exactly as it is (no rounding, no JSON text). The old 'run_power_plan' handler is kept.
+   c. powerPlanPool.ts: createPowerPlanSeedPool(size) returns { size, getParts, terminate }. Workers are started when a job needs one, up to size. getParts returns Promise.all over the seeds, so the parts come back in seed order, never in the order they finish. terminate() stops every worker and rejects waiting jobs with Error("stopped"). A worker error rejects that call.
+   d. PowerPlanPanel.tsx: pool size is Math.max(1, Math.min(navigator.hardwareConcurrency || 2, 8)). A single run makes a pool and calls runPowerPlan(options, pool.getParts) on the page, saves and shows the result exactly as before, then ends the pool. Run all Worlds 5 to 8 uses one pool for the whole batch, runs the steps one after another in the same order, starts Tune steps from PLANNED_DEFAULT_BALANCE, uses the saved tuned health for alarm steps, and saves the result and the batch state after every step so Resume works. Stop, an error, or closing the Lab ends the pool and ignores the "stopped" error; a stopped run saves no result. The progress strip shows "Using N cores" while a run is going.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add to BUILD.md under the Balance Lab notes: "Power Plan runs one worker per core (S-112). Seed parts are combined in seed order. Never combine in finish order. The code came from studio-code/S-112 in jimmaoscott-lang/rift-runners."
 
-2. labWorker.ts: on 'run_power_plan_seed', call computePowerPlanSeedPart(req.job, req.baseSeed) and post { type: 'power_plan_seed_done', runId, jobId, part }. Post the part object as it is. Do not round, reformat or JSON-encode any number. Errors go back as the usual 'error' message with the same runId. Keep the old 'run_power_plan' handler working.
-
-3. New file src/balance/powerPlanPool.ts exports createPowerPlanSeedPool(size: number) that returns { size, getParts, terminate }.
-   a. It starts size workers with new Worker(new URL('./labWorker.ts', import.meta.url), { type: 'module' }).
-   b. getParts matches the SeedPartsFn type from powerPlanRunner.ts. It sends one 'run_power_plan_seed' job per seed to the next free worker, calls onSeedDone() as each one finishes, and returns Promise.all over the seeds list, so the parts come back in seed order no matter which finishes first.
-   c. terminate() stops every worker and rejects any job still waiting with an Error("stopped").
-   d. An 'error' message or a worker onerror rejects that call to getParts with the message.
-
-4. PowerPlanPanel.tsx:
-   a. Pool size: Math.max(1, Math.min(navigator.hardwareConcurrency || 2, 8)).
-   b. A single run (Tune to ramp or any alarm button): make a pool, then call await runPowerPlan({ config, onProgress }, pool.getParts) right in the panel, with the same config the panel sends today. On success, save and show the result exactly as the 'power_plan_done' handler does today. Then terminate the pool.
-   c. Run all Worlds 5 to 8: use one pool for the whole batch. Run the steps one after another, in the same order as today, with the same health choice (Tune steps start from PLANNED_DEFAULT_BALANCE; alarm steps use the tuned health saved for that cell). Save the result and the batch state after every step, exactly as today, so Resume still works. Only the seeds inside one step run side by side.
-   d. Stop, an error, or closing the panel: terminate the pool, and ignore the "stopped" error that follows. A run that was stopped must not save a result.
-   e. Next to the elapsed time, show: "Using N cores" (N = the pool size).
-
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add to BUILD.md under the Balance Lab notes: "Power Plan runs one worker per core (S-112). Seed parts are combined in seed order. Never combine in finish order."
-
-Done when: lint and build pass; "Using N cores" shows during a run; Tune to ramp on W8-L1 Hard gives the same health and Lab W / A as before, faster; Stop ends the run and Resume continues a Run all Worlds 5 to 8; the game is unchanged. Do not sync yet (sync after S-113).
+Done when: lint and build pass; the four files above are the only files changed; "Using N cores" shows during a run; Tune to ramp on W8-L1 Hard gives the same health (0.448) and Lab W / A (100 / 85.1) as before, faster; Stop ends the run and Resume continues a Run all Worlds 5 to 8; the game is unchanged. Do not sync yet (S-111 is already synced; sync after S-113).
 ```
 
-CLAUDE TESTS AFTER: headless Chrome with real workers: W8-L1 Hard Tune to ramp and 8-seed alarm, and W4-L1 Expert Tune to ramp, full-result hashes identical to the single-worker result; Stop and Resume; timing.
+CLAUDE TESTS AFTER: diff of the Studio against studio-code/S-112 (the four files should be identical to the shipped copies). Headless Chrome with real workers: W8-L1 Hard Tune to ramp and 8-seed alarm, and W4-L1 Expert Tune to ramp, full-result hashes identical to the single-worker result (cc7cef7fe009f12e, 7ae08d5d8a98c4ce and cba226883c51b08b); Stop and Resume; closing the Lab leaves no workers; timing. The test script is tools/lab-speed/browser/s112_s113_panel_test.py.
 
 ---
 
@@ -744,29 +747,36 @@ CLAUDE TESTS AFTER: headless Chrome with real workers: W8-L1 Hard Tune to ramp a
 
 Status: ready (run after S-112)
 Goes with: Fable Lab speed review 3.3 and 3.4
+Prewritten code: yes (tested on Studio 82d82d1, on top of the S-112 files). The code is in `studio-code/S-113/` in this repo (main branch). AI Studio copies it exactly.
+
+What this does, in plain words: during a long Lab run the page tells Chrome not to freeze the tab and not to dim the screen, and lets both go when the run ends. The running time on screen ticks once a second. If the browser cannot save the Power Plan results (storage full), a red message tells you to Copy results and clear the old ones. No Lab number can change.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-113: Keep long Lab runs alive and warn when results cannot be saved. Lab only. Touch only src/components/PowerPlanPanel.tsx and src/components/BalanceLabScreen.tsx (you may add one small helper file, src/balance/keepAwake.ts). Do not touch sim.ts, bot.ts, powerPlanRunner.ts, powerPlanPool.ts, labWorker.ts, the game, levels, towers, creatures, words, speech checking, Spanish supports or save data. No Lab number can change.
+Task S-113: Keep long Lab runs alive and warn when results cannot be saved. Lab only. No Lab number can change.
 
-1. Keep awake while a run is going (Power Plan single runs, Run all Worlds 5 to 8, and Balance Lab runs):
-   a. Hold a Web Lock: navigator.locks.request('rift-lab-run', () => promise that ends when the run ends). Chrome does not freeze a tab that holds a lock.
-   b. Ask for a screen wake lock: navigator.wakeLock.request('screen'). If the tab becomes visible again while a run is going (visibilitychange), ask again. Release it when the run ends, stops or errors.
-   c. Both are optional browser features: if one is missing or refused, carry on silently.
+Claude has written and tested this code on Studio 82d82d1, on top of the S-112 files. Copy it exactly from the studio-code/S-113/ folder in jimmaoscott-lang/rift-runners (main branch, read only). Do not retype it, reformat it or reorder it. Read studio-code/S-113/README.md first.
 
-2. The elapsed time display updates once a second (setInterval 1000) in both panels, instead of every 200 ms.
+Touch only these files:
+- src/balance/keepAwake.ts (new file): copy studio-code/S-113/keepAwake.ts
+- src/components/PowerPlanPanel.tsx: copy studio-code/S-113/PowerPlanPanel.tsx
+- src/components/BalanceLabScreen.tsx: copy studio-code/S-113/BalanceLabScreen.tsx
+Do not touch sim.ts, bot.ts, powerPlanRunner.ts, powerPlanPool.ts, labWorker.ts, labTypes.ts, the game, levels, towers, creatures, words, speech checking, Spanish supports or save data.
 
-3. PowerPlanPanel.tsx, saveRunsToStorage: if saving fails, do not ignore it. Show this red message above the results list until the next successful save:
-   "Results could not be saved on this computer (storage is full). Click Copy results now so nothing is lost, then Clear old results."
-   Keep MAX_SAVED_RUNS at 250 and keep the batch state save as it is.
+Steps:
+1. Create src/balance/keepAwake.ts from the file in the folder, whole file.
+2. For PowerPlanPanel.tsx and BalanceLabScreen.tsx: the folder holds the complete patched file, and studio-code/S-113/S-113.patch shows exactly what changed (it goes on top of S-112). Before you replace a file, check that the lines the patch shows as unchanged (the ones without a + or -) match your file. If they match, replace your file with the complete copy. If your file has changed since the S-112 step in a way the patch does not expect, or if any file in the folder is missing, do not overwrite anything. Make the same changes by hand, following the patch file, and tell Mr. Scott what was different.
+3. What the code does, so you can check it afterwards:
+   a. Keep awake while a run is going (Power Plan single runs, Run all Worlds 5 to 8, Balance Lab runs and Test plan runs): startKeepAwake() holds a Web Lock named 'rift-lab-run' (shared mode, so two Lab tabs never wait for each other) and asks for navigator.wakeLock.request('screen'). If the tab becomes visible again while a run is going (visibilitychange) and the screen lock is gone, it asks again. Both are let go when the run ends, stops or errors, and when the screen closes. If a feature is missing or refused, nothing happens and nothing is shown.
+   b. The elapsed time display updates once a second (setInterval 1000) in both panels, instead of every 200 ms.
+   c. PowerPlanPanel.tsx: if saving the results fails, a red message shows above the results list until the next successful save. The exact text is: "Results could not be saved on this computer (storage is full). Click Copy results now so nothing is lost, then Clear saved." (The first draft of this prompt said "Clear old results", but the button is named "Clear saved", so the text uses the button's name.) MAX_SAVED_RUNS stays 250 and the batch state save is unchanged.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add to BUILD.md under the Balance Lab notes: "Lab runs hold a Web Lock and a screen wake lock (S-113, src/balance/keepAwake.ts). A failed Power Plan save shows a red message. The code came from studio-code/S-113 in jimmaoscott-lang/rift-runners."
 
-4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
-
-Done when: lint and build pass; during a Power Plan run the elapsed time ticks once a second; the screen does not dim during a long run on a laptop; the game is unchanged. Sync to GitHub now (end of Batch B: S-111, S-112, S-113).
+Done when: lint and build pass; the three files above are the only files changed; during a Power Plan run the elapsed time ticks once a second; the screen does not dim during a long run on a laptop; the game is unchanged. Sync to GitHub now (end of Batch B: S-112 and S-113; S-111 was already synced).
 ```
 
-CLAUDE TESTS AFTER: code check of the locks and the message; one Power Plan run in headless Chrome still matches; Mr. Scott checks the screen stays on during a real run.
+CLAUDE TESTS AFTER: diff of the Studio against studio-code/S-112 and studio-code/S-113 (the shipped files should match). Code check of the locks and the message; one Power Plan run in headless Chrome still matches (hashes cc7cef7fe009f12e, cba226883c51b08b, 7ae08d5d8a98c4ce); the regular Balance Lab still runs. Test script: tools/lab-speed/browser/s112_s113_panel_test.py. Mr. Scott checks that the screen stays on during a real run, and that the red message reads clearly if he can make a save fail.
 
 ---
 

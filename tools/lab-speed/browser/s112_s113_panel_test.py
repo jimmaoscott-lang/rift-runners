@@ -268,9 +268,8 @@ async def main():
                 saved_runs_in_storage=(await pg.evaluate(SHA)).get("n"))
             await pg.context.close()
         if "lab" in tests:
-            pg = await fresh()
-            await pg.get_by_role("button", name="Balance Lab", exact=True).click(); await pg.wait_for_timeout(500)
-            await pg.locator("select").first.select_option("w1-l1")
+            pg = await open_page(browser, url, cores); await open_lab(pg)   # the Lab opens on the Balance Lab tab
+            await pg.locator("select:visible").first.select_option("w1-l1")
             await pg.get_by_role("button", name="Run", exact=True).click(); t = time.time()
             await pg.wait_for_timeout(1500)
             mid = await pg.evaluate("() => JSON.parse(JSON.stringify(window.__keep, (k, v) => k === 'sentinels' ? v.map(s => s.released) : v))")
@@ -282,7 +281,7 @@ async def main():
             clip = await pg.evaluate("() => navigator.clipboard.readText()")
             import hashlib
             clean = "\n".join(l for l in clip.splitlines() if not re.search(r"\b\d+(\.\d+)?\s*(s|sec|seconds|ms)\b", l, re.I))
-            open(f"/tmp/lab_copy_{port}.txt", "w").write(clip)
+            open(f"lab_copy_{sys.argv[2].replace(',', '_')}_{port}.txt", "w").write(clip)   # saved in the current folder
             out(test="lab", seconds=round(time.time() - t, 1), keep_while_running=mid, keep_at_end=end, copy_chars=len(clip),
                 copy_sha_no_time_lines=hashlib.sha256(clean.encode()).hexdigest()[:16], errors=pg.errs[:3])
             await pg.context.close()
