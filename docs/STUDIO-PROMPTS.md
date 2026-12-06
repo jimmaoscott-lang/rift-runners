@@ -23,6 +23,44 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-123: Keep the Level Report buttons on screen
+
+Status: ready
+Goes with: Test 60 problem 1 (Next is below the bottom edge at 1093 x 614 after a win)
+
+Why: on a Chromebook at 125% zoom (1093 x 614) the win report is taller than the screen. The Mastery box pushes "Next" down, and the student has to scroll to find the only way forward. Looks only; no game numbers change.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-123: keep the buttons on the Level Report always on screen. Do only this task.
+
+Files to change: src/components/LevelReportOverlay.tsx, BUILD.md, docs/SESSION-LOG.md. Leave every other file alone: App.tsx, ResultsScreen.tsx, the battle engine, metrics.ts, all balance and data files, speech checking, Spanish supports and save data.
+
+Today the Level Report screen is one scrolling area (the div with classes "relative z-10 flex h-full w-full flex-col items-center overflow-y-auto") that holds the header, the cards, the Mastery box and, last of all, the "Bottom Action Buttons" row. When the content is taller than the window the buttons scroll off the bottom.
+
+1. Take the "Bottom Action Buttons" row out of the scrolling area and make it a footer that stays at the bottom of the screen. Put the header, the cards and the Mastery box in a scrolling area that fills the space above the footer ("min-h-0 flex-1 overflow-y-auto", keeping the existing padding and the "my-auto max-w-4xl" column). The footer is a solid bar: "shrink-0 border-t border-slate-700 bg-[#0b1020] px-4 py-3", with the buttons centered inside it ("flex flex-wrap items-center justify-center gap-3"). The outer wrapper that holds the scrolling area and the footer is a column that fills the screen ("relative z-10 flex h-full w-full flex-col").
+2. Keep every button exactly as it is: same labels, order, icons, colors, sizes, sounds and click actions. Win: "Next". Loss: "Map" then "Play again". Remove only the old top padding on the row ("pt-1").
+3. "Hide report" stays in the header at the top right. The frozen battlefield picture and the dark layer stay behind everything, as today. The solid footer sits on top of them.
+4. Nothing else changes: no new text, no new colors, no change to what the cards show.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add to BUILD.md under Mr. Scott's decisions: "The Level Report's Next, Map and Play again buttons stay pinned at the bottom of the screen so they are always visible (S-123)."
+
+Done when:
+- At 1366 x 768 and at 1093 x 614, after a win with three weapons, "Next" is fully on screen without scrolling.
+- At both sizes, after a loss with four weapons and a "Got past" card, "Map" and "Play again" are fully on screen without scrolling. The cards above them scroll if they are taller than the space.
+- "Hide report" is still at the top right of the header and still works.
+- The battlefield picture still shows behind the dark layer, and no text or button is cut off at the sides.
+- The Tab key reaches "Hide report", the "Got past" rows and the footer buttons.
+- Next, Map, Play again and Hide report still do what they did before.
+- Lint and build pass.
+```
+
+CLAUDE TESTS AFTER:
+- Run `tools/studio-tests/s90_92_report.py 1366 768 a` and `... 1093 614 b`. All 46 checks must pass at both sizes, including `win_next_button_on_screen_without_scrolling` and `loss_map_and_play_again_on_screen`.
+- Diff touches only LevelReportOverlay.tsx (the footer move), BUILD.md and the session log.
+
+---
+
 ## S-122: Teacher can change the teacher code (three boxes, confirm by typing twice)
 
 Status: hold until Mr. Scott confirms the forgotten-code and Builder code decisions (docs/IT-STAGE1-CHECK.md). Run after S-121.
@@ -427,7 +465,7 @@ CLAUDE TESTS AFTER:
 
 ## S-111: Lab speed 4: Power Plan seed work split out (no workers yet) (Lab only)
 
-Status: built in AI Studio (Mr. Scott, Dec 6, end of day) but NOT synced to GitHub yet. Tell AI Studio to finish it (do not redo it); sync after S-113
+Status: tested (passed Dec 6, Test 60, Studio 82d82d1)
 Goes with: Fable Lab speed review 3.1, first half
 
 PASTE INTO AI STUDIO:

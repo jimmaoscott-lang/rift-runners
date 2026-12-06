@@ -4,6 +4,78 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 60: S-90 to S-92 tested (Level Report), S-111 checked, new golden plans (December 6, 2026, Sonnet)
+
+Studio 82d82d1 (the Level Report is in 0b59a4f and dccbb86; S-111 is 82d82d1, last tested commit 1ebcb62). Lint and build were done on the Studio folder before this test. Read only; nothing in the Studio was changed. Played the built `dist` served under `/rift-runners-studio/` in headless Chrome at 1366 x 768 and 1093 x 614 (a Chromebook at 125% zoom). Headless Chrome cannot hear audio, use a real mic or reach the speech worker, so nothing below says anything about sound.
+
+**Verdicts**
+
+| Prompt | Verdict |
+|---|---|
+| S-90 (kill and leak tracking) | **Passed.** |
+| S-91 (Level Report screen) | **Passed with one problem to fix:** at 1093 x 614 the "Next" button is below the bottom edge after a win (problem 1). Fix prompt S-123. |
+| S-92 (Hide report, Show level report, Totals) | **Passed.** |
+| S-111 (Power Plan seed work split out) | **Passed.** Same numbers as the old code to the last digit. |
+| New golden plan set | **Saved** as `golden_82d82d1.json` and `.log`. |
+
+**S-90 to S-92 checks (46 checks per screen size, script `tools/studio-tests/s90_92_report.py`; 46 of 46 pass at 1366 x 768, 45 of 46 at 1093 x 614, the one miss is problem 1)**
+
+How it was played: Level 1 (Thornwood Edge, Normal), 14 Archer Towers, 3 Frost Totems and 2 Stone Golems placed with real clicks, waves called, defenders killing real creatures. A forced finish at Wave 4 gave a real win with real kill counts. A natural run gave a real loss (anchor fell on Wave 7). Reading was not played (crystals were granted), so the Mastery card shows 0 words.
+
+- **Kills per weapon.** The numbers on the report equal the engine's counts. Win (1093 run): Frost Totem 67 Slow, Archer Tower 66 Kills, Stone Golem 2 Stop; the engine's kill total was 67 and the report's Kills row is 66 (one kill came from another source). In the 1366 run's win the Kills row equaled the engine total exactly. Natural loss: Archer Tower 223 Kills, Frost Totem 262 Slow, Stone Golem 74 Stop. Rows sort largest first. Support towers show Slow or Stop, never Kills.
+- **What got past.** The "Got past" card appears only when something got through (loss: Thornback 10 and Rift Wisp 1 in the natural run; the forced loss: Rift Wisp 1). It does not appear on the clean win. Tapping a row opens that creature's Intel card, and closing it returns to the report.
+- **Report timing and buttons.** The report appears only when the level ends, before the cutscene. Win: "You win!" with stars, world, level and difficulty, "Hide report" top right, "Next". Loss: "Try again!", "Hide report", "Map", "Play again" (no "Next"). "Next" goes to the Victory cutscene. "Map" goes to the level cards on the title page. "Play again" starts a fresh battle.
+- **Battle loop stopped.** On the report: 0 animation frames in 1.2 seconds, the engine's loop is frozen, and no creatures, shots or particles are left. The still picture of the battlefield is a real image (about 2 MB in memory, not saved: the saved progress is 1,351 bytes and holds no image).
+- **Hide report.** Default on. Tapping Hide report saves `showLevelReport: false`, goes straight on to the cutscene, and then the results screen shows "Show level report". A copy of the saved data loaded into a brand new browser keeps the setting. With it hidden, a loss skips the report. "Show level report" opens the report again and turns the setting back on.
+- **Totals.** The weapon totals are saved (`weaponTotals`) and carry into a new browser. The defender bar at the bottom shows "Total N" on each weapon card (Archer 66, Frost 67, Golem 2 after the win; Spike Pit 0 because it was not used), matching the saved numbers. The build shows them in the bottom defender bar, not in a side panel, and the Loadout window shows them too.
+- **Tap a placed tower.** The pop-up shows "Kills 9" (1366) and "Kills 10" (1093), matching the engine's count for that tower.
+- **Student screens.** No developer words (Playtest, Unlock, Clear lock, Preview, Debug, Lab) on the report. Smallest text is 12 px, nothing is clipped off the sides. The only console messages are the blocked speech worker and a local speech-health 404, both expected on this computer.
+- **Balance.** The S-90 to S-92 commits do not touch `sim.ts`, `level1.ts` data or any number. The engine changes are counting, the frozen picture and the loop stop. The old golden plans replayed on the new code move only in the two places Test 57 already blamed on S-89 (see below).
+
+**S-111 checks**
+
+- **Diff 1ebcb62..82d82d1** touches four files: `powerPlanRunner.ts`, `labWorker.ts`, `BUILD.md`, `docs/SESSION-LOG.md`. It does not touch `sim.ts`, `bot.ts`, `labRunner.ts`, `PowerPlanPanel.tsx`, the game, levels, words or speech, as the prompt asked.
+- It matches the prompt line by line: the exported `PowerPlanSeedJob`, `PowerPlanSeedPart` and `computePowerPlanSeedPart` (it calls `buildContext`, works out `cellSeed` and `startPlans`, copies the `runBalanceBot` options and the `simulateBattle` options, and returns the bot fields and the replays); `evaluateSinglePass` takes `parts` and uses `parts[i].bot` and `parts[i].replays[ri]`, with the sums still in seed order; `runPowerPlan` is async with `SeedPartsFn` and a default `computePartsHere`; the Tune loop passes `roundedB` and `[]`, the other modes pass `requestedBalanceScale` and `excludedTypes`; progress counts finished seeds ("Try 2/6 (health 0.448) · 3/4 seeds done"); `labWorker.ts` awaits the result inside an async handler with the same try and catch. The BUILD.md line and SESSION-LOG entry are there.
+- **Same numbers, old 1ebcb62 against new 82d82d1, 4 seeds (101, 202, 303, 404), whole-result hash (without id, createdAt and elapsedMs) identical in every case:**
+
+| Run | Result (same in old and new) | Seconds old / new |
+|---|---|---|
+| W4-L1 Expert, Tune to ramp | health 0.296, Lab 100 / 85.5, best 100 / 99.75, tries 0.311 (95 / 73), 0.278 (100 / 92), 0.296 (100 / 86) | 90.8 / 90.8 |
+| W8-L1 Hard, Tune to ramp | health 0.448, Lab 100 / 85.1, ramp 81.5 | 38.9 / 40.2 |
+| W4-L1 Expert, no Rail | identical | 35.6 / 33.4 |
+| W8-L1 Hard, all towers | identical | 41.2 / 37.1 |
+| W8-L1 Hard, Tune to ramp, 8 seeds (the alarm) | identical | 65.6 / 71.2 |
+
+  Speed is the same, as expected: S-111 only reorganizes the work, the worker pool comes later. The times were taken while two other jobs shared the 4 cores.
+- **Full 60-cell Lab comparison: not run, on purpose.** The Lab goes through `labRunner.ts`, `bot.ts` and `sim.ts`, and none of them changed between the two commits, so the Lab cannot give different numbers. The five Power Plan runs above cover the only code S-111 touched, including the Tune path, the other-modes path (`no_rail` uses `excludedTypes`, `all` uses the plain path) and the 8 seed case.
+- **Golden plans.** The saved 9fe0712 plans replayed on the new code: 102 same, 2 moved (W3-L2 Expert best 16/20 and 66% Anchor became 15/20 and 58%; W3-L3 Expert best 99% Anchor became 87%). Those are the two Test 57 blamed on S-89, and they are the only two. The new set saved at 82d82d1 holds 120 plans (the old 104 plus 16 for W3-L4 and W3-L5). Compared with 9fe0712, only W3-L2 and W3-L3 Expert plans changed (the robot picked different best and first-try plans after S-89 changed their health; new best results W3-L2 Expert 20/20 and 99%, W3-L3 Expert 20/20 and 98%). Checking the new set against the new code: 0 plans moved.
+
+**Ranked problems**
+
+1. **After a win, the "Next" button is below the bottom of the screen at 1093 x 614 (Chromebook at 125% zoom).** The report is 704 px tall in a 614 px window, so a student sees the cards and the Mastery box and no way forward until they scroll about 90 px (the only other way on is "Hide report", which also turns the report off for good). It is fine at 1366 x 768 (the buttons fit). A loss with a short list fits at 1093 x 614 too, but a loss with a long weapon list, a "Got past" card and a Mastery box with five vowels (later worlds) will push "Map" and "Play again" down the same way. This is the core screen of the new feature on the exact device the students use. Sure: measured at both sizes, screenshot `s90_b_win_report.png`. Fix: S-123 pins the buttons to the bottom of the screen.
+2. **Slow and Stop numbers sit in the same ranking as Kills, and some kills are not shown.** In the natural loss the Frost Totem row (262 Slow) is listed above the Archer row (223 Kills). A student can read that as Frost being the top killer. Also the engine counted 242 kills but the report's Kills rows add up to 223: the other 19 final hits belong to the Golem and Frost Totem, and the report shows those towers only as Stop and Slow. Both follow `docs/LEVEL-REPORT.md` as written, so this is not a failure. It is a design question for Mr. Scott: list weapons by Kills first and Slow and Stop rows after them, and decide whether the Golem (it does hit) should show Kills too. Not sure it matters to students; no prompt written.
+3. **"Show level report" is below the first screen on a win** (at both sizes it needs a scroll; reachable by scrolling, and the loss results screen shows it without scrolling at 1366 x 768). The results screen is old and already long. Low. Not worth a prompt unless Mr. Scott finds the button hard to find.
+4. **Spanish supports are not on the report** (the labels are English only, as the prompts asked: "short words"). Watch item, not a failure.
+
+**What was not tested**
+- Audio and the mic (headless Chrome). The report is meant to play no narrator audio; the code stops speech when it opens, but the Intel card opened from "Got past" will read aloud if the student has read-aloud on. Not heard.
+- A student login on a school Chromebook (play, sign out, sign in, check totals). S-93 is still not run; Claude only checked the saved data in a browser copy.
+- Only Level 1 on Normal was played. Not played: the Meteor and Mega Forge rows (code reading shows a flame and a sparkle icon), World 2 and World 3 towers and icons, the support pop-up wording ("Slow N" and "Stop N" on a tapped Frost Totem or Golem), Spanish captions on, reading words (the Mastery box was all zeros), and the natural win (the win was a forced finish at Wave 4 after real kills; the natural run lost).
+- The Power Plan and Lab screens in a browser: no check that the progress bar moves with the new async handler, only Node runs.
+- Chromebook speed or memory. The frozen picture is about 2 MB and is freed when the screen closes.
+
+**What Mr. Scott should check by hand**
+1. On the Chromebook at 125% zoom, win Level 1 and look at the report: is "Next" on the screen without scrolling? (Expected: not yet. After S-123: yes.)
+2. Lose a level with several towers placed. Does the report match what you saw (the towers that did the work, the creatures that got past)? Tap a "Got past" row and close the card.
+3. Tap "Hide report", finish the cutscene, look for "Show level report" on the end screen. Play another level and confirm the report is skipped. Tap "Show level report" and confirm it comes back.
+4. Tap a placed tower during a level and read the number.
+5. Using a student login: play, sign out, sign in, and look at the "Total" numbers on the weapon cards (this is S-93's question).
+6. Decide problem 2: should Slow and Stop rows sit below the Kills rows?
+
+**Files saved (this test):** `tools/studio-tests/s90_92_report.py` (plus its two run logs `s90_92_report_1366.log` and `s90_92_report_1093.log`), `tools/studio-tests/pp_cell_await.mts` (the lab-speed `pp_cell.mts` with `await`, needed for S-111 because `runPowerPlan` is now async; works on old and new code), `tools/studio-tests/golden_82d82d1.json` and `.log`.
+
+---
+
 ## Test 59: S-117 tested (December 6, 2026, Sonnet)
 
 Studio 1ebcb62. Lint and build pass. The only source change is the one line in `scoreAzureWord`, exactly as written. Claude's scratch table gives the same results as before the change for every correct reading and flips "odd for old", "kihnd" and "cot for cold" to miss. All 150 saved mic readings (plain, grace, Spanish) score the same, and the 92 start-blend readings give the same 90 of 92. AI Studio's live benchmark: 56 of 56 correct long vowel readings pass (14 words, 4 voices) and 28 of 28 swaps miss, including "odd" for "old" on all 4. **Passed.** Not tested: real mic by ear.

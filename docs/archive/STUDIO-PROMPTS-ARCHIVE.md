@@ -912,7 +912,7 @@ CLAUDE TESTS AFTER: run size.ts on the same map and compare a few rows.
 
 ## S-92: Level report hide and show setting, side panel totals
 
-Status: built (Mr. Scott built it directly, Studio 0b59a4f and dccbb86, Dec 5). Do not run again.
+Status: tested (passed Dec 6, Test 60; S-91 follow-up S-123)
 Goes with: CHECKLIST "Level report"; mockups approved Dec 5 (Design canvas "Rift Runners Wave Report Mockups")
 
 PASTE INTO AI STUDIO:
@@ -929,7 +929,7 @@ CLAUDE TESTS AFTER:
 
 ## S-91: Level report screen (win and loss, before the cutscene)
 
-Status: built (Mr. Scott built it directly, Studio 0b59a4f and dccbb86, Dec 5). Do not run again.
+Status: tested (passed Dec 6, Test 60; S-91 follow-up S-123)
 Goes with: CHECKLIST "Level report"; mockups approved Dec 5
 
 PASTE INTO AI STUDIO:
@@ -947,7 +947,7 @@ CLAUDE TESTS AFTER:
 
 ## S-90: Kill and leak tracking (data only)
 
-Status: built (Mr. Scott built it directly, Studio 0b59a4f and dccbb86, Dec 5). Do not run again.
+Status: tested (passed Dec 6, Test 60; S-91 follow-up S-123)
 Goes with: CHECKLIST "Level report"
 
 PASTE INTO AI STUDIO:

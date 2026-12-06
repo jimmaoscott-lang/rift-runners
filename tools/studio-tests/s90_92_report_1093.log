@@ -1,0 +1,607 @@
+{
+ "size": "1093x614",
+ "checks": {
+  "tap_tower_shows_kills": {
+   "ok": true,
+   "detail": "{\"def\": \"archer\", \"popup\": [\"Kills 8\"], \"engine_kills\": 8, \"engine_sup\": 0}"
+  },
+  "tap_tower_count_matches_engine": {
+   "ok": true,
+   "detail": "popup ['Kills 8'] engine kills 8"
+  },
+  "level_ended_win": {
+   "ok": true,
+   "detail": "{'win': True, 'kills': 67, 'combat': {'killsByWeapon': {'archer': 66}, 'supportByWeapon': {'frost': 67, 'golem': 2}, 'leakedByCreature': {}}, 'placed': ['archer', 'frost', 'golem'], 'still': True, 'stillLen': 1299882, 'anchor': 20, 'waves': 4}"
+  },
+  "report_shown_after_win": {
+   "ok": true,
+   "detail": ""
+  },
+  "title_you_win": {
+   "ok": true,
+   "detail": "You win!"
+  },
+  "has_frozen_still_image": {
+   "ok": true,
+   "detail": ""
+  },
+  "report_kills_match_each_tower_count": {
+   "ok": true,
+   "detail": "report {'archer': 66} vs towers {}"
+  },
+  "this_level_card": {
+   "ok": true,
+   "detail": "This level | Frost Totem | 67 | SLOW | Archer Tower | 66 | KILLS | Stone Golem | 2 | STOP"
+  },
+  "row_archer_kills_66": {
+   "ok": true,
+   "detail": ""
+  },
+  "row_frost_support_67": {
+   "ok": true,
+   "detail": ""
+  },
+  "row_golem_support_2": {
+   "ok": true,
+   "detail": ""
+  },
+  "rows_sorted_most_to_least": {
+   "ok": true,
+   "detail": "[67, 66, 2]"
+  },
+  "got_past_card_only_if_leaks": {
+   "ok": true,
+   "detail": "leak {}, card False"
+  },
+  "buttons_win": {
+   "ok": true,
+   "detail": "['Hide report', 'Next']"
+  },
+  "no_text_clipped_offscreen": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "win_next_button_on_screen_without_scrolling": {
+   "ok": false,
+   "detail": "[{'t': 'Next', 'w': 180, 'h': 56, 'inView': False}]"
+  },
+  "min_font_ge_12px": {
+   "ok": true,
+   "detail": "12"
+  },
+  "engine_loop_stopped_and_freed": {
+   "ok": true,
+   "detail": "{'frozen': True, 'disposed': True, 'cre': 0, 'proj': 0, 'particles': 0}"
+  },
+  "no_animation_frames_behind_report": {
+   "ok": true,
+   "detail": "rAF calls 0"
+  },
+  "no_dev_tools_on_report": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "default_show_report_on": {
+   "ok": true,
+   "detail": "True"
+  },
+  "save_has_no_battlefield_image": {
+   "ok": true,
+   "detail": "1351 bytes"
+  },
+  "alltime_totals_saved": {
+   "ok": true,
+   "detail": "{\"killsByWeapon\": {\"archer\": 66}, \"supportByWeapon\": {\"frost\": 67, \"golem\": 2}}"
+  },
+  "hide_saved_false": {
+   "ok": true,
+   "detail": "False"
+  },
+  "show_level_report_button_when_hidden": {
+   "ok": true,
+   "detail": "['Hear summary', 'Copy Teacher Note', 'Continue to Level 2: Bramble Crossing', 'Play Level 1 Again', 'Replay Victory Cutscene', 'Show level report', 'Back to Title']"
+  },
+  "show_button_reachable_by_scroll": {
+   "ok": true,
+   "detail": "{'top': 449, 'bottom': 495, 'vh': 614}"
+  },
+  "hide_survives_reload": {
+   "ok": true,
+   "detail": "False"
+  },
+  "totals_survive_reload": {
+   "ok": true,
+   "detail": "{\"killsByWeapon\": {\"archer\": 66}, \"supportByWeapon\": {\"frost\": 67, \"golem\": 2}}"
+  },
+  "hidden_setting_skips_report_on_loss": {
+   "ok": true,
+   "detail": ""
+  },
+  "show_button_after_loss_with_hidden": {
+   "ok": true,
+   "detail": "['Hear summary', 'Copy Teacher Note', 'Try Again', 'Replay Defeat Cutscene', 'Show level report', 'Back to Title']"
+  },
+  "show_button_opens_report": {
+   "ok": true,
+   "detail": ""
+  },
+  "show_button_turns_setting_on": {
+   "ok": true,
+   "detail": "True"
+  },
+  "loss_title_try_again": {
+   "ok": true,
+   "detail": "Try again!"
+  },
+  "loss_buttons": {
+   "ok": true,
+   "detail": "['Hide report', 'Rift Wisp 1', 'Map', 'Play again']"
+  },
+  "loss_got_past_card": {
+   "ok": true,
+   "detail": "Try again! | World 1: The Thornwood \u00b7 Level 1: Thornwood Edge \u00b7 Normal | Hide report | This level | None | Got past | Rift Wisp | 1 | Mastery | Words 0 | \u00b7 | First try 0% | Short a | 0/9 | Now 0% | Short i | 0/9 | Now 0% | Map | Play again"
+  },
+  "loss_no_clipping": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "loss_map_and_play_again_on_screen": {
+   "ok": true,
+   "detail": "[{'t': 'Map', 'w': 150, 'h': 58, 'inView': True}, {'t': 'Play again', 'w': 191, 'h': 56, 'inView': True}]"
+  },
+  "got_past_row_opens_intel": {
+   "ok": true,
+   "detail": "['Hide report', 'Rift Wisp 1', 'Map', 'Play again', 'Back', 'Close Rift Intel', 'Read all', 'It']"
+  },
+  "report_still_there_after_intel": {
+   "ok": true,
+   "detail": ""
+  },
+  "play_again_starts_battle": {
+   "ok": true,
+   "detail": ""
+  },
+  "next_goes_to_cutscene": {
+   "ok": true,
+   "detail": "Thornwood Edge: Rift Sealed | \u00b7 | Victory Cutscene | Espa\u00f1ol | Voice: Leda | Skip | The Rift Warden | \u00b7 | Scene 1 of 2 |  | First rift sealed! Solid work, Runner. |  | Speaking | Next"
+  },
+  "map_goes_to_level_cards": {
+   "ok": true,
+   "detail": "['Espa\u00f1ol', 'Voice: Leda', 'Settings', 'World 1: The Thornwood', 'World 2: The Sunken Foundry', 'World 3: The Silver Spires', '1 Thornwood Edge a \u00b7 i E N H EX', '2 Bramble Crossing o \u00b7 u E N H EX', '3 Hollow Bridge e \u00b7 i E N H EX', '4 Sunless Ruins All 5 E N H EX']"
+  },
+  "totals_shown_in_defender_bar": {
+   "ok": true,
+   "detail": "['Archer Tower 60 \u00b7 Total 66', 'Spike Pit 40 \u00b7 Total 0', 'Stone Golem 100 \u00b7 Total 2', 'Frost Totem 80 \u00b7 Total 67']"
+  },
+  "bar_total_matches_saved_archer": {
+   "ok": true,
+   "detail": "want archer 66: ['Archer Tower 60 \u00b7 Total 66', 'Spike Pit 40 \u00b7 Total 0', 'Stone Golem 100 \u00b7 Total 2', 'Frost Totem 80 \u00b7 Total 67']"
+  },
+  "bar_total_matches_saved_frost": {
+   "ok": true,
+   "detail": "want frost 67"
+  },
+  "bar_total_matches_saved_golem": {
+   "ok": true,
+   "detail": "want golem 2"
+  }
+ },
+ "notes": [],
+ "opened": "1 Thornwood Edge a \u00b7 i E N H EX",
+ "placed": {
+  "archer": 14,
+  "frost": 3,
+  "golem": 2
+ },
+ "forced": {
+  "phase": "wave",
+  "wave": 4,
+  "cr": 3006,
+  "anchor": 20,
+  "kills": 66,
+  "cre": 1,
+  "defs": [
+   {
+    "id": "def-2",
+    "type": "archer",
+    "kills": 6,
+    "sup": 0,
+    "x": 309.99999748632564,
+    "y": 370.000012568372
+   },
+   {
+    "id": "def-4",
+    "type": "archer",
+    "kills": 18,
+    "sup": 0,
+    "x": 429.99999245897686,
+    "y": 399.99999748632564
+   },
+   {
+    "id": "def-6",
+    "type": "archer",
+    "kills": 7,
+    "sup": 0,
+    "x": 520.0000025136744,
+    "y": 220.0000050273488
+   },
+   {
+    "id": "def-8",
+    "type": "archer",
+    "kills": 12,
+    "sup": 0,
+    "x": 670.0000100546976,
+    "y": 340
+   },
+   {
+    "id": "def-10",
+    "type": "archer",
+    "kills": 7,
+    "sup": 0,
+    "x": 729.9999798906049,
+    "y": 340
+   },
+   {
+    "id": "def-12",
+    "type": "archer",
+    "kills": 7,
+    "sup": 0,
+    "x": 760.0000201093951,
+    "y": 129.99999497265125
+   },
+   {
+    "id": "def-14",
+    "type": "archer",
+    "kills": 3,
+    "sup": 0,
+    "x": 849.999974863256,
+    "y": 99.99999622948846
+   },
+   {
+    "id": "def-16",
+    "type": "archer",
+    "kills": 3,
+    "sup": 0,
+    "x": 1000.0000100546976,
+    "y": 159.99999371581407
+   },
+   {
+    "id": "def-18",
+    "type": "archer",
+    "kills": 0,
+    "sup": 0,
+    "x": 1119.999949726512,
+    "y": 220.0000050273488
+   },
+   {
+    "id": "def-20",
+    "type": "archer",
+    "kills": 0,
+    "sup": 0,
+    "x": 1149.9999899453023,
+    "y": 340
+   },
+   {
+    "id": "def-22",
+    "type": "archer",
+    "kills": 2,
+    "sup": 0,
+    "x": 970.0000251367438,
+    "y": 340
+   },
+   {
+    "id": "def-24",
+    "type": "archer",
+    "kills": 0,
+    "sup": 0,
+    "x": 970.0000251367438,
+    "y": 520.0000201093951
+   },
+   {
+    "id": "def-26",
+    "type": "archer",
+    "kills": 0,
+    "sup": 0,
+    "x": 880.0000150820463,
+    "y": 520.0000201093951
+   },
+   {
+    "id": "def-28",
+    "type": "archer",
+    "kills": 0,
+    "sup": 0,
+    "x": 819.9999899453024,
+    "y": 550.0000050273488
+   },
+   {
+    "id": "def-30",
+    "type": "frost",
+    "kills": 0,
+    "sup": 67,
+    "x": 429.99999245897686,
+    "y": 249.99998994530247
+   },
+   {
+    "id": "def-32",
+    "type": "frost",
+    "kills": 0,
+    "sup": 13,
+    "x": 939.9999849179536,
+    "y": 159.99999371581407
+   },
+   {
+    "id": "def-34",
+    "type": "frost",
+    "kills": 0,
+    "sup": 0,
+    "x": 1030.0000502734877,
+    "y": 579.9999899453024
+   },
+   {
+    "id": "def-36",
+    "type": "golem",
+    "kills": 1,
+    "sup": 2,
+    "x": 990.3960000000001,
+    "y": 236.637
+   },
+   {
+    "id": "def-38",
+    "type": "golem",
+    "kills": 0,
+    "sup": 0,
+    "x": 819.4,
+    "y": 455.796
+   }
+  ],
+  "kbw": {
+   "archer": 65
+  },
+  "sbw": {
+   "frost": 67,
+   "golem": 2
+  },
+  "leak": {},
+  "frozen": false
+ },
+ "tapped_tower": {
+  "def": "archer",
+  "popup": [
+   "Kills 8"
+  ],
+  "engine_kills": 8,
+  "engine_sup": 0
+ },
+ "win_result": {
+  "win": true,
+  "kills": 67,
+  "combat": {
+   "killsByWeapon": {
+    "archer": 66
+   },
+   "supportByWeapon": {
+    "frost": 67,
+    "golem": 2
+   },
+   "leakedByCreature": {}
+  },
+  "placed": [
+   "archer",
+   "frost",
+   "golem"
+  ],
+  "still": true,
+  "stillLen": 1299882,
+  "anchor": 20,
+  "waves": 4
+ },
+ "win_report": {
+  "title": "You win!",
+  "txt": "You win! | World 1: The Thornwood \u00b7 Level 1: Thornwood Edge \u00b7 Normal | Hide report | This level | Frost Totem | 67 | SLOW | Archer Tower | 66 | KILLS | Stone Golem | 2 | STOP | Mastery | Words 0 | \u00b7 | First try 0% | Short a | 0/9 | Now 0% | Short i | 0/9 | Now 0% | Next",
+  "hasStill": true,
+  "stillW": 777,
+  "minFont": 12,
+  "scrollH": 704,
+  "viewH": 614,
+  "clipped": [],
+  "btns": [
+   {
+    "t": "Hide report",
+    "w": 173,
+    "h": 48,
+    "inView": true
+   },
+   {
+    "t": "Next",
+    "w": 180,
+    "h": 56,
+    "inView": false
+   }
+  ]
+ },
+ "kills_total_vs_weapon_sum": {
+  "engine_total_kills": 67,
+  "sum_of_report_kill_rows": 66
+ },
+ "engine_def_kills_by_type": {},
+ "kills_not_in_report_rows": 1,
+ "win_rows_numbers": [
+  67,
+  66,
+  2
+ ],
+ "raf_calls_in_1.2s_on_report": 0,
+ "saved_progress_bytes": 1351,
+ "saved_has_image_data": false,
+ "saved_weaponTotals_after_win": {
+  "killsByWeapon": {
+   "archer": 66
+  },
+  "supportByWeapon": {
+   "frost": 67,
+   "golem": 2
+  }
+ },
+ "after_hide_buttons": [
+  "Espa\u00f1ol",
+  "Voice: Leda",
+  "Skip",
+  "The Rift Warden \u00b7 Scene 1 of 2 First rift sealed! Solid work, Runner.",
+  "Speaking",
+  "Next"
+ ],
+ "results_buttons_hidden_state": [
+  "Hear summary",
+  "Copy Teacher Note",
+  "Continue to Level 2: Bramble Crossing",
+  "Play Level 1 Again",
+  "Replay Victory Cutscene",
+  "Show level report",
+  "Back to Title"
+ ],
+ "show_button_box": {
+  "w": 187,
+  "h": 46,
+  "bottom": 695,
+  "vh": 614,
+  "fs": "14px"
+ },
+ "show_button_after_scroll": {
+  "top": 449,
+  "bottom": 495,
+  "vh": 614
+ },
+ "show_button_in_view_without_scroll": false,
+ "console_errors": [
+  "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "totals_after_reload": {
+  "killsByWeapon": {
+   "archer": 66
+  },
+  "supportByWeapon": {
+   "frost": 67,
+   "golem": 2
+  }
+ },
+ "title_or_bar_totals_after_reload": [],
+ "loss_report": {
+  "title": "Try again!",
+  "txt": "Try again! | World 1: The Thornwood \u00b7 Level 1: Thornwood Edge \u00b7 Normal | Hide report | This level | None | Got past | Rift Wisp | 1 | Mastery | Words 0 | \u00b7 | First try 0% | Short a | 0/9 | Now 0% | Short i | 0/9 | Now 0% | Map | Play again",
+  "btns": [
+   {
+    "t": "Hide report",
+    "w": 173,
+    "h": 48,
+    "inView": true
+   },
+   {
+    "t": "Rift Wisp 1",
+    "w": 398,
+    "h": 66,
+    "inView": true
+   },
+   {
+    "t": "Map",
+    "w": 150,
+    "h": 58,
+    "inView": true
+   },
+   {
+    "t": "Play again",
+    "w": 191,
+    "h": 56,
+    "inView": true
+   }
+  ],
+  "minFont": 12,
+  "clipped": [],
+  "scrollH": 614,
+  "viewH": 614
+ },
+ "got_past_intel_buttons": [
+  "Hide report",
+  "Rift Wisp 1",
+  "Map",
+  "Play again",
+  "Back",
+  "Close Rift Intel",
+  "Read all",
+  "It",
+  "is",
+  "small",
+  "and",
+  "fast.",
+  "It",
+  "comes",
+  "in",
+  "big",
+  "packs.",
+  "Any",
+  "tower",
+  "can",
+  "stop",
+  "it.",
+  "Back",
+  "Close"
+ ],
+ "after_next_text": "Thornwood Edge: Rift Sealed | \u00b7 | Victory Cutscene | Espa\u00f1ol | Voice: Leda | Skip | The Rift Warden | \u00b7 | Scene 1 of 2 |  | First rift sealed! Solid work, Runner. |  | Speaking | Next",
+ "after_map_buttons": [
+  "Espa\u00f1ol",
+  "Voice: Leda",
+  "Settings",
+  "World 1: The Thornwood",
+  "World 2: The Sunken Foundry",
+  "World 3: The Silver Spires",
+  "1 Thornwood Edge a \u00b7 i E N H EX",
+  "2 Bramble Crossing o \u00b7 u E N H EX",
+  "3 Hollow Bridge e \u00b7 i E N H EX",
+  "4 Sunless Ruins All 5 E N H EX",
+  "5 Thornking's Heart Boss \u00b7 All 5 E N H EX",
+  "Easy not yet",
+  "Normal not yet",
+  "Hard not yet"
+ ],
+ "bar_totals_after_play": [
+  "Archer Tower 60 \u00b7 Total 66",
+  "Spike Pit 40 \u00b7 Total 0",
+  "Stone Golem 100 \u00b7 Total 2",
+  "Frost Totem 80 \u00b7 Total 67"
+ ],
+ "battle_buttons": [
+  "0/15",
+  "0/20",
+  "0/25",
+  "Wave 1 of 5 \u00b7 8 words Send now",
+  "Pause",
+  "Normal",
+  "1x",
+  "Open Settings",
+  "Stop",
+  "a",
+  "i",
+  "Hear Rune Forge",
+  "Espa\u00f1ol",
+  "Hear the word",
+  "SAY IT +18",
+  "1",
+  "2",
+  "3",
+  "Forge +12",
+  "Archer Tower 60 \u00b7 Total 66",
+  "Spike Pit 40 \u00b7 Total 0",
+  "Stone Golem 100 \u00b7 Total 2",
+  "Frost Totem 80 \u00b7 Total 67",
+  "Intel"
+ ],
+ "http_errors": [
+  "REQFAIL http://localhost:8791/rift-runners-studio/assets/video/rift-intro.mp4"
+ ]
+}
+FAILED: {
+ "win_next_button_on_screen_without_scrolling": {
+  "ok": false,
+  "detail": "[{'t': 'Next', 'w': 180, 'h': 56, 'inView': False}]"
+ }
+}
