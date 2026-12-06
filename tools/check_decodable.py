@@ -19,6 +19,17 @@ themselves are not written in this public repo. No word, option or rune may
 match one of them.
 
 Run: python3 tools/check_decodable.py
+     python3 -I tools/check_decodable.py --plan docs/word-plan.json   (word plan for Worlds 3 to 8)
+
+Plan mode (Dec 6, 2026) checks every planned level with the shared analyzer in tools/phonics.py:
+- real words are in the CMU dictionary, common enough (wordfreq), and their vowel and consonant sounds
+  match the patterns taught by that level (heart words excepted)
+- before World 7, no word that is just a common word plus an ending (jumped, cars)
+- each word holds its level pattern; heart-marked words are on that world's heart list
+- runes are not real words, do not sound like a common real word, never end in v, are not
+  (and do not sound like) a blocked word, and are unique across the plan
+- heart words are real words that are not already decodable when their world starts
+Needs: pip install cmudict wordfreq
 """
 import glob
 import hashlib
@@ -45,6 +56,14 @@ BLOCKED = {
     "ef43e05603", "f0b5bcedce", "f3765df4fd", "f4ce065b1d", "fcff8ed87a",
     # Added Nov 27 (Studio word check, Test 9): a slur in two spellings.
     "5a6b3a57b2", "737de76734",
+    # Added Dec 6 (word plan for Worlds 3 to 8): crude words and slurs that longer patterns can spell.
+    "bff272e9d6", "3b19ecd69b", "2e71777dff", "de1027d680", "921f208a40", "38cbc7bbe5",
+    "926dee3922", "3bf858ffe8", "81b06facd9", "3844f1150f", "02ac484597", "39f6f95327",
+    "1f45855e40", "bbbb7904a7", "11ab3a5d9a", "c22d4a0c96", "84346135c7",
+    "bcee59cecb", "320d1a474a", "85fe8de475", "21554666d2", "f73127d74a", "c71230fc13",
+    "c8645c4a30", "3e83b13d99", "9ee1a1f1f1", "d7eb2aa54e", "8c4947e96c", "55d3893c8c",
+    "327c4c086e", "dbdd6c9277", "44aca67f93", "63aef6ff8e", "4dbc8c31da", "05f7a21ed6",
+    "c976720ffb", "266f83d202", "b1ce540f48", "f1358a0772", "1f956b5138", "5c9b0c9577",
 }
 
 
@@ -209,7 +228,154 @@ def check_file(path):
     return errors, count
 
 
+def check_plan(path):
+    """Word plan check (docs/word-plan.json). Returns (flags, count)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, here)
+    sys.path.insert(0, os.path.join(here, "word_plan"))
+    import phonics as P
+    from wordfreq import zipf_frequency as z
+    from levels import LEVELS, BASE, ALL_KEYS
+    plan = json.load(open(path, encoding="utf-8"))
+    order = [lv["id"] for lv in LEVELS]
+    flags, count = [], 0
+
+    def taught_at(lid):
+        t = set(BASE)
+        for lv in LEVELS:
+            t |= set(lv["locks"]) | set(lv["teaches"])
+            if lv["world"] == 8:
+                t |= ALL_KEYS
+            if lv["id"] == lid:
+                return t
+        raise KeyError(lid)
+
+    def hearts(world):
+        h = set()
+        for k, v in plan["heart"].items():
+            if int(k) <= world:
+                h |= {x.lower() for x in v}
+        return h
+
+    def decodes(w, syl, morph, taught, sound=True):
+        for a in P.analyze(w, syl, morph):
+            if not a.probs and a.keys <= taught and (not sound or P.sound_matches(a, w)):
+                return a
+        return None
+
+    all_real = {}
+    for lv in plan["levels"]:
+        for e in lv["realWords"]:
+            all_real.setdefault(e["w"], lv["id"])
+    seen_runes = {}
+    for lv in plan["levels"]:
+        lid, world = lv["id"], lv["world"]
+        if lid not in order:
+            flags.append(f"{lid}: level not in levels.py")
+            continue
+        taught = taught_at(lid)
+        heart = hearts(world)
+        locks = set(lv["locks"])
+        prev = taught_at(order[order.index(lid) - 1]) if order.index(lid) > 0 else set(BASE)
+        n_real = len(lv["realWords"])
+        if n_real < lv["need"]["real"]:
+            flags.append(f"{lid}: pool has {n_real} real words, needs {lv['need']['real']}")
+        if len(lv["runes"]) < lv["need"]["runes"]:
+            flags.append(f"{lid}: pool has {len(lv['runes'])} runes, needs {lv['need']['runes']}")
+        seen = set()
+        for e in lv["realWords"]:
+            count += 1
+            w = e["w"]
+            if w in seen:
+                flags.append(f"{lid} '{w}': listed twice")
+            seen.add(w)
+            if blocked(w):
+                flags.append(f"{lid} '{w}': on the blocked list")
+            if not P.cmu_has(w):
+                flags.append(f"{lid} '{w}': not in the pronouncing dictionary (real word?)")
+                continue
+            if z(w, "en") < 2.3:
+                flags.append(f"{lid} '{w}': rare word (zipf {z(w, 'en'):.1f})")
+            if e.get("heart"):
+                if w not in heart:
+                    flags.append(f"{lid} '{w}': marked heart but not on the World {world} heart list")
+                continue
+            syl, morph = e.get("syl"), e.get("morph")
+            nv = min(len(P.vowels_of(p)) for p in P.cmu()[w])
+            if nv > 1 and not syl and not (morph and "+" in morph and nv == 1):
+                flags.append(f"{lid} '{w}': needs a syllable split")
+                continue
+            a = decodes(w, syl, morph, taught)
+            if not a:
+                b = decodes(w, syl, morph, taught, sound=False)
+                if b:
+                    flags.append(f"{lid} '{w}': spelling pattern does not match how it sounds ({P.pron_of(w)})")
+                else:
+                    missing = set()
+                    for c in P.analyze(w, syl, morph):
+                        if not c.probs:
+                            missing |= c.keys - taught
+                    why = ("uses " + ", ".join(sorted(missing)) + " before it is taught") if missing else "cannot be read with the sequence"
+                    flags.append(f"{lid} '{w}': {why}")
+                continue
+            if world < 7 and not morph and P.inflected_base(w):
+                flags.append(f"{lid} '{w}': looks like {P.inflected_base(w)} (endings wait for World 7)")
+            pat = e.get("pattern")
+            if e.get("review"):
+                if pat not in prev and pat not in lv["teaches"]:
+                    flags.append(f"{lid} '{w}': review pattern '{pat}' was not taught before")
+            elif pat not in locks:
+                flags.append(f"{lid} '{w}': pattern '{pat}' is not a lock of this level")
+            elif world < 8 and pat not in a.keys:
+                flags.append(f"{lid} '{w}': does not hold its pattern '{pat}'")
+        for e in lv["runes"]:
+            count += 1
+            w = e["w"]
+            syl = e.get("syl")
+            if w in seen_runes:
+                flags.append(f"{lid} rune '{w}': also a rune in {seen_runes[w]}")
+            seen_runes[w] = lid
+            if w in all_real or P.cmu_has(w) or z(w, "en") >= 1.5:
+                flags.append(f"{lid} rune '{w}': is a real word")
+            if w.endswith("v"):
+                flags.append(f"{lid} rune '{w}': ends in v")
+            parts = [w] + (syl.split("-") if syl else [])
+            if any(blocked(x) or sounds_blocked(x) for x in parts):
+                flags.append(f"{lid} rune '{w}': on or sounds like the blocked list")
+            like = P.sounds_like_real(w, syl)
+            if like:
+                flags.append(f"{lid} rune '{w}': sounds like {', '.join(like)}")
+            if not decodes(w, syl, e.get("morph"), taught, sound=False):
+                flags.append(f"{lid} rune '{w}': cannot be read with what is taught")
+    first_level = {}
+    for lv in LEVELS:
+        first_level.setdefault(lv["world"], lv["id"])
+    for k, words in plan["heart"].items():
+        world = int(k)
+        for w in words:
+            count += 1
+            lw = w.lower()
+            if blocked(lw):
+                flags.append(f"heart W{world} '{w}': on the blocked list")
+            if not P.cmu_has(lw):
+                flags.append(f"heart W{world} '{w}': not in the pronouncing dictionary")
+                continue
+            if world >= 3 and world in first_level:
+                t = taught_at(first_level[world])
+                nv = max(len(P.vowels_of(p)) for p in P.cmu()[lw])
+                syl = P.syllabify(lw, None, t) if nv > 1 else None
+                if (nv == 1 or syl) and decodes(lw, syl, None, t):
+                    flags.append(f"heart W{world} '{w}': already decodable at {first_level[world]}; teach it as a pattern word")
+    return flags, count
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--plan":
+        flags, n = check_plan(sys.argv[2])
+        for f in flags:
+            print("  - " + f)
+        print(f"Word plan check: {n} words, runes and heart words; {len(flags)} flags.")
+        return 1 if flags else 0
     files = sorted(glob.glob(os.path.join(DATA, "world*.json")))
     total = 0
     all_errors = []

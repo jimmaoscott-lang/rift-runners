@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Opus): word plan for W3-L4 to W8-L5
+
+- Read CLAUDE.md, DESIGN 5, 5.3, 7 and 8, STATUS, CHECKLIST, Studio level1.ts, plannedLevels.ts and BUILD.md decisions. Studio repo only read (Studio 37949df).
+- Wrote docs/WORD-PLAN.md and docs/word-plan.json for 28 levels (W3-L4, W3-L5, the W3 boss, Worlds 4 to 8). Worlds 4 to 8 have 4 levels plus a boss in the Power Plan, so the World 4 and 7 rows were packed into 4 levels.
+- New tools: tools/phonics.py (shared analyzer: vowel teams, r-control, syllables, word parts, CMU sound check), tools/word_plan/ (levels, pools, builder, candidate finder). check_decodable.py has a --plan mode; word_check.py reads planned levels and checks swap sets, with a new cot/caught tap rule. 42 crude-word fingerprints added to the blocked list for longer words.
+- Checks: plan 0 flags in both checkers (2444 and 2702 words); built Studio lists still 0 flags; old build check passes.
+- Mr. Scott decided battle order rewards, Rift Seal length, timing, scoring and Teacher setting, and scout report length and question type. Recorded in DESIGN.md, CHECKLIST.md and AI-STUDIO.md.
+- Next: Sonnet writes the W3-L4 word-list prompt from the plan when the Power Plan allows new levels; the Lab rule for orders, Seals and scout reports comes first for W3-L5.
+
+---
+
 ## December 5, 2026 (Opus): Power Plan fix round 2
 
 - Scratch copy of Studio 989a9fa; Studio repo only read. Tools: tools/power-plan/pp_cell.ts, pp_run.sh, pp_show.py, r2_patch.py.

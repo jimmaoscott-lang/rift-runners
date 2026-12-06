@@ -175,6 +175,46 @@ A structured literacy sequence built for older readers. Each world adds to every
 
 **Decodability checker:** `tools/check_decodable.py` checks every word and passage against the patterns taught so far plus allowed heart words, and flags anything that does not fit. All new content must pass it.
 
+**Word plan for W3-L4 to W8-L5 (Claude, Dec 6, 2026; full plan in `docs/WORD-PLAN.md`, data in `docs/word-plan.json`):**
+- Worlds 4 to 8 have 4 levels plus a boss (Power Plan, `plannedLevels.ts`), so the 7-level rows for Worlds 4 and 7 in the table above are packed into 4 levels. Nothing is dropped. The plan replaces the table rows for every unbuilt level:
+
+| Level | Locks | Taught with no lock | Rune share |
+|---|---|---|---|
+| W3-L4 Mistveil Gorge | ng, nk, tch, floss (ff ll ss zz) | end blends nt ft lt lk lp lf ld pt ct sk xt | 0.32 |
+| W3-L5 The Silver Crown | soft c, soft g (incl. dge), three-letter blends, long vowel with no e (kind, old) | br cr dr tr pr gl pl sl sm sn sw sk sc fl tw qu; e after another sound (voice, large) | 0.33 |
+| W3 boss | a_e, i_e, o_e, u_e | | 0.30 |
+| W4-L1 Saltglass Shore | ee, ea, ai, ay | | 0.25 |
+| W4-L2 The Mirror Shoals | igh, oa, ow (snow and cow), ou | | 0.28 |
+| W4-L3 Siren Reef | oi, oy, aw, au | kn, wr | 0.30 |
+| W4-L4 Barnacle Wreck | oo (moon and book), ew, ue | ea says short e (head) | 0.32 |
+| W4 boss The Leviathan Deep | ea, ow, oo (the two-sound teams) | | 0.30 |
+| W5-L1 Cinder Gate | ar, or | | 0.25 |
+| W5-L2 Lava Steps | er, ir, ur | | 0.28 |
+| W5-L3 Obsidian Hall | ore, oar, w rule (want, war, word) | | 0.30 |
+| W5-L4 Charger Ridge | air, are, ear (near), eer | | 0.32 |
+| W5 boss Titan Forge | ar, or, er, air | | 0.30 |
+| W6-L1 Skyport Docks | compound words, VC/CV | two-syllable words | 0.25 |
+| W6-L2 Hangar Nine | open V/CV, flex VC/V, y says long i, y says long e | | 0.28 |
+| W6-L3 Cloud Deck | consonant-le, three middle consonants (hun-dred) | | 0.30 |
+| W6-L4 Storm Gantry | three or more syllables, V/V (li-on) | | 0.32 |
+| W6 boss Overlord Spire | VC/CV, open, consonant-le, three syllables | | 0.30 |
+| W7-L1 Vault Gate | -s/-es, -ed (three sounds), -ing | doubling, drop e | 0.25 |
+| W7-L2 Rune Hall | -er/-est, -ly, -ful/-less, -ness/-ment | y to i | 0.28 |
+| W7-L3 Gilded Crypt | un-, re-, pre-, dis-/mis- | | 0.30 |
+| W7-L4 Shifting Sands | -tion/-sion, -ture, -able/-ible, roots (port, struct, ject, rupt, spect, dict, tract, form, graph) | ph | 0.32 |
+| W7 boss Keeper Throne | -ed, -tion/-sion, re-, roots | | 0.30 |
+| W8-L1 to L4 | phrase reading, punctuation, dialogue and expression, short passages read again | all patterns | 0.15 |
+| W8 boss Heart of the Rift | story cards and the last Seal | all patterns | 0.10 |
+
+- **Leftover World 2 patterns (CHECKLIST Step 8):** W3-L4 takes ng, nk, tch and floss as locks plus the other end blends; W3-L5 takes three-letter blends as a lock plus the other start blends. Both live on short-vowel or silent e words, so W3-L4 becomes a short-versus-long level: silent e words return as review with no lock, and their tap choice is the short partner (hope: hop). This replaces the WORLD3-PLAN.md draft locks for W3-L4 and W3-L5.
+- **Also placed** (missing from the table): long vowels with no e (kind, wild, old, most, troll) in W3-L5, igh in W4-L2, kn and wr in W4-L3, y as a vowel in W6-L2, ph in W7-L4, and the w rule in W5-L3.
+- **Pool size:** every stand-in map uses 7 words a wave and at least 7 waves, so a level is at least 49 reads. Real words needed = 49 x (1 - rune share) x 1.4 and runes needed = 49 x rune share x 1.4 (40 percent spare for replays). That asks for 18 to 23 runes in Worlds 3 to 7, so each pool has at least that many. Each pool holds about 60 real words.
+- **New tap rule:** no aw or au choice is paired with short o (cot and caught sound alike for many students), the same idea as the pin/pen rule.
+- **Runes** never sound like a common real word (team for teme) and never hold a crude syllable. Runes with oo use the moon sound; there are no ow or ea runes, since those spellings have two sounds.
+- **Heart words** per world are in `tools/word_plan/levels.py` and the plan. A heart word that is already decodable when its world starts is a pattern word instead (the checker flags it).
+- **No timer:** the old W8 "short timed passages" row is repeated reading of short passages with words correct per minute shown, never a countdown.
+- **Check:** `tools/check_decodable.py --plan docs/word-plan.json` (shared analyzer `tools/phonics.py` with the CMU Pronouncing Dictionary, so the vowel and consonant sounds must match the spelling rule) and `tools/studio-tests/word_check.py` on the Studio dump plus the plan. Both show 0 flags (Dec 6). Each level's final list, tap choices and clips come with its word-list prompt.
+
 ### 5.1 Mastery
 
 **Rift locks (built in Session 6, decided by Claude):** a lock fills from the student's last 10 reads of that pattern, counting only reads that are right on the first try with no speaker help. 9 of the last 10 fills it (90%). Runes count toward their vowel's lock, since they are pure decoding. The count uses the student's whole history on the device, so a lost level still moves the locks forward, and a pattern mastered in one level stays mastered in the next unless new misses pull it down. Settings per level: `mastery`, `minWaves`, `endless` and `finalBoost` in `game/data/levels-w1.json`. Simulated players: 90% readers close the rift in about 4 to 9 waves; a reader who never reaches 90% falls around wave 13 (about 15 minutes), which ends the session with a summary of what to practice.
@@ -212,12 +252,17 @@ Decoding and fluency are needed for comprehension but do not finish the job (the
 | Worlds | Comprehension work | Where it shows up in the game |
 |---|---|---|
 | 1 to 3 | Word meaning: match a word to a picture or a short meaning; Spanish meanings and cognates | Forge "meaning runes" that pay a bonus |
-| 3 to 5 | Sentence meaning: read a short sentence, pick the picture or action it describes; who did what | Battle orders: "Freeze the big bat" read in the Forge triggers that action on the field |
+| 3 to 5 | Sentence meaning: read a short sentence, pick the picture or action it describes; who did what | Battle orders (from W3-L5): a decodable order read in the Forge pays crystals plus a cosmetic |
 | 5 to 7 | Short paragraphs: main idea, sequence, cause and effect, inference | Scout reports between waves warn what is coming; reading them right tells you which defenders to build |
 | 6 to 8 | Longer story passages with questions on why and how | Rift Seal passages carry the story; 2 or 3 questions after the seal give a power bonus |
 | 8 | Mixed connected text near the student's goal level, with vocabulary from roots and affixes | Final world story and boss seals |
 
 The story itself (lore scrolls, character messages, boss taunts) is written in decodable text for each world, so reading pays off in the plot, too. Comprehension accuracy is recorded by question type (main idea, inference, sequence) for teacher reports.
+
+**Fluency and comprehension checks (Mr. Scott's decisions, Dec 6, 2026):** none of these change the battle, so the balance models stay as they are. Each pays crystals that the Lab counts as a fixed number of word reads.
+- **Battle orders** start at W3-L5. The sentence uses only patterns taught by then plus heart words ("Freeze" waits for W4-L1, "Slow" for W4-L2; verb and noun banks are in `docs/WORD-PLAN.md`). Reward: crystals plus cosmetics (order patches and skins). No battlefield effect and no banked button.
+- **Scout reports** start at W5-L2. They list the creature types in the next wave, give no tower hint, and are the same on every difficulty. Length grows by world: W5 1 to 2 sentences, W6 2 to 3, W7 and W8 3 to 4. One question follows; its type rotates by world: W5 detail (which creature comes first), W6 sequence, W7 cause and effect, W8 inference.
+- **Rift Seals** start at the W3 boss level (a short Seal may be added to Worlds 1 and 2 later). See section 7 for length, timing and the Teacher setting.
 
 ---
 
@@ -425,6 +470,13 @@ Every later world adds its own creatures with new tricks (burrowers, healers, in
 - To win, the boss must be beaten **and the rift sealed**. The **Rift Seal** is a short passage that scrolls karaoke style to a beat. The student reads along aloud (speak mode) or taps on the beat as each phrase lights up (tap mode). A good seal also blasts the boss.
 - The student can always pick a slower tempo. Replays for higher ranks are repeated readings of the same passage.
 - The game records words correct per minute (WCPM) on Rift Seal passages and shows the student their personal best rising over time.
+
+**Rift Seal rules for the Studio build (Mr. Scott's decisions, Dec 6, 2026):** these replace the older karaoke and Mega blast notes above wherever they differ.
+- Starts at the World 3 boss level. Every Seal passage uses only that world's patterns plus heart words and passes the decodability check.
+- Length grows by world: about W3 40 words, W4 60, W5 80, W6 100, W7 120, W8 150.
+- The Seal is the boss level's final read. It opens when the locks are full and the minimum waves are done. The battle freezes completely while it is read. Finishing it makes the next wave the last one.
+- Scoring never changes the fight: the Seal pays crystals equal to a fixed number of word reads (so the Balance Lab counts it like words), and there is no Mega blast or other battle effect. Accuracy and words correct per minute go to the results screen and the personal best only. Read it again stays available.
+- Teacher setting: Seal length short, normal or long (short is about half the words), an IEP accommodation.
 
 ## 8. Emergent bilingual (EB) supports
 

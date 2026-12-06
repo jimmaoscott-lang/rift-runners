@@ -125,8 +125,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] W3 boss level: Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
 
 - [x] Fire foam tower placed in W3-L3 (plan, Dec 2); final numbers set on the robot before its prompt
-- [ ] Claude picks the reading skills for World 3 Levels 2 to 5 and Worlds 4 to 8 from DESIGN.md, writes the word lists, and checks them before AI Studio builds each level (Opus)
-- [ ] Plan the World 2 patterns the Studio build skipped (ng, nk, tch, floss ff ll ss, three-letter blends, other l and r blends): extra World 2 levels or review in World 3 (Opus; Test 9 problem 6)
+- [x] Claude picks the reading skills for World 3 Levels 4 and 5 and Worlds 4 to 8 and writes checked candidate pools (Opus, Dec 6, docs/WORD-PLAN.md). Each level's final list and tap choices still come with its word-list prompt
+- [x] Plan the World 2 patterns the Studio build skipped (Dec 6): ng, nk, tch, floss and end blends in W3-L4; three-letter blends and the other start blends in W3-L5
 
 ## Features still to come
 
@@ -169,9 +169,16 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Battle orders start at W3-L5 (verbs must be decodable in that world; "Freeze" and "Slow" wait for World 4)
 - [x] Rift Seal starts at the W3 boss level; an optional short Seal may be retrofitted into World 1 and 2 later
 - [x] Scout reports (from W5-L2) list the creature types coming in the next wave. No tower hint, so students work out the defense themselves. Same on every difficulty
-- [ ] Open, Mr. Scott will talk it over with Opus: how a battle order's one-time effect is kept. Claude's suggestion: an earned order becomes a button on the battlefield (bank 1 or 2), used any time in a wave, gone after use, so reading between waves is never wasted
-- [ ] Opus: word plan for W3-L4 to W8-L5 (prompt given in chat Dec 6), including decodable verb and noun banks for orders, heart words and Seal and scout-report lengths
-- [ ] Balance Lab needs a rule for battle orders before W3-L5 is balanced
+- [x] Battle order reward (Mr. Scott, Dec 6): crystals plus cosmetics. Crystals are counted as word-equivalents in the Lab; order patches and skins change nothing in battle. No battlefield button, so the balance models stay as they are
+- [x] Rift Seal length (Mr. Scott, Dec 6): grows by world, about W3 40, W4 60, W5 80, W6 100, W7 120, W8 150 words
+- [x] Rift Seal is the boss level's final read (Mr. Scott, Dec 6): it opens when the locks are full and the minimum waves are done; the battle freezes while it is read; it pays crystals equal to a fixed number of words; finishing it makes the next wave the last one. No Mega blast or other battle effect. Accuracy and words correct per minute go to the results screen and personal best only
+- [x] Rift Seal Teacher setting (Mr. Scott, Dec 6): Seal length short, normal or long (short is about half the words)
+- [x] Scout report length (Mr. Scott, Dec 6): grows by world, W5 1 to 2 sentences, W6 2 to 3, W7 and W8 3 to 4
+- [x] Scout report question (Mr. Scott, Dec 6): one question, type rotates by world (W5 detail, W6 sequence, W7 cause and effect, W8 inference). Pays crystals as word-equivalents, never changes the battle
+- [x] Opus: word plan for W3-L4 to W8-L5 (Dec 6): docs/WORD-PLAN.md and docs/word-plan.json. Every pool 0 flags in check_decodable.py --plan and word_check.py. Includes heart words and verb and noun banks per world
+- [ ] Balance Lab rule for battle orders, Seals and scout reports before W3-L5 is balanced: count each as a fixed number of word reads (crystals only)
+- [ ] Sonnet: W3-L4 word-list prompt from docs/WORD-PLAN.md (tap choices for every word, IPA for new clips, rule cards for ng, nk, tch, floss), then W3-L5
+- [ ] Opus, later: write the battle orders, scout reports and Rift Seal passages from the verb and noun banks
 
 ## On hold
 - Phone layout and progress that follows a student between devices
