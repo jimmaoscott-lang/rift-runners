@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 6, 2026 (S-103 tested and passed; real mic check next; fix round 3 after Dec 9). Keep this to one page. Replace old facts instead of adding to them.
+Updated December 6, 2026 (W3-L5 prompts S-106 and S-107 written; fix round 3 after Dec 9). Keep this to one page. Replace old facts instead of adding to them.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -8,6 +8,7 @@ Updated December 6, 2026 (S-103 tested and passed; real mic check next; fix roun
 - The title page shows wins by difficulty (E N H EX badges).
 
 ## Latest news
+- Dec 6 (latest): W3-L5 The Silver Crown prompts written (docs/STUDIO-PROMPTS.md). S-106 (code only) teaches soft c, soft g, three-letter blends, long vowels with no e and the other start blends; S-107 adds the 60 words, 25 runes, 199 clips and the level on the borrowed W3-L4 map (Sync now). List checked: 0 flags. Run S-106 first, then S-107.
 - Dec 6 (later): Mr. Scott played all of Mistveil Gorge on Expert with a real mic after S-103. It felt good; every misread he tried was caught; the only word the mic got wrong was the rune grong (read right, marked wrong). Claude rebuilt the mic test page from Studio 7c7dc69 (now includes Mistveil Gorge) so he can record grong and send the download.
 - Dec 6 (Test 53): the new S-103 synced (Studio 7c7dc69) and passed. The code matches the prompt line for line; 58 of 60 correct start-blend readings pass in AI Studio's fresh Azure run (was 51) and all 32 dropped-letter readings miss, in plain, grace and Spanish modes; Mr. Scott's 150 saved mic readings score the same. Watch item: the fresh Azure run moved scores a few points, so the room around the 92 limit is thin (correct blank as low as 92, lank for blank as high as 89). No change until real mic tries are in.
 - Dec 6 (Test 52): S-104 and S-105 synced (Studio 74bf4c4) and passed: the Forge hint now says "ll", "ff", "ss", "sk" and "st"; length is gone (Mistveil Gorge has 62 words, 0 flags). The first S-103 stopped itself, rightly: its rule would have let "lack" pass for "black". Claude wrote a new S-103 from AI Studio's 92-reading table: on Claude's copy 58 of 60 correct readings pass (was 51) and every dropped-letter reading still misses. It also closes a grace-mode gap where "lack" passes for "black" today.
@@ -31,7 +32,7 @@ Updated December 6, 2026 (S-103 tested and passed; real mic check next; fix roun
 - Dec 3: the S-71 robot rule shifted older Lab numbers (Claude's wording). Fix: S-72. W3-L3 waves designed on the robot: S-73.
 
 ## Do next
-00. **Next Claude session (Sonnet): the W3-L5 word-list prompt** from docs/WORD-PLAN.md. S-103's real mic check is done and passed. grong passed 4 of 5 on the mic test page (Mr. Scott, Dec 6), so it stays as it is; watch item only.
+00. **Mr. Scott runs S-106 then S-107 (Sync now after S-107); next Claude session (Sonnet) tests them.** The W3-L5 word-list prompts are written. S-103's real mic check is done and passed. grong passed 4 of 5 on the mic test page (Mr. Scott, Dec 6), so it stays as it is; watch item only.
 0. **Now (Dec 5):** Fix round 2 decided and tested on scratch (docs/balance-sweeps/2026-12-05-fix-round-2.md): Rail takes the physical resist, Flamethrower x0.8, Nova back, Photon Spire x0.8, Starfall x0.857, W8-L3 wave cut, control run and 8 seeds for the Hard alarm. Fixed W7-L1 Rail, W7-L3 Flame, W8-L3 ramp and Starfall, W8-L5 Rail; W8-L2 borderline; W7-L1 Chrono still open. **Mr. Scott runs S-100 (sync now).** S-100 synced and checked; Sonnet reviewed the full run (Dec 6, docs/balance-sweeps/2026-12-06-lab-w5-8-s100-review.md): ramp 18 of 20 green on Hard and Expert (misses are noisy tuning), rule 3 Hard fails W8-L1 Photon Cannon, W8-L4 Nova, W7-L1 Chrono, W8-L2 Photon Spire (on the line), Expert passes 20 of 20. **Next: Opus, fix round 3** (8-seed tune, second answers for the World 8 true damage towers, Chrono, then rerun Worlds 5 to 8 and World 4). Dec 6: Opus verdict: Expert and ramp are close enough; must fix W8-L1 Photon Cannon (33 gap), W8-L4 Nova (23 gap) and the 4-seed tuner; W8-L2 Spire and W7-L1 Chrono are watch items (recheck after the tuner fix). Mr. Scott chose to wait on fix round 3 until after his credit reset (Wed Dec 9). It only touches World 7 and 8 towers and the robot, so lower-level Studio work can go ahead.
 1. Done: Mr. Scott played Expert after S-88 (notes in docs/BOT-FIX-PLAN.md): W3 won first try twice with 3 Rails; W2 and W1 about 3 tries.
 2. Done: S-89 synced (c997ad9). Mr. Scott still won all three World 3 Expert levels first try (20/20, 20/20, 18/20), all with 3 Rails. Robot test: Piercing Rail carries every Rail-era Expert level (docs/balance-sweeps/2026-12-04-step8-rail.md). Step 8 (Rail) now comes before the rest of step 7. Waiting on Mr. Scott: when Piercing Rail unlocks.
@@ -68,7 +69,7 @@ Updated December 6, 2026 (S-103 tested and passed; real mic check next; fix roun
 - Dec 4 (step 7, first part): World 3 Expert tuned on the robot's best plan (fresh rolls) plus Mr. Scott's feel; S-89 written (two numbers). Dawnbreak Terrace Expert stays 0.40 (robot already wins only 86% there). Random plans win reads 0 to 4% on all World 3 Expert cells and cannot grade them. Rail question (step 8) waits until after the S-89 playtest. Data: docs/balance-sweeps/2026-12-04-step7-w3-expert.md.
 
 ## Coming up
-- Word-list prompts level by level from docs/WORD-PLAN.md (Sonnet). W3-L4 is written (S-101, S-102, Dec 6); W3-L5 is next, and its battle orders wait for the Lab rule. The Lab needs a rule that counts battle orders, Seals and scout reports as word reads before W3-L5 is balanced.
+- Word-list prompts level by level from docs/WORD-PLAN.md (Sonnet). W3-L4 (S-101, S-102) and W3-L5 (S-106, S-107) are written; the World 3 boss level is next, and battle orders wait for the Lab rule. The Lab needs a rule that counts battle orders, Seals and scout reports as word reads before W3-L5 is balanced.
 - Expert hero power work (on hold).
 - Multiple rift openings (more than one creature entrance) are fine, saved for World 4 (Mr. Scott, Dec 2). Worlds 1 to 3, including the new W3-L2 map, keep one rift opening.
 - World 3 Levels 3 to 5 (plan in `docs/WORLD3-PLAN.md`), then Worlds 4 to 8.
