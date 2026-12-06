@@ -51,6 +51,7 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 - **Protect what works.** List the features that must keep working (speech checking, voice fits, Spanish supports, save data).
 - **Include a "Done when" list** Claude can test and Mr. Scott can check.
 - **Tell AI Studio to finish its own housekeeping:** run `npm run lint` and `npm run build`, add a `docs/SESSION-LOG.md` entry in its repo, and update its `BUILD.md` or `docs/DESIGN.md` if a rule changed.
+- **End every prompt with the next step** (Mr. Scott, Dec 6). The last step tells AI Studio to end its report with exact lines. The last prompt of a batch (or a "Sync now" prompt) gives "Sync to GitHub now.", "Next Claude session: <model>." and "Starting message: \"<one line>\"". A prompt in the middle of a batch gives "Next: run S-## in AI Studio." Pick the model from the Model guide below.
 - **Keep the GitHub sync working:**
   - **When to sync:** once per batch. Add "Sync now" to the Done when list of any prompt that adds art or audio or changes many files, so that prompt gets its own save point.
   - **Each sync:** change fewer than 150 files and less than 15 MB (added and changed files, full size). These are cautious project numbers; no published source gives the exact limit. Split bigger work into more than one task and sync.

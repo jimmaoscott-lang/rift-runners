@@ -22,6 +22,7 @@ You can skip `CLAUDE.md`; it is Claude's own instructions.
 3. Tell Mr. Scott in one or two sentences what you are about to change, then do only that task.
 4. Finish the prompt's housekeeping (lint, build, your SESSION-LOG entry, BUILD.md updates).
 5. Report back using the prompt's "Done when" list: what you checked and anything you could not do.
+6. End the report with the next-step lines the prompt's last step gives, word for word (the next S number, or "Sync to GitHub now." plus the next Claude model and starting message).
 
 Rules:
 - If the S number is not in `docs/STUDIO-PROMPTS.md`, it is in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Those are finished or cancelled. Do not run them.
@@ -89,3 +90,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - Scout reports (Mr. Scott, Dec 6): list the creature types in the next wave, no tower hint, same on every difficulty. Length grows from 1 to 2 sentences (W5) to 3 to 4 (W7 and W8). One question; its type rotates by world (detail, sequence, cause and effect, inference).
 - Word plan for every unbuilt level is Claude's (docs/WORD-PLAN.md, Dec 6). Words for a level come only from Claude's word-list prompt for that level.
 - World 3 Level 4 (Mistveil Gorge) word list is Claude's (Dec 6, S-102): locks ng, nk, tch and floss (a doubled ff, ll or ss ending), with other end blends and six silent e words as review with no lock. A doubled ending sets vowelSound to ff, ll or ss. End blend keys sk_end and st_end mean the end blends; sk and st mean the start blends (S-101). length was dropped (Claude, Dec 6, S-105): Azure accepts lenth for it. Do not change the list without Claude.
+- Every report ends with the prompt's next-step lines: the next S number, or the sync reminder plus which Claude model to open next and its starting message. (Dec 6)
