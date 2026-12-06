@@ -4,6 +4,26 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 57: S-108 to S-110 tested, Lab speed Batch A (December 6, 2026, Sonnet)
+
+Studio 9e5f352 (one commit, all three prompts). Lint and build pass. Read only; nothing in the Studio changed.
+
+**Verdict: passed.** Same inputs give the same numbers, and the Lab is faster.
+
+| Check | Result |
+|---|---|
+| sim.ts against the prompts | 21 `within(` and 2 `withinStrict(` calls, helper text exact, `getDefenderStats` returns the data's own object, creatures carry `cfg`, `segDx/segDy/segTx/segTy` and the two step helpers are methods. Compared with the scratch patch (`fast_patch.py` A to E): the only differences are speedup F (left out on purpose) and one blank line. |
+| Lab, every built cell (60 cells, W1-L1 to W3-L5), seeds 101 and 202 | Old and new output files identical, line for line, including each cell's `sha` of every plan and battle result. |
+| Golden plans (104, saved at 9fe0712) | Old code and new code give identical logs. Two plans differ from the saved file (W3-L2 Expert best 16/20 to 15/20, W3-L3 Expert best 99% to 87% Anchor); both move the same way on the old code, so they come from S-89, not from S-108 to S-110. Save a new golden set before the next retune. |
+| Tune to ramp, W4-L1 Expert and W8-L1 Hard (4 seeds) | Identical lines (scale 0.448, ramp 81.5 on W8-L1 Hard). |
+| Speed (4 jobs sharing 4 cores) | Full Lab 1.7 times faster (about 880 s down to 520 s per seed); Tune to ramp 1.5 times (W4-L1 Expert 134 s to 89 s, W8-L1 Hard 68 s to 48 s). Earlier scratch estimate was 1.9 times. |
+
+Not done: no browser run of the Lab or Power Plan tabs in Chrome (Node only), no worker pool (Batch B not built yet), no real Chromebook timing.
+
+Next: Mr. Scott runs S-111 to S-113 (Batch B) after the S-115 to S-117 and S-114 batch.
+
+---
+
 ## Test 56: S-106 and S-107 tested, W3-L5 The Silver Crown (December 6, 2026, Sonnet)
 
 Studio e34f25e (S-106 is 11e7dcc, S-107 is e34f25e). Lint and build pass. Tested on a built copy served at /rift-runners-studio/ in Chrome at 1366 x 768 and 1093 x 614, plus code reading and scratch copies of speech.ts. Headless Chrome cannot hear audio, use a real mic or reach the speech worker, so every sound result below is the list of clip keys the game asked for.

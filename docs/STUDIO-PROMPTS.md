@@ -216,7 +216,7 @@ Not included (Claude's call, Dec 6): speedup F (trail search starts at the last 
 
 ## S-108: Lab speed 1: stop copying tower stats; creatures keep their own data (Lab only)
 
-Status: ready
+Status: tested (Test 57, passed)
 Goes with: Fable Lab speed review 3.2 A and B; CHECKLIST Lab speed
 
 PASTE INTO AI STUDIO:
@@ -258,7 +258,7 @@ CLAUDE TESTS AFTER: diff of sim.ts matches fast_patch.py A and B; `lab_cells.mts
 
 ## S-109: Lab speed 2: faster range checks with the same answers (Lab only)
 
-Status: ready
+Status: tested (Test 57, passed)
 Goes with: Fable Lab speed review 3.2 C
 
 PASTE INTO AI STUDIO:
@@ -308,7 +308,7 @@ CLAUDE TESTS AFTER: count of within/withinStrict calls (21 and 2) and the helper
 
 ## S-110: Lab speed 3: trail directions worked out once; step helpers become methods (Lab only)
 
-Status: ready
+Status: tested (Test 57, passed)
 Goes with: Fable Lab speed review 3.2 E and D
 
 PASTE INTO AI STUDIO:

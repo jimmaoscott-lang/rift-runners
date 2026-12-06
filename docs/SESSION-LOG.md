@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Sonnet): Test 57, Lab speed Batch A (S-108 to S-110) tested
+
+- Mr. Scott ran this session.
+- Pulled the Studio read only (9e5f352, the only new commit; S-114 to S-117 are not in it). Lint and build pass.
+- Checked sim.ts against the prompts and the scratch patch, then ran old and new code side by side with `tools/lab-speed/lab_cells.mts` (all 60 cells, seeds 101 and 202), `golden_plans.ts check` and `pp_cell.mts` (W4-L1 Expert and W8-L1 Hard Tune to ramp, 4 seeds). Every output identical. Lab about 1.7 times faster, Tune to ramp about 1.5 times, with 4 jobs sharing 4 cores.
+- Two golden plans differ from the saved 9fe0712 file (W3-L2 and W3-L3 Expert); same on old and new code, so from S-89. A new golden set should be saved before the next retune.
+- Marked S-108 to S-110 tested. Wrote Test 57.
+- Not done: no Lab or Power Plan tab run in the browser; S-111 to S-117 not tested (not built yet).
+
+---
+
 ## December 6, 2026 (Sonnet): Test 56, S-106 and S-107 tested; S-115 to S-117 written
 
 - Mr. Scott ran this session.

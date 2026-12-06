@@ -21,7 +21,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 ## Balance and playtests
 
 - [ ] Lab speed (Fable review 2, checked in Test 54): same numbers, faster Lab. Do before fix round 3
-  - [ ] Batch A: Mr. Scott runs S-108, S-109, S-110 and syncs; Claude reruns the same-numbers checks
+  - [x] Batch A: S-108, S-109, S-110 synced (Studio 9e5f352); Claude reran the same-numbers checks, all identical (Test 57, Dec 6)
   - [ ] Batch B: Mr. Scott runs S-111, S-112, S-113 and syncs; Claude checks in Chrome with workers; Mr. Scott times one Tune to ramp on his computer
 
 - [x] Wave redesign (Opus): done Dec 2 (S-46 to S-51). start from docs/balance-sweeps/2026-12-02-full-run-after-S-43.md. One level at a time; Claude tests each wave list on the Lab robot (8 rolls) before writing its prompt. Each level gets its own list for that one difficulty, so its other difficulties do not move.
