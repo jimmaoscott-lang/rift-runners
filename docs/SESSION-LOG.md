@@ -16,7 +16,7 @@ Newest entry at the top. Each session adds one entry.
 - **New arrangement (Mr. Scott):** Claude prewrites and tests logic and data code and stores it in `studio-code/`; AI Studio copies it and keeps everything visual. Added to CLAUDE.md and AI-STUDIO.md. Prewritten and tested on scratch copies of 82d82d1: S-112, S-113, S-119, S-120, S-121, S-122, S-124. Building the code for real changed several prompts (a clipped level name on the six-card row, a late health answer turning the mic back on, the save warning naming a button that does not exist).
 - STATUS.md rewritten to one page; the old page is docs/archive/STATUS-2026-12-06.md. CLAUDE.md's pointer to the sync limit sources now names the archive.
 - Not done: nothing was heard by ear or tried on a real mic or Chromebook; the Lab and Power Plan screens were tested only on scratch copies; cleanup items C-1 and C-2 were left as written instructions because long rewrites of big files are risky to copy.
-- Waiting on Mr. Scott: the decisions listed in STATUS.md "Do next" item 2.
+- Mr. Scott decided (same session): boss level name Stormspire Keep; Tap only mode OFF by default (the mic stays on, in line with the tutorial; a teacher turns it off if IT asks); no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up (4, 5, then every gap); Level Report rows stay as built. S-124 and S-121 were retested with these decisions and their prewritten code updated.
 
 ---
 
