@@ -5,7 +5,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 Newest at the top.
 
 Finished and cancelled prompts are in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Do not run them again.
-Archived: S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
+Archived: S-106, S-107, S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
 
 ## Template
 
@@ -20,6 +20,138 @@ PASTE INTO AI STUDIO:
 CLAUDE TESTS AFTER:
 <what Claude checks in the next session>
 ```
+
+---
+
+## S-117: Long vowel words must be read with the long vowel (speech check, one line)
+
+Status: ready
+Goes with: Test 56 problem 3 (odd passed for old on one of four voice profiles in AI Studio's S-107 benchmark)
+
+Why: for the long vowel words with no silent e (find, kind, mind, child, wild, old, told, hold, gold, cold, bolt, most, post, troll), S-106 made the speech check trust whatever vowel Azure lists in the word, instead of the vowel the word should have. If Azure lists the wrong vowel for the word (it did for "odd" said for "old" on the male test voice), a short vowel reading passes. Claude tested the one-line fix below on a scratch copy of speech.ts: the logged "odd for old" reading now misses, every correct reading, every other swap and all 150 saved mic readings score exactly as before.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-117: in the speech check, a long vowel word with no silent e must be judged against the long vowel. One line in src/lib/speech.ts. Do only this task.
+
+Files to change: src/lib/speech.ts (one line in scoreAzureWord), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else in speech.ts, every other file, word lists, audio, save data.
+
+1. In scoreAzureWord, find this line:
+   const want = explicitKey === 'long_closed' ? v.p : shortVowel(target) || v.p;
+   Replace it with:
+   const want = explicitKey === 'long_closed' ? (/[aeiou]/.exec(String(target).toLowerCase())?.[0] === 'i' ? 'aɪ' : 'oʊ') : shortVowel(target) || v.p;
+   That means: for a long_closed word, the wanted vowel is aɪ when the word's vowel letter is i (kind, find, mind, child, wild) and oʊ when it is o (old, told, hold, gold, cold, bolt, most, post, troll). Nothing else changes.
+
+2. Check it with the Azure benchmark you already have (BUILD.md section 4 B, 4 voice profiles):
+   a. All 14 long_closed words read correctly: every word must pass on all 4 profiles as it did in S-107 (find, old, told, kind, post, mind, child, hold, gold, cold, wild, bolt, troll, most). If any word that passed in S-107 now fails when read correctly, stop, do not ship the change, and tell Mr. Scott which word and the phoneme list.
+   b. The swaps that must miss: odd for old (must now miss on all 4 profiles), kin for kind, mint for mind, hole for hold, cot for cold, will for wild, mist for most. Report the table.
+   c. Run your saved Azure replays for the other patterns (short vowels, silent e, ng, nk, tch, double letters, end blends, start blends) and confirm every outcome is unchanged.
+
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-117: long vowel words with no silent e are checked against aɪ or oʊ (odd for old now misses)." with the table from step 2. In BUILD.md section 4 C, change the long_closed line to say: "long_closed is never inferred, only set by a word's own pattern, and its wanted vowel is aɪ for an i word and oʊ for an o word."
+```
+
+CLAUDE TESTS AFTER:
+- The line in speech.ts is exactly as written and nothing else in the file changed (diff against e34f25e).
+- Claude's scratch table (tools/studio-tests/s117_long_closed.mts in this repo): odd for old, "kihnd" and "kin" miss; every correct long vowel reading passes; all 150 saved mic readings and the 92 start-blend readings score the same in plain, grace and Spanish modes.
+- AI Studio's benchmark in the session log: 14 of 14 correct words pass 4 of 4; odd for old misses 4 of 4.
+
+---
+
+## S-116: Say the right sounds for soft c, soft g and long vowels when a student taps a tile or plays Slow blend
+
+Status: ready (run after S-115)
+Goes with: Test 56 problem 2
+
+Why: S-106 expected the game to play /s/ for the c in place and the long vowel in kind. It does not. In The Silver Crown today: Slow blend for place plays "pl, s, c, place" (the vowel tile says s, the c says k). Tapping the c in place plays the hard c. Tapping the i in kind plays short i, and Slow blend for kind plays short i too. This is the opposite of what the level teaches. Words with a silent e and a soft letter (place, face, nice, race, ice, price, space, twice, slice, age, page, stage, huge, cage, and the runes prace and thace) are hit hardest. The other silent e words in this level (strike, stroke, stripe, scrape, throne, brave, drive, globe, smile, flame) play the long vowel in Slow blend but a short vowel when the vowel tile is tapped.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-116: fix the sounds that play for tiles in the Rune Forge and the Sound Rule card for soft c, soft g, long vowels with no silent e, and silent e words that are not in a silent e level. Do only this task. S-115 must already be built.
+
+Files to change: src/lib/audio.ts (speakWordSlow only), src/components/RuneForgePanel.tsx (the tile button and the call to speakWordSlow only), src/components/SoundRuleModal.tsx (the tile sounds only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: speech checking, word lists, levels, audio files, every existing silent e pattern (a_e, i_e, o_e, u_e, e_e), every other pattern, save data, the Balance Lab.
+
+The problem: the code that picks which clip a tile plays only uses a word's vowelSound when the word's pattern is a_e, i_e, o_e, u_e or e_e. In the new level the vowelSound of a soft c or soft g word is s or j (the sound of the c or g tile), and the vowelSound of a long vowel word is i_e or o_e (the sound of the vowel tile). Slow blend also treats any word shaped like consonant, vowel, consonant, e as a silent e word and puts the vowelSound on the vowel tile.
+
+Add one helper, tileSoundKey, that returns the clip key for tile number idx of a word, and use it for all three places that play a tile (Slow blend in speakWordSlow, the tile buttons in the Rune Forge, and the tile buttons and the play sequence in the Sound Rule card). Rules, in this order:
+1. If the word's pattern is a_e, i_e, o_e, u_e or e_e: exactly what the code does today.
+2. Otherwise, a silent e shape is a word whose last tile is e, whose tile before it is one consonant tile (a tile that is not a vowel letter), and whose tile before that is one vowel letter (a, e, i, o or u). Examples: place (pl a c e), ice (i c e), age (a g e), huge (h u g e), strike (str i k e), brave (br a v e).
+3. If the word's pattern is soft_c or soft_g: the tile at targetTileIdx plays the word's vowelSound (s for soft c, j for soft g). In a silent e shape word, the vowel tile plays the long vowel (a_e, i_e, o_e, u_e, e_e, by its letter) and the final e is silent (Slow blend skips it; tapping it plays the same long vowel, as for silent e words today). Every other tile plays its own sound.
+4. If the word's pattern is long_closed: the tile at targetTileIdx plays the word's vowelSound (i_e for i words, o_e for o words). Every other tile plays its own sound.
+5. If the word's pattern is blend3 or any start blend (br cr dr tr pr gl pl sl sm sn sw sk sc fl tw) and the word is a silent e shape: the vowel tile plays the long vowel by its letter, and the final e is silent.
+6. Everything else: the tile plays its own sound, as today (ll plays l, ss plays s, ff plays f, zz plays z).
+
+Expected clip keys, which the tests will check:
+   place: snd:pl, snd:a_e, snd:s (the final e is silent)
+   ice: snd:i_e, snd:s
+   age: snd:a_e, snd:j
+   huge: snd:h, snd:u_e, snd:j
+   judge: snd:j, snd:u, snd:dge (unchanged)
+   since: snd:s, snd:i, snd:n, snd:ce (unchanged)
+   plunge: snd:pl, snd:u, snd:n, snd:ge (unchanged)
+   kind: snd:k, snd:i_e, snd:nd
+   old: snd:o_e, snd:ld
+   most: snd:m, snd:o_e, snd:st
+   troll: snd:tr, snd:o_e, snd:l
+   strike: snd:str, snd:i_e, snd:k
+   brave: snd:br, snd:a_e, snd:v
+   Tapping a tile plays that tile's key from the same list. Tapping the silent e of place plays snd:a_e. After the tiles, Slow blend plays the whole word, as today.
+
+Must keep working: Slow blend, tile taps and the Sound Rule card for every word in World 1, World 2 and World 3 Levels 1 to 4 sound exactly as before; tap mode; speak mode; Spanish supports; every word can be tapped to hear it; save data.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-116: tile sounds for soft c, soft g, long vowels with no silent e, and silent e words in blend levels." In BUILD.md section 5 add one line: "Tile sounds come from tileSoundKey; vowelSound is the sound of the target tile (c or g for soft c and soft g, the vowel for long_closed). (Claude, Dec 6, S-116)"
+```
+
+CLAUDE TESTS AFTER:
+- Browser run (tools/studio-tests/s102_soundkeys.py 5 with the 13 words above) at 1366 x 768 and 1093 x 614: the clip keys for Slow blend, Forge tiles and the rule card tiles match the expected list; W3-L1 to W3-L4 and W1-L1 words play the same keys as before.
+
+---
+
+## S-115: Fix the Sound Rule card and the miss hint for soft c, soft g and long vowels
+
+Status: ready
+Goes with: Test 56 problem 1
+
+Why: when a student misses a soft c, soft g or long vowel word in The Silver Crown, the Sound Rule card shows the wrong rule. Soft c shows only the letter s with "Key word: s" and the generic line "Listen to each sound tile and blend the word together." Soft g shows only j. The long vowel card (kind) shows the silent e rule: "When a silent e sits at the end, it makes the vowel say its long name" with the key word bike, and kind has no silent e. The cause is that the card looks up the rule by the word's vowelSound (s, j, i_e, o_e), which was made for silent e words, instead of by the word's own pattern. The hint under the Forge also shows the game's inside names: 'Look at the "soft_c" sound, then try again.' and the same for soft_g, blend3 and long_closed. The three-letter blend card (strike) already works.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-115: fix the Sound Rule card and the Forge miss hint for soft c, soft g and long vowels with no silent e. Do only this task.
+
+Files to change: src/components/SoundRuleModal.tsx, src/components/RuneForgePanel.tsx (hintSoundName and the line that builds the hint text only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/data/level1.ts (the rules and words are right), speech checking, audio files, every existing pattern's card, the silent e cards, save data.
+
+1. Rule lookup in SoundRuleModal.tsx. Today: const rule = getPatternRule(vowelSound || pattern). Change it so the rule comes from the word's own pattern when the pattern is soft_c, soft_g or long_closed, and stays exactly as it is for every other pattern:
+   const useOwnPattern = pattern === 'soft_c' || pattern === 'soft_g' || pattern === 'long_closed';
+   const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+   (The Spanish tip already uses the pattern.)
+
+2. What each card shows:
+   soft_c: the rule line "When c comes before e, i or y, it says s, like in ice and fence." plays its clip (rule.softc.v1). Top row: a c tile, then /s/, then Key word: ice with the c lit. Pressing the c tile or /s/ plays snd:s. Then the key word, then the student's word tiles, then the word.
+   soft_g: the rule line plays rule.softg.v1. Top row: a g tile, then /j/, then Key word: page with the g lit. Pressing the g tile or /j/ plays snd:j.
+   long_closed: the rule line plays rule.longclosed.v1. Top row: use the vowel in the student's word. For an i word (kind, find, mind, child, wild): an i tile, then /ī/, then Key word: kind with the i lit, and the tile plays snd:i_e. For an o word (old, told, hold, gold, cold, bolt, most, post, troll): an o tile, then /ō/, then Key word: old with the o lit, and the tile plays snd:o_e.
+   blend3 already works; do not change it.
+   Do this with the smallest change: for long_closed build the row from a small local object (letter, show, sound clip key, key word) chosen by the word's vowelSound (i_e or o_e); do not change PATTERN_RULES.
+   In the play sequence, the sound step uses the same clip key as the tile in the top row (snd:s, snd:j, snd:i_e or snd:o_e), never the text "i o".
+
+3. Forge miss hint in RuneForgePanel.tsx. Today it says: Look at the "soft_c" sound, then try again. Replace the text for these four patterns only:
+   soft_c: Look at the soft c, then try again.
+   soft_g: Look at the soft g, then try again.
+   long_closed: Look at the long vowel, then try again.
+   blend3: Look at the "str" sound, then try again. (use the word's target tile in the quotes, as the code does for floss and the end blends: spr, scr, spl, thr, shr or str)
+   Every other pattern's hint stays exactly as it is.
+
+4. Must keep working: the cards for every other pattern (a_e and the other silent e patterns, floss, ng, nk, tch, end blends, start blends, digraphs, short vowels), tap mode, speak mode, Spanish supports (the Spanish tip still shows under the card), every word can be tapped to hear it, save data. World 1, World 2 and World 3 Levels 1 to 4 show exactly the same cards as before.
+
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-115: Sound Rule card and miss hint fixed for soft c, soft g and long vowels." In BUILD.md Mr. Scott's decisions list, add: "The Sound Rule card for soft c, soft g and long vowels with no silent e looks up its rule by the word's pattern, not its vowelSound. (Claude, Dec 6, S-115)"
+```
+
+CLAUDE TESTS AFTER:
+- Browser run at 1366 x 768 and 1093 x 614 (tools/studio-tests/s102_soundkeys.py 5 place judge kind old strike): after a miss, the card shows the new rule line, the c, g, i or o tile and the right key word with the right letter lit; the rule clip plays (rule.softc.v1, rule.softg.v1, rule.longclosed.v1); the hint text has no inside names. W3-L3 and W3-L4 cards unchanged.
 
 ---
 
@@ -383,246 +515,6 @@ Done when: lint and build pass; during a Power Plan run the elapsed time ticks o
 ```
 
 CLAUDE TESTS AFTER: code check of the locks and the message; one Power Plan run in headless Chrome still matches; Mr. Scott checks the screen stays on during a real run.
-
----
-
-## S-106: Teach the game soft c, soft g, three-letter blends, long vowels with no e and the other start blends
-
-Status: ready
-Goes with: CHECKLIST "W3-L5 The Silver Crown"; docs/WORD-PLAN.md "W3-L5"; S-107 comes right after
-
-Why: The Silver Crown (World 3 Level 5) locks four patterns the game has never taught: soft c (ice, fence), soft g (page, edge), three-letter blends (strike, scrape, throne) and long vowels with no silent e (kind, old, most). The other start blends (br cr dr tr pr gl pl sl sm sn sw sk sc fl tw) are taught with no lock. The game has rule cards, sounds and speech checks for none of them. Today a student who says "ike" for "ice" or "tring" for "string" would pass. This prompt changes code only. The words, clips and level come in S-107. Nothing a student sees in an existing level changes.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-106: teach the game soft c, soft g, three-letter blends, long vowels with no silent e, and the other start blends. Code only. Do only this task. S-101 and S-103 must already be built.
-
-Files to change: src/data/level1.ts (PATTERN_RULES only), src/lib/speech.ts, src/components/BattleHUD.tsx (VOWEL_LOCK_STYLES only), src/components/QuickVoiceCheckModal.tsx, src/data/ellSpanish.ts, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every word list and level, src/lib/audio.ts, the battle engine, src/balance/, src/data/placement.ts, audio files, save data, every existing pattern rule, Spanish tip and speech rule.
-
-1. PATTERN_RULES: add these entries with exactly this text. (The four rule clips named here arrive in S-107. Until then the game falls back to the computer voice for them. That is expected.)
-   soft_c: label 'Soft c', shortLabel 'c', sound 's', show '/s/', word 'ice', ruleAudioId 'rule.softc.v1', ruleLine 'When c comes before e, i or y, it says s, like in ice and fence.'
-   soft_g: label 'Soft g and dge', shortLabel 'g', sound 'j', show '/j/', word 'page', ruleAudioId 'rule.softg.v1', ruleLine 'When g comes before e, it often says j, like in page. After a short vowel, dge says j, like in edge.'
-   blend3: label 'Three-letter blend', shortLabel 'str', show '/str/', word 'strike', ruleAudioId 'rule.blend3.v1', ruleLine 'Three consonants slide together at the start, and you hear all three sounds.'
-   long_closed: label 'Long vowel, no silent e', shortLabel 'i o', show '/ī/ /ō/', word 'kind', ruleAudioId 'rule.longclosed.v1', ruleLine 'Before ld, nd, st and lt, the vowels i and o often say their names, like in kind and old.'
-   Start blends, one entry each, same shape and same ruleAudioId ('rule.blend.v2') and ruleLine as the existing bl entry: br (word 'brave', show '/br/'), cr ('crab', '/kr/'), dr ('drip', '/dr/'), tr ('trip', '/tr/'), pr ('print', '/pr/'), gl ('glad', '/gl/'), pl ('plan', '/pl/'), sl ('slip', '/sl/'), sm ('smell', '/sm/'), sn ('snap', '/sn/'), sw ('swim', '/sw/'), sk ('skip', '/sk/'), sc ('scan', '/sk/'), fl ('flag', '/fl/'), tw ('twin', '/tw/'). label is 'xx blend' and shortLabel is the two letters, as for bl. The key sk means the start blend, as it does in inferWordPatterns today. Do not touch sk_end.
-   A word whose soft c or soft g sits in a tile sets vowelSound to s or j (S-64 sends vowelSound to the rule card and to the target tile). A long vowel word with no silent e sets vowelSound to i_e (long i) or o_e (long o). Nothing else is needed for that.
-
-2. Speech checking (src/lib/speech.ts). Change nothing that exists today.
-   a. inferWordPatterns, for the target word t: soft_c when t has c followed by e, i or y. soft_g when t ends in dge, or in ge after a vowel or n. blend3 when t starts with str, spr, scr, spl, thr, shr or squ. Add tw to the start blend list. Do not infer long_closed (it comes only from a word's own pattern), because lost and cost are short.
-   b. DEFAULT_PATTERN_FLOOR: add
-      soft_c: { base: 50, min: 28, forbiddenSwaps: ['k'] },
-      soft_g: { base: 50, min: 28, forbiddenSwaps: ['g'] },
-      blend3: { base: 42, min: 24, forbiddenSwaps: [] },
-      long_closed: { base: 52, min: 28, forbiddenSwaps: ['ɪ', 'ɑ', 'ɔ', 'ʌ', 'ɛ', 'æ'] },
-      br, cr, dr, tr and pr: { base: 42, min: 26, forbiddenSwaps: ['w'] }, and gl, pl, sl, sm, sn, sw, sk, sc, fl and tw: { base: 42, min: 26, forbiddenSwaps: [] }.
-   c. Soft c and soft g check. In scoreAzureWord, in the consonant loop that holds the sh, ch, th, wh, ck and final ng or nk branches, add one more branch right after them, modeled on the ck branch (same getDigraphProfile lookup, same grace handling, same observedDigraph and digraphDetail fields).
-      It runs for the c in ce, ci and cy (expected /s/) and for the g in ge and the dg in dge (expected /dʒ/). swapped = the top heard phoneme for a soft c is k, or for a soft g is g, and it is not in the profile's allowedHeard.
-      baseFloor = the profile's targetFloor, or 40 with grace, or 52. swapFloor = 66 with grace, or 70. A miss (digraphSwapMiss true) when the score is under baseFloor, or when swapped and under swapFloor.
-      Result: "ike" for "ice", "kake" for "cake"-style hard swaps and "gage" for "page" now miss.
-      If Azure does not give you the phoneme you need for a soft c or soft g, say so in the session log and leave the branch in place.
-   d. Three-letter blends and the other start blends use the ordinary per-sound scoring plus the S-103 start-blend rules. A reading that drops the first letter of a three-letter blend (trike for strike, sing for string) must miss. Do not change the S-103 numbers; check this in step 5.
-   e. long_closed uses the ordinary vowel check with its floor. "kin" for "kind" and "cot" for "cold" are caught by the final consonant and the vowel.
-
-3. Lock colors: in BattleHUD.tsx VOWEL_LOCK_STYLES add soft_c: LOCK_STYLE_PALETTE[1], soft_g: LOCK_STYLE_PALETTE[3], blend3: LOCK_STYLE_PALETTE[0], long_closed: LOCK_STYLE_PALETTE[2].
-
-4. Voice check profiles (QuickVoiceCheckModal.tsx), same shape as nd:
-   soft_c: label 'Soft c Sound', soundTile 'ce', anchor 'face', contrast 'fake', contrastPattern 'k', tip 'Say the s sound. A c before e, i or y does not say k.', swapHint 'Hiss the s of sun, so face does not turn into fake.'
-   soft_g: label 'Soft g Sound', soundTile 'ge', anchor 'huge', contrast 'hug', contrastPattern 'g', tip 'Say the j sound of jump. A g before e does not say g.', swapHint 'Finish with the j of jump, so huge does not turn into hug.'
-   blend3: label 'Three-Letter Blend', soundTile 'str', anchor 'string', contrast 'sting', contrastPattern 'r', tip 'Say all three sounds with no vowel between them: s, t, r.', swapHint 'Keep the r in there, so string does not turn into sting.'
-   long_closed: label 'Long Vowel, No e', soundTile 'i', anchor 'kind', contrast 'kin', contrastPattern 'd', tip 'The vowel says its name. Finish with the n and the d.', swapHint 'Say the name of the vowel and finish the d, so kind does not turn into kin.'
-
-5. Spanish (ellSpanish.ts), same shape as nd:
-   soft_c: labelEs 'Sonido de la "c" suave'
-        tipEs 'Cuando la "c" está antes de "e", "i" o "y", suena como "s". No suena como "k".'
-        bridgeEs 'Es la misma "c" de "cena" y "cine" en Latinoamérica: suena como "s". En "ice" y "face" suena igual.'
-   soft_g: labelEs 'Sonido de la "g" suave y "dge"'
-        tipEs 'Cuando la "g" está antes de "e", suena como la "j" de "jump". Las letras "dge" también suenan así.'
-        bridgeEs 'Cuidado: en español "ge" suena como en "gente". En inglés "ge" suena como la "ch" con voz, como en "page" y "edge".'
-   blend3: labelEs 'Combinación inicial de tres letras'
-        tipEs 'Junta las tres consonantes sin vocales entre ellas. No agregues una "e" al principio.'
-        bridgeEs 'Di "strike", no "estrike". Lo mismo con "spring", "scratch" y "throne".'
-   long_closed: labelEs 'Vocal larga sin "e" final'
-        tipEs 'A veces la vocal dice su nombre aunque no haya una "e" al final, como en "kind", "old" y "most".'
-        bridgeEs 'Pasa con "i" antes de "nd" y "ld", y con "o" antes de "ld", "st" y "lt".'
-   Each new start blend (br cr dr tr pr gl pl sl sm sn sw sk sc fl tw): labelEs 'Combinación inicial "xx"' (xx is the two letters), tipEs 'Di las dos consonantes juntas, sin una vocal entre ellas.', bridgeEs 'No agregues una "e" antes de la palabra: di "sm", no "esm".' (Use the word from step 1 in the bridgeEs, for example "smell".)
-
-6. Must keep working: speech checking for every sh, ch, th, wh, ck, blend, short vowel, silent e, ng, nk and tch word that exists today (same scores as before on the saved Azure results in tools/studio-tests/mic-fixtures), tap mode, Spanish supports, voice fits, rift locks, saved progress, the Balance Lab and Builder Mode. World 1, World 2 and World 3 Levels 1 to 4 play exactly as before.
-
-7. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-106: soft c, soft g, three-letter blends, long vowels with no e and the other start blends added to rule cards, speech checking, voice checks and Spanish tips." In BUILD.md section 4 C add a line for the new patterns (soft c and soft g are checked for the k and g swap; three-letter blends use ordinary scoring plus the S-103 start-blend rules; long_closed is never inferred, only set by a word's own pattern). Add to Mr. Scott's decisions list: "Soft c, soft g, three-letter blends and long vowels with no silent e are taught in World 3 Level 5 (The Silver Crown). A soft c word sets vowelSound to s and a soft g word sets it to j; a long vowel with no e sets it to i_e or o_e. The other start blends (br cr dr tr pr gl pl sl sm sn sw sk sc fl tw) are taught there with no lock. (Claude, Dec 6, S-106)"
-```
-
-CLAUDE TESTS AFTER:
-- Lint and build pass; the saved mic fixtures score the same as before (tools/studio-tests/mic-fixtures, s101_speech.mts style replay).
-- The new keys exist in PATTERN_RULES, VOWEL_LOCK_STYLES, DEFAULT_PATTERN_FLOOR and the Spanish file; inferWordPatterns gives soft_c for face and ice, soft_g for page and edge, blend3 for strike, and nothing new for lost, cost, cube or cape.
-- Every existing level plays as before (golden plans and word_check unchanged).
-
----
-
-## S-107: The Silver Crown words and clips (World 3 Level 5, soft c and g, three-letter blends, long vowels with no e)
-
-Status: ready (needs S-106 built first)
-Goes with: CHECKLIST "W3-L5 The Silver Crown"; docs/WORD-PLAN.md "W3-L5"; DESIGN.md "World 3 Level 5". Sync now.
-
-Why: the word list for World 3 Level 5. Claude chose and checked it (tools/studio-tests/w3l5_list.py: 0 flags in word_check.py, planned-level mode, choices included). Locks: soft c, soft g, three-letter blends and long vowels with no silent e. The other start blends (br dr gl sm fl and the rest) show up with no lock: five review words carry them, and place, price, space, twice, slice, bridge, plunge, troll and stage use them inside the locked words. Each tap choice is a near miss: the hard sound for a soft one (face: fake), the word without its first blend letter (strong: song), or the short vowel for a long one (kind: kin). The level borrows the Skyreach Bridge map, waves and creatures for now so the words can be heard and played. Its own map, the Flak Cannon, the Storm Hawk and the Ice Gargoyle come in later prompts, before any student reaches it. Battle orders start in this level, but they wait for the Lab rule that counts them as reads; this prompt adds none. The 199 new clips make this a big sync.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-107: add World 3 Level 5, "The Silver Crown", with soft c, soft g, three-letter blends and long vowels with no silent e. Do only this task. S-106 must already be built.
-
-Files to change: src/data/level1.ts, src/data/ellSpanish.ts, src/game/sprites.ts (MAP_URLS only), public/assets/audio/words/ (new clips in the sprite and manifest), public/assets/audio/ui/ (four rule clips), BUILD.md, docs/DESIGN.md, docs/SESSION-LOG.md.
-Leave alone: src/lib/speech.ts, src/lib/audio.ts, src/data/placement.ts, src/balance/, the battle engine, every other level, defenders, creatures, costs, difficulty settings, save data and Builder Mode.
-
-1. Words. Add W3_L5_REAL_WORDS and W3_L5_RUNES exactly as listed, one entry each: word, pattern, tiles, targetTileIdx, options, es. Each row reads: word, pattern, tiles, targetTileIdx, [two tap choices], Spanish, and vowelSound 'xx' where shown (set vowelSound to that value). Mark cognate: true on chance, space, dance, prince, page and globe. The pattern keys br, dr, gl, sm and fl on the last five rows are review only: they are not locks.
-   since    soft_c       [s,i,n,ce]             3 [sink, sing]  desde que o puesto que   vowelSound 's'
-   place    soft_c       [pl,a,c,e]             2 [plate, plan]  lugar   vowelSound 's'
-   face     soft_c       [f,a,c,e]              2 [fake, fate]  cara   vowelSound 's'
-   nice     soft_c       [n,i,c,e]              2 [nick, nine]  agradable   vowelSound 's'
-   chance   soft_c       [ch,a,n,ce]            3 [chant, chin]  oportunidad   vowelSound 's'
-   price    soft_c       [pr,i,c,e]             2 [prim, prize]  precio   vowelSound 's'
-   space    soft_c       [sp,a,c,e]             2 [spade, spat]  espacio   vowelSound 's'
-   race     soft_c       [r,a,c,e]              2 [rack, rate]  carrera   vowelSound 's'
-   ice      soft_c       [i,c,e]                1 [it, ill]  hielo   vowelSound 's'
-   dance    soft_c       [d,a,n,ce]             3 [dank, dash]  bailar   vowelSound 's'
-   twice    soft_c       [tw,i,c,e]             2 [twig, twine]  dos veces   vowelSound 's'
-   prince   soft_c       [pr,i,n,ce]            3 [prink, print]  príncipe   vowelSound 's'
-   slice    soft_c       [sl,i,c,e]             2 [slick, slide]  rebanada   vowelSound 's'
-   fence    soft_c       [f,e,n,ce]             3 [fend, fell]  cerca   vowelSound 's'
-   age      soft_g       [a,g,e]                1 [ag, ate]  edad   vowelSound 'j'
-   page     soft_g       [p,a,g,e]              2 [pag, pale]  página   vowelSound 'j'
-   stage    soft_g       [st,a,g,e]             2 [stag, state]  escenario   vowelSound 'j'
-   huge     soft_g       [h,u,g,e]              2 [hug, hut]  enorme   vowelSound 'j'
-   judge    soft_g       [j,u,dge]              2 [jug, jut]  juez o juzgar   vowelSound 'j'
-   bridge   soft_g       [br,i,dge]             2 [brig, brick]  puente   vowelSound 'j'
-   edge     soft_g       [e,dge]                1 [egg, end]  borde   vowelSound 'j'
-   cage     soft_g       [c,a,g,e]              2 [cag, cake]  jaula   vowelSound 'j'
-   ridge    soft_g       [r,i,dge]              2 [rig, rim]  cresta   vowelSound 'j'
-   badge    soft_g       [b,a,dge]              2 [bag, bat]  insignia   vowelSound 'j'
-   ledge    soft_g       [l,e,dge]              2 [leg, led]  saliente o repisa   vowelSound 'j'
-   wedge    soft_g       [w,e,dge]              2 [web, wet]  cuña   vowelSound 'j'
-   plunge   soft_g       [pl,u,n,ge]            3 [plug, plum]  zambullirse   vowelSound 'j'
-   strong   blend3       [str,o,ng]             0 [strung, song]  fuerte
-   spring   blend3       [spr,i,ng]             0 [sprang, sing]  primavera o resorte
-   strike   blend3       [str,i,k,e]            0 [stick, stride]  golpear o huelga
-   split    blend3       [spl,i,t]              0 [spit, slit]  dividir o partir
-   string   blend3       [str,i,ng]             0 [sting, strung]  cuerda o hilo
-   strap    blend3       [str,a,p]              0 [trap, strip]  correa
-   stretch  blend3       [str,e,tch]            0 [sketch, stitch]  estirar
-   stroke   blend3       [str,o,k,e]            0 [stoke, stock]  caricia o trazo
-   scratch  blend3       [scr,a,tch]            0 [scrap, catch]  rasguñar o rascar
-   throne   blend3       [thr,o,n,e]            0 [thorn, throw]  trono
-   splash   blend3       [spl,a,sh]             0 [slash, spat]  salpicar o chapoteo
-   shrink   blend3       [shr,i,nk]             0 [shrunk, sink]  encoger
-   stripe   blend3       [str,i,p,e]            0 [strip, stride]  raya
-   scrape   blend3       [scr,a,p,e]            0 [scrap, strap]  raspar
-   most     long_closed  [m,o,st]               1 [mist, must]  la mayoría   vowelSound 'o_e'
-   find     long_closed  [f,i,nd]               1 [fin, fund]  encontrar   vowelSound 'i_e'
-   old      long_closed  [o,ld]                 0 [odd, ill]  viejo   vowelSound 'o_e'
-   told     long_closed  [t,o,ld]               1 [tell, toll]  dijo o contó   vowelSound 'o_e'
-   kind     long_closed  [k,i,nd]               1 [kin, kid]  amable   vowelSound 'i_e'
-   post     long_closed  [p,o,st]               1 [pot, past]  poste o publicar   vowelSound 'o_e'
-   mind     long_closed  [m,i,nd]               1 [mint, mild]  mente   vowelSound 'i_e'
-   child    long_closed  [ch,i,ld]              1 [chill, chip]  niño o niña   vowelSound 'i_e'
-   hold     long_closed  [h,o,ld]               1 [hole, held]  sostener   vowelSound 'o_e'
-   gold     long_closed  [g,o,ld]               1 [goat, golf]  oro   vowelSound 'o_e'
-   cold     long_closed  [c,o,ld]               1 [cot, coal]  frío   vowelSound 'o_e'
-   wild     long_closed  [w,i,ld]               1 [will, wind]  salvaje   vowelSound 'i_e'
-   bolt     long_closed  [b,o,lt]               1 [belt, boat]  perno o rayo   vowelSound 'o_e'
-   troll    long_closed  [tr,o,ll]              1 [trill, drill]  trol   vowelSound 'o_e'
-   brave    br           [br,a,v,e]             0 [brag, crave]  valiente
-   drive    dr           [dr,i,v,e]             0 [drip, dive]  conducir
-   globe    gl           [gl,o,b,e]             0 [glob, glove]  globo terráqueo
-   smile    sm           [sm,i,l,e]             0 [smell, mile]  sonreír o sonrisa
-   flame    fl           [fl,a,m,e]             0 [flap, blame]  llama
-   Runes (kind rune, azureRef = the rune itself), same row shape without Spanish:
-   drence   soft_c       [dr,e,n,ce]            3 [drent, drend]   vowelSound 's'
-   rence    soft_c       [r,e,n,ce]             3 [renk, rend]   vowelSound 's'
-   brence   soft_c       [br,e,n,ce]            3 [brenk, brend]   vowelSound 's'
-   prace    soft_c       [pr,a,c,e]             2 [prack, prake]   vowelSound 's'
-   thace    soft_c       [th,a,c,e]             2 [thack, thate]   vowelSound 's'
-   plince   soft_c       [pl,i,n,ce]            3 [plink, plind]   vowelSound 's'
-   slince   soft_c       [sl,i,n,ce]            3 [slink, slind]   vowelSound 's'
-   dadge    soft_g       [d,a,dge]              2 [dag, dab]   vowelSound 'j'
-   clidge   soft_g       [cl,i,dge]             2 [clig, clib]   vowelSound 'j'
-   tradge   soft_g       [tr,a,dge]             2 [trag, trat]   vowelSound 'j'
-   smodge   soft_g       [sm,o,dge]             2 [smog, smod]   vowelSound 'j'
-   spedge   soft_g       [sp,e,dge]             2 [speg, sped]   vowelSound 'j'
-   thodge   soft_g       [th,o,dge]             2 [thog, thod]   vowelSound 'j'
-   studge   soft_g       [st,u,dge]             2 [stug, stud]   vowelSound 'j'
-   ludge    soft_g       [l,u,dge]              2 [lug, lud]   vowelSound 'j'
-   vodge    soft_g       [v,o,dge]              2 [vog, vod]   vowelSound 'j'
-   thramp   blend3       [thr,a,mp]             0 [thram, thrap]
-   splud    blend3       [spl,u,d]              0 [spud, splug]
-   sprid    blend3       [spr,i,d]              0 [spid, sprig]
-   shrud    blend3       [shr,u,d]              0 [shud, shrug]
-   shrab    blend3       [shr,a,b]              0 [shab, shrag]
-   sprod    blend3       [spr,o,d]              0 [spod, sprog]
-   thrip    blend3       [thr,i,p]              0 [thip, thrim]
-   strup    blend3       [str,u,p]              0 [stup, strub]
-   thrag    blend3       [thr,a,g]              0 [thag, thrab]
-   Do not add, drop or swap any word, rune or choice. If one breaks something, stop and tell Mr. Scott instead of changing it.
-   Add a Spanish meaning and an English definition line to src/data/ellSpanish.ts for every new real word that is not already in it, same shape as the other entries. Use the Spanish in the rows above.
-
-2. New clips in Leda's voice, in the word sprite and manifest. Each is the word alone, no carrier phrase, clean start and end. Take the sounds from docs/word-ipa.json in jimmaoscott-lang/rift-runners (Claude added all of them there). Make them in batches of about 40 per TTS request (BUILD.md section 5, TTS quota hygiene). The list:
-   Words (57): since, place, face, nice, chance, price, space, race, ice, dance, twice, prince, slice, fence, age, page, stage, judge, bridge, edge, cage, ridge, badge, ledge, wedge, plunge, strong, spring, strike, split, string, strap, stretch, stroke, scratch, throne, splash, shrink, stripe, scrape, find, old, told, kind, post, mind, child, hold, gold, wild, bolt, troll, brave, drive, globe, smile, flame.
-   Choices (75): plate, plan, fake, fate, nick, chant, prim, prize, spade, spat, rate, ill, dank, twig, twine, prink, print, slick, slide, fend, fell, ag, ate, pag, pale, state, brig, brick, egg, end, cag, rig, led, wet, plug, plum, strung, sprang, stride, slit, trap, strip, sketch, stoke, stock, scrap, thorn, throw, slash, shrunk, must, fund, odd, toll, past, mint, mild, hole, goat, golf, coal, belt, boat, trill, drill, brag, crave, drip, dive, glob, glove, smell, mile, flap, blame.
-   Runes (25): drence, rence, brence, prace, thace, plince, slince, dadge, clidge, tradge, smodge, spedge, thodge, studge, ludge, vodge, thramp, splud, sprid, shrud, shrab, sprod, thrip, strup, thrag.
-   Rune choices (42): drent, drend, renk, rend, brenk, brend, prack, prake, thack, thate, plink, plind, slink, slind, dab, clig, clib, trag, trat, smog, smod, speg, thod, stud, lud, vog, vod, thram, thrap, splug, spid, sprig, shud, shrug, shrag, spod, sprog, thrim, stup, strub, thag, thrab.
-   Sounds, new pure sounds with no schwa, made the same way as snd:bl and snd:nd (BUILD.md section 5): snd:br, snd:cr, snd:dr, snd:tr, snd:pr, snd:gl, snd:pl, snd:sl, snd:sm, snd:sn, snd:sw, snd:sc (same sound as snd:sk), snd:fl, snd:tw, snd:str, snd:spr, snd:scr, snd:spl, snd:thr, snd:shr, snd:ld (/ld/ as in old), snd:lt (/lt/ as in bolt). Docs/word-ipa.json has each one.
-   Sound aliases, no new audio: register snd:ce as a copy of snd:s, and snd:ge and snd:dge as copies of snd:j. A soft c tile that sits alone (the c in place) plays /s/ because the word sets vowelSound to s; the same goes for a lone soft g (vowelSound j).
-   Keep every existing clip exactly as it is (huge, most and cold already have clips).
-   Watch these:
-   - Soft c says /s/ in since, place, face, nice, chance, price, space, race, ice, dance, twice, prince, slice, fence, drence, rence, brence, prace, thace, plince and slince. Soft g and dge say /dʒ/ in age, page, stage, huge, judge, bridge, edge, cage, ridge, badge, ledge, wedge, plunge and the dge runes. The hard choices (prack, thack, renk, ag, pag, cag, stag, hug, jug, brig, rig, bag, leg, web, plug, clig, trag, smog, speg, thog, stug, lug, vog and the like) say a plain k or g.
-   - Three-letter blends have all three sounds and no vowel between them: strike is /straɪk/, never "estrike". split, spring, scratch, throne, shrink, splash and the thr, shr, spr and spl runes the same.
-   - Long vowels with no e: kind, find, mind, child and wild say the i of ice (/aɪ/). old, told, hold, gold, cold, bolt, most, post and troll say the o of go (/oʊ/). Their choices that look like near misses say the short sound: odd and ill, kin and kid, mint, will, fin, fund, cot, must and mist, pot and past, belt, tell, trill, drill. The long ones are mild (/maɪld/), hole, goat, coal, boat and toll (/oʊl/).
-   - wind is /wɪnd/, the word for air that moves. Say dive, drive, crave and blame with the long vowel, and glob, brag, flap, smell and drip with the short one.
-   - Every short o word, choice and rune says the short o of top (/ɑ/), including odd, stock, smog, smod, thog, thod, vog, vod, spod and sprog.
-   - Every th in throne, thorn, throw, thramp, thrip, thrag, thram, thrap, thrim, thag, thrab, thace, thack, thate, thog, thod and thodge is the quiet th (/θ/).
-
-3. Four rule clips in the ui manifest, same voice and style as rule.endblend.v2:
-   rule.softc.v1: "When c comes before e, i or y, it says s, like in ice and fence."
-   rule.softg.v1: "When g comes before e, it often says j, like in page. After a short vowel, d g e says j, like in edge."
-   rule.blend3.v1: "Three consonants slide together at the start, and you hear all three sounds, like in strike."
-   rule.longclosed.v1: "Before l d, n d, s t and l t, the vowels i and o often say their names, like in kind and old."
-
-4. Level. Add W3_LEVEL5 by copying W3_LEVEL4, then change only these:
-   id 'w3-l5', num 5, name 'The Silver Crown'
-   headline 'Hold The Silver Crown'
-   description 'A road climbs to a fortress of silver towers at the top of the world. Hold the summit while you master soft c and g, three-letter blends and long vowels with no silent e.'
-   wordsSummary 'soft c and g, three-letter blends and long vowels with no silent e, with more start blends, plus runes'
-   rewardSummary 'Silver Crown sealed'
-   nextLevelId undefined
-   vowels ['soft_c', 'soft_g', 'blend3', 'long_closed'] (the five review words have no lock)
-   runeRate 0.33
-   realWords W3_L5_REAL_WORDS, runes W3_L5_RUNES
-   Keep the W3-L4 map, backdrop, path, no-build areas, waves, defenders, startCrystals, minWaves 7 and balance for now. The next prompts replace them. Add no new creature or defender in this task.
-   Cutscenes: add W3_L5_CUTSCENES by reusing W3-L4's existing images. No new images, no narration audio. Text only, one beat each:
-     opening: "The Silver Crown. Master soft c and g, three-letter blends and long vowels to hold the summit."
-     victory: "The Silver Crown is sealed. The summit is yours."
-     defeat: "The rift creatures swarmed the summit. Regroup and try again."
-   Spanish for those three lines:
-     "La Corona de Plata. Domina la c y la g suaves, las combinaciones de tres letras y las vocales largas para defender la cima."
-     "La Corona de Plata está sellada. La cima es tuya."
-     "Las criaturas del rift invadieron la cima. Reagrúpate e inténtalo de nuevo."
-   Set W3_LEVEL4.nextLevelId = 'w3-l5'. Add 'w3-l5' to the LevelId type, LEVELS, LEVEL_ORDER and WORLDS.w3.levelIds. Change WORLDS.w3.subtitle to 'Silent-E, Long Vowels, Blends and Endings · Free Placement'. In MAP_URLS set 'w3-l5' to the W3-L4 map image for now.
-   W3-L5 opens on the world map only after W3-L4 is won, like every other level.
-
-5. Must keep working: speech checking in speak mode (Azure first, Chrome fallback), tap mode, every word can be tapped to hear it, Spanish supports, rift locks, saved progress, the Balance Lab, Teacher Mode and Builder Mode. World 3 Levels 1 to 4 play exactly as before. The Balance Lab and its golden plans must not change for any other level.
-
-6. Run the multi-voice Azure speech benchmark (BUILD.md section 4 B) on the new real words and runes, plus these swaps that must miss: nick for nice, rack for race, plate for place, hug for huge, jug for judge, brig for bridge, egg for edge, bag for badge, strung for strong, spit for split, sting for string, scrap for scratch, kin for kind, mint for mind, hole for hold, cot for cold, will for wild, odd for old, mist for most. Report any word or rune that fails when read correctly, and any swap that passes. Do not change speech.ts in this task; list the results in the session log. A rune Azure cannot judge goes on the tap only list, as for baf (BUILD.md decisions, Nov 29).
-
-7. Run npm run check:audio (0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-107: The Silver Crown (W3-L5) added: 60 real words, 25 runes, 199 clips, 22 sounds." In BUILD.md, Mr. Scott's decisions, add one line: "The Silver Crown (W3-L5) locks soft c, soft g, three-letter blends and long vowels with no silent e. It borrows the W3-L4 map for now. Battle orders wait for the Lab rule. (Claude, Dec 6, S-107)" In docs/DESIGN.md add W3-L5 with the same locks and the review start blends.
-
-Sync now (new clips and many files).
-```
-
-CLAUDE TESTS AFTER:
-- The built level matches docs/word-plan.json and tools/studio-tests/w3l5_list.py word for word (dump the level, run word_check.py: 0 flags).
-- Clip check: every word, choice, rune and sound resolves in the manifest; the 22 new sounds and 3 aliases play in Slow blend; a soft c word (place) plays /s/ for its c tile; dge plays /j/; rule cards for the four locks show the new lines and play the new clips.
-- Play W3-L5 at 1366 x 768 and 1093 x 614: lock bar shows four locks, words and runes are tappable, Spanish supports show the new tips, console clean. W3-L1 to W3-L4 unchanged.
-- Read the benchmark table from the session log; write follow-up fix prompts for any correct reading that fails or swap that passes.
 
 ---
 

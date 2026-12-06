@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Sonnet): Test 56, S-106 and S-107 tested; S-115 to S-117 written
+
+- Mr. Scott ran this session.
+- Pulled the Studio read only (e34f25e), lint and build pass. Built it and played W3-L5 in Chrome at 1366 x 768 and 1093 x 614. Compared the built level with Claude's list (new `tools/studio-tests/s107_compare.py`): 0 problems; word_check.py 0 flags. Replayed the 150 saved mic readings and the 92 start-blend readings through the old and new speech.ts: all the same.
+- Found three problems, all from Claude's S-106 design (it assumed vowelSound would drive the rule card and tile sounds for new patterns; the code only does that for silent e patterns): wrong Sound Rule card and hint text for soft c, soft g and long vowels; wrong tile and Slow blend sounds; and the long vowel speech check trusting Azure's vowel ("odd" passes for "old" on one voice).
+- Wrote S-115 (rule card and hint), S-116 (tile sounds, with the exact clip keys expected), S-117 (one line in speech.ts; tested on a scratch copy with `tools/studio-tests/s117_long_closed.mts`). Archived S-106 and S-107.
+- Not done: no audio heard, no real mic, no Spanish tips or Voice Check modals checked in the browser, no full play-through, golden plans not rerun (no balance code changed).
+- Note for next time: a prompt that adds a pattern must say what the rule card and tile taps do for it, and the test must open a rule card in the browser.
+
+---
+
 ## December 6, 2026 (Opus): Background music buzz; S-114 written
 
 - Mr. Scott ran this session.
