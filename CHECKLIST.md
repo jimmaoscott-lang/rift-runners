@@ -193,7 +193,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Watch: grong. If students read it right and miss often, attach a mic test download and Claude checks the Azure numbers or makes it tap only
 - [ ] Watch: the 92 limit for a first letter heard as l or r has thin room (correct blank 92 to 97, dropped-letter readings up to 89 over two Azure runs); decide from real mic tries (Test 53 problem 1)
 - [ ] Watch: grace mode passes a swapped first letter (plack, vrog) at 84 or more; check real mic tries before changing (Test 52 problem 3)
-- [ ] Sonnet: W3-L5 word-list prompt from docs/WORD-PLAN.md
+- [x] Sonnet: W3-L5 word-list prompts written (S-106 code, S-107 words), Dec 6
+- [ ] Mr. Scott runs S-106 then S-107 (Sync now); Sonnet tests both against their Done when lists
 - [ ] Opus, later: write the battle orders, scout reports and Rift Seal passages from the verb and noun banks
 
 ## On hold

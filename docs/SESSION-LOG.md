@@ -14,6 +14,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Sonnet): W3-L5 The Silver Crown word-list prompts (S-106, S-107)
+
+- Mr. Scott ran this session.
+- Read CLAUDE.md, STATUS.md and WORD-PLAN.md, pulled the Studio read only (7c7dc69) and dumped its word data.
+- Wrote two prompts in `docs/STUDIO-PROMPTS.md`, in the same split as W3-L4. S-106 (code only) teaches the game soft c, soft g, three-letter blends, long vowels with no silent e and the other start blends: rule cards, speech checks, lock colors, voice checks, Spanish tips. S-107 adds the 60 real words, 25 runes, 199 clips, 22 new sounds and the level on the borrowed W3-L4 map. S-107 says "Sync now".
+- Chose every tap choice (near miss first: hard sound for a soft one, the word without its first blend letter, short vowel for a long one). Built `tools/studio-tests/w3l5_list.py`. `word_check.py` on the Studio dump plus the list: 0 flags (2787 words, choices included). `prick` was dropped as a choice because the classroom-safe check blocks it; `prim` replaced it.
+- Added the IPA for all new clips and sounds to `docs/word-ipa.json` (soft c and dge runes set by hand).
+- Left out on purpose: the Spanish swap tap sets in WORD-PLAN.md (the Studio has no place for them yet), the qu blend (no word uses it), battle orders (wait for the Lab rule).
+- Not run: nothing was built or played; the prompts are untested until Mr. Scott runs them.
+
+---
+
 ## December 6, 2026 (Fable): IT proposal, dashboard plan, school sign-in option
 
 - Mr. Scott ran this session.
