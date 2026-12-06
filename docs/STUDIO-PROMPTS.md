@@ -23,6 +23,53 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-114: Clean up the background music buzz
+
+Status: ready
+Goes with: Test 55 problem 1 (buzz in the background music, reported by Mr. Scott Dec 6)
+
+Run this on its own, before or after any batch. It touches one function in one file.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-114: Remove the buzz from the background music. Touch only src/lib/audio.ts, and inside it only the functions setMusic and applyMusicGain. Do not touch sound effects (the sfx function, the noise buffer, the effects compressor), voice playback, phonics clips, speech checking, Spanish supports, the Settings sliders or save data. Do not change where setMusic is called from.
+
+Why: the music is a drone built from very low tones (73 Hz triangle wave, plus 110, 147 and 175 Hz). A low triangle wave sounds buzzy by itself, and laptop and Chromebook speakers cannot play tones that low, so they rattle. The tones are also detuned against each other, which adds a wobble. Turning the music down hides it; we want it clean at every volume.
+
+Make these exact changes in setMusic:
+1. Every music oscillator is type 'sine'. No triangle, square or sawtooth.
+2. Raise the notes one octave. Calm: [146.83, 220.00, 293.66]. Battle: [146.83, 220.00, 293.66, 349.23].
+3. Remove the detune. Every oscillator has detune 0.
+4. Give each oscillator its own gain node before the filter, at these levels: first note 1.0, second 0.7, third 0.5, fourth 0.35.
+5. Add a highpass filter at 110 Hz (Q 0.7) in front of the existing lowpass filter. Change the lowpass to 900 Hz for calm and 1200 Hz for battle, Q 0.7. Chain: oscillators, their gain nodes, highpass, lowpass, music gain, ctx.destination.
+6. Stopping old music must not click. When setMusic switches mood or turns music off, fade the old music gain to 0 with setTargetAtTime(0, now, 0.08), stop its oscillators at now + 0.4 seconds, and disconnect its nodes after they stop (use the oscillator onended event). The new music starts at gain 0.0001 and fades up through applyMusicGain as it does today.
+
+In applyMusicGain:
+7. Change the music ceiling from 0.085 to 0.06 (higher notes sound louder at the same level). Keep the ducking rules exactly as they are (duck level 1 = 30 percent, level 2 = silent).
+
+Keep: music volume 0 means silent; the Music slider in Settings changes the music right away; ducking during voice lines still works; calm and battle music still switch at the same moments.
+
+Housekeeping: run npm run lint and npm run build, and add an entry to docs/SESSION-LOG.md in your repo. No BUILD.md change is needed.
+
+Done when:
+- Background music plays on the title screen and in battle with no buzz or rattle, with Music at 10 and device volume high.
+- Every music oscillator is a sine wave and the lowest music note is 146.83 Hz.
+- No click or pop when a battle starts, when a battle ends, or when you leave to the map.
+- Music slider at 0 is silent; at 10 it is clearly audible but softer than voice.
+- Voice lines still lower the music while they play.
+- Sound effects sound the same as before.
+- npm run lint and npm run build pass.
+```
+
+CLAUDE TESTS AFTER:
+- Read setMusic and applyMusicGain: all sines, notes and gains as listed, highpass 110 Hz, lowpass 900/1200, ceiling 0.06, fade-out then stop.
+- Render the calm and battle music offline (OfflineAudioContext in headless Chrome) and check that nothing below 120 Hz carries real energy and nothing above 1.5 kHz either.
+- Check no other function in audio.ts changed (diff).
+- Mr. Scott checks by ear on a Chromebook: Music at 10, no buzz, no clicks between screens.
+
+---
+
 ## Lab speed prompts S-108 to S-113 (from Fable review 2)
 
 Source: `docs/FABLE-LAB-SPEED-RECOMMENDATIONS.md` (Fable, Dec 6) and Claude's repeat of its checks (Test 54 in `docs/STUDIO-TESTS.md`). Exact scratch edits are in `tools/lab-speed/fast_patch.py` and `tools/lab-speed/par_patch.py`.

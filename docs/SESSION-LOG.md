@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Opus): Background music buzz; S-114 written
+
+- Mr. Scott ran this session.
+- Mr. Scott reported a buzz in the background music that fades when the Music slider goes down.
+- Read the Studio music code (11e7dcc): the music is a drone of very low tones, led by a 73 Hz triangle wave, with small detunes. Logged as Test 55.
+- Wrote S-114: sine waves only, one octave higher, no detune, a rumble filter, fade-outs between moods, ceiling 0.085 to 0.06. One function pair in `src/lib/audio.ts`.
+- Not done: no headless listen test (headless Chrome cannot hear audio); no Studio code changed.
+
+---
+
 ## December 6, 2026 (Opus): Fable Lab speed review checked; S-108 to S-113 written
 
 - Mr. Scott ran this session. (A duplicate session was started with the same prompt; Mr. Scott stopped that one.)

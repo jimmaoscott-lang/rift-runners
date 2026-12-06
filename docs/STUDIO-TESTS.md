@@ -4,6 +4,17 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 55: Buzz in the background music (December 6, 2026, Opus)
+
+Mr. Scott heard a buzz in the background music that goes away when the Music slider is turned down. Claude read the Studio music code (studio 11e7dcc, `src/lib/audio.ts`, `setMusic` and `applyMusicGain`). No headless play test; headless Chrome cannot hear audio.
+
+1. **Background music buzzes (high confidence).** The "music" is a nonstop drone of four very low synthesized tones: a 73 Hz triangle wave plus 110, 147 and 175 Hz sines, each detuned a few cents. A low triangle wave is buzzy by nature (its overtones at 220, 367 and 514 Hz pass the 280 to 420 Hz filter), and laptop and Chromebook speakers cannot play 73 Hz cleanly, so they rattle. That fits "goes away when turned down." It matters for students because a constant buzz is distracting, and some students with sensory needs will find it hard to work through. Fix: S-114 (sine waves only, one octave higher, no detune, rumble filter, fade-outs, slightly lower ceiling).
+2. **Clicks when music changes (medium confidence, from reading code).** `setMusic` stops the old oscillators instantly, which usually makes a pop. Included in S-114.
+
+For Mr. Scott to check by hand after S-114: Music at 10 on a Chromebook, title screen and a battle, listen for buzz and for pops between screens.
+
+---
+
 ## Test 54: Fable's Lab speed review repeated; S-108 to S-113 written (December 6, 2026, Opus)
 
 No Studio change to test. Claude repeated the "same numbers" checks from `docs/FABLE-LAB-SPEED-RECOMMENDATIONS.md` on scratch copies of Studio 7c7dc69 (balance code identical to the 280360f Fable used; only one word-data line differs). Fable's patches (`tools/lab-speed/fast_patch.py` ABCEDF, `par_patch.py`) applied cleanly. Machine: 4-core cloud container, Node 22.23, Playwright Chromium.
