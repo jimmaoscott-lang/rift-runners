@@ -5,7 +5,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 Newest at the top.
 
 Finished and cancelled prompts are in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Do not run them again.
-Archived: S-114, S-115, S-116, S-106, S-107, S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
+Archived: S-117, S-108, S-109, S-110, S-100, S-99, S-98, S-97, S-96, S-95, S-94, S-92, S-91, S-90 and every older prompt that was still in this file (moved Dec 6), S-114, S-115, S-116, S-106, S-107, S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
 
 ## Template
 
@@ -20,6 +20,372 @@ PASTE INTO AI STUDIO:
 CLAUDE TESTS AFTER:
 <what Claude checks in the next session>
 ```
+
+---
+
+## S-122: Teacher can change the teacher code (three boxes, confirm by typing twice)
+
+Status: hold until Mr. Scott confirms the forgotten-code and Builder code decisions (docs/IT-STAGE1-CHECK.md). Run after S-121.
+Goes with: docs/IT-PROPOSAL.md "Owed before Stage 1", item 2
+
+Why: the starting teacher code (`rift2026`) and the Builder code (`runner-build`) are both visible in the public repo. The game already has a small "Change teacher code" box, but it shows the current code on screen, saves on one entry, and asks for nothing first. This replaces it with a safer flow and closes the Builder code on any device where a teacher has chosen their own code. The code is stored only on that device and is never sent, logged or put in any note. This is not a security control against a determined student; it keeps students out of teacher tools in normal play. The prompt says so on screen, in plain words.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-122: let the teacher change the teacher code safely, and close the Builder code once a custom code exists. Do only this task. Run it after S-121.
+
+Files to change: src/components/SettingsModal.tsx (the Teacher Tools section only: the "Change teacher code" form at about lines 1291 to 1346, the unlock handler at about lines 1362 to 1390, and the state declared near line 124), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/lib/metrics.ts (keep DEFAULT_SETTINGS.teacherCode = 'rift2026', keep the saved-code check in loadProgress, keep BUILDER_CODE as it is), the Tap only mode toggle and every other Settings section, App.tsx teacher and builder state, speech code, word lists, balance, save data format. Do not add any network call, console log, URL parameter or note field that contains a teacher code.
+
+1. Replace the existing "Change teacher code" form (shown only while Teacher Mode or Builder Mode is on) with this form. Title: "Teacher code". Three fields, all type="password", autoComplete="off", maxLength 20, no prefilled value:
+   - Label "Current teacher code"
+   - Label "New teacher code", placeholder "4 to 20 letters or numbers"
+   - Label "Type the new code again"
+   Under the fields a checkbox labelled "Show codes" switches all three to type="text" and back. It is off every time the form opens and after every save.
+   Button: "Change code".
+   Help line under the button (always visible): "Letters and numbers only, 4 to 20 characters. Capital letters count."
+
+2. When the Change code button is pressed, check in this order and show the first problem only, in red under the button (use the existing changeCodeMsg state). Do not clear any field on an error.
+   a. Current code is not the saved code (settings.teacherCode || 'rift2026'): "The current code is not right."
+   b. New code is not 4 to 20 letters or numbers (/^[A-Za-z0-9]{4,20}$/): "Use 4 to 20 letters or numbers. Capital letters count."
+   c. New code equals the starting code rift2026: "That is the starting code, and it is public. Choose a different one."
+   d. New code equals the current code: "That is the code you already use. Choose a new one."
+   e. The two new entries differ: "The two new codes do not match. Type them again."
+   If all pass: update('teacherCode', newCode); clear all three fields; set "Show codes" off; show in green: "Teacher code changed. It is saved on this device only. Rift Runners cannot show it to you again, so write it down and keep it somewhere safe." Play the same select sound the old form used. The teacher stays in Teacher Mode.
+
+3. Starting-code reminder. While settings.teacherCode is still 'rift2026' (or empty) and Teacher Mode or Builder Mode is on, show an amber line at the top of the Teacher code panel: "This device still uses the starting teacher code. It is published in the game's public source, so students could find it. Choose your own code below." It never blocks anything. Once a custom code is saved the line is gone.
+
+4. Forgotten code note. Always visible at the bottom of the Teacher code panel, small grey text: "If you forget the code, there is no reset inside the game, so students cannot use one either. The only way back in is to clear this site's data in Chrome (Settings, Privacy and security, Site settings, View permissions and data stored across sites). That erases this device's saved progress and puts the starting code back. This lock keeps students out of teacher tools during normal play. It is not a security system."
+
+5. Builder code. In the unlock handler, accept BUILDER_CODE only while the saved teacher code is still the starting code: if (entered === BUILDER_CODE && (settings.teacherCode || 'rift2026') === 'rift2026') enter Builder Mode as today. When a custom teacher code is saved, typing BUILDER_CODE shows the normal wrong-code message "That code did not work." and does nothing else. Do not mention the Builder code anywhere on screen.
+
+6. The unlock prompt itself is unchanged (label "Enter teacher code", Unlock and Cancel buttons, "That code did not work." on a wrong entry). The "Turn off" button still clears the form fields and messages. Reset the three field values and the message when Teacher Mode turns off.
+
+7. Must keep working: unlocking with the starting code and with a custom code; Teacher Mode tools; Builder Mode with the starting code; a saved code that is not 4 to 20 letters or numbers still falls back to rift2026 (existing loadProgress check); the Teacher Note and Progress Note never contain the code; saved progress; Tap only mode toggle; Spanish supports.
+
+8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry for S-122. In BUILD.md, under Mr. Scott's decisions, add: "Teacher code: teachers change it in Settings, Teacher Tools, with the current code plus the new code typed twice. It is stored only on the device, never sent or shown again. There is no in-game reset; a forgotten code is recovered by clearing the site's data in Chrome, which also erases that device's progress and restores the starting code rift2026. The Builder code works only while the starting teacher code is in place. The lock keeps students out of teacher tools in normal play and is not a security control. (Mr. Scott and Claude, Dec 6, S-122)"
+
+Done when:
+- In Teacher Mode, Settings shows the "Teacher code" panel with three empty password boxes, the Show codes checkbox, the Change code button, the help line and the forgotten-code note. While the starting code is in use, the amber reminder shows.
+- Each error message appears for its case in the order above: wrong current code; "abc" (too short); "rift2026" as the new code; the same code as the current one; two new codes that differ. Nothing is saved and no field is cleared on any error.
+- A valid change shows the green message, clears the fields, keeps Teacher Mode on, and the amber reminder disappears.
+- After a reload, the old code no longer unlocks Teacher Tools ("That code did not work.") and the new code does. The new code is still there after another reload (saved on the device).
+- With a custom code saved, typing runner-build in the unlock box gives "That code did not work." With the starting code in use, runner-build still opens Builder Mode.
+- Copy Teacher Note and Copy Progress Note do not contain either code. No network request is made when the code is changed.
+- Lint and build pass; no console errors.
+```
+
+CLAUDE TESTS AFTER:
+- Playwright (reuse `tools/studio-tests/teacher_lock_check.py` style): drive all five error cases and the success path at 1366 x 768 and 1093 x 614, check the three fields are password type and empty on open, "Show codes" toggles type, reload and unlock with the old and new code, runner-build before and after, and that the localStorage blob keeps `teacherCode` only as before (no second copy, no code in any note text).
+- Hook `fetch`, `XMLHttpRequest` and `sendBeacon` during the change: zero calls. Console clean.
+- Layout check: the form fits in the Settings panel at 1093 x 614 without clipping.
+- Mr. Scott by hand: change the code on a test device, then follow the forgotten-code note on a Chromebook and report whether the Chrome menu wording matches. Claude cannot open Chrome's own settings pages headless.
+
+Batch order and sync: run S-121, then S-122, then sync to GitHub once (both are small, no art or audio).
+
+---
+
+## S-121: Stage 1 setting "Tap only mode (no microphone)"
+
+Status: hold until Mr. Scott confirms the default (Tap only mode ON for every device, including ones that use the mic today). Decisions list: docs/IT-STAGE1-CHECK.md
+Goes with: docs/IT-PROPOSAL.md "Owed before Stage 1", item 1 (and item 5, the live address check)
+
+Why: for the district's first approval stage the game must work with no microphone at all and must contact only `jimmaoscott-lang.github.io`, `fonts.googleapis.com` and `fonts.gstatic.com`. Today the game asks the speech worker `/health` on every load, and offers a speak button whenever the worker or Chrome's own speech engine looks usable. This setting turns all of that off in one place, behind the teacher lock, saved on the device. Default is ON (tap only) so a fresh device is Stage 1 safe. This is Mr. Scott's decision to confirm: see the draft notes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-121: add a teacher-locked Stage 1 setting called "Tap only mode (no microphone)". When it is on, the game never shows a speak or mic button, never starts the microphone or the browser speech engine, and makes no network call to the speech worker (including /health) or to Azure. Reading by tapping must work fully. Do only this task.
+
+Files to change: src/lib/speech.ts, src/lib/metrics.ts, src/App.tsx, src/components/SettingsModal.tsx, src/components/RuneForgePanel.tsx, src/components/SpotlightTutorial.tsx, src/data/tutorial.ts, src/components/EllSupportModal.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: scoring and matching code in speech.ts (scoreAzureWord, voice profiles, word overrides, Spanish L1 mode, grace, calibration, WAV encoding), word lists, levels, balance, audio.ts, QuickVoiceCheckModal.tsx, ResultsScreen.tsx, TitleScreen.tsx, every Lab file, and the teacher code and Builder Mode logic.
+
+1. Setting and default (src/lib/metrics.ts).
+   a. Add tapOnlyMode: boolean to GameSettings. Add tapOnlyMode: true to DEFAULT_SETTINGS. A device with no saved value, or with older saved settings, ends up ON. In loadProgress, after the settings merge, set mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode !== false so only an explicit false from the teacher turns it off.
+   b. In the readingSupports list used by the teacher notes (next to the "Tap Mode for Runes" line), add: if (settings.tapOnlyMode) readingSupports.push('Tap only mode (no microphone)').
+   c. The setting is part of the normal saved settings, so it persists on this device through the existing save. Nothing is sent anywhere.
+
+2. One switch inside the speech object (src/lib/speech.ts, class SpeechVerifier).
+   a. Add private tapOnly = true and a public setTapOnly(on: boolean). Starting value true means nothing can run before App has read the saved setting.
+   b. engine(): first line, if (this.tapOnly) return 'off'.
+   c. initAzure(): first lines, if (this.tapOnly) { this.azureOnline = false; this.azureChecked = true; return false; } with no fetch of any kind before that return.
+   d. listen(): the existing check for engine() === 'off' already returns outcome 'down'. Keep it. Also add the tapOnly check at the top of ensureWarmPipeline() that throws an Error('Tap only mode') so getUserMedia can never be reached, and make sure the error is caught by the callers the same way a blocked microphone is (outcome 'down', no crash, no console error).
+   e. setTapOnly(true) must also call this.stop() and this.releaseMicStream() so a live microphone stream is stopped at once.
+   f. setTapOnly(false) changes nothing by itself; App starts the health check (step 3).
+
+3. Wire it to the saved setting (src/App.tsx).
+   a. In the startup useEffect that calls speech.initAzure(): first call speech.setTapOnly(settings.tapOnlyMode !== false). If tap only is on, call setAzureStatus('off') and do not call initAzure at all. If it is off, call initAzure exactly as today.
+   b. Add a second useEffect on settings.tapOnlyMode (skip its first run so the startup effect owns the first run). When the teacher turns it ON: speech.setTapOnly(true) and setAzureStatus('off'). When the teacher turns it OFF: speech.setTapOnly(false), setAzureStatus('checking'), then run the same speech.initAzure().then(...) as today. No page reload is needed either way.
+   c. In the tutorial code path, pass tapOnly={settings.tapOnlyMode !== false} to SpotlightTutorial (step 5 below).
+
+4. The toggle, behind the teacher lock (src/components/SettingsModal.tsx).
+   a. In the "Voice Verification" section (heading at about line 686, the section runs to about line 970): the whole section, including its heading, shows only when settings.tapOnlyMode === false OR teacherMode is true. A student with tap only on sees no Voice Verification section at all.
+   b. When teacherMode is true, the first row inside the section is the toggle: title "Tap only mode (no microphone)", help line "On: no speak buttons, no microphone and no calls to the speech worker or Azure. Reading works by tapping. This is the setting for Stage 1 school approval.", and a button with aria-label "Tap only mode (no microphone)" whose text is "On" or "Off" (same look as the Spoken Runes button). It calls update('tapOnlyMode', !settings.tapOnlyMode).
+   c. When tapOnlyMode is true, show under the toggle (teachers only) this line and nothing else from the section: "Microphone settings are hidden while Tap only mode is on." When it is false, the rest of the section shows exactly as today (Engine label, Speak First Tries, Spoken Runes, voice fit controls, Microphone & Nonsense Rune Tester).
+   d. If the teacher turns it ON while a mic test is running, stop it: call speech.stop() (setTapOnly already does) and clear the test state so the test button does not stay on "listening".
+
+5. Rune Forge and tutorial text (src/components/RuneForgePanel.tsx, src/components/SpotlightTutorial.tsx, src/data/tutorial.ts).
+   a. RuneForgePanel: canUseMic already turns false when engine() is 'off', which hides SAY IT, the M key, the voice fit chip, the "Mic trouble" offer and the Quick Voice Check. Keep that. Also: when settings.tapOnlyMode !== false, (i) hide the small "Voice check: ... / Tap mode active" line under the word box completely, (ii) the starting feedback is "Read the word. Tap the sound that matches it, then press Forge.", (iii) the feedback at about line 680 is "Listen to the word, then tap Forge.", (iv) the feedback at about line 1247 is "Listen & Pick choices are open below." Use the existing text when tap only is off.
+   b. tutorial.ts: add optional fields tapOnlyEn and tapOnlyEs to the step type. On step tut-06 only, set tapOnlyEn: 'Read the word. Tap the sound that matches it, then press Forge.' and tapOnlyEs: 'Lee la palabra. Toca el sonido que coincide y luego presiona Forge.'. Leave the existing en, es and audioId untouched.
+   c. SpotlightTutorial: new prop tapOnly: boolean. When tapOnly is true and the step has tapOnlyEn, show tapOnlyEn (and tapOnlyEs in the Spanish caption) in place of en and es, and do NOT play any narration for that step (skip both the automatic speakNarration and the "Hear this step again" button's call for that step; the button stays but does nothing for that step). Do not call any text to speech for it, so no computer voice is used. All other steps are unchanged.
+
+6. Spanish supports (src/components/EllSupportModal.tsx). Under the Spanish L1 Voice Fit description, when settings.tapOnlyMode !== false, add a short grey line: "Needs the microphone, so it has no effect while Tap only mode is on." The toggle itself and its saved value stay as they are.
+
+7. Must keep working when Tap only mode is OFF: the health check, SAY IT, Azure scoring, Chrome backup, Quick Voice Check, voice fits, the microphone tester, Spoken Runes, Speak First Tries, Spanish L1 Voice Fit and Spanish supports, the tutorial's original step 6 text and clip. Must keep working in both states: Listen and Pick, Forge, Hear the word, saved progress, teacher unlock, the Teacher Note. The game must start and play with no console errors in both states.
+
+8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry for S-121. In BUILD.md, under Mr. Scott's decisions, add: "Stage 1 (school IT approval): 'Tap only mode (no microphone)' is a teacher-locked setting, ON by default and saved on the device. When on, the game shows no speak or mic button, never starts the microphone or Chrome's speech engine, and makes no call to the speech worker (including /health) or Azure. Only jimmaoscott-lang.github.io, fonts.googleapis.com and fonts.gstatic.com are contacted. Turn it off in Settings, Teacher Tools, to test or use the mic. Tutorial step 6 has no narration in this mode until a Leda clip is recorded. (Mr. Scott and Claude, Dec 6, S-121)"
+
+Done when:
+- A fresh browser (no saved data) loads the game and makes no request to rift-runners-speech.jimmaoscott.workers.dev or any Azure address, ever, including on the title screen. Only the game's own address, fonts.googleapis.com and fonts.gstatic.com appear.
+- In that fresh browser: no SAY IT button in the Rune Forge, no "Voice check" line, no mic text on the title screen, in Settings (the Voice Verification section is not there) or in the level. The M key does nothing.
+- Reading works in Level 1 by tapping a sound and pressing Forge; the tutorial step 6 shows "Read the word. Tap the sound that matches it, then press Forge." with no voice and no computer voice.
+- Teacher Tools (code rift2026) shows the toggle "Tap only mode (no microphone)" set to On. Turning it Off makes one /health request and, when the worker answers, brings back SAY IT and the full Voice Verification section with no page reload. Turning it On again hides them and stops any open microphone stream.
+- The choice is still there after a reload (saved on the device). A save made before this update (no tapOnlyMode value) loads as On.
+- With the setting Off, speech checking, voice fits, Spanish supports and the microphone tester behave exactly as before this change.
+- Lint and build pass; no console errors in either state.
+```
+
+CLAUDE TESTS AFTER:
+- Run `tools/studio-tests/stage1_network_check.py URL --expect-tap-only` (fresh browser) and `--expect-mic` (turns the setting off through the lock). Expect PASS on both. Confirm the host table has only the three Stage 1 hosts in the first run.
+- Read the diff: `engine()` and `initAzure()` have the tapOnly guard before any fetch; `getUserMedia` and `rec.start()` are unreachable when the flag is set; scoring code in `speech.ts` is untouched.
+- Hook `navigator.mediaDevices.getUserMedia` and `window.SpeechRecognition` in headless Chrome and confirm neither is ever called in tap only mode, at 1366 x 768 and 1093 x 614.
+- Old save (no `tapOnlyMode`) loads ON. Teacher Note lists "Tap only mode (no microphone)".
+- Mr. Scott by hand: on his own device, turn the setting off, confirm SAY IT and the mic test work again, then on a school-like Chromebook confirm a fresh load shows no speak button. Headless cannot hear audio or use a real microphone.
+
+---
+
+## S-120: Stormspire Keep words, clips and level (World 3 boss level, all four silent e vowels)
+
+Status: ready
+Before sending: Mr. Scott confirms or changes the level name (draft: Stormspire Keep; other ideas: Rimewind Citadel, Highspire Gate). The 115 sound spellings are already in docs/word-ipa.json.
+Goes with: CHECKLIST "W3 boss level"; docs/WORD-PLAN.md "W3-BOSS"; DESIGN.md "World 3 boss". Sync now. Run S-119 first.
+
+Why: the word list for the World 3 boss level. Claude chose and checked it (tools/studio-tests/w3boss_list.py: 0 flags in word_check.py, planned-level mode, choices included; check_decodable.py --plan 0 flags). It is the silent e capstone: every word is a_e, i_e, o_e or u_e, mixed together, with the blends and digraphs from Worlds 2 and 3 inside the words (brave, flame, stone, shape, chose, throne and so on). The four locks are a_e, i_e, o_e and u_e, and the level has 61 real words and 23 runes. No new pattern, no new rule card, no new sound clip and no new rule clip are needed: the game already has all of them. 115 new word clips are needed (27 words, 19 choices, 23 runes, 46 rune choices); 34 of the 61 real words already have clips, because they appear in World 3 Levels 1 to 5 or as tap choices. Each tap choice is a near miss. Most real words have a short-vowel partner as their first choice (hope: hop), so the short-versus-long contrast is heard again. Five words (chose, vote, broke, brave, blaze) use the Spanish swap tap sets instead (vote: bote, vite), the same way World 3 Level 4 used its swap sets. There are no heart words in this list; the World 3 heart words are saved for the Rift Seal and scout reports. The level borrows the Silver Crown map, waves and creatures for now so the words can be heard and played. The Flamethrower, a boss creature, the boss map, battle orders and the Rift Seal come in later prompts, after the Power Plan, and before any student reaches this level.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-120: add World 3 Level 6, "Stormspire Keep", the World 3 boss level, with the silent e vowels a_e, i_e, o_e and u_e. Do only this task. S-119 must already be built.
+
+Files to change: src/data/level1.ts, src/data/ellSpanish.ts, src/game/sprites.ts (MAP_URLS only), public/assets/audio/words/ (new clips in the sprite and manifest), BUILD.md, docs/DESIGN.md, docs/SESSION-LOG.md.
+Leave alone: src/lib/speech.ts, src/lib/audio.ts, src/components/ (all of it), src/data/placement.ts, src/balance/ (including src/balance/planned/), the battle engine, every other level, defenders and creatures (add no Flamethrower and no boss creature), maps, battle orders, the Rift Seal, costs, difficulty settings, save data, Builder Mode and public/assets/audio/ui/.
+
+1. Words. Add W3_L6_REAL_WORDS and W3_L6_RUNES exactly as listed, one entry each: word, pattern, tiles, targetTileIdx, options, es. Each row reads: word, pattern, tiles, targetTileIdx, [two tap choices], Spanish, and in brackets cognate (set cognate: true) or vowelSound 'u_e_oo' (set vowelSound to that value). All real words and runes use the pattern shown, which is also the lock. A word that has a start blend (brave, flame, stone and the like) is still an a_e, i_e, o_e or u_e word; its blend has no lock of its own. throne is an o_e word here (its tiles are thr, o, n, e and its target tile is the o).
+   make    a_e   [m,a,k,e]              1 [mike, mad]  hacer
+   made    a_e   [m,a,d,e]              1 [mad, mud]  hizo
+   take    a_e   [t,a,k,e]              1 [tap, tame]  tomar o llevar
+   same    a_e   [s,a,m,e]              1 [sad, safe]  mismo o igual
+   state   a_e   [st,a,t,e]             1 [stag, stage]  estado   (cognate)
+   game    a_e   [g,a,m,e]              1 [gum, gem]  juego
+   name    a_e   [n,a,m,e]              1 [nine, nap]  nombre
+   late    a_e   [l,a,t,e]              1 [let, lot]  tarde
+   gave    a_e   [g,a,v,e]              1 [gab, gate]  dio
+   date    a_e   [d,a,t,e]              1 [dam, dime]  fecha
+   trade   a_e   [tr,a,d,e]             1 [trap, trail]  cambiar o intercambio
+   safe    a_e   [s,a,f,e]              1 [sag, save]  seguro
+   base    a_e   [b,a,s,e]              1 [bat, bake]  base   (cognate)
+   lake    a_e   [l,a,k,e]              1 [like, lock]  lago
+   scale   a_e   [sc,a,l,e]             1 [scab, scrape]  escala o escama
+   grade   a_e   [gr,a,d,e]             1 [grab, gate]  grado o calificación   (cognate)
+   wave    a_e   [w,a,v,e]              1 [wag, wade]  ola o saludar con la mano
+   frame   a_e   [fr,a,m,e]             1 [fram, flame]  marco
+   plate   a_e   [pl,a,t,e]             1 [plan, place]  plato   (cognate)
+   brave   a_e   [br,a,v,e]             1 [vrave, brive]  valiente
+   flame   a_e   [fl,a,m,e]             1 [flap, blame]  llama
+   crane   a_e   [cr,a,n,e]             1 [can, crave]  grúa
+   skate   a_e   [sk,a,t,e]             1 [skip, state]  patinar o patín
+   blaze   a_e   [bl,a,z,e]             1 [vlaze, blize]  llamarada o incendio
+   shape   a_e   [sh,a,p,e]             1 [shop, shade]  forma
+   time    i_e   [t,i,m,e]              1 [tame, tin]  tiempo
+   life    i_e   [l,i,f,e]              1 [lift, like]  vida
+   side    i_e   [s,i,d,e]              1 [sit, sad]  lado
+   line    i_e   [l,i,n,e]              1 [lane, lip]  línea   (cognate)
+   five    i_e   [f,i,v,e]              1 [fib, fire]  cinco
+   fine    i_e   [f,i,n,e]              1 [fin, fan]  bien o fino
+   drive   i_e   [dr,i,v,e]             1 [drip, dive]  conducir
+   size    i_e   [s,i,z,e]              1 [sit, side]  tamaño
+   wide    i_e   [w,i,d,e]              1 [win, wipe]  ancho
+   ride    i_e   [r,i,d,e]              1 [rid, red]  montar
+   prime   i_e   [pr,i,m,e]             1 [prim, price]  principal o primero   (cognate)
+   rise    i_e   [r,i,s,e]              1 [rid, ride]  subir o levantarse
+   smile   i_e   [sm,i,l,e]             1 [smell, mile]  sonreír o sonrisa
+   prize   i_e   [pr,i,z,e]             1 [print, price]  premio
+   slide   i_e   [sl,i,d,e]             1 [slit, slice]  deslizar o resbalar
+   tribe   i_e   [tr,i,b,e]             1 [trip, tide]  tribu   (cognate)
+   home    o_e   [h,o,m,e]              1 [hum, hike]  casa
+   hope    o_e   [h,o,p,e]              1 [hop, hate]  esperanza
+   vote    o_e   [v,o,t,e]              1 [bote, vite]  votar   (cognate)
+   code    o_e   [c,o,d,e]              1 [cod, cake]  código   (cognate)
+   note    o_e   [n,o,t,e]              1 [not, nine]  nota   (cognate)
+   broke   o_e   [br,o,k,e]             1 [vroke, brike]  se rompió o sin dinero
+   rose    o_e   [r,o,s,e]              1 [rob, rope]  rosa   (cognate)
+   stone   o_e   [st,o,n,e]             1 [stun, stem]  piedra
+   zone    o_e   [z,o,n,e]              1 [zip, zap]  zona   (cognate)
+   smoke   o_e   [sm,o,k,e]             1 [smog, smile]  humo
+   spoke   o_e   [sp,o,k,e]             1 [spun, spin]  habló
+   chose   o_e   [ch,o,s,e]             1 [shose, chise]  eligió
+   globe   o_e   [gl,o,b,e]             1 [glob, glove]  globo terráqueo   (cognate)
+   throne  o_e   [thr,o,n,e]            1 [thorn, throw]  trono
+   stove   o_e   [st,o,v,e]             1 [stop, stone]  estufa
+   use     u_e   [u,s,e]                0 [up, yes]  usar   (cognate)
+   rule    u_e   [r,u,l,e]              1 [role, rail]  regla   (vowelSound 'u_e_oo')
+   tune    u_e   [t,u,n,e]              1 [tone, tan]  melodía   (vowelSound 'u_e_oo')
+   cube    u_e   [c,u,b,e]              1 [cub, cab]  cubo   (cognate)
+   cute    u_e   [c,u,t,e]              1 [cut, cat]  lindo
+
+   frafe   a_e   [fr,a,f,e]             1 [frife, fraf]
+   dafe    a_e   [d,a,f,e]              1 [dife, daf]
+   clale   a_e   [cl,a,l,e]             1 [clile, clal]
+   snade   a_e   [sn,a,d,e]             1 [snide, snad]
+   prane   a_e   [pr,a,n,e]             1 [prine, pran]
+   spame   a_e   [sp,a,m,e]             1 [speme, spam]
+   smipe   i_e   [sm,i,p,e]             1 [smape, smip]
+   plipe   i_e   [pl,i,p,e]             1 [plape, plip]
+   sife    i_e   [s,i,f,e]              1 [sofe, sif]
+   spime   i_e   [sp,i,m,e]             1 [spome, spim]
+   nibe    i_e   [n,i,b,e]              1 [nabe, nib]
+   crife   i_e   [cr,i,f,e]             1 [crafe, crif]
+   bofe    o_e   [b,o,f,e]              1 [bafe, bof]
+   drode   o_e   [dr,o,d,e]             1 [drade, drod]
+   plone   o_e   [pl,o,n,e]             1 [plune, plon]
+   snofe   o_e   [sn,o,f,e]             1 [snafe, snof]
+   snote   o_e   [sn,o,t,e]             1 [snate, snop]
+   joze    o_e   [j,o,z,e]              1 [jaze, joz]
+   fluze   u_e   [fl,u,z,e]             1 [flaze, fluz]   (vowelSound 'u_e_oo')
+   trute   u_e   [tr,u,t,e]             1 [trate, trut]   (vowelSound 'u_e_oo')
+   lufe    u_e   [l,u,f,e]              1 [lafe, luf]   (vowelSound 'u_e_oo')
+   mume    u_e   [m,u,m,e]              1 [mame, mum]
+   sluze   u_e   [sl,u,z,e]             1 [slaze, sluz]   (vowelSound 'u_e_oo')
+   Runes are kind 'rune' with azureRef set to the rune itself, same row shape without Spanish. The four runes marked vowelSound 'u_e_oo' (fluze, trute, lufe, sluze) say oo as in rule; mume says yoo as in cube.
+   Do not add, drop or swap any word, rune or choice. If one breaks something, stop and tell Mr. Scott instead of changing it.
+   The 29 real words that also appear in World 3 Levels 1 to 5 (make, made, game, name, late, lake, time, line, ride, home, hope, code, note, stone, zone, spoke, use, rule, tune, cube, cute, drive, smile, globe, brave, flame, throne, vote, chose) are new entries in this level. Eight differ from the earlier entry on purpose: brave, vote and chose use the swap tap sets, and flame, drive, smile, globe, brave and throne have a_e, i_e or o_e as their pattern and target tile 1 (their earlier entries used a blend pattern). The other 21 are exact copies of their earlier entries. Do not edit the earlier levels' entries.
+   Add a Spanish meaning and an English definition line to src/data/ellSpanish.ts for every new real word that is not already in it, same shape as the other entries (es, enDef, and cognate: true where marked). These 32 need entries: take, same, state, gave, date, trade, safe, base, scale, grade, wave, frame, plate, crane, skate, blaze, shape, life, side, five, fine, size, wide, prime, rise, prize, slide, tribe, broke, rose, smoke, stove. Use the Spanish in the rows above; write each enDef as one short plain sentence a teen can follow, in the style of the existing entries (for example use: 'To put a tool, skill, or object to work for a purpose.').
+
+2. New clips in Leda's voice, in the word sprite and manifest. Each is the word alone, no carrier phrase, clean start and end. Take the sounds from docs/word-ipa.json in jimmaoscott-lang/rift-runners (Claude added all 115 there). If any of the 115 is missing from that file, stop and tell Mr. Scott. Make them in batches of about 40 per TTS request (BUILD.md section 5, TTS quota hygiene). The list:
+   Words (27): same, gave, date, trade, safe, base, scale, grade, wave, frame, crane, skate, blaze, shape, life, side, five, fine, size, wide, prime, rise, tribe, broke, rose, smoke, stove.
+   Choices (19): scab, wag, wade, fram, vrave, brive, skip, vlaze, blize, shade, wipe, trip, tide, bote, vite, vroke, brike, shose, chise.
+   Runes (23): frafe, dafe, clale, snade, prane, spame, smipe, plipe, sife, spime, nibe, crife, bofe, drode, plone, snofe, snote, joze, fluze, trute, lufe, mume, sluze.
+   Rune choices (46): frife, fraf, dife, daf, clile, clal, snide, snad, prine, pran, speme, spam, smape, smip, plape, plip, sofe, sif, spome, spim, nabe, nib, crafe, crif, bafe, bof, drade, drod, plune, plon, snafe, snof, snate, snop, jaze, joz, flaze, fluz, trate, trut, lafe, luf, mame, mum, slaze, sluz.
+   No new sound clips and no new rule clips are needed. Every tile this level uses already has a snd: clip, and the silent e card clips (rule.magice.v1 and rule.magice.uoo.v1) already exist.
+   Keep every existing clip exactly as it is (take, state, prize, plate, slide and all earlier words already have clips).
+   Watch these:
+   - Long vowels. Every silent e word says its long vowel: a_e /eɪ/ (take, same, wave), i_e /aɪ/ (life, side, tribe), o_e /oʊ/ (broke, rose, stove). The short-vowel choices say the short one: tap, sad, stag, gab, dam, sag, bat, scab, grab, wag, plan, can, skip, shop, lift, sit, fib, fin, win, rid, prim, print, slit, trip, hop, rob, stop, smog.
+   - z, not s. rise, rose, size, prize, blaze, chose, use and the runes joze, fluze and sluze end in a z sound. use is /juz/, the word for putting something to work. base, same, safe and the rune sife do not.
+   - u_e. cube, cute, use and the rune mume start with yoo (/juː/). rule, tune and the runes fluze, trute, lufe and sluze say plain oo (/uː/).
+   - Spanish swap choices. shose is /ʃoʊz/ (sh), chise is /tʃaɪz/ (ch). bote is /boʊt/, vite /vaɪt/, vroke /vɹoʊk/, brike /bɹaɪk/, vrave /vɹeɪv/, brive /bɹaɪv/, vlaze /vleɪz/, blize /blaɪz/. Say the b and the v clearly as different sounds.
+   - Rune choices. The long-vowel ones (frife, dife, clile, snide, prine, speme, spome, smape, plape, sofe, nabe, crafe, bafe, drade, plune, snafe, snate, jaze, flaze, trate, lafe, mame, slaze) say the long vowel; speme is /spiːm/ and plune is /pluːn/. The short ones (fraf, daf, clal, snad, pran, spam, smip, plip, sif, spim, nib, crif, bof, drod, plon, snof, snop, joz, fluz, trut, luf, mum, sluz) say the short vowel. Every short o says the short o of top (/ɑ/).
+   - Blends have no vowel between the letters: frame is /fɹeɪm/, scale /skeɪl/, skate /skeɪt/, plate /pleɪt/, crane /kɹeɪn/, and the runes snade, clale, plipe, smipe, snofe, drode and sluze the same way.
+
+3. Level. Add W3_LEVEL6 by copying W3_LEVEL5, then change only these:
+   id 'w3-l6', num 6, name 'Stormspire Keep'
+   headline 'Hold Stormspire Keep'
+   description 'Storm clouds ring a keep at the top of the Silver Spires. Hold the keep while you read every silent e long vowel, with all the blends and endings you have learned.'
+   wordsSummary 'silent e long vowels (a_e, i_e, o_e, u_e) with the blends and digraphs from Worlds 2 and 3, plus runes'
+   rewardSummary 'Stormspire Keep sealed'
+   nextLevelId undefined
+   vowels ['a_e', 'i_e', 'o_e', 'u_e']
+   runeRate 0.30
+   realWords W3_L6_REAL_WORDS, runes W3_L6_RUNES
+   Keep the W3-L5 map, backdrop, path, no-build areas, waves, defenders, startCrystals, minWaves 7 and balance for now. The next prompts replace them. Add no new creature or defender in this task.
+   Cutscenes: add W3_L6_CUTSCENES by reusing W3-L5's existing images. No new images, no narration audio. Text only, one beat each, with the beat ids w3-l06-open-v1-1, w3-l06-vic-v1-1 and w3-l06-def-v1-1:
+     opening: "Stormspire Keep. Read every silent e word to hold the keep."
+     victory: "Stormspire Keep is sealed. The Silver Spires are yours."
+     defeat: "The rift creatures stormed the keep. Regroup and try again."
+   Spanish for those three lines (add them to src/data/ellSpanish.ts under the same ids, as the W3-L5 lines are):
+     "La Fortaleza de la Aguja Tormentosa. Lee cada palabra con e muda para defender la fortaleza."
+     "La Fortaleza de la Aguja Tormentosa está sellada. Las Agujas de Plata son tuyas."
+     "Las criaturas del rift asaltaron la fortaleza. Reagrúpate e inténtalo de nuevo."
+   Set W3_LEVEL5.nextLevelId = 'w3-l6'. Add 'w3-l6' to the LevelId type, LEVELS, LEVEL_ORDER and WORLDS.w3.levelIds. Leave WORLDS.w3.subtitle as it is. In MAP_URLS set 'w3-l6' to the same map image as 'w3-l5'. Do not touch the Power Plan files in src/balance/planned/; they already know the id w3-l6.
+   W3-L6 opens on the world map only after W3-L5 is won, like every other level.
+
+4. Must keep working: speech checking in speak mode (Azure first, Chrome fallback), tap mode, every word can be tapped to hear it, Spanish supports, rift locks, saved progress, the Balance Lab (it may list w3-l6 as a new built level, which is fine), Teacher Mode and Builder Mode. World 3 Levels 1 to 5 play exactly as before. The Balance Lab and its golden plans must not change for any other level.
+
+5. Run the multi-voice Azure speech benchmark (BUILD.md section 4 B) on the 61 real words and 23 runes, plus these swaps that must miss: tap for take, sad for same, lift for life, sit for side, fib for five, fin for fine, win for wide, rid for rise, prim for prime, print for prize, slit for slide, trip for tribe, hop for hope, rob for rose, stop for stove, smog for smoke, shop for shape, scab for scale, grab for grade, plan for plate, skip for skate, can for crane, wag for wave, bat for base, dam for date, gab for gave, sag for safe, stag for state, trap for trade, cod for code, not for note, up for use, cub for cube, cut for cute. Also report (do not fail on) these swaps: bote for vote, vroke for broke, vrave for brave, vlaze for blaze and shose for chose in plain mode (they should miss) and in Spanish mode (b and v count as the same there by design, so bote may pass). Report any word or rune that fails when read correctly, and any short-vowel swap that passes. Do not change speech.ts in this task; list the results in the session log. A rune Azure cannot judge goes on the tap only list (set noSpeak: true), as for rupe and baf (BUILD.md decisions, Nov 29); if one of fluze, trute, lufe or sluze needs that, say so in the session log.
+
+6. Run npm run check:audio (0 problem clips), npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-120: Stormspire Keep (W3-L6, the World 3 boss level) added: 61 real words, 23 runes, 115 clips." Update docs/DESIGN.md with the new level row (locks a_e, i_e, o_e, u_e; no new pattern). Add to Mr. Scott's decisions list in BUILD.md: "World 3 Level 6 (Stormspire Keep), the World 3 boss level, locks a_e, i_e, o_e and u_e with 61 real words and 23 runes. Its word list is Claude's and must not change without Claude. It borrows the Silver Crown map and waves until its own are built. The Flamethrower, a boss creature, battle orders and the Rift Seal come later. The name is a draft until Mr. Scott confirms it. (Claude, Dec 6, S-120)"
+
+7. Sync now (this prompt adds audio). The word sprite grows by about 0.9 MB and the manifest by a few KB, so the sync stays well under 15 MB and 150 files.
+```
+
+Done when (Mr. Scott checks):
+1. Teacher Mode, Unlock All Levels. Stormspire Keep shows as the sixth card in World 3 with the Boss label, after The Silver Crown.
+2. In the level, the Forge shows four locks: a_e, i_e, o_e and u_e.
+3. Tap the speaker on take, rose, use, rule, throne and the runes fluze and mume. rose ends in a z sound. use starts with yoo, rule has plain oo, fluze has plain oo and mume has yoo.
+4. Tap the tiles of rose: r, long o, z. Press Slow on brave and on scale: the blend sounds run together with no vowel between the letters.
+5. Miss "make" on purpose: the hint says "Look at the silent e", and the card shows the silent e rule with key word cake. Miss "rule": the card shows the oo rule.
+6. Spanish on: words show their Spanish meaning and the rule card shows the Spanish tip. A tap choice set for vote shows bote and vite.
+7. Synced to GitHub.
+
+CLAUDE TESTS AFTER:
+- Diff touches only the files listed, plus new audio. Studio dump, then tools/studio-tests/s_boss_compare.py: the built w3-l6 matches tools/studio-tests/w3boss_list.py word for word (tiles, tap choices, Spanish, vowelSound, cognate), 0 problems; word_check.py (w3boss_list.py reads the dump): 0 flags.
+- Every word, choice and rune has a clip; 115 new clips; 0 new sounds; check:audio passes; the 32 new Spanish entries and the three Spanish cutscene lines are present.
+- Play W3-L6 at 1366 x 768 and 1093 x 614 (s102_soundkeys.py with level 6): lock bar shows four locks with no overlap; clip keys for the 14 words in S-119 plus fluze, mume, flame, shape, skate and blaze match; a miss shows the silent e hint and the right card (a_e or u_e_oo); the title screen shows six cards in World 3 with Boss on the sixth. W3-L1 to W3-L5 unchanged.
+- Read the benchmark from the session log; write fix prompts for any correct reading that fails (tap-only runes) or any short-vowel swap that passes.
+- Next prompts after the Power Plan: boss map, Flamethrower, boss creature, then waves and balance on the robot. The Rift Seal and battle orders wait for the Lab rule.
+
+---
+
+## S-119: Silent e miss hint, the z sound in use, rose, rise and chose, and the Boss label
+
+Status: ready
+Goes with: CHECKLIST "W3 boss level"; docs/WORD-PLAN.md "W3-BOSS"; S-120 comes right after. Code only; can run any time.
+
+Why: the World 3 boss level locks a_e, i_e, o_e and u_e again. The game already teaches all four (World 3 Levels 1 to 3 shipped them), so this prompt is small. Claude read the code and ran the game's own tileSoundKey function on all 61 words and 23 runes of the boss list. Nearly everything is right: every tile sound resolves, every sound clip exists, the rule cards, speech floors, Voice Check profiles and Spanish tips are all in place. Three things are wrong today:
+1. After a miss on a silent e word, the Forge hint reads 'Look at the "a_e" sound, then try again.' That shows a student the game's inside name. The boss level is all silent e, so every miss would show it.
+2. The s tile in use, fuse, these and chose plays the sound of s (/s/). Those words say z. The boss level adds rise and rose, which have the same problem. A student who taps the s in rose hears "s" and then hears "rose" read with a z.
+3. The title screen shows "Boss" on any level numbered 5, so The Silver Crown shows "Boss · All 4" today, and a sixth level in World 3 would drop to a second row.
+
+What already works (Claude read each of these in the code; do not change them):
+- Sound Rule card for a_e, i_e and o_e: rule line "When a silent e sits at the end, it makes the vowel say its long name." (clip rule.magice.v1), a tile "a_e" (or i_e, o_e) with /ā/ (/ī/, /ō/) that plays snd:a_e (snd:i_e, snd:o_e), key word cake (bike, home) with the vowel and the final e lit, then the word's own tiles, then the word.
+- Sound Rule card for u_e: the same line, a tile "u_e" with /ū/ playing snd:u_e (yoo), key word cube. For rule, tune and the four oo runes (vowelSound 'u_e_oo'): the line "With a silent e at the end, u can also say oo, like in rule." (clip rule.magice.uoo.v1), tile "u_e" with /oo/ playing snd:u_e_oo, key word rule.
+- Tile taps, Slow blend and the card tiles use tileSoundKey. Silent e words (pattern a_e, i_e, o_e or u_e): the vowel tile and the final e both play the long vowel (snd:a_e and so on, or snd:u_e_oo when the word sets vowelSound 'u_e_oo'); Slow blend skips the silent e; every other tile plays its own sound; start blend tiles (br, cr, dr, tr, pr, gl, pl, sl, sm, sn, sp, st, sk, sc, fl, fr, gr, bl, cl, thr) play their blend clip.
+- Speech: a_e, i_e, o_e and u_e have their own floors and forbidden swaps in DEFAULT_PATTERN_FLOOR, every start blend above has its own floor, and Voice Check and the Spanish tip exist for all four patterns. Do not touch them.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-119: get the game ready for the World 3 boss level. Code only. Do only this task. Three small changes.
+
+Files to change: src/components/RuneForgePanel.tsx (the function hintSoundPhrase only), src/lib/audio.ts (the function tileSoundKey and one new constant only), src/components/TitleScreen.tsx (the level card label and the card grid only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every word list and level, src/lib/speech.ts, the Sound Rule card (SoundRuleModal.tsx), rule clips, audio files, Spanish tips, Voice Check, the battle engine, src/balance/, src/data/placement.ts, save data, every existing pattern rule.
+
+1. Silent e miss hint. In RuneForgePanel.tsx, function hintSoundPhrase, add one line before the last return:
+   if (/^[aeiou]_e$/.test(pat) || pat === 'u_e_oo') return 'silent e';
+   The tap-mode hint then reads "Look at the silent e, then try again." and the speak-mode hint reads "Let's check the silent e, then read it again." Every other pattern's hint stays exactly as it is (soft c, soft g, long vowel, floss and the end blends keep S-104 and S-115 wording).
+
+2. The s before a final silent e. Words where that s says z: use, fuse, these, chose, rise, rose. In src/lib/audio.ts add near the top:
+   const VOICED_S_E_WORDS = new Set(['use', 'fuse', 'these', 'chose', 'rise', 'rose']);
+   In tileSoundKey, in the existing first rule (pattern a_e, i_e, o_e, u_e or e_e), where the code ends by returning normalizeTileSound(rawTile) for a tile that is neither the target nor the silent e, first check: if rawTile === 's' and idx === tiles.length - 2 and VOICED_S_E_WORDS.has(tiles.join('').toLowerCase()), return 'z'. Nothing else in tileSoundKey changes. The clip snd:z already exists. This fixes Slow blend, the Forge tile taps and the Sound Rule card tiles at once, because all three call tileSoundKey.
+   Words like base and case keep the s sound. Expected clip keys, which the tests will check (the silent e is skipped by Slow blend; tapping it plays the vowel's key):
+      use: snd:u_e, snd:z          fuse: snd:f, snd:u_e, snd:z      these: snd:th, snd:e_e, snd:z
+      rose: snd:r, snd:o_e, snd:z  rise: snd:r, snd:i_e, snd:z      chose: snd:ch, snd:o_e, snd:z
+      base: snd:b, snd:a_e, snd:s  prize: snd:pr, snd:i_e, snd:z    make: snd:m, snd:a_e, snd:k
+      rule: snd:r, snd:u_e_oo, snd:l   throne: snd:thr, snd:o_e, snd:n   scale: snd:sc, snd:a_e, snd:l
+   This changes chose in World 3 Level 2 and use, fuse and these in World 3 Level 3 on purpose (the s tile now says z, as the word does). Every other word in World 1, World 2 and World 3 Levels 1 to 5 plays the same keys as before.
+
+3. Title screen. In TitleScreen.tsx:
+   a. Add const BOSS_LEVEL_IDS = new Set(['w1-l5', 'w2-l5', 'w3-l6']); and use BOSS_LEVEL_IDS.has(lv.id) wherever the code now tests lv.num === 5 for the Boss label (both the Next branch and the normal branch). Boss cards read exactly as today ("Boss · All 5" and so on; with 3 or fewer locks they list the locks). The Silver Crown (w3-l5) stops reading "Boss".
+   b. A card that is not a boss shows each lock's short label instead of its inside key: lv.vowels.map((k) => getPatternRule(k).shortLabel || k).join(' · '). Import getPatternRule from ../data/level1 if it is not already imported. The levels that already have short keys read the same as before (World 1 and 2, W3-L1 to W3-L3: "a_e · i_e", "o_e · a_e · i_e", "u_e · e_e"). W3-L4 and W3-L5 now read with their short labels. A card with 5 or more locks still reads "All N".
+   c. The level card grid is grid-cols-2 sm:grid-cols-5 today. Make it sm:grid-cols-6 when the world has 6 or more levels, and keep sm:grid-cols-5 otherwise (write both class names out in full so Tailwind sees them). The thin connector line still runs behind the cards. If six cards in one row clip a label at 1093 wide, drop the small label text one size for six-card worlds only.
+
+4. Must keep working: speech checking in speak mode, tap mode, every word can be tapped to hear it, Spanish supports, rift locks, saved progress, the Balance Lab, Teacher Mode and Builder Mode, the world tabs, level unlocking. World 1, World 2 and World 3 play exactly as before except the three changes above.
+
+5. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-119: silent e miss hint says 'silent e'; the s in use, fuse, these, chose, rise and rose plays z; Boss label comes from a list of boss level ids; level grid fits six cards." Add to Mr. Scott's decisions list in BUILD.md: "The Forge hint for silent e words says 'silent e', never a_e or u_e. The s tile before a final silent e plays z in use, fuse, these, chose, rise and rose (VOICED_S_E_WORDS in audio.ts; add a word there when a new silent e word has a z sound spelled s). The title screen shows Boss only for the ids in BOSS_LEVEL_IDS. (Claude, Dec 6, S-119)"
+
+Done when:
+- Miss "make" on purpose in World 3 Level 1: the hint under the Forge reads "Look at the silent e, then try again." and the rule card still opens with the silent e rule and the key word cake.
+- Press Slow blend on chose (World 3 Level 2) and use (World 3 Level 3): chose says ch, long o, z; use says yoo, z. Tap the s tile in each: z, not s.
+- Slow blend on base still ends with s (b, long a, s).
+- On the title screen, World 3 shows The Silver Crown without "Boss" and with its short labels (c, g, str and i o or similar); World 1 Level 5 and World 2 Level 5 still show Boss.
+- Lint and build pass.
+```
+
+CLAUDE TESTS AFTER:
+- Diff touches only the files listed. In the browser at 1366 x 768 and 1093 x 614 (tools/studio-tests/s102_soundkeys.py with the level and words): the clip keys for the 12 words above match the list, for Slow blend, Forge tiles and rule card tiles. Spot-check make, cake, home, kite, cube, tune and the W3-L1 to W3-L5 words from Tests 51 and 58 (cake, bike, hope, sing, place, kind, strike) for unchanged keys.
+- Silent e hint text in tap and speak mode; soft c, soft g and long vowel hints unchanged.
+- Title screen: Boss only on W1-L5 and W2-L5; no clipped labels at 1093 wide.
+- Mr. Scott checks by ear: rose, rise, chose, use say z on the s tile.
 
 ---
 
@@ -56,210 +422,6 @@ Done when:
 
 CLAUDE TESTS AFTER:
 - In headless Chrome at 1366 x 768 and 1093 x 614, hook `createOscillator` on the title screen, the map and in a battle: 0 oscillators made for music. Settings has no Ambient Music row. Console clean. Voice and effects paths unchanged (diff of audio.ts touches only setMusic and applyMusicGain).
-
----
-
-## S-117: Long vowel words must be read with the long vowel (speech check, one line)
-
-Status: tested (Test 59, Studio 1ebcb62)
-Goes with: Test 56 problem 3 (odd passed for old on one of four voice profiles in AI Studio's S-107 benchmark)
-
-Why: for the long vowel words with no silent e (find, kind, mind, child, wild, old, told, hold, gold, cold, bolt, most, post, troll), S-106 made the speech check trust whatever vowel Azure lists in the word, instead of the vowel the word should have. If Azure lists the wrong vowel for the word (it did for "odd" said for "old" on the male test voice), a short vowel reading passes. Claude tested the one-line fix below on a scratch copy of speech.ts: the logged "odd for old" reading now misses, every correct reading, every other swap and all 150 saved mic readings score exactly as before.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-117: in the speech check, a long vowel word with no silent e must be judged against the long vowel. One line in src/lib/speech.ts. Do only this task.
-
-Files to change: src/lib/speech.ts (one line in scoreAzureWord), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: everything else in speech.ts, every other file, word lists, audio, save data.
-
-1. In scoreAzureWord, find this line:
-   const want = explicitKey === 'long_closed' ? v.p : shortVowel(target) || v.p;
-   Replace it with:
-   const want = explicitKey === 'long_closed' ? (/[aeiou]/.exec(String(target).toLowerCase())?.[0] === 'i' ? 'aɪ' : 'oʊ') : shortVowel(target) || v.p;
-   That means: for a long_closed word, the wanted vowel is aɪ when the word's vowel letter is i (kind, find, mind, child, wild) and oʊ when it is o (old, told, hold, gold, cold, bolt, most, post, troll). Nothing else changes.
-
-2. Check it with the Azure benchmark you already have (BUILD.md section 4 B, 4 voice profiles):
-   a. All 14 long_closed words read correctly: every word must pass on all 4 profiles as it did in S-107 (find, old, told, kind, post, mind, child, hold, gold, cold, wild, bolt, troll, most). If any word that passed in S-107 now fails when read correctly, stop, do not ship the change, and tell Mr. Scott which word and the phoneme list.
-   b. The swaps that must miss: odd for old (must now miss on all 4 profiles), kin for kind, mint for mind, hole for hold, cot for cold, will for wild, mist for most. Report the table.
-   c. Run your saved Azure replays for the other patterns (short vowels, silent e, ng, nk, tch, double letters, end blends, start blends) and confirm every outcome is unchanged.
-
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-117: long vowel words with no silent e are checked against aɪ or oʊ (odd for old now misses)." with the table from step 2. In BUILD.md section 4 C, change the long_closed line to say: "long_closed is never inferred, only set by a word's own pattern, and its wanted vowel is aɪ for an i word and oʊ for an o word."
-```
-
-CLAUDE TESTS AFTER:
-- The line in speech.ts is exactly as written and nothing else in the file changed (diff against e34f25e).
-- Claude's scratch table (tools/studio-tests/s117_long_closed.mts in this repo): odd for old, "kihnd" and "kin" miss; every correct long vowel reading passes; all 150 saved mic readings and the 92 start-blend readings score the same in plain, grace and Spanish modes.
-- AI Studio's benchmark in the session log: 14 of 14 correct words pass 4 of 4; odd for old misses 4 of 4.
-
----
-
-## S-108: Lab speed 1: stop copying tower stats; creatures keep their own data (Lab only)
-
-Status: tested (Test 57, passed)
-Goes with: Fable Lab speed review 3.2 A and B; CHECKLIST Lab speed
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-108: Make the Balance Lab's battle step faster. Lab only, no change to any result. Touch only src/balance/sim.ts. Do not touch bot.ts, labRunner.ts, powerPlanRunner.ts, any level, tower, creature, word, speech checking, Spanish supports or save data. The real game (CanvasBattleEngine.ts) must not change. Nothing a student sees may change.
-
-The rule: every number the Lab prints must stay exactly the same, to the last digit. Do not reorder any math, change any formula, round anything, or "tidy" nearby code.
-
-1. Stop copying tower stats. In sim.ts, function getDefenderStats, change
-      return { ...cfg.spec[def.spec].stats };
-   to
-      return cfg.spec[def.spec].stats;
-   and change
-      return { ...cfg.levels[Math.min(def.level - 1, cfg.levels.length - 1)] };
-   to
-      return cfg.levels[Math.min(def.level - 1, cfg.levels.length - 1)];
-   Put this comment on the line above the function:
-      // Returns the tower data's own stats object. Read only: never write to it.
-   Then check: nothing in sim.ts may ever write to the object getDefenderStats returns (for example st.range = ..., st.dmg *= ...). Today nothing does. Do not add any.
-
-2. Each creature keeps its own data record.
-   a. In the CreatureRuntime interface, add this line right after "type: CreatureType;":
-      cfg: SimExtraCreatureDef;
-   b. In spawnCreature, the creature object (const cr: CreatureRuntime = { ... }) gets "cfg," on the line right after "type,". The local variable cfg already holds this.getCreatureDef(type) there.
-   c. Replace every this.getCreatureDef(X.type), where X is a creature (cr, a, b, o, c, v, cand or primary), with X.cfg. There are 19 of them, including the one inside isCreatureFlying. Examples:
-      this.getCreatureDef(cr.type).slowResist   becomes   cr.cfg.slowResist
-      const aCfg = this.getCreatureDef(a.type);  becomes   const aCfg = a.cfg;
-   d. Leave these 3 alone: this.getCreatureDef(grp.type) (two places, grp is a wave group) and this.getCreatureDef(type) inside spawnCreature.
-
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add this line to BUILD.md under the Balance Lab notes: "sim.ts getDefenderStats returns the data's own stats object (read only, S-108). Creatures carry cfg from spawnCreature."
-
-Done when: lint and build pass; the Balance Lab tab still runs a level and the Power Plan tab still runs a Tune to ramp; the game itself plays the same. Do not sync yet (sync after S-110).
-```
-
-CLAUDE TESTS AFTER: diff of sim.ts matches fast_patch.py A and B; `lab_cells.mts` hashes at seeds 101 and 202 identical to the unchanged copy; golden check identical; W4-L1 Expert and W8-L1 Hard Tune to ramp hashes identical.
-
----
-
-## S-109: Lab speed 2: faster range checks with the same answers (Lab only)
-
-Status: tested (Test 57, passed)
-Goes with: Fable Lab speed review 3.2 C
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-109: Faster "is this creature in range" checks in the Balance Lab's battle step. Lab only, no change to any result. Touch only src/balance/sim.ts. Do not touch bot.ts, the real game (CanvasBattleEngine.ts), levels, towers, creatures, words, speech checking, Spanish supports or save data.
-
-The rule: every number the Lab prints must stay exactly the same, to the last digit.
-
-1. In sim.ts, add these two functions just above the line "class HeadlessBattleSim {". Copy them exactly, including the 1.000001 and 0.999999 numbers and the Math.hypot fallback lines. The fallback is what keeps the answers identical; never remove it.
-
-// Same answer as Math.hypot(dx, dy) <= r (r must be 0 or more). The squared test settles every case
-// except a hair-thin band at the edge, where the original Math.hypot test decides.
-function within(dx: number, dy: number, r: number): boolean {
-  const d2 = dx * dx + dy * dy;
-  const r2 = r * r;
-  if (d2 > r2 * 1.000001) return false;
-  if (d2 < r2 * 0.999999) return true;
-  return Math.hypot(dx, dy) <= r;
-}
-// Same answer as Math.hypot(dx, dy) < r.
-function withinStrict(dx: number, dy: number, r: number): boolean {
-  const d2 = dx * dx + dy * dy;
-  const r2 = r * r;
-  if (d2 > r2 * 1.000001) return false;
-  if (d2 < r2 * 0.999999) return true;
-  return Math.hypot(dx, dy) < r;
-}
-
-2. Inside these three functions only: castHeroPower, maybeCastHeroPowers and stepWaveTick, replace
-      Math.hypot(A, B) <= R     with   within(A, B, R)
-      Math.hypot(A, B) < 150    with   withinStrict(A, B, 150)
-   Keep A, B and R exactly as written. There are 23 places: 21 with "<=" and 2 with "< 150". Example:
-      Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
-   becomes
-      within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
-   Do not change any other Math.hypot in the file: the placement checks near the top (the "< 70", "< 76", "< 46", "< 72", "< 78", "< 48" ones) and any Math.hypot that works out a distance or a direction stay as they are.
-
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add to BUILD.md under the Balance Lab notes: "sim.ts range checks use within() and withinStrict() (S-109). They must keep the Math.hypot fallback."
-
-Done when: lint and build pass; sim.ts has 21 within( calls and 2 withinStrict( calls inside the three functions; the Balance Lab and Power Plan tabs still run. Do not sync yet (sync after S-110).
-```
-
-CLAUDE TESTS AFTER: count of within/withinStrict calls (21 and 2) and the helper text; same number checks as S-108.
-
----
-
-## S-110: Lab speed 3: trail directions worked out once; step helpers become methods (Lab only)
-
-Status: tested (Test 57, passed)
-Goes with: Fable Lab speed review 3.2 E and D
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-110: Two more speedups in the Balance Lab's battle step. Lab only, no change to any result. Touch only src/balance/sim.ts. bot.ts has its own copy of the path class: leave bot.ts alone. Do not touch the real game (CanvasBattleEngine.ts), levels, towers, creatures, words, speech checking, Spanish supports or save data.
-
-The rule: every number the Lab prints must stay exactly the same, to the last digit.
-
-1. SmoothPath (in sim.ts) works out each trail piece's direction once.
-   a. Next to "private cumLen: number[] = [];" add four lists:
-      private segDx: number[] = [];
-      private segDy: number[] = [];
-      private segTx: number[] = [];
-      private segTy: number[] = [];
-   b. At the end of the constructor, after "this.totalLen = Math.max(1, acc);", add:
-      for (let i = 0; i < this.samples.length - 1; i++) {
-        const dx = this.samples[i + 1].x - this.samples[i].x;
-        const dy = this.samples[i + 1].y - this.samples[i].y;
-        const d = Math.hypot(dx, dy) || 1;
-        this.segDx.push(dx);
-        this.segDy.push(dy);
-        this.segTx.push(dx / d);
-        this.segTy.push(dy / d);
-      }
-   c. In pointAt, keep the search for lo and hi and the frac line exactly as they are. Replace the part from "const a = this.samples[lo];" to the end of the return statement with:
-      const a = this.samples[lo];
-      if (hi !== lo + 1) {
-        // Only possible on a path with a single sample; keep the original arithmetic.
-        const b = this.samples[hi];
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const d = Math.hypot(dx, dy) || 1;
-        return { x: a.x + dx * frac, y: a.y + dy * frac, tx: dx / d, ty: dy / d };
-      }
-      return {
-        x: a.x + this.segDx[lo] * frac,
-        y: a.y + this.segDy[lo] * frac,
-        tx: this.segTx[lo],
-        ty: this.segTy[lo],
-      };
-
-2. The two small helper functions made inside stepWaveTick on every step become ordinary methods.
-   a. Delete the two arrow functions "const tagNewProjectiles = () => { ... };" and "const mergeSplitChildren = () => { ... };" from inside stepWaveTick.
-   b. Add these two methods to the class, just above "private stepWaveTick(dt: number)":
-      private tagNewProjectiles(prevDef: DefenderRuntime | null, projStartIdx: number): void {
-        if (!prevDef) return;
-        for (let i = projStartIdx; i < this.projectiles.length; i++) {
-          this.projectiles[i].owner = prevDef;
-        }
-      }
-
-      private mergeSplitChildren(allCreatures: CreatureRuntime[]): void {
-        if (this.creatures !== allCreatures) {
-          for (const c of this.creatures) {
-            if (!allCreatures.includes(c)) allCreatures.push(c);
-          }
-        }
-      }
-   c. They are called in two places today, each as "mergeSplitChildren();" then "tagNewProjectiles();". Change both places to:
-      this.mergeSplitChildren(allCreatures);
-      this.tagNewProjectiles(prevDef, projStartIdx);
-      Same two places, same order, same variables as today. Do not move the calls.
-
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add to BUILD.md under the Balance Lab notes: "Lab speed S-108 to S-110 are in sim.ts. Any later sim.ts change must keep them."
-
-Done when: lint and build pass; the Balance Lab and Power Plan tabs still run; the game plays the same. Sync to GitHub now (end of Batch A: S-108, S-109, S-110).
-```
-
-CLAUDE TESTS AFTER: sim.ts diff against fast_patch.py E and D; full same-number checks for Batch A (lab_cells hashes at seeds 101 and 202 over every built level, golden check, two Tune to ramp cells), and timing before and after.
 
 ---
 
@@ -399,240 +561,6 @@ CLAUDE TESTS AFTER: code check of the locks and the message; one Power Plan run 
 
 ---
 
-## S-100: Power Plan fix round 2 (Lab only)
-
-Status: built and checked in code (Studio 37949df, Dec 6)
-Goes with: docs/balance-sweeps/2026-12-05-fix-round-2.md, CHECKLIST Power Plan step 2 "second fix round"
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-100: Balance Lab fix round 2 for Worlds 5 to 8. Lab only. Touch only these files: src/balance/sim.ts (one line), src/balance/bot.ts (one line), src/balance/planned/plannedDefs.ts, src/balance/planned/plannedLevels.ts, src/balance/powerPlanRunner.ts and src/components/PowerPlanPanel.tsx. Do not change the game's levels, towers, creatures, words, speech checking, Spanish supports or save data. Nothing a student sees may change.
-
-1. Rail damage takes the physical resist, under Power Plan rules only.
-   a. src/balance/sim.ts, in damageCreature: change
-      } else if (dType === 'physical' && this.powerPlanRules) {
-      to
-      } else if ((dType === 'physical' || dType === 'rail') && this.powerPlanRules) {
-   b. src/balance/bot.ts, in towerDamageMult: change
-      : dType === 'physical' && activePowerPlanCtx
-      to
-      : (dType === 'physical' || dType === 'rail') && activePowerPlanCtx
-   Change nothing else in sim.ts or bot.ts.
-
-2. src/balance/planned/plannedDefs.ts: set these dmg values (and the Flamethrower burnDps). Change nothing else.
-| Tower | Level 1 / 2 / 3 dmg | Specialty a / b dmg |
-|---|---|---|
-| flame | 15 to 12 / 21.6 to 17.3 / 30 to 24 | 32.2 to 25.8 (burnDps 21.4 to 17.1) / 47.2 to 37.8 |
-| nova | 154.9 to 193.6 / 223 to 278.8 / 309.8 to 387.2 | 339.3 to 424.1 / 516.3 to 645.4 |
-| photonspire | 20.2 to 16.2 / 29.1 to 23.3 / 40.4 to 32.3 | 41.6 to 33.3 / 63.5 to 50.8 |
-| starfall | 35.7 to 30.6 / 51.4 to 44 / 71.3 to 61.1 | 75.3 to 64.5 / 150.5 to 129 |
-
-3. src/balance/planned/plannedLevels.ts:
-   a. In S98_WAVE_COUNT_FACTORS add one line after the w8-l2 line:
-      'w8-l3': { riftwraith: 0.5, nullswarm: 0.5 },
-      All other waves stay exactly as they are.
-   b. In PLANNED_DEFAULT_BALANCE set these Hard / Expert numbers. Leave World 4, Normal and Easy as they are.
-      w5-l1 0.206/0.231, w5-l2 0.304/0.35, w5-l3 0.268/0.273, w5-l4 0.299/0.285, w5-l5 0.33/0.376,
-      w6-l1 0.297/0.27, w6-l2 0.231/0.272, w6-l3 0.437/0.428, w6-l4 0.354/0.318, w6-l5 0.277/0.3,
-      w7-l1 0.386/0.418, w7-l2 0.54/0.531, w7-l3 0.545/0.494, w7-l4 0.107/0.115, w7-l5 0.21/0.183,
-      w8-l1 0.448/0.437, w8-l2 0.305/0.35, w8-l3 0.332/0.45, w8-l4 0.378/0.4, w8-l5 0.27/0.25.
-
-4. src/balance/powerPlanRunner.ts: a control run and 8 seeds for the alarm.
-   a. Add a new mode 'control' to PowerPlanMode. It removes only 'archer' from the level's towers. Label: "Control: without Archer". Add it to POWER_PLAN_BATCH_MODES after 'no_flame'.
-   b. Add export const POWER_PLAN_ALARM_SEEDS = [101, 202, 303, 404, 505, 606, 707, 808]. In runPowerPlan, when config.seeds is not given: mode 'tune' keeps POWER_PLAN_SEEDS (4 seeds); every other mode uses POWER_PLAN_ALARM_SEEDS.
-   c. In formatPowerPlanPlainText, the summary line of each cell also shows the control run and, for every alarm run, the 75th-percentile plan, like this:
-      no_rail 94W/80A 75th 88 | control 93W/84A 75th 85
-      (75th = goodWinRate as a whole percent.) Keep everything else in the text the same.
-
-5. src/components/PowerPlanPanel.tsx:
-   a. Add a "Control (no Archer)" button next to "Without Flamethrower", same style, that calls startRun('control').
-   b. Change both storage keys from _s98 to _s100, so Run all Worlds 5 to 8 starts fresh.
-
-6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. In BUILD.md, under Mr. Scott's decisions, add: "Power Plan Lab (Claude, Dec 5): Rail damage takes the physical resist under Power Plan rules; Hard rule 3 is judged against a control run without Archer, on 8 seeds."
-
-Done when: lint and build pass; the Power Plan tab shows the Control button and opens with the new starting health numbers and no old results; Run all Worlds 5 to 8 lists 5 runs per level and difficulty (tune, without newest, without Rail, without Flamethrower, control); the game itself is unchanged; golden plans unchanged; sync to GitHub now.
-```
-
-CLAUDE TESTS AFTER: diff against docs/balance-sweeps/r2-raw/scratch-r2.diff (same numbers, plus the control mode and seeds); golden plans unchanged; W7-L3 Hard at 0.545 without Flamethrower on 8 seeds reads about 80 (75th) as in the report. Then the full Worlds 5 to 8 run (Claude in a Sonnet chat, or Mr. Scott in the Lab), graded with the control rule.
-
----
-
-## S-98: Power Plan Lab, Worlds 5 to 8 resize and wave fixes (Lab only)
-
-Status: built and checked in code (Studio 989a9fa, Dec 5)
-Goes with: docs/balance-sweeps/2026-12-05-lab-w5-8.md
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-98: Balance Lab numbers for Worlds 5 to 8. Lab only. Touch only src/balance/planned/plannedDefs.ts, src/balance/planned/plannedLevels.ts and, for step 4, src/components/PowerPlanPanel.tsx. Do not change sim.ts, bot.ts, the game's levels, towers, words or save data.
-
-1. In plannedDefs.ts multiply every dmg value (all 3 levels and both specialties) by this factor, rounded to 1 decimal. Change nothing else: cryo 1.2, rocket 1.3, prism 1.3, plasma 1.5, drone 1.2, arclance 1.35, missile 1.9, starfall 1.4, fortress 1.25, nanite 0.8, nova 0.8, photonspire 0.8. Exact results:
-| Tower | Factor | Level 1 / 2 / 3 damage | Specialty a / b damage |
-|---|---|---|---|
-| cryo | x1.2 | 33.8 to 40.6 / 48.7 to 58.4 / 67.7 to 81.2 | 72.9 to 87.5 / 123.6 to 148.3 |
-| rocket | x1.3 | 24 to 31.2 / 34.6 to 45 / 48.1 to 62.5 | 28.3 to 36.8 / 91.9 to 119.5 |
-| prism | x1.3 | 10.4 to 13.5 / 15 to 19.5 / 20.8 to 27 | 22.1 to 28.7 / 29.4 to 38.2 |
-| plasma | x1.5 | 36.5 to 54.8 / 52.5 to 78.8 / 73 to 109.5 | 76 to 114 / 139.8 to 209.7 |
-| drone | x1.2 | 9.1 to 10.9 / 13 to 15.6 / 18.1 to 21.7 | 17.1 to 20.5 / 35.2 to 42.2 |
-| arclance | x1.35 | 28.7 to 38.7 / 41.3 to 55.8 / 57.3 to 77.4 | 62.5 to 84.4 / 93.8 to 126.6 |
-| missile | x1.9 | 37.9 to 72 / 54.6 to 103.7 / 75.8 to 144 | 75.8 to 144 / 142.7 to 271.1 |
-| starfall | x1.4 | 25.5 to 35.7 / 36.7 to 51.4 / 50.9 to 71.3 | 53.8 to 75.3 / 107.5 to 150.5 |
-| fortress | x1.25 | 127.2 to 159 / 183.2 to 229 / 254.4 to 318 | 271.4 to 339.2 / 466.4 to 583 |
-| nanite | x0.8 | 25.2 to 20.2 / 36.3 to 29 / 50.5 to 40.4 | 55.5 to 44.4 / 88.3 to 70.6 |
-| nova | x0.8 | 193.6 to 154.9 / 278.8 to 223 / 387.2 to 309.8 | 424.1 to 339.3 / 645.4 to 516.3 |
-| photonspire | x0.8 | 25.3 to 20.2 / 36.4 to 29.1 / 50.5 to 40.4 | 52 to 41.6 / 79.4 to 63.5 |
-
-2. In plannedLevels.ts change wave groups after they are built, for these levels only. Counts are rounded, never below 1.
-   w7-l4: sandwraith x0.4, shadowtwin x0.4, glyphwisp x0.5; every crystalspider group becomes gildedbeetle with count = original count divided by 3, rounded up.
-   w8-l1: sandwraith x0.4, riftwraith x0.4, shadowtwin x0.5, vaultdrake x0.5.
-   w8-l2: riftwraith x0.5, vaultdrake x0.5, nullswarm x0.5.
-   Waves of all other levels must stay exactly as they are now.
-3. Set these starting health numbers (Hard / Expert). Leave World 4, Normal and Easy as they are.
-   w5-l1 0.206/0.231, w5-l2 0.304/0.328, w5-l3 0.268/0.231, w5-l4 0.253/0.266, w5-l5 0.384/0.40,
-   w6-l1 0.244/0.252, w6-l2 0.231/0.251, w6-l3 0.370/0.354, w6-l4 0.300/0.300, w6-l5 0.258/0.254,
-   w7-l1 0.37/0.354, w7-l2 0.50/0.45, w7-l3 0.60/0.58, w7-l4 0.12/0.115, w7-l5 0.178/0.155,
-   w8-l1 0.38/0.37, w8-l2 0.355/0.33, w8-l3 0.44/0.367, w8-l4 0.493/0.493, w8-l5 0.255/0.265.
-4. Saved Power Plan results from before this change must not be reused: change both saved-results storage keys in PowerPlanPanel.tsx (add "_s98") so Run all Worlds 5 to 8 starts fresh.
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
-
-Done when: lint and build pass; the Power Plan tab opens with the new starting health numbers and no old results; the game itself is unchanged; sync to GitHub now.
-```
-
-CLAUDE TESTS AFTER: compare plannedDefs and wave counts to this prompt; golden plans unchanged.
-
----
-
-## S-99: Lab Size Check uses Power Plan rules; Tune gets 6 tries (Lab only)
-
-Status: built and checked in code (Studio 989a9fa, Dec 5)
-Goes with: docs/balance-sweeps/2026-12-05-lab-w5-8.md
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-99: two Balance Lab fixes. Lab only.
-
-1. src/balance/sizeCheck.ts: when planned towers are included, use buildPowerPlanDefenders(true) from planned/plannedLevels.ts as extraDefenders (instead of PLANNED_DEFENDERS), and pass powerPlanRules: true to every simulateBattle call in this file. When planned towers are not included, behave as now.
-2. src/balance/powerPlanRunner.ts: change POWER_PLAN_TUNE_MAX_TRIES from 4 to 6. Keep the early stop.
-3. Do not change sim.ts, bot.ts or any level or tower numbers. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
-
-Done when: lint and build pass; Size Check with "Include planned towers" on runs; Tune can show up to 6 tries.
-```
-
-CLAUDE TESTS AFTER: Size Check on w3-l1 Deep Lurker matches Claude's scratch run.
-
----
-
-## S-97: Power Plan robot, Worlds 5 to 8 stand-in levels (Lab only)
-
-Status: built (Studio d263322, Dec 5). Quick check passed: lint and build pass, planned towers and creatures only in Lab files, golden plans unchanged except the 2 S-89 cells. Lab numbers not yet compared with Claude's.
-Goes with: CHECKLIST Power Plan step 2 "Worlds 5 to 8 on the robot"
-
-Why: same as S-96 for the rest of the game, so the whole 8-world curve can be checked in the Lab.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-97: add Worlds 5 to 8 stand-in levels to the Power Plan Lab tab from S-96. Lab only; nothing new appears in the game.
-
-1. Read tools/power-plan/power_plan_spec.py (LEVELS, NEW_DEF, NEW_CR) in the jimmaoscott-lang/rift-runners repo. For every World 5 to 8 level, build a stand-in level in src/balance/planned/plannedLevels.ts the same way S-96 built World 4: today's built maps as stand-ins (reuse each map no more than twice per world), the towers available by that level, its creatures, start crystals and economy (reading pay x1.15 per world after World 3, kill cap 40 x the same factor).
-2. Waves: 7 waves per level. Use the creature mix that power_plan_spec.py lists for the level; wave health climbs 1.0, 1.18, 1.4, 1.65, 1.95, 2.25, 2.6 (the World 1 pattern), new creatures scout alone in their first wave.
-3. Starting health number per difficulty: 0.30 Expert, 0.30 Hard, 0.40 Normal, 0.25 Easy. The Tune button from S-96 finds the real numbers.
-4. In the tab, add a "Run all Worlds 5 to 8" button (Hard and Expert, 4 seeds, tune then alarm) that saves progress after each level, so closing the tab does not lose finished levels. Copy results works as in S-96.
-5. npm run lint and npm run build pass. Add a docs/SESSION-LOG.md entry.
-
-Done when: the four worlds show in the tab; each level runs; Run all can be stopped and resumed; nothing changed for students.
-```
-
-CLAUDE TESTS AFTER: Mr. Scott pastes the Copy results text into a short Claude chat (Sonnet). Claude reads ramp, alarms and dead towers per world and says which planned towers to resize.
-
----
-
-## S-96: Power Plan robot, World 4 stand-in levels (Lab only)
-
-Status: built (Studio d263322, Dec 5). Quick check passed: lint and build pass, planned towers and creatures only in Lab files, golden plans unchanged except the 2 S-89 cells. Lab numbers not yet compared with Claude's.
-Goes with: CHECKLIST Power Plan step 2 (moves Claude's scratch robot runs into the Lab, Dec 5)
-
-Why: the robot runs Claude did on its own computer (about an hour of Claude time each) can run in the Lab in Mr. Scott's browser for free.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-96: add World 4 stand-in levels and a Power Plan tab to the Balance Lab. Lab only: students never see these levels, and the real level list, LEVEL_ORDER, title page and save data do not change.
-
-Read these files in the jimmaoscott-lang/rift-runners repo first: tools/power-plan/w4_patch.py, w4_waves.json, second_answers_patch.py, robot_knows_patch.py, fix.ts, rerun.py, w4x.ts, and docs/balance-sweeps/2026-12-05-step2-size-check.md.
-
-1. In src/balance/planned/plannedLevels.ts, build levels w4-l1 to w4-l5 exactly as w4_patch.py does: the map each borrows, defenders available, waves and start crystals from w4_waves.json, lockedSpecs (harpoon a, laser a, mortar a), the World 4 economy (reading pay x1.15, kill cap 46 a wave).
-2. Model the second answers from second_answers_patch.py: Overcharge Beam (Tesla specialty b) pierces armor; Grounding Nets pull a flier inside the Net Launcher's reach to the ground for 2.5 seconds, at most once every 5 seconds; while grounded it counts as a ground creature for every tower. Teach the robot to pick them (robot_knows_patch.py). Lab sim only.
-3. Fix D (fix.ts): for these Lab runs, built towers with range over 8.6 have damage divided by the reach ratio in fix.ts. Planned towers are not cut again.
-4. Add a "Power Plan" tab to BalanceLabScreen (builder access only). For a chosen W4 level and difficulty: Run (4 seeds: 101, 202, 303, 404) showing best plan, 75th-percentile plan win % and Anchor %, the ramp target, and the towers in each best plan. Buttons: "Without newest tower", "Without Rail Turret", "Without Flamethrower" (the leave-one-out alarm), and "Tune to ramp" (the search in rerun.py, up to 4 tries). "Copy results" copies everything as text.
-5. Run it in a Web Worker so the screen does not freeze. Save each finished run so a refresh does not lose it.
-6. Kill report for the robot: in the Lab sim (src/balance/sim.ts), count kills per weapon and creatures that got past, the same way S-90 counts them in CanvasBattleEngine.ts (reuse the S-90 counting rules and names from src/lib/metrics.ts). Add them to the sim result. For each Run, show the best plan's kills by weapon and what got past (average over its seeds), in the same short format as the student Level Report, and include them in Copy results. Kills alone mislead (a tower near the Anchor gets last hits on creatures others wore down), so also show, per weapon: damage dealt (count the health each hit removes, inside damageCreature) and its share of all damage, damage per crystal spent on that weapon, and where each tower stands along the trail (0 = rift, 1 = Anchor, from the nearest trail point to its spot). Support towers (Frost, Net, Gravity, Golem) show creatures slowed or held, as in S-90. Sort the list by damage share. Lab only; the game's own tracking and the student Level Report do not change.
-7. npm run lint and npm run build pass. Add a docs/SESSION-LOG.md entry.
-
-Done when: W4-L1 Expert at health 0.311 on 4 seeds shows about 100 win / 87 Anchor for all towers and about 60 / 50 without Rail Turrets (Claude's numbers; within 8 points is fine); the best plan's kills, damage share, damage per crystal and trail position by weapon, and what got past, show for each Run and in Copy results; the five W4 levels never show outside the Lab; golden plans for Worlds 1 to 3 unchanged.
-```
-
-CLAUDE TESTS AFTER: compare a few cells with docs/balance-sweeps/2026-12-05-step2-size-check.md.
-
----
-
-## S-95: Planned towers and creatures for the Lab only (Worlds 4 to 8)
-
-Status: built (Studio d263322, Dec 5). Quick check passed: lint and build pass, planned towers and creatures only in Lab files, golden plans unchanged except the 2 S-89 cells. Lab numbers not yet compared with Claude's.
-Goes with: CHECKLIST Power Plan step 2
-
-Why: the Lab needs the planned towers and creatures to test them. They must never show in the game until their level is built.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-95: add the planned towers and creatures as Lab-only data.
-
-1. Read tools/power-plan/power_plan_spec.py (NEW_DEF, NEW_CR), tools/power-plan/scale.json and tools/power-plan/w4_patch.py in the jimmaoscott-lang/rift-runners repo.
-2. Create src/balance/planned/plannedDefs.ts with every planned defender. Numbers: power_plan_spec.py values times its scale.json factor (dmg, dps, burnDps), the same way w4_patch.py does. Each reuses a built defender's code through a "behavior" field (flak, flame, mortar use the Ember code; harpoon the Rail code; laser the Tesla code; fog the Spike Pit code; net the Frost code), keeps its own damage type and air rules (Flak hits fliers only; Flamethrower, Mortar, Fog hit ground only; Harpoon x1.6 on fliers). Net Launcher prices: 88, upgrades 62 and 92, specialties 145.
-3. Create src/balance/planned/plannedCreatures.ts the same way from NEW_CR.
-4. These files are imported only by the Balance Lab and its worker. The game's DEFENDERS, CREATURES, Loadout, Arsenal and Rift Intel must not list them.
-5. Add a checkbox "Include planned towers" to the S-94 Size Check. When on, planned towers and creatures appear in its lists.
-6. npm run lint and npm run build pass. Add a docs/SESSION-LOG.md entry.
-
-Done when: Size Check with planned towers shows Flak about 1.9 damage per crystal on Gull Swarm-type fliers and Mortar about 2.4 on ground streams (Claude's numbers, within 20%); no planned tower or creature appears anywhere students can reach.
-```
-
-CLAUDE TESTS AFTER: grep the built game bundle for planned tower names outside the Lab chunk.
-
----
-
-## S-94: Tower Size Check in the Balance Lab (builder only)
-
-Status: built (Studio d263322, Dec 5). Quick check passed: lint and build pass, planned towers and creatures only in Lab files, golden plans unchanged except the 2 S-89 cells. Lab numbers not yet compared with Claude's.
-Goes with: CHECKLIST Power Plan step 2; docs/balance-sweeps/2026-12-05-step2-size-check.md
-
-Why: Claude's size check (one tower alone against a stream of creatures) found Flak and Mortar at half strength. It runs in seconds. In the Lab, Mr. Scott can rerun it any time without Claude credits.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-94: add a "Size Check" tab to the Balance Lab (BalanceLabScreen.tsx), visible only with builder access like the other Lab tools.
-
-Read tools/power-plan/size.ts and tools/power-plan/net.ts in the jimmaoscott-lang/rift-runners repo; copy their method exactly.
-
-1. Damage check: pick a level (map), a creature, a count (default 12) and a gap in seconds (default 1.2), and tick the towers to test. For each tower and each form (Level 3, specialty a, specialty b): place one tower alone at each legal spot from samplePlacementSpots(level, 70), fully upgraded before Wave 1 (start crystals 5000), one wave of that creature with health x200 (overrideBalanceScale 200) and Anchor damage 0, so the whole stream walks the trail. Count all damage dealt (wrap damageCreature). Keep the best spot. Show damage, crystals spent, and damage per crystal.
-2. Support check (for Frost Totem and slow towers): partner tower at its best spot, then the support tower at each spot; show extra partner damage per support crystal.
-3. A "Run all maps" button repeats the check on every built map and shows the average per tower.
-4. "Copy results" copies the table as text.
-5. Run it in the Lab Web Worker so the screen does not freeze. Change nothing in sim.ts behavior, the robot or any level numbers.
-6. npm run lint and npm run build pass. Add a docs/SESSION-LOG.md entry.
-
-Done when: the tab runs a 12-tower check on one map in under a minute; Copy results works; students cannot reach it; Lab golden plans unchanged.
-```
-
-CLAUDE TESTS AFTER: run size.ts on the same map and compare a few rows.
-
----
-
 ## S-93: Report how progress is saved (look only, no changes)
 
 Status: ready
@@ -660,1495 +588,3 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-92: Level report hide and show setting, side panel totals
-
-Status: built (Mr. Scott built it directly, Studio 0b59a4f and dccbb86, Dec 5). Do not run again.
-Goes with: CHECKLIST "Level report"; mockups approved Dec 5 (Design canvas "Rift Runners Wave Report Mockups")
-
-PASTE INTO AI STUDIO:
-
-```
-Add a large, easy-to-see "Hide report" button at the top right of the Level Report. Tapping it hides the report and saves the choice with the student's progress, so later levels skip it too. The default is on. When the report is hidden, show a "Show level report" button at the bottom of the end screen; tapping it opens the report and turns the setting back on. Also show each weapon's all-time count as "Total" plus the number in the weapons side panel, and when a student taps a placed tower during a level, show "Kills" plus that tower's count for this level.
-```
-
-CLAUDE TESTS AFTER:
-- Setting saved with progress, default on; Show level report turns it back on.
-- No balance, timing or crystal values changed.
-
----
-
-## S-91: Level report screen (win and loss, before the cutscene)
-
-Status: built (Mr. Scott built it directly, Studio 0b59a4f and dccbb86, Dec 5). Do not run again.
-Goes with: CHECKLIST "Level report"; mockups approved Dec 5
-
-PASTE INTO AI STUDIO:
-
-```
-Using the counts from the last change, show a Level Report after every level ends, win or loss, before the cutscene. It never appears during a wave. Keep the battlefield frozen with all placed towers and put one dark see-through layer over it (about 70% dark). Show the report cards solid on top. Short words for low readers, no sentences. Title "You win!" or "Try again!" plus the world, level and difficulty. Left card "This level": one row per weapon used, icon first, small name, then a big number labeled "Kills", "Slow" or "Stop", sorted most to least. Right card "Got past", only if something got through: creature icon, name, big number; tapping a row opens that creature's existing intel card. No hints or tower suggestions. Keep the existing mastery summary on this screen. Buttons: on a win "Next" (goes to the cutscene); on a loss "Map" (opens the level select: the title page level cards for now, the world map once it is built) and "Play again". No narrator audio.
-
-While the Level Report or end screen is showing, stop the battle animation loop and show the battlefield as a frozen still image. Free any creature and effect objects from the finished level before the cutscene starts.
-```
-
-CLAUDE TESTS AFTER:
-- Report only at level end; battle loop stopped behind it; no change to wave timing.
-
----
-
-## S-90: Kill and leak tracking (data only)
-
-Status: built (Mr. Scott built it directly, Studio 0b59a4f and dccbb86, Dec 5). Do not run again.
-Goes with: CHECKLIST "Level report"
-
-PASTE INTO AI STUDIO:
-
-```
-Add kill tracking to Rift Runners. Count kills per weapon type for the current level and all time per student. Save the all-time counts with the student's progress so they carry between devices. For support towers that slow or hold creatures (Frost Totem, Golem, and any future slow or block tower), count creatures slowed or held instead, since they rarely land the final hit. Also count which creature types get through to the anchor during the level, and how many of each. Do not change any balance, damage, timing, or crystal values. No visible changes yet except a debug log of the counts at the end of each level.
-```
-
-CLAUDE TESTS AFTER:
-- git diff: counting only; Balance Lab results unchanged on one known level.
-
----
-
-## S-89: World 3 Expert harder, two health numbers (robot fix plan step 7, first part)
-
-Status: built and synced (Studio c997ad9; diff checked: only the two numbers, BUILD.md and the log)
-Goes with: docs/BOT-FIX-PLAN.md step 7; Mr. Scott's Expert playtests Dec 4; data in docs/balance-sweeps/2026-12-04-step7-w3-expert.md
-
-Why: Mr. Scott won every World 3 Expert level on the first try (Skyreach Bridge with 17 of 20 Anchor). World 1 and 2 Expert feel good and stay as they are. Claude ran the fixed robot (v2.8) on 8 Lab seeds per health number. Skyreach Bridge Expert has room: 0.35 to 0.38 drops the robot's best plan from 91 to 78 Anchor on fresh rolls (ramp target 80) and it still wins 99%. Stonewatch Pass Expert has little room: 0.30 to 0.31 drops it from 81 to 72 Anchor and it still wins 93%; 0.32 falls to 75% wins. Dawnbreak Terrace (W3-L1) Expert has no room on the robot (best plan already wins only 86% at 0.40), so it stays until Mr. Scott plays it again. Game numbers only; no Lab or robot change in this prompt.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-89: make World 3 Expert a little harder. Do only this task.
-
-Files to change: src/data/level1.ts (two numbers), BUILD.md, docs/SESSION-LOG.md. Leave every other file alone.
-
-1. In src/data/level1.ts, level 'w3-l2' (Stonewatch Pass): change balance.expert from 0.30 to 0.31. Leave easy, normal and hard as they are.
-2. In src/data/level1.ts, level 'w3-l3' (Skyreach Bridge): change balance.expert from 0.35 to 0.38. Leave easy, normal and hard as they are.
-3. Change nothing else: no wave lists, no creature or defender numbers, no other level, no Lab or robot code (src/balance/ stays as it is). Level 'w3-l1' keeps expert 0.40.
-4. In BUILD.md, "Mr. Scott's decisions", add: "World 1 and 2 Expert stay where they play now (Mr. Scott's playtest, Dec 4). World 3 Expert gets harder: Stonewatch Pass Expert 0.31, Skyreach Bridge Expert 0.38 (S-89). Dawnbreak Terrace Expert stays 0.40 until Mr. Scott plays it again. The robot fix plan step 8 (Rail question) waits until after this playtest."
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
-
-Must keep working: speech checking, tap mode, word audio, Spanish supports, save data and win badges, the Rail limit of 3, the 8% health spread, Teacher Mode playtest buttons, Balance Lab (it will now show Stonewatch Pass Expert below the old Expert ceiling line; that is expected).
-
-Done when:
-- w3-l2 balance is { easy: 0.20, normal: 0.44, hard: 0.28, expert: 0.31 }.
-- w3-l3 balance is { easy: 0.34, normal: 0.49, hard: 0.31, expert: 0.38 }.
-- No other file in src/ changed.
-- Lint and build pass; BUILD.md decision added; session log entry added.
-- Sync to GitHub (this is the whole batch).
-```
-
-CLAUDE TESTS AFTER:
-- git diff of the sync: only the two numbers in src/data/level1.ts plus BUILD.md and the log.
-- `golden_plans.ts check golden_9fe0712.json`: only w3-l2 and w3-l3 Expert lines may move.
-- `w3x.ts` on w3-l2 Expert 0.31 and w3-l3 Expert 0.38, 8 seeds, matches the table in the step 7 sweep file (W3-L2 93W/72A, W3-L3 99W/78A).
-- Mr. Scott plays Stonewatch Pass and Skyreach Bridge Expert (tries to a first win, Anchor left, towers used) and Dawnbreak Terrace Expert once more (Anchor left).
-
----
-
-## S-88: Small random spread in creature health, game and Lab together (robot fix plan step 6)
-
-Status: tested (passed, Test 50, Studio 9fe0712)
-Goes with: docs/BOT-FIX-PLAN.md step 6 (idea 57, Fable R4); data in docs/balance-sweeps/2026-12-04-step6-health-spread.md
-
-Why: Every creature of one type has exactly the same health. When a tower's hit lands right at that number, a 1% health change flips every one of them from one hit to two at once, and the result jumps (37 Anchor points in one 1% step with 3 Piercing Rails on Skyreach Bridge Expert). A spread of 8% either way softens that to 20 points. Claude tested it on a scratch copy of f257463: Lab random plans win moves 0.8 points on average (largest 2.5), so no level needs retuning because of it. One prompt, then sync.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-88: small random spread in creature health, in the game and the Lab together. Do only this task.
-
-Reference code: tools/studio-tests/step6_patch.py in the jimmaoscott-lang/rift-runners repo (read only). Claude ran it on a scratch copy of this repo. Copy its sim.ts logic exactly, in the same order, without the process.env switch; the order of random draws decides the numbers Claude checks.
-
-Files to change: src/data/level1.ts, src/game/CanvasBattleEngine.ts, src/balance/sim.ts, src/balance/labTypes.ts, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: src/balance/bot.ts, labRunner.ts, testPlans.ts, labExtras.ts, every level, wave, tower and creature number, the difficulty dials, words, speech, audio, save data, the Spanish supports.
-
-1. src/data/level1.ts: add and export
-   export const CREATURE_HEALTH_SPREAD = 0.08;
-   with the comment: "Each creature's health is multiplied by a random number from 1 - spread to 1 + spread when it spawns. Bosses and split children get no roll (Mr. Scott's robot fix plan step 6, S-88)."
-
-2. src/game/CanvasBattleEngine.ts, spawnCreature: add a fifth parameter isSplitChild = false. Inside, before scaledHp:
-   const spreadRoll = Math.random();
-   const spread = (cfg.isBoss || isSplitChild) ? 1 : 1 + (spreadRoll * 2 - 1) * CREATURE_HEALTH_SPREAD;
-   Multiply the existing product inside Math.round(...) by spread, as the last factor. hp and maxHp both use the new scaledHp.
-   In the split code (cfg.splitsInto, where childHpMult is worked out) pass true as the fifth argument. Do not change childHpMult. Leave the wave spawn and the Cinder Imp summon calls as they are (they get a roll).
-
-3. src/balance/sim.ts, the same change with its own random stream:
-   a. Next to "private readonly rng: () => number;" add "private readonly hpRng: () => number;".
-   b. Right after "this.rng = createRng(input.seed ?? 1);" add
-      this.hpRng = createRng((((input.seed ?? 1) ^ 0x5bd1e995) >>> 0) || 7);
-   c. spawnCreature: fifth parameter isSplitChild = false. Draw "const spreadRoll = this.hpRng();" on every call, bosses and split children included, then the same spread line as step 2 and the same last factor inside Math.round. Never use this.rng for the spread; word rolls and lanes must not shift.
-   d. Pass true as the fifth argument in the split code.
-
-4. src/balance/labTypes.ts: raise LAB_ROBOT_VERSION to 'v2.8 (S-88, Dec 4 2026)'. The robot did not change, but the battle did, so Lab numbers before and after must not be compared.
-
-5. Health bars still show the share left of each creature's own maxHp. No screen shows health numbers today; do not add any.
-
-6. Expected: Lab numbers move by about 1 point on average, up to about 3. That is correct. Do not change any level, wave, health, crystal or target number because of it.
-
-7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-88: creature health varies 8% either way (bosses and split children excluded), game and Lab; robot v2.8." In BUILD.md add under Mr. Scott's decisions: "Dec 4: each creature's health varies at random by up to 8% either way when it spawns, in the game and the Lab. Bosses and creatures born from a split get no roll (robot fix plan step 6, S-88)."
-
-Done when:
-- Lint and build pass.
-- In the game, Normal on Level 1 and one World 3 level: creatures of one type no longer all die to the exact same number of hits; health bars look normal; bosses are unchanged.
-- The Lab header says Robot v2.8.
-- Only the six files above changed.
-- Sync now.
-```
-
-CLAUDE TESTS AFTER: diff touches only the six files. `s87_cells.ts` on the real Studio at Lab seeds 101 and 202 matches docs/balance-sweeps/step6-raw/sp08_101.txt and sp08_202.txt exactly (any gap means the draw order differs; trace it). Golden plans check: the 21 MOVED lines in step6-raw/golden_08.txt and no others; then re-save the golden set for the new build. In the browser, W1-L1 and W3-L3 at both sizes: read maxHp of 20 creatures of one type from the engine (spread within 0.92 to 1.08 of the base), bosses exact, Rift Splitter children (Wisps) carry the parent's health, health bars full at spawn, no page errors. Then play one level per world (Mr. Scott, by hand).
-
----
-
-## S-74: Fire Foam coats creatures (look only)
-
-Status: cancelled (replaced by S-78; the coat read as a hat, Mr. Scott Dec 3)
-Goes with: Mr. Scott playtest Dec 3 (foam looks like "a flashlight"); STUDIO-TESTS problem 1 of Test 44
-
-Why: Today a foamed creature shows four small dots at a fixed spot, the same size on a wisp and a brute, so it reads as a light, not foam. Mr. Scott wants foam that visibly coats the creature, like the glue in Bloons. This prompt changes only how foam looks. No numbers change, so the Balance Lab stays the same.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-74: make Fire Foam visibly coat the creatures it hits, and leave foam splats on the ground. Look only. Do only this task.
-
-Files to change: src/game/CanvasBattleEngine.ts (drawCreatureSprite foam drawing, the foam projectile hit, a new foamSplats list drawn like craters), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every number in DEFENDERS.foam, how foam slows and burns, src/balance/sim.ts, src/balance/bot.ts, every other defender and creature, waves and balance, words, speech, audio, the tutorial, the victory finish, save data.
-
-1. In drawCreatureSprite, delete the block that starts "Sticky white foam blobs while foamed" (the four small blobs and small flames). Replace it with a foam coat drawn while cr.foamTimer is above 0. Everything below is sized from the creature's drawW and drawH, so a Brute gets a big coat and a Wisp a small one. Let coat = Math.min(1, cr.foamTimer / 1.0), so the coat fades out over its last second.
-   a. Foam skin: for each creature sprite, build once and cache (a Map keyed by creature type) a cream copy of the sprite: an offscreen canvas the size of sprite.canvas, draw the sprite, then globalCompositeOperation 'source-in' and fill '#fff3dc'. Draw this copy inside the same transform as the sprite (right after the sprite's drawImage, before its ctx.restore), same rectangle, at globalAlpha 0.62 x coat. It must flip, bob and tilt with the creature.
-   b. Goo cap: over the top 45% of the body, a lumpy cream cap made of 6 overlapping circles spread across 0.85 x drawW, each radius 0.16 to 0.22 x drawW. Fill '#fff7ed', outline '#fdba74' 2 px, alpha coat.
-   c. Drips: 3 rounded drips hang from the lower edge of the cap, each 0.06 x drawW wide. Add a visual-only number to CreatureRuntime, foamAge: it counts up every frame while foamTimer is above 0 and goes back to 0 when foamTimer reaches 0. Each drip's length grows from 0.08 x drawH to 0.22 x drawH over the first 1.5 seconds of foamAge.
-   d. Two small white shine arcs on the cap.
-   e. Foam puddle: a cream ellipse under the creature's feet (drawn with the shadow, before the sprite), width 1.8 x the shadow radius, alpha 0.45 x coat.
-   f. Falling drops: every 0.35 seconds while foamed, one cream drop falls from the cap to the creature's feet (reuse pushParticle).
-   g. Reduced Motion and Focus Mode: draw the skin, cap, drips (at full length, still) and puddle. Skip the falling drops.
-   h. Wildfire Foam keeps its current small flames for now, drawn on top of the cap (S-75 replaces them).
-2. Foam splats on the ground: add a foamSplats list that works like craters (at most 18, oldest removed first, drawn on the ground layer where craters are drawn, under creatures, skipped in Focus Mode like craters). When a foam glob lands, add one splat at the landing point: an irregular blob of 7 lobes, radius 0.55 x the glob's splash radius, fill '#fff7ed' at alpha 0.75 with an orange rim '#fb923c' 2 px, life 2.5 seconds, fading over the last 1 second.
-3. In BUILD.md, Mr. Scott's decisions, add: "Fire Foam look (S-74): foam coats the creature (cream skin over the sprite, goo cap, drips, puddle) and leaves splats on the ground. Look only; numbers unchanged."
-4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-74: Fire Foam visibly coats creatures and splats the ground (look only)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. On Skyreach Bridge, a creature hit by foam looks covered in cream goo with drips, not a few dots. A big creature gets a big coat.
-3. The coat fades away about a second before the slow ends.
-4. Each glob leaves a splat on the road that fades in a couple of seconds.
-5. With Reduced Motion on, the coat still shows, without falling drops.
-
-CLAUDE TESTS AFTER: diff touches only CanvasBattleEngine.ts, BUILD.md and the log; no change to sim.ts, bot.ts or DEFENDERS; screenshots of a foamed Brute, Wisp, Rime Hound and Crag Troll at both sizes, normal and Reduced Motion; frame rate with 20 foamed creatures; Lab W3-L3 rows identical.
-
----
-
-## S-75: Mega Splatter splats, Wildfire bursts into flame after 2 seconds
-
-Status: cancelled (folded into S-78)
-Goes with: Mr. Scott playtest Dec 3 (no visible splatter; Wildfire "pretty bleh")
-
-Why: Mega Splatter should look like one huge glob bursting over a crowd. Wildfire Foam should look like foam that catches fire: coat first, then flames burst out. That is a small rule change for Wildfire: the burn starts 2 seconds after a creature is first coated, instead of right away. Claude ran this in the Lab on Skyreach Bridge Normal and Hard: every number matched today's (the robot rarely picks Wildfire), so no balance change is needed.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-75: give Mega Splatter a big splat and make Wildfire Foam burst into flame 2 seconds after it coats a creature. Do only this task. S-74 must be done first.
-
-Files to change: src/game/CanvasBattleEngine.ts (foam projectile drawing and hit, the foam timer, drawCreatureSprite foam drawing), src/balance/sim.ts (the Wildfire burn start only), src/data/level1.ts (Wildfire desc only), src/data/ellSpanish.ts (Wildfire Spanish desc only), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every number in DEFENDERS.foam, the slow, maxHits, foam length, Mega Splatter's rules, src/balance/bot.ts, every other defender and creature, waves and balance, words, speech, audio clips, the tutorial, the victory finish, save data.
-
-1. Mega Splatter (foam specialty b), look only:
-   a. Its flying glob is twice the size of the normal glob (core 16 px, glow 40 px) and wobbles as it flies.
-   b. On landing: one big splat on the ground (the S-74 foamSplats list) with radius equal to the full splash radius and 12 lobes, plus 8 thin streaks flung outward from the center. Screen shake 3. Play sound.sfx('cannon', 80).
-   c. For each creature it coats, a foam droplet flies in a short arc from the landing point to that creature over 0.25 seconds. The foam rules still apply at the moment of landing, as now; the droplets are only the look. Skip the droplets in Reduced Motion.
-2. Wildfire Foam (foam specialty a), rule change in BOTH the engine and sim.ts, exactly the same:
-   a. Use foamAge (S-74) in sim.ts too: it counts up while foamTimer is above 0 and goes back to 0 when foamTimer reaches 0. A new foam hit refreshes foamTimer but does not reset foamAge.
-   b. The burn (burnDps damage each second) applies only while foamTimer is above 0 AND foamAge is 2.0 seconds or more. burnDps stays 10.
-   c. The glob's own hit stays damage type 'fire', so a Crag Troll still stops healing as soon as it is hit. Do not change that.
-3. Wildfire look in drawCreatureSprite:
-   a. Before it lights (foamAge under 2.0): the normal cream coat from S-74 with a faint orange glow and 2 thin smoke wisps rising, so the student sees it is about to catch.
-   b. The moment it lights (foamAge crosses 2.0): a flame burst on the creature, spawnExplosion at the middle of its body, size 40, 'fire', shake 0, plus a quick orange ring.
-   c. While burning: the coat turns dark orange (draw the S-74 skin again tinted '#c2410c' at alpha 0.5), 4 to 5 flames rise from the cap, each 0.35 to 0.6 x drawH tall, flickering, with embers rising. This replaces the small flames from S-70.
-   d. Reduced Motion: still show the tint and still flames, no flicker, embers or smoke.
-4. New Wildfire text. level1.ts desc: "The foam bursts into flame 2 seconds after it lands. Burning creatures take damage, and fire stops healing." ellSpanish.ts: "La espuma estalla en llamas 2 segundos después de caer. Las criaturas en llamas reciben daño, y el fuego detiene la curación."
-5. In BUILD.md, Mr. Scott's decisions, add: "Wildfire Foam (S-75): foam bursts into flame 2 seconds after it first coats a creature; the burn waits for that, the glob's own hit still stops Regen at once. Mega Splatter shows one big splat with droplets flying to each coated creature. Claude's Lab check: no balance change."
-6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-75: Mega Splatter splat; Wildfire Foam bursts into flame after 2 seconds."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Mega Splatter: one huge glob, a big splat on the road, foam droplets flying onto the crowd.
-3. Wildfire Foam: creatures look coated and smoking, then about 2 seconds later burst into flames and keep burning while coated.
-4. A Crag Troll hit by Wildfire stops showing green healing sparks right away.
-5. Synced to GitHub (end of batch).
-
-CLAUDE TESTS AFTER: engine and sim foamAge and burn start match line for line; s69_71.py Wildfire timeline (no burn damage before 2.0 s, burn after; troll regen stops at hit); Mega Splatter still coats 12 of 15; Lab W3-L3 rows match docs/balance-sweeps/2026-12-03-rail-foam.md; screenshots before and after ignition.
-
----
-
-## S-76: Rail Turret trial on Skyreach Bridge Expert (pierce weakens, each extra Rail costs more)
-
-Status: cancelled (replaced by S-79, Rail field limit 3; Mr. Scott Dec 4)
-Goes with: Mr. Scott playtest Dec 3 (Rail stack "massacres everything" on Expert); docs/balance-sweeps/2026-12-03-rail-foam.md
-
-Why: Claude tested a Rail wall on the Lab robot before changing anything. With today's numbers, six Piercing Rails and nothing else win Skyreach Bridge Expert every time. The piercing is the whole trick: with no pierce, the same wall loses by Wave 4. A higher price alone does not stop it (even 80 more per Rail, the wall still wins every time). Both ideas together do. This is a trial on Skyreach Bridge Expert only, because the whole game leans on the Piercing Rail: making the change everywhere dropped every Expert level with Rails far below target, and World 3 Level 1 Expert became unwinnable. If it feels right, Claude retunes it for every Expert level later.
-
-Lab results (8 rolls, Expert): today, Rail wall wins 100% keeping 63% of the Anchor; best plan 100% wins, 100% Anchor; random plans 26%. With this prompt (health 0.34): Rail wall wins 88% but keeps only 25% of the Anchor; best plan (3 to 4 Rails mixed with other towers) wins 100% keeping 72% (the Expert reference is 100% and 78%); random plans 1%.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-76: on World 3 Level 3 (Skyreach Bridge) Expert only, make Piercing Rail hits weaken as they pass through creatures and make each extra Rail Turret cost more. Do only this task.
-
-Files to change: src/data/level1.ts (LevelConfig, W3_LEVEL3, a new helper), src/game/CanvasBattleEngine.ts (Rail firing, building, the snapshot), src/App.tsx (bottom bar and Loadout prices), src/balance/sim.ts and src/balance/bot.ts (the same rules, so the Balance Lab matches the game), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: DEFENDERS.rail numbers, every other level and difficulty (they must play exactly as now), every other defender and creature, W3_LEVEL3 waves and its easy, normal and hard balance, words, speech, audio, the tutorial, the victory finish, save data, EXPERT_CEILING.
-
-1. In LevelConfig add an optional setting:
-   railRules?: Partial<Record<DifficultyId, { pierceFalloff: number; extraCostPerRail: number }>>;
-   In W3_LEVEL3 add: railRules: { expert: { pierceFalloff: 0.6, extraCostPerRail: 50 } },
-   and change W3_LEVEL3 balance expert from 0.35 to 0.34. Easy, normal and hard stay 0.34, 0.49, 0.31.
-2. Add a helper in level1.ts, used by the engine, sim.ts and bot.ts:
-   getDefenderBuildCost(level, difficulty, type, railsOnField) returns DEFENDERS[type].cost, except for 'rail' when level.railRules?.[difficulty] exists: DEFENDERS.rail.cost + extraCostPerRail x railsOnField (railsOnField = Rail Turrets already on the field). So on Skyreach Bridge Expert the first Rail costs 135, the second 185, the third 235. Selling a Rail lowers the next price again.
-3. Building (engine): every place that checks or charges cfg.cost for a build uses the helper. The extra cost goes into def.spent, so selling refunds 70% of what was paid. The build toast reads: "Rail Turret (185 crystals). On Expert here, each extra Rail costs 50 more." Upgrade and specialty prices do not change.
-4. Prices on screen: add the current build price for each defender to the battle snapshot, and have the bottom bar and the Loadout in App.tsx show that price (and use it for the can-afford check) instead of def.cost.
-5. Pierce (engine and sim.ts, the same): in Rail firing, today the first creature takes full damage and every creature after it takes 85%. When level.railRules?.[difficulty] exists, creature number k after the first (k = 1, 2, 3) takes Math.round(baseDmg x pierceFalloff^k): Piercing Rail 62, then 37, 22, 13. Without railRules, keep 85% exactly as now. Look: the hit flash on each later creature is smaller by the same factor, so the student can see the shot weakening.
-6. Balance Lab: sim.ts charges builds with the helper. bot.ts uses the helper wherever it estimates what a plan can afford, counting Rails already planned.
-7. In BUILD.md, Mr. Scott's decisions, add: "Rail trial (S-76, Claude, Dec 3): on Skyreach Bridge Expert only, Piercing Rail hits weaken 40% per creature (62, 37, 22, 13) and each extra Rail Turret costs 50 more crystals. Expert balance 0.34. Lab (8 rolls): Rail wall wins 88% keeping 25% Anchor; best plan 100% wins, 72% Anchor; random plans 1%. Mr. Scott and his son judge it by playing. Do not spread it to other levels without Claude."
-8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-76: Rail trial on Skyreach Bridge Expert (pierce weakens, each extra Rail costs 50 more)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Skyreach Bridge Expert: the Rail button shows 135, then 185 after one Rail is placed, 235 after two. Selling one brings the price back down.
-3. Skyreach Bridge Normal, and Stonewatch Pass Expert: Rail always shows 135.
-4. A Piercing Rail shot shows smaller hit flashes on the creatures behind the first.
-5. Balance Lab, seed 101: only the Skyreach Bridge Expert row changes; every other row matches its last run.
-6. Synced to GitHub (end of batch).
-
-CLAUDE TESTS AFTER: diff touches only the listed files; allcells.ts on every level (all rows except W3-L3 Expert identical to Test 43); diag2.ts W3-L3 Expert 0.34 over 8 rolls matches docs/balance-sweeps/2026-12-03-rail-foam.md; rail_stack.ts wall plans in the real build; headless price check on the bottom bar and Loadout at both sizes, Spanish on and off; Mr. Scott and his son play Expert.
-
----
-
-## S-73: Skyreach Bridge gets its own waves and balance (Rime Hounds and Spire Wyverns join the fight)
-
-Status: tested (Test 43, passed)
-Goes with: CHECKLIST W3-L3; Test 42; docs/balance-sweeps/2026-12-03-w3l3-s73.md
-
-Why: Skyreach Bridge still borrows the Stonewatch Pass waves, so the new creatures never appear. This list follows the wave design rules: a lone Rime Hound scouts Wave 1, a lone Spire Wyvern scouts Wave 2, small hound packs from Wave 2 on, weight in Waves 5 and 6, and a Rime Hound rush closes Wave 7. Cinder Imps and Splitters are out (the hounds are this level's fast creature). Claude tested it on the Lab robot over 8 rolls with S-72 in place; all four difficulties land on target.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-73: give World 3 Level 3 (Skyreach Bridge) its own waves and balance numbers. Do only this task. S-72 must be done first.
-
-Files to change: src/data/level1.ts (W3_LEVEL3 only: waves and balance), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: W3_LEVEL2 and every other level, W3_LEVEL3 words, runes, map, defenders, startCrystals (stays 520), countScale (stays normal 0.77), every creature and defender, the Balance Lab code, speech, audio, the tutorial, the victory finish, save data, EXPERT_CEILING.
-
-1. In W3_LEVEL3, set its own balance (instead of the one copied from W3_LEVEL2):
-   balance: { easy: 0.34, normal: 0.49, hard: 0.31, expert: 0.35 },
-2. In W3_LEVEL3, set its own waves (instead of the ones copied from W3_LEVEL2). No wavesByDifficulty. Exactly:
-   waves: [
-     { hp: 1.12, groups: [ { type: 'shieldbearer', count: 4, gap: 2.7 }, { type: 'galewraith', count: 4, gap: 2.1, delay: 3.5 }, { type: 'rimehound', count: 1, gap: 1, delay: 9 } ] },
-     { hp: 1.3, groups: [ { type: 'galewraith', count: 6, gap: 1.75 }, { type: 'shrieker', count: 3, gap: 1.85, delay: 3 }, { type: 'shieldbearer', count: 4, gap: 2.4, delay: 6.5 }, { type: 'wyvern', count: 1, gap: 1, delay: 10 }, { type: 'rimehound', count: 4, gap: 0.8, delay: 13 } ] },
-     { hp: 1.5, groups: [ { type: 'galewraith', count: 7, gap: 1.5 }, { type: 'weaver', count: 4, gap: 3, delay: 2.5 }, { type: 'wyvern', count: 3, gap: 2.2, delay: 5.5 }, { type: 'cragtroll', count: 2, gap: 3, delay: 8 }, { type: 'rimehound', count: 5, gap: 0.7, delay: 11 } ] },
-     { hp: 1.74, groups: [ { type: 'shieldbearer', count: 6, gap: 1.95 }, { type: 'shellback', count: 2, gap: 2.6, delay: 2.5 }, { type: 'galewraith', count: 8, gap: 1.35, delay: 4.5 }, { type: 'wyvern', count: 4, gap: 1.9, delay: 7 }, { type: 'shrieker', count: 4, gap: 1.4, delay: 9 }, { type: 'rimehound', count: 6, gap: 0.6, delay: 12 } ] },
-     { hp: 2.0, groups: [ { type: 'galewraith', count: 9, gap: 1.2 }, { type: 'shellback', count: 3, gap: 2.4, delay: 2.2 }, { type: 'cragtroll', count: 3, gap: 2.6, delay: 5 }, { type: 'weaver', count: 4, gap: 2.5, delay: 7.5 }, { type: 'wyvern', count: 5, gap: 1.7, delay: 9.5 }, { type: 'rimehound', count: 8, gap: 0.55, delay: 12 }, { type: 'brute', count: 3, gap: 2.8, delay: 14 } ] },
-     { hp: 2.28, groups: [ { type: 'galewraith', count: 10, gap: 1.1 }, { type: 'shieldbearer', count: 7, gap: 1.7, delay: 2 }, { type: 'shellback', count: 4, gap: 2.2, delay: 4.5 }, { type: 'wyvern', count: 6, gap: 1.5, delay: 7 }, { type: 'shrieker', count: 5, gap: 1.2, delay: 9 }, { type: 'cragtroll', count: 3, gap: 2.2, delay: 11.5 }, { type: 'rimehound', count: 10, gap: 0.5, delay: 14.5 } ] },
-     { hp: 2.55, groups: [ { type: 'galewraith', count: 10, gap: 1 }, { type: 'shellback', count: 5, gap: 2, delay: 2 }, { type: 'shieldbearer', count: 7, gap: 1.6, delay: 4 }, { type: 'weaver', count: 5, gap: 2.1, delay: 6.5 }, { type: 'wyvern', count: 7, gap: 1.4, delay: 8.5 }, { type: 'brute', count: 4, gap: 2.35, delay: 11 }, { type: 'rimehound', count: 8, gap: 0.7, delay: 20 } ] },
-   ],
-   W3_LEVEL2 must keep its own waves and balance exactly as they are now.
-3. The Intel button in Skyreach Bridge should now list the Rime Hound and the Spire Wyvern (it lists the creatures in the level's waves). Their card text is already in src/data/intel.ts from S-71; do not change it. Every word on both cards must play in Leda's voice when tapped. If a word has no clip, record it in Leda's voice and run npm run check:audio (0 problem clips).
-4. In BUILD.md, Mr. Scott's decisions, add: "Skyreach Bridge (W3-L3) has its own waves (S-73): Rime Hound scout in Wave 1, Spire Wyvern scout in Wave 2, hound packs from Wave 2, a Rime Hound rush closes Wave 7; no Cinder Imps or Splitters. Balance easy 0.34, normal 0.49, hard 0.31, expert 0.35 (Claude, Lab robot, 8 rolls). Do not change without Claude."
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-73: Skyreach Bridge has its own waves and balance; Rime Hounds and Spire Wyverns in the fight."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Skyreach Bridge on Normal: one fast icy hound runs alone near the end of Wave 1; one Spire Wyvern flies alone in Wave 2; Stonewatch Pass still plays its own waves (a lone Crag Troll in its Wave 1).
-3. A Frost Totem shows "Frostproof!" once when a hound walks through it, and the hound does not slow; Fire Foam slows it.
-4. Intel in Skyreach Bridge shows Rime Hound and Spire Wyvern cards, and tapped words play in Leda's voice.
-5. Balance Lab, seed 101, Skyreach Bridge row: random plans win about Easy 92, Normal 61, Hard 54, Expert 22 (Hard is a lucky roll, Normal a slightly unlucky one; the 8-roll averages are 91, 65, 46, 26). Every other row matches its last run.
-6. Synced to GitHub (end of batch).
-
-CLAUDE TESTS AFTER: diff touches only W3_LEVEL3 waves and balance; W3_LEVEL2 unchanged; allcells.ts on every level (all other rows identical to Test 42); diag2.ts on W3-L3 over 8 rolls matches docs/balance-sweeps/2026-12-03-w3l3-s73.md; headless Wave 1 and 2 scout timing; s71_intel.py taps every word on both new cards; Mr. Scott plays it once on Normal.
-
----
-
-## S-72: Lab robot: the "fast pack" rule is for frostproof creatures only
-
-Status: tested (Test 43, passed)
-Goes with: Test 42 problem 1
-
-Why: S-71 taught the Lab robot to answer fast packs (speed 2.0 or more) with Fire Foam, a Golem or a Tesla Spire. Claude's prompt set that line at speed 2.0, which also catches Wisps, Bats and Cinder Imps. So the robot now builds differently in every World 1 to World 3 level, and its numbers drifted far from the tuned ones (for example World 1 Level 2 Normal: random plans 66% to 52%, best plan 100% to 70%). The game itself did not change; only the robot's measuring did. Claude tried this fix on a copy: all 48 older rows match the old robot exactly again.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-72: in the Balance Lab robot, the fast-pack rule from S-71 applies only to frostproof creatures (the Rime Hound). Do only this task.
-
-Files to change: src/balance/bot.ts only (two lines), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every other line of bot.ts, sim.ts, the game engine, every level, creature and defender, words, speech, audio, save data, EXPERT_CEILING.
-
-1. In analyzeWaveThreats in src/balance/bot.ts, change
-     if (cfg.speed >= 2.0) {
-   to
-     if (cfg.speed >= 2.0 && cfg.frostproof) {
-2. In getTowerEffectiveness in src/balance/bot.ts, change
-     if (cfg.speed >= 2.0 && (type === 'foam' || type === 'golem' || type === 'tesla')) eff *= 1.35;
-   to
-     if (cfg.speed >= 2.0 && cfg.frostproof && (type === 'foam' || type === 'golem' || type === 'tesla')) eff *= 1.35;
-   Change nothing else.
-3. In BUILD.md, Mr. Scott's decisions, add: "The Lab robot's fast-pack answer (Fire Foam, Golem, Tesla) applies only to fast frostproof creatures, so World 1 to World 3 Level 2 Lab numbers match their tuning (S-72)."
-4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-72: Lab fast-pack rule limited to frostproof creatures; older Lab rows back to their tuned values."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. The game plays exactly as before (the Lab robot is the only thing changed).
-3. Balance Lab, seed 101: World 1 Level 2 Normal shows random plans 66% and 100W/99A again.
-
-CLAUDE TESTS AFTER: diff is the two lines; allcells.ts on every level matches the pre-S-71 robot exactly (Test 42 table).
-
----
-
-## S-71: Rime Hound and Spire Wyvern (new creatures for Skyreach Bridge)
-
-Status: tested (passed, Test 42; robot fast-pack rule fixed in S-72)
-Goes with: docs/WORLD3-PLAN.md (Skyreach Bridge)
-
-Why: Skyreach Bridge gets two new creatures that need a mix of defenders. Rime Hounds run in fast packs and shrug off ice, so the Frost Totem stops working on them and the new Fire Foam Tower earns its place. The Spire Wyvern flies over the bridges, so foam and trail defenders cannot touch it. This prompt adds them to the game and the Lab with Intel cards. They do not go into any wave yet; S-72 does that after Claude tests the waves on the Lab robot.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-71: add two new creatures, the Rime Hound and the Spire Wyvern. Do only this task. Do not put them in any wave yet.
-
-Files to change: src/data/level1.ts (CreatureType, CreatureDef, CREATURES), src/game/CanvasBattleEngine.ts (the frostproof rule, drawing), src/balance/sim.ts and src/balance/bot.ts (same rules), src/game/sprites.ts (two new sprites), two new sprite images in src/assets/images, src/data/intel.ts (two cards), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every existing creature and defender, every level's waves and balance numbers, words, speech, the tutorial, the victory finish, save data, EXPERT_CEILING.
-
-1. Add to CreatureDef an optional field frostproof?: boolean.
-2. Frostproof rule (engine and sim.ts, same code). A frostproof creature is never slowed or frozen by:
-   - the Frost Totem ring (all levels, Glacier Totem and Blizzard Totem). Blizzard Totem's damage still hurts it.
-   - the Glacier Totem's freeze (freezeEvery).
-   - the Time Freeze hero power (it keeps running while others are frozen).
-   Every other slow still works on it: Fire Foam, Spike Pit slow, Gravity Snare, Gravity Well.
-   Look: no frost tint on a frostproof creature inside a Frost ring. The first time one walks into a Frost ring in a battle, show floating text "Frostproof!" over it once.
-3. Rime Hound: id 'rimehound', name "Rime Hound", hp 80, speed 2.4, anchor 1, shards 3, hit 8, size 0.9, frostproof true.
-   Sprite: a lean wolf-like hound with pale blue frost-crusted fur, icicle spikes along its back and glowing cyan eyes, hand-inked, 1:1 on pure white, facing the same way as the other walking creatures. Under 120 KB.
-4. Spire Wyvern: id 'wyvern', name "Spire Wyvern", hp 150, speed 1.35, anchor 2, shards 6, hit 14, size 1.15, flying true, armor 0.3, gravityResist 0.6.
-   Sprite: a lean gray-silver wyvern with leathery wings, stone-colored scales and purple rift light in its wing veins, hand-inked, 1:1 on pure white, same facing as the other fliers. Under 120 KB.
-5. Intel cards in src/data/intel.ts (exact text):
-   rimehound:
-     does: "Rime Hounds run in fast packs. Ice cannot slow them, so a Frost Totem and Time Freeze do nothing to them."
-     beats: "Sticky foam still slows them down. A Golem can block the pack, and a Tesla Spire can zap the whole group."
-     esDoes: "Los Rime Hounds corren en grupos rápidos. El hielo no los frena, así que un Frost Totem y Time Freeze no les hacen nada."
-     esBeats: "La espuma pegajosa sí los frena. Un Golem puede bloquear al grupo, y una Tesla Spire puede electrocutar a todos."
-   wyvern:
-     does: "The Spire Wyvern flies over the bridges, so foam, spikes and Golems cannot touch it. Its scales block some damage."
-     beats: "Archers, Tesla Spires and Rail Turrets can hit it in the air, so mix them in with your foam."
-     esDoes: "El Spire Wyvern vuela sobre los puentes, así que la espuma, los pinchos y los Golems no lo tocan. Sus escamas bloquean algo de daño."
-     esBeats: "Los Archers, las Tesla Spires y las Rail Turrets pueden darle en el aire, así que combínalos con tu espuma."
-   World 3 cards use tap-a-word audio. Every word on these cards must play in Leda's voice when tapped. If a word has no clip yet, record it in Leda's voice and run npm run check:audio (0 problem clips).
-6. Balance Lab: sim.ts applies the frostproof rule exactly like the game. In bot.ts the counter-aware buyer does not count the Frost Totem as a slow for a level whose creatures are mostly frostproof, and treats Fire Foam, Golem and Tesla as counters for fast packs (speed 2.0 or more). Fliers already need Archer, Tesla or Rail; keep that rule.
-7. In BUILD.md, Mr. Scott's decisions, add: "Rime Hound (fast packs, frostproof: Frost Totem, Glacier freeze and Time Freeze do not slow it; foam, spikes and gravity still do) and Spire Wyvern (flier, armor 0.3) are Skyreach Bridge's new creatures (S-71). Starting numbers; Claude tunes them and places them in waves (S-72)."
-8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-71: Rime Hound and Spire Wyvern added (not in waves yet)."
-9. This prompt adds art and audio: remind Mr. Scott to sync now.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass, and npm run check:audio shows 0 problem clips.
-2. No level's waves changed: every level plays exactly as before.
-3. In Teacher Mode, the Intel card text is correct for both creatures, and every word on the cards plays in Leda's voice when tapped.
-4. Both sprites show on a clean background (no white box).
-5. Synced to GitHub.
-
-CLAUDE TESTS AFTER: diff touches only the listed files; headless on Skyreach Bridge: force-spawn Rime Hounds into a Frost ring, a Glacier freeze and Time Freeze (no slow, "Frostproof!" once), then into foam and a Spike Pit (slowed); Spire Wyvern never targeted by Foam, Spike, Golem or Acid; game and Lab sim match on one fixed setup; card word clips; then design the S-72 waves on the Lab robot over 8 rolls.
-
----
-
-## S-70: Fire Foam Tower (new defender for Skyreach Bridge)
-
-Status: tested (passed, Test 42)
-Goes with: docs/WORLD3-PLAN.md (Skyreach Bridge), Mr. Scott's tower idea (Nov 29)
-
-Why: Mr. Scott's own tower idea. It sprays sticky foam that keeps slowing creatures after they walk away, which the Frost Totem cannot do. The Rime Hounds in S-71 shrug off ice, so the foam becomes the student's main slow in this level. Upgrades make the foam last longer; one specialty sets it on fire, the other splatters a whole crowd.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-70: add a new defender, the Fire Foam Tower, unlocked in World 3 Level 3 (Skyreach Bridge). Do only this task.
-
-Files to change: src/data/level1.ts (DefenderType, DEFENDERS, ALL_DEFENDER_ORDER, W3_LEVEL3.defenders), src/game/CanvasBattleEngine.ts (firing, the foam timer, drawing), src/balance/sim.ts and src/balance/bot.ts (the same rules, so the Balance Lab matches the game), src/game/sprites.ts (new sprite), one new sprite image in src/assets/images, src/data/ellSpanish.ts (Spanish name and descriptions), BattleHUD.tsx only if a defender list there needs the new type, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every other defender and creature, every level's waves and balance numbers, World 3 Levels 1 and 2 and every earlier level, words, speech, audio clips, the tutorial, the victory finish, save data, EXPERT_CEILING.
-
-1. Add DefenderType 'foam', named "Fire Foam Tower", shortName "Foam", kind 'tower'. Add it to the end of ALL_DEFENDER_ORDER.
-   desc: "Sprays sticky foam that keeps slowing creatures even after they walk away. Ground creatures only."
-2. Numbers (starting numbers; Claude retunes them after testing):
-   - cost 105, up [70, 110]
-   - Level 1: dmg 4, range 5.4, rate 0.9, splash 1.5, maxHits 3, foam 2.5, slow 0.45
-   - Level 2: dmg 5, range 5.8, rate 0.95, splash 1.6, maxHits 3, foam 3.0, slow 0.48
-   - Level 3: dmg 6, range 6.2, rate 1.0, splash 1.7, maxHits 4, foam 3.5, slow 0.5
-   - Specialty a, "Wildfire Foam", cost 170: dmg 6, range 6.4, rate 1.0, splash 1.8, maxHits 4, foam 3.5, slow 0.5, burnDps 10. desc: "The foam catches fire. Foamed creatures burn, and burning stops healing."
-   - Specialty b, "Mega Splatter", cost 170: dmg 5, range 6.6, rate 0.55, splash 3.2, maxHits 12, foam 3.5, slow 0.5. desc: "One huge glob coats a whole crowd in foam."
-3. How it fires: like the Acid Sprayer's lobbed glob (copy that code path), with these differences:
-   - It never targets flying creatures.
-   - Damage type 'physical'. Wildfire Foam's damage type is 'fire' (so it sets burnTimer and stops Regen, like the Ember Cannon).
-   - It hits at most maxHits creatures in the splash, the ones nearest the landing point.
-   - Add a new creature timer, foamTimer (in CreatureRuntime in the engine and in sim.ts). Every creature hit gets foamTimer = foam seconds, times (1 - slowResist x 0.5).
-   - While foamTimer is above 0 the creature is slowed: slowMult is at most 1 - slow x (1 - slowResist), the same formula the Frost Totem uses. Count foamTimer down every frame. A stronger slow from another defender still wins, the same as today.
-   - Wildfire Foam only: while foamTimer is above 0 the creature takes burnDps fire damage per second (damage type 'fire', so burnTimer stays set).
-   - Look: a white-orange foam glob and a foam splash. A foamed creature shows white foam blobs on it while foamTimer is above 0, with small flames for Wildfire Foam. No extra effect in Focus Mode or Reduced Motion beyond the blobs.
-4. Sprite: a 1:1 hand-inked sprite on a pure white background, matching the other World 3 towers: a stout brass and stone tower with a wide nozzle on top, a glass tank of glowing orange foam, and small vents. Under 120 KB. Same sprite for all levels of the tower, the way the other towers do.
-5. Unlock: add 'foam' to the end of W3_LEVEL3.defenders. No other level gets it yet.
-6. Spanish (ellSpanish.ts): nameEs "Torre de Espuma de Fuego", descEs "Rocía espuma pegajosa que sigue frenando a las criaturas aunque se alejen. Solo criaturas de tierra." Specialty a: "Espuma Incendiaria", "La espuma se prende fuego. Las criaturas con espuma se queman, y el fuego detiene la curación." Specialty b: "Mega Salpicadura", "Una bola enorme cubre de espuma a todo un grupo."
-7. Balance Lab: sim.ts plays the Fire Foam Tower exactly like the game (same targeting, maxHits, foamTimer, slow, Wildfire burn, no fliers). In bot.ts, random plans may pick it whenever the level offers it. The counter-aware buyer treats it as a slow (like Frost) and Wildfire Foam as a counter for regen creatures (like Ember and Acid).
-8. In BUILD.md, Mr. Scott's decisions, add: "Fire Foam Tower (S-70): Mr. Scott's tower idea, World 3 Level 3's new defender. Sticky foam slows ground creatures and lasts 2.5 to 3.5 seconds after a hit; Wildfire Foam burns and stops Regen; Mega Splatter coats up to 12. Starting numbers; Claude tunes them."
-9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-70: Fire Foam Tower added to Skyreach Bridge."
-10. This prompt adds art: remind Mr. Scott to sync now.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Skyreach Bridge shows the Fire Foam Tower in the Loadout; Stonewatch Pass and earlier levels do not.
-3. It shoots foam at ground creatures only. Creatures it hits show foam and stay slow for a couple of seconds after they leave its range.
-4. Wildfire Foam makes foamed creatures burn; a Crag Troll stops showing green healing sparks while foamed.
-5. Mega Splatter coats a big group with one shot.
-6. Spanish captions show the Spanish name and description.
-7. Synced to GitHub.
-
-CLAUDE TESTS AFTER: diff touches only the listed files; headless on Skyreach Bridge: place a Foam Tower, force-spawn ground creatures and a flier, check no shots at fliers, maxHits, foamTimer length with and without slowResist, slow lasting after leaving range, Wildfire burn and burnTimer against a Crag Troll, Mega Splatter count; game and Lab sim match on one fixed wave; sprite size and keying; Spanish text.
-
----
-
-## S-69: Skyreach Bridge gets its own map (three spires, two rope bridges)
-
-Status: tested (passed, Test 42)
-Goes with: docs/WORLD3-PLAN.md (Skyreach Bridge), Mr. Scott (Dec 2: no reused maps)
-
-Why: World 3 Level 3 borrows the Stonewatch Pass map. This prompt gives it its own map only. Waves, creatures and balance stay borrowed for now; the new defender (S-70), creatures (S-71) and waves (S-72) come next.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-69: give World 3 Level 3 (Skyreach Bridge) its own battlefield map. Do only this task.
-
-Files to change: src/data/level1.ts (W3_LEVEL3 map fields only), src/game/sprites.ts (the 'w3-l3' map entry only), one new image in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: W3_LEVEL1, W3_LEVEL2 and their maps, every other level, W3_LEVEL3 words, runes, waves, balance, defender list, cutscenes and locks, every creature and defender, speech, audio, the tutorial, the victory finish, save data, the Balance Lab code and EXPERT_CEILING.
-
-1. Make a new battlefield image: src/assets/images/map_w3_l3_skyreach_bridge_<id>.jpg, 1400 x 782, JPG, under 300 KB.
-   Style: the same World 3 look as the Dawnbreak Terrace and Stonewatch Pass maps (2.5D top-down hand-inked illustration, sunlit, pale cobblestone road the same width). This level is high above the clouds: three flat-topped stone spires with grass on top, rising out of a sea of white clouds. Open buildable grass on the spire tops, no painted tower pads.
-   Layout (positions are fractions of width and height, measured from the top left):
-   - Left spire (top roughly x 0.06 to 0.32, y 0.08 to 0.42). The purple rift swirls inside a broken stone arch near its top left (about 0.12, 0.16). The road leaves the arch, curves across the spire top and reaches its right edge (about 0.31, 0.34).
-   - First rope-and-plank bridge: from (0.31, 0.34) down and right across the clouds to the center spire (about 0.43, 0.42).
-   - Center spire, the biggest (top roughly x 0.42 to 0.70, y 0.28 to 0.66). The road makes a wide loop around it: it arrives at the upper left (about 0.44, 0.40), runs right across the top (about y 0.34), down the right side (about x 0.66), and back left along the bottom (about y 0.60) to the lower left of the spire (about 0.47, 0.62). The open grass inside the loop is wide enough for several towers.
-   - Second rope-and-plank bridge: from (0.47, 0.62) down and slightly left across the clouds to the lower spire (about 0.42, 0.72).
-   - Lower spire (top roughly x 0.32 to 0.56, y 0.70 to 0.95). The road ends at the Rift Anchor (tall carved dark stone obelisk with a glowing cyan runic orb, on a round stone platform) at about (0.45, 0.85).
-   - Both bridges are narrow planks on ropes with clouds below. Nothing but clouds under and beside them.
-   - Keep the bottom-left corner (left 28 percent, bottom 18 percent) clouds only, so the Rift Locks bar stays clear. Keep the right 12 percent of the image clouds or a distant spire, with nothing the student needs there.
-   - No text, labels or UI in the image.
-2. In src/game/sprites.ts point 'w3-l3' at the new image. 'w3-l2' stays on the Stonewatch Pass image.
-3. In W3_LEVEL3 (src/data/level1.ts) give the level its own map fields instead of copying W3_LEVEL2:
-   - pathUv: trace the center line of the painted road from the rift arch to the Anchor platform, 22 to 30 points, so creatures walk on the road and across both bridges.
-   - riftUv at the arch, campUv on the Anchor platform, wardenUv on open ground just right of the Anchor.
-   - riverUv: [].
-   - noBuildPolys: all the clouds around and between the spires, the spire cliff edges, the rift arch, and the clouds under both bridges. Label each one. Towers may go on all open grass on the three spire tops, including inside the center loop. Towers can never sit on a bridge.
-   - backdropImage: the new image.
-4. Trail defenders (Spike Pit, Golem, Gravity Snare) must snap to the road, including onto both bridges. The existing rule stays: no trail defenders in the first quarter of the trail.
-5. If src/balance/bot.ts has map-specific tower spots for 'w3-l3' (it should not), remove only that. Change nothing else in the Balance Lab.
-6. In BUILD.md, Mr. Scott's decisions, add: "Skyreach Bridge (W3-L3) map: three spires above the clouds joined by two rope bridges; the road loops around the center spire; bridges are trail only (S-69)."
-7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-69: Skyreach Bridge has its own three-spire map; waves and balance unchanged."
-8. This prompt adds art: remind Mr. Scott to sync now.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Skyreach Bridge shows the new spire map; Stonewatch Pass still shows its switchbacks.
-3. Creatures walk on the painted road the whole way, including across both bridges.
-4. Towers cannot go on the clouds or the bridges; they can go on all three spire tops and inside the center loop.
-5. A Spike Pit snaps onto a bridge.
-6. Nothing important sits under the Rift Locks bar in the bottom-left corner.
-7. Synced to GitHub.
-
-CLAUDE TESTS AFTER: diff touches only the listed files; overlay pathUv and noBuildPolys on the image (tools/studio-tests/overlay.py) at both sizes and check the road match; force-spawn creatures and watch them cross both bridges; try towers on every no-build area, both bridges and inside the loop; Spike Pit on each bridge; Lab run on W3-L3 (all four difficulties) to see where the borrowed waves land before S-72.
-
----
-
-## S-68: Speak mode checks the long u in cube, cute and use
-
-Status: tested (passed, Test 42)
-Goes with: Test 41 problem 1; S-65 Azure benchmark (Studio SESSION-LOG, Dec 3)
-
-Why: Azure sends the long u in cube, cute, mule, mute, fuse, fume, use and the runes pume, vune and hube as one combined sound, "ju". The game's vowel list has no "ju", so speak mode skips the vowel check for those words and passes anything Azure scores 40 or more. The S-65 benchmark proved it: "cub" passed for "cube" 4 out of 4 times. A student who drops the silent e still earns the word. Claude tried this one change on a copy of the Studio code: cub, cab and cut now miss, a correct cube still passes, and the 150 saved mic tries from World 1 and 2 score exactly the same.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-68: score Azure's combined "ju" sound as the vowel u, so speak mode checks the long u in cube, cute, mule, mute, fuse, fume, use, pume, vune and hube. Do only this task.
-
-Files to change: src/lib/speech.ts (scoreAzureWord only), BUILD.md (section 4 C only), docs/SESSION-LOG.md.
-Leave alone: every word list, the tap-only (noSpeak) list, PATTERN_RULES, audio, the engine, the Balance Lab, every other function in speech.ts.
-
-1. In scoreAzureWord, find this line:
-     const ph: Array<{ p: string; score: number; best?: Array<{ p: string; score: number }> }> = w.phonemes || [];
-   Replace it with:
-     // Azure sends long u after a y sound (cube, use) as one combined 'ju' sound. Score it as the vowel u.
-     const juToU = (q: string) => (q === 'ju' ? 'u' : q);
-     const ph: Array<{ p: string; score: number; best?: Array<{ p: string; score: number }> }> = (w.phonemes || []).map(
-       (q: any) => ({ ...q, p: juToU(q.p), best: Array.isArray(q.best) ? q.best.map((b: any) => ({ ...b, p: juToU(b.p) })) : q.best })
-     );
-   Change nothing else in speech.ts.
-
-2. Rerun the multi-voice Azure speech benchmark (BUILD.md section 4 B) on cube, cute, mule, mute, fuse, fume, use, pume, vune, hube, tube and rule read correctly, plus these swaps that must miss: cub for cube, cut for cute, mutt for mute, fuzz for fuse, up for use, hub for hube. List every result in the session log. If a correct reading now fails, or a swap still passes, stop and report it to Mr. Scott; do not change anything else to fix it.
-
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-68: Azure's combined ju sound is scored as long u; cub for cube now misses." In BUILD.md section 4 C, add to the Silent-E line: "Azure's combined 'ju' sound (cube, use) is scored as the vowel u."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass, and the session log lists the benchmark results with every swap missing.
-2. Speak mode in Skyreach Bridge: say "cube" clearly and it passes; say "cub" for cube and it misses.
-3. A World 1 short u word (like "cub" or "sun") still passes when read right.
-
-CLAUDE TESTS AFTER:
-- Diff touches only the listed files and only that line in speech.ts.
-- tools/studio-tests/s65_ju.mts: cube passes; cub, cab, cut and hub miss.
-- mic_replay.mts on all three fixtures in plain, grace and Spanish modes: same results as before S-68.
-- s64_speech.mts: all 24 cases as expected.
-
----
-
-## S-55: Victory finish (watch the last creature fall, earn stars, fade into the cutscene)
-
-Status: tested (passed, Test 36)
-Goes with: CHECKLIST victory finish (Mr. Scott, Nov 30)
-
-Why: when the last creature dies, the game jumps away in the same instant. The student never sees the battle end. Wanted: the last creature falls, a short celebration with stars, then a smooth fade into the victory cutscene.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-55: add a victory finish. Do only this task.
-
-Files to change: src/game/CanvasBattleEngine.ts, src/components/BattleHUD.tsx, src/App.tsx (wiring and the new phase only), src/components/CutscenePlayer.tsx (victory fade-in only), src/index.css, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: src/balance (the Balance Lab), level data, balance, waves, star thresholds, crystals, words, speech, audio files, cutscene art and narration, the tutorial, ResultsScreen, save data, and everything about losing.
-
-1. In CanvasBattleEngine.ts add a new phase 'victory'. Use it in two places in the wave completion check: (a) the Final Wave is cleared, (b) the last Bonus Surge wave is cleared. Bank the win, stars, anchor and wave bonus exactly as now, but do not show the milestone panel or call finishBattle yet.
-2. While the phase is 'victory': keep drawing and keep running effects (stepEffects) so the last death, explosions and sparks finish. Do not run stepSimulation. Clear projectiles still in the air. Clear the selected tower and build selection. Ignore battlefield clicks, hero powers, Send Wave, upgrade, sell and Start Bonus Surge. Set music to calm and play sfx('win') once (remove the second 'win' sound when the milestone panel opens). Add gold and cyan spawnBurst effects at the Anchor, except in Focus Mode or Reduced Motion.
-3. Run a victory hold timer of 1.5 real seconds (not affected by game speed; it waits while paused or while Settings is open).
-   - After the hold, if this was the Final Wave and the level has Bonus Surge waves: switch to phase 'milestone' (the existing panel).
-   - Otherwise (no Bonus Surge on this level, or the last Bonus wave was just cleared): stay in 'victory' and set a snapshot flag victoryReady = true.
-4. In BattleHUD.tsx, when phase is 'victory' and victoryReady is true, show a centered panel in the same style as the milestone panel:
-   - Three large stars. Earned stars pop in one at a time, 0.45 seconds apart, each with sfx('tap'). Stars not earned stay gray.
-   - Title: "Rift Sealed!" and, when Spanish captions are on, "¡Grieta sellada!" under it.
-   - One large button: "Continue" (Spanish captions on: "Continue · Continuar"). The panel waits for the button. No countdown.
-   - The stars shown are the same number the results screen will show.
-5. In the existing milestone panel, pop its earned stars in the same way.
-6. Fade out: pressing Continue, or "Seal the Rift & Finish Level" on the milestone panel, fades the battle screen to black over 0.6 seconds, then finishes the level the same way as now (finishBattle with a win). Block double presses. The victory cutscene then fades in from black over 0.6 seconds. The defeat cutscene is unchanged.
-7. If the Anchor falls (including during Bonus Surge), behave exactly as now: no victory finish.
-8. Reduced Motion or Focus Mode: no pop animation, no bursts, no fades. Stars appear at once. The 1.5 second hold stays.
-9. In BUILD.md, Mr. Scott's decisions, add: "Victory finish (Mr. Scott, Nov 30; Claude, S-55): after the last creature falls the battle holds 1.5 seconds, then shows stars, then fades into the victory cutscene when the student continues. No countdown."
-10. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-55: victory finish with a short hold, star celebration and fade into the victory cutscene."
-11. This is the only prompt in the batch: remind Mr. Scott to sync.
-
-Done when:
-- Lint and build pass.
-- Win a level with Bonus Surge (World 1 Level 1): you see the last creature die, about 1.5 seconds pass, then the milestone panel appears with stars popping in. "Seal the Rift & Finish Level" fades into the victory cutscene, then results with the same stars.
-- Choose Bonus Surge and clear all 3 waves: hold, star panel with Continue, fade, cutscene, results.
-- Win World 1 Level 5 (no Bonus Surge): hold, star panel with Continue, fade, cutscene, results.
-- Losing looks the same as before.
-- With Reduced Motion on, the stars and screens appear without animation.
-- Synced to GitHub.
-```
-
-CLAUDE TESTS AFTER: diff touches only the listed files; headless at 1366 x 768 and 1093 x 614, force a win with and without Bonus Surge and a finished Bonus Surge; screenshot the hold and both panels; check the win and stars save once; check a loss, Reduced Motion and the console. Mr. Scott checks by hand: sound and feel.
-
----
-
-## S-54: Tutorial ends with "keep reading" instead of forcing Wave 1
-
-Status: tested (passed, Test 35)
-Goes with: Mr. Scott's tutorial report (Dec 2), Test 33
-
-Why: World 1 Level 1 starts with 105 crystals. The tutorial has the student read 1 word (+12), build an Archer (60) and a Spike Pit (40), which leaves about 17. Step 10 then says the Archer can be made stronger, but an upgrade costs 145. Step 15 is the only way out and it forces Wave 1, so the student starts the first battle broke, with 7 words still left before the wave would normally come. Fix: step 10 says upgrades come later, and step 15 points at the Rune Forge, tells the student to keep reading, and ends the tutorial with a button. Wave 1 then comes the normal way (after the level's words, or when the student taps the wave button).
-
-```
-Task S-54: fix the end of the World 1 Level 1 tutorial. Do only this task.
-
-Files to change: src/data/tutorial.ts, src/components/SpotlightTutorial.tsx (button label only), public/assets/audio/tts-cache/Leda_tut_10.mp3, public/assets/audio/tts-cache/Leda_tut_15.mp3, docs/SESSION-LOG.md.
-Leave alone: steps 1 to 9 and 11 to 14, src/App.tsx tutorial advance logic, the engine (CanvasBattleEngine.ts), costs, startCrystals, balance, waves, words, speech, the Skip tutorial button, save data.
-
-1. In src/data/tutorial.ts, step tut-10: keep primaryTarget, secondaryTarget and advance ('popupThenNext'). Change the text to exactly:
-   en: "Tap your Archer Tower. Later, when you have more crystals, you can make it stronger here. You can also sell it to build somewhere else."
-   es: "Toca tu Torre de Arqueros. Más tarde, cuando tengas más cristales, puedes hacerla más fuerte aquí. También puedes venderla para construir en otro lugar."
-2. In src/data/tutorial.ts, step tut-15: change primaryTarget to { kind: 'dom', target: 'forge' } and advance to 'next'. Change the text to exactly:
-   en: "Keep reading to earn more crystals. The first wave comes after a few more words. You can also tap the wave button when you are ready."
-   es: "Sigue leyendo para ganar más cristales. La primera ola llega después de unas palabras más. También puedes tocar el botón de ola cuando estés listo."
-3. In src/components/SpotlightTutorial.tsx, on the last step only, the Next button reads "Got it" (Spanish caption mode: "Entendido"). Pressing it ends the tutorial the same way Next on the last step already does (completeTutorial). Do not change the button on other steps.
-4. Re-record Leda_tut_10.mp3 and Leda_tut_15.mp3 in Leda's voice with the new English text, the same way as the other tts-cache clips (64 kbps mono mp3), replacing the old files. No live TTS for these steps.
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-54: tutorial step 10 says upgrades come later; step 15 points at the Rune Forge and ends with Got it instead of forcing Wave 1."
-6. This prompt adds audio: remind Mr. Scott to sync now.
-
-Done when:
-- Lint and build pass.
-- Play World 1 Level 1 from the start (fresh save or Teacher Mode reset). Step 10 shows and speaks the new text. Step 15 spotlights the Rune Forge, shows the new text, and the voice matches it.
-- Tapping Got it closes the tutorial. No wave starts. The wave counter shows 7 words to go (8 minus the 1 tutorial word).
-- Reading 7 more words starts Wave 1 the normal way; tapping the wave button before that starts it early.
-- Skip tutorial still works at any step.
-- Synced to GitHub (Sync now).
-```
-
-CLAUDE TESTS AFTER: diff touches only the listed files; play the tutorial headless at 1366 x 768 and 1093 x 614 through Got it; check no wave starts and the counter reads 7; read words until Wave 1 starts; check both clips exist and are new.
-
----
-
-## S-53: Retune 8 balance numbers (random plans win on target)
-
-Status: tested (passed, Test 34)
-Goes with: CHECKLIST "Retune the 8 cells", Test 32, Test 31 problem 1
-
-Why: after S-52 the Lab shows the true random-plans numbers, and 8 cells were 10 or more points off their target. Health alone fixes all 8. Claude checked every new number on the Lab robot over 8 word rolls: random plans win lands within 3 points of target in every cell, and the best plan still wins 98 to 100%. No waves, countScale or other difficulties change.
-
-| Cell | Now | New | Random plans win, 8 rolls (target) | Lab W / A, 8 rolls |
-|---|---|---|---|---|
-| W1-L2 Normal | 0.95 | 0.87 | 65% (65) | 98W / 94A |
-| W1-L3 Normal | 0.75 | 0.81 | 64% (64) | 100W / 92A |
-| W1-L3 Hard | 0.65 | 0.59 | 48% (49) | 93W / 81A |
-| W1-L5 Normal | 0.70 | 0.74 | 65% (63) | 99W / 91A |
-| W2-L1 Hard | 0.50 | 0.45 | 48% (48) | 96W / 91A |
-| W2-L2 Hard | 0.35 | 0.39 | 49% (48) | 100W / 85A |
-| W2-L3 Normal | 0.50 | 0.57 | 61% (62) | 99W / 89A |
-| W2-L5 Hard | 0.30 | 0.33 | 49% (47) | 98W / 75A |
-
-```
-Task S-53: change eight balance numbers. Do only this task.
-
-Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every other number in each balance line, waves, wavesByDifficulty, countScale, creatures, defenders, costs, startCrystals, the Balance Lab code, words, speech, audio, the tutorial, save data.
-
-1. In src/data/level1.ts, change only these numbers in each level's balance line:
-   - level w1-l2: balance.normal 0.95 to 0.87. Keep easy 0.60, hard 0.63, expert 0.90.
-   - level w1-l3: balance.normal 0.75 to 0.81 and balance.hard 0.65 to 0.59. Keep easy 0.50, expert 0.72.
-   - level w1-l5: balance.normal 0.70 to 0.74. Keep easy 0.60, hard 0.48, expert 0.56.
-   - level w2-l1: balance.hard 0.50 to 0.45. Keep easy 0.50, normal 0.60, expert 0.57.
-   - level w2-l2: balance.hard 0.35 to 0.39. Keep easy 0.20, normal 0.45, expert 0.53.
-   - level w2-l3: balance.normal 0.50 to 0.57. Keep easy 0.45, hard 0.45, expert 0.56.
-   - level w2-l5: balance.hard 0.30 to 0.33. Keep easy 0.40, normal 0.56, expert 0.39, countScale normal 0.77.
-2. In BUILD.md, Mr. Scott's decisions, add this line at the end of the list:
-   "- Dec 2 retune (Claude, S-53, from the Lab after S-52): W1-L2 Normal 0.87; W1-L3 Normal 0.81 and Hard 0.59; W1-L5 Normal 0.74; W2-L1 Hard 0.45; W2-L2 Hard 0.39; W2-L3 Normal 0.57; W2-L5 Hard 0.33. These replace the older numbers for those cells. Do not change them without Claude."
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-53: retuned 8 balance numbers from the Balance Lab (W1-L2 Normal, W1-L3 Normal and Hard, W1-L5 Normal, W2-L1 Hard, W2-L2 Hard, W2-L3 Normal, W2-L5 Hard)."
-4. This is the only prompt in the batch: remind Mr. Scott to sync.
-
-Done when:
-- Lint and build pass. Only the eight numbers above changed in src/data/level1.ts.
-- Balance Lab, seed 101, all levels, Plays like Mr. Scott, target reader. Random plans win should read about:
-  W1-L2 Normal 66%, W1-L3 Normal 66%, W1-L3 Hard 49%, W1-L5 Normal 64%, W2-L1 Hard 52%, W2-L2 Hard 53%, W2-L3 Normal 60%, W2-L5 Hard 53%.
-  Lab W / A about: W1-L2 Normal 100/99, W1-L3 Normal 100/76, W1-L3 Hard 100/96, W1-L5 Normal 100/97, W2-L1 Hard 100/96, W2-L2 Hard 100/84, W2-L3 Normal 100/96, W2-L5 Hard 100/77.
-  Every other row the same as before (Test 31 seed 101 column).
-- Synced to GitHub.
-```
-
-CLAUDE TESTS AFTER: diff of level1.ts shows only the 8 numbers; BUILD.md line and log entry; full Lab run on seeds 101 and 202 (allcells.ts). Seed 101 is an unlucky roll for W1-L3 Normal Anchor (76A; 8-roll average 92A), so do not retune that from seed 101 alone.
-
----
-
-## S-52: Balance Lab: each random plan gets its own word roll
-
-Status: tested (passed Dec 2, 2c2f9bc: code identical to Claude's tested copy; seed 101 matches all 48 cells)
-Goes with: CHECKLIST "Lab fix" (Mr. Scott approved Dec 2), Test 30
-
-Why: the Lab plays all 200 random plans on one shared word roll. A lucky roll (an early Mega Forge) lets most plans win, an unlucky one sinks most of them, so "random plans win" swung from 27% to 79% on W1-L4 Hard depending on the seed, and the Lab's balance suggestions swung with it. Fix: each random plan also plays once on its own word roll, and only that result counts toward "random plans win". Ranking, refining, the best plan, the good plan and Anchor stay on the shared roll, so those numbers do not move at all. Claude tested the exact code: best plan and Anchor match in all 48 cells; random plans win now stays within a few points across Lab seeds (W1-L4 Hard 38 to 49, was 27 to 79). The Lab takes about a third longer.
-
-```
-Task S-52: in the Balance Lab, count each random plan's win on its own word roll. Do only this task.
-
-Files to change: src/balance/bot.ts, src/balance/labTypes.ts, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: src/balance/sim.ts, src/balance/labRunner.ts, the Lab screen, every level, wave list, balance number, creature, defender and cost, words, speech, audio, the tutorial, save data.
-
-1. In src/balance/bot.ts, inside runBalanceBot, in "Phase 1: Evaluate counter-aware random plans", find these lines:
-
-    const entry = evaluateGenes(genes, 'random', saveHeroPowers);
-    allEvaluated.push(entry.evalPlan);
-    if (entry.evalPlan.result.win) randomWins += 1;
-    candidates.push(entry);
-
-   Replace them with exactly:
-
-    const entry = evaluateGenes(genes, 'random', saveHeroPowers);
-    allEvaluated.push(entry.evalPlan);
-    // S-52: count this plan's win on its own word roll, so "random plans win"
-    // averages over 200 different rolls instead of one shared roll.
-    // Ranking and refining still use the shared roll above.
-    const ownRollSeed = ((seed * 2654435761 + (i + 1) * 2246822519 + 374761393) >>> 0) || i + 7;
-    const ownRollResult = runSimWithSeed(entry.evalPlan.plan, ownRollSeed, saveHeroPowers);
-    completedEvals += 1;
-    if (ownRollResult.win) randomWins += 1;
-    candidates.push(entry);
-
-   Do not change evaluateGenes, the shared roll (primarySimSeed), the order plans are made, or anything in Phase 2 or Phase 3.
-2. In the same function, in totalPlannedEvals, change "randomPlans +" to "randomPlans * 2 +" so the progress bar stays right.
-3. In src/balance/labTypes.ts, the results header has this text twice: "word-roll seeds per cell)". Change both to "word-roll seeds per cell; each random plan on its own word roll)".
-4. In BUILD.md, Mr. Scott's decisions, add: "The Balance Lab plays each random plan once on its own word roll and counts only that result for random plans win, so one lucky or unlucky roll cannot swing it. Ranking, the best plan, the good plan and Anchor stay on the shared roll. (Claude, Dec 2, S-52)"
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-52: Balance Lab counts each random plan on its own word roll."
-6. This is the only prompt in this batch: remind Mr. Scott to sync now.
-
-Done when:
-- Lint and build pass. The game plays the same (this touches only the Lab).
-- Balance Lab, seed 101, Plays like Mr. Scott: every W (wins) and A (Anchor) number is the same as before. Only "random plans win" changes. These rows should read about:
-  - W1-L4 Hard: random 38% (was 68%), 80%W / 75%A
-  - W1-L3 Hard: random 32% (was 49%), 100%W / 83%A
-  - W2-L3 Hard: random 38% (was 28%), 100%W / 64%A
-  - W2-L4 Normal: random 53% (was 73%), 100%W / 73%A
-- The results header says "each random plan on its own word roll".
-```
-
-CLAUDE TESTS AFTER: diff touches only the Phase 1 lines and totalPlannedEvals in bot.ts, the two header strings, BUILD.md and the log; tools/studio-tests/allcells.ts on the synced code matches the seed 101 grid in BALANCE-RESULTS.md (Test 30); then rerun 4 Lab seeds on two levels to confirm the spread stays small.
-
----
-
-## S-51: World 2 Expert: a fair Wave 1 (Levels 2 to 5)
-
-Status: tested (passed Dec 2, d4e3c23: synced code seed 101 matches every prediction)
-Goes with: CHECKLIST "Wave redesign", Expert W2-L2, W2-L3, W2-L4, W2-L5
-
-Why: on Expert in World 2, most Anchor loss came in Wave 1, when Cinder Imps (fastest ground creature) arrived before any plan could have towers ready. Every plan paid it, so health could not separate good plans from careless ones. On W2-L5 a heavy Wave 1 also wiped out the best plan on 1 reading roll in 5. Fix: each level's Expert list is its main waves with only Wave 1 changed, then health goes up. Claude's 8-roll checks: W2-L2 0.53 random 27% / Lab 98W/74A; W2-L3 0.56 29% / 99W/79A; W2-L4 0.39 25% / 100W/83A; W2-L5 0.39 28% / 99W/85A (targets about 26% random, Anchor 78 to 83%).
-
-```
-Task S-51: give four World 2 levels an Expert wave list that changes only Wave 1, and raise their Expert health. Do only this task. S-46 (wavesByDifficulty) is already built.
-
-Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every level's main waves list, Easy, Normal and Hard numbers, every other level, countScale, creatures, defenders, costs, the Balance Lab code, Intel cards, words, speech, audio, the tutorial, save data.
-
-1. In src/data/level1.ts, change these Expert balance numbers (keep easy, normal and hard as they are):
-   - W2_LEVEL2 (w2-l2): balance.expert 0.50 to 0.53
-   - W2_LEVEL3 (w2-l3): balance.expert 0.55 to 0.56
-   - W2_LEVEL4 (w2-l4): balance.expert 0.40 to 0.39
-   - W2_LEVEL5 (w2-l5): balance.expert 0.35 to 0.39
-2. In src/data/level1.ts, right above "export const LEVELS", add these lines exactly. Each Expert list is that level's main waves with a new Wave 1:
-
-// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
-W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
-  { hp: 1.0, groups: [
-    { type: 'shieldbearer', count: 5, gap: 3.1 },
-    { type: 'bat', count: 6, gap: 0.95, delay: 5 },
-  ] },
-  ...W2_LEVEL2.waves.slice(1),
-] };
-W2_LEVEL3.wavesByDifficulty = { ...W2_LEVEL3.wavesByDifficulty, expert: [
-  { hp: 1.0, groups: [
-    { type: 'shrieker', count: 6, gap: 2.3 },
-    { type: 'cinderimp', count: 5, gap: 0.78, delay: 10 },
-  ] },
-  ...W2_LEVEL3.waves.slice(1),
-] };
-W2_LEVEL4.wavesByDifficulty = { ...W2_LEVEL4.wavesByDifficulty, expert: [
-  { hp: 1.05, groups: [
-    { type: 'shieldbearer', count: 5, gap: 2.6 },
-    { type: 'weaver', count: 2, gap: 4.2, delay: 3.0 },
-    { type: 'cinderimp', count: 5, gap: 0.78, delay: 10 },
-  ] },
-  ...W2_LEVEL4.waves.slice(1),
-] };
-W2_LEVEL5.wavesByDifficulty = { ...W2_LEVEL5.wavesByDifficulty, expert: [
-  { hp: 1.08, groups: [
-    { type: 'shieldbearer', count: 4, gap: 2.5 },
-    { type: 'weaver', count: 1, gap: 3.8, delay: 3.0 },
-    { type: 'shrieker', count: 5, gap: 1.95, delay: 5.5 },
-    { type: 'cinderimp', count: 4, gap: 0.65, delay: 10 },
-  ] },
-  ...W2_LEVEL5.waves.slice(1),
-] };
-
-3. In BUILD.md, Mr. Scott's decisions: in the Dec 2 balance line add " W2-L2 Expert 0.53, W2-L3 Expert 0.56, W2-L4 Expert 0.39, W2-L5 Expert 0.39, each with an Expert list that changes only Wave 1 (S-51);". Then add: "World 2 Expert lists (W2-L2 to W2-L5) are the main waves with a lighter Wave 1, so Cinder Imps do not leak before any plan can build. If a main wave changes, Expert follows it except Wave 1. Do not change without Claude. (Claude, Dec 2, S-51)"
-4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-51: World 2 Expert Wave 1 lists and Expert balance for W2-L2 to W2-L5."
-5. This is the last prompt of the batch: remind Mr. Scott to sync now.
-
-Done when:
-- Lint and build pass.
-- Balance Lab, seed 101: Easy, Normal and Hard rows of W2-L2 to W2-L5 are the same as before. Expert, Starts at 100%, shows about:
-  - W2-L2: random 32%, 100%W / 85%A
-  - W2-L3: random 27%, 100%W / 81%A
-  - W2-L4: random 31%, 100%W / 89%A
-  - W2-L5: random 31%, 100%W / 81%A
-```
-
-CLAUDE TESTS AFTER: diff touches only the four balance.expert numbers, the four assignments above LEVELS, BUILD.md and the log; diag2 seed 101 and 8 rolls match.
-
----
-
-## S-50: Expert health for W1-L5 and W2-L1
-
-Status: tested (passed Dec 2, d4e3c23: Mr. Scott's Lab W1-L5 Expert 90%W / 72%A, random 37%, as predicted)
-Goes with: CHECKLIST "Wave redesign", Expert W1-L5 and W2-L1
-
-Why: both are a little easy on Expert, and an Expert reader reads every word right, so health alone fixes them. Claude's 8-roll checks: W1-L5 0.56 random 25% (target 26), Lab 98W/81A (target 80); W2-L1 0.57 random 25%, Lab 100W/92A.
-
-```
-Task S-50: change two Expert balance numbers. Do only this task.
-
-Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every other level and difficulty, waves, wavesByDifficulty, countScale, creatures, defenders, costs, the Balance Lab, words, speech, audio, the tutorial, save data.
-
-1. In src/data/level1.ts:
-   - level w1-l5: balance.expert 0.55 to 0.56. Keep easy 0.60, normal 0.70, hard 0.48.
-   - level w2-l1: balance.expert 0.55 to 0.57. Keep easy 0.50, normal 0.60, hard 0.50.
-2. In BUILD.md, Mr. Scott's decisions, in the Dec 2 balance line, after "W1-L3 Expert 0.72 (S-49);" add " W1-L5 Expert 0.56 and W2-L1 Expert 0.57 (S-50);".
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-50: W1-L5 Expert 0.56, W2-L1 Expert 0.57."
-4. S-51 comes next in this batch: no sync yet.
-
-Done when:
-- Lint and build pass.
-- (Checked after S-51, in one Lab run) Balance Lab, seed 101, Expert, Starts at 100%: W1-L5 random about 37%, 90%W / 72%A; W2-L1 random about 28%, 100%W / 81%A. Other rows the same as before.
-```
-
-CLAUDE TESTS AFTER: two numbers changed plus BUILD.md and the log; seed 101 matches.
-
----
-
-## S-49: World 1 Level 3 Expert a little harder
-
-Status: tested (passed Dec 2: Lab seed 101 Expert 100%W / 85%A, random 30%, as predicted)
-Goes with: CHECKLIST "Wave redesign", Expert W1-L3
-
-Why: Expert was a little easy (8 rolls at 0.70: random plans win 32% against 27%, Anchor 90% against 83%). An Expert reader reads every word right, so there is no reading-luck swing, and health alone fixes it. No new waves. 8 rolls at 0.72: random plans win 25% (rolls 21 to 31), best plan 100% wins, Lab Anchor 86%.
-
-```
-Task S-49: change one balance number. Do only this task.
-
-Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every other level and difficulty, waves, wavesByDifficulty, countScale, creatures, defenders, costs, the Balance Lab, words, speech, audio, the tutorial, save data.
-
-1. In src/data/level1.ts, in level w1-l3, change balance.expert from 0.70 to 0.72. Keep easy 0.50, normal 0.75, hard 0.65.
-2. In BUILD.md, Mr. Scott's decisions, in the Dec 2 balance line, after "W1-L2 Hard 0.63 with its own Hard waves (S-48);" add " W1-L3 Expert 0.72 (S-49);".
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-49: W1-L3 Expert balance 0.72."
-4. This is the last prompt of the batch: remind Mr. Scott to sync now.
-
-Done when:
-- Lint and build pass.
-- Balance Lab, seed 101, World 1 Level 3: Easy, Normal and Hard rows are the same as before; Expert, Starts at 100%: random plans win about 30%, best plan 100% wins / 85% Anchor.
-```
-
-CLAUDE TESTS AFTER: diff is one number plus BUILD.md and the log; diag2 seed 101 and 8 rolls match.
-
----
-
-## S-48: World 1 Level 2 Hard gets its own waves
-
-Status: tested (passed Dec 2: Lab seed 101 Hard 100%W / 100%A, random 51%, as predicted; other rows unchanged; BUILD.md sync rule fixed, 72b5c31)
-Goes with: CHECKLIST "Wave redesign", W1-L2 Hard (Bramble Stalker)
-
-Why: same cause as W1-L4. Random plans lost in Waves 2 and 3 on unlucky reading rolls, so "random plans win" swung from 28% to 94% between rolls (seed 101 is an unlucky one, 28%). The new list is lighter in Waves 1 to 3, heavier in Waves 4 to 6, and closes Waves 5 and 6 with a Bramble Stalker rush. Random plans now lose in Wave 5, where the plan decides. 8 rolls at 0.63: random plans win 51% (target 50), best plan 100% wins, Lab Anchor 97%.
-
-Also fixes a step S-46 missed: the sync rule in BUILD.md.
-
-```
-Task S-48: give World 1 Level 2 (Bramble Crossing) its own Hard wave list, and update the sync rule in BUILD.md. Do only this task.
-
-Files to change: src/data/level1.ts (level w1-l2 only), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: the main waves list of w1-l2 and its Easy, Normal and Expert numbers, every other level, creatures, defenders, costs, the Balance Lab code, Intel cards, words, speech, audio, the tutorial, save data.
-
-1. In src/data/level1.ts, in level w1-l2:
-   a. Change balance.hard from 0.60 to 0.63. Keep easy 0.60, normal 0.95, expert 0.90.
-   b. Add this field after the waves list, exactly:
-
-  wavesByDifficulty: {
-    hard: [
-      { hp: 1.0, groups: [
-        { type: 'wisp', count: 10, gap: 1.25 },
-        { type: 'thornback', count: 4, gap: 3.1, delay: 6 },
-      ] },
-      { hp: 1.12, groups: [
-        { type: 'bramble', count: 3, gap: 3.1 },
-        { type: 'wisp', count: 12, gap: 0.85, delay: 5 },
-        { type: 'thornback', count: 4, gap: 2.9, delay: 11 },
-      ] },
-      { hp: 1.32, groups: [
-        { type: 'wisp', count: 16, gap: 0.72 },
-        { type: 'bramble', count: 5, gap: 2.5, delay: 4.5 },
-        { type: 'thornback', count: 6, gap: 2.5, delay: 10.5 },
-      ] },
-      { hp: 1.7, groups: [
-        { type: 'bramble', count: 10, gap: 2.15 },
-        { type: 'thornback', count: 10, gap: 2.2, delay: 4 },
-        { type: 'wisp', count: 18, gap: 0.7, delay: 10 },
-      ] },
-      { hp: 2.0, groups: [
-        { type: 'bramble', count: 12, gap: 1.85 },
-        { type: 'wisp', count: 22, gap: 0.62, delay: 4 },
-        { type: 'thornback', count: 11, gap: 1.95, delay: 9.5 },
-        { type: 'bramble', count: 5, gap: 1.0, delay: 20 },
-      ] },
-      { hp: 2.3, groups: [
-        { type: 'bramble', count: 14, gap: 1.7 },
-        { type: 'thornback', count: 13, gap: 1.8, delay: 4 },
-        { type: 'wisp', count: 24, gap: 0.55, delay: 9 },
-        { type: 'bramble', count: 6, gap: 1.0, delay: 20 },
-      ] },
-    ],
-  },
-
-2. In BUILD.md, Mr. Scott's decisions:
-   a. In the Dec 2 balance line, after "W1-L4 Hard 0.66 with its own Hard waves (S-47);" add " W1-L2 Hard 0.63 with its own Hard waves (S-48);".
-   b. Add: "W1-L2 Hard has its own wave list: lighter Waves 1 to 3, heavier Waves 4 to 6, and a Bramble Stalker rush closing Waves 5 and 6. Do not change it without Claude. (Claude, Dec 2, S-48)"
-   c. Replace the line "Sync to GitHub after every build. (Nov 27)" with: "Sync to GitHub once per batch, after the batch's last prompt. Sync right away only when a prompt says 'Sync now' (prompts that add art or audio, or change many files). Everything in one sync stays under 150 files and 15 MB. (Mr. Scott, Dec 2; replaces 'sync after every build')"
-   d. In section 1, change step 5 to: "After every build: if the prompt says Sync now, or it is the last prompt of the batch, remind Mr. Scott to sync."
-   e. In section 6, change the Push Reminder Rule to the same wording as step 5.
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-48: W1-L2 Hard wave list, balance 0.63; sync rule updated."
-4. This is the last prompt of the batch: remind Mr. Scott to sync now.
-
-Done when:
-- Lint and build pass.
-- BUILD.md has the new sync rule in all three places.
-- Balance Lab, seed 101, World 1 Level 2:
-  - Easy, Normal and Expert rows are the same as before (Easy 100%W / 100%A any 97%, Normal 100%W / 100%A any 62%, Expert 100%W / 100%A any 27%).
-  - Hard, Starts at 80%: random plans win about 51%, best plan 100% wins / 100% Anchor.
-```
-
-CLAUDE TESTS AFTER: diff touches only w1-l2 (balance.hard, wavesByDifficulty.hard matches), BUILD.md (three sync spots plus two balance lines) and the log; diag2 on the synced repo reproduces seed 101 and the 8-roll average.
-
----
-
-## S-47: World 1 Level 4 Hard gets its own waves
-
-Status: tested (passed Dec 2: Lab seed 101 68% / 80%W / 75%A as predicted; synced code 8 rolls 49% / 91%W / 78%A)
-Goes with: CHECKLIST "Wave redesign", first cell (W1-L4 Hard, Rift Splitter)
-
-Why: on Hard, reading luck before Wave 1 decided the level. About 1 roll in 6 gets a Mega Forge (8 clean reads in a row, +115) before Wave 1; without one, most plans fell in Wave 2 no matter how they were built. The new list opens light, ramps smoothly, and ends the Final Wave with a tight Rift Splitter rush that a planned defense handles and a careless one does not. Claude tested it on the Lab robot over 8 rolls (BALANCE-RESULTS.md, Dec 2 wave redesign).
-
-```
-Task S-47: give World 1 Level 4 (Sunless Ruins) its own Hard wave list. Do only this task. S-46 must already be built.
-
-Files to change: src/data/level1.ts (level w1-l4 only), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: the main waves list of w1-l4 and its Easy, Normal and Expert numbers, every other level, creatures, defenders, costs, the Balance Lab code, Intel cards, words, speech, audio, the tutorial, save data.
-
-1. In src/data/level1.ts, in level w1-l4:
-   a. Change balance.hard from 0.60 to 0.66. Keep easy 0.55, normal 0.75, expert 0.65.
-   b. Delete the line countScale: { hard: 0.77 }. (Hard counts are now written into the list below.)
-   c. Add this field, exactly:
-
-  wavesByDifficulty: {
-    hard: [
-      { hp: 1.0, groups: [
-        { type: 'splitter', count: 2, gap: 3.4 },
-        { type: 'bat', count: 5, gap: 1.1, delay: 5.5 },
-      ] },
-      { hp: 1.05, groups: [
-        { type: 'splitter', count: 3, gap: 2.9 },
-        { type: 'bramble', count: 2, gap: 2.7, delay: 5 },
-        { type: 'bat', count: 5, gap: 0.95, delay: 9.5 },
-      ] },
-      { hp: 1.3, groups: [
-        { type: 'splitter', count: 5, gap: 2.5 },
-        { type: 'bat', count: 10, gap: 0.8, delay: 4.5 },
-        { type: 'bramble', count: 5, gap: 2.3, delay: 10 },
-      ] },
-      { hp: 1.5, groups: [
-        { type: 'splitter', count: 6, gap: 2.2 },
-        { type: 'bramble', count: 6, gap: 2.05, delay: 4.5 },
-        { type: 'bat', count: 11, gap: 0.72, delay: 10 },
-      ] },
-      { hp: 2.0, groups: [
-        { type: 'splitter', count: 10, gap: 1.6 },
-        { type: 'bat', count: 16, gap: 0.65, delay: 4 },
-        { type: 'bramble', count: 9, gap: 1.85, delay: 9.5 },
-      ] },
-      { hp: 2.3, groups: [
-        { type: 'splitter', count: 10, gap: 1.8 },
-        { type: 'bramble', count: 11, gap: 1.75, delay: 3.5 },
-        { type: 'bat', count: 19, gap: 0.6, delay: 9 },
-        { type: 'splitter', count: 6, gap: 1.2, delay: 20 },
-      ] },
-    ],
-  },
-
-2. In BUILD.md, Mr. Scott's decisions: in the Dec 2 balance line, change "W1-L4 Hard 0.60 with countScale 0.77" to "W1-L4 Hard 0.66 with its own Hard waves (S-47)". Then add: "W1-L4 Hard has its own wave list: a light opening so a student without an early Mega Forge can hold, and a Rift Splitter rush at the end of the Final Wave that a planned defense handles. Do not change it without Claude. (Claude, Dec 2, S-47)"
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-47: W1-L4 Hard wave list, balance 0.66, countScale removed."
-4. This is the last prompt of the batch: remind Mr. Scott to sync to GitHub now (one sync covers S-46 and S-47).
-
-Done when:
-- Lint and build pass.
-- Balance Lab, seed 101, World 1 Level 4:
-  - Easy, Normal and Expert rows are the same as before (Easy 100%W / 91%A any 98%, Normal 100%W / 87%A any 61%, Expert 100%W / 89%A any 32%).
-  - Hard, Starts at 80%: random plans win about 68%, best plan about 80% wins / 75% Anchor. Seed 101 is a lucky reading roll for this level, so these look easier than the true average; Claude judges the level from 8 rolls (random plans win 50%, Anchor about 78 to 82%).
-```
-
-CLAUDE TESTS AFTER: diff touches only w1-l4 (balance.hard, countScale gone, wavesByDifficulty.hard matches the list), BUILD.md and the log. wavevar/diag2 on the synced Studio repo reproduces seed 101 (68 / 80 / 75) and the 8-roll average.
-
----
-
-## S-46: A level can have its own wave list for one difficulty
-
-Status: tested (passed Dec 2, e9a3378; the BUILD.md sync rule step was missed, carried into S-48)
-Goes with: CHECKLIST "Wave redesign" (needed by every cell in it)
-
-Why: waves are shared by all four difficulties. Changing W1-L4's waves for Hard would also make its Expert far too easy (Lab robot: random plans win 49% against a 27% target). Same idea as countScale (S-40): a level can carry one extra setting for one difficulty.
-
-```
-Task S-46: let a level have its own wave list for one difficulty. Do only this task. No level gets a new list yet, so the game must play exactly as before.
-
-Files to change: src/data/level1.ts (the LevelConfig type and one new helper only), src/game/CanvasBattleEngine.ts, src/balance/sim.ts, src/balance/bot.ts, src/components/RuneForgePanel.tsx, src/App.tsx, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every level's numbers and waves, src/data/intel.ts, creatures, defenders, costs, countScale, words, speech, audio, the tutorial, save data.
-
-1. In the LevelConfig type in src/data/level1.ts, add an optional field next to countScale:
-   // Optional wave list for one difficulty. Uses only creature types already in waves. Missing = use waves.
-   wavesByDifficulty?: Partial<Record<DifficultyId, WaveDef[]>>;
-2. In src/data/level1.ts, add and export:
-   export function getLevelWaves(level: LevelConfig, difficulty: DifficultyId): WaveDef[] {
-     return level.wavesByDifficulty?.[difficulty] ?? level.waves;
-   }
-3. Everywhere a battle, the Lab sim or the Lab bot reads level.waves, use getLevelWaves(level, difficulty) instead:
-   - CanvasBattleEngine.ts: the wave start code (regular waves, Final Wave and Bonus Surge) and totalWaves in the battle snapshot.
-   - sim.ts: startNextWave (regular and Bonus Surge) and chooseDefaultSmartSpec.
-   - bot.ts: analyzeWaveThreats (add a difficulty parameter and pass it from every caller), computeWaveShardsEstimate, each planHorizon line, the random buyWave line, and maxPlanWave in runBalanceBot.
-   - RuneForgePanel.tsx: estimateAverageWaveSeconds.
-   - App.tsx: totalWaves in the starting battle snapshot.
-4. Keep src/data/intel.ts reading level.waves. A difficulty's list may use only creature types that are already in level.waves, so the Intel cards stay correct.
-5. countScale still applies on top of a difficulty's list (leave that code as it is).
-6. In BUILD.md, Mr. Scott's decisions:
-   a. Replace the line "Sync to GitHub after every build. (Nov 27)" with: "Sync to GitHub once per batch, after the batch's last prompt. Sync right away only when a prompt says 'Sync now' (prompts that add art or audio, or change many files). Everything in one sync stays under 150 files and 15 MB. (Mr. Scott, Dec 2; replaces 'sync after every build')"
-   b. In section 1, change step 5 to: "After every build: if the prompt says Sync now, remind Mr. Scott to sync. Otherwise remind him to sync after the last prompt of the batch."
-   c. In section 6, change the Push Reminder Rule the same way.
-   d. Add: "A level may give one difficulty its own wave list (wavesByDifficulty). It uses only creatures already in the level's main waves, so Intel cards stay right. Claude designs these lists from the Balance Lab. (Claude, Dec 2, S-46)"
-7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-46: wavesByDifficulty and getLevelWaves; no level uses it yet."
-
-Done when:
-- Lint and build pass.
-- No level has wavesByDifficulty yet, and battles look and play as before (wave count on the top bar is the same).
-- BUILD.md has the new sync rule.
-- No sync needed yet. Go straight on to S-47.
-```
-
-CLAUDE TESTS AFTER: BUILD.md sync rule changed in all three places; every battle, sim and bot read of level.waves goes through getLevelWaves (grep); intel.ts unchanged; Lab numbers unchanged on a W1-L4 run.
-
----
-
-## S-43: World 2 Level 4 Normal a little harder
-
-Status: tested (passed, Dec 2)
-Goes with: Test 29 problem 1
-
-```
-Task S-43: change one balance number. Do only this task.
-
-Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every other level and difficulty, countScale, waves, creatures, defenders, costs, the Balance Lab, words, speech, audio, the tutorial, save data.
-
-1. In src/data/level1.ts, in level w2-l4, change balance.normal from 0.49 to 0.51. Keep easy 0.35, hard 0.30, expert 0.40 and countScale normal 0.77.
-2. In BUILD.md, in Mr. Scott's decisions section, where the Dec 2 balance numbers list W2-L4 Normal 0.49, change it to 0.51. If that line is not there, add: "W2-L4 Normal balance is 0.51 with countScale 0.77. (Claude, Dec 2)"
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-43: W2-L4 Normal balance 0.51."
-
-Done when:
-- Lint and build pass.
-- Balance Lab, seed 101, W2-L4 Normal shows about: random plans win 73%, best plan 100% wins / 73% Anchor.
-```
-
-CLAUDE TESTS AFTER: diff touches only those files; one balance number changed; that Lab cell matches.
-
----
-
-## S-35: Teacher setting "Read intel cards aloud"
-
-Status: built (feddb6c). Setting works, but Read all used the robot voice; fixed by S-37
-Goes with: ARSENAL.md section 2 item 4 (approved Nov 22); hard rule "Every word can be heard" (intel cards are the approved exception, and this setting keeps the read-aloud accommodation)
-
-Why: students whose IEP lists read-aloud, or whose EB plan calls for it, must still get full audio on intel cards in every world.
-
-```
-Task S-35: add the teacher setting "Read intel cards aloud". Do only this task.
-
-Files to change: the settings type and default settings (where spokenRunes or other teacher-only settings live), src/components/SettingsModal.tsx (teacher mode section only), src/components/RiftIntelModal.tsx (audio rule only), docs/SESSION-LOG.md, BUILD.md decisions.
-Leave alone: card text, the Intel button, pause behavior, speech checking, words, balance, save data format other than adding this one setting.
-
-1. Add a boolean setting readIntelAloud, default false, saved with the other settings. Old saves without it load as false.
-2. In Settings, teacher mode only (behind the teacher lock), add a toggle:
-   Label: "Read intel cards aloud"
-   Help line: "For students with read-aloud on their IEP or EB plan. Intel cards keep Read all and tap-a-word in every world."
-   Spanish help line (when Spanish captions are on): "Para estudiantes con lectura en voz alta en su IEP o plan EB. Las tarjetas de Intel mantienen Leer todo y tocar una palabra en todos los mundos."
-3. In RiftIntelModal: when readIntelAloud is true, every world gets Read all plus tap-a-word. When false, keep the S-34 rule (Worlds 1 and 2 both, Worlds 3 and 4 tap only, World 5 and up none).
-4. Students cannot see or change this toggle outside teacher mode.
-5. Add to "Mr. Scott's decisions" in BUILD.md: "Teacher setting Read intel cards aloud, off by default, gives full card audio in every world (accommodation)."
-6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
-
-DONE WHEN:
-- The toggle shows only in teacher mode and is off on a fresh save and an old save.
-- With it on, a W3 card shows Read all. With it off, a W3 card shows no Read all but words still tap to speak.
-- Everything from S-34 still works. Lint and build pass.
-```
-
-CLAUDE TESTS AFTER:
-- Toggle hidden for students, present in teacher mode, default off, saved across reload; W3 card Read all appears only when on.
-
----
-
-## S-29: Speak mode catches wrong consonants; Azure glitches get a free redo
-
-Status: built (e063468; Claude checked Nov 30: only listed files, lint and build pass, replay of 78 tries matches expected in plain, grace and Spanish L1 modes; mic-test.html rebuilt; Mr. Scott's mic check pending)
-Goes with: Test 22 (Mr. Scott's mic test, Nov 30), problems 1 and 3
-
-Why: In Mr. Scott's mic test he misread Level 3 words on purpose and nearly all passed. Every one had the right vowel and a wrong consonant (let read as "led", dig as "big", pin as "pim"). Azure heard the wrong sound clearly (for "let" it rated d at 100 and t at 22), but the game checks consonants only with a floor of 8 and an average of 35, so the word passed. Claude replayed all 78 of his tries through the game's own scoring code with this change: it catches 10 of his planted errors, still accepts every good reading in the file, and also fixes three good readings that were turned away. Reading call (Claude): a decoding game must catch a wrong consonant as surely as a wrong vowel, but only when Azure is confident, so accents and soft final sounds still pass.
-
-```
-S-29: Speak mode catches wrong consonants; Azure glitches get a free redo
-
-PASTE INTO AI STUDIO:
-Change only src/lib/speech.ts, plus BUILD.md and docs/SESSION-LOG.md. Make exactly these four changes inside scoreAzureWord and the Azure result handling. Copy the code as written.
-
-1. Vowel guess ignores a consonant in first place. In scoreAzureWord, replace these two lines:
-     const bestList = Array.isArray(v.best) ? v.best : [];
-     const top = bestList[0]?.p || null;
-   with:
-     const rawBest = Array.isArray(v.best) ? v.best : [];
-     const vowelOnlyBest = rawBest.filter((b) => VOWELS.includes(b.p));
-     const bestList = rawBest[0] && !VOWELS.includes(rawBest[0].p) && vowelOnlyBest.length ? vowelOnlyBest : rawBest;
-     const top = bestList[0]?.p || null;
-   (Why: a "y" glide at the start made Azure's first guess for the vowel "j", so a correct "mib" failed.)
-
-2. Consonant swap check. Just after the line "const NASAL = ['m', 'n', 'ŋ'];" add:
-     const CONS_PLAIN: Record<string, string> = {
-       b: 'b', d: 'd', f: 'f', g: 'g', h: 'h', j: 'y', k: 'k', l: 'l', m: 'm', n: 'n', p: 'p', s: 's', t: 't',
-       v: 'v', w: 'w', z: 'z', ɹ: 'r', ŋ: 'ng', ʃ: 'sh', tʃ: 'ch', dʒ: 'j', θ: 'th', ð: 'th', ʒ: 'zh',
-     };
-   Then in scoreAzureWord replace the line:
-     const consPass = avg >= consAvgMin && consEachOK && !digraphSwapMiss;
-   with:
-     const CONS_SAME: Record<string, string[]> = spanishL1
-       ? { z: ['z', 's'], dʒ: ['dʒ', 'tʃ'], v: ['v', 'b'], b: ['b', 'v'], ð: ['ð', 'd'], d: ['d', 'ð'] }
-       : { z: ['z', 's'], dʒ: ['dʒ', 'tʃ'] };
-     let consSwap: { want: string; heard: string; score: number } | null = null;
-     for (let ci = 0; ci < consPh.length; ci++) {
-       const cp = consPh[ci];
-       if (cp.p === 'ʃ' || cp.p === 'tʃ') continue;
-       const nb = Array.isArray(cp.best) ? cp.best : [];
-       const t1 = nb[0];
-       if (!t1 || VOWELS.includes(t1.p)) continue;
-       const same = CONS_SAME[cp.p] || [cp.p];
-       if (same.includes(t1.p)) continue;
-       const selfInList = nb.find((b) => same.includes(b.p));
-       if ((t1.score || 0) >= 85 && (cp.score || 0) < 60 && !(selfInList && (selfInList.score || 0) >= 60)) {
-         consSwap = { want: cp.p, heard: t1.p, score: Math.round(cp.score || 0) };
-         break;
-       }
-     }
-     const consPass = avg >= consAvgMin && consEachOK && !digraphSwapMiss && !consSwap;
-   In the diagnostic chain, add this branch right after the "} else if (digraphSwapMiss) {" branch and before "} else if (!vowelPass) {":
-     } else if (consSwap && vowelPass) {
-       diagnostic = {
-         kind: 'consonant',
-         expected: CONS_PLAIN[consSwap.want] || consSwap.want,
-         heard: CONS_PLAIN[consSwap.heard] || consSwap.heard,
-         score: consSwap.score,
-         usedGrace: graceActive,
-         usedProfile: Boolean(activeProfile || usedSpanishL1),
-         observed: primaryObserved,
-       };
-   In the note line, put this right after ${digraphDetail}:
-     ${consSwap ? `, swap ${CONS_PLAIN[consSwap.want] || consSwap.want}>${CONS_PLAIN[consSwap.heard] || consSwap.heard}` : ''}
-   The numbers 85 and 60 are fixed. Voice fits, Mic Grace and voice profiles do not change them.
-
-3. Glitch flag. In scoreAzureWord, just before "const nasalSchwa =", add:
-     const tops = ph.map((p) => (Array.isArray(p.best) && p.best[0] ? p.best[0].p : ''));
-     const sameTopEverywhere = ph.length >= 2 && tops[0] !== '' && tops.every((x) => x === tops[0]) && !ph.some((p) => p.p === tops[0]);
-     const simpleWord = /^[a-z]+$/.test(targetCleanLower) && !/(sh|ch|th|wh|ck|ng|qu|ll|ss|ff|zz|ee|oo|ea|ai|oa|e$)/.test(targetCleanLower);
-     const expectedSounds = simpleWord ? targetCleanLower.length + (targetCleanLower.match(/x/g) || []).length : 0;
-     const glitchRedo = (sameTopEverywhere && Math.round(w.accuracy || 0) < 50) || (simpleWord && ph.length < expectedSounds);
-   Add glitchRedo?: boolean to the return type next to alignmentDrop, and return glitchRedo next to alignmentDrop.
-
-4. Glitch gets a free redo. In the Azure result handling (where scoreAzureWord's result is used, near the "aligner glitch" branch), add a new branch right after the spanishSBlendMatch branch and before the "scored.outcome === 'nothing'" branch:
-     } else if (scored.glitchRedo) {
-       finish({
-         outcome: 'again',
-         engine: 'azure',
-         heard: heardText,
-         note: `azure glitch (${scored.note})`,
-       });
-   This must never turn into a pass, and never into a miss. Leave the existing alignmentDrop branches as they are.
-
-Leave everything else alone: vowel rules, digraph rules, the soft final sound rule, SPEECH_SCORE_CONFIG numbers, Chrome fallback, warm mic and pre-roll, Mic Grace, voice profiles, word voice fits, Spanish L1 fit, noSpeak runes, tap mode, crystals and save data.
-
-5. Add to the Mr. Scott's decisions list in BUILD.md: "Speak mode fails a word when Azure clearly hears a different consonant (its first guess 85 or higher, the right sound under 60 and not a close second at 60 or higher). s and z, and ch and j, count as the same; in Spanish L1 mode b and v, and d and th, also count as the same. When Azure returns noise (every sound guessed the same) or loses part of a simple word, the student gets a free redo. (Claude, Nov 30, from Mr. Scott's mic test)"
-6. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-29: consonant swap check and Azure glitch redo in speech.ts."
-```
-
-Done when (Mr. Scott checks, after syncing, Speak mode on):
-1. Level 3: read "let" as "led", "dig" as "big", "pin" as "pim". Each one misses.
-2. Level 3: read every word correctly once. Nothing misses that passed before.
-3. Level 1 and 2: read the words correctly. Same results as your test today.
-4. Test mode readout on a consonant miss shows "swap" with the two sounds, for example "swap t>d".
-
-CLAUDE TESTS AFTER:
-- The diff touches only speech.ts, BUILD.md and the session log.
-- Replay all 78 tries in tools/studio-tests/mic-fixtures/2026-11-30.json through the new scoreAzureWord with tools/studio-tests/mic_replay.mts. Expected: 10 planted errors now miss, mib (9:12 pm) passes, map (7:55 pm) and mub (9:21 pm) give a free redo, every other good reading still passes, in plain, grace and Spanish L1 modes.
-- Rebuild mic-test.html (tools/mic-test/build.mjs) so the test page uses the new code.
-
----
-
-## S-25: Runes Azure cannot judge go tap only; rune misses never open Voice Check
-
-Status: built (c4fc193, Nov 30; diff checked by Claude: only the three noSpeak entries and the rune miss guard; his mic checks pending)
-Goes with: B5 (Azure cannot judge "baf"); Mr. Scott's report Nov 29 that baf and yit are read right, miss, and open Voice Check
-
-Why: Azure scores a reading against how it thinks a word sounds. For a made-up word it guesses, and for baf and yit it guesses wrong, so a correct reading fails (B5). Three of those false misses open Voice Check, and a voice fit saved there would loosen that vowel for real words too. Reading call (Claude): voice fits get built only from real-word misses, where the checker knows the right sounds. Runes Azure cannot judge become tap only, like the old build did for baf. Mr. Scott decided Voice Check and voice fits stay on (Nov 29).
-
-```
-S-25: Runes Azure cannot judge go tap only; rune misses never open Voice Check
-
-PASTE INTO AI STUDIO:
-Change only src/data/level1.ts and src/components/RuneForgePanel.tsx, plus BUILD.md and docs/SESSION-LOG.md.
-1. In src/data/level1.ts add noSpeak: true to every entry whose w is 'baf' or 'yit' (today: baf near line 507, yit near line 1617, baf near line 1902). Keep every other field on those entries. These runes stay tap only even when the Spoken Runes setting is on.
-2. In src/components/RuneForgePanel.tsx, where a spoken miss adds to spokenMissCountRef.current[pat], count it only when the current word's kind is not 'rune'. A rune miss still shows the normal miss feedback and retry, and still counts as a miss in the stats. It just never moves toward opening Voice Check or the voice check offer.
-3. Leave everything else alone: src/lib/speech.ts, QuickVoiceCheckModal.tsx, saved voice fits, Spanish L1 Voice Fit, the Spoken Runes setting, tap mode, crystals and save data all work exactly as now.
-4. Add to the Mr. Scott's decisions list in BUILD.md: "Voice Check and voice fits stay on. A student could train a voice fit to accept a wrong reading; Mr. Scott judges the benefit worth that risk. (Nov 29)" and "Made-up runes Azure cannot judge (baf, yit) are tap only. Rune misses never open Voice Check; voice fits come only from real-word misses. (Nov 29)" and "Spoken Runes is on by default. Speech checking was balanced well enough to turn it back on. (Nov 29)"
-5. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-25: baf and yit tap only; rune misses never open Voice Check."
-```
-
-Done when (Mr. Scott checks, after syncing):
-1. Spoken Runes on: baf and yit show no Say it button. Other runes still do.
-2. Say three runes wrong on purpose in one level: Voice Check does not open.
-3. Say three real short a words wrong on purpose in one level: Voice Check still opens.
-4. Write down any other rune you read right that still misses, so Claude can add it to the tap-only list.
-
-CLAUDE TESTS AFTER:
-- The diff touches only the three data entries and the miss counter.
-- Headless check that baf and yit come up tap only with Spoken Runes on.
-
----
-
-## S-23: Lab robot buys during waves, tries Rail openings, spends its crystals
-
-Status: built (synced 324e92d, Nov 29; Lab only, behind Builder Mode; waiting on Mr. Scott's Copy results)
-Goes with: CHECKLIST Step 8 (World 3 Lab robot); Test 19 (corrected)
-
-Why: the Lab fights like the real game (checked side by side), but the robot does not play like Mr. Scott. It buys only between waves, puts new towers ahead of upgrades, never tries his openings or layout, fires powers as soon as they charge, and stops spending (Tests 19 and 20). Played his way, the Lab wins World 3 Expert, rarely, like his 10 to 12 tries (Test 19). This changes only the Builder Mode Balance Lab. Students and teachers never see it.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-23: make the Balance Lab robot play like Mr. Scott. Do only this task.
-
-Files to change: src/balance/sim.ts, src/balance/bot.ts, src/balance/labRunner.ts, src/balance/labTypes.ts, src/components/BalanceLabScreen.tsx, docs/SESSION-LOG.md, BUILD.md (decisions list only).
-Leave alone: everything the game uses (CanvasBattleEngine.ts, RuneForgePanel.tsx, App.tsx, level data, creatures, defenders, costs, balance numbers, waves, words, speech, voices, Spanish supports, difficulty settings, save data).
-
-Mr. Scott's method: press Fluent, build, start the wave, add towers during the wave with crystals from kills, then Fluent and build again. He does not read during waves.
-
-1. Buying during waves. In sim.ts run(), while a wave runs, check every 0.5 seconds of wave time and buy the robot's next planned builds and upgrades that it can pay for, in plan order. Planned items for the next wave may be bought during the current wave.
-2. Spend leftover crystals. Before every wave, after the planned buys, spend what is left on the cheapest upgrade of a defender the robot owns (level 2, then level 3, then the specialization the plan picked, else the Lab's smart choice). Repeat until nothing is affordable.
-3. Mr. Scott's openings. In bot.ts generateRandomGenes, make 40 percent of random plans start with one of these two openings (half each), then follow the normal counter-aware rules: (a) one Rail Turret upgraded all the way to Piercing Rail (spec a), target Strong, plus one Archer Tower upgraded as soon as crystals allow; (b) as many Rail Turrets as the start crystals plus one Fluent round can buy (at most 4), plus one Gravity Snare on the trail past the first quarter if crystals are left. Try many spots for the first towers: placement changes wave 1 losses from 1 to 14 Anchor.
-3b. Plan order. Today buildActionQueue in sim.ts sorts every new tower ahead of every upgrade in the same wave, so the robot cannot upgrade an Archer while saving for its next Rail. Keep each plan's own order instead (an upgrade may come before a later new tower).
-3c. Mr. Scott's layout. Add one more opening template from his W3-L2 Expert win (BUILD.md decisions list, Test 20 in jimmaoscott-lang/rift-runners docs/STUDIO-TESTS.md): Rail Turrets on tower spots beside the first 45 percent of the trail, nearest the Rift, preferring spots whose range covers two passes of the trail; Archer Towers (Volley) beside the last 25 percent near the Anchor; Gravity Snares on the trail between the Rails. On W3-L1 and W3-L2 also try his exact spots (u, v): Rails 0.371 0.429, 0.535 0.372, 0.313 0.290, 0.173 0.403, 0.624 0.385; Archers 0.624 0.618, 0.733 0.668; Snares 0.453 0.309, 0.641 0.221; Tesla 0.696 0.661.
-3d. Save hero powers. Add a robot choice that holds Rally, Meteor and Freeze until the Final Wave (and Bonus waves). Try both and report the better.
-4. Better budget guess. In estimateCumulativeBudgetAtWave, replace the flat 75 kill crystals per wave with 0.9 times the shards of every creature in the wave before it. Raise maxTowers by 4 in each style (12, 14, 16) and let the spend loop take up to 14 steps per wave instead of 6.
-5. Old robot switch. Add a Lab setting "Robot" with "Current" and "Plays like Mr. Scott" (default). "Current" must give exactly the same results as before this task.
-6. W1-L1 targets. Green, yellow and red compare every level to W1-L1 measured by the same robot. Measure W1-L1 again with the chosen robot and use those targets (the same way custom dials already recompute them). Show them in the Copy results text, and put "Robot: Plays like Mr. Scott" or "Robot: Current" in its header.
-6b. Expert ceiling. Mr. Scott decided W3-L2 Expert as it is now is close to the hardest Expert should be. After the robot changes, run W3-L2 Expert at 100% and save its win rate and Anchor as the "Expert ceiling" in labTypes.ts. Mark any Expert target cell that is harder than the ceiling as red "Too hard", even when W1-L1 says otherwise. Show the ceiling numbers in the Copy results text.
-7. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-23: Lab robot buys during waves, tries Rail openings, spends leftover crystals". Add to the Mr. Scott's decisions list in BUILD.md: "The Balance Lab robot plays like Mr. Scott: Fluent between waves, buys during waves with kill crystals, spends everything. (Nov 29)" and "W3-L2 Expert as it is now is close to the ceiling for Expert. Do not make Expert harder than this; the Lab uses it as the top of the Expert scale. (Nov 29)"
-```
-
-Done when (Mr. Scott checks, after syncing):
-1. Builder Mode, Balance Lab: the Robot setting shows. Run W3-L2 with the default.
-2. Expert at 100% shows at least some wins (today it shows 0).
-3. The Copy results text shows the Expert ceiling numbers.
-4. Click Copy results and paste them to Claude.
-
-CLAUDE TESTS AFTER:
-- Only the listed files changed; nothing the game uses changed.
-- "Current" gives the same numbers as Test 13 (W3) and Run 4 (W2).
-- Compare W3-L2 and W3-L1 with Test 19; then decide whether World 3 Hard needs retuning (Test 19 problem 2).
-
----
-
-## S-20: World 3 Level 2, Stonewatch Pass (silent e long o, o_e)
-
-Status: built (synced 8335f7d, Nov 29; word list and new clips checked by Claude)
-Goes with: CHECKLIST Step 8 (World 3 Level 2); DESIGN.md section 5, "World 3 Level 2 word list"
-
-Why: next level in the skill sequence. Long o with silent e (o_e) is the new lock; a_e and i_e from Level 1 come back as review locks. Claude wrote and checked the word list (word_check.py: 0 flags). This prompt adds the words, the sound rule and the level shell. The level borrows the Dawnbreak Terrace map and waves for now; its own map and new creatures come in a later prompt, and the Balance Lab sets its numbers.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-20: add World 3 Level 2, "Stonewatch Pass", with the silent e long o (o_e) words below. Do only this task.
-
-Files to change: src/data/level1.ts, src/data/ellSpanish.ts, src/components/QuickVoiceCheckModal.tsx, src/game/sprites.ts (MAP_URLS only), public/assets/audio/words/ (new clips added to the sprite and manifest), BUILD.md, docs/DESIGN.md, docs/SESSION-LOG.md.
-Leave alone: src/lib/speech.ts (it already has an o_e entry), src/data/placement.ts, src/balance/, the battle engine, every other level, defenders, creatures, costs, difficulty settings, save data and Builder Mode.
-
-1. Sound rule. In PATTERN_RULES add o_e: label "Long o (o_e)", shortLabel "o_e", show "/ō/", word "home", ruleAudioId "rule.magice.v1", ruleLine "When a silent e sits at the end, it makes the vowel say its long name."
-
-2. Spanish support. In ellSpanish.ts add o_e:
-   labelEs: 'Vocal larga "o_e" (e muda)'
-   tipEs: 'La "e" al final es muda y hace que la "o" diga su nombre en inglés: "ou".'
-   bridgeEs: 'Compara "hop" (o corta) con "hope" (o larga /ou/). Practica con "home", "note" y "rope".'
-
-3. Voice check profile. In QuickVoiceCheckModal.tsx add o_e: label "Long o (o_e)", soundTile "o_e", anchor "hope", contrast "hop", contrastPattern "o", tip "Let the silent e make the vowel say its long name, "oh", and round your lips as you say it.", swapHint "Round the vowel into its name ("oh") instead of the short "o" in hop."
-
-4. Words. Add W3_L2_REAL_WORDS exactly as listed (word, pattern, tiles, targetTileIdx, options, es). Mark cognate: true on note, code, zone and vote.
-   home  o_e  [h,o,m,e]   1  [hum, hike]   casa
-   hope  o_e  [h,o,p,e]   1  [hop, hate]   esperanza
-   note  o_e  [n,o,t,e]   1  [not, nine]   nota
-   rope  o_e  [r,o,p,e]   1  [rap, ride]   cuerda
-   robe  o_e  [r,o,b,e]   1  [rob, rib]    bata
-   code  o_e  [c,o,d,e]   1  [cod, cake]   código
-   zone  o_e  [z,o,n,e]   1  [zip, zap]    zona
-   joke  o_e  [j,o,k,e]   1  [jug, jab]    chiste
-   vote  o_e  [v,o,t,e]   1  [vat, vet]    votar
-   pole  o_e  [p,o,l,e]   1  [pot, pine]   poste
-   stone o_e  [st,o,n,e]  1  [stun, stem]  piedra
-   spoke o_e  [sp,o,k,e]  1  [spun, spin]  habló
-   froze o_e  [fr,o,z,e]  1  [frog, frill] se congeló
-   chose o_e  [ch,o,s,e]  1  [chop, chip]  eligió
-   gate  a_e  [g,a,t,e]   1  [got, get]    portón
-   name  a_e  [n,a,m,e]   1  [nine, nap]   nombre
-   tape  a_e  [t,a,p,e]   1  [tap, top]    cinta
-   time  i_e  [t,i,m,e]   1  [tame, tin]   tiempo
-   kite  i_e  [k,i,t,e]   1  [kit, cat]    cometa
-   ride  i_e  [r,i,d,e]   1  [rid, red]    montar
-   Add W3_L2_RUNES (kind rune, azureRef = the rune itself):
-   zote o_e [z,o,t,e] 1 [zot, zite]
-   vope o_e [v,o,p,e] 1 [vop, vipe]
-   fobe o_e [f,o,b,e] 1 [fob, fibe]
-   jome o_e [j,o,m,e] 1 [jom, jime]
-   dobe o_e [d,o,b,e] 1 [dob, dabe]
-   tobe o_e [t,o,b,e] 1 [tob, tibe]
-   bape a_e [b,a,p,e] 1 [bipe, bap]
-   zime i_e [z,i,m,e] 1 [zame, zim]
-   Do not add, drop or swap any word or choice. If one breaks something, stop and tell Mr. Scott instead of changing it.
-
-5. New clips in Leda's voice, added to the word sprite and manifest. Each is the word alone, no carrier phrase, clean start and end. Sounds (IPA):
-   home hoʊm, hope hoʊp, note noʊt, rope roʊp, robe roʊb, code koʊd, zone zoʊn, joke dʒoʊk, vote voʊt, pole poʊl, stone stoʊn, spoke spoʊk, froze froʊz, chose tʃoʊz,
-   hop hɑp, not nɑt, rob rɑb, cod kɑd,
-   zote zoʊt, vope voʊp, fobe foʊb, jome dʒoʊm, dobe doʊb, tobe toʊb,
-   vop vɑp, fob fɑb, jom dʒɑm, dob dɑb, tob tɑb, vipe vaɪp, fibe faɪb, jime dʒaɪm, dabe deɪb.
-   Also add snd:o_e: a pure long o sound /oʊ/, no schwa, made the same way as snd:a_e and snd:i_e (BUILD.md section 5).
-   Keep every existing clip exactly as it is.
-
-6. Level. Add W3_LEVEL2 by copying W3_LEVEL1, then change only these:
-   id 'w3-l2', num 2, name 'Stonewatch Pass'
-   headline 'Hold Stonewatch Pass'
-   description 'Wind-carved stone towers guard the high pass. Hold the road while you master silent-e long o (o_e) and keep your a_e and i_e skills sharp.'
-   wordsSummary 'silent-e long o (o_e), with a_e and i_e review, plus runes'
-   rewardSummary 'Long o (o_e) sealed'
-   vowels ['o_e', 'a_e', 'i_e'] (o_e first)
-   runeRate 0.28
-   realWords W3_L2_REAL_WORDS, runes W3_L2_RUNES
-   Keep the same map, backdrop, path, no-build areas, waves, defenders, startCrystals 520, minWaves 7 and balance numbers as W3-L1 for now.
-   Cutscenes: reuse W3-L1's existing images. No new images, no narration audio. Text only, one beat each:
-     opening: "Stonewatch Pass. Master silent-e long o (o_e) to seal the pass."
-     victory: "Stonewatch Pass is sealed. Long o (o_e) mastered."
-     defeat: "The rift creatures broke through the pass. Regroup and try again."
-   Spanish for those three lines:
-     "Paso de la Atalaya de Piedra. Domina la o larga con e muda ("o_e") para sellar el paso."
-     "El Paso de la Atalaya de Piedra está sellado. Dominaste la o larga ("o_e")."
-     "Las criaturas del rift cruzaron el paso. Reagrúpate e inténtalo de nuevo."
-   Set W3_LEVEL1.nextLevelId = 'w3-l2'. Add 'w3-l2' to the LevelId type, LEVELS, LEVEL_ORDER and WORLDS.w3.levelIds. Change WORLDS.w3.subtitle to 'Silent-E Long Vowels (a_e, i_e, o_e) · Free Placement'. In MAP_URLS set 'w3-l2' to the W3-L1 map image.
-   W3-L2 opens on the world map only after W3-L1 is won, like every other level.
-
-7. Must keep working: speech checking in speak mode (Azure first, Chrome fallback), tap mode, every word can be tapped to hear it, Spanish supports, rift locks, saved progress, the Balance Lab, Teacher Mode and Builder Mode.
-
-8. Run the multi-voice Azure speech benchmark (BUILD.md section 4) on the o_e words and the six o_e runes. Report any word or rune that fails when read correctly. Do not change speech.ts in this task; just list the failures in the session log.
-
-9. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-20: World 3 Level 2, Stonewatch Pass (o_e)". Update docs/DESIGN.md section 7 with the new level row. Add to the Mr. Scott's decisions list in BUILD.md: "World 3 Level 2 (Stonewatch Pass) teaches silent-e long o (o_e) with a_e and i_e as review locks. Its word list is Claude's and must not change without Claude. (Nov 28)"
-```
-
-Done when (Mr. Scott checks):
-1. Win W3-L1 (or use Unlock All Levels in Teacher Mode). Stonewatch Pass shows on the World 3 map.
-2. In the level, the Forge shows three locks: o_e, a_e, i_e.
-3. Tap the speaker on home, hope, stone and a rune like zote. Each sounds right in Leda's voice, long o clearly, not "hop".
-4. Miss an o_e word on purpose. The rule card says long o and plays the silent e rule.
-5. Spanish on: an o_e word shows its Spanish meaning.
-6. Run the Balance Lab on W3-L2 and paste the results to Claude.
-7. Sync to GitHub.
-
-CLAUDE TESTS AFTER:
-- Diff touches only the files listed, plus new audio.
-- Dump the words and run word_check.py: 0 flags, and W3-L2 matches this list word for word.
-- Every W3-L2 word and choice has a clip; snd:o_e exists.
-- W3-L1 plays the same as before. Lint and build pass.
-- Read the Azure benchmark results in the Studio session log.
-- Next prompt: Stonewatch Pass map, plus new creatures and a defender (Mr. Scott's rule: at least two new creatures and one new defender per level), then balance from the Lab run.
-
----
-
-## S-19: Kill box robot in the Balance Lab
-
-Status: on hold (Mr. Scott, Nov 28). Do not run unless he asks.
-Goes with: CHECKLIST Step 5b; Mr. Scott's report Nov 28
-
-Why: Mr. Scott beat W1-L5 without losing any Anchor using one Golem in front of the bridge and about 4 Tesla Spires and 4 Ember Cannons (difficulty not stated). He expects this to work on nearly every level. The Lab robot clusters defenders in most random plans but does not follow this recipe, and it buys only between waves.
-
-PASTE INTO AI STUDIO:
-
-```
-Task: add a "Kill box" robot to the Balance Lab. This is Mr. Scott's strategy. Do only this task.
-
-Files: src/balance/ and the Balance Lab screen only. Do not change the game itself.
-
-1. Add a Lab choice called "Robot style" with "Current" and "Kill box". Current must give the same results as before.
-2. Kill box defenders: one Stone Golem blocking the trail, then Tesla Spires and Ember Cannons on legal tower spots that cover the trail closest to that Golem. Up to 4 Tesla Spires and 4 Ember Cannons, built in turns (Tesla, Ember, Tesla, Ember). No other defenders. If a level has only Tesla or only Ember, use the one it has. If it has no Golem, or neither tower, show "not unlocked".
-3. Golem position: try every legal spot from 5 percent to 85 percent of the trail, in steps of 5 percent, measured from the Rift. Report the best one. Follow whatever placement limits the game has now.
-4. Spend as fast as possible: the Golem comes first. Then buy the next item as soon as it is affordable, at any moment, including during a wave. In Kill box style the simulation must allow building and upgrading during waves, using the same costs and rules as the game. Try three orders and report the best: (a) build all towers, then upgrade; (b) fully upgrade each tower before building the next; (c) build two towers, upgrade both, then repeat. Include specializations, trying both Golem choices and using the Lab's existing smart choice for towers.
-5. Hero powers work the same as in the Current robot.
-6. Reading: first use the Lab's current reading model unchanged. Then, for each difficulty's target cell only (Easy 40, Normal 60, Hard 80, Expert 100), run the best kill box again with the robot reading fewer words between waves: 5, 3, 1 and 0 (skip any number that is not lower than the level's normal count). The robot starts the next wave right away after those words. Keep all Rift Lock and Final Wave rules. If the locks never fill, stop at the Lab's wave limit and call it "did not finish". Report the lowest number that still wins at least 80 percent of runs, and the total words read.
-7. Results: use the same grid for the best kill box. Under each level list the Golem position (percent of trail), the build order, and the fewer-words results. The Copy results header must say "Robot: Kill box". Turn balance suggestions off for this style. Let Mr. Scott run one level or all levels.
-8. Do not change levels, creatures, defenders, costs, balance numbers, waves, words, the game engine's rules, speech, voices, Spanish supports, difficulty settings or save data. If the game and the Lab need a shared rule, read it from the game without changing how the game behaves.
-9. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-19: Kill box robot in the Balance Lab". Add to the Mr. Scott's decisions list in BUILD.md: "The Balance Lab must test Mr. Scott's kill box (one Golem plus Tesla Spires and Ember Cannons, built as fast as possible) before levels are retuned. (Nov 28)"
-```
-
-Done when (Mr. Scott checks):
-1. Balance Lab, Robot style Kill box, run W1-L5. The copied results say "Robot: Kill box".
-2. Run all levels and paste the results to Claude.
-3. Sync to GitHub.
-
-CLAUDE TESTS AFTER:
-- Only src/balance/, the Lab screen, BUILD.md and the session log changed.
-- Current robot results are unchanged.
-- Kill box buys during waves; compare W1-L5 with Mr. Scott's play.
-
----
-
-## S-18: Limit trail defenders
-
-Status: parked (Mr. Scott, Nov 28). Do not run unless he asks.
-
-Rules: at most 2 Stone Golems and 2 Spike Pits; no Golem, Spike Pit or Gravity Snare in the first 25 percent of the trail from the Rift; the Lab follows the same rules. Full prompt text was given in chat.
-
----
-
-## S-17: Words read during a wave count toward the next wave
-
-Status: synced (a6f92b9); code read, lint and build pass; play check from Mr. Scott
-Goes with: CHECKLIST Step 5b; Mr. Scott's decision Nov 28
-
-Why: words read during a wave pay full crystals but do not bring the next wave closer, so a fast reader earns far more per wave than the Balance Lab assumes (the Lab models only the words read between waves). Mr. Scott's son won Expert easily this way. With this change, every word still pays in full, crystals per wave stay what the Lab expects, and a fast reader simply gets the next wave sooner.
-
-PASTE INTO AI STUDIO:
-
-```
-Task: let words read during a wave count toward the next wave. Do only this task.
-
-Files: src/game/CanvasBattleEngine.ts, and src/components/BattleHUD.tsx only if the wave chip needs it. Leave everything else alone.
-
-1. Add a private counter wordsBankedInWave (starts at 0). While phase is 'wave', every word that would count toward wordsUntilWave between waves (use the exact same rule as the existing code that does this.wordsForgedInWait += 1) adds 1 to wordsBankedInWave, up to a cap of getWordsPerWave(). Words past the cap still pay crystals and everything else as they do now; they just do not bank. Do not start a wave from inside a wave.
-2. Every word keeps paying exactly what it pays now, during waves and between waves: crystals, Mega Forge, hero power charge, Rift Lock and mastery credit. Do not reduce any payout.
-3. At both places where a cleared wave goes to phase 'between' (the normal wave clear and the bonus wave clear), replace the reset with:
-   this.wordsForgedInWait = this.wordsBankedInWave;
-   this.wordsUntilWave = Math.max(0, this.getWordsPerWave() - this.wordsBankedInWave);
-   this.wordsBankedInWave = 0;
-   Keep the wave bonus crystals and the toast as they are.
-4. If wordsUntilWave is 0 after step 3, the next wave starts on its own after 3 seconds. Show this toast at the moment of the wave clear: "Next wave words already read! Wave {n} starts in 3 seconds." where {n} is the next wave number. The 3 seconds run on game time: they stop while the game is paused, while the miss instruction card is up, and during Time Freeze, and they follow 2x speed. Students can still build, upgrade and use the Send button during those 3 seconds. If the next wave is the Final Wave, use the same rule.
-5. Reset wordsBankedInWave to 0 when a battle starts, when the final wave is cleared, and in startBonusSurge.
-6. During a wave, the wave chip in BattleHUD shows the countdown for the next wave the same way it does between waves (for example "W4 · 5w"), going down as words are banked. Only change BattleHUD if it does not already show this.
-7. Keep working exactly as now: the Wave 3s and Fluent playtest buttons (still in Teacher Mode only), speech checking, tap mode, voices, Spanish supports, save data, difficulty and dials, the Balance Lab (src/balance/ stays untouched), Expert grace and the miss instruction card.
-8. Housekeeping: run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-17: words read during a wave count toward the next wave (3 second start when already read)". Add this line to the Mr. Scott's decisions list in BUILD.md: "Words read during a wave count toward the next wave; every word still pays in full. A fast reader gets the next wave sooner instead of extra crystals per wave. (Nov 28)"
-```
-
-Done when (Mr. Scott checks):
-1. Play a World 1 level, keep reading during wave 1: the wave chip counts down during the wave, and after the wave clears, the toast says the next wave starts in 3 seconds and it does.
-2. Read nothing during a wave: after it clears, you still need the usual words before the next wave.
-3. Teacher Mode, Wave 3s button on an Expert level: it should no longer feel like an easy win.
-4. Your son replays an Expert level reading as fast as he can: still winnable, but hard.
-5. Sync to GitHub.
-
-CLAUDE TESTS AFTER:
-- git diff: only CanvasBattleEngine.ts (and BattleHUD.tsx if needed), BUILD.md and the session log.
-- Read the banking code: cap at one wave of words, payouts unchanged, 3 second start uses game time.
-- Headless play: read during a wave and check the next wave starts 3 seconds after the clear.
-
----

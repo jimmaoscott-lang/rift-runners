@@ -62,7 +62,7 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
   - **When to sync:** once per batch. Add "Sync now" to the Done when list of any prompt that adds art or audio or changes many files, so that prompt gets its own save point.
   - **Each sync:** change fewer than 150 files and less than 15 MB (added and changed files, full size). These are cautious project numbers; no published source gives the exact limit. Split bigger work into more than one task and sync.
   - **Whole repo:** the 150 file and 15 MB numbers do not apply to the total. Stay under 1,000 files (AI Studio's reported GitHub import limit), keep every file under 50 MB, and keep the published site under 1 GB.
-  - Still ask for compressed art and packed audio sprites, so syncs stay small and the game loads well on Chromebooks. Sources are in `docs/STUDIO-TESTS.md`, Test 5.
+  - Still ask for compressed art and packed audio sprites, so syncs stay small and the game loads well on Chromebooks. Sources are in `docs/archive/STUDIO-TESTS-ARCHIVE.md`, Test 5.
 - **Words and runes:** Claude writes or approves every word list. AI Studio may draft them, but Claude runs `tools/check_decodable.py` and the classroom-safe word check on the Studio's word data before a level ships.
 - Write prompts in plain English. AI Studio reads them; Mr. Scott should be able to follow them too.
 
