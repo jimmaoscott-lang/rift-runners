@@ -106,6 +106,9 @@ async def turn_tap_only_off(page):
 
 async def mic_ui_visible(page):
     body = (await page.inner_text("body")).lower()
+    # The Settings voice picker says "your recorded Azure voice library". That is our own recorded
+    # audio clips (same origin), not the speech service, so it does not count as mic text.
+    body = body.replace("recorded azure voice library", "recorded voice library")
     hits = [w for w in ("say it", "speak now", "starting mic", "mic check", "voice check:", "azure", "browser mic")
             if w in body]
     return hits
