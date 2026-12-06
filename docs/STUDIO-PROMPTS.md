@@ -16,7 +16,6 @@ Goes with: CHECKLIST step, test report problem number
 
 PASTE INTO AI STUDIO:
 <the prompt>
-<last step: "End your report to Mr. Scott with these lines, exactly:" then, for the last prompt of a batch or a Sync now prompt, "Sync to GitHub now.", "Next Claude session: <model>." and "Starting message: \"<one line>\"". A prompt in the middle of a batch ends with "Next: run S-## in AI Studio." instead>
 
 CLAUDE TESTS AFTER:
 <what Claude checks in the next session>
@@ -75,19 +74,13 @@ const BLEND_LEAD_NEAR_SWAPS: Record<string, string[]> = {
 5. Must keep working: speech checking for every word in Worlds 1 to 3 (the saved Azure results in tools/studio-tests/mic-fixtures in jimmaoscott-lang/rift-runners must score exactly the same), tap mode, Spanish supports, voice fits and Voice Check, rift locks, saved progress, the Balance Lab and Builder Mode.
 
 6. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry starting: "S-103: start blend check no longer fails a clean blend when Azure blurs the first letter (blank, blink, frog, freng)." In BUILD.md section 4 C add one line: "Start blends (S-103, Claude's numbers): when Azure hears the first letter as the l or r after it, the first letter needs 92 in every mode, and the reading misses if Azure heard the word without its first letter. When Azure hears the first letter as another sound and the l or r is clean (95 or more), the first letter needs 75, except real swaps (b for p or d, f for v, k for g and the like), which keep 95 (grace 84)."
-
-7. This is the last prompt of the batch. End your report to Mr. Scott with these lines, exactly:
-   Sync to GitHub now.
-   Next Claude session: Sonnet.
-   Starting message: "S-103 is synced. Read CLAUDE.md and docs/STATUS.md, then test it."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
 2. The session log shows the after table: 58 of 60 correct readings pass (only teen blink and male freng miss) and all 32 dropped-letter readings miss.
 3. Play a World 2 blend level for a minute: words read right still pass.
-4. AI Studio's report ends with "Sync to GitHub now.", the next Claude model (Sonnet) and the starting message.
-5. On a real mic in Mistveil Gorge or a World 2 level: read blank, blink and frog right (should pass), then read "lack" when black comes up (should miss).
+4. On a real mic in Mistveil Gorge or a World 2 level: read blank, blink and frog right (should pass), then read "lack" when black comes up (should miss).
 
 CLAUDE TESTS AFTER:
 - Diff touches only the four constants, the six new lines and the two changed lines in speech.ts, BUILD.md and the session log.

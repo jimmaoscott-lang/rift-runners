@@ -37,7 +37,14 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
 5. **Write a ranked problem list** into `docs/STUDIO-TESTS.md` (newest at the top): what broke, why it matters for students, and how sure Claude is.
 6. **Write the next batch of prompts** (2 to 4) in `docs/STUDIO-PROMPTS.md` and give them to Mr. Scott in chat, ready to copy, in order. Test scripts are in `tools/studio-tests/`; reuse them.
 7. Update `docs/STATUS.md` and `CHECKLIST.md`, and add a SESSION-LOG entry. When files grow long, move finished prompts, old entries, old tests, old balance runs and checked-off items into `docs/archive/` (move, never delete). Commit and push this repo.
-8. End by telling him which model to start the next chat with, plus a one-line starting message.
+8. End by telling him which model to start the next chat with, plus a one-line starting message. **Every message where Claude hands work back to Mr. Scott ends this way** (Mr. Scott, Dec 6), even a short follow-up, using this exact layout as the last thing in the message:
+
+   **Next session**
+   - Model: <Opus, Sonnet or Haiku>
+   - Starting message (copy this):
+   ```
+   <one line>
+   ```
 
 Headless testing has limits: it cannot hear audio, use a real mic, or reach the speech worker from Claude's computer. Say so in the report, and list what Mr. Scott should check by hand.
 
@@ -51,7 +58,6 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 - **Protect what works.** List the features that must keep working (speech checking, voice fits, Spanish supports, save data).
 - **Include a "Done when" list** Claude can test and Mr. Scott can check.
 - **Tell AI Studio to finish its own housekeeping:** run `npm run lint` and `npm run build`, add a `docs/SESSION-LOG.md` entry in its repo, and update its `BUILD.md` or `docs/DESIGN.md` if a rule changed.
-- **End every prompt with the next step** (Mr. Scott, Dec 6). The last step tells AI Studio to end its report with exact lines. The last prompt of a batch (or a "Sync now" prompt) gives "Sync to GitHub now.", "Next Claude session: <model>." and "Starting message: \"<one line>\"". A prompt in the middle of a batch gives "Next: run S-## in AI Studio." Pick the model from the Model guide below.
 - **Keep the GitHub sync working:**
   - **When to sync:** once per batch. Add "Sync now" to the Done when list of any prompt that adds art or audio or changes many files, so that prompt gets its own save point.
   - **Each sync:** change fewer than 150 files and less than 15 MB (added and changed files, full size). These are cautious project numbers; no published source gives the exact limit. Split bigger work into more than one task and sync.
