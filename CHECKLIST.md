@@ -185,7 +185,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] S-103 stopped at step 2 (Dec 6): Opus wrote a new S-103 from the full benchmark table (Test 52: 58 of 60 correct readings pass, 0 of 32 dropped-letter readings pass on Claude's copy)
 - [x] Mr. Scott runs the new S-103 (start blends) and syncs; Claude tests it (passed Dec 6, Test 53, Studio 7c7dc69)
 - [x] Mr. Scott's real mic check after S-103 (Dec 6): played all of Mistveil Gorge on Expert; misreads were all caught; only the rune grong was marked wrong when read right
-- [ ] grong fails on a real mic when read right: Mr. Scott records 5 tries on the mic test page (rebuilt from Studio 7c7dc69) and attaches the download; Claude writes the fix
+- [x] grong on the mic test page (Mr. Scott, Dec 6): passed 4 of 5 read right. No change
+- [ ] Watch: grong. If students read it right and miss often, attach a mic test download and Claude checks the Azure numbers or makes it tap only
 - [ ] Watch: the 92 limit for a first letter heard as l or r has thin room (correct blank 92 to 97, dropped-letter readings up to 89 over two Azure runs); decide from real mic tries (Test 53 problem 1)
 - [ ] Watch: grace mode passes a swapped first letter (plack, vrog) at 84 or more; check real mic tries before changing (Test 52 problem 3)
 - [ ] Sonnet: W3-L5 word-list prompt from docs/WORD-PLAN.md

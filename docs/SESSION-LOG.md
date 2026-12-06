@@ -35,6 +35,7 @@ Newest entry at the top. Each session adds one entry.
 - S-103 moved to the prompt archive. s103_table.py now takes the log and output paths.
 - No new prompts this session. Next: Mr. Scott's real mic check; a Sonnet chat writes the W3-L5 word-list prompt.
 - Later the same session: Mr. Scott played all of Mistveil Gorge on Expert with a real mic. It felt good, every misread he tried was caught, and the only problem was the rune grong, marked wrong when read right. AI Studio's test voices passed grong 4 of 4, so the cause needs his real Azure numbers. Rebuilt mic-test.html from Studio 7c7dc69 (15 level choices, Mistveil Gorge included; loads clean).
+- Mr. Scott then read grong on the rebuilt mic test page: 4 of 5 passed. Claude's call: no change; watch item.
 - Not tested: speech worker.
 
 ## December 6, 2026 (Opus): Test 52, S-104 and S-105 tested; new S-103 written
