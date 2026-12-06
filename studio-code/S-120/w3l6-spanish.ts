@@ -1,0 +1,46 @@
+// PART A. Add these 32 lines inside WORD_GLOSSES in src/data/ellSpanish.ts, directly after the line that starts "  flame: {"
+// (the last entry, just before the closing "};" that comes before "export function getWordGloss").
+  take: { es: 'tomar o llevar', enDef: 'To grab something and carry it, or to accept it.' },
+  same: { es: 'mismo o igual', enDef: 'Exactly alike, not different in any way.' },
+  state: { es: 'estado', enDef: 'One part of a country, or the condition something is in.', cognate: true },
+  gave: { es: 'dio', enDef: 'Past tense of give (handed something to someone).' },
+  date: { es: 'fecha', enDef: 'A day on the calendar, or a planned time to meet someone.' },
+  trade: { es: 'cambiar o intercambio', enDef: 'To swap one thing for another.' },
+  safe: { es: 'seguro', enDef: 'Not in danger and not likely to be hurt.' },
+  base: { es: 'base', enDef: 'The bottom of something, or a place where a team gathers and stays.', cognate: true },
+  scale: { es: 'escala o escama', enDef: 'A tool for weighing, or one of the thin hard plates on a fish or snake.' },
+  grade: { es: 'grado o calificación', enDef: 'A score on a test, or a year of school, like ninth grade.', cognate: true },
+  wave: { es: 'ola o saludar con la mano', enDef: 'A ridge of water moving across the sea, or to move your hand to say hello.' },
+  frame: { es: 'marco', enDef: 'The border that holds a picture or a window in place.' },
+  plate: { es: 'plato', enDef: 'A flat dish you eat food from.', cognate: true },
+  crane: { es: 'grúa', enDef: 'A tall machine that lifts heavy things, or a bird with long legs.' },
+  skate: { es: 'patinar o patín', enDef: 'To glide over ice or the ground on blades or wheels, or the boot you wear to do it.' },
+  blaze: { es: 'llamarada o incendio', enDef: 'A large, bright fire.' },
+  shape: { es: 'forma', enDef: 'The outline or form of something, like a circle or a square.' },
+  life: { es: 'vida', enDef: 'The time from birth to death, or the state of being alive.' },
+  side: { es: 'lado', enDef: 'One edge or surface of something, or one team in a contest.' },
+  five: { es: 'cinco', enDef: 'The number that comes after four.' },
+  fine: { es: 'bien o fino', enDef: 'Very good or all right, or very thin and delicate.' },
+  size: { es: 'tamaño', enDef: 'How big or small something is.' },
+  wide: { es: 'ancho', enDef: 'Large from one side to the other.' },
+  prime: { es: 'principal o primero', enDef: 'First in importance, or the best part of something.', cognate: true },
+  rise: { es: 'subir o levantarse', enDef: 'To go up, or to get out of bed and stand.' },
+  prize: { es: 'premio', enDef: 'A reward you get for winning or doing something great.' },
+  slide: { es: 'deslizar o resbalar', enDef: 'To move smoothly across a surface, or a ramp you ride down.' },
+  tribe: { es: 'tribu', enDef: 'A group of people who share a home, a culture, and a leader.', cognate: true },
+  broke: { es: 'se rompió o sin dinero', enDef: 'Past tense of break (snapped apart), or having no money.' },
+  rose: { es: 'rosa', enDef: 'A flower with a sweet smell and thorns on its stem.', cognate: true },
+  smoke: { es: 'humo', enDef: 'The gray cloud that rises from something burning.' },
+  stove: { es: 'estufa', enDef: 'A kitchen machine with burners that heats pots and pans.' },
+
+// PART B. Add these lines in the Spanish cutscene captions object in src/data/ellSpanish.ts, directly after the
+// 'w3-l05-def-v1-1' entry and before 'bt-open-v1-1'.
+  'w3-l06-open-v1-1': [
+    'La Fortaleza de la Aguja Tormentosa. Lee cada palabra con e muda para defender la fortaleza.',
+  ],
+  'w3-l06-vic-v1-1': [
+    'La Fortaleza de la Aguja Tormentosa está sellada. Las Agujas de Plata son tuyas.',
+  ],
+  'w3-l06-def-v1-1': [
+    'Las criaturas del rift asaltaron la fortaleza. Reagrúpate e inténtalo de nuevo.',
+  ],

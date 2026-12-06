@@ -1,0 +1,108 @@
+diff --git a/src/components/RuneForgePanel.tsx b/src/components/RuneForgePanel.tsx
+index 2a2d921..7b6efed 100644
+--- a/src/components/RuneForgePanel.tsx
++++ b/src/components/RuneForgePanel.tsx
+@@ -95,6 +95,7 @@ function hintSoundPhrase(entry: WordEntry, pat: string): string {
+   if (pat === 'soft_c') return 'soft c';
+   if (pat === 'soft_g') return 'soft g';
+   if (pat === 'long_closed') return 'long vowel';
++  if (/^[aeiou]_e$/.test(pat) || pat === 'u_e_oo') return 'silent e';
+   return pat.length > 1 ? `"${hintSoundName(entry, pat)}" sound` : 'vowel sound';
+ }
+ 
+diff --git a/src/components/TitleScreen.tsx b/src/components/TitleScreen.tsx
+index 6b316e8..6aec5b3 100644
+--- a/src/components/TitleScreen.tsx
++++ b/src/components/TitleScreen.tsx
+@@ -17,6 +17,7 @@ import {
+   DifficultyId,
+   LevelConfig,
+   LevelId,
++  getPatternRule,
+   LEVELS,
+   PatternKey,
+   WORLD_ORDER,
+@@ -30,6 +31,9 @@ import {
+   StoredProgress,
+ } from '../lib/metrics';
+ 
++// Levels that are the boss of their world (the card says Boss).
++const BOSS_LEVEL_IDS = new Set(['w1-l5', 'w2-l5', 'w3-l6']);
++
+ interface TitleScreenProps {
+   activeLevel: LevelConfig;
+   progress: StoredProgress;
+@@ -247,7 +251,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
+               </span>
+             </div>
+ 
+-            <div className="relative grid grid-cols-2 sm:grid-cols-5 gap-2">
++            <div
++              className={`relative grid grid-cols-2 gap-2 ${
++                worldLevelIds.length >= 6 ? 'sm:grid-cols-6' : 'sm:grid-cols-5'
++              }`}
++            >
+               <div
+                 aria-hidden="true"
+                 className={`pointer-events-none hidden sm:block absolute left-8 right-8 top-5 h-0.5 ${
+@@ -261,15 +269,16 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
+                 const isUnlocked = unlockedIds.has(lv.id);
+                 const lvStars =
+                   progress.levelStars?.[lv.id] ?? (lv.id === 'w1-l1' ? progress.bestStars : 0);
++                const isBoss = BOSS_LEVEL_IDS.has(lv.id);
+                 const shortSkill = isUpcoming
+-                  ? lv.num === 5
++                  ? isBoss
+                     ? 'Boss · Next'
+                     : `${lv.vowels.slice(0, 3).join(' · ')} · Next`
+-                  : lv.num === 5
++                  : isBoss
+                   ? `Boss · ${lv.vowels.length > 3 ? `All ${lv.vowels.length}` : lv.vowels.join(' · ')}`
+                   : lv.vowels.length >= 5
+                   ? `All ${lv.vowels.length}`
+-                  : lv.vowels.join(' · ');
++                  : lv.vowels.map((k) => getPatternRule(k).shortLabel || k).join(' · ');
+ 
+                 return (
+                   <button
+@@ -334,7 +343,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
+                         </span>
+                       )}
+                     </div>
+-                    <div className="mt-1.5 text-xs font-bold leading-tight truncate w-full">
++                    <div
++                      className={`mt-1.5 font-bold leading-tight truncate w-full ${
++                        worldLevelIds.length >= 6 ? 'text-[11px]' : 'text-xs'
++                      }`}
++                    >
+                       {lv.name}
+                     </div>
+                     <div
+diff --git a/src/lib/audio.ts b/src/lib/audio.ts
+index c077928..d56d659 100644
+--- a/src/lib/audio.ts
++++ b/src/lib/audio.ts
+@@ -18,6 +18,9 @@ const TILE_START_BLENDS = new Set([
+   'br', 'cr', 'dr', 'tr', 'pr', 'gl', 'pl', 'sl', 'sm', 'sn', 'sw', 'sk', 'sc', 'fl', 'tw',
+ ]);
+ 
++// Words where the s before a final silent e says z (the s tile plays the z sound).
++const VOICED_S_E_WORDS = new Set(['use', 'fuse', 'these', 'chose', 'rise', 'rose']);
++
+ function normalizeTileSound(raw: string): string {
+   const k = raw.toLowerCase();
+   if (k === 'll') return 'l';
+@@ -70,6 +73,13 @@ export function tileSoundKey(
+     if (isTarget || isSilentE) {
+       return vowelSound || pat;
+     }
++    if (
++      rawTile === 's' &&
++      idx === tiles.length - 2 &&
++      VOICED_S_E_WORDS.has(tiles.join('').toLowerCase())
++    ) {
++      return 'z';
++    }
+     return normalizeTileSound(rawTile);
+   }
+ 

@@ -1,0 +1,57 @@
+S-120 wiring edits. Each block says the file, the old text and the new text. Make exactly these changes and no others.
+
+FILE: src/data/level1.ts
+
+1. LevelId type (line 4). Add 'w3-l6' after 'w3-l5':
+OLD:
+ | 'w3-l4' | 'w3-l5' | (string & {});
+NEW:
+ | 'w3-l4' | 'w3-l5' | 'w3-l6' | (string & {});
+
+2. W3_LEVEL5 (the object that starts "export const W3_LEVEL5: LevelConfig"). Change one line:
+OLD:
+  rewardSummary: 'Silver Crown sealed',
+  nextLevelId: undefined,
+NEW:
+  rewardSummary: 'Silver Crown sealed',
+  nextLevelId: 'w3-l6',
+
+3. Paste w3l6-words.ts and then w3l6-level.ts (in that order, one blank line between them), directly after the closing "};" of W3_LEVEL5
+and before the comment line "// Expert Wave 1 for World 2 (Claude, S-51)". W3_LEVEL6 must come after W3_LEVEL5 because it copies it.
+
+4. LEVELS (the object "export const LEVELS"):
+OLD:
+  'w3-l5': W3_LEVEL5,
+};
+NEW:
+  'w3-l5': W3_LEVEL5,
+  'w3-l6': W3_LEVEL6,
+};
+
+5. LEVEL_ORDER (the list "export const LEVEL_ORDER"):
+OLD:
+  'w3-l5',
+];
+NEW:
+  'w3-l5',
+  'w3-l6',
+];
+
+6. WORLDS.w3 (inside "export const WORLDS"). Leave subtitle as it is. Change only levelIds:
+OLD:
+    levelIds: ['w3-l1', 'w3-l2', 'w3-l3', 'w3-l4', 'w3-l5'],
+NEW:
+    levelIds: ['w3-l1', 'w3-l2', 'w3-l3', 'w3-l4', 'w3-l5', 'w3-l6'],
+
+FILE: src/game/sprites.ts
+
+7. MAP_URLS. Add one line directly after the 'w3-l5' line:
+OLD:
+  'w3-l5': '/src/assets/images/map_w3_l3_skyreach_bridge_1796326740614.jpg',
+NEW:
+  'w3-l5': '/src/assets/images/map_w3_l3_skyreach_bridge_1796326740614.jpg',
+  'w3-l6': '/src/assets/images/map_w3_l3_skyreach_bridge_1796326740614.jpg',
+
+FILE: src/data/ellSpanish.ts
+
+8. Paste PART A and PART B of w3l6-spanish.ts where that file says.

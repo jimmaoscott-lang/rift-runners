@@ -1,0 +1,305 @@
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index 35b5d31..8c39803 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -599,6 +599,38 @@ export const WORD_GLOSSES: Record<string, WordGloss> = {
+   globe: { es: 'globo terráqueo', enDef: 'A round sphere showing a map of the whole Earth.', cognate: true },
+   smile: { es: 'sonreír o sonrisa', enDef: 'To curve the corners of your mouth upward in happiness.' },
+   flame: { es: 'llama', enDef: 'The bright glowing tongue of fire rising from something burning.' },
++  take: { es: 'tomar o llevar', enDef: 'To grab something and carry it, or to accept it.' },
++  same: { es: 'mismo o igual', enDef: 'Exactly alike, not different in any way.' },
++  state: { es: 'estado', enDef: 'One part of a country, or the condition something is in.', cognate: true },
++  gave: { es: 'dio', enDef: 'Past tense of give (handed something to someone).' },
++  date: { es: 'fecha', enDef: 'A day on the calendar, or a planned time to meet someone.' },
++  trade: { es: 'cambiar o intercambio', enDef: 'To swap one thing for another.' },
++  safe: { es: 'seguro', enDef: 'Not in danger and not likely to be hurt.' },
++  base: { es: 'base', enDef: 'The bottom of something, or a place where a team gathers and stays.', cognate: true },
++  scale: { es: 'escala o escama', enDef: 'A tool for weighing, or one of the thin hard plates on a fish or snake.' },
++  grade: { es: 'grado o calificación', enDef: 'A score on a test, or a year of school, like ninth grade.', cognate: true },
++  wave: { es: 'ola o saludar con la mano', enDef: 'A ridge of water moving across the sea, or to move your hand to say hello.' },
++  frame: { es: 'marco', enDef: 'The border that holds a picture or a window in place.' },
++  plate: { es: 'plato', enDef: 'A flat dish you eat food from.', cognate: true },
++  crane: { es: 'grúa', enDef: 'A tall machine that lifts heavy things, or a bird with long legs.' },
++  skate: { es: 'patinar o patín', enDef: 'To glide over ice or the ground on blades or wheels, or the boot you wear to do it.' },
++  blaze: { es: 'llamarada o incendio', enDef: 'A large, bright fire.' },
++  shape: { es: 'forma', enDef: 'The outline or form of something, like a circle or a square.' },
++  life: { es: 'vida', enDef: 'The time from birth to death, or the state of being alive.' },
++  side: { es: 'lado', enDef: 'One edge or surface of something, or one team in a contest.' },
++  five: { es: 'cinco', enDef: 'The number that comes after four.' },
++  fine: { es: 'bien o fino', enDef: 'Very good or all right, or very thin and delicate.' },
++  size: { es: 'tamaño', enDef: 'How big or small something is.' },
++  wide: { es: 'ancho', enDef: 'Large from one side to the other.' },
++  prime: { es: 'principal o primero', enDef: 'First in importance, or the best part of something.', cognate: true },
++  rise: { es: 'subir o levantarse', enDef: 'To go up, or to get out of bed and stand.' },
++  prize: { es: 'premio', enDef: 'A reward you get for winning or doing something great.' },
++  slide: { es: 'deslizar o resbalar', enDef: 'To move smoothly across a surface, or a ramp you ride down.' },
++  tribe: { es: 'tribu', enDef: 'A group of people who share a home, a culture, and a leader.', cognate: true },
++  broke: { es: 'se rompió o sin dinero', enDef: 'Past tense of break (snapped apart), or having no money.' },
++  rose: { es: 'rosa', enDef: 'A flower with a sweet smell and thorns on its stem.', cognate: true },
++  smoke: { es: 'humo', enDef: 'The gray cloud that rises from something burning.' },
++  stove: { es: 'estufa', enDef: 'A kitchen machine with burners that heats pots and pans.' },
+ };
+ 
+ export function getWordGloss(
+@@ -1037,6 +1069,15 @@ export const SPANISH_CUTSCENE_CAPTIONS: Record<string, string[]> = {
+   'w3-l05-def-v1-1': [
+     'Las criaturas del rift invadieron la cima. Reagrúpate e inténtalo de nuevo.',
+   ],
++  'w3-l06-open-v1-1': [
++    'La Fortaleza de la Aguja Tormentosa. Lee cada palabra con e muda para defender la fortaleza.',
++  ],
++  'w3-l06-vic-v1-1': [
++    'La Fortaleza de la Aguja Tormentosa está sellada. Las Agujas de Plata son tuyas.',
++  ],
++  'w3-l06-def-v1-1': [
++    'Las criaturas del rift asaltaron la fortaleza. Reagrúpate e inténtalo de nuevo.',
++  ],
+   'bt-open-v1-1': [
+     'Bienvenido al Entrenamiento Básico de Corredores. Veamos qué habilidades ya dominas.',
+     'Muestra lo que sabes para abrir tu nivel inicial ideal en el mapa.',
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 3b16360..580d746 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -1,7 +1,7 @@
+ export type WorldId = 'training' | 'w1' | 'w2' | 'w3';
+ export type VowelKey = 'a' | 'e' | 'i' | 'o' | 'u';
+ export type PatternKey = VowelKey | (string & {});
+-export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | (string & {});
++export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | (string & {});
+ export type DifficultyId = 'easy' | 'normal' | 'hard' | 'expert';
+ 
+ export interface DifficultyConfig {
+@@ -5536,7 +5536,7 @@ export const W3_LEVEL5: LevelConfig = {
+     'A road climbs to a fortress of silver towers at the top of the world. Hold the summit while you master soft c and g, three-letter blends and long vowels with no silent e.',
+   wordsSummary: 'soft c and g, three-letter blends and long vowels with no silent e, with more start blends, plus runes',
+   rewardSummary: 'Silver Crown sealed',
+-  nextLevelId: undefined,
++  nextLevelId: 'w3-l6',
+   vowels: ['soft_c', 'soft_g', 'blend3', 'long_closed'],
+   runeRate: 0.33,
+   realWords: W3_L5_REAL_WORDS,
+@@ -5544,6 +5544,186 @@ export const W3_LEVEL5: LevelConfig = {
+   cutscenes: W3_L5_CUTSCENES,
+ };
+ 
++// ---------------------------------------------------------------------------
++// World 3 · Level 6: Stormspire Keep (the World 3 boss level: silent e a_e, i_e, o_e, u_e)
++// Word list by Claude (S-120). Do not change a word, rune or choice without Claude.
++// ---------------------------------------------------------------------------
++export const W3_L6_REAL_WORDS: WordEntry[] = [
++  // Long a (a_e)
++  { w: 'make', kind: 'real', pattern: 'a_e', tiles: ['m', 'a', 'k', 'e'], targetTileIdx: 1, options: ['mike', 'mad'], es: 'hacer' },
++  { w: 'made', kind: 'real', pattern: 'a_e', tiles: ['m', 'a', 'd', 'e'], targetTileIdx: 1, options: ['mad', 'mud'], es: 'hizo' },
++  { w: 'take', kind: 'real', pattern: 'a_e', tiles: ['t', 'a', 'k', 'e'], targetTileIdx: 1, options: ['tap', 'tame'], es: 'tomar o llevar' },
++  { w: 'same', kind: 'real', pattern: 'a_e', tiles: ['s', 'a', 'm', 'e'], targetTileIdx: 1, options: ['sad', 'safe'], es: 'mismo o igual' },
++  { w: 'state', kind: 'real', pattern: 'a_e', tiles: ['st', 'a', 't', 'e'], targetTileIdx: 1, options: ['stag', 'stage'], es: 'estado', cognate: true },
++  { w: 'game', kind: 'real', pattern: 'a_e', tiles: ['g', 'a', 'm', 'e'], targetTileIdx: 1, options: ['gum', 'gem'], es: 'juego' },
++  { w: 'name', kind: 'real', pattern: 'a_e', tiles: ['n', 'a', 'm', 'e'], targetTileIdx: 1, options: ['nine', 'nap'], es: 'nombre' },
++  { w: 'late', kind: 'real', pattern: 'a_e', tiles: ['l', 'a', 't', 'e'], targetTileIdx: 1, options: ['let', 'lot'], es: 'tarde' },
++  { w: 'gave', kind: 'real', pattern: 'a_e', tiles: ['g', 'a', 'v', 'e'], targetTileIdx: 1, options: ['gab', 'gate'], es: 'dio' },
++  { w: 'date', kind: 'real', pattern: 'a_e', tiles: ['d', 'a', 't', 'e'], targetTileIdx: 1, options: ['dam', 'dime'], es: 'fecha' },
++  { w: 'trade', kind: 'real', pattern: 'a_e', tiles: ['tr', 'a', 'd', 'e'], targetTileIdx: 1, options: ['trap', 'trail'], es: 'cambiar o intercambio' },
++  { w: 'safe', kind: 'real', pattern: 'a_e', tiles: ['s', 'a', 'f', 'e'], targetTileIdx: 1, options: ['sag', 'save'], es: 'seguro' },
++  { w: 'base', kind: 'real', pattern: 'a_e', tiles: ['b', 'a', 's', 'e'], targetTileIdx: 1, options: ['bat', 'bake'], es: 'base', cognate: true },
++  { w: 'lake', kind: 'real', pattern: 'a_e', tiles: ['l', 'a', 'k', 'e'], targetTileIdx: 1, options: ['like', 'lock'], es: 'lago' },
++  { w: 'scale', kind: 'real', pattern: 'a_e', tiles: ['sc', 'a', 'l', 'e'], targetTileIdx: 1, options: ['scab', 'scrape'], es: 'escala o escama' },
++  { w: 'grade', kind: 'real', pattern: 'a_e', tiles: ['gr', 'a', 'd', 'e'], targetTileIdx: 1, options: ['grab', 'gate'], es: 'grado o calificación', cognate: true },
++  { w: 'wave', kind: 'real', pattern: 'a_e', tiles: ['w', 'a', 'v', 'e'], targetTileIdx: 1, options: ['wag', 'wade'], es: 'ola o saludar con la mano' },
++  { w: 'frame', kind: 'real', pattern: 'a_e', tiles: ['fr', 'a', 'm', 'e'], targetTileIdx: 1, options: ['fram', 'flame'], es: 'marco' },
++  { w: 'plate', kind: 'real', pattern: 'a_e', tiles: ['pl', 'a', 't', 'e'], targetTileIdx: 1, options: ['plan', 'place'], es: 'plato', cognate: true },
++  { w: 'brave', kind: 'real', pattern: 'a_e', tiles: ['br', 'a', 'v', 'e'], targetTileIdx: 1, options: ['vrave', 'brive'], es: 'valiente' },
++  { w: 'flame', kind: 'real', pattern: 'a_e', tiles: ['fl', 'a', 'm', 'e'], targetTileIdx: 1, options: ['flap', 'blame'], es: 'llama' },
++  { w: 'crane', kind: 'real', pattern: 'a_e', tiles: ['cr', 'a', 'n', 'e'], targetTileIdx: 1, options: ['can', 'crave'], es: 'grúa' },
++  { w: 'skate', kind: 'real', pattern: 'a_e', tiles: ['sk', 'a', 't', 'e'], targetTileIdx: 1, options: ['skip', 'state'], es: 'patinar o patín' },
++  { w: 'blaze', kind: 'real', pattern: 'a_e', tiles: ['bl', 'a', 'z', 'e'], targetTileIdx: 1, options: ['vlaze', 'blize'], es: 'llamarada o incendio' },
++  { w: 'shape', kind: 'real', pattern: 'a_e', tiles: ['sh', 'a', 'p', 'e'], targetTileIdx: 1, options: ['shop', 'shade'], es: 'forma' },
++  // Long i (i_e)
++  { w: 'time', kind: 'real', pattern: 'i_e', tiles: ['t', 'i', 'm', 'e'], targetTileIdx: 1, options: ['tame', 'tin'], es: 'tiempo' },
++  { w: 'life', kind: 'real', pattern: 'i_e', tiles: ['l', 'i', 'f', 'e'], targetTileIdx: 1, options: ['lift', 'like'], es: 'vida' },
++  { w: 'side', kind: 'real', pattern: 'i_e', tiles: ['s', 'i', 'd', 'e'], targetTileIdx: 1, options: ['sit', 'sad'], es: 'lado' },
++  { w: 'line', kind: 'real', pattern: 'i_e', tiles: ['l', 'i', 'n', 'e'], targetTileIdx: 1, options: ['lane', 'lip'], es: 'línea', cognate: true },
++  { w: 'five', kind: 'real', pattern: 'i_e', tiles: ['f', 'i', 'v', 'e'], targetTileIdx: 1, options: ['fib', 'fire'], es: 'cinco' },
++  { w: 'fine', kind: 'real', pattern: 'i_e', tiles: ['f', 'i', 'n', 'e'], targetTileIdx: 1, options: ['fin', 'fan'], es: 'bien o fino' },
++  { w: 'drive', kind: 'real', pattern: 'i_e', tiles: ['dr', 'i', 'v', 'e'], targetTileIdx: 1, options: ['drip', 'dive'], es: 'conducir' },
++  { w: 'size', kind: 'real', pattern: 'i_e', tiles: ['s', 'i', 'z', 'e'], targetTileIdx: 1, options: ['sit', 'side'], es: 'tamaño' },
++  { w: 'wide', kind: 'real', pattern: 'i_e', tiles: ['w', 'i', 'd', 'e'], targetTileIdx: 1, options: ['win', 'wipe'], es: 'ancho' },
++  { w: 'ride', kind: 'real', pattern: 'i_e', tiles: ['r', 'i', 'd', 'e'], targetTileIdx: 1, options: ['rid', 'red'], es: 'montar' },
++  { w: 'prime', kind: 'real', pattern: 'i_e', tiles: ['pr', 'i', 'm', 'e'], targetTileIdx: 1, options: ['prim', 'price'], es: 'principal o primero', cognate: true },
++  { w: 'rise', kind: 'real', pattern: 'i_e', tiles: ['r', 'i', 's', 'e'], targetTileIdx: 1, options: ['rid', 'ride'], es: 'subir o levantarse' },
++  { w: 'smile', kind: 'real', pattern: 'i_e', tiles: ['sm', 'i', 'l', 'e'], targetTileIdx: 1, options: ['smell', 'mile'], es: 'sonreír o sonrisa' },
++  { w: 'prize', kind: 'real', pattern: 'i_e', tiles: ['pr', 'i', 'z', 'e'], targetTileIdx: 1, options: ['print', 'price'], es: 'premio' },
++  { w: 'slide', kind: 'real', pattern: 'i_e', tiles: ['sl', 'i', 'd', 'e'], targetTileIdx: 1, options: ['slit', 'slice'], es: 'deslizar o resbalar' },
++  { w: 'tribe', kind: 'real', pattern: 'i_e', tiles: ['tr', 'i', 'b', 'e'], targetTileIdx: 1, options: ['trip', 'tide'], es: 'tribu', cognate: true },
++  // Long o (o_e)
++  { w: 'home', kind: 'real', pattern: 'o_e', tiles: ['h', 'o', 'm', 'e'], targetTileIdx: 1, options: ['hum', 'hike'], es: 'casa' },
++  { w: 'hope', kind: 'real', pattern: 'o_e', tiles: ['h', 'o', 'p', 'e'], targetTileIdx: 1, options: ['hop', 'hate'], es: 'esperanza' },
++  { w: 'vote', kind: 'real', pattern: 'o_e', tiles: ['v', 'o', 't', 'e'], targetTileIdx: 1, options: ['bote', 'vite'], es: 'votar', cognate: true },
++  { w: 'code', kind: 'real', pattern: 'o_e', tiles: ['c', 'o', 'd', 'e'], targetTileIdx: 1, options: ['cod', 'cake'], es: 'código', cognate: true },
++  { w: 'note', kind: 'real', pattern: 'o_e', tiles: ['n', 'o', 't', 'e'], targetTileIdx: 1, options: ['not', 'nine'], es: 'nota', cognate: true },
++  { w: 'broke', kind: 'real', pattern: 'o_e', tiles: ['br', 'o', 'k', 'e'], targetTileIdx: 1, options: ['vroke', 'brike'], es: 'se rompió o sin dinero' },
++  { w: 'rose', kind: 'real', pattern: 'o_e', tiles: ['r', 'o', 's', 'e'], targetTileIdx: 1, options: ['rob', 'rope'], es: 'rosa', cognate: true },
++  { w: 'stone', kind: 'real', pattern: 'o_e', tiles: ['st', 'o', 'n', 'e'], targetTileIdx: 1, options: ['stun', 'stem'], es: 'piedra' },
++  { w: 'zone', kind: 'real', pattern: 'o_e', tiles: ['z', 'o', 'n', 'e'], targetTileIdx: 1, options: ['zip', 'zap'], es: 'zona', cognate: true },
++  { w: 'smoke', kind: 'real', pattern: 'o_e', tiles: ['sm', 'o', 'k', 'e'], targetTileIdx: 1, options: ['smog', 'smile'], es: 'humo' },
++  { w: 'spoke', kind: 'real', pattern: 'o_e', tiles: ['sp', 'o', 'k', 'e'], targetTileIdx: 1, options: ['spun', 'spin'], es: 'habló' },
++  { w: 'chose', kind: 'real', pattern: 'o_e', tiles: ['ch', 'o', 's', 'e'], targetTileIdx: 1, options: ['shose', 'chise'], es: 'eligió' },
++  { w: 'globe', kind: 'real', pattern: 'o_e', tiles: ['gl', 'o', 'b', 'e'], targetTileIdx: 1, options: ['glob', 'glove'], es: 'globo terráqueo', cognate: true },
++  { w: 'throne', kind: 'real', pattern: 'o_e', tiles: ['thr', 'o', 'n', 'e'], targetTileIdx: 1, options: ['thorn', 'throw'], es: 'trono' },
++  { w: 'stove', kind: 'real', pattern: 'o_e', tiles: ['st', 'o', 'v', 'e'], targetTileIdx: 1, options: ['stop', 'stone'], es: 'estufa' },
++  // Long u (u_e)
++  { w: 'use', kind: 'real', pattern: 'u_e', tiles: ['u', 's', 'e'], targetTileIdx: 0, options: ['up', 'yes'], es: 'usar', cognate: true },
++  { w: 'rule', kind: 'real', pattern: 'u_e', tiles: ['r', 'u', 'l', 'e'], targetTileIdx: 1, options: ['role', 'rail'], es: 'regla', vowelSound: 'u_e_oo' },
++  { w: 'tune', kind: 'real', pattern: 'u_e', tiles: ['t', 'u', 'n', 'e'], targetTileIdx: 1, options: ['tone', 'tan'], es: 'melodía', vowelSound: 'u_e_oo' },
++  { w: 'cube', kind: 'real', pattern: 'u_e', tiles: ['c', 'u', 'b', 'e'], targetTileIdx: 1, options: ['cub', 'cab'], es: 'cubo', cognate: true },
++  { w: 'cute', kind: 'real', pattern: 'u_e', tiles: ['c', 'u', 't', 'e'], targetTileIdx: 1, options: ['cut', 'cat'], es: 'lindo' },
++];
++
++export const W3_L6_RUNES: WordEntry[] = [
++  // a_e runes
++  { w: 'frafe', kind: 'rune', pattern: 'a_e', tiles: ['fr', 'a', 'f', 'e'], targetTileIdx: 1, options: ['frife', 'fraf'], azureRef: 'frafe' },
++  { w: 'dafe', kind: 'rune', pattern: 'a_e', tiles: ['d', 'a', 'f', 'e'], targetTileIdx: 1, options: ['dife', 'daf'], azureRef: 'dafe' },
++  { w: 'clale', kind: 'rune', pattern: 'a_e', tiles: ['cl', 'a', 'l', 'e'], targetTileIdx: 1, options: ['clile', 'clal'], azureRef: 'clale' },
++  { w: 'snade', kind: 'rune', pattern: 'a_e', tiles: ['sn', 'a', 'd', 'e'], targetTileIdx: 1, options: ['snide', 'snad'], azureRef: 'snade' },
++  { w: 'prane', kind: 'rune', pattern: 'a_e', tiles: ['pr', 'a', 'n', 'e'], targetTileIdx: 1, options: ['prine', 'pran'], azureRef: 'prane' },
++  { w: 'spame', kind: 'rune', pattern: 'a_e', tiles: ['sp', 'a', 'm', 'e'], targetTileIdx: 1, options: ['speme', 'spam'], azureRef: 'spame' },
++  // i_e runes
++  { w: 'smipe', kind: 'rune', pattern: 'i_e', tiles: ['sm', 'i', 'p', 'e'], targetTileIdx: 1, options: ['smape', 'smip'], azureRef: 'smipe' },
++  { w: 'plipe', kind: 'rune', pattern: 'i_e', tiles: ['pl', 'i', 'p', 'e'], targetTileIdx: 1, options: ['plape', 'plip'], azureRef: 'plipe' },
++  { w: 'sife', kind: 'rune', pattern: 'i_e', tiles: ['s', 'i', 'f', 'e'], targetTileIdx: 1, options: ['sofe', 'sif'], azureRef: 'sife' },
++  { w: 'spime', kind: 'rune', pattern: 'i_e', tiles: ['sp', 'i', 'm', 'e'], targetTileIdx: 1, options: ['spome', 'spim'], azureRef: 'spime' },
++  { w: 'nibe', kind: 'rune', pattern: 'i_e', tiles: ['n', 'i', 'b', 'e'], targetTileIdx: 1, options: ['nabe', 'nib'], azureRef: 'nibe' },
++  { w: 'crife', kind: 'rune', pattern: 'i_e', tiles: ['cr', 'i', 'f', 'e'], targetTileIdx: 1, options: ['crafe', 'crif'], azureRef: 'crife' },
++  // o_e runes
++  { w: 'bofe', kind: 'rune', pattern: 'o_e', tiles: ['b', 'o', 'f', 'e'], targetTileIdx: 1, options: ['bafe', 'bof'], azureRef: 'bofe' },
++  { w: 'drode', kind: 'rune', pattern: 'o_e', tiles: ['dr', 'o', 'd', 'e'], targetTileIdx: 1, options: ['drade', 'drod'], azureRef: 'drode' },
++  { w: 'plone', kind: 'rune', pattern: 'o_e', tiles: ['pl', 'o', 'n', 'e'], targetTileIdx: 1, options: ['plune', 'plon'], azureRef: 'plone' },
++  { w: 'snofe', kind: 'rune', pattern: 'o_e', tiles: ['sn', 'o', 'f', 'e'], targetTileIdx: 1, options: ['snafe', 'snof'], azureRef: 'snofe' },
++  { w: 'snote', kind: 'rune', pattern: 'o_e', tiles: ['sn', 'o', 't', 'e'], targetTileIdx: 1, options: ['snate', 'snop'], azureRef: 'snote' },
++  { w: 'joze', kind: 'rune', pattern: 'o_e', tiles: ['j', 'o', 'z', 'e'], targetTileIdx: 1, options: ['jaze', 'joz'], azureRef: 'joze' },
++  // u_e runes
++  { w: 'fluze', kind: 'rune', pattern: 'u_e', tiles: ['fl', 'u', 'z', 'e'], targetTileIdx: 1, options: ['flaze', 'fluz'], azureRef: 'fluze', vowelSound: 'u_e_oo' },
++  { w: 'trute', kind: 'rune', pattern: 'u_e', tiles: ['tr', 'u', 't', 'e'], targetTileIdx: 1, options: ['trate', 'trut'], azureRef: 'trute', vowelSound: 'u_e_oo' },
++  { w: 'lufe', kind: 'rune', pattern: 'u_e', tiles: ['l', 'u', 'f', 'e'], targetTileIdx: 1, options: ['lafe', 'luf'], azureRef: 'lufe', vowelSound: 'u_e_oo' },
++  { w: 'mume', kind: 'rune', pattern: 'u_e', tiles: ['m', 'u', 'm', 'e'], targetTileIdx: 1, options: ['mame', 'mum'], azureRef: 'mume' },
++  { w: 'sluze', kind: 'rune', pattern: 'u_e', tiles: ['sl', 'u', 'z', 'e'], targetTileIdx: 1, options: ['slaze', 'sluz'], azureRef: 'sluze', vowelSound: 'u_e_oo' },
++];
++
++export const W3_L6_CUTSCENES: Record<CutsceneId, CutsceneScript> = {
++  opening: {
++    id: 'opening',
++    title: 'Stormspire Keep',
++    subtitle: 'World 3 · Level 6 Opening',
++    beats: [
++      {
++        id: 'w3-l06-open-v1-1',
++        image: '/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Stormspire Keep. Read every silent e word to hold the keep.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  victory: {
++    id: 'victory',
++    title: 'Stormspire Keep Sealed',
++    subtitle: 'World 3 · Level 6 Victory',
++    beats: [
++      {
++        id: 'w3-l06-vic-v1-1',
++        image: '/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg',
++        motion: 'lift',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Stormspire Keep is sealed. The Silver Spires are yours.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  defeat: {
++    id: 'defeat',
++    title: 'Keep Breached',
++    subtitle: 'World 3 · Level 6 Defeat',
++    beats: [
++      {
++        id: 'w3-l06-def-v1-1',
++        image: '/src/assets/images/cutscene_defeat_breach_1795457392970.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'The rift creatures stormed the keep. Regroup and try again.',
++        ],
++        accent: 'crimson',
++      },
++    ],
++  },
++};
++
++export const W3_LEVEL6: LevelConfig = {
++  ...W3_LEVEL5,
++  id: 'w3-l6',
++  num: 6,
++  name: 'Stormspire Keep',
++  headline: 'Hold Stormspire Keep',
++  description:
++    'Storm clouds ring a keep at the top of the Silver Spires. Hold the keep while you read every silent e long vowel, with all the blends and endings you have learned.',
++  wordsSummary: 'silent e long vowels (a_e, i_e, o_e, u_e) with the blends and digraphs from Worlds 2 and 3, plus runes',
++  rewardSummary: 'Stormspire Keep sealed',
++  nextLevelId: undefined,
++  vowels: ['a_e', 'i_e', 'o_e', 'u_e'],
++  runeRate: 0.30,
++  realWords: W3_L6_REAL_WORDS,
++  runes: W3_L6_RUNES,
++  cutscenes: W3_L6_CUTSCENES,
++};
++
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+ W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+   { hp: 1.0, groups: [
+@@ -5593,6 +5773,7 @@ export const LEVELS: Record<string, LevelConfig> = {
+   'w3-l3': W3_LEVEL3,
+   'w3-l4': W3_LEVEL4,
+   'w3-l5': W3_LEVEL5,
++  'w3-l6': W3_LEVEL6,
+ };
+ 
+ export const LEVEL_ORDER: LevelId[] = [
+@@ -5611,6 +5792,7 @@ export const LEVEL_ORDER: LevelId[] = [
+   'w3-l3',
+   'w3-l4',
+   'w3-l5',
++  'w3-l6',
+ ];
+ 
+ export interface WorldDef {
+@@ -5641,7 +5823,7 @@ export const WORLDS: Record<string, WorldDef> = {
+     num: 3,
+     name: 'World 3: The Silver Spires',
+     subtitle: 'Silent-E, Long Vowels, Blends and Endings · Free Placement',
+-    levelIds: ['w3-l1', 'w3-l2', 'w3-l3', 'w3-l4', 'w3-l5'],
++    levelIds: ['w3-l1', 'w3-l2', 'w3-l3', 'w3-l4', 'w3-l5', 'w3-l6'],
+   },
+ };
+ 
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 7b55c72..3428669 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -63,6 +63,7 @@ export const MAP_URLS: Record<LevelId, string> = {
+   'w3-l3': '/src/assets/images/map_w3_l3_skyreach_bridge_1796326740614.jpg',
+   'w3-l4': '/src/assets/images/map_w3_l3_skyreach_bridge_1796326740614.jpg',
+   'w3-l5': '/src/assets/images/map_w3_l3_skyreach_bridge_1796326740614.jpg',
++  'w3-l6': '/src/assets/images/map_w3_l3_skyreach_bridge_1796326740614.jpg',
+ };
+ 
+ export const SPRITE_URLS: Record<SpriteKey, string> = {

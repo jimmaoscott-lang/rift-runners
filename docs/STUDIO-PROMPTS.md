@@ -364,10 +364,12 @@ CLAUDE TESTS AFTER:
 ## S-120: Stormspire Keep words, clips and level (World 3 boss level, all four silent e vowels)
 
 Status: ready
+Prewritten code: yes (tested on Studio 82d82d1). Code folder: studio-code/S-120/ (README.md explains each file).
 Before sending: Mr. Scott confirms or changes the level name (draft: Stormspire Keep; other ideas: Rimewind Citadel, Highspire Gate). The 115 sound spellings are already in docs/word-ipa.json.
-Goes with: CHECKLIST "W3 boss level"; docs/WORD-PLAN.md "W3-BOSS"; DESIGN.md "World 3 boss". Sync now. Run S-119 first.
+Goes with: CHECKLIST "W3 boss level"; docs/WORD-PLAN.md "W3-BOSS"; DESIGN.md "World 3 boss". Sync now. Run S-119 first (its code is in studio-code/S-119/).
 
 Why: the word list for the World 3 boss level. Claude chose and checked it (tools/studio-tests/w3boss_list.py: 0 flags in word_check.py, planned-level mode, choices included; check_decodable.py --plan 0 flags). It is the silent e capstone: every word is a_e, i_e, o_e or u_e, mixed together, with the blends and digraphs from Worlds 2 and 3 inside the words (brave, flame, stone, shape, chose, throne and so on). The four locks are a_e, i_e, o_e and u_e, and the level has 61 real words and 23 runes. No new pattern, no new rule card, no new sound clip and no new rule clip are needed: the game already has all of them. 115 new word clips are needed (27 words, 19 choices, 23 runes, 46 rune choices); 34 of the 61 real words already have clips, because they appear in World 3 Levels 1 to 5 or as tap choices. Each tap choice is a near miss. Most real words have a short-vowel partner as their first choice (hope: hop), so the short-versus-long contrast is heard again. Five words (chose, vote, broke, brave, blaze) use the Spanish swap tap sets instead (vote: bote, vite), the same way World 3 Level 4 used its swap sets. There are no heart words in this list; the World 3 heart words are saved for the Rift Seal and scout reports. The level borrows the Silver Crown map, waves and creatures for now so the words can be heard and played. The Flamethrower, a boss creature, the boss map, battle orders and the Rift Seal come in later prompts, after the Power Plan, and before any student reaches this level.
+The words, level and wiring are data with no graphics, so Claude has written and tested that code already (it builds, the word dump matches the list word for word, and Levels W3-L1 to W3-L5 and every Lab plan are unchanged). AI Studio copies it exactly and makes the 115 audio clips.
 
 PASTE INTO AI STUDIO:
 
@@ -375,9 +377,10 @@ PASTE INTO AI STUDIO:
 Task S-120: add World 3 Level 6, "Stormspire Keep", the World 3 boss level, with the silent e vowels a_e, i_e, o_e and u_e. Do only this task. S-119 must already be built.
 
 Files to change: src/data/level1.ts, src/data/ellSpanish.ts, src/game/sprites.ts (MAP_URLS only), public/assets/audio/words/ (new clips in the sprite and manifest), BUILD.md, docs/DESIGN.md, docs/SESSION-LOG.md.
+Prewritten code: Claude has written and tested the code for steps 1 and 3. Copy it exactly from the folder studio-code/S-120/ in jimmaoscott-lang/rift-runners (main branch), file by file as each step says. Do not retype or reorder it. If a file is missing or does not fit the current code, stop and tell Mr. Scott.
 Leave alone: src/lib/speech.ts, src/lib/audio.ts, src/components/ (all of it), src/data/placement.ts, src/balance/ (including src/balance/planned/), the battle engine, every other level, defenders and creatures (add no Flamethrower and no boss creature), maps, battle orders, the Rift Seal, costs, difficulty settings, save data, Builder Mode and public/assets/audio/ui/.
 
-1. Words. Add W3_L6_REAL_WORDS and W3_L6_RUNES exactly as listed, one entry each: word, pattern, tiles, targetTileIdx, options, es. Each row reads: word, pattern, tiles, targetTileIdx, [two tap choices], Spanish, and in brackets cognate (set cognate: true) or vowelSound 'u_e_oo' (set vowelSound to that value). All real words and runes use the pattern shown, which is also the lock. A word that has a start blend (brave, flame, stone and the like) is still an a_e, i_e, o_e or u_e word; its blend has no lock of its own. throne is an o_e word here (its tiles are thr, o, n, e and its target tile is the o).
+1. Words. Claude has written and tested this code. Copy it exactly from studio-code/S-120/w3l6-words.ts in jimmaoscott-lang/rift-runners (main branch). Do not retype or reorder it. If the file is missing or does not fit the current code, stop and tell Mr. Scott. The file holds the two arrays W3_L6_REAL_WORDS and W3_L6_RUNES; studio-code/S-120/w3l6-wiring.txt says where it goes (step 3). The table below is the human-readable record of the same words. The file is the source if they ever differ. Each entry has: word, pattern, tiles, targetTileIdx, options, es. Each row below reads: word, pattern, tiles, targetTileIdx, [two tap choices], Spanish, and in brackets cognate (set cognate: true) or vowelSound 'u_e_oo' (set vowelSound to that value). All real words and runes use the pattern shown, which is also the lock. A word that has a start blend (brave, flame, stone and the like) is still an a_e, i_e, o_e or u_e word; its blend has no lock of its own. throne is an o_e word here (its tiles are thr, o, n, e and its target tile is the o).
    make    a_e   [m,a,k,e]              1 [mike, mad]  hacer
    made    a_e   [m,a,d,e]              1 [mad, mud]  hizo
    take    a_e   [t,a,k,e]              1 [tap, tame]  tomar o llevar
@@ -466,7 +469,7 @@ Leave alone: src/lib/speech.ts, src/lib/audio.ts, src/components/ (all of it), s
    Runes are kind 'rune' with azureRef set to the rune itself, same row shape without Spanish. The four runes marked vowelSound 'u_e_oo' (fluze, trute, lufe, sluze) say oo as in rule; mume says yoo as in cube.
    Do not add, drop or swap any word, rune or choice. If one breaks something, stop and tell Mr. Scott instead of changing it.
    The 29 real words that also appear in World 3 Levels 1 to 5 (make, made, game, name, late, lake, time, line, ride, home, hope, code, note, stone, zone, spoke, use, rule, tune, cube, cute, drive, smile, globe, brave, flame, throne, vote, chose) are new entries in this level. Eight differ from the earlier entry on purpose: brave, vote and chose use the swap tap sets, and flame, drive, smile, globe, brave and throne have a_e, i_e or o_e as their pattern and target tile 1 (their earlier entries used a blend pattern). The other 21 are exact copies of their earlier entries. Do not edit the earlier levels' entries.
-   Add a Spanish meaning and an English definition line to src/data/ellSpanish.ts for every new real word that is not already in it, same shape as the other entries (es, enDef, and cognate: true where marked). These 32 need entries: take, same, state, gave, date, trade, safe, base, scale, grade, wave, frame, plate, crane, skate, blaze, shape, life, side, five, fine, size, wide, prime, rise, prize, slide, tribe, broke, rose, smoke, stove. Use the Spanish in the rows above; write each enDef as one short plain sentence a teen can follow, in the style of the existing entries (for example use: 'To put a tool, skill, or object to work for a purpose.').
+   Spanish. Claude has written and tested this code. Copy it exactly from studio-code/S-120/w3l6-spanish.ts (Part A: the 32 word entries for src/data/ellSpanish.ts, Part B: the three Spanish cutscene lines; the file says where each goes). Do not retype or reorder it. If the file is missing or does not fit the current code, stop and tell Mr. Scott. The 32 words that get entries are: take, same, state, gave, date, trade, safe, base, scale, grade, wave, frame, plate, crane, skate, blaze, shape, life, side, five, fine, size, wide, prime, rise, prize, slide, tribe, broke, rose, smoke, stove.
 
 2. New clips in Leda's voice, in the word sprite and manifest. Each is the word alone, no carrier phrase, clean start and end. Take the sounds from docs/word-ipa.json in jimmaoscott-lang/rift-runners (Claude added all 115 there). If any of the 115 is missing from that file, stop and tell Mr. Scott. Make them in batches of about 40 per TTS request (BUILD.md section 5, TTS quota hygiene). The list:
    Words (27): same, gave, date, trade, safe, base, scale, grade, wave, frame, crane, skate, blaze, shape, life, side, five, fine, size, wide, prime, rise, tribe, broke, rose, smoke, stove.
@@ -483,26 +486,19 @@ Leave alone: src/lib/speech.ts, src/lib/audio.ts, src/components/ (all of it), s
    - Rune choices. The long-vowel ones (frife, dife, clile, snide, prine, speme, spome, smape, plape, sofe, nabe, crafe, bafe, drade, plune, snafe, snate, jaze, flaze, trate, lafe, mame, slaze) say the long vowel; speme is /spiːm/ and plune is /pluːn/. The short ones (fraf, daf, clal, snad, pran, spam, smip, plip, sif, spim, nib, crif, bof, drod, plon, snof, snop, joz, fluz, trut, luf, mum, sluz) say the short vowel. Every short o says the short o of top (/ɑ/).
    - Blends have no vowel between the letters: frame is /fɹeɪm/, scale /skeɪl/, skate /skeɪt/, plate /pleɪt/, crane /kɹeɪn/, and the runes snade, clale, plipe, smipe, snofe, drode and sluze the same way.
 
-3. Level. Add W3_LEVEL6 by copying W3_LEVEL5, then change only these:
-   id 'w3-l6', num 6, name 'Stormspire Keep'
-   headline 'Hold Stormspire Keep'
-   description 'Storm clouds ring a keep at the top of the Silver Spires. Hold the keep while you read every silent e long vowel, with all the blends and endings you have learned.'
-   wordsSummary 'silent e long vowels (a_e, i_e, o_e, u_e) with the blends and digraphs from Worlds 2 and 3, plus runes'
-   rewardSummary 'Stormspire Keep sealed'
-   nextLevelId undefined
-   vowels ['a_e', 'i_e', 'o_e', 'u_e']
-   runeRate 0.30
-   realWords W3_L6_REAL_WORDS, runes W3_L6_RUNES
-   Keep the W3-L5 map, backdrop, path, no-build areas, waves, defenders, startCrystals, minWaves 7 and balance for now. The next prompts replace them. Add no new creature or defender in this task.
-   Cutscenes: add W3_L6_CUTSCENES by reusing W3-L5's existing images. No new images, no narration audio. Text only, one beat each, with the beat ids w3-l06-open-v1-1, w3-l06-vic-v1-1 and w3-l06-def-v1-1:
+3. Level and wiring. Claude has written and tested this code. Copy it exactly from studio-code/S-120/w3l6-level.ts (W3_L6_CUTSCENES and W3_LEVEL6) and follow studio-code/S-120/w3l6-wiring.txt (the exact old and new text for the LevelId type, W3_LEVEL5.nextLevelId, LEVELS, LEVEL_ORDER, WORLDS.w3.levelIds and MAP_URLS in src/game/sprites.ts). Do not retype or reorder it. If a file is missing or does not fit the current code, stop and tell Mr. Scott. For the record, this is what the code does (the files are the source if they ever differ):
+   W3_LEVEL6 copies W3_LEVEL5 and changes only: id 'w3-l6', num 6, name 'Stormspire Keep', headline 'Hold Stormspire Keep', description 'Storm clouds ring a keep at the top of the Silver Spires. Hold the keep while you read every silent e long vowel, with all the blends and endings you have learned.', wordsSummary 'silent e long vowels (a_e, i_e, o_e, u_e) with the blends and digraphs from Worlds 2 and 3, plus runes', rewardSummary 'Stormspire Keep sealed', nextLevelId undefined, vowels ['a_e', 'i_e', 'o_e', 'u_e'], runeRate 0.30, realWords W3_L6_REAL_WORDS, runes W3_L6_RUNES, cutscenes W3_L6_CUTSCENES.
+   It keeps the W3-L5 map, backdrop, path, no-build areas, waves, defenders, startCrystals, minWaves 7 and balance for now. The next prompts replace them. Add no new creature or defender in this task.
+   Cutscenes reuse W3-L5's images. No new images, no narration audio. Text only, one beat each, with the beat ids w3-l06-open-v1-1, w3-l06-vic-v1-1 and w3-l06-def-v1-1:
      opening: "Stormspire Keep. Read every silent e word to hold the keep."
      victory: "Stormspire Keep is sealed. The Silver Spires are yours."
      defeat: "The rift creatures stormed the keep. Regroup and try again."
-   Spanish for those three lines (add them to src/data/ellSpanish.ts under the same ids, as the W3-L5 lines are):
+   The cutscene screen titles in the file are "Stormspire Keep", "Stormspire Keep Sealed" and "Keep Breached" (subtitles "World 3 · Level 6 Opening", "Victory" and "Defeat").
+   Spanish for those three lines (in w3l6-spanish.ts Part B, under the same ids, as the W3-L5 lines are):
      "La Fortaleza de la Aguja Tormentosa. Lee cada palabra con e muda para defender la fortaleza."
      "La Fortaleza de la Aguja Tormentosa está sellada. Las Agujas de Plata son tuyas."
      "Las criaturas del rift asaltaron la fortaleza. Reagrúpate e inténtalo de nuevo."
-   Set W3_LEVEL5.nextLevelId = 'w3-l6'. Add 'w3-l6' to the LevelId type, LEVELS, LEVEL_ORDER and WORLDS.w3.levelIds. Leave WORLDS.w3.subtitle as it is. In MAP_URLS set 'w3-l6' to the same map image as 'w3-l5'. Do not touch the Power Plan files in src/balance/planned/; they already know the id w3-l6.
+   The wiring file sets W3_LEVEL5.nextLevelId to 'w3-l6', adds 'w3-l6' to the LevelId type, LEVELS, LEVEL_ORDER and WORLDS.w3.levelIds (WORLDS.w3.subtitle stays as it is), and sets MAP_URLS 'w3-l6' to the same map image as 'w3-l5'. Do not touch the Power Plan files in src/balance/planned/. They only use the id w3-l6 as a marker in their timeline (where the Flamethrower and two creatures first appear); the Power Plan level list starts at w4-l1, so a real w3-l6 does not clash with it.
    W3-L6 opens on the world map only after W3-L5 is won, like every other level.
 
 4. Must keep working: speech checking in speak mode (Azure first, Chrome fallback), tap mode, every word can be tapped to hear it, Spanish supports, rift locks, saved progress, the Balance Lab (it may list w3-l6 as a new built level, which is fine), Teacher Mode and Builder Mode. World 3 Levels 1 to 5 play exactly as before. The Balance Lab and its golden plans must not change for any other level.
@@ -524,10 +520,12 @@ Done when (Mr. Scott checks):
 7. Synced to GitHub.
 
 CLAUDE TESTS AFTER:
-- Diff touches only the files listed, plus new audio. Studio dump, then tools/studio-tests/s_boss_compare.py: the built w3-l6 matches tools/studio-tests/w3boss_list.py word for word (tiles, tap choices, Spanish, vowelSound, cognate), 0 problems; word_check.py (w3boss_list.py reads the dump): 0 flags.
+- Diff touches only the files listed, plus new audio, and the code files match studio-code/S-120/ exactly (compare with studio-code/S-120/S-120.patch). Studio dump, then tools/studio-tests/s_boss_compare.py: the built w3-l6 matches tools/studio-tests/w3boss_list.py word for word (tiles, tap choices, Spanish, vowelSound, cognate), 0 problems; word_check.py (w3boss_list.py reads the dump): 0 flags.
+- Re-run tools/studio-tests/golden_plans.ts check with golden_82d82d1.json: 0 plans moved.
 - Every word, choice and rune has a clip; 115 new clips; 0 new sounds; check:audio passes; the 32 new Spanish entries and the three Spanish cutscene lines are present.
-- Play W3-L6 at 1366 x 768 and 1093 x 614 (s102_soundkeys.py with level 6): lock bar shows four locks with no overlap; clip keys for the 14 words in S-119 plus fluze, mume, flame, shape, skate and blaze match; a miss shows the silent e hint and the right card (a_e or u_e_oo); the title screen shows six cards in World 3 with Boss on the sixth. W3-L1 to W3-L5 unchanged.
+- Play W3-L6 at 1366 x 768 and 1093 x 614 (s102_soundkeys.py with level 6): lock bar shows four locks with no overlap; clip keys for the 14 words in S-119 plus fluze, mume, flame, shape, skate and blaze match; a miss shows the silent e hint and the right card (a_e or u_e_oo); the title screen shows six cards in World 3 with Boss on the sixth (it reads "Boss · All 4"; no card label is cut off at 1093 wide). W3-L1 to W3-L5 unchanged.
 - Read the benchmark from the session log; write fix prompts for any correct reading that fails (tap-only runes) or any short-vowel swap that passes.
+- Claude already ran every one of these checks on the prewritten code before any clips existed (see studio-code/S-120/README.md); the only open item then was the 115 missing clips. After the clips are in, s_boss_compare.py should show 0 problems.
 - Next prompts after the Power Plan: boss map, Flamethrower, boss creature, then waves and balance on the robot. The Rift Seal and battle orders wait for the Lab rule.
 
 ---
@@ -535,6 +533,7 @@ CLAUDE TESTS AFTER:
 ## S-119: Silent e miss hint, the z sound in use, rose, rise and chose, and the Boss label
 
 Status: ready
+Prewritten code: yes (tested on Studio 82d82d1). Code folder: studio-code/S-119/ (README.md explains each file).
 Goes with: CHECKLIST "W3 boss level"; docs/WORD-PLAN.md "W3-BOSS"; S-120 comes right after. Code only; can run any time.
 
 Why: the World 3 boss level locks a_e, i_e, o_e and u_e again. The game already teaches all four (World 3 Levels 1 to 3 shipped them), so this prompt is small. Claude read the code and ran the game's own tileSoundKey function on all 61 words and 23 runes of the boss list. Nearly everything is right: every tile sound resolves, every sound clip exists, the rule cards, speech floors, Voice Check profiles and Spanish tips are all in place. Three things are wrong today:
@@ -548,21 +547,23 @@ What already works (Claude read each of these in the code; do not change them):
 - Tile taps, Slow blend and the card tiles use tileSoundKey. Silent e words (pattern a_e, i_e, o_e or u_e): the vowel tile and the final e both play the long vowel (snd:a_e and so on, or snd:u_e_oo when the word sets vowelSound 'u_e_oo'); Slow blend skips the silent e; every other tile plays its own sound; start blend tiles (br, cr, dr, tr, pr, gl, pl, sl, sm, sn, sp, st, sk, sc, fl, fr, gr, bl, cl, thr) play their blend clip.
 - Speech: a_e, i_e, o_e and u_e have their own floors and forbidden swaps in DEFAULT_PATTERN_FLOOR, every start blend above has its own floor, and Voice Check and the Spanish tip exist for all four patterns. Do not touch them.
 
+Claude has already written and tested the code for all three (lint, build, the 12 clip key lines, a before and after check of every word in the game, the title screen at both screen sizes). AI Studio copies items 1 and 2 exactly. Item 3 is on screen, so it is a tested suggestion and AI Studio may adjust the look.
+
 PASTE INTO AI STUDIO:
 
 ```
 Task S-119: get the game ready for the World 3 boss level. Code only. Do only this task. Three small changes.
 
-Files to change: src/components/RuneForgePanel.tsx (the function hintSoundPhrase only), src/lib/audio.ts (the function tileSoundKey and one new constant only), src/components/TitleScreen.tsx (the level card label and the card grid only), BUILD.md, docs/SESSION-LOG.md.
+Files to change: src/components/RuneForgePanel.tsx (the function hintSoundPhrase only), src/lib/audio.ts (the function tileSoundKey and one new constant only), src/components/TitleScreen.tsx (the level card label, the level name text size and the card grid only), BUILD.md, docs/SESSION-LOG.md.
 Leave alone: every word list and level, src/lib/speech.ts, the Sound Rule card (SoundRuleModal.tsx), rule clips, audio files, Spanish tips, Voice Check, the battle engine, src/balance/, src/data/placement.ts, save data, every existing pattern rule.
 
-1. Silent e miss hint. In RuneForgePanel.tsx, function hintSoundPhrase, add one line before the last return:
+Prewritten code: Claude has written and tested the code for items 1 and 2, and a tested suggestion for item 3. Copy items 1 and 2 exactly from the folder studio-code/S-119/ in jimmaoscott-lang/rift-runners (main branch). Do not retype or reorder them. If a file is missing or does not fit the current code, stop and tell Mr. Scott.
+
+1. Silent e miss hint. Copy studio-code/S-119/RuneForgePanel-hintSoundPhrase.ts into src/components/RuneForgePanel.tsx: it replaces the whole function hintSoundPhrase. Only one line is new, placed before the last return:
    if (/^[aeiou]_e$/.test(pat) || pat === 'u_e_oo') return 'silent e';
    The tap-mode hint then reads "Look at the silent e, then try again." and the speak-mode hint reads "Let's check the silent e, then read it again." Every other pattern's hint stays exactly as it is (soft c, soft g, long vowel, floss and the end blends keep S-104 and S-115 wording).
 
-2. The s before a final silent e. Words where that s says z: use, fuse, these, chose, rise, rose. In src/lib/audio.ts add near the top:
-   const VOICED_S_E_WORDS = new Set(['use', 'fuse', 'these', 'chose', 'rise', 'rose']);
-   In tileSoundKey, in the existing first rule (pattern a_e, i_e, o_e, u_e or e_e), where the code ends by returning normalizeTileSound(rawTile) for a tile that is neither the target nor the silent e, first check: if rawTile === 's' and idx === tiles.length - 2 and VOICED_S_E_WORDS.has(tiles.join('').toLowerCase()), return 'z'. Nothing else in tileSoundKey changes. The clip snd:z already exists. This fixes Slow blend, the Forge tile taps and the Sound Rule card tiles at once, because all three call tileSoundKey.
+2. The s before a final silent e. Words where that s says z: use, fuse, these, chose, rise, rose. Copy studio-code/S-119/audio-tileSoundKey.ts into src/lib/audio.ts, exactly as that file says: Part 1 adds the constant VOICED_S_E_WORDS (a Set of those six words) above normalizeTileSound, and Part 2 replaces the whole function tileSoundKey. In the function, the only new code is a check in the existing first rule (pattern a_e, i_e, o_e, u_e or e_e): for a tile that is neither the target nor the silent e, if rawTile === 's' and idx === tiles.length - 2 and VOICED_S_E_WORDS has tiles.join('').toLowerCase(), return 'z'. Nothing else in tileSoundKey changes. The clip snd:z already exists. This fixes Slow blend, the Forge tile taps and the Sound Rule card tiles at once, because all three call tileSoundKey.
    Words like base and case keep the s sound. Expected clip keys, which the tests will check (the silent e is skipped by Slow blend; tapping it plays the vowel's key):
       use: snd:u_e, snd:z          fuse: snd:f, snd:u_e, snd:z      these: snd:th, snd:e_e, snd:z
       rose: snd:r, snd:o_e, snd:z  rise: snd:r, snd:i_e, snd:z      chose: snd:ch, snd:o_e, snd:z
@@ -570,10 +571,11 @@ Leave alone: every word list and level, src/lib/speech.ts, the Sound Rule card (
       rule: snd:r, snd:u_e_oo, snd:l   throne: snd:thr, snd:o_e, snd:n   scale: snd:sc, snd:a_e, snd:l
    This changes chose in World 3 Level 2 and use, fuse and these in World 3 Level 3 on purpose (the s tile now says z, as the word does). Every other word in World 1, World 2 and World 3 Levels 1 to 5 plays the same keys as before.
 
-3. Title screen. In TitleScreen.tsx:
-   a. Add const BOSS_LEVEL_IDS = new Set(['w1-l5', 'w2-l5', 'w3-l6']); and use BOSS_LEVEL_IDS.has(lv.id) wherever the code now tests lv.num === 5 for the Boss label (both the Next branch and the normal branch). Boss cards read exactly as today ("Boss · All 5" and so on; with 3 or fewer locks they list the locks). The Silver Crown (w3-l5) stops reading "Boss".
+3. Title screen. Claude's tested suggestion is in studio-code/S-119/TitleScreen-suggestion.tsx (five small changes with exact code). Use it as written unless it does not fit the current code; you may adjust the look (spacing, text size, wrapping). These behaviours must stay. In TitleScreen.tsx:
+   a. Add const BOSS_LEVEL_IDS = new Set(['w1-l5', 'w2-l5', 'w3-l6']); and use BOSS_LEVEL_IDS.has(lv.id) wherever the code now tests lv.num === 5 for the Boss label (both the Next branch and the normal branch). Boss cards read exactly as today ("Boss · All 5" and so on; with 3 or fewer locks they list the locks). The Silver Crown (w3-l5) stops reading "Boss". The new boss card reads "Boss · All 4".
    b. A card that is not a boss shows each lock's short label instead of its inside key: lv.vowels.map((k) => getPatternRule(k).shortLabel || k).join(' · '). Import getPatternRule from ../data/level1 if it is not already imported. The levels that already have short keys read the same as before (World 1 and 2, W3-L1 to W3-L3: "a_e · i_e", "o_e · a_e · i_e", "u_e · e_e"). W3-L4 and W3-L5 now read with their short labels. A card with 5 or more locks still reads "All N".
-   c. The level card grid is grid-cols-2 sm:grid-cols-5 today. Make it sm:grid-cols-6 when the world has 6 or more levels, and keep sm:grid-cols-5 otherwise (write both class names out in full so Tailwind sees them). The thin connector line still runs behind the cards. If six cards in one row clip a label at 1093 wide, drop the small label text one size for six-card worlds only.
+   c. The level card grid is grid-cols-2 sm:grid-cols-5 today. Make it sm:grid-cols-6 when the world has 6 or more levels, and keep sm:grid-cols-5 otherwise (write both class names out in full so Tailwind sees them). The thin connector line still runs behind the cards.
+   d. With six cards in one row the level name "Dawnbreak Terrace" is 7 pixels too wide at the normal size and shows "Dawnbreak Terra...". In worlds with 6 or more levels the level name text is text-[11px] instead of text-xs (the suggestion does this). The lock labels already fit. No card label may be cut off at 1366 x 768 or 1093 x 614.
 
 4. Must keep working: speech checking in speak mode, tap mode, every word can be tapped to hear it, Spanish supports, rift locks, saved progress, the Balance Lab, Teacher Mode and Builder Mode, the world tabs, level unlocking. World 1, World 2 and World 3 play exactly as before except the three changes above.
 
@@ -583,14 +585,15 @@ Done when:
 - Miss "make" on purpose in World 3 Level 1: the hint under the Forge reads "Look at the silent e, then try again." and the rule card still opens with the silent e rule and the key word cake.
 - Press Slow blend on chose (World 3 Level 2) and use (World 3 Level 3): chose says ch, long o, z; use says yoo, z. Tap the s tile in each: z, not s.
 - Slow blend on base still ends with s (b, long a, s).
-- On the title screen, World 3 shows The Silver Crown without "Boss" and with its short labels (c, g, str and i o or similar); World 1 Level 5 and World 2 Level 5 still show Boss.
+- Title screen: World 3 shows The Silver Crown without "Boss" and with its short labels (c, g, str and i o or similar); World 1 Level 5 and World 2 Level 5 still show Boss.
 - Lint and build pass.
 ```
 
 CLAUDE TESTS AFTER:
-- Diff touches only the files listed. In the browser at 1366 x 768 and 1093 x 614 (tools/studio-tests/s102_soundkeys.py with the level and words): the clip keys for the 12 words above match the list, for Slow blend, Forge tiles and rule card tiles. Spot-check make, cake, home, kite, cube, tune and the W3-L1 to W3-L5 words from Tests 51 and 58 (cake, bike, hope, sing, place, kind, strike) for unchanged keys.
+- Diff touches only the files listed, and items 1 and 2 match studio-code/S-119/ exactly (compare with studio-code/S-119/S-119.patch). In the browser at 1366 x 768 and 1093 x 614 (tools/studio-tests/s102_soundkeys.py with the level and words): the clip keys for the 12 words above match the list, for Slow blend, Forge tiles and rule card tiles. Spot-check make, cake, home, kite, cube, tune and the W3-L1 to W3-L5 words from Tests 51 and 58 (cake, bike, hope, sing, place, kind, strike) for unchanged keys.
 - Silent e hint text in tap and speak mode; soft c, soft g and long vowel hints unchanged.
-- Title screen: Boss only on W1-L5 and W2-L5; no clipped labels at 1093 wide.
+- Title screen: Boss only on W1-L5 and W2-L5 (W3-L6 also, after S-120); no clipped labels at 1093 wide (six cards in World 3 once S-120 is in).
+- Claude already ran these checks on the prewritten code (see studio-code/S-119/README.md); this run confirms AI Studio copied it exactly.
 - Mr. Scott checks by ear: rose, rise, chose, use say z on the s tile.
 
 ---
