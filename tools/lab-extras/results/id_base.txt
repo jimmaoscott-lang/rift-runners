@@ -1,0 +1,12 @@
+w1-l1 | easy | any 0.94 | best 1/1 | good 1/1 | lab 1/1 | plan golem,spike,spike,archer | fresh 1/1 be 1.39x | sha 46a85a126c867387
+w1-l1 | normal | any 0.62 | best 1/1 | good 1/1 | lab 1/1 | plan archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer,archer | fresh 1/0.9724999999999999 be 1.43x | sha 3047e65f7741a827
+w1-l1 | hard | any 0.49 | best 1/1 | good 1/1 | lab 1/1 | plan golem,archer,golem,archer,archer,spike,archer,archer,spike,archer,archer,archer,archer | fresh 1/0.945 be 1.27x | sha f03852f49ba6aef0
+w1-l1 | expert | any 0.305 | best 1/1 | good 1/1 | lab 1/1 | plan golem,spike,spike,golem,archer,archer,archer,archer | fresh 1/1 be 1.39x | sha 71a2c1b5176aa61b
+w3-l4 | easy | any 0.75 | best 1/0.96 | good 1/1 | lab 1/0.9800000000000001 | plan acid,ember,tesla,archer,tesla,archer,spike,acid,tesla | fresh 1/1 be 1.27x | sha 55ac1ad06de37286
+w3-l4 | normal | any 0.185 | best 1/1 | good 1/1 | lab 1/1 | plan rail,archer,tesla,ember,acid,frost,golem,spike | fresh 1/0.9775 be 1.43x | sha 7c60dff538cd4a8c
+w3-l4 | hard | any 0.085 | best 1/1 | good 1/0.9400000000000001 | lab 1/0.97 | plan rail,archer,rail,rail,archer,gravity,tesla,acid,golem,spike | fresh 1/0.95 be 1.29x | sha d5c205d5a49f8389
+w3-l4 | expert | any 0 | best 1/0.9800000000000001 | good 1/0.51 | lab 1/0.745 | plan rail,rail,rail,archer,gravity,golem,ember,tesla,archer,golem | fresh 0.9/0.86 be 1.23x | sha 57d7d66f151e7a54
+w3-l5 | easy | any 0.73 | best 1/1 | good 1/1 | lab 1/1 | plan acid,tesla,spike,frost,spike,archer,ember,ember,ember | fresh 1/1 be 1.51x | sha c693b3561429d217
+w3-l5 | normal | any 0.185 | best 1/1 | good 1/1 | lab 1/1 | plan rail,archer,rail,spike,archer,gravity,golem,ember,archer,tesla | fresh 0.8/0.795 be 1.56x | sha 9e3889393d5adc84
+w3-l5 | hard | any 0.09 | best 1/1 | good 1/1 | lab 1/1 | plan rail,archer,rail,rail,archer,gravity,ember,golem,tesla,spike | fresh 1/0.9949999999999999 be 1.29x | sha 42564e4220930110
+w3-l5 | expert | any 0.005 | best 1/1 | good 1/0.96 | lab 1/0.9800000000000001 | plan rail,ember,rail,rail,archer,gravity,golem,archer,ember,tesla,acid,ember,ember | fresh 1/0.9800000000000001 be 1.21x | sha 44d1f8191f9b1f85
