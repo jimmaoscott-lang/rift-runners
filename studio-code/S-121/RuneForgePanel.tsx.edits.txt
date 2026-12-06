@@ -18,7 +18,7 @@ commit gives exactly the file Claude tested.
   const [scoreDetail, setScoreDetail] = useState<string>('');
   const [streak, setStreak] = useState(0);
   const [recent, setRecent] = useState<RecentForgeItem[]>([]);
-  const tapOnlyMode = settings.tapOnlyMode !== false;
+  const tapOnlyMode = settings.tapOnlyMode === true;
   const [feedback, setFeedback] = useState<string>(
     tapOnlyMode
       ? 'Read the word. Tap the sound that matches it, then press Forge.'

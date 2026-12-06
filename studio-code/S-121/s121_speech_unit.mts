@@ -1,6 +1,7 @@
 // S-121 unit check of the speech object, no browser. Usage (from the Studio clone, after npm install):
 //   node_modules/.bin/tsx /path/to/s121_speech_unit.mts /path/to/studio/src/lib/speech.ts
-// Shows that in tap only mode nothing reaches fetch, getUserMedia or SpeechRecognition, even by the back door
+// The setting is OFF by default; the flag inside the speech object still starts true as a safe start, and App sets it
+// to the saved value at startup (before the same initAzure call as before). Shows that in tap only mode nothing reaches fetch, getUserMedia or SpeechRecognition, even by the back door
 // (calling the private ensureWarmPipeline directly), and that turning it off brings the health check back.
 const [, , speechPath] = process.argv;
 const calls = { fetch: [] as string[], gum: 0, rec: 0 };
@@ -17,7 +18,7 @@ const { speech } = (await import(speechPath)) as any;
 let bad = 0;
 const t = (name: string, ok: boolean, d = '') => { if (!ok) bad++; console.log((ok ? 'PASS ' : 'FAIL ') + name + (d ? `  [${d}]` : '')); };
 
-t('starts in tap only (true before App reads the setting)', speech.isTapOnly() === true);
+t('safe start: the flag is true before App reads the saved setting', speech.isTapOnly() === true);
 t('engine() is off', speech.engine() === 'off');
 t('canCheck is false', speech.canCheck({ w: 'sun', kind: 'real' } as any) === false);
 const ok1 = await speech.initAzure();
@@ -31,9 +32,9 @@ t('micBlockedReason is not set by that error (not sticky)', speech.micBlockedRea
 t('no SpeechRecognition constructed', calls.rec === 0);
 
 speech.setTapOnly(false);
-t('setTapOnly(false) changes nothing by itself (no fetch yet)', calls.fetch.length === 0 && speech.isTapOnly() === false);
+t('setTapOnly(false) makes no request by itself', calls.fetch.length === 0 && speech.isTapOnly() === false);
 const ok2 = await speech.initAzure();
-t('after OFF: initAzure makes the health request', ok2 === true && calls.fetch.length === 1 && calls.fetch[0].endsWith('/health'), JSON.stringify(calls.fetch));
+t('startup with the setting OFF (App: setTapOnly(false) then initAzure): the health request is made, as in the unpatched build', ok2 === true && calls.fetch.length === 1 && calls.fetch[0].endsWith('/health'), JSON.stringify(calls.fetch));
 t('after OFF: engine() is azure', speech.engine() === 'azure');
 speech.setTapOnly(true);
 t('setTapOnly(true) at once: engine off, azure forgotten', speech.engine() === 'off' && speech.azureOnline === false && speech.busy === false);

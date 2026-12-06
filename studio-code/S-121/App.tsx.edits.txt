@@ -18,7 +18,7 @@ commit gives exactly the file Claude tested.
   const activeLevel = getLevelConfigById(state.activeLevelId);
   const [progress, setProgress] = useState<StoredProgress>(() => loadProgress());
   const [azureStatus, setAzureStatus] = useState<'checking' | 'azure' | 'chrome' | 'off'>(
-    progress.settings.tapOnlyMode !== false ? 'off' : 'checking'
+    progress.settings.tapOnlyMode === true ? 'off' : 'checking'
   );
   const [snap, setSnap] = useState<BattleSnapshot>(() => makeInitialSnapshot(LEVELS['w1-l1']));
   const [toast, setToast] = useState<string>('');
@@ -41,8 +41,8 @@ commit gives exactly the file Claude tested.
   // Preload cutout sprites, audio manifests, and Azure voice verification once on startup
   useEffect(() => {
     sound.init();
-    speech.setTapOnly(settings.tapOnlyMode !== false);
-    if (settings.tapOnlyMode !== false) {
+    speech.setTapOnly(settings.tapOnlyMode === true);
+    if (settings.tapOnlyMode === true) {
       setAzureStatus('off');
     } else {
       speech.initAzure().then((ok) => {
@@ -70,9 +70,9 @@ commit gives exactly the file Claude tested.
   }, []);
 
   // Tap only mode (Stage 1) turned on or off by the teacher while the game is open. No reload needed.
-  const lastTapOnlyRef = useRef(settings.tapOnlyMode !== false);
+  const lastTapOnlyRef = useRef(settings.tapOnlyMode === true);
   useEffect(() => {
-    const nowOn = settings.tapOnlyMode !== false;
+    const nowOn = settings.tapOnlyMode === true;
     if (nowOn === lastTapOnlyRef.current) return; // first run, or nothing changed: the startup effect owns it
     lastTapOnlyRef.current = nowOn;
     if (nowOn) {
@@ -105,7 +105,7 @@ commit gives exactly the file Claude tested.
               totalSteps={TUTORIAL_STEPS.length}
               engineRef={engineRef}
               spanishCaptions={settings.spanishCaptions}
-              tapOnly={settings.tapOnlyMode !== false}
+              tapOnly={settings.tapOnlyMode === true}
               buildSel={snap.buildSel}
               hasSelectedDef={snap.selectedDef !== null}
               canAdvanceNext={canAdvanceTutorialNext}

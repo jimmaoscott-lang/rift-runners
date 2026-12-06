@@ -11,12 +11,13 @@ Usage:
 
   URL               default http://localhost:8765/rift-runners-studio/
   (no mode flag)    baseline: just record and report. Use on a build without S-121.
-  --expect-tap-only after S-121: a fresh browser (default setting). Fails if any speech or
-                    Azure host is contacted, or any mic text or SAY IT button is visible.
-  --expect-mic      after S-121: turns "Tap only mode (no microphone)" OFF through the teacher
-                    lock (code via env TEACHER_CODE, default rift2026), reloads, then expects
-                    the speech worker /health call and the SAY IT button (regression check
-                    that speech checking still works when the setting is off).
+  --expect-tap-only after S-121: Tap only mode is OFF by default (Mr. Scott, Dec 6), so this first turns
+                    "Tap only mode (no microphone)" ON through the teacher lock (code via env
+                    TEACHER_CODE, default rift2026), then reloads in the same browser profile. Only the
+                    reloaded page is counted. Fails if any speech or Azure host is contacted, or any mic
+                    text or SAY IT button is visible.
+  --expect-mic      after S-121: a fresh browser with the default setting (OFF). Expects the speech worker
+                    /health call and the SAY IT button (the mic works as before). No setup step.
   --out             write the full request log as JSON
 
 Serve the built dist folder under /rift-runners-studio/ first, for example:
@@ -87,7 +88,7 @@ async def click_text(page, text, exact=True, timeout=1500):
     return False
 
 
-async def turn_tap_only_off(page):
+async def set_tap_only(page, want_on):
     await click_text(page, "Settings")
     await page.wait_for_timeout(600)
     await page.get_by_role("button", name=re.compile("Teacher Tools")).first.click()
@@ -97,7 +98,7 @@ async def turn_tap_only_off(page):
     await page.wait_for_timeout(600)
     tog = page.get_by_role("button", name="Tap only mode (no microphone)")
     await tog.scroll_into_view_if_needed()
-    if (await tog.inner_text()).strip().lower() == "on":
+    if ((await tog.inner_text()).strip().lower() == "on") != want_on:
         await tog.click()
         await page.wait_for_timeout(500)
     await page.keyboard.press("Escape")
@@ -132,12 +133,12 @@ async def main():
             failed_hosts[urlparse(r.url).netloc] = f
         page.on("requestfailed", on_fail)
 
-        if EXPECT_MIC:
-            log.set_phase("setup: turn the setting off (requests here do not count)")
+        if EXPECT_TAP:
+            log.set_phase("setup: turn the setting on (requests here do not count)")
             await page.goto(URL, wait_until="domcontentloaded")
             await page.wait_for_timeout(2500)
-            await turn_tap_only_off(page)
-            log.set_phase("load with the setting off, saved on the device")
+            await set_tap_only(page, True)
+            log.set_phase("reload with the setting on, saved on the device")
             await page.reload(wait_until="domcontentloaded")
             counted_from = len(log.rows)
         else:

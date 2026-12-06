@@ -16,7 +16,7 @@ commit gives exactly the file Claude tested.
   public azureChecked = false;
   public micBlockedReason: string | null = null;
   public busy = false;
-  // Tap only mode (Stage 1): starts true so nothing can run before App has read the saved setting.
+  // Tap only mode (Stage 1 setting, OFF by default). The flag starts true as a safe start, so no speech or health call can run before App has read the saved setting. App sets it right away at startup.
   private tapOnly = true;
   private activeCancel: (() => void) | null = null;
   private activeSubmitNow: (() => void) | null = null;

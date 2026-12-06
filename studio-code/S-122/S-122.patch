@@ -1,5 +1,5 @@
 diff --git a/src/components/SettingsModal.tsx b/src/components/SettingsModal.tsx
-index ac23a37..c04a26e 100644
+index 25e4adf..451852b 100644
 --- a/src/components/SettingsModal.tsx
 +++ b/src/components/SettingsModal.tsx
 @@ -1,4 +1,4 @@

@@ -1,15 +1,18 @@
 """S-121 check: Tap only mode (no microphone). Usage: python3 -I s121_check.py URL WIDTH HEIGHT
 Serve the built dist under /rift-runners-studio/ first. Runs in a fresh browser each scenario.
 
+Tap only mode is OFF by default (Mr. Scott, Dec 6), so a fresh browser is the mic case.
 Scenarios:
-  A  fresh browser: mic and speech engine hooks never called, no speech-host request, no mic UI,
-     tutorial step 6 shows the tap only text with no narration, Level 1 played by tapping
-     (right answers), no console errors or page errors.
-  B  old save with no tapOnlyMode loads ON, and the Teacher Note lists "Tap only mode (no microphone)".
-  C  teacher turns it OFF (no reload): one /health request, SAY IT back, Voice Verification back,
-     SAY IT really calls getUserMedia / SpeechRecognition (positive control for the hooks).
-     Then ON again (no reload): SAY IT gone, mic tracks ended, no further speech request.
-  D  OFF saved on the device survives a reload, and step 6 shows the original text.
+  A  fresh browser (default OFF): one /health request on load, Voice Verification and SAY IT as before, the original
+     tutorial step 6 text and clip, Level 1 played by tapping, no console errors. A positive control (fake microphone)
+     shows SAY IT reaches getUserMedia. Then the teacher turns it ON in the middle of the level (no reload): SAY IT and
+     the Voice check line go, the mic stream ends, no new speech request, no stale text. Then OFF again: health request
+     again and SAY IT back.
+  B  teacher turns it ON, reload in the same browser: ZERO speech requests after the reload, no mic UI anywhere,
+     the M key does nothing, getUserMedia / SpeechRecognition / rec.start never called, step 6 shows the tap only text
+     with no narration and no computer voice, Level 1 played by tapping, console clean. Then OFF and reload: back to A.
+  C  old save with no tapOnlyMode loads OFF (toggle shows Off, health request made, Progress Note does not list it).
+  D  the Settings microphone tester running when the teacher turns it ON.
 Headless limits: the container proxy blocks the speech worker, so with OFF the game falls back to the
 Chrome engine (SAY IT still shows). A fake microphone is used for the positive control.
 """
@@ -194,151 +197,158 @@ async def tap_words(page, n):
         await page.wait_for_timeout(1100)
     return forged
 
+async def toggle(page):
+    tog = page.get_by_role("button", name="Tap only mode (no microphone)")
+    await tog.scroll_into_view_if_needed(); await tog.click(); await page.wait_for_timeout(900)
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome",
             args=["--autoplay-policy=no-user-gesture-required", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"])
+        WORKER = re.compile(r"https://rift-runners-speech\.jimmaoscott\.workers\.dev/.*")
 
-        # ---- A fresh browser
+        # ---- A fresh browser: default OFF
         errs = []
         ctx, page = await new_page(b, errs)
-        await page.goto(URL, wait_until="domcontentloaded"); await page.wait_for_timeout(6000)
-        t = (await body(page)).lower()
-        check("A title: no mic words", not any(w in t for w in ("browser mic", "azure ready", "checking...")), t[:0])
+        await page.route(WORKER, fake_worker)
+        await page.goto(URL, wait_until="domcontentloaded")
+        t_early = (await body(page)).lower()
+        await page.wait_for_timeout(5500)
+        health = [u for u in speech_reqs(page) if u.endswith("/health")]
+        check("A fresh: one /health request to the speech worker on load", len(health) == 1, str(speech_reqs(page)))
+        t = (await body(page))
+        check("A fresh: title shows the voice status as before (Azure Ready with the fake worker)", "Azure Ready" in t, "")
+        check("A fresh: no 'Tap Mode Ready' flash while checking", "tap mode ready" not in t_early, t_early[t_early.find("voice verification"):][:60].replace("\n", " | "))
         await open_settings(page)
-        t = (await body(page)).lower().replace("recorded azure voice library", "")
-        check("A settings (student): no Voice Verification section, no mic words", await page.locator("h3", has_text="Voice Verification").count() == 0 and "azure" not in t and "browser mic" not in t)
+        check("A fresh: student sees the Voice Verification section", await page.locator("h3", has_text="Voice Verification").count() == 1)
+        check("A fresh: student does not see the Tap only toggle", await page.get_by_role("button", name="Tap only mode (no microphone)").count() == 0)
         await close_settings(page)
         await start_level(page)
         t = await go_to_step6(page)
-        a0 = await mic(page)
-        await page.wait_for_timeout(2500)
-        a1 = await mic(page)
-        check("A tutorial step 6 text", "Read the word. Tap the sound that matches it, then press Forge." in t and "Say It" not in t, t[t.find("STEP"):t.find("STEP")+140].replace("\n", " | "))
-        check("A tutorial step 6 silent (no clip, no computer voice) while shown", a1["audioStart"] == a0["audioStart"] and a1["tts"] == a0["tts"] and a1["media"] == a0["media"], f"{a0} -> {a1}")
-        # hear-again button does nothing on step 6
-        await page.get_by_role("button", name="Hear this step again").click(); await page.wait_for_timeout(1200)
-        a2 = await mic(page)
-        check("A 'Hear this step again' silent on step 6", a2["audioStart"] == a1["audioStart"] and a2["tts"] == a1["tts"], f"{a1} -> {a2}")
+        check("A fresh: tutorial step 6 shows the original text", "Press Say It and read the word out loud. Or tap each sound, then press Forge." in t, t[t.find("STEP"):t.find("STEP")+140].replace("\n", " | "))
         forged = await tap_words(page, 1)
-        body_t = (await body(page))
-        # finish tutorial (skip) then play
         await skip_tutorial(page)
         forged += await tap_words(page, 8)
-        bt = (await body(page)).lower()
-        check("A level: no SAY IT, no Voice check line, no 'tap mode active'", "say it" not in bt and "voice check" not in bt and "tap mode active" not in bt)
-        await page.keyboard.press("m"); await page.wait_for_timeout(600)
+        t = (await body(page)).lower()
+        check("A fresh: SAY IT and the Voice check line are in the level", "say it" in t and "voice check:" in t)
+        check("A fresh: Level 1 played by tapping", forged >= 6, f"{forged} words forged")
+        say = page.locator("button").filter(has_text=re.compile(r"SAY IT", re.I))
+        await say.first.click(timeout=3000); await page.wait_for_timeout(1500)
         m = await mic(page)
-        check("A M key does nothing; getUserMedia, SpeechRecognition, rec.start never called", m["gum"] == 0 and m["rec"] == 0 and m["recStart"] == 0, str(m))
-        check("A no speech request in page hooks or network (worker, Azure, local /api/speech)", m["speechReq"] == 0 and not speech_reqs(page) and not local_api_reqs(page), str(speech_reqs(page) + local_api_reqs(page)))
-        check("A level 1 played by tapping", forged >= 6, f"{forged} words forged")
+        check("A fresh positive control: SAY IT reaches getUserMedia and a live fake mic stream", m["gum"] >= 1 and m["live"] >= 1, str(m))
+        # teacher turns ON mid level
+        await btn(page, "Open Settings", exact=False); await page.wait_for_timeout(800)
+        await unlock(page)
+        await toggle(page)
+        before = len(speech_reqs(page))
+        await close_settings(page); await page.wait_for_timeout(800)
+        t = (await body(page)).lower(); i = t.find("say it")
+        check("A turned ON mid level (no reload): SAY IT and Voice check gone, no stale mic text", "say it" not in t and "voice check" not in t and "azure:" not in t, t[max(0, i-60):i+60].replace("\n", " | ") if i >= 0 else "")
+        m = await mic(page)
+        check("A turned ON: no live microphone tracks", m["live"] == 0, str(m))
+        check("A turned ON: no new speech request", len(speech_reqs(page)) == before)
+        # OFF again
+        await btn(page, "Open Settings", exact=False); await page.wait_for_timeout(800)
+        await toggle(page)
+        health2 = [u for u in speech_reqs(page) if u.endswith("/health")]
+        check("A turned OFF again (no reload): one more /health request", len(health2) == 2, str(len(health2)))
+        await close_settings(page); await page.wait_for_timeout(800)
+        t = (await body(page)).lower()
+        check("A turned OFF again: SAY IT is back", "say it" in t)
         check("A no console or page errors", not errs, "; ".join(errs[:3]))
         await ctx.close()
 
-        # ---- B old save (no tapOnlyMode)
+        # ---- B teacher turns ON, reload in the same browser
+        errs = []
+        ctx, page = await new_page(b, errs)
+        await page.route(WORKER, fake_worker)
+        await page.goto(URL, wait_until="domcontentloaded"); await page.wait_for_timeout(4500)
+        await open_settings(page); await unlock(page)
+        tog = page.get_by_role("button", name="Tap only mode (no microphone)")
+        await tog.scroll_into_view_if_needed()
+        check("B toggle is behind the teacher lock and starts Off", (await tog.inner_text()).strip() == "Off")
+        await tog.click(); await page.wait_for_timeout(700)
+        check("B teacher view: hidden-note shown under the toggle", "Microphone settings are hidden while Tap only mode is on." in await body(page))
+        await close_settings(page)
+        page._reqs.clear()
+        await page.evaluate("window.__mic.speechReq.length = 0")
+        await page.reload(wait_until="domcontentloaded")
+        t_early = (await body(page)).lower()
+        await page.wait_for_timeout(6500)
+        m = await mic(page)
+        check("B saved ON, reloaded: ZERO speech requests (worker, Azure, local /api/speech)", not speech_reqs(page) and not local_api_reqs(page) and m["speechReq"] == 0, str(speech_reqs(page) + local_api_reqs(page)))
+        t = (await body(page)).lower()
+        check("B reloaded: no mic words on the title (also not while loading)", not any(w in (t + t_early) for w in ("browser mic", "azure ready", "checking...")))
+        await open_settings(page)
+        ts = (await body(page)).lower().replace("recorded azure voice library", "")
+        check("B reloaded: student sees no Voice Verification section and no mic words in Settings", await page.locator("h3", has_text="Voice Verification").count() == 0 and "azure" not in ts and "browser mic" not in ts)
+        await close_settings(page)
+        await start_level(page)
+        t = await go_to_step6(page)
+        a0 = await mic(page); await page.wait_for_timeout(2500); a1 = await mic(page)
+        check("B tutorial step 6 shows the tap only text", "Read the word. Tap the sound that matches it, then press Forge." in t and "Say It" not in t, t[t.find("STEP"):t.find("STEP")+140].replace("\n", " | "))
+        check("B step 6 silent (no clip, no computer voice)", a1["audioStart"] == a0["audioStart"] and a1["tts"] == a0["tts"] and a1["media"] == a0["media"], f"{a0} -> {a1}")
+        await page.get_by_role("button", name="Hear this step again").click(); await page.wait_for_timeout(1200)
+        a2 = await mic(page)
+        check("B 'Hear this step again' silent on step 6", a2["audioStart"] == a1["audioStart"] and a2["tts"] == a1["tts"], f"{a1} -> {a2}")
+        forged = await tap_words(page, 1)
+        await skip_tutorial(page)
+        forged += await tap_words(page, 8)
+        t = (await body(page)).lower()
+        check("B level: no SAY IT, no Voice check line, no 'tap mode active'", "say it" not in t and "voice check" not in t and "tap mode active" not in t)
+        await page.keyboard.press("m"); await page.wait_for_timeout(600)
+        m = await mic(page)
+        check("B M key does nothing; getUserMedia, SpeechRecognition, rec.start never called", m["gum"] == 0 and m["rec"] == 0 and m["recStart"] == 0, str(m))
+        check("B still no speech request after playing", not speech_reqs(page) and not local_api_reqs(page) and m["speechReq"] == 0)
+        check("B Level 1 played by tapping", forged >= 6, f"{forged} words forged")
+        check("B no console or page errors", not errs, "; ".join(errs[:3]))
+        # Progress note while ON
+        await btn(page, "Open Settings", exact=False); await page.wait_for_timeout(800)
+        await unlock(page)
+        check("B Progress Note lists the setting", await note_has(page, "Tap only mode (no microphone)"))
+        # turn OFF and reload: back to the mic case
+        await toggle(page)
+        check("B OFF: Progress Note no longer lists it", not await note_has(page, "Tap only mode (no microphone)"))
+        await close_settings(page)
+        page._reqs.clear()
+        await page.reload(wait_until="domcontentloaded"); await page.wait_for_timeout(5500)
+        check("B OFF saved, reloaded: the health check runs again", any(u.endswith("/health") for u in speech_reqs(page)))
+        await ctx.close()
+
+        # ---- C old save, no tapOnlyMode
         errs = []
         old = json.dumps({"bestStars": 0, "wins": 0, "settings": {"font": "lexend", "textSize": "normal", "spanish": False, "speakFirst": 0, "speakRunes": True, "difficulty": "normal", "teacherCode": "rift2026"}})
         ctx, page = await new_page(b, errs, init_storage=old)
         await page.goto(URL, wait_until="domcontentloaded"); await page.wait_for_timeout(5500)
         saved = await page.evaluate("(k)=>JSON.parse(localStorage.getItem(k)||'{}')", KEY)
-        check("B old save: no tapOnlyMode in the saved blob to begin with", "tapOnlyMode" not in (saved.get("settings") or {}), json.dumps(saved.get("settings"))[:100])
-        check("B old save: no speech request", not speech_reqs(page) and not local_api_reqs(page) and (await mic(page))["speechReq"] == 0, str(speech_reqs(page)))
+        check("C old save has no tapOnlyMode to begin with", "tapOnlyMode" not in (saved.get("settings") or {}))
+        check("C old save: health request is made on load (mic works as today)", any(u.endswith("/health") for u in speech_reqs(page)), str(speech_reqs(page)))
         await open_settings(page); await unlock(page)
         tog = page.get_by_role("button", name="Tap only mode (no microphone)")
-        check("B old save loads with the toggle On", (await tog.inner_text()).strip() == "On")
-        check("B hidden-note shown under toggle", "Microphone settings are hidden while Tap only mode is on." in await body(page))
-        check("B Progress Note (Settings) lists the setting", await note_has(page, "Tap only mode (no microphone)"))
-        check("B no console errors", not errs, "; ".join(errs[:3]))
+        check("C old save loads with the toggle Off", (await tog.inner_text()).strip() == "Off")
+        check("C Voice Verification controls are shown", "Speak First Tries" in await body(page))
+        check("C Progress Note does not list tap only", not await note_has(page, "Tap only mode (no microphone)"))
+        check("C no console errors", not errs, "; ".join(errs[:3]))
         await ctx.close()
 
-        # ---- C turn OFF then ON, no reload
+        # ---- D microphone tester running in Settings when the teacher turns it ON
         errs = []
         ctx, page = await new_page(b, errs)
-        # Pretend the speech worker answers (the container proxy blocks it), so the Azure path is live.
-        await page.route(re.compile(r"https://rift-runners-speech\.jimmaoscott\.workers\.dev/.*"), fake_worker)
-        await page.goto(URL, wait_until="domcontentloaded"); await page.wait_for_timeout(5500)
-        n0 = len(speech_reqs(page))
-        await open_settings(page); await unlock(page)
-        tog = page.get_by_role("button", name="Tap only mode (no microphone)")
-        await tog.scroll_into_view_if_needed(); await tog.click(); await page.wait_for_timeout(900)
-        health = [u for u in speech_reqs(page) if u.endswith("/health")]
-        check("C OFF: exactly one /health request to the speech worker, made without reload", len(speech_reqs(page)) - n0 == 1 and len(health) == 1, str(speech_reqs(page)))
-        t = await body(page)
-        check("C OFF: Voice Verification section back (Speak First Tries, Spoken Runes)", "Speak First Tries" in t and "Spoken Runes" in t and "Microphone settings are hidden" not in t)
-        check("C OFF: Progress Note no longer lists tap only", not await note_has(page, "Tap only mode (no microphone)"))
-        await close_settings(page)
-        await start_level(page)
-        await skip_tutorial(page)
-        t = (await body(page)).lower()
-        check("C OFF: SAY IT and Voice check line in the level", "say it" in t and "voice check:" in t)
-        # positive control: pressing SAY IT reaches the mic / speech engine
-        say = page.locator("button").filter(has_text=re.compile(r"SAY IT", re.I))
-        await say.first.click(timeout=3000); await page.wait_for_timeout(1500)
-        m = await mic(page)
-        check("C OFF positive control: SAY IT reaches getUserMedia and a live fake mic stream (hooks work)", m["gum"] >= 1 and m["live"] >= 1, str(m))
-        await page.keyboard.press("m"); await page.wait_for_timeout(300)
-        # open Settings inside the battle and turn ON
-        opened = False
-        for nm in ("Settings", "Open settings", "Voice"):
-            if await btn(page, nm, exact=False): opened = True; break
-        if not opened:
-            print("battle buttons:", await page.eval_on_selector_all("button", "els=>els.filter(e=>e.offsetParent).map(e=>(e.getAttribute('aria-label')||e.innerText||'').trim().slice(0,30))"))
-        await page.wait_for_timeout(800)
-        if opened:
-            await unlock(page)
-            tog = page.get_by_role("button", name="Tap only mode (no microphone)")
-            await tog.scroll_into_view_if_needed(); await tog.click(); await page.wait_for_timeout(800)
-            before = len(speech_reqs(page))
-            await close_settings(page); await page.wait_for_timeout(800)
-            t = (await body(page)).lower()
-            i = t.find("say it")
-            check("C ON again in battle (no reload): SAY IT and Voice check gone", "say it" not in t and "voice check" not in t, t[max(0,i-60):i+60].replace("\n"," | ") if i >= 0 else "")
-            m = await mic(page)
-            check("C ON again: no live microphone tracks", m["live"] == 0, str(m))
-            check("C ON again: no new speech request", len(speech_reqs(page)) == before)
-        else:
-            check("C found a Settings button inside the battle", False)
-        check("C no console or page errors", not errs, "; ".join(errs[:3]))
-        # D reload keeps OFF? (turn off again through UI and reload)
-        await ctx.close()
-
-        errs = []
-        ctx, page = await new_page(b, errs)
+        await page.route(WORKER, fake_worker)
         await page.goto(URL, wait_until="domcontentloaded"); await page.wait_for_timeout(5000)
         await open_settings(page); await unlock(page)
-        tog = page.get_by_role("button", name="Tap only mode (no microphone)")
-        await tog.scroll_into_view_if_needed(); await tog.click(); await page.wait_for_timeout(500)
-        await close_settings(page)
-        await page.reload(wait_until="domcontentloaded"); await page.wait_for_timeout(5500)
-        check("D after reload OFF is kept and the health check runs", any(u.endswith("/health") for u in speech_reqs(page)[-2:]) or (await mic(page))["speechReq"] >= 1)
-        await start_level(page)
-        t = await go_to_step6(page)
-        check("D OFF: tutorial step 6 shows the original text", "Press Say It and read the word out loud. Or tap each sound, then press Forge." in t, t[t.find("STEP"):t.find("STEP")+140].replace("\n", " | "))
-        check("D no console or page errors", not errs, "; ".join(errs[:3]))
-        await ctx.close()
-
-        # ---- E microphone tester running in Settings when the teacher turns it ON
-        errs = []
-        ctx, page = await new_page(b, errs)
-        await page.route(re.compile(r"https://rift-runners-speech\.jimmaoscott\.workers\.dev/.*"), fake_worker)
-        await page.goto(URL, wait_until="domcontentloaded"); await page.wait_for_timeout(5000)
-        await open_settings(page); await unlock(page)
-        tog = page.get_by_role("button", name="Tap only mode (no microphone)")
-        await tog.scroll_into_view_if_needed(); await tog.click(); await page.wait_for_timeout(1200)
         test = page.get_by_role("button", name=re.compile(r'^Test "'))
         await test.first.scroll_into_view_if_needed(); await test.first.click(); await page.wait_for_timeout(1500)
         m = await mic(page)
         listening = await page.get_by_role("button", name=re.compile(r"^Listening \(")).count()
-        check("E tester running with the setting OFF (live mic stream, button says Listening)", m["live"] >= 1 and listening == 1, str(m))
-        tog = page.get_by_role("button", name="Tap only mode (no microphone)")
-        await tog.scroll_into_view_if_needed(); await tog.click(); await page.wait_for_timeout(1500)
-        m = await mic(page)
+        check("D tester running with the setting Off (live mic stream, button says Listening)", m["live"] >= 1 and listening == 1, str(m))
+        await toggle(page); await page.wait_for_timeout(700)
+        m = await mic(page); t = await body(page)
+        check("D ON while tester runs: microphone released, tester gone, no result text left", m["live"] == 0 and "Listening (" not in t and "MISS on" not in t and "PASS on" not in t, str(m))
+        await toggle(page)
         t = await body(page)
-        check("E ON while tester runs: microphone released, tester gone, no result text left", m["live"] == 0 and "Listening (" not in t and "MISS on" not in t and "PASS on" not in t, str(m))
-        await tog.click(); await page.wait_for_timeout(800)  # OFF again
-        t = await body(page)
-        check("E OFF again: tester is idle and shows no stale message", "Listening (" not in t and "MISS on" not in t and 'Listening... Say' not in t)
-        check("E no console or page errors", not errs, "; ".join(errs[:3]))
+        check("D OFF again: tester idle, no stale message", "Listening (" not in t and "MISS on" not in t and 'Listening... Say' not in t)
+        check("D no console or page errors", not errs, "; ".join(errs[:3]))
         await ctx.close()
         await b.close()
 

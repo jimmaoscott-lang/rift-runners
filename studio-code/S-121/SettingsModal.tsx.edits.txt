@@ -16,7 +16,7 @@ commit gives exactly the file Claude tested.
     heard: string;
     heardIpa?: string;
   } | null>(null);
-  const tapOnlyMode = settings.tapOnlyMode !== false;
+  const tapOnlyMode = settings.tapOnlyMode === true;
   const [showTeacherPrompt, setShowTeacherPrompt] = useState(false);
   const [codeInput, setCodeInput] = useState('');
   const [codeError, setCodeError] = useState('');

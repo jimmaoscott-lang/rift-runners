@@ -1,5 +1,5 @@
 diff --git a/src/App.tsx b/src/App.tsx
-index 144266a..64bf411 100644
+index 144266a..cc4c89e 100644
 --- a/src/App.tsx
 +++ b/src/App.tsx
 @@ -320,7 +320,9 @@ export default function App() {
@@ -8,7 +8,7 @@ index 144266a..64bf411 100644
    const [progress, setProgress] = useState<StoredProgress>(() => loadProgress());
 -  const [azureStatus, setAzureStatus] = useState<'checking' | 'azure' | 'chrome' | 'off'>('checking');
 +  const [azureStatus, setAzureStatus] = useState<'checking' | 'azure' | 'chrome' | 'off'>(
-+    progress.settings.tapOnlyMode !== false ? 'off' : 'checking'
++    progress.settings.tapOnlyMode === true ? 'off' : 'checking'
 +  );
    const [snap, setSnap] = useState<BattleSnapshot>(() => makeInitialSnapshot(LEVELS['w1-l1']));
    const [toast, setToast] = useState<string>('');
@@ -21,8 +21,8 @@ index 144266a..64bf411 100644
 -      if (ok) setAzureStatus('azure');
 -      else setAzureStatus(speech.engine());
 -    });
-+    speech.setTapOnly(settings.tapOnlyMode !== false);
-+    if (settings.tapOnlyMode !== false) {
++    speech.setTapOnly(settings.tapOnlyMode === true);
++    if (settings.tapOnlyMode === true) {
 +      setAzureStatus('off');
 +    } else {
 +      speech.initAzure().then((ok) => {
@@ -39,9 +39,9 @@ index 144266a..64bf411 100644
    }, []);
  
 +  // Tap only mode (Stage 1) turned on or off by the teacher while the game is open. No reload needed.
-+  const lastTapOnlyRef = useRef(settings.tapOnlyMode !== false);
++  const lastTapOnlyRef = useRef(settings.tapOnlyMode === true);
 +  useEffect(() => {
-+    const nowOn = settings.tapOnlyMode !== false;
++    const nowOn = settings.tapOnlyMode === true;
 +    if (nowOn === lastTapOnlyRef.current) return; // first run, or nothing changed: the startup effect owns it
 +    lastTapOnlyRef.current = nowOn;
 +    if (nowOn) {
@@ -65,19 +65,19 @@ index 144266a..64bf411 100644
                totalSteps={TUTORIAL_STEPS.length}
                engineRef={engineRef}
                spanishCaptions={settings.spanishCaptions}
-+              tapOnly={settings.tapOnlyMode !== false}
++              tapOnly={settings.tapOnlyMode === true}
                buildSel={snap.buildSel}
                hasSelectedDef={snap.selectedDef !== null}
                canAdvanceNext={canAdvanceTutorialNext}
 diff --git a/src/components/EllSupportModal.tsx b/src/components/EllSupportModal.tsx
-index 814a7b7..542aea9 100644
+index 814a7b7..5678b0f 100644
 --- a/src/components/EllSupportModal.tsx
 +++ b/src/components/EllSupportModal.tsx
 @@ -131,6 +131,11 @@ export const EllSupportModal: React.FC<EllSupportModalProps> = ({
                  <p className="text-xs text-slate-300 leading-relaxed">
                    Adapts Speak Mode for common Spanish-to-English transfers (ch/sh, short i/ee, v/b, th/t/d, and opening s-blends like estop) while grading the rest of every word.
                  </p>
-+                {settings.tapOnlyMode !== false && (
++                {settings.tapOnlyMode === true && (
 +                  <p className="text-xs text-slate-400 leading-relaxed">
 +                    Needs the microphone, so it has no effect while Tap only mode is on.
 +                  </p>
@@ -86,14 +86,14 @@ index 814a7b7..542aea9 100644
                <button
                  type="button"
 diff --git a/src/components/RuneForgePanel.tsx b/src/components/RuneForgePanel.tsx
-index 2a2d921..4268e75 100644
+index 2a2d921..e03a20c 100644
 --- a/src/components/RuneForgePanel.tsx
 +++ b/src/components/RuneForgePanel.tsx
 @@ -141,8 +141,11 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
    const [scoreDetail, setScoreDetail] = useState<string>('');
    const [streak, setStreak] = useState(0);
    const [recent, setRecent] = useState<RecentForgeItem[]>([]);
-+  const tapOnlyMode = settings.tapOnlyMode !== false;
++  const tapOnlyMode = settings.tapOnlyMode === true;
    const [feedback, setFeedback] = useState<string>(
 -    'Read the word. Say it into the mic or tap each sound to pick the match.'
 +    tapOnlyMode
@@ -178,14 +178,14 @@ index 2a2d921..4268e75 100644
            }}
            onClose={(passedOrCalibrated) => {
 diff --git a/src/components/SettingsModal.tsx b/src/components/SettingsModal.tsx
-index 4442b21..ac23a37 100644
+index 4442b21..25e4adf 100644
 --- a/src/components/SettingsModal.tsx
 +++ b/src/components/SettingsModal.tsx
 @@ -118,6 +118,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
      heard: string;
      heardIpa?: string;
    } | null>(null);
-+  const tapOnlyMode = settings.tapOnlyMode !== false;
++  const tapOnlyMode = settings.tapOnlyMode === true;
    const [showTeacherPrompt, setShowTeacherPrompt] = useState(false);
    const [codeInput, setCodeInput] = useState('');
    const [codeError, setCodeError] = useState('');
@@ -375,7 +375,7 @@ index ed866b0..f5f6f3f 100644
    },
    {
 diff --git a/src/lib/metrics.ts b/src/lib/metrics.ts
-index 2930a78..be6f7ec 100644
+index 2930a78..cc2d34e 100644
 --- a/src/lib/metrics.ts
 +++ b/src/lib/metrics.ts
 @@ -96,6 +96,7 @@ export interface GameSettings {
@@ -390,7 +390,7 @@ index 2930a78..be6f7ec 100644
    readIntelAloud: false,
    showLevelReport: true,
    teacherCode: 'rift2026',
-+  tapOnlyMode: true,
++  tapOnlyMode: false,
  };
  
  export function countActiveEllSupports(s: GameSettings): number {
@@ -406,19 +406,19 @@ index 2930a78..be6f7ec 100644
      const mergedSettings: GameSettings = { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) };
      mergedSettings.readIntelAloud = Boolean(mergedSettings.readIntelAloud);
      mergedSettings.showLevelReport = mergedSettings.showLevelReport !== false;
-+    mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode !== false;
++    mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode === true;
      if (
        typeof mergedSettings.teacherCode !== 'string' ||
        !/^[A-Za-z0-9]{4,20}$/.test(mergedSettings.teacherCode)
 diff --git a/src/lib/speech.ts b/src/lib/speech.ts
-index 73a41db..effd432 100644
+index 73a41db..cf4ec12 100644
 --- a/src/lib/speech.ts
 +++ b/src/lib/speech.ts
 @@ -1895,6 +1895,8 @@ class SpeechVerifier {
    public azureChecked = false;
    public micBlockedReason: string | null = null;
    public busy = false;
-+  // Tap only mode (Stage 1): starts true so nothing can run before App has read the saved setting.
++  // Tap only mode (Stage 1 setting, OFF by default). The flag starts true as a safe start, so no speech or health call can run before App has read the saved setting. App sets it right away at startup.
 +  private tapOnly = true;
    private activeCancel: (() => void) | null = null;
    private activeSubmitNow: (() => void) | null = null;

@@ -34,7 +34,7 @@ export function countActiveEllSupports(s: GameSettings): number {
   readIntelAloud: false,
   showLevelReport: true,
   teacherCode: 'rift2026',
-  tapOnlyMode: true,
+  tapOnlyMode: false,
 };
 
 export function countActiveEllSupports(s: GameSettings): number {
@@ -70,7 +70,7 @@ export function countActiveEllSupports(s: GameSettings): number {
     const mergedSettings: GameSettings = { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) };
     mergedSettings.readIntelAloud = Boolean(mergedSettings.readIntelAloud);
     mergedSettings.showLevelReport = mergedSettings.showLevelReport !== false;
-    mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode !== false;
+    mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode === true;
     if (
       typeof mergedSettings.teacherCode !== 'string' ||
       !/^[A-Za-z0-9]{4,20}$/.test(mergedSettings.teacherCode)
