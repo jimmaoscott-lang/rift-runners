@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Sonnet): review of the Worlds 5 to 8 Lab run after S-100
+
+- S-100 checked in the Studio code (Studio 37949df): all fixes present, 20 of 20 starting health numbers match. Golden plans not checked (needs the Lab).
+- Graded the overnight run with the control rule. Review: docs/balance-sweeps/2026-12-06-lab-w5-8-s100-review.md; raw results in docs/balance-sweeps/r2-raw/lab-w5-8-s100-results.txt.
+- Ramp: 18 of 20 green on Hard and on Expert. The four misses (W8-L5 Hard and Expert, W6-L2 Expert, W6-L5 Hard) are too easy, from noisy 4-seed tuning. W8-L5 Hard rule 3 numbers were taken at the wrong health, so that level is untested.
+- Rule 3 Hard fails: W8-L1 Photon Cannon (33), W8-L4 Nova (23), W7-L1 Chrono (17), W8-L2 Photon Spire (15, on the line). Expert passes all 20 under the decided rule.
+- Next: Opus, fix round 3 (8-seed tune, second answers for the World 8 true damage towers, Chrono on W7-L1), then rerun Worlds 5 to 8 and World 4.
+- Studio repo only read.
+
+---
+
 ## December 6, 2026 (Opus): word plan for W3-L4 to W8-L5
 
 - Read CLAUDE.md, DESIGN 5, 5.3, 7 and 8, STATUS, CHECKLIST, Studio level1.ts, plannedLevels.ts and BUILD.md decisions. Studio repo only read (Studio 37949df).
