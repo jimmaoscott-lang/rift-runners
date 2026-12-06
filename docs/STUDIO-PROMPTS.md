@@ -23,6 +23,322 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Lab speed prompts S-106 to S-111 (from Fable review 2)
+
+Source: `docs/FABLE-LAB-SPEED-RECOMMENDATIONS.md` (Fable, Dec 6) and Claude's repeat of its checks (Test 54 in `docs/STUDIO-TESTS.md`). Exact scratch edits are in `tools/lab-speed/fast_patch.py` and `tools/lab-speed/par_patch.py`.
+
+The one rule for all six: **same inputs, same numbers.** These prompts make the Balance Lab faster. They must not move a single number the Lab prints. Claude checks every result field against the old code after each sync.
+
+Order: **Batch A** is S-106, S-107, S-108 (all in `src/balance/sim.ts`). Sync once after S-108. Claude checks numbers. **Batch B** is S-109, S-110, S-111 (the Power Plan uses every processor core, and the tab stays awake). Run Batch B after Claude passes Batch A. Run both before fix round 3, so fix round 3's 8-seed runs are fast.
+
+Not included (Claude's call, Dec 6): speedup F (trail search starts at the last piece; gain was within noise on Power Plan runs), the early stop for break-even health (prints the same label but plays fewer battles, so it breaks "same number of rolls"), exact-repeat battle lookup (1 to 2%), and splitting one robot search across workers (large change to bot.ts, little gain once S-110 is in). The main Lab tab (built levels) gets its own worker pool later if Mr. Scott wants it.
+
+---
+
+## S-106: Lab speed 1: stop copying tower stats; creatures keep their own data (Lab only)
+
+Status: ready
+Goes with: Fable Lab speed review 3.2 A and B; CHECKLIST Lab speed
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-106: Make the Balance Lab's battle step faster. Lab only, no change to any result. Touch only src/balance/sim.ts. Do not touch bot.ts, labRunner.ts, powerPlanRunner.ts, any level, tower, creature, word, speech checking, Spanish supports or save data. The real game (CanvasBattleEngine.ts) must not change. Nothing a student sees may change.
+
+The rule: every number the Lab prints must stay exactly the same, to the last digit. Do not reorder any math, change any formula, round anything, or "tidy" nearby code.
+
+1. Stop copying tower stats. In sim.ts, function getDefenderStats, change
+      return { ...cfg.spec[def.spec].stats };
+   to
+      return cfg.spec[def.spec].stats;
+   and change
+      return { ...cfg.levels[Math.min(def.level - 1, cfg.levels.length - 1)] };
+   to
+      return cfg.levels[Math.min(def.level - 1, cfg.levels.length - 1)];
+   Put this comment on the line above the function:
+      // Returns the tower data's own stats object. Read only: never write to it.
+   Then check: nothing in sim.ts may ever write to the object getDefenderStats returns (for example st.range = ..., st.dmg *= ...). Today nothing does. Do not add any.
+
+2. Each creature keeps its own data record.
+   a. In the CreatureRuntime interface, add this line right after "type: CreatureType;":
+      cfg: SimExtraCreatureDef;
+   b. In spawnCreature, the creature object (const cr: CreatureRuntime = { ... }) gets "cfg," on the line right after "type,". The local variable cfg already holds this.getCreatureDef(type) there.
+   c. Replace every this.getCreatureDef(X.type), where X is a creature (cr, a, b, o, c, v, cand or primary), with X.cfg. There are 19 of them, including the one inside isCreatureFlying. Examples:
+      this.getCreatureDef(cr.type).slowResist   becomes   cr.cfg.slowResist
+      const aCfg = this.getCreatureDef(a.type);  becomes   const aCfg = a.cfg;
+   d. Leave these 3 alone: this.getCreatureDef(grp.type) (two places, grp is a wave group) and this.getCreatureDef(type) inside spawnCreature.
+
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add this line to BUILD.md under the Balance Lab notes: "sim.ts getDefenderStats returns the data's own stats object (read only, S-106). Creatures carry cfg from spawnCreature."
+
+Done when: lint and build pass; the Balance Lab tab still runs a level and the Power Plan tab still runs a Tune to ramp; the game itself plays the same. Do not sync yet (sync after S-108).
+```
+
+CLAUDE TESTS AFTER: diff of sim.ts matches fast_patch.py A and B; `lab_cells.mts` hashes at seeds 101 and 202 identical to the unchanged copy; golden check identical; W4-L1 Expert and W8-L1 Hard Tune to ramp hashes identical.
+
+---
+
+## S-107: Lab speed 2: faster range checks with the same answers (Lab only)
+
+Status: ready
+Goes with: Fable Lab speed review 3.2 C
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-107: Faster "is this creature in range" checks in the Balance Lab's battle step. Lab only, no change to any result. Touch only src/balance/sim.ts. Do not touch bot.ts, the real game (CanvasBattleEngine.ts), levels, towers, creatures, words, speech checking, Spanish supports or save data.
+
+The rule: every number the Lab prints must stay exactly the same, to the last digit.
+
+1. In sim.ts, add these two functions just above the line "class HeadlessBattleSim {". Copy them exactly, including the 1.000001 and 0.999999 numbers and the Math.hypot fallback lines. The fallback is what keeps the answers identical; never remove it.
+
+// Same answer as Math.hypot(dx, dy) <= r (r must be 0 or more). The squared test settles every case
+// except a hair-thin band at the edge, where the original Math.hypot test decides.
+function within(dx: number, dy: number, r: number): boolean {
+  const d2 = dx * dx + dy * dy;
+  const r2 = r * r;
+  if (d2 > r2 * 1.000001) return false;
+  if (d2 < r2 * 0.999999) return true;
+  return Math.hypot(dx, dy) <= r;
+}
+// Same answer as Math.hypot(dx, dy) < r.
+function withinStrict(dx: number, dy: number, r: number): boolean {
+  const d2 = dx * dx + dy * dy;
+  const r2 = r * r;
+  if (d2 > r2 * 1.000001) return false;
+  if (d2 < r2 * 0.999999) return true;
+  return Math.hypot(dx, dy) < r;
+}
+
+2. Inside these three functions only: castHeroPower, maybeCastHeroPowers and stepWaveTick, replace
+      Math.hypot(A, B) <= R     with   within(A, B, R)
+      Math.hypot(A, B) < 150    with   withinStrict(A, B, 150)
+   Keep A, B and R exactly as written. There are 23 places: 21 with "<=" and 2 with "< 150". Example:
+      Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+   becomes
+      within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+   Do not change any other Math.hypot in the file: the placement checks near the top (the "< 70", "< 76", "< 46", "< 72", "< 78", "< 48" ones) and any Math.hypot that works out a distance or a direction stay as they are.
+
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add to BUILD.md under the Balance Lab notes: "sim.ts range checks use within() and withinStrict() (S-107). They must keep the Math.hypot fallback."
+
+Done when: lint and build pass; sim.ts has 21 within( calls and 2 withinStrict( calls inside the three functions; the Balance Lab and Power Plan tabs still run. Do not sync yet (sync after S-108).
+```
+
+CLAUDE TESTS AFTER: count of within/withinStrict calls (21 and 2) and the helper text; same number checks as S-106.
+
+---
+
+## S-108: Lab speed 3: trail directions worked out once; step helpers become methods (Lab only)
+
+Status: ready
+Goes with: Fable Lab speed review 3.2 E and D
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-108: Two more speedups in the Balance Lab's battle step. Lab only, no change to any result. Touch only src/balance/sim.ts. bot.ts has its own copy of the path class: leave bot.ts alone. Do not touch the real game (CanvasBattleEngine.ts), levels, towers, creatures, words, speech checking, Spanish supports or save data.
+
+The rule: every number the Lab prints must stay exactly the same, to the last digit.
+
+1. SmoothPath (in sim.ts) works out each trail piece's direction once.
+   a. Next to "private cumLen: number[] = [];" add four lists:
+      private segDx: number[] = [];
+      private segDy: number[] = [];
+      private segTx: number[] = [];
+      private segTy: number[] = [];
+   b. At the end of the constructor, after "this.totalLen = Math.max(1, acc);", add:
+      for (let i = 0; i < this.samples.length - 1; i++) {
+        const dx = this.samples[i + 1].x - this.samples[i].x;
+        const dy = this.samples[i + 1].y - this.samples[i].y;
+        const d = Math.hypot(dx, dy) || 1;
+        this.segDx.push(dx);
+        this.segDy.push(dy);
+        this.segTx.push(dx / d);
+        this.segTy.push(dy / d);
+      }
+   c. In pointAt, keep the search for lo and hi and the frac line exactly as they are. Replace the part from "const a = this.samples[lo];" to the end of the return statement with:
+      const a = this.samples[lo];
+      if (hi !== lo + 1) {
+        // Only possible on a path with a single sample; keep the original arithmetic.
+        const b = this.samples[hi];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 1;
+        return { x: a.x + dx * frac, y: a.y + dy * frac, tx: dx / d, ty: dy / d };
+      }
+      return {
+        x: a.x + this.segDx[lo] * frac,
+        y: a.y + this.segDy[lo] * frac,
+        tx: this.segTx[lo],
+        ty: this.segTy[lo],
+      };
+
+2. The two small helper functions made inside stepWaveTick on every step become ordinary methods.
+   a. Delete the two arrow functions "const tagNewProjectiles = () => { ... };" and "const mergeSplitChildren = () => { ... };" from inside stepWaveTick.
+   b. Add these two methods to the class, just above "private stepWaveTick(dt: number)":
+      private tagNewProjectiles(prevDef: DefenderRuntime | null, projStartIdx: number): void {
+        if (!prevDef) return;
+        for (let i = projStartIdx; i < this.projectiles.length; i++) {
+          this.projectiles[i].owner = prevDef;
+        }
+      }
+
+      private mergeSplitChildren(allCreatures: CreatureRuntime[]): void {
+        if (this.creatures !== allCreatures) {
+          for (const c of this.creatures) {
+            if (!allCreatures.includes(c)) allCreatures.push(c);
+          }
+        }
+      }
+   c. They are called in two places today, each as "mergeSplitChildren();" then "tagNewProjectiles();". Change both places to:
+      this.mergeSplitChildren(allCreatures);
+      this.tagNewProjectiles(prevDef, projStartIdx);
+      Same two places, same order, same variables as today. Do not move the calls.
+
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add to BUILD.md under the Balance Lab notes: "Lab speed S-106 to S-108 are in sim.ts. Any later sim.ts change must keep them."
+
+Done when: lint and build pass; the Balance Lab and Power Plan tabs still run; the game plays the same. Sync to GitHub now (end of Batch A: S-106, S-107, S-108).
+```
+
+CLAUDE TESTS AFTER: sim.ts diff against fast_patch.py E and D; full same-number checks for Batch A (lab_cells hashes at seeds 101 and 202 over every built level, golden check, two Tune to ramp cells), and timing before and after.
+
+---
+
+## S-109: Lab speed 4: Power Plan seed work split out (no workers yet) (Lab only)
+
+Status: ready (run after Claude passes Batch A)
+Goes with: Fable Lab speed review 3.1, first half
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-109: Prepare the Power Plan to run its seeds side by side. This prompt only reorganizes the code; it still runs on one worker. Lab only, no change to any result. Touch only src/balance/powerPlanRunner.ts and src/balance/labWorker.ts. Do not touch sim.ts, bot.ts, labRunner.ts, PowerPlanPanel.tsx, the game, levels, towers, creatures, words, speech checking, Spanish supports or save data.
+
+The rule: every number the Power Plan prints, and every field Copy results shows, must stay exactly the same, to the last digit.
+
+1. In powerPlanRunner.ts add an exported interface and function, above evaluateSinglePass:
+
+export interface PowerPlanSeedJob {
+  levelId: PlannedLevelId;
+  difficulty: DifficultyId;
+  balanceScale: number;
+  excludedTypes: string[];
+}
+
+export interface PowerPlanSeedPart {
+  bot: {
+    winRateRandom: number; optimalWinRate: number; optimalAnchorPct: number;
+    goodWinRate: number; goodAnchorPct: number;
+    balanceTarget: { winRate: number; anchorPct: number };
+    optimal: { plan: TowerPlanItem[]; saveHeroPowers?: boolean };
+    mostLeakedCreature?: { name: string };
+  };
+  replays: Array<{ combatReport: any }>;
+}
+
+export function computePowerPlanSeedPart(job: PowerPlanSeedJob, baseSeed: number): PowerPlanSeedPart
+
+   computePowerPlanSeedPart does exactly what one turn of the seed loop in evaluateSinglePass does today for its two heavy jobs, with the same arguments:
+   a. It calls buildContext(levelId, excludedTypes), works out acc, diffIdx, accIdx, startPlans and cellSeed (getPowerPlanCellSeed(baseSeed, levelId, diffIdx, accIdx)) the same way evaluateSinglePass does.
+   b. It calls runBalanceBot with exactly the same options object as today (copy it, do not retype it).
+   c. It builds simSeeds with exactly the same formula, and calls simulateBattle for each one with exactly the same options as today (copy them). It pushes { combatReport: simRes.combatReport } for each, in order.
+   d. It returns the bot fields listed in PowerPlanSeedPart (copied straight from botResult, unrounded) and the replays list.
+
+2. evaluateSinglePass gets a new required parameter, parts: PowerPlanSeedPart[] (one per seed, in seed order). Inside the seed loop:
+   a. Replace the runBalanceBot call with: const botResult = parts[i].bot;
+   b. Replace the simulateBattle call inside "for (const sSeed of simSeeds)" with the replay from the part: loop ri from 0 to simSeeds.length - 1 and use const simRes = parts[i].replays[ri];
+   c. Everything else in the loop stays exactly as it is: the sums (anySum += vAny / seeds.length and the rest) in seed order, seedSummaries, the weapon and leak totals, the trail lists, bestSeedScore. Do not reorder anything.
+   d. Remove the onProgress call from inside the loop (progress moves to step 3).
+
+3. runPowerPlan becomes async, with one optional second argument:
+
+export type SeedPartsFn = (job: PowerPlanSeedJob, seeds: number[], onSeedDone: () => void) => Promise<PowerPlanSeedPart[]>;
+export async function runPowerPlan(options: RunPowerPlanOptions, getParts: SeedPartsFn = computePartsHere): Promise<PowerPlanRunResult>
+
+   a. computePartsHere (not exported) runs computePowerPlanSeedPart for each seed in order, calls onSeedDone() after each, and returns the list in seed order.
+   b. Before each of the two evaluateSinglePass calls (the one inside the Tune loop and the one for the other modes), get the parts with await getParts(...). The Tune loop passes balanceScale = roundedB and excludedTypes = [] (the same values it passes to evaluateSinglePass today). The other modes pass requestedBalanceScale and excludedTypes. Pass the parts to evaluateSinglePass.
+   c. Progress: keep one running count of finished seeds for the whole run. Each onSeedDone() adds 1 and calls onProgress with completedUnits = that count, the same totalUnits as today, and a label like today's (for Tune: "Try 2/6 (health 0.448) · 3/4 seeds done").
+   d. The result must keep every field it has today, filled the same way. elapsedMs still measures the whole run.
+   e. The returned parts must be used in the order of the seeds list. Never in the order seeds finish.
+
+4. labWorker.ts: the "run_power_plan" handler awaits the result: const result = await runPowerPlan({...}). Make the onmessage handler async so the try / catch still reports errors.
+
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add to BUILD.md under the Balance Lab notes: "Power Plan seeds are worked out by computePowerPlanSeedPart and combined in seed order (S-109). Any change to the robot search or the replays goes in computePowerPlanSeedPart."
+
+Done when: lint and build pass; Tune to ramp on W8-L1 Hard prints the same health, Lab W / A and plans as before this change; the progress bar still moves; the game is unchanged. Do not sync yet (sync after S-111).
+```
+
+CLAUDE TESTS AFTER: W4-L1 Expert and W8-L1 Hard Tune to ramp (4 seeds) and W8-L1 Hard alarm (8 seeds) full-result hashes identical to before.
+
+---
+
+## S-110: Lab speed 5: Power Plan uses every processor core (Lab only)
+
+Status: ready (run after S-109)
+Goes with: Fable Lab speed review 3.1, second half
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-110: Run the Power Plan's seeds side by side, one Web Worker per processor core. Lab only, no change to any result. Touch only src/balance/labWorker.ts, src/balance/labTypes.ts, src/components/PowerPlanPanel.tsx and one new file, src/balance/powerPlanPool.ts. Do not touch sim.ts, bot.ts, powerPlanRunner.ts (S-109 finished it), labRunner.ts, BalanceLabScreen.tsx, the game, levels, towers, creatures, words, speech checking, Spanish supports or save data.
+
+The rule: every number the Power Plan prints, and every field Copy results shows, must stay exactly the same as with one worker.
+
+1. labTypes.ts: add a request { type: 'run_power_plan_seed'; runId: number; jobId: number; job: PowerPlanSeedJob; baseSeed: number } to LabWorkerRequest, and a message { type: 'power_plan_seed_done'; runId: number; jobId: number; part: PowerPlanSeedPart } to LabWorkerMessage.
+
+2. labWorker.ts: on 'run_power_plan_seed', call computePowerPlanSeedPart(req.job, req.baseSeed) and post { type: 'power_plan_seed_done', runId, jobId, part }. Post the part object as it is. Do not round, reformat or JSON-encode any number. Errors go back as the usual 'error' message with the same runId. Keep the old 'run_power_plan' handler working.
+
+3. New file src/balance/powerPlanPool.ts exports createPowerPlanSeedPool(size: number) that returns { size, getParts, terminate }.
+   a. It starts size workers with new Worker(new URL('./labWorker.ts', import.meta.url), { type: 'module' }).
+   b. getParts matches the SeedPartsFn type from powerPlanRunner.ts. It sends one 'run_power_plan_seed' job per seed to the next free worker, calls onSeedDone() as each one finishes, and returns Promise.all over the seeds list, so the parts come back in seed order no matter which finishes first.
+   c. terminate() stops every worker and rejects any job still waiting with an Error("stopped").
+   d. An 'error' message or a worker onerror rejects that call to getParts with the message.
+
+4. PowerPlanPanel.tsx:
+   a. Pool size: Math.max(1, Math.min(navigator.hardwareConcurrency || 2, 8)).
+   b. A single run (Tune to ramp or any alarm button): make a pool, then call await runPowerPlan({ config, onProgress }, pool.getParts) right in the panel, with the same config the panel sends today. On success, save and show the result exactly as the 'power_plan_done' handler does today. Then terminate the pool.
+   c. Run all Worlds 5 to 8: use one pool for the whole batch. Run the steps one after another, in the same order as today, with the same health choice (Tune steps start from PLANNED_DEFAULT_BALANCE; alarm steps use the tuned health saved for that cell). Save the result and the batch state after every step, exactly as today, so Resume still works. Only the seeds inside one step run side by side.
+   d. Stop, an error, or closing the panel: terminate the pool, and ignore the "stopped" error that follows. A run that was stopped must not save a result.
+   e. Next to the elapsed time, show: "Using N cores" (N = the pool size).
+
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. Add to BUILD.md under the Balance Lab notes: "Power Plan runs one worker per core (S-110). Seed parts are combined in seed order. Never combine in finish order."
+
+Done when: lint and build pass; "Using N cores" shows during a run; Tune to ramp on W8-L1 Hard gives the same health and Lab W / A as before, faster; Stop ends the run and Resume continues a Run all Worlds 5 to 8; the game is unchanged. Do not sync yet (sync after S-111).
+```
+
+CLAUDE TESTS AFTER: headless Chrome with real workers: W8-L1 Hard Tune to ramp and 8-seed alarm, and W4-L1 Expert Tune to ramp, full-result hashes identical to the single-worker result; Stop and Resume; timing.
+
+---
+
+## S-111: Lab stays awake during long runs; save warning (Lab only)
+
+Status: ready (run after S-110)
+Goes with: Fable Lab speed review 3.3 and 3.4
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-111: Keep long Lab runs alive and warn when results cannot be saved. Lab only. Touch only src/components/PowerPlanPanel.tsx and src/components/BalanceLabScreen.tsx (you may add one small helper file, src/balance/keepAwake.ts). Do not touch sim.ts, bot.ts, powerPlanRunner.ts, powerPlanPool.ts, labWorker.ts, the game, levels, towers, creatures, words, speech checking, Spanish supports or save data. No Lab number can change.
+
+1. Keep awake while a run is going (Power Plan single runs, Run all Worlds 5 to 8, and Balance Lab runs):
+   a. Hold a Web Lock: navigator.locks.request('rift-lab-run', () => promise that ends when the run ends). Chrome does not freeze a tab that holds a lock.
+   b. Ask for a screen wake lock: navigator.wakeLock.request('screen'). If the tab becomes visible again while a run is going (visibilitychange), ask again. Release it when the run ends, stops or errors.
+   c. Both are optional browser features: if one is missing or refused, carry on silently.
+
+2. The elapsed time display updates once a second (setInterval 1000) in both panels, instead of every 200 ms.
+
+3. PowerPlanPanel.tsx, saveRunsToStorage: if saving fails, do not ignore it. Show this red message above the results list until the next successful save:
+   "Results could not be saved on this computer (storage is full). Click Copy results now so nothing is lost, then Clear old results."
+   Keep MAX_SAVED_RUNS at 250 and keep the batch state save as it is.
+
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
+
+Done when: lint and build pass; during a Power Plan run the elapsed time ticks once a second; the screen does not dim during a long run on a laptop; the game is unchanged. Sync to GitHub now (end of Batch B: S-109, S-110, S-111).
+```
+
+CLAUDE TESTS AFTER: code check of the locks and the message; one Power Plan run in headless Chrome still matches; Mr. Scott checks the screen stays on during a real run.
+
+---
+
 ## S-100: Power Plan fix round 2 (Lab only)
 
 Status: built and checked in code (Studio 37949df, Dec 6)
