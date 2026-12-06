@@ -4,6 +4,14 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 59: S-117 tested (December 6, 2026, Sonnet)
+
+Studio 1ebcb62. Lint and build pass. The only source change is the one line in `scoreAzureWord`, exactly as written. Claude's scratch table gives the same results as before the change for every correct reading and flips "odd for old", "kihnd" and "cot for cold" to miss. All 150 saved mic readings (plain, grace, Spanish) score the same, and the 92 start-blend readings give the same 90 of 92. AI Studio's live benchmark: 56 of 56 correct long vowel readings pass (14 words, 4 voices) and 28 of 28 swaps miss, including "odd" for "old" on all 4. **Passed.** Not tested: real mic by ear.
+
+S-118 (music off) is on hold by Mr. Scott; the drone from S-114 stays for now.
+
+---
+
 ## Test 58: S-115, S-116 passed; S-117 not built; S-114 music made it worse (December 6, 2026, Sonnet)
 
 Studio 0a93ae9 (S-115 and S-116 in one commit; S-114 is e5f5c41; S-108 to S-110 are 9e5f352 and were tested separately in Test 57). Lint and build pass. Played in Chrome at 1366 x 768 and 1093 x 614; clip keys captured (headless Chrome cannot hear audio).

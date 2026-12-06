@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-118: Turn the background music off until we have real music
 
-Status: ready
+Status: on hold (Mr. Scott, Dec 6). Do not run. The music stays as it is until real music is planned; see CHECKLIST
 Goes with: Test 58 problem 1 (S-114 made the buzz worse; Mr. Scott, Dec 6)
 
 Why: the background music is a made-up chord of pure tones. S-114 raised and cleaned it and Mr. Scott heard it as louder and buzzier on a laptop. Two tries have failed, and a constant hum is hard on students who are sensitive to sound. Until real music exists (it is on AI Studio's backlog in docs/DESIGN.md), the game plays no background music at all. Voice, word clips and sound effects are not touched.
@@ -61,7 +61,7 @@ CLAUDE TESTS AFTER:
 
 ## S-117: Long vowel words must be read with the long vowel (speech check, one line)
 
-Status: ready (not yet run; the Dec 6 sync had S-115, S-116, S-114 but not this one)
+Status: tested (Test 59, Studio 1ebcb62)
 Goes with: Test 56 problem 3 (odd passed for old on one of four voice profiles in AI Studio's S-107 benchmark)
 
 Why: for the long vowel words with no silent e (find, kind, mind, child, wild, old, told, hold, gold, cold, bolt, most, post, troll), S-106 made the speech check trust whatever vowel Azure lists in the word, instead of the vowel the word should have. If Azure lists the wrong vowel for the word (it did for "odd" said for "old" on the male test voice), a short vowel reading passes. Claude tested the one-line fix below on a scratch copy of speech.ts: the logged "odd for old" reading now misses, every correct reading, every other swap and all 150 saved mic readings score exactly as before.
@@ -265,7 +265,7 @@ CLAUDE TESTS AFTER: sim.ts diff against fast_patch.py E and D; full same-number 
 
 ## S-111: Lab speed 4: Power Plan seed work split out (no workers yet) (Lab only)
 
-Status: tested (Test 57, Studio 9e5f352)
+Status: ready (Batch A passed, Test 57; run now)
 Goes with: Fable Lab speed review 3.1, first half
 
 PASTE INTO AI STUDIO:
@@ -333,7 +333,7 @@ CLAUDE TESTS AFTER: W4-L1 Expert and W8-L1 Hard Tune to ramp (4 seeds) and W8-L1
 
 ## S-112: Lab speed 5: Power Plan uses every processor core (Lab only)
 
-Status: tested (Test 57, Studio 9e5f352)
+Status: ready (run after S-111)
 Goes with: Fable Lab speed review 3.1, second half
 
 PASTE INTO AI STUDIO:
@@ -371,7 +371,7 @@ CLAUDE TESTS AFTER: headless Chrome with real workers: W8-L1 Hard Tune to ramp a
 
 ## S-113: Lab stays awake during long runs; save warning (Lab only)
 
-Status: tested (Test 57, Studio 9e5f352)
+Status: ready (run after S-112)
 Goes with: Fable Lab speed review 3.3 and 3.4
 
 PASTE INTO AI STUDIO:
