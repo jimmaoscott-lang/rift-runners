@@ -4,6 +4,32 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026: Day summary for the next session
+
+Mr. Scott ran every session today (Mr. Scott's son also ran some under the same plan; see earlier entries).
+
+**Done today**
+- Word and level work: W3-L4 Mistveil Gorge (S-101 to S-105) and W3-L5 The Silver Crown (S-106, S-107) are built and playable on borrowed maps. Word plan for W3-L4 to W8-L5 written (docs/WORD-PLAN.md).
+- Speech: S-103 start-blend fix passed and Mr. Scott's real mic check of Mistveil Gorge on Expert felt good (grong passed 4 of 5; watch only). S-117 (long vowels checked as long vowels) passed (Test 59).
+- Test 56 found three mistakes in Claude's S-106 design. Fixed by S-115 (Sound Rule cards and miss hints) and S-116 (tile and Slow blend sounds), both passed (Test 58), plus S-117.
+- Lab speed Batch A (S-108 to S-110) passed (Test 57): same numbers, about 1.7 times faster.
+- Music: S-114 made the hum worse. Mr. Scott put the fix (S-118, music off) on hold. The hum stays; Ambient Music 0 in Settings silences it. Real music is on AI Studio's backlog.
+- Decisions: fluency and comprehension checks (battle orders, Rift Seal, scout reports) decided earlier; fix round 3 waits until after Mr. Scott's credit reset on Wed Dec 9.
+- IT: proposal written (docs/IT-PROPOSAL.md); email to IT about the four addresses may still need sending.
+
+**Where the Studio is:** 1ebcb62 on GitHub. S-111 was run in AI Studio but NOT synced; Mr. Scott hit his daily AI Studio limit before S-112 and S-113.
+
+**Still to do, in order**
+1. Mr. Scott (when his limit resets): in AI Studio, check S-111 finished (lint and build), then run S-112 and S-113, then sync once. If S-111 shows as undone, say "Run S-111".
+2. Next Claude session (Sonnet): pull the Studio, test S-111 to S-113 (same Lab numbers as Test 57, then Chrome with workers, keep awake, save warning). Save a new golden plan set before the next retune.
+3. After Wed Dec 9: Opus, fix round 3 (8-seed tune, W8-L1 Photon Cannon, W8-L4 Nova, second answers for World 8 true damage towers, Chrono), written against the new sim.ts.
+4. Word-list prompts for the next levels from docs/WORD-PLAN.md (Sonnet). The Lab rule that counts battle orders, Seals and scout reports as reads is needed before W3-L5 is balanced. W3-L4 and W3-L5 still borrow maps, waves and creatures; their own maps, Flak Cannon, Storm Hawk and Ice Gargoyle come later.
+5. Mr. Scott: hand checks listed in Test 56 (play W3-L5, listen to Slow blend, mic "odd" for "old"); email IT if not sent; Chromebook check.
+6. Waiting: S-118 (music) on hold; Expert hero power item on hold; Level Report S-93 any time; before release remove Builder Mode and dials.
+7. Watch items: scrape clip 1 dB over the tail limit on Claude's computer; prace and thace runes (thace is tap only); the 92 start-blend limit has thin room.
+
+---
+
 ## December 6, 2026 (Sonnet): Test 59, S-117 tested; music on hold
 
 - Mr. Scott ran this session. Pulled the Studio (1ebcb62): S-117 passes (scratch table, 150 saved readings, 92 start-blend readings, AI Studio's 56 of 56 and 28 of 28). Mr. Scott put S-118 (music off) on hold; added to CHECKLIST and marked the prompt on hold. Lab speed Batch B (S-111 to S-113) is next.

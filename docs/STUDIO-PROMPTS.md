@@ -265,7 +265,7 @@ CLAUDE TESTS AFTER: sim.ts diff against fast_patch.py E and D; full same-number 
 
 ## S-111: Lab speed 4: Power Plan seed work split out (no workers yet) (Lab only)
 
-Status: ready (Batch A passed, Test 57; run now)
+Status: built in AI Studio (Mr. Scott, Dec 6, end of day) but NOT synced to GitHub yet. Tell AI Studio to finish it (do not redo it); sync after S-113
 Goes with: Fable Lab speed review 3.1, first half
 
 PASTE INTO AI STUDIO:

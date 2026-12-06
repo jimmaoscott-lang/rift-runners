@@ -198,7 +198,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] S-115 and S-116 run and passed (Test 58); S-114 music made the buzz worse
 - [x] S-117 (long vowel speech check) run and passed (Test 59, Studio 1ebcb62)
 - [ ] ON HOLD (Mr. Scott, Dec 6): background music. S-114 made the hum worse; S-118 (turn the drone off, hide the slider) is written but not to be run until he asks. Real music is on AI Studio's backlog (its docs/DESIGN.md). Until then the hum stays; a student who finds it hard can set Ambient Music to 0 in Settings.
-- [ ] Mr. Scott runs Lab speed Batch B: S-111, S-112, S-113, then syncs; Sonnet checks it in Chrome with workers
+- [ ] Mr. Scott runs Lab speed Batch B: S-111 (built in AI Studio, not synced), S-112, S-113, then syncs; Sonnet checks it in Chrome with workers
 - [ ] Opus, later: write the battle orders, scout reports and Rift Seal passages from the verb and noun banks
 
 ## On hold
