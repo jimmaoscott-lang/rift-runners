@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 53: S-103, start blends (December 6, 2026, Fable)
+
+Passed its "Done when" list (Studio 7c7dc69). Lint, build and check:audio pass (878 clips, 0 problem clips).
+
+- The diff touches only speech.ts (the four constants, six new lines and two changed lines, exactly as written in the prompt), one BUILD.md line and the session log.
+- AI Studio's first table (before the fix) through the built code (tools/studio-tests/s103_table.mts), plain, grace and Spanish: 90 of 92 right, 0 dropped-letter passes. Same as Claude's scratch copy in Test 52. The two misses are teen blink and male freng, as expected.
+- AI Studio ran the 92 readings through Azure again after the fix and put the new table in its session log: 58 of 60 correct readings pass, 0 of 32 dropped-letter readings pass. Claude loaded that second table too: the built code gives the same 92 outcomes in plain mode, and 90 of 92 right with 0 dropped-letter passes in all three modes. The old code on the same rows misses 8 correct readings, and in grace mode passes lank for blank.
+- The second Azure run did not give the same scores as the first. The same test voices moved by a few points (female blank 94 to 92, male blank 95 to 97, chromebook frog 80 to 92), and one moved a lot (male freng, r 82 to 96, now passes; chromebook freng, f 59, now misses). So the two misses are teen blink and chromebook freng this time. Still 58 of 60.
+- tools/studio-tests/s103b_trial.mts (21 made-up readings, three modes): 0 problems.
+- Mr. Scott's 150 saved mic readings (3 fixture files, plain, grace and Spanish): all 450 results identical before and after S-103.
+- Browser at 1366 x 768 and 1093 x 614: the game loads, Level 1 runs at 60 frames a second, Mistveil Gorge opens with its four locks, and blank and blink play the right tile sounds and rule card. Only the usual offline 404 and blocked speech-worker messages.
+
+Ranked problems:
+1. To watch: **the room around the new limits is thin once both Azure runs are counted** (high confidence on the numbers, low confidence that it matters on real voices). First letter heard as the l: correct blank scored 92, 94, 95 and 97 across the two runs, and the highest dropped-letter reading rose from 88 to 89 (teen lank for blank). The limit is 92, so a correct blank one point lower would miss. First letter heard as another sound: female frog scored 75 against a limit of 75. Both still land on the right side. All of these are computer voices; no change until Mr. Scott's real mic tries are in. If real students read blank right and miss, the 92 can drop to 91 with no dropped-letter reading passing in either table.
+2. To watch (carried from Test 52): grace mode passes a swapped first letter (plack, vrog) at 84 or more; teen blink still misses (Azure heard the l as r).
+3. To watch (carried from Test 51): theng, tenk and jonk are tap only; the golden plan set predates the Power Plan prompts.
+
+Not tested (Mr. Scott checks by hand): a real mic. Read blank, blink and frog right (should pass), then say "lack" when black comes up (should miss). The speech worker cannot be reached from Claude's computer, so AI Studio's Azure table is the only live check.
+
+---
+
 ## Test 52: S-104 and S-105, Forge hint names and length dropped; new S-103 written (December 6, 2026, Opus)
 
 Both passed their "Done when" lists (Studio 74bf4c4, one sync for both). Lint, build and check:audio pass (878 clips, 0 problem clips). The diff touches only the files each prompt named.

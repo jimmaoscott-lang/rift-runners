@@ -5,7 +5,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 Newest at the top.
 
 Finished and cancelled prompts are in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Do not run them again.
-Archived: S-101, S-102, S-103 (first version), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
+Archived: S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
 
 ## Template
 
@@ -20,74 +20,6 @@ PASTE INTO AI STUDIO:
 CLAUDE TESTS AFTER:
 <what Claude checks in the next session>
 ```
-
----
-
-## S-103: Start blends: stop failing blank, blink and frog when read right
-
-Status: ready (new version, Dec 6; replaces the stopped first version)
-Goes with: Test 51 problem 1, Test 52 problem 1
-
-Why: AI Studio's benchmark (Studio session log, "S-103 ... stopped at Step 2") showed 9 of 60 correct readings of start-blend words failing: blank (2 voices), blink (2), frog (2), freng (2) and frung (1). Two things cause it. When Azure hears the b in blank as the l after it, the check wants the b at 99 or more; correct blanks scored 94 and 95, while every dropped-letter reading (lack for black, lock for block) scored 88 or less. When Azure hears the first letter as some other sound (b as u, f as sh or t), the check wants 95 or more, even when the l or r is clean. Claude set three new limits from the table and ran all 92 benchmark readings through a copy of the new code: 58 of 60 correct readings pass (only teen blink, where Azure heard the l as r, and male freng, where the r scored 82, still miss) and all 32 dropped-letter readings still miss, in plain, grace and Spanish modes. Mr. Scott's 150 saved mic readings score exactly the same. The same change closes a gap in grace mode, where lack read for black passes today.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-103: stop the start-blend check from failing blank, blink, frog and freng when they are read right. Do only this task. The numbers are Claude's, set from your S-103 benchmark table; do not change them.
-
-Files to change: src/lib/speech.ts (four constants above scoreAzureWord, and the initial L-blend and R-blend check inside it), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every word list and level, every other speech check (sh, ch, th, wh, ck, ng, nk, s-blends, end blends, vowels, silent e), the liquid branch of the blend check (the "if" that tests liqSc), src/lib/audio.ts, the battle engine, src/balance/, save data, voice fits.
-
-1. In src/lib/speech.ts, right above "export function scoreAzureWord(", add:
-
-// S-103: first-letter limits for start blends (bl, cl, fr, gr and the rest), set by Claude from the S-103 benchmark table (Dec 6).
-// First letter heard as the l or r after it: dropped-letter readings (lack, lock) topped out at 88; correct blank scored 94 and 95.
-const BLEND_LEAD_SWALLOW_FLOOR = 92;
-// First letter heard as some other sound while the l or r is clean (95 or more): its limit drops from 95 (grace 84) to 75.
-const BLEND_CLEAN_LIQUID = 95;
-const BLEND_LEAD_CLEAN_LIQUID_FLOOR = 75;
-// Real letter swaps keep the old limit (plack for black, vrog for frog, glap for clap).
-const BLEND_LEAD_NEAR_SWAPS: Record<string, string[]> = {
-  b: ['p', 'd'], p: ['b'], d: ['b', 't'], t: ['d'], k: ['g'], g: ['k'], f: ['v', 'θ'], s: ['ʃ', 'z'],
-};
-
-2. In scoreAzureWord, in the initial L-blend and R-blend check, right after the line
-      const leadSwapFloor = blendGrace ? 84 : 95;
-   add:
-      const liquidClean = liqSc >= BLEND_CLEAN_LIQUID && (!liqTop || liqTop === expectedLiquid);
-      const leadNearSwap = Boolean(leadTop && (BLEND_LEAD_NEAR_SWAPS[leadPh.p] || []).includes(leadTop));
-      const heardDroppedLead = normTokens(res.heard || '').includes(targetLower.slice(1));
-      const leadOtherFloor = liquidClean && !leadNearSwap && !heardDroppedLead && !heardSingleWord
-        ? Math.min(leadSwapFloor, BLEND_LEAD_CLEAN_LIQUID_FLOOR)
-        : leadSwapFloor;
-
-3. In the same check, the lead branch (the "else if" after the liquid branch) has these two lines:
-        (mismatchedLead && leadSc < leadSwapFloor) ||
-        (leadSwallowedByLiquid && !blendGrace && leadSc < 99)
-   Replace them with:
-        (mismatchedLead && !leadSwallowedByLiquid && leadSc < leadOtherFloor) ||
-        (leadSwallowedByLiquid && (leadSc < BLEND_LEAD_SWALLOW_FLOOR || heardDroppedLead))
-   Keep the first line of the condition (leadSc < leadFloor) and the body of the branch exactly as they are. Change nothing else.
-
-4. Run the S-103 benchmark again with the change: the same 15 correct readings and 8 dropped-letter readings, the same 4 voice profiles (92 Azure checks). Put the after table in the session log in the same layout as before. Claude expects 58 of 60 correct readings to pass (teen blink and male freng still miss) and all 32 dropped-letter readings to miss. If any dropped-letter reading passes, undo steps 1 to 3, write the table in the session log, and tell Mr. Scott that Claude needs the numbers.
-
-5. Must keep working: speech checking for every word in Worlds 1 to 3 (the saved Azure results in tools/studio-tests/mic-fixtures in jimmaoscott-lang/rift-runners must score exactly the same), tap mode, Spanish supports, voice fits and Voice Check, rift locks, saved progress, the Balance Lab and Builder Mode.
-
-6. Run npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry starting: "S-103: start blend check no longer fails a clean blend when Azure blurs the first letter (blank, blink, frog, freng)." In BUILD.md section 4 C add one line: "Start blends (S-103, Claude's numbers): when Azure hears the first letter as the l or r after it, the first letter needs 92 in every mode, and the reading misses if Azure heard the word without its first letter. When Azure hears the first letter as another sound and the l or r is clean (95 or more), the first letter needs 75, except real swaps (b for p or d, f for v, k for g and the like), which keep 95 (grace 84)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. The session log shows the after table: 58 of 60 correct readings pass (only teen blink and male freng miss) and all 32 dropped-letter readings miss.
-3. Play a World 2 blend level for a minute: words read right still pass.
-4. On a real mic in Mistveil Gorge or a World 2 level: read blank, blink and frog right (should pass), then read "lack" when black comes up (should miss).
-
-CLAUDE TESTS AFTER:
-- Diff touches only the four constants, the six new lines and the two changed lines in speech.ts, BUILD.md and the session log.
-- tools/studio-tests/s103_table.mts on the built speech.ts, plain, grace and Spanish: 90 of 92 right, 0 dropped-letter passes (same as Claude's scratch copy).
-- tools/studio-tests/s103b_trial.mts: 0 problems.
-- tools/studio-tests/mic_replay.mts on all three fixtures, three modes: identical to Test 52.
-- Compare AI Studio's after table with Claude's expected outcomes row by row.
 
 ---
 

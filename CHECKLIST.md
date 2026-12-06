@@ -181,7 +181,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Mr. Scott runs S-101 (any time), then S-102 once the Power Plan allows new levels; a Sonnet chat tests both (both run Dec 6; Opus tested them in Test 51: passed, three follow-ups)
 - [x] Mr. Scott runs S-104 (Forge hint names) and S-105 (drop length), then syncs once (Studio 74bf4c4; both passed, Test 52)
 - [x] S-103 stopped at step 2 (Dec 6): Opus wrote a new S-103 from the full benchmark table (Test 52: 58 of 60 correct readings pass, 0 of 32 dropped-letter readings pass on Claude's copy)
-- [ ] Mr. Scott runs the new S-103 (start blends) and syncs; a Sonnet chat tests it with s103_table.mts, s103b_trial.mts and mic_replay.mts. Then he reads blank, blink, frog and "lack" for black on a real mic
+- [x] Mr. Scott runs the new S-103 (start blends) and syncs; Claude tests it (passed Dec 6, Test 53, Studio 7c7dc69)
+- [ ] Mr. Scott reads blank, blink and frog on a real mic (should pass) and says "lack" when black comes up (should miss)
+- [ ] Watch: the 92 limit for a first letter heard as l or r has thin room (correct blank 92 to 97, dropped-letter readings up to 89 over two Azure runs); decide from real mic tries (Test 53 problem 1)
 - [ ] Watch: grace mode passes a swapped first letter (plack, vrog) at 84 or more; check real mic tries before changing (Test 52 problem 3)
 - [ ] Sonnet: W3-L5 word-list prompt from docs/WORD-PLAN.md
 - [ ] Opus, later: write the battle orders, scout reports and Rift Seal passages from the verb and noun banks

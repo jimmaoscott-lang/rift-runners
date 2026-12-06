@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Fable): Test 53, S-103 tested
+
+- Mr. Scott ran this session.
+- Studio pulled read only (7c7dc69). Lint, build and check:audio pass (878 clips, 0 problem clips).
+- S-103 passed: the speech.ts diff matches the prompt line for line; BUILD.md line and session log table are in.
+- Both of AI Studio's 92-reading tables (before the fix, and its fresh Azure run after) through the built code: 90 of 92 right, 0 dropped-letter passes, in plain, grace and Spanish modes. s103b_trial.mts 0 problems. Mr. Scott's 150 saved mic readings identical in all three modes. Browser check at both sizes clean.
+- Finding: the fresh Azure run moved the same test voices by a few points. Correct blank now ranges 92 to 97 and the highest dropped-letter reading is 89, against a limit of 92. Claude's call (speech checking): leave the limits as they are until real mic tries are in; 91 is the fallback if real students miss on blank.
+- S-103 moved to the prompt archive. s103_table.py now takes the log and output paths.
+- No new prompts this session. Next: Mr. Scott's real mic check; a Sonnet chat writes the W3-L5 word-list prompt.
+- Not tested: real mic, speech worker.
+
 ## December 6, 2026 (Opus): Test 52, S-104 and S-105 tested; new S-103 written
 
 - Mr. Scott ran this session.
