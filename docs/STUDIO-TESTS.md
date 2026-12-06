@@ -4,6 +4,37 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 51: S-101 and S-102, Mistveil Gorge endings and words (December 6, 2026, Opus)
+
+Both passed their "Done when" lists (Studio 11be3a6 for S-101, 280360f for S-102), with three follow-ups (S-103 to S-105). Lint, build and check:audio pass (878 clips, 0 problem clips). S-102 was marked "on hold until the Power Plan allows new levels" but was run and synced; Hayden is checking with Mr. Scott.
+
+S-101 (speech, rule cards, Spanish):
+- Diff touches only the seven listed files.
+- Mr. Scott's saved mic readings (3 fixture files, 150 readings, plain, grace and Spanish modes): all 450 results identical before and after S-101.
+- Made-up Azure results (tools/studio-tests/s101_speech.mts): 32 of 32 as expected. sing, think, bank, length, match, hill, moss, help, next, desk, mist and freng pass when read right in plain, grace and Spanish modes. sin for sing, thin for thing, thin and thing for think, sing for sink, lenth for length (when Azure labels the ŋ), mash for match, hash for hatch, held for help, net for next and fren for freng miss. king, long and blink, which existed before, still pass. A weak ng (60, with n heard) now misses where it passed before, as intended.
+- inferWordPatterns gives the right key for all ten new endings. Of the 283 words in Worlds 1 to 3, only blast picks up a new key (st_end), and blast scores the same as before on 2,304 made-up readings.
+- getPatternRule returns all twelve new entries; sk_end plays the sound sk.
+- In Spanish mode mash passes for match. That comes from the older rule that lets ch and sh stand in for each other for Spanish speakers, the same as in World 2. Kept (Claude's call).
+
+S-102 (words, clips, level):
+- The built W3-L4 matches tools/studio-tests/w3l4_list.py word for word (tools/studio-tests/s102_compare.py): 63 real words, 24 runes, every tile, tap choice, Spanish meaning, vowelSound and cognate mark. The six review words are exact copies. Every word, choice and rune has a clip; the six new sounds, five aliases and four rule clips are present; every new real word has a Spanish dictionary entry. word_check.py in planned-level mode: 0 flags.
+- Level wiring: locks ng, nk, tch, floss; W3-L3 now leads to W3-L4; World 3 subtitle, level order, map and the reused Skyreach Bridge cutscene images are as asked. scripts/check-audio.mjs also changed (not on the file list); it only teaches the checker the five aliases, so it is fine.
+- Golden plans (golden_9fe0712.json) give identical results before and after S-101 and S-102 (102 same, 2 moved both times; the 2 moved lines come from the Power Plan prompts before them). Neither prompt touched the Lab.
+- Browser, W3-L4 on Normal at 1366 x 768 and 1093 x 614 (tools/studio-tests/s102_soundkeys.py): the lock bar shows ng, nk, tch and ll. Tiles and Slow blend play the right sounds for sing, hill, think, match, cliff, moss, still, help, freng, hope and length (the ll, ff and ss tiles play one sound). Rule cards after a miss show and play the right rule, key word and sound (cliff shows ff /f/ and the floss rule). W3-L3 still plays the same sounds as in Test 41. Only the usual offline 404 and blocked speech-worker errors.
+- AI Studio's Azure benchmark (Studio session log, S-102): 218 of 228 correct readings of new words passed, 83 of 96 runes, 48 of 52 swaps caught. theng, tenk and jonk are tap only (Azure cannot judge them), following the Nov 29 decision.
+
+Ranked problems:
+1. **blank and blink fail when read correctly** (high confidence, from AI Studio's benchmark). blank passed 1 of 4 voices, blink 2 of 4, freng 2 of 4, with the rest of the word at 92 to 100. Cause: the start-blend check in speech.ts misses any blend where Azure's top guess for the first letter is the l or r that follows it, unless that letter scores 99. In blank, Azure often hears the b as l (the two sounds run together). A student who reads blank right would be told it is wrong. Fix: S-103 (measure, then set a cutoff).
+2. **"lenth" passes for "length", and the tap choice teaches a regional pronunciation as wrong** (high confidence). Azure's dictionary accepts /lɛnθ/ for length, so the ŋ check never runs. Many speakers, including many in the Gulf South, say "lenth," and tap mode marks that choice wrong. Claude's call: drop length from W3-L4 (12 ng words remain; its clips stay). S-105.
+3. **The Forge hint shows internal names** (high confidence, seen on screen). After a miss on hill, cliff or moss the hint reads 'Look at the "floss" sound, then try again.' desk and mist would show "sk_end" and "st_end". The speak-mode hint does the same. Fix: S-104.
+4. To watch: three of 24 runes are tap only (theng, tenk, jonk). Fine under the Nov 29 decision; replace them if a later rune list runs short of speakable runes.
+5. To watch: the teen test voice missed a few vowels (thank, tank, fetch) and a b (batch). Single-voice misses on a pitch-shifted voice; check on a real student mic before acting.
+6. Housekeeping: the golden plan set predates the Power Plan prompts (2 moved lines). Save a new set after fix round 3.
+
+Not tested (Mr. Scott checks by hand): how the 169 new clips sound (sing with no hard g, length with no k, short o in off and moss, crisp ch in the tch words), the four rule clips, a real mic on blank, blink, sing and think, and Spanish captions on screen.
+
+---
+
 ## Test 50: S-88, creature health spread, robot fix plan step 6 (December 4, 2026, Sonnet)
 
 Passed (Studio 9fe0712, robot v2.8). Lint, build and check:audio pass (704 clips, 0 problem clips). Only the six named files changed, and the decision is in BUILD.md.
