@@ -165,6 +165,14 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Claude tests S-23, then sets the Lab's Expert ceiling from W3-L2 (S-23 step 6b) and decides whether World 3 Hard is too hard (Test 19 problem 2: Hard at 80% won 0 of 500 played his way; Normal won 47%)
 - [ ] Claude tests S-20, then writes the Stonewatch Pass map and new creatures/defender prompt and the W3-L2 balance prompt (Sonnet for the test, Opus for creature and balance design)
 
+## Fluency and comprehension checks (Mr. Scott's decisions, Dec 6)
+- [x] Battle orders start at W3-L5 (verbs must be decodable in that world; "Freeze" and "Slow" wait for World 4)
+- [x] Rift Seal starts at the W3 boss level; an optional short Seal may be retrofitted into World 1 and 2 later
+- [x] Scout reports (from W5-L2) list the creature types coming in the next wave. No tower hint, so students work out the defense themselves. Same on every difficulty
+- [ ] Open, Mr. Scott will talk it over with Opus: how a battle order's one-time effect is kept. Claude's suggestion: an earned order becomes a button on the battlefield (bank 1 or 2), used any time in a wave, gone after use, so reading between waves is never wasted
+- [ ] Opus: word plan for W3-L4 to W8-L5 (prompt given in chat Dec 6), including decodable verb and noun banks for orders, heart words and Seal and scout-report lengths
+- [ ] Balance Lab needs a rule for battle orders before W3-L5 is balanced
+
 ## On hold
 - Phone layout and progress that follows a student between devices
 - Cut scenes and story scripts: paused until the end, then redone as static files
