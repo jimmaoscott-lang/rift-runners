@@ -99,3 +99,4 @@ Not adopted from the report: its damage-margin rule (1.15x to 1.35x), its budget
 - Mr. Scott: map layout matters; a tower beside a trail switchback hits creatures twice, and a shorter trail gives less time to fight. Added as rule 5 and step 1b.
 - Mr. Scott's idea: a tower may come too early; it could start weaker and get its power back later as a reward, and the same could apply to other weapons.
 - Paused until the plan is locked: new level prompts, level retunes, the Rail prompt.
+- Worlds 5 to 8 rerun after S-98 (Dec 5): docs/balance-sweeps/2026-12-05-lab-w5-8-rerun.md. Next: second fix round.

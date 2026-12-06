@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 5, 2026 (Sonnet): Worlds 5 to 8 rerun by Claude
+
+- Mr. Scott asked Claude to run the Lab. Ran all 160 Power Plan steps on a copy of Studio 989a9fa.
+- Big gains on ramp and unwinnable levels; Hard rule 3 still fails on many cells. Report: docs/balance-sweeps/2026-12-05-lab-w5-8-rerun.md.
+- Next: Opus, second fix round.
+
 ## December 5, 2026 (Sonnet): S-98 and S-99 check
 
 - S-98 and S-99 synced (Studio 989a9fa); numbers and code match the prompts; type check passes.
