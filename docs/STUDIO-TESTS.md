@@ -6,7 +6,7 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ## Test 51: S-101 and S-102, Mistveil Gorge endings and words (December 6, 2026, Opus)
 
-Both passed their "Done when" lists (Studio 11be3a6 for S-101, 280360f for S-102), with three follow-ups (S-103 to S-105). Lint, build and check:audio pass (878 clips, 0 problem clips). S-102 was marked "on hold until the Power Plan allows new levels" but was run and synced; Hayden is checking with Mr. Scott.
+Both passed their "Done when" lists (Studio 11be3a6 for S-101, 280360f for S-102), with three follow-ups (S-103 to S-105). Lint, build and check:audio pass (878 clips, 0 problem clips). S-102 was marked "on hold until the Power Plan allows new levels" but was run and synced; Mr. Scott's son is checking with Mr. Scott.
 
 S-101 (speech, rule cards, Spanish):
 - Diff touches only the seven listed files.
