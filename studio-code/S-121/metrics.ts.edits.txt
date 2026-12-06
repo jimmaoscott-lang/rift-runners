@@ -1,0 +1,77 @@
+EDITS FOR src/lib/metrics.ts  (4 edits)
+Written and tested by Claude on Studio commit 82d82d1. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 96; inside: export interface GameSettings {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  readIntelAloud: boolean;
+  showLevelReport: boolean;
+  teacherCode: string;
+}
+
+export interface PatternHistory {
+----- REPLACE it with this exact text -----
+  readIntelAloud: boolean;
+  showLevelReport: boolean;
+  teacherCode: string;
+  tapOnlyMode: boolean;
+}
+
+export interface PatternHistory {
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 319; inside: export const DEFAULT_SETTINGS: GameSettings = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  readIntelAloud: false,
+  showLevelReport: true,
+  teacherCode: 'rift2026',
+};
+
+export function countActiveEllSupports(s: GameSettings): number {
+----- REPLACE it with this exact text -----
+  readIntelAloud: false,
+  showLevelReport: true,
+  teacherCode: 'rift2026',
+  tapOnlyMode: true,
+};
+
+export function countActiveEllSupports(s: GameSettings): number {
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 363; inside: export function buildAccommodationSnapshot() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (settings.reducedMotion) readingSupports.push('Reduced Motion');
+  if (settings.speakFirst > 0) readingSupports.push(`Speak First (${settings.speakFirst} tries)`);
+  if (!settings.speakRunes) readingSupports.push('Tap Mode for Runes');
+
+  const voiceAdaptations: string[] = [];
+  for (const vp of voiceProfiles) {
+----- REPLACE it with this exact text -----
+  if (settings.reducedMotion) readingSupports.push('Reduced Motion');
+  if (settings.speakFirst > 0) readingSupports.push(`Speak First (${settings.speakFirst} tries)`);
+  if (!settings.speakRunes) readingSupports.push('Tap Mode for Runes');
+  if (settings.tapOnlyMode) readingSupports.push('Tap only mode (no microphone)');
+
+  const voiceAdaptations: string[] = [];
+  for (const vp of voiceProfiles) {
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 627; inside: export function loadProgress(): StoredProgress {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const mergedSettings: GameSettings = { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) };
+    mergedSettings.readIntelAloud = Boolean(mergedSettings.readIntelAloud);
+    mergedSettings.showLevelReport = mergedSettings.showLevelReport !== false;
+    if (
+      typeof mergedSettings.teacherCode !== 'string' ||
+      !/^[A-Za-z0-9]{4,20}$/.test(mergedSettings.teacherCode)
+----- REPLACE it with this exact text -----
+    const mergedSettings: GameSettings = { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) };
+    mergedSettings.readIntelAloud = Boolean(mergedSettings.readIntelAloud);
+    mergedSettings.showLevelReport = mergedSettings.showLevelReport !== false;
+    mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode !== false;
+    if (
+      typeof mergedSettings.teacherCode !== 'string' ||
+      !/^[A-Za-z0-9]{4,20}$/.test(mergedSettings.teacherCode)
+----- END EDIT -----

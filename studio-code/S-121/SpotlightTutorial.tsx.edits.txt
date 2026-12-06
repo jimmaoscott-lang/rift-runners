@@ -1,0 +1,148 @@
+EDITS FOR src/components/SpotlightTutorial.tsx  (7 edits)
+Written and tested by Claude on Studio commit 82d82d1. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 7 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 7 (near line 18; inside: interface SpotlightTutorialProps {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  totalSteps: number;
+  engineRef: React.RefObject<BattleEngine | null>;
+  spanishCaptions: boolean;
+  buildSel: DefenderType | null;
+  hasSelectedDef: boolean;
+  canAdvanceNext: boolean;
+----- REPLACE it with this exact text -----
+  totalSteps: number;
+  engineRef: React.RefObject<BattleEngine | null>;
+  spanishCaptions: boolean;
+  tapOnly: boolean;
+  buildSel: DefenderType | null;
+  hasSelectedDef: boolean;
+  canAdvanceNext: boolean;
+----- END EDIT -----
+
+===== EDIT 2 of 7 (near line 184; inside: export const SpotlightTutorial: React.FC<SpotlightTutorialProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  totalSteps,
+  engineRef,
+  spanishCaptions,
+  buildSel,
+  hasSelectedDef,
+  canAdvanceNext,
+----- REPLACE it with this exact text -----
+  totalSteps,
+  engineRef,
+  spanishCaptions,
+  tapOnly,
+  buildSel,
+  hasSelectedDef,
+  canAdvanceNext,
+----- END EDIT -----
+
+===== EDIT 3 of 7 (near line 204; inside: export const SpotlightTutorial: React.FC<SpotlightTutorialProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const skipStepRef = useRef(onSkipStep);
+  skipStepRef.current = onSkipStep;
+
+  // Speak the step text aloud whenever the step changes
+  useEffect(() => {
+    void sound.speakNarration(step.audioId, step.en);
+  }, [step.id, step.audioId, step.en]);
+
+  // Measure target rect on every animation frame so resizes and dynamic popups stay locked on target
+  useEffect(() => {
+----- REPLACE it with this exact text -----
+  const skipStepRef = useRef(onSkipStep);
+  skipStepRef.current = onSkipStep;
+
+  // In Tap only mode a step with its own tap only text is silent: no clip and no computer voice.
+  const silentStep = tapOnly && Boolean(step.tapOnlyEn);
+  const shownEn = silentStep ? (step.tapOnlyEn as string) : step.en;
+  const shownEs = silentStep ? step.tapOnlyEs || step.es : step.es;
+
+  // Speak the step text aloud whenever the step changes
+  useEffect(() => {
+    if (silentStep) return;
+    void sound.speakNarration(step.audioId, step.en);
+  }, [step.id, step.audioId, step.en, silentStep]);
+
+  // Measure target rect on every animation frame so resizes and dynamic popups stay locked on target
+  useEffect(() => {
+----- END EDIT -----
+
+===== EDIT 4 of 7 (near line 429; inside: const blockOutside = (e: React.SyntheticEvent) => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            type="button"
+            onClick={() => {
+              sound.sfx('tap');
+              void sound.speakNarration(step.audioId, step.en);
+            }}
+            aria-label="Hear this step again"
+            title="Hear this step again"
+----- REPLACE it with this exact text -----
+            type="button"
+            onClick={() => {
+              sound.sfx('tap');
+              if (!silentStep) void sound.speakNarration(step.audioId, step.en);
+            }}
+            aria-label="Hear this step again"
+            title="Hear this step again"
+----- END EDIT -----
+
+===== EDIT 5 of 7 (near line 440; inside: const blockOutside = (e: React.SyntheticEvent) => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        </div>
+
+        <p className="mt-2 font-reading text-[15px] sm:text-base font-bold leading-snug text-white">
+          {step.en}
+        </p>
+
+        {spanishCaptions && (
+----- REPLACE it with this exact text -----
+        </div>
+
+        <p className="mt-2 font-reading text-[15px] sm:text-base font-bold leading-snug text-white">
+          {shownEn}
+        </p>
+
+        {spanishCaptions && (
+----- END EDIT -----
+
+===== EDIT 6 of 7 (near line 449; inside: const blockOutside = (e: React.SyntheticEvent) => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              type="button"
+              onClick={() => {
+                sound.sfx('tap');
+                void sound.speakFallback(step.es, 'es-MX');
+              }}
+              aria-label="Escuchar este paso en español"
+              title="Escuchar este paso en español"
+----- REPLACE it with this exact text -----
+              type="button"
+              onClick={() => {
+                sound.sfx('tap');
+                if (!silentStep) void sound.speakFallback(step.es, 'es-MX');
+              }}
+              aria-label="Escuchar este paso en español"
+              title="Escuchar este paso en español"
+----- END EDIT -----
+
+===== EDIT 7 of 7 (near line 457; inside: const blockOutside = (e: React.SyntheticEvent) => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            >
+              <Volume2 className="h-3.5 w-3.5" />
+            </button>
+            <span>{step.es}</span>
+          </div>
+        )}
+
+----- REPLACE it with this exact text -----
+            >
+              <Volume2 className="h-3.5 w-3.5" />
+            </button>
+            <span>{shownEs}</span>
+          </div>
+        )}
+
+----- END EDIT -----

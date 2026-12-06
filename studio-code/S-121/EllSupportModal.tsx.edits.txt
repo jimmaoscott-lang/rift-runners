@@ -1,0 +1,27 @@
+EDITS FOR src/components/EllSupportModal.tsx  (1 edits)
+Written and tested by Claude on Studio commit 82d82d1. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 131; inside: const toggleAll = () => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Adapts Speak Mode for common Spanish-to-English transfers (ch/sh, short i/ee, v/b, th/t/d, and opening s-blends like estop) while grading the rest of every word.
+                </p>
+              </div>
+              <button
+                type="button"
+----- REPLACE it with this exact text -----
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Adapts Speak Mode for common Spanish-to-English transfers (ch/sh, short i/ee, v/b, th/t/d, and opening s-blends like estop) while grading the rest of every word.
+                </p>
+                {settings.tapOnlyMode !== false && (
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Needs the microphone, so it has no effect while Tap only mode is on.
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+----- END EDIT -----

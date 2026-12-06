@@ -4,11 +4,11 @@
 // Default path: studio-code/S-122/teacherCode.ts next to this repo's tools folder.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
+import fs from 'node:fs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = process.argv[2]
-  ? path.resolve(process.argv[2])
-  : path.resolve(here, '../../studio-code/S-122/teacherCode.ts');
+const candidates = [path.resolve(here, 'teacherCode.ts'), path.resolve(here, '../../studio-code/S-122/teacherCode.ts')];
+const target = process.argv[2] ? path.resolve(process.argv[2]) : candidates.find((c) => fs.existsSync(c)) || candidates[0];
 const m = await import(pathToFileURL(target).href);
 const {
   STARTING_TEACHER_CODE, TEACHER_CODE_MESSAGES: M, checkTeacherCodeChange: chk,

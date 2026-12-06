@@ -1,0 +1,157 @@
+EDITS FOR src/components/SettingsModal.tsx  (5 edits)
+Written and tested by Claude on Studio commit 82d82d1. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 118; inside: export const SettingsModal: React.FC<SettingsModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    heard: string;
+    heardIpa?: string;
+  } | null>(null);
+  const [showTeacherPrompt, setShowTeacherPrompt] = useState(false);
+  const [codeInput, setCodeInput] = useState('');
+  const [codeError, setCodeError] = useState('');
+----- REPLACE it with this exact text -----
+    heard: string;
+    heardIpa?: string;
+  } | null>(null);
+  const tapOnlyMode = settings.tapOnlyMode !== false;
+  const [showTeacherPrompt, setShowTeacherPrompt] = useState(false);
+  const [codeInput, setCodeInput] = useState('');
+  const [codeError, setCodeError] = useState('');
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 220; inside: const runMicTest = async (wordToTest = micTestWord) => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    sound.duck(0);
+    setMicTesting(false);
+    setMicLevel(0);
+    if (res.outcome === 'match') {
+      sound.sfx('hit');
+      setLastMicMiss(null);
+----- REPLACE it with this exact text -----
+    sound.duck(0);
+    setMicTesting(false);
+    setMicLevel(0);
+    if (speech.isTapOnly()) {
+      // A teacher turned Tap only mode on while the test was running: drop the result.
+      setMicMessage('');
+      return;
+    }
+    if (res.outcome === 'match') {
+      sound.sfx('hit');
+      setLastMicMiss(null);
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 681; inside: const handleSaveTesterWordFit = () => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          </section>
+
+          {/* Voice Verification & Speak Mode */}
+          <section className="space-y-4 pt-4 border-t border-slate-800">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-cyan-300">Voice Verification</h3>
+              <span className="text-xs text-slate-400">
+                Engine:{' '}
+                {azureStatus === 'azure'
+                  ? 'Azure Pronunciation Assessment (Connected)'
+                  : azureStatus === 'chrome'
+                  ? 'Browser Speech Backup'
+----- REPLACE it with this exact text -----
+          </section>
+
+          {/* Voice Verification & Speak Mode */}
+          {(!tapOnlyMode || teacherMode) && (
+          <section className="space-y-4 pt-4 border-t border-slate-800">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-cyan-300">Voice Verification</h3>
+              <span className="text-xs text-slate-400">
+                Engine:{' '}
+                {tapOnlyMode
+                  ? 'Tap Mode Only (no microphone)'
+                  : azureStatus === 'azure'
+                  ? 'Azure Pronunciation Assessment (Connected)'
+                  : azureStatus === 'chrome'
+                  ? 'Browser Speech Backup'
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 694; inside: const handleSaveTesterWordFit = () => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="text-sm font-medium text-white">Speak First Tries</div>
+----- REPLACE it with this exact text -----
+              </span>
+            </div>
+
+            {teacherMode && (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400/40 bg-amber-950/20 p-3">
+                <div className="min-w-0 max-w-xl">
+                  <div className="text-sm font-semibold text-white">Tap only mode (no microphone)</div>
+                  <div className="text-xs text-slate-300">
+                    On: no speak buttons, no microphone and no calls to the speech worker or Azure. Reading works by tapping. This is the setting for Stage 1 school approval.
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Tap only mode (no microphone)"
+                  onClick={() => {
+                    const next = !tapOnlyMode;
+                    sound.sfx('select');
+                    if (next) {
+                      // Turning it on ends any running microphone test. App stops the microphone itself
+                      // (speech.setTapOnly) as soon as the setting changes.
+                      setMicTesting(false);
+                      setMicLevel(0);
+                      setMicMessage('');
+                      setLastMicMiss(null);
+                    }
+                    update('tapOnlyMode', next);
+                  }}
+                  className={`rounded-lg px-4 py-2 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                    tapOnlyMode
+                      ? 'bg-cyan-500 text-slate-950'
+                      : 'border border-slate-700 bg-slate-900 text-slate-300'
+                  }`}
+                >
+                  {tapOnlyMode ? 'On' : 'Off'}
+                </button>
+              </div>
+            )}
+
+            {tapOnlyMode && teacherMode && (
+              <p className="text-xs text-slate-400">Microphone settings are hidden while Tap only mode is on.</p>
+            )}
+
+            {!tapOnlyMode && (
+              <>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="text-sm font-medium text-white">Speak First Tries</div>
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 967; inside: const handleSaveTesterWordFit = () => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Teacher Progress & Accommodation Snapshot */}
+          <section className="space-y-3 pt-4 border-t border-slate-800">
+----- REPLACE it with this exact text -----
+                </div>
+              )}
+            </div>
+              </>
+            )}
+          </section>
+          )}
+
+          {/* Teacher Progress & Accommodation Snapshot */}
+          <section className="space-y-3 pt-4 border-t border-slate-800">
+----- END EDIT -----

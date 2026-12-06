@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (late): Six jobs handed out by model; prewritten code arrangement
+
+- Mr. Scott ran this session. He was out of AI Studio time and asked what could be made ready, then asked Claude to hand the work to the right models and do it all.
+- **Sonnet:** Test 60. S-90 to S-92 (Level Report) and S-111 passed on Studio 82d82d1; fix prompt S-123 (Next off screen at 1093 x 614); golden plan set saved for 82d82d1.
+- **Sonnet:** World 3 boss level prompts S-119 and S-120 (draft name Stormspire Keep, id w3-l6, 61 words, 23 runes, 115 clips, 0 flags). 115 sound spellings added to docs/word-ipa.json. Decisions recorded in DESIGN.md section 16.
+- **Sonnet:** IT Stage 1 prompts S-121 and S-122, with a live address check (docs/IT-STAGE1-CHECK.md). Found a second public code (the Builder code) and an existing bare change-code box.
+- **Opus:** Lab rule for battle orders, scout reports and Rift Seals (docs/LAB-READING-EXTRAS.md, DESIGN.md section 17), prompt S-124, on hold until S-112 and S-113 are synced.
+- **Opus:** World 3 battle orders and Rift Seal passages (docs/W3-ORDERS-AND-SEAL.md) with a new checker, tools/word_plan/check_passages.py.
+- **Haiku:** moved old prompts, tests and log entries to docs/archive. Nothing deleted.
+- **New arrangement (Mr. Scott):** Claude prewrites and tests logic and data code and stores it in `studio-code/`; AI Studio copies it and keeps everything visual. Added to CLAUDE.md and AI-STUDIO.md. Prewritten and tested on scratch copies of 82d82d1: S-112, S-113, S-119, S-120, S-121, S-122, S-124. Building the code for real changed several prompts (a clipped level name on the six-card row, a late health answer turning the mic back on, the save warning naming a button that does not exist).
+- STATUS.md rewritten to one page; the old page is docs/archive/STATUS-2026-12-06.md. CLAUDE.md's pointer to the sync limit sources now names the archive.
+- Not done: nothing was heard by ear or tried on a real mic or Chromebook; the Lab and Power Plan screens were tested only on scratch copies; cleanup items C-1 and C-2 were left as written instructions because long rewrites of big files are risky to copy.
+- Waiting on Mr. Scott: the decisions listed in STATUS.md "Do next" item 2.
+
+---
+
 ## December 6, 2026: Day summary for the next session
 
 Mr. Scott ran every session today (Mr. Scott's son also ran some under the same plan; see earlier entries).

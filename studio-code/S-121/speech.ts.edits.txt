@@ -1,0 +1,97 @@
+EDITS FOR src/lib/speech.ts  (4 edits)
+Written and tested by Claude on Studio commit 82d82d1. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 1895; inside: class SpeechVerifier {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  public azureChecked = false;
+  public micBlockedReason: string | null = null;
+  public busy = false;
+  private activeCancel: (() => void) | null = null;
+  private activeSubmitNow: (() => void) | null = null;
+  private azureFailures = 0;
+----- REPLACE it with this exact text -----
+  public azureChecked = false;
+  public micBlockedReason: string | null = null;
+  public busy = false;
+  // Tap only mode (Stage 1): starts true so nothing can run before App has read the saved setting.
+  private tapOnly = true;
+  private activeCancel: (() => void) | null = null;
+  private activeSubmitNow: (() => void) | null = null;
+  private azureFailures = 0;
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 1927; inside: private getSpeechRecCtor(): any {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    );
+  }
+
+  private async ensureWarmPipeline(): Promise<{ sampleRate: number }> {
+    clearTimeout(this.warmIdleTimer);
+
+    const hasLiveStream = Boolean(
+----- REPLACE it with this exact text -----
+    );
+  }
+
+  setTapOnly(on: boolean): void {
+    this.tapOnly = on;
+    if (on) {
+      this.stop();
+      this.releaseMicStream();
+      this.azureOnline = false;
+    }
+  }
+
+  isTapOnly(): boolean {
+    return this.tapOnly;
+  }
+
+  private async ensureWarmPipeline(): Promise<{ sampleRate: number }> {
+    if (this.tapOnly) throw new Error('Tap only mode');
+    clearTimeout(this.warmIdleTimer);
+
+    const hasLiveStream = Boolean(
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 2061; inside: releaseMicStream() {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  }
+
+  async initAzure(): Promise<boolean> {
+    if (!this.canRecord) {
+      this.azureOnline = false;
+      this.azureChecked = true;
+----- REPLACE it with this exact text -----
+  }
+
+  async initAzure(): Promise<boolean> {
+    if (this.tapOnly) {
+      this.azureOnline = false;
+      this.azureChecked = true;
+      return false;
+    }
+    if (!this.canRecord) {
+      this.azureOnline = false;
+      this.azureChecked = true;
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 2094; inside: async initAzure(): Promise<boolean> {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  }
+
+  engine(): SpeechEngineMode {
+    if (this.micBlockedReason) return 'off';
+    if (this.azureOnline && this.canRecord && performance.now() >= this.azureCooldownUntil) {
+      return 'azure';
+----- REPLACE it with this exact text -----
+  }
+
+  engine(): SpeechEngineMode {
+    if (this.tapOnly) return 'off';
+    if (this.micBlockedReason) return 'off';
+    if (this.azureOnline && this.canRecord && performance.now() >= this.azureCooldownUntil) {
+      return 'azure';
+----- END EDIT -----

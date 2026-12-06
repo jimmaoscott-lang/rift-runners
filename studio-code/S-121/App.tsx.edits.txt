@@ -1,0 +1,112 @@
+EDITS FOR src/App.tsx  (4 edits)
+Written and tested by Claude on Studio commit 82d82d1. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 320; inside: function makeInitialSnapshot() =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  const activeLevel = getLevelConfigById(state.activeLevelId);
+  const [progress, setProgress] = useState<StoredProgress>(() => loadProgress());
+  const [azureStatus, setAzureStatus] = useState<'checking' | 'azure' | 'chrome' | 'off'>('checking');
+  const [snap, setSnap] = useState<BattleSnapshot>(() => makeInitialSnapshot(LEVELS['w1-l1']));
+  const [toast, setToast] = useState<string>('');
+  const [customVideos, setCustomVideos] = useState<Partial<Record<string, string>>>({});
+----- REPLACE it with this exact text -----
+
+  const activeLevel = getLevelConfigById(state.activeLevelId);
+  const [progress, setProgress] = useState<StoredProgress>(() => loadProgress());
+  const [azureStatus, setAzureStatus] = useState<'checking' | 'azure' | 'chrome' | 'off'>(
+    progress.settings.tapOnlyMode !== false ? 'off' : 'checking'
+  );
+  const [snap, setSnap] = useState<BattleSnapshot>(() => makeInitialSnapshot(LEVELS['w1-l1']));
+  const [toast, setToast] = useState<string>('');
+  const [customVideos, setCustomVideos] = useState<Partial<Record<string, string>>>({});
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 563; inside: useEffect(() => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // Preload cutout sprites, audio manifests, and Azure voice verification once on startup
+  useEffect(() => {
+    sound.init();
+    speech.initAzure().then((ok) => {
+      if (ok) setAzureStatus('azure');
+      else setAzureStatus(speech.engine());
+    });
+    loadGameSprites()
+      .then((bank) => {
+        const thumbs: Partial<Record<DefenderType, string>> = {};
+----- REPLACE it with this exact text -----
+  // Preload cutout sprites, audio manifests, and Azure voice verification once on startup
+  useEffect(() => {
+    sound.init();
+    speech.setTapOnly(settings.tapOnlyMode !== false);
+    if (settings.tapOnlyMode !== false) {
+      setAzureStatus('off');
+    } else {
+      speech.initAzure().then((ok) => {
+        if (speech.isTapOnly()) return;
+        if (ok) setAzureStatus('azure');
+        else setAzureStatus(speech.engine());
+      });
+    }
+    loadGameSprites()
+      .then((bank) => {
+        const thumbs: Partial<Record<DefenderType, string>> = {};
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 581; inside: useEffect(() => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        // Fallback thumbnails handled cleanly
+      });
+  }, []);
+
+  const showToast = useCallback((msg: string, speakId?: string) => {
+    setToast(msg);
+----- REPLACE it with this exact text -----
+        // Fallback thumbnails handled cleanly
+      });
+  }, []);
+
+  // Tap only mode (Stage 1) turned on or off by the teacher while the game is open. No reload needed.
+  const lastTapOnlyRef = useRef(settings.tapOnlyMode !== false);
+  useEffect(() => {
+    const nowOn = settings.tapOnlyMode !== false;
+    if (nowOn === lastTapOnlyRef.current) return; // first run, or nothing changed: the startup effect owns it
+    lastTapOnlyRef.current = nowOn;
+    if (nowOn) {
+      speech.setTapOnly(true);
+      setAzureStatus('off');
+    } else {
+      speech.setTapOnly(false);
+      setAzureStatus('checking');
+      speech.initAzure().then((ok) => {
+        if (speech.isTapOnly()) return;
+        if (ok) setAzureStatus('azure');
+        else setAzureStatus(speech.engine());
+      });
+    }
+  }, [settings.tapOnlyMode]);
+
+  const showToast = useCallback((msg: string, speakId?: string) => {
+    setToast(msg);
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 1553; inside: const handleUploadCustomVideo = (id: CutsceneId, url: string) => {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              totalSteps={TUTORIAL_STEPS.length}
+              engineRef={engineRef}
+              spanishCaptions={settings.spanishCaptions}
+              buildSel={snap.buildSel}
+              hasSelectedDef={snap.selectedDef !== null}
+              canAdvanceNext={canAdvanceTutorialNext}
+----- REPLACE it with this exact text -----
+              totalSteps={TUTORIAL_STEPS.length}
+              engineRef={engineRef}
+              spanishCaptions={settings.spanishCaptions}
+              tapOnly={settings.tapOnlyMode !== false}
+              buildSel={snap.buildSel}
+              hasSelectedDef={snap.selectedDef !== null}
+              canAdvanceNext={canAdvanceTutorialNext}
+----- END EDIT -----

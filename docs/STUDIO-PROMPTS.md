@@ -233,6 +233,7 @@ CLAUDE TESTS AFTER:
 
 Status: hold until Mr. Scott confirms the forgotten-code and Builder code decisions (docs/IT-STAGE1-CHECK.md). Run after S-121.
 Goes with: docs/IT-PROPOSAL.md "Owed before Stage 1", item 2
+Prewritten code: yes (tested on Studio 82d82d1, with S-121 applied first). Folder: `studio-code/S-122/` in this repo. Its README says what each file is and what Claude tested.
 
 Why: the starting teacher code (`rift2026`) and the Builder code (`runner-build`) are both visible in the public repo. The game already has a small "Change teacher code" box, but it shows the current code on screen, saves on one entry, and asks for nothing first. This replaces it with a safer flow and closes the Builder code on any device where a teacher has chosen their own code. The code is stored only on that device and is never sent, logged or put in any note. This is not a security control against a determined student; it keeps students out of teacher tools in normal play. The prompt says so on screen, in plain words.
 
@@ -241,10 +242,25 @@ PASTE INTO AI STUDIO:
 ```
 Task S-122: let the teacher change the teacher code safely, and close the Builder code once a custom code exists. Do only this task. Run it after S-121.
 
-Files to change: src/components/SettingsModal.tsx (the Teacher Tools section only: the "Change teacher code" form at about lines 1291 to 1346, the unlock handler at about lines 1362 to 1390, and the state declared near line 124), BUILD.md, docs/SESSION-LOG.md.
+Claude has already written and tested the rules for this task against Studio commit 82d82d1 with S-121 applied. The rules are exact code. Copy them exactly from the folder studio-code/S-122/ in the GitHub repository jimmaoscott-lang/rift-runners (main branch). Do not retype them, reorder them or "improve" them. Read studio-code/S-122/README.md first. If a file is missing, or a FIND text in it does not match the current code, stop and tell Mr. Scott.
+
+Files to change: src/lib/teacherCode.ts (a new file), src/components/SettingsModal.tsx (the Teacher Tools section only: the "Change teacher code" form at about lines 1356 to 1412, the unlock handler at about lines 1415 to 1440, and the state declared near line 126), BUILD.md, docs/SESSION-LOG.md. The line numbers are for the file after S-121.
 Leave alone: src/lib/metrics.ts (keep DEFAULT_SETTINGS.teacherCode = 'rift2026', keep the saved-code check in loadProgress, keep BUILDER_CODE as it is), the Tap only mode toggle and every other Settings section, App.tsx teacher and builder state, speech code, word lists, balance, save data format. Do not add any network call, console log, URL parameter or note field that contains a teacher code.
 
-1. Replace the existing "Change teacher code" form (shown only while Teacher Mode or Builder Mode is on) with this form. Title: "Teacher code". Three fields, all type="password", autoComplete="off", maxLength 20, no prefilled value:
+1. The rules (new file src/lib/teacherCode.ts). Claude has written and tested this file. Copy it exactly, as a whole file, from studio-code/S-122/teacherCode.ts. Do not retype or reorder it. It exports:
+   - STARTING_TEACHER_CODE ('rift2026');
+   - checkTeacherCodeChange(savedCode, currentEntry, newEntry, newEntryAgain), which returns { ok: true, code } or { ok: false, message }. It checks in this order and returns the first problem only:
+     a. Current code is not the saved code (settings.teacherCode || 'rift2026'): "The current code is not right."
+     b. New code is not 4 to 20 letters or numbers (/^[A-Za-z0-9]{4,20}$/): "Use 4 to 20 letters or numbers. Capital letters count."
+     c. New code equals the starting code rift2026: "That is the starting code, and it is public. Choose a different one."
+     d. New code equals the current code: "That is the code you already use. Choose a new one."
+     e. The two new entries differ: "The two new codes do not match. Type them again."
+   - builderCodeAllowed(savedCode), true only while the saved teacher code is still the starting code (or empty);
+   - unlockResult(savedCode, entry, builderCode), which says 'builder', 'teacher' or 'wrong' for what was typed in the unlock box;
+   - usesStartingCode(savedCode), and the exact message texts.
+   The file has no imports and never saves, sends, logs or shows a code.
+
+2. The form (src/components/SettingsModal.tsx). Claude has written a tested starting point in studio-code/S-122/SettingsModal.tsx.edits.txt (6 edits). The look is yours: you may restyle the panel, spacing and colors to match the rest of Settings. The words and the behavior are fixed. The form's checks and the unlock decision must come from the functions in teacherCode.ts, not from new code in the form. Replace the existing "Change teacher code" form (shown only while Teacher Mode or Builder Mode is on) with this form. Title: "Teacher code". Three fields, all type="password", autoComplete="off", maxLength 20, no prefilled value:
    - Label "Current teacher code"
    - Label "New teacher code", placeholder "4 to 20 letters or numbers"
    - Label "Type the new code again"
@@ -252,25 +268,19 @@ Leave alone: src/lib/metrics.ts (keep DEFAULT_SETTINGS.teacherCode = 'rift2026',
    Button: "Change code".
    Help line under the button (always visible): "Letters and numbers only, 4 to 20 characters. Capital letters count."
 
-2. When the Change code button is pressed, check in this order and show the first problem only, in red under the button (use the existing changeCodeMsg state). Do not clear any field on an error.
-   a. Current code is not the saved code (settings.teacherCode || 'rift2026'): "The current code is not right."
-   b. New code is not 4 to 20 letters or numbers (/^[A-Za-z0-9]{4,20}$/): "Use 4 to 20 letters or numbers. Capital letters count."
-   c. New code equals the starting code rift2026: "That is the starting code, and it is public. Choose a different one."
-   d. New code equals the current code: "That is the code you already use. Choose a new one."
-   e. The two new entries differ: "The two new codes do not match. Type them again."
-   If all pass: update('teacherCode', newCode); clear all three fields; set "Show codes" off; show in green: "Teacher code changed. It is saved on this device only. Rift Runners cannot show it to you again, so write it down and keep it somewhere safe." Play the same select sound the old form used. The teacher stays in Teacher Mode.
+3. When the Change code button is pressed, call checkTeacherCodeChange and show the problem it returns, in red under the button (use the existing changeCodeMsg state). Do not clear any field on an error. If it returns ok: update('teacherCode', code); clear all three fields; set "Show codes" off; show in green: "Teacher code changed. It is saved on this device only. Rift Runners cannot show it to you again, so write it down and keep it somewhere safe." Play the same select sound the old form used. The teacher stays in Teacher Mode.
 
-3. Starting-code reminder. While settings.teacherCode is still 'rift2026' (or empty) and Teacher Mode or Builder Mode is on, show an amber line at the top of the Teacher code panel: "This device still uses the starting teacher code. It is published in the game's public source, so students could find it. Choose your own code below." It never blocks anything. Once a custom code is saved the line is gone.
+4. Starting-code reminder. While usesStartingCode(settings.teacherCode) is true and Teacher Mode or Builder Mode is on, show an amber line at the top of the Teacher code panel: "This device still uses the starting teacher code. It is published in the game's public source, so students could find it. Choose your own code below." It never blocks anything. Once a custom code is saved the line is gone.
 
-4. Forgotten code note. Always visible at the bottom of the Teacher code panel, small grey text: "If you forget the code, there is no reset inside the game, so students cannot use one either. The only way back in is to clear this site's data in Chrome (Settings, Privacy and security, Site settings, View permissions and data stored across sites). That erases this device's saved progress and puts the starting code back. This lock keeps students out of teacher tools during normal play. It is not a security system."
+5. Forgotten code note. Always visible at the bottom of the Teacher code panel, small grey text: "If you forget the code, there is no reset inside the game, so students cannot use one either. The only way back in is to clear this site's data in Chrome (Settings, Privacy and security, Site settings, View permissions and data stored across sites). That erases this device's saved progress and puts the starting code back. This lock keeps students out of teacher tools during normal play. It is not a security system."
 
-5. Builder code. In the unlock handler, accept BUILDER_CODE only while the saved teacher code is still the starting code: if (entered === BUILDER_CODE && (settings.teacherCode || 'rift2026') === 'rift2026') enter Builder Mode as today. When a custom teacher code is saved, typing BUILDER_CODE shows the normal wrong-code message "That code did not work." and does nothing else. Do not mention the Builder code anywhere on screen.
+6. Builder code. The unlock handler asks unlockResult(settings.teacherCode, codeInput, BUILDER_CODE) and acts on the answer: 'builder' enters Builder Mode as today, 'teacher' enters Teacher Mode as today, 'wrong' shows the normal wrong-code message "That code did not work." and does nothing else. So BUILDER_CODE opens Builder Mode only while the saved teacher code is still the starting code. When a custom teacher code is saved, typing BUILDER_CODE shows "That code did not work." Do not mention the Builder code anywhere on screen.
 
-6. The unlock prompt itself is unchanged (label "Enter teacher code", Unlock and Cancel buttons, "That code did not work." on a wrong entry). The "Turn off" button still clears the form fields and messages. Reset the three field values and the message when Teacher Mode turns off.
+7. The unlock prompt itself is unchanged (label "Enter teacher code", Unlock and Cancel buttons, "That code did not work." on a wrong entry). The "Turn off" button still clears the form fields and messages. The three field values, "Show codes" and the message are also reset whenever Teacher Mode turns on or off.
 
-7. Must keep working: unlocking with the starting code and with a custom code; Teacher Mode tools; Builder Mode with the starting code; a saved code that is not 4 to 20 letters or numbers still falls back to rift2026 (existing loadProgress check); the Teacher Note and Progress Note never contain the code; saved progress; Tap only mode toggle; Spanish supports.
+8. Must keep working: unlocking with the starting code and with a custom code; Teacher Mode tools; Builder Mode with the starting code; a saved code that is not 4 to 20 letters or numbers still falls back to rift2026 (existing loadProgress check); the Teacher Note and Progress Note never contain the code; saved progress; Tap only mode toggle; Spanish supports.
 
-8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry for S-122. In BUILD.md, under Mr. Scott's decisions, add: "Teacher code: teachers change it in Settings, Teacher Tools, with the current code plus the new code typed twice. It is stored only on the device, never sent or shown again. There is no in-game reset; a forgotten code is recovered by clearing the site's data in Chrome, which also erases that device's progress and restores the starting code rift2026. The Builder code works only while the starting teacher code is in place. The lock keeps students out of teacher tools in normal play and is not a security control. (Mr. Scott and Claude, Dec 6, S-122)"
+9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry for S-122 that says the rules file was copied from studio-code/S-122/ and lists any place it did not fit. In BUILD.md, under Mr. Scott's decisions, add: "Teacher code: teachers change it in Settings, Teacher Tools, with the current code plus the new code typed twice. It is stored only on the device, never sent or shown again. There is no in-game reset; a forgotten code is recovered by clearing the site's data in Chrome, which also erases that device's progress and restores the starting code rift2026. The Builder code works only while the starting teacher code is in place. The lock keeps students out of teacher tools in normal play and is not a security control. (Mr. Scott and Claude, Dec 6, S-122)"
 
 Done when:
 - In Teacher Mode, Settings shows the "Teacher code" panel with three empty password boxes, the Show codes checkbox, the Change code button, the help line and the forgotten-code note. While the starting code is in use, the amber reminder shows.
@@ -279,13 +289,15 @@ Done when:
 - After a reload, the old code no longer unlocks Teacher Tools ("That code did not work.") and the new code does. The new code is still there after another reload (saved on the device).
 - With a custom code saved, typing runner-build in the unlock box gives "That code did not work." With the starting code in use, runner-build still opens Builder Mode.
 - Copy Teacher Note and Copy Progress Note do not contain either code. No network request is made when the code is changed.
+- src/lib/teacherCode.ts is identical to studio-code/S-122/teacherCode.ts, and the form and the unlock handler call its functions.
 - Lint and build pass; no console errors.
 ```
 
 CLAUDE TESTS AFTER:
-- Playwright (reuse `tools/studio-tests/teacher_lock_check.py` style): drive all five error cases and the success path at 1366 x 768 and 1093 x 614, check the three fields are password type and empty on open, "Show codes" toggles type, reload and unlock with the old and new code, runner-build before and after, and that the localStorage blob keeps `teacherCode` only as before (no second copy, no code in any note text).
-- Hook `fetch`, `XMLHttpRequest` and `sendBeacon` during the change: zero calls. Console clean.
-- Layout check: the form fits in the Settings panel at 1093 x 614 without clipping.
+- Compare `src/lib/teacherCode.ts` with `studio-code/S-122/teacherCode.ts` (must be identical). Run `studio-code/S-122/teacher_code_rule_test.mts` against the Studio's copy (62 checks). Diff the Studio against `S-121.patch` then `S-122.patch`; any difference in the logic is a copy error.
+- Playwright: run `studio-code/S-122/s122_check.py URL 1366 768` and again with `1093 614` (63 checks each: all five error cases and the success path, the three fields are password type and empty on open, "Show codes" toggles type, reload and unlock with the old and new code, runner-build before and after, the localStorage blob keeps `teacherCode` only as before, no code in the Progress Note or in any console message).
+- Hook `fetch`, `XMLHttpRequest` and `sendBeacon` during the change: zero calls (the script does this). Console clean.
+- Layout check: the form fits in the Settings panel at 1093 x 614 without clipping (the script checks the widths and that the button scrolls into view; Claude also looks at the screenshot).
 - Mr. Scott by hand: change the code on a test device, then follow the forgotten-code note on a Chromebook and report whether the Chrome menu wording matches. Claude cannot open Chrome's own settings pages headless.
 
 Batch order and sync: run S-121, then S-122, then sync to GitHub once (both are small, no art or audio).
@@ -296,6 +308,7 @@ Batch order and sync: run S-121, then S-122, then sync to GitHub once (both are 
 
 Status: hold until Mr. Scott confirms the default (Tap only mode ON for every device, including ones that use the mic today). Decisions list: docs/IT-STAGE1-CHECK.md
 Goes with: docs/IT-PROPOSAL.md "Owed before Stage 1", item 1 (and item 5, the live address check)
+Prewritten code: yes (tested on Studio 82d82d1). Folder: `studio-code/S-121/` in this repo. Its README says what each file is and what Claude tested.
 
 Why: for the district's first approval stage the game must work with no microphone at all and must contact only `jimmaoscott-lang.github.io`, `fonts.googleapis.com` and `fonts.gstatic.com`. Today the game asks the speech worker `/health` on every load, and offers a speak button whenever the worker or Chrome's own speech engine looks usable. This setting turns all of that off in one place, behind the teacher lock, saved on the device. Default is ON (tap only) so a fresh device is Stage 1 safe. This is Mr. Scott's decision to confirm: see the draft notes.
 
@@ -304,59 +317,56 @@ PASTE INTO AI STUDIO:
 ```
 Task S-121: add a teacher-locked Stage 1 setting called "Tap only mode (no microphone)". When it is on, the game never shows a speak or mic button, never starts the microphone or the browser speech engine, and makes no network call to the speech worker (including /health) or to Azure. Reading by tapping must work fully. Do only this task.
 
+Claude has already written and tested the code for this task against Studio commit 82d82d1. The logic is exact code. Copy it exactly from the folder studio-code/S-121/ in the GitHub repository jimmaoscott-lang/rift-runners (main branch). Do not retype it, reorder it or "improve" it. Read studio-code/S-121/README.md first. If a file is missing, or a FIND text in it does not match the current code, stop and tell Mr. Scott.
+
+How the code files work: each file ending in .edits.txt is a list of edits for one file. Every edit gives a FIND text (it appears once in the file) and a REPLACE text. Apply the edits in order, keeping every space. studio-code/S-121/S-121.patch is the same change as one diff, for reference.
+
 Files to change: src/lib/speech.ts, src/lib/metrics.ts, src/App.tsx, src/components/SettingsModal.tsx, src/components/RuneForgePanel.tsx, src/components/SpotlightTutorial.tsx, src/data/tutorial.ts, src/components/EllSupportModal.tsx, BUILD.md, docs/SESSION-LOG.md.
 Leave alone: scoring and matching code in speech.ts (scoreAzureWord, voice profiles, word overrides, Spanish L1 mode, grace, calibration, WAV encoding), word lists, levels, balance, audio.ts, QuickVoiceCheckModal.tsx, ResultsScreen.tsx, TitleScreen.tsx, every Lab file, and the teacher code and Builder Mode logic.
 
-1. Setting and default (src/lib/metrics.ts).
-   a. Add tapOnlyMode: boolean to GameSettings. Add tapOnlyMode: true to DEFAULT_SETTINGS. A device with no saved value, or with older saved settings, ends up ON. In loadProgress, after the settings merge, set mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode !== false so only an explicit false from the teacher turns it off.
-   b. In the readingSupports list used by the teacher notes (next to the "Tap Mode for Runes" line), add: if (settings.tapOnlyMode) readingSupports.push('Tap only mode (no microphone)').
-   c. The setting is part of the normal saved settings, so it persists on this device through the existing save. Nothing is sent anywhere.
+1. Setting and default (src/lib/metrics.ts). Claude has written and tested this code. Copy it exactly from studio-code/S-121/metrics.ts.edits.txt (4 edits). Do not retype or reorder it.
+   What it does, so you can check it: tapOnlyMode is a new boolean in GameSettings; DEFAULT_SETTINGS has tapOnlyMode: true; loadProgress sets mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode !== false, so a device with no saved value, or with older saved settings, ends up ON and only an explicit false from the teacher turns it off; the readingSupports list used by the teacher notes gets "Tap only mode (no microphone)" when it is on. Nothing is sent anywhere.
 
-2. One switch inside the speech object (src/lib/speech.ts, class SpeechVerifier).
-   a. Add private tapOnly = true and a public setTapOnly(on: boolean). Starting value true means nothing can run before App has read the saved setting.
-   b. engine(): first line, if (this.tapOnly) return 'off'.
-   c. initAzure(): first lines, if (this.tapOnly) { this.azureOnline = false; this.azureChecked = true; return false; } with no fetch of any kind before that return.
-   d. listen(): the existing check for engine() === 'off' already returns outcome 'down'. Keep it. Also add the tapOnly check at the top of ensureWarmPipeline() that throws an Error('Tap only mode') so getUserMedia can never be reached, and make sure the error is caught by the callers the same way a blocked microphone is (outcome 'down', no crash, no console error).
-   e. setTapOnly(true) must also call this.stop() and this.releaseMicStream() so a live microphone stream is stopped at once.
-   f. setTapOnly(false) changes nothing by itself; App starts the health check (step 3).
+2. One switch inside the speech object (src/lib/speech.ts, class SpeechVerifier). Claude has written and tested this code. Copy it exactly from studio-code/S-121/speech.ts.edits.txt (4 edits). Do not retype or reorder it.
+   What it does, so you can check it: a private tapOnly flag that starts true, setTapOnly(on) and isTapOnly(); engine() returns 'off' first thing when the flag is set; initAzure() returns false before any fetch when the flag is set; ensureWarmPipeline() throws Error('Tap only mode') first thing so getUserMedia can never be reached (the listen code already treats a failure there as outcome 'down', no crash and no console error); setTapOnly(true) also stops any listening and releases the microphone stream at once; setTapOnly(false) changes nothing by itself. Nothing else in speech.ts changes.
 
-3. Wire it to the saved setting (src/App.tsx).
-   a. In the startup useEffect that calls speech.initAzure(): first call speech.setTapOnly(settings.tapOnlyMode !== false). If tap only is on, call setAzureStatus('off') and do not call initAzure at all. If it is off, call initAzure exactly as today.
-   b. Add a second useEffect on settings.tapOnlyMode (skip its first run so the startup effect owns the first run). When the teacher turns it ON: speech.setTapOnly(true) and setAzureStatus('off'). When the teacher turns it OFF: speech.setTapOnly(false), setAzureStatus('checking'), then run the same speech.initAzure().then(...) as today. No page reload is needed either way.
-   c. In the tutorial code path, pass tapOnly={settings.tapOnlyMode !== false} to SpotlightTutorial (step 5 below).
+3. Wire it to the saved setting (src/App.tsx). Claude has written and tested this code. Copy it exactly from studio-code/S-121/App.tsx.edits.txt (4 edits). Do not retype or reorder it.
+   What it does, so you can check it: the startup effect reads the saved setting first, and with tap only on it calls setAzureStatus('off') and never calls initAzure; a second effect reacts when the teacher changes the setting (ON: setTapOnly(true) and status 'off'; OFF: setTapOnly(false), status 'checking', then the same initAzure().then(...) as today), with no page reload either way; a late health answer is ignored if tap only was turned back on; the tutorial gets tapOnly={settings.tapOnlyMode !== false}.
 
-4. The toggle, behind the teacher lock (src/components/SettingsModal.tsx).
-   a. In the "Voice Verification" section (heading at about line 686, the section runs to about line 970): the whole section, including its heading, shows only when settings.tapOnlyMode === false OR teacherMode is true. A student with tap only on sees no Voice Verification section at all.
+4. The toggle, behind the teacher lock (src/components/SettingsModal.tsx). Claude has written a tested starting point in studio-code/S-121/SettingsModal.tsx.edits.txt (5 edits). The look is yours: you may restyle the row, spacing and colors to match the rest of Settings. The words and the behavior are fixed:
+   a. The whole "Voice Verification" section, including its heading, shows only when settings.tapOnlyMode === false OR teacherMode is true. A student with tap only on sees no Voice Verification section at all.
    b. When teacherMode is true, the first row inside the section is the toggle: title "Tap only mode (no microphone)", help line "On: no speak buttons, no microphone and no calls to the speech worker or Azure. Reading works by tapping. This is the setting for Stage 1 school approval.", and a button with aria-label "Tap only mode (no microphone)" whose text is "On" or "Off" (same look as the Spoken Runes button). It calls update('tapOnlyMode', !settings.tapOnlyMode).
-   c. When tapOnlyMode is true, show under the toggle (teachers only) this line and nothing else from the section: "Microphone settings are hidden while Tap only mode is on." When it is false, the rest of the section shows exactly as today (Engine label, Speak First Tries, Spoken Runes, voice fit controls, Microphone & Nonsense Rune Tester).
-   d. If the teacher turns it ON while a mic test is running, stop it: call speech.stop() (setTapOnly already does) and clear the test state so the test button does not stay on "listening".
+   c. When tapOnlyMode is true, show under the toggle (teachers only) this line and nothing else from the section: "Microphone settings are hidden while Tap only mode is on." (The section heading stays, and its small engine label reads "Tap Mode Only (no microphone)".) When it is false, the rest of the section shows exactly as today (Engine label, Speak First Tries, Spoken Runes, voice fit controls, Microphone & Nonsense Rune Tester).
+   d. If the teacher turns it ON while a mic test is running, the test stops and its state is cleared so the test button does not stay on "listening". The tested code does this in two places: the toggle clears the test state, and runMicTest drops its result when tap only is on. The microphone itself is released by App through setTapOnly (step 3), so the toggle must not call speech.stop() on its own.
 
-5. Rune Forge and tutorial text (src/components/RuneForgePanel.tsx, src/components/SpotlightTutorial.tsx, src/data/tutorial.ts).
-   a. RuneForgePanel: canUseMic already turns false when engine() is 'off', which hides SAY IT, the M key, the voice fit chip, the "Mic trouble" offer and the Quick Voice Check. Keep that. Also: when settings.tapOnlyMode !== false, (i) hide the small "Voice check: ... / Tap mode active" line under the word box completely, (ii) the starting feedback is "Read the word. Tap the sound that matches it, then press Forge.", (iii) the feedback at about line 680 is "Listen to the word, then tap Forge.", (iv) the feedback at about line 1247 is "Listen & Pick choices are open below." Use the existing text when tap only is off.
-   b. tutorial.ts: add optional fields tapOnlyEn and tapOnlyEs to the step type. On step tut-06 only, set tapOnlyEn: 'Read the word. Tap the sound that matches it, then press Forge.' and tapOnlyEs: 'Lee la palabra. Toca el sonido que coincide y luego presiona Forge.'. Leave the existing en, es and audioId untouched.
-   c. SpotlightTutorial: new prop tapOnly: boolean. When tapOnly is true and the step has tapOnlyEn, show tapOnlyEn (and tapOnlyEs in the Spanish caption) in place of en and es, and do NOT play any narration for that step (skip both the automatic speakNarration and the "Hear this step again" button's call for that step; the button stays but does nothing for that step). Do not call any text to speech for it, so no computer voice is used. All other steps are unchanged.
+5. Rune Forge and tutorial text.
+   a. src/components/RuneForgePanel.tsx: studio-code/S-121/RuneForgePanel.tsx.edits.txt (7 edits) is a tested starting point. canUseMic already turns false when engine() is 'off', which hides SAY IT, the M key, the voice fit chip, the "Mic trouble" offer and the Quick Voice Check. Keep that. Also, when settings.tapOnlyMode !== false: (i) hide the small "Voice check: ... / Tap mode active" line under the word box completely, (ii) the starting feedback is "Read the word. Tap the sound that matches it, then press Forge.", (iii) the feedback at about line 680 is "Listen to the word, then tap Forge.", (iv) the feedback at about line 1247 is "Listen & Pick choices are open below." Use the existing text when tap only is off. The tested code also clears leftover mic text and drops a late mic result if a teacher turns the setting on in the middle of a level. Keep that behavior.
+   b. src/data/tutorial.ts: copy exactly from studio-code/S-121/tutorial.ts.edits.txt (2 edits). It adds optional fields tapOnlyEn and tapOnlyEs to the step type and sets them on step tut-06 only: tapOnlyEn 'Read the word. Tap the sound that matches it, then press Forge.' and tapOnlyEs 'Lee la palabra. Toca el sonido que coincide y luego presiona Forge.'. The existing en, es and audioId are untouched.
+   c. src/components/SpotlightTutorial.tsx: copy exactly from studio-code/S-121/SpotlightTutorial.tsx.edits.txt (7 edits). New prop tapOnly: boolean. When tapOnly is true and the step has tapOnlyEn, the card shows tapOnlyEn (and tapOnlyEs in the Spanish caption) in place of en and es, and plays no narration for that step: no automatic narration, the "Hear this step again" button stays but does nothing for that step, and the small Spanish speaker button does nothing for that step. No text to speech is called for it, so no computer voice is used. All other steps are unchanged.
 
-6. Spanish supports (src/components/EllSupportModal.tsx). Under the Spanish L1 Voice Fit description, when settings.tapOnlyMode !== false, add a short grey line: "Needs the microphone, so it has no effect while Tap only mode is on." The toggle itself and its saved value stay as they are.
+6. Spanish supports (src/components/EllSupportModal.tsx). studio-code/S-121/EllSupportModal.tsx.edits.txt (1 edit) is a tested starting point. Under the Spanish L1 Voice Fit description, when settings.tapOnlyMode !== false, show a short grey line: "Needs the microphone, so it has no effect while Tap only mode is on." The toggle itself and its saved value stay as they are.
 
 7. Must keep working when Tap only mode is OFF: the health check, SAY IT, Azure scoring, Chrome backup, Quick Voice Check, voice fits, the microphone tester, Spoken Runes, Speak First Tries, Spanish L1 Voice Fit and Spanish supports, the tutorial's original step 6 text and clip. Must keep working in both states: Listen and Pick, Forge, Hear the word, saved progress, teacher unlock, the Teacher Note. The game must start and play with no console errors in both states.
 
-8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry for S-121. In BUILD.md, under Mr. Scott's decisions, add: "Stage 1 (school IT approval): 'Tap only mode (no microphone)' is a teacher-locked setting, ON by default and saved on the device. When on, the game shows no speak or mic button, never starts the microphone or Chrome's speech engine, and makes no call to the speech worker (including /health) or Azure. Only jimmaoscott-lang.github.io, fonts.googleapis.com and fonts.gstatic.com are contacted. Turn it off in Settings, Teacher Tools, to test or use the mic. Tutorial step 6 has no narration in this mode until a Leda clip is recorded. (Mr. Scott and Claude, Dec 6, S-121)"
+8. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry for S-121 that says the code was copied from studio-code/S-121/ and lists any place it did not fit. In BUILD.md, under Mr. Scott's decisions, add: "Stage 1 (school IT approval): 'Tap only mode (no microphone)' is a teacher-locked setting, ON by default and saved on the device. When on, the game shows no speak or mic button, never starts the microphone or Chrome's speech engine, and makes no call to the speech worker (including /health) or Azure. Only jimmaoscott-lang.github.io, fonts.googleapis.com and fonts.gstatic.com are contacted. Turn it off in Settings, Teacher Tools, to test or use the mic. Tutorial step 6 has no narration in this mode until a Leda clip is recorded. (Mr. Scott and Claude, Dec 6, S-121)"
 
 Done when:
 - A fresh browser (no saved data) loads the game and makes no request to rift-runners-speech.jimmaoscott.workers.dev or any Azure address, ever, including on the title screen. Only the game's own address, fonts.googleapis.com and fonts.gstatic.com appear.
-- In that fresh browser: no SAY IT button in the Rune Forge, no "Voice check" line, no mic text on the title screen, in Settings (the Voice Verification section is not there) or in the level. The M key does nothing.
+- In that fresh browser: no SAY IT button in the Rune Forge, no "Voice check" line, no mic text on the title screen, in Settings (the Voice Verification section is not there) or in the level. The M key does nothing. (The title screen's own small "Voice Verification: Tap Mode Ready" label stays; it is not mic text.)
 - Reading works in Level 1 by tapping a sound and pressing Forge; the tutorial step 6 shows "Read the word. Tap the sound that matches it, then press Forge." with no voice and no computer voice.
 - Teacher Tools (code rift2026) shows the toggle "Tap only mode (no microphone)" set to On. Turning it Off makes one /health request and, when the worker answers, brings back SAY IT and the full Voice Verification section with no page reload. Turning it On again hides them and stops any open microphone stream.
 - The choice is still there after a reload (saved on the device). A save made before this update (no tapOnlyMode value) loads as On.
 - With the setting Off, speech checking, voice fits, Spanish supports and the microphone tester behave exactly as before this change.
+- The code in studio-code/S-121/ was copied exactly: the diff of src/lib/speech.ts touches only the four places in speech.ts.edits.txt, and the scoring code above class SpeechVerifier is unchanged.
 - Lint and build pass; no console errors in either state.
 ```
 
 CLAUDE TESTS AFTER:
 - Run `tools/studio-tests/stage1_network_check.py URL --expect-tap-only` (fresh browser) and `--expect-mic` (turns the setting off through the lock). Expect PASS on both. Confirm the host table has only the three Stage 1 hosts in the first run.
-- Read the diff: `engine()` and `initAzure()` have the tapOnly guard before any fetch; `getUserMedia` and `rec.start()` are unreachable when the flag is set; scoring code in `speech.ts` is untouched.
-- Hook `navigator.mediaDevices.getUserMedia` and `window.SpeechRecognition` in headless Chrome and confirm neither is ever called in tap only mode, at 1366 x 768 and 1093 x 614.
-- Old save (no `tapOnlyMode`) loads ON. Teacher Note lists "Tap only mode (no microphone)".
+- Run `studio-code/S-121/s121_check.py URL 1366 768` and again with `1093 614` (32 checks each: hooks on `getUserMedia` and `SpeechRecognition`, old save, off and on with no reload, tutorial step 6, Level 1 by tapping, console). Run `s121_speech_unit.mts` on the Studio's `speech.ts`.
+- Diff the Studio against `studio-code/S-121/S-121.patch` (same change, applied on 82d82d1). Any difference in the logic files (metrics, speech, App effects, tutorial) is a copy error. `engine()` and `initAzure()` have the tapOnly guard before any fetch; `getUserMedia` and `rec.start()` are unreachable when the flag is set; scoring code in `speech.ts` is untouched.
+- With the setting Off, replay `mic_replay.mts`, `s103_table.mts` and `s117_long_closed.mts` on the Studio's `speech.ts` and on the unpatched one: output must be identical.
+- Teacher Note and the Settings Progress Note list "Tap only mode (no microphone)" while it is on.
 - Mr. Scott by hand: on his own device, turn the setting off, confirm SAY IT and the mic test work again, then on a school-like Chromebook confirm a fresh load shows no speak button. Headless cannot hear audio or use a real microphone.
 
 ---
