@@ -4,6 +4,38 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 54: Fable's Lab speed review repeated; S-106 to S-111 written (December 6, 2026, Opus)
+
+No Studio change to test. Claude repeated the "same numbers" checks from `docs/FABLE-LAB-SPEED-RECOMMENDATIONS.md` on scratch copies of Studio 7c7dc69 (balance code identical to the 280360f Fable used; only one word-data line differs). Fable's patches (`tools/lab-speed/fast_patch.py` ABCEDF, `par_patch.py`) applied cleanly. Machine: 4-core cloud container, Node 22.23, Playwright Chromium.
+
+| Check | Result |
+|---|---|
+| Every built Lab cell (56: W1-L1 to W3-L4, 4 difficulties, with S-80 extras), Lab seed 101 | All 56 lines identical, including the hash of the whole robot report |
+| Same, Lab seed 202 | All 56 identical |
+| Golden plans (`golden_9fe0712.json`) | 105 output lines identical. The same 2 plans Fable named had already moved before this work (W3-L2 and W3-L3 Expert best) |
+| Tune to ramp, 4 seeds, W4-L1 Expert | Identical: health 0.296 after 3 tries, full-result hash cba226883c51b08b, unchanged copy and faster copy with 2 workers |
+| Tune to ramp, 4 seeds, W8-L1 Hard | Identical: 0.448 after 1 try, hash cc7cef7fe009f12e, in Node and in headless Chrome with 0 and 4 real Web Workers |
+| Alarm, 8 seeds, W8-L1 Hard without the newest tower | Identical, unchanged copy vs faster copy with 4 workers |
+
+Timing (this machine; slower than Fable's):
+- All 56 cells: 1,287 s to 676 s at seed 101 and 1,232 s to 649 s at seed 202 (1.9 times; four runs sharing the machine, so only the ratio counts). Fable: 1.86 times.
+- W3-L3 Expert, one cell, idle machine, median of 3: 15.7 s to 11.8 s (1.3 times; Fable 1.54). Noise between runs here was about 15%.
+- 8-seed alarm, W8-L1 Hard: 131 s (unchanged, machine shared with two golden runs) to 35 s (faster copy, 4 workers).
+- Tune to ramp W8-L1 Hard in Chrome: 33 s with the faster battle step on 1 worker, 20 s with 4 workers. Node unchanged copy: 70 s under load.
+
+Verdict: Fable's claims hold. The battle step speedups and the per-seed split keep every number. Expect about 1.5 to 2 times from Batch A and about 3 to 3.5 times total on a 4-core computer once Batch B is in.
+
+Claude's code reading (agrees with Fable): nothing in sim.ts writes to the object getDefenderStats returns (A is safe); creatures are made in one place (spawnCreature) and never change type (B is safe); the range helper keeps the Math.hypot fallback, so it gives the same answer for any radius of 0 or more, and every radius in those three functions is 0 or more (C is safe).
+
+Ranked problems:
+1. To watch: **AI Studio could build these carelessly** (medium confidence it matters). The risks are a dropped Math.hypot fallback (S-107), seeds combined in finish order (S-110), and a later prompt writing to tower stats (S-106). Each prompt names its risk, and Claude reruns the full checks after each batch.
+2. To watch: **saved Power Plan results near the browser's storage limit.** A full list is about 3.5 MB of the roughly 5 MB the site gets, and a failed save is silent today. S-111 adds a warning.
+3. Not measured: a real Chromebook, an 8-core laptop, a hidden tab. Mr. Scott's first Batch B run is the real timing.
+
+Prompts written: S-106 to S-108 (Batch A, sim.ts only), S-109 to S-111 (Batch B, Power Plan on every core and keep awake). Left out (Claude's call): speedup F, the early stop for break-even health, exact-repeat lookup, splitting one robot search.
+
+---
+
 ## Test 53: S-103, start blends (December 6, 2026, Fable)
 
 Passed its "Done when" list (Studio 7c7dc69). Lint, build and check:audio pass (878 clips, 0 problem clips).
