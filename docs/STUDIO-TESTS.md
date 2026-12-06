@@ -21,7 +21,9 @@ Ranked problems:
 2. To watch (carried from Test 52): grace mode passes a swapped first letter (plack, vrog) at 84 or more; teen blink still misses (Azure heard the l as r).
 3. To watch (carried from Test 51): theng, tenk and jonk are tap only; the golden plan set predates the Power Plan prompts.
 
-Not tested (Mr. Scott checks by hand): a real mic. Read blank, blink and frog right (should pass), then say "lack" when black comes up (should miss). The speech worker cannot be reached from Claude's computer, so AI Studio's Azure table is the only live check.
+Real mic (Mr. Scott, Dec 6, after this test): he played all of Mistveil Gorge on Expert. Every misread he tried was caught. One problem: **the rune grong was marked wrong when read right** (cause unknown; the test voices passed it 4 of 4). He records it on the rebuilt mic test page next.
+
+Not tested by Claude: a real mic. Read blank, blink and frog right (should pass), then say "lack" when black comes up (should miss). The speech worker cannot be reached from Claude's computer, so AI Studio's Azure table is the only live check.
 
 ---
 
