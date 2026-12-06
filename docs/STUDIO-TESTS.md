@@ -4,7 +4,7 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
-## Test 54: Fable's Lab speed review repeated; S-106 to S-111 written (December 6, 2026, Opus)
+## Test 54: Fable's Lab speed review repeated; S-108 to S-113 written (December 6, 2026, Opus)
 
 No Studio change to test. Claude repeated the "same numbers" checks from `docs/FABLE-LAB-SPEED-RECOMMENDATIONS.md` on scratch copies of Studio 7c7dc69 (balance code identical to the 280360f Fable used; only one word-data line differs). Fable's patches (`tools/lab-speed/fast_patch.py` ABCEDF, `par_patch.py`) applied cleanly. Machine: 4-core cloud container, Node 22.23, Playwright Chromium.
 
@@ -28,11 +28,11 @@ Verdict: Fable's claims hold. The battle step speedups and the per-seed split ke
 Claude's code reading (agrees with Fable): nothing in sim.ts writes to the object getDefenderStats returns (A is safe); creatures are made in one place (spawnCreature) and never change type (B is safe); the range helper keeps the Math.hypot fallback, so it gives the same answer for any radius of 0 or more, and every radius in those three functions is 0 or more (C is safe).
 
 Ranked problems:
-1. To watch: **AI Studio could build these carelessly** (medium confidence it matters). The risks are a dropped Math.hypot fallback (S-107), seeds combined in finish order (S-110), and a later prompt writing to tower stats (S-106). Each prompt names its risk, and Claude reruns the full checks after each batch.
-2. To watch: **saved Power Plan results near the browser's storage limit.** A full list is about 3.5 MB of the roughly 5 MB the site gets, and a failed save is silent today. S-111 adds a warning.
+1. To watch: **AI Studio could build these carelessly** (medium confidence it matters). The risks are a dropped Math.hypot fallback (S-109), seeds combined in finish order (S-112), and a later prompt writing to tower stats (S-108). Each prompt names its risk, and Claude reruns the full checks after each batch.
+2. To watch: **saved Power Plan results near the browser's storage limit.** A full list is about 3.5 MB of the roughly 5 MB the site gets, and a failed save is silent today. S-113 adds a warning.
 3. Not measured: a real Chromebook, an 8-core laptop, a hidden tab. Mr. Scott's first Batch B run is the real timing.
 
-Prompts written: S-106 to S-108 (Batch A, sim.ts only), S-109 to S-111 (Batch B, Power Plan on every core and keep awake). Left out (Claude's call): speedup F, the early stop for break-even health, exact-repeat lookup, splitting one robot search.
+Prompts written: S-108 to S-110 (Batch A, sim.ts only), S-111 to S-113 (Batch B, Power Plan on every core and keep awake). Left out (Claude's call): speedup F, the early stop for break-even health, exact-repeat lookup, splitting one robot search.
 
 ---
 

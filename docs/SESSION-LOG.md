@@ -4,12 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
-## December 6, 2026 (Opus): Fable Lab speed review checked; S-106 to S-111 written
+## December 6, 2026 (Opus): Fable Lab speed review checked; S-108 to S-113 written
 
 - Mr. Scott ran this session. (A duplicate session was started with the same prompt; Mr. Scott stopped that one.)
 - Merged Fable's pull request 1 (`docs/FABLE-LAB-SPEED-RECOMMENDATIONS.md`, `tools/lab-speed/`) into main.
 - Repeated its same-numbers checks on Studio 7c7dc69 (Test 54): all 56 Lab cells at seeds 101 and 202, golden plans, Tune to ramp on W4-L1 Expert and W8-L1 Hard, and an 8-seed W8-L1 Hard alarm are identical with the faster code, in Node and in Chrome with real workers. 1.9 times faster over all cells from the battle step changes.
-- Wrote S-106 to S-108 (Batch A, sim.ts) and S-109 to S-111 (Batch B, Power Plan worker pool, keep awake, save warning). Left out speedup F, the break-even early stop, exact-repeat lookup and splitting one robot search (Claude's call).
+- Wrote S-108 to S-110 (Batch A, sim.ts) and S-111 to S-113 (Batch B, Power Plan worker pool, keep awake, save warning). Left out speedup F, the break-even early stop, exact-repeat lookup and splitting one robot search (Claude's call).
 - Not done: no Studio code changed; no real Chromebook timing; the main Lab tab's own worker pool is not written.
 
 ---
