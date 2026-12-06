@@ -177,7 +177,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Scout report question (Mr. Scott, Dec 6): one question, type rotates by world (W5 detail, W6 sequence, W7 cause and effect, W8 inference). Pays crystals as word-equivalents, never changes the battle
 - [x] Opus: word plan for W3-L4 to W8-L5 (Dec 6): docs/WORD-PLAN.md and docs/word-plan.json. Every pool 0 flags in check_decodable.py --plan and word_check.py. Includes heart words and verb and noun banks per world
 - [ ] Balance Lab rule for battle orders, Seals and scout reports before W3-L5 is balanced: count each as a fixed number of word reads (crystals only)
-- [ ] Sonnet: W3-L4 word-list prompt from docs/WORD-PLAN.md (tap choices for every word, IPA for new clips, rule cards for ng, nk, tch, floss), then W3-L5
+- [x] Sonnet: W3-L4 word-list prompt from docs/WORD-PLAN.md (Dec 6): S-101 (rules, speech, Spanish for the new endings) and S-102 (words, clips, level), list checked by tools/studio-tests/w3l4_list.py
+- [ ] Mr. Scott runs S-101 (any time), then S-102 once the Power Plan allows new levels; a Sonnet chat tests both
+- [ ] Sonnet: W3-L5 word-list prompt from docs/WORD-PLAN.md
 - [ ] Opus, later: write the battle orders, scout reports and Rift Seal passages from the verb and noun banks
 
 ## On hold

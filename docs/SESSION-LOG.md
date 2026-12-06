@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Sonnet): W3-L4 Mistveil Gorge word-list prompts (S-101, S-102)
+
+- Read CLAUDE.md, STATUS and WORD-PLAN; read the Studio code (Studio 37949df) for pattern rules, speech checking, tile sounds and the W3-L3 level as the model. Studio repo only read.
+- Wrote two prompts in docs/STUDIO-PROMPTS.md. S-101 (code only): rule cards, speech checks, lock colors, voice check profiles and Spanish tips for ng, nk, tch, double letters (ff, ll, ss) and the end blends lp, ft, xt, sk_end, st_end. S-102 (words, clips, level): the W3-L4 list, 163 new clips plus 6 new sounds and 4 rule clips, the level on the borrowed Skyreach Bridge map. S-102 is on hold until the Power Plan lets new levels start.
+- Claude's calls (reading instruction): the 18 swap sets are all kept in the tap choices; pitch carries sh/ch and ditch carries short i/e, since a word has only two choices. length splits into l, e, ng, th tiles (was l, e, ngth) so the Slow blend plays two known sounds. The review words keep their blend as one tile (help h, e, lp). mist uses the key st_end, since st already means the start blend. A doubled ending sets vowelSound to ff, ll or ss, which reuses the S-64 route to the rule card and tile and needs no new clips.
+- Tools: tools/studio-tests/w3l4_list.py builds the level into the planned-level dump and runs word_check.py on it, with every word's choices checked too. Result: 0 flags over 2702 words in 41 levels. It also wrote the IPA for the 169 new clips into docs/word-ipa.json (one line each, existing lines untouched).
+- Next: Mr. Scott can run S-101 now (nothing visible changes). S-102 waits for the Power Plan. Then a Sonnet chat tests both.
+
+---
+
 ## December 6, 2026 (Sonnet): review of the Worlds 5 to 8 Lab run after S-100
 
 - S-100 checked in the Studio code (Studio 37949df): all fixes present, 20 of 20 starting health numbers match. Golden plans not checked (needs the Lab).

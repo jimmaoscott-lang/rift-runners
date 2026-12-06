@@ -8,6 +8,7 @@ Updated December 6, 2026 (S-100 run reviewed; fix round 3 next). Keep this to on
 - The title page shows wins by difficulty (E N H EX badges).
 
 ## Latest news
+- Dec 6: W3-L4 Mistveil Gorge word-list prompts written (docs/STUDIO-PROMPTS.md): S-101 teaches the game ng, nk, tch, double letters and the end blends (code only, can run any time); S-102 adds the words, 163 clips and the level on the borrowed Skyreach Bridge map (on hold until the Power Plan allows new levels). Word list checked: 0 flags.
 - Dec 6: Word plan done for W3-L4 to W8-L5 (docs/WORD-PLAN.md): locks, rune share, pool sizes, about 60 real words and 18 to 25 runes per level, Spanish swap tap sets, heart words and verb and noun banks per world. Every pool shows 0 flags in check_decodable.py --plan and word_check.py (both checkers now read Worlds 4 to 8 patterns). Leftover World 2 patterns placed in W3-L4 and W3-L5.
 - Dec 6: Mr. Scott decided the fluency and comprehension checks: battle orders pay crystals plus cosmetics; the Rift Seal is the boss level's final read, grows from about 40 to 150 words, has no battle effect and a Teacher length setting; scout reports grow from 1 to 4 sentences with one question whose type rotates by world. None of them change the battle, so balance models stay as they are.
 - Dec 5: Mr. Scott synced the kill tracking work (Studio 0b59a4f and dccbb86). Lint and build pass; Claude has not yet tested it against the S-90 to S-92 Done when lists. Not yet in the robot; his report screenshots will be compared with the robot's best plans (rule 7).
@@ -62,7 +63,7 @@ Updated December 6, 2026 (S-100 run reviewed; fix round 3 next). Keep this to on
 - Dec 4 (step 7, first part): World 3 Expert tuned on the robot's best plan (fresh rolls) plus Mr. Scott's feel; S-89 written (two numbers). Dawnbreak Terrace Expert stays 0.40 (robot already wins only 86% there). Random plans win reads 0 to 4% on all World 3 Expert cells and cannot grade them. Rail question (step 8) waits until after the S-89 playtest. Data: docs/balance-sweeps/2026-12-04-step7-w3-expert.md.
 
 ## Coming up
-- Word-list prompts level by level from docs/WORD-PLAN.md (Sonnet), starting with W3-L4 once the Power Plan allows new levels. The Lab needs a rule that counts battle orders, Seals and scout reports as word reads before W3-L5 is balanced.
+- Word-list prompts level by level from docs/WORD-PLAN.md (Sonnet). W3-L4 is written (S-101, S-102, Dec 6); W3-L5 is next, and its battle orders wait for the Lab rule. The Lab needs a rule that counts battle orders, Seals and scout reports as word reads before W3-L5 is balanced.
 - Expert hero power work (on hold).
 - Multiple rift openings (more than one creature entrance) are fine, saved for World 4 (Mr. Scott, Dec 2). Worlds 1 to 3, including the new W3-L2 map, keep one rift opening.
 - World 3 Levels 3 to 5 (plan in `docs/WORLD3-PLAN.md`), then Worlds 4 to 8.
