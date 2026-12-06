@@ -23,6 +23,174 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-124: Lab counts battle orders, scout reports and Rift Seals as word reads (Lab only)
+
+Status: hold until S-112 and S-113 are synced; Claude rechecks file names first
+Prewritten code: yes (tested on Studio 82d82d1; folder studio-code/S-124/)
+Goes with: CHECKLIST "Fluency and comprehension checks", Balance Lab rule for battle orders, Seals and scout reports
+
+Why: battle orders, scout reports and Rift Seals will pay crystals, so the Lab robot must count them before W3-L5 and later levels are balanced. The rule, the reasons and the scratch results are in docs/LAB-READING-EXTRAS.md. Run after Lab speed Batch B and before fix round 3.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-124: Teach the Balance Lab robot that battle orders, scout reports and the Rift Seal pay crystals like a fixed number of word reads. Lab only. Do only this task.
+
+Files to change: src/balance/sim.ts (only the parts named below) and one new file, src/balance/readingExtras.ts. Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: bot.ts (including estimateCumulativeBudgetAtWave), labRunner.ts, labExtras.ts, labTypes.ts, labWorker.ts, powerPlanRunner.ts, powerPlanPool.ts, PowerPlanPanel.tsx, BalanceLabScreen.tsx, keepAwake.ts, every level, tower, creature and word, FORGE_CONFIG, RuneForgePanel.tsx, CanvasBattleEngine.ts, speech checking, Spanish supports and save data. The real game must not change in any way. Nothing a student sees may change.
+
+The rule for checking: every Balance Lab cell for World 1, World 2 and W3-L1 to W3-L4 must print exactly the same numbers as before, to the last digit. Only W3-L5 and the Power Plan levels (World 4 and later) change.
+
+1. Create src/balance/readingExtras.ts. Claude has written and tested this file. Copy it exactly from studio-code/S-124/readingExtras.ts in jimmaoscott-lang/rift-runners (main branch). Do not retype or reorder it. The same content is printed here for reference; the file is the source if they ever differ:
+
+// Balance Lab only (S-124). Battle orders, scout reports and Rift Seals counted as word reads.
+// The live game never imports this file. Crystals only: nothing here touches the battle, the
+// Mega Forge streak, the Rift Locks, hero power charge or the count of words read.
+//
+// One word-equivalent pays like one clean real word: FORGE_CONFIG.speak (18) in speak mode,
+// FORGE_CONFIG.real (12) in tap mode, times the world reading pay scale under Power Plan rules.
+// The numbers come from reading time: a Forge word card takes about 10 seconds, and connected
+// text runs about 60 words a minute in World 3, rising 8 a world to 100 in World 8.
+
+import type { LevelConfig } from '../data/level1';
+
+/** Master switch. false = the Lab behaves exactly as before S-124 (used for the same-numbers check). */
+export const LAB_READING_EXTRAS_ON = true;
+
+/** Battle order (from W3-L5): one sentence of 4 to 8 words plus picking the action. */
+export const ORDER_WORD_EQ = 1.5;
+/** Scout report (from W5-L2): reading part, by world number. */
+export const SCOUT_READ_WORD_EQ: Record<number, number> = { 5: 2, 6: 2, 7: 3, 8: 3 };
+/** Scout report question: paid like one word (first try right) or the help share (missed). */
+export const SCOUT_QUESTION_WORD_EQ = 1;
+/** Rift Seal (boss levels from the World 3 boss), by world number. Same at every Teacher length. */
+export const SEAL_WORD_EQ: Record<number, number> = { 3: 5, 4: 6, 5: 7, 6: 8, 7: 9, 8: 10 };
+/** Boss levels that end with a Rift Seal. w3-l6 is the World 3 boss level (S-120). */
+export const SEAL_LEVEL_IDS: readonly string[] = ['w3-l6', 'w4-l5', 'w5-l5', 'w6-l5', 'w7-l5', 'w8-l5'];
+
+export interface ReadingExtrasRule {
+  worldNum: number;
+  orders: boolean;
+  scouts: boolean;
+  seal: boolean;
+}
+
+/** Returns null for every level with no extras (all of Worlds 1 and 2, W3-L1 to W3-L4), or when the switch is off. */
+export function getReadingExtrasRule(level: LevelConfig): ReadingExtrasRule | null {
+  if (!LAB_READING_EXTRAS_ON) return null;
+  const worldNum = Number(String(level.worldId).replace('w', '')) || 1;
+  const num = Number(level.num) || 0;
+  const orders = worldNum >= 4 || (worldNum === 3 && num >= 5);
+  const scouts = worldNum >= 6 || (worldNum === 5 && num >= 2);
+  const seal = SEAL_LEVEL_IDS.includes(String(level.id));
+  if (!orders && !scouts && !seal) return null;
+  return { worldNum, orders, scouts, seal };
+}
+
+/**
+ * Which extra card the gap before wave `waveNum` gets (one card a gap at most, never before Wave 1).
+ * Levels with scout reports: scout report before even waves (2, 4, 6, ...), battle order before odd
+ * waves (3, 5, 7, ...). Levels with battle orders only: a battle order before every wave from Wave 2.
+ */
+export function getGapExtra(rule: ReadingExtrasRule, waveNum: number): 'order' | 'scout' | null {
+  if (waveNum < 2) return null;
+  if (rule.scouts) return waveNum % 2 === 0 ? 'scout' : rule.orders ? 'order' : null;
+  return rule.orders ? 'order' : null;
+}
+
+2. In src/balance/sim.ts:
+   a. Right after the import block that ends with "} from '../data/level1';", add:
+      import {
+        getGapExtra,
+        getReadingExtrasRule,
+        ORDER_WORD_EQ,
+        ReadingExtrasRule,
+        SCOUT_QUESTION_WORD_EQ,
+        SCOUT_READ_WORD_EQ,
+        SEAL_WORD_EQ,
+      } from './readingExtras';
+   b. In the WaveSnapshot interface, after "upgradesBought: number;", add:
+      /** Lab only (S-124): crystals from battle orders, scout reports and the Rift Seal in this gap.
+       *  Already included in crystalsFromReading. Present only on levels that have these extras. */
+      crystalsFromExtras?: number;
+   c. In the HeadlessBattleSim class, right after "private readonly hpRng: () => number;", add:
+      // Reading extras (S-124): battle orders, scout reports, Rift Seal. Own random stream.
+      private readonly extras: ReadingExtrasRule | null;
+      private readonly extrasRng: () => number;
+      private sealPaid = false;
+   d. In the constructor, right after the line that sets this.hpRng, add:
+      this.extras = getReadingExtrasRule(level);
+      this.extrasRng = createRng((((input.seed ?? 1) ^ 0x2c1b3c6d) >>> 0) || 11);
+   e. Add this method right above runPreWaveReading:
+      // Reading extras (S-124). Crystals only, counted as word reads. Called after the gap's words.
+      private runReadingExtras(curAccuracy: number): number {
+        const rule = this.extras!;
+        const nextWave = this.wave + 1;
+        const cleanBase = this.readMode === 'speak' ? FORGE_CONFIG.speak : FORGE_CONFIG.real;
+        const missBase = FORGE_CONFIG.real * FORGE_CONFIG.helpShare;
+        const payEq = (eq: number, base: number) => Math.round(eq * base * this.payMult);
+        let pay = 0;
+        const kind = getGapExtra(rule, nextWave);
+        if (kind === 'order') {
+          pay += this.extrasRng() < curAccuracy
+            ? payEq(ORDER_WORD_EQ, cleanBase)
+            : payEq(ORDER_WORD_EQ, missBase);
+        } else if (kind === 'scout') {
+          pay += payEq(SCOUT_READ_WORD_EQ[rule.worldNum] ?? 3, cleanBase);
+          pay += this.extrasRng() < curAccuracy
+            ? payEq(SCOUT_QUESTION_WORD_EQ, FORGE_CONFIG.speak)
+            : payEq(SCOUT_QUESTION_WORD_EQ, missBase);
+        }
+        if (rule.seal && !this.sealPaid && this.locksReady && nextWave >= this.level.minWaves) {
+          this.sealPaid = true;
+          pay += payEq(SEAL_WORD_EQ[rule.worldNum] ?? 10, cleanBase);
+        }
+        return pay;
+      }
+   f. runPreWaveReading: change its return type to
+      { readingCrystals: number; lockCrystals: number; extrasCrystals: number }
+      and replace its last line "return { readingCrystals, lockCrystals };" with:
+      let extrasCrystals = 0;
+      if (this.extras && !this.bonusActive) {
+        extrasCrystals = this.runReadingExtras(curAccuracy);
+        this.crystals += extrasCrystals;
+        readingCrystals += extrasCrystals;
+      }
+
+      return { readingCrystals, lockCrystals, extrasCrystals };
+      Do not change anything inside the word loop above it.
+   g. In run(): change
+      const { readingCrystals, lockCrystals } = this.runPreWaveReading();
+      to
+      const { readingCrystals, lockCrystals, extrasCrystals } = this.runPreWaveReading();
+      and in the this.waveSnapshots.push({ ... }) object, after "upgradesBought: waveUpgradesBought,", add:
+      ...(this.extras ? { crystalsFromExtras: extrasCrystals } : {}),
+      (The field must not appear at all on levels without extras, so their results stay identical.)
+
+3. Do not use this.rng anywhere in the new code. Do not change the order of any existing math. Do not add the extras to totalWordsRead, the Mega streak, patternReads, sealedLocks or hero power charge.
+
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-124: the Balance Lab counts battle orders, scout reports and Rift Seals as word reads (crystals only)." Add to BUILD.md under the Balance Lab notes: "Reading extras (S-124): src/balance/readingExtras.ts. Battle orders 1.5 word reads (from W3-L5, before every wave from Wave 2), scout reports 2 to 3 word reads plus a 1-word question (from W5-L2, before even waves; orders move to odd waves), Rift Seal 5 to 10 word reads (boss levels, before the last wave, same pay at every Teacher length). Crystals only: no battle effect, no streak, no locks, no hero charge. Paid after the gap's words in sim.ts runPreWaveReading." In BUILD.md Mr. Scott's decisions list add: "Battle orders, scout reports and the Rift Seal pay crystals counted as a fixed number of word reads; the Seal pays the same at every Teacher length (Mr. Scott and Claude, Dec 6, S-124)."
+
+Done when:
+- Lint and build pass.
+- Balance Lab, Lab seed 101: W3-L4 shows exactly the same numbers as before this change on all four difficulties.
+- Balance Lab, Lab seed 101, W3-L5 at the target reader for each difficulty: random plans win about Easy 73.5%, Normal 28.5%, Hard 14%, Expert 1.5% (before: 73%, 18.5%, 9%, 0.5%); Lab W / A Easy 100/99, Normal 100/100, Hard 100/100, Expert 100/87.5 (before: 100/100, 100/100, 100/100, 100/98).
+- The Power Plan tab still runs (try W4-L5 Expert, Run all towers); its numbers will differ from before.
+- The game itself plays exactly the same.
+```
+
+CLAUDE TESTS AFTER:
+- Recheck first (before Mr. Scott runs it): after S-112 and S-113 are synced, confirm sim.ts still has `runPreWaveReading`, `run()`, the `WaveSnapshot` interface and the `this.hpRng = createRng(...)` line, and that `src/balance/readingExtras.ts` does not exist yet. Update names in the prompt if any moved.
+- The Studio's sim.ts matches a scratch copy patched with `tools/lab-extras/extras_patch.py`, and its readingExtras.ts matches `tools/lab-extras/readingExtras.ts` word for word.
+- With `lab_cells.mts` at seeds 101 and 202: every built cell from W1-L1 to W3-L4 has the same `sha` as Studio before S-124; W3-L5 hashes at seed 101 are easy a4c279de12336fd1, normal 4306ce0363d3b8dc, hard 1a4cde4860247be0, expert f9f8fd0d704de0a2 (these were measured on 82d82d1; if S-112 or S-113 changed nothing in the robot they must match).
+- A scratch copy of the synced Studio with `LAB_READING_EXTRAS_ON = false` gives the pre-S-124 hashes for every Lab cell and for Power Plan W4-L5 Expert mode all, seeds 101 and 202 (4d3658c74181ba33 on 82d82d1).
+- `pp_extras.mts` on the synced code reproduces section 4's Power Plan rows (W4-L5 Expert mode all, seeds 101 and 202: random plans win 17, Lab 100/94.5, extras 310 a battle, sha a59188757045dfbb).
+- The game files have no diff (git diff shows only sim.ts, readingExtras.ts, BUILD.md, docs/SESSION-LOG.md).
+
+Where the change sits and why: sim.ts and one new file. Lab speed Batch B (S-112, S-113) touches labWorker.ts, labTypes.ts, PowerPlanPanel.tsx, BalanceLabScreen.tsx and new files powerPlanPool.ts and keepAwake.ts; it does not touch sim.ts, and S-111 (already synced) finished powerPlanRunner.ts. So the parts this prompt touches are the least likely to move.
+
+---
+
 ## S-123: Keep the Level Report buttons on screen
 
 Status: ready

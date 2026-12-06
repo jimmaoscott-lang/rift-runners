@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the S-LAB-1 reading extras rule to a SCRATCH copy of the Studio (never the Studio clone).
+"""Apply the S-124 reading extras rule to a SCRATCH copy of the Studio (never the Studio clone).
 
 Usage: python3 -I extras_patch.py /path/to/copy/src/balance/sim.ts
 Copies readingExtras.ts (next to this script) into the same folder and patches sim.ts:
@@ -43,14 +43,14 @@ rep("} from '../data/level1';\n",
 
 rep("  upgradesBought: number;\n}\n\nexport interface SimResult {",
     "  upgradesBought: number;\n"
-    "  /** Lab only (S-LAB-1): crystals from battle orders, scout reports and the Rift Seal in this gap.\n"
+    "  /** Lab only (S-124): crystals from battle orders, scout reports and the Rift Seal in this gap.\n"
     "   *  Already included in crystalsFromReading. Present only on levels that have these extras. */\n"
     "  crystalsFromExtras?: number;\n"
     "}\n\nexport interface SimResult {")
 
 rep("  private readonly hpRng: () => number;\n",
     "  private readonly hpRng: () => number;\n"
-    "  // Reading extras (S-LAB-1): battle orders, scout reports, Rift Seal. Own random stream.\n"
+    "  // Reading extras (S-124): battle orders, scout reports, Rift Seal. Own random stream.\n"
     "  private readonly extras: ReadingExtrasRule | null;\n"
     "  private readonly extrasRng: () => number;\n"
     "  private sealPaid = false;\n")
@@ -61,7 +61,7 @@ rep("    this.hpRng = createRng((((input.seed ?? 1) ^ 0x5bd1e995) >>> 0) || 7);\
     "    this.extrasRng = createRng((((input.seed ?? 1) ^ 0x2c1b3c6d) >>> 0) || 11);\n")
 
 rep("  private runPreWaveReading(): { readingCrystals: number; lockCrystals: number } {",
-    "  // Reading extras (S-LAB-1). Crystals only, counted as word reads. Called after the gap's words.\n"
+    "  // Reading extras (S-124). Crystals only, counted as word reads. Called after the gap's words.\n"
     "  private runReadingExtras(curAccuracy: number): number {\n"
     "    const rule = this.extras!;\n"
     "    const nextWave = this.wave + 1;\n"

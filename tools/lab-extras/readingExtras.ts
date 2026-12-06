@@ -1,4 +1,4 @@
-// Balance Lab only (S-LAB-1). Battle orders, scout reports and Rift Seals counted as word reads.
+// Balance Lab only (S-124). Battle orders, scout reports and Rift Seals counted as word reads.
 // The live game never imports this file. Crystals only: nothing here touches the battle, the
 // Mega Forge streak, the Rift Locks, hero power charge or the count of words read.
 //
@@ -9,7 +9,7 @@
 
 import type { LevelConfig } from '../data/level1';
 
-/** Master switch. false = the Lab behaves exactly as before S-LAB-1 (used for the same-numbers check). */
+/** Master switch. false = the Lab behaves exactly as before S-124 (used for the same-numbers check). */
 export const LAB_READING_EXTRAS_ON = true;
 
 /** Battle order (from W3-L5): one sentence of 4 to 8 words plus picking the action. */
@@ -20,8 +20,8 @@ export const SCOUT_READ_WORD_EQ: Record<number, number> = { 5: 2, 6: 2, 7: 3, 8:
 export const SCOUT_QUESTION_WORD_EQ = 1;
 /** Rift Seal (boss levels from the World 3 boss), by world number. Same at every Teacher length. */
 export const SEAL_WORD_EQ: Record<number, number> = { 3: 5, 4: 6, 5: 7, 6: 8, 7: 9, 8: 10 };
-/** Boss levels that end with a Rift Seal. Add the World 3 boss level id when it is built. */
-export const SEAL_LEVEL_IDS: readonly string[] = ['w4-l5', 'w5-l5', 'w6-l5', 'w7-l5', 'w8-l5'];
+/** Boss levels that end with a Rift Seal. w3-l6 is the World 3 boss level (S-120). */
+export const SEAL_LEVEL_IDS: readonly string[] = ['w3-l6', 'w4-l5', 'w5-l5', 'w6-l5', 'w7-l5', 'w8-l5'];
 
 export interface ReadingExtrasRule {
   worldNum: number;

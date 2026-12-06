@@ -1,4 +1,4 @@
-// S-LAB-1 check: one Power Plan run (planned Worlds 4 to 8) with the headline numbers and the reading
+// S-124 check: one Power Plan run (planned Worlds 4 to 8) with the headline numbers and the reading
 // share of crystals for each seed's best plan (replayed on the same 5 word rolls the Power Plan uses).
 // Needs measure_patch.py on the copy (exports buildContext; changes no number). runPowerPlan is async
 // since S-111, so this script awaits it (tools/lab-speed/pp_cell.mts predates S-111).

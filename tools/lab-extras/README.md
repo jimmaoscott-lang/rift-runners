@@ -1,14 +1,16 @@
-# Lab reading extras (S-LAB-1, December 6, 2026)
+# Lab reading extras (S-124, December 6, 2026)
 
-Scratch test of the Balance Lab rule that counts battle orders, scout reports and Rift Seals as word reads (crystals only). Design and results: `docs/drafts/agentD-lab-reading-extras.md`. These scripts only read the Studio clone; every change goes into a scratch copy.
+Scratch test of the Balance Lab rule that counts battle orders, scout reports and Rift Seals as word reads (crystals only). Design and results: `docs/LAB-READING-EXTRAS.md`. These scripts only read the Studio clone; every change goes into a scratch copy.
 
 ## Files
 
-- `readingExtras.ts`: the rule (word-equivalents per world, which levels, which wave gaps, master switch `LAB_READING_EXTRAS_ON`). The S-LAB-1 prompt asks AI Studio to add this exact file as `src/balance/readingExtras.ts`.
-- `extras_patch.py SIM_TS`: copies `readingExtras.ts` next to a scratch `sim.ts` and patches `sim.ts` (import, extras rule and random stream, `runReadingExtras`, pay after the gap's words, optional `crystalsFromExtras` on wave snapshots). After S-LAB-1 is synced, the Studio's sim.ts should match a patched copy line for line.
+- `readingExtras.ts`: the rule (word-equivalents per world, which levels, which wave gaps, master switch `LAB_READING_EXTRAS_ON`). The S-124 prompt asks AI Studio to add this exact file as `src/balance/readingExtras.ts`.
+- `extras_patch.py SIM_TS`: copies `readingExtras.ts` next to a scratch `sim.ts` and patches `sim.ts` (import, extras rule and random stream, `runReadingExtras`, pay after the gap's words, optional `crystalsFromExtras` on wave snapshots). After S-124 is synced, the Studio's sim.ts should match a patched copy line for line.
 - `measure_patch.py POWERPLANRUNNER_TS`: exports `buildContext` so `pp_extras.mts` can replay best plans. Changes no number. Apply it to every copy you compare.
 - `lab_extras_cells.mts`: Lab target cells (built levels) with random plans win, best, good, Lab W / A, ramp target, fresh rolls, reading share of crystals, crystals from extras per battle, and `sha` (same hash as `tools/lab-speed/lab_cells.mts`). `PLANOUT` saves best plans; `PLANIN` replays saved plans on the same 20 fresh rolls (`samePlan`), which shows the crystal effect without search noise.
 - `pp_extras.mts LEVEL DIFF MODE [SCALE]`: one Power Plan run (awaits the async `runPowerPlan` from S-111) plus the reading share for each seed's best plan.
+- `sim_ts.diff`: the sim.ts change on Studio 82d82d1, for reading.
+- `results/`: raw output of the December 6 run (`w3l5_*` Lab cells, `pp_*_all_*` and `pp_*_tune_*` Power Plan cells, `ns_*` with the Seal switched off, `id_*` same-numbers check).
 
 ## Setup and rerun
 

@@ -1,4 +1,4 @@
-// S-LAB-1 check: Lab target cells (built levels) with the headline numbers, the reading share of
+// S-124 check: Lab target cells (built levels) with the headline numbers, the reading share of
 // crystals for the best plan, and the crystals the extras paid. Same robot settings as the Lab
 // (and as tools/lab-speed/lab_cells.mts), so `sha` agrees with lab_cells.mts on the same copy.
 // Usage: ROOT=/path/to/copy LABSEED=101 LEVELS=w3-l5 DIFFS=easy,normal,hard,expert tsx lab_extras_cells.mts
