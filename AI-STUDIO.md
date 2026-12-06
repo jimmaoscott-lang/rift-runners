@@ -12,6 +12,7 @@ You are building Rift Runners in the `jimmaoscott-lang/rift-runners-studio` repo
 | `docs/STUDIO-TESTS.md` | Claude's test reports on your build, with ranked problems |
 | `CHECKLIST.md` | The overall plan and Mr. Scott's decisions |
 | `docs/DESIGN.md` | The reading skill sequence (which sounds come in which world) |
+| `studio-code/` | Code Claude wrote and tested ahead of time, one folder per prompt. Copy it only when a prompt tells you to |
 
 You can skip `CLAUDE.md`; it is Claude's own instructions.
 
@@ -28,6 +29,7 @@ Rules:
 - Only run a prompt when Mr. Scott names it. Never run ahead to other prompts in the file.
 - If a prompt's Status line says "tested", it is finished. Do not redo it.
 - If a prompt conflicts with something in your BUILD.md, stop and ask Mr. Scott instead of guessing.
+- **Prewritten code (Mr. Scott, Dec 6):** some prompts say "copy it exactly from `studio-code/S-##/...`". Claude wrote and tested that code. Open the folder's `README.md` in this repo, copy the files exactly as written, and do not retype, reorder or change them. If a file is missing or does not fit your current code, stop and tell Mr. Scott. Everything a student sees (layout, look, art, audio) is still yours to build. Details: `studio-code/README.md`.
 - Mr. Scott syncs to GitHub once per batch, or right away when a prompt says "Sync now". Keep each batch small enough to sync cleanly.
 
 ## Mr. Scott's decisions (copy these into your BUILD.md)
@@ -90,3 +92,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - Word plan for every unbuilt level is Claude's (docs/WORD-PLAN.md, Dec 6). Words for a level come only from Claude's word-list prompt for that level.
 - World 3 Level 4 (Mistveil Gorge) word list is Claude's (Dec 6, S-102): locks ng, nk, tch and floss (a doubled ff, ll or ss ending), with other end blends and six silent e words as review with no lock. A doubled ending sets vowelSound to ff, ll or ss. End blend keys sk_end and st_end mean the end blends; sk and st mean the start blends (S-101). length was dropped (Claude, Dec 6, S-105): Azure accepts lenth for it. Do not change the list without Claude.
 - World 3 Level 5 (The Silver Crown) word list is Claude's (Dec 6, S-107): locks soft c, soft g, three-letter blends and long vowels with no silent e; the five start blend words have no lock. Its words must not change without Claude. Sound Rule cards for soft c, soft g and long vowels look up their rule by the word's pattern, and tile sounds come from tileSoundKey (Claude, Dec 6, S-115 and S-116).
+- Prewritten code (Mr. Scott, Dec 6): for logic and data with no graphics, Claude writes and tests the code ahead of time and stores it in `studio-code/` in this repo. When a prompt says to copy from there, copy it exactly. AI Studio still builds everything a student sees.

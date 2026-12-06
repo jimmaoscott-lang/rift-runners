@@ -8,6 +8,7 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
 - **Claude is the director.** Claude makes the technical and reading-instruction decisions, tests the Studio build, ranks the problems, and writes the prompts Mr. Scott pastes into AI Studio.
 - **AI Studio is the builder.** It writes and changes all game code.
 - **Claude never changes the Studio repo's code.** Claude keeps read access: clone it, build it, play it, read its code, run checks on its word lists. No pushes, pull requests or file edits there, ever.
+- **Prewritten code (Mr. Scott, Dec 6).** For logic and data with no graphics (speech rules, Lab and robot code, word lists, settings and save logic), Claude writes and tests the code on a scratch copy, stores it in `studio-code/S-##/` in this repo, and the prompt tells AI Studio to copy it exactly. It reaches the Studio only through a prompt Mr. Scott runs. AI Studio keeps everything a student sees. Rules: `studio-code/README.md`.
 - **This repo (`jimmaoscott-lang/rift-runners`) is the director's office.** It holds these rules, the checklist, the prompts, test reports, the session log and the reading-instruction design. Claude may push here. **Push straight to `main`** (Mr. Scott, Dec 6): AI Studio reads `main`, so work on a side branch is invisible to it. If a session is told to use another branch, commit there and also push the same commits to `main` (fast-forward only, never force).
 - **The old Claude build** (the `game/` folder, live at https://jimmaoscott-lang.github.io/rift-runners/) is frozen as an archive. No new features. Claude may read its code and design for ideas and describe them in prompts (the mic fixes, decodability checker and skill sequence are worth carrying over).
 
@@ -104,4 +105,5 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `docs/DESIGN.md` | Reading-instruction design and skill sequence (source of truth for word content) |
 | `docs/ARSENAL.md` | Creature and defender design notes |
 | `tools/` | Decodability checker and other helpers |
+| `studio-code/` | Code Claude prewrote and tested for AI Studio to copy, one folder per prompt |
 | `game/` | The frozen old build (archive) |
