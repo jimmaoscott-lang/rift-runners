@@ -12,7 +12,7 @@ REAL = {}
 RUNES = {}
 
 REAL["w3-l4"] = """
-long thing song king ring wing hang sing lung sting cling fang length
+long thing song king ring wing hang sing lung sting cling fang
 think thank bank* link tank* sink rank blank* blink ink chunk sank
 match catch pitch patch ditch hatch fetch notch latch clutch stitch batch
 still well off tell less class* miss hill shell grass spell cliff moss chill

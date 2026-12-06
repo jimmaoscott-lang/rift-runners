@@ -44,12 +44,12 @@ Written December 6, 2026 (Claude, Opus). Planning only: no Studio prompts yet. D
 - **Map:** Own map planned (WORLD3-PLAN.md): a misty gorge, road along the bottom past a waterfall. No Lab stand-in yet.
 - **Locks:** ng (sing), nk (think), tch (match), ff ll ss zz after a short vowel (still)
 - **Taught, no lock:** end blends (nt ft lt lk lp sk pt ct xt)
-- **Rune share 0.32.** At least 49 reads: needs 47 real words and 22 runes. Pool: 63 real words, 24 runes.
+- **Rune share 0.32.** At least 49 reads: needs 47 real words and 22 runes. Pool: 62 real words, 24 runes.
 - Short or long? The leftover World 2 endings (ng, nk, tch, floss ff ll ss zz) and the other end blends (nt, ft, lt, lk, lp, sk, pt, ct, xt) live on short-vowel words. Silent e words come back as review with no lock, and their tap choice is always the short partner (hope: hop), so the contrast is heard. The locks are short-vowel endings, so silent e review words cannot jam a lock.
 
 | Pattern | Real words |
 |---|---|
-| ng (sing) | long, thing, song, king, ring, wing, hang, sing, lung, sting, cling, fang, length |
+| ng (sing) | long, thing, song, king, ring, wing, hang, sing, lung, sting, cling, fang |
 | nk (think) | think, thank, bank*, link, tank*, sink, rank, blank*, blink, ink, chunk, sank |
 | tch (match) | match, catch, pitch, patch, ditch, hatch, fetch, notch, latch, clutch, stitch, batch |
 | ff ll ss zz after a short vowel (still) | still, well, off, tell, less, class*, miss, hill, shell, grass, spell, cliff, moss, chill |

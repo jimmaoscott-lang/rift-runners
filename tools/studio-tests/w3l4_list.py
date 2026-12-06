@@ -33,7 +33,6 @@ REAL = [
     ("sting", "ng", ["st", "i", "ng"], 2, ["stin", "stick"], "picadura o picar", ""),
     ("cling", "ng", ["cl", "i", "ng"], 2, ["clin", "clip"], "aferrarse", ""),
     ("fang", "ng", ["f", "a", "ng"], 2, ["fong", "fung"], "colmillo", ""),
-    ("length", "ng", ["l", "e", "ng", "th"], 2, ["lenth", "lent"], "largo o longitud", ""),
     # nk
     ("think", "nk", ["th", "i", "nk"], 2, ["thing", "thick"], "pensar", ""),
     ("thank", "nk", ["th", "a", "nk"], 2, ["thonk", "think"], "agradecer", ""),
