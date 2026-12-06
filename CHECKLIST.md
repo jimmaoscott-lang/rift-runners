@@ -129,7 +129,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] W3-L5 The Silver Crown: mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
 - [ ] W3 boss level: Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
   - [x] Word list and prompts written with prewritten code (Dec 6): S-119 (code), S-120 (61 words, 23 runes, 115 clips; draft name Stormspire Keep, id w3-l6)
-  - [ ] Mr. Scott confirms the level name, runs S-119 then S-120 (Sync now); Claude tests
+  - [x] Name confirmed: Stormspire Keep (Mr. Scott, Dec 6)
+  - [ ] Mr. Scott runs S-119 then S-120 (Sync now); Claude tests
 
 - [x] Fire foam tower placed in W3-L3 (plan, Dec 2); final numbers set on the robot before its prompt
 - [x] Claude picks the reading skills for World 3 Levels 4 and 5 and Worlds 4 to 8 and writes checked candidate pools (Opus, Dec 6, docs/WORD-PLAN.md). Each level's final list and tap choices still come with its word-list prompt
@@ -141,12 +142,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Level report (Mr. Scott, Dec 5; full plan in docs/LEVEL-REPORT.md): after every win or loss, before the cutscene, a short report with kills per weapon ("Kills", "Slow", "Stop") and what got past; Hide report button (default on, saved) and Show level report button; weapon Totals in the side panel; tap a tower for its kills. Mockups approved Dec 5 (Design canvas "Rift Runners Wave Report Mockups"). Display only, no balance change
   - [x] S-90, S-91, S-92 tested and passed (Test 60, Dec 6)
   - [ ] Mr. Scott runs S-123 (Next, Map and Play again pinned to the bottom of the report; Next was off screen at 1093 x 614)
-  - [ ] Mr. Scott decides: should Slow and Stop rows sit below the Kills rows on the report
+  - [x] Slow and Stop rows stay ranked with Kills as built (Mr. Scott, Dec 6)
 - [ ] Save check (Mr. Scott, Dec 5): run S-93 (AI Studio reports where and how progress is saved, no changes). Then, with the student Chromebook login: play one level, sign out, sign back in, and confirm progress and weapon totals are still there. If progress is lost, plan a cloud save (also needed for progress across devices)
 - [ ] Later, maybe: painted world map per world (mockups/World-map-mockup.png), reading the same save data as S-67; needs one Gemini map painting per world
 
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")
-- [ ] IT Stage 1 prompts written with prewritten code (Dec 6): S-121 (Tap only mode, no microphone) and S-122 (safer teacher code change). On hold until Mr. Scott confirms the decisions in docs/IT-STAGE1-CHECK.md. Address check done: today's only extra address is one /health call to the speech worker at page load
+- [ ] IT Stage 1 prompts written with prewritten code (Dec 6): S-121 (Tap only mode, no microphone) and S-122 (safer teacher code change). Mr. Scott confirmed the decisions Dec 6 (tap only ON by default, no in-game code reset, Builder code off once a custom code is set); both are ready to run, S-121 first. Address check done: today's only extra address is one /health call to the speech worker at page load
 - [ ] IT proposal (docs/IT-PROPOSAL.md, Dec 6): before it goes to IT, a teacher-locked Stage 1 setting (speak buttons hidden, no speech worker check), a changeable teacher lock code, Mr. Scott's call on the Chrome backup engine, and a live browser check of the addresses
 - [ ] Dashboards (plan in docs/IT-PROPOSAL.md, Dec 6): on-device teacher report first, then Google Sheet reports and an admin totals sheet once the district approves
 - [ ] Teacher report with a simple progress graph (Copy Teacher Note already exists; check it against the IEP note format)
@@ -188,7 +189,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Opus: word plan for W3-L4 to W8-L5 (Dec 6): docs/WORD-PLAN.md and docs/word-plan.json. Every pool 0 flags in check_decodable.py --plan and word_check.py. Includes heart words and verb and noun banks per world
 - [x] Balance Lab rule for battle orders, Seals and scout reports decided and tested on scratch (Opus, Dec 6, docs/LAB-READING-EXTRAS.md): order 1.5 word reads, scout report 2 to 3 plus a 1 word question, Seal 5 to 10
 - [ ] Mr. Scott runs S-124 (prewritten code) after S-112 and S-113 are synced and tested, and before fix round 3
-- [ ] Mr. Scott decides: is about 6 battle orders a level too many interruptions
+- [x] Reading cards between waves start at 3 a level in World 3 and ramp up: World 4: 4, World 5: 5, Worlds 6 to 8 every gap (Mr. Scott, Dec 6); S-124 retested with this schedule
 - [x] Sonnet: W3-L4 word-list prompt from docs/WORD-PLAN.md (Dec 6): S-101 (rules, speech, Spanish for the new endings) and S-102 (words, clips, level), list checked by tools/studio-tests/w3l4_list.py
 - [x] Mr. Scott runs S-101 (any time), then S-102 once the Power Plan allows new levels; a Sonnet chat tests both (both run Dec 6; Opus tested them in Test 51: passed, three follow-ups)
 - [x] Mr. Scott runs S-104 (Forge hint names) and S-105 (drop length), then syncs once (Studio 74bf4c4; both passed, Test 52)
@@ -205,7 +206,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] S-117 (long vowel speech check) run and passed (Test 59, Studio 1ebcb62)
 - [ ] ON HOLD (Mr. Scott, Dec 6): background music. S-114 made the hum worse; S-118 (turn the drone off, hide the slider) is written but not to be run until he asks. Real music is on AI Studio's backlog (its docs/DESIGN.md). Until then the hum stays; a student who finds it hard can set Ambient Music to 0 in Settings.
 - [x] Opus: World 3 battle orders (48 for W3-L5, 33 for the boss) and three Rift Seal candidates in three lengths written and checked, 0 flags (Dec 6, docs/W3-ORDERS-AND-SEAL.md)
-- [ ] Mr. Scott picks the World 3 Rift Seal passage (Claude recommends B, "The Rift Froze")
+- [x] World 3 Rift Seal passage: B, "The Rift Froze" (Mr. Scott, Dec 6)
 - [ ] Opus, later: battle orders, scout reports and Seal passages for Worlds 4 to 8
 
 ## On hold

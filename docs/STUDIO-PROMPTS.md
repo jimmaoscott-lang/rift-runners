@@ -231,7 +231,7 @@ CLAUDE TESTS AFTER:
 
 ## S-122: Teacher can change the teacher code (three boxes, confirm by typing twice)
 
-Status: hold until Mr. Scott confirms the forgotten-code and Builder code decisions (docs/IT-STAGE1-CHECK.md). Run after S-121.
+Status: ready (Mr. Scott confirmed the decisions Dec 6: no in-game reset for a forgotten code; the Builder code stops working once a custom code is set). Run after S-121.
 Goes with: docs/IT-PROPOSAL.md "Owed before Stage 1", item 2
 Prewritten code: yes (tested on Studio 82d82d1, with S-121 applied first). Folder: `studio-code/S-122/` in this repo. Its README says what each file is and what Claude tested.
 
@@ -306,7 +306,7 @@ Batch order and sync: run S-121, then S-122, then sync to GitHub once (both are 
 
 ## S-121: Stage 1 setting "Tap only mode (no microphone)"
 
-Status: hold until Mr. Scott confirms the default (Tap only mode ON for every device, including ones that use the mic today). Decisions list: docs/IT-STAGE1-CHECK.md
+Status: ready (Mr. Scott confirmed Dec 6: Tap only mode is ON by default on every device). Decisions list: docs/IT-STAGE1-CHECK.md
 Goes with: docs/IT-PROPOSAL.md "Owed before Stage 1", item 1 (and item 5, the live address check)
 Prewritten code: yes (tested on Studio 82d82d1). Folder: `studio-code/S-121/` in this repo. Its README says what each file is and what Claude tested.
 
@@ -375,7 +375,7 @@ CLAUDE TESTS AFTER:
 
 Status: ready
 Prewritten code: yes (tested on Studio 82d82d1). Code folder: studio-code/S-120/ (README.md explains each file).
-Before sending: Mr. Scott confirms or changes the level name (draft: Stormspire Keep; other ideas: Rimewind Citadel, Highspire Gate). The 115 sound spellings are already in docs/word-ipa.json.
+Level name: Stormspire Keep (Mr. Scott confirmed Dec 6). The 115 sound spellings are already in docs/word-ipa.json.
 Goes with: CHECKLIST "W3 boss level"; docs/WORD-PLAN.md "W3-BOSS"; DESIGN.md "World 3 boss". Sync now. Run S-119 first (its code is in studio-code/S-119/).
 
 Why: the word list for the World 3 boss level. Claude chose and checked it (tools/studio-tests/w3boss_list.py: 0 flags in word_check.py, planned-level mode, choices included; check_decodable.py --plan 0 flags). It is the silent e capstone: every word is a_e, i_e, o_e or u_e, mixed together, with the blends and digraphs from Worlds 2 and 3 inside the words (brave, flame, stone, shape, chose, throne and so on). The four locks are a_e, i_e, o_e and u_e, and the level has 61 real words and 23 runes. No new pattern, no new rule card, no new sound clip and no new rule clip are needed: the game already has all of them. 115 new word clips are needed (27 words, 19 choices, 23 runes, 46 rune choices); 34 of the 61 real words already have clips, because they appear in World 3 Levels 1 to 5 or as tap choices. Each tap choice is a near miss. Most real words have a short-vowel partner as their first choice (hope: hop), so the short-versus-long contrast is heard again. Five words (chose, vote, broke, brave, blaze) use the Spanish swap tap sets instead (vote: bote, vite), the same way World 3 Level 4 used its swap sets. There are no heart words in this list; the World 3 heart words are saved for the Rift Seal and scout reports. The level borrows the Silver Crown map, waves and creatures for now so the words can be heard and played. The Flamethrower, a boss creature, the boss map, battle orders and the Rift Seal come in later prompts, after the Power Plan, and before any student reaches this level.
@@ -515,7 +515,7 @@ Leave alone: src/lib/speech.ts, src/lib/audio.ts, src/components/ (all of it), s
 
 5. Run the multi-voice Azure speech benchmark (BUILD.md section 4 B) on the 61 real words and 23 runes, plus these swaps that must miss: tap for take, sad for same, lift for life, sit for side, fib for five, fin for fine, win for wide, rid for rise, prim for prime, print for prize, slit for slide, trip for tribe, hop for hope, rob for rose, stop for stove, smog for smoke, shop for shape, scab for scale, grab for grade, plan for plate, skip for skate, can for crane, wag for wave, bat for base, dam for date, gab for gave, sag for safe, stag for state, trap for trade, cod for code, not for note, up for use, cub for cube, cut for cute. Also report (do not fail on) these swaps: bote for vote, vroke for broke, vrave for brave, vlaze for blaze and shose for chose in plain mode (they should miss) and in Spanish mode (b and v count as the same there by design, so bote may pass). Report any word or rune that fails when read correctly, and any short-vowel swap that passes. Do not change speech.ts in this task; list the results in the session log. A rune Azure cannot judge goes on the tap only list (set noSpeak: true), as for rupe and baf (BUILD.md decisions, Nov 29); if one of fluze, trute, lufe or sluze needs that, say so in the session log.
 
-6. Run npm run check:audio (0 problem clips), npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-120: Stormspire Keep (W3-L6, the World 3 boss level) added: 61 real words, 23 runes, 115 clips." Update docs/DESIGN.md with the new level row (locks a_e, i_e, o_e, u_e; no new pattern). Add to Mr. Scott's decisions list in BUILD.md: "World 3 Level 6 (Stormspire Keep), the World 3 boss level, locks a_e, i_e, o_e and u_e with 61 real words and 23 runes. Its word list is Claude's and must not change without Claude. It borrows the Silver Crown map and waves until its own are built. The Flamethrower, a boss creature, battle orders and the Rift Seal come later. The name is a draft until Mr. Scott confirms it. (Claude, Dec 6, S-120)"
+6. Run npm run check:audio (0 problem clips), npm run lint and npm run build and fix anything they report. Add a docs/SESSION-LOG.md entry: "S-120: Stormspire Keep (W3-L6, the World 3 boss level) added: 61 real words, 23 runes, 115 clips." Update docs/DESIGN.md with the new level row (locks a_e, i_e, o_e, u_e; no new pattern). Add to Mr. Scott's decisions list in BUILD.md: "World 3 Level 6 (Stormspire Keep), the World 3 boss level, locks a_e, i_e, o_e and u_e with 61 real words and 23 runes. Its word list is Claude's and must not change without Claude. It borrows the Silver Crown map and waves until its own are built. The Flamethrower, a boss creature, battle orders and the Rift Seal come later. Mr. Scott confirmed the name (Dec 6). (Claude, Dec 6, S-120)"
 
 7. Sync now (this prompt adds audio). The word sprite grows by about 0.9 MB and the manifest by a few KB, so the sync stays well under 15 MB and 150 files.
 ```

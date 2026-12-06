@@ -8,7 +8,7 @@ Every sentence in this file sits between `<!-- check: level -->` markers and is 
 
 1. Battle order bank for W3-L5 The Silver Crown: 48 orders.
 2. Battle order bank for the World 3 boss level: 33 orders, plus the W3-L5 bank (81 to draw from).
-3. Three candidate Rift Seal passages, each in short, normal and long. Recommendation: **Candidate B, "The Rift Froze"**.
+3. Three candidate Rift Seal passages, each in short, normal and long. **Mr. Scott chose Candidate B, "The Rift Froze" (Dec 6).**
 4. Checker summary, new clip list with sounds, reasoning, and a note for Worlds 4 to 8.
 
 ## The rules these sentences follow
