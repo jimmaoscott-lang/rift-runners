@@ -8,7 +8,7 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
 - **Claude is the director.** Claude makes the technical and reading-instruction decisions, tests the Studio build, ranks the problems, and writes the prompts Mr. Scott pastes into AI Studio.
 - **AI Studio is the builder.** It writes and changes all game code.
 - **Claude never changes the Studio repo's code.** Claude keeps read access: clone it, build it, play it, read its code, run checks on its word lists. No pushes, pull requests or file edits there, ever.
-- **This repo (`jimmaoscott-lang/rift-runners`) is the director's office.** It holds these rules, the checklist, the prompts, test reports, the session log and the reading-instruction design. Claude may push here.
+- **This repo (`jimmaoscott-lang/rift-runners`) is the director's office.** It holds these rules, the checklist, the prompts, test reports, the session log and the reading-instruction design. Claude may push here. **Push straight to `main`** (Mr. Scott, Dec 6): AI Studio reads `main`, so work on a side branch is invisible to it. If a session is told to use another branch, commit there and also push the same commits to `main` (fast-forward only, never force).
 - **The old Claude build** (the `game/` folder, live at https://jimmaoscott-lang.github.io/rift-runners/) is frozen as an archive. No new features. Claude may read its code and design for ideas and describe them in prompts (the mic fixes, decodability checker and skill sequence are worth carrying over).
 
 ## Who you are working with
