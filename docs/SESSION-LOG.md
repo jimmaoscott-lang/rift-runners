@@ -4,6 +4,13 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 5, 2026 (Opus): Power Plan fix round 2
+
+- Scratch copy of Studio 989a9fa; Studio repo only read. Tools: tools/power-plan/pp_cell.ts, pp_run.sh, pp_show.py, r2_patch.py.
+- Found the Hard alarm partly noise (removing Archer moves the 75th plan as much as removing Rail); added a control run and 8 seeds to the grading.
+- Root causes: Rail ignored type resists (Vault Guardian), Flamethrower too strong, Nova cut too deep, true damage carries World 8.
+- Fixes tested: W7-L1 Rail, W7-L3 Flame, W8-L3 ramp, W8-L5 Rail pass; W8-L2 borderline; W7-L1 Chrono open. Report: docs/balance-sweeps/2026-12-05-fix-round-2.md. Wrote S-100.
+
 ## December 5, 2026 (Sonnet): Worlds 5 to 8 rerun by Claude
 
 - Mr. Scott asked Claude to run the Lab. Ran all 160 Power Plan steps on a copy of Studio 989a9fa.

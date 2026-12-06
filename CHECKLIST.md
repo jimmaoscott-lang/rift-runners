@@ -106,7 +106,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude reviewed the Worlds 5 to 8 Lab run and wrote S-98 and S-99 (Dec 5, docs/balance-sweeps/2026-12-05-lab-w5-8.md)
     - [x] Mr. Scott runs S-98 (sync now), then S-99 (sync); checked Dec 5, Deep Lurker Size Check passes
     - [x] Worlds 5 to 8 rerun after S-98, run by Claude (Dec 5)
-    - [ ] Opus: second fix round (Rail on Hard, W7-L3 Flame, W8-L2 Spire, Nova and other unused towers, two ramp nudges)
+    - [x] Opus: second fix round decided and tested on scratch (Dec 5, docs/balance-sweeps/2026-12-05-fix-round-2.md); prompt S-100
+    - [ ] Mr. Scott runs S-100 (sync now); Sonnet checks it and reruns all Worlds 5 to 8 with the control rule
+    - [ ] Round 3 leftovers: W7-L1 Chrono on Hard, W8-L2 borderline, Ion Beam needs its own job, little-used Fortress, Radar, Drone, Phase Sniper; rerun World 4 once (Flamethrower x0.8)
     - [ ] Mr. Scott reruns Size Check and Power Plan Worlds 5 to 8; a Sonnet chat reviews Copy results
     - [ ] Fix the paper splash credit for slow shells (power_model.py); give the Harpoon its own job or cut it (Opus). Worlds 5 to 8 shell size check done Dec 5 (lab-w5-8 report)
     - [ ] Worlds 5 to 8 on the robot: first run reviewed Dec 5; passes only after S-98 and a rerun

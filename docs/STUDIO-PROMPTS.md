@@ -23,6 +23,65 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-100: Power Plan fix round 2 (Lab only)
+
+Status: ready
+Goes with: docs/balance-sweeps/2026-12-05-fix-round-2.md, CHECKLIST Power Plan step 2 "second fix round"
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-100: Balance Lab fix round 2 for Worlds 5 to 8. Lab only. Touch only these files: src/balance/sim.ts (one line), src/balance/bot.ts (one line), src/balance/planned/plannedDefs.ts, src/balance/planned/plannedLevels.ts, src/balance/powerPlanRunner.ts and src/components/PowerPlanPanel.tsx. Do not change the game's levels, towers, creatures, words, speech checking, Spanish supports or save data. Nothing a student sees may change.
+
+1. Rail damage takes the physical resist, under Power Plan rules only.
+   a. src/balance/sim.ts, in damageCreature: change
+      } else if (dType === 'physical' && this.powerPlanRules) {
+      to
+      } else if ((dType === 'physical' || dType === 'rail') && this.powerPlanRules) {
+   b. src/balance/bot.ts, in towerDamageMult: change
+      : dType === 'physical' && activePowerPlanCtx
+      to
+      : (dType === 'physical' || dType === 'rail') && activePowerPlanCtx
+   Change nothing else in sim.ts or bot.ts.
+
+2. src/balance/planned/plannedDefs.ts: set these dmg values (and the Flamethrower burnDps). Change nothing else.
+| Tower | Level 1 / 2 / 3 dmg | Specialty a / b dmg |
+|---|---|---|
+| flame | 15 to 12 / 21.6 to 17.3 / 30 to 24 | 32.2 to 25.8 (burnDps 21.4 to 17.1) / 47.2 to 37.8 |
+| nova | 154.9 to 193.6 / 223 to 278.8 / 309.8 to 387.2 | 339.3 to 424.1 / 516.3 to 645.4 |
+| photonspire | 20.2 to 16.2 / 29.1 to 23.3 / 40.4 to 32.3 | 41.6 to 33.3 / 63.5 to 50.8 |
+| starfall | 35.7 to 30.6 / 51.4 to 44 / 71.3 to 61.1 | 75.3 to 64.5 / 150.5 to 129 |
+
+3. src/balance/planned/plannedLevels.ts:
+   a. In S98_WAVE_COUNT_FACTORS add one line after the w8-l2 line:
+      'w8-l3': { riftwraith: 0.5, nullswarm: 0.5 },
+      All other waves stay exactly as they are.
+   b. In PLANNED_DEFAULT_BALANCE set these Hard / Expert numbers. Leave World 4, Normal and Easy as they are.
+      w5-l1 0.206/0.231, w5-l2 0.304/0.35, w5-l3 0.268/0.273, w5-l4 0.299/0.285, w5-l5 0.33/0.376,
+      w6-l1 0.297/0.27, w6-l2 0.231/0.272, w6-l3 0.437/0.428, w6-l4 0.354/0.318, w6-l5 0.277/0.3,
+      w7-l1 0.386/0.418, w7-l2 0.54/0.531, w7-l3 0.545/0.494, w7-l4 0.107/0.115, w7-l5 0.21/0.183,
+      w8-l1 0.448/0.437, w8-l2 0.305/0.35, w8-l3 0.332/0.45, w8-l4 0.378/0.4, w8-l5 0.27/0.25.
+
+4. src/balance/powerPlanRunner.ts: a control run and 8 seeds for the alarm.
+   a. Add a new mode 'control' to PowerPlanMode. It removes only 'archer' from the level's towers. Label: "Control: without Archer". Add it to POWER_PLAN_BATCH_MODES after 'no_flame'.
+   b. Add export const POWER_PLAN_ALARM_SEEDS = [101, 202, 303, 404, 505, 606, 707, 808]. In runPowerPlan, when config.seeds is not given: mode 'tune' keeps POWER_PLAN_SEEDS (4 seeds); every other mode uses POWER_PLAN_ALARM_SEEDS.
+   c. In formatPowerPlanPlainText, the summary line of each cell also shows the control run and, for every alarm run, the 75th-percentile plan, like this:
+      no_rail 94W/80A 75th 88 | control 93W/84A 75th 85
+      (75th = goodWinRate as a whole percent.) Keep everything else in the text the same.
+
+5. src/components/PowerPlanPanel.tsx:
+   a. Add a "Control (no Archer)" button next to "Without Flamethrower", same style, that calls startRun('control').
+   b. Change both storage keys from _s98 to _s100, so Run all Worlds 5 to 8 starts fresh.
+
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry. In BUILD.md, under Mr. Scott's decisions, add: "Power Plan Lab (Claude, Dec 5): Rail damage takes the physical resist under Power Plan rules; Hard rule 3 is judged against a control run without Archer, on 8 seeds."
+
+Done when: lint and build pass; the Power Plan tab shows the Control button and opens with the new starting health numbers and no old results; Run all Worlds 5 to 8 lists 5 runs per level and difficulty (tune, without newest, without Rail, without Flamethrower, control); the game itself is unchanged; golden plans unchanged; sync to GitHub now.
+```
+
+CLAUDE TESTS AFTER: diff against docs/balance-sweeps/r2-raw/scratch-r2.diff (same numbers, plus the control mode and seeds); golden plans unchanged; W7-L3 Hard at 0.545 without Flamethrower on 8 seeds reads about 80 (75th) as in the report. Then the full Worlds 5 to 8 run (Claude in a Sonnet chat, or Mr. Scott in the Lab), graded with the control rule.
+
+---
+
 ## S-98: Power Plan Lab, Worlds 5 to 8 resize and wave fixes (Lab only)
 
 Status: built and checked in code (Studio 989a9fa, Dec 5)
