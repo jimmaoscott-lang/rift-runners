@@ -26,10 +26,10 @@ CLAUDE TESTS AFTER:
 ## S-124: Lab counts battle orders, scout reports and Rift Seals as word reads (Lab only)
 
 Status: hold until S-112 and S-113 are synced; Claude rechecks file names first
-Prewritten code: yes (tested on Studio 82d82d1; folder studio-code/S-124/)
+Prewritten code: yes (tested on Studio 82d82d1 with Mr. Scott's card ramp; folder studio-code/S-124/)
 Goes with: CHECKLIST "Fluency and comprehension checks", Balance Lab rule for battle orders, Seals and scout reports
 
-Why: battle orders, scout reports and Rift Seals will pay crystals, so the Lab robot must count them before W3-L5 and later levels are balanced. The rule, the reasons and the scratch results are in docs/LAB-READING-EXTRAS.md. Run after Lab speed Batch B and before fix round 3.
+Why: battle orders, scout reports and Rift Seals will pay crystals, so the Lab robot must count them before W3-L5 and later levels are balanced. How many cards come a level follows Mr. Scott's decision (Dec 6): start with 3 cards a level and ramp up through the worlds (3 in World 3, 4 in World 4, 5 in World 5, every gap from Wave 2 in Worlds 6 to 8). The rule, the reasons and the scratch results are in docs/LAB-READING-EXTRAS.md. Run after Lab speed Batch B and before fix round 3.
 
 PASTE INTO AI STUDIO:
 
@@ -68,11 +68,19 @@ export const SEAL_WORD_EQ: Record<number, number> = { 3: 5, 4: 6, 5: 7, 6: 8, 7:
 /** Boss levels that end with a Rift Seal. w3-l6 is the World 3 boss level (S-120). */
 export const SEAL_LEVEL_IDS: readonly string[] = ['w3-l6', 'w4-l5', 'w5-l5', 'w6-l5', 'w7-l5', 'w8-l5'];
 
+/**
+ * Battle orders plus scout reports between waves, per level, by world (Mr. Scott, Dec 6: start with
+ * 3 cards a level and ramp up through the worlds). 6 = every gap from Wave 2 on a 7-wave level.
+ * Capped at the number of gaps. The Rift Seal is extra, once.
+ */
+export const CARDS_PER_LEVEL: Record<number, number> = { 3: 3, 4: 4, 5: 5, 6: 6, 7: 6, 8: 6 };
+
 export interface ReadingExtrasRule {
   worldNum: number;
   orders: boolean;
   scouts: boolean;
   seal: boolean;
+  cards: number;
 }
 
 /** Returns null for every level with no extras (all of Worlds 1 and 2, W3-L1 to W3-L4), or when the switch is off. */
@@ -84,17 +92,32 @@ export function getReadingExtrasRule(level: LevelConfig): ReadingExtrasRule | nu
   const scouts = worldNum >= 6 || (worldNum === 5 && num >= 2);
   const seal = SEAL_LEVEL_IDS.includes(String(level.id));
   if (!orders && !scouts && !seal) return null;
-  return { worldNum, orders, scouts, seal };
+  const cards = orders || scouts ? (CARDS_PER_LEVEL[worldNum] ?? 6) : 0;
+  return { worldNum, orders, scouts, seal, cards };
 }
 
 /**
- * Which extra card the gap before wave `waveNum` gets (one card a gap at most, never before Wave 1).
- * Levels with scout reports: scout report before even waves (2, 4, 6, ...), battle order before odd
- * waves (3, 5, 7, ...). Levels with battle orders only: a battle order before every wave from Wave 2.
+ * Which card the gap before wave `waveNum` gets. `waveCount` is the level's planned wave count for the
+ * difficulty being run (the larger of its wave list and minWaves), so the gaps are before Waves 2 to
+ * waveCount (G gaps). N cards (capped at G) are spread evenly with the early gaps left free first:
+ * gap g (1-based) gets card number floor(g*N/G) when that is more than floor((g-1)*N/G).
+ * For G = 6: N = 3 gives Waves 3, 5, 7; N = 4 gives 3, 4, 6, 7; N = 5 gives 3 to 7; N = 6 gives 2 to 7.
+ * Nothing before Wave 1, and nothing in waves past waveCount (a level that runs long while its locks
+ * fill gets no more cards). Levels with scout reports: cards take turns scout report, battle order,
+ * starting with a scout report. Levels without scout reports: every card is a battle order.
  */
-export function getGapExtra(rule: ReadingExtrasRule, waveNum: number): 'order' | 'scout' | null {
-  if (waveNum < 2) return null;
-  if (rule.scouts) return waveNum % 2 === 0 ? 'scout' : rule.orders ? 'order' : null;
+export function getGapExtra(
+  rule: ReadingExtrasRule,
+  waveNum: number,
+  waveCount: number
+): 'order' | 'scout' | null {
+  const gaps = waveCount - 1;
+  const g = waveNum - 1;
+  if (gaps < 1 || g < 1 || g > gaps) return null;
+  const n = Math.min(rule.cards, gaps);
+  const card = Math.floor((g * n) / gaps);
+  if (card <= Math.floor(((g - 1) * n) / gaps)) return null;
+  if (rule.scouts) return card % 2 === 1 ? 'scout' : rule.orders ? 'order' : null;
   return rule.orders ? 'order' : null;
 }
 
@@ -117,10 +140,13 @@ export function getGapExtra(rule: ReadingExtrasRule, waveNum: number): 'order' |
       // Reading extras (S-124): battle orders, scout reports, Rift Seal. Own random stream.
       private readonly extras: ReadingExtrasRule | null;
       private readonly extrasRng: () => number;
+      private readonly extrasWaveCount: number;
       private sealPaid = false;
    d. In the constructor, right after the line that sets this.hpRng, add:
       this.extras = getReadingExtrasRule(level);
       this.extrasRng = createRng((((input.seed ?? 1) ^ 0x2c1b3c6d) >>> 0) || 11);
+      this.extrasWaveCount = Math.max(getLevelWaves(level, this.difficulty).length, level.minWaves);
+      (getLevelWaves is already imported in sim.ts. this.difficulty is set earlier in the constructor, so this line must stay after it.)
    e. Add this method right above runPreWaveReading:
       // Reading extras (S-124). Crystals only, counted as word reads. Called after the gap's words.
       private runReadingExtras(curAccuracy: number): number {
@@ -130,7 +156,7 @@ export function getGapExtra(rule: ReadingExtrasRule, waveNum: number): 'order' |
         const missBase = FORGE_CONFIG.real * FORGE_CONFIG.helpShare;
         const payEq = (eq: number, base: number) => Math.round(eq * base * this.payMult);
         let pay = 0;
-        const kind = getGapExtra(rule, nextWave);
+        const kind = getGapExtra(rule, nextWave, this.extrasWaveCount);
         if (kind === 'order') {
           pay += this.extrasRng() < curAccuracy
             ? payEq(ORDER_WORD_EQ, cleanBase)
@@ -169,12 +195,12 @@ export function getGapExtra(rule: ReadingExtrasRule, waveNum: number): 'order' |
 
 3. Do not use this.rng anywhere in the new code. Do not change the order of any existing math. Do not add the extras to totalWordsRead, the Mega streak, patternReads, sealedLocks or hero power charge.
 
-4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-124: the Balance Lab counts battle orders, scout reports and Rift Seals as word reads (crystals only)." Add to BUILD.md under the Balance Lab notes: "Reading extras (S-124): src/balance/readingExtras.ts. Battle orders 1.5 word reads (from W3-L5, before every wave from Wave 2), scout reports 2 to 3 word reads plus a 1-word question (from W5-L2, before even waves; orders move to odd waves), Rift Seal 5 to 10 word reads (boss levels, before the last wave, same pay at every Teacher length). Crystals only: no battle effect, no streak, no locks, no hero charge. Paid after the gap's words in sim.ts runPreWaveReading." In BUILD.md Mr. Scott's decisions list add: "Battle orders, scout reports and the Rift Seal pay crystals counted as a fixed number of word reads; the Seal pays the same at every Teacher length (Mr. Scott and Claude, Dec 6, S-124)."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-124: the Balance Lab counts battle orders, scout reports and Rift Seals as word reads (crystals only)." Add to BUILD.md under the Balance Lab notes: "Reading extras (S-124): src/balance/readingExtras.ts. Battle orders 1.5 word reads (from W3-L5), scout reports 2 to 3 word reads plus a 1-word question (from W5-L2). Cards (orders and scout reports together) a level: 3 in World 3, 4 in World 4, 5 in World 5, every gap from Wave 2 in Worlds 6 to 8 (Mr. Scott, Dec 6); at most one a gap, none before Wave 1, spread evenly with the early gaps free first, a fixed count a level; once scout reports start the cards take turns, scout report first. Rift Seal 5 to 10 word reads (boss levels, before the last wave, same pay at every Teacher length). Crystals only: no battle effect, no streak, no locks, no hero charge. Paid after the gap's words in sim.ts runPreWaveReading." In BUILD.md Mr. Scott's decisions list add: "Battle orders, scout reports and the Rift Seal pay crystals counted as a fixed number of word reads; the Seal pays the same at every Teacher length. Reading cards start at 3 a level in World 3 and ramp up through the worlds (Mr. Scott and Claude, Dec 6, S-124)."
 
 Done when:
 - Lint and build pass.
 - Balance Lab, Lab seed 101: W3-L4 shows exactly the same numbers as before this change on all four difficulties.
-- Balance Lab, Lab seed 101, W3-L5 at the target reader for each difficulty: random plans win about Easy 73.5%, Normal 28.5%, Hard 14%, Expert 1.5% (before: 73%, 18.5%, 9%, 0.5%); Lab W / A Easy 100/99, Normal 100/100, Hard 100/100, Expert 100/87.5 (before: 100/100, 100/100, 100/100, 100/98).
+- Balance Lab, Lab seed 101, W3-L5 at the target reader for each difficulty: random plans win about Easy 74%, Normal 22%, Hard 11.5%, Expert 1.5% (before: 73%, 18.5%, 9%, 0.5%); Lab W / A Easy 100/88, Normal 100/100, Hard 100/100, Expert 100/91 (before: 100/100, 100/100, 100/100, 100/98).
 - The Power Plan tab still runs (try W4-L5 Expert, Run all towers); its numbers will differ from before.
 - The game itself plays exactly the same.
 ```
@@ -182,9 +208,11 @@ Done when:
 CLAUDE TESTS AFTER:
 - Recheck first (before Mr. Scott runs it): after S-112 and S-113 are synced, confirm sim.ts still has `runPreWaveReading`, `run()`, the `WaveSnapshot` interface and the `this.hpRng = createRng(...)` line, and that `src/balance/readingExtras.ts` does not exist yet. Update names in the prompt if any moved.
 - The Studio's sim.ts matches a scratch copy patched with `tools/lab-extras/extras_patch.py`, and its readingExtras.ts matches `tools/lab-extras/readingExtras.ts` word for word.
-- With `lab_cells.mts` at seeds 101 and 202: every built cell from W1-L1 to W3-L4 has the same `sha` as Studio before S-124; W3-L5 hashes at seed 101 are easy a4c279de12336fd1, normal 4306ce0363d3b8dc, hard 1a4cde4860247be0, expert f9f8fd0d704de0a2 (these were measured on 82d82d1; if S-112 or S-113 changed nothing in the robot they must match).
+- With `lab_cells.mts` at seeds 101 and 202: every built cell from W1-L1 to W3-L4 has the same `sha` as Studio before S-124; W3-L5 hashes at seed 101 are easy b527d3f1fd6cd590, normal b69c3f0bea2969dc, hard 1be6082a670887af, expert b8d267039f2c02ce, and at seed 202 easy ba8632570933cd14, normal 070312e982d89216, hard 3bbe9a9f37433c04, expert 0c6a15419c52e70a (these were measured on 82d82d1; if S-112 or S-113 changed nothing in the robot they must match).
 - A scratch copy of the synced Studio with `LAB_READING_EXTRAS_ON = false` gives the pre-S-124 hashes for every Lab cell and for Power Plan W4-L5 Expert mode all, seeds 101 and 202 (4d3658c74181ba33 on 82d82d1).
-- `pp_extras.mts` on the synced code reproduces section 4's Power Plan rows (W4-L5 Expert mode all, seeds 101 and 202: random plans win 17, Lab 100/94.5, extras 310 a battle, sha a59188757045dfbb).
+- `pp_extras.mts` on the synced code reproduces section 4's Power Plan rows (W4-L5 Expert mode all, seeds 101 and 202: random plans win 14.3, Lab 100/95.5, extras 248 a battle, sha 5562d42046c13fde; W5-L2 Hard: random plans win 37.8, Lab 100/98.3, extras 284, sha 3abddc86bc3a9fd7; W8-L5 Expert: random plans win 9, Lab 100/100, extras 959, sha 3b8018d72342573e).
+- Card slots: a quick script calling getGapExtra on a 7-wave level (`tools/lab-extras/schedule_check.mts`) gives W3-L5 orders before Waves 3, 5, 7; World 4 before 3, 4, 6, 7; W5-L1 before 3 to 7; W5-L2 scout, order, scout, order, scout before 3 to 7; World 6 to 8 scout and order taking turns before 2 to 7; nothing past Wave 7.
+- After S-120 is synced, W3-L6 (World 3 boss) gets 3 orders and the 90-crystal Seal.
 - The game files have no diff (git diff shows only sim.ts, readingExtras.ts, BUILD.md, docs/SESSION-LOG.md).
 
 Where the change sits and why: sim.ts and one new file. Lab speed Batch B (S-112, S-113) touches labWorker.ts, labTypes.ts, PowerPlanPanel.tsx, BalanceLabScreen.tsx and new files powerPlanPool.ts and keepAwake.ts; it does not touch sim.ts, and S-111 (already synced) finished powerPlanRunner.ts. So the parts this prompt touches are the least likely to move.

@@ -1,5 +1,5 @@
 diff --git a/src/balance/sim.ts b/src/balance/sim.ts
-index 5aa69c1..6c08aaf 100644
+index 5aa69c1..11a12a8 100644
 --- a/src/balance/sim.ts
 +++ b/src/balance/sim.ts
 @@ -23,6 +23,15 @@ import {
@@ -22,38 +22,40 @@ index 5aa69c1..6c08aaf 100644
    locksReady: boolean;
    defendersBuilt: number;
    upgradesBought: number;
-+  /** Lab only (S-LAB-1): crystals from battle orders, scout reports and the Rift Seal in this gap.
++  /** Lab only (S-124): crystals from battle orders, scout reports and the Rift Seal in this gap.
 +   *  Already included in crystalsFromReading. Present only on levels that have these extras. */
 +  crystalsFromExtras?: number;
  }
  
  export interface SimResult {
-@@ -558,6 +570,10 @@ class HeadlessBattleSim {
+@@ -558,6 +570,11 @@ class HeadlessBattleSim {
    private simClock = 0;
    private readonly rng: () => number;
    private readonly hpRng: () => number;
-+  // Reading extras (S-LAB-1): battle orders, scout reports, Rift Seal. Own random stream.
++  // Reading extras (S-124): battle orders, scout reports, Rift Seal. Own random stream.
 +  private readonly extras: ReadingExtrasRule | null;
 +  private readonly extrasRng: () => number;
++  private readonly extrasWaveCount: number;
 +  private sealPaid = false;
  
    private readonly path: SmoothPath;
    private readonly riverPath: SmoothPath | null;
-@@ -666,6 +682,8 @@ class HeadlessBattleSim {
+@@ -666,6 +683,9 @@ class HeadlessBattleSim {
      }
      this.rng = createRng(input.seed ?? 1);
      this.hpRng = createRng((((input.seed ?? 1) ^ 0x5bd1e995) >>> 0) || 7);
 +    this.extras = getReadingExtrasRule(level);
 +    this.extrasRng = createRng((((input.seed ?? 1) ^ 0x2c1b3c6d) >>> 0) || 11);
++    this.extrasWaveCount = Math.max(getLevelWaves(level, this.difficulty).length, level.minWaves);
  
      this.crystals = input.overrideStartCrystals ?? level.startCrystals;
      this.anchor = level.anchor;
-@@ -1071,7 +1089,33 @@ class HeadlessBattleSim {
+@@ -1071,7 +1091,33 @@ class HeadlessBattleSim {
      return Math.min(0.95, this.accuracy + this.wave * 0.05);
    }
  
 -  private runPreWaveReading(): { readingCrystals: number; lockCrystals: number } {
-+  // Reading extras (S-LAB-1). Crystals only, counted as word reads. Called after the gap's words.
++  // Reading extras (S-124). Crystals only, counted as word reads. Called after the gap's words.
 +  private runReadingExtras(curAccuracy: number): number {
 +    const rule = this.extras!;
 +    const nextWave = this.wave + 1;
@@ -61,7 +63,7 @@ index 5aa69c1..6c08aaf 100644
 +    const missBase = FORGE_CONFIG.real * FORGE_CONFIG.helpShare;
 +    const payEq = (eq: number, base: number) => Math.round(eq * base * this.payMult);
 +    let pay = 0;
-+    const kind = getGapExtra(rule, nextWave);
++    const kind = getGapExtra(rule, nextWave, this.extrasWaveCount);
 +    if (kind === 'order') {
 +      pay += this.extrasRng() < curAccuracy
 +        ? payEq(ORDER_WORD_EQ, cleanBase)
@@ -83,7 +85,7 @@ index 5aa69c1..6c08aaf 100644
      const wordsCount = this.getWordsPerWave();
      const curAccuracy = this.getCurrentReadingAccuracy();
      let readingCrystals = 0;
-@@ -1148,7 +1192,14 @@ class HeadlessBattleSim {
+@@ -1148,7 +1194,14 @@ class HeadlessBattleSim {
        }
      }
  
@@ -99,7 +101,7 @@ index 5aa69c1..6c08aaf 100644
    }
  
    // --- Tower Buying, Upgrading & Selling (CanvasBattleEngine.ts lines 1430-1595) ---
-@@ -2782,7 +2833,7 @@ class HeadlessBattleSim {
+@@ -2782,7 +2835,7 @@ class HeadlessBattleSim {
        const anchorBeforeWave = this.anchor;
  
        // 1. Pre-wave reading round (no reading during waves)
@@ -108,7 +110,7 @@ index 5aa69c1..6c08aaf 100644
  
        // 2. Execute tower builds, upgrades & sells scheduled before this wave
        const preBuy = this.executePlanBeforeWave(nextWaveNum);
-@@ -2922,6 +2973,7 @@ class HeadlessBattleSim {
+@@ -2922,6 +2975,7 @@ class HeadlessBattleSim {
          locksReady: this.locksReady,
          defendersBuilt: waveDefendersBuilt,
          upgradesBought: waveUpgradesBought,

@@ -53,12 +53,14 @@ rep("  private readonly hpRng: () => number;\n",
     "  // Reading extras (S-124): battle orders, scout reports, Rift Seal. Own random stream.\n"
     "  private readonly extras: ReadingExtrasRule | null;\n"
     "  private readonly extrasRng: () => number;\n"
+    "  private readonly extrasWaveCount: number;\n"
     "  private sealPaid = false;\n")
 
 rep("    this.hpRng = createRng((((input.seed ?? 1) ^ 0x5bd1e995) >>> 0) || 7);\n",
     "    this.hpRng = createRng((((input.seed ?? 1) ^ 0x5bd1e995) >>> 0) || 7);\n"
     "    this.extras = getReadingExtrasRule(level);\n"
-    "    this.extrasRng = createRng((((input.seed ?? 1) ^ 0x2c1b3c6d) >>> 0) || 11);\n")
+    "    this.extrasRng = createRng((((input.seed ?? 1) ^ 0x2c1b3c6d) >>> 0) || 11);\n"
+    "    this.extrasWaveCount = Math.max(getLevelWaves(level, this.difficulty).length, level.minWaves);\n")
 
 rep("  private runPreWaveReading(): { readingCrystals: number; lockCrystals: number } {",
     "  // Reading extras (S-124). Crystals only, counted as word reads. Called after the gap's words.\n"
@@ -69,7 +71,7 @@ rep("  private runPreWaveReading(): { readingCrystals: number; lockCrystals: num
     "    const missBase = FORGE_CONFIG.real * FORGE_CONFIG.helpShare;\n"
     "    const payEq = (eq: number, base: number) => Math.round(eq * base * this.payMult);\n"
     "    let pay = 0;\n"
-    "    const kind = getGapExtra(rule, nextWave);\n"
+    "    const kind = getGapExtra(rule, nextWave, this.extrasWaveCount);\n"
     "    if (kind === 'order') {\n"
     "      pay += this.extrasRng() < curAccuracy\n"
     "        ? payEq(ORDER_WORD_EQ, cleanBase)\n"

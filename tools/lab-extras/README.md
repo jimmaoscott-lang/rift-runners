@@ -4,13 +4,14 @@ Scratch test of the Balance Lab rule that counts battle orders, scout reports an
 
 ## Files
 
-- `readingExtras.ts`: the rule (word-equivalents per world, which levels, which wave gaps, master switch `LAB_READING_EXTRAS_ON`). The S-124 prompt asks AI Studio to add this exact file as `src/balance/readingExtras.ts`.
+- `readingExtras.ts`: the rule (word-equivalents per world, which levels, cards a level by world, the even spread over the wave gaps, master switch `LAB_READING_EXTRAS_ON`). Card schedule (Mr. Scott, Dec 6): 3 cards a level in World 3, 4 in World 4, 5 in World 5, every gap from Wave 2 in Worlds 6 to 8. The S-124 prompt asks AI Studio to add this exact file as `src/balance/readingExtras.ts`.
 - `extras_patch.py SIM_TS`: copies `readingExtras.ts` next to a scratch `sim.ts` and patches `sim.ts` (import, extras rule and random stream, `runReadingExtras`, pay after the gap's words, optional `crystalsFromExtras` on wave snapshots). After S-124 is synced, the Studio's sim.ts should match a patched copy line for line.
 - `measure_patch.py POWERPLANRUNNER_TS`: exports `buildContext` so `pp_extras.mts` can replay best plans. Changes no number. Apply it to every copy you compare.
 - `lab_extras_cells.mts`: Lab target cells (built levels) with random plans win, best, good, Lab W / A, ramp target, fresh rolls, reading share of crystals, crystals from extras per battle, and `sha` (same hash as `tools/lab-speed/lab_cells.mts`). `PLANOUT` saves best plans; `PLANIN` replays saved plans on the same 20 fresh rolls (`samePlan`), which shows the crystal effect without search noise.
 - `pp_extras.mts LEVEL DIFF MODE [SCALE]`: one Power Plan run (awaits the async `runPowerPlan` from S-111) plus the reading share for each seed's best plan.
+- `schedule_check.mts`: prints the card slots for sample levels (W3-L5, World 4, W5-L1, W5-L2, World 6, W8-L5).
 - `sim_ts.diff`: the sim.ts change on Studio 82d82d1, for reading.
-- `results/`: raw output of the December 6 run (`w3l5_*` Lab cells, `pp_*_all_*` and `pp_*_tune_*` Power Plan cells, `ns_*` with the Seal switched off, `id_*` same-numbers check).
+- `results/`: raw output of the December 6 runs. `*_base` is unchanged Studio 82d82d1; `*_ext2` is the current rule (card ramp); `id_base`, `id_off2`, `id_ext2` and `pp_off2_*` are the same-numbers check (switch off must equal base). `old-schedule/` holds the first test (one card every gap from Wave 2), including `ns_*` with the Seal switched off.
 
 ## Setup and rerun
 

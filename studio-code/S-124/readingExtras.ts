@@ -23,11 +23,19 @@ export const SEAL_WORD_EQ: Record<number, number> = { 3: 5, 4: 6, 5: 7, 6: 8, 7:
 /** Boss levels that end with a Rift Seal. w3-l6 is the World 3 boss level (S-120). */
 export const SEAL_LEVEL_IDS: readonly string[] = ['w3-l6', 'w4-l5', 'w5-l5', 'w6-l5', 'w7-l5', 'w8-l5'];
 
+/**
+ * Battle orders plus scout reports between waves, per level, by world (Mr. Scott, Dec 6: start with
+ * 3 cards a level and ramp up through the worlds). 6 = every gap from Wave 2 on a 7-wave level.
+ * Capped at the number of gaps. The Rift Seal is extra, once.
+ */
+export const CARDS_PER_LEVEL: Record<number, number> = { 3: 3, 4: 4, 5: 5, 6: 6, 7: 6, 8: 6 };
+
 export interface ReadingExtrasRule {
   worldNum: number;
   orders: boolean;
   scouts: boolean;
   seal: boolean;
+  cards: number;
 }
 
 /** Returns null for every level with no extras (all of Worlds 1 and 2, W3-L1 to W3-L4), or when the switch is off. */
@@ -39,16 +47,31 @@ export function getReadingExtrasRule(level: LevelConfig): ReadingExtrasRule | nu
   const scouts = worldNum >= 6 || (worldNum === 5 && num >= 2);
   const seal = SEAL_LEVEL_IDS.includes(String(level.id));
   if (!orders && !scouts && !seal) return null;
-  return { worldNum, orders, scouts, seal };
+  const cards = orders || scouts ? (CARDS_PER_LEVEL[worldNum] ?? 6) : 0;
+  return { worldNum, orders, scouts, seal, cards };
 }
 
 /**
- * Which extra card the gap before wave `waveNum` gets (one card a gap at most, never before Wave 1).
- * Levels with scout reports: scout report before even waves (2, 4, 6, ...), battle order before odd
- * waves (3, 5, 7, ...). Levels with battle orders only: a battle order before every wave from Wave 2.
+ * Which card the gap before wave `waveNum` gets. `waveCount` is the level's planned wave count for the
+ * difficulty being run (the larger of its wave list and minWaves), so the gaps are before Waves 2 to
+ * waveCount (G gaps). N cards (capped at G) are spread evenly with the early gaps left free first:
+ * gap g (1-based) gets card number floor(g*N/G) when that is more than floor((g-1)*N/G).
+ * For G = 6: N = 3 gives Waves 3, 5, 7; N = 4 gives 3, 4, 6, 7; N = 5 gives 3 to 7; N = 6 gives 2 to 7.
+ * Nothing before Wave 1, and nothing in waves past waveCount (a level that runs long while its locks
+ * fill gets no more cards). Levels with scout reports: cards take turns scout report, battle order,
+ * starting with a scout report. Levels without scout reports: every card is a battle order.
  */
-export function getGapExtra(rule: ReadingExtrasRule, waveNum: number): 'order' | 'scout' | null {
-  if (waveNum < 2) return null;
-  if (rule.scouts) return waveNum % 2 === 0 ? 'scout' : rule.orders ? 'order' : null;
+export function getGapExtra(
+  rule: ReadingExtrasRule,
+  waveNum: number,
+  waveCount: number
+): 'order' | 'scout' | null {
+  const gaps = waveCount - 1;
+  const g = waveNum - 1;
+  if (gaps < 1 || g < 1 || g > gaps) return null;
+  const n = Math.min(rule.cards, gaps);
+  const card = Math.floor((g * n) / gaps);
+  if (card <= Math.floor(((g - 1) * n) / gaps)) return null;
+  if (rule.scouts) return card % 2 === 1 ? 'scout' : rule.orders ? 'order' : null;
   return rule.orders ? 'order' : null;
 }
