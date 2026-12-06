@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Sonnet): Studio check against the IT proposal
+
+- Mr. Scott ran this session.
+- Pulled the Studio read only (7c7dc69) and read the code. Findings are in `docs/IT-PROPOSAL.md`: mic is off until a speak tap; four addresses on the live site; Copy Teacher Note is present on the results screen and in Settings.
+- Open: Chrome's backup speech engine may need a Google address not on the IT list. The text of the proposal, dashboard plan and school sign-in option was not available, so those sections are empty placeholders.
+- No Studio files changed. Not played in a browser this session.
+
+---
+
 ## December 6, 2026 (Fable): Test 53, S-103 tested
 
 - Mr. Scott ran this session.
