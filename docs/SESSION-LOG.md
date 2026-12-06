@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 6, 2026 (Opus): mic test page rebuilt from Studio 82d82d1
+
+- Mr. Scott ran this session.
+- Rebuilt mic-test.html from Studio 82d82d1. It now has 15 levels, with The Silver Crown (W3-L5, 85 words and runes) added. It loads clean at 1093 x 614 (only the expected offline errors).
+- Mr. Scott tests the words not tried yet with Show: Not tried yet. Earlier tries are remembered only in the browser he used before.
+
+---
+
 ## December 6, 2026 (late): Six jobs handed out by model; prewritten code arrangement
 
 - Mr. Scott ran this session. He was out of AI Studio time and asked what could be made ready, then asked Claude to hand the work to the right models and do it all.
