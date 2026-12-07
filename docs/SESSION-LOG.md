@@ -4,10 +4,53 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
-## December 7, 2026: Test 61, S-112 and S-113 copy check
+## December 7, 2026 (Opus): Test 62, S-112 and S-113 synced
 
-- Mr. Scott ran this session (same chat as the Dec 6 late entry). He synced S-112 and S-113 (Studio 56466e2). Claude pulled the Studio read only and compared the six code files with studio-code: identical. Marked S-112 and S-113 tested and S-124 ready. Gave him the remaining run order: S-123, S-119, S-120 (Sync now), S-121, S-122, S-124.
-- Not done: lint, build and browser runs were not repeated on 56466e2 (same code as tested Dec 6).
+- Mr. Scott ran this session. He asked Claude to test what he synced (S-112, S-113, S-123, S-119 to S-122).
+- GitHub had one new commit, 56466e2, with S-112 and S-113 only. S-123 and S-119 to S-122 were not there, so they were not tested.
+- S-112 and S-113 passed (Test 62): six files byte for byte equal to studio-code, lint and build pass, the three Power Plan hashes match the one-worker results, Stop, Close and Resume clean, keep-awake and save warning work, regular Balance Lab runs, golden plans 0 of 120 moved, Level 1 fine at both sizes.
+- S-124's sim.ts patch still applies cleanly to 56466e2; S-124 moved from hold to ready. Prompt statuses, CHECKLIST and STATUS updated.
+- Not done: real wake lock and screen dimming cannot be seen headless; Mr. Scott checks those by hand.
+
+---
+
+## December 7, 2026: Spanish supports review (research and audit)
+
+- Mr. Scott ran this session. He asked for a deep dive on supports for emergent bilingual students and whether what is built is good.
+- Four research passes: an audit of the Spanish supports in Studio 82d82d1 (code reading only), the reading research, speech check fairness, and how other programs and Texas rules handle supports. Notes in `research_notes/Emergent bilingual supports review/`; report in `reports/Emergent bilingual supports review.md`.
+- Found: most built supports match the research and the screening test manuals. Three gaps: no Spanish speaker review; about 12 of 313 Spanish meanings have a recorded clip and the rest use the device's computer voice; the tap check was designed and never built. Also wrong cognate tags, English-only miss feedback, all five switches off with nothing asking, no cover for dropped final consonants in the voice fit.
+- CHECKLIST and STATUS updated. No prompts written: five questions for Mr. Scott come first (reviewer, Chromebook Spanish voice, student mix, Texas, how supports turn on).
+- Later the same session, Mr. Scott answered: a Spanish teacher will help; no Chromebook yet; students are a blend of all three kinds; the school is in Texas; the student controls the supports. Recorded in DESIGN.md section 8, AI-STUDIO.md and CHECKLIST. Built a review sheet for the Spanish teacher (`docs/spanish-review/Spanish review sheet.xlsx`: 313 meanings, 51 sound tips, 115 captions pulled from Studio 82d82d1 by `tools/spanish-review/`). Left out: story scene captions (cutscenes are paused) and about ten short lines written inside screen code.
+- Not done: most web pages could not be opened, so research findings come from search summaries and quotes are unchecked; nothing was played or heard; the Spanish quality flags are Claude's reading.
+
+---
+
+## December 7, 2026 (Opus): Azure speech check limits
+
+- Mr. Scott ran this session. He asked for the current limits on the Azure speech check after Test 61's busy answers.
+- Found (Microsoft's quotas page, through search; the page itself could not be opened from Claude's computer): Free F0 allows 1 real-time speech check at a time and cannot be raised. Standard S0 allows 100 at a time and can be raised. Third-party price lists give about $1.00 an audio hour plus about $0.30 for pronunciation assessment.
+- Recorded in DESIGN.md (Azure limits), CHECKLIST (item checked, new decision item for Mr. Scott), STATUS.
+- Not done: prices not confirmed on Microsoft's own page; Test 61's exact cause (overlap or used-up free hours) not confirmed. The Azure portal's Metrics page shows which.
+
+---
+
+## December 6, 2026 (Opus): Test 61, Mr. Scott's mic test on 82d82d1; S-125 written
+
+- Mr. Scott ran this session. He attached his mic test download from the rebuilt page (294 tries on 82d82d1, many blends) and said the older-build tries in the file are mostly fixed already.
+- Replayed every try through the game's scoreAzureWord (matched the game every time). The game was wrong on 32 marked tries plus one unmarked jetch. Causes and ranking in Test 61. Saved the file as mic-fixtures/2026-12-06.json.
+- Claude's speech calls (DESIGN.md section 18): first consonant swap limit 45 (was 60); ch, sh and tch pass when Azure's own first guess is right at 90 or more; x misses when its k is missing; veng and freng tap only. Kept as decided: the vowel-after-j exemption (jab/job, jitch) and s equal to z (zess/sess). Tried and dropped: making the j exemption need the right vowel in the top two (broke correct "jut") and the vowel swap check for runes (no effect on the data).
+- Wrote S-125 with prewritten code (studio-code/S-125). On a scratch copy of 82d82d1: 454 to 462 right of 483 marked tries; older fixtures identical in three modes; 92 start-blend readings unchanged; lint and build pass; applies after every waiting prompt.
+- New tools: mic_eval.mts (scores all marked tries), s125_speech.mts (37 cases, 0 problems).
+- Found: Azure returned 429 for over a minute at about 5 tries a minute, and the page fell back to Chrome, which cannot judge runes. Added a CHECKLIST item to check the Azure plan before a full class uses speak mode.
+- Not done: nothing heard; the speech worker cannot be reached from Claude's computer.
+
+---
+
+## December 6, 2026 (Opus): mic test page rebuilt from Studio 82d82d1
+
+- Mr. Scott ran this session.
+- Rebuilt mic-test.html from Studio 82d82d1. It now has 15 levels, with The Silver Crown (W3-L5, 85 words and runes) added. It loads clean at 1093 x 614 (only the expected offline errors).
+- Mr. Scott tests the words not tried yet with Show: Not tried yet. Earlier tries are remembered only in the browser he used before.
 
 ---
 

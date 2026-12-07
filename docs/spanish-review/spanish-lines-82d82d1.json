@@ -1,0 +1,3131 @@
+{
+ "words": [
+  {
+   "word": "map",
+   "level": "Thornwood Edge",
+   "es": "mapa",
+   "enDef": "A drawing showing roads, places, or land.",
+   "cognate": true
+  },
+  {
+   "word": "zap",
+   "level": "Thornwood Edge",
+   "es": "descarga",
+   "enDef": "A sudden quick burst of electric energy.",
+   "cognate": false
+  },
+  {
+   "word": "gas",
+   "level": "Thornwood Edge",
+   "es": "gas / gasolina",
+   "enDef": "Air-like matter, or fuel for a car.",
+   "cognate": true
+  },
+  {
+   "word": "lab",
+   "level": "Thornwood Edge",
+   "es": "laboratorio",
+   "enDef": "A room equipped for science experiments.",
+   "cognate": true
+  },
+  {
+   "word": "cab",
+   "level": "Thornwood Edge",
+   "es": "taxi",
+   "enDef": "A car you pay to drive you somewhere.",
+   "cognate": false
+  },
+  {
+   "word": "jab",
+   "level": "Thornwood Edge",
+   "es": "golpe rápido",
+   "enDef": "A quick, sharp poke or punch.",
+   "cognate": false
+  },
+  {
+   "word": "tag",
+   "level": "Thornwood Edge",
+   "es": "etiqueta",
+   "enDef": "A small label attached to an item.",
+   "cognate": false
+  },
+  {
+   "word": "fan",
+   "level": "Thornwood Edge",
+   "es": "ventilador / aficionado",
+   "enDef": "A machine that blows air, or a loyal supporter.",
+   "cognate": false
+  },
+  {
+   "word": "hit",
+   "level": "Thornwood Edge",
+   "es": "golpear",
+   "enDef": "To strike something with force.",
+   "cognate": false
+  },
+  {
+   "word": "rip",
+   "level": "Thornwood Edge",
+   "es": "rasgar",
+   "enDef": "To tear paper or cloth apart quickly.",
+   "cognate": false
+  },
+  {
+   "word": "dig",
+   "level": "Thornwood Edge",
+   "es": "cavar",
+   "enDef": "To break up and move dirt or earth.",
+   "cognate": false
+  },
+  {
+   "word": "zip",
+   "level": "Thornwood Edge",
+   "es": "cierre / pasar rápido",
+   "enDef": "To close a zipper, or move very quickly.",
+   "cognate": false
+  },
+  {
+   "word": "fit",
+   "level": "Thornwood Edge",
+   "es": "en forma / quedar bien",
+   "enDef": "Healthy and strong, or the right size.",
+   "cognate": false
+  },
+  {
+   "word": "win",
+   "level": "Thornwood Edge",
+   "es": "ganar",
+   "enDef": "To succeed or come out ahead in a contest.",
+   "cognate": false
+  },
+  {
+   "word": "pin",
+   "level": "Thornwood Edge",
+   "es": "alfiler",
+   "enDef": "A thin pointed metal fastener.",
+   "cognate": false
+  },
+  {
+   "word": "mix",
+   "level": "Thornwood Edge",
+   "es": "mezclar",
+   "enDef": "To combine two or more things together.",
+   "cognate": false
+  },
+  {
+   "word": "cob",
+   "level": "Bramble Crossing",
+   "es": "mazorca",
+   "enDef": "The center core of an ear of corn.",
+   "cognate": false
+  },
+  {
+   "word": "pod",
+   "level": "Bramble Crossing",
+   "es": "vaina / cápsula",
+   "enDef": "A seed case like a pea pod, or a small capsule.",
+   "cognate": false
+  },
+  {
+   "word": "box",
+   "level": "Bramble Crossing",
+   "es": "caja",
+   "enDef": "A square container for holding things.",
+   "cognate": false
+  },
+  {
+   "word": "fog",
+   "level": "Bramble Crossing",
+   "es": "niebla",
+   "enDef": "Thick low clouds near the ground.",
+   "cognate": false
+  },
+  {
+   "word": "hot",
+   "level": "Bramble Crossing",
+   "es": "caliente",
+   "enDef": "Having a high temperature.",
+   "cognate": false
+  },
+  {
+   "word": "job",
+   "level": "Bramble Crossing",
+   "es": "trabajo",
+   "enDef": "Work you do to earn pay, or a specific task.",
+   "cognate": false
+  },
+  {
+   "word": "log",
+   "level": "Bramble Crossing",
+   "es": "tronco / registro",
+   "enDef": "A thick cut piece of tree trunk, or a written record.",
+   "cognate": false
+  },
+  {
+   "word": "top",
+   "level": "Bramble Crossing",
+   "es": "cima / parte superior",
+   "enDef": "The highest point or upper surface.",
+   "cognate": false
+  },
+  {
+   "word": "cub",
+   "level": "Bramble Crossing",
+   "es": "cachorro",
+   "enDef": "A young bear, lion, or wolf.",
+   "cognate": false
+  },
+  {
+   "word": "dug",
+   "level": "Bramble Crossing",
+   "es": "cavó",
+   "enDef": "Past tense of dig (made a hole in the ground).",
+   "cognate": false
+  },
+  {
+   "word": "fun",
+   "level": "Bramble Crossing",
+   "es": "diversión",
+   "enDef": "Something enjoyable or entertaining.",
+   "cognate": false
+  },
+  {
+   "word": "hut",
+   "level": "Bramble Crossing",
+   "es": "cabaña",
+   "enDef": "A small, simple shelter or cabin.",
+   "cognate": false
+  },
+  {
+   "word": "jut",
+   "level": "Bramble Crossing",
+   "es": "sobresalir",
+   "enDef": "To stick out past an edge.",
+   "cognate": false
+  },
+  {
+   "word": "pun",
+   "level": "Bramble Crossing",
+   "es": "juego de palabras",
+   "enDef": "A joke that plays on words sounding alike.",
+   "cognate": false
+  },
+  {
+   "word": "sun",
+   "level": "Bramble Crossing",
+   "es": "sol",
+   "enDef": "The bright star that gives Earth light and heat.",
+   "cognate": false
+  },
+  {
+   "word": "tug",
+   "level": "Bramble Crossing",
+   "es": "tirar / jalar",
+   "enDef": "To pull hard on something.",
+   "cognate": false
+  },
+  {
+   "word": "jet",
+   "level": "Hollow Bridge",
+   "es": "avión de reacción",
+   "enDef": "A fast aircraft powered by jet engines.",
+   "cognate": false
+  },
+  {
+   "word": "net",
+   "level": "Hollow Bridge",
+   "es": "red",
+   "enDef": "Woven mesh used to catch fish or stop a ball.",
+   "cognate": false
+  },
+  {
+   "word": "vet",
+   "level": "Hollow Bridge",
+   "es": "veterinario",
+   "enDef": "A doctor who treats sick or injured animals.",
+   "cognate": false
+  },
+  {
+   "word": "web",
+   "level": "Hollow Bridge",
+   "es": "telaraña / red",
+   "enDef": "A net spun by a spider, or an interconnected network.",
+   "cognate": false
+  },
+  {
+   "word": "bed",
+   "level": "Hollow Bridge",
+   "es": "cama",
+   "enDef": "",
+   "cognate": false
+  },
+  {
+   "word": "peg",
+   "level": "Hollow Bridge",
+   "es": "clavija",
+   "enDef": "A short pin or hook used to hold or hang things.",
+   "cognate": false
+  },
+  {
+   "word": "fed",
+   "level": "Hollow Bridge",
+   "es": "alimentó",
+   "enDef": "Past tense of feed (gave food to).",
+   "cognate": false
+  },
+  {
+   "word": "red",
+   "level": "Hollow Bridge",
+   "es": "rojo",
+   "enDef": "The bright color of fire or ripe apples.",
+   "cognate": false
+  },
+  {
+   "word": "leg",
+   "level": "Hollow Bridge",
+   "es": "pierna",
+   "enDef": "",
+   "cognate": false
+  },
+  {
+   "word": "set",
+   "level": "Hollow Bridge",
+   "es": "poner",
+   "enDef": "",
+   "cognate": false
+  },
+  {
+   "word": "beg",
+   "level": "Hollow Bridge",
+   "es": "rogar",
+   "enDef": "",
+   "cognate": false
+  },
+  {
+   "word": "let",
+   "level": "Hollow Bridge",
+   "es": "dejar",
+   "enDef": "",
+   "cognate": false
+  },
+  {
+   "word": "pen",
+   "level": "Sunless Ruins",
+   "es": "pluma / bolígrafo",
+   "enDef": "A tool that writes with ink.",
+   "cognate": false
+  },
+  {
+   "word": "pad",
+   "level": "Thornking's Heart",
+   "es": "almohadilla / plataforma",
+   "enDef": "A soft cushion, notepad, or flat stone base.",
+   "cognate": false
+  },
+  {
+   "word": "hat",
+   "level": "Thornking's Heart",
+   "es": "sombrero / gorra",
+   "enDef": "Something you wear on your head.",
+   "cognate": false
+  },
+  {
+   "word": "hem",
+   "level": "Thornking's Heart",
+   "es": "dobladillo",
+   "enDef": "The folded and stitched edge of cloth.",
+   "cognate": false
+  },
+  {
+   "word": "den",
+   "level": "Thornking's Heart",
+   "es": "guarida",
+   "enDef": "A wild animal home, or a cozy room.",
+   "cognate": false
+  },
+  {
+   "word": "fin",
+   "level": "Thornking's Heart",
+   "es": "aleta",
+   "enDef": "A flat wing-like part on a fish or shark.",
+   "cognate": false
+  },
+  {
+   "word": "rod",
+   "level": "Thornking's Heart",
+   "es": "vara / caña",
+   "enDef": "A thin straight bar of metal or wood.",
+   "cognate": false
+  },
+  {
+   "word": "mop",
+   "level": "Thornking's Heart",
+   "es": "trapeador",
+   "enDef": "A long-handled tool used to wash floors.",
+   "cognate": false
+  },
+  {
+   "word": "dot",
+   "level": "Thornking's Heart",
+   "es": "punto",
+   "enDef": "A tiny round mark or spot.",
+   "cognate": false
+  },
+  {
+   "word": "mug",
+   "level": "Thornking's Heart",
+   "es": "taza",
+   "enDef": "A heavy cup with a handle for hot drinks.",
+   "cognate": false
+  },
+  {
+   "word": "tub",
+   "level": "Thornking's Heart",
+   "es": "tina / bañera",
+   "enDef": "A wide container for washing or holding water.",
+   "cognate": false
+  },
+  {
+   "word": "bus",
+   "level": "Thornking's Heart",
+   "es": "autobús",
+   "enDef": "A large vehicle that carries many passengers.",
+   "cognate": true
+  },
+  {
+   "word": "cut",
+   "level": "Thornking's Heart",
+   "es": "cortar",
+   "enDef": "To slice or divide with a blade or scissors.",
+   "cognate": false
+  },
+  {
+   "word": "ship",
+   "level": "Ashgate Outpost",
+   "es": "barco / nave",
+   "enDef": "A large vessel that travels across water or space.",
+   "cognate": false
+  },
+  {
+   "word": "shop",
+   "level": "Ashgate Outpost",
+   "es": "tienda / taller",
+   "enDef": "A store or workshop where things are sold or fixed.",
+   "cognate": false
+  },
+  {
+   "word": "shut",
+   "level": "Ashgate Outpost",
+   "es": "cerrar",
+   "enDef": "To close a door, lid, or gate tightly.",
+   "cognate": false
+  },
+  {
+   "word": "shed",
+   "level": "Ashgate Outpost",
+   "es": "cobertizo",
+   "enDef": "A small outdoor building used for storing tools.",
+   "cognate": false
+  },
+  {
+   "word": "shot",
+   "level": "Ashgate Outpost",
+   "es": "tiro / disparo",
+   "enDef": "A launched throw, arrow, or camera photo.",
+   "cognate": false
+  },
+  {
+   "word": "shin",
+   "level": "Ashgate Outpost",
+   "es": "espinilla",
+   "enDef": "The front part of your leg below the knee.",
+   "cognate": false
+  },
+  {
+   "word": "cash",
+   "level": "Ashgate Outpost",
+   "es": "efectivo",
+   "enDef": "Paper money and coins.",
+   "cognate": false
+  },
+  {
+   "word": "dish",
+   "level": "Ashgate Outpost",
+   "es": "plato",
+   "enDef": "A plate or bowl used to serve food.",
+   "cognate": false
+  },
+  {
+   "word": "rush",
+   "level": "Ashgate Outpost",
+   "es": "prisa / correr",
+   "enDef": "To move very fast with urgency.",
+   "cognate": false
+  },
+  {
+   "word": "mash",
+   "level": "Ashgate Outpost",
+   "es": "machacar",
+   "enDef": "To crush soft food into a smooth mix.",
+   "cognate": false
+  },
+  {
+   "word": "chip",
+   "level": "Ashgate Outpost",
+   "es": "ficha / astilla",
+   "enDef": "A small broken piece, or a crunchy snack.",
+   "cognate": false
+  },
+  {
+   "word": "chop",
+   "level": "Ashgate Outpost",
+   "es": "cortar / picar",
+   "enDef": "To cut something into pieces with a quick stroke.",
+   "cognate": false
+  },
+  {
+   "word": "chat",
+   "level": "Ashgate Outpost",
+   "es": "charlar",
+   "enDef": "To talk in a friendly, casual way.",
+   "cognate": false
+  },
+  {
+   "word": "chin",
+   "level": "Ashgate Outpost",
+   "es": "barbilla",
+   "enDef": "The bottom front part of your face below your mouth.",
+   "cognate": false
+  },
+  {
+   "word": "chug",
+   "level": "Ashgate Outpost",
+   "es": "avanzar fuerte / tragar",
+   "enDef": "To move steadily like an engine, or drink quickly.",
+   "cognate": false
+  },
+  {
+   "word": "chap",
+   "level": "Ashgate Outpost",
+   "es": "tipo / muchacho",
+   "enDef": "A casual word for a guy or fellow.",
+   "cognate": false
+  },
+  {
+   "word": "chum",
+   "level": "Ashgate Outpost",
+   "es": "amigo / compañero",
+   "enDef": "A close friend or buddy.",
+   "cognate": false
+  },
+  {
+   "word": "much",
+   "level": "Ashgate Outpost",
+   "es": "mucho",
+   "enDef": "A large amount of something.",
+   "cognate": true
+  },
+  {
+   "word": "rich",
+   "level": "Ashgate Outpost",
+   "es": "rico",
+   "enDef": "Having lots of wealth, or full of deep flavor.",
+   "cognate": true
+  },
+  {
+   "word": "such",
+   "level": "Ashgate Outpost",
+   "es": "tal / tan",
+   "enDef": "Of that same kind or degree.",
+   "cognate": false
+  },
+  {
+   "word": "thin",
+   "level": "Smelter Causeway",
+   "es": "delgado",
+   "enDef": "Narrow or slim, with little thickness.",
+   "cognate": false
+  },
+  {
+   "word": "path",
+   "level": "Smelter Causeway",
+   "es": "sendero / camino",
+   "enDef": "A track or road built for walking or travel.",
+   "cognate": false
+  },
+  {
+   "word": "bath",
+   "level": "Smelter Causeway",
+   "es": "baño",
+   "enDef": "A wash in a tub of warm water.",
+   "cognate": false
+  },
+  {
+   "word": "math",
+   "level": "Smelter Causeway",
+   "es": "matemáticas",
+   "enDef": "The study of numbers, patterns, and problem solving.",
+   "cognate": false
+  },
+  {
+   "word": "moth",
+   "level": "Smelter Causeway",
+   "es": "polilla",
+   "enDef": "A night-flying insect drawn toward bright lights.",
+   "cognate": false
+  },
+  {
+   "word": "with",
+   "level": "Smelter Causeway",
+   "es": "con",
+   "enDef": "Together beside someone or using a tool.",
+   "cognate": false
+  },
+  {
+   "word": "that",
+   "level": "Smelter Causeway",
+   "es": "ese / esa",
+   "enDef": "Points to a specific person or object over there.",
+   "cognate": false
+  },
+  {
+   "word": "then",
+   "level": "Smelter Causeway",
+   "es": "entonces / luego",
+   "enDef": "At that time, or what happens next.",
+   "cognate": false
+  },
+  {
+   "word": "whip",
+   "level": "Smelter Causeway",
+   "es": "látigo / batir",
+   "enDef": "A flexible cord that snaps fast, or to stir quickly.",
+   "cognate": false
+  },
+  {
+   "word": "when",
+   "level": "Smelter Causeway",
+   "es": "cuándo",
+   "enDef": "Asks or tells the time something happens.",
+   "cognate": false
+  },
+  {
+   "word": "whiz",
+   "level": "Smelter Causeway",
+   "es": "genio / pasar zumbando",
+   "enDef": "Someone very skilled at a task, or to zip past fast.",
+   "cognate": false
+  },
+  {
+   "word": "whim",
+   "level": "Smelter Causeway",
+   "es": "capricho",
+   "enDef": "A sudden urge or playful idea.",
+   "cognate": false
+  },
+  {
+   "word": "wham",
+   "level": "Smelter Causeway",
+   "es": "golpe fuerte",
+   "enDef": "A sudden, loud crash or heavy impact.",
+   "cognate": false
+  },
+  {
+   "word": "which",
+   "level": "Smelter Causeway",
+   "es": "cuál",
+   "enDef": "Asks you to choose from a group of options.",
+   "cognate": false
+  },
+  {
+   "word": "lock",
+   "level": "Smelter Causeway",
+   "es": "cerradura / bloquear",
+   "enDef": "A metal fastener that keeps a door or gate shut.",
+   "cognate": false
+  },
+  {
+   "word": "rock",
+   "level": "Smelter Causeway",
+   "es": "roca / piedra",
+   "enDef": "A solid chunk of stone from the earth.",
+   "cognate": true
+  },
+  {
+   "word": "dock",
+   "level": "Smelter Causeway",
+   "es": "muelle",
+   "enDef": "A wooden or stone platform where boats tie up.",
+   "cognate": false
+  },
+  {
+   "word": "back",
+   "level": "Smelter Causeway",
+   "es": "espalda / atrás",
+   "enDef": "The rear side of something, or returning where you came from.",
+   "cognate": false
+  },
+  {
+   "word": "deck",
+   "level": "Smelter Causeway",
+   "es": "cubierta / mazo",
+   "enDef": "The flat floor of a ship, or a full set of playing cards.",
+   "cognate": false
+  },
+  {
+   "word": "kick",
+   "level": "Smelter Causeway",
+   "es": "patear / patada",
+   "enDef": "To strike something strongly with your foot.",
+   "cognate": false
+  },
+  {
+   "word": "luck",
+   "level": "Smelter Causeway",
+   "es": "suerte",
+   "enDef": "Good fortune that happens by chance.",
+   "cognate": false
+  },
+  {
+   "word": "pack",
+   "level": "Smelter Causeway",
+   "es": "paquete / mochila",
+   "enDef": "A bundle of items, or a bag carried on your back.",
+   "cognate": true
+  },
+  {
+   "word": "black",
+   "level": "Ironrift Crossing",
+   "es": "negro",
+   "enDef": "The darkest color, like coal or night.",
+   "cognate": false
+  },
+  {
+   "word": "block",
+   "level": "Ironrift Crossing",
+   "es": "bloque / bloquear",
+   "enDef": "A solid square piece, or to stop something from getting past.",
+   "cognate": true
+  },
+  {
+   "word": "blip",
+   "level": "Ironrift Crossing",
+   "es": "punto en el radar / breve señal",
+   "enDef": "A quick small dot on a screen or a brief sudden change.",
+   "cognate": false
+  },
+  {
+   "word": "blob",
+   "level": "Ironrift Crossing",
+   "es": "gota espesa / masa",
+   "enDef": "A soft, thick drop or shapeless lump of something.",
+   "cognate": false
+  },
+  {
+   "word": "blot",
+   "level": "Ironrift Crossing",
+   "es": "mancha / secar a toques",
+   "enDef": "A dark spot of ink or liquid, or to dab liquid away.",
+   "cognate": false
+  },
+  {
+   "word": "blush",
+   "level": "Ironrift Crossing",
+   "es": "sonrojarse",
+   "enDef": "To turn pink or red in the face from shyness or heat.",
+   "cognate": false
+  },
+  {
+   "word": "clap",
+   "level": "Ironrift Crossing",
+   "es": "aplaudir",
+   "enDef": "To strike your hands together to make a sharp sound.",
+   "cognate": false
+  },
+  {
+   "word": "clip",
+   "level": "Ironrift Crossing",
+   "es": "clip / sujetador",
+   "enDef": "A small fastener that holds things together, or a short video segment.",
+   "cognate": true
+  },
+  {
+   "word": "clock",
+   "level": "Ironrift Crossing",
+   "es": "reloj",
+   "enDef": "A device that shows the time of day.",
+   "cognate": false
+  },
+  {
+   "word": "club",
+   "level": "Ironrift Crossing",
+   "es": "club / garrote",
+   "enDef": "A group of people who meet for an activity, or a heavy stick.",
+   "cognate": true
+  },
+  {
+   "word": "clam",
+   "level": "Ironrift Crossing",
+   "es": "almeja",
+   "enDef": "A sea creature that lives inside a two-part shell.",
+   "cognate": false
+  },
+  {
+   "word": "clog",
+   "level": "Ironrift Crossing",
+   "es": "atascar / tapar",
+   "enDef": "To block a pipe or path so nothing flows through.",
+   "cognate": false
+  },
+  {
+   "word": "frog",
+   "level": "Ironrift Crossing",
+   "es": "rana",
+   "enDef": "A small jumping creature that lives near water.",
+   "cognate": false
+  },
+  {
+   "word": "fresh",
+   "level": "Ironrift Crossing",
+   "es": "fresco / nuevo",
+   "enDef": "Clean, cool, or newly made.",
+   "cognate": true
+  },
+  {
+   "word": "fret",
+   "level": "Ironrift Crossing",
+   "es": "preocuparse / traste",
+   "enDef": "To feel worried and tense, or a metal bar on a guitar neck.",
+   "cognate": false
+  },
+  {
+   "word": "frock",
+   "level": "Ironrift Crossing",
+   "es": "túnica / vestido",
+   "enDef": "A long loose robe or dress.",
+   "cognate": false
+  },
+  {
+   "word": "grab",
+   "level": "Ironrift Crossing",
+   "es": "agarrar",
+   "enDef": "To take hold of something quickly and firmly.",
+   "cognate": false
+  },
+  {
+   "word": "grin",
+   "level": "Ironrift Crossing",
+   "es": "sonrisa amplia",
+   "enDef": "A wide, confident smile.",
+   "cognate": false
+  },
+  {
+   "word": "grip",
+   "level": "Ironrift Crossing",
+   "es": "agarre / sujetar firme",
+   "enDef": "A tight hold on something so it does not slip.",
+   "cognate": false
+  },
+  {
+   "word": "grit",
+   "level": "Ironrift Crossing",
+   "es": "determinación / arenilla",
+   "enDef": "Tough courage and persistence, or tiny grains of stone.",
+   "cognate": false
+  },
+  {
+   "word": "grub",
+   "level": "Ironrift Crossing",
+   "es": "larva / comida",
+   "enDef": "A small insect larva, or casual slang for food.",
+   "cognate": false
+  },
+  {
+   "word": "grid",
+   "level": "Ironrift Crossing",
+   "es": "red / cuadrícula",
+   "enDef": "A network of crossing lines or power stations.",
+   "cognate": false
+  },
+  {
+   "word": "spin",
+   "level": "Crucible Bastion",
+   "es": "girar",
+   "enDef": "To turn around fast in circles.",
+   "cognate": false
+  },
+  {
+   "word": "spot",
+   "level": "Crucible Bastion",
+   "es": "punto / lugar",
+   "enDef": "A small round mark, a specific place, or to notice something.",
+   "cognate": false
+  },
+  {
+   "word": "spun",
+   "level": "Crucible Bastion",
+   "es": "giró / hiló",
+   "enDef": "Past tense of spin (turned rapidly or twisted fibers into thread).",
+   "cognate": false
+  },
+  {
+   "word": "spit",
+   "level": "Crucible Bastion",
+   "es": "escupir",
+   "enDef": "To force liquid or sparks quickly out of the mouth or a nozzle.",
+   "cognate": false
+  },
+  {
+   "word": "span",
+   "level": "Crucible Bastion",
+   "es": "tramo / alcance",
+   "enDef": "The full distance from one end of a bridge or time period to the other.",
+   "cognate": false
+  },
+  {
+   "word": "sped",
+   "level": "Crucible Bastion",
+   "es": "aceleró / corrió rápido",
+   "enDef": "Past tense of speed (moved very quickly).",
+   "cognate": false
+  },
+  {
+   "word": "stop",
+   "level": "Crucible Bastion",
+   "es": "parar / alto",
+   "enDef": "To come to a complete halt and stay still.",
+   "cognate": false
+  },
+  {
+   "word": "step",
+   "level": "Crucible Bastion",
+   "es": "paso / escalón",
+   "enDef": "One movement of your foot when walking, or a flat stair.",
+   "cognate": false
+  },
+  {
+   "word": "stem",
+   "level": "Crucible Bastion",
+   "es": "tallo",
+   "enDef": "The main upright stalk that supports a plant or flower.",
+   "cognate": false
+  },
+  {
+   "word": "stun",
+   "level": "Crucible Bastion",
+   "es": "aturdir",
+   "enDef": "To shock or freeze someone in place for a brief moment.",
+   "cognate": false
+  },
+  {
+   "word": "stag",
+   "level": "Crucible Bastion",
+   "es": "ciervo macho",
+   "enDef": "An adult male deer with branching antlers.",
+   "cognate": false
+  },
+  {
+   "word": "stub",
+   "level": "Crucible Bastion",
+   "es": "trozo / talón de boleto",
+   "enDef": "A short leftover end of a pencil or ticket.",
+   "cognate": false
+  },
+  {
+   "word": "hand",
+   "level": "Crucible Bastion",
+   "es": "mano",
+   "enDef": "The end of your arm with fingers and a thumb.",
+   "cognate": false
+  },
+  {
+   "word": "sand",
+   "level": "Crucible Bastion",
+   "es": "arena",
+   "enDef": "Tiny loose grains of rock found on beaches and deserts.",
+   "cognate": false
+  },
+  {
+   "word": "land",
+   "level": "Crucible Bastion",
+   "es": "tierra / aterrizar",
+   "enDef": "Solid ground, or to come down safely from the air.",
+   "cognate": false
+  },
+  {
+   "word": "band",
+   "level": "Crucible Bastion",
+   "es": "banda / cinta",
+   "enDef": "A musical group, or a flat strip wrapped around something.",
+   "cognate": true
+  },
+  {
+   "word": "bend",
+   "level": "Crucible Bastion",
+   "es": "doblar",
+   "enDef": "To curve or fold something out of a straight shape.",
+   "cognate": false
+  },
+  {
+   "word": "send",
+   "level": "Crucible Bastion",
+   "es": "enviar",
+   "enDef": "To make a message, item, or unit go somewhere.",
+   "cognate": false
+  },
+  {
+   "word": "camp",
+   "level": "Crucible Bastion",
+   "es": "campamento",
+   "enDef": "An outdoor base with tents or cabins.",
+   "cognate": true
+  },
+  {
+   "word": "lamp",
+   "level": "Crucible Bastion",
+   "es": "lámpara",
+   "enDef": "A device that gives off steady light.",
+   "cognate": true
+  },
+  {
+   "word": "jump",
+   "level": "Crucible Bastion",
+   "es": "saltar",
+   "enDef": "To push off the ground into the air with your legs.",
+   "cognate": false
+  },
+  {
+   "word": "bump",
+   "level": "Crucible Bastion",
+   "es": "golpe / bache",
+   "enDef": "A light knock against something, or a raised spot on a road.",
+   "cognate": false
+  },
+  {
+   "word": "pump",
+   "level": "Crucible Bastion",
+   "es": "bomba / bombear",
+   "enDef": "A machine that pushes water, air, or fuel through pipes.",
+   "cognate": false
+  },
+  {
+   "word": "ramp",
+   "level": "Crucible Bastion",
+   "es": "rampa",
+   "enDef": "A sloped surface linking a lower level to a higher one.",
+   "cognate": true
+  },
+  {
+   "word": "this",
+   "level": "The Furnace Core",
+   "es": "esto / este",
+   "enDef": "Points to a specific person or object right here.",
+   "cognate": false
+  },
+  {
+   "word": "blast",
+   "level": "The Furnace Core",
+   "es": "explosión / ráfaga",
+   "enDef": "A sudden strong burst of air, sound, or energy.",
+   "cognate": false
+  },
+  {
+   "word": "blend",
+   "level": "The Furnace Core",
+   "es": "mezclar / combinar",
+   "enDef": "To mix two or more sounds or things smoothly together.",
+   "cognate": false
+  },
+  {
+   "word": "cake",
+   "level": "Dawnbreak Terrace",
+   "es": "pastel",
+   "enDef": "A sweet baked dessert often served at celebrations.",
+   "cognate": false
+  },
+  {
+   "word": "make",
+   "level": "Dawnbreak Terrace",
+   "es": "hacer / crear",
+   "enDef": "To build, create, or put something together.",
+   "cognate": false
+  },
+  {
+   "word": "lake",
+   "level": "Dawnbreak Terrace",
+   "es": "lago",
+   "enDef": "A large body of fresh water surrounded by land.",
+   "cognate": false
+  },
+  {
+   "word": "tape",
+   "level": "Dawnbreak Terrace",
+   "es": "cinta adhesiva",
+   "enDef": "A sticky strip used to hold paper or boxes together.",
+   "cognate": false
+  },
+  {
+   "word": "cape",
+   "level": "Dawnbreak Terrace",
+   "es": "capa",
+   "enDef": "A sleeveless cloak worn over the shoulders.",
+   "cognate": true
+  },
+  {
+   "word": "gate",
+   "level": "Dawnbreak Terrace",
+   "es": "portón / puerta",
+   "enDef": "A hinged barrier that opens an entry through a fence or wall.",
+   "cognate": false
+  },
+  {
+   "word": "late",
+   "level": "Dawnbreak Terrace",
+   "es": "tarde",
+   "enDef": "Arriving or happening after the expected time.",
+   "cognate": false
+  },
+  {
+   "word": "game",
+   "level": "Dawnbreak Terrace",
+   "es": "juego",
+   "enDef": "An activity or contest with rules and a goal.",
+   "cognate": false
+  },
+  {
+   "word": "name",
+   "level": "Dawnbreak Terrace",
+   "es": "nombre",
+   "enDef": "The word used to identify a person, place, or thing.",
+   "cognate": false
+  },
+  {
+   "word": "made",
+   "level": "Dawnbreak Terrace",
+   "es": "hizo / fabricó",
+   "enDef": "Past tense of make (built or created something).",
+   "cognate": false
+  },
+  {
+   "word": "bike",
+   "level": "Dawnbreak Terrace",
+   "es": "bicicleta",
+   "enDef": "A two-wheeled vehicle powered by pedals.",
+   "cognate": false
+  },
+  {
+   "word": "hike",
+   "level": "Dawnbreak Terrace",
+   "es": "caminata",
+   "enDef": "A long walk outdoors along a mountain or forest trail.",
+   "cognate": false
+  },
+  {
+   "word": "like",
+   "level": "Dawnbreak Terrace",
+   "es": "gustar / como",
+   "enDef": "To enjoy something, or similar to something else.",
+   "cognate": false
+  },
+  {
+   "word": "time",
+   "level": "Dawnbreak Terrace",
+   "es": "tiempo / hora",
+   "enDef": "Minutes and hours on a clock, or a moment in a day.",
+   "cognate": false
+  },
+  {
+   "word": "dime",
+   "level": "Dawnbreak Terrace",
+   "es": "moneda de 10 centavos",
+   "enDef": "A small silver U.S. coin worth ten cents.",
+   "cognate": false
+  },
+  {
+   "word": "line",
+   "level": "Dawnbreak Terrace",
+   "es": "línea / fila",
+   "enDef": "A straight mark, or a row of people waiting in order.",
+   "cognate": true
+  },
+  {
+   "word": "pine",
+   "level": "Dawnbreak Terrace",
+   "es": "pino",
+   "enDef": "A tall evergreen tree with needles and cones.",
+   "cognate": true
+  },
+  {
+   "word": "kite",
+   "level": "Dawnbreak Terrace",
+   "es": "cometa / papalote",
+   "enDef": "A light frame flown in the wind on a long string.",
+   "cognate": false
+  },
+  {
+   "word": "bite",
+   "level": "Dawnbreak Terrace",
+   "es": "morder",
+   "enDef": "To grip or cut into food with your teeth.",
+   "cognate": false
+  },
+  {
+   "word": "ride",
+   "level": "Dawnbreak Terrace",
+   "es": "montar / viajar",
+   "enDef": "To travel on a bike, horse, bus, or train.",
+   "cognate": false
+  },
+  {
+   "word": "home",
+   "level": "Stonewatch Pass",
+   "es": "casa",
+   "enDef": "The place where you live with your family.",
+   "cognate": false
+  },
+  {
+   "word": "hope",
+   "level": "Stonewatch Pass",
+   "es": "esperanza",
+   "enDef": "A feeling of wanting and expecting something good to happen.",
+   "cognate": false
+  },
+  {
+   "word": "note",
+   "level": "Stonewatch Pass",
+   "es": "nota",
+   "enDef": "A short written message, or a single musical sound.",
+   "cognate": true
+  },
+  {
+   "word": "rope",
+   "level": "Stonewatch Pass",
+   "es": "cuerda",
+   "enDef": "A strong thick cord made by twisting strands together.",
+   "cognate": false
+  },
+  {
+   "word": "robe",
+   "level": "Stonewatch Pass",
+   "es": "bata",
+   "enDef": "A long loose garment worn over clothes or after a bath.",
+   "cognate": false
+  },
+  {
+   "word": "code",
+   "level": "Stonewatch Pass",
+   "es": "código",
+   "enDef": "A system of words, numbers, or symbols with a special meaning.",
+   "cognate": true
+  },
+  {
+   "word": "zone",
+   "level": "Stonewatch Pass",
+   "es": "zona",
+   "enDef": "A specific area set aside for a purpose.",
+   "cognate": true
+  },
+  {
+   "word": "joke",
+   "level": "Stonewatch Pass",
+   "es": "chiste",
+   "enDef": "A short funny story or line meant to make people laugh.",
+   "cognate": false
+  },
+  {
+   "word": "vote",
+   "level": "Stonewatch Pass",
+   "es": "votar",
+   "enDef": "To choose a leader or decision by casting a ballot.",
+   "cognate": true
+  },
+  {
+   "word": "pole",
+   "level": "Stonewatch Pass",
+   "es": "poste",
+   "enDef": "A long, straight rod of wood or metal.",
+   "cognate": false
+  },
+  {
+   "word": "stone",
+   "level": "Stonewatch Pass",
+   "es": "piedra",
+   "enDef": "A hard solid piece of rock.",
+   "cognate": false
+  },
+  {
+   "word": "spoke",
+   "level": "Stonewatch Pass",
+   "es": "habló",
+   "enDef": "Past tense of speak (said words out loud).",
+   "cognate": false
+  },
+  {
+   "word": "froze",
+   "level": "Stonewatch Pass",
+   "es": "se congeló",
+   "enDef": "Past tense of freeze (turned solid with cold or stopped moving).",
+   "cognate": false
+  },
+  {
+   "word": "chose",
+   "level": "Stonewatch Pass",
+   "es": "eligió",
+   "enDef": "Past tense of choose (picked one option from several).",
+   "cognate": false
+  },
+  {
+   "word": "cube",
+   "level": "Skyreach Bridge",
+   "es": "cubo",
+   "enDef": "A solid 3D shape with six equal square faces.",
+   "cognate": true
+  },
+  {
+   "word": "cute",
+   "level": "Skyreach Bridge",
+   "es": "lindo",
+   "enDef": "Attractive, sweet, or charming in a small or pleasant way.",
+   "cognate": false
+  },
+  {
+   "word": "mule",
+   "level": "Skyreach Bridge",
+   "es": "mula",
+   "enDef": "A strong work animal that is a cross between a donkey and a horse.",
+   "cognate": true
+  },
+  {
+   "word": "mute",
+   "level": "Skyreach Bridge",
+   "es": "silenciar",
+   "enDef": "To turn off sound, or unable to speak.",
+   "cognate": false
+  },
+  {
+   "word": "fuse",
+   "level": "Skyreach Bridge",
+   "es": "fusible",
+   "enDef": "A safety part in a circuit, or a cord that lights a spark.",
+   "cognate": true
+  },
+  {
+   "word": "fume",
+   "level": "Skyreach Bridge",
+   "es": "humo",
+   "enDef": "Strong smoke, vapor, or gas given off into the air.",
+   "cognate": false
+  },
+  {
+   "word": "use",
+   "level": "Skyreach Bridge",
+   "es": "usar",
+   "enDef": "To put a tool, skill, or object to work for a purpose.",
+   "cognate": true
+  },
+  {
+   "word": "tube",
+   "level": "Skyreach Bridge",
+   "es": "tubo",
+   "enDef": "A long hollow cylinder used to hold or carry something.",
+   "cognate": true
+  },
+  {
+   "word": "tune",
+   "level": "Skyreach Bridge",
+   "es": "melodía",
+   "enDef": "A musical melody, or adjusting an instrument to the right pitch.",
+   "cognate": false
+  },
+  {
+   "word": "dune",
+   "level": "Skyreach Bridge",
+   "es": "duna",
+   "enDef": "A hill or ridge of sand shaped by the wind.",
+   "cognate": true
+  },
+  {
+   "word": "rude",
+   "level": "Skyreach Bridge",
+   "es": "grosero",
+   "enDef": "Impolite or lacking good manners.",
+   "cognate": false
+  },
+  {
+   "word": "rule",
+   "level": "Skyreach Bridge",
+   "es": "regla",
+   "enDef": "An official guide for what is allowed, or to govern a land.",
+   "cognate": false
+  },
+  {
+   "word": "dude",
+   "level": "Skyreach Bridge",
+   "es": "tipo",
+   "enDef": "An informal friendly word for a person or guy.",
+   "cognate": false
+  },
+  {
+   "word": "these",
+   "level": "Skyreach Bridge",
+   "es": "estos",
+   "enDef": "Plural of this, pointing to things right nearby.",
+   "cognate": false
+  },
+  {
+   "word": "theme",
+   "level": "Skyreach Bridge",
+   "es": "tema",
+   "enDef": "The central message, topic, or main idea of a story or event.",
+   "cognate": true
+  },
+  {
+   "word": "long",
+   "level": "Mistveil Gorge",
+   "es": "largo",
+   "enDef": "Measuring a great distance from end to end, or lasting a big stretch of time.",
+   "cognate": false
+  },
+  {
+   "word": "thing",
+   "level": "Mistveil Gorge",
+   "es": "cosa",
+   "enDef": "An object, item, or idea.",
+   "cognate": false
+  },
+  {
+   "word": "song",
+   "level": "Mistveil Gorge",
+   "es": "canción",
+   "enDef": "A short piece of music with words meant to be sung.",
+   "cognate": false
+  },
+  {
+   "word": "king",
+   "level": "Mistveil Gorge",
+   "es": "rey",
+   "enDef": "A male ruler of a kingdom.",
+   "cognate": false
+  },
+  {
+   "word": "ring",
+   "level": "Mistveil Gorge",
+   "es": "anillo",
+   "enDef": "A circular band worn on a finger, or the clear sound of a bell.",
+   "cognate": false
+  },
+  {
+   "word": "wing",
+   "level": "Mistveil Gorge",
+   "es": "ala",
+   "enDef": "The limb of a bird, insect, or aircraft used for flying.",
+   "cognate": false
+  },
+  {
+   "word": "hang",
+   "level": "Mistveil Gorge",
+   "es": "colgar",
+   "enDef": "To attach or suspend something from above so it swings freely.",
+   "cognate": false
+  },
+  {
+   "word": "sing",
+   "level": "Mistveil Gorge",
+   "es": "cantar",
+   "enDef": "To make musical sounds with your voice.",
+   "cognate": false
+  },
+  {
+   "word": "lung",
+   "level": "Mistveil Gorge",
+   "es": "pulmón",
+   "enDef": "One of the two organs in your chest used for breathing air.",
+   "cognate": false
+  },
+  {
+   "word": "sting",
+   "level": "Mistveil Gorge",
+   "es": "picadura o picar",
+   "enDef": "A sharp pain from an insect or plant, or to pierce with a stinger.",
+   "cognate": false
+  },
+  {
+   "word": "cling",
+   "level": "Mistveil Gorge",
+   "es": "aferrarse",
+   "enDef": "To hold on tightly to someone or something.",
+   "cognate": false
+  },
+  {
+   "word": "fang",
+   "level": "Mistveil Gorge",
+   "es": "colmillo",
+   "enDef": "A long, sharp tooth found in snakes, wolves, or bats.",
+   "cognate": false
+  },
+  {
+   "word": "think",
+   "level": "Mistveil Gorge",
+   "es": "pensar",
+   "enDef": "To use your mind to consider, solve, or form an idea.",
+   "cognate": false
+  },
+  {
+   "word": "thank",
+   "level": "Mistveil Gorge",
+   "es": "agradecer",
+   "enDef": "To tell someone you are grateful for what they did.",
+   "cognate": false
+  },
+  {
+   "word": "bank",
+   "level": "Mistveil Gorge",
+   "es": "banco",
+   "enDef": "A place that guards money, or the sloping land beside a river.",
+   "cognate": true
+  },
+  {
+   "word": "link",
+   "level": "Mistveil Gorge",
+   "es": "eslabón o enlace",
+   "enDef": "One loop in a chain, or a connection between two things.",
+   "cognate": false
+  },
+  {
+   "word": "tank",
+   "level": "Mistveil Gorge",
+   "es": "tanque",
+   "enDef": "A large container for liquid or gas, or a heavy armored vehicle.",
+   "cognate": true
+  },
+  {
+   "word": "sink",
+   "level": "Mistveil Gorge",
+   "es": "hundirse",
+   "enDef": "To go down below the surface of water, or a basin with a faucet.",
+   "cognate": false
+  },
+  {
+   "word": "rank",
+   "level": "Mistveil Gorge",
+   "es": "rango",
+   "enDef": "A level or position in a group, contest, or team.",
+   "cognate": false
+  },
+  {
+   "word": "blank",
+   "level": "Mistveil Gorge",
+   "es": "en blanco",
+   "enDef": "Empty, unmarked, or with nothing written on it.",
+   "cognate": true
+  },
+  {
+   "word": "blink",
+   "level": "Mistveil Gorge",
+   "es": "parpadear",
+   "enDef": "To shut and open your eyes quickly, or flash on and off.",
+   "cognate": false
+  },
+  {
+   "word": "ink",
+   "level": "Mistveil Gorge",
+   "es": "tinta",
+   "enDef": "Colored liquid used inside pens and printers for writing.",
+   "cognate": false
+  },
+  {
+   "word": "chunk",
+   "level": "Mistveil Gorge",
+   "es": "trozo",
+   "enDef": "A thick, solid piece broken or cut from something larger.",
+   "cognate": false
+  },
+  {
+   "word": "sank",
+   "level": "Mistveil Gorge",
+   "es": "se hundió",
+   "enDef": "Past tense of sink (went down beneath the surface).",
+   "cognate": false
+  },
+  {
+   "word": "match",
+   "level": "Mistveil Gorge",
+   "es": "fósforo o partido",
+   "enDef": "A thin stick that lights a flame, a game between teams, or two things that go together.",
+   "cognate": false
+  },
+  {
+   "word": "catch",
+   "level": "Mistveil Gorge",
+   "es": "atrapar",
+   "enDef": "To grab and hold something moving through the air.",
+   "cognate": false
+  },
+  {
+   "word": "pitch",
+   "level": "Mistveil Gorge",
+   "es": "lanzar",
+   "enDef": "To throw a ball toward a batter, or how high or low a musical note sounds.",
+   "cognate": false
+  },
+  {
+   "word": "patch",
+   "level": "Mistveil Gorge",
+   "es": "parche",
+   "enDef": "A piece of cloth or material sewn or placed over a hole or worn spot.",
+   "cognate": false
+  },
+  {
+   "word": "ditch",
+   "level": "Mistveil Gorge",
+   "es": "zanja",
+   "enDef": "A long narrow trench dug into the ground to drain water.",
+   "cognate": false
+  },
+  {
+   "word": "hatch",
+   "level": "Mistveil Gorge",
+   "es": "escotilla",
+   "enDef": "A small door in a floor, roof, or ship deck, or to break out of an egg.",
+   "cognate": false
+  },
+  {
+   "word": "fetch",
+   "level": "Mistveil Gorge",
+   "es": "ir a traer",
+   "enDef": "To go get something and bring it back.",
+   "cognate": false
+  },
+  {
+   "word": "notch",
+   "level": "Mistveil Gorge",
+   "es": "muesca",
+   "enDef": "A small V-shaped cut or mark in an edge or surface.",
+   "cognate": false
+  },
+  {
+   "word": "latch",
+   "level": "Mistveil Gorge",
+   "es": "pestillo",
+   "enDef": "A metal bar or catch that holds a door or gate closed.",
+   "cognate": false
+  },
+  {
+   "word": "clutch",
+   "level": "Mistveil Gorge",
+   "es": "agarrar fuerte",
+   "enDef": "To grip or hold onto something tightly.",
+   "cognate": false
+  },
+  {
+   "word": "stitch",
+   "level": "Mistveil Gorge",
+   "es": "puntada",
+   "enDef": "One single loop of thread sewn through cloth.",
+   "cognate": false
+  },
+  {
+   "word": "batch",
+   "level": "Mistveil Gorge",
+   "es": "tanda",
+   "enDef": "A group of items made, baked, or handled together at one time.",
+   "cognate": false
+  },
+  {
+   "word": "still",
+   "level": "Mistveil Gorge",
+   "es": "quieto o todavía",
+   "enDef": "Not moving at all, or continuing up to now.",
+   "cognate": false
+  },
+  {
+   "word": "well",
+   "level": "Mistveil Gorge",
+   "es": "bien o pozo",
+   "enDef": "In a good or healthy way, or a deep hole dug for water.",
+   "cognate": false
+  },
+  {
+   "word": "off",
+   "level": "Mistveil Gorge",
+   "es": "apagado o fuera",
+   "enDef": "Switched away from power, or moving away from a surface.",
+   "cognate": false
+  },
+  {
+   "word": "tell",
+   "level": "Mistveil Gorge",
+   "es": "decir",
+   "enDef": "To share information, a story, or directions with someone.",
+   "cognate": false
+  },
+  {
+   "word": "less",
+   "level": "Mistveil Gorge",
+   "es": "menos",
+   "enDef": "A smaller amount or lower degree.",
+   "cognate": false
+  },
+  {
+   "word": "class",
+   "level": "Mistveil Gorge",
+   "es": "clase",
+   "enDef": "A group of students learning together, or a category of things.",
+   "cognate": true
+  },
+  {
+   "word": "miss",
+   "level": "Mistveil Gorge",
+   "es": "extrañar o fallar",
+   "enDef": "To fail to hit or reach a target, or to feel sad someone is away.",
+   "cognate": false
+  },
+  {
+   "word": "hill",
+   "level": "Mistveil Gorge",
+   "es": "colina",
+   "enDef": "A raised mound of land smaller than a mountain.",
+   "cognate": false
+  },
+  {
+   "word": "shell",
+   "level": "Mistveil Gorge",
+   "es": "concha",
+   "enDef": "The hard outer covering that protects a turtle, snail, or egg.",
+   "cognate": false
+  },
+  {
+   "word": "grass",
+   "level": "Mistveil Gorge",
+   "es": "pasto",
+   "enDef": "Short green blades growing across fields, parks, and yards.",
+   "cognate": false
+  },
+  {
+   "word": "spell",
+   "level": "Mistveil Gorge",
+   "es": "hechizo o deletrear",
+   "enDef": "To name the letters of a word in order, or a magical chant.",
+   "cognate": false
+  },
+  {
+   "word": "cliff",
+   "level": "Mistveil Gorge",
+   "es": "acantilado",
+   "enDef": "A steep, high wall of rock facing a drop.",
+   "cognate": false
+  },
+  {
+   "word": "moss",
+   "level": "Mistveil Gorge",
+   "es": "musgo",
+   "enDef": "Soft green plants that grow in damp carpets on rocks and trees.",
+   "cognate": false
+  },
+  {
+   "word": "chill",
+   "level": "Mistveil Gorge",
+   "es": "frío o escalofrío",
+   "enDef": "A cool shiver in the air, or to cool something down.",
+   "cognate": false
+  },
+  {
+   "word": "help",
+   "level": "Mistveil Gorge",
+   "es": "ayudar",
+   "enDef": "To give someone support or make a task easier.",
+   "cognate": false
+  },
+  {
+   "word": "gift",
+   "level": "Mistveil Gorge",
+   "es": "regalo",
+   "enDef": "Something given freely to someone without expecting payment.",
+   "cognate": false
+  },
+  {
+   "word": "left",
+   "level": "Mistveil Gorge",
+   "es": "izquierda o se fue",
+   "enDef": "The side opposite right, or past tense of leave.",
+   "cognate": false
+  },
+  {
+   "word": "desk",
+   "level": "Mistveil Gorge",
+   "es": "escritorio",
+   "enDef": "A table with a flat surface for reading, writing, or working.",
+   "cognate": false
+  },
+  {
+   "word": "next",
+   "level": "Mistveil Gorge",
+   "es": "siguiente",
+   "enDef": "Coming right after the current one in order or time.",
+   "cognate": false
+  },
+  {
+   "word": "mist",
+   "level": "Mistveil Gorge",
+   "es": "neblina",
+   "enDef": "Fine tiny drops of water hanging like a light cloud in the air.",
+   "cognate": false
+  },
+  {
+   "word": "since",
+   "level": "The Silver Crown",
+   "es": "desde que o puesto que",
+   "enDef": "From a past time until now, or for the reason that.",
+   "cognate": false
+  },
+  {
+   "word": "place",
+   "level": "The Silver Crown",
+   "es": "lugar",
+   "enDef": "A particular area, spot, or location.",
+   "cognate": false
+  },
+  {
+   "word": "face",
+   "level": "The Silver Crown",
+   "es": "cara",
+   "enDef": "The front part of the head, or to turn toward something.",
+   "cognate": false
+  },
+  {
+   "word": "nice",
+   "level": "The Silver Crown",
+   "es": "agradable",
+   "enDef": "Kind, pleasant, or agreeable.",
+   "cognate": false
+  },
+  {
+   "word": "chance",
+   "level": "The Silver Crown",
+   "es": "oportunidad",
+   "enDef": "A possibility that something will happen, or an opportunity to try.",
+   "cognate": true
+  },
+  {
+   "word": "price",
+   "level": "The Silver Crown",
+   "es": "precio",
+   "enDef": "The amount of money needed to buy something.",
+   "cognate": false
+  },
+  {
+   "word": "space",
+   "level": "The Silver Crown",
+   "es": "espacio",
+   "enDef": "An open area, room between things, or the expanse beyond Earth.",
+   "cognate": true
+  },
+  {
+   "word": "race",
+   "level": "The Silver Crown",
+   "es": "carrera",
+   "enDef": "A contest of speed to see who finishes first.",
+   "cognate": false
+  },
+  {
+   "word": "ice",
+   "level": "The Silver Crown",
+   "es": "hielo",
+   "enDef": "Water frozen hard and solid by cold.",
+   "cognate": false
+  },
+  {
+   "word": "dance",
+   "level": "The Silver Crown",
+   "es": "bailar",
+   "enDef": "To move your body in rhythm with music.",
+   "cognate": true
+  },
+  {
+   "word": "twice",
+   "level": "The Silver Crown",
+   "es": "dos veces",
+   "enDef": "Two times, or double the amount.",
+   "cognate": false
+  },
+  {
+   "word": "prince",
+   "level": "The Silver Crown",
+   "es": "príncipe",
+   "enDef": "A royal son of a king or queen.",
+   "cognate": true
+  },
+  {
+   "word": "slice",
+   "level": "The Silver Crown",
+   "es": "rebanada",
+   "enDef": "A thin flat piece cut from something larger, or to cut cleanly.",
+   "cognate": false
+  },
+  {
+   "word": "fence",
+   "level": "The Silver Crown",
+   "es": "cerca",
+   "enDef": "A barrier of wood, wire, or metal that encloses a yard or field.",
+   "cognate": false
+  },
+  {
+   "word": "age",
+   "level": "The Silver Crown",
+   "es": "edad",
+   "enDef": "How long someone or something has lived or existed.",
+   "cognate": false
+  },
+  {
+   "word": "page",
+   "level": "The Silver Crown",
+   "es": "página",
+   "enDef": "One side of a sheet of paper in a book or notebook.",
+   "cognate": true
+  },
+  {
+   "word": "stage",
+   "level": "The Silver Crown",
+   "es": "escenario",
+   "enDef": "A raised platform for performing, or one step in a process.",
+   "cognate": false
+  },
+  {
+   "word": "huge",
+   "level": "The Silver Crown",
+   "es": "enorme",
+   "enDef": "Very large in size or amount.",
+   "cognate": false
+  },
+  {
+   "word": "judge",
+   "level": "The Silver Crown",
+   "es": "juez o juzgar",
+   "enDef": "A person who decides in a court or contest, or to form an opinion.",
+   "cognate": false
+  },
+  {
+   "word": "bridge",
+   "level": "The Silver Crown",
+   "es": "puente",
+   "enDef": "A structure built to carry a road or path over water or a gap.",
+   "cognate": false
+  },
+  {
+   "word": "edge",
+   "level": "The Silver Crown",
+   "es": "borde",
+   "enDef": "The outer line where a surface or object ends.",
+   "cognate": false
+  },
+  {
+   "word": "cage",
+   "level": "The Silver Crown",
+   "es": "jaula",
+   "enDef": "An enclosure made of bars or wire used to hold birds or animals.",
+   "cognate": false
+  },
+  {
+   "word": "ridge",
+   "level": "The Silver Crown",
+   "es": "cresta",
+   "enDef": "A long narrow raised crest along the top of a hill or mountain.",
+   "cognate": false
+  },
+  {
+   "word": "badge",
+   "level": "The Silver Crown",
+   "es": "insignia",
+   "enDef": "A small metal or cloth emblem worn to show rank, membership, or an award.",
+   "cognate": false
+  },
+  {
+   "word": "ledge",
+   "level": "The Silver Crown",
+   "es": "saliente o repisa",
+   "enDef": "A narrow flat shelf sticking out from a cliff or wall.",
+   "cognate": false
+  },
+  {
+   "word": "wedge",
+   "level": "The Silver Crown",
+   "es": "cuña",
+   "enDef": "A piece of wood or metal thick at one end and thin at the other.",
+   "cognate": false
+  },
+  {
+   "word": "plunge",
+   "level": "The Silver Crown",
+   "es": "zambullirse",
+   "enDef": "To dive, jump, or drop suddenly downward.",
+   "cognate": false
+  },
+  {
+   "word": "strong",
+   "level": "The Silver Crown",
+   "es": "fuerte",
+   "enDef": "Having great physical power, toughness, or force.",
+   "cognate": false
+  },
+  {
+   "word": "spring",
+   "level": "The Silver Crown",
+   "es": "primavera o resorte",
+   "enDef": "The season after winter, a coiled piece of metal, or to leap up.",
+   "cognate": false
+  },
+  {
+   "word": "strike",
+   "level": "The Silver Crown",
+   "es": "golpear o huelga",
+   "enDef": "To hit sharply, or when workers stop work together to press a demand.",
+   "cognate": false
+  },
+  {
+   "word": "split",
+   "level": "The Silver Crown",
+   "es": "dividir o partir",
+   "enDef": "To break, divide, or share into two or more parts.",
+   "cognate": false
+  },
+  {
+   "word": "string",
+   "level": "The Silver Crown",
+   "es": "cuerda o hilo",
+   "enDef": "A thin cord made of twisted threads used for tying things.",
+   "cognate": false
+  },
+  {
+   "word": "strap",
+   "level": "The Silver Crown",
+   "es": "correa",
+   "enDef": "A narrow strip of leather, cloth, or webbing used to fasten or carry something.",
+   "cognate": false
+  },
+  {
+   "word": "stretch",
+   "level": "The Silver Crown",
+   "es": "estirar",
+   "enDef": "To pull or reach out to full length without breaking.",
+   "cognate": false
+  },
+  {
+   "word": "stroke",
+   "level": "The Silver Crown",
+   "es": "caricia o trazo",
+   "enDef": "A gentle sweeping movement, a single mark of a brush, or an oar pull.",
+   "cognate": false
+  },
+  {
+   "word": "scratch",
+   "level": "The Silver Crown",
+   "es": "rasguñar o rascar",
+   "enDef": "To scrape a surface lightly with nails or claws, or a shallow mark.",
+   "cognate": false
+  },
+  {
+   "word": "throne",
+   "level": "The Silver Crown",
+   "es": "trono",
+   "enDef": "The ornate chair where a king or queen sits.",
+   "cognate": false
+  },
+  {
+   "word": "splash",
+   "level": "The Silver Crown",
+   "es": "salpicar o chapoteo",
+   "enDef": "To scatter drops of liquid through the air with a wet sound.",
+   "cognate": false
+  },
+  {
+   "word": "shrink",
+   "level": "The Silver Crown",
+   "es": "encoger",
+   "enDef": "To become smaller in size or amount.",
+   "cognate": false
+  },
+  {
+   "word": "stripe",
+   "level": "The Silver Crown",
+   "es": "raya",
+   "enDef": "A long narrow band of color different from the area around it.",
+   "cognate": false
+  },
+  {
+   "word": "scrape",
+   "level": "The Silver Crown",
+   "es": "raspar",
+   "enDef": "To rub a hard edge across a surface to remove dirt or leave a mark.",
+   "cognate": false
+  },
+  {
+   "word": "most",
+   "level": "The Silver Crown",
+   "es": "la mayoría",
+   "enDef": "The greatest number, share, or degree.",
+   "cognate": false
+  },
+  {
+   "word": "find",
+   "level": "The Silver Crown",
+   "es": "encontrar",
+   "enDef": "To discover or locate something after looking for it.",
+   "cognate": false
+  },
+  {
+   "word": "old",
+   "level": "The Silver Crown",
+   "es": "viejo",
+   "enDef": "Having lived or existed for a long time.",
+   "cognate": false
+  },
+  {
+   "word": "told",
+   "level": "The Silver Crown",
+   "es": "dijo o contó",
+   "enDef": "Past tense of tell (shared information or a story).",
+   "cognate": false
+  },
+  {
+   "word": "kind",
+   "level": "The Silver Crown",
+   "es": "amable",
+   "enDef": "Caring, gentle, and helpful toward others, or a type of thing.",
+   "cognate": false
+  },
+  {
+   "word": "post",
+   "level": "The Silver Crown",
+   "es": "poste o publicar",
+   "enDef": "A sturdy upright pole in the ground, or to put up a notice.",
+   "cognate": false
+  },
+  {
+   "word": "mind",
+   "level": "The Silver Crown",
+   "es": "mente",
+   "enDef": "The part of a person that thinks, feels, and remembers.",
+   "cognate": false
+  },
+  {
+   "word": "child",
+   "level": "The Silver Crown",
+   "es": "niño o niña",
+   "enDef": "A young person between babyhood and the teen years.",
+   "cognate": false
+  },
+  {
+   "word": "hold",
+   "level": "The Silver Crown",
+   "es": "sostener",
+   "enDef": "To grasp and keep something in your hands or in place.",
+   "cognate": false
+  },
+  {
+   "word": "gold",
+   "level": "The Silver Crown",
+   "es": "oro",
+   "enDef": "A bright yellow precious metal used in coins and jewelry.",
+   "cognate": false
+  },
+  {
+   "word": "cold",
+   "level": "The Silver Crown",
+   "es": "frío",
+   "enDef": "Having a low temperature with little heat.",
+   "cognate": false
+  },
+  {
+   "word": "wild",
+   "level": "The Silver Crown",
+   "es": "salvaje",
+   "enDef": "Living or growing freely in nature without being tamed.",
+   "cognate": false
+  },
+  {
+   "word": "bolt",
+   "level": "The Silver Crown",
+   "es": "perno o rayo",
+   "enDef": "A heavy metal fastener, a flash of lightning, or to dash away suddenly.",
+   "cognate": false
+  },
+  {
+   "word": "troll",
+   "level": "The Silver Crown",
+   "es": "trol",
+   "enDef": "A mythical giant or cave creature from folklore.",
+   "cognate": false
+  },
+  {
+   "word": "brave",
+   "level": "The Silver Crown",
+   "es": "valiente",
+   "enDef": "Ready to face danger or fear with courage.",
+   "cognate": false
+  },
+  {
+   "word": "drive",
+   "level": "The Silver Crown",
+   "es": "conducir",
+   "enDef": "To steer and operate a vehicle, or to push something forward.",
+   "cognate": false
+  },
+  {
+   "word": "globe",
+   "level": "The Silver Crown",
+   "es": "globo terráqueo",
+   "enDef": "A round sphere showing a map of the whole Earth.",
+   "cognate": true
+  },
+  {
+   "word": "smile",
+   "level": "The Silver Crown",
+   "es": "sonreír o sonrisa",
+   "enDef": "To curve the corners of your mouth upward in happiness.",
+   "cognate": false
+  },
+  {
+   "word": "flame",
+   "level": "The Silver Crown",
+   "es": "llama",
+   "enDef": "The bright glowing tongue of fire rising from something burning.",
+   "cognate": false
+  }
+ ],
+ "tips": [
+  {
+   "pattern": "a",
+   "en": "Short a",
+   "labelEs": "Vocal corta \"a\"",
+   "tipEs": "Abre la boca bien amplia y baja la lengua al frente, como entre la \"a\" y la \"e\" del español.",
+   "bridgeEs": "Es más abierta que la \"a\" del español. Practica con \"cat\" y \"map\"."
+  },
+  {
+   "pattern": "e",
+   "en": "Short e",
+   "labelEs": "Vocal corta \"e\"",
+   "tipEs": "Abre la boca a la mitad con los labios relajados para una \"e\" rápida y clara.",
+   "bridgeEs": "Se parece mucho a la \"e\" del español, pero un poco más corta, como en \"red\" y \"pen\"."
+  },
+  {
+   "pattern": "i",
+   "en": "Short i",
+   "labelEs": "Vocal corta \"i\"",
+   "tipEs": "Relaja los labios sin sonreír demasiado para lograr un sonido corto entre \"i\" y \"e\".",
+   "bridgeEs": "En español solo existe la \"i\" larga. Aquí es más relajada y rápida, como en \"pig\" y \"sit\"."
+  },
+  {
+   "pattern": "o",
+   "en": "Short o",
+   "labelEs": "Vocal corta \"o\"",
+   "tipEs": "Abre la mandíbula hacia abajo y lleva el sonido hacia atrás, parecido a una \"a\" profunda.",
+   "bridgeEs": "En inglés americano la \"o\" corta suena cerca de una \"a\" abierta, como en \"top\" y \"hot\"."
+  },
+  {
+   "pattern": "u",
+   "en": "Short u",
+   "labelEs": "Vocal corta \"u\"",
+   "tipEs": "Mantén la boca y la lengua relajadas en el centro para un sonido breve y suave.",
+   "bridgeEs": "Es distinta a la \"u\" del español; suena más suave y corta, como en \"cup\" y \"sun\"."
+  },
+  {
+   "pattern": "sh",
+   "en": "sh digraph",
+   "labelEs": "Sonido \"sh\"",
+   "tipEs": "Redondea un poco los labios y deja salir un flujo de aire suave y continuo, como al pedir silencio.",
+   "bridgeEs": "Sin golpear con la lengua al principio. Es un aire largo y liso, como en \"ship\" y \"rush\"."
+  },
+  {
+   "pattern": "ch",
+   "en": "ch digraph",
+   "labelEs": "Sonido \"ch\"",
+   "tipEs": "Apoya la lengua arriba un instante y suéltala con un pequeño golpe de aire limpio.",
+   "bridgeEs": "Igual que la \"ch\" del español en \"chico\" o \"noche\". Practica con \"chip\" y \"much\"."
+  },
+  {
+   "pattern": "th",
+   "en": "th digraph",
+   "labelEs": "Sonido \"th\"",
+   "tipEs": "Coloca la punta de la lengua suavemente entre los dientes de arriba y deja pasar el aire.",
+   "bridgeEs": "No bloquees el aire como en una \"t\" o \"d\"; deja que el aire pase por la lengua, como en \"thin\" o \"this\"."
+  },
+  {
+   "pattern": "wh",
+   "en": "wh digraph",
+   "labelEs": "Sonido \"wh\"",
+   "tipEs": "Forma un círculo pequeño con los labios y desliza el sonido directo hacia la vocal.",
+   "bridgeEs": "Suena como una \"u\" rápida antes de la vocal (similar a \"hu\" en \"hueso\"), como en \"whip\"."
+  },
+  {
+   "pattern": "ck",
+   "en": "-ck digraph",
+   "labelEs": "Sonido final \"-ck\"",
+   "tipEs": "Termina la palabra con un golpe rápido y seco desde la parte trasera de la lengua.",
+   "bridgeEs": "Las dos letras juntas hacen un solo sonido /k/, como la \"c\" fuerte en \"casa\", al final de \"lock\"."
+  },
+  {
+   "pattern": "bl",
+   "en": "bl blend",
+   "labelEs": "Combinación \"bl\"",
+   "tipEs": "Junta los labios para la \"b\" y sube enseguida la punta de la lengua para la \"l\", sin pausa entre ellas.",
+   "bridgeEs": "Muy parecido a \"bl\" en español (\"blanco\", \"bloque\"). Escucha ambos sonidos juntos en \"black\" y \"block\"."
+  },
+  {
+   "pattern": "cl",
+   "en": "cl blend",
+   "labelEs": "Combinación \"cl\"",
+   "tipEs": "Haz una \"c\" fuerte y limpia atrás de la boca y deslízala directo hacia la \"l\".",
+   "bridgeEs": "Igual que \"cl\" en español (\"clase\", \"claro\"). Mantén los dos sonidos unidos en \"clap\" y \"clock\"."
+  },
+  {
+   "pattern": "fr",
+   "en": "fr blend",
+   "labelEs": "Combinación \"fr\"",
+   "tipEs": "Sopla una \"f\" suave sobre el labio inferior y lleva la lengua un poco hacia atrás para la \"r\" suave del inglés.",
+   "bridgeEs": "Se parece a \"fr\" en \"frío\", pero la \"r\" del inglés es suave sin vibrar la punta de la lengua, como en \"frog\" y \"fresh\"."
+  },
+  {
+   "pattern": "gr",
+   "en": "gr blend",
+   "labelEs": "Combinación \"gr\"",
+   "tipEs": "Empieza con una \"g\" firme atrás de la garganta y deslízala hacia la \"r\" suave del inglés.",
+   "bridgeEs": "Similar a \"gr\" en \"grande\", pero con la \"r\" suave del inglés sin vibración, como en \"grab\" y \"grip\"."
+  },
+  {
+   "pattern": "sp",
+   "en": "sp blend",
+   "labelEs": "Combinación \"sp\"",
+   "tipEs": "Empieza directo con una \"s\" limpia seguida de \"p\", sin poner una vocal \"e\" antes.",
+   "bridgeEs": "En español decimos \"especial\", pero en inglés empieza directo en \"s\", como en \"spin\" y \"spot\"."
+  },
+  {
+   "pattern": "st",
+   "en": "st blend",
+   "labelEs": "Combinación \"st\"",
+   "tipEs": "Haz una \"s\" rápida y toca enseguida con la lengua para la \"t\", sin agregar \"e\" al principio.",
+   "bridgeEs": "A diferencia de \"estar\" en español, aquí empieza directo con \"s\", como en \"stop\" y \"step\"."
+  },
+  {
+   "pattern": "nd",
+   "en": "-nd blend",
+   "labelEs": "Combinación final \"-nd\"",
+   "tipEs": "Deja sonar la \"n\" al final de la vocal y cierra con una \"d\" clara.",
+   "bridgeEs": "En inglés pronunciamos ambas letras al final de la sílaba, como en \"hand\" y \"sand\"."
+  },
+  {
+   "pattern": "mp",
+   "en": "-mp blend",
+   "labelEs": "Combinación final \"-mp\"",
+   "tipEs": "Cierra los labios para la \"m\" y ábrelos con un toque rápido de \"p\" al terminar.",
+   "bridgeEs": "Escucha el cierre completo de \"m\" seguido de \"p\" al final, como en \"camp\" y \"lamp\"."
+  },
+  {
+   "pattern": "a_e",
+   "en": "Long a (a_e)",
+   "labelEs": "Vocal larga \"a_e\" (e muda)",
+   "tipEs": "La \"e\" al final no suena, pero hace que la \"a\" diga su nombre en inglés: \"ei\".",
+   "bridgeEs": "Compara \"cap\" (a corta) con \"cape\" (a larga /ei/). Practica con \"cake\", \"lake\" y \"tape\"."
+  },
+  {
+   "pattern": "i_e",
+   "en": "Long i (i_e)",
+   "labelEs": "Vocal larga \"i_e\" (e muda)",
+   "tipEs": "La \"e\" al final es muda y hace que la \"i\" diga su nombre en inglés: \"ai\".",
+   "bridgeEs": "Compara \"bit\" (i corta) con \"bite\" (i larga /ai/). Practica con \"bike\", \"time\" y \"kite\"."
+  },
+  {
+   "pattern": "o_e",
+   "en": "Long o (o_e)",
+   "labelEs": "Vocal larga \"o_e\" (e muda)",
+   "tipEs": "La \"e\" al final es muda y hace que la \"o\" diga su nombre en inglés: \"ou\".",
+   "bridgeEs": "Compara \"hop\" (o corta) con \"hope\" (o larga /ou/). Practica con \"home\", \"note\" y \"rope\"."
+  },
+  {
+   "pattern": "u_e",
+   "en": "Long u (u_e)",
+   "labelEs": "Vocal larga \"u_e\" (e muda)",
+   "tipEs": "La \"e\" al final es muda. La \"u\" dice su nombre en inglés, \"iu\", como en \"cube\", o dice \"u\", como en \"rule\".",
+   "bridgeEs": "Compara \"cub\" (u corta) con \"cube\" (u larga). Practica con \"cute\", \"tube\" y \"rule\"."
+  },
+  {
+   "pattern": "e_e",
+   "en": "Long e (e_e)",
+   "labelEs": "Vocal larga \"e_e\" (e muda)",
+   "tipEs": "La \"e\" al final es muda y hace que la primera \"e\" diga su nombre en inglés: \"i\", como la \"i\" de \"sí\".",
+   "bridgeEs": "Compara \"them\" (e corta) con \"theme\" (e larga). Practica con \"these\" y \"theme\"."
+  },
+  {
+   "pattern": "ng",
+   "en": "-ng ending",
+   "labelEs": "Sonido final \"-ng\"",
+   "tipEs": "Deja que el sonido vibre en la parte de atrás de la boca y en la nariz. La \"g\" queda en silencio.",
+   "bridgeEs": "Es la \"n\" de \"banco\" o \"tengo\", pero al final de la palabra. Compara \"sin\" con \"sing\" y \"thin\" con \"thing\"."
+  },
+  {
+   "pattern": "nk",
+   "en": "-nk ending",
+   "labelEs": "Sonido final \"-nk\"",
+   "tipEs": "Di el sonido \"ng\" en la parte de atrás de la boca y termina enseguida con una \"k\" clara.",
+   "bridgeEs": "Es la \"n\" de \"banco\" seguida de una \"k\". En inglés \"bank\" suena casi igual que \"banco\". Practica con \"think\", \"sink\" y \"tank\"."
+  },
+  {
+   "pattern": "tch",
+   "en": "-tch ending",
+   "labelEs": "Sonido final \"-tch\"",
+   "tipEs": "Las tres letras hacen un solo sonido \"ch\". La \"t\" no se dice por separado.",
+   "bridgeEs": "Suena como la \"ch\" de \"chico\" al final de la palabra, como en \"match\", \"catch\" y \"pitch\"."
+  },
+  {
+   "pattern": "floss",
+   "en": "Double ending (ff, ll, ss, zz)",
+   "labelEs": "Letras dobles al final (\"ff\", \"ll\", \"ss\")",
+   "tipEs": "Las letras dobles se dicen una sola vez. Mantén el sonido final claro antes de parar.",
+   "bridgeEs": "En inglés la \"ll\" suena como una \"l\" normal, sin la \"y\" de \"calle\". Practica con \"hill\", \"well\" y \"still\"."
+  },
+  {
+   "pattern": "lp",
+   "en": "-lp blend",
+   "labelEs": "Combinación final \"-lp\"",
+   "tipEs": "Deja sonar la \"l\" y cierra con una \"p\" clara.",
+   "bridgeEs": "Pronuncia las dos letras al final, como en \"help\"."
+  },
+  {
+   "pattern": "ft",
+   "en": "-ft blend",
+   "labelEs": "Combinación final \"-ft\"",
+   "tipEs": "Deja sonar la \"f\" y termina con una \"t\" clara.",
+   "bridgeEs": "Pronuncia las dos letras al final, como en \"gift\" y \"left\"."
+  },
+  {
+   "pattern": "xt",
+   "en": "-xt blend",
+   "labelEs": "Combinación final \"-xt\"",
+   "tipEs": "Suena \"kst\". Junta la \"k\", la \"s\" y la \"t\" sin vocales entre ellas.",
+   "bridgeEs": "Escucha las tres consonantes al final de \"next\"."
+  },
+  {
+   "pattern": "sk_end",
+   "en": "-sk blend",
+   "labelEs": "Combinación final \"-sk\"",
+   "tipEs": "Haz una \"s\" larga y cierra con una \"k\" seca.",
+   "bridgeEs": "Pronuncia las dos letras al final de la palabra, como en \"desk\". En inglés no se agrega una \"e\" al final."
+  },
+  {
+   "pattern": "st_end",
+   "en": "-st blend",
+   "labelEs": "Combinación final \"-st\"",
+   "tipEs": "Haz una \"s\" y toca la \"t\" enseguida.",
+   "bridgeEs": "Pronuncia las dos letras al final, como en \"mist\"."
+  },
+  {
+   "pattern": "soft_c",
+   "en": "Soft c",
+   "labelEs": "Sonido de la \"c\" suave",
+   "tipEs": "Cuando la \"c\" está antes de \"e\", \"i\" o \"y\", suena como \"s\". No suena como \"k\".",
+   "bridgeEs": "Es la misma \"c\" de \"cena\" y \"cine\" en Latinoamérica: suena como \"s\". En \"ice\" y \"face\" suena igual."
+  },
+  {
+   "pattern": "soft_g",
+   "en": "Soft g and dge",
+   "labelEs": "Sonido de la \"g\" suave y \"dge\"",
+   "tipEs": "Cuando la \"g\" está antes de \"e\", suena como la \"j\" de \"jump\". Las letras \"dge\" también suenan así.",
+   "bridgeEs": "Cuidado: en español \"ge\" suena como en \"gente\". En inglés \"ge\" suena como la \"ch\" con voz, como en \"page\" y \"edge\"."
+  },
+  {
+   "pattern": "blend3",
+   "en": "Three-letter blend",
+   "labelEs": "Combinación inicial de tres letras",
+   "tipEs": "Junta las tres consonantes sin vocales entre ellas. No agregues una \"e\" al principio.",
+   "bridgeEs": "Di \"strike\", no \"estrike\". Lo mismo con \"spring\", \"scratch\" y \"throne\"."
+  },
+  {
+   "pattern": "long_closed",
+   "en": "Long vowel, no silent e",
+   "labelEs": "Vocal larga sin \"e\" final",
+   "tipEs": "A veces la vocal dice su nombre aunque no haya una \"e\" al final, como en \"kind\", \"old\" y \"most\".",
+   "bridgeEs": "Pasa con \"i\" antes de \"nd\" y \"ld\", y con \"o\" antes de \"ld\", \"st\" y \"lt\"."
+  },
+  {
+   "pattern": "br",
+   "en": "br blend",
+   "labelEs": "Combinación inicial \"br\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "Parecido a \"br\" en \"brazo\", pero con la \"r\" suave del inglés sin vibrar, como en \"brave\"."
+  },
+  {
+   "pattern": "cr",
+   "en": "cr blend",
+   "labelEs": "Combinación inicial \"cr\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "Parecido a \"cr\" en \"crema\", pero con la \"r\" suave del inglés sin vibrar, como en \"crab\"."
+  },
+  {
+   "pattern": "dr",
+   "en": "dr blend",
+   "labelEs": "Combinación inicial \"dr\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "Junta la \"d\" con la \"r\" suave del inglés sin vibrar la lengua, como en \"drip\"."
+  },
+  {
+   "pattern": "tr",
+   "en": "tr blend",
+   "labelEs": "Combinación inicial \"tr\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "Junta la \"t\" con la \"r\" suave del inglés sin vibrar la lengua, como en \"trip\"."
+  },
+  {
+   "pattern": "pr",
+   "en": "pr blend",
+   "labelEs": "Combinación inicial \"pr\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "Parecido a \"pr\" en \"pronto\", pero con la \"r\" suave del inglés sin vibrar, como en \"print\"."
+  },
+  {
+   "pattern": "gl",
+   "en": "gl blend",
+   "labelEs": "Combinación inicial \"gl\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "Muy parecido a \"gl\" en \"globo\". Pronuncia los dos sonidos unidos en \"glad\"."
+  },
+  {
+   "pattern": "pl",
+   "en": "pl blend",
+   "labelEs": "Combinación inicial \"pl\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "Igual que \"pl\" en \"plan\" en español. Mantén los dos sonidos juntos en \"plan\"."
+  },
+  {
+   "pattern": "sl",
+   "en": "sl blend",
+   "labelEs": "Combinación inicial \"sl\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "No agregues una \"e\" antes de la palabra: di \"slip\", no \"eslip\"."
+  },
+  {
+   "pattern": "sm",
+   "en": "sm blend",
+   "labelEs": "Combinación inicial \"sm\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "No agregues una \"e\" antes de la palabra: di \"smell\", no \"esmell\"."
+  },
+  {
+   "pattern": "sn",
+   "en": "sn blend",
+   "labelEs": "Combinación inicial \"sn\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "No agregues una \"e\" antes de la palabra: di \"snap\", no \"esnap\"."
+  },
+  {
+   "pattern": "sw",
+   "en": "sw blend",
+   "labelEs": "Combinación inicial \"sw\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "No agregues una \"e\" antes de la palabra: di \"swim\", no \"eswim\"."
+  },
+  {
+   "pattern": "sk",
+   "en": "sk blend",
+   "labelEs": "Combinación inicial \"sk\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "No agregues una \"e\" antes de la palabra: di \"skip\", no \"eskip\"."
+  },
+  {
+   "pattern": "sc",
+   "en": "sc blend",
+   "labelEs": "Combinación inicial \"sc\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "No agregues una \"e\" antes de la palabra: di \"scan\", no \"escan\"."
+  },
+  {
+   "pattern": "fl",
+   "en": "fl blend",
+   "labelEs": "Combinación inicial \"fl\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "Igual que \"fl\" en \"flor\". Mantén los dos sonidos unidos en \"flag\"."
+  },
+  {
+   "pattern": "tw",
+   "en": "tw blend",
+   "labelEs": "Combinación inicial \"tw\"",
+   "tipEs": "Di las dos consonantes juntas, sin una vocal entre ellas.",
+   "bridgeEs": "Di la \"t\" seguida de una \"u\" rápida hacia la vocal, sin pausa, como en \"twin\"."
+  }
+ ],
+ "captions": [
+  {
+   "where": "Tutorial step 1",
+   "en": "Welcome, Runner. Creatures come out of the rift right here.",
+   "es": "Bienvenido, Runner. Las criaturas salen de la grieta justo aquí."
+  },
+  {
+   "where": "Tutorial step 2",
+   "en": "They follow the trail to your Rift Anchor. Do not let them reach it.",
+   "es": "Siguen el camino hasta tu Ancla de la Grieta. No dejes que lleguen."
+  },
+  {
+   "where": "Tutorial step 3",
+   "en": "This shows your Anchor's health. If it hits zero, you lose the level.",
+   "es": "Esto muestra la salud de tu Ancla. Si llega a cero, pierdes el nivel."
+  },
+  {
+   "where": "Tutorial step 4",
+   "en": "These are your crystals. You spend them to build defenders.",
+   "es": "Estos son tus cristales. Los usas para construir defensores."
+  },
+  {
+   "where": "Tutorial step 5",
+   "en": "This is the Rune Forge. Read words here to earn crystals.",
+   "es": "Esta es la Forja de Runas. Lee palabras aquí para ganar cristales."
+  },
+  {
+   "where": "Tutorial step 6",
+   "en": "Press Say It and read the word out loud. Or tap each sound, then press Forge.",
+   "es": "Presiona Say It y lee la palabra en voz alta. O toca cada sonido y luego presiona Forge."
+  },
+  {
+   "where": "Tutorial step 7",
+   "en": "Nice reading! Now tap the Archer Tower.",
+   "es": "¡Buena lectura! Ahora toca la Torre de Arqueros."
+  },
+  {
+   "where": "Tutorial step 8",
+   "en": "Tap open ground beside the trail. Green means you can build there.",
+   "es": "Toca el terreno libre junto al camino. Verde significa que puedes construir ahí."
+  },
+  {
+   "where": "Tutorial step 9",
+   "en": "Spike Pits go on the trail. Tap Spike Pit, then tap the trail.",
+   "es": "Las trampas de púas van en el camino. Toca Spike Pit y luego toca el camino."
+  },
+  {
+   "where": "Tutorial step 10",
+   "en": "Tap your Archer Tower. Later, when you have more crystals, you can make it stronger here. You can also sell it to build somewhere else.",
+   "es": "Toca tu Torre de Arqueros. Más tarde, cuando tengas más cristales, puedes hacerla más fuerte aquí. También puedes venderla para construir en otro lugar."
+  },
+  {
+   "where": "Tutorial step 11",
+   "en": "More defenders are here. Each one is good against different creatures.",
+   "es": "Aquí hay más defensores. Cada uno es bueno contra criaturas diferentes."
+  },
+  {
+   "where": "Tutorial step 12",
+   "en": "Tap Intel to see the creatures in this level and what beats them.",
+   "es": "Toca Intel para ver las criaturas de este nivel y qué las vence."
+  },
+  {
+   "where": "Tutorial step 13",
+   "en": "Read words right to fill the Rift Locks. Full locks open the final wave.",
+   "es": "Lee bien las palabras para llenar los Candados de la Grieta. Los candados llenos abren la ola final."
+  },
+  {
+   "where": "Tutorial step 14",
+   "en": "When these glow, tap them for a big boost.",
+   "es": "Cuando brillen, tócalos para un gran impulso."
+  },
+  {
+   "where": "Tutorial step 15",
+   "en": "Keep reading to earn more crystals. The first wave comes after a few more words. You can also tap the wave button when you are ready.",
+   "es": "Sigue leyendo para ganar más cristales. La primera ola llega después de unas palabras más. También puedes tocar el botón de ola cuando estés listo."
+  },
+  {
+   "where": "Defender name",
+   "en": "Archer Tower",
+   "es": "Torre de Arqueros"
+  },
+  {
+   "where": "Defender card",
+   "en": "Fires steady arrows at rift creatures along the trail.",
+   "es": "Dispara flechas constantes a las criaturas de la grieta en el camino."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Sharpshooter Tower",
+   "es": "Torre Francotiradora"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Heavy arrows that reach far and hit hard.",
+   "es": "Flechas pesadas de largo alcance y gran daño."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Volley Tower",
+   "es": "Torre de Ráfaga"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Fires three arrows at once, at three creatures.",
+   "es": "Dispara tres flechas a la vez contra tres enemigos."
+  },
+  {
+   "where": "Defender name",
+   "en": "Spike Pit",
+   "es": "Foso de Púas"
+  },
+  {
+   "where": "Defender card",
+   "en": "A trap on the trail. Hurts everything that walks over it.",
+   "es": "Trampa en el sendero. Daña a todo lo que camina encima."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Blade Pit",
+   "es": "Foso de Cuchillas"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Sharper spikes. Huge damage to anything that walks over.",
+   "es": "Púas más afiladas con daño masivo al pasar."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Tar Pit",
+   "es": "Foso de Alquitrán"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Sticky tar slows creatures while the spikes hurt them.",
+   "es": "El alquitrán pegajoso frena a los enemigos mientras las púas los dañan."
+  },
+  {
+   "where": "Defender name",
+   "en": "Stone Golem",
+   "es": "Gólem de Piedra"
+  },
+  {
+   "where": "Defender card",
+   "en": "Stands on the trail and holds creatures in place. Rebuilds itself if it falls.",
+   "es": "Se para en el camino y detiene enemigos. Se reconstruye si cae."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Mountain Golem",
+   "es": "Gólem de Montaña"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Huge and tough. Holds 6 creatures and rebuilds faster.",
+   "es": "Enorme y resistente. Detiene a 6 criaturas y se reconstruye más rápido."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Quake Golem",
+   "es": "Gólem Sísmico"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Every slam hits all the creatures it holds.",
+   "es": "Cada golpe golpea a todas las criaturas que sostiene."
+  },
+  {
+   "where": "Defender name",
+   "en": "Frost Totem",
+   "es": "Tótem de Escarcha"
+  },
+  {
+   "where": "Defender card",
+   "en": "Slows creatures in its ring. Frost-resistant foes shrug off chill.",
+   "es": "Ralentiza a cada criatura dentro de su anillo de frío."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Glacier Totem",
+   "es": "Tótem Glaciar"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Periodically freezes non-resistant creatures in its ring.",
+   "es": "Cada pocos segundos congela por completo a los enemigos en su radio."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Blizzard Totem",
+   "es": "Tótem de Ventisca"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "A wider icy storm that slows and steadily chips down unresisted packs.",
+   "es": "Un anillo más amplio y helado que daña mientras ralentiza."
+  },
+  {
+   "where": "Defender name",
+   "en": "Ember Cannon",
+   "es": "Cañón de Brasas"
+  },
+  {
+   "where": "Defender card",
+   "en": "Lobs molten shells that explode and scorch packs of rift creatures.",
+   "es": "Lanza proyectiles fundidos que explotan y queman grupos enteros."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Inferno Mortar",
+   "es": "Mortero Infernal"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Massive fiery blasts with long reach that smash packed waves.",
+   "es": "Explosiones de fuego de largo alcance que destrozan oleadas densas."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Cinder Repeater",
+   "es": "Repetidor de Ceniza"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Rapid-fire blazing shells that keep steady splash pressure on the bridge.",
+   "es": "Disparos rápidos en llamas que mantienen daño constante en área."
+  },
+  {
+   "where": "Defender name",
+   "en": "Tesla Spire",
+   "es": "Aguja Tesla"
+  },
+  {
+   "where": "Defender card",
+   "en": "Arc-tech lightning tower that zaps ground and flying foes and jumps between nearby targets.",
+   "es": "Torre eléctrica que ataca tierra y aire y salta entre enemigos cercanos."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Storm Conduit",
+   "es": "Conducto de Tormenta"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Supercharged arcs chain across 6 creatures at once, shredding swarms and flyers.",
+   "es": "Arcos cargados saltan entre 6 criaturas a la vez, ideal contra enjambres y voladores."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Overcharge Beam",
+   "es": "Rayo Sobrecargado"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Locks a surging plasma arc onto one enemy, ramping damage higher each hit to melt Brutes and Bosses.",
+   "es": "Fija un arco de plasma en un solo enemigo y aumenta el daño con cada golpe."
+  },
+  {
+   "where": "Defender name",
+   "en": "Rail Turret",
+   "es": "Torreta Riel"
+  },
+  {
+   "where": "Defender card",
+   "en": "Electromagnetic railgun that punches straight through heavy enemy armor on ground and air.",
+   "es": "Cañón electromagnético que atraviesa armaduras pesadas por tierra y aire."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Piercing Rail",
+   "es": "Riel Perforador"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Fires a hyper-velocity cyan rail beam that punches through up to 4 enemies in a line.",
+   "es": "Dispara un rayo veloz que atraviesa hasta 4 enemigos en línea recta."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Shatter Coil",
+   "es": "Bobina Rompeescudos"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Massive armor-piercing round that cracks enemy armor for 5 seconds so every tower hits at full power.",
+   "es": "Golpe devastador que rompe la armadura enemiga por 5 segundos para todas tus torres."
+  },
+  {
+   "where": "Defender name",
+   "en": "Gravity Snare",
+   "es": "Trampa de Gravedad"
+  },
+  {
+   "where": "Defender card",
+   "en": "Trail vortex that slows and periodically pulls lighter foes back into tower range. Heavy and anchored foes resist pulls.",
+   "es": "Vórtice en el sendero que jala hacia atrás a enemigos terrestres y voladores."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Singularity Well",
+   "es": "Pozo Singular"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Tactical vortex that pulls lighter foes back and cracks armor for 3 seconds so your towers shred them.",
+   "es": "Jala enemigos hacia atrás con fuerza y rompe su armadura durante 4 segundos."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Stasis Anchor",
+   "es": "Ancla de Estasis"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "Wide graviton field that briefly locks non-resistant ground and air foes in place every 5 seconds.",
+   "es": "Congela por completo a cada enemigo atrapado dentro del vórtice cada pocos segundos."
+  },
+  {
+   "where": "Defender name",
+   "en": "Acid Sprayer",
+   "es": "Rociador de Ácido"
+  },
+  {
+   "where": "Defender card",
+   "en": "Sprays acid that melts armor for a few seconds, so your other towers hit at full power. Ground creatures only.",
+   "es": "Rocía ácido que derrite la armadura por unos segundos, para que tus otras torres hagan daño completo. Solo criaturas de tierra."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Caustic Cloud",
+   "es": "Nube Cáustica"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "A wide burst of acid that melts the armor of a whole pack.",
+   "es": "Una ráfaga amplia de ácido que derrite la armadura de todo un grupo."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Melt Jet",
+   "es": "Chorro Derretidor"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "A focused stream that melts one big creature's armor for a long time.",
+   "es": "Un chorro concentrado que derrite la armadura de una criatura grande por mucho tiempo."
+  },
+  {
+   "where": "Defender name",
+   "en": "Rift Crystal Launcher",
+   "es": "Lanzador de Cristales de la Grieta"
+  },
+  {
+   "where": "Defender card",
+   "en": "Fires rift shards that grow crystals on creatures and weigh them down, even after they walk away. Ground creatures only.",
+   "es": "Dispara fragmentos de la grieta que hacen crecer cristales sobre las criaturas y las frenan aunque se alejen. Solo criaturas de tierra."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Ember Crystals",
+   "es": "Cristales Ardientes"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "The crystals glow red-hot 2 seconds after they grow. Burning creatures take damage, and fire stops healing.",
+   "es": "Los cristales se ponen al rojo vivo 2 segundos después de crecer. Las criaturas en llamas reciben daño, y el fuego detiene la curación."
+  },
+  {
+   "where": "Upgrade name",
+   "en": "Crystal Bloom",
+   "es": "Floración de Cristal"
+  },
+  {
+   "where": "Upgrade card",
+   "en": "One huge shard bursts into crystals across a whole crowd.",
+   "es": "Un fragmento enorme estalla en cristales sobre todo un grupo."
+  },
+  {
+   "where": "Hero power name",
+   "en": "Rally",
+   "es": "Impulso"
+  },
+  {
+   "where": "Hero power card",
+   "en": "Your defenders fire faster for a short time.",
+   "es": "Tus defensores atacan más rápido durante un momento."
+  },
+  {
+   "where": "Hero power name",
+   "en": "Meteor",
+   "es": "Meteoro"
+  },
+  {
+   "where": "Hero power card",
+   "en": "Drops a meteor on the biggest group of creatures.",
+   "es": "Lanza un meteoro sobre el grupo más grande de criaturas."
+  },
+  {
+   "where": "Hero power name",
+   "en": "Time Freeze",
+   "es": "Congelar Tiempo"
+  },
+  {
+   "where": "Hero power card",
+   "en": "Freezes every creature and stops the rift for a few seconds.",
+   "es": "Congela a todas las criaturas y detiene la grieta unos segundos."
+  },
+  {
+   "where": "Creature card (wisp), what it does",
+   "en": "It is small and fast. It comes in big packs.",
+   "es": "Es pequeño y rápido. Llega en grupos grandes."
+  },
+  {
+   "where": "Creature card (wisp), what beats it",
+   "en": "Any tower can stop it.",
+   "es": "Cualquier torre lo puede detener."
+  },
+  {
+   "where": "Creature card (thornback), what it does",
+   "en": "It is slow but tough. Thorns stop some arrows.",
+   "es": "Es lento pero fuerte. Sus espinas detienen algunas flechas."
+  },
+  {
+   "where": "Creature card (thornback), what beats it",
+   "en": "Spike Pits and Golems hit it hard.",
+   "es": "Los Spike Pits y los Golems le hacen mucho daño."
+  },
+  {
+   "where": "Creature card (bramble), what it does",
+   "en": "It runs fast and hits hard. Frost does not slow it much.",
+   "es": "Corre rápido y golpea fuerte. El hielo casi no lo frena."
+  },
+  {
+   "where": "Creature card (bramble), what beats it",
+   "en": "Use Ember Cannons and Archer Towers.",
+   "es": "Usa Ember Cannons y Archer Towers."
+  },
+  {
+   "where": "Creature card (bat), what it does",
+   "en": "It flies over the trail. Spike Pits and Golems can't reach it.",
+   "es": "Vuela sobre el camino. Los Spike Pits y los Golems no lo alcanzan."
+  },
+  {
+   "where": "Creature card (bat), what beats it",
+   "en": "Archer Towers shoot it down.",
+   "es": "Las Archer Towers lo derriban."
+  },
+  {
+   "where": "Creature card (splitter), what it does",
+   "en": "When it falls, it makes two Wisps. Shock does not hurt it much.",
+   "es": "Cuando cae, se convierte en dos Wisps. Los rayos casi no le hacen daño."
+  },
+  {
+   "where": "Creature card (splitter), what beats it",
+   "en": "Ember Cannons burn it and the Wisps.",
+   "es": "Los Ember Cannons lo queman a él y a los Wisps."
+  },
+  {
+   "where": "Creature card (brute), what it does",
+   "en": "It is big and slow. Bark armor blocks some harm.",
+   "es": "Es grande y lento. Su armadura de corteza bloquea parte del daño."
+  },
+  {
+   "where": "Creature card (brute), what beats it",
+   "en": "Hit it hard and often. A Meteor cuts through the bark.",
+   "es": "Golpéalo fuerte y seguido. Un Meteor atraviesa la corteza."
+  },
+  {
+   "where": "Creature card (thornking), what it does",
+   "en": "The Thornking rules the woods. Bark armor guards it. Frost slows it just a bit.",
+   "es": "The Thornking gobierna el bosque. Una armadura de corteza lo protege. El hielo lo frena solo un poco."
+  },
+  {
+   "where": "Creature card (thornking), what beats it",
+   "en": "Build a long line of towers. Save a Meteor for the king.",
+   "es": "Construye una larga fila de torres. Guarda un Meteor para el rey."
+  },
+  {
+   "where": "Creature card (cinderimp), what it does",
+   "en": "Cinder Imps dash down the trail in fast swarms. Frost only slows them a little.",
+   "es": "Los Cinder Imps corren por el camino en grupos rápidos. El hielo solo los frena un poco."
+  },
+  {
+   "where": "Creature card (cinderimp), what beats it",
+   "en": "Archer Towers and Tesla Spires catch them quickly.",
+   "es": "Las Archer Towers y las Tesla Spires los atrapan rápido."
+  },
+  {
+   "where": "Creature card (shieldbearer), what it does",
+   "en": "Its huge shield blocks half of most tower damage. Arrows barely hurt it.",
+   "es": "Su gran escudo bloquea la mitad del daño de casi todas las torres. Las flechas casi no le hacen daño."
+  },
+  {
+   "where": "Creature card (shieldbearer), what beats it",
+   "en": "The Rail Turret punches straight through the shield.",
+   "es": "La Rail Turret atraviesa el escudo."
+  },
+  {
+   "where": "Creature card (shrieker), what it does",
+   "en": "Shriekers fly over the trail in armored shells. Spike Pits and Golems can't touch them.",
+   "es": "Los Shriekers vuelan sobre el camino con caparazones blindados. Los Spike Pits y los Golems no los alcanzan."
+  },
+  {
+   "where": "Creature card (shrieker), what beats it",
+   "en": "Rail Turrets pierce their armor, and Archers help.",
+   "es": "Las Rail Turrets atraviesan su armadura, y los Archers ayudan."
+  },
+  {
+   "where": "Creature card (weaver), what it does",
+   "en": "The Weaver heals the creatures around it. It also gives them a short shield. Fire barely burns it.",
+   "es": "El Weaver cura a las criaturas a su alrededor. También les da un escudo corto. El fuego casi no lo quema."
+  },
+  {
+   "where": "Creature card (weaver), what beats it",
+   "en": "Take out the Weaver first with Rail Turrets.",
+   "es": "Elimina primero al Weaver con Rail Turrets."
+  },
+  {
+   "where": "Creature card (ironwarden), what it does",
+   "en": "The Iron Warden rules the Foundry. It shields nearby creatures and calls in Cinder Imps. Fire and frost barely hurt it.",
+   "es": "The Iron Warden gobierna la Fundición. Protege a las criaturas cercanas y llama a Cinder Imps. El fuego y el hielo casi no le hacen daño."
+  },
+  {
+   "where": "Creature card (ironwarden), what beats it",
+   "en": "Rail Turrets pierce its armor. Keep fast towers ready for the Imps.",
+   "es": "Las Rail Turrets atraviesan su armadura. Ten torres rápidas listas para los Imps."
+  },
+  {
+   "where": "Creature card (galewraith), what it does",
+   "en": "The Gale Wraith rides the wind. Every few seconds it dashes ahead in a burst of speed, but cold stops the dash. Shock and gravity barely hurt it.",
+   "es": "The Gale Wraith viaja con el viento. Cada pocos segundos se lanza hacia adelante con mucha velocidad, pero el frío detiene el impulso. Los rayos y la gravedad casi no le hacen daño."
+  },
+  {
+   "where": "Creature card (galewraith), what beats it",
+   "en": "Chill it with a Frost Totem, because a cold Wraith cannot dash. Then burn it with Ember Cannons.",
+   "es": "Enfríalo con un Frost Totem, porque un Wraith frío no puede lanzarse. Luego quémalo con Ember Cannons."
+  },
+  {
+   "where": "Creature card (cragtroll), what it does",
+   "en": "The Crag Troll heals itself very fast. If you only hit it a little, it will be fine again in a few seconds.",
+   "es": "El Crag Troll se cura muy rápido. Si solo lo golpeas un poco, en unos segundos estará bien otra vez."
+  },
+  {
+   "where": "Creature card (cragtroll), what beats it",
+   "en": "Fire and acid stop the healing, so spray it with an Acid Sprayer or burn it with an Ember Cannon first.",
+   "es": "El fuego y el ácido detienen la curación, así que rocíalo con un Acid Sprayer o quémalo con un Ember Cannon primero."
+  },
+  {
+   "where": "Creature card (shellback), what it does",
+   "en": "This creature wears a thick stone shell. Arrows, fire and lightning barely scratch it.",
+   "es": "Esta criatura lleva un caparazón grueso de piedra. Las flechas, el fuego y los rayos casi no le hacen daño."
+  },
+  {
+   "where": "Creature card (shellback), what beats it",
+   "en": "Acid melts the shell, so every tower hits it at full power. A Rail Turret can also punch right through it.",
+   "es": "El ácido derrite el caparazón, así que todas las torres le hacen daño completo. Una Rail Turret también lo atraviesa."
+  },
+  {
+   "where": "Creature card (rimehound), what it does",
+   "en": "Rime Hounds run in fast packs. Ice cannot slow them, so a Frost Totem and Time Freeze do nothing to them.",
+   "es": "Los Rime Hounds corren en grupos rápidos. El hielo no los frena, así que un Frost Totem y Time Freeze no les hacen nada."
+  },
+  {
+   "where": "Creature card (rimehound), what beats it",
+   "en": "Rift crystals still slow them down. A Golem can block the pack, and a Tesla Spire can zap the whole group.",
+   "es": "Los cristales de la grieta sí los frenan. Un Golem puede bloquear al grupo, y una Tesla Spire puede electrocutar a todos."
+  },
+  {
+   "where": "Creature card (wyvern), what it does",
+   "en": "The Spire Wyvern flies over the bridges, so crystals, spikes and Golems cannot touch it. Its scales block some damage.",
+   "es": "El Spire Wyvern vuela sobre los puentes, así que los cristales, los pinchos y los Golems no lo tocan. Sus escamas bloquean algo de daño."
+  },
+  {
+   "where": "Creature card (wyvern), what beats it",
+   "en": "Archers, Tesla Spires and Rail Turrets can hit it in the air, so mix them in with your crystals.",
+   "es": "Los Archers, las Tesla Spires y las Rail Turrets pueden darle en el aire, así que combínalos con tus cristales."
+  }
+ ]
+}

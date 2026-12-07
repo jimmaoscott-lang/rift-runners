@@ -23,9 +23,56 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-125: Speech fixes from Mr. Scott's Dec 6 mic test (first sound, tch, x, two ng runes tap only)
+
+Status: ready (any time; no order needed with the other waiting prompts)
+Prewritten code: yes (tested on Studio 82d82d1; folder studio-code/S-125/)
+Goes with: Test 61 problems 1 to 4
+
+Why: Mr. Scott's mic test on 82d82d1 (294 tries) found correct readings failing (peg, bike, vodge, jetch four times, veng) and "nest" passing for "next". The causes are in the Azure sound scores: the mic clips the first sound, Azure's own first guess for tch is right while the score is low, nothing checks the k in x, and Azure hears ng after short e as n. Claude's speech rule calls; details in Test 61 and studio-code/S-125/README.md.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-125: four small speech checking fixes from Mr. Scott's mic test. Do only this task.
+
+Claude has already written and tested the code for this task against Studio commit 82d82d1. Copy it exactly from the folder studio-code/S-125/ in the GitHub repository jimmaoscott-lang/rift-runners (main branch). Do not retype it, reorder it or "improve" it. Read studio-code/S-125/README.md first. If a FIND text does not match the current code, stop and tell Mr. Scott.
+
+How the code files work: each file ending in .edits.txt is a list of edits for one file. Every edit gives a FIND text (it appears once in the file) and a REPLACE text. Apply the edits in order, keeping every space. studio-code/S-125/S-125.patch is the same change as one diff, for reference.
+
+Files to change: src/lib/speech.ts (only scoreAzureWord and the constants just above it), src/data/level1.ts (two runes only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else in speech.ts (listening, Azure and Chrome calls, voice profiles, word voice fits, Spanish L1 mode, grace, calibration, WAV encoding, the S-121 tap only code if it is in), every other word and level, RuneForgePanel.tsx, QuickVoiceCheckModal.tsx, every Lab file, audio, save data. Nothing a student sees changes, except that veng and freng now show the tap choices instead of a speak button.
+
+1. src/lib/speech.ts: copy the 4 edits in studio-code/S-125/speech.ts.edits.txt exactly.
+   What they do, so you can check them: four new limits (ONSET_SWAP_MAX 45, SH_CH_OWN_FIRST_MIN 90, SH_CH_OWN_FIRST_FLOOR 40, X_K_MIN 70); a ch, sh or tch sound passes when Azure's first guess is that same sound at 90 or more and the sound scored 40 or more; for a word with x, a k under 70 that Azure did not guess as k or g at all becomes a consonant miss; the first consonant of a word counts as a swapped consonant only under 45 (every other consonant keeps 60).
+
+2. src/data/level1.ts: copy the 2 edits in studio-code/S-125/level1.ts.edits.txt exactly. They add noSpeak: true to the runes freng and veng in W3_L4_RUNES (Mistveil Gorge). Their tiles, choices and clips do not change.
+
+3. Must keep working: speech checking for every word in Worlds 1 to 3, tap mode, Spanish supports, grace, voice fits and Voice Check, rift locks, saved progress, the Balance Lab and Builder Mode.
+
+4. Run npm run lint and npm run build and fix anything they report (do not change Claude's code to fix them; tell Mr. Scott instead). Add a docs/SESSION-LOG.md entry starting: "S-125: speech fixes from Mr. Scott's mic test (first sound limit 45, tch own sound, x needs its k, veng and freng tap only)."
+
+5. In BUILD.md, in the "Mr. Scott's decisions" section, add this line exactly:
+- Speak mode (Claude, Dec 6, from Mr. Scott's mic test, S-125): the first consonant of a word counts as a wrong sound only under 45, because the mic often clips the start; ch, sh and tch pass when Azure's own first guess is the right sound at 90 or more and the sound scored 40 or more; a word with x misses when its k scores under 70 and Azure did not guess k or g. The runes veng and freng are tap only, like theng (Azure hears ng after short e as n).
+
+Done when:
+- Lint and build pass.
+- speech.ts differs from before only inside scoreAzureWord and in the four new limits above it.
+- In Mistveil Gorge, veng and freng show tap choices only (no speak button); sping, grong and frung still have the speak button.
+- The SESSION-LOG entry and the BUILD.md line are there.
+```
+
+CLAUDE TESTS AFTER:
+- The Studio speech.ts and level1.ts match the files Claude tested (apply S-125.patch in reverse to the Studio copy, or diff against the scratch copy).
+- `mic_eval.mts` on the four fixtures: 462 right, 9 missed, 12 passed in plain mode; `mic_replay.mts` outcomes on the three older fixtures identical to 82d82d1; `s103_table.mts` 90 of 92 and 0 dropped-letter passes; `s125_speech.mts` 0 problems.
+- In the browser at 1093 x 614, Mistveil Gorge: veng and freng show tap choices only.
+- Mr. Scott by hand afterward: say peg, bike, jetch and next (and "nest" for next) on the rebuilt mic test page.
+
+---
+
 ## S-124: Lab counts battle orders, scout reports and Rift Seals as word reads (Lab only)
 
-Status: ready (S-112 and S-113 are synced and tested, Test 61; Claude rechecked Dec 7: sim.ts is unchanged since 82d82d1 and readingExtras.ts does not exist yet)
+Status: ready (Dec 7, Test 62: S-112 and S-113 are synced and tested; the sim.ts patch still applies cleanly to Studio 56466e2)
 Prewritten code: yes (tested on Studio 82d82d1 with Mr. Scott's card ramp; folder studio-code/S-124/)
 Goes with: CHECKLIST "Fluency and comprehension checks", Balance Lab rule for battle orders, Seals and scout reports
 
@@ -744,7 +791,7 @@ CLAUDE TESTS AFTER: W4-L1 Expert and W8-L1 Hard Tune to ramp (4 seeds) and W8-L1
 
 ## S-112: Lab speed 5: Power Plan uses every processor core (Lab only)
 
-Status: tested (passed Dec 7, Test 61, Studio 56466e2: the four files match studio-code/S-112 exactly)
+Status: tested (passed Dec 7, Test 62, Studio 56466e2)
 Goes with: Fable Lab speed review 3.1, second half
 Prewritten code: yes (tested on Studio 82d82d1). The code is in `studio-code/S-112/` in this repo (main branch). AI Studio copies it exactly.
 
@@ -785,7 +832,7 @@ CLAUDE TESTS AFTER: diff of the Studio against studio-code/S-112 (the four files
 
 ## S-113: Lab stays awake during long runs; save warning (Lab only)
 
-Status: tested (passed Dec 7, Test 61, Studio 56466e2: the files match studio-code/S-113 exactly)
+Status: tested (passed Dec 7, Test 62, Studio 56466e2)
 Goes with: Fable Lab speed review 3.3 and 3.4
 Prewritten code: yes (tested on Studio 82d82d1, on top of the S-112 files). The code is in `studio-code/S-113/` in this repo (main branch). AI Studio copies it exactly.
 

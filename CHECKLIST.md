@@ -17,14 +17,17 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Mr. Scott runs S-43 and syncs; Claude tests it (passed Dec 2)
 - [ ] Mr. Scott emails IT (Dec 2): unblock the four addresses above, a student login, and a student Chromebook for testing
   - The four addresses: `jimmaoscott-lang.github.io`, `rift-runners-speech.jimmaoscott.workers.dev`, `fonts.googleapis.com`, `fonts.gstatic.com`
+- [ ] Mr. Scott (Dec 7): give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx`; attach the filled sheet to a Claude session when it comes back
+- [ ] Mr. Scott (Dec 7): when the Chromebook arrives, turn on Español, tap a Spanish meaning, and tell Claude whether a Spanish voice plays
+- [ ] Opus (Dec 7): tap check prompt with prewritten code, then the first-launch language question prompt (full list under "Features still to come", Spanish supports review)
 
 ## Balance and playtests
 
 - [ ] Lab speed (Fable review 2, checked in Test 54): same numbers, faster Lab. Do before fix round 3
   - [x] Batch A: S-108, S-109, S-110 synced (Studio 9e5f352); Claude reran the same-numbers checks, all identical (Test 57, Dec 6)
   - [x] S-111 synced (Studio 82d82d1) and passed (Test 60, Dec 6)
-  - [x] Batch B: S-112 and S-113 synced (Studio 56466e2); files match studio-code exactly (Test 61, Dec 7)
-  - [ ] Mr. Scott times one Tune to ramp (W8-L1 Hard) on his computer
+  - [x] Batch B: S-112 and S-113 synced (Studio 56466e2) and passed; files match studio-code byte for byte, same numbers, 2.0x to 3.2x faster on 4 cores (Test 62, Dec 7)
+  - [ ] Mr. Scott times one Tune to ramp (W8-L1 Hard) on his computer and checks the screen stays on during a long run
 
 - [x] Wave redesign (Opus): done Dec 2 (S-46 to S-51). start from docs/balance-sweeps/2026-12-02-full-run-after-S-43.md. One level at a time; Claude tests each wave list on the Lab robot (8 rolls) before writing its prompt. Each level gets its own list for that one difficulty, so its other difficulties do not move.
   - [x] S-46 (a level can have its own wave list for one difficulty) and S-47 (W1-L4 Hard waves, 0.66): passed Dec 2
@@ -147,6 +150,15 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Save check (Mr. Scott, Dec 5): run S-93 (AI Studio reports where and how progress is saved, no changes). Then, with the student Chromebook login: play one level, sign out, sign back in, and confirm progress and weapon totals are still there. If progress is lost, plan a cloud save (also needed for progress across devices)
 - [ ] Later, maybe: painted world map per world (mockups/World-map-mockup.png), reading the same save data as S-67; needs one Gemini map painting per world
 
+- [ ] Spanish supports review (Dec 7; report in `reports/Emergent bilingual supports review.md`; decisions in DESIGN.md section 8). Mr. Scott decided Dec 7: the student controls the supports; students are a blend of all three kinds; the school is in Texas.
+  - [ ] Mr. Scott: give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx` and attach the filled sheet to a Claude session when it comes back
+  - [ ] Opus: tap check prompt with prewritten code (with the Spanish voice fit on, "chip" passes for "ship" in the level that teaches sh and ch; also two tap choices for short a/o and i/e misses)
+  - [ ] First-launch language question, neutral preset name, each switch separate
+  - [ ] Spanish line under miss coaching; mic-blaming wording; offer tap after two spoken tries
+  - [ ] After the review comes back: corrections prompt (meanings, cognate tags, one Spanish name per game term, remove the "Load MP4" line), then record Spanish meanings and tips
+  - [ ] When the Chromebook arrives: turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays
+  - [ ] Pictures for concrete words (Mr. Scott makes the art in AI Studio or Gemini)
+  - [ ] Voice fit: cover dropped final consonants; count Spanish fits apart from personal voice profiles in the teacher note
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")
 - [ ] IT Stage 1 prompts written with prewritten code (Dec 6): S-121 (Tap only mode, no microphone) and S-122 (safer teacher code change). Mr. Scott confirmed the decisions Dec 6 (tap only OFF by default, changed later Dec 6: the mic stays on and a teacher turns it off if IT asks; no in-game code reset; Builder code off once a custom code is set). Run S-121 first, then S-122. Address check done: today's only extra address is one /health call to the speech worker at page load
 - [ ] IT proposal (docs/IT-PROPOSAL.md, Dec 6): before it goes to IT, a teacher-locked Stage 1 setting (speak buttons hidden, no speech worker check), a changeable teacher lock code, Mr. Scott's call on the Chrome backup engine, and a live browser check of the addresses
@@ -189,7 +201,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Scout report question (Mr. Scott, Dec 6): one question, type rotates by world (W5 detail, W6 sequence, W7 cause and effect, W8 inference). Pays crystals as word-equivalents, never changes the battle
 - [x] Opus: word plan for W3-L4 to W8-L5 (Dec 6): docs/WORD-PLAN.md and docs/word-plan.json. Every pool 0 flags in check_decodable.py --plan and word_check.py. Includes heart words and verb and noun banks per world
 - [x] Balance Lab rule for battle orders, Seals and scout reports decided and tested on scratch (Opus, Dec 6, docs/LAB-READING-EXTRAS.md): order 1.5 word reads, scout report 2 to 3 plus a 1 word question, Seal 5 to 10
-- [ ] Mr. Scott runs S-124 (prewritten code; ready since Dec 7) before fix round 3
+- [ ] Mr. Scott runs S-124 (prewritten code; released Dec 7, Test 62: patch still applies) before fix round 3
 - [x] Reading cards between waves start at 3 a level in World 3 and ramp up: World 4: 4, World 5: 5, Worlds 6 to 8 every gap (Mr. Scott, Dec 6); S-124 retested with this schedule
 - [x] Sonnet: W3-L4 word-list prompt from docs/WORD-PLAN.md (Dec 6): S-101 (rules, speech, Spanish for the new endings) and S-102 (words, clips, level), list checked by tools/studio-tests/w3l4_list.py
 - [x] Mr. Scott runs S-101 (any time), then S-102 once the Power Plan allows new levels; a Sonnet chat tests both (both run Dec 6; Opus tested them in Test 51: passed, three follow-ups)
@@ -198,6 +210,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Mr. Scott runs the new S-103 (start blends) and syncs; Claude tests it (passed Dec 6, Test 53, Studio 7c7dc69)
 - [x] Mr. Scott's real mic check after S-103 (Dec 6): played all of Mistveil Gorge on Expert; misreads were all caught; only the rune grong was marked wrong when read right
 - [x] grong on the mic test page (Mr. Scott, Dec 6): passed 4 of 5 read right. No change
+- [x] Mr. Scott's mic test of 82d82d1 (Dec 6, 294 tries): Claude found every wrong call and its cause (Test 61)
+- [ ] S-125 (speech fixes: first sound limit 45, tch own sound, x needs its k, veng and freng tap only): prewritten and tested; Mr. Scott runs it any time; Claude tests after sync; then Mr. Scott says peg, bike, jetch, next and "nest" on the rebuilt mic test page
+- [x] Azure busy (429) for over a minute at about 5 tries a minute (Test 61 problem 5): check the Azure plan and its limits before a full class uses speak mode (Opus or Sonnet session with whoever set up Azure)
+  - Found Dec 7: the Free (F0) plan allows 1 speech check at a time, and Microsoft does not let that be raised. Standard (S0) allows 100 at a time. Notes: DESIGN.md (Speech checker, Azure limits)
+- [ ] Before a full class uses speak mode: Mr. Scott decides whether to move the Speech resource (reading-fluency-speech, East US) to Standard S0 with a budget alert, and whether the district pays. Until then, plan on speak mode for one or two students at a time. For 8 to 10 students at once: about $7 to $8 a month on S0; Claude recommends S0 with a $15 budget alert
+- [ ] Mr. Scott on the mic test page: 5 correct tries each of jut, jab, jog, chop, shut and shop, plus 2 vowel misreads of each, so Claude can decide the vowel-after-j rule (Test 61 problem 6)
+- [ ] Watch (Test 61): grip (g swallowed into r, 50), moth (th heard as t, 49), chib, chot, thab, one try each
 - [ ] Watch: grong. If students read it right and miss often, attach a mic test download and Claude checks the Azure numbers or makes it tap only
 - [ ] Watch: the 92 limit for a first letter heard as l or r has thin room (correct blank 92 to 97, dropped-letter readings up to 89 over two Azure runs); decide from real mic tries (Test 53 problem 1)
 - [ ] Watch: grace mode passes a swapped first letter (plack, vrog) at 84 or more; check real mic tries before changing (Test 52 problem 3)

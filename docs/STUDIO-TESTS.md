@@ -4,19 +4,67 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
-## Test 61: S-112 and S-113 synced; copy check passed (December 7, 2026)
+## Test 62: S-112 and S-113 synced (Studio 56466e2, December 7, 2026, Opus)
 
-Studio 56466e2 (one commit on top of 82d82d1). This was the first run of the prewritten code arrangement.
+Synced: one commit, 56466e2 (S-112 and S-113). **S-123 and S-119 to S-122 are not on GitHub yet**, so they were not tested. If they were built in AI Studio, the sync did not include them.
 
-**Verdict: passed.** AI Studio copied the code exactly.
+Result: **both passed every Done when item Claude can test.** No problems found.
 
-- The commit changes eight files: `powerPlanPool.ts` and `keepAwake.ts` (new), `labTypes.ts`, `labWorker.ts`, `PowerPlanPanel.tsx`, `BalanceLabScreen.tsx`, `BUILD.md` and `docs/SESSION-LOG.md`. No game, level, word or speech file changed, and `sim.ts` is untouched.
-- All six code files are the same, byte for byte, as the copies in `studio-code/S-112/` and `studio-code/S-113/`. Those exact files were tested on Dec 6 on the same base commit: Power Plan results identical to the single-worker code at pool sizes 1, 2 and 4, about 1.7 to 2.5 times faster on 4 cores, Stop and Resume, keep awake, the save warning, and 0 golden plans moved.
-- S-124 recheck: `sim.ts` still has `runPreWaveReading` and the `this.hpRng = createRng(...)` line, and `src/balance/readingExtras.ts` does not exist yet. S-124 is ready.
+| Check | Result |
+|---|---|
+| Files match studio-code | All six files (powerPlanPool.ts, labTypes.ts, labWorker.ts, keepAwake.ts, PowerPlanPanel.tsx, BalanceLabScreen.tsx) are byte for byte the same as `studio-code/S-112` and `studio-code/S-113`. No other file in `src` changed. BUILD.md got both notes word for word; the Studio SESSION-LOG has both entries. |
+| Lint and build | Pass. |
+| Same numbers (4 workers, headless Chrome) | W8-L1 Hard Tune: health 0.448, Lab 100 / 85.1, hash cc7cef7fe009f12e. W4-L1 Expert Tune: 0.296, 100 / 85.5, cba226883c51b08b. W8-L1 Hard 8-seed alarm: 77.5 / 58.0, 7ae08d5d8a98c4ce. All three equal the old one-worker result. |
+| Speed (4 shared cores) | 15.7 s, 25.5 s, 22.8 s (old one worker: 31.5 s, 80.5 s, 57.9 s). |
+| "Using N cores" | Shows "Using 4 cores" during runs. |
+| Stop | 4 workers alive, 0 after Stop, nothing saved, Run button back. |
+| Close the Lab mid-run | 4 workers made, 4 ended, nothing saved. |
+| Run all Worlds 5 to 8, Stop, Resume | Step 1 (W5-L1 Hard tune, 0.206) saved; Resume ran step 2 from the saved 0.206; 0 workers after each Stop. |
+| Elapsed time | Ticks once a second (0.0, 1.0 ... 6.0). |
+| Keep awake | Web Lock "rift-lab-run" (shared) and a screen wake lock held during a run, asked again after the tab comes back, both let go at Stop. Same on a regular Balance Lab run. |
+| Save warning | Red message shows after a failed save and goes away after the next good save. |
+| Regular Balance Lab | Runs to the end (104 s). |
+| Game unchanged | Golden plans: 0 of 120 moved. Level 1 opens at 1366 x 768 and 1093 x 614 with only the usual console errors (missing favicon, speech worker blocked from Claude's computer). |
 
-**Not done:** lint, build and the browser runs were not repeated on 56466e2, because the code is identical to what was tested. Not tested by anyone yet: a real laptop screen staying on during a long run.
+Also checked: the S-124 code (`studio-code/S-124/sim.ts.patch`) still applies cleanly to 56466e2, because sim.ts has not changed since 82d82d1. S-124 moves from hold to ready.
 
-**Mr. Scott checks by hand:** run one Tune to ramp on W8-L1 Hard on the live play link. It should show "Using N cores", give health 0.448 and Lab 100 / 85.1, and finish faster than before. Tell Claude roughly how long it took.
+Headless limits: real wake lock and screen dimming cannot be seen here (a fake lock records the calls). **Mr. Scott by hand:** during one long Power Plan run on his computer, the screen stays on; note how long one Tune to ramp on W8-L1 Hard takes.
+
+---
+
+## Test 61: Mr. Scott's real mic test on 82d82d1 (December 6, 2026, Opus)
+
+Source: Mr. Scott's export from the mic test page built on Studio 82d82d1, real mic and real Azure on his computer (saved as `tools/studio-tests/mic-fixtures/2026-12-06.json`). 294 tries on 82d82d1 across W1-L4, W1-L5, W2-L1 to W2-L3, W3-L3 to W3-L5. The 91 older tries in the same file (build 8656304, Dec 1) were used only as extra checks. Claude replayed every try through the game's own `scoreAzureWord` in Node; the replay matched the game's call on every Azure try. Marks mean "the game's call was right".
+
+**The game was wrong on 32 marked tries (27 correct readings missed, 5 misreads passed), plus one unmarked jetch.**
+
+| Group | Tries | Why, from the Azure sound scores | What happens |
+|---|---|---|---|
+| Test page only: Azure busy | freng 4, veng 2 | Azure said "too many requests" (429) at 22:40 and again at 22:41. The page fell back to Chrome, which cannot judge made-up words, and Chrome heard other speech in the room ("Potential European UK"). | Not a game bug: the game makes runes tap only while Azure is paused. But see problem 5. |
+| Test page only: tap-only words | baf 3, theng 2 | The page lets you speak words the game keeps tap only. | No change. |
+| First sound clipped | peg, bike, vodge | First consonant 50, 54 and 55, with a neighbor sound first (h, m, l). Real first-sound misreads in every saved test scored 0 to 3. | **Fixed by S-125.** |
+| tch | jetch 4 (+1 unmarked) | tch scored 66, 66, 66, 46 while Azure's own first guess was tch at 92 to 100. | **Fixed by S-125.** |
+| ng after short e | veng 2 | ng 22 and 3, Azure heard n at 96 to 99. theng (already tap only) the same. | **S-125 makes veng and freng tap only.** |
+| x | "nest" for next 2 (passed) | k 46 and 63, and Azure's guesses for that sound were e and s, no k. | **Fixed by S-125.** |
+| Vowel after j | "job" for jab 2 (passed) | a scored 60 and 79 with Azure's first vowel guess o at 100, but the vowel after j is exempt from the swap check (Nov 30 rule). | Known limit; not changed (problem 6). |
+| s and z | "sess" for zess (passed) | s and z count as the same sound (recorded decision). | Not changed. |
+| Watch only | pin, chib, chot 2, moth, thab, grip | pin: broken capture (completeness 0, everything low). chib: last b heard as m (36). chot: Azure looks up "chott" as "shott" (once), last t heard as p 49 (once). moth: th heard as t (49). thab: first sound heard as a vowel. grip: g swallowed into the r (50, under the 92 start-blend limit). | One try each; no change yet. |
+
+**Compared with the saved fixtures (Nov 30, Dec 1, Dec 1b; 150 readings).** The same first-sound weakness shows there: correct "fan", "fun", "dig" and "mep" had first sounds of 28 to 57, and misreads like "lit" for hit (46), "pit" for fit (64), "bed" for fed (64) and "wed" for bed already pass, because Azure often scores a real first-sound swap high. So lowering the first-sound limit to 45 loses no catch the game was making. No saved fixture has a tch, x or ng word, which is why these never showed before. The saved "jut" read right is the one reading the j exemption protects.
+
+**Ranked problems**
+
+1. **jetch fails when read right, every time** (high confidence; 5 of 5 tries). Students reading the tch runes correctly lose the word. Fix: S-125.
+2. **First sound clipped turns a correct word into a miss** (high confidence on the cause, from the scores; 3 tries today, the same pattern in older fixtures). Affects any word in any world. Fix: S-125.
+3. **"nest" passes for "next"** (high confidence; 2 of 2). The xt lock in Mistveil Gorge does not check the k. Fix: S-125.
+4. **veng cannot pass when read right** (high confidence for Mr. Scott's voice; 2 of 2, and theng the same). freng had no Azure try today; Claude makes it tap only for the same spelling and the same sound. Fix: S-125.
+5. **Azure refused checks (429) for more than a minute at about 5 tries a minute** (medium confidence on the cause). Network timeouts also hit lock and dock at 22:27 to 22:28. A class of 25 sends far more than 5 tries a minute, so if this is the Azure free tier's limit, most speak tries in a full class will fall back to Chrome (real words) or tap (runes). Not a speech rule; needs a check of the Azure plan before classroom use (CHECKLIST).
+6. **"job" passes for "jab", and "jitch" will pass for "jetch" after S-125** (medium confidence). Both come from the Nov 30 rule that skips the vowel check after j, ch, sh and y. Saved data: it saves 1 correct reading (jut) and lets 3 misreads through. Too little to change the rule. Mr. Scott: 5 correct tries each of jut, jab, jog, chop, shut, shop, and 2 planted vowel misreads of each, on the mic test page.
+7. Watch: grip, moth, chib, chot, thab (one try each).
+
+**S-125 on a scratch copy (all marked tries, tap-only words left out, 483 tries):** plain mode 454 right, 16 missed, 13 passed before; 462, 9, 12 after. Grace and Spanish improve the same way. Older fixtures: every outcome identical in three modes. 92 start-blend readings: 90 of 92, 0 dropped-letter passes, as before. Lint and build pass.
+
+**Not tested here:** nothing was heard; Claude's computer cannot reach the speech worker. After S-125 is synced, Mr. Scott checks by hand on the rebuilt mic test page: peg, bike, vodge, jetch, next and "nest" for next.
 
 ---
 
