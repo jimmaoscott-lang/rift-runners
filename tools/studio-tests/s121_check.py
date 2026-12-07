@@ -110,6 +110,8 @@ async def new_page(b, errs, init_storage=None):
     await ctx.add_init_script(HOOKS)
     if init_storage is not None:
         await ctx.add_init_script("if(!sessionStorage.getItem('__seeded')){sessionStorage.setItem('__seeded','1');localStorage.setItem(%s,%s);}" % (json.dumps(KEY), json.dumps(init_storage)))
+    # Since S-129 a fresh device gets the "Want Spanish help?" card first. Mark it answered (once per tab) so it does not cover this test.
+    await ctx.add_init_script("if(!sessionStorage.getItem('__lang')){sessionStorage.setItem('__lang','1');var k=%s;var s={};try{s=JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){};s.settings=Object.assign({},s.settings||{},{languageAsked:true});localStorage.setItem(k,JSON.stringify(s));}" % json.dumps(KEY))
     page = await ctx.new_page()
     page.on("pageerror", lambda e: errs.append("pageerror: " + str(e)))
     def on_console(m):

@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Opus): Test 68, S-130 and S-131 tested; S-132 and S-133 written
+
+- Mr. Scott ran this session. Studio repo only read (08c2f1a).
+- Test 68: S-130 and S-131 passed every Done when item. Synced files equal studio-code byte for byte; lint and build pass; 18 of 18 unit checks; speech calls unchanged (plain, grace, Spanish); 16 of 517 tap checks; `s130_teacher_note.py` 30 of 30, `s131_forge_check.py` 16 of 16, `s121_check.py` 41 of 41 at both sizes. `s121_check.py` needed a fix for the S-129 question card (script only).
+- Reading call (DESIGN.md section 8): the first spoken miss says "The mic heard something different. Check the (sound), then read it again."; "read it clearly" is gone; with Spanish captions on, eleven Forge coaching lines get a Spanish line that names "the marked part of the word". Tap after two spoken misses at full pay not built.
+- Prewritten code `studio-code/S-132/` (new forgeSpanish.ts, 4 edits in RuneForgePanel.tsx), tested on 08c2f1a: lint and build pass, 37 of 37 unit checks, new `s132_forge_spanish.py` 22 of 22 at both sizes.
+- Prompts: S-132 (miss wording and Spanish line), S-133 ("8-seed tune" note), S-93 added to the batch. New Spanish lines for the Spanish teacher in `docs/spanish-review/New lines Dec 7.md`.
+
+---
+
 ## December 7, 2026 (Opus): teacher note prompts S-130 and S-131, prewritten and tested
 
 - Mr. Scott ran this session. Studio repo only read (c679c9e).

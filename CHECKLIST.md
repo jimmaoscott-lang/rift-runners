@@ -22,7 +22,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Opus (Dec 7): tap check prompt with prewritten code (S-128, studio-code/S-128/), then the first-launch language question prompt (S-129, studio-code/S-129/)
 - [x] Mr. Scott: run S-128 in AI Studio and sync now; then run S-129 and sync now. Claude tests both (Studio 99008d0 and c679c9e, Test 66: passed)
 - [x] Teacher note prompt (Opus, Dec 7): S-130 (teacher note behind Teacher Mode, neutral names, sound check and Spanish voice fit counts, caution line; studio-code/S-130/) and S-131 (Forge score readout Teacher Mode only, +18 during a sound check; studio-code/S-131/). Test 67
-- [ ] Mr. Scott: run S-130 in AI Studio, then S-131, then sync once. Claude tests both
+- [x] Mr. Scott: run S-130 in AI Studio, then S-131, then sync once. Claude tests both (Studio 08c2f1a, Test 68: passed)
+- [ ] Mr. Scott: run S-132, then S-133, then S-93, then sync once. Claude tests them
 - [ ] Mr. Scott: listen to the two new Leda lines (the tap check line, and "Want Spanish help?" on a fresh device)
 - [ ] Mr. Scott, after S-128 syncs, on the real mic with Spanish voice fit on: ship said as "chip" and chop as "shop" (W2-L1), thin as "tin" (W2-L2), rip as "rep" and peg as "pig" (W1-L3). Each should show the two-sound Sound check
   - Dec 7: ship said as "chip" and chop said as "shop" on the real mic both showed the Sound check (2 sound buttons), as designed. The rest (thin as "tin", rip as "rep", peg as "pig") is put off until later; Mr. Scott does not want a full level playthrough for it now
@@ -36,7 +37,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Fix round 3 run and written (Dec 7, Sonnet): report docs/balance-sweeps/2026-12-07-fix-round-3.md, prewritten code studio-code/S-127/, prompt S-127
 - [x] Mr. Scott runs S-127 (Lab only), syncs; Claude tests it (Studio f9aa406, Test 64: passed)
 - [ ] Fix round 4: Hard rule 3 on W8-L3, W5-L2, W4-L4 (W8-L4 on the line). Then game-feel decisions and the Power Plan lock
-- [ ] Mr. Scott, any time (cosmetic, give AI Studio directly): Power Plan tab note says "4-seed tune"; change it to "8-seed tune"
+- [x] Power Plan tab note "4-seed tune" to "8-seed tune": written as S-133 (Dec 7) so it rides in the batch
 
 ## Balance and playtests
 
@@ -176,9 +177,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] First-launch language question, neutral preset name, each switch separate: S-129 written Dec 7; S-128 and S-129 synced and passed (Test 66)
   - [x] (S-130, written Dec 7) Teacher note prompt: tap check counts (already kept in the Forge stats), "emergent bilingual" wording, counts worded for LPAC and ARD; put the results screen's Teacher / IEP Note box and the Settings Teacher Progress section behind the teacher lock; rename the support list items (no "Spanish L1"); Forge button +18 during a first-try tap check (Test 65 problem 1, Test 66 problems 1, 2 and 4)
   - [x] Small prompt: show the Forge speech score detail line only in Teacher Mode (Test 65, problem 2): S-131, written Dec 7
-  - [ ] Add the S-129 Spanish lines (question, buttons, "Ayuda en español") to the Spanish teacher's review
+  - [x] Add the S-129 Spanish lines (question, buttons, "Ayuda en español") to the Spanish teacher's review (Dec 7: `docs/spanish-review/New lines Dec 7.md`, with the S-132 lines)
+  - [ ] Mr. Scott: give the Spanish teacher `docs/spanish-review/New lines Dec 7.md` with the sheet (15 short lines)
   - [ ] Later, maybe: name which sound the Spanish voice fit accepted in the teacher note (review report, "Teacher note counts")
-  - [ ] Spanish line under miss coaching; mic-blaming wording; offer tap after two spoken tries
+  - [x] Spanish line under miss coaching and neutral miss wording: S-132 written (Dec 7, studio-code/S-132). Tap after two spoken tries at full pay not built (decision in DESIGN.md section 8)
   - [ ] After the review comes back: corrections prompt (meanings, cognate tags, one Spanish name per game term, remove the "Load MP4" line), then record Spanish meanings and tips
   - [ ] When the Chromebook arrives: turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays
   - [ ] Pictures for concrete words (Mr. Scott makes the art in AI Studio or Gemini)

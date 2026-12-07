@@ -23,9 +23,81 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-133: Power Plan note says "8-seed tune" (Lab only, one line)
+
+Status: ready (run after S-132)
+Prewritten code: no (one text change)
+Goes with: Test 64 problem 1
+
+Why: the grey note under the Power Plan buttons still says "4-seed tune". S-127 changed the tune to 8 seeds. Teacher Lab only; no student sees it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-133: one text fix in the Balance Lab. Do only this task.
+
+File to change: src/components/PowerPlanPanel.tsx only. Also docs/SESSION-LOG.md.
+Leave alone: every number, every Lab run, and every other file.
+
+1. In src/components/PowerPlanPanel.tsx, in the grey note under the Power Plan buttons (near line 794), change "4-seed tune" to "8-seed tune". In the code comment near line 407, change "4-seed tune" to "8-seed tune" too. Change nothing else.
+2. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-133: Power Plan note says 8-seed tune (text only)."
+
+Done when:
+- Lint and build pass.
+- The Power Plan note reads "(8-seed tune, then 8-seed alarms & control)".
+- The words "4-seed" appear nowhere in src.
+- No sync yet: run S-93 next, then sync once.
+```
+
+CLAUDE TESTS AFTER:
+- `git diff` shows only those two text changes in src; `grep -rn "4-seed" src` finds nothing.
+
+---
+
+## S-132: Kinder miss wording and a Spanish line under the Forge feedback
+
+Status: ready
+Prewritten code: yes (tested on Studio 08c2f1a; folder studio-code/S-132/)
+Goes with: CHECKLIST Spanish supports item "Spanish line under miss coaching; mic-blaming wording"; supports review item 5; DESIGN.md section 8
+
+Why: after a spoken miss the Forge says "Let's check the sh sound" or "read it clearly", which puts the blame on the student even when the mic misheard an accent. And the Forge coaching after a miss is the one place with no Spanish at all, so a student with Spanish captions on gets no help reading the coaching.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-132: Change two Forge miss lines to neutral wording, and show a Spanish line under the Forge feedback when Spanish captions are on. Do only this task.
+
+Files to change: add src/lib/forgeSpanish.ts (new); change src/components/RuneForgePanel.tsx (4 edits only). Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: speech checking (src/lib/speech.ts), the sound check (src/lib/tapCheck.ts), crystal amounts, the Sound Rule card, Voice Check, the teacher note, Tap only mode, the Spanish help panel and save data.
+
+Claude wrote and tested the code. It is in studio-code/S-132/ in jimmaoscott-lang/rift-runners (main branch); README.md there explains it in plain words. Copy it exactly: do not retype, reorder, rename or "improve" it. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+
+1. Copy studio-code/S-132/forgeSpanish.ts to src/lib/forgeSpanish.ts, whole and unchanged.
+2. Apply the 4 edits in studio-code/S-132/RuneForgePanel.tsx.edits.txt to src/components/RuneForgePanel.tsx.
+   What they do: after a first spoken miss the Forge says "The mic heard something different. Check the "sh" sound, then read it again." When the mic hears nothing it says "The mic caught no word. Press SAY IT and try again." With Spanish captions on, a Spanish line shows under the feedback line for eleven coaching lines.
+3. The look (yours, small): the Spanish line may match the look of the other Spanish captions in the Forge, but keep it at least 11 px, keep lang="es", and keep it inside the feedback box. Do not change any text the code sets.
+4. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-132: neutral Forge miss wording; Spanish line under Forge coaching when Spanish captions are on. Code from studio-code/S-132." Add to Mr. Scott's decisions in BUILD.md: "Forge miss wording (Claude, Dec 7, S-132): after a spoken miss the Forge says 'The mic heard something different. Check the (sound), then read it again.' With Spanish captions on, Forge coaching lines show a Spanish line under them (src/lib/forgeSpanish.ts). New Forge lines need a matching Spanish line there. Tap after two spoken misses does not pay full."
+
+Done when:
+- Lint and build pass.
+- Spanish captions on, World 2 Level 1, say a word wrong with SAY IT: the feedback says "The mic heard something different. Check the "sh" sound, then read it again." and under it "El micrófono oyó algo diferente. Mira la parte marcada de la palabra y vuelve a leerla."
+- Miss it again: "Listen to the word, then say it or tap Forge." and under it "Escucha la palabra. Luego dila o toca Forge."
+- Spanish captions off: the same miss shows the English line only.
+- Tap a wrong sound with captions on: "Look at the ..., then try again." and under it "Mira la parte marcada de la palabra y vuelve a intentarlo."
+- SAY IT and Forge stay on screen at 1093 x 614 with the Spanish line showing.
+- Speak mode, tap mode, the sound check, Tap only mode and crystal amounts work as before.
+- No sync yet: run S-133 next.
+```
+
+CLAUDE TESTS AFTER:
+- forgeSpanish.ts equals studio-code exactly; RuneForgePanel.tsx equals 08c2f1a plus the 4 edits (the Spanish line may differ only in its look).
+- `test_forgeSpanish.mts` (37 checks) and `tools/studio-tests/s132_forge_spanish.py` (22 checks at both sizes) pass on the synced build. `s131_forge_check.py` and `s130_teacher_note.py` still pass.
+
+---
+
 ## S-131: Forge score readout in Teacher Mode only; the Forge button shows +18 during a sound check
 
-Status: ready (run after S-130)
+Status: tested (Studio 08c2f1a, Test 68: passed)
 Prewritten code: yes (tested on Studio c679c9e with S-130 applied; folder studio-code/S-131/)
 Goes with: CHECKLIST teacher note item; Test 65 problem 2, Test 66 problems 3 and 4
 
@@ -63,7 +135,7 @@ CLAUDE TESTS AFTER:
 
 ## S-130: Teacher note behind the teacher lock, neutral support names, and sound check counts
 
-Status: ready
+Status: tested (Studio 08c2f1a, Test 68: passed)
 Prewritten code: yes (tested on Studio c679c9e; folder studio-code/S-130/)
 Goes with: CHECKLIST teacher note item; Test 65 problem 1, Test 66 problems 1 and 2; DESIGN.md section 8 (teacher note, Texas wording); review report items 11 and "Teacher note counts"
 
@@ -1174,7 +1246,7 @@ CLAUDE TESTS AFTER: diff of the Studio against studio-code/S-112 and studio-code
 
 ## S-93: Report how progress is saved (look only, no changes)
 
-Status: ready
+Status: ready (Dec 7 batch: run after S-132 and S-133, then sync)
 Goes with: CHECKLIST "Features still to come", student Chromebook login test (Dec 5)
 
 Why: Mr. Scott asked (Dec 5) whether saved progress can hit browser limits. Kill counts are tiny, so no. The real risk is school Chromebooks clearing browser data at sign-out, and progress needs to carry between devices anyway. This prompt only asks AI Studio to explain the current save system.
@@ -1191,6 +1263,11 @@ Tell me exactly how Rift Runners saves student progress today:
 4. Does progress carry to a different device today? If not, what would be needed?
 5. What happens to progress if the Chromebook clears browsing data at sign-out?
 Write the answer in docs/SAVE-REPORT.md and add one line to docs/SESSION-LOG.md. Change nothing else.
+
+Done when:
+- docs/SAVE-REPORT.md answers all five questions.
+- No code file changed.
+- Sync now (last prompt of the batch).
 ```
 
 CLAUDE TESTS AFTER:

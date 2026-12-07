@@ -1,0 +1,40 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (4 edits)
+Written and tested by Claude on Studio commit 08c2f1a (S-130 and S-131 in place). Apply the edits in order. Each one says:
+find this text (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from
+memory and do not reorder. If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 4 (imports, near line 24) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { TapCheck, tapCheckChoices } from '../lib/tapCheck';
+----- REPLACE it with this exact text -----
+import { TapCheck, tapCheckChoices } from '../lib/tapCheck';
+import { forgeSpanishLine } from '../lib/forgeSpanish';
+----- END EDIT -----
+
+===== EDIT 2 of 4 (the "mic caught no word" line, near line 723) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      setFeedback('The mic caught no word. Press SAY IT and read it clearly.');
+----- REPLACE it with this exact text -----
+      setFeedback('The mic caught no word. Press SAY IT and try again.');
+----- END EDIT -----
+
+===== EDIT 3 of 4 (first spoken miss, near line 763) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      setFeedback(`Let's check the ${hintSoundPhrase(cur, pat)}, then read it again.`);
+----- REPLACE it with this exact text -----
+      setFeedback(`The mic heard something different. Check the ${hintSoundPhrase(cur, pat)}, then read it again.`);
+----- END EDIT -----
+
+===== EDIT 4 of 4 (Spanish line under the feedback line, near line 1205) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          <div>{feedback}</div>
+          {scoreDetail && teacherMode && (
+----- REPLACE it with this exact text -----
+          <div>{feedback}</div>
+          {settings.spanishCaptions && forgeSpanishLine(feedback) && (
+            <div lang="es" className="mt-0.5 text-[11px] font-medium text-cyan-200/95">
+              {forgeSpanishLine(feedback)}
+            </div>
+          )}
+          {scoreDetail && teacherMode && (
+----- END EDIT -----

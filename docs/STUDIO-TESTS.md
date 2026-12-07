@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 68: S-130 and S-131 synced (Studio 08c2f1a, December 7, 2026, Opus)
+
+Synced: one commit, 08c2f1a, holds both prompts.
+
+Result: **S-130 and S-131 passed every Done when item Claude can test.** Nothing broke. One small note below.
+
+| Check | Result |
+|---|---|
+| Files match studio-code | c679c9e plus `S-130.patch` and `S-131.patch` equals 08c2f1a in all six changed files (speech.ts, metrics.ts, RuneForgePanel.tsx, App.tsx, ResultsScreen.tsx, SettingsModal.tsx), byte for byte. AI Studio kept the Teacher note button exactly as written. No other file in src changed. BUILD.md has both decisions; the Studio SESSION-LOG has both entries. |
+| Lint and build | Pass. |
+| Unit checks | `test_teacherNote.mts` 18 of 18 on the synced code. |
+| Speech unchanged | `mic_eval.mts`, c679c9e against 08c2f1a, all 483 marked tries: plain 462 and 462, grace 462 and 462, Spanish 460 and 460, no call changed. `s128_tapcheck_replay.mts`: 16 of 517, the same 16. |
+| S-130 in headless Chrome | `s130_teacher_note.py` 30 of 30 at 1366 x 768 and 1093 x 614: as a student no teacher box, labels or counts, Teacher note button 44 px; after the code, "Teacher Progress & Support Snapshot", "Spanish help on: 1 of 5", "Sound checks: 1 right of 1", every note line and the caution. No console errors. |
+| S-131 in headless Chrome | `s131_forge_check.py` 16 of 16 at both sizes: readout hidden for students and shown in Teacher Mode; Forge button +18 during a first-try sound check, 4 after a wrong tap. |
+| Older checks still pass | `s129_language_check.py` 0 fails; `s128_tapcheck_e2e.py` ship/chip and peg/pig work (right pays 18); `s121_check.py` (Tap only mode) 41 of 41 at both sizes. |
+
+**Ranked problems**
+
+1. **Rank 4 (test script only): `s121_check.py` stopped at the "Want Spanish help?" card.** The script opens fresh pages, and since S-129 a fresh device gets the question first. Fixed in the script (it now marks the question answered); the game is fine. Sure.
+2. **Watch: the Forge shows "Voice check: Azure sound scoring" under SAY IT to students.** It names the speech service. Harmless and not a label about the student, so no prompt now; fold into a later Forge text pass. Sure.
+
+**Headless limits:** no audio and no real mic. Mr. Scott checks by hand: win a battle as a student and see only the small Teacher note button; type the teacher code and see the box. Optional.
+
+---
+
 ## Test 67: code check while prewriting S-130 and S-131 (Studio c679c9e, December 7, 2026, Opus)
 
 No new sync since Test 66. This session prewrote the teacher note (S-130) and the Forge readout fix (S-131) on a scratch copy of c679c9e. Results are in `studio-code/S-130/README.md` and `studio-code/S-131/README.md`: lint and build pass; 18 of 18 unit checks; speech calls unchanged on every saved mic try; `s130_teacher_note.py` 30 of 30 and `s131_forge_check.py` 16 of 16 at both sizes.
