@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Sonnet): World 3 art bank check, first four pieces
+
+- Mr. Scott ran this session. He synced four banked pieces to the Studio (e723970). Studio repo only read.
+- Checked W3-L4-A to D (docs/ART-LIST-W3.md, boxes ticked): Sentinel Lens, Mist Stalker, Avalanche Ram and the Mistveil Gorge plate all meet the size, white background and cutout specs. Only images and log lines changed; no code touched. Build not run.
+- One flaw (rank 3): the Sentinel Lens has two small white patches inside the sprite, between the brass uprights and the lens, that the white cutout will not remove. It is also a short drum, not a tall pillar. Optional redo.
+- Still to bank: Level 5 sprites and plate, Level 6 sprites and plate. The Level 6 entries still need rewriting for the Frostfang Wyrm and Frost Witch. The Level 4 map waits for the brief.
+
+---
+
 ## December 7, 2026: level workflow approved; fix round 3 and the art list started
 
 - Mr. Scott ran this session (same chat as the Dec 6 late entry). He asked for a level development workflow; Claude wrote docs/LEVEL-WORKFLOW.md and he approved it: three sittings per level, the art bank, play check on Normal and Expert. Short version added to CLAUDE.md and AI-STUDIO.md.

@@ -71,7 +71,7 @@ Add one line to docs/SESSION-LOG.md: "Art bank: added <file names> (not wired in
 
 Reading lesson: silent e contrast pairs. Theme from the plan: a deep gorge full of drifting mist, the road along the bottom past a waterfall. New tower: Sentinel Lens (a detector). New creatures: Mist Stalker (camo) and Avalanche Ram (fast and armored).
 
-### [ ] W3-L4-A. Sentinel Lens (tower sprite)
+### [x] W3-L4-A. Sentinel Lens (tower sprite)
 
 - **Where used:** Mistveil Gorge's new defender (planned code id `lens`, first at w3-l4, cost 90, ground and air arrows, detects camo, specialties Beacon Lens and Hunter Lens). Shown on the tower bar, Loadout, Level Report and the map.
 - **Must show:** a tall stone pillar holding one big round glass lens in a brass ring, tilted slightly upward, with a warm gold-white glint in the glass. A student should read "an eye that sees" and "light". The lens is the biggest shape, a little over half the sprite height.
@@ -85,7 +85,7 @@ Reading lesson: silent e contrast pairs. Theme from the plan: a deep gorge full 
 Make a game sprite of a Sentinel Lens defender tower for a teen fantasy tower defense game. A short gray stone pillar with brass bands and a few carved runes, holding one large round glass lens in a thick brass ring, tilted slightly up, with a bright warm gold-white glint inside the glass. The lens is the biggest shape. Front view, the same on the left and right, nothing pointing sideways. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute, matching a stone-and-brass tower look. Roughly as tall as wide. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_sentinel_lens_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L4-B. Mist Stalker (creature sprite, camo)
+### [x] W3-L4-B. Mist Stalker (creature sprite, camo)
 
 - **Where used:** new creature in Mistveil Gorge (code id `miststalker`; 120 health, speed 1.5, camo: only visible and targetable inside a Sentinel Lens ring). Scouts alone in Wave 2, then packs. Also its Rift Intel card portrait.
 - **Must show:** a lean, tall, hunched predator on two clawed legs with long arms, a horned narrow head and glowing teal-violet eyes. Its lower legs and tail fade into drifting mist, so it looks **half-hidden** but its head, shoulders and claws stay solid and clearly inked. It is a ground walker. The "camo" fade itself (see-through when no Lens is near) is drawn by code later, so the picture should be fully visible and sturdy: strong dark outline, one bright accent (the eyes). A fade of 40% must still leave a readable shape.
@@ -99,7 +99,7 @@ Make a game sprite of a Sentinel Lens defender tower for a teen fantasy tower de
 Make a game sprite of a Mist Stalker, a camouflaged ambush creature for a teen fantasy tower defense game. A tall lean predator, hunched, walking on two clawed digitigrade legs with long arms, a narrow horned head and glowing teal-violet eyes. Its body is cool gray-teal with darker charcoal patches on the back. From the knees down its legs and tail dissolve into drifting mist, so it looks half hidden, but the head, shoulders and claws are solid with a strong dark outline. A thin purple rift glow at the joints. Not a ghost, no hood, no cloak, not cute, no blood. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text; make the mist light gray-teal, never pure white, with a dark closed outline around it. Save as src/assets/images/sprite_mist_stalker_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L4-C. Avalanche Ram (creature sprite, fast and armored)
+### [x] W3-L4-C. Avalanche Ram (creature sprite, fast and armored)
 
 - **Where used:** new creature in Mistveil Gorge (code id `avalancheram`; 230 health, speed 1.9, armor 0.45, resists slows and Gravity pulls). Also its Rift Intel card.
 - **Must show:** a heavy ram in a head-down charge, with huge curled horns, overlapping gray granite armor plates on the shoulders and flanks (the **armor must be visible**: plates with edges and iron bands), pale ice crusted on the horns and back, and a few loose pebbles flying behind. It should read "fast and hard to stop".
@@ -113,7 +113,7 @@ Make a game sprite of a Mist Stalker, a camouflaged ambush creature for a teen f
 Make a game sprite of an Avalanche Ram, a fast armored charging creature for a teen fantasy tower defense game. A heavy mountain ram charging head down, with huge curled horns, overlapping gray granite armor plates on its shoulders and sides held by iron bands, light blue-gray ice crusted on the horns and back, dark charcoal fur between the plates, loose pebbles kicked up behind it, and a faint purple glow in the cracks of the plates and in its eyes. Facing right, side view, leaning forward. It must not look like a turtle or a dome-shelled animal. Serious fantasy style, not cute, no blood. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text; use light blue-gray instead of white for ice, with a closed dark outline. Save as src/assets/images/sprite_avalanche_ram_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L4-D. Scenery plate: Mistveil Gorge (optional, look reference only)
+### [x] W3-L4-D. Scenery plate: Mistveil Gorge (optional, look reference only)
 
 - **Where used:** nowhere in the game. It is the style reference for the Mistveil Gorge map prompt later.
 - **Must show:** a deep canyon seen from above at an angle: tall mossy gray-blue cliff walls down both sides, a waterfall pouring from the top-left rim into a pool, soft ribbons of mist drifting low across the canyon floor, wide open green ground in the middle. **No road, no rift, no Anchor, no towers, no creatures.**
