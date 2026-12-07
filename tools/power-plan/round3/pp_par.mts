@@ -54,7 +54,7 @@ if (!isMainThread) {
     await one(levelId, diff, mode, Number(scaleArg || 0), seedsFrom(process.env.SEEDS));
   } else if (cmd === 'batch') {
     const cells = rest[0].split(',');
-    const modes = (process.env.MODES || 'no_newest,no_rail,no_flame,control').split(',').filter(Boolean);
+    const modes = (process.env.MODES ?? 'no_newest,no_rail,no_flame,control').split(',').filter(Boolean);
     const fixed: Record<string, number> = {};
     for (const kv of (process.env.SCALES || '').split(',').filter(Boolean)) { const [k, v] = kv.split('='); fixed[k] = Number(v); }
     for (const cell of cells) {
