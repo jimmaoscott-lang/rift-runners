@@ -23,9 +23,78 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-136: The Balance Lab learns the camo rule (Lab only)
+
+Status: ready (run after S-134)
+Prewritten code: yes (tested on Studio 08c2f1a; applies cleanly on ff62a62 with S-134; folder studio-code/S-136/)
+Goes with: Mistveil Gorge playtest (Option A, Dec 7)
+
+Why: the Lab robot never modeled camo, so it could not test Mistveil Gorge's waves. This adds the same rule the game uses (S-134) to the Lab's battle sim, and teaches the robot to buy a Sentinel Lens when a level has camo creatures. Every built level gives the same Lab results as before (checked: 64 of 64 cells on two seeds, golden plans 0 of 120 moved).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-136: add the camo rule to the Balance Lab. Do only this task. Run S-134 first.
+
+Files to change: src/balance/sim.ts (12 edits) and src/balance/bot.ts (3 edits). Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: the game itself (everything outside src/balance), every level's data, every other Lab file and every Lab number.
+
+Claude wrote and tested the code. It is in studio-code/S-136/ in jimmaoscott-lang/rift-runners (main branch). Copy it exactly: do not retype, reorder, rename or "improve" it. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+
+1. Apply studio-code/S-136/sim.ts.edits.txt to src/balance/sim.ts.
+2. Apply studio-code/S-136/bot.ts.edits.txt to src/balance/bot.ts.
+3. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-136: Balance Lab models camo (Sentinel Lens rings) and the robot buys a Lens when a level has camo. Code from studio-code/S-136." Add to Mr. Scott's decisions in BUILD.md: "Lab camo (Claude, Dec 7, S-136): the Lab uses the same camo rule as the game. Levels with no camo creatures give the same results as before."
+
+Done when:
+- Lint and build pass.
+- Balance Lab, any built level from World 1 to World 3 Level 3: results look the same as before.
+- No sync yet: run S-137 next.
+```
+
+CLAUDE TESTS AFTER:
+- sim.ts and bot.ts equal ff62a62 plus the edits; golden plans 0 of 120 moved for levels without camo; Lab hashes for w1-l1 to w3-l3 unchanged.
+
+---
+
+## S-134: Sentinel Lens, the camo rule, Mist Stalker and Avalanche Ram (game code)
+
+Status: ready (run first in the Mistveil Gorge batch)
+Prewritten code: yes (tested on Studio 08c2f1a; applies cleanly on ff62a62; folder studio-code/S-134/)
+Goes with: Mistveil Gorge playtest (Option A, Dec 7); DESIGN of the camo rule in S-135
+
+Why: Mistveil Gorge's new tower and creatures. The Mist Stalker is camouflaged: towers cannot aim at it unless it is inside a Sentinel Lens ring. Splash, Spike Pits, Golems, Frost and hero powers still reach it; Tesla chains do not jump to it. The Avalanche Ram is fast and armored and shrugs off most slows and pulls. Numbers come from the Power Plan.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-134: add the Sentinel Lens tower, the camo rule, the Mist Stalker and the Avalanche Ram. Do only this task.
+
+Files to change: add src/game/camo.ts (new); change src/game/CanvasBattleEngine.ts (17 edits), src/data/level1.ts (8 edits), src/game/sprites.ts (4 edits), src/data/intel.ts (1 edit), src/data/ellSpanish.ts (1 edit), src/components/BattleHUD.tsx (1 edit), src/balance/testPlans.ts (1 edit). Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other level's data, every existing tower's and creature's numbers, Mistveil Gorge's waves and balance (S-137 sets them), the map (S-135), speech, words, audio and save data.
+
+Claude wrote and tested the code. It is in studio-code/S-134/ in jimmaoscott-lang/rift-runners (main branch); README.md there explains it in plain words. Copy it exactly: do not retype, reorder, rename or "improve" it. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+
+1. Copy studio-code/S-134/camo.ts to src/game/camo.ts, whole and unchanged.
+2. Apply the edits files in studio-code/S-134/ to their files, in this order: level1.ts, CanvasBattleEngine.ts, sprites.ts, intel.ts, ellSpanish.ts, BattleHUD.tsx, testPlans.ts. The sprites already in the repo are used: sprite_sentinel_lens_1796656766483.jpg, sprite_mist_stalker_1796657011789.jpg, sprite_avalanche_ram_1796657260204.jpg.
+3. The look (yours, small): lines marked "// S-134 look: AI Studio may restyle" draw a hidden Mist Stalker at 35% opacity and a faint dashed ring around each placed Lens. You may restyle those two looks so they fit the game (a misty shimmer is fine), but a hidden Stalker must still be visible enough to see where it is, and a revealed one must look fully solid. Do not change any rule or number.
+4. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-134: Sentinel Lens, camo rule (src/game/camo.ts), Mist Stalker, Avalanche Ram. Code from studio-code/S-134." Add to Mr. Scott's decisions in BUILD.md: "Camo (Claude, Dec 7, S-134): a camo creature can be targeted only inside a Sentinel Lens ring (the Lens's current range). Splash, trail defenders, Frost, acid, foam and hero powers still reach it; Tesla chains do not jump to it; a Rail must aim at a visible creature but its beam still hurts hidden ones it passes."
+
+Done when:
+- Lint and build pass.
+- Mistveil Gorge's tower bar shows the Sentinel Lens (90 crystals). Skyreach Bridge's does not.
+- A placed Lens shows its ring; it can be upgraded and given Beacon Lens or Hunter Lens.
+- Every other level plays as before.
+- No sync yet: run S-136 next.
+```
+
+CLAUDE TESTS AFTER:
+- Files equal ff62a62 plus studio-code/S-134 (looks may differ only on the marked lines); `camo-engine.test.ts` 21 of 21.
+
+---
+
 ## S-135: Mistveil Gorge gets its own map (deep gorge, waterfall, winding road)
 
-Status: ready (run now; Sync now)
+Status: built and synced (Studio ff62a62, Dec 7); Claude checked the traced road and no-build zones: passed
 Prewritten code: no (art and map tracing are AI Studio's)
 Goes with: Option A playtest (Mr. Scott, Dec 7): build Mistveil Gorge with Power Plan numbers; docs/ART-LIST-W3.md W3-L4-E
 
