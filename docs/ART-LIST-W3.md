@@ -139,7 +139,7 @@ Make a scenery reference painting for a level called Mistveil Gorge in a teen fa
 
 Reading lesson: all silent e patterns mixed, plus soft c and g and three-letter blends. Theme from the plan: a summit fortress, a crown of silver towers, the longest road in the world, fliers coming over the walls. New tower: Flak Cannon (anti-air only). New creatures: Storm Hawk and Ice Gargoyle (both fliers).
 
-### [ ] W3-L5-A. Flak Cannon (tower sprite)
+### [x] W3-L5-A. Flak Cannon (tower sprite)
 
 - **Where used:** The Silver Crown's new defender (planned code id `flak`, first at w3-l5, cost 120, hits fliers only with a big splash, specialties Storm Flak and Seeker Flak).
 - **Must show:** a squat steel gun on a stone base with a **quad of short barrels tilted straight up at the sky**, a round shell drum on one side, a ring-shaped anti-air sight, and yellow-orange brass shell casings. A student should read "gun that shoots up".
@@ -153,7 +153,7 @@ Reading lesson: all silent e patterns mixed, plus soft c and g and three-letter 
 Make a game sprite of a Flak Cannon, an anti-aircraft defender tower for a teen fantasy tower defense game. A squat gray steel gun on a short stone base with brass bands: a cluster of four short barrels tilted straight up at the sky, a round shell drum on one side, a ring-shaped anti-air sight, and yellow brass shell casings, with one small purple rift gem on the stone base. Front view, the same on the left and right, nothing pointing sideways. Serious fantasy style, not cute. Hand-inked dark outline, painterly color. Roughly as tall as wide. Use gray, brass and yellow, with no cyan and no big orange glow. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_flak_cannon_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L5-B. Storm Hawk (creature sprite, flier, flock)
+### [x] W3-L5-B. Storm Hawk (creature sprite, flier, flock)
 
 - **Where used:** new creature in The Silver Crown (code id `stormhawk`; 55 health, speed 2.8, flying, comes in flocks of 8 to 10). Intel card portrait too.
 - **Must show:** a lean bird of prey with wings wide open, a hooked beak, yellow talons and a crest of crackling yellow-white lightning on the head and wing tips. It must read as a **bird and a flier** at a glance, and as a **flock member**: a bold, simple silhouette, because ten of them overlap on screen.
@@ -167,7 +167,7 @@ Make a game sprite of a Flak Cannon, an anti-aircraft defender tower for a teen 
 Make a game sprite of a Storm Hawk, a fast flying creature for a teen fantasy tower defense game. A lean hawk gliding with wings wide open, slate-blue and gray feathers, a pale blue-gray belly, a hooked yellow beak, yellow talons, glowing purple eyes, and a crest and wing tips of crackling yellow lightning. Facing right, side view, a bold simple silhouette that stays readable when small. Serious fantasy style, not cute, no blood. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text; use pale blue-gray, never pure white, on the belly and a closed dark outline all around. Save as src/assets/images/sprite_storm_hawk_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L5-C. Ice Gargoyle (creature sprite, armored flier)
+### [x] W3-L5-C. Ice Gargoyle (creature sprite, armored flier)
 
 - **Where used:** new creature in The Silver Crown (code id `icegargoyle`; 260 health, speed 1.1, flying, armor 0.4, drawn a little bigger, size 1.2). Intel card portrait too.
 - **Must show:** a stone gargoyle in flight, wings spread, feet dangling, with a horned head, a heavy brow and a stout body covered in **visible gray stone armor plates**, with a fringe of ice along the wing edges. It must read as a **flier** (wings out, feet hanging) and as **armored** (plates with edges).
@@ -181,7 +181,7 @@ Make a game sprite of a Storm Hawk, a fast flying creature for a teen fantasy to
 Make a game sprite of an Ice Gargoyle, an armored flying creature for a teen fantasy tower defense game. A stocky stone gargoyle in flight, wings spread wide and feet dangling, a horned head with a heavy brow and glowing pale blue eyes, a body covered in overlapping blue-gray stone armor plates, ice along the edges of the stone wings, a thin purple glowing crack in the chest, no long tail. Facing right, side view. Serious fantasy style, not cute, no blood. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text; use light blue-gray, never pure white, for ice, with a closed dark outline all around. Save as src/assets/images/sprite_ice_gargoyle_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L5-D. Scenery plate: The Silver Crown (optional, look reference only)
+### [x] W3-L5-D. Scenery plate: The Silver Crown (optional, look reference only)
 
 - **Where used:** nowhere in the game. Style reference for the Silver Crown map prompt later.
 - **Must show:** the top of a mountain summit with a ring of tall slender silver-gray stone towers like a crown, battlements and a ruined wall, deep blue banners, frost on the cliff edges and wall tops, and open green and gray-green ground in the middle. Clouds below and beyond. **No road, no rift gate, no Anchor, no towers for defense, no creatures.**
@@ -214,7 +214,7 @@ Reading: the silent e capstone. New tower: Flamethrower (Mr. Scott's idea, Dec 2
 - **Sprites L6-B and L6-C can be made now.**
 - **Also open:** the boss map's layout, and whether the Rift Seal needs any picture. Claude's view: **the Rift Seal needs no art.** It is a reading screen made from text (the passage and two questions) that freezes the battle. A decorative seal emblem can be added by code later if Mr. Scott wants one.
 
-### [ ] W3-L6-A. Flamethrower (tower sprite)
+### [x] W3-L6-A. Flamethrower (tower sprite)
 
 - **Where used:** the boss level's new defender (planned code id `flame`, first at w3-l6, cost 125, short-range cone of fire, ground only, specialties Firestorm and Blue Flame). On the tower bar, Loadout, Level Report and map.
 - **Must show:** a low steel platform on a stone base with **two upright fuel tanks** (red-brown with brass bands), a thick hose running to a **wide flared nozzle** pointing up and toward the viewer with a **small blue-and-orange pilot flame** at its tip. The tanks and the flared nozzle are what a student reads as "flame".
@@ -228,7 +228,7 @@ Reading: the silent e capstone. New tower: Flamethrower (Mr. Scott's idea, Dec 2
 Make a game sprite of a Flamethrower defender tower for a teen fantasy tower defense game. A squat steel platform on a short stone base with brass bands: two upright red-brown fuel tanks with brass bands, a thick hose running to a wide flared brass nozzle pointing up toward the viewer, with a small bright pilot flame in orange and yellow with a blue core at the nozzle tip, and one small purple rift gem on the stone base. Front view, the same on the left and right, nothing pointing sideways. It must not look like a cannon: no round barrel and no big glowing orange mouth. Serious fantasy style, not cute. Hand-inked dark outline, painterly color. Roughly as tall as wide. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_flamethrower_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L6-B. The Frostfang Wyrm (boss sprite)
+### [x] W3-L6-B. The Frostfang Wyrm (boss sprite)
 
 - **Where used:** the World 3 boss (planned code id `frostwyrm`, flying boss). Shown big on the map, with a boss ring on its intel portrait. Frost-themed: its look is meant to fit the Rift Seal story of a rift that froze.
 - **Must show:** a large flying serpent-dragon with a long body in a curve, huge ice-blue wings with dark navy edges, a **crown of ice spikes** on the head, large ice-crystal fangs and a visible cold breath. It must look **bigger and more dangerous than every regular creature**, with more detail, and it flies.
@@ -242,7 +242,7 @@ Make a game sprite of a Flamethrower defender tower for a teen fantasy tower def
 Make a game sprite of the Frostfang Wyrm, the boss of a teen fantasy tower defense world, a large flying ice serpent-dragon. A long serpentine body in a graceful curve, huge ice-blue wings with dark navy edges, mid-blue scales with dark navy plates, a crown of tall ice spikes on its head, large ice-crystal fangs, a visible plume of cold breath, glowing purple eyes and a faint purple glow in the chest scales. Much bigger and more detailed than a normal creature, menacing and serious, not cute, no blood. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text; use light blue-gray, never pure white, for frost, with a closed dark outline all around. Save as src/assets/images/sprite_frostfang_wyrm_boss_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L6-C. Frost Witch (creature sprite)
+### [x] W3-L6-C. Frost Witch (creature sprite)
 
 - **Where used:** the boss level's helper creature (planned code id `frostwitch`; 180 health, speed 1.1, gives shields to other creatures). The shield bubble itself is drawn by code. Intel card portrait too.
 - **Must show:** a tall, gaunt sorceress floating just above the ground in a long tattered pale-blue and indigo robe, a **silver ice mask** over her face, a tall crown of ice spikes, ice shards orbiting her, and one open palm raised with a glowing blue rune (the "I give shields" cue). **No staff.**
@@ -256,7 +256,7 @@ Make a game sprite of the Frostfang Wyrm, the boss of a teen fantasy tower defen
 Make a game sprite of a Frost Witch, an enemy support sorceress for a teen fantasy tower defense game. A tall gaunt figure floating just above the ground in a long tattered indigo and slate-blue robe with light blue-gray trim, a silver ice mask over her face, a tall crown of ice spikes, ice shards orbiting her, and one open palm raised with a glowing blue rune. No staff. No red hair, no teal coat, no hood. Menacing and serious, not cute, no blood, nothing childish. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text; use light blue-gray, never pure white, for trim and ice, with a closed dark outline all around. Save as src/assets/images/sprite_frost_witch_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L6-D. Scenery plate: Stormspire Keep (optional, look reference only)
+### [x] W3-L6-D. Scenery plate: Stormspire Keep (optional, look reference only)
 
 - **Where used:** nowhere in the game. Style reference for the boss map prompt later.
 - **Must show:** a ruined keep on a lightning-struck stone spire, seen from above at an angle: broken dark-gray battlements, tall thin spires with storm light on their tips, heavy purple-gray storm clouds with distant lightning, a faint ice-blue frost on the rock edges, and open ground in the middle that is a mid-tone gray-green, readable and not black. **No road, no rift gate, no Anchor, no creatures.**

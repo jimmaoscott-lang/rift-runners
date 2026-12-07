@@ -32,7 +32,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 - [x] Mr. Scott approved: nine stages, three sittings per level, art bank, play check on Normal and Expert
 - [x] World 3 art list written (docs/ART-LIST-W3.md): all 9 sprites can be made now; maps wait for each level brief
-- [ ] Mr. Scott: bank World 3 art in spare AI Studio time and tick the boxes in the list
+- [x] Mr. Scott: bank World 3 art (all 8 Level 5 and 6 pieces synced Dec 7, Studio 877f2f2 to c80c494; Claude has not spec-checked the Level 5 and 6 pieces yet). Maps wait for each level brief
 - [x] World 3 boss decided (Mr. Scott, Dec 7): The Frostfang Wyrm, with Frost Witch helpers
 - [x] Fix round 3 run and written (Dec 7, Sonnet): report docs/balance-sweeps/2026-12-07-fix-round-3.md, prewritten code studio-code/S-127/, prompt S-127
 - [x] Mr. Scott runs S-127 (Lab only), syncs; Claude tests it (Studio f9aa406, Test 64: passed)
