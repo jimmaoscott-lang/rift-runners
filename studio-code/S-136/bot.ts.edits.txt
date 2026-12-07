@@ -1,0 +1,69 @@
+===== EDIT 1 of 3 (camo helpers before canAddDefenderType) =====
+----- FIND this exact text (it appears once; keep every space) -----
+function canAddDefenderType(
+----- REPLACE it with this exact text -----
+// S-136: a wave with a camo creature cannot be shot at without a detecting defender (the Sentinel Lens).
+function waveHasCamo(threat: WaveThreatProfile): boolean {
+  return threat.entries.some((e) => Boolean(getCr(e.type)?.camo));
+}
+
+function detectorTypes(level: LevelConfig): DefenderType[] {
+  return level.defenders.filter((t) => getDef(t).kind === 'tower' && Boolean(getDef(t).detects));
+}
+
+function canAddDefenderType(
+----- END EDIT -----
+
+===== EDIT 2 of 3 (random plans: camo answer) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        const airPool = availableTowers.filter((t) => canTowerDamageAir(t));
+        const chosen = pickWeightedCounterType(rng, airPool, threat.flyingTypes, false);
+        if (chosen) addTower(chosen, w);
+      }
+    }
+
+    // 2. Armor answer (Rail Turret or Acid Sprayer
+----- REPLACE it with this exact text -----
+        const airPool = availableTowers.filter((t) => canTowerDamageAir(t));
+        const chosen = pickWeightedCounterType(rng, airPool, threat.flyingTypes, false);
+        if (chosen) addTower(chosen, w);
+      }
+    }
+
+    // 1b. Camo answer (S-136): own a detecting defender (Sentinel Lens) before a camo wave
+    if (waveHasCamo(threat)) {
+      const detectors = detectorTypes(level);
+      if (detectors.length > 0 && !ownedByWave().some((g) => Boolean(getDef(g.type)?.detects))) {
+        addTower(pick(rng, detectors), w);
+      }
+    }
+
+    // 2. Armor answer (Rail Turret or Acid Sprayer
+----- END EDIT -----
+
+===== EDIT 3 of 3 (robot plans: camo answer) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        const airPool = availableTowers.filter((t) => canTowerDamageAir(t));
+        const chosen = pickWeightedCounterType(rng, airPool, threat.flyingTypes, false);
+        if (chosen) addTower(chosen, w);
+      }
+    }
+
+    // 2. Armor answer (data-driven from sim armor and resist math, S-85)
+----- REPLACE it with this exact text -----
+        const airPool = availableTowers.filter((t) => canTowerDamageAir(t));
+        const chosen = pickWeightedCounterType(rng, airPool, threat.flyingTypes, false);
+        if (chosen) addTower(chosen, w);
+      }
+    }
+
+    // 1b. Camo answer (S-136): own a detecting defender (Sentinel Lens) before a camo wave
+    if (waveHasCamo(threat)) {
+      const detectors = detectorTypes(level);
+      if (detectors.length > 0 && !ownedByWave().some((g) => Boolean(getDef(g.type)?.detects))) {
+        addTower(pick(rng, detectors), w);
+      }
+    }
+
+    // 2. Armor answer (data-driven from sim armor and resist math, S-85)
+----- END EDIT -----

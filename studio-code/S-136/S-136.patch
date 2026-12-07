@@ -1,0 +1,204 @@
+diff --git a/src/balance/bot.ts b/src/balance/bot.ts
+index a69f616..d764f97 100644
+--- a/src/balance/bot.ts
++++ b/src/balance/bot.ts
+@@ -751,6 +751,15 @@ function canPlaceAtSpot(
+   return true;
+ }
+ 
++// S-136: a wave with a camo creature cannot be shot at without a detecting defender (the Sentinel Lens).
++function waveHasCamo(threat: WaveThreatProfile): boolean {
++  return threat.entries.some((e) => Boolean(getCr(e.type)?.camo));
++}
++
++function detectorTypes(level: LevelConfig): DefenderType[] {
++  return level.defenders.filter((t) => getDef(t).kind === 'tower' && Boolean(getDef(t).detects));
++}
++
+ function canAddDefenderType(
+   type: DefenderType,
+   existing: InternalTowerGene[],
+@@ -1492,6 +1501,14 @@ function generateRandomGenes(
+       }
+     }
+ 
++    // 1b. Camo answer (S-136): own a detecting defender (Sentinel Lens) before a camo wave
++    if (waveHasCamo(threat)) {
++      const detectors = detectorTypes(level);
++      if (detectors.length > 0 && !ownedByWave().some((g) => Boolean(getDef(g.type)?.detects))) {
++        addTower(pick(rng, detectors), w);
++      }
++    }
++
+     // 2. Armor answer (Rail Turret or Acid Sprayer for heavy armor >= 0.5; Gravity armorShred also helps lighter armor)
+     if (threat.hasHeavyArmor) {
+       const hasHeavyAnswer = ownedByWave().some((g) => isHeavyArmorAnswerGene(g));
+@@ -2270,6 +2287,14 @@ function generateRandomGenesMrScott(
+       }
+     }
+ 
++    // 1b. Camo answer (S-136): own a detecting defender (Sentinel Lens) before a camo wave
++    if (waveHasCamo(threat)) {
++      const detectors = detectorTypes(level);
++      if (detectors.length > 0 && !ownedByWave().some((g) => Boolean(getDef(g.type)?.detects))) {
++        addTower(pick(rng, detectors), w);
++      }
++    }
++
+     // 2. Armor answer (data-driven from sim armor and resist math, S-85)
+     const dmgPool = allAvailable.filter((t) => isDamageTower(t) && canAddDefenderType(t, genes));
+     for (const [list, need] of [
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 587d9de..6ec3e31 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -546,8 +546,29 @@ function withinStrict(dx: number, dy: number, r: number): boolean {
+   return Math.hypot(dx, dy) < r;
+ }
+ 
++// S-136 camo rule. A creature with cfg.camo can be picked as a target only while it is inside
++// the detection ring (a detecting defender's current range) of at least one defender whose def has
++// detects: true (the Sentinel Lens). Used at every target pick. Splash, trail defenders, slows and
++// pools do not pick a target and still hit it.
++export interface CamoRing {
++  x: number;
++  y: number;
++  r: number;
++}
++export function camoVisible(
++  cr: { x: number; y: number; cfg: { camo?: boolean } },
++  rings: ReadonlyArray<CamoRing>
++): boolean {
++  if (!cr.cfg.camo) return true;
++  for (const ring of rings) {
++    if (within(cr.x - ring.x, cr.y - ring.y, ring.r)) return true;
++  }
++  return false;
++}
++
+ class HeadlessBattleSim {
+   private readonly level: LevelConfig;
++  private detectRings: CamoRing[] = [];
+   private readonly difficulty: DifficultyId;
+   private readonly accuracy: number;
+   private readonly dt: number;
+@@ -1566,6 +1587,10 @@ class HeadlessBattleSim {
+     return cfg.levels[Math.min(def.level - 1, cfg.levels.length - 1)];
+   }
+ 
++  private canTarget(cr: CreatureRuntime): boolean {
++    return camoVisible(cr, this.detectRings);
++  }
++
+   private sortTargetsByPriority(
+     candidates: CreatureRuntime[],
+     mode: TargetPriority,
+@@ -2224,6 +2249,15 @@ class HeadlessBattleSim {
+     this.simClock += dt;
+     const rateBoost = this.rallyTimer > 0 ? 2 : 1;
+     const allCreatures = this.creatures;
++    this.detectRings = [];
++    for (const d of this.defenders) {
++      if (!this.getDefenderDef(d.type)?.detects) continue;
++      this.detectRings.push({
++        x: d.pad.x,
++        y: d.pad.y,
++        r: (this.getDefenderStats(d).range || 6.8) * RANGE_UNIT_PX,
++      });
++    }
+     let prevDef: DefenderRuntime | null = null;
+     let projStartIdx = this.projectiles.length;
+     for (const def of this.defenders) {
+@@ -2248,7 +2282,10 @@ class HeadlessBattleSim {
+           const rangePx = (st.range || 6.8) * RANGE_UNIT_PX;
+           const inRange = this.sortTargetsByPriority(
+             this.creatures.filter(
+-              (cr) => cr.alive && within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
++              (cr) =>
++                cr.alive &&
++                this.canTarget(cr) &&
++                within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+             ),
+             def.targetMode
+           );
+@@ -2282,7 +2319,10 @@ class HeadlessBattleSim {
+           const rangePx = (st.range || 6.6) * RANGE_UNIT_PX;
+           const inRange = this.sortTargetsByPriority(
+             this.creatures.filter(
+-              (cr) => cr.alive && within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
++              (cr) =>
++                cr.alive &&
++                this.canTarget(cr) &&
++                within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+             ),
+             def.targetMode
+           );
+@@ -2315,6 +2355,7 @@ class HeadlessBattleSim {
+             this.creatures.filter(
+               (cr) =>
+                 cr.alive &&
++                this.canTarget(cr) &&
+                 !this.isCreatureFlying(cr) &&
+                 within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+             ),
+@@ -2350,6 +2391,7 @@ class HeadlessBattleSim {
+             this.creatures.filter(
+               (cr) =>
+                 cr.alive &&
++                this.canTarget(cr) &&
+                 !this.isCreatureFlying(cr) &&
+                 within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+             ),
+@@ -2392,6 +2434,7 @@ class HeadlessBattleSim {
+               const existing = this.creatures.find(
+                 (cr) =>
+                   cr.alive &&
++                  this.canTarget(cr) &&
+                   cr.id === def.beamTargetId &&
+                   within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+               );
+@@ -2400,7 +2443,10 @@ class HeadlessBattleSim {
+             if (!target) {
+               const inRange = this.sortTargetsByPriority(
+                 this.creatures.filter(
+-                  (cr) => cr.alive && within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
++                  (cr) =>
++                    cr.alive &&
++                    this.canTarget(cr) &&
++                    within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+                 ),
+                 def.targetMode
+               );
+@@ -2430,7 +2476,10 @@ class HeadlessBattleSim {
+           } else {
+             const inRange = this.sortTargetsByPriority(
+               this.creatures.filter(
+-                (cr) => cr.alive && within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
++                (cr) =>
++                  cr.alive &&
++                  this.canTarget(cr) &&
++                  within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+               ),
+               def.targetMode
+             );
+@@ -2449,7 +2498,7 @@ class HeadlessBattleSim {
+                 let nextTarget: CreatureRuntime | null = null;
+                 let bestDist = chainRangePx;
+                 for (const cand of this.creatures) {
+-                  if (!cand.alive || struckIds.has(cand.id)) continue;
++                  if (!cand.alive || struckIds.has(cand.id) || !this.canTarget(cand)) continue;
+                   const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                   if (d <= bestDist) {
+                     bestDist = d;
+@@ -2477,7 +2526,10 @@ class HeadlessBattleSim {
+           const rangePx = (st.range || 8.6) * RANGE_UNIT_PX;
+           const inRange = this.sortTargetsByPriority(
+             this.creatures.filter(
+-              (cr) => cr.alive && within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
++              (cr) =>
++                cr.alive &&
++                this.canTarget(cr) &&
++                within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+             ),
+             def.targetMode,
+             true

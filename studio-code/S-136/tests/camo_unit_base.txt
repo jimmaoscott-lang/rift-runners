@@ -1,0 +1,16 @@
+camoVisible exported: undefined
+--- 1. archers only vs 8 stalkers
+3 archers, no lens                       stalkerLeaks= 2 decoyLeaks= 0 kills= 6 stalkerHitsBy={"archer":34}
+3 archers + Lens at best-coverage spot   stalkerLeaks= 0 decoyLeaks= 0 kills= 8 stalkerHitsBy={"archer":30,"lens":9}
+--- 2. trail defenders still hit hidden stalkers (spike pit, golem)
+spike pit alone                          stalkerLeaks= 8 decoyLeaks= 0 kills= 0 stalkerHitsBy={"spike":136}
+golem alone                              stalkerLeaks= 6 decoyLeaks= 0 kills= 2 stalkerHitsBy={"golem":8}
+--- 3. splash: ember cannon vs decoys + stalkers in one pack
+ember alone, stalkers only               stalkerLeaks= 6 decoyLeaks= 0 kills= 2 stalkerHitsBy={"ember":8}
+ember alone, decoys + stalkers mixed     stalkerLeaks= 4 decoyLeaks= 6 kills= 1 stalkerHitsBy={"ember":6}
+--- 4. chain: tesla vs decoys + stalkers mixed
+tesla alone, decoys + stalkers mixed     stalkerLeaks= 4 decoyLeaks= 6 kills= 1 stalkerHitsBy={"tesla":8}
+tesla alone, stalkers only               stalkerLeaks= 7 decoyLeaks= 0 kills= 1 stalkerHitsBy={"tesla":11}
+--- 5. rail
+rail alone, stalkers only                stalkerLeaks= 7 decoyLeaks= 0 kills= 1 stalkerHitsBy={"rail":9}
+rail + Lens, stalkers only               stalkerLeaks= 0 decoyLeaks= 0 kills= 8 stalkerHitsBy={"rail":9,"lens":8}

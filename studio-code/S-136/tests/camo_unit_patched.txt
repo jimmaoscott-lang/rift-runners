@@ -1,0 +1,25 @@
+camoVisible exported: function
+--- 1. archers only vs 8 stalkers
+3 archers, no lens                       stalkerLeaks= 8 decoyLeaks= 0 kills= 0 stalkerHitsBy={}
+3 archers + Lens at best-coverage spot   stalkerLeaks= 0 decoyLeaks= 0 kills= 8 stalkerHitsBy={"archer":28,"lens":12}
+--- 2. trail defenders still hit hidden stalkers (spike pit, golem)
+spike pit alone                          stalkerLeaks= 8 decoyLeaks= 0 kills= 0 stalkerHitsBy={"spike":136}
+golem alone                              stalkerLeaks= 6 decoyLeaks= 0 kills= 2 stalkerHitsBy={"golem":8}
+--- 3. splash: ember cannon vs decoys + stalkers in one pack
+ember alone, stalkers only               stalkerLeaks= 8 decoyLeaks= 0 kills= 0 stalkerHitsBy={}
+ember alone, decoys + stalkers mixed     stalkerLeaks= 4 decoyLeaks= 6 kills= 1 stalkerHitsBy={"ember":6}
+--- 4. chain: tesla vs decoys + stalkers mixed
+tesla alone, decoys + stalkers mixed     stalkerLeaks= 5 decoyLeaks= 5 kills= 0 stalkerHitsBy={}
+tesla alone, stalkers only               stalkerLeaks= 8 decoyLeaks= 0 kills= 0 stalkerHitsBy={}
+--- 5. rail
+rail alone, stalkers only                stalkerLeaks= 8 decoyLeaks= 0 kills= 0 stalkerHitsBy={}
+rail + Lens, stalkers only               stalkerLeaks= 0 decoyLeaks= 0 kills= 8 stalkerHitsBy={"rail":8,"lens":10}
+PASS archers alone: 0 hits on stalkers, all leak
+PASS archers + Lens: archers hit stalkers, fewer leaks
+PASS spike pit hits hidden stalkers
+PASS golem hits hidden stalkers
+PASS ember alone, stalkers only: nothing
+PASS ember splash from a shot aimed at an imp reaches stalkers
+PASS tesla chain never jumps to a stalker
+PASS tesla alone vs stalkers only: nothing
+PASS rail needs a Lens

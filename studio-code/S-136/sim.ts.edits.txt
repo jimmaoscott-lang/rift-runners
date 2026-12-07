@@ -1,0 +1,193 @@
+===== EDIT 1 of 12 (helper after withinStrict, new field) =====
+----- FIND this exact text (it appears once; keep every space) -----
+class HeadlessBattleSim {
+  private readonly level: LevelConfig;
+----- REPLACE it with this exact text -----
+// S-136 camo rule. A creature with cfg.camo can be picked as a target only while it is inside
+// the detection ring (a detecting defender's current range) of at least one defender whose def has
+// detects: true (the Sentinel Lens). Used at every target pick. Splash, trail defenders, slows and
+// pools do not pick a target and still hit it.
+export interface CamoRing {
+  x: number;
+  y: number;
+  r: number;
+}
+export function camoVisible(
+  cr: { x: number; y: number; cfg: { camo?: boolean } },
+  rings: ReadonlyArray<CamoRing>
+): boolean {
+  if (!cr.cfg.camo) return true;
+  for (const ring of rings) {
+    if (within(cr.x - ring.x, cr.y - ring.y, ring.r)) return true;
+  }
+  return false;
+}
+
+class HeadlessBattleSim {
+  private readonly level: LevelConfig;
+  private detectRings: CamoRing[] = [];
+----- END EDIT -----
+
+===== EDIT 2 of 12 (canTarget method before sortTargetsByPriority) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private sortTargetsByPriority(
+----- REPLACE it with this exact text -----
+  private canTarget(cr: CreatureRuntime): boolean {
+    return camoVisible(cr, this.detectRings);
+  }
+
+  private sortTargetsByPriority(
+----- END EDIT -----
+
+===== EDIT 3 of 12 (build detection rings each tick) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const allCreatures = this.creatures;
+    let prevDef: DefenderRuntime | null = null;
+----- REPLACE it with this exact text -----
+    const allCreatures = this.creatures;
+    this.detectRings = [];
+    for (const d of this.defenders) {
+      if (!this.getDefenderDef(d.type)?.detects) continue;
+      this.detectRings.push({
+        x: d.pad.x,
+        y: d.pad.y,
+        r: (this.getDefenderStats(d).range || 6.8) * RANGE_UNIT_PX,
+      });
+    }
+    let prevDef: DefenderRuntime | null = null;
+----- END EDIT -----
+
+===== EDIT 4 of 12 (archer pick) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const rangePx = (st.range || 6.8) * RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) => cr.alive && within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+            ),
+----- REPLACE it with this exact text -----
+          const rangePx = (st.range || 6.8) * RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+                this.canTarget(cr) &&
+                within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+            ),
+----- END EDIT -----
+
+===== EDIT 5 of 12 (ember pick) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const rangePx = (st.range || 6.6) * RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) => cr.alive && within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+            ),
+----- REPLACE it with this exact text -----
+          const rangePx = (st.range || 6.6) * RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+                this.canTarget(cr) &&
+                within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+            ),
+----- END EDIT -----
+
+===== EDIT 6 of 12 (acid pick) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const rangePx = (st.range || 5.0) * RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+----- REPLACE it with this exact text -----
+          const rangePx = (st.range || 5.0) * RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+                this.canTarget(cr) &&
+----- END EDIT -----
+
+===== EDIT 7 of 12 (foam pick) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const rangePx = (st.range || 5.4) * RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+----- REPLACE it with this exact text -----
+          const rangePx = (st.range || 5.4) * RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+                this.canTarget(cr) &&
+----- END EDIT -----
+
+===== EDIT 8 of 12 (tesla beam: keep existing target) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  cr.alive &&
+                  cr.id === def.beamTargetId &&
+----- REPLACE it with this exact text -----
+                  cr.alive &&
+                  this.canTarget(cr) &&
+                  cr.id === def.beamTargetId &&
+----- END EDIT -----
+
+===== EDIT 9 of 12 (tesla beam: new target) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              const inRange = this.sortTargetsByPriority(
+                this.creatures.filter(
+                  (cr) => cr.alive && within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+                ),
+----- REPLACE it with this exact text -----
+              const inRange = this.sortTargetsByPriority(
+                this.creatures.filter(
+                  (cr) =>
+                    cr.alive &&
+                    this.canTarget(cr) &&
+                    within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+                ),
+----- END EDIT -----
+
+===== EDIT 10 of 12 (tesla chain: first target) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            const inRange = this.sortTargetsByPriority(
+              this.creatures.filter(
+                (cr) => cr.alive && within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+              ),
+----- REPLACE it with this exact text -----
+            const inRange = this.sortTargetsByPriority(
+              this.creatures.filter(
+                (cr) =>
+                  cr.alive &&
+                  this.canTarget(cr) &&
+                  within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+              ),
+----- END EDIT -----
+
+===== EDIT 11 of 12 (tesla chain: jump candidates) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  if (!cand.alive || struckIds.has(cand.id)) continue;
+----- REPLACE it with this exact text -----
+                  if (!cand.alive || struckIds.has(cand.id) || !this.canTarget(cand)) continue;
+----- END EDIT -----
+
+===== EDIT 12 of 12 (rail pick) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const rangePx = (st.range || 8.6) * RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) => cr.alive && within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+            ),
+----- REPLACE it with this exact text -----
+          const rangePx = (st.range || 8.6) * RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+                this.canTarget(cr) &&
+                within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+            ),
+----- END EDIT -----
