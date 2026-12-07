@@ -1,0 +1,51 @@
+cell           health  lab W/A  ramp  status |  no_newest    no_rail   no_flame    control | verdict
+w4-l1 expert    0.323  95/80    81.5   green |         100         98        100        100 | ok
+w4-l2 expert    0.325 100/81      80   green |         100        100        100        100 | ok
+w4-l3 expert    0.296  98/78    78.5   green |         100        100        100        100 | ok
+w4-l4 expert    0.308  99/76      77   green |         100        100        100        100 | ok
+w4-l5 expert    0.303  94/71    75.5   green |         100        100        100        100 | ok
+w5-l1 expert     0.24 100/81      80   green |         100        100        100        100 | ok
+w5-l2 expert    0.358  96/80    78.5   green |         100        100        100        100 | ok
+w5-l3 expert    0.295 100/76      77   green |         100        100        100        100 | ok
+w5-l4 expert    0.308  96/73    75.5   green |         100        100        100        100 | ok
+w5-l5 expert    0.415  99/74      74   green |         100        100        100        100 | ok
+w6-l1 expert    0.296  98/77    78.5   green |         100        100        100        100 | ok
+w6-l2 expert    0.321  99/75      77   green |         100        100        100        100 | ok
+w6-l3 expert    0.479  98/76    75.5   green |         100        100        100         98 | ok
+w6-l4 expert    0.377  99/73      74   green |         100        100        100        100 | ok
+w6-l5 expert    0.358  95/72    72.5   green |         100        100        100        100 | ok
+w7-l1 expert    0.418  99/77      77   green |         100        100        100        100 | ok
+w7-l2 expert    0.531 100/77    75.5   green |         100        100        100        100 | ok
+w7-l3 expert    0.542  98/72      74   green |         100        100        100        100 | ok
+w7-l4 expert    0.263 100/80    72.5  yellow |         100        100        100        100 | ok
+w7-l5 expert    0.278  94/70      71   green |         100        100        100        100 | ok
+w8-l1 expert    0.516  91/76    75.5   green |         100        100        100        100 | ok
+w8-l2 expert    0.358  99/76      74   green |         100        100        100        100 | ok
+w8-l3 expert    0.494  90/74    72.5   green |         100        100        100        100 | ok
+w8-l4 expert    0.506  99/73      71   green |         100        100        100        100 | ok
+w8-l5 expert    0.325  96/73      70   green |         100        100        100        100 | ok
+w4-l1 hard      0.306  99/89    87.5   green |          98         75        100         88 | ok
+w4-l2 hard      0.321  95/85      86   green |         100         98         92         88 | ok
+w4-l3 hard      0.292  98/86    84.5   green |          98        100         92         95 | ok
+w4-l4 hard      0.299  94/82      83   green |          85         65         95         90 | FAIL no_rail -25
+w4-l5 hard      0.284  94/79    81.5   green |          88         95         98         90 | ok
+w5-l1 hard      0.243  92/85      86   green |          85         92         92         85 | ok
+w5-l2 hard      0.388  98/86    84.5   green |          70         80         95         85 | FAIL no_newest -15
+w5-l3 hard      0.289 100/85      83   green |          88         98        100         95 | ok
+w5-l4 hard      0.308  91/82    81.5   green |          80         95         98         90 | ok
+w5-l5 hard       0.42  96/82      80   green |         100         92        100         98 | ok
+w6-l1 hard      0.321  98/85    84.5   green |         100         82         98         95 | ok
+w6-l2 hard      0.314  96/84      83   green |          98         98         92         90 | ok
+w6-l3 hard      0.516  90/80    81.5   green |          92        100         98         75 | ok
+w6-l4 hard      0.382  96/82      80   green |          90         95         78         95 | FAIL no_flame -17
+w6-l5 hard      0.327  95/79    78.5   green |          90         92         92         95 | ok
+w7-l1 hard      0.423  94/81      83   green |          85        100         98         90 | ok
+w7-l2 hard      0.581  92/81    81.5   green |          90         75         87         82 | ok
+w7-l3 hard      0.551  91/84      80   green |          90         95         98         85 | ok
+w7-l4 hard      0.225  98/80    78.5   green |         100         88        100        100 | ok
+w7-l5 hard      0.288  90/78      77   green |          92         80         75         65 | ok
+w8-l1 hard      0.523  98/79    81.5   green |          88          -          -         95 | ok
+w8-l2 hard       0.36  96/81      80   green |          90         90         90         92 | ok
+w8-l3 hard      0.534  91/76    78.5   green |          75         90         73         90 | FAIL no_newest -15, no_flame -17
+w8-l4 hard      0.526  95/78      77   green |          65         75         85         82 | FAIL no_newest -17
+w8-l5 hard       0.29  95/80    75.5   green |          92         78        100        100 | FAIL no_rail -22

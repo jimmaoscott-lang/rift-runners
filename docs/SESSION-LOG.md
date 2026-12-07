@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Sonnet): fix round 3 run, report, prewritten code and prompt S-127
+
+- Mr. Scott ran this session. Studio repo only read (e723970, same code as 8eddb92 plus art).
+- The Dec 7 first pass had left scripts in `tools/power-plan/round3/` but no written notes, so this session reran the whole round: Tune to ramp (variant B, 8 seeds, stop within 2.5), Ion Beam Phase Break (3 s), then Hard and Expert for Worlds 4 to 8 with the alarm runs (50 cells), plus 16-seed checks on every cell near the 15-point line.
+- Results: 49 of 50 cells tune green; W7-L1, W8-L1, W8-L2 and W7-L4 now pass rule 3 on Hard; Expert passes 25 of 25. Open on Hard: W8-L3, W5-L2, W4-L4 (W8-L4 on the line). Report: `docs/balance-sweeps/2026-12-07-fix-round-3.md`; raw lines in `docs/balance-sweeps/r3-raw/`.
+- Found on the way: Jet Trooper speed 2.0 and wave cuts on W7-L4, W8-L3, W8-L4 were needed beyond the Phase Break; 8-seed alarm gaps near 15 are noise-sized (W6-L4 and W8-L5 failed on 8 seeds and passed on 16).
+- Wrote `studio-code/S-127/` (patch of 14 hunks, tested: applies clean, lint passes, real-level Lab hashes unchanged, default health reproduces the tune) and prompt S-127 (ready). New scripts: `summarize.py`, `make_s127.py`, `queue.sh` in `tools/power-plan/round3/`.
+- Not done: nothing run in the browser Lab; no person played anything. The paper splash credit, Harpoon job, little-used towers and the closest-call number stay open.
+
+---
+
 ## December 7, 2026 (Sonnet): World 3 art bank check, first four pieces
 
 - Mr. Scott ran this session. He synced four banked pieces to the Studio (e723970). Studio repo only read.

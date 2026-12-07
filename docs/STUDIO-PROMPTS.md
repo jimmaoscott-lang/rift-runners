@@ -23,6 +23,52 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-127: Fix round 3 (Balance Lab only): better Tune to ramp, Ion Beam Phase Break, new wave cuts and new starting health
+
+Status: ready
+Prewritten code: yes (tested on Studio e723970; folder studio-code/S-127/)
+Goes with: CHECKLIST Power Plan step 2 "Round 3 leftovers"; docs/balance-sweeps/2026-12-07-fix-round-3.md
+
+Why: the Lab's Tune to ramp used 4 seeds and sometimes picked a health that read far too easy. Four Hard fails on "the newest tower is a must-have" came from phase creatures that only lasers and true damage could hit, and from fast Jet Troopers. This prompt fixes both in the Lab, cuts a few wave counts on W7-L4, W8-L3 and W8-L4, and replaces the 50 starting health numbers for Worlds 4 to 8, because S-124 made every level easier. Nothing a student sees changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-127: Balance Lab only. Update the Power Plan code and numbers for fix round 3. Do only this task.
+
+Files to change: src/balance/powerPlanRunner.ts, src/balance/sim.ts, src/balance/bot.ts, src/balance/planned/plannedDefs.ts, src/balance/planned/plannedCreatures.ts, src/balance/planned/plannedLevels.ts, src/components/PowerPlanPanel.tsx. Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every level, tower, creature and word the game uses (src/data), the real game screens, labRunner.ts, labExtras.ts, readingExtras.ts, labTypes.ts, labWorker.ts, powerPlanPool.ts, keepAwake.ts, BalanceLabScreen.tsx, speech checking, Spanish supports and save data. The real game must not change in any way. Nothing a student sees may change.
+
+1. Claude has written and tested the changes as one patch file. Open studio-code/S-127/S-127.patch in jimmaoscott-lang/rift-runners (main branch) and apply every hunk exactly. It has 14 hunks in the seven files above. Copy the code as written. Do not retype, reorder, rename or "improve" it. The numbers were tested as written. studio-code/S-127/README.md explains each hunk. If a hunk does not fit because the Studio file has changed, stop and tell Mr. Scott which hunk and why. The patch does these things:
+   a. powerPlanRunner.ts: Tune to ramp uses the same 8 seeds as the alarm runs, stops only within 2.5 points of the ramp, aims with a straight line fitted through the nearby tries, stays between the last too-easy and last too-hard health, and never reruns a health it already tried.
+   b. sim.ts, bot.ts and plannedDefs.ts: Ion Beam "Phase Break". In Power Plan rules only, a phase creature hit by an Ion Beam stays solid for 3 seconds, and the robot values a phase breaker twice as much against phase creatures.
+   c. plannedCreatures.ts: Jet Trooper speed 2.4 becomes 2.0.
+   d. plannedLevels.ts: the 50 Hard and Expert starting health numbers for W4-L1 to W8-L5 (PLANNED_DEFAULT_BALANCE), and these wave count factors in S98_WAVE_COUNT_FACTORS: W7-L4 Sand Wraith 0.25; W8-L3 Rift Wraith 0.35, Null Swarm 0.4, Shadelord 0.7, Mirror Knight 0.7; W8-L4 Prism Drake 0.5.
+   e. PowerPlanPanel.tsx: the two saved-result keys end in _fr3 instead of _s100.
+
+2. Do not use this.rng anywhere new. Do not change any code that runs when Power Plan rules are off.
+
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-127: fix round 3 (Tune to ramp on 8 seeds, Ion Beam Phase Break, Jet Trooper speed 2.0, W7-L4, W8-L3 and W8-L4 wave cuts, new starting health for Worlds 4 to 8). Lab only." In BUILD.md, under the Balance Lab notes, add: "Fix round 3 (S-127, December 7, 2026): Tune to ramp uses the 8 alarm seeds and stops within 2.5 points. Ion Beam breaks phase for 3 seconds (Power Plan rules only). Jet Trooper speed 2.0. New starting health for Hard and Expert, W4-L1 to W8-L5, in plannedLevels.ts. Saved Power Plan results use the _fr3 keys; old _s100 results are not read."
+
+Done when:
+- Lint and build pass.
+- Balance Lab, seed 101: W1-L2, W2-L5, W3-L4 and W3-L5 print exactly the same numbers as before this change on Normal and Expert.
+- Power Plan tab, W8-L4 Hard, "Run all towers" at the default health: health 0.526 and Lab W / A 95 / 78.
+- Power Plan tab, W8-L5 Hard, "Run all towers" at the default health: health 0.29 and Lab W / A 95 / 80.
+- Power Plan tab, W6-L2 Expert, "Tune to ramp" ends within 3 points of the ramp target 77 (the old tune ended at 0.231, 90 / 88).
+- The Power Plan tab saves and reloads a run, and the old saved runs from before S-127 are gone (new keys).
+- The game itself plays exactly the same.
+```
+
+CLAUDE TESTS AFTER:
+- The Studio's seven files match a scratch copy patched with studio-code/S-127/S-127.patch (diff -r on src/).
+- lab_cells.mts at seeds 101 and 202: W1-L1 to W3-L5 have the same sha as Studio e723970.
+- pp_par.mts, one cell mode all at the default health (8 seeds): W8-L1 Hard 0.523, Lab 97.5 / 79.1, sha f1a21fd0ef479c31; W7-L1 Hard 0.423, Lab 93.8 / 81.0, sha 1116942d3f99db9e; W6-L2 Expert 0.321, Lab 98.8 / 75.1, sha 3b7f421e55e1c67d; W8-L5 Hard 0.29, Lab 95.0 / 80.2, sha a5d926e3b6a696ba.
+- The Lab's browser Tune on W8-L5 Hard lands within 3 points of 75.5 and uses at most 6 tries.
+- Open after this round (see the report, section 8): W8-L3 Hard, W5-L2 Hard, W4-L4 Hard, W8-L4 Hard on the line.
+
+---
+
 ## S-126: Re-record five wrong sounds (shash, juff, fraf, daf, jaze)
 
 Status: built and synced (Studio aba460f, Dec 7). Test 63: only the five clips changed. Mr. Scott to listen again ("Changed only" on the listening page)

@@ -102,3 +102,4 @@ Not adopted from the report: its damage-margin rule (1.15x to 1.35x), its budget
 - Paused until the plan is locked: new level prompts, level retunes, the Rail prompt.
 - Worlds 5 to 8 rerun after S-98 (Dec 5): docs/balance-sweeps/2026-12-05-lab-w5-8-rerun.md. Next: second fix round.
 - S-100 run reviewed (Dec 6, Sonnet, docs/balance-sweeps/2026-12-06-lab-w5-8-s100-review.md): Hard rule 3 fails on W8-L1, W8-L4, W7-L1 and W8-L2 (on the line); Expert passes; four tuned healths too easy from 4-seed noise. Next: fix round 3 (Opus).
+- Fix round 3 done (Dec 7, docs/balance-sweeps/2026-12-07-fix-round-3.md, prompt S-127): Tune to ramp fixed (49 of 50 cells green); Ion Beam Phase Break and Jet Trooper speed 2.0; Hard rule 3 now fails only on W8-L3, W5-L2 and W4-L4 (W8-L4 on the line); Expert passes 25 of 25; every starting health moved up because of S-124.

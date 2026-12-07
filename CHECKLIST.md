@@ -27,7 +27,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] World 3 art list written (docs/ART-LIST-W3.md): all 9 sprites can be made now; maps wait for each level brief
 - [ ] Mr. Scott: bank World 3 art in spare AI Studio time and tick the boxes in the list
 - [x] World 3 boss decided (Mr. Scott, Dec 7): The Frostfang Wyrm, with Frost Witch helpers
-- [ ] Fix round 3 started Dec 7 (Mr. Scott: no need to wait for Wednesday); then game-feel decisions and the Power Plan lock
+- [x] Fix round 3 run and written (Dec 7, Sonnet): report docs/balance-sweeps/2026-12-07-fix-round-3.md, prewritten code studio-code/S-127/, prompt S-127
+- [ ] Mr. Scott runs S-127 (Lab only), syncs; Claude tests it. Then game-feel decisions and the Power Plan lock
 
 ## Balance and playtests
 
@@ -125,7 +126,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Worlds 5 to 8 rerun after S-98, run by Claude (Dec 5)
     - [x] Opus: second fix round decided and tested on scratch (Dec 5, docs/balance-sweeps/2026-12-05-fix-round-2.md); prompt S-100
     - [x] Mr. Scott runs S-100 (sync now); Sonnet checks it and reruns all Worlds 5 to 8 with the control rule (done Dec 6, docs/balance-sweeps/2026-12-06-lab-w5-8-s100-review.md)
-    - [ ] Round 3 leftovers: W7-L1 Chrono on Hard, W8-L2 borderline, Ion Beam needs its own job, little-used Fortress, Radar, Drone, Phase Sniper; rerun World 4 once (Flamethrower x0.8)
+    - [x] Round 3 (Dec 7): Tune on 8 seeds; Ion Beam Phase Break; Jet Trooper speed 2.0; W7-L4, W8-L3, W8-L4 wave cuts; W7-L1 Chrono, W8-L1, W8-L2, W7-L4 now pass on Hard; Expert passes 25 of 25; World 4 rerun done (prompt S-127)
+    - [ ] Round 4 leftovers (Hard rule 3): W8-L3 Starfall and Flamethrower, W5-L2 Rocket, W4-L4 Rail, W8-L4 Nova on the line; little-used Fortress, Radar, Drone, Phase Sniper; W7-L4 Expert reads yellow
     - [ ] Mr. Scott reruns Size Check and Power Plan Worlds 5 to 8; a Sonnet chat reviews Copy results
     - [ ] Fix the paper splash credit for slow shells (power_model.py); give the Harpoon its own job or cut it (Opus). Worlds 5 to 8 shell size check done Dec 5 (lab-w5-8 report)
     - [ ] Worlds 5 to 8 on the robot: first run reviewed Dec 5; passes only after S-98 and a rerun
