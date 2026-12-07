@@ -1,0 +1,449 @@
+diff --git a/src/balance/bot.ts b/src/balance/bot.ts
+index 333b9b7..0e7cf3d 100644
+--- a/src/balance/bot.ts
++++ b/src/balance/bot.ts
+@@ -1004,6 +1004,13 @@ function canTowerDamageAir(type: DefenderType): boolean {
+   );
+ }
+ 
++// Fix round 3: under Power Plan rules an air answer must really hurt each flier (armor, resists,
++// laser-proof, air bonus), read from the same damage table as the armor answer. Built levels: always answered.
++function unansweredFliers(genes: Array<{ type: DefenderType }>, fliers: CreatureType[]): CreatureType[] {
++  if (!activePowerPlanCtx) return [];
++  return fliers.filter((f) => !genes.some((g) => towerDamageMult(g.type, f) >= 0.5));
++}
++
+ function getTowerResistAgainst(type: DefenderType, creature: CreatureType): number {
+   const cfg = getCr(creature);
+   if (
+@@ -1091,6 +1098,10 @@ function towerDamageMult(t: DefenderType, c: CreatureType): number {
+   if (activePowerPlanCtx && dType === 'frost' && cfg.frostWeak) {
+     mult *= cfg.frostWeak;
+   }
++  // Fix round 3: towers with an air bonus (Anchor Harpoon, Drone Bay) hit fliers harder, as in sim.ts.
++  if (activePowerPlanCtx && cfg.flying && (def as any)?.airBonus) {
++    mult *= (def as any).airBonus;
++  }
+   if (
+     activePowerPlanCtx &&
+     cfg.shielded &&
+@@ -1135,6 +1146,8 @@ function towerDataEffect(t: DefenderType, creatures: CreatureType[], pack: boole
+     const w = Math.max(20, cfg.hp);
+     const m = towerDamageMult(t, c);
+     let v = m > 0 ? towerPowerPerCrystal(t, pack) * m : 0;
++    // Fix round 3: a phase breaker lets every other tower hit phase creatures.
++    if (m > 0 && activePowerPlanCtx && cfg.phase && (getDef(t) as any)?.breaksPhase) v *= 2;
+     // Armor shred lets every other tower hit at full power: worth the armor share of an average tower.
+     if (m > 0 && towerShredsArmor(t)) v += 0.09 * Math.min(0.65, cfg.armor || 0);
+     // Regen stops under fire or acid (sim rule): damage that stops healing counts extra.
+@@ -1482,10 +1495,20 @@ function generateRandomGenes(
+         (g) =>
+           canTowerDamageAir(g.type) &&
+           threat.flyingTypes.some((f) => getTowerResistAgainst(g.type, f) < 0.35)
+-      );
++      ) && unansweredFliers(ownedByWave(), threat.flyingTypes).length === 0;
+       if (!hasAirAnswer) {
+-        const airPool = availableTowers.filter((t) => canTowerDamageAir(t));
+-        const chosen = pickWeightedCounterType(rng, airPool, threat.flyingTypes, false);
++        const unanswered = unansweredFliers(ownedByWave(), threat.flyingTypes);
++        const airPool = availableTowers.filter(
++          (t) =>
++            canTowerDamageAir(t) &&
++            (!activePowerPlanCtx || unanswered.some((f) => towerDamageMult(t, f) >= 0.5))
++        );
++        const chosen = pickWeightedCounterType(
++          rng,
++          airPool,
++          unanswered.length > 0 ? unanswered : threat.flyingTypes,
++          false
++        );
+         if (chosen) addTower(chosen, w);
+       }
+     }
+@@ -2260,10 +2283,20 @@ function generateRandomGenesMrScott(
+         (g) =>
+           canTowerDamageAir(g.type) &&
+           threat.flyingTypes.some((f) => getTowerResistAgainst(g.type, f) < 0.35)
+-      );
++      ) && unansweredFliers(ownedByWave(), threat.flyingTypes).length === 0;
+       if (!hasAirAnswer) {
+-        const airPool = availableTowers.filter((t) => canTowerDamageAir(t));
+-        const chosen = pickWeightedCounterType(rng, airPool, threat.flyingTypes, false);
++        const unanswered = unansweredFliers(ownedByWave(), threat.flyingTypes);
++        const airPool = availableTowers.filter(
++          (t) =>
++            canTowerDamageAir(t) &&
++            (!activePowerPlanCtx || unanswered.some((f) => towerDamageMult(t, f) >= 0.5))
++        );
++        const chosen = pickWeightedCounterType(
++          rng,
++          airPool,
++          unanswered.length > 0 ? unanswered : threat.flyingTypes,
++          false
++        );
+         if (chosen) addTower(chosen, w);
+       }
+     }
+diff --git a/src/balance/planned/plannedDefs.ts b/src/balance/planned/plannedDefs.ts
+index c7b9c2f..6f92d3e 100644
+--- a/src/balance/planned/plannedDefs.ts
++++ b/src/balance/planned/plannedDefs.ts
+@@ -78,6 +78,7 @@ export interface PlannedDefenderDef {
+   groundOnly?: boolean;
+   airBonus?: number;
+   fieldLimit?: number;
++  breaksPhase?: number;
+   detects?: boolean;
+   slowsAir?: boolean;
+   reward?: ['a' | 'b', string];
+@@ -1018,7 +1019,8 @@ export const PLANNED_DEFENDERS: Record<PlannedDefenderType, PlannedDefenderDef>
+     "reward": [
+       "a",
+       "w7-l1"
+-    ]
++    ],
++    "airBonus": 1.6
+   },
+   "sonic": {
+     "id": "sonic",
+@@ -1548,7 +1550,8 @@ export const PLANNED_DEFENDERS: Record<PlannedDefenderType, PlannedDefenderDef>
+       "a",
+       "w8-l1"
+     ],
+-    "problem": "phase"
++    "problem": "phase",
++    "breaksPhase": 3
+   },
+   "phasesniper": {
+     "id": "phasesniper",
+@@ -1752,19 +1755,19 @@ export const PLANNED_DEFENDERS: Record<PlannedDefenderType, PlannedDefenderDef>
+     ],
+     "levels": [
+       {
+-        "dmg": 30.6,
++        "dmg": 29.1,
+         "range": 13.0,
+         "rate": 0.7,
+         "splash": 3.6
+       },
+       {
+-        "dmg": 44.0,
++        "dmg": 41.8,
+         "range": 13.0,
+         "rate": 0.7,
+         "splash": 3.6
+       },
+       {
+-        "dmg": 61.1,
++        "dmg": 58.0,
+         "range": 13.0,
+         "rate": 0.7,
+         "splash": 3.6
+@@ -1777,7 +1780,7 @@ export const PLANNED_DEFENDERS: Record<PlannedDefenderType, PlannedDefenderDef>
+         "desc": "Meteor Rain",
+         "cost": 370,
+         "stats": {
+-          "dmg": 64.5,
++          "dmg": 61.3,
+           "range": 14.0,
+           "rate": 0.72,
+           "splash": 4.6
+@@ -1789,7 +1792,7 @@ export const PLANNED_DEFENDERS: Record<PlannedDefenderType, PlannedDefenderDef>
+         "desc": "Star Spear",
+         "cost": 370,
+         "stats": {
+-          "dmg": 129.0,
++          "dmg": 122.5,
+           "range": 14.0,
+           "rate": 0.6,
+           "splash": 2.4
+@@ -1813,19 +1816,19 @@ export const PLANNED_DEFENDERS: Record<PlannedDefenderType, PlannedDefenderDef>
+     ],
+     "levels": [
+       {
+-        "dmg": 193.6,
++        "dmg": 154.9,
+         "range": 9.0,
+         "rate": 0.16,
+         "splash": 5.0
+       },
+       {
+-        "dmg": 278.8,
++        "dmg": 223.0,
+         "range": 9.0,
+         "rate": 0.16,
+         "splash": 5.0
+       },
+       {
+-        "dmg": 387.2,
++        "dmg": 309.8,
+         "range": 9.0,
+         "rate": 0.16,
+         "splash": 5.0
+@@ -1838,7 +1841,7 @@ export const PLANNED_DEFENDERS: Record<PlannedDefenderType, PlannedDefenderDef>
+         "desc": "Supernova",
+         "cost": 380,
+         "stats": {
+-          "dmg": 424.1,
++          "dmg": 339.3,
+           "range": 9.5,
+           "rate": 0.17,
+           "splash": 6.0
+@@ -1850,7 +1853,7 @@ export const PLANNED_DEFENDERS: Record<PlannedDefenderType, PlannedDefenderDef>
+         "desc": "Nova Shell",
+         "cost": 380,
+         "stats": {
+-          "dmg": 645.4,
++          "dmg": 516.3,
+           "range": 9.5,
+           "rate": 0.15,
+           "splash": 3.5
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index 91a02f8..4968c7e 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -147,36 +147,36 @@ export const PLANNED_LEVEL_ORDER: readonly PlannedLevelId[] = [
+   ...PLANNED_W5_TO_W8_ORDER,
+ ] as const;
+ 
+-/** Default starting balance scales (W4 from Dec 5 rerun; W5-W8 Hard/Expert updated in S-100). */
++/** Default starting balance scales (Hard/Expert for Worlds 4 to 8 from the fix round 3 rerun, S-FR3b). */
+ export const PLANNED_DEFAULT_BALANCE: Record<
+   PlannedLevelId,
+   Record<DifficultyId, number>
+ > = {
+-  'w4-l1': { easy: 0.28, normal: 0.46, hard: 0.306, expert: 0.311 },
+-  'w4-l2': { easy: 0.19, normal: 0.35, hard: 0.321, expert: 0.325 },
+-  'w4-l3': { easy: 0.27, normal: 0.38, hard: 0.282, expert: 0.285 },
+-  'w4-l4': { easy: 0.3, normal: 0.41, hard: 0.289, expert: 0.308 },
+-  'w4-l5': { easy: 0.24, normal: 0.29, hard: 0.277, expert: 0.267 },
+-  'w5-l1': { easy: 0.25, normal: 0.4, hard: 0.206, expert: 0.231 },
+-  'w5-l2': { easy: 0.25, normal: 0.4, hard: 0.304, expert: 0.35 },
+-  'w5-l3': { easy: 0.25, normal: 0.4, hard: 0.268, expert: 0.273 },
+-  'w5-l4': { easy: 0.25, normal: 0.4, hard: 0.299, expert: 0.285 },
+-  'w5-l5': { easy: 0.25, normal: 0.4, hard: 0.33, expert: 0.376 },
+-  'w6-l1': { easy: 0.25, normal: 0.4, hard: 0.297, expert: 0.27 },
+-  'w6-l2': { easy: 0.25, normal: 0.4, hard: 0.231, expert: 0.272 },
+-  'w6-l3': { easy: 0.25, normal: 0.4, hard: 0.437, expert: 0.428 },
+-  'w6-l4': { easy: 0.25, normal: 0.4, hard: 0.354, expert: 0.318 },
+-  'w6-l5': { easy: 0.25, normal: 0.4, hard: 0.277, expert: 0.3 },
+-  'w7-l1': { easy: 0.25, normal: 0.4, hard: 0.386, expert: 0.418 },
+-  'w7-l2': { easy: 0.25, normal: 0.4, hard: 0.54, expert: 0.531 },
+-  'w7-l3': { easy: 0.25, normal: 0.4, hard: 0.545, expert: 0.494 },
+-  'w7-l4': { easy: 0.25, normal: 0.4, hard: 0.107, expert: 0.115 },
+-  'w7-l5': { easy: 0.25, normal: 0.4, hard: 0.21, expert: 0.183 },
+-  'w8-l1': { easy: 0.25, normal: 0.4, hard: 0.448, expert: 0.437 },
+-  'w8-l2': { easy: 0.25, normal: 0.4, hard: 0.305, expert: 0.35 },
+-  'w8-l3': { easy: 0.25, normal: 0.4, hard: 0.332, expert: 0.45 },
+-  'w8-l4': { easy: 0.25, normal: 0.4, hard: 0.378, expert: 0.4 },
+-  'w8-l5': { easy: 0.25, normal: 0.4, hard: 0.27, expert: 0.25 },
++  'w4-l1': { easy: 0.28, normal: 0.46, hard: 0.33, expert: 0.321 },
++  'w4-l2': { easy: 0.19, normal: 0.35, hard: 0.302, expert: 0.338 },
++  'w4-l3': { easy: 0.27, normal: 0.38, hard: 0.282, expert: 0.308 },
++  'w4-l4': { easy: 0.3, normal: 0.41, hard: 0.297, expert: 0.304 },
++  'w4-l5': { easy: 0.24, normal: 0.29, hard: 0.276, expert: 0.281 },
++  'w5-l1': { easy: 0.25, normal: 0.4, hard: 0.243, expert: 0.239 },
++  'w5-l2': { easy: 0.25, normal: 0.4, hard: 0.359, expert: 0.35 },
++  'w5-l3': { easy: 0.25, normal: 0.4, hard: 0.289, expert: 0.281 },
++  'w5-l4': { easy: 0.25, normal: 0.4, hard: 0.299, expert: 0.308 },
++  'w5-l5': { easy: 0.25, normal: 0.4, hard: 0.42, expert: 0.415 },
++  'w6-l1': { easy: 0.25, normal: 0.4, hard: 0.297, expert: 0.307 },
++  'w6-l2': { easy: 0.25, normal: 0.4, hard: 0.291, expert: 0.321 },
++  'w6-l3': { easy: 0.25, normal: 0.4, hard: 0.516, expert: 0.474 },
++  'w6-l4': { easy: 0.25, normal: 0.4, hard: 0.382, expert: 0.375 },
++  'w6-l5': { easy: 0.25, normal: 0.4, hard: 0.327, expert: 0.354 },
++  'w7-l1': { easy: 0.25, normal: 0.4, hard: 0.394, expert: 0.401 },
++  'w7-l2': { easy: 0.25, normal: 0.4, hard: 0.583, expert: 0.554 },
++  'w7-l3': { easy: 0.25, normal: 0.4, hard: 0.551, expert: 0.542 },
++  'w7-l4': { easy: 0.25, normal: 0.4, hard: 0.188, expert: 0.22 },
++  'w7-l5': { easy: 0.25, normal: 0.4, hard: 0.289, expert: 0.275 },
++  'w8-l1': { easy: 0.25, normal: 0.4, hard: 0.516, expert: 0.512 },
++  'w8-l2': { easy: 0.25, normal: 0.4, hard: 0.36, expert: 0.358 },
++  'w8-l3': { easy: 0.25, normal: 0.4, hard: 0.463, expert: 0.446 },
++  'w8-l4': { easy: 0.25, normal: 0.4, hard: 0.378, expert: 0.432 },
++  'w8-l5': { easy: 0.25, normal: 0.4, hard: 0.274, expert: 0.294 },
+ };
+ 
+ /** Fix D reach ratio from tools/power-plan/fix.ts. */
+diff --git a/src/balance/powerPlanRunner.ts b/src/balance/powerPlanRunner.ts
+index b34687f..a990527 100644
+--- a/src/balance/powerPlanRunner.ts
++++ b/src/balance/powerPlanRunner.ts
+@@ -1,7 +1,7 @@
+ // Builder-only Power Plan runner for World 4 stand-in levels (S-96).
+-// Runs the Balance Lab robot on W4-L1 through W4-L5 across 4 seeds, supports
+-// leave-one-out checks (no newest tower, no Rail Turret, no Flamethrower),
+-// runs Tune to ramp (matching rerun.py, up to 6 tries), and replays each
++// Runs the Balance Lab robot on the Worlds 4 to 8 stand-in levels across 8 seeds, supports
++// leave-one-out checks (no newest tower, no Rail Turret, no Flamethrower, control without Archer),
++// runs Tune to ramp (8 seeds, up to 6 tries, fix round 3 aiming), and replays each
+ // seed's best plan to build the S-90-style combat report.
+ // Never imported by gameplay files; stays strictly inside the lazy Lab chunk.
+ 
+@@ -49,11 +49,14 @@ import {
+ } from './sim';
+ import { testPlanStarts } from './testPlans';
+ 
+-export const POWER_PLAN_SEEDS: readonly number[] = [101, 202, 303, 404];
+ export const POWER_PLAN_ALARM_SEEDS: readonly number[] = [
+   101, 202, 303, 404, 505, 606, 707, 808,
+ ];
++/** Seeds for Tune to ramp. Fix round 3: the same 8 seeds as the alarm runs (was 4: 101, 202, 303, 404). */
++export const POWER_PLAN_SEEDS: readonly number[] = POWER_PLAN_ALARM_SEEDS;
+ export const POWER_PLAN_TUNE_MAX_TRIES = 6;
++/** Fix round 3: a try ends the tune early only when it lands this close to the ramp target (was 5). */
++export const POWER_PLAN_TUNE_STOP_WITHIN = 2.5;
+ export const POWER_PLAN_BATCH_DIFFS: readonly DifficultyId[] = ['hard', 'expert'];
+ export const POWER_PLAN_BATCH_MODES: readonly PowerPlanMode[] = [
+   'tune',
+@@ -821,7 +824,7 @@ export async function runPowerPlan(
+         pass,
+       });
+ 
+-      if (Math.abs(s - rampTargetPct) <= 5 && lw >= 90) {
++      if (Math.abs(s - rampTargetPct) <= POWER_PLAN_TUNE_STOP_WITHIN && lw >= 90) {
+         break;
+       }
+ 
+@@ -836,11 +839,49 @@ export async function runPowerPlan(
+         const [b2, s2] = hi;
+         const f = (s1 - rampTargetPct) / Math.max(1e-6, s1 - s2);
+         b = Math.exp(Math.log(b1) + f * (Math.log(b2) - Math.log(b1)));
++        // Fix round 3: aim with a straight line (score against log health) fitted through every
++        // try within 20 points of the target, so one noisy try cannot pull the next guess far off.
++        const near = tries
++          .map((t) => ({
++            x: Math.log(t.step.balanceScale),
++            y: tuneScore(t.step.labWinPct, t.step.labAnchorPct),
++          }))
++          .filter((p) => Math.abs(p.y - rampTargetPct) <= 20);
++        if (near.length >= 3) {
++          const mx = near.reduce((a, p) => a + p.x, 0) / near.length;
++          const my = near.reduce((a, p) => a + p.y, 0) / near.length;
++          let sxx = 0;
++          let sxy = 0;
++          for (const p of near) {
++            sxx += (p.x - mx) * (p.x - mx);
++            sxy += (p.x - mx) * (p.y - my);
++          }
++          const slope = sxx > 1e-12 ? sxy / sxx : 0;
++          if (slope < 0) {
++            b = Math.exp(mx + (rampTargetPct - my) / slope);
++          }
++        }
++        // Stay strictly between the highest health that read too easy and the lowest that read too hard.
++        let easyB = -Infinity;
++        let hardB = Infinity;
++        for (const t of tries) {
++          const ts = tuneScore(t.step.labWinPct, t.step.labAnchorPct);
++          if (ts > rampTargetPct) easyB = Math.max(easyB, t.step.balanceScale);
++          else hardB = Math.min(hardB, t.step.balanceScale);
++        }
++        if (easyB < hardB) {
++          const pad = (hardB - easyB) * 0.15;
++          b = Math.min(hardB - pad, Math.max(easyB + pad, b));
++        }
+       } else if (lo) {
+         b = roundedB * (s - rampTargetPct > 10 ? 1.18 : 1.08);
+       } else {
+         b = roundedB / (rampTargetPct - s > 25 ? 1.3 : 1.12);
+       }
++      const nextB = Number(Math.max(0.05, Math.min(2.0, b)).toFixed(3));
++      if (tries.some((t) => t.step.balanceScale === nextB)) {
++        break;
++      }
+     }
+ 
+     let bestIdx = 0;
+@@ -964,7 +1005,7 @@ export function formatPowerPlanPlainText(runs: PowerPlanRunResult[]): string {
+   const lines: string[] = [
+     'Rift Runners Power Plan Results (Worlds 4 to 8 Stand-In)',
+     `Robot version: ${LAB_ROBOT_VERSION}`,
+-    'Rules: Fix D (Rail pierce 3), Overcharge Beam armor pierce, Grounding Nets, W4+ economy (+15% pay per world after W3, kill cap 40x)',
++    'Rules: Fix D (Rail pierce 3), Overcharge Beam armor pierce, Grounding Nets, W4+ economy (+15% pay per world after W3, kill cap 40x), Ion Phase Break 3 s, Drone Bay x1.6 vs fliers (fix round 3)',
+     '',
+   ];
+ 
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 11a12a8..587d9de 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -55,6 +55,8 @@ export interface SimExtraDefenderDef extends Omit<DefenderDef, 'id'> {
+   fieldLimit?: number;
+   detects?: boolean;
+   slowsAir?: boolean;
++  /** Fix round 3: seconds a phase creature stays solid after this tower hits it (Power Plan rules only). */
++  breaksPhase?: number;
+ }
+ 
+ export interface SimExtraCreatureDef extends Omit<CreatureDef, 'id' | 'splitsInto'> {
+@@ -321,6 +323,7 @@ interface CreatureRuntime {
+   attackCd: number;
+   groundUntil: number;
+   groundNext: number;
++  phaseBrokenUntil: number;
+   supportTrackedBy: Set<string>;
+ }
+ 
+@@ -1711,6 +1714,7 @@ class HeadlessBattleSim {
+       attackCd: 0.8,
+       groundUntil: 0,
+       groundNext: 0,
++      phaseBrokenUntil: 0,
+       supportTrackedBy: new Set<string>(),
+     };
+     this.creatures.push(cr);
+@@ -1742,7 +1746,19 @@ class HeadlessBattleSim {
+     const armorActive = effectiveArmor > 0;
+     let dType: SimDamageType = opts?.damageType || 'physical';
+     if (ownerCfg?.damageType && dType !== 'true') dType = ownerCfg.damageType;
+-    if (this.powerPlanRules && cfg.phase && dType !== 'laser' && dType !== 'true') return;
++    if (
++      this.powerPlanRules &&
++      cfg.phase &&
++      dType !== 'laser' &&
++      dType !== 'true' &&
++      !(cr.phaseBrokenUntil > this.simClock)
++    ) {
++      return;
++    }
++    // Fix round 3: an Ion Beam hit makes a phase creature solid for a few seconds (Phase Break).
++    if (this.powerPlanRules && cfg.phase && ownerCfg?.breaksPhase) {
++      cr.phaseBrokenUntil = Math.max(cr.phaseBrokenUntil, this.simClock + ownerCfg.breaksPhase);
++    }
+     if (ownerCfg?.airBonus && isFlying) dmg = dmg * ownerCfg.airBonus;
+     if (dType === 'acid' && ownerCfg?.behavior === 'spike') {
+       cr.corrodeTimer = Math.max(cr.corrodeTimer, 1.0);
+diff --git a/src/components/PowerPlanPanel.tsx b/src/components/PowerPlanPanel.tsx
+index 2306a37..fb394aa 100644
+--- a/src/components/PowerPlanPanel.tsx
++++ b/src/components/PowerPlanPanel.tsx
+@@ -41,8 +41,8 @@ import {
+   runPowerPlan,
+ } from '../balance/powerPlanRunner';
+ 
+-const STORAGE_KEY = 'rift_runners_lab_power_plan_v1_s100';
+-const BATCH_STORAGE_KEY = 'rift_runners_lab_power_plan_batch_v1_s100';
++const STORAGE_KEY = 'rift_runners_lab_power_plan_v1_fr3b';
++const BATCH_STORAGE_KEY = 'rift_runners_lab_power_plan_batch_v1_fr3b';
+ const MAX_SAVED_RUNS = 250;
+ 
+ // One Web Worker per processor core, at least 1, at most 8 (S-112).
+@@ -404,7 +404,7 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+     [balanceInput, commitRuns, defaultBalanceForCell, difficulty, levelId, terminatePool]
+   );
+ 
+-  // Batch runner for Worlds 5 to 8 (Hard & Expert, 4-seed tune then 8-seed alarms + control), saving after every step.
++  // Batch runner for Worlds 5 to 8 (Hard & Expert, 8-seed tune then 8-seed alarms + control), saving after every step.
+   // One pool of workers serves the whole batch. The steps run one after another; only the seeds inside a step run side by side.
+   const runBatch = useCallback(
+     async (pool: PowerPlanSeedPool, stepList: PowerPlanBatchStep[], myRunId: number) => {
+@@ -791,7 +791,7 @@ export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({
+ 
+         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+           <span>
+-            Lab-only Worlds 4 to 8 stand-in levels (borrowed built maps, Fix D Rail pierce 3, Overcharge armor pierce, Grounding Nets, +15% pay per world after W3). Run all Worlds 5 to 8 runs Hard &amp; Expert (4-seed tune, then 8-seed alarms &amp; control) and saves after every step.
++            Lab-only Worlds 4 to 8 stand-in levels (borrowed built maps, Fix D Rail pierce 3, Overcharge armor pierce, Grounding Nets, +15% pay per world after W3). Run all Worlds 5 to 8 runs Hard &amp; Expert (8-seed tune, then 8-seed alarms &amp; control) and saves after every step.
+           </span>
+           {runs.length > 0 && (
+             <div className="flex items-center gap-1 shrink-0">

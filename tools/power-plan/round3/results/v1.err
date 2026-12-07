@@ -1,0 +1,6 @@
+w8-l4 hard tune 0.464 lab 96/84 good 93 345182ms
+w8-l4 hard no_newest 0.464 lab 85/70 good 70 49689ms
+w8-l4 hard control 0.464 lab 94/81 good 87 44788ms
+w8-l3 hard tune 0.5 lab 98/80 good 95 225914ms
+w8-l3 hard no_newest 0.5 lab 73/58 good 45 45283ms
+w8-l3 hard control 0.5 lab 96/83 good 93 52558ms
