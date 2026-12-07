@@ -205,13 +205,13 @@ Make a scenery reference painting for a level called The Silver Crown in a teen 
 
 ## Level 6: Stormspire Keep (the World 3 boss level)
 
-Reading: the silent e capstone. New tower: Flamethrower (Mr. Scott's idea, Dec 2, approved). The boss creature and its helper are **not yet decided**; see the next box.
+Reading: the silent e capstone. New tower: Flamethrower (Mr. Scott's idea, Dec 2, approved). The boss is The Frostfang Wyrm with Frost Witch helpers (Mr. Scott, Dec 7).
 
 ### What is decided and what is open for the boss level
 
 - **Decided:** the level name Stormspire Keep (Mr. Scott, Dec 6). The new defender is the Flamethrower (WORLD3-PLAN, Dec 2). The Rift Seal passage is "The Rift Froze" (Dec 6), a short story about a rift that spun, froze and broke like ice, which fits a frost boss.
-- **Planned, not approved by Mr. Scott:** `src/balance/planned/plannedCreatures.ts` and `docs/ARSENAL.md` plan **The Frostfang Wyrm** (a flying boss, 2200 health, speed 0.6, armor 0.4, resists slows) and the **Frost Witch** (a helper that shields other creatures, 180 health). These names and numbers exist only in the Balance Lab plan. `WORLD3-PLAN.md` says the boss and its map "get planned after Level 5 is built". `ARSENAL.md` also lists a "Frost Cannon" as the boss defender, but Mr. Scott chose the Flamethrower instead, so ignore the Frost Cannon.
-- **Open:** whether the Wyrm and the Witch are the final choice. Two sprites (L6-B and L6-C) are written for them. Make them only after Mr. Scott says yes to the Wyrm and Witch (one line to Claude is enough). The art carries no names, so a yes costs nothing, and a no costs two sprites.
+- **Approved by Mr. Scott (Dec 7):** `src/balance/planned/plannedCreatures.ts` and `docs/ARSENAL.md` plan **The Frostfang Wyrm** (a flying boss, 2200 health, speed 0.6, armor 0.4, resists slows) and the **Frost Witch** (a helper that shields other creatures, 180 health). The creatures are approved; their numbers come from the Balance Lab plan and may change in the level brief. `WORLD3-PLAN.md` says the boss and its map "get planned after Level 5 is built". `ARSENAL.md` also lists a "Frost Cannon" as the boss defender, but Mr. Scott chose the Flamethrower instead, so ignore the Frost Cannon.
+- **Sprites L6-B and L6-C can be made now.**
 - **Also open:** the boss map's layout, and whether the Rift Seal needs any picture. Claude's view: **the Rift Seal needs no art.** It is a reading screen made from text (the passage and two questions) that freezes the battle. A decorative seal emblem can be added by code later if Mr. Scott wants one.
 
 ### [ ] W3-L6-A. Flamethrower (tower sprite)
@@ -228,7 +228,7 @@ Reading: the silent e capstone. New tower: Flamethrower (Mr. Scott's idea, Dec 2
 Make a game sprite of a Flamethrower defender tower for a teen fantasy tower defense game. A squat steel platform on a short stone base with brass bands: two upright red-brown fuel tanks with brass bands, a thick hose running to a wide flared brass nozzle pointing up toward the viewer, with a small bright pilot flame in orange and yellow with a blue core at the nozzle tip, and one small purple rift gem on the stone base. Front view, the same on the left and right, nothing pointing sideways. It must not look like a cannon: no round barrel and no big glowing orange mouth. Serious fantasy style, not cute. Hand-inked dark outline, painterly color. Roughly as tall as wide. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_flamethrower_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L6-B. The Frostfang Wyrm (boss sprite) (WAITS for Mr. Scott's yes on the boss)
+### [ ] W3-L6-B. The Frostfang Wyrm (boss sprite)
 
 - **Where used:** the World 3 boss (planned code id `frostwyrm`, flying boss). Shown big on the map, with a boss ring on its intel portrait. Frost-themed: its look is meant to fit the Rift Seal story of a rift that froze.
 - **Must show:** a large flying serpent-dragon with a long body in a curve, huge ice-blue wings with dark navy edges, a **crown of ice spikes** on the head, large ice-crystal fangs and a visible cold breath. It must look **bigger and more dangerous than every regular creature**, with more detail, and it flies.
@@ -242,7 +242,7 @@ Make a game sprite of a Flamethrower defender tower for a teen fantasy tower def
 Make a game sprite of the Frostfang Wyrm, the boss of a teen fantasy tower defense world, a large flying ice serpent-dragon. A long serpentine body in a graceful curve, huge ice-blue wings with dark navy edges, mid-blue scales with dark navy plates, a crown of tall ice spikes on its head, large ice-crystal fangs, a visible plume of cold breath, glowing purple eyes and a faint purple glow in the chest scales. Much bigger and more detailed than a normal creature, menacing and serious, not cute, no blood. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text; use light blue-gray, never pure white, for frost, with a closed dark outline all around. Save as src/assets/images/sprite_frostfang_wyrm_boss_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L6-C. Frost Witch (creature sprite) (WAITS for Mr. Scott's yes on the boss)
+### [ ] W3-L6-C. Frost Witch (creature sprite)
 
 - **Where used:** the boss level's helper creature (planned code id `frostwitch`; 180 health, speed 1.1, gives shields to other creatures). The shield bubble itself is drawn by code. Intel card portrait too.
 - **Must show:** a tall, gaunt sorceress floating just above the ground in a long tattered pale-blue and indigo robe, a **silver ice mask** over her face, a tall crown of ice spikes, ice shards orbiting her, and one open palm raised with a glowing blue rune (the "I give shields" cue). **No staff.**
@@ -256,7 +256,7 @@ Make a game sprite of the Frostfang Wyrm, the boss of a teen fantasy tower defen
 Make a game sprite of a Frost Witch, an enemy support sorceress for a teen fantasy tower defense game. A tall gaunt figure floating just above the ground in a long tattered indigo and slate-blue robe with light blue-gray trim, a silver ice mask over her face, a tall crown of ice spikes, ice shards orbiting her, and one open palm raised with a glowing blue rune. No staff. No red hair, no teal coat, no hood. Menacing and serious, not cute, no blood, nothing childish. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text; use light blue-gray, never pure white, for trim and ice, with a closed dark outline all around. Save as src/assets/images/sprite_frost_witch_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W3-L6-D. Scenery plate: Stormspire Keep (optional, look reference only; WAITS for the boss yes)
+### [ ] W3-L6-D. Scenery plate: Stormspire Keep (optional, look reference only)
 
 - **Where used:** nowhere in the game. Style reference for the boss map prompt later.
 - **Must show:** a ruined keep on a lightning-struck stone spire, seen from above at an angle: broken dark-gray battlements, tall thin spires with storm light on their tips, heavy purple-gray storm clouds with distant lightning, a faint ice-blue frost on the rock edges, and open ground in the middle that is a mid-tone gray-green, readable and not black. **No road, no rift gate, no Anchor, no creatures.**
@@ -270,9 +270,9 @@ Make a game sprite of a Frost Witch, an enemy support sorceress for a teen fanta
 Make a scenery reference painting for a boss level called Stormspire Keep in a teen fantasy tower defense game. A ruined keep on a lightning-struck stone spire seen from above at an angle, in a 2.5D top-down hand-inked illustrated style. Broken dark-gray battlements, tall thin spires with storm light on their tips, heavy purple-gray storm clouds with distant lightning, a faint ice-blue frost on the rock edges only, and a wide open area of dim gray-green ground in the middle that is a clear mid-tone, not black. No road, no portal, no obelisk, no defense towers, no creatures, no text. Leave the bottom-left corner as plain ground or cliff. Save as src/assets/images/plate_w3_l6_stormspire_keep_<number>.jpg, 1400 x 782 JPG, under 250 KB.
 ```
 
-### [ ] W3-L6-E. Map: Stormspire Keep (WAITS for the level brief and the boss decision)
+### [ ] W3-L6-E. Map: Stormspire Keep (WAITS for the level brief)
 
-- **Waiting on:** the boss decision, Claude's path design (a boss level needs room for a long final fight and a clear spot for the boss to arrive; the Power Plan adds a closest-call measure on boss waves once the Rift Seal is in), rift and Anchor positions, and the no-build shapes.
+- **Waiting on:** Claude's path design (a boss level needs room for a long final fight and a clear spot for the boss to arrive; the Power Plan adds a closest-call measure on boss waves once the Rift Seal is in), rift and Anchor positions, and the no-build shapes.
 - **Will be made in:** the World sitting for this level, from the brief, with the plate as a look reference.
 - **File name when made:** `src/assets/images/map_w3_l6_stormspire_keep_<number>.jpg`, 1400 x 782, under 300 KB.
 
@@ -297,8 +297,8 @@ Make a scenery reference painting for a boss level called Stormspire Keep in a t
 |---|---|---|
 | Tower sprites (Sentinel Lens, Flak Cannon, Flamethrower) | 3 | Yes |
 | Creature sprites, decided (Mist Stalker, Avalanche Ram, Storm Hawk, Ice Gargoyle) | 4 | Yes |
-| Boss level creature sprites, planned (Frostfang Wyrm, Frost Witch) | 2 | After a yes from Mr. Scott on the boss |
-| Scenery plates (optional look references) | 3 | Levels 4 and 5 now; Level 6 after the boss yes |
+| Boss level creature sprites (Frostfang Wyrm, Frost Witch; approved Dec 7) | 2 | Yes |
+| Scenery plates (optional look references) | 3 | Yes |
 | Finished maps | 3 | No, they wait for each level's brief |
 
 Total in the bank when done: 9 sprites and 3 optional plates (12 files, about 1.5 MB), plus 3 maps made later.

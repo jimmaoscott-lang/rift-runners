@@ -24,9 +24,9 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 ## Level workflow (approved Dec 7, docs/LEVEL-WORKFLOW.md)
 
 - [x] Mr. Scott approved: nine stages, three sittings per level, art bank, play check on Normal and Expert
-- [x] World 3 art list written (docs/ART-LIST-W3.md): 7 sprites can be made now; 2 boss sprites wait for his yes on the boss; maps wait for each level brief
+- [x] World 3 art list written (docs/ART-LIST-W3.md): all 9 sprites can be made now; maps wait for each level brief
 - [ ] Mr. Scott: bank World 3 art in spare AI Studio time and tick the boxes in the list
-- [ ] Mr. Scott: yes or no on the World 3 boss (Frostfang Wyrm with Frost Witch helpers)
+- [x] World 3 boss decided (Mr. Scott, Dec 7): The Frostfang Wyrm, with Frost Witch helpers
 - [ ] Fix round 3 started Dec 7 (Mr. Scott: no need to wait for Wednesday); then game-feel decisions and the Power Plan lock
 
 ## Balance and playtests

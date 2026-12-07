@@ -104,3 +104,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - Spanish text (Mr. Scott, Dec 7): a Spanish teacher is reviewing every Spanish line (sheet in docs/spanish-review/). Do not rewrite Spanish lines until the corrections come back in a prompt.
 - Level workflow (Mr. Scott, Dec 7): each level is built in three sittings, Words, then World (map, tower, creatures), then Fixes and balance, each ending in a sync. Details: docs/LEVEL-WORKFLOW.md.
 - Art bank (Mr. Scott, Dec 7): art for a world may be made ahead of time from that world's art list (docs/ART-LIST-W3.md for World 3). Banking art means saving the files only: no code changes, no wiring into levels and no replacing existing art until a prompt says so.
+- World 3 boss (Mr. Scott, Dec 7): the boss of Stormspire Keep is The Frostfang Wyrm, a flying boss, with Frost Witch helpers that shield other creatures. Build nothing for it until a prompt says so.

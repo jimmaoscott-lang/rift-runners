@@ -8,6 +8,7 @@ Newest entry at the top. Each session adds one entry.
 
 - Mr. Scott ran this session (same chat as the Dec 6 late entry). He asked for a level development workflow; Claude wrote docs/LEVEL-WORKFLOW.md and he approved it: three sittings per level, the art bank, play check on Normal and Expert. Short version added to CLAUDE.md and AI-STUDIO.md.
 - He also said fix round 3 no longer waits for Wednesday. Started it as an Opus job, and a Sonnet job for the World 3 art list. Results follow in a later entry.
+- The World 3 art list is done and reviewed (docs/ART-LIST-W3.md). Mr. Scott approved the World 3 boss: The Frostfang Wyrm with Frost Witch helpers, so all nine sprites can be banked.
 
 ---
 
