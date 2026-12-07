@@ -40,6 +40,7 @@ Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words
 Leave alone: everything in src/, scripts/, docs/word-ipa.json, all other word and sound clips, the "es" Spanish audio, UI sounds, narration, word lists and levels.
 
 Record in Leda's voice, American English, each from a new take. Mr. Scott marked the current clips wrong. The sounds are in docs/word-ipa.json in jimmaoscott-lang/rift-runners and are right there; only the recordings are wrong.
+What the current clips say: "shash" comes out as "shosh" (the vowel of "hot" where it should be the vowel of "cat"), and "juff" comes out as "yuff" (a y sound where it should be the j of "jump"). The likely cause for juff: the letter j, or the IPA symbol j, was read as the y sound. In English spelling and in /dʒ/ the sound is the j of "jump", "jug" and "job".
 
 1. "shash" /ʃæʃ/. Made-up word. It rhymes with "cash", "dash" and "mash", and it starts with the sh of "ship". One syllable: sh, short a as in "cat", sh. It must not sound like "shush", "sash", "slash", "shack" or "shatch" (no t or ch sound at the end).
 2. "juff" /dʒʌf/. Made-up word. It rhymes with "puff", "cuff" and "stuff", and it starts with the j of "jump". One syllable: j, short u as in "cup", f. It must not sound like "jeff", "jiff", "chuff", "huff" or "judge". The last sound is a plain f with no "uh" after it.
@@ -613,6 +614,8 @@ Leave alone: src/lib/speech.ts, src/lib/audio.ts, src/components/ (all of it), s
    Keep every existing clip exactly as it is (take, state, prize, plate, slide and all earlier words already have clips).
    Watch these:
    - Long vowels. Every silent e word says its long vowel: a_e /eɪ/ (take, same, wave), i_e /aɪ/ (life, side, tribe), o_e /oʊ/ (broke, rose, stove). The short-vowel choices say the short one: tap, sad, stag, gab, dam, sag, bat, scab, grab, wag, plan, can, skip, shop, lift, sit, fib, fin, win, rid, prim, print, slit, trip, hop, rob, stop, smog.
+   - j says the j of "jump" (/dʒ/), never a y sound. The rune joze and the rune choices jaze and joz start like "joke" and "jazz". (An earlier clip, juff, was recorded as "yuff".)
+   - Short a is the vowel of "cat" (/æ/), never the vowel of "hot". (An earlier clip, shash, was recorded as "shosh".) This matters for the short-a choices: tap, sad, stag, gab, dam, sag, bat, scab, grab, wag, plan, can, fraf, daf, clal, snad, pran, spam.
    - z, not s. rise, rose, size, prize, blaze, chose, use and the runes joze, fluze and sluze end in a z sound. use is /juz/, the word for putting something to work. base, same, safe and the rune sife do not.
    - u_e. cube, cute, use and the rune mume start with yoo (/juː/). rule, tune and the runes fluze, trute, lufe and sluze say plain oo (/uː/).
    - Spanish swap choices. shose is /ʃoʊz/ (sh), chise is /tʃaɪz/ (ch). bote is /boʊt/, vite /vaɪt/, vroke /vɹoʊk/, brike /bɹaɪk/, vrave /vɹeɪv/, brive /bɹaɪv/, vlaze /vleɪz/, blize /blaɪz/. Say the b and the v clearly as different sounds.
