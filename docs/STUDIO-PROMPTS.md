@@ -23,6 +23,62 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-135: Mistveil Gorge gets its own map (deep gorge, waterfall, winding road)
+
+Status: ready (run now; Sync now)
+Prewritten code: no (art and map tracing are AI Studio's)
+Goes with: Option A playtest (Mr. Scott, Dec 7): build Mistveil Gorge with Power Plan numbers; docs/ART-LIST-W3.md W3-L4-E
+
+Why: Mistveil Gorge (W3-L4) borrows the Skyreach Bridge map. It is the first level built from the Power Plan. This prompt gives it its own map only. The Sentinel Lens, the camo rule, the Mist Stalker and the Avalanche Ram come next (S-134, prewritten), then waves.
+
+Camo decision (Claude, Dec 7): a Mist Stalker is hidden everywhere unless a Sentinel Lens ring covers it. The map needs no special mist patches; mist is decoration at the cliff edges only.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-135: give World 3 Level 4 (Mistveil Gorge) its own battlefield map. Do only this task.
+
+Files to change: src/data/level1.ts (W3_LEVEL4 map fields only), src/game/sprites.ts (the 'w3-l4' map entry only), one new image in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other level and map, W3_LEVEL4 words, runes, waves, balance and defender list, every creature and defender, speech, audio, the tutorial, save data and the Balance Lab code.
+
+1. Make a new battlefield image: src/assets/images/map_w3_l4_mistveil_gorge_<id>.jpg, 1400 x 782, JPG, under 300 KB.
+   Look: use src/assets/images/plate_w3_l4_mistveil_gorge_1796657552510.jpg as the style reference. Same 2.5D top-down hand-inked World 3 style as Stonewatch Pass, cooler: deep teal-green grass, mossy gray-blue cliffs, cool morning light. The pale cobblestone road is the same width as on Stonewatch Pass. Open buildable grass, no painted tower pads. Thin mist only along the cliff edges, never over the road or the open grass.
+   Layout (positions are fractions of width and height, from the top left):
+   - A deep gorge. Tall cliff walls run along the top edge and down the right side.
+   - The purple rift swirls inside a dark cave mouth in the right cliff, near the top right, at about (0.84, 0.12).
+   - A waterfall pours from the top-left rim into a round pool at about (0.20, 0.24). The pool is water, not grass.
+   - The road leaves the cave and winds along the gorge floor through these points, in order: (0.84, 0.12), (0.78, 0.30), (0.55, 0.36), (0.34, 0.34), (0.22, 0.40) just below the pool, (0.16, 0.52), (0.30, 0.64), (0.50, 0.60), (0.64, 0.70), and ends at the Rift Anchor at about (0.74, 0.84). The two big bends make an S shape with open grass inside each bend.
+   - The Rift Anchor (tall carved dark stone obelisk with a glowing cyan runic orb, on a round stone platform) sits at the road's end, about (0.74, 0.84).
+   - Keep the bottom-left corner (left 28 percent, bottom 18 percent) plain grass or cliff with nothing the student needs, so the Rift Locks bar stays clear.
+   - No text, labels or UI in the image.
+2. In src/game/sprites.ts point 'w3-l4' at the new image. 'w3-l3' stays on the Skyreach Bridge image.
+3. In W3_LEVEL4 (src/data/level1.ts) add its own map fields on new lines right after the line nextLevelId: 'w3-l5', (it currently copies them from W3_LEVEL3):
+   - pathUv: trace the center line of the painted road from the cave mouth to the Anchor platform, 22 to 30 points, so creatures walk on the road.
+   - riftUv at the cave mouth, campUv on the Anchor platform, wardenUv on open ground just left of the Anchor.
+   - riverUv: [].
+   - noBuildPolys: the cliffs along the top and right, the cave mouth, the waterfall and the pool, and any cliff edge. Label each one. Towers may go on all open grass on the gorge floor, including inside both bends.
+   - backdropImage: the new image.
+4. Trail defenders (Spike Pit, Golem, Gravity Snare) must snap to the road. The existing rule stays: no trail defenders in the first quarter of the trail.
+5. If src/balance/bot.ts has map-specific tower spots for 'w3-l4', remove only those. Change nothing else in the Balance Lab.
+6. In BUILD.md, Mr. Scott's decisions, add: "Mistveil Gorge (W3-L4) map: a deep gorge with a waterfall pool at the top left; the road leaves a cave in the right cliff and winds in an S along the gorge floor to the Anchor at the bottom right. Mist only at the cliff edges; Mist Stalkers are hidden everywhere unless a Sentinel Lens ring covers them (S-135)."
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-135: Mistveil Gorge has its own gorge map; words, waves and balance unchanged."
+8. This prompt adds art: remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Mistveil Gorge shows the new gorge map; Skyreach Bridge still shows its spires.
+3. Creatures walk on the painted road the whole way, from the cave to the Anchor.
+4. Towers cannot go on the cliffs, the pool or the waterfall; they can go on the grass inside both bends.
+5. A Spike Pit snaps onto the road.
+6. Sync now.
+
+CLAUDE TESTS AFTER:
+- pathUv follows the painted road (overlay.py), road length about 1,900 to 2,100 pixels at 1400 x 782, no-build shapes cover cliffs and water, the Locks bar corner is clear, both screen sizes.
+- Only W3_LEVEL4 map fields, sprites.ts 'w3-l4' and the new image changed.
+
+---
+
 ## S-133: Power Plan note says "8-seed tune" (Lab only, one line)
 
 Status: ON HOLD (Mr. Scott, Dec 7)
