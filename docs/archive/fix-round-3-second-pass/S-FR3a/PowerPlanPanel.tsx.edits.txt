@@ -1,0 +1,64 @@
+EDITS FOR src/components/PowerPlanPanel.tsx  (3 edits)
+Written and tested by Claude on Studio commit 8eddb92. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 41) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  runPowerPlan,
+} from '../balance/powerPlanRunner';
+
+const STORAGE_KEY = 'rift_runners_lab_power_plan_v1_s100';
+const BATCH_STORAGE_KEY = 'rift_runners_lab_power_plan_batch_v1_s100';
+const MAX_SAVED_RUNS = 250;
+
+// One Web Worker per processor core, at least 1, at most 8 (S-112).
+----- REPLACE it with this exact text -----
+  runPowerPlan,
+} from '../balance/powerPlanRunner';
+
+const STORAGE_KEY = 'rift_runners_lab_power_plan_v1_fr3a';
+const BATCH_STORAGE_KEY = 'rift_runners_lab_power_plan_batch_v1_fr3a';
+const MAX_SAVED_RUNS = 250;
+
+// One Web Worker per processor core, at least 1, at most 8 (S-112).
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 404; inside: export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    [balanceInput, commitRuns, defaultBalanceForCell, difficulty, levelId, terminatePool]
+  );
+
+  // Batch runner for Worlds 5 to 8 (Hard & Expert, 4-seed tune then 8-seed alarms + control), saving after every step.
+  // One pool of workers serves the whole batch. The steps run one after another; only the seeds inside a step run side by side.
+  const runBatch = useCallback(
+    async (pool: PowerPlanSeedPool, stepList: PowerPlanBatchStep[], myRunId: number) => {
+----- REPLACE it with this exact text -----
+    [balanceInput, commitRuns, defaultBalanceForCell, difficulty, levelId, terminatePool]
+  );
+
+  // Batch runner for Worlds 5 to 8 (Hard & Expert, 8-seed tune then 8-seed alarms + control), saving after every step.
+  // One pool of workers serves the whole batch. The steps run one after another; only the seeds inside a step run side by side.
+  const runBatch = useCallback(
+    async (pool: PowerPlanSeedPool, stepList: PowerPlanBatchStep[], myRunId: number) => {
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 791; inside: export const PowerPlanPanel: React.FC<PowerPlanPanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>
+            Lab-only Worlds 4 to 8 stand-in levels (borrowed built maps, Fix D Rail pierce 3, Overcharge armor pierce, Grounding Nets, +15% pay per world after W3). Run all Worlds 5 to 8 runs Hard &amp; Expert (4-seed tune, then 8-seed alarms &amp; control) and saves after every step.
+          </span>
+          {runs.length > 0 && (
+            <div className="flex items-center gap-1 shrink-0">
+----- REPLACE it with this exact text -----
+
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>
+            Lab-only Worlds 4 to 8 stand-in levels (borrowed built maps, Fix D Rail pierce 3, Overcharge armor pierce, Grounding Nets, +15% pay per world after W3). Run all Worlds 5 to 8 runs Hard &amp; Expert (8-seed tune, then 8-seed alarms &amp; control) and saves after every step.
+          </span>
+          {runs.length > 0 && (
+            <div className="flex items-center gap-1 shrink-0">
+----- END EDIT -----

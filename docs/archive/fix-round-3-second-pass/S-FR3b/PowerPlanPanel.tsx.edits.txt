@@ -1,0 +1,26 @@
+EDITS FOR src/components/PowerPlanPanel.tsx  (1 edit)
+Written and tested by Claude on Studio commit 8eddb92 with S-FR3a applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 41) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  runPowerPlan,
+} from '../balance/powerPlanRunner';
+
+const STORAGE_KEY = 'rift_runners_lab_power_plan_v1_fr3a';
+const BATCH_STORAGE_KEY = 'rift_runners_lab_power_plan_batch_v1_fr3a';
+const MAX_SAVED_RUNS = 250;
+
+// One Web Worker per processor core, at least 1, at most 8 (S-112).
+----- REPLACE it with this exact text -----
+  runPowerPlan,
+} from '../balance/powerPlanRunner';
+
+const STORAGE_KEY = 'rift_runners_lab_power_plan_v1_fr3b';
+const BATCH_STORAGE_KEY = 'rift_runners_lab_power_plan_batch_v1_fr3b';
+const MAX_SAVED_RUNS = 250;
+
+// One Web Worker per processor core, at least 1, at most 8 (S-112).
+----- END EDIT -----

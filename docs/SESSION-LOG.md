@@ -36,7 +36,7 @@ Newest entry at the top. Each session adds one entry.
 ## December 7, 2026: level workflow approved; fix round 3 and the art list started
 
 - Mr. Scott ran this session (same chat as the Dec 6 late entry). He asked for a level development workflow; Claude wrote docs/LEVEL-WORKFLOW.md and he approved it: three sittings per level, the art bank, play check on Normal and Expert. Short version added to CLAUDE.md and AI-STUDIO.md.
-- He also said fix round 3 no longer waits for Wednesday. Started it as an Opus job, and a Sonnet job for the World 3 art list. Results follow in a later entry.
+- He also said fix round 3 no longer waits for Wednesday. Started it as an Opus job, and a Sonnet job for the World 3 art list. Results: another session finished fix round 3 first and published S-127, so this session's Opus pass was archived as a second pass (docs/archive/fix-round-3-second-pass/) and its extra findings were added to the round 4 list. Lesson repeated: fetch main and check for an active session before starting a long job.
 - The World 3 art list is done and reviewed (docs/ART-LIST-W3.md). Mr. Scott approved the World 3 boss: The Frostfang Wyrm with Frost Witch helpers, so all nine sprites can be banked.
 
 ---

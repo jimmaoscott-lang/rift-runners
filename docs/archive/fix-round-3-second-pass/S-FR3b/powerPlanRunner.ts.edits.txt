@@ -1,0 +1,24 @@
+EDITS FOR src/balance/powerPlanRunner.ts  (1 edit)
+Written and tested by Claude on Studio commit 8eddb92 with S-FR3a applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1005; inside: export function formatPowerPlanPlainText(runs: PowerPlanRunResult[]): string {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const lines: string[] = [
+    'Rift Runners Power Plan Results (Worlds 4 to 8 Stand-In)',
+    `Robot version: ${LAB_ROBOT_VERSION}`,
+    'Rules: Fix D (Rail pierce 3), Overcharge Beam armor pierce, Grounding Nets, W4+ economy (+15% pay per world after W3, kill cap 40x)',
+    '',
+  ];
+
+----- REPLACE it with this exact text -----
+  const lines: string[] = [
+    'Rift Runners Power Plan Results (Worlds 4 to 8 Stand-In)',
+    `Robot version: ${LAB_ROBOT_VERSION}`,
+    'Rules: Fix D (Rail pierce 3), Overcharge Beam armor pierce, Grounding Nets, W4+ economy (+15% pay per world after W3, kill cap 40x), Ion Phase Break 3 s, Drone Bay x1.6 vs fliers (fix round 3)',
+    '',
+  ];
+
+----- END EDIT -----

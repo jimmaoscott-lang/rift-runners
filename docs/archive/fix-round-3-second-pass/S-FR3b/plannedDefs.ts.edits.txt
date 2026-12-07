@@ -1,0 +1,225 @@
+EDITS FOR src/balance/planned/plannedDefs.ts  (9 edits)
+Written and tested by Claude on Studio commit 8eddb92. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 9 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 9 (near line 78; inside: export interface PlannedDefenderDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  groundOnly?: boolean;
+  airBonus?: number;
+  fieldLimit?: number;
+  detects?: boolean;
+  slowsAir?: boolean;
+  reward?: ['a' | 'b', string];
+----- REPLACE it with this exact text -----
+  groundOnly?: boolean;
+  airBonus?: number;
+  fieldLimit?: number;
+  breaksPhase?: number;
+  detects?: boolean;
+  slowsAir?: boolean;
+  reward?: ['a' | 'b', string];
+----- END EDIT -----
+
+===== EDIT 2 of 9 (near line 1018; inside: "drone": {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    "reward": [
+      "a",
+      "w7-l1"
+    ]
+  },
+  "sonic": {
+    "id": "sonic",
+----- REPLACE it with this exact text -----
+    "reward": [
+      "a",
+      "w7-l1"
+    ],
+    "airBonus": 1.6
+  },
+  "sonic": {
+    "id": "sonic",
+----- END EDIT -----
+
+===== EDIT 3 of 9 (near line 1548; inside: "ion": {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      "a",
+      "w8-l1"
+    ],
+    "problem": "phase"
+  },
+  "phasesniper": {
+    "id": "phasesniper",
+----- REPLACE it with this exact text -----
+      "a",
+      "w8-l1"
+    ],
+    "problem": "phase",
+    "breaksPhase": 3
+  },
+  "phasesniper": {
+    "id": "phasesniper",
+----- END EDIT -----
+
+===== EDIT 4 of 9 (near line 1752; inside: "starfall": {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    ],
+    "levels": [
+      {
+        "dmg": 30.6,
+        "range": 13.0,
+        "rate": 0.7,
+        "splash": 3.6
+      },
+      {
+        "dmg": 44.0,
+        "range": 13.0,
+        "rate": 0.7,
+        "splash": 3.6
+      },
+      {
+        "dmg": 61.1,
+        "range": 13.0,
+        "rate": 0.7,
+        "splash": 3.6
+----- REPLACE it with this exact text -----
+    ],
+    "levels": [
+      {
+        "dmg": 29.1,
+        "range": 13.0,
+        "rate": 0.7,
+        "splash": 3.6
+      },
+      {
+        "dmg": 41.8,
+        "range": 13.0,
+        "rate": 0.7,
+        "splash": 3.6
+      },
+      {
+        "dmg": 58.0,
+        "range": 13.0,
+        "rate": 0.7,
+        "splash": 3.6
+----- END EDIT -----
+
+===== EDIT 5 of 9 (near line 1777; inside: "starfall": {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        "desc": "Meteor Rain",
+        "cost": 370,
+        "stats": {
+          "dmg": 64.5,
+          "range": 14.0,
+          "rate": 0.72,
+          "splash": 4.6
+----- REPLACE it with this exact text -----
+        "desc": "Meteor Rain",
+        "cost": 370,
+        "stats": {
+          "dmg": 61.3,
+          "range": 14.0,
+          "rate": 0.72,
+          "splash": 4.6
+----- END EDIT -----
+
+===== EDIT 6 of 9 (near line 1789; inside: "starfall": {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        "desc": "Star Spear",
+        "cost": 370,
+        "stats": {
+          "dmg": 129.0,
+          "range": 14.0,
+          "rate": 0.6,
+          "splash": 2.4
+----- REPLACE it with this exact text -----
+        "desc": "Star Spear",
+        "cost": 370,
+        "stats": {
+          "dmg": 122.5,
+          "range": 14.0,
+          "rate": 0.6,
+          "splash": 2.4
+----- END EDIT -----
+
+===== EDIT 7 of 9 (near line 1813; inside: "nova": {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    ],
+    "levels": [
+      {
+        "dmg": 193.6,
+        "range": 9.0,
+        "rate": 0.16,
+        "splash": 5.0
+      },
+      {
+        "dmg": 278.8,
+        "range": 9.0,
+        "rate": 0.16,
+        "splash": 5.0
+      },
+      {
+        "dmg": 387.2,
+        "range": 9.0,
+        "rate": 0.16,
+        "splash": 5.0
+----- REPLACE it with this exact text -----
+    ],
+    "levels": [
+      {
+        "dmg": 154.9,
+        "range": 9.0,
+        "rate": 0.16,
+        "splash": 5.0
+      },
+      {
+        "dmg": 223.0,
+        "range": 9.0,
+        "rate": 0.16,
+        "splash": 5.0
+      },
+      {
+        "dmg": 309.8,
+        "range": 9.0,
+        "rate": 0.16,
+        "splash": 5.0
+----- END EDIT -----
+
+===== EDIT 8 of 9 (near line 1838; inside: "nova": {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        "desc": "Supernova",
+        "cost": 380,
+        "stats": {
+          "dmg": 424.1,
+          "range": 9.5,
+          "rate": 0.17,
+          "splash": 6.0
+----- REPLACE it with this exact text -----
+        "desc": "Supernova",
+        "cost": 380,
+        "stats": {
+          "dmg": 339.3,
+          "range": 9.5,
+          "rate": 0.17,
+          "splash": 6.0
+----- END EDIT -----
+
+===== EDIT 9 of 9 (near line 1850; inside: "nova": {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        "desc": "Nova Shell",
+        "cost": 380,
+        "stats": {
+          "dmg": 645.4,
+          "range": 9.5,
+          "rate": 0.15,
+          "splash": 3.5
+----- REPLACE it with this exact text -----
+        "desc": "Nova Shell",
+        "cost": 380,
+        "stats": {
+          "dmg": 516.3,
+          "range": 9.5,
+          "rate": 0.15,
+          "splash": 3.5
+----- END EDIT -----
