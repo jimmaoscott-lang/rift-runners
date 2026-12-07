@@ -154,7 +154,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott chose Option A (Dec 7): build it now with Power Plan numbers to playtest the new balance before the plan locks
   - [x] Mr. Scott: run S-135 (map) and sync now (Studio ff62a62; Claude checked the road and no-build zones)
   - [x] Claude: S-134 (game code), S-136 (Lab camo) and S-137 (waves and balance, designed on the robot over 4 rolls) prewritten and tested (Dec 7)
-  - [ ] Mr. Scott: run S-134, S-136, S-137; sync; play Normal and Expert; send three lines
+  - [x] Mr. Scott: run S-134, S-136, S-137; sync (Studio eee5484, one commit; every file equals studio-code). Played Expert (Dec 7): lost twice, close to winning, "pretty close to where I want it"; nothing unfair
+  - [ ] Later: full test at both screen sizes, golden plans and close the level (stage 9)
 - [ ] W3-L5 The Silver Crown: mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
 - [ ] W3 boss level: Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
   - [x] Word list and prompts written with prewritten code (Dec 6): S-119 (code), S-120 (61 words, 23 runes, 115 clips; draft name Stormspire Keep, id w3-l6)

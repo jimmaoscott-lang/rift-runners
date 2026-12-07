@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-137: Mistveil Gorge waves and balance (Mist Stalkers and Avalanche Rams join the fight)
 
-Status: ready (run after S-134 and S-136; last prompt of the batch, Sync now)
+Status: built and synced (Studio eee5484, Dec 7); files equal studio-code exactly; Mr. Scott played it
 Prewritten code: yes (tested on Studio ff62a62 with S-134 and S-136 applied; folder studio-code/S-137/)
 Goes with: Mistveil Gorge playtest (Option A, Dec 7)
 
@@ -61,7 +61,7 @@ CLAUDE TESTS AFTER:
 
 ## S-136: The Balance Lab learns the camo rule (Lab only)
 
-Status: ready (run after S-134)
+Status: built and synced (Studio eee5484, Dec 7); files equal studio-code exactly; Mr. Scott played it
 Prewritten code: yes (tested on Studio 08c2f1a; applies cleanly on ff62a62 with S-134; folder studio-code/S-136/)
 Goes with: Mistveil Gorge playtest (Option A, Dec 7)
 
@@ -94,7 +94,7 @@ CLAUDE TESTS AFTER:
 
 ## S-134: Sentinel Lens, the camo rule, Mist Stalker and Avalanche Ram (game code)
 
-Status: ready (run first in the Mistveil Gorge batch)
+Status: built and synced (Studio eee5484, Dec 7); files equal studio-code exactly; Mr. Scott played it
 Prewritten code: yes (tested on Studio 08c2f1a; applies cleanly on ff62a62; folder studio-code/S-134/)
 Goes with: Mistveil Gorge playtest (Option A, Dec 7); DESIGN of the camo rule in S-135
 
