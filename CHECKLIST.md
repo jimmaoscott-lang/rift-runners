@@ -37,6 +37,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Fix round 3 run and written (Dec 7, Sonnet): report docs/balance-sweeps/2026-12-07-fix-round-3.md, prewritten code studio-code/S-127/, prompt S-127
 - [x] Mr. Scott runs S-127 (Lab only), syncs; Claude tests it (Studio f9aa406, Test 64: passed)
 - [ ] Fix round 4: Hard rule 3 on W8-L3, W5-L2, W4-L4 (W8-L4 on the line). Then game-feel decisions and the Power Plan lock
+  - Plan (Mr. Scott, Dec 7): run it split across 4 or 5 Sonnet cloud sessions, one per world (Worlds 4 to 8), each on its own computer. Each copies the Studio, runs its world's cells and pushes results to its own branch (`claude/round4-w#`); the main Opus session collects them, decides fixes and is the only one that writes to main. Start after Mistveil Gorge is playable. Try a small run first to check setup cost
 - [x] Power Plan tab note "4-seed tune" to "8-seed tune": written as S-133 (Dec 7) so it rides in the batch
 
 ## Balance and playtests
