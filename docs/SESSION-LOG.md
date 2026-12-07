@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026: Spanish supports review (research and audit)
+
+- Mr. Scott ran this session. He asked for a deep dive on supports for emergent bilingual students and whether what is built is good.
+- Four research passes: an audit of the Spanish supports in Studio 82d82d1 (code reading only), the reading research, speech check fairness, and how other programs and Texas rules handle supports. Notes in `research_notes/Emergent bilingual supports review/`; report in `reports/Emergent bilingual supports review.md`.
+- Found: most built supports match the research and the screening test manuals. Three gaps: no Spanish speaker review; about 12 of 313 Spanish meanings have a recorded clip and the rest use the device's computer voice; the tap check was designed and never built. Also wrong cognate tags, English-only miss feedback, all five switches off with nothing asking, no cover for dropped final consonants in the voice fit.
+- CHECKLIST and STATUS updated. No prompts written: five questions for Mr. Scott come first (reviewer, Chromebook Spanish voice, student mix, Texas, how supports turn on).
+- Not done: most web pages could not be opened, so research findings come from search summaries and quotes are unchecked; nothing was played or heard; the Spanish quality flags are Claude's reading.
+
+---
+
 ## December 7, 2026 (Opus): Azure speech check limits
 
 - Mr. Scott ran this session. He asked for the current limits on the Azure speech check after Test 61's busy answers.
