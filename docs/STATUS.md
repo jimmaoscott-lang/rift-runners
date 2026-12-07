@@ -1,14 +1,15 @@
 # Where We Are Now
 
-Updated December 7, 2026: nine prompts are waiting with prewritten, tested code; Test 61 (Mr. Scott's mic test) done. Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 7, 2026 (Test 62): S-112 and S-113 synced and passed; seven prompts still wait (S-119 to S-125). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
-- Studio on GitHub: 82d82d1 (S-111 synced and tested).
+- Studio on GitHub: 56466e2 (S-112 and S-113 synced and tested).
 - Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 5. Mistveil Gorge (W3-L4) and The Silver Crown (W3-L5) have their own words and clips and still borrow maps, waves and creatures.
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 7 (Test 62): S-112 and S-113 passed. Files match studio-code byte for byte, every Power Plan number is unchanged, runs are about 2x to 3x faster on 4 cores, Stop/Close/Resume clean, keep-awake and save warning work, golden plans 0 of 120 moved. S-123 and S-119 to S-122 were not on GitHub, so they were not tested. S-124 released (its patch still applies).
 - Dec 7 (later): Mr. Scott answered the review questions: a Spanish teacher will review the Spanish (sheet ready in `docs/spanish-review/`); the student controls the supports; students are a blend of all three kinds; the school is in Texas; no Chromebook yet. Decisions in DESIGN.md section 8. Next: the tap check prompt (Opus).
 - Dec 7: Spanish supports review done (`reports/Emergent bilingual supports review.md`). Most supports should stay. Three gaps: no Spanish speaker has reviewed the Spanish; almost all Spanish audio is the computer voice; the tap check in DESIGN.md section 8 was never built. Sources were read as search summaries, and the audit was a code reading. No prompts written yet; five questions wait for Mr. Scott.
 - Dec 7: Azure limits checked. The Free plan allows 1 speech check at a time and cannot be raised; Standard allows 100 at a time (about $1.30 an audio hour with pronunciation scoring, roughly $18 to $20 a month for a class). A full class in speak mode needs Standard. Details in DESIGN.md.
@@ -22,14 +23,14 @@ Updated December 7, 2026: nine prompts are waiting with prewritten, tested code;
 
 ## Do next
 1. **Mr. Scott, in AI Studio, in this order:**
-   - S-112, then S-113, then sync (finishes Lab speed Batch B).
+   - (Done: S-112 and S-113, Test 62.) If S-123 and S-119 to S-122 were already built in AI Studio, sync now; GitHub does not have them.
    - S-123 (Level Report buttons), S-119 (boss level code). Sync with the next item.
    - S-120 (boss level words and 115 clips; Sync now).
    - S-121, then S-122 (IT Stage 1), then sync.
-   - S-124 (Lab rule) only after a Claude session has tested S-112 and S-113.
+   - S-124 (Lab rule): ready now; run it before fix round 3.
    - S-125 (speech fixes from the mic test) any time; sync with the next batch.
 2. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default (the mic stays on; a teacher turns it off if IT asks); no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up (4, 5, then every gap); Level Report rows stay as built. S-121 and S-122 are ready to run, any time, S-121 first.
-3. **Next Claude session (Sonnet):** pull the Studio and test whatever was synced against each prompt's Done when list and the files in `studio-code/`.
+3. **Next Claude session (Sonnet):** pull the Studio and test whatever was synced (S-123, S-119 to S-122, S-124, S-125) against each prompt's Done when list and the files in `studio-code/`. Opus if S-120 (boss level words) is in the sync.
 4. **After Wed Dec 9 (Opus):** fix round 3 (8-seed tune, W8-L1 Photon Cannon, W8-L4 Nova, World 8 second answers, Chrono), after S-124 so nothing is tuned twice.
 5. **Spanish supports (Dec 7):**
    - Mr. Scott: give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx`; attach the filled sheet to a Claude session when it comes back.

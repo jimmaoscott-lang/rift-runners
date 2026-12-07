@@ -72,7 +72,7 @@ CLAUDE TESTS AFTER:
 
 ## S-124: Lab counts battle orders, scout reports and Rift Seals as word reads (Lab only)
 
-Status: hold until S-112 and S-113 are synced; Claude rechecks file names first
+Status: ready (Dec 7, Test 62: S-112 and S-113 are synced and tested; the sim.ts patch still applies cleanly to Studio 56466e2)
 Prewritten code: yes (tested on Studio 82d82d1 with Mr. Scott's card ramp; folder studio-code/S-124/)
 Goes with: CHECKLIST "Fluency and comprehension checks", Balance Lab rule for battle orders, Seals and scout reports
 
@@ -791,7 +791,7 @@ CLAUDE TESTS AFTER: W4-L1 Expert and W8-L1 Hard Tune to ramp (4 seeds) and W8-L1
 
 ## S-112: Lab speed 5: Power Plan uses every processor core (Lab only)
 
-Status: ready (run after S-111, which is built, tested and already synced)
+Status: tested (passed Dec 7, Test 62, Studio 56466e2)
 Goes with: Fable Lab speed review 3.1, second half
 Prewritten code: yes (tested on Studio 82d82d1). The code is in `studio-code/S-112/` in this repo (main branch). AI Studio copies it exactly.
 
@@ -832,7 +832,7 @@ CLAUDE TESTS AFTER: diff of the Studio against studio-code/S-112 (the four files
 
 ## S-113: Lab stays awake during long runs; save warning (Lab only)
 
-Status: ready (run after S-112)
+Status: tested (passed Dec 7, Test 62, Studio 56466e2)
 Goes with: Fable Lab speed review 3.3 and 3.4
 Prewritten code: yes (tested on Studio 82d82d1, on top of the S-112 files). The code is in `studio-code/S-113/` in this repo (main branch). AI Studio copies it exactly.
 

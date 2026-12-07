@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Opus): Test 62, S-112 and S-113 synced
+
+- Mr. Scott ran this session. He asked Claude to test what he synced (S-112, S-113, S-123, S-119 to S-122).
+- GitHub had one new commit, 56466e2, with S-112 and S-113 only. S-123 and S-119 to S-122 were not there, so they were not tested.
+- S-112 and S-113 passed (Test 62): six files byte for byte equal to studio-code, lint and build pass, the three Power Plan hashes match the one-worker results, Stop, Close and Resume clean, keep-awake and save warning work, regular Balance Lab runs, golden plans 0 of 120 moved, Level 1 fine at both sizes.
+- S-124's sim.ts patch still applies cleanly to 56466e2; S-124 moved from hold to ready. Prompt statuses, CHECKLIST and STATUS updated.
+- Not done: real wake lock and screen dimming cannot be seen headless; Mr. Scott checks those by hand.
+
+---
+
 ## December 7, 2026: Spanish supports review (research and audit)
 
 - Mr. Scott ran this session. He asked for a deep dive on supports for emergent bilingual students and whether what is built is good.

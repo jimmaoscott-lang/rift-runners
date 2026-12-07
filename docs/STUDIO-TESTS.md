@@ -4,6 +4,34 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 62: S-112 and S-113 synced (Studio 56466e2, December 7, 2026, Opus)
+
+Synced: one commit, 56466e2 (S-112 and S-113). **S-123 and S-119 to S-122 are not on GitHub yet**, so they were not tested. If they were built in AI Studio, the sync did not include them.
+
+Result: **both passed every Done when item Claude can test.** No problems found.
+
+| Check | Result |
+|---|---|
+| Files match studio-code | All six files (powerPlanPool.ts, labTypes.ts, labWorker.ts, keepAwake.ts, PowerPlanPanel.tsx, BalanceLabScreen.tsx) are byte for byte the same as `studio-code/S-112` and `studio-code/S-113`. No other file in `src` changed. BUILD.md got both notes word for word; the Studio SESSION-LOG has both entries. |
+| Lint and build | Pass. |
+| Same numbers (4 workers, headless Chrome) | W8-L1 Hard Tune: health 0.448, Lab 100 / 85.1, hash cc7cef7fe009f12e. W4-L1 Expert Tune: 0.296, 100 / 85.5, cba226883c51b08b. W8-L1 Hard 8-seed alarm: 77.5 / 58.0, 7ae08d5d8a98c4ce. All three equal the old one-worker result. |
+| Speed (4 shared cores) | 15.7 s, 25.5 s, 22.8 s (old one worker: 31.5 s, 80.5 s, 57.9 s). |
+| "Using N cores" | Shows "Using 4 cores" during runs. |
+| Stop | 4 workers alive, 0 after Stop, nothing saved, Run button back. |
+| Close the Lab mid-run | 4 workers made, 4 ended, nothing saved. |
+| Run all Worlds 5 to 8, Stop, Resume | Step 1 (W5-L1 Hard tune, 0.206) saved; Resume ran step 2 from the saved 0.206; 0 workers after each Stop. |
+| Elapsed time | Ticks once a second (0.0, 1.0 ... 6.0). |
+| Keep awake | Web Lock "rift-lab-run" (shared) and a screen wake lock held during a run, asked again after the tab comes back, both let go at Stop. Same on a regular Balance Lab run. |
+| Save warning | Red message shows after a failed save and goes away after the next good save. |
+| Regular Balance Lab | Runs to the end (104 s). |
+| Game unchanged | Golden plans: 0 of 120 moved. Level 1 opens at 1366 x 768 and 1093 x 614 with only the usual console errors (missing favicon, speech worker blocked from Claude's computer). |
+
+Also checked: the S-124 code (`studio-code/S-124/sim.ts.patch`) still applies cleanly to 56466e2, because sim.ts has not changed since 82d82d1. S-124 moves from hold to ready.
+
+Headless limits: real wake lock and screen dimming cannot be seen here (a fake lock records the calls). **Mr. Scott by hand:** during one long Power Plan run on his computer, the screen stays on; note how long one Tune to ramp on W8-L1 Hard takes.
+
+---
+
 ## Test 61: Mr. Scott's real mic test on 82d82d1 (December 6, 2026, Opus)
 
 Source: Mr. Scott's export from the mic test page built on Studio 82d82d1, real mic and real Azure on his computer (saved as `tools/studio-tests/mic-fixtures/2026-12-06.json`). 294 tries on 82d82d1 across W1-L4, W1-L5, W2-L1 to W2-L3, W3-L3 to W3-L5. The 91 older tries in the same file (build 8656304, Dec 1) were used only as extra checks. Claude replayed every try through the game's own `scoreAzureWord` in Node; the replay matched the game's call on every Azure try. Marks mean "the game's call was right".
