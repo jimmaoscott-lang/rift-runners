@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Opus): Test 64, S-127 synced and tested
+
+- Mr. Scott ran this session. Studio repo only read (f9aa406).
+- S-127 passed every Done when item: the code equals the prewritten patch; lint and build pass; all 128 real-level Lab hashes unchanged (seeds 101 and 202); golden plans 0 of 120 moved; the four Power Plan hashes in the prompt match in Node; in headless Chrome the W8-L4 and W8-L5 default runs, both tunes, saving, reloading and the new keys all work.
+- One rank 4 wording problem: the Power Plan note still says "4-seed tune". Cosmetic, Lab only; Mr. Scott can fix it in AI Studio directly.
+- New script `tools/studio-tests/s127_panel_check.py`. No prompts written.
+
+---
+
 ## December 7, 2026 (Sonnet): fix round 3 run, report, prewritten code and prompt S-127
 
 - Mr. Scott ran this session. Studio repo only read (e723970, same code as 8eddb92 plus art).

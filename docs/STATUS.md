@@ -1,14 +1,15 @@
 # Where We Are Now
 
-Updated December 7, 2026 (Test 63): every waiting prompt (S-119 to S-126) is synced, and all passed. Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 7, 2026 (Test 64): every prompt through S-127 is synced and tested, and all passed. Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
-- Studio on GitHub: 8eddb92 (Dec 7: S-119 to S-126 all synced and tested, Test 63). Stormspire Keep (W3-L6) is built.
+- Studio on GitHub: f9aa406 (Dec 7: S-127 synced and tested, Test 64; S-119 to S-126 in 8eddb92, Test 63). Stormspire Keep (W3-L6) is built.
 - Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 6 (Stormspire Keep has its words and clips; it borrows its map, waves and creatures). Mistveil Gorge (W3-L4) and The Silver Crown (W3-L5) have their own words and clips and still borrow maps, waves and creatures.
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 7 (Test 64): S-127 passed. Code equals the prewritten patch, real levels and golden plans unchanged, all Power Plan numbers match. One cosmetic note: the Power Plan tab text says "4-seed tune" (now 8).
 - Dec 7 (fix round 3, Sonnet): Tune to ramp now uses 8 seeds and lands green on 49 of 50 Worlds 4 to 8 cells (the four too-easy cells are fixed). Ion Beam breaks phase for 3 seconds in the Lab and Jet Trooper speed is 2.0, which fixes W7-L1 Chrono, W8-L1 Photon Cannon, W8-L2 Photon Spire and W7-L4 Rail on Hard. Expert passes 25 of 25. Still open on Hard: W8-L3, W5-L2, W4-L4 (W8-L4 on the line). All starting healths moved up (S-124 made levels easier). Prompt S-127, nothing a student sees changes.
 - Dec 7: Mr. Scott approved the level workflow (docs/LEVEL-WORKFLOW.md): nine stages, three AI Studio sittings per level, an art bank for spare AI Studio time, play check on Normal and Expert. The World 3 art list is ready (docs/ART-LIST-W3.md): all nine sprites can be banked now. World 3 boss decided: The Frostfang Wyrm with Frost Witch helpers.
 - Dec 7 (Test 63): S-119 to S-126 all passed. Prewritten code matches studio-code exactly; Level Report buttons on screen at both sizes; Stormspire Keep words match Claude's list (0 flags) and play the right sounds; Tap only mode and the teacher code pass every check; the speech fixes score as predicted (462 of 483 marked mic tries right, up from 454). The Silver Crown's Lab numbers moved because S-124 now counts battle orders (planned). The mic test page needed a one-line fix for Tap only mode; rebuilt from 8eddb92.
@@ -31,7 +32,7 @@ Updated December 7, 2026 (Test 63): every waiting prompt (S-119 to S-126) is syn
    - In Stormspire Keep: tap the s tile in rose and use (z sound). Play The Silver Crown once. Say "odd" for "old" on the mic. Email IT if not sent.
 2. **Nothing waits in AI Studio** except S-93 (save report, look only) any time. S-118 stays on hold.
 3. **Next Claude session (Opus):** the tap check prompt with prewritten code (Spanish supports), then the first-launch language question prompt.
-4. **Fix round 3 done (Dec 7, Sonnet).** Report docs/balance-sweeps/2026-12-07-fix-round-3.md, prewritten code `studio-code/S-127/`, prompt S-127 (Lab only, ready). Mr. Scott runs S-127 and syncs; Claude tests it. Open after it: Hard rule 3 on W8-L3, W5-L2, W4-L4 (round 4).
+4. **Fix round 3 done and tested (S-127, Test 64).** Next balance step: fix round 4, Hard rule 3 on W8-L3, W5-L2, W4-L4 (W8-L4 on the line). Cosmetic, any time: ask AI Studio to change "4-seed tune" to "8-seed tune" in the Power Plan note.
 5. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default; no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up; Level Report rows stay as built.
 6. **Spanish supports (Dec 7):** give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx` and attach the filled sheet to a Claude session when it comes back. When the Chromebook arrives, turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays.
 

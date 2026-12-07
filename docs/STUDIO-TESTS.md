@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 64: S-127 synced (Studio f9aa406, December 7, 2026, Opus)
+
+Synced: one commit, f9aa406 (S-127, Lab only), on top of four banked-art commits (877f2f2 to c80c494).
+
+Result: **S-127 passed every Done when item.** One tiny wording problem in the Lab (rank 4). Mr. Scott did not need to run anything in the Lab.
+
+| Check | Result |
+|---|---|
+| Files match studio-code | e723970 plus `studio-code/S-127/S-127.patch` equals f9aa406 in every `src` file. The only other differences are the eight banked art images. BUILD.md note and Studio SESSION-LOG entry are in. |
+| Lint and build | Pass. |
+| Real levels unchanged | `lab_cells.mts`, seeds 101 and 202, every built level (W1-L1 to W3-L6) at all four difficulties: all 128 result hashes identical to e723970. |
+| Game plays the same | Golden plans (`golden_8eddb92.json`): 0 of 120 moved. Only Lab files changed in `src`. |
+| Power Plan cells in Node (8 seeds, default health) | W8-L1 Hard 0.523, 97.5 / 79.1, f1a21fd0ef479c31; W7-L1 Hard 0.423, 93.8 / 81.0, 1116942d3f99db9e; W6-L2 Expert 0.321, 98.8 / 75.1, 3b7f421e55e1c67d; W8-L5 Hard 0.29, 95.0 / 80.2, a5d926e3b6a696ba. All four equal the hashes in the prompt. |
+| Power Plan tab in headless Chrome (new `s127_panel_check.py`) | W8-L4 Hard Run: 0.526, 95 / 78 (same hash as Node). W8-L5 Hard Run: 0.29, 95 / 80. W6-L2 Expert Tune: ends at 0.321, 99 / 75, target 77, 1 try (was 0.231, 90 / 88). W8-L5 Hard Tune: 4 tries (0.29, 0.313, 0.293, 0.298), ends at 0.298, 90 / 77.5, target 75.5, green. "Using 4 cores" shown; 0 workers left after each run. |
+| Saved runs | An old run planted under the `_s100` key is not shown (Copy results has no count). After 4 runs and a reload, Copy results (4). |
+| Console | Only the usual: 404s on the local test server and the blocked speech worker. |
+
+**Ranked problems**
+
+1. **Rank 4: Power Plan note says "4-seed tune".** The grey note under the Power Plan buttons still reads "Run all Worlds 5 to 8 runs Hard & Expert (4-seed tune, then 8-seed alarms & control)". The tune now uses 8 seeds. Teacher Lab only; no student sees it. Mr. Scott can give AI Studio the one-line fix directly. Sure.
+
+Watch item: W8-L5 Hard at its default health sits 4.7 points above the ramp on these 8 seeds (80.2 vs 75.5); Tune moves it to 0.298. Fix round 4 should start from the tuned numbers.
+
+**Headless limits:** no audio, no mic. Nothing for Mr. Scott to check by hand for S-127 (Lab only).
+
+---
+
 ## Test 63: everything synced Dec 7 (S-119 to S-126; Studio c36f203, aba460f, 8eddb92; December 7, 2026, Opus)
 
 Synced: three commits. c36f203 (S-123, S-119, S-120), aba460f (S-121, S-122, S-126), 8eddb92 (S-124, S-125). All eight prompts are on GitHub.

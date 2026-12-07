@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-127: Fix round 3 (Balance Lab only): better Tune to ramp, Ion Beam Phase Break, new wave cuts and new starting health
 
-Status: ready
+Status: built, synced and tested (Studio f9aa406, Dec 7). Test 64: passed
 Prewritten code: yes (tested on Studio e723970; folder studio-code/S-127/)
 Goes with: CHECKLIST Power Plan step 2 "Round 3 leftovers"; docs/balance-sweeps/2026-12-07-fix-round-3.md
 

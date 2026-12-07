@@ -28,7 +28,9 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [ ] Mr. Scott: bank World 3 art in spare AI Studio time and tick the boxes in the list
 - [x] World 3 boss decided (Mr. Scott, Dec 7): The Frostfang Wyrm, with Frost Witch helpers
 - [x] Fix round 3 run and written (Dec 7, Sonnet): report docs/balance-sweeps/2026-12-07-fix-round-3.md, prewritten code studio-code/S-127/, prompt S-127
-- [ ] Mr. Scott runs S-127 (Lab only), syncs; Claude tests it. Then game-feel decisions and the Power Plan lock
+- [x] Mr. Scott runs S-127 (Lab only), syncs; Claude tests it (Studio f9aa406, Test 64: passed)
+- [ ] Fix round 4: Hard rule 3 on W8-L3, W5-L2, W4-L4 (W8-L4 on the line). Then game-feel decisions and the Power Plan lock
+- [ ] Mr. Scott, any time (cosmetic, give AI Studio directly): Power Plan tab note says "4-seed tune"; change it to "8-seed tune"
 
 ## Balance and playtests
 
