@@ -134,7 +134,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] W3 boss level: Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
   - [x] Word list and prompts written with prewritten code (Dec 6): S-119 (code), S-120 (61 words, 23 runes, 115 clips; draft name Stormspire Keep, id w3-l6)
   - [x] Name confirmed: Stormspire Keep (Mr. Scott, Dec 6)
-  - [ ] Mr. Scott runs S-119 then S-120 (Sync now); Claude tests
+  - [x] Mr. Scott ran S-123, S-119 and S-120 and synced (Studio c36f203, Dec 7); quick check passed (list matches word for word, 115 clips present, tile keys right)
+  - [ ] Claude runs the full browser test of S-123, S-119 and S-120 (Opus)
 
 - [x] Fire foam tower placed in W3-L3 (plan, Dec 2); final numbers set on the robot before its prompt
 - [x] Claude picks the reading skills for World 3 Levels 4 and 5 and Worlds 4 to 8 and writes checked candidate pools (Opus, Dec 6, docs/WORD-PLAN.md). Each level's final list and tap choices still come with its word-list prompt
@@ -217,7 +218,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Before a full class uses speak mode: Mr. Scott decides whether to move the Speech resource (reading-fluency-speech, East US) to Standard S0 with a budget alert, and whether the district pays. Until then, plan on speak mode for one or two students at a time. For 8 to 10 students at once: about $7 to $8 a month on S0; Claude recommends S0 with a $15 budget alert
 - [ ] Mr. Scott on the mic test page: 5 correct tries each of jut, jab, jog, chop, shut and shop, plus 2 vowel misreads of each, so Claude can decide the vowel-after-j rule (Test 61 problem 6)
 - [ ] Watch (Test 61): grip (g swallowed into r, 50), moth (th heard as t, 49), chib, chot, thab, one try each
-- [ ] Mr. Scott runs S-126 (re-record shash and juff, marked wrong on the listening page Dec 7), then listens again
+- [ ] Mr. Scott runs S-126 (re-record shash, juff, fraf, daf and jaze, marked wrong on the listening page Dec 7), then listens again
 - [ ] Watch: grong. If students read it right and miss often, attach a mic test download and Claude checks the Azure numbers or makes it tap only
 - [ ] Watch: the 92 limit for a first letter heard as l or r has thin room (correct blank 92 to 97, dropped-letter readings up to 89 over two Azure runs); decide from real mic tries (Test 53 problem 1)
 - [ ] Watch: grace mode passes a swapped first letter (plack, vrog) at 84 or more; check real mic tries before changing (Test 52 problem 3)

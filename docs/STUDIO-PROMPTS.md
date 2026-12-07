@@ -23,50 +23,54 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-126: Re-record two wrong sounds (shash, juff)
+## S-126: Re-record five wrong sounds (shash, juff, fraf, daf, jaze)
 
-Status: ready (any time; best right after S-120 so one listening check covers both)
+Status: ready (any time)
 Prewritten code: none needed (audio only)
-Goes with: Mr. Scott's listening check on word-sound-check.html, Dec 7
+Goes with: Mr. Scott's listening check on word-sound-check.html, Dec 7 (after the S-120 sync, Studio c36f203)
 
-Why: Mr. Scott listened to the Mistveil Gorge (W3-L4) sounds and marked two clips wrong. "shash" is a tap choice for the rune shatch, so if it is said wrong the student cannot tell the choices apart. "juff" is a rune the student must read and hear.
+Why: Mr. Scott listened to the Mistveil Gorge (W3-L4) and Stormspire Keep (W3-L6) sounds and marked five clips wrong. Four are tap choices and one is a rune. A tap choice said wrong means the student cannot tell the choices apart. The sound spellings in docs/word-ipa.json are right for all five; only the recordings are wrong. Three of them have the same slip: short a came out as the vowel of "hot".
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-126: re-record 2 clips in public/assets/audio/words/sprite.mp3. Do only this task.
+Task S-126: re-record 5 clips in public/assets/audio/words/sprite.mp3. Do only this task.
 
 Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section; "es" timings only if they have to move), docs/SESSION-LOG.md.
 Leave alone: everything in src/, scripts/, docs/word-ipa.json, all other word and sound clips, the "es" Spanish audio, UI sounds, narration, word lists and levels.
 
-Record in Leda's voice, American English, each from a new take. Mr. Scott marked the current clips wrong. The sounds are in docs/word-ipa.json in jimmaoscott-lang/rift-runners and are right there; only the recordings are wrong.
-What the current clips say: "shash" comes out as "shosh" (the vowel of "hot" where it should be the vowel of "cat"), and "juff" comes out as "yuff" (a y sound where it should be the j of "jump"). The likely cause for juff: the letter j, or the IPA symbol j, was read as the y sound. In English spelling and in /dʒ/ the sound is the j of "jump", "jug" and "job".
+Record in Leda's voice, American English, each from a new take. Mr. Scott listened to the current clips and marked them wrong. The sounds in docs/word-ipa.json in jimmaoscott-lang/rift-runners are right; only the recordings are wrong. For each word below: what it should say, then what the current clip says.
 
-1. "shash" /ʃæʃ/. Made-up word. It rhymes with "cash", "dash" and "mash", and it starts with the sh of "ship". One syllable: sh, short a as in "cat", sh. It must not sound like "shush", "sash", "slash", "shack" or "shatch" (no t or ch sound at the end).
-2. "juff" /dʒʌf/. Made-up word. It rhymes with "puff", "cuff" and "stuff", and it starts with the j of "jump". One syllable: j, short u as in "cup", f. It must not sound like "jeff", "jiff", "chuff", "huff" or "judge". The last sound is a plain f with no "uh" after it.
+1. "shash" /ʃæʃ/. Made-up word. Rhymes with "cash", "dash" and "mash". sh, short a as in "cat", sh. The current clip says "shosh". It must not sound like "shosh", "shush", "sash" or "shatch".
+2. "fraf" /fɹæf/. Made-up word. Rhymes with "staff" and "laugh". fr, short a as in "cat", f. The current clip says "frof". It must not sound like "frof", "fruff" or "frafe" (long a).
+3. "daf" /dæf/. Made-up word. Rhymes with "staff" and "laugh"; it is "daft" without the t. d, short a as in "cat", f. The current clip says "dof". It must not sound like "dof", "doff", "deaf", "duff" or "dafe" (long a).
+4. "juff" /dʒʌf/. Made-up word. Rhymes with "puff", "cuff" and "stuff", and starts with the j of "jump". The current clip says "yuff": the j was read as a y sound. It must not sound like "yuff", "jeff", "jiff", "chuff" or "huff". The last sound is a plain f with no "uh" after it.
+5. "jaze" /dʒeɪz/. Made-up word. Rhymes with "haze", "maze" and "blaze", and starts with the j of "jump". j, long a as in "cake", z. The current clip says "jaws". It must not sound like "jaws", "jazz", "joze" or "jays-uh".
+
+The rule behind three of these: a short a in a made-up word is always the vowel of "cat" and "staff" (/æ/), never the vowel of "hot" or "saw". If the voice drifts to "o" with the plain spelling, give it a hint spelling for the take (for example "fraff", "daff", "jayz") and keep the clip's key name as it is.
 
 Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB.
 
-Before packing, listen back to each new take (or have the model write down what it hears). If it does not match the notes above, record it again. In your reply, say how you checked each one and what the old clip was saying, if you can tell.
+Before packing, listen back to each new take (or have the model write down what it hears). If it does not match the notes above, record it again. In your reply, say how you checked each one.
 
 Must keep working: tapping any word, choice, sound tile and recent word; slow blend; the rule card; speech checking; Spanish clips; save data.
 
-Run npm run check:audio (0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-126: re-recorded shash and juff" with the check:audio output.
+Run npm run check:audio (0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-126: re-recorded shash, fraf, daf, juff and jaze" with the check:audio output.
 
 Done when:
-- shash and juff are new takes that match the notes above; every other clip is unchanged.
+- The five clips are new takes that match the notes above; every other clip is unchanged.
 - check:audio shows 0 problem clips; lint and build pass.
-- Sync with the current batch (two small audio files change).
+- Sync with the current batch (two audio files change).
 ```
 
 Done when (Mr. Scott checks, after syncing):
-1. Open https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html, tick Changed only, press Play changed.
-2. shash rhymes with cash. juff rhymes with puff.
-3. In the W3-L4 rows, play the shatch row (shatch, shash, shad) and the juff row (juff, jug, jut): each of the three sounds clearly different.
+1. Open https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html, tick Changed only, press Play changed. Only the five new takes play.
+2. shash rhymes with cash. fraf and daf rhyme with staff. juff rhymes with puff and starts like jump. jaze rhymes with haze.
+3. Play these rows and check the three sounds in each are clearly different: shatch (shatch, shash, shad), juff (juff, jug, jut), frafe (frafe, frife, fraf), dafe (dafe, dife, daf), joze (joze, jaze, joz).
 
 CLAUDE TESTS AFTER:
-- Only the listed files changed; the 2 clips are new and the others keep the same lengths (Spanish clips unchanged).
-- If juff was wrong because the voice cannot say it cleanly, check whether Azure can judge it; if not, a follow-up makes it tap only.
+- Only the listed files changed; the 5 clips are new and the others keep the same lengths (Spanish clips unchanged).
+- If juff still comes out wrong, check whether Azure can judge it; if not, a follow-up makes it tap only.
 
 ---
 
@@ -315,7 +319,7 @@ Where the change sits and why: sim.ts and one new file. Lab speed Batch B (S-112
 
 ## S-123: Keep the Level Report buttons on screen
 
-Status: ready
+Status: built and synced (Studio c36f203, Dec 7). Full browser test still to do
 Goes with: Test 60 problem 1 (Next is below the bottom edge at 1093 x 614 after a win)
 
 Why: on a Chromebook at 125% zoom (1093 x 614) the win report is taller than the screen. The Mastery box pushes "Next" down, and the student has to scroll to find the only way forward. Looks only; no game numbers change.
@@ -497,7 +501,7 @@ CLAUDE TESTS AFTER:
 
 ## S-120: Stormspire Keep words, clips and level (World 3 boss level, all four silent e vowels)
 
-Status: ready
+Status: built and synced (Studio c36f203, Dec 7). Quick check passed: the built list matches Claude's word for word, all 115 clips are present. Mr. Scott listened and marked 3 clips wrong (fraf, daf, jaze; fix S-126). Full browser test still to do
 Prewritten code: yes (tested on Studio 82d82d1). Code folder: studio-code/S-120/ (README.md explains each file).
 Level name: Stormspire Keep (Mr. Scott confirmed Dec 6). The 115 sound spellings are already in docs/word-ipa.json.
 Goes with: CHECKLIST "W3 boss level"; docs/WORD-PLAN.md "W3-BOSS"; DESIGN.md "World 3 boss". Sync now. Run S-119 first (its code is in studio-code/S-119/).
@@ -668,7 +672,7 @@ CLAUDE TESTS AFTER:
 
 ## S-119: Silent e miss hint, the z sound in use, rose, rise and chose, and the Boss label
 
-Status: ready
+Status: built and synced (Studio c36f203, Dec 7). Quick check passed: tile sound keys 0 differences on all 84 entries. Full browser test still to do
 Prewritten code: yes (tested on Studio 82d82d1). Code folder: studio-code/S-119/ (README.md explains each file).
 Goes with: CHECKLIST "W3 boss level"; docs/WORD-PLAN.md "W3-BOSS"; S-120 comes right after. Code only; can run any time.
 

@@ -4,7 +4,7 @@ Updated December 7, 2026 (Test 62): S-112 and S-113 synced and passed; seven pro
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
-- Studio on GitHub: 56466e2 (S-112 and S-113 synced and tested).
+- Studio on GitHub: c36f203 (S-123, S-119 and S-120 synced Dec 7; Stormspire Keep, W3-L6, is built). Before that: 56466e2 (S-112 and S-113 synced and tested).
 - Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 5. Mistveil Gorge (W3-L4) and The Silver Crown (W3-L5) have their own words and clips and still borrow maps, waves and creatures.
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
@@ -24,12 +24,11 @@ Updated December 7, 2026 (Test 62): S-112 and S-113 synced and passed; seven pro
 ## Do next
 1. **Mr. Scott, in AI Studio, in this order:**
    - (Done: S-112 and S-113, Test 62.) If S-123 and S-119 to S-122 were already built in AI Studio, sync now; GitHub does not have them.
-   - S-123 (Level Report buttons), S-119 (boss level code). Sync with the next item.
-   - S-120 (boss level words and 115 clips; Sync now).
+   - (Done and synced Dec 7, Studio c36f203: S-123, S-119, S-120. Stormspire Keep is in the game. Quick check passed; full browser test still to do.)
    - S-121, then S-122 (IT Stage 1), then sync.
    - S-124 (Lab rule): ready now; run it before fix round 3.
    - S-125 (speech fixes from the mic test) any time; sync with the next batch.
-   - S-126 (re-record shash and juff, which Mr. Scott marked wrong on the listening page) any time; best right after S-120.
+   - S-126 (re-record shash, juff, fraf, daf and jaze, which Mr. Scott marked wrong on the listening page) any time.
 2. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default (the mic stays on; a teacher turns it off if IT asks); no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up (4, 5, then every gap); Level Report rows stay as built. S-121 and S-122 are ready to run, any time, S-121 first.
 3. **Next Claude session (Sonnet):** pull the Studio and test whatever was synced (S-123, S-119 to S-122, S-124, S-125) against each prompt's Done when list and the files in `studio-code/`. Opus if S-120 (boss level words) is in the sync.
 4. **After Wed Dec 9 (Opus):** fix round 3 (8-seed tune, W8-L1 Photon Cannon, W8-L4 Nova, World 8 second answers, Chrono), after S-124 so nothing is tuned twice.
