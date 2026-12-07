@@ -1,0 +1,20 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (2 edits)
+Written and tested by Claude on Studio commit c679c9e with S-130 applied. Apply the edits in order. Each one says:
+find this text (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from
+memory and do not reorder. If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 2 (the tap Forge button amount, near line 1190) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              <span className="font-tabular text-xs">+{currentPayout('tap')}</span>
+----- REPLACE it with this exact text -----
+              <span className="font-tabular text-xs">+{currentPayout(tapCheck ? 'speak' : 'tap')}</span>
+----- END EDIT -----
+
+===== EDIT 2 of 2 (the score readout under the feedback line, near line 1206) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          {scoreDetail && (
+            <div className="mt-1 font-tabular text-[10px] text-cyan-200/85 break-words">
+----- REPLACE it with this exact text -----
+          {scoreDetail && teacherMode && (
+            <div className="mt-1 font-tabular text-[10px] text-cyan-200/85 break-words">
+----- END EDIT -----

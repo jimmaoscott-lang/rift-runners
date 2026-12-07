@@ -21,7 +21,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [ ] Mr. Scott (Dec 7): when the Chromebook arrives, turn on Español, tap a Spanish meaning, and tell Claude whether a Spanish voice plays
 - [x] Opus (Dec 7): tap check prompt with prewritten code (S-128, studio-code/S-128/), then the first-launch language question prompt (S-129, studio-code/S-129/)
 - [x] Mr. Scott: run S-128 in AI Studio and sync now; then run S-129 and sync now. Claude tests both (Studio 99008d0 and c679c9e, Test 66: passed)
-- [ ] Teacher note prompt (next Claude session): Results "Teacher / IEP Note" box and the Settings "Teacher Progress & Accommodation Snapshot" behind the teacher lock; support names without ELL or L1; tap check counts and emergent bilingual wording in the note; Forge score readout Teacher Mode only; Forge button shows +18 during a first-try tap check (Tests 65 and 66)
+- [x] Teacher note prompt (Opus, Dec 7): S-130 (teacher note behind Teacher Mode, neutral names, sound check and Spanish voice fit counts, caution line; studio-code/S-130/) and S-131 (Forge score readout Teacher Mode only, +18 during a sound check; studio-code/S-131/). Test 67
+- [ ] Mr. Scott: run S-130 in AI Studio, then S-131, then sync once. Claude tests both
 - [ ] Mr. Scott: listen to the two new Leda lines (the tap check line, and "Want Spanish help?" on a fresh device)
 - [ ] Mr. Scott, after S-128 syncs, on the real mic with Spanish voice fit on: ship said as "chip" and chop as "shop" (W2-L1), thin as "tin" (W2-L2), rip as "rep" and peg as "pig" (W1-L3). Each should show the two-sound Sound check
   - Dec 7: ship said as "chip" and chop said as "shop" on the real mic both showed the Sound check (2 sound buttons), as designed. The rest (thin as "tin", rip as "rep", peg as "pig") is put off until later; Mr. Scott does not want a full level playthrough for it now
@@ -173,9 +174,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mr. Scott: give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx` and attach the filled sheet to a Claude session when it comes back
   - [x] Opus: tap check prompt with prewritten code: S-128 written Dec 7 (taught sh, ch, tch, th; short a/o and i/e anywhere, not before m or n)
   - [x] First-launch language question, neutral preset name, each switch separate: S-129 written Dec 7; S-128 and S-129 synced and passed (Test 66)
-  - [ ] Teacher note prompt: tap check counts (already kept in the Forge stats), "emergent bilingual" wording, counts worded for LPAC and ARD; put the results screen's Teacher / IEP Note box and the Settings Teacher Progress section behind the teacher lock; rename the support list items (no "Spanish L1"); Forge button +18 during a first-try tap check (Test 65 problem 1, Test 66 problems 1, 2 and 4)
-  - [ ] Small prompt: show the Forge speech score detail line only in Teacher Mode (Test 65, problem 2)
+  - [x] (S-130, written Dec 7) Teacher note prompt: tap check counts (already kept in the Forge stats), "emergent bilingual" wording, counts worded for LPAC and ARD; put the results screen's Teacher / IEP Note box and the Settings Teacher Progress section behind the teacher lock; rename the support list items (no "Spanish L1"); Forge button +18 during a first-try tap check (Test 65 problem 1, Test 66 problems 1, 2 and 4)
+  - [x] Small prompt: show the Forge speech score detail line only in Teacher Mode (Test 65, problem 2): S-131, written Dec 7
   - [ ] Add the S-129 Spanish lines (question, buttons, "Ayuda en español") to the Spanish teacher's review
+  - [ ] Later, maybe: name which sound the Spanish voice fit accepted in the teacher note (review report, "Teacher note counts")
   - [ ] Spanish line under miss coaching; mic-blaming wording; offer tap after two spoken tries
   - [ ] After the review comes back: corrections prompt (meanings, cognate tags, one Spanish name per game term, remove the "Load MP4" line), then record Spanish meanings and tips
   - [ ] When the Chromebook arrives: turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays

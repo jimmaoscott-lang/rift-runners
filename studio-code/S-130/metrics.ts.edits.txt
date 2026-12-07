@@ -1,0 +1,228 @@
+EDITS FOR src/lib/metrics.ts  (9 edits)
+Written and tested by Claude on Studio commit c679c9e. Apply the edits in order. Each one says:
+find this text (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from
+memory and do not reorder. If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 9 (the AccommodationSnapshot interface, near line 110) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export interface AccommodationSnapshot {
+  ellSupports: string[];
+  readingSupports: string[];
+  voiceAdaptations: string[];
+  slowBlendUsed?: number;
+  meaningTapped?: number;
+  voiceFitMatches?: number;
+  helpUsed?: number;
+}
+----- REPLACE it with this exact text -----
+export interface AccommodationSnapshot {
+  ellSupports: string[]; // S-130: holds the Spanish help names (field name kept for older saves)
+  readingSupports: string[];
+  voiceAdaptations: string[];
+  slowBlendUsed?: number;
+  meaningTapped?: number;
+  voiceFitMatches?: number; // every word accepted with a voice fit (Spanish or personal)
+  spanishFitMatches?: number; // S-130: the part of voiceFitMatches the Spanish voice fit accepted
+  tapChecks?: number; // S-130: sound checks asked (S-128 tap check)
+  tapCheckRight?: number; // S-130: sound checks answered right
+  helpUsed?: number;
+}
+
+// S-130: teacher-facing names. Student screens never show these lists.
+export const SPANISH_HELP_NAMES = {
+  spanishL1Voice: 'Spanish voice fit',
+  slowBlendAudio: 'Slow Blend',
+  spanish: 'Spanish word meanings',
+  spanishRules: 'Spanish sound tips',
+  spanishCaptions: 'Spanish captions',
+} as const;
+
+export const SPANISH_HELP_LABEL = 'Spanish help on (emergent bilingual supports)';
+
+export const SPEECH_CAUTION =
+  'Caution: speech checking can mishear accents. Use these counts with other classroom evidence.';
+
+export const SOUND_CHECK_NOTE =
+  'Sound check: when the mic could not tell an accent from a misread, the student picked the right sound by ear.';
+----- END EDIT -----
+
+===== EDIT 2 of 9 (buildAccommodationSnapshot, the usage parameter, near line 350) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  usage?: {
+    slowBlendUsed?: number;
+    meaningTapped?: number;
+    voiceFitMatches?: number;
+    helpUsed?: number;
+  }
+): AccommodationSnapshot {
+  const ellSupports: string[] = [];
+  if (settings.spanishL1Voice) ellSupports.push('Spanish L1 Voice Fit');
+  if (settings.slowBlendAudio) ellSupports.push('Slow Blend Audio');
+  if (settings.spanish) ellSupports.push('Spanish Meanings & Glosses');
+  if (settings.spanishRules) ellSupports.push('Bilingual Sound Rules');
+  if (settings.spanishCaptions) ellSupports.push('Dual-Language Captions');
+----- REPLACE it with this exact text -----
+  usage?: {
+    slowBlendUsed?: number;
+    meaningTapped?: number;
+    voiceFitMatches?: number;
+    spanishFitMatches?: number;
+    tapChecks?: number;
+    tapCheckRight?: number;
+    helpUsed?: number;
+  }
+): AccommodationSnapshot {
+  const ellSupports: string[] = [];
+  if (settings.spanishL1Voice) ellSupports.push(SPANISH_HELP_NAMES.spanishL1Voice);
+  if (settings.slowBlendAudio) ellSupports.push(SPANISH_HELP_NAMES.slowBlendAudio);
+  if (settings.spanish) ellSupports.push(SPANISH_HELP_NAMES.spanish);
+  if (settings.spanishRules) ellSupports.push(SPANISH_HELP_NAMES.spanishRules);
+  if (settings.spanishCaptions) ellSupports.push(SPANISH_HELP_NAMES.spanishCaptions);
+----- END EDIT -----
+
+===== EDIT 3 of 9 (end of buildAccommodationSnapshot, near line 395) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    voiceFitMatches: usage?.voiceFitMatches ?? 0,
+    helpUsed: usage?.helpUsed ?? 0,
+  };
+}
+----- REPLACE it with this exact text -----
+    voiceFitMatches: usage?.voiceFitMatches ?? 0,
+    spanishFitMatches: usage?.spanishFitMatches ?? 0,
+    tapChecks: usage?.tapChecks ?? 0,
+    tapCheckRight: usage?.tapCheckRight ?? 0,
+    helpUsed: usage?.helpUsed ?? 0,
+  };
+}
+
+// S-130: one list of support counts for the results box and every teacher note.
+export function formatSupportUse(snapshot: AccommodationSnapshot): string[] {
+  const parts: string[] = [];
+  const all = snapshot.voiceFitMatches ?? 0;
+  const spanishFit = Math.min(all, snapshot.spanishFitMatches ?? 0);
+  const personalFit = all - spanishFit;
+  if ((snapshot.helpUsed ?? 0) > 0) parts.push(`Audio help: ${snapshot.helpUsed}`);
+  if ((snapshot.slowBlendUsed ?? 0) > 0) parts.push(`Slow Blend: ${snapshot.slowBlendUsed}`);
+  if ((snapshot.meaningTapped ?? 0) > 0) {
+    parts.push(`Spanish meanings tapped: ${snapshot.meaningTapped}`);
+  }
+  if (spanishFit > 0) parts.push(`Words accepted with the Spanish voice fit: ${spanishFit}`);
+  if (personalFit > 0) parts.push(`Words accepted with a personal voice fit: ${personalFit}`);
+  if ((snapshot.tapChecks ?? 0) > 0) {
+    parts.push(`Sound checks: ${snapshot.tapCheckRight ?? 0} right of ${snapshot.tapChecks}`);
+  }
+  return parts;
+}
+
+function spanishHelpLine(prefix: string, snapshot: AccommodationSnapshot): string {
+  return `${prefix}: ${snapshot.ellSupports.length > 0 ? snapshot.ellSupports.join(', ') : 'None'}`;
+}
+----- END EDIT -----
+
+===== EDIT 4 of 9 (formatBattleTeacherNote, the usage list and lines, near line 432) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const usageParts: string[] = [];
+  if ((params.snapshot.helpUsed ?? 0) > 0) usageParts.push(`Audio help: ${params.snapshot.helpUsed}`);
+  if ((params.snapshot.slowBlendUsed ?? 0) > 0) {
+    usageParts.push(`Slow Blend: ${params.snapshot.slowBlendUsed}`);
+  }
+  if ((params.snapshot.meaningTapped ?? 0) > 0) {
+    usageParts.push(`Spanish meanings tapped: ${params.snapshot.meaningTapped}`);
+  }
+  if ((params.snapshot.voiceFitMatches ?? 0) > 0) {
+    usageParts.push(`Voice-fit matches: ${params.snapshot.voiceFitMatches}`);
+  }
+----- REPLACE it with this exact text -----
+  const usageParts = formatSupportUse(params.snapshot);
+----- END EDIT -----
+
+===== EDIT 5 of 9 (formatBattleTeacherNote, the last lines, near line 450) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    `ELL supports active: ${params.snapshot.ellSupports.length > 0 ? params.snapshot.ellSupports.join(', ') : 'None'}`,
+    `Reading/display supports: ${params.snapshot.readingSupports.length > 0 ? params.snapshot.readingSupports.join(', ') : 'Standard'}`,
+    `Voice adaptations: ${params.snapshot.voiceAdaptations.length > 0 ? params.snapshot.voiceAdaptations.join('; ') : 'None'}`,
+    `Support usage in session: ${usageParts.length > 0 ? usageParts.join(', ') : 'None used'}`,
+  ];
+  return lines.join('\n');
+}
+----- REPLACE it with this exact text -----
+    spanishHelpLine(SPANISH_HELP_LABEL, params.snapshot),
+    `Reading/display supports: ${params.snapshot.readingSupports.length > 0 ? params.snapshot.readingSupports.join(', ') : 'Standard'}`,
+    `Voice adaptations: ${params.snapshot.voiceAdaptations.length > 0 ? params.snapshot.voiceAdaptations.join('; ') : 'None'}`,
+    `Support use in session: ${usageParts.length > 0 ? usageParts.join(', ') : 'None used'}`,
+  ];
+  if ((params.snapshot.tapChecks ?? 0) > 0) lines.push(SOUND_CHECK_NOTE);
+  lines.push(SPEECH_CAUTION);
+  return lines.join('\n');
+}
+----- END EDIT -----
+
+===== EDIT 6 of 9 (formatPlacementTeacherNote, near line 488) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    `ELL supports active: ${params.snapshot.ellSupports.length > 0 ? params.snapshot.ellSupports.join(', ') : 'None'}`,
+    `Reading/display supports: ${params.snapshot.readingSupports.length > 0 ? params.snapshot.readingSupports.join(', ') : 'Standard'}`,
+    `Voice adaptations: ${params.snapshot.voiceAdaptations.length > 0 ? params.snapshot.voiceAdaptations.join('; ') : 'None'}`,
+  ];
+  return lines.join('\n');
+}
+----- REPLACE it with this exact text -----
+    spanishHelpLine(SPANISH_HELP_LABEL, params.snapshot),
+    `Reading/display supports: ${params.snapshot.readingSupports.length > 0 ? params.snapshot.readingSupports.join(', ') : 'Standard'}`,
+    `Voice adaptations: ${params.snapshot.voiceAdaptations.length > 0 ? params.snapshot.voiceAdaptations.join('; ') : 'None'}`,
+    SPEECH_CAUTION,
+  ];
+  return lines.join('\n');
+}
+----- END EDIT -----
+
+===== EDIT 7 of 9 (formatOverallTeacherNote, the recent session tag, near line 572) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const ellCount = b.accommodations?.ellSupports.length ?? 0;
+          const accTag =
+            ellCount > 0
+              ? `ELL supports: ${ellCount}`
+              : b.accommodations?.voiceAdaptations.length
+              ? `Voice fits: ${b.accommodations.voiceAdaptations.length}`
+              : 'Standard';
+          return `- ${bDate} | ${params.levelNameLookup(b.levelId)} | ${b.win ? `Win (${b.stars}*)` : 'Attempt'} | ${b.words}w (${pct}% first try) | ${accTag}`;
+----- REPLACE it with this exact text -----
+          const ellCount = b.accommodations?.ellSupports.length ?? 0;
+          const accTag =
+            ellCount > 0
+              ? `Spanish help: ${ellCount} of 5 on`
+              : b.accommodations?.voiceAdaptations.length
+              ? `Voice fits: ${b.accommodations.voiceAdaptations.length}`
+              : 'Standard';
+          const checks = b.accommodations?.tapChecks ?? 0;
+          const checkTag = checks > 0 ? ` | Sound checks ${b.accommodations?.tapCheckRight ?? 0}/${checks} right` : '';
+          return `- ${bDate} | ${params.levelNameLookup(b.levelId)} | ${b.win ? `Win (${b.stars}*)` : 'Attempt'} | ${b.words}w (${pct}% first try) | ${accTag}${checkTag}`;
+----- END EDIT -----
+
+===== EDIT 8 of 9 (formatOverallTeacherNote, the lines, near line 585) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    `Rift Runners Progress & Accommodation Snapshot (${dt})`,
+    `All-time totals: ${params.progress.totalForged} words forged, ${params.progress.wins} wins`,
+    `Active stage (${params.activeLevelLabel}): ${lockLine}`,
+    `Current ELL supports: ${params.snapshot.ellSupports.length > 0 ? params.snapshot.ellSupports.join(', ') : 'None'}`,
+----- REPLACE it with this exact text -----
+    `Rift Runners Progress & Support Snapshot (${dt})`,
+    `All-time totals: ${params.progress.totalForged} words forged, ${params.progress.wins} wins`,
+    `Active stage (${params.activeLevelLabel}): ${lockLine}`,
+    spanishHelpLine(`Current ${SPANISH_HELP_LABEL}`, params.snapshot),
+----- END EDIT -----
+
+===== EDIT 9 of 9 (formatOverallTeacherNote, the end, near line 592) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    'Recent sessions:',
+    ...recentLines,
+  ];
+  return lines.join('\n');
+}
+----- REPLACE it with this exact text -----
+    'Recent sessions:',
+    ...recentLines,
+    SPEECH_CAUTION,
+  ];
+  return lines.join('\n');
+}
+----- END EDIT -----

@@ -23,6 +23,98 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-131: Forge score readout in Teacher Mode only; the Forge button shows +18 during a sound check
+
+Status: ready (run after S-130)
+Prewritten code: yes (tested on Studio c679c9e with S-130 applied; folder studio-code/S-131/)
+Goes with: CHECKLIST teacher note item; Test 65 problem 2, Test 66 problems 3 and 4
+
+Why: students see Azure's score numbers under the Forge feedback, including a "[Spanish L1 fit]" label. That is a developer readout on a student screen. And during a sound check the Forge button says +12 when a right tap pays 18, so the student is told the wrong amount.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-131: Show the Forge score readout only in Teacher Mode, and show +18 on the Forge button during a first-try sound check. Do only this task. Run S-130 first.
+
+Files to change: src/components/RuneForgePanel.tsx (2 edits only). Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: speech checking, the sound check logic, crystal amounts, every other part of the Forge, Teacher Mode tools, Tap only mode and save data.
+
+Claude wrote and tested the code. It is in studio-code/S-131/ in jimmaoscott-lang/rift-runners (main branch). Copy it exactly: do not retype, reorder, rename or "improve" it. If a FIND text is not in the file, stop and tell Mr. Scott.
+
+1. Apply the 2 edits in studio-code/S-131/RuneForgePanel.tsx.edits.txt to src/components/RuneForgePanel.tsx.
+   What they do: the small grey line under the Forge feedback (it starts "Heard" or "azure:") shows only when teacherMode is on. The amount on the Forge button reads +18 while a sound check is open on the first try (what a right tap pays).
+
+2. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-131: Forge score readout shows only in Teacher Mode; Forge button shows +18 during a first-try sound check. Code from studio-code/S-131." Add to Mr. Scott's decisions in BUILD.md: "Forge score readout (Claude, Dec 7, S-131): the speech score line under the Forge feedback shows only in Teacher Mode. Students never see Azure numbers."
+
+Done when:
+- Lint and build pass.
+- As a student (Teacher Mode off), say a word with SAY IT: the feedback line shows, and no grey "Heard ... azure ..." line shows under it.
+- In Teacher Mode, the grey line shows as before.
+- With the Spanish voice fit on, in World 2 Level 1, say "chip" for ship: while the two sound buttons show, the Forge button says +18. Tap the right sound and Forge: 18 crystals.
+- Speak mode, tap mode, the sound check and Tap only mode work as before.
+- Sync now (last prompt of the batch).
+```
+
+CLAUDE TESTS AFTER:
+- RuneForgePanel.tsx matches S-130 plus studio-code/S-131 (2 edits).
+- `tools/studio-tests/s131_forge_check.py` (16 checks at both sizes) and `s130_teacher_note.py` (30 checks) pass on the synced build.
+
+---
+
+## S-130: Teacher note behind the teacher lock, neutral support names, and sound check counts
+
+Status: ready
+Prewritten code: yes (tested on Studio c679c9e; folder studio-code/S-130/)
+Goes with: CHECKLIST teacher note item; Test 65 problem 1, Test 66 problems 1 and 2; DESIGN.md section 8 (teacher note, Texas wording); review report items 11 and "Teacher note counts"
+
+Why: the results screen shows "Accommodation Snapshot (Teacher / IEP Note)" and the list of a student's supports to the student, and Settings shows "Teacher Progress & Accommodation Snapshot" with "IEP/ELL" wording. A teen at a shared screen should not see labels that mark them as needing supports. The note itself still says "ELL" and old switch names, lumps two kinds of voice fit together, and does not count the new sound checks. Texas teacher-facing text says "emergent bilingual", and the counts are for LPAC and ARD records, so they need a caution that speech checking can mishear accents.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-130: Put the teacher note behind Teacher Mode, use neutral support names, and add sound check counts to the note. Do only this task.
+
+Files to change: src/lib/speech.ts, src/lib/metrics.ts, src/components/RuneForgePanel.tsx, src/App.tsx, src/components/ResultsScreen.tsx, src/components/SettingsModal.tsx. Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: how speech checking scores a word (scoreAzureWord and every number in it), the sound check logic (src/lib/tapCheck.ts), the Spanish help panel and question card, Voice Check, Tap only mode, the teacher code, word lists, levels, the Level Report and the Balance Lab.
+
+Claude wrote and tested the code. It is in studio-code/S-130/ in jimmaoscott-lang/rift-runners (main branch); README.md there explains it in plain words. Copy it exactly: do not retype, reorder, rename or "improve" it. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+
+1. Apply the edits, in this order:
+   a. studio-code/S-130/speech.ts.edits.txt to src/lib/speech.ts (4 edits).
+   b. studio-code/S-130/metrics.ts.edits.txt to src/lib/metrics.ts (9 edits).
+   c. studio-code/S-130/RuneForgePanel.tsx.edits.txt to src/components/RuneForgePanel.tsx (3 edits).
+   d. studio-code/S-130/App.tsx.edits.txt to src/App.tsx (3 edits).
+   e. studio-code/S-130/ResultsScreen.tsx.edits.txt to src/components/ResultsScreen.tsx (8 edits).
+   f. studio-code/S-130/SettingsModal.tsx.edits.txt to src/components/SettingsModal.tsx (5 edits).
+   What the code does:
+   - The results screen support box shows only in Teacher Mode. Its title becomes "Support Snapshot (teacher note)". A student sees only a small "Teacher note" button with a lock icon; it opens Settings, where the teacher types the code. After closing Settings the box and Copy Teacher Note are there.
+   - The Settings section "Teacher Progress & Accommodation Snapshot" shows only in Teacher Mode, renamed "Teacher Progress & Support Snapshot".
+   - Support names become Spanish voice fit, Slow Blend, Spanish word meanings, Spanish sound tips and Spanish captions. "ELL" and "L1" leave every teacher note and both teacher views.
+   - The note counts sound checks (asked and right) and splits voice fit words into "Spanish voice fit" and "personal voice fit". Every note says "Spanish help on (emergent bilingual supports)" and ends with "Caution: speech checking can mishear accents. Use these counts with other classroom evidence."
+
+2. The look (yours, small): you may restyle the "Teacher note" button to match the results screen, and place it where it fits best near the bottom of the results card. Keep the text "Teacher note", the lock icon, at least 44 pixels tall, and the same onClick. Do not change any other text the code sets.
+
+3. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-130: teacher note and progress snapshot behind Teacher Mode, neutral support names, sound check and Spanish voice fit counts, caution line. Code from studio-code/S-130." Add to Mr. Scott's decisions in BUILD.md: "Teacher note (Claude, Dec 7, S-130): the results support box and the Settings progress snapshot show only in Teacher Mode; students see only a Teacher note button that opens Settings. Teacher-facing support names: Spanish voice fit, Slow Blend, Spanish word meanings, Spanish sound tips, Spanish captions, under 'Spanish help on (emergent bilingual supports)'. The note counts sound checks (asked, right), Spanish voice fit words (only when the fit changed a miss to a pass) and personal voice fit words, and ends with the caution line. Code from studio-code/S-130."
+
+Done when:
+- Lint and build pass.
+- As a student (Teacher Mode off), win or lose a battle: the results screen has no support box, no Copy Teacher Note, and no "IEP", "ELL", "L1" or "Accommodation". It shows a small "Teacher note" button.
+- Press Teacher note: Settings opens. With Teacher Mode off, Settings has no "Teacher Progress" section.
+- Type the teacher code in Teacher Tools and close Settings: the results screen now shows "Support Snapshot (teacher note)" and Copy Teacher Note. The Teacher note button is gone.
+- Copy Teacher Note and paste it somewhere: it has a line starting "Spanish help on (emergent bilingual supports):" and ends with the Caution line. No "ELL" or "L1".
+- With the Spanish voice fit on, in World 2 Level 1, say "chip" for ship, tap the right sound and finish the battle: the box and the pasted note both say "Sound checks: 1 right of 1".
+- In Teacher Mode, Settings shows "Teacher Progress & Support Snapshot" and "Spanish help on: N of 5". Copy Progress Note works.
+- Speech checking, the sound check, the Spanish help question, Tap only mode and the teacher code work as before. Older saved progress loads.
+- No sync yet: run S-131 next, then sync once.
+```
+
+CLAUDE TESTS AFTER:
+- Files match studio-code/S-130 (32 edits; the Teacher note button may differ only in its look); `test_teacherNote.mts` passes on the synced build (18 checks).
+- Speech unchanged: `mic_eval.mts` gives the same calls as c679c9e; `s128_tapcheck_replay.mts` still 16 of 517.
+- `tools/studio-tests/s130_teacher_note.py` (30 checks at both sizes).
+
+---
+
 ## S-129: First-launch "Spanish help" question, and the neutral name "Spanish help" on student screens
 
 Status: built, synced and tested (Studio c679c9e, Dec 7). Test 66: passed

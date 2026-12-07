@@ -1,0 +1,69 @@
+EDITS FOR src/components/SettingsModal.tsx  (5 edits)
+Written and tested by Claude on Studio commit c679c9e. Apply the edits in order. Each one says:
+find this text (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from
+memory and do not reorder. If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 5 (the Quick Sound Check line a student sees, near line 817) =====
+----- FIND this exact text (it appears once; keep every space) -----
+Launch any sound below to tune the mic or save an accent or speech accommodation.
+----- REPLACE it with this exact text -----
+Launch any sound below to tune the mic or save a voice fit for your accent or speech.
+----- END EDIT -----
+
+===== EDIT 2 of 5 (the progress section opening, near line 1043) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          {/* Teacher Progress & Accommodation Snapshot */}
+          <section className="space-y-3 pt-4 border-t border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-semibold text-emerald-300">
+                  Teacher Progress &amp; Accommodation Snapshot
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Copy a ready-to-paste IEP/ELL summary of active supports and recent reading sessions.
+                </p>
+----- REPLACE it with this exact text -----
+          {/* S-130: Teacher Progress & Support Snapshot, Teacher Mode only */}
+          {teacherMode && (
+          <section className="space-y-3 pt-4 border-t border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-semibold text-emerald-300">
+                  Teacher Progress &amp; Support Snapshot
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Copy a ready-to-paste summary of supports and recent reading sessions for IEP, ARD or LPAC notes.
+                </p>
+----- END EDIT -----
+
+===== EDIT 3 of 5 (the Spanish help count, near line 1086) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  Active ELL supports:{' '}
+                  <strong className="text-cyan-200">{currentSnapshot.ellSupports.length}</strong>
+----- REPLACE it with this exact text -----
+                  Spanish help on:{' '}
+                  <strong className="text-cyan-200">{currentSnapshot.ellSupports.length} of 5</strong>
+----- END EDIT -----
+
+===== EDIT 4 of 5 (the recent session tag, near line 1145) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                              ? `ELL: ${ellCount}`
+----- REPLACE it with this exact text -----
+                              ? `Spanish help: ${ellCount}`
+----- END EDIT -----
+
+===== EDIT 5 of 5 (the progress section end, near line 1165) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  Completed battles will appear here with the exact accommodations used.
+                </p>
+              )}
+            </div>
+          </section>
+----- REPLACE it with this exact text -----
+                  Completed battles will appear here with the supports used.
+                </p>
+              )}
+            </div>
+          </section>
+          )}
+----- END EDIT -----

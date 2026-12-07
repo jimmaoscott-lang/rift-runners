@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Opus): teacher note prompts S-130 and S-131, prewritten and tested
+
+- Mr. Scott ran this session. Studio repo only read (c679c9e).
+- Reading and wording calls (DESIGN.md section 8): the results support box and the Settings progress snapshot go behind Teacher Mode; students see only a "Teacher note" button that opens Settings (the results screen had no other path to Settings). Teacher-facing names: Spanish voice fit, Slow Blend, Spanish word meanings, Spanish sound tips, Spanish captions, under "Spanish help on (emergent bilingual supports)". Sound checks counted as asked and right. A Spanish voice fit word counts only when the same reply misses with the fit off; personal voice fit words count apart. Every note ends with a caution that speech checking can mishear accents.
+- Prewritten code: `studio-code/S-130/` (32 edits in speech.ts, metrics.ts, RuneForgePanel.tsx, App.tsx, ResultsScreen.tsx, SettingsModal.tsx) and `studio-code/S-131/` (2 edits in RuneForgePanel.tsx: score readout Teacher Mode only, +18 during a sound check). Lint and build pass; 18 of 18 unit checks; speech calls unchanged on all saved mic tries; tap check replay still 16 of 517; headless `s130_teacher_note.py` 30 of 30 and `s131_forge_check.py` 16 of 16 at both sizes.
+- Test 67 (code reading while writing): no Settings path from the results screen (fixed in S-130); "speech accommodation" in a student Settings line (fixed in S-130); the old Spanish fit count overcounted.
+- Prompts S-130 and S-131 written. Mr. Scott runs S-130, then S-131, then syncs once.
+
+---
+
 ## December 7, 2026 (Opus): Test 66, S-128 and S-129 tested
 
 - Mr. Scott ran this session. Studio repo only read (c679c9e).

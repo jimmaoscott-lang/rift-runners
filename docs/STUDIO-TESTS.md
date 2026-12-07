@@ -4,6 +4,22 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 67: code check while prewriting S-130 and S-131 (Studio c679c9e, December 7, 2026, Opus)
+
+No new sync since Test 66. This session prewrote the teacher note (S-130) and the Forge readout fix (S-131) on a scratch copy of c679c9e. Results are in `studio-code/S-130/README.md` and `studio-code/S-131/README.md`: lint and build pass; 18 of 18 unit checks; speech calls unchanged on every saved mic try; `s130_teacher_note.py` 30 of 30 and `s131_forge_check.py` 16 of 16 at both sizes.
+
+Two things turned up while writing the code. Both are fixed inside S-130.
+
+**Ranked problems**
+
+1. **Rank 3: no way to reach Settings from the results screen.** The results screen has a Settings button only inside the half-speed tip. Once the teacher box sits behind Teacher Mode, a teacher would have had to turn on Teacher Mode before the battle, which leaves the playtest buttons on the student's screen during play. S-130 adds a small "Teacher note" button that opens Settings. Sure (code reading and headless).
+2. **Rank 4: the Quick Sound Check line in Settings says "speech accommodation" to students.** S-130 changes it to "save a voice fit for your accent or speech." Sure.
+3. **Watch: the Spanish voice fit count.** The old count marked a word whenever the fit's rule ran, even when the word would have passed anyway (14 of 408 fit-on passes in the saved tries were marked; only 2 actually needed the fit, and both become sound checks). S-130 counts a word only when the same reply misses with the fit off. The new count was not seen in a real battle (no saved try gives a fit-only pass outside a level that teaches that sound).
+
+**Headless limits:** no audio and no real mic. Nothing new for Mr. Scott to check by hand until S-130 and S-131 sync.
+
+---
+
 ## Test 66: S-128 and S-129 synced (Studio 99008d0 and c679c9e, December 7, 2026, Opus)
 
 Synced: two commits. 99008d0 (S-128, tap check) and c679c9e (S-129, Spanish help question).

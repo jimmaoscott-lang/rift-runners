@@ -1,0 +1,125 @@
+EDITS FOR src/components/ResultsScreen.tsx  (8 edits)
+Written and tested by Claude on Studio commit c679c9e. Apply the edits in order. Each one says:
+find this text (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from
+memory and do not reorder. If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 8 (the imports from metrics, near line 20) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  buildAccommodationSnapshot,
+----- REPLACE it with this exact text -----
+  buildAccommodationSnapshot,
+  formatSupportUse,
+----- END EDIT -----
+
+===== EDIT 2 of 8 (the icon imports, near line 9) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  Languages,
+  RotateCcw,
+----- REPLACE it with this exact text -----
+  Languages,
+  Lock,
+  RotateCcw,
+----- END EDIT -----
+
+===== EDIT 3 of 8 (ResultsScreenProps, near line 50) =====
+----- FIND this exact text (it appears once; keep every space) -----
+interface ResultsScreenProps {
+  level: LevelConfig;
+----- REPLACE it with this exact text -----
+interface ResultsScreenProps {
+  teacherMode?: boolean; // S-130: the support box shows only in Teacher Mode
+  level: LevelConfig;
+----- END EDIT -----
+
+===== EDIT 4 of 8 (the component start, near line 68) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export const ResultsScreen: React.FC<ResultsScreenProps> = ({
+----- REPLACE it with this exact text -----
+export const ResultsScreen: React.FC<ResultsScreenProps> = ({
+  teacherMode = false,
+----- END EDIT -----
+
+===== EDIT 5 of 8 (the snapshot usage and summary, near line 113) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          voiceFitMatches: forgeStats.voiceFitMatches,
+          helpUsed: forgeStats.help,
+        }
+      ),
+    [progress.settings, forgeStats]
+  );
+----- REPLACE it with this exact text -----
+          voiceFitMatches: forgeStats.voiceFitMatches,
+          spanishFitMatches: forgeStats.spanishFitMatches,
+          tapChecks: forgeStats.tapChecks,
+          tapCheckRight: forgeStats.tapCheckRight,
+          helpUsed: forgeStats.help,
+        }
+      ),
+    [progress.settings, forgeStats]
+  );
+----- END EDIT -----
+
+===== EDIT 6 of 8 (the old usage list, near line 127) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const usageSummaryParts: string[] = [];
+  if ((snapshot.helpUsed ?? 0) > 0) usageSummaryParts.push(`Audio help: ${snapshot.helpUsed}`);
+  if ((snapshot.slowBlendUsed ?? 0) > 0) {
+    usageSummaryParts.push(`Slow Blend: ${snapshot.slowBlendUsed}`);
+  }
+  if ((snapshot.meaningTapped ?? 0) > 0) {
+    usageSummaryParts.push(`Spanish meanings: ${snapshot.meaningTapped}`);
+  }
+  if ((snapshot.voiceFitMatches ?? 0) > 0) {
+    usageSummaryParts.push(`Voice-fit matches: ${snapshot.voiceFitMatches}`);
+  }
+----- REPLACE it with this exact text -----
+  const usageSummaryParts = formatSupportUse(snapshot);
+----- END EDIT -----
+
+===== EDIT 7 of 8 (the box opening, near line 383) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        {/* Teacher & IEP/ELL Accommodation Snapshot */}
+        <div className="mt-5 rounded-xl border border-emerald-500/35 bg-emerald-950/20 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-sm font-bold text-emerald-200">
+              <Languages className="h-4 w-4 text-emerald-300 shrink-0" />
+              <span>Accommodation Snapshot (Teacher / IEP Note)</span>
+            </div>
+----- REPLACE it with this exact text -----
+        {/* S-130: Teacher support snapshot, Teacher Mode only. Students see only a small Teacher note button. */}
+        {teacherMode ? (
+        <div className="mt-5 rounded-xl border border-emerald-500/35 bg-emerald-950/20 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-sm font-bold text-emerald-200">
+              <Languages className="h-4 w-4 text-emerald-300 shrink-0" />
+              <span>Support Snapshot (teacher note)</span>
+            </div>
+----- END EDIT -----
+
+===== EDIT 8 of 8 (the box end, near line 440) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              Used in battle: {usageSummaryParts.join(' · ')}
+            </div>
+          )}
+        </div>
+----- REPLACE it with this exact text -----
+              Used in battle: {usageSummaryParts.join(' · ')}
+            </div>
+          )}
+        </div>
+        ) : onOpenSettings ? (
+          <div className="mt-5 flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                sound.sfx('tap');
+                onOpenSettings();
+              }}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-600 bg-slate-900/70 px-3 py-1.5 text-xs font-bold text-slate-300 hover:border-emerald-400 hover:text-white cursor-pointer whitespace-nowrap"
+            >
+              <Lock className="h-3.5 w-3.5" />
+              <span>Teacher note</span>
+            </button>
+          </div>
+        ) : null}
+----- END EDIT -----

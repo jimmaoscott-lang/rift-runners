@@ -1,0 +1,67 @@
+EDITS FOR src/lib/speech.ts  (4 edits)
+Written and tested by Claude on Studio commit c679c9e. Apply the edits in order. Each one says:
+find this text (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from
+memory and do not reorder. If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 4 (the SpeechDiagnostic interface, near line 22) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  usedProfile?: boolean;
+  observed?: ObservedPhoneme;
+}
+----- REPLACE it with this exact text -----
+  usedProfile?: boolean;
+  usedSpanishFit?: boolean; // S-130: the Spanish voice fit turned a miss into a pass (teacher note count)
+  observed?: ObservedPhoneme;
+}
+----- END EDIT -----
+
+===== EDIT 2 of 4 (the Azure reply in listen, before the S-128 tap check, near line 2510) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const spanishSBlendMatch = getSpanishL1Mode()
+            ? matchesSpanishSBlendEpenthesis(word.w, [json.heard || '', ...chromeHeard])
+            : null;
+----- REPLACE it with this exact text -----
+          const spanishSBlendMatch = getSpanishL1Mode()
+            ? matchesSpanishSBlendEpenthesis(word.w, [json.heard || '', ...chromeHeard])
+            : null;
+          // S-130: the Spanish voice fit decided this pass (the same reply misses with the fit off).
+          const spanishFitDecided =
+            scored.outcome === 'match' &&
+            getSpanishL1Mode() &&
+            scoreAzureWord(json, word.w, word.kind === 'rune', { pattern: word.pattern, spanishL1: false }).outcome !==
+              'match';
+----- END EDIT -----
+
+===== EDIT 3 of 4 (the plain match result in listen, near line 2545) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          } else if (scored.outcome === 'match') {
+            this.azureFailures = 0;
+            finish({
+              outcome: 'match',
+              engine: 'azure',
+              heard: heardText,
+              note: scored.note,
+              diagnostic: scored.diagnostic,
+            });
+----- REPLACE it with this exact text -----
+          } else if (scored.outcome === 'match') {
+            this.azureFailures = 0;
+            finish({
+              outcome: 'match',
+              engine: 'azure',
+              heard: heardText,
+              note: scored.note,
+              diagnostic: spanishFitDecided
+                ? { ...scored.diagnostic, kind: 'pass', usedSpanishFit: true }
+                : scored.diagnostic,
+            });
+----- END EDIT -----
+
+===== EDIT 4 of 4 (the s-blend match result in listen, near line 2565) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              note: `matched s-blend "${spanishSBlendMatch}" [Spanish L1 fit] (${scored.note})`,
+              diagnostic: { ...scored.diagnostic, kind: 'pass', usedProfile: true },
+----- REPLACE it with this exact text -----
+              note: `matched s-blend "${spanishSBlendMatch}" [Spanish L1 fit] (${scored.note})`,
+              diagnostic: { ...scored.diagnostic, kind: 'pass', usedProfile: true, usedSpanishFit: true },
+----- END EDIT -----

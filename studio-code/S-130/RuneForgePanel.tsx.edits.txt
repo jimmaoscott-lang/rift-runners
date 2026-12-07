@@ -1,0 +1,46 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (3 edits)
+Written and tested by Claude on Studio commit c679c9e. Apply the edits in order. Each one says:
+find this text (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from
+memory and do not reorder. If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 3 (the ForgeStats interface, near line 40) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  voiceFitMatches?: number;
+  tapChecks?: number;
+  tapCheckRight?: number;
+}
+----- REPLACE it with this exact text -----
+  voiceFitMatches?: number;
+  spanishFitMatches?: number; // S-130
+  tapChecks?: number;
+  tapCheckRight?: number;
+}
+----- END EDIT -----
+
+===== EDIT 2 of 3 (the starting stats, near line 189) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    voiceFitMatches: 0,
+    tapChecks: 0,
+    tapCheckRight: 0,
+----- REPLACE it with this exact text -----
+    voiceFitMatches: 0,
+    spanishFitMatches: 0,
+    tapChecks: 0,
+    tapCheckRight: 0,
+----- END EDIT -----
+
+===== EDIT 3 of 3 (after a spoken match, near line 687) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (res.outcome === 'match') {
+      completeForge('speak', Boolean(res.diagnostic?.usedProfile));
+      return;
+    }
+----- REPLACE it with this exact text -----
+    if (res.outcome === 'match') {
+      if (res.diagnostic?.usedSpanishFit) {
+        statsRef.current.spanishFitMatches = (statsRef.current.spanishFitMatches || 0) + 1; // S-130
+      }
+      completeForge('speak', Boolean(res.diagnostic?.usedProfile));
+      return;
+    }
+----- END EDIT -----
