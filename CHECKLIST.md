@@ -152,9 +152,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram
   - [x] Mr. Scott chose Option A (Dec 7): build it now with Power Plan numbers to playtest the new balance before the plan locks
-  - [ ] Mr. Scott: run S-135 (map) and sync now
-  - [ ] Claude: S-134 (game code) and S-136 (Lab camo) prewritten and tested; then waves on the robot on the real map; balance prompt
-  - [ ] Mr. Scott: run S-134, S-136, then the waves prompt; sync; play Normal and Expert
+  - [x] Mr. Scott: run S-135 (map) and sync now (Studio ff62a62; Claude checked the road and no-build zones)
+  - [x] Claude: S-134 (game code), S-136 (Lab camo) and S-137 (waves and balance, designed on the robot over 4 rolls) prewritten and tested (Dec 7)
+  - [ ] Mr. Scott: run S-134, S-136, S-137; sync; play Normal and Expert; send three lines
 - [ ] W3-L5 The Silver Crown: mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
 - [ ] W3 boss level: Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
   - [x] Word list and prompts written with prewritten code (Dec 6): S-119 (code), S-120 (61 words, 23 runes, 115 clips; draft name Stormspire Keep, id w3-l6)

@@ -23,6 +23,42 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-137: Mistveil Gorge waves and balance (Mist Stalkers and Avalanche Rams join the fight)
+
+Status: ready (run after S-134 and S-136; last prompt of the batch, Sync now)
+Prewritten code: yes (tested on Studio ff62a62 with S-134 and S-136 applied; folder studio-code/S-137/)
+Goes with: Mistveil Gorge playtest (Option A, Dec 7)
+
+Why: Mistveil Gorge still uses Skyreach Bridge's waves, so the new creatures never appear. This gives it its own waves, designed on the robot with the camo rule, and health numbers near the Power Plan ramp.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-137: give Mistveil Gorge (World 3 Level 4) its own waves and balance. Do only this task. Run S-134 and S-136 first.
+
+Files to change: src/data/level1.ts (2 edits only). Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other level's waves and balance, every creature and tower, the map, words, speech, audio, save data and the Balance Lab code.
+
+Claude wrote and tested the data. It is in studio-code/S-137/ in jimmaoscott-lang/rift-runners (main branch). Copy it exactly. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+
+1. Apply the 2 edits in studio-code/S-137/level1.ts.edits.txt to src/data/level1.ts.
+   What they do: Mistveil Gorge gets seven waves. One Mist Stalker scouts alone at the end of Wave 2; Stalkers and Avalanche Rams grow from Wave 3; Wave 7 ends with a rush of six Stalkers. Health scale: Easy 0.32, Normal 0.44, Hard 0.33, Expert 0.355. The Silver Crown and Stormspire Keep keep the waves and balance they have now.
+2. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-137: Mistveil Gorge waves (Mist Stalker scout in Wave 2, Stalker rush in Wave 7, Avalanche Rams from Wave 3) and balance. Code from studio-code/S-137." Add to Mr. Scott's decisions in BUILD.md: "Mistveil Gorge waves (Claude, Dec 7, S-137): its own seven waves; balance Easy 0.32, Normal 0.44, Hard 0.33, Expert 0.355. W3-L5 and W3-L6 keep W3-L3's waves and balance until they get their own."
+
+Done when:
+- Lint and build pass.
+- Mistveil Gorge, Normal: one Mist Stalker shows up alone near the end of Wave 2. With no Sentinel Lens, towers do not shoot it (it looks faded). Place a Lens near the road: once the Stalker is inside the ring, it looks solid and towers shoot it.
+- Avalanche Rams show up from Wave 3 and are not slowed much by Frost.
+- Balance Lab, Mistveil Gorge, seed 101: Easy about 100% wins / 100% Anchor, Normal 100 / 98, Hard 100 / 94, Expert 100 / 90 (a few points either way is fine).
+- The Silver Crown and Stormspire Keep play as before.
+- Sync now.
+```
+
+CLAUDE TESTS AFTER:
+- level1.ts equals ff62a62 plus S-134 and S-137 edits; Lab seed 101 W3-L4 numbers as above; W3-L5 and W3-L6 waves equal W3-L3's; headless play of W3-L4 Wave 2 at both sizes (Stalker scout hidden without a Lens, targetable inside a ring).
+
+---
+
 ## S-136: The Balance Lab learns the camo rule (Lab only)
 
 Status: ready (run after S-134)

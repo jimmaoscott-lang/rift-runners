@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Opus, same session): Mistveil Gorge playtest batch (S-134 to S-137)
+
+- Mr. Scott ran this session. He put S-132, S-133 and S-93 on hold and chose Option A: build Mistveil Gorge with Power Plan numbers to playtest the new balance before the plan locks.
+- Two Sonnet helpers ran at once on scratch copies: S-134 game code (Lens, camo rule, Stalker, Ram; 21 of 21 engine checks) and S-136 Lab camo (golden plans 0 of 120 moved, 128 of 128 Lab hashes unchanged). Claude rechecked both on fresh copies and on the synced map.
+- S-135 map synced (ff62a62); traced road 1,907 px, no-build zones correct. Mr. Scott: the teal floor is fine.
+- Waves designed on the robot over 4 rolls (S-137). Caught: W3-L5 and W3-L6 copy W3-L4, so S-137 pins them to their old waves and balance.
+- Found for fix round 4: with camo modeled, Worlds 4 to 8 Lab numbers moved; W4-L5 has camo but no Lens in its list. Mr. Scott approved running fix round 4 split across cloud sessions, one per world.
+
+---
+
 ## December 7, 2026 (Opus): Test 68, S-130 and S-131 tested; S-132 and S-133 written
 
 - Mr. Scott ran this session. Studio repo only read (08c2f1a).
