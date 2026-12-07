@@ -135,7 +135,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Word list and prompts written with prewritten code (Dec 6): S-119 (code), S-120 (61 words, 23 runes, 115 clips; draft name Stormspire Keep, id w3-l6)
   - [x] Name confirmed: Stormspire Keep (Mr. Scott, Dec 6)
   - [x] Mr. Scott ran S-123, S-119 and S-120 and synced (Studio c36f203, Dec 7); quick check passed (list matches word for word, 115 clips present, tile keys right)
-  - [ ] Claude runs the full browser test of S-123, S-119 and S-120 (Opus)
+  - [x] Claude runs the full browser test of S-123, S-119 and S-120 (passed, Test 63, Dec 7)
 
 - [x] Fire foam tower placed in W3-L3 (plan, Dec 2); final numbers set on the robot before its prompt
 - [x] Claude picks the reading skills for World 3 Levels 4 and 5 and Worlds 4 to 8 and writes checked candidate pools (Opus, Dec 6, docs/WORD-PLAN.md). Each level's final list and tap choices still come with its word-list prompt
@@ -146,7 +146,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] S-67 win badges by difficulty on the title page level cards (passed, Test 41)
 - [ ] Level report (Mr. Scott, Dec 5; full plan in docs/LEVEL-REPORT.md): after every win or loss, before the cutscene, a short report with kills per weapon ("Kills", "Slow", "Stop") and what got past; Hide report button (default on, saved) and Show level report button; weapon Totals in the side panel; tap a tower for its kills. Mockups approved Dec 5 (Design canvas "Rift Runners Wave Report Mockups"). Display only, no balance change
   - [x] S-90, S-91, S-92 tested and passed (Test 60, Dec 6)
-  - [ ] Mr. Scott runs S-123 (Next, Map and Play again pinned to the bottom of the report; Next was off screen at 1093 x 614)
+  - [x] Mr. Scott runs S-123 (Next, Map and Play again pinned to the bottom of the report; passed, Test 63)
   - [x] Slow and Stop rows stay ranked with Kills as built (Mr. Scott, Dec 6)
 - [ ] Save check (Mr. Scott, Dec 5): run S-93 (AI Studio reports where and how progress is saved, no changes). Then, with the student Chromebook login: play one level, sign out, sign back in, and confirm progress and weapon totals are still there. If progress is lost, plan a cloud save (also needed for progress across devices)
 - [ ] Later, maybe: painted world map per world (mockups/World-map-mockup.png), reading the same save data as S-67; needs one Gemini map painting per world
@@ -161,8 +161,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Pictures for concrete words (Mr. Scott makes the art in AI Studio or Gemini)
   - [ ] Voice fit: cover dropped final consonants; count Spanish fits apart from personal voice profiles in the teacher note
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")
-- [ ] IT Stage 1 prompts written with prewritten code (Dec 6): S-121 (Tap only mode, no microphone) and S-122 (safer teacher code change). Mr. Scott confirmed the decisions Dec 6 (tap only OFF by default, changed later Dec 6: the mic stays on and a teacher turns it off if IT asks; no in-game code reset; Builder code off once a custom code is set). Run S-121 first, then S-122. Address check done: today's only extra address is one /health call to the speech worker at page load
+- [x] IT Stage 1 prompts written with prewritten code (Dec 6; S-121 and S-122 run, synced and passed, Test 63, Dec 7): S-121 (Tap only mode, no microphone) and S-122 (safer teacher code change). Mr. Scott confirmed the decisions Dec 6 (tap only OFF by default, changed later Dec 6: the mic stays on and a teacher turns it off if IT asks; no in-game code reset; Builder code off once a custom code is set). Run S-121 first, then S-122. Address check done: today's only extra address is one /health call to the speech worker at page load
 - [ ] IT proposal (docs/IT-PROPOSAL.md, Dec 6): before it goes to IT, a teacher-locked Stage 1 setting (speak buttons hidden, no speech worker check), a changeable teacher lock code, Mr. Scott's call on the Chrome backup engine, and a live browser check of the addresses
+  - [x] Stage 1 setting, changeable teacher code and the address check done (S-121, S-122, Test 63: with Tap only on, the game reaches only its own address and Google Fonts). Left: Mr. Scott's call on the Chrome backup engine
 - [ ] Dashboards (plan in docs/IT-PROPOSAL.md, Dec 6): on-device teacher report first, then Google Sheet reports and an admin totals sheet once the district approves
 - [ ] Teacher report with a simple progress graph (Copy Teacher Note already exists; check it against the IEP note format)
 - [ ] Creature intel cards that fade audio by world (ARSENAL.md). Mr. Scott asked Dec 1 for an Intel button beside Loadout with a card per creature: prompts S-34 (button and cards) and S-35 (teacher read-aloud setting) built and synced Dec 1 (543f682, feddb6c). S-34 passed Mr. Scott's check (Dec 2). S-35 setting works, but Read all used the robot voice: no recorded clips. S-37 written to record the 13 card lines in Leda.
@@ -202,7 +203,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Scout report question (Mr. Scott, Dec 6): one question, type rotates by world (W5 detail, W6 sequence, W7 cause and effect, W8 inference). Pays crystals as word-equivalents, never changes the battle
 - [x] Opus: word plan for W3-L4 to W8-L5 (Dec 6): docs/WORD-PLAN.md and docs/word-plan.json. Every pool 0 flags in check_decodable.py --plan and word_check.py. Includes heart words and verb and noun banks per world
 - [x] Balance Lab rule for battle orders, Seals and scout reports decided and tested on scratch (Opus, Dec 6, docs/LAB-READING-EXTRAS.md): order 1.5 word reads, scout report 2 to 3 plus a 1 word question, Seal 5 to 10
-- [ ] Mr. Scott runs S-124 (prewritten code; released Dec 7, Test 62: patch still applies) before fix round 3
+- [x] Mr. Scott runs S-124 before fix round 3 (passed, Test 63, Dec 7; W3-L5 Lab numbers moved as planned; new golden set golden_8eddb92.json)
 - [x] Reading cards between waves start at 3 a level in World 3 and ramp up: World 4: 4, World 5: 5, Worlds 6 to 8 every gap (Mr. Scott, Dec 6); S-124 retested with this schedule
 - [x] Sonnet: W3-L4 word-list prompt from docs/WORD-PLAN.md (Dec 6): S-101 (rules, speech, Spanish for the new endings) and S-102 (words, clips, level), list checked by tools/studio-tests/w3l4_list.py
 - [x] Mr. Scott runs S-101 (any time), then S-102 once the Power Plan allows new levels; a Sonnet chat tests both (both run Dec 6; Opus tested them in Test 51: passed, three follow-ups)
@@ -212,13 +213,15 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Mr. Scott's real mic check after S-103 (Dec 6): played all of Mistveil Gorge on Expert; misreads were all caught; only the rune grong was marked wrong when read right
 - [x] grong on the mic test page (Mr. Scott, Dec 6): passed 4 of 5 read right. No change
 - [x] Mr. Scott's mic test of 82d82d1 (Dec 6, 294 tries): Claude found every wrong call and its cause (Test 61)
-- [ ] S-125 (speech fixes: first sound limit 45, tch own sound, x needs its k, veng and freng tap only): prewritten and tested; Mr. Scott runs it any time; Claude tests after sync; then Mr. Scott says peg, bike, jetch, next and "nest" on the rebuilt mic test page
+- [x] S-125 (speech fixes: first sound limit 45, tch own sound, x needs its k, veng and freng tap only): passed, Test 63, Dec 7
+- [ ] Mr. Scott says peg, bike, jetch and next, then "nest" for next, on the mic test page (rebuilt from 8eddb92 Dec 7)
 - [x] Azure busy (429) for over a minute at about 5 tries a minute (Test 61 problem 5): check the Azure plan and its limits before a full class uses speak mode (Opus or Sonnet session with whoever set up Azure)
   - Found Dec 7: the Free (F0) plan allows 1 speech check at a time, and Microsoft does not let that be raised. Standard (S0) allows 100 at a time. Notes: DESIGN.md (Speech checker, Azure limits)
 - [ ] Before a full class uses speak mode: Mr. Scott decides whether to move the Speech resource (reading-fluency-speech, East US) to Standard S0 with a budget alert, and whether the district pays. Until then, plan on speak mode for one or two students at a time. For 8 to 10 students at once: about $7 to $8 a month on S0; Claude recommends S0 with a $15 budget alert
 - [ ] Mr. Scott on the mic test page: 5 correct tries each of jut, jab, jog, chop, shut and shop, plus 2 vowel misreads of each, so Claude can decide the vowel-after-j rule (Test 61 problem 6)
 - [ ] Watch (Test 61): grip (g swallowed into r, 50), moth (th heard as t, 49), chib, chot, thab, one try each
-- [ ] Mr. Scott runs S-126 (re-record shash, juff, fraf, daf and jaze, marked wrong on the listening page Dec 7), then listens again
+- [x] Mr. Scott runs S-126 (re-record shash, juff, fraf, daf and jaze): synced Dec 7 (aba460f); only those five clips changed (Test 63)
+- [ ] Mr. Scott listens again: listening page, "Changed only", then "Play changed"
 - [ ] Watch: grong. If students read it right and miss often, attach a mic test download and Claude checks the Azure numbers or makes it tap only
 - [ ] Watch: the 92 limit for a first letter heard as l or r has thin room (correct blank 92 to 97, dropped-letter readings up to 89 over two Azure runs); decide from real mic tries (Test 53 problem 1)
 - [ ] Watch: grace mode passes a swapped first letter (plack, vrog) at 84 or more; check real mic tries before changing (Test 52 problem 3)

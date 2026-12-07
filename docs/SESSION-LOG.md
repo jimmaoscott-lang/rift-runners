@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Opus): Test 63, S-119 to S-126 synced and tested
+
+- Mr. Scott ran this session. He asked for the full browser test of S-123, S-119 and S-120, plus everything else he synced (S-121, S-122, S-124 to S-126).
+- Studio 8eddb92 (three commits: c36f203, aba460f, 8eddb92) holds all eight prompts. Lint and build pass.
+- All eight passed (Test 63). Every prewritten file matches studio-code exactly. Level Report 46 of 46 at both sizes; S-121 41 of 41, S-122 63 of 63, Stage 1 address check passes with Tap only on and off; Stormspire Keep matches Claude's list, 0 flags, right sounds and hints, six cards with Boss on the sixth; S-125 mic replay 462 of 483 right, as predicted; S-126 changed only its five clips.
+- Golden plans: 2 of 120 moved, both The Silver Crown, caused only by S-124 (0 move with its switch off). New set `tools/studio-tests/golden_8eddb92.json` (made from the check run, because `golden_plans.ts save` now stops on a bot result with no random plans).
+- Found and fixed in this repo: the mic test page would have stayed in Tap only mode after S-121. `tools/mic-test/main.ts` now turns it off for the test page; `mic-test.html` rebuilt from 8eddb92.
+- New scripts: `tools/studio-tests/s119_hint.py` and `s119_120_title.py`. Listening page not rebuilt on purpose, so "Changed only" still shows the five S-126 clips.
+- Not done: nothing heard, no real mic, no speech worker, live site not reachable from here. No new prompts: nothing broke; the next prompts (tap check, Opus) come next session.
+
+---
+
 ## December 7, 2026: listening page rebuilt for every level
 
 - Mr. Scott ran this session. He asked for a page where he can listen to the words. One existed (word-sound-check.html, Nov 29) but stopped at Stonewatch Pass. Rebuilt it from Studio 56466e2 with the new script tools/word-sound-check/build.py: 16 levels, 646 rows, including the planned boss level Stormspire Keep, whose 115 new clips show "no sound file" until S-120 is synced. After that sync, "Changed only" then "Play changed" plays just the new clips. Tested in headless Chrome at 1366 x 768 and 1093 x 614 against a local copy of the sounds (1102 sounds loaded, no errors). Not heard by ear.

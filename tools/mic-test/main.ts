@@ -217,6 +217,8 @@ document.addEventListener('keydown', (e) => {
 });
 document.addEventListener('click', (e) => { const b = (e.target as any).closest?.('button'); if (b) b.blur(); });
 applyFilter();
+// Since S-121 the speech object starts in Tap only mode until the game reads its saved setting. This page always tests the mic.
+if (typeof (speech as any).setTapOnly === 'function') (speech as any).setTapOnly(false);
 speech.initAzure().then((ok) => {
   $('status').textContent = ok ? 'Azure is connected.' : 'Azure is NOT connected. Results would come from Chrome only. Reload the page to try again.';
   $('status').className = ok ? 'good' : 'warn';

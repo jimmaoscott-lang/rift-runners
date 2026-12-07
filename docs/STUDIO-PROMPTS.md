@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-126: Re-record five wrong sounds (shash, juff, fraf, daf, jaze)
 
-Status: ready (any time)
+Status: built and synced (Studio aba460f, Dec 7). Test 63: only the five clips changed. Mr. Scott to listen again ("Changed only" on the listening page)
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's listening check on word-sound-check.html, Dec 7 (after the S-120 sync, Studio c36f203)
 
@@ -76,7 +76,7 @@ CLAUDE TESTS AFTER:
 
 ## S-125: Speech fixes from Mr. Scott's Dec 6 mic test (first sound, tch, x, two ng runes tap only)
 
-Status: ready (any time; no order needed with the other waiting prompts)
+Status: tested (passed Dec 7, Test 63, Studio 8eddb92)
 Prewritten code: yes (tested on Studio 82d82d1; folder studio-code/S-125/)
 Goes with: Test 61 problems 1 to 4
 
@@ -123,7 +123,7 @@ CLAUDE TESTS AFTER:
 
 ## S-124: Lab counts battle orders, scout reports and Rift Seals as word reads (Lab only)
 
-Status: ready (Dec 7, Test 62: S-112 and S-113 are synced and tested; the sim.ts patch still applies cleanly to Studio 56466e2)
+Status: tested (passed Dec 7, Test 63, Studio 8eddb92; W3-L5 Lab numbers moved as planned)
 Prewritten code: yes (tested on Studio 82d82d1 with Mr. Scott's card ramp; folder studio-code/S-124/)
 Goes with: CHECKLIST "Fluency and comprehension checks", Balance Lab rule for battle orders, Seals and scout reports
 
@@ -319,7 +319,7 @@ Where the change sits and why: sim.ts and one new file. Lab speed Batch B (S-112
 
 ## S-123: Keep the Level Report buttons on screen
 
-Status: built and synced (Studio c36f203, Dec 7). Full browser test still to do
+Status: tested (passed Dec 7, Test 63, Studio c36f203)
 Goes with: Test 60 problem 1 (Next is below the bottom edge at 1093 x 614 after a win)
 
 Why: on a Chromebook at 125% zoom (1093 x 614) the win report is taller than the screen. The Mastery box pushes "Next" down, and the student has to scroll to find the only way forward. Looks only; no game numbers change.
@@ -357,7 +357,7 @@ CLAUDE TESTS AFTER:
 
 ## S-122: Teacher can change the teacher code (three boxes, confirm by typing twice)
 
-Status: ready (Mr. Scott confirmed the decisions Dec 6: no in-game reset for a forgotten code; the Builder code stops working once a custom code is set). Run after S-121.
+Status: tested (passed Dec 7, Test 63, Studio aba460f)
 Goes with: docs/IT-PROPOSAL.md "Owed before Stage 1", item 2
 Prewritten code: yes (tested on Studio 82d82d1, with S-121 applied first). Folder: `studio-code/S-122/` in this repo. Its README says what each file is and what Claude tested.
 
@@ -432,7 +432,7 @@ Batch order and sync: run S-121, then S-122, then sync to GitHub once (both are 
 
 ## S-121: Stage 1 setting "Tap only mode (no microphone)"
 
-Status: ready (Mr. Scott, Dec 6: Tap only mode is OFF by default; a teacher turns it on if IT asks for no microphone)
+Status: tested (passed Dec 7, Test 63, Studio aba460f)
 Goes with: docs/IT-PROPOSAL.md "Owed before Stage 1", item 1 (and item 5, the live address check)
 Prewritten code: yes (tested on Studio 82d82d1). Folder: `studio-code/S-121/` in this repo. Its README says what each file is and what Claude tested.
 
@@ -501,7 +501,7 @@ CLAUDE TESTS AFTER:
 
 ## S-120: Stormspire Keep words, clips and level (World 3 boss level, all four silent e vowels)
 
-Status: built and synced (Studio c36f203, Dec 7). Quick check passed: the built list matches Claude's word for word, all 115 clips are present. Mr. Scott listened and marked 3 clips wrong (fraf, daf, jaze; fix S-126). Full browser test still to do
+Status: tested (passed Dec 7, Test 63, Studio c36f203). Mr. Scott marked fraf, daf and jaze wrong by ear; re-recorded in S-126
 Prewritten code: yes (tested on Studio 82d82d1). Code folder: studio-code/S-120/ (README.md explains each file).
 Level name: Stormspire Keep (Mr. Scott confirmed Dec 6). The 115 sound spellings are already in docs/word-ipa.json.
 Goes with: CHECKLIST "W3 boss level"; docs/WORD-PLAN.md "W3-BOSS"; DESIGN.md "World 3 boss". Sync now. Run S-119 first (its code is in studio-code/S-119/).
@@ -672,7 +672,7 @@ CLAUDE TESTS AFTER:
 
 ## S-119: Silent e miss hint, the z sound in use, rose, rise and chose, and the Boss label
 
-Status: built and synced (Studio c36f203, Dec 7). Quick check passed: tile sound keys 0 differences on all 84 entries. Full browser test still to do
+Status: tested (passed Dec 7, Test 63, Studio c36f203)
 Prewritten code: yes (tested on Studio 82d82d1). Code folder: studio-code/S-119/ (README.md explains each file).
 Goes with: CHECKLIST "W3 boss level"; docs/WORD-PLAN.md "W3-BOSS"; S-120 comes right after. Code only; can run any time.
 

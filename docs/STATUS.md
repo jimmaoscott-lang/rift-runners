@@ -1,15 +1,16 @@
 # Where We Are Now
 
-Updated December 7, 2026 (Test 62): S-112 and S-113 synced and passed; seven prompts still wait (S-119 to S-125). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 7, 2026 (Test 63): every waiting prompt (S-119 to S-126) is synced, and all passed. Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
-- Studio on GitHub: c36f203 (S-123, S-119 and S-120 synced Dec 7; Stormspire Keep, W3-L6, is built). Before that: 56466e2 (S-112 and S-113 synced and tested).
-- Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 5. Mistveil Gorge (W3-L4) and The Silver Crown (W3-L5) have their own words and clips and still borrow maps, waves and creatures.
+- Studio on GitHub: 8eddb92 (Dec 7: S-119 to S-126 all synced and tested, Test 63). Stormspire Keep (W3-L6) is built.
+- Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 6 (Stormspire Keep has its words and clips; it borrows its map, waves and creatures). Mistveil Gorge (W3-L4) and The Silver Crown (W3-L5) have their own words and clips and still borrow maps, waves and creatures.
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
-- Dec 7 (Test 62): S-112 and S-113 passed. Files match studio-code byte for byte, every Power Plan number is unchanged, runs are about 2x to 3x faster on 4 cores, Stop/Close/Resume clean, keep-awake and save warning work, golden plans 0 of 120 moved. S-123 and S-119 to S-122 were not on GitHub, so they were not tested. S-124 released (its patch still applies).
+- Dec 7 (Test 63): S-119 to S-126 all passed. Prewritten code matches studio-code exactly; Level Report buttons on screen at both sizes; Stormspire Keep words match Claude's list (0 flags) and play the right sounds; Tap only mode and the teacher code pass every check; the speech fixes score as predicted (462 of 483 marked mic tries right, up from 454). The Silver Crown's Lab numbers moved because S-124 now counts battle orders (planned). The mic test page needed a one-line fix for Tap only mode; rebuilt from 8eddb92.
+- Dec 7 (Test 62): S-112 and S-113 passed. Files match studio-code byte for byte, every Power Plan number is unchanged, runs are about 2x to 3x faster on 4 cores, Stop/Close/Resume clean, keep-awake and save warning work, golden plans 0 of 120 moved.
 - Dec 7 (later): Mr. Scott answered the review questions: a Spanish teacher will review the Spanish (sheet ready in `docs/spanish-review/`); the student controls the supports; students are a blend of all three kinds; the school is in Texas; no Chromebook yet. Decisions in DESIGN.md section 8. Next: the tap check prompt (Opus).
 - Dec 7: Spanish supports review done (`reports/Emergent bilingual supports review.md`). Most supports should stay. Three gaps: no Spanish speaker has reviewed the Spanish; almost all Spanish audio is the computer voice; the tap check in DESIGN.md section 8 was never built. Sources were read as search summaries, and the audit was a code reading. No prompts written yet; five questions wait for Mr. Scott.
 - Dec 7: Azure limits checked. The Free plan allows 1 speech check at a time and cannot be raised; Standard allows 100 at a time (about $1.30 an audio hour with pronunciation scoring, roughly $18 to $20 a month for a class). A full class in speak mode needs Standard. Details in DESIGN.md.
@@ -22,26 +23,20 @@ Updated December 7, 2026 (Test 62): S-112 and S-113 synced and passed; seven pro
 - Earlier Dec 6: W3-L4 and W3-L5 built and fixed (Tests 51 to 59); Lab speed Batch A passed; word plan for W3-L4 to W8-L5 done (docs/WORD-PLAN.md); music fix on hold (S-118); fix round 3 waits until after Mr. Scott's credit reset on Wed Dec 9.
 
 ## Do next
-1. **Mr. Scott, in AI Studio, in this order:**
-   - (Done: S-112 and S-113, Test 62.) If S-123 and S-119 to S-122 were already built in AI Studio, sync now; GitHub does not have them.
-   - (Done and synced Dec 7, Studio c36f203: S-123, S-119, S-120. Stormspire Keep is in the game. Quick check passed; full browser test still to do.)
-   - S-121, then S-122 (IT Stage 1), then sync.
-   - S-124 (Lab rule): ready now; run it before fix round 3.
-   - S-125 (speech fixes from the mic test) any time; sync with the next batch.
-   - S-126 (re-record shash, juff, fraf, daf and jaze, which Mr. Scott marked wrong on the listening page) any time.
-2. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default (the mic stays on; a teacher turns it off if IT asks); no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up (4, 5, then every gap); Level Report rows stay as built. S-121 and S-122 are ready to run, any time, S-121 first.
-3. **Next Claude session (Sonnet):** pull the Studio and test whatever was synced (S-123, S-119 to S-122, S-124, S-125) against each prompt's Done when list and the files in `studio-code/`. Opus if S-120 (boss level words) is in the sync.
-4. **After Wed Dec 9 (Opus):** fix round 3 (8-seed tune, W8-L1 Photon Cannon, W8-L4 Nova, World 8 second answers, Chrono), after S-124 so nothing is tuned twice.
-5. **Spanish supports (Dec 7):**
-   - Mr. Scott: give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx`; attach the filled sheet to a Claude session when it comes back.
-   - Mr. Scott: when the Chromebook arrives, turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays.
-   - Next Claude session (Opus): the tap check prompt with prewritten code, then the first-launch language question prompt.
-6. **Mr. Scott by hand, no AI Studio needed:** on the mic test page, 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each (for the vowel-after-j rule); play The Silver Crown; listen to Slow blend on place and kind; say "odd" for "old" on the mic; at 125% zoom win Level 1 and look for the Next button; email IT if not sent.
+1. **Mr. Scott by hand (no AI Studio needed):**
+   - Listening page: "Changed only", then "Play changed". It plays the five re-recorded clips (shash, juff, fraf, daf, jaze). Mark any still wrong.
+   - Mic test page (rebuilt from 8eddb92): say peg, bike, jetch and next right, then "nest" for next. Also 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each (for the vowel-after-j rule).
+   - In Stormspire Keep: tap the s tile in rose and use (z sound). Play The Silver Crown once. Say "odd" for "old" on the mic. Email IT if not sent.
+2. **Nothing waits in AI Studio** except S-93 (save report, look only) any time. S-118 stays on hold.
+3. **Next Claude session (Opus):** the tap check prompt with prewritten code (Spanish supports), then the first-launch language question prompt.
+4. **After Wed Dec 9 (Opus):** fix round 3 (8-seed tune, W8-L1 Photon Cannon, W8-L4 Nova, World 8 second answers, Chrono). S-124 is in, so nothing is tuned twice.
+5. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default; no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up; Level Report rows stay as built.
+6. **Spanish supports (Dec 7):** give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx` and attach the filled sheet to a Claude session when it comes back. When the Chromebook arrives, turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays.
 
 ## Waiting or on hold
-- S-118 (music off) on hold. Expert hero power on hold. S-93 (save report, look only) any time.
+- S-118 (music off) on hold. Expert hero power on hold.
 - Power Plan: steps 2 (round 3 leftovers) to 6 still open; new maps, towers and creatures for W3-L4, W3-L5 and the boss wait for the plan to lock.
-- Watch items: grong on the mic; grip, moth, chib, chot and thab (Test 61); "job" passes for jab (vowel after j); the 92 start-blend limit; grace mode swapped first letter; Slow and Stop rows ranking above Kills on the Level Report.
+- Watch items: v for b in a blend in Spanish mode (vroke, vlaze; computer voices only, Test 63); grong on the mic; grip, moth, chib, chot and thab (Test 61); "job" passes for jab (vowel after j); the 92 start-blend limit; grace mode swapped first letter; Slow and Stop rows ranking above Kills on the Level Report.
 - Before release: remove Builder Mode and the dials.
 
 ## Separate project

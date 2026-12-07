@@ -4,6 +4,46 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 63: everything synced Dec 7 (S-119 to S-126; Studio c36f203, aba460f, 8eddb92; December 7, 2026, Opus)
+
+Synced: three commits. c36f203 (S-123, S-119, S-120), aba460f (S-121, S-122, S-126), 8eddb92 (S-124, S-125). All eight prompts are on GitHub.
+
+Result: **all eight passed every Done when item Claude can test.** No new problems. Two things to know: The Silver Crown's Lab results moved (S-124 working as designed), and the mic test page needed a one-line fix after S-121 (done in this repo).
+
+| Check | Result |
+|---|---|
+| Lint and build | Pass on 8eddb92. |
+| Files match studio-code | Applied every patch in `studio-code/` (S-119, S-120, S-121, S-122, S-124, S-125, plus `readingExtras.ts`) to 56466e2 in a scratch copy: the result equals 8eddb92 in every file except LevelReportOverlay.tsx (S-123, written instructions, no prewritten code) and one import line in TitleScreen.tsx moved two lines down (same code, no effect). |
+| S-123 Level Report buttons | `s90_92_report.py`: 46 of 46 checks pass at 1366 x 768 and 1093 x 614. Next fully on screen after a win, Map and Play again on screen after a loss, Hide report works. Screenshot at 1093 x 614: Next sits in a solid bar at the bottom; the cards scroll above it. |
+| S-119 sounds | Slow blend and Forge tiles: rose r, long o, z; use yoo, z; chose ch, long o, z; rise and prize end in z; base still ends in s; rule and fluze use the oo sound; mume, take, flame, shape, skate, blaze, brave, scale, throne as listed (`s102_soundkeys.py 6 ...`, both sizes). |
+| S-119 hints | New `s119_hint.py`: a wrong tap on make (W3-L1 and W3-L6), cube, rule, rose and fluze says "Look at the silent e, then try again." Soft c, soft g and long vowel hints unchanged. 0 problems at both sizes. |
+| S-119 and S-120 title screen | New `s119_120_title.py`: World 1 and 2 show 5 cards with Boss on Level 5; World 3 shows 6 cards with Boss only on Stormspire Keep ("Boss · All 4"). No card cut off at either size. |
+| S-120 words | `s_boss_compare.py`: the built w3-l6 matches Claude's list word for word, clips and Spanish present, 0 problems. `w3boss_tilekeys.py`: 84 entries, 0 differences. word_check on the whole game with the built boss level read by the planned-level rules: 2,701 words, 0 flags. `check_decodable.py --plan`: 0 flags. |
+| S-120 in play | Stormspire Keep opens at both sizes; the lock bar shows a_e, i_e, o_e and u_e with no overlap; 20 seconds of battle with no page errors. |
+| S-120 benchmark (AI Studio's, read from its log) | 61 words and 23 runes pass 4 of 4 voices; all 136 short vowel swaps miss. Nothing needs a fix prompt. See watch item 3. |
+| S-121 Tap only mode | `s121_check.py` 41 of 41 at both sizes; `s121_speech_unit.mts` 13 of 13; network check with Tap only on: only the game's own address and fonts, no mic text or SAY IT button (PASS); with the default (off): the speech worker health call and SAY IT as before (PASS). |
+| S-122 teacher code | `s122_check.py` 63 of 63 at both sizes; `teacher_code_rule_test.mts` 62 of 62. |
+| S-124 Lab rule | Code matches byte for byte. Golden plans: 2 of 120 moved, both on The Silver Crown (Normal first-try plan 12 to 17 wins of 20; Expert best plan 20 to 17). With the S-124 switch turned off in a scratch copy, 0 of 120 move, so S-124 alone moved them, as planned (W3-L5 is the first built level with battle orders). New golden set saved: `golden_8eddb92.json`. |
+| S-125 speech | `s125_speech.mts`: 0 problems. `mic_eval.mts` on all four mic fixtures (483 marked tries): right 454 to 462, correct readings missed 16 to 9, misreads passed 13 to 12. Exactly what Claude measured on the prewritten code. |
+| S-126 clips | The five new takes (shash, juff, fraf, daf, jaze) are in the sprite and only those five manifest entries changed. Old clips untouched (only 37 header bytes of the sprite differ). `check:audio` here: 1 problem, the old scrape tail (-39.0 dB, limit -40), same as every earlier run. Not heard. |
+| Console | Only the usual errors: speech worker blocked from Claude's computer, and /api/speech/health 404 on the local test server. |
+
+**Ranked problems**
+
+None new. Watch items:
+1. **Mic test page and Tap only mode** (fixed here). Since S-121 the speech object starts in Tap only mode until the game reads its setting. The mic test page does not run the game, so it would have stayed tap only. Fixed in `tools/mic-test/main.ts` (turns Tap only off for the test page only) and rebuilt `mic-test.html` from 8eddb92. Headless check: the page asks the speech worker for its health check, as before.
+2. **The Silver Crown Lab numbers moved** (expected). Fix round 3 tunes with S-124 in place, so nothing is tuned twice.
+3. **Spanish voice fit and v for b in a blend** (low confidence, report only). In AI Studio's benchmark, computer voices saying "vroke" for broke and "vlaze" for blaze missed in Spanish mode, which is meant to accept v for b. Azure heard r or a weak b in that spot. Computer voices only; check with real students before changing anything.
+4. **scrape tail 1 dB over the limit** (unchanged, not audible in practice).
+
+**Headless limits:** no audio heard, no real mic, no speech worker from Claude's computer, and the live GitHub Pages site could not be reached from here. **Mr. Scott by hand:**
+- On the listening page (word-sound-check.html), choose "Changed only", then "Play changed": it plays just the five re-recorded clips (shash, juff, fraf, daf, jaze). Mark any that still sound wrong.
+- On the mic test page (rebuilt from 8eddb92): say peg, bike, jetch and next correctly, then "nest" for next. The first four should pass and "nest" should miss.
+- In Stormspire Keep: tap the s tile in rose and use (z sound); rule says oo, use says yoo.
+- With Settings, Teacher Mode, turn on Tap only mode once: the SAY IT button disappears. Turn it back off.
+
+---
+
 ## Test 62: S-112 and S-113 synced (Studio 56466e2, December 7, 2026, Opus)
 
 Synced: one commit, 56466e2 (S-112 and S-113). **S-123 and S-119 to S-122 are not on GitHub yet**, so they were not tested. If they were built in AI Studio, the sync did not include them.
