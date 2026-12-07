@@ -88,7 +88,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] S-59, S-60, S-61: passed Dec 3, Test 38
   - [x] S-62 (Loadout and Intel on screen) and S-63 (Anchor label): passed Dec 3, Test 40
   - [ ] Mr. Scott plays Stonewatch Pass once on Normal: does the map feel different, and do the troll and Shellback feel fair
-- [ ] Stutter in bonus waves (Test 69, Dec 7, seen on a desktop): Sonnet helper profiling it; then a fix prompt (no visible change first, low graphics setting if needed)
+- [ ] Stutter in bonus waves (Test 69, Dec 7, seen on a desktop): cause found (creature tint redrawn every frame; docs/perf/2026-12-07-bonus-wave-stutter.md). S-138 written and tested (bonus 3 p95 183 ms to 17 ms). Mr. Scott runs S-138 and syncs. Then on a Chromebook: if still choppy, the second-tier fixes (arcs, particles) and a Low graphics setting
 - [ ] Chromebook speed check (when the student Chromebook arrives): play Stonewatch Pass Expert into Wave 6 or 7 and watch for choppy movement or slow word taps; if choppy, try Reduced Motion; if still choppy, Claude writes a Low graphics teacher setting (turns off creature tints and extra effects)
 - [ ] W3-L3 Skyreach Bridge: u_e and e_e, Fire Foam Tower, Rime Hound, Spire Wyvern
   - [x] Claude wrote and checked the word list (Dec 3, 0 flags) and wrote S-64 (code for u_e and e_e) and S-65 (words, clips, level on the borrowed map)

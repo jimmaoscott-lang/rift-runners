@@ -23,6 +23,39 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-138: Stop the bonus-wave stutter (tint each creature picture once)
+
+Status: ready
+Prewritten code: yes (tested on Studio eee5484; folder studio-code/S-138/)
+Goes with: Test 69 problem 2; docs/perf/2026-12-07-bonus-wave-stutter.md
+
+Why: bonus waves stutter on a desktop and will be worse on Chromebooks. The cause is the color tint on frozen or just-hit creatures: the game recolors each picture on every frame. This recolors each picture once and reuses it. Students see the same colors.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-138: make frozen and hit creatures cheaper to draw. Do only this task.
+
+File to change: src/game/CanvasBattleEngine.ts (2 edits only). Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every number, every rule, every other drawing, speech, words, audio, save data and the Balance Lab.
+
+Claude wrote and tested the code. It is in studio-code/S-138/ in jimmaoscott-lang/rift-runners (main branch). Copy it exactly. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+
+1. Apply the 2 edits in studio-code/S-138/CanvasBattleEngine.ts.edits.txt to src/game/CanvasBattleEngine.ts.
+2. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-138: creature tints (frozen, hit, corroded, slowed) are drawn from a cached copy, not ctx.filter every frame; fixes the bonus-wave stutter. Code from studio-code/S-138." Add to Mr. Scott's decisions in BUILD.md: "Drawing speed (Claude, Dec 7, S-138): never set ctx.filter on a per-creature or per-frame draw; tint a sprite once and cache it."
+
+Done when:
+- Lint and build pass.
+- Frozen creatures still turn icy blue, hit creatures still flash bright, corroded ones still look green, slowed ones still look tinted.
+- Mistveil Gorge Expert at 2x speed with Frost Totems and Rails: the bonus waves play smoothly on this computer.
+- Sync now.
+```
+
+CLAUDE TESTS AFTER:
+- CanvasBattleEngine.ts equals eee5484 plus the 2 edits; rerun `tools/studio-tests/perf/` measure scripts on the synced build (bonus 3 p95 near 17 ms unthrottled).
+
+---
+
 ## S-137: Mistveil Gorge waves and balance (Mist Stalkers and Avalanche Rams join the fight)
 
 Status: built and synced (Studio eee5484, Dec 7); files equal studio-code exactly; Mr. Scott played it
