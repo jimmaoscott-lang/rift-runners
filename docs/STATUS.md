@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 6, 2026 (night): nine prompts are waiting with prewritten, tested code; Test 61 (Mr. Scott's mic test) done. Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 7, 2026: nine prompts are waiting with prewritten, tested code; Test 61 (Mr. Scott's mic test) done. Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -9,6 +9,7 @@ Updated December 6, 2026 (night): nine prompts are waiting with prewritten, test
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 7: Azure limits checked. The Free plan allows 1 speech check at a time and cannot be raised; Standard allows 100 at a time (about $1.30 an audio hour with pronunciation scoring, roughly $18 to $20 a month for a class). A full class in speak mode needs Standard. Details in DESIGN.md.
 - Dec 6 (night, Test 61): Mr. Scott's real mic test on 82d82d1 (294 tries). The game was wrong on 32 marked tries. Fixable speech causes: first sound clipped (peg, bike, vodge), tch scored low while Azure's own guess was right (jetch, 5 tries), ng after short e heard as n (veng), and no check on the k in x ("nest" passed for next). Fix S-125 written with prewritten code. 11 of the 32 were test page only (Azure busy, tap-only words). Azure said "too many requests" for over a minute at about 5 tries a minute: check before a full class uses speak mode.
 - Dec 6 (late): Mr. Scott decided Claude prewrites and tests logic and data code, stores it in `studio-code/` in this repo, and AI Studio copies it when a prompt says so. AI Studio keeps everything a student sees. Rules: `studio-code/README.md`.
 - Dec 6 (Test 60): the Level Report (S-90 to S-92) passed. One problem: after a win at 1093 x 614 the Next button is below the screen (fix S-123). S-111 passed with the same Power Plan numbers. New golden plan set saved for 82d82d1 (120 plans).

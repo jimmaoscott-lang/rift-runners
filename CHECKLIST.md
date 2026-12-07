@@ -199,7 +199,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] grong on the mic test page (Mr. Scott, Dec 6): passed 4 of 5 read right. No change
 - [x] Mr. Scott's mic test of 82d82d1 (Dec 6, 294 tries): Claude found every wrong call and its cause (Test 61)
 - [ ] S-125 (speech fixes: first sound limit 45, tch own sound, x needs its k, veng and freng tap only): prewritten and tested; Mr. Scott runs it any time; Claude tests after sync; then Mr. Scott says peg, bike, jetch, next and "nest" on the rebuilt mic test page
-- [ ] Azure busy (429) for over a minute at about 5 tries a minute (Test 61 problem 5): check the Azure plan and its limits before a full class uses speak mode (Opus or Sonnet session with whoever set up Azure)
+- [x] Azure busy (429) for over a minute at about 5 tries a minute (Test 61 problem 5): check the Azure plan and its limits before a full class uses speak mode (Opus or Sonnet session with whoever set up Azure)
+  - Found Dec 7: the Free (F0) plan allows 1 speech check at a time, and Microsoft does not let that be raised. Standard (S0) allows 100 at a time. Notes: DESIGN.md (Speech checker, Azure limits)
+- [ ] Before a full class uses speak mode: Mr. Scott decides whether to move the Speech resource (reading-fluency-speech, East US) to Standard S0 with a budget alert, and whether the district pays. Until then, plan on speak mode for one or two students at a time
 - [ ] Mr. Scott on the mic test page: 5 correct tries each of jut, jab, jog, chop, shut and shop, plus 2 vowel misreads of each, so Claude can decide the vowel-after-j rule (Test 61 problem 6)
 - [ ] Watch (Test 61): grip (g swallowed into r, 50), moth (th heard as t, 49), chib, chot, thab, one try each
 - [ ] Watch: grong. If students read it right and miss often, attach a mic test download and Claude checks the Azure numbers or makes it tap only

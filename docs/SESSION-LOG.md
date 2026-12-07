@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Opus): Azure speech check limits
+
+- Mr. Scott ran this session. He asked for the current limits on the Azure speech check after Test 61's busy answers.
+- Found (Microsoft's quotas page, through search; the page itself could not be opened from Claude's computer): Free F0 allows 1 real-time speech check at a time and cannot be raised. Standard S0 allows 100 at a time and can be raised. Third-party price lists give about $1.00 an audio hour plus about $0.30 for pronunciation assessment.
+- Recorded in DESIGN.md (Azure limits), CHECKLIST (item checked, new decision item for Mr. Scott), STATUS.
+- Not done: prices not confirmed on Microsoft's own page; Test 61's exact cause (overlap or used-up free hours) not confirmed. The Azure portal's Metrics page shows which.
+
+---
+
 ## December 6, 2026 (Opus): Test 61, Mr. Scott's mic test on 82d82d1; S-125 written
 
 - Mr. Scott ran this session. He attached his mic test download from the rebuilt page (294 tries on 82d82d1, many blends) and said the older-build tries in the file are mostly fixed already.
