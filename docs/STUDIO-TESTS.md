@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 69: Mr. Scott and his son play Mistveil Gorge on Expert (Studio eee5484, December 7, 2026, Opus)
+
+Synced: one commit, eee5484, holds S-134, S-136 and S-137. Every changed file equals what Claude tested (camo.ts, level1.ts, sim.ts, bot.ts, CanvasBattleEngine.ts, sprites.ts, intel.ts, ellSpanish.ts, BattleHUD.tsx, testPlans.ts). Not yet tested in headless Chrome by Claude.
+
+**What the players found (two screenshots, Builder Mode on, 2x speed):**
+- Mr. Scott lost Expert twice and felt it was "pretty close to where I want it". Nothing felt unfair.
+- His son won on his second try with three Rail Turrets, a Sentinel Lens and a Frost Totem. Mr. Scott then copied it (three Rails upgraded as fast as possible) and won with no Anchor lost. A second layout (Archer, two Frost, Tesla, Acid, two Rails, a Lens) also won with very little loss.
+- The game started to stutter in the bonus waves on a desktop PC.
+
+**Ranked problems**
+
+1. **Rank 2: a three-Rail plan wins Expert with no Anchor lost.** The robot's best plans held about 85% Anchor at this health (the ramp target is 78.5), so people play the Rail better than the robot does. The Rail has been the easy answer since World 3 (Tests 44 to 50, field limit 3 since S-79) and in the Power Plan World 4 runs. Fix in fix round 4, first item, for every level where the Rail is in the tower list (World 3 on). Sure about the result (two players, same answer); medium sure about the cause (Rail damage for its price, or the robot's Rail play).
+2. **Rank 2: stutter in bonus waves.** Seen on a desktop, so a school Chromebook will be worse. A Sonnet helper is profiling it now (frame times, 4x and 6x slower CPU, what grows during bonus waves). Sure it happens; cause unknown yet.
+3. **Watch: the Sentinel Lens shows "Total 0" kills.** Its arrows are weak (6 damage) and its job is the ring, so 0 kills can be honest. Check in the Level Report whether Rail kills on Stalkers should credit the Lens later.
+
+**Headless limits:** Claude has not played eee5484 in headless Chrome yet. That full test (both sizes, Wave 2 scout, the ring) is the level's close-out step.
+
+---
+
 ## Test 68: S-130 and S-131 synced (Studio 08c2f1a, December 7, 2026, Opus)
 
 Synced: one commit, 08c2f1a, holds both prompts.
