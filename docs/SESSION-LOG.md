@@ -4,6 +4,13 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026: Test 61, S-112 and S-113 copy check
+
+- Mr. Scott ran this session (same chat as the Dec 6 late entry). He synced S-112 and S-113 (Studio 56466e2). Claude pulled the Studio read only and compared the six code files with studio-code: identical. Marked S-112 and S-113 tested and S-124 ready. Gave him the remaining run order: S-123, S-119, S-120 (Sync now), S-121, S-122, S-124.
+- Not done: lint, build and browser runs were not repeated on 56466e2 (same code as tested Dec 6).
+
+---
+
 ## December 6, 2026 (late): Six jobs handed out by model; prewritten code arrangement
 
 - Mr. Scott ran this session. He was out of AI Studio time and asked what could be made ready, then asked Claude to hand the work to the right models and do it all.

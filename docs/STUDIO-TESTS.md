@@ -4,6 +4,22 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 61: S-112 and S-113 synced; copy check passed (December 7, 2026)
+
+Studio 56466e2 (one commit on top of 82d82d1). This was the first run of the prewritten code arrangement.
+
+**Verdict: passed.** AI Studio copied the code exactly.
+
+- The commit changes eight files: `powerPlanPool.ts` and `keepAwake.ts` (new), `labTypes.ts`, `labWorker.ts`, `PowerPlanPanel.tsx`, `BalanceLabScreen.tsx`, `BUILD.md` and `docs/SESSION-LOG.md`. No game, level, word or speech file changed, and `sim.ts` is untouched.
+- All six code files are the same, byte for byte, as the copies in `studio-code/S-112/` and `studio-code/S-113/`. Those exact files were tested on Dec 6 on the same base commit: Power Plan results identical to the single-worker code at pool sizes 1, 2 and 4, about 1.7 to 2.5 times faster on 4 cores, Stop and Resume, keep awake, the save warning, and 0 golden plans moved.
+- S-124 recheck: `sim.ts` still has `runPreWaveReading` and the `this.hpRng = createRng(...)` line, and `src/balance/readingExtras.ts` does not exist yet. S-124 is ready.
+
+**Not done:** lint, build and the browser runs were not repeated on 56466e2, because the code is identical to what was tested. Not tested by anyone yet: a real laptop screen staying on during a long run.
+
+**Mr. Scott checks by hand:** run one Tune to ramp on W8-L1 Hard on the live play link. It should show "Using N cores", give health 0.448 and Lab 100 / 85.1, and finish faster than before. Tell Claude roughly how long it took.
+
+---
+
 ## Test 60: S-90 to S-92 tested (Level Report), S-111 checked, new golden plans (December 6, 2026, Sonnet)
 
 Studio 82d82d1 (the Level Report is in 0b59a4f and dccbb86; S-111 is 82d82d1, last tested commit 1ebcb62). Lint and build were done on the Studio folder before this test. Read only; nothing in the Studio was changed. Played the built `dist` served under `/rift-runners-studio/` in headless Chrome at 1366 x 768 and 1093 x 614 (a Chromebook at 125% zoom). Headless Chrome cannot hear audio, use a real mic or reach the speech worker, so nothing below says anything about sound.

@@ -23,7 +23,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [ ] Lab speed (Fable review 2, checked in Test 54): same numbers, faster Lab. Do before fix round 3
   - [x] Batch A: S-108, S-109, S-110 synced (Studio 9e5f352); Claude reran the same-numbers checks, all identical (Test 57, Dec 6)
   - [x] S-111 synced (Studio 82d82d1) and passed (Test 60, Dec 6)
-  - [ ] Batch B: Mr. Scott runs S-112 and S-113 (prewritten code in studio-code/, tested Dec 6) and syncs; Claude checks the synced files against studio-code; Mr. Scott times one Tune to ramp on his computer
+  - [x] Batch B: S-112 and S-113 synced (Studio 56466e2); files match studio-code exactly (Test 61, Dec 7)
+  - [ ] Mr. Scott times one Tune to ramp (W8-L1 Hard) on his computer
 
 - [x] Wave redesign (Opus): done Dec 2 (S-46 to S-51). start from docs/balance-sweeps/2026-12-02-full-run-after-S-43.md. One level at a time; Claude tests each wave list on the Lab robot (8 rolls) before writing its prompt. Each level gets its own list for that one difficulty, so its other difficulties do not move.
   - [x] S-46 (a level can have its own wave list for one difficulty) and S-47 (W1-L4 Hard waves, 0.66): passed Dec 2
@@ -188,7 +189,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Scout report question (Mr. Scott, Dec 6): one question, type rotates by world (W5 detail, W6 sequence, W7 cause and effect, W8 inference). Pays crystals as word-equivalents, never changes the battle
 - [x] Opus: word plan for W3-L4 to W8-L5 (Dec 6): docs/WORD-PLAN.md and docs/word-plan.json. Every pool 0 flags in check_decodable.py --plan and word_check.py. Includes heart words and verb and noun banks per world
 - [x] Balance Lab rule for battle orders, Seals and scout reports decided and tested on scratch (Opus, Dec 6, docs/LAB-READING-EXTRAS.md): order 1.5 word reads, scout report 2 to 3 plus a 1 word question, Seal 5 to 10
-- [ ] Mr. Scott runs S-124 (prewritten code) after S-112 and S-113 are synced and tested, and before fix round 3
+- [ ] Mr. Scott runs S-124 (prewritten code; ready since Dec 7) before fix round 3
 - [x] Reading cards between waves start at 3 a level in World 3 and ramp up: World 4: 4, World 5: 5, Worlds 6 to 8 every gap (Mr. Scott, Dec 6); S-124 retested with this schedule
 - [x] Sonnet: W3-L4 word-list prompt from docs/WORD-PLAN.md (Dec 6): S-101 (rules, speech, Spanish for the new endings) and S-102 (words, clips, level), list checked by tools/studio-tests/w3l4_list.py
 - [x] Mr. Scott runs S-101 (any time), then S-102 once the Power Plan allows new levels; a Sonnet chat tests both (both run Dec 6; Opus tested them in Test 51: passed, three follow-ups)
