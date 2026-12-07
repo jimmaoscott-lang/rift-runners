@@ -1,6 +1,6 @@
 # World 3 Art List (the art bank)
 
-Written December 7, 2026 (Claude, Sonnet). Serves the art bank in `docs/LEVEL-WORKFLOW.md`. Checked against the Studio build 8eddb92 (`src/game/sprites.ts`, `src/assets/images/`, `CanvasBattleEngine.ts`, `BUILD.md`) and the planned data in `src/balance/planned/`.
+Written December 7, 2026 (Claude). Serves the art bank in `docs/LEVEL-WORKFLOW.md`. Checked against the Studio build 8eddb92 (`src/game/sprites.ts`, `src/assets/images/`, `CanvasBattleEngine.ts`, `BUILD.md`) and the planned data in `src/balance/planned/`.
 
 This list covers every picture still needed to finish World 3 Levels 4, 5 and 6: nine sprites (three towers, six creatures), three optional scenery plates, and three maps that must wait for Claude's level briefs.
 
