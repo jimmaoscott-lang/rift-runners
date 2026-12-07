@@ -1,0 +1,460 @@
+diff -ruN '--exclude=node_modules' '--exclude=verify' /tmp/claude-0/s/054731097176/scratchpad/b134/src/balance/testPlans.ts /tmp/claude-0/s/054731097176/scratchpad/v134/src/balance/testPlans.ts
+--- /tmp/claude-0/s/054731097176/scratchpad/b134/src/balance/testPlans.ts	2026-12-07 20:37:11.000000000 +0000
++++ /tmp/claude-0/s/054731097176/scratchpad/v134/src/balance/testPlans.ts	2026-12-07 21:23:57.011318823 +0000
+@@ -66,6 +66,7 @@
+   gravity: 'a',
+   acid: 'a',
+   foam: 'a',
++  lens: 'b',
+ };
+ 
+ const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail'];
+diff -ruN '--exclude=node_modules' '--exclude=verify' /tmp/claude-0/s/054731097176/scratchpad/b134/src/components/BattleHUD.tsx /tmp/claude-0/s/054731097176/scratchpad/v134/src/components/BattleHUD.tsx
+--- /tmp/claude-0/s/054731097176/scratchpad/b134/src/components/BattleHUD.tsx	2026-12-07 20:37:11.000000000 +0000
++++ /tmp/claude-0/s/054731097176/scratchpad/v134/src/components/BattleHUD.tsx	2026-12-07 21:23:57.011187117 +0000
+@@ -862,7 +862,7 @@
+             </button>
+           </div>
+ 
+-          {['archer', 'ember', 'tesla', 'rail', 'acid', 'foam'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff -ruN '--exclude=node_modules' '--exclude=verify' /tmp/claude-0/s/054731097176/scratchpad/b134/src/data/ellSpanish.ts /tmp/claude-0/s/054731097176/scratchpad/v134/src/data/ellSpanish.ts
+--- /tmp/claude-0/s/054731097176/scratchpad/b134/src/data/ellSpanish.ts	2026-12-07 20:37:11.000000000 +0000
++++ /tmp/claude-0/s/054731097176/scratchpad/v134/src/data/ellSpanish.ts	2026-12-07 21:23:57.011033953 +0000
+@@ -791,6 +791,20 @@
+       },
+     },
+   },
++  lens: {
++    nameEs: 'Lente Centinela',
++    descEs: 'Dispara flechas constantes. El círculo a su alrededor muestra a las criaturas escondidas, así que todas las torres les pueden disparar mientras estén dentro.',
++    spec: {
++      a: {
++        nameEs: 'Lente Faro',
++        descEs: 'Un círculo mucho más grande muestra a las criaturas escondidas desde lejos.',
++      },
++      b: {
++        nameEs: 'Lente Cazador',
++        descEs: 'Disparos lentos y fuertes que van primero por las criaturas escondidas.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff -ruN '--exclude=node_modules' '--exclude=verify' /tmp/claude-0/s/054731097176/scratchpad/b134/src/data/intel.ts /tmp/claude-0/s/054731097176/scratchpad/v134/src/data/intel.ts
+--- /tmp/claude-0/s/054731097176/scratchpad/b134/src/data/intel.ts	2026-12-07 20:37:11.000000000 +0000
++++ /tmp/claude-0/s/054731097176/scratchpad/v134/src/data/intel.ts	2026-12-07 21:23:57.010862894 +0000
+@@ -150,6 +150,26 @@
+     esBeats:
+       'Los Archers, las Tesla Spires y las Rail Turrets pueden darle en el aire, así que combínalos con tus cristales.',
+   },
++  miststalker: {
++    id: 'miststalker',
++    does: 'The Mist Stalker hides in the fog. No tower can aim at it unless it walks inside the ring of a Sentinel Lens.',
++    beats:
++      'Build a Sentinel Lens beside the road. While the Stalker is inside the ring, every tower can shoot it.',
++    esDoes:
++      'El Mist Stalker se esconde en la niebla. Ninguna torre puede apuntarle a menos que entre al círculo de un Sentinel Lens.',
++    esBeats:
++      'Construye un Sentinel Lens junto al camino. Mientras el Stalker esté dentro del círculo, todas las torres le pueden disparar.',
++  },
++  avalancheram: {
++    id: 'avalancheram',
++    does: 'The Avalanche Ram charges down the gorge with a thick stone hide. Frost and gravity barely slow it.',
++    beats:
++      'Acid melts its hide so every tower hits at full power. A Rail Turret punches right through it.',
++    esDoes:
++      'El Avalanche Ram baja corriendo por el desfiladero con una piel gruesa de piedra. El hielo y la gravedad casi no lo frenan.',
++    esBeats:
++      'El ácido derrite su piel para que todas las torres le hagan daño completo. Una Rail Turret la atraviesa.',
++  },
+ };
+ 
+ export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+diff -ruN '--exclude=node_modules' '--exclude=verify' /tmp/claude-0/s/054731097176/scratchpad/b134/src/data/level1.ts /tmp/claude-0/s/054731097176/scratchpad/v134/src/data/level1.ts
+--- /tmp/claude-0/s/054731097176/scratchpad/b134/src/data/level1.ts	2026-12-07 20:37:11.000000000 +0000
++++ /tmp/claude-0/s/054731097176/scratchpad/v134/src/data/level1.ts	2026-12-07 21:23:57.010009508 +0000
+@@ -120,7 +120,8 @@
+   | 'rail'
+   | 'gravity'
+   | 'acid'
+-  | 'foam';
++  | 'foam'
++  | 'lens';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -132,6 +133,8 @@
+   up: [number, number];
+   respawn?: number;
+   regen?: number;
++  // S-134: Sentinel Lens. Its attack range is also its camo detection ring.
++  detects?: boolean;
+   levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+   spec: {
+     a: DefenderSpec;
+@@ -156,7 +159,9 @@
+   | 'cragtroll'
+   | 'shellback'
+   | 'rimehound'
+-  | 'wyvern';
++  | 'wyvern'
++  | 'miststalker'
++  | 'avalancheram';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -168,6 +173,8 @@
+   hit: number;
+   size: number;
+   flying?: boolean;
++  // S-134: camo creatures can only be targeted inside a Sentinel Lens ring (see src/game/camo.ts).
++  camo?: boolean;
+   isBoss?: boolean;
+   frostproof?: boolean;
+   slowResist?: number;
+@@ -1168,6 +1175,37 @@
+       },
+     },
+   },
++  lens: {
++    id: 'lens',
++    name: 'Sentinel Lens',
++    shortName: 'Sentinel',
++    desc: 'Fires steady arrows. The ring around it shows hidden creatures, so every tower can shoot them while they are inside it.',
++    kind: 'tower',
++    cost: 90,
++    up: [60, 95],
++    detects: true,
++    levels: [
++      { dmg: 6, range: 8.0, rate: 1.0 },
++      { dmg: 8.64, range: 8.0, rate: 1.0 },
++      { dmg: 12, range: 8.0, rate: 1.0 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Beacon Lens',
++        desc: 'A much bigger ring shows hidden creatures from far away.',
++        cost: 150,
++        stats: { dmg: 12, range: 10.5, rate: 1.0 },
++      },
++      b: {
++        id: 'b',
++        name: 'Hunter Lens',
++        desc: 'Slow, heavy shots that go for hidden creatures first.',
++        cost: 150,
++        stats: { dmg: 40, range: 10.0, rate: 0.8 },
++      },
++    },
++  },
+ };
+ 
+ export const DEFENDER_ORDER: DefenderType[] = ['archer', 'spike', 'golem', 'frost'];
+@@ -1182,6 +1220,7 @@
+   'gravity',
+   'acid',
+   'foam',
++  'lens',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -1397,6 +1436,30 @@
+     armor: 0.3,
+     gravityResist: 0.6,
+   },
++  miststalker: {
++    id: 'miststalker',
++    name: 'Mist Stalker',
++    hp: 120,
++    speed: 1.5,
++    anchor: 2,
++    shards: 5,
++    hit: 10,
++    size: 1.0,
++    camo: true,
++  },
++  avalancheram: {
++    id: 'avalancheram',
++    name: 'Avalanche Ram',
++    hp: 230,
++    speed: 1.9,
++    anchor: 3,
++    shards: 7,
++    hit: 18,
++    size: 1.0,
++    armor: 0.45,
++    slowResist: 0.5,
++    gravityResist: 0.8,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+@@ -5354,6 +5417,7 @@
+   ...W3_LEVEL3,
+   id: 'w3-l4',
+   num: 4,
++  defenders: [...W3_LEVEL3.defenders, 'lens'],
+   name: 'Mistveil Gorge',
+   headline: 'Hold Mistveil Gorge',
+   description:
+diff -ruN '--exclude=node_modules' '--exclude=verify' /tmp/claude-0/s/054731097176/scratchpad/b134/src/game/CanvasBattleEngine.ts /tmp/claude-0/s/054731097176/scratchpad/v134/src/game/CanvasBattleEngine.ts
+--- /tmp/claude-0/s/054731097176/scratchpad/b134/src/game/CanvasBattleEngine.ts	2026-12-07 20:37:11.000000000 +0000
++++ /tmp/claude-0/s/054731097176/scratchpad/v134/src/game/CanvasBattleEngine.ts	2026-12-07 21:23:57.007310552 +0000
+@@ -27,6 +27,7 @@
+ import { DEFENDER_FIELD_LIMITS, TRAIL_MIN_PROGRESS } from '../balance/sim';
+ import { TutorialBattlefieldTarget } from '../data/tutorial';
+ import { GameSpriteBank, loadGameSprites, SpriteKey } from './sprites';
++import { isTargetable, LensRing } from './camo';
+ 
+ export type CameraPreset = 'tactical' | 'action' | 'rift' | 'camp';
+ 
+@@ -551,6 +552,7 @@
+   // Scale conversion: 1 world unit in level1.ts stats -> 26px in 1600x900 map space
+   // Keeps Level 1 towers focused on their local curve and Level 3 / Sharpshooter genuinely tactical.
+   private readonly RANGE_UNIT_PX = 26;
++  private lensRings: LensRing[] = [];
+ 
+   constructor(
+     container: HTMLElement,
+@@ -1836,6 +1838,21 @@
+     return { ...cfg.levels[Math.min(def.level - 1, cfg.levels.length - 1)] };
+   }
+ 
++  // S-134 camo rule. Detection rings of every Sentinel Lens on the map (a Lens ring = its current attack range).
++  private getLensRings(): LensRing[] {
++    const rings: LensRing[] = [];
++    for (const d of this.defenders) {
++      if (!DEFENDERS[d.type].detects) continue;
++      rings.push({ x: d.pad.x, y: d.pad.y, r: (this.getDefenderStats(d).range || 8) * this.RANGE_UNIT_PX });
++    }
++    return rings;
++  }
++
++  // Use this at EVERY place a defender picks a target. Area effects (splash, auras, pools, trail defenders) do not call it.
++  private canTarget(cr: CreatureRuntime): boolean {
++    return isTargetable(CREATURES[cr.type].camo, cr.x, cr.y, this.lensRings);
++  }
++
+   private sortTargetsByPriority(
+     candidates: CreatureRuntime[],
+     mode: TargetPriority,
+@@ -3059,22 +3076,28 @@
+ 
+     // Update defenders
+     const rateBoost = this.rallyTimer > 0 ? 2 : 1;
++    this.lensRings = this.getLensRings();
+     for (const def of this.defenders) {
+       def.pulsePhase += dt * 3;
+       if (def.recoil > 0) def.recoil = Math.max(0, def.recoil - dt * 2.6);
+ 
+       const st = this.getDefenderStats(def);
+ 
+-      if (def.type === 'archer') {
++      if (def.type === 'archer' || def.type === 'lens') {
+         def.cd -= dt * rateBoost;
+         if (def.cd <= 0) {
+           const rangePx = (st.range || 6.8) * this.RANGE_UNIT_PX;
+           const inRange = this.sortTargetsByPriority(
+             this.creatures.filter(
+-              (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++              (cr) =>
++                cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+             ),
+             def.targetMode
+           );
++          // Hunter Lens: camo creatures first (stable sort keeps the chosen priority inside each group)
++          if (def.type === 'lens' && def.spec === 'b') {
++            inRange.sort((a, b) => Number(!!CREATURES[b.type].camo) - Number(!!CREATURES[a.type].camo));
++          }
+           const maxShots = st.multi || 1;
+           const targets = inRange.slice(0, maxShots);
+           if (targets.length > 0) {
+@@ -3109,7 +3132,8 @@
+           const rangePx = (st.range || 6.6) * this.RANGE_UNIT_PX;
+           const inRange = this.sortTargetsByPriority(
+             this.creatures.filter(
+-              (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++              (cr) =>
++                cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+             ),
+             def.targetMode
+           );
+@@ -3149,6 +3173,7 @@
+             this.creatures.filter(
+               (cr) =>
+                 cr.alive &&
++                this.canTarget(cr) &&
+                 !CREATURES[cr.type].flying &&
+                 Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+             ),
+@@ -3194,6 +3219,7 @@
+             this.creatures.filter(
+               (cr) =>
+                 cr.alive &&
++                this.canTarget(cr) &&
+                 !CREATURES[cr.type].flying &&
+                 Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+             ),
+@@ -3250,6 +3276,7 @@
+               const existing = this.creatures.find(
+                 (cr) =>
+                   cr.alive &&
++                  this.canTarget(cr) &&
+                   cr.id === def.beamTargetId &&
+                   Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+               );
+@@ -3258,7 +3285,8 @@
+             if (!target) {
+               const inRange = this.sortTargetsByPriority(
+                 this.creatures.filter(
+-                  (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++                  (cr) =>
++                    cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+                 ),
+                 def.targetMode
+               );
+@@ -3316,7 +3344,8 @@
+             // Chain Lightning mode (hits primary target and arcs across nearby enemies, ground & air)
+             const inRange = this.sortTargetsByPriority(
+               this.creatures.filter(
+-                (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++                (cr) =>
++                  cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+               ),
+               def.targetMode
+             );
+@@ -3336,7 +3365,7 @@
+                 let nextTarget: CreatureRuntime | null = null;
+                 let bestDist = chainRangePx;
+                 for (const cand of this.creatures) {
+-                  if (!cand.alive || struckIds.has(cand.id)) continue;
++                  if (!cand.alive || struckIds.has(cand.id) || !this.canTarget(cand)) continue;
+                   const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                   if (d <= bestDist) {
+                     bestDist = d;
+@@ -3406,7 +3435,8 @@
+           const rangePx = (st.range || 8.6) * this.RANGE_UNIT_PX;
+           const inRange = this.sortTargetsByPriority(
+             this.creatures.filter(
+-              (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++              (cr) =>
++                cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+             ),
+             def.targetMode,
+             true
+@@ -4667,6 +4697,19 @@
+     const wantKind = this.buildSel ? DEFENDERS[this.buildSel].kind : null;
+     const pulse = 0.5 + 0.5 * Math.sin(this.clock * 4.5);
+ 
++    // S-134 look: AI Studio may restyle. Faint detection ring around every placed Sentinel Lens.
++    for (const d of this.defenders) {
++      if (!DEFENDERS[d.type].detects || d === this.selectedDef) continue;
++      ctx.save();
++      ctx.strokeStyle = 'rgba(103, 232, 249, 0.28)';
++      ctx.lineWidth = 2;
++      ctx.setLineDash([6, 10]);
++      ctx.beginPath();
++      ctx.arc(d.pad.x, d.pad.y, (this.getDefenderStats(d).range || 8) * this.RANGE_UNIT_PX, 0, Math.PI * 2);
++      ctx.stroke();
++      ctx.restore();
++    }
++
+     // Draw range circle for hovered pad while placing, or selected placed defender
+     if (this.selectedDef) {
+       const st = this.getDefenderStats(this.selectedDef);
+@@ -4742,7 +4785,7 @@
+       if (ghostSprite) {
+         const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity';
+         const targetH =
+-          this.buildSel === 'archer'
++          this.buildSel === 'archer' || this.buildSel === 'lens'
+             ? 106
+             : this.buildSel === 'rail'
+             ? 104
+@@ -5060,7 +5103,7 @@
+     const idleBob = def.type === 'golem' ? Math.sin(def.pulsePhase) * 2 : 0;
+ 
+     const targetH =
+-      def.type === 'archer'
++      def.type === 'archer' || def.type === 'lens'
+         ? 106
+         : def.type === 'rail'
+         ? 104
+@@ -5183,6 +5226,8 @@
+ 
+     ctx.save();
+     ctx.translate(cr.x, cr.y);
++    // S-134 look: AI Studio may restyle. Hidden (camo) creatures outside every Lens ring are drawn faint.
++    if (!this.canTarget(cr)) ctx.globalAlpha = 0.35;
+ 
+     const facingLeft = cr.vx < -0.05;
+     const isFrozen = cr.freezeTimer > 0;
+diff -ruN '--exclude=node_modules' '--exclude=verify' /tmp/claude-0/s/054731097176/scratchpad/b134/src/game/camo.ts /tmp/claude-0/s/054731097176/scratchpad/v134/src/game/camo.ts
+--- /tmp/claude-0/s/054731097176/scratchpad/b134/src/game/camo.ts	1970-01-01 00:00:00.000000000 +0000
++++ /tmp/claude-0/s/054731097176/scratchpad/v134/src/game/camo.ts	2026-12-07 21:23:56.975363119 +0000
+@@ -0,0 +1,23 @@
++// S-134: Camo rule. ONE helper decides whether a creature may be TARGETED.
++// A camo creature can be picked as a target only while it is inside the detection ring
++// (the current attack range) of at least one Sentinel Lens on the map.
++// Area effects that do not pick a target (splash, auras, pools, trail defenders) ignore this rule.
++
++export interface LensRing {
++  x: number;
++  y: number;
++  r: number;
++}
++
++export function isTargetable(
++  isCamo: boolean | undefined,
++  x: number,
++  y: number,
++  rings: readonly LensRing[]
++): boolean {
++  if (!isCamo) return true;
++  for (const ring of rings) {
++    if (Math.hypot(x - ring.x, y - ring.y) <= ring.r) return true;
++  }
++  return false;
++}
+diff -ruN '--exclude=node_modules' '--exclude=verify' /tmp/claude-0/s/054731097176/scratchpad/b134/src/game/sprites.ts /tmp/claude-0/s/054731097176/scratchpad/v134/src/game/sprites.ts
+--- /tmp/claude-0/s/054731097176/scratchpad/b134/src/game/sprites.ts	2026-12-07 20:37:11.000000000 +0000
++++ /tmp/claude-0/s/054731097176/scratchpad/v134/src/game/sprites.ts	2026-12-07 21:23:57.010716607 +0000
+@@ -12,6 +12,7 @@
+   | 'gravity'
+   | 'acid'
+   | 'foam'
++  | 'lens'
+   | 'thornback'
+   | 'wisp'
+   | 'bramble'
+@@ -29,6 +30,8 @@
+   | 'shellback'
+   | 'rimehound'
+   | 'wyvern'
++  | 'miststalker'
++  | 'avalancheram'
+   | 'warden';
+ 
+ export interface SpriteAsset {
+@@ -77,6 +80,7 @@
+   gravity: '/src/assets/images/sprite_gravity_snare_1795713153066.jpg',
+   acid: '/src/assets/images/sprite_acid_sprayer_1796266374674.jpg',
+   foam: '/src/assets/images/sprite_rift_crystal_launcher_1796407869317.jpg',
++  lens: '/src/assets/images/sprite_sentinel_lens_1796656766483.jpg',
+   thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+   wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+   bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',
+@@ -94,6 +98,8 @@
+   shellback: '/src/assets/images/sprite_granite_shellback_1796267020985.jpg',
+   rimehound: '/src/assets/images/sprite_rime_hound_1796328151556.jpg',
+   wyvern: '/src/assets/images/sprite_spire_wyvern_1796328151220.jpg',
++  miststalker: '/src/assets/images/sprite_mist_stalker_1796657011789.jpg',
++  avalancheram: '/src/assets/images/sprite_avalanche_ram_1796657260204.jpg',
+   warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+ };
+ 

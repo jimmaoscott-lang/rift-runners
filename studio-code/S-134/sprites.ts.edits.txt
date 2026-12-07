@@ -1,0 +1,41 @@
+===== EDIT 1 of 4 (SpriteKey union) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'foam'
+  | 'thornback'
+----- REPLACE it with this exact text -----
+  | 'foam'
+  | 'lens'
+  | 'thornback'
+----- END EDIT -----
+
+===== EDIT 2 of 4 (SpriteKey creatures) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'wyvern'
+  | 'warden';
+----- REPLACE it with this exact text -----
+  | 'wyvern'
+  | 'miststalker'
+  | 'avalancheram'
+  | 'warden';
+----- END EDIT -----
+
+===== EDIT 3 of 4 (SPRITE_URLS lens) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  foam: '/src/assets/images/sprite_rift_crystal_launcher_1796407869317.jpg',
+
+----- REPLACE it with this exact text -----
+  foam: '/src/assets/images/sprite_rift_crystal_launcher_1796407869317.jpg',
+  lens: '/src/assets/images/sprite_sentinel_lens_1796656766483.jpg',
+
+----- END EDIT -----
+
+===== EDIT 4 of 4 (SPRITE_URLS creatures) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  wyvern: '/src/assets/images/sprite_spire_wyvern_1796328151220.jpg',
+
+----- REPLACE it with this exact text -----
+  wyvern: '/src/assets/images/sprite_spire_wyvern_1796328151220.jpg',
+  miststalker: '/src/assets/images/sprite_mist_stalker_1796657011789.jpg',
+  avalancheram: '/src/assets/images/sprite_avalanche_ram_1796657260204.jpg',
+
+----- END EDIT -----

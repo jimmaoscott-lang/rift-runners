@@ -1,0 +1,15 @@
+EDITS FOR src/balance/testPlans.ts  (1 edit)
+The test plan table needs a key for every defender, so adding the Lens needs this one line or lint fails.
+
+
+===== EDIT 1 of 1 (SPEC record needs a key for every DefenderType) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  acid: 'a',
+  foam: 'a',
+};
+----- REPLACE it with this exact text -----
+  acid: 'a',
+  foam: 'a',
+  lens: 'b',
+};
+----- END EDIT -----

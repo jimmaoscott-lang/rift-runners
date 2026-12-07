@@ -1,0 +1,261 @@
+===== EDIT 1 of 17 (import camo helper) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { GameSpriteBank, loadGameSprites, SpriteKey } from './sprites';
+----- REPLACE it with this exact text -----
+import { GameSpriteBank, loadGameSprites, SpriteKey } from './sprites';
+import { isTargetable, LensRing } from './camo';
+----- END EDIT -----
+
+===== EDIT 2 of 17 (camo helper methods) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private sortTargetsByPriority(
+    candidates: CreatureRuntime[],
+----- REPLACE it with this exact text -----
+  // S-134 camo rule. Detection rings of every Sentinel Lens on the map (a Lens ring = its current attack range).
+  private getLensRings(): LensRing[] {
+    const rings: LensRing[] = [];
+    for (const d of this.defenders) {
+      if (!DEFENDERS[d.type].detects) continue;
+      rings.push({ x: d.pad.x, y: d.pad.y, r: (this.getDefenderStats(d).range || 8) * this.RANGE_UNIT_PX });
+    }
+    return rings;
+  }
+
+  // Use this at EVERY place a defender picks a target. Area effects (splash, auras, pools, trail defenders) do not call it.
+  private canTarget(cr: CreatureRuntime): boolean {
+    return isTargetable(CREATURES[cr.type].camo, cr.x, cr.y, this.lensRings);
+  }
+
+  private sortTargetsByPriority(
+    candidates: CreatureRuntime[],
+----- END EDIT -----
+
+===== EDIT 3 of 17 (lensRings field) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private readonly RANGE_UNIT_PX = 26;
+
+----- REPLACE it with this exact text -----
+  private readonly RANGE_UNIT_PX = 26;
+  private lensRings: LensRing[] = [];
+
+----- END EDIT -----
+
+===== EDIT 4 of 17 (compute rings each update) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const rateBoost = this.rallyTimer > 0 ? 2 : 1;
+    for (const def of this.defenders) {
+      def.pulsePhase += dt * 3;
+----- REPLACE it with this exact text -----
+    const rateBoost = this.rallyTimer > 0 ? 2 : 1;
+    this.lensRings = this.getLensRings();
+    for (const def of this.defenders) {
+      def.pulsePhase += dt * 3;
+----- END EDIT -----
+
+===== EDIT 5 of 17 (archer branch also runs lens + camo gate + hunter preference) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      if (def.type === 'archer') {
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 6.8) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+            ),
+            def.targetMode
+          );
+
+----- REPLACE it with this exact text -----
+      if (def.type === 'archer' || def.type === 'lens') {
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 6.8) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+            ),
+            def.targetMode
+          );
+          // Hunter Lens: camo creatures first (stable sort keeps the chosen priority inside each group)
+          if (def.type === 'lens' && def.spec === 'b') {
+            inRange.sort((a, b) => Number(!!CREATURES[b.type].camo) - Number(!!CREATURES[a.type].camo));
+          }
+
+----- END EDIT -----
+
+===== EDIT 6 of 17 (ember camo gate) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const rangePx = (st.range || 6.6) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+            ),
+----- REPLACE it with this exact text -----
+          const rangePx = (st.range || 6.6) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+            ),
+----- END EDIT -----
+
+===== EDIT 7 of 17 (acid camo gate) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const rangePx = (st.range || 5.0) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+
+----- REPLACE it with this exact text -----
+          const rangePx = (st.range || 5.0) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+                this.canTarget(cr) &&
+
+----- END EDIT -----
+
+===== EDIT 8 of 17 (foam camo gate) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const rangePx = (st.range || 5.4) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+
+----- REPLACE it with this exact text -----
+          const rangePx = (st.range || 5.4) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+                this.canTarget(cr) &&
+
+----- END EDIT -----
+
+===== EDIT 9 of 17 (tesla beam keeps lock only while targetable) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  cr.alive &&
+                  cr.id === def.beamTargetId &&
+                  Math.hypot
+----- REPLACE it with this exact text -----
+                  cr.alive &&
+                  this.canTarget(cr) &&
+                  cr.id === def.beamTargetId &&
+                  Math.hypot
+----- END EDIT -----
+
+===== EDIT 10 of 17 (tesla beam new pick) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              const inRange = this.sortTargetsByPriority(
+                this.creatures.filter(
+                  (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+                ),
+----- REPLACE it with this exact text -----
+              const inRange = this.sortTargetsByPriority(
+                this.creatures.filter(
+                  (cr) =>
+                    cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+                ),
+----- END EDIT -----
+
+===== EDIT 11 of 17 (tesla chain primary) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            const inRange = this.sortTargetsByPriority(
+              this.creatures.filter(
+                (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+              ),
+              def.targetMode
+            );
+            const primary
+----- REPLACE it with this exact text -----
+            const inRange = this.sortTargetsByPriority(
+              this.creatures.filter(
+                (cr) =>
+                  cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+              ),
+              def.targetMode
+            );
+            const primary
+----- END EDIT -----
+
+===== EDIT 12 of 17 (tesla chain hops (a hop is a new target pick)) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  if (!cand.alive || struckIds.has(cand.id)) continue;
+----- REPLACE it with this exact text -----
+                  if (!cand.alive || struckIds.has(cand.id) || !this.canTarget(cand)) continue;
+----- END EDIT -----
+
+===== EDIT 13 of 17 (rail primary) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const rangePx = (st.range || 8.6) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+            ),
+----- REPLACE it with this exact text -----
+          const rangePx = (st.range || 8.6) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+            ),
+----- END EDIT -----
+
+===== EDIT 14 of 17 (ghost size lens) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          this.buildSel === 'archer'
+            ? 106
+----- REPLACE it with this exact text -----
+          this.buildSel === 'archer' || this.buildSel === 'lens'
+            ? 106
+----- END EDIT -----
+
+===== EDIT 15 of 17 (placed size lens) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      def.type === 'archer'
+        ? 106
+----- REPLACE it with this exact text -----
+      def.type === 'archer' || def.type === 'lens'
+        ? 106
+----- END EDIT -----
+
+===== EDIT 16 of 17 (always-on lens ring) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // Draw range circle for hovered pad while placing, or selected placed defender
+    if (this.selectedDef) {
+----- REPLACE it with this exact text -----
+    // S-134 look: AI Studio may restyle. Faint detection ring around every placed Sentinel Lens.
+    for (const d of this.defenders) {
+      if (!DEFENDERS[d.type].detects || d === this.selectedDef) continue;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(103, 232, 249, 0.28)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 10]);
+      ctx.beginPath();
+      ctx.arc(d.pad.x, d.pad.y, (this.getDefenderStats(d).range || 8) * this.RANGE_UNIT_PX, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw range circle for hovered pad while placing, or selected placed defender
+    if (this.selectedDef) {
+----- END EDIT -----
+
+===== EDIT 17 of 17 (camo creature faded outside rings) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    ctx.save();
+    ctx.translate(cr.x, cr.y);
+
+    const facingLeft = cr.vx < -0.05;
+----- REPLACE it with this exact text -----
+    ctx.save();
+    ctx.translate(cr.x, cr.y);
+    // S-134 look: AI Studio may restyle. Hidden (camo) creatures outside every Lens ring are drawn faint.
+    if (!this.canTarget(cr)) ctx.globalAlpha = 0.35;
+
+    const facingLeft = cr.vx < -0.05;
+----- END EDIT -----

@@ -1,0 +1,30 @@
+===== EDIT 1 of 1 (Spanish lens) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        descEs: 'Un fragmento enorme estalla en cristales sobre todo un grupo.',
+      },
+    },
+  },
+};
+
+----- REPLACE it with this exact text -----
+        descEs: 'Un fragmento enorme estalla en cristales sobre todo un grupo.',
+      },
+    },
+  },
+  lens: {
+    nameEs: 'Lente Centinela',
+    descEs: 'Dispara flechas constantes. El círculo a su alrededor muestra a las criaturas escondidas, así que todas las torres les pueden disparar mientras estén dentro.',
+    spec: {
+      a: {
+        nameEs: 'Lente Faro',
+        descEs: 'Un círculo mucho más grande muestra a las criaturas escondidas desde lejos.',
+      },
+      b: {
+        nameEs: 'Lente Cazador',
+        descEs: 'Disparos lentos y fuertes que van primero por las criaturas escondidas.',
+      },
+    },
+  },
+};
+
+----- END EDIT -----

@@ -1,0 +1,163 @@
+===== EDIT 1 of 8 (DefenderType union) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'acid'
+  | 'foam';
+
+----- REPLACE it with this exact text -----
+  | 'acid'
+  | 'foam'
+  | 'lens';
+
+----- END EDIT -----
+
+===== EDIT 2 of 8 (DefenderDef interface (detects field)) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  respawn?: number;
+  regen?: number;
+  levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+----- REPLACE it with this exact text -----
+  respawn?: number;
+  regen?: number;
+  // S-134: Sentinel Lens. Its attack range is also its camo detection ring.
+  detects?: boolean;
+  levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+----- END EDIT -----
+
+===== EDIT 3 of 8 (CreatureType union) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'rimehound'
+  | 'wyvern';
+
+----- REPLACE it with this exact text -----
+  | 'rimehound'
+  | 'wyvern'
+  | 'miststalker'
+  | 'avalancheram';
+
+----- END EDIT -----
+
+===== EDIT 4 of 8 (CreatureDef interface (camo field)) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  flying?: boolean;
+  isBoss?: boolean;
+  frostproof?: boolean;
+----- REPLACE it with this exact text -----
+  flying?: boolean;
+  // S-134: camo creatures can only be targeted inside a Sentinel Lens ring (see src/game/camo.ts).
+  camo?: boolean;
+  isBoss?: boolean;
+  frostproof?: boolean;
+----- END EDIT -----
+
+===== EDIT 5 of 8 (DEFENDERS lens entry) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        stats: { dmg: 5, range: 6.6, rate: 0.55, splash: 3.2, maxHits: 12, foam: 3.5, slow: 0.5 },
+      },
+    },
+  },
+};
+
+----- REPLACE it with this exact text -----
+        stats: { dmg: 5, range: 6.6, rate: 0.55, splash: 3.2, maxHits: 12, foam: 3.5, slow: 0.5 },
+      },
+    },
+  },
+  lens: {
+    id: 'lens',
+    name: 'Sentinel Lens',
+    shortName: 'Sentinel',
+    desc: 'Fires steady arrows. The ring around it shows hidden creatures, so every tower can shoot them while they are inside it.',
+    kind: 'tower',
+    cost: 90,
+    up: [60, 95],
+    detects: true,
+    levels: [
+      { dmg: 6, range: 8.0, rate: 1.0 },
+      { dmg: 8.64, range: 8.0, rate: 1.0 },
+      { dmg: 12, range: 8.0, rate: 1.0 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Beacon Lens',
+        desc: 'A much bigger ring shows hidden creatures from far away.',
+        cost: 150,
+        stats: { dmg: 12, range: 10.5, rate: 1.0 },
+      },
+      b: {
+        id: 'b',
+        name: 'Hunter Lens',
+        desc: 'Slow, heavy shots that go for hidden creatures first.',
+        cost: 150,
+        stats: { dmg: 40, range: 10.0, rate: 0.8 },
+      },
+    },
+  },
+};
+
+----- END EDIT -----
+
+===== EDIT 6 of 8 (ALL_DEFENDER_ORDER) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'acid',
+  'foam',
+];
+----- REPLACE it with this exact text -----
+  'acid',
+  'foam',
+  'lens',
+];
+----- END EDIT -----
+
+===== EDIT 7 of 8 (CREATURES new entries) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    flying: true,
+    armor: 0.3,
+    gravityResist: 0.6,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    flying: true,
+    armor: 0.3,
+    gravityResist: 0.6,
+  },
+  miststalker: {
+    id: 'miststalker',
+    name: 'Mist Stalker',
+    hp: 120,
+    speed: 1.5,
+    anchor: 2,
+    shards: 5,
+    hit: 10,
+    size: 1.0,
+    camo: true,
+  },
+  avalancheram: {
+    id: 'avalancheram',
+    name: 'Avalanche Ram',
+    hp: 230,
+    speed: 1.9,
+    anchor: 3,
+    shards: 7,
+    hit: 18,
+    size: 1.0,
+    armor: 0.45,
+    slowResist: 0.5,
+    gravityResist: 0.8,
+  },
+};
+
+----- END EDIT -----
+
+===== EDIT 8 of 8 (W3_LEVEL4 defenders) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  id: 'w3-l4',
+  num: 4,
+  name: 'Mistveil Gorge',
+----- REPLACE it with this exact text -----
+  id: 'w3-l4',
+  num: 4,
+  defenders: [...W3_LEVEL3.defenders, 'lens'],
+  name: 'Mistveil Gorge',
+----- END EDIT -----

@@ -1,0 +1,6 @@
+===== EDIT 1 of 1 (target picker for lens) =====
+----- FIND this exact text (it appears once; keep every space) -----
+['archer', 'ember', 'tesla', 'rail', 'acid', 'foam'].includes
+----- REPLACE it with this exact text -----
+['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam'].includes
+----- END EDIT -----
