@@ -23,6 +23,120 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-129: First-launch "Spanish help" question, and the neutral name "Spanish help" on student screens
+
+Status: ready (run after S-128)
+Prewritten code: yes, logic only (tested on Studio f9aa406 with S-128 applied; folder studio-code/S-129/)
+Goes with: CHECKLIST "Spanish supports review": first-launch language question, neutral preset name, each switch separate; DESIGN.md section 8.1, Dec 7 decisions
+
+Why: every Spanish switch starts off and the game never asks about language, so a Spanish-speaking student gets nothing unless someone finds the Español button. Mr. Scott decided the student controls the supports. Claude's call: every student sees one short, neutral question once, each switch stays separate, and no student screen says "ELL" (a label can embarrass a teen, and Texas now says "emergent bilingual").
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-129: Ask every student once, at first launch, if they want Spanish help, and use the neutral name "Spanish help" on student screens. Do only this task. Run S-128 first.
+
+Files to change: src/lib/languageQuestion.ts (new), src/lib/metrics.ts, src/App.tsx, a new small component for the question card (name it src/components/LanguageQuestionCard.tsx), src/components/EllSupportModal.tsx, src/components/RuneForgePanel.tsx (two labels only), src/components/CutscenePlayer.tsx (one label), src/components/SettingsModal.tsx (one row), src/components/ResultsScreen.tsx (two lines). The UI audio manifest and sprite for one new English clip. Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: speech checking (src/lib/speech.ts, src/lib/tapCheck.ts), what each Spanish switch does, the Teacher Tools section and the Copy Teacher Note text (those change in a later prompt), word lists, levels, the Balance Lab, Tap only mode, the teacher code and save data other than the one new setting.
+
+Claude wrote and tested the logic. It is in studio-code/S-129/ in jimmaoscott-lang/rift-runners (main branch). Copy it exactly: do not retype, reorder, rename or "improve" it. If a FIND text is not in the file, stop and tell Mr. Scott.
+
+1. Logic (prewritten):
+   a. Copy studio-code/S-129/languageQuestion.ts to src/lib/languageQuestion.ts, whole.
+   b. Apply the 2 edits in studio-code/S-129/metrics.ts.edits.txt to src/lib/metrics.ts (the new setting languageAsked, false by default).
+
+2. The question card (your design, using the logic):
+   a. In App.tsx, while the title screen shows and shouldAskLanguage(progress.settings) is true, show LanguageQuestionCard over the title screen. It is the first thing a student sees. The rest of the title screen waits until it is answered.
+   b. The card shows LANGUAGE_QUESTION_TEXT.en as the main line and LANGUAGE_QUESTION_TEXT.es as a second line under it, each with its own speaker button. Two buttons: the first shows LANGUAGE_QUESTION_TEXT.yes with LANGUAGE_QUESTION_TEXT.yesEs under it; the second shows LANGUAGE_QUESTION_TEXT.no with LANGUAGE_QUESTION_TEXT.noEs under it. Use the exact text from the file; do not add other words. No mention of English learners, ELL, reading level or tests.
+   c. Yes calls handleSettingsChange(applyLanguageAnswer(progress.settings, true)). No thanks calls handleSettingsChange(applyLanguageAnswer(progress.settings, false)). Escape or a close button calls handleSettingsChange(applyLanguageAnswer(progress.settings, null)). The card then closes and does not come back on this device.
+   d. Look: match the game's dark panels, Lexend, large text (the English line at least as large as the Forge word hints), high contrast, buttons at least 44 pixels tall. It must fit with nothing cut off at 1366 x 768 and at 1093 x 614.
+   e. Audio: record the English line "Want Spanish help? You can change this any time." in Leda and add it to the UI clips as lang.ask, the same way earlier UI lines were added. The English speaker plays sound.speakUI('lang.ask', LANGUAGE_QUESTION_TEXT.en). The Spanish speaker plays sound.speakUI('lang.ask', LANGUAGE_QUESTION_TEXT.es, 'es'), which uses the Spanish computer voice for now. Do not record Spanish: Spanish clips wait for the Spanish teacher's review. Run npm run check:audio; it must show 0 problem clips.
+
+3. The neutral name on student screens (text only; nothing else changes):
+   a. EllSupportModal.tsx: the title "Español / ELL Support" becomes "Spanish help / Ayuda en español". The close button label becomes "Close Spanish help". The line under the title becomes "Turn on any Spanish help you want. Changes apply right away and stay saved on this device." The preset row title "Full Spanish ELL Support" becomes "Spanish help: all on". Its second line becomes "Ayuda en español ({activeCount} of 5 on)". The switch label "Spanish L1 Voice Fit" becomes "Spanish voice fit". The note at the bottom that starts "Spanish L1 Voice Fit is active" becomes "Spanish voice fit is on in every level and in the Settings mic tester." The preset button still turns all five switches on or off, and each switch still works on its own.
+   b. RuneForgePanel.tsx: the Español button's title "Español / ELL Accommodations" becomes "Spanish help". The chip "Spanish L1 fit" becomes "Spanish fit", and its title becomes "Spanish voice fit is on. Click to change it."
+   c. CutscenePlayer.tsx: the title "Español / ELL Support" becomes "Spanish help".
+   d. SettingsModal.tsx, the row that opens the panel: "Español / ELL Support" becomes "Spanish help (Ayuda en español)". The line under it becomes "Spanish voice fit, Slow Blend, word meanings, Spanish sound tips and Spanish captions."
+   e. ResultsScreen.tsx: "ELL supports: " becomes "Spanish help: ". "Standard settings were used for this battle (no ELL or display accommodations active)." becomes "Standard settings were used for this battle (no Spanish help or display supports on)."
+
+4. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-129: first-launch Spanish help question (asked once per device, Yes turns on all five Spanish switches, No changes nothing) and the neutral name Spanish help on student screens. Logic from studio-code/S-129." Add to Mr. Scott's decisions in BUILD.md: "Spanish help (Mr. Scott and Claude, Dec 7, S-129): the student controls the Spanish supports. Every student sees one question once per device at first launch ('Want Spanish help? You can change this any time.'). Yes turns on all five switches; No and closing change nothing. Each switch stays separate. No student screen says ELL or L1; the preset is called Spanish help / Ayuda en español. Teacher-facing text says emergent bilingual. Logic in src/lib/languageQuestion.ts, from studio-code/S-129."
+
+Done when:
+- Lint, build and npm run check:audio pass (0 problem clips).
+- A fresh device (cleared site data) shows the question card over the title screen before anything else. It fits with nothing cut off at 1366 x 768 and 1093 x 614.
+- The English speaker plays the line in Leda. The Spanish speaker plays the Spanish line.
+- Yes: the card closes, and the Spanish help panel shows all five switches on (5 of 5). Reload: no question.
+- No thanks: the card closes, and every switch is as it was. Reload: no question.
+- A device with older saved progress sees the question once, keeps its progress and settings, and does not see it again after answering.
+- Turning one switch off in the panel after Yes leaves the other four on.
+- No student screen shows "ELL" or "L1": the Spanish help panel, the Forge, the cutscene button, the Settings row and the results screen.
+- Tap only mode, the teacher code, speech checking and the tap check from S-128 work as before.
+- Sync now (this prompt adds audio and is the last prompt of the batch).
+```
+
+CLAUDE TESTS AFTER:
+- Files match studio-code/S-129 (languageQuestion.ts byte for byte, the two metrics.ts edits); test_languageQuestion.mts passes on the synced build.
+- Headless: fresh device, older save, Yes, No, Escape, reload; card size and button height at both sizes; grep the built screens for "ELL" and "L1" text a student can see; the lang.ask clip in the UI manifest and check:audio.
+- Spanish lines added here (question, buttons, "Ayuda en español") go on the list for the Spanish teacher's review.
+
+---
+
+## S-128: Tap check when the Spanish voice fit cannot tell an accent from a decoding slip
+
+Status: ready
+Prewritten code: yes (tested on Studio f9aa406; folder studio-code/S-128/)
+Goes with: CHECKLIST "Spanish supports review": tap check prompt with prewritten code; DESIGN.md section 8.1 (tap check); review report gap 3
+
+Why: with the Spanish voice fit on, a student in speak mode passes "chip" for "ship" in the very level that teaches sh and ch, and a Spanish accent on short a/o or short i/e can count as a misread. The design called for a tap check in these cases and it was never built. Now the game asks the student to tap one of two sound choices (ship / chip) in place of passing or missing.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-128: Tap check for the Spanish voice fit. Do only this task.
+
+Files to change: src/lib/tapCheck.ts (new), src/lib/speech.ts, src/lib/audio.ts, src/components/RuneForgePanel.tsx. The UI audio manifest and sprite for one new English clip. Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: scoreAzureWord and every speech score number, voice fits and Voice Check, the Settings mic tester, Tap only mode, the teacher code, Spanish meanings and captions, word lists, levels, the Balance Lab and save data.
+
+Claude wrote and tested the code. It is in studio-code/S-128/ in jimmaoscott-lang/rift-runners (main branch); README.md there explains it in plain words. Copy it exactly: do not retype, reorder, rename or "improve" it. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+
+1. Copy studio-code/S-128/tapCheck.ts to src/lib/tapCheck.ts, whole.
+
+2. Apply the edits, in order:
+   a. studio-code/S-128/speech.ts.edits.txt to src/lib/speech.ts (6 edits).
+   b. studio-code/S-128/audio.ts.edits.txt to src/lib/audio.ts (1 edit).
+   c. studio-code/S-128/RuneForgePanel.tsx.edits.txt to src/components/RuneForgePanel.tsx (12 edits).
+   What the code does: with the Spanish voice fit on, when the fit was the only reason a word passed on the sound this level teaches (sh, ch, tch or th locks), or when a word missed only on short a/o or short i/e, the Forge shows two sound choices: the word and the word the speech sounded like (ship / chip, sit / set). If that second word is not on Claude's checked list, the word's own three choices show. A right tap counts as that try read aloud (18 crystals on the first try). A wrong tap is a normal miss: the word's own three choices come back and the Sound Rule card opens.
+
+3. The look (yours): while a tap check is open (the tapCheck state is not null):
+   a. Show the sound choices in 2 columns when there are 2 (3 columns as now when there are 3). Same buttons as tap mode: speaker icon and number, never the word's text.
+   b. Show the small label "Sound check" above the choices.
+   c. The SAY IT button looks off (greyed) and cannot be pressed until the student taps Forge. The code already blocks it.
+   d. The feedback line shows TAP_CHECK_LINE (the code sets it): "The mic could not tell those sounds apart. Tap the sound that matches the word, then press Forge."
+   Nothing else on the battle screen changes.
+
+4. Audio: record TAP_CHECK_LINE in Leda as the UI clip forge.tapCheck, the same way earlier UI lines were added. The code already plays it once when a tap check opens. Run npm run check:audio; it must show 0 problem clips.
+
+5. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-128: tap check for the Spanish voice fit (sh, ch, tch, th on the taught sound; short a/o and i/e anywhere, not before m or n). Code from studio-code/S-128." Add to Mr. Scott's decisions in BUILD.md: "Tap check (Claude, Dec 7, S-128): with the Spanish voice fit on, a word that passed only because of the fit on the sound the level teaches (sh, ch, tch or th lock), or that missed only on short a/o or short i/e (never before m or n), gets two sound choices: the word and the swap word, if it is on TAP_CHECK_PARTNERS in src/lib/tapCheck.ts; otherwise the word's own three choices. A right tap counts as that try read aloud; a wrong tap is a normal miss. Only Claude adds to TAP_CHECK_PARTNERS. Azure only. Code from studio-code/S-128."
+
+Done when:
+- Lint, build and npm run check:audio pass (0 problem clips).
+- src/lib/tapCheck.ts matches studio-code/S-128/tapCheck.ts exactly.
+- With the Spanish voice fit off, speak mode works exactly as before.
+- With the Spanish voice fit on, in World 2 Level 1, say "chip" for the word ship: the Forge shows "Sound check", 2 sound buttons and the tap check line, and Leda reads the line. Tapping the sound that says ship and pressing Forge pays 18 crystals. Saying "chip" again and tapping the other sound gives the normal first-miss help (three sounds, Sound Rule card).
+- With the Spanish voice fit on, in World 1 Level 3, say "pig" for peg: same 2-choice tap check (peg / pig).
+- SAY IT cannot be pressed while the tap check is open.
+- Tap only mode, Voice Check, the Settings mic tester and the Balance Lab work as before.
+- Sync now (this prompt adds a clip and changes speech code).
+```
+
+CLAUDE TESTS AFTER:
+- Files match studio-code/S-128 (tapCheck.ts byte for byte, the 19 edits); test_tapCheck.mts passes on the synced build.
+- Mic fixture replay: 16 of 517 saved tries become tap checks, the same 16 as in the README; every other result unchanged.
+- Headless (fake mic, faked worker reply): ship/chip in W2-L1 and peg/pig in W1-L3 at 1366 x 768 and 1093 x 614; right pays 18, wrong gives the normal miss; fit off gives a normal miss; the forge.tapCheck clip plays from the manifest (no missing-file notes).
+- Mr. Scott by hand, on the real mic with Spanish voice fit on: ship said as "chip", chop said as "shop", thin said as "tin" (W2-L2), rip said as "rep" and peg said as "pig" (W1-L3).
+
+---
+
 ## S-127: Fix round 3 (Balance Lab only): better Tune to ramp, Ion Beam Phase Break, new wave cuts and new starting health
 
 Status: built, synced and tested (Studio f9aa406, Dec 7). Test 64: passed

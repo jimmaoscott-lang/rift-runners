@@ -1,0 +1,184 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (12 edits)
+Written and tested by Claude on Studio commit f9aa406. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 12 edits to the file at that
+commit gives exactly the file Claude tested. These edits change logic only. The look of the tap check (Step 3 of the
+prompt) is AI Studio's.
+
+===== EDIT 1 of 12 (near line 23; top of file, imports) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { speech } from '../lib/speech';
+----- REPLACE it with this exact text -----
+import { speech } from '../lib/speech';
+import { TapCheck, tapCheckChoices } from '../lib/tapCheck';
+----- END EDIT -----
+
+===== EDIT 2 of 12 (near line 38; the ForgeStats interface) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  voiceFitMatches?: number;
+}
+
+interface RecentForgeItem {
+----- REPLACE it with this exact text -----
+  voiceFitMatches?: number;
+  tapChecks?: number;
+  tapCheckRight?: number;
+}
+
+// S-128: the line shown when a tap check opens.
+export const TAP_CHECK_LINE = 'The mic could not tell those sounds apart. Tap the sound that matches the word, then press Forge.';
+
+interface RecentForgeItem {
+----- END EDIT -----
+
+===== EDIT 3 of 12 (near line 169; component state) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const [graceVersion, setGraceVersion] = useState(0);
+----- REPLACE it with this exact text -----
+  const [graceVersion, setGraceVersion] = useState(0);
+  const [tapCheck, setTapCheck] = useState<TapCheck | null>(null);
+----- END EDIT -----
+
+===== EDIT 4 of 12 (near line 182; statsRef starting values) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    voiceFitMatches: 0,
+  });
+----- REPLACE it with this exact text -----
+    voiceFitMatches: 0,
+    tapChecks: 0,
+    tapCheckRight: 0,
+  });
+----- END EDIT -----
+
+===== EDIT 5 of 12 (near line 200; loadWordEntry) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    setChoices(shuffle([next.w, next.options[0], next.options[1]]));
+    setSelectedIdx(null);
+----- REPLACE it with this exact text -----
+    setChoices(shuffle([next.w, next.options[0], next.options[1]]));
+    setTapCheck(null);
+    setSelectedIdx(null);
+----- END EDIT -----
+
+===== EDIT 6 of 12 (near line 327; hideTapChoices) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const hideTapChoices =
+    canUseMic && !revealed && !sessionShowChoices && speakTries < settings.speakFirst;
+----- REPLACE it with this exact text -----
+  const hideTapChoices =
+    canUseMic && !revealed && !sessionShowChoices && !tapCheck && speakTries < settings.speakFirst;
+----- END EDIT -----
+
+===== EDIT 7 of 12 (near line 533; handlePickSound) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const handlePickSound = (idx: number) => {
+    if (disabled || heatLeft > 0 || listening || eliminated.includes(idx)) return;
+----- REPLACE it with this exact text -----
+  const handlePickSound = (idx: number) => {
+    if (disabled || heatLeft > 0 || listening || eliminated.includes(idx) || idx >= choices.length) return;
+----- END EDIT -----
+
+===== EDIT 8 of 12 (near line 555; handleForgeTap) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const handleForgeTap = () => {
+    if (disabled || heatLeft > 0 || listening || selectedIdx === null) return;
+    const picked = choices[selectedIdx];
+    if (picked === cur.w) {
+----- REPLACE it with this exact text -----
+  const handleForgeTap = () => {
+    if (disabled || heatLeft > 0 || listening || selectedIdx === null) return;
+    const picked = choices[selectedIdx];
+    if (tapCheck) {
+      handleTapCheckAnswer(picked);
+      return;
+    }
+    if (picked === cur.w) {
+----- END EDIT -----
+
+===== EDIT 9 of 12 (near line 589; new function handleTapCheckAnswer, just above openVoiceCheck) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const openVoiceCheck = (pat: PatternKey, word?: string) => {
+----- REPLACE it with this exact text -----
+  // S-128: the student answers a tap check. Right counts as this try read aloud (first try pays
+  // like a first-try spoken read). Wrong is a normal miss, and the word's own three choices come back.
+  const handleTapCheckAnswer = (picked: string) => {
+    setTapCheck(null);
+    if (picked === cur.w) {
+      statsRef.current.tapCheckRight = (statsRef.current.tapCheckRight || 0) + 1;
+      completeForge('speak', false);
+      return;
+    }
+    const nextTries = tries + 1;
+    setTries(nextTries);
+    setSpeakTries((n) => n + 1);
+    statsRef.current.misses += 1;
+    const normal = shuffle([cur.w, cur.options[0], cur.options[1]]);
+    setChoices(normal);
+    setEliminated([]);
+    setSelectedIdx(null);
+    sound.sfx('soft');
+    triggerOverheatIfSpamming();
+    const pat = getWordPattern(cur, level.vowels[0]);
+    if (nextTries === 1) {
+      setShowTiles(true);
+      setFeedback(`Look at the ${hintSoundPhrase(cur, pat)}, then try again.`);
+      openRuleForCurrent(false);
+    } else {
+      setRevealed(true);
+      setShowTiles(true);
+      setSelectedIdx(normal.indexOf(cur.w));
+      setFeedback('Here it is. Listen, then tap Forge.');
+      sound.speakWord(cur.w);
+    }
+  };
+
+  const openVoiceCheck = (pat: PatternKey, word?: string) => {
+----- END EDIT -----
+
+===== EDIT 10 of 12 (near line 596; handleSpeak, first line) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const handleSpeak = async () => {
+    if (disabled || heatLeft > 0 || !canUseMic) return;
+----- REPLACE it with this exact text -----
+  const handleSpeak = async () => {
+    if (disabled || heatLeft > 0 || !canUseMic || tapCheck) return;
+----- END EDIT -----
+
+===== EDIT 11 of 12 (near line 611; handleSpeak, the speech.listen call) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const res = await speech.listen(
+      { ...cur, pattern: pat },
+      {
+        onReady: () => {
+----- REPLACE it with this exact text -----
+    const res = await speech.listen(
+      { ...cur, pattern: pat },
+      {
+        taughtPatterns: level.vowels,
+        onReady: () => {
+----- END EDIT -----
+
+===== EDIT 12 of 12 (near line 638; handleSpeak, after the match result) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (res.outcome === 'match') {
+      completeForge('speak', Boolean(res.diagnostic?.usedProfile));
+      return;
+    }
+----- REPLACE it with this exact text -----
+    if (res.outcome === 'match') {
+      completeForge('speak', Boolean(res.diagnostic?.usedProfile));
+      return;
+    }
+
+    // S-128: speech could not tell an accent from a decoding slip. Ask with two sound choices.
+    if (res.outcome === 'tapcheck' && res.tapCheck) {
+      statsRef.current.tapChecks = (statsRef.current.tapChecks || 0) + 1;
+      setTapCheck(res.tapCheck);
+      setChoices(shuffle(tapCheckChoices(res.tapCheck, cur.options, (w) => sound.hasWordClip(w))));
+      setEliminated([]);
+      setSelectedIdx(null);
+      setFeedback(TAP_CHECK_LINE);
+      sound.speakUI('forge.tapCheck', TAP_CHECK_LINE);
+      return;
+    }
+----- END EDIT -----

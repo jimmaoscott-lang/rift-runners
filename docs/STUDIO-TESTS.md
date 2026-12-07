@@ -4,6 +4,22 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 65: code check while prewriting S-128 and S-129 (Studio f9aa406, December 7, 2026, Opus)
+
+No new sync since Test 64. This session prewrote and tested the tap check (S-128) and the first-launch Spanish help question (S-129) on a scratch copy of f9aa406. Results of those tests are in `studio-code/S-128/README.md` and `studio-code/S-129/README.md`: lint and build pass, 31 of 31 and 11 of 11 unit checks pass, 16 of 517 saved mic tries become tap checks (all on the intended pairs), and the Forge flow works end to end in headless Chrome with a fake mic and a faked speech worker reply.
+
+Reading the code turned up two student-screen problems that no prompt covers yet.
+
+**Ranked problems**
+
+1. **Rank 3: the results screen shows "Accommodation Snapshot (Teacher / IEP Note)" to the student.** `ResultsScreen.tsx` shows the heading, the list of supports and Copy Teacher Note with no teacher lock. A teen at a shared screen sees the word IEP and their supports. Nothing on a student screen should mark a student as needing supports (the same reason "ELL" comes off student screens). S-129 renames "ELL" there, but the box should sit behind the teacher lock. Fix in the teacher note prompt (with tap check counts and emergent bilingual wording). Medium sure: code reading; not checked whether the Level Report now covers every path to this screen.
+2. **Rank 3: the Forge shows the speech score detail line to students.** Under the feedback line, `scoreDetail` prints Azure's internals ("Heard ... · azure: vowel æ 100 ..., word 93 [Spanish L1 fit]"). This is a developer readout on a student screen, and it labels the Spanish fit. Fix: show it only in Teacher Mode (one small prompt). Sure (code reading; the line is filled after every spoken try).
+3. **Rank 4: the tap check line is English only.** Known; the Spanish line under miss coaching is its own checklist item.
+
+**Headless limits:** no real mic and no audio. The tap check was tested with a fake mic and saved Azure replies. Mr. Scott checks it by hand after S-128 (steps in the prompt's CLAUDE TESTS AFTER list).
+
+---
+
 ## Test 64: S-127 synced (Studio f9aa406, December 7, 2026, Opus)
 
 Synced: one commit, f9aa406 (S-127, Lab only), on top of four banked-art commits (877f2f2 to c80c494).

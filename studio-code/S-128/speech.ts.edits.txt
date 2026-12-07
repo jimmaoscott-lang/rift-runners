@@ -1,0 +1,104 @@
+EDITS FOR src/lib/speech.ts  (6 edits)
+Written and tested by Claude on Studio commit f9aa406. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 2) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { isStaticHosting } from './assetUrl';
+
+----- REPLACE it with this exact text -----
+import { isStaticHosting } from './assetUrl';
+import { decideTapCheck, TapCheck } from './tapCheck';
+
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 25) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export interface ListenResult {
+  outcome: 'match' | 'miss' | 'nothing' | 'down' | 'again' | 'switch';
+  engine: SpeechEngineMode;
+----- REPLACE it with this exact text -----
+export interface ListenResult {
+  outcome: 'match' | 'miss' | 'nothing' | 'down' | 'again' | 'switch' | 'tapcheck';
+  engine: SpeechEngineMode;
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 31) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  diagnostic?: SpeechDiagnostic;
+}
+----- REPLACE it with this exact text -----
+  diagnostic?: SpeechDiagnostic;
+  // S-128: set only when outcome is 'tapcheck'.
+  tapCheck?: TapCheck;
+}
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 36) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  onReady?: () => void;
+}
+----- REPLACE it with this exact text -----
+  onReady?: () => void;
+  // S-128: the level's lock patterns. Only the Forge passes this; it turns the tap check on.
+  taughtPatterns?: string[];
+}
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 2505) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            : null;
+          if (scored.outcome === 'match') {
+            this.azureFailures = 0;
+----- REPLACE it with this exact text -----
+            : null;
+          // S-128: tap check (Spanish voice fit on, Forge only).
+          const tapCheck =
+            Array.isArray(options?.taughtPatterns) && getSpanishL1Mode()
+              ? decideTapCheck({
+                  target: word.w,
+                  isRune: word.kind === 'rune',
+                  pattern: word.pattern,
+                  taughtPatterns: options?.taughtPatterns,
+                  spanishL1: true,
+                  fitScore: scored,
+                  plainScore:
+                    scored.outcome === 'match'
+                      ? scoreAzureWord(json, word.w, word.kind === 'rune', { pattern: word.pattern, spanishL1: false })
+                      : null,
+                })
+              : null;
+          if (scored.outcome === 'match' && tapCheck) {
+            this.azureFailures = 0;
+            finish({
+              outcome: 'tapcheck',
+              engine: 'azure',
+              heard: heardText,
+              note: `tap check ${tapCheck.expected}>${tapCheck.heard} (${scored.note})`,
+              diagnostic: scored.diagnostic,
+              tapCheck,
+            });
+          } else if (scored.outcome === 'match') {
+            this.azureFailures = 0;
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 2579) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              note: `aligner glitch (${scored.note})`,
+            });
+----- REPLACE it with this exact text -----
+              note: `aligner glitch (${scored.note})`,
+            });
+          } else if (tapCheck) {
+            this.azureFailures = 0;
+            finish({
+              outcome: 'tapcheck',
+              engine: 'azure',
+              heard: heardText,
+              note: `tap check ${tapCheck.expected}>${tapCheck.heard} (${scored.note})`,
+              diagnostic: scored.diagnostic,
+              tapCheck,
+            });
+----- END EDIT -----

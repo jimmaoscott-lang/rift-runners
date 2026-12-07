@@ -1,0 +1,24 @@
+EDITS FOR src/lib/audio.ts  (1 edits)
+Written and tested by Claude on Studio commit f9aa406. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 580) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      );
+    }
+  }
+
+----- REPLACE it with this exact text -----
+      );
+    }
+  }
+
+  // S-128: true when an English word clip is in the loaded word manifest.
+  hasWordClip(word: string): boolean {
+    const map = this.wordManifest.en || {};
+    return Boolean(map[String(word || '').toLowerCase()] || map[word]);
+  }
+
+----- END EDIT -----

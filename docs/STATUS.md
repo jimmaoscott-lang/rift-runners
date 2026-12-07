@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 7, 2026 (Test 64): every prompt through S-127 is synced and tested, and all passed. Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 7, 2026 (Spanish help prompts): every prompt through S-127 is synced and tested. S-128 (tap check) and S-129 (first-launch Spanish help question) are written with tested prewritten code and wait in AI Studio. Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -9,6 +9,7 @@ Updated December 7, 2026 (Test 64): every prompt through S-127 is synced and tes
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 7 (Spanish help, Opus): S-128 tap check written with prewritten code (studio-code/S-128). With the Spanish voice fit on, ship said as "chip" in a level that teaches sh/ch (also tch and th), or a short a/o or i/e miss in any level (not before m or n), now gets two sound choices (ship / chip) in place of a pass or a miss. Right counts as the spoken read; wrong is a normal miss. 16 of 517 saved mic tries become tap checks, all on the intended pairs. S-129 written: every student sees one question once ("Want Spanish help? You can change this any time."), Yes turns on all five switches, No changes nothing, and "ELL" and "L1" come off student screens. Test 65 found two student-screen problems: the results screen shows a "Teacher / IEP Note" box with no teacher lock, and the Forge shows Azure's score readout to students.
 - Dec 7 (Test 64): S-127 passed. Code equals the prewritten patch, real levels and golden plans unchanged, all Power Plan numbers match. One cosmetic note: the Power Plan tab text says "4-seed tune" (now 8).
 - Dec 7 (fix round 3, Sonnet): Tune to ramp now uses 8 seeds and lands green on 49 of 50 Worlds 4 to 8 cells (the four too-easy cells are fixed). Ion Beam breaks phase for 3 seconds in the Lab and Jet Trooper speed is 2.0, which fixes W7-L1 Chrono, W8-L1 Photon Cannon, W8-L2 Photon Spire and W7-L4 Rail on Hard. Expert passes 25 of 25. Still open on Hard: W8-L3, W5-L2, W4-L4 (W8-L4 on the line). All starting healths moved up (S-124 made levels easier). Prompt S-127, nothing a student sees changes.
 - Dec 7: Mr. Scott approved the level workflow (docs/LEVEL-WORKFLOW.md): nine stages, three AI Studio sittings per level, an art bank for spare AI Studio time, play check on Normal and Expert. The World 3 art list is ready (docs/ART-LIST-W3.md): all nine sprites can be banked now. World 3 boss decided: The Frostfang Wyrm with Frost Witch helpers.
@@ -30,8 +31,8 @@ Updated December 7, 2026 (Test 64): every prompt through S-127 is synced and tes
    - Listening page: "Changed only", then "Play changed". It plays the five re-recorded clips (shash, juff, fraf, daf, jaze). Mark any still wrong.
    - Mic test page (rebuilt from 8eddb92): say peg, bike, jetch and next right, then "nest" for next. Also 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each (for the vowel-after-j rule).
    - In Stormspire Keep: tap the s tile in rose and use (z sound). Play The Silver Crown once. Say "odd" for "old" on the mic. Email IT if not sent.
-2. **Nothing waits in AI Studio** except S-93 (save report, look only) any time. S-118 stays on hold.
-3. **Next Claude session (Opus):** the tap check prompt with prewritten code (Spanish supports), then the first-launch language question prompt.
+2. **AI Studio batch (in order):** S-128 (tap check), sync now; then S-129 (Spanish help question), sync now. S-93 (save report, look only) any time. S-118 stays on hold.
+3. **Next Claude session (Sonnet):** test S-128 and S-129 against their Done when lists and the checks in `studio-code/S-128/README.md` and `studio-code/S-129/README.md`. After that: the teacher note prompt (tap check counts, emergent bilingual wording, Teacher / IEP Note box behind the teacher lock) and hiding the Forge score readout from students.
 4. **Fix round 3 done and tested (S-127, Test 64).** Next balance step: fix round 4, Hard rule 3 on W8-L3, W5-L2, W4-L4 (W8-L4 on the line). Cosmetic, any time: ask AI Studio to change "4-seed tune" to "8-seed tune" in the Power Plan note.
 5. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default; no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up; Level Report rows stay as built.
 6. **Spanish supports (Dec 7):** give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx` and attach the filled sheet to a Claude session when it comes back. When the Chromebook arrives, turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays.

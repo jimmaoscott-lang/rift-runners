@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Opus): S-128 tap check and S-129 Spanish help question, prewritten and tested
+
+- Mr. Scott ran this session. Studio repo only read (f9aa406).
+- Reading calls (DESIGN.md section 8.1): the tap check covers the taught sound for sh, ch, tch and th locks (th added: it is the other taught sound the fit touches), and short a/o and i/e misses in any level, never before m or n. The second choice is heard, never shown, and comes only from a checked list of 134 words with Leda clips; otherwise the word's own three choices. Right counts as the spoken read; wrong is a normal miss. First-launch question asked once per device; Yes turns on all five switches; No changes nothing; "Spanish help / Ayuda en español" replaces "ELL" and "L1" on student screens.
+- Prewritten code: `studio-code/S-128/` (new tapCheck.ts; 6 speech.ts, 1 audio.ts and 12 RuneForgePanel.tsx edits) and `studio-code/S-129/` (new languageQuestion.ts; 2 metrics.ts edits). Lint and build pass; 31 of 31 and 11 of 11 unit checks; 16 of 517 saved mic tries become tap checks, all intended; headless Chrome with a fake mic and faked worker reply: ship/chip and peg/pig work, right pays 18, wrong gives the normal miss, fit off unchanged.
+- Partner list filtered with the blocked-word and sound-alike checks; 14 possible partners left out for safety.
+- Test 65 (code reading, no sync): results screen shows a Teacher / IEP Note box to students; the Forge shows Azure's score readout to students. Both rank 3, added to the checklist.
+- Prompts S-128 and S-129 written. Mr. Scott runs S-128, syncs, then S-129, syncs.
+
+---
+
 ## December 7, 2026 (Opus): Test 64, S-127 synced and tested
 
 - Mr. Scott ran this session. Studio repo only read (f9aa406).

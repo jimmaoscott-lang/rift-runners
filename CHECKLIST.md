@@ -19,7 +19,9 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - The four addresses: `jimmaoscott-lang.github.io`, `rift-runners-speech.jimmaoscott.workers.dev`, `fonts.googleapis.com`, `fonts.gstatic.com`
 - [ ] Mr. Scott (Dec 7): give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx`; attach the filled sheet to a Claude session when it comes back
 - [ ] Mr. Scott (Dec 7): when the Chromebook arrives, turn on Español, tap a Spanish meaning, and tell Claude whether a Spanish voice plays
-- [ ] Opus (Dec 7): tap check prompt with prewritten code, then the first-launch language question prompt (full list under "Features still to come", Spanish supports review)
+- [x] Opus (Dec 7): tap check prompt with prewritten code (S-128, studio-code/S-128/), then the first-launch language question prompt (S-129, studio-code/S-129/)
+- [ ] Mr. Scott: run S-128 in AI Studio and sync now; then run S-129 and sync now. Claude tests both (Sonnet)
+- [ ] Mr. Scott, after S-128 syncs, on the real mic with Spanish voice fit on: ship said as "chip" and chop as "shop" (W2-L1), thin as "tin" (W2-L2), rip as "rep" and peg as "pig" (W1-L3). Each should show the two-sound Sound check
 
 ## Level workflow (approved Dec 7, docs/LEVEL-WORKFLOW.md)
 
@@ -166,8 +168,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 
 - [ ] Spanish supports review (Dec 7; report in `reports/Emergent bilingual supports review.md`; decisions in DESIGN.md section 8). Mr. Scott decided Dec 7: the student controls the supports; students are a blend of all three kinds; the school is in Texas.
   - [ ] Mr. Scott: give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx` and attach the filled sheet to a Claude session when it comes back
-  - [ ] Opus: tap check prompt with prewritten code (with the Spanish voice fit on, "chip" passes for "ship" in the level that teaches sh and ch; also two tap choices for short a/o and i/e misses)
-  - [ ] First-launch language question, neutral preset name, each switch separate
+  - [x] Opus: tap check prompt with prewritten code: S-128 written Dec 7 (taught sh, ch, tch, th; short a/o and i/e anywhere, not before m or n)
+  - [x] First-launch language question, neutral preset name, each switch separate: S-129 written Dec 7
+  - [ ] Teacher note prompt: tap check counts (already kept in the Forge stats), "emergent bilingual" wording, counts worded for LPAC and ARD; put the results screen's Teacher / IEP Note box behind the teacher lock (Test 65, problem 1)
+  - [ ] Small prompt: show the Forge speech score detail line only in Teacher Mode (Test 65, problem 2)
+  - [ ] Add the S-129 Spanish lines (question, buttons, "Ayuda en español") to the Spanish teacher's review
   - [ ] Spanish line under miss coaching; mic-blaming wording; offer tap after two spoken tries
   - [ ] After the review comes back: corrections prompt (meanings, cognate tags, one Spanish name per game term, remove the "Load MP4" line), then record Spanish meanings and tips
   - [ ] When the Chromebook arrives: turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays

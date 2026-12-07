@@ -1,0 +1,259 @@
+diff --git a/src/components/RuneForgePanel.tsx b/src/components/RuneForgePanel.tsx
+index a18584b..17faac0 100644
+--- a/src/components/RuneForgePanel.tsx
++++ b/src/components/RuneForgePanel.tsx
+@@ -21,6 +21,7 @@ import { getWordGloss } from '../data/ellSpanish';
+ import { isSilentETile, sound, tileSoundKey } from '../lib/audio';
+ import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+ import { speech } from '../lib/speech';
++import { TapCheck, tapCheckChoices } from '../lib/tapCheck';
+ import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+ import { SoundRuleModal } from './SoundRuleModal';
+ 
+@@ -36,8 +37,13 @@ export interface ForgeStats {
+   slowBlendUsed?: number;
+   meaningTapped?: number;
+   voiceFitMatches?: number;
++  tapChecks?: number;
++  tapCheckRight?: number;
+ }
+ 
++// S-128: the line shown when a tap check opens.
++export const TAP_CHECK_LINE = 'The mic could not tell those sounds apart. Tap the sound that matches the word, then press Forge.';
++
+ interface RecentForgeItem {
+   word: string;
+   how: string;
+@@ -167,6 +173,7 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+   } | null>(null);
+   const [sessionShowChoices, setSessionShowChoices] = useState(false);
+   const [graceVersion, setGraceVersion] = useState(0);
++  const [tapCheck, setTapCheck] = useState<TapCheck | null>(null);
+ 
+   const statsRef = useRef<ForgeStats>({
+     forged: 0,
+@@ -180,6 +187,8 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+     slowBlendUsed: 0,
+     meaningTapped: 0,
+     voiceFitMatches: 0,
++    tapChecks: 0,
++    tapCheckRight: 0,
+   });
+   const recentWordsRef = useRef<string[]>([]);
+   const fastGuessesRef = useRef<number[]>([]);
+@@ -198,6 +207,7 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+     recentWordsRef.current = [next.w, ...recentWordsRef.current].slice(0, 6);
+     setCur(next);
+     setChoices(shuffle([next.w, next.options[0], next.options[1]]));
++    setTapCheck(null);
+     setSelectedIdx(null);
+     setEliminated([]);
+     setShakeIdx(null);
+@@ -325,7 +335,7 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+   const hasActiveVoiceFit = activePatternHasGrace || Boolean(activeWordOverride);
+ 
+   const hideTapChoices =
+-    canUseMic && !revealed && !sessionShowChoices && speakTries < settings.speakFirst;
++    canUseMic && !revealed && !sessionShowChoices && !tapCheck && speakTries < settings.speakFirst;
+ 
+   const calcPayout = useCallback(
+     (
+@@ -531,7 +541,7 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+   };
+ 
+   const handlePickSound = (idx: number) => {
+-    if (disabled || heatLeft > 0 || listening || eliminated.includes(idx)) return;
++    if (disabled || heatLeft > 0 || listening || eliminated.includes(idx) || idx >= choices.length) return;
+     setSelectedIdx(idx);
+     sound.sfx('tap');
+     sound.speakWord(choices[idx]);
+@@ -555,6 +565,10 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+   const handleForgeTap = () => {
+     if (disabled || heatLeft > 0 || listening || selectedIdx === null) return;
+     const picked = choices[selectedIdx];
++    if (tapCheck) {
++      handleTapCheckAnswer(picked);
++      return;
++    }
+     if (picked === cur.w) {
+       completeForge('tap');
+       return;
+@@ -586,6 +600,39 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+     }
+   };
+ 
++  // S-128: the student answers a tap check. Right counts as this try read aloud (first try pays
++  // like a first-try spoken read). Wrong is a normal miss, and the word's own three choices come back.
++  const handleTapCheckAnswer = (picked: string) => {
++    setTapCheck(null);
++    if (picked === cur.w) {
++      statsRef.current.tapCheckRight = (statsRef.current.tapCheckRight || 0) + 1;
++      completeForge('speak', false);
++      return;
++    }
++    const nextTries = tries + 1;
++    setTries(nextTries);
++    setSpeakTries((n) => n + 1);
++    statsRef.current.misses += 1;
++    const normal = shuffle([cur.w, cur.options[0], cur.options[1]]);
++    setChoices(normal);
++    setEliminated([]);
++    setSelectedIdx(null);
++    sound.sfx('soft');
++    triggerOverheatIfSpamming();
++    const pat = getWordPattern(cur, level.vowels[0]);
++    if (nextTries === 1) {
++      setShowTiles(true);
++      setFeedback(`Look at the ${hintSoundPhrase(cur, pat)}, then try again.`);
++      openRuleForCurrent(false);
++    } else {
++      setRevealed(true);
++      setShowTiles(true);
++      setSelectedIdx(normal.indexOf(cur.w));
++      setFeedback('Here it is. Listen, then tap Forge.');
++      sound.speakWord(cur.w);
++    }
++  };
++
+   const openVoiceCheck = (pat: PatternKey, word?: string) => {
+     sound.stopSpeaking();
+     speech.stop();
+@@ -594,7 +641,7 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+   };
+ 
+   const handleSpeak = async () => {
+-    if (disabled || heatLeft > 0 || !canUseMic) return;
++    if (disabled || heatLeft > 0 || !canUseMic || tapCheck) return;
+     if (listening) {
+       // Clicking again while listening submits right away for fast readers
+       speech.submitNow();
+@@ -611,6 +658,7 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+     const res = await speech.listen(
+       { ...cur, pattern: pat },
+       {
++        taughtPatterns: level.vowels,
+         onReady: () => {
+           setMicReady(true);
+           setFeedback('Speak now... tap again when done.');
+@@ -640,6 +688,18 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+       return;
+     }
+ 
++    // S-128: speech could not tell an accent from a decoding slip. Ask with two sound choices.
++    if (res.outcome === 'tapcheck' && res.tapCheck) {
++      statsRef.current.tapChecks = (statsRef.current.tapChecks || 0) + 1;
++      setTapCheck(res.tapCheck);
++      setChoices(shuffle(tapCheckChoices(res.tapCheck, cur.options, (w) => sound.hasWordClip(w))));
++      setEliminated([]);
++      setSelectedIdx(null);
++      setFeedback(TAP_CHECK_LINE);
++      sound.speakUI('forge.tapCheck', TAP_CHECK_LINE);
++      return;
++    }
++
+     if (res.outcome === 'down') {
+       setFeedback(res.reason || 'Microphone unavailable. Tap mode works for every word.');
+       return;
+diff --git a/src/lib/audio.ts b/src/lib/audio.ts
+index d56d659..4761f75 100644
+--- a/src/lib/audio.ts
++++ b/src/lib/audio.ts
+@@ -581,6 +581,12 @@ class SoundManager {
+     }
+   }
+ 
++  // S-128: true when an English word clip is in the loaded word manifest.
++  hasWordClip(word: string): boolean {
++    const map = this.wordManifest.en || {};
++    return Boolean(map[String(word || '').toLowerCase()] || map[word]);
++  }
++
+   async speakWord(word: string, lang: 'en' | 'es' = 'en'): Promise<void> {
+     const release = this.enterWordAudio();
+     try {
+diff --git a/src/lib/speech.ts b/src/lib/speech.ts
+index 836fb5b..f07318c 100644
+--- a/src/lib/speech.ts
++++ b/src/lib/speech.ts
+@@ -1,5 +1,6 @@
+ import { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';
+ import { isStaticHosting } from './assetUrl';
++import { decideTapCheck, TapCheck } from './tapCheck';
+ 
+ const DIRECT_SPEECH_WORKER_URL = 'https://rift-runners-speech.jimmaoscott.workers.dev';
+ 
+@@ -23,17 +24,21 @@ export interface SpeechDiagnostic {
+ }
+ 
+ export interface ListenResult {
+-  outcome: 'match' | 'miss' | 'nothing' | 'down' | 'again' | 'switch';
++  outcome: 'match' | 'miss' | 'nothing' | 'down' | 'again' | 'switch' | 'tapcheck';
+   engine: SpeechEngineMode;
+   heard: string;
+   note: string;
+   reason?: string;
+   diagnostic?: SpeechDiagnostic;
++  // S-128: set only when outcome is 'tapcheck'.
++  tapCheck?: TapCheck;
+ }
+ 
+ export interface ListenOptions {
+   onLevel?: (level01: number) => void;
+   onReady?: () => void;
++  // S-128: the level's lock patterns. Only the Forge passes this; it turns the tap check on.
++  taughtPatterns?: string[];
+ }
+ 
+ export interface PatternVoiceProfile {
+@@ -2503,7 +2508,33 @@ class SpeechVerifier {
+           const spanishSBlendMatch = getSpanishL1Mode()
+             ? matchesSpanishSBlendEpenthesis(word.w, [json.heard || '', ...chromeHeard])
+             : null;
+-          if (scored.outcome === 'match') {
++          // S-128: tap check (Spanish voice fit on, Forge only).
++          const tapCheck =
++            Array.isArray(options?.taughtPatterns) && getSpanishL1Mode()
++              ? decideTapCheck({
++                  target: word.w,
++                  isRune: word.kind === 'rune',
++                  pattern: word.pattern,
++                  taughtPatterns: options?.taughtPatterns,
++                  spanishL1: true,
++                  fitScore: scored,
++                  plainScore:
++                    scored.outcome === 'match'
++                      ? scoreAzureWord(json, word.w, word.kind === 'rune', { pattern: word.pattern, spanishL1: false })
++                      : null,
++                })
++              : null;
++          if (scored.outcome === 'match' && tapCheck) {
++            this.azureFailures = 0;
++            finish({
++              outcome: 'tapcheck',
++              engine: 'azure',
++              heard: heardText,
++              note: `tap check ${tapCheck.expected}>${tapCheck.heard} (${scored.note})`,
++              diagnostic: scored.diagnostic,
++              tapCheck,
++            });
++          } else if (scored.outcome === 'match') {
+             this.azureFailures = 0;
+             finish({
+               outcome: 'match',
+@@ -2578,6 +2609,16 @@ class SpeechVerifier {
+               heard: heardText,
+               note: `aligner glitch (${scored.note})`,
+             });
++          } else if (tapCheck) {
++            this.azureFailures = 0;
++            finish({
++              outcome: 'tapcheck',
++              engine: 'azure',
++              heard: heardText,
++              note: `tap check ${tapCheck.expected}>${tapCheck.heard} (${scored.note})`,
++              diagnostic: scored.diagnostic,
++              tapCheck,
++            });
+           } else {
+             finish({
+               outcome: 'miss',
