@@ -29,6 +29,7 @@ Updated December 7, 2026 (Test 62): S-112 and S-113 synced and passed; seven pro
    - S-121, then S-122 (IT Stage 1), then sync.
    - S-124 (Lab rule): ready now; run it before fix round 3.
    - S-125 (speech fixes from the mic test) any time; sync with the next batch.
+   - S-126 (re-record shash and juff, which Mr. Scott marked wrong on the listening page) any time; best right after S-120.
 2. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default (the mic stays on; a teacher turns it off if IT asks); no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up (4, 5, then every gap); Level Report rows stay as built. S-121 and S-122 are ready to run, any time, S-121 first.
 3. **Next Claude session (Sonnet):** pull the Studio and test whatever was synced (S-123, S-119 to S-122, S-124, S-125) against each prompt's Done when list and the files in `studio-code/`. Opus if S-120 (boss level words) is in the sync.
 4. **After Wed Dec 9 (Opus):** fix round 3 (8-seed tune, W8-L1 Photon Cannon, W8-L4 Nova, World 8 second answers, Chrono), after S-124 so nothing is tuned twice.

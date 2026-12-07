@@ -7,6 +7,7 @@ Newest entry at the top. Each session adds one entry.
 ## December 7, 2026: listening page rebuilt for every level
 
 - Mr. Scott ran this session. He asked for a page where he can listen to the words. One existed (word-sound-check.html, Nov 29) but stopped at Stonewatch Pass. Rebuilt it from Studio 56466e2 with the new script tools/word-sound-check/build.py: 16 levels, 646 rows, including the planned boss level Stormspire Keep, whose 115 new clips show "no sound file" until S-120 is synced. After that sync, "Changed only" then "Play changed" plays just the new clips. Tested in headless Chrome at 1366 x 768 and 1093 x 614 against a local copy of the sounds (1102 sounds loaded, no errors). Not heard by ear.
+- Mr. Scott listened and marked two W3-L4 sounds wrong: shash (a tap choice for shatch) and juff (a rune). The sound spellings are right, so only the recordings are redone: prompt S-126.
 - Rebuild it after any sync that adds a level: run dump_words.ts, then tools/word-sound-check/build.py.
 
 ---

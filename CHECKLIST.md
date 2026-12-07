@@ -217,6 +217,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Before a full class uses speak mode: Mr. Scott decides whether to move the Speech resource (reading-fluency-speech, East US) to Standard S0 with a budget alert, and whether the district pays. Until then, plan on speak mode for one or two students at a time. For 8 to 10 students at once: about $7 to $8 a month on S0; Claude recommends S0 with a $15 budget alert
 - [ ] Mr. Scott on the mic test page: 5 correct tries each of jut, jab, jog, chop, shut and shop, plus 2 vowel misreads of each, so Claude can decide the vowel-after-j rule (Test 61 problem 6)
 - [ ] Watch (Test 61): grip (g swallowed into r, 50), moth (th heard as t, 49), chib, chot, thab, one try each
+- [ ] Mr. Scott runs S-126 (re-record shash and juff, marked wrong on the listening page Dec 7), then listens again
 - [ ] Watch: grong. If students read it right and miss often, attach a mic test download and Claude checks the Azure numbers or makes it tap only
 - [ ] Watch: the 92 limit for a first letter heard as l or r has thin room (correct blank 92 to 97, dropped-letter readings up to 89 over two Azure runs); decide from real mic tries (Test 53 problem 1)
 - [ ] Watch: grace mode passes a swapped first letter (plack, vrog) at 84 or more; check real mic tries before changing (Test 52 problem 3)

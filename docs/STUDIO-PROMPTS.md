@@ -23,6 +23,52 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-126: Re-record two wrong sounds (shash, juff)
+
+Status: ready (any time; best right after S-120 so one listening check covers both)
+Prewritten code: none needed (audio only)
+Goes with: Mr. Scott's listening check on word-sound-check.html, Dec 7
+
+Why: Mr. Scott listened to the Mistveil Gorge (W3-L4) sounds and marked two clips wrong. "shash" is a tap choice for the rune shatch, so if it is said wrong the student cannot tell the choices apart. "juff" is a rune the student must read and hear.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-126: re-record 2 clips in public/assets/audio/words/sprite.mp3. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section; "es" timings only if they have to move), docs/SESSION-LOG.md.
+Leave alone: everything in src/, scripts/, docs/word-ipa.json, all other word and sound clips, the "es" Spanish audio, UI sounds, narration, word lists and levels.
+
+Record in Leda's voice, American English, each from a new take. Mr. Scott marked the current clips wrong. The sounds are in docs/word-ipa.json in jimmaoscott-lang/rift-runners and are right there; only the recordings are wrong.
+
+1. "shash" /ʃæʃ/. Made-up word. It rhymes with "cash", "dash" and "mash", and it starts with the sh of "ship". One syllable: sh, short a as in "cat", sh. It must not sound like "shush", "sash", "slash", "shack" or "shatch" (no t or ch sound at the end).
+2. "juff" /dʒʌf/. Made-up word. It rhymes with "puff", "cuff" and "stuff", and it starts with the j of "jump". One syllable: j, short u as in "cup", f. It must not sound like "jeff", "jiff", "chuff", "huff" or "judge". The last sound is a plain f with no "uh" after it.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB.
+
+Before packing, listen back to each new take (or have the model write down what it hears). If it does not match the notes above, record it again. In your reply, say how you checked each one and what the old clip was saying, if you can tell.
+
+Must keep working: tapping any word, choice, sound tile and recent word; slow blend; the rule card; speech checking; Spanish clips; save data.
+
+Run npm run check:audio (0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-126: re-recorded shash and juff" with the check:audio output.
+
+Done when:
+- shash and juff are new takes that match the notes above; every other clip is unchanged.
+- check:audio shows 0 problem clips; lint and build pass.
+- Sync with the current batch (two small audio files change).
+```
+
+Done when (Mr. Scott checks, after syncing):
+1. Open https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html, tick Changed only, press Play changed.
+2. shash rhymes with cash. juff rhymes with puff.
+3. In the W3-L4 rows, play the shatch row (shatch, shash, shad) and the juff row (juff, jug, jut): each of the three sounds clearly different.
+
+CLAUDE TESTS AFTER:
+- Only the listed files changed; the 2 clips are new and the others keep the same lengths (Spanish clips unchanged).
+- If juff was wrong because the voice cannot say it cleanly, check whether Azure can judge it; if not, a follow-up makes it tap only.
+
+---
+
 ## S-125: Speech fixes from Mr. Scott's Dec 6 mic test (first sound, tch, x, two ng runes tap only)
 
 Status: ready (any time; no order needed with the other waiting prompts)
