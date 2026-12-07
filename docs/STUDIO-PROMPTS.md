@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-133: Power Plan note says "8-seed tune" (Lab only, one line)
 
-Status: ready (run after S-132)
+Status: ON HOLD (Mr. Scott, Dec 7)
 Prewritten code: no (one text change)
 Goes with: Test 64 problem 1
 
@@ -56,7 +56,7 @@ CLAUDE TESTS AFTER:
 
 ## S-132: Kinder miss wording and a Spanish line under the Forge feedback
 
-Status: ready
+Status: ON HOLD (Mr. Scott, Dec 7: Spanish supports work paused)
 Prewritten code: yes (tested on Studio 08c2f1a; folder studio-code/S-132/)
 Goes with: CHECKLIST Spanish supports item "Spanish line under miss coaching; mic-blaming wording"; supports review item 5; DESIGN.md section 8
 
@@ -1246,7 +1246,7 @@ CLAUDE TESTS AFTER: diff of the Studio against studio-code/S-112 and studio-code
 
 ## S-93: Report how progress is saved (look only, no changes)
 
-Status: ready (Dec 7 batch: run after S-132 and S-133, then sync)
+Status: ON HOLD (Mr. Scott, Dec 7)
 Goes with: CHECKLIST "Features still to come", student Chromebook login test (Dec 5)
 
 Why: Mr. Scott asked (Dec 5) whether saved progress can hit browser limits. Kill counts are tiny, so no. The real risk is school Chromebooks clearing browser data at sign-out, and progress needs to carry between devices anyway. This prompt only asks AI Studio to explain the current save system.

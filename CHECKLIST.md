@@ -23,7 +23,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Mr. Scott: run S-128 in AI Studio and sync now; then run S-129 and sync now. Claude tests both (Studio 99008d0 and c679c9e, Test 66: passed)
 - [x] Teacher note prompt (Opus, Dec 7): S-130 (teacher note behind Teacher Mode, neutral names, sound check and Spanish voice fit counts, caution line; studio-code/S-130/) and S-131 (Forge score readout Teacher Mode only, +18 during a sound check; studio-code/S-131/). Test 67
 - [x] Mr. Scott: run S-130 in AI Studio, then S-131, then sync once. Claude tests both (Studio 08c2f1a, Test 68: passed)
-- [ ] Mr. Scott: run S-132, then S-133, then S-93, then sync once. Claude tests them
+- [ ] ON HOLD (Mr. Scott, Dec 7): S-132, S-133 and S-93. Do not run until he asks
 - [ ] Mr. Scott: listen to the two new Leda lines (the tap check line, and "Want Spanish help?" on a fresh device)
 - [ ] Mr. Scott, after S-128 syncs, on the real mic with Spanish voice fit on: ship said as "chip" and chop as "shop" (W2-L1), thin as "tin" (W2-L2), rip as "rep" and peg as "pig" (W1-L3). Each should show the two-sound Sound check
   - Dec 7: ship said as "chip" and chop said as "shop" on the real mic both showed the Sound check (2 sound buttons), as designed. The rest (thin as "tin", rip as "rep", peg as "pig") is put off until later; Mr. Scott does not want a full level playthrough for it now

@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 7, 2026 (Test 68): every prompt through S-131 is synced and tested. Next batch: S-132 (miss wording and a Spanish line under Forge coaching), S-133 (Lab note text), S-93 (save report). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 7, 2026 (Test 68): every prompt through S-131 is synced and tested. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Next: fix round 4 (balance). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -36,13 +36,14 @@ Updated December 7, 2026 (Test 68): every prompt through S-131 is synced and tes
    - Mic test page (rebuilt from 8eddb92): say peg, bike, jetch and next right, then "nest" for next. Also 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each (for the vowel-after-j rule).
    - In Stormspire Keep: tap the s tile in rose and use (z sound). Play The Silver Crown once. Say "odd" for "old" on the mic. Email IT if not sent.
    - Later, not now (Mr. Scott, Dec 7): the rest of the real-mic tap check (thin as "tin" in W2-L2, rip as "rep" and peg as "pig" in W1-L3). Ship as "chip" and chop as "shop" already showed the Sound check. Listen to the tap check line and, on a fresh device (or a private window), the "Want Spanish help?" line.
-2. **AI Studio:** run S-132, then S-133, then S-93, then sync once. S-118 stays on hold.
-3. **Next Claude session (Sonnet):** test S-132, S-133 and S-93 after the sync (scripts `s132_forge_spanish.py`, `test_forgeSpanish.mts`; read docs/SAVE-REPORT.md). Then fix round 4 (Opus).
+2. **AI Studio:** nothing to run now. S-132, S-133, S-93 and S-118 are on hold.
+3. **Next Claude session (Opus):** fix round 4 (Hard rule 3 on W8-L3, W5-L2, W4-L4; W8-L4 on the line; inputs listed in CHECKLIST Power Plan step 2). When S-132 comes off hold: test with `s132_forge_spanish.py` and `test_forgeSpanish.mts`.
 4. **Fix round 3 done and tested (S-127, Test 64).** Next balance step: fix round 4, Hard rule 3 on W8-L3, W5-L2, W4-L4 (W8-L4 on the line).
 5. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default; no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up; Level Report rows stay as built.
 6. **Spanish supports (Dec 7):** give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx` and `docs/spanish-review/New lines Dec 7.md` and attach the filled sheet to a Claude session when it comes back. When the Chromebook arrives, turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays.
 
 ## Waiting or on hold
+- S-132, S-133, S-93 on hold (Mr. Scott, Dec 7). S-132's code was tested on 08c2f1a; if the Forge changes first, recheck it before running.
 - S-118 (music off) on hold. Expert hero power on hold.
 - Power Plan: steps 2 (round 3 leftovers) to 6 still open; new maps, towers and creatures for W3-L4, W3-L5 and the boss wait for the plan to lock.
 - Watch items: v for b in a blend in Spanish mode (vroke, vlaze; computer voices only, Test 63); grong on the mic; grip, moth, chib, chot and thab (Test 61); "job" passes for jab (vowel after j); the 92 start-blend limit; grace mode swapped first letter; Slow and Stop rows ranking above Kills on the Level Report.
