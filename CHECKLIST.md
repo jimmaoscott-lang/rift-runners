@@ -24,7 +24,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [ ] Teacher note prompt (next Claude session): Results "Teacher / IEP Note" box and the Settings "Teacher Progress & Accommodation Snapshot" behind the teacher lock; support names without ELL or L1; tap check counts and emergent bilingual wording in the note; Forge score readout Teacher Mode only; Forge button shows +18 during a first-try tap check (Tests 65 and 66)
 - [ ] Mr. Scott: listen to the two new Leda lines (the tap check line, and "Want Spanish help?" on a fresh device)
 - [ ] Mr. Scott, after S-128 syncs, on the real mic with Spanish voice fit on: ship said as "chip" and chop as "shop" (W2-L1), thin as "tin" (W2-L2), rip as "rep" and peg as "pig" (W1-L3). Each should show the two-sound Sound check
-  - Dec 7: ship and shop passed on the real mic. The rest (thin as "tin", rip as "rep", peg as "pig") is put off until later; Mr. Scott does not want a full level playthrough for it now
+  - Dec 7: ship said as "chip" and chop said as "shop" on the real mic both showed the Sound check (2 sound buttons), as designed. The rest (thin as "tin", rip as "rep", peg as "pig") is put off until later; Mr. Scott does not want a full level playthrough for it now
 
 ## Level workflow (approved Dec 7, docs/LEVEL-WORKFLOW.md)
 
