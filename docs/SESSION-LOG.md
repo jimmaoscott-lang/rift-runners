@@ -4,6 +4,13 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026: level workflow approved; fix round 3 and the art list started
+
+- Mr. Scott ran this session (same chat as the Dec 6 late entry). He asked for a level development workflow; Claude wrote docs/LEVEL-WORKFLOW.md and he approved it: three sittings per level, the art bank, play check on Normal and Expert. Short version added to CLAUDE.md and AI-STUDIO.md.
+- He also said fix round 3 no longer waits for Wednesday. Started it as an Opus job, and a Sonnet job for the World 3 art list. Results follow in a later entry.
+
+---
+
 ## December 7, 2026 (Opus): Test 63, S-119 to S-126 synced and tested
 
 - Mr. Scott ran this session. He asked for the full browser test of S-123, S-119 and S-120, plus everything else he synced (S-121, S-122, S-124 to S-126).

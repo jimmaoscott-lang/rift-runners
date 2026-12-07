@@ -9,6 +9,7 @@ Updated December 7, 2026 (Test 63): every waiting prompt (S-119 to S-126) is syn
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 7: Mr. Scott approved the level workflow (docs/LEVEL-WORKFLOW.md): nine stages, three AI Studio sittings per level, an art bank for spare AI Studio time, play check on Normal and Expert. The World 3 art list is being written (docs/ART-LIST-W3.md).
 - Dec 7 (Test 63): S-119 to S-126 all passed. Prewritten code matches studio-code exactly; Level Report buttons on screen at both sizes; Stormspire Keep words match Claude's list (0 flags) and play the right sounds; Tap only mode and the teacher code pass every check; the speech fixes score as predicted (462 of 483 marked mic tries right, up from 454). The Silver Crown's Lab numbers moved because S-124 now counts battle orders (planned). The mic test page needed a one-line fix for Tap only mode; rebuilt from 8eddb92.
 - Dec 7 (Test 62): S-112 and S-113 passed. Files match studio-code byte for byte, every Power Plan number is unchanged, runs are about 2x to 3x faster on 4 cores, Stop/Close/Resume clean, keep-awake and save warning work, golden plans 0 of 120 moved.
 - Dec 7 (later): Mr. Scott answered the review questions: a Spanish teacher will review the Spanish (sheet ready in `docs/spanish-review/`); the student controls the supports; students are a blend of all three kinds; the school is in Texas; no Chromebook yet. Decisions in DESIGN.md section 8. Next: the tap check prompt (Opus).
@@ -29,7 +30,7 @@ Updated December 7, 2026 (Test 63): every waiting prompt (S-119 to S-126) is syn
    - In Stormspire Keep: tap the s tile in rose and use (z sound). Play The Silver Crown once. Say "odd" for "old" on the mic. Email IT if not sent.
 2. **Nothing waits in AI Studio** except S-93 (save report, look only) any time. S-118 stays on hold.
 3. **Next Claude session (Opus):** the tap check prompt with prewritten code (Spanish supports), then the first-launch language question prompt.
-4. **After Wed Dec 9 (Opus):** fix round 3 (8-seed tune, W8-L1 Photon Cannon, W8-L4 Nova, World 8 second answers, Chrono). S-124 is in, so nothing is tuned twice.
+4. **Fix round 3 (Opus): started Dec 7.** Mr. Scott said not to wait for Wednesday. Report will be docs/balance-sweeps/2026-12-07-fix-round-3.md, with prewritten code and a prompt.
 5. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default; no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up; Level Report rows stay as built.
 6. **Spanish supports (Dec 7):** give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx` and attach the filled sheet to a Claude session when it comes back. When the Chromebook arrives, turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays.
 

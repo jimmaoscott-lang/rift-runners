@@ -1,6 +1,6 @@
-# Level Development Workflow (proposed)
+# Level Development Workflow
 
-Written December 7, 2026 (Claude) at Mr. Scott's request. Status: **proposed, waiting for Mr. Scott's OK.** Once approved, the short version goes into `CLAUDE.md` and each level gets a tracker row in `CHECKLIST.md`.
+Written December 7, 2026 (Claude) at Mr. Scott's request. Status: **approved by Mr. Scott, December 7, 2026.** Three sittings per level is fine (he gets about 10 hours of AI Studio time the way the work has been going). The art bank is on. The play check is Normal and Expert; he plays other difficulties when he wants to. The short version is in `CLAUDE.md`.
 
 ## The idea
 
@@ -84,19 +84,13 @@ One Opus session per level (the brief) is the target. Everything else should fit
 | W3-L6 Stormspire Keep | Built; 3 clips in S-126; full test running | Waiting: own map, Flamethrower, boss creature, Rift Seal | Waiting |
 | World 4 | Word plan done | Needs the world gate | Not started |
 
-The World sittings for all three World 3 levels wait on one thing: the Power Plan lock (fix round 3 after Dec 9, then steps 3 and 4).
+The World sittings for all three World 3 levels wait on one thing: the Power Plan lock (fix round 3, then steps 3 and 4).
 
 ## Proposed order from here
 
 1. Finish the queue: S-126, S-121, S-122, S-124, S-125. Sync. Listen to the five re-records.
-2. Fix round 3 (Opus, after Dec 9), then Mr. Scott's game-feel decisions, then lock the Power Plan.
+2. Fix round 3 (Opus; started Dec 7, Mr. Scott said not to wait for Wednesday), then Mr. Scott's game-feel decisions, then lock the Power Plan.
 3. In the meantime, Claude writes the **World 3 art list** so Mr. Scott can start the art bank: three maps, three towers, five creatures and the boss.
 4. World sittings for W3-L4, W3-L5 and W3-L6, one level at a time through stages 5 to 9.
 5. Retune Worlds 1 to 3 once, to the plan.
 6. World 4 Level 1 is the first level to go through all nine stages in order.
-
-## What Mr. Scott needs to decide about this proposal
-
-1. Is three sittings per level realistic for your AI Studio limits, or should the Words sitting be split when a level has more than about 100 clips?
-2. Do you want the art bank? If yes, Claude writes the World 3 art list next.
-3. Is playing each level on Normal and Expert the right play check, or do you want Hard in there too?

@@ -49,6 +49,16 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
 
 Headless testing has limits: it cannot hear audio, use a real mic, or reach the speech worker from Claude's computer. Say so in the report, and list what Mr. Scott should check by hand.
 
+## Level workflow (Mr. Scott, Dec 7)
+
+Full version: `docs/LEVEL-WORKFLOW.md`. Every new level moves through nine stages: 1 Brief (Claude, Opus: word list, map path, tower, creatures, waves, reading text, one list of questions), 2 Prewrite (Claude tests the code and writes three batches), 3 Build A Words (Mr. Scott, sync), 4 Listen (listening page, Changed only, Copy my list), 5 Build B World (map, tower, creatures, sync), 6 Test (Claude), 7 Build C Fixes and balance (sync), 8 Play (Normal and Expert, 10 words on the mic, three lines back), 9 Close.
+
+- Claude stays one level ahead of the build, never two.
+- **One Claude session writes to this repo at a time.** Before writing, fetch `main`; if another session is active, hand it the work or wait.
+- The art bank: each world has an art list (`docs/ART-LIST-W#.md`). Mr. Scott makes pieces in spare AI Studio time; they wait until their level's World batch wires them in.
+- No new level starts while a problem ranked 1 or 2 is open on the level before it.
+- One Opus session per level (the brief) is the target; Sonnet for the rest.
+
 ## Writing AI Studio prompts
 
 Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that file. Rules:
@@ -106,4 +116,6 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `docs/ARSENAL.md` | Creature and defender design notes |
 | `tools/` | Decodability checker and other helpers |
 | `studio-code/` | Code Claude prewrote and tested for AI Studio to copy, one folder per prompt |
+| `docs/LEVEL-WORKFLOW.md` | The nine stages every new level goes through |
+| `word-sound-check.html` | The listening page (rebuild with `tools/word-sound-check/build.py` after a sync that adds a level) |
 | `game/` | The frozen old build (archive) |

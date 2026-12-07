@@ -21,6 +21,12 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [ ] Mr. Scott (Dec 7): when the Chromebook arrives, turn on Español, tap a Spanish meaning, and tell Claude whether a Spanish voice plays
 - [ ] Opus (Dec 7): tap check prompt with prewritten code, then the first-launch language question prompt (full list under "Features still to come", Spanish supports review)
 
+## Level workflow (approved Dec 7, docs/LEVEL-WORKFLOW.md)
+
+- [x] Mr. Scott approved: nine stages, three sittings per level, art bank, play check on Normal and Expert
+- [ ] World 3 art list for the art bank (docs/ART-LIST-W3.md, being written Dec 7); Mr. Scott makes pieces in spare AI Studio time
+- [ ] Fix round 3 started Dec 7 (Mr. Scott: no need to wait for Wednesday); then game-feel decisions and the Power Plan lock
+
 ## Balance and playtests
 
 - [ ] Lab speed (Fable review 2, checked in Test 54): same numbers, faster Lab. Do before fix round 3
