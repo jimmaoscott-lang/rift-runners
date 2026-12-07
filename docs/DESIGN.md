@@ -499,6 +499,12 @@ Every later world adds its own creatures with new tricks (burrowers, healers, in
 - **One-tap ELL preset** in Settings that turns on every Spanish support at once.
 - **Teacher note** lists which ELL supports were on and how often each was used (Spanish meanings, voice fit matches, tap checks, Slow Blend).
 - **Slow Blend** (for every reader): a Slow button beside the word speaker plays each sound while its letter lights up, then the whole word.
+- **Decisions from the Dec 7 review (report: `reports/Emergent bilingual supports review.md`):**
+  - **Who turns supports on (Mr. Scott):** the student. No teacher lock. Claude's call on how: every student sees one short language question at first launch ("Want Spanish help? You can change this any time."), each of the five switches stays separate, and no student screen says "ELL". The preset gets a neutral name ("Spanish help" / "Ayuda en español").
+  - **Student mix (Mr. Scott):** a blend of all three kinds: students who read Spanish and are new to English, students who speak Spanish and read little in any language, and students raised in U.S. schools with fluent spoken English. Claude's call: no single support is the default for everyone. Spanish meanings must be heard as well as read, the English meaning gets audio, and pictures for concrete words are added, since pictures serve all three groups.
+  - **Texas (Mr. Scott):** the school is in Texas. Use "emergent bilingual" in teacher-facing text. The teacher note's support counts are worded for LPAC and ARD use.
+  - **Tap check comes first (Claude):** the unbuilt tap check above is the first prompt. It also covers short a/o and short i/e misses when the Spanish voice fit is on: the student gets two tap choices in place of a miss, since those vowel pairs are known Spanish patterns and the speech check cannot tell accent from decoding.
+  - **Review under way:** a Spanish teacher is reviewing the Spanish lines using `docs/spanish-review/Spanish review sheet.xlsx` (313 meanings, 51 sound tips, 115 captions from Studio 82d82d1; story scene captions left out because cutscenes are paused).
 - **Spanish review rule:** Mr. Scott does not speak Spanish, and AI-drafted Spanish can be off. The Gemini build's `src/data/ellSpanish.ts` is a starting draft. A Spanish-speaking colleague or student reviews the Spanish lines in `game/data/strings.json` before students see them.
 
 ---
