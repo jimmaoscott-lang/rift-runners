@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 7, 2026 (Opus): Test 66, S-128 and S-129 tested
+
+- Mr. Scott ran this session. Studio repo only read (c679c9e).
+- S-128 (99008d0) and S-129 (c679c9e) passed every Done when item Claude can test. Prewritten logic equals studio-code exactly; lint and build pass; unit checks 31 of 31 and 11 of 11; mic replay 16 of 517 (same 16); tap check and question card checked in headless Chrome at 1366 x 768 and 1093 x 614.
+- New problems (all for the teacher note prompt): results support list says "Spanish L1 Voice Fit"; Settings Teacher Progress section (IEP/ELL wording) has no teacher lock; Forge button says +12 during a tap check that pays 18. check:audio still shows only the old scrape tail on Claude's computer.
+- Test scripts: new `s129_language_check.py`; `s128_tapcheck_e2e.py` runs at both sizes, presses SAY IT once and retries the word swap; `w3l2_open.py` saves `languageAsked: true` so the question card does not block older tests.
+- No prompts written this session (asked to test only). Next: the teacher note prompt (Opus).
+
+---
+
 ## December 7, 2026 (Opus): S-128 tap check and S-129 Spanish help question, prewritten and tested
 
 - Mr. Scott ran this session. Studio repo only read (f9aa406).

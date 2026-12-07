@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-129: First-launch "Spanish help" question, and the neutral name "Spanish help" on student screens
 
-Status: ready (run after S-128)
+Status: built, synced and tested (Studio c679c9e, Dec 7). Test 66: passed
 Prewritten code: yes, logic only (tested on Studio f9aa406 with S-128 applied; folder studio-code/S-129/)
 Goes with: CHECKLIST "Spanish supports review": first-launch language question, neutral preset name, each switch separate; DESIGN.md section 8.1, Dec 7 decisions
 
@@ -83,7 +83,7 @@ CLAUDE TESTS AFTER:
 
 ## S-128: Tap check when the Spanish voice fit cannot tell an accent from a decoding slip
 
-Status: ready
+Status: built, synced and tested (Studio 99008d0, Dec 7). Test 66: passed. Mr. Scott still checks it on the real mic
 Prewritten code: yes (tested on Studio f9aa406; folder studio-code/S-128/)
 Goes with: CHECKLIST "Spanish supports review": tap check prompt with prewritten code; DESIGN.md section 8.1 (tap check); review report gap 3
 

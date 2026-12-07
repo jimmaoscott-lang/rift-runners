@@ -4,6 +4,36 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 66: S-128 and S-129 synced (Studio 99008d0 and c679c9e, December 7, 2026, Opus)
+
+Synced: two commits. 99008d0 (S-128, tap check) and c679c9e (S-129, Spanish help question).
+
+Result: **S-128 and S-129 passed every Done when item Claude can test.** Three new student-screen problems are listed below; all three go in the teacher note prompt with the two from Test 65. Nothing broke.
+
+| Check | Result |
+|---|---|
+| Files match studio-code | f9aa406 plus `S-128.patch`, `tapCheck.ts`, `S-129.patch` and `languageQuestion.ts`: speech.ts, audio.ts, metrics.ts, tapCheck.ts and languageQuestion.ts are identical to c679c9e. RuneForgePanel.tsx differs only in the look the prompt gave to AI Studio (2 columns, "Sound check" label, greyed SAY IT). |
+| Nothing else moved | No file in src/balance, src/data, the teacher code, Voice Check or the Lab screen changed, so the Lab, golden plans, words and Tap only mode are untouched. |
+| Lint and build | Pass. |
+| check:audio | 1 problem: the old scrape tail (-39.0 dB, limit -40), same as every run on Claude's computer since Test 63 (the word clips did not change). The two new UI clips are in the manifest with nothing else changed: forge.tapCheck 6.4 s, peak -3.2 dB; lang.ask 3.1 s, peak -1.6 dB. Not heard. |
+| Unit checks on the synced code | test_tapCheck.mts 31 of 31; test_languageQuestion.mts 11 of 11. |
+| Saved mic replay (`s128_tapcheck_replay.mts`) | 16 of 517 tries become tap checks, the same 16 as in the S-128 README (12 short i/e, 2 short a/o, 2 sh/ch). |
+| S-128 in headless Chrome (`s128_tapcheck_e2e.py`, now at both sizes) | W2-L1 ship heard as chip, fit on: "Sound check" label, 2 sound buttons on screen, the tap check line, SAY IT greyed and disabled. Right tap pays 18 (225 to 243). Wrong tap: no crystals, three choices (ship, sip, chip) and the Sound Rule card. Fit off: normal miss, "Let's check the sh sound, then read it again", 3 buttons, no tap check. W1-L3 peg heard as pig: 2 buttons, right pays 18 (155 to 173). Same at 1366 x 768 and 1093 x 614. No missing-clip notes for forge.tapCheck. |
+| S-129 in headless Chrome (new `s129_language_check.py`, 62 checks, all pass) | Fresh device: the card covers the title screen first, fits with no scrolling at both sizes, English line 28 px Lexend, every button 44 px or taller (answer buttons 72), exact text, no ELL, L1 or test words. Both speakers play with no console errors. Yes: 5 of 5 on, panel reads "Spanish help / Ayuda en español", no question after reload, one switch off leaves four on. No thanks with captions already on: only languageAsked changes. Escape: same as No. Older save with progress: asked once, progress and settings kept, not asked again. Settings row reads "Spanish help (Ayuda en español)". |
+
+**Ranked problems**
+
+1. **Rank 3: the results screen support list still says "Spanish L1 Voice Fit".** S-129 renamed the label to "Spanish help:", but the names in the list come from `metrics.ts` (`ellSupports`), which S-129 left alone. A student with the fit on sees "Spanish help: Spanish L1 Voice Fit, ...". Fixed by putting the box behind the teacher lock (Test 65 problem 1), plus renaming the list items. Sure (code reading).
+2. **Rank 3: Settings shows "Teacher Progress & Accommodation Snapshot" to students.** The section says "Copy a ready-to-paste IEP/ELL summary" and "Active ELL supports: 0" with no teacher lock (seen in the browser as a student). Older than S-129, and S-129 left it for the teacher note prompt on purpose. Same fix: teacher lock. Sure.
+3. **Rank 3 (Test 65 problem 2, now more visible): the Forge score readout.** During a tap check it prints "azure: tap check sh>ch (vowel ɪ 68 ...) [Spanish L1 fit]" under the tap check line. Fix in the same prompt: Teacher Mode only. Sure.
+4. **Rank 4: the Forge button says "+12" during a tap check, but a right tap pays 18.** The student is told the tap pays less than it does. Small; fold into the same prompt (show +18 while a tap check is open on the first try). Sure.
+
+Test script notes: `w3l2_open.py` now saves `languageAsked: true`, or the question card would cover the title screen in every older test. `s128_tapcheck_e2e.py` presses SAY IT once (a second press is a second try) and retries the word swap until it holds.
+
+**Headless limits:** no audio and no real mic. Mr. Scott checks by hand: (1) the tap check on the real mic with the Spanish voice fit on (ship said as "chip" and chop as "shop" in W2-L1, thin as "tin" in W2-L2, rip as "rep" and peg as "pig" in W1-L3); (2) both new Leda lines sound right; (3) the Spanish speaker on the question card plays a Spanish voice on the Chromebook.
+
+---
+
 ## Test 65: code check while prewriting S-128 and S-129 (Studio f9aa406, December 7, 2026, Opus)
 
 No new sync since Test 64. This session prewrote and tested the tap check (S-128) and the first-launch Spanish help question (S-129) on a scratch copy of f9aa406. Results of those tests are in `studio-code/S-128/README.md` and `studio-code/S-129/README.md`: lint and build pass, 31 of 31 and 11 of 11 unit checks pass, 16 of 517 saved mic tries become tap checks (all on the intended pairs), and the Forge flow works end to end in headless Chrome with a fake mic and a faked speech worker reply.
