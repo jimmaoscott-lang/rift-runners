@@ -31,7 +31,11 @@ Updated December 7, 2026: nine prompts are waiting with prewritten, tested code;
 2. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default (the mic stays on; a teacher turns it off if IT asks); no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up (4, 5, then every gap); Level Report rows stay as built. S-121 and S-122 are ready to run, any time, S-121 first.
 3. **Next Claude session (Sonnet):** pull the Studio and test whatever was synced against each prompt's Done when list and the files in `studio-code/`.
 4. **After Wed Dec 9 (Opus):** fix round 3 (8-seed tune, W8-L1 Photon Cannon, W8-L4 Nova, World 8 second answers, Chrono), after S-124 so nothing is tuned twice.
-5. **Mr. Scott by hand, no AI Studio needed:** on the mic test page, 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each (for the vowel-after-j rule); play The Silver Crown; listen to Slow blend on place and kind; say "odd" for "old" on the mic; at 125% zoom win Level 1 and look for the Next button; email IT if not sent.
+5. **Spanish supports (Dec 7):**
+   - Mr. Scott: give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx`; attach the filled sheet to a Claude session when it comes back.
+   - Mr. Scott: when the Chromebook arrives, turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays.
+   - Next Claude session (Opus): the tap check prompt with prewritten code, then the first-launch language question prompt.
+6. **Mr. Scott by hand, no AI Studio needed:** on the mic test page, 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each (for the vowel-after-j rule); play The Silver Crown; listen to Slow blend on place and kind; say "odd" for "old" on the mic; at 125% zoom win Level 1 and look for the Next button; email IT if not sent.
 
 ## Waiting or on hold
 - S-118 (music off) on hold. Expert hero power on hold. S-93 (save report, look only) any time.

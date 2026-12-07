@@ -17,6 +17,9 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Mr. Scott runs S-43 and syncs; Claude tests it (passed Dec 2)
 - [ ] Mr. Scott emails IT (Dec 2): unblock the four addresses above, a student login, and a student Chromebook for testing
   - The four addresses: `jimmaoscott-lang.github.io`, `rift-runners-speech.jimmaoscott.workers.dev`, `fonts.googleapis.com`, `fonts.gstatic.com`
+- [ ] Mr. Scott (Dec 7): give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx`; attach the filled sheet to a Claude session when it comes back
+- [ ] Mr. Scott (Dec 7): when the Chromebook arrives, turn on Español, tap a Spanish meaning, and tell Claude whether a Spanish voice plays
+- [ ] Opus (Dec 7): tap check prompt with prewritten code, then the first-launch language question prompt (full list under "Features still to come", Spanish supports review)
 
 ## Balance and playtests
 
