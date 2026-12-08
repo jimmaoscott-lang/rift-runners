@@ -19,6 +19,8 @@ Synced: one commit, eee5484, holds S-134, S-136 and S-137. Every changed file eq
 2. **Rank 2: stutter in bonus waves.** Seen on a desktop, so a school Chromebook will be worse. Cause found (Sonnet helper, checked by Claude): every frozen or just-hit creature is recolored with ctx.filter on every frame, about 2.4 ms each; nothing grows without limit, and JavaScript and React are cheap. Fix S-138 (tint once, reuse): bonus 3 p95 frame 183 ms to 17 ms in headless Chrome; still 10 to 15 frames a second with the CPU slowed 4x to 6x, so a Chromebook may need the second-tier fixes. Report: docs/perf/2026-12-07-bonus-wave-stutter.md. Sure about the cause in headless Chrome; about 70% sure it is the main cause on a real GPU.
 3. **Watch: the Sentinel Lens shows "Total 0" kills.** Its arrows are weak (6 damage) and its job is the ring, so 0 kills can be honest. Check in the Level Report whether Rail kills on Stalkers should credit the Lens later.
 
+**Mr. Scott's Normal play (Dec 8, Studio 897dc1a):** Mistveil Gorge on Normal, reading every word right on the first try, no Rail Turret (Frost, Ember, Tesla, Acid, Rift Crystal Launcher, Lens), one build chance skipped in the bonus waves: reached Bonus 3 of 3 with the Anchor at 20 of 20. Expected: Normal is set for a reader at about 60% accuracy, and a fluent reader earns far more crystals. It also agrees with the round 4 runs (Normal barely depends on the Rail). The Lens again shows Total 0 (watch item 3).
+
 **Headless limits:** Claude has not played eee5484 in headless Chrome yet. That full test (both sizes, Wave 2 scout, the ring) is the level's close-out step.
 
 ---
