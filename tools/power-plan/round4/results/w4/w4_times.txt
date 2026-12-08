@@ -1,0 +1,9 @@
+00:03:32 start w4 x1.0
+00:24:48 done w4 x1.0
+00:24:48 start w4 x0.9
+00:52:40 done w4 x0.9
+00:52:40 start w4 x0.85
+01:22:12 done w4 x0.85
+01:22:13 start w4 x0.8
+01:47:39 done w4 x0.8
+ALLDONE
