@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Fix round 4 (Dec 8, 2026): kill crystal cap in the real game (Mr. Scott's Dec 4 economy: kill cap 40 a wave).
+
+Usage: killcap_patch.py ROOT [CAP]   (scratch copy only; CAP default 40)
+- sim.ts: export WAVE_KILL_CAP; levels outside Power Plan rules now cap kill crystals per wave too
+  (Power Plan rules keep 40 x the world pay multiplier, unchanged).
+- CanvasBattleEngine.ts: counts kill crystals per wave, pays at most WAVE_KILL_CAP a wave, floating text
+  shows what was paid (none once the cap is reached).
+Fails loudly if an anchor is missing.
+"""
+import sys
+root = sys.argv[1]; cap = int(sys.argv[2]) if len(sys.argv) > 2 else 40
+def edit(path, pairs):
+    p = f'{root}/{path}'; s = open(p).read()
+    for old, new in pairs:
+        assert s.count(old) == 1, (path, old[:60], s.count(old))
+        s = s.replace(old, new)
+    open(p, 'w').write(s)
+edit('src/balance/sim.ts', [
+    ("export const TRAIL_MIN_PROGRESS = 0.25;",
+     f"export const TRAIL_MIN_PROGRESS = 0.25;\n// Fix round 4 (Dec 8, 2026): most crystals a wave's kills can pay in the real game (Mr. Scott's Dec 4 economy).\nexport const WAVE_KILL_CAP = {cap};"),
+    ("      this.payMult = 1;\n      this.waveKillCap = Infinity;",
+     "      this.payMult = 1;\n      this.waveKillCap = WAVE_KILL_CAP;"),
+    ("      const kp = this.powerPlanRules\n        ? Math.max(0, Math.min(cr.shards, this.waveKillCap - this.waveKillCrystals))\n        : cr.shards;",
+     "      const kp = Math.max(0, Math.min(cr.shards, this.waveKillCap - this.waveKillCrystals));"),
+])
+eng = 'src/game/CanvasBattleEngine.ts'
+s = open(f'{root}/{eng}').read()
+import re
+m = re.search(r"import \{([^}]*)\} from '\.\./balance/sim';", s)
+assert m, 'engine does not import from ../balance/sim'
+edit(eng, [
+    (m.group(0), m.group(0).replace('{' + m.group(1) + '}', '{' + m.group(1).rstrip().rstrip(',') + ', WAVE_KILL_CAP }')),
+    ("  private shards = 0;\n", "  private shards = 0;\n  private waveKillCrystals = 0;\n"),
+    ("  private startNextWave() {\n    this.wave += 1;\n", "  private startNextWave() {\n    this.wave += 1;\n    this.waveKillCrystals = 0;\n"),
+    ("      this.shards += cr.shards;\n      this.crystals += cr.shards;\n",
+     "      const killPay = Math.max(0, Math.min(cr.shards, WAVE_KILL_CAP - this.waveKillCrystals));\n      this.waveKillCrystals += killPay;\n      this.shards += killPay;\n      this.crystals += killPay;\n"),
+    ("      this.spawnFloatingText(cr.x, cr.y - 52, `+${cr.shards}`, '#38e0ff', cfg.isBoss ? 1.35 : 0.95);",
+     "      if (killPay > 0) this.spawnFloatingText(cr.x, cr.y - 52, `+${killPay}`, '#38e0ff', cfg.isBoss ? 1.35 : 0.95);"),
+])
+print(f'kill cap {cap} a wave: sim.ts and CanvasBattleEngine.ts patched')
