@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-138: Stop the bonus-wave stutter (tint each creature picture once)
 
-Status: ready
+Status: built and synced (Studio 897dc1a, Dec 8); file equals studio-code exactly
 Prewritten code: yes (tested on Studio eee5484; folder studio-code/S-138/)
 Goes with: Test 69 problem 2; docs/perf/2026-12-07-bonus-wave-stutter.md
 
