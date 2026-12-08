@@ -37,5 +37,14 @@ edit(eng, [
      "      const killPay = Math.max(0, Math.min(cr.shards, WAVE_KILL_CAP - this.waveKillCrystals));\n      this.waveKillCrystals += killPay;\n      this.shards += killPay;\n      this.crystals += killPay;\n"),
     ("      this.spawnFloatingText(cr.x, cr.y - 52, `+${cr.shards}`, '#38e0ff', cfg.isBoss ? 1.35 : 0.95);",
      "      if (killPay > 0) this.spawnFloatingText(cr.x, cr.y - 52, `+${killPay}`, '#38e0ff', cfg.isBoss ? 1.35 : 0.95);"),
+    # Numbers the kill gauge reads (Mr. Scott, Dec 8: speedometer gauge on the left side).
+    ("  shards: number;\n  powers: Record<HeroPowerId, number>;",
+     "  shards: number;\n  /** Fix round 4: kill crystals paid so far this wave, and the most a wave's kills can pay (kill gauge). */\n  waveKillCrystals: number;\n  waveKillCap: number;\n  powers: Record<HeroPowerId, number>;"),
+    ("      shards: this.shards,\n      powers: { ...this.powers },",
+     "      shards: this.shards,\n      waveKillCrystals: this.waveKillCrystals,\n      waveKillCap: WAVE_KILL_CAP,\n      powers: { ...this.powers },"),
 ])
-print(f'kill cap {cap} a wave: sim.ts and CanvasBattleEngine.ts patched')
+edit('src/App.tsx', [
+    ("    kills: 0,\n    shards: 0,\n    powers: { rally: 0, meteor: 0, freeze: 0 },",
+     f"    kills: 0,\n    shards: 0,\n    waveKillCrystals: 0,\n    waveKillCap: {cap},\n    powers: {{ rally: 0, meteor: 0, freeze: 0 }},"),
+])
+print(f'kill cap {cap} a wave: sim.ts, CanvasBattleEngine.ts and App.tsx patched')
