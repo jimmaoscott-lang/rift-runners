@@ -4,6 +4,17 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 70: Mr. Scott's son skips reading on Mistveil Gorge Normal (Studio 897dc1a, December 8, 2026, Opus)
+
+**What happened (Level Report screenshot):** on Normal, he read only 7 words (first try 71%), stopped reading once he had one Rail fully upgraded and one at level 2, and lived on kill crystals to Wave 13. Final layout: three fully upgraded Rails clustered at the first bend plus a Sentinel Lens (an Archer early). Rail 411 kills, Archer 9, Lens 0. Got past: 5 Avalanche Rams, 2 Wyverns, 1 Gale Wraith.
+
+**Cause (code reading):** the real game pays every kill in full with no limit. The 40-crystals-a-wave kill cap Mr. Scott decided on Dec 4 (economy: reading 60% or more of crystals everywhere) exists only in the Lab's Power Plan rules for Worlds 4 to 8 (`sim.ts` waveKillCap; `CanvasBattleEngine.ts` adds cr.shards with no cap). Worlds 1 to 3 were left for Power Plan step 5.
+
+**Ranked problems**
+
+1. **Rank 1: a student can stop reading and still go deep into a level.** This breaks the hard rule "Reading is the main income" and the reason the game exists. A strong Rail stack makes it worse, but any strong layout could do it once kills pay without limit. Fix: bring the kill cap into the real game (40 a wave in Worlds 1 to 3, as decided), then retune Worlds 2 and 3 health together with the Rail cut, since both move the same numbers. Sure about what happened (one play, the report screen) and about the code; the exact cap and pay need a Lab run.
+2. **Rank 2 (Test 69 item 1, confirmed again):** three upgraded Rails clustered at one bend carry a level by themselves. Fix round 4 in progress.
+
 ## Test 69: Mr. Scott and his son play Mistveil Gorge on Expert (Studio eee5484, December 7, 2026, Opus)
 
 Synced: one commit, eee5484, holds S-134, S-136 and S-137. Every changed file equals what Claude tested (camo.ts, level1.ts, sim.ts, bot.ts, CanvasBattleEngine.ts, sprites.ts, intel.ts, ellSpanish.ts, BattleHUD.tsx, testPlans.ts). Not yet tested in headless Chrome by Claude.
