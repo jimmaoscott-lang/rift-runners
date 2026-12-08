@@ -1,0 +1,19 @@
+w3-l4 normal optimal 100/98 good 80/50 23324ms
+ top 1 rails: raila archera lensb teslaa golema acida golemb archera teslaa
+ top 2 rails: raila archerb lensb teslaa golema acida golemb railb teslaa
+ top 2 rails: raila archera lensb teslaa golema acida golemb railb teslaa
+ top 2 rails: raila archerb lensb teslaa golema acida golemb railb teslaa
+ top 3 rails: railb rail rail gravity embera lensa teslaa spikea acidb teslaa
+ top 3 rails: railb rail rail gravity embera lensa teslaa spikea acida teslaa
+ top 3 rails: railb rail rail gravity embera lensa teslaa spikea acidb golema
+ top 3 rails: railb rail raila gravity embera lensa teslaa spikea acidb teslaa
+ 3-rail: railb rail rail gravity embera lensa teslaa spikea acidb teslaa
+ 3-rail: railb rail rail gravity embera lensa teslaa spikea acida teslaa
+ 3-rail: railb rail rail gravity embera lensa teslaa spikea acidb golema
+ 3-rail: railb rail raila gravity embera lensa teslaa spikea acidb teslaa
+ 3-rail: railb rail rail gravity embera lensa teslaa spikea acidb teslaa
+ no-rail: acida embera frostb golema teslaa lensa emberb golem gravitya tesla tesla foamb teslaa teslaa acida
+ no-rail: acida embera teslaa spike lens teslaa frostb golemb archer embera spikeb embera
+ no-rail: acida teslaa foama gravityb teslab lensa golem teslab gravity embera teslab acidb
+ no-rail: acida embera golemb lensb embera archera teslaa golemb spikeb embera
+ no-rail: acida spike frostb golema archerb lens emberb golem tesla teslaa ember tesla ember acida emberb spikea

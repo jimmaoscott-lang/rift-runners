@@ -23,9 +23,98 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-138: Stop the bonus-wave stutter (tint each creature picture once)
+## S-139: Fix round 4 numbers (Rail hits less hard, kill crystal cap, Worlds 1 to 3 health retuned once)
 
 Status: ready
+Prewritten code: yes (tested on Studio 897dc1a; folder studio-code/S-139/)
+Goes with: Test 70 problem 1 (reading skipped, kills paid for everything); fix round 4; docs/balance-sweeps/2026-12-08-fix-round-4.md
+
+Why: a student stopped reading after two upgrades and coasted to Wave 13 on kill crystals from three Rails. This makes the Rail hit 15% less hard, caps kill crystals at 40 a wave, and lowers creature health in Worlds 1 to 3 once so each level plays about as hard as before. Reading becomes most of the income again (about 70% on Normal).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-139: fix round 4 numbers. Do only this task.
+
+Files to change: src/data/level1.ts (18 edits), src/balance/sim.ts (3 edits), src/game/CanvasBattleEngine.ts (7 edits), src/App.tsx (1 edit). Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: words, runes, speech checking, voice fits, Spanish help, audio, save data, the teacher lock, every screen and drawing, and every other number. Do not add a kill gauge yet; that is S-140.
+
+Claude wrote and tested the code. It is in studio-code/S-139/ in jimmaoscott-lang/rift-runners (main branch). Copy it exactly. Apply each file's edits in order. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+
+1. Apply studio-code/S-139/level1.ts.edits.txt to src/data/level1.ts.
+2. Apply studio-code/S-139/sim.ts.edits.txt to src/balance/sim.ts.
+3. Apply studio-code/S-139/CanvasBattleEngine.ts.edits.txt to src/game/CanvasBattleEngine.ts.
+4. Apply studio-code/S-139/App.tsx.edits.txt to src/App.tsx.
+5. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-139: fix round 4. Rail damage x0.85; kill crystals capped per wave (40 in Worlds 1 to 3, 15% more each world after); battle snapshot carries waveKillCrystals and waveKillCap; Worlds 1 to 3 health retuned once; W3-L5 and W3-L6 have their own balance. Code from studio-code/S-139." Add to Mr. Scott's decisions in BUILD.md:
+   - "Kill crystal cap (Mr. Scott, Dec 8): kills pay at most 40 crystals a wave in Worlds 1 to 3, then 46, 53, 61, 70 and 80 in Worlds 4 to 8 (waveKillCapForWorld in sim.ts). When the cap is reached, kills pay nothing more until the next wave. Reading has no cap."
+   - "Rail damage (Mr. Scott, Dec 8): Rail hits 15% less hard (x0.85 on every damage number). Range and speed unchanged."
+   - "One retune (Mr. Scott, Dec 8): the Rail cut and the kill cap shipped together with a single health retune of Worlds 1 to 3. Do not change level balance numbers without Claude."
+
+Done when:
+- Lint and build pass.
+- Level 1 plays as usual: Forge, defenders, waves, win.
+- In a World 2 or 3 level, kill many creatures early in one wave: after about 40 crystals from kills, kills stop showing "+" numbers until the next wave starts. Reading still pays every time.
+- The Balance Lab still opens and runs.
+```
+
+CLAUDE TESTS AFTER:
+- The four files equal 897dc1a plus the S-139 edits (or the edits applied cleanly on top of anything newer).
+- In-browser: kill pay stops at 40 within a wave and restarts next wave; snapshot fields present; no console errors at 1366 x 768 and 1093 x 614.
+- Re-run `tools/power-plan/round4/income_check.mts` on two levels against the synced build.
+
+---
+
+## S-140: Kill crystal gauge (speedometer on the left) and its one-time tip
+
+Status: ready (run after S-139)
+Prewritten code: no (AI Studio designs the gauge and the tip; numbers come from S-139)
+Goes with: Mr. Scott's Dec 8 decision (gauge option 1, speedometer on the left, tutorial tip)
+
+Why: once kills stop paying, students need to see why and what to do. A gauge shows the wave's kill crystals filling up, and a tip the first time it fills points them back to the Forge.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-140: show the kill crystal cap to the player. Do only this task. S-139 must already be in the code.
+
+The battle snapshot already has two numbers: waveKillCrystals (kill crystals paid so far this wave) and waveKillCap (the most kills can pay this wave). Use them. Do not change how crystals are earned or any balance number.
+
+1. The gauge. Add a small speedometer-style gauge on the left side of the battle screen.
+   - A half-circle dial with a needle (or a filling arc) that goes from 0 to waveKillCap. It resets to 0 when a new wave starts.
+   - Label under it in Lexend, large and high contrast: "Kill crystals 32/40" (the real numbers).
+   - When waveKillCrystals reaches waveKillCap, the dial shows full in a warm color and the label changes to "Read to earn more!".
+   - Tapping the gauge reads its label aloud with the same voice the game already uses for spoken help (it is readable text, so it must be hearable).
+   - Sci-fi look that fits the rest of the HUD. Teen-appropriate; nothing babyish.
+   - It must not cover the map path, the Rune Forge, the defender bar, the wave counter, the speed buttons or Settings at 1366 x 768 or at 1093 x 614. Keep it small (about 110 px wide at 1366 x 768).
+2. The one-time tip. The first time a student's gauge fills, pause the battle and show a tip card, built the same way as the existing half speed tip (seenHalfSpeedTip in the saved progress). Save a new flag, seenKillCapTip, so it shows once per device.
+   - Text: "Kills pay up to 40 crystals each wave. Read words in the Forge to earn the rest."
+     Use the real cap number from waveKillCap in place of 40.
+   - A speaker button reads the tip aloud. An "OK" button closes it and the battle continues.
+   - If Spanish help is on, show this line under it in the same style as other Spanish help lines: "Las bajas dan hasta 40 cristales por oleada. Lee palabras en la Forja para ganar el resto."
+   - It must not show during the Level 1 spotlight tutorial. If the gauge fills during that tutorial, show the tip at the start of the next wave instead.
+3. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry for S-140. Add to Mr. Scott's decisions in BUILD.md: "Kill gauge (Mr. Scott, Dec 8): a speedometer gauge on the left of the battle screen shows kill crystals this wave against the cap; full shows 'Read to earn more!'. A one-time tip (seenKillCapTip) explains it the first time it fills."
+
+Protect: speech checking, voice fits, Spanish help, the Forge, the Level Report, the half speed tip, save data (old saves must still load; a missing seenKillCapTip means false), and the teacher lock.
+
+Done when:
+- Lint and build pass.
+- The gauge shows on the left in every level, starts at "Kill crystals 0/40" and counts up with kills.
+- It fills and shows "Read to earn more!" when kill pay stops, and drops back to 0 when the next wave starts.
+- The tip shows the first time the gauge fills, with sound, and never again after OK (also after reloading the page).
+- Nothing on the battle screen is covered at 1366 x 768 or at 1093 x 614 (check with the browser zoom at 125%).
+- Sync now.
+```
+
+CLAUDE TESTS AFTER:
+- Screenshots at both sizes: gauge placement and overlap with HUD, path and Forge.
+- Gauge numbers match the snapshot through a wave; reset at wave start; full state text.
+- Tip: once per device (saved flag), not during the spotlight tutorial, speaker button present, Spanish line with Spanish help on; old save without the flag loads.
+
+---
+
+## S-138: Stop the bonus-wave stutter (tint each creature picture once)
+
+Status: built (synced as Studio 897dc1a; Claude has not run the speed test on it yet)
 Prewritten code: yes (tested on Studio eee5484; folder studio-code/S-138/)
 Goes with: Test 69 problem 2; docs/perf/2026-12-07-bonus-wave-stutter.md
 

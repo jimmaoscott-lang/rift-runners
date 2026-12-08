@@ -1,0 +1,19 @@
+w3-l4 expert optimal 100/98 good 100/86 19845ms
+ top 3 rails: raila archerb raila raila gravitya lensb teslaa frost gravity teslaa golemb golema
+ top 3 rails: raila archerb raila raila gravitya lensb teslaa foama acid gravity teslaa golemb golemb
+ top 3 rails: raila archerb raila raila gravitya lens teslaa foama acid gravity teslaa golemb golemb
+ top 3 rails: raila archerb raila raila gravitya lensb teslaa foama acid gravity acida golemb golemb
+ top 3 rails: raila archerb raila raila gravitya lensb teslaa acid gravity teslaa golemb golemb
+ top 3 rails: raila archerb raila raila gravityb lens teslaa foama acid gravity teslaa golemb golemb
+ top 3 rails: raila archerb raila raila gravitya lens teslaa foama acid gravity teslaa golemb golemb
+ top 3 rails: raila archerb raila raila gravitya lensb teslaa foama gravity acida golemb golemb
+ 3-rail: raila archerb raila raila gravitya lensb teslaa frost gravity teslaa golemb golema
+ 3-rail: raila archerb raila raila gravitya lensb teslaa foama acid gravity teslaa golemb golemb
+ 3-rail: raila archerb raila raila gravitya lens teslaa foama acid gravity teslaa golemb golemb
+ 3-rail: raila archerb raila raila gravitya lensb teslaa foama acid gravity acida golemb golemb
+ 3-rail: raila archerb raila raila gravitya lensb teslaa acid gravity teslaa golemb golemb
+ no-rail: teslaa embera golemb frosta lensa acida spikeb teslaa teslaa gravityb golemb gravity frostb foamb embera archerb spikea
+ no-rail: acida tesla foam embera archerb ember lens teslaa frost gravitya golema teslaa golemb frost acida embera embera
+ no-rail: acida embera teslaa acid embera embera lens golemb golem foam archerb archerb spikea embera acida
+ no-rail: acida teslaa teslaa acidb emberb lensb golema foamb acida archer acid ember embera acidb embera
+ no-rail: acida acida embera teslaa lensa gravity archerb ember frost golem teslaa frostb teslab acida spikeb

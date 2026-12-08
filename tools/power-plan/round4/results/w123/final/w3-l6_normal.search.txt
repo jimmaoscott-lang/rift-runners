@@ -1,0 +1,19 @@
+w3-l6 normal optimal 100/100 good 100/100 24108ms
+ top 1 rails: teslaa railb acida gravitya embera spikea emberb
+ top 1 rails: teslaa acida railb emberb gravitya golema acida golem
+ top 1 rails: teslaa acida railb emberb gravitya golema acida
+ top 1 rails: teslaa railb acida emberb gravitya golema acida
+ top 1 rails: teslaa acida railb acida gravitya embera golema emberb
+ top 1 rails: teslaa acida railb acida gravitya embera golema emberb
+ top 1 rails: teslaa acida railb acida gravitya embera golema embera
+ top 1 rails: teslaa acida railb acida gravitya embera golema emberb
+ 3-rail: raila embera gravity frostb embera golema tesla golema archer foam railb embera raila
+ 3-rail: acida spikea raila tesla golemb embera rail foam foam embera tesla tesla rail acida teslab embera
+ 3-rail: acida teslaa frostb frostb spike railb embera rail raila acida acida
+ 3-rail: railb teslaa foama embera ember tesla foam spike rail rail teslaa acid spikea golema teslab
+ 3-rail: raila golemb acida spikea railb spike golemb tesla acida railb acida
+ no-rail: acid embera golem embera embera ember acid archerb frosta foam teslaa golemb tesla spikeb spikea archerb
+ no-rail: acid embera golem emberb embera foam emberb acid ember tesla teslaa teslaa teslaa
+ no-rail: teslab spikeb golema embera acida embera gravitya gravity ember foama golem acidb teslaa spikea
+ no-rail: acida spike embera embera teslaa golema ember archer acid golem spikea archera teslab archerb
+ no-rail: acida teslaa foam embera acida spikea archer spike teslaa acidb golema

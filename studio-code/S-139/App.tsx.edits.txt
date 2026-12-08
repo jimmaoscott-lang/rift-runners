@@ -1,0 +1,24 @@
+EDITS FOR src/App.tsx  (1 edit)
+Written and tested by Claude on Studio commit 897dc1a. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 296; inside: function makeInitialSnapshot() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    upgradedCount: 0,
+    kills: 0,
+    shards: 0,
+    powers: { rally: 0, meteor: 0, freeze: 0 },
+    rallyActive: false,
+    freezeActive: false,
+----- REPLACE it with this exact text -----
+    upgradedCount: 0,
+    kills: 0,
+    shards: 0,
+    waveKillCrystals: 0,
+    waveKillCap: 40,
+    powers: { rally: 0, meteor: 0, freeze: 0 },
+    rallyActive: false,
+    freezeActive: false,
+----- END EDIT -----

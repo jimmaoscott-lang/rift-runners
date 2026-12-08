@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 8, 2026 (Opus, same session): fix round 4 written (S-139, S-140)
+
+Run by Mr. Scott.
+- Collected the five helper worlds and the Worlds 2 and 3 runs. Rail factor x0.85 (World 5 needs it; Worlds 6 to 8 do not care).
+- Test 70 (son coasted on kill crystals) led to the kill cap now. Mr. Scott: cap and Rail cut together, one retune; option 1 with a speedometer gauge on the left and a one-time tip; cap by world (40, then 46, 53, 61, 70, 80).
+- Retuned all 64 World 1 to 3 cells with a mixed score (random-plan wins plus good plan), holdout on new seeds, 12 cells redone on four seeds.
+- Reading share at the new health: 69 to 80%; no-reading play loses everywhere checked.
+- studio-code/S-139 (18 + 3 + 7 + 1 edits, lint and build pass, 46 of 46 Level 1 checks). Prompts S-139 (numbers) and S-140 (gauge and tip). Report docs/balance-sweeps/2026-12-08-fix-round-4.md.
+- Next: Mr. Scott runs S-139 and S-140; Sonnet tests them.
+
 ## December 8, 2026 (Opus): fix round 4 started, Rail damage cut
 
 - Mr. Scott ran this session. Studio repo only read (897dc1a, S-138 synced).

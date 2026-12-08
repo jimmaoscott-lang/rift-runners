@@ -1,0 +1,1 @@
+{"levelId":"w2-l2","diff":"normal","readingPct":74,"killPct":14,"waveBonusPct":12,"noReadWin":0,"noReadWaves":4.5}

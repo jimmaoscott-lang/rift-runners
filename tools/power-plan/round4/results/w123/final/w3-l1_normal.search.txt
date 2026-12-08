@@ -1,0 +1,14 @@
+w3-l1 normal optimal 100/100 good 100/97 21476ms
+ top 2 rails: raila archerb raila embera archerb gravity teslaa embera teslaa golema
+ top 2 rails: raila archerb raila archera archerb spikeb gravity teslaa emberb golemb teslaa
+ top 2 rails: raila archerb raila archera archerb spikeb gravity teslaa emberb golema teslaa
+ top 2 rails: raila archerb raila archera archerb spikeb gravity teslaa emberb golemb teslaa
+ top 2 rails: raila archerb raila archera archerb spikeb gravity teslaa emberb golemb teslaa
+ top 2 rails: raila archerb raila archera archerb spikeb gravity tesla emberb golemb teslaa
+ top 2 rails: raila archerb raila archera archerb spikeb golemb teslaa emberb gravity teslaa
+ top 2 rails: raila archerb raila archera archerb spikeb gravity teslaa emberb golema teslaa
+ 3-rail: railb golemb rail embera tesla golem tesla frost frost spikea embera embera tesla spikea teslaa archerb railb
+ 3-rail: raila spikeb spikea rail emberb frost gravitya golemb railb golema ember archerb teslaa archerb archera teslaa
+ 3-rail: tesla raila golema spikeb teslaa spike rail archer tesla archer frost golemb archera embera archerb railb embera
+ 3-rail: tesla railb teslaa teslaa frost gravity tesla spikeb tesla ember gravitya spikeb archer archera rail railb golema golemb archerb
+ 3-rail: raila golema teslaa rail archer frost ember gravitya rail golema frosta tesla ember ember embera teslaa teslaa
