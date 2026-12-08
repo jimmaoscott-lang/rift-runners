@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 8, 2026 (Opus): fix round 4 started, Rail damage cut
+
+- Mr. Scott ran this session. Studio repo only read (897dc1a, S-138 synced).
+- Mr. Scott asked about setting the robot's best plans to 70 to 75% wins to make up for its weaker play. Claude advised against it for now (Normal students play worse than the robot; the robot's gap to strong players is about 10 to 15 Anchor points on Expert; changing two things at once hides which one worked). Mr. Scott: try the Rail damage cut alone. Possible later: an Expert-only margin if strong play still wins with no loss after the cut.
+- Tools: tools/power-plan/round4/ (rail_patch.py, run_world.sh, rail_stack.mts, README). One edit to DEFENDERS.rail reaches the real game and the Lab's Worlds 4 to 8.
+- Pilot: Mistveil Gorge Expert robot best plans are three Piercing Rails (Anchor 84 to 89, matches Test 69); x0.85 drops them to 32 to 73. W4-L4 Hard passes the no-Rail check at x0.8.
+- Worlds 2 and 3 searched at four factors (results/w23/SUMMARY.md): Normal barely moves; Expert collapses for the typical plan even at x0.9.
+- Five Sonnet helper sessions started, one per world (4 to 8), pushing to claude/round4-w#. Next Opus session collects them.
+
+---
+
 ## December 7, 2026 (Opus, same session): Mistveil Gorge playtest batch (S-134 to S-137)
 
 - Mr. Scott ran this session. He put S-132, S-133 and S-93 on hold and chose Option A: build Mistveil Gorge with Power Plan numbers to playtest the new balance before the plan locks.
