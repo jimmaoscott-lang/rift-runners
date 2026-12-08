@@ -1,0 +1,11 @@
+cell           health  lab W/A  ramp  status |  no_newest    no_rail   no_flame    control | verdict
+w8-l1 expert    0.504  98/74    75.5   green |         100        100        100        100 | ok
+w8-l2 expert    0.344  99/75      74   green |         100        100        100        100 | ok
+w8-l3 expert    0.483  98/75    72.5   green |         100        100        100        100 | ok
+w8-l4 expert    0.478  99/73      71   green |         100        100        100        100 | ok
+w8-l5 expert    0.323  94/73      70   green |         100        100        100        100 | ok
+w8-l1 hard      0.501  98/84    81.5   green |          98         98         98         95 | ok
+w8-l2 hard      0.347  98/80      80   green |          82         98         78         98 | FAIL no_newest -16, no_flame -20
+w8-l3 hard      0.472  94/80    78.5   green |          95         95         87        100 | ok
+w8-l4 hard      0.526 100/76      77   green |          58         92         75         92 | FAIL no_newest -34, no_flame -17
+w8-l5 hard      0.296  90/77    75.5   green |          68         75         85         78 | ok

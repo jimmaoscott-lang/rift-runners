@@ -1,0 +1,12 @@
+w4-l1 hard no_newest 0.306 lab 99/86 good 98 23977ms
+w4-l1 hard no_rail 0.306 lab 91/70 good 83 16230ms
+w4-l1 hard control 0.306 lab 88/71 good 75 14884ms
+w4-l2 hard no_newest 0.321 lab 95/81 good 93 20924ms
+w4-l2 hard no_rail 0.321 lab 98/87 good 100 17054ms
+w4-l2 hard control 0.321 lab 88/79 good 85 19807ms
+w4-l3 hard no_newest 0.292 lab 93/81 good 88 23825ms
+w4-l3 hard no_rail 0.292 lab 99/78 good 100 19143ms
+w4-l3 hard control 0.292 lab 96/82 good 95 20698ms
+w4-l5 hard no_newest 0.088 lab 100/83 good 100 12688ms
+w4-l5 hard no_rail 0.088 lab 95/64 good 90 16882ms
+w4-l5 hard control 0.088 lab 100/85 good 100 13375ms

@@ -1,0 +1,9 @@
+00:03:29 start w5 x1.0
+00:29:35 done w5 x1.0
+00:29:35 start w5 x0.9
+00:59:48 done w5 x0.9
+00:59:49 start w5 x0.85
+01:27:16 done w5 x0.85
+01:27:16 start w5 x0.8
+01:55:35 done w5 x0.8
+ALLDONE
