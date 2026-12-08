@@ -25,7 +25,7 @@ Rail damage factors x1.0, x0.9, x0.85, x0.8. Hard fails when the no-tower run is
 | cell | x1.0 | x0.9 | x0.85 | x0.8 |
 |---|---|---|---|---|
 | W5-L1 | 33 FAIL | 33 FAIL | 13 (16 seeds: 9) pass | 18 (16 seeds: 16) FAIL |
-| W5-L2 | 5 | 6 | 10 (16 seeds: 6) | 7 |
+| W5-L2 | 5 | -6 | 10 (16 seeds: 6) | -7 |
 | W5-L3 | -8 | 5 | -16 | 5 |
 | W5-L4 | -8 | 2 | -3 | -3 |
 | W5-L5 | 5 | -3 | 2 | 2 |
