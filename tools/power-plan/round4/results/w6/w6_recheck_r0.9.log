@@ -1,0 +1,8 @@
+w6-l1 hard no_newest 0.305 lab 94/72 good 93 28843ms
+w6-l1 hard no_rail 0.305 lab 89/71 good 80 19772ms
+w6-l1 hard no_flame 0.305 lab 100/88 good 100 20847ms
+w6-l1 hard control 0.305 lab 100/78 good 100 19850ms
+w6-l2 hard no_newest 0.344 lab 81/67 good 63 17086ms
+w6-l2 hard no_rail 0.344 lab 99/88 good 98 15338ms
+w6-l2 hard no_flame 0.344 lab 98/82 good 95 17287ms
+w6-l2 hard control 0.344 lab 88/73 good 75 17046ms
