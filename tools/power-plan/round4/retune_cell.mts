@@ -4,7 +4,9 @@
 // lose their edge.
 // Usage: BASE=<unpatched copy> NEW=<patched copy> tsx retune_cell.mts LEVEL DIFF
 // Prints one JSON line: today's health and score, the chosen health, its score, and every try.
-// Score (env METRIC): 'random' (default) = share of the Lab's random plans that win, x2 (0..2), the Lab's own
+// Score (env METRIC): 'mix' (default) = random-plan win share + half of (good win + good Anchor), 0..2: random
+// plans saturate near 100% on Easy and near 0% on Expert, the good plan saturates at 100/100, so the mix stays
+// sensitive everywhere. 'random' = share of the Lab's random plans that win, x2 (0..2), the Lab's own
 // real-level grade and rarely at 100%; 'good' = good win rate + good Anchor share (0..2). The first try used 'good'
 // and stalled on cells already at 100/100. Averaged over Lab seeds 101 and 202 (env LABSEEDS). Tolerance env TOL.
 const B: any = await import(`${process.env.BASE}/src/balance/bot.ts`);
@@ -26,7 +28,8 @@ function score(mod: any, scale: number) {
     rw += r.winRateRandom; w += r.goodWinRate; a += r.goodAnchorPct; ow += r.optimalWinRate; oa += r.optimalAnchorPct;
   }
   const k = labSeeds.length;
-  const s = process.env.METRIC === 'good' ? (w + a) / k : (2 * rw) / k;
+  const M = process.env.METRIC || 'mix';
+  const s = M === 'good' ? (w + a) / k : M === 'random' ? (2 * rw) / k : (rw + (w + a) / 2) / k;
   return { s: +s.toFixed(3), random: Math.round((rw / k) * 100), good: [Math.round((w / k) * 100), Math.round((a / k) * 100)], best: [Math.round((ow / k) * 100), Math.round((oa / k) * 100)] };
 }
 const t0 = Date.now();
