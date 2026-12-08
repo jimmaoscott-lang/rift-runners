@@ -1,0 +1,11 @@
+00:03:28 start w7 x1.0
+00:40:27 done w7 x1.0
+00:40:28 start w7 x0.9
+01:18:20 done w7 x0.9
+01:18:21 start w7 x0.85
+01:52:23 done w7 x0.85
+01:52:24 start w7 x0.8
+02:14:59 start w7 x0.8
+02:42:55 done w7 x0.8
+ALLDONE
+RECHECKDONE
