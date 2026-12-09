@@ -23,6 +23,47 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-142: Power Plan step 5 (long-range damage fix and Piercing Rail hits 3 in the real game, World 1 to 3 health retuned once)
+
+Status: ready
+Prewritten code: yes (tested on Studio b21e770; folder studio-code/S-142/)
+Goes with: CHECKLIST Power Plan step 5; docs/balance-sweeps/2026-12-09-step5-retune.md
+
+Why: the Balance Lab's Worlds 4 to 8 numbers assume long-range towers hit a little softer (fix D, Dec 5) and Piercing Rail hits 3 creatures in a line. The real game still has the old numbers, so towers would change strength between World 3 and World 4. This puts both into the game and lowers World 1 to 3 creature health once so each level plays about as hard as now. Words, reading and screens do not change.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-142: Power Plan step 5. Do only this task. S-139, S-140 and S-141 must already be in the code.
+
+Files to change: src/data/level1.ts (19 edits) and src/balance/planned/plannedLevels.ts (1 edit). Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other file. Words, runes, speech checking, voice fits, Spanish help, audio, save data, the teacher lock, the kill gauge, every screen and drawing, tower prices and ranges, and every number not in the edits.
+
+Claude wrote and tested the code. It is in studio-code/S-142/ in jimmaoscott-lang/rift-runners (main branch). Copy it exactly. Apply each file's edits in order. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+
+1. Apply studio-code/S-142/level1.ts.edits.txt to src/data/level1.ts.
+2. Apply studio-code/S-142/plannedLevels.ts.edits.txt to src/balance/planned/plannedLevels.ts.
+3. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-142: Power Plan step 5. Long-range towers carry fix D in DEFENDERS (Archer level 3 14.5, Sharpshooter 20.8, Volley 10, Inferno Mortar 36.5, Storm Conduit 30, Overcharge Beam 22.7, Rail levels 2 and 3 24.7 and 29.9, Piercing Rail 34.3 with pierce 3, Shatter Coil 49.7); the Power Plan no longer cuts built towers; Worlds 1 to 3 health retuned once. Code from studio-code/S-142." Add these to Mr. Scott's decisions in BUILD.md:
+   - "Long-range damage (fix D; Mr. Scott Dec 5, in the game Dec 9, S-142): a tower that reaches farther than 8.6 hits softer to match its extra time in reach. The numbers live in DEFENDERS; the Power Plan uses them as they are. Piercing Rail hits up to 3 creatures in a line. Do not change them without Claude."
+   - "Power Plan locked (Dec 9). Mr. Scott: Piercing Rail stays open from W2-L2; each new tower's first upgrade path (specialty A) opens at Level 1 of the next world and shows 'Opens in World N' until then (Storm Flak and Firestorm open at W4-L1); no breather waves. Claude: W4-L1's first two waves use one rift opening each, then both. Numbers for every new level come from the Balance Lab's planned data, copied by Claude's prompt for that level. Nothing here is built until a prompt names it."
+   - "One retune (Claude, Dec 9, S-142): World 1 to 3 health set once after fix D so each level plays about as hard as before. Do not change level balance numbers without Claude."
+
+Done when:
+- Lint and build pass.
+- Level 1 plays as usual: Forge, defenders, waves, win.
+- In a World 2 or 3 level, the Piercing Rail upgrade card says "up to 3 enemies in a line".
+- The Balance Lab opens; the Power Plan tab runs one level (for example W4-L5 Hard, Tune) to the end.
+```
+
+CLAUDE TESTS AFTER:
+- level1.ts and plannedLevels.ts equal b21e770 plus the S-142 edits byte for byte (apply_edits.py, then cmp).
+- `tools/power-plan/step5/diffD.mts` on the synced build prints nothing.
+- Power Plan hashes: W6-L1 Hard control at 0.287 gives b9fed53516430346; W5-L2 Hard control at 0.378 gives 302d3df5a4630a0c.
+- Level 1 play-through (`s90_92_report.py`) at both sizes; console clean.
+- Ask Mr. Scott to play one Expert level per world (W1-L5, W2-L4, W3-L4) and say if any feels easier or harder than before.
+
+---
+
 ## S-141: Power Plan after fix round 4 (Lab only: Worlds 4 to 8 health at the Rail cut, Lens in World 4, three wave fixes)
 
 Status: tested (Studio b21e770, Test 71: passed)

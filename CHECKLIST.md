@@ -158,7 +158,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels (intro, normal, test, spike, boss; no breather) to the robot (Gemini gaps 2 and 3). Not blocking; do with the W4-L1 brief
   - [x] Step 3: Mr. Scott decided game feel (Dec 9): Piercing Rail stays open from W2-L2; reward upgrades as planned (specialty A opens at the next world's Level 1); no breather waves
   - [x] Step 4: plan locked (Dec 9, POWER-PLAN.md "Locked plan"; Locked tab in docs/power-plan.xlsx). Numbers: Studio Lab planned data at b21e770
-  - [ ] Step 5: retune Worlds 1 to 3 once, to the plan (Opus): put fix D on the built long-range towers and Piercing Rail pierce 3 into the game (on top of Rail x0.85), retune all World 1 to 3 health so each level plays about as hard as now, prewrite the code, one prompt. Then Mr. Scott plays one Expert level per world
+  - [ ] Step 5: retune Worlds 1 to 3 once, to the plan
+    - [x] Claude (Opus, Dec 9): fix D and Piercing Rail pierce 3 in the game data, 64 cells retuned on 4 seeds, studio-code/S-142, prompt S-142 (docs/balance-sweeps/2026-12-09-step5-retune.md)
+    - [ ] Mr. Scott: run S-142 in AI Studio and sync
+    - [ ] Claude (Sonnet): test S-142 against its list
+    - [ ] Mr. Scott plays one Expert level per world (W1-L5, W2-L4, W3-L4) and says if any feels easier or harder than before
   - [ ] Step 6: build the rest of World 3, then Worlds 4 to 8 from the plan
     - [ ] World 4: W4-L1 Waves 1 and 2 use one opening each (old, then new), then both (Claude, Dec 9); test on the robot in the W4-L1 brief and cut power 20 to 30% only if needed
     - [ ] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9)

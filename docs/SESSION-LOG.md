@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 9, 2026 (Opus): Power Plan step 5 (S-142)
+
+Run by Mr. Scott. Studio repo only read (b21e770, scratch copies only).
+- Found the exact numbers the Lab cuts with fix D: 10 damage numbers on Archer, Ember, Tesla and Rail, plus Piercing Rail pierce 4 to 3. Put them in the game's DEFENDERS (rounded to 0.1) and made the Power Plan stop cutting built towers, so D is counted once. Power Plan numbers move at most 0.17%; W4-L5 and W5-L1 Hard rule 3 calls unchanged.
+- Retuned all 64 World 1 to 3 cells with the fix round 4 score on 4 seeds. 63 of 64 within 0.06; W3-L1 Expert sits on a cliff (0.196). W2-L3 Easy set by hand to 0.245.
+- Lint and build pass; edits rebuild the tested files exactly; Level 1 play-through 45 of 46 at both sizes, the same as unchanged b21e770 (Golem total check).
+- studio-code/S-142, prompt S-142, report docs/balance-sweeps/2026-12-09-step5-retune.md, tools tools/power-plan/step5/. ROSTER tower rows updated.
+- Next: Mr. Scott runs S-142 and syncs; Sonnet tests; Mr. Scott plays W1-L5, W2-L4 and W3-L4 on Expert.
+
 ## December 9, 2026 (Opus): Power Plan game-feel decisions and the lock
 
 Run by Mr. Scott. Studio repo only read (b21e770).
