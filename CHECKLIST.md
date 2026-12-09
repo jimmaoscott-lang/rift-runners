@@ -167,9 +167,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] World 4: W4-L1 Waves 1 and 2 use one opening each (old, then new), then both (Claude, Dec 9); test on the robot in the W4-L1 brief and cut power 20 to 30% only if needed
     - [ ] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
-    - [ ] Mr. Scott: answer the two brief questions (Wave 7 hawk finale; battle orders now or after the boss level)
+    - [x] Mr. Scott answered (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5 as written (48 orders)
     - [ ] Mr. Scott: run S-143 (map; also fixes Stormspire Keep's picture, Test 73 problem 1) and sync now
     - [ ] Claude (Sonnet): check the S-143 trace and coverage; prewrite S-144 (Flak air-only rule, Storm Flak lock, Storm Hawk, Ice Gargoyle, sprites, intel, Lab lockedSpecs on real levels) and S-145 (waves, health retuned on the traced road, rule 3 on 16 seeds)
+    - [ ] Claude (Sonnet): prewrite S-146 battle orders for W3-L5 (48 orders from docs/W3-ORDERS-AND-SEAL.md section 1, 3 cards between waves, pay matching the Lab S-124 rule, clip list from section 5); AI Studio makes the card
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

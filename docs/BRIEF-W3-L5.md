@@ -72,7 +72,12 @@ Set so the first-try measure sits at or just under Mistveil Gorge, which Mr. Sco
 
 Prewrite notes for S-144: W3-L6 copies W3-L5 (`...W3_LEVEL5`), so anything set on W3-L5 flows into Stormspire Keep unless W3-L6 pins it. S-143 pins W3-L6's map fields; S-145 must pin its waves and balance. The Lab's sim applies `lockedSpecs` only with Power Plan rules today; real levels need it too, or the Lab buys Storm Flak in World 3.
 
-## 7. Questions for Mr. Scott (answer in one message)
+## 7. Mr. Scott's answers (Dec 9)
+
+1. **Keep the hawk finale.** Wave 7 ends with the flock of 10 Storm Hawks.
+2. **Build battle orders with The Silver Crown,** using the 48 orders written for this level (`docs/W3-ORDERS-AND-SEAL.md` section 1). They become prompt S-146 (Claude prewrites the order data and the pay rule so the game matches the Lab's S-124 rule: 3 order cards between waves in World 3; AI Studio makes the card a student sees). New clips for order words come from section 5 of that file. Test 73 problem 2 closes when S-146 is built.
+
+## Questions asked (for the record)
 
 1. Wave 7 ends with a flock of 10 Storm Hawks after everything else, the way Mistveil Gorge ends with a Stalker rush. Keep that finale, or mix the flock in earlier?
 2. Battle orders (short commands students read between waves for bonus crystals) are written for this level and the boss level, and the Lab already counts them. Build them with The Silver Crown (one extra AI Studio sitting), or wait until after Stormspire Keep?

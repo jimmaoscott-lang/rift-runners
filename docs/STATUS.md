@@ -43,9 +43,8 @@ Updated December 9, 2026 (W3-L5 brief): every prompt through S-142 is synced and
 
 ## Do next
 1. **Mr. Scott, now:**
-   - Answer the two W3-L5 questions (end of this chat, also in docs/BRIEF-W3-L5.md section 7).
    - Run S-143 in AI Studio ("Run S-143"), check its Done when list, sync now. Look at the new map and say whether you like it.
-2. **Next Claude session (Sonnet):** check S-143's traced road and coverage (`tools/power-plan/step6/mapcand.ts`), then prewrite S-144 (Flak Cannon, Storm Flak lock, Storm Hawk, Ice Gargoyle) and S-145 (waves and health on the traced road). Brief: docs/BRIEF-W3-L5.md sections 2 to 6.
+2. **Next Claude session (Sonnet):** check S-143's traced road and coverage (`tools/power-plan/step6/mapcand.ts`), then prewrite S-144 (Flak Cannon, Storm Flak lock, Storm Hawk, Ice Gargoyle) and S-145 (waves and health on the traced road), then S-146 (battle orders, 48 written for W3-L5). Mr. Scott decided (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5. Brief: docs/BRIEF-W3-L5.md sections 2 to 6.
 3. **Mr. Scott by hand, when there is time (no AI Studio needed):**
    - Listening page: "Changed only", then "Play changed" (shash, juff, fraf, daf, jaze). Mark any still wrong.
    - Mic test page: say peg, bike, jetch and next right, then "nest" for next. Also 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each.
