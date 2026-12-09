@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-142: Power Plan step 5 (long-range damage fix and Piercing Rail hits 3 in the real game, World 1 to 3 health retuned once)
 
-Status: ready
+Status: tested (Studio e7e0fa2, Test 72: passed)
 Prewritten code: yes (tested on Studio b21e770; folder studio-code/S-142/)
 Goes with: CHECKLIST Power Plan step 5; docs/balance-sweeps/2026-12-09-step5-retune.md
 

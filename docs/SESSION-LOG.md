@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 9, 2026 (Opus): Test 72 (S-142)
+
+Run by Mr. Scott. Studio repo only read (e7e0fa2).
+- S-142 passed every CLAUDE TESTS AFTER item: level1.ts and plannedLevels.ts equal b21e770 plus the edits byte for byte; diffD.mts prints nothing; W6-L1 and W5-L2 Hard control hashes match; Piercing Rail card says 3 and the engine reads pierceCount 3; lint and build pass.
+- Level 1 play-through (`s90_92_report.py`): 46 of 46 at 1093 x 614, 44 of 45 at 1366 x 768 (the known Golem total script quirk). Console clean apart from the known test-computer messages.
+- No new problems. Report: Test 72 in docs/STUDIO-TESTS.md.
+- Next: Mr. Scott plays W1-L5, W2-L4 and W3-L4 on Expert; Opus starts Power Plan step 6.
+
 ## December 9, 2026 (Opus): Power Plan step 5 (S-142)
 
 Run by Mr. Scott. Studio repo only read (b21e770, scratch copies only).

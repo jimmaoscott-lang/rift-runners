@@ -160,8 +160,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Step 4: plan locked (Dec 9, POWER-PLAN.md "Locked plan"; Locked tab in docs/power-plan.xlsx). Numbers: Studio Lab planned data at b21e770
   - [ ] Step 5: retune Worlds 1 to 3 once, to the plan
     - [x] Claude (Opus, Dec 9): fix D and Piercing Rail pierce 3 in the game data, 64 cells retuned on 4 seeds, studio-code/S-142, prompt S-142 (docs/balance-sweeps/2026-12-09-step5-retune.md)
-    - [ ] Mr. Scott: run S-142 in AI Studio and sync
-    - [ ] Claude (Sonnet): test S-142 against its list
+    - [x] Mr. Scott: run S-142 in AI Studio and sync (Studio e7e0fa2)
+    - [x] Claude: test S-142 against its list (Test 72, passed Dec 9)
     - [ ] Mr. Scott plays one Expert level per world (W1-L5, W2-L4, W3-L4) and says if any feels easier or harder than before
   - [ ] Step 6: build the rest of World 3, then Worlds 4 to 8 from the plan
     - [ ] World 4: W4-L1 Waves 1 and 2 use one opening each (old, then new), then both (Claude, Dec 9); test on the robot in the W4-L1 brief and cut power 20 to 30% only if needed

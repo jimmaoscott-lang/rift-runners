@@ -4,6 +4,30 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 72: S-142 synced (Studio e7e0fa2, December 9, 2026, Opus)
+
+Synced: one commit, e7e0fa2 (BUILD.md, docs/SESSION-LOG.md, level1.ts, plannedLevels.ts; nothing else changed).
+
+Result: **S-142 passed every item on its CLAUDE TESTS AFTER list.** No new problems. The fix D tower numbers, Piercing Rail pierce 3 and the World 1 to 3 health retune are in the real game exactly as tested.
+
+| Check | Result |
+|---|---|
+| Files match studio-code | b21e770 plus the S-142 edits (`apply_edits.py`: 19 edits and 1 edit, every FIND found once) equals e7e0fa2 byte for byte in level1.ts and plannedLevels.ts. BUILD.md has all three new decisions word for word; the Studio SESSION-LOG has the entry. |
+| Lint and build | Pass (build with `VITE_BASE_PATH=/rift-runners-studio/`). |
+| Fix D counted once | `tools/power-plan/step5/diffD.mts` on e7e0fa2 prints nothing: the Power Plan's built towers equal the game's DEFENDERS. |
+| Power Plan hashes | W6-L1 Hard control at 0.287: b9fed53516430346. W5-L2 Hard control at 0.378: 302d3df5a4630a0c. Both as predicted. |
+| Piercing Rail | Card reads "punches through up to 3 enemies in a line"; stats dmg 34.3, pierceCount 3; the engine reads pierceCount from the stats, so the game hits 3. |
+| Level 1 play-through | `s90_92_report.py`: 46 of 46 at 1093 x 614; 44 of 45 at 1366 x 768. The one miss is the same Golem total check that failed on unchanged b21e770 in the prewrite run (the Golem did no work that game; it is a test-script quirk). Forge, defenders, waves, win and Level Report all work. |
+| Console | No new errors. Only the known ones in Claude's test computer: blocked outside addresses and the missing `Leda_kill-cap-tip` clip (falls back to the computer voice, Test 71 note 2). |
+
+**Ranked problems:** none new. Test 71 notes 1 to 3 (gauge label size, tip voice, gauge over a strip of W2-L2 ground) stay open as cosmetic.
+
+**Not rerun:** the 64-cell retune and the 8-seed rule 3 spot checks. Both files equal the tested ones byte for byte and the Lab is deterministic, so the numbers are the ones in studio-code/S-142/README.md.
+
+**Headless limits:** no audio, no real mic, no feel. Mr. Scott plays one Expert level per world (W1-L5, W2-L4, W3-L4) and says whether any feels easier or harder than before.
+
+---
+
 ## Test 71: S-139, S-140 and S-141 synced; S-138 speed (Studio b21e770, December 9, 2026, Fable)
 
 Synced: one commit, b21e770, holds all three prompts.
