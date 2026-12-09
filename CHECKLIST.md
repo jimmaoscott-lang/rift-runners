@@ -46,7 +46,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - [x] Mr. Scott runs S-139, then S-140 (Sync now); Claude tests both (Studio b21e770, Test 71: passed)
   - [x] Opus (Dec 9): Power Plan starting health for Worlds 4 to 8 at Rail x0.85 and the leftovers (W4-L5 thin was the missing Sentinel Lens in World 4; W5-L2 Lava Drake x0.6; W7-L1 Gunship x0.5; W8-L4 Prism Drake x0.35; W6-L2 passes on 16 seeds). studio-code/S-141, prompt S-141, report docs/balance-sweeps/2026-12-09-power-plan-after-round4.md
   - [x] Mr. Scott runs S-141 (Lab only) after S-139 and S-140; Claude checks the files and two Lab hashes (Studio b21e770, Test 71: passed)
-  - [ ] Claude in Chrome, second trial (Dec 9): on the first prompt of the next batch, a Desktop app session on Mr. Scott's computer runs it in AI Studio, syncs and tests. First trial reached AI Studio and sent "Run S-139" but had nothing to build (docs/SESSION-LOG.md, Dec 9)
+  - [x] Claude in Chrome: dropped (Mr. Scott, Dec 9). The first trial connected, but Mr. Scott still has to start each side and play each change, so it saves no time. Keep saying "Run S-##" in AI Studio by hand. Do not raise it again unless a session can run AI Studio with no one at the computer
   - Plan (Mr. Scott, Dec 7): run it split across 4 or 5 Sonnet cloud sessions, one per world (Worlds 4 to 8), each on its own computer. Each copies the Studio, runs its world's cells and pushes results to its own branch (`claude/round4-w#`); the main Opus session collects them, decides fixes and is the only one that writes to main. Start after Mistveil Gorge is playable. Try a small run first to check setup cost
 - [x] Power Plan tab note "4-seed tune" to "8-seed tune": written as S-133 (Dec 7) so it rides in the batch
 
