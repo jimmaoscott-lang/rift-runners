@@ -71,6 +71,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Wave design rules written in BALANCE-RESULTS.md (Dec 2), so new levels start on target
 - [ ] ON HOLD (Mr. Scott, Dec 2): do not start until he asks. Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
+- [ ] Golem killbox (Mr. Scott, Dec 9): Golem, Spike Pit and Rail wins World 3 Expert with two Rails and Anchor 20 of 20. Leave it alone until World 4 is built, then test whether it wins every level (Lab plus Mr. Scott's play). If yes: weaker Stone Golem, maybe no regeneration. Remind Mr. Scott if he asks again
 - [ ] Tool in reserve (Mr. Scott's idea, Nov 30): higher tower and upgrade prices on Hard and Expert. Lab says not needed now (Test 25b); recheck when Worlds 4 and up are built
 - [ ] Before release: remove Builder Mode and the dials (one prompt)
 

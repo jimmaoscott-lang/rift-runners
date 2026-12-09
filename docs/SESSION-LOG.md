@@ -12,6 +12,7 @@ Run by Mr. Scott. AI Studio was out for the night, so this was Claude-only work.
 - Retuned the changed cells; every Hard cell passes rule 3 and every Expert cell 100. Lint and build pass; edits rebuild the tested files exactly.
 - studio-code/S-141, prompt S-141, report docs/balance-sweeps/2026-12-09-power-plan-after-round4.md, tools and results in tools/power-plan/round4/.
 - Next: Mr. Scott runs S-139, S-140, then S-141; Sonnet tests.
+- Later the same session: Mr. Scott played World 3 Expert on the build with S-139 and S-140 in. The Golem, Spike Pit and Rail killbox won with two Rails, Anchor 20 of 20; the kill gauge fills fast. He decided to leave the killbox alone, build World 4, then check whether it wins every level (if so, weaker Golem, maybe no regeneration). Recorded in AI-STUDIO.md, STATUS and CHECKLIST.
 
 ## December 8, 2026 (Opus, same session): fix round 4 written (S-139, S-140)
 
