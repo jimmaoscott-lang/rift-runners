@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-141: Power Plan after fix round 4 (Lab only: Worlds 4 to 8 health at the Rail cut, Lens in World 4, three wave fixes)
 
-Status: ready (run after S-139 and S-140)
+Status: tested (Studio b21e770, Test 71: passed)
 Prewritten code: yes (tested on Studio 897dc1a plus S-139; folder studio-code/S-141/)
 Goes with: CHECKLIST Power Plan step 2 (fix round 4 leftovers); docs/balance-sweeps/2026-12-09-power-plan-after-round4.md
 
@@ -60,7 +60,7 @@ CLAUDE TESTS AFTER:
 
 ## S-139: Fix round 4 numbers (Rail hits less hard, kill crystal cap, Worlds 1 to 3 health retuned once)
 
-Status: ready
+Status: tested (Studio b21e770, Test 71: passed)
 Prewritten code: yes (tested on Studio 897dc1a; folder studio-code/S-139/)
 Goes with: Test 70 problem 1 (reading skipped, kills paid for everything); fix round 4; docs/balance-sweeps/2026-12-08-fix-round-4.md
 
@@ -101,7 +101,7 @@ CLAUDE TESTS AFTER:
 
 ## S-140: Kill crystal gauge (speedometer on the left) and its one-time tip
 
-Status: ready (run after S-139)
+Status: tested (Studio b21e770, Test 71: passed; three small notes)
 Prewritten code: no (AI Studio designs the gauge and the tip; numbers come from S-139)
 Goes with: Mr. Scott's Dec 8 decision (gauge option 1, speedometer on the left, tutorial tip)
 
@@ -149,7 +149,7 @@ CLAUDE TESTS AFTER:
 
 ## S-138: Stop the bonus-wave stutter (tint each creature picture once)
 
-Status: built (synced as Studio 897dc1a; Claude has not run the speed test on it yet)
+Status: tested (Studio 897dc1a; speed test on b21e770, Test 71: passed)
 Prewritten code: yes (tested on Studio eee5484; folder studio-code/S-138/)
 Goes with: Test 69 problem 2; docs/perf/2026-12-07-bonus-wave-stutter.md
 

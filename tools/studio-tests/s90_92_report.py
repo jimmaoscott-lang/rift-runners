@@ -62,6 +62,9 @@ async def run_to_end(pg, max_s=240, tap_tower=None, force_win_wave=None):
     t0 = asyncio.get_event_loop().time(); tapped = None
     while asyncio.get_event_loop().time() - t0 < max_s:
         st = await pg.evaluate(STATE)
+        # S-140: the one-time kill gauge tip pauses the battle; close it like a student would
+        tipok = pg.locator("[data-testid=kill-cap-tip-ok]")
+        if await tipok.count(): await tipok.first.click(); await pg.wait_for_timeout(200); LOG["kill_cap_tip_closed"] = LOG.get("kill_cap_tip_closed", 0) + 1
         if await pg.evaluate("()=>!!document.querySelector('[data-testid=level-report]')") or await pg.evaluate("()=>(window.__ends||[]).length>0"):
             return True, tapped
         if force_win_wave and st["wave"] >= force_win_wave and not LOG.get("forced"):

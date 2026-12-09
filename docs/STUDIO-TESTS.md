@@ -4,6 +4,40 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 71: S-139, S-140 and S-141 synced; S-138 speed (Studio b21e770, December 9, 2026, Fable)
+
+Synced: one commit, b21e770, holds all three prompts.
+
+Result: **S-139, S-140 and S-141 passed every Done when item Claude can test. S-138 passed its speed test.** Test 70 problem 1 (a student could stop reading and live on kill crystals) is closed. Three small notes below, none of them urgent.
+
+| Check | Result |
+|---|---|
+| Files match studio-code | 897dc1a plus the S-139 and S-141 edits equals b21e770 byte for byte in level1.ts, sim.ts, CanvasBattleEngine.ts, plannedLevels.ts and PowerPlanPanel.tsx. App.tsx holds the S-139 edit plus S-140's tip. S-140 also changed BattleHUD.tsx (the gauge) and metrics.ts (seenKillCapTip). No other file in src changed. BUILD.md has all five decisions; the Studio SESSION-LOG has all three entries. |
+| Lint and build | Pass. |
+| Kill cap (S-139) | `s139_140_killcap.py`, W2-L2 Normal, 17 towers, real kills, both sizes: kill pay never passed 40 in a wave, reached 40 in every wave, kills after that paid nothing (7 waves checked), and the count went back to 0 at each wave start. |
+| Gauge (S-140) | Shows "Kill crystals 0/40" at the start in W1-L1, W1-L3, W2-L2, W3-L4 and W3-L6. Follows the engine number through a wave (it trails by a fraction of a second, which is how the HUD refreshes). Full state says "Read to earn more!". 110 px wide, on screen, touches no button, never over the path (nearest path 30 px or more away at 1093 x 614). Tapping it speaks "Kill crystals, 0 of 40". |
+| Tip (S-140) | Opens the first time the gauge fills, holds the battle, exact text, Hear tip and OK both 44 px and on screen at both sizes. OK saves seenKillCapTip and the battle goes on. It did not open again in later waves or after a reload. An older save with no flag loads. With Spanish help on, the Spanish line shows under it. In the Level 1 spotlight tutorial a full gauge did not open the tip; it opened at the start of the next wave. |
+| Level 1 play-through | `s90_92_report.py` 46 of 46 at 1366 x 768 and at 1093 x 614 (Forge, defenders, waves, win, Level Report). |
+| S-141 Lab | Node: W6-L1 Hard control gives hash acf3f752b90f23be and W5-L2 Hard control gives 4da88b7a6100f9c0, both as predicted. Browser (`s141_panel_check.py`): the Power Plan tab opens, a W4-L5 Hard run finishes in 28 s on 4 cores at health 0.243, saves under the _fr4 key, survives a reload, and an old saved result is ignored. |
+| S-138 speed | `perf/measure.py`, Mistveil Gorge Expert, bonus 3: p95 frame 16.8 ms and 0 frames over 50 ms at full speed (183 ms and 292 frames before the fix). With the CPU slowed 4x: median 67 ms, p95 117 ms, as predicted. A Chromebook may still need the second-tier fixes in docs/perf/2026-12-07-bonus-wave-stutter.md. |
+| Console | No new errors. The only messages are the two known ones in Claude's test computer (blocked outside addresses, and a missing recorded clip that falls back to the computer voice). |
+
+**Ranked problems**
+
+1. **Rank 3 (cosmetic): the gauge label is small.** "Kill crystals" is 12 px and the number is 14 px in the JetBrains Mono font. S-140 asked for Lexend, large. It is readable in the screenshots, but small on a Chromebook at 125% zoom. Mr. Scott can ask AI Studio directly: "Make the kill gauge label 14 px and the number 16 px, both in Lexend, without making the gauge wider than 120 px." Sure.
+2. **Rank 4: the tip and the gauge speak with the computer voice.** There is no recorded Leda clip for either (the game looks for `Leda_kill-cap-tip` and falls back). It works. Record the tip line with the next audio batch if Mr. Scott wants it to match the other tutorial lines. Sure.
+3. **Rank 4: at 1093 x 614 in Smelter Causeway (W2-L2) the gauge sits over a small strip of ground where a tower could go** (30 of 859 possible Archer spots, at the far left edge, none near the path). No other level checked has any. No fix needed unless a student complains. Sure.
+
+**Not rerun:** `income_check.mts` (reading share of crystals). sim.ts and level1.ts equal the tested files byte for byte and the Lab is deterministic, so the numbers are the ones in studio-code/S-139/README.md.
+
+**Test script fixes (the game is fine):** `s90_92_report.py` now closes the one-time kill tip, which otherwise pauses its battle. `s141_panel_check.py` marks the "Want Spanish help?" question answered.
+
+**Headless limits:** no audio and no real mic. Mr. Scott checks by ear: tap the gauge and hear it; on a fresh device (or a private window) fill the gauge once and hear the tip.
+
+**Claude in Chrome trial (same session):** see docs/SESSION-LOG.md, December 9. A local Claude session reached AI Studio through the Chrome extension, opened the right app, sent "Run S-139" and read the reply and the sync button. S-139 was already built, so no real build or sync was exercised. One more trial is needed on a prompt with real work.
+
+---
+
 ## Test 70: Mr. Scott's son skips reading on Mistveil Gorge Normal (Studio 897dc1a, December 8, 2026, Opus)
 
 **What happened (Level Report screenshot):** on Normal, he read only 7 words (first try 71%), stopped reading once he had one Rail fully upgraded and one at level 2, and lived on kill crystals to Wave 13. Final layout: three fully upgraded Rails clustered at the first bend plus a Sentinel Lens (an Archer early). Rail 411 kills, Archer 9, Lens 0. Got past: 5 Avalanche Rams, 2 Wyverns, 1 Gale Wraith.
