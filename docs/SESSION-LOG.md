@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 9, 2026 (Opus): Power Plan step 6 starts, W3-L5 The Silver Crown brief
+
+Run by Mr. Scott. Studio repo only read (e7e0fa2, scratch copies only).
+- Mr. Scott's Expert play after S-142: W1-L5 about right, W2-L4 a little easy but acceptable, W3-L4 feels good. Step 5 closed; health stays.
+- Map: scored 14 candidate roads with the step 1b measure. Pick: summit fortress, three-terrace switchback, 2,153 px at 1400 wide, coverage 0.95, longest straight 23%. Spirals near 3,000 px scored 0.5 to 0.8; a plain serpentine had a 35% straight run.
+- Waves on the robot with the planned Flak (Storm Flak held back for World 4), Storm Hawk and Ice Gargoyle. Draft 1 (32% fliers) left the Flak unused; draft 2 (49% fliers) puts it in 4 of 8 best plans. Health set so random-plan wins sit just under Mistveil Gorge. Rule 3 on 16 seeds passes for Flak and Rail on Hard; Expert best plan wins without either. Watch: Tesla does about half the damage.
+- Found by reading the code (Test 73 problem 1): W3-L5 and W3-L6 draw the Skyreach Bridge picture over Mistveil Gorge's road since S-135. S-143 fixes both (lint checked on a scratch copy for the W3-L6 lines).
+- Wrote docs/BRIEF-W3-L5.md, S-143 (map prompt), tools/power-plan/step6/. Updated STATUS, CHECKLIST, POWER-PLAN, AI-STUDIO decisions, STUDIO-TESTS.
+- Next: Mr. Scott answers two questions and runs S-143 (sync now); Sonnet checks the trace and prewrites S-144 and S-145.
+
 ## December 9, 2026 (Opus): Test 72 (S-142)
 
 Run by Mr. Scott. Studio repo only read (e7e0fa2).

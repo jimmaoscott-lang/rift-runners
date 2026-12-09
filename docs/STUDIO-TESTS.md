@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 73: code reading for the W3-L5 brief (Studio e7e0fa2, December 9, 2026, Opus)
+
+No new sync. Found while writing the W3-L5 brief (docs/BRIEF-W3-L5.md).
+
+**Ranked problems:**
+
+1. **The Silver Crown and Stormspire Keep show the wrong picture under their road.** Since S-135 (Dec 7), W3-L5 and W3-L6 copy W3-L4's map fields (`...W3_LEVEL4`, then `...W3_LEVEL5`), so creatures walk Mistveil Gorge's road. But `sprites.ts` MAP_URLS still points 'w3-l5' and 'w3-l6' at the Skyreach Bridge picture, and the engine draws `maps[level.id]`. Students see creatures walking off the painted road, and towers blocked or allowed in places that do not match the picture (World 3 also reads the picture's bluish-white pixels as cliff drops, so Skyreach's clouds block building over Mistveil's road layout). Why it matters: the two last levels of World 3 look broken. Sure: high from the code (`sprites.ts` lines 66 to 69, `CanvasBattleEngine.ts` lines 797 and 4521, `level1.ts` W3_LEVEL5 and W3_LEVEL6); not yet seen in a headless screenshot. Fix: S-143 (W3-L5 own map; W3-L6 gets Mistveil's picture and pins Mistveil's road).
+2. **The Lab pays W3-L5 three battle order cards that the game does not have yet** (S-124 counts orders from W3-L5 on). The real level is a little harder than the Lab says until orders are built. Small. Question 2 in the brief.
+
+**Not a problem:** Mr. Scott's Expert play after S-142 (W1-L5 about right, W2-L4 a little easy but acceptable, W3-L4 feels good). Step 5 health stays.
+
+---
+
 ## Test 72: S-142 synced (Studio e7e0fa2, December 9, 2026, Opus)
 
 Synced: one commit, e7e0fa2 (BUILD.md, docs/SESSION-LOG.md, level1.ts, plannedLevels.ts; nothing else changed).

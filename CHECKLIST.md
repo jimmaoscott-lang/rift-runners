@@ -158,14 +158,18 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels (intro, normal, test, spike, boss; no breather) to the robot (Gemini gaps 2 and 3). Not blocking; do with the W4-L1 brief
   - [x] Step 3: Mr. Scott decided game feel (Dec 9): Piercing Rail stays open from W2-L2; reward upgrades as planned (specialty A opens at the next world's Level 1); no breather waves
   - [x] Step 4: plan locked (Dec 9, POWER-PLAN.md "Locked plan"; Locked tab in docs/power-plan.xlsx). Numbers: Studio Lab planned data at b21e770
-  - [ ] Step 5: retune Worlds 1 to 3 once, to the plan
+  - [x] Step 5: retune Worlds 1 to 3 once, to the plan
     - [x] Claude (Opus, Dec 9): fix D and Piercing Rail pierce 3 in the game data, 64 cells retuned on 4 seeds, studio-code/S-142, prompt S-142 (docs/balance-sweeps/2026-12-09-step5-retune.md)
     - [x] Mr. Scott: run S-142 in AI Studio and sync (Studio e7e0fa2)
     - [x] Claude: test S-142 against its list (Test 72, passed Dec 9)
-    - [ ] Mr. Scott plays one Expert level per world (W1-L5, W2-L4, W3-L4) and says if any feels easier or harder than before
+    - [x] Mr. Scott plays one Expert level per world (Dec 9): W1-L5 about right, W2-L4 a little easy but acceptable, W3-L4 feels good. Health stays
   - [ ] Step 6: build the rest of World 3, then Worlds 4 to 8 from the plan
     - [ ] World 4: W4-L1 Waves 1 and 2 use one opening each (old, then new), then both (Claude, Dec 9); test on the robot in the W4-L1 brief and cut power 20 to 30% only if needed
     - [ ] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9)
+    - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
+    - [ ] Mr. Scott: answer the two brief questions (Wave 7 hawk finale; battle orders now or after the boss level)
+    - [ ] Mr. Scott: run S-143 (map; also fixes Stormspire Keep's picture, Test 73 problem 1) and sync now
+    - [ ] Claude (Sonnet): check the S-143 trace and coverage; prewrite S-144 (Flak air-only rule, Storm Flak lock, Storm Hawk, Ice Gargoyle, sprites, intel, Lab lockedSpecs on real levels) and S-145 (waves, health retuned on the traced road, rule 3 on 16 seeds)
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

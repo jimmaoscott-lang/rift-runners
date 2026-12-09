@@ -23,6 +23,71 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-143: The Silver Crown gets its own map (summit fortress, three-terrace switchback); Stormspire Keep's picture matches its road
+
+Status: ready
+Prewritten code: no (art and map tracing are AI Studio's)
+Goes with: Power Plan step 6, docs/BRIEF-W3-L5.md section 1; Test 73 problem 1
+
+Why: The Silver Crown (W3-L5) borrows a map, and since S-135 the borrowed picture is wrong: W3-L5 and W3-L6 paint Skyreach Bridge while their creatures walk Mistveil Gorge's road (they copy W3-L4's road, but sprites.ts still points them at the Skyreach picture). This gives The Silver Crown its own map, with a road Claude sketched and scored on the robot (coverage 0.95, target 0.9 to 1.1), and points Stormspire Keep at the Mistveil picture so its picture and road match until its own map. The Flak Cannon, Storm Hawk and Ice Gargoyle come next (S-144, prewritten), then waves (S-145).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-143: give World 3 Level 5 (The Silver Crown) its own battlefield map, and make Stormspire Keep's picture match its road. Do only this task.
+
+Files to change: src/data/level1.ts (W3_LEVEL5 map fields and W3_LEVEL6 map fields only), src/game/sprites.ts (the 'w3-l5' and 'w3-l6' map entries only), one new image in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other level and map, the words, runes, waves, balance and defender lists of W3_LEVEL5 and W3_LEVEL6, every creature and defender, speech, audio, the tutorial, save data and the Balance Lab code.
+
+1. Make a new battlefield image: src/assets/images/map_w3_l5_silver_crown_<id>.jpg, 1400 x 782, JPG, under 300 KB.
+   Look: use src/assets/images/plate_w3_l5_silver_crown_1796658719740.jpg as the style reference. Same 2.5D top-down hand-inked World 3 style as Mistveil Gorge and Stonewatch Pass: a mountain summit fortress in high clear light, cool green and gray-green grass, gray stone, slender silver-gray towers with deep blue banners, white clouds below and past the edges. The pale cobblestone road is the same width as on Stonewatch Pass. Open buildable grass, no painted tower pads. Frost only on wall tops and cliff edges. Any snow or frost on open grass must be warm cream or gray, never bluish white (World 3 reads bluish-white ground as a cliff drop where towers cannot go).
+   Layout (positions are fractions of width and height, from the top left):
+   - Battlements and a ruined stone wall run along the top edge. A steep cliff runs down the right edge.
+   - The purple rift swirls inside a broken stone outer gate on the left edge, at about (0.04, 0.24).
+   - The road climbs three terraces in a switchback, through these points in order: (0.04, 0.24), (0.20, 0.18), (0.38, 0.24), (0.60, 0.20), then turns at (0.67, 0.31), back along (0.60, 0.41), (0.46, 0.37), (0.32, 0.42), turns at (0.26, 0.50), then (0.33, 0.59), (0.48, 0.55), (0.62, 0.60), (0.72, 0.71), and ends at the Rift Anchor at about (0.84, 0.76).
+   - Each terrace has a gentle bend in the middle as listed. Do not straighten the road.
+   - Between the terraces there is open grass (no walls, no towers), so a defender there can reach the road above and below it.
+   - Three slender silver towers (scenery, part of the crown) stand at about (0.80, 0.24), (0.12, 0.48) and (0.52, 0.80). Each is a small round footprint, about 0.08 of the width across.
+   - The Rift Anchor (tall carved dark stone obelisk with a glowing cyan runic orb, on a round stone platform) sits at the road's end, about (0.84, 0.76).
+   - Keep the bottom-left corner (left 28 percent, bottom 18 percent) plain grass or cliff with nothing the student needs, so the Rift Locks bar stays clear.
+   - No text, labels or UI in the image.
+2. In src/game/sprites.ts point 'w3-l5' at the new image, and point 'w3-l6' at the Mistveil Gorge image (/src/assets/images/map_w3_l4_mistveil_gorge_1796678816761.jpg). 'w3-l3' and 'w3-l4' stay as they are.
+3. In W3_LEVEL5 (src/data/level1.ts) add its own map fields on new lines right after the line  ...W3_LEVEL4,  (it copies them from W3_LEVEL4 now):
+   - pathUv: trace the center line of the painted road from the rift to the Anchor platform, 24 to 32 points, so creatures walk on the road.
+   - riftUv in the gate, campUv on the Anchor platform, wardenUv on open grass just left of the Anchor.
+   - riverUv: [].
+   - noBuildPolys: the battlements and wall along the top, the outer gate, the right cliff, each silver tower, the Anchor platform, and any cliff edge or cloud. Label each one. Towers may go on all open grass, including between the terraces.
+   - backdropImage: the new image.
+4. W3_LEVEL6 copies W3_LEVEL5, so without this step it would take the new map too. In W3_LEVEL6 add these lines right after the line  ...W3_LEVEL5,  so Stormspire Keep keeps the road it has now:
+   pathUv: W3_LEVEL4.pathUv,
+   riftUv: W3_LEVEL4.riftUv,
+   campUv: W3_LEVEL4.campUv,
+   wardenUv: W3_LEVEL4.wardenUv,
+   riverUv: W3_LEVEL4.riverUv,
+   noBuildPolys: W3_LEVEL4.noBuildPolys,
+   backdropImage: W3_LEVEL4.backdropImage,
+5. Trail defenders (Spike Pit, Golem, Gravity Snare) must snap to the road. The existing rule stays: no trail defenders in the first quarter of the trail.
+6. In BUILD.md, Mr. Scott's decisions, add: "The Silver Crown (W3-L5) map (Claude, Dec 9, S-143): a summit fortress; the road enters a broken gate on the left and climbs three terraces in a switchback to the Anchor at the bottom right, with open grass between the terraces. Coverage score target 0.9 to 1.1 (sketch scored 0.95). Stormspire Keep keeps Mistveil Gorge's road and now shows Mistveil's picture until its own map." Also add: "Power Plan step 5 health stays (Mr. Scott, Dec 9 Expert play after S-142): W1-L5 about right, W2-L4 a little easy but acceptable, W3-L4 feels good."
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-143: The Silver Crown has its own summit map; Stormspire Keep shows the Mistveil picture that matches its road. Words, waves and balance unchanged."
+8. This prompt adds art: remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The Silver Crown shows the new fortress map. Creatures walk on the painted road the whole way, from the gate to the Anchor.
+3. Towers cannot go on the walls, the silver towers or the cliffs; they can go on the grass between the terraces.
+4. A Spike Pit snaps onto the road.
+5. Stormspire Keep shows the Mistveil Gorge picture, and its creatures walk on that painted road.
+6. Mistveil Gorge and Skyreach Bridge look and play as before.
+7. Sync now.
+
+CLAUDE TESTS AFTER:
+- pathUv follows the painted road (overlay), trail about 2,050 to 2,300 px at 1400 wide, coverage score 0.9 to 1.1 with `tools/power-plan/step6/mapcand.ts` on the traced fields, longest straight run under 28%, no-build shapes cover walls, towers and cliffs, the Locks bar corner is clear, both screen sizes.
+- W3-L6 pathUv equals W3-L4's and its picture is Mistveil's; only the listed fields, the two sprites.ts entries and the new image changed.
+- Then: prewrite S-144 (Sonnet) and retune S-145 on the traced road.
+
+---
+
 ## S-142: Power Plan step 5 (long-range damage fix and Piercing Rail hits 3 in the real game, World 1 to 3 health retuned once)
 
 Status: tested (Studio e7e0fa2, Test 72: passed)
