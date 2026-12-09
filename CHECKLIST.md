@@ -36,7 +36,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] World 3 boss decided (Mr. Scott, Dec 7): The Frostfang Wyrm, with Frost Witch helpers
 - [x] Fix round 3 run and written (Dec 7, Sonnet): report docs/balance-sweeps/2026-12-07-fix-round-3.md, prewritten code studio-code/S-127/, prompt S-127
 - [x] Mr. Scott runs S-127 (Lab only), syncs; Claude tests it (Studio f9aa406, Test 64: passed)
-- [ ] Fix round 4: Hard rule 3 on W8-L3, W5-L2, W4-L4 (W8-L4 on the line). Then game-feel decisions and the Power Plan lock
+- [x] Fix round 4: Hard rule 3 on W8-L3, W5-L2, W4-L4 (W8-L4 on the line). Then game-feel decisions and the Power Plan lock (done Dec 9: S-139 to S-141 built and tested; plan locked)
   - FIRST ITEM (Test 69, Dec 7): the Rail stack. Mr. Scott and his son won Mistveil Gorge Expert with three Rails, a Lens and a Frost Totem, no Anchor lost. Add their two layouts to the Lab as fixed test plans (a "human Rail plan"); Mr. Scott chose (Dec 7): make the Rail hit less hard (not a limit or a price change). Test Rail damage cuts (for example x0.85, x0.8, x0.7, base and upgrades and specialties) on every level with the Rail (World 3 on), in the game and the Lab stand-ins; retune level health only where needed. Evidence: his win had Rail 267 kills, Tesla 69, Acid 22, Archer 11, Ember 2. Goal: the three-Rail plan lands near the ramp while plans without Rails do not move
   - [x] Setup and pilot (Dec 7 and 8, Opus): tools/power-plan/round4/ (rail_patch.py, run_world.sh, rail_stack.mts, README). Mr. Scott (Dec 8): try the Rail damage cut alone, no change to the Lab targets. Pilot: W4-L4 Hard passes the no-Rail check at x0.8; Mistveil Gorge Expert three-Rail plans fall from Anchor 84-89 to 32-73 at x0.85
   - [x] Helpers done (Dec 8, Sonnet, one per world, branches claude/round4-w4 to w8): factors 1.0, 0.9, 0.85, 0.8, results in tools/power-plan/round4/results/w#/SUMMARY.md
@@ -133,7 +133,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Step 1: power sheet for all 8 worlds (Opus, Sheets artifact, Dec 5): https://claude.ai/artifact/4nC1j7Xto4nPVeztX3Jn6R
   - [x] Economy decided (Mr. Scott, Dec 4): reading 60%+ of crystals everywhere, kill cap 40 a wave, reading pay x1.15 a world from World 4
   - [x] Step 1b: map coverage score for every built map (Dec 5, Maps tab)
-  - [ ] Step 2: robot test of the plan on a scratch copy, world by world (Opus)
+  - [x] Step 2: robot test of the plan on a scratch copy, world by world (Opus; closed Dec 9 after fix round 4, every Hard cell passes rule 3 and every Expert cell 100)
     - [x] World 4 first pass (Dec 5): ramp reachable; Rails carry, Fog must-have on L4, Net unused
     - [x] Test range fixes (Dec 5): damage matched to time in reach (fix D) wins; price and Piercing Rail lock do not (docs/balance-sweeps/2026-12-05-step2-range-fixes.md)
     - [x] Mr. Scott: decision A (approve fix D) (approved Dec 5)
@@ -150,17 +150,18 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Opus: second fix round decided and tested on scratch (Dec 5, docs/balance-sweeps/2026-12-05-fix-round-2.md); prompt S-100
     - [x] Mr. Scott runs S-100 (sync now); Sonnet checks it and reruns all Worlds 5 to 8 with the control rule (done Dec 6, docs/balance-sweeps/2026-12-06-lab-w5-8-s100-review.md)
     - [x] Round 3 (Dec 7): Tune on 8 seeds; Ion Beam Phase Break; Jet Trooper speed 2.0; W7-L4, W8-L3, W8-L4 wave cuts; W7-L1 Chrono, W8-L1, W8-L2, W7-L4 now pass on Hard; Expert passes 25 of 25; World 4 rerun done (prompt S-127)
-    - [ ] Round 4 leftovers (Hard rule 3): W8-L3 Starfall and Flamethrower, W5-L2 Rocket, W4-L4 Rail, W8-L4 Nova on the line; little-used Fortress, Radar, Drone, Phase Sniper; W7-L4 Expert reads yellow
-    - [ ] Round 4 inputs from the second pass of round 3 (docs/archive/fix-round-3-second-pass/REPORT.md, tested on 8eddb92, not built): the robot counts a laser tower as its air answer against laser-proof fliers (fix: the air answer must do at least half damage to each flier); Drone Bay x1.6 damage to fliers as its job; Nova Bomb x0.8 and Starfall x0.95; a "Without Plasma" alarm run (Plasma does 33 to 41% of damage on four World 6 and 7 levels); with Phase Break in, check W7-L4 and W6-L3 Rail on Hard after S-127 is built
-    - [ ] Mr. Scott reruns Size Check and Power Plan Worlds 5 to 8; a Sonnet chat reviews Copy results
-    - [ ] Fix the paper splash credit for slow shells (power_model.py); give the Harpoon its own job or cut it (Opus). Worlds 5 to 8 shell size check done Dec 5 (lab-w5-8 report)
-    - [ ] Worlds 5 to 8 on the robot: first run reviewed Dec 5; passes only after S-98 and a rerun
-    - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels to the robot and the sheet (POWER-PLAN.md, Gemini report gaps 2 and 3)
-  - [ ] Step 3: Mr. Scott decides game-feel items (reward unlocks, timing, breather waves: POWER-PLAN.md Gemini report gap 1)
-  - [ ] Step 4: lock the plan
-  - [ ] Step 5: retune Worlds 1 to 3 once, to the plan (includes Piercing Rail timing)
+    - [x] Round 4 leftovers (Hard rule 3): closed by fix round 4 and S-141 (Dec 9)
+    - [x] (Folded into fix round 4, Dec 9) Round 4 inputs from the second pass of round 3 (docs/archive/fix-round-3-second-pass/REPORT.md, tested on 8eddb92, not built): the robot counts a laser tower as its air answer against laser-proof fliers (fix: the air answer must do at least half damage to each flier); Drone Bay x1.6 damage to fliers as its job; Nova Bomb x0.8 and Starfall x0.95; a "Without Plasma" alarm run (Plasma does 33 to 41% of damage on four World 6 and 7 levels); with Phase Break in, check W7-L4 and W6-L3 Rail on Hard after S-127 is built
+    - [x] Mr. Scott reruns Size Check and Power Plan Worlds 5 to 8 (replaced: Claude ran them headless in fix rounds 3 and 4)
+    - [x] Paper splash credit: dropped (the Lab replaced the paper model, Dec 9). Harpoon's job moves to the W4-L1 brief
+    - [x] Worlds 5 to 8 on the robot: pass after fix round 4 (Dec 9)
+    - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels (intro, normal, test, spike, boss; no breather) to the robot (Gemini gaps 2 and 3). Not blocking; do with the W4-L1 brief
+  - [x] Step 3: Mr. Scott decided game feel (Dec 9): Piercing Rail stays open from W2-L2; reward upgrades as planned (specialty A opens at the next world's Level 1); no breather waves
+  - [x] Step 4: plan locked (Dec 9, POWER-PLAN.md "Locked plan"; Locked tab in docs/power-plan.xlsx). Numbers: Studio Lab planned data at b21e770
+  - [ ] Step 5: retune Worlds 1 to 3 once, to the plan (Opus): put fix D on the built long-range towers and Piercing Rail pierce 3 into the game (on top of Rail x0.85), retune all World 1 to 3 health so each level plays about as hard as now, prewrite the code, one prompt. Then Mr. Scott plays one Expert level per world
   - [ ] Step 6: build the rest of World 3, then Worlds 4 to 8 from the plan
-    - [ ] World 4: first waves after a second rift opening come one opening at a time or carry 20 to 30% less power (POWER-PLAN.md, Gemini report gap 4)
+    - [ ] World 4: W4-L1 Waves 1 and 2 use one opening each (old, then new), then both (Claude, Dec 9); test on the robot in the W4-L1 brief and cut power 20 to 30% only if needed
+    - [ ] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9)
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

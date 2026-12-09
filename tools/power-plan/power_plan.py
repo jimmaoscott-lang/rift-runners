@@ -4,8 +4,8 @@ import power_model as pm
 from power_plan_spec import NEW_DEF, NEW_CR, LEVELS, mix
 
 DIFFS = [('easy', '0.4'), ('normal', '0.6'), ('hard', '0.8'), ('expert', '1')]
-# Piercing Rail becomes a reward (proposal; Mr. Scott decides at step 3).
-REWARD = {'rail': ('a', 'w4-l1')}
+# Locked plan (Mr. Scott, Dec 9): Piercing Rail stays open from W2-L2, so it is not a reward.
+REWARD = {}
 for k, d in NEW_DEF.items():
     if d.get('reward'): REWARD[k] = tuple(d['reward'])
 
@@ -39,7 +39,7 @@ if FIX_D:
 # Second armor plus flier answer (Claude, Dec 5): Overcharge Beam (Tesla) burns through armor.
 defs['tesla']['spec']['b']['stats']['armorPierce'] = True
 defs.update(copy.deepcopy(NEW_DEF))
-# Piercing Rail comes back as a reward with pierce 3 (was 4).
+# Piercing Rail hits 3 in a line (was 4); the real game gets this at step 5.
 defs['rail']['spec']['a']['stats']['pierceCount'] = 3
 UTILITY = {'lens', 'net', 'chrono', 'radar', 'sonic'}
 SCALE = json.load(open('/home/claude/tests/scale.json')) if os.path.exists('/home/claude/tests/scale.json') else {}

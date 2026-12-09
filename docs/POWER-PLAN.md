@@ -32,6 +32,38 @@ Each level has been tuned on its own, and every time a new tower shows up someth
 5. **Retune Worlds 1 to 3 once, to the plan.** This replaces the rest of robot fix plan step 7 and step 8 (Piercing Rail timing, Rail limits).
 6. **Build World 3 Levels 4 and 5, the boss level, then Worlds 4 to 8** from the locked plan. Each level arrives with its numbers set; tuning is one health number per difficulty plus Mr. Scott's playtest.
 
+## Locked plan (December 9, 2026)
+
+Steps 3 and 4 are done. Mr. Scott made the game-feel calls (Dec 9); Claude set the rest. From here the plan does not change without a new decision from Mr. Scott or a failed test.
+
+**Game feel (Mr. Scott, Dec 9):**
+1. **Piercing Rail stays open from W2-L2**, where it is now. It is not held back as a World 4 reward. The Rail already hits 15% softer, kills are capped, and no level needs it to win.
+2. **Reward upgrades as planned.** A new tower's first upgrade path (specialty A) opens at Level 1 of the next world. The second path (B) opens with the tower. Rewards by world start:
+   - W4-L1: Storm Flak, Firestorm
+   - W5-L1: Chain Harpoon, Twin Laser, Cluster Mortar
+   - W6-L1: Deep Freeze, Swarm Rockets, Rainbow Prism, Plasma Storm
+   - W7-L1: Drone Swarm, Cluster Missiles, Sweeping Orbit
+   - W8-L1: Arc Spear, Nanite Cloud, Ion Storm, Ghost Round
+   Towers with no reward path: Sentinel Lens, Poison Fog, Net Launcher, Shock Trap, Sonic Cannon, Radar Tower, Chrono Tower and every World 8 tower (both paths open with the tower).
+   This touches World 3: when The Silver Crown and Stormspire Keep get their own towers, Storm Flak and Firestorm show as locked with "Opens in World 4".
+3. **No breather waves.** Waves inside a level keep climbing as built. Wave labels for the robot (Gemini gap 3) are intro, normal, test, spike and boss.
+
+**Claude's calls (Dec 9):**
+4. **World 4's second rift opening:** its first two waves at W4-L1 come from one opening at a time (first the old one, then the new one), then both. A new problem appears alone first, the same rule as scout-first for new creatures. The Lab has not modeled two openings yet; the W4-L1 brief tests this and adds the 20 to 30% power cut only if the robot says it is needed.
+5. **Fix D reaches the real game at step 5.** The Lab's Worlds 4 to 8 numbers were tested with D on the built long-range towers (Rail Turret, Piercing Rail, Shatter Coil, Sharpshooter, Inferno Mortar, Overcharge Beam) and Piercing Rail hitting 3 in a line. The real game still has the old damage and pierce 4. If World 4 were built first, those towers would change strength between worlds and the World 4 numbers would not hold. So step 5 puts D and pierce 3 into the game (on top of the Rail x0.85) and retunes World 1 to 3 health so each level plays about as hard as now, the same way fix round 4 did. Mr. Scott's Expert feel from Dec 7 to 9 is the target.
+6. **Unchanged and decided before:** economy (reading 60%+, kill cap by world, reading pay x1.15 a world from World 4); rule 3 (strict on Hard, best plan on Expert); Rail x0.85; Golem killbox left alone until World 4 is built (then check).
+
+**Source of truth:**
+- Numbers: the Balance Lab's planned data in the Studio repo at b21e770 (`src/balance/planned/plannedDefs.ts`, `plannedLevels.ts`), which hold every tested tower, creature, wave list and starting health for W3-L4 to W8-L5. A level's prompt copies its numbers from there.
+- Plan and notes: `docs/power-plan.xlsx` (Locked tab added Dec 9). The claude.ai sheet is the Dec 5 view; where it disagrees, the xlsx and the Lab win.
+- Tests: `docs/balance-sweeps/2026-12-09-power-plan-after-round4.md` (every Hard cell passes rule 3, every Expert cell 100).
+
+**Still open, not blocking the lock** (done when each world is built):
+- Closest-call number and wave labels in the robot (Gemini gaps 2 and 3).
+- The Harpoon's job (it overlaps the Rail; check at the W4-L1 brief).
+- Watch W5-L1 Hard (Rail 70% of damage) and W8-L3 Hard Flamethrower (gap 13.8).
+- Each world's maps still need a sketch with a coverage score of 0.9 to 1.1 before art (step 1b).
+
 ## Everything the sheet measures (Mr. Scott and Claude, Dec 4)
 
 Map:
@@ -104,3 +136,4 @@ Not adopted from the report: its damage-margin rule (1.15x to 1.35x), its budget
 - S-100 run reviewed (Dec 6, Sonnet, docs/balance-sweeps/2026-12-06-lab-w5-8-s100-review.md): Hard rule 3 fails on W8-L1, W8-L4, W7-L1 and W8-L2 (on the line); Expert passes; four tuned healths too easy from 4-seed noise. Next: fix round 3 (Opus).
 - Fix round 3 done (Dec 7, docs/balance-sweeps/2026-12-07-fix-round-3.md, prompt S-127): Tune to ramp fixed (49 of 50 cells green); Ion Beam Phase Break and Jet Trooper speed 2.0; Hard rule 3 now fails only on W8-L3, W5-L2 and W4-L4 (W8-L4 on the line); Expert passes 25 of 25; every starting health moved up because of S-124.
 - Fix round 4 done (Dec 8 and 9, docs/balance-sweeps/2026-12-08-fix-round-4.md and 2026-12-09-power-plan-after-round4.md, prompts S-139 and S-141): Rail x0.85; Worlds 4 to 8 health retuned; Sentinel Lens added to World 4's planned levels; wave fixes W5-L2, W7-L1, W8-L4. Hard rule 3 passes on all 25 cells, Expert on all 25. Watch W5-L1 (Rail 70% of damage) and W8-L3 Flamethrower (13.8).
+- **Steps 3 and 4 done (Dec 9, Opus):** game-feel decisions made and the plan locked. See "Locked plan" above. Next: step 5.

@@ -129,7 +129,7 @@ for t, d in pp.defs.items():
                fmt(d['levels'][2]), f"{d['spec']['a']['name']} ({d['spec']['a']['cost']}): {fmt(d['spec']['a']['stats'])}",
                f"{d['spec']['b']['name']} ({d['spec']['b']['cost']}): {fmt(d['spec']['b']['stats'])}", lock, round(pw, 1),
                '' if t in built_first else d.get('behavior', ''), t, changed(t)])
-wd.append([]); wd.append(['Piercing Rail is built with pierce 4. The plan brings it back as a reward at W4-L1 with pierce 3.'])
+wd.append([]); wd.append(['Piercing Rail is built with pierce 4. Locked plan (Dec 9): it stays open from W2-L2 and drops to pierce 3 at step 5.'])
 for i, h in enumerate(dh, 1):
     wd.cell(1, i).font = B; wd.cell(1, i).alignment = WRAP
     wd.column_dimensions[L(i)].width = 40 if i in (9, 10, 11) else 16

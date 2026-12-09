@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 9, 2026 (Opus): Power Plan game-feel decisions and the lock
+
+Run by Mr. Scott. Studio repo only read (b21e770).
+- Mr. Scott decided: Piercing Rail stays open from W2-L2 (no World 4 reward, no retune for it); reward upgrades as planned (specialty A of each new tower opens at the next world's Level 1); no breather waves.
+- Claude decided: W4-L1's first two waves come from one opening each, then both (test in the W4-L1 brief). Found while locking: the real game still has the old long-range damage and Piercing Rail pierce 4, while the Lab's Worlds 4 to 8 numbers assume fix D and pierce 3. Step 5 puts both into the game and retunes World 1 to 3 health to play as hard as now.
+- Locked: POWER-PLAN.md "Locked plan" section; Locked tab in docs/power-plan.xlsx (W4-L1 reward list no longer has Piercing Rail); power_plan.py and build_sheet.py match; AI-STUDIO.md decisions list; CHECKLIST step 2 stale items closed, steps 3 and 4 checked. The next prompt that reaches AI Studio adds the decisions to its BUILD.md.
+- Next: step 5 (Opus).
+
 ## December 9, 2026 (Sonnet, then Fable): Claude in Chrome trial; Test 71 (S-139, S-140, S-141, S-138 speed)
 
 Run by Mr. Scott, on his son's Claude account. Studio repo only read (b21e770).
