@@ -1,0 +1,5 @@
+w7-l1 expert tune 0.451 lab 100/79 good 100 42449ms
+w7-l1 expert no_newest 0.451 lab 71/40 good 43 13152ms
+w7-l1 expert no_rail 0.451 lab 93/61 good 85 14672ms
+w7-l1 expert no_flame 0.451 lab 100/76 good 100 15831ms
+w7-l1 expert control 0.451 lab 95/64 good 90 15498ms

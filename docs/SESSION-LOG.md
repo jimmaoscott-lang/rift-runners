@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 9, 2026 (Opus): Power Plan after fix round 4 (S-141)
+
+Run by Mr. Scott. AI Studio was out for the night, so this was Claude-only work. Studio repo only read (897dc1a, S-139 applied on a scratch copy).
+- Checked that the helpers' x0.85 runs equal the S-139 code (same result hash), so their tuned health carries over.
+- Leftovers: World 4's planned levels had no Sentinel Lens (W4-L5 thin; fixed by adding it). W5-L2 Lava Drake x0.6, W7-L1 Gunship x0.5 (Gun Drone cuts and holding the Airship back did not work), W8-L4 Prism Drake x0.35. W6-L2 passes on 16 seeds.
+- Retuned the changed cells; every Hard cell passes rule 3 and every Expert cell 100. Lint and build pass; edits rebuild the tested files exactly.
+- studio-code/S-141, prompt S-141, report docs/balance-sweeps/2026-12-09-power-plan-after-round4.md, tools and results in tools/power-plan/round4/.
+- Next: Mr. Scott runs S-139, S-140, then S-141; Sonnet tests.
+
 ## December 8, 2026 (Opus, same session): fix round 4 written (S-139, S-140)
 
 Run by Mr. Scott.

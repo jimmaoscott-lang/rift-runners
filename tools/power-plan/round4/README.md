@@ -31,3 +31,12 @@ Helper steps:
    - which factor first makes every Hard cell pass rule 3 for the Rail, and anything that fails for another tower (newest, Flamethrower);
    - plain language, no em dashes, no "not X, it's Y" sentences.
 4. Commit (end the message with `Session-run-by: Mr. Scott` above the co-author lines) and push to `claude/round4-wN`. Never push to main. Never push, open pull requests or edit files in rift-runners-studio.
+
+## After the helpers (Dec 9, Opus): Power Plan health and leftovers (S-141)
+
+- `wave_count_patch.py ROOT LEVEL type=factor[,...]`: adds or replaces a level's row in `S98_WAVE_COUNT_FACTORS`.
+- `first_wave_patch.py ROOT 'LEVEL:type=wave'`: experiment only (not shipped): holds a creature back until a wave number.
+- `waves_dump.mts`: bundle with `../../lab-speed/bundle.sh`, then `ROOT=... node out.mjs w7-l1` prints each planned wave and creature traits.
+- `leftovers_q2.sh` to `leftovers_q5.sh`: the run queues (16-seed alarms for the leftovers, then the final retunes).
+- Results: `results/leftovers/` (`h085.json` helper healths at x0.85, `healths_final.json` the shipped table, `q2_*` to `q5_*`, `diag*.jsonl`, `w4l5_lens.*`, `fin_check.jsonl` hashes).
+- Report: `docs/balance-sweeps/2026-12-09-power-plan-after-round4.md`.

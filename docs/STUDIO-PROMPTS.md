@@ -23,6 +23,41 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-141: Power Plan after fix round 4 (Lab only: Worlds 4 to 8 health at the Rail cut, Lens in World 4, three wave fixes)
+
+Status: ready (run after S-139 and S-140)
+Prewritten code: yes (tested on Studio 897dc1a plus S-139; folder studio-code/S-141/)
+Goes with: CHECKLIST Power Plan step 2 (fix round 4 leftovers); docs/balance-sweeps/2026-12-09-power-plan-after-round4.md
+
+Why: S-139 makes the Rail hit 15% less hard, so the Balance Lab's planned Worlds 4 to 8 need new starting health. This also closes the last rule 3 problems (levels where one tower was a must-have) and fixes a Lab mistake: World 4's planned levels had no Sentinel Lens. Nothing a student sees changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-141: Power Plan numbers after fix round 4. Lab only. Do only this task. S-139 must already be in the code.
+
+Files to change: src/balance/planned/plannedLevels.ts (3 edits) and src/components/PowerPlanPanel.tsx (1 edit). Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other file. The live game, words, runes, speech checking, voice fits, Spanish help, audio, save data, the teacher lock, every screen, and the real levels' numbers do not change.
+
+Claude wrote and tested the code. It is in studio-code/S-141/ in jimmaoscott-lang/rift-runners (main branch). Copy it exactly. Apply each file's edits in order. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+
+1. Apply studio-code/S-141/plannedLevels.ts.edits.txt to src/balance/planned/plannedLevels.ts.
+2. Apply studio-code/S-141/PowerPlanPanel.tsx.edits.txt to src/components/PowerPlanPanel.tsx.
+3. Housekeeping: run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-141: Power Plan after fix round 4 (Lab only). Worlds 4 to 8 Hard and Expert starting health at Rail x0.85; Sentinel Lens added to World 4's planned tower list; wave fixes W5-L2 Lava Drake x0.6, W7-L1 Gunship x0.5, W8-L4 Prism Drake x0.35; Power Plan saved-result keys end in _fr4. Code from studio-code/S-141." Add to Mr. Scott's decisions in BUILD.md: "Power Plan stand-in levels (Claude, Dec 9, S-141): every planned level offers every tower unlocked before it, including the Sentinel Lens from World 4 on. Starting health and wave fixes come from Claude's Lab runs; do not change them without Claude."
+
+Done when:
+- Lint and build pass.
+- The game plays as before (Level 1: Forge, defenders, waves, win).
+- The Balance Lab opens; the Power Plan tab lists the Worlds 4 to 8 levels and one run finishes (for example W4-L5 Hard, Tune).
+```
+
+CLAUDE TESTS AFTER:
+- plannedLevels.ts and PowerPlanPanel.tsx equal the tested files (897dc1a plus S-139 plus these edits; byte compare with apply_edits.py).
+- W6-L1 Hard control at default health gives hash acf3f752b90f23be (same as before); W5-L2 Hard control at default gives 4da88b7a6100f9c0.
+- The Lab screen: Power Plan tab opens, one run finishes, no console errors.
+
+---
+
 ## S-139: Fix round 4 numbers (Rail hits less hard, kill crystal cap, Worlds 1 to 3 health retuned once)
 
 Status: ready

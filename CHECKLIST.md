@@ -44,7 +44,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - Decided (Mr. Scott, Dec 8): option 1, the cap stops kill pay for the rest of the wave, shown by a speedometer-style gauge on the left side ("Kill crystals 32/40", full: "Read to earn more!"), plus a one-time tutorial tip the first time it fills. Gauge and tip are AI Studio's (student screen); Claude prewrites the engine numbers it reads
   - [x] Opus: collected, Rail x0.85, cap 40 a wave (by world after World 3), 64 cells retuned once, studio-code/S-139, prompts S-139 and S-140 (report docs/balance-sweeps/2026-12-08-fix-round-4.md)
   - [ ] Mr. Scott runs S-139, then S-140 (Sync now); Claude tests both
-  - [ ] Power Plan starting health for Worlds 4 to 8 at Rail x0.85 (values in results/w#/SUMMARY.md), then the non-Rail leftovers: W5-L2 Rocket, W8-L4 Nova, W7-L1 and W6-L2 newest tower, W4-L5 thin
+  - [x] Opus (Dec 9): Power Plan starting health for Worlds 4 to 8 at Rail x0.85 and the leftovers (W4-L5 thin was the missing Sentinel Lens in World 4; W5-L2 Lava Drake x0.6; W7-L1 Gunship x0.5; W8-L4 Prism Drake x0.35; W6-L2 passes on 16 seeds). studio-code/S-141, prompt S-141, report docs/balance-sweeps/2026-12-09-power-plan-after-round4.md
+  - [ ] Mr. Scott runs S-141 (Lab only) after S-139 and S-140; Claude checks the files and two Lab hashes
   - Plan (Mr. Scott, Dec 7): run it split across 4 or 5 Sonnet cloud sessions, one per world (Worlds 4 to 8), each on its own computer. Each copies the Studio, runs its world's cells and pushes results to its own branch (`claude/round4-w#`); the main Opus session collects them, decides fixes and is the only one that writes to main. Start after Mistveil Gorge is playable. Try a small run first to check setup cost
 - [x] Power Plan tab note "4-seed tune" to "8-seed tune": written as S-133 (Dec 7) so it rides in the batch
 
