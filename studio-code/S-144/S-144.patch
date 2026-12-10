@@ -1,0 +1,552 @@
+diff --git a/src/balance/bot.ts b/src/balance/bot.ts
+index d764f97..f36cfd2 100644
+--- a/src/balance/bot.ts
++++ b/src/balance/bot.ts
+@@ -54,7 +54,7 @@ function getCr(c: string): SimExtraCreatureDef {
+ }
+ 
+ function beh(t: string): DefenderType {
+-  if (!activePowerPlanCtx) return t as DefenderType;
++  // S-144: built towers may name a behavior too (Flak Cannon fights like an Ember Cannon, air only).
+   return getDef(t)?.behavior ?? (t as DefenderType);
+ }
+ 
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index 046c4a1..c88b240 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -189,6 +189,10 @@ export function reachRatio(r: number | undefined): number {
+   return v / 0.414;
+ }
+ 
++// S-144: towers built after the Power Plan locked (Dec 9) keep their planned place and planned numbers in the
++// Power Plan, so the tower order and every Power Plan number stay as locked. The Flak Cannon is the first.
++export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter((t) => t !== 'flak');
++
+ /**
+  * Builds a fresh Lab-only defender map combining built towers and planned towers
+  * (already sized with time-in-reach, never cut again).
+@@ -200,7 +204,7 @@ export function reachRatio(r: number | undefined): number {
+ export function buildPowerPlanDefenders(applyFixD = true): Record<string, SimExtraDefenderDef> {
+   const out: Record<string, SimExtraDefenderDef> = {};
+ 
+-  for (const t of ALL_DEFENDER_ORDER) {
++  for (const t of BUILT_AT_PLAN_LOCK) {
+     const src = DEFENDERS[t];
+     const levels = src.levels.map((l) => ({ ...l })) as [
+       typeof src.levels[0],
+@@ -1659,7 +1663,7 @@ function buildW5ToW8Levels(): Record<PlannedW5ToW8LevelId, PlannedLevelConfig> {
+     const newestIdx = PLANNED_DEFENDER_ORDER.indexOf(spec.newestTower);
+     const availablePlanned = PLANNED_DEFENDER_ORDER.slice(0, newestIdx + 1);
+     const defenders: Array<DefenderType | PlannedDefenderType> = [
+-      ...ALL_DEFENDER_ORDER,
++      ...BUILT_AT_PLAN_LOCK,
+       ...availablePlanned,
+     ];
+ 
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 03edd49..ba53c54 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -1545,7 +1545,8 @@ class HeadlessBattleSim {
+ 
+   private specializeDefender(def: DefenderRuntime, specChoice: 'a' | 'b') {
+     // CanvasBattleEngine.ts lines 1465-1479
+-    if (this.powerPlanRules) {
++    // S-144: a locked specialty (reward rule) cannot be bought on real levels either, so the robot takes the other one.
++    {
+       const locked = (this.level as LevelConfig & { lockedSpecs?: Record<string, 'a' | 'b'> })
+         .lockedSpecs?.[def.type];
+       if (locked === specChoice) {
+@@ -2348,7 +2349,8 @@ class HeadlessBattleSim {
+                 Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)
+               ),
+               dmg: st.dmg || 22,
+-              splashRadius: (st.splash || 2.3) * RANGE_UNIT_PX,
++              // S-144: an air-only cannon with no splash (Seeker Flak) hits one target, as in the game.
++              splashRadius: (st.splash || (defCfg.airOnly ? 0 : 2.3)) * RANGE_UNIT_PX,
+             });
+           }
+         }
+diff --git a/src/balance/sizeCheck.ts b/src/balance/sizeCheck.ts
+index 04eb191..b7b43a8 100644
+--- a/src/balance/sizeCheck.ts
++++ b/src/balance/sizeCheck.ts
+@@ -26,7 +26,7 @@ import {
+   PlannedDefenderDef,
+   PlannedDefenderType,
+ } from './planned/plannedDefs';
+-import { buildPowerPlanDefenders } from './planned/plannedLevels';
++import { buildPowerPlanDefenders, BUILT_AT_PLAN_LOCK } from './planned/plannedLevels';
+ import {
+   __Sim,
+   SimExtraCreatureDef,
+@@ -173,7 +173,7 @@ export function getAvailableSizeCheckTowers(
+   includePlanned: boolean
+ ): SizeCheckDefenderType[] {
+   return includePlanned
+-    ? [...ALL_DEFENDER_ORDER, ...PLANNED_DEFENDER_ORDER]
++    ? [...BUILT_AT_PLAN_LOCK, ...PLANNED_DEFENDER_ORDER]
+     : [...ALL_DEFENDER_ORDER];
+ }
+ 
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index e952f09..6f245a9 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -67,6 +67,7 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   acid: 'a',
+   foam: 'a',
+   lens: 'b',
++  flak: 'b',
+ };
+ 
+ const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail'];
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index 47472b5..1d612ae 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -34,6 +34,7 @@ import {
+   HeroPowerId,
+   LevelConfig,
+   PatternKey,
++  specOpensLabel,
+ } from '../data/level1';
+ import { PLACEMENT_STAGES, PlacementRunState } from '../data/placement';
+ import { BattleSnapshot, TargetPriority } from '../game/CanvasBattleEngine';
+@@ -1023,7 +1024,7 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+@@ -1092,7 +1093,9 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+                 <div className="text-[11px] font-bold text-amber-300">Pick a specialty:</div>
+                 {(['a', 'b'] as const).map((spKey) => {
+                   const sp = selectedDefCfg.spec[spKey];
+-                  const afford = snap.crystals >= sp.cost;
++                  // S-144 reward rule: a locked specialty shows "Opens in World 4" and cannot be picked (look: AI Studio may restyle).
++                  const opens = specOpensLabel(level, snap.selectedDef!.type, spKey);
++                  const afford = !opens && snap.crystals >= sp.cost;
+                   return (
+                     <button
+                       key={spKey}
+@@ -1107,7 +1110,7 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+                     >
+                       <div className="flex items-center justify-between text-xs font-bold text-white">
+                         <span>{sp.name}</span>
+-                        <span className="font-tabular text-amber-300">{sp.cost}</span>
++                        <span className="font-tabular text-amber-300">{opens ?? sp.cost}</span>
+                       </div>
+                       <p className="mt-0.5 text-[11px] text-slate-300 leading-snug">{sp.desc}</p>
+                       {spanishCaptions && (
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index 09ed59d..55b2e8c 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -805,6 +805,20 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  flak: {
++    nameEs: 'Cañón Antiaéreo',
++    descEs: 'Solo aire. Ráfagas de metralla derriban a las criaturas voladoras.',
++    spec: {
++      a: {
++        nameEs: 'Antiaéreo de Tormenta',
++        descEs: 'Ráfagas más grandes sobre un cielo más amplio.',
++      },
++      b: {
++        nameEs: 'Antiaéreo Rastreador',
++        descEs: 'Un proyectil pesado que sigue a una sola criatura voladora.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index 0153809..e73cc19 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -170,6 +170,23 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esBeats:
+       'El ácido derrite su piel para que todas las torres le hagan daño completo. Una Rail Turret la atraviesa.',
+   },
++  stormhawk: {
++    id: 'stormhawk',
++    does: 'Storm Hawks are fast fliers that come in big flocks. Towers that only hit the ground cannot touch them.',
++    beats: 'One Flak Cannon burst can catch the whole flock. Tesla chains jump between them too.',
++    esDoes:
++      'Los Storm Hawks son voladores rápidos que llegan en bandadas grandes. Las torres que solo atacan por tierra no los pueden tocar.',
++    esBeats:
++      'Una sola ráfaga del Flak Cannon puede atrapar a toda la bandada. Las cadenas de la Tesla también saltan entre ellos.',
++  },
++  icegargoyle: {
++    id: 'icegargoyle',
++    does: 'The Ice Gargoyle is a slow stone flier with thick armor. Towers that only hit the ground cannot touch it.',
++    beats: 'Seeker Flak and the Rail Turret punch through its armor. Acid cannot reach it in the air.',
++    esDoes:
++      'El Ice Gargoyle es un volador de piedra, lento y con armadura gruesa. Las torres que solo atacan por tierra no lo pueden tocar.',
++    esBeats: 'El Seeker Flak y la Rail Turret atraviesan su armadura. El ácido no lo alcanza en el aire.',
++  },
+ };
+ 
+ export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 41e6d29..a540b9d 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -121,7 +121,8 @@ export type DefenderType =
+   | 'gravity'
+   | 'acid'
+   | 'foam'
+-  | 'lens';
++  | 'lens'
++  | 'flak';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -135,6 +136,11 @@ export interface DefenderDef {
+   regen?: number;
+   // S-134: Sentinel Lens. Its attack range is also its camo detection ring.
+   detects?: boolean;
++  // S-144: Flak Cannon. airOnly: aims at and damages flying creatures only (its splash too).
++  // behavior and damageType tell the Balance Lab which tower it fights like (the game reads def.type).
++  airOnly?: boolean;
++  behavior?: DefenderType;
++  damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+   levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+   spec: {
+     a: DefenderSpec;
+@@ -161,7 +167,9 @@ export type CreatureType =
+   | 'rimehound'
+   | 'wyvern'
+   | 'miststalker'
+-  | 'avalancheram';
++  | 'avalancheram'
++  | 'stormhawk'
++  | 'icegargoyle';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -275,6 +283,8 @@ export interface LevelConfig {
+   countScale?: Partial<Record<DifficultyId, number>>;
+   // Optional wave list for one difficulty. Uses only creature types already in waves. Missing = use waves.
+   wavesByDifficulty?: Partial<Record<DifficultyId, WaveDef[]>>;
++  // S-144 reward rule: a specialty that is shown but cannot be bought on this level (see specOpensLabel).
++  lockedSpecs?: Partial<Record<DefenderType, 'a' | 'b'>>;
+   hasWalkthrough: boolean;
+   isPlacement?: boolean;
+   comingSoon?: boolean;
+@@ -1206,8 +1216,53 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-144: Flak Cannon. Numbers from the Balance Lab's planned data (Power Plan, locked Dec 9). Do not change without Claude.
++  flak: {
++    id: 'flak',
++    name: 'Flak Cannon',
++    shortName: 'Flak',
++    desc: 'Air only. Bursts of shrapnel blast flying creatures out of the sky.',
++    kind: 'tower',
++    cost: 120,
++    up: [85, 125],
++    airOnly: true,
++    behavior: 'ember',
++    damageType: 'physical',
++    levels: [
++      { dmg: 16.3, range: 10.0, rate: 0.9, splash: 2.6 },
++      { dmg: 23.5, range: 10.0, rate: 0.9, splash: 2.6 },
++      { dmg: 32.7, range: 10.0, rate: 0.9, splash: 2.6 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Storm Flak',
++        desc: 'Bigger bursts over a wider sky.',
++        cost: 180,
++        stats: { dmg: 38.4, range: 10.5, rate: 0.95, splash: 3.4 },
++      },
++      b: {
++        id: 'b',
++        name: 'Seeker Flak',
++        desc: 'One heavy shell that tracks a single flier.',
++        cost: 180,
++        stats: { dmg: 69.2, range: 11.0, rate: 0.8 },
++      },
++    },
++  },
+ };
+ 
++// S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
++// Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
++export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
++  flak: 'World 4',
++};
++
++export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
++  if (level.lockedSpecs?.[type] !== spec) return null;
++  return `Opens in ${SPEC_OPENS_IN[type] ?? 'a later world'}`;
++}
++
+ export const DEFENDER_ORDER: DefenderType[] = ['archer', 'spike', 'golem', 'frost'];
+ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'archer',
+@@ -1221,6 +1276,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'acid',
+   'foam',
+   'lens',
++  'flak',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -1460,6 +1516,30 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     slowResist: 0.5,
+     gravityResist: 0.8,
+   },
++  // S-144: The Silver Crown fliers. Numbers from the Balance Lab's planned data (locked Dec 9).
++  stormhawk: {
++    id: 'stormhawk',
++    name: 'Storm Hawk',
++    hp: 55,
++    speed: 2.8,
++    anchor: 1,
++    shards: 2,
++    hit: 10,
++    size: 1.0,
++    flying: true,
++  },
++  icegargoyle: {
++    id: 'icegargoyle',
++    name: 'Ice Gargoyle',
++    hp: 260,
++    speed: 1.1,
++    anchor: 3,
++    shards: 8,
++    hit: 18,
++    size: 1.2,
++    flying: true,
++    armor: 0.4,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+@@ -5669,6 +5749,9 @@ export const W3_LEVEL5: LevelConfig = {
+   nextLevelId: 'w3-l6',
+   vowels: ['soft_c', 'soft_g', 'blend3', 'long_closed'],
+   runeRate: 0.33,
++  // S-144: Flak Cannon joins (W3-L6 copies this list). Storm Flak opens in World 4.
++  defenders: [...W3_LEVEL4.defenders, 'flak'],
++  lockedSpecs: { flak: 'a' },
+   realWords: W3_L5_REAL_WORDS,
+   runes: W3_L5_RUNES,
+   cutscenes: W3_L5_CUTSCENES,
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 3c29810..c6f1ff6 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -12,6 +12,7 @@ import {
+   HERO_POWERS,
+   HeroPowerId,
+   LevelConfig,
++  specOpensLabel,
+   WaveDef,
+ } from '../data/level1';
+ import { sound } from '../lib/audio';
+@@ -200,7 +201,7 @@ interface CreatureRuntime {
+ }
+ 
+ interface ProjectileRuntime {
+-  kind: 'arrow' | 'ember' | 'acid' | 'foam';
++  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak';
+   sourceDef?: DefenderRuntime;
+   sx: number;
+   sy: number;
+@@ -1764,6 +1765,13 @@ export class BattleEngine {
+       this.callbacks.onToast(`${cfg.name} upgraded to Level ${def.level}!`);
+     } else if (!def.spec && specChoice) {
+       const sp = cfg.spec[specChoice];
++      // S-144 reward rule: a locked specialty (for example Storm Flak in World 3) cannot be bought here.
++      const opens = specOpensLabel(this.level, def.type, specChoice);
++      if (opens) {
++        this.callbacks.onToast(`${sp.name}: ${opens}.`);
++        sound.sfx('soft');
++        return;
++      }
+       if (this.crystals < sp.cost) {
+         this.callbacks.onToast(`Need ${sp.cost} crystals for ${sp.name}.`);
+         sound.sfx('soft');
+@@ -3172,6 +3180,49 @@ export class BattleEngine {
+             sound.sfx('cannonFire', 60);
+           }
+         }
++      } else if (def.type === 'flak') {
++        // S-144 Flak Cannon: aims at flying creatures only. Splash (base and Storm Flak) hurts fliers only.
++        // Seeker Flak has no splash: one heavy shell at one flier.
++        def.cd -= dt * rateBoost;
++        if (def.cd <= 0) {
++          const rangePx = (st.range || 10) * this.RANGE_UNIT_PX;
++          const inRange = this.sortTargetsByPriority(
++            this.creatures.filter(
++              (cr) =>
++                cr.alive &&
++                !!CREATURES[cr.type].flying &&
++                this.canTarget(cr) &&
++                Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++            ),
++            def.targetMode
++          );
++          const target = inRange[0] || null;
++          if (target) {
++            def.cd = 1 / (st.rate || 0.9);
++            def.recoil = 0.6;
++            def.facingLeft = target.x < def.pad.x;
++            this.projectiles.push({
++              kind: 'flak',
++              sourceDef: def,
++              sx: def.pad.x,
++              sy: def.pad.y - 60,
++              x: def.pad.x,
++              y: def.pad.y - 60,
++              tx: target.x,
++              ty: target.y - 34,
++              target,
++              progress: 0,
++              duration: Math.max(0.2, Math.min(0.45, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 900)),
++              arcHeight: 24,
++              dmg: st.dmg || 16,
++              splashRadius: st.splash ? st.splash * this.RANGE_UNIT_PX : 0,
++              color: def.spec === 'b' ? '#fde68a' : '#e2e8f0',
++            });
++            // S-144 look: AI Studio may restyle
++            this.spawnBurst(def.pad.x, def.pad.y - 60, '#e2e8f0', 6);
++            sound.sfx('cannonFire', 45);
++          }
++        }
+       } else if (def.type === 'acid') {
+         def.cd -= dt * rateBoost;
+         if (def.cd <= 0) {
+@@ -3896,7 +3947,7 @@ export class BattleEngine {
+       const p = this.projectiles[i];
+       if (p.target.alive) {
+         p.tx = p.target.x;
+-        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' ? 14 : 22);
++        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' ? 14 : p.kind === 'flak' ? 34 : 22);
+       }
+       p.progress += dt / p.duration;
+       if (p.progress >= 1) {
+@@ -3941,6 +3992,32 @@ export class BattleEngine {
+             }
+           }
+           sound.sfx('explosion', 55);
++        } else if (p.kind === 'flak') {
++          // S-144: flak bursts in the air. Only flying creatures take damage (splash and Seeker shell alike).
++          const r = p.splashRadius || 0;
++          // S-144 look: AI Studio may restyle
++          this.rings.push({
++            x: p.tx,
++            y: p.ty,
++            r0: 6,
++            r1: r > 0 ? r : 22,
++            color: p.color,
++            lineWidth: 4,
++            age: 0,
++            life: 0.3,
++          });
++          if (!this.isCalmMotion()) this.spawnBurst(p.tx, p.ty, '#cbd5e1', r > 0 ? 10 : 5);
++          if (r > 0) {
++            for (const cr of this.creatures) {
++              if (!cr.alive || !CREATURES[cr.type].flying) continue;
++              if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
++                this.damageCreature(cr, p.dmg, { damageType: 'physical', source: 'flak', sourceDef: p.sourceDef });
++              }
++            }
++          } else if (p.target.alive && CREATURES[p.target.type].flying) {
++            this.damageCreature(p.target, p.dmg, { damageType: 'physical', source: 'flak', sourceDef: p.sourceDef });
++          }
++          sound.sfx('explosion', 35);
+         } else if (p.kind === 'acid') {
+           const shredSec = p.armorShred || 2.5;
+           if (p.splashRadius) {
+@@ -4798,7 +4875,7 @@ export class BattleEngine {
+             ? 104
+             : this.buildSel === 'tesla'
+             ? 108
+-            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam'
++            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak'
+             ? 104
+             : this.buildSel === 'frost'
+             ? 102
+@@ -5116,7 +5193,7 @@ export class BattleEngine {
+         ? 104
+         : def.type === 'tesla'
+         ? 108
+-        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam'
++        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak'
+         ? 104
+         : def.type === 'frost'
+         ? 102
+@@ -5676,6 +5753,21 @@ export class BattleEngine {
+         continue;
+       }
+ 
++      if (p.kind === 'flak') {
++        // S-144 look: AI Studio may restyle (small bright shell)
++        ctx.save();
++        ctx.translate(p.x, p.y);
++        ctx.fillStyle = p.color;
++        ctx.strokeStyle = '#334155';
++        ctx.lineWidth = 2;
++        ctx.beginPath();
++        ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
++        ctx.fill();
++        ctx.stroke();
++        ctx.restore();
++        continue;
++      }
++
+       if (p.kind === 'acid') {
+         ctx.save();
+         ctx.translate(p.x, p.y);
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 7155257..aad98aa 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -13,6 +13,7 @@ export type SpriteKey =
+   | 'acid'
+   | 'foam'
+   | 'lens'
++  | 'flak'
+   | 'thornback'
+   | 'wisp'
+   | 'bramble'
+@@ -32,6 +33,8 @@ export type SpriteKey =
+   | 'wyvern'
+   | 'miststalker'
+   | 'avalancheram'
++  | 'stormhawk'
++  | 'icegargoyle'
+   | 'warden';
+ 
+ export interface SpriteAsset {
+@@ -81,6 +84,7 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   acid: '/src/assets/images/sprite_acid_sprayer_1796266374674.jpg',
+   foam: '/src/assets/images/sprite_rift_crystal_launcher_1796407869317.jpg',
+   lens: '/src/assets/images/sprite_sentinel_lens_1796656766483.jpg',
++  flak: '/src/assets/images/sprite_flak_cannon_1796658262190.jpg',
+   thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+   wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+   bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',
+@@ -100,6 +104,8 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   wyvern: '/src/assets/images/sprite_spire_wyvern_1796328151220.jpg',
+   miststalker: '/src/assets/images/sprite_mist_stalker_1796657011789.jpg',
+   avalancheram: '/src/assets/images/sprite_avalanche_ram_1796657260204.jpg',
++  stormhawk: '/src/assets/images/sprite_storm_hawk_1796658353099.jpg',
++  icegargoyle: '/src/assets/images/sprite_ice_gargoyle_1796658468606.jpg',
+   warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+ };
+ 

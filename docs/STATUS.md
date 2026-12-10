@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 9, 2026 (W3-L5 brief): every prompt through S-142 is synced and tested (Studio e7e0fa2). Power Plan step 5 is closed (Mr. Scott's Expert play: health stays). Step 6 started: the W3-L5 brief is written and S-143 (its map) is ready. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 10, 2026 (Test 74): every prompt through S-142 is synced and tested (Studio e7e0fa2). S-143 was run but its sync never reached GitHub. S-144, S-145 and S-146 are prewritten; S-145 waits for the S-143 trace check. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -10,6 +10,7 @@ Updated December 9, 2026 (W3-L5 brief): every prompt through S-142 is synced and
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 10 (Test 74, Opus): S-143 not on GitHub (main still e7e0fa2), so no trace check. Prewritten: S-144 Flak Cannon, Storm Hawk, Ice Gargoyle and the "Opens in World 4" lock (13 of 13 engine checks, 9 of 9 headless, real-level Lab identical; Power Plan hashes move only because Seeker Flak now hits one flier in the Lab too); S-145 waves and health on the sketched road (Easy 0.235, Normal 0.41, Hard 0.27, Expert 0.265; rule 3 passes); S-146 battle orders (48 orders, read then tap the missing word, before Waves 3, 5, 7, pay 27 / 18 / 9 / 5, 8 new clips).
 - Dec 9 (W3-L5 brief, Opus, docs/BRIEF-W3-L5.md): Mr. Scott's Expert play after S-142: W1-L5 about right, W2-L4 a little easy but acceptable, W3-L4 feels good, so step 5 health stays. The Silver Crown's map sketched and scored on the robot: a summit fortress, road climbing three terraces in a switchback, 2,153 px (longest in World 3 after Stonewatch Pass), coverage 0.95. Flak Cannon (air only; Storm Flak "Opens in World 4"), Storm Hawk and Ice Gargoyle from the locked plan. Seven waves with 49% fliers (the first draft had 32% and the robot never built a Flak). Draft health Easy 0.235, Normal 0.41, Hard 0.27, Expert 0.275; rule 3 passes on 16 seeds (no Flak gap 8.5, no Rail gap 8.5; Expert best plan wins without either). Watch: Tesla does about half the damage in Mistveil Gorge and here. Found by reading the code (Test 73 problem 1): W3-L5 and W3-L6 paint Skyreach Bridge while creatures walk Mistveil Gorge's road; S-143 fixes both.
 - Dec 9 (Test 72): S-142 passed on Studio e7e0fa2. level1.ts and plannedLevels.ts equal b21e770 plus the S-142 edits byte for byte; diffD prints nothing (fix D counted once); both Power Plan hashes match; Piercing Rail card says 3 and the engine hits 3; Level 1 plays through at both sizes (the one miss at 1366 is the known Golem total script quirk); console clean. No new problems.
 - Dec 9 (Power Plan step 5, Opus): S-142 written with prewritten code (studio-code/S-142). Long-range towers hit softer in the real game, the way the Lab has planned since Dec 5 (Sharpshooter 32 to 20.8, Inferno Mortar 50 to 36.5, Piercing Rail 52.7 to 34.3 and hits 3 in a line, Shatter Coil 69.7 to 49.7, plus small cuts to Archer level 3, Volley, both Tesla upgrades and Rail levels 2 and 3). World 1 to 3 health retuned once on 4 seeds so each level plays about as hard as now: Expert in Worlds 2 and 3 drops 7 to 27%, W1-L2 and W1-L3 do not change. The Power Plan's Worlds 4 to 8 numbers hold (no rule 3 call flips). Report: docs/balance-sweeps/2026-12-09-step5-retune.md.
@@ -43,8 +44,9 @@ Updated December 9, 2026 (W3-L5 brief): every prompt through S-142 is synced and
 
 ## Do next
 1. **Mr. Scott, now:**
-   - Run S-143 in AI Studio ("Run S-143"), check its Done when list, sync now. Look at the new map and say whether you like it.
-2. **Next Claude session (Sonnet):** check S-143's traced road and coverage (`tools/power-plan/step6/mapcand.ts`), then prewrite S-144 (Flak Cannon, Storm Flak lock, Storm Hawk, Ice Gargoyle) and S-145 (waves and health on the traced road), then S-146 (battle orders, 48 written for W3-L5). Mr. Scott decided (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5. Brief: docs/BRIEF-W3-L5.md sections 2 to 6.
+   - Sync S-143 again from AI Studio (it did not reach GitHub). Look at the new map and say whether you like it.
+   - Run S-144 ("Run S-144"), check its Done when list. Then run S-146 and sync now.
+2. **Next Claude session (Sonnet):** check S-143's trace and coverage (`tools/power-plan/step6/mapcand.ts`), rerun S-145's health on the traced road (`tools/power-plan/step6/s145/scan.sh` with MAP from the traced level) and update S-145 if any difficulty moves more than 0.01; test S-144 and S-146 (each studio-code README lists the checks). Then Mr. Scott runs S-145.
 3. **Mr. Scott by hand, when there is time (no AI Studio needed):**
    - Listening page: "Changed only", then "Play changed" (shash, juff, fraf, daf, jaze). Mark any still wrong.
    - Mic test page: say peg, bike, jetch and next right, then "nest" for next. Also 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each.

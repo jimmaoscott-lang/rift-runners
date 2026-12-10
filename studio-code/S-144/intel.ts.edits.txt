@@ -1,0 +1,39 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit e7e0fa2. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 170; inside: export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    esBeats:
+      'El ácido derrite su piel para que todas las torres le hagan daño completo. Una Rail Turret la atraviesa.',
+  },
+};
+
+export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+----- REPLACE it with this exact text -----
+    esBeats:
+      'El ácido derrite su piel para que todas las torres le hagan daño completo. Una Rail Turret la atraviesa.',
+  },
+  stormhawk: {
+    id: 'stormhawk',
+    does: 'Storm Hawks are fast fliers that come in big flocks. Towers that only hit the ground cannot touch them.',
+    beats: 'One Flak Cannon burst can catch the whole flock. Tesla chains jump between them too.',
+    esDoes:
+      'Los Storm Hawks son voladores rápidos que llegan en bandadas grandes. Las torres que solo atacan por tierra no los pueden tocar.',
+    esBeats:
+      'Una sola ráfaga del Flak Cannon puede atrapar a toda la bandada. Las cadenas de la Tesla también saltan entre ellos.',
+  },
+  icegargoyle: {
+    id: 'icegargoyle',
+    does: 'The Ice Gargoyle is a slow stone flier with thick armor. Towers that only hit the ground cannot touch it.',
+    beats: 'Seeker Flak and the Rail Turret punch through its armor. Acid cannot reach it in the air.',
+    esDoes:
+      'El Ice Gargoyle es un volador de piedra, lento y con armadura gruesa. Las torres que solo atacan por tierra no lo pueden tocar.',
+    esBeats: 'El Seeker Flak y la Rail Turret atraviesan su armadura. El ácido no lo alcanza en el aire.',
+  },
+};
+
+export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+----- END EDIT -----

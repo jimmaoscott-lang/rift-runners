@@ -23,9 +23,129 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-146: Battle orders in the game (W3-L5; Stormspire Keep reviews the same orders)
+
+Status: ready (run after S-144; does not need S-145)
+Prewritten code: yes (order data and rules; tested on Studio e7e0fa2 plus S-144 and S-145; folder studio-code/S-146/). The card a student sees is AI Studio's.
+Goes with: docs/BRIEF-W3-L5.md section 7 (Mr. Scott, Dec 9: build battle orders with The Silver Crown); Test 73 problem 2; docs/LAB-READING-EXTRAS.md
+
+Why: the Balance Lab already pays 3 battle orders a battle on W3-L5 and W3-L6 (S-124), but the game has none, so the Lab and the game disagree. Battle orders are the first connected-text reading in the game: a short command the student reads between waves, then a quick check. They pay crystals only and never change the battle.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-146: battle orders in The Silver Crown (W3-L5) and Stormspire Keep (W3-L6). Do only this task. S-144 must already be in the code.
+
+Files to change: new src/data/battleOrders.ts (copied), src/balance/readingExtras.ts (1 comment edit), src/App.tsx (wiring only), one new card component (for example src/components/BattleOrderCard.tsx, your design), public/assets/audio/words/ (8 new clips in the sprite and manifest), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: the battle engine, the Rune Forge's words and pay, speech checking, voice fits, Spanish help settings, save data, the teacher lock, waves, balance, towers, creatures, maps and the Balance Lab numbers.
+
+1. Copy studio-code/S-146/battleOrders.ts from jimmaoscott-lang/rift-runners (main branch) to src/data/battleOrders.ts exactly. Apply studio-code/S-146/readingExtras.ts.edits.txt to src/balance/readingExtras.ts. Do not retype or change the orders, keys or choices. If a FIND text is not in the file, stop and tell Mr. Scott.
+
+2. Wiring in src/App.tsx (use the functions in battleOrders.ts; do not write your own timing or pay rules):
+   - Keep a ref per battle: const battleOrderRunRef = useRef(newBattleOrderRun()); set it to newBattleOrderRun() whenever a battle starts or restarts (the effect that mounts the BattleEngine).
+   - Keep state for the open order: activeOrder (the { order, beforeWave } returned below, or null).
+   - On every snapshot change (snap.phase, snap.wave, snap.bonusActive), if no order is open, call nextBattleOrder(activeLevel, snap, battleOrderRunRef.current). If it returns something, open the card with it. It returns orders only between waves (never during a wave), 3 a battle on these two levels, and nothing on every other level.
+   - speakMode for pay: !speech.isTapOnly() && azureStatus !== 'off' && speech.engine() !== 'off'.
+   - Pay with the existing handlePayCrystals(amount). Do not call onWordRead or anything that counts a Forge word, a lock, the Mega Forge streak or hero power charge.
+
+3. The card (your design, readable at 1366 x 768 and 1093 x 614; Lexend or OpenDyslexic as chosen; large high-contrast text; it sits over or inside the Rune Forge column and never covers the battlefield):
+   - Title: "Battle Order". Step 1: the order in large text, built from battleOrderTokens(order). Every word is its own tap target and plays that word's clip (the same word audio the Forge uses). A speaker button plays the words of the order one after another. Instruction line: "Read the order. Then tap Ready." Button: "Ready".
+   - Step 2: the same order with the hidden word (token.hidden) shown as a blank box, plus three choice buttons from battleOrderChoices(order). Each choice can be heard (a small speaker on each, or long press). Instruction line: "Tap the missing word."
+   - Right on the first try: show the full order with the word in place, pay battleOrderPay(level, speakMode, 'first') and show "+27 Battle order" (or the amount paid). Close.
+   - Wrong: if battleOrderAllowsSecondTry(difficulty) (Expert), say "Try again" and let them pick once more: right pays battleOrderPay(level, speakMode, 'second'), wrong pays battleOrderPay(level, speakMode, 'miss'). On other difficulties a wrong pick shows the right word in place and pays battleOrderPay(level, speakMode, 'miss'). Show a "Got it" button before closing.
+   - No timer of any kind, no countdown. The battle is not paused and does not change; the student can still place and upgrade towers. If the next wave starts while the card is open, the card stays until answered.
+   - With Spanish captions on, show under the instruction lines: "Lee la orden. Luego toca Listo." / "Toca la palabra que falta." / "Intenta otra vez." Keep the order itself in English.
+   - Tap only mode works fully (the card is all taps).
+
+4. New clips in Leda's voice in the word sprite and manifest, the word alone, clean start and end, sounds from docs/word-ipa.json in jimmaoscott-lang/rift-runners: chase, crush, fling, one, scan, shake, smash, to. Keep every existing clip exactly as it is. The other 86 words in the orders already have clips; if any word in an order or choice has no clip, tell Mr. Scott which.
+
+5. Run npm run check:audio (0 problem clips), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-146: battle orders. 48 orders (Claude's bank) in W3-L5 and W3-L6, 3 a battle before Waves 3, 5 and 7; read, then tap the missing word; pays 27 (mic) or 18 (Tap only), 9 for an Expert second try, 5 for a miss; crystals only. 8 new clips. Code from studio-code/S-146." Add to Mr. Scott's decisions in BUILD.md: "Battle orders (Mr. Scott Dec 9; Claude's design Dec 10, S-146): from W3-L5, 3 a battle in World 3 between waves (rules and pay in src/data/battleOrders.ts, matching the Balance Lab). The student reads the order, then taps the missing word. Crystals only: never changes the battle, the Forge word count, locks, the Mega Forge streak or hero powers. No timer. Orders, keys and choices are Claude's; do not change them without Claude."
+
+6. This prompt adds audio: remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint, build and check:audio pass.
+2. In The Silver Crown, after Wave 2 ends, a Battle Order card appears. Tap a word: it plays. Tap Ready, then the right word: crystals go up by 27 (18 in Tap only).
+3. A wrong pick on Normal shows the right word and pays 5. On Expert a wrong pick says "Try again".
+4. Cards come again after Waves 4 and 6, and never during a wave. Mistveil Gorge has no cards.
+5. Sync now.
+
+CLAUDE TESTS AFTER:
+- battleOrders.ts equals studio-code/S-146 byte for byte; readingExtras.ts edit applied; Lab hashes unchanged (lab_cells W3-L5 Hard and Expert).
+- Headless play of W3-L5 at both sizes: cards before Waves 3, 5, 7 only; pay 27 / 18 / 9 / 5; every word and choice has a clip (manifest check against the 94 bank words); Tap only path; no card on W3-L4; console clean.
+
+---
+
+## S-145: The Silver Crown waves and health
+
+Status: ON HOLD until Claude checks S-143's traced road (Dec 10: S-143 is not on GitHub yet)
+Prewritten code: yes (tested on Studio e7e0fa2 plus S-144, on the sketched road; folder studio-code/S-145/)
+Goes with: docs/BRIEF-W3-L5.md sections 4 and 5; Power Plan step 6
+
+Why: The Silver Crown still borrows Skyreach Bridge's waves, so the Storm Hawk and Ice Gargoyle never show up. This gives it its own seven waves (half the creature health flies; the hawk flock finale Mr. Scott kept) and its own health, set on the robot to play a little under Mistveil Gorge. Stormspire Keep keeps the waves it has now.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-145: The Silver Crown (W3-L5) waves and health. Do only this task. S-144 must already be in the code.
+
+Files to change: src/data/level1.ts (2 edits), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other file and every other level. Words, runes, speech checking, voice fits, Spanish help, audio, save data, the teacher lock, maps, towers and creatures.
+
+1. Apply studio-code/S-145/level1.ts.edits.txt from jimmaoscott-lang/rift-runners (main branch) to src/data/level1.ts, in order. Copy exactly. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-145: The Silver Crown has its own seven waves (Storm Hawk scout in Wave 2, first flock and Ice Gargoyle in Wave 3, flock of 10 to end Wave 7) and health Easy 0.235, Normal 0.41, Hard 0.27, Expert 0.265 (numbers as in studio-code/S-145 if Claude updated them). Stormspire Keep keeps its waves. Code from studio-code/S-145." Add to Mr. Scott's decisions in BUILD.md: "The Silver Crown waves and health (Claude, S-145): fliers are about half of the creature health; health set on the robot to play a little under Mistveil Gorge. Do not change W3-L5 waves or balance without Claude. Stormspire Keep pins its own waves until its level brief."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The Silver Crown: one Storm Hawk flies in at the end of Wave 2; a flock and one Ice Gargoyle come in Wave 3; Wave 7 ends with a big flock of hawks.
+3. Stormspire Keep plays the same waves as before.
+
+CLAUDE TESTS AFTER:
+- level1.ts equals the tested file plus the two edits; every other level unchanged; health matches the robot run on the traced road.
+- Mr. Scott plays The Silver Crown on Normal and Expert (level workflow stage 8).
+
+---
+
+## S-144: Flak Cannon, Storm Hawk and Ice Gargoyle (Storm Flak shows "Opens in World 4")
+
+Status: ready (can run before or after S-143 syncs)
+Prewritten code: yes (tested on Studio e7e0fa2; the edits avoid every line S-143 changes; folder studio-code/S-144/)
+Goes with: docs/BRIEF-W3-L5.md sections 2 and 3; Power Plan step 6
+
+Why: The Silver Crown's new tower and creatures. The Flak Cannon hits only fliers, and its burst hurts only fliers. Its first specialty (Storm Flak) is a World 4 reward, so in World 3 it shows "Opens in World 4" and cannot be bought (Mr. Scott's reward rule, Dec 9). The art is already banked. The Balance Lab learns the same rules so its numbers match the game.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-144: Flak Cannon, Storm Hawk and Ice Gargoyle. Do only this task.
+
+Files to change (prewritten edits): src/data/level1.ts (8), src/game/CanvasBattleEngine.ts (9), src/game/sprites.ts (4), src/components/BattleHUD.tsx (4), src/data/intel.ts (1), src/data/ellSpanish.ts (1), src/balance/sim.ts (2), src/balance/bot.ts (1), src/balance/planned/plannedLevels.ts (3), src/balance/sizeCheck.ts (2), src/balance/testPlans.ts (1). Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other file. Words, runes, speech checking, voice fits, Spanish help, audio, save data, the teacher lock, the kill gauge, maps (S-143's map fields stay as they are), waves and balance numbers.
+
+1. Claude wrote and tested the code. It is in studio-code/S-144/ in jimmaoscott-lang/rift-runners (main branch). For each file above, apply studio-code/S-144/<file name>.edits.txt to that file, edits in order. Copy exactly. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+2. Your part (optional look only): the Flak shell, its burst ring and the tower's place in the bar are placeholders marked "S-144 look: AI Studio may restyle". You may restyle them (keep them small and readable on a Chromebook). Do not change any number, the air-only rule or the "Opens in World 4" lock. The sprites use the banked images sprite_flak_cannon_1796658262190.jpg, sprite_storm_hawk_1796658353099.jpg and sprite_ice_gargoyle_1796658468606.jpg; if one shows a box or a white background on the field, fix the cutout the same way as the Sentinel Lens and Mist Stalker sprites.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-144: Flak Cannon (air only, its burst hurts fliers only; Storm Flak shows 'Opens in World 4' and cannot be bought in World 3), Storm Hawk and Ice Gargoyle, in W3-L5 and W3-L6. Lab: locked specialties honored on real levels, Seeker Flak hits one target, robot reads a built tower's behavior, Power Plan keeps its locked tower order. Code from studio-code/S-144." Add to Mr. Scott's decisions in BUILD.md:
+   - "Flak Cannon (Claude, Dec 10, S-144): numbers from the Lab's planned data. Air only: it aims at fliers and its splash hurts fliers only. Seeker Flak hits one flier. Do not change without Claude."
+   - "Reward lock (Mr. Scott, Dec 9; built in S-144): a level's lockedSpecs shows a specialty with 'Opens in World N' and it cannot be bought. Storm Flak opens at W4-L1."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In The Silver Crown the tower bar shows "Flak Cannon 120". Place one: it shoots flying creatures and ignores ground ones.
+3. Upgrade a Flak to level 3: Storm Flak says "Opens in World 4" and cannot be picked; Seeker Flak (180) can.
+4. Mistveil Gorge has no Flak. Level 1 plays as usual.
+
+CLAUDE TESTS AFTER:
+- Every file equals e7e0fa2 (plus S-143 if synced) plus the S-144 edits; `flak-engine.test.ts` 13 of 13; `s144_flak.py` 9 of 9 at both sizes.
+- Lab: lab_cells on W3-L4, W2-L3, W1-L4 Hard and Expert identical to e7e0fa2; Power Plan W6-L1 Hard control 0.287 gives fe76028788ade972 and W5-L2 Hard control 0.378 gives a560360abb1fd223.
+
+---
+
 ## S-143: The Silver Crown gets its own map (summit fortress, three-terrace switchback); Stormspire Keep's picture matches its road
 
-Status: ready
+Status: sent (Mr. Scott ran it and synced Dec 9; on Dec 10 the Studio GitHub still ended at e7e0fa2, so the sync did not arrive. Sync again)
 Prewritten code: no (art and map tracing are AI Studio's)
 Goes with: Power Plan step 6, docs/BRIEF-W3-L5.md section 1; Test 73 problem 1
 

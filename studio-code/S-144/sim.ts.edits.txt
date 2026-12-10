@@ -1,0 +1,45 @@
+EDITS FOR src/balance/sim.ts  (2 edits)
+Written and tested by Claude on Studio commit e7e0fa2. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 1545; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  private specializeDefender(def: DefenderRuntime, specChoice: 'a' | 'b') {
+    // CanvasBattleEngine.ts lines 1465-1479
+    if (this.powerPlanRules) {
+      const locked = (this.level as LevelConfig & { lockedSpecs?: Record<string, 'a' | 'b'> })
+        .lockedSpecs?.[def.type];
+      if (locked === specChoice) {
+----- REPLACE it with this exact text -----
+
+  private specializeDefender(def: DefenderRuntime, specChoice: 'a' | 'b') {
+    // CanvasBattleEngine.ts lines 1465-1479
+    // S-144: a locked specialty (reward rule) cannot be bought on real levels either, so the robot takes the other one.
+    {
+      const locked = (this.level as LevelConfig & { lockedSpecs?: Record<string, 'a' | 'b'> })
+        .lockedSpecs?.[def.type];
+      if (locked === specChoice) {
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 2348; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)
+              ),
+              dmg: st.dmg || 22,
+              splashRadius: (st.splash || 2.3) * RANGE_UNIT_PX,
+            });
+          }
+        }
+----- REPLACE it with this exact text -----
+                Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)
+              ),
+              dmg: st.dmg || 22,
+              // S-144: an air-only cannon with no splash (Seeker Flak) hits one target, as in the game.
+              splashRadius: (st.splash || (defCfg.airOnly ? 0 : 2.3)) * RANGE_UNIT_PX,
+            });
+          }
+        }
+----- END EDIT -----

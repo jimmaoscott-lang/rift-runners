@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026 (Opus): S-143 sync check; S-144, S-145 and S-146 prewritten
+
+Run by Mr. Scott. Studio repo only read (e7e0fa2, scratch copies only).
+- S-143: Mr. Scott ran it and synced, but GitHub still ends at e7e0fa2 (checked twice). The trace check could not run. Test 74.
+- S-144 (studio-code/S-144, 11 files): Flak Cannon (air only, burst hurts fliers only, Seeker Flak one target), Storm Hawk, Ice Gargoyle, Storm Flak "Opens in World 4" lock in the popup and engine. Lab: locked specialties honored on real levels, Seeker Flak single target, robot reads built tower behavior, Power Plan keeps its locked tower order. 13 of 13 engine checks, 9 of 9 headless at both sizes, real-level Lab results identical.
+- S-145 (studio-code/S-145): the brief's waves and health Easy 0.235, Normal 0.41, Hard 0.27, Expert 0.265 on the sketched road (Expert down from 0.275 after S-144's Lab fixes). Rule 3 passes. On hold until the trace is checked.
+- S-146 (studio-code/S-146): battle orders. 48 orders with a "tap the missing word" check (Claude's design, DESIGN.md), Lab gap rule and pay, 10 of 10 checks. 8 new clip sounds added to docs/word-ipa.json. New Spanish lines: docs/spanish-review/New lines Dec 10.md.
+- Next: Mr. Scott syncs S-143 again, runs S-144 and S-146 (Sync now). Claude checks the trace and S-145's health, then S-145 runs.
+
 ## December 9, 2026 (Opus): Power Plan step 6 starts, W3-L5 The Silver Crown brief
 
 Run by Mr. Scott. Studio repo only read (e7e0fa2, scratch copies only).

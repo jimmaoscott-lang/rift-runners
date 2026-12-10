@@ -1,0 +1,12 @@
+easy 0.21
+easy 0.235
+easy 0.26
+normal 0.37
+normal 0.41
+normal 0.45
+hard 0.24
+hard 0.27
+hard 0.30
+expert 0.25
+expert 0.275
+expert 0.30

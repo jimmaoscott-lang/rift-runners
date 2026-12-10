@@ -168,9 +168,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
     - [x] Mr. Scott answered (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5 as written (48 orders)
-    - [ ] Mr. Scott: run S-143 (map; also fixes Stormspire Keep's picture, Test 73 problem 1) and sync now
-    - [ ] Claude (Sonnet): check the S-143 trace and coverage; prewrite S-144 (Flak air-only rule, Storm Flak lock, Storm Hawk, Ice Gargoyle, sprites, intel, Lab lockedSpecs on real levels) and S-145 (waves, health retuned on the traced road, rule 3 on 16 seeds)
-    - [ ] Claude (Sonnet): prewrite S-146 battle orders for W3-L5 (48 orders from docs/W3-ORDERS-AND-SEAL.md section 1, 3 cards between waves, pay matching the Lab S-124 rule, clip list from section 5); AI Studio makes the card
+    - [ ] Mr. Scott: run S-143 (map; also fixes Stormspire Keep's picture, Test 73 problem 1) and sync now. Dec 10: ran Dec 9, but the sync never reached GitHub (still e7e0fa2); sync again
+    - [x] Claude (Dec 10): prewrite S-144 (Flak air-only rule, Storm Flak lock, Storm Hawk, Ice Gargoyle, sprites, intel, Lab lockedSpecs on real levels): studio-code/S-144, Test 74
+    - [x] Claude (Dec 10): prewrite S-145 (waves, health, rule 3) on the sketched road: studio-code/S-145. On hold for the trace
+    - [ ] Claude: check the S-143 trace and coverage once it syncs; rerun S-145's health scan on the traced road and update S-145 if any difficulty moves more than 0.01
+    - [x] Claude (Dec 10): prewrite S-146 battle orders (48 orders, tap the missing word, 3 a battle, Lab pay; 8 new clips): studio-code/S-146
+    - [ ] Mr. Scott: run S-144, then S-146 (Sync now). S-145 after Claude's trace check
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

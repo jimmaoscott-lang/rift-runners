@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 74: S-143 sync check and S-144 to S-146 prewrite (Studio e7e0fa2, December 10, 2026, Opus)
+
+Mr. Scott said he ran S-143 and synced. **The sync did not reach GitHub:** `git ls-remote` on the Studio repo still shows main at e7e0fa2 (S-142), and sprites.ts still points W3-L5 and W3-L6 at Skyreach Bridge. So the S-143 trace and coverage check could not run. Mr. Scott: sync again from AI Studio.
+
+**Ranked problems:**
+
+1. **S-143 is not on GitHub** (sure: checked twice, hours apart). Test 73 problem 1 stays open; S-145's health waits for the traced road. Fix: Mr. Scott syncs again.
+2. Test 73 problem 2 (no battle orders in the game) has a fix ready: S-146.
+
+**Prewritten and tested this session (details in each studio-code README):**
+- S-144 Flak Cannon, Storm Hawk, Ice Gargoyle, Storm Flak lock: lint and build pass; `flak-engine.test.ts` 13 of 13 (two deliberate breaks caught); headless `s144_flak.py` 9 of 9 at 1366 x 768 and 1093 x 614; real levels' Lab results byte-identical; edits also apply over a stand-in S-143. Power Plan hashes change only because Seeker Flak now hits one flier in the Lab, as in the game (W6-L1 Hard control 0.287: fe76028788ade972; W5-L2 Hard control 0.378: a560360abb1fd223); best plans do not move.
+- S-145 waves and health on the sketched road: Easy 0.235, Normal 0.41, Hard 0.27, Expert 0.265 (4 seeds, each a little under Mistveil Gorge); rule 3 passes for Flak and Rail on Hard (8 seeds) and Expert. On hold for the trace.
+- S-146 battle orders: 48 orders with a "tap the missing word" check; gaps equal the Lab rule (before Waves 3, 5, 7); pay 27 / 18 / 9 / 5; 10 of 10 checks; 8 new clips (sounds added to docs/word-ipa.json).
+
+**Headless limits:** no audio, mic or Chromebook. Mr. Scott checks each prompt's Done when list by hand.
+
+---
+
 ## Test 73: code reading for the W3-L5 brief (Studio e7e0fa2, December 9, 2026, Opus)
 
 No new sync. Found while writing the W3-L5 brief (docs/BRIEF-W3-L5.md).

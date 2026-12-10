@@ -1,0 +1,82 @@
+EDITS FOR src/components/BattleHUD.tsx  (4 edits)
+Written and tested by Claude on Studio commit e7e0fa2. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 34) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  HeroPowerId,
+  LevelConfig,
+  PatternKey,
+} from '../data/level1';
+import { PLACEMENT_STAGES, PlacementRunState } from '../data/placement';
+import { BattleSnapshot, TargetPriority } from '../game/CanvasBattleEngine';
+----- REPLACE it with this exact text -----
+  HeroPowerId,
+  LevelConfig,
+  PatternKey,
+  specOpensLabel,
+} from '../data/level1';
+import { PLACEMENT_STAGES, PlacementRunState } from '../data/placement';
+import { BattleSnapshot, TargetPriority } from '../game/CanvasBattleEngine';
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 1023; inside: export const BattleHUD: React.FC<BattleHUDProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            </button>
+          </div>
+
+          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam'].includes(snap.selectedDef.type) && (
+            <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+              <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="inline-flex items-center gap-1 text-cyan-200">
+----- REPLACE it with this exact text -----
+            </button>
+          </div>
+
+          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak'].includes(snap.selectedDef.type) && (
+            <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+              <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="inline-flex items-center gap-1 text-cyan-200">
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 1092; inside: export const BattleHUD: React.FC<BattleHUDProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                <div className="text-[11px] font-bold text-amber-300">Pick a specialty:</div>
+                {(['a', 'b'] as const).map((spKey) => {
+                  const sp = selectedDefCfg.spec[spKey];
+                  const afford = snap.crystals >= sp.cost;
+                  return (
+                    <button
+                      key={spKey}
+----- REPLACE it with this exact text -----
+                <div className="text-[11px] font-bold text-amber-300">Pick a specialty:</div>
+                {(['a', 'b'] as const).map((spKey) => {
+                  const sp = selectedDefCfg.spec[spKey];
+                  // S-144 reward rule: a locked specialty shows "Opens in World 4" and cannot be picked (look: AI Studio may restyle).
+                  const opens = specOpensLabel(level, snap.selectedDef!.type, spKey);
+                  const afford = !opens && snap.crystals >= sp.cost;
+                  return (
+                    <button
+                      key={spKey}
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 1107; inside: export const BattleHUD: React.FC<BattleHUDProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                    >
+                      <div className="flex items-center justify-between text-xs font-bold text-white">
+                        <span>{sp.name}</span>
+                        <span className="font-tabular text-amber-300">{sp.cost}</span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] text-slate-300 leading-snug">{sp.desc}</p>
+                      {spanishCaptions && (
+----- REPLACE it with this exact text -----
+                    >
+                      <div className="flex items-center justify-between text-xs font-bold text-white">
+                        <span>{sp.name}</span>
+                        <span className="font-tabular text-amber-300">{opens ?? sp.cost}</span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] text-slate-300 leading-snug">{sp.desc}</p>
+                      {spanishCaptions && (
+----- END EDIT -----
