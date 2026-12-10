@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 81: S-157 and S-158 synced; Stormspire Keep and Mistveil Gorge closed (Studio a0c78c9, December 10, 2026)
+
+Synced: one commit, a0c78c9 (S-157 and S-158). Lint and build pass. Run by Mr. Scott.
+
+Result: **both prompts passed their CLAUDE TESTS AFTER lists. Stormspire Keep (W3-L6) and Mistveil Gorge (W3-L4) are closed (stage 9). World 3 is done.**
+
+| Check | Result |
+|---|---|
+| Files changed | Only sprites.ts (the frostwyrm line), CanvasBattleEngine.ts (bossTitle from cfg.name, its fill color, the Wyrm's drawH 144 and S-158's five drawH entries), BUILD.md, the Studio SESSION-LOG and the two image files. level1.ts and src/balance/ equal 91ffe26, so the Lab numbers cannot move. No file still uses the old sprite name. |
+| New sprite | 512 x 512 JPG, 106 KB. A heavy four-legged ice dragon, wide raised wings, straight tail, faces right, purple chest crystal. Cuts out clean at full size and at 90 px. Nothing like a seahorse. |
+| Boss titles (browser, both sizes) | W1-L5 THORNKING in gold, W2-L5 IRON WARDEN in orange, W3-L6 FROSTFANG WYRM in ice blue (new `s157_158.py`, 3 of 3 at 1366 x 768 and 1093 x 614). |
+| Sizes | The Wyrm draws largest on the field (144; Iron Warden 136). Frost Witch, Ice Gargoyle, Storm Hawk, Mist Stalker and Avalanche Ram draw at 90, 88, 60, 74 and 84; health bars sit above each. At 1093 x 614 the Wyrm does not cover the tower bar, the Locks bar or the Seal card area. |
+| Golden plans | W3-L5 set (`golden_169eaa7_w3l5.json`): 0 moved. New set saved for W3-L4 and W3-L6 on a0c78c9 (`golden_a0c78c9_w3l4_w3l6.json`, 16 plans, 20 rolls each). Best plans win 14 to 20 of 20; first-try plans on Hard and Expert win 0 to 6 of 20, as the ramp intends. |
+| Mistveil Gorge close | Word list matches Claude's list word for word, with clips, sounds, aliases, rule clips and Spanish (`s102_compare.py`, 0 problems). Try-again hints right for hill, cliff, moss, desk, mist, match and sing at both sizes. Listening page check done (Mr. Scott). Played on Expert (Dec 7 and Dec 9, "feels good") and Normal (son). It is the Expert reference for World 3. |
+| Regression | `s146_orders.py` 13 of 13. `s139_140_killcap.py` 38 of 40 at both sizes: the two misses (one gauge sample one frame behind out of 687; the tip hold count) show up on the 91ffe26 build too when rerun, so they are the test script's timing and not the game. Console: only the known test-computer messages (no speech relay on the test server). |
+
+**Ranked problems:**
+
+1. None that block a student.
+2. Small (test tool): `s139_140_killcap.py` part A is timing-sensitive on this computer. Loosen it next time it is used.
+3. Small: `s104_hint.py` still expects the old "cube" hint; S-119 changed it to "silent e" on purpose (`s119_hint.py` covers it).
+4. Carried over: is the Flamethrower worth buying (watch in play); the Seal offer line uses the computer voice; two small fixed-width lines on the Seal result.
+
+**Headless limits:** no audio, no real mic, no Chromebook. Mr. Scott checked the Wyrm in the game before syncing.
+
+---
+
 ## Test 80: S-149 to S-155 synced; Stormspire Keep's road, final health and listening page (Studio da2a8ca, December 10, 2026)
 
 Synced: 47959ab (S-149, S-150), 349036a (S-151), 1cdea84 (S-152, S-152B, S-154), c2dbbf3 (S-153), da2a8ca (S-155). Lint and build pass. Mr. Scott: the Seal read aloud worked after S-155.

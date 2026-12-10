@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026: Test 81, S-157 and S-158 tested; World 3 closed
+
+Run by Mr. Scott. Studio repo only read (a0c78c9).
+- S-157 and S-158 passed (Test 81): only the named lines and files changed; new sprite 512 x 512, 106 KB, clean cut-out; titles THORNKING, IRON WARDEN, FROSTFANG WYRM in their colors at both sizes; drawn heights as listed.
+- Golden plans: W3-L5 set 0 moved; new set for W3-L4 and W3-L6 saved (`golden_a0c78c9_w3l4_w3l6.json`).
+- Mistveil Gorge: word list matches (0 problems), hints right at both sizes, listening page done (Mr. Scott). Closed.
+- Stormspire Keep closed (stage 9). World 3 is done.
+- Kill cap browser test misses 2 of 40 on both the old and new builds (test timing). Noted as a tool fix.
+- Next: World 4 Level 1 brief (Opus).
+
+---
+
 ## December 10, 2026: S-156 checked; S-157 Wyrm sprite
 
 Run by Mr. Scott. Studio repo only read (91ffe26).

@@ -192,21 +192,21 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude (stage 6, Dec 10, Test 80): all eight prompts passed; traced road 0.99; health final as drafted (Easy 0.156, Normal 0.30, Hard 0.247, Expert 0.22); 16-seed rule 3 passes (Rail gap 10 on Hard, on the line); listening page rebuilt
     - [x] Mr. Scott (stage 8, Dec 10: passed; "good for now, may change across the board once kids play it"): play Stormspire Keep on Normal and Expert, Seal aloud and Tap only, 10 mic words, listening page "Changed only" (20 words); three lines back
     - [x] Mr. Scott: run S-156 (housekeeping) and sync (Studio 91ffe26); Claude checked it (passed, Dec 10)
-    - [ ] Mr. Scott: run S-157 (new Frostfang Wyrm sprite, a four-legged ice dragon, drawn 144 tall, title FROSTFANG WYRM) and S-158 (World 3 creature drawn heights), then sync. The first sprite looked like a seahorse and the bar said THORNKING (Mr. Scott, Dec 10)
-    - [ ] Claude: test S-157 and S-158; close W3-L6 (stage 9)
+    - [x] Mr. Scott: run S-157 (new Frostfang Wyrm sprite, a four-legged ice dragon, drawn 144 tall, title FROSTFANG WYRM) and S-158 (World 3 creature drawn heights), then sync (Studio a0c78c9). The first sprite looked like a seahorse and the bar said THORNKING (Mr. Scott, Dec 10)
+    - [x] Claude: test S-157 and S-158; close W3-L6 (stage 9). Done Dec 10, Test 81: both passed; golden plans saved
     - [ ] Watch in play: is the Flamethrower worth buying (random plans do better without it in the Lab; best plans lean on it)
     - [ ] Small, for a later cosmetic pass: the Seal offer line uses the computer voice; "Words right" and "First read" lines are in a small fixed-width font
     - [ ] Spanish teacher: new lines in `docs/spanish-review/New lines Dec 10.md` (Flamethrower, Frost Witch, Wyrm, Rift Seal)
   - [x] Mr. Scott plays Skyreach Bridge once on Normal (Dec 10: covered by later play): do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
-- [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram
+- [x] W3-L4 Mistveil Gorge (closed Dec 10, Test 81): contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram
   - [x] Mr. Scott chose Option A (Dec 7): build it now with Power Plan numbers to playtest the new balance before the plan locks
   - [x] Mr. Scott: run S-135 (map) and sync now (Studio ff62a62; Claude checked the road and no-build zones)
   - [x] Claude: S-134 (game code), S-136 (Lab camo) and S-137 (waves and balance, designed on the robot over 4 rolls) prewritten and tested (Dec 7)
   - [x] Mr. Scott: run S-134, S-136, S-137; sync (Studio eee5484, one commit; every file equals studio-code). Played Expert (Dec 7): lost twice, close to winning, "pretty close to where I want it"; nothing unfair
-  - [ ] Later: full test at both screen sizes, golden plans and close the level (stage 9)
+  - [x] Full test at both screen sizes, golden plans and close the level (stage 9): closed Dec 10, Test 81 (listening page check done by Mr. Scott)
 - [x] W3-L5 The Silver Crown (closed Dec 10, Test 76): mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
-- [ ] W3 boss level: Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
+- [x] W3-L6 Stormspire Keep, World 3 boss (closed Dec 10, Test 81): Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
   - [x] Word list and prompts written with prewritten code (Dec 6): S-119 (code), S-120 (61 words, 23 runes, 115 clips; draft name Stormspire Keep, id w3-l6)
   - [x] Name confirmed: Stormspire Keep (Mr. Scott, Dec 6)
   - [x] Mr. Scott ran S-123, S-119 and S-120 and synced (Studio c36f203, Dec 7); quick check passed (list matches word for word, 115 clips present, tile keys right)

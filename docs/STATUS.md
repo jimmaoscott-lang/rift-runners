@@ -1,15 +1,16 @@
 # Where We Are Now
 
-Updated December 10, 2026 (Test 80): every prompt through S-155 is synced and tested (Studio da2a8ca). Stormspire Keep (W3-L6) is fully built: own words, clips, map, Flamethrower, Frost Witch, Frostfang Wyrm, waves and the Rift Seal. Its health is final (the draft held on the traced road). Mr. Scott's play check is next (level workflow stage 8). S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 10, 2026 (Test 81): every prompt through S-158 is synced and tested (Studio a0c78c9). World 3 is done: all six levels closed. Next is the World 4 Level 1 brief (Opus). S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
-- Studio on GitHub: da2a8ca (Dec 10: S-149 to S-155, Test 80; before it 7f01bb1 S-148, Test 78). Earlier commits are in the test reports.
+- Studio on GitHub: a0c78c9 (Dec 10: S-157 and S-158, Test 81; before it 91ffe26 S-156, da2a8ca S-149 to S-155, Test 80). Earlier commits are in the test reports.
 - Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 6. Stormspire Keep (the World 3 boss level) has its own map, Flamethrower, Frost Witch, Frostfang Wyrm, 47 battle orders and the Rift Seal (the game's first passage). Mistveil Gorge (W3-L4) has its own map, waves and creatures. The Silver Crown (W3-L5) is done: its own map, waves and health, the Flak Cannon, Storm Hawk, Ice Gargoyle and battle orders.
 - Every student sees "Want Spanish help?" once per device (S-129). The teacher note, the Settings progress snapshot and the Forge score readout show only in Teacher Mode (S-130, S-131). With the Spanish voice fit on, the Forge asks for a two-sound tap check when the mic cannot tell an accent from a decoding slip (S-128).
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 10 (Test 81): S-157 and S-158 passed on Studio a0c78c9. The Wyrm is now a four-legged ice dragon, drawn largest on the field, titled FROSTFANG WYRM in ice blue; the other two bosses keep their titles. Five World 3 creatures draw at their planned sizes. No rule or balance number changed. Golden plans saved for W3-L4 and W3-L6. Stormspire Keep and Mistveil Gorge closed, so World 3 is done.
 - Dec 10 (Mr. Scott): Stormspire Keep play check passed ("good for now"; balance may change across the board once students play it). Mic TV check ok. The old Stonewatch Pass and Skyreach Bridge play checks are covered by later play. Left in World 3: S-157 and S-158 (looks), then Claude closes W3-L6 and W3-L4.
 - Dec 10 (S-156 check, S-157): S-156 passed on Studio 91ffe26 (only the comment changed; the ten temporary recordings are gone). Mr. Scott, during his play check: the Wyrm looks like a seahorse. Also: the health bar said THORNKING (every boss but the Iron Warden gets that title), and the Wyrm is drawn at the default 58 px because the engine's drawn-height list leaves it out (the size number does not set the picture). S-157 rewritten: new sprite (heavy four-legged ice dragon), drawn 144 tall, title from the boss's own name (FROSTFANG WYRM). S-158: the five other World 3 creatures added since Mistveil Gorge also draw at 58; set to the art list heights. Looks only.
 - Dec 10 (Test 80): S-149 to S-155 passed on Studio da2a8ca. Prewritten files equal studio-code byte for byte; AI Studio changed only looks. The traced road sits on the painted road and scores 0.99 (2,158 px, longest straight 24%). New Seal screen test 54 of 54 at both sizes (offer card, pause, tap path, pay once, Final Wave and Wyrm, Tap only, Spanish, read aloud with a stand-in checker). Mr. Scott's real Seal read worked after S-155. Health on the traced road needs no change: Easy 0.156 (77% random wins), Normal 0.30 (45), Hard 0.247 (11), Expert 0.22 (17). 16-seed check: no tower carries the level (without the Flamethrower passes; without the Rail on Hard the gap is 10, on the line; Expert 100 both ways). The Wyrm landing sooner was tried and did not help. Listening page rebuilt: "Changed only" shows 20 words (10 new, 5 Silver Crown order words, 5 earlier re-cuts). S-156 written (housekeeping only).
@@ -50,50 +51,5 @@ Updated December 10, 2026 (Test 80): every prompt through S-155 is synced and te
 - Earlier Dec 6: W3-L4 and W3-L5 built and fixed (Tests 51 to 59); Lab speed Batch A passed; word plan for W3-L4 to W8-L5 done (docs/WORD-PLAN.md); music fix on hold (S-118); fix round 3 waits until after Mr. Scott's credit reset on Wed Dec 9.
 
 ## Do next
-1. **Mr. Scott, play check (stage 8):**
-   - Play Stormspire Keep once on Normal and once on Expert. Read the Seal once aloud and once in Tap only mode.
-   - Read 10 words on the mic in the Forge.
-   - Listening page: tick "Changed only", press "Play changed" (20 words: 10 new, 5 Silver Crown order words, and shash, juff, fraf, daf, jaze). Mark any wrong and press "Copy my list".
-   - Bring back three lines: how hard each difficulty felt; whether the Flamethrower felt worth buying; anything odd about the Wyrm, the Witches or the Seal.
-   - "Run S-157" (new Wyrm look, name and size), then "Run S-158" (World 3 creature sizes). Check both in the game, then sync.
-   - If not done yet: S-147's TV check (TV on, 5 mic words after the first; TV off, same).
-2. **Next Claude session (Sonnet):** take the play notes, test S-156 if synced, close Stormspire Keep (stage 9). Then the World 4 Level 1 brief (Opus).
-3. **Mr. Scott by hand, when there is time (no AI Studio needed):**
-   - Mic test page: say peg, bike, jetch and next right, then "nest" for next. Also 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each.
-   - In Stormspire Keep: tap the s tile in rose and use (z sound). Say "odd" for "old" on the mic. Email IT if not sent.
-   - Later, not now (Mr. Scott, Dec 7): the rest of the real-mic tap check; the tap check line and the "Want Spanish help?" line on a fresh device.
-   - Optional small ask he can give AI Studio directly: "Make the kill gauge label 14 px and the number 16 px, both in Lexend, without making the gauge wider than 120 px."
-4. **Decided (Mr. Scott, Dec 6):** boss level name Stormspire Keep; Tap only mode OFF by default; no in-game reset for a forgotten teacher code; Builder code off once a custom code is set; Rift Seal passage "The Rift Froze"; reading cards between waves start at 3 a level in World 3 and ramp up; Level Report rows stay as built.
-5. **Spanish supports (Dec 7):** give the Spanish teacher `docs/spanish-review/Spanish review sheet.xlsx` and `docs/spanish-review/New lines Dec 7.md` and attach the filled sheet to a Claude session when it comes back. When the Chromebook arrives, turn on Español, tap a Spanish meaning, and report whether a Spanish voice plays.
-6. When S-132 comes off hold: test with `s132_forge_spanish.py` and `test_forgeSpanish.mts`.
-
-## Waiting or on hold
-- Golem killbox (Mr. Scott, Dec 9): no change until World 4 is built. Then check in the Lab and in play whether Golem plus Spike Pit plus Rail wins every level; if it does, weaken the Golem (less strength, maybe no regeneration). Remind him if he asks again.
-- S-132, S-133, S-93 on hold (Mr. Scott, Dec 7). S-132's code was tested on 08c2f1a; if the Forge changes first, recheck it before running.
-- S-118 (music off) on hold. Expert hero power on hold.
-- Power Plan: locked Dec 9. Step 5 closed (S-142, Test 72, Mr. Scott's play). Step 6: W3-L5 brief done (S-143 ready, S-144 and S-145 next), then the boss level, then World 4.
-- Watch items: v for b in a blend in Spanish mode (vroke, vlaze; computer voices only, Test 63); grong on the mic; grip, moth, chib, chot and thab (Test 61); "job" passes for jab (vowel after j); the 92 start-blend limit; grace mode swapped first letter; Slow and Stop rows ranking above Kills on the Level Report.
-- Before release: remove Builder Mode and the dials.
-
-## Separate project
-- The district asked for an ELL compliance tracker. It does not belong in this repo.
-
-## Where things are
-- Level Report plan: `docs/LEVEL-REPORT.md`
-| Need | File |
-|---|---|
-| Rules | `CLAUDE.md` |
-| Prewritten code for AI Studio | `studio-code/` |
-| World 3 battle orders and Seal text | `docs/W3-ORDERS-AND-SEAL.md` |
-| Lab rule for reading extras | `docs/LAB-READING-EXTRAS.md` |
-| IT Stage 1 findings and decisions | `docs/IT-STAGE1-CHECK.md` |
-| Open tasks | `CHECKLIST.md` |
-| Open prompts | `docs/STUDIO-PROMPTS.md` |
-| Recent tests | `docs/STUDIO-TESTS.md` |
-| Recent sessions | `docs/SESSION-LOG.md` |
-| Balance targets and recent runs | `docs/BALANCE-RESULTS.md` |
-| World 3 plan (Levels 2 to 5) | `docs/WORLD3-PLAN.md` |
-| W3-L5 brief (map, tower, creatures, waves) | `docs/BRIEF-W3-L5.md` |
-| W3-L6 Stormspire Keep brief | `docs/BRIEF-W3-L6.md` |
-| W3-L6 prewrite tools | `tools/power-plan/step8/` |
-| Anything older | `docs/archive/` |
+1. **Next Claude session (Opus):** World 4 Level 1 brief (stage 1). W4-L1 Waves 1 and 2 use one rift opening each (old, then new), then both (Claude, Dec 9). Add the robot's closest-call number and wave labels with this brief (checklist, not blocking).
+2. **Mr. Scott, when convenient:** give the Spanish teacher `docs/spanish-review/New lines Dec 10.md` with the Dec 7 lines. In play, notice whether the Flamethrower feels worth buying.

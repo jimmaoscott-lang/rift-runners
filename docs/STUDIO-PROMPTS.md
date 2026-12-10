@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-157: Frostfang Wyrm boss: new sprite, its own name, drawn boss size
 
-Status: ready (Dec 10, rewritten the same day)
+Status: tested (Dec 10, Test 81, Studio a0c78c9: passed)
 Prewritten code: no (one new picture and three small look edits in the battle engine)
 Goes with: Mr. Scott's play check of Stormspire Keep (Dec 10): "the boss is underwhelming, it looks like a seahorse" and "the name on it is Thorn King"
 
@@ -75,7 +75,7 @@ CLAUDE TESTS AFTER:
 
 ## S-158: Draw the new World 3 creatures at their planned sizes
 
-Status: ready (Dec 10)
+Status: tested (Dec 10, Test 81, Studio a0c78c9: passed)
 Prewritten code: no (five entries in one list)
 Goes with: found while checking S-157 (Dec 10)
 Run after: S-157
