@@ -23,6 +23,36 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-155: Fix "The checker is not answering" on the Rift Seal inside AI Studio's preview
+
+Status: ready (Dec 10)
+Prewritten code: yes (tested on Studio c2dbbf3; folder studio-code/S-155/)
+Goes with: Mr. Scott's first Seal read (Dec 10); Test 79 problem 1
+
+Why: Inside AI Studio's preview the game reaches the speech checker through a relay in server.ts. The relay knows the one-word check and has no route for the Seal's sentence check, so every Seal read aloud ended with "The checker is not answering." This adds the missing route. Nothing a student sees changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-155: add the Rift Seal's sentence check to the speech relay. Do only this task.
+
+Files to change: server.ts (1 edit), docs/SESSION-LOG.md.
+Leave alone: every other file, and every other route in server.ts.
+
+1. Apply studio-code/S-155/server.ts.edits.txt from jimmaoscott-lang/rift-runners (main branch) to server.ts. Copy exactly. If the FIND text is not in the file, stop and tell Mr. Scott.
+2. Run npm run lint and npm run build. Restart the preview so the server change loads. Add a docs/SESSION-LOG.md entry: "S-155: server.ts relays /api/speech/passage to the speech worker, so the Rift Seal's read-aloud check works in the preview. Code from studio-code/S-155."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Stormspire Keep, read the Rift Seal aloud: the result shows words right and "First read: __ words a minute".
+3. The Forge's mic still checks single words as before.
+
+CLAUDE TESTS AFTER:
+- server.ts equals c2dbbf3 plus the edit; the relay answers a sentence post (no 404).
+
+---
+
 ## S-154: Stormspire Keep's own waves and health (draft numbers; the Frostfang Wyrm joins the Final Wave)
 
 Status: ready (Dec 10). Run after S-152B.

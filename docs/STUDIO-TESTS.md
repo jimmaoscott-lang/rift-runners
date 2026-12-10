@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 79: "The checker is not answering" on the Rift Seal (Studio c2dbbf3, December 10, 2026)
+
+Mr. Scott ran S-149 to S-154 and synced (four commits, newest c2dbbf3), read the Seal aloud and got "The checker is not answering." This report covers that one problem. The full test of S-149 to S-154 is still to do.
+
+**Ranked problems:**
+
+1. **The Seal's read-aloud check fails inside AI Studio's preview.** Cause found in the code and reproduced: in the preview the game sends speech checks to a relay in `server.ts`, and the relay has no `/api/speech/passage` route, so it answers 404 and the Seal reader shows the checker line. `sealReading.ts` on c2dbbf3 equals studio-code byte for byte, so the reader is as tested. The published site calls the worker directly and does not use the relay. Fix: S-155 (one edit to server.ts, prewritten). My miss: S-153 was tested with a stubbed worker and I did not check the preview's relay. Sure of the cause for the preview; not yet proven on the published site, which I cannot reach the worker from.
+2. The tap path finished the level, as designed, so no student would be stuck.
+
+**Headless limits:** Claude's computer cannot reach the speech worker, so a real sentence answer is untested. Mr. Scott's next Seal read is the test.
+
+---
+
 ## Test 78: S-148 synced; Stormspire Keep prompts prewritten (Studio 7f01bb1, December 10, 2026)
 
 Synced: one commit, 7f01bb1 (S-148). Lint and build pass.

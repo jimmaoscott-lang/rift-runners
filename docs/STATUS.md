@@ -47,6 +47,7 @@ Updated December 10, 2026 (Test 78 and the Stormspire Keep prewrite): every prom
 - Earlier Dec 6: W3-L4 and W3-L5 built and fixed (Tests 51 to 59); Lab speed Batch A passed; word plan for W3-L4 to W8-L5 done (docs/WORD-PLAN.md); music fix on hold (S-118); fix round 3 waits until after Mr. Scott's credit reset on Wed Dec 9.
 
 ## Do next
+0. **Mr. Scott, first (Dec 10, Test 79):** "Run S-155" (fixes "The checker is not answering" on the Seal inside AI Studio's preview), sync, then read the Seal aloud again. S-149 to S-154 are synced (Studio c2dbbf3); their full test is the next Claude session.
 1. **Mr. Scott, now:** three AI Studio sittings for Stormspire Keep, in this order.
    - Words: "Run S-149", then "Run S-150". Sync.
    - World: "Run S-151", sync. Then "Run S-152", "Run S-152B", "Run S-154". Sync.

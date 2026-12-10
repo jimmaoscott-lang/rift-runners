@@ -190,6 +190,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Mr. Scott, Words sitting: run S-149, then S-150. Sync. Tell Claude so the listening page can be rebuilt, or go on
     - [ ] Mr. Scott, World sitting: run S-151 and sync; then S-152, S-152B, S-154. Sync
     - [ ] Mr. Scott, Seal sitting: run S-153. Sync. Read the Seal once on the mic
+    - [x] Mr. Scott ran S-149 to S-154 and synced (Studio c2dbbf3). Seal read aloud said "The checker is not answering" (Test 79): the preview's relay had no sentence route
+    - [ ] Mr. Scott: run S-155, sync, read the Seal aloud again
     - [ ] Claude (Sonnet, stage 6): test all seven, check the traced road, set final health on it with the 16-seed rule 3 check, rebuild the listening page
     - [ ] Spanish teacher: new lines in `docs/spanish-review/New lines Dec 10.md` (Flamethrower, Frost Witch, Wyrm, Rift Seal)
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful

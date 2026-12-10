@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026: Test 79, Seal checker fix S-155
+
+Run by Mr. Scott. Studio repo only read (c2dbbf3, scratch copies only).
+- Mr. Scott ran S-149 to S-154 and reported "The checker is not answering" on the Seal.
+- Cause: `server.ts` (the preview's relay) has `/api/speech/health` and `/api/speech/check` and no `/api/speech/passage`; a sentence post got 404. Reproduced by running the relay.
+- S-155 prewritten (studio-code/S-155, 1 edit to server.ts): lint passes; before 404, after the route answers.
+- Not done: the full test of S-149 to S-154, the traced road, final health, the listening page.
+
+---
+
 ## December 10, 2026: Test 78 (S-148 passed), Stormspire Keep prompts S-149 to S-154 prewritten
 
 Run by Mr. Scott. Studio repo only read (7f01bb1, scratch copies only).
