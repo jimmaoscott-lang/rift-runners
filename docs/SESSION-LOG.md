@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026: Test 82, AI Studio's Balance Lab fixes; W4-L1 art check
+
+Run by Mr. Scott. Studio repo only read (bc558cd). Opus.
+- AI Studio's Lab fix (bc558cd) checked on W2-L4, W3-L6 (and W3-L4, W3-L5 plan lists) and the planned W4-L1: Flamethrower air fixed; Flak and Flamethrower added to the lists by hand; six World 3 INTEL entries added. Not done: Reef Crab and Gull Swarm INTEL, the missing-INTEL warning, lists built from stats (go into S-163).
+- W2-L4 did not move. W3-L6 Test Plans moved (Build only now wins Normal and half of Hard; watch only). W3-L6 main Lab within noise. W4-L1 Power Plan: Normal easier, Expert a little harder.
+- W4-L1 art is not on GitHub.
+- Mr. Scott's W4-L1 answers recorded: keep Reef Crab, keep the Harpoon pin, keep the rift B warning in a recorded human-sounding voice (never a robot voice).
+- Not pushed: Mr. Scott said no pushes until he says so.
+
+---
+
 ## December 10, 2026: W4-L1 Saltglass Shore brief (stage 1)
 
 Run by Mr. Scott. Studio repo only read (a0c78c9). Opus.

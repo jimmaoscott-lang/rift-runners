@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 82: Balance Lab fixes from AI Studio; W4-L1 art check (Studio bc558cd, December 10, 2026)
+
+Synced: one commit, bc558cd (AI Studio, from Mr. Scott's own Lab prompt, not an S-## prompt). Lint and build pass. Run by Mr. Scott. Only `src/balance/bot.ts` and `src/balance/testPlans.ts` changed, so nothing a student sees moved. Scripts and raw results: `tools/studio-tests/lab-fix-check/`.
+
+| Ask | Result |
+|---|---|
+| 1. Flamethrower not air cover | Done. `canTowerDamageAir` returns false for groundOnly towers and true for airOnly ones. Also: tower resist now follows damage type (the Flamethrower uses fire resist), airOnly towers do nothing to ground creatures in the robot's math, and the regen answer uses `towerStopsRegen`. |
+| 2. AIR and DMG lists | Done by hand (the allowed fallback), not built from tower stats. AIR adds Flak; DMG adds Flamethrower and Flak. World 4 towers (Harpoon) will not show up on their own. |
+| 3. Kill Box area list | Done by hand: Flamethrower added. |
+| 4. INTEL | All six World 3 creatures added (Mist Stalker: Lens; Avalanche Ram: Acid, Rail; Storm Hawk: Flak, Tesla; Ice Gargoyle: Flak, Rail; Frost Witch: Flamethrower, Ember; Wyrm: none). Not done: Reef Crab and Gull Swarm, and the warning for a creature with no INTEL entry. Counter plan also lists camo detectors first for camo creatures. |
+| Plans now use World 3 weapons | W3-L6 Normal: Kill box golem, Tesla 5, Ember 4, Flamethrower 4; Air heavy adds Flak 2; Counter plan adds Flamethrower 1; Intel cards adds Flamethrower. W3-L4 Intel cards adds Lens 2. W3-L5 Air heavy and Intel cards add Flak. Every creature in W2-L4, W3-L4, W3-L5 and W3-L6 now has an INTEL entry. |
+| W2-L4 | Test Plans identical before and after on all 4 difficulties (same three Tesla alarms as before). No World 2 tower is airOnly or groundOnly, so the robot cannot change there. Main Lab not rerun. |
+| W3-L6 Test Plans | Many rows moved (every plan that cycles the damage list now buys Flamethrowers and Flak). Verdicts that changed: Build only Easy, Normal, Hard now FAIL (wins 3/8, 8/8, 4/8; it should lose); Frost ambush Hard FAIL to PASS, Expert PASS to FAIL (easy); Intel cards Hard FAIL to PASS; Last stand Expert FAIL to PASS; Two lines Expert PASS to FAIL (3/8, too hard). No new alarms. |
+| W3-L6 main Lab (seed 101) | Random plans win: Easy 78 to 82, Normal 48 to 50, Hard 9 to 12, Expert 15 to 15. Good and best: Normal 80 to 90, Hard 90 both, Expert 100 both. Within one seed's noise of Test 80's 16-seed numbers (77, 45, 11, 17). No health change needed. |
+| W4-L1 (planned Power Plan level, one road, Power Plan starting health, All towers) | Normal 0.46: Lab win 80 to 88, good plan 70 to 85, Flamethrower damage share 23% to 14% (the robot stopped buying it for fliers). Expert 0.287: Lab win 100 to 96, good plan 100 to 93. Ramp colors: Normal red both; Expert yellow to green. |
+| W4-L1 art | Not on GitHub. No Harpoon, Reef Crab, Gull Swarm, Harpoon effect or Saltglass Shore map in any commit. |
+
+**Ranked problems:**
+
+1. **W4-L1 art missing from GitHub** (sure). It must be in the repo before the World sitting (S-162, S-163). Mr. Scott checks AI Studio's file list and syncs.
+2. **Build only wins Stormspire Keep on Normal (8/8) and half the time on Hard** (fairly sure it is real, not a plan quirk: the only change is the plan now buys Flamethrowers). Mr. Scott decided build-only should stop working from World 2 (Dec 1). Watch only: World 1 to 3 balance is "good for now" (Dec 10). Check the Flamethrower in his play and at W4-L1 stage 6.
+3. **Lists still by hand; Reef Crab and Gull Swarm have no INTEL; no missing-INTEL warning** (sure). Folded into S-163 (W4-L1 World 4 rules and robot fix), where the Harpoon joins AIR and DMG.
+4. **Brief health moves a little** (likely). The W4-L1 draft health was set on a scratch Lab that still counted the Flamethrower as air cover. Stage 2 rebases the scratch on bc558cd and stage 6 sets final health on the traced roads anyway.
+5. Small: Counter plan on W3-L4 still buys no Lens, and on W3-L5 (49% fliers) no Flak. The plan splits each flier's weight over five air towers and lets Acid fill the rest. Info rows only.
+
+---
+
 ## Test 81: S-157 and S-158 synced; Stormspire Keep and Mistveil Gorge closed (Studio a0c78c9, December 10, 2026)
 
 Synced: one commit, a0c78c9 (S-157 and S-158). Lint and build pass. Run by Mr. Scott.
