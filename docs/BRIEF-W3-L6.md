@@ -134,4 +134,9 @@ Prewrite notes: the Lab's sim has none of the boss rules today (the planned Fros
 2. **Frost Breath freezes a tower for 2.5 seconds.** It happens every 9 seconds while the Wyrm is near a tower, and the Wyrm swoops to the ground when it breathes, so ground towers get a turn. Keep it (my pick: it makes the boss feel like a boss), or no tower freezing?
 3. **Reading speed on the results screen.** After a student reads the Seal aloud, the plan shows words right, words correct per minute and "New personal best!" when it goes up. Show the words-per-minute number to students (my pick: watching your own number climb on a repeated read is a proven motivator), or only in Teacher Mode?
 
+**Mr. Scott's answers (Dec 10):**
+1. One boss visit: the Wyrm comes once, in the final wave after the Rift Seal. The Iron Warden (W2-L5) stays as it is; he may change it at the end.
+2. Frost Breath: asked what it is (explained: it freezes one tower near the Wyrm for 2.5 seconds). Still open.
+3. Show students their reading speed: the first Seal read is the baseline, and every later read shows the new number next to it, so they see their progress each time.
+
 Decided without asking (reading and balance are Claude's call): the map, the Flamethrower's hit rule, the Witch's ward and the fire melt, the Wyrm's health and its three rules, the flier share, the waves and health, the Seal's tap path and pay, the order bank.

@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 10, 2026 (Test 77 and the Stormspire Keep brief): every prompt through S-147 is synced and tested (Studio c5b1b93). S-148 (crystal limit, Mr. Scott's decision) is ready and runs before anything else. The Stormspire Keep (W3-L6) brief is written (docs/BRIEF-W3-L6.md) and waits for Mr. Scott's three answers. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 10, 2026 (Test 77 and the Stormspire Keep brief): every prompt through S-147 is synced and tested (Studio c5b1b93). S-148 (crystal limit, Mr. Scott's decision) is ready and runs before anything else. The Stormspire Keep (W3-L6) brief is written (docs/BRIEF-W3-L6.md) and has two of Mr. Scott's three answers (Frost Breath still open). S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -46,7 +46,7 @@ Updated December 10, 2026 (Test 77 and the Stormspire Keep brief): every prompt 
 - Earlier Dec 6: W3-L4 and W3-L5 built and fixed (Tests 51 to 59); Lab speed Batch A passed; word plan for W3-L4 to W8-L5 done (docs/WORD-PLAN.md); music fix on hold (S-118); fix round 3 waits until after Mr. Scott's credit reset on Wed Dec 9.
 
 ## Do next
-1. **Mr. Scott, now:** run S-148 ("Run S-148"), check its Done when list, sync. Then answer the three Stormspire Keep questions (docs/BRIEF-W3-L6.md section 10) in one message. If not done yet: S-147's TV check (TV on, 5 mic words after the first; TV off, same).
+1. **Mr. Scott, now:** run S-148 ("Run S-148"), check its Done when list, sync. Answered Dec 10: boss once (Iron Warden unchanged), students see WCPM baseline and progress. Still open: Frost Breath yes or no. If not done yet: S-147's TV check (TV on, 5 mic words after the first; TV off, same).
 2. **Next Claude session (Sonnet):** test S-148, then stage 2 for Stormspire Keep: prewrite S-149 to S-154 from the brief and Mr. Scott's answers.
 3. **Mr. Scott by hand, when there is time (no AI Studio needed):**
    - Listening page: "Changed only", then "Play changed" (shash, juff, fraf, daf, jaze). Mark any still wrong.

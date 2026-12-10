@@ -184,7 +184,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott's decision (Dec 10): crystal limit of 1,000. Claude: Lab check on all 64 cells (Normal to Expert under 1,000; Easy best plans pass it late, numbers unchanged with the limit on), S-148 prewritten (studio-code/S-148)
     - [ ] Mr. Scott: run S-148 before the Stormspire Keep prompts, sync. Claude tests it (`SYNCED=1 s148_limit.py`)
     - [x] W3-L6 Stormspire Keep brief (Opus, stage 1, Dec 10, docs/BRIEF-W3-L6.md): map K5 (coverage 0.94), Flamethrower, Frost Witch, Frostfang Wyrm (1,400, torn wing), seven waves (16% fliers), draft health, rule 3 on 8 seeds, Rift Seal plan, order bank of 47. Tools tools/power-plan/step7/
-    - [ ] Mr. Scott answers the three brief questions (boss once or twice, Frost Breath, WCPM shown to students)
+    - [x] Mr. Scott answered (Dec 10): boss once, Iron Warden unchanged; students see WCPM with baseline and progress
+    - [ ] Mr. Scott: Frost Breath yes or no (it freezes one nearby tower for 2.5 seconds)
     - [ ] Claude (Sonnet, stage 2): prewrite S-149 to S-154
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
