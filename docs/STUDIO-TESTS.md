@@ -23,8 +23,8 @@ Result: **S-145 passed every item on its CLAUDE TESTS AFTER list.** With Mr. Sco
 **Ranked problems:**
 
 1. None that block a student.
-2. Still open from Test 75: the "scrape" clip ends 1 dB loud and may click. Mr. Scott can listen on the listening page. Sure: measured.
-3. Not reported yet: the 10 words on the mic during the Silver Crown play. Not a blocker; worth doing during the Stormspire Keep play.
+2. Closed (Mr. Scott, Dec 10): "scrape" has no click.
+3. Closed (Mr. Scott, Dec 10): he read many words on the mic; every miss came from how he said the word, none from the checker. He notices a short wait before each result. From the code (src/lib/speech.ts, SPEECH_SCORE_CONFIG in level1.ts): the game waits for 0.65 seconds of quiet to know the reader is done, then sends the clip to the speech worker and Azure's pronunciation scoring and waits for the answer (up to 5 seconds before it gives up). Claude's scoring rules run on the device and take a tiny fraction of a second, so they are not the cause. Not measured: the test computer cannot reach the speech worker.
 4. Watch (from the brief): Rails and Tesla do most of the damage in World 3. Mr. Scott's "hard to tell in a bunch of Rail Gun explosions" fits. No change now; the Golem killbox check after World 4 (Mr. Scott, Dec 9) is where this gets looked at again.
 
 **Headless limits:** no audio, mic or Chromebook.
