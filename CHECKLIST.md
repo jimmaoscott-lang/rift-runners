@@ -192,8 +192,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude (stage 6, Dec 10, Test 80): all eight prompts passed; traced road 0.99; health final as drafted (Easy 0.156, Normal 0.30, Hard 0.247, Expert 0.22); 16-seed rule 3 passes (Rail gap 10 on Hard, on the line); listening page rebuilt
     - [ ] Mr. Scott (stage 8): play Stormspire Keep on Normal and Expert, Seal aloud and Tap only, 10 mic words, listening page "Changed only" (20 words); three lines back
     - [x] Mr. Scott: run S-156 (housekeeping) and sync (Studio 91ffe26); Claude checked it (passed, Dec 10)
-    - [ ] Mr. Scott: run S-157 (new Frostfang Wyrm sprite, a four-legged ice dragon; size 1.8) and sync now. The first sprite looked like a seahorse (Mr. Scott, Dec 10)
-    - [ ] Claude: test S-157; close W3-L6 (stage 9)
+    - [ ] Mr. Scott: run S-157 (new Frostfang Wyrm sprite, a four-legged ice dragon, drawn 144 tall, title FROSTFANG WYRM) and S-158 (World 3 creature drawn heights), then sync. The first sprite looked like a seahorse and the bar said THORNKING (Mr. Scott, Dec 10)
+    - [ ] Claude: test S-157 and S-158; close W3-L6 (stage 9)
     - [ ] Watch in play: is the Flamethrower worth buying (random plans do better without it in the Lab; best plans lean on it)
     - [ ] Small, for a later cosmetic pass: the Seal offer line uses the computer voice; "Words right" and "First read" lines are in a small fixed-width font
     - [ ] Spanish teacher: new lines in `docs/spanish-review/New lines Dec 10.md` (Flamethrower, Frost Witch, Wyrm, Rift Seal)

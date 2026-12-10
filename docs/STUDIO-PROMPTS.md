@@ -23,48 +23,87 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-157: A bigger, scarier Frostfang Wyrm (new boss sprite)
+## S-157: Frostfang Wyrm boss: new sprite, its own name, drawn boss size
 
-Status: ready (Dec 10)
-Prewritten code: no (one new picture, one line in sprites.ts, one number in level1.ts)
-Goes with: Mr. Scott's play check of Stormspire Keep (Dec 10): "the boss is underwhelming, it looks like a seahorse"
+Status: ready (Dec 10, rewritten the same day)
+Prewritten code: no (one new picture and three small look edits in the battle engine)
+Goes with: Mr. Scott's play check of Stormspire Keep (Dec 10): "the boss is underwhelming, it looks like a seahorse" and "the name on it is Thorn King"
 
-Why: the first art request asked for a long serpent body in a curve, and with the tail curled under it reads as a seahorse. The new Wyrm is a heavy four-legged ice dragon with a wide wingspan, so the World 3 boss looks like the biggest thing in the game. The size number only changes how big it is drawn; the Balance Lab does not read it, so balance does not move.
+Why: three problems found in the code. (1) The first art request asked for a long serpent body in a curve, and with the tail curled under it reads as a seahorse. (2) The name over a boss's health bar says "IRON WARDEN" for the Iron Warden and "THORNKING" for every other boss, so the Wyrm is labeled THORNKING. (3) The engine sets each creature's drawn height in a list, and the Wyrm is not in it, so it is drawn at the default 58, smaller than a Rime Hound (72). The Iron Warden is 136. All three are looks only. Nothing a creature does changes, and the Balance Lab does not read any of it.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-157: Redraw the Frostfang Wyrm boss so it looks bigger and scarier. Do only this task. Only the boss's look changes; nothing about how it plays.
+Task S-157: Fix the Frostfang Wyrm boss's look: a new picture, its own name over its health bar, and a real boss size. Do only this task. Only looks change; nothing about how any creature plays.
 
-Files to change: src/game/sprites.ts (the frostwyrm line only), src/data/level1.ts (the Frostfang Wyrm's size number only), BUILD.md, docs/SESSION-LOG.md.
+Files to change: src/game/sprites.ts (the frostwyrm line only), src/game/CanvasBattleEngine.ts (the three spots named below only), BUILD.md, docs/SESSION-LOG.md.
 New file: src/assets/images/sprite_frostfang_wyrm_boss_<number>.jpg (a new number, so the browser does not show the old picture).
 Delete: src/assets/images/sprite_frostfang_wyrm_boss_1796668042902.jpg (the old picture), after the new one is wired in.
-Leave alone: FROSTFANG_RULES and every other number in src/data/level1.ts (health, speed, armor, waves); the Frost Witch; the Frost Ward ring and frozen tower looks; the boss's health bar, swoop, landing and torn wing behavior; src/balance/ (all of it); every word, clip and the Rift Seal.
+Leave alone: src/data/level1.ts (all of it, including FROSTFANG_RULES and the Wyrm's size number); src/balance/ (all of it); the Frost Witch; the Frost Ward ring and frozen tower looks; the boss's swoop, landing and torn wing behavior; the Thornking's and Iron Warden's names, colors and sizes; every word, clip and the Rift Seal.
 
 1. Make the new sprite. Art request:
    Make a game sprite of the Frostfang Wyrm, the final boss of a teen fantasy tower defense world: a huge, heavy, armored ice dragon in flight. Four powerful legs with big ice-blue talons, a broad armored chest, a thick muscular neck, and a large horned head with a crown of tall jagged ice spikes. Enormous wings spread wide and raised high, so the wingspan is the widest shape in the picture, with dark navy wing edges and torn ice-blue membranes. Rows of jagged ice crystal spikes run down its back to a thick tail that stretches straight out behind it, ending in a cluster of ice shards. Mid-blue scales (about #3E6EA8) with dark navy armor plates and glacier-like ice plating on the shoulders and chest. Glowing purple eyes and a cracked, glowing purple rift crystal in the center of its chest. Jaws open with ice-crystal fangs and a short plume of frost breath. Three-quarter side view facing right, powerful and menacing, like a final boss, not cute, no blood. It must NOT have a thin snake body, an S-curve, or a tail that curls or coils under the body. Hand-inked dark outline, rich painterly color, matching the Iron Warden boss style. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Use light blue-gray for frost and ice, never pure white, with a closed dark outline all around so the white background cuts out cleanly. Fill about 92% of the square. 512 x 512 JPG, 60 to 120 KB.
 2. In src/game/sprites.ts change only the frostwyrm line to point at the new file.
-3. In src/data/level1.ts, in the Frostfang Wyrm's creature entry (name 'The Frostfang Wyrm'), change size: 1.6 to size: 1.8. Change nothing else there.
-4. Delete the old sprite file. Search the project for "1796668042902" first; if anything other than docs/SESSION-LOG.md still uses it, stop and tell Mr. Scott.
-5. In BUILD.md, Mr. Scott's decisions, add: "Frostfang Wyrm look (Mr. Scott, Dec 10): the first sprite looked like a seahorse; the boss is now a heavy four-legged ice dragon with a wide wingspan, drawn at size 1.8 (S-157). Size is look only; the Balance Lab does not use it."
-6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-157: new Frostfang Wyrm sprite (four-legged ice dragon), size 1.6 to 1.8; old sprite removed; no rule or balance number changed."
+3. Boss name. In src/game/CanvasBattleEngine.ts find: const bossTitle = cr.type === 'ironwarden' ? 'IRON WARDEN' : 'THORNKING';
+   Replace it so the title comes from the creature's own name: take cfg.name, remove a leading "The ", and make it all capitals. The Thornking still shows THORNKING, the Iron Warden still shows IRON WARDEN, and the Wyrm shows FROSTFANG WYRM. Any future boss gets its own name with no new code.
+   On the next lines, the name's fill color: keep '#fb923c' for the Iron Warden and '#fbbf24' for the Thornking, and use '#7dd3fc' (ice blue) for the Frostfang Wyrm.
+4. Boss size. In the same file find the list that starts: const drawH =   (it begins cr.type === 'ironwarden' ? 136 : cr.type === 'thornking' ? 124 ...). Add the Frostfang Wyrm at the front: cr.type === 'frostwyrm' ? 144 : and keep every other entry the same.
+5. Delete the old sprite file. Search the project for "1796668042902" first; if anything other than docs/SESSION-LOG.md still uses it, stop and tell Mr. Scott.
+6. In BUILD.md, Mr. Scott's decisions, add: "Frostfang Wyrm look (Mr. Scott, Dec 10): the first sprite looked like a seahorse and the health bar said THORNKING. S-157: a heavy four-legged ice dragon sprite, drawn 144 tall (Iron Warden 136, Thornking 124), and boss titles come from each boss's own name. Looks only; the Balance Lab does not read them."
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-157: new Frostfang Wyrm sprite (four-legged ice dragon), drawn 144 tall; boss title from the creature's name (FROSTFANG WYRM, ice blue); old sprite removed; no rule or balance number changed."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Play Stormspire Keep to the Final Wave (Easy is fastest). The Wyrm looks like a big dragon with legs and wide wings, clearly bigger than the Iron Warden, and nothing like a seahorse.
-3. No white box or white specks around it, while flying or after it lands.
-4. When it lands (Frost Breath swoop and torn wing), it still looks right on the road.
-5. The intel card picture shows the new dragon.
-6. Sync now (this adds art).
+2. Play Stormspire Keep to the Final Wave (Easy is fastest). The Wyrm is a big dragon with legs and wide wings, clearly the biggest thing on the field, and nothing like a seahorse.
+3. Its health bar says FROSTFANG WYRM in ice blue.
+4. No white box or white specks around it, while flying or after it lands.
+5. When it lands (Frost Breath swoop and torn wing), it still looks right on the road.
+6. The intel card picture shows the new dragon.
+7. Quick check: World 1 boss still says THORNKING, World 2 boss still says IRON WARDEN (Teacher Mode can open those levels).
+8. Sync now (this adds art).
 
 If the picture is not right: tell AI Studio what to change about the picture only (for example "wings wider" or "darker outline"), and run step 1 again. Do not let it change any other file.
 
 CLAUDE TESTS AFTER:
-- Only sprites.ts (one line), level1.ts (size 1.6 to 1.8), BUILD.md, SESSION-LOG.md and the two image files changed; level1.ts equals 91ffe26 except the size.
-- New JPG is 512 x 512 and under 120 KB, cuts out with no white leaks (check at 90 px), faces right.
-- Lab numbers for w3-l6 byte-identical to Test 80 (size is not read by src/balance/).
+- Only sprites.ts (one line), CanvasBattleEngine.ts (bossTitle, its fill color, one drawH entry), BUILD.md, SESSION-LOG.md and the two image files changed. level1.ts and src/balance/ equal 91ffe26.
+- New JPG is 512 x 512, under 120 KB, faces right, cuts out with no white leaks (check at 90 px).
+- Titles on all three bosses in the browser; Lab numbers for w3-l6 byte-identical to Test 80.
 - At 1093 x 614 the bigger boss does not hide the tower bar or the Seal offer card.
+
+---
+
+## S-158: Draw the new World 3 creatures at their planned sizes
+
+Status: ready (Dec 10)
+Prewritten code: no (five entries in one list)
+Goes with: found while checking S-157 (Dec 10)
+Run after: S-157
+
+Why: the same drawn-height list leaves out every creature added since Mistveil Gorge, so they all draw at the default 58. The art list planned their heights. The Mist Stalker and Avalanche Ram are drawn smaller than a Rime Hound, and the Frost Witch, which should stand as tall as a Shieldbearer, looks like a small runner. Looks only; how they play does not change.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-158: Draw five World 3 creatures at their planned sizes. Do only this task. Only looks change.
+
+File to change: src/game/CanvasBattleEngine.ts (the const drawH = list only), docs/SESSION-LOG.md.
+Leave alone: every other file and every other line, including src/data/level1.ts, src/balance/, the sprites, and the S-157 Frostfang Wyrm entry.
+
+1. In the const drawH = list, add these five entries (anywhere before the final default of 58), and change nothing else:
+   miststalker 74, avalancheram 84, stormhawk 60, icegargoyle 88, frostwitch 90
+   (written the same way as the others, for example: cr.type === 'frostwitch' ? 90 : )
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-158: drawn heights for Mist Stalker 74, Avalanche Ram 84, Storm Hawk 60, Ice Gargoyle 88, Frost Witch 90 (were the default 58). Looks only."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Stormspire Keep, the Frost Witches stand about as tall as a Shieldbearer.
+3. In Mistveil Gorge, the Avalanche Rams look bigger than the Rime Hounds.
+4. Sync with S-157's batch (or right after it).
+
+CLAUDE TESTS AFTER:
+- Only the five drawH entries changed in CanvasBattleEngine.ts; health bars sit above each creature at both screen sizes.
 
 ---
 
