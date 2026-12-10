@@ -1,0 +1,32 @@
+EDITS FOR src/lib/audio.ts  (1 edit)
+Written and tested by Claude on Studio commit e11ea87. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 97; inside: export function tileSoundKey() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (silentEShape && (idx === vceVowelIdx || isFinalE)) {
+      return `${tiles[vceVowelIdx].toLowerCase()}_e`;
+    }
+    return normalizeTileSound(rawTile);
+  }
+
+----- REPLACE it with this exact text -----
+    if (silentEShape && (idx === vceVowelIdx || isFinalE)) {
+      return `${tiles[vceVowelIdx].toLowerCase()}_e`;
+    }
+    return normalizeTileSound(rawTile);
+  }
+
+  // S-159: vowel teams (ee, ea, ai, ay). The team tile plays the long vowel (vowelSound, e_e or a_e); a final se
+  // tile says z (please).
+  if (pat === 'ee' || pat === 'ea' || pat === 'ai' || pat === 'ay') {
+    if (targetIdx !== undefined && idx === targetIdx) {
+      return vowelSound || (pat === 'ee' || pat === 'ea' ? 'e_e' : 'a_e');
+    }
+    if (rawTile === 'se' && idx === tiles.length - 1) return 'z';
+    return normalizeTileSound(rawTile);
+  }
+
+----- END EDIT -----

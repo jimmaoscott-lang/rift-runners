@@ -1,0 +1,90 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (4 edits)
+Written and tested by Claude on Studio commit e11ea87 plus S-159, S-160, S-161 (and any S-162 map). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 17) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  PatternKey,
+  WordEntry,
+} from '../data/level1';
+import { getWordGloss } from '../data/ellSpanish';
+import { isSilentETile, sound, tileSoundKey } from '../lib/audio';
+import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+----- REPLACE it with this exact text -----
+  PatternKey,
+  WordEntry,
+} from '../data/level1';
+import { readingPayScale } from '../data/battleOrders';
+import { getWordGloss } from '../data/ellSpanish';
+import { isSilentETile, sound, tileSoundKey } from '../lib/audio';
+import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 347; inside: export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      const effTries = override ? override.tries : tries;
+      const effHelp = override ? override.usedHelp : usedHelp;
+      const effRevealed = override ? override.revealed : revealed;
+      if (effRevealed) return FORGE_CONFIG.shown;
+      const base =
+        cur.kind === 'rune'
+          ? FORGE_CONFIG.rune
+----- REPLACE it with this exact text -----
+      const effTries = override ? override.tries : tries;
+      const effHelp = override ? override.usedHelp : usedHelp;
+      const effRevealed = override ? override.revealed : revealed;
+      // S-163: World 4 rule. Reading pay rises 15% a world from World 4 (1 in Worlds 1 to 3), like the Balance Lab.
+      const scale = readingPayScale(level);
+      if (effRevealed) return Math.round(FORGE_CONFIG.shown * scale);
+      const base =
+        cur.kind === 'rune'
+          ? FORGE_CONFIG.rune
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 360; inside: export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          settings.difficulty === 'expert' && effTries === 1 && !effHelp
+            ? FORGE_CONFIG.expertSecondShare
+            : FORGE_CONFIG.helpShare;
+        return Math.round(refBase * share);
+      }
+      return base;
+    },
+    [cur.kind, revealed, settings.difficulty, tries, usedHelp]
+  );
+
+  const currentPayout = (mode: 'tap' | 'speak') => calcPayout(mode);
+----- REPLACE it with this exact text -----
+          settings.difficulty === 'expert' && effTries === 1 && !effHelp
+            ? FORGE_CONFIG.expertSecondShare
+            : FORGE_CONFIG.helpShare;
+        return Math.round(Math.round(refBase * share) * scale);
+      }
+      return Math.round(base * scale);
+    },
+    [cur.kind, level, revealed, settings.difficulty, tries, usedHelp]
+  );
+
+  const currentPayout = (mode: 'tap' | 'speak') => calcPayout(mode);
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 931; inside: export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          <div className="flex w-full items-center justify-between gap-2">
+            <div className="text-[11px] font-bold text-amber-300 truncate">
+              {cur.kind === 'rune'
+                ? `Rune (+${FORGE_CONFIG.rune})`
+                : getPatternRule(getWordPattern(cur, level.vowels[0])).label}
+            </div>
+            <div className="flex items-center gap-1 shrink-0">
+----- REPLACE it with this exact text -----
+          <div className="flex w-full items-center justify-between gap-2">
+            <div className="text-[11px] font-bold text-amber-300 truncate">
+              {cur.kind === 'rune'
+                ? `Rune (+${Math.round(FORGE_CONFIG.rune * readingPayScale(level))})`
+                : getPatternRule(getWordPattern(cur, level.vowels[0])).label}
+            </div>
+            <div className="flex items-center gap-1 shrink-0">
+----- END EDIT -----

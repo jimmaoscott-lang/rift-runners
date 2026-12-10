@@ -1,0 +1,24 @@
+EDITS FOR src/balance/labRunner.ts  (1 edit)
+Written and tested by Claude on Studio commit e11ea87 plus S-159 and S-160. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 494; inside: function buildLabCell() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    mostLeakedCreature: report.mostLeakedCreature?.name,
+    mostLeakedType: report.mostLeakedCreature?.type,
+    wave1AnchorLost: optRes.waves[0]?.anchorLost ?? 0,
+    endCrystalsOptimal: optRes.finalCrystals,
+    evaluatedCount: report.evaluatedCount,
+    durationMs: report.durationMs,
+----- REPLACE it with this exact text -----
+    mostLeakedCreature: report.mostLeakedCreature?.name,
+    mostLeakedType: report.mostLeakedCreature?.type,
+    wave1AnchorLost: optRes.waves[0]?.anchorLost ?? 0,
+    closestByWave: optRes.waves.filter((w) => !w.isBonusWave).map((w) => w.closest ?? 0),
+    waveLabels: level.waves.some((w) => w.label) ? level.waves.map((w) => w.label || '') : undefined,
+    endCrystalsOptimal: optRes.finalCrystals,
+    evaluatedCount: report.evaluatedCount,
+    durationMs: report.durationMs,
+----- END EDIT -----

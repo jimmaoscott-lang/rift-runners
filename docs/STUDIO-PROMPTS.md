@@ -23,6 +23,224 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-159: Teach the vowel teams ee, ea, ai, ay and add World 4 Level 1, Saltglass Shore (words, runes, tap choices)
+
+Status: ready
+Prewritten code: yes (studio-code/S-159)
+Goes with: W4-L1 stage 3 (Words sitting, first prompt); docs/BRIEF-W4-L1.md section 9; docs/WORD-PLAN.md "W4-L1"
+
+Why: World 4 opens with long e and long a vowel teams. The game has no rule cards, tile sounds or speech checks for them, and no World 4. Claude wrote and tested all of it. Each team tile plays the long vowel clip the game already has, so no new sound clips are needed. The level borrows The Silver Crown's map, waves and health until the World sitting (S-161 to S-164), so the words can be heard first.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-159: teach the game the vowel teams ee, ea, ai and ay, and add World 4 ("The Drowned Coast") with its first level, Saltglass Shore. Code only. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-159 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files to change (all from the edit files): src/data/level1.ts (7 edits), src/lib/speech.ts (5), src/lib/audio.ts (1), src/data/ellSpanish.ts (3), src/components/BattleHUD.tsx (1), src/components/QuickVoiceCheckModal.tsx (1), src/components/SoundRuleModal.tsx (1), src/game/sprites.ts (1). Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other level and word list, the battle engine, src/balance/, audio files, save data, every existing rule card, speech rule and Spanish tip.
+
+1. Apply the edit files above.
+2. Nothing to record: the four rule clips (rule.ee.v1, rule.ea.v1, rule.ai.v1, rule.ay.v1) and the word clips come in S-160. Until then the game uses the computer voice for them. That is expected.
+3. In BUILD.md section 4 C add: "Vowel teams (ee, ea, ai, ay) (S-159): a team word wants long e (ee, ea) or long a (ai, ay) from its own pattern, never from Azure's guess; the team tile plays the long vowel clip (vowelSound e_e or a_e); a final se tile says z."
+4. In BUILD.md, Mr. Scott's decisions, add:
+   "World 4 Level 1 Saltglass Shore teaches ee, ea, ai and ay. Each team word sets vowelSound to e_e or a_e. (Claude, Dec 10, S-159)"
+   "W4-L1 (Mr. Scott, Dec 10): the new creature keeps the name Reef Crab; the Harpoon Gun pins a flier for 1.5 seconds and aims at fliers first; when the second rift first opens, the line 'A second rift is open!' plays in a recorded human-sounding voice, never the computer voice."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-159: vowel teams ee, ea, ai, ay (rule cards, speech, tile sounds, voice checks, Spanish tips) and World 4 Level 1 Saltglass Shore (60 words, 20 runes) with a borrowed map, from studio-code/S-159."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The title page has a World 4 tab. Saltglass Shore opens (Teacher Mode unlock if needed) and the lock bar shows ee, ea, ai and ay.
+3. Tap a word: it shows tiles like gr | ee | n. (Its voice is the computer voice until S-160; that is expected.)
+4. World 1 to 3 levels open and play as before.
+
+CLAUDE TESTS AFTER:
+- Every file equals studio-code/S-159 applied to e11ea87, byte for byte.
+- Word dump of w4-l1 equals tools/studio-tests/w4l1_list.py word for word; World 1 to 3 word data unchanged; s159.test.ts 7 of 7; mic fixtures unchanged.
+
+---
+
+## S-160: Saltglass Shore's battle orders, and the World 4 clips (words, orders, rule cards, the second rift line)
+
+Status: ready
+Prewritten code: yes for the orders (studio-code/S-160); the clips are AI Studio's
+Goes with: W4-L1 stage 3 (Words sitting, second prompt); docs/W4-L1-ORDERS.md. Sync now.
+
+Why: Saltglass Shore gets its own 48 battle orders (four cards a battle in World 4), and every new word, choice, rune, order word and rule line needs a recorded clip. This is the big audio prompt of the level. The second rift's warning is recorded here too, so it is never the computer voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-160: add Saltglass Shore's battle orders, then record the World 4 Level 1 clips. Do only this task. S-159 must already be built.
+
+Part A, code (prewritten): copy studio-code/S-160/battleOrders.ts.edits.txt into src/data/battleOrders.ts exactly (1 edit). Read studio-code/S-160/README.md first.
+
+Part B, clips (yours). Voice Leda for every word, as in BUILD.md section 5. Pack word clips into public/assets/audio/words/sprite.mp3 and its manifest; rule clips and the line into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Word clips, 172: every word, tap choice, rune and rune choice of Saltglass Shore that has no clip yet. The list and how each made-up word sounds: docs/drafts/w4l1-word-ipa.json in the rift-runners repo (sound spellings in IPA; runes rhyme with real words: preef like reef, zail like sail, cleem like seem).
+2. Order word clips, 27: aim, beach, beam, beast, bring, close (as in near), do, drain, eel, feed, freeze, gull, heal, if, lead (as in lead the way), meet, reef, seal, soft, squid, stand, till, toss, trust, west, you, your.
+3. Rule clips, 4, with exactly this text:
+   rule.ee.v1: "Two e letters together say long e, the name of the letter e, like in tree."
+   rule.ea.v1: "When e and a sit together, they usually say long e, like in sea. You do not hear the a."
+   rule.ai.v1: "When a and i sit together, they say long a, like in rain. You do not hear the i."
+   rule.ay.v1: "At the end of a word, a and y say long a, like in day."
+4. The second rift line, key hud.riftOpen in the UI manifest: "A second rift is open!" Recorded, urgent but calm, a human-sounding voice (Leda or another recorded Gemini voice). Never the browser's computer voice.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-160: Saltglass Shore battle orders (48, studio-code/S-160); 172 word clips, 27 order clips, 4 rule clips and hud.riftOpen."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Saltglass Shore, tap a few words and runes (green, please, zail, cleem): each plays a clip, not the computer voice. Miss a word: its rule card plays the new rule line.
+3. Sync now (this adds audio).
+4. Then stage 4: Claude rebuilds the listening page; tick Changed only, Play changed, mark Wrong, Copy my list, paste it to Claude.
+
+CLAUDE TESTS AFTER:
+- battleOrders.ts equals studio-code/S-160 applied, byte for byte; s160.test.ts 4 of 4.
+- Every word, choice, rune, order word and the four rule ids and hud.riftOpen have a manifest entry; no older clip moved; listening page rebuilt.
+
+---
+
+## S-161: Two rift openings in the battle engine and the Balance Lab
+
+Status: ready
+Prewritten code: yes (studio-code/S-161)
+Goes with: W4-L1 stage 5 (World sitting, first prompt); brief sections 1 and 2; CHECKLIST "closest call and wave labels"
+
+Why: Saltglass Shore is the first map with two rifts. The engine and the Lab learn to send each wave group from a chosen rift, keep each creature on its road, check placement against the nearest road, and warn when the second rift opens. The Lab also records each wave's closest call. Levels with one road play exactly as before (checked on every saved golden plan). Nothing changes on screen until S-162 gives Saltglass Shore its second road.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-161: teach the battle engine and the Balance Lab two rift openings. Code only. Do only this task. S-159 and S-160 must already be built.
+
+Prewritten code: copy it exactly from studio-code/S-161 (read its README.md first): src/game/CanvasBattleEngine.ts (22 edits), src/balance/sim.ts (17), src/balance/bot.ts (3), src/data/level1.ts (2, types only), src/balance/labRunner.ts (1), src/balance/labTypes.ts (1), src/lib/audio.ts (1). Apply each file's edits in order; each FIND appears once. If one does not fit, stop and tell Mr. Scott.
+Leave alone: every level's data, words, waves and health, the Rift Seal, battle orders, save data.
+
+1. Apply the edits.
+2. Looks marked "S-161 look: AI Studio may restyle" (the second rift's portal and its opening flash) are yours to restyle. Do not change the rules beside them: the second rift is drawn only after it opens, and the hud.riftOpen line never falls back to the computer voice.
+3. In the Balance Lab results, show the best plan's closest call for each wave, with the wave's label when the level has labels (closestByWave and waveLabels on each cell), in one small row, for example "Closest call: W1 62% (intro) · W2 97% (intro) · W3 74% (normal)". Lab screen only; students never see it.
+4. In BUILD.md, Mr. Scott's decisions, add: "Two rift openings (S-161): extraPathsUv and extraRiftsUv on a level; a wave group's path is 0, 1 or 'both' (alternating). Creatures keep their road; placement uses the nearest road. The second rift's warning plays only as a recorded clip (hud.riftOpen). (Claude, Dec 10)"
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-161: two rift openings in the engine and the Lab, closest call per wave in the Lab, from studio-code/S-161."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play any World 3 level for two waves: it looks and plays as before.
+3. The Balance Lab shows a closest call row for a level you run.
+
+CLAUDE TESTS AFTER:
+- Every file equals studio-code/S-161 applied (plus AI Studio's restyled looks only); golden plans for World 1 to 3 unchanged.
+
+---
+
+## S-162: Saltglass Shore gets its own map (two rifts, two roads, the lighthouse)
+
+Status: ready
+Prewritten code: no (wire the banked painting and trace the roads; Claude scores the trace at stage 6)
+Goes with: W4-L1 stage 5; brief section 1; Test 82 problem 1 (the painted roads may join higher up the beach than the sketch). Sync now.
+
+Why: the painting is already in the Studio (map_w4_l1_saltglass_shore_1796921158440.jpg, synced Dec 10). The level needs its roads traced on it: one from the west sea cave rift, one from the north-east rift over the shallows, joining on the beach and running to the lighthouse.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-162: give Saltglass Shore (W4_LEVEL1 in src/data/level1.ts) its own map. Do only this task. S-161 must already be built.
+
+Files to change: src/data/level1.ts (W4_LEVEL1 only: add the map fields listed below directly after the line "...W3_LEVEL5," inside it), src/game/sprites.ts (the 'w4-l1' MAP_URLS line only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else in W4_LEVEL1 (words, towers, locks, waves, health), every other level, src/balance/, the battle engine.
+
+1. backdropImage: '/src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg', and point MAP_URLS 'w4-l1' at the same file.
+2. Trace the two painted roads down their middle, as [u, v] fractions of the picture's width and height (1400 x 782), 15 to 30 points each, like other levels' pathUv:
+   - pathUv: starts in the middle of the west sea cave rift and follows the west road to the middle of the lighthouse platform.
+   - extraPathsUv: [ <one list> ]: starts in the middle of the north-east rift over the shallows and follows the sand road to the lighthouse.
+   - Where the two roads meet, both lists must use the exact same points from the join to the lighthouse (copy them).
+3. riftUv: the west rift's middle. extraRiftsUv: [ [u, v] of the north-east rift's middle ]. campUv: the last point of both roads (lighthouse platform middle). wardenUv: open rock next to the platform, not on a road.
+4. noBuildPolys (each with a label): the cliff wall and cave around the west rift; the reef rocks around the north-east rift; the lighthouse platform; the bottom-right cliff drop to the sea. Leave the sand, tide pools and shallows between the roads open. Keep the bottom-left Locks bar corner clear as usual. riverUv: [].
+5. Do not add pads; Saltglass Shore keeps Free Placement.
+6. In BUILD.md, Mr. Scott's decisions, add: "Saltglass Shore map (S-162): two roads traced on the painting; they share every point from the join to the lighthouse."
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-162: Saltglass Shore map and two traced roads."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Saltglass Shore on Easy. Wave 1 creatures come out of the west cave and walk on the painted road. In Wave 2 the north-east rift opens with a flash, creatures walk the sand road, and a few seconds in you hear "A second rift is open!" in the recorded voice. From Wave 3 both roads are busy and the creatures meet on the beach and reach the lighthouse.
+3. Towers cannot be placed on either road or on the reef, cliffs or lighthouse platform; they can be placed on the sand.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+- Overlay the traced roads on the painting; two-road coverage score (tools/power-plan/step8w4/mapcand2.mts) and longest straight; where the roads join (an early join lets one killbox cover both roads).
+
+---
+
+## S-163: World 4 rules, the Harpoon Gun, the Reef Crab and the Gull Swarm
+
+Status: ready
+Prewritten code: yes for every rule and number (studio-code/S-163); the looks are AI Studio's
+Goes with: W4-L1 stage 5; brief sections 3, 4 and 6; Test 82 problem 3 (the Harpoon in the Lab lists, Reef Crab and Gull Swarm Intel, a missing-Intel warning)
+
+Why: the World sitting's tower and creatures. The Harpoon Gun hunts fliers (fliers first, a 1.5 second pin, 1.6 times the damage on fliers). The Reef Crab is the armored ground answer to it; the Gull Swarm is the fast flock. World 4 rules switch on from World 4 only: reading pay x1.15, the Overcharge Beam pierces armor, Storm Flak and Firestorm open. The Balance Lab learns the same rules, finally tries the Harpoon (it ignored air bonuses before), and warns when a creature has no Intel entry.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-163: add the Harpoon Gun, the Reef Crab, the Gull Swarm and the World 4 rules. Do only this task. S-161 and S-162 must already be built.
+
+Prewritten code: copy it exactly from studio-code/S-163 (read its README.md first): src/data/level1.ts (9 edits), src/game/CanvasBattleEngine.ts (12), src/balance/sim.ts (5), src/game/sprites.ts (4), src/components/RuneForgePanel.tsx (4), src/App.tsx (3), src/balance/testPlans.ts (3), src/balance/bot.ts (1), src/components/BattleHUD.tsx (1), src/data/intel.ts (1), src/data/ellSpanish.ts (1), src/balance/planned/plannedLevels.ts (1). Each FIND appears once. If one does not fit, stop and tell Mr. Scott.
+Leave alone: Saltglass Shore's map lines from S-162, its words and waves, every World 1 to 3 level, every other tower's and creature's numbers.
+
+1. Apply the edits. The banked pictures (sprite_harpoon_gun_1796921119202.jpg, sprite_reef_crab_1796921121809.jpg, sprite_gull_swarm_1796921123206.jpg) are wired by the sprites edit.
+2. Yours (looks only, no rule or number changes):
+   a. The spear and the line holding a pinned flier are marked "S-163 look: AI Studio may restyle". Make the spear read as a harpoon with a line (sea-salvage look) and the pin as the line holding the flier for the pin time.
+   b. World 4 colors wherever the code picks a color by world (TitleScreen world tab and level trail, the App battle background, LevelReportOverlay's fallback): a sea teal family, never World 1 green.
+3. In BUILD.md, Mr. Scott's decisions, add: "Harpoon Gun (S-163): fliers first; a hit pins a flier (never a boss) for 1.5 seconds, again only 4 seconds after the pin starts; 1.6 times damage on fliers; Chain Harpoon opens in World 5. World 4 rules (World 4 and later): reading pay and lock bonus x1.15, Overcharge Beam pierces armor, Storm Flak and Firestorm open. Firestorm has no burn (the Lab never modeled one); its card says 'A wider blast of fire that hits harder.' (Claude, Dec 10)"
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-163: Harpoon Gun, Reef Crab, Gull Swarm, World 4 rules, Lab lists and missing-Intel warning, from studio-code/S-163; World 4 colors."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Saltglass Shore the tower bar ends with Harpoon Gun 130. Its popup shows Chain Harpoon "Opens in World 5" and Anchor Harpoon 195. Storm Flak and Firestorm can be bought.
+3. A Harpoon near the road spears gulls before crabs, and a hit gull stops for a moment on a line, then flies on.
+4. The Forge buttons show +14 (tap) or +21 (speak) in Saltglass Shore, and +12 or +18 in World 3.
+5. The Intel button shows Reef Crab and Gull Swarm cards (English and Spanish).
+6. The World 4 tab and battle background are sea teal.
+
+CLAUDE TESTS AFTER:
+- Files equal studio-code/S-163 applied (looks aside); s161_163_164.test.ts 10 of 10; s161_164_shore.py at both sizes; golden plans for Worlds 1 to 3 unchanged.
+
+---
+
+## S-164: Saltglass Shore's own waves and draft health
+
+Status: ready
+Prewritten code: yes (studio-code/S-164)
+Goes with: W4-L1 stage 5 (last prompt of the World sitting); brief sections 2, 5 and 7. Sync after this prompt.
+
+Why: the level still plays The Silver Crown's waves. This sets its own seven waves (Wave 1 from the west rift, Wave 2 from the new rift, then both), the World 4 start of 580 crystals, and draft health. Expert moves from the brief's 0.265 to 0.25 because the Studio's Dec 10 Lab fix made it harder; details in studio-code/S-164/README.md. Final health comes at stage 6 on the traced roads.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-164: give Saltglass Shore its own waves and draft health. Do only this task. S-163 must already be built.
+
+Prewritten code: copy studio-code/S-164/level1.ts.edits.txt into src/data/level1.ts exactly (1 edit, placed after the W4_LEVEL1 entry). Read studio-code/S-164/README.md first.
+Leave alone: everything else.
+
+1. Apply the edit.
+2. In BUILD.md, Mr. Scott's decisions, add: "Saltglass Shore waves and health (S-164): draft numbers, Easy 0.11, Normal 0.23, Hard 0.265, Expert 0.25, start 580; Claude sets final health on the traced roads. Do not change without Claude."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-164: Saltglass Shore waves (7, labeled, two rifts) and draft health, from studio-code/S-164."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Saltglass Shore starts with 580 crystals. Wave 1 ends with a lone Reef Crab from the west; Wave 2 comes only from the new rift with Wyverns, crabs and a small gull flock.
+3. Sync (end of the World sitting). Then come back to Claude for the stage 6 test.
+
+CLAUDE TESTS AFTER:
+- level1.ts equals studio-code/S-164 applied; waves equal waves_final.json; Lab on the traced roads (4 seeds), 16-seed rule 3, Golem killbox check, golden plans saved.
+
+---
+
 ## S-157: Frostfang Wyrm boss: new sprite, its own name, drawn boss size
 
 Status: tested (Dec 10, Test 81, Studio a0c78c9: passed)

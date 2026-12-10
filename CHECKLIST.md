@@ -155,7 +155,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott reruns Size Check and Power Plan Worlds 5 to 8 (replaced: Claude ran them headless in fix rounds 3 and 4)
     - [x] Paper splash credit: dropped (the Lab replaced the paper model, Dec 9). Harpoon's job moves to the W4-L1 brief
     - [x] Worlds 5 to 8 on the robot: pass after fix round 4 (Dec 9)
-    - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels (intro, normal, test, spike, boss; no breather) to the robot (Gemini gaps 2 and 3). Built in the scratch Lab with the W4-L1 brief (Dec 10, `tools/power-plan/step8w4/patch_multi.py`, labels in `waves_final.json`); reaches the Studio Lab in S-161
+    - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels (intro, normal, test, spike, boss; no breather) to the robot (Gemini gaps 2 and 3). Prewritten in S-161 (closest call per wave, Lab row) and S-164 (W4-L1 labels); ticks when S-161 is tested
   - [x] Step 3: Mr. Scott decided game feel (Dec 9): Piercing Rail stays open from W2-L2; reward upgrades as planned (specialty A opens at the next world's Level 1); no breather waves
   - [x] Step 4: plan locked (Dec 9, POWER-PLAN.md "Locked plan"; Locked tab in docs/power-plan.xlsx). Numbers: Studio Lab planned data at b21e770
   - [x] Step 5: retune Worlds 1 to 3 once, to the plan
@@ -169,8 +169,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott answered (Dec 10): keep Reef Crab; keep the Harpoon pin; keep the rift B warning in a recorded voice, no computer voice
     - [x] AI Studio fixed the Balance Lab issues (Studio bc558cd); Claude tested it (Test 82). Left for S-163: Reef Crab and Gull Swarm INTEL, the missing-INTEL warning, the Harpoon in the AIR and DMG lists
     - [x] W4-L1 art banked (Studio e11ea87, Dec 10): map painting with both rifts and the lighthouse, Harpoon Gun, Reef Crab, Gull Swarm. The harpoon line effect is drawn in code in S-163
-    - [ ] Next: W4-L1 stage 2 prewrite, S-159 to S-164 (Opus), on a scratch copy of Studio e11ea87
-    - [ ] Claude (stage 2, Sonnet or Opus): prewrite S-159 to S-164 (brief section 11)
+    - [x] W4-L1 stage 2 prewrite (Opus, Dec 10): S-159 to S-164 written and tested on a scratch copy of Studio e11ea87 (studio-code/S-159, S-160, S-161, S-163, S-164; S-162 is AI Studio's trace). Test 82 Lab leftovers folded into S-163. Expert draft health rebased to 0.25
+    - [ ] Mr. Scott, Words sitting: run S-159, S-160, sync; then the listening page (stage 4)
+    - [ ] Mr. Scott, World sitting: run S-161, S-162 (sync now), S-163, S-164, sync
+    - [ ] Claude (stage 6, Opus for the first level of a world): test the World sitting, score the traced roads, final health, 16-seed rule 3, Golem killbox check
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
     - [x] Mr. Scott answered (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5 as written (48 orders)

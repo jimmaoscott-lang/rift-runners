@@ -1,0 +1,58 @@
+EDITS FOR src/data/level1.ts  (2 edits)
+Written and tested by Claude on Studio commit e11ea87 plus S-159 and S-160. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 209; inside: export interface WaveGroup {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  delay?: number;
+  // S-152B: this group comes only when the wave is the Final Wave (the boss). Never in an extra or bonus wave.
+  finalOnly?: boolean;
+}
+
+export interface WaveDef {
+  hp: number;
+  groups: WaveGroup[];
+}
+
+export type HeroPowerId = 'rally' | 'meteor' | 'freeze';
+----- REPLACE it with this exact text -----
+  delay?: number;
+  // S-152B: this group comes only when the wave is the Final Wave (the boss). Never in an extra or bonus wave.
+  finalOnly?: boolean;
+  // S-161: which rift the group comes from on a level with two roads: 0 (the first rift, the default), 1 (the
+  // second rift, extraPathsUv[0]) or 'both' (one from each in turn: 0, 1, 0, 1 ...). One-road levels ignore it.
+  path?: 0 | 1 | 'both';
+}
+
+export interface WaveDef {
+  hp: number;
+  groups: WaveGroup[];
+  // S-161: the wave's job in the level's shape (Balance Lab label only; the game ignores it).
+  label?: 'intro' | 'normal' | 'test' | 'spike' | 'boss';
+}
+
+export type HeroPowerId = 'rally' | 'meteor' | 'freeze';
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 294; inside: export interface LevelConfig {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  wavesByDifficulty?: Partial<Record<DifficultyId, WaveDef[]>>;
+  // S-144 reward rule: a specialty that is shown but cannot be bought on this level (see specOpensLabel).
+  lockedSpecs?: Partial<Record<DefenderType, 'a' | 'b'>>;
+  hasWalkthrough: boolean;
+  isPlacement?: boolean;
+  comingSoon?: boolean;
+----- REPLACE it with this exact text -----
+  wavesByDifficulty?: Partial<Record<DifficultyId, WaveDef[]>>;
+  // S-144 reward rule: a specialty that is shown but cannot be bought on this level (see specOpensLabel).
+  lockedSpecs?: Partial<Record<DefenderType, 'a' | 'b'>>;
+  // S-161: more rift openings. Each extra road runs from its own rift to the Anchor (fractions of map width and
+  // height, like pathUv); extraRiftsUv[k] is where extra road k's rift sits. Wave groups pick a road with path.
+  extraPathsUv?: [number, number][][];
+  extraRiftsUv?: [number, number][];
+  hasWalkthrough: boolean;
+  isPlacement?: boolean;
+  comingSoon?: boolean;
+----- END EDIT -----

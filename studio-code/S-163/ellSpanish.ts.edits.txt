@@ -1,0 +1,47 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit e11ea87 plus S-159, S-160, S-161 (and any S-162 map). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 907; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    spec: {
+      a: {
+        nameEs: 'Tormenta de Fuego',
+        descEs: 'Un fuego más amplio que sigue ardiendo. Se abre en el Mundo 4.',
+      },
+      b: {
+        nameEs: 'Llama Azul',
+        descEs: 'Una llama más caliente y angosta que golpea más fuerte.',
+      },
+    },
+  },
+----- REPLACE it with this exact text -----
+    spec: {
+      a: {
+        nameEs: 'Tormenta de Fuego',
+        descEs: 'Una ráfaga de fuego más amplia que golpea más fuerte.',
+      },
+      b: {
+        nameEs: 'Llama Azul',
+        descEs: 'Una llama más caliente y angosta que golpea más fuerte.',
+      },
+    },
+  },
+  // S-163 (Claude, Dec 10). New lines for the Spanish teacher review.
+  harpoon: {
+    nameEs: 'Cañón Arpón',
+    descEs: 'Largo alcance. Ataca primero a los voladores y los sujeta en su lugar por un momento.',
+    spec: {
+      a: {
+        nameEs: 'Arpón de Cadena',
+        descEs: 'Golpea hasta 3 en línea.',
+      },
+      b: {
+        nameEs: 'Arpón Ancla',
+        descEs: 'Un arpón pesado que atraviesa la armadura.',
+      },
+    },
+  },
+----- END EDIT -----

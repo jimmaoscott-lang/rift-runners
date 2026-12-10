@@ -1,0 +1,611 @@
+diff --git a/src/balance/bot.ts b/src/balance/bot.ts
+index c855044..5d5bf37 100644
+--- a/src/balance/bot.ts
++++ b/src/balance/bot.ts
+@@ -385,9 +385,24 @@ function isInsideNoBuildPoly(
+   return inside;
+ }
+ 
++
++// S-161: a level with two roads. The robot samples spots along every road and counts coverage on all of them.
++class MultiSampler {
++  parts: PathSampler[];
++  constructor(lists: [number, number][][]) { this.parts = lists.map((l) => new PathSampler(l)); }
++  pointAt(s: number) { const n = this.parts.length; const k = Math.min(n - 1, Math.floor(Math.max(0, Math.min(0.9999, s)) * n)); return this.parts[k].pointAt(s * n - k); }
++  nearestPoint(x: number, y: number) { let b: any = null; for (const p of this.parts) { const r = p.nearestPoint(x, y); if (!b || r.dist < b.dist) b = r; } return b; }
++  countCoveredSamples(x: number, y: number, r: number) { return this.parts.reduce((a, p) => a + p.countCoveredSamples(x, y, r), 0); }
++  measureRailCoverage(x: number, y: number) { let c = 0, q = 0; for (const p of this.parts) { const r = p.measureRailCoverage(x, y); c += r.railCoverage; q += r.railPasses; } return { railCoverage: c, railPasses: q }; }
++}
++function makePathSampler(level: any): any {
++  const ex = level.extraPathsUv as [number, number][][] | undefined;
++  return ex && ex.length ? new MultiSampler([level.pathUv, ...ex]) : new PathSampler(level.pathUv);
++}
++
+ function isLegalFreeSpot(
+   level: LevelConfig,
+-  path: PathSampler,
++  path: any,
+   riverPath: PathSampler | null,
+   wx: number,
+   wy: number,
+@@ -455,7 +470,7 @@ export function samplePlacementSpots(
+     throw new Error(`Unknown levelId "${levelId}".`);
+   }
+ 
+-  const path = new PathSampler(level.pathUv);
++  const path = makePathSampler(level);
+   const riverPath = level.riverUv.length >= 2 ? new PathSampler(level.riverUv) : null;
+   const coverRadius = 7.5 * RANGE_UNIT_PX;
+ 
+@@ -659,7 +674,7 @@ function augmentSpotsForMrScott(
+   level: LevelConfig,
+   baseSpots: PlacementSpot[]
+ ): PlacementSpot[] {
+-  const path = new PathSampler(level.pathUv);
++  const path = makePathSampler(level);
+   const riverPath = level.riverUv.length >= 2 ? new PathSampler(level.riverUv) : null;
+   const coverRadius = 7.5 * RANGE_UNIT_PX;
+ 
+diff --git a/src/balance/labRunner.ts b/src/balance/labRunner.ts
+index e3b12dd..db2bc18 100644
+--- a/src/balance/labRunner.ts
++++ b/src/balance/labRunner.ts
+@@ -494,6 +494,8 @@ function buildLabCell(
+     mostLeakedCreature: report.mostLeakedCreature?.name,
+     mostLeakedType: report.mostLeakedCreature?.type,
+     wave1AnchorLost: optRes.waves[0]?.anchorLost ?? 0,
++    closestByWave: optRes.waves.filter((w) => !w.isBonusWave).map((w) => w.closest ?? 0),
++    waveLabels: level.waves.some((w) => w.label) ? level.waves.map((w) => w.label || '') : undefined,
+     endCrystalsOptimal: optRes.finalCrystals,
+     evaluatedCount: report.evaluatedCount,
+     durationMs: report.durationMs,
+diff --git a/src/balance/labTypes.ts b/src/balance/labTypes.ts
+index 88c661d..09b8783 100644
+--- a/src/balance/labTypes.ts
++++ b/src/balance/labTypes.ts
+@@ -460,6 +460,9 @@ export interface LabCellResult {
+   extras?: TargetCellExtras;
+   railOpenings?: RailOpeningsSummary;
+   noRailBest?: NoRailBestSummary;
++  // S-161: the best plan's closest call per wave (0 to 1, 1 = a leak) and each wave's label, when the level has them.
++  closestByWave?: number[];
++  waveLabels?: string[];
+ }
+ 
+ export interface RedCellSuggestion {
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 1b792c1..8689e25 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -220,6 +220,8 @@ export interface WaveSnapshot {
+   kills: number;
+   durationSec: number;
+   locksReady: boolean;
++  // S-161: closest call, the furthest share of the road (0 to 1) any creature reached this wave. 1 = a leak.
++  closest?: number;
+   defendersBuilt: number;
+   upgradesBought: number;
+   /** Lab only (S-124): crystals from battle orders, scout reports and the Rift Seal in this gap.
+@@ -298,6 +300,8 @@ interface DefenderRuntime {
+ 
+ interface CreatureRuntime {
+   id: string;
++  // S-161: which road the creature walks.
++  pathIdx?: number;
+   /** S-152B Frost Ward: seconds of ice shell left (adds armor; any fire hit melts it). */
+   frostWard?: number;
+   type: CreatureType;
+@@ -363,6 +367,7 @@ interface SpawnTicket {
+   type: CreatureType;
+   at: number;
+   hpMult: number;
++  path?: number;
+ }
+ 
+ interface MeteorRuntime {
+@@ -728,6 +733,8 @@ class HeadlessBattleSim {
+     this.anchor = level.anchor;
+ 
+     this.path = getCachedPath(level);
++    // S-161: every road (a level can have two rift openings).
++    this.paths = [this.path, ...(level.extraPathsUv || []).map((u) => new SmoothPath(u))];
+     this.riverPath = getCachedRiverPath(level);
+     this.riftPos = { x: level.riftUv[0] * MAP_W, y: level.riftUv[1] * MAP_H };
+     this.campPos = { x: level.campUv[0] * MAP_W, y: level.campUv[1] * MAP_H };
+@@ -804,7 +811,7 @@ class HeadlessBattleSim {
+         kind: p.kind,
+         x,
+         y,
+-        s: p.kind === 'trail' ? this.path.nearestS(x, y) : 0,
++        s: p.kind === 'trail' ? this.nearestAny(x, y).s : 0,
+         def: null,
+       };
+     });
+@@ -906,7 +913,7 @@ class HeadlessBattleSim {
+     type: DefenderType
+   ): { x: number; y: number; s: number; valid: boolean; reason?: string; kind: 'tower' | 'trail' } {
+     const cfg = this.getDefenderDef(type);
+-    const nearest = this.path.nearestPoint(wx, wy);
++    const nearest = this.nearestAny(wx, wy);
+ 
+     if (cfg.kind === 'trail') {
+       const px = nearest.x;
+@@ -1075,7 +1082,7 @@ class HeadlessBattleSim {
+     }
+ 
+     // Unvalidated free placement: still snap trail traps onto path and enforce 25% rule
+-    const nearest = cfg.kind === 'trail' ? this.path.nearestPoint(wx, wy) : null;
++    const nearest = cfg.kind === 'trail' ? this.nearestAny(wx, wy) : null;
+     if (nearest && nearest.s < TRAIL_MIN_PROGRESS) {
+       this.placementWarnings.push(
+         `Invalid trail placement for ${item.type} in first ${Math.round(TRAIL_MIN_PROGRESS * 100)}% of trail (s=${nearest.s.toFixed(2)}).`
+@@ -1547,7 +1554,7 @@ class HeadlessBattleSim {
+     pad.def = def;
+     this.defenders.push(def);
+     this.crystalsSpentByWeapon[type] = (this.crystalsSpentByWeapon[type] ?? 0) + cfg.cost;
+-    const trailPos = this.path.nearestPoint(pad.x, pad.y).s;
++    const trailPos = this.nearestAny(pad.x, pad.y).s;
+     if (!this.trailPositionsByWeapon[type]) this.trailPositionsByWeapon[type] = [];
+     this.trailPositionsByWeapon[type].push(trailPos);
+     return def;
+@@ -1682,6 +1689,7 @@ class HeadlessBattleSim {
+       waveCountMult = extraWaves > 0 ? 1 + extraWaves * this.level.endless.countStep : 1;
+     }
+ 
++    this._waveMaxS = 0;
+     this.waveClock = 0;
+     this.spawnQueue = [];
+     this.waveKills = 0;
+@@ -1702,10 +1710,12 @@ class HeadlessBattleSim {
+         ? baseCount
+         : Math.max(1, Math.round((baseCount * diffCfg.countMult * levelCount * this.dial.countPct) / 100));
+       for (let i = 0; i < count; i++) {
++        const gp = grp.path === 'both' ? i % 2 : grp.path ?? 0;
+         this.spawnQueue.push({
+           type: grp.type,
+           at: cursor,
+           hpMult: hpScale,
++          path: gp < this.paths.length ? gp : 0,
+         });
+         cursor += grp.gap;
+       }
+@@ -1714,13 +1724,27 @@ class HeadlessBattleSim {
+     this.spawnQueue.sort((a, b) => a.at - b.at);
+   }
+ 
++  // S-161: every road, the road a spawn inherits, and the wave's closest call.
++  paths: SmoothPath[] = [];
++  _spawnPathCtx = 0;
++  _waveMaxS = 0;
++  nearestAny(x: number, y: number) {
++    let best = this.paths[0].nearestPoint(x, y);
++    for (let k = 1; k < this.paths.length; k++) {
++      const n = this.paths[k].nearestPoint(x, y);
++      if (n.dist < best.dist) best = n;
++    }
++    return best;
++  }
+   private spawnCreature(
+     type: CreatureType,
+     hpMult: number,
+     startS = 0,
+     startLane?: number,
+-    isSplitChild = false
++    isSplitChild = false,
++    pathIdx?: number
+   ) {
++    const pIdx = pathIdx ?? this._spawnPathCtx ?? 0;
+     // CanvasBattleEngine.ts lines 1700-1750
+     const cfg = this.getCreatureDef(type);
+     const diffCfg = DIFFICULTIES[this.difficulty] || DIFFICULTIES.normal;
+@@ -1732,12 +1756,13 @@ class HeadlessBattleSim {
+       1,
+       Math.round(cfg.hp * hpMult * diffCfg.hpMult * levelScale * (this.dial.healthPct / 100) * spread)
+     );
+-    const startPt = this.path.pointAt(startS);
++    const startPt = this.paths[pIdx].pointAt(startS);
+     const lane = startLane !== undefined ? startLane : (this.rng() - 0.5) * 20;
+     const nx = -startPt.ty;
+     const ny = startPt.tx;
+ 
+     const cr: CreatureRuntime = {
++      pathIdx: pIdx,
+       id: `cr-${this.idCounter++}`,
+       type,
+       cfg,
+@@ -1906,6 +1931,7 @@ class HeadlessBattleSim {
+       this.crystals += kp;
+       this.waveKillCrystals += kp;
+ 
++      this._spawnPathCtx = cr.pathIdx || 0;
+       if (cfg.splitsInto) {
+         const childHpMult = Math.max(1, cr.maxHp / Math.max(1, cfg.hp));
+         const count = cfg.splitsInto.count;
+@@ -2103,11 +2129,13 @@ class HeadlessBattleSim {
+     this.waveClock += dt;
+     while (this.spawnQueue.length > 0 && this.spawnQueue[0].at <= this.waveClock) {
+       const ticket = this.spawnQueue.shift()!;
+-      this.spawnCreature(ticket.type, ticket.hpMult);
++      this.spawnCreature(ticket.type, ticket.hpMult, 0, undefined, false, ticket.path ?? 0);
+     }
+ 
+     // Update creatures (lines 2171-2452)
+     for (const cr of this.creatures) {
++      this._spawnPathCtx = cr.pathIdx || 0;
++      if (cr.alive && cr.s > this._waveMaxS) this._waveMaxS = Math.min(1, cr.s);
+       if (!cr.alive) continue;
+ 
+       if (cr.slowTimer > 0) {
+@@ -2316,7 +2344,7 @@ class HeadlessBattleSim {
+         continue;
+       }
+ 
+-      const pt = this.path.pointAt(cr.s);
++      const pt = this.paths[cr.pathIdx || 0].pointAt(cr.s);
+       const nx = -pt.ty;
+       const ny = pt.tx;
+       cr.x = pt.x + nx * cr.lane;
+@@ -2729,7 +2757,7 @@ class HeadlessBattleSim {
+                 (cfg.isBoss ? 0.4 : 1);
+               if (pull > 0.002) {
+                 cr.s = Math.max(0.01, cr.s - pull);
+-                const pt = this.path.pointAt(cr.s);
++                const pt = this.paths[cr.pathIdx || 0].pointAt(cr.s);
+                 const nx = -pt.ty;
+                 const ny = pt.tx;
+                 cr.x = pt.x + nx * cr.lane;
+@@ -3129,6 +3157,7 @@ class HeadlessBattleSim {
+         kills: this.waveKills,
+         durationSec: Math.round(elapsed * 100) / 100,
+         locksReady: this.locksReady,
++        closest: +this._waveMaxS.toFixed(3),
+         defendersBuilt: waveDefendersBuilt,
+         upgradesBought: waveUpgradesBought,
+         ...(this.extras ? { crystalsFromExtras: extrasCrystals } : {}),
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index e933800..a0ee7b0 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -209,11 +209,16 @@ export interface WaveGroup {
+   delay?: number;
+   // S-152B: this group comes only when the wave is the Final Wave (the boss). Never in an extra or bonus wave.
+   finalOnly?: boolean;
++  // S-161: which rift the group comes from on a level with two roads: 0 (the first rift, the default), 1 (the
++  // second rift, extraPathsUv[0]) or 'both' (one from each in turn: 0, 1, 0, 1 ...). One-road levels ignore it.
++  path?: 0 | 1 | 'both';
+ }
+ 
+ export interface WaveDef {
+   hp: number;
+   groups: WaveGroup[];
++  // S-161: the wave's job in the level's shape (Balance Lab label only; the game ignores it).
++  label?: 'intro' | 'normal' | 'test' | 'spike' | 'boss';
+ }
+ 
+ export type HeroPowerId = 'rally' | 'meteor' | 'freeze';
+@@ -294,6 +299,10 @@ export interface LevelConfig {
+   wavesByDifficulty?: Partial<Record<DifficultyId, WaveDef[]>>;
+   // S-144 reward rule: a specialty that is shown but cannot be bought on this level (see specOpensLabel).
+   lockedSpecs?: Partial<Record<DefenderType, 'a' | 'b'>>;
++  // S-161: more rift openings. Each extra road runs from its own rift to the Anchor (fractions of map width and
++  // height, like pathUv); extraRiftsUv[k] is where extra road k's rift sits. Wave groups pick a road with path.
++  extraPathsUv?: [number, number][][];
++  extraRiftsUv?: [number, number][];
+   hasWalkthrough: boolean;
+   isPlacement?: boolean;
+   comingSoon?: boolean;
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 08acf9c..8d0bdd1 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -166,6 +166,8 @@ interface DefenderRuntime {
+ 
+ interface CreatureRuntime {
+   id: string;
++  // S-161: which road the creature walks (0 = pathUv, k = extraPathsUv[k - 1]).
++  pathIdx: number;
+   type: CreatureType;
+   s: number;
+   lane: number;
+@@ -354,6 +356,8 @@ interface SpawnTicket {
+   type: CreatureType;
+   at: number;
+   hpMult: number;
++  // S-161: the road (rift) this creature comes from.
++  path: number;
+ }
+ 
+ class SmoothPath {
+@@ -471,6 +475,11 @@ export class BattleEngine {
+   private path: SmoothPath;
+   private riverPath: SmoothPath | null;
+   private riftPos: Vec2;
++  // S-161: every road and rift. paths[0] is this.path and riftsPos[0] is this.riftPos.
++  private paths: SmoothPath[] = [];
++  private riftsPos: Vec2[] = [];
++  private riftOpened: boolean[] = [];
++  private riftOpenLineAt = 0;
+   private campPos: Vec2;
+   private wardenPos: Vec2;
+ 
+@@ -599,6 +608,17 @@ export class BattleEngine {
+     this.path = new SmoothPath(level.pathUv);
+     this.riverPath = level.riverUv.length >= 2 ? new SmoothPath(level.riverUv) : null;
+     this.riftPos = { x: level.riftUv[0] * MAP_W, y: level.riftUv[1] * MAP_H };
++    // S-161: extra rift openings (a level with two roads). The first rift is open from the start.
++    this.paths = [this.path, ...(level.extraPathsUv || []).map((uv) => new SmoothPath(uv))];
++    this.riftsPos = [
++      this.riftPos,
++      ...(level.extraPathsUv || []).map((uv, k) => {
++        const r = level.extraRiftsUv?.[k] || uv[0];
++        return { x: r[0] * MAP_W, y: r[1] * MAP_H };
++      }),
++    ];
++    this.riftOpened = this.paths.map((_p, k) => k === 0);
++    this.riftOpenLineAt = 0;
+     this.campPos = { x: level.campUv[0] * MAP_W, y: level.campUv[1] * MAP_H };
+     this.wardenPos = { x: level.wardenUv[0] * MAP_W, y: level.wardenUv[1] * MAP_H };
+ 
+@@ -648,7 +668,7 @@ export class BattleEngine {
+         kind: p.kind,
+         x,
+         y,
+-        s: p.kind === 'trail' ? this.path.nearestS(x, y) : 0,
++        s: p.kind === 'trail' ? this.nearestRoad(x, y).s : 0,
+         def: null,
+       };
+     });
+@@ -974,7 +994,8 @@ export class BattleEngine {
+     type: DefenderType
+   ): { x: number; y: number; s: number; valid: boolean; reason?: string; kind: 'tower' | 'trail' } {
+     const cfg = DEFENDERS[type];
+-    const nearest = this.path.nearestPoint(wx, wy);
++    // S-161: check against the nearest road (a level can have two).
++    const nearest = this.nearestRoad(wx, wy);
+ 
+     if (cfg.kind === 'trail') {
+       const px = nearest.x;
+@@ -990,7 +1011,7 @@ export class BattleEngine {
+       if (u < 0.36 && v > 0.81) {
+         return { x: px, y: py, s: nearest.s, valid: false, reason: 'Keep HUD clear', kind: 'trail' };
+       }
+-      if (Math.hypot(px - this.riftPos.x, py - this.riftPos.y) < 70) {
++      if (this.riftsPos.some((rp) => Math.hypot(px - rp.x, py - rp.y) < 70)) {
+         return { x: px, y: py, s: nearest.s, valid: false, reason: 'Too close to Rift', kind: 'trail' };
+       }
+       if (Math.hypot(px - this.campPos.x, py - this.campPos.y) < 76) {
+@@ -1026,7 +1047,7 @@ export class BattleEngine {
+         kind: 'tower',
+       };
+     }
+-    if (Math.hypot(wx - this.riftPos.x, wy - this.riftPos.y) < 72) {
++    if (this.riftsPos.some((rp) => Math.hypot(wx - rp.x, wy - rp.y) < 72)) {
+       return { x: wx, y: wy, s: 0, valid: false, reason: 'Too close to Rift', kind: 'tower' };
+     }
+     if (Math.hypot(wx - this.campPos.x, wy - this.campPos.y) < 78) {
+@@ -2105,16 +2126,28 @@ export class BattleEngine {
+         ? baseCount
+         : Math.max(1, Math.round((baseCount * diffCfg.countMult * levelCount * dial.countPct) / 100));
+       for (let i = 0; i < count; i++) {
++        // S-161: the group's road. 'both' alternates 0, 1, 0, 1 ... A road the level does not have falls back to 0.
++        const gp = grp.path === 'both' ? i % 2 : grp.path ?? 0;
+         this.spawnQueue.push({
+           type: grp.type,
+           at: cursor,
+           hpMult: hpScale,
++          path: gp < this.paths.length ? gp : 0,
+         });
+         cursor += grp.gap;
+       }
+       t = Math.max(t, cursor + 0.9);
+     }
+     this.spawnQueue.sort((a, b) => a.at - b.at);
++    // S-161: a rift that sends its first creature this wave opens now (flash), and its warning line plays about
++    // 4 seconds in, after the wave call.
++    for (let k = 1; k < this.paths.length; k++) {
++      if (!this.riftOpened[k] && this.spawnQueue.some((tk) => tk.path === k)) {
++        this.riftOpened[k] = true;
++        this.flashRift(k);
++        this.riftOpenLineAt = 4.0;
++      }
++    }
+ 
+     this.rings.push({
+       x: this.riftPos.x,
+@@ -2145,14 +2178,36 @@ export class BattleEngine {
+     this.emitSnapshot();
+   }
+ 
++  // S-161: the nearest point on any road (a level can have two). Same fields as SmoothPath.nearestPoint.
++  private nearestRoad(x: number, y: number): { x: number; y: number; s: number; dist: number; pathIdx: number } {
++    let best = { ...this.path.nearestPoint(x, y), pathIdx: 0 };
++    for (let k = 1; k < this.paths.length; k++) {
++      const n = this.paths[k].nearestPoint(x, y);
++      if (n.dist < best.dist) best = { ...n, pathIdx: k };
++    }
++    return best;
++  }
++
++  // S-161: a rift opening for the first time. S-161 look: AI Studio may restyle.
++  private flashRift(k: number) {
++    const rp = this.riftsPos[k];
++    if (!rp) return;
++    this.rings.push({ x: rp.x, y: rp.y, r0: 18, r1: 190, color: '#f0abfc', lineWidth: 6, age: 0, life: 1.1 });
++    this.spawnBurst(rp.x, rp.y, '#e879f9', 26);
++    this.shakeTimer = Math.max(this.shakeTimer, 0.3);
++    this.shakeStrength = Math.max(this.shakeStrength, 6);
++  }
++
+   private spawnCreature(
+     type: CreatureType,
+     hpMult: number,
+     startS = 0,
+     startLane?: number,
+-    isSplitChild = false
++    isSplitChild = false,
++    pathIdx = 0
+   ) {
+     const cfg = CREATURES[type];
++    const road = this.paths[pathIdx] ? pathIdx : 0;
+     const diffCfg = DIFFICULTIES[this.difficulty] || DIFFICULTIES.normal;
+     const dial = this.difficultyDials[this.difficulty] || DEFAULT_DIFFICULTY_DIAL_ROW;
+     const levelScale = this.level.balance?.[this.difficulty] ?? 1;
+@@ -2163,11 +2218,12 @@ export class BattleEngine {
+       1,
+       Math.round(cfg.hp * hpMult * diffCfg.hpMult * levelScale * (dial.healthPct / 100) * spread)
+     );
+-    const startPt = this.path.pointAt(startS);
++    const startPt = this.paths[road].pointAt(startS);
+     const lane = startLane !== undefined ? startLane : (Math.random() - 0.5) * 20;
+     const nx = -startPt.ty;
+     const ny = startPt.tx;
+     const cr: CreatureRuntime = {
++      pathIdx: road,
+       id: `cr-${this.idCounter++}`,
+       type,
+       s: startS,
+@@ -2212,7 +2268,8 @@ export class BattleEngine {
+     };
+     this.creatures.push(cr);
+     if (startS === 0) {
+-      this.spawnBurst(this.riftPos.x, this.riftPos.y, cfg.isBoss ? '#fbbf24' : '#e879f9', cfg.isBoss ? 18 : 8);
++      const rp = this.riftsPos[road] || this.riftPos;
++      this.spawnBurst(rp.x, rp.y, cfg.isBoss ? '#fbbf24' : '#e879f9', cfg.isBoss ? 18 : 8);
+     }
+   }
+ 
+@@ -2410,7 +2467,8 @@ export class BattleEngine {
+             childHpMult,
+             Math.min(0.95, Math.max(0.02, cr.s)),
+             Math.max(-24, Math.min(24, cr.lane + offset)),
+-            true
++            true,
++            cr.pathIdx
+           );
+         }
+         this.rings.push({
+@@ -2779,7 +2837,12 @@ export class BattleEngine {
+       this.waveClock += dt;
+       while (this.spawnQueue.length > 0 && this.spawnQueue[0].at <= this.waveClock) {
+         const ticket = this.spawnQueue.shift()!;
+-        this.spawnCreature(ticket.type, ticket.hpMult);
++        this.spawnCreature(ticket.type, ticket.hpMult, 0, undefined, false, ticket.path);
++      }
++      // S-161: the second rift's warning line (recorded voice; the toast shows the same words).
++      if (this.riftOpenLineAt > 0 && this.waveClock >= this.riftOpenLineAt) {
++        this.riftOpenLineAt = 0;
++        this.callbacks.onToast('A second rift is open!', 'hud.riftOpen');
+       }
+     }
+ 
+@@ -3073,7 +3136,7 @@ export class BattleEngine {
+         ) {
+           cr.summonsUsed += calls;
+           for (let k = 0; k < calls; k++) {
+-            this.spawnCreature('frostwitch', FROSTFANG_RULES.callHp, Math.max(0.01, cr.s - 0.02), k === 0 ? -18 : 18);
++            this.spawnCreature('frostwitch', FROSTFANG_RULES.callHp, Math.max(0.01, cr.s - 0.02), k === 0 ? -18 : 18, false, cr.pathIdx);
+           }
+           // S-152B look: AI Studio may restyle
+           this.spawnFloatingText(cr.x, cr.y - 124, 'WITCH CALL!', '#c4b5fd', 1.1);
+@@ -3113,7 +3176,9 @@ export class BattleEngine {
+                 'cinderimp',
+                 1.25,
+                 Math.max(0.01, cr.s - 0.015),
+-                k === 0 ? -18 : 18
++                k === 0 ? -18 : 18,
++                false,
++                cr.pathIdx
+               );
+             }
+           }
+@@ -3217,7 +3282,7 @@ export class BattleEngine {
+         continue;
+       }
+ 
+-      const pt = this.path.pointAt(cr.s);
++      const pt = this.paths[cr.pathIdx].pointAt(cr.s);
+       // Perpendicular lane offset so packs look organic instead of single-file
+       const nx = -pt.ty;
+       const ny = pt.tx;
+@@ -3967,7 +4032,7 @@ export class BattleEngine {
+                 (cfg.isBoss ? 0.4 : 1);
+               if (pull > 0.002) {
+                 cr.s = Math.max(0.01, cr.s - pull);
+-                const pt = this.path.pointAt(cr.s);
++                const pt = this.paths[cr.pathIdx].pointAt(cr.s);
+                 const nx = -pt.ty;
+                 const ny = pt.tx;
+                 cr.x = pt.x + nx * cr.lane;
+@@ -4888,6 +4953,10 @@ export class BattleEngine {
+ 
+     // 3. Swirling Rift Portal vortex at upper-left
+     this.drawRiftPortal(ctx);
++    // S-161: a second rift shows once it has opened. S-161 look: AI Studio may restyle.
++    for (let k = 1; k < this.riftsPos.length; k++) {
++      if (this.riftOpened[k]) this.drawRiftPortal(ctx, this.riftsPos[k]);
++    }
+ 
+     // 4. Warm golden Anchor Sanctuary rune pad
+     this.drawCampSanctuary(ctx);
+@@ -4947,8 +5016,8 @@ export class BattleEngine {
+     ctx.restore();
+   }
+ 
+-  private drawRiftPortal(ctx: CanvasRenderingContext2D) {
+-    const { x, y } = this.riftPos;
++  private drawRiftPortal(ctx: CanvasRenderingContext2D, at?: Vec2) {
++    const { x, y } = at || this.riftPos;
+     const pulse = 1 + Math.sin(this.clock * 3.8) * 0.1;
+ 
+     ctx.save();
+@@ -5096,10 +5165,12 @@ export class BattleEngine {
+         ctx.lineCap = 'round';
+         ctx.setLineDash([10, 10]);
+         ctx.beginPath();
+-        for (let i = 0; i <= 14; i++) {
+-          const p = this.path.pointAt((TRAIL_MIN_PROGRESS * i) / 14);
+-          if (i === 0) ctx.moveTo(p.x, p.y);
+-          else ctx.lineTo(p.x, p.y);
++        for (const road of this.paths) {
++          for (let i = 0; i <= 14; i++) {
++            const p = road.pointAt((TRAIL_MIN_PROGRESS * i) / 14);
++            if (i === 0) ctx.moveTo(p.x, p.y);
++            else ctx.lineTo(p.x, p.y);
++          }
+         }
+         ctx.stroke();
+         ctx.setLineDash([]);
+@@ -5109,10 +5180,12 @@ export class BattleEngine {
+         ctx.lineCap = 'round';
+         ctx.beginPath();
+         const legalSpan = 1 - TRAIL_MIN_PROGRESS;
+-        for (let i = 0; i <= 40; i++) {
+-          const p = this.path.pointAt(TRAIL_MIN_PROGRESS + (legalSpan * i) / 40);
+-          if (i === 0) ctx.moveTo(p.x, p.y);
+-          else ctx.lineTo(p.x, p.y);
++        for (const road of this.paths) {
++          for (let i = 0; i <= 40; i++) {
++            const p = road.pointAt(TRAIL_MIN_PROGRESS + (legalSpan * i) / 40);
++            if (i === 0) ctx.moveTo(p.x, p.y);
++            else ctx.lineTo(p.x, p.y);
++          }
+         }
+         ctx.stroke();
+         ctx.restore();
+diff --git a/src/lib/audio.ts b/src/lib/audio.ts
+index cfb28a8..0a7be1d 100644
+--- a/src/lib/audio.ts
++++ b/src/lib/audio.ts
+@@ -793,6 +793,12 @@ class SoundManager {
+       return;
+     }
+ 
++    // S-161 (Mr. Scott, Dec 10): the second rift's warning is a recorded voice only. No clip, no voice.
++    if (id === 'hud.riftOpen') {
++      if (map[id]) await this.playManifestEntry(this.uiManifest, '/assets/audio/ui', map[id], myToken);
++      return;
++    }
++
+     if (id === 'battle.finalWave') {
+       if (map['hud.finalWave']) {
+         await this.playManifestEntry(this.uiManifest, '/assets/audio/ui', map['hud.finalWave'], myToken);

@@ -1,0 +1,31 @@
+EDITS FOR src/components/SoundRuleModal.tsx  (1 edit)
+Written and tested by Claude on Studio commit e11ea87. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 27; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  onExpandFull,
+  onClose,
+}) => {
+  const useOwnPattern = pattern === 'soft_c' || pattern === 'soft_g' || pattern === 'long_closed';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+  const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+  const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+----- REPLACE it with this exact text -----
+  onExpandFull,
+  onClose,
+}) => {
+  const useOwnPattern =
+    pattern === 'soft_c' ||
+    pattern === 'soft_g' ||
+    pattern === 'long_closed' ||
+    pattern === 'ee' ||
+    pattern === 'ea' ||
+    pattern === 'ai' ||
+    pattern === 'ay';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+  const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+  const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+----- END EDIT -----

@@ -1,0 +1,709 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index ceaf362..8fa51f4 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -59,6 +59,7 @@ import {
+   BattleOrderRun,
+   newBattleOrderRun,
+   nextBattleOrder,
++  readingPayScale,
+ } from './data/battleOrders';
+ import { getRiftSeal } from './data/riftSeal';
+ import { CutscenePlayer } from './components/CutscenePlayer';
+@@ -1257,12 +1258,13 @@ export default function App() {
+     }
+   }, []);
+ 
+-  const flashLockBonus = useCallback((patterns: PatternKey[]) => {
++  // S-163: payScale = the level's reading pay scale (World 4 rule), so the flash shows what the engine pays.
++  const flashLockBonus = useCallback((patterns: PatternKey[], payScale = 1) => {
+     if (patterns.length === 0) return;
+     window.clearTimeout(lockFlashTimerRef.current);
+     setLockBonusFlash({
+       patterns,
+-      amount: patterns.length * FORGE_CONFIG.lockBonus,
++      amount: patterns.length * Math.round(FORGE_CONFIG.lockBonus * payScale),
+     });
+     lockFlashTimerRef.current = window.setTimeout(() => setLockBonusFlash(null), 2600);
+   }, []);
+@@ -1420,7 +1422,7 @@ export default function App() {
+       progressRef.current = next;
+       setProgress(next);
+       if (newlyLocked.length > 0) {
+-        flashLockBonus(newlyLocked.map((lk) => lk.vowel));
++        flashLockBonus(newlyLocked.map((lk) => lk.vowel), readingPayScale(activeLevel));
+       }
+       engineRef.current?.onWordRead(
+         nextLocks.every((l) => l.done),
+diff --git a/src/balance/bot.ts b/src/balance/bot.ts
+index 5d5bf37..70c9684 100644
+--- a/src/balance/bot.ts
++++ b/src/balance/bot.ts
+@@ -1121,6 +1121,8 @@ function towerDamageMult(t: DefenderType, c: CreatureType): number {
+                 : 0;
+   const typeFactor = dType === 'acid' || dType === 'true' ? 1 : 1 - (res || 0);
+   let mult = Math.max(0.22, armorFactor * typeFactor);
++  // S-163: count a tower's air bonus against fliers (before this the robot never tried the Harpoon).
++  if (cfg.flying && (def as any)?.airBonus) mult *= (def as any).airBonus;
+   if (activePowerPlanCtx && dType === 'frost' && cfg.frostWeak) {
+     mult *= cfg.frostWeak;
+   }
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index 10f0de9..da10299 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -191,8 +191,10 @@ export function reachRatio(r: number | undefined): number {
+ 
+ // S-144: towers built after the Power Plan locked (Dec 9) keep their planned place and planned numbers in the
+ // Power Plan, so the tower order and every Power Plan number stay as locked. The Flak Cannon is the first,
+-// the Flamethrower the second (S-152).
+-export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter((t) => t !== 'flak' && t !== 'flame');
++// the Flamethrower the second (S-152), the Harpoon Gun the third (S-163).
++export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon'
++);
+ 
+ /**
+  * Builds a fresh Lab-only defender map combining built towers and planned towers
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 8689e25..4becc84 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -13,6 +13,7 @@ import {
+   DifficultyId,
+   FORGE_CONFIG,
+   FROSTFANG_RULES,
++  HARPOON_RULES,
+   getLevelWaves,
+   HERO_POWER_ORDER,
+   HERO_POWERS,
+@@ -714,7 +715,9 @@ class HeadlessBattleSim {
+     this.saveHeroPowersForFinal = Boolean(input.saveHeroPowersForFinal);
+     this.extraDefenders = input.extraDefenders;
+     this.extraCreatures = input.extraCreatures;
+-    this.powerPlanRules = Boolean(input.powerPlanRules);
++    // S-163: World 4 rules. A real World 4+ level runs the Power Plan's rules (reading pay x1.15 a world, Overcharge
++    // pierces armor, the rest as planned), so the Lab plays it the way the game now does. Worlds 1 to 3 unchanged.
++    this.powerPlanRules = Boolean(input.powerPlanRules) || (Number(String(level.worldId).replace('w', '')) || 1) >= 4;
+     if (this.powerPlanRules) {
+       const worldNum = Number(String(level.worldId).replace('w', '')) || 1;
+       this.payMult = worldNum <= 3 ? 1 : Math.pow(1.15, worldNum - 3);
+@@ -1825,6 +1828,12 @@ class HeadlessBattleSim {
+     const isFlying = this.isCreatureFlying(cr);
+     if (ownerCfg?.groundOnly && isFlying) return;
+     if (ownerCfg?.airOnly && !isFlying) return;
++    // S-163: the Harpoon pins a flier (never a boss) in place, once every pinCooldown seconds per creature.
++    if (ownerCfg?.id === 'harpoon' && isFlying && !cfg.isBoss && !((cr as any).pinNext > this.simClock)) {
++      (cr as any).pinnedUntil = this.simClock + HARPOON_RULES.pinSeconds;
++      (cr as any).pinNext = this.simClock + HARPOON_RULES.pinCooldown;
++      this.recordSupport('harpoon', cr);
++    }
+     const baseArmor = cfg.armor || 0;
+     // S-152B: a Frost Ward counts like a shield (the two do not stack).
+     const shieldArmor = cr.shieldTimer > 0 || (cr.frostWard || 0) > 0 ? FROSTFANG_RULES.wardArmor : 0;
+@@ -2329,7 +2338,8 @@ class HeadlessBattleSim {
+       const prevX = cr.x;
+       const prevY = cr.y;
+       const dashMult = cr.dashTimer > 0 ? 1.85 : 1;
+-      cr.s += cr.speed * cr.slowMult * dashMult * PATH_UNIT_FACTOR * dt;
++      // S-163: a pinned flier holds still.
++      if (!((cr as any).pinnedUntil > this.simClock)) cr.s += cr.speed * cr.slowMult * dashMult * PATH_UNIT_FACTOR * dt;
+ 
+       if (cr.s >= 1) {
+         cr.alive = false;
+@@ -2650,6 +2660,11 @@ class HeadlessBattleSim {
+             def.targetMode,
+             true
+           );
++          // S-163: the Harpoon aims at fliers in range first.
++          if (def.type === 'harpoon') {
++            const fl = inRange.filter((c) => this.isCreatureFlying(c));
++            if (fl.length) inRange.splice(0, inRange.length, ...fl, ...inRange.filter((c) => !this.isCreatureFlying(c)));
++          }
+           const primary = inRange[0] || null;
+           if (primary) {
+             def.cd = 1 / (st.rate || 0.72);
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index 49101ed..b2aeb26 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -69,10 +69,12 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   lens: 'b',
+   flak: 'b',
+   flame: 'b',
++  harpoon: 'b',
+ };
+ 
+-const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak'];
+-const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'archer'];
++// S-163: the Harpoon Gun joins both lists.
++const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon'];
++const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'archer'];
+ 
+ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   wisp: [],
+@@ -98,8 +100,20 @@ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   icegargoyle: ['flak', 'rail'],
+   frostwitch: ['flame', 'ember'],
+   frostwyrm: [],
++  reefcrab: ['acid', 'rail', 'tesla'],
++  gullswarm: ['flak', 'harpoon', 'tesla'],
+ };
+ 
++/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
++export function missingIntel(levelId: LevelId): CreatureType[] {
++  const L = LEVELS[levelId];
++  if (!L) return [];
++  const lists = [L.waves, ...Object.values(L.wavesByDifficulty || {})];
++  const seen = new Set<CreatureType>();
++  for (const ws of lists) for (const w of ws || []) for (const g of w.groups) seen.add(g.type);
++  return [...seen].filter((c) => !(c in INTEL));
++}
++
+ export const TEST_PLAN_SELECTION_SEEDS: readonly number[] = [5003, 12922, 20841, 28760];
+ export const TEST_PLAN_REPORT_SEEDS: readonly number[] = Array.from(
+   { length: 8 },
+@@ -739,6 +753,10 @@ export function runTestPlans(options: RunTestPlansOptions): {
+ 
+     const recomputeAlarms = (includeUnused: boolean): string[] => {
+       const alarms: string[] = [];
++      // S-163: a creature with no INTEL entry makes the Intel cards and Counter plans skip it.
++      for (const c of missingIntel(levelId)) {
++        alarms.push(`WARNING no Intel entry: ${CREATURES[c]?.name ?? c} (Intel cards plan skips it)`);
++      }
+       const checksMap = levelResult.towerChecks || {};
+ 
+       // 1. Too strong alone: Check 17 wins 6 or more of 8 on Hard or Expert
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index 928c9c3..be54383 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -1028,7 +1028,7 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff --git a/src/components/RuneForgePanel.tsx b/src/components/RuneForgePanel.tsx
+index aeaf10b..179d9f1 100644
+--- a/src/components/RuneForgePanel.tsx
++++ b/src/components/RuneForgePanel.tsx
+@@ -17,6 +17,7 @@ import {
+   PatternKey,
+   WordEntry,
+ } from '../data/level1';
++import { readingPayScale } from '../data/battleOrders';
+ import { getWordGloss } from '../data/ellSpanish';
+ import { isSilentETile, sound, tileSoundKey } from '../lib/audio';
+ import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+@@ -347,7 +348,9 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+       const effTries = override ? override.tries : tries;
+       const effHelp = override ? override.usedHelp : usedHelp;
+       const effRevealed = override ? override.revealed : revealed;
+-      if (effRevealed) return FORGE_CONFIG.shown;
++      // S-163: World 4 rule. Reading pay rises 15% a world from World 4 (1 in Worlds 1 to 3), like the Balance Lab.
++      const scale = readingPayScale(level);
++      if (effRevealed) return Math.round(FORGE_CONFIG.shown * scale);
+       const base =
+         cur.kind === 'rune'
+           ? FORGE_CONFIG.rune
+@@ -360,11 +363,11 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+           settings.difficulty === 'expert' && effTries === 1 && !effHelp
+             ? FORGE_CONFIG.expertSecondShare
+             : FORGE_CONFIG.helpShare;
+-        return Math.round(refBase * share);
++        return Math.round(Math.round(refBase * share) * scale);
+       }
+-      return base;
++      return Math.round(base * scale);
+     },
+-    [cur.kind, revealed, settings.difficulty, tries, usedHelp]
++    [cur.kind, level, revealed, settings.difficulty, tries, usedHelp]
+   );
+ 
+   const currentPayout = (mode: 'tap' | 'speak') => calcPayout(mode);
+@@ -931,7 +934,7 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+           <div className="flex w-full items-center justify-between gap-2">
+             <div className="text-[11px] font-bold text-amber-300 truncate">
+               {cur.kind === 'rune'
+-                ? `Rune (+${FORGE_CONFIG.rune})`
++                ? `Rune (+${Math.round(FORGE_CONFIG.rune * readingPayScale(level))})`
+                 : getPatternRule(getWordPattern(cur, level.vowels[0])).label}
+             </div>
+             <div className="flex items-center gap-1 shrink-0">
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index 0b41adc..eae4ea6 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -907,7 +907,7 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+     spec: {
+       a: {
+         nameEs: 'Tormenta de Fuego',
+-        descEs: 'Un fuego más amplio que sigue ardiendo. Se abre en el Mundo 4.',
++        descEs: 'Una ráfaga de fuego más amplia que golpea más fuerte.',
+       },
+       b: {
+         nameEs: 'Llama Azul',
+@@ -915,6 +915,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-163 (Claude, Dec 10). New lines for the Spanish teacher review.
++  harpoon: {
++    nameEs: 'Cañón Arpón',
++    descEs: 'Largo alcance. Ataca primero a los voladores y los sujeta en su lugar por un momento.',
++    spec: {
++      a: {
++        nameEs: 'Arpón de Cadena',
++        descEs: 'Golpea hasta 3 en línea.',
++      },
++      b: {
++        nameEs: 'Arpón Ancla',
++        descEs: 'Un arpón pesado que atraviesa la armadura.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index 3aa57f7..dabda35 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -204,6 +204,21 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esBeats:
+       'Baja en picada cuando lanza su aliento, así que las torres de tierra tienen su turno. Hiérela y cae al suelo, donde todas las torres pueden golpearla.',
+   },
++  // S-163 (Claude, W4-L1 brief). New Spanish lines for the Spanish teacher review.
++  reefcrab: {
++    id: 'reefcrab',
++    does: 'A slow sea beast with a shell like stone. Fire and arrows bounce off it.',
++    beats: 'Acid melts the shell. The Rail Turret and the Overcharge Beam punch right through it.',
++    esDoes: 'Una bestia marina lenta con un caparazón como de piedra. El fuego y las flechas rebotan.',
++    esBeats: 'El ácido derrite el caparazón. La Rail Turret y el Overcharge Beam lo atraviesan.',
++  },
++  gullswarm: {
++    id: 'gullswarm',
++    does: 'A fast flock of rift gulls. Each gull is small, but they come in big numbers.',
++    beats: 'Flak breaks the flock. The Harpoon Gun spears fliers first.',
++    esDoes: 'Una bandada rápida de gaviotas del rift. Cada gaviota es pequeña, pero llegan muchas.',
++    esBeats: 'El Flak rompe la bandada. El Harpoon Gun ataca primero a los voladores.',
++  },
+ };
+ 
+ export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 80abae8..81dfb1b 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -123,7 +123,8 @@ export type DefenderType =
+   | 'foam'
+   | 'lens'
+   | 'flak'
+-  | 'flame';
++  | 'flame'
++  | 'harpoon';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -142,6 +143,8 @@ export interface DefenderDef {
+   airOnly?: boolean;
+   // S-152: Flamethrower. groundOnly: aims at and damages creatures on the ground only (its splash too).
+   groundOnly?: boolean;
++  // S-163: Harpoon Gun. Damage times airBonus against a creature in the air (the Balance Lab reads it too).
++  airBonus?: number;
+   behavior?: DefenderType;
+   damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+   levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+@@ -174,7 +177,9 @@ export type CreatureType =
+   | 'stormhawk'
+   | 'icegargoyle'
+   | 'frostwitch'
+-  | 'frostwyrm';
++  | 'frostwyrm'
++  | 'reefcrab'
++  | 'gullswarm';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -1328,7 +1333,7 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       a: {
+         id: 'a',
+         name: 'Firestorm',
+-        desc: 'A wider fire that keeps burning. Opens in World 4.',
++        desc: 'A wider blast of fire that hits harder.',
+         cost: 185,
+         stats: { dmg: 25.8, range: 4.6, rate: 3.0, splash: 2.8, burnDps: 17.1 },
+       },
+@@ -1341,8 +1346,53 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-163: Harpoon Gun (World 4). Numbers from the Balance Lab's planned data (Power Plan, locked Dec 9).
++  // Its job (W4-L1 brief, Mr. Scott Dec 10): it aims at fliers first, hits fliers 1.6 times as hard, and a hit pins a
++  // flier (not a boss) in place (HARPOON_RULES). Anchor Harpoon pierces armor. Chain Harpoon opens in World 5.
++  // Do not change without Claude.
++  harpoon: {
++    id: 'harpoon',
++    name: 'Harpoon Gun',
++    shortName: 'Harpoon',
++    desc: 'Long range. Spears fliers first and pins them in place for a moment.',
++    kind: 'tower',
++    cost: 130,
++    up: [90, 135],
++    behavior: 'rail',
++    damageType: 'arrow',
++    airBonus: 1.6,
++    levels: [
++      { dmg: 15.9, range: 10.5, rate: 0.9 },
++      { dmg: 22.9, range: 10.5, rate: 0.9 },
++      { dmg: 31.9, range: 10.5, rate: 0.9 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Chain Harpoon',
++        desc: 'Hits up to 3 in a line.',
++        cost: 195,
++        stats: { dmg: 36.2, range: 11.0, rate: 0.9, pierceCount: 3 },
++      },
++      b: {
++        id: 'b',
++        name: 'Anchor Harpoon',
++        desc: 'A heavy harpoon that punches through armor.',
++        cost: 195,
++        stats: { dmg: 60.8, range: 11.0, rate: 0.72, armorPierce: true },
++      },
++    },
++  },
+ };
+ 
++// S-163 (Claude, W4-L1 brief, Mr. Scott Dec 10): the Harpoon Gun's pin. A Harpoon hit holds a flier (never a boss) in
++// place for pinSeconds; the same creature can be pinned again pinCooldown seconds after the pin starts. The game
++// engine and the Balance Lab both read these. Do not change without Claude.
++export const HARPOON_RULES = {
++  pinSeconds: 1.5,
++  pinCooldown: 4,
++} as const;
++
+ // S-152B (Claude, W3-L6 brief): the Frost Witch's ward and the Frostfang Wyrm's three rules. The game engine and
+ // the Balance Lab both read these, so they agree. Do not change without Claude.
+ export const FROSTFANG_RULES = {
+@@ -1372,6 +1422,7 @@ export const FROSTFANG_RULES = {
+ export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+   flak: 'World 4',
+   flame: 'World 4',
++  harpoon: 'World 5',
+ };
+ 
+ export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+@@ -1394,6 +1445,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'lens',
+   'flak',
+   'flame',
++  'harpoon',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -1686,6 +1738,30 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     gravityResist: 0.95,
+     armor: 0.4,
+   },
++  // S-163: World 4 creatures, the planned numbers (Power Plan, locked Dec 9). Do not change without Claude.
++  reefcrab: {
++    id: 'reefcrab',
++    name: 'Reef Crab',
++    hp: 300,
++    speed: 0.95,
++    anchor: 3,
++    shards: 7,
++    hit: 18,
++    size: 1.2,
++    armor: 0.5,
++    fireResist: 0.3,
++  },
++  gullswarm: {
++    id: 'gullswarm',
++    name: 'Gull Swarm',
++    hp: 40,
++    speed: 2.6,
++    anchor: 1,
++    shards: 1,
++    hit: 10,
++    size: 1.0,
++    flying: true,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+@@ -6501,8 +6577,9 @@ export const W4_LEVEL1: LevelConfig = {
+   nextLevelId: undefined,
+   vowels: ['ee', 'ea', 'ai', 'ay'],
+   runeRate: 0.25,
+-  defenders: [...W3_LEVEL6.defenders],
+-  lockedSpecs: { ...W3_LEVEL6.lockedSpecs },
++  // S-163: the Harpoon Gun joins. World 4 rules: Storm Flak and Firestorm open; Chain Harpoon opens in World 5.
++  defenders: [...W3_LEVEL6.defenders, 'harpoon'],
++  lockedSpecs: { harpoon: 'a' },
+   realWords: W4_L1_REAL_WORDS,
+   runes: W4_L1_RUNES,
+   cutscenes: W4_L1_CUTSCENES,
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 8d0bdd1..1e5ee9d 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -14,6 +14,7 @@ import {
+   LevelConfig,
+   specOpensLabel,
+   FROSTFANG_RULES,
++  HARPOON_RULES,
+   WaveDef,
+ } from '../data/level1';
+ import { riftSealDue } from '../data/riftSeal';
+@@ -28,6 +29,7 @@ import {
+   WeaponSourceId,
+ } from '../lib/metrics';
+ import { DEFENDER_FIELD_LIMITS, TRAIL_MIN_PROGRESS, waveKillCapForWorld } from '../balance/sim';
++import { readingPayScale } from '../data/battleOrders';
+ import { TutorialBattlefieldTarget } from '../data/tutorial';
+ import { GameSpriteBank, loadGameSprites, SpriteKey } from './sprites';
+ import { isTargetable, LensRing } from './camo';
+@@ -166,6 +168,10 @@ interface DefenderRuntime {
+ 
+ interface CreatureRuntime {
+   id: string;
++  // S-163: Harpoon pin. pinTimer = seconds left held in place; pinCd = seconds until it can be pinned again.
++  pinTimer?: number;
++  pinCd?: number;
++  pinBy?: DefenderRuntime | null;
+   // S-161: which road the creature walks (0 = pathUv, k = extraPathsUv[k - 1]).
+   pathIdx: number;
+   type: CreatureType;
+@@ -1451,7 +1457,8 @@ export class BattleEngine {
+       this.rewardedLocks.add(lk.vowel);
+     }
+ 
+-    const bonusAmount = fresh.length * FORGE_CONFIG.lockBonus;
++    // S-163: World 4 rule. Reading pay (and the lock bonus) rises 15% a world from World 4.
++    const bonusAmount = fresh.length * Math.round(FORGE_CONFIG.lockBonus * readingPayScale(this.level));
+     this.crystals += bonusAmount;
+     this.shards += bonusAmount;
+     this.wardenCastTimer = Math.max(this.wardenCastTimer, 0.85);
+@@ -1976,6 +1983,11 @@ export class BattleEngine {
+   // S-152: is this creature in the air right now? Use this at EVERY place that asks whether a creature flies
+   // (aim, splash, traps, golems), never CREATURES[type].flying, so a creature that lands is treated as landed.
+   // S-152B: the Frostfang Wyrm is on the ground during a swoop and after its wing is torn.
++  // S-163: the level's world number (World 4 rules switch on from 4).
++  private worldNum(): number {
++    return Number(String(this.level.worldId).replace('w', '')) || 1;
++  }
++
+   private isFlying(cr: CreatureRuntime): boolean {
+     return !!CREATURES[cr.type].flying && !cr.landed && !((cr.swoopTimer || 0) > 0);
+   }
+@@ -3000,6 +3012,25 @@ export class BattleEngine {
+       if (cr.freezeImmuneTimer > 0) {
+         cr.freezeImmuneTimer = Math.max(0, cr.freezeImmuneTimer - dt);
+       }
++      // S-163: Harpoon pin timers (a landed or grounded flier drops the pin).
++      if ((cr.pinCd || 0) > 0) cr.pinCd = Math.max(0, (cr.pinCd || 0) - dt);
++      if ((cr.pinTimer || 0) > 0) {
++        cr.pinTimer = this.isFlying(cr) ? Math.max(0, (cr.pinTimer || 0) - dt) : 0;
++        if (cr.pinTimer > 0 && cr.pinBy && !this.isCalmMotion()) {
++          // S-163 look: AI Studio may restyle (the harpoon line holding the flier)
++          this.lightningArcs.push({
++            points: [
++              { x: cr.pinBy.pad.x, y: cr.pinBy.pad.y - 58 },
++              { x: cr.x, y: cr.y - 34 },
++            ],
++            color: '#d6b98c',
++            coreColor: '#f5e6c8',
++            width: 2.2,
++            age: 0,
++            life: 0.05,
++          });
++        }
++      }
+       if (cr.resistTextCd > 0) {
+         cr.resistTextCd = Math.max(0, cr.resistTextCd - dt);
+       }
+@@ -3250,7 +3281,8 @@ export class BattleEngine {
+       const prevX = cr.x;
+       const prevY = cr.y;
+       const dashMult = cr.dashTimer > 0 ? 1.85 : 1;
+-      cr.s += cr.speed * cr.slowMult * dashMult * pathUnitFactor * dt;
++      // S-163: a pinned flier holds still.
++      if (!((cr.pinTimer || 0) > 0)) cr.s += cr.speed * cr.slowMult * dashMult * pathUnitFactor * dt;
+ 
+       if (cr.s >= 1) {
+         cr.alive = false;
+@@ -3720,6 +3752,8 @@ export class BattleEngine {
+                 damageType: 'electric',
+                 source: def.type,
+                 sourceDef: def,
++                // S-163: World 4 rule. The Overcharge Beam punches through armor from World 4 on.
++                armorPierce: this.worldNum() >= 4,
+               });
+               sound.sfx('zap', 60);
+             } else {
+@@ -3815,6 +3849,90 @@ export class BattleEngine {
+             }
+           }
+         }
++      } else if (def.type === 'harpoon') {
++        // S-163 Harpoon Gun: one spear (Chain Harpoon: up to 3 in a line). Fliers in range come first, then the
++        // usual target order. A flier takes airBonus times the damage, and a hit pins a flier (not a boss) for
++        // HARPOON_RULES.pinSeconds, once every pinCooldown seconds per creature. Arrow damage; Anchor Harpoon pierces
++        // armor. The Balance Lab fights the same way (behavior 'rail' plus the pin).
++        def.cd -= dt * rateBoost;
++        if (def.cd <= 0) {
++          const rangePx = (st.range || 10.5) * this.RANGE_UNIT_PX;
++          const sorted = this.sortTargetsByPriority(
++            this.creatures.filter(
++              (cr) =>
++                cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++            ),
++            def.targetMode,
++            true
++          );
++          const inRange = [...sorted.filter((cr) => this.isFlying(cr)), ...sorted.filter((cr) => !this.isFlying(cr))];
++          const primary = inRange[0] || null;
++          if (primary) {
++            def.cd = 1 / (st.rate || 0.9);
++            def.recoil = 0.6;
++            def.facingLeft = primary.x < def.pad.x;
++            const muzzleX = def.pad.x + (def.facingLeft ? -24 : 24);
++            const muzzleY = def.pad.y - 58;
++            const ty = primary.y - (this.isFlying(primary) ? 34 : 24);
++            const dx = primary.x - muzzleX;
++            const dy = ty - muzzleY;
++            const dist = Math.max(1, Math.hypot(dx, dy));
++            const ux = dx / dist;
++            const uy = dy / dist;
++            const pierceMax = st.pierceCount || 1;
++            const hitTargets: CreatureRuntime[] = [primary];
++            if (pierceMax > 1) {
++              const lineLen = Math.min(rangePx * 1.15, dist + 240);
++              const extras: Array<{ cr: CreatureRuntime; proj: number }> = [];
++              for (const cand of this.creatures) {
++                if (!cand.alive || cand === primary) continue;
++                const cy = cand.y - (this.isFlying(cand) ? 34 : 24);
++                const rx = cand.x - muzzleX;
++                const ry = cy - muzzleY;
++                const proj = rx * ux + ry * uy;
++                if (proj < 16 || proj > lineLen) continue;
++                if (Math.abs(rx * -uy + ry * ux) <= 38) extras.push({ cr: cand, proj });
++              }
++              extras.sort((a, b) => a.proj - b.proj);
++              for (const ex of extras) {
++                if (hitTargets.length >= pierceMax) break;
++                hitTargets.push(ex.cr);
++              }
++            }
++            // S-163 look: AI Studio may restyle (the spear and its line)
++            this.lightningArcs.push({
++              points: [
++                { x: muzzleX, y: muzzleY },
++                { x: primary.x, y: ty },
++              ],
++              color: '#d6b98c',
++              coreColor: '#f8fafc',
++              width: def.spec === 'b' ? 4.6 : 3.4,
++              age: 0,
++              life: 0.22,
++            });
++            const baseDmg = st.dmg || 15.9;
++            const airBonus = DEFENDERS.harpoon.airBonus || 1;
++            hitTargets.forEach((cr, idx) => {
++              const flying = this.isFlying(cr);
++              const hitDmg = (idx === 0 ? baseDmg : Math.round(baseDmg * 0.85)) * (flying ? airBonus : 1);
++              this.damageCreature(cr, hitDmg, {
++                armorPierce: Boolean(st.armorPierce),
++                damageType: 'arrow',
++                source: def.type,
++                sourceDef: def,
++              });
++              if (cr.alive && flying && !CREATURES[cr.type].isBoss && !((cr.pinCd || 0) > 0)) {
++                cr.pinTimer = HARPOON_RULES.pinSeconds;
++                cr.pinCd = HARPOON_RULES.pinCooldown;
++                cr.pinBy = def;
++                this.recordSupportEffect(cr, def.type, def);
++              }
++              this.spawnBurst(cr.x, cr.y - (flying ? 34 : 24), '#e7d3a8', 6);
++            });
++            sound.sfx('arrow', 50);
++          }
++        }
+       } else if (def.type === 'rail') {
+         def.cd -= dt * rateBoost;
+         if (def.cd <= 0) {
+@@ -5220,7 +5338,7 @@ export class BattleEngine {
+         const targetH =
+           this.buildSel === 'archer' || this.buildSel === 'lens'
+             ? 106
+-            : this.buildSel === 'rail'
++            : this.buildSel === 'rail' || this.buildSel === 'harpoon'
+             ? 104
+             : this.buildSel === 'tesla'
+             ? 108
+@@ -5606,7 +5724,7 @@ export class BattleEngine {
+     const targetH =
+       def.type === 'archer' || def.type === 'lens'
+         ? 106
+-        : def.type === 'rail'
++        : def.type === 'rail' || def.type === 'harpoon'
+         ? 104
+         : def.type === 'tesla'
+         ? 108
+@@ -5939,6 +6057,10 @@ export class BattleEngine {
+         ? 74
+         : cr.type === 'stormhawk'
+         ? 60
++        : cr.type === 'reefcrab'
++        ? 98
++        : cr.type === 'gullswarm'
++        ? 64
+         : 58;
+ 
+     const drawW = sprite
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index d18d6b9..c07d13b 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -15,6 +15,7 @@ export type SpriteKey =
+   | 'lens'
+   | 'flak'
+   | 'flame'
++  | 'harpoon'
+   | 'thornback'
+   | 'wisp'
+   | 'bramble'
+@@ -38,6 +39,8 @@ export type SpriteKey =
+   | 'icegargoyle'
+   | 'frostwitch'
+   | 'frostwyrm'
++  | 'reefcrab'
++  | 'gullswarm'
+   | 'warden';
+ 
+ export interface SpriteAsset {
+@@ -91,6 +94,7 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   lens: '/src/assets/images/sprite_sentinel_lens_1796656766483.jpg',
+   flak: '/src/assets/images/sprite_flak_cannon_1796658262190.jpg',
+   flame: '/src/assets/images/sprite_flamethrower_1796667916928.jpg',
++  harpoon: '/src/assets/images/sprite_harpoon_gun_1796921119202.jpg',
+   thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+   wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+   bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',
+@@ -114,6 +118,8 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   icegargoyle: '/src/assets/images/sprite_ice_gargoyle_1796658468606.jpg',
+   frostwitch: '/src/assets/images/sprite_frost_witch_1796668130445.jpg',
+   frostwyrm: '/src/assets/images/sprite_frostfang_wyrm_boss_1796913510250.jpg',
++  reefcrab: '/src/assets/images/sprite_reef_crab_1796921121809.jpg',
++  gullswarm: '/src/assets/images/sprite_gull_swarm_1796921123206.jpg',
+   warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+ };
+ 

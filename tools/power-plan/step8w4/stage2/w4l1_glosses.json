@@ -1,0 +1,243 @@
+{
+ "see": {
+  "es": "ver",
+  "en": "To notice something with your eyes."
+ },
+ "need": {
+  "es": "necesitar",
+  "en": "To have to have something."
+ },
+ "feel": {
+  "es": "sentir",
+  "en": "To sense something by touch, or to have an emotion."
+ },
+ "keep": {
+  "es": "guardar o mantener",
+  "en": "To hold on to something and not let it go."
+ },
+ "free": {
+  "es": "libre o gratis",
+  "en": "Not locked up, or costing no money."
+ },
+ "three": {
+  "es": "tres",
+  "en": "The number after two."
+ },
+ "tree": {
+  "es": "árbol",
+  "en": "A tall plant with a wooden trunk, branches and leaves."
+ },
+ "green": {
+  "es": "verde",
+  "en": "The color of grass and leaves."
+ },
+ "deep": {
+  "es": "profundo",
+  "en": "Going far down from the top."
+ },
+ "sleep": {
+  "es": "dormir",
+  "en": "To rest with your eyes closed."
+ },
+ "speed": {
+  "es": "velocidad",
+  "en": "How fast something moves."
+ },
+ "street": {
+  "es": "calle",
+  "en": "A road in a town with buildings along it."
+ },
+ "steel": {
+  "es": "acero",
+  "en": "A very strong, hard metal."
+ },
+ "wheel": {
+  "es": "rueda",
+  "en": "A round part that turns so something can roll."
+ },
+ "sweep": {
+  "es": "barrer",
+  "en": "To clean a floor with a broom."
+ },
+ "each": {
+  "es": "cada",
+  "en": "Every one, taken one at a time."
+ },
+ "team": {
+  "es": "equipo",
+  "en": "A group that works or plays together."
+ },
+ "please": {
+  "es": "por favor",
+  "en": "A polite word you use when you ask for something."
+ },
+ "east": {
+  "es": "este (el punto cardinal)",
+  "en": "The direction where the sun comes up."
+ },
+ "eat": {
+  "es": "comer",
+  "en": "To put food in your mouth and swallow it."
+ },
+ "sea": {
+  "es": "mar",
+  "en": "A large body of salt water."
+ },
+ "speak": {
+  "es": "hablar",
+  "en": "To say words out loud."
+ },
+ "clean": {
+  "es": "limpio o limpiar",
+  "en": "Not dirty, or to make something not dirty."
+ },
+ "reach": {
+  "es": "alcanzar",
+  "en": "To stretch out your arm to touch or get something."
+ },
+ "dream": {
+  "es": "sueño o soñar",
+  "en": "Pictures and stories in your mind while you sleep, or a hope."
+ },
+ "heat": {
+  "es": "calor",
+  "en": "Warmth, or to make something hot."
+ },
+ "seat": {
+  "es": "asiento",
+  "en": "A place to sit."
+ },
+ "steam": {
+  "es": "vapor",
+  "en": "The hot cloud that rises from boiling water."
+ },
+ "teach": {
+  "es": "enseñar",
+  "en": "To help someone learn."
+ },
+ "least": {
+  "es": "lo menos",
+  "en": "The smallest amount."
+ },
+ "wait": {
+  "es": "esperar",
+  "en": "To stay until something happens."
+ },
+ "main": {
+  "es": "principal",
+  "en": "The most important one."
+ },
+ "paid": {
+  "es": "pagó o pagado",
+  "en": "Gave money for something."
+ },
+ "pain": {
+  "es": "dolor",
+  "en": "The hurt you feel when you are injured or sick."
+ },
+ "train": {
+  "es": "tren o entrenar",
+  "en": "A line of cars that runs on tracks, or to practice hard.",
+  "c": true
+ },
+ "claim": {
+  "es": "reclamar",
+  "en": "To say something is true, or to say something is yours."
+ },
+ "brain": {
+  "es": "cerebro",
+  "en": "The part inside your head that thinks."
+ },
+ "chain": {
+  "es": "cadena",
+  "en": "A row of metal rings joined together."
+ },
+ "rain": {
+  "es": "lluvia",
+  "en": "Water that falls from clouds."
+ },
+ "paint": {
+  "es": "pintura o pintar",
+  "en": "Colored liquid you brush on, or to use it."
+ },
+ "trail": {
+  "es": "sendero",
+  "en": "A path through woods or open land."
+ },
+ "plain": {
+  "es": "sencillo o llanura",
+  "en": "Simple, with nothing extra."
+ },
+ "sail": {
+  "es": "vela o navegar",
+  "en": "A large cloth that catches wind to move a boat."
+ },
+ "grain": {
+  "es": "grano",
+  "en": "A small hard seed, like wheat or rice."
+ },
+ "faith": {
+  "es": "fe",
+  "en": "Strong trust or belief in someone or something."
+ },
+ "way": {
+  "es": "camino o manera",
+  "en": "A path or a method for doing something."
+ },
+ "may": {
+  "es": "poder (quizás)",
+  "en": "Might, or is allowed to."
+ },
+ "day": {
+  "es": "día",
+  "en": "The time when it is light outside."
+ },
+ "say": {
+  "es": "decir",
+  "en": "To speak words."
+ },
+ "play": {
+  "es": "jugar",
+  "en": "To have fun with a game or a sport."
+ },
+ "pay": {
+  "es": "pagar",
+  "en": "To give money for something."
+ },
+ "stay": {
+  "es": "quedarse",
+  "en": "To remain in one place."
+ },
+ "gray": {
+  "es": "gris",
+  "en": "The color between black and white."
+ },
+ "bay": {
+  "es": "bahía",
+  "en": "Part of the sea that curves into the land."
+ },
+ "clay": {
+  "es": "arcilla o barro",
+  "en": "Soft wet earth you can shape and bake."
+ },
+ "spray": {
+  "es": "rociar",
+  "en": "Tiny drops of water flying through the air, or to make them."
+ },
+ "tray": {
+  "es": "bandeja",
+  "en": "A flat board with low edges for carrying things."
+ },
+ "stray": {
+  "es": "perdido o callejero",
+  "en": "Lost and wandering, with no home."
+ },
+ "sway": {
+  "es": "balancearse",
+  "en": "To move slowly from side to side."
+ },
+ "ray": {
+  "es": "rayo",
+  "en": "A thin line of light."
+ }
+}

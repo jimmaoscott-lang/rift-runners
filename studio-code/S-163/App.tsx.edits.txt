@@ -1,0 +1,72 @@
+EDITS FOR src/App.tsx  (3 edits)
+Written and tested by Claude on Studio commit e11ea87 plus S-159, S-160, S-161 (and any S-162 map). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 59) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  BattleOrderRun,
+  newBattleOrderRun,
+  nextBattleOrder,
+} from './data/battleOrders';
+import { getRiftSeal } from './data/riftSeal';
+import { CutscenePlayer } from './components/CutscenePlayer';
+----- REPLACE it with this exact text -----
+  BattleOrderRun,
+  newBattleOrderRun,
+  nextBattleOrder,
+  readingPayScale,
+} from './data/battleOrders';
+import { getRiftSeal } from './data/riftSeal';
+import { CutscenePlayer } from './components/CutscenePlayer';
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 1257; inside: function makeInitialSnapshot() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+  }, []);
+
+  const flashLockBonus = useCallback((patterns: PatternKey[]) => {
+    if (patterns.length === 0) return;
+    window.clearTimeout(lockFlashTimerRef.current);
+    setLockBonusFlash({
+      patterns,
+      amount: patterns.length * FORGE_CONFIG.lockBonus,
+    });
+    lockFlashTimerRef.current = window.setTimeout(() => setLockBonusFlash(null), 2600);
+  }, []);
+----- REPLACE it with this exact text -----
+    }
+  }, []);
+
+  // S-163: payScale = the level's reading pay scale (World 4 rule), so the flash shows what the engine pays.
+  const flashLockBonus = useCallback((patterns: PatternKey[], payScale = 1) => {
+    if (patterns.length === 0) return;
+    window.clearTimeout(lockFlashTimerRef.current);
+    setLockBonusFlash({
+      patterns,
+      amount: patterns.length * Math.round(FORGE_CONFIG.lockBonus * payScale),
+    });
+    lockFlashTimerRef.current = window.setTimeout(() => setLockBonusFlash(null), 2600);
+  }, []);
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 1420; inside: function makeInitialSnapshot() =====
+----- FIND this exact text (it appears once; keep every space) -----
+      progressRef.current = next;
+      setProgress(next);
+      if (newlyLocked.length > 0) {
+        flashLockBonus(newlyLocked.map((lk) => lk.vowel));
+      }
+      engineRef.current?.onWordRead(
+        nextLocks.every((l) => l.done),
+----- REPLACE it with this exact text -----
+      progressRef.current = next;
+      setProgress(next);
+      if (newlyLocked.length > 0) {
+        flashLockBonus(newlyLocked.map((lk) => lk.vowel), readingPayScale(activeLevel));
+      }
+      engineRef.current?.onWordRead(
+        nextLocks.every((l) => l.done),
+----- END EDIT -----

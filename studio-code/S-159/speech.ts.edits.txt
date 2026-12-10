@@ -1,0 +1,109 @@
+EDITS FOR src/lib/speech.ts  (5 edits)
+Written and tested by Claude on Studio commit e11ea87. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 480; inside: const DEFAULT_PATTERN_FLOOR: Record<string, { base: number; min: number; forbidd) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  sc: { base: 42, min: 26, forbiddenSwaps: [] },
+  fl: { base: 42, min: 26, forbiddenSwaps: [] },
+  tw: { base: 42, min: 26, forbiddenSwaps: [] },
+};
+
+export function calibratePatternFromSamples(
+----- REPLACE it with this exact text -----
+  sc: { base: 42, min: 26, forbiddenSwaps: [] },
+  fl: { base: 42, min: 26, forbiddenSwaps: [] },
+  tw: { base: 42, min: 26, forbiddenSwaps: [] },
+  // S-159: vowel teams. ee and ea want long e (i); ai and ay want long a (eI).
+  ee: { base: 52, min: 28, forbiddenSwaps: ['ɪ', 'ɛ', 'eɪ', 'æ', 'aɪ'] },
+  ea: { base: 52, min: 28, forbiddenSwaps: ['ɪ', 'ɛ', 'eɪ', 'æ', 'aɪ'] },
+  ai: { base: 52, min: 28, forbiddenSwaps: ['æ', 'ɛ', 'ɪ', 'i', 'aɪ'] },
+  ay: { base: 52, min: 28, forbiddenSwaps: ['æ', 'ɛ', 'ɪ', 'i', 'aɪ'] },
+};
+
+export function calibratePatternFromSamples(
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 621; inside: export function inferWordPatterns(target: string, explicitPattern?: string): str) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const endBlendMatch = /(nd|mp|nt|nk|ft|lt|lp|xt)$/.exec(t);
+  if (endBlendMatch) keys.add(endBlendMatch[1]);
+  if (t.endsWith('sk')) keys.add('sk_end');
+  if (/[aeiou]st$/.test(t)) keys.add('st_end');
+  const vceMatch = /^[bcdfghjklmnpqrstvwxyz]*([aeiou])[bcdfghjklmnpqstvxz]e$/.exec(t);
+  if (vceMatch && vceMatch[1]) {
+----- REPLACE it with this exact text -----
+  const endBlendMatch = /(nd|mp|nt|nk|ft|lt|lp|xt)$/.exec(t);
+  if (endBlendMatch) keys.add(endBlendMatch[1]);
+  if (t.endsWith('sk')) keys.add('sk_end');
+  // S-159: vowel teams (only words with no other vowel team; ea is long e here, ay only at the end).
+  if (t.includes('ee')) keys.add('ee');
+  if (t.includes('ea')) keys.add('ea');
+  if (t.includes('ai')) keys.add('ai');
+  if (t.endsWith('ay')) keys.add('ay');
+  if (/[aeiou]st$/.test(t)) keys.add('st_end');
+  const vceMatch = /^[bcdfghjklmnpqrstvwxyz]*([aeiou])[bcdfghjklmnpqstvxz]e$/.exec(t);
+  if (vceMatch && vceMatch[1]) {
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 699; inside: const CONS_PLAIN: Record<string, string> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+};
+const SHORT: Record<string, string> = { a: 'æ', e: 'ɛ', i: 'ɪ', o: 'ɑ', u: 'ʌ' };
+const LONG_VCE: Record<string, string> = { a: 'eɪ', e: 'i', i: 'aɪ', o: 'oʊ', u: 'u' };
+
+function shortVowel(w: string): string | null {
+  const s = String(w || '').toLowerCase();
+----- REPLACE it with this exact text -----
+};
+const SHORT: Record<string, string> = { a: 'æ', e: 'ɛ', i: 'ɪ', o: 'ɑ', u: 'ʌ' };
+const LONG_VCE: Record<string, string> = { a: 'eɪ', e: 'i', i: 'aɪ', o: 'oʊ', u: 'u' };
+// S-159: the vowel a vowel team word wants. Set only by the word's own pattern (ee, ea, ai, ay).
+const VOWEL_TEAM_WANT: Record<string, string> = { ee: 'i', ea: 'i', ai: 'eɪ', ay: 'eɪ' };
+
+function shortVowel(w: string): string | null {
+  const s = String(w || '').toLowerCase();
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 810; inside: export function scoreAzureWord() =====
+----- FIND this exact text (it appears once; keep every space) -----
+      : Boolean(activeProfile) || inferredPatterns.some((k) => getMicGraceStore().has(k));
+
+  const profileForVowel =
+    activeProfile && ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e', 'e_e', 'long_closed'].includes(activeProfile.pattern)
+      ? activeProfile
+      : null;
+
+----- REPLACE it with this exact text -----
+      : Boolean(activeProfile) || inferredPatterns.some((k) => getMicGraceStore().has(k));
+
+  const profileForVowel =
+    activeProfile && ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e', 'e_e', 'long_closed', 'ee', 'ea', 'ai', 'ay'].includes(activeProfile.pattern)
+      ? activeProfile
+      : null;
+
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 850; inside: export function scoreAzureWord() =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  const v = ph[vi];
+  const nasal = Boolean(ph[vi + 1] && NASAL.includes(ph[vi + 1].p));
+  const want = explicitKey === 'long_closed' ? (/[aeiou]/.exec(String(target).toLowerCase())?.[0] === 'i' ? 'aɪ' : 'oʊ') : shortVowel(target) || v.p;
+  const offGuess = want !== v.p;
+
+  let ok = (SAME[want] || [want]).slice();
+----- REPLACE it with this exact text -----
+
+  const v = ph[vi];
+  const nasal = Boolean(ph[vi + 1] && NASAL.includes(ph[vi + 1].p));
+  const want =
+    explicitKey === 'long_closed'
+      ? (/[aeiou]/.exec(String(target).toLowerCase())?.[0] === 'i' ? 'aɪ' : 'oʊ')
+      : VOWEL_TEAM_WANT[explicitKey] || shortVowel(target) || v.p;
+  const offGuess = want !== v.p;
+
+  let ok = (SAME[want] || [want]).slice();
+----- END EDIT -----

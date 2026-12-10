@@ -94,7 +94,7 @@ Targets are Stormspire Keep's measured scores on the same code (the ramp has one
 | Good plan win / Anchor | 100 / 100 | 100 / 99 | 80 to 90 / 45 to 62 | 100 / 45 to 69 |
 | Best plan win / Anchor | 100 / 100 | 100 / 100 | 100 / 91 to 100 | 100 / 99 to 100 |
 
-Hard and Expert sit between runs at 0.26 and 0.27. Health is lower than the Power Plan's starting numbers, most on Easy and Normal, because the mix score counts random plans and random plans here skip air defense. Two things to watch:
+**Stage 2 rebase (Dec 10):** on the Lab after the Studio's Dec 10 fix (bc558cd), Expert at 0.265 scored 0.46; the draft is now Expert 0.25 (mix 0.84, random 5%, good 100/59, best 100/100). Easy, Normal and Hard hold. Hard and Expert sit between runs at 0.26 and 0.27. Health is lower than the Power Plan's starting numbers, most on Easy and Normal, because the mix score counts random plans and random plans here skip air defense. Two things to watch:
 - **Easy random plans win only 46%** even at 0.11: a student who builds nothing for fliers loses to the gulls. Good plans win every time. Check in play before changing.
 - **Normal leans on the Rail:** 75 to 86% of best-plan damage. Hard and Expert do not (23 to 42%). Rule 3 is not checked on Normal.
 

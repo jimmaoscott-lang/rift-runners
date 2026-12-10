@@ -1,0 +1,247 @@
+EDITS FOR src/data/level1.ts  (9 edits)
+Written and tested by Claude on Studio commit e11ea87 plus S-159, S-160, S-161 (and any S-162 map). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 9 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 9 (near line 123; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'foam'
+  | 'lens'
+  | 'flak'
+  | 'flame';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'foam'
+  | 'lens'
+  | 'flak'
+  | 'flame'
+  | 'harpoon';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 9 (near line 142; inside: export interface DefenderDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  airOnly?: boolean;
+  // S-152: Flamethrower. groundOnly: aims at and damages creatures on the ground only (its splash too).
+  groundOnly?: boolean;
+  behavior?: DefenderType;
+  damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+  levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+----- REPLACE it with this exact text -----
+  airOnly?: boolean;
+  // S-152: Flamethrower. groundOnly: aims at and damages creatures on the ground only (its splash too).
+  groundOnly?: boolean;
+  // S-163: Harpoon Gun. Damage times airBonus against a creature in the air (the Balance Lab reads it too).
+  airBonus?: number;
+  behavior?: DefenderType;
+  damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+  levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+----- END EDIT -----
+
+===== EDIT 3 of 9 (near line 174; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'stormhawk'
+  | 'icegargoyle'
+  | 'frostwitch'
+  | 'frostwyrm';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'stormhawk'
+  | 'icegargoyle'
+  | 'frostwitch'
+  | 'frostwyrm'
+  | 'reefcrab'
+  | 'gullswarm';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 4 of 9 (near line 1328; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      a: {
+        id: 'a',
+        name: 'Firestorm',
+        desc: 'A wider fire that keeps burning. Opens in World 4.',
+        cost: 185,
+        stats: { dmg: 25.8, range: 4.6, rate: 3.0, splash: 2.8, burnDps: 17.1 },
+      },
+----- REPLACE it with this exact text -----
+      a: {
+        id: 'a',
+        name: 'Firestorm',
+        desc: 'A wider blast of fire that hits harder.',
+        cost: 185,
+        stats: { dmg: 25.8, range: 4.6, rate: 3.0, splash: 2.8, burnDps: 17.1 },
+      },
+----- END EDIT -----
+
+===== EDIT 5 of 9 (near line 1341; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-152B (Claude, W3-L6 brief): the Frost Witch's ward and the Frostfang Wyrm's three rules. The game engine and
+// the Balance Lab both read these, so they agree. Do not change without Claude.
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-163: Harpoon Gun (World 4). Numbers from the Balance Lab's planned data (Power Plan, locked Dec 9).
+  // Its job (W4-L1 brief, Mr. Scott Dec 10): it aims at fliers first, hits fliers 1.6 times as hard, and a hit pins a
+  // flier (not a boss) in place (HARPOON_RULES). Anchor Harpoon pierces armor. Chain Harpoon opens in World 5.
+  // Do not change without Claude.
+  harpoon: {
+    id: 'harpoon',
+    name: 'Harpoon Gun',
+    shortName: 'Harpoon',
+    desc: 'Long range. Spears fliers first and pins them in place for a moment.',
+    kind: 'tower',
+    cost: 130,
+    up: [90, 135],
+    behavior: 'rail',
+    damageType: 'arrow',
+    airBonus: 1.6,
+    levels: [
+      { dmg: 15.9, range: 10.5, rate: 0.9 },
+      { dmg: 22.9, range: 10.5, rate: 0.9 },
+      { dmg: 31.9, range: 10.5, rate: 0.9 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Chain Harpoon',
+        desc: 'Hits up to 3 in a line.',
+        cost: 195,
+        stats: { dmg: 36.2, range: 11.0, rate: 0.9, pierceCount: 3 },
+      },
+      b: {
+        id: 'b',
+        name: 'Anchor Harpoon',
+        desc: 'A heavy harpoon that punches through armor.',
+        cost: 195,
+        stats: { dmg: 60.8, range: 11.0, rate: 0.72, armorPierce: true },
+      },
+    },
+  },
+};
+
+// S-163 (Claude, W4-L1 brief, Mr. Scott Dec 10): the Harpoon Gun's pin. A Harpoon hit holds a flier (never a boss) in
+// place for pinSeconds; the same creature can be pinned again pinCooldown seconds after the pin starts. The game
+// engine and the Balance Lab both read these. Do not change without Claude.
+export const HARPOON_RULES = {
+  pinSeconds: 1.5,
+  pinCooldown: 4,
+} as const;
+
+// S-152B (Claude, W3-L6 brief): the Frost Witch's ward and the Frostfang Wyrm's three rules. The game engine and
+// the Balance Lab both read these, so they agree. Do not change without Claude.
+----- END EDIT -----
+
+===== EDIT 6 of 9 (near line 1372; inside: export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+  flak: 'World 4',
+  flame: 'World 4',
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- REPLACE it with this exact text -----
+export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+  flak: 'World 4',
+  flame: 'World 4',
+  harpoon: 'World 5',
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- END EDIT -----
+
+===== EDIT 7 of 9 (near line 1394; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'lens',
+  'flak',
+  'flame',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'lens',
+  'flak',
+  'flame',
+  'harpoon',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 8 of 9 (near line 1685; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    slowResist: 0.6,
+    gravityResist: 0.95,
+    armor: 0.4,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    slowResist: 0.6,
+    gravityResist: 0.95,
+    armor: 0.4,
+  },
+  // S-163: World 4 creatures, the planned numbers (Power Plan, locked Dec 9). Do not change without Claude.
+  reefcrab: {
+    id: 'reefcrab',
+    name: 'Reef Crab',
+    hp: 300,
+    speed: 0.95,
+    anchor: 3,
+    shards: 7,
+    hit: 18,
+    size: 1.2,
+    armor: 0.5,
+    fireResist: 0.3,
+  },
+  gullswarm: {
+    id: 'gullswarm',
+    name: 'Gull Swarm',
+    hp: 40,
+    speed: 2.6,
+    anchor: 1,
+    shards: 1,
+    hit: 10,
+    size: 1.0,
+    flying: true,
+  },
+};
+
+----- END EDIT -----
+
+===== EDIT 9 of 9 (near line 6501; inside: export const W4_LEVEL1: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  nextLevelId: undefined,
+  vowels: ['ee', 'ea', 'ai', 'ay'],
+  runeRate: 0.25,
+  defenders: [...W3_LEVEL6.defenders],
+  lockedSpecs: { ...W3_LEVEL6.lockedSpecs },
+  realWords: W4_L1_REAL_WORDS,
+  runes: W4_L1_RUNES,
+  cutscenes: W4_L1_CUTSCENES,
+----- REPLACE it with this exact text -----
+  nextLevelId: undefined,
+  vowels: ['ee', 'ea', 'ai', 'ay'],
+  runeRate: 0.25,
+  // S-163: the Harpoon Gun joins. World 4 rules: Storm Flak and Firestorm open; Chain Harpoon opens in World 5.
+  defenders: [...W3_LEVEL6.defenders, 'harpoon'],
+  lockedSpecs: { harpoon: 'a' },
+  realWords: W4_L1_REAL_WORDS,
+  runes: W4_L1_RUNES,
+  cutscenes: W4_L1_CUTSCENES,
+----- END EDIT -----

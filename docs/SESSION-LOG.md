@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026: W4-L1 stage 2 prewrite (S-159 to S-164)
+
+Run by Mr. Scott. Studio repo only read (e11ea87; scratch copies only). Opus.
+- Scratch at e11ea87; each prompt applied by a script in `tools/power-plan/step8w4/stage2/` and committed in the scratch; edit files made with `make_edits.py`; the whole chain applied to a clean e11ea87 equals the scratch byte for byte (S-163 and S-164 apply before or after S-162).
+- S-159: word list `tools/studio-tests/w4l1_list.py` (0 flags; speak's choice speck changed to spoke after the classroom-safe check; paint split into p ai n t, so no new sound clips). Team words want their long vowel from the pattern; a rune read with Azure's wrong vowel now misses (passed before). Mic fixtures identical.
+- S-160: keys and choices for the 48 orders (0 flags); 27 order clips.
+- S-161: golden plans identical before and after on all three saved sets.
+- S-162: AI Studio traces; the scratch used the brief's sketched roads as a stand-in (`p162_standin.py`).
+- S-163: brief patches folded in with fixed numbers; Firestorm desc changed (no burn exists anywhere); lock bonus and Forge pay scaled for World 4; Power Plan spot checks: W5-L2 Hard 96/82 to 95/84, planned W4-L1 Expert 96/73 to 100/80.
+- S-164: real level equals the brief's setup on the current Lab; Expert at 0.265 scored 0.46 (target 0.79), 0.25 scores 0.84, so the draft is 0.25. Easy 1.54, Normal 1.23, Hard 0.70.
+- Browser `s161_164_shore.py` 17 of 17 at both sizes. Golden plans unchanged with every prompt in.
+- Not pushed yet: waiting for Mr. Scott's go-ahead (he said no pushes until he says so).
+
 ## December 10, 2026: Test 82, AI Studio's Balance Lab fixes; W4-L1 art check
 
 Run by Mr. Scott. Studio repo only read (bc558cd). Opus.

@@ -1,0 +1,84 @@
+EDITS FOR src/balance/testPlans.ts  (3 edits)
+Written and tested by Claude on Studio commit e11ea87 plus S-159, S-160, S-161 (and any S-162 map). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 69; inside: const SPEC: Record<DefenderType, 'a' | 'b'> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  lens: 'b',
+  flak: 'b',
+  flame: 'b',
+};
+
+const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak'];
+const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'archer'];
+
+const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+  wisp: [],
+----- REPLACE it with this exact text -----
+  lens: 'b',
+  flak: 'b',
+  flame: 'b',
+  harpoon: 'b',
+};
+
+// S-163: the Harpoon Gun joins both lists.
+const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon'];
+const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'archer'];
+
+const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+  wisp: [],
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 98; inside: const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  icegargoyle: ['flak', 'rail'],
+  frostwitch: ['flame', 'ember'],
+  frostwyrm: [],
+};
+
+export const TEST_PLAN_SELECTION_SEEDS: readonly number[] = [5003, 12922, 20841, 28760];
+export const TEST_PLAN_REPORT_SEEDS: readonly number[] = Array.from(
+----- REPLACE it with this exact text -----
+  icegargoyle: ['flak', 'rail'],
+  frostwitch: ['flame', 'ember'],
+  frostwyrm: [],
+  reefcrab: ['acid', 'rail', 'tesla'],
+  gullswarm: ['flak', 'harpoon', 'tesla'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+export function missingIntel(levelId: LevelId): CreatureType[] {
+  const L = LEVELS[levelId];
+  if (!L) return [];
+  const lists = [L.waves, ...Object.values(L.wavesByDifficulty || {})];
+  const seen = new Set<CreatureType>();
+  for (const ws of lists) for (const w of ws || []) for (const g of w.groups) seen.add(g.type);
+  return [...seen].filter((c) => !(c in INTEL));
+}
+
+export const TEST_PLAN_SELECTION_SEEDS: readonly number[] = [5003, 12922, 20841, 28760];
+export const TEST_PLAN_REPORT_SEEDS: readonly number[] = Array.from(
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 739; inside: export function runTestPlans(options: RunTestPlansOptions): {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+    const recomputeAlarms = (includeUnused: boolean): string[] => {
+      const alarms: string[] = [];
+      const checksMap = levelResult.towerChecks || {};
+
+      // 1. Too strong alone: Check 17 wins 6 or more of 8 on Hard or Expert
+----- REPLACE it with this exact text -----
+
+    const recomputeAlarms = (includeUnused: boolean): string[] => {
+      const alarms: string[] = [];
+      // S-163: a creature with no INTEL entry makes the Intel cards and Counter plans skip it.
+      for (const c of missingIntel(levelId)) {
+        alarms.push(`WARNING no Intel entry: ${CREATURES[c]?.name ?? c} (Intel cards plan skips it)`);
+      }
+      const checksMap = levelResult.towerChecks || {};
+
+      // 1. Too strong alone: Check 17 wins 6 or more of 8 on Hard or Expert
+----- END EDIT -----
