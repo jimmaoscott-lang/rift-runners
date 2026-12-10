@@ -1,0 +1,1 @@
+{"levelId":"w3-l6","diff":"easy","bal":0.156,"s":1.672,"random":72,"good":[100,90],"best":[100,100],"share":{"tesla":38,"flame":18,"rail":16,"ember":12,"acid":9,"meteor":3,"golem":2,"flak":1,"archer":1,"gravity":0},"plans":["acid.a ember.a ember.a flak.a golem gravity gravity.a lens tesla.a tesla.a","archer.b flak.b flame.a golem.a lens.b rail.a spike.a tesla.a"]}

@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 77: S-147 synced (Studio c5b1b93, December 10, 2026, Opus)
+
+Synced: one commit, c5b1b93 (BUILD.md, docs/SESSION-LOG.md, src/lib/noiseFloor.ts, src/lib/speech.ts). Lint and build pass.
+
+Result: **S-147 passed every item on its CLAUDE TESTS AFTER list.**
+
+| Check | Result |
+|---|---|
+| Files match studio-code | `noiseFloor.ts` equals studio-code/S-147 byte for byte. 169eaa7's `speech.ts` plus the 6 edits (every FIND found once) equals c5b1b93 byte for byte. BUILD.md has the decision word for word; the Studio SESSION-LOG has the entry. No other file changed. |
+| End-of-speech timing | `s147_endpoint.mts` on the synced code gives the README table exactly (13 of 13 cases): quiet rooms unchanged (1.56 s), TV and loud-room reads 4.22 s to 1.56 s, the first word after the mic opens and a soft reader under the TV keep today's 4.2 s cap. |
+| Tap only and the mic paths | `s121_check.py` 41 of 41 at 1366 x 768 and 41 of 41 at 1093 x 614: Level 1 played by tapping with Tap only on, the mic released when it turns on, the Settings mic tester, old saves. Console clean apart from the speech worker the test computer cannot reach. |
+
+**Ranked problems:** none.
+
+**Headless limits:** no real mic, TV, classroom or Chromebook. Mr. Scott's Done when items 2 and 3 (TV on and off, 5 words each) are the real test of S-147. If he has not checked them yet, they go on his by-hand list.
+
+---
+
 ## Test 76: S-145 synced; The Silver Crown closed (Studio 169eaa7, December 10, 2026, Opus)
 
 Synced: one commit, 169eaa7 (BUILD.md, docs/SESSION-LOG.md, src/data/level1.ts). Lint and build pass.

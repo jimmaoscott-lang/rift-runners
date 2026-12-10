@@ -1,0 +1,60 @@
+EDITS FOR src/App.tsx  (5 edits; logic only. The card a student sees is AI Studio's, see the prompt.)
+Written and tested by Claude on Studio commit c5b1b93. Apply the edits in order. Each FIND text appears exactly once.
+If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 5 (import) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { applyLanguageAnswer, shouldAskLanguage } from './lib/languageQuestion';
+----- REPLACE it with this exact text -----
+import { applyLanguageAnswer, shouldAskLanguage } from './lib/languageQuestion';
+import { ForgeCrystalState, forgeCrystalState, forgeWordPay } from './lib/crystalLimit';
+----- END EDIT -----
+
+===== EDIT 2 of 5 (remember the Forge's crystal state for the pay handler) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const engineRef = useRef<BattleEngine | null>(null);
+----- REPLACE it with this exact text -----
+  const engineRef = useRef<BattleEngine | null>(null);
+  // S-148: crystal limit. Set on every render below; read by handlePayCrystals.
+  const forgeCrystalStateRef = useRef<ForgeCrystalState>('open');
+----- END EDIT -----
+
+===== EDIT 3 of 5 (rule 4: nothing left to buy pays 0 for a word) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const handlePayCrystals = useCallback((amount: number) => {
+    engineRef.current?.grantCrystals(amount);
+  }, []);
+----- REPLACE it with this exact text -----
+  const handlePayCrystals = useCallback((amount: number) => {
+    const pay = forgeWordPay(amount, forgeCrystalStateRef.current);
+    if (pay > 0) engineRef.current?.grantCrystals(pay);
+  }, []);
+----- END EDIT -----
+
+===== EDIT 4 of 5 (work out the state on every render, paused or not) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const visibleDefenders =
+    activeLevel.defenders.length > 6 && quickPickIds.length > 0
+----- REPLACE it with this exact text -----
+  // S-148: 'full' closes the Forge (mic and tap); 'noPay' keeps it open with words paying 0.
+  const forgeCrystal: ForgeCrystalState =
+    state.scene === 'battle'
+      ? forgeCrystalState(snap.crystals, () => engineRef.current?.hasAnythingToBuy() ?? true)
+      : 'open';
+  forgeCrystalStateRef.current = forgeCrystal;
+
+  const visibleDefenders =
+    activeLevel.defenders.length > 6 && quickPickIds.length > 0
+----- END EDIT -----
+
+===== EDIT 5 of 5 (rule 1: the Forge is closed while full, mic and tap both) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  snap.phase === 'victory' ||
+                  activeOrder !== null
+                }
+----- REPLACE it with this exact text -----
+                  snap.phase === 'victory' ||
+                  activeOrder !== null ||
+                  forgeCrystal === 'full'
+                }
+----- END EDIT -----

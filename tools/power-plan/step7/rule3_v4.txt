@@ -1,0 +1,6 @@
+norail hard 0.221 0.029 3 [0, 0] [100, 58] {'flame': 43, 'tesla': 40, 'ember': 5, 'gravity': 3, 'flak': 3, 'acid': 2, 'frost': 1, 'golem': 1, 'archer': 1, 'meteor': 1, 'foam': 1}
+norail expert 0.208 0.113 2 [15, 5] [100, 78] {'tesla': 47, 'flame': 37, 'acid': 3, 'golem': 3, 'ember': 3, 'gravity': 3, 'meteor': 2, 'frost': 1, 'archer': 0, 'foam': 0, 'flak': 0, 'spike': 0}
+noflame hard 0.221 0.822 15 [85, 49] [100, 89] {'tesla': 48, 'ember': 25, 'rail': 17, 'gravity': 3, 'acid': 3, 'golem': 2, 'meteor': 1, 'spike': 1, 'foam': 0, 'archer': 0}
+ctl expert 0.208 0.783 4 [100, 49] [100, 96] {'flame': 38, 'tesla': 37, 'rail': 18, 'golem': 2, 'flak': 2, 'ember': 1, 'meteor': 1, 'gravity': 1, 'frost': 0, 'spike': 0}
+noflame expert 0.208 0.781 16 [75, 49] [100, 95] {'tesla': 36, 'ember': 31, 'rail': 14, 'acid': 5, 'golem': 4, 'gravity': 4, 'spike': 3, 'archer': 2, 'meteor': 1}
+ctl hard 0.221 0.865 4 [100, 65] [100, 86] {'rail': 53, 'tesla': 23, 'flame': 16, 'ember': 3, 'gravity': 2, 'golem': 1, 'meteor': 1, 'spike': 0}

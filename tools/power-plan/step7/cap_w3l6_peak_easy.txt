@@ -1,0 +1,1 @@
+{"levelId":"w3-l6","diff":"easy","acc":0.4,"start":520,"best":587,"good":587,"randMedian":587,"rand95":604,"randMax":629,"over1000":0,"n":200,"capHitPlans":0,"bestWin":1}

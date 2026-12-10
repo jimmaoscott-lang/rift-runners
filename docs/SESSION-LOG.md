@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026 (Opus): Test 77 (S-147 passed), crystal limit S-148, Stormspire Keep brief
+
+Run by Mr. Scott. Studio repo only read (c5b1b93, scratch copies only).
+- S-147: noiseFloor.ts and speech.ts equal studio-code byte for byte; `s147_endpoint.mts` matches the README table 13 of 13; `s121_check.py` 41 of 41 at both sizes; lint and build pass.
+- Mr. Scott's new decision mid-session: crystal limit of 1,000 (rules in AI-STUDIO.md and studio-code/S-148/README.md). Lab peak check on all 16 levels and 4 difficulties (`tools/power-plan/step7/peak.mts`, `peak_all.sh`): Normal, Hard, Expert never reach 1,000 (highest 863; levels starting at 440 top out at 732). Easy: best plans pass 1,000 on W1-L1, W1-L2, W1-L3, W3-L4 late in the level from kills and wave bonuses; with the limit on, no plan was ever stopped from reading and every Lab number is identical. S-148 prewritten: crystalLimit.ts, 5 App edits, 1 engine edit (cached buy check), 4 Lab edits; 9 of 9 unit checks, `s148_limit.py` 24 of 24 at both sizes.
+- Stormspire Keep brief (docs/BRIEF-W3-L6.md, tools in tools/power-plan/step7/): K5 map; Lab versions of Frost Ward, fire melting it, Frost Breath with swoop, torn wing, Witch calls and a final-wave-only boss (`patch_sim.py`). The planned 2,200 flying boss could not be tuned and made the Rail a must-have (Hard 0 vs 100 without it); with the boss removed there was no gap, so the boss was the cause. Landing at 3/4 health plus the swoop fixed it. Flier share cut from about 49% to 16% after random plans kept losing to flocks. Draft health Easy 0.156, Normal 0.30, Hard 0.247, Expert 0.22; 8-seed rule 3 with the limit on: Flamethrower gap 0, Rail gap 10 on Hard, Expert passes. Seal text "at the gate"; order bank 47; 0 flags; 10 new clips.
+- Scratch bot.ts used for `diag_random.mts` and `peak.mts` adds `randomPlansEvaluated` to runBalanceBot's return (sed on the line `evaluatedCount: allEvaluated.length,`).
+- Next: Mr. Scott runs S-148 and answers three questions; Sonnet tests S-148 and prewrites S-149 to S-154.
+
+---
+
 ## December 10, 2026 (Opus): Test 76, S-145 synced; The Silver Crown closed
 
 Run by Mr. Scott. Studio repo only read (169eaa7, scratch copies only).

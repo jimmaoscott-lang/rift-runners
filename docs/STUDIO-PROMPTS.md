@@ -23,9 +23,56 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-148: Crystal limit: the Forge closes at 1,000 crystals
+
+Status: ready (Dec 10). Run this before the Stormspire Keep prompts (S-149 and up).
+Prewritten code: yes (tested on Studio c5b1b93; folder studio-code/S-148/)
+Goes with: Mr. Scott's decision (Dec 10); Test 77
+
+Why: A student can pause before Wave 1 and read without limit. Paused reading pays crystals, fills locks (+100 each) and charges hero powers. The limit stops a stockpile. The Balance Lab shows no Normal, Hard or Expert player reaches 1,000 on any level (highest 863), so the limit changes no level's balance.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-148: crystal limit. When a student holds 1,000 crystals or more, the Rune Forge closes until they spend. Do only this task.
+
+Mr. Scott's rules:
+1. At 1,000 crystals or more the whole Rune Forge closes, mic and tap both, and reopens as soon as the student drops below 1,000.
+2. In the Forge's place show a large message, tappable to hear: "Crystals full! Build or upgrade to earn more."
+3. Rewards always pay in full. A lock bonus at 950 lands at 1,050. Never clamp crystals.
+4. If nothing is left to buy, the Forge stays open and words pay no crystals, so locks can still fill and the Final Wave can still come.
+5. The same rule paused or unpaused.
+
+Files to change: src/lib/crystalLimit.ts (new), src/App.tsx, src/game/CanvasBattleEngine.ts, src/balance/sim.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: speech checking, voice fits, Spanish help, the tap check, Tap only mode, words, runes, audio, battle orders, save data, the teacher lock, levels, waves, balance numbers, kill pay.
+
+1. Copy studio-code/S-148/crystalLimit.ts from jimmaoscott-lang/rift-runners (main branch) into src/lib/crystalLimit.ts exactly.
+2. Apply studio-code/S-148/App.tsx.edits.txt (5 edits), CanvasBattleEngine.ts.edits.txt (1 edit) and sim.ts.edits.txt (4 edits), in order. Copy exactly. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+3. Build the card (yours to design). In App.tsx the Forge's state is the variable forgeCrystal ('open', 'full' or 'noPay').
+   - When forgeCrystal is 'full': cover the whole Rune Forge panel with a card. Keep RuneForgePanel mounted underneath (do not unmount it or change its key), so the student's current word and streak are still there when the Forge reopens. The card shows CRYSTALS_FULL_MESSAGE from crystalLimit.ts in Lexend, at least 22 px, high contrast, centered in the panel, with a speaker icon. Tapping the card or the icon speaks the message (use sound.speakNarration, the same helper the kill crystal tip uses; no new audio file). With Spanish captions on, show CRYSTALS_FULL_MESSAGE_ES under it in smaller text. No timer, no countdown. The card must fit inside the Forge panel at 1366 x 768 and at 1093 x 614.
+   - When forgeCrystal is 'noPay': the Forge works as normal. Show NOTHING_TO_BUY_LINE (and NOTHING_TO_BUY_LINE_ES with Spanish captions on) as one small line at the top of the Forge panel.
+   - When forgeCrystal is 'open': nothing changes.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-148: crystal limit. At 1,000 crystals the Rune Forge closes (mic and tap) and shows 'Crystals full! Build or upgrade to earn more.' until the student spends below 1,000. Rewards pay in full; with nothing left to buy, the Forge stays open and words pay 0. Same paused or not. The Balance Lab follows it. Code from studio-code/S-148." Add to Mr. Scott's decisions in BUILD.md: "Crystal limit (Mr. Scott, Dec 10; S-148): at 1,000 crystals or more the whole Rune Forge closes, mic and tap, and reopens below 1,000, with the message 'Crystals full! Build or upgrade to earn more.' Rewards pay in full (no clamping). Nothing left to buy: the Forge stays open and words pay 0. Same paused or not. Known and accepted for now: a paused student can read to 1,000, spend and repeat. Rules in src/lib/crystalLimit.ts; do not change them without Claude."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In any battle, pause and read in the Forge until crystals reach 1,000: the Forge is covered by "Crystals full! Build or upgrade to earn more." Tap it: you hear the line.
+3. Build or upgrade something to drop below 1,000: the Forge comes back with the same word it had.
+4. Unpaused, the same happens.
+5. Tap only mode still works.
+
+CLAUDE TESTS AFTER:
+- crystalLimit.ts equals studio-code byte for byte; App.tsx, CanvasBattleEngine.ts and sim.ts equal c5b1b93 plus the prewritten edits, except AI Studio's card code in App.tsx (read it: the panel stays mounted, no new timer).
+- `SYNCED=1 python3 -I tools/studio-tests/s148_limit.py` at 1366 x 768 and 1093 x 614 (26 of 26 with the card checks: 24 logic checks plus the card on both levels).
+- `tools/studio-tests/s121_check.py` at both sizes (Tap only unchanged).
+- Golden plans: W3-L5 golden set unchanged (the limit never triggers there).
+
+---
+
 ## S-147: The mic stops listening sooner in a noisy room
 
-Status: ready (Dec 10)
+Status: tested (Dec 10, Test 77, Studio c5b1b93)
 Prewritten code: yes (tested on Studio 169eaa7; folder studio-code/S-147/)
 Goes with: Mr. Scott's mic timing test (Dec 10)
 

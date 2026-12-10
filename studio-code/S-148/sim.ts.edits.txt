@@ -1,0 +1,56 @@
+EDITS FOR src/balance/sim.ts  (4 edits; the Balance Lab follows the crystal limit, so the Lab and the game agree)
+Written and tested by Claude on Studio commit c5b1b93. Apply the edits in order. Each FIND text appears exactly once.
+If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 4 (import) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  SEAL_WORD_EQ,
+} from './readingExtras';
+----- REPLACE it with this exact text -----
+  SEAL_WORD_EQ,
+} from './readingExtras';
+import { forgeCrystalState, forgeWordPay } from '../lib/crystalLimit';
+----- END EDIT -----
+
+===== EDIT 2 of 4 (the Lab's "anything left to buy") =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private runPreWaveReading(): { readingCrystals: number; lockCrystals: number; extrasCrystals: number } {
+----- REPLACE it with this exact text -----
+  // S-148: the Lab's version of "anything left to buy": an upgrade, a specialty (one is always open), or a defender
+  // of this level under its field limit. The Lab assumes the map still has a free spot.
+  private hasAnythingToBuy(): boolean {
+    for (const def of this.defenders) {
+      if (def.level < 3 || !def.spec) return true;
+    }
+    for (const type of this.level.defenders) {
+      const limit = DEFENDER_FIELD_LIMITS[type];
+      if (limit === undefined) return true;
+      if (this.defenders.filter((d) => d.type === type).length < limit) return true;
+    }
+    return false;
+  }
+
+  private runPreWaveReading(): { readingCrystals: number; lockCrystals: number; extrasCrystals: number } {
+----- END EDIT -----
+
+===== EDIT 3 of 4 (the Forge closes at 1,000 crystals: the rest of this reading block is not read) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    for (let i = 0; i < wordsCount; i++) {
+      const entry = this.pickSimulatedWord();
+----- REPLACE it with this exact text -----
+    for (let i = 0; i < wordsCount; i++) {
+      // S-148: crystal limit (the robot reads a wave's words before it buys, so this is the worst case).
+      const forgeState = forgeCrystalState(this.crystals, () => this.hasAnythingToBuy());
+      if (forgeState === 'full') break;
+      const entry = this.pickSimulatedWord();
+----- END EDIT -----
+
+===== EDIT 4 of 4 (nothing left to buy: words pay 0) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      this.crystals += pay;
+      readingCrystals += pay;
+----- REPLACE it with this exact text -----
+      pay = forgeWordPay(pay, forgeState);
+      this.crystals += pay;
+      readingCrystals += pay;
+----- END EDIT -----
