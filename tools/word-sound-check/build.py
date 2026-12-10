@@ -1,7 +1,11 @@
 """Rebuilds word-sound-check.html (the listening page) from the Studio's word lists.
 
 Usage:
-  python3 -I tools/word-sound-check/build.py STUDIO_WORDS_JSON STUDIO_FOLDER
+  python3 -I tools/word-sound-check/build.py STUDIO_WORDS_JSON STUDIO_FOLDER [EXTRA_WORDS_JSON]
+EXTRA_WORDS_JSON (optional, Dec 10): {"title": "...", "words": [...]} for words that are in no level list
+(battle order and Rift Seal words; make it with tools/studio-tests/keepwords.mts). They get their own section at the top.
+Set NEW_AS_CHANGED=1 to keep the page's old BASELINE as it is (new clips stay out of it), so brand-new clips
+and earlier re-cuts not yet checked show under "Changed only" (use it right after a prompt that records new words).
 STUDIO_WORDS_JSON is the dump made by tools/studio-tests/dump_words.ts.
 STUDIO_FOLDER is a read-only clone of rift-runners-studio (for the clip manifest).
 
@@ -35,8 +39,22 @@ if "w3-l6" not in dump["levels"]:
     levels.append(["w3-l6", ["a_e", "i_e", "o_e", "u_e"], rows,
                    boss.LEVEL_NAME + " (not built yet: new clips arrive with S-120)"])
 
+if len(sys.argv) > 3:
+    extra = json.load(open(sys.argv[3], encoding="utf-8"))
+    have = {x for l in levels for r in l[2] for x in [r[0]] + r[1]}
+    rows = [[w, [], "real"] for w in sorted(set(extra["words"])) if w not in have]
+    if rows:
+        levels.append(["w3-l6", ["battle orders", "Rift Seal"], rows, extra["title"]])
+
 levels.reverse()  # newest first
 baseline = {k: round(v[1], 3) for k, v in sorted(man.items())}
+if os.environ.get("NEW_AS_CHANGED") == "1":
+    old_page = open(os.path.join(root, "word-sound-check.html"), encoding="utf-8").read()
+    a = old_page.index("const BASELINE=") + len("const BASELINE="); b = old_page.index("};", a) + 1
+    old_base = json.loads(old_page[a:b])
+    fresh = [k for k in baseline if k not in old_base]
+    baseline = {k: old_base[k] for k in baseline if k in old_base}  # older lengths stay too, so earlier re-cuts not yet checked still show
+    print("left out of BASELINE (show as changed):", fresh)
 
 p = os.path.join(root, "word-sound-check.html")
 s = open(p, encoding="utf-8").read()

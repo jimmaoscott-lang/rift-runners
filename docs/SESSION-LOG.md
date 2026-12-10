@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026: Test 80, S-149 to S-155 tested; Stormspire Keep health final
+
+Run by Mr. Scott. Studio repo only read (c2dbbf3, then da2a8ca once S-155 reached GitHub; scratch copies only).
+- At the start S-155 was not on GitHub yet; Mr. Scott pushed it during the session. server.ts equals c2dbbf3 plus the edit; the relay answers a sentence post.
+- File comparison: 7f01bb1 plus all prewritten code rebuilt with `tools/power-plan/round3/apply_edits.py` and compared with the sync. Only S-151's map lines, the sprites map entry, AI Studio's looks in the engine and its own App, Settings and Seal screen code differ.
+- Unit tests pass (the S-152 and S-152B "nothing else changed" checks cannot run once both prompts are in; noted in the tests README).
+- Road: coverage 0.99, 2,158 px, straight 24% (`tools/power-plan/step7/mapcand.ts` with `base: w3-l6`). Overlay saved in docs/balance-sweeps.
+- New `tools/studio-tests/s153_seal.py` (54 of 54 at both sizes). A battle order is also due before Wave 7 and comes first, so the script answers it before looking for the Seal card. The read-aloud path runs with routed `/health` and `/passage` and Chrome's fake microphone.
+- Lab on the traced road: `score8.mts` with `ROOT=<studio> MAP=built` and waves `built`. One seed alone read Hard far too hard (0.35); 4 seeds gave 0.75. Draft health stands. Rule 3 on 16 seeds (`rule3.sh`): Hard 89 / 93 / 79, Expert 100 / 100 / 100. Landing at 0.8 (`l80.sh`, scratch copy): 94 / 75, no help. Normal 0.315: no better.
+- Listening page: `build.py` now takes an extra words file (order and Seal words get their own section) and `NEW_AS_CHANGED=1`. 20 words show as changed (10 new, 5 Silver Crown order words, 5 earlier re-cuts; the old baseline is kept).
+- S-156 written (comment, BUILD.md line, delete ten temporary WAVs). No health prompt needed.
+- Not done: golden plan replay (sim.ts and every built level are byte-identical to the tested set, so it was skipped).
+- Next: Mr. Scott's play check; then close W3-L6 and start the W4-L1 brief (Opus).
+
+---
+
 ## December 10, 2026: Test 79, Seal checker fix S-155
 
 Run by Mr. Scott. Studio repo only read (c2dbbf3, scratch copies only).

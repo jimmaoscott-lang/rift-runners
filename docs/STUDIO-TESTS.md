@@ -4,6 +4,58 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 80: S-149 to S-155 synced; Stormspire Keep's road, final health and listening page (Studio da2a8ca, December 10, 2026)
+
+Synced: 47959ab (S-149, S-150), 349036a (S-151), 1cdea84 (S-152, S-152B, S-154), c2dbbf3 (S-153), da2a8ca (S-155). Lint and build pass. Mr. Scott: the Seal read aloud worked after S-155.
+
+Result: **all eight prompts passed their CLAUDE TESTS AFTER lists. The draft health holds on the traced road, so it is final: Easy 0.156, Normal 0.30, Hard 0.247, Expert 0.22. No health prompt is needed.**
+
+| Check | Result |
+|---|---|
+| Files match studio-code | 7f01bb1 plus every prewritten file and edit (S-149, S-152, S-152B, S-153, S-154) equals the synced code byte for byte in battleOrders.ts, riftSeal.ts, sealReading.ts, speech.ts, metrics.ts, sim.ts, intel.ts, ellSpanish.ts, BattleHUD.tsx, testPlans.ts and plannedLevels.ts. level1.ts differs only in S-151's seven map lines; sprites.ts only in the w3-l6 map entry; the engine only in AI Studio's restyled looks (ward ring, ice shell, fire stream; no rule or number). server.ts equals c2dbbf3 plus the S-155 edit. BUILD.md has the three decisions; the Studio log has all eight entries. |
+| Unit tests on the synced code | s149 9 of 9; s153-gate 6 of 6; s153_seal_reading 18 of 18; s154 5 of 5; s152-flame 8 of 8 tower checks; s152b 10 of 10 creature checks. The last "nothing else changed" check in the S-152 and S-152B tests compares against the code before each prompt and cannot run once both are in; the byte comparison above covers it. |
+| S-150 clips | The 10 words are in the manifest; no older clip moved or changed (the sprite's first 9,025,773 bytes are identical). All 108 words and choices in the Keep's 47 orders and the Seal have a clip (new `keepwords.mts`). |
+| S-151 road | The traced road sits on the painted road from the rift to the Anchor (overlay: docs/balance-sweeps/2026-12-10-w3l6-traced-road.jpg). Coverage score 0.99 (target 0.9 to 1.1; sketch 0.94). Longest straight run 24% (under 25%). Trail 2,158 px at 1400 wide, 42 px under the range asked for (2,200 to 2,450) because the painted rift sits a little left of the sketch; the Lab numbers below show it does not matter. No-build shapes cover the battlements, the breach, both spires, the Anchor platform and the cliffs; the Locks bar corner is clear. Image 1400 x 782, 112 KB. |
+| S-152, S-152B, S-154 in the browser | `s152_keep.py` 13 of 13 at 1366 x 768 and 1093 x 614. |
+| S-153 Seal screen | New `s153_seal.py`, 54 of 54 at both sizes. A battle order due at the same moment comes first. The offer card shows with the exact text, fits, and no wave starts while it waits (Send now does nothing either). The screen pauses the battle, fits with no scrolling, passage 26 px Lexend, 40 word tap targets, no clock text anywhere. Back leaves the Seal due. Tap path: one blank, three choices, right pays 60, wrong pays 18, a second pass pays nothing, no reading speed shown. Continue brings the Final Wave and the Frostfang Wyrm. Tap only with Spanish captions and Short: Done only, 3 sentences, Spanish lines. Read aloud with a stand-in checker and Chrome's fake microphone: sentence by sentence, Finish on the last, "Words right: 35 of 40", "First read: N words a minute", +90 once, missed words amber and underlined, "Read it again" shows "First read: N. This read: M" and "Practice read. No crystals." Only numbers are saved on the device. Settings: the Rift Seal length row shows only in Teacher Mode and saves. |
+| S-155 | The relay answers a sentence post (400 for a too-short clip; 404 before). |
+| Regression | `s121_check.py` 41 of 41, `SYNCED=1 s148_limit.py` 26 of 26, `s146_orders.py` 13 of 13, each at both sizes. Console: only the known test-computer messages. |
+
+**Final health on the traced road** (Studio da2a8ca as built, 4 seeds; brief targets in brackets):
+
+| Difficulty | Health | Mix score | Random plans win | Good plan wins / Anchor | Best plan wins / Anchor |
+|---|---|---|---|---|---|
+| Easy | 0.156 | 1.73 (1.70) | 77% | 100 / 94 | 100 / 98 |
+| Normal | 0.30 | 1.21 (1.17 on the sketch) | 45% | 80 / 71 | 85 / 82 |
+| Hard | 0.247 | 0.75 (0.76) | 11% | 85 / 43 | 100 / 95 |
+| Expert | 0.22 | 0.92 (0.88) | 17% | 90 / 60 | 100 / 99 |
+
+Every cell is inside the 0.06 tuning band, so nothing moves. Normal at 0.315 was tried: random 42%, best plan 80 / 73, no better, so 0.30 stays.
+
+**Rule 3 on 16 seeds** (good plan wins on Hard, best plan wins on Expert):
+
+| | Control (no Archer) | Without Flamethrower | Without Rail |
+|---|---|---|---|
+| Hard 0.247 | 89 | 93 (pass) | 79 (gap 10, on the line) |
+| Expert 0.22 | 100 | 100 (pass) | 100 (pass) |
+
+The brief's fallback (the Wyrm landing at 80% health) was tried on Hard, 16 seeds: control 94, without Rail 75. No better (two runs of the same cell differ by about 5 points), so the boss rules stay as built. Hard without a Rail is still winnable: the good plan wins 79% and the best plan 100%.
+
+**Ranked problems:**
+
+1. None that block a student.
+2. Watch: the Rail gap on Hard is on the line (10; The Silver Crown passed at 5.5). It goes with the Rail and killbox review already set for after World 4. Sure of the number; it is within noise of a pass or a narrow miss.
+3. Watch: random plans win more often with no Flamethrower in the list (Hard 20% against 12%, Expert 34% against 14%). The best plans do 41 to 49% of their damage with it, so it is strong when it sits right on the road and wasted when it does not. Its range is short (4.2). Ask in the play check whether it feels worth buying.
+4. Small: the offer card's line ("Your locks are full...") is spoken by the computer voice; the passage words use Leda's clips.
+5. Small: ten temporary recordings (Leda_s150_tmp_*.wav, about 0.45 MB) were left in public/assets/audio/tts-cache and ship with the game. Nothing uses them. S-156 removes them.
+6. Small: on the Seal result, "Words right" and "First read" are in a small fixed-width font, where the rest of the screen is Lexend.
+
+**Headless limits:** no real mic, no real checker, no audio, no Chromebook. Mr. Scott's own Seal read (it worked) is the test of the real checker. The read-aloud screen was driven with a stand-in checker.
+
+**For Mr. Scott by hand (stage 8, Play):** play Stormspire Keep on Normal and on Expert; read 10 words on the mic; open the listening page, tick "Changed only", press "Play changed" (20 words: the 10 new ones, 5 Silver Crown order words and the 5 earlier re-cuts shash, juff, fraf, daf, jaze) and mark any wrong.
+
+---
+
 ## Test 79: "The checker is not answering" on the Rift Seal (Studio c2dbbf3, December 10, 2026)
 
 Mr. Scott ran S-149 to S-154 and synced (four commits, newest c2dbbf3), read the Seal aloud and got "The checker is not answering." This report covers that one problem. The full test of S-149 to S-154 is still to do.

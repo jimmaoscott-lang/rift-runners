@@ -165,7 +165,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott plays one Expert level per world (Dec 9): W1-L5 about right, W2-L4 a little easy but acceptable, W3-L4 feels good. Health stays
   - [ ] Step 6: build the rest of World 3, then Worlds 4 to 8 from the plan
     - [ ] World 4: W4-L1 Waves 1 and 2 use one opening each (old, then new), then both (Claude, Dec 9); test on the robot in the W4-L1 brief and cut power 20 to 30% only if needed
-    - [ ] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9)
+    - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
     - [x] Mr. Scott answered (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5 as written (48 orders)
     - [x] Mr. Scott: run S-143 (map; also fixes Stormspire Keep's picture, Test 73 problem 1) and sync (Studio 5f7a76a)
@@ -187,12 +187,14 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott answered (Dec 10): boss once, Iron Warden unchanged; students see WCPM with baseline and progress
     - [x] Mr. Scott (Dec 10): keep Frost Breath
     - [x] Claude (stage 2, Dec 10): S-149 to S-154 prewritten and tested (the tower and boss prompt split into S-152 and S-152B)
-    - [ ] Mr. Scott, Words sitting: run S-149, then S-150. Sync. Tell Claude so the listening page can be rebuilt, or go on
-    - [ ] Mr. Scott, World sitting: run S-151 and sync; then S-152, S-152B, S-154. Sync
-    - [ ] Mr. Scott, Seal sitting: run S-153. Sync. Read the Seal once on the mic
     - [x] Mr. Scott ran S-149 to S-154 and synced (Studio c2dbbf3). Seal read aloud said "The checker is not answering" (Test 79): the preview's relay had no sentence route
-    - [ ] Mr. Scott: run S-155, sync, read the Seal aloud again
-    - [ ] Claude (Sonnet, stage 6): test all seven, check the traced road, set final health on it with the 16-seed rule 3 check, rebuild the listening page
+    - [x] Mr. Scott: ran S-155 and synced (Studio da2a8ca); the Seal read aloud worked
+    - [x] Claude (stage 6, Dec 10, Test 80): all eight prompts passed; traced road 0.99; health final as drafted (Easy 0.156, Normal 0.30, Hard 0.247, Expert 0.22); 16-seed rule 3 passes (Rail gap 10 on Hard, on the line); listening page rebuilt
+    - [ ] Mr. Scott (stage 8): play Stormspire Keep on Normal and Expert, Seal aloud and Tap only, 10 mic words, listening page "Changed only" (20 words); three lines back
+    - [ ] Mr. Scott: run S-156 (housekeeping: health marked final, ten leftover temporary recordings removed); sync with the next batch
+    - [ ] Claude: test S-156; close W3-L6 (stage 9)
+    - [ ] Watch in play: is the Flamethrower worth buying (random plans do better without it in the Lab; best plans lean on it)
+    - [ ] Small, for a later cosmetic pass: the Seal offer line uses the computer voice; "Words right" and "First read" lines are in a small fixed-width font
     - [ ] Spanish teacher: new lines in `docs/spanish-review/New lines Dec 10.md` (Flamethrower, Frost Witch, Wyrm, Rift Seal)
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide

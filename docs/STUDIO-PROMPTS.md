@@ -23,9 +23,44 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-155: Fix "The checker is not answering" on the Rift Seal inside AI Studio's preview
+## S-156: Stormspire Keep housekeeping (health is final; remove ten leftover temporary recordings)
 
 Status: ready (Dec 10)
+Prewritten code: no (one comment line, one BUILD.md line, ten files to delete)
+Goes with: Test 80 (final health on the traced road; problem 5)
+
+Why: Claude checked Stormspire Keep's health on the traced road and the numbers already in the game hold, so they are final and nothing in the game changes. This records that where AI Studio reads it, and removes ten temporary recordings from S-150 that nothing uses but that still ship with the game.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-156: Stormspire Keep housekeeping. Do only this task. Nothing a student sees or hears changes.
+
+Files to change: src/data/level1.ts (one comment, no code), BUILD.md, docs/SESSION-LOG.md. Files to delete: the ten files in public/assets/audio/tts-cache/ whose names start with "Leda_s150_tmp_" and end with ".wav".
+Leave alone: every other file. Every number in src/data/level1.ts (waves, health, FROSTFANG_RULES, towers, creatures). public/assets/audio/words/ (the word sprite and its manifest hold the real S-150 clips; do not touch them). Every other file in tts-cache.
+
+1. In src/data/level1.ts find the comment that starts "// S-154 (Dec 10, 2026, Claude): Stormspire Keep's own waves and health. DRAFT numbers". Replace that comment (its two lines) with:
+   // S-154 (Dec 10, 2026, Claude): Stormspire Keep's own waves and health. FINAL (S-156, Test 80): checked on the traced
+   // road on 4 Lab seeds and with the 16-seed check that no tower carries the level. Do not change without Claude.
+   Change no code line.
+2. Before deleting, search the whole project for "s150_tmp". If any file other than docs/SESSION-LOG.md uses one of the ten names, stop and tell Mr. Scott. Otherwise delete the ten files: Leda_s150_tmp_boss, pass, ran, shrank, was, we, went, where, white and witch (each ends in a number and .wav).
+3. In BUILD.md, Mr. Scott's decisions, add: "Stormspire Keep health (Claude, Dec 10, Test 80): final at Easy 0.156, Normal 0.30, Hard 0.247, Expert 0.22, set on the traced road. The Frostfang Wyrm's rules stay as built (it lands for good under 3/4 health)."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-156: Stormspire Keep's health marked final (no number changed); ten temporary S-150 recordings removed from tts-cache."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In a Stormspire Keep battle order, tap "boss" and "witch": each still says its word.
+3. Sync with the next batch (no art or audio is added).
+
+CLAUDE TESTS AFTER:
+- level1.ts equals da2a8ca except the two comment lines; the ten files are gone; the word sprite and manifest are byte for byte the same; BUILD.md has the line.
+
+---
+
+## S-155: Fix "The checker is not answering" on the Rift Seal inside AI Studio's preview
+
+Status: tested (Dec 10, Test 80, Studio da2a8ca: passed)
 Prewritten code: yes (tested on Studio c2dbbf3; folder studio-code/S-155/)
 Goes with: Mr. Scott's first Seal read (Dec 10); Test 79 problem 1
 
@@ -55,7 +90,7 @@ CLAUDE TESTS AFTER:
 
 ## S-154: Stormspire Keep's own waves and health (draft numbers; the Frostfang Wyrm joins the Final Wave)
 
-Status: ready (Dec 10). Run after S-152B.
+Status: tested (Dec 10, Test 80, Studio da2a8ca: passed). The draft health is final: it holds on the traced road.
 Prewritten code: yes (tested on Studio 7f01bb1 plus S-149, S-152, S-152B and S-153; folder studio-code/S-154/)
 Goes with: docs/BRIEF-W3-L6.md section 4; Level workflow stage 5
 
@@ -87,7 +122,7 @@ CLAUDE TESTS AFTER:
 
 ## S-153: The Rift Seal (the first passage a student reads: "The Rift Froze")
 
-Status: ready (Dec 10). Run after S-149, S-152 and S-152B.
+Status: tested (Dec 10, Test 80, Studio da2a8ca: passed)
 Prewritten code: yes (the reading logic, the scoring, the speed record, the Seal length setting and the engine gate; tested on Studio 7f01bb1 plus S-149, S-152 and S-152B; folder studio-code/S-153/). The Seal screen, the offer card and the Settings control are AI Studio's.
 Goes with: docs/BRIEF-W3-L6.md section 7; DESIGN.md section 7; Mr. Scott's answers (Dec 10): show students their reading speed, first read is the baseline
 
@@ -163,7 +198,7 @@ CLAUDE TESTS AFTER:
 
 ## S-152B: Frost Witch and the Frostfang Wyrm (Frost Ward, Frost Breath, torn wing, Witch call)
 
-Status: ready (Dec 10). Run right after S-152.
+Status: tested (Dec 10, Test 80, Studio da2a8ca: passed)
 Prewritten code: yes (tested on Studio 7f01bb1 plus S-149 and S-152; folder studio-code/S-152B/)
 Goes with: docs/BRIEF-W3-L6.md section 3; Mr. Scott (Dec 10): keep Frost Breath
 
@@ -197,7 +232,7 @@ CLAUDE TESTS AFTER:
 
 ## S-152: Flamethrower (Stormspire Keep's new tower; Firestorm shows "Opens in World 4")
 
-Status: ready (Dec 10). Run after S-151.
+Status: tested (Dec 10, Test 80, Studio da2a8ca: passed)
 Prewritten code: yes (tested on Studio 7f01bb1 plus S-149; folder studio-code/S-152/)
 Goes with: docs/BRIEF-W3-L6.md section 2; Power Plan step 6
 
@@ -231,7 +266,7 @@ CLAUDE TESTS AFTER:
 
 ## S-151: Stormspire Keep gets its own map (ruined keep, rift in the breach, two switchbacks)
 
-Status: ready (Dec 10). Sync right after it.
+Status: tested (Dec 10, Test 80, Studio da2a8ca: passed)
 Prewritten code: no (art and map tracing are AI Studio's)
 Goes with: docs/BRIEF-W3-L6.md section 1; Level workflow stage 5
 
@@ -287,7 +322,7 @@ CLAUDE TESTS AFTER:
 
 ## S-150: Ten new word clips for Stormspire Keep's battle orders and Rift Seal
 
-Status: ready (Dec 10). Sync right after it.
+Status: tested (Dec 10, Test 80, Studio da2a8ca: passed)
 Prewritten code: no (audio is AI Studio's)
 Goes with: docs/BRIEF-W3-L6.md section 8; Level workflow stage 3
 
@@ -322,7 +357,7 @@ CLAUDE TESTS AFTER:
 
 ## S-149: Stormspire Keep's own battle orders, and the Rift Seal's text and rules (code only)
 
-Status: ready (Dec 10). Run first.
+Status: tested (Dec 10, Test 80, Studio da2a8ca: passed)
 Prewritten code: yes (tested on Studio 7f01bb1; folder studio-code/S-149/)
 Goes with: docs/BRIEF-W3-L6.md sections 7 and 8; docs/W3-ORDERS-AND-SEAL.md
 

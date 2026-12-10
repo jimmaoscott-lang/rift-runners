@@ -23,3 +23,6 @@ These match the brief's model within a few points (the brief had Hard 8%, 90 / 5
 
 ## Not tested
 - The traced road (not painted yet), a played battle, a Chromebook.
+
+## Final (December 10, 2026, Test 80)
+On AI Studio's traced road (Studio da2a8ca, coverage 0.99, trail 2,158 px) the same numbers hold, so they are final. 4 seeds: Easy 77% random wins, Normal 45, Hard 11, Expert 17; best plans win 85 to 100%. 16 seeds: Hard good plan 89 (control), 93 without the Flamethrower, 79 without the Rail (gap 10, on the line); Expert best plan 100 in all three. The Wyrm landing at 80% health was tried and did not help. Results: `tools/power-plan/step8/out/` (`tr4_`, `r3_`, `l80_`).
