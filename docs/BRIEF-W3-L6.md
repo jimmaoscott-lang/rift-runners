@@ -136,7 +136,7 @@ Prewrite notes: the Lab's sim has none of the boss rules today (the planned Fros
 
 **Mr. Scott's answers (Dec 10):**
 1. One boss visit: the Wyrm comes once, in the final wave after the Rift Seal. The Iron Warden (W2-L5) stays as it is; he may change it at the end.
-2. Frost Breath: asked what it is (explained: it freezes one tower near the Wyrm for 2.5 seconds). Still open.
+2. Frost Breath: keep it. Every 9 seconds, while a tower is within 4.0, the Wyrm freezes the closest tower (never Spike Pits) for 2.5 seconds and swoops to the ground for 3 seconds. Health stays at the tuned numbers above (they were run with the breath on).
 3. Show students their reading speed: the first Seal read is the baseline, and every later read shows the new number next to it, so they see their progress each time.
 
 Decided without asking (reading and balance are Claude's call): the map, the Flamethrower's hit rule, the Witch's ward and the fire melt, the Wyrm's health and its three rules, the flier share, the waves and health, the Seal's tap path and pay, the order bank.
