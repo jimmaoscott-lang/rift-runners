@@ -174,10 +174,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude (Dec 10, Test 75): trace checked (coverage 0.99); S-145 rechecked on the traced road, Hard 0.27 to 0.275, rule 3 passes on 16 seeds
     - [x] Claude (Dec 10): prewrite S-146 battle orders (48 orders, tap the missing word, 3 a battle, Lab pay; 8 new clips): studio-code/S-146
     - [x] Mr. Scott: run S-144, then S-146, sync (Studio 4a2a72c); Claude tested them (Test 75, passed)
-    - [ ] Mr. Scott: run S-145 and sync
-    - [ ] Claude: test S-145
-    - [ ] Mr. Scott plays The Silver Crown on Normal and Expert (stage 8): 10 words on the mic, three lines back (difficulty, Flak against hawks, battle orders rushed or fine)
-    - [ ] Close W3-L5 (stage 9)
+    - [x] Mr. Scott: run S-145 and sync (Studio 169eaa7)
+    - [x] Claude: test S-145 (Test 76, passed; golden plans saved)
+    - [x] Mr. Scott played The Silver Crown (Dec 10): felt ok, Flak helped, battle order cards fine. Mic words not reported (do them in the Stormspire Keep play)
+    - [x] Close W3-L5 (stage 9, Test 76). Leftover by hand: listen to "scrape" for a click
+    - [ ] W3-L6 Stormspire Keep brief (Opus, stage 1): map, Flamethrower, Frostfang Wyrm, Frost Witch, Rift Seal, waves on the robot, one list of questions
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram
@@ -186,7 +187,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude: S-134 (game code), S-136 (Lab camo) and S-137 (waves and balance, designed on the robot over 4 rolls) prewritten and tested (Dec 7)
   - [x] Mr. Scott: run S-134, S-136, S-137; sync (Studio eee5484, one commit; every file equals studio-code). Played Expert (Dec 7): lost twice, close to winning, "pretty close to where I want it"; nothing unfair
   - [ ] Later: full test at both screen sizes, golden plans and close the level (stage 9)
-- [ ] W3-L5 The Silver Crown: mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
+- [x] W3-L5 The Silver Crown (closed Dec 10, Test 76): mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
 - [ ] W3 boss level: Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
   - [x] Word list and prompts written with prewritten code (Dec 6): S-119 (code), S-120 (61 words, 23 runes, 115 clips; draft name Stormspire Keep, id w3-l6)
   - [x] Name confirmed: Stormspire Keep (Mr. Scott, Dec 6)

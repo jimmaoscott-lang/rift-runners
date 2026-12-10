@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026 (Opus): Test 76, S-145 synced; The Silver Crown closed
+
+Run by Mr. Scott. Studio repo only read (169eaa7, scratch copies only).
+- Mr. Scott's starting message asked to check the trace and prewrite S-144 to S-146; that was done last session (Tests 74 and 75). This session tested S-145, which he had run and synced.
+- S-145: level1.ts equals 4a2a72c plus the two edits byte for byte; only W3-L5 waves and health changed across 16 levels; waves spawn as planned; `s144_flak.py` 9 of 9 and `s146_orders.py` 13 of 13 at both sizes; lint and build pass.
+- Golden plans saved for W3-L5 (`tools/studio-tests/golden_169eaa7_w3l5.json`).
+- Mr. Scott's play: felt ok; Flak helped but is hard to see among Rail explosions; battle order cards fine. W3-L5 closed (stage 9). Leftovers: "scrape" click, 10 mic words.
+- Next: Stormspire Keep brief (Opus).
+
+---
+
 ## December 10, 2026 (Opus): Test 75, S-143, S-144 and S-146 synced; S-145 rechecked
 
 Run by Mr. Scott. Studio repo only read (4a2a72c, scratch copies only).

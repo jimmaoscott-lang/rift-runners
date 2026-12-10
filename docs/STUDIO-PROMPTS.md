@@ -79,7 +79,7 @@ CLAUDE TESTS AFTER:
 
 ## S-145: The Silver Crown waves and health
 
-Status: ready (Dec 10, Test 75: rechecked on S-143's traced road; Hard moved from 0.27 to 0.275)
+Status: tested (Dec 10, Studio 169eaa7, Test 76: passed)
 Prewritten code: yes (tested on Studio 4a2a72c, the traced road; folder studio-code/S-145/)
 Goes with: docs/BRIEF-W3-L5.md sections 4 and 5; Power Plan step 6
 

@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 76: S-145 synced; The Silver Crown closed (Studio 169eaa7, December 10, 2026, Opus)
+
+Synced: one commit, 169eaa7 (BUILD.md, docs/SESSION-LOG.md, src/data/level1.ts). Lint and build pass.
+
+Result: **S-145 passed every item on its CLAUDE TESTS AFTER list.** With Mr. Scott's play notes, The Silver Crown (W3-L5) is closed (level workflow stage 9).
+
+| Check | Result |
+|---|---|
+| Files match studio-code | 4a2a72c's level1.ts plus the two S-145 edits (every FIND found once) equals 169eaa7 byte for byte. BUILD.md has the decision word for word; the Studio SESSION-LOG has the entry. |
+| Other levels | All 16 levels compared as data against 4a2a72c: only W3-L5 `balance` and `waves` changed. W3-L5 health Easy 0.235, Normal 0.41, Hard 0.275, Expert 0.265 (the traced-road robot run). Stormspire Keep's waves still equal Skyreach Bridge's, as before. |
+| Waves spawn | `waves145.test.ts` on the real engine (Normal): all seven waves spawn; one Storm Hawk in Wave 2, first flock and one Ice Gargoyle in Wave 3, hawks end Wave 7. Normal shows fewer of each group than the data lists (6 hawks show as 5, 10 as 8), the same group scaling every level has. |
+| Browser regression | `s144_flak.py` 9 of 9 and `s146_orders.py` 13 of 13 at 1366 x 768 and 1093 x 614. Console: only the known test-computer messages. |
+| Golden plans | Saved for W3-L5 on 169eaa7 (`tools/studio-tests/golden_169eaa7_w3l5.json`, 8 plans, 20 rolls each). Best plans win 20 of 20 on every difficulty; first-try plans win 20, 17, 15 and 11 of 20 on Easy to Expert. |
+
+**Mr. Scott's play (Dec 10):** "It felt ok. Flak helped, I guess; hard to tell in a bunch of Rail Gun explosions, but they didn't get through. Battle order cards are fine." Claude reads this as: difficulty on target, nothing unfair, nothing confusing. The Flak does its job without being the star, which is what the robot predicted (4 to 10% of damage in the best plans; the level wins without it). Test 75 problem 3 (cards do not pause a wave that starts on its own) is closed: he found the cards fine.
+
+**Ranked problems:**
+
+1. None that block a student.
+2. Still open from Test 75: the "scrape" clip ends 1 dB loud and may click. Mr. Scott can listen on the listening page. Sure: measured.
+3. Not reported yet: the 10 words on the mic during the Silver Crown play. Not a blocker; worth doing during the Stormspire Keep play.
+4. Watch (from the brief): Rails and Tesla do most of the damage in World 3. Mr. Scott's "hard to tell in a bunch of Rail Gun explosions" fits. No change now; the Golem killbox check after World 4 (Mr. Scott, Dec 9) is where this gets looked at again.
+
+**Headless limits:** no audio, mic or Chromebook.
+
+---
+
 ## Test 75: S-143, S-144 and S-146 synced; S-145 rechecked on the traced road (Studio 4a2a72c, December 10, 2026, Opus)
 
 Synced: 5f7a76a (S-143 map) and 4a2a72c (S-144 and S-146). Lint and build pass.
