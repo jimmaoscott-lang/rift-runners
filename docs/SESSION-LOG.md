@@ -11,7 +11,8 @@ Run by Mr. Scott. Studio repo only read (91ffe26).
 - Mr. Scott (play check in progress): the Wyrm is underwhelming and looks like a seahorse. Cause: the ART-LIST request asked for a long serpent body in a curve.
 - S-157 written (look only): new sprite as a heavy four-legged ice dragon, wide raised wings, straight tail; size 1.6 to 1.8 (Thornking 1.5, Iron Warden 1.65). Checked that creature size is used only for drawing in the engine and not at all in src/balance/.
 - Mr. Scott (same session): the health bar says Thorn King. Cause: CanvasBattleEngine.ts sets bossTitle to IRON WARDEN or else THORNKING. Also found: the Wyrm is not in the drawH list, so it draws at the default 58 (size in level1.ts only sizes the Frost Ward ring). S-157 rewritten (sprite, title from cfg.name, drawH 144; level1.ts untouched). S-158 added: Mist Stalker 74, Avalanche Ram 84, Storm Hawk 60, Ice Gargoyle 88, Frost Witch 90 (art list heights; Mist Stalker a little over the Rime Hound's 72).
-- Next: Mr. Scott runs S-157 and S-158 and syncs, finishes the play check; Claude tests both and closes W3-L6.
+- Mr. Scott: Stormspire Keep play check passed (good for now; may change across the board once students play), mic TV check ok, old Stonewatch Pass and Skyreach Bridge checks covered. Checklist ticked.
+- Next: Mr. Scott runs S-157 and S-158 and syncs; Claude tests both and closes W3-L6.
 
 ---
 

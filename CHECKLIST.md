@@ -97,7 +97,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] S-59 waves and balance designed on the robot over 8 rolls (Dec 2)
   - [x] S-59, S-60, S-61: passed Dec 3, Test 38
   - [x] S-62 (Loadout and Intel on screen) and S-63 (Anchor label): passed Dec 3, Test 40
-  - [ ] Mr. Scott plays Stonewatch Pass once on Normal: does the map feel different, and do the troll and Shellback feel fair
+  - [x] Mr. Scott plays Stonewatch Pass once on Normal (Dec 10: covered by later play): does the map feel different, and do the troll and Shellback feel fair
 - [ ] Level Report idea: the Sentinel Lens always shows 0 kills because its job is the ring. Later, credit it with a "Revealed" count (Stalkers it uncovered), like Frost's "Slow"
 - [ ] Stutter in bonus waves (Test 69, Dec 7, seen on a desktop): cause found (creature tint redrawn every frame; docs/perf/2026-12-07-bonus-wave-stutter.md). S-138 written and tested (bonus 3 p95 183 ms to 17 ms). Mr. Scott runs S-138 and syncs. Then on a Chromebook: if still choppy, the second-tier fixes (arcs, particles) and a Low graphics setting
 - [ ] Chromebook speed check (when the student Chromebook arrives): play Stonewatch Pass Expert into Wave 6 or 7 and watch for choppy movement or slow word taps; if choppy, try Reduced Motion; if still choppy, Claude writes a Low graphics teacher setting (turns off creature tints and extra effects)
@@ -114,7 +114,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Fable review of the battle simulator in and checked (docs/FABLE-RECOMMENDATIONS.md, docs/FABLE-CHECK.md, Dec 3)
   - [x] Claude wrote the robot fix plan (docs/BOT-FIX-PLAN.md) and step 1 as S-79, Rail field limit 3 (Dec 4)
   - [x] S-77, S-78 and S-79 run, synced and passed (Test 45)
-  - [ ] Mr. Scott and his son play Skyreach Bridge Expert after S-79
+  - [x] Mr. Scott and his son play Skyreach Bridge Expert after S-79 (Dec 10: covered by later play)
   - [x] Step 2 prototyped on scratch; S-80 and S-81 written; golden plans saved (Dec 4)
   - [x] S-80 and S-81 passed; golden plans 0 moved (Test 46)
   - [x] Claude drafted the test plans and wrote S-82 and S-83 (step 3, Dec 4)
@@ -180,7 +180,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Close W3-L5 (stage 9, Test 76).
     - [x] Claude (Dec 10): S-147 prewritten (mic end-of-speech line follows room noise; Mr. Scott's TV test found 3 to 5 second waits): studio-code/S-147
     - [x] Mr. Scott: run S-147 and sync (Studio c5b1b93). Claude tested it (Test 77, passed)
-    - [ ] Mr. Scott: S-147 by hand: TV on, 5 mic words after the first; TV off, same
+    - [x] Mr. Scott: S-147 by hand (Dec 10: mic check ok): TV on, 5 mic words after the first; TV off, same
     - [x] Mr. Scott's decision (Dec 10): crystal limit of 1,000. Claude: Lab check on all 64 cells (Normal to Expert under 1,000; Easy best plans pass it late, numbers unchanged with the limit on), S-148 prewritten (studio-code/S-148)
     - [x] Mr. Scott: ran S-148 and synced (Studio 7f01bb1). Claude tested it (Test 78, passed)
     - [x] W3-L6 Stormspire Keep brief (Opus, stage 1, Dec 10, docs/BRIEF-W3-L6.md): map K5 (coverage 0.94), Flamethrower, Frost Witch, Frostfang Wyrm (1,400, torn wing), seven waves (16% fliers), draft health, rule 3 on 8 seeds, Rift Seal plan, order bank of 47. Tools tools/power-plan/step7/
@@ -190,14 +190,14 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott ran S-149 to S-154 and synced (Studio c2dbbf3). Seal read aloud said "The checker is not answering" (Test 79): the preview's relay had no sentence route
     - [x] Mr. Scott: ran S-155 and synced (Studio da2a8ca); the Seal read aloud worked
     - [x] Claude (stage 6, Dec 10, Test 80): all eight prompts passed; traced road 0.99; health final as drafted (Easy 0.156, Normal 0.30, Hard 0.247, Expert 0.22); 16-seed rule 3 passes (Rail gap 10 on Hard, on the line); listening page rebuilt
-    - [ ] Mr. Scott (stage 8): play Stormspire Keep on Normal and Expert, Seal aloud and Tap only, 10 mic words, listening page "Changed only" (20 words); three lines back
+    - [x] Mr. Scott (stage 8, Dec 10: passed; "good for now, may change across the board once kids play it"): play Stormspire Keep on Normal and Expert, Seal aloud and Tap only, 10 mic words, listening page "Changed only" (20 words); three lines back
     - [x] Mr. Scott: run S-156 (housekeeping) and sync (Studio 91ffe26); Claude checked it (passed, Dec 10)
     - [ ] Mr. Scott: run S-157 (new Frostfang Wyrm sprite, a four-legged ice dragon, drawn 144 tall, title FROSTFANG WYRM) and S-158 (World 3 creature drawn heights), then sync. The first sprite looked like a seahorse and the bar said THORNKING (Mr. Scott, Dec 10)
     - [ ] Claude: test S-157 and S-158; close W3-L6 (stage 9)
     - [ ] Watch in play: is the Flamethrower worth buying (random plans do better without it in the Lab; best plans lean on it)
     - [ ] Small, for a later cosmetic pass: the Seal offer line uses the computer voice; "Words right" and "First read" lines are in a small fixed-width font
     - [ ] Spanish teacher: new lines in `docs/spanish-review/New lines Dec 10.md` (Flamethrower, Frost Witch, Wyrm, Rift Seal)
-  - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
+  - [x] Mr. Scott plays Skyreach Bridge once on Normal (Dec 10: covered by later play): do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram
   - [x] Mr. Scott chose Option A (Dec 7): build it now with Power Plan numbers to playtest the new balance before the plan locks
