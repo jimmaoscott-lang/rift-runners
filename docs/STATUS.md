@@ -3,6 +3,7 @@
 Updated December 10, 2026 (W4-L1 stage 2 prewrite): every prompt through S-158 is synced and tested, plus AI Studio's own Balance Lab fix (Studio bc558cd), and the W4-L1 art is banked (e11ea87). World 3 is done. The World 4 Level 1 brief is written and Mr. Scott answered its three questions. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
+- Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
 - Studio on GitHub: bc558cd (Dec 10: AI Studio's Lab fix, Test 82; before it a0c78c9 S-157 and S-158, Test 81; before it 91ffe26 S-156, da2a8ca S-149 to S-155, Test 80). Earlier commits are in the test reports.
 - Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 6. Stormspire Keep (the World 3 boss level) has its own map, Flamethrower, Frost Witch, Frostfang Wyrm, 47 battle orders and the Rift Seal (the game's first passage). Mistveil Gorge (W3-L4) has its own map, waves and creatures. The Silver Crown (W3-L5) is done: its own map, waves and health, the Flak Cannon, Storm Hawk, Ice Gargoyle and battle orders.

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift Runners: test links</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: 'Lexend'; font-weight: 400; src: url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Lexend'; font-weight: 700; src: url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2'); }
+  body { margin: 0; background: #0b0e24; color: #eef2ff; font-family: Lexend, system-ui, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 30px; margin: 0 0 6px; color: #ffd76a; }
+  .sub { color: #a5b4fc; margin: 0 0 28px; font-size: 16px; }
+  h2 { font-size: 19px; text-transform: uppercase; letter-spacing: .06em; color: #67e8f9; margin: 30px 0 12px; }
+  a.card { display: block; text-decoration: none; color: inherit; background: #161a3a; border: 2px solid #2b3170;
+           border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+  a.card:hover, a.card:focus { border-color: #ffd76a; outline: none; }
+  .name { font-size: 21px; font-weight: 700; color: #fff; }
+  .when { font-size: 15px; color: #c7d2fe; margin-top: 6px; line-height: 1.45; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+         vertical-align: middle; background: #34d399; color: #052e1f; }
+  .tag.used { background: #fbbf24; color: #3a2400; }
+  .note { font-size: 14px; color: #94a3b8; margin-top: 30px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rift Runners test links</h1>
+  <p class="sub">Bookmark this page. Every link opens in a new tab.</p>
+
+  <h2>Listening (do these after a Words sitting)</h2>
+  <a class="card" href="word-sound-check.html" target="_blank" rel="noopener">
+    <div class="name">Word sound check <span class="tag used">every level</span></div>
+    <div class="when">The listening page (stage 4). Tick Changed only, press Play changed, mark anything Wrong, then Copy my list and paste it to Claude. Claude rebuilds it after each sync that adds words.</div>
+  </a>
+  <a class="card" href="sound-check.html" target="_blank" rel="noopener">
+    <div class="name">Pick the clearest word voice</div>
+    <div class="when">Compare word voices side by side, for when a voice choice comes up again.</div>
+  </a>
+  <a class="card" href="sound-samples.html" target="_blank" rel="noopener">
+    <div class="name">Sound samples</div>
+    <div class="when">Hear the sample voices and single sounds on their own.</div>
+  </a>
+
+  <h2>Speaking (mic tests)</h2>
+  <a class="card" href="mic-test.html" target="_blank" rel="noopener">
+    <div class="name">Mic test <span class="tag">speech check</span></div>
+    <div class="when">Read words into the mic and see whether the game's speech check would pass or miss them. Mark each try, then export the results for Claude. Use Chrome on the computer with the mic you want to test.</div>
+  </a>
+
+  <h2>The game</h2>
+  <a class="card" href="https://jimmaoscott-lang.github.io/rift-runners-studio/" target="_blank" rel="noopener">
+    <div class="name">Play Rift Runners (main build)</div>
+    <div class="when">The AI Studio build students play. Play checks (stage 8) happen here: Normal and Expert, 10 words on the mic. The Balance Lab is inside it, behind the teacher lock.</div>
+  </a>
+
+  <h2>Project pages</h2>
+  <a class="card" href="progress.html" target="_blank" rel="noopener">
+    <div class="name">Build progress</div>
+    <div class="when">Where each world and level stands.</div>
+  </a>
+  <a class="card" href="showcase/" target="_blank" rel="noopener">
+    <div class="name">Showcase</div>
+    <div class="when">The page for showing Rift Runners to other educators.</div>
+  </a>
+
+  <p class="note">The mic test and the listening page are built from the Studio code. When a sync adds new words or changes speech checking, ask Claude to rebuild them before you test.</p>
+</main>
+</body>
+</html>

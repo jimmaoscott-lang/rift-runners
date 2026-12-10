@@ -117,5 +117,6 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `tools/` | Decodability checker and other helpers |
 | `studio-code/` | Code Claude prewrote and tested for AI Studio to copy, one folder per prompt |
 | `docs/LEVEL-WORKFLOW.md` | The nine stages every new level goes through |
+| `test-links.html` | Mr. Scott's bookmark page: every listening, speaking and project page. Add any new test page here |
 | `word-sound-check.html` | The listening page (rebuild with `tools/word-sound-check/build.py` after a sync that adds a level) |
 | `game/` | The frozen old build (archive) |
