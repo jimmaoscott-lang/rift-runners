@@ -155,7 +155,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott reruns Size Check and Power Plan Worlds 5 to 8 (replaced: Claude ran them headless in fix rounds 3 and 4)
     - [x] Paper splash credit: dropped (the Lab replaced the paper model, Dec 9). Harpoon's job moves to the W4-L1 brief
     - [x] Worlds 5 to 8 on the robot: pass after fix round 4 (Dec 9)
-    - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels (intro, normal, test, spike, boss; no breather) to the robot (Gemini gaps 2 and 3). Not blocking; do with the W4-L1 brief
+    - [ ] Add the closest-call number (furthest creature reach per wave) and wave labels (intro, normal, test, spike, boss; no breather) to the robot (Gemini gaps 2 and 3). Built in the scratch Lab with the W4-L1 brief (Dec 10, `tools/power-plan/step8w4/patch_multi.py`, labels in `waves_final.json`); reaches the Studio Lab in S-161
   - [x] Step 3: Mr. Scott decided game feel (Dec 9): Piercing Rail stays open from W2-L2; reward upgrades as planned (specialty A opens at the next world's Level 1); no breather waves
   - [x] Step 4: plan locked (Dec 9, POWER-PLAN.md "Locked plan"; Locked tab in docs/power-plan.xlsx). Numbers: Studio Lab planned data at b21e770
   - [x] Step 5: retune Worlds 1 to 3 once, to the plan
@@ -164,7 +164,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude: test S-142 against its list (Test 72, passed Dec 9)
     - [x] Mr. Scott plays one Expert level per world (Dec 9): W1-L5 about right, W2-L4 a little easy but acceptable, W3-L4 feels good. Health stays
   - [ ] Step 6: build the rest of World 3, then Worlds 4 to 8 from the plan
-    - [ ] World 4: W4-L1 Waves 1 and 2 use one opening each (old, then new), then both (Claude, Dec 9); test on the robot in the W4-L1 brief and cut power 20 to 30% only if needed
+    - [x] World 4: W4-L1 Waves 1 and 2 use one opening each (old, then new), then both (Claude, Dec 9). Tested on the robot in the W4-L1 brief (Dec 10): two roads are not harder than one, so no power cut
+    - [x] W4-L1 Saltglass Shore brief (Opus, stage 1, Dec 10, docs/BRIEF-W4-L1.md): two-rift map S1 (coverage 0.94, roads 1,935 and 1,954 px, join at 42%), Harpoon job (fliers first, pin 1.5 s; robot air-bonus fix), Reef Crab, Gull Swarm, seven waves (18% fliers, labeled), draft health Easy 0.11, Normal 0.23, Hard 0.265, Expert 0.265, rule 3 passes on 2 seeds, World 4 rules, order bank of 48 (0 flags). Tools tools/power-plan/step8w4/
+    - [ ] Mr. Scott: answer the three W4-L1 questions (crab name, Harpoon pin, rift B warning) in one message
+    - [ ] Mr. Scott: bank the W4-L1 art (brief section 10: map painting with two rifts, Harpoon Gun, Reef Crab, Gull Swarm, harpoon line effect) in spare AI Studio time
+    - [ ] Claude (stage 2, Sonnet or Opus): prewrite S-159 to S-164 (brief section 11)
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
     - [x] Mr. Scott answered (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5 as written (48 orders)

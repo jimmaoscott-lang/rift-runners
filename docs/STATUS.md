@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 10, 2026 (Test 81): every prompt through S-158 is synced and tested (Studio a0c78c9). World 3 is done: all six levels closed. Next is the World 4 Level 1 brief (Opus). S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 10, 2026 (W4-L1 brief): every prompt through S-158 is synced and tested (Studio a0c78c9). World 3 is done. The World 4 Level 1 brief is written (docs/BRIEF-W4-L1.md); three questions wait for Mr. Scott. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
@@ -10,6 +10,7 @@ Updated December 10, 2026 (Test 81): every prompt through S-158 is synced and te
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 10 (W4-L1 brief, Opus, docs/BRIEF-W4-L1.md): Saltglass Shore, the first map with two rift openings (west sea cave and one over the shallows; roads join at 42%; coverage 0.94, longest straight 12%). Two roads are not harder than one on the robot, so no power cut. Wave 1 from the old rift, Wave 2 from the new one, then both. The Harpoon never got picked because the robot ignored air bonuses (fixed in the Lab); its job is now fliers first and a 1.5 second pin. Planned flocks trimmed (24% to 18% fliers; random plans all died to gulls and Wyverns in Wave 4). Draft health Easy 0.11, Normal 0.23, Hard 0.265, Expert 0.265; rule 3 passes (2 seeds). World 4 rules for the real game: reading pay x1.15, Overcharge pierces armor, Storm Flak and Firestorm open. Order bank of 48, 0 flags ("crab" fails the school-word check). Closest-call number and wave labels built in the scratch Lab. Questions: crab name, Harpoon pin, rift B warning.
 - Dec 10 (Test 81): S-157 and S-158 passed on Studio a0c78c9. The Wyrm is now a four-legged ice dragon, drawn largest on the field, titled FROSTFANG WYRM in ice blue; the other two bosses keep their titles. Five World 3 creatures draw at their planned sizes. No rule or balance number changed. Golden plans saved for W3-L4 and W3-L6. Stormspire Keep and Mistveil Gorge closed, so World 3 is done.
 - Dec 10 (Mr. Scott): Stormspire Keep play check passed ("good for now"; balance may change across the board once students play it). Mic TV check ok. The old Stonewatch Pass and Skyreach Bridge play checks are covered by later play. Left in World 3: S-157 and S-158 (looks), then Claude closes W3-L6 and W3-L4.
 - Dec 10 (S-156 check, S-157): S-156 passed on Studio 91ffe26 (only the comment changed; the ten temporary recordings are gone). Mr. Scott, during his play check: the Wyrm looks like a seahorse. Also: the health bar said THORNKING (every boss but the Iron Warden gets that title), and the Wyrm is drawn at the default 58 px because the engine's drawn-height list leaves it out (the size number does not set the picture). S-157 rewritten: new sprite (heavy four-legged ice dragon), drawn 144 tall, title from the boss's own name (FROSTFANG WYRM). S-158: the five other World 3 creatures added since Mistveil Gorge also draw at 58; set to the art list heights. Looks only.
@@ -51,5 +52,6 @@ Updated December 10, 2026 (Test 81): every prompt through S-158 is synced and te
 - Earlier Dec 6: W3-L4 and W3-L5 built and fixed (Tests 51 to 59); Lab speed Batch A passed; word plan for W3-L4 to W8-L5 done (docs/WORD-PLAN.md); music fix on hold (S-118); fix round 3 waits until after Mr. Scott's credit reset on Wed Dec 9.
 
 ## Do next
-1. **Next Claude session (Opus):** World 4 Level 1 brief (stage 1). W4-L1 Waves 1 and 2 use one rift opening each (old, then new), then both (Claude, Dec 9). Add the robot's closest-call number and wave labels with this brief (checklist, not blocking).
-2. **Mr. Scott, when convenient:** give the Spanish teacher `docs/spanish-review/New lines Dec 10.md` with the Dec 7 lines. In play, notice whether the Flamethrower feels worth buying.
+1. **Mr. Scott:** answer the three W4-L1 questions (brief section 12) in one message. Bank the W4-L1 art (section 10) when AI Studio has spare time.
+2. **Next Claude session (Opus):** W4-L1 stage 2 prewrite, S-159 to S-164. S-161 (two roads in the engine and Lab) is the big one.
+3. **Mr. Scott, when convenient:** give the Spanish teacher `docs/spanish-review/New lines Dec 10.md` with the Dec 7 lines. In play, notice whether the Flamethrower feels worth buying.

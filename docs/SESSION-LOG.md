@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026: W4-L1 Saltglass Shore brief (stage 1)
+
+Run by Mr. Scott. Studio repo only read (a0c78c9). Opus.
+- Scratch Lab taught two rift openings (`tools/power-plan/step8w4/patch_multi.py`): `extraPathsUv`, each wave group's opening, nearest-road placement, robot spots on every road. Closest call per wave recorded. World 4+ levels run the Power Plan rules.
+- Two-road map scorer calibrated on Stormspire Keep (0.94, same as its brief). 24 sketches; picked S1: coverage 0.94, roads 1,935 and 1,954 px, join at 42%, longest straight 12%.
+- Two roads against one road at the same health: not harder (Normal mix 0.16 against 0.07; same Wave 4 flier losses). No power cut.
+- The robot never tried the Harpoon: it ignored air bonuses when scoring towers against fliers (`patch_robot.py`). Harpoon gets fliers first and a 1.5 second pin (`patch_pin.py`); it then shows up in some best plans (2 to 8% of damage on Hard and Expert).
+- Planned waves: almost every random plan lost to gull flocks and Wyverns in Wave 4. Flocks trimmed (24% to 18% fliers). Draft health Easy 0.11, Normal 0.23, Hard 0.265, Expert 0.265 against Stormspire Keep's mix scores. Rule 3 on 2 seeds passes (Hard gaps 0; Expert best plan wins without Rail or Harpoon). Normal best plans lean on the Rail (75 to 86%).
+- Order bank of 48, 0 flags (`docs/W4-L1-ORDERS.md`); "crab" fails the classroom-safe check, so orders say "the beast".
+- Brief: `docs/BRIEF-W4-L1.md`, map picture `docs/W4-L1-map-sketch.png`. Three questions for Mr. Scott.
+- Note for the next scratch: the robot try counter is one added line in `bot.ts` addTower (`globalThis.__tries`), used with `TRIES=1`.
+
+---
+
 ## December 10, 2026: Test 81, S-157 and S-158 tested; World 3 closed
 
 Run by Mr. Scott. Studio repo only read (a0c78c9).

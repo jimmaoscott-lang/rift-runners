@@ -1,0 +1,2 @@
+closest [0.896,0.71,0.758,0.834,0.765,0.788,0.81,0.902] good [0.688,0.803,0.889,0.84,0.999,0.924,0.995,0.895]
+leak {} {"type":"icegargoyle","name":"Ice Gargoyle","count":4,"anchorDmg":12}
