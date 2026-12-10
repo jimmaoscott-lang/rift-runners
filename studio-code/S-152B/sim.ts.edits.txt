@@ -1,0 +1,241 @@
+EDITS FOR src/balance/sim.ts  (10 edits)
+Written and tested by Claude on Studio commit Studio 7f01bb1 plus S-149 and S-152. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 10 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 10 (near line 12) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  DIFFICULTIES,
+  DifficultyId,
+  FORGE_CONFIG,
+  getLevelWaves,
+  HERO_POWER_ORDER,
+  HERO_POWERS,
+----- REPLACE it with this exact text -----
+  DIFFICULTIES,
+  DifficultyId,
+  FORGE_CONFIG,
+  FROSTFANG_RULES,
+  getLevelWaves,
+  HERO_POWER_ORDER,
+  HERO_POWERS,
+----- END EDIT -----
+
+===== EDIT 2 of 10 (near line 274; inside: interface PadRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+interface DefenderRuntime {
+  id: string;
+  planIndex: number;
+  type: DefenderType;
+  pad: PadRuntime;
+----- REPLACE it with this exact text -----
+
+interface DefenderRuntime {
+  id: string;
+  /** S-152B Frost Breath: the tower does nothing until the sim clock passes this. */
+  frozenUntil?: number;
+  planIndex: number;
+  type: DefenderType;
+  pad: PadRuntime;
+----- END EDIT -----
+
+===== EDIT 3 of 10 (near line 295; inside: interface DefenderRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+interface CreatureRuntime {
+  id: string;
+  type: CreatureType;
+  cfg: SimExtraCreatureDef;
+  s: number;
+----- REPLACE it with this exact text -----
+
+interface CreatureRuntime {
+  id: string;
+  /** S-152B Frost Ward: seconds of ice shell left (adds armor; any fire hit melts it). */
+  frostWard?: number;
+  type: CreatureType;
+  cfg: SimExtraCreatureDef;
+  s: number;
+----- END EDIT -----
+
+===== EDIT 4 of 10 (near line 758; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private isCreatureFlying(cr: CreatureRuntime): boolean {
+    return (
+      Boolean(cr.cfg.flying) &&
+      !(this.powerPlanRules && cr.groundUntil > this.simClock)
+    );
+  }
+
+----- REPLACE it with this exact text -----
+  private isCreatureFlying(cr: CreatureRuntime): boolean {
+    return (
+      Boolean(cr.cfg.flying) &&
+      // S-152B: the Frostfang Wyrm is on the ground during a swoop and after its wing is torn (real levels too).
+      !((this.powerPlanRules || cr.type === 'frostwyrm') && cr.groundUntil > this.simClock)
+    );
+  }
+
+----- END EDIT -----
+
+===== EDIT 5 of 10 (near line 1686; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+    let t = 0.6;
+    for (const grp of waveDef.groups) {
+      const startAt = grp.delay !== undefined ? Math.max(0.6, grp.delay) : t;
+      let cursor = startAt;
+      const isBoss = Boolean(this.getCreatureDef(grp.type)?.isBoss);
+----- REPLACE it with this exact text -----
+
+    let t = 0.6;
+    for (const grp of waveDef.groups) {
+      // S-152B: a finalOnly group (the Frostfang Wyrm) comes only in the Final Wave.
+      if (grp.finalOnly && !this.finalWave) continue;
+      const startAt = grp.delay !== undefined ? Math.max(0.6, grp.delay) : t;
+      let cursor = startAt;
+      const isBoss = Boolean(this.getCreatureDef(grp.type)?.isBoss);
+----- END EDIT -----
+
+===== EDIT 6 of 10 (near line 1793; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (ownerCfg?.groundOnly && isFlying) return;
+    if (ownerCfg?.airOnly && !isFlying) return;
+    const baseArmor = cfg.armor || 0;
+    const shieldArmor = cr.shieldTimer > 0 ? 0.25 : 0;
+    const effectiveArmor = cr.armorShredTimer > 0 ? 0 : Math.min(0.65, baseArmor + shieldArmor);
+    const armorActive = effectiveArmor > 0;
+    let dType: SimDamageType = opts?.damageType || 'physical';
+----- REPLACE it with this exact text -----
+    if (ownerCfg?.groundOnly && isFlying) return;
+    if (ownerCfg?.airOnly && !isFlying) return;
+    const baseArmor = cfg.armor || 0;
+    // S-152B: a Frost Ward counts like a shield (the two do not stack).
+    const shieldArmor = cr.shieldTimer > 0 || (cr.frostWard || 0) > 0 ? FROSTFANG_RULES.wardArmor : 0;
+    const effectiveArmor = cr.armorShredTimer > 0 ? 0 : Math.min(0.65, baseArmor + shieldArmor);
+    const armorActive = effectiveArmor > 0;
+    let dType: SimDamageType = opts?.damageType || 'physical';
+----- END EDIT -----
+
+===== EDIT 7 of 10 (near line 1876; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+
+    if (dType === 'fire') {
+      cr.burnTimer = Math.max(cr.burnTimer, 2.0);
+    }
+
+----- REPLACE it with this exact text -----
+    }
+
+    if (dType === 'fire') {
+      // S-152B: any fire hit melts a Frost Ward.
+      cr.frostWard = 0;
+      cr.burnTimer = Math.max(cr.burnTimer, 2.0);
+    }
+
+----- END EDIT -----
+
+===== EDIT 8 of 10 (near line 2140; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          cr.hp = Math.min(cr.maxHp, cr.hp + crCfg.regen * cr.maxHp * dt);
+        }
+      }
+      if (cr.shieldTimer > 0) {
+        cr.shieldTimer = Math.max(0, cr.shieldTimer - dt);
+      }
+----- REPLACE it with this exact text -----
+          cr.hp = Math.min(cr.maxHp, cr.hp + crCfg.regen * cr.maxHp * dt);
+        }
+      }
+      if ((cr.frostWard || 0) > 0) cr.frostWard = Math.max(0, (cr.frostWard || 0) - dt);
+      if (cr.shieldTimer > 0) {
+        cr.shieldTimer = Math.max(0, cr.shieldTimer - dt);
+      }
+----- END EDIT -----
+
+===== EDIT 9 of 10 (near line 2174; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            const healAmt = Math.max(8, Math.round(ally.maxHp * 0.14));
+            ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
+            ally.shieldTimer = Math.max(ally.shieldTimer, 3.0);
+          }
+        }
+      } else if (cr.type === 'ironwarden') {
+----- REPLACE it with this exact text -----
+            const healAmt = Math.max(8, Math.round(ally.maxHp * 0.14));
+            ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
+            ally.shieldTimer = Math.max(ally.shieldTimer, 3.0);
+          }
+        }
+      } else if (crCfg.frostWard) {
+        // S-152B Frost Witch: Frost Ward on up to 3 nearby creatures (the boss first, then the toughest).
+        cr.abilityCd -= dt;
+        if (cr.abilityCd <= 0) {
+          cr.abilityCd = FROSTFANG_RULES.wardEvery;
+          const auraR = FROSTFANG_RULES.wardRange * RANGE_UNIT_PX;
+          const allies = this.creatures
+            .filter((a) => a.alive && a !== cr && !a.cfg.frostWard && within(a.x - cr.x, a.y - cr.y, auraR))
+            .sort((a, b) => (b.cfg.isBoss ? 1 : 0) - (a.cfg.isBoss ? 1 : 0) || b.maxHp - a.maxHp)
+            .slice(0, FROSTFANG_RULES.wardCount);
+          for (const ally of allies) {
+            ally.frostWard = Math.max(ally.frostWard || 0, FROSTFANG_RULES.wardSeconds);
+          }
+        }
+      } else if (cr.type === 'frostwyrm') {
+        // S-152B The Frostfang Wyrm: Frost Breath freezes the closest tower in reach (not traps) and it swoops to
+        // the ground; under 3/4 health it lands for good; at 2/3 and 1/3 health it calls 2 Frost Witches.
+        cr.abilityCd -= dt;
+        if (cr.abilityCd <= 0) {
+          const reach = FROSTFANG_RULES.breathRange * RANGE_UNIT_PX;
+          let best: DefenderRuntime | null = null;
+          let bestD = Infinity;
+          for (const d of this.defenders) {
+            if (this.getBehavior(d.type) === 'spike' || (d.frozenUntil || 0) > this.simClock) continue;
+            const dd = Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y);
+            if (dd <= reach && dd < bestD) {
+              bestD = dd;
+              best = d;
+            }
+          }
+          if (best) {
+            best.frozenUntil = this.simClock + FROSTFANG_RULES.breathFreeze;
+            cr.abilityCd = FROSTFANG_RULES.breathEvery;
+            cr.groundUntil = Math.max(cr.groundUntil, this.simClock + FROSTFANG_RULES.swoopSeconds);
+          }
+        }
+        const frac = cr.hp / Math.max(1, cr.maxHp);
+        if (frac < FROSTFANG_RULES.landAt) cr.groundUntil = Infinity;
+        const calls = FROSTFANG_RULES.callCount;
+        if (
+          (cr.summonsUsed === 0 && frac < FROSTFANG_RULES.callAt[0]) ||
+          (cr.summonsUsed === calls && frac < FROSTFANG_RULES.callAt[1])
+        ) {
+          cr.summonsUsed += calls;
+          for (let k = 0; k < calls; k++) {
+            this.spawnCreature('frostwitch', FROSTFANG_RULES.callHp, Math.max(0.01, cr.s - 0.02), k === 0 ? -18 : 18);
+          }
+        }
+      } else if (cr.type === 'ironwarden') {
+----- END EDIT -----
+
+===== EDIT 10 of 10 (near line 2292; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      prevDef = def;
+      projStartIdx = this.projectiles.length;
+      this.curDef = def;
+      const defCfg = this.getDefenderDef(def.type);
+      this.creatures = defCfg.airOnly
+        ? allCreatures.filter((c) => this.isCreatureFlying(c))
+----- REPLACE it with this exact text -----
+      prevDef = def;
+      projStartIdx = this.projectiles.length;
+      this.curDef = def;
+      // S-152B Frost Breath: a frozen tower does nothing until it thaws.
+      if ((def.frozenUntil || 0) > this.simClock) continue;
+      const defCfg = this.getDefenderDef(def.type);
+      this.creatures = defCfg.airOnly
+        ? allCreatures.filter((c) => this.isCreatureFlying(c))
+----- END EDIT -----

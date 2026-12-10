@@ -15,3 +15,21 @@ Written by Claude for S-144 and S-146. Tower and creature names inside intel car
 | Battle order card | Read the order. Then tap Ready. | Lee la orden. Luego toca Listo. |
 | Battle order card | Tap the missing word. | Toca la palabra que falta. |
 | Battle order card | Try again. | Intenta otra vez. |
+
+## Added later on December 10 (S-152, S-152B, S-153)
+
+| Where | English | Spanish |
+|---|---|---|
+| Tower name | Flamethrower | Lanzallamas |
+| Tower card | Ground only. A short blast of fire that burns packs, stops troll healing and melts Frost Ward. | Solo tierra. Una ráfaga corta de fuego que quema grupos, detiene la curación de los trolls y derrite el escudo de hielo. |
+| Specialty | Firestorm: A wider fire that keeps burning. Opens in World 4. | Tormenta de Fuego: Un fuego más amplio que sigue ardiendo. Se abre en el Mundo 4. |
+| Specialty | Blue Flame: A hotter, narrower flame that hits harder. | Llama Azul: Una llama más caliente y angosta que golpea más fuerte. |
+| Frost Witch card | Frost Witches shield nearby creatures with ice, so they take less damage. | Las Frost Witches cubren con un escudo de hielo a las criaturas cercanas, y así reciben menos daño. |
+| Frost Witch card | Fire melts the shield, so a Flamethrower near the road helps. Stop her first. | El fuego derrite el escudo, así que un Flamethrower cerca del camino ayuda. Detenla primero. |
+| Frostfang Wyrm card | A frost serpent the size of a bridge. Its breath freezes one tower for a moment, and it calls Frost Witches to help. | Una serpiente de hielo del tamaño de un puente. Su aliento congela una torre por un momento, y llama a Frost Witches para que la ayuden. |
+| Frostfang Wyrm card | It swoops low when it breathes, so ground towers get a turn. Wound it and it falls to the ground, where every tower can hit it. | Baja en picada cuando lanza su aliento, así que las torres de tierra tienen su turno. Hiérela y cae al suelo, donde todas las torres pueden golpearla. |
+| Rift Seal card | Your locks are full. Read the Rift Seal to bring the Final Wave. | Tus candados están llenos. Lee el Sello de la Grieta para traer la Oleada Final. |
+| Rift Seal screen | Read the lit sentence. Then tap Next. | Lee la oración iluminada. Luego toca Siguiente. |
+| Rift Seal screen | Read the Seal. Then tap Done. | Lee el Sello. Luego toca Listo. |
+| Rift Seal screen | Tap the amber words to hear them. Then read it again. | Toca las palabras en ámbar para oírlas. Luego léelo otra vez. |
+| Rift Seal screen | Words right / First read / This read / New personal best! | Palabras correctas / Primera lectura / Esta lectura / ¡Nuevo récord personal! |

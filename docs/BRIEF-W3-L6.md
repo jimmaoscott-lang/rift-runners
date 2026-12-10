@@ -136,7 +136,16 @@ Prewrite notes: the Lab's sim has none of the boss rules today (the planned Fros
 
 **Mr. Scott's answers (Dec 10):**
 1. One boss visit: the Wyrm comes once, in the final wave after the Rift Seal. The Iron Warden (W2-L5) stays as it is; he may change it at the end.
-2. Frost Breath: asked what it is (explained: it freezes one tower near the Wyrm for 2.5 seconds). Still open.
+2. Frost Breath: keep it (answered at the start of the prewrite session, Dec 10).
 3. Show students their reading speed: the first Seal read is the baseline, and every later read shows the new number next to it, so they see their progress each time.
 
 Decided without asking (reading and balance are Claude's call): the map, the Flamethrower's hit rule, the Witch's ward and the fire melt, the Wyrm's health and its three rules, the flier share, the waves and health, the Seal's tap path and pay, the order bank.
+
+## 11. Changes made in prewrite (Dec 10, stage 2)
+
+- **S-152 was split in two.** S-152 is the Flamethrower (34 edits). S-152B is the Frost Witch and the Wyrm (30 edits). One prompt with 61 edits was too much to copy exactly.
+- **The Seal gate moved from S-149 to S-153.** S-149 is data only. The engine starts waiting for the Seal in the same prompt that builds the Seal screen, so the game can never wait for a screen that does not exist.
+- **Two reused battle orders swapped.** Silver Crown orders 34 and 41 name a bridge; 27 and 38 took their place.
+- **S-154 runs with the World sitting, with draft numbers.** The boss can then be seen and tested on the new map. Final health is a later prompt, set on the traced road with the 16-seed rule 3 check.
+- **The Lab on the real code agrees with the brief's model** (sketched road, 4 seeds): Easy 72% random wins, Normal 39%, Hard 7%, Expert 10%.
+- Sittings: Words (S-149, S-150), World (S-151, S-152, S-152B, S-154), Seal (S-153).

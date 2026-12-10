@@ -182,11 +182,16 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott: run S-147 and sync (Studio c5b1b93). Claude tested it (Test 77, passed)
     - [ ] Mr. Scott: S-147 by hand: TV on, 5 mic words after the first; TV off, same
     - [x] Mr. Scott's decision (Dec 10): crystal limit of 1,000. Claude: Lab check on all 64 cells (Normal to Expert under 1,000; Easy best plans pass it late, numbers unchanged with the limit on), S-148 prewritten (studio-code/S-148)
-    - [ ] Mr. Scott: run S-148 before the Stormspire Keep prompts, sync. Claude tests it (`SYNCED=1 s148_limit.py`)
+    - [x] Mr. Scott: ran S-148 and synced (Studio 7f01bb1). Claude tested it (Test 78, passed)
     - [x] W3-L6 Stormspire Keep brief (Opus, stage 1, Dec 10, docs/BRIEF-W3-L6.md): map K5 (coverage 0.94), Flamethrower, Frost Witch, Frostfang Wyrm (1,400, torn wing), seven waves (16% fliers), draft health, rule 3 on 8 seeds, Rift Seal plan, order bank of 47. Tools tools/power-plan/step7/
     - [x] Mr. Scott answered (Dec 10): boss once, Iron Warden unchanged; students see WCPM with baseline and progress
-    - [ ] Mr. Scott: Frost Breath yes or no (it freezes one nearby tower for 2.5 seconds)
-    - [ ] Claude (Sonnet, stage 2): prewrite S-149 to S-154
+    - [x] Mr. Scott (Dec 10): keep Frost Breath
+    - [x] Claude (stage 2, Dec 10): S-149 to S-154 prewritten and tested (the tower and boss prompt split into S-152 and S-152B)
+    - [ ] Mr. Scott, Words sitting: run S-149, then S-150. Sync. Tell Claude so the listening page can be rebuilt, or go on
+    - [ ] Mr. Scott, World sitting: run S-151 and sync; then S-152, S-152B, S-154. Sync
+    - [ ] Mr. Scott, Seal sitting: run S-153. Sync. Read the Seal once on the mic
+    - [ ] Claude (Sonnet, stage 6): test all seven, check the traced road, set final health on it with the 16-seed rule 3 check, rebuild the listening page
+    - [ ] Spanish teacher: new lines in `docs/spanish-review/New lines Dec 10.md` (Flamethrower, Frost Witch, Wyrm, Rift Seal)
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

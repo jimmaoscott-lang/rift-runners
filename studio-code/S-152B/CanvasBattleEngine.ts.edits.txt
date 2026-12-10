@@ -1,0 +1,369 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (12 edits)
+Written and tested by Claude on Studio commit Studio 7f01bb1 plus S-149 and S-152. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 12 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 12 (near line 13) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  HeroPowerId,
+  LevelConfig,
+  specOpensLabel,
+  WaveDef,
+} from '../data/level1';
+import { sound } from '../lib/audio';
+----- REPLACE it with this exact text -----
+  HeroPowerId,
+  LevelConfig,
+  specOpensLabel,
+  FROSTFANG_RULES,
+  WaveDef,
+} from '../data/level1';
+import { sound } from '../lib/audio';
+----- END EDIT -----
+
+===== EDIT 2 of 12 (near line 154; inside: interface DefenderRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  pullCd?: number;
+  kills: number;
+  supportCount: number;
+}
+
+interface CreatureRuntime {
+----- REPLACE it with this exact text -----
+  pullCd?: number;
+  kills: number;
+  supportCount: number;
+  /** S-152B Frost Breath: seconds this tower stays frozen (it does nothing while frozen). */
+  frozenTimer?: number;
+}
+
+interface CreatureRuntime {
+----- END EDIT -----
+
+===== EDIT 3 of 12 (near line 198; inside: interface CreatureRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  supportTrackedBy: Set<DefenderType>;
+  supportTrackedByDefIds: Set<string>;
+  foamSourceDef?: DefenderRuntime | null;
+}
+
+interface ProjectileRuntime {
+----- REPLACE it with this exact text -----
+  supportTrackedBy: Set<DefenderType>;
+  supportTrackedByDefIds: Set<string>;
+  foamSourceDef?: DefenderRuntime | null;
+  /** S-152B Frost Ward: seconds of ice shell left (adds armor; any fire hit melts it). */
+  frostWard?: number;
+  /** S-152B Frostfang Wyrm: seconds left on the ground after a Frost Breath swoop. */
+  swoopTimer?: number;
+  /** S-152B Frostfang Wyrm: torn wing, on the ground for good. */
+  landed?: boolean;
+}
+
+interface ProjectileRuntime {
+----- END EDIT -----
+
+===== EDIT 4 of 12 (near line 1908; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  // S-152: is this creature in the air right now? Use this at EVERY place that asks whether a creature flies
+  // (aim, splash, traps, golems), never CREATURES[type].flying, so a creature that lands is treated as landed.
+  private isFlying(cr: CreatureRuntime): boolean {
+    return !!CREATURES[cr.type].flying;
+  }
+
+  private sortTargetsByPriority(
+----- REPLACE it with this exact text -----
+
+  // S-152: is this creature in the air right now? Use this at EVERY place that asks whether a creature flies
+  // (aim, splash, traps, golems), never CREATURES[type].flying, so a creature that lands is treated as landed.
+  // S-152B: the Frostfang Wyrm is on the ground during a swoop and after its wing is torn.
+  private isFlying(cr: CreatureRuntime): boolean {
+    return !!CREATURES[cr.type].flying && !cr.landed && !((cr.swoopTimer || 0) > 0);
+  }
+
+  private sortTargetsByPriority(
+----- END EDIT -----
+
+===== EDIT 5 of 12 (near line 2042; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+    let t = 0.6;
+    for (const grp of waveDef.groups) {
+      const startAt = grp.delay !== undefined ? Math.max(0.6, grp.delay) : t;
+      let cursor = startAt;
+      const isBoss = Boolean(CREATURES[grp.type]?.isBoss);
+----- REPLACE it with this exact text -----
+
+    let t = 0.6;
+    for (const grp of waveDef.groups) {
+      // S-152B: a finalOnly group (the Frostfang Wyrm) comes only in the Final Wave.
+      if (grp.finalOnly && !this.finalWave) continue;
+      const startAt = grp.delay !== undefined ? Math.max(0.6, grp.delay) : t;
+      let cursor = startAt;
+      const isBoss = Boolean(CREATURES[grp.type]?.isBoss);
+----- END EDIT -----
+
+===== EDIT 6 of 12 (near line 2193; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (!cr.alive) return;
+    const cfg = CREATURES[cr.type];
+    const baseArmor = cfg.armor || 0;
+    const shieldArmor = cr.shieldTimer > 0 ? 0.25 : 0;
+    const effectiveArmor = cr.armorShredTimer > 0 ? 0 : Math.min(0.65, baseArmor + shieldArmor);
+    const armorActive = effectiveArmor > 0;
+    const dType = opts?.damageType || 'physical';
+----- REPLACE it with this exact text -----
+    if (!cr.alive) return;
+    const cfg = CREATURES[cr.type];
+    const baseArmor = cfg.armor || 0;
+    // S-152B: a Frost Ward counts like a shield (the two do not stack).
+    const shieldArmor = cr.shieldTimer > 0 || (cr.frostWard || 0) > 0 ? FROSTFANG_RULES.wardArmor : 0;
+    const effectiveArmor = cr.armorShredTimer > 0 ? 0 : Math.min(0.65, baseArmor + shieldArmor);
+    const armorActive = effectiveArmor > 0;
+    const dType = opts?.damageType || 'physical';
+----- END EDIT -----
+
+===== EDIT 7 of 12 (near line 2293; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+
+    if (dType === 'fire') {
+      cr.burnTimer = Math.max(cr.burnTimer, 2.0);
+    }
+
+----- REPLACE it with this exact text -----
+    }
+
+    if (dType === 'fire') {
+      // S-152B: any fire hit melts a Frost Ward (this hit was still cut by it; the next is not).
+      if ((cr.frostWard || 0) > 0) {
+        cr.frostWard = 0;
+        // S-152B look: AI Studio may restyle
+        this.spawnFloatingText(cr.x, cr.y - 62, 'WARD MELTED!', '#fb923c', 0.9);
+      }
+      cr.burnTimer = Math.max(cr.burnTimer, 2.0);
+    }
+
+----- END EDIT -----
+
+===== EDIT 8 of 12 (near line 2366; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      }
+
+      if (cfg.isBoss) {
+        const bossTitle = cr.type === 'ironwarden' ? 'IRON WARDEN FALLS!' : 'THORNKING FALLS!';
+        this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+        this.rings.push({
+          x: cr.x,
+----- REPLACE it with this exact text -----
+      }
+
+      if (cfg.isBoss) {
+        const bossTitle =
+          cr.type === 'ironwarden'
+            ? 'IRON WARDEN FALLS!'
+            : cr.type === 'frostwyrm'
+            ? 'THE WYRM FALLS!'
+            : 'THORNKING FALLS!';
+        this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+        this.rings.push({
+          x: cr.x,
+----- END EDIT -----
+
+===== EDIT 9 of 12 (near line 2859; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          }
+        }
+      }
+      if (cr.shieldTimer > 0) {
+        cr.shieldTimer = Math.max(0, cr.shieldTimer - dt);
+      }
+----- REPLACE it with this exact text -----
+          }
+        }
+      }
+      if ((cr.frostWard || 0) > 0) cr.frostWard = Math.max(0, (cr.frostWard || 0) - dt);
+      if ((cr.swoopTimer || 0) > 0) cr.swoopTimer = Math.max(0, (cr.swoopTimer || 0) - dt);
+      if (cr.shieldTimer > 0) {
+        cr.shieldTimer = Math.max(0, cr.shieldTimer - dt);
+      }
+----- END EDIT -----
+
+===== EDIT 10 of 12 (near line 2912; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              this.spawnFloatingText(ally.x, ally.y - 54, `+${healAmt}`, '#fde047', 0.9);
+            }
+          }
+        }
+      } else if (cr.type === 'ironwarden') {
+        // The Iron Warden boss: periodic Iron Aegis warhammer slam shields nearby escorts & spawns Cinder Imps
+----- REPLACE it with this exact text -----
+              this.spawnFloatingText(ally.x, ally.y - 54, `+${healAmt}`, '#fde047', 0.9);
+            }
+          }
+        }
+      } else if (crCfg.frostWard) {
+        // S-152B Frost Witch: Frost Ward on up to 3 nearby creatures (the boss first, then the toughest).
+        // She cannot ward herself or another Witch.
+        cr.abilityCd -= dt;
+        if (cr.abilityCd <= 0) {
+          cr.abilityCd = FROSTFANG_RULES.wardEvery;
+          const auraR = FROSTFANG_RULES.wardRange * this.RANGE_UNIT_PX;
+          const allies = this.creatures
+            .filter(
+              (a) =>
+                a.alive &&
+                a !== cr &&
+                !CREATURES[a.type].frostWard &&
+                Math.hypot(a.x - cr.x, a.y - cr.y) <= auraR
+            )
+            .sort(
+              (a, b) =>
+                (CREATURES[b.type].isBoss ? 1 : 0) - (CREATURES[a.type].isBoss ? 1 : 0) || b.maxHp - a.maxHp
+            )
+            .slice(0, FROSTFANG_RULES.wardCount);
+          for (const ally of allies) {
+            ally.frostWard = Math.max(ally.frostWard || 0, FROSTFANG_RULES.wardSeconds);
+          }
+          if (allies.length > 0) {
+            // S-152B look: AI Studio may restyle
+            this.rings.push({
+              x: cr.x,
+              y: cr.y - 20,
+              r0: 10,
+              r1: auraR * 0.7,
+              color: '#7dd3fc',
+              lineWidth: 3,
+              age: 0,
+              life: 0.45,
+              fillAlpha: 0.06,
+            });
+          }
+        }
+      } else if (cr.type === 'frostwyrm') {
+        // S-152B The Frostfang Wyrm. Frost Breath: freezes the closest tower in reach (not traps) and swoops to the
+        // ground. Torn wing: under 3/4 health it lands for good. Witch call: at 2/3 and 1/3 health, 2 Frost Witches.
+        cr.abilityCd -= dt;
+        if (cr.abilityCd <= 0) {
+          const reach = FROSTFANG_RULES.breathRange * this.RANGE_UNIT_PX;
+          let best: DefenderRuntime | null = null;
+          let bestD = Infinity;
+          for (const d of this.defenders) {
+            if (d.type === 'spike' || (d.frozenTimer || 0) > 0) continue;
+            const dd = Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y);
+            if (dd <= reach && dd < bestD) {
+              bestD = dd;
+              best = d;
+            }
+          }
+          if (best) {
+            best.frozenTimer = FROSTFANG_RULES.breathFreeze;
+            cr.abilityCd = FROSTFANG_RULES.breathEvery;
+            cr.swoopTimer = FROSTFANG_RULES.swoopSeconds;
+            // S-152B look: AI Studio may restyle
+            this.rings.push({
+              x: best.pad.x,
+              y: best.pad.y - 30,
+              r0: 8,
+              r1: 46,
+              color: '#bae6fd',
+              lineWidth: 4,
+              age: 0,
+              life: 0.5,
+              fillAlpha: 0.18,
+            });
+            this.spawnFloatingText(cr.x, cr.y - 96, 'FROST BREATH!', '#7dd3fc', 1.2);
+            this.spawnFloatingText(best.pad.x, best.pad.y - 84, 'FROZEN', '#bae6fd', 1.0);
+            sound.sfx('frost', 120);
+          }
+        }
+        const frac = cr.hp / Math.max(1, cr.maxHp);
+        if (!cr.landed && frac < FROSTFANG_RULES.landAt) {
+          cr.landed = true;
+          // S-152B look: AI Studio may restyle
+          this.shakeTimer = Math.max(this.shakeTimer, 0.3);
+          this.shakeStrength = Math.max(this.shakeStrength, 7);
+          this.spawnBurst(cr.x, cr.y - 10, '#bae6fd', 16);
+          this.spawnFloatingText(cr.x, cr.y - 110, 'TORN WING! IT IS ON THE GROUND', '#fbbf24', 1.2);
+        }
+        const calls = FROSTFANG_RULES.callCount;
+        if (
+          (cr.summonsUsed === 0 && frac < FROSTFANG_RULES.callAt[0]) ||
+          (cr.summonsUsed === calls && frac < FROSTFANG_RULES.callAt[1])
+        ) {
+          cr.summonsUsed += calls;
+          for (let k = 0; k < calls; k++) {
+            this.spawnCreature('frostwitch', FROSTFANG_RULES.callHp, Math.max(0.01, cr.s - 0.02), k === 0 ? -18 : 18);
+          }
+          // S-152B look: AI Studio may restyle
+          this.spawnFloatingText(cr.x, cr.y - 124, 'WITCH CALL!', '#c4b5fd', 1.1);
+        }
+      } else if (cr.type === 'ironwarden') {
+        // The Iron Warden boss: periodic Iron Aegis warhammer slam shields nearby escorts & spawns Cinder Imps
+----- END EDIT -----
+
+===== EDIT 11 of 12 (near line 3142; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    for (const def of this.defenders) {
+      def.pulsePhase += dt * 3;
+      if (def.recoil > 0) def.recoil = Math.max(0, def.recoil - dt * 2.6);
+
+      const st = this.getDefenderStats(def);
+
+----- REPLACE it with this exact text -----
+    for (const def of this.defenders) {
+      def.pulsePhase += dt * 3;
+      if (def.recoil > 0) def.recoil = Math.max(0, def.recoil - dt * 2.6);
+
+      // S-152B Frost Breath: a frozen tower does nothing until it thaws.
+      if ((def.frozenTimer || 0) > 0) {
+        def.frozenTimer = Math.max(0, (def.frozenTimer || 0) - dt);
+        continue;
+      }
+
+      const st = this.getDefenderStats(def);
+
+----- END EDIT -----
+
+===== EDIT 12 of 12 (near line 5225; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    for (const it of items) {
+      it.draw();
+    }
+  }
+
+  private drawDefenderSprite(ctx: CanvasRenderingContext2D, def: DefenderRuntime) {
+----- REPLACE it with this exact text -----
+    for (const it of items) {
+      it.draw();
+    }
+
+    // S-152B look: AI Studio may restyle (ice ring on a warded creature, ice shell on a frozen tower)
+    for (const cr of this.creatures) {
+      if (!cr.alive || !((cr.frostWard || 0) > 0)) continue;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.9)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(cr.x, cr.y - 22, 20 * CREATURES[cr.type].size, 26 * CREATURES[cr.type].size, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    for (const def of this.defenders) {
+      if (!((def.frozenTimer || 0) > 0)) continue;
+      ctx.save();
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.35)';
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.95)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(def.pad.x, def.pad.y - 40, 30, 50, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  private drawDefenderSprite(ctx: CanvasRenderingContext2D, def: DefenderRuntime) {
+----- END EDIT -----

@@ -1,0 +1,149 @@
+EDITS FOR src/data/level1.ts  (5 edits)
+Written and tested by Claude on Studio commit Studio 7f01bb1 plus S-149. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 122; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'acid'
+  | 'foam'
+  | 'lens'
+  | 'flak';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'acid'
+  | 'foam'
+  | 'lens'
+  | 'flak'
+  | 'flame';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 139; inside: export interface DefenderDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-144: Flak Cannon. airOnly: aims at and damages flying creatures only (its splash too).
+  // behavior and damageType tell the Balance Lab which tower it fights like (the game reads def.type).
+  airOnly?: boolean;
+  behavior?: DefenderType;
+  damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+  levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+----- REPLACE it with this exact text -----
+  // S-144: Flak Cannon. airOnly: aims at and damages flying creatures only (its splash too).
+  // behavior and damageType tell the Balance Lab which tower it fights like (the game reads def.type).
+  airOnly?: boolean;
+  // S-152: Flamethrower. groundOnly: aims at and damages creatures on the ground only (its splash too).
+  groundOnly?: boolean;
+  behavior?: DefenderType;
+  damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+  levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 1250; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
+// Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
+export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+  flak: 'World 4',
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-152: Flamethrower. Numbers from the Balance Lab's planned data (Power Plan, locked Dec 9). Ground only.
+  // Each shot hits its target and every ground creature within its splash. Fire: stops troll healing for
+  // 2 seconds and melts Frost Ward. Firestorm opens in World 4 (its burn is written then). Do not change without Claude.
+  flame: {
+    id: 'flame',
+    name: 'Flamethrower',
+    shortName: 'Flame',
+    desc: 'Ground only. A short blast of fire that burns packs, stops troll healing and melts Frost Ward.',
+    kind: 'tower',
+    cost: 125,
+    up: [85, 130],
+    groundOnly: true,
+    behavior: 'ember',
+    damageType: 'fire',
+    levels: [
+      { dmg: 12.0, range: 4.2, rate: 3.0, splash: 2.0 },
+      { dmg: 17.3, range: 4.2, rate: 3.0, splash: 2.0 },
+      { dmg: 24.0, range: 4.2, rate: 3.0, splash: 2.0 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Firestorm',
+        desc: 'A wider fire that keeps burning. Opens in World 4.',
+        cost: 185,
+        stats: { dmg: 25.8, range: 4.6, rate: 3.0, splash: 2.8, burnDps: 17.1 },
+      },
+      b: {
+        id: 'b',
+        name: 'Blue Flame',
+        desc: 'A hotter, narrower flame that hits harder.',
+        cost: 185,
+        stats: { dmg: 37.8, range: 4.4, rate: 3.2, splash: 1.6 },
+      },
+    },
+  },
+};
+
+// S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
+// Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
+export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+  flak: 'World 4',
+  flame: 'World 4',
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 1277; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'foam',
+  'lens',
+  'flak',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'foam',
+  'lens',
+  'flak',
+  'flame',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 6056; inside: export const W3_LEVEL6: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  cutscenes: W3_L6_CUTSCENES,
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+  { hp: 1.0, groups: [
+----- REPLACE it with this exact text -----
+  cutscenes: W3_L6_CUTSCENES,
+};
+
+// S-152: the Flamethrower joins Stormspire Keep. Firestorm opens in World 4 (Storm Flak stays locked here too).
+W3_LEVEL6.defenders = [...W3_LEVEL5.defenders, 'flame'];
+W3_LEVEL6.lockedSpecs = { ...W3_LEVEL5.lockedSpecs, flame: 'a' };
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+  { hp: 1.0, groups: [
+----- END EDIT -----

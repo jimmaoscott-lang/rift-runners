@@ -1,0 +1,151 @@
+EDITS FOR src/data/level1.ts  (5 edits)
+Written and tested by Claude on Studio commit Studio 7f01bb1 plus S-149 and S-152. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 172; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'miststalker'
+  | 'avalancheram'
+  | 'stormhawk'
+  | 'icegargoyle';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'miststalker'
+  | 'avalancheram'
+  | 'stormhawk'
+  | 'icegargoyle'
+  | 'frostwitch'
+  | 'frostwyrm';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 196; inside: export interface CreatureDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  arrowResist?: number;
+  regen?: number;
+  splitsInto?: { type: CreatureType; count: number };
+}
+
+export interface WaveGroup {
+----- REPLACE it with this exact text -----
+  arrowResist?: number;
+  regen?: number;
+  splitsInto?: { type: CreatureType; count: number };
+  // S-152B: Frost Witch. Casts Frost Ward on nearby creatures (FROSTFANG_RULES).
+  frostWard?: boolean;
+}
+
+export interface WaveGroup {
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 203; inside: export interface WaveGroup {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  count: number;
+  gap: number;
+  delay?: number;
+}
+
+export interface WaveDef {
+----- REPLACE it with this exact text -----
+  count: number;
+  gap: number;
+  delay?: number;
+  // S-152B: this group comes only when the wave is the Final Wave (the boss). Never in an extra or bonus wave.
+  finalOnly?: boolean;
+}
+
+export interface WaveDef {
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 1291; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  },
+};
+
+// S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
+// Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
+export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+----- REPLACE it with this exact text -----
+  },
+};
+
+// S-152B (Claude, W3-L6 brief): the Frost Witch's ward and the Frostfang Wyrm's three rules. The game engine and
+// the Balance Lab both read these, so they agree. Do not change without Claude.
+export const FROSTFANG_RULES = {
+  /** Frost Ward: every wardEvery seconds a Frost Witch wards up to wardCount creatures within wardRange (the boss first, then the toughest). */
+  wardEvery: 4,
+  wardRange: 3.0,
+  wardCount: 3,
+  /** The ward lasts wardSeconds and adds wardArmor (armor still tops out at 0.65). Any fire hit melts it. */
+  wardSeconds: 3.5,
+  wardArmor: 0.25,
+  /** Frost Breath: with a tower (not a trap) within breathRange, every breathEvery seconds the Wyrm freezes the closest one for breathFreeze seconds. */
+  breathRange: 4.0,
+  breathEvery: 9,
+  breathFreeze: 2.5,
+  /** Each breath, the Wyrm swoops to the ground for swoopSeconds (ground towers can hit it). */
+  swoopSeconds: 3,
+  /** Torn wing: under this share of its health the Wyrm lands for good. */
+  landAt: 0.75,
+  /** Witch call: under each of these shares of its health it calls callCount Frost Witches (health multiplier callHp). */
+  callAt: [0.67, 0.34],
+  callCount: 2,
+  callHp: 1.6,
+} as const;
+
+// S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
+// Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
+export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 1579; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    hit: 18,
+    size: 1.2,
+    flying: true,
+    armor: 0.4,
+  },
+};
+----- REPLACE it with this exact text -----
+    hit: 18,
+    size: 1.2,
+    flying: true,
+    armor: 0.4,
+  },
+  // S-152B: Stormspire Keep. Frost Witch from the planned data. The Wyrm's health is 1,400 (planned 2,200): see
+  // docs/BRIEF-W3-L6.md section 3 in jimmaoscott-lang/rift-runners. Do not change without Claude.
+  frostwitch: {
+    id: 'frostwitch',
+    name: 'Frost Witch',
+    hp: 180,
+    speed: 1.1,
+    anchor: 3,
+    shards: 8,
+    hit: 18,
+    size: 1.0,
+    slowResist: 0.4,
+    frostWard: true,
+  },
+  frostwyrm: {
+    id: 'frostwyrm',
+    name: 'The Frostfang Wyrm',
+    hp: 1400,
+    speed: 0.6,
+    anchor: 12,
+    shards: 80,
+    hit: 18,
+    size: 1.6,
+    flying: true,
+    isBoss: true,
+    slowResist: 0.6,
+    gravityResist: 0.95,
+    armor: 0.4,
+  },
+};
+----- END EDIT -----

@@ -1,0 +1,96 @@
+EDITS FOR src/lib/metrics.ts  (5 edits)
+Written and tested by Claude on Studio commit Studio 7f01bb1 plus S-149, S-152 and S-152B. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 11) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  PatternKey,
+  WardenVoiceId,
+} from '../data/level1';
+
+const STORAGE_KEY = 'rift_runners_gemini_w1l1_v1';
+
+----- REPLACE it with this exact text -----
+  PatternKey,
+  WardenVoiceId,
+} from '../data/level1';
+import { asSealLength, DEFAULT_SEAL_LENGTH, SealLength } from '../data/riftSeal';
+
+const STORAGE_KEY = 'rift_runners_gemini_w1l1_v1';
+
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 97; inside: export interface GameSettings {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  showLevelReport: boolean;
+  teacherCode: string;
+  tapOnlyMode: boolean;
+  languageAsked: boolean; // S-129: the first-launch Spanish help question was answered on this device
+}
+
+----- REPLACE it with this exact text -----
+  showLevelReport: boolean;
+  teacherCode: string;
+  tapOnlyMode: boolean;
+  sealLength: SealLength; // S-153: Teacher setting, Rift Seal passage length (short, normal, long)
+  languageAsked: boolean; // S-129: the first-launch Spanish help question was answered on this device
+}
+
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 343; inside: export const DEFAULT_SETTINGS: GameSettings = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  showLevelReport: true,
+  teacherCode: 'rift2026',
+  tapOnlyMode: false,
+  languageAsked: false,
+};
+
+----- REPLACE it with this exact text -----
+  showLevelReport: true,
+  teacherCode: 'rift2026',
+  tapOnlyMode: false,
+  sealLength: DEFAULT_SEAL_LENGTH,
+  languageAsked: false,
+};
+
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 392; inside: export function buildAccommodationSnapshot() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (settings.speakFirst > 0) readingSupports.push(`Speak First (${settings.speakFirst} tries)`);
+  if (!settings.speakRunes) readingSupports.push('Tap Mode for Runes');
+  if (settings.tapOnlyMode) readingSupports.push('Tap only mode (no microphone)');
+
+  const voiceAdaptations: string[] = [];
+  for (const vp of voiceProfiles) {
+----- REPLACE it with this exact text -----
+  if (settings.speakFirst > 0) readingSupports.push(`Speak First (${settings.speakFirst} tries)`);
+  if (!settings.speakRunes) readingSupports.push('Tap Mode for Runes');
+  if (settings.tapOnlyMode) readingSupports.push('Tap only mode (no microphone)');
+  if (settings.sealLength === 'short') readingSupports.push('Rift Seal length: short');
+  if (settings.sealLength === 'long') readingSupports.push('Rift Seal length: long');
+
+  const voiceAdaptations: string[] = [];
+  for (const vp of voiceProfiles) {
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 680; inside: export function loadProgress(): StoredProgress {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    mergedSettings.readIntelAloud = Boolean(mergedSettings.readIntelAloud);
+    mergedSettings.showLevelReport = mergedSettings.showLevelReport !== false;
+    mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode === true;
+    if (
+      typeof mergedSettings.teacherCode !== 'string' ||
+      !/^[A-Za-z0-9]{4,20}$/.test(mergedSettings.teacherCode)
+----- REPLACE it with this exact text -----
+    mergedSettings.readIntelAloud = Boolean(mergedSettings.readIntelAloud);
+    mergedSettings.showLevelReport = mergedSettings.showLevelReport !== false;
+    mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode === true;
+    mergedSettings.sealLength = asSealLength(mergedSettings.sealLength);
+    if (
+      typeof mergedSettings.teacherCode !== 'string' ||
+      !/^[A-Za-z0-9]{4,20}$/.test(mergedSettings.teacherCode)
+----- END EDIT -----

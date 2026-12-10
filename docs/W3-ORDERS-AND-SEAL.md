@@ -95,7 +95,7 @@ Line 13 and boss line 10 match the game: fire stops the Crag Troll's healing.
 
 ## 2. Battle orders: World 3 boss level
 
-Use these plus the W3-L5 bank. Silent e words carry 29% of the words here (the boss locks are a_e, i_e, o_e, u_e). "Boss" stands for the boss creature until it is named; if its name decodes, swap it in.
+Stormspire Keep's bank (S-149, Dec 10) is these 34 plus the 13 W3-L5 orders listed under them: 47. Orders 18 and 20 were changed for the Keep's map (a gate, no bridge) and 34 is new (docs/BRIEF-W3-L6.md section 8). Silent e words carry 29% of the words here (the boss locks are a_e, i_e, o_e, u_e). "Boss" stands for the boss creature until it is named; if its name decodes, swap it in.
 
 <!-- check: w3-boss Boss orders 3-8 words -->
 1. Hold the line at the gate.
@@ -115,9 +115,9 @@ Use these plus the W3-L5 bank. Silent e words carry 29% of the words here (the b
 15. Hold still. Then strike.
 16. Stride up the ridge.
 17. Make the line wide.
-18. Take the bridge. Hold the ledge.
+18. Take the gate. Hold the ledge.
 19. Rise up. Strike the boss.
-20. Cut the rope on the bridge.
+20. Use flame on the witch.
 21. Fling the rock at it.
 22. Hope is not a plan. Strike fast.
 23. Same plan. Strike the side.
@@ -131,9 +131,10 @@ Use these plus the W3-L5 bank. Silent e words carry 29% of the words here (the b
 31. The troll froze. Smash it.
 32. Spike Pit at the gate. Then strike.
 33. Shake the ridge. Let the rock slide.
+34. Strike the witch, then the boss.
 <!-- end check -->
 
-Best W3-L5 orders to reuse at the boss (they hold silent e or review the W3-L5 locks): 2, 3, 9, 11, 13, 14, 20, 26, 28, 34, 36, 41, 44.
+W3-L5 orders reused at the boss (they hold silent e or review the W3-L5 locks): 2, 3, 9, 11, 13, 14, 20, 26, 27, 28, 36, 38, 44. (Dec 10, S-149: 34 and 41 name a bridge, which Stormspire Keep does not have, so 27 and 38 took their place.)
 
 ---
 
@@ -162,11 +163,11 @@ The rift spun like a white flame. Then it froze and broke like thin ice. The pas
 <!-- end check -->
 
 <!-- check: w3-boss B normal -->
-The last troll fell at the bridge. We ran up the ridge, where the rift spun like a white flame. We held the line, and the flame shrank. The rift froze, then broke like thin ice. The pass was safe.
+The last troll fell at the gate. We ran up the ridge, where the rift spun like a white flame. We held the line, and the flame shrank. The rift froze, then broke like thin ice. The pass was safe.
 <!-- end check -->
 
 <!-- check: w3-boss B long -->
-The last troll fell at the bridge. We ran up the ridge to the top of the pass, where the rift spun in the mist like a white flame. Cold smoke rose off the stone. We held the line, and the flame shrank. The rift froze, then broke like thin ice. The pass was safe, and we went home.
+The last troll fell at the gate. We ran up the ridge to the top of the pass, where the rift spun in the mist like a white flame. Cold smoke rose off the stone. We held the line, and the flame shrank. The rift froze, then broke like thin ice. The pass was safe, and we went home.
 <!-- end check -->
 
 ### Candidate C, "Let Go" (the squad leader speaking)

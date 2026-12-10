@@ -23,9 +23,308 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-154: Stormspire Keep's own waves and health (draft numbers; the Frostfang Wyrm joins the Final Wave)
+
+Status: ready (Dec 10). Run after S-152B.
+Prewritten code: yes (tested on Studio 7f01bb1 plus S-149, S-152, S-152B and S-153; folder studio-code/S-154/)
+Goes with: docs/BRIEF-W3-L6.md section 4; Level workflow stage 5
+
+Why: Stormspire Keep still plays Skyreach Bridge's waves. This gives it its own 7 waves, with Frost Witches from Wave 2 and the Frostfang Wyrm in the Final Wave. The health numbers are a draft measured on the sketched road. Claude sets them again once the painted road is traced (S-151).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-154: Stormspire Keep (W3-L6) gets its own waves and health. Do only this task. S-152 and S-152B must already be in the code.
+
+Files to change: src/data/level1.ts (1 edit), docs/SESSION-LOG.md.
+Leave alone: every other file, every other level, Stormspire Keep's words, runes, map fields and tower list, every creature and defender number, speech, audio, save data.
+
+1. Apply studio-code/S-154/level1.ts.edits.txt from jimmaoscott-lang/rift-runners (main branch) to src/data/level1.ts. Copy exactly. If the FIND text is not in the file, stop and tell Mr. Scott.
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-154: Stormspire Keep has its own 7 waves (Frost Witches from Wave 2; the Frostfang Wyrm comes once, in the Final Wave) and draft health Easy 0.156, Normal 0.30, Hard 0.247, Expert 0.22. Claude sets the health again on the traced road. Code from studio-code/S-154."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Stormspire Keep, Frost Witches show up from Wave 2.
+3. Fill the locks and reach the Final Wave: the Frostfang Wyrm comes once, in that wave.
+4. The Silver Crown plays as before.
+
+CLAUDE TESTS AFTER:
+- level1.ts equals the tested file apart from S-151's map lines; `studio-code/S-154/s154.test.ts` 5 of 5.
+- Lab on the traced road at 4 seeds, then the 16-seed rule 3 check (without the Flamethrower, without the Rail). Final health goes out as a new prompt.
+
+---
+
+## S-153: The Rift Seal (the first passage a student reads: "The Rift Froze")
+
+Status: ready (Dec 10). Run after S-149, S-152 and S-152B.
+Prewritten code: yes (the reading logic, the scoring, the speed record, the Seal length setting and the engine gate; tested on Studio 7f01bb1 plus S-149, S-152 and S-152B; folder studio-code/S-153/). The Seal screen, the offer card and the Settings control are AI Studio's.
+Goes with: docs/BRIEF-W3-L6.md section 7; DESIGN.md section 7; Mr. Scott's answers (Dec 10): show students their reading speed, first read is the baseline
+
+Why: The Rift Seal is the game's first passage: 3 to 6 connected sentences made only of patterns the student has been taught. Once the locks are full and 6 waves are done, the student reads the Seal, and that brings the Final Wave and the Frostfang Wyrm. Read aloud, it is scored one sentence at a time by the speech worker and shows words right and words correct per minute next to the student's first read. In Tap only mode it is a full path of its own.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-153: the Rift Seal screen in Stormspire Keep (W3-L6). Do only this task. S-149, S-152 and S-152B must already be in the code.
+
+Files to change: new src/lib/sealReading.ts (copied), src/lib/speech.ts (1 edit), src/lib/metrics.ts (5 edits), src/game/CanvasBattleEngine.ts (7 edits), src/App.tsx (wiring only), one new screen component (for example src/components/RiftSealScreen.tsx, your design), src/components/SettingsModal.tsx (one new row in the Teacher area), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/data/riftSeal.ts and src/data/battleOrders.ts (do not retype or change the passage, the checks or the pay), the Rune Forge's words and pay, word speech checking, voice fits, Spanish help settings, battle orders, the crystal limit, the teacher lock, waves, balance, towers, creatures, maps and the Balance Lab.
+
+1. Copy studio-code/S-153/sealReading.ts from jimmaoscott-lang/rift-runners (main branch) to src/lib/sealReading.ts exactly. Apply studio-code/S-153/speech.ts.edits.txt (1 edit), metrics.ts.edits.txt (5 edits) and CanvasBattleEngine.ts.edits.txt (7 edits), in order. Copy exactly. If a FIND text is not in the file, stop and tell Mr. Scott which one. Read studio-code/S-153/README.md: it lists every function the screen calls, in order.
+
+2. What the engine now does (already in the edits; do not write your own rules): the snapshot has snap.sealDue and snap.sealDone. On Stormspire Keep, once the locks are full and 6 waves are done, snap.sealDue is true between waves and the next wave will not start until the screen calls engineRef.current?.completeRiftSeal().
+
+3. Wiring in src/App.tsx:
+   - State: sealOpen (boolean). A ref sealPaidRef (boolean), set to false wherever battleOrderRunRef is reset (a battle starts or restarts).
+   - The offer card. When snap.sealDue is true, no battle order card is open and the Seal screen is closed, show a card in the Rune Forge column, in the same place and style as the battle order card. Title: "Rift Seal". Text: "Your locks are full. Read the Rift Seal to bring the Final Wave." Button: "Read the Rift Seal". Tapping the text speaks it (sound.speakNarration). No timer. The student may keep building before they tap the button. If a battle order is due at the same moment, the battle order comes first.
+   - Opening the screen: remember whether the battle was paused, call engineRef.current?.setPaused(true), set sealOpen true. Closing it: set the pause back to what it was.
+   - The length comes from settings.sealLength. The passage comes from getRiftSeal(activeLevel).
+   - Pay with the existing handlePayCrystals(amount), once a battle (sealPaidRef). Do not call anything that counts a Forge word, a lock, the Mega Forge streak or hero power charge.
+   - When the student taps Continue on the result, call engineRef.current?.completeRiftSeal() and close the screen. Call it after either path and after any result, right or wrong. If the student leaves with Back before finishing, do not call it; the offer card shows again.
+
+4. The Seal screen (your design; a full reading screen over the battle; readable at 1366 x 768 and 1093 x 614 with no scrolling at Normal length; Lexend or OpenDyslexic as chosen; passage text at least 24 px, high contrast; no timer, no countdown, no clock on screen at any point):
+   - Title: "Rift Seal" and the passage title (seal.title).
+   - The passage, one sentence per line or as a paragraph, built from sealWords / sealTokens. Every word is its own tap target and plays that word's clip (sound.speakWord, the same as the battle order card). A speaker button plays the whole passage word by word.
+   - Two buttons under it when canReadSealAloud() is true: "Read it aloud" and "Read it, then tap Done". When canReadSealAloud() is false (Tap only mode, or the checker is offline) show only "Done" with the line "Read the Seal. Then tap Done."
+   - A "Back" button that closes the screen without finishing.
+
+5. Read aloud path (call startSealRead from the student's tap on "Read it aloud", exactly as the README shows):
+   - onSentence(i): light sentence i and dim the others. Show the line "Read the lit sentence. Then tap Next." and a "Next" button (on the last sentence the button says "Finish"). Next calls reader.next(). Tapping a word to hear it is turned off while the mic is recording. A small mic level meter from onLevel is welcome.
+   - onChecking: show "Checking your read..." (no spinner countdown).
+   - onDone with ok true: result = sealReadResult(r.wordsRight, r.wordsTotal); speed = recordSealRead(seal.id, length, r). If sealPaidRef is false: pay sealPay(activeLevel, true, result) and set sealPaidRef true. Then show the result:
+     - The passage again with each word colored from r.sentences (right: normal bright text; missed: amber with an underline, never red). Every word can be tapped to hear.
+     - "Words right: 36 of 40"
+     - Reading speed, shown to the student (Mr. Scott, Dec 10). First read: "First read: 62 words a minute". Later reads: "First read: 62. This read: 70 (+8)". Use speed.baseline.wcpm, speed.last.wcpm and speed.change; show a minus change plainly, with no bad-news color. Add "New personal best!" when speed.isBest and it is not the first read.
+     - What was paid: "+90 Rift Seal" (or the amount paid). On a repeat read show "Practice read. No crystals."
+     - If result is 'help': the line "Tap the amber words to hear them. Then read it again."
+     - Buttons: "Read it again" (starts the read aloud path again; pays nothing; still records the speed) and "Continue" (step 3).
+     - Add each word in r.missed to the Words to practice list the Forge's misses go to (forgeStatsRef.current.practice), without repeats.
+   - onDone with ok false: release nothing yourself (the reader already did). Show one plain line and the tap path's "Done" button. Lines by r.why: 'mic-blocked' or 'no-mic': "The microphone is not on. Read the Seal, then tap Done." 'offline', 'busy' or 'checker': "The checker is not answering. Read the Seal, then tap Done." 'quiet': "I did not hear a voice. Try again, or read it and tap Done." (also show "Read it aloud" again). 'stopped' and 'tap-only': no line.
+   - If the screen closes for any reason during a read, call reader.stop().
+
+6. Tap path ("Read it, then tap Done" or "Done"):
+   - check = pickSealCheck(seal, length). Show that one sentence built from sealTokens(sentences[check.sentence], check.key) with the hidden word as a blank box, and three choice buttons from sealCheckChoices(check). Each choice can be heard. Line: "Tap the missing word."
+   - One pick only. result = sealTapResult(firstPickRight). If sealPaidRef is false: pay sealPay(activeLevel, false, result) and set sealPaidRef true. Show the full sentence with the right word in place, "+60 Rift Seal" (or the amount paid), and "Continue" (step 3). No reading speed on this path and no recordSealRead call.
+
+7. Spanish captions on: under each instruction line show the Spanish line. Keep the passage in English. "Lee la oración iluminada. Luego toca Siguiente." / "Lee el Sello. Luego toca Listo." / "Toca la palabra que falta." / "Tus candados están llenos. Lee el Sello de la Grieta para traer la Oleada Final." / "Toca las palabras en ámbar para oírlas. Luego léelo otra vez." / "Palabras correctas" / "Primera lectura" / "Esta lectura" / "¡Nuevo récord personal!"
+
+8. Settings (src/components/SettingsModal.tsx): inside the Teacher Mode area, next to the "Tap only mode (no microphone)" row and in the same style, add a row. Label: "Rift Seal length". Helper text: "Short is about half the words. The pay is the same." Three buttons: Short, Normal, Long, calling update('sealLength', value). It shows only when teacherMode is true.
+
+9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-153: the Rift Seal in Stormspire Keep. With locks full and 6 waves done the student reads 'The Rift Froze'; finishing it brings the Final Wave. Read aloud: one sentence at a time, scored by the speech worker, shows words right and words a minute next to the first read. Tap only: read, tap Done, one missing-word check. Pays once (90 aloud, 60 tapped, 18 with help). Teacher setting: Rift Seal length. Logic from studio-code/S-153." Add to Mr. Scott's decisions in BUILD.md: "Rift Seal (Mr. Scott, Dec 6 and Dec 10; S-153): boss levels have a Seal passage read before the Final Wave. No timer on screen. Students see their reading speed; the first read aloud is the baseline and each later read shows beside it. Speeds stay on the device. Tap only is a full path. Seal length (short, normal, long) is a Teacher setting. Rules in src/data/riftSeal.ts and src/lib/sealReading.ts; do not change them without Claude."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Stormspire Keep, fill the locks and clear 6 waves: the card "Rift Seal" shows in the Forge column, and no wave starts until the Seal is read.
+3. Tap "Read the Rift Seal": the passage shows, the battle is frozen, and every word can be tapped to hear.
+4. Read it aloud, one sentence at a time: the result shows words right, "First read: __ words a minute", and the pay. Tap "Read it again": the new speed shows beside the first one, with no new crystals.
+5. Tap Continue: the Final Wave comes and the Frostfang Wyrm is in it.
+6. In Tap only mode: read, tap Done, pick the missing word, Continue. The Final Wave comes.
+7. Teacher Mode, Settings: "Rift Seal length" has Short, Normal and Long, and Short shows 3 sentences.
+8. No clock or countdown anywhere on the Seal screen.
+
+CLAUDE TESTS AFTER:
+- sealReading.ts byte for byte; speech.ts, metrics.ts and the engine equal the tested files plus AI Studio's own lines.
+- `tools/studio-tests/s153_seal_reading.mts` 18 of 18 and `studio-code/S-153/s153-gate.test.ts` 6 of 6 on the synced code.
+- Browser at both sizes: the offer card, the pause, the tap path end to end, pay once, Continue brings the Final Wave, Back leaves the Seal due, no timer text, fits without scrolling, the Settings row behind the teacher lock, Spanish lines. The mic path cannot run headless: Mr. Scott's read is its test.
+
+---
+
+## S-152B: Frost Witch and the Frostfang Wyrm (Frost Ward, Frost Breath, torn wing, Witch call)
+
+Status: ready (Dec 10). Run right after S-152.
+Prewritten code: yes (tested on Studio 7f01bb1 plus S-149 and S-152; folder studio-code/S-152B/)
+Goes with: docs/BRIEF-W3-L6.md section 3; Mr. Scott (Dec 10): keep Frost Breath
+
+Why: Stormspire Keep's two new creatures. The Frost Witch shields creatures near her with ice, and fire melts it, which gives the Flamethrower its job. The Frostfang Wyrm is the World 3 boss: it flies, freezes one tower for a moment and swoops low when it does, lands for good when wounded, and calls Witches. The same rules go into the Balance Lab so the Lab and the game agree. Neither creature appears in a battle until S-154 puts them in the waves.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-152B: add the Frost Witch and the Frostfang Wyrm (rules, Lab rules, intel cards, pictures). Do only this task. S-152 must already be in the code.
+
+Files to change: src/data/level1.ts (5 edits), src/game/CanvasBattleEngine.ts (12 edits), src/balance/sim.ts (10 edits), src/data/intel.ts (1 edit), src/game/sprites.ts (2 edits), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other file. Words, runes, waves, balance numbers, every other creature and defender, maps, speech, audio, save data, the teacher lock.
+
+1. Apply these files from studio-code/S-152B/ in jimmaoscott-lang/rift-runners (main branch), each in order: level1.ts.edits.txt, CanvasBattleEngine.ts.edits.txt, sim.ts.edits.txt, intel.ts.edits.txt, sprites.ts.edits.txt. Copy exactly. Do not retype numbers. If a FIND text is not in the file, stop and tell Mr. Scott which file and which edit.
+2. The pictures are already in the repo: src/assets/images/sprite_frost_witch_1796668130445.jpg and sprite_frostfang_wyrm_boss_1796668042902.jpg. Do not make new ones.
+3. Looks (yours). Lines marked "S-152B look: AI Studio may restyle" are plain placeholders: the ice ring on a warded creature, the frozen shell on a frozen tower, the words "FROST BREATH", "FROZEN" and "WARD MELTED!", and the Wyrm on the ground. You may make them look better in the World 3 style. Keep every rule, number and timer exactly as written, and keep a clear sign a student can see for each: which creatures are warded, which tower is frozen, and when the Wyrm is on the ground.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-152B: Frost Witch (Frost Ward on 3 nearby creatures; fire melts it) and the Frostfang Wyrm (Frost Breath freezes one tower 2.5 seconds and it swoops down 3 seconds; lands for good under 3/4 health; calls 2 Witches twice). A wave group marked finalOnly comes only in the Final Wave. Same rules in the Balance Lab. Code from studio-code/S-152B." Add to Mr. Scott's decisions in BUILD.md: "Frostfang Wyrm (Mr. Scott, Dec 10): it comes once, in the Final Wave after the Rift Seal. Frost Breath stays: it freezes the closest tower for 2.5 seconds every 9 seconds and the Wyrm swoops to the ground for 3 seconds. All its numbers are in FROSTFANG_RULES in src/data/level1.ts; do not change them without Claude."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Intel (in Stormspire Keep) shows cards for the Frost Witch and the Frostfang Wyrm, with Spanish when Spanish help is on.
+3. Every other level plays as before.
+(The creatures show up in battle after S-154.)
+
+CLAUDE TESTS AFTER:
+- Each file equals the tested file except AI Studio's restyled looks; `studio-code/S-152B/s152b-creatures.test.ts` 11 of 11; Lab cells on W3-L5, W3-L4, W2-L5, W1-L4 unchanged.
+- `tools/studio-tests/s152_keep.py` at both sizes (13 of 13), `s121_check.py`, `s148_limit.py`.
+
+---
+
+## S-152: Flamethrower (Stormspire Keep's new tower; Firestorm shows "Opens in World 4")
+
+Status: ready (Dec 10). Run after S-151.
+Prewritten code: yes (tested on Studio 7f01bb1 plus S-149; folder studio-code/S-152/)
+Goes with: docs/BRIEF-W3-L6.md section 2; Power Plan step 6
+
+Why: Each level's reward is one new tower. Stormspire Keep's is the Flamethrower: short range, fast, burns packs on the ground, stops troll healing and melts the Frost Witch's ice. It cannot hit fliers, so the Flak Cannon keeps its job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-152: add the Flamethrower to Stormspire Keep (W3-L6). Do only this task.
+
+Files to change: src/data/level1.ts (5 edits), src/game/CanvasBattleEngine.ts (23 edits), src/game/sprites.ts (2 edits), src/data/ellSpanish.ts (1 edit), src/components/BattleHUD.tsx (1 edit), src/balance/testPlans.ts (1 edit), src/balance/planned/plannedLevels.ts (1 edit), docs/SESSION-LOG.md.
+Leave alone: every other file. Words, runes, waves, balance numbers, every other defender and creature, maps, speech, audio, save data, the teacher lock.
+
+1. Apply these files from studio-code/S-152/ in jimmaoscott-lang/rift-runners (main branch), each in order: level1.ts.edits.txt, CanvasBattleEngine.ts.edits.txt, sprites.ts.edits.txt, ellSpanish.ts.edits.txt, BattleHUD.tsx.edits.txt, testPlans.ts.edits.txt, plannedLevels.ts.edits.txt. Copy exactly. Do not retype numbers. If a FIND text is not in the file, stop and tell Mr. Scott which file and which edit. The engine file has 23 edits; 16 of them are the same one-line swap to the new helper isFlying(...). Do them all.
+2. The picture is already in the repo: src/assets/images/sprite_flamethrower_1796667916928.jpg. Do not make a new one.
+3. Looks (yours). The lines marked "S-152 look: AI Studio may restyle" draw the fire shot as a plain orange streak. You may make it look like a short stream of fire from the nozzle. Keep who gets hit, the damage, the range, the timing and the ground-only rule exactly as written. Use an existing fire sound for the shot, quiet, since it fires 3 times a second.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-152: Flamethrower in Stormspire Keep (125; ground only; fire; splash 2.0; range 4.2; Blue Flame 185; Firestorm opens in World 4). Engine helper isFlying() answers 'is this creature in the air' everywhere. Code from studio-code/S-152."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Stormspire Keep's tower list ends with the Flamethrower (125 crystals), with its picture.
+3. Place one by the road: it burns ground creatures near it and never shoots a flier.
+4. Upgrade it to Level 3: Blue Flame can be bought; Firestorm says "Opens in World 4".
+5. The Silver Crown has no Flamethrower and plays as before.
+
+CLAUDE TESTS AFTER:
+- Each file equals the tested file except AI Studio's restyled looks; `studio-code/S-152/s152-flame.test.ts` (8 tower checks); Lab cells on built levels unchanged.
+
+---
+
+## S-151: Stormspire Keep gets its own map (ruined keep, rift in the breach, two switchbacks)
+
+Status: ready (Dec 10). Sync right after it.
+Prewritten code: no (art and map tracing are AI Studio's)
+Goes with: docs/BRIEF-W3-L6.md section 1; Level workflow stage 5
+
+Why: Stormspire Keep borrows Mistveil Gorge's map. This gives the boss level its own, with a road Claude sketched and scored on the robot (coverage 0.94, target 0.9 to 1.1; longest straight run 19%, so the Rail gets no long lane).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-151: give World 3 Level 6 (Stormspire Keep) its own battlefield map. Do only this task.
+
+Files to change: src/data/level1.ts (the seven map lines at the top of W3_LEVEL6 only), src/game/sprites.ts (the 'w3-l6' map entry only), one new image in src/assets/images, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other level and map, the rest of W3_LEVEL6 (waves, balance, words, runes, and the lines after it that set its defenders), every creature and defender, speech, audio, the tutorial, save data and the Balance Lab code.
+
+1. Make a new battlefield image: src/assets/images/map_w3_l6_stormspire_keep_<id>.jpg, 1400 x 782, JPG, under 300 KB.
+   Look: use src/assets/images/plate_w3_l6_stormspire_keep_1796668244570.jpg as the style reference. Same 2.5D top-down hand-inked World 3 style as The Silver Crown and Mistveil Gorge: a ruined keep on a storm-struck stone spire, broken dark-gray battlements, heavy purple-gray storm clouds past the edges with distant lightning, and a wide open courtyard of dim gray-green ground that is a clear mid-tone, never black. The pale cobblestone road is the same width as on The Silver Crown. Open buildable ground, no painted tower pads. Frost only on wall tops and rock edges. Any frost or snow on open ground must be warm cream or gray, never bluish white (World 3 reads bluish-white ground as a cliff drop where towers cannot go).
+   Layout (positions are fractions of width and height, from the top left):
+   - Battlements run along the top edge. A storm has torn a breach in the north-east wall. The purple rift swirls inside that breach at about (0.96, 0.16), with open sky around it.
+   - The road runs through these points in order: (0.96, 0.16), (0.78, 0.14), (0.62, 0.20), (0.62, 0.32), (0.76, 0.38), (0.80, 0.50), (0.66, 0.56), (0.50, 0.48), (0.36, 0.40), (0.24, 0.46), (0.24, 0.60), (0.38, 0.66), and ends at the Rift Anchor at about (0.52, 0.70).
+   - So: west along the upper battlements, a first switchback down the right side, across the keep to the left, a second switchback, then into the inner courtyard. Keep every bend. Do not straighten the road.
+   - Between the legs of road there is open courtyard ground (no walls), so a defender there can reach two legs.
+   - Scenery that blocks building: a broken spire at about (0.40, 0.24) and a tall spire at about (0.88, 0.70), each a small round footprint about 0.08 of the width across; the breach wall around the rift.
+   - The Rift Anchor (tall carved dark stone obelisk with a glowing cyan runic orb, on a round stone platform) sits at the road's end, about (0.52, 0.70).
+   - Keep the bottom-left corner (left 28 percent, bottom 18 percent) plain ground with nothing the student needs, so the Rift Locks bar stays clear.
+   - No text, labels or UI in the image.
+2. In src/game/sprites.ts point 'w3-l6' at the new image.
+3. In W3_LEVEL6 (src/data/level1.ts) replace only these seven lines (they borrow W3_LEVEL4's map today): pathUv, riftUv, campUv, wardenUv, riverUv, noBuildPolys, backdropImage. Put its own values in their place:
+   - pathUv: trace the center line of the painted road from the rift to the Anchor platform, 24 to 32 points, so creatures walk on the road.
+   - riftUv in the breach, campUv on the Anchor platform, wardenUv on open ground just beside the Anchor.
+   - riverUv: [].
+   - noBuildPolys: the battlements along the top, the breach wall around the rift, each spire, the Anchor platform, and any cliff edge or cloud. Label each one. Towers may go on all open courtyard ground, including between the legs of road.
+   - backdropImage: the new image.
+   Do not touch the line that starts "// S-145: W3-L6 copies W3-L5" or anything below it.
+4. Trail defenders (Spike Pit, Golem, Gravity Snare) must snap to the road. The existing rule stays: no trail defenders in the first quarter of the trail.
+5. In BUILD.md, Mr. Scott's decisions, add: "Stormspire Keep (W3-L6) map (Claude, Dec 10, S-151): a ruined keep; the rift opens in a breach in the north-east wall; the road runs west along the battlements and drops through the keep in two switchbacks to the Anchor in the inner courtyard. Coverage score target 0.9 to 1.1 (sketch scored 0.94)."
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-151: Stormspire Keep has its own map. Words, waves and balance unchanged."
+7. This prompt adds art: remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Stormspire Keep shows the new keep map. Creatures walk on the painted road the whole way, from the breach to the Anchor.
+3. Towers cannot go on the battlements, the spires or the breach wall; they can go on the courtyard ground between the legs of road.
+4. A Spike Pit snaps onto the road.
+5. The open ground is easy to see (not too dark) on your screen.
+6. Mistveil Gorge and The Silver Crown look and play as before.
+7. Sync now.
+
+CLAUDE TESTS AFTER:
+- pathUv follows the painted road (overlay), trail about 2,200 to 2,450 px at 1400 wide, coverage 0.9 to 1.1 on the traced fields, longest straight run under 25%, no-build shapes cover walls, spires and the breach, the Locks bar corner is clear, both screen sizes.
+- Only the seven map lines, the one sprites.ts entry and the new image changed.
+
+---
+
+## S-150: Ten new word clips for Stormspire Keep's battle orders and Rift Seal
+
+Status: ready (Dec 10). Sync right after it.
+Prewritten code: no (audio is AI Studio's)
+Goes with: docs/BRIEF-W3-L6.md section 8; Level workflow stage 3
+
+Why: Stormspire Keep's battle orders and the Rift Seal use 10 words that have no clip yet. Every word a student must read can be tapped to hear, so each needs one.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-150: record 10 new word clips. Do only this task.
+
+Files to change: public/assets/audio/words/ (the word sprite and its manifest), docs/SESSION-LOG.md.
+Leave alone: everything in src/, scripts/, every existing clip (words, sounds, the "es" Spanish audio, UI sounds, narration), word lists and levels.
+
+1. Record these 10 words in Leda's voice, American English, the word alone, clean start and end, the same loudness as the other word clips. The sounds are in docs/word-ipa.json in jimmaoscott-lang/rift-runners (main branch):
+   boss (bɑs), pass (pæs), ran (ɹæn), shrank (ʃɹæŋk), was (wʌz), we (wi), went (wɛnt), where (wɛɹ), white (waɪt), witch (wɪtʃ).
+   Watch these: "was" ends in a z sound and has the vowel of "cup". "shrank" starts with sh plus r, and its vowel is the short a of "cat" before nk. "pass" and "ran" have the short a of "cat", never the vowel of "hot".
+2. Add them to the word sprite and manifest the way the other word clips are stored. Keep every existing clip exactly as it is.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-150: 10 new word clips (boss, pass, ran, shrank, was, we, went, where, white, witch) for Stormspire Keep's battle orders and Rift Seal."
+4. This prompt adds audio: remind Mr. Scott to sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now.
+3. After Claude rebuilds the listening page (or in a Stormspire Keep battle order): each of the 10 words says the right word.
+
+CLAUDE TESTS AFTER:
+- The 10 words are in the manifest; no existing clip's bytes changed; every word and choice in the Keep's 47 orders and the Seal has a clip.
+- Rebuild `word-sound-check.html` (`tools/word-sound-check/build.py`) so Mr. Scott can listen with "Changed only".
+
+---
+
+## S-149: Stormspire Keep's own battle orders, and the Rift Seal's text and rules (code only)
+
+Status: ready (Dec 10). Run first.
+Prewritten code: yes (tested on Studio 7f01bb1; folder studio-code/S-149/)
+Goes with: docs/BRIEF-W3-L6.md sections 7 and 8; docs/W3-ORDERS-AND-SEAL.md
+
+Why: Stormspire Keep has been reviewing The Silver Crown's battle orders. This gives it its own bank of 47 (34 boss orders and 13 of the best Silver Crown ones) and adds the Rift Seal passage "The Rift Froze" in three lengths with its rules. A student sees only the new orders for now; the Seal screen is S-153.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-149: copy two prewritten data files. Do only this task.
+
+Files to change: src/data/battleOrders.ts (replace the whole file), src/data/riftSeal.ts (new), docs/SESSION-LOG.md.
+Leave alone: every other file. The battle order card, src/App.tsx, the engine, speech, audio, levels, waves, balance, save data.
+
+1. Copy studio-code/S-149/battleOrders.ts from jimmaoscott-lang/rift-runners (main branch) over src/data/battleOrders.ts exactly (the whole file). Copy studio-code/S-149/riftSeal.ts to src/data/riftSeal.ts exactly. Do not retype or change any order, key, choice or sentence.
+2. Do not import riftSeal.ts anywhere yet. S-153 uses it.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-149: Stormspire Keep has its own bank of 47 battle orders (34 boss orders, 13 reused from The Silver Crown). New data file riftSeal.ts holds the Rift Seal 'The Rift Froze' in three lengths with its checks and pay; nothing uses it until S-153. Code from studio-code/S-149."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Stormspire Keep a battle order still comes before Waves 3, 5 and 7, and now some name the boss, the witch or the gate (for example "Use flame on the witch.").
+3. The Silver Crown's battle orders work as before.
+(Words with no clip yet stay silent when tapped until S-150.)
+
+CLAUDE TESTS AFTER:
+- Both files equal studio-code byte for byte; `studio-code/S-149/s149.test.ts` 9 of 9.
+
+---
+
 ## S-148: Crystal limit: the Forge closes at 1,000 crystals
 
-Status: ready (Dec 10). Run this before the Stormspire Keep prompts (S-149 and up).
+Status: tested (Dec 10, Test 78, Studio 7f01bb1: passed)
 Prewritten code: yes (tested on Studio c5b1b93; folder studio-code/S-148/)
 Goes with: Mr. Scott's decision (Dec 10); Test 77
 

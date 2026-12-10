@@ -1,0 +1,537 @@
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index e899cbe..1b792c1 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -12,6 +12,7 @@ import {
+   DIFFICULTIES,
+   DifficultyId,
+   FORGE_CONFIG,
++  FROSTFANG_RULES,
+   getLevelWaves,
+   HERO_POWER_ORDER,
+   HERO_POWERS,
+@@ -274,6 +275,8 @@ interface PadRuntime {
+ 
+ interface DefenderRuntime {
+   id: string;
++  /** S-152B Frost Breath: the tower does nothing until the sim clock passes this. */
++  frozenUntil?: number;
+   planIndex: number;
+   type: DefenderType;
+   pad: PadRuntime;
+@@ -295,6 +298,8 @@ interface DefenderRuntime {
+ 
+ interface CreatureRuntime {
+   id: string;
++  /** S-152B Frost Ward: seconds of ice shell left (adds armor; any fire hit melts it). */
++  frostWard?: number;
+   type: CreatureType;
+   cfg: SimExtraCreatureDef;
+   s: number;
+@@ -758,7 +763,8 @@ class HeadlessBattleSim {
+   private isCreatureFlying(cr: CreatureRuntime): boolean {
+     return (
+       Boolean(cr.cfg.flying) &&
+-      !(this.powerPlanRules && cr.groundUntil > this.simClock)
++      // S-152B: the Frostfang Wyrm is on the ground during a swoop and after its wing is torn (real levels too).
++      !((this.powerPlanRules || cr.type === 'frostwyrm') && cr.groundUntil > this.simClock)
+     );
+   }
+ 
+@@ -1686,6 +1692,8 @@ class HeadlessBattleSim {
+ 
+     let t = 0.6;
+     for (const grp of waveDef.groups) {
++      // S-152B: a finalOnly group (the Frostfang Wyrm) comes only in the Final Wave.
++      if (grp.finalOnly && !this.finalWave) continue;
+       const startAt = grp.delay !== undefined ? Math.max(0.6, grp.delay) : t;
+       let cursor = startAt;
+       const isBoss = Boolean(this.getCreatureDef(grp.type)?.isBoss);
+@@ -1793,7 +1801,8 @@ class HeadlessBattleSim {
+     if (ownerCfg?.groundOnly && isFlying) return;
+     if (ownerCfg?.airOnly && !isFlying) return;
+     const baseArmor = cfg.armor || 0;
+-    const shieldArmor = cr.shieldTimer > 0 ? 0.25 : 0;
++    // S-152B: a Frost Ward counts like a shield (the two do not stack).
++    const shieldArmor = cr.shieldTimer > 0 || (cr.frostWard || 0) > 0 ? FROSTFANG_RULES.wardArmor : 0;
+     const effectiveArmor = cr.armorShredTimer > 0 ? 0 : Math.min(0.65, baseArmor + shieldArmor);
+     const armorActive = effectiveArmor > 0;
+     let dType: SimDamageType = opts?.damageType || 'physical';
+@@ -1876,6 +1885,8 @@ class HeadlessBattleSim {
+     }
+ 
+     if (dType === 'fire') {
++      // S-152B: any fire hit melts a Frost Ward.
++      cr.frostWard = 0;
+       cr.burnTimer = Math.max(cr.burnTimer, 2.0);
+     }
+ 
+@@ -2140,6 +2151,7 @@ class HeadlessBattleSim {
+           cr.hp = Math.min(cr.maxHp, cr.hp + crCfg.regen * cr.maxHp * dt);
+         }
+       }
++      if ((cr.frostWard || 0) > 0) cr.frostWard = Math.max(0, (cr.frostWard || 0) - dt);
+       if (cr.shieldTimer > 0) {
+         cr.shieldTimer = Math.max(0, cr.shieldTimer - dt);
+       }
+@@ -2176,6 +2188,54 @@ class HeadlessBattleSim {
+             ally.shieldTimer = Math.max(ally.shieldTimer, 3.0);
+           }
+         }
++      } else if (crCfg.frostWard) {
++        // S-152B Frost Witch: Frost Ward on up to 3 nearby creatures (the boss first, then the toughest).
++        cr.abilityCd -= dt;
++        if (cr.abilityCd <= 0) {
++          cr.abilityCd = FROSTFANG_RULES.wardEvery;
++          const auraR = FROSTFANG_RULES.wardRange * RANGE_UNIT_PX;
++          const allies = this.creatures
++            .filter((a) => a.alive && a !== cr && !a.cfg.frostWard && within(a.x - cr.x, a.y - cr.y, auraR))
++            .sort((a, b) => (b.cfg.isBoss ? 1 : 0) - (a.cfg.isBoss ? 1 : 0) || b.maxHp - a.maxHp)
++            .slice(0, FROSTFANG_RULES.wardCount);
++          for (const ally of allies) {
++            ally.frostWard = Math.max(ally.frostWard || 0, FROSTFANG_RULES.wardSeconds);
++          }
++        }
++      } else if (cr.type === 'frostwyrm') {
++        // S-152B The Frostfang Wyrm: Frost Breath freezes the closest tower in reach (not traps) and it swoops to
++        // the ground; under 3/4 health it lands for good; at 2/3 and 1/3 health it calls 2 Frost Witches.
++        cr.abilityCd -= dt;
++        if (cr.abilityCd <= 0) {
++          const reach = FROSTFANG_RULES.breathRange * RANGE_UNIT_PX;
++          let best: DefenderRuntime | null = null;
++          let bestD = Infinity;
++          for (const d of this.defenders) {
++            if (this.getBehavior(d.type) === 'spike' || (d.frozenUntil || 0) > this.simClock) continue;
++            const dd = Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y);
++            if (dd <= reach && dd < bestD) {
++              bestD = dd;
++              best = d;
++            }
++          }
++          if (best) {
++            best.frozenUntil = this.simClock + FROSTFANG_RULES.breathFreeze;
++            cr.abilityCd = FROSTFANG_RULES.breathEvery;
++            cr.groundUntil = Math.max(cr.groundUntil, this.simClock + FROSTFANG_RULES.swoopSeconds);
++          }
++        }
++        const frac = cr.hp / Math.max(1, cr.maxHp);
++        if (frac < FROSTFANG_RULES.landAt) cr.groundUntil = Infinity;
++        const calls = FROSTFANG_RULES.callCount;
++        if (
++          (cr.summonsUsed === 0 && frac < FROSTFANG_RULES.callAt[0]) ||
++          (cr.summonsUsed === calls && frac < FROSTFANG_RULES.callAt[1])
++        ) {
++          cr.summonsUsed += calls;
++          for (let k = 0; k < calls; k++) {
++            this.spawnCreature('frostwitch', FROSTFANG_RULES.callHp, Math.max(0.01, cr.s - 0.02), k === 0 ? -18 : 18);
++          }
++        }
+       } else if (cr.type === 'ironwarden') {
+         // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
+         cr.abilityCd -= dt;
+@@ -2292,6 +2352,8 @@ class HeadlessBattleSim {
+       prevDef = def;
+       projStartIdx = this.projectiles.length;
+       this.curDef = def;
++      // S-152B Frost Breath: a frozen tower does nothing until it thaws.
++      if ((def.frozenUntil || 0) > this.simClock) continue;
+       const defCfg = this.getDefenderDef(def.type);
+       this.creatures = defCfg.airOnly
+         ? allCreatures.filter((c) => this.isCreatureFlying(c))
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index e73cc19..3aa57f7 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -187,6 +187,23 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+       'El Ice Gargoyle es un volador de piedra, lento y con armadura gruesa. Las torres que solo atacan por tierra no lo pueden tocar.',
+     esBeats: 'El Seeker Flak y la Rail Turret atraviesan su armadura. El ácido no lo alcanza en el aire.',
+   },
++  frostwitch: {
++    id: 'frostwitch',
++    does: 'Frost Witches shield nearby creatures with ice, so they take less damage.',
++    beats: 'Fire melts the shield, so a Flamethrower near the road helps. Stop her first.',
++    esDoes: 'Las Frost Witches cubren con un escudo de hielo a las criaturas cercanas, y así reciben menos daño.',
++    esBeats: 'El fuego derrite el escudo, así que un Flamethrower cerca del camino ayuda. Detenla primero.',
++  },
++  frostwyrm: {
++    id: 'frostwyrm',
++    does: 'A frost serpent the size of a bridge. Its breath freezes one tower for a moment, and it calls Frost Witches to help.',
++    beats:
++      'It swoops low when it breathes, so ground towers get a turn. Wound it and it falls to the ground, where every tower can hit it.',
++    esDoes:
++      'Una serpiente de hielo del tamaño de un puente. Su aliento congela una torre por un momento, y llama a Frost Witches para que la ayuden.',
++    esBeats:
++      'Baja en picada cuando lanza su aliento, así que las torres de tierra tienen su turno. Hiérela y cae al suelo, donde todas las torres pueden golpearla.',
++  },
+ };
+ 
+ export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index ec7773a..a3d1bf6 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -172,7 +172,9 @@ export type CreatureType =
+   | 'miststalker'
+   | 'avalancheram'
+   | 'stormhawk'
+-  | 'icegargoyle';
++  | 'icegargoyle'
++  | 'frostwitch'
++  | 'frostwyrm';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -196,6 +198,8 @@ export interface CreatureDef {
+   arrowResist?: number;
+   regen?: number;
+   splitsInto?: { type: CreatureType; count: number };
++  // S-152B: Frost Witch. Casts Frost Ward on nearby creatures (FROSTFANG_RULES).
++  frostWard?: boolean;
+ }
+ 
+ export interface WaveGroup {
+@@ -203,6 +207,8 @@ export interface WaveGroup {
+   count: number;
+   gap: number;
+   delay?: number;
++  // S-152B: this group comes only when the wave is the Final Wave (the boss). Never in an extra or bonus wave.
++  finalOnly?: boolean;
+ }
+ 
+ export interface WaveDef {
+@@ -1291,6 +1297,30 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+   },
+ };
+ 
++// S-152B (Claude, W3-L6 brief): the Frost Witch's ward and the Frostfang Wyrm's three rules. The game engine and
++// the Balance Lab both read these, so they agree. Do not change without Claude.
++export const FROSTFANG_RULES = {
++  /** Frost Ward: every wardEvery seconds a Frost Witch wards up to wardCount creatures within wardRange (the boss first, then the toughest). */
++  wardEvery: 4,
++  wardRange: 3.0,
++  wardCount: 3,
++  /** The ward lasts wardSeconds and adds wardArmor (armor still tops out at 0.65). Any fire hit melts it. */
++  wardSeconds: 3.5,
++  wardArmor: 0.25,
++  /** Frost Breath: with a tower (not a trap) within breathRange, every breathEvery seconds the Wyrm freezes the closest one for breathFreeze seconds. */
++  breathRange: 4.0,
++  breathEvery: 9,
++  breathFreeze: 2.5,
++  /** Each breath, the Wyrm swoops to the ground for swoopSeconds (ground towers can hit it). */
++  swoopSeconds: 3,
++  /** Torn wing: under this share of its health the Wyrm lands for good. */
++  landAt: 0.75,
++  /** Witch call: under each of these shares of its health it calls callCount Frost Witches (health multiplier callHp). */
++  callAt: [0.67, 0.34],
++  callCount: 2,
++  callHp: 1.6,
++} as const;
++
+ // S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
+ // Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
+ export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+@@ -1581,6 +1611,35 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     flying: true,
+     armor: 0.4,
+   },
++  // S-152B: Stormspire Keep. Frost Witch from the planned data. The Wyrm's health is 1,400 (planned 2,200): see
++  // docs/BRIEF-W3-L6.md section 3 in jimmaoscott-lang/rift-runners. Do not change without Claude.
++  frostwitch: {
++    id: 'frostwitch',
++    name: 'Frost Witch',
++    hp: 180,
++    speed: 1.1,
++    anchor: 3,
++    shards: 8,
++    hit: 18,
++    size: 1.0,
++    slowResist: 0.4,
++    frostWard: true,
++  },
++  frostwyrm: {
++    id: 'frostwyrm',
++    name: 'The Frostfang Wyrm',
++    hp: 1400,
++    speed: 0.6,
++    anchor: 12,
++    shards: 80,
++    hit: 18,
++    size: 1.6,
++    flying: true,
++    isBoss: true,
++    slowResist: 0.6,
++    gravityResist: 0.95,
++    armor: 0.4,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index a8100ee..8bc7a2b 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -13,6 +13,7 @@ import {
+   HeroPowerId,
+   LevelConfig,
+   specOpensLabel,
++  FROSTFANG_RULES,
+   WaveDef,
+ } from '../data/level1';
+ import { sound } from '../lib/audio';
+@@ -154,6 +155,8 @@ interface DefenderRuntime {
+   pullCd?: number;
+   kills: number;
+   supportCount: number;
++  /** S-152B Frost Breath: seconds this tower stays frozen (it does nothing while frozen). */
++  frozenTimer?: number;
+ }
+ 
+ interface CreatureRuntime {
+@@ -198,6 +201,12 @@ interface CreatureRuntime {
+   supportTrackedBy: Set<DefenderType>;
+   supportTrackedByDefIds: Set<string>;
+   foamSourceDef?: DefenderRuntime | null;
++  /** S-152B Frost Ward: seconds of ice shell left (adds armor; any fire hit melts it). */
++  frostWard?: number;
++  /** S-152B Frostfang Wyrm: seconds left on the ground after a Frost Breath swoop. */
++  swoopTimer?: number;
++  /** S-152B Frostfang Wyrm: torn wing, on the ground for good. */
++  landed?: boolean;
+ }
+ 
+ interface ProjectileRuntime {
+@@ -1908,8 +1917,9 @@ export class BattleEngine {
+ 
+   // S-152: is this creature in the air right now? Use this at EVERY place that asks whether a creature flies
+   // (aim, splash, traps, golems), never CREATURES[type].flying, so a creature that lands is treated as landed.
++  // S-152B: the Frostfang Wyrm is on the ground during a swoop and after its wing is torn.
+   private isFlying(cr: CreatureRuntime): boolean {
+-    return !!CREATURES[cr.type].flying;
++    return !!CREATURES[cr.type].flying && !cr.landed && !((cr.swoopTimer || 0) > 0);
+   }
+ 
+   private sortTargetsByPriority(
+@@ -2042,6 +2052,8 @@ export class BattleEngine {
+ 
+     let t = 0.6;
+     for (const grp of waveDef.groups) {
++      // S-152B: a finalOnly group (the Frostfang Wyrm) comes only in the Final Wave.
++      if (grp.finalOnly && !this.finalWave) continue;
+       const startAt = grp.delay !== undefined ? Math.max(0.6, grp.delay) : t;
+       let cursor = startAt;
+       const isBoss = Boolean(CREATURES[grp.type]?.isBoss);
+@@ -2193,7 +2205,8 @@ export class BattleEngine {
+     if (!cr.alive) return;
+     const cfg = CREATURES[cr.type];
+     const baseArmor = cfg.armor || 0;
+-    const shieldArmor = cr.shieldTimer > 0 ? 0.25 : 0;
++    // S-152B: a Frost Ward counts like a shield (the two do not stack).
++    const shieldArmor = cr.shieldTimer > 0 || (cr.frostWard || 0) > 0 ? FROSTFANG_RULES.wardArmor : 0;
+     const effectiveArmor = cr.armorShredTimer > 0 ? 0 : Math.min(0.65, baseArmor + shieldArmor);
+     const armorActive = effectiveArmor > 0;
+     const dType = opts?.damageType || 'physical';
+@@ -2293,6 +2306,12 @@ export class BattleEngine {
+     }
+ 
+     if (dType === 'fire') {
++      // S-152B: any fire hit melts a Frost Ward (this hit was still cut by it; the next is not).
++      if ((cr.frostWard || 0) > 0) {
++        cr.frostWard = 0;
++        // S-152B look: AI Studio may restyle
++        this.spawnFloatingText(cr.x, cr.y - 62, 'WARD MELTED!', '#fb923c', 0.9);
++      }
+       cr.burnTimer = Math.max(cr.burnTimer, 2.0);
+     }
+ 
+@@ -2366,7 +2385,12 @@ export class BattleEngine {
+       }
+ 
+       if (cfg.isBoss) {
+-        const bossTitle = cr.type === 'ironwarden' ? 'IRON WARDEN FALLS!' : 'THORNKING FALLS!';
++        const bossTitle =
++          cr.type === 'ironwarden'
++            ? 'IRON WARDEN FALLS!'
++            : cr.type === 'frostwyrm'
++            ? 'THE WYRM FALLS!'
++            : 'THORNKING FALLS!';
+         this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+         this.rings.push({
+           x: cr.x,
+@@ -2859,6 +2883,8 @@ export class BattleEngine {
+           }
+         }
+       }
++      if ((cr.frostWard || 0) > 0) cr.frostWard = Math.max(0, (cr.frostWard || 0) - dt);
++      if ((cr.swoopTimer || 0) > 0) cr.swoopTimer = Math.max(0, (cr.swoopTimer || 0) - dt);
+       if (cr.shieldTimer > 0) {
+         cr.shieldTimer = Math.max(0, cr.shieldTimer - dt);
+       }
+@@ -2913,6 +2939,102 @@ export class BattleEngine {
+             }
+           }
+         }
++      } else if (crCfg.frostWard) {
++        // S-152B Frost Witch: Frost Ward on up to 3 nearby creatures (the boss first, then the toughest).
++        // She cannot ward herself or another Witch.
++        cr.abilityCd -= dt;
++        if (cr.abilityCd <= 0) {
++          cr.abilityCd = FROSTFANG_RULES.wardEvery;
++          const auraR = FROSTFANG_RULES.wardRange * this.RANGE_UNIT_PX;
++          const allies = this.creatures
++            .filter(
++              (a) =>
++                a.alive &&
++                a !== cr &&
++                !CREATURES[a.type].frostWard &&
++                Math.hypot(a.x - cr.x, a.y - cr.y) <= auraR
++            )
++            .sort(
++              (a, b) =>
++                (CREATURES[b.type].isBoss ? 1 : 0) - (CREATURES[a.type].isBoss ? 1 : 0) || b.maxHp - a.maxHp
++            )
++            .slice(0, FROSTFANG_RULES.wardCount);
++          for (const ally of allies) {
++            ally.frostWard = Math.max(ally.frostWard || 0, FROSTFANG_RULES.wardSeconds);
++          }
++          if (allies.length > 0) {
++            // S-152B look: AI Studio may restyle
++            this.rings.push({
++              x: cr.x,
++              y: cr.y - 20,
++              r0: 10,
++              r1: auraR * 0.7,
++              color: '#7dd3fc',
++              lineWidth: 3,
++              age: 0,
++              life: 0.45,
++              fillAlpha: 0.06,
++            });
++          }
++        }
++      } else if (cr.type === 'frostwyrm') {
++        // S-152B The Frostfang Wyrm. Frost Breath: freezes the closest tower in reach (not traps) and swoops to the
++        // ground. Torn wing: under 3/4 health it lands for good. Witch call: at 2/3 and 1/3 health, 2 Frost Witches.
++        cr.abilityCd -= dt;
++        if (cr.abilityCd <= 0) {
++          const reach = FROSTFANG_RULES.breathRange * this.RANGE_UNIT_PX;
++          let best: DefenderRuntime | null = null;
++          let bestD = Infinity;
++          for (const d of this.defenders) {
++            if (d.type === 'spike' || (d.frozenTimer || 0) > 0) continue;
++            const dd = Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y);
++            if (dd <= reach && dd < bestD) {
++              bestD = dd;
++              best = d;
++            }
++          }
++          if (best) {
++            best.frozenTimer = FROSTFANG_RULES.breathFreeze;
++            cr.abilityCd = FROSTFANG_RULES.breathEvery;
++            cr.swoopTimer = FROSTFANG_RULES.swoopSeconds;
++            // S-152B look: AI Studio may restyle
++            this.rings.push({
++              x: best.pad.x,
++              y: best.pad.y - 30,
++              r0: 8,
++              r1: 46,
++              color: '#bae6fd',
++              lineWidth: 4,
++              age: 0,
++              life: 0.5,
++              fillAlpha: 0.18,
++            });
++            this.spawnFloatingText(cr.x, cr.y - 96, 'FROST BREATH!', '#7dd3fc', 1.2);
++            this.spawnFloatingText(best.pad.x, best.pad.y - 84, 'FROZEN', '#bae6fd', 1.0);
++            sound.sfx('frost', 120);
++          }
++        }
++        const frac = cr.hp / Math.max(1, cr.maxHp);
++        if (!cr.landed && frac < FROSTFANG_RULES.landAt) {
++          cr.landed = true;
++          // S-152B look: AI Studio may restyle
++          this.shakeTimer = Math.max(this.shakeTimer, 0.3);
++          this.shakeStrength = Math.max(this.shakeStrength, 7);
++          this.spawnBurst(cr.x, cr.y - 10, '#bae6fd', 16);
++          this.spawnFloatingText(cr.x, cr.y - 110, 'TORN WING! IT IS ON THE GROUND', '#fbbf24', 1.2);
++        }
++        const calls = FROSTFANG_RULES.callCount;
++        if (
++          (cr.summonsUsed === 0 && frac < FROSTFANG_RULES.callAt[0]) ||
++          (cr.summonsUsed === calls && frac < FROSTFANG_RULES.callAt[1])
++        ) {
++          cr.summonsUsed += calls;
++          for (let k = 0; k < calls; k++) {
++            this.spawnCreature('frostwitch', FROSTFANG_RULES.callHp, Math.max(0.01, cr.s - 0.02), k === 0 ? -18 : 18);
++          }
++          // S-152B look: AI Studio may restyle
++          this.spawnFloatingText(cr.x, cr.y - 124, 'WITCH CALL!', '#c4b5fd', 1.1);
++        }
+       } else if (cr.type === 'ironwarden') {
+         // The Iron Warden boss: periodic Iron Aegis warhammer slam shields nearby escorts & spawns Cinder Imps
+         cr.abilityCd -= dt;
+@@ -3143,6 +3265,12 @@ export class BattleEngine {
+       def.pulsePhase += dt * 3;
+       if (def.recoil > 0) def.recoil = Math.max(0, def.recoil - dt * 2.6);
+ 
++      // S-152B Frost Breath: a frozen tower does nothing until it thaws.
++      if ((def.frozenTimer || 0) > 0) {
++        def.frozenTimer = Math.max(0, (def.frozenTimer || 0) - dt);
++        continue;
++      }
++
+       const st = this.getDefenderStats(def);
+ 
+       if (def.type === 'archer' || def.type === 'lens') {
+@@ -5225,6 +5353,30 @@ export class BattleEngine {
+     for (const it of items) {
+       it.draw();
+     }
++
++    // S-152B look: AI Studio may restyle (ice ring on a warded creature, ice shell on a frozen tower)
++    for (const cr of this.creatures) {
++      if (!cr.alive || !((cr.frostWard || 0) > 0)) continue;
++      ctx.save();
++      ctx.strokeStyle = 'rgba(125, 211, 252, 0.9)';
++      ctx.lineWidth = 3;
++      ctx.beginPath();
++      ctx.ellipse(cr.x, cr.y - 22, 20 * CREATURES[cr.type].size, 26 * CREATURES[cr.type].size, 0, 0, Math.PI * 2);
++      ctx.stroke();
++      ctx.restore();
++    }
++    for (const def of this.defenders) {
++      if (!((def.frozenTimer || 0) > 0)) continue;
++      ctx.save();
++      ctx.fillStyle = 'rgba(186, 230, 253, 0.35)';
++      ctx.strokeStyle = 'rgba(125, 211, 252, 0.95)';
++      ctx.lineWidth = 3;
++      ctx.beginPath();
++      ctx.ellipse(def.pad.x, def.pad.y - 40, 30, 50, 0, 0, Math.PI * 2);
++      ctx.fill();
++      ctx.stroke();
++      ctx.restore();
++    }
+   }
+ 
+   private drawDefenderSprite(ctx: CanvasRenderingContext2D, def: DefenderRuntime) {
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 8acd5d2..55eeeb7 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -36,6 +36,8 @@ export type SpriteKey =
+   | 'avalancheram'
+   | 'stormhawk'
+   | 'icegargoyle'
++  | 'frostwitch'
++  | 'frostwyrm'
+   | 'warden';
+ 
+ export interface SpriteAsset {
+@@ -108,6 +110,8 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   avalancheram: '/src/assets/images/sprite_avalanche_ram_1796657260204.jpg',
+   stormhawk: '/src/assets/images/sprite_storm_hawk_1796658353099.jpg',
+   icegargoyle: '/src/assets/images/sprite_ice_gargoyle_1796658468606.jpg',
++  frostwitch: '/src/assets/images/sprite_frost_witch_1796668130445.jpg',
++  frostwyrm: '/src/assets/images/sprite_frostfang_wyrm_boss_1796668042902.jpg',
+   warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+ };
+ 

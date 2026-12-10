@@ -14,7 +14,7 @@ R = []
 import os
 SYNCED = os.environ.get('SYNCED') == '1'  # set on the AI Studio build to also check the card
 def ck(n, ok, d=""): R.append((n, bool(ok), str(d)[:200])); print(("PASS " if ok else "FAIL ") + n + ("  " + str(d)[:200] if d else ""))
-FORGE = r"""() => { const p = [...document.querySelectorAll('div')].find(d => d.className && String(d.className).includes('relative flex h-full shrink-0'));
+FORGE = r"""() => { const p = [...document.querySelectorAll('div')].find(d => d.className && (String(d.className).includes('relative flex h-full shrink-0') || String(d.className).includes('relative flex h-full w-[316px]')));
   if (!p) return null; const b = [...p.querySelectorAll('button')].filter(e => e.offsetParent);
   const rd = b.filter(e => /^(SAY IT|Forge|[1-4]$)/.test((e.innerText || '').trim()));
   return { reading: rd.length, enabled: rd.filter(e => !e.disabled).length, full: /Crystals full!/.test(document.body.innerText), text: p.innerText.slice(0, 60).replace(/\s+/g, ' ') }; }"""

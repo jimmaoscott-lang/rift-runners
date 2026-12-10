@@ -1,0 +1,36 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit Studio 7f01bb1 plus S-149. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 819; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  flame: {
+    nameEs: 'Lanzallamas',
+    descEs: 'Solo tierra. Una ráfaga corta de fuego que quema grupos, detiene la curación de los trolls y derrite el escudo de hielo.',
+    spec: {
+      a: {
+        nameEs: 'Tormenta de Fuego',
+        descEs: 'Un fuego más amplio que sigue ardiendo. Se abre en el Mundo 4.',
+      },
+      b: {
+        nameEs: 'Llama Azul',
+        descEs: 'Una llama más caliente y angosta que golpea más fuerte.',
+      },
+    },
+  },
+};
+
+export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+----- END EDIT -----

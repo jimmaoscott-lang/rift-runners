@@ -1,0 +1,41 @@
+EDITS FOR src/game/sprites.ts  (2 edits)
+Written and tested by Claude on Studio commit Studio 7f01bb1 plus S-149. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 14; inside: export type SpriteKey =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'foam'
+  | 'lens'
+  | 'flak'
+  | 'thornback'
+  | 'wisp'
+  | 'bramble'
+----- REPLACE it with this exact text -----
+  | 'foam'
+  | 'lens'
+  | 'flak'
+  | 'flame'
+  | 'thornback'
+  | 'wisp'
+  | 'bramble'
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 85; inside: export const SPRITE_URLS: Record<SpriteKey, string> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  foam: '/src/assets/images/sprite_rift_crystal_launcher_1796407869317.jpg',
+  lens: '/src/assets/images/sprite_sentinel_lens_1796656766483.jpg',
+  flak: '/src/assets/images/sprite_flak_cannon_1796658262190.jpg',
+  thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+  wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+  bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',
+----- REPLACE it with this exact text -----
+  foam: '/src/assets/images/sprite_rift_crystal_launcher_1796407869317.jpg',
+  lens: '/src/assets/images/sprite_sentinel_lens_1796656766483.jpg',
+  flak: '/src/assets/images/sprite_flak_cannon_1796658262190.jpg',
+  flame: '/src/assets/images/sprite_flamethrower_1796667916928.jpg',
+  thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+  wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+  bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',
+----- END EDIT -----

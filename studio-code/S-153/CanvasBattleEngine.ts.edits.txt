@@ -1,0 +1,177 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (7 edits)
+Written and tested by Claude on Studio commit Studio 7f01bb1 plus S-149, S-152 and S-152B. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 7 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 7 (near line 16) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  FROSTFANG_RULES,
+  WaveDef,
+} from '../data/level1';
+import { sound } from '../lib/audio';
+import {
+  createDefaultDifficultyDials,
+----- REPLACE it with this exact text -----
+  FROSTFANG_RULES,
+  WaveDef,
+} from '../data/level1';
+import { riftSealDue } from '../data/riftSeal';
+import { sound } from '../lib/audio';
+import {
+  createDefaultDifficultyDials,
+----- END EDIT -----
+
+===== EDIT 2 of 7 (near line 59; inside: export interface OverlayLabel {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+}
+
+export interface BattleSnapshot {
+  phase: 'build' | 'wave' | 'between' | 'victory' | 'milestone' | 'done';
+  crystals: number;
+  anchor: number;
+----- REPLACE it with this exact text -----
+}
+
+export interface BattleSnapshot {
+  /** S-153: the Rift Seal is waiting to be read (no wave can start until it is finished). */
+  sealDue?: boolean;
+  /** S-153: the Rift Seal was finished this battle. */
+  sealDone?: boolean;
+  phase: 'build' | 'wave' | 'between' | 'victory' | 'milestone' | 'done';
+  crystals: number;
+  anchor: number;
+----- END EDIT -----
+
+===== EDIT 3 of 7 (near line 482; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private anchor: number;
+  private wave = 0;
+  private finalWave = false;
+  private bankedWin = false;
+  private bankedStars = 0;
+  private bankedAnchor = 0;
+----- REPLACE it with this exact text -----
+  private anchor: number;
+  private wave = 0;
+  private finalWave = false;
+  // S-153: the Rift Seal (boss levels). Finished once a battle; until then the Final Wave cannot start.
+  private sealDone = false;
+  private bankedWin = false;
+  private bankedStars = 0;
+  private bankedAnchor = 0;
+----- END EDIT -----
+
+===== EDIT 4 of 7 (near line 1639; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    this.emitSnapshot();
+  }
+
+  public callWave() {
+    if (this.phase === 'victory' || this.phase === 'milestone' || this.phase === 'done') return;
+    if (this.tutorialFreeze) {
+      this.tutorialFreeze = false;
+    }
+----- REPLACE it with this exact text -----
+    this.emitSnapshot();
+  }
+
+  // S-153: true while the Rift Seal waits to be read (locks full, all planned waves but the last done, calm moment).
+  private sealWaiting(): boolean {
+    return riftSealDue(
+      this.level,
+      { phase: this.phase, wave: this.wave, locksReady: this.locksReady, bonusActive: this.bonusActive },
+      this.sealDone
+    );
+  }
+
+  /**
+   * S-153: call when the student finishes the Rift Seal (read aloud or the tap path). Pay the crystals with
+   * grantCrystals; this only opens the way to the Final Wave. If the words for the next wave are already read,
+   * the Final Wave starts in 3 seconds, like any wave whose words are banked.
+   */
+  public completeRiftSeal() {
+    if (this.sealDone) return;
+    this.sealDone = true;
+    if ((this.phase === 'build' || this.phase === 'between') && this.wordsUntilWave === 0 && !this.tutorialFreeze) {
+      this.autoWaveTimer = 3;
+      this.callbacks.onToast('Rift Seal read! The Final Wave starts in 3 seconds.');
+    } else {
+      this.callbacks.onToast('Rift Seal read! The next wave is the Final Wave.');
+    }
+    this.emitSnapshot();
+  }
+
+  public callWave() {
+    if (this.phase === 'victory' || this.phase === 'milestone' || this.phase === 'done') return;
+    if (this.sealWaiting()) {
+      this.callbacks.onToast('Read the Rift Seal to bring the Final Wave.');
+      return;
+    }
+    if (this.tutorialFreeze) {
+      this.tutorialFreeze = false;
+    }
+----- END EDIT -----
+
+===== EDIT 5 of 7 (near line 2010; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  }
+
+  private startNextWave() {
+    this.wave += 1;
+    this.waveKillCrystals = 0;
+
+----- REPLACE it with this exact text -----
+  }
+
+  private startNextWave() {
+    // S-153: no wave starts while the Rift Seal waits to be read.
+    if (this.sealWaiting()) {
+      this.autoWaveTimer = 0;
+      this.emitSnapshot();
+      return;
+    }
+    this.wave += 1;
+    this.waveKillCrystals = 0;
+
+----- END EDIT -----
+
+===== EDIT 6 of 7 (near line 4569; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const nextIsFinal = this.locksReady && this.wave + 1 >= this.level.minWaves;
+          this.callbacks.onToast(
+            nextIsFinal
+              ? `Wave ${this.wave} cleared (+${waveBonus} crystals)! All locks filled. Launch the Final Wave when ready.`
+              : `Wave ${this.wave} cleared (+${waveBonus} crystals)! Forge words to fill your locks or start the next wave.`,
+            `battle.waveClear.${this.wave}`
+          );
+----- REPLACE it with this exact text -----
+          const nextIsFinal = this.locksReady && this.wave + 1 >= this.level.minWaves;
+          this.callbacks.onToast(
+            nextIsFinal
+              ? this.sealWaiting()
+                ? `Wave ${this.wave} cleared (+${waveBonus} crystals)! All locks filled. Read the Rift Seal to bring the Final Wave.`
+                : `Wave ${this.wave} cleared (+${waveBonus} crystals)! All locks filled. Launch the Final Wave when ready.`
+              : `Wave ${this.wave} cleared (+${waveBonus} crystals)! Forge words to fill your locks or start the next wave.`,
+            `battle.waveClear.${this.wave}`
+          );
+----- END EDIT -----
+
+===== EDIT 7 of 7 (near line 6819; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      anchorMax: this.level.anchor,
+      wave: this.wave,
+      totalWaves: getLevelWaves(this.level, this.difficulty).length,
+      finalWave: this.finalWave,
+      locksReady: this.locksReady,
+      milestoneStars: this.bankedStars,
+----- REPLACE it with this exact text -----
+      anchorMax: this.level.anchor,
+      wave: this.wave,
+      totalWaves: getLevelWaves(this.level, this.difficulty).length,
+      sealDue: this.sealWaiting(),
+      sealDone: this.sealDone,
+      finalWave: this.finalWave,
+      locksReady: this.locksReady,
+      milestoneStars: this.bankedStars,
+----- END EDIT -----

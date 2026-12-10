@@ -1,0 +1,27 @@
+EDITS FOR src/balance/planned/plannedLevels.ts  (1 edit)
+Written and tested by Claude on Studio commit Studio 7f01bb1 plus S-149. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 190; inside: export function reachRatio(r: number | undefined): number {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+}
+
+// S-144: towers built after the Power Plan locked (Dec 9) keep their planned place and planned numbers in the
+// Power Plan, so the tower order and every Power Plan number stay as locked. The Flak Cannon is the first.
+export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter((t) => t !== 'flak');
+
+/**
+ * Builds a fresh Lab-only defender map combining built towers and planned towers
+----- REPLACE it with this exact text -----
+}
+
+// S-144: towers built after the Power Plan locked (Dec 9) keep their planned place and planned numbers in the
+// Power Plan, so the tower order and every Power Plan number stay as locked. The Flak Cannon is the first,
+// the Flamethrower the second (S-152).
+export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter((t) => t !== 'flak' && t !== 'flame');
+
+/**
+ * Builds a fresh Lab-only defender map combining built towers and planned towers
+----- END EDIT -----

@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026: Test 78 (S-148 passed), Stormspire Keep prompts S-149 to S-154 prewritten
+
+Run by Mr. Scott. Studio repo only read (7f01bb1, scratch copies only).
+- S-148: files equal studio-code plus AI Studio's card; `SYNCED=1 s148_limit.py` 26 of 26 and `s121_check.py` 41 of 41 at both sizes; W3-L5 golden plans 0 moved. No problems. `s148_limit.py`'s panel finder widened (AI Studio changed the wrapper class); new `s148_card.py`.
+- Mr. Scott answered the last brief question: keep Frost Breath.
+- Stage 2 for Stormspire Keep. Scratch work copy `/home/claude/work` (git, one commit per prompt); scripts in `tools/power-plan/step8/` (`s152_data.py` and `s152_engine.py` take PART A or B, `s152_sim.py`, `s153_engine.py`, `mk_edits.sh`, `setup8.mts`, `score8.mts`, `run4.sh`).
+- S-149 (order bank of 47, `riftSeal.ts`). Two reused Silver Crown orders named a bridge (34, 41); swapped for 27 and 38. `docs/W3-ORDERS-AND-SEAL.md` updated. 10 new sounds added to `docs/word-ipa.json`.
+- The brief's S-152 was split: S-152 Flamethrower (34 edits) and S-152B Frost Witch and Wyrm (30 edits). The Wyrm's numbers sit in one `FROSTFANG_RULES` block read by the engine and the Lab. One engine helper `isFlying()` replaces 16 direct checks.
+- S-153: a helper session wrote the read-aloud reader (`sealReading.ts`, 18 of 18). The Seal gate in the engine moved here from S-149 so the game never waits for a screen that is not built.
+- S-154: draft waves and health, placed after the level entry so S-151's map lines do not clash. Lab on the real code and sketched road matches the brief within a few points.
+- Not done: the 16-seed rule 3 check (it needs the traced road).
+- Next: Mr. Scott runs the three sittings; Sonnet tests them and sets final health.
+
+---
+
 ## December 10, 2026 (Opus): Test 77 (S-147 passed), crystal limit S-148, Stormspire Keep brief
 
 Run by Mr. Scott. Studio repo only read (c5b1b93, scratch copies only).

@@ -4,6 +4,34 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 78: S-148 synced; Stormspire Keep prompts prewritten (Studio 7f01bb1, December 10, 2026)
+
+Synced: one commit, 7f01bb1 (S-148). Lint and build pass.
+
+Result: **S-148 passed every item on its CLAUDE TESTS AFTER list.**
+
+| Check | Result |
+|---|---|
+| Files match studio-code | `crystalLimit.ts` equals studio-code/S-148 byte for byte. `sim.ts` equals c5b1b93 plus the 4 edits byte for byte. `CanvasBattleEngine.ts` equals c5b1b93 plus the 1 edit except one blank line (harmless). `App.tsx` equals c5b1b93 plus the 5 edits plus AI Studio's card code. BUILD.md has the decision; the Studio SESSION-LOG has the entry. |
+| AI Studio's card | The Rune Forge panel stays mounted under the card (the student's word and streak are kept), no timer. The message is Lexend 24 px, inside the Forge panel with no scrolling, and the Spanish line shows with captions on, at 1366 x 768 and 1093 x 614 (`s148_card.py`). The "nothing left to buy" line is one small line (two with Spanish). |
+| Crystal limit rules | `SYNCED=1 s148_limit.py`: 26 of 26 at 1366 x 768 and at 1093 x 614 (closed at 1,000 and 1,050 paused or not, open at 999, a word finishing while full pays in full, nothing to buy pays 0, the card shows). The script's panel finder was widened because AI Studio changed the panel's wrapper class. |
+| Tap only and Level 1 | `s121_check.py` 41 of 41 at both sizes. |
+| Golden plans | W3-L5 set (`golden_169eaa7_w3l5.json`): 0 moved. |
+
+**Ranked problems:** none.
+
+**Headless limits:** no mic, no audio, no Chromebook. Mr. Scott's Done when items (pause, read to 1,000, hear the line, spend, Forge returns with the same word) are the real test.
+
+**Prewritten this session (Stormspire Keep, stage 2):** S-149 to S-154, with the tower-and-boss prompt split in two (S-152 Flamethrower, S-152B Frost Witch and Wyrm) so no prompt carries more than 34 edits. All tested on a scratch copy of 7f01bb1:
+- S-149: 9 of 9. S-152: 9 of 9. S-152B: 11 of 11. S-153: 18 of 18 (reading) and 6 of 6 (gate). S-154: 5 of 5. Deliberate breaks fail each test.
+- Balance Lab on four built levels (Hard and Expert): byte-identical to 7f01bb1 with all the code in, so no built level moves.
+- Browser on the prewritten build: `s152_keep.py` 13 of 13, `s121_check.py` 41 of 41 and `s148_limit.py` 26 of 26, each at both sizes; console clean.
+- Stormspire Keep on the real code and the sketched road (4 seeds): Easy 72% random wins, Normal 39%, Hard 7%, Expert 10%; best plans win 90 to 100%. Close to the brief's model. Final health waits for the traced road.
+
+**For Mr. Scott by hand after the prompts:** the first Rift Seal read on a real mic is the real test of the passage checker (it last ran in the old build). If it says "The checker is not answering", tell Claude; the tap path still finishes the level.
+
+---
+
 ## Test 77: S-147 synced (Studio c5b1b93, December 10, 2026, Opus)
 
 Synced: one commit, c5b1b93 (BUILD.md, docs/SESSION-LOG.md, src/lib/noiseFloor.ts, src/lib/speech.ts). Lint and build pass.
