@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026: S-156 checked; S-157 Wyrm sprite
+
+Run by Mr. Scott. Studio repo only read (91ffe26).
+- S-156 passed: level1.ts equals da2a8ca except the two comment lines; the ten Leda_s150_tmp WAVs are gone; BUILD.md has the line.
+- Mr. Scott (play check in progress): the Wyrm is underwhelming and looks like a seahorse. Cause: the ART-LIST request asked for a long serpent body in a curve.
+- S-157 written (look only): new sprite as a heavy four-legged ice dragon, wide raised wings, straight tail; size 1.6 to 1.8 (Thornking 1.5, Iron Warden 1.65). Checked that creature size is used only for drawing in the engine and not at all in src/balance/.
+- Next: Mr. Scott runs S-157 and syncs, finishes the play check; Claude tests S-157 and closes W3-L6.
+
+---
+
 ## December 10, 2026: Test 80, S-149 to S-155 tested; Stormspire Keep health final
 
 Run by Mr. Scott. Studio repo only read (c2dbbf3, then da2a8ca once S-155 reached GitHub; scratch copies only).

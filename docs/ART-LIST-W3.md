@@ -230,6 +230,8 @@ Make a game sprite of a Flamethrower defender tower for a teen fantasy tower def
 
 ### [x] W3-L6-B. The Frostfang Wyrm (boss sprite)
 
+**Replaced by S-157 (Dec 10):** Mr. Scott found this first version looked like a seahorse (long curled serpent body). The new request in `docs/STUDIO-PROMPTS.md` S-157 asks for a heavy four-legged ice dragon with a wide wingspan and a straight tail. Use that one; the request below is kept for the record.
+
 - **Where used:** the World 3 boss (planned code id `frostwyrm`, flying boss). Shown big on the map, with a boss ring on its intel portrait. Frost-themed: its look is meant to fit the Rift Seal story of a rift that froze.
 - **Must show:** a large flying serpent-dragon with a long body in a curve, huge ice-blue wings with dark navy edges, a **crown of ice spikes** on the head, large ice-crystal fangs and a visible cold breath. It must look **bigger and more dangerous than every regular creature**, with more detail, and it flies.
 - **Different from:** the Spire Wyvern (gray-silver leathery, purple veins) and the Ice Gargoyle (stocky stone). The Wyrm is **long and serpent-like**, **blue and navy** with **ice**, and has the **crown of spikes**. It also differs from the older bosses (the Thorn King and the Iron Warden are ground giants).
