@@ -166,7 +166,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Step 6: build the rest of World 3, then Worlds 4 to 8 from the plan
     - [x] World 4: W4-L1 Waves 1 and 2 use one opening each (old, then new), then both (Claude, Dec 9). Tested on the robot in the W4-L1 brief (Dec 10): two roads are not harder than one, so no power cut
     - [x] W4-L1 Saltglass Shore brief (Opus, stage 1, Dec 10, docs/BRIEF-W4-L1.md): two-rift map S1 (coverage 0.94, roads 1,935 and 1,954 px, join at 42%), Harpoon job (fliers first, pin 1.5 s; robot air-bonus fix), Reef Crab, Gull Swarm, seven waves (18% fliers, labeled), draft health Easy 0.11, Normal 0.23, Hard 0.265, Expert 0.265, rule 3 passes on 2 seeds, World 4 rules, order bank of 48 (0 flags). Tools tools/power-plan/step8w4/
-    - [ ] Mr. Scott: answer the three W4-L1 questions (crab name, Harpoon pin, rift B warning) in one message
+    - [x] Mr. Scott answered (Dec 10): keep Reef Crab; keep the Harpoon pin; keep the rift B warning in a recorded voice, no computer voice
+    - [ ] Mr. Scott has AI Studio fix four Balance Lab issues (Flamethrower counted as air cover in bot.ts canTowerDamageAir; testPlans.ts AIR, DMG and Kill Box lists hardcoded; INTEL missing six World 3 creatures plus Reef Crab and Gull Swarm; a warning when a creature has no INTEL entry). Claude tests it: Lab on one World 2 level, one World 3 level and W4-L1
     - [ ] Mr. Scott: bank the W4-L1 art (brief section 10: map painting with two rifts, Harpoon Gun, Reef Crab, Gull Swarm, harpoon line effect) in spare AI Studio time
     - [ ] Claude (stage 2, Sonnet or Opus): prewrite S-159 to S-164 (brief section 11)
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)

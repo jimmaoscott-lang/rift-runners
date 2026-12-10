@@ -49,7 +49,7 @@ With these, the Harpoon is the flier hunter (Storm Hawks, Wyverns, Ice Gargoyles
 
 | Creature | Health | Speed | Traits | Anchor / shards / hit | Size |
 |---|---|---|---|---|---|
-| Reef Crab (name: question 1) | 300 | 0.95 | ground, armor 0.5, fire resist 0.3 | 3 / 7 / 18 | 1.2 |
+| Reef Crab | 300 | 0.95 | ground, armor 0.5, fire resist 0.3 | 3 / 7 / 18 | 1.2 |
 | Gull Swarm | 40 | 2.6 | flying, fast flock | 1 / 1 / 10 | 1.0 |
 
 Both are the locked planned numbers, unchanged. The crab comes alone at the end of Wave 1 (scout first); the gulls first come as a flock of 3 in Wave 2.
@@ -138,5 +138,10 @@ S-161 is the biggest prompt so far that touches the engine; it may split in two 
 1. **The crab's name.** "crab" fails the school-word check (slang), so the reading cards call it "the beast". Keep the name "Reef Crab" on its intel card and health bar, or rename it (my pick: **Reef Claw**)?
 2. **The Harpoon's pin.** A Harpoon hit holds a flier in place for 1.5 seconds, and the Harpoon aims at fliers first. Keep it (my pick: it gives the Harpoon its own job and looks good), or plain damage only?
 3. **The new rift opening.** When rift B first opens (Wave 2), a short warning: the rift flashes and a voice says "A second rift is open!" Keep that (my pick), or let students find out on their own?
+
+**Mr. Scott's answers (Dec 10):**
+1. Keep the name Reef Crab (intel card and health bar). Battle orders still say "the beast".
+2. Keep the Harpoon pin and fliers-first aim as written.
+3. Keep the rift B warning line, spoken by a recorded human-sounding voice (no computer voice).
 
 Decided without asking (reading and balance are Claude's call): the map and its two roads, how the openings come in, no extra power cut, the flier trim, the waves and health, the World 4 rules, the order bank.
