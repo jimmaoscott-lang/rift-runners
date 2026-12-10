@@ -23,6 +23,39 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-147: The mic stops listening sooner in a noisy room
+
+Status: ready (Dec 10)
+Prewritten code: yes (tested on Studio 169eaa7; folder studio-code/S-147/)
+Goes with: Mr. Scott's mic timing test (Dec 10)
+
+Why: With a TV on, Mr. Scott waited 3 to 5 seconds for each mic result (2 to 3 with it off). The game decides the reader is done when the mic goes quiet, and it used one fixed loudness line. TV noise sits above that line, so the game waited for its 4.2 second cap. A classroom will do the same. This learns the room's noise between words and sets the line above it. In a quiet room nothing changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-147: the mic stops listening sooner in a noisy room. Do only this task.
+
+Files to change: src/lib/noiseFloor.ts (new), src/lib/speech.ts (6 edits), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other file. Speech scoring, voice fits, Spanish help, the tap check, Tap only mode, words, runes, audio, save data, the teacher lock, levels and balance.
+
+1. Copy studio-code/S-147/noiseFloor.ts from jimmaoscott-lang/rift-runners (main branch) into src/lib/noiseFloor.ts exactly.
+2. Apply studio-code/S-147/speech.ts.edits.txt to src/lib/speech.ts, in order. Copy exactly. If a FIND text is not in the file, stop and tell Mr. Scott which one.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-147: the mic's end-of-speech line follows the room's noise (twice the noise, between 0.013 and 0.04), learned while the mic is idle between words. Quiet rooms unchanged. Code from studio-code/S-147." Add to Mr. Scott's decisions in BUILD.md: "Mic end-of-speech line (Claude, S-147): learned from room noise between words, never below 0.013 or above 0.04. Do not change the speech timing numbers without Claude."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. With the TV on, read 5 words on the mic after the first one: each result comes about as fast as with the TV off (about 2 to 3 seconds).
+3. With the TV off, the mic works as before.
+4. Tap only mode still works.
+
+CLAUDE TESTS AFTER:
+- noiseFloor.ts and speech.ts equal studio-code byte for byte (169eaa7 plus the 6 edits).
+- `s147_endpoint.mts` gives the same table as studio-code/S-147/README.md.
+
+---
+
 ## S-146: Battle orders in the game (W3-L5; Stormspire Keep reviews the same orders)
 
 Status: tested (Studio 4a2a72c, Test 75: passed)

@@ -178,6 +178,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude: test S-145 (Test 76, passed; golden plans saved)
     - [x] Mr. Scott played The Silver Crown (Dec 10): felt ok, Flak helped, battle order cards fine. Mic words fine (every miss was his own reading); "scrape" has no click
     - [x] Close W3-L5 (stage 9, Test 76).
+    - [x] Claude (Dec 10): S-147 prewritten (mic end-of-speech line follows room noise; Mr. Scott's TV test found 3 to 5 second waits): studio-code/S-147
+    - [ ] Mr. Scott: run S-147, check with the TV on, sync. Claude tests it
     - [ ] W3-L6 Stormspire Keep brief (Opus, stage 1): map, Flamethrower, Frostfang Wyrm, Frost Witch, Rift Seal, waves on the robot, one list of questions
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide

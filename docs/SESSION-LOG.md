@@ -11,7 +11,8 @@ Run by Mr. Scott. Studio repo only read (169eaa7, scratch copies only).
 - S-145: level1.ts equals 4a2a72c plus the two edits byte for byte; only W3-L5 waves and health changed across 16 levels; waves spawn as planned; `s144_flak.py` 9 of 9 and `s146_orders.py` 13 of 13 at both sizes; lint and build pass.
 - Golden plans saved for W3-L5 (`tools/studio-tests/golden_169eaa7_w3l5.json`).
 - Mr. Scott's play: felt ok; Flak helped but is hard to see among Rail explosions; battle order cards fine. W3-L5 closed (stage 9). Leftovers: "scrape" click, 10 mic words.
-- Next: Stormspire Keep brief (Opus).
+- Later: Mr. Scott found no click in "scrape" and no checker errors on the mic, and timed mic results: 2 to 3 s with the TV off, 3 to 5 s with it on. Cause: TV noise above the fixed end-of-speech line (0.013) keeps the mic open to the 4.2 s cap. S-147 prewritten (studio-code/S-147, new `tools/studio-tests/s147_endpoint.mts` drives the real SpeechVerifier with a fake mic): quiet rooms identical, TV cases drop from 4.2 s to 1.6 s.
+- Next: Mr. Scott runs S-147; then the Stormspire Keep brief (Opus).
 
 ---
 

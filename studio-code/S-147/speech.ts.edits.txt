@@ -1,0 +1,63 @@
+EDITS FOR src/lib/speech.ts  (6 edits)
+Written and tested by Claude on Studio commit 169eaa7. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 6 (import) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { decideTapCheck, TapCheck } from './tapCheck';
+----- REPLACE it with this exact text -----
+import { decideTapCheck, TapCheck } from './tapCheck';
+import { NoiseFloor } from './noiseFloor';
+----- END EDIT -----
+
+===== EDIT 2 of 6 (the noise floor lives with the warm mic) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private warmIdleTimer = 0;
+----- REPLACE it with this exact text -----
+  private warmIdleTimer = 0;
+  // S-147: room noise learned while the warm mic is idle between words
+  private noiseFloor = new NoiseFloor();
+----- END EDIT -----
+
+===== EDIT 3 of 6 (learn the room noise from idle mic frames) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      } else {
+        this.preRollChunks.push(copy);
+----- REPLACE it with this exact text -----
+      } else {
+        this.noiseFloor.update(rms);
+        this.preRollChunks.push(copy);
+----- END EDIT -----
+
+===== EDIT 4 of 6 (each time the mic opens, start learning the room fresh after the cold-mic frames) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // Discard cold ramp-up frames so the first word starts on clean steady mic gain
+    this.preRollChunks = [];
+    this.preRollSamples = 0;
+----- REPLACE it with this exact text -----
+    // Discard cold ramp-up frames so the first word starts on clean steady mic gain
+    this.preRollChunks = [];
+    this.preRollSamples = 0;
+    this.noiseFloor.reset();
+----- END EDIT -----
+
+===== EDIT 5 of 6 (the voice line follows the room) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      const voiceThreshold = 0.013;
+----- REPLACE it with this exact text -----
+      // S-147: twice the room noise, never below 0.013 (the old fixed line) or above 0.04
+      const voiceThreshold = this.noiseFloor.voiceThreshold();
+----- END EDIT -----
+
+===== EDIT 6 of 6 (closing the mic forgets the room, so a later word never uses an old room's noise) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    this.preRollSamples = 0;
+    this.warmFramesSeen = 0;
+    try {
+----- REPLACE it with this exact text -----
+    this.preRollSamples = 0;
+    this.warmFramesSeen = 0;
+    this.noiseFloor.reset();
+    try {
+----- END EDIT -----
