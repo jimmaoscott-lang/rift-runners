@@ -23,7 +23,7 @@ Synced: one commit, bc558cd (AI Studio, from Mr. Scott's own Lab prompt, not an 
 
 **Ranked problems:**
 
-1. **W4-L1 art missing from GitHub** (sure). It must be in the repo before the World sitting (S-162, S-163). Mr. Scott checks AI Studio's file list and syncs.
+1. ~~W4-L1 art missing from GitHub~~ Closed: it synced at 10:58 (Studio e11ea87), after this check ran. Looked at (Dec 10, 12:05): map 1400 x 782 JPG, 198 KB, both rifts (west sea cave, north-east over the shallows), the lighthouse Anchor, both roads clear. Sprites 512 x 512: Harpoon Gun (mounted launcher, coiled line), Reef Crab (stony, barnacled), Gull Swarm (tight flock). All fit the brief. Watch at the S-162 trace: the painted roads seem to join higher up the beach than the brief's 42% point; Claude scores the traced roads at stage 6 (an early join made one killbox cover both roads in the sketches). The harpoon line effect is drawn in code (S-163).
 2. **Build only wins Stormspire Keep on Normal (8/8) and half the time on Hard** (fairly sure it is real, not a plan quirk: the only change is the plan now buys Flamethrowers). Mr. Scott decided build-only should stop working from World 2 (Dec 1). Watch only: World 1 to 3 balance is "good for now" (Dec 10). Check the Flamethrower in his play and at W4-L1 stage 6.
 3. **Lists still by hand; Reef Crab and Gull Swarm have no INTEL; no missing-INTEL warning** (sure). Folded into S-163 (W4-L1 World 4 rules and robot fix), where the Harpoon joins AIR and DMG.
 4. **Brief health moves a little** (likely). The W4-L1 draft health was set on a scratch Lab that still counted the Flamethrower as air cover. Stage 2 rebases the scratch on bc558cd and stage 6 sets final health on the traced roads anyway.
