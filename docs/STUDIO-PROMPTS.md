@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-146: Battle orders in the game (W3-L5; Stormspire Keep reviews the same orders)
 
-Status: ready (run after S-144; does not need S-145)
+Status: tested (Studio 4a2a72c, Test 75: passed)
 Prewritten code: yes (order data and rules; tested on Studio e7e0fa2 plus S-144 and S-145; folder studio-code/S-146/). The card a student sees is AI Studio's.
 Goes with: docs/BRIEF-W3-L5.md section 7 (Mr. Scott, Dec 9: build battle orders with The Silver Crown); Test 73 problem 2; docs/LAB-READING-EXTRAS.md
 
@@ -79,8 +79,8 @@ CLAUDE TESTS AFTER:
 
 ## S-145: The Silver Crown waves and health
 
-Status: ON HOLD until Claude checks S-143's traced road (Dec 10: S-143 is not on GitHub yet)
-Prewritten code: yes (tested on Studio e7e0fa2 plus S-144, on the sketched road; folder studio-code/S-145/)
+Status: ready (Dec 10, Test 75: rechecked on S-143's traced road; Hard moved from 0.27 to 0.275)
+Prewritten code: yes (tested on Studio 4a2a72c, the traced road; folder studio-code/S-145/)
 Goes with: docs/BRIEF-W3-L5.md sections 4 and 5; Power Plan step 6
 
 Why: The Silver Crown still borrows Skyreach Bridge's waves, so the Storm Hawk and Ice Gargoyle never show up. This gives it its own seven waves (half the creature health flies; the hawk flock finale Mr. Scott kept) and its own health, set on the robot to play a little under Mistveil Gorge. Stormspire Keep keeps the waves it has now.
@@ -94,7 +94,7 @@ Files to change: src/data/level1.ts (2 edits), BUILD.md, docs/SESSION-LOG.md.
 Leave alone: every other file and every other level. Words, runes, speech checking, voice fits, Spanish help, audio, save data, the teacher lock, maps, towers and creatures.
 
 1. Apply studio-code/S-145/level1.ts.edits.txt from jimmaoscott-lang/rift-runners (main branch) to src/data/level1.ts, in order. Copy exactly. If a FIND text is not in the file, stop and tell Mr. Scott which one.
-2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-145: The Silver Crown has its own seven waves (Storm Hawk scout in Wave 2, first flock and Ice Gargoyle in Wave 3, flock of 10 to end Wave 7) and health Easy 0.235, Normal 0.41, Hard 0.27, Expert 0.265 (numbers as in studio-code/S-145 if Claude updated them). Stormspire Keep keeps its waves. Code from studio-code/S-145." Add to Mr. Scott's decisions in BUILD.md: "The Silver Crown waves and health (Claude, S-145): fliers are about half of the creature health; health set on the robot to play a little under Mistveil Gorge. Do not change W3-L5 waves or balance without Claude. Stormspire Keep pins its own waves until its level brief."
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-145: The Silver Crown has its own seven waves (Storm Hawk scout in Wave 2, first flock and Ice Gargoyle in Wave 3, flock of 10 to end Wave 7) and health Easy 0.235, Normal 0.41, Hard 0.275, Expert 0.265. Stormspire Keep keeps its waves. Code from studio-code/S-145." Add to Mr. Scott's decisions in BUILD.md: "The Silver Crown waves and health (Claude, S-145): fliers are about half of the creature health; health set on the robot to play a little under Mistveil Gorge. Do not change W3-L5 waves or balance without Claude. Stormspire Keep pins its own waves until its level brief."
 ```
 
 Done when (Mr. Scott checks):
@@ -110,7 +110,7 @@ CLAUDE TESTS AFTER:
 
 ## S-144: Flak Cannon, Storm Hawk and Ice Gargoyle (Storm Flak shows "Opens in World 4")
 
-Status: ready (can run before or after S-143 syncs)
+Status: tested (Studio 4a2a72c, Test 75: passed)
 Prewritten code: yes (tested on Studio e7e0fa2; the edits avoid every line S-143 changes; folder studio-code/S-144/)
 Goes with: docs/BRIEF-W3-L5.md sections 2 and 3; Power Plan step 6
 
@@ -145,7 +145,7 @@ CLAUDE TESTS AFTER:
 
 ## S-143: The Silver Crown gets its own map (summit fortress, three-terrace switchback); Stormspire Keep's picture matches its road
 
-Status: sent (Mr. Scott ran it and synced Dec 9; on Dec 10 the Studio GitHub still ended at e7e0fa2, so the sync did not arrive. Sync again)
+Status: tested (Studio 5f7a76a, Test 75: passed; traced road scores 0.99)
 Prewritten code: no (art and map tracing are AI Studio's)
 Goes with: Power Plan step 6, docs/BRIEF-W3-L5.md section 1; Test 73 problem 1
 

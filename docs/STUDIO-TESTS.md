@@ -4,6 +4,35 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 75: S-143, S-144 and S-146 synced; S-145 rechecked on the traced road (Studio 4a2a72c, December 10, 2026, Opus)
+
+Synced: 5f7a76a (S-143 map) and 4a2a72c (S-144 and S-146). Lint and build pass.
+
+Result: **S-143, S-144 and S-146 passed every item on their CLAUDE TESTS AFTER lists.** S-145 is ready with one change: Hard health 0.27 to 0.275.
+
+| Check | Result |
+|---|---|
+| S-143 road | The traced road sits on the painted road from the gate to the Anchor (overlay checked). Coverage score 0.99 (target 0.9 to 1.1; sketch 0.95), longest straight 25% (under 28%), trail 2,365 px at 1400 wide by the robot's measure (the sketch measures 2,460 the same way). No-build shapes cover the wall, gate, east cliff, all three silver towers, the Anchor platform and the bottom-left cliff, so the Locks bar corner is clear. Only the listed fields, two sprites.ts lines and the new image (131 KB) changed. W3-L6 map fields and picture equal W3-L4's. |
+| S-144 files | Every file equals 5f7a76a plus the S-144 edits byte for byte (11 files). `flak-engine.test.ts` 13 of 13. `s144_flak.py` 9 of 9 at 1366 x 768 and 1093 x 614. |
+| S-146 files | `battleOrders.ts` and the readingExtras.ts comment equal studio-code byte for byte. `battle-orders.test.ts` 10 of 10. All 94 bank words have a clip in the manifest. |
+| Lab | W1-L4, W2-L3 and W3-L4 Hard and Expert results identical to 5f7a76a. W3-L5 moves (it now has the Flak; S-145 retunes it). Power Plan hashes as predicted: W6-L1 Hard control fe76028788ade972, W5-L2 Hard control a560360abb1fd223. |
+| Battle orders in the browser | New `tools/studio-tests/s146_orders.py`, 13 of 13 at both sizes. Normal: cards before Waves 3, 5 and 7 only; every order from the bank; each word a tap target that plays its clip (no robot voice); the card waits 12 seconds untouched and the wave does not start; the Forge is off while a card is open; one blank and three choices; right pays 27 (or 18 in Tap only), a wrong pick on Normal shows the word and pays 5 with Got it. Expert with Tap only: wrong says Try again, right then pays 9; first tries pay 18. Mistveil Gorge shows no card. |
+| BattleOrderCard.tsx and App.tsx | Uses the prewritten functions for timing, tokens, choices and pay; pays through the normal crystal handler only; no reading timer (the card closes itself 1.15 seconds after a right answer). |
+| Console | Only the known test-computer messages (speech worker blocked, speech health 404 on Claude's test server). |
+
+**S-145 on the traced road** (Studio 4a2a72c with the S-145 edits applied, 4 seeds; Mistveil Gorge targets in brackets): Easy 0.235 score 1.77 (1.728); Normal 0.41 score 1.26 (1.277); Hard 0.27 score 0.924, too easy, so **Hard 0.275** score 0.853 (0.838); Expert 0.265 score 0.944 (0.953). Rule 3: Hard at 0.275 on 16 seeds, control 79.5, without the Rail 74 (gap 5.5, pass); without the Flak passes; Expert best plan wins 100 without the Flak or the Rail. An 8-seed no-Rail run read 57 but the 16-seed run shows that was noise. studio-code/S-145 updated (edit, README, prompt).
+
+**Ranked problems:**
+
+1. None that block a student.
+2. One word clip, "scrape" (a battle order key), ends 1 dB louder than the audio check allows (-39 against -40 dB). It was flagged before this sync too; AI Studio's log says 0 problem clips. Small: it may click at the end. Mr. Scott can listen on the listening page. Sure: measured.
+3. Watch in play: a battle order card does not pause the game. If a student has already read enough words, the next wave starts on its own 3 seconds after a clear, and the card (with the Forge off) can then stay open during a wave. The card has no timer and orders only open in calm moments, so this is by design; Mr. Scott should say whether it feels rushed. Not seen in testing.
+4. Cosmetic: on 1093 x 614 the Rift Locks bar covers a strip of buildable grass on The Silver Crown far from the road (about 300 px away). No effect on play.
+
+**Headless limits:** no audio, mic or Chromebook. Mr. Scott checks the Done when lists by hand and plays The Silver Crown after S-145 (Normal and Expert, 10 words on the mic).
+
+---
+
 ## Test 74: S-143 sync check and S-144 to S-146 prewrite (Studio e7e0fa2, December 10, 2026, Opus)
 
 Mr. Scott said he ran S-143 and synced. **The sync did not reach GitHub:** `git ls-remote` on the Studio repo still shows main at e7e0fa2 (S-142), and sprites.ts still points W3-L5 and W3-L6 at Skyreach Bridge. So the S-143 trace and coverage check could not run. Mr. Scott: sync again from AI Studio.

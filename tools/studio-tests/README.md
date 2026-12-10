@@ -83,3 +83,5 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `s141_panel_check.py SERVE_ROOT runs` (Dec 9, Test 71): the S-127 panel script with the saved-result keys moved to `_fr4`; runs W4-L5 Hard in the real Power Plan panel. Marks the Spanish help question answered.
 - `s90_92_report.py` now closes the one-time kill gauge tip (S-140), which otherwise pauses its battle.
 - `perf/measure.py` on a build with S-140: seed `seenKillCapTip: true` in the save (in `perf/w3l2_open.py`'s init script), or the tip pauses the measured wave.
+- `s144_flak.py` (Dec 10, Test 74 and 75): Flak Cannon, Storm Flak lock, Storm Hawk and Ice Gargoyle in W3-L5. `python3 -I s144_flak.py WIDTH HEIGHT TAG PORT`. Places the Flak on a spot near the road (far grass can sit under the Locks bar on small screens).
+- `s146_orders.py` and `w3_order_keys.json` (Dec 10, Test 75): battle orders in W3-L5 Normal and Expert (Tap only) and none in W3-L4. `python3 -I s146_orders.py WIDTH HEIGHT TAG PORT`. Taps OK on the one-time kill cap tip, which holds the battle.

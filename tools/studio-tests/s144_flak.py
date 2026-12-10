@@ -76,7 +76,8 @@ async def main():
         ck("tower bar shows Flak Cannon 120", any('120' in t for t in bar), bar)
         await pg.evaluate("()=>{window.__eng.crystals=5000}")
         spots = await pg.evaluate(SPOTS, 'flak')
-        s = spots[len(spots)//2]
+        near = [q for q in spots if q[3] < 120] or spots  # Dec 10: a spot near the road (far grass can sit under the Locks bar on small screens)
+        s = near[len(near)//2]
         await pg.evaluate("(t)=>{const e=window.__eng; e.buildSel=null; e.selectBuild(t)}", 'flak')
         sx, sy = await pg.evaluate(TOSCREEN, s)
         await pg.mouse.move(sx, sy); await pg.wait_for_timeout(80); await pg.mouse.click(sx, sy); await pg.wait_for_timeout(300)

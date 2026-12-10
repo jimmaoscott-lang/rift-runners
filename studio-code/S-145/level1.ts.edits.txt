@@ -68,7 +68,7 @@ reorder. If any FIND text is not in the file, stop and tell Mr. Scott.
     ] },
   ],
   // S-145: health set on the robot so a first try plays about as hard as Mistveil Gorge, a little under it.
-  balance: { easy: 0.235, normal: 0.41, hard: 0.27, expert: 0.265 },
+  balance: { easy: 0.235, normal: 0.41, hard: 0.275, expert: 0.265 },
 ----- END EDIT -----
 
 ===== EDIT 2 of 2 (W3_LEVEL6 keeps its waves) =====

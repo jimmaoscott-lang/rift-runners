@@ -168,12 +168,16 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
     - [x] Mr. Scott answered (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5 as written (48 orders)
-    - [ ] Mr. Scott: run S-143 (map; also fixes Stormspire Keep's picture, Test 73 problem 1) and sync now. Dec 10: ran Dec 9, but the sync never reached GitHub (still e7e0fa2); sync again
+    - [x] Mr. Scott: run S-143 (map; also fixes Stormspire Keep's picture, Test 73 problem 1) and sync (Studio 5f7a76a)
     - [x] Claude (Dec 10): prewrite S-144 (Flak air-only rule, Storm Flak lock, Storm Hawk, Ice Gargoyle, sprites, intel, Lab lockedSpecs on real levels): studio-code/S-144, Test 74
     - [x] Claude (Dec 10): prewrite S-145 (waves, health, rule 3) on the sketched road: studio-code/S-145. On hold for the trace
-    - [ ] Claude: check the S-143 trace and coverage once it syncs; rerun S-145's health scan on the traced road and update S-145 if any difficulty moves more than 0.01
+    - [x] Claude (Dec 10, Test 75): trace checked (coverage 0.99); S-145 rechecked on the traced road, Hard 0.27 to 0.275, rule 3 passes on 16 seeds
     - [x] Claude (Dec 10): prewrite S-146 battle orders (48 orders, tap the missing word, 3 a battle, Lab pay; 8 new clips): studio-code/S-146
-    - [ ] Mr. Scott: run S-144, then S-146 (Sync now). S-145 after Claude's trace check
+    - [x] Mr. Scott: run S-144, then S-146, sync (Studio 4a2a72c); Claude tested them (Test 75, passed)
+    - [ ] Mr. Scott: run S-145 and sync
+    - [ ] Claude: test S-145
+    - [ ] Mr. Scott plays The Silver Crown on Normal and Expert (stage 8): 10 words on the mic, three lines back (difficulty, Flak against hawks, battle orders rushed or fine)
+    - [ ] Close W3-L5 (stage 9)
   - [ ] Mr. Scott plays Skyreach Bridge once on Normal: do the hounds and wyverns feel fair, and does the foam feel useful
   - [ ] Cosmetic (Mr. Scott to AI Studio directly): Loadout button covers the end of the Fire Foam Tower card at 1366 wide
 - [ ] W3-L4 Mistveil Gorge: contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram

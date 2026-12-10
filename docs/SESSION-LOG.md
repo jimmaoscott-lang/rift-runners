@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026 (Opus): Test 75, S-143, S-144 and S-146 synced; S-145 rechecked
+
+Run by Mr. Scott. Studio repo only read (4a2a72c, scratch copies only).
+- S-143 (5f7a76a): traced road on the painted road, coverage 0.99, longest straight 25%, no-build shapes right, Locks corner clear; W3-L6 keeps Mistveil's road and picture.
+- S-144 and S-146 (4a2a72c): every prewritten file equals studio-code byte for byte; 13 of 13 and 10 of 10 unit checks; Lab and Power Plan numbers as predicted; browser checks 9 of 9 (Flak) and 13 of 13 (battle orders, new `tools/studio-tests/s146_orders.py`) at both sizes.
+- S-145 rechecked on the traced road: Hard 0.27 to 0.275 (0.27 scored 0.924 against Mistveil's 0.838); Easy, Normal and Expert hold. Rule 3 passes on 16 seeds. studio-code/S-145 and the prompt updated; status ready.
+- Small notes: "scrape" clip tail 1 dB loud; battle order cards do not pause a wave that starts on its own; Locks bar covers far grass on the small screen.
+
+---
+
 ## December 10, 2026 (Opus): S-143 sync check; S-144, S-145 and S-146 prewritten
 
 Run by Mr. Scott. Studio repo only read (e7e0fa2, scratch copies only).

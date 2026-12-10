@@ -1,15 +1,16 @@
 # Where We Are Now
 
-Updated December 10, 2026 (Test 74): every prompt through S-142 is synced and tested (Studio e7e0fa2). S-143 was run but its sync never reached GitHub. S-144, S-145 and S-146 are prewritten; S-145 waits for the S-143 trace check. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 10, 2026 (Test 75): every prompt through S-146 except S-145 is synced and tested (Studio 4a2a72c). S-145 is ready (rechecked on the traced road). S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier today is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Main build: AI Studio version (`rift-runners-studio`). Play: https://jimmaoscott-lang.github.io/rift-runners-studio/
-- Studio on GitHub: e7e0fa2 (Dec 9: S-142, Test 72; before it b21e770 S-139, S-140 and S-141, Test 71; before it 897dc1a S-138, eee5484 Mistveil Gorge, 08c2f1a S-130 and S-131). Stormspire Keep (W3-L6) is built.
-- Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 6 (Stormspire Keep has its words and clips; it borrows its map, waves and creatures). Mistveil Gorge (W3-L4) and The Silver Crown (W3-L5) have their own words and clips and still borrow maps, waves and creatures.
+- Studio on GitHub: 4a2a72c (Dec 10: S-144 and S-146; 5f7a76a S-143; Test 75). Before: e7e0fa2 (Dec 9: S-142, Test 72; before it b21e770 S-139, S-140 and S-141, Test 71; before it 897dc1a S-138, eee5484 Mistveil Gorge, 08c2f1a S-130 and S-131). Stormspire Keep (W3-L6) is built.
+- Built so far: World 1 (Level 1 is a spotlight tutorial), World 2, and World 3 Levels 1 to 6 (Stormspire Keep has its words and clips; it borrows its map, waves and creatures). Mistveil Gorge (W3-L4) has its own map, waves and creatures. The Silver Crown (W3-L5) has its own map, the Flak Cannon, Storm Hawk, Ice Gargoyle and battle orders; its own waves come with S-145.
 - Every student sees "Want Spanish help?" once per device (S-129). The teacher note, the Settings progress snapshot and the Forge score readout show only in Teacher Mode (S-130, S-131). With the Spanish voice fit on, the Forge asks for a two-sound tap check when the mic cannot tell an accent from a decoding slip (S-128).
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 10 (Test 75, Opus): S-143, S-144 and S-146 passed on Studio 4a2a72c. The Silver Crown's traced road sits on the painted road and scores 0.99 (target 0.9 to 1.1). Prewritten files equal studio-code byte for byte; 13 of 13 Flak checks, 10 of 10 order checks, 9 of 9 and 13 of 13 in the browser at both sizes; Lab and Power Plan numbers as predicted. S-145 rechecked on the traced road: Hard moves from 0.27 to 0.275, the rest hold; rule 3 passes on 16 seeds. Small: the "scrape" clip ends 1 dB loud; battle order cards do not pause a wave that starts on its own.
 - Dec 10 (Test 74, Opus): S-143 not on GitHub (main still e7e0fa2), so no trace check. Prewritten: S-144 Flak Cannon, Storm Hawk, Ice Gargoyle and the "Opens in World 4" lock (13 of 13 engine checks, 9 of 9 headless, real-level Lab identical; Power Plan hashes move only because Seeker Flak now hits one flier in the Lab too); S-145 waves and health on the sketched road (Easy 0.235, Normal 0.41, Hard 0.27, Expert 0.265; rule 3 passes); S-146 battle orders (48 orders, read then tap the missing word, before Waves 3, 5, 7, pay 27 / 18 / 9 / 5, 8 new clips).
 - Dec 9 (W3-L5 brief, Opus, docs/BRIEF-W3-L5.md): Mr. Scott's Expert play after S-142: W1-L5 about right, W2-L4 a little easy but acceptable, W3-L4 feels good, so step 5 health stays. The Silver Crown's map sketched and scored on the robot: a summit fortress, road climbing three terraces in a switchback, 2,153 px (longest in World 3 after Stonewatch Pass), coverage 0.95. Flak Cannon (air only; Storm Flak "Opens in World 4"), Storm Hawk and Ice Gargoyle from the locked plan. Seven waves with 49% fliers (the first draft had 32% and the robot never built a Flak). Draft health Easy 0.235, Normal 0.41, Hard 0.27, Expert 0.275; rule 3 passes on 16 seeds (no Flak gap 8.5, no Rail gap 8.5; Expert best plan wins without either). Watch: Tesla does about half the damage in Mistveil Gorge and here. Found by reading the code (Test 73 problem 1): W3-L5 and W3-L6 paint Skyreach Bridge while creatures walk Mistveil Gorge's road; S-143 fixes both.
 - Dec 9 (Test 72): S-142 passed on Studio e7e0fa2. level1.ts and plannedLevels.ts equal b21e770 plus the S-142 edits byte for byte; diffD prints nothing (fix D counted once); both Power Plan hashes match; Piercing Rail card says 3 and the engine hits 3; Level 1 plays through at both sizes (the one miss at 1366 is the known Golem total script quirk); console clean. No new problems.
@@ -44,9 +45,10 @@ Updated December 10, 2026 (Test 74): every prompt through S-142 is synced and te
 
 ## Do next
 1. **Mr. Scott, now:**
-   - Sync S-143 again from AI Studio (it did not reach GitHub). Look at the new map and say whether you like it.
-   - Run S-144 ("Run S-144"), check its Done when list. Then run S-146 and sync now.
-2. **Next Claude session (Sonnet):** check S-143's trace and coverage (`tools/power-plan/step6/mapcand.ts`), rerun S-145's health on the traced road (`tools/power-plan/step6/s145/scan.sh` with MAP from the traced level) and update S-145 if any difficulty moves more than 0.01; test S-144 and S-146 (each studio-code README lists the checks). Then Mr. Scott runs S-145.
+   - Run S-145 ("Run S-145"), check its Done when list, sync.
+   - Play The Silver Crown on Normal and Expert (level workflow stage 8): read 10 words on the mic, then tell Claude three lines: how hard it felt, whether the Flak was useful against the hawks, and whether the battle order cards felt rushed or fine.
+   - While playing, tap the word "scrape" in a battle order if it comes up and listen for a click at the end.
+2. **Next Claude session (Sonnet):** test S-145 (level1.ts equals 4a2a72c plus the two edits; other levels unchanged; wave spawns), read Mr. Scott's play notes, then close W3-L5 (stage 9) or write a fix.
 3. **Mr. Scott by hand, when there is time (no AI Studio needed):**
    - Listening page: "Changed only", then "Play changed" (shash, juff, fraf, daf, jaze). Mark any still wrong.
    - Mic test page: say peg, bike, jetch and next right, then "nest" for next. Also 5 correct tries each of jut, jab, jog, chop, shut and shop plus 2 vowel misreads of each.
