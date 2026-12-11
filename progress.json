@@ -1,197 +1,121 @@
 {
- "_note": "Build progress shown on progress.html. Update at the end of every session: mark milestones done, adjust session estimates. A session = one small work session with Claude.",
- "updated": "2026-11-27",
- "sessionsSoFar": 26,
+ "_note": "Build progress shown on progress.html. Update when a level closes: mark milestones done, adjust session estimates. A session = one work session with Claude. Finished rows add up to the sessions so far; how they split between rows is approximate.",
+ "updated": "2026-12-11",
+ "sessionsSoFar": 173,
+ "levelsBuilt": 17,
+ "levelsPlanned": 41,
  "milestones": [
   {
-   "id": "M0",
-   "name": "Project plan and design",
+   "id": "S0",
+   "name": "Design, first build with Claude, and the move to Google AI Studio",
    "sessions": [
-    1,
-    1
+    26,
+    26
    ],
    "done": true
   },
   {
-   "id": "M1",
-   "name": "Title screen and settings",
+   "id": "S1",
+   "name": "World 1: five levels, spotlight tutorial, speak mode and tap mode",
    "sessions": [
-    1,
-    1
+    30,
+    30
    ],
    "done": true
   },
   {
-   "id": "M2",
-   "name": "First reading check (replaced by redesign)",
+   "id": "S2",
+   "name": "World 2: five levels and the Thornking and Iron Warden bosses",
    "sessions": [
-    1,
-    1
+    25,
+    25
    ],
    "done": true
   },
   {
-   "id": "M2b",
-   "name": "Hold the Rift redesign and mockups",
+   "id": "S3",
+   "name": "Speech checking, Spanish help, Teacher Mode, Tap only setting",
    "sessions": [
-    1,
-    1
+    25,
+    25
    ],
    "done": true
   },
   {
-   "id": "M3",
-   "name": "Hold the Rift core: one playable level",
+   "id": "S4",
+   "name": "Balance Lab, the robot, and the 8-world Power Plan",
    "sessions": [
-    1,
-    1
-   ],
-   "done": true,
-   "demo": true
-  },
-  {
-   "id": "M4",
-   "name": "World map, Levels 1 to 3, Level Clear screen",
-   "sessions": [
-    1,
-    1
-   ],
-   "done": true,
-   "demo": true
-  },
-  {
-   "id": "M5",
-   "name": "Speak mode (read into the mic)",
-   "sessions": [
-    1,
-    1
-   ],
-   "done": true,
-   "demo": true
-  },
-  {
-   "id": "M5b",
-   "name": "Azure pronunciation check (Chrome as backup)",
-   "sessions": [
-    1,
-    1
+    35,
+    35
    ],
    "done": true
   },
   {
-   "id": "M6",
-   "name": "Full arsenal: defenders, specialties, hero powers (Armory dropped)",
+   "id": "S5",
+   "name": "World 3: six levels, battle orders, the Rift Seal, Frostfang Wyrm",
    "sessions": [
-    2,
-    2
+    28,
+    28
    ],
    "done": true
   },
   {
-   "id": "M6x",
-   "name": "Final level preview (Heart of the Rift), tap mode",
+   "id": "W4a",
+   "name": "World 4 Level 1: Saltglass Shore (two rifts, Harpoon Gun, vowel teams)",
    "sessions": [
-    1,
-    1
-   ],
-   "done": true,
-   "demo": true
-  },
-  {
-   "id": "M6y",
-   "name": "Final level preview: read aloud with words per minute",
-   "sessions": [
-    1,
-    1
-   ],
-   "done": true,
-   "demo": true
-  },
-  {
-   "id": "M6z",
-   "name": "Waves from reading, every level retuned",
-   "sessions": [
-    1,
-    1
+    4,
+    4
    ],
    "done": true
   },
   {
-   "id": "M6w",
-   "name": "World 1 Levels 4 and 5: Rift Bats and Splitters",
+   "id": "W4b",
+   "name": "World 4 Levels 2 to 5 (The Mirror Shoals is next)",
    "sessions": [
-    1,
-    1
-   ],
-   "done": true
-  },
-  {
-   "id": "M6v",
-   "name": "Level 1 tutorial (5 guided steps, Replay in Settings)",
-   "sessions": [
-    1,
-    1
-   ],
-   "done": true,
-   "demo": true
-  },
-  {
-   "id": "M6m",
-   "name": "Mic fix: warm mic and free redo (Session 22)",
-   "sessions": [
-    1,
-    1
-   ],
-   "done": true
-  },
-  {
-   "id": "M6g",
-   "name": "Graphics test (animated 3D); painted look chosen",
-   "sessions": [
-    1,
-    1
-   ],
-   "done": true
-  },
-  {
-   "id": "M6p",
-   "name": "Painted battlefield rebuild (Level 1 playable, Session 26)",
-   "sessions": [
-    5,
-    6
+    12,
+    16
    ],
    "done": false
   },
   {
-   "id": "M7",
-   "name": "Thorn King boss and Rift Seal (read aloud and WCPM built in Session 14)",
+   "id": "W5",
+   "name": "World 5: five levels",
    "sessions": [
-    1,
-    2
+    15,
+    20
    ],
    "done": false
   },
   {
-   "id": "M8",
-   "name": "Opening mission that places students",
+   "id": "W6",
+   "name": "World 6: five levels",
    "sessions": [
-    1,
-    2
+    15,
+    20
    ],
    "done": false
   },
   {
-   "id": "M9",
-   "name": "Worlds 2 to 8 (46 levels)",
+   "id": "W7",
+   "name": "World 7: five levels",
    "sessions": [
-    11,
-    17
+    15,
+    20
    ],
    "done": false
   },
   {
-   "id": "M10",
-   "name": "Teacher reports in Google Sheets (each WCPM shows how it was scored)",
+   "id": "W8",
+   "name": "World 8: five levels and the final boss",
+   "sessions": [
+    15,
+    20
+   ],
+   "done": false
+  },
+  {
+   "id": "F1",
+   "name": "Spanish teacher's review: corrections and recorded Spanish",
    "sessions": [
     2,
     3
@@ -199,20 +123,38 @@
    "done": false
   },
   {
-   "id": "M11",
-   "name": "Polish, music, classroom testing",
+   "id": "F2",
+   "name": "Teacher report and dashboards",
    "sessions": [
     3,
-    4
+    5
    ],
    "done": false
   },
   {
-   "id": "M12",
-   "name": "Phone layout (after the full game is set up)",
+   "id": "F3",
+   "name": "Creature Intel cards and Bestiary",
    "sessions": [
-    1,
-    2
+    2,
+    3
+   ],
+   "done": false
+  },
+  {
+   "id": "F4",
+   "name": "Story and cutscenes redone as static files",
+   "sessions": [
+    4,
+    6
+   ],
+   "done": false
+  },
+  {
+   "id": "F5",
+   "name": "Chromebook check, IT approval, classroom testing, final balance pass",
+   "sessions": [
+    5,
+    8
    ],
    "done": false
   }

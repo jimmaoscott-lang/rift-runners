@@ -33,11 +33,11 @@
   <h1>Rift Runners: build progress</h1>
   <p class="sub" id="updated"></p>
   <div><span class="big" id="pct"></span> <span class="note">of the planned work is done</span></div>
-  <div class="bar"><div class="fill" id="fill"></div><div class="demo" id="demoMark" title="December 2 demo"></div></div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
   <p class="note" id="left"></p>
   <p class="note" id="demo"></p>
   <ol id="list"></ol>
-  <p class="note" style="margin-top:28px">Estimates are in work sessions (one small session with Claude). They get more accurate as the build goes on. <a href="game/">Play the game</a></p>
+  <p class="note" style="margin-top:28px">Estimates are in work sessions (one small session with Claude). They get more accurate as the build goes on. <a href="https://jimmaoscott-lang.github.io/rift-runners-studio/">Play the game</a></p>
 </main>
 <script>
 fetch('progress.json', { cache: 'no-cache' }).then(r => r.json()).then(p => {
@@ -52,23 +52,13 @@ fetch('progress.json', { cache: 'no-cache' }).then(r => r.json()).then(p => {
   document.getElementById('fill').style.width = pct + '%';
   document.getElementById('updated').textContent = 'Updated ' + p.updated + ' after ' + p.sessionsSoFar + ' sessions';
   document.getElementById('left').textContent = 'About ' + lo + ' to ' + hi + ' sessions left for the whole game.';
-  const demoLeft = left.filter(m => m.demo);
-  const demoEnd = p.milestones.reduce((acc, m) => (m.demo ? acc.concat(m) : acc), []);
-  if (demoLeft.length) {
-    document.getElementById('demo').textContent = 'December 2 demo: about ' + demoLeft.reduce((s, m) => s + m.sessions[0], 0) + ' to ' +
-      demoLeft.reduce((s, m) => s + m.sessions[1], 0) + ' sessions left (the gold mark on the bar).';
-  } else {
-    document.getElementById('demo').textContent = 'December 2 demo pieces are done.';
-  }
-  let upToDemo = 0;
-  for (const m of p.milestones) { upToDemo += mid(m); if (m === demoEnd[demoEnd.length - 1]) break; }
-  document.getElementById('demoMark').style.left = (upToDemo / total * 100) + '%';
+  document.getElementById('demo').textContent = p.levelsBuilt + ' of ' + p.levelsPlanned + ' levels are built and playable. Finished rows are approximate; session counts come from the session log.';
   const firstOpen = left[0];
   document.getElementById('list').innerHTML = p.milestones.map(m => {
     const cls = m.done ? 'done' : (m === firstOpen ? 'next' : '');
     const est = m.done ? 'Done' : (m.sessions[0] === m.sessions[1] ? m.sessions[0] : m.sessions[0] + ' to ' + m.sessions[1]) + ' sessions';
     return '<li class="' + cls + '"><span class="id">' + m.id + '</span><span class="name">' + m.name +
-      (m.demo ? '<span class="tag">Dec 2 demo</span>' : '') + (m === firstOpen ? '<span class="tag">Next</span>' : '') +
+      (m === firstOpen ? '<span class="tag">Next</span>' : '') +
       '</span><span class="est">' + est + '</span></li>';
   }).join('');
 });
