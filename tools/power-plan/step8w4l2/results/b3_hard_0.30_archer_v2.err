@@ -1,0 +1,4 @@
+closest [0.967,0.881,0.896,0.858,0.858,0.944,0.919] good [0.725,1,0.706,0.785,0.804,0.723,0.695]
+leak {} {"type":"galewraith","name":"Gale Wraith","count":11,"anchorDmg":22}
+closest [0.835,0.974,0.858,0.951,0.908,0.857,0.884] good [0.917,1,0.916,0.997,0.92,0.925,0.92]
+leak {} {"type":"mirrorcrab","name":"Mirror Crab","count":7,"anchorDmg":21}

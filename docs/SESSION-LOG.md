@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 11, 2026: W4-L2 The Mirror Shoals brief (stage 1)
+
+Run by Mr. Scott. Studio repo only read (c5ed3b8; scratch copy only). Opus.
+- Brief `docs/BRIEF-W4-L2.md`, map sketch `docs/W4-L2-map-sketch.png`, orders `docs/W4-L2-ORDERS.md` (0 flags), DESIGN.md section 19 (ow two sounds, ow_cow, order names for the new creatures). Tools and results `tools/power-plan/step8w4l2/`.
+- Map: 138 two-road sketches. Late joins scored 0.51 to 0.65; long shared roads bring back the single junction. Chosen: roads meet at the top of the Mirror Pool, split round it, meet again (0.93, shared 20%). Every sketch still had one strongest area.
+- Laser: in the planned Lab a laser could lock onto a Mirror Crab (laser resist 1) and do nothing; `patch_laser.py` makes lasers skip such creatures. Deep Lurker fire resist tried and dropped (Laser share did not move).
+- Waves: planned waves failed rule 3 on Hard (no Tesla 20 vs control 80). v2 (Gale Wraiths, Rime Hounds) moved it to the Flamethrower (50 vs 90). v3 (Crag Trolls) passes: no Flamethrower 70, no Tesla 80, no Rail 70 vs control 80; Expert best plan wins without each.
+- Health: the robot alone matches Saltglass Shore at 0.30, 0.36, 0.305, 0.32, but there the Test Plans lose much more than on Saltglass Shore; at 0.22, 0.30, 0.26, 0.27 a Harpoon-only plan wins Hard and Expert. Draft between: 0.25, 0.33, 0.285, 0.30.
+- Kill box test plan (World 4 level 2 of 5): 8/8, 8/8, 0/8, 0/8 at every health tried, as on Saltglass Shore.
+- Questions for Mr. Scott: Laser skip or bounce, pool island buildable, both rifts from Wave 1.
+
+---
+
 ## December 11, 2026: test pages rebuilt; Spanish review page added
 
 Run by Mr. Scott. Studio repo only read (c5ed3b8). Same session as Test 83.

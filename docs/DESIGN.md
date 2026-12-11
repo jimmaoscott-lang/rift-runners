@@ -843,3 +843,11 @@ Full table and scratch results: `docs/LAB-READING-EXTRAS.md`.
 - **Short e before ng is tap only in runes** (veng, freng, theng). Azure hears the ng as n there (veng ng 22 and 3 read right), and in Gulf Coast speech short e before ng moves toward short i, the same reason as the pin and pen rule. Spoken ng runes stay: sping, grong, frung. Real words with short e before ng are already out (length was dropped from W3-L4).
 - **Not changed, with reasons.** The vowel after j, ch, sh and y stays exempt from the vowel swap check (Nov 30): it lets "job" pass for jab and will let "jitch" pass for jetch, but it also saves correct "jut", and the data is three tries to one. More tries asked of Mr. Scott. s and z stay the same sound (recorded decision), so "sess" passes for zess.
 
+
+## 19. W4-L2 The Mirror Shoals reading (decided December 11, 2026, Claude; brief `docs/BRIEF-W4-L2.md`)
+
+- **Locks igh, oa, ow (snow and cow), ou**, the word plan's pool as written: 59 real words, 22 runes (8 igh, 7 oa, 7 ou), rune share 0.28. Rechecked Dec 11: 0 flags.
+- **ow is the first lock with two sounds for one spelling.** Each ow word carries its own sound: vowelSound `ow_cow` (new key) for how, now, down, town, brown, crown, crowd; the long o for show, low, grow, slow, throw, snow, bowl, own. The vowel tile, Slow blend and speech checking use the word's own sound. The rule card teaches flexing: "ow can say o, like in snow, or ow, like in cow. Try one sound. If it is not a word you know, try the other." There are no ow runes, since a made-up ow word has no right answer.
+- **ou says /ow/** (out, cloud) in every pool word. ou words that say other sounds (soup, touch, could) stay out until later worlds or are heart words.
+- **Speech:** igh, oa and ow (snow) want the long vowel from the pattern, the same as the Saltglass Shore teams. ou and ow (cow) want /ow/; stage 2 checks the saved mic tries and Azure's guesses for /ow/ before writing that rule.
+- **Battle orders** call the Mirror Crab "the glass beast" (crab fails the school-word check) and the Deep Lurker "the big beast" or "the big one" (lurk has ur, taught in World 5). Bank of 48 in `docs/W4-L2-ORDERS.md`, 0 flags.
