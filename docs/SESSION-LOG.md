@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 11, 2026: difficulty button, Expert lock, skins; workflow review closed
+
+Run by Mr. Scott (his son's skin idea included). Studio repo only read (c5ed3b8). No prompts written.
+- Test 84 (code reading): a mid-battle difficulty switch lets an Easy play earn the Expert badge. Mr. Scott chose: down only in a battle, win counts for the lowest difficulty used.
+- Mr. Scott's idea: Expert locked per level until Hard is won. Decided as described (Easy, Normal, Hard open; Teacher Mode opens all).
+- Skins (his son): yes. Visible shop, separate credit earned by winning levels (by difficulty and by share of words read right), rare skins for hard feats. Claude advised against loot crates (the mechanic can put off a principal, parent or IT reviewer, and a bad draw punishes effort); Mr. Scott agreed.
+- Workflow review closed: no sync trial, no direct delivery ("the time saving is not worth the risk"). CLAUDE.md is unchanged.
+- Order: The Mirror Shoals first; the button fix and Expert lock are written against the build that has W4-L2 in it.
+- Decisions added to `AI-STUDIO.md`; the next prompt that follows them tells AI Studio to add them to its BUILD.md.
+
+---
+
 ## December 11, 2026: W4-L2 The Mirror Shoals prewrite (stage 2) and the W4-L2 art list
 
 Run by Mr. Scott. Studio repo only read (c5ed3b8; all code written on a scratch copy). Opus.

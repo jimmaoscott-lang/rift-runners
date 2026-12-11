@@ -14,6 +14,15 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 ## Do next
 
+**Do soon (Mr. Scott, Dec 11): after The Mirror Shoals (W4-L2) World sitting is synced and tested, so the prewritten W4-L2 code still fits.**
+- [ ] Difficulty button fix (Test 84 problem 1, rank 2). Today a student can play on Easy, switch to Expert in the last wave and get the Expert badge. Decided: in a battle the difficulty can go down, never up; the win counts for the lowest difficulty used. Claude writes the prompt with prewritten code
+- [ ] Expert lock, per level: Expert opens after that level is won on Hard; Easy, Normal and Hard open from the start; Teacher Mode opens everything. Write it with the button fix (same files)
+- [ ] Skins for towers and the Rift Anchor (his son's idea). Looks only. Plan, in order:
+  - [ ] Claude: one-page design (credit amounts by difficulty and by share of words read right; shop screen; saved inventory on the device; which rare skins and their feats, such as every World 4 level won on Expert)
+  - [ ] Mr. Scott and his son: list skin ideas; start small (two or three Anchor skins, one each for the three most-used towers); bank the art in spare AI Studio time
+  - [ ] Prompts after World 4 is built, unless Mr. Scott wants them sooner
+  - Decided: a shop where every skin and price shows, plus rare skins earned by hard feats. No loot crates, no random draws. Credits are separate from crystals
+
 - [x] Mr. Scott runs S-43 and syncs; Claude tests it (passed Dec 2)
 - [ ] Mr. Scott emails IT (Dec 2): unblock the four addresses above, a student login, and a student Chromebook for testing
   - The four addresses: `jimmaoscott-lang.github.io`, `rift-runners-speech.jimmaoscott.workers.dev`, `fonts.googleapis.com`, `fonts.gstatic.com`
@@ -174,7 +183,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott: the listening page for Saltglass Shore (stage 4): done Dec 11, no changes needed
     - [x] Mr. Scott, World sitting: run S-161, S-162, S-163, S-164, sync (done Dec 10). Claude tested all six (Test 83, Studio 65171d5: passed)
     - [x] Mr. Scott: S-165 synced (Studio c5ed3b8) and Saltglass Shore played (stage 8, Dec 11): "everything felt good"
-    - [ ] Mr. Scott decides on the Dec 10 workflow review: safe sync trial, then Claude delivers code directly (see SESSION-LOG)
+    - [x] Workflow review decided (Mr. Scott, Dec 11): no sync trial and no direct delivery; the time saved is not worth the risk. The prompt workflow stays
     - [x] Claude (stage 6, Test 83): World sitting tested, traced roads scored 0.96, final health set (S-165). Stage 9 closed Dec 11 (golden plans saved). 16-seed rule 3 and Golem killbox check not run; left for after student play
     - [x] W4-L2 The Mirror Shoals brief (Opus, stage 1, Dec 11, docs/BRIEF-W4-L2.md): Mirror Pool map (coverage 0.93, roads 1,850 px, shared 20%), Laser Turret with the skip rule, Mirror Crab, Deep Lurker, seven waves (Reef Crabs trimmed for rule 3), draft health Easy 0.25, Normal 0.33, Hard 0.285, Expert 0.30, Kill box test plan checked, order bank of 48 (0 flags). Tools tools/power-plan/step8w4l2/
     - [x] Mr. Scott answered (Dec 11): Laser never aims at a Mirror Crab, intel card says why; towers on the pool island; both rifts from Wave 1

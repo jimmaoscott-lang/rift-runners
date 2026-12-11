@@ -4,6 +4,18 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 84: the difficulty button during a battle (Studio c5ed3b8, December 11, 2026)
+
+Code reading only, from Mr. Scott's question. Not played through.
+
+**Ranked problems:**
+
+1. **Rank 2: a win is saved under whatever difficulty is set when the battle ends.** The HUD button next to Pause (`onCycleDifficulty` in `BattleHUD.tsx`) cycles Easy, Normal, Hard, Expert at any time with no teacher lock. `App.tsx` saves the win under `prev.settings.difficulty` at the end, with no memory of what the battle started on. A student can play on Easy, press the button three times in the last wave, and get the Expert badge and an Expert Level Report. Sure (code).
+   - What a mid-wave switch does: words needed before the next wave update at once; creatures not yet spawned get the new health and speed (`spawnCreature` reads the difficulty at spawn time); creatures on the road keep theirs; the current wave's count is already fixed; the next wave uses the new difficulty's count and wave list.
+   - Fix decided (Mr. Scott, Dec 11): down only during a battle; the win counts for the lowest difficulty used. With it: Expert opens per level after a Hard win. Prompts after W4-L2 is synced and tested.
+
+---
+
 ## Test 83: S-159 to S-164 synced; Saltglass Shore stage 6 (Studio 65171d5, December 10, 2026)
 
 Synced: three commits (5d09bd0, 15f5d98, 65171d5). Lint and build pass. Result: **all six prompts passed.** One small health change (S-165). Shorter report on purpose (workflow review, same day).
