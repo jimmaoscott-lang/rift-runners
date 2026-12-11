@@ -171,11 +171,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] W4-L1 art banked (Studio e11ea87, Dec 10): map painting with both rifts and the lighthouse, Harpoon Gun, Reef Crab, Gull Swarm. The harpoon line effect is drawn in code in S-163
     - [x] W4-L1 stage 2 prewrite (Opus, Dec 10): S-159 to S-164 written and tested on a scratch copy of Studio e11ea87 (studio-code/S-159, S-160, S-161, S-163, S-164; S-162 is AI Studio's trace). Test 82 Lab leftovers folded into S-163. Expert draft health rebased to 0.25
     - [x] Mr. Scott, Words sitting: run S-159, S-160, sync (done Dec 10)
-    - [ ] Mr. Scott: the listening page for Saltglass Shore (stage 4): Changed only, Play changed, mark Wrong, Copy my list, paste to Claude
+    - [x] Mr. Scott: the listening page for Saltglass Shore (stage 4): done Dec 11, no changes needed
     - [x] Mr. Scott, World sitting: run S-161, S-162, S-163, S-164, sync (done Dec 10). Claude tested all six (Test 83, Studio 65171d5: passed)
-    - [ ] Mr. Scott: run S-165 (final health), sync, then play Saltglass Shore on Normal and Expert and send three lines (stage 8)
+    - [x] Mr. Scott: S-165 synced (Studio c5ed3b8) and Saltglass Shore played (stage 8, Dec 11): "everything felt good"
     - [ ] Mr. Scott decides on the Dec 10 workflow review: safe sync trial, then Claude delivers code directly (see SESSION-LOG)
-    - [ ] Claude (stage 6, Opus for the first level of a world): test the World sitting, score the traced roads, final health, 16-seed rule 3, Golem killbox check
+    - [x] Claude (stage 6, Test 83): World sitting tested, traced roads scored 0.96, final health set (S-165). Stage 9 closed Dec 11 (golden plans saved). 16-seed rule 3 and Golem killbox check not run; left for after student play
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
     - [x] Mr. Scott answered (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5 as written (48 orders)

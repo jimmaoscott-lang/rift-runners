@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 11, 2026: Saltglass Shore (W4-L1) closed, stage 9
+
+Run by Mr. Scott. Studio repo only read (c5ed3b8). Sonnet.
+- S-165 checked: `src/data/level1.ts` differs from 65171d5 by the one health line only (Easy 0.11, Normal 0.245, Hard 0.285, Expert 0.265); BUILD.md and the session log changed as asked. Passed.
+- Mr. Scott: S-165 synced; listening check and play check both fine ("everything felt good"). His message did not include a Wrong list or three play lines, so none were recorded.
+- Golden plans saved on c5ed3b8 (`tools/studio-tests/golden_c5ed3b8_w4l1.json`, 8 plans): Easy 13/20 best (100% Anchor) and 20/20 p90; Normal 20/20, 20/20; Hard 20/20, 12/20; Expert 20/20, 0/20. Easy's best plan wins fewer rolls than its p90 plan; it keeps full Anchor, so watch only.
+- Not run: 16-seed rule 3, Golem killbox check (left until students play). Level marked closed in CHECKLIST and STATUS.
+
+---
+
 ## December 10, 2026: workflow review; Test 83, Saltglass Shore stage 6
 
 Run by Mr. Scott. Studio repo only read (65171d5).

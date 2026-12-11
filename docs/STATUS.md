@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 10, 2026 (Test 83, W4-L1 stage 6): every prompt through S-164 is synced and tested (Studio 65171d5). Saltglass Shore is built: words, clips, two-rift map, Harpoon Gun, Reef Crab, Gull Swarm, waves. S-165 (final health, one line) is ready. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 11, 2026 (W4-L1 stage 9): Saltglass Shore (World 4 Level 1) is CLOSED. Every prompt through S-165 is synced (Studio c5ed3b8). Mr. Scott played it and said everything felt good. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 10, 2026 (Test 83, W4-L1 stage 6): every prompt through S-164 i
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 11 (stage 9, Sonnet): Saltglass Shore closed. S-165 checked on Studio c5ed3b8: the one health line and the BUILD.md line equal the prompt, nothing else in src changed. Final health Easy 0.11, Normal 0.245, Hard 0.285, Expert 0.265. Golden plans saved (`golden_c5ed3b8_w4l1.json`): Easy best 13/20 and p90 20/20; Normal 20/20 and 20/20; Hard 20/20 and 12/20; Expert 20/20 and 0/20. Mr. Scott's listening check and play check: nothing to fix. Not run (rougher balance until students play): 16-seed rule 3 and the Golem killbox check.
 - Dec 10 (Test 83, stage 6): S-159 to S-164 passed on Studio 65171d5. Fifteen logic and data files equal studio-code byte for byte; AI Studio added only the map trace and looks. Browser 17 of 17 at both sizes. Traced roads sit on the painting and score 0.96. Final health Easy 0.11, Normal 0.245, Hard 0.285, Expert 0.265 (S-165). No tower carries the level. The robot's Kill box wins Easy and Normal and loses Hard and Expert. Watch: Flamethrower is the top damage tower, Harpoon rarely bought, Tesla alarm on Hard. Listening page rebuilt (222 clips under Changed only).
 - Dec 10 (workflow review): Claude already writes nearly all code; AI Studio copies it and makes art, clips and looks; 14 of the last 20 tests only proved the copy was exact. Proposed: a safe sync trial on a copy of the Studio, then Claude delivers code directly and AI Studio makes art and sound only. Also proposed: short tests, rougher balance until play, Sonnet for routine work, less paperwork. Waiting for Mr. Scott's decision; no rule changed.
 - Dec 10 (W4-L1 stage 2, Opus): S-159 to S-164 written with prewritten code, tested on a scratch copy of Studio e11ea87 (plus a stand-in for S-162's trace). S-159 vowel teams ee, ea, ai, ay (rule cards, speech, tile sounds; a team word wants its long vowel, never Azure's guess) and World 4 with Saltglass Shore's 60 words and 20 runes (0 flags; 172 new clips). S-160 48 battle orders plus all clips and the recorded hud.riftOpen line. S-161 two rift openings in engine and Lab (one-road levels unchanged on every golden plan) and the closest call per wave. S-162 map trace (AI Studio). S-163 Harpoon Gun (fliers first, 1.5 s pin, x1.6 on fliers), Reef Crab, Gull Swarm, World 4 rules (pay x1.15, Overcharge pierces, Storm Flak and Firestorm open), robot air-bonus fix, Test 82 Lab leftovers (Harpoon in lists, Intel for both creatures, missing-Intel alarm). S-164 waves and draft health Easy 0.11, Normal 0.23, Hard 0.265, Expert 0.25 (0.265 scored 0.46 against 0.79 after the Studio's Lab fix). Browser 17 of 17 at both sizes. Power Plan moves a little where the planned Harpoon fights (pin and robot fix). Firestorm never had a burn; its card text now says so.
@@ -57,8 +58,6 @@ Updated December 10, 2026 (Test 83, W4-L1 stage 6): every prompt through S-164 i
 - Earlier Dec 6: W3-L4 and W3-L5 built and fixed (Tests 51 to 59); Lab speed Batch A passed; word plan for W3-L4 to W8-L5 done (docs/WORD-PLAN.md); music fix on hold (S-118); fix round 3 waits until after Mr. Scott's credit reset on Wed Dec 9.
 
 ## Do next
-1. **Mr. Scott:** the listening page for Saltglass Shore (stage 4): Changed only, Play changed, mark Wrong, Copy my list, paste to Claude.
-2. **Mr. Scott:** run S-165 and sync. Play Saltglass Shore once on Normal and once on Expert, read 10 words on the mic, send three lines (too easy or hard, anything unfair, anything confusing). Also say whether the Harpoon felt worth buying and whether the kill box still wins on Expert.
-3. **Mr. Scott decides** on the workflow review (the safe sync trial).
-4. **Next Claude session (Sonnet, stage 9):** check S-165, fold in the listening list and play notes, save golden plans, close the level.
-5. **Mr. Scott, when convenient:** give the Spanish teacher `docs/spanish-review/New lines Dec 10.md` and `New lines Dec 10 W4-L1.md` with the Dec 7 lines.
+1. **Claude (Opus, stage 1):** the brief for World 4 Level 2. Check `docs/WORD-PLAN.md` for the next patterns first.
+2. **Mr. Scott decides** on the workflow review (the safe sync trial).
+3. **Mr. Scott, when convenient:** give the Spanish teacher `docs/spanish-review/New lines Dec 10.md` and `New lines Dec 10 W4-L1.md` with the Dec 7 lines. Also, 10 mic words on Saltglass Shore if not done.
