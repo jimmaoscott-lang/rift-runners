@@ -192,12 +192,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott: bank the four W4-L2 art pieces (synced with the World sitting, Studio eff4008)
     - [x] Mr. Scott (stage 3, Words): run S-166, then S-167 (Studio fb4d3eb)
     - [x] Claude rebuilt the listening page (Dec 11, 210 clips under Changed only; Saltglass Shore's level section added, Test 85 problem 2)
-    - [ ] Stage 4 (Listen): Mr. Scott marks Changed only and pastes his list
+    - [x] Stage 4 (Listen, Dec 11): four wrong, all ou runes (bround, clouch, houn, snoun); re-record S-174 written
     - [x] Mr. Scott (stage 5, World): run S-168, S-169, S-170, sync (Studio eff4008)
     - [x] Claude (stage 6, Test 85): all five passed; roads score 0.91; final health Expert 0.29 (S-171); rule 3 on 4 seeds passes on Hard (16 seeds not run: rougher balance until students play); Kill box 8, 8, 3, 0 of 8; golden plans saved
-    - [ ] Mr. Scott (stage 7): run S-171, S-172, S-173, sync once
+    - [ ] Mr. Scott (stage 7, Dec 12): run S-171, S-172, S-173, S-174, sync once; listen to the four re-recorded runes
     - [ ] Mr. Scott (stage 8): play Normal and Expert (Teacher Mode or a Hard win opens Expert after S-172), 10 mic words, three lines
-    - [ ] Claude (stage 9): test S-171 to S-173 and close W4-L2
+    - [ ] Claude (stage 9): test S-171 to S-174 and close W4-L2
     - [ ] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11)
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/

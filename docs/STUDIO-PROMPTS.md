@@ -23,6 +23,49 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-174: Re-record four wrong sounds (bround, clouch, houn, snoun)
+
+Status: ready
+Prewritten code: none needed (audio only)
+Goes with: Mr. Scott's listening check of The Mirror Shoals, Dec 11 (Studio eff4008). Run after S-173; sync after this prompt (end of the batch).
+
+Why: Mr. Scott marked four clips wrong. All four are made-up ou runes whose ou must say the ow of "cow" and "out" (/aʊ/). A rune said wrong teaches the wrong sound for the new team. The sound spellings in docs/drafts/w4l2-word-ipa.json are right; only the recordings are wrong.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-174: re-record 4 clips in public/assets/audio/words/sprite.mp3. Do only this task. S-173 must already be built.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section; "es" timings only if they have to move), docs/SESSION-LOG.md.
+Leave alone: everything in src/, scripts/, all other word and sound clips, the "es" Spanish audio, UI sounds and rule clips, word lists and levels.
+
+Record in Leda's voice, American English, each from a new take. Mr. Scott listened to the current clips and marked them wrong. All four are made-up words (runes). In every one, "ou" says the vowel of "cow", "out" and "loud" (/aʊ/). It must never sound like the oo of "soup", the o of "go", or the short o of "hot".
+1. "bround" /bɹaʊnd/. Rhymes with "round", "ground" and "found". br, ow, nd. Must not sound like "broond", "brond", "brawned" or "brand".
+2. "clouch" /klaʊtʃ/. Rhymes with "couch", "pouch" and "slouch". cl, ow, ch. Must not sound like "clooch", "cloach", "clutch" or "clatch".
+3. "houn" /haʊn/. Rhymes with "town", "down" and "brown". h, ow, n. There is no d at the end: it is "hound" without the d. Must not sound like "hound", "hoon", "hone" or "hon".
+4. "snoun" /snaʊn/. Rhymes with "town", "down" and "clown". sn, ow, n. Must not sound like "snoon", "snone", "snon" or "snown-d".
+
+If the voice keeps the wrong vowel with the plain spelling, give it a hint spelling for the take ("brownd", "clowch", "hown", "snown") and keep the clip's key name as it is (bround, clouch, houn, snoun).
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB.
+
+Before packing, listen back to each new take (or have the model write down what it hears). If it does not match the notes above, record it again. In your reply, say how you checked each one.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; the rule card; speech checking; Spanish clips; save data.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-174: re-recorded bround, clouch, houn and snoun (ou as in cow)" with the check:audio output.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync (end of the batch: S-171 to S-174).
+3. On the listening page (Ctrl + Shift + R), Changed only shows the four clips; each says ow as in cow.
+
+CLAUDE TESTS AFTER:
+- Only those four manifest entries change length; every other clip's length is unchanged; listening page shows the four under Changed only.
+
+---
+
 ## S-171: The Mirror Shoals' final health, and remove a leftover picture
 
 Status: ready
@@ -96,7 +139,7 @@ CLAUDE TESTS AFTER:
 
 Status: ready
 Prewritten code: no (looks only; the rules come from S-172's src/lib/difficultyRules.ts)
-Goes with: S-172. Sync after this prompt (end of the batch).
+Goes with: S-172. Then S-174; sync once after S-174 (end of the batch).
 
 Why: S-172 makes the rules work. Students also need to see them: which Expert is locked and why, and that a battle's difficulty only goes down.
 
@@ -127,7 +170,7 @@ Done when (Mr. Scott checks):
 2. On the title screen, a level you have not won on Hard shows Expert with a lock and "win Hard". Tapping it shows "Win this level on Hard to open Expert." A level you won on Hard shows Expert open.
 3. Turn on Teacher Mode: every Expert button opens.
 4. In a battle on Normal, open Settings: Hard and Expert are dimmed with "In a battle, difficulty can only go down." Easy still works.
-5. Sync (end of the batch). Then come back to Claude.
+5. Run S-174 next, then sync once.
 
 CLAUDE TESTS AFTER:
 - PART=all s172_difficulty.py at both sizes; title and Settings screenshots at both sizes; no other file changed.

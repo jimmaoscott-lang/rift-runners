@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 11, 2026 (W4-L2 stage 6): The Mirror Shoals (W4-L2) is built and tested (Test 85, Studio eff4008: S-166 to S-170 all passed). Next: Mr. Scott does the listening check (stage 4, 210 new clips), then runs S-171 (final health), S-172 and S-173 (difficulty rules) and syncs once, then plays The Mirror Shoals (stage 8). S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 11, 2026 (W4-L2 stage 6): The Mirror Shoals (W4-L2) is built and tested (Test 85, Studio eff4008: S-166 to S-170 all passed). Listening check done (Dec 11): four ou runes wrong (bround, clouch, houn, snoun), re-record S-174 written. Next (Dec 12, AI Studio time ran out on Dec 11): Mr. Scott runs S-171, S-172, S-173, S-174 and syncs once, then plays The Mirror Shoals (stage 8). S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -42,7 +42,7 @@ Updated December 11, 2026 (W4-L2 stage 6): The Mirror Shoals (W4-L2) is built an
 
 - Older news (Dec 6 to Dec 8): `docs/archive/STATUS-news-2026-12-08.md`.
 ## Do next
-1. **Mr. Scott:** listening check for The Mirror Shoals (listening page, Changed only, Play changed, mark Wrong, Copy my list). Then run S-171, S-172, S-173 in AI Studio and sync once.
+1. **Mr. Scott (Dec 12):** run S-171, S-172, S-173, S-174 in AI Studio and sync once. Then listen to the four re-recorded runes (Changed only).
 2. **Mr. Scott (stage 8):** play The Mirror Shoals on Normal and on Expert (after S-172, Expert opens after a Hard win or in Teacher Mode), read 10 words on the mic, send three lines.
-3. **Claude:** test S-171 to S-173, then close W4-L2 (stage 9). Then the W4-L3 brief and the one-page skins design.
+3. **Claude:** test S-171 to S-174, then close W4-L2 (stage 9). Then the W4-L3 brief and the one-page skins design.
 4. **Mr. Scott, when convenient:** listen to the Saltglass Shore section of the listening page (its level words were never on it before). Send the Spanish teacher the Spanish review link.
