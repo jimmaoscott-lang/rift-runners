@@ -4,6 +4,15 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 87: what causes the music buzz (Studio f1bfa47, December 11, 2026)
+
+Code reading and a math model; headless Chrome cannot hear. Mr. Scott still hears the buzz and has had AI Studio silence the music (not on GitHub yet at f1bfa47).
+
+1. **Cause (high confidence).** The "music" in `setMusic` (`src/lib/audio.ts`) is a steady chord of pure sine tones: D 146.83, A 220, D 293.66 Hz (battle adds F 349.23). Equal-tempered fifths are slightly out of tune, so the gaps between the notes come out as 73.17 and 73.66 Hz. Laptop and Chromebook speakers distort a little, and that distortion turns those gaps into new low tones at about 73 Hz: the same rattling pitch the first drone had (Test 55). The two 73 Hz tones are half a cycle apart, so the hum also wobbles about once every two seconds. A model of the chord with mild speaker distortion shows the 73 Hz tones and the 0.5 Hz wobble for both calm and battle. S-114 made the chord louder and higher, which pushed the speakers harder, so the buzz got worse.
+2. **Decision for Mr. Scott.** A made-up chord has failed three times. Keep the music silent, and add real recorded music later (a looping instrumental MP3, made by Mr. Scott with Google tools, so it fits the asset-license rule). Retuning the chord would remove the wobble but leave a steady hum.
+
+---
+
 ## Test 86: S-171 to S-174 synced (Studio ff8e643, December 11, 2026)
 
 One sync commit, ff8e643. Checked twice: first by a Claude session on Mr. Scott's school computer (shell blocked by group policy, so it read the code on GitHub and played the live site in the browser), then by a cloud session that cloned, built and ran the unit test. Result: **all four prompts passed.** Nothing to fix.
