@@ -23,9 +23,42 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-159: Teach the vowel teams ee, ea, ai, ay and add World 4 Level 1, Saltglass Shore (words, runes, tap choices)
+## S-165: Saltglass Shore's final health
 
 Status: ready
+Prewritten code: no (one line, exact text below)
+Goes with: W4-L1 stage 7; Test 83.
+
+Why: on the roads AI Studio traced, the balance robot found Normal, Hard and Expert a little easier than the target. This sets the health Mr. Scott plays for his stage 8 play check. Easy stays.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-165: set Saltglass Shore's final health. Do only this task.
+
+Files to change: src/data/level1.ts (one line), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else.
+
+1. In src/data/level1.ts find this line (it appears once):
+W4_LEVEL1.balance = { easy: 0.11, normal: 0.23, hard: 0.265, expert: 0.25 };
+Replace it with:
+W4_LEVEL1.balance = { easy: 0.11, normal: 0.245, hard: 0.285, expert: 0.265 };
+2. In BUILD.md, Mr. Scott's decisions, change the S-164 line's numbers to: "Saltglass Shore health (S-165, final on the traced roads): Easy 0.11, Normal 0.245, Hard 0.285, Expert 0.265. Do not change without Claude."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-165: Saltglass Shore final health."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync. Then play Saltglass Shore once on Normal and once on Expert (stage 8).
+
+CLAUDE TESTS AFTER:
+- The one line equals the text above and nothing else in src changed.
+
+---
+
+## S-159: Teach the vowel teams ee, ea, ai, ay and add World 4 Level 1, Saltglass Shore (words, runes, tap choices)
+
+Status: tested (Dec 10, Test 83, Studio 65171d5: passed)
 Prewritten code: yes (studio-code/S-159)
 Goes with: W4-L1 stage 3 (Words sitting, first prompt); docs/BRIEF-W4-L1.md section 9; docs/WORD-PLAN.md "W4-L1"
 
@@ -64,7 +97,7 @@ CLAUDE TESTS AFTER:
 
 ## S-160: Saltglass Shore's battle orders, and the World 4 clips (words, orders, rule cards, the second rift line)
 
-Status: ready
+Status: tested (Dec 10, Test 83, Studio 65171d5: passed)
 Prewritten code: yes for the orders (studio-code/S-160); the clips are AI Studio's
 Goes with: W4-L1 stage 3 (Words sitting, second prompt); docs/W4-L1-ORDERS.md. Sync now.
 
@@ -103,7 +136,7 @@ CLAUDE TESTS AFTER:
 
 ## S-161: Two rift openings in the battle engine and the Balance Lab
 
-Status: ready
+Status: tested (Dec 10, Test 83, Studio 65171d5: passed)
 Prewritten code: yes (studio-code/S-161)
 Goes with: W4-L1 stage 5 (World sitting, first prompt); brief sections 1 and 2; CHECKLIST "closest call and wave labels"
 
@@ -136,7 +169,7 @@ CLAUDE TESTS AFTER:
 
 ## S-162: Saltglass Shore gets its own map (two rifts, two roads, the lighthouse)
 
-Status: ready
+Status: tested (Dec 10, Test 83, Studio 65171d5: passed)
 Prewritten code: no (wire the banked painting and trace the roads; Claude scores the trace at stage 6)
 Goes with: W4-L1 stage 5; brief section 1; Test 82 problem 1 (the painted roads may join higher up the beach than the sketch). Sync now.
 
@@ -175,7 +208,7 @@ CLAUDE TESTS AFTER:
 
 ## S-163: World 4 rules, the Harpoon Gun, the Reef Crab and the Gull Swarm
 
-Status: ready
+Status: tested (Dec 10, Test 83, Studio 65171d5: passed)
 Prewritten code: yes for every rule and number (studio-code/S-163); the looks are AI Studio's
 Goes with: W4-L1 stage 5; brief sections 3, 4 and 6; Test 82 problem 3 (the Harpoon in the Lab lists, Reef Crab and Gull Swarm Intel, a missing-Intel warning)
 
@@ -212,7 +245,7 @@ CLAUDE TESTS AFTER:
 
 ## S-164: Saltglass Shore's own waves and draft health
 
-Status: ready
+Status: tested (Dec 10, Test 83, Studio 65171d5: passed)
 Prewritten code: yes (studio-code/S-164)
 Goes with: W4-L1 stage 5 (last prompt of the World sitting); brief sections 2, 5 and 7. Sync after this prompt.
 

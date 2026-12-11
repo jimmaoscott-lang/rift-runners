@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 10, 2026: workflow review; Test 83, Saltglass Shore stage 6
+
+Run by Mr. Scott. Studio repo only read (65171d5).
+- Workflow review (asked by the session runner): Claude prewrites nearly all code (5 of 6 W4-L1 prompts); 14 of the last 20 tests say "equals studio-code byte for byte"; the problems that mattered came from play and from the robot before the build. Proposal: test on a throwaway copy whether AI Studio keeps a change Claude makes on GitHub; if yes Claude delivers code directly, if no GitHub becomes the game's home and AI Studio makes art and sound only. Needs Mr. Scott to reverse the Nov 27 "Claude never changes the Studio repo" rule. Smaller: short tests, rougher balance until play, Sonnet for routine work, less paperwork. No rule changed yet.
+- Test 83: S-159 to S-164 passed. Reference built from e11ea87 plus the studio-code patches; 15 files identical. `s161_164_shore.py` 17 of 17 at both sizes. Traced map score 0.96 (the scorer run on the real level, no setup step). Health retune on 2 seeds: Normal 0.245, Hard 0.285, Expert 0.265; Easy holds. Best plans win without the Flamethrower and without the Rail. Test Plans at the new health: Kill box 8/8, 8/8, 0/8, 0/8.
+- S-165 written (one line). Listening page rebuilt with `NEW_AS_CHANGED=1` and a Saltglass Shore order words section.
+- Not done: 4-seed and 16-seed runs and golden plans (left for the close, after the play check, in line with "rougher balance until play").
+- The Studio's `check:audio` prints 199 "extra key not in docs/word-ipa.json" lines for the new clips (Test 83 problem 4).
+
 ## December 10, 2026: W4-L1 stage 2 prewrite (S-159 to S-164)
 
 Run by Mr. Scott. Studio repo only read (e11ea87; scratch copies only). Opus.

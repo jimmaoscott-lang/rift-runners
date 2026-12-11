@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 83: S-159 to S-164 synced; Saltglass Shore stage 6 (Studio 65171d5, December 10, 2026)
+
+Synced: three commits (5d09bd0, 15f5d98, 65171d5). Lint and build pass. Result: **all six prompts passed.** One small health change (S-165). Shorter report on purpose (workflow review, same day).
+
+| Check | Result |
+|---|---|
+| Files match studio-code | e11ea87 plus the S-159, S-160, S-161, S-163 and S-164 patches equals the synced code byte for byte in 15 logic and data files (speech, audio, sim, bot, Lab, level words, orders, Intel, Spanish). The differences are AI Studio's own work: the S-162 map fields, the harpoon spear and rope drawing, the closest-call row in the Lab screen, and World 4 sea teal colors. |
+| Words and clips | Word list equals Claude's list (same bytes). Every battle order word has a clip. Listening page rebuilt with Saltglass Shore: 17 levels, 222 clips under "Changed only". |
+| Browser, both sizes | `s161_164_shore.py` 17 of 17 at 1366 x 768 and at 1093 x 614: two rifts, Wave 1 west only, Wave 2 new rift only with the warning about 4 seconds in, Wave 3 alternates, towers refused on both roads, Harpoon hits a flier first for 25, pins 1.5 seconds, never pins a boss, World 4 pay shows, console clean. |
+| Traced roads | Both sit on the painted roads (overlay looked at). Score 0.96 (target 0.9 to 1.1). Roads 1,839 and 1,891 px (sketch 1,935 and 1,954). Longest straight 9% and 13%. Shared road 43%. Best tower spots just below the join, as planned. Test 82's worry about an early join is closed. |
+| Health on the traced roads (2 seeds, mix score, target in brackets) | Draft: Easy 0.11 scores 1.57 (1.74), Normal 0.23 scores 1.35 (1.19), Hard 0.265 scores 0.89 (0.66), Expert 0.25 scores 1.02 (0.79). Tried: Normal 0.245 scores 1.30, Hard 0.285 scores 0.73, Expert 0.265 scores 0.57 and 0.28 scores 0.84 (two-seed noise is about 0.2). Final: Easy 0.11, Normal 0.245, Hard 0.285, Expert 0.265. The play check decides from here. |
+| Does one tower carry it | No. Without the Flamethrower the best plan still wins Hard and Expert 100%; without the Rail it wins Hard 100%. |
+| Kill box (Mr. Scott's Dec 9 question) | At the final health the robot's Kill box wins Easy and Normal 8 of 8 and loses Hard and Expert 0 of 8. The Golem trap wins 5 of 8 on Hard and 6 of 8 on Expert with under half the Anchor left. Two roads spread the kill box thin. People play it better than the robot, so his Expert play is the real answer. |
+
+**Ranked problems:**
+
+1. Rank 3: health a little low on Normal, Hard and Expert on the real roads (fairly sure; noisy). Fix: S-165, one line.
+2. Rank 3, watch: the Flamethrower is the top damage tower in the robot's best plans on Normal, Hard and Expert (31 to 41%), and the Harpoon shows in few plans (0 to 10%). The level wins without either. Ask in the play check whether the Harpoon felt worth buying.
+3. Rank 3, watch: Test Plans alarm "Tesla Spire too strong alone on Hard (6 of 8)". Same Tesla pattern as Mistveil Gorge and The Silver Crown. No change now.
+4. Rank 4: the Studio's own audio check prints 199 "extra key not in docs/word-ipa.json" lines, one per new clip (plus the old scrape tail). The clips are fine; the Studio's pronunciation list was not updated. Mr. Scott can tell AI Studio directly: "Add the 199 new word clips from S-160 to docs/word-ipa.json so npm run check:audio is quiet again. Change no audio."
+
+**Not tested here:** sound (the 204 new clips and the rift warning voice), the real mic on vowel team words, and the look of the harpoon shot. Mr. Scott checks those on the listening page and in play.
+
+---
+
 ## Test 82: Balance Lab fixes from AI Studio; W4-L1 art check (Studio bc558cd, December 10, 2026)
 
 Synced: one commit, bc558cd (AI Studio, from Mr. Scott's own Lab prompt, not an S-## prompt). Lint and build pass. Run by Mr. Scott. Only `src/balance/bot.ts` and `src/balance/testPlans.ts` changed, so nothing a student sees moved. Scripts and raw results: `tools/studio-tests/lab-fix-check/`.
