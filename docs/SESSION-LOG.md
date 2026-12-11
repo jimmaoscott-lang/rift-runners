@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 11, 2026: Mr. Scott's Saltglass Shore kill box note
+
+Run by Mr. Scott. No Studio change. Same session as Test 83.
+- Mr. Scott on Expert: kill box at the junction (Golem, Spike Pit, three Rails, two Flamethrowers, all fully upgraded) won Saltglass Shore, lost on the third bonus wave. Level 1 of 5 for the World 4 kill box check. He holds off on any change.
+- He asked whether the robot can place towers anywhere. It cannot: `samplePlacementSpots` in `src/balance/bot.ts` takes spots 50, 82, 118 and 156 px from the road on both sides, ranks them by road covered and keeps 40 to 60. The gap between him and the robot is upgrading (few towers, fully upgraded) more than placement. Later job, only if he asks: teach the robot that style.
+- Time saved by direct delivery, estimated from commit times: about 30 to 45 minutes of his AI Studio time and a quarter to a third of the Claude work per level. Still his decision; no rule changed.
+
+---
+
 ## December 11, 2026: Saltglass Shore (W4-L1) closed, stage 9
 
 Run by Mr. Scott. Studio repo only read (c5ed3b8). Sonnet.
