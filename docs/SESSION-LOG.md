@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 11, 2026: Test 86, S-171 to S-174 checked
+
+Run by Mr. Scott. Studio repo only read (ff8e643). Two sessions: Claude Code on his school computer (shell blocked by group policy; read GitHub and played the live site), then a cloud session that rechecked, built, ran the unit test and pushed this repo.
+- All four passed (Test 86). Health line and file removal as written; difficultyRules.ts byte for byte; App.tsx equals the patch plus the `inBattle` line for S-173; unit test 8 of 8; lint and build pass; live Expert lock and message work.
+- S-174: only four manifest entries changed; sprite append lossless (39 header bytes differ); clips clean.
+- Prompt statuses set to tested; CHECKLIST and STATUS updated. W4-L2 waits on Mr. Scott's play check (stage 8), then Claude closes it.
+
+---
+
 ## December 11, 2026: W4-L3 Siren Reef brief (stage 1)
 
 Run by Mr. Scott. Studio repo only read (eff4008). Opus. No prompts written: stage 2 waits for the S-171 to S-174 sync.

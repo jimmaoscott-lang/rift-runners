@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 86: S-171 to S-174 synced (Studio ff8e643, December 11, 2026)
+
+One sync commit, ff8e643. Checked twice: first by a Claude session on Mr. Scott's school computer (shell blocked by group policy, so it read the code on GitHub and played the live site in the browser), then by a cloud session that cloned, built and ran the unit test. Result: **all four prompts passed.** Nothing to fix.
+
+| Check | Result |
+|---|---|
+| Lint and build | `npm run lint` and the build with `VITE_BASE_PATH=/rift-runners-studio/` pass. |
+| S-171 | W4_LEVEL2 health is Easy 0.25, Normal 0.33, Hard 0.285, Expert 0.29; only that line changed in level1.ts. `.tmp_w4l2_grid.png` is gone. BUILD.md lists the health as final. |
+| S-172 | `src/lib/difficultyRules.ts` equals studio-code/S-172 byte for byte. App.tsx equals eff4008 plus `S-172.patch` except one added line passing `inBattle` to the Settings window, which S-173 needs. `test_difficultyRules.mts` 8 of 8 on the synced file. A battle picked on Expert where it is locked starts on Hard and saves Hard to settings, so Settings shows the right button. BUILD.md decisions added. |
+| S-173 | Live site: Expert shows a lock and "win Hard"; tapping it says "Win this level on Hard to open Expert." and Normal stays picked; console clean at 1093 x 614. In a battle Settings dims the difficulties above the current one with the "only go down" line. Battle button hover text updated, dimmed at Easy. |
+| S-174 | Only the bround, clouch, houn and snoun manifest entries changed; no older entry moved. The sprite grew from 12,001,581 to 12,042,669 bytes; in the old part only 39 header bytes differ (bytes 68 to 213, the stored length), so every older clip is untouched. The four clips: peak -2.9, -3.2, -3.1, -4.8 dB; last 60 ms at -91 dB (silent); quiet start. All four show as Changed on the live listening page. |
+
+**Ranked problems:** none new.
+
+**Notes:**
+- check:audio "end not quiet" flags come from 197 of the 210 Mirror Shoals clips added in S-167 (shorter silent tails); older clips end quiet. Mr. Scott already passed them by ear. No prompt.
+- check:audio also flags the World 4 words because `docs/word-ipa.json` in this repo does not have the 409 World 4 keys yet. Claude adds them in the W4-L3 prewrite session.
+- Golden plans and the Lab were not re-run: S-171 is one health number already scored in Test 85, and S-172 to S-174 do not touch the battle.
+
+**Not tested here:** the real mic. Mr. Scott checks the four re-recorded runes and 10 Mirror Shoals words on the mic in his play check (stage 8).
+
+---
+
 ## Test 85: S-166 to S-170 synced; The Mirror Shoals stage 6 (Studio eff4008, December 11, 2026)
 
 Synced: two commits, fb4d3eb (Words: S-166, S-167) and eff4008 (World: S-168, S-169, S-170 and the four banked art pieces). Lint and build pass. Result: **all five prompts passed.** One health change (S-171).

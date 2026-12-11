@@ -16,7 +16,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 **Do soon (Mr. Scott, Dec 11): after The Mirror Shoals (W4-L2) World sitting is synced and tested, so the prewritten W4-L2 code still fits.**
 - [x] Difficulty button fix (Test 84 problem 1, rank 2): written Dec 11 as S-172 (prewritten, studio-code/S-172, 14 of 14 browser checks) and S-173 (looks)
-- [ ] Mr. Scott runs S-172 and S-173 (after S-171), syncs; Claude tests them
+- [x] Mr. Scott runs S-172 and S-173 (after S-171), syncs; Claude tests them (Test 86, Studio ff8e643, Dec 11)
 - [x] Expert lock, per level: written with the button fix in S-172 and S-173 (Dec 11)
 - [ ] Skins for towers and the Rift Anchor (his son's idea). Looks only. Plan, in order:
   - [ ] Claude: one-page design (credit amounts by difficulty and by share of words read right; shop screen; saved inventory on the device; which rare skins and their feats, such as every World 4 level won on Expert)
@@ -195,9 +195,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Stage 4 (Listen, Dec 11): four wrong, all ou runes (bround, clouch, houn, snoun); re-record S-174 written
     - [x] Mr. Scott (stage 5, World): run S-168, S-169, S-170, sync (Studio eff4008)
     - [x] Claude (stage 6, Test 85): all five passed; roads score 0.91; final health Expert 0.29 (S-171); rule 3 on 4 seeds passes on Hard (16 seeds not run: rougher balance until students play); Kill box 8, 8, 3, 0 of 8; golden plans saved
-    - [ ] Mr. Scott (stage 7, Dec 12): run S-171, S-172, S-173, S-174, sync once; listen to the four re-recorded runes
+    - [x] Mr. Scott (stage 7, Dec 11): ran S-171, S-172, S-173, S-174, synced once (Studio ff8e643); the four re-recorded runes passed his listening check
     - [ ] Mr. Scott (stage 8): play Normal and Expert (Teacher Mode or a Hard win opens Expert after S-172), 10 mic words, three lines
-    - [ ] Claude (stage 9): test S-171 to S-174 and close W4-L2
+    - [x] Claude: tested S-171 to S-174 (Test 86, all passed)
+    - [ ] Claude (stage 9): close W4-L2 after Mr. Scott's play check
     - [x] W4-L3 Siren Reef brief (Opus, stage 1, Dec 11, docs/BRIEF-W4-L3.md): braided reef map (coverage 0.86, two equal strong areas, shared 21%), Mortar, Siren (heals like the Weaver), Tide Runner, planned waves with one Tide Runner alone first, draft health Easy 0.24, Normal 0.32, Hard 0.285, Expert 0.285, rule 3 passes (Hard 6 seeds), Kill box 8, 8, 2, 0 of 8, words 0 flags (moist dropped, six runes swapped), order bank of 48 (0 flags). Tools tools/power-plan/step8w4l3/
     - [ ] Mr. Scott: answer the three W4-L3 questions (tower name, crossing roads, Siren heal look)
     - [ ] Claude (Sonnet or Opus, stage 2): W4-L3 prewrite on the Studio after the S-171 to S-174 sync, and the W4-L3 art list

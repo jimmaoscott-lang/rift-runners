@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-174: Re-record four wrong sounds (bround, clouch, houn, snoun)
 
-Status: ready
+Status: tested (Test 86, Studio ff8e643)
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's listening check of The Mirror Shoals, Dec 11 (Studio eff4008). Run after S-173; sync after this prompt (end of the batch).
 
@@ -68,7 +68,7 @@ CLAUDE TESTS AFTER:
 
 ## S-171: The Mirror Shoals' final health, and remove a leftover picture
 
-Status: ready
+Status: tested (Test 86, Studio ff8e643)
 Prewritten code: yes (one line, given below)
 Goes with: W4-L2 stage 7 (Fixes and balance sitting, first prompt); Test 85 problems 2 and 4
 
@@ -100,7 +100,7 @@ CLAUDE TESTS AFTER:
 
 ## S-172: In a battle the difficulty only goes down; the win counts for the lowest difficulty used; Expert opens per level after a Hard win (logic)
 
-Status: ready
+Status: tested (Test 86, Studio ff8e643)
 Prewritten code: yes (studio-code/S-172)
 Goes with: Test 84 problem 1 (rank 2); CHECKLIST "Do soon"; Mr. Scott's decisions Dec 11. Run after S-171.
 
@@ -137,7 +137,7 @@ CLAUDE TESTS AFTER:
 
 ## S-173: The difficulty buttons show the new rules (Expert lock, down only)
 
-Status: ready
+Status: tested (Test 86, Studio ff8e643)
 Prewritten code: no (looks only; the rules come from S-172's src/lib/difficultyRules.ts)
 Goes with: S-172. Then S-174; sync once after S-174 (end of the batch).
 
