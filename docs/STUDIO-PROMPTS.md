@@ -23,9 +23,120 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-166: Teach the vowel teams igh, oa, ow and ou, and add World 4 Level 2, The Mirror Shoals (words, runes, tap choices)
+## S-171: The Mirror Shoals' final health, and remove a leftover picture
 
 Status: ready
+Prewritten code: yes (one line, given below)
+Goes with: W4-L2 stage 7 (Fixes and balance sitting, first prompt); Test 85 problems 2 and 4
+
+Why: on AI Studio's traced roads, Expert at the draft 0.30 is much harder than Saltglass Shore (only the robot's best plan wins; its usual "good" plan wins under half). 0.29 brings it in line. Easy, Normal and Hard stay. Also, the World sitting left a 1.6 MB test picture (`.tmp_w4l2_grid.png`) in the project's top folder.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-171: set The Mirror Shoals' final health and remove a leftover file. Do only this task.
+
+1. In src/data/level1.ts find this exact line (it appears once):
+W4_LEVEL2.balance = { easy: 0.25, normal: 0.33, hard: 0.285, expert: 0.3 };
+   and replace it with:
+W4_LEVEL2.balance = { easy: 0.25, normal: 0.33, hard: 0.285, expert: 0.29 }; // S-171 (Claude, Dec 11): final health on the traced roads.
+2. Delete the file .tmp_w4l2_grid.png from the project's top folder. It is a leftover test picture; nothing uses it.
+Leave alone: everything else in level1.ts and every other file.
+3. In BUILD.md, Mr. Scott's decisions, replace the line that starts "The Mirror Shoals waves and health (S-170)" with: "The Mirror Shoals waves and health (S-170, S-171): final health Easy 0.25, Normal 0.33, Hard 0.285, Expert 0.29, start 580, set by Claude on the traced roads. Do not change without Claude."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-171: The Mirror Shoals final health (Expert 0.29); removed .tmp_w4l2_grid.png."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The Mirror Shoals still opens and plays.
+
+CLAUDE TESTS AFTER:
+- The one line and the BUILD.md line equal the prompt; the png is gone; nothing else in src changed; golden plans `golden_eff4008_w4l2.json` replay unchanged.
+
+---
+
+## S-172: In a battle the difficulty only goes down; the win counts for the lowest difficulty used; Expert opens per level after a Hard win (logic)
+
+Status: ready
+Prewritten code: yes (studio-code/S-172)
+Goes with: Test 84 problem 1 (rank 2); CHECKLIST "Do soon"; Mr. Scott's decisions Dec 11. Run after S-171.
+
+Why: today a student can play on Easy, press the difficulty button in the last wave and get the Expert badge and an Expert Level Report. Mr. Scott decided: in a battle the difficulty can go down, never up, and the win counts for the lowest difficulty used. With it, Expert opens on each level only after that level is won on Hard (Teacher Mode opens everything). This prompt is the logic; S-173 is the buttons' looks.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-172: difficulty rules. Code only. Do only this task. S-171 must already be built.
+
+Prewritten code: copy it exactly from studio-code/S-172 in the jimmaoscott-lang/rift-runners repo. Read its README.md first.
+1. Add the new file src/lib/difficultyRules.ts, copied exactly from studio-code/S-172/difficultyRules.ts.
+2. Apply studio-code/S-172/App.tsx.edits.txt to src/App.tsx (11 edits, in order; each FIND appears once). If a FIND is not in the file, stop and tell Mr. Scott.
+Files to change: src/lib/difficultyRules.ts (new), src/App.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: TitleScreen.tsx, SettingsModal.tsx, BattleHUD.tsx (S-173 changes their looks), the battle engine, src/balance/, every level, save data format, speech, Spanish supports.
+
+3. In BUILD.md, Mr. Scott's decisions, add:
+   "Difficulty in a battle (Mr. Scott, Dec 11; S-172): during a battle the difficulty can go down, never up, from any button (the battle button steps down one and stops at Easy; Settings cannot raise it). The win is saved under the lowest difficulty used. Before a battle it changes freely. Rules live in src/lib/difficultyRules.ts. Do not change without Claude."
+   "Expert lock (Mr. Scott, Dec 11; S-172): Expert opens on a level after that level is won on Hard (or was already won on Expert). Easy, Normal and Hard are open from the start. Teacher Mode opens everything. A battle picked on Expert where it is locked starts on Hard and says why."
+   "Skins (Mr. Scott, Dec 11): tower and Rift Anchor skins are coming: looks only, a shop where every skin and price shows, a separate credit earned by winning levels, a few rare skins for hard feats. No loot crates, no random draws. Wait for Claude's prompts."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-172: difficulty only goes down in a battle, win counts for the lowest difficulty used, Expert opens per level after a Hard win (logic), from studio-code/S-172."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Pick Expert on a level you have not won on Hard and press Jump Straight to Battle: the battle is on Hard and a message says "Expert opens after you win this level on Hard. This battle is on Hard."
+3. In a battle on Hard, press the difficulty button next to Pause: it goes to Normal, then Easy, then says "Easy is the lowest difficulty." It never goes up.
+4. Normal battles play as before.
+
+CLAUDE TESTS AFTER:
+- difficultyRules.ts equals studio-code byte for byte; App.tsx equals the edits applied (S-173's looks aside); test_difficultyRules.mts 8 of 8; s172_difficulty.py 14 of 14 at both sizes.
+
+---
+
+## S-173: The difficulty buttons show the new rules (Expert lock, down only)
+
+Status: ready
+Prewritten code: no (looks only; the rules come from S-172's src/lib/difficultyRules.ts)
+Goes with: S-172. Sync after this prompt (end of the batch).
+
+Why: S-172 makes the rules work. Students also need to see them: which Expert is locked and why, and that a battle's difficulty only goes down.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-173: show the difficulty rules on the buttons. Looks only. Do only this task. S-172 must already be built.
+
+Use the functions and text in src/lib/difficultyRules.ts (from S-172). Do not change that file, App.tsx's difficulty logic, the battle engine or save data.
+Files to change: src/components/TitleScreen.tsx, src/components/SettingsModal.tsx, src/components/BattleHUD.tsx, and src/App.tsx only to pass one new prop (step 2). Then BUILD.md and docs/SESSION-LOG.md.
+
+1. Title screen difficulty buttons (TitleScreen.tsx):
+   - Expert open on the shown level = isExpertOpen(progress.levelDifficultyStars, activeLevel.id, teacherMode).
+   - When Expert is not open: the Expert button shows a small lock icon, and its second line says "win Hard" (DIFFICULTY_TEXT.expertLockedShort) in place of "not yet". Tapping it does not change the difficulty; it shows "Win this level on Hard to open Expert." (DIFFICULTY_TEXT.expertLocked) under the buttons, where the difficulty description shows now.
+   - When the saved difficulty is Expert but Expert is not open on the shown level, show Hard as the selected button (difficultyForLevel gives the one the battle will use).
+   - Keep the button sizes and the "✓ won" and "not yet" lines as they are.
+2. Settings (SettingsModal.tsx): App.tsx passes a new prop inBattle={state.scene === 'battle'}.
+   - In a battle, the buttons above the current difficulty are turned off (dimmed, not clickable), with this line under them: "In a battle, difficulty can only go down." (DIFFICULTY_TEXT.battleOnlyDown).
+   - Expert is also turned off when it is not open for the level shown (isExpertOpen with the level prop and teacherMode), with the line "Win this level on Hard to open Expert."
+3. Battle button next to Pause (BattleHUD.tsx): change only its title text to: "Difficulty: <label>. <description> Press to lower it. In a battle, difficulty can only go down." At Easy, dim the button a little (still clickable; it shows the "Easy is the lowest difficulty." message).
+4. Every new text is readable at 1093 x 614 and does not cover other buttons. Lexend, as the rest of the panel.
+5. In BUILD.md section 4 add: "Difficulty buttons (S-173): Expert shows a lock and 'win Hard' until the level is won on Hard; in a battle Settings turns off the difficulties above the current one; the battle button lowers the difficulty."
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-173: difficulty buttons show the Expert lock and the down-only rule."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On the title screen, a level you have not won on Hard shows Expert with a lock and "win Hard". Tapping it shows "Win this level on Hard to open Expert." A level you won on Hard shows Expert open.
+3. Turn on Teacher Mode: every Expert button opens.
+4. In a battle on Normal, open Settings: Hard and Expert are dimmed with "In a battle, difficulty can only go down." Easy still works.
+5. Sync (end of the batch). Then come back to Claude.
+
+CLAUDE TESTS AFTER:
+- PART=all s172_difficulty.py at both sizes; title and Settings screenshots at both sizes; no other file changed.
+
+---
+
+## S-166: Teach the vowel teams igh, oa, ow and ou, and add World 4 Level 2, The Mirror Shoals (words, runes, tap choices)
+
+Status: tested (Test 85, Studio eff4008)
 Prewritten code: yes (studio-code/S-166)
 Goes with: W4-L2 stage 3 (Words sitting, first prompt); docs/BRIEF-W4-L2.md section 9; docs/WORD-PLAN.md "W4-L2"
 
@@ -64,7 +175,7 @@ CLAUDE TESTS AFTER:
 
 ## S-167: The Mirror Shoals battle orders, and its clips (words, orders, rule cards, the ow sound)
 
-Status: ready
+Status: tested (Test 85, Studio eff4008)
 Prewritten code: yes for the orders (studio-code/S-167); the clips are AI Studio's
 Goes with: W4-L2 stage 3 (Words sitting, second prompt); docs/W4-L2-ORDERS.md. Sync now.
 
@@ -103,7 +214,7 @@ CLAUDE TESTS AFTER:
 
 ## S-168: The Mirror Shoals gets its own map (two rifts, the Mirror Pool, the tide tower)
 
-Status: ready (needs the banked map painting, docs/ART-LIST-W4.md piece W4-L2-A)
+Status: tested (Test 85, Studio eff4008)
 Prewritten code: no (wire the banked painting and trace the roads; Claude scores the trace at stage 6)
 Goes with: W4-L2 stage 5 (World sitting, first prompt); brief section 1. Sync now.
 
@@ -143,7 +254,7 @@ CLAUDE TESTS AFTER:
 
 ## S-169: The Laser Turret, the Mirror Crab and the Deep Lurker
 
-Status: ready (needs the three banked sprites, docs/ART-LIST-W4.md pieces W4-L2-B, C and D)
+Status: tested (Test 85, Studio eff4008)
 Prewritten code: yes for every rule and number (studio-code/S-169); the sprite paths and the beam's look are AI Studio's
 Goes with: W4-L2 stage 5; brief sections 3 and 4
 
@@ -178,7 +289,7 @@ CLAUDE TESTS AFTER:
 
 ## S-170: The Mirror Shoals' own waves and draft health
 
-Status: ready
+Status: tested (Test 85, Studio eff4008)
 Prewritten code: yes (studio-code/S-170)
 Goes with: W4-L2 stage 5 (last prompt of the World sitting); brief sections 2, 5 and 7. Sync after this prompt.
 

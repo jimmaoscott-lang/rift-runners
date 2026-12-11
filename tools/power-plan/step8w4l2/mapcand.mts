@@ -3,11 +3,13 @@
 // Score = medium-range top 8 share / 0.414 (median of the built single-road maps). Also: road lengths, shared trunk, longest straight.
 import * as fs from 'fs';
 import { apply } from './setup.mts';
-const root = '/home/claude/tests/scratch';
+const root = process.env.ROOT || '/home/claude/tests/scratch';
 const cands = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-const idx = Number(process.argv[3] || 0); const c = cands[idx];
+const idx = Number(process.argv[3] || 0); const c = Array.isArray(cands) ? cands[idx] : cands;
 const mm: any = { pathUv: c.pathUv, extraPathsUv: c.extraPathsUv || [], noBuildPolys: c.noBuildPolys || [], riftUv: c.pathUv[0], extraRiftsUv: (c.extraPathsUv||[]).map((p: any) => p[0]), campUv: c.pathUv[c.pathUv.length - 1], wardenUv: c.wardenUv || [c.pathUv[c.pathUv.length - 1][0] + 0.06, c.pathUv[c.pathUv.length - 1][1] + 0.05], noBuildZones: [], riverUv: [] };
-fs.writeFileSync('/tmp/claude-0/s/974297084292/scratchpad/_map' + idx + '.json', JSON.stringify(mm)); process.env.MAP = '/tmp/claude-0/s/974297084292/scratchpad/_map' + idx + '.json';
+// BUILT=1 (Dec 11 stage 6): score the synced level's traced roads (pass any FILE; it is not read for the map).
+const tmpMap = (process.env.TMPDIR || '/tmp') + '/_map' + idx + '.json';
+if (!process.env.BUILT) { fs.writeFileSync(tmpMap, JSON.stringify(mm)); process.env.MAP = tmpMap; }
 await apply(root);
 const { __Sim }: any = await import(`${root}/src/balance/sim.ts`);
 const U = 26;

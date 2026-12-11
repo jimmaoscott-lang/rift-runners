@@ -1,6 +1,6 @@
 // tp.mts WAVES : Test Plans (8 rolls each) on the scratch W4-L2 with the brief's waves and health. Lab only.
 import { apply } from './setup.mts';
-const root = '/home/claude/tests/scratch';
+const root = process.env.ROOT || '/home/claude/tests/scratch';
 await apply(root, process.argv[2]);
 const TP: any = await import(`${root}/src/balance/testPlans.ts`);
 const r = TP.runTestPlans({ runId: 1, levelIds: ['w4-l2'] });

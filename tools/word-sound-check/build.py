@@ -1,7 +1,11 @@
 """Rebuilds word-sound-check.html (the listening page) from the Studio's word lists.
 
 Usage:
-  python3 -I tools/word-sound-check/build.py STUDIO_WORDS_JSON STUDIO_FOLDER [EXTRA_WORDS_JSON]
+  python3 -I tools/word-sound-check/build.py STUDIO_WORDS_JSON STUDIO_FOLDER [EXTRA_WORDS_JSON ...]
+Several EXTRA_WORDS_JSON files may be given (Dec 11); each may carry an "id" (the level it belongs to; default w3-l6).
+Make battle order sections with tools/studio-tests/orderwords.mts.
+Set RECHECK_LEVELS=w4-l1,... to take those levels' words out of BASELINE too, so they show under "Changed only"
+(Dec 11: Saltglass Shore's level words had never been on the page).
 EXTRA_WORDS_JSON (optional, Dec 10): {"title": "...", "words": [...]} for words that are in no level list
 (battle order and Rift Seal words; make it with tools/studio-tests/keepwords.mts). They get their own section at the top.
 Set NEW_AS_CHANGED=1 to keep the page's old BASELINE as it is (new clips stay out of it), so brand-new clips
@@ -39,12 +43,13 @@ if "w3-l6" not in dump["levels"]:
     levels.append(["w3-l6", ["a_e", "i_e", "o_e", "u_e"], rows,
                    boss.LEVEL_NAME + " (not built yet: new clips arrive with S-120)"])
 
-if len(sys.argv) > 3:
-    extra = json.load(open(sys.argv[3], encoding="utf-8"))
+for xp in sys.argv[3:]:
+    extra = json.load(open(xp, encoding="utf-8"))
     have = {x for l in levels for r in l[2] for x in [r[0]] + r[1]}
     rows = [[w, [], "real"] for w in sorted(set(extra["words"])) if w not in have]
     if rows:
-        levels.append(["w3-l6", ["battle orders", "Rift Seal"], rows, extra["title"]])
+        xid = extra.get("id", "w3-l6")
+        levels.append([xid, ["battle orders"] + (["Rift Seal"] if xid == "w3-l6" else []), rows, extra["title"]])
 
 levels.reverse()  # newest first
 baseline = {k: round(v[1], 3) for k, v in sorted(man.items())}
@@ -55,6 +60,11 @@ if os.environ.get("NEW_AS_CHANGED") == "1":
     fresh = [k for k in baseline if k not in old_base]
     baseline = {k: old_base[k] for k in baseline if k in old_base}  # older lengths stay too, so earlier re-cuts not yet checked still show
     print("left out of BASELINE (show as changed):", fresh)
+recheck = [x for x in os.environ.get("RECHECK_LEVELS", "").split(",") if x]
+if recheck:
+    rw = {x for l in levels if l[0] in recheck for r in l[2] for x in [r[0]] + r[1]}
+    baseline = {k: v for k, v in baseline.items() if k not in rw}
+    print("RECHECK_LEVELS", recheck, len(rw), "words and choices left out of BASELINE")
 
 p = os.path.join(root, "word-sound-check.html")
 s = open(p, encoding="utf-8").read()

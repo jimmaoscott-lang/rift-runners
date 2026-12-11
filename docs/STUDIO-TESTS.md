@@ -4,6 +4,36 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 85: S-166 to S-170 synced; The Mirror Shoals stage 6 (Studio eff4008, December 11, 2026)
+
+Synced: two commits, fb4d3eb (Words: S-166, S-167) and eff4008 (World: S-168, S-169, S-170 and the four banked art pieces). Lint and build pass. Result: **all five prompts passed.** One health change (S-171).
+
+| Check | Result |
+|---|---|
+| Files match studio-code | c5ed3b8 plus the S-166, S-167, S-169 and S-170 patches equals the synced code byte for byte in 13 files (speech, audio, Spanish, Intel, battle orders, sim, Test Plans, planned levels, BattleHUD, QuickVoiceCheck, SoundRule). The differences are AI Studio's own work: the S-168 map fields in W4_LEVEL2, the three sprite paths and the map path, and the beam's start point moved to the Laser sprite's lens. |
+| Unit tests | s166 7 of 7 (with CLIPS=1 and the word file; one line of the test changed: it still expected the stand-in map), s167 4 of 4, s169_170 6 of 6. |
+| Words and clips | The level's rows equal Claude's checked list. 210 new word clips (197 words and choices, 12 order words, snd:ow_cow) and the 4 rule clips are in the manifests; no older clip moved. Every Mirror Shoals word, choice, rune and order word has a clip. |
+| Listening page | Rebuilt: 20 sections, 860 rows. "Changed only" shows the 210 new clips. Battle order sections for both World 4 levels. Saltglass Shore's level section is on the page for the first time (problem 2). Opens with no errors at both sizes. |
+| Browser, both sizes | `s169_mirror.py` 9 of 9 at 1366 x 768 and 1093 x 614: Laser last in the bar at 140, Twin Laser locked, start 580, 7 waves, two rifts, the beam locks on a Reef Crab and never a Mirror Crab, heats up, Intel cards and the Mirror Crab card text, console clean. |
+| Traced roads | Both sit on the painted roads (overlay looked at). Score 0.91 (target 0.9 to 1.1; sketch 0.93). Roads 1,788 and 1,722 px; shared 18% (Saltglass Shore 43%); longest straight 19% and 11%. The best tower area is the pool and its island, as planned. The roads touch at one point at the top of the pool and join at the bottom a little east of the sketch; AI Studio followed the painting. |
+| Health on the traced roads (4 seeds, mix score, Saltglass Shore target in brackets) | Draft: Easy 0.25 scores 1.61 (1.57), Normal 0.33 scores 1.37 (1.30), Hard 0.285 scores 0.86 (0.73), Expert 0.30 scores 0.30 (0.57). Expert tried: 0.29 scores 0.74, 0.285 scores 0.76, 0.27 scores 0.91, 0.25 scores 1.09. Hard 0.295 scores 0.75. Final: Easy 0.25, Normal 0.33, Hard 0.285 (kept between the robot and the Test Plans, as the brief chose), Expert 0.29 (S-171). |
+| Test Plans at the draft | Kill box wins Easy and Normal 8 of 8, Hard 3 of 8, Expert 0 of 8 (World 4 level 2 of 5 for the kill box check; Saltglass Shore 8, 8, 0, 0). Golem trap 8, 8, 4, 0. Last stand and Intel cards win every difficulty. Alarm: "Tesla Spire required on Hard" (problem 3). |
+| Does one tower carry Hard (4 seeds) | No. Without the Tesla the best plan wins 95% (mix 0.58); without the Flamethrower 100% (0.83); without the Laser 100% (0.79). |
+| Golden plans | Saved for The Mirror Shoals at the final health (`tools/studio-tests/golden_eff4008_w4l2.json`). The Saltglass Shore, World 3 Level 4 to 6 sets: 0 moved. |
+
+**Ranked problems:**
+
+1. Rank 3: Expert at the draft 0.30 is much harder on the traced roads than on the sketch (random plans 4%, the robot's good plan wins 45% with 7% Anchor). Fix: S-171, Expert 0.29. Fairly sure (4 seeds; the score drops sharply between 0.29 and 0.30, so the play check decides).
+2. Rank 3: the listening page never had a Saltglass Shore section. Its battle order words were there, but its 172 level clips could not be played from the page, so the Dec 11 listening check did not cover them. Cause: the page was built from an older word dump at Test 83. Fixed in this rebuild; the section is on the page now. Mr. Scott listens to it when convenient (not under "Changed only"). Sure.
+3. Rank 3, watch: Tesla and Flamethrower do 60 to 80% of the best plans' damage; the Test Plans alarm "Tesla required on Hard" as on every level since Mistveil Gorge. The level wins without either. Laser 6 to 14%.
+4. Rank 4: the World sitting left a 1.6 MB test picture, `.tmp_w4l2_grid.png`, in the Studio's top folder. Not shipped to students. S-171 removes it.
+
+**Also this session (S-172 prewrite):** the difficulty fix (Test 84 problem 1) and the Expert lock are written and tested on a scratch copy of eff4008: unit checks 8 of 8, browser 14 of 14 at both sizes (`tools/studio-tests/s172_difficulty.py`).
+
+**Not tested here:** sound (210 word clips, the ow sound clip and 4 rule clips), the real mic on igh, oa, ow and ou words, and the look of the beam from the banked sprite. Mr. Scott checks those on the listening page and in play.
+
+---
+
 ## Test 84: the difficulty button during a battle (Studio c5ed3b8, December 11, 2026)
 
 Code reading only, from Mr. Scott's question. Not played through.

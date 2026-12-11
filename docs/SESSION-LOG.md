@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 11, 2026: Test 85, The Mirror Shoals stage 6; listening page; S-171 to S-173
+
+Run by Mr. Scott. Studio repo only read (eff4008). Opus.
+- S-166 to S-170 synced (fb4d3eb, eff4008) and all passed: 13 logic and data files equal studio-code byte for byte; unit tests 7/7, 4/4, 6/6; browser 9 of 9 at both sizes; 210 new word clips and 4 rule clips, no older clip moved.
+- Traced roads score 0.91, shared 18%. Lab on the traced roads (4 seeds): Easy, Normal, Hard hold; Expert 0.30 too hard (mix 0.30 against 0.57), 0.29 scores 0.74. S-171 sets Expert 0.29 and removes `.tmp_w4l2_grid.png`. Rule 3 on Hard passes (without Tesla 95%, Flamethrower 100%, Laser 100%). Kill box 8, 8, 3, 0 of 8. Golden plans saved; earlier sets 0 moved.
+- Listening page rebuilt (stage 4): 210 clips under Changed only, battle order sections for both World 4 levels. Found: Saltglass Shore's level words were never on the page; its section is there now.
+- S-172 (prewritten, studio-code/S-172): difficulty down only in a battle, the win counts for the lowest difficulty used, Expert per level after a Hard win (Teacher Mode opens all; an older Expert win stays open). Unit checks 8 of 8, browser 14 of 14 at both sizes. S-173: the buttons' looks (AI Studio).
+- Tools: `orderwords.mts`, `s172_difficulty.py`, build.py extra sections, `BUILT=1` and `stage6.sh` in step8w4l2. Older STATUS news moved to `docs/archive/STATUS-news-2026-12-08.md`.
+
+---
+
 ## December 11, 2026: difficulty button, Expert lock, skins; workflow review closed
 
 Run by Mr. Scott (his son's skin idea included). Studio repo only read (c5ed3b8). No prompts written.

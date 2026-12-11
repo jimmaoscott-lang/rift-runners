@@ -15,8 +15,9 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 ## Do next
 
 **Do soon (Mr. Scott, Dec 11): after The Mirror Shoals (W4-L2) World sitting is synced and tested, so the prewritten W4-L2 code still fits.**
-- [ ] Difficulty button fix (Test 84 problem 1, rank 2). Today a student can play on Easy, switch to Expert in the last wave and get the Expert badge. Decided: in a battle the difficulty can go down, never up; the win counts for the lowest difficulty used. Claude writes the prompt with prewritten code
-- [ ] Expert lock, per level: Expert opens after that level is won on Hard; Easy, Normal and Hard open from the start; Teacher Mode opens everything. Write it with the button fix (same files)
+- [x] Difficulty button fix (Test 84 problem 1, rank 2): written Dec 11 as S-172 (prewritten, studio-code/S-172, 14 of 14 browser checks) and S-173 (looks)
+- [ ] Mr. Scott runs S-172 and S-173 (after S-171), syncs; Claude tests them
+- [x] Expert lock, per level: written with the button fix in S-172 and S-173 (Dec 11)
 - [ ] Skins for towers and the Rift Anchor (his son's idea). Looks only. Plan, in order:
   - [ ] Claude: one-page design (credit amounts by difficulty and by share of words read right; shop screen; saved inventory on the device; which rare skins and their feats, such as every World 4 level won on Expert)
   - [ ] Mr. Scott and his son: list skin ideas; start small (two or three Anchor skins, one each for the three most-used towers); bank the art in spare AI Studio time
@@ -188,11 +189,16 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] W4-L2 The Mirror Shoals brief (Opus, stage 1, Dec 11, docs/BRIEF-W4-L2.md): Mirror Pool map (coverage 0.93, roads 1,850 px, shared 20%), Laser Turret with the skip rule, Mirror Crab, Deep Lurker, seven waves (Reef Crabs trimmed for rule 3), draft health Easy 0.25, Normal 0.33, Hard 0.285, Expert 0.30, Kill box test plan checked, order bank of 48 (0 flags). Tools tools/power-plan/step8w4l2/
     - [x] Mr. Scott answered (Dec 11): Laser never aims at a Mirror Crab, intel card says why; towers on the pool island; both rifts from Wave 1
     - [x] Claude (Opus, stage 2, Dec 11): W4-L2 prewrite on Studio c5ed3b8 (S-166 to S-170; studio-code/S-166, S-167, S-169, S-170; S-168 is AI Studio's trace) and the W4-L2 art list (docs/ART-LIST-W4.md)
-    - [ ] Mr. Scott: bank the four W4-L2 art pieces (docs/ART-LIST-W4.md: map, Laser Turret, Mirror Crab, Deep Lurker) and sync. Can wait until before S-168
-    - [ ] Mr. Scott (stage 3, Words): run S-166, then S-167 (Sync now)
-    - [ ] Stage 4 (Listen): Claude rebuilds the listening page; Mr. Scott marks Changed only and pastes his list
-    - [ ] Mr. Scott (stage 5, World): run S-168 (Sync now), S-169, S-170, sync
-    - [ ] Claude (stage 6): test the World sitting, score the traced roads, final health, 16-seed rule 3, Golem kill box check (World 4 level 2 of 5); write batch 3
+    - [x] Mr. Scott: bank the four W4-L2 art pieces (synced with the World sitting, Studio eff4008)
+    - [x] Mr. Scott (stage 3, Words): run S-166, then S-167 (Studio fb4d3eb)
+    - [x] Claude rebuilt the listening page (Dec 11, 210 clips under Changed only; Saltglass Shore's level section added, Test 85 problem 2)
+    - [ ] Stage 4 (Listen): Mr. Scott marks Changed only and pastes his list
+    - [x] Mr. Scott (stage 5, World): run S-168, S-169, S-170, sync (Studio eff4008)
+    - [x] Claude (stage 6, Test 85): all five passed; roads score 0.91; final health Expert 0.29 (S-171); rule 3 on 4 seeds passes on Hard (16 seeds not run: rougher balance until students play); Kill box 8, 8, 3, 0 of 8; golden plans saved
+    - [ ] Mr. Scott (stage 7): run S-171, S-172, S-173, sync once
+    - [ ] Mr. Scott (stage 8): play Normal and Expert (Teacher Mode or a Hard win opens Expert after S-172), 10 mic words, three lines
+    - [ ] Claude (stage 9): test S-171 to S-173 and close W4-L2
+    - [ ] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11)
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
     - [x] Mr. Scott answered (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5 as written (48 orders)
