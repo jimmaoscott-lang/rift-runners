@@ -48,7 +48,7 @@ jobs:
       - name: Put the website together
         run: |
           mkdir -p _site
-          cp index.html progress.html progress.json sound-check.html sound-samples.html word-sound-check.html mic-test.html test-links.html _site/
+          cp index.html progress.html progress.json sound-check.html sound-samples.html word-sound-check.html mic-test.html test-links.html spanish-review.html _site/
           cp -r game _site/game
           cp -r showcase _site/showcase
           mkdir -p _site/assets

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift Runners: Spanish review</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: 'Lexend'; font-weight: 400; src: url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Lexend'; font-weight: 700; src: url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2'); }
+  body { margin: 0; background: #0b0e24; color: #eef2ff; font-family: Lexend, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 30px; margin: 0 0 8px; color: #ffd76a; }
+  p { color: #c7d2fe; line-height: 1.5; font-size: 16px; margin: 6px 0; }
+  h2 { font-size: 19px; text-transform: uppercase; letter-spacing: .06em; color: #67e8f9; margin: 30px 0 10px; }
+  .bar { position: sticky; top: 0; background: #0b0e24; padding: 12px 0; border-bottom: 2px solid #2b3170; z-index: 2; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; font-weight: 700; background: #ffd76a; color: #2a1d00; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+  button.plain { background: #2b3170; color: #eef2ff; }
+  label { font-size: 16px; }
+  input[type=search] { font: inherit; padding: 9px 12px; border-radius: 10px; border: 2px solid #2b3170; background: #161a3a; color: #fff; min-width: 200px; }
+  .row { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 12px; background: #161a3a; border: 2px solid #2b3170; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .row.noted { border-color: #ffd76a; }
+  .where { font-size: 13px; color: #a5b4fc; margin-bottom: 4px; }
+  .en { font-size: 15px; color: #cbd5e1; line-height: 1.4; }
+  .es { font-size: 17px; color: #fff; line-height: 1.4; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; background: #34d399; color: #052e1f; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; font-size: 15px; background: #0b0e24; color: #fff; border: 2px solid #2b3170; border-radius: 8px; padding: 8px; }
+  #count { color: #a5b4fc; font-size: 15px; }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rift Runners: Spanish review</h1>
+  <p>Rift Runners is a reading game for students in grades 6 to 12 who are learning to read short English words. Many of the students speak Spanish at home. This page lists every Spanish line in the game. A computer drafted the Spanish, and no Spanish speaker has checked it yet.</p>
+  <p><b>What to do:</b> read each line. If the Spanish is wrong, unnatural, or not right for a teenager, type a better version in the box beside it. Leave the box empty when the line is fine. When you finish, press <b>Copy my notes</b> and paste them into an email to Mr. Scott. Your notes stay on this computer until you press Clear.</p>
+  <p>Tower, creature and button names (such as Rail Turret, Forge and SAY IT) stay in English on purpose. Built from game version __BUILD__.</p>
+  <div class="bar">
+    <button id="copy">Copy my notes</button>
+    <label><input type="checkbox" id="onlyNew"> Only lines added since the Dec 6 sheet</label>
+    <input type="search" id="q" placeholder="Search">
+    <span id="count"></span>
+    <button class="plain" id="clear">Clear</button>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+const ROWS = __ROWS__;
+const KEY = 'rr_spanish_review_notes_v1';
+let notes = {}; try { notes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const id = r => r[0] + '|' + r[1] + '|' + r[3].slice(0, 60);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function draw() {
+  const onlyNew = document.getElementById('onlyNew').checked, q = document.getElementById('q').value.trim().toLowerCase();
+  let out = '', sec = '', shown = 0;
+  for (const r of ROWS) {
+    if (onlyNew && !r[4]) continue;
+    if (q && !(r[1] + ' ' + r[2] + ' ' + r[3]).toLowerCase().includes(q)) continue;
+    if (r[0] !== sec) { sec = r[0]; out += '<h2>' + esc(sec) + '</h2>'; }
+    const k = id(r); shown++;
+    out += '<div class="row' + (notes[k] ? ' noted' : '') + '"><div><div class="where">' + esc(r[1]) + (r[4] ? '<span class="tag">New</span>' : '') + '</div><div class="en">' + esc(r[2]) + '</div></div>' +
+      '<div class="es" lang="es">' + esc(r[3]) + '</div><div><textarea lang="es" aria-label="Better version" placeholder="Better version (leave empty if fine)" data-k="' + esc(k) + '">' + esc(notes[k] || '') + '</textarea></div></div>';
+  }
+  document.getElementById('list').innerHTML = out;
+  document.getElementById('count').textContent = shown + ' lines shown, ' + Object.keys(notes).length + ' with notes';
+}
+document.getElementById('list').addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  if (e.target.value.trim()) notes[k] = e.target.value; else delete notes[k];
+  try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (err) {}
+  e.target.closest('.row').classList.toggle('noted', !!notes[k]);
+  document.getElementById('count').textContent = document.querySelectorAll('.row').length + ' lines shown, ' + Object.keys(notes).length + ' with notes';
+});
+document.getElementById('onlyNew').addEventListener('change', draw);
+document.getElementById('q').addEventListener('input', draw);
+document.getElementById('copy').addEventListener('click', async () => {
+  const lines = ROWS.filter(r => notes[id(r)]).map(r => '[' + r[0] + '] ' + r[1] + '\n  English: ' + r[2] + '\n  Now: ' + r[3] + '\n  Better: ' + notes[id(r)]);
+  const text = lines.length ? 'Rift Runners Spanish review (game version __BUILD__)\n\n' + lines.join('\n\n') : 'Rift Runners Spanish review (game version __BUILD__): no changes needed.';
+  try { await navigator.clipboard.writeText(text); document.getElementById('copy').textContent = 'Copied ' + lines.length + ' notes'; }
+  catch (e) { window.prompt('Copy this text:', text); }
+  setTimeout(() => document.getElementById('copy').textContent = 'Copy my notes', 2500);
+});
+document.getElementById('clear').addEventListener('click', () => { if (confirm('Clear every note on this computer?')) { notes = {}; localStorage.removeItem(KEY); draw(); } });
+draw();
+</script>
+</body>
+</html>

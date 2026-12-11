@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 11, 2026: test pages rebuilt; Spanish review page added
+
+Run by Mr. Scott. Studio repo only read (c5ed3b8). Same session as Test 83.
+- `mic-test.html` rebuilt from c5ed3b8 (was 8eddb92, Dec 7): Saltglass Shore and the vowel team rules are in. Listening page baseline reset (his listening check passed). `progress.json` and `progress.html` rewritten for the Studio build (17 of 41 levels, 173 sessions so far, about 88 to 121 left; the split across finished rows is approximate).
+- New `spanish-review.html` (Mr. Scott asked): all 644 Spanish lines in the game with a "Better version" box per line and Copy my notes; 162 lines tagged New since the Dec 6 sheet. Build: run `tools/spanish-review/dump.mts` on a Studio clone, then `python3 -I tools/spanish-review/build_page.py DUMP.json BUILD_ID`. Current dump saved as `docs/spanish-review/spanish-lines-c5ed3b8.json`. Added to the deploy file list and to `test-links.html`. Rebuild it after any sync that adds Spanish.
+- All pages open in headless Chrome with no errors. The live site and the speech checker cannot be reached from the test computer.
+
+---
+
 ## December 11, 2026: Mr. Scott's Saltglass Shore kill box note
 
 Run by Mr. Scott. No Studio change. Same session as Test 83.
