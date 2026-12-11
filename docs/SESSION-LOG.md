@@ -14,6 +14,7 @@ Run by Mr. Scott. Studio repo only read (c5ed3b8; scratch copy only). Opus.
 - Health: the robot alone matches Saltglass Shore at 0.30, 0.36, 0.305, 0.32, but there the Test Plans lose much more than on Saltglass Shore; at 0.22, 0.30, 0.26, 0.27 a Harpoon-only plan wins Hard and Expert. Draft between: 0.25, 0.33, 0.285, 0.30.
 - Kill box test plan (World 4 level 2 of 5): 8/8, 8/8, 0/8, 0/8 at every health tried, as on Saltglass Shore.
 - Questions for Mr. Scott: Laser skip or bounce, pool island buildable, both rifts from Wave 1.
+- Mr. Scott answered the same day: Laser skips Mirror Crabs and the crab's intel card explains why; towers on the pool island; both rifts from Wave 1. Recorded in the brief and AI-STUDIO.md.
 
 ---
 

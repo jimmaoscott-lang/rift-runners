@@ -46,7 +46,7 @@ From `plannedDefs.ts` (locked): cost 140, upgrades 95 and 140. Damage 10.2 / 14.
 | Deep Lurker | 1,100 | 0.55 | ground, armor 0.2, slow resist 0.4, gravity resist 0.8 | 6 / 20 / 18 | 1.2 |
 
 Both are the locked planned numbers, unchanged. I tested giving the Deep Lurker fire resist so the Laser would matter more; the Laser's share barely moved and the level got harder, so no change.
-- Intel cards: Mirror Crab "A crab with a shell like a mirror. Lasers bounce off it. Use flame, acid or Tesla." Deep Lurker "A huge, slow beast from the deep. Frost and gravity barely slow it. Lock a Laser on it."
+- Intel cards: Mirror Crab "A crab with a shell like a mirror. Lasers bounce off it, so a Laser will not aim at it. Use flame, acid or Tesla." Deep Lurker "A huge, slow beast from the deep. Frost and gravity barely slow it. Lock a Laser on it."
 - Reading cards (battle orders) call the Mirror Crab "the glass beast" ("crab" fails the school-word check, as on Saltglass Shore) and the Deep Lurker "the big beast" or "the big one" (lurk has ur, not taught yet).
 
 ## 5. Waves (draft, `tools/power-plan/step8w4l2/waves_final.json`)
@@ -141,3 +141,8 @@ The No Laser and Expert No Rail cells were run on the earlier wave versions (few
 3. **Both rifts from Wave 1.** My pick: yes, both rifts open from the start (students met both on Saltglass Shore). The other way: Wave 1 from the west rift only, Wave 2 from the east, like Saltglass Shore. Which?
 
 Decided without asking (reading and balance are Claude's call): the map and its two roads, the waves and the Reef Crab trim, health, no change to the planned creatures, the order bank, the ow rule card ("try the other sound").
+
+**Mr. Scott's answers (Dec 11):**
+1. The Laser never aims at a Mirror Crab. The Mirror Crab's intel card explains why (lasers bounce off its mirror shell, so a Laser will not aim at it). Card text in section 4.
+2. Towers can be built on the island in the Mirror Pool.
+3. Both rifts open from Wave 1.

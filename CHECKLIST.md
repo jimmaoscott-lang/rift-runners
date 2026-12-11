@@ -177,8 +177,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Mr. Scott decides on the Dec 10 workflow review: safe sync trial, then Claude delivers code directly (see SESSION-LOG)
     - [x] Claude (stage 6, Test 83): World sitting tested, traced roads scored 0.96, final health set (S-165). Stage 9 closed Dec 11 (golden plans saved). 16-seed rule 3 and Golem killbox check not run; left for after student play
     - [x] W4-L2 The Mirror Shoals brief (Opus, stage 1, Dec 11, docs/BRIEF-W4-L2.md): Mirror Pool map (coverage 0.93, roads 1,850 px, shared 20%), Laser Turret with the skip rule, Mirror Crab, Deep Lurker, seven waves (Reef Crabs trimmed for rule 3), draft health Easy 0.25, Normal 0.33, Hard 0.285, Expert 0.30, Kill box test plan checked, order bank of 48 (0 flags). Tools tools/power-plan/step8w4l2/
-    - [ ] Mr. Scott: answer the three W4-L2 questions (Laser and Mirror Crab, pool island, both rifts from Wave 1)
-    - [ ] Claude (Sonnet, stage 2): W4-L2 prewrite on Studio c5ed3b8 and the W4-L2 art list
+    - [x] Mr. Scott answered (Dec 11): Laser never aims at a Mirror Crab, intel card says why; towers on the pool island; both rifts from Wave 1
+    - [ ] Claude (Opus, stage 2): W4-L2 prewrite on Studio c5ed3b8 and the W4-L2 art list
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
     - [x] Mr. Scott answered (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5 as written (48 orders)
