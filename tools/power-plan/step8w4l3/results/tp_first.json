@@ -1,0 +1,108 @@
+{
+ "level": "w4-l3",
+ "ms": 323941,
+ "alarms": [
+  "WARNING no Intel entry: Siren (Intel cards plan skips it)",
+  "WARNING no Intel entry: Tide Runner (Intel cards plan skips it)",
+  "ALARM required tower: Tesla Spire on Hard",
+  "ALARM unused tower: Sentinel Lens"
+ ],
+ "rows": {
+  "Kill box": {
+   "easy": "8/8 a100 PASS",
+   "normal": "8/8 a68 PASS",
+   "hard": "2/8 a8 FAIL",
+   "expert": "0/8 a0 info"
+  },
+  "Golem trap": {
+   "easy": "8/8 a100 PASS",
+   "normal": "8/8 a99 PASS",
+   "hard": "4/8 a11 FAIL",
+   "expert": "3/8 a11 PASS"
+  },
+  "Frost ambush": {
+   "easy": "8/8 a96 PASS",
+   "normal": "7/8 a66 PASS",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL (hopeless)"
+  },
+  "Gravity cluster": {
+   "easy": "2/8 a21 FAIL",
+   "normal": "6/8 a29 PASS",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 info"
+  },
+  "Rail sniper": {
+   "easy": "0/8 a0 FAIL",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 info",
+   "expert": "0/8 a0 PASS"
+  },
+  "Two lines": {
+   "easy": "0/8 a0 info",
+   "normal": "1/8 a11 info",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL"
+  },
+  "Last stand": {
+   "easy": "8/8 a100 info",
+   "normal": "8/8 a82 info",
+   "hard": "1/8 a1 info",
+   "expert": "0/8 a0 PASS"
+  },
+  "Air heavy": {
+   "easy": "3/8 a23 info",
+   "normal": "0/8 a0 info",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Ground heavy": {
+   "easy": "8/8 a19 info",
+   "normal": "0/8 a0 info",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Counter plan": {
+   "easy": "0/8 a0 FAIL",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL (hopeless)"
+  },
+  "Intel cards": {
+   "easy": "8/8 a100 PASS",
+   "normal": "8/8 a74 PASS",
+   "hard": "4/8 a16 PASS",
+   "expert": "0/8 a0 info"
+  },
+  "One of each": {
+   "easy": "0/8 a0 FAIL",
+   "normal": "0/8 a0 info",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Build only": {
+   "easy": "0/8 a0 PASS",
+   "normal": "0/8 a0 PASS",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Random": {
+   "easy": "1/40 a0 PASS",
+   "normal": "0/40 a0 PASS",
+   "hard": "0/40 a0 PASS",
+   "expert": "1/40 a0 PASS"
+  },
+  "Strong and weak pairs": {
+   "easy": "0/8 a0 FAIL",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 FAIL (hopeless)",
+   "expert": "0/8 a0 info"
+  },
+  "Rift max stack": {
+   "easy": "0/8 a0 FAIL",
+   "normal": "1/8 a11 FAIL",
+   "hard": "0/8 a0 info",
+   "expert": "0/8 a0 PASS"
+  }
+ }
+}

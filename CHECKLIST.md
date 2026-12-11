@@ -198,6 +198,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Mr. Scott (stage 7, Dec 12): run S-171, S-172, S-173, S-174, sync once; listen to the four re-recorded runes
     - [ ] Mr. Scott (stage 8): play Normal and Expert (Teacher Mode or a Hard win opens Expert after S-172), 10 mic words, three lines
     - [ ] Claude (stage 9): test S-171 to S-174 and close W4-L2
+    - [x] W4-L3 Siren Reef brief (Opus, stage 1, Dec 11, docs/BRIEF-W4-L3.md): braided reef map (coverage 0.86, two equal strong areas, shared 21%), Mortar, Siren (heals like the Weaver), Tide Runner, planned waves with one Tide Runner alone first, draft health Easy 0.24, Normal 0.32, Hard 0.285, Expert 0.285, rule 3 passes (Hard 6 seeds), Kill box 8, 8, 2, 0 of 8, words 0 flags (moist dropped, six runes swapped), order bank of 48 (0 flags). Tools tools/power-plan/step8w4l3/
+    - [ ] Mr. Scott: answer the three W4-L3 questions (tower name, crossing roads, Siren heal look)
+    - [ ] Claude (Sonnet or Opus, stage 2): W4-L3 prewrite on the Studio after the S-171 to S-174 sync, and the W4-L3 art list
     - [ ] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11)
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/

@@ -7321,21 +7321,6 @@
      "targetTileIdx": 1
     },
     {
-     "w": "moist",
-     "kind": "real",
-     "pattern": "oi",
-     "keys": [
-      "oi",
-      "st"
-     ],
-     "tiles": [
-      "m",
-      "oi",
-      "st"
-     ],
-     "targetTileIdx": 1
-    },
-    {
      "w": "hoist",
      "kind": "real",
      "pattern": "oi",
@@ -8046,14 +8031,15 @@
      "targetTileIdx": 1
     },
     {
-     "w": "bawk",
+     "w": "plawk",
      "kind": "rune",
      "pattern": "aw",
      "keys": [
-      "aw"
+      "aw",
+      "blend2"
      ],
      "tiles": [
-      "b",
+      "pl",
       "aw",
       "k"
      ],
@@ -8074,16 +8060,17 @@
      "targetTileIdx": 1
     },
     {
-     "w": "loil",
+     "w": "spoit",
      "kind": "rune",
      "pattern": "oi",
      "keys": [
-      "oi"
+      "oi",
+      "sp"
      ],
      "tiles": [
-      "l",
+      "sp",
       "oi",
-      "l"
+      "t"
      ],
      "targetTileIdx": 1
     },
@@ -8132,7 +8119,7 @@
      "targetTileIdx": 1
     },
     {
-     "w": "croin",
+     "w": "ploin",
      "kind": "rune",
      "pattern": "oi",
      "keys": [
@@ -8140,7 +8127,7 @@
       "oi"
      ],
      "tiles": [
-      "cr",
+      "pl",
       "oi",
       "n"
      ],
@@ -8176,16 +8163,17 @@
      "targetTileIdx": 1
     },
     {
-     "w": "maum",
+     "w": "glaut",
      "kind": "rune",
      "pattern": "au",
      "keys": [
-      "au"
+      "au",
+      "blend2"
      ],
      "tiles": [
-      "m",
+      "gl",
       "au",
-      "m"
+      "t"
      ],
      "targetTileIdx": 1
     },
@@ -8218,16 +8206,17 @@
      "targetTileIdx": 1
     },
     {
-     "w": "tawl",
+     "w": "drawk",
      "kind": "rune",
      "pattern": "aw",
      "keys": [
-      "aw"
+      "aw",
+      "blend2"
      ],
      "tiles": [
-      "t",
+      "dr",
       "aw",
-      "l"
+      "k"
      ],
      "targetTileIdx": 1
     },
@@ -8275,17 +8264,17 @@
      "targetTileIdx": 1
     },
     {
-     "w": "clawn",
+     "w": "glawp",
      "kind": "rune",
      "pattern": "aw",
      "keys": [
       "aw",
-      "cl"
+      "blend2"
      ],
      "tiles": [
-      "cl",
+      "gl",
       "aw",
-      "n"
+      "p"
      ],
      "targetTileIdx": 1
     },

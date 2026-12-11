@@ -1,0 +1,12 @@
+// tp.mts WAVES : Test Plans (8 rolls each) on the scratch W4-L3 with the brief's waves and health. Lab only.
+import { apply } from './setup.mts';
+const root = process.env.ROOT || '/home/claude/tests/scratch';
+await apply(root, process.argv[2]);
+const TP: any = await import(`${root}/src/balance/testPlans.ts`);
+const r = TP.runTestPlans({ runId: 1, levelIds: ['w4-l3'] });
+const res = r.resultsByLevel['w4-l3'];
+const rows: any = {};
+for (const [, byD] of Object.entries<any>(res.plans)) for (const [d, c] of Object.entries<any>(byD)) {
+  if (!c.available) continue; (rows[c.planName] ||= {})[d] = `${c.wins}/${c.total} a${Math.round(c.anchorPct * 100)} ${c.verdict}`;
+}
+console.log(JSON.stringify({ level: 'w4-l3', ms: Math.round(r.elapsedMs), alarms: res.alarms || [], rows }, null, 1));

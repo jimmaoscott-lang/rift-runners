@@ -174,18 +174,18 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 - **Map:** Stand-in: Skyreach Bridge (w3-l3)
 - **Locks:** oi, oy, aw, au
 - **Taught, no lock:** silent k and w (know, wrap)
-- **Rune share 0.30.** At least 49 reads: needs 49 real words and 21 runes. Pool: 60 real words, 23 runes.
+- **Rune share 0.30.** At least 49 reads: needs 49 real words and 21 runes. Pool: 59 real words, 23 runes (brief, Dec 11: one word dropped and six runes swapped, see `docs/BRIEF-W4-L3.md` section 9).
 - oi and oy, aw and au. Silent k and w (know, wrap) with no lock. No aw or au choice is ever paired with short o (cot and caught sound alike for many students).
 
 | Pattern | Real words |
 |---|---|
-| oi | point, oil, choice, voice, join, joint, noise, soil, coin, boil, spoil, foil, coil, moist, hoist |
+| oi | point, oil, choice, voice, join, joint, noise, soil, coin, boil, spoil, foil, coil, hoist |
 | oy | boy, joy, toy, soy, ploy, coy |
 | aw | law, saw, draw, raw, dawn, straw, jaw, lawn, hawk, crawl, claw, paw, flaw, yawn, drawn, shawl, thaw |
 | au | cause*, launch, fault*, fraud*, sauce, pause*, clause, vault, haul, haunt, taunt |
 | review: silent k and w (know, wrap) | know, knot, knock, knee, wrap, wreck, write, wrong, knight, wrist, kneel |
 
-Runes: oi: foit, loil, croin, foid, zoip, smoit; oy: smoy, thoy, sloy, shoy, droy, gloy; aw: bawk, blawl, trawk, tawl, clawn, vawl; au: vaul, bauth, maum, zauch, staun
+Runes: oi: foit, spoit, ploin, foid, zoip, smoit; oy: smoy, thoy, sloy, shoy, droy, gloy; aw: plawk, blawl, trawk, drawk, glawp, vawl; au: vaul, bauth, glaut, zauch, staun
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 

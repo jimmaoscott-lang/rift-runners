@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 11, 2026: W4-L3 Siren Reef brief (stage 1)
+
+Run by Mr. Scott. Studio repo only read (eff4008). Opus. No prompts written: stage 2 waits for the S-171 to S-174 sync.
+- Map: 258 sketches. Chosen: two roads that braid across a coral reef, cross four times, then meet (coverage 0.86, shared 21%, two equal strong areas). Every sketch at 0.9 or more put one kill box back at the junction.
+- Mortar, Siren and Tide Runner at the locked planned numbers. The Siren heals like the Forge Weaver (the Lab already ran it that way). Planned waves kept; one Tide Runner comes alone first in Wave 2.
+- Draft health Easy 0.24, Normal 0.32, Hard 0.285, Expert 0.285, between the robot (The Mirror Shoals yardstick) and the Test Plans (too hard on Easy and Normal at the Power Plan health). Rule 3 passes (Hard 6 seeds, biggest gap 7 without Tesla; 2 seeds alone read gap 20). Kill box 8, 8, 2, 0 of 8.
+- Words: moist dropped; six runes swapped (tawl, maum, clawn, bawk, loil, croin to drawk, glaut, glawp, plawk, spoit, ploin); 0 flags. aw and au accept the cot vowel. docs/WORD-PLAN.md and docs/word-plan.json changed by hand (build.py would regenerate runes).
+- Order bank of 48 (docs/W4-L3-ORDERS.md), 0 flags, 12 new clips, no "gun" in reading text.
+- Three questions for Mr. Scott: tower name, crossing roads, Siren heal look. Tools: tools/power-plan/step8w4l3/.
+
+---
+
 ## December 11, 2026: Test 85, The Mirror Shoals stage 6; listening page; S-171 to S-173
 
 Run by Mr. Scott. Studio repo only read (eff4008). Opus.
