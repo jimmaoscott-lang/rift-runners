@@ -23,9 +23,193 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-165: Saltglass Shore's final health
+## S-166: Teach the vowel teams igh, oa, ow and ou, and add World 4 Level 2, The Mirror Shoals (words, runes, tap choices)
 
 Status: ready
+Prewritten code: yes (studio-code/S-166)
+Goes with: W4-L2 stage 3 (Words sitting, first prompt); docs/BRIEF-W4-L2.md section 9; docs/WORD-PLAN.md "W4-L2"
+
+Why: The Mirror Shoals teaches igh, oa, ow and ou. ow is the first spelling with two sounds (snow and cow), so every ow word carries its own sound, and the rule card teaches "try one sound; if it is not a word you know, try the other." ou and the cow sound of ow need a new sound key, `ow_cow`. Claude wrote and tested all of it. The level borrows Saltglass Shore's map, waves and health until the World sitting (S-168 to S-170), so the words can be heard first.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-166: teach the game the vowel teams igh, oa, ow and ou, and add World 4 Level 2, The Mirror Shoals. Code only. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-166 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files to change (all from the edit files): src/lib/speech.ts (11 edits), src/data/level1.ts (7), src/data/ellSpanish.ts (3), src/components/SoundRuleModal.tsx (2), src/lib/audio.ts (2), src/components/BattleHUD.tsx (1), src/components/QuickVoiceCheckModal.tsx (1), src/game/sprites.ts (1). Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other level and word list, the battle engine, src/balance/, audio files, save data, every existing rule card, speech rule and Spanish tip.
+
+1. Apply the edit files above.
+2. Nothing to record: the four rule clips, the ow_cow sound clip and the word clips come in S-167. Until then the game uses the computer voice for them. That is expected.
+3. In BUILD.md section 4 C add: "Vowel teams igh, oa, ow, ou (S-166): igh wants long i, oa long o, ou the ow of cow (/aʊ/), all from the word's own pattern, never Azure's guess. ow has two sounds: each ow word's vowelSound says which (o_e for snow, ow_cow for cow), and speech, the tile sound and the sound card follow it. A final se tile says s (house, mouse)."
+4. In BUILD.md, Mr. Scott's decisions, add:
+   "World 4 Level 2 The Mirror Shoals teaches igh, oa, ow and ou. Each team word sets vowelSound to i_e, o_e or ow_cow; ow words use o_e (show, low, grow, slow, throw, snow, bowl, own) or ow_cow (how, now, down, town, brown, crown, crowd). No ow runes. (Claude, Dec 11, S-166)"
+   "W4-L2 (Mr. Scott, Dec 11): the Laser never aims at a Mirror Crab, and the Mirror Crab's intel card says why; towers can be built on the island in the Mirror Pool; both rifts open from Wave 1."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-166: vowel teams igh, oa, ow, ou (rule cards, speech, tile sounds, voice checks, Spanish tips, the ow_cow sound key) and World 4 Level 2 The Mirror Shoals (59 words, 22 runes) with a borrowed map, from studio-code/S-166."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The World 4 tab shows The Mirror Shoals after Saltglass Shore. It opens (Teacher Mode unlock if needed) and the lock bar shows igh, oa, ow and ou.
+3. Tap a word: it shows tiles like n | igh | t. (Its voice is the computer voice until S-167; that is expected.)
+4. Saltglass Shore and World 1 to 3 levels open and play as before.
+
+CLAUDE TESTS AFTER:
+- Every file equals studio-code/S-166 applied to c5ed3b8, byte for byte.
+- Word dump of w4-l2 equals tools/studio-tests/w4l2_list.py word for word; earlier word data unchanged; s166.test.ts 7 of 7; mic fixtures unchanged.
+
+---
+
+## S-167: The Mirror Shoals battle orders, and its clips (words, orders, rule cards, the ow sound)
+
+Status: ready
+Prewritten code: yes for the orders (studio-code/S-167); the clips are AI Studio's
+Goes with: W4-L2 stage 3 (Words sitting, second prompt); docs/W4-L2-ORDERS.md. Sync now.
+
+Why: The Mirror Shoals gets its own 48 battle orders, and every new word, choice, rune, order word and rule line needs a recorded clip, plus one new sound clip: the ow of cow, for ou and half the ow words. This is the big audio prompt of the level.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-167: add The Mirror Shoals' battle orders, then record the World 4 Level 2 clips. Do only this task. S-166 must already be built.
+
+Part A, code (prewritten): copy studio-code/S-167/battleOrders.ts.edits.txt into src/data/battleOrders.ts exactly (1 edit). Read studio-code/S-167/README.md first.
+
+Part B, clips (yours). Voice Leda for every word, as in BUILD.md section 5. Pack word clips and the sound clip into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Word clips, 197: every word, tap choice, rune and rune choice of The Mirror Shoals that has no clip yet. The list and how each one sounds: docs/drafts/w4l2-word-ipa.json in the rift-runners repo (sound spellings in IPA). Watch the made-up words: lou, grou, slou, snou, oun and chout say the ow of cow (lou rhymes with how, oun with town); hoa and noa say long o (like hoe and no); runes rhyme with real words (jight like night, smoal like coal, houn like town).
+2. Order word clips, 12: all, be, come, crow (the bird), flock, glass, hound, I, or, shine, soak, they.
+3. Sound clip, 1, key snd:ow_cow in the words manifest: the vowel sound alone that you hear in cow and out (/aʊ/), the same length and loudness as the existing snd:o_e clip. Just the sound, no word.
+4. Rule clips, 4, with exactly this text:
+   rule.igh.v1: "When i, g and h sit together, they say long i, like in night. You do not hear the g or the h."
+   rule.oa.v1: "When o and a sit together, they say long o, like in boat. You do not hear the a."
+   rule.ow.v1: "The letters o and w can say long o, like in snow, or ow, like in cow. Try one sound. If it is not a word you know, try the other."
+   rule.ou.v1: "When o and u sit together, they usually say ow, like in out."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-167: The Mirror Shoals battle orders (48, studio-code/S-167); 197 word clips, 12 order clips, the ow_cow sound clip and 4 rule clips."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In The Mirror Shoals, tap a few words and runes (night, coach, snow, down, cloud, smoal): each plays a clip, not the computer voice. Down and cloud say ow; snow says long o. Tap the ou tile in cloud: you hear the ow sound alone. Miss a word: its rule card plays the new rule line.
+3. Sync now (this adds audio).
+4. Then stage 4: Claude rebuilds the listening page; tick Changed only, Play changed, mark Wrong, Copy my list, paste it to Claude.
+
+CLAUDE TESTS AFTER:
+- battleOrders.ts equals studio-code/S-167 applied, byte for byte; s167.test.ts 4 of 4; s166.test.ts with CLIPS=1 (the ow_cow clip exists).
+- Every word, choice, rune, order word, snd:ow_cow and the four rule ids have a manifest entry; no older clip moved; listening page rebuilt.
+
+---
+
+## S-168: The Mirror Shoals gets its own map (two rifts, the Mirror Pool, the tide tower)
+
+Status: ready (needs the banked map painting, docs/ART-LIST-W4.md piece W4-L2-A)
+Prewritten code: no (wire the banked painting and trace the roads; Claude scores the trace at stage 6)
+Goes with: W4-L2 stage 5 (World sitting, first prompt); brief section 1. Sync now.
+
+Why: the level still borrows Saltglass Shore's map. Its own map has two roads that wind across the sandbars, meet at the top of the round Mirror Pool, split down its two shores, meet again below it and run to the tide tower. The roads share only 20% (Saltglass Shore 42%), so one kill box does not cover everything.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-168: give The Mirror Shoals (W4_LEVEL2 in src/data/level1.ts) its own map. Do only this task. S-166 and S-167 must already be built, and the painting src/assets/images/map_w4_l2_mirror_shoals_<number>.jpg must be in the project (banked from docs/ART-LIST-W4.md).
+
+Files to change: src/data/level1.ts (W4_LEVEL2 only: add the map fields listed below directly after the line "  name: 'The Mirror Shoals'," inside it), src/game/sprites.ts (the 'w4-l2' MAP_URLS line only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else in W4_LEVEL2 (words, towers, locks, waves, health), every other level, src/balance/, the battle engine.
+
+1. backdropImage: the banked painting's path, and point MAP_URLS 'w4-l2' at the same file.
+2. Trace the two painted roads down their middle, as [u, v] fractions of the picture's width and height (1400 x 782), 15 to 30 points each, like other levels' pathUv:
+   - pathUv: starts in the middle of the west sea cave rift, follows the west road to the top of the pool, then down the pool's WEST shore, then the shared road to the middle of the tide tower's rock.
+   - extraPathsUv: [ <one list> ]: starts in the middle of the east rift over the shallows, follows the east road to the top of the pool, then down the pool's EAST shore, then the shared road to the tide tower.
+   - Where the roads run together (the short piece at the top of the pool, and from the bottom of the pool to the tower), both lists must use the exact same points (copy them).
+   - The layout they should follow (from the brief): west road (0.04, 0.50), (0.10, 0.34), (0.20, 0.24), (0.30, 0.34), (0.24, 0.46), (0.32, 0.54), (0.42, 0.36), top of the pool (0.50, 0.40), (0.50, 0.46), west shore (0.42, 0.54), (0.42, 0.70), (0.46, 0.78), bottom (0.50, 0.80), (0.60, 0.84), tower (0.72, 0.80). The east road mirrors it: (0.96, 0.50), (0.90, 0.34), (0.80, 0.24), (0.70, 0.34), (0.76, 0.46), (0.68, 0.54), (0.58, 0.36), (0.50, 0.40), (0.50, 0.46), east shore (0.58, 0.54), (0.58, 0.70), (0.54, 0.78), (0.50, 0.80), then the same points to the tower. Trace what is painted; where the painting differs from these numbers, follow the painting.
+3. riftUv: the west rift's middle. extraRiftsUv: [ [u, v] of the east rift's middle ]. campUv: the last point of both roads (the tide tower's rock). wardenUv: open sand next to the tower's rock, not on a road.
+4. noBuildPolys (each with a label): the cliff and cave around the west rift; the reef rocks around the east rift; the tide tower's rock. Keep them tight. The sand, the shallows, the pool and the island in the middle of the pool stay buildable (Mr. Scott, Dec 11: towers can go on the island). Keep the bottom-left Locks bar corner clear as usual. riverUv: [].
+5. Do not add pads; The Mirror Shoals keeps Free Placement.
+6. In BUILD.md, Mr. Scott's decisions, add: "The Mirror Shoals map (S-168): two roads traced on the painting; they share every point at the top of the Mirror Pool and from the bottom of the pool to the tide tower; the island and the pool are buildable."
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-168: The Mirror Shoals map and two traced roads."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play The Mirror Shoals on Easy. From Wave 1 creatures come out of both rifts, walk on the painted roads, meet at the top of the pool, split down both sides and reach the tide tower.
+3. Towers cannot be placed on either road, the rift rocks or the tower's rock; they can be placed on the sand and on the island in the pool.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+- Overlay the traced roads on the painting; two-road coverage score (tools/power-plan/step8w4l2/mapcand.mts, target 0.9 to 1.1, sketch 0.93), shared road and longest straight.
+
+---
+
+## S-169: The Laser Turret, the Mirror Crab and the Deep Lurker
+
+Status: ready (needs the three banked sprites, docs/ART-LIST-W4.md pieces W4-L2-B, C and D)
+Prewritten code: yes for every rule and number (studio-code/S-169); the sprite paths and the beam's look are AI Studio's
+Goes with: W4-L2 stage 5; brief sections 3 and 4
+
+Why: the World sitting's tower and creatures. The Laser Turret locks a beam on one creature and heats up the longer it holds (the tank melter). The Mirror Crab reflects lasers, so a Laser never aims at one (Mr. Scott, Dec 11) and its intel card says why. The Deep Lurker is the slow, heavy tank. The Balance Lab gets the same skip rule, both creatures' Intel entries and the Laser in its lists.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-169: add the Laser Turret, the Mirror Crab and the Deep Lurker. Do only this task. S-168 must already be built.
+
+Prewritten code: copy it exactly from studio-code/S-169 (read its README.md first): src/data/level1.ts (9 edits), src/game/CanvasBattleEngine.ts (7), src/game/sprites.ts (4), src/balance/sim.ts (3), src/balance/testPlans.ts (2), src/components/BattleHUD.tsx (1), src/data/ellSpanish.ts (1), src/data/intel.ts (1), src/balance/planned/plannedLevels.ts (1). Each FIND appears once. If one does not fit, stop and tell Mr. Scott.
+Leave alone: The Mirror Shoals' map lines from S-168, its words, every earlier level, every other tower's and creature's numbers.
+
+1. Apply the edits.
+2. The sprites edit points laser, mirrorcrab and deeplurker at stand-in pictures (the Harpoon Gun and the Reef Crab). Change only those three paths to the banked files: sprite_laser_turret_<number>.jpg, sprite_mirror_crab_<number>.jpg, sprite_deep_lurker_<number>.jpg.
+3. Yours (looks only, no rule or number changes): the beam is marked "S-169 look: AI Studio may restyle". Keep it a thin bright beam from the lens at the top of the Laser sprite to its target that gets thicker and hotter in color as it heats (it already does: pink, then orange). Move the start point so it leaves the banked sprite's lens.
+4. In BUILD.md, Mr. Scott's decisions, add: "Laser Turret (S-169): beam on one creature, +40% damage each hit on the same creature, up to 7 steps; Focus Laser +65%; Twin Laser opens in World 5. A laser never aims at a creature it cannot hurt (laserCannotHurt: laser resist 1, the Mirror Crab), in the game and the Balance Lab. Mirror Crab: armor 0.35, lasers do nothing. Deep Lurker: 1,100 health, slow resist 0.4, gravity resist 0.8. (Claude and Mr. Scott, Dec 11)"
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-169: Laser Turret, Mirror Crab, Deep Lurker, laser skip rule, Intel and Lab lists, from studio-code/S-169; banked sprites wired."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In The Mirror Shoals the tower bar ends with Laser Turret 140. Its popup shows Twin Laser "Opens in World 5" and Focus Laser 200.
+3. A Laser near the road beams one creature, the beam gets thicker and brighter while it holds, and it never beams a Mirror Crab (it picks the next creature).
+4. The Intel button shows Mirror Crab and Deep Lurker cards in English and Spanish. The Mirror Crab card says a Laser will not aim at it.
+5. Saltglass Shore has no Laser.
+
+CLAUDE TESTS AFTER:
+- Files equal studio-code/S-169 applied (the three sprite paths and the beam look aside); s169_170.test.ts 6 of 6; s169_mirror.py 9 of 9 at both sizes; golden plans unchanged.
+
+---
+
+## S-170: The Mirror Shoals' own waves and draft health
+
+Status: ready
+Prewritten code: yes (studio-code/S-170)
+Goes with: W4-L2 stage 5 (last prompt of the World sitting); brief sections 2, 5 and 7. Sync after this prompt.
+
+Why: the level still plays Saltglass Shore's waves. This sets its own seven waves (both rifts from Wave 1; a Mirror Crab alone at the end of Wave 1 and a Deep Lurker alone at the end of Wave 2) and draft health. Final health comes at stage 6 on the traced roads.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-170: give The Mirror Shoals its own waves and draft health. Do only this task. S-169 must already be built.
+
+Prewritten code: copy studio-code/S-170/level1.ts.edits.txt into src/data/level1.ts exactly (1 edit, placed after the W4_LEVEL2 entry). Read studio-code/S-170/README.md first.
+Leave alone: everything else.
+
+1. Apply the edit.
+2. In BUILD.md, Mr. Scott's decisions, add: "The Mirror Shoals waves and health (S-170): draft numbers, Easy 0.25, Normal 0.33, Hard 0.285, Expert 0.30, start 580; Claude sets final health on the traced roads. Do not change without Claude."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-170: The Mirror Shoals waves (7, labeled, both rifts) and draft health, from studio-code/S-170."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The Mirror Shoals starts with 580 crystals. Wave 1 comes from both rifts and ends with one Mirror Crab; Wave 2 ends with one Deep Lurker.
+3. Sync (end of the World sitting). Then come back to Claude for the stage 6 test.
+
+CLAUDE TESTS AFTER:
+- level1.ts equals studio-code/S-170 applied; waves equal waves_final.json; Lab on the traced roads (4 seeds), 16-seed rule 3, the Golem kill box check (World 4 level 2 of 5), golden plans saved.
+
+---
+
+## S-165: Saltglass Shore's final health
+
+Status: tested (Dec 11, stage 9, Studio c5ed3b8: passed)
 Prewritten code: no (one line, exact text below)
 Goes with: W4-L1 stage 7; Test 83.
 

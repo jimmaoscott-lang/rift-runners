@@ -1,0 +1,524 @@
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index da10299..c844840 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -191,9 +191,9 @@ export function reachRatio(r: number | undefined): number {
+ 
+ // S-144: towers built after the Power Plan locked (Dec 9) keep their planned place and planned numbers in the
+ // Power Plan, so the tower order and every Power Plan number stay as locked. The Flak Cannon is the first,
+-// the Flamethrower the second (S-152), the Harpoon Gun the third (S-163).
++// the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser'
+ );
+ 
+ /**
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 4becc84..07a909b 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -15,6 +15,7 @@ import {
+   FROSTFANG_RULES,
+   HARPOON_RULES,
+   getLevelWaves,
++  laserCannotHurt,
+   HERO_POWER_ORDER,
+   HERO_POWERS,
+   HeroPowerId,
+@@ -2556,12 +2557,15 @@ class HeadlessBattleSim {
+ 
+           if (st.beamRamp) {
+             let target: CreatureRuntime | null = null;
++            // S-169: a laser never aims at a creature it cannot hurt (the Mirror Crab), as in the game.
++            const isLaser = this.getDefenderDef(def.type)?.damageType === 'laser';
+             if (def.beamTargetId) {
+               const existing = this.creatures.find(
+                 (cr) =>
+                   cr.alive &&
+                   this.canTarget(cr) &&
+                   cr.id === def.beamTargetId &&
++                  !(isLaser && laserCannotHurt(cr.cfg)) &&
+                   within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+               );
+               if (existing) target = existing;
+@@ -2572,6 +2576,7 @@ class HeadlessBattleSim {
+                   (cr) =>
+                     cr.alive &&
+                     this.canTarget(cr) &&
++                    !(isLaser && laserCannotHurt(cr.cfg)) &&
+                     within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+                 ),
+                 def.targetMode
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index b2aeb26..ae125f6 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -70,11 +70,13 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   flak: 'b',
+   flame: 'b',
+   harpoon: 'b',
++  laser: 'b',
+ };
+ 
+ // S-163: the Harpoon Gun joins both lists.
+ const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon'];
+-const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'archer'];
++// S-169: the Laser Turret joins the damage list.
++const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'archer'];
+ 
+ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   wisp: [],
+@@ -102,6 +104,8 @@ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   frostwyrm: [],
+   reefcrab: ['acid', 'rail', 'tesla'],
+   gullswarm: ['flak', 'harpoon', 'tesla'],
++  mirrorcrab: ['flame', 'acid', 'tesla'],
++  deeplurker: ['laser', 'tesla', 'rail'],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index eeb5b85..d8bd037 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -1032,7 +1032,7 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index ad40526..47095c3 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1011,6 +1011,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-169 (Claude, Dec 11). New lines for the Spanish teacher review.
++  laser: {
++    nameEs: 'Torreta Láser',
++    descEs: 'Fija un rayo en una criatura. Mientras más tiempo lo sostiene, más fuerte quema. Los Mirror Crabs lo reflejan.',
++    spec: {
++      a: {
++        nameEs: 'Láser Doble',
++        descEs: 'Divide el rayo hacia una segunda criatura.',
++      },
++      b: {
++        nameEs: 'Láser Enfocado',
++        descEs: 'Un rayo más fino que se calienta más rápido.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index dabda35..e9707cd 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -219,6 +219,22 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esDoes: 'Una bandada rápida de gaviotas del rift. Cada gaviota es pequeña, pero llegan muchas.',
+     esBeats: 'El Flak rompe la bandada. El Harpoon Gun ataca primero a los voladores.',
+   },
++  // S-169 (Claude, W4-L2 brief, Mr. Scott Dec 11: the card says why a Laser will not aim at it). New Spanish lines for
++  // the Spanish teacher review.
++  mirrorcrab: {
++    id: 'mirrorcrab',
++    does: 'A sea beast with a shell like a mirror. Lasers bounce off it, so a Laser will not aim at it.',
++    beats: 'Use flame, acid or the Tesla Spire. Acid melts right through the shell.',
++    esDoes: 'Una bestia marina con un caparazón como un espejo. Los láseres rebotan, así que un Laser no le apunta.',
++    esBeats: 'Usa fuego, ácido o la Tesla Spire. El ácido atraviesa el caparazón.',
++  },
++  deeplurker: {
++    id: 'deeplurker',
++    does: 'A huge, slow beast from the deep. Frost and gravity barely slow it down.',
++    beats: 'Lock a Laser on it. The longer the beam holds, the harder it burns.',
++    esDoes: 'Una bestia enorme y lenta de las profundidades. El hielo y la gravedad casi no la frenan.',
++    esBeats: 'Fija un Laser en ella. Mientras más tiempo dura el rayo, más fuerte quema.',
++  },
+ };
+ 
+ export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index a99e4da..7a0053d 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -124,7 +124,8 @@ export type DefenderType =
+   | 'lens'
+   | 'flak'
+   | 'flame'
+-  | 'harpoon';
++  | 'harpoon'
++  | 'laser';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -179,7 +180,9 @@ export type CreatureType =
+   | 'frostwitch'
+   | 'frostwyrm'
+   | 'reefcrab'
+-  | 'gullswarm';
++  | 'gullswarm'
++  | 'mirrorcrab'
++  | 'deeplurker';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -201,6 +204,8 @@ export interface CreatureDef {
+   fireResist?: number;
+   electricResist?: number;
+   arrowResist?: number;
++  // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
++  laserResist?: number;
+   regen?: number;
+   splitsInto?: { type: CreatureType; count: number };
+   // S-152B: Frost Witch. Casts Frost Ward on nearby creatures (FROSTFANG_RULES).
+@@ -1421,6 +1426,42 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-169: Laser Turret (World 4 Level 2). Numbers from the Balance Lab's planned data (Power Plan, locked Dec 9).
++  // It locks a beam on one creature; each hit on the same creature adds beamRamp (up to 7 steps). Laser damage, so
++  // Mirror Crabs take none, and it never aims at them (laserCannotHurt). Twin Laser opens in World 5.
++  // The Balance Lab fights it as a Tesla beam (behavior 'tesla') with laser damage. Do not change without Claude.
++  laser: {
++    id: 'laser',
++    name: 'Laser Turret',
++    shortName: 'Laser',
++    desc: 'Locks a beam on one creature. The longer it holds, the harder it burns. Mirror Crabs reflect it.',
++    kind: 'tower',
++    cost: 140,
++    up: [95, 140],
++    behavior: 'tesla',
++    damageType: 'laser',
++    levels: [
++      { dmg: 10.2, range: 9.0, rate: 1.5, chain: 1, beamRamp: 0.4 },
++      { dmg: 14.7, range: 9.0, rate: 1.5, chain: 1, beamRamp: 0.4 },
++      { dmg: 20.4, range: 9.0, rate: 1.5, chain: 1, beamRamp: 0.4 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Twin Laser',
++        desc: 'Splits the beam onto a second creature.',
++        cost: 200,
++        stats: { dmg: 21.9, range: 9.4, rate: 1.5, chain: 2, chainRange: 4.0, beamRamp: 0.4 },
++      },
++      b: {
++        id: 'b',
++        name: 'Focus Laser',
++        desc: 'A tighter beam that heats up faster.',
++        cost: 200,
++        stats: { dmg: 23.5, range: 9.8, rate: 1.6, chain: 1, beamRamp: 0.65 },
++      },
++    },
++  },
+ };
+ 
+ // S-163 (Claude, W4-L1 brief, Mr. Scott Dec 10): the Harpoon Gun's pin. A Harpoon hit holds a flier (never a boss) in
+@@ -1431,6 +1472,13 @@ export const HARPOON_RULES = {
+   pinCooldown: 4,
+ } as const;
+ 
++// S-169 (Claude, W4-L2 brief, Mr. Scott Dec 11): a laser never aims at a creature it cannot hurt (laserResist 1, the
++// Mirror Crab); it picks another target. The game engine and the Balance Lab both follow this. Do not change without
++// Claude.
++export function laserCannotHurt(c: { laserResist?: number } | undefined): boolean {
++  return (c?.laserResist || 0) >= 1;
++}
++
+ // S-152B (Claude, W3-L6 brief): the Frost Witch's ward and the Frostfang Wyrm's three rules. The game engine and
+ // the Balance Lab both read these, so they agree. Do not change without Claude.
+ export const FROSTFANG_RULES = {
+@@ -1461,6 +1509,7 @@ export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+   flak: 'World 4',
+   flame: 'World 4',
+   harpoon: 'World 5',
++  laser: 'World 5',
+ };
+ 
+ export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+@@ -1484,6 +1533,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'flak',
+   'flame',
+   'harpoon',
++  'laser',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -1800,6 +1850,32 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     size: 1.0,
+     flying: true,
+   },
++  // S-169: World 4 Level 2 creatures, the planned numbers (Power Plan, locked Dec 9). Do not change without Claude.
++  mirrorcrab: {
++    id: 'mirrorcrab',
++    name: 'Mirror Crab',
++    hp: 280,
++    speed: 1.0,
++    anchor: 3,
++    shards: 7,
++    hit: 18,
++    size: 1.2,
++    armor: 0.35,
++    laserResist: 1.0,
++  },
++  deeplurker: {
++    id: 'deeplurker',
++    name: 'Deep Lurker',
++    hp: 1100,
++    speed: 0.55,
++    anchor: 6,
++    shards: 20,
++    hit: 18,
++    size: 1.2,
++    slowResist: 0.4,
++    gravityResist: 0.8,
++    armor: 0.2,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+@@ -6909,11 +6985,72 @@ export const W4_LEVEL2: LevelConfig = {
+   nextLevelId: undefined,
+   vowels: ['igh', 'oa', 'ow', 'ou'],
+   runeRate: 0.28,
++  // S-169: the Laser Turret joins. Chain Harpoon and Twin Laser open in World 5.
++  defenders: [...W4_LEVEL1.defenders, 'laser'],
++  lockedSpecs: { harpoon: 'a', laser: 'a' },
+   realWords: W4_L2_REAL_WORDS,
+   runes: W4_L2_RUNES,
+   cutscenes: W4_L2_CUTSCENES,
+ };
+ 
++// S-170 (Dec 11, 2026, Claude): The Mirror Shoals' own waves and health. DRAFT: set on the brief's sketched roads
++// (2 Lab seeds), between the robot and the Test Plans; Claude sets final health on AI Studio's traced roads at stage 6.
++// Both rifts from Wave 1 (Mr. Scott, Dec 11): every group alternates rifts. New creatures come alone first (a Mirror
++// Crab at the end of Wave 1, a Deep Lurker at the end of Wave 2). Labels are for the Balance Lab.
++// Do not change without Claude.
++W4_LEVEL2.startCrystals = 580;
++W4_LEVEL2.waves = [
++  { hp: 1.12, label: 'intro', groups: [
++      { type: 'reefcrab', count: 4, gap: 2.4, path: 'both' },
++      { type: 'gullswarm', count: 4, gap: 0.6, delay: 4, path: 'both' },
++      { type: 'mirrorcrab', count: 1, gap: 1, delay: 9, path: 'both' },
++  ] },
++  { hp: 1.3, label: 'intro', groups: [
++      { type: 'reefcrab', count: 4, gap: 2.2, path: 'both' },
++      { type: 'mirrorcrab', count: 3, gap: 2.4, delay: 3, path: 'both' },
++      { type: 'galewraith', count: 5, gap: 1.8, delay: 6, path: 'both' },
++      { type: 'deeplurker', count: 1, gap: 1, delay: 11, path: 'both' },
++  ] },
++  { hp: 1.5, label: 'normal', groups: [
++      { type: 'mirrorcrab', count: 5, gap: 2.2, path: 'both' },
++      { type: 'gullswarm', count: 8, gap: 0.5, delay: 3, path: 'both' },
++      { type: 'shellback', count: 3, gap: 2.4, delay: 6, path: 'both' },
++      { type: 'deeplurker', count: 1, gap: 1, delay: 10, path: 'both' },
++  ] },
++  { hp: 1.74, label: 'test', groups: [
++      { type: 'mirrorcrab', count: 6, gap: 2, path: 'both' },
++      { type: 'reefcrab', count: 4, gap: 2, delay: 3, path: 'both' },
++      { type: 'wyvern', count: 4, gap: 1.8, delay: 6, path: 'both' },
++      { type: 'deeplurker', count: 2, gap: 4, delay: 10, path: 'both' },
++      { type: 'rimehound', count: 4, gap: 0.6, delay: 12, path: 'both' },
++  ] },
++  { hp: 2, label: 'normal', groups: [
++      { type: 'mirrorcrab', count: 7, gap: 1.8, path: 'both' },
++      { type: 'gullswarm', count: 10, gap: 0.45, delay: 3, path: 'both' },
++      { type: 'reefcrab', count: 4, gap: 1.8, delay: 6, path: 'both' },
++      { type: 'deeplurker', count: 2, gap: 4, delay: 10, path: 'both' },
++      { type: 'rimehound', count: 6, gap: 0.6, delay: 14, path: 'both' },
++      { type: 'cragtroll', count: 4, gap: 2.2, delay: 8, path: 'both' },
++  ] },
++  { hp: 2.28, label: 'spike', groups: [
++      { type: 'mirrorcrab', count: 8, gap: 1.6, path: 'both' },
++      { type: 'icegargoyle', count: 4, gap: 2, delay: 3, path: 'both' },
++      { type: 'reefcrab', count: 5, gap: 1.7, delay: 6, path: 'both' },
++      { type: 'deeplurker', count: 3, gap: 3.5, delay: 10, path: 'both' },
++      { type: 'cragtroll', count: 3, gap: 2.4, delay: 12, path: 'both' },
++  ] },
++  { hp: 2.55, label: 'spike', groups: [
++      { type: 'mirrorcrab', count: 9, gap: 1.5, path: 'both' },
++      { type: 'gullswarm', count: 12, gap: 0.4, delay: 3, path: 'both' },
++      { type: 'reefcrab', count: 5, gap: 1.6, delay: 6, path: 'both' },
++      { type: 'deeplurker', count: 4, gap: 3, delay: 14, path: 'both' },
++      { type: 'cragtroll', count: 5, gap: 2, delay: 9, path: 'both' },
++  ] },
++];
++W4_LEVEL2.wavesByDifficulty = undefined;
++W4_LEVEL2.countScale = undefined;
++W4_LEVEL2.balance = { easy: 0.25, normal: 0.33, hard: 0.285, expert: 0.3 };
++
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+ W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+   { hp: 1.0, groups: [
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 6b1410a..2b68254 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -15,6 +15,7 @@ import {
+   specOpensLabel,
+   FROSTFANG_RULES,
+   HARPOON_RULES,
++  laserCannotHurt,
+   WaveDef,
+ } from '../data/level1';
+ import { riftSealDue } from '../data/riftSeal';
+@@ -2309,7 +2310,7 @@ export class BattleEngine {
+       armorPierce?: boolean;
+       armorShred?: number;
+       corrode?: number;
+-      damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'true';
++      damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+       isDot?: boolean;
+       source?: WeaponSourceId;
+       sourceDef?: DefenderRuntime;
+@@ -2341,6 +2342,11 @@ export class BattleEngine {
+     } else if (dType === 'gravity') {
+       typeResist = cfg.gravityResist || 0;
+       resistLabel = 'GRAV RESIST';
++    } else if (dType === 'laser') {
++      // S-169: laser resist. A creature lasers cannot hurt takes nothing (lasers never aim at it anyway).
++      typeResist = cfg.laserResist || 0;
++      resistLabel = 'LASER RESIST';
++      if (laserCannotHurt(cfg)) return;
+     }
+ 
+     const ignoresArmor = Boolean(opts?.armorPierce) || dType === 'true' || dType === 'acid';
+@@ -3851,6 +3857,64 @@ export class BattleEngine {
+             }
+           }
+         }
++      } else if (def.type === 'laser') {
++        // S-169 Laser Turret: locks a beam on one creature. Each hit on the same creature adds beamRamp (up to 7
++        // steps); a new target starts cold. Laser damage, never aimed at a creature it cannot hurt (laserCannotHurt,
++        // the Mirror Crab). No armor pierce. The Balance Lab fights the same way (behavior 'tesla', laser damage).
++        def.cd -= dt * rateBoost;
++        if (def.cd <= 0) {
++          const rangePx = (st.range || 9) * this.RANGE_UNIT_PX;
++          const canHit = (cr: CreatureRuntime) =>
++            cr.alive &&
++            this.canTarget(cr) &&
++            !laserCannotHurt(CREATURES[cr.type]) &&
++            Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx;
++          let target: CreatureRuntime | null = null;
++          if (def.beamTargetId) {
++            target = this.creatures.find((cr) => cr.id === def.beamTargetId && canHit(cr)) || null;
++          }
++          if (!target) {
++            target = this.sortTargetsByPriority(this.creatures.filter(canHit), def.targetMode)[0] || null;
++          }
++          if (target) {
++            if (def.beamTargetId === target.id) {
++              def.beamStacks = Math.min(7, (def.beamStacks || 0) + 1);
++            } else {
++              def.beamTargetId = target.id;
++              def.beamStacks = 0;
++            }
++            const stacks = def.beamStacks || 0;
++            const hitDmg = Math.round((st.dmg || 10.2) * (1 + stacks * (st.beamRamp || 0.4)));
++            def.cd = 1 / (st.rate || 1.5);
++            def.recoil = 0.2;
++            def.facingLeft = target.x < def.pad.x;
++            const lensX = def.pad.x;
++            const lensY = def.pad.y - 72;
++            const ty = target.y - (this.isFlying(target) ? 34 : 22);
++            // S-169 look: AI Studio may restyle (the beam: thin and pale when cold, thicker and brighter as it heats)
++            this.lightningArcs.push({
++              points: [
++                { x: lensX, y: lensY },
++                { x: target.x, y: ty },
++              ],
++              color: stacks >= 5 ? '#f97316' : stacks >= 2 ? '#fb7185' : '#fda4af',
++              coreColor: '#fff7ed',
++              width: 1.6 + stacks * 0.55,
++              age: 0,
++              life: 1 / (st.rate || 1.5) + 0.04,
++            });
++            if (stacks >= 3) this.spawnBurst(target.x, ty, '#fdba74', 2 + Math.floor(stacks / 2));
++            this.damageCreature(target, hitDmg, {
++              damageType: 'laser',
++              source: def.type,
++              sourceDef: def,
++            });
++            sound.sfx('zap', 35);
++          } else {
++            def.beamTargetId = null;
++            def.beamStacks = 0;
++          }
++        }
+       } else if (def.type === 'harpoon') {
+         // S-163 Harpoon Gun: one spear (Chain Harpoon: up to 3 in a line). Fliers in range come first, then the
+         // usual target order. A flier takes airBonus times the damage, and a hit pins a flier (not a boss) for
+@@ -5348,7 +5412,7 @@ export class BattleEngine {
+         const targetH =
+           this.buildSel === 'archer' || this.buildSel === 'lens'
+             ? 106
+-            : this.buildSel === 'rail' || this.buildSel === 'harpoon'
++            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+             ? 104
+             : this.buildSel === 'tesla'
+             ? 108
+@@ -5734,7 +5798,7 @@ export class BattleEngine {
+     const targetH =
+       def.type === 'archer' || def.type === 'lens'
+         ? 106
+-        : def.type === 'rail' || def.type === 'harpoon'
++        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+         ? 104
+         : def.type === 'tesla'
+         ? 108
+@@ -6071,6 +6135,10 @@ export class BattleEngine {
+         ? 98
+         : cr.type === 'gullswarm'
+         ? 64
++        : cr.type === 'mirrorcrab'
++        ? 98
++        : cr.type === 'deeplurker'
++        ? 108
+         : 58;
+ 
+     const drawW = sprite
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 1ba1339..412eb86 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -16,6 +16,7 @@ export type SpriteKey =
+   | 'flak'
+   | 'flame'
+   | 'harpoon'
++  | 'laser'
+   | 'thornback'
+   | 'wisp'
+   | 'bramble'
+@@ -41,6 +42,8 @@ export type SpriteKey =
+   | 'frostwyrm'
+   | 'reefcrab'
+   | 'gullswarm'
++  | 'mirrorcrab'
++  | 'deeplurker'
+   | 'warden';
+ 
+ export interface SpriteAsset {
+@@ -96,6 +99,7 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   flak: '/src/assets/images/sprite_flak_cannon_1796658262190.jpg',
+   flame: '/src/assets/images/sprite_flamethrower_1796667916928.jpg',
+   harpoon: '/src/assets/images/sprite_harpoon_gun_1796921119202.jpg',
++  laser: '/src/assets/images/sprite_harpoon_gun_1796921119202.jpg',
+   thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+   wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+   bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',
+@@ -121,6 +125,8 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   frostwyrm: '/src/assets/images/sprite_frostfang_wyrm_boss_1796913510250.jpg',
+   reefcrab: '/src/assets/images/sprite_reef_crab_1796921121809.jpg',
+   gullswarm: '/src/assets/images/sprite_gull_swarm_1796921123206.jpg',
++  mirrorcrab: '/src/assets/images/sprite_reef_crab_1796921121809.jpg',
++  deeplurker: '/src/assets/images/sprite_reef_crab_1796921121809.jpg',
+   warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+ };
+ 

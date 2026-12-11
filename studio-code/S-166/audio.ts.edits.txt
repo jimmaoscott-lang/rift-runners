@@ -1,0 +1,50 @@
+EDITS FOR src/lib/audio.ts  (2 edits)
+Written and tested by Claude on Studio commit c5ed3b8. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 107; inside: export function tileSoundKey() =====
+----- FIND this exact text (it appears once; keep every space) -----
+      return vowelSound || (pat === 'ee' || pat === 'ea' ? 'e_e' : 'a_e');
+    }
+    if (rawTile === 'se' && idx === tiles.length - 1) return 'z';
+    return normalizeTileSound(rawTile);
+  }
+
+----- REPLACE it with this exact text -----
+      return vowelSound || (pat === 'ee' || pat === 'ea' ? 'e_e' : 'a_e');
+    }
+    if (rawTile === 'se' && idx === tiles.length - 1) return 'z';
+    return normalizeTileSound(rawTile);
+  }
+
+  // S-166: igh, oa, ow and ou. The team tile plays its sound (vowelSound: i_e, o_e or ow_cow); a final se tile says s
+  // (house, mouse).
+  if (pat === 'igh' || pat === 'oa' || pat === 'ow' || pat === 'ou') {
+    if (targetIdx !== undefined && idx === targetIdx) {
+      return vowelSound || (pat === 'igh' ? 'i_e' : pat === 'ou' ? 'ow_cow' : 'o_e');
+    }
+    if (rawTile === 'se' && idx === tiles.length - 1) return 's';
+    return normalizeTileSound(rawTile);
+  }
+
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 742; inside: stopSpeaking() {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      o_e: 'oh',
+      u_e: 'you',
+      u_e_oo: 'oo',
+    };
+    return fallbackMap[key] || key;
+  }
+----- REPLACE it with this exact text -----
+      o_e: 'oh',
+      u_e: 'you',
+      u_e_oo: 'oo',
+      ow_cow: 'ow',
+    };
+    return fallbackMap[key] || key;
+  }
+----- END EDIT -----

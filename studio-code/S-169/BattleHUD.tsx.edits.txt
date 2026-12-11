@@ -1,0 +1,24 @@
+EDITS FOR src/components/BattleHUD.tsx  (1 edit)
+Written and tested by Claude on Studio commit c5ed3b8 plus S-166, S-167. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1032; inside: export const BattleHUD: React.FC<BattleHUDProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            </button>
+          </div>
+
+          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon'].includes(snap.selectedDef.type) && (
+            <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+              <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="inline-flex items-center gap-1 text-cyan-200">
+----- REPLACE it with this exact text -----
+            </button>
+          </div>
+
+          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser'].includes(snap.selectedDef.type) && (
+            <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+              <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="inline-flex items-center gap-1 text-cyan-200">
+----- END EDIT -----

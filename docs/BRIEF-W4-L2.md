@@ -2,6 +2,8 @@
 
 Written December 11, 2026 (Claude, Opus). Stage 1 of `docs/LEVEL-WORKFLOW.md`. Studio checked at c5ed3b8 (Saltglass Shore closed). Tools and raw results: `tools/power-plan/step8w4l2/` (README there). Map picture: `docs/W4-L2-map-sketch.png`.
 
+**Stage 2 done (Dec 11):** prompts S-166 to S-170 in `docs/STUDIO-PROMPTS.md`, code in `studio-code/S-166`, `S-167`, `S-169`, `S-170`, art list `docs/ART-LIST-W4.md`.
+
 ## Where the level stands
 
 | Part | State |

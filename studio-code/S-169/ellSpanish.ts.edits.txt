@@ -1,0 +1,37 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit c5ed3b8 plus S-166, S-167. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1011; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-169 (Claude, Dec 11). New lines for the Spanish teacher review.
+  laser: {
+    nameEs: 'Torreta Láser',
+    descEs: 'Fija un rayo en una criatura. Mientras más tiempo lo sostiene, más fuerte quema. Los Mirror Crabs lo reflejan.',
+    spec: {
+      a: {
+        nameEs: 'Láser Doble',
+        descEs: 'Divide el rayo hacia una segunda criatura.',
+      },
+      b: {
+        nameEs: 'Láser Enfocado',
+        descEs: 'Un rayo más fino que se calienta más rápido.',
+      },
+    },
+  },
+};
+
+export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+----- END EDIT -----

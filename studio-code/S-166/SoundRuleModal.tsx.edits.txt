@@ -1,0 +1,49 @@
+EDITS FOR src/components/SoundRuleModal.tsx  (2 edits)
+Written and tested by Claude on Studio commit c5ed3b8. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 34; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    pattern === 'ee' ||
+    pattern === 'ea' ||
+    pattern === 'ai' ||
+    pattern === 'ay';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+  const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+  const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+----- REPLACE it with this exact text -----
+    pattern === 'ee' ||
+    pattern === 'ea' ||
+    pattern === 'ai' ||
+    pattern === 'ay' ||
+    pattern === 'igh' ||
+    pattern === 'oa' ||
+    pattern === 'ow' ||
+    pattern === 'ou';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+  const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+  const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 44; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? vowelSound === 'o_e'
+        ? { letter: 'o', show: '/ō/', sound: 'o_e', word: 'old' }
+        : { letter: 'i', show: '/ī/', sound: 'i_e', word: 'kind' }
+      : null;
+  const patternDisplay = longClosedRow ? longClosedRow.letter : rule.shortLabel || pattern;
+  const rowShow = longClosedRow ? longClosedRow.show : rule.show;
+----- REPLACE it with this exact text -----
+      ? vowelSound === 'o_e'
+        ? { letter: 'o', show: '/ō/', sound: 'o_e', word: 'old' }
+        : { letter: 'i', show: '/ī/', sound: 'i_e', word: 'kind' }
+      : pattern === 'ow'
+      ? vowelSound === 'ow_cow'
+        ? { letter: 'ow', show: '/ow/', sound: 'ow_cow', word: 'down' }
+        : { letter: 'ow', show: '/ō/', sound: 'o_e', word: 'snow' }
+      : null;
+  const patternDisplay = longClosedRow ? longClosedRow.letter : rule.shortLabel || pattern;
+  const rowShow = longClosedRow ? longClosedRow.show : rule.show;
+----- END EDIT -----

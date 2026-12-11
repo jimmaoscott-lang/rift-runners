@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 11, 2026: W4-L2 The Mirror Shoals prewrite (stage 2) and the W4-L2 art list
+
+Run by Mr. Scott. Studio repo only read (c5ed3b8; all code written on a scratch copy). Opus.
+- S-166 (studio-code/S-166): vowel teams igh, oa, ow, ou (rule cards, speech, tile sounds, sound cards, voice checks, lock colors, Spanish tips) and W4-L2 with 59 words and 22 runes from `tools/studio-tests/w4l2_list.py` (0 flags; IPA in `docs/drafts/w4l2-word-ipa.json`). Each word carries vowelSound; ow words say o_e (8) or ow_cow (7); a final se says s. New sound key ow_cow. Mic fixtures (all four sets) score identically before and after. One tap choice changed (tet sounded like a blocked word; now tat).
+- S-167 (studio-code/S-167): 48 battle orders (`tools/battle-orders/w4l2_orders.py`, 0 flags; boat's other choices now ship and dock). Clip list: 197 word clips, 12 order clips, snd:ow_cow, 4 rule clips.
+- S-168: AI Studio paints and traces the map (no prewritten code). Pool and island buildable (Mr. Scott).
+- S-169 (studio-code/S-169): Laser Turret, Mirror Crab, Deep Lurker at the planned numbers; shared `laserCannotHurt()` in level1.ts used by the engine and the Lab; beam drawn in code (pink to orange, thicker per step). Intel card body says "sea beast" like the Reef Crab card. Sprites point at stand-ins in the edit file; AI Studio swaps in the banked art.
+- S-170 (studio-code/S-170): waves_final.json, start 580, draft health 0.25 / 0.33 / 0.285 / 0.30.
+- Tests: lint and build pass with all five; s166 7/7, s167 4/4, s169_170 6/6; skip rule 1,270 vs 577 laser damage in one battle (`tools/studio-tests/w4l2/skip_check.sh`); browser `s169_mirror.py` 9 of 9 at 1366 x 768 and 1093 x 614 (Laser in the bar, beam on the Reef Crab only and heats up, Intel cards, console clean); golden plans 0 moved on the W4-L1, W3-L4/W3-L6 and W3-L5 sets (the old 8eddb92 set moves only on W3-L5, retuned since).
+- Lab on the real code with the brief's sketched map: Easy 1.73 (73% random wins), Normal 1.39 (52), Hard 0.81 (9), Expert 0.49 (5); brief 1.69 (72), 1.45 (46), 0.97 (12), 0.69 (4). The gap on Hard and Expert is the word list rolling differently (with the brief's word file: Hard 0.95, Expert 0.58). Numbers for the tower and creatures are identical. Draft until the traced roads.
+- `docs/ART-LIST-W4.md` written: W4-L2 map painting (layout from the brief), Laser Turret, Mirror Crab, Deep Lurker, with art requests and checks.
+- Tools: `tools/studio-tests/w4l2/` (patch scripts, `mkedits_all.py`, `skip_check.sh`), `tools/studio-tests/s169_mirror.py`.
+
+---
+
 ## December 11, 2026: W4-L2 The Mirror Shoals brief (stage 1)
 
 Run by Mr. Scott. Studio repo only read (c5ed3b8; scratch copy only). Opus.

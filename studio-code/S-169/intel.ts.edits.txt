@@ -1,0 +1,38 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit c5ed3b8 plus S-166, S-167. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 219; inside: export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    esDoes: 'Una bandada rápida de gaviotas del rift. Cada gaviota es pequeña, pero llegan muchas.',
+    esBeats: 'El Flak rompe la bandada. El Harpoon Gun ataca primero a los voladores.',
+  },
+};
+
+export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+----- REPLACE it with this exact text -----
+    esDoes: 'Una bandada rápida de gaviotas del rift. Cada gaviota es pequeña, pero llegan muchas.',
+    esBeats: 'El Flak rompe la bandada. El Harpoon Gun ataca primero a los voladores.',
+  },
+  // S-169 (Claude, W4-L2 brief, Mr. Scott Dec 11: the card says why a Laser will not aim at it). New Spanish lines for
+  // the Spanish teacher review.
+  mirrorcrab: {
+    id: 'mirrorcrab',
+    does: 'A sea beast with a shell like a mirror. Lasers bounce off it, so a Laser will not aim at it.',
+    beats: 'Use flame, acid or the Tesla Spire. Acid melts right through the shell.',
+    esDoes: 'Una bestia marina con un caparazón como un espejo. Los láseres rebotan, así que un Laser no le apunta.',
+    esBeats: 'Usa fuego, ácido o la Tesla Spire. El ácido atraviesa el caparazón.',
+  },
+  deeplurker: {
+    id: 'deeplurker',
+    does: 'A huge, slow beast from the deep. Frost and gravity barely slow it down.',
+    beats: 'Lock a Laser on it. The longer the beam holds, the harder it burns.',
+    esDoes: 'Una bestia enorme y lenta de las profundidades. El hielo y la gravedad casi no la frenan.',
+    esBeats: 'Fija un Laser en ella. Mientras más tiempo dura el rayo, más fuerte quema.',
+  },
+};
+
+export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+----- END EDIT -----

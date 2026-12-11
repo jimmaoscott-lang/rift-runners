@@ -1,0 +1,198 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (7 edits)
+Written and tested by Claude on Studio commit c5ed3b8 plus S-166, S-167. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 7 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 7 (near line 15) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  specOpensLabel,
+  FROSTFANG_RULES,
+  HARPOON_RULES,
+  WaveDef,
+} from '../data/level1';
+import { riftSealDue } from '../data/riftSeal';
+----- REPLACE it with this exact text -----
+  specOpensLabel,
+  FROSTFANG_RULES,
+  HARPOON_RULES,
+  laserCannotHurt,
+  WaveDef,
+} from '../data/level1';
+import { riftSealDue } from '../data/riftSeal';
+----- END EDIT -----
+
+===== EDIT 2 of 7 (near line 2309; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      armorPierce?: boolean;
+      armorShred?: number;
+      corrode?: number;
+      damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'true';
+      isDot?: boolean;
+      source?: WeaponSourceId;
+      sourceDef?: DefenderRuntime;
+----- REPLACE it with this exact text -----
+      armorPierce?: boolean;
+      armorShred?: number;
+      corrode?: number;
+      damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+      isDot?: boolean;
+      source?: WeaponSourceId;
+      sourceDef?: DefenderRuntime;
+----- END EDIT -----
+
+===== EDIT 3 of 7 (near line 2341; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    } else if (dType === 'gravity') {
+      typeResist = cfg.gravityResist || 0;
+      resistLabel = 'GRAV RESIST';
+    }
+
+    const ignoresArmor = Boolean(opts?.armorPierce) || dType === 'true' || dType === 'acid';
+----- REPLACE it with this exact text -----
+    } else if (dType === 'gravity') {
+      typeResist = cfg.gravityResist || 0;
+      resistLabel = 'GRAV RESIST';
+    } else if (dType === 'laser') {
+      // S-169: laser resist. A creature lasers cannot hurt takes nothing (lasers never aim at it anyway).
+      typeResist = cfg.laserResist || 0;
+      resistLabel = 'LASER RESIST';
+      if (laserCannotHurt(cfg)) return;
+    }
+
+    const ignoresArmor = Boolean(opts?.armorPierce) || dType === 'true' || dType === 'acid';
+----- END EDIT -----
+
+===== EDIT 4 of 7 (near line 3851; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            }
+          }
+        }
+      } else if (def.type === 'harpoon') {
+        // S-163 Harpoon Gun: one spear (Chain Harpoon: up to 3 in a line). Fliers in range come first, then the
+        // usual target order. A flier takes airBonus times the damage, and a hit pins a flier (not a boss) for
+----- REPLACE it with this exact text -----
+            }
+          }
+        }
+      } else if (def.type === 'laser') {
+        // S-169 Laser Turret: locks a beam on one creature. Each hit on the same creature adds beamRamp (up to 7
+        // steps); a new target starts cold. Laser damage, never aimed at a creature it cannot hurt (laserCannotHurt,
+        // the Mirror Crab). No armor pierce. The Balance Lab fights the same way (behavior 'tesla', laser damage).
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 9) * this.RANGE_UNIT_PX;
+          const canHit = (cr: CreatureRuntime) =>
+            cr.alive &&
+            this.canTarget(cr) &&
+            !laserCannotHurt(CREATURES[cr.type]) &&
+            Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx;
+          let target: CreatureRuntime | null = null;
+          if (def.beamTargetId) {
+            target = this.creatures.find((cr) => cr.id === def.beamTargetId && canHit(cr)) || null;
+          }
+          if (!target) {
+            target = this.sortTargetsByPriority(this.creatures.filter(canHit), def.targetMode)[0] || null;
+          }
+          if (target) {
+            if (def.beamTargetId === target.id) {
+              def.beamStacks = Math.min(7, (def.beamStacks || 0) + 1);
+            } else {
+              def.beamTargetId = target.id;
+              def.beamStacks = 0;
+            }
+            const stacks = def.beamStacks || 0;
+            const hitDmg = Math.round((st.dmg || 10.2) * (1 + stacks * (st.beamRamp || 0.4)));
+            def.cd = 1 / (st.rate || 1.5);
+            def.recoil = 0.2;
+            def.facingLeft = target.x < def.pad.x;
+            const lensX = def.pad.x;
+            const lensY = def.pad.y - 72;
+            const ty = target.y - (this.isFlying(target) ? 34 : 22);
+            // S-169 look: AI Studio may restyle (the beam: thin and pale when cold, thicker and brighter as it heats)
+            this.lightningArcs.push({
+              points: [
+                { x: lensX, y: lensY },
+                { x: target.x, y: ty },
+              ],
+              color: stacks >= 5 ? '#f97316' : stacks >= 2 ? '#fb7185' : '#fda4af',
+              coreColor: '#fff7ed',
+              width: 1.6 + stacks * 0.55,
+              age: 0,
+              life: 1 / (st.rate || 1.5) + 0.04,
+            });
+            if (stacks >= 3) this.spawnBurst(target.x, ty, '#fdba74', 2 + Math.floor(stacks / 2));
+            this.damageCreature(target, hitDmg, {
+              damageType: 'laser',
+              source: def.type,
+              sourceDef: def,
+            });
+            sound.sfx('zap', 35);
+          } else {
+            def.beamTargetId = null;
+            def.beamStacks = 0;
+          }
+        }
+      } else if (def.type === 'harpoon') {
+        // S-163 Harpoon Gun: one spear (Chain Harpoon: up to 3 in a line). Fliers in range come first, then the
+        // usual target order. A flier takes airBonus times the damage, and a hit pins a flier (not a boss) for
+----- END EDIT -----
+
+===== EDIT 5 of 7 (near line 5348; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        const targetH =
+          this.buildSel === 'archer' || this.buildSel === 'lens'
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon'
+            ? 104
+            : this.buildSel === 'tesla'
+            ? 108
+----- REPLACE it with this exact text -----
+        const targetH =
+          this.buildSel === 'archer' || this.buildSel === 'lens'
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+            ? 104
+            : this.buildSel === 'tesla'
+            ? 108
+----- END EDIT -----
+
+===== EDIT 6 of 7 (near line 5734; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const targetH =
+      def.type === 'archer' || def.type === 'lens'
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon'
+        ? 104
+        : def.type === 'tesla'
+        ? 108
+----- REPLACE it with this exact text -----
+    const targetH =
+      def.type === 'archer' || def.type === 'lens'
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+        ? 104
+        : def.type === 'tesla'
+        ? 108
+----- END EDIT -----
+
+===== EDIT 7 of 7 (near line 6071; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 98
+        : cr.type === 'gullswarm'
+        ? 64
+        : 58;
+
+    const drawW = sprite
+----- REPLACE it with this exact text -----
+        ? 98
+        : cr.type === 'gullswarm'
+        ? 64
+        : cr.type === 'mirrorcrab'
+        ? 98
+        : cr.type === 'deeplurker'
+        ? 108
+        : 58;
+
+    const drawW = sprite
+----- END EDIT -----

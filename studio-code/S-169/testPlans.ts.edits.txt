@@ -1,0 +1,53 @@
+EDITS FOR src/balance/testPlans.ts  (2 edits)
+Written and tested by Claude on Studio commit c5ed3b8 plus S-166, S-167. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 70; inside: const SPEC: Record<DefenderType, 'a' | 'b'> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  flak: 'b',
+  flame: 'b',
+  harpoon: 'b',
+};
+
+// S-163: the Harpoon Gun joins both lists.
+const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon'];
+const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'archer'];
+
+const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+  wisp: [],
+----- REPLACE it with this exact text -----
+  flak: 'b',
+  flame: 'b',
+  harpoon: 'b',
+  laser: 'b',
+};
+
+// S-163: the Harpoon Gun joins both lists.
+const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon'];
+// S-169: the Laser Turret joins the damage list.
+const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'archer'];
+
+const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+  wisp: [],
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 102; inside: const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  frostwyrm: [],
+  reefcrab: ['acid', 'rail', 'tesla'],
+  gullswarm: ['flak', 'harpoon', 'tesla'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- REPLACE it with this exact text -----
+  frostwyrm: [],
+  reefcrab: ['acid', 'rail', 'tesla'],
+  gullswarm: ['flak', 'harpoon', 'tesla'],
+  mirrorcrab: ['flame', 'acid', 'tesla'],
+  deeplurker: ['laser', 'tesla', 'rail'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- END EDIT -----

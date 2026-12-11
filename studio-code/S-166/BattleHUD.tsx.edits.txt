@@ -1,0 +1,26 @@
+EDITS FOR src/components/BattleHUD.tsx  (1 edit)
+Written and tested by Claude on Studio commit c5ed3b8. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 144; inside: const VOWEL_LOCK_STYLES: Record<string, { icon: string; filled: string; btn: str) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  ea: LOCK_STYLE_PALETTE[1],
+  ai: LOCK_STYLE_PALETTE[3],
+  ay: LOCK_STYLE_PALETTE[4],
+};
+
+function getLockStyle(pattern: PatternKey, index: number) {
+----- REPLACE it with this exact text -----
+  ea: LOCK_STYLE_PALETTE[1],
+  ai: LOCK_STYLE_PALETTE[3],
+  ay: LOCK_STYLE_PALETTE[4],
+  igh: LOCK_STYLE_PALETTE[1],
+  oa: LOCK_STYLE_PALETTE[2],
+  ow: LOCK_STYLE_PALETTE[3],
+  ou: LOCK_STYLE_PALETTE[4],
+};
+
+function getLockStyle(pattern: PatternKey, index: number) {
+----- END EDIT -----
