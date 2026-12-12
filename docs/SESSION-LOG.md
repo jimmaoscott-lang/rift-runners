@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: S-180 rewritten with ready-made sounds
+
+Studio repo only read (f3daa41). Opus.
+- AI Studio's cleanup: nothing had changed (sprite, manifest, BUILD.md and SESSION-LOG match f3daa41; .tmp_s180 deleted).
+- Mr. Scott's picks: a1 (at), o2 (odd), ae2 (ate), oe2 (oat).
+- `tools/vowel-pick/append.py` made bare MP3 frames (no ID3, no Xing) for the four picks and the exact manifest values. Appending them leaves the old audio identical, sample for sample, in ffmpeg and Chromium; each new span has sound inside and silence around it; Studio check:audio 207 before and after, none of the four. S-180 rewritten: check SHA-256, append bytes, set four values. No recording, no decoding. Files and checks in studio-code/S-180.
+
+---
+
 ## December 12, 2026: S-180 stuck; vowel sound pick page
 
 Studio repo only read (f3daa41). Opus.

@@ -1,0 +1,28 @@
+{
+ "oldSize": 14276781,
+ "oldSha256": "c72630aaed55b69a28c60fd39434d868c6f67082b3171b6758a6e84f31dcb5c3",
+ "newSize": 14292909,
+ "newSha256": "eca636cbf34b97876e1d892f81da582816a1e1874eae9ae74a153bed9d77ecfb",
+ "frames": [
+  {
+   "file": "1-snd_a.frames.mp3",
+   "size": 4032,
+   "sha256": "1931cde3e1ff8213a91af21c3a8c338e7523cbc67cfc751fdbbdb16c6ebea6e7"
+  },
+  {
+   "file": "2-snd_o.frames.mp3",
+   "size": 4608,
+   "sha256": "16c6656b44c72687225798eaba4ad5a82a89295f7fa260c7313be04bd2eb849b"
+  },
+  {
+   "file": "3-snd_a_e.frames.mp3",
+   "size": 3648,
+   "sha256": "e73dc944fd593da1b8958603c811550d4e9eed0946bdf8528a5facef00aaf675"
+  },
+  {
+   "file": "4-snd_o_e.frames.mp3",
+   "size": 3840,
+   "sha256": "7e52bd873ca7f354e3cc44e1cd46bbe8bc3278a5c0edd88b7493728343638ea3"
+  }
+ ]
+}

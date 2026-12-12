@@ -56,48 +56,44 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-180: Re-record four sung vowel sounds (short a, short o, long a, long o)
+## S-180: Add four spoken vowel sounds (ready-made; no recording)
 
-Status: stopped (AI Studio got stuck twice, Dec 12; nothing synced). Replaced: Claude cut spoken candidates from words already in the game (studio-code/S-180); Mr. Scott picks on vowel-sound-pick.html, then Claude rewrites this prompt. Do not run the text below.
-Prewritten code: none needed (audio only)
-Goes with: Mr. Scott's learning card check, Dec 12 ("it sounds like the sound is being sung"); Claude's measurements on Studio ae16243 (SESSION-LOG, Dec 12)
+Status: ready
+Prewritten code: yes, audio frames (studio-code/S-180)
+Goes with: Mr. Scott's learning card check, Dec 12 ("it sounds like the sound is being sung"); his picks on vowel-sound-pick.html; Test 89 problem 1. Replaces the first S-180, which got stuck twice (stopped, nothing synced).
 
-Why: these four sound clips are held on one flat note, so they sound sung. Each holds a single pitch for 0.44 to 0.60 seconds (under 1.3 semitones of movement; spoken vowels in the game fall 5 to 10). Short o sits at 262 Hz, far above the voice's speaking pitch (about 160 to 230 Hz). The sound tiles play these clips every time a student hears a word sound by sound, so a sung sound teaches a sound that is not in the word. A short vowel should also be short: a held short a starts to sound like a different vowel. Claude's call (reading instruction): short vowels clipped, about a quarter second; long vowels say the letter's name, spoken.
+Why: snd:a, snd:o, snd:a_e and snd:o_e are held on one note, so they sound sung, and they play in every sound-by-sound blend. Claude cut the vowel out of words the game already says in the same voice (at, odd, ate, oat); Mr. Scott picked these four by ear. AI Studio only appends four small ready-made files and changes four manifest values. Nothing to record or measure.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-180: re-record 4 sound clips in public/assets/audio/words/sprite.mp3. Audio only. Do only this task. S-178 and S-179 must already be built and synced.
+Task S-180 (new version): add four ready-made vowel sounds to the word sound pack. Audio files only. Do only this task. Do not record, re-encode, trim, measure or decode any audio. Ignore the earlier S-180 text.
 
-Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section only), docs/SESSION-LOG.md.
-Leave alone: everything in src/, scripts/, every other word, choice, rune, order and sound clip (do not move or re-record them), the "es" Spanish audio, public/assets/audio/ui/, word lists and levels. Keep the same key names (snd:a, snd:o, snd:a_e, snd:o_e) and point them at the new takes; append the new takes to the end of the sprite so no other clip moves.
+Files to change: public/assets/audio/words/sprite.mp3 (append bytes), public/assets/audio/words/manifest.json (4 values in "en"), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other manifest value, the "es" section, public/assets/audio/ui/, levels and word lists.
 
-The four clips today are held on one flat note, so they sound sung. Record each again in Leda's voice, American English, as one short SPOKEN sound: normal speaking pitch (the same pitch as her rule lines), the pitch falling a little at the end the way a spoken word does. Never held, never sung, nothing added before or after it (no "uh" after, no consonant).
-1. snd:a: short a, /æ/, the vowel in "at", "apple" and "map". Sound length 0.20 to 0.30 seconds.
-2. snd:o: short o, /ɑ/, the vowel in "on", "hot" and "top". Sound length 0.20 to 0.30 seconds. It must not sound like the o in "go" or the aw in "saw".
-3. snd:a_e: long a, /eɪ/, the name of the letter A, the vowel in "ape" and "cake". Sound length 0.35 to 0.50 seconds.
-4. snd:o_e: long o, /oʊ/, the name of the letter O, the vowel in "open" and "home". Sound length 0.35 to 0.50 seconds.
+The files are in studio-code/S-180 in the jimmaoscott-lang/rift-runners repo (main branch). Read its README.md first.
 
-If the voice holds or sings the bare sound, record the word "at", "on", "ape" or "oak" in a normal speaking voice and cut out only the vowel, ending before the consonant starts, with a 10 ms fade at each end. That is how the pure blend sounds were made.
-
-Clean them the same way as the other sound clips: the sound starts within 0.03 seconds and rises from quiet (never cut in the middle of the sound), 0.12 seconds of quiet after it ends, peak at -3 dB.
-
-Before packing, listen back to each take (or have the model write down what it hears and whether the pitch moves). If one is held, sung, too long or the wrong vowel, record it again. In your reply, say how you checked each one.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; the Sound Rule card; speech checking; Spanish clips; save data. The sprite file must stay under 15 MB.
-
-Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-180: re-recorded snd:a, snd:o, snd:a_e and snd:o_e spoken, not sung (Mr. Scott's learning card check)" with the check:audio output.
+1. Check the starting file: public/assets/audio/words/sprite.mp3 must be 14,276,781 bytes with SHA-256 c72630aaed55b69a28c60fd39434d868c6f67082b3171b6758a6e84f31dcb5c3. If not, stop and tell Mr. Scott.
+2. Get the four frame files: 1-snd_a.frames.mp3, 2-snd_o.frames.mp3, 3-snd_a_e.frames.mp3, 4-snd_o_e.frames.mp3. Each one's size and SHA-256 are in check.json; check them. If you can only read text, decode the matching .b64.txt file (base64) instead, then check the size and SHA-256.
+3. Append the four files' bytes to the end of sprite.mp3, in order 1, 2, 3, 4 (a plain byte append, like `cat`). Do not change any byte that is already in the file.
+4. Check the result: sprite.mp3 must now be 14,292,909 bytes with SHA-256 eca636cbf34b97876e1d892f81da582816a1e1874eae9ae74a153bed9d77ecfb. If not, put the original file back and stop.
+5. In manifest.json "en", set exactly these four values (they replace the old ones; nothing else changes):
+   "snd:a": [1784.607, 0.335]
+   "snd:o": [1785.107, 0.405]
+   "snd:a_e": [1785.687, 0.285]
+   "snd:o_e": [1786.137, 0.305]
+6. In BUILD.md section 5 add: "S-180 (Dec 12): snd:a, snd:o, snd:a_e and snd:o_e are spoken vowels cut from the game's own at, odd, ate and oat clips (Mr. Scott's picks), appended as ready-made frames from studio-code/S-180. Sound clips are spoken, never held on one note."
+7. Run npm run check:audio, npm run lint and npm run build. check:audio should show 207 problem clips, the same older clips as before; none of the four keys. Add a docs/SESSION-LOG.md entry: "S-180: appended four spoken vowel sounds (snd:a, snd:o, snd:a_e, snd:o_e) from studio-code/S-180; sprite 14,292,909 bytes, SHA-256 checked."
 ```
 
 Done when (Mr. Scott checks):
-1. Lint and build pass; check:audio shows 0 problem clips.
+1. AI Studio reports both SHA-256 checks matched; lint and build pass.
 2. Sync now.
-3. Learning card check (Ctrl + Shift + R): press the play button on "a /ă/ at" and "o /ŏ/ on" (short vowel box), "a_e" in the silent e box, and "ow /ō/ snow". Each sound is spoken and short, with no sung note.
-4. In a World 1 battle, miss a word on purpose: the card's sound-by-sound blend sounds natural.
+3. In a World 1 battle, miss a short a or short o word on purpose: the sound-by-sound blend says a short, spoken vowel, with no sung note. In a World 3 or 4 battle, do the same with a long a or long o word.
 
 CLAUDE TESTS AFTER:
-- `tools/rule-card-check/clip_check.py` on snd:a, snd:o, snd:a_e, snd:o_e: pitch span 3 semitones or more, median pitch 150 to 240 Hz, sound 0.20 to 0.30 s (short) and 0.35 to 0.50 s (long), no cut start or cut end, lead under 0.06 s.
-- Every other words manifest entry unchanged (same start and length); listening page and learning card page rebuilt; the four show under Changed only.
+- sprite.mp3 SHA-256 equals check.json newSha256; the four manifest values equal manifest-lines.json; every other manifest value unchanged; `tools/rule-card-check/clip_check.py` on the four keys matches the README.
 
 ---
 
