@@ -154,3 +154,9 @@ These are first guesses. Exact health comes from the repaired robot on 8 seeds, 
 - **Whether the Dec 11 to 12 Mirror Shoals play was before or after the deep water closed.** If before, it needs one more play.
 - **Selling, rebuilding and learning across attempts.** People do these and the robot does not.
 - Most numbers here use 4 Lab seeds. Treat a gap under 10 points of winning plans, or under 0.15 of mix score, as noise.
+
+## 6. Play results since this review (Mr. Scott, December 12)
+
+- **The Furnace Core, Normal, health 0.323:** about 8 plays, no win. Read at 78% right the first time (stronger than the robot's Normal reader at 60%). Reached the final wave once. The second boss (The Iron Warden) ends most runs. His call: a little too difficult.
+- What this means: finding C is confirmed by play. The target for Normal is a win on try 1 or 2, so this cell is well outside it.
+- Next step for Claude: lower Furnace Core Normal to about 0.27 (repaired robot: winning plans 56%, best plan 95 / 92) and have him replay it once. If the second boss is still the wall, look at that boss wave before cutting health further. Furnace Core Easy likely needs the matching move (about 0.15); play it first.
