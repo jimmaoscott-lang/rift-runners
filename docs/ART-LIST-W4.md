@@ -31,6 +31,16 @@ Add one line to docs/SESSION-LOG.md: "Art bank: added <file names> (not wired in
 - **Towers:** a wooden or stone barrel base with brass and iron bands and one purple rift gem, then one main part on top in its own color. The Harpoon Gun is a sea-salvage launcher with a coiled rope.
 - **Effects are drawn by code.** The laser beam (thin, pink to orange as it heats, thicker with each step) is already written in S-169. Nothing to bank for it.
 
+## World 4 style lock for maps (Mr. Scott, Dec 12; paste into every map request)
+
+Mr. Scott, Dec 12: the Siren Reef map came out "a little too cartoon style, it has drifted that way a couple of times." Saltglass Shore (`map_w4_l1_saltglass_shore_1796921158440.jpg`) is the reference look. Claude's read of the drift on Siren Reef: flat single-color fills, coral drawn as neat geometric shapes that look like stickers (the diamond islands; our own layout words asked for "diamond-shaped", and AI Studio drew literal diamonds), candy pink, and big empty flat sand. Every map request from now on ends with this block, word for word:
+
+```
+Style lock: match the look of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg. A detailed hand-inked illustration with real texture everywhere: sand grain and ripples, darker wet sand near water, layered and cracked rock, foam lines, scattered pebbles, shells and seaweed across the whole map. Natural, slightly muted colors. Every shape is irregular and organic: rocks, coral, pools and islands have rough natural edges and are never neat geometric shapes (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. The road shapes must still follow the positions given exactly.
+```
+
+When Claude writes a map layout, it names shapes by what they are (a coral reef, a rock shelf, a tide pool) and never as a geometric figure.
+
 ---
 
 ## Level 2: The Mirror Shoals
@@ -165,6 +175,19 @@ Make a game sprite of a Siren, a sea creature for a teen fantasy tower defense g
 Make a game sprite of a Tide Runner, a fast sea creature for a teen fantasy tower defense game, in the same style as the Reef Crab sprite (src/assets/images/sprite_reef_crab_1796921121809.jpg). A low, thin, streamlined creature, part eel and part lizard, mid-stride on four short legs, with a long whipping tail, swept-back fins, smooth wet skin in sea green and slate, a pale stripe down its side and a faint purple glow in the eyes. Built for speed, not heavy. Not cute, no blood. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_tide_runner_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
+### [ ] W4-L3-A2. Map: Siren Reef repaint (optional, look only)
+
+- **Why:** Mr. Scott, Dec 12: the Siren Reef painting is too cartoon. A repaint in the style lock, with the roads in exactly the same places. Optional; do it in spare AI Studio time. S-185 wires it in.
+- **Spec:** `src/assets/images/map_w4_l3_siren_reef_<number>.jpg` (a new number), 1400 x 782 JPG, under 300 KB.
+- **Check it:** put it next to the old painting: the rift mouths, the four crossings, the meeting point and the bell buoy sit in the same places; coral looks like natural reef, not diamonds; the bottom-left corner is plain sand or water; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Siren Reef in a teen fantasy tower defense game. This replaces src/assets/images/map_w4_l3_siren_reef_1797046380961.jpg: keep every road, rift, crossing and the bell buoy in exactly the same place as in that picture (use it as the layout reference), and change only the look. Scene: a coral reef at low tide, warm sand channels winding through rough natural coral reef in muted rose, ochre and sea green, a few tide pools, dark wet rocks and seaweed. The sea cave in the west reef wall with its two purple swirling rift mouths, the two sand channels that zigzag and cross four times on the middle line as plain X crossings, the low coral reef patches between the crossings (natural reef clumps, not diamonds), the shared channel to the old coral-crusted bell buoy with a cyan light on a round rock. Both channels the same width and look as Saltglass Shore's road: cream with a thin darker edge. Keep the bottom-left corner (28% of the width, 18% of the height) free of road, rift and buoy. No text, no creatures, no towers.
+Style lock: match the look of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg. A detailed hand-inked illustration with real texture everywhere: sand grain and ripples, darker wet sand near water, layered and cracked rock, foam lines, scattered pebbles, shells and seaweed across the whole map. Natural, slightly muted colors. Every shape is irregular and organic: rocks, coral, pools and islands have rough natural edges and are never neat geometric shapes (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w4_l3_siren_reef_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
 ### Effects (drawn in code, nothing to bank)
 
 The Mortar shell (a dark round shell on a high arc, a gray splash ring where it lands) and the Siren's heal (a soft teal ring, healed creatures flash teal, no sound) are already written in S-183.
@@ -173,4 +196,4 @@ The Mortar shell (a dark round shell on a high arc, a gray splash ring where it 
 
 ## Later World 4 levels
 
-Added at each level's stage 2 (W4-L4, W4-L5).
+Added at each level's stage 2 (W4-L4, W4-L5). Every map request ends with the style lock above. W4-L4 Barnacle Wreck's pieces are listed in `docs/BRIEF-W4-L4.md` section 10 until its stage 2.

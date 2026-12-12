@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: Siren Reef closed; W4-L4 Barnacle Wreck brief (stage 1)
+
+Studio repo only read (19b5501, no change since Test 91). Opus.
+- Stage 9, Siren Reef: Mr. Scott's play check, "the play was good"; the map art was a little too cartoon, a drift seen before. Health stays as drafted; golden plans were saved in Test 91. No mic words or kill box result reported.
+- Art: compared the three World 4 maps. Siren Reef drifted to flat fills, sticker-like geometric coral (our layout said "diamond-shaped"), candy pink and empty flat sand. Wrote a World 4 style lock for every map request (docs/ART-LIST-W4.md), added it to the AI Studio decisions, an optional Siren Reef repaint (W4-L3-A2) and S-185 to wire it (look only, also removes an unused Mirror Shoals copy).
+- Mr. Scott asked about the invisible creatures: Mist Stalkers last came in Stormspire Keep; Pirate Wraiths (camo fliers) come at the World 4 boss. The brief proposes Mist Stalkers in Barnacle Wreck (question 1).
+- W4-L4 brief (docs/BRIEF-W4-L4.md): 239 map sketches; chosen an early-merge fold road past a wreck (coverage 0.90, two strong areas, shared 86%). Poison Fog carried Hard at the planned numbers (gap 30); Brute armor, Brute regrowth, fewer Brutes and a separate-roads map did not fix it; Fog damage x0.7 passes (no Fog 73 against control 67; no Flamethrower 97; no Mortar 90; Expert best plans all win). Draft health Easy 0.16, Normal 0.21, Hard 0.28, Expert 0.285. Golem trap wins Expert 8 of 8 (question 3).
+- Words: rune praid swapped for praif (sounds like prayed); soip, thoik, boist moved to twew, smue, strue (the ew and ue locks had 2 runes); 0 flags. docs/WORD-PLAN.md and docs/word-plan.json changed by hand. Speech: both oo sounds accepted, long or short o a miss; ew and ue accept oo or yoo; new key ew_yoo (few, cue, hue).
+- Order bank of 48 (docs/W4-L4-ORDERS.md), 0 flags, 14 new clips. Tools: tools/power-plan/step8w4l4/. STATUS news from Dec 11 moved to docs/archive/STATUS-news-2026-12-11.md.
+
+---
+
 ## December 12, 2026: Siren Reef World sitting tested (Test 91)
 
 Studio repo only read (19b5501). Sonnet.

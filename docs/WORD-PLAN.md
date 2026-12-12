@@ -200,7 +200,7 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 - **Map:** Stand-in: Crucible Bastion (w2-l4)
 - **Locks:** oo (moon and book), ew, ue
 - **Taught, no lock:** ea says short e (head)
-- **Rune share 0.32.** At least 49 reads: needs 47 real words and 22 runes. Pool: 60 real words, 24 runes.
+- **Rune share 0.32.** At least 49 reads: needs 47 real words and 22 runes. Pool: 60 real words, 24 runes (brief, Dec 12: praid swapped, three oi review runes moved to ew and ue, see `docs/BRIEF-W4-L4.md` section 9).
 - oo with both sounds (moon, book; vowelSound 'oo_book'), ew and ue. The second sound of ea (head) as review with no lock: try the other sound.
 
 | Pattern | Real words |
@@ -210,7 +210,7 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 | ue | true, due, blue, clue, glue, cue, hue |
 | review: ea says short e (head) | head [ea_short], bread [ea_short], spread [ea_short], thread [ea_short], breath [ea_short], health [ea_short], wealth [ea_short], sweat [ea_short], meant [ea_short], threat [ea_short], deaf [ea_short], dread [ea_short] |
 
-Runes: ew: snew; ue: frue; oo (moon and book): hoosh, groob, glooch, smoon, cloof, croob, troof; oa: snoak, thoab, stoab, boach; ai: thaid, glaim, paif, praid; oi: thoist, soip, gloik, thoik, doip, boist, gloin
+Runes: ew: snew, twew; ue: frue, smue, strue; oo (moon and book): hoosh, groob, glooch, smoon, cloof, croob, troof; oa: snoak, thoab, stoab, boach; ai: thaid, glaim, paif, praif; oi: thoist, gloik, doip, gloin
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 
@@ -569,7 +569,7 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 - **Map:** Stand-in: Crucible Bastion (w2-l4)
 - **Locks:** -tion and -sion, -ture, -able and -ible, roots (port, struct, ject, rupt, spect, dict, tract, form, graph)
 - **Taught, no lock:** ph says f
-- **Rune share 0.32.** At least 49 reads: needs 47 real words and 22 runes. Pool: 60 real words, 24 runes.
+- **Rune share 0.32.** At least 49 reads: needs 47 real words and 22 runes. Pool: 60 real words, 24 runes (brief, Dec 12: praid swapped, three oi review runes moved to ew and ue, see `docs/BRIEF-W4-L4.md` section 9).
 - -tion, -sion, -ture, -able and -ible, and roots (port, struct, ject, rupt, spect, dict, tract, form) with their common prefixes. ph says f (photo, graph) with no lock.
 
 | Pattern | Real words |

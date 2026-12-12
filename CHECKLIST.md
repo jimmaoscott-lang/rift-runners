@@ -214,9 +214,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude (Opus, stage 2, World, Dec 12): art list (docs/ART-LIST-W4.md, Level 3), S-182 map trace, S-183 Tide Mortar, healer rule, Siren, Tide Runner (studio-code/S-183), S-184 waves and draft health (studio-code/S-184); unit 6 of 6, browser 10 of 10 at both sizes, golden plans 0 moved
     - [x] Mr. Scott (stage 5, World): banked the four W4-L3 pictures, ran S-182, S-183, S-184, synced (Studio 2ad4266, 19b5501)
     - [x] Claude (stage 6, Dec 12, Test 91): all three passed; traced roads score 0.87; final health stays Easy 0.24, Normal 0.32, Hard 0.285, Expert 0.285; rule 3 passes; kill box (World 4 level 3 of 5) wins Easy 8, Normal 8, Hard 6, Expert 4 of 8 (the Mortar joins it; without it 8, 8, 4, 0); golden plans saved, 0 moved. No Build C needed
-    - [ ] Mr. Scott (stage 8, Play): Siren Reef on Normal and Expert, 10 words on the mic (oi, oy, aw, au, kn, wr), your kill box with Mortars on Expert, three lines back
-    - [ ] Claude (stage 9): close W4-L3 after the play check
-    - [ ] Claude (Opus, stage 1): W4-L4 brief (stays one level ahead)
+    - [x] Mr. Scott (stage 8, Play, Dec 12): "the play was good"; the map art was a little too cartoon (drifted that way before). No mic words or kill box result reported
+    - [x] Claude (stage 9, Dec 12): W4-L3 Siren Reef closed. Health stays Easy 0.24, Normal 0.32, Hard 0.285, Expert 0.285 (golden plans saved in Test 91). World 4 map style lock written (docs/ART-LIST-W4.md, AI-STUDIO.md decisions)
+    - [ ] Optional, spare AI Studio time: bank the Siren Reef repaint (docs/ART-LIST-W4.md, W4-L3-A2), then run S-185 and sync; Claude checks the roads on the new picture
+    - [x] W4-L4 Barnacle Wreck brief (Opus, stage 1, Dec 12, docs/BRIEF-W4-L4.md): early-merge fold road past a wreck (coverage 0.90, roads 1,950 px, shared 86%, two strong areas), Poison Fog (damage x0.7: at the planned numbers it carried Hard, gap 30), Barnacle Brute, Jelly Drifter, Mist Stalkers back (question 1), one Jelly Drifter alone first, draft health Easy 0.16, Normal 0.21, Hard 0.28, Expert 0.285, rule 3 passes (Hard 6 seeds), Golem trap wins Expert 8 of 8 (question 3), words 0 flags (four runes swapped), order bank of 48 (0 flags, 14 new clips). Tools tools/power-plan/step8w4l4/
+    - [ ] Mr. Scott: answer the three W4-L4 questions (Mist Stalkers, fog look, Golem trap on Expert) in one message
+    - [ ] Claude (stage 2): W4-L4 prewrite (Words sitting first) and the W4-L4 art list with the style lock
     - [ ] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11)
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/

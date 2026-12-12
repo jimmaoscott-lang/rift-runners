@@ -23,6 +23,43 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-185: Siren Reef's repainted map (optional, look only)
+
+Status: ready (optional; run only after the W4-L3-A2 repaint is banked)
+Prewritten code: no (two path lines; look only)
+Goes with: W4-L3 closed Dec 12; Mr. Scott's play check ("the art of the map was a little too cartoon style"). docs/ART-LIST-W4.md, W4-L3-A2 and the World 4 style lock. Run on its own and sync.
+
+Why: Siren Reef's painting drifted cartoon. The repaint keeps the roads where they are, so only the picture changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-185: show the repainted Siren Reef map. Do only this task. The new painting src/assets/images/map_w4_l3_siren_reef_<new number>.jpg must already be in the project (banked from docs/ART-LIST-W4.md, item W4-L3-A2, in the jimmaoscott-lang/rift-runners repo).
+
+Files to change: src/data/level1.ts (W4_LEVEL3's backdropImage line only), src/game/sprites.ts (the 'w4-l3' MAP_URLS line only), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: W4_LEVEL3's roads, rifts, Anchor, no-build areas and everything else in it; every other level; src/balance/; the battle engine; speech checking, voice fits, Spanish supports and save data.
+
+1. Point both lines at the new painting: backdropImage in W4_LEVEL3 and the 'w4-l3' line in MAP_URLS. Do not move or retrace any road point.
+2. Delete two pictures nothing uses after step 1: src/assets/images/map_w4_l3_siren_reef_1797046380961.jpg (the old Siren Reef painting) and src/assets/images/map_w4_l2_mirror_shoals_1797046230593.jpg (an unused copy; The Mirror Shoals uses map_w4_l2_mirror_shoals_1796956548755.jpg, keep that one). Search src first; if anything still uses either file, do not delete it and tell me.
+3. Add to the "Mr. Scott's decisions" section of BUILD.md: "World 4 map style lock (Dec 12): every new map matches Saltglass Shore's detailed hand-inked look: real texture, natural muted colors, irregular natural shapes, thin ink lines. Never cartoon, sticker-like, geometric or candy-colored. The exact text is in docs/ART-LIST-W4.md in the director repo."
+4. Run npm run lint and npm run build. Add one line to docs/SESSION-LOG.md: "S-185: Siren Reef repaint wired in; old Siren Reef picture and unused Mirror Shoals copy removed."
+
+Done when:
+- Siren Reef shows the new painting, and both roads still sit on the painted channels from the rifts to the bell buoy.
+- No road point in W4_LEVEL3 changed.
+- The two old files are gone and nothing in src points at them.
+- BUILD.md has the style lock line.
+- npm run lint and npm run build pass.
+- Sync now.
+```
+
+CLAUDE TESTS AFTER:
+- Diff: only the two path lines, the two deleted pictures, the new picture, BUILD.md and the session log.
+- Overlay the traced roads on the new painting at both screen sizes; the roads must sit on the painted channels (tools/studio-tests/overlay.py).
+- The new painting against the style lock (texture, no geometric coral, muted colors), under 300 KB.
+
+---
+
 ## S-182: Siren Reef gets its own map (the braided reef, two rifts, the bell buoy)
 
 Status: tested (Test 91, Studio 19b5501)

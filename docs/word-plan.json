@@ -9360,6 +9360,20 @@
      "targetTileIdx": 1
     },
     {
+     "w": "twew",
+     "kind": "rune",
+     "pattern": "ew",
+     "keys": [
+      "blend2",
+      "ew"
+     ],
+     "tiles": [
+      "tw",
+      "ew"
+     ],
+     "targetTileIdx": 1
+    },
+    {
      "w": "frue",
      "kind": "rune",
      "pattern": "ue",
@@ -9369,6 +9383,34 @@
      ],
      "tiles": [
       "fr",
+      "ue"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "smue",
+     "kind": "rune",
+     "pattern": "ue",
+     "keys": [
+      "blend2",
+      "ue"
+     ],
+     "tiles": [
+      "sm",
+      "ue"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "strue",
+     "kind": "rune",
+     "pattern": "ue",
+     "keys": [
+      "blend3",
+      "ue"
+     ],
+     "tiles": [
+      "str",
       "ue"
      ],
      "targetTileIdx": 1
@@ -9385,6 +9427,97 @@
       "h",
       "oo",
       "sh"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "groob",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "gr",
+      "oo"
+     ],
+     "tiles": [
+      "gr",
+      "oo",
+      "b"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "glooch",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "blend2",
+      "ch",
+      "oo"
+     ],
+     "tiles": [
+      "gl",
+      "oo",
+      "ch"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "smoon",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "blend2",
+      "oo"
+     ],
+     "tiles": [
+      "sm",
+      "oo",
+      "n"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "cloof",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "cl",
+      "oo"
+     ],
+     "tiles": [
+      "cl",
+      "oo",
+      "f"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "croob",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "blend2",
+      "oo"
+     ],
+     "tiles": [
+      "cr",
+      "oo",
+      "b"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "troof",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "blend2",
+      "oo"
+     ],
+     "tiles": [
+      "tr",
+      "oo",
+      "f"
      ],
      "targetTileIdx": 1
     },
@@ -9438,21 +9571,6 @@
      "review": true
     },
     {
-     "w": "soip",
-     "kind": "rune",
-     "pattern": "oi",
-     "keys": [
-      "oi"
-     ],
-     "tiles": [
-      "s",
-      "oi",
-      "p"
-     ],
-     "targetTileIdx": 1,
-     "review": true
-    },
-    {
      "w": "gloik",
      "kind": "rune",
      "pattern": "oi",
@@ -9467,53 +9585,6 @@
      ],
      "targetTileIdx": 1,
      "review": true
-    },
-    {
-     "w": "groob",
-     "kind": "rune",
-     "pattern": "oo",
-     "keys": [
-      "gr",
-      "oo"
-     ],
-     "tiles": [
-      "gr",
-      "oo",
-      "b"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "thoik",
-     "kind": "rune",
-     "pattern": "oi",
-     "keys": [
-      "oi",
-      "th"
-     ],
-     "tiles": [
-      "th",
-      "oi",
-      "k"
-     ],
-     "targetTileIdx": 1,
-     "review": true
-    },
-    {
-     "w": "glooch",
-     "kind": "rune",
-     "pattern": "oo",
-     "keys": [
-      "blend2",
-      "ch",
-      "oo"
-     ],
-     "tiles": [
-      "gl",
-      "oo",
-      "ch"
-     ],
-     "targetTileIdx": 1
     },
     {
      "w": "thoab",
@@ -9578,37 +9649,6 @@
      "review": true
     },
     {
-     "w": "praid",
-     "kind": "rune",
-     "pattern": "ai",
-     "keys": [
-      "ai",
-      "blend2"
-     ],
-     "tiles": [
-      "pr",
-      "ai",
-      "d"
-     ],
-     "targetTileIdx": 1,
-     "review": true
-    },
-    {
-     "w": "smoon",
-     "kind": "rune",
-     "pattern": "oo",
-     "keys": [
-      "blend2",
-      "oo"
-     ],
-     "tiles": [
-      "sm",
-      "oo",
-      "n"
-     ],
-     "targetTileIdx": 1
-    },
-    {
      "w": "stoab",
      "kind": "rune",
      "pattern": "oa",
@@ -9623,37 +9663,6 @@
      ],
      "targetTileIdx": 1,
      "review": true
-    },
-    {
-     "w": "boist",
-     "kind": "rune",
-     "pattern": "oi",
-     "keys": [
-      "oi",
-      "st"
-     ],
-     "tiles": [
-      "b",
-      "oi",
-      "st"
-     ],
-     "targetTileIdx": 1,
-     "review": true
-    },
-    {
-     "w": "cloof",
-     "kind": "rune",
-     "pattern": "oo",
-     "keys": [
-      "cl",
-      "oo"
-     ],
-     "tiles": [
-      "cl",
-      "oo",
-      "f"
-     ],
-     "targetTileIdx": 1
     },
     {
      "w": "gloin",
@@ -9672,36 +9681,6 @@
      "review": true
     },
     {
-     "w": "croob",
-     "kind": "rune",
-     "pattern": "oo",
-     "keys": [
-      "blend2",
-      "oo"
-     ],
-     "tiles": [
-      "cr",
-      "oo",
-      "b"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "troof",
-     "kind": "rune",
-     "pattern": "oo",
-     "keys": [
-      "blend2",
-      "oo"
-     ],
-     "tiles": [
-      "tr",
-      "oo",
-      "f"
-     ],
-     "targetTileIdx": 1
-    },
-    {
      "w": "boach",
      "kind": "rune",
      "pattern": "oa",
@@ -9713,6 +9692,22 @@
       "b",
       "oa",
       "ch"
+     ],
+     "targetTileIdx": 1,
+     "review": true
+    },
+    {
+     "w": "praif",
+     "kind": "rune",
+     "pattern": "ai",
+     "keys": [
+      "ai",
+      "blend2"
+     ],
+     "tiles": [
+      "pr",
+      "ai",
+      "f"
      ],
      "targetTileIdx": 1,
      "review": true

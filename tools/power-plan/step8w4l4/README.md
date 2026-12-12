@@ -1,0 +1,11 @@
+# W4-L4 Barnacle Wreck brief tools (December 12, 2026, Opus)
+
+Scratch copy of the Studio at 19b5501 in `/home/claude/tests/scratch` (`node_modules` linked from `/home/claude/tests/studio`). Lab only; nothing here is game code. The Lab already runs the planned Poison Fog (a trail tower with the Spike Pit's behavior and acid damage: stops regrowth, takes armor off).
+
+Files:
+- `setup.mts`: builds a scratch `LEVELS['w4-l4']` from the real Siren Reef plus the planned Poison Fog, Barnacle Brute and Jelly Drifter, the W4-L4 pool from `docs/word-plan.json`, the map (`map.json`, env `MAP`) and a wave file. Env `EXCLUDE`, `FOG_JSON`, `BRUTE_JSON`, `JELLY_JSON`. **Every draft number used `FOG_JSON=$(cat fog70.json)`** (Fog damage x0.7). `fog75.json`, `fog60.json`: other tries.
+- `mapcand.mts FILE.json INDEX`, `runc.sh FILE.json`: the two-road coverage score and strong areas, as in step8w4l3. `mkmaps.py` (F1 wrap the wreck, F4 rifts north and south, F6 spiral to a central Anchor), `mkmaps2.py` (F7 one crossing), `mkmaps3.py` (F8 early merge, V folds), `mkmaps4.py` (F9 early merge, flat-bottomed folds), `mkmaps5.py` (F9 wider), `m6.json` (F9 best moved right). Chosen: `m6` `V_sh0.06_short`, saved as `map.json`. `map_f4.json`: the separate-roads map used in the rule 3 tries. `draw.py OUT.png` draws `docs/W4-L4-map-sketch.png`.
+- `score.mts LEVEL DIFF BAL [WAVES]`: the mix score (`CLOSE=1` closest call, `LEAK=1` most-leaked creature). `tp.mts WAVES`: the Lab's Test Plans.
+- `mkwaves.py OUT`: planned waves with `path: 'both'` and labels (`waves_v1.json`). `mkwaves2.py`: `waves_v2.json` (1 Jelly Drifter alone in Wave 2) and `waves_v3.json` (v2 plus Mist Stalkers). `mkwaves3.py`: `waves_v4.json` (fewer Brutes; a rule 3 try, not used). `waves_draft.json`: v3 plus the draft health (Easy 0.16, Normal 0.21, Hard 0.28, Expert 0.285).
+- `hpshare.py WAVES`: wave health and flier share.
+- `results/`: `m1.out` to `m6.out` (map scores), `v2pp_*` (planned waves at Power Plan health, full Fog), `v3_*` (health tries, full Fog), `f70/` (health tries and the no-Stalker comparison with Fog x0.7), `r3/` (rule 3 tries), `r3d/` (rule 3 at the draft), `tp_draft.json` (Test Plans at the draft, Fog x0.7).

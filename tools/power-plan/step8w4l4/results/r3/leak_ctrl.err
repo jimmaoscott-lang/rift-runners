@@ -1,0 +1,4 @@
+closest [0.932,0.931,0.922,0.89,0.911,0.907,0.9,0.919,0.907] good [0.36,0.383,0.378,0.536,0.446,0.609,0.622,0.556,1]
+leak {} {"type":"deeplurker","name":"Deep Lurker","count":2,"anchorDmg":12}
+closest [0.841,0.863,0.87,0.841,0.86,0.892,0.871,0.917] good [0.802,0.815,0.832,0.932,0.911,0.981,0.998,0.998]
+leak {} {"type":"jellydrifter","name":"Jelly Drifter","count":25,"anchorDmg":50}

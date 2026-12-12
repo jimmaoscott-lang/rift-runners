@@ -1,0 +1,1 @@
+{"levels":[{"dps":23.9,"radius":3,"armorShred":3},{"dps":34.4,"radius":3,"armorShred":3},{"dps":47.7,"radius":3,"armorShred":3}],"spec":{"a":{"id":"a","name":"Dense Fog","desc":"Dense Fog","cost":175,"stats":{"dps":53.7,"radius":3.8,"armorShred":3}},"b":{"id":"b","name":"Corrosive Fog","desc":"Corrosive Fog","cost":175,"stats":{"dps":75.5,"radius":3,"armorShred":5}}}}
