@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 12, 2026 (S-191 prewritten): the four maps from Mr. Scott's placement check are retraced (S-191, ready to run). Then S-192 (health). S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 12, 2026 (Test 94: S-191 and S-188B passed on Studio db7252d; S-191 prewritten earlier): the four maps from Mr. Scott's placement check are retraced (S-191, ready to run). Then S-192 (health). S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -35,9 +35,9 @@ Updated December 12, 2026 (S-191 prewritten): the four maps from Mr. Scott's pla
 - Older news: `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 ## Do next
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
-1. **Mr. Scott:** run S-188B (two re-recorded sounds), sync; tap around the Dec 12 spots on the live site (S-191 is in).
+1. **Mr. Scott:** tap around the five Dec 12 spots on the live site (S-191 and S-188B are in and tested).
 2. **Mr. Scott, optional:** sync the shop work (fewer than 150 files and 15 MB per sync).
-3. **Claude (Sonnet), next session:** test S-191, rerun the Lab after side (76 cells), write S-192 (health); decide W4-L2.
+3. **Claude (Sonnet), next session:** rerun the Lab after side (76 cells) on Studio db7252d, write S-192 (health); decide W4-L2.
 4. **Claude (Opus), after S-192:** the W4-L4 World prompts on the fixed code (its map gets a ground map traced with the World batch).
 5. **Mr. Scott, later:** at the Barnacle Wreck play check, try the Golem trap on Expert.
 6. **Mr. Scott, optional, spare AI Studio time:** bank the Siren Reef repaint (docs/ART-LIST-W4.md, W4-L3-A2), run S-185, sync. (Its ground map would need retracing; tell Claude before running it.)

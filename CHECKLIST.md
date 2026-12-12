@@ -223,13 +223,14 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott (stage 3): ran S-186, S-187, S-188 and synced (Studio 6bd9bff, da28daf). Still to do in spare AI Studio time: bank the four W4-L4 pieces (docs/ART-LIST-W4.md, Level 4)
     - [x] Claude (Test 92, Dec 12): S-186 to S-188 passed; listening page (226 changed) and learning card page rebuilt
     - [x] Mr. Scott (stage 4): listening page done Dec 12: twow and wole wrong
-    - [ ] Mr. Scott: run S-188B (re-record twow and wole), sync; Claude checks only those two clips moved
+    - [x] Mr. Scott: run S-188B (re-record twow and wole), sync; Claude checks only those two clips moved (Test 94: passed; Mr. Scott's ear: no wrong sounds)
     - [ ] **Tower placement fix (Mr. Scott, Dec 12), after the S-188 sync and before the W4-L4 World prompts:** docs/PLACEMENT-FIX-PLAN.md
       - [x] Claude (Opus, Dec 12, Test 92): audit of all 20 maps (placement-check.html); S-189 (one ground rule, Basic Training, W1, W2) and S-190 (W3, W4, old colour test removed) prewritten in studio-code/ and tested (game equals the Python rule, Lab spots all legal)
       - [x] Mr. Scott: run S-189, then S-190, then sync (Studio 68420c7); placement check on the live site (Dec 12: W2-L3, W2-L5, W1-L4, W3-L1, W3-L4 notes)
       - [x] Claude (Test 93): S-189 and S-190 passed; Lab run on the new ground, 76 cells, saved in tools/placement/retune/ (health not shipped: ground fixes first)
       - [x] Claude (Opus, Dec 12): prewrite S-191, retraced ground for W2-L3 (rift ledge, Anchor rock), W1-L4 (strip by the ruin wall), W3-L1 (inside the bends, top grass; check the traced road), W3-L4 (ledge up to the cliff foot); pictures for Mr. Scott (studio-code/S-191, placement-check.html S-191 section; 84 of 84, game equals rule)
-      - [ ] Mr. Scott: run S-191, sync (done Dec 12, Studio f293026), tap around the five spots from Dec 12
+      - [x] Mr. Scott: run S-191, sync (done Dec 12, Studio f293026; Claude's Test 94 passed)
+      - [ ] Mr. Scott: tap around the five spots from Dec 12 on the live site
       - [ ] Claude: rerun the Lab after side (before side saved), write S-192 health retune; decide W4-L2 (health cut or reopen shallows)
       - [ ] Mr. Scott: run S-192, sync
       - [ ] Later (World 2 revisit): retrace W2-L5's road so it stops crossing the rune pads (Test 92 problem 3)

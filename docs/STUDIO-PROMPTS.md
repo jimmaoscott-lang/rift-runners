@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-188B: Re-record two wrong sounds (twow, wole)
 
-Status: ready
+Status: tested (Test 94, Studio db7252d; Mr. Scott listened, both words pass)
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's listening check of Barnacle Wreck, Dec 12 (stage 4, Studio da28daf). Audio only; runs any time. Sync after it.
 
@@ -66,7 +66,7 @@ CLAUDE TESTS AFTER:
 
 ## S-191: Retrace the tower ground on four maps (W2-L3, W1-L4, W3-L1, W3-L4)
 
-Status: built (synced Dec 12, Studio f293026; Claude checked buildGround.ts and level1.ts equal studio-code byte for byte; full test next session)
+Status: tested (Test 94, Studio f293026)
 Prewritten code: yes (studio-code/S-191)
 Goes with: Test 93 problem 1 (Mr. Scott's Dec 12 placement check); docs/PLACEMENT-FIX-PLAN.md. Sync after it. S-192 (health) comes after Claude's Lab run on this ground.
 

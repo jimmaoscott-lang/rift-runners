@@ -4,6 +4,30 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 94: S-191 and S-188B synced (Studio db7252d, December 12, 2026)
+
+Two Studio commits on top of 68420c7: f293026 (S-191) and db7252d (S-188B). Lint and build pass. Result: **both prompts passed. No problem ranked 1 or 2.** Headless Chrome cannot hear and has no real mic.
+
+| Check | Result |
+|---|---|
+| S-191 code | `buildGround.ts` equals studio-code/S-191 byte for byte. `level1.ts` differs from 68420c7 in exactly two lines, the W3-L1 Fortress wall and right Cliff drop outlines, as the edits file says. BUILD.md and SESSION-LOG.md have their lines. |
+| Unit test | s189.test.mts with MASKS: **84 of 84 checks pass** (83 in the file plus the shared Siren Reef line; every ground map decodes to Claude's tracing). 798 Lab robot spots, 0 rejected by the Python rule (`spot_check.py`). |
+| Game equals rule | `engine_grid.py` on W1-L4 (308 spots), W2-L3 (306), W3-L1 (693), W3-L4 (520), plus W1-L1, W2-L5: 0 differences. W3-L6: the known one rounding point. |
+| Both screen sizes | `s191_smoke.py`: the four maps open at 1366 x 768 and 1093 x 614, same spot counts at both, no errors apart from the speech worker (unreachable from here). |
+| Pictures looked at | Green dots on each map: W2-L3 has spots on the ledge below the rift and on the stone flats; W3-L1 has the top grass strip and the right cliff-edge grass; W3-L4 has the ledge above the top road; W1-L4 has spots by the ruin wall flagstones and the ring and loop dirt. None on road, lava, wall or cliff face. |
+| S-188B | Only `twow` and `wole` moved in the "en" manifest (appended at 2013.9 s and 2014.8 s); every other clip and all 16 Spanish clips are unchanged. Both pass the audio check (no flags; the other 207 flagged clips are the old ones, same count before and after). Rough vowel measurement: `wole` glides like the long-o words (toal, troe); `twow` is noisier but leans long o. **Mr. Scott listened and no wrong sounds are marked, so both pass.** |
+
+**Ranked problems:**
+1. Rank 3: W1-L4's right loop beside the stone arch has only a few spots (about 10). Open ground there is small. Fine unless Mr. Scott's tap check says otherwise.
+2. Rank 3: still open from Test 93: health on the new ground (28 cells got harder, 11 easier) and W4-L2's lost easy ground. The Lab after side must rerun on f293026's ground, then S-192 sets health.
+3. Rank 4: W2-L5 pads on the trail (Mr. Scott chose to leave it).
+
+**Not tested here:** the sound by ear beyond Mr. Scott's pass, the real mic, finger dragging on a Chromebook.
+
+**By hand (Mr. Scott):** tap the five Dec 12 spots on the live site (Ironrift ledge by the rift, Sunless Ruins wall strip, Dawnbreak top and right edge, Mistveil ledge). Tell Claude any spot still refused.
+
+---
+
 ## Test 93: S-189 and S-190 synced; Lab on the new ground; Mr. Scott's placement check (Studio 68420c7, December 12, 2026)
 
 One Studio commit on top of da28daf: 68420c7 (S-189 and S-190 together). Lint and build pass. Result: **both prompts passed.** The Lab health retune is measured but **not shipped**, because Mr. Scott's placement check found ground to fix on four maps first. Headless Chrome cannot hear and has no real mic.

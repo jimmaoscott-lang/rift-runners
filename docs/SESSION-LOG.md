@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: Test 94 (S-191, S-188B)
+
+Sonnet. Studio read at db7252d. Both prompts passed: S-191 code equals studio-code, 84 of 84 mask checks, 798 Lab spots legal, game equals rule, four maps look right with spot dots; S-188B moved only twow and wole, and Mr. Scott's listening found no wrong sounds. Wrote Test 94. Next: Lab after side on 76 cells, then S-192 health.
+
+---
+
 ## December 12, 2026: skin shop design page
 
 Opus, run at the same time as the S-189 to S-191 session (new file only until Mr. Scott's OK). Studio read at 68420c7.
