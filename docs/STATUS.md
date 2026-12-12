@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 12, 2026 (Test 94: S-191 and S-188B passed on Studio db7252d; S-191 prewritten earlier): the four maps from Mr. Scott's placement check are retraced (S-191, ready to run). Then S-192 (health). S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 12, 2026 (Test 94: S-191 and S-188B passed on Studio db7252d): the four maps are retraced and synced. The Lab ran on that ground and S-192 (health on the final ground) is written, ready to run. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 12, 2026 (Test 94: S-191 and S-188B passed on Studio db7252d; S
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 12 (S-192 prewritten, Sonnet): Lab after side on Studio db7252d, all 76 cells: 37 hold, 39 move. Biggest cuts: W4-L2 Easy 0.25 to 0.114 and Normal 0.33 to 0.218 (the closed deep water took away its easy wins; Claude keeps the water closed and cuts health), W2-L5 down 20 to 28%, W2-L3 Easy and Normal down 14 to 27%, W4-L3 Easy 0.24 to 0.174, W1-L5 Easy 0.435 to 0.316. Up: W3-L4 Easy, Normal, Hard (6 to 13%). Tested on a scratch copy: all 76 numbers read back right, lint and build pass, edits apply cleanly. studio-code/S-192, prompt S-192 ready. Numbers: tools/placement/retune/.
 - Dec 12 (stage 4, Barnacle Wreck listening): Mr. Scott marked two wrong: twow and wole (made-up tap choices; both need long o). S-188B re-records them. S-191 synced (Studio f293026); its two files equal studio-code. Mr. Scott asked about syncing the shop before the S-191 test: fine (see the session log).
 - Dec 12 (S-191 prewritten, Opus): retraced ground for W2-L3 (ledge below the rift; one row of rock by the Anchor, the rest there is lava), W1-L4 (low wall cut follows the stones; grass island in the right loop open; 26 spots that stood on the wall closed), W3-L1 (top grass strip and right cliff top open; two old AI Studio outlines pulled back) and W3-L4 (ledge above the top road open). Spots: 289 to 306, 294 to 308, 616 to 693, 510 to 520. Tests on 68420c7 plus S-191: lint and build, s189.test 84 of 84, 798 Lab spots legal, game equals rule on all four, both screen sizes. Pictures: placement-check.html, S-191 section. Not changed: road lines that run off the painted road on W1-L4 and W3-L1 (creature paths; a balance change).
 - Dec 12 (Test 93, Opus): S-189 and S-190 passed on Studio 68420c7 (code equals studio-code; 83 of 83; all 803 Lab spots legal; game equals the rule on 18 of 20 maps, one rounding point on the other two; same at both screen sizes). Lab on the new ground, 76 cells: 37 hold, 28 harder, 11 easier; W2-L5, W4-L2 and W4-L3 moved most; numbers saved in tools/placement/retune/, not shipped. Mr. Scott's placement check: W2-L3 (beside the rift, by the Anchor), W1-L4 (strip by the ruin wall says too close to trail), W3-L1 (hardly anywhere to build), W3-L4 (ledge across the road refused) need retracing; W2-L5 pads on the trail stay (his call). Plan: S-191 retraced ground, then S-192 health on the final ground.
@@ -37,8 +38,8 @@ Updated December 12, 2026 (Test 94: S-191 and S-188B passed on Studio db7252d; S
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott:** tap around the five Dec 12 spots on the live site (S-191 and S-188B are in and tested).
 2. **Mr. Scott, optional:** sync the shop work (fewer than 150 files and 15 MB per sync).
-3. **Claude (Sonnet), next session:** rerun the Lab after side (76 cells) on Studio db7252d, write S-192 (health); decide W4-L2.
-4. **Claude (Opus), after S-192:** the W4-L4 World prompts on the fixed code (its map gets a ground map traced with the World batch).
+3. **Mr. Scott:** run S-192 in AI Studio and sync (16 lines, health only). Then play The Furnace Core on Normal and The Mirror Shoals on Easy when convenient.
+4. **Claude (Sonnet tests S-192; Opus then writes):** the W4-L4 World prompts on the fixed code (its map gets a ground map traced with the World batch).
 5. **Mr. Scott, later:** at the Barnacle Wreck play check, try the Golem trap on Expert.
 6. **Mr. Scott, optional, spare AI Studio time:** bank the Siren Reef repaint (docs/ART-LIST-W4.md, W4-L3-A2), run S-185, sync. (Its ground map would need retracing; tell Claude before running it.)
 7. **Mr. Scott, when convenient:** on the learning card page re-check boxes that say "Re-recorded since you marked it"; listen to the Saltglass Shore section of the listening page; send the Spanish teacher the Spanish review link. Also on the to-do: the music prompt.

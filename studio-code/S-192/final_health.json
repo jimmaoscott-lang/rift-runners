@@ -1,0 +1,116 @@
+{
+ "w1-l1": {
+  "easy": 0.507,
+  "normal": 0.966,
+  "hard": 0.773,
+  "expert": 1.05
+ },
+ "w1-l2": {
+  "easy": 0.6,
+  "normal": 0.694,
+  "hard": 0.67,
+  "expert": 0.9
+ },
+ "w1-l3": {
+  "easy": 0.363,
+  "normal": 0.708,
+  "hard": 0.55,
+  "expert": 0.696
+ },
+ "w1-l4": {
+  "easy": 0.399,
+  "normal": 0.625,
+  "hard": 0.615,
+  "expert": 0.587
+ },
+ "w1-l5": {
+  "easy": 0.316,
+  "normal": 0.555,
+  "hard": 0.395,
+  "expert": 0.483
+ },
+ "w2-l1": {
+  "easy": 0.363,
+  "normal": 0.477,
+  "hard": 0.357,
+  "expert": 0.459
+ },
+ "w2-l2": {
+  "easy": 0.2,
+  "normal": 0.282,
+  "hard": 0.303,
+  "expert": 0.431
+ },
+ "w2-l3": {
+  "easy": 0.178,
+  "normal": 0.357,
+  "hard": 0.359,
+  "expert": 0.38
+ },
+ "w2-l4": {
+  "easy": 0.157,
+  "normal": 0.284,
+  "hard": 0.184,
+  "expert": 0.192
+ },
+ "w2-l5": {
+  "easy": 0.131,
+  "normal": 0.234,
+  "hard": 0.167,
+  "expert": 0.175
+ },
+ "w3-l1": {
+  "easy": 0.13,
+  "normal": 0.255,
+  "hard": 0.143,
+  "expert": 0.183
+ },
+ "w3-l2": {
+  "easy": 0.118,
+  "normal": 0.247,
+  "hard": 0.16,
+  "expert": 0.186
+ },
+ "w3-l3": {
+  "easy": 0.2,
+  "normal": 0.322,
+  "hard": 0.194,
+  "expert": 0.219
+ },
+ "w3-l4": {
+  "easy": 0.187,
+  "normal": 0.302,
+  "hard": 0.22,
+  "expert": 0.213
+ },
+ "w3-l5": {
+  "easy": 0.239,
+  "normal": 0.41,
+  "hard": 0.284,
+  "expert": 0.265
+ },
+ "w3-l6": {
+  "easy": 0.156,
+  "normal": 0.269,
+  "hard": 0.263,
+  "expert": 0.22
+ },
+ "w4-l1": {
+  "easy": 0.11,
+  "normal": 0.245,
+  "hard": 0.285,
+  "expert": 0.282
+ },
+ "w4-l2": {
+  "easy": 0.114,
+  "normal": 0.218,
+  "hard": 0.256,
+  "expert": 0.241
+ },
+ "w4-l3": {
+  "easy": 0.174,
+  "normal": 0.262,
+  "hard": 0.262,
+  "expert": 0.265
+ }
+}

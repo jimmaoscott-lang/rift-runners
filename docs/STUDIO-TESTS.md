@@ -4,6 +4,12 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Lab after side on the S-191 ground (Studio db7252d, December 12, 2026)
+
+Not a Studio test: Claude ran the Balance Lab robot on all 76 tuned cells (W1-L1 to W4-L3, 4 Lab seeds) and compared each with its score before the ground fix (da28daf). 37 cells hold (within 0.06), 39 move; W4-L2 Easy and Normal need about half the health because its closed water took away the easy wins (Test 94 problem 2, now answered: S-192). Numbers in tools/placement/retune/ (`summary_db7252d.txt`); prompt S-192, code studio-code/S-192. No Studio problem ranked 1 or 2 is open. Still to check after the sync: s189.test.mts, all 76 numbers equal studio-code/S-192/final_health.json.
+
+---
+
 ## Test 94: S-191 and S-188B synced (Studio db7252d, December 12, 2026)
 
 Two Studio commits on top of 68420c7: f293026 (S-191) and db7252d (S-188B). Lint and build pass. Result: **both prompts passed. No problem ranked 1 or 2.** Headless Chrome cannot hear and has no real mic.

@@ -47,6 +47,8 @@ Only one Claude session writes to the repo at a time: the W4-L4 World prewrite w
 
 - Dec 12 (S-191 prewritten): four maps retraced, two W3-L1 outlines pulled back; studio-code/S-191; pictures on placement-check.html. Next: Mr. Scott runs S-191 and syncs; Claude tests and reruns the Lab for S-192.
 
+- Dec 12 (S-192 prewritten, Sonnet): Lab after side on db7252d, 76 cells; 37 hold, 39 move; W4-L2 keeps its closed water and takes a health cut. studio-code/S-192, prompt ready. Next: Mr. Scott runs S-192 and syncs; Claude tests, then the W4-L4 World prompts (Opus).
+
 ## Related
 
 - Tide Runners look too big (Mr. Scott, Dec 12). Looks only, no balance effect; Mr. Scott may give AI Studio a direct change (for example, about 60% of the current drawing size).

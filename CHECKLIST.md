@@ -231,8 +231,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
       - [x] Claude (Opus, Dec 12): prewrite S-191, retraced ground for W2-L3 (rift ledge, Anchor rock), W1-L4 (strip by the ruin wall), W3-L1 (inside the bends, top grass; check the traced road), W3-L4 (ledge up to the cliff foot); pictures for Mr. Scott (studio-code/S-191, placement-check.html S-191 section; 84 of 84, game equals rule)
       - [x] Mr. Scott: run S-191, sync (done Dec 12, Studio f293026; Claude's Test 94 passed)
       - [ ] Mr. Scott: tap around the five spots from Dec 12 on the live site
-      - [ ] Claude: rerun the Lab after side (before side saved), write S-192 health retune; decide W4-L2 (health cut or reopen shallows)
-      - [ ] Mr. Scott: run S-192, sync
+      - [x] Claude (Sonnet, Dec 12): reran the Lab after side on Studio db7252d (76 cells, tools/placement/retune/retune_db7252d.jsonl); wrote S-192 (studio-code/S-192: 16 health lines, 39 of 76 cells move). W4-L2 decided: keep the water closed, cut health (Easy 0.25 to 0.114, Normal 0.33 to 0.218)
+      - [ ] Mr. Scott: run S-192, sync; play The Furnace Core on Normal and The Mirror Shoals on Easy when convenient
       - [ ] Later (World 2 revisit): retrace W2-L5's road so it stops crossing the rune pads (Test 92 problem 3)
     - [ ] Claude (stage 2, World, after the placement fix): W4-L4 map prompt (trace both roads; open sea no-build), Poison Fog, Barnacle Brute, Jelly Drifter, Mist Stalkers in the waves, draft waves and health (prewritten); after the S-188 sync
     - [ ] W4-L5 brief: use the Dec 12 ideas (docs/ARSENAL.md, "Decided for W4-L5 on"): first map with the Anchor near the middle and roads from two sides; Eel Strike leaps Golems and Spike Pits. Later: Net Boat at W4-L6, pond-bridge crossings where a map has water, radiation beam at W7-L3. Anchor healer dropped

@@ -1,0 +1,148 @@
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index fbef319..9ced4f9 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -2530,7 +2530,7 @@ export const LEVEL2: LevelConfig = {
+     countStep: 0.14,
+   },
+   finalBoost: 1.25,
+-  balance: { easy: 0.60, normal: 0.804, hard: 0.67, expert: 0.90 },
++  balance: { easy: 0.60, normal: 0.694, hard: 0.67, expert: 0.90 },
+   hasWalkthrough: false,
+   freePlacement: true,
+   noBuildZones: [
+@@ -2850,7 +2850,7 @@ export const LEVEL3: LevelConfig = {
+     countStep: 0.14,
+   },
+   finalBoost: 1.25,
+-  balance: { easy: 0.363, normal: 0.686, hard: 0.55, expert: 0.696 },
++  balance: { easy: 0.363, normal: 0.708, hard: 0.55, expert: 0.696 },
+   hasWalkthrough: false,
+   freePlacement: true,
+   noBuildZones: [],
+@@ -3143,7 +3143,7 @@ export const LEVEL4: LevelConfig = {
+     countStep: 0.14,
+   },
+   finalBoost: 1.25,
+-  balance: { easy: 0.399, normal: 0.625, hard: 0.615, expert: 0.569 },
++  balance: { easy: 0.399, normal: 0.625, hard: 0.615, expert: 0.587 },
+   hasWalkthrough: false,
+   freePlacement: true,
+   noBuildZones: [],
+@@ -3460,7 +3460,7 @@ export const LEVEL5: LevelConfig = {
+     countStep: 0.14,
+   },
+   finalBoost: 1.2,
+-  balance: { easy: 0.435, normal: 0.596, hard: 0.417, expert: 0.483 },
++  balance: { easy: 0.316, normal: 0.555, hard: 0.395, expert: 0.483 },
+   hasWalkthrough: false,
+   freePlacement: true,
+   noBuildZones: [],
+@@ -4048,7 +4048,7 @@ export const W2_LEVEL2: LevelConfig = {
+     countStep: 0.14,
+   },
+   finalBoost: 1.25,
+-  balance: { easy: 0.20, normal: 0.282, hard: 0.303, expert: 0.41 },
++  balance: { easy: 0.20, normal: 0.282, hard: 0.303, expert: 0.431 },
+   hasWalkthrough: false,
+   freePlacement: true,
+   noBuildZones: [],
+@@ -4340,7 +4340,7 @@ export const W2_LEVEL3: LevelConfig = {
+     countStep: 0.14,
+   },
+   finalBoost: 1.25,
+-  balance: { easy: 0.245, normal: 0.414, hard: 0.371, expert: 0.407 },
++  balance: { easy: 0.178, normal: 0.357, hard: 0.359, expert: 0.38 },
+   hasWalkthrough: false,
+   freePlacement: true,
+   noBuildZones: [
+@@ -4643,7 +4643,7 @@ export const W2_LEVEL4: LevelConfig = {
+     countStep: 0.14,
+   },
+   finalBoost: 1.25,
+-  balance: { easy: 0.157, normal: 0.305, hard: 0.197, expert: 0.213 },
++  balance: { easy: 0.157, normal: 0.284, hard: 0.184, expert: 0.192 },
+   countScale: { normal: 0.77 },
+   hasWalkthrough: false,
+   freePlacement: true,
+@@ -4966,7 +4966,7 @@ export const W2_LEVEL5: LevelConfig = {
+     countStep: 0.14,
+   },
+   finalBoost: 1.2,
+-  balance: { easy: 0.18, normal: 0.323, hard: 0.211, expert: 0.22 },
++  balance: { easy: 0.131, normal: 0.234, hard: 0.167, expert: 0.175 },
+   countScale: { normal: 0.77 },
+   hasWalkthrough: false,
+   freePlacement: true,
+@@ -5279,7 +5279,7 @@ export const W3_LEVEL1: LevelConfig = {
+     countStep: 0.14,
+   },
+   finalBoost: 1.25,
+-  balance: { easy: 0.13, normal: 0.255, hard: 0.153, expert: 0.196 },
++  balance: { easy: 0.13, normal: 0.255, hard: 0.143, expert: 0.183 },
+   hasWalkthrough: false,
+   freePlacement: true,
+   noBuildZones: [],
+@@ -5513,7 +5513,7 @@ export const W3_LEVEL2: LevelConfig = {
+   mastery: { ...W3_LEVEL1.mastery },
+   endless: { ...W3_LEVEL1.endless },
+   finalBoost: W3_LEVEL1.finalBoost,
+-  balance: { easy: 0.118, normal: 0.269, hard: 0.172, expert: 0.193 },
++  balance: { easy: 0.118, normal: 0.247, hard: 0.16, expert: 0.186 },
+   countScale: { normal: 0.77 },
+   hasWalkthrough: false,
+   freePlacement: true,
+@@ -6004,7 +6004,7 @@ export const W3_LEVEL4: LevelConfig = {
+   num: 4,
+   defenders: [...W3_LEVEL3.defenders, 'lens'],
+   // S-137 (Claude, Dec 7): Mistveil Gorge waves. Mist Stalkers scout alone in Wave 2 and close the level with a rush; Avalanche Rams from Wave 3.
+-  balance: { easy: 0.166, normal: 0.275, hard: 0.207, expert: 0.213 },
++  balance: { easy: 0.187, normal: 0.302, hard: 0.22, expert: 0.213 },
+   waves: [
+     { hp: 1.12, groups: [{ type: 'shieldbearer', count: 4, gap: 2.7 }, { type: 'galewraith', count: 4, gap: 2.1, delay: 3.5 }, { type: 'rimehound', count: 1, gap: 1, delay: 9 }] },
+     { hp: 1.3, groups: [{ type: 'galewraith', count: 6, gap: 1.75 }, { type: 'shrieker', count: 3, gap: 1.85, delay: 3 }, { type: 'shieldbearer', count: 4, gap: 2.4, delay: 6.5 }, { type: 'wyvern', count: 1, gap: 1, delay: 10 }, { type: 'rimehound', count: 4, gap: 0.8, delay: 13 }, { type: 'miststalker', count: 1, gap: 1, delay: 16 }] },
+@@ -6350,7 +6350,7 @@ export const W3_LEVEL5: LevelConfig = {
+     ] },
+   ],
+   // S-145: health set on the robot so a first try plays about as hard as Mistveil Gorge, a little under it.
+-  balance: { easy: 0.235, normal: 0.41, hard: 0.275, expert: 0.265 },
++  balance: { easy: 0.239, normal: 0.41, hard: 0.284, expert: 0.265 },
+   id: 'w3-l5',
+   num: 5,
+   name: 'The Silver Crown',
+@@ -6678,7 +6678,7 @@ W3_LEVEL6.waves = [
+   ] },
+ ];
+ W3_LEVEL6.wavesByDifficulty = undefined;
+-W3_LEVEL6.balance = { easy: 0.156, normal: 0.30, hard: 0.247, expert: 0.22 };
++W3_LEVEL6.balance = { easy: 0.156, normal: 0.269, hard: 0.263, expert: 0.22 };
+ 
+ // ---------------------------------------------------------------------------
+ // World 4 · Level 1: Saltglass Shore (vowel teams ee, ea, ai, ay)
+@@ -6986,7 +6986,7 @@ W4_LEVEL1.waves = [
+ ];
+ W4_LEVEL1.wavesByDifficulty = undefined;
+ W4_LEVEL1.countScale = undefined;
+-W4_LEVEL1.balance = { easy: 0.11, normal: 0.245, hard: 0.285, expert: 0.265 };
++W4_LEVEL1.balance = { easy: 0.11, normal: 0.245, hard: 0.285, expert: 0.282 };
+ 
+ // ---------------------------------------------------------------------------
+ // World 4 · Level 2: The Mirror Shoals (vowel teams igh, oa, ow, ou)
+@@ -7292,7 +7292,7 @@ W4_LEVEL2.waves = [
+ ];
+ W4_LEVEL2.wavesByDifficulty = undefined;
+ W4_LEVEL2.countScale = undefined;
+-W4_LEVEL2.balance = { easy: 0.25, normal: 0.33, hard: 0.285, expert: 0.29 }; // S-171 (Claude, Dec 11): final health on the traced roads.
++W4_LEVEL2.balance = { easy: 0.114, normal: 0.218, hard: 0.256, expert: 0.241 }; // S-171 (Claude, Dec 11): final health on the traced roads.
+ 
+ // ---------------------------------------------------------------------------
+ // World 4 · Level 3: Siren Reef (vowel teams oi, oy, aw, au; silent k and w taught with no lock)
+@@ -7614,7 +7614,7 @@ W4_LEVEL3.waves = [
+ ];
+ W4_LEVEL3.wavesByDifficulty = undefined;
+ W4_LEVEL3.countScale = undefined;
+-W4_LEVEL3.balance = { easy: 0.24, normal: 0.32, hard: 0.285, expert: 0.285 };
++W4_LEVEL3.balance = { easy: 0.174, normal: 0.262, hard: 0.262, expert: 0.265 };
+ 
+ // ---------------------------------------------------------------------------
+ // World 4 · Level 4: Barnacle Wreck (vowel teams oo with two sounds, ew, ue; ea as in head taught with no lock)

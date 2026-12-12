@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: Lab after side and S-192 (health)
+
+Sonnet. Studio read at db7252d (S-191 and S-188B synced); Studio repo only read.
+- Reran the retune on all 76 cells with the saved before-side scores (about 2 hours): tools/placement/retune/retune_db7252d.jsonl, summary_db7252d.txt, final_s192.json. Six steep cells refined by hand. 37 hold, 39 move.
+- Decided (Claude): W4-L2 keeps its closed water (Mr. Scott's Dec 12 decision) and takes a health cut (Easy 0.114, Normal 0.218, Hard 0.256, Expert 0.241); W2-L5 down 20 to 28%; W3-L4 up 6 to 13%.
+- Wrote studio-code/S-192 (16 health edits to level1.ts, patch, README with the full table, final_health.json) and prompt S-192. Tested on a scratch copy: edits apply cleanly, all 76 numbers read back, lint and build pass. Updated STATUS, CHECKLIST, PLACEMENT-FIX-PLAN, AI-STUDIO decisions.
+- Next: Mr. Scott runs S-192 and syncs; Claude tests it, then the W4-L4 World prompts (Opus).
+
+---
+
 ## December 12, 2026: Test 94 (S-191, S-188B)
 
 Sonnet. Studio read at db7252d. Both prompts passed: S-191 code equals studio-code, 84 of 84 mask checks, 798 Lab spots legal, game equals rule, four maps look right with spot dots; S-188B moved only twow and wole, and Mr. Scott's listening found no wrong sounds. Wrote Test 94. Next: Lab after side on 76 cells, then S-192 health.

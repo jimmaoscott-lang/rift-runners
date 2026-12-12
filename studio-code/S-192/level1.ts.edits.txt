@@ -1,0 +1,181 @@
+EDITS FOR src/data/level1.ts  (16 edits)
+Written and tested by Claude on Studio commit db7252d. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 16 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 16 (near line 2532) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  finalBoost: 1.25,
+  balance: { easy: 0.60, normal: 0.804, hard: 0.67, expert: 0.90 },
+  hasWalkthrough: false,
+----- REPLACE it with this exact text -----
+  finalBoost: 1.25,
+  balance: { easy: 0.60, normal: 0.694, hard: 0.67, expert: 0.90 },
+  hasWalkthrough: false,
+----- END -----
+
+===== EDIT 2 of 16 (near line 2852) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  finalBoost: 1.25,
+  balance: { easy: 0.363, normal: 0.686, hard: 0.55, expert: 0.696 },
+  hasWalkthrough: false,
+----- REPLACE it with this exact text -----
+  finalBoost: 1.25,
+  balance: { easy: 0.363, normal: 0.708, hard: 0.55, expert: 0.696 },
+  hasWalkthrough: false,
+----- END -----
+
+===== EDIT 3 of 16 (near line 3145) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  finalBoost: 1.25,
+  balance: { easy: 0.399, normal: 0.625, hard: 0.615, expert: 0.569 },
+  hasWalkthrough: false,
+----- REPLACE it with this exact text -----
+  finalBoost: 1.25,
+  balance: { easy: 0.399, normal: 0.625, hard: 0.615, expert: 0.587 },
+  hasWalkthrough: false,
+----- END -----
+
+===== EDIT 4 of 16 (near line 3462) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  finalBoost: 1.2,
+  balance: { easy: 0.435, normal: 0.596, hard: 0.417, expert: 0.483 },
+  hasWalkthrough: false,
+----- REPLACE it with this exact text -----
+  finalBoost: 1.2,
+  balance: { easy: 0.316, normal: 0.555, hard: 0.395, expert: 0.483 },
+  hasWalkthrough: false,
+----- END -----
+
+===== EDIT 5 of 16 (near line 4050) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  finalBoost: 1.25,
+  balance: { easy: 0.20, normal: 0.282, hard: 0.303, expert: 0.41 },
+  hasWalkthrough: false,
+----- REPLACE it with this exact text -----
+  finalBoost: 1.25,
+  balance: { easy: 0.20, normal: 0.282, hard: 0.303, expert: 0.431 },
+  hasWalkthrough: false,
+----- END -----
+
+===== EDIT 6 of 16 (near line 4342) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  finalBoost: 1.25,
+  balance: { easy: 0.245, normal: 0.414, hard: 0.371, expert: 0.407 },
+  hasWalkthrough: false,
+----- REPLACE it with this exact text -----
+  finalBoost: 1.25,
+  balance: { easy: 0.178, normal: 0.357, hard: 0.359, expert: 0.38 },
+  hasWalkthrough: false,
+----- END -----
+
+===== EDIT 7 of 16 (near line 4645) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  finalBoost: 1.25,
+  balance: { easy: 0.157, normal: 0.305, hard: 0.197, expert: 0.213 },
+  countScale: { normal: 0.77 },
+----- REPLACE it with this exact text -----
+  finalBoost: 1.25,
+  balance: { easy: 0.157, normal: 0.284, hard: 0.184, expert: 0.192 },
+  countScale: { normal: 0.77 },
+----- END -----
+
+===== EDIT 8 of 16 (near line 4968) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  finalBoost: 1.2,
+  balance: { easy: 0.18, normal: 0.323, hard: 0.211, expert: 0.22 },
+  countScale: { normal: 0.77 },
+----- REPLACE it with this exact text -----
+  finalBoost: 1.2,
+  balance: { easy: 0.131, normal: 0.234, hard: 0.167, expert: 0.175 },
+  countScale: { normal: 0.77 },
+----- END -----
+
+===== EDIT 9 of 16 (near line 5281) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  finalBoost: 1.25,
+  balance: { easy: 0.13, normal: 0.255, hard: 0.153, expert: 0.196 },
+  hasWalkthrough: false,
+----- REPLACE it with this exact text -----
+  finalBoost: 1.25,
+  balance: { easy: 0.13, normal: 0.255, hard: 0.143, expert: 0.183 },
+  hasWalkthrough: false,
+----- END -----
+
+===== EDIT 10 of 16 (near line 5515) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  finalBoost: W3_LEVEL1.finalBoost,
+  balance: { easy: 0.118, normal: 0.269, hard: 0.172, expert: 0.193 },
+  countScale: { normal: 0.77 },
+----- REPLACE it with this exact text -----
+  finalBoost: W3_LEVEL1.finalBoost,
+  balance: { easy: 0.118, normal: 0.247, hard: 0.16, expert: 0.186 },
+  countScale: { normal: 0.77 },
+----- END -----
+
+===== EDIT 11 of 16 (near line 6006) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-137 (Claude, Dec 7): Mistveil Gorge waves. Mist Stalkers scout alone in Wave 2 and close the level with a rush; Avalanche Rams from Wave 3.
+  balance: { easy: 0.166, normal: 0.275, hard: 0.207, expert: 0.213 },
+  waves: [
+----- REPLACE it with this exact text -----
+  // S-137 (Claude, Dec 7): Mistveil Gorge waves. Mist Stalkers scout alone in Wave 2 and close the level with a rush; Avalanche Rams from Wave 3.
+  balance: { easy: 0.187, normal: 0.302, hard: 0.22, expert: 0.213 },
+  waves: [
+----- END -----
+
+===== EDIT 12 of 16 (near line 6352) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-145: health set on the robot so a first try plays about as hard as Mistveil Gorge, a little under it.
+  balance: { easy: 0.235, normal: 0.41, hard: 0.275, expert: 0.265 },
+  id: 'w3-l5',
+----- REPLACE it with this exact text -----
+  // S-145: health set on the robot so a first try plays about as hard as Mistveil Gorge, a little under it.
+  balance: { easy: 0.239, normal: 0.41, hard: 0.284, expert: 0.265 },
+  id: 'w3-l5',
+----- END -----
+
+===== EDIT 13 of 16 (near line 6680) =====
+----- FIND this exact text (it appears once; keep every space) -----
+W3_LEVEL6.wavesByDifficulty = undefined;
+W3_LEVEL6.balance = { easy: 0.156, normal: 0.30, hard: 0.247, expert: 0.22 };
+
+----- REPLACE it with this exact text -----
+W3_LEVEL6.wavesByDifficulty = undefined;
+W3_LEVEL6.balance = { easy: 0.156, normal: 0.269, hard: 0.263, expert: 0.22 };
+
+----- END -----
+
+===== EDIT 14 of 16 (near line 6988) =====
+----- FIND this exact text (it appears once; keep every space) -----
+W4_LEVEL1.countScale = undefined;
+W4_LEVEL1.balance = { easy: 0.11, normal: 0.245, hard: 0.285, expert: 0.265 };
+
+----- REPLACE it with this exact text -----
+W4_LEVEL1.countScale = undefined;
+W4_LEVEL1.balance = { easy: 0.11, normal: 0.245, hard: 0.285, expert: 0.282 };
+
+----- END -----
+
+===== EDIT 15 of 16 (near line 7294) =====
+----- FIND this exact text (it appears once; keep every space) -----
+W4_LEVEL2.countScale = undefined;
+W4_LEVEL2.balance = { easy: 0.25, normal: 0.33, hard: 0.285, expert: 0.29 }; // S-171 (Claude, Dec 11): final health on the traced roads.
+
+----- REPLACE it with this exact text -----
+W4_LEVEL2.countScale = undefined;
+W4_LEVEL2.balance = { easy: 0.114, normal: 0.218, hard: 0.256, expert: 0.241 }; // S-171 (Claude, Dec 11): final health on the traced roads.
+
+----- END -----
+
+===== EDIT 16 of 16 (near line 7616) =====
+----- FIND this exact text (it appears once; keep every space) -----
+W4_LEVEL3.countScale = undefined;
+W4_LEVEL3.balance = { easy: 0.24, normal: 0.32, hard: 0.285, expert: 0.285 };
+
+----- REPLACE it with this exact text -----
+W4_LEVEL3.countScale = undefined;
+W4_LEVEL3.balance = { easy: 0.174, normal: 0.262, hard: 0.262, expert: 0.265 };
+
+----- END -----
