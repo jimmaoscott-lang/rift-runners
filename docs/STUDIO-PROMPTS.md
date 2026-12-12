@@ -23,6 +23,93 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-175: Teach oi, oy, aw, au and silent k and w, and add World 4 Level 3, Siren Reef (words, runes, tap choices)
+
+Status: ready
+Prewritten code: yes (studio-code/S-175)
+Goes with: W4-L3 stage 3 (Words sitting, first prompt); docs/BRIEF-W4-L3.md; docs/WORD-PLAN.md "W4-L3"
+
+Why: Siren Reef teaches the vowel teams oi, oy, aw and au, and the silent letters in kn and wr. Each pair (oi and oy, aw and au) shares one sound, and the rule card says where each spelling goes. Claude wrote and tested all of it. The level borrows The Mirror Shoals' map, waves and health until the World sitting, so the words can be heard first.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-175: teach the game the vowel teams oi, oy, aw and au and the silent letters in kn and wr, and add World 4 Level 3, Siren Reef. Code only. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-175 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files to change (all from the edit files): src/data/level1.ts (7 edits), src/lib/speech.ts (5), src/data/ellSpanish.ts (3), src/lib/audio.ts (2), src/components/SoundRuleModal.tsx (1), src/components/BattleHUD.tsx (1), src/components/QuickVoiceCheckModal.tsx (1), src/game/sprites.ts (1). Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other level and word list, the battle engine, src/balance/, audio files, save data, the six new skin pictures in src/assets/images (they wait for the shop), every existing rule card, speech rule and Spanish tip. If you already silenced the background music in src/lib/audio.ts, keep that change; the S-175 edits in that file are in the tile sound code only.
+
+1. Apply the edit files above.
+2. Nothing to record: the five rule clips, the oi and aw sound clips and the word clips come in S-176. Until then the game uses the computer voice for them. That is expected.
+3. In BUILD.md section 4 C add: "Vowel teams oi, oy, aw, au and silent kn, wr (S-175): oi and oy want /ɔɪ/, aw and au want /ɔ/ (the cot vowel /ɑ/ also passes), from the word's own pattern, never Azure's guess. New sound keys oi and aw. A final se tile says z (noise, pause), a final ce tile says s (voice, sauce). kn and wr words: the target tile is kn or wr and plays n or r; each word's vowelSound says its vowel (know o_e, knee e_e, write i_e), and speech follows it."
+4. In BUILD.md, Mr. Scott's decisions, add:
+   "World 4 Level 3 Siren Reef teaches oi, oy, aw and au, plus silent k and w (kn, wr; taught, no lock). 59 words, 23 runes (no kn or wr runes), rune share 0.30. (Claude, Dec 12, S-175)"
+   "W4-L3 (Mr. Scott, Dec 12): the new tower is the Tide Mortar (specialties Siege Mortar and Cluster Mortar); Siren Reef's two roads cross each other; the Siren's heal shows as a soft teal ring pulse and healed creatures flash teal, with no sound."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-175: vowel teams oi, oy, aw, au and silent kn, wr (rule cards, speech, tile sounds, voice checks, Spanish tips, sound keys oi and aw) and World 4 Level 3 Siren Reef (59 words, 23 runes) with a borrowed map, from studio-code/S-175."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The World 4 tab shows Siren Reef after The Mirror Shoals. It opens (Teacher Mode unlock if needed) and the lock bar shows oi, oy, aw and au.
+3. Tap a word: it shows tiles like c | oi | n or kn | o | t. (Its voice is the computer voice until S-176; that is expected.)
+4. The Mirror Shoals, Saltglass Shore and World 1 to 3 levels open and play as before.
+
+CLAUDE TESTS AFTER:
+- Every file equals studio-code/S-175 applied to f1bfa47, byte for byte.
+- Word dump of w4-l3 equals tools/studio-tests/w4l3_list.py word for word; earlier word data unchanged; s175.test.ts 7 of 7; mic fixtures unchanged.
+
+---
+
+## S-176: Siren Reef battle orders, and its clips (words, orders, rule cards, the oi and aw sounds)
+
+Status: ready
+Prewritten code: yes for the orders (studio-code/S-176); the clips are AI Studio's
+Goes with: W4-L3 stage 3 (Words sitting, second prompt); docs/W4-L3-ORDERS.md. Sync now.
+
+Why: Siren Reef gets its own 48 battle orders, and every new word, choice, rune, order word and rule line needs a recorded clip, plus two new sound clips: oi (coin) and aw (saw). This is the big audio prompt of the level.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-176: add Siren Reef's battle orders, then record the World 4 Level 3 clips. Do only this task. S-175 must already be built.
+
+Part A, code (prewritten): copy studio-code/S-176/battleOrders.ts.edits.txt into src/data/battleOrders.ts exactly (1 edit). Read studio-code/S-176/README.md first.
+
+Part B, clips (yours). Voice Leda for every word, as in BUILD.md section 5. Pack word clips and the sound clips into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Word clips, 219: every word, tap choice, rune and rune choice of Siren Reef that has no clip yet. The list and how each one sounds: docs/drafts/w4l3-word-ipa.json in the rift-runners repo (sound spellings in IPA). Watch these:
+   - kn and wr: the k and the w are silent. knot says "not", wrap says "rap", knight says "night", kni says "nih", knoa and knote say "no" and "note".
+   - Made-up words with ou or ow say the ow of cow: houk, croul, clou, pou, flou, droun, lounch, fout, froud, souce, hount, tount (hount rhymes with count).
+   - Made-up words with oi or oy say oi: foit, spoit, ploin, zoip, smoy, shoy, voil, voy, shoice (foit rhymes with "doit", smoy with boy).
+   - Made-up words with aw or au say aw: plawk, drawk, glawp, vawl, vaul, bauth, glaut, zauch, staun, bault (plawk rhymes with hawk, staun with dawn).
+   - Words with oe or oa say long o: soe, ploe, coe, thoa, shoa, droe (like so and toe). cheece and seece say "cheese" and "cease" with an s sound at the end.
+   - Real words to keep apart: knee and key, cause and cows, pause and paws are different clips.
+2. Order word clips, 12: bunch, came, flag, from, go, hunt, lob, many, my, once, quick, weak.
+3. Sound clips, 2, in the words manifest, the same length and loudness as the existing snd:o_e clip. Just the sound, no word.
+   snd:oi: the vowel sound in coin and boy (/ɔɪ/).
+   snd:aw: the vowel sound in saw and haul (/ɔ/).
+4. Rule clips, 5, with exactly this text:
+   rule.oi.v1: "The letters o and i say oi, like in coin. Use oi in the middle of a word."
+   rule.oy.v1: "The letters o and y say oi, like in boy. Use oy at the end of a word."
+   rule.aw.v1: "The letters a and w say aw, like in saw. Use aw at the end of a word, or before n, l or k."
+   rule.au.v1: "The letters a and u say aw, like in haul. Use au in the middle of a word."
+   rule.kn_wr.v1: "In kn, the k is silent, like in knot. In wr, the w is silent, like in wrap."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-176: Siren Reef battle orders (48, studio-code/S-176); 219 word clips, 12 order clips, the oi and aw sound clips and 5 rule clips."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Siren Reef, tap a few words and runes (coin, boy, saw, haul, knot, write, plawk): each plays a clip, not the computer voice. Knot says "not"; write says "rite". Tap the oi tile in coin: you hear oi alone. Miss a word: its rule card plays the new rule line.
+3. Sync now (this adds audio).
+4. Then stage 4: Claude rebuilds the listening page; tick Changed only, Play changed, mark Wrong, Copy my list, paste it to Claude.
+
+CLAUDE TESTS AFTER:
+- battleOrders.ts equals studio-code/S-176 applied, byte for byte; s176.test.ts 5 of 5; s175.test.ts with CLIPS=1 (the oi and aw clips exist).
+- Every word, choice, rune, order word, snd:oi, snd:aw and the five rule ids have a manifest entry; no older clip moved; listening page rebuilt.
+
+---
+
 ## S-174: Re-record four wrong sounds (bround, clouch, houn, snoun)
 
 Status: tested (Test 86, Studio ff8e643)

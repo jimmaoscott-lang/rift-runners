@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: W4-L3 Siren Reef stage 2 (Words sitting)
+
+Run by Mr. Scott. Studio repo only read (f1bfa47). Opus.
+- Mr. Scott's answers: Tide Mortar; roads cross; Siren heal is Claude's pick (teal ring, teal flash, no sound). Recorded in the brief, AI-STUDIO.md and the S-175 prompt (for the Studio BUILD.md).
+- S-175 prewritten and tested (studio-code/S-175): oi, oy, aw, au and silent kn and wr; Siren Reef's 59 words and 23 runes (tools/studio-tests/w4l3_list.py, 0 flags); 7 of 7, mic fixtures unchanged, lint and build pass, title loads at both sizes.
+- S-176 prewritten and tested (studio-code/S-176): 48 battle orders (tools/battle-orders/w4l3_orders.py, keys and choices 0 flags), 5 of 5; the prompt lists 219 word clips (docs/drafts/w4l3-word-ipa.json; vole fixed by hand), 12 order clips, snd:oi, snd:aw and 5 rule clips.
+- docs/word-ipa.json: added the 409 World 4 keys the Studio's check:audio was missing (W4-L1 and W4-L2 drafts, 39 order words, snd:ow_cow).
+- Skins: six starter tower skins banked in the Studio, not wired in. Music: none in the Studio repo yet; license check first. Both on the CHECKLIST.
+- STATUS news for Dec 9 and 10 moved to docs/archive/STATUS-news-2026-12-10.md.
+
+---
+
 ## December 11, 2026: Test 86, S-171 to S-174 checked
 
 Run by Mr. Scott. Studio repo only read (ff8e643). Two sessions: Claude Code on his school computer (shell blocked by group policy; read GitHub and played the live site), then a cloud session that rechecked, built, ran the unit test and pushed this repo.

@@ -155,4 +155,8 @@ On the first 2 seeds alone every cell read gap 20 (100 against 80); the next 4 s
 2. **Roads that cross.** The two channels braid and cross four times; creatures from both rifts walk straight through each other at the crossings. My pick: yes (it is this level's new idea, and it gives two equal strong spots instead of one kill box). The other way: two channels side by side that never touch until the end (simpler to read on screen, but towers reach less road and the Lab would need a new health). Which?
 3. **What students see and hear when a Siren heals.** My pick: a soft teal ring pulses out from the Siren and the healed creatures flash teal, with no sound (the battle already has a lot of sound, and the classroom too). The other way: the same ring plus a short, quiet hum. Which?
 
+**Answers (Mr. Scott, Dec 12):** 1. **Tide Mortar** (card text "Tide Mortar. Lobs a heavy shell..."; specialties stay Siege Mortar and Cluster Mortar). 2. **Roads cross: yes.** 3. **Claude's pick:** a soft teal ring pulse, healed creatures flash teal, no sound.
+
+**Stage 2 (Dec 12):** Words sitting prewritten and tested: S-175 (studio-code/S-175) and S-176 (studio-code/S-176, plus the clips). The World sitting (map, Tide Mortar, Siren heal, Tide Runner, waves) is written after the listening check.
+
 Decided without asking (reading and balance are Claude's call): the map shape and its 0.86 score, both rifts from Wave 1, the Siren healing like the Forge Weaver (camo and tower slowing dropped), the Tide Runner coming alone first, health between the two yardsticks, the word and rune changes, the rule cards, accepting the cot vowel for aw and au, no "gun" in reading text, the order bank.

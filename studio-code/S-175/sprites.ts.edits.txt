@@ -1,0 +1,24 @@
+EDITS FOR src/game/sprites.ts  (1 edit)
+Written and tested by Claude on Studio commit f1bfa47. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 81; inside: export const MAP_URLS: Record<LevelId, string> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w3-l6': '/src/assets/images/map_w3_l6_stormspire_keep_1796879487496.jpg',
+  'w4-l1': '/src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg',
+  'w4-l2': '/src/assets/images/map_w4_l2_mirror_shoals_1796956548755.jpg',
+};
+
+export const SPRITE_URLS: Record<SpriteKey, string> = {
+----- REPLACE it with this exact text -----
+  'w3-l6': '/src/assets/images/map_w3_l6_stormspire_keep_1796879487496.jpg',
+  'w4-l1': '/src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg',
+  'w4-l2': '/src/assets/images/map_w4_l2_mirror_shoals_1796956548755.jpg',
+  // S-175: stand-in (The Mirror Shoals) until the World sitting wires the Siren Reef painting.
+  'w4-l3': '/src/assets/images/map_w4_l2_mirror_shoals_1796956548755.jpg',
+};
+
+export const SPRITE_URLS: Record<SpriteKey, string> = {
+----- END EDIT -----
