@@ -42,7 +42,7 @@ When the rings find fewer than 30 spots, the robot adds a 20 px grid scan. The s
 | The Furnace Core (W2-L5) | 34 | 14 | 32 |
 | The other 17 maps | 25 to 35 | 0 to 2 | 36 to 206 |
 
-On Furnace Core the rune pads work: 11 of 12 are in the robot's list, and its best plan builds on them. The pads are cleared as a suspect.
+The rune pads on Furnace Core work: 11 of 12 are in the robot's list, and its best plan builds on them. The pads are cleared as a suspect.
 
 I tested a repaired spot list on a scratch copy (6 px scan, best road reach first, dead ground dropped). Ironrift Crossing then scored the same as before the ground fix on all four difficulties (old 1.96, 1.58, 0.76, 0.95; repaired 1.97, 1.59, 0.75, 0.99). **All four Ironrift cuts in S-192 came from the robot flaw.**
 
