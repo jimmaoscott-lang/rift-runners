@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: Siren Reef World sitting written (W4-L3 stage 2, World)
+
+Studio repo only read (54f782c). Opus.
+- Scratch copy of 54f782c at /home/claude/tests/scratch3. `tools/studio-tests/w4l3/s183_patch.py` (Tide Mortar, shared `HEALER_RULES` and `isHealer()` for the game engine and the Lab, Siren with a teal pulse and no sound, Tide Runner, Intel and Spanish, Lab lists, stand-in sprites) and `s184_patch.py` (waves_draft.json, draft health). Edit files made with `w4l2/mkedits_all.py` into studio-code/S-183 (37 edits in 9 files) and S-184 (1 edit); the FIND texts still fit after a mock of S-182.
+- Only Lab change beyond lists: every healer's first pulse waits 2.4 s, as the Weaver's always did (planned healers pulsed at 0 s).
+- Tests: lint and build pass; `studio-code/S-183/s183_184.test.ts` 6 of 6; `tools/studio-tests/s183_siren.py` 10 of 10 at 1366 x 768 and 1093 x 614; golden plans 0 moved (eff4008_w4l2, c5ed3b8_w4l1, a0c78c9_w3l4_w3l6, 169eaa7_w3l5).
+- Art list: Level 3 section in docs/ART-LIST-W4.md (map, Tide Mortar, Siren, Tide Runner). The brief's crossing points were wrong (0.22, 0.34, 0.46, 0.58); the straight roads cross at 0.25, 0.31, 0.49, 0.55. Brief, art list and S-182 corrected.
+- Prompts S-182 (map, AI Studio traces), S-183, S-184 in docs/STUDIO-PROMPTS.md. 58 finished prompts (S-111 to S-174, except on-hold ones) moved to docs/archive/STUDIO-PROMPTS-ARCHIVE.md.
+
+---
+
 ## December 12, 2026: S-177 to S-181 tested, pages rebuilt (Test 90)
 
 Studio repo only read (54f782c). Sonnet.

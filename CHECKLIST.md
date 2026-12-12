@@ -211,7 +211,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude: S-175 and S-176 tested (Test 88, Studio ae16243): all passed; 233 Siren Reef keys added to docs/word-ipa.json; listening page and learning card page rebuilt
     - [x] Mr. Scott (stage 4): listening check of Siren Reef done Dec 12, no wrong sounds marked
     - [x] S-177 (tested, Test 90): split nt and nch tiles in point, joint, haunt, taunt, launch; run with the World batch
-    - [ ] Claude (stage 2, World): map trace, Tide Mortar, Siren heal, Tide Runner, waves and draft health prompts, and the W4-L3 art list (docs/ART-LIST-W4.md)
+    - [x] Claude (Opus, stage 2, World, Dec 12): art list (docs/ART-LIST-W4.md, Level 3), S-182 map trace, S-183 Tide Mortar, healer rule, Siren, Tide Runner (studio-code/S-183), S-184 waves and draft health (studio-code/S-184); unit 6 of 6, browser 10 of 10 at both sizes, golden plans 0 moved
+    - [ ] Mr. Scott (stage 5, World): bank the four W4-L3 pictures, run S-182 (sync now), S-183, S-184, sync
+    - [ ] Claude (stage 6): test the World sitting, final health on the traced roads, rule 3, kill box check (World 4 level 3 of 5), golden plans
     - [ ] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11)
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
     - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/

@@ -1,0 +1,98 @@
+EDITS FOR src/balance/sim.ts  (4 edits)
+Written and tested by Claude on Studio commit 54f782c. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 14) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  FORGE_CONFIG,
+  FROSTFANG_RULES,
+  HARPOON_RULES,
+  getLevelWaves,
+  laserCannotHurt,
+  HERO_POWER_ORDER,
+----- REPLACE it with this exact text -----
+  FORGE_CONFIG,
+  FROSTFANG_RULES,
+  HARPOON_RULES,
+  HEALER_RULES,
+  isHealer,
+  getLevelWaves,
+  laserCannotHurt,
+  HERO_POWER_ORDER,
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 1796; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      foamBurnDps: 0,
+      foamAge: 0,
+      shieldTimer: 0,
+      abilityCd: type === 'weaver' ? 2.4 : type === 'ironwarden' ? 4.8 : type === 'galewraith' ? 3.2 : 0,
+      dashTimer: 0,
+      summonsUsed: 0,
+      heldBy: null,
+----- REPLACE it with this exact text -----
+      foamBurnDps: 0,
+      foamAge: 0,
+      shieldTimer: 0,
+      abilityCd: isHealer(type, cfg) ? HEALER_RULES.firstPulse : type === 'ironwarden' ? 4.8 : type === 'galewraith' ? 3.2 : 0,
+      dashTimer: 0,
+      summonsUsed: 0,
+      heldBy: null,
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 2206; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      }
+
+      // Forge Weaver: periodic Golden Forge Pulse heals & shields up to 3 nearby allies (lines 2203-2237)
+      if (cr.type === 'weaver' || Boolean(crCfg.healer)) {
+        cr.abilityCd -= dt;
+        if (cr.abilityCd <= 0) {
+          cr.abilityCd = 3.4;
+          const auraR = 2.9 * RANGE_UNIT_PX;
+          const allies = this.creatures
+            .filter(
+              (a) =>
+----- REPLACE it with this exact text -----
+      }
+
+      // Forge Weaver: periodic Golden Forge Pulse heals & shields up to 3 nearby allies (lines 2203-2237)
+      // S-183: every healer (the Siren too) pulses the same way, with the game's HEALER_RULES.
+      if (isHealer(cr.type, crCfg)) {
+        cr.abilityCd -= dt;
+        if (cr.abilityCd <= 0) {
+          cr.abilityCd = HEALER_RULES.every;
+          const auraR = HEALER_RULES.range * RANGE_UNIT_PX;
+          const allies = this.creatures
+            .filter(
+              (a) =>
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 2219; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                within(a.x - cr.x, a.y - cr.y, auraR)
+            )
+            .sort((a, b) => a.hp / Math.max(1, a.maxHp) - b.hp / Math.max(1, b.maxHp))
+            .slice(0, 3);
+          for (const ally of allies) {
+            const healAmt = Math.max(8, Math.round(ally.maxHp * 0.14));
+            ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
+            ally.shieldTimer = Math.max(ally.shieldTimer, 3.0);
+          }
+        }
+      } else if (crCfg.frostWard) {
+----- REPLACE it with this exact text -----
+                within(a.x - cr.x, a.y - cr.y, auraR)
+            )
+            .sort((a, b) => a.hp / Math.max(1, a.maxHp) - b.hp / Math.max(1, b.maxHp))
+            .slice(0, HEALER_RULES.count);
+          for (const ally of allies) {
+            const healAmt = Math.max(HEALER_RULES.minHeal, Math.round(ally.maxHp * HEALER_RULES.healShare));
+            ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
+            ally.shieldTimer = Math.max(ally.shieldTimer, HEALER_RULES.shieldSeconds);
+          }
+        }
+      } else if (crCfg.frostWard) {
+----- END EDIT -----

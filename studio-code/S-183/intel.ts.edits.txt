@@ -1,0 +1,37 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit 54f782c. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 235; inside: export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    esDoes: 'Una bestia enorme y lenta de las profundidades. El hielo y la gravedad casi no la frenan.',
+    esBeats: 'Fija un Laser en ella. Mientras más tiempo dura el rayo, más fuerte quema.',
+  },
+};
+
+export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+----- REPLACE it with this exact text -----
+    esDoes: 'Una bestia enorme y lenta de las profundidades. El hielo y la gravedad casi no la frenan.',
+    esBeats: 'Fija un Laser en ella. Mientras más tiempo dura el rayo, más fuerte quema.',
+  },
+  // S-183 (Claude, W4-L3 brief). New Spanish lines for the Spanish teacher review.
+  siren: {
+    id: 'siren',
+    does: 'Its song heals the creatures near it and shields them for a moment.',
+    beats: 'Hit it first, or hit the whole group with a Tide Mortar.',
+    esDoes: 'Su canto cura a las criaturas cercanas y las protege por un momento.',
+    esBeats: 'Atácala primero, o golpea a todo el grupo con un Tide Mortar.',
+  },
+  tiderunner: {
+    id: 'tiderunner',
+    does: 'Very fast. Frost slows it only half as much.',
+    beats: 'Catch it with Tesla, flame or a wide blast.',
+    esDoes: 'Muy rápido. El hielo solo lo frena la mitad.',
+    esBeats: 'Atrápalo con Tesla, fuego o una explosión amplia.',
+  },
+};
+
+export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+----- END EDIT -----

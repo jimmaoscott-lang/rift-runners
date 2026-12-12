@@ -1,0 +1,73 @@
+EDITS FOR src/balance/testPlans.ts  (3 edits)
+Written and tested by Claude on Studio commit 54f782c. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 71; inside: const SPEC: Record<DefenderType, 'a' | 'b'> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  flame: 'b',
+  harpoon: 'b',
+  laser: 'b',
+};
+
+// S-163: the Harpoon Gun joins both lists.
+const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon'];
+// S-169: the Laser Turret joins the damage list.
+const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'archer'];
+
+const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+  wisp: [],
+----- REPLACE it with this exact text -----
+  flame: 'b',
+  harpoon: 'b',
+  laser: 'b',
+  mortar: 'b',
+};
+
+// S-163: the Harpoon Gun joins both lists.
+const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon'];
+// S-169: the Laser Turret joins the damage list. S-183: the Tide Mortar too.
+const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'mortar', 'archer'];
+
+const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+  wisp: [],
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 106; inside: const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  gullswarm: ['flak', 'harpoon', 'tesla'],
+  mirrorcrab: ['flame', 'acid', 'tesla'],
+  deeplurker: ['laser', 'tesla', 'rail'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- REPLACE it with this exact text -----
+  gullswarm: ['flak', 'harpoon', 'tesla'],
+  mirrorcrab: ['flame', 'acid', 'tesla'],
+  deeplurker: ['laser', 'tesla', 'rail'],
+  siren: ['mortar', 'rail'],
+  tiderunner: ['tesla', 'flame', 'mortar'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 491; inside: export function plansFor() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const price = D.filter((t) => getLim(t) === undefined).sort(
+    (a, b) => (getDef(b)?.cost ?? 0) - (getDef(a)?.cost ?? 0)
+  );
+  const aoe: DefenderType[] = (['tesla', 'ember', 'flame'] as DefenderType[]).filter((t) => D.includes(t));
+  const flies = getLevelWaves(L, difficulty).some((w) =>
+    w.groups.some((g) => Boolean(getCr(g.type)?.flying))
+  );
+----- REPLACE it with this exact text -----
+  const price = D.filter((t) => getLim(t) === undefined).sort(
+    (a, b) => (getDef(b)?.cost ?? 0) - (getDef(a)?.cost ?? 0)
+  );
+  const aoe: DefenderType[] = (['tesla', 'ember', 'flame', 'mortar'] as DefenderType[]).filter((t) => D.includes(t));
+  const flies = getLevelWaves(L, difficulty).some((w) =>
+    w.groups.some((g) => Boolean(getCr(g.type)?.flying))
+  );
+----- END EDIT -----

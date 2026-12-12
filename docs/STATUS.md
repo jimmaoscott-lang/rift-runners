@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 12, 2026 (W4-L3 stage 4): S-175 to S-181 passed (Tests 88 and 90, Studio 54f782c). The listening page is rebuilt with Siren Reef's 233 new clips under Changed only. Next: Mr. Scott's listening check, then the World sitting. S-177 (a small tile fix) is ready. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 12, 2026 (W4-L3 stage 2, World): the Siren Reef World sitting is written and tested on a scratch copy of Studio 54f782c: art list (4 pieces), S-182 (map), S-183 (Tide Mortar, Siren, Tide Runner; prewritten), S-184 (waves and draft health; prewritten). Next: Mr. Scott banks the art, runs S-182 to S-184, syncs. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 12, 2026 (W4-L3 stage 4): S-175 to S-181 passed (Tests 88 and 9
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 12 (W4-L3 stage 2, World, Opus): art list for Siren Reef in docs/ART-LIST-W4.md (map, Tide Mortar, Siren, Tide Runner). S-182 map trace (AI Studio). S-183 prewritten (studio-code/S-183): Tide Mortar (planned numbers, ground only, physical splash, range 12.5; Cluster Mortar opens in World 5), one shared healer rule for the game and the Lab (the Siren heals exactly like the Forge Weaver, teal ring, no sound), Siren and Tide Runner at the planned numbers, Intel and Spanish, Lab lists. S-184 prewritten: the brief's waves and draft health (Easy 0.24, Normal 0.32, Hard 0.285, Expert 0.285). Tests: lint and build pass, unit 6 of 6, browser 10 of 10 at both sizes (shell hurts ground only; heal exactly 14% after 2.4 s; frost slows the Tide Runner half as much), golden plans 0 moved on four sets. The brief's crossing points were off; corrected to 0.25, 0.31, 0.49, 0.55. 58 finished prompts moved to the archive.
 - Dec 12 (stage 4 closed): Mr. Scott's listening check of Siren Reef: no wrong sounds marked. Next is the World sitting.
 - Dec 12 (Test 90): S-177 to S-181 passed on Studio 54f782c. Code equals studio-code byte for byte; nine rule lines have quiet at both ends and no cut edges; the four vowel sounds are spoken (pitch falls 5 to 11 semitones), old audio unchanged; the silent k and w card shows kn /n/ knot and wr /r/ wrap. Learning card page and listening page rebuilt; page test ALL PASS. Nothing to fix. Mr. Scott re-checks the changed boxes by hand.
 - Dec 12 (S-180): AI Studio got stuck twice recording and appending the four vowel sounds; stopped, nothing synced. Claude cut spoken candidates from words the game already says (at, odd, on, aim, ate, own, oat) and built `vowel-sound-pick.html` (on the test links page). Mr. Scott picks; then a short S-180 adds the four files with no recording. S-181 can run now.
@@ -34,6 +35,6 @@ Updated December 12, 2026 (W4-L3 stage 4): S-175 to S-181 passed (Tests 88 and 9
 ## Do next
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott:** on the learning card page (Ctrl + Shift + R) re-check the boxes that say "Re-recorded since you marked it", and try a short a or o miss in a battle.
-2. Stage 4 done: Mr. Scott's listening check of Siren Reef (Dec 12) marked no wrong sounds.
-3. **Claude (Opus):** the World sitting for Siren Reef (map trace, Tide Mortar, Siren heal, Tide Runner, waves) and the W4-L3 art list; S-177 goes in that batch. Also on the to-do: the music prompt (the two tracks are now in the Studio).
+2. **Mr. Scott (stage 5, World sitting):** bank the four Siren Reef pictures (docs/ART-LIST-W4.md, Level 3), then run S-182 (sync now), S-183, S-184, sync. Then come back to Claude.
+3. **Claude (Sonnet; stage 6):** test S-182 to S-184: map score on the traced roads, final health, rule 3, kill box check, golden plans. Also on the to-do: the music prompt (the two tracks are in the Studio).
 4. **Mr. Scott, when convenient:** listen to the Saltglass Shore section of the listening page. Send the Spanish teacher the Spanish review link.

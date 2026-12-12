@@ -19,7 +19,7 @@ A coral reef at low tide: two sand channels wind east through pink and teal cora
 
 - Road A (fractions of width and height): (0.04, 0.43) rift A, (0.16, 0.29), (0.28, 0.57), (0.40, 0.29), (0.52, 0.57), (0.64, 0.29), join (0.72, 0.50), (0.78, 0.66), Anchor (0.86, 0.80).
 - Road B: (0.04, 0.57) rift B, (0.16, 0.71), (0.28, 0.43), (0.40, 0.71), (0.52, 0.43), (0.64, 0.71), join (0.72, 0.50), then the same road to the Anchor.
-- Crossings near (0.22, 0.50), (0.34, 0.50), (0.46, 0.50) and (0.58, 0.50). A crossing is a plain X: creatures walk straight through, each staying on its own road.
+- Crossings at (0.25, 0.50), (0.31, 0.50), (0.49, 0.50) and (0.55, 0.50) (corrected Dec 12 from the road points; the first draft said 0.22, 0.34, 0.46, 0.58). A crossing is a plain X: creatures walk straight through, each staying on its own road.
 - Buildable: the sand and the coral islands. No-build: the usual Locks bar corner and the Anchor rock.
 - **Coverage score 0.86** (target 0.9 to 1.1; 4% under, by choice, see below). Roads 1,864 and 1,869 px at 1400 wide (equal, so both rifts arrive together). Shared road 21% (Saltglass Shore 42%, The Mirror Shoals 20%). Longest straight run 26% on road A (the last run to the Anchor) and 15% on road B.
 - **Two equal strong areas** (the coral islands around (0.40, 0.50) and (0.64, 0.51)). Saltglass Shore and The Mirror Shoals each had one. Mr. Scott and the robot both found the one junction kill box on Saltglass Shore; here no single spot reaches much more of the road than the next best.

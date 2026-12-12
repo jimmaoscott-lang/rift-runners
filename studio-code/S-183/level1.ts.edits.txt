@@ -1,0 +1,250 @@
+EDITS FOR src/data/level1.ts  (9 edits)
+Written and tested by Claude on Studio commit 54f782c. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 9 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 9 (near line 125; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'flak'
+  | 'flame'
+  | 'harpoon'
+  | 'laser';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'flak'
+  | 'flame'
+  | 'harpoon'
+  | 'laser'
+  | 'mortar';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 9 (near line 182; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'reefcrab'
+  | 'gullswarm'
+  | 'mirrorcrab'
+  | 'deeplurker';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'reefcrab'
+  | 'gullswarm'
+  | 'mirrorcrab'
+  | 'deeplurker'
+  | 'siren'
+  | 'tiderunner';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 9 (near line 206; inside: export interface CreatureDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  arrowResist?: number;
+  // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+  laserResist?: number;
+  regen?: number;
+  splitsInto?: { type: CreatureType; count: number };
+  // S-152B: Frost Witch. Casts Frost Ward on nearby creatures (FROSTFANG_RULES).
+----- REPLACE it with this exact text -----
+  arrowResist?: number;
+  // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+  laserResist?: number;
+  // S-183: a healer pulses like the Forge Weaver (HEALER_RULES). The Balance Lab already reads this field.
+  healer?: number;
+  regen?: number;
+  splitsInto?: { type: CreatureType; count: number };
+  // S-152B: Frost Witch. Casts Frost Ward on nearby creatures (FROSTFANG_RULES).
+----- END EDIT -----
+
+===== EDIT 4 of 9 (near line 1507; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-163 (Claude, W4-L1 brief, Mr. Scott Dec 10): the Harpoon Gun's pin. A Harpoon hit holds a flier (never a boss) in
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-183: Tide Mortar (World 4 Level 3; name: Mr. Scott, Dec 12). Numbers from the Balance Lab's planned data (Power
+  // Plan, locked Dec 9). Ground only. It lobs a heavy shell the longest range in the game; the shell hits every ground
+  // creature where it lands (physical damage, so armor counts). Cluster Mortar opens in World 5.
+  // The Balance Lab fights it as an Ember Cannon shot (behavior 'ember') with physical damage. Do not change without Claude.
+  mortar: {
+    id: 'mortar',
+    name: 'Tide Mortar',
+    shortName: 'Mortar',
+    desc: 'Lobs a heavy shell a long way. The blast hits a whole group. Cannot hit fliers.',
+    kind: 'tower',
+    cost: 135,
+    up: [95, 140],
+    groundOnly: true,
+    behavior: 'ember',
+    damageType: 'physical',
+    levels: [
+      { dmg: 42.5, range: 12.5, rate: 0.45, splash: 3.0 },
+      { dmg: 61.1, range: 12.5, rate: 0.45, splash: 3.0 },
+      { dmg: 84.9, range: 12.5, rate: 0.45, splash: 3.0 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Cluster Mortar',
+        desc: 'Splits into small shells over a wider blast.',
+        cost: 200,
+        stats: { dmg: 90.8, range: 13.0, rate: 0.45, splash: 3.9 },
+      },
+      b: {
+        id: 'b',
+        name: 'Siege Mortar',
+        desc: 'One huge shell. Slower, but it hits very hard.',
+        cost: 200,
+        stats: { dmg: 161.0, range: 13.5, rate: 0.4, splash: 2.3 },
+      },
+    },
+  },
+};
+
+// S-163 (Claude, W4-L1 brief, Mr. Scott Dec 10): the Harpoon Gun's pin. A Harpoon hit holds a flier (never a boss) in
+----- END EDIT -----
+
+===== EDIT 5 of 9 (near line 1522; inside: export const HARPOON_RULES = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// Claude.
+export function laserCannotHurt(c: { laserResist?: number } | undefined): boolean {
+  return (c?.laserResist || 0) >= 1;
+}
+
+// S-152B (Claude, W3-L6 brief): the Frost Witch's ward and the Frostfang Wyrm's three rules. The game engine and
+----- REPLACE it with this exact text -----
+// Claude.
+export function laserCannotHurt(c: { laserResist?: number } | undefined): boolean {
+  return (c?.laserResist || 0) >= 1;
+}
+
+// S-183 (Claude, W4-L3 brief): every healer pulses the way the Forge Weaver does. Every 3.4 seconds (the first pulse
+// 2.4 seconds after it appears) it heals the 3 most hurt creatures within 2.9 of it by 14% of their health (at least
+// 8) and shields them for 3 seconds. The game engine and the Balance Lab both use these numbers. Do not change without
+// Claude.
+export const HEALER_RULES = {
+  firstPulse: 2.4,
+  every: 3.4,
+  range: 2.9,
+  count: 3,
+  healShare: 0.14,
+  minHeal: 8,
+  shieldSeconds: 3.0,
+} as const;
+export function isHealer(type: string, c: { healer?: number } | undefined): boolean {
+  return type === 'weaver' || Boolean(c?.healer);
+}
+
+// S-152B (Claude, W3-L6 brief): the Frost Witch's ward and the Frostfang Wyrm's three rules. The game engine and
+----- END EDIT -----
+
+===== EDIT 6 of 9 (near line 1555; inside: export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  flame: 'World 4',
+  harpoon: 'World 5',
+  laser: 'World 5',
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- REPLACE it with this exact text -----
+  flame: 'World 4',
+  harpoon: 'World 5',
+  laser: 'World 5',
+  mortar: 'World 5',
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- END EDIT -----
+
+===== EDIT 7 of 9 (near line 1579; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'flame',
+  'harpoon',
+  'laser',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'flame',
+  'harpoon',
+  'laser',
+  'mortar',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 8 of 9 (near line 1920; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    slowResist: 0.4,
+    gravityResist: 0.8,
+    armor: 0.2,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    slowResist: 0.4,
+    gravityResist: 0.8,
+    armor: 0.2,
+  },
+  // S-183: World 4 Level 3 creatures, the planned numbers (Power Plan, locked Dec 9). Do not change without Claude.
+  // The Siren heals like the Forge Weaver (HEALER_RULES). The Tide Runner is fast; frost slows it only half as much.
+  siren: {
+    id: 'siren',
+    name: 'Siren',
+    hp: 170,
+    speed: 1.2,
+    anchor: 2,
+    shards: 6,
+    hit: 18,
+    size: 1.0,
+    healer: 1,
+  },
+  tiderunner: {
+    id: 'tiderunner',
+    name: 'Tide Runner',
+    hp: 100,
+    speed: 2.6,
+    anchor: 1,
+    shards: 3,
+    hit: 10,
+    size: 1.0,
+    slowResist: 0.5,
+  },
+};
+
+----- END EDIT -----
+
+===== EDIT 9 of 9 (near line 7337; inside: export const W4_LEVEL3: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  nextLevelId: undefined,
+  vowels: ['oi', 'oy', 'aw', 'au'],
+  runeRate: 0.30,
+  realWords: W4_L3_REAL_WORDS,
+  runes: W4_L3_RUNES,
+  cutscenes: W4_L3_CUTSCENES,
+----- REPLACE it with this exact text -----
+  nextLevelId: undefined,
+  vowels: ['oi', 'oy', 'aw', 'au'],
+  runeRate: 0.30,
+  // S-183: the Tide Mortar joins. Chain Harpoon, Twin Laser and Cluster Mortar open in World 5.
+  defenders: [...W4_LEVEL2.defenders, 'mortar'],
+  lockedSpecs: { harpoon: 'a', laser: 'a', mortar: 'a' },
+  realWords: W4_L3_REAL_WORDS,
+  runes: W4_L3_RUNES,
+  cutscenes: W4_L3_CUTSCENES,
+----- END EDIT -----

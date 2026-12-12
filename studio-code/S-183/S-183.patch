@@ -1,0 +1,594 @@
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index c844840..2f93dd6 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -191,9 +191,10 @@ export function reachRatio(r: number | undefined): number {
+ 
+ // S-144: towers built after the Power Plan locked (Dec 9) keep their planned place and planned numbers in the
+ // Power Plan, so the tower order and every Power Plan number stay as locked. The Flak Cannon is the first,
+-// the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169).
++// the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
++// Tide Mortar the fifth (S-183).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar'
+ );
+ 
+ /**
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 07a909b..6380d13 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -14,6 +14,8 @@ import {
+   FORGE_CONFIG,
+   FROSTFANG_RULES,
+   HARPOON_RULES,
++  HEALER_RULES,
++  isHealer,
+   getLevelWaves,
+   laserCannotHurt,
+   HERO_POWER_ORDER,
+@@ -1796,7 +1798,7 @@ class HeadlessBattleSim {
+       foamBurnDps: 0,
+       foamAge: 0,
+       shieldTimer: 0,
+-      abilityCd: type === 'weaver' ? 2.4 : type === 'ironwarden' ? 4.8 : type === 'galewraith' ? 3.2 : 0,
++      abilityCd: isHealer(type, cfg) ? HEALER_RULES.firstPulse : type === 'ironwarden' ? 4.8 : type === 'galewraith' ? 3.2 : 0,
+       dashTimer: 0,
+       summonsUsed: 0,
+       heldBy: null,
+@@ -2206,11 +2208,12 @@ class HeadlessBattleSim {
+       }
+ 
+       // Forge Weaver: periodic Golden Forge Pulse heals & shields up to 3 nearby allies (lines 2203-2237)
+-      if (cr.type === 'weaver' || Boolean(crCfg.healer)) {
++      // S-183: every healer (the Siren too) pulses the same way, with the game's HEALER_RULES.
++      if (isHealer(cr.type, crCfg)) {
+         cr.abilityCd -= dt;
+         if (cr.abilityCd <= 0) {
+-          cr.abilityCd = 3.4;
+-          const auraR = 2.9 * RANGE_UNIT_PX;
++          cr.abilityCd = HEALER_RULES.every;
++          const auraR = HEALER_RULES.range * RANGE_UNIT_PX;
+           const allies = this.creatures
+             .filter(
+               (a) =>
+@@ -2219,11 +2222,11 @@ class HeadlessBattleSim {
+                 within(a.x - cr.x, a.y - cr.y, auraR)
+             )
+             .sort((a, b) => a.hp / Math.max(1, a.maxHp) - b.hp / Math.max(1, b.maxHp))
+-            .slice(0, 3);
++            .slice(0, HEALER_RULES.count);
+           for (const ally of allies) {
+-            const healAmt = Math.max(8, Math.round(ally.maxHp * 0.14));
++            const healAmt = Math.max(HEALER_RULES.minHeal, Math.round(ally.maxHp * HEALER_RULES.healShare));
+             ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
+-            ally.shieldTimer = Math.max(ally.shieldTimer, 3.0);
++            ally.shieldTimer = Math.max(ally.shieldTimer, HEALER_RULES.shieldSeconds);
+           }
+         }
+       } else if (crCfg.frostWard) {
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index ae125f6..5e30528 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -71,12 +71,13 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   flame: 'b',
+   harpoon: 'b',
+   laser: 'b',
++  mortar: 'b',
+ };
+ 
+ // S-163: the Harpoon Gun joins both lists.
+ const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon'];
+-// S-169: the Laser Turret joins the damage list.
+-const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'archer'];
++// S-169: the Laser Turret joins the damage list. S-183: the Tide Mortar too.
++const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'mortar', 'archer'];
+ 
+ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   wisp: [],
+@@ -106,6 +107,8 @@ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   gullswarm: ['flak', 'harpoon', 'tesla'],
+   mirrorcrab: ['flame', 'acid', 'tesla'],
+   deeplurker: ['laser', 'tesla', 'rail'],
++  siren: ['mortar', 'rail'],
++  tiderunner: ['tesla', 'flame', 'mortar'],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+@@ -491,7 +494,7 @@ export function plansFor(
+   const price = D.filter((t) => getLim(t) === undefined).sort(
+     (a, b) => (getDef(b)?.cost ?? 0) - (getDef(a)?.cost ?? 0)
+   );
+-  const aoe: DefenderType[] = (['tesla', 'ember', 'flame'] as DefenderType[]).filter((t) => D.includes(t));
++  const aoe: DefenderType[] = (['tesla', 'ember', 'flame', 'mortar'] as DefenderType[]).filter((t) => D.includes(t));
+   const flies = getLevelWaves(L, difficulty).some((w) =>
+     w.groups.some((g) => Boolean(getCr(g.type)?.flying))
+   );
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index 9b44152..9a19547 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -1037,7 +1037,7 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index b2dc1f7..a0248ad 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1112,6 +1112,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-183 (Claude, Dec 12). New lines for the Spanish teacher review.
++  mortar: {
++    nameEs: 'Mortero de Marea',
++    descEs: 'Lanza un proyectil pesado muy lejos. La explosión golpea a todo un grupo. No puede golpear a los voladores.',
++    spec: {
++      a: {
++        nameEs: 'Mortero de Racimo',
++        descEs: 'Se divide en proyectiles pequeños en una explosión más amplia.',
++      },
++      b: {
++        nameEs: 'Mortero de Asedio',
++        descEs: 'Un proyectil enorme. Más lento, pero golpea muy fuerte.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index e9707cd..001c0e2 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -235,6 +235,21 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esDoes: 'Una bestia enorme y lenta de las profundidades. El hielo y la gravedad casi no la frenan.',
+     esBeats: 'Fija un Laser en ella. Mientras más tiempo dura el rayo, más fuerte quema.',
+   },
++  // S-183 (Claude, W4-L3 brief). New Spanish lines for the Spanish teacher review.
++  siren: {
++    id: 'siren',
++    does: 'Its song heals the creatures near it and shields them for a moment.',
++    beats: 'Hit it first, or hit the whole group with a Tide Mortar.',
++    esDoes: 'Su canto cura a las criaturas cercanas y las protege por un momento.',
++    esBeats: 'Atácala primero, o golpea a todo el grupo con un Tide Mortar.',
++  },
++  tiderunner: {
++    id: 'tiderunner',
++    does: 'Very fast. Frost slows it only half as much.',
++    beats: 'Catch it with Tesla, flame or a wide blast.',
++    esDoes: 'Muy rápido. El hielo solo lo frena la mitad.',
++    esBeats: 'Atrápalo con Tesla, fuego o una explosión amplia.',
++  },
+ };
+ 
+ export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 5741381..16c8d9b 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -125,7 +125,8 @@ export type DefenderType =
+   | 'flak'
+   | 'flame'
+   | 'harpoon'
+-  | 'laser';
++  | 'laser'
++  | 'mortar';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -182,7 +183,9 @@ export type CreatureType =
+   | 'reefcrab'
+   | 'gullswarm'
+   | 'mirrorcrab'
+-  | 'deeplurker';
++  | 'deeplurker'
++  | 'siren'
++  | 'tiderunner';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -206,6 +209,8 @@ export interface CreatureDef {
+   arrowResist?: number;
+   // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+   laserResist?: number;
++  // S-183: a healer pulses like the Forge Weaver (HEALER_RULES). The Balance Lab already reads this field.
++  healer?: number;
+   regen?: number;
+   splitsInto?: { type: CreatureType; count: number };
+   // S-152B: Frost Witch. Casts Frost Ward on nearby creatures (FROSTFANG_RULES).
+@@ -1507,6 +1512,43 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-183: Tide Mortar (World 4 Level 3; name: Mr. Scott, Dec 12). Numbers from the Balance Lab's planned data (Power
++  // Plan, locked Dec 9). Ground only. It lobs a heavy shell the longest range in the game; the shell hits every ground
++  // creature where it lands (physical damage, so armor counts). Cluster Mortar opens in World 5.
++  // The Balance Lab fights it as an Ember Cannon shot (behavior 'ember') with physical damage. Do not change without Claude.
++  mortar: {
++    id: 'mortar',
++    name: 'Tide Mortar',
++    shortName: 'Mortar',
++    desc: 'Lobs a heavy shell a long way. The blast hits a whole group. Cannot hit fliers.',
++    kind: 'tower',
++    cost: 135,
++    up: [95, 140],
++    groundOnly: true,
++    behavior: 'ember',
++    damageType: 'physical',
++    levels: [
++      { dmg: 42.5, range: 12.5, rate: 0.45, splash: 3.0 },
++      { dmg: 61.1, range: 12.5, rate: 0.45, splash: 3.0 },
++      { dmg: 84.9, range: 12.5, rate: 0.45, splash: 3.0 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Cluster Mortar',
++        desc: 'Splits into small shells over a wider blast.',
++        cost: 200,
++        stats: { dmg: 90.8, range: 13.0, rate: 0.45, splash: 3.9 },
++      },
++      b: {
++        id: 'b',
++        name: 'Siege Mortar',
++        desc: 'One huge shell. Slower, but it hits very hard.',
++        cost: 200,
++        stats: { dmg: 161.0, range: 13.5, rate: 0.4, splash: 2.3 },
++      },
++    },
++  },
+ };
+ 
+ // S-163 (Claude, W4-L1 brief, Mr. Scott Dec 10): the Harpoon Gun's pin. A Harpoon hit holds a flier (never a boss) in
+@@ -1524,6 +1566,23 @@ export function laserCannotHurt(c: { laserResist?: number } | undefined): boolea
+   return (c?.laserResist || 0) >= 1;
+ }
+ 
++// S-183 (Claude, W4-L3 brief): every healer pulses the way the Forge Weaver does. Every 3.4 seconds (the first pulse
++// 2.4 seconds after it appears) it heals the 3 most hurt creatures within 2.9 of it by 14% of their health (at least
++// 8) and shields them for 3 seconds. The game engine and the Balance Lab both use these numbers. Do not change without
++// Claude.
++export const HEALER_RULES = {
++  firstPulse: 2.4,
++  every: 3.4,
++  range: 2.9,
++  count: 3,
++  healShare: 0.14,
++  minHeal: 8,
++  shieldSeconds: 3.0,
++} as const;
++export function isHealer(type: string, c: { healer?: number } | undefined): boolean {
++  return type === 'weaver' || Boolean(c?.healer);
++}
++
+ // S-152B (Claude, W3-L6 brief): the Frost Witch's ward and the Frostfang Wyrm's three rules. The game engine and
+ // the Balance Lab both read these, so they agree. Do not change without Claude.
+ export const FROSTFANG_RULES = {
+@@ -1555,6 +1614,7 @@ export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+   flame: 'World 4',
+   harpoon: 'World 5',
+   laser: 'World 5',
++  mortar: 'World 5',
+ };
+ 
+ export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+@@ -1579,6 +1639,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'flame',
+   'harpoon',
+   'laser',
++  'mortar',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -1921,6 +1982,30 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     gravityResist: 0.8,
+     armor: 0.2,
+   },
++  // S-183: World 4 Level 3 creatures, the planned numbers (Power Plan, locked Dec 9). Do not change without Claude.
++  // The Siren heals like the Forge Weaver (HEALER_RULES). The Tide Runner is fast; frost slows it only half as much.
++  siren: {
++    id: 'siren',
++    name: 'Siren',
++    hp: 170,
++    speed: 1.2,
++    anchor: 2,
++    shards: 6,
++    hit: 18,
++    size: 1.0,
++    healer: 1,
++  },
++  tiderunner: {
++    id: 'tiderunner',
++    name: 'Tide Runner',
++    hp: 100,
++    speed: 2.6,
++    anchor: 1,
++    shards: 3,
++    hit: 10,
++    size: 1.0,
++    slowResist: 0.5,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+@@ -7337,6 +7422,9 @@ export const W4_LEVEL3: LevelConfig = {
+   nextLevelId: undefined,
+   vowels: ['oi', 'oy', 'aw', 'au'],
+   runeRate: 0.30,
++  // S-183: the Tide Mortar joins. Chain Harpoon, Twin Laser and Cluster Mortar open in World 5.
++  defenders: [...W4_LEVEL2.defenders, 'mortar'],
++  lockedSpecs: { harpoon: 'a', laser: 'a', mortar: 'a' },
+   realWords: W4_L3_REAL_WORDS,
+   runes: W4_L3_RUNES,
+   cutscenes: W4_L3_CUTSCENES,
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 0023b44..133fe42 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -15,6 +15,8 @@ import {
+   specOpensLabel,
+   FROSTFANG_RULES,
+   HARPOON_RULES,
++  HEALER_RULES,
++  isHealer,
+   laserCannotHurt,
+   WaveDef,
+ } from '../data/level1';
+@@ -224,7 +226,7 @@ interface CreatureRuntime {
+ }
+ 
+ interface ProjectileRuntime {
+-  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame';
++  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar';
+   sourceDef?: DefenderRuntime;
+   sx: number;
+   sy: number;
+@@ -2269,7 +2271,7 @@ export class BattleEngine {
+       shieldTimer: 0,
+       dotAccum: 0,
+       resistTextCd: 0,
+-      abilityCd: type === 'weaver' ? 2.4 : type === 'ironwarden' ? 4.8 : type === 'galewraith' ? 3.2 : 0,
++      abilityCd: isHealer(type, CREATURES[type]) ? HEALER_RULES.firstPulse : type === 'ironwarden' ? 4.8 : type === 'galewraith' ? 3.2 : 0,
+       dashTimer: 0,
+       summonsUsed: 0,
+       heldBy: null,
+@@ -3048,12 +3050,14 @@ export class BattleEngine {
+         continue;
+       }
+ 
+-      // Forge Weaver: periodic Golden Forge Pulse heals & shields up to 3 nearby allies
+-      if (cr.type === 'weaver') {
++      // Forge Weaver: periodic Golden Forge Pulse heals & shields up to 3 nearby allies.
++      // S-183: every healer (the Siren too) pulses the same way (HEALER_RULES). The Weaver's pulse is gold; the
++      // Siren's is a soft teal ring, and the creatures it heals flash teal. No sound (Claude's pick, Mr. Scott Dec 12).
++      if (isHealer(cr.type, crCfg)) {
+         cr.abilityCd -= dt;
+         if (cr.abilityCd <= 0) {
+-          cr.abilityCd = 3.4;
+-          const auraR = 2.9 * this.RANGE_UNIT_PX;
++          cr.abilityCd = HEALER_RULES.every;
++          const auraR = HEALER_RULES.range * this.RANGE_UNIT_PX;
+           const allies = this.creatures
+             .filter(
+               (a) =>
+@@ -3062,25 +3066,27 @@ export class BattleEngine {
+                 Math.hypot(a.x - cr.x, a.y - cr.y) <= auraR
+             )
+             .sort((a, b) => a.hp / Math.max(1, a.maxHp) - b.hp / Math.max(1, b.maxHp))
+-            .slice(0, 3);
++            .slice(0, HEALER_RULES.count);
+           if (allies.length > 0) {
++            // S-183 look: AI Studio may restyle (the Siren's teal ring and flash)
++            const teal = cr.type !== 'weaver';
+             this.rings.push({
+               x: cr.x,
+               y: cr.y - 24,
+               r0: 12,
+               r1: auraR * 0.72,
+-              color: '#fbbf24',
++              color: teal ? '#2dd4bf' : '#fbbf24',
+               lineWidth: 3.5,
+               age: 0,
+               life: 0.48,
+               fillAlpha: 0.08,
+             });
+             for (const ally of allies) {
+-              const healAmt = Math.max(8, Math.round(ally.maxHp * 0.14));
++              const healAmt = Math.max(HEALER_RULES.minHeal, Math.round(ally.maxHp * HEALER_RULES.healShare));
+               ally.hp = Math.min(ally.maxHp, ally.hp + healAmt);
+-              ally.shieldTimer = Math.max(ally.shieldTimer, 3.0);
+-              this.spawnBurst(ally.x, ally.y - 28, '#fde047', 6);
+-              this.spawnFloatingText(ally.x, ally.y - 54, `+${healAmt}`, '#fde047', 0.9);
++              ally.shieldTimer = Math.max(ally.shieldTimer, HEALER_RULES.shieldSeconds);
++              this.spawnBurst(ally.x, ally.y - 28, teal ? '#5eead4' : '#fde047', 6);
++              this.spawnFloatingText(ally.x, ally.y - 54, `+${healAmt}`, teal ? '#99f6e4' : '#fde047', 0.9);
+             }
+           }
+         }
+@@ -3503,6 +3509,49 @@ export class BattleEngine {
+             sound.sfx('cannonFire', 60);
+           }
+         }
++      } else if (def.type === 'mortar') {
++        // S-183 Tide Mortar: ground only. Lobs a heavy shell; every ground creature within the splash where it lands
++        // takes physical damage (armor counts). The timing matches the Balance Lab (an Ember Cannon shot).
++        def.cd -= dt * rateBoost;
++        if (def.cd <= 0) {
++          const rangePx = (st.range || 12.5) * this.RANGE_UNIT_PX;
++          const inRange = this.sortTargetsByPriority(
++            this.creatures.filter(
++              (cr) =>
++                cr.alive &&
++                !this.isFlying(cr) &&
++                this.canTarget(cr) &&
++                Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++            ),
++            def.targetMode
++          );
++          const target = inRange[0] || null;
++          if (target) {
++            def.cd = 1 / (st.rate || 0.45);
++            def.recoil = 0.85;
++            def.facingLeft = target.x < def.pad.x;
++            this.projectiles.push({
++              kind: 'mortar',
++              sourceDef: def,
++              sx: def.pad.x,
++              sy: def.pad.y - 62,
++              x: def.pad.x,
++              y: def.pad.y - 62,
++              tx: target.x,
++              ty: target.y - 16,
++              target,
++              progress: 0,
++              duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
++              // S-183 look: AI Studio may restyle (a high arc)
++              arcHeight: 150,
++              dmg: st.dmg || 42.5,
++              splashRadius: (st.splash || 3.0) * this.RANGE_UNIT_PX,
++              color: '#475569',
++            });
++            this.spawnBurst(def.pad.x, def.pad.y - 62, '#cbd5e1', 6);
++            sound.sfx('cannonFire', 70);
++          }
++        }
+       } else if (def.type === 'flak') {
+         // S-144 Flak Cannon: aims at flying creatures only. Splash (base and Storm Flak) hurts fliers only.
+         // Seeker Flak has no splash: one heavy shell at one flier.
+@@ -4461,7 +4510,7 @@ export class BattleEngine {
+       const p = this.projectiles[i];
+       if (p.target.alive) {
+         p.tx = p.target.x;
+-        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' ? 14 : p.kind === 'flak' ? 34 : 22);
++        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' ? 14 : p.kind === 'flak' ? 34 : 22);
+       }
+       p.progress += dt / p.duration;
+       if (p.progress >= 1) {
+@@ -4532,6 +4581,29 @@ export class BattleEngine {
+             this.damageCreature(p.target, p.dmg, { damageType: 'physical', source: 'flak', sourceDef: p.sourceDef });
+           }
+           sound.sfx('explosion', 35);
++        } else if (p.kind === 'mortar') {
++          // S-183: the shell lands. Ground creatures within the splash take physical damage; fliers take none.
++          const r = p.splashRadius || 0;
++          // S-183 look: AI Studio may restyle (a gray splash ring)
++          this.rings.push({
++            x: p.tx,
++            y: p.ty,
++            r0: 10,
++            r1: r * 1.05,
++            color: '#94a3b8',
++            lineWidth: 6,
++            age: 0,
++            life: 0.45,
++            fillAlpha: 0.18,
++          });
++          if (!this.isCalmMotion()) this.spawnBurst(p.tx, p.ty, '#cbd5e1', 10);
++          for (const cr of this.creatures) {
++            if (!cr.alive || this.isFlying(cr)) continue;
++            if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
++              this.damageCreature(cr, p.dmg, { damageType: 'physical', source: 'mortar', sourceDef: p.sourceDef });
++            }
++          }
++          sound.sfx('explosion', 60);
+         } else if (p.kind === 'flame') {
+           // S-152: the fire lands. Ground creatures within the splash take fire damage; fliers take none.
+           const r = p.splashRadius || 0;
+@@ -5417,7 +5489,7 @@ export class BattleEngine {
+             ? 104
+             : this.buildSel === 'tesla'
+             ? 108
+-            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame'
++            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar'
+             ? 104
+             : this.buildSel === 'frost'
+             ? 102
+@@ -5803,7 +5875,7 @@ export class BattleEngine {
+         ? 104
+         : def.type === 'tesla'
+         ? 108
+-        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame'
++        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar'
+         ? 104
+         : def.type === 'frost'
+         ? 102
+@@ -6140,6 +6212,10 @@ export class BattleEngine {
+         ? 98
+         : cr.type === 'deeplurker'
+         ? 108
++        : cr.type === 'siren'
++        ? 82
++        : cr.type === 'tiderunner'
++        ? 74
+         : 58;
+ 
+     const drawW = sprite
+@@ -6450,6 +6526,21 @@ export class BattleEngine {
+         continue;
+       }
+ 
++      if (p.kind === 'mortar') {
++        // S-183 look: AI Studio may restyle (a dark round shell)
++        ctx.save();
++        ctx.translate(p.x, p.y);
++        ctx.fillStyle = p.color;
++        ctx.strokeStyle = '#0f172a';
++        ctx.lineWidth = 2.5;
++        ctx.beginPath();
++        ctx.arc(0, 0, 9, 0, Math.PI * 2);
++        ctx.fill();
++        ctx.stroke();
++        ctx.restore();
++        continue;
++      }
++
+       if (p.kind === 'flak') {
+         // S-144 look: AI Studio may restyle (small bright shell)
+         ctx.save();
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 3d978e5..d0f4066 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -17,6 +17,7 @@ export type SpriteKey =
+   | 'flame'
+   | 'harpoon'
+   | 'laser'
++  | 'mortar'
+   | 'thornback'
+   | 'wisp'
+   | 'bramble'
+@@ -44,6 +45,8 @@ export type SpriteKey =
+   | 'gullswarm'
+   | 'mirrorcrab'
+   | 'deeplurker'
++  | 'siren'
++  | 'tiderunner'
+   | 'warden';
+ 
+ export interface SpriteAsset {
+@@ -101,6 +104,7 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   flame: '/src/assets/images/sprite_flamethrower_1796667916928.jpg',
+   harpoon: '/src/assets/images/sprite_harpoon_gun_1796921119202.jpg',
+   laser: '/src/assets/images/sprite_laser_turret_1796956696480.jpg',
++  mortar: '/src/assets/images/sprite_harpoon_gun_1796921119202.jpg',
+   thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+   wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+   bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',
+@@ -128,6 +132,8 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   gullswarm: '/src/assets/images/sprite_gull_swarm_1796921123206.jpg',
+   mirrorcrab: '/src/assets/images/sprite_mirror_crab_1796956833380.jpg',
+   deeplurker: '/src/assets/images/sprite_deep_lurker_1796956922219.jpg',
++  siren: '/src/assets/images/sprite_mirror_crab_1796956833380.jpg',
++  tiderunner: '/src/assets/images/sprite_reef_crab_1796921121809.jpg',
+   warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+ };
+ 

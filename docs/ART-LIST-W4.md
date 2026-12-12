@@ -1,6 +1,6 @@
 # World 4 Art List (the art bank)
 
-Written December 11, 2026 (Claude), at W4-L2 stage 2. Checked against Studio c5ed3b8 (`src/game/sprites.ts`, `src/assets/images/`, `CanvasBattleEngine.ts`). World 4 Level 1 (Saltglass Shore) was banked from its brief and is done; this list starts with Level 2. Later World 4 levels are added here at their own stage 2.
+Written December 11, 2026 (Claude), at W4-L2 stage 2. Checked against Studio c5ed3b8 (`src/game/sprites.ts`, `src/assets/images/`, `CanvasBattleEngine.ts`). World 4 Level 1 (Saltglass Shore) was banked from its brief and is done; this list starts with Level 2. Level 3 (Siren Reef) added December 12 at its stage 2. Later World 4 levels are added here at their own stage 2.
 
 The how-to, the banking rules and "How the Studio uses art" are the same as World 3: read the first sections of `docs/ART-LIST-W3.md` once. The short version is below.
 
@@ -99,6 +99,78 @@ Make a game sprite of a Deep Lurker, a huge slow sea beast for a teen fantasy to
 
 ---
 
+## Level 3: Siren Reef
+
+Reading lesson: oi, oy, aw and au, and silent k and w. A coral reef at low tide: two sand channels braid through pink and teal coral and cross four times. New tower: Tide Mortar. New creatures: Siren and Tide Runner. Brief: `docs/BRIEF-W4-L3.md` (sections 1, 3, 4 and 10). Map sketch: `docs/W4-L3-map-sketch.png`.
+
+**Order for W4-L3:** bank all four pieces before you run S-182 (the map prompt). S-183 wires the three sprites. All four together are under 0.6 MB and 4 files.
+
+### [ ] W4-L3-A. Map: Siren Reef
+
+- **Where used:** the battlefield of W4-L3. S-182 traces the two roads on it, so the road shapes must follow the layout below and the sketch `docs/W4-L3-map-sketch.png`.
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The sea cave** in the west reef wall has two mouths, one above the other: **rift A** (upper) at (0.04, 0.43) and **rift B** (lower) at (0.04, 0.57). Each is a purple swirl.
+  - **Road A** zigzags east from rift A: (0.04, 0.43), (0.16, 0.29), (0.28, 0.57), (0.40, 0.29), (0.52, 0.57), (0.64, 0.29), then the meeting point (0.72, 0.50).
+  - **Road B** is its mirror image from rift B: (0.04, 0.57), (0.16, 0.71), (0.28, 0.43), (0.40, 0.71), (0.52, 0.43), (0.64, 0.71), then the same meeting point (0.72, 0.50).
+  - **Four crossings** on the middle line, near (0.25, 0.50), (0.31, 0.50), (0.49, 0.50) and (0.55, 0.50). Each is a plain X: the two channels pass straight through each other, no roundabout, no bridge.
+  - **Diamond coral islands** fill the loops of the braid: the two big diamonds between the second and third crossings (around (0.40, 0.50)) and between the fourth crossing and the meeting point (around (0.64, 0.50)), and the small ones between the first and second and the third and fourth crossings.
+  - **One road** then runs from (0.72, 0.50) through (0.78, 0.66) to the **Rift Anchor** at (0.86, 0.80): an old bell buoy crusted with coral, with a cyan glow at the top, standing on a round rock.
+- **Must show:** warm sand channels, pink and teal coral, a few tide pools and dark rocks. Both channels the same width as Saltglass Shore's, and both look the same (no color difference). Open sand and low coral everywhere else, with no painted pads, so towers can go almost anywhere (the Lab scored the map that way). The coral islands must look like places you can stand.
+- **Keep clear of:** road, rift or Anchor in the bottom-left corner (28% wide by 18% high; the Rift Locks bar sits there).
+- **Spec:** `src/assets/images/map_w4_l3_siren_reef_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** both roads start inside their own cave mouth, zigzag like the sketch, cross four times on the middle line, meet once and end at the bell buoy; the crossings read as plain X crossings; the bottom-left corner is plain sand or water; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Siren Reef in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg): warm beige sand, turquoise and teal water, cream road with a thin darker edge, the same road width. Scene: a coral reef at low tide, warm sand channels winding through pink and teal coral, a few tide pools and dark rocks. Positions are fractions of the picture's width and height, from the top left. In the west reef wall is one sea cave with two purple swirling rift mouths, one above the other: the upper one at (0.04, 0.43) and the lower one at (0.04, 0.57). Road A starts in the upper rift and zigzags east through (0.16, 0.29), (0.28, 0.57), (0.40, 0.29), (0.52, 0.57), (0.64, 0.29) to (0.72, 0.50). Road B starts in the lower rift and is its mirror image: (0.16, 0.71), (0.28, 0.43), (0.40, 0.71), (0.52, 0.43), (0.64, 0.71) to the same point (0.72, 0.50). The two roads cross each other four times on the middle line, near (0.25, 0.50), (0.31, 0.50), (0.49, 0.50) and (0.55, 0.50); each crossing is a plain X where the two sand channels pass straight through each other, with no bridge and no roundabout. Between the crossings are diamond-shaped coral islands. From (0.72, 0.50) one road runs through (0.78, 0.66) to an old bell buoy crusted with coral, with a glowing cyan light at the top, standing on a round rock at (0.86, 0.80). Both roads look the same. Everything else is open sand and low coral, with no tower pads. Keep the bottom-left corner (28% of the width, 18% of the height) free of road, rift and buoy. No text, no creatures, no towers. Save as src/assets/images/map_w4_l3_siren_reef_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W4-L3-B. Tide Mortar (tower sprite)
+
+- **Where used:** the new tower (code id `mortar`, cost 135). Tower bar, Loadout, Level Report, Intel and the map. S-183 lobs the shell from a point near the top of the sprite.
+- **Must show:** a squat, heavy sea-salvage mortar: the round wooden barrel base with iron bands and one purple rift gem like the other towers, a thick short iron mortar tube on top pointing **straight up**, with barnacles and a little seaweed on the iron. Dark iron, weathered brass, sea green.
+- **Different from:** the Ember Cannon (no fire, no glowing orange, no long barrel), the Harpoon Gun (no spear, no rope), the Flak Cannon (no twin barrels). A wide, stubby tube pointing up is the key shape.
+- **Spec:** `src/assets/images/sprite_tide_mortar_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view, left and right the same. Fills about 85% of the square. Drawn 104 units tall in game (set in S-183).
+- **Check it:** at 64 pixels you see a squat tower with a fat tube pointing up; it is clearly not the Ember Cannon; closed dark outline; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of a Tide Mortar defender tower for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A squat, heavy sea-salvage mortar: a round wooden barrel base with iron bands and one small purple gem, and on top a thick, short, wide iron mortar tube pointing straight up, with barnacles and a little seaweed on the iron. Dark iron, weathered brass and sea green. No fire, no glow, no long barrel, no spear, no rope. Front view, the same on the left and right, nothing pointing sideways. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_tide_mortar_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W4-L3-C. Siren (creature sprite)
+
+- **Where used:** new creature (code id `siren`; 170 health, heals the creatures near it). When it heals, a teal ring pulses out (drawn in code, S-183).
+- **Must show:** a sleek sea creature standing on the reef on two strong finned legs, with a long fin crest along its head and back, a long tail, and a softly glowing **teal** throat (its song). Blue-gray and deep teal skin with pale belly scales. A faint purple rift glow in the eyes.
+- **Avoid (teen-appropriate):** no mermaid, no human face or body, no hair, nothing that looks like a woman or a cartoon fish.
+- **Different from:** the Forge Weaver (cloaked figure with gold), the Gale Wraith (ghostly). This is a real animal-like sea beast.
+- **Spec:** `src/assets/images/sprite_siren_<number>.jpg`. 512 x 512, white background, 30 to 90 KB. Faces **right**. Fills 85% of the square. Drawn 82 units tall in game, the same as a Gale Wraith.
+- **Check it:** at 64 pixels it reads as a sleek sea creature with a glowing throat; nothing human-looking.
+- **Art request:**
+
+```
+Make a game sprite of a Siren, a sea creature for a teen fantasy tower defense game, in the same style as the Reef Crab sprite (src/assets/images/sprite_reef_crab_1796921121809.jpg). A sleek sea beast standing on two strong finned legs, with a long fin crest along its head and back, a long tail, and a softly glowing teal throat. Blue-gray and deep teal skin with pale belly scales, a faint purple glow in the eyes. It is an animal: no mermaid, no human face or body, no hair, not cute, no blood. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_siren_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W4-L3-D. Tide Runner (creature sprite)
+
+- **Where used:** new creature (code id `tiderunner`; 100 health, the fastest ground creature in World 4; frost slows it only half as much).
+- **Must show:** a low, fast, streamlined sea creature, part eel and part lizard, mid-stride on four short legs, a long whipping tail, swept-back fins, smooth wet skin in sea green and slate with a pale stripe down its side. A faint purple glow in the eyes.
+- **Different from:** the Rime Hound (furry wolf) and the Deep Lurker (huge and heavy). This one is small, thin and built for speed.
+- **Spec:** `src/assets/images/sprite_tide_runner_<number>.jpg`. 512 x 512, white background, 30 to 90 KB. Faces **right**. Fills 85% of the square, wider than tall is fine. Drawn 74 units tall in game, a little smaller than a Gale Wraith.
+- **Check it:** at 64 pixels it reads as a fast, low sea creature; clearly not the Rime Hound or the Deep Lurker.
+- **Art request:**
+
+```
+Make a game sprite of a Tide Runner, a fast sea creature for a teen fantasy tower defense game, in the same style as the Reef Crab sprite (src/assets/images/sprite_reef_crab_1796921121809.jpg). A low, thin, streamlined creature, part eel and part lizard, mid-stride on four short legs, with a long whipping tail, swept-back fins, smooth wet skin in sea green and slate, a pale stripe down its side and a faint purple glow in the eyes. Built for speed, not heavy. Not cute, no blood. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_tide_runner_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects (drawn in code, nothing to bank)
+
+The Mortar shell (a dark round shell on a high arc, a gray splash ring where it lands) and the Siren's heal (a soft teal ring, healed creatures flash teal, no sound) are already written in S-183.
+
+---
+
 ## Later World 4 levels
 
-Added at each level's stage 2 (W4-L3, W4-L4, W4-L5).
+Added at each level's stage 2 (W4-L4, W4-L5).
