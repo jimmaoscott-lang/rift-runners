@@ -166,3 +166,5 @@ These are first guesses. Exact health comes from the repaired robot on 8 seeds, 
 - Bonus waves on Furnace Core: he first thought the option did not appear after this win, then said he most likely clicked past it. No check needed unless it happens again.
 - **The Mirror Shoals, Normal, health 0.33 (dials at default, confirmed by him):** won on the second attempt, Rift Anchor 14 of 20, read at 82% right the first time, 84 words. The bonus waves option appeared here.
 - Call: hold Mirror Shoals Normal at 0.33. It meets the Normal target (a win on try 1 or 2). S-192's 41% cut would have made it far too easy. The robot's drop on this cell after the water closed did not show up in play.
+- **Dawnbreak Terrace, Expert, health 0.196 (dials at default):** Mr. Scott lost about 3 times; his son won on his first try with the Rift Anchor at 18 of 20, using six towers grouped at the first bend.
+- Call: hold Dawnbreak Terrace Expert at 0.196. One player needs several tries and a strong plan wins cleanly, which is the Expert target. It matches the robot's reading (best plan wins 60 to 75%), so the robot's best plan number tracked play on this cell.
