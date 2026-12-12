@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Rift Runners: learning card check</title>
+<!-- Built by tools/rule-card-check/build.py from page.html. Edit page.html, then rebuild. -->
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:Lexend;font-weight:700;src:url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2')}
+body{margin:0;background:#0b0e24;color:#fff;font-family:Lexend,sans-serif}
+main{max-width:960px;margin:0 auto;padding:20px 14px 90px}
+h1{color:#ffd76a;margin:0 0 6px;font-size:28px}
+h2{color:#7fe3ff;margin:30px 0 10px;font-size:22px}
+p,li{color:#cfd6ff;line-height:1.5;font-size:16px}
+.bar{position:sticky;top:0;background:#0b0e24f2;padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2;border-bottom:1px solid #2a3470}
+.bar label,.bar span{font-size:16px;color:#cfd6ff}
+select{font:16px Lexend,sans-serif;padding:6px;border-radius:8px;background:#1d2550;color:#fff;border:2px solid #3a4590}
+button{font:700 16px Lexend,sans-serif;border-radius:8px;border:0;padding:8px 12px;cursor:pointer;min-height:40px}
+.big{background:#ffd76a;color:#201800;font-size:17px;padding:10px 16px}
+.play{background:#2bb3c9;color:#fff}.stop{background:#2a3470;color:#fff}
+.card{background:#141a33;border:2px solid #2a3470;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card.ok{border-color:#3ddc84}.card.redo{border-color:#ff6b6b}.card.timing{border-color:#ffb347}.card.now{outline:3px solid #fff}
+.names{font-size:15px;color:#a5b4fc;margin-bottom:6px}
+.line{font-size:24px;line-height:1.45;font-weight:700;color:#fff;margin:4px 0 10px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{display:flex;align-items:center;gap:8px;background:#1d2550;border:2px solid #3a4590;border-radius:10px;padding:5px 8px}
+.chip b{font-size:22px;color:#ffd76a}.chip .show{font-size:18px;color:#7fe3ff}.chip .w{font-size:22px}
+.chip.unused{opacity:.6}
+.chip button{padding:4px 10px;min-height:34px;font-size:14px}
+.where{font-size:13px;color:#94a3b8;margin-top:2px}
+.clipinfo{font-size:16px;color:#cfd6ff;margin:8px 0 4px}
+.clipinfo .len{font-size:20px;font-weight:700;color:#fff}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.flag{font-size:14px;font-weight:700;border-radius:999px;padding:4px 10px}
+.f-bad{background:#ff6b6b;color:#200}.f-warn{background:#ffb347;color:#2a1500}.f-ear{background:#ffe08a;color:#2a2000}.f-info{background:#2a3470;color:#cfe0ff}
+.marks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.m-ok{background:#1e4a2e;color:#c8ffd8}.m-redo{background:#4a1d2a;color:#ffd0d0}.m-timing{background:#4a3410;color:#ffe2b8}
+.m-ok.on{background:#3ddc84;color:#032}.m-redo.on{background:#ff6b6b;color:#200}.m-timing.on{background:#ffb347;color:#2a1500}
+.note{flex:1 1 260px;font:16px Lexend,sans-serif;padding:8px;border-radius:8px;border:2px solid #3a4590;background:#0f1430;color:#fff;min-height:24px}
+details{margin-top:8px}summary{cursor:pointer;color:#7fe3ff;font-size:15px}
+.es{font-size:15px;color:#e6e9ff;line-height:1.5;margin:6px 0 0 4px}.es b{color:#ffd76a}
+#out{width:100%;height:130px;margin-top:8px;background:#141a33;color:#fff;font:14px monospace;border-radius:8px}
+#status{color:#ff9a9a}
+</style></head><body><main>
+<h1>Learning card check</h1>
+<p>Every learning card (Sound Rule card) in the game, by world in teaching order. These are the real game recordings. Cards that play the same recording with the same words share one box, so one mark covers all of them.</p>
+<ol>
+<li>Press <b>Play line</b> to hear the rule line. Read along with the text. Press &#9654; on an example to hear the whole card the way a student does: rule line, the sound, "as in", the word.</li>
+<li>Mark each box <b>OK</b>, <b>Redo audio</b> (wrong words, wrong voice, bad recording) or <b>Fix timing</b> (starts late, cut off, long gaps). Type a note if it helps.</li>
+<li>Colored tags are the page's own checks of each recording's length and silence. They tell you where to listen first; your ear decides.</li>
+<li>Press <b>Copy my list</b> and paste it to Claude. Marks are saved on this computer. If the game later re-records a line, its mark clears so you check only that one again.</li>
+</ol>
+<p id="status">Loading the game sounds...</p>
+<div class="bar"><button class="big" onclick="copyList()">Copy my list</button>
+<label>Show <select id="show" onchange="render()"><option value="all">All cards</option><option value="marked">Cards I marked</option><option value="fix">Marked Redo or Fix timing</option><option value="todo">Not marked yet</option><option value="flagged">Cards the page flagged</option></select></label>
+<label><input type="checkbox" id="hideOk" onchange="render()"> Hide cards marked OK</label>
+<button class="stop" onclick="stopAll()">Stop</button><span id="count"></span></div>
+<textarea id="out" readonly placeholder="Your list shows here after you press Copy my list."></textarea>
+<div id="list"></div>
+<p style="font-size:13px;color:#94a3b8">Page built <span id="built"></span>. Clip lengths and checks are read from the live game each time the page opens.</p>
+</main>
+<script>
+/*DATA*/
+const q=new URLSearchParams(location.search);
+const BASE=q.get('base')||'https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/';
+let ctx,uiBuf,uiMan={},wBuf=null,wMan={},wLoading=null,seq=0,src=null,info={},marks={};
+const sep={};
+try{marks=JSON.parse(localStorage.getItem('lccMarks')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('lccMarks',JSON.stringify(marks))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fp(c){const i=info[c.id];return i&&i.dur?i.dur.toFixed(2):'none';}
+function mk(c){const m=marks[c.id];return m&&m.fp===fp(c)?m:null;}
+function stale(c){const m=marks[c.id];return m&&m.s&&m.fp!==fp(c)?m:null;}
+
+function analyse(buf,start,dur){
+  const sr=buf.sampleRate,d=buf.getChannelData(0),fr=Math.round(sr*0.02),i0=Math.floor(start*sr),n=Math.floor(dur*sr/fr),db=[];
+  for(let f=0;f<n;f++){let s=0;for(let i=i0+f*fr;i<i0+(f+1)*fr;i++){const v=d[i]||0;s+=v*v;}db.push(10*Math.log10(s/fr+1e-12));}
+  const peak=Math.max(...db),thr=Math.max(-45,peak-35),act=db.map(v=>v>thr);
+  const a=act.indexOf(true),b=act.lastIndexOf(true);
+  if(a<0)return{dur,silent:true};
+  let gap=0,run=0;for(let f=a;f<=b;f++){if(act[f])run=0;else{run++;gap=Math.max(gap,run);}}
+  const first=db[0],last=Math.max(db[n-1],db[n-2]??-120);
+  return{dur,lead:a*0.02,tail:(n-1-b)*0.02,gap:gap*0.02,peak,hotStart:first>peak-20,hotEnd:last>peak-30};
+}
+async function loadSep(c){
+  try{const r=await fetch(BASE+'tts-cache/'+c.cache,{cache:'no-store'});if(!r.ok)throw 0;
+    const b=await ctx.decodeAudioData(await r.arrayBuffer());sep[c.id]=b;info[c.id]=Object.assign(analyse(b,0,b.duration),{file:true});
+  }catch(e){info[c.id]={missing:true};}
+}
+async function load(){
+  document.getElementById('built').textContent=BUILT;
+  try{
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    uiMan=(await (await fetch(BASE+'ui/manifest.json',{cache:'no-store'})).json()).en;
+    uiBuf=await ctx.decodeAudioData(await (await fetch(BASE+'ui/sprite.mp3',{cache:'no-store'})).arrayBuffer());
+    for(const c of CARDS){
+      if(c.audioId&&uiMan[c.audioId]){const [s,d]=uiMan[c.audioId];info[c.id]=analyse(uiBuf,s,d);}
+      else if(c.cache)await loadSep(c);
+      else info[c.id]={missing:true};
+    }
+    document.getElementById('status').textContent='Ready. '+CARDS.length+' recorded rule lines loaded.';
+    document.getElementById('status').style.color='#9fffc8';
+  }catch(e){document.getElementById('status').textContent='Could not load the game sounds: '+e;}
+  render();
+}
+function loadWords(){
+  if(!wLoading)wLoading=(async()=>{wMan=(await (await fetch(BASE+'words/manifest.json',{cache:'no-store'})).json()).en;
+    wBuf=await ctx.decodeAudioData(await (await fetch(BASE+'words/sprite.mp3',{cache:'no-store'})).arrayBuffer());})().catch(()=>{});
+  return wLoading;
+}
+function flags(c){
+  const i=info[c.id],f=[];if(!i)return f;
+  if(!c.audioId)f.push(['bad','No recording: the game reads this line with a robot voice']);
+  else if(i.missing)f.push(['bad','Missing: no recording found, the game uses a robot voice']);
+  if(i.missing||i.silent){if(i.silent)f.push(['bad','Recording is silent']);return f;}
+  if(i.file)f.push(['info','Plays a separate file (not in the sound pack)']);
+  const lo=c.syl/3.7,hi=c.syl/2.1+0.3;
+  if(i.dur<lo)f.push(['warn','Short for its words: words may be missing or rushed']);
+  if(i.dur>hi)f.push(['warn','Long for its words: slow, extra words or long pauses']);
+  if(i.lead>0.35)f.push(['warn','Starts late: '+i.lead.toFixed(1)+' s of silence first']);
+  if(i.gap>1.0)f.push(['warn','Long pause inside: '+i.gap.toFixed(1)+' s']);
+  if(i.tail>1.0)f.push(['warn','Long silence at the end: '+i.tail.toFixed(1)+' s']);
+  if(i.hotStart)f.push(['ear','No quiet lead-in: listen for a clipped first sound']);
+  if(i.hotEnd)f.push(['ear','Ends while still sounding: listen for a clipped last word']);
+  if(c.audioId&&BASELINE[c.audioId]!==undefined&&Math.abs(BASELINE[c.audioId]-i.dur)>0.004)f.push(['info','Re-recorded since this page was built']);
+  return f;
+}
+function flagged(c){return flags(c).some(x=>x[0]!=='info');}
+function stopAll(){seq++;try{src&&src.stop()}catch(e){}src=null;document.querySelectorAll('.card.now').forEach(e=>e.classList.remove('now'));}
+function playSeg(buf,start,dur,my){return new Promise(res=>{if(!buf||my!==seq){res();return;}if(ctx.state==='suspended')ctx.resume();
+  const s=ctx.createBufferSource();s.buffer=buf;s.connect(ctx.destination);s.onended=res;src=s;dur===undefined?s.start(0,start):s.start(0,start,dur);});}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function playLineSeg(c,my){
+  if(c.audioId&&uiMan[c.audioId])return playSeg(uiBuf,uiMan[c.audioId][0],uiMan[c.audioId][1],my);
+  if(sep[c.id])return playSeg(sep[c.id],0,undefined,my);
+  return Promise.resolve();
+}
+function lit(c,on){const el=document.getElementById('c'+CARDS.indexOf(c));if(el)el.classList.toggle('now',on);}
+async function playLine(ci){stopAll();const my=seq,c=CARDS[ci];lit(c,true);await playLineSeg(c,my);if(my===seq)lit(c,false);}
+async function playCard(ci,pi,ri){
+  stopAll();const my=seq,c=CARDS[ci],row=c.pats[pi].rows[ri];lit(c,true);
+  const wp=loadWords();await playLineSeg(c,my);await wait(150);await wp;if(my!==seq)return;
+  let k=String(row[3]).toLowerCase();k=k==='ll'?'l':k==='ss'?'s':k==='ff'?'f':k==='zz'?'z':k;
+  const snd=wMan['snd:'+k];if(snd)await playSeg(wBuf,snd[0],snd[1],my);
+  const asIn=uiMan['rule.asIn'];if(asIn)await playSeg(uiBuf,asIn[0],asIn[1],my);
+  const w=wMan[row[2]];if(w)await playSeg(wBuf,w[0],w[1],my);
+  if(my===seq)lit(c,false);
+}
+function mark(ci,v){const c=CARDS[ci],m=mk(c);if(m&&m.s===v)marks[c.id]={s:'',note:m.note||'',fp:fp(c)};else marks[c.id]={s:v,note:(marks[c.id]||{}).note||'',fp:fp(c)};save();render();}
+function noteIn(ci,el){const c=CARDS[ci],m=marks[c.id]&&marks[c.id].fp===fp(c)?marks[c.id]:{s:'',fp:fp(c)};m.note=el.value;marks[c.id]=m;save();}
+function clipText(c){
+  const i=info[c.id];if(!i)return 'Loading...';
+  if(i.missing)return '<span class="len">No recording</span> &middot; '+c.syl+' syllables';
+  const lo=c.syl/3.7,hi=c.syl/2.1+0.3;
+  return '<span class="len">'+i.dur.toFixed(1)+' s</span> &middot; '+c.syl+' syllables (expected about '+lo.toFixed(1)+' to '+hi.toFixed(1)+' s)'+
+    (i.silent?'':' &middot; speech starts at '+i.lead.toFixed(2)+' s, ends '+i.tail.toFixed(2)+' s before the end')+
+    ' &middot; <span style="color:#94a3b8">'+esc(c.audioId||'no clip')+'</span>';
+}
+function cardHtml(c,ci){
+  const m=mk(c),old=stale(c),s=m?m.s:'';
+  const names=c.pats.map(p=>esc(p.label)).join(' &middot; ');
+  let h='<div class="card '+s+'" id="c'+ci+'"><div class="names">'+names+'</div><div class="line">'+esc(c.line)+'</div>';
+  h+='<div class="ex">'+c.pats.map((p,pi)=>p.rows.map((r,ri)=>'<div class="chip'+(p.levels.length?'':' unused')+'"><b>'+esc(r[0].replace(/_/g,''))+'</b><span class="show">'+esc(r[1])+'</span><span class="w">'+esc(r[2])+'</span><button class="play" onclick="playCard('+ci+','+pi+','+ri+')" title="Play the whole card">&#9654;</button></div>').join('')).join('')+'</div>';
+  const where=c.pats.filter(p=>p.levels.length).map(p=>esc(p.label)+': '+p.levels.map(l=>l[0]).join(', '));
+  const unused=c.pats.filter(p=>!p.levels.length).map(p=>esc(p.label));
+  h+='<div class="where">'+(where.length?'Shown in '+where.join('; '):'')+(unused.length?(where.length?'. ':'')+'In the game data, not in a built level yet: '+unused.join(', '):'')+'</div>';
+  h+='<div class="clipinfo">'+clipText(c)+'</div>';
+  const fl=flags(c);if(old)fl.unshift(['info','Re-recorded since you marked it ('+({ok:'OK',redo:'Redo audio',timing:'Fix timing'}[old.s])+'): check again']);
+  if(fl.length)h+='<div class="flags">'+fl.map(x=>'<span class="flag f-'+x[0]+'">'+esc(x[1])+'</span>').join('')+'</div>';
+  const tips=[],tseen=new Set();for(const p of c.pats)for(const t of p.tips){const k=t.labelEs+'|'+t.tipEs;if(!tseen.has(k)){tseen.add(k);tips.push([p.label,t]);}}
+  if(tips.length)h+='<details'+(tips.length<=2?' open':'')+'><summary>Spanish tip'+(tips.length>1?'s ('+tips.length+')':'')+'</summary>'+tips.map(([l,t])=>'<div class="es"><b>'+esc(t.labelEs)+'</b>'+(c.pats.length>1?' ('+esc(l)+')':'')+'<br>'+esc(t.tipEs)+'<br>'+esc(t.bridgeEs)+'</div>').join('')+'</details>';
+  h+='<div class="marks"><button class="play" onclick="playLine('+ci+')">Play line</button>'+
+    '<button class="m-ok'+(s==='ok'?' on':'')+'" onclick="mark('+ci+',\'ok\')">OK</button>'+
+    '<button class="m-redo'+(s==='redo'?' on':'')+'" onclick="mark('+ci+',\'redo\')">Redo audio</button>'+
+    '<button class="m-timing'+(s==='timing'?' on':'')+'" onclick="mark('+ci+',\'timing\')">Fix timing</button>'+
+    '<input class="note" placeholder="Note (optional)" value="'+esc(m?m.note||'':'')+'" oninput="noteIn('+ci+',this)" aria-label="Note"></div></div>';
+  return h;
+}
+function render(){
+  const show=document.getElementById('show').value,hideOk=document.getElementById('hideOk').checked;let h='',lastW=null,shown=0;
+  CARDS.forEach((c,ci)=>{
+    const m=mk(c),s=m?m.s:'';
+    if(hideOk&&s==='ok')return;
+    if(show==='marked'&&!s)return; if(show==='fix'&&!(s==='redo'||s==='timing'))return;
+    if(show==='todo'&&s)return; if(show==='flagged'&&!flagged(c))return;
+    const wk=c.world?c.world[0]:'none';
+    if(wk!==lastW){lastW=wk;h+='<h2>'+(c.world?esc(c.world[1]):'Not in any built level yet')+'</h2>';}
+    h+=cardHtml(c,ci);shown++;
+  });
+  document.getElementById('list').innerHTML=h||'<p>No cards match.</p>';
+  const n=s=>CARDS.filter(c=>{const m=mk(c);return m&&m.s===s}).length;
+  document.getElementById('count').textContent=shown+' shown · '+n('ok')+' OK, '+n('redo')+' Redo audio, '+n('timing')+' Fix timing, '+CARDS.filter(c=>!(mk(c)||{}).s).length+' not marked';
+}
+function copyList(){
+  const lines=['Learning card check ('+BUILT+')'];
+  for(const [s,t] of [['redo','Redo audio'],['timing','Fix timing']]){
+    const cs=CARDS.filter(c=>(mk(c)||{}).s===s);if(!cs.length)continue;lines.push('',t+':');
+    for(const c of cs){const m=mk(c),i=info[c.id]||{};lines.push('- '+(c.audioId||'no clip')+' ['+c.pats.map(p=>p.key).join(', ')+'] '+(i.dur?i.dur.toFixed(1)+' s':'')+' "'+c.line+'"'+(m.note?' Note: '+m.note:''));}
+  }
+  const ok=CARDS.filter(c=>(mk(c)||{}).s==='ok');
+  lines.push('','OK ('+ok.length+'): '+(ok.map(c=>c.audioId||c.id).join(', ')||'none'));
+  const todo=CARDS.filter(c=>c.world&&!(mk(c)||{}).s);
+  if(todo.length)lines.push('Not checked yet ('+todo.length+'): '+todo.map(c=>c.audioId||c.id).join(', '));
+  const notes=CARDS.filter(c=>{const m=mk(c);return m&&!m.s&&m.note});
+  if(notes.length){lines.push('','Notes without a mark:');for(const c of notes)lines.push('- '+(c.audioId||c.id)+': '+mk(c).note);}
+  const t=lines.join('\n');const o=document.getElementById('out');o.value=t;o.select();try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
+}
+load();
+</script></body></html>

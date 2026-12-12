@@ -1,0 +1,25 @@
+// Dumps every learning card (rule card) the Studio can show, for build.py.
+// Run from the Studio folder: STUDIO=$PWD node_modules/.bin/tsx <this file> OUT.json
+import { writeFileSync } from 'fs';
+import { pathToFileURL } from 'url';
+const studio = process.env.STUDIO || process.cwd();
+const L: any = await import(pathToFileURL(`${studio}/src/data/level1.ts`).href);
+const E: any = await import(pathToFileURL(`${studio}/src/data/ellSpanish.ts`).href);
+import { readFileSync } from 'fs';
+// The card picks its rule the way SoundRuleModal.tsx does: its own pattern for the patterns listed there, else the vowel sound.
+const modal = readFileSync(`${studio}/src/components/SoundRuleModal.tsx`, 'utf8');
+const ownBlock = modal.slice(modal.indexOf('const useOwnPattern'), modal.indexOf('const rule = getPatternRule'));
+const own = [...ownBlock.matchAll(/pattern === '([^']+)'/g)].map((m) => m[1]);
+if (own.length < 5) throw new Error('could not read useOwnPattern from SoundRuleModal.tsx');
+const out: any = { own, order: L.LEVEL_ORDER, rules: L.PATTERN_RULES, tips: E.SPANISH_RULE_TIPS, levels: {} };
+for (const [id, lv] of Object.entries(L.LEVELS as Record<string, any>)) {
+  out.levels[id] = { worldId: lv.worldId, num: lv.num, name: lv.name, worldName: lv.worldName, vowels: lv.vowels,
+    comingSoon: lv.comingSoon, isPlacement: lv.isPlacement,
+    words: [...lv.realWords, ...lv.runes].map((w: any) => {
+      // same as getWordPattern in RuneForgePanel.tsx
+      const p = String(w.pattern || (w.w.match(/[aeiou]/) || [lv.vowels[0]])[0]);
+      return { w: w.w, kind: w.kind, pattern: p, vowelSound: w.vowelSound || null, rule: own.includes(p) ? p : w.vowelSound || p };
+    }) };
+}
+writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
+console.log(Object.keys(out.rules).length, 'rules,', Object.keys(out.levels).length, 'levels');

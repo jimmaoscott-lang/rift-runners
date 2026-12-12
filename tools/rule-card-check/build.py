@@ -1,0 +1,125 @@
+"""Builds learning-card-check.html (the learning card page) from the Studio's rule cards.
+
+Usage:
+  1. From a read-only clone of rift-runners-studio (after npm install --legacy-peer-deps):
+       STUDIO=$PWD node_modules/.bin/tsx <this folder>/dump_rules.mts /home/claude/tests/rules.json
+  2. python3 -I tools/rule-card-check/build.py /home/claude/tests/rules.json STUDIO_FOLDER
+
+What it bakes into the page (from page.html in this folder):
+  CARDS     one entry per recorded rule line (cards that share a clip and the same text are one entry,
+            so a mark covers every card that plays it), grouped by world in teaching order.
+  BASELINE  each rule clip's length today, so the page can say "re-recorded since this page was built".
+The page itself loads the live game's ui and words sound packs, so clip lengths, silence checks and
+Play always use what students hear today. Rebuild after a sync that adds or changes rule cards.
+"""
+import datetime, json, os, re, sys
+
+here = os.path.dirname(os.path.abspath(__file__))
+root = os.path.normpath(os.path.join(here, "..", ".."))
+dump = json.load(open(sys.argv[1], encoding="utf-8"))
+studio = sys.argv[2]
+ui = json.load(open(os.path.join(studio, "public/assets/audio/ui/manifest.json"), encoding="utf-8"))["en"]
+cache = set(os.listdir(os.path.join(studio, "public/assets/audio/tts-cache")))
+modal = open(os.path.join(studio, "src/components/SoundRuleModal.tsx"), encoding="utf-8").read()
+commit = os.popen(f"git -C '{studio}' log -1 --format=%h").read().strip()
+
+# Two cards show a second example row picked by the word's vowel sound (SoundRuleModal.tsx, longClosedRow).
+EXTRA_ROWS = {
+    "long_closed": [("i", "/ī/", "kind", "i_e"), ("o", "/ō/", "old", "o_e")],
+    "ow": [("ow", "/ō/", "snow", "o_e"), ("ow", "/ow/", "down", "ow_cow")],
+}
+for k, rows in EXTRA_ROWS.items():
+    for _, _, w, _ in rows:
+        assert f"word: '{w}'" in modal, f"SoundRuleModal.tsx no longer shows {w} for {k}: update EXTRA_ROWS"
+
+
+def syllables(text):
+    n = 0
+    for w in re.findall(r"[a-z']+", text.lower()):
+        g = len(re.findall(r"[aeiouy]+", w))
+        if w.endswith("e") and g > 1 and not w.endswith("le"):
+            g -= 1
+        n += max(1, g)
+    return n
+
+
+def cache_file(audio_id):
+    # audio.ts: rule clips not in the sound pack play tts-cache/Leda_rule-<id>.mp3 (or .wav) when it exists
+    safe = re.sub(r"[^a-zA-Z0-9_-]", "_", "rule-" + re.sub(r"[^a-z0-9_-]", "-", audio_id.lower()))[:64]
+    for ext in ("mp3", "wav"):
+        if f"Leda_{safe}.{ext}" in cache:
+            return f"Leda_{safe}.{ext}"
+    return None
+
+
+rules = dump["rules"]
+tips = dump["tips"]
+seen_in = {}  # rule key -> [(level id, level name, world id, world name, spanish tip keys)]
+order_pos = {}
+pos = 0
+for lid in dump["order"]:
+    lv = dump["levels"].get(lid)
+    if not lv or lv.get("comingSoon") or lv.get("isPlacement"):
+        continue
+    by_rule = {}
+    for w in lv["words"]:
+        by_rule.setdefault(w["rule"], set()).add(w["pattern"])
+    # the level's own patterns first, in the order the level lists them, then review cards
+    keys = [k for k in lv["vowels"] if k in by_rule] + sorted(k for k in by_rule if k not in lv["vowels"])
+    extra = [k for k in by_rule if k not in keys]
+    for k in keys + extra:
+        seen_in.setdefault(k, []).append({"id": lid, "name": lv["name"], "world": lv["worldId"],
+                                          "worldName": lv["worldName"], "tipKeys": sorted(by_rule[k])})
+        if k not in order_pos:
+            order_pos[k] = pos
+            pos += 1
+
+missing_rule = [k for k in seen_in if k not in rules]
+
+entries = {}
+for k, r in rules.items():
+    gid = (r.get("ruleAudioId") or "", r["ruleLine"])
+    entries.setdefault(gid, []).append(k)
+for k in missing_rule:  # a word whose card falls back to the default text (getPatternRule)
+    entries.setdefault(("", "Listen to each sound tile and blend the word together."), []).append(k)
+
+cards = []
+for (aid, line), keys in entries.items():
+    keys.sort(key=lambda k: order_pos.get(k, 10**6))
+    pats = []
+    for k in keys:
+        r = rules.get(k, {"label": k.upper(), "shortLabel": k, "show": f"/{k}/", "word": k})
+        tipkeys = sorted({t for s in seen_in.get(k, []) for t in s["tipKeys"]} or {k})
+        tl = []
+        for t in tipkeys:
+            tip = tips.get(re.sub(r"^short\s+", "", t.lower()))
+            if tip and tip not in tl:
+                tl.append(tip)
+        rows = EXTRA_ROWS.get(k) or [(r.get("shortLabel") or k, r["show"], r["word"], r.get("sound") or r.get("shortLabel") or k)]
+        pats.append({"key": k, "label": r["label"], "rows": [list(x) for x in rows],
+                     "levels": [[s["id"].upper(), s["name"]] for s in seen_in.get(k, [])],
+                     "tips": tl, "noRule": k in missing_rule})
+    first = min((order_pos.get(k, 10**6) for k in keys))
+    world = None
+    for k in keys:
+        if k in seen_in:
+            s = seen_in[k][0]
+            if world is None or order_pos[k] == first:
+                world = [s["world"], s["worldName"]]
+    cards.append({"id": aid or "(no clip) " + keys[0], "audioId": aid, "line": line, "syl": syllables(line),
+                  "cache": cache_file(aid) if aid and aid not in ui else None,
+                  "world": world, "first": first, "pats": pats})
+cards.sort(key=lambda c: c["first"])
+
+baseline = {c["audioId"]: round(ui[c["audioId"]][1], 3) for c in cards if c["audioId"] in ui}
+page = open(os.path.join(here, "page.html"), encoding="utf-8").read()
+data = ("const CARDS=" + json.dumps(cards, ensure_ascii=False) + ";\n"
+        "const BASELINE=" + json.dumps(baseline, separators=(",", ":")) + ";\n"
+        "const BUILT=" + json.dumps(f"{datetime.date.today():%B} {datetime.date.today().day}, {datetime.date.today().year}, Studio build {commit}") + ";\n")
+assert page.count("/*DATA*/") == 1
+open(os.path.join(root, "learning-card-check.html"), "w", encoding="utf-8").write(page.replace("/*DATA*/", data))
+
+shown = [c for c in cards if c["world"]]
+print(f"{len(cards)} recorded rule lines ({len(shown)} shown in built levels) covering {len(rules)} rule cards; Studio {commit}")
+print("no clip in the sound pack:", [(c["audioId"], c["cache"]) for c in cards if c["audioId"] not in ui])
+print("cards a word needs but the game has no rule for:", missing_rule)

@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: learning card page
+
+Studio repo only read (f1bfa47). Opus.
+- Built `learning-card-check.html` with `tools/rule-card-check/` (`dump_rules.mts` reads PATTERN_RULES, the Spanish rule tips, each level's words and the card-picking rule in SoundRuleModal.tsx; `build.py` writes the page from `page.html`; `test_page.py` is the headless check).
+- 63 rule cards, 26 recorded lines. Boxes group cards that play the same recording with the same text (the 21 start blends, 7 end blends, 5 short vowels, 5 silent e, ff/ll/ss/floss). Every card is shown in a built level except 10 start blends (cr, tr, pr, pl, sl, sn, sw, sk, sc, tw) and the floss card itself (its words use the ff, ll and ss cards); those show faded in their box.
+- The page loads the live ui and words sound packs, so lengths and checks follow each sync. Play line plays the rule clip; the example button plays the whole card as the game does (line, sound, as in, word). Marks (OK, Redo audio, Fix timing, note) are saved on the device and clear when a clip is re-recorded.
+- Page checks on f1bfa47: none missing; sh, ch and the blend line play separate files (not in the sprite); short for its words: rule.cvc and rule.magice.v1; long: rule.softc.v1; no quiet lead-in on 8, ends while still sounding on 7 (th, wh, endblend, igh, oa, ow, ou). These are hints for Mr. Scott's ear; headless testing cannot hear audio.
+- Headless Chrome at 1366 x 768 and 1093 x 614: 22 of 22 checks each (load, flags, play offsets, marks, reload, filters, Copy my list, re-record clears a mark, no console errors, no sideways scroll, 24 px Lexend rule text).
+
+---
+
 ## December 12, 2026: W4-L2 closed; Mr. Scott's notes
 
 Run by Mr. Scott. No Studio check (S-176 still running).
