@@ -164,5 +164,5 @@ These are first guesses. Exact health comes from the repaired robot on 8 seeds, 
 - Call: set Furnace Core Normal to 0.27. This play confirms the repaired robot's estimate.
 - Word pay seen on screen: first try +18, second try +4, two misses +3. A word read on the second try pays under a quarter of a first try, so first try percent is the number that matters for income.
 - To check: after this win he did not see the bonus waves option. Claude should test if the option still appears after a Normal win on Furnace Core, with the dials at default and with a dial changed.
-- **The Mirror Shoals, Normal, health 0.33 (dial setting to confirm with him; assumed default):** won on the second attempt, Rift Anchor 14 of 20, read at 82% right the first time, 84 words. The bonus waves option appeared here.
+- **The Mirror Shoals, Normal, health 0.33 (dials at default, confirmed by him):** won on the second attempt, Rift Anchor 14 of 20, read at 82% right the first time, 84 words. The bonus waves option appeared here.
 - Call: hold Mirror Shoals Normal at 0.33. It meets the Normal target (a win on try 1 or 2). S-192's 41% cut would have made it far too easy. The robot's drop on this cell after the water closed did not show up in play.
