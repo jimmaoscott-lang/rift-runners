@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: Barnacle Wreck listening marks; S-188B
+
+Studio read at f293026 (S-191 synced). Opus.
+- Mr. Scott's listening check (stage 4): twow and wole wrong. Both are tap choices that need long o (twow beside twew, wole beside wool). S-188B written (audio only, re-record and append).
+- S-191 sync: buildGround.ts and level1.ts equal the tested files byte for byte. Full test next session.
+- Mr. Scott asked whether he can sync the shop before the S-191 test. Yes: the S-191 checks read only the placement files, and the shop is looks only. Conditions: the shop must not change level files, buildGround.ts, battle numbers or existing save keys; credits stay separate from crystals; no student data leaves the device; sync under 150 files and 15 MB. Claude checks the shop against the hard rules in the next test.
+
+---
+
 ## December 12, 2026: S-191 prewritten (retraced tower ground on four maps)
 
 Studio repo only read (68420c7, unchanged since Test 93). Opus.
