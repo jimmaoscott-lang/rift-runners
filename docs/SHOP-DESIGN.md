@@ -52,10 +52,10 @@ Runeforged is an effort feat on purpose: every student who keeps reading earns i
 
 ## 4. The shop screen
 
-- A **Skins** button on the title screen, beside Settings. The credit count shows at the top right of the shop.
+- A **Skins** button on the title screen, beside Settings. The cog count shows at the top right of the shop.
 - Skins are grouped by tower. Only towers the student has met are shown, with the line "More skins open as you meet new towers." (No spoilers for towers in later worlds.)
-- Each card: the skin picture (128 px), its name, the price or "Rare" with the feat and progress ("World 4 on Expert: 3 of 5"), and one button: **Buy** (dimmed with "Need 12 more" when short), **Use**, or **In use**. Each tower also has a **Standard** card that is always owned.
-- Buy asks once: "Buy Glacier for 60 credits?" Yes / No. No refunds needed; nothing is random.
+- Each card: the skin picture (128 px), its name, the price or "Rare" with the feat and progress ("World 4 on Expert: 3 of 5"), and one button: **Buy** (dimmed with "Need 12 more cogs" when short), **Use**, or **In use**. Each tower also has a **Standard** card that is always owned.
+- Buy asks once: "Buy Glacier for 60 cogs?" Yes / No. No refunds needed; nothing is random.
 - Every card has a speaker button that reads its name and price or feat aloud (every word can be heard).
 - Lexend, large, high contrast, the same look as the Settings screen. Teen look: armory, not toy store.
 
@@ -64,7 +64,7 @@ Runeforged is an effort feat on purpose: every student who keeps reading earns i
 - Each tower type uses its equipped skin for every placed tower of that type. Same size, outline and spot; upgrade marks, range rings and effects stay as they are.
 - Skins change pictures only. The battle engine's numbers, the Balance Lab and the robot never read skins.
 - Skins are changed in the shop only, never mid-battle.
-- Level Report adds one line: "+20 credits (15 Normal win, 5 read-right bonus)". A new rare skin shows a banner: "Rare skin earned: Rift Shadow. Use it in the Skins shop."
+- Level Report adds one line: "+20 cogs (15 Normal win, 5 read-right bonus)". A new rare skin shows a banner: "Rare skin earned: Rift Shadow. Use it in the Skins shop."
 
 ## 6. Rift Anchor skins
 
@@ -90,4 +90,4 @@ The Anchor is painted into each map, so it cannot be swapped like a tower pictur
 - Anchor skins are a glow ring with sparks around the painted Anchor. Price 40 each (Claude), five sets to start: Glacier, Molten Core, Neon Circuit, Royal Gold (80), Rift Shadow glow (rare, earned with the Rift Shadow tower skin).
 - Each student keeps their own Chromebook, so device-only saving is enough.
 - A Teacher setting turns the shop off; it is on by default.
-- Still open, no rush: the name of the credit. "Credits" for now.
+- The credit is called **Cogs** (Mr. Scott, Dec 12). "Cog" is a closed syllable students can decode from World 1; it fits towers as machines and stays clearly apart from crystals and battle shards. Code and docs may say "credits"; every student screen says cogs.
