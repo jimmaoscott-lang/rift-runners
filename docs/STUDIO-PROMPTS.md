@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-189: One ground rule for towers (Basic Training, World 1, World 2)
 
-Status: ready
+Status: tested (Test 93, Studio 68420c7)
 Prewritten code: yes (studio-code/S-189)
 Goes with: tower placement fix (docs/PLACEMENT-FIX-PLAN.md); Test 92 problem 1. Run S-190 right after, then sync once.
 
@@ -64,7 +64,7 @@ CLAUDE TESTS AFTER:
 
 ## S-190: Ground maps for World 3 and World 4, and the old colour test removed
 
-Status: ready
+Status: tested (Test 93, Studio 68420c7)
 Prewritten code: yes (studio-code/S-190)
 Goes with: tower placement fix; Test 92 problem 1. Run right after S-189. **Sync now** after S-190 (saves S-189 too).
 

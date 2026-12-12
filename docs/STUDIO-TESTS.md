@@ -4,6 +4,39 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 93: S-189 and S-190 synced; Lab on the new ground; Mr. Scott's placement check (Studio 68420c7, December 12, 2026)
+
+One Studio commit on top of da28daf: 68420c7 (S-189 and S-190 together). Lint and build pass. Result: **both prompts passed.** The Lab health retune is measured but **not shipped**, because Mr. Scott's placement check found ground to fix on four maps first. Headless Chrome cannot hear and has no real mic.
+
+| Check | Result |
+|---|---|
+| Code equals studio-code | da28daf plus S-189.patch and S-190.patch equals the synced bot.ts, sim.ts, both buildGround.ts files and CanvasBattleEngine.ts byte for byte. No terrainPixels left. BUILD.md has both lines and the decision; the deep sea line now says closed on every World 4 map. |
+| Unit test | s189.test.mts with MASKS: 83 of 83 (every ground map decodes to Claude's tracing; Lab robot spots 25 to 42 per map). |
+| Lab spots | All 803 robot tower spots pass the Python rule (spot_check.py). |
+| Game equals rule | engine_grid.py on all 20 maps (3,520 points each): 18 maps 0 differences; W2-L2 and W3-L6 differ on one point each (a base point 25.84 px from the road line where the rule says 26: rounding). |
+| Both screen sizes | `tools/studio-tests/s189_190_smoke.py`: W1-L1, W2-L5, W3-L3, W4-L1, W4-L2 at 1366 x 768 and 1093 x 614, same tower spots at both sizes, no errors except the known test-server speech check. |
+| Lab, 76 cells (W1-L1 to W4-L3, 4 Lab seeds) | Health that keeps each cell as hard as before the fix (`tools/placement/retune/`): 37 cells hold, 28 got harder, 11 easier. Harder by 10% or more: W2-L5 all four (20 to 28%), W4-L2 Normal, Hard, Expert (10 to 41%), W4-L3 Easy, Normal, Hard (10 to 28%), W1-L5 Easy, W1-L2 Normal, W2-L4 Expert, W3-L6 Normal. Easier: W3-L4 Easy and Normal (13 to 19%). W4-L2 Easy cannot get back to its old score even at half health: losing the open water (43% of its spots) took away the easy wins, so health is the wrong tool there. |
+
+**Mr. Scott's placement check (live site, 68420c7):**
+- W2-L3 Ironrift Crossing: nothing can go beside the rift, and nothing near the Anchor along the trail, where the ground looks usable.
+- W2-L5 The Furnace Core: only the two bottom pads refuse a tower; the other pads sit on the trail. "A little confusing," he will live with it if fixing it is a big change.
+- W1-L4 Sunless Ruins: the grass between the road and the ruin wall (where he put two Frost Totems) says "Too close to trail" almost everywhere.
+- W3-L1 Dawnbreak Terrace: "hardly anywhere to build; this level may need a whole new map."
+- W3-L4 Mistveil Gorge: across the road from the Rail Turret by the rift, the ledge looks buildable and is refused; "redraw the cliff closer to the trail."
+
+**Ranked problems:**
+
+1. **Rank 2: four maps refuse ground that looks buildable** (sure; Mr. Scott saw it, and the tracing pictures agree). W2-L3 near the rift and the Anchor: Claude's tracing left the rift ledge and the Anchor rock out, and one of AI Studio's old no-build outlines appears to cover the rift ledge too (check when retracing). W1-L4: the grass strip between the road and the ruin wall is narrow, and the 26 px rule plus the ruin wall cut leaves one row of spots. W3-L4: the tracing stops at the road's top edge; the misty ledge up to the cliff foot is left out. W3-L1: the big lawn is open, but the grass inside the S bends and along the top is mostly closed, partly because the traced road runs off the painted road there (Test 92 problem 4). Fix: S-191, retraced ground for these four maps (Claude prewrites).
+2. **Rank 2: health on the new ground** (sure it moved; numbers above). Wait until S-191's ground is in, rerun the Lab, then S-192 sets health. The before-fix scores are saved, so only the after side reruns.
+3. **Rank 3: W4-L2 The Mirror Shoals lost most of its easy ground with the sea** (sure). Easy and Normal need large health cuts (41 to 54%). Claude decides at S-192: a health cut, or reopening the shallow water nearest the sand bars.
+4. **Rank 4: W2-L5 pads on the trail** (Test 92 problem 3). Mr. Scott's call: leave it. A retrace of the road is a big balance change.
+
+**Not tested here:** dragging towers with a finger on a Chromebook; the sound and the mic (nothing in this change touches them).
+
+**By hand (Mr. Scott):** after S-191, tap around the five spots above.
+
+---
+
 ## Test 92: S-186 to S-188 synced; tower placement audit of all 20 maps (Studio da28daf, December 12, 2026)
 
 Two Studio commits on top of 19b5501: 6bd9bff (S-186, S-187) and da28daf (S-188 audio and battle orders). Lint and build pass. Result: **all three prompts passed.** Then the tower placement audit (docs/PLACEMENT-FIX-PLAN.md): every built map lets towers stand on ground it should not. The fix is prewritten and tested as S-189 and S-190. Headless Chrome cannot hear and has no real mic; see the hand list at the end.

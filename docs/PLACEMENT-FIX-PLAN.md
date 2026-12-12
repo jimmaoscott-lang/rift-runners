@@ -43,6 +43,8 @@ Only one Claude session writes to the repo at a time: the W4-L4 World prewrite w
 
 - Dec 12 (Test 92): audit done (placement-check.html). S-189 and S-190 prewritten and tested; they replace the planned outlines with one traced ground map per map (10 px cells), which the game and the Lab share. Next: Mr. Scott runs S-189, S-190, syncs; Claude (Sonnet) tests and writes S-191 (retune).
 
+- Dec 12 (Test 93): S-189 and S-190 passed on 68420c7. Lab run on the new ground saved (tools/placement/retune/). Mr. Scott's check: retrace W2-L3, W1-L4, W3-L1, W3-L4 (S-191), then health (S-192).
+
 ## Related
 
 - Tide Runners look too big (Mr. Scott, Dec 12). Looks only, no balance effect; Mr. Scott may give AI Studio a direct change (for example, about 60% of the current drawing size).

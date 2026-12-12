@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: Test 93 (S-189, S-190), Lab on the new ground, Mr. Scott's placement check
+
+Studio repo only read (68420c7). Opus.
+- S-189 and S-190 passed: code equals studio-code byte for byte, s189.test.mts 83 of 83, 803 of 803 Lab spots legal, engine_grid.py 0 differences on 18 maps and 1 rounding point on W2-L2 and W3-L6, both screen sizes (tools/studio-tests/s189_190_smoke.py).
+- Lab retune on all 76 tuned cells (tools/placement/retune/): 37 hold, 28 harder, 11 easier. Not shipped.
+- Mr. Scott's placement check (five screenshots) found ground to retrace on W2-L3, W1-L4, W3-L1 and W3-L4. Decided (Claude): ground first (S-191), then health on the final ground (S-192), so health is measured once. W2-L5 pads on the trail stay (Mr. Scott; added to the AI Studio decisions).
+- Another session is writing docs/SHOP-DESIGN.md at the same time; it numbers its prompts after S-192. This session did not touch that file.
+
+---
+
 ## December 12, 2026: Test 92 (S-186 to S-188) and the tower placement fix prewritten
 
 Studio repo only read (da28daf). Opus.

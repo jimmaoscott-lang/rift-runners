@@ -225,9 +225,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Mr. Scott (stage 4): listening page, Changed only, Copy my list (page rebuilt Dec 12)
     - [ ] **Tower placement fix (Mr. Scott, Dec 12), after the S-188 sync and before the W4-L4 World prompts:** docs/PLACEMENT-FIX-PLAN.md
       - [x] Claude (Opus, Dec 12, Test 92): audit of all 20 maps (placement-check.html); S-189 (one ground rule, Basic Training, W1, W2) and S-190 (W3, W4, old colour test removed) prewritten in studio-code/ and tested (game equals the Python rule, Lab spots all legal)
-      - [ ] Mr. Scott: run S-189, then S-190, then sync; check the Done when lists; look through placement-check.html
-      - [ ] Claude (Sonnet): test S-189 and S-190; full Lab run on the new ground for all 20 levels; write S-191 (health retune where needed; W2-L5 and W1-L5 Easy first)
-      - [ ] Mr. Scott: run S-191, sync, spot check 3 or 4 levels (tap around rocks, water and road bends)
+      - [x] Mr. Scott: run S-189, then S-190, then sync (Studio 68420c7); placement check on the live site (Dec 12: W2-L3, W2-L5, W1-L4, W3-L1, W3-L4 notes)
+      - [x] Claude (Test 93): S-189 and S-190 passed; Lab run on the new ground, 76 cells, saved in tools/placement/retune/ (health not shipped: ground fixes first)
+      - [ ] Claude (Opus): prewrite S-191, retraced ground for W2-L3 (rift ledge, Anchor rock), W1-L4 (strip by the ruin wall), W3-L1 (inside the bends, top grass; check the traced road), W3-L4 (ledge up to the cliff foot); pictures for Mr. Scott
+      - [ ] Mr. Scott: run S-191, sync, tap around the five spots from Dec 12
+      - [ ] Claude: rerun the Lab after side (before side saved), write S-192 health retune; decide W4-L2 (health cut or reopen shallows)
+      - [ ] Mr. Scott: run S-192, sync
       - [ ] Later (World 2 revisit): retrace W2-L5's road so it stops crossing the rune pads (Test 92 problem 3)
     - [ ] Claude (stage 2, World, after the placement fix): W4-L4 map prompt (trace both roads; open sea no-build), Poison Fog, Barnacle Brute, Jelly Drifter, Mist Stalkers in the waves, draft waves and health (prewritten); after the S-188 sync
     - [ ] W4-L5 brief: use the Dec 12 ideas (docs/ARSENAL.md, "Decided for W4-L5 on"): first map with the Anchor near the middle and roads from two sides; Eel Strike leaps Golems and Spike Pits. Later: Net Boat at W4-L6, pond-bridge crossings where a map has water, radiation beam at W7-L3. Anchor healer dropped
