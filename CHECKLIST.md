@@ -222,12 +222,16 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude (stage 2, Words, Dec 12): S-186 (oo two sounds, ew, ue, ea as in head; 60 words, 24 runes, 0 flags; 7 of 7; mic fixtures unchanged; browser 5 of 5 at both sizes) and S-188 (48 orders, 0 flags, 5 of 5; 203 word clips, 18 order clips, snd:oo_book, 4 rule clips) prewritten in studio-code/. W4-L4 art list with the style lock in docs/ART-LIST-W4.md (open sea only on two thin edges)
     - [x] Mr. Scott (stage 3): ran S-186, S-187, S-188 and synced (Studio 6bd9bff, da28daf). Still to do in spare AI Studio time: bank the four W4-L4 pieces (docs/ART-LIST-W4.md, Level 4)
     - [x] Claude (Test 92, Dec 12): S-186 to S-188 passed; listening page (226 changed) and learning card page rebuilt
-    - [ ] Mr. Scott (stage 4): listening page, Changed only, Copy my list (page rebuilt Dec 12)
+    - [x] Mr. Scott (stage 4): listening page done Dec 12: twow and wole wrong
+    - [ ] Mr. Scott: run S-188B (re-record twow and wole), sync; Claude checks only those two clips moved
     - [ ] **Tower placement fix (Mr. Scott, Dec 12), after the S-188 sync and before the W4-L4 World prompts:** docs/PLACEMENT-FIX-PLAN.md
       - [x] Claude (Opus, Dec 12, Test 92): audit of all 20 maps (placement-check.html); S-189 (one ground rule, Basic Training, W1, W2) and S-190 (W3, W4, old colour test removed) prewritten in studio-code/ and tested (game equals the Python rule, Lab spots all legal)
-      - [ ] Mr. Scott: run S-189, then S-190, then sync; check the Done when lists; look through placement-check.html
-      - [ ] Claude (Sonnet): test S-189 and S-190; full Lab run on the new ground for all 20 levels; write S-191 (health retune where needed; W2-L5 and W1-L5 Easy first)
-      - [ ] Mr. Scott: run S-191, sync, spot check 3 or 4 levels (tap around rocks, water and road bends)
+      - [x] Mr. Scott: run S-189, then S-190, then sync (Studio 68420c7); placement check on the live site (Dec 12: W2-L3, W2-L5, W1-L4, W3-L1, W3-L4 notes)
+      - [x] Claude (Test 93): S-189 and S-190 passed; Lab run on the new ground, 76 cells, saved in tools/placement/retune/ (health not shipped: ground fixes first)
+      - [x] Claude (Opus, Dec 12): prewrite S-191, retraced ground for W2-L3 (rift ledge, Anchor rock), W1-L4 (strip by the ruin wall), W3-L1 (inside the bends, top grass; check the traced road), W3-L4 (ledge up to the cliff foot); pictures for Mr. Scott (studio-code/S-191, placement-check.html S-191 section; 84 of 84, game equals rule)
+      - [ ] Mr. Scott: run S-191, sync (done Dec 12, Studio f293026), tap around the five spots from Dec 12
+      - [ ] Claude: rerun the Lab after side (before side saved), write S-192 health retune; decide W4-L2 (health cut or reopen shallows)
+      - [ ] Mr. Scott: run S-192, sync
       - [ ] Later (World 2 revisit): retrace W2-L5's road so it stops crossing the rune pads (Test 92 problem 3)
     - [ ] Claude (stage 2, World, after the placement fix): W4-L4 map prompt (trace both roads; open sea no-build), Poison Fog, Barnacle Brute, Jelly Drifter, Mist Stalkers in the waves, draft waves and health (prewritten); after the S-188 sync
     - [ ] W4-L5 brief: use the Dec 12 ideas (docs/ARSENAL.md, "Decided for W4-L5 on"): first map with the Anchor near the middle and roads from two sides; Eel Strike leaps Golems and Spike Pits. Later: Net Boat at W4-L6, pond-bridge crossings where a map has water, radiation beam at W7-L3. Anchor healer dropped

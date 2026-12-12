@@ -23,9 +23,90 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-189: One ground rule for towers (Basic Training, World 1, World 2)
+## S-188B: Re-record two wrong sounds (twow, wole)
 
 Status: ready
+Prewritten code: none needed (audio only)
+Goes with: Mr. Scott's listening check of Barnacle Wreck, Dec 12 (stage 4, Studio da28daf). Audio only; runs any time. Sync after it.
+
+Why: Mr. Scott marked two clips wrong. Both are made-up tap choices in Barnacle Wreck, set beside a real word so students compare vowel sounds: twow sits next to twew, and wole sits next to wool. Each needs the long o of "go" and "hole". If it sounds like the other choice, the tap question has two right-sounding answers. The sound spellings in docs/drafts/w4l4-word-ipa.json are right; only the recordings are wrong.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-188B: re-record 2 clips in public/assets/audio/words/sprite.mp3. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section; "es" timings only if they have to move), docs/SESSION-LOG.md.
+Leave alone: everything in src/, scripts/, all other word and sound clips, the "es" Spanish audio, UI sounds and rule clips, word lists and levels.
+
+Record in Leda's voice, American English, each from a new take. Mr. Scott listened to the current clips and marked them wrong. Both are made-up words. In both, the vowel is the long o of "go", "hole" and "grow" (/oʊ/).
+1. "twow" /twoʊ/. Rhymes with "grow", "throw" and "snow". tw, then long o. Must not sound like "twoo" (rhymes with "too"), "twow" rhyming with "cow", "toe" (the w must be heard), or "twaw".
+2. "wole" /woʊl/. Rhymes with "hole", "pole" and "bowl". w, long o, l. Must not sound like "wool", "wall", "whale", "well" or "will".
+
+If the voice keeps the wrong vowel with the plain spelling, give it a hint spelling for the take ("twoh", "twoe"; "wohl", "woal") and keep the clip's key name as it is (twow, wole).
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Append the new takes to the end of the sprite; do not move any other clip.
+
+Before packing, listen back to each new take (or have the model write down what it hears). If it does not match the notes above, record it again. In your reply, say how you checked each one.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-188B: re-recorded twow and wole (long o as in go)" with the check:audio output.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync.
+3. On the listening page (Ctrl + Shift + R), Changed only shows the two clips; twow rhymes with grow and wole rhymes with hole.
+
+CLAUDE TESTS AFTER:
+- Only those two manifest entries move; every other clip's start and length is unchanged; listening page rebuilt shows the two under Changed only.
+
+---
+
+## S-191: Retrace the tower ground on four maps (W2-L3, W1-L4, W3-L1, W3-L4)
+
+Status: built (synced Dec 12, Studio f293026; Claude checked buildGround.ts and level1.ts equal studio-code byte for byte; full test next session)
+Prewritten code: yes (studio-code/S-191)
+Goes with: Test 93 problem 1 (Mr. Scott's Dec 12 placement check); docs/PLACEMENT-FIX-PLAN.md. Sync after it. S-192 (health) comes after Claude's Lab run on this ground.
+
+Why: Mr. Scott found good ground the game refuses: beside the rift and by the Anchor on Ironrift Crossing, by the ruin wall on Sunless Ruins, along the top and right edges of Dawnbreak Terrace, and on the ledge above the road on Mistveil Gorge. Claude retraced those four maps. Before and after pictures are on placement-check.html (S-191 section).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-191: retraced tower ground for four maps (W2-L3, W1-L4, W3-L1, W3-L4). Code and data only. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-191 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files:
+- Replace src/data/buildGround.ts whole with studio-code/S-191/files/src/data/buildGround.ts. Copy it exactly; do not edit or reformat it.
+- Change src/data/level1.ts with level1.ts.edits.txt (2 edits, both in Dawnbreak Terrace's noBuildPolys: the 'Fortress wall' and the right 'Cliff drop' outlines get new points).
+- Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: src/game/buildGround.ts, CanvasBattleEngine.ts, sim.ts, bot.ts, every other level and outline, every map picture, the roads (pathUv), health, waves, tower and creature numbers, speech, audio, save data, Spanish supports and every screen layout.
+
+1. Apply the files above.
+2. In BUILD.md section 3, after the S-190 tower ground line, add: "S-191: ground retraced on W2-L3, W1-L4, W3-L1 and W3-L4 from Mr. Scott's placement check; W3-L1's Fortress wall and right Cliff drop outlines pulled back to the painted edges."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-191: retraced tower ground for W2-L3, W1-L4, W3-L1 and W3-L4 (and two W3-L1 outlines), from studio-code/S-191."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Ironrift Crossing (W2-L3): an Archer Tower fits on the stone ledge just below the rift portal, left of where the bridge starts.
+3. Sunless Ruins (W1-L4): a tower fits on the flagstones just right of the low ruin wall, and on the dirt patch inside the right road loop (beside the stone arch). A tower on top of the low wall is refused.
+4. Dawnbreak Terrace (W3-L1): a tower fits on the grass strip along the top, above the road, and on the grass along the right cliff edge. Past the cliff edge it is refused.
+5. Mistveil Gorge (W3-L4): a tower fits on the ledge above the top road, across from the rift. On the cliff face it is refused.
+6. Any other level opens and plays as before.
+7. Sync.
+
+CLAUDE TESTS AFTER:
+- buildGround.ts equals studio-code/S-191 byte for byte; level1.ts equals 68420c7 plus the 2 edits; s189.test.mts with MASKS 84 of 84; engine_grid.py 0 differences on W1-L4, W2-L3, W3-L1, W3-L4; s191_smoke.py at both sizes. Then the Lab after side on all 76 cells (tools/placement/retune/) and S-192 health.
+
+---
+
+## S-189: One ground rule for towers (Basic Training, World 1, World 2)
+
+Status: tested (Test 93, Studio 68420c7)
 Prewritten code: yes (studio-code/S-189)
 Goes with: tower placement fix (docs/PLACEMENT-FIX-PLAN.md); Test 92 problem 1. Run S-190 right after, then sync once.
 
@@ -64,7 +145,7 @@ CLAUDE TESTS AFTER:
 
 ## S-190: Ground maps for World 3 and World 4, and the old colour test removed
 
-Status: ready
+Status: tested (Test 93, Studio 68420c7)
 Prewritten code: yes (studio-code/S-190)
 Goes with: tower placement fix; Test 92 problem 1. Run right after S-189. **Sync now** after S-190 (saves S-189 too).
 

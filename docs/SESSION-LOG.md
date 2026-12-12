@@ -4,6 +4,36 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: Barnacle Wreck listening marks; S-188B
+
+Studio read at f293026 (S-191 synced). Opus.
+- Mr. Scott's listening check (stage 4): twow and wole wrong. Both are tap choices that need long o (twow beside twew, wole beside wool). S-188B written (audio only, re-record and append).
+- S-191 sync: buildGround.ts and level1.ts equal the tested files byte for byte. Full test next session.
+- Mr. Scott asked whether he can sync the shop before the S-191 test. Yes: the S-191 checks read only the placement files, and the shop is looks only. Conditions: the shop must not change level files, buildGround.ts, battle numbers or existing save keys; credits stay separate from crystals; no student data leaves the device; sync under 150 files and 15 MB. Claude checks the shop against the hard rules in the next test.
+
+---
+
+## December 12, 2026: S-191 prewritten (retraced tower ground on four maps)
+
+Studio repo only read (68420c7, unchanged since Test 93). Opus.
+- Retraced from Mr. Scott's Dec 12 placement check (tools/placement/areas.json): W2-L3 rift ledge and the rock floor below the last bridge by the Anchor; W1-L4 low wall cut moved onto the wall stones, arch cut off the grass island in the right loop, pillar cut as a column; W3-L4 open ground up to the cliff foot above the top road. W3-L1: AI Studio's 'Fortress wall' and right 'Cliff drop' outlines pulled back to the painted edges (2 edits to level1.ts); the tracing itself already covered that grass.
+- Found: on W1-L4 the old low wall cut missed the wall's bend, so 26 spots stood on the wall (closed now). The road lines on W1-L4 and W3-L1 sit up to 20 to 28 px off the middle of the painted road in places; left as is (creature paths, a balance change), cost at most about 15 px of grass on one side.
+- studio-code/S-191 (whole buildGround.ts, level1.ts.edits.txt, patch, README). Tests: lint and build; s189.test.mts with MASKS 84 of 84; 798 Lab spots legal; engine_grid.py 0 differences on the four maps; tools/studio-tests/s191_smoke.py same counts at both sizes, no errors.
+- Pictures: tools/placement/s191_pictures.py writes placement-check/s191_*.jpg and an S-191 section at the top of placement-check.html.
+- Prompt S-191 in docs/STUDIO-PROMPTS.md. Health waits for S-192 after the Lab run on this ground.
+
+---
+
+## December 12, 2026: Test 93 (S-189, S-190), Lab on the new ground, Mr. Scott's placement check
+
+Studio repo only read (68420c7). Opus.
+- S-189 and S-190 passed: code equals studio-code byte for byte, s189.test.mts 83 of 83, 803 of 803 Lab spots legal, engine_grid.py 0 differences on 18 maps and 1 rounding point on W2-L2 and W3-L6, both screen sizes (tools/studio-tests/s189_190_smoke.py).
+- Lab retune on all 76 tuned cells (tools/placement/retune/): 37 hold, 28 harder, 11 easier. Not shipped.
+- Mr. Scott's placement check (five screenshots) found ground to retrace on W2-L3, W1-L4, W3-L1 and W3-L4. Decided (Claude): ground first (S-191), then health on the final ground (S-192), so health is measured once. W2-L5 pads on the trail stay (Mr. Scott; added to the AI Studio decisions).
+- Another session is writing docs/SHOP-DESIGN.md at the same time; it numbers its prompts after S-192. This session did not touch that file.
+
+---
+
 ## December 12, 2026: Test 92 (S-186 to S-188) and the tower placement fix prewritten
 
 Studio repo only read (da28daf). Opus.

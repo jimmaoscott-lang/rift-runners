@@ -1,0 +1,27 @@
+EDITS FOR src/data/level1.ts  (2 edits)
+Written and tested by Claude on Studio commit 68420c7. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 5287) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // Upper fortress masonry & cliff face
+    { points: [[0.0, 0.0], [0.70, 0.0], [0.68, 0.12], [0.38, 0.18], [0.31, 0.25], [0.0, 0.36]], label: 'Fortress wall' },
+    // Right sky clouds & sheer cliff drop-off
+----- REPLACE it with this exact text -----
+    // Upper fortress masonry & cliff face
+    { points: [[0.0, 0.0], [0.70, 0.0], [0.69, 0.065], [0.60, 0.07], [0.50, 0.085], [0.42, 0.10], [0.37, 0.13], [0.31, 0.25], [0.0, 0.36]], label: 'Fortress wall' },
+    // Right sky clouds & sheer cliff drop-off
+----- END -----
+
+===== EDIT 2 of 2 (near line 5289) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // Right sky clouds & sheer cliff drop-off
+    { points: [[0.68, 0.0], [1.0, 0.0], [1.0, 0.70], [0.86, 0.52], [0.84, 0.28], [0.72, 0.14]], label: 'Cliff drop' },
+    // Bottom-left sheer cliff drop & clouds
+----- REPLACE it with this exact text -----
+    // Right sky clouds & sheer cliff drop-off
+    { points: [[0.68, 0.0], [1.0, 0.0], [1.0, 0.70], [0.875, 0.52], [0.88, 0.30], [0.865, 0.20], [0.81, 0.12], [0.75, 0.08], [0.70, 0.065]], label: 'Cliff drop' },
+    // Bottom-left sheer cliff drop & clouds
+----- END -----
