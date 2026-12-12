@@ -4,6 +4,37 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 92: S-186 to S-188 synced; tower placement audit of all 20 maps (Studio da28daf, December 12, 2026)
+
+Two Studio commits on top of 19b5501: 6bd9bff (S-186, S-187) and da28daf (S-188 audio and battle orders). Lint and build pass. Result: **all three prompts passed.** Then the tower placement audit (docs/PLACEMENT-FIX-PLAN.md): every built map lets towers stand on ground it should not. The fix is prewritten and tested as S-189 and S-190. Headless Chrome cannot hear and has no real mic; see the hand list at the end.
+
+| Check | Result |
+|---|---|
+| Code equals studio-code | 19b5501 plus the S-186 and S-188 patches equals the synced `src/` byte for byte in every file except `CanvasBattleEngine.ts` (S-187, AI Studio's own drawing). S-187's diff touches drawing only: no damage, cooldown, duration or splash line changed, so the golden plans were not rerun. |
+| Unit tests | `s186.test.ts` (CLIPS=1) 7 of 7; `s188.test.ts` (CLIPS=1) 6 of 6; `s177.test.ts` 3 of 3 (every tile of every level has a clip). |
+| Clips | Words manifest 1,877 to 2,099 (+222: 203 words, 18 order words, snd:oo_book); ui manifest 100 to 104 (the four rule clips); 0 older clips moved; Spanish unchanged. snd:oo_book is 0.38 s (snd:o 0.41 s). Rule clips have quiet at both ends (oo .16/.24 s, ew .16/.26, ue .20/.26, ea_short .44/.28) and no cut edges. `npm run check:audio`: 0 flags on the new clips. All four World 4 order banks: 0 words with no clip. |
+| S-187 look | `tools/studio-tests/s187_look.py` 4 of 4 at both sizes: the laser arc is 4 px at first hit and grows (4.8, 5.6); Flamethrower and Flak shots exist as their own projectiles; six of these towers firing, median frame 16.7 ms. Screenshots looked at: the laser is plain to see; the flame cone is small in a still picture. |
+| Listening page | Rebuilt: 24 sections, 1,056 rows, 2,099 sounds load, 0 words with no clip. Changed only shows 226: the 222 new clips plus the four vowel sounds re-cut in S-180. No errors, no sideways scroll at either size. |
+| Learning card page | Rebuilt on da28daf; the four new rule cards play their recordings. |
+| Placement audit | All 20 maps, 20 px grid, today's rule (including the colour test): spots allowed today that are wrong (on or against the painted road, rocks, cliffs, water, lava, trees, deep sea or off the painted ground): Basic Training 482 of 1,790; World 1: 588 of 1,068, 547 of 1,020, 628 of 837, 824 of 1,120, 854 of 983; World 2: 472 of 1,207, 436 of 875, 477 of 777, 598 of 1,071, 622 of 797; World 3: 849 of 1,458, 429 of 894, 207 of 585, 246 of 784, 198 of 1,354, 183 of 1,645; World 4: 792 of 1,453, 1,033 of 1,593, 928 of 1,668. Pictures: `placement-check.html` (test links page). |
+| S-189 and S-190 (prewritten) | One rule for the game, the Lab battle and the Lab robot: the whole tower base 26 px from the road's centre line and on traced open ground. Game and Python rule agree on every grid point of the 15 maps checked in the built game (1 point of 3,520 on W3-L6 differs by 0.04 px of rounding). All 803 Lab robot spots pass. The robot finds at least 25 tower spots on every map. |
+
+**Ranked problems:**
+
+1. **Rank 2: towers stand where they should not on every built map** (sure; Mr. Scott saw it, the audit counts it). Causes: the trail gap only kept the tower's centre 36 px from the road line, so half a tower can sit on the dirt; the colour test only knew World 1 water, World 2 lava and World 3 sky, never rocks or World 4; and the Lab robot skipped the colour test, so it planned on lava and water students could not use. Fix: S-189 and S-190 (prewritten, tested).
+2. **Rank 2, follows from 1: balance moves on most levels.** Of the 80 saved robot plans for World 1 and 2, 70 change (their towers stood in spots that close). The robot's fresh best plans still win most levels, but W2-L5 The Furnace Core drops from 20 of 20 on every difficulty to 20, 16, 13, 10 (Easy to Expert), and W1-L5 Easy to 10 of 20 (one Lab seed). Fix: S-191, a full Lab balance run on the new ground (Sonnet) and a health retune where needed. Closed levels' health may move; Claude decides by the existing targets.
+3. **Rank 3: W2-L5's traced road runs over seven of its twelve painted rune pads** (1 to 22 px from the pad centres), so creatures walk across the pads. Today towers on pads are allowed; S-189 keeps that with a pad exception. A retrace of the road would fix it properly and changes balance; parked until World 2 balance is revisited.
+4. **Rank 4: traced roads sit off the painted road on Basic Training and W3-L1** (one edge of the dirt). The ground maps follow the painted road, so towers stay off the dirt either way. No fix needed.
+5. **Rank 4: old no-build outlines on several World 2 maps are long thin triangles that miss the rocks they were meant for.** Harmless now; the ground maps do the real work. Left as they are.
+6. **Rank 4: W1-L3 Hollow Bridge loses the sand by the Anchor** (the road finder takes it for road). About 6 grid spots. Fine for now.
+7. Decided item applied: the Dec 12 placement decision (no towers on deep water) covers World 4 Levels 1 to 3 too, so open sea is closed on those maps (shallows, sand bars, tide pools and the Mirror Pool island stay open). This replaces the earlier "three earlier World 4 maps stay as they are" line; S-190 updates BUILD.md.
+
+**Not tested here:** the sound of the 222 new clips and the four rule lines (Mr. Scott's listening check, stage 4), the real mic, and dragging towers with a finger on a Chromebook.
+
+**By hand (Mr. Scott):** (1) Listening page: Changed only, Play changed, mark Wrong, Copy my list. (2) After S-189 and S-190: the "Done when" taps in each prompt. (3) Look through `placement-check.html` and tell Claude any map where a green dot sits in a wrong place or good ground has no dots.
+
+---
+
 ## Test 91: S-182 to S-184 synced; Siren Reef World sitting (Studio 19b5501, December 12, 2026)
 
 Two Studio commits on top of 54f782c: 2ad4266 (S-182 map and the four banked pictures) and 19b5501 (S-183 and S-184). Lint and build pass. Result: **all three prompts passed. Final health stays at the draft numbers. No problem ranked 1 or 2.** Headless Chrome cannot hear and has no real mic; see the hand list at the end.

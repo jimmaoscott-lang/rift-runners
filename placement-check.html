@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift Runners: tower placement check</title><link rel="icon" href="data:,">
+<style>
+@font-face { font-family: 'Lexend'; font-weight: 400; src: url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Lexend'; font-weight: 700; src: url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2'); }
+body { margin: 0; background: #0b0e24; color: #eef2ff; font-family: Lexend, system-ui, sans-serif; }
+main { max-width: 1300px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { color: #ffd76a; font-size: 28px; margin: 0 0 8px; } h2 { color: #67e8f9; font-size: 20px; margin: 28px 0 6px; }
+p, li { font-size: 16px; line-height: 1.5; color: #c7d2fe; }
+.pair { display: flex; gap: 12px; flex-wrap: wrap; } figure { margin: 0; flex: 1 1 440px; min-width: 0; }
+img { width: 100%; height: auto; border-radius: 8px; display: block; } figcaption { font-size: 14px; color: #a5b4fc; margin-top: 4px; }
+</style></head><body><main>
+<h1>Tower placement check</h1>
+<p>Every built map, today and after the fix (S-189 and S-190). Dots are spots where a tower can stand, 20 px apart.</p>
+<ul><li><b>Today:</b> green dots are fine. Red dots are allowed today but wrong: on or against the road, on rocks, water, lava, cliffs, trees or off the painted ground.</li>
+<li><b>After the fix:</b> green dots are allowed. The blue outline is open ground; shaded cells are not. Pink circles are new no-build spots (rocks, posts); thin yellow lines are the level's old no-build outlines, which stay.</li></ul>
+<p>Look for a green dot after the fix that sits somewhere a tower should not, or a big patch of good ground with no dots. Tell Claude the level and where.</p>
+<section><h2>Basic Training</h2>
+<p>Spots allowed today: 1790. Bad today (red): 482. Spots after the fix: 1308.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_placement.jpg" alt="Basic Training today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_placement.jpg" alt="Basic Training after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W1 L1: Thornwood Edge</h2>
+<p>Spots allowed today: 1068. Bad today (red): 588. Spots after the fix: 480.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w1-l1.jpg" alt="Thornwood Edge today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w1-l1.jpg" alt="Thornwood Edge after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W1 L2: Bramble Crossing</h2>
+<p>Spots allowed today: 1020. Bad today (red): 547. Spots after the fix: 491.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w1-l2.jpg" alt="Bramble Crossing today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w1-l2.jpg" alt="Bramble Crossing after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W1 L3: Hollow Bridge</h2>
+<p>Spots allowed today: 837. Bad today (red): 628. Spots after the fix: 209.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w1-l3.jpg" alt="Hollow Bridge today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w1-l3.jpg" alt="Hollow Bridge after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W1 L4: Sunless Ruins</h2>
+<p>Spots allowed today: 1120. Bad today (red): 824. Spots after the fix: 296.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w1-l4.jpg" alt="Sunless Ruins today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w1-l4.jpg" alt="Sunless Ruins after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W1 L5: Thornking&#x27;s Heart</h2>
+<p>Spots allowed today: 983. Bad today (red): 854. Spots after the fix: 130.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w1-l5.jpg" alt="Thornking&#x27;s Heart today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w1-l5.jpg" alt="Thornking&#x27;s Heart after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W2 L1: Ashgate Outpost</h2>
+<p>Spots allowed today: 1207. Bad today (red): 472. Spots after the fix: 736.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w2-l1.jpg" alt="Ashgate Outpost today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w2-l1.jpg" alt="Ashgate Outpost after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W2 L2: Smelter Causeway</h2>
+<p>Spots allowed today: 875. Bad today (red): 436. Spots after the fix: 439.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w2-l2.jpg" alt="Smelter Causeway today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w2-l2.jpg" alt="Smelter Causeway after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W2 L3: Ironrift Crossing</h2>
+<p>Spots allowed today: 777. Bad today (red): 477. Spots after the fix: 308.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w2-l3.jpg" alt="Ironrift Crossing today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w2-l3.jpg" alt="Ironrift Crossing after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W2 L4: Crucible Bastion</h2>
+<p>Spots allowed today: 1071. Bad today (red): 598. Spots after the fix: 480.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w2-l4.jpg" alt="Crucible Bastion today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w2-l4.jpg" alt="Crucible Bastion after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W2 L5: The Furnace Core</h2>
+<p>Spots allowed today: 797. Bad today (red): 622. Spots after the fix: 198.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w2-l5.jpg" alt="The Furnace Core today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w2-l5.jpg" alt="The Furnace Core after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W3 L1: Dawnbreak Terrace</h2>
+<p>Spots allowed today: 1458. Bad today (red): 849. Spots after the fix: 616.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w3-l1.jpg" alt="Dawnbreak Terrace today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w3-l1.jpg" alt="Dawnbreak Terrace after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W3 L2: Stonewatch Pass</h2>
+<p>Spots allowed today: 894. Bad today (red): 429. Spots after the fix: 465.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w3-l2.jpg" alt="Stonewatch Pass today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w3-l2.jpg" alt="Stonewatch Pass after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W3 L3: Skyreach Bridge</h2>
+<p>Spots allowed today: 585. Bad today (red): 207. Spots after the fix: 378.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w3-l3.jpg" alt="Skyreach Bridge today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w3-l3.jpg" alt="Skyreach Bridge after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W3 L4: Mistveil Gorge</h2>
+<p>Spots allowed today: 784. Bad today (red): 246. Spots after the fix: 538.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w3-l4.jpg" alt="Mistveil Gorge today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w3-l4.jpg" alt="Mistveil Gorge after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W3 L5: The Silver Crown</h2>
+<p>Spots allowed today: 1354. Bad today (red): 198. Spots after the fix: 1156.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w3-l5.jpg" alt="The Silver Crown today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w3-l5.jpg" alt="The Silver Crown after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W3 L6: Stormspire Keep</h2>
+<p>Spots allowed today: 1645. Bad today (red): 183. Spots after the fix: 1462.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w3-l6.jpg" alt="Stormspire Keep today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w3-l6.jpg" alt="Stormspire Keep after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W4 L1: Saltglass Shore</h2>
+<p>Spots allowed today: 1453. Bad today (red): 792. Spots after the fix: 663.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w4-l1.jpg" alt="Saltglass Shore today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w4-l1.jpg" alt="Saltglass Shore after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W4 L2: The Mirror Shoals</h2>
+<p>Spots allowed today: 1593. Bad today (red): 1033. Spots after the fix: 560.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w4-l2.jpg" alt="The Mirror Shoals today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w4-l2.jpg" alt="The Mirror Shoals after the fix"><figcaption>After the fix</figcaption></figure></div></section><section><h2>W4 L3: Siren Reef</h2>
+<p>Spots allowed today: 1668. Bad today (red): 928. Spots after the fix: 740.</p>
+<div class="pair"><figure><img loading="lazy" src="placement-check/before_w4-l3.jpg" alt="Siren Reef today"><figcaption>Today</figcaption></figure>
+<figure><img loading="lazy" src="placement-check/after_w4-l3.jpg" alt="Siren Reef after the fix"><figcaption>After the fix</figcaption></figure></div></section>
+</main></body></html>

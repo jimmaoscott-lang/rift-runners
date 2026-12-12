@@ -21,7 +21,7 @@ Each level moves through the same stages. A stage is finished only when its gate
 | Stage | Who | What happens | Gate to move on |
 |---|---|---|---|
 | **1. Brief** | Claude (Opus), no AI Studio needed | One page for the level: final word list (checked), map path and where towers can go, the new tower and two new creatures with numbers from the Power Plan, waves designed on the robot, battle orders and other reading text. Ends with one short list of questions for Mr. Scott | Mr. Scott answers the questions in one message |
-| **2. Prewrite** | Claude (Sonnet) | Writes and tests the code for every logic and data part on a scratch copy. Writes the prompts in three batches (below). Writes the art list for AI Studio | Every prompt says "Prewritten code: yes" or "look only", and its tests passed on the scratch copy |
+| **2. Prewrite** | Claude (Sonnet) | Writes and tests the code for every logic and data part on a scratch copy. Writes the prompts in three batches (below). Writes the art list for AI Studio. With the World batch: traces the new map's ground map once its painting is in (tools/placement/README.md) | Every prompt says "Prewritten code: yes" or "look only", and its tests passed on the scratch copy |
 | **3. Build A: Words** | Mr. Scott in AI Studio | Code prompt, then words and clips prompt. Sync | Synced |
 | **4. Listen** | Mr. Scott, listening page | Tick Changed only, Play changed, mark Wrong, Copy my list, paste to Claude | List pasted (or "all good") |
 | **5. Build B: World** | Mr. Scott in AI Studio | Map, new tower, new creatures. This is where AI Studio's art time goes. Mr. Scott judges the look himself. Sync | Synced, and he likes the look |

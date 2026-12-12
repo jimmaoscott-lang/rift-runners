@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: Test 92 (S-186 to S-188) and the tower placement fix prewritten
+
+Studio repo only read (da28daf). Opus.
+- S-186 to S-188 passed: code equals studio-code (S-187 is drawing only), unit tests 7, 6 and 3 of 3, 222 new word clips and 4 rule clips with no older clip moved, check:audio clean on the new clips, S-187 look check 4 of 4 at both sizes (tools/studio-tests/s187_look.py). Listening page rebuilt (baseline from 6bd9bff, so the four re-cut vowel sounds show too); learning card page rebuilt.
+- Placement audit of all 20 maps (tools/placement/): traced open ground per map in areas.json, painted-road finder per map, before and after pictures on placement-check.html (added to the test links page and the deploy copy list).
+- Decided (Claude): tower base = nine points on its shadow ellipse; every point 26 px from the road line and on 10 px open-ground cells; one shared function for the game, sim.ts and bot.ts; robot tower rings start at 62 px, plus a grid scan on tight maps; W2-L5 rune pads stay buildable (pad exception, its road crosses seven pads); the Mirror Pool island stays buildable (Mr. Scott's Dec 11 decision); deep sea closed on W4-L1 to W4-L3 (Dec 12 placement decision replaces the older "earlier World 4 maps stay" line).
+- S-189 and S-190 prewritten (studio-code/), tested: lint and build, s189.test.mts 83 of 83, all 803 robot spots legal in Python, game grid equals Python on 15 maps (one 0.04 px rounding point on W3-L6).
+- Balance: 70 of 80 saved W1 and W2 plans move; fresh robot plans still win most cells; W2-L5 falls to 20, 16, 13, 10 of 20. S-191 retune after a full Lab run (Sonnet).
+
+---
+
 ## December 12, 2026: tower placement fix planned
 
 No Studio change; Studio read at 6bd9bff. Opus.

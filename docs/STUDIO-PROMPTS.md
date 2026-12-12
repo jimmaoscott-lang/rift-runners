@@ -23,9 +23,87 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-186: Teach oo (two sounds), ew and ue, and ea as in head, and add World 4 Level 4, Barnacle Wreck (words, runes, tap choices)
+## S-189: One ground rule for towers (Basic Training, World 1, World 2)
 
 Status: ready
+Prewritten code: yes (studio-code/S-189)
+Goes with: tower placement fix (docs/PLACEMENT-FIX-PLAN.md); Test 92 problem 1. Run S-190 right after, then sync once.
+
+Why: towers can stand on the road, on rocks, water and lava, and off the painted map. The Lab robot plans on ground students should not have. Claude traced the open ground of every built map and wrote one rule that the game and the Lab both use.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-189: one ground rule for where a tower may stand (Basic Training, World 1 and World 2 maps). Code only. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-189 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files:
+- New: src/game/buildGround.ts and src/data/buildGround.ts. Copy both whole from studio-code/S-189/files/. The data file is long rows of numbers; copy it exactly, do not edit or reformat it.
+- Change: src/game/CanvasBattleEngine.ts (3 edits), src/balance/sim.ts (3 edits), src/balance/bot.ts (5 edits).
+- Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every level file and map, tower and creature numbers, health, waves, the old no-build zones and outlines on every level, trail-blocker placement (Spike Pits and other road traps), speech, audio, save data, Spanish supports and every screen layout.
+
+1. Apply the files above.
+2. In BUILD.md section 3 (battle rules) add: "Tower ground (S-189): a tower's base is nine points around its shadow ellipse (src/game/buildGround.ts). Every point must be at least 26 px from the nearest road's centre line, and on open ground in the level's ground map (src/data/buildGround.ts, 10 px cells traced by Claude from the painting). A tower centred on a painted build pad (W2-L5) skips both checks. The game, the Lab battle and the Lab robot all use these two functions. Ground maps are Claude's; do not edit them by hand. A new map gets its ground map from Claude with its World prompts."
+3. In BUILD.md, Mr. Scott's decisions, add: "Tower placement (Mr. Scott, Dec 12; built S-189 and S-190): towers never stand on the trail, rocks, cliffs, water, lava, deep sea or ground off the painted map. One ground rule for the game and the Lab."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-189: one ground rule for towers (26 px trail gap for the whole base, traced open ground for Basic Training, World 1 and World 2, W2-L5 rune pads), shared by the game and the Lab, from studio-code/S-189."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Basic Training: drag an Archer Tower along the road edge. It turns red with "Too close to trail" until the whole tower base is off the dirt.
+3. World 1 Level 1 (Thornwood Edge): try a tower on the river, on a boulder and in the thick trees: each is refused. Open grass works.
+4. World 2 Level 5 (The Furnace Core): a tower on any of the round rune pads is allowed (except the two in the bottom middle, refused as before); a tower on lava is refused.
+5. A World 3 level still plays as before (its ground map comes in S-190).
+
+CLAUDE TESTS AFTER:
+- The five files equal studio-code/S-189 applied to da28daf, byte for byte; s189.test.mts 44 of 44 with MASKS; tools/placement/engine_grid.py: 0 differences on W1-L1, W1-L3, W2-L3, W2-L5.
+
+---
+
+## S-190: Ground maps for World 3 and World 4, and the old colour test removed
+
+Status: ready
+Prewritten code: yes (studio-code/S-190)
+Goes with: tower placement fix; Test 92 problem 1. Run right after S-189. **Sync now** after S-190 (saves S-189 too).
+
+Why: the rest of the built maps get their traced ground (clouds and cliff drops in World 3, deep sea and reef rocks in World 4), and the old test that guessed water, lava and sky by the painting's colours goes away, so the game and the Lab can never disagree again.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-190: ground maps for the World 3 and World 4 levels, and remove the old painting colour test. Code only. Do only this task. S-189 must already be built.
+
+Prewritten code: copy it exactly from studio-code/S-190 in the jimmaoscott-lang/rift-runners repo. Read its README.md first.
+
+Files:
+- Replace src/data/buildGround.ts whole with studio-code/S-190/files/src/data/buildGround.ts. Copy it exactly; do not edit or reformat it.
+- Change src/game/CanvasBattleEngine.ts with CanvasBattleEngine.ts.edits.txt (6 edits). They remove initTerrainMask, sampleTerrainHazard and the terrainMaskW, terrainMaskH and terrainPixels fields, and the colour test call.
+- Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: src/game/buildGround.ts, sim.ts and bot.ts (done in S-189), every level file and map, numbers, health, waves, the old no-build zones and outlines, speech, audio, save data, Spanish supports and screen layouts.
+
+1. Apply the files above.
+2. In BUILD.md, Mr. Scott's decisions, find the W4-L4 line that says "the three earlier World 4 maps stay as they are" and change that part to: "open deep sea is no-build on every World 4 map since S-190 (Mr. Scott, Dec 12, tower placement fix); shallows, sand bars, tide pools and islands stay buildable."
+3. In BUILD.md section 3, after the S-189 tower ground line, add: "S-190: every free-placement level has a ground map; the old colour test is gone. Barnacle Wreck (W4-L4) shares Siren Reef's ground until its own map."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-190: ground maps for W3-L1 to W3-L6 and W4-L1 to W4-L3 (W4-L4 shares Siren Reef's), old colour test removed, from studio-code/S-190."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. World 3 Level 3 (Skyreach Bridge): a tower on the clouds or past the cliff edge is refused; stone ground works.
+3. World 4 Level 1 (Saltglass Shore): a tower on open sea is refused; the sand and the tide pools work.
+4. World 4 Level 2 (The Mirror Shoals): a tower on the island in the Mirror Pool still works.
+5. Sync now.
+
+CLAUDE TESTS AFTER:
+- CanvasBattleEngine.ts and buildGround.ts equal studio-code/S-190 applied, byte for byte; no terrainPixels left; s189.test.mts 83 of 83; engine_grid.py on W3 and W4; then a full Lab balance run on the new ground for all 20 levels (S-191 retune, Sonnet).
+
+---
+
+## S-186: Teach oo (two sounds), ew and ue, and ea as in head, and add World 4 Level 4, Barnacle Wreck (words, runes, tap choices)
+
+Status: tested (Test 92, Studio da28daf)
 Prewritten code: yes (studio-code/S-186)
 Goes with: W4-L4 stage 3 (Words sitting, first prompt); docs/BRIEF-W4-L4.md section 9; docs/WORD-PLAN.md "W4-L4"
 
@@ -64,7 +142,7 @@ CLAUDE TESTS AFTER:
 
 ## S-187: Make the laser, the Flamethrower and the Flak shots easy to see (look only)
 
-Status: ready
+Status: tested (Test 92, Studio da28daf)
 Prewritten code: no (look only; AI Studio owns how effects look)
 Goes with: Mr. Scott, Dec 12: "the laser beam is very thin, the Flamethrower looks a little like a laser, the Flak Cannon's shots cannot be seen." Runs in the W4-L4 Words batch; syncs with S-188.
 
@@ -118,7 +196,7 @@ CLAUDE TESTS AFTER:
 
 ## S-188: Barnacle Wreck battle orders, and its clips (words, orders, rule cards, the book sound)
 
-Status: ready
+Status: tested (Test 92, Studio da28daf)
 Prewritten code: yes for the orders (studio-code/S-188); the clips are AI Studio's
 Goes with: W4-L4 stage 3 (Words sitting, last prompt); docs/W4-L4-ORDERS.md. Sync now (this syncs S-186 and S-187 too).
 
@@ -164,7 +242,7 @@ CLAUDE TESTS AFTER:
 
 ## S-185: Siren Reef's repainted map (optional, look only)
 
-Status: ready (optional; run only after the W4-L3-A2 repaint is banked)
+Status: ready (optional; run only after the W4-L3-A2 repaint is banked; after S-190, tell Claude first: the new painting needs its ground map retraced)
 Prewritten code: no (two path lines; look only)
 Goes with: W4-L3 closed Dec 12; Mr. Scott's play check ("the art of the map was a little too cartoon style"). docs/ART-LIST-W4.md, W4-L3-A2 and the World 4 style lock. Run on its own and sync.
 
