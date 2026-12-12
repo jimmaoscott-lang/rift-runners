@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 12, 2026 (W4-L3 closed; W4-L4 brief written): Siren Reef is done. Barnacle Wreck (W4-L4) is at stage 1: three questions for Mr. Scott. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 12, 2026 (W4-L3 closed; W4-L4 brief written): Siren Reef is done. Barnacle Wreck (W4-L4) brief answered; next is stage 2. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 12, 2026 (W4-L3 closed; W4-L4 brief written): Siren Reef is don
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 12 (Mr. Scott, W4-L4 answers): Mist Stalkers stay as drafted (no rebalance); bright yellow-green fog with bubbles; he tests the Golem trap himself. He asked about towers on water: the game and the robot share the same no-build areas and water has been buildable on every World 4 map, so balance runs match what students can do (water: 25% of buildable spots on Saltglass Shore, 43% on The Mirror Shoals, 8% on Siren Reef). From W4-L4 on, open deep water is no-build; closed levels stay as tuned. He also noticed weapon effects are hard to see (thin laser, Flamethrower looks like a laser, Flak shots invisible): look prompt planned at stage 2.
 - Dec 12 (W4-L4 brief, stage 1, Opus, docs/BRIEF-W4-L4.md): Barnacle Wreck. The two rift roads meet just past the sea cave; one shared road folds up and down three times past a wrecked ship to the ship's bell Anchor (coverage 0.90, roads 1,950 px, shared 86%, two strong areas). New: Poison Fog (on the road: damage, no regrowth, armor off), Barnacle Brute (shell plus fast regrowth), Jelly Drifter (flies, zap does nothing). At the planned numbers the Fog carried Hard (without it 47 against 77); Brute changes, fewer Brutes and a different map did not fix it; Fog damage x0.7 does (73 against 67). Draft health Easy 0.16, Normal 0.21, Hard 0.28, Expert 0.285 (the robot finds each a hair harder than Siren Reef). The Golem trap test plan wins Expert 8 of 8 on this map (Siren Reef 4 of 8). Words: praid swapped (sounds like prayed), three review runes moved to ew and ue; 0 flags. Both oo sounds and both ew sounds accepted by the mic; long or short o is a miss. Order bank of 48, 0 flags, 14 new clips. Three questions for Mr. Scott.
 - Dec 12 (stage 9, Siren Reef closed): Mr. Scott's play check: "the play was good"; the map art "a little too cartoon style, it has drifted that way a couple of times." Health stays as drafted. A World 4 style lock for maps is now in docs/ART-LIST-W4.md and the AI Studio decisions (Saltglass Shore is the reference; no geometric shapes, candy colors or flat fills). Optional: repaint Siren Reef (W4-L3-A2) and run S-185.
 - Dec 12 (Mr. Scott asked: are we done with the invisible creatures?): no. Mist Stalkers last came in Stormspire Keep; the World 4 boss brings Pirate Wraiths (invisible fliers), then World 5 has Smoke Phantoms. The W4-L4 brief proposes a few Mist Stalkers in Barnacle Wreck so the Lens is fresh before the boss (question 1).
@@ -29,7 +30,7 @@ Updated December 12, 2026 (W4-L3 closed; W4-L4 brief written): Siren Reef is don
 - Older news: `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 ## Do next
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
-1. **Mr. Scott:** answer the three W4-L4 questions in docs/BRIEF-W4-L4.md section 12 (Mist Stalkers, fog look, Golem trap on Expert) in one message.
-2. **Claude (stage 2):** W4-L4 prewrite, Words sitting first, and the W4-L4 art list with the style lock.
+1. **Claude (stage 2):** W4-L4 prewrite, Words sitting first, and the W4-L4 art list with the style lock (open sea no-build). Also a look prompt so weapon effects are easy to see (laser, Flamethrower, Flak).
+2. **Mr. Scott, later:** at the Barnacle Wreck play check, try the Golem trap on Expert.
 3. **Mr. Scott, optional, spare AI Studio time:** bank the Siren Reef repaint (docs/ART-LIST-W4.md, W4-L3-A2), run S-185, sync.
 4. **Mr. Scott, when convenient:** on the learning card page (Ctrl + Shift + R) re-check the boxes that say "Re-recorded since you marked it"; listen to the Saltglass Shore section of the listening page; send the Spanish teacher the Spanish review link. Also on the to-do: the music prompt (the two tracks are in the Studio).
