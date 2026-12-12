@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-175: Teach oi, oy, aw, au and silent k and w, and add World 4 Level 3, Siren Reef (words, runes, tap choices)
 
-Status: ready
+Status: built (Mr. Scott ran it Dec 12; Claude tests after the S-176 sync)
 Prewritten code: yes (studio-code/S-175)
 Goes with: W4-L3 stage 3 (Words sitting, first prompt); docs/BRIEF-W4-L3.md; docs/WORD-PLAN.md "W4-L3"
 
@@ -64,7 +64,7 @@ CLAUDE TESTS AFTER:
 
 ## S-176: Siren Reef battle orders, and its clips (words, orders, rule cards, the oi and aw sounds)
 
-Status: ready
+Status: sent (running Dec 12)
 Prewritten code: yes for the orders (studio-code/S-176); the clips are AI Studio's
 Goes with: W4-L3 stage 3 (Words sitting, second prompt); docs/W4-L3-ORDERS.md. Sync now.
 

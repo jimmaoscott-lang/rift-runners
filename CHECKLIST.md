@@ -14,6 +14,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 ## Do next
 
+**Balance note (Mr. Scott, Dec 12):** after playing The Mirror Shoals he thinks every level is a tiny bit easy. No change now (his earlier call: balance may move across the board once students play). Bring it up when World 4 is complete.
+
 **Do soon (Mr. Scott, Dec 11): after The Mirror Shoals (W4-L2) World sitting is synced and tested, so the prewritten W4-L2 code still fits.**
 - [x] Difficulty button fix (Test 84 problem 1, rank 2): written Dec 11 as S-172 (prewritten, studio-code/S-172, 14 of 14 browser checks) and S-173 (looks)
 - [x] Mr. Scott runs S-172 and S-173 (after S-171), syncs; Claude tests them (Test 86, Studio ff8e643, Dec 11)
@@ -22,7 +24,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - [ ] Claude: one-page design (credit amounts by difficulty and by share of words read right; shop screen; saved inventory on the device; which rare skins and their feats, such as every World 4 level won on Expert)
   - [ ] Mr. Scott and his son: list skin ideas; start small (starter art list written Dec 11: docs/ART-LIST-SKINS.md, six tower pieces; Anchor art waits for the design) (two or three Anchor skins, one each for the three most-used towers); bank the art in spare AI Studio time
   - [x] Mr. Scott (Dec 12): the six starter tower skins are banked in the Studio (f1bfa47, src/assets/images/skin_*). Not wired in; they wait for the shop prompts
-  - [ ] Prompts after World 4 is built, unless Mr. Scott wants them sooner
+  - [ ] Prompts after World 4 is complete (Mr. Scott, Dec 12: the skins are just placed for when we get there)
   - Decided: a shop where every skin and price shows, plus rare skins earned by hard feats. No loot crates, no random draws. Credits are separate from crystals
 
 - [x] Mr. Scott runs S-43 and syncs; Claude tests it (passed Dec 2)
@@ -197,13 +199,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott (stage 5, World): run S-168, S-169, S-170, sync (Studio eff4008)
     - [x] Claude (stage 6, Test 85): all five passed; roads score 0.91; final health Expert 0.29 (S-171); rule 3 on 4 seeds passes on Hard (16 seeds not run: rougher balance until students play); Kill box 8, 8, 3, 0 of 8; golden plans saved
     - [x] Mr. Scott (stage 7, Dec 11): ran S-171, S-172, S-173, S-174, synced once (Studio ff8e643); the four re-recorded runes passed his listening check
-    - [ ] Mr. Scott (stage 8): play Normal and Expert (Teacher Mode or a Hard win opens Expert after S-172), 10 mic words, three lines
+    - [x] Mr. Scott (stage 8, Dec 12): played fine, "maybe a tiny bit easy", and he thinks every level is a tiny bit easy (see the balance note under Do soon). No mic words reported
     - [x] Claude: tested S-171 to S-174 (Test 86, all passed)
-    - [ ] Claude (stage 9): close W4-L2 after Mr. Scott's play check
+    - [x] Claude (stage 9, Dec 12): W4-L2 The Mirror Shoals closed. Health stays as is
     - [x] W4-L3 Siren Reef brief (Opus, stage 1, Dec 11, docs/BRIEF-W4-L3.md): braided reef map (coverage 0.86, two equal strong areas, shared 21%), Mortar, Siren (heals like the Weaver), Tide Runner, planned waves with one Tide Runner alone first, draft health Easy 0.24, Normal 0.32, Hard 0.285, Expert 0.285, rule 3 passes (Hard 6 seeds), Kill box 8, 8, 2, 0 of 8, words 0 flags (moist dropped, six runes swapped), order bank of 48 (0 flags). Tools tools/power-plan/step8w4l3/
     - [x] Mr. Scott answered (Dec 12): Tide Mortar; roads cross; Siren heal is a teal ring and teal flash, no sound
     - [x] Claude (Opus, stage 2, Dec 12): Words sitting prewritten on Studio f1bfa47: S-175 (studio-code/S-175) and S-176 (studio-code/S-176 plus clips). docs/word-ipa.json now has the 409 World 4 clips of W4-L1 and W4-L2
-    - [ ] Mr. Scott (stage 3, Words): run S-175, then S-176, sync
+    - [ ] Mr. Scott (stage 3, Words): run S-175 (done Dec 12), then S-176 (running Dec 12), sync
     - [ ] Claude: test S-175 and S-176, add the 219 Siren Reef sounds (docs/drafts/w4l3-word-ipa.json) and the 12 order words, snd:oi and snd:aw to docs/word-ipa.json, rebuild the listening page; Mr. Scott (stage 4) listens
     - [ ] Claude (stage 2, World): map trace, Tide Mortar, Siren heal, Tide Runner, waves and draft health prompts, and the W4-L3 art list (docs/ART-LIST-W4.md)
     - [ ] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11)
@@ -351,7 +353,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Mr. Scott ran S-106 and S-107 and synced (Studio e34f25e); Sonnet tested both (Test 56, Dec 6): list and clips match, three follow-ups found
 - [x] S-115 and S-116 run and passed (Test 58); S-114 music made the buzz worse
 - [x] S-117 (long vowel speech check) run and passed (Test 59, Studio 1ebcb62)
-- [ ] Music tracks (Mr. Scott, Dec 12): he downloaded some tracks; none are in the Studio repo yet, and the music stays silent for now (Test 87). Before any track goes in, Claude checks each license: only tracks made by us, CC0, or made by Mr. Scott with AI Studio or Gemini. Then one prompt packs a small looping track for Chromebooks.
+- [ ] Music tracks (Mr. Scott, Dec 12): generated by Gemini, so the license is fine. The files are on his computer, not in the Studio yet. Plan: Claude writes one prompt; Mr. Scott uploads the files into AI Studio with it; AI Studio packs a small looping track for Chromebooks, keeps a volume slider, and the music stays silent until then (Test 87).
+- [ ] Learning card page (Mr. Scott, Dec 12): a page on the test links page that shows every learning card (rule card) with its text and plays its recorded line, so he can check each one. Many will need the audio redone and the timing checked; the page should let him mark Redo and copy a list, like the listening page.
 - [ ] ON HOLD (Mr. Scott, Dec 6): background music. S-114 made the hum worse; S-118 (turn the drone off, hide the slider) is written but not to be run until he asks. Real music is on AI Studio's backlog (its docs/DESIGN.md). Until then the hum stays; a student who finds it hard can set Ambient Music to 0 in Settings.
 - [x] Opus: World 3 battle orders (48 for W3-L5, 33 for the boss) and three Rift Seal candidates in three lengths written and checked, 0 flags (Dec 6, docs/W3-ORDERS-AND-SEAL.md)
 - [x] World 3 Rift Seal passage: B, "The Rift Froze" (Mr. Scott, Dec 6)

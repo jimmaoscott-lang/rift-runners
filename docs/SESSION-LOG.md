@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: W4-L2 closed; Mr. Scott's notes
+
+Run by Mr. Scott. No Studio check (S-176 still running).
+- Mr. Scott dropped the rule that every commit names who ran the session (removed from CLAUDE.md).
+- The Mirror Shoals play check: fine, maybe a tiny bit easy; he thinks every level is a tiny bit easy. W4-L2 closed with its health as is; the balance note is on the CHECKLIST for when World 4 is complete.
+- Skins wait until World 4 is complete. Music is Gemini-made (license fine), on his computer; one prompt later. New to-do: a learning card page (see and hear every rule card; mark Redo).
+- S-175 built; S-176 running.
+
+---
+
 ## December 12, 2026: W4-L3 Siren Reef stage 2 (Words sitting)
 
 Run by Mr. Scott. Studio repo only read (f1bfa47). Opus.

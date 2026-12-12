@@ -18,7 +18,6 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
 - Explain technical things in plain language. Never ask him to edit code, run commands or fix files by hand.
 - When he needs to do something himself (paste a prompt, test on a Chromebook, sync AI Studio to GitHub), give short numbered steps.
 - Keep communication direct and concise. He works best from checklists: do this first, then this.
-- **Who did the push.** Mr. Scott and his son both run Claude sessions. Every commit Claude makes in this repo ends with a line naming who ran the session, just above the co-author lines: `Session-run-by: Mr. Scott` or `Session-run-by: Mr. Scott's son`. Each SESSION-LOG entry also says who ran it. If it is not clear who is running the session, ask before the first commit. Use these role names, not first names: both repos are public.
 - Writing rules for everything you write, including prompts, docs and commit messages: no em dashes, no "not X, it's Y" sentences, no paragraphs that begin with "On".
 - Tell him when a different Claude model fits the next task better.
 - **Reading instruction choices are Claude's call.** Skill sequence, word lists, which patterns go in which world, how supports work. Decide using structured literacy practice, record it in `docs/DESIGN.md`, and tell him what was decided. Ask him about game feel, his students and classroom logistics.
