@@ -16,6 +16,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 **Balance note (Mr. Scott, Dec 12):** after playing The Mirror Shoals he thinks every level is a tiny bit easy. No change now (his earlier call: balance may move across the board once students play). Bring it up when World 4 is complete.
 
+**Reminder (Mr. Scott, Dec 12): when World 5 is complete, remind him to test the learning cards as a batch again.** Rebuild the learning card page first (`tools/rule-card-check/build.py`), so every World 4 and World 5 rule card is on it and the S-178 to S-181 fixes show as re-recorded. Until then, no learning card check unless he asks.
+
 **Do soon (Mr. Scott, Dec 11): after The Mirror Shoals (W4-L2) World sitting is synced and tested, so the prewritten W4-L2 code still fits.**
 - [x] Difficulty button fix (Test 84 problem 1, rank 2): written Dec 11 as S-172 (prewritten, studio-code/S-172, 14 of 14 browser checks) and S-173 (looks)
 - [x] Mr. Scott runs S-172 and S-173 (after S-171), syncs; Claude tests them (Test 86, Studio ff8e643, Dec 11)

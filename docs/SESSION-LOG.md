@@ -4,6 +4,13 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: learning card reminder
+
+Run by Mr. Scott. No Studio check (S-180 still running).
+- Mr. Scott will test the learning cards again as one batch after more are built. Reminder added to CHECKLIST "Do next" and STATUS: when World 5 is complete, remind him and rebuild the learning card page first.
+
+---
+
 ## December 12, 2026: silent k and w card (S-181)
 
 Studio repo only read (f3daa41: S-177 to S-179 synced). Opus.

@@ -29,6 +29,7 @@ Updated December 12, 2026 (W4-L3 stage 4): S-175 and S-176 passed (Test 88, Stud
 
 - Older news: `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 ## Do next
+- **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott:** finish S-180 and sync; then run S-181 and sync.
 2. **Mr. Scott (stage 4):** listening check of Siren Reef: open the listening page, tick Changed only, Play changed, mark Wrong, Copy my list, paste it to Claude.
 3. **Claude (Opus):** the World sitting for Siren Reef (map trace, Tide Mortar, Siren heal, Tide Runner, waves) and the W4-L3 art list; S-177 goes in that batch. Also on the to-do: the music prompt (the two tracks are now in the Studio).
