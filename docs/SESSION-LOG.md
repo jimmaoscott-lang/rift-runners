@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: S-177 to S-181 tested, pages rebuilt (Test 90)
+
+Studio repo only read (54f782c). Sonnet.
+- `src/` equals ae16243 plus the S-177, S-178 and S-181 patches, byte for byte. Lint, build, s177 test 3 of 3 pass. check:audio 207 flags, same as before, none of the four new vowel keys.
+- `clip_check.py`: the nine S-179 lines all have 0.14 s before, 0.32 s after, no cut edges, gaps under 0.8 s; the four S-180 vowels fall 5 to 11 semitones (spoken). Words sprite SHA-256 equals check.json with the old bytes an exact prefix; ui sprite decodes identical in the old part.
+- Learning card page rebuilt (31 lines, pauses 700/350/200, kn_wr box has two rows); `test_page.py` ALL PASS at both sizes after changing its separate-files count from 3 to 2. Listening page rebuilt: identical output, no word rows changed.
+- Test 90 written, S-177 to S-181 marked tested. Nothing to fix.
+
+---
+
 ## December 12, 2026: S-180 rewritten with ready-made sounds
 
 Studio repo only read (f3daa41). Opus.

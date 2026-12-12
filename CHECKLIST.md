@@ -210,7 +210,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Mr. Scott (stage 3, Words): run S-175 (done Dec 12), then S-176 (running Dec 12), sync
     - [x] Claude: S-175 and S-176 tested (Test 88, Studio ae16243): all passed; 233 Siren Reef keys added to docs/word-ipa.json; listening page and learning card page rebuilt
     - [ ] Mr. Scott (stage 4): listening check of Siren Reef (Changed only, Play changed, Copy my list)
-    - [ ] S-177 (prewritten, Test 88 problem 1): split nt and nch tiles in point, joint, haunt, taunt, launch; run with the World batch
+    - [x] S-177 (tested, Test 90): split nt and nch tiles in point, joint, haunt, taunt, launch; run with the World batch
     - [ ] Claude (stage 2, World): map trace, Tide Mortar, Siren heal, Tide Runner, waves and draft health prompts, and the W4-L3 art list (docs/ART-LIST-W4.md)
     - [ ] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11)
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
@@ -361,9 +361,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Learning card page built (Dec 12, `learning-card-check.html`, on the test links page; rebuild with `tools/rule-card-check/build.py` after a sync that adds rule cards). Mr. Scott: listen and mark each card, then paste the list to Claude for a re-record prompt.
   - [x] Mr. Scott checked every line (Dec 12): 15 OK, 11 Fix timing. Fixes written: S-178 card pauses, S-179 nine rule lines, S-180 sung vowel sounds (Test 89).
   - [x] S-180 replaced (Dec 12): AI Studio got stuck twice; Claude cut spoken candidates; Mr. Scott picked a1, o2, ae2, oe2; cleanup run, nothing had changed
-  - [ ] S-180 (new): AI Studio appends four ready-made frame files and sets four manifest values (studio-code/S-180), sync
-  - [ ] S-181 (prewritten): the silent k and w card gets kn /n/ knot or wr /r/ wrap by the word (Mr. Scott found it, Dec 12)
-  - [ ] Run S-178 to S-180 (S-177 to S-179 synced Dec 12, f3daa41); Claude checks them with `tools/rule-card-check/clip_check.py`; Mr. Scott re-checks the changed boxes.
+  - [x] S-180 (synced and tested, Test 90): AI Studio appends four ready-made frame files and sets four manifest values (studio-code/S-180), sync
+  - [x] S-181 (synced and tested, Test 90): the silent k and w card gets kn /n/ knot or wr /r/ wrap by the word (Mr. Scott found it, Dec 12)
+  - [x] S-177 to S-181 synced (Studio 54f782c) and checked (Test 90); Mr. Scott re-checks the changed boxes by hand. Claude checked them with `tools/rule-card-check/clip_check.py`; Mr. Scott re-checks the changed boxes.
   - Was: Learning card page (Mr. Scott, Dec 12): a page on the test links page that shows every learning card (rule card) with its text and plays its recorded line, so he can check each one. Many will need the audio redone and the timing checked; the page should let him mark Redo and copy a list, like the listening page.
 - [ ] ON HOLD (Mr. Scott, Dec 6): background music. S-114 made the hum worse; S-118 (turn the drone off, hide the slider) is written but not to be run until he asks. Real music is on AI Studio's backlog (its docs/DESIGN.md). Until then the hum stays; a student who finds it hard can set Ambient Music to 0 in Settings.
 - [x] Opus: World 3 battle orders (48 for W3-L5, 33 for the boss) and three Rift Seal candidates in three lengths written and checked, 0 flags (Dec 6, docs/W3-ORDERS-AND-SEAL.md)

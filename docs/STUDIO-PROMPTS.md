@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-181: The silent k and w card says the right sound and key word
 
-Status: ready (can run now; it does not need S-180)
+Status: tested (Test 90, Studio 54f782c)
 Prewritten code: yes (studio-code/S-181)
 Goes with: Mr. Scott's learning card check, Dec 12 (the kn wr card ends "as in knot"); Test 89 problem 5
 
@@ -58,7 +58,7 @@ CLAUDE TESTS AFTER:
 
 ## S-180: Add four spoken vowel sounds (ready-made; no recording)
 
-Status: ready
+Status: tested (Test 90, Studio 54f782c)
 Prewritten code: yes, audio frames (studio-code/S-180)
 Goes with: Mr. Scott's learning card check, Dec 12 ("it sounds like the sound is being sung"); his picks on vowel-sound-pick.html; Test 89 problem 1. Replaces the first S-180, which got stuck twice (stopped, nothing synced).
 
@@ -99,7 +99,7 @@ CLAUDE TESTS AFTER:
 
 ## S-179: Re-record nine rule lines that start or end cut off
 
-Status: built and synced (Studio f3daa41, Dec 12); Claude tests next
+Status: tested (Test 90, Studio 54f782c)
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's learning card check, Dec 12 (Fix timing on 11 lines; ea and ai are fixed by S-178's pauses); Claude's measurements on Studio ae16243
 
@@ -149,7 +149,7 @@ CLAUDE TESTS AFTER:
 
 ## S-178: Longer pauses inside the full learning card
 
-Status: built and synced (Studio f3daa41, Dec 12); Claude tests next
+Status: tested (Test 90, Studio 54f782c)
 Prewritten code: yes (studio-code/S-178)
 Goes with: Mr. Scott's learning card check, Dec 12 (ea and ai: "more time is needed" between the end of the rule line and the sound; the sound, "as in" and the key word run together)
 
@@ -183,7 +183,7 @@ CLAUDE TESTS AFTER:
 
 ## S-177: Siren Reef: split the nt and nch tiles so every tile plays a recorded sound
 
-Status: built and synced (Studio f3daa41, Dec 12); Claude tests next
+Status: tested (Test 90, Studio 54f782c)
 Prewritten code: yes (studio-code/S-177)
 Goes with: Test 88 problem 1. Run it with the Siren Reef World batch (or before it). No sync needed on its own; it syncs with that batch.
 

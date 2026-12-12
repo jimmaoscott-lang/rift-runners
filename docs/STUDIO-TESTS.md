@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 90: S-177 to S-181 synced (Studio 54f782c, December 12, 2026)
+
+Three Studio commits on top of ae16243: f3daa41 (S-177, S-178, S-179), 82feb13 (S-180), 54f782c (S-181). Lint and build pass. Result: **all five prompts passed. No open problems.** Headless testing cannot hear; the clip numbers below come from `tools/rule-card-check/clip_check.py`.
+
+| Check | Result |
+|---|---|
+| Code equals studio-code | ae16243 plus S-177, S-178 and S-181 patches equals the synced `src/` byte for byte (whole folder, no other file differs). |
+| S-177 tiles | s177.test.ts 3 of 3 with CLIPS=1: point, joint, haunt, taunt end n \| t; launch ends n \| ch; every tile of every word in every level has a recorded clip. |
+| S-178 pauses | 700, 350, 200 ms are in `SoundRuleModal.tsx`; the learning card page reads them and plays with them. |
+| S-179 nine rule lines | Every one: quiet before 0.14 s, quiet after 0.32 s, no cut start, no cut end, longest gap 0.34 to 0.70 s (limit 0.8). rule.blend.v2 plays from the ui sprite. Only those 8 ui keys changed and rule.blend.v2 is new; every other key and the whole "es" section are the same. The old part of the ui sprite decodes sample for sample the same (668.162 s, 0 differences; the file was re-encoded, not appended byte for byte). |
+| S-180 vowel sounds | Words sprite is 14,292,909 bytes, SHA-256 eca636cb...ecfb, equal to check.json; the old 14,276,781 bytes are an exact prefix. The four manifest values equal the prompt; nothing else changed. snd:a 0.34 s, snd:o 0.41 s (pitch span 6.9 semitones), snd:a_e 0.28 s (5.1), snd:o_e 0.30 s (11.0): all fall in pitch like speech, none held on one note. snd:a is too short and soft for a pitch reading (null). check:audio: 207 problem clips, the same older clips; none of the four keys. |
+| S-181 silent k and w | The card picks its row from the word. The learning card page shows two rows in the box: kn /n/ knot (sound n) and wr /r/ wrap (sound r). |
+| Learning card page | Rebuilt on 54f782c: 31 rule lines, pauses 700, 350, 200. Headless check at both sizes: ALL PASS, no console errors. Only sh and ch still play separate files. I changed one check in `test_page.py` (separate files: 3 became 2, since blend moved into the sprite). |
+| Listening page | Rebuilt with NEW_AS_CHANGED=1: 22 sections, 953 rows, 0 without a clip. It came out identical to the version from Test 88: S-177 to S-181 add no words (the four vowel sounds are sound clips, not word rows), so Siren Reef's 233 clips still show under Changed only. |
+
+**By hand (Mr. Scott):** (1) Learning card page, Ctrl + Shift + R: the nine re-recorded boxes should say "Re-recorded since you marked it"; play each line, first and last words whole. (2) Miss a short a or short o word in World 1, and a long a or o word in World 3 or 4: the blend says a spoken vowel, no sung note. (3) Miss write and knot in Siren Reef: "wr /r/ wrap" and "kn /n/ knot", recorded voice. (4) Miss launch or point: every tile in the recorded voice. (5) Miss an ai word: clear pauses, nothing runs together. Still not heard by anyone: Siren Reef's five new rule lines (S-176) and the 233 new clips (the listening check).
+
+---
+
 ## Test 89: Mr. Scott's learning card check (Studio f1bfa47 and ae16243, December 12, 2026)
 
 Mr. Scott listened to every rule line on the new learning card page (26 lines on f1bfa47): 15 OK, 11 Fix timing, 0 Redo audio. Claude measured the clips with `tools/rule-card-check/clip_check.py`. Headless testing cannot hear; the ranking uses his ears plus the numbers.

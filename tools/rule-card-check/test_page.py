@@ -42,7 +42,7 @@ try:
             check("every box has a clip length", len(lens) == N and all(t.endswith(" s") for t in lens), lens[:5])
             fl = pg.locator(".flag").all_inner_texts()
             print("     flags:", {t.split(':')[0]: fl.count(t) for t in fl})
-            check("separate files load (sh, ch, blend)", fl.count("Plays a separate file (not in the sound pack)") == 3)
+            check("separate files load (sh, ch; blend moved into the sprite by S-179)", fl.count("Plays a separate file (not in the sound pack)") == 2)
             check("no missing clips", not any(t.startswith("Missing") for t in fl))
             # no page-wide sideways scroll, big rule text
             sw = pg.evaluate("document.documentElement.scrollWidth")
