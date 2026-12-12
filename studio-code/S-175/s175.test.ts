@@ -106,7 +106,7 @@ ok('tile sounds: oi and aw for the teams; kn says n, wr says r; vowel tiles of k
     if ((k === 'oi' || k === 'aw') && !process.env.CLIPS) return;
     if (!man['snd:' + k]) missing.add(k);
   });
-  // nt, nch and lt had no clip before this level either (the game speaks them with its voice fallback).
+  // nt and nch have no clip (Test 88: no earlier word used them as tiles); S-177 splits them, and s177.test.ts checks every tile.
   assert.deepEqual([...missing].sort().filter((k) => !['lt', 'nch', 'nt'].includes(k)), []);
 });
 ok('inferWordPatterns: teams found; no earlier word gains a new pattern', () => {

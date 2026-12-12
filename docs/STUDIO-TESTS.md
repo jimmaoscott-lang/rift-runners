@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 88: S-175 and S-176 synced; Siren Reef words and clips (Studio ae16243, December 12, 2026)
+
+One sync commit, ae16243 (S-175, S-176, and two music tracks banked by AI Studio, not wired in). Lint and build pass. Result: **both prompts passed.** One small fix (S-177).
+
+| Check | Result |
+|---|---|
+| Files match studio-code | f1bfa47 plus S-175.patch and S-176.patch equals the synced code byte for byte in all 9 changed source files. |
+| Unit tests | s175 7 of 7 with CLIPS=1 and the word file (the oi and aw sound clips exist); s176 5 of 5. |
+| Word clips | 233 new entries in the words manifest: the 219 Siren Reef words, choices and runes, the 12 order words, snd:oi and snd:aw. No older entry moved or went missing. Every Siren Reef word, choice, rune and battle order word has a clip (356 checked). The manifest is now saved on one line; same data. |
+| Rule clips | rule.oi.v1, rule.oy.v1, rule.aw.v1, rule.au.v1, rule.kn_wr.v1 in the ui manifest; no older entry moved. |
+| Sound packs | Both sprites were appended without touching older audio: the decoded old part is identical, sample for sample (words 1,505 s, ui 621 s). |
+| Studio audio check | All 233 new clips pass (peak, quiet start, quiet tail). The 207 flags left are older clips (mostly The Mirror Shoals' short tails, passed by ear). docs/word-ipa.json gained the 233 Siren Reef keys, so the check no longer lists them as unknown. |
+| Browser, both sizes | `tools/studio-tests/s175_siren.py` at 1366 x 768 and 1093 x 614, 30 words each: Siren Reef is World 4 Level 3, start 580, 7 waves; locks oi, oy, aw, au; Hear the word played the word's own clip 33 of 33; all five new rule cards played their recorded line on a miss; oi and aw tiles played snd:oi and snd:aw; kn and wr tiles said n and r (knock, write); noise and cause end on z. One word (launch) used the computer voice for one tile (problem 1). |
+| Listening page | Rebuilt: 22 sections, 953 rows, 1,877 sounds load, 0 words with no clip. "Changed only" shows exactly the 233 new clips (Siren Reef words, its order words, and the oi and aw sounds in the sounds section). The Mirror Shoals clips Mr. Scott already checked no longer show as changed. No errors, no sideways scroll at either size. |
+| Learning card page | Rebuilt for the five new rule lines: 31 recorded lines covering 68 rule cards. Its test passes at both sizes (the test used to expect exactly 26 boxes; it now reads the count). |
+
+**Ranked problems:**
+
+1. **Rank 3: five Siren Reef words have a last tile with no recorded sound.** point, joint, haunt and taunt end in an nt tile and launch in an nch tile. No snd:nt or snd:nch clip exists and no earlier word used those tiles (paint and count are split n | t), so the tile tap and the short rule card fall back to the computer voice for that piece. Cause: Claude's S-175 word rows; its test skipped these two keys with a wrong note. Fix: S-177 (prewritten) splits them into n | t and n | ch, which are recorded. The new s177 test checks every tile of every word in every level. Sure.
+2. Note, not a problem: the music tracks are now in the Studio (music_calm.mp3 1.7 MB, music_battle.mp3 1.7 MB) but not played. The music prompt still to come wires them in.
+
+**Not tested here:** sound (headless cannot hear), the real mic on oi, oy, aw, au, kn and wr words. Mr. Scott checks the 233 clips on the listening page (stage 4) and 10 words on the mic in his play check (stage 8). The local test server has no speech worker, so its connection errors were ignored.
+
+---
+
 ## Test 87: what causes the music buzz (Studio f1bfa47, December 11, 2026)
 
 Code reading and a math model; headless Chrome cannot hear. Mr. Scott still hears the buzz and has had AI Studio silence the music (not on GitHub yet at f1bfa47).

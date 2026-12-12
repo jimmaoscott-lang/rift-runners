@@ -1,0 +1,40 @@
+EDITS FOR src/data/level1.ts  (5 edits)
+Written and tested by Claude on Studio commit ae16243 (S-175 and S-176 synced). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 7180; inside: export const W4_L3_REAL_WORDS: WordEntry[] = [; the word point) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'point', kind: 'real', pattern: 'oi', tiles: ['p', 'oi', 'nt'], targetTileIdx: 1, options: ['pont', 'paint'], es: 'punto o señalar', vowelSound: 'oi' },
+----- REPLACE it with this exact text -----
+  { w: 'point', kind: 'real', pattern: 'oi', tiles: ['p', 'oi', 'n', 't'], targetTileIdx: 1, options: ['pont', 'paint'], es: 'punto o señalar', vowelSound: 'oi' },
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 7185; inside: export const W4_L3_REAL_WORDS: WordEntry[] = [; the word joint) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'joint', kind: 'real', pattern: 'oi', tiles: ['j', 'oi', 'nt'], targetTileIdx: 1, options: ['jont', 'jaint'], es: 'articulación o unión', vowelSound: 'oi' },
+----- REPLACE it with this exact text -----
+  { w: 'joint', kind: 'real', pattern: 'oi', tiles: ['j', 'oi', 'n', 't'], targetTileIdx: 1, options: ['jont', 'jaint'], es: 'articulación o unión', vowelSound: 'oi' },
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 7218; inside: export const W4_L3_REAL_WORDS: WordEntry[] = [; the word launch) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'launch', kind: 'real', pattern: 'au', tiles: ['l', 'au', 'nch'], targetTileIdx: 1, options: ['lounch', 'lunch'], es: 'lanzar', vowelSound: 'aw' },
+----- REPLACE it with this exact text -----
+  { w: 'launch', kind: 'real', pattern: 'au', tiles: ['l', 'au', 'n', 'ch'], targetTileIdx: 1, options: ['lounch', 'lunch'], es: 'lanzar', vowelSound: 'aw' },
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 7226; inside: export const W4_L3_REAL_WORDS: WordEntry[] = [; the word haunt) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'haunt', kind: 'real', pattern: 'au', tiles: ['h', 'au', 'nt'], targetTileIdx: 1, options: ['hount', 'hint'], es: 'embrujar o rondar', vowelSound: 'aw' },
+----- REPLACE it with this exact text -----
+  { w: 'haunt', kind: 'real', pattern: 'au', tiles: ['h', 'au', 'n', 't'], targetTileIdx: 1, options: ['hount', 'hint'], es: 'embrujar o rondar', vowelSound: 'aw' },
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 7227; inside: export const W4_L3_REAL_WORDS: WordEntry[] = [; the word taunt) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'taunt', kind: 'real', pattern: 'au', tiles: ['t', 'au', 'nt'], targetTileIdx: 1, options: ['tount', 'tent'], es: 'burla o burlarse', vowelSound: 'aw' },
+----- REPLACE it with this exact text -----
+  { w: 'taunt', kind: 'real', pattern: 'au', tiles: ['t', 'au', 'n', 't'], targetTileIdx: 1, options: ['tount', 'tent'], es: 'burla o burlarse', vowelSound: 'aw' },
+----- END EDIT -----

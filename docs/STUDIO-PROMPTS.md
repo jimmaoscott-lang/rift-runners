@@ -23,9 +23,41 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-177: Siren Reef: split the nt and nch tiles so every tile plays a recorded sound
+
+Status: ready
+Prewritten code: yes (studio-code/S-177)
+Goes with: Test 88 problem 1. Run it with the Siren Reef World batch (or before it). No sync needed on its own; it syncs with that batch.
+
+Why: in five Siren Reef words the last tile is nt or nch (point, joint, haunt, taunt, launch). The game has no recorded sound for nt or nch, so tapping that tile, or a rule card blending the word, falls back to the computer voice. Earlier levels split these sounds into separate tiles (paint is p | ai | n | t, count is c | ou | n | t), and n, t and ch all have recorded sounds.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-177: split two tiles in five Siren Reef words. Code only. Do only this task. S-175 and S-176 must already be built.
+
+Prewritten code: copy it exactly from studio-code/S-177 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. level1.ts.edits.txt lists 5 FIND and REPLACE blocks for src/data/level1.ts; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files to change: src/data/level1.ts (the 5 edits), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other word, level, rule card and clip, speech.ts, audio.ts, the sound packs, save data, the battle.
+
+1. Apply the 5 edits. After them: point is p | oi | n | t, joint is j | oi | n | t, haunt is h | au | n | t, taunt is t | au | n | t, launch is l | au | n | ch. Nothing else changes.
+2. In BUILD.md section 4 C, under the S-175 line, add: "Tiles (S-177): a final nt or nch is split into separate tiles (n | t, n | ch), as in paint and count, so every tile plays a recorded sound. No tile may need a sound key that has no snd: clip."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-177: Siren Reef point, joint, haunt, taunt and launch split into n | t and n | ch tiles (studio-code/S-177), so every tile plays a recorded sound."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Siren Reef, when launch or point comes up, miss it on purpose: the short rule card sounds out every letter group in the game's recorded voice (for launch: l, aw, n, ch, launch). No robot voice.
+
+CLAUDE TESTS AFTER:
+- level1.ts equals studio-code/S-177 applied to ae16243, byte for byte; s177.test.ts 3 of 3 (every tile of every word in every level has a recorded sound); s175.test.ts with CLIPS=1 still 7 of 7.
+
+---
+
 ## S-175: Teach oi, oy, aw, au and silent k and w, and add World 4 Level 3, Siren Reef (words, runes, tap choices)
 
-Status: built (Mr. Scott ran it Dec 12; Claude tests after the S-176 sync)
+Status: tested (Test 88, Studio ae16243)
 Prewritten code: yes (studio-code/S-175)
 Goes with: W4-L3 stage 3 (Words sitting, first prompt); docs/BRIEF-W4-L3.md; docs/WORD-PLAN.md "W4-L3"
 
@@ -64,7 +96,7 @@ CLAUDE TESTS AFTER:
 
 ## S-176: Siren Reef battle orders, and its clips (words, orders, rule cards, the oi and aw sounds)
 
-Status: sent (running Dec 12)
+Status: tested (Test 88, Studio ae16243)
 Prewritten code: yes for the orders (studio-code/S-176); the clips are AI Studio's
 Goes with: W4-L3 stage 3 (Words sitting, second prompt); docs/W4-L3-ORDERS.md. Sync now.
 

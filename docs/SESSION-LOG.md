@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: Test 88, S-175 and S-176 checked; listening page for Siren Reef
+
+Studio repo only read (ae16243). Opus.
+- S-175 and S-176 passed (Test 88). All 9 changed source files equal studio-code byte for byte; s175 7 of 7 (CLIPS=1), s176 5 of 5; lint and build pass.
+- Clips: 233 new word entries (219 level words, 12 order words, snd:oi, snd:aw) and 5 rule clips; no older entry moved; decoded old audio identical in both sound packs; all 233 pass the Studio's audio check (run against this repo's word list locally).
+- Browser (`tools/studio-tests/s175_siren.py`, both sizes, 30 words each): own clip on every Hear the word, all five new rule cards, oi and aw tile sounds, kn and wr tiles say n and r.
+- Found: point, joint, haunt, taunt and launch end in nt or nch tiles with no recorded sound (computer voice). Claude's S-175 rows; the S-175 test had skipped those keys with a wrong note. S-177 prewritten and tested (studio-code/S-177, 3 of 3, every tile of every level now has a clip); w4l3_list.py and w4l3-words.ts updated to match.
+- docs/word-ipa.json: added the 233 Siren Reef keys (IPA for the 12 order words written by hand).
+- Listening page rebuilt: 22 sections, 953 rows; Changed only shows exactly the 233 new clips (The Mirror Shoals clips already checked no longer show). Learning card page rebuilt (31 lines, 68 cards); its test now reads the box count instead of expecting 26.
+- AI Studio banked two music tracks (not wired in); CHECKLIST music item updated.
+- An old Studio clone at /home/claude/jimmaoscott-lang/rift-runners-studio (c5ed3b8) is what dump_words.ts reads; pulled to ae16243 before dumping.
+
+---
+
 ## December 12, 2026: learning card page
 
 Studio repo only read (f1bfa47). Opus.

@@ -41,12 +41,12 @@ KNWR_VS = {"know": "o_e", "knee": "e_e", "kneel": "e_e", "knight": "i_e", "write
 # knock (a/o); knee, kneel (long e/short i).
 REAL = [
     # oi
-    ("point", "oi", ["p", "oi", "nt"], 1, ["pont", "paint"], "punto o señalar", ""),
+    ("point", "oi", ["p", "oi", "n", "t"], 1, ["pont", "paint"], "punto o señalar", ""),
     ("oil", "oi", ["oi", "l"], 0, ["ole", "eel"], "aceite", ""),
     ("choice", "oi", ["ch", "oi", "ce"], 1, ["shoice", "cheece"], "elección", ""),
     ("voice", "oi", ["v", "oi", "ce"], 1, ["vose", "vice"], "voz", ""),
     ("join", "oi", ["j", "oi", "n"], 1, ["jone", "jean"], "unirse", ""),
-    ("joint", "oi", ["j", "oi", "nt"], 1, ["jont", "jaint"], "articulación o unión", ""),
+    ("joint", "oi", ["j", "oi", "n", "t"], 1, ["jont", "jaint"], "articulación o unión", ""),
     ("noise", "oi", ["n", "oi", "se"], 1, ["nose", "niece"], "ruido", ""),
     ("soil", "oi", ["s", "oi", "l"], 1, ["sole", "seal"], "tierra o suelo", ""),
     ("coin", "oi", ["c", "oi", "n"], 1, ["cone", "keen"], "moneda", ""),
@@ -82,7 +82,7 @@ REAL = [
     ("thaw", "aw", ["th", "aw"], 1, ["thoe", "thee"], "derretir o deshielo", ""),
     # au
     ("cause", "au", ["c", "au", "se"], 1, ["cows", "case"], "causa", "c"),
-    ("launch", "au", ["l", "au", "nch"], 1, ["lounch", "lunch"], "lanzar", ""),
+    ("launch", "au", ["l", "au", "n", "ch"], 1, ["lounch", "lunch"], "lanzar", ""),
     ("fault", "au", ["f", "au", "lt"], 1, ["fout", "felt"], "culpa o falta", "c"),
     ("fraud", "au", ["fr", "au", "d"], 1, ["froud", "freed"], "fraude", "c"),
     ("sauce", "au", ["s", "au", "ce"], 1, ["souce", "seece"], "salsa", ""),
@@ -90,8 +90,8 @@ REAL = [
     ("clause", "au", ["cl", "au", "se"], 1, ["clows", "clays"], "cláusula", ""),
     ("vault", "au", ["v", "au", "lt"], 1, ["bault", "veelt"], "bóveda", ""),
     ("haul", "au", ["h", "au", "l"], 1, ["howl", "hail"], "arrastrar o cargar", ""),
-    ("haunt", "au", ["h", "au", "nt"], 1, ["hount", "hint"], "embrujar o rondar", ""),
-    ("taunt", "au", ["t", "au", "nt"], 1, ["tount", "tent"], "burla o burlarse", ""),
+    ("haunt", "au", ["h", "au", "n", "t"], 1, ["hount", "hint"], "embrujar o rondar", ""),
+    ("taunt", "au", ["t", "au", "n", "t"], 1, ["tount", "tent"], "burla o burlarse", ""),
     # review: silent k and w (kn and wr); the target tile is the kn or wr tile
     ("know", "kn_wr", ["kn", "ow"], 0, ["knay", "knee"], "saber o conocer", ""),
     ("knot", "kn_wr", ["kn", "o", "t"], 0, ["knat", "knit"], "nudo", ""),
