@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-182: Siren Reef gets its own map (the braided reef, two rifts, the bell buoy)
 
-Status: ready
+Status: tested (Test 91, Studio 19b5501)
 Prewritten code: no (wire the banked painting and trace the roads; Claude scores the trace at stage 6)
 Goes with: W4-L3 stage 5 (World sitting, first prompt); brief section 1. Needs the four banked W4-L3 pictures (docs/ART-LIST-W4.md, Level 3). Sync now.
 
@@ -66,7 +66,7 @@ CLAUDE TESTS AFTER:
 
 ## S-183: The Tide Mortar, the Siren and the Tide Runner
 
-Status: ready
+Status: tested (Test 91, Studio 19b5501)
 Prewritten code: yes for every rule and number (studio-code/S-183); the sprite paths and the looks are AI Studio's
 Goes with: W4-L3 stage 5; brief sections 3 and 4. Mr. Scott's decisions Dec 12 (name Tide Mortar; Siren heal look).
 
@@ -102,7 +102,7 @@ CLAUDE TESTS AFTER:
 
 ## S-184: Siren Reef's own waves and draft health
 
-Status: ready
+Status: tested (Test 91, Studio 19b5501)
 Prewritten code: yes (studio-code/S-184)
 Goes with: W4-L3 stage 5 (last prompt of the World sitting); brief sections 2, 5 and 7. Sync after this prompt.
 

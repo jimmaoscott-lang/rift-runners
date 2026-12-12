@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 91: S-182 to S-184 synced; Siren Reef World sitting (Studio 19b5501, December 12, 2026)
+
+Two Studio commits on top of 54f782c: 2ad4266 (S-182 map and the four banked pictures) and 19b5501 (S-183 and S-184). Lint and build pass. Result: **all three prompts passed. Final health stays at the draft numbers. No problem ranked 1 or 2.** Headless Chrome cannot hear and has no real mic; see the hand list at the end.
+
+| Check | Result |
+|---|---|
+| Code equals studio-code | 54f782c plus the S-183 and S-184 patches equals the synced `src/` byte for byte in every file. The only differences are AI Studio's own work: the S-182 map block in W4_LEVEL3 (`level1.ts`), the 'w4-l3' MAP_URLS line, and the three sprite paths (Tide Mortar, Siren, Tide Runner) in `sprites.ts`. BUILD.md has the three decision lines. |
+| Browser, both sizes | `tools/studio-tests/s183_siren.py` 10 of 10 at 1366 x 768 and 1093 x 614 with the real banked art: Tide Mortar is the last tower at 135, locks Chain Harpoon, Twin Laser and Cluster Mortar, start 580, 7 waves, 2 rifts; the Mortar's shell hurts a Reef Crab (42) and never the Gull Swarm above it; the Siren's first pulse waits 2.4 s, then heals 14% (140 of 1,000) with a teal ring and a shield; the Frost Tower slows a Reef Crab 35% and a Tide Runner 17.5%; Intel shows both cards in English; console clean. Screenshots looked at: the bottom bar fits at both sizes, the Mortar, Siren and map read clearly. |
+| Traced roads | The two lines lie on the painted roads (overlay looked at: both cave mouths, all four crossings, the shared run to the bell buoy; the no-build shapes cover the cave wall and the buoy rock only; sand and coral islands are open). Coverage score **0.87** (target 0.9 to 1.1; the brief's sketch was 0.86 and was accepted). Roads 1,838 and 1,842 px (sketch 1,865). Shared 22% (sketch 21%). Longest straight 27% and 16%. Two strong areas, at (0.40, 0.50) with 40 spots and (0.63, 0.51) with 34, as planned. The numbers match the brief's sketch because AI Studio kept the brief's points and added points on the bends. |
+| Health on the traced roads (4 seeds, mix score; Mirror Shoals final in brackets) | Draft Easy 0.24 scores 1.90 (1.61), Normal 0.32 scores 1.58 (1.37), Hard 0.285 scores 0.82 (0.86), Expert 0.285 scores 0.65 (0.74). The brief's sketch numbers were 1.82, 1.57, 0.82, 0.73, so the traced roads moved Easy and Expert by about 0.08 and the rest not at all. Random plans win 91, 60, 13, 6%. Good plan win / Anchor: 100 / 99, 100 / 97, 85 / 54, 85 / 34. Best plan: 95 / 95, 100 / 98, 100 / 90, 100 / 89. Tries: Easy 0.26 scores 1.85, 0.28 scores 1.78; Normal 0.33 scores 1.55; Expert 0.29 scores 0.54 (steep, as on The Mirror Shoals). |
+| Rule 3, Hard (4 seeds, good plan wins) | Control (no Archer) 75; without Tesla 90; without Flamethrower 80; without Tide Mortar 85. Nobody carries the level. Expert not re-run (rougher balance until students play). |
+| Test Plans at the draft | Kill box wins Easy 8 of 8, Normal 8 of 8, **Hard 6 of 8 (Anchor 53%), Expert 4 of 8 (Anchor 18%)** (problem 1). Golem trap 8, 7, 0, 0. Last stand 8, 8, 4, 0. Intel cards 8, 8, 2, 0. One of each 8, 7, 0, 0. Random 6, 3, 0, 0 of 40. Alarms: "Tesla Spire required on Hard" and "too strong alone: Tesla Spire on Hard (6/8)", the same as every level since Mistveil Gorge. |
+| Golden plans | New set saved for Siren Reef (`tools/studio-tests/golden_19b5501_w4l3.json`). The Mirror Shoals, Saltglass Shore, World 3 Level 4 to 6 and Level 5 sets: 0 plans moved. |
+
+**Ranked problems:**
+
+1. **Rank 3: the Golem kill box now holds Hard and Expert.** It wins Hard 6 of 8 and Expert 4 of 8 (Saltglass Shore 0 and 0, The Mirror Shoals 3 and 0). The cause is the Tide Mortar: the Test Plans' kill box mixes in every wide-blast tower, and this is the first level with the Mortar. With the Mortar taken out of the level the same plan wins Hard 4 of 8 and Expert 0 of 8. The robot's best plans are not affected (Expert best plan wins 100% at 89% Anchor, like the other levels). I did not change health: Mr. Scott's rule since Dec 11 is to hold off until students play, and he feels every level is a little easy. His own kill box with Mortars is the real test in the play check. Fairly sure (8 rolls per cell; the no-Mortar run is the control).
+2. **Rank 3, watch: Expert is a little harder than The Mirror Shoals on the robot's yardstick (0.65 against 0.74) and Easy and Normal a little easier (1.90 and 1.58 against 1.61 and 1.37).** This is the brief's design: the draft sits between the robot and the Test Plans, and the Test Plans (Easy Kill box, Golem trap, Frost ambush, Gravity cluster, Intel cards and Rift max stack all win 8 of 8) say Easy is not too easy. Nothing to fix before the play check. If Mr. Scott finds Expert too hard, 0.28 is the first try; the score falls fast between 0.285 and 0.29.
+3. **Rank 4, housekeeping: AI Studio added a second copy of The Mirror Shoals' painting** (`map_w4_l2_mirror_shoals_1797046230593.jpg`, 180 KB). Nothing reads it; the level still uses the older file. Harmless; remove it in a later prompt if a tidy-up comes up.
+4. Note: the Tesla alarm on Hard is unchanged and rule 3 passes (see above).
+
+**Not tested here:** sound (no new word clips in this batch), the real mic, and the look of the heal ring and the shell on a Chromebook while a wave is running. Mr. Scott checks those in the play check.
+
+**By hand (Mr. Scott, stage 8):** play Siren Reef on Normal and Expert. (1) Both rifts open from Wave 1 and each group stays on its own road through the four crossings. (2) The Tide Mortar's shell and splash look right and the Mortar can reach across the map. (3) A Siren's teal ring and teal flash are easy to see and do not hide the creatures. (4) Try your kill box with Mortars on Expert and tell me whether it wins. (5) Read 10 words on the mic (oi, oy, aw, au, a kn word and a wr word) and tell me which ones missed. Then three lines back.
+
+---
+
 ## Test 90: S-177 to S-181 synced (Studio 54f782c, December 12, 2026)
 
 Three Studio commits on top of ae16243: f3daa41 (S-177, S-178, S-179), 82feb13 (S-180), 54f782c (S-181). Lint and build pass. Result: **all five prompts passed. No open problems.** Headless testing cannot hear; the clip numbers below come from `tools/rule-card-check/clip_check.py`.

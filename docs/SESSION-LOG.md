@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: Siren Reef World sitting tested (Test 91)
+
+Studio repo only read (19b5501). Sonnet.
+- `src/` equals 54f782c plus the S-183 and S-184 patches byte for byte; only AI Studio's S-182 map block, the 'w4-l3' map line and three sprite paths differ. Lint, build, browser `s183_siren.py` 10 of 10 at both sizes.
+- Overlay of the traced roads on the painting looked at. Map score 0.87, roads 1,838 and 1,842 px, shared 22%, two strong areas. Added `BUILT=1` to `tools/power-plan/step8w4l3/setup.mts`, plus `stage6.sh` and `tries.sh`; results in `results/stage6/`.
+- Health (4 seeds) kept at the draft; rule 3 on Hard passes; Test Plans kill box 8, 8, 6, 4 of 8 (8, 8, 4, 0 without the Mortar); golden plans saved (`golden_19b5501_w4l3.json`) and 0 moved on four older sets.
+- Test 91 written; S-182 to S-184 marked tested. No fix prompt needed. Checklist and STATUS updated.
+
+---
+
 ## December 12, 2026: Siren Reef World sitting written (W4-L3 stage 2, World)
 
 Studio repo only read (54f782c). Opus.

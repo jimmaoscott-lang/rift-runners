@@ -1,10 +1,17 @@
 // W4-L3 Siren Reef brief (Dec 11, 2026, Claude): builds a scratch LEVELS['w4-l3'] at run time from the real
 // The Mirror Shoals (Studio eff4008: two roads, Harpoon, Laser, World 4 rules already in the game) plus the locked
 // planned Mortar, Siren and Tide Runner, the word plan's pool, a sketched map and a wave file.
+// BUILT=1 (stage 6): use the synced level as it is, roads and all (ROOT points at the synced Studio).
 // Lab only; nothing here is game code. Env: MAP, EXCLUDE=a,b, MORTAR_JSON, SIREN_JSON, RUNNER_JSON.
 import * as fs from 'fs';
 export async function apply(root: string, wavesFile?: string) {
   const L: any = await import(`${root}/src/data/level1.ts`);
+  if (process.env.BUILT) { // Dec 12 stage 6: the level as synced (traced roads, real waves); only EXCLUDE and an optional wave file apply
+    const lv: any = L.LEVELS['w4-l3'];
+    if (wavesFile) { const w = JSON.parse(fs.readFileSync(wavesFile, 'utf8')); lv.waves = w.waves; if (w.balance) lv.balance = w.balance; }
+    if (process.env.EXCLUDE) lv.defenders = lv.defenders.filter((d: string) => !process.env.EXCLUDE!.split(',').includes(d));
+    return L;
+  }
   const PD: any = await import(`${root}/src/balance/planned/plannedDefs.ts`);
   const PC: any = await import(`${root}/src/balance/planned/plannedCreatures.ts`);
   const PL: any = await import(`${root}/src/balance/planned/plannedLevels.ts`);

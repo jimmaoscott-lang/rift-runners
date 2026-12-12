@@ -1,0 +1,4 @@
+easy 0.24 1.901 91 [100, 99] [95, 95] {'tesla': 50, 'flame': 19, 'mortar': 13, 'rail': 12}
+normal 0.32 1.58 60 [100, 97] [100, 98] {'tesla': 28, 'mortar': 23, 'flame': 21, 'acid': 9, 'rail': 7, 'archer': 7}
+hard 0.285 0.824 13 [85, 54] [100, 90] {'tesla': 47, 'flame': 30, 'mortar': 6, 'golem': 5}
+expert 0.285 0.654 6 [85, 34] [100, 89] {'tesla': 44, 'mortar': 22, 'flame': 19, 'golem': 5}
