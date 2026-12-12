@@ -23,6 +23,46 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-191: Retrace the tower ground on four maps (W2-L3, W1-L4, W3-L1, W3-L4)
+
+Status: ready
+Prewritten code: yes (studio-code/S-191)
+Goes with: Test 93 problem 1 (Mr. Scott's Dec 12 placement check); docs/PLACEMENT-FIX-PLAN.md. Sync after it. S-192 (health) comes after Claude's Lab run on this ground.
+
+Why: Mr. Scott found good ground the game refuses: beside the rift and by the Anchor on Ironrift Crossing, by the ruin wall on Sunless Ruins, along the top and right edges of Dawnbreak Terrace, and on the ledge above the road on Mistveil Gorge. Claude retraced those four maps. Before and after pictures are on placement-check.html (S-191 section).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-191: retraced tower ground for four maps (W2-L3, W1-L4, W3-L1, W3-L4). Code and data only. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-191 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files:
+- Replace src/data/buildGround.ts whole with studio-code/S-191/files/src/data/buildGround.ts. Copy it exactly; do not edit or reformat it.
+- Change src/data/level1.ts with level1.ts.edits.txt (2 edits, both in Dawnbreak Terrace's noBuildPolys: the 'Fortress wall' and the right 'Cliff drop' outlines get new points).
+- Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: src/game/buildGround.ts, CanvasBattleEngine.ts, sim.ts, bot.ts, every other level and outline, every map picture, the roads (pathUv), health, waves, tower and creature numbers, speech, audio, save data, Spanish supports and every screen layout.
+
+1. Apply the files above.
+2. In BUILD.md section 3, after the S-190 tower ground line, add: "S-191: ground retraced on W2-L3, W1-L4, W3-L1 and W3-L4 from Mr. Scott's placement check; W3-L1's Fortress wall and right Cliff drop outlines pulled back to the painted edges."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-191: retraced tower ground for W2-L3, W1-L4, W3-L1 and W3-L4 (and two W3-L1 outlines), from studio-code/S-191."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Ironrift Crossing (W2-L3): an Archer Tower fits on the stone ledge just below the rift portal, left of where the bridge starts.
+3. Sunless Ruins (W1-L4): a tower fits on the flagstones just right of the low ruin wall, and on the dirt patch inside the right road loop (beside the stone arch). A tower on top of the low wall is refused.
+4. Dawnbreak Terrace (W3-L1): a tower fits on the grass strip along the top, above the road, and on the grass along the right cliff edge. Past the cliff edge it is refused.
+5. Mistveil Gorge (W3-L4): a tower fits on the ledge above the top road, across from the rift. On the cliff face it is refused.
+6. Any other level opens and plays as before.
+7. Sync.
+
+CLAUDE TESTS AFTER:
+- buildGround.ts equals studio-code/S-191 byte for byte; level1.ts equals 68420c7 plus the 2 edits; s189.test.mts with MASKS 84 of 84; engine_grid.py 0 differences on W1-L4, W2-L3, W3-L1, W3-L4; s191_smoke.py at both sizes. Then the Lab after side on all 76 cells (tools/placement/retune/) and S-192 health.
+
+---
+
 ## S-189: One ground rule for towers (Basic Training, World 1, World 2)
 
 Status: tested (Test 93, Studio 68420c7)

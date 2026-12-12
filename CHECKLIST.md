@@ -227,7 +227,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
       - [x] Claude (Opus, Dec 12, Test 92): audit of all 20 maps (placement-check.html); S-189 (one ground rule, Basic Training, W1, W2) and S-190 (W3, W4, old colour test removed) prewritten in studio-code/ and tested (game equals the Python rule, Lab spots all legal)
       - [x] Mr. Scott: run S-189, then S-190, then sync (Studio 68420c7); placement check on the live site (Dec 12: W2-L3, W2-L5, W1-L4, W3-L1, W3-L4 notes)
       - [x] Claude (Test 93): S-189 and S-190 passed; Lab run on the new ground, 76 cells, saved in tools/placement/retune/ (health not shipped: ground fixes first)
-      - [ ] Claude (Opus): prewrite S-191, retraced ground for W2-L3 (rift ledge, Anchor rock), W1-L4 (strip by the ruin wall), W3-L1 (inside the bends, top grass; check the traced road), W3-L4 (ledge up to the cliff foot); pictures for Mr. Scott
+      - [x] Claude (Opus, Dec 12): prewrite S-191, retraced ground for W2-L3 (rift ledge, Anchor rock), W1-L4 (strip by the ruin wall), W3-L1 (inside the bends, top grass; check the traced road), W3-L4 (ledge up to the cliff foot); pictures for Mr. Scott (studio-code/S-191, placement-check.html S-191 section; 84 of 84, game equals rule)
       - [ ] Mr. Scott: run S-191, sync, tap around the five spots from Dec 12
       - [ ] Claude: rerun the Lab after side (before side saved), write S-192 health retune; decide W4-L2 (health cut or reopen shallows)
       - [ ] Mr. Scott: run S-192, sync
