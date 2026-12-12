@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: silent k and w card (S-181)
+
+Studio repo only read (f3daa41: S-177 to S-179 synced). Opus.
+- Mr. Scott asked whether the kn wr box ending "as in knot" is right. Partly: right for kn words, wrong for wr words, and the sound before it ("kn wr") has no clip, so the game uses the computer voice. The learning card page skips a missing sound, so he heard only "as in knot".
+- S-181 prewritten (studio-code/S-181): the card picks kn /n/ knot or wr /r/ wrap from the word, like long_closed and ow. Lint and build pass on a scratch copy. Clips already exist (snd:n, snd:r, knot, wrap). build.py shows the two rows once the Studio has the change. Test 89 problem 4; DESIGN.md section 20.
+
+---
+
 ## December 12, 2026: learning card fixes (S-178 to S-180)
 
 Studio repo only read (ae16243). Another session tested S-175 and S-176 at the same time (Test 88) and used S-177 for a tile fix, so these are S-178 to S-180 and Test 89. Opus. Mr. Scott asked not to push until he says so: committed locally.

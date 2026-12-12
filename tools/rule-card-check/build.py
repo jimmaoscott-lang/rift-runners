@@ -28,6 +28,8 @@ EXTRA_ROWS = {
     "long_closed": [("i", "/ī/", "kind", "i_e"), ("o", "/ō/", "old", "o_e")],
     "ow": [("ow", "/ō/", "snow", "o_e"), ("ow", "/ow/", "down", "ow_cow")],
 }
+if "word: 'wrap'" in modal:  # S-181: the kn_wr card picks kn /n/ knot or wr /r/ wrap from the word
+    EXTRA_ROWS["kn_wr"] = [("kn", "/n/", "knot", "n"), ("wr", "/r/", "wrap", "r")]
 for k, rows in EXTRA_ROWS.items():
     for _, _, w, _ in rows:
         assert f"word: '{w}'" in modal, f"SoundRuleModal.tsx no longer shows {w} for {k}: update EXTRA_ROWS"

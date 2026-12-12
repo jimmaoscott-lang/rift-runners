@@ -1,0 +1,18 @@
+EDITS FOR src/components/SoundRuleModal.tsx  (1 edit)
+Written and tested by Claude on Studio commit f3daa41. Apply the edit. It says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory.
+If the FIND text is not in the file, stop and tell Mr. Scott. Applying it to the file at that commit gives
+exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 59; inside: const longClosedRow =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        : { letter: 'ow', show: '/ō/', sound: 'o_e', word: 'snow' }
+      : null;
+----- REPLACE it with this exact text -----
+        : { letter: 'ow', show: '/ō/', sound: 'o_e', word: 'snow' }
+      : pattern === 'kn_wr'
+      ? word.toLowerCase().startsWith('wr')
+        ? { letter: 'wr', show: '/r/', sound: 'r', word: 'wrap' }
+        : { letter: 'kn', show: '/n/', sound: 'n', word: 'knot' }
+      : null;
+===== END =====

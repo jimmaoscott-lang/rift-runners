@@ -23,9 +23,42 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-181: The silent k and w card says the right sound and key word
+
+Status: ready (run after S-180)
+Prewritten code: yes (studio-code/S-181)
+Goes with: Mr. Scott's learning card check, Dec 12 (the kn wr card ends "as in knot"); Test 89 problem 5
+
+Why: the silent k and w card shows "kn wr /n/ and /r/ knot" for every word. Its sound step asks for a sound called "kn wr" that has no clip, so the game uses the computer voice there, then says "as in knot", even after a student misses write or wrap. Each word should get its own row: wr words say "/r/, as in wrap", kn words say "/n/, as in knot". The long o card (snow or down) already works this way.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-181: give the silent k and w Sound Rule card its own key word row for kn words and for wr words. Code only, one small edit. Do only this task. S-180 must already be built.
+
+Prewritten code: copy it exactly from studio-code/S-181 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. SoundRuleModal.tsx.edits.txt has one FIND and REPLACE block; the FIND appears once. Do not retype or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+
+File to change: src/components/SoundRuleModal.tsx (1 edit, the longClosedRow choice). Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other file, the card's look and layout, the kn_wr rule line and its clip, the tiles, all audio files, speech checking, Spanish supports, save data.
+
+1. Apply the edit.
+2. In BUILD.md section 4 C add: "Silent k and w card (S-181): the key word row comes from the word. wr words: wr /r/ as in wrap (sound r). kn words: kn /n/ as in knot (sound n)."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-181: the silent k and w card shows kn /n/ knot or wr /r/ wrap, picked by the word, from studio-code/S-181."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Siren Reef, miss write or wrong on purpose: the card shows "wr /r/ wrap" and says the rule line, "r", "as in", "wrap", in the recorded voice. Miss knot or knee: "kn /n/ knot". No computer voice.
+3. Sync (with S-180's follow-ups, or on its own; it is one small file).
+
+CLAUDE TESTS AFTER:
+- src/components/SoundRuleModal.tsx equals studio-code/S-181 applied to f3daa41 (plus S-180 if it touched nothing here); learning card page rebuilt shows two rows in the kn_wr box.
+
+---
+
 ## S-180: Re-record four sung vowel sounds (short a, short o, long a, long o)
 
-Status: ready (run after S-179 is synced)
+Status: sent (running Dec 12)
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's learning card check, Dec 12 ("it sounds like the sound is being sung"); Claude's measurements on Studio ae16243 (SESSION-LOG, Dec 12)
 
@@ -70,7 +103,7 @@ CLAUDE TESTS AFTER:
 
 ## S-179: Re-record nine rule lines that start or end cut off
 
-Status: ready (run after S-178)
+Status: built and synced (Studio f3daa41, Dec 12); Claude tests next
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's learning card check, Dec 12 (Fix timing on 11 lines; ea and ai are fixed by S-178's pauses); Claude's measurements on Studio ae16243
 
@@ -120,7 +153,7 @@ CLAUDE TESTS AFTER:
 
 ## S-178: Longer pauses inside the full learning card
 
-Status: ready (can run now; it does not depend on S-177)
+Status: built and synced (Studio f3daa41, Dec 12); Claude tests next
 Prewritten code: yes (studio-code/S-178)
 Goes with: Mr. Scott's learning card check, Dec 12 (ea and ai: "more time is needed" between the end of the rule line and the sound; the sound, "as in" and the key word run together)
 
@@ -154,7 +187,7 @@ CLAUDE TESTS AFTER:
 
 ## S-177: Siren Reef: split the nt and nch tiles so every tile plays a recorded sound
 
-Status: ready
+Status: built and synced (Studio f3daa41, Dec 12); Claude tests next
 Prewritten code: yes (studio-code/S-177)
 Goes with: Test 88 problem 1. Run it with the Siren Reef World batch (or before it). No sync needed on its own; it syncs with that batch.
 
