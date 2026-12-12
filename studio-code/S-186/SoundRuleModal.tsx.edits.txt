@@ -1,0 +1,53 @@
+EDITS FOR src/components/SoundRuleModal.tsx  (2 edits)
+Written and tested by Claude on Studio commit 19b5501. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 43; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    pattern === 'oy' ||
+    pattern === 'aw' ||
+    pattern === 'au' ||
+    pattern === 'kn_wr';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+  const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+  const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+----- REPLACE it with this exact text -----
+    pattern === 'oy' ||
+    pattern === 'aw' ||
+    pattern === 'au' ||
+    pattern === 'kn_wr' ||
+    pattern === 'oo' ||
+    pattern === 'ew' ||
+    pattern === 'ue' ||
+    pattern === 'ea_short';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+  const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+  const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 61; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? word.toLowerCase().startsWith('wr')
+        ? { letter: 'wr', show: '/r/', sound: 'r', word: 'wrap' }
+        : { letter: 'kn', show: '/n/', sound: 'n', word: 'knot' }
+      : null;
+  const patternDisplay = longClosedRow ? longClosedRow.letter : rule.shortLabel || pattern;
+  const rowShow = longClosedRow ? longClosedRow.show : rule.show;
+----- REPLACE it with this exact text -----
+      ? word.toLowerCase().startsWith('wr')
+        ? { letter: 'wr', show: '/r/', sound: 'r', word: 'wrap' }
+        : { letter: 'kn', show: '/n/', sound: 'n', word: 'knot' }
+      : pattern === 'oo'
+      ? vowelSound === 'oo_book'
+        ? { letter: 'oo', show: '/ŏŏ/', sound: 'oo_book', word: 'book' }
+        : { letter: 'oo', show: '/oo/', sound: 'u_e_oo', word: 'moon' }
+      : pattern === 'ew' || pattern === 'ue'
+      ? vowelSound === 'u_e'
+        ? { letter: String(pattern), show: '/yoo/', sound: 'u_e', word: pattern === 'ew' ? 'few' : 'cue' }
+        : { letter: String(pattern), show: '/oo/', sound: 'u_e_oo', word: pattern === 'ew' ? 'new' : 'true' }
+      : null;
+  const patternDisplay = longClosedRow ? longClosedRow.letter : rule.shortLabel || pattern;
+  const rowShow = longClosedRow ? longClosedRow.show : rule.show;
+----- END EDIT -----

@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: W4-L4 Barnacle Wreck stage 2 (Words sitting) and the weapon look prompt
+
+Studio repo only read (19b5501, unchanged since Test 91). Opus.
+- S-186 prewritten (studio-code/S-186; patch tools/studio-tests/w4l4/s186_patch.py; list tools/studio-tests/w4l4_list.py): rule cards oo, ew, ue, ea_short; tile sounds (vowelSound u_e_oo, oo_book, u_e, e; kn says n, final s in news says z, ve says v); speech (oo takes either oo sound; ew and ue take u, Azure's ju counts; ea_short wants short e; no single-vowel key for these words); voice checks, lock colors, Spanish tips and 60 glosses; W4-L4 with Siren Reef's battle as a stand-in. Choices and swaps recorded in docs/DESIGN.md.
+- Decided: no new key ew_yoo; the existing yoo and moon clips are reused, so the only new sound clip is snd:oo_book.
+- The sprites edit avoids the 'w4-l3' line (MAP_URLS['w4-l4'] follows Siren Reef's map), so S-185 can run before or after it; the edit file was written by hand as two edits and checked to rebuild the tested file.
+- Tests: s186.test.ts 7 of 7; mic fixtures identical before and after (4 sets, 3 modes); s175 fails only its "last level" line and s177 lists only the 11 book-sound tiles (both expected); lint and build pass; tools/studio-tests/s186_barnacle.py 5 of 5 at both sizes (plays nothing: with no clips the computer voice cannot finish headless).
+- S-188 prewritten (studio-code/S-188; tools/battle-orders/w4l4_orders.py): 48 orders, keys and choices 0 flags (deck and sign swapped out), 5 of 5. Clip lists in the prompt; docs/drafts/w4l4-word-ipa.json (203); docs/word-ipa.json gained 222 keys (W4-L4 words, 18 order words, snd:oo_book).
+- S-187 written (look only): laser, Flamethrower and Flak drawing sizes and colors from a read of CanvasBattleEngine.ts (beam 1.6 px at first hit; flame drawn as one straight stream; flak shell 5.5 px pale gray).
+- Art list: docs/ART-LIST-W4.md Level 4 (map with the style lock, Poison Fog, Barnacle Brute, Jelly Drifter). Prompt order S-186, S-187, S-188 (sync).
+
+---
+
 ## December 12, 2026: Siren Reef closed; W4-L4 Barnacle Wreck brief (stage 1)
 
 Studio repo only read (19b5501, no change since Test 91). Opus.

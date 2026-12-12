@@ -1,0 +1,77 @@
+EDITS FOR src/lib/audio.ts  (3 edits)
+Written and tested by Claude on Studio commit 19b5501. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 137; inside: export function tileSoundKey() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (rawTile === 'kn') return 'n';
+    if (rawTile === 'wr') return 'r';
+    if (vowelSound && /[aeiou]/.test(rawTile) && (silentEShape ? idx === vceVowelIdx : true)) return vowelSound;
+    return normalizeTileSound(rawTile);
+  }
+
+----- REPLACE it with this exact text -----
+    if (rawTile === 'kn') return 'n';
+    if (rawTile === 'wr') return 'r';
+    if (vowelSound && /[aeiou]/.test(rawTile) && (silentEShape ? idx === vceVowelIdx : true)) return vowelSound;
+    return normalizeTileSound(rawTile);
+  }
+
+  // S-186: oo, ew and ue play the word's own sound (vowelSound: u_e_oo moon, oo_book book, u_e yoo). A kn tile says n
+  // (knew), a final s says z (news), a final ve says v (groove). ea as in head: the ea tile says short e.
+  if (pat === 'oo' || pat === 'ew' || pat === 'ue') {
+    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || 'u_e_oo';
+    if (rawTile === 'kn') return 'n';
+    if (rawTile === 's' && idx === tiles.length - 1 && pat === 'ew') return 'z';
+    if (rawTile === 've' && idx === tiles.length - 1) return 'v';
+    return normalizeTileSound(rawTile);
+  }
+  if (pat === 'ea_short') {
+    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || 'e';
+    return normalizeTileSound(rawTile);
+  }
+
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 773; inside: stopSpeaking() {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      u_e: 'you',
+      u_e_oo: 'oo',
+      ow_cow: 'ow',
+    };
+    return fallbackMap[key] || key;
+  }
+----- REPLACE it with this exact text -----
+      u_e: 'you',
+      u_e_oo: 'oo',
+      ow_cow: 'ow',
+      oo_book: 'oo',
+    };
+    return fallbackMap[key] || key;
+  }
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 784; inside: stopSpeaking() {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      this.stopSpeaking();
+      const myToken = this.seqToken;
+      const rawKey = letter.toLowerCase();
+      const key =
+        rawKey === 'll' ? 'l' : rawKey === 'ss' ? 's' : rawKey === 'ff' ? 'f' : rawKey === 'zz' ? 'z' : rawKey;
+      const rel = this.wordManifest.en[`snd:${key}`];
+      if (rel) {
+        await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken);
+----- REPLACE it with this exact text -----
+      this.stopSpeaking();
+      const myToken = this.seqToken;
+      const rawKey = letter.toLowerCase();
+      // S-186: the oo, ew and ue Voice Check buttons play the moon sound.
+      const key =
+        rawKey === 'll' ? 'l' : rawKey === 'ss' ? 's' : rawKey === 'ff' ? 'f' : rawKey === 'zz' ? 'z'
+        : rawKey === 'oo' || rawKey === 'ew' || rawKey === 'ue' ? 'u_e_oo' : rawKey;
+      const rel = this.wordManifest.en[`snd:${key}`];
+      if (rel) {
+        await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken);
+----- END EDIT -----

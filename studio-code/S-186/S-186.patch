@@ -1,0 +1,628 @@
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index 9a19547..43f9e71 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -153,6 +153,9 @@ const VOWEL_LOCK_STYLES: Record<string, { icon: string; filled: string; btn: str
+   oy: LOCK_STYLE_PALETTE[2],
+   aw: LOCK_STYLE_PALETTE[3],
+   au: LOCK_STYLE_PALETTE[4],
++  oo: LOCK_STYLE_PALETTE[1],
++  ew: LOCK_STYLE_PALETTE[2],
++  ue: LOCK_STYLE_PALETTE[3],
+ };
+ 
+ function getLockStyle(pattern: PatternKey, index: number) {
+diff --git a/src/components/QuickVoiceCheckModal.tsx b/src/components/QuickVoiceCheckModal.tsx
+index 8fffbaf..74cd953 100644
+--- a/src/components/QuickVoiceCheckModal.tsx
++++ b/src/components/QuickVoiceCheckModal.tsx
+@@ -457,6 +457,43 @@ const VOICE_CHECK_PROFILES: Record<string, VoiceCheckProfile> = {
+     tip: 'Open your mouth and keep it still: aw, like in haul.',
+     swapHint: 'Keep your mouth still, so haul does not turn into howl.',
+   },
++  // S-186: oo, ew, ue, and ea as in head.
++  oo: {
++    label: 'Two Sounds Team (oo)',
++    soundTile: 'oo',
++    anchor: 'boot',
++    contrast: 'boat',
++    contrastPattern: 'oa',
++    tip: 'oo says oo in moon and a short oo in book. Round your lips. Do not say long o.',
++    swapHint: 'Keep your lips small and round, so boot does not turn into boat.',
++  },
++  ew: {
++    label: 'oo Sound Team (ew)',
++    soundTile: 'ew',
++    anchor: 'grew',
++    contrast: 'grow',
++    contrastPattern: 'oa',
++    tip: 'Round your lips small and tight: oo, like in new.',
++    swapHint: 'Keep your lips tight, so grew does not turn into grow.',
++  },
++  ue: {
++    label: 'oo Sound Team (ue)',
++    soundTile: 'ue',
++    anchor: 'blue',
++    contrast: 'blow',
++    contrastPattern: 'oa',
++    tip: 'Round your lips small and tight: oo, like in true.',
++    swapHint: 'Keep your lips tight, so blue does not turn into blow.',
++  },
++  ea_short: {
++    label: 'Short e (ea)',
++    soundTile: 'e',
++    anchor: 'head',
++    contrast: 'heed',
++    contrastPattern: 'ee',
++    tip: 'Here ea says short e. Open your mouth a little: e, like in head.',
++    swapHint: 'Say the short e, so head does not turn into heed.',
++  },
+ };
+ 
+ function getProfile(pattern: PatternKey): VoiceCheckProfile {
+diff --git a/src/components/SoundRuleModal.tsx b/src/components/SoundRuleModal.tsx
+index 2177971..453acef 100644
+--- a/src/components/SoundRuleModal.tsx
++++ b/src/components/SoundRuleModal.tsx
+@@ -43,7 +43,11 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+     pattern === 'oy' ||
+     pattern === 'aw' ||
+     pattern === 'au' ||
+-    pattern === 'kn_wr';
++    pattern === 'kn_wr' ||
++    pattern === 'oo' ||
++    pattern === 'ew' ||
++    pattern === 'ue' ||
++    pattern === 'ea_short';
+   const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+   const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+   const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+@@ -61,6 +65,14 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+       ? word.toLowerCase().startsWith('wr')
+         ? { letter: 'wr', show: '/r/', sound: 'r', word: 'wrap' }
+         : { letter: 'kn', show: '/n/', sound: 'n', word: 'knot' }
++      : pattern === 'oo'
++      ? vowelSound === 'oo_book'
++        ? { letter: 'oo', show: '/ŏŏ/', sound: 'oo_book', word: 'book' }
++        : { letter: 'oo', show: '/oo/', sound: 'u_e_oo', word: 'moon' }
++      : pattern === 'ew' || pattern === 'ue'
++      ? vowelSound === 'u_e'
++        ? { letter: String(pattern), show: '/yoo/', sound: 'u_e', word: pattern === 'ew' ? 'few' : 'cue' }
++        : { letter: String(pattern), show: '/oo/', sound: 'u_e_oo', word: pattern === 'ew' ? 'new' : 'true' }
+       : null;
+   const patternDisplay = longClosedRow ? longClosedRow.letter : rule.shortLabel || pattern;
+   const rowShow = longClosedRow ? longClosedRow.show : rule.show;
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index a0248ad..2bd1dc4 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -266,6 +266,27 @@ export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {
+     tipEs: 'En "kn" la "k" no suena, como en "knot". En "wr" la "w" no suena, como en "wrap".',
+     bridgeEs: 'Es como la "h" en español, que se escribe pero no suena: "hola", "knot".',
+   },
++  // S-186 (Claude, Dec 12): oo, ew, ue, and ea as in head. New lines for the Spanish teacher review.
++  oo: {
++    labelEs: 'Equipo de vocales "oo"',
++    tipEs: 'Las letras "oo" pueden sonar "u" larga, como en "moon", o una "u" corta, como en "book". Prueba un sonido. Si no es una palabra que conoces, prueba el otro.',
++    bridgeEs: 'La "u" de "luna" ya la tienes: "moon" suena "mun". La "u" corta de "book" no existe en español; decir "buk" está bien.',
++  },
++  ew: {
++    labelEs: 'Equipo de vocales "ew"',
++    tipEs: 'Las letras "ew" suenan "u", como en "new". A veces suenan "iu", como en "few". "ew" casi siempre va al final de la palabra.',
++    bridgeEs: 'Es la "u" del español, como en "luna": "new" suena "nu". No digas "eu".',
++  },
++  ue: {
++    labelEs: 'Equipo de vocales "ue"',
++    tipEs: 'Las letras "ue" suenan "u", como en "true". A veces suenan "iu", como en "cue". "ue" va al final de la palabra.',
++    bridgeEs: 'Cuidado: en español "ue" suena como en "fuego", pero en inglés suena solo "u": "blue" suena "blu".',
++  },
++  ea_short: {
++    labelEs: '"ea" con sonido de "e" corta',
++    tipEs: 'Las letras "ea" también pueden sonar como una "e" corta, como en "head". Prueba un sonido. Si no es una palabra que conoces, prueba el otro.',
++    bridgeEs: 'Es parecido a la "e" de "mesa": "head" suena "jed", no "jid".',
++  },
+   long_closed: {
+     labelEs: 'Vocal larga sin "e" final',
+     tipEs: 'A veces la vocal dice su nombre aunque no haya una "e" al final, como en "kind", "old" y "most".',
+@@ -880,6 +901,67 @@ export const WORD_GLOSSES: Record<string, WordGloss> = {
+   knight: { es: 'caballero', enDef: 'A soldier in armor from long ago.' },
+   wrist: { es: 'muñeca (de la mano)', enDef: 'The joint between your hand and arm.' },
+   kneel: { es: 'arrodillarse', enDef: 'To rest on your knees.' },
++  // S-186: World 4 Level 4, Barnacle Wreck (Claude, Dec 12).
++  food: { es: 'comida', enDef: 'Things you eat.' },
++  room: { es: 'cuarto o espacio', enDef: 'A space inside a building, or open space.' },
++  soon: { es: 'pronto', enDef: 'In a short time.' },
++  cool: { es: 'fresco', enDef: 'A little cold.' },
++  moon: { es: 'luna', enDef: 'The big round light in the night sky.' },
++  proof: { es: 'prueba', enDef: 'Facts that show something is true.' },
++  pool: { es: 'piscina o charco', enDef: 'A small area of water.' },
++  tool: { es: 'herramienta', enDef: 'Something you hold to do a job, like a hammer.' },
++  roof: { es: 'techo', enDef: 'The top cover of a building.' },
++  tooth: { es: 'diente', enDef: 'One of the hard white parts in your mouth.' },
++  spoon: { es: 'cuchara', enDef: 'A tool for eating soup.' },
++  scoop: { es: 'cucharón o recoger', enDef: 'To pick up with a cupped tool or hand.' },
++  boot: { es: 'bota', enDef: 'A strong shoe that covers the ankle.' },
++  bloom: { es: 'florecer', enDef: 'To open up into a flower.' },
++  booth: { es: 'cabina o puesto', enDef: 'A small closed-in space or stand.' },
++  smooth: { es: 'liso o suave', enDef: 'Flat and even, with no bumps.' },
++  groove: { es: 'ranura o ritmo', enDef: 'A long narrow cut in a surface, or a steady beat.' },
++  good: { es: 'bueno', enDef: 'Done well, or nice.' },
++  look: { es: 'mirar', enDef: 'To use your eyes to see.' },
++  took: { es: 'tomó o llevó', enDef: 'Grabbed or carried (past of take).' },
++  book: { es: 'libro', enDef: 'Pages with words, bound together.' },
++  foot: { es: 'pie', enDef: 'The part of your leg you stand on.' },
++  wood: { es: 'madera', enDef: 'The hard part of a tree.' },
++  cook: { es: 'cocinar o cocinero', enDef: 'To make food hot to eat, or a person who does it.' },
++  stood: { es: 'se paró o estuvo de pie', enDef: 'Was up on your feet (past of stand).' },
++  hood: { es: 'capucha', enDef: 'A cover for your head on a jacket.' },
++  wool: { es: 'lana', enDef: 'Soft hair from sheep, made into cloth.' },
++  shook: { es: 'sacudió o tembló', enDef: 'Moved fast back and forth (past of shake).' },
++  new: { es: 'nuevo', enDef: 'Not old; just made or found.' },
++  few: { es: 'pocos', enDef: 'Not many.' },
++  news: { es: 'noticias', enDef: 'Facts about things that just happened.' },
++  knew: { es: 'sabía o conocía', enDef: 'Had it in your mind (past of know).' },
++  crew: { es: 'tripulación o equipo', enDef: 'A team that works on a ship.' },
++  grew: { es: 'creció', enDef: 'Got bigger (past of grow).' },
++  drew: { es: 'dibujó', enDef: 'Made a picture (past of draw).' },
++  threw: { es: 'lanzó o tiró', enDef: 'Sent something through the air (past of throw).' },
++  flew: { es: 'voló', enDef: 'Moved through the air (past of fly).' },
++  blew: { es: 'sopló', enDef: 'Pushed air out (past of blow).' },
++  chew: { es: 'masticar', enDef: 'To bite food again and again.' },
++  stew: { es: 'guiso o estofado', enDef: 'A thick soup of meat and vegetables.' },
++  dew: { es: 'rocío', enDef: 'Small drops of water on grass in the morning.' },
++  true: { es: 'verdadero o cierto', enDef: 'Real; not made up.' },
++  due: { es: 'para entregar o pendiente', enDef: 'Expected at a set time.' },
++  blue: { es: 'azul', enDef: 'The color of a clear sky.' },
++  clue: { es: 'pista', enDef: 'A fact that helps you solve something.' },
++  glue: { es: 'pegamento', enDef: 'Sticky stuff that holds things together.' },
++  cue: { es: 'señal', enDef: 'A sign that it is time to act.' },
++  hue: { es: 'tono o matiz', enDef: 'A color or shade.' },
++  head: { es: 'cabeza', enDef: 'The top part of your body.' },
++  bread: { es: 'pan', enDef: 'A baked food made from flour.' },
++  spread: { es: 'esparcir o untar', enDef: 'To open out, or to cover thinly.' },
++  thread: { es: 'hilo', enDef: 'A thin string used to sew.' },
++  breath: { es: 'aliento', enDef: 'The air you take in and let out.' },
++  health: { es: 'salud', enDef: 'How well your body is.' },
++  wealth: { es: 'riqueza', enDef: 'A lot of money or things of value.' },
++  sweat: { es: 'sudor o sudar', enDef: 'Water that comes out of your skin when you are hot.' },
++  meant: { es: 'quiso decir', enDef: 'Had in mind (past of mean).' },
++  threat: { es: 'amenaza', enDef: 'Something that could cause harm.' },
++  deaf: { es: 'sordo', enDef: 'Not able to hear.' },
++  dread: { es: 'miedo o temor', enDef: 'A strong fear of what will come.' },
+ };
+ 
+ export function getWordGloss(
+@@ -1441,6 +1523,15 @@ export const SPANISH_CUTSCENE_CAPTIONS: Record<string, string[]> = {
+   'w4-l03-def-v1-1': [
+     'Las criaturas del rift tomaron el arrecife. Reagrúpate e inténtalo de nuevo.',
+   ],
++  'w4-l04-open-v1-1': [
++    'El Barco de Percebes. Lee cada equipo oo, ew y ue para defender la campana del barco.',
++  ],
++  'w4-l04-vic-v1-1': [
++    'El Barco de Percebes está sellado. La vieja campana suena clara.',
++  ],
++  'w4-l04-def-v1-1': [
++    'Las criaturas del rift tomaron el barco. Reagrúpate e inténtalo de nuevo.',
++  ],
+   'bt-open-v1-1': [
+     'Bienvenido al Entrenamiento Básico de Corredores. Veamos qué habilidades ya dominas.',
+     'Muestra lo que sabes para abrir tu nivel inicial ideal en el mapa.',
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 7102a84..3479938 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -1,7 +1,7 @@
+ export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4';
+ export type VowelKey = 'a' | 'e' | 'i' | 'o' | 'u';
+ export type PatternKey = VowelKey | (string & {});
+-export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | (string & {});
++export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | (string & {});
+ export type DifficultyId = 'easy' | 'normal' | 'hard' | 'expert';
+ 
+ export interface DifficultyConfig {
+@@ -822,6 +822,45 @@ export const PATTERN_RULES: Record<string, PatternRule> = {
+     ruleAudioId: 'rule.kn_wr.v1',
+     ruleLine: 'In kn, the k is silent, like in knot. In wr, the w is silent, like in wrap.',
+   },
++  // S-186 (Claude, Dec 12): oo has two sounds (moon, book) and its card teaches "try the other sound", like ow. ew and ue
++  // say oo, sometimes yoo. ea can also say short e (head; taught with no lock). The oo, ew and ue cards' sound row
++  // follows the word's vowelSound (u_e_oo, oo_book or u_e); see SoundRuleModal.
++  oo: {
++    label: 'Vowel team oo',
++    shortLabel: 'oo',
++    sound: 'u_e_oo',
++    show: '/oo/ or /ŏŏ/',
++    word: 'moon',
++    ruleAudioId: 'rule.oo.v1',
++    ruleLine: 'The letters o and o can say oo, like in moon, or a short oo, like in book. Try one sound. If it is not a word you know, try the other.',
++  },
++  ew: {
++    label: 'Vowel team ew',
++    shortLabel: 'ew',
++    sound: 'u_e_oo',
++    show: '/oo/ or /yoo/',
++    word: 'new',
++    ruleAudioId: 'rule.ew.v1',
++    ruleLine: 'The letters e and w say oo, like in new. Sometimes they say yoo, like in few. ew is usually at the end of a word.',
++  },
++  ue: {
++    label: 'Vowel team ue',
++    shortLabel: 'ue',
++    sound: 'u_e_oo',
++    show: '/oo/ or /yoo/',
++    word: 'true',
++    ruleAudioId: 'rule.ue.v1',
++    ruleLine: 'The letters u and e say oo, like in true. Sometimes they say yoo, like in cue. ue comes at the end of a word.',
++  },
++  ea_short: {
++    label: 'ea as in head',
++    shortLabel: 'ea',
++    sound: 'e',
++    show: '/e/',
++    word: 'head',
++    ruleAudioId: 'rule.ea_short.v1',
++    ruleLine: 'The letters e and a can also say short e, like in head. Try one sound. If it is not a word you know, try the other.',
++  },
+   br: {
+     label: 'br blend',
+     shortLabel: 'br',
+@@ -7510,7 +7549,7 @@ export const W4_LEVEL3: LevelConfig = {
+     'A coral reef at low tide, where two sand channels braid through the coral. Hold the old bell buoy while you read the vowel teams oi, oy, aw and au.',
+   wordsSummary: 'vowel teams oi, oy, aw and au, and silent k and w (kn, wr), with the blends and digraphs you know, plus runes',
+   rewardSummary: 'Siren Reef sealed',
+-  nextLevelId: undefined,
++  nextLevelId: 'w4-l4',
+   vowels: ['oi', 'oy', 'aw', 'au'],
+   runeRate: 0.30,
+   // S-183: the Tide Mortar joins. Chain Harpoon, Twin Laser and Cluster Mortar open in World 5.
+@@ -7577,6 +7616,180 @@ W4_LEVEL3.wavesByDifficulty = undefined;
+ W4_LEVEL3.countScale = undefined;
+ W4_LEVEL3.balance = { easy: 0.24, normal: 0.32, hard: 0.285, expert: 0.285 };
+ 
++// ---------------------------------------------------------------------------
++// World 4 · Level 4: Barnacle Wreck (vowel teams oo with two sounds, ew, ue; ea as in head taught with no lock)
++// Word list by Claude (S-186). Do not change a word, rune or choice without Claude.
++// Until the World sitting it borrows Siren Reef's map, towers, waves and health (stand-in, like S-175).
++// ---------------------------------------------------------------------------
++// Written by tools/studio-tests/w4l4_list.py --ts. Copy exactly; do not retype, reorder or fix any row.
++export const W4_L4_REAL_WORDS: WordEntry[] = [
++  { w: 'food', kind: 'real', pattern: 'oo', tiles: ['f', 'oo', 'd'], targetTileIdx: 1, options: ['fode', 'feed'], es: 'comida', vowelSound: 'u_e_oo' },
++  { w: 'room', kind: 'real', pattern: 'oo', tiles: ['r', 'oo', 'm'], targetTileIdx: 1, options: ['roam', 'ream'], es: 'cuarto o espacio', vowelSound: 'u_e_oo' },
++  { w: 'soon', kind: 'real', pattern: 'oo', tiles: ['s', 'oo', 'n'], targetTileIdx: 1, options: ['soan', 'seen'], es: 'pronto', vowelSound: 'u_e_oo' },
++  { w: 'cool', kind: 'real', pattern: 'oo', tiles: ['c', 'oo', 'l'], targetTileIdx: 1, options: ['coal', 'keel'], es: 'fresco', vowelSound: 'u_e_oo' },
++  { w: 'moon', kind: 'real', pattern: 'oo', tiles: ['m', 'oo', 'n'], targetTileIdx: 1, options: ['mon', 'mean'], es: 'luna', vowelSound: 'u_e_oo' },
++  { w: 'proof', kind: 'real', pattern: 'oo', tiles: ['pr', 'oo', 'f'], targetTileIdx: 1, options: ['proaf', 'preef'], es: 'prueba', vowelSound: 'u_e_oo' },
++  { w: 'pool', kind: 'real', pattern: 'oo', tiles: ['p', 'oo', 'l'], targetTileIdx: 1, options: ['pole', 'peel'], es: 'piscina o charco', vowelSound: 'u_e_oo' },
++  { w: 'tool', kind: 'real', pattern: 'oo', tiles: ['t', 'oo', 'l'], targetTileIdx: 1, options: ['toal', 'teal'], es: 'herramienta', vowelSound: 'u_e_oo' },
++  { w: 'roof', kind: 'real', pattern: 'oo', tiles: ['r', 'oo', 'f'], targetTileIdx: 1, options: ['roaf', 'reef'], es: 'techo', vowelSound: 'u_e_oo' },
++  { w: 'tooth', kind: 'real', pattern: 'oo', tiles: ['t', 'oo', 'th'], targetTileIdx: 1, options: ['toath', 'teeth'], es: 'diente', vowelSound: 'u_e_oo' },
++  { w: 'spoon', kind: 'real', pattern: 'oo', tiles: ['sp', 'oo', 'n'], targetTileIdx: 1, options: ['spone', 'spin'], es: 'cuchara', vowelSound: 'u_e_oo' },
++  { w: 'scoop', kind: 'real', pattern: 'oo', tiles: ['sc', 'oo', 'p'], targetTileIdx: 1, options: ['scope', 'scape'], es: 'cucharón o recoger', vowelSound: 'u_e_oo' },
++  { w: 'boot', kind: 'real', pattern: 'oo', tiles: ['b', 'oo', 't'], targetTileIdx: 1, options: ['voot', 'beet'], es: 'bota', vowelSound: 'u_e_oo' },
++  { w: 'bloom', kind: 'real', pattern: 'oo', tiles: ['bl', 'oo', 'm'], targetTileIdx: 1, options: ['vloom', 'bleem'], es: 'florecer', vowelSound: 'u_e_oo' },
++  { w: 'booth', kind: 'real', pattern: 'oo', tiles: ['b', 'oo', 'th'], targetTileIdx: 1, options: ['vooth', 'beeth'], es: 'cabina o puesto', vowelSound: 'u_e_oo' },
++  { w: 'smooth', kind: 'real', pattern: 'oo', tiles: ['sm', 'oo', 'th'], targetTileIdx: 1, options: ['smoath', 'smeeth'], es: 'liso o suave', vowelSound: 'u_e_oo' },
++  { w: 'groove', kind: 'real', pattern: 'oo', tiles: ['gr', 'oo', 've'], targetTileIdx: 1, options: ['grove', 'grave'], es: 'ranura o ritmo', vowelSound: 'u_e_oo' },
++  { w: 'good', kind: 'real', pattern: 'oo', tiles: ['g', 'oo', 'd'], targetTileIdx: 1, options: ['goad', 'gad'], es: 'bueno', vowelSound: 'oo_book' },
++  { w: 'look', kind: 'real', pattern: 'oo', tiles: ['l', 'oo', 'k'], targetTileIdx: 1, options: ['loak', 'lake'], es: 'mirar', vowelSound: 'oo_book' },
++  { w: 'took', kind: 'real', pattern: 'oo', tiles: ['t', 'oo', 'k'], targetTileIdx: 1, options: ['tock', 'take'], es: 'tomó o llevó', vowelSound: 'oo_book' },
++  { w: 'book', kind: 'real', pattern: 'oo', tiles: ['b', 'oo', 'k'], targetTileIdx: 1, options: ['vook', 'beek'], es: 'libro', vowelSound: 'oo_book' },
++  { w: 'foot', kind: 'real', pattern: 'oo', tiles: ['f', 'oo', 't'], targetTileIdx: 1, options: ['fote', 'feet'], es: 'pie', vowelSound: 'oo_book' },
++  { w: 'wood', kind: 'real', pattern: 'oo', tiles: ['w', 'oo', 'd'], targetTileIdx: 1, options: ['wode', 'wade'], es: 'madera', vowelSound: 'oo_book' },
++  { w: 'cook', kind: 'real', pattern: 'oo', tiles: ['c', 'oo', 'k'], targetTileIdx: 1, options: ['cake', 'keek'], es: 'cocinar o cocinero', vowelSound: 'oo_book' },
++  { w: 'stood', kind: 'real', pattern: 'oo', tiles: ['st', 'oo', 'd'], targetTileIdx: 1, options: ['stode', 'steed'], es: 'se paró o estuvo de pie', vowelSound: 'oo_book' },
++  { w: 'hood', kind: 'real', pattern: 'oo', tiles: ['h', 'oo', 'd'], targetTileIdx: 1, options: ['hoad', 'heed'], es: 'capucha', vowelSound: 'oo_book' },
++  { w: 'wool', kind: 'real', pattern: 'oo', tiles: ['w', 'oo', 'l'], targetTileIdx: 1, options: ['wole', 'wail'], es: 'lana', vowelSound: 'oo_book' },
++  { w: 'shook', kind: 'real', pattern: 'oo', tiles: ['sh', 'oo', 'k'], targetTileIdx: 1, options: ['shoke', 'shake'], es: 'sacudió o tembló', vowelSound: 'oo_book' },
++  { w: 'new', kind: 'real', pattern: 'ew', tiles: ['n', 'ew'], targetTileIdx: 1, options: ['now', 'nay'], es: 'nuevo', vowelSound: 'u_e_oo' },
++  { w: 'few', kind: 'real', pattern: 'ew', tiles: ['f', 'ew'], targetTileIdx: 1, options: ['fow', 'fee'], es: 'pocos', vowelSound: 'u_e' },
++  { w: 'news', kind: 'real', pattern: 'ew', tiles: ['n', 'ew', 's'], targetTileIdx: 1, options: ['nows', 'nays'], es: 'noticias', vowelSound: 'u_e_oo' },
++  { w: 'knew', kind: 'real', pattern: 'ew', tiles: ['kn', 'ew'], targetTileIdx: 1, options: ['know', 'knee'], es: 'sabía o conocía', vowelSound: 'u_e_oo' },
++  { w: 'crew', kind: 'real', pattern: 'ew', tiles: ['cr', 'ew'], targetTileIdx: 1, options: ['crow', 'cray'], es: 'tripulación o equipo', vowelSound: 'u_e_oo' },
++  { w: 'grew', kind: 'real', pattern: 'ew', tiles: ['gr', 'ew'], targetTileIdx: 1, options: ['grow', 'gray'], es: 'creció', vowelSound: 'u_e_oo' },
++  { w: 'drew', kind: 'real', pattern: 'ew', tiles: ['dr', 'ew'], targetTileIdx: 1, options: ['drow', 'dray'], es: 'dibujó', vowelSound: 'u_e_oo' },
++  { w: 'threw', kind: 'real', pattern: 'ew', tiles: ['thr', 'ew'], targetTileIdx: 1, options: ['throw', 'three'], es: 'lanzó o tiró', vowelSound: 'u_e_oo' },
++  { w: 'flew', kind: 'real', pattern: 'ew', tiles: ['fl', 'ew'], targetTileIdx: 1, options: ['flow', 'flee'], es: 'voló', vowelSound: 'u_e_oo' },
++  { w: 'blew', kind: 'real', pattern: 'ew', tiles: ['bl', 'ew'], targetTileIdx: 1, options: ['vlew', 'blee'], es: 'sopló', vowelSound: 'u_e_oo' },
++  { w: 'chew', kind: 'real', pattern: 'ew', tiles: ['ch', 'ew'], targetTileIdx: 1, options: ['shew', 'chee'], es: 'masticar', vowelSound: 'u_e_oo' },
++  { w: 'stew', kind: 'real', pattern: 'ew', tiles: ['st', 'ew'], targetTileIdx: 1, options: ['stow', 'stay'], es: 'guiso o estofado', vowelSound: 'u_e_oo' },
++  { w: 'dew', kind: 'real', pattern: 'ew', tiles: ['d', 'ew'], targetTileIdx: 1, options: ['dow', 'day'], es: 'rocío', vowelSound: 'u_e_oo' },
++  { w: 'true', kind: 'real', pattern: 'ue', tiles: ['tr', 'ue'], targetTileIdx: 1, options: ['troe', 'tree'], es: 'verdadero o cierto', vowelSound: 'u_e_oo' },
++  { w: 'due', kind: 'real', pattern: 'ue', tiles: ['d', 'ue'], targetTileIdx: 1, options: ['doe', 'day'], es: 'para entregar o pendiente', vowelSound: 'u_e_oo' },
++  { w: 'blue', kind: 'real', pattern: 'ue', tiles: ['bl', 'ue'], targetTileIdx: 1, options: ['bloe', 'blay'], es: 'azul', vowelSound: 'u_e_oo' },
++  { w: 'clue', kind: 'real', pattern: 'ue', tiles: ['cl', 'ue'], targetTileIdx: 1, options: ['cloe', 'clay'], es: 'pista', vowelSound: 'u_e_oo' },
++  { w: 'glue', kind: 'real', pattern: 'ue', tiles: ['gl', 'ue'], targetTileIdx: 1, options: ['gloe', 'glee'], es: 'pegamento', vowelSound: 'u_e_oo' },
++  { w: 'cue', kind: 'real', pattern: 'ue', tiles: ['c', 'ue'], targetTileIdx: 1, options: ['coe', 'key'], es: 'señal', vowelSound: 'u_e' },
++  { w: 'hue', kind: 'real', pattern: 'ue', tiles: ['h', 'ue'], targetTileIdx: 1, options: ['how', 'hay'], es: 'tono o matiz', vowelSound: 'u_e' },
++  { w: 'head', kind: 'real', pattern: 'ea_short', tiles: ['h', 'ea', 'd'], targetTileIdx: 1, options: ['heed', 'had'], es: 'cabeza', vowelSound: 'e' },
++  { w: 'bread', kind: 'real', pattern: 'ea_short', tiles: ['br', 'ea', 'd'], targetTileIdx: 1, options: ['breed', 'brad'], es: 'pan', vowelSound: 'e' },
++  { w: 'spread', kind: 'real', pattern: 'ea_short', tiles: ['spr', 'ea', 'd'], targetTileIdx: 1, options: ['spreed', 'sprad'], es: 'esparcir o untar', vowelSound: 'e' },
++  { w: 'thread', kind: 'real', pattern: 'ea_short', tiles: ['thr', 'ea', 'd'], targetTileIdx: 1, options: ['threed', 'thrad'], es: 'hilo', vowelSound: 'e' },
++  { w: 'breath', kind: 'real', pattern: 'ea_short', tiles: ['br', 'ea', 'th'], targetTileIdx: 1, options: ['breeth', 'brath'], es: 'aliento', vowelSound: 'e' },
++  { w: 'health', kind: 'real', pattern: 'ea_short', tiles: ['h', 'ea', 'l', 'th'], targetTileIdx: 1, options: ['heelth', 'hilth'], es: 'salud', vowelSound: 'e' },
++  { w: 'wealth', kind: 'real', pattern: 'ea_short', tiles: ['w', 'ea', 'l', 'th'], targetTileIdx: 1, options: ['weelth', 'wilth'], es: 'riqueza', vowelSound: 'e' },
++  { w: 'sweat', kind: 'real', pattern: 'ea_short', tiles: ['sw', 'ea', 't'], targetTileIdx: 1, options: ['sweet', 'swat'], es: 'sudor o sudar', vowelSound: 'e' },
++  { w: 'meant', kind: 'real', pattern: 'ea_short', tiles: ['m', 'ea', 'n', 't'], targetTileIdx: 1, options: ['mant', 'mount'], es: 'quiso decir', vowelSound: 'e' },
++  { w: 'threat', kind: 'real', pattern: 'ea_short', tiles: ['thr', 'ea', 't'], targetTileIdx: 1, options: ['threet', 'throat'], es: 'amenaza', vowelSound: 'e' },
++  { w: 'deaf', kind: 'real', pattern: 'ea_short', tiles: ['d', 'ea', 'f'], targetTileIdx: 1, options: ['deef', 'daf'], es: 'sordo', vowelSound: 'e' },
++  { w: 'dread', kind: 'real', pattern: 'ea_short', tiles: ['dr', 'ea', 'd'], targetTileIdx: 1, options: ['dreed', 'drad'], es: 'miedo o temor', vowelSound: 'e' },
++];
++
++export const W4_L4_RUNES: WordEntry[] = [
++  { w: 'hoosh', kind: 'rune', pattern: 'oo', tiles: ['h', 'oo', 'sh'], targetTileIdx: 1, options: ['hoash', 'haish'], azureRef: 'hoosh', vowelSound: 'u_e_oo' },
++  { w: 'groob', kind: 'rune', pattern: 'oo', tiles: ['gr', 'oo', 'b'], targetTileIdx: 1, options: ['grobe', 'grabe'], azureRef: 'groob', vowelSound: 'u_e_oo' },
++  { w: 'glooch', kind: 'rune', pattern: 'oo', tiles: ['gl', 'oo', 'ch'], targetTileIdx: 1, options: ['gloach', 'glaich'], azureRef: 'glooch', vowelSound: 'u_e_oo' },
++  { w: 'smoon', kind: 'rune', pattern: 'oo', tiles: ['sm', 'oo', 'n'], targetTileIdx: 1, options: ['smone', 'smane'], azureRef: 'smoon', vowelSound: 'u_e_oo' },
++  { w: 'cloof', kind: 'rune', pattern: 'oo', tiles: ['cl', 'oo', 'f'], targetTileIdx: 1, options: ['clofe', 'clafe'], azureRef: 'cloof', vowelSound: 'u_e_oo' },
++  { w: 'croob', kind: 'rune', pattern: 'oo', tiles: ['cr', 'oo', 'b'], targetTileIdx: 1, options: ['crobe', 'crabe'], azureRef: 'croob', vowelSound: 'u_e_oo' },
++  { w: 'troof', kind: 'rune', pattern: 'oo', tiles: ['tr', 'oo', 'f'], targetTileIdx: 1, options: ['trofe', 'trafe'], azureRef: 'troof', vowelSound: 'u_e_oo' },
++  { w: 'snew', kind: 'rune', pattern: 'ew', tiles: ['sn', 'ew'], targetTileIdx: 1, options: ['snow', 'snay'], azureRef: 'snew', vowelSound: 'u_e_oo' },
++  { w: 'twew', kind: 'rune', pattern: 'ew', tiles: ['tw', 'ew'], targetTileIdx: 1, options: ['twow', 'tway'], azureRef: 'twew', vowelSound: 'u_e_oo' },
++  { w: 'frue', kind: 'rune', pattern: 'ue', tiles: ['fr', 'ue'], targetTileIdx: 1, options: ['froe', 'fray'], azureRef: 'frue', vowelSound: 'u_e_oo' },
++  { w: 'smue', kind: 'rune', pattern: 'ue', tiles: ['sm', 'ue'], targetTileIdx: 1, options: ['smoe', 'smay'], azureRef: 'smue', vowelSound: 'u_e_oo' },
++  { w: 'strue', kind: 'rune', pattern: 'ue', tiles: ['str', 'ue'], targetTileIdx: 1, options: ['stroe', 'stray'], azureRef: 'strue', vowelSound: 'u_e_oo' },
++  { w: 'snoak', kind: 'rune', pattern: 'oa', tiles: ['sn', 'oa', 'k'], targetTileIdx: 1, options: ['snock', 'snack'], azureRef: 'snoak' },
++  { w: 'thoab', kind: 'rune', pattern: 'oa', tiles: ['th', 'oa', 'b'], targetTileIdx: 1, options: ['thob', 'thab'], azureRef: 'thoab' },
++  { w: 'stoab', kind: 'rune', pattern: 'oa', tiles: ['st', 'oa', 'b'], targetTileIdx: 1, options: ['stob', 'steb'], azureRef: 'stoab' },
++  { w: 'boach', kind: 'rune', pattern: 'oa', tiles: ['b', 'oa', 'ch'], targetTileIdx: 1, options: ['botch', 'batch'], azureRef: 'boach' },
++  { w: 'thaid', kind: 'rune', pattern: 'ai', tiles: ['th', 'ai', 'd'], targetTileIdx: 1, options: ['thad', 'thed'], azureRef: 'thaid' },
++  { w: 'glaim', kind: 'rune', pattern: 'ai', tiles: ['gl', 'ai', 'm'], targetTileIdx: 1, options: ['glam', 'glom'], azureRef: 'glaim' },
++  { w: 'paif', kind: 'rune', pattern: 'ai', tiles: ['p', 'ai', 'f'], targetTileIdx: 1, options: ['paf', 'pef'], azureRef: 'paif' },
++  { w: 'praif', kind: 'rune', pattern: 'ai', tiles: ['pr', 'ai', 'f'], targetTileIdx: 1, options: ['praf', 'pref'], azureRef: 'praif' },
++  { w: 'thoist', kind: 'rune', pattern: 'oi', tiles: ['th', 'oi', 'st'], targetTileIdx: 1, options: ['thost', 'thaist'], azureRef: 'thoist' },
++  { w: 'gloik', kind: 'rune', pattern: 'oi', tiles: ['gl', 'oi', 'k'], targetTileIdx: 1, options: ['gloke', 'glake'], azureRef: 'gloik' },
++  { w: 'doip', kind: 'rune', pattern: 'oi', tiles: ['d', 'oi', 'p'], targetTileIdx: 1, options: ['doap', 'dape'], azureRef: 'doip' },
++  { w: 'gloin', kind: 'rune', pattern: 'oi', tiles: ['gl', 'oi', 'n'], targetTileIdx: 1, options: ['glone', 'glane'], azureRef: 'gloin' },
++];
++
++export const W4_L4_CUTSCENES: Record<CutsceneId, CutsceneScript> = {
++  opening: {
++    id: 'opening',
++    title: 'Barnacle Wreck',
++    subtitle: 'World 4 · Level 4 Opening',
++    beats: [
++      {
++        id: 'w4-l04-open-v1-1',
++        image: '/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Barnacle Wreck. Read every oo, ew and ue team to hold the ship\'s bell.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  victory: {
++    id: 'victory',
++    title: 'Barnacle Wreck Sealed',
++    subtitle: 'World 4 · Level 4 Victory',
++    beats: [
++      {
++        id: 'w4-l04-vic-v1-1',
++        image: '/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg',
++        motion: 'lift',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Barnacle Wreck is sealed. The old bell rings clear.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  defeat: {
++    id: 'defeat',
++    title: 'The Wreck Fell',
++    subtitle: 'World 4 · Level 4 Defeat',
++    beats: [
++      {
++        id: 'w4-l04-def-v1-1',
++        image: '/src/assets/images/cutscene_defeat_breach_1795457392970.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Rift creatures took the wreck. Regroup and try again.',
++        ],
++        accent: 'crimson',
++      },
++    ],
++  },
++};
++
++export const W4_LEVEL4: LevelConfig = {
++  ...W4_LEVEL3,
++  id: 'w4-l4',
++  num: 4,
++  name: 'Barnacle Wreck',
++  headline: 'Hold Barnacle Wreck',
++  description:
++    'A rocky cove at low tide, where a great ship lies wrecked on the sand. Hold the ship\'s old bell while you read the vowel teams oo, ew and ue.',
++  wordsSummary: 'vowel teams oo (two sounds), ew and ue, and ea as in head, with the blends and digraphs you know, plus runes',
++  rewardSummary: 'Barnacle Wreck sealed',
++  nextLevelId: undefined,
++  vowels: ['oo', 'ew', 'ue'],
++  runeRate: 0.32,
++  realWords: W4_L4_REAL_WORDS,
++  runes: W4_L4_RUNES,
++  cutscenes: W4_L4_CUTSCENES,
++};
++
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+ W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+   { hp: 1.0, groups: [
+@@ -7630,6 +7843,7 @@ export const LEVELS: Record<string, LevelConfig> = {
+   'w4-l1': W4_LEVEL1,
+   'w4-l2': W4_LEVEL2,
+   'w4-l3': W4_LEVEL3,
++  'w4-l4': W4_LEVEL4,
+ };
+ 
+ export const LEVEL_ORDER: LevelId[] = [
+@@ -7652,6 +7866,7 @@ export const LEVEL_ORDER: LevelId[] = [
+   'w4-l1',
+   'w4-l2',
+   'w4-l3',
++  'w4-l4',
+ ];
+ 
+ export interface WorldDef {
+@@ -7689,7 +7904,7 @@ export const WORLDS: Record<string, WorldDef> = {
+     num: 4,
+     name: 'World 4: The Drowned Coast',
+     subtitle: 'Vowel Teams (ee, ea, ai, ay and more) · Two Rifts',
+-    levelIds: ['w4-l1', 'w4-l2', 'w4-l3'],
++    levelIds: ['w4-l1', 'w4-l2', 'w4-l3', 'w4-l4'],
+   },
+ };
+ 
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 0f4f753..68243d2 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -84,9 +84,14 @@ export const MAP_URLS: Record<LevelId, string> = {
+   'w3-l6': '/src/assets/images/map_w3_l6_stormspire_keep_1796879487496.jpg',
+   'w4-l1': '/src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg',
+   'w4-l2': '/src/assets/images/map_w4_l2_mirror_shoals_1796956548755.jpg',
++  'w4-l4': '', // S-186: set just below this list
+   'w4-l3': '/src/assets/images/map_w4_l3_siren_reef_1797046380961.jpg',
+ };
+ 
++// S-186: stand-in until the World sitting wires the Barnacle Wreck painting: the level card shows Siren Reef's map,
++// whichever painting that is (S-185 may repaint it).
++MAP_URLS['w4-l4'] = MAP_URLS['w4-l3'];
++
+ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   archer: '/src/assets/images/sprite_archer_tower_1795459978495.jpg',
+   spike: '/src/assets/images/sprite_spike_pit_1795459979609.jpg',
+diff --git a/src/lib/audio.ts b/src/lib/audio.ts
+index 67fa9f3..b3e64d2 100644
+--- a/src/lib/audio.ts
++++ b/src/lib/audio.ts
+@@ -140,6 +140,20 @@ export function tileSoundKey(
+     return normalizeTileSound(rawTile);
+   }
+ 
++  // S-186: oo, ew and ue play the word's own sound (vowelSound: u_e_oo moon, oo_book book, u_e yoo). A kn tile says n
++  // (knew), a final s says z (news), a final ve says v (groove). ea as in head: the ea tile says short e.
++  if (pat === 'oo' || pat === 'ew' || pat === 'ue') {
++    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || 'u_e_oo';
++    if (rawTile === 'kn') return 'n';
++    if (rawTile === 's' && idx === tiles.length - 1 && pat === 'ew') return 'z';
++    if (rawTile === 've' && idx === tiles.length - 1) return 'v';
++    return normalizeTileSound(rawTile);
++  }
++  if (pat === 'ea_short') {
++    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || 'e';
++    return normalizeTileSound(rawTile);
++  }
++
+   // 4. long_closed: target vowel tile plays vowelSound (i_e or o_e).
+   if (pat === 'long_closed') {
+     if (targetIdx !== undefined && idx === targetIdx && vowelSound) {
+@@ -773,6 +787,7 @@ class SoundManager {
+       u_e: 'you',
+       u_e_oo: 'oo',
+       ow_cow: 'ow',
++      oo_book: 'oo',
+     };
+     return fallbackMap[key] || key;
+   }
+@@ -784,8 +799,10 @@ class SoundManager {
+       this.stopSpeaking();
+       const myToken = this.seqToken;
+       const rawKey = letter.toLowerCase();
++      // S-186: the oo, ew and ue Voice Check buttons play the moon sound.
+       const key =
+-        rawKey === 'll' ? 'l' : rawKey === 'ss' ? 's' : rawKey === 'ff' ? 'f' : rawKey === 'zz' ? 'z' : rawKey;
++        rawKey === 'll' ? 'l' : rawKey === 'ss' ? 's' : rawKey === 'ff' ? 'f' : rawKey === 'zz' ? 'z'
++        : rawKey === 'oo' || rawKey === 'ew' || rawKey === 'ue' ? 'u_e_oo' : rawKey;
+       const rel = this.wordManifest.en[`snd:${key}`];
+       if (rel) {
+         await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken);
+diff --git a/src/lib/speech.ts b/src/lib/speech.ts
+index 56d8320..ddad43b 100644
+--- a/src/lib/speech.ts
++++ b/src/lib/speech.ts
+@@ -495,6 +495,12 @@ const DEFAULT_PATTERN_FLOOR: Record<string, { base: number; min: number; forbidd
+   oy: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'ɑ', 'aɪ', 'i'] },
+   aw: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'aʊ', 'eɪ', 'æ'] },
+   au: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'aʊ', 'eɪ', 'æ'] },
++  // S-186: oo wants either oo sound (moon or book), never long o or short o; ew and ue want oo or yoo; ea as in head
++  // wants short e, never long e.
++  oo: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'ɑ', 'ʌ', 'aʊ'] },
++  ew: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'aʊ', 'i', 'ɛ'] },
++  ue: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'ʌ', 'i', 'ɛ'] },
++  ea_short: { base: 52, min: 28, forbiddenSwaps: ['i', 'eɪ', 'æ', 'ɪ'] },
+ };
+ 
+ export function calibratePatternFromSamples(
+@@ -638,7 +644,7 @@ export function inferWordPatterns(target: string, explicitPattern?: string): str
+   if (t.endsWith('sk')) keys.add('sk_end');
+   // S-159: vowel teams (only words with no other vowel team; ea is long e here, ay only at the end).
+   if (t.includes('ee')) keys.add('ee');
+-  if (t.includes('ea')) keys.add('ea');
++  if (t.includes('ea') && explicit !== 'ea_short') keys.add('ea');
+   if (t.includes('ai')) keys.add('ai');
+   if (t.endsWith('ay')) keys.add('ay');
+   // S-166: igh, oa, ow and ou.
+@@ -652,9 +658,15 @@ export function inferWordPatterns(target: string, explicitPattern?: string): str
+   if (t.includes('aw')) keys.add('aw');
+   if (t.includes('au')) keys.add('au');
+   if (/^(kn|wr)/.test(t)) keys.add('kn_wr');
++  // S-186: oo, ew, ue. Words of these patterns and of ea as in head get no single-vowel key (new is not short e).
++  if (t.includes('oo')) keys.add('oo');
++  if (t.includes('ew')) keys.add('ew');
++  if (t.endsWith('ue')) keys.add('ue');
+   if (/[aeiou]st$/.test(t)) keys.add('st_end');
+   const vceMatch = /^[bcdfghjklmnpqrstvwxyz]*([aeiou])[bcdfghjklmnpqstvxz]e$/.exec(t);
+-  if (vceMatch && vceMatch[1]) {
++  if (['oo', 'ew', 'ue', 'ea_short'].includes(explicit)) {
++    // no single-vowel key
++  } else if (vceMatch && vceMatch[1]) {
+     keys.add(`${vceMatch[1]}_e`);
+   } else {
+     const vm = /^[^aeiou]*([aeiou])[^aeiouy]*$/.exec(t);
+@@ -731,7 +743,12 @@ const CONS_PLAIN: Record<string, string> = {
+ const SHORT: Record<string, string> = { a: 'æ', e: 'ɛ', i: 'ɪ', o: 'ɑ', u: 'ʌ' };
+ const LONG_VCE: Record<string, string> = { a: 'eɪ', e: 'i', i: 'aɪ', o: 'oʊ', u: 'u' };
+ // S-159: the vowel a vowel team word wants. Set only by the word's own pattern (ee, ea, ai, ay).
+-const VOWEL_TEAM_WANT: Record<string, string> = { ee: 'i', ea: 'i', ai: 'eɪ', ay: 'eɪ', igh: 'aɪ', oa: 'oʊ', ou: 'aʊ', oi: 'ɔɪ', oy: 'ɔɪ', aw: 'ɔ', au: 'ɔ' };
++const VOWEL_TEAM_WANT: Record<string, string> = { ee: 'i', ea: 'i', ai: 'eɪ', ay: 'eɪ', igh: 'aɪ', oa: 'oʊ', ou: 'aʊ', oi: 'ɔɪ', oy: 'ɔɪ', aw: 'ɔ', au: 'ɔ', ew: 'u', ue: 'u', ea_short: 'ɛ' };
++// S-186: oo has two sounds. The word's vowelSound names the one it wants (oo_book: the book sound, else the moon sound),
++// and either sound passes, because many students say roof and room with the book sound and Spanish has no book sound.
++function ooWant(vowelSound?: string): string {
++  return vowelSound === 'oo_book' ? 'ʊ' : 'u';
++}
+ // S-175: a kn or wr word wants the vowel its vowel tile says (vowelSound), else the vowel of the word without kn or wr.
+ const VOWEL_SOUND_WANT: Record<string, string> = { a_e: 'eɪ', e_e: 'i', i_e: 'aɪ', o_e: 'oʊ', u_e: 'u', ow_cow: 'aʊ' };
+ function knWrWant(target: string, vowelSound?: string): string | null {
+@@ -854,7 +871,7 @@ export function scoreAzureWord(
+       : Boolean(activeProfile) || inferredPatterns.some((k) => getMicGraceStore().has(k));
+ 
+   const profileForVowel =
+-    activeProfile && ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e', 'e_e', 'long_closed', 'ee', 'ea', 'ai', 'ay', 'igh', 'oa', 'ow', 'ou', 'oi', 'oy', 'aw', 'au'].includes(activeProfile.pattern)
++    activeProfile && ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e', 'e_e', 'long_closed', 'ee', 'ea', 'ai', 'ay', 'igh', 'oa', 'ow', 'ou', 'oi', 'oy', 'aw', 'au', 'oo', 'ew', 'ue', 'ea_short'].includes(activeProfile.pattern)
+       ? activeProfile
+       : null;
+ 
+@@ -901,10 +918,13 @@ export function scoreAzureWord(
+       ? owWant(opts?.vowelSound)
+       : explicitKey === 'kn_wr'
+       ? knWrWant(target, opts?.vowelSound) || v.p
++      : explicitKey === 'oo'
++      ? ooWant(opts?.vowelSound)
+       : VOWEL_TEAM_WANT[explicitKey] || shortVowel(target) || v.p;
+   const offGuess = want !== v.p;
+ 
+   let ok = (SAME[want] || [want]).slice();
++  if (explicitKey === 'oo') ok = ['u', 'ʊ'];
+   if (nasal && (want === 'ɪ' || want === 'ɛ')) {
+     ok = ok.concat(['ɪ', 'ɛ', 'i']);
+   }

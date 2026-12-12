@@ -1,0 +1,59 @@
+EDITS FOR src/components/QuickVoiceCheckModal.tsx  (1 edit)
+Written and tested by Claude on Studio commit 19b5501. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 456; inside: const VOICE_CHECK_PROFILES: Record<string, VoiceCheckProfile> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    contrastPattern: 'ou',
+    tip: 'Open your mouth and keep it still: aw, like in haul.',
+    swapHint: 'Keep your mouth still, so haul does not turn into howl.',
+  },
+};
+
+----- REPLACE it with this exact text -----
+    contrastPattern: 'ou',
+    tip: 'Open your mouth and keep it still: aw, like in haul.',
+    swapHint: 'Keep your mouth still, so haul does not turn into howl.',
+  },
+  // S-186: oo, ew, ue, and ea as in head.
+  oo: {
+    label: 'Two Sounds Team (oo)',
+    soundTile: 'oo',
+    anchor: 'boot',
+    contrast: 'boat',
+    contrastPattern: 'oa',
+    tip: 'oo says oo in moon and a short oo in book. Round your lips. Do not say long o.',
+    swapHint: 'Keep your lips small and round, so boot does not turn into boat.',
+  },
+  ew: {
+    label: 'oo Sound Team (ew)',
+    soundTile: 'ew',
+    anchor: 'grew',
+    contrast: 'grow',
+    contrastPattern: 'oa',
+    tip: 'Round your lips small and tight: oo, like in new.',
+    swapHint: 'Keep your lips tight, so grew does not turn into grow.',
+  },
+  ue: {
+    label: 'oo Sound Team (ue)',
+    soundTile: 'ue',
+    anchor: 'blue',
+    contrast: 'blow',
+    contrastPattern: 'oa',
+    tip: 'Round your lips small and tight: oo, like in true.',
+    swapHint: 'Keep your lips tight, so blue does not turn into blow.',
+  },
+  ea_short: {
+    label: 'Short e (ea)',
+    soundTile: 'e',
+    anchor: 'head',
+    contrast: 'heed',
+    contrastPattern: 'ee',
+    tip: 'Here ea says short e. Open your mouth a little: e, like in head.',
+    swapHint: 'Say the short e, so head does not turn into heed.',
+  },
+};
+
+----- END EDIT -----

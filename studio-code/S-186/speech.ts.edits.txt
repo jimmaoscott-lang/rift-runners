@@ -1,0 +1,147 @@
+EDITS FOR src/lib/speech.ts  (6 edits)
+Written and tested by Claude on Studio commit 19b5501. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 495; inside: const DEFAULT_PATTERN_FLOOR: Record<string, { base: number; min: number; forbidd) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  oy: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'ɑ', 'aɪ', 'i'] },
+  aw: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'aʊ', 'eɪ', 'æ'] },
+  au: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'aʊ', 'eɪ', 'æ'] },
+};
+
+export function calibratePatternFromSamples(
+----- REPLACE it with this exact text -----
+  oy: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'ɑ', 'aɪ', 'i'] },
+  aw: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'aʊ', 'eɪ', 'æ'] },
+  au: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'aʊ', 'eɪ', 'æ'] },
+  // S-186: oo wants either oo sound (moon or book), never long o or short o; ew and ue want oo or yoo; ea as in head
+  // wants short e, never long e.
+  oo: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'ɑ', 'ʌ', 'aʊ'] },
+  ew: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'aʊ', 'i', 'ɛ'] },
+  ue: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'ʌ', 'i', 'ɛ'] },
+  ea_short: { base: 52, min: 28, forbiddenSwaps: ['i', 'eɪ', 'æ', 'ɪ'] },
+};
+
+export function calibratePatternFromSamples(
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 638; inside: export function inferWordPatterns(target: string, explicitPattern?: string): str) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (t.endsWith('sk')) keys.add('sk_end');
+  // S-159: vowel teams (only words with no other vowel team; ea is long e here, ay only at the end).
+  if (t.includes('ee')) keys.add('ee');
+  if (t.includes('ea')) keys.add('ea');
+  if (t.includes('ai')) keys.add('ai');
+  if (t.endsWith('ay')) keys.add('ay');
+  // S-166: igh, oa, ow and ou.
+----- REPLACE it with this exact text -----
+  if (t.endsWith('sk')) keys.add('sk_end');
+  // S-159: vowel teams (only words with no other vowel team; ea is long e here, ay only at the end).
+  if (t.includes('ee')) keys.add('ee');
+  if (t.includes('ea') && explicit !== 'ea_short') keys.add('ea');
+  if (t.includes('ai')) keys.add('ai');
+  if (t.endsWith('ay')) keys.add('ay');
+  // S-166: igh, oa, ow and ou.
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 652; inside: export function inferWordPatterns(target: string, explicitPattern?: string): str) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (t.includes('aw')) keys.add('aw');
+  if (t.includes('au')) keys.add('au');
+  if (/^(kn|wr)/.test(t)) keys.add('kn_wr');
+  if (/[aeiou]st$/.test(t)) keys.add('st_end');
+  const vceMatch = /^[bcdfghjklmnpqrstvwxyz]*([aeiou])[bcdfghjklmnpqstvxz]e$/.exec(t);
+  if (vceMatch && vceMatch[1]) {
+    keys.add(`${vceMatch[1]}_e`);
+  } else {
+    const vm = /^[^aeiou]*([aeiou])[^aeiouy]*$/.exec(t);
+----- REPLACE it with this exact text -----
+  if (t.includes('aw')) keys.add('aw');
+  if (t.includes('au')) keys.add('au');
+  if (/^(kn|wr)/.test(t)) keys.add('kn_wr');
+  // S-186: oo, ew, ue. Words of these patterns and of ea as in head get no single-vowel key (new is not short e).
+  if (t.includes('oo')) keys.add('oo');
+  if (t.includes('ew')) keys.add('ew');
+  if (t.endsWith('ue')) keys.add('ue');
+  if (/[aeiou]st$/.test(t)) keys.add('st_end');
+  const vceMatch = /^[bcdfghjklmnpqrstvwxyz]*([aeiou])[bcdfghjklmnpqstvxz]e$/.exec(t);
+  if (['oo', 'ew', 'ue', 'ea_short'].includes(explicit)) {
+    // no single-vowel key
+  } else if (vceMatch && vceMatch[1]) {
+    keys.add(`${vceMatch[1]}_e`);
+  } else {
+    const vm = /^[^aeiou]*([aeiou])[^aeiouy]*$/.exec(t);
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 731; inside: const SHORT: Record<string, string> = { a: 'æ', e: 'ɛ', i: 'ɪ', o: 'ɑ', u: 'ʌ' }) =====
+----- FIND this exact text (it appears once; keep every space) -----
+const SHORT: Record<string, string> = { a: 'æ', e: 'ɛ', i: 'ɪ', o: 'ɑ', u: 'ʌ' };
+const LONG_VCE: Record<string, string> = { a: 'eɪ', e: 'i', i: 'aɪ', o: 'oʊ', u: 'u' };
+// S-159: the vowel a vowel team word wants. Set only by the word's own pattern (ee, ea, ai, ay).
+const VOWEL_TEAM_WANT: Record<string, string> = { ee: 'i', ea: 'i', ai: 'eɪ', ay: 'eɪ', igh: 'aɪ', oa: 'oʊ', ou: 'aʊ', oi: 'ɔɪ', oy: 'ɔɪ', aw: 'ɔ', au: 'ɔ' };
+// S-175: a kn or wr word wants the vowel its vowel tile says (vowelSound), else the vowel of the word without kn or wr.
+const VOWEL_SOUND_WANT: Record<string, string> = { a_e: 'eɪ', e_e: 'i', i_e: 'aɪ', o_e: 'oʊ', u_e: 'u', ow_cow: 'aʊ' };
+function knWrWant(target: string, vowelSound?: string): string | null {
+----- REPLACE it with this exact text -----
+const SHORT: Record<string, string> = { a: 'æ', e: 'ɛ', i: 'ɪ', o: 'ɑ', u: 'ʌ' };
+const LONG_VCE: Record<string, string> = { a: 'eɪ', e: 'i', i: 'aɪ', o: 'oʊ', u: 'u' };
+// S-159: the vowel a vowel team word wants. Set only by the word's own pattern (ee, ea, ai, ay).
+const VOWEL_TEAM_WANT: Record<string, string> = { ee: 'i', ea: 'i', ai: 'eɪ', ay: 'eɪ', igh: 'aɪ', oa: 'oʊ', ou: 'aʊ', oi: 'ɔɪ', oy: 'ɔɪ', aw: 'ɔ', au: 'ɔ', ew: 'u', ue: 'u', ea_short: 'ɛ' };
+// S-186: oo has two sounds. The word's vowelSound names the one it wants (oo_book: the book sound, else the moon sound),
+// and either sound passes, because many students say roof and room with the book sound and Spanish has no book sound.
+function ooWant(vowelSound?: string): string {
+  return vowelSound === 'oo_book' ? 'ʊ' : 'u';
+}
+// S-175: a kn or wr word wants the vowel its vowel tile says (vowelSound), else the vowel of the word without kn or wr.
+const VOWEL_SOUND_WANT: Record<string, string> = { a_e: 'eɪ', e_e: 'i', i_e: 'aɪ', o_e: 'oʊ', u_e: 'u', ow_cow: 'aʊ' };
+function knWrWant(target: string, vowelSound?: string): string | null {
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 854; inside: export function scoreAzureWord() =====
+----- FIND this exact text (it appears once; keep every space) -----
+      : Boolean(activeProfile) || inferredPatterns.some((k) => getMicGraceStore().has(k));
+
+  const profileForVowel =
+    activeProfile && ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e', 'e_e', 'long_closed', 'ee', 'ea', 'ai', 'ay', 'igh', 'oa', 'ow', 'ou', 'oi', 'oy', 'aw', 'au'].includes(activeProfile.pattern)
+      ? activeProfile
+      : null;
+
+----- REPLACE it with this exact text -----
+      : Boolean(activeProfile) || inferredPatterns.some((k) => getMicGraceStore().has(k));
+
+  const profileForVowel =
+    activeProfile && ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e', 'e_e', 'long_closed', 'ee', 'ea', 'ai', 'ay', 'igh', 'oa', 'ow', 'ou', 'oi', 'oy', 'aw', 'au', 'oo', 'ew', 'ue', 'ea_short'].includes(activeProfile.pattern)
+      ? activeProfile
+      : null;
+
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 901; inside: export function scoreAzureWord() =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? owWant(opts?.vowelSound)
+      : explicitKey === 'kn_wr'
+      ? knWrWant(target, opts?.vowelSound) || v.p
+      : VOWEL_TEAM_WANT[explicitKey] || shortVowel(target) || v.p;
+  const offGuess = want !== v.p;
+
+  let ok = (SAME[want] || [want]).slice();
+  if (nasal && (want === 'ɪ' || want === 'ɛ')) {
+    ok = ok.concat(['ɪ', 'ɛ', 'i']);
+  }
+----- REPLACE it with this exact text -----
+      ? owWant(opts?.vowelSound)
+      : explicitKey === 'kn_wr'
+      ? knWrWant(target, opts?.vowelSound) || v.p
+      : explicitKey === 'oo'
+      ? ooWant(opts?.vowelSound)
+      : VOWEL_TEAM_WANT[explicitKey] || shortVowel(target) || v.p;
+  const offGuess = want !== v.p;
+
+  let ok = (SAME[want] || [want]).slice();
+  if (explicitKey === 'oo') ok = ['u', 'ʊ'];
+  if (nasal && (want === 'ɪ' || want === 'ɛ')) {
+    ok = ok.concat(['ɪ', 'ɛ', 'i']);
+  }
+----- END EDIT -----

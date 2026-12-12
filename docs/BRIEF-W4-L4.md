@@ -180,3 +180,5 @@ At the draft (Fog x0.7):
 Also raised (Dec 12): some weapons are hard to see (the laser beam is very thin, the Flamethrower looks a little like a laser, the Flak Cannon's shots cannot be seen). A look prompt for weapon effects is on the list for stage 2.
 
 Decided without asking (reading and balance are Claude's call): the map, both rifts from Wave 1, the Jelly Drifter coming alone first, Fog damage x0.7, health between the two yardsticks, the rune swaps, the rule cards, accepting both oo sounds and both ew sounds, the order bank, the World 4 style lock.
+
+**Stage 2 (Claude, Dec 12):** Words sitting prewritten (S-186, S-188) and the weapon look prompt (S-187). One change from section 9: no new key ew_yoo. few, cue and hue use the existing yoo clip (vowelSound u_e, as cube does), moon-sound words the existing moon clip (u_e_oo), so the only new sound clip is the book sound (snd:oo_book). Tap choices and the speech rule are recorded in docs/DESIGN.md. Art list: docs/ART-LIST-W4.md, Level 4.

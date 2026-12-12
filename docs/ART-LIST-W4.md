@@ -1,6 +1,6 @@
 # World 4 Art List (the art bank)
 
-Written December 11, 2026 (Claude), at W4-L2 stage 2. Checked against Studio c5ed3b8 (`src/game/sprites.ts`, `src/assets/images/`, `CanvasBattleEngine.ts`). World 4 Level 1 (Saltglass Shore) was banked from its brief and is done; this list starts with Level 2. Level 3 (Siren Reef) added December 12 at its stage 2. Later World 4 levels are added here at their own stage 2.
+Written December 11, 2026 (Claude), at W4-L2 stage 2. Checked against Studio c5ed3b8 (`src/game/sprites.ts`, `src/assets/images/`, `CanvasBattleEngine.ts`). World 4 Level 1 (Saltglass Shore) was banked from its brief and is done; this list starts with Level 2. Level 3 (Siren Reef) and Level 4 (Barnacle Wreck) added December 12 at their stage 2. Later World 4 levels are added here at their own stage 2.
 
 The how-to, the banking rules and "How the Studio uses art" are the same as World 3: read the first sections of `docs/ART-LIST-W3.md` once. The short version is below.
 
@@ -29,7 +29,7 @@ Add one line to docs/SESSION-LOG.md: "Art bank: added <file names> (not wired in
 - **Map:** the same 2.5D top-down hand-inked style as Worlds 1 to 3. Warm beige sand, turquoise and teal water with white foam lines, gray sea cliffs, scattered dark rocks and tide pools. The road is cream with a thin darker edge, the same width as Saltglass Shore's. Each rift is a purple swirl. The Saltglass Shore Anchor is a lighthouse with a cyan glow on a round stone platform.
 - **Creatures:** dark outline, sea colors (gray-green, teal, slate), one purple rift glow in the eyes or cracks (the Reef Crab has purple veins in a barnacled stone shell).
 - **Towers:** a wooden or stone barrel base with brass and iron bands and one purple rift gem, then one main part on top in its own color. The Harpoon Gun is a sea-salvage launcher with a coiled rope.
-- **Effects are drawn by code.** The laser beam (thin, pink to orange as it heats, thicker with each step) is already written in S-169. Nothing to bank for it.
+- **Effects are drawn by code.** The laser beam (pink to orange as it heats, thicker with each step) is written in S-169; S-187 makes it, the Flamethrower and the Flak shots easier to see. Nothing to bank for them.
 
 ## World 4 style lock for maps (Mr. Scott, Dec 12; paste into every map request)
 
@@ -194,6 +194,82 @@ The Mortar shell (a dark round shell on a high arc, a gray splash ring where it 
 
 ---
 
+## Level 4: Barnacle Wreck
+
+Reading lesson: oo (moon and book), ew and ue, and ea as in head. A rocky cove at low tide: the two rift roads meet just past a sea cave, then one shared road folds up and down three times across the sand flats past a big wrecked sailing ship. New tower: Poison Fog. New creatures: Barnacle Brute and Jelly Drifter (the Mist Stalker comes back with its World 3 picture). Brief: `docs/BRIEF-W4-L4.md` (sections 1, 3, 4 and 10). Map sketch: `docs/W4-L4-map-sketch.png`.
+
+**Order for W4-L4:** bank all four pieces before you run the W4-L4 map prompt (written at the World sitting). All four together are under 0.6 MB and 4 files.
+
+**Water (Claude's call, Dec 12):** from W4-L4 on, open deep water is no-build. This map is a sand cove, and the Lab scored it as all sand, so the painting keeps open sea to two thin edges (the top edge and the far right behind the wreck). Small tide pools and wet sand are fine; they stay buildable.
+
+### [ ] W4-L4-A. Map: Barnacle Wreck
+
+- **Where used:** the battlefield of W4-L4. The map prompt traces both roads on it, so the road shapes must follow the layout below and the sketch `docs/W4-L4-map-sketch.png`.
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The sea cave** in the west cliff has two mouths, one above the other: **rift A** (upper) at (0.04, 0.26) and **rift B** (lower) at (0.04, 0.70). Each is a purple swirl.
+  - **Road A** runs from rift A through (0.15, 0.36) to the meeting point (0.20, 0.46). **Road B** runs from rift B through (0.15, 0.58) to the same meeting point.
+  - **One shared road** then folds up and down: (0.20, 0.46), up to (0.305, 0.22), across to (0.38, 0.22), down to (0.455, 0.66), across to (0.53, 0.66), up to (0.605, 0.22), across to (0.68, 0.22), then down to the **Rift Anchor** at (0.775, 0.54): the ship's old brass bell hanging on a wooden post, with a cyan glow, on a low rock in front of the wreck's bow.
+  - **The wreck:** a big wooden sailing ship lying broken on its side in the east, from about x 0.80 to the right edge, between about y 0.22 and 0.70. Barnacles and seaweed on the hull, a broken mast leaning out.
+  - **Between the folds:** broken masts, curved ship ribs and half-buried crates in the sand, a few dark rocks and small tide pools. Keep the two areas inside the folds (around (0.49, 0.48) and (0.65, 0.40)) open sand with only small details: towers stand there.
+  - **Sea:** only a thin strip along the top edge (above y 0.06) and along the right edge behind the wreck (x above 0.95). No other open water.
+- **Must show:** sand flats at low tide with ripples and wet darker patches, tide pools, dark rocks, the cliff and cave in the west, the wreck in the east. Both roads the same width and look as Saltglass Shore's road (cream with a thin darker edge). No painted tower pads.
+- **Keep clear of:** road, rift, Anchor or wreck in the bottom-left corner (28% wide by 18% high; the Rift Locks bar sits there).
+- **Spec:** `src/assets/images/map_w4_l4_barnacle_wreck_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** both roads start inside their own cave mouth and meet once near the cave; the shared road folds up, down and up again and ends at the bell; the wreck fills the east; the insides of the two folds are open sand; the bottom-left corner is plain sand; it looks like Saltglass Shore, not a cartoon (style lock); no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Barnacle Wreck in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg): warm beige sand, cream road with a thin darker edge, the same road width. Scene: a rocky cove at low tide. Sand flats with ripples and darker wet patches, small tide pools, dark rocks. Positions are fractions of the picture's width and height, from the top left. In the west cliff is one sea cave with two purple swirling rift mouths: the upper one at (0.04, 0.26) and the lower one at (0.04, 0.70). Road A runs from the upper rift through (0.15, 0.36) to (0.20, 0.46). Road B runs from the lower rift through (0.15, 0.58) to the same point (0.20, 0.46), where the two roads join. From there one road folds up and down: up to (0.305, 0.22), across to (0.38, 0.22), down to (0.455, 0.66), across to (0.53, 0.66), up to (0.605, 0.22), across to (0.68, 0.22), then down to (0.775, 0.54), where the ship's old brass bell hangs on a wooden post with a glowing cyan light, on a low rock. East of the bell, from about x 0.80 to the right edge, a big wooden sailing ship lies wrecked on its side on the sand, barnacles and seaweed on the hull, one broken mast leaning out. Between the folds of the road: broken masts, curved ship ribs and half-buried crates in the sand. Keep the sand inside the two folds open, with only small details. The sea shows only as a thin strip along the top edge and along the right edge behind the wreck; no other open water. Keep the bottom-left corner (28% of the width, 18% of the height) free of road, rift, bell and wreck. Both roads look the same. No tower pads, no text, no creatures, no towers.
+Style lock: match the look of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg. A detailed hand-inked illustration with real texture everywhere: sand grain and ripples, darker wet sand near water, layered and cracked rock, foam lines, scattered pebbles, shells and seaweed across the whole map. Natural, slightly muted colors. Every shape is irregular and organic: rocks, coral, pools and islands have rough natural edges and are never neat geometric shapes (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w4_l4_barnacle_wreck_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W4-L4-B. Poison Fog (trail piece)
+
+- **Where used:** the new tower (code id `fog`, cost 110, at most 2). Like the Spike Pit, it sits on the road, not beside it. The fog cloud itself is drawn in code (bright yellow-green, slow bubbles; Mr. Scott, Dec 12), so the picture is only the thing the fog comes out of.
+- **Must show:** a cracked, rusty iron vent or a broken sea-salvage barrel lying in the sand, with a few wisps of yellow-green fog seeping out of the cracks. Seen from above at the same angle as the Spike Pit sprite. Rust, dark iron, barnacles; the fog wisps are small.
+- **Different from:** the Spike Pit (no spikes) and the Acid Sprayer (no nozzle, no tank on legs). Low and flat is the key shape.
+- **Spec:** `src/assets/images/sprite_poison_fog_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Fills about 85% of the square.
+- **Check it:** at 64 pixels it reads as a low rusty vent or barrel with green wisps; clearly not the Spike Pit; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of a Poison Fog trap for a teen fantasy tower defense game, in the same style and from the same top-down angle as the Spike Pit sprite (src/assets/images/sprite_spike_pit_1795459979609.jpg). A cracked, rusty iron vent or broken sea-salvage barrel lying low in the sand, with barnacles on the iron and a few small wisps of yellow-green fog seeping out of the cracks. Low and flat. No spikes, no nozzle, no skulls, no text. Hand-inked dark outline, painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no text, closed dark outline all around. Save as src/assets/images/sprite_poison_fog_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W4-L4-C. Barnacle Brute (creature sprite)
+
+- **Where used:** new creature (code id `barnaclebrute`; 360 health, slow, armored shell, heals itself fast). Fire, acid and the Poison Fog stop the healing (a green plus rises when it heals, drawn in code).
+- **Must show:** a hulking, slow, heavy sea brute, part crab and part turtle, walking on four thick legs, its back a domed shell crusted with barnacles and overlapping shell plates, one big claw. Wet gray-green and slate with pale barnacles; a faint purple rift glow in the eyes and between the shell plates.
+- **Different from:** the Reef Crab (small, low, stone shell) and the Crag Troll (a standing stone giant). Big, low and heavy, covered in barnacles.
+- **Spec:** `src/assets/images/sprite_barnacle_brute_<number>.jpg`. 512 x 512, white background, 30 to 90 KB. Faces **right**. Fills 85% of the square, wider than tall is fine. Drawn larger than most creatures (size 1.2).
+- **Check it:** at 64 pixels it reads as a big shelled brute covered in barnacles; clearly not the Reef Crab.
+- **Art request:**
+
+```
+Make a game sprite of a Barnacle Brute, a creature for a teen fantasy tower defense game, in the same style as the Reef Crab sprite (src/assets/images/sprite_reef_crab_1796921121809.jpg). A hulking, slow, heavy sea brute, part crab and part turtle, walking on four thick legs, its back a domed shell crusted with barnacles and overlapping shell plates, with one big claw. Wet gray-green and slate, pale barnacles, a faint purple glow in the eyes and between the shell plates. Not cute, no blood. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_barnacle_brute_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W4-L4-D. Jelly Drifter (creature sprite)
+
+- **Where used:** new creature (code id `jellydrifter`; 140 health, flies, zap does nothing to it).
+- **Must show:** a floating jellyfish-like creature: a translucent blue-violet bell with darker veins, a faint inner glow, and long trailing tendrils that hang and curl below it. It floats; no legs.
+- **Avoid:** cute faces, big eyes, bright candy pink. It should look eerie, not friendly.
+- **Different from:** the Gale Wraith (a ghostly figure) and the Gull Swarm (birds). A bell with tendrils is the key shape.
+- **Spec:** `src/assets/images/sprite_jelly_drifter_<number>.jpg`. 512 x 512, white background, 30 to 90 KB. Fills 85% of the square, taller than wide is fine.
+- **Check it:** at 64 pixels it reads as a floating jellyfish beast; no face; the white background still looks white around the see-through bell.
+- **Art request:**
+
+```
+Make a game sprite of a Jelly Drifter, a flying creature for a teen fantasy tower defense game, in the same style as the Reef Crab sprite (src/assets/images/sprite_reef_crab_1796921121809.jpg). A floating jellyfish-like beast: a translucent blue-violet bell with darker veins and a faint inner glow, and long trailing tendrils that hang and curl below it. It floats, no legs. Eerie, not cute: no face, no big eyes, no candy pink. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_jelly_drifter_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects (drawn in code, nothing to bank)
+
+The fog cloud (bright yellow-green toxic cloud with slow bubbles on the road; creatures inside tinted yellow-green; no sound) and the Brute's regrowth (a small green plus rising, as the Crag Troll shows) are written in the W4-L4 World prompt. The weapon look prompt (S-187) makes the laser, the Flamethrower and the Flak shots easier to see.
+
+---
+
 ## Later World 4 levels
 
-Added at each level's stage 2 (W4-L4, W4-L5). Every map request ends with the style lock above. W4-L4 Barnacle Wreck's pieces are listed in `docs/BRIEF-W4-L4.md` section 10 until its stage 2.
+Added at each level's stage 2 (W4-L5). Every map request ends with the style lock above.

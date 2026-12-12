@@ -23,6 +23,145 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-186: Teach oo (two sounds), ew and ue, and ea as in head, and add World 4 Level 4, Barnacle Wreck (words, runes, tap choices)
+
+Status: ready
+Prewritten code: yes (studio-code/S-186)
+Goes with: W4-L4 stage 3 (Words sitting, first prompt); docs/BRIEF-W4-L4.md section 9; docs/WORD-PLAN.md "W4-L4"
+
+Why: Barnacle Wreck teaches oo with both of its sounds (moon, book), ew and ue (new, true), and the second sound of ea (head) with no lock. Claude wrote and tested all of it. The level borrows Siren Reef's map, waves and health until the World sitting, so the words can be heard first.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-186: teach the game the vowel teams oo (two sounds), ew and ue, and ea as in head, and add World 4 Level 4, Barnacle Wreck. Code only. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-186 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files to change (all from the edit files): src/data/level1.ts (7 edits), src/lib/speech.ts (6), src/data/ellSpanish.ts (3), src/lib/audio.ts (3), src/components/SoundRuleModal.tsx (2), src/game/sprites.ts (2), src/components/BattleHUD.tsx (1), src/components/QuickVoiceCheckModal.tsx (1). Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other level and word list, the battle engine, src/balance/, audio files, save data, every existing rule card, speech rule and Spanish tip (the long ea card and the long ea speech rule stay as they are). It does not matter whether S-185 (the Siren Reef repaint) has run; these edits fit either way.
+
+1. Apply the edit files above.
+2. Nothing to record: the four rule clips, the book-sound clip and the word clips come in S-188. Until then the game uses the computer voice for them. That is expected.
+3. In BUILD.md section 4 C add: "Vowel teams oo, ew, ue and ea as in head (S-186): each word's vowelSound names the sound its team tile plays: u_e_oo the moon sound, oo_book the book sound (new clip snd:oo_book), u_e the yoo sound (few, cue, hue), e short e (head). Speech: oo accepts either oo sound and never long or short o; ew and ue accept oo or yoo; ea_short wants short e, never long e. The oo and ea_short cards teach: try one sound, and if it is not a word you know, try the other."
+4. In BUILD.md, Mr. Scott's decisions, add:
+   "World 4 Level 4 Barnacle Wreck teaches oo (moon and book), ew and ue, plus ea as in head (taught, no lock). 60 words, 24 runes, rune share 0.32. Both oo sounds pass in speech checking. (Claude, Dec 12, S-186)"
+   "W4-L4 (Mr. Scott, Dec 12): Mist Stalkers come back in Barnacle Wreck; the Poison Fog is a bright yellow-green cloud with slow bubbles, creatures inside tinted yellow-green, no sound; Mr. Scott tests the Golem trap himself at his play check. From W4-L4 on, open deep water on a map is no-build (shallows, sand bars and islands stay buildable); the three earlier World 4 maps stay as they are."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-186: vowel teams oo (two sounds), ew, ue and ea as in head (rule cards, speech, tile sounds, voice checks, Spanish tips) and World 4 Level 4 Barnacle Wreck (60 words, 24 runes) with a borrowed map, from studio-code/S-186."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The World 4 tab shows Barnacle Wreck after Siren Reef. It opens (Teacher Mode unlock if needed) and the lock bar shows oo, ew and ue.
+3. Tap a word: it shows tiles like b | oo | k or n | ew. (Its voice is the computer voice until S-188; that is expected.)
+4. Siren Reef, The Mirror Shoals, Saltglass Shore and World 1 to 3 levels open and play as before.
+
+CLAUDE TESTS AFTER:
+- Every file equals studio-code/S-186 applied to 19b5501, byte for byte (or to 19b5501 plus S-185, if it ran first).
+- Word dump of w4-l4 equals tools/studio-tests/w4l4_list.py word for word; earlier word data unchanged; s186.test.ts 7 of 7; mic fixtures unchanged.
+
+---
+
+## S-187: Make the laser, the Flamethrower and the Flak shots easy to see (look only)
+
+Status: ready
+Prewritten code: no (look only; AI Studio owns how effects look)
+Goes with: Mr. Scott, Dec 12: "the laser beam is very thin, the Flamethrower looks a little like a laser, the Flak Cannon's shots cannot be seen." Runs in the W4-L4 Words batch; syncs with S-188.
+
+Why: three weapons are drawn too faintly for a Chromebook screen. Today the laser beam is 1.6 pixels wide when it starts (pale pink), the Flamethrower is drawn as one straight tapered stream from the nozzle to the target (so it reads as a beam), and the Flak shell is a 5.5 pixel pale gray dot that flies for under half a second and bursts in a thin pale ring. Students cannot tell what their towers are doing. Only the drawing changes; what each tower hits, how hard and how often stays exactly the same.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-187: make three weapon effects easy to see. Look only. Do only this task.
+
+File to change: src/game/CanvasBattleEngine.ts, drawing code only: drawProjectiles (the 'flame' and 'flak' parts), drawLightningArcs (add a laser style), the LightningArcFX style type, the Laser Turret's beam push (the S-169 block that pushes a lightning arc with coreColor '#fff7ed'), and the effect pushes where a flak shell or a flame shot lands (rings and spawnBurst calls). Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: targeting, damage, cooldowns, shot timing (p.duration), splash sizes, which creatures each tower can hit, every damageCreature call, sounds, the Balance Lab (src/balance/), every other tower's look (the Tesla's lightning keeps its look), speech checking, voice fits, Spanish supports and save data.
+Performance rule (school Chromebooks): do not use ctx.shadowBlur or ctx.filter for these effects. Draw a glow as a wider, see-through stroke under the main stroke. At most 8 extra shapes per shot.
+Calm motion: when isCalmMotion() is true, skip the flicker and the particle bursts, but still draw the beam, the fire cone, the shell, its trail and the smoke puff, so they stay visible.
+
+1. Laser Turret beam. Give its lightning arc style: 'laser' and draw that style as one straight beam (no zigzag):
+   - width: 4 + 0.8 x stacks (4 pixels when it starts, 9.6 at full heat). Colors stay as now: pale pink, then rose, then orange as it heats.
+   - under it, a glow: the same color, 2.5 times the width, 35% opacity.
+   - on top, a white core: 35% of the width, never thinner than 1.5 pixels.
+   - a bright dot at the lens (radius 0.9 x width) and a small flash at the target (radius 1.4 x width).
+   It must read as a laser beam from the first hit, not a thin line.
+2. Flamethrower. Draw a cone of fire, not a stream:
+   - the cone starts 5 pixels wide at the nozzle and is 20 pixels wide at the tip, growing to 30 as the shot travels.
+   - its edges flicker: move each side in and out by up to 3 pixels, changing every frame.
+   - 6 fire puffs along the cone (from 30% of its length to the tip), radius 5 to 10 pixels, yellow center to orange edge, 70% opacity, rising slowly as they fade.
+   - where the shot lands: an orange glow on the ground, radius 0.8 x the splash radius, 25% fill, gone after 0.35 seconds, and 6 orange embers.
+   - the Blue Flame specialty keeps blue colors in the same shapes.
+   It must look like fire spraying out, clearly different from the laser.
+3. Flak Cannon. Make each shell and burst visible against sand and water:
+   - shell: radius 8 pixels, dark steel body (#334155) with a 2 pixel near-black outline (#0f172a).
+   - trail: a bright line from 22 pixels behind the shell to the shell, 3 pixels wide, yellow-orange (#fbbf24; Storm Flak #fde68a), fading out toward the back.
+   - burst: a dark smoke puff, a filled circle the size of the splash radius (26 pixels for Seeker Flak), color #475569 at 45% opacity, fading out over 0.55 seconds; an orange-yellow flash (radius 14 pixels) for the first 0.12 seconds; the ring 5 pixels wide in #f59e0b; 8 dark gray specks (#64748b).
+   - muzzle flash at the barrel: 6 orange particles (#f59e0b) instead of the pale ones.
+4. Add to the "Mr. Scott's decisions" section of BUILD.md: "Weapon effects (Mr. Scott, Dec 12): the laser beam, the Flamethrower fire and Flak shots must be easy to see on a Chromebook. Laser at least 4 pixels wide from the first hit; the Flamethrower is a flickering cone of fire, never a beam; each Flak shell is dark with a bright trail and bursts in a dark smoke puff. Look only: no change to damage or timing (S-187)."
+5. Run npm run lint and npm run build. Add one line to docs/SESSION-LOG.md: "S-187: laser beam, Flamethrower fire and Flak shots drawn bigger and brighter (look only)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Siren Reef on Normal (Teacher Mode if a tower is locked), build a Laser Turret, a Flamethrower and a Flak Cannon near the road and watch a wave on a Chromebook or at the Chromebook size:
+   - the laser is a clear glowing beam from its first hit, and it gets thicker and more orange as it holds on one creature;
+   - the Flamethrower sprays a flickering cone of fire that looks nothing like the laser;
+   - each Flak shot is a dark shell with a yellow trail that bursts in a dark smoke puff near a flier.
+3. The game still runs smoothly with several of these towers firing at once.
+
+CLAUDE TESTS AFTER:
+- Diff: only drawing code in CanvasBattleEngine.ts, BUILD.md and the session log; every damageCreature call, cooldown, p.duration and splash value unchanged; golden plans 0 moved on the newest sets.
+- Screenshots at 1366 x 768 and 1093 x 614 with the three towers firing: beam at least 4 pixels at its first hit, the fire cone wider than the beam, the Flak shell and smoke puff visible on sand and on water; frame time with six of these towers firing.
+
+---
+
+## S-188: Barnacle Wreck battle orders, and its clips (words, orders, rule cards, the book sound)
+
+Status: ready
+Prewritten code: yes for the orders (studio-code/S-188); the clips are AI Studio's
+Goes with: W4-L4 stage 3 (Words sitting, last prompt); docs/W4-L4-ORDERS.md. Sync now (this syncs S-186 and S-187 too).
+
+Why: Barnacle Wreck gets its own 48 battle orders, and every new word, choice, rune, order word and rule line needs a recorded clip, plus one new sound clip: the book sound of oo. This is the big audio prompt of the level.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-188: add Barnacle Wreck's battle orders, then record the World 4 Level 4 clips. Do only this task. S-186 must already be built.
+
+Part A, code (prewritten): copy studio-code/S-188/battleOrders.ts.edits.txt into src/data/battleOrders.ts exactly (1 edit). Read studio-code/S-188/README.md first.
+
+Part B, clips (yours). Voice Leda for every word, as in BUILD.md section 5. Pack word clips and the sound clip into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip. Record each clip once; do not re-record to meet a number.
+1. Word clips, 203: every word, tap choice, rune and rune choice of Barnacle Wreck that has no clip yet. The list and how each one sounds: docs/drafts/w4l4-word-ipa.json in the rift-runners repo (sound spellings in IPA). Watch these:
+   - oo has two sounds. The book sound (short, as in book): good, look, took, book, foot, wood, cook, stood, hood, wool, shook, and the choice vook (rhymes with book). Every other oo word and every oo rune says the moon sound (as in moon): food, room, soon, cool, roof, tooth, boot, booth, smooth, groove, hoosh, groob, glooch, smoon, cloof, croob, troof. Choices voot, vloom, vooth rhyme with boot, bloom, booth.
+   - ew and ue say oo: new, crew, true, blue, knew (says "new"), news (ends in a z sound). few, cue and hue say "fyoo", "kyoo", "hyoo". Made-up: snew, twew, frue, smue, strue rhyme with new. shew says "shoo" (not "show"); vlew rhymes with blew.
+   - ea in these words says short e: head, bread, spread, thread, breath, health, wealth, sweat, meant, threat, deaf ("def"), dread. Choices spreed, threed, breeth, heelth, weelth, threet, deef, dreed say long e.
+   - Made-up choices with o, w or e endings: drow, twow rhyme with grow; fow, dow, nows rhyme with cow, now, cows; troe, bloe, cloe, gloe, froe, smoe, stroe say "tro", "blow", "clow" (rhymes with low), "glow", "fro", "smo", "stro". mon says "mahn". tock as in tick-tock. keek rhymes with seek. smoath rhymes with loathe.
+   - Real words that sound alike are still two clips: dew and due.
+2. Order word clips, 18: an, bell, by, crack, drag, drop, eye, fled, glow, has, hook, hull, kept, mast, melt, shift, treat, what.
+3. Sound clip, 1, in the words manifest, the same length and loudness as the existing snd:o clip, spoken like the vowel in a word, not sung or held. Just the sound, no word.
+   snd:oo_book: the vowel sound in book and foot (/ʊ/).
+4. Rule clips, 4, with exactly this text:
+   rule.oo.v1: "The letters o and o can say oo, like in moon, or a short oo, like in book. Try one sound. If it is not a word you know, try the other." (The first oo is the moon sound; the second is the book sound.)
+   rule.ew.v1: "The letters e and w say oo, like in new. Sometimes they say yoo, like in few. ew is usually at the end of a word." (Say "ew" as the letters e, w.)
+   rule.ue.v1: "The letters u and e say oo, like in true. Sometimes they say yoo, like in cue. ue comes at the end of a word." (Say "ue" as the letters u, e.)
+   rule.ea_short.v1: "The letters e and a can also say short e, like in head. Try one sound. If it is not a word you know, try the other."
+   Each rule clip starts and ends with a short moment of quiet (about 0.15 seconds), so nothing is cut off.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-188: Barnacle Wreck battle orders (48, studio-code/S-188); 203 word clips, 18 order clips, the book-sound clip and 4 rule clips."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Barnacle Wreck, tap a few words and runes (book, moon, new, few, true, head, hoosh): each plays a clip, not the computer voice. Book has the short book sound; moon the long one; few says "fyoo"; head says "hed". Tap the oo tile in book: you hear the short book sound alone. Miss a word: its rule card plays the new rule line.
+3. Sync now (this adds audio, and it saves S-186 and S-187 too).
+4. Then stage 4: Claude rebuilds the listening page; tick Changed only, Play changed, mark Wrong, Copy my list, paste it to Claude.
+
+CLAUDE TESTS AFTER:
+- battleOrders.ts equals studio-code/S-188 applied, byte for byte; s188.test.ts 5 of 5 (CLIPS=1: every order word has a clip); s186.test.ts with CLIPS=1 (snd:oo_book exists); s177.test.ts: every tile of every level has a clip.
+- Every word, choice, rune, order word, snd:oo_book and the four rule ids have a manifest entry; no older clip moved; rule clips have quiet at both ends (tools/rule-card-check/clip_check.py); listening page and learning card page rebuilt.
+
+---
+
 ## S-185: Siren Reef's repainted map (optional, look only)
 
 Status: ready (optional; run only after the W4-L3-A2 repaint is banked)
