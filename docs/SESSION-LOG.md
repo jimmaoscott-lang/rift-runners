@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: new ideas for W4-L5 on (map types, jumper, Net Boat, radiation beam)
+
+No Studio change; docs only. Opus. Waited for the W4-L4 session to finish before writing.
+- Mr. Scott's ideas weighed against the plan with time costs. Decided: new map types (pond-bridge crossings, roads that never meet, Anchor near the middle reached from different sides; one Anchor), Eel Strike leaps Golems and Spike Pits (W4-L5), Net Launcher becomes the Net Boat on deep water (W4-L6), radiation beam replaces the Nanite Hive (W7-L3). Anchor-healing tower dropped.
+- Recorded in docs/ARSENAL.md ("Decided for W4-L5 on"), the AI Studio decisions list and the checklist. Nothing applies before W4-L5.
+
+---
+
 ## December 12, 2026: W4-L4 Barnacle Wreck stage 2 (Words sitting) and the weapon look prompt
 
 Studio repo only read (19b5501, unchanged since Test 91). Opus.

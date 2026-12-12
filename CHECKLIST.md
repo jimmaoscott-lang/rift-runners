@@ -223,6 +223,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Mr. Scott (stage 3): run S-186, S-187, S-188, then sync. In spare AI Studio time, bank the four W4-L4 pieces (docs/ART-LIST-W4.md, Level 4)
     - [ ] Mr. Scott (stage 4): listening page, Changed only, Copy my list (Claude rebuilds the page after the sync)
     - [ ] Claude (stage 2, World): W4-L4 map prompt (trace both roads; open sea no-build), Poison Fog, Barnacle Brute, Jelly Drifter, Mist Stalkers in the waves, draft waves and health (prewritten); after the S-188 sync
+    - [ ] W4-L5 brief: use the Dec 12 ideas (docs/ARSENAL.md, "Decided for W4-L5 on"): first map with the Anchor near the middle and roads from two sides; Eel Strike leaps Golems and Spike Pits. Later: Net Boat at W4-L6, pond-bridge crossings where a map has water, radiation beam at W7-L3. Anchor healer dropped
     - [x] Claude (look prompt, Dec 12): S-187 makes the laser (4 to 9.6 px with a glow), the Flamethrower (a flickering cone of fire) and Flak shots (dark shell, bright trail, smoke puff) easy to see; look only. Claude read the drawing code for these three; screenshots of every tower firing come with the S-187 test
     - [ ] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11)
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)

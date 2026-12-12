@@ -218,6 +218,18 @@ Shade Stalker plan (Mr. Scott's camo idea): one Shade Stalker scouts in wave 2 o
 
 ---
 
+### Decided for W4-L5 on (Mr. Scott, Dec 12)
+
+Nothing here touches W4-L4 Barnacle Wreck or any closed level. Each idea goes in when its level's brief (stage 1) reaches it; the brief tests it in the Lab and sets the numbers. These change the locked Power Plan with Mr. Scott's approval.
+
+1. **More map types, mixed across levels.** Roads that join (as now); roads that cross on a bridge over a pond, so towers stand back on the shore and a crossing cannot be stacked (no Golem, Spike Pit or Poison Fog on the bridge); and roads that never meet, with the Rift Anchor near the middle and each road arriving from a different side (west and east, north and east, any pair). One Anchor, one health pool. Roads may still cross elsewhere. First try: W4-L5. Expect a lower coverage score on these maps and lower health to match.
+2. **Jumping creature:** the planned Eel Strike (W4-L5) leaps over Stone Golems and Spike Pits. It answers the Golem trap without weakening the Golem.
+3. **Boat:** the Net Launcher (W4-L6) becomes the **Net Boat**, a tower placed only on deep water (the no-build water from W4-L4 on), anchored in one spot. Same job: nets that ground fliers. The Lab found the planned Net Launcher nearly unused.
+4. **Radiation beam:** replaces the Nanite Hive at W7-L3 with the same job (damage that keeps working). Creatures it hits keep losing health after they pass the tower. The Lab must count that lingering damage, since fix D ties damage to time in reach. Its reward path replaces Nanite Cloud (W8-L1); the brief names both.
+5. **Anchor-healing tower: dropped** (Mr. Scott, Dec 12). Too much balance risk for the time.
+
+Estimated cost (Claude, Dec 12): about 2 hours of Mr. Scott's time across Worlds 4 to 7, plus up to one fix prompt per new mechanic.
+
 ### Ideas waiting for a slot
 
 - **Sticky Foam Gun (Mr. Scott, November 22):** sprays a creature with sticky foam that slows it or holds it in place. Upgrades: longer-lasting foam; acid foam (Acid damage, eats armor and stops Regen); one shot coats several creatures. Claude's suggestion: it fits World 3 (Frostfang Pass) or World 4, where fast creatures and Regen show up, and it could take the place of a weaker control defender. Decide its slot when that world is built.
