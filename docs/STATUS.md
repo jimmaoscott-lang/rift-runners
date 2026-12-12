@@ -11,6 +11,7 @@ Updated December 12, 2026 (W4-L3 stage 4): S-175 and S-176 passed (Test 88, Stud
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 12 (S-180): AI Studio got stuck twice recording and appending the four vowel sounds; stopped, nothing synced. Claude cut spoken candidates from words the game already says (at, odd, on, aim, ate, own, oat) and built `vowel-sound-pick.html` (on the test links page). Mr. Scott picks; then a short S-180 adds the four files with no recording. S-181 can run now.
 - Dec 12: S-177 to S-179 synced (Studio f3daa41); S-180 running. Mr. Scott found the silent k and w card says "as in knot" for every word, after a computer-voice sound. S-181 (prewritten) gives kn words "/n/, as in knot" and wr words "/r/, as in wrap".
 - Dec 12 (learning card check, Test 89): Mr. Scott marked 15 lines OK and 11 Fix timing. S-178 (card pauses, prewritten), S-179 (nine clipped rule lines re-recorded) and S-180 (four sung vowel sounds re-recorded) are ready and can run now, before S-177. The learning card page now plays the card with the game's own pauses.
 - Dec 12 (Test 88): S-175 and S-176 passed on Studio ae16243. Code equals studio-code byte for byte; unit tests 7 of 7 and 5 of 5; 233 new word clips (219 words, 12 order words, oi and aw sounds) and 5 rule clips, older audio untouched; every new clip passes the Studio's audio check; browser at both sizes: every word plays its own clip, all five new rule cards play, oi and aw tiles play their sounds, kn says n and wr says r. One fix: five words (point, joint, haunt, taunt, launch) end in an nt or nch tile with no recorded sound; S-177 (prewritten) splits them like paint and count. docs/word-ipa.json has the Siren Reef keys. Listening page rebuilt (233 under Changed only) and learning card page rebuilt (31 rule lines). AI Studio also banked two music tracks (not played yet).
@@ -30,7 +31,7 @@ Updated December 12, 2026 (W4-L3 stage 4): S-175 and S-176 passed (Test 88, Stud
 - Older news: `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 ## Do next
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
-1. **Mr. Scott:** finish S-180 and sync; then run S-181 and sync.
+1. **Mr. Scott:** if AI Studio changed anything during the stuck S-180, paste the cleanup message (SESSION-LOG, Dec 12). Run S-181 and sync. Pick the vowel sounds on `vowel-sound-pick.html` and paste the picks to Claude.
 2. **Mr. Scott (stage 4):** listening check of Siren Reef: open the listening page, tick Changed only, Play changed, mark Wrong, Copy my list, paste it to Claude.
 3. **Claude (Opus):** the World sitting for Siren Reef (map trace, Tide Mortar, Siren heal, Tide Runner, waves) and the W4-L3 art list; S-177 goes in that batch. Also on the to-do: the music prompt (the two tracks are now in the Studio).
 4. **Mr. Scott, when convenient:** listen to the Saltglass Shore section of the listening page. Send the Spanish teacher the Spanish review link.

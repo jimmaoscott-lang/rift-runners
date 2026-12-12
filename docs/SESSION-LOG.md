@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: S-180 stuck; vowel sound pick page
+
+Studio repo only read (f3daa41). Opus.
+- AI Studio ran S-180 twice: the first run failed on "Append 4 clips losslessly" after 13 minutes, the second hit an internal error while recording (it re-recorded trying to meet the pitch and length numbers). Mr. Scott stopped it. Nothing synced.
+- Cleanup message for AI Studio, if the stuck runs changed anything: "S-180 was stopped. Undo everything the stopped S-180 runs changed: public/assets/audio/words/sprite.mp3 and manifest.json must match the last GitHub version, delete the .tmp_s180 folder and any other files those runs added, and undo any S-180 lines in BUILD.md and docs/SESSION-LOG.md. Do not record anything. Run npm run lint and npm run build. Then list every file that still differs from the last GitHub version."
+- New approach: `tools/vowel-pick/make.py` cuts the vowel out of words the game already says in Leda's voice (at, odd, on, aim, ate, own, oat): falling pitch like speech, 0.15 to 0.28 s. The sung clips hold one note (0.5 to 1.4 semitones) for 0.57 to 0.72 s. `vowel-sound-pick.html` (all clips embedded) plays today's clip, each choice alone, in a blend (m-a-p, t-o-p, c-a-k, h-o-m, then the word, 130 ms between tiles as in the game) and the source word; Pick or None of these with a note; Copy my picks. Checked at both sizes, no errors. Added to test links and the deploy list.
+- S-181 no longer waits for S-180.
+
+---
+
 ## December 12, 2026: learning card reminder
 
 Run by Mr. Scott. No Studio check (S-180 still running).

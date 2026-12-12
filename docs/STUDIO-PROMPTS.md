@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-181: The silent k and w card says the right sound and key word
 
-Status: ready (run after S-180)
+Status: ready (can run now; it does not need S-180)
 Prewritten code: yes (studio-code/S-181)
 Goes with: Mr. Scott's learning card check, Dec 12 (the kn wr card ends "as in knot"); Test 89 problem 5
 
@@ -34,7 +34,7 @@ Why: the silent k and w card shows "kn wr /n/ and /r/ knot" for every word. Its 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-181: give the silent k and w Sound Rule card its own key word row for kn words and for wr words. Code only, one small edit. Do only this task. S-180 must already be built.
+Task S-181: give the silent k and w Sound Rule card its own key word row for kn words and for wr words. Code only, one small edit. Do only this task.
 
 Prewritten code: copy it exactly from studio-code/S-181 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. SoundRuleModal.tsx.edits.txt has one FIND and REPLACE block; the FIND appears once. Do not retype or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
 
@@ -58,7 +58,7 @@ CLAUDE TESTS AFTER:
 
 ## S-180: Re-record four sung vowel sounds (short a, short o, long a, long o)
 
-Status: sent (running Dec 12)
+Status: stopped (AI Studio got stuck twice, Dec 12; nothing synced). Replaced: Claude cut spoken candidates from words already in the game (studio-code/S-180); Mr. Scott picks on vowel-sound-pick.html, then Claude rewrites this prompt. Do not run the text below.
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's learning card check, Dec 12 ("it sounds like the sound is being sung"); Claude's measurements on Studio ae16243 (SESSION-LOG, Dec 12)
 

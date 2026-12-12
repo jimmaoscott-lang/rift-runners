@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Rift Runners: pick the vowel sounds</title>
+<!-- Built by tools/vowel-pick/build_page.py from page.html. Edit page.html, then rebuild. -->
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:Lexend;font-weight:700;src:url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2')}
+body{margin:0;background:#0b0e24;color:#fff;font-family:Lexend,sans-serif}
+main{max-width:900px;margin:0 auto;padding:20px 14px 80px}
+h1{color:#ffd76a;margin:0 0 6px;font-size:28px}h2{color:#7fe3ff;margin:0 0 4px;font-size:24px}
+p,li{color:#cfd6ff;line-height:1.5;font-size:16px}
+.sound{background:#141a33;border:2px solid #2a3470;border-radius:14px;padding:14px 16px;margin:16px 0}
+.sound.done{border-color:#3ddc84}
+.keyline{color:#cfd6ff;font-size:16px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-radius:10px;background:#1d2550;margin-bottom:8px;border:2px solid transparent}
+.row.now{background:#3a1d2a}.row.picked{border-color:#3ddc84;background:#173d2a}
+.name{font-size:18px;font-weight:700;min-width:150px}.meta{font-size:13px;color:#94a3b8;flex-basis:100%}
+button{font:700 16px Lexend,sans-serif;border-radius:8px;border:0;padding:8px 12px;cursor:pointer;min-height:40px}
+.play{background:#2bb3c9;color:#fff}.pick{background:#2a3470;color:#fff}.picked .pick{background:#3ddc84;color:#032}
+.none{background:#4a1d2a;color:#ffd0d0}.none.on{background:#ff6b6b;color:#200}
+.big{background:#ffd76a;color:#201800;font-size:17px;padding:10px 16px}
+.note{width:100%;box-sizing:border-box;font:16px Lexend,sans-serif;padding:8px;border-radius:8px;border:2px solid #3a4590;background:#0f1430;color:#fff;margin-top:6px}
+#out{width:100%;height:120px;margin-top:8px;background:#141a33;color:#fff;font:14px monospace;border-radius:8px}
+</style></head><body><main>
+<h1>Pick the vowel sounds</h1>
+<p>The game's short a, short o, long a and long o sounds are held on one note, so they sound sung. Each choice below is the vowel cut out of a word the game already says in the same voice, so it is spoken. The sounds play in every sound-by-sound blend, so the blend button matters most.</p>
+<ol>
+<li>For each sound, press <b>Now</b> to hear today's sung version, then each choice on its own and <b>In a blend</b>.</li>
+<li>Press <b>Pick</b> on the one that sounds most like a teacher saying the sound. If none is right, press <b>None of these</b> and type what is wrong.</li>
+<li>Press <b>Copy my picks</b> and paste it to Claude.</li>
+</ol>
+<div id="list"></div>
+<button class="big" onclick="copyPicks()">Copy my picks</button>
+<textarea id="out" readonly placeholder="Your picks show here after you press Copy my picks."></textarea>
+</main>
+<script>
+/*DATA*/
+let picks={};try{picks=JSON.parse(localStorage.getItem('vspPicks')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('vspPicks',JSON.stringify(picks))}catch(e){}}
+let cur=null,seq=0;
+function playOne(id){return new Promise(res=>{const a=new Audio(CLIPS[id]);cur=a;a.onended=res;a.onerror=res;a.play().catch(res);});}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(ids){if(cur)cur.pause();const my=++seq;for(const x of ids){if(my!==seq)return;if(typeof x==='number'){await wait(x);continue;}await playOne(x);}}
+function blend(s,vid){const seqIds=[];for(const c of s.pre)seqIds.push(c,130);seqIds.push(vid,130);for(const c of s.post)seqIds.push(c,130);seqIds.push(400,s.whole);return seqIds;}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+  let h='';
+  SOUNDS.forEach((s,si)=>{
+    const p=picks[s.key]||{};
+    h+='<div class="sound'+(p.id||p.none?' done':'')+'"><h2>'+esc(s.title)+'</h2><div class="keyline">'+esc(s.line)+'</div>';
+    h+='<div class="row now"><span class="name">Now (sung)</span><button class="play" onclick="play([\''+s.now.id+'\'])">&#9654; Now</button><button class="play" onclick="play(blend(SOUNDS['+si+'],\''+s.now.id+'\'))">&#9654; In a blend: '+esc(s.blend)+'</button><span class="meta">Today\'s clip: '+s.now.sound.toFixed(2)+' s, held on one note</span></div>';
+    s.cands.forEach((c,ci)=>{
+      h+='<div class="row'+(p.id===c.id?' picked':'')+'"><span class="name">Choice '+(ci+1)+'</span><button class="play" onclick="play([\''+c.id+'\'])">&#9654; Sound</button><button class="play" onclick="play(blend(SOUNDS['+si+'],\''+c.id+'\'))">&#9654; In a blend: '+esc(s.blend)+'</button><button class="play" onclick="play([\'w_'+c.word+'\'])">&#9654; From the word "'+esc(c.word)+'"</button><button class="pick" onclick="pick(\''+s.key+'\',\''+c.id+'\')">'+(p.id===c.id?'Picked':'Pick')+'</button><span class="meta">'+c.sound.toFixed(2)+' s, cut from "'+esc(c.word)+'"</span></div>';
+    });
+    h+='<button class="none'+(p.none?' on':'')+'" onclick="none(\''+s.key+'\')">None of these</button><input class="note" placeholder="Note (optional): what is wrong or what you hear" value="'+esc(p.note||'')+'" oninput="note(\''+s.key+'\',this.value)"></div>';
+  });
+  document.getElementById('list').innerHTML=h;
+}
+function pick(k,id){const p=picks[k]||{};picks[k]={id:p.id===id?'':id,none:false,note:p.note||''};save();render();}
+function none(k){const p=picks[k]||{};picks[k]={id:'',none:!p.none,note:p.note||''};save();render();}
+function note(k,v){const p=picks[k]||{id:'',none:false};p.note=v;picks[k]=p;save();}
+function copyPicks(){
+  const lines=['Vowel sound picks (S-180)'];
+  for(const s of SOUNDS){const p=picks[s.key]||{};const c=s.cands.find(c=>c.id===p.id);
+    lines.push(s.key+' ('+s.title+'): '+(c?'Choice '+(s.cands.indexOf(c)+1)+' ['+c.id+', from "'+c.word+'"]':p.none?'None of these':'not picked')+(p.note?' Note: '+p.note:''));}
+  const t=lines.join('\n');const o=document.getElementById('out');o.value=t;o.select();try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
+}
+render();
+</script></body></html>
