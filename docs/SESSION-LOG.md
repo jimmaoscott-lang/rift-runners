@@ -4,6 +4,13 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: skin shop design page
+
+Opus, run at the same time as the S-189 to S-191 session (new file only until Mr. Scott's OK). Studio read at 68420c7.
+- Wrote docs/SHOP-DESIGN.md: cogs by difficulty and read-right share, back pay for old wins, prices, three rare skins (Rift Shadow: all of World 4 on Expert; Warden's Iron: Furnace Core on Expert; Runeforged: 1,000 words read), shop screen, skins in battle, separate save key, Teacher Mode try-on.
+- Mr. Scott's answers: repeat wins pay 3; Anchor skins are a glow ring; each student keeps their own Chromebook; a Teacher setting turns the shop off (on by default); the money is called Cogs (decodable from World 1).
+- Decisions added to AI-STUDIO.md. Prompts wait until World 4 is complete.
+
 ## December 12, 2026: Barnacle Wreck listening marks; S-188B
 
 Studio read at f293026 (S-191 synced). Opus.
