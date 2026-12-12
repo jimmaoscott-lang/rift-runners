@@ -57,6 +57,8 @@ try:
             pg.wait_for_timeout(400)
             plays = pg.evaluate("window.__plays")
             check("Play line plays the separate sh file", plays[-1][2] == 0 and len(plays[-1]) == 3, plays[-1:])
+            pg.wait_for_function("document.getElementById('wstatus').textContent.startsWith('Word sounds ready')", timeout=60000)
+            check("word sounds load on their own", True)
             pg.evaluate("window.__plays=[]")
             pg.locator(".card").nth(20).locator(".chip button").first.click()  # ee: line, snd, as in, word
             pg.wait_for_function("window.__plays.length>=4", timeout=30000)

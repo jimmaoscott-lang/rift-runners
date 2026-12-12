@@ -48,7 +48,7 @@ details{margin-top:8px}summary{cursor:pointer;color:#7fe3ff;font-size:15px}
 <li>Colored tags are the page's own checks of each recording's length and silence. They tell you where to listen first; your ear decides.</li>
 <li>Press <b>Copy my list</b> and paste it to Claude. Marks are saved on this computer. If the game later re-records a line, its mark clears so you check only that one again.</li>
 </ol>
-<p id="status">Loading the game sounds...</p>
+<p id="status">Loading the game sounds...</p><p id="wstatus" style="color:#ffd76a">Word sounds (for &#9654; on examples): waiting...</p>
 <div class="bar"><button class="big" onclick="copyList()">Copy my list</button>
 <label>Show <select id="show" onchange="render()"><option value="all">All cards</option><option value="marked">Cards I marked</option><option value="fix">Marked Redo or Fix timing</option><option value="todo">Not marked yet</option><option value="flagged">Cards the page flagged</option></select></label>
 <label><input type="checkbox" id="hideOk" onchange="render()"> Hide cards marked OK</label>
@@ -63,6 +63,10 @@ const q=new URLSearchParams(location.search);
 const BASE=q.get('base')||'https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/';
 let ctx,uiBuf,uiMan={},wBuf=null,wMan={},wLoading=null,seq=0,src=null,info={},marks={};
 const sep={};
+async function decode(ab){
+  try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;return await new OC(1,1,24000).decodeAudioData(ab);}
+  catch(e){return await ctx.decodeAudioData(ab);}
+}
 try{marks=JSON.parse(localStorage.getItem('lccMarks')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('lccMarks',JSON.stringify(marks))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -82,7 +86,7 @@ function analyse(buf,start,dur){
 }
 async function loadSep(c){
   try{const r=await fetch(BASE+'tts-cache/'+c.cache,{cache:'no-store'});if(!r.ok)throw 0;
-    const b=await ctx.decodeAudioData(await r.arrayBuffer());sep[c.id]=b;info[c.id]=Object.assign(analyse(b,0,b.duration),{file:true});
+    const b=await decode(await r.arrayBuffer());sep[c.id]=b;info[c.id]=Object.assign(analyse(b,0,b.duration),{file:true});
   }catch(e){info[c.id]={missing:true};}
 }
 async function load(){
@@ -90,7 +94,7 @@ async function load(){
   try{
     ctx=new (window.AudioContext||window.webkitAudioContext)();
     uiMan=(await (await fetch(BASE+'ui/manifest.json',{cache:'no-store'})).json()).en;
-    uiBuf=await ctx.decodeAudioData(await (await fetch(BASE+'ui/sprite.mp3',{cache:'no-store'})).arrayBuffer());
+    uiBuf=await decode(await (await fetch(BASE+'ui/sprite.mp3',{cache:'no-cache'})).arrayBuffer());
     for(const c of CARDS){
       if(c.audioId&&uiMan[c.audioId]){const [s,d]=uiMan[c.audioId];info[c.id]=analyse(uiBuf,s,d);}
       else if(c.cache)await loadSep(c);
@@ -100,10 +104,25 @@ async function load(){
     document.getElementById('status').style.color='#9fffc8';
   }catch(e){document.getElementById('status').textContent='Could not load the game sounds: '+e;}
   render();
+  loadWords();
+}
+function wsay(t,c){const e=document.getElementById('wstatus');e.textContent=t;e.style.color=c;}
+async function fetchBig(url,label){
+  const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
+  const total=+r.headers.get('content-length')||0;if(!r.body||!total)return await r.arrayBuffer();
+  const rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;wsay(label+' '+Math.min(99,Math.round(got*100/total))+'%','#ffd76a');}
+  const out=new Uint8Array(got);let o=0;for(const v of parts){out.set(v,o);o+=v.length;}return out.buffer;
 }
 function loadWords(){
-  if(!wLoading)wLoading=(async()=>{wMan=(await (await fetch(BASE+'words/manifest.json',{cache:'no-store'})).json()).en;
-    wBuf=await ctx.decodeAudioData(await (await fetch(BASE+'words/sprite.mp3',{cache:'no-store'})).arrayBuffer());})().catch(()=>{});
+  if(!wLoading)wLoading=(async()=>{
+    wsay('Word sounds (for \u25B6 on examples): loading...','#ffd76a');
+    wMan=(await (await fetch(BASE+'words/manifest.json',{cache:'no-store'})).json()).en;
+    const ab=await fetchBig(BASE+'words/sprite.mp3','Word sounds (for \u25B6 on examples): loading');
+    wsay('Word sounds: getting ready...','#ffd76a');
+    wBuf=await decode(ab);
+    wsay('Word sounds ready. \u25B6 on an example plays the whole card.','#9fffc8');
+  })().catch(e=>{wBuf=null;wsay('Could not load the word sounds ('+e+'). \u25B6 plays only the rule line. Reload the page to try again.','#ff9a9a');});
   return wLoading;
 }
 function flags(c){
@@ -136,8 +155,9 @@ function playLineSeg(c,my){
 function lit(c,on){const el=document.getElementById('c'+CARDS.indexOf(c));if(el)el.classList.toggle('now',on);}
 async function playLine(ci){stopAll();const my=seq,c=CARDS[ci];lit(c,true);await playLineSeg(c,my);if(my===seq)lit(c,false);}
 async function playCard(ci,pi,ri){
-  stopAll();const my=seq,c=CARDS[ci],row=c.pats[pi].rows[ri];lit(c,true);
-  const wp=loadWords();await playLineSeg(c,my);await wait(150);await wp;if(my!==seq)return;
+  stopAll();const my=seq,c=CARDS[ci],row=c.pats[pi].rows[ri];
+  if(!wBuf){wsay('Word sounds are still loading. Press \u25B6 again when this line turns green.','#ffd76a');await loadWords();if(my!==seq||!wBuf)return;}
+  lit(c,true);await playLineSeg(c,my);await wait(150);if(my!==seq)return;
   let k=String(row[3]).toLowerCase();k=k==='ll'?'l':k==='ss'?'s':k==='ff'?'f':k==='zz'?'z':k;
   const snd=wMan['snd:'+k];if(snd)await playSeg(wBuf,snd[0],snd[1],my);
   const asIn=uiMan['rule.asIn'];if(asIn)await playSeg(uiBuf,asIn[0],asIn[1],my);
