@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: learning card fixes (S-178 to S-180)
+
+Studio repo only read (ae16243). Another session tested S-175 and S-176 at the same time (Test 88) and used S-177 for a tile fix, so these are S-178 to S-180 and Test 89. Opus. Mr. Scott asked not to push until he says so: committed locally.
+- Mr. Scott's list: 15 OK, 11 Fix timing (wh, ck, blend, endblend, nk, ee, ea, ai, igh, oa, ou), plus the sung sound on the short vowel card.
+- New `tools/rule-card-check/clip_check.py` (length, lead, tail, cut edges, pitch). The sung clips are snd:a, snd:o, snd:a_e, snd:o_e (pitch span 0.5 to 1.3 semitones). Nine of the marked lines have 0.00 s lead or under 0.03 s tail; ea and ai are fine clips whose problem is the 150 ms pause before the sound.
+- S-178 prewritten (studio-code/S-178): pauses 700, 350, 200 ms in SoundRuleModal playSequence; lint and build pass on a scratch copy. S-179 (re-record nine rule lines, same ids, quiet at both ends) and S-180 (four sounds spoken, cut from carrier words if needed) written. Decisions in DESIGN.md section 20. Test 89.
+- Learning card page rebuilt on ae16243: 31 lines (Siren Reef's oi, oy, aw, au, kn_wr added); `build.py` now reads the card pauses from SoundRuleModal.tsx so the page plays like the game. 22 of 22 checks at both sizes.
+
+---
+
 ## December 12, 2026: Test 88, S-175 and S-176 checked; listening page for Siren Reef
 
 Studio repo only read (ae16243). Opus.

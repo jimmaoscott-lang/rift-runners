@@ -157,10 +157,10 @@ async function playLine(ci){stopAll();const my=seq,c=CARDS[ci];lit(c,true);await
 async function playCard(ci,pi,ri){
   stopAll();const my=seq,c=CARDS[ci],row=c.pats[pi].rows[ri];
   if(!wBuf){wsay('Word sounds are still loading. Press \u25B6 again when this line turns green.','#ffd76a');await loadWords();if(my!==seq||!wBuf)return;}
-  lit(c,true);await playLineSeg(c,my);await wait(150);if(my!==seq)return;
+  lit(c,true);await playLineSeg(c,my);await wait(PAUSES[0]);if(my!==seq)return;
   let k=String(row[3]).toLowerCase();k=k==='ll'?'l':k==='ss'?'s':k==='ff'?'f':k==='zz'?'z':k;
-  const snd=wMan['snd:'+k];if(snd)await playSeg(wBuf,snd[0],snd[1],my);
-  const asIn=uiMan['rule.asIn'];if(asIn)await playSeg(uiBuf,asIn[0],asIn[1],my);
+  const snd=wMan['snd:'+k];if(snd)await playSeg(wBuf,snd[0],snd[1],my);await wait(PAUSES[1]);if(my!==seq)return;
+  const asIn=uiMan['rule.asIn'];if(asIn)await playSeg(uiBuf,asIn[0],asIn[1],my);await wait(PAUSES[2]);if(my!==seq)return;
   const w=wMan[row[2]];if(w)await playSeg(wBuf,w[0],w[1],my);
   if(my===seq)lit(c,false);
 }

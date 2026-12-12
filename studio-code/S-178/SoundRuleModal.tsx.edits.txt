@@ -1,0 +1,22 @@
+EDITS FOR src/components/SoundRuleModal.tsx  (1 edit)
+Written and tested by Claude on Studio commit ae16243. Apply the edit. It says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory.
+If the FIND text is not in the file, stop and tell Mr. Scott. Applying it to the file at that commit gives
+exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 86; inside: const playSequence = (includeRuleLine: boolean) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        steps.push({ pause: 150 });
+      }
+      steps.push({ snd: rowSound, on: () => setLitTarget('vowel') });
+      steps.push({ id: 'rule.asIn', text: 'as in' });
+      steps.push({ word: rowWord, on: () => setLitTarget('keyword') });
+----- REPLACE it with this exact text -----
+        steps.push({ pause: 700 });
+      }
+      steps.push({ snd: rowSound, on: () => setLitTarget('vowel') });
+      steps.push({ pause: 350 });
+      steps.push({ id: 'rule.asIn', text: 'as in' });
+      steps.push({ pause: 200 });
+      steps.push({ word: rowWord, on: () => setLitTarget('keyword') });
+===== END =====

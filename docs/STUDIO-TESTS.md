@@ -4,6 +4,17 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 89: Mr. Scott's learning card check (Studio f1bfa47 and ae16243, December 12, 2026)
+
+Mr. Scott listened to every rule line on the new learning card page (26 lines on f1bfa47): 15 OK, 11 Fix timing, 0 Redo audio. Claude measured the clips with `tools/rule-card-check/clip_check.py`. Headless testing cannot hear; the ranking uses his ears plus the numbers.
+
+1. **Sung vowel sounds (high confidence).** snd:a, snd:o, snd:a_e and snd:o_e stay on one pitch (0.5 to 1.3 semitones) for 0.44 to 0.60 s; snd:o is at 262 Hz against a speaking pitch of about 160 to 230 Hz. Spoken sounds in the game fall 5 to 10 semitones. They play in every sound-by-sound blend, so students hear a sung note as the letter's sound. Fix: S-180.
+2. **The full card runs together (high confidence).** SoundRuleModal plays line, 150 ms, sound, "as in", word, with no pause after the sound or "as in". Mr. Scott: more time needed between the end of the ea and ai lines and the sound. Fix: S-178 (700, 350, 200 ms).
+3. **Nine rule lines start or end cut off (high confidence).** wh, ck, blend, endblend, nk, ee, igh, oa, ou: 0.00 s of quiet before the speech, and wh, endblend, igh, oa, ou end with under 0.03 s after it (Mr. Scott on wh: "start is clipped and the end"). Fix: S-179, same text, quiet at both ends. The blend line also moves from a separate tts-cache file into the ui sprite.
+4. **Not checked by ear yet:** Siren Reef's five new rule lines (S-176). The page now shows them; au and kn_wr already measure 0.00 s lead. Mr. Scott checks them with the rest of Siren Reef.
+
+---
+
 ## Test 88: S-175 and S-176 synced; Siren Reef words and clips (Studio ae16243, December 12, 2026)
 
 One sync commit, ae16243 (S-175, S-176, and two music tracks banked by AI Studio, not wired in). Lint and build pass. Result: **both prompts passed.** One small fix (S-177).

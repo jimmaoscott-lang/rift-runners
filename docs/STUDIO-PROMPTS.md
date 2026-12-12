@@ -23,6 +23,135 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-180: Re-record four sung vowel sounds (short a, short o, long a, long o)
+
+Status: ready (run after S-179 is synced)
+Prewritten code: none needed (audio only)
+Goes with: Mr. Scott's learning card check, Dec 12 ("it sounds like the sound is being sung"); Claude's measurements on Studio ae16243 (SESSION-LOG, Dec 12)
+
+Why: these four sound clips are held on one flat note, so they sound sung. Each holds a single pitch for 0.44 to 0.60 seconds (under 1.3 semitones of movement; spoken vowels in the game fall 5 to 10). Short o sits at 262 Hz, far above the voice's speaking pitch (about 160 to 230 Hz). The sound tiles play these clips every time a student hears a word sound by sound, so a sung sound teaches a sound that is not in the word. A short vowel should also be short: a held short a starts to sound like a different vowel. Claude's call (reading instruction): short vowels clipped, about a quarter second; long vowels say the letter's name, spoken.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-180: re-record 4 sound clips in public/assets/audio/words/sprite.mp3. Audio only. Do only this task. S-178 and S-179 must already be built and synced.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section only), docs/SESSION-LOG.md.
+Leave alone: everything in src/, scripts/, every other word, choice, rune, order and sound clip (do not move or re-record them), the "es" Spanish audio, public/assets/audio/ui/, word lists and levels. Keep the same key names (snd:a, snd:o, snd:a_e, snd:o_e) and point them at the new takes; append the new takes to the end of the sprite so no other clip moves.
+
+The four clips today are held on one flat note, so they sound sung. Record each again in Leda's voice, American English, as one short SPOKEN sound: normal speaking pitch (the same pitch as her rule lines), the pitch falling a little at the end the way a spoken word does. Never held, never sung, nothing added before or after it (no "uh" after, no consonant).
+1. snd:a: short a, /æ/, the vowel in "at", "apple" and "map". Sound length 0.20 to 0.30 seconds.
+2. snd:o: short o, /ɑ/, the vowel in "on", "hot" and "top". Sound length 0.20 to 0.30 seconds. It must not sound like the o in "go" or the aw in "saw".
+3. snd:a_e: long a, /eɪ/, the name of the letter A, the vowel in "ape" and "cake". Sound length 0.35 to 0.50 seconds.
+4. snd:o_e: long o, /oʊ/, the name of the letter O, the vowel in "open" and "home". Sound length 0.35 to 0.50 seconds.
+
+If the voice holds or sings the bare sound, record the word "at", "on", "ape" or "oak" in a normal speaking voice and cut out only the vowel, ending before the consonant starts, with a 10 ms fade at each end. That is how the pure blend sounds were made.
+
+Clean them the same way as the other sound clips: the sound starts within 0.03 seconds and rises from quiet (never cut in the middle of the sound), 0.12 seconds of quiet after it ends, peak at -3 dB.
+
+Before packing, listen back to each take (or have the model write down what it hears and whether the pitch moves). If one is held, sung, too long or the wrong vowel, record it again. In your reply, say how you checked each one.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; the Sound Rule card; speech checking; Spanish clips; save data. The sprite file must stay under 15 MB.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-180: re-recorded snd:a, snd:o, snd:a_e and snd:o_e spoken, not sung (Mr. Scott's learning card check)" with the check:audio output.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows 0 problem clips.
+2. Sync now.
+3. Learning card check (Ctrl + Shift + R): press the play button on "a /ă/ at" and "o /ŏ/ on" (short vowel box), "a_e" in the silent e box, and "ow /ō/ snow". Each sound is spoken and short, with no sung note.
+4. In a World 1 battle, miss a word on purpose: the card's sound-by-sound blend sounds natural.
+
+CLAUDE TESTS AFTER:
+- `tools/rule-card-check/clip_check.py` on snd:a, snd:o, snd:a_e, snd:o_e: pitch span 3 semitones or more, median pitch 150 to 240 Hz, sound 0.20 to 0.30 s (short) and 0.35 to 0.50 s (long), no cut start or cut end, lead under 0.06 s.
+- Every other words manifest entry unchanged (same start and length); listening page and learning card page rebuilt; the four show under Changed only.
+
+---
+
+## S-179: Re-record nine rule lines that start or end cut off
+
+Status: ready (run after S-178)
+Prewritten code: none needed (audio only)
+Goes with: Mr. Scott's learning card check, Dec 12 (Fix timing on 11 lines; ea and ai are fixed by S-178's pauses); Claude's measurements on Studio ae16243
+
+Why: these nine rule lines start the instant the voice starts, or stop while the voice is still sounding, so the first or last sound is clipped (Mr. Scott: "start is clipped and the end" on wh). Measured: every one has 0.00 seconds of quiet before the speech, and wh, endblend, igh, oa and ou end with less than 0.03 seconds after it. A clipped first word ("Two", "When", "Right") is harder to follow for a student who is listening for the rule. The text stays exactly the same.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-179: re-record 9 rule lines in public/assets/audio/ui/sprite.mp3. Audio only. Do only this task. S-178 must already be built.
+
+Files to change: public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json ("en" section only), docs/SESSION-LOG.md.
+Leave alone: everything in src/ (keep every ruleAudioId as it is), scripts/, every other ui clip (do not move or re-record them), public/assets/audio/words/, public/assets/audio/tts-cache/, the "es" section, word lists and levels.
+
+Record each line again in Leda's voice, American English, warm and steady, with exactly this text (the key name stays the same; point it at the new take, appended to the end of the sprite so no other clip moves):
+1. rule.wh.v2: "Two letters, w and h, team up at the start of a word to make one sound."
+2. rule.ck.v2: "Right after a short vowel, c and k team up to make one sound."
+3. rule.blend.v2: "Two consonants slide smoothly together at the start, and you hear both sounds." (Today this one plays a separate file from tts-cache. Adding rule.blend.v2 to the ui manifest makes the game play the new take from the sprite. Leave the old tts-cache file where it is.)
+4. rule.endblend.v2: "Two consonants blend smoothly together at the end of a word, and you hear both sounds."
+5. rule.nk.v1: "At the end of a word, n and k make the ng sound and then a k. Say both."
+6. rule.ee.v1: "Two e letters together say long e, the name of the letter e, like in tree."
+7. rule.igh.v1: "When i, g and h sit together, they say long i, like in night. You do not hear the g or the h."
+8. rule.oa.v1: "When o and a sit together, they say long o, like in boat. You do not hear the a."
+9. rule.ou.v1: "When o and u sit together, they usually say ow, like in out."
+
+Cutting each clip:
+- 0.10 to 0.20 seconds of quiet before the first word. Never cut into the first sound.
+- 0.25 to 0.40 seconds of quiet after the last word. Never cut while the voice is still sounding.
+- No pause inside a line longer than 0.8 seconds. Peak at -3 dB.
+
+Before packing, listen back to each take (or have the model write down the words it hears). Every word must match the text above, with nothing added or left out. If not, record it again. In your reply, say how you checked each one.
+
+Must keep working: every Sound Rule card (full and short), Hear it again, the other rule lines, word and sound clips, speech checking, Spanish clips, save data.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-179: re-recorded nine rule lines with quiet at both ends (wh, ck, blend, endblend, nk, ee, igh, oa, ou); rule.blend.v2 now plays from the ui sprite."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now (S-178 and S-179 together).
+3. Learning card check (Ctrl + Shift + R): the nine boxes say "Re-recorded since you marked it". Press Play line on each: the first and last words are whole. The blend box no longer says "Plays a separate file".
+
+CLAUDE TESTS AFTER:
+- `tools/rule-card-check/clip_check.py` on the nine ids: lead 0.10 to 0.20 s, tail 0.25 to 0.40 s, no cut start or cut end, gap under 0.8 s.
+- Every other ui manifest entry unchanged; `src/` unchanged except S-178; learning card page rebuilt.
+
+---
+
+## S-178: Longer pauses inside the full learning card
+
+Status: ready (can run now; it does not depend on S-177)
+Prewritten code: yes (studio-code/S-178)
+Goes with: Mr. Scott's learning card check, Dec 12 (ea and ai: "more time is needed" between the end of the rule line and the sound; the sound, "as in" and the key word run together)
+
+Why: the full Sound Rule card plays the rule line, waits 0.15 seconds, then the sound, "as in" and the key word with no pause between them. The last word of the rule line ("...hear the a.") runs into the sound, and "/ā/ as in rain" runs together, so a student cannot tell where the sound ends. New pauses: 0.7 seconds after the rule line, 0.35 after the sound, 0.2 after "as in".
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-178: add pauses inside the full Sound Rule card. Code only, one small edit. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-178 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. SoundRuleModal.tsx.edits.txt has one FIND and REPLACE block; the FIND appears once. Do not retype or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+
+File to change: src/components/SoundRuleModal.tsx (1 edit, inside playSequence). Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: every other file, the card's look and layout, the short card, the sound-by-sound blend, all audio files, speech checking, Spanish supports, save data.
+
+1. Apply the edit.
+2. In BUILD.md section 4 C add: "Full Sound Rule card pauses (S-178, Mr. Scott's learning card check): 700 ms after the rule line, 350 ms after the sound, 200 ms after 'as in', then the key word."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-178: pauses inside the full Sound Rule card (700, 350, 200 ms), from studio-code/S-178."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In a World 4 Saltglass Shore battle, miss an ai word (rain, paint) on purpose: the card says the rule line, a clear pause, "ā", a short pause, "as in", "rain". Nothing runs together. Got it still closes the card.
+3. Sync comes after S-179.
+
+CLAUDE TESTS AFTER:
+- src/components/SoundRuleModal.tsx equals studio-code/S-178 applied to ae16243; no other src file changed.
+- `tools/rule-card-check/build.py` reads pauses 700, 350, 200 and the learning card page plays with them.
+
+---
+
 ## S-177: Siren Reef: split the nt and nch tiles so every tile plays a recorded sound
 
 Status: ready

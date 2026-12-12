@@ -851,3 +851,11 @@ Full table and scratch results: `docs/LAB-READING-EXTRAS.md`.
 - **ou says /ow/** (out, cloud) in every pool word. ou words that say other sounds (soup, touch, could) stay out until later worlds or are heart words.
 - **Speech:** igh, oa and ow (snow) want the long vowel from the pattern, the same as the Saltglass Shore teams. ou and ow (cow) want /ow/; stage 2 checks the saved mic tries and Azure's guesses for /ow/ before writing that rule.
 - **Battle orders** call the Mirror Crab "the glass beast" (crab fails the school-word check) and the Deep Lurker "the big beast" or "the big one" (lurk has ur, taught in World 5). Bank of 48 in `docs/W4-L2-ORDERS.md`, 0 flags.
+
+## 20. Sound clips and the learning card (decided December 12, 2026, Claude; prompts S-178 to S-180)
+
+From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's measurements on Studio ae16243.
+- **Single sounds are spoken, never sung.** A sound clip (`snd:`) is one short spoken sound at the voice's normal speaking pitch, falling a little at the end like a spoken word. A clip held on one flat note sounds sung and teaches a sound that is not in the word (snd:a, snd:o, snd:a_e and snd:o_e held one pitch for 0.44 to 0.60 s).
+- **Short vowels are clipped:** 0.20 to 0.30 s of sound. Long vowels say the letter's name: 0.35 to 0.50 s. If the voice holds or sings a bare sound, the vowel is cut from a spoken carrier word (at, on, ape, oak).
+- **Rule lines have quiet at both ends:** 0.10 to 0.20 s before the first word and 0.25 to 0.40 s after the last, never cut into a sound, no pause inside longer than 0.8 s.
+- **The full card breathes:** 700 ms after the rule line, 350 ms after the sound, 200 ms after "as in", then the key word. The parts must not run together; a student needs to hear where the sound ends before "as in".

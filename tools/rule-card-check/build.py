@@ -52,6 +52,21 @@ def cache_file(audio_id):
     return None
 
 
+def card_pauses():
+    """Pauses (ms) the game puts after the rule line, after the sound and after "as in" (SoundRuleModal.tsx, full card)."""
+    a = modal.index("if (fullRule) {")
+    block = modal[a:modal.index("soundTiles.forEach", a)]
+    steps = re.findall(r"steps\.push\(\{\s*(id: rule\.ruleAudioId|snd:|id: 'rule\.asIn'|word:|pause: (\d+))", block)
+    kinds = ["line" if k.startswith("id: rule") else "snd" if k == "snd:" else "asIn" if "asIn" in k else "word" if k == "word:" else int(n)
+             for k, n in steps]
+    assert [k for k in kinds if not isinstance(k, int)] == ["line", "snd", "asIn", "word"], kinds
+    out = {"line": 0, "snd": 0, "asIn": 0}
+    for i, k in enumerate(kinds):
+        if isinstance(k, int) and isinstance(kinds[i - 1], str) and kinds[i - 1] in out:
+            out[kinds[i - 1]] = k
+    return [out["line"], out["snd"], out["asIn"]]
+
+
 rules = dump["rules"]
 tips = dump["tips"]
 seen_in = {}  # rule key -> [(level id, level name, world id, world name, spanish tip keys)]
@@ -115,6 +130,7 @@ baseline = {c["audioId"]: round(ui[c["audioId"]][1], 3) for c in cards if c["aud
 page = open(os.path.join(here, "page.html"), encoding="utf-8").read()
 data = ("const CARDS=" + json.dumps(cards, ensure_ascii=False) + ";\n"
         "const BASELINE=" + json.dumps(baseline, separators=(",", ":")) + ";\n"
+        "const PAUSES=" + json.dumps(card_pauses()) + ";\n"
         "const BUILT=" + json.dumps(f"{datetime.date.today():%B} {datetime.date.today().day}, {datetime.date.today().year}, Studio build {commit}") + ";\n")
 assert page.count("/*DATA*/") == 1
 open(os.path.join(root, "learning-card-check.html"), "w", encoding="utf-8").write(page.replace("/*DATA*/", data))
@@ -123,3 +139,4 @@ shown = [c for c in cards if c["world"]]
 print(f"{len(cards)} recorded rule lines ({len(shown)} shown in built levels) covering {len(rules)} rule cards; Studio {commit}")
 print("no clip in the sound pack:", [(c["audioId"], c["cache"]) for c in cards if c["audioId"] not in ui])
 print("cards a word needs but the game has no rule for:", missing_rule)
+print("card pauses after line, sound, as in (ms):", card_pauses())
