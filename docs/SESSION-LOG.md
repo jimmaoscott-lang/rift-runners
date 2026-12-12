@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: S-192 on hold; Fable difficulty review written
+
+Sonnet. Mr. Scott and his son played Furnace Core and Mistveil Gorge on Expert at today's health on the new ground and both felt right (several attempts). The Lab calls Furnace Core Expert unwinnable at that health, so S-192 would make it easier than approved. Claude agreed the robot may read levels too hard and that cutting health to match it would leave the rest of the build too easy. S-192 marked on hold in STUDIO-PROMPTS, STATUS and CHECKLIST. Wrote docs/FABLE-DIFFICULTY.md: the problem, the data files, five questions, and the one file Fable delivers (docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md). Nothing in the Studio changed.
+
+---
+
 ## December 12, 2026: Lab after side and S-192 (health)
 
 Sonnet. Studio read at db7252d (S-191 and S-188B synced); Studio repo only read.

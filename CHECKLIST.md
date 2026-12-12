@@ -232,7 +232,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
       - [x] Mr. Scott: run S-191, sync (done Dec 12, Studio f293026; Claude's Test 94 passed)
       - [ ] Mr. Scott: tap around the five spots from Dec 12 on the live site
       - [x] Claude (Sonnet, Dec 12): reran the Lab after side on Studio db7252d (76 cells, tools/placement/retune/retune_db7252d.jsonl); wrote S-192 (studio-code/S-192: 16 health lines, 39 of 76 cells move). W4-L2 decided: keep the water closed, cut health (Easy 0.25 to 0.114, Normal 0.33 to 0.218)
-      - [ ] Mr. Scott: run S-192, sync; play The Furnace Core on Normal and The Mirror Shoals on Easy when convenient
+      - [ ] **S-192 ON HOLD (Dec 12):** Mr. Scott's Expert play of Furnace Core and Mistveil Gorge felt right at today's health, but the Lab says Furnace Core is unwinnable. Fable session (docs/FABLE-DIFFICULTY.md) analyzes the runs and proposes a way to set difficulty; Claude then decides what ships
+      - [ ] Mr. Scott: start the Fable session (starting message in the session log)
       - [ ] Later (World 2 revisit): retrace W2-L5's road so it stops crossing the rune pads (Test 92 problem 3)
     - [ ] Claude (stage 2, World, after the placement fix): W4-L4 map prompt (trace both roads; open sea no-build), Poison Fog, Barnacle Brute, Jelly Drifter, Mist Stalkers in the waves, draft waves and health (prewritten); after the S-188 sync
     - [ ] W4-L5 brief: use the Dec 12 ideas (docs/ARSENAL.md, "Decided for W4-L5 on"): first map with the Anchor near the middle and roads from two sides; Eel Strike leaps Golems and Spike Pits. Later: Net Boat at W4-L6, pond-bridge crossings where a map has water, radiation beam at W7-L3. Anchor healer dropped

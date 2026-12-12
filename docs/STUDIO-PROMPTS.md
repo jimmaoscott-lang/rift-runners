@@ -66,7 +66,7 @@ CLAUDE TESTS AFTER:
 
 ## S-192: Health on the final tower ground (16 lines, 39 of the 76 tuned cells)
 
-Status: ready
+Status: ON HOLD (Dec 12). Do not run. Mr. Scott and his son played Furnace Core and Mistveil Gorge on Expert at today's health and both felt right, while the Lab robot called Furnace Core impossible on the new ground. The robot may read some levels too hard, so S-192 would make the game easier than wanted. A Fable session (docs/FABLE-DIFFICULTY.md) analyzes the runs first.
 Prewritten code: yes (studio-code/S-192)
 Goes with: Test 94 problem 2; docs/PLACEMENT-FIX-PLAN.md. Sync after it. Play check afterward (see Done when).
 
