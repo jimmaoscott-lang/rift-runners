@@ -11,6 +11,7 @@ Updated December 12, 2026 (W4-L3 stage 4): S-175 to S-181 passed (Tests 88 and 9
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 12 (stage 4 closed): Mr. Scott's listening check of Siren Reef: no wrong sounds marked. Next is the World sitting.
 - Dec 12 (Test 90): S-177 to S-181 passed on Studio 54f782c. Code equals studio-code byte for byte; nine rule lines have quiet at both ends and no cut edges; the four vowel sounds are spoken (pitch falls 5 to 11 semitones), old audio unchanged; the silent k and w card shows kn /n/ knot and wr /r/ wrap. Learning card page and listening page rebuilt; page test ALL PASS. Nothing to fix. Mr. Scott re-checks the changed boxes by hand.
 - Dec 12 (S-180): AI Studio got stuck twice recording and appending the four vowel sounds; stopped, nothing synced. Claude cut spoken candidates from words the game already says (at, odd, on, aim, ate, own, oat) and built `vowel-sound-pick.html` (on the test links page). Mr. Scott picks; then a short S-180 adds the four files with no recording. S-181 can run now.
 - Dec 12: S-177 to S-179 synced (Studio f3daa41); S-180 running. Mr. Scott found the silent k and w card says "as in knot" for every word, after a computer-voice sound. S-181 (prewritten) gives kn words "/n/, as in knot" and wr words "/r/, as in wrap".
@@ -33,6 +34,6 @@ Updated December 12, 2026 (W4-L3 stage 4): S-175 to S-181 passed (Tests 88 and 9
 ## Do next
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott:** on the learning card page (Ctrl + Shift + R) re-check the boxes that say "Re-recorded since you marked it", and try a short a or o miss in a battle.
-2. **Mr. Scott (stage 4):** listening check of Siren Reef: open the listening page, tick Changed only, Play changed, mark Wrong, Copy my list, paste it to Claude.
+2. Stage 4 done: Mr. Scott's listening check of Siren Reef (Dec 12) marked no wrong sounds.
 3. **Claude (Opus):** the World sitting for Siren Reef (map trace, Tide Mortar, Siren heal, Tide Runner, waves) and the W4-L3 art list; S-177 goes in that batch. Also on the to-do: the music prompt (the two tracks are now in the Studio).
 4. **Mr. Scott, when convenient:** listen to the Saltglass Shore section of the listening page. Send the Spanish teacher the Spanish review link.

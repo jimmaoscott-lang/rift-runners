@@ -209,7 +209,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude (Opus, stage 2, Dec 12): Words sitting prewritten on Studio f1bfa47: S-175 (studio-code/S-175) and S-176 (studio-code/S-176 plus clips). docs/word-ipa.json now has the 409 World 4 clips of W4-L1 and W4-L2
     - [ ] Mr. Scott (stage 3, Words): run S-175 (done Dec 12), then S-176 (running Dec 12), sync
     - [x] Claude: S-175 and S-176 tested (Test 88, Studio ae16243): all passed; 233 Siren Reef keys added to docs/word-ipa.json; listening page and learning card page rebuilt
-    - [ ] Mr. Scott (stage 4): listening check of Siren Reef (Changed only, Play changed, Copy my list)
+    - [x] Mr. Scott (stage 4): listening check of Siren Reef done Dec 12, no wrong sounds marked
     - [x] S-177 (tested, Test 90): split nt and nch tiles in point, joint, haunt, taunt, launch; run with the World batch
     - [ ] Claude (stage 2, World): map trace, Tide Mortar, Siren heal, Tide Runner, waves and draft health prompts, and the W4-L3 art list (docs/ART-LIST-W4.md)
     - [ ] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11)
