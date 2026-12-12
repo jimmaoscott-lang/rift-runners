@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 12, 2026: tower placement fix planned
+
+No Studio change; Studio read at 6bd9bff. Opus.
+- Mr. Scott's screenshot (W4-L4 Words build on the Siren Reef stand-in): Tide Runners too big; a tower on the trail. He added that several levels let towers sit on rocks, water and outside the map.
+- Causes from the code: 36 px trail gap, pixel color check only for W1 water, W2 lava, W3 sky (none for rocks or World 4), and the Lab skips the pixel check. Plan and time estimate in docs/PLACEMENT-FIX-PLAN.md; decided to run it after the S-188 sync and before the W4-L4 World prompts. Checklist, STATUS and the AI Studio decisions updated.
+
+---
+
 ## December 12, 2026: new ideas for W4-L5 on (map types, jumper, Net Boat, radiation beam)
 
 No Studio change; docs only. Opus. Waited for the W4-L4 session to finish before writing.

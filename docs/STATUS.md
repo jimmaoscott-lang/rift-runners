@@ -32,7 +32,7 @@ Updated December 12, 2026 (W4-L4 stage 2, Words): Siren Reef is done. Barnacle W
 ## Do next
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott (stage 3, Words sitting):** run S-186, S-187, S-188 in AI Studio, then sync. Check each "Done when" list. In spare AI Studio time, bank the four W4-L4 art pieces (docs/ART-LIST-W4.md, Level 4).
-2. **Claude, after the sync:** check S-186 to S-188, rebuild the listening page; then Mr. Scott's listening check (stage 4); then the W4-L4 World prompts.
+2. **Claude, after the sync:** check S-186 to S-188, rebuild the listening page; then the tower placement fix (docs/PLACEMENT-FIX-PLAN.md: audit all 20 maps, prewrite, prompts) while Mr. Scott does the listening check (stage 4); then the W4-L4 World prompts on the fixed code.
 3. **Mr. Scott, later:** at the Barnacle Wreck play check, try the Golem trap on Expert.
 4. **Mr. Scott, optional, spare AI Studio time:** bank the Siren Reef repaint (docs/ART-LIST-W4.md, W4-L3-A2), run S-185, sync.
 5. **Mr. Scott, when convenient:** on the learning card page (Ctrl + Shift + R) re-check the boxes that say "Re-recorded since you marked it"; listen to the Saltglass Shore section of the listening page; send the Spanish teacher the Spanish review link. Also on the to-do: the music prompt (the two tracks are in the Studio).
