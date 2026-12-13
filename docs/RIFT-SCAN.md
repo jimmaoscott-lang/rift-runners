@@ -98,6 +98,15 @@ What made Zed go up step by step? The rock was slick. He had a nap. The drone wa
 
 83 of the 95 words already have a clip. 12 need one in Leda's voice before S-220: did, drone, he, hung, mine, no, raft, sent, shaft, she, slid, were. (Names: Kit, Max, Dan and Zed already have clips.)
 
+## Screen rules (Claude, Dec 13, S-219 and S-220)
+
+- While a scan is due, no level or Basic Training starts. The scan has no close button for students; closing the game starts it over next time.
+- No right or wrong is shown during the scan, only "Got it." after each answer. No sound checks, rule cards or second tries (they would teach during a test).
+- A word read aloud that the checker cannot score (made-up words Chrome cannot check, `noSpeak` words such as baf and freng) uses the three tap sounds for that word.
+- "I did not catch that" (nothing heard) is not a try.
+- Teacher Mode: start a scan on the device, skip the scan that is due (no record), or end a scan with no record.
+- Code and data: `studio-code/S-219/riftScan.ts`.
+
 ## Limits (said in the hub and the teacher guide)
 
 - Tap-path students get no words-per-minute number.

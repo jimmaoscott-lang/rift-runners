@@ -4,6 +4,30 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 104: S-216 to S-218 synced, teacher report batch 1 (Studio f879013, December 13, 2026, Opus)
+
+Two Studio commits on top of f69237a: 454297f (S-216) and f879013 (S-217 and S-218, 10 files). Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic, reach the speech worker or reach script.google.com.
+
+| Check | Result |
+|---|---|
+| Code (S-217) | teacherReport.ts equals studio-code byte for byte. All 15 S-217 edits are in place in App.tsx, RuneForgePanel.tsx and RiftSealScreen.tsx (AI Studio merged the App.tsx import into one block; same code). BUILD.md has the teacher report decision line. |
+| Unit | `s217.test.mts` 50 of 50 on the synced code. |
+| Browser, S-217 | `s217_browser.py` at both sizes: a forced W2-L1 battle end posts one level record with the code to a faked script, the queue empties, the sent log has it. Only console error: the speech health check (Claude's computer cannot reach the worker). |
+| Code (S-216) | shop.ts and skins.ts unchanged. Trying calls onChangeTeacherTried and never saveShop; null now means Standard in both the shop and the battle; buying is never offered while trying. |
+| Browser, S-216 and S-218 (new `tools/studio-tests/s216_218.py`) | 44 of 44 at 1366 x 768 and 1093 x 614. Card after the Spanish question (Yes or No); one text box (autocomplete off, spellcheck off, capitals, 9 characters, "Code"); Spanish captions only with Spanish on; wrong code message in English and Spanish; skip closes it and it never returns; a right code ("rr-bcrh" typed) shows "Code saved: RR-BCRH" and closes in 2 s; no card in battle; one record waiting after a battle; My report row only with a code; Copy my report text starts "Rift Runners report for"; Teacher report only in Teacher Mode with all five status lines; bad test address message; Send now to a faked script "Sent 1. Waiting 0."; remove asks first. S-216: trying Rift Shadow then Standard never changes the saved shop; battle shows Rift Shadow, then Standard; after Teacher Mode ends the shop shows Glacier In use and battle loads the Glacier picture. |
+| Shop regression | `s214_215_shop.py` 37 of 37 at both sizes (the script now marks the code question answered, since the new card covers the title on a fresh device). |
+| Voice lines | report.codeAsk, report.codeWrong and report.copied are new keys at the end of the UI sprite (2.3, 4.9 and 3.7 s, peaks -2 dB). All 140 older UI clips are unmoved and decode the same. Whether they are Leda's voice needs an ear. |
+
+**Ranked problems:**
+1. Rank 4 (note): the three new voice lines could not be heard here. Mr. Scott listens once (step below).
+2. Rank 3 (carried from Test 103): Golem trap and Frost-ambush checks with Lenses; Easy near 73% in the Lab on W4-L5; golden sets W2-L2 to W4-L3 out of date; the 114 W4-L5 clips have no listening check.
+
+Mr. Scott checks by hand: on the Runner code card, the speaker reads "Type the code your teacher gave you." in the same voice as the other lines.
+
+Next batch: S-219 (Rift Scan logic, prewritten, 65 of 65; plus 12 word clips), S-220 (Rift Scan screen and 10 voice lines), S-221 (his work Sheet address, prewritten, 10 of 10).
+
+---
+
 ## Test 103: S-213 to S-215 synced, the skin shop (Studio f69237a, December 13, 2026, Opus)
 
 One Studio commit on top of 34ea773 (13 files). Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or reach the speech worker.

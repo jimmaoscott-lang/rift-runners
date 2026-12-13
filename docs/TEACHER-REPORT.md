@@ -107,7 +107,7 @@ Class board (last played, minutes this week, level, flags for 7 days idle or stu
 
 1. Done (Opus, Dec 13): the record format (above), the Rift Scan design and text (`docs/RIFT-SCAN.md`), the Sheet script, the Sheet check page, and the first batch: S-217 (the report logic, prewritten) and S-218 (the code question and the report settings).
 2. Mr. Scott, before or beside the batch: set up a test Sheet on the Hayden account and send a test record from `sheet-check.html` (`docs/TEACHER-SHEET-SETUP.md`). Then the same on the work account, including the check from a device with no district sign-in. That answers the "Anyone" question.
-3. Next batch: S-219 (Rift Scan logic and data, prewritten), S-220 (the Rift Scan screen and its 12 clips), S-221 (Mr. Scott's Sheet address in the game).
+3. Next batch (written Dec 13, Test 104): S-219 (Rift Scan logic and data, prewritten, plus its 12 word clips), S-220 (the Rift Scan screen and 10 voice lines), S-221 (Mr. Scott's work Sheet address in the game, prewritten). Claude's calls in this batch: while a scan is due no level starts; no right or wrong shown during the scan; a teacher can start, skip or end a scan in Teacher Mode.
 4. Students do not start until the code entry, sending and Rift Scan are in, or their baseline is lost.
 5. Hub tabs, designed with Mr. Scott once real rows arrive.
 

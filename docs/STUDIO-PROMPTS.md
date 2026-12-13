@@ -23,13 +23,155 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Teacher report batch 2: S-219, S-220, S-221 (run in this order; each says Sync now)
+
+Goes with: `docs/TEACHER-REPORT.md` build order step 3 and `docs/RIFT-SCAN.md`. After this batch the game asks for a code, gives the Rift Scan baseline, and sends records to Mr. Scott's work Sheet. Students start only after Claude tests this batch.
+
+## S-219: The Rift Scan logic and its 12 new word clips
+
+Status: ready
+Prewritten code: yes (studio-code/S-219)
+Goes with: Teacher report build order step 3. Run first. Sync now (new audio).
+
+Why: the scan's words, stories, questions, stop rules and "when is a scan due" are reading-instruction rules, so Claude wrote and tested them. Students see no change yet.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-219: the Rift Scan logic and its 12 new word clips. Do only this task. No screens in this task.
+
+Part A, code (copy exactly). Read studio-code/S-219/README.md in the director's repo (jimmaoscott-lang/rift-runners). The code was tested on Studio f879013.
+1. Copy studio-code/S-219/riftScan.ts whole to src/lib/riftScan.ts. Change no other code file.
+2. Add this to the "Mr. Scott's decisions" section of BUILD.md:
+   "Dec 13, 2026, Rift Scan: a student with a code takes the Rift Scan (12 word groups and three short stories) before the first level, and again after the first win of each boss level. It is the teacher's baseline. Words, stories, questions and rules live in src/lib/riftScan.ts; change them only through Claude. No timer on screen, no score shown to the student, tap path always available."
+
+Part B, clips (yours). Record these 12 word clips in Leda's voice, American English, like every other word clip (BUILD.md section 5): did, drone, he, hung, mine, no, raft, sent, shaft, she, slid, were. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Append them to the end of public/assets/audio/words/sprite.mp3 and add their keys to its manifest. Do not move or re-record any existing clip. Record each clip once.
+
+Leave alone: src/lib/teacherReport.ts, src/lib/metrics.ts, speech checking, words, Spanish supports, the battle, the Balance Lab, the shop, every screen.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-219: Rift Scan logic copied from studio-code/S-219 (words, stories, questions, stop rules, when a scan is due); 12 word clips."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. The game opens and plays a level the same as before (no scan screen yet).
+
+CLAUDE TESTS AFTER:
+riftScan.ts equals the folder byte for byte; s219.test.mts 65 of 65 on the synced build (it also checks every scan word has a clip); the 12 clips are new keys at the end of the word sprite, no older clip moved, each clip passes the Studio's audio check; listening page rebuilt so Mr. Scott can hear the 12.
+
+---
+
+## S-220: The Rift Scan screen
+
+Status: ready
+Prewritten code: no (screen; every rule and line is in src/lib/riftScan.ts from S-219)
+Goes with: Teacher report build order step 3. Run after S-219. Sync now (new voice lines).
+
+Why: the baseline must be read before the first level, or it is lost. The screen only shows and calls; src/lib/riftScan.ts does all scoring.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-220: the Rift Scan screen. Do only this task. The look is yours; the words and rules below are exact. Use src/lib/riftScan.ts and do not change it. Every line the student sees comes from SCAN_TEXT in that file.
+
+1. When it shows. On the title screen, after the Spanish help question and the Runner code card are both closed, call scanDue(progress.levelDifficultyStars). If it returns a reason, show the Rift Scan full screen, the same calm style as the Runner code card. Check again every time the title screen shows (after a battle, after Settings closes, after a code is saved). It never shows during a battle. While it is due, the student cannot start a level or Basic Training: the scan covers the title screen and has no close button or Escape. A student who closes the game mid-scan starts the scan over next time (nothing mid-scan is saved).
+
+2. New component src/components/RiftScanScreen.tsx. Keep a ScanState with createScan(reason) and move it only with the riftScan.ts functions.
+   - Intro: SCAN_TEXT.title, then SCAN_TEXT.intro (reason "start") or SCAN_TEXT.introAgain (any other reason), and button SCAN_TEXT.start. Spanish captions on: introEs or introAgainEs under the English.
+   - A quiet progress bar from scanProgress(state). No numbers, no score, no timer anywhere on this screen.
+
+3. Word check (phase "words"). Heading SCAN_TEXT.wordsHeading. Show currentWord(state).entry.w large in Lexend (same size as the Forge word), with a speaker button that plays sound.speakWord(word) and calls markHeard(state). Under it, SCAN_TEXT.madeUpNote (Spanish: madeUpNoteEs).
+   - Mic path, when speech.usable() and not speech.isTapOnly() and speech.canCheck(entry): line SCAN_TEXT.wordsLineSay and a mic button, like the Forge's. Call speech.listen({ ...entry, pattern: word.pattern }) with no taughtPatterns. Then listenOutcome(result.outcome):
+     right or wrong: answerWord(state, { right: outcome === 'right', how: 'said', checker: result.engine }).
+     again: show SCAN_TEXT.again and let the student try again (nothing counted).
+     tap: show the tap path for this word.
+   - Tap path (otherwise): line SCAN_TEXT.wordsLineTap and three sound buttons from wordChoices(word), styled like the Forge's Sound 1, Sound 2, Sound 3 (each plays its word with sound.speakWord when tapped and selects it). Button SCAN_TEXT.next sends answerWord(state, { right: picked === entry.w, how: 'tap', checker: 'tap', picked }).
+   - After every answer show SCAN_TEXT.gotIt for about 0.8 seconds, then the next word. Never show right or wrong, never a sound check, rule card or second try.
+
+4. Stories (phase "read"). Heading SCAN_TEXT.storyHeading. currentPassage(state).sentences.
+   - Aloud, when canReadSealAloud() (src/lib/sealReading.ts) is true: line SCAN_TEXT.storyLineSay. Read it like the Rift Seal screen does: startSealRead(sentences, callbacks), one sentence lit at a time, a Next button calls reader.next(). Every word can be tapped to hear it. On onDone with ok true: passageRead(state, { mode: 'aloud', right: result.wordsRight, total: result.wordsTotal, wcpm: result.wcpm }). On ok false (any reason but "stopped"): show SCAN_TEXT.micFailed and switch this story to the tap path.
+   - Tap path: line SCAN_TEXT.storyLineTap. Show the whole story, every word tappable to hear. Button SCAN_TEXT.done calls passageRead(state, { mode: 'tap' }).
+   - Never show words right, percent or words a minute.
+
+5. Questions (phase "questions"). Heading SCAN_TEXT.questionHeading. The story is hidden. Show currentQuestion(state).q with every word tappable to hear and a speaker that reads the whole question, and three answer buttons from questionChoices(question), each with a speaker. Tap an answer to select it, then SCAN_TEXT.next calls answerQuestion(state, picked). Show SCAN_TEXT.gotIt as above.
+
+6. Done (phase "done"). As soon as the phase is "done", call finishRiftScan(state, progress.levelDifficultyStars) once (before any button press, so the record is kept even if the tab closes). Show SCAN_TEXT.doneTitle and SCAN_TEXT.doneLine (Spanish: doneLineEs) and a "Continue" button that returns to the title screen.
+
+7. Teacher Mode. In the Rift Scan screen, Teacher Mode only: a small "End scan (teacher)" button that closes it with no record. In Settings, Teacher report section (S-218), when a student code is saved, add:
+   - "Rift Scan due: <reason, or No>" (scanDue) and "Scans on this device: <loadReportStore().scans>".
+   - "Start a Rift Scan" calls requestTeacherScan(); the scan shows when Settings closes on the title screen.
+   - "Skip the scan that is due" asks "Skip the scan on this device? No record is made." then calls skipDueScan(progress.levelDifficultyStars).
+
+8. Voice lines. Each instruction line has a speaker (sound.speakUI). Record these in Leda's voice like the other UI lines, exact text from SCAN_TEXT: scan.intro (intro), scan.introAgain (introAgain), scan.wordsSay (wordsLineSay), scan.wordsTap (wordsLineTap), scan.madeUp (madeUpNote), scan.storySay (storyLineSay), scan.storyTap (storyLineTap), scan.again (again), scan.micFailed (micFailed), scan.doneLine (doneLine). Append to the end of public/assets/audio/ui/sprite.mp3; do not move any existing clip.
+
+Files: src/App.tsx (when the scan shows), new src/components/RiftScanScreen.tsx, src/components/SettingsModal.tsx (Teacher report rows), the UI voice line list and audio.
+Leave alone: src/lib/riftScan.ts, src/lib/teacherReport.ts, src/lib/sealReading.ts, src/lib/speech.ts, src/lib/metrics.ts, words, Spanish supports, the Runner code card, the S-129 Spanish question, the battle, the Balance Lab, the shop, save data.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-220: Rift Scan screen (word check, stories, questions, done) and Teacher report scan rows; 10 voice lines."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. In a Chrome guest window, open the game, answer the Spanish question, type a test code (`RR-BCRH`) and Save code. The Rift Scan shows: "Calibrating your rift gear". No level can start.
+3. Press Start. Tap through a few words. You never see right or wrong, a score or a timer. The speaker on a word plays it.
+4. Miss on purpose (pick a wrong sound) for 8 words in a row: the word check stops and the first story shows.
+5. Read the story to yourself (or aloud with the mic), answer its two questions, and finish. "Gear calibrated" shows, then Continue goes to the title and levels open.
+6. Settings, Teacher Mode, Teacher report: "Rift Scan due: No" and "Scans on this device: 1". Press "Start a Rift Scan", close Settings: the scan shows again. Turn Teacher Mode on and press "End scan (teacher)" to leave it.
+
+CLAUDE TESTS AFTER:
+both sizes: the order (Spanish question, code card, scan); no level while due; mic path and tap path (faked speech results); heard first; the stop rules; aloud story with a faked Seal reader result and a mic failure switching to tap; questions hidden story; finishRiftScan called once at done and the record queued; no numbers on screen; re-scan after a forced boss win; teacher Start, Skip and End; Spanish captions; the 10 voice lines recorded (not the computer voice); no console errors.
+
+---
+
+## S-221: Mr. Scott's Sheet address in the game
+
+Status: ready
+Prewritten code: yes (studio-code/S-221, one line)
+Goes with: Teacher report build order step 3. Run after S-220. Sync now.
+
+Why: records wait on the device until the game knows where to send them. Mr. Scott's work Sheet ("Rift Runners Teacher Data", access Anyone) took test records from an incognito window on Dec 13.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-221: Mr. Scott's Sheet address in the game. Do only this task.
+
+Read studio-code/S-221/README.md in the director's repo (jimmaoscott-lang/rift-runners). In src/lib/teacherReport.ts, make the one FIND and REPLACE it gives (the RR line in TEACHERS). If the FIND text is not in the file exactly once, stop and tell Mr. Scott. Change nothing else in that file.
+
+Add this to the "Mr. Scott's decisions" section of BUILD.md:
+"Dec 13, 2026, teacher Sheet: teacher tag RR sends records to Mr. Scott's work Sheet, Rift Runners Teacher Data (the address in TEACHERS in src/lib/teacherReport.ts). The address is public on purpose: it can only add rows, and codes not on the Sheet's Roster go to its Holding tab. Change it only through Claude."
+
+Leave alone: everything else.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-221: RR records go to Mr. Scott's work Sheet (studio-code/S-221)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. In your work Sheet, menu Rift Runners, Make 5 student codes. Copy one code from the Roster tab.
+3. Wait about 3 minutes for the site to update. In a Chrome guest window, open the game, answer the Spanish question, type that code and Save code.
+4. Do the Rift Scan by tapping (it can stop early; that is fine). In about a minute, the Sheet's Scans tab has a row with that code and "Baseline".
+5. Play one level to the end. In about a minute, the Levels tab has a row with that code. Teacher Mode, Teacher report says "Sending to: Teacher Sheet" and "Waiting to send: 0".
+6. If a row is missing, tell Claude what Teacher report says under "Last problem".
+
+CLAUDE TESTS AFTER:
+the address equals studio-code/S-221 and nothing else in teacherReport.ts changed; s221.test.mts 10 of 10; s217.test.mts 49 of 50 (the expected no-address case); browser: a record posts to that exact address (faked answer).
+
+---
+
 ## Teacher report batch 1: S-216, S-217, S-218 (run in this order, sync once after S-218)
 
 Mr. Scott (Dec 13): build the teacher report now; codes only, records to his own Sheet. Plan: `docs/TEACHER-REPORT.md`. S-216 (the small skin fix below) goes first in the same sitting. Before or beside this batch, set up a test Sheet and run the Sheet check (`docs/TEACHER-SHEET-SETUP.md`); the batch works without it (records wait on the device until a Sheet address is set).
 
 ## S-217: Teacher report logic (student code, records, queue, sender)
 
-Status: ready
+Status: tested (Test 104, Dec 13)
 Prewritten code: yes (studio-code/S-217)
 Goes with: CHECKLIST "Teacher report", build order step 1. Run first.
 
@@ -67,7 +209,7 @@ teacherReport.ts matches the folder byte for byte; the edits are in place (diff 
 
 ## S-218: The runner code question and the report settings
 
-Status: ready
+Status: tested (Test 104, Dec 13)
 Prewritten code: no (screens; the rules are in src/lib/teacherReport.ts from S-217)
 Goes with: CHECKLIST "Teacher report", build order step 1. Run after S-217. Sync now (new voice lines).
 
@@ -122,7 +264,7 @@ both sizes: the card's order after the Spanish question, wrong and right codes, 
 
 ## S-216: Try any skin never changes the student's saved skins
 
-Status: ready
+Status: tested (Test 104, Dec 13)
 Prewritten code: no (small screen change; the rules in src/lib/shop.ts stay)
 Goes with: Test 103 problem 1. Small; run it in the next sitting and sync with that batch.
 

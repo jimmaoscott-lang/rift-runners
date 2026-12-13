@@ -43,6 +43,7 @@ async def new_ctx(b, progress, shop):
     localStorage.setItem('{KEY}', {json.dumps(json.dumps(progress))});
     localStorage.setItem('{KEY}_runes_speak_v2','1');
     localStorage.setItem('{SHOP}', {json.dumps(json.dumps(shop))});
+    if (!localStorage.getItem('rift_runners_report_v1')) localStorage.setItem('rift_runners_report_v1', '{{"asked":true}}');
     localStorage.setItem('__seeded','1'); }}""")
   pg = await ctx.new_page(); pg._errs = []
   pg.on("console", lambda m: pg._errs.append(m.text) if m.type == "error" and not re.search(r"speech|worker|Failed to load resource", m.text, re.I) else None)

@@ -28,8 +28,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - [x] Mr. Scott (Dec 12): the six starter tower skins are banked in the Studio (f1bfa47, src/assets/images/skin_*). Not wired in; they wait for the shop prompts
   - [x] Prompts after World 4 is complete: S-213 (prewritten logic), S-214 (shop screen), S-215 (skins in battle, cog line, banner) written Dec 13; AI Studio designs the look (Mr. Scott)
   - [x] S-213 to S-215 synced (Studio f69237a) and passed (Test 103, Dec 13)
-  - [ ] S-216: Teacher Mode Try any skin never saves (Test 103 problem 1)
-  - [ ] Mr. Scott runs S-213 to S-215, syncs; Claude tests the batch
+  - [x] S-216: Teacher Mode Try any skin never saves (Test 103 problem 1); synced (454297f), passed Test 104
   - [ ] Later: Anchor glow skins (40 cogs each, Royal Gold 80), and art for Warden's Iron and Runeforged
   - Decided: a shop where every skin and price shows, plus rare skins earned by hard feats. No loot crates, no random draws. Credits are separate from crystals
 
@@ -368,8 +367,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Opus (Dec 13): record format, Rift Scan design and text (docs/RIFT-SCAN.md), Sheet script and setup steps, sheet-check.html, S-217 prewritten and tested (studio-code/S-217), S-218 written
   - [x] Mr. Scott (Dec 13): work account Sheet check works signed in to the district; Error 404 from incognito and his personal account (outsiders blocked)
   - [x] Mr. Scott (Dec 13): work account Sheet "Rift Runners Teacher Data" set to Anyone takes records from an incognito window (both send paths). "Anyone" proven
-  - [ ] Mr. Scott runs S-216, S-217, S-218, syncs; Claude tests the batch
-  - [ ] Next batch: S-219 (Rift Scan logic, prewritten), S-220 (Rift Scan screen, 12 new clips), S-221 (Mr. Scott's Sheet address in the game, plus the signed-in send if it works)
+  - [x] S-216 to S-218 synced (Studio f879013) and passed (Test 104, Dec 13)
+  - [x] Next batch written (Dec 13): S-219 (Rift Scan logic prewritten, 65 of 65, plus 12 word clips), S-220 (Rift Scan screen, 10 voice lines), S-221 (work Sheet address, prewritten, 10 of 10). Signed-in send not needed: Anyone works
+  - [ ] Mr. Scott runs S-219, S-220, S-221 (Sync now after each); Claude tests the batch; then the first 3 to 5 students
+  - [ ] Listening page rebuild after S-219 syncs (the 12 scan clips)
   - [ ] Spanish teacher: the S-218 Spanish lines (code question)
   - [ ] Hub tabs in the Sheet, designed with Mr. Scott once real rows arrive
   - [ ] Mr. Scott: confirm the free Azure plan's monthly audio limit on his Azure page
