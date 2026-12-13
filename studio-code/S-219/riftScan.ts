@@ -20,7 +20,6 @@ import {
   ScanRecord,
   finishScan,
   getStudentCode,
-  loadReportStore,
 } from './teacherReport';
 
 // ---------- words the student sees ----------
@@ -401,8 +400,10 @@ interface ScanStore {
   bossesDone: string[];
   /** A teacher asked for a scan on this device. */
   teacherAsked: boolean;
-  /** A teacher skipped the starting scan on this device. */
-  startSkipped: boolean;
+  /** Student codes that finished a scan on this device. A new code on the same device gets its own first scan. */
+  doneCodes: string[];
+  /** Student codes whose first scan a teacher skipped on this device. */
+  skippedCodes: string[];
 }
 
 function loadScanStore(): ScanStore {
@@ -412,10 +413,11 @@ function loadScanStore(): ScanStore {
     return {
       bossesDone: Array.isArray(p?.bossesDone) ? p.bossesDone.filter((x: unknown) => typeof x === 'string') : [],
       teacherAsked: p?.teacherAsked === true,
-      startSkipped: p?.startSkipped === true,
+      doneCodes: Array.isArray(p?.doneCodes) ? p.doneCodes.filter((x: unknown) => typeof x === 'string') : [],
+      skippedCodes: Array.isArray(p?.skippedCodes) ? p.skippedCodes.filter((x: unknown) => typeof x === 'string') : [],
     };
   } catch {
-    return { bossesDone: [], teacherAsked: false, startSkipped: false };
+    return { bossesDone: [], teacherAsked: false, doneCodes: [], skippedCodes: [] };
   }
 }
 
@@ -441,10 +443,12 @@ function bossesWon(wins: Wins): string[] {
  * Pass the saved progress's levelDifficultyStars. Never due without a student code.
  */
 export function scanDue(wins: Wins): string | null {
-  if (!getStudentCode()) return null;
+  const code = getStudentCode();
+  if (!code) return null;
   const st = loadScanStore();
   if (st.teacherAsked) return 'teacher';
-  if (loadReportStore().scans === 0 && !st.startSkipped) return 'start';
+  // Each code gets its own first scan, even on a device where another code (a teacher's test code) already did one.
+  if (!st.doneCodes.includes(code) && !st.skippedCodes.includes(code)) return 'start';
   const open = bossesWon(wins).filter((id) => !st.bossesDone.includes(id));
   return open.length ? `after:${open[open.length - 1]}` : null;
 }
@@ -459,8 +463,9 @@ export function requestTeacherScan(): void {
 /** Teacher setting: skip the scan that is due now on this device (no record is made). */
 export function skipDueScan(wins: Wins): void {
   const st = loadScanStore();
+  const code = getStudentCode();
   st.teacherAsked = false;
-  st.startSkipped = true;
+  if (code && !st.doneCodes.includes(code) && !st.skippedCodes.includes(code)) st.skippedCodes.push(code);
   st.bossesDone = Array.from(new Set([...st.bossesDone, ...bossesWon(wins)]));
   saveScanStore(st);
 }
@@ -484,6 +489,7 @@ export function finishRiftScan(s: ScanState, wins: Wins, now: Date = new Date())
   );
   const st = loadScanStore();
   st.teacherAsked = false;
+  if (rec && !st.doneCodes.includes(rec.code)) st.doneCodes.push(rec.code);
   st.bossesDone = Array.from(new Set([...st.bossesDone, ...bossesWon(wins)]));
   saveScanStore(st);
   return rec;

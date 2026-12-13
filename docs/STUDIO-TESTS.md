@@ -24,7 +24,7 @@ Two Studio commits on top of f69237a: 454297f (S-216) and f879013 (S-217 and S-2
 
 Mr. Scott checks by hand: on the Runner code card, the speaker reads "Type the code your teacher gave you." in the same voice as the other lines.
 
-Next batch: S-219 (Rift Scan logic, prewritten, 65 of 65; plus 12 word clips), S-220 (Rift Scan screen and 10 voice lines), S-221 (his work Sheet address, prewritten, 10 of 10).
+Next batch: S-219 (Rift Scan logic, prewritten, 69 of 69; plus 12 word clips), S-220 (Rift Scan screen and 10 voice lines), S-221 (his work Sheet address, prewritten, 10 of 10).
 
 ---
 

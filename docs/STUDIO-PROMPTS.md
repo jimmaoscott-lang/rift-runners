@@ -59,7 +59,7 @@ Done when (Mr. Scott checks):
 2. The game opens and plays a level the same as before (no scan screen yet).
 
 CLAUDE TESTS AFTER:
-riftScan.ts equals the folder byte for byte; s219.test.mts 65 of 65 on the synced build (it also checks every scan word has a clip); the 12 clips are new keys at the end of the word sprite, no older clip moved, each clip passes the Studio's audio check; listening page rebuilt so Mr. Scott can hear the 12.
+riftScan.ts equals the folder byte for byte; s219.test.mts 69 of 69 on the synced build (it also checks every scan word has a clip); the 12 clips are new keys at the end of the word sprite, no older clip moved, each clip passes the Studio's audio check; listening page rebuilt so Mr. Scott can hear the 12.
 
 ---
 
@@ -155,7 +155,7 @@ Then:
 Done when (Mr. Scott checks):
 1. Lint and build pass. Sync now.
 2. In your work Sheet, menu Rift Runners, Make 5 student codes. Copy one code from the Roster tab.
-3. Wait about 3 minutes for the site to update. In a Chrome guest window, open the game, answer the Spanish question, type that code and Save code.
+3. Wait about 3 minutes for the site to update. In a Chrome guest window, open the game, answer the Spanish question, type that code and Save code. (In your usual browser the code card will not come back; use Settings, Teacher Mode, Teacher report, type the code, Save code. The scan then starts for that code.)
 4. Do the Rift Scan by tapping (it can stop early; that is fine). In about a minute, the Sheet's Scans tab has a row with that code and "Baseline".
 5. Play one level to the end. In about a minute, the Levels tab has a row with that code. Teacher Mode, Teacher report says "Sending to: Teacher Sheet" and "Waiting to send: 0".
 6. If a row is missing, tell Claude what Teacher report says under "Last problem".

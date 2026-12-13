@@ -9,7 +9,7 @@ Newest entry at the top. Each session adds one entry.
 - Studio f879013 (S-216 in 454297f, S-217 and S-218 in f879013). Lint and build pass.
 - S-217: teacherReport.ts equals studio-code; all 15 edits in place; s217.test 50 of 50; s217_browser at both sizes (record posted to a faked script, queue empties).
 - S-216 and S-218: new tools/studio-tests/s216_218.py 44 of 44 at 1366 x 768 and 1093 x 614. s214_215_shop.py now marks the code question answered; 37 of 37. Three new UI voice lines at the end of the sprite, 140 older clips unmoved.
-- S-219 prewritten on a scratch copy of f879013 (studio-code/S-219/riftScan.ts): scan words looked up in the game's own lists, stories, questions, SCAN_TEXT, stop rules, when a scan is due (start, first boss wins, teacher), finishRiftScan. s219.test 65 of 65; Sheet script with a real scan record 25 of 25. The prompt also records the 12 new word clips (IPA added to docs/word-ipa.json).
+- S-219 prewritten on a scratch copy of f879013 (studio-code/S-219/riftScan.ts): scan words looked up in the game's own lists, stories, questions, SCAN_TEXT, stop rules, when a scan is due (start, first boss wins, teacher), finishRiftScan. s219.test 69 of 69; Sheet script with a real scan record 25 of 25. The prompt also records the 12 new word clips (IPA added to docs/word-ipa.json).
 - S-220 written (scan screen, Teacher report scan rows, 10 voice lines). Claude's calls: no level while a scan is due; no right or wrong during the scan; teacher start, skip, end. Recorded in docs/RIFT-SCAN.md.
 - S-221 prewritten (studio-code/S-221): RR sends to the work Sheet address Mr. Scott gave. s221.test 10 of 10; s217.test then 49 of 50 by design.
 - Studio repo only read.

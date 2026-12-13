@@ -368,7 +368,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott (Dec 13): work account Sheet check works signed in to the district; Error 404 from incognito and his personal account (outsiders blocked)
   - [x] Mr. Scott (Dec 13): work account Sheet "Rift Runners Teacher Data" set to Anyone takes records from an incognito window (both send paths). "Anyone" proven
   - [x] S-216 to S-218 synced (Studio f879013) and passed (Test 104, Dec 13)
-  - [x] Next batch written (Dec 13): S-219 (Rift Scan logic prewritten, 65 of 65, plus 12 word clips), S-220 (Rift Scan screen, 10 voice lines), S-221 (work Sheet address, prewritten, 10 of 10). Signed-in send not needed: Anyone works
+  - [x] Next batch written (Dec 13): S-219 (Rift Scan logic prewritten, 69 of 69, plus 12 word clips), S-220 (Rift Scan screen, 10 voice lines), S-221 (work Sheet address, prewritten, 10 of 10). Signed-in send not needed: Anyone works
   - [ ] Mr. Scott runs S-219, S-220, S-221 (Sync now after each); Claude tests the batch; then the first 3 to 5 students
   - [ ] Listening page rebuild after S-219 syncs (the 12 scan clips)
   - [ ] Spanish teacher: the S-218 Spanish lines (code question)

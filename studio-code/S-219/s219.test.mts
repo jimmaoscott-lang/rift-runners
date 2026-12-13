@@ -177,6 +177,17 @@ reset(); T.setStudentCode('RR-BCRH');
   const r = R.finishRiftScan(x, {});
   ok(r.stoppedAfter === 'short-o-u-e' && r.groups.length === 2 && r.missed.length === 8 && r.missed.every((m: any) => m.picks.length === 1), 'stop-rule record: stoppedAfter, 2 groups, 8 missed with picks');
   ok(r.passages.length === 1 && r.wcpmMiddle === 12 && r.checker.tap === 8, 'one story, middle 12, tap count 8'); }
+// a new code on the same device gets its own first scan (a teacher's test code does not use it up)
+reset(); T.setStudentCode('RR-BCRH');
+R.finishRiftScan(fullRun([60, 60, 60]), {});
+ok(R.scanDue({}) === null, 'test code scanned: nothing due');
+const other = T.makeStudentCode('RR');
+T.setStudentCode(other);
+ok(R.scanDue({}) === 'start', 'a different code on the same device: its own start scan');
+R.finishRiftScan(fullRun([60, 60, 60]), {});
+ok(R.scanDue({}) === null, 'after it: nothing due');
+T.setStudentCode('RR-BCRH');
+ok(R.scanDue({}) === null, 'back to the first code: still done');
 // damaged scan store
 mem['rift_runners_scan_v1'] = '{bad json';
 ok(R.scanDue({}) === null || typeof R.scanDue({}) === 'string', 'damaged scan store does not throw');
