@@ -1,0 +1,106 @@
+# The Rift Scan (the baseline)
+
+Decided by Claude, December 13, 2026 (reading-instruction call). Plan context: `docs/TEACHER-REPORT.md`. Record format: `scan` records in that file. Prompts: S-219 (logic and data, prewritten) and S-220 (the screen) in the next batch.
+
+## What it is
+
+A calm screen before the first level, framed as calibrating the runner's gear ("Calibrating your rift gear"). No battle, no timer on screen, no score shown as a grade. It has two parts:
+
+1. **Word check:** single words, real and made-up, across the patterns taught so far in the game. This is the starting map of reading problems.
+2. **Cold reads:** three short passages that appear nowhere else in the game, each followed by two questions.
+
+The student sees "Gear calibrated" and a thank-you at the end. The numbers go to the teacher's Sheet only. Words-per-minute is not shown to the student on the scan (it is shown on Rift Seals, which are practice).
+
+## When it runs
+
+- **Start:** right after the student enters a code, before any level (Mr. Scott's decision 9). If the student closes the game mid-scan, it starts over from the beginning next time, until one scan is finished.
+- **Re-scan:** the next time the student opens the title screen after winning a boss level for the first time (W1-L5, W2-L5, W3-L6, W4-L5, and each later boss). Same words, same passages, no practice between.
+- **Teacher:** Teacher settings can start a scan at any time (reason `teacher`).
+- **No code, no scan.** A device with no student code never runs it on its own (public players are not tested).
+
+## Rules for both parts (structured literacy practice)
+
+- **Every word can be heard** (hard rule). Tapping a word to hear it is always allowed. A word heard before it was answered counts as not right, and the record says it was heard.
+- **No timer** on screen. Reading time is measured quietly for the cold reads only (first voice to last voice, the Rift Seal method).
+- **Speech is never required.** With the mic on, words and passages are read aloud and checked by the speech worker. In Tap only mode or with no mic, the word check uses the word's three tap choices and the passages are read silently, then answered; that student gets no words-per-minute number, and the record says `tap`.
+- **First try only.** A word is right when it is right on the first try with no help.
+
+## Part 1: the word check
+
+12 groups in skill order, 4 words each (2 real, 2 made-up). Made-up words carry the weight for decoding; a real word can be known by sight. All 48 words are already in the Studio word lists, so each has a clip and its own two tap choices.
+
+| Group id | Patterns | Real | Made-up |
+|---|---|---|---|
+| short-a-i | short a, short i | cab, mix | baf, kib |
+| short-o-u-e | short o, u, e | cob, web | zup, mep |
+| digraphs | sh, ch, th, wh, ck | chum, whim | shep, thog |
+| blends | start and end blends | clog, bend | frep, spog |
+| ng-nk-tch-floss | ng, nk, tch, ff ll ss | notch, blink | freng, zess |
+| silent-e-a-i | a_e, i_e | dime, tape | zate, tibe |
+| silent-e-o-u | o_e, u_e | robe, mule | fobe, pume |
+| soft-c-g-3-blends | soft c and g, three-letter blends | slice, strap | clidge, sprid |
+| ee-ea-ai-ay | ee, ea, ai, ay | steam, claim | gleeb, snaist |
+| igh-oa-ow-ou | igh, oa, ou | slight, throat | thoach, clouch |
+| oi-oy-aw-au | oi, au, aw | hoist, haunt | smoit, trawk |
+| oo-ew-ue | oo, ew | groove, crew | troof, snew |
+
+- **Order inside a group:** real, made-up, real, made-up.
+- **Stop rule (discontinue):** the word check stops after two groups in a row with 1 or 0 right. This spares a struggling reader 30 words far above their level. The record names the group where it stopped.
+- **Group results** go in the record as real right of 2 and made-up right of 2.
+- **Later worlds:** groups for World 5 and on are added when their levels' clips exist. The record format does not change (new group ids).
+
+## Part 2: the cold reads
+
+Decodable through the end of World 3 (closed syllables, digraphs, blends, ng, nk, tch, floss, silent e, soft c and g, long vowels with no e) plus World 1 and 3 heart words. One syllable, no endings. Checked with `tools/word_plan/check_passages.py`: 0 flags (Dec 13). The three are matched: 50 to 52 words, silent e 8 to 12%, any World 3 pattern 18 to 22%, heart words 31 to 37%.
+
+Why World 3 text: it is the level these students work toward in their first months, so the baseline is not a floor of zeros for most of them, and it is easy enough later that growth shows as speed and accuracy instead of a ceiling of one hundred percent on day one. The same three passages are used at every scan.
+
+<!-- check: w3-boss Scan passage 1 (scan-dock) -->
+The fog was thick on the dock. Kit held up a lamp and spun to the left. A black ship slid past the rock with no lamp lit. She sent a quick note to the base: a ship came in, and it has no lamp. Then she ran to the gate.
+<!-- end check -->
+
+<!-- check: w3-boss Scan passage 2 (scan-mine) -->
+Max and Dan dug at the end of the mine. The rock was hot, and dust hung like smoke. Then the lamp went dim. Dan felt the rock shake. Max got Dan by the hand, and they ran up the shaft to the top. The mine fell in, but they were safe.
+<!-- end check -->
+
+<!-- check: w3-boss Scan passage 3 (scan-ledge) -->
+Zed had to get the drone back. It sat on a ledge at the top of the cliff. He held the rope and went up, step by step. The rock was slick with mist. At the ledge, he set the drone in the pack, then slid back to the base.
+<!-- end check -->
+
+### Questions
+
+Each passage has one detail question and one inference question. Three choices, tap only, every word can be heard. The first choice listed is right; the screen shuffles them.
+
+<!-- check: w3-boss Scan questions -->
+What did Kit hold up? a lamp. a stone. a rope.
+What did Kit think of the ship? It was not safe. It was a gift. It was a raft.
+What did the dust hang like? smoke. ice. a flag.
+What made Max and Dan run? The mine was not safe. The lamp was hot. They had a game.
+Where did the drone sit? on a ledge. in a pit. on a ship.
+What made Zed go up step by step? The rock was slick. He had a nap. The drone was hot.
+<!-- end check -->
+
+| Passage | Detail | Inference |
+|---|---|---|
+| scan-dock | What did Kit hold up? | What did Kit think of the ship? |
+| scan-mine | What did the dust hang like? | What made Max and Dan run? |
+| scan-ledge | Where did the drone sit? | What made Zed go up step by step? |
+
+### Reading the passages
+
+- **Mic on:** the Rift Seal reader (`src/lib/sealReading.ts`, one sentence at a time, Next between sentences). Same scoring as the Seal. The questions come after each passage. Passage text is not shown during the questions (they check reading, not finding).
+- **Tap path:** the student reads the passage silently, taps Done, then answers. No words-per-minute.
+- **Stop rule:** if passage 1 read aloud has fewer than 10 words right, passages 2 and 3 are skipped (standard oral reading fluency practice). The questions for passage 1 are still asked.
+- **The kept number:** the middle words-correct-per-minute of the passages read aloud (of three the middle one, of two the lower one, of one that one). `middleScore()` in `src/lib/teacherReport.ts`.
+- **A mic failure mid-passage** switches that passage to the tap path; the record says which passages were read aloud.
+
+### New clips
+
+83 of the 95 words already have a clip. 12 need one in Leda's voice before S-220: did, drone, he, hung, mine, no, raft, sent, shaft, she, slid, were. (Names: Kit, Max, Dan and Zed already have clips.)
+
+## Limits (said in the hub and the teacher guide)
+
+- Tap-path students get no words-per-minute number.
+- This is the game's own measure. It does not line up with district benchmark norms (DIBELS, MAP and similar).
+- The speech checker can mishear accents. The record says which checker scored the reads.
+- A new device starts its scan count over. The Sheet keeps the earliest scan for a code as the Baseline.

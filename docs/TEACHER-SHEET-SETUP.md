@@ -1,0 +1,44 @@
+# Setting up the teacher report Sheet
+
+For Mr. Scott (or any teacher). About 15 minutes. Do it first on the Hayden account as a test, then again on the work account (Brazosport ISD) for the real Sheet. Nothing here touches the game.
+
+## A. Make the Sheet and paste the script
+
+1. In Google Drive, make a new blank Google Sheet. Name it "Rift Runners report".
+2. In the Sheet: **Extensions**, then **Apps Script**. A code page opens in a new tab.
+3. Delete everything on that page.
+4. Open https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/apps-script/report/Code.gs , press the **Copy raw file** button (two squares, top right of the code), and paste it into the Apps Script page.
+5. Press the **Save** button (the disk icon).
+
+## B. Deploy it
+
+1. Press the blue **Deploy** button, then **New deployment**.
+2. Next to "Select type", press the gear and pick **Web app**.
+3. Description: `Rift Runners report`.
+4. **Execute as:** Me.
+5. **Who has access:** Anyone.
+6. Press **Deploy**. Google asks you to allow access: press **Authorize access**, pick your account. If it says "Google hasn't verified this app", press **Advanced**, then **Go to Rift Runners report (unsafe)**, then **Allow**. (It is your own script; Google says this about every new script.)
+7. Copy the **Web app URL** (it ends in `/exec`). Keep it in a note for now.
+
+If the work account will not let you pick "Anyone" or the deploy fails, stop and tell Claude. That is the answer we need, and the fallback is "Copy my report".
+
+## C. Set up the tabs and make codes
+
+1. Go back to the Sheet tab and reload the page. A **Rift Runners** menu appears at the top (it can take a few seconds).
+2. **Rift Runners**, then **Set up the tabs**. Google asks for permission once more; allow it.
+3. **Rift Runners**, then **Make 5 student codes**. Five codes appear on the Roster tab.
+4. Write each student's name next to a code **on paper or in your own private file, never in this Sheet**. The Note column is for things like "group A", never names.
+
+## D. Check it works
+
+1. Open the test links page and pick **Sheet check** (https://jimmaoscott-lang.github.io/rift-runners/sheet-check.html).
+2. Paste the web app address and press **Send a test record**. It should say "It worked", and the Sheet's Checks tab gets a new row.
+3. **The real test:** do step 2 again on a device that is not signed in to your district account: your phone on cell data, or a Chrome guest window. If that also says "It worked", students at home can send.
+4. Send Claude one line: which account, and whether both checks worked. Do not send the address in chat yet if it is the work one; Claude will tell you where it goes.
+
+## Later
+
+- Each new student: **Rift Runners**, **Make 5 student codes**, and give one code to the student with the game's address.
+- If a student's records do not show up, look at the Holding tab: their code may be missing from the Roster (a typo when copying it). Add it to the Roster; new records will then go to the right tabs.
+- If a student used "Copy my report" (no internet or the Sheet was blocked): paste their text into the Paste tab, column A, starting at row 2, then **Rift Runners**, **Add pasted reports**.
+- To change the script later (Claude sends a new version): paste it the same way, then **Deploy**, **Manage deployments**, the pencil, Version **New version**, **Deploy**. The address stays the same.

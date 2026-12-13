@@ -1,0 +1,89 @@
+S-217 edits to src/components/RuneForgePanel.tsx (Studio f69237a). Find each FIND block exactly once and replace it with the REPLACE block. Copy exactly.
+
+=== Edit 1: add the import ===
+Add this line after the last import line at the top of the file:
+import { logForgedWord, logHeardWord, logWrongPick } from '../lib/teacherReport';
+
+=== Edit 2: in completeForge, before `onWordForged(pattern, firstClean, ...)` ===
+--- FIND ---
+      const pattern = getWordPattern(cur, level.vowels[0]);
+      onWordForged(pattern, firstClean, { ...st, practice: [...st.practice] });
+--- REPLACE WITH ---
+      const pattern = getWordPattern(cur, level.vowels[0]);
+      // S-217: the teacher report log (which checker scored the word: the speech worker, Chrome, or a tap)
+      logForgedWord({
+        w: cur.w,
+        pattern,
+        kind: cur.kind,
+        firstTry: firstClean,
+        checker: mode === 'tap' ? 'tap' : lastCheckerRef.current,
+      });
+      onWordForged(pattern, firstClean, { ...st, practice: [...st.practice] });
+
+=== Edit 3: handleHearWord ===
+--- FIND ---
+  const handleHearWord = () => {
+    if (disabled || listening) return;
+    setUsedHelp(true);
+--- REPLACE WITH ---
+  const handleHearWord = () => {
+    if (disabled || listening) return;
+    setUsedHelp(true);
+    logHeardWord(cur.w); // S-217
+
+=== Edit 4: handleHearWordSlow ===
+--- FIND ---
+  const handleHearWordSlow = () => {
+    if (disabled || listening) return;
+    setUsedHelp(true);
+--- REPLACE WITH ---
+  const handleHearWordSlow = () => {
+    if (disabled || listening) return;
+    setUsedHelp(true);
+    logHeardWord(cur.w); // S-217
+
+=== Edit 5: handleForgeTap, the wrong choice branch ===
+--- FIND ---
+    // Wrong choice: never lose crystals, teach with Sound Rule on first miss
+    const nextTries = tries + 1;
+--- REPLACE WITH ---
+    // Wrong choice: never lose crystals, teach with Sound Rule on first miss
+    logWrongPick(cur.w, picked); // S-217
+    const nextTries = tries + 1;
+
+=== Edit 6: handleTapCheckAnswer, the wrong sound branch ===
+--- FIND ---
+      completeForge('speak', false);
+      return;
+    }
+    const nextTries = tries + 1;
+    setTries(nextTries);
+    setSpeakTries((n) => n + 1);
+--- REPLACE WITH ---
+      completeForge('speak', false);
+      return;
+    }
+    logWrongPick(cur.w, picked); // S-217
+    const nextTries = tries + 1;
+    setTries(nextTries);
+    setSpeakTries((n) => n + 1);
+
+=== Edit 7: handleSpeak, right after the mic closes (`sound.duck(0); setListening(false); setMicReady(false); setMicLevel(0);`) ===
+--- FIND ---
+    sound.duck(0);
+    setListening(false);
+    setMicReady(false);
+    setMicLevel(0);
+--- REPLACE WITH ---
+    sound.duck(0);
+    setListening(false);
+    setMicReady(false);
+    setMicLevel(0);
+    if (res.engine === 'azure' || res.engine === 'chrome') lastCheckerRef.current = res.engine; // S-217
+
+=== Edit 8: next to `const practiceQueueRef = useRef<WordEntry[]>([]);` ===
+--- FIND ---
+  const practiceQueueRef = useRef<WordEntry[]>([]);
+--- REPLACE WITH ---
+  const practiceQueueRef = useRef<WordEntry[]>([]);
+  const lastCheckerRef = useRef<'azure' | 'chrome'>('azure'); // S-217: the checker of the last read aloud

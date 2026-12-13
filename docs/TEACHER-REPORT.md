@@ -31,13 +31,43 @@ Rule change that follows from these: "progress stays on the student's device" no
 5. **The hub is the Sheet.** Report tabs sit behind the teacher's district login. No public page ever shows a student's numbers.
 6. **Fallback if "Anyone" is blocked:** a "Copy my report" button; the student pastes the text into Google Classroom.
 
+## Record format, version 1 (Claude, Dec 13; code `studio-code/S-217/teacherReport.ts`)
+
+The game posts `{"format": 1, "records": [...]}` as plain text to the teacher's Sheet script, up to 25 records a post. The script answers `{"ok": true, "got": [ids]}`; only the ids it names leave the device, so a record is never lost and a resend is skipped. Waiting records stay on the device (up to 300; scans are never dropped) and go out when the device is online.
+
+**Student code:** two-letter teacher tag, a dash, three random characters and a check character (`RR-7K4M`). Characters: 2 to 9 and consonants without L, S or Y, so no word can form and no character looks like another. Every single wrong character is caught when the student types it. Mr. Scott's tag is RR. The Sheet makes the codes (menu Rift Runners, Make 5 student codes). A device with no code keeps and sends nothing.
+
+**Every record:** `v` (1), `id` (device tag, count, 3 random characters), `code`, `dev` (random 6-character device tag; a new tag means a new device), `kind` (`level` or `scan`), `at` (device time), `tz` (minutes from UTC).
+
+**Level record** (one at every level end, win or loss; never Basic Training):
+
+| Field | What it is |
+|---|---|
+| level, diff | Level id; the difficulty the result counts for (the lowest used, S-172) |
+| win, stars, waves, anchor | Result |
+| minutes | Battle start to end, pauses included |
+| words, firstTry, madeUp, madeUpFirstTry | Words forged and right on the first try, all and made-up only |
+| heard | Words where the student tapped to hear the word first |
+| patterns | Each pattern: [right on the first try, words] |
+| missed | Up to 40 words not right on the first try: word, pattern, made-up or not, `said` or `tap`, the wrong choices tapped first (up to 3), heard first |
+| checker | Words scored by the speech worker (`azure`), Chrome's checker (`chrome`), or a tap (`tap`) |
+| supports | Spanish helps and reading supports on, and "Voice fits: N" |
+| use | Slow Blend, Spanish meanings, voice fit and Spanish fit matches, sound checks and how many right |
+| seal | On a boss level: passage, length, `aloud` or `tap`, words right and total (tap: 1 or 0 of 1), words correct per minute (null on tap) |
+
+**Scan record** (one per finished Rift Scan; `docs/RIFT-SCAN.md`): `scanNo` (on this device), `reason` (`start`, `after:<boss level>`, `teacher`), `minutes`, `groups` (each group: real right of 2, made-up right of 2), `stoppedAfter`, `missed`, `passages` (each: `aloud` or `tap`, words right and total, words a minute, two questions with type `detail` or `inference` and right or not), `wcpmMiddle`, `checker`.
+
+**Never in a record:** names, nicknames, initials, student IDs, typed text, audio, or what the speech checker heard. Every word in a record comes from the game's own word lists or passages.
+
+**The Sheet** (`tools/apps-script/report/Code.gs`): tabs Roster (codes, a note column, no names), Levels, Missed words, Scans (Baseline or Re-scan by date across devices), Holding (records for codes not on the Roster, at most 500), Checks (test records from `sheet-check.html`), Paste (for "Copy my report" text), and a hidden Ids tab. It only adds rows; nothing can be read back through the address. Setup steps: `docs/TEACHER-SHEET-SETUP.md`.
+
 ## Baseline: the Rift Scan (Claude's call)
 
 Mr. Scott proposed the first Rift Seal, moved to the start. Changed for one reason: students reread "The Rift Froze" many times at the World 3 boss level, so later scores on it would rise from practice alone.
 
 - **When:** before the first level. Framed as calibrating gear. No name or wording that points at a reading deficit.
-- **Pattern check:** a few real and made-up words per pattern across the skill sequence. This is the starting map of reading problems. The Studio's existing placement may be the base for it (to check).
-- **Cold reads:** two or three short passages that appear nowhere else in the game, each with two questions. The middle score is kept.
+- **Pattern check:** 12 groups of 2 real and 2 made-up words, World 1 to World 4, with a stop rule. Its own screen; Basic Training (the Studio placement) stays as it is and still opens levels. Full design and words: `docs/RIFT-SCAN.md` (Dec 13).
+- **Cold reads:** three matched passages decodable through World 3 that appear nowhere else in the game, each with a detail and an inference question. The middle score is kept (`docs/RIFT-SCAN.md`, 0 flags).
 - **Re-scan:** the same passages at set points (for example after each boss). Same text, no practice between.
 - **New device:** the Sheet keeps the earliest scan as the baseline and labels later ones re-scans, so starting over cannot overwrite the true starting point.
 - **Limits:** tap-mode students get no words-per-minute number. This is the game's own measure and does not line up with district benchmark norms.
@@ -71,9 +101,11 @@ Class board (last played, minutes this week, level, flags for 7 days idle or stu
 
 ## Build order
 
-1. Opus session: the record format, the Rift Scan (passages, word check, questions), and the first prewritten batch from S-217 (code entry, the new saves, the queue and sender, the Sheet script). First test: a record arrives at an "Anyone" script from a device with no district sign-in. Test on a Hayden account Sheet first, then move to the work Sheet.
-2. Students do not start until the code entry, sending and Rift Scan are in, or their baseline is lost.
-3. Hub tabs, designed with Mr. Scott.
+1. Done (Opus, Dec 13): the record format (above), the Rift Scan design and text (`docs/RIFT-SCAN.md`), the Sheet script, the Sheet check page, and the first batch: S-217 (the report logic, prewritten) and S-218 (the code question and the report settings).
+2. Mr. Scott, before or beside the batch: set up a test Sheet on the Hayden account and send a test record from `sheet-check.html` (`docs/TEACHER-SHEET-SETUP.md`). Then the same on the work account, including the check from a device with no district sign-in. That answers the "Anyone" question.
+3. Next batch: S-219 (Rift Scan logic and data, prewritten), S-220 (the Rift Scan screen and its 12 clips), S-221 (Mr. Scott's Sheet address in the game).
+4. Students do not start until the code entry, sending and Rift Scan are in, or their baseline is lost.
+5. Hub tabs, designed with Mr. Scott once real rows arrive.
 
 ## Claude's cautions (said once, his call)
 

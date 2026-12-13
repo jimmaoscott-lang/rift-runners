@@ -1,0 +1,353 @@
+/**
+ * Rift Runners teacher report: the Sheet script (Claude, Dec 13, 2026). Record format 1.
+ * Plan: docs/TEACHER-REPORT.md. Setup steps for the teacher: docs/TEACHER-SHEET-SETUP.md.
+ *
+ * Paste this whole file into the Sheet's Apps Script editor (Extensions, Apps Script), replacing what is there.
+ * Deploy it as a web app: Execute as "Me", Who has access "Anyone".
+ *
+ * What it does:
+ *  - Takes records the game posts and adds rows. It only adds rows: nothing can be read back through it.
+ *  - Keeps only codes listed on the Roster tab. Records for other codes wait on the Holding tab (at most 500 rows),
+ *    so a code added to the Roster late can still be recovered by hand.
+ *  - Skips a record it already has (the game may send one twice).
+ *  - Marks each student's earliest Rift Scan as the Baseline, even when they started over on a new device.
+ *  - Menu "Rift Runners": set up the tabs, make student codes, add pasted reports (the "Copy my report" fallback).
+ *
+ * Privacy: codes only. Never type a student's name, ID or initials anywhere in this Sheet.
+ */
+
+var FORMAT = 1;
+var TAG = 'RR'; // this teacher's code start. Mr. Scott is RR. Another teacher's copy changes only this line.
+var CODE_CHARS = '23456789BCDFGHJKMNPQRTVWXZ';
+var WEIGHTS = [1, 3, 5, 7, 9, 11];
+var MAX_BODY = 200000;
+var MAX_RECORDS = 50;
+var HOLDING_MAX = 500;
+
+var TABS = {
+  roster: { name: 'Roster', head: ['Code', 'Note (no names)', 'Made on'] },
+  records: {
+    name: 'Levels',
+    head: ['Received', 'Code', 'Played on', 'Level', 'Difficulty', 'Result', 'Stars', 'Waves', 'Minutes', 'Words',
+      'First try', 'First try %', 'Made-up words', 'Made-up first try', 'Heard first', 'Patterns (first try / words)',
+      'Checker (speech / Chrome / tap)', 'Supports on', 'Support use', 'Seal', 'Device', 'Record id', 'Data']
+  },
+  missed: { name: 'Missed words', head: ['Received', 'Code', 'Played on', 'Where', 'Word', 'Pattern', 'Made-up', 'How', 'Wrong picks', 'Heard first'] },
+  scans: {
+    name: 'Scans',
+    head: ['Received', 'Code', 'Scanned on', 'Baseline or re-scan', 'Why', 'Middle words a minute', 'Passage 1', 'Passage 2',
+      'Passage 3', 'Questions right', 'Detail right', 'Inference right', 'Word check', 'Stopped after', 'Minutes',
+      'Checker (speech / Chrome / tap)', 'Scan on this device', 'Device', 'Record id', 'Data']
+  },
+  holding: { name: 'Holding', head: ['Received', 'Code', 'Kind', 'Record id', 'Data'] },
+  checks: { name: 'Checks', head: ['Received', 'What arrived'] },
+  paste: { name: 'Paste', head: ['Paste "Copy my report" text in column A below, then use Rift Runners > Add pasted reports'] },
+  ids: { name: 'Ids', head: ['Record id'] }
+};
+
+// ---------- menu and setup ----------
+
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('Rift Runners')
+    .addItem('Set up the tabs', 'setupTabs')
+    .addItem('Make 5 student codes', 'makeFiveCodes')
+    .addItem('Add pasted reports', 'addPastedReports')
+    .addToUi();
+}
+
+function tab_(key) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var t = TABS[key];
+  var sh = ss.getSheetByName(t.name);
+  if (!sh) {
+    sh = ss.insertSheet(t.name);
+    sh.getRange(1, 1, 1, t.head.length).setValues([t.head]);
+    sh.setFrozenRows(1);
+    if (key === 'ids') sh.hideSheet();
+  }
+  return sh;
+}
+
+function setupTabs() {
+  for (var k in TABS) tab_(k);
+}
+
+// ---------- codes (the same rule as the game, src/lib/teacherReport.ts) ----------
+
+function checkChar_(s) {
+  var sum = 0;
+  for (var i = 0; i < s.length; i++) {
+    var n = i < 2 ? s.charCodeAt(i) - 65 : CODE_CHARS.indexOf(s.charAt(i));
+    sum += WEIGHTS[i] * Math.max(0, n);
+  }
+  return CODE_CHARS.charAt(sum % CODE_CHARS.length);
+}
+
+function makeCode_() {
+  var body = '';
+  for (var i = 0; i < 3; i++) body += CODE_CHARS.charAt(Math.floor(Math.random() * CODE_CHARS.length));
+  return TAG + '-' + body + checkChar_(TAG + body);
+}
+
+function validCode_(code) {
+  if (typeof code !== 'string' || !/^[A-Z]{2}-[0-9A-Z]{4}$/.test(code)) return false;
+  var s = code.replace('-', '');
+  for (var i = 2; i < 6; i++) if (CODE_CHARS.indexOf(s.charAt(i)) < 0) return false;
+  return checkChar_(s.slice(0, 5)) === s.charAt(5);
+}
+
+function rosterCodes_() {
+  var sh = tab_('roster');
+  var n = sh.getLastRow() - 1;
+  var out = {};
+  if (n < 1) return out;
+  var vals = sh.getRange(2, 1, n, 1).getValues();
+  for (var i = 0; i < vals.length; i++) {
+    var c = String(vals[i][0] || '').trim().toUpperCase();
+    if (c) out[c] = true;
+  }
+  return out;
+}
+
+function makeFiveCodes() {
+  var have = rosterCodes_();
+  var sh = tab_('roster');
+  var made = [];
+  while (made.length < 5) {
+    var c = makeCode_();
+    if (!have[c]) {
+      have[c] = true;
+      made.push(c);
+      sh.appendRow([c, '', new Date()]);
+    }
+  }
+  return made;
+}
+
+// ---------- receiving ----------
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Opening the address in a browser shows this. Handy to check the deploy. */
+function doGet() {
+  return json_({ ok: true, script: 'rift-runners-report', format: FORMAT });
+}
+
+function doPost(e) {
+  var text = e && e.postData && typeof e.postData.contents === 'string' ? e.postData.contents : '';
+  if (!text || text.length > MAX_BODY) return json_({ ok: false, error: 'empty or too big' });
+  var body;
+  try {
+    body = JSON.parse(text);
+  } catch (err) {
+    return json_({ ok: false, error: 'not JSON' });
+  }
+  if (!body || !Array.isArray(body.records)) return json_({ ok: false, error: 'no records' });
+  if (body.records.length > MAX_RECORDS) return json_({ ok: false, error: 'too many records' });
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return json_({ ok: false, error: 'busy, try again' });
+  try {
+    return json_({ ok: true, got: addRecords_(body.records) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Adds records and returns the ids the device may forget (added now, already here, or not usable at all). */
+function addRecords_(records) {
+  var got = [];
+  var known = knownIds_();
+  var roster = rosterCodes_();
+  var now = new Date();
+  for (var i = 0; i < records.length; i++) {
+    var r = records[i];
+    if (!r || typeof r !== 'object' || typeof r.id !== 'string' || !/^[0-9A-Z]{6}-\d{1,7}-[0-9A-Z]{3}$/.test(r.id)) continue;
+    if (known[r.id]) {
+      got.push(r.id);
+      continue;
+    }
+    if (r.kind === 'test') {
+      tab_('checks').appendRow([now, 'Test record ' + r.id + ' arrived']);
+    } else if (r.v !== FORMAT || (r.kind !== 'level' && r.kind !== 'scan') || !validCode_(r.code)) {
+      // not usable: drop it so the device does not resend it forever
+    } else if (!roster[r.code]) {
+      holdRecord_(r, now);
+    } else if (r.kind === 'level') {
+      addLevel_(r, now);
+    } else {
+      addScan_(r, now);
+    }
+    known[r.id] = true;
+    tab_('ids').appendRow([r.id]);
+    got.push(r.id);
+  }
+  return got;
+}
+
+function knownIds_() {
+  var sh = tab_('ids');
+  var n = sh.getLastRow() - 1;
+  var out = {};
+  if (n < 1) return out;
+  var vals = sh.getRange(2, 1, n, 1).getValues();
+  for (var i = 0; i < vals.length; i++) out[String(vals[i][0])] = true;
+  return out;
+}
+
+// ---------- rows ----------
+
+/** Cell text: short, and never read as a formula. */
+function cell_(v, max) {
+  var s = v === null || v === undefined ? '' : String(v);
+  s = s.slice(0, max || 200);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+function num_(v) {
+  var n = Number(v);
+  return isFinite(n) && n >= 0 ? Math.round(n * 10) / 10 : '';
+}
+function day_(iso) {
+  var d = new Date(String(iso || ''));
+  return isNaN(d.getTime()) ? '' : d;
+}
+function data_(r) {
+  var s = JSON.stringify(r);
+  return cell_(s.length > 45000 ? s.slice(0, 45000) : s, 45000);
+}
+function checker_(c) {
+  c = c || {};
+  return num_(c.azure || 0) + ' / ' + num_(c.chrome || 0) + ' / ' + num_(c.tap || 0);
+}
+
+function addLevel_(r, now) {
+  var words = Number(r.words) || 0;
+  var first = Number(r.firstTry) || 0;
+  var pats = [];
+  var p = r.patterns && typeof r.patterns === 'object' ? r.patterns : {};
+  for (var k in p) if (Array.isArray(p[k])) pats.push(cell_(k, 12) + ' ' + num_(p[k][0]) + '/' + num_(p[k][1]));
+  var u = r.use || {};
+  var use = [];
+  if (u.slowBlend) use.push('Slow Blend ' + num_(u.slowBlend));
+  if (u.meanings) use.push('Spanish meanings ' + num_(u.meanings));
+  if (u.voiceFit) use.push('Voice fit ' + num_(u.voiceFit) + (u.spanishFit ? ' (Spanish ' + num_(u.spanishFit) + ')' : ''));
+  if (u.soundChecks) use.push('Sound checks ' + num_(u.soundChecksRight) + ' of ' + num_(u.soundChecks));
+  var seal = '';
+  if (r.seal && typeof r.seal === 'object') {
+    seal = r.seal.mode === 'tap'
+      ? 'tap check ' + (r.seal.right ? 'right' : 'wrong')
+      : num_(r.seal.right) + '/' + num_(r.seal.total) + ' words, ' + num_(r.seal.wcpm) + ' a minute';
+  }
+  tab_('records').appendRow([
+    now, r.code, day_(r.at), cell_(r.level, 12), cell_(r.diff, 10), r.win ? 'Win' : 'Try', num_(r.stars), num_(r.waves),
+    num_(r.minutes), num_(words), num_(first), words > 0 ? Math.round((100 * first) / words) : '', num_(r.madeUp),
+    num_(r.madeUpFirstTry), num_(r.heard), pats.join('; '), checker_(r.checker),
+    cell_((Array.isArray(r.supports) ? r.supports : []).join(', '), 400), use.join(', '), seal, cell_(r.dev, 8),
+    r.id, data_(r)
+  ]);
+  addMissed_(r, now, cell_(r.level, 12));
+}
+
+function addMissed_(r, now, where) {
+  var list = Array.isArray(r.missed) ? r.missed.slice(0, 60) : [];
+  if (list.length === 0) return;
+  var rows = [];
+  for (var i = 0; i < list.length; i++) {
+    var m = list[i] || {};
+    rows.push([now, r.code, day_(r.at), where, cell_(m.w, 20), cell_(m.p || m.g, 16), m.made ? 'yes' : '',
+      m.how === 'tap' ? 'tap' : 'said', cell_((Array.isArray(m.picks) ? m.picks : []).join(', '), 60), m.heard ? 'yes' : '']);
+  }
+  var sh = tab_('missed');
+  sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+}
+
+function addScan_(r, now) {
+  var ps = Array.isArray(r.passages) ? r.passages : [];
+  var pcell = function (i) {
+    var x = ps[i];
+    if (!x) return '';
+    var q = Array.isArray(x.questions) ? x.questions : [];
+    var qr = 0;
+    for (var j = 0; j < q.length; j++) if (q[j] && q[j].right) qr++;
+    var read = x.mode === 'tap' ? 'read silently (tap)' : num_(x.right) + '/' + num_(x.total) + ' words, ' + num_(x.wcpm) + ' a minute';
+    return cell_(x.passage, 20) + ': ' + read + '; questions ' + qr + '/' + q.length;
+  };
+  var qRight = 0, qAll = 0, dR = 0, dA = 0, iR = 0, iA = 0;
+  for (var i = 0; i < ps.length; i++) {
+    var qs = Array.isArray(ps[i].questions) ? ps[i].questions : [];
+    for (var j = 0; j < qs.length; j++) {
+      var q = qs[j] || {};
+      qAll++; if (q.right) qRight++;
+      if (q.type === 'detail') { dA++; if (q.right) dR++; }
+      if (q.type === 'inference') { iA++; if (q.right) iR++; }
+    }
+  }
+  var gs = Array.isArray(r.groups) ? r.groups : [];
+  var gtext = [];
+  for (var g = 0; g < gs.length; g++) {
+    var x = gs[g] || {};
+    var real = Array.isArray(x.real) ? x.real : [0, 0];
+    var made = Array.isArray(x.made) ? x.made : [0, 0];
+    gtext.push(cell_(x.g, 20) + ' real ' + num_(real[0]) + '/' + num_(real[1]) + ' made-up ' + num_(made[0]) + '/' + num_(made[1]));
+  }
+  var sh = tab_('scans');
+  var label = scanLabel_(sh, r.code, day_(r.at));
+  sh.appendRow([
+    now, r.code, day_(r.at), label, cell_(r.reason, 30), r.wcpmMiddle === null || r.wcpmMiddle === undefined ? 'tap only' : num_(r.wcpmMiddle),
+    pcell(0), pcell(1), pcell(2), qRight + '/' + qAll, dR + '/' + dA, iR + '/' + iA, gtext.join('; '), cell_(r.stoppedAfter, 20),
+    num_(r.minutes), checker_(r.checker), num_(r.scanNo), cell_(r.dev, 8), r.id, data_(r)
+  ]);
+  addMissed_(r, now, 'Rift Scan');
+}
+
+/**
+ * The earliest scan for a code is the Baseline. If this scan is older than the current Baseline (it was
+ * sent late from an offline device), it becomes the Baseline and the other one becomes a Re-scan.
+ */
+function scanLabel_(sh, code, when) {
+  var n = sh.getLastRow() - 1;
+  if (n < 1) return 'Baseline';
+  var vals = sh.getRange(2, 1, n, 4).getValues();
+  var baseRow = -1;
+  for (var i = 0; i < vals.length; i++) {
+    if (vals[i][1] === code && vals[i][3] === 'Baseline') baseRow = i;
+  }
+  if (baseRow < 0) return 'Baseline';
+  var baseWhen = vals[baseRow][2];
+  if (when && baseWhen && when.getTime && baseWhen.getTime && when.getTime() < baseWhen.getTime()) {
+    sh.getRange(baseRow + 2, 4).setValue('Re-scan');
+    return 'Baseline';
+  }
+  return 'Re-scan';
+}
+
+function holdRecord_(r, now) {
+  var sh = tab_('holding');
+  if (sh.getLastRow() - 1 >= HOLDING_MAX) return;
+  sh.appendRow([now, cell_(r.code, 10), cell_(r.kind, 8), r.id, data_(r)]);
+}
+
+// ---------- "Copy my report" fallback ----------
+
+function addPastedReports() {
+  var sh = tab_('paste');
+  var n = sh.getLastRow() - 1;
+  if (n < 1) return 0;
+  var vals = sh.getRange(2, 1, n, 1).getValues();
+  var recs = [];
+  for (var i = 0; i < vals.length; i++) {
+    var line = String(vals[i][0] || '').trim();
+    if (line.indexOf('RR1 ') !== 0) continue;
+    try {
+      recs.push(JSON.parse(line.slice(4)));
+    } catch (err) {
+      // a damaged line is skipped
+    }
+  }
+  var added = 0;
+  for (var s = 0; s < recs.length; s += MAX_RECORDS) added += addRecords_(recs.slice(s, s + MAX_RECORDS)).length;
+  sh.getRange(2, 1, n, 1).clearContent();
+  return added;
+}

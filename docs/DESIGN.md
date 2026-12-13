@@ -885,3 +885,11 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Rule lines have quiet at both ends:** 0.10 to 0.20 s before the first word and 0.25 to 0.40 s after the last, never cut into a sound, no pause inside longer than 0.8 s.
 - **A card that covers two spellings gives each its own key word row**, picked by the word: long_closed (kind, old), ow (snow, down), kn_wr (kn /n/ knot, wr /r/ wrap; S-181). Never a row whose sound has no clip.
 - **The full card breathes:** 700 ms after the rule line, 350 ms after the sound, 200 ms after "as in", then the key word. The parts must not run together; a student needs to hear where the sound ends before "as in".
+
+## 21. The Rift Scan baseline (decided December 13, 2026, Claude; `docs/RIFT-SCAN.md`)
+
+- A calm screen before the first level, after the student code is entered: a word check (12 groups of 2 real and 2 made-up words, World 1 to 4, stop after two groups in a row with 1 or 0 right) and three matched cold reads decodable through World 3, each with a detail and an inference question.
+- Same words and passages at every re-scan (after each first boss win, or when a teacher starts one). The passages appear nowhere else in the game, so practice cannot inflate them.
+- Hearing a word is always allowed and counts as not right. No timer on screen; reading time is measured quietly (the Rift Seal method). Tap path: no words a minute.
+- Kept number: the middle words-correct-per-minute of the passages read aloud. Stop rule: under 10 words right on passage 1 skips passages 2 and 3.
+- Basic Training (placement) stays as it is and still opens levels; the Rift Scan opens nothing.

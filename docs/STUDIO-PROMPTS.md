@@ -23,6 +23,103 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Teacher report batch 1: S-216, S-217, S-218 (run in this order, sync once after S-218)
+
+Mr. Scott (Dec 13): build the teacher report now; codes only, records to his own Sheet. Plan: `docs/TEACHER-REPORT.md`. S-216 (the small skin fix below) goes first in the same sitting. Before or beside this batch, set up a test Sheet and run the Sheet check (`docs/TEACHER-SHEET-SETUP.md`); the batch works without it (records wait on the device until a Sheet address is set).
+
+## S-217: Teacher report logic (student code, records, queue, sender)
+
+Status: ready
+Prewritten code: yes (studio-code/S-217)
+Goes with: CHECKLIST "Teacher report", build order step 1. Run first.
+
+Why: the record format, the student code check and the sender are logic, so Claude wrote and tested them. Students see no change yet.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-217: teacher report logic. Do only this task. No screens in this task.
+
+Read studio-code/S-217/README.md in the director's repo (jimmaoscott-lang/rift-runners), then copy the code exactly. The code was tested on Studio f69237a. If a FIND block below is not in the file exactly once, stop and tell Mr. Scott instead of guessing.
+
+1. Copy studio-code/S-217/teacherReport.ts whole to src/lib/teacherReport.ts.
+2. Make the 4 edits in studio-code/S-217/App.tsx.edits.txt to src/App.tsx.
+3. Make the 8 edits in studio-code/S-217/RuneForgePanel.tsx.edits.txt to src/components/RuneForgePanel.tsx.
+4. Make the 3 edits in studio-code/S-217/RiftSealScreen.tsx.edits.txt to src/components/RiftSealScreen.tsx.
+5. Add this to the "Mr. Scott's decisions" section of BUILD.md:
+   "Dec 13, 2026, teacher report: progress stays on the student's device, with one exception. Records with a student code and no name go to the teacher's own Google Sheet (docs/TEACHER-REPORT.md in the director's repo). Never send or store names, nicknames, typed text, audio, or what the speech checker heard. A device with no student code keeps and sends nothing. src/lib/teacherReport.ts holds the rules; change it only through Claude."
+
+Leave alone: progress save (src/lib/metrics.ts), words, speech checking (src/lib/speech.ts), Spanish supports, the battle engine, the Balance Lab, the shop, every screen.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-217: teacher report logic copied from studio-code/S-217 (student code, level records, queue, sender). No screen changes."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play one level to the end (win or lose). The game works exactly as before: same results screen, same Level Report, no new messages.
+
+CLAUDE TESTS AFTER:
+teacherReport.ts matches the folder byte for byte; the edits are in place (diff against S-217.patch); s217.test.mts 50 of 50 on the synced build; s217_browser.py at both sizes (one record posted, queue empties); a full played battle makes a record with real words in patterns and missed.
+
+---
+
+## S-218: The runner code question and the report settings
+
+Status: ready
+Prewritten code: no (screens; the rules are in src/lib/teacherReport.ts from S-217)
+Goes with: CHECKLIST "Teacher report", build order step 1. Run after S-217. Sync now (new voice lines).
+
+Why: each student types their code once; teachers need to see that records are leaving the device; a student with no internet needs a way to hand the report in.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-218: the runner code question and the report settings. Do only this task. The look is yours; the words and rules below are exact. Use only these functions from src/lib/teacherReport.ts (do not change that file): codeQuestionAnswered, skipCodeQuestion, setStudentCode, getStudentCode, reportStatus, sendPending, copyReportText, setTestAddress.
+
+1. The code question (first launch). On the title screen, when codeQuestionAnswered() is false and the S-129 Spanish help question is not showing (shouldAskLanguage is false), show a card, the same style as LanguageQuestionCard. Make it a new component, src/components/RunnerCodeCard.tsx.
+   - Title: "Runner code"
+   - Line: "Type the code your teacher gave you."
+   - One text box: large Lexend capitals, autoComplete off, spellCheck false, autoCapitalize characters, maxLength 9. Placeholder: "Code". Never ask for a name, and never add a second box.
+   - Button "Save code": calls setStudentCode(text). If it returns a code, show "Code saved: <code>" for 2 seconds, then close the card. If it returns null, show "That code does not match. Check each letter and number, then try again." and keep the card open.
+   - Button "I don't have a code": calls skipCodeQuestion() and closes the card. Nothing else changes.
+   - A speaker button reads the line aloud with sound.speakUI. Record these three lines in Leda's voice like the other UI lines: report.codeAsk "Type the code your teacher gave you.", report.codeWrong "That code does not match. Check each letter and number, then try again.", report.copied "Report copied. Paste it where your teacher asked."
+   - When Spanish captions are on, show these under the English lines: "Escribe el código que te dio tu maestro." / "Ese código no coincide. Revisa cada letra y número, y vuelve a intentarlo." Button captions: "Guardar código" and "No tengo código".
+   - The card never shows during a battle and never shows again on this device once answered.
+
+2. Settings, the student part (no teacher lock). Only when getStudentCode() is not null, add a small "My report" row:
+   - "My runner code: <code>"
+   - When reportStatus().waiting is more than 0: "Reports waiting to send: <n>" and a button "Copy my report". It copies copyReportText() to the clipboard and shows the toast "Report copied. Paste it where your teacher asked." (speakUI report.copied). If the clipboard is blocked, show the text in a read-only box the student can select.
+
+3. Settings, Teacher Mode only (behind the teacher lock, next to the S-130 Teacher Progress section). A section "Teacher report":
+   - "Student code: <code or None>". A text box and "Save code" (setStudentCode; same wrong-code message as above). "Remove code from this device" asks "Remove the code? Records already waiting still send." then calls setStudentCode(null).
+   - Status from reportStatus(): "Waiting to send: <waiting>", "Last sent: <lastOk as date and time, or Never>", "Last problem: <lastError, or None>", "Sending to: <Teacher Sheet | Test address | No address yet>" (address teacher, test, none), "Device: <dev>".
+   - "Send now": awaits sendPending(), then shows "Sent <sent>. Waiting <left>." plus the error if there is one, and refreshes the status lines.
+   - "Copy report": same as the student button.
+   - "Test address (this device only)": a text box, "Save" and "Clear". Save calls setTestAddress(text); if it returns an empty string, show "That is not an Apps Script web app address. It starts with https://script.google.com/ and ends with /exec." Clear calls setTestAddress(""). Under it: "For testing. Leave empty to use the teacher's Sheet."
+
+Files: src/App.tsx (show the card), new src/components/RunnerCodeCard.tsx, src/components/SettingsModal.tsx, the voice line list and audio for the three lines.
+Leave alone: src/lib/teacherReport.ts, src/lib/metrics.ts, speech checking, words, Spanish supports, the S-129 Spanish question, the battle, the Balance Lab, the shop, save data.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-218: runner code question on first launch, My report row, Teacher report section in Settings."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. In a Chrome guest window, open the game. Answer the Spanish question. The Runner code card shows. Type `RR-2222` and press Save code: the "does not match" line shows.
+3. Press "I don't have a code": the card closes. Reload: it does not come back.
+4. In Settings, Teacher Mode, Teacher report: type a code from your Sheet's Roster (or `RR-BCRH`, a test code) and Save code. "Student code" shows it. "Sending to" says No address yet (or Test address if you saved one).
+5. Play one level to the end. Teacher report shows "Waiting to send: 1". Copy report gives text that starts "Rift Runners report for".
+6. If your test Sheet is ready: paste its address into Test address, Save, press Send now. It says "Sent 1. Waiting 0." and the Sheet's Levels tab has a row (the code must be on the Roster; otherwise the row is on the Holding tab).
+
+CLAUDE TESTS AFTER:
+both sizes: the card's order after the Spanish question, wrong and right codes, skip, no return after reload, never in battle; My report row only with a code; Teacher report section only in Teacher Mode; Send now against a faked script; Copy report text; no name box anywhere; Spanish captions; the three voice lines are recorded (not the computer voice).
+
+---
+
 ## S-216: Try any skin never changes the student's saved skins
 
 Status: ready

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift Runners: Sheet check</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: 'Lexend'; font-weight: 400; src: url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Lexend'; font-weight: 700; src: url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2'); }
+  body { margin: 0; background: #0b0e24; color: #eef2ff; font-family: Lexend, system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 28px; margin: 0 0 6px; color: #ffd76a; }
+  p, li { font-size: 16px; line-height: 1.5; color: #c7d2fe; }
+  label { display: block; font-weight: 700; margin: 22px 0 8px; color: #fff; }
+  input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 12px; border-radius: 10px;
+          border: 2px solid #2b3170; background: #161a3a; color: #fff; }
+  button { font: inherit; font-size: 17px; font-weight: 700; padding: 12px 22px; border-radius: 12px; border: 0;
+           background: #ffd76a; color: #2a1a00; cursor: pointer; margin: 16px 12px 0 0; }
+  button.second { background: #2b3170; color: #fff; }
+  #out { margin-top: 22px; padding: 16px; border-radius: 12px; background: #161a3a; border: 2px solid #2b3170; font-size: 17px; min-height: 28px; }
+  .good { border-color: #34d399 !important; color: #a7f3d0; }
+  .bad { border-color: #f87171 !important; color: #fecaca; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sheet check</h1>
+  <p>This page sends one test record (no student, no code) to your teacher report Sheet, the same way the game will. Use it after you deploy the Sheet script.</p>
+  <ol>
+    <li>Paste the web app address from Apps Script (it ends in <b>/exec</b>).</li>
+    <li>Press <b>Send a test record</b>.</li>
+    <li>Do it again from a device that is <b>not</b> signed in to your district account (a phone, or a Chrome guest window). That is the real test.</li>
+  </ol>
+  <label for="addr">Sheet script address</label>
+  <input id="addr" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+  <button id="send">Send a test record</button>
+  <button id="ping" class="second">Just check the address</button>
+  <div id="out" aria-live="polite"></div>
+  <p style="margin-top:28px;font-size:14px;color:#94a3b8">Nothing here is saved anywhere except the address, which stays in this browser so you do not have to paste it twice.</p>
+</main>
+<script>
+(function () {
+  var CH = '23456789BCDFGHJKMNPQRTVWXZ';
+  var addr = document.getElementById('addr');
+  var out = document.getElementById('out');
+  try { addr.value = localStorage.getItem('rr_sheet_check_addr') || ''; } catch (e) {}
+  function say(text, good) { out.textContent = text; out.className = good === true ? 'good' : good === false ? 'bad' : ''; }
+  function tag(n) { var s = ''; for (var i = 0; i < n; i++) s += CH[Math.floor(Math.random() * CH.length)]; return s; }
+  function address() {
+    var a = addr.value.trim();
+    try { localStorage.setItem('rr_sheet_check_addr', a); } catch (e) {}
+    if (!/^https:\/\/script\.google\.com\/(a\/macros\/[A-Za-z0-9.\-]+\/|macros\/)s\/[A-Za-z0-9_\-]{20,}\/exec$/.test(a)) {
+      say('That does not look like an Apps Script web app address. It starts with https://script.google.com/ and ends with /exec.', false);
+      return '';
+    }
+    return a;
+  }
+  var blocked = 'No answer the page could read. Most likely the script is not set to "Anyone", or your district blocks it, or this device is offline. Check the deploy settings (Execute as: Me, Who has access: Anyone) and try again.';
+  document.getElementById('ping').onclick = function () {
+    var a = address(); if (!a) return;
+    say('Checking...');
+    fetch(a).then(function (r) { return r.text(); }).then(function (t) {
+      var j = null; try { j = JSON.parse(t); } catch (e) {}
+      if (j && j.ok && j.script === 'rift-runners-report') say('The address works. The script answered (record format ' + j.format + ').', true);
+      else say('Something answered, but it is not the Rift Runners script. Check that you pasted the right address.', false);
+    }).catch(function () { say(blocked, false); });
+  };
+  document.getElementById('send').onclick = function () {
+    var a = address(); if (!a) return;
+    var id = tag(6) + '-1-' + tag(3);
+    say('Sending...');
+    fetch(a, { method: 'POST', body: JSON.stringify({ format: 1, records: [{ v: 1, kind: 'test', id: id, code: 'TEST' }] }) })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var j = null; try { j = JSON.parse(t); } catch (e) {}
+        if (j && j.ok && j.got && j.got.indexOf(id) >= 0) say('It worked. Open the Sheet: the Checks tab has a new row, "Test record ' + id + ' arrived".', true);
+        else if (j && j.error) say('The script answered with a problem: ' + j.error, false);
+        else say('Something answered, but not the way the script should. Check the address and the deploy.', false);
+      })
+      .catch(function () { say(blocked, false); });
+  };
+})();
+</script>
+</body>
+</html>

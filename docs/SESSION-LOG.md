@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Teacher report batch 1, record format, Rift Scan design (Opus)
+
+- Record format version 1 written (docs/TEACHER-REPORT.md): level records at every level end, scan records, missed words with wrong taps and "heard first", which checker scored each word, supports, the Seal. No names, typed text, audio or heard text, ever.
+- Student code: teacher tag RR, a dash, 3 random characters and a check character (no vowels, no look-alikes); every single typo is caught.
+- Rift Scan designed and written (docs/RIFT-SCAN.md, Claude's reading call): word check of 12 groups (2 real, 2 made-up, World 1 to 4, stop after two weak groups in a row) and three matched cold reads decodable through World 3 with a detail and an inference question each; middle words-a-minute kept; 0 flags on check_passages.py; 12 new clips needed.
+- Prewritten and tested S-217 (studio-code/S-217, Studio f69237a): src/lib/teacherReport.ts plus small hooks in App.tsx, RuneForgePanel.tsx and RiftSealScreen.tsx. Unit 50 of 50, Sheet script 22 of 22 in a fake Sheet, browser at both sizes: a forced battle end posts one record to a faked script and the queue empties.
+- Wrote S-218 (code question on first launch, My report row, Teacher report section with Send now, Copy report and a test address). Batch: S-216, S-217, S-218.
+- Sheet script tools/apps-script/report/Code.gs (Roster, Levels, Missed words, Scans with Baseline by date, Holding, Checks, Paste, codes menu); setup steps docs/TEACHER-SHEET-SETUP.md; new test page sheet-check.html (added to test-links and the deploy list).
+- Not tested: a real Apps Script deploy and the "Anyone" question (Claude's computer cannot reach script.google.com). Mr. Scott's Sheet check answers it.
+
+---
+
 ## December 13, 2026: Teacher report brainstorm (Fable)
 
 - Mr. Scott has not heard from Cameron and is going ahead. Plan written to docs/TEACHER-REPORT.md: student codes, records to a Sheet in his work Drive, the Rift Scan baseline, the Sheet as the hub.

@@ -1,0 +1,19 @@
+S-217 edits to src/components/RiftSealScreen.tsx (Studio f69237a). Find each FIND block exactly once and replace it with the REPLACE block. Copy exactly.
+
+=== Edit 1: add the import ===
+Add this line after the last import line at the top of the file:
+import { logSealRead } from '../lib/teacherReport';
+
+=== Edit 2: the read-aloud result, after `const speed = recordSealRead(seal.id, length, r);` ===
+--- FIND ---
+        const speed = recordSealRead(seal.id, length, r);
+--- REPLACE WITH ---
+        const speed = recordSealRead(seal.id, length, r);
+        logSealRead({ passage: seal.id, length, mode: 'aloud', right: r.wordsRight, total: r.wordsTotal, wcpm: r.wcpm }); // S-217
+
+=== Edit 3: the tap check, after `const result = sealTapResult(firstPickRight);` ===
+--- FIND ---
+      const result = sealTapResult(firstPickRight);
+--- REPLACE WITH ---
+      const result = sealTapResult(firstPickRight);
+      logSealRead({ passage: seal.id, length, mode: 'tap', right: firstPickRight ? 1 : 0, total: 1, wcpm: null }); // S-217

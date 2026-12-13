@@ -1,0 +1,90 @@
+S-217 edits to src/App.tsx (Studio f69237a). Find each FIND block exactly once and replace it with the REPLACE block. Copy exactly.
+
+=== Edit 1: add the import after the line `import type { SkinId } from './data/skins';` ===
+--- FIND ---
+import type { SkinId } from './data/skins';
+--- REPLACE WITH ---
+import type { SkinId } from './data/skins';
+import { cancelBattleLog, finishBattleLog, startBattleLog, startReportSender } from './lib/teacherReport';
+
+=== Edit 2: right after the S-213 back pay useEffect, add a second useEffect ===
+--- FIND ---
+  useEffect(() => {
+    startShopOnLoad(progressRef.current.levelDifficultyStars);
+  }, []);
+--- REPLACE WITH ---
+  useEffect(() => {
+    startShopOnLoad(progressRef.current.levelDifficultyStars);
+  }, []);
+
+  // S-217: the teacher report sender: sends waiting records now, when the device comes back online, and on retries.
+  useEffect(() => {
+    startReportSender();
+  }, []);
+
+=== Edit 3: in the battle start, where Basic Training and levels split (`if (lv.isPlacement) { const initRun = ...`), add one line to each branch ===
+--- FIND ---
+    if (lv.isPlacement) {
+      const initRun = createInitialPlacementRun();
+      placementRunRef.current = initRun;
+      setPlacementRun(initRun);
+      setLastPlacementReport(null);
+    } else {
+      placementRunRef.current = null;
+      setPlacementRun(null);
+--- REPLACE WITH ---
+    if (lv.isPlacement) {
+      cancelBattleLog(); // S-217: Basic Training makes no level record
+      const initRun = createInitialPlacementRun();
+      placementRunRef.current = initRun;
+      setPlacementRun(initRun);
+      setLastPlacementReport(null);
+    } else {
+      startBattleLog(lv.id, battleDiff); // S-217: the teacher report log for this battle
+      placementRunRef.current = null;
+      setPlacementRun(null);
+
+=== Edit 4: in onBattleEnd, right after the S-213 skin shop block (it ends with `winsAfter ); }`) and before `sound.stopSpeaking();`, add the S-217 block ===
+--- FIND ---
+            winsAfter
+          );
+        }
+
+        sound.stopSpeaking();
+        speech.stop();
+--- REPLACE WITH ---
+            winsAfter
+          );
+        }
+
+        // S-217: the teacher report record for this level (src/lib/teacherReport.ts). Kept and sent only
+        // when this device has a student code.
+        if (!lv.isPlacement) {
+          finishBattleLog({
+            difficulty: countedDifficulty,
+            win: res.win,
+            stars: res.stars,
+            waves: res.waves,
+            anchor: res.anchor,
+            words: forgeStatsRef.current.forged,
+            firstTry: forgeStatsRef.current.firstTry,
+            runes: forgeStatsRef.current.runes,
+            runeFirst: forgeStatsRef.current.runeFirst,
+            supports: buildAccommodationSnapshot(
+              curProg.settings,
+              speech.getAllVoiceProfiles(),
+              speech.getAllWordVoiceOverrides()
+            ),
+            use: {
+              slowBlendUsed: forgeStatsRef.current.slowBlendUsed,
+              meaningTapped: forgeStatsRef.current.meaningTapped,
+              voiceFitMatches: forgeStatsRef.current.voiceFitMatches,
+              spanishFitMatches: forgeStatsRef.current.spanishFitMatches,
+              tapChecks: forgeStatsRef.current.tapChecks,
+              tapCheckRight: forgeStatsRef.current.tapCheckRight,
+            },
+          });
+        }
+
+        sound.stopSpeaking();
+        speech.stop();
