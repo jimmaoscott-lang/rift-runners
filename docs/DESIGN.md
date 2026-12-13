@@ -237,7 +237,7 @@ Decided (Claude with Mr. Scott, Dec 13, replaces the count-based idea from earli
 - From the first word of the level, most words come from open locks, weighted toward the lock with the most recent misses. Today the Forge does this for only 75% of words, and only after at least one lock has closed (RuneForgePanel.tsx, the "focus 75% of words" block).
 - A missed word comes back within a few words, after the support (sound tiles, slow blend, rule card).
 - The Easy accuracy bar may drop a little from today's 83 to 91% so it is reachable for a student who is learning the sound. It still asks for clear accuracy, never a count of tries.
-- Target (Mr. Scott): an Easy level takes his weakest readers under 15 minutes. S-195 sets the focus share and the Easy bar with the Lab (a flat reader, no gain across waves), and says what happens to a student who still has an open lock at about 15 minutes (Mr. Scott's call).
+- Target (Mr. Scott): an Easy level takes his weakest readers under 15 minutes. S-195 sets the focus share and the Easy bar with the Lab (a flat reader, no gain across waves), Mr. Scott (Dec 13): at about 15 minutes with a lock still open, the student keeps playing; the level goes on with focused words until they win or the Anchor falls. No cutoff and no timer on reading.
 The 90% mastery record in the progress data and the teacher view does not change.
 
 - A pattern is mastered when the student reads pattern words with about 90% accuracy across at least two separate play sessions.
