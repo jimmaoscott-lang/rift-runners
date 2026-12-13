@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 98, Barnacle Wreck ground and S-200
+
+Opus (same session as the World prompts). Studio read at d56f7c4; Studio repo only read.
+- Mr. Scott synced S-197 (359f602) and S-198, S-199 (d56f7c4) with the four banked pictures. His report: "the things sticking out the ground you can just build on" (expected: the ground trace is stage 6).
+- Checked all three: code equals the tested scratch copy apart from the pictures and the map trace; s198_barnacle.py 14 of 14 at both sizes; BUILD.md lines in. Report: Test 98.
+- Traced Barnacle Wreck's tower ground (tools/placement/areas.json, w4-l4): sand open; mast, crates, ribs, plank, seaweed, rocks, tide pools and the painted road edges closed. 618 spots; game equals the Python rule (engine_grid.py, 0 differences). engine_grid.py and spot_check.py no longer borrow Siren Reef's ground for W4-L4. New tools/placement/s200_pictures.py; placement-check.html has an S-200 section.
+- Lab on the traced roads and ground (results in tools/power-plan/step8w4l4/results/stage6/): final health Easy 0.16, Normal 0.30, Hard 0.28, Expert 0.30. Rule 3 on Hard passes.
+- S-200 prewritten (studio-code/S-200) and written up; S-197 to S-199 marked tested.
+
+---
+
 ## December 13, 2026: W4-L4 World prompts (S-197 to S-199)
 
 Opus. Studio read at 8993f1e; Studio repo only read.

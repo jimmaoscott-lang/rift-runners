@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 98: W4-L4 World sitting synced (S-197 to S-199); Barnacle Wreck ground traced; S-200 written (Studio d56f7c4, December 13, 2026)
+
+Two Studio commits on top of 8993f1e: 359f602 (S-197 map and the four banked W4-L4 pictures) and d56f7c4 (S-198 and S-199). Lint and build pass. **All three passed. One rank 2 problem (Mr. Scott's report), fixed by S-200 once run.** Headless Chrome cannot hear, use a real mic or play like a person.
+
+| Check | Result |
+|---|---|
+| Code | sim.ts, CanvasBattleEngine.ts, testPlans.ts, intel.ts, ellSpanish.ts and plannedLevels.ts equal the tested scratch copy line for line (the fog cloud look kept as written). sprites.ts differs only in the four banked pictures (map, Poison Fog, Barnacle Brute, Jelly Drifter). level1.ts differs only in AI Studio's map trace; waves and health equal S-199. BUILD.md has the three decision lines; SESSION-LOG has three entries. |
+| Map (S-197) | Traced roads sit on the painted road. Road A 2,007 px, road B 2,117 px; shared road 1,767 px (88% and 83%; sketch 86%); longest straight 186 px. Five tight AI Studio outlines (cliff and cave, wreck with mast, bell rock, two sea edges). The lower cave mouth's portal sits half off the left edge of the screen (rank 4). |
+| Browser, 1366 x 768 and 1093 x 614 | s198_barnacle.py 14 of 14 at both sizes on the synced build: Fog last at 110, both specialties open, at most 2; 23.8 a second through the Brute's shell, armor off for 3 s, no regrowth; the Jelly takes nothing; Tesla never aims or chains to the Jelly; Intel cards; no console errors apart from the speech worker. |
+| Tower ground | Today W4-L4 has no traced ground (as planned), so towers stand on the mast, crates, ribs, rocks and tide pools. S-200 trace: 618 spots on the 20 px grid (from 1,176). Game against the Python rule on the scratch copy: 618 and 618, 0 differences; Siren Reef unchanged. s189.test 64 of 64. Lab spots all legal (except the one known W2-L3 spot). |
+| Health on the traced roads and ground (winning plans) | Draft: Easy 91, Normal 77, Hard 45, Expert 36. Final: Easy 0.16 (91), Normal 0.30 (67, random 42), Hard 0.28 (45), Expert 0.30 (29, best 100). Rule 3 on Hard: no Fog 35, no Flame 48 (control 45). Passes. |
+
+**Ranked problems:**
+1. Rank 2 (students, Mr. Scott's report, fixed by S-200): towers can be built on the mast, crates, ship ribs, rocks and tide pools on Barnacle Wreck. S-200 adds the traced ground.
+2. Rank 3 (balance, fixed by S-200): on the traced roads Normal (77) and Expert (36) are easier than their bands. S-200 sets Normal 0.30 and Expert 0.30.
+3. Rank 4: the lower rift's portal is half off the left screen edge (the cave mouth is painted there). Creatures still come out and walk the road; no change unless Mr. Scott finds it confusing.
+
+**By hand (Mr. Scott, stage 8 after S-200):** Normal and Expert on Barnacle Wreck, 10 words on the mic, the Golem trap on Expert, and whether the fog cloud reads clearly.
+
+---
+
 ## Test 97: S-196 synced; Easy locks ask 80% (Studio 8993f1e, December 13, 2026)
 
 One Studio commit on top of 83e5000: 8993f1e (S-196). Lint and build pass. **Passed. No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or play like a person.

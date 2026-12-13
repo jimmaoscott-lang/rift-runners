@@ -1,0 +1,24 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit d56f7c4 (S-197, S-198 and S-199 synced). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 8087; inside: export const W4_LEVEL4: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+];
+W4_LEVEL4.wavesByDifficulty = undefined;
+W4_LEVEL4.countScale = undefined;
+W4_LEVEL4.balance = { easy: 0.16, normal: 0.25, hard: 0.28, expert: 0.285 };
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+----- REPLACE it with this exact text -----
+];
+W4_LEVEL4.wavesByDifficulty = undefined;
+W4_LEVEL4.countScale = undefined;
+W4_LEVEL4.balance = { easy: 0.16, normal: 0.30, hard: 0.28, expert: 0.30 }; // S-200: final, on the traced roads and ground (Dec 13)
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+----- END EDIT -----

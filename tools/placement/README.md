@@ -13,6 +13,7 @@ Claude's tools for the tower ground maps. Plan: `docs/PLACEMENT-FIX-PLAN.md`. Ru
 | `engine_grid.py` | Opens the built game and compares where it allows an Archer Tower (20 px grid) with `mask_rule`. Needs the build served under `/rift-runners-studio/` |
 | `spot_check.py` | Checks every Lab robot tower spot (from `studio-code/S-189/s189.test.mts`, `OUT=`) against `mask_rule` |
 | `s191_pictures.py` | S-191 before and after pictures for retraced maps and their section at the top of `placement-check.html` (rerun after `build_page.py`, which rewrites the page) |
+| `s200_pictures.py` | S-200 Barnacle Wreck before (no traced ground) and after pictures, and the S-200 section of `placement-check.html` (rerun after `build_page.py` and `s191_pictures.py`) |
 | `make_edits.py` | Writes `.edits.txt` FIND and REPLACE files from a base and a changed Studio file, and checks they rebuild the changed file exactly |
 | `road_width.py`, `overlay_before.py`, `clusters.py`, `bands.py`, `gridimg.py`, `add.py` | Helpers used while tracing |
 

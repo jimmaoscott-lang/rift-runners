@@ -23,9 +23,48 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-197: Barnacle Wreck gets its own map (two cave mouths, one folding road, the ship's bell)
+## S-200: Barnacle Wreck's tower ground and final health
 
 Status: ready
+Prewritten code: yes (studio-code/S-200)
+Goes with: W4-L4 stage 7 (Build C); Test 98 problem 1 (Mr. Scott, Dec 13: "the things sticking out the ground you can just build on"). Sync after it.
+
+Why: Barnacle Wreck has no traced tower ground yet, so towers can stand on the mast, the crates, the ship ribs, the rocks and the tide pools. Claude traced the open sand from the painting, the same way as every other map. Health is set on the traced roads and this ground. Before and after pictures: placement-check.html, S-200 section.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-200: Barnacle Wreck's tower ground and final health. Data only. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-200 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files:
+- src/data/buildGround.ts: buildGround.ts.edits.txt (2 edits: one header line, and the 'w4-l4' rows added after the 'w4-l3' rows). The rows are long lists of numbers; copy them exactly, do not reformat them.
+- src/data/level1.ts: level1.ts.edits.txt (1 edit: the W4_LEVEL4.balance line).
+- Then BUILD.md and docs/SESSION-LOG.md.
+Leave alone: src/game/buildGround.ts, CanvasBattleEngine.ts, sim.ts, bot.ts, every other map's rows, Barnacle Wreck's roads, outlines, waves, words and map picture, every other level, tower and creature numbers, speech, audio, save data, Spanish supports and every screen layout.
+
+1. Apply the files above.
+2. In BUILD.md section 3, after the S-191 tower ground line, add: "S-200: W4-L4 Barnacle Wreck ground traced from its painting (the mast, crates, ship ribs, plank, seaweed, rocks and tide pools are not open ground)."
+3. In BUILD.md, Mr. Scott's decisions, change the S-199 line "Barnacle Wreck waves and health (S-199)" so its numbers read: "final health (S-200), Easy 0.16, Normal 0.30, Hard 0.28, Expert 0.30, start 580; set by Claude on the traced roads and ground. Do not change without Claude."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-200: Barnacle Wreck tower ground and final health (Normal 0.30, Expert 0.30), from studio-code/S-200."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Barnacle Wreck: drag an Archer Tower over the broken mast, a crate, the ship ribs, a rock and a tide pool. Each turns red and is refused.
+3. Open sand works: inside the big middle fold, below the ship ribs, and on the sand left of the bell's rock.
+4. Siren Reef and one older level place towers as before.
+5. Sync.
+
+CLAUDE TESTS AFTER:
+- buildGround.ts and level1.ts equal d56f7c4 plus the edits; s189.test.mts with MASKS 64 of 64; engine_grid.py 0 differences on W4-L4; s198_barnacle.py 14 of 14 at both sizes; W4_LEVEL4.balance reads 0.16, 0.30, 0.28, 0.30. Then Mr. Scott's play check (stage 8: Normal and Expert, 10 words on the mic, the Golem trap).
+
+---
+
+## S-197: Barnacle Wreck gets its own map (two cave mouths, one folding road, the ship's bell)
+
+Status: tested (Test 98, Studio 359f602)
 Prewritten code: no (wire the banked painting and trace the roads; Claude traces the tower ground at stage 6)
 Goes with: W4-L4 stage 5 (World sitting, first prompt); brief section 1. Needs the four banked W4-L4 pictures (docs/ART-LIST-W4.md, Level 4). **Sync now.**
 
@@ -65,7 +104,7 @@ CLAUDE TESTS AFTER:
 
 ## S-198: The Poison Fog, the Barnacle Brute and the Jelly Drifter
 
-Status: ready
+Status: tested (Test 98, Studio d56f7c4)
 Prewritten code: yes for every rule and number (studio-code/S-198); the sprite paths and the looks are AI Studio's
 Goes with: W4-L4 stage 5; brief sections 3 and 4. Mr. Scott's decisions Dec 12 (bright yellow-green fog with bubbles, no sound).
 
@@ -101,7 +140,7 @@ CLAUDE TESTS AFTER:
 
 ## S-199: Barnacle Wreck's own waves and draft health
 
-Status: ready
+Status: tested (Test 98, Studio d56f7c4)
 Prewritten code: yes (studio-code/S-199)
 Goes with: W4-L4 stage 5 (last prompt of the World sitting); brief sections 2, 5 and 7. **Sync after this prompt.**
 

@@ -24,7 +24,7 @@ async def main():
       X, Y = np.meshgrid(xs, ys); pts = np.stack([X.ravel(), Y.ravel()], 1)
       res = await pg.evaluate(GRID, pts.tolist())
       eng = np.array([r['valid'] for r in res])
-      g = np.load(os.path.join(MD, f"mask_{'w4-l3' if lid == 'w4-l4' else lid}.npy")).astype(bool)
+      g = np.load(os.path.join(MD, f"mask_{lid}.npy")).astype(bool)
       pads = G.painted_pads(A.get(lid))
       py = G.mask_rule(L[lid], pts[:, 0].astype(float), pts[:, 1].astype(float), g, pads) == 0
       d = (eng != py).sum(); fails += d > 0

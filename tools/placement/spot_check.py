@@ -6,7 +6,7 @@ import geom as G
 L = G.load_levels(sys.argv[1]); S = json.load(open(sys.argv[2])); A = json.load(open(os.path.join(HERE, 'areas.json')))
 bad = n = 0
 for id_, pts in S.items():
-    src = 'w4-l3' if id_ == 'w4-l4' else id_
+    src = id_  # S-200: Barnacle Wreck has its own ground (was Siren Reef's stand-in)
     g = np.load(os.path.join(sys.argv[3], f'mask_{src}.npy')).astype(bool)
     p = np.array(pts, float); c = G.mask_rule(L[id_], p[:, 0], p[:, 1], g, G.painted_pads(A.get(src)))
     bad += int((c != 0).sum()); n += len(p)
