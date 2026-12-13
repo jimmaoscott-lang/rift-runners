@@ -1,0 +1,179 @@
+[
+ {
+  "type": "harpoon",
+  "position": {
+   "u": 0.1875,
+   "v": 0.4812
+  },
+  "buyBeforeWave": 1,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 4
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 5
+   },
+   {
+    "spec": "b",
+    "buyBeforeWave": 6
+   }
+  ]
+ },
+ {
+  "type": "harpoon",
+  "position": {
+   "u": 0.3619,
+   "v": 0.469
+  },
+  "buyBeforeWave": 1,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 3
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 4
+   },
+   {
+    "spec": "b",
+    "buyBeforeWave": 5
+   }
+  ]
+ },
+ {
+  "type": "laser",
+  "position": {
+   "u": 0.8067,
+   "v": 0.514
+  },
+  "buyBeforeWave": 1,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 5
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 6
+   },
+   {
+    "spec": "b",
+    "buyBeforeWave": 7
+   }
+  ]
+ },
+ {
+  "type": "harpoon",
+  "position": {
+   "u": 0.6359,
+   "v": 0.5298
+  },
+  "buyBeforeWave": 1,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 3
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 4
+   },
+   {
+    "spec": "b",
+    "buyBeforeWave": 5
+   }
+  ]
+ },
+ {
+  "type": "harpoon",
+  "position": {
+   "u": 0.7272,
+   "v": 0.508
+  },
+  "buyBeforeWave": 1,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 4
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 5
+   },
+   {
+    "spec": "b",
+    "buyBeforeWave": 6
+   }
+  ]
+ },
+ {
+  "type": "lens",
+  "position": {
+   "u": 0.8067,
+   "v": 0.4022
+  },
+  "buyBeforeWave": 1,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 6
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 7
+   }
+  ]
+ },
+ {
+  "type": "laser",
+  "position": {
+   "u": 0.2747,
+   "v": 0.4447
+  },
+  "buyBeforeWave": 2,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 5
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 6
+   },
+   {
+    "spec": "b",
+    "buyBeforeWave": 7
+   }
+  ]
+ },
+ {
+  "type": "frost",
+  "position": {
+   "u": 0.2747,
+   "v": 0.3414
+  },
+  "buyBeforeWave": 7,
+  "upgrades": []
+ },
+ {
+  "type": "frost",
+  "position": {
+   "u": 0.78,
+   "v": 0.355
+  },
+  "buyBeforeWave": 7,
+  "upgrades": []
+ },
+ {
+  "type": "mortar",
+  "position": {
+   "u": 0.53,
+   "v": 0.34
+  },
+  "buyBeforeWave": 8,
+  "upgrades": []
+ }
+]
