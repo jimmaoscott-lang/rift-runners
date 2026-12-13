@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-216: Try any skin never changes the student's saved skins
 
-Status: ready
+Status: ready, not run yet (Mr. Scott, Dec 13: parked for a later round; still needs to be run)
 Prewritten code: no (small screen change; the rules in src/lib/shop.ts stay)
 Goes with: Test 103 problem 1. Small; run it in the next sitting and sync with that batch.
 

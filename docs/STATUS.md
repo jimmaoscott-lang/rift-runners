@@ -57,7 +57,7 @@ Updated December 13, 2026 (Test 103, skin shop tested). Keep this to one page. R
 - Dec 11 (Test 86): S-171 to S-174 passed on Studio ff8e643. Mirror Shoals final health in; difficulty only goes down in a battle and the win counts for the lowest used; Expert opens per level after a Hard win (Teacher Mode opens all); the lock and down-only buttons work on the live site; the four ou runes re-recorded, appended without moving any older clip. Unit test 8 of 8, lint and build pass. check:audio flags left: World 4 keys missing from docs/word-ipa.json (added in the W4-L3 prewrite) and short silent tails on Mirror Shoals clips (passed by ear).
 - Older news: `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 ## Do next
-- **Mr. Scott, next AI Studio sitting:** run S-216 (Try any skin never saves), check its Done when list, sync with that sitting's batch.
+- **Still to run (parked by Mr. Scott, Dec 13):** S-216 (Try any skin never saves). Add it to a later batch; it still needs to be run.
 - **Next level:** W5-L1 brief (stage 1, Opus), then its map (stage 1b). No rank 1 or 2 problem is open.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott, when convenient:** play Mistveil Gorge on Easy at about half right and check locks no longer close beside "Now 50%"; play Mirror Shoals Easy once (0.22) and check the bonus waves choice after a boss level win.

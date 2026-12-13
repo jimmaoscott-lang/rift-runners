@@ -11,6 +11,7 @@ Newest entry at the top. Each session adds one entry.
 - src/balance unchanged; nothing in the Lab or battle numbers reads skins.
 - Found: Try any skin in Teacher Mode saves the tried skin as the student's choice (my S-214 wording, "save after every change"). Rank 3. S-216 written (no prewritten code; small screen change).
 - Prompts S-213 to S-215 marked tested. Studio repo only read.
+- Mr. Scott parked S-216 for a later round; marked "not run yet" in the prompts, STATUS and CHECKLIST.
 
 ---
 

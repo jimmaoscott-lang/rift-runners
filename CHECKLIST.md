@@ -28,7 +28,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - [x] Mr. Scott (Dec 12): the six starter tower skins are banked in the Studio (f1bfa47, src/assets/images/skin_*). Not wired in; they wait for the shop prompts
   - [x] Prompts after World 4 is complete: S-213 (prewritten logic), S-214 (shop screen), S-215 (skins in battle, cog line, banner) written Dec 13; AI Studio designs the look (Mr. Scott)
   - [x] S-213 to S-215 synced (Studio f69237a) and passed (Test 103, Dec 13)
-  - [ ] S-216: Teacher Mode Try any skin never saves (Test 103 problem 1)
+  - [ ] S-216: Teacher Mode Try any skin never saves (Test 103 problem 1). Parked by Mr. Scott (Dec 13); still needs to be run in a later round
   - [ ] Mr. Scott runs S-213 to S-215, syncs; Claude tests the batch
   - [ ] Later: Anchor glow skins (40 cogs each, Royal Gold 80), and art for Warden's Iron and Runeforged
   - Decided: a shop where every skin and price shows, plus rare skins earned by hard feats. No loot crates, no random draws. Credits are separate from crystals
