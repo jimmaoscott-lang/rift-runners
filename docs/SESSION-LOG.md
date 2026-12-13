@@ -13,6 +13,7 @@ Opus. Studio read at 7722e98; Studio repo only read.
 - Changes from the plan: Leviathan 3,200 to 1,600 (no plan won at 3,200); Pirate Wraiths halved and east road only. Draft health Easy 0.06, Normal 0.10, Hard 0.09, Expert 0.11. Rule 3 passes. Golem trap 0 of 8 on Expert on this map.
 - Reading: ea lock counts the head words; five review runes became oo runes (ploon, sloof, throom, spoom, gloof); 0 flags. Orders (12) and the World 4 Seal written (docs/W4-L5-ORDERS-AND-SEAL.md), 0 flags, 8 new clips.
 - Mr. Scott's Barnacle Wreck Expert win with no Golem (Anchor 2 of 20) logged in Test 99.
+- His answers (same day): wraiths visible on Easy only, Net Boat anchored, Leviathan on the east road. Recorded in the brief and AI-STUDIO.md decisions; stage 2 prompts tell AI Studio to add them to BUILD.md.
 
 ---
 
