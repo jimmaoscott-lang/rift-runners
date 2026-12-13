@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Teacher report brainstorm (Fable)
+
+- Mr. Scott has not heard from Cameron and is going ahead. Plan written to docs/TEACHER-REPORT.md: student codes, records to a Sheet in his work Drive, the Rift Scan baseline, the Sheet as the hub.
+- His answers: mic on at home, codes only, 3 to 5 highest-needs students first, other teachers maybe this year, school Chromebooks at home, a new computer restarts game progress.
+- His work account's Apps Script menu offers "Anyone" (screenshots). A real send from outside the district is still unproven; first test of the first batch.
+- Claude's calls: receiving address built into the game with a roster check in the Sheet; Rift Scan in place of reusing the World 3 Seal (practice would inflate it); earliest scan is the baseline.
+- Read-only look at Studio f69237a: battles, pattern accuracy, supports and placement are saved; missed words, wrong choices, comprehension answers and minutes are missing.
+- Rule change recorded in CLAUDE.md and AI-STUDIO.md: coded records may go to the teacher's district Sheet. No prompts written; next is an Opus session from S-217. Studio repo only read.
+
+---
+
 ## December 13, 2026: Test 103, S-213 to S-215 tested (Opus)
 
 - Studio f69237a (one commit on 34ea773): lint and build pass. shop.ts and skins.ts equal studio-code; the S-213 patch gives metrics.ts exactly and every S-213 App.tsx edit is intact.

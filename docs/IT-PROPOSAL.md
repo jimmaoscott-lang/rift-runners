@@ -69,6 +69,8 @@ The full proposal is the Claude doc linked above ("Rift Runners: Proposal for IT
 
 ## Dashboard plan
 
+**Dec 13:** Mr. Scott is going ahead before the district answers. The current plan and order are in `docs/TEACHER-REPORT.md`; the table below is the Dec 6 version.
+
 Based on `docs/DESIGN.md` sections 11 and 12 (written for the old build, never built). No admin view existed in any doc before Dec 6; the admin part is new.
 
 | Phase | What gets built | Data leaves the device? |

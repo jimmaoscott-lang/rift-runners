@@ -79,7 +79,7 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 
 ## Hard rules for the game (Claude enforces these in every prompt and test)
 
-- **No student data in either repo, ever.** Both repos are public. No names, student IDs, scores, Lexile levels or recordings. Progress stays on the student's device.
+- **No student data in either repo, ever.** Both repos are public. No names, student IDs, scores, Lexile levels or recordings. Progress stays on the student's device, with one exception (Mr. Scott, Dec 13): records with a student code and no name go to the teacher's own district Google Sheet (`docs/TEACHER-REPORT.md`).
 - **Student screens show no developer tools.** Playtest buttons, cutscene previews, lock clearing, unlock-all and similar tools sit behind a teacher lock.
 - **Readable text comes first.** Words students decode use Lexend (or OpenDyslexic when chosen), large, high contrast.
 - **Every word can be heard.** Any word a student must read can be tapped to hear it. Approved exception: creature intel cards that fade audio by world.
@@ -116,6 +116,7 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `docs/ARSENAL.md` | Creature and defender design notes |
 | `tools/` | Decodability checker and other helpers |
 | `studio-code/` | Code Claude prewrote and tested for AI Studio to copy, one folder per prompt |
+| `docs/TEACHER-REPORT.md` | The teacher report plan: student codes, records to the teacher's Sheet, the Rift Scan baseline, the hub |
 | `docs/LEVEL-WORKFLOW.md` | The stages every new level goes through (map first from W5-L1) |
 | `test-links.html` | Mr. Scott's bookmark page: every listening, speaking and project page. Add any new test page here, and also to the copy list in `.github/workflows/deploy.yml` ("Put the website together"), or the page is not published |
 | `word-sound-check.html` | The listening page (rebuild with `tools/word-sound-check/build.py` after a sync that adds a level) |

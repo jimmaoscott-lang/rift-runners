@@ -364,6 +364,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] IT proposal (docs/IT-PROPOSAL.md, Dec 6): before it goes to IT, a teacher-locked Stage 1 setting (speak buttons hidden, no speech worker check), a changeable teacher lock code, Mr. Scott's call on the Chrome backup engine, and a live browser check of the addresses
   - [x] Stage 1 setting, changeable teacher code and the address check done (S-121, S-122, Test 63: with Tap only on, the game reaches only its own address and Google Fonts). Left: Mr. Scott's call on the Chrome backup engine
 - [ ] Dashboards (plan in docs/IT-PROPOSAL.md, Dec 6): on-device teacher report first, then Google Sheet reports and an admin totals sheet once the district approves
+  - [x] Teacher report brainstorm (Dec 13, docs/TEACHER-REPORT.md): Mr. Scott goes ahead now; mic on at home, codes only, 3 to 5 students first; his work account offers "Anyone" for Apps Script
+  - [ ] Opus: record format, Rift Scan (baseline) and the first prewritten batch from S-217 (code entry, new saves, sender, Sheet script); first test is a record reaching an "Anyone" script with no district sign-in
+  - [ ] Hub tabs in the Sheet, designed with Mr. Scott once real rows arrive
+  - [ ] Mr. Scott: confirm the free Azure plan's monthly audio limit on his Azure page
 - [ ] Teacher report with a simple progress graph (Copy Teacher Note already exists; check it against the IEP note format)
 - [ ] Creature intel cards that fade audio by world (ARSENAL.md). Mr. Scott asked Dec 1 for an Intel button beside Loadout with a card per creature: prompts S-34 (button and cards) and S-35 (teacher read-aloud setting) built and synced Dec 1 (543f682, feddb6c). S-34 passed Mr. Scott's check (Dec 2). S-35 setting works, but Read all used the robot voice: no recorded clips. S-37 written to record the 13 card lines in Leda.
 - [ ] Still to come: scout-then-card pop-up after a new creature's first wave, Bestiary in the pause menu, tools/check_intel.py

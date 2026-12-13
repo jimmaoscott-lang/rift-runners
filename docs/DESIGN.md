@@ -597,6 +597,8 @@ Every later world adds its own creatures with new tricks (burrowers, healers, in
 
 ## 12. Teacher reports
 
+**Studio build (Dec 13, 2026):** the current plan is `docs/TEACHER-REPORT.md`. Mr. Scott's decisions: mic on at home, codes only in the Sheet, 3 to 5 students first, other teachers later. Claude's decisions: the receiving address is built into the game (students start at home, so no teacher can type it in) and the Sheet ignores codes missing from its roster; the baseline is a Rift Scan before the first level (pattern check plus two or three cold passages used nowhere else, reread at set points), in place of reusing a Rift Seal that students practise. The sections below are the older design and stand where the plan is silent.
+
 ### 12.1 How data reaches the teacher
 
 1. The game saves progress on the device during play.
