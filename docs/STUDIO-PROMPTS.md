@@ -23,13 +23,52 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Teacher report batch 4: S-224 (one small prompt)
+
+## S-224: The Rift Scan story box shows when there is more story below
+
+Status: ready
+Prewritten code: no (screen only)
+Goes with: Test 106 problem 1. Sync now.
+
+Why: at 1093 x 614 (a Chromebook at 125% zoom) the story box is about 280 pixels tall and the story needs 360 to 420. The last sentence or two are out of sight and nothing says so, so a student can press Done without reading the end of the story. The text size stays as it is.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-224: the Rift Scan story box shows when there is more story below. Do only this task. File: src/components/RiftScanScreen.tsx only.
+
+On the story screen (phase "read"), in the story box (data-testid "scan-story-box"):
+1. When the box has more story below what is showing, show a soft fade at the bottom edge of the box and a small centered line over it that says "More below" with a down arrow. It is plain text with pointer-events none (not a button).
+2. The fade and line disappear when the student has scrolled to the bottom (allow 4 pixels), and when the whole story fits. Work this out again when the box scrolls, when the passage changes and when the window resizes. On the read-aloud path, scrolling a lit sentence into view still works.
+3. Show a visible thin scrollbar on the story box (a light track and thumb that pass contrast on the dark card), so it does not hide after a moment.
+4. Do not change the story text size, the card size, the buttons or their place, or the punctuation fix from S-223.
+
+Leave alone: src/lib/riftScan.ts, src/lib/sealReading.ts and the Rift Seal screen, src/lib/teacherReport.ts, speech checking, words, audio, Spanish supports, the battle, the Balance Lab, the shop, save data, every other screen.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-224: Rift Scan story box shows a More below cue and a visible scrollbar when the story does not fit."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. At 125% zoom (or on a Chromebook), Teacher Mode, Start a Rift Scan, Start, tap through the word check to the first story: "More below" shows at the bottom of the story box. Scroll the box down: it goes away.
+3. At 100% zoom on a large screen, where the whole story fits: no "More below".
+4. Press "End scan (teacher)" to leave.
+
+CLAUDE TESTS AFTER:
+both sizes: the cue shows at 1093 x 614 on all three stories and goes at the bottom; no cue when the story fits (1366 x 768, passage 2 may still need it); Done, Start and Next still inside the window; story text 24 px; s219_221.py 106 of 106; s223_layout.py all pass.
+
+---
+
 ## Teacher report batch 3: S-222, S-223 (run in this order, sync once after S-223)
 
 Goes with: Test 105 problems 1 to 4. Students start after Claude tests this batch.
 
 ## S-222: Each student code gets its own first Rift Scan; End scan takes back a teacher scan
 
-Status: ready
+Status: tested (Test 106, Studio 4026d4c)
 Prewritten code: yes (studio-code/S-222)
 Goes with: Test 105 problems 1 and 2. Run first.
 
@@ -64,7 +103,7 @@ riftScan.ts equals studio-code/S-222 byte for byte; the two-line screen change a
 
 ## S-223: The Rift Scan story screen fits a Chromebook; punctuation sits on its word
 
-Status: ready
+Status: tested (Test 106, Studio 4026d4c); S-224 adds a scroll cue
 Prewritten code: no (screen only)
 Goes with: Test 105 problems 3 and 4. Run after S-222. Sync after this prompt.
 

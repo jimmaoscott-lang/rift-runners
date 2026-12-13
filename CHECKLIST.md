@@ -372,7 +372,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott runs S-219, S-220, S-221; Claude tests the batch (Test 105, Studio 119cc20: one rank 2, the first S-219 file was copied)
   - [x] Listening page rebuild after S-219 syncs (the 12 scan clips, Dec 13)
   - [x] Batch 3 written (Dec 13): S-222 (prewritten: first scan per student code, End scan takes back a teacher scan; 20 of 20, browser 106 of 106) and S-223 (story screen fits 1093 x 614, punctuation on its word)
-  - [ ] Mr. Scott runs S-222 then S-223, syncs once after S-223; Claude tests the batch; then the first 3 to 5 students
+  - [x] Mr. Scott ran S-222 and S-223, synced (Studio 4026d4c); Claude tested them (Test 106, Dec 13): 106 of 106 and layout 160 of 160, no rank 1 or 2 problem
+  - [x] S-224 written (Dec 13): scroll cue for the story box (Test 106 problem 1, rank 3)
+  - [ ] Mr. Scott runs S-224 (sync now); Claude tests it; then the first 3 to 5 students
   - [ ] Mr. Scott by hand: the S-221 Sheet steps (Scans row "Baseline", Levels row), the 12 scan words on the listening page, one mic scan on a Chromebook
   - [ ] Spanish teacher: the S-218 Spanish lines (code question)
   - [ ] Hub tabs in the Sheet, designed with Mr. Scott once real rows arrive

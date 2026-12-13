@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 106: S-222 and S-223 synced, Rift Scan fixes (Studio 4026d4c, December 13, 2026, Sonnet)
+
+One Studio commit on top of 119cc20: 4026d4c (S-222 and S-223 together; BUILD.md, SESSION-LOG.md, RiftScanScreen.tsx, riftScan.ts). Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or reach the speech worker.
+
+| Check | Result |
+|---|---|
+| Code (S-222) | src/lib/riftScan.ts equals studio-code/S-222 byte for byte. cancelTeacherScan is imported and is the first line of handleTeacherEndClick. |
+| Unit | s222.test.mts 20 of 20; s219.test.mts 69 of 69 on the synced code. |
+| Browser, old script | s219_221.py **106 of 106 at 1366 x 768 and at 1093 x 614** (the two misses from Test 105 are gone: second code on the same device gets its own scan, End scan takes back a teacher scan). |
+| Browser, new `tools/studio-tests/s223_layout.py` | **160 of 160 at both sizes.** Done, Start and Next are inside the window on every story (tap and aloud) and every question; the card bottom is 595 of 614 at the small size (was a button bottom at 689); no page scroll; story text 24 px, same as before; no space before a period, comma, question mark or colon on story and question screens; every word still a button; the lit sentence shows inside the story box. No console errors. |
+
+**Ranked problems:**
+1. **Rank 3 (sure about the layout, unsure how often a student stops early): at 1093 x 614 the story box scrolls and shows no sign of it.** The box is 281 px tall and the story needs 362 to 421 px, so the last sentence or two sit out of sight, and Done is always on screen. A student can press Done without reading the end. Fix: S-224 (a "More below" cue and a visible scrollbar; text size unchanged).
+2. Rank 4 (note): the lit-sentence scroll on the read-aloud path was only checked for sentence 1, because the faked speech worker fails after the first Next. Mr. Scott watches one aloud story on a Chromebook (below).
+3. Rank 4 (note): the 12 scan word clips and 10 scan voice lines are still unheard here (carried from Test 105).
+4. Rank 3 (carried from Test 105): Golem trap and Frost-ambush checks with Lenses; Easy near 73% in the Lab on W4-L5; golden sets W2-L2 to W4-L3 out of date; the 114 W4-L5 clips have no listening check.
+
+Mr. Scott checks by hand: (a) one scan with the mic on a Chromebook: a story read aloud, and the lit line stays on screen as it moves down; (b) on the scan, the speakers sound like Leda; (c) the S-221 Sheet steps, if not done yet.
+
+Next batch: S-224 (the scroll cue). After S-224 is tested, the first 3 to 5 students can start.
+
+---
+
 ## Test 105: S-219 to S-221 synced, the Rift Scan (Studio 119cc20, December 13, 2026, Opus)
 
 Three Studio commits on top of f879013: 3510464 (S-219), 27a5ef5 (S-220), 119cc20 (S-221). Lint and build pass. **One problem ranked 2 is open (problem 1); S-222 fixes it.** Students start after S-222 and S-223 are tested. Headless Chrome cannot hear, use a real mic, reach the speech worker or reach script.google.com.

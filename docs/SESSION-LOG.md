@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 106, S-222 and S-223 tested, S-224 written (Sonnet)
+
+- Studio 4026d4c (one commit for S-222 and S-223). Lint and build pass. riftScan.ts equals studio-code/S-222. s222 20 of 20, s219 69 of 69, s219_221.py 106 of 106 at 1366 x 768 and 1093 x 614.
+- New tools/studio-tests/s223_layout.py (160 of 160 at both sizes): action buttons and card inside the window on every story and question, text size 24 px, punctuation on its word, lit sentence in view.
+- Problem found (rank 3): the story box scrolls at 1093 x 614 with no cue, so the end of a story can stay hidden. Wrote S-224 (scroll cue, visible scrollbar).
+- Not checked here: audio, real mic, the lit-sentence scroll past sentence 1 (faked worker fails). Test 106 lists what Mr. Scott checks.
+
+---
+
 ## December 13, 2026: Test 105, Rift Scan tested, batch 3 written (Opus)
 
 - Studio 119cc20 (S-219 3510464, S-220 27a5ef5, S-221 119cc20). Lint and build pass.
