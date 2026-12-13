@@ -377,7 +377,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] S-225 written (Dec 13, Mr. Scott asked): Teacher Mode Pause sending / Resume sending, per device (prewritten studio-code/S-225, 15 of 15)
   - [x] Mr. Scott ran S-224 and S-225, synced (Studio 95d4557); Claude tested them (Test 107, Dec 13): s224_225 82 of 82 and 103 of 103, no rank 1 or 2
   - [x] S-226 written (Dec 13): visible scrollbar and larger More below (Test 107 problem 1, rank 3)
-  - [ ] Mr. Scott runs S-226 (sync now); Claude tests it. The first 3 to 5 students can start now.
+  - [x] Mr. Scott runs S-226 (sync now); passed, Test 108 (Studio 7dd3418, bar 10 px at 13.4 to 1, cue 14 px)
+  - [ ] The first 3 to 5 students start; next level work is the W5-L1 brief (stage 1, Opus)
   - [ ] Mr. Scott by hand: the S-221 Sheet steps (Scans row "Baseline", Levels row), the 12 scan words on the listening page, one mic scan on a Chromebook
   - [ ] Spanish teacher: the S-218 Spanish lines (code question)
   - [ ] Hub tabs in the Sheet, designed with Mr. Scott once real rows arrive

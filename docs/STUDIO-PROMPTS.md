@@ -27,7 +27,7 @@ CLAUDE TESTS AFTER:
 
 ## S-226: Rift Scan story box: a scrollbar students can see, and a larger "More below"
 
-Status: ready
+Status: tested (Test 108, Studio 7dd3418)
 Prewritten code: no (screen only)
 Goes with: Test 107 problems 1 and 2. Sync now.
 

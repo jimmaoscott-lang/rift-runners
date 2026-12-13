@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 108, S-226 tested (Sonnet)
+
+- Studio 7dd3418 (S-226). Lint and build pass. The new CSS only adds four .scan-story-scroll rules, so no other scrollbar changed.
+- New tools/studio-tests/s226_scrollbar.py: 53 of 53 at 1093 x 614 (bar 10 px, thumb rgb(165, 243, 252) on track rgb(71, 85, 105), 13.4 to 1 against the card, cue 14 px bold, none at the bottom) and 47 of 47 at 1366 x 768 (no overflow, no bar, no cue). s224_225 82 and 103, s223_layout 160 of 160 at both sizes.
+- No rank 1 or 2 open. No new prompt needed; the first 3 to 5 students can start. Not checked here: audio, real mic, the real Apps Script.
+
+---
+
 ## December 13, 2026: Test 107, S-224 and S-225 tested, S-226 written (Sonnet)
 
 - Studio 95d4557 (ab8d04f S-224, 95d4557 S-225). Lint and build pass. teacherReport.ts equals studio-code/S-225. Unit: s225 15 of 15, s221 10, s222 20, s219 69. Browser: s219_221 106 of 106, s223_layout 160 of 160, new tools/studio-tests/s224_225.py 82 of 82 (1366 x 768) and 103 of 103 (1093 x 614).

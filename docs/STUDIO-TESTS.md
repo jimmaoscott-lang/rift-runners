@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 108: S-226 synced, the story box scrollbar and cue size (Studio 7dd3418, December 13, 2026, Sonnet)
+
+One Studio commit on top of 95d4557: 7dd3418 (S-226). It changes RiftScanScreen.tsx (two lines), src/index.css (19 lines added, none removed) and SESSION-LOG.md. Lint and build pass. **No problem ranked 1 or 2 is open; Test 107 problems 1 and 2 are fixed.** Headless Chrome cannot hear, use a real mic, reach the speech worker or reach script.google.com.
+
+| Check | Result |
+|---|---|
+| Code | The story box has class scan-story-scroll and the old Tailwind scrollbar classes are gone. The new CSS is four rules, all starting with .scan-story-scroll; the global ::-webkit-scrollbar rules are unchanged (the diff removes nothing), so no other scrollbar moved. |
+| Scrollbar, 1093 x 614 | New `tools/studio-tests/s226_scrollbar.py`: 53 of 53. On all three stories the bar is 10 px wide, track rgb(71, 85, 105), thumb rgb(165, 243, 252). Contrast worked out from those colors: thumb against the card 13.4 to 1 (was 1.8 to 1), thumb against the track 6.1 to 1. A screenshot shows a bright bar along the right edge. |
+| Cue | 14 px, bold, still a div with pointer-events none, inside the box; shows only when the story overflows (362, 421 and 362 px in a 281 px box); goes at the bottom. |
+| 1366 x 768 | s226_scrollbar.py 47 of 47: the stories fit, so no bar and no cue. |
+| Older scripts | s224_225.py 82 of 82 at 1366 x 768 and 103 of 103 at 1093 x 614. s223_layout.py 160 of 160 at both sizes. No console errors. |
+
+**Ranked problems:** none new.
+1. Rank 4 (carried): the lit-sentence scroll on the read-aloud path past sentence 1, the 12 scan word clips and 10 scan voice lines are unheard here; the real Apps Script cannot be reached from here.
+2. Rank 4 (carried): s216_218.py is out of date since S-219 and S-221.
+3. Rank 3 (carried from Test 105): Golem trap and Frost-ambush checks with Lenses; Easy near 73% in the Lab on W4-L5; golden sets W2-L2 to W4-L3 out of date; the 114 W4-L5 clips have no listening check.
+
+Mr. Scott checks by hand: one Rift Scan on a Chromebook at 125% zoom (the bright bar and "More below"), one story read aloud with the mic, Pause and Resume sending against the real Sheet.
+
+Next batch: none is waiting. The first 3 to 5 students can start. The next level (W5-L1) begins with its brief, stage 1, in an Opus session.
+
+---
+
 ## Test 107: S-224 and S-225 synced, story cue and Pause sending (Studio 95d4557, December 13, 2026, Sonnet)
 
 Two Studio commits on top of 4026d4c: ab8d04f (S-224) and 95d4557 (S-225). Lint and build pass. **No problem ranked 1 or 2 is open.** The first 3 to 5 students can start; one small scrollbar fix (S-226) follows and does not need to hold them. Headless Chrome cannot hear, use a real mic, reach the speech worker or reach script.google.com.
