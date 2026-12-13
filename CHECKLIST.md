@@ -366,9 +366,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Dashboards (plan in docs/IT-PROPOSAL.md, Dec 6): on-device teacher report first, then Google Sheet reports and an admin totals sheet once the district approves
   - [x] Teacher report brainstorm (Dec 13, docs/TEACHER-REPORT.md): Mr. Scott goes ahead now; mic on at home, codes only, 3 to 5 students first; his work account offers "Anyone" for Apps Script
   - [x] Opus (Dec 13): record format, Rift Scan design and text (docs/RIFT-SCAN.md), Sheet script and setup steps, sheet-check.html, S-217 prewritten and tested (studio-code/S-217), S-218 written
-  - [ ] Mr. Scott: test Sheet on the Hayden account, Sheet check; then the work account, Sheet check from a device with no district sign-in ("Anyone" proven or not)
+  - [x] Mr. Scott (Dec 13): work account Sheet check works signed in to the district; Error 404 from incognito and his personal account (outsiders blocked)
+  - [ ] Mr. Scott: setup part E (deploy setting check, new script, "Anyone within Brazosport ISD", "Send as a signed-in student" on a district Chromebook)
   - [ ] Mr. Scott runs S-216, S-217, S-218, syncs; Claude tests the batch
-  - [ ] Next batch: S-219 (Rift Scan logic, prewritten), S-220 (Rift Scan screen, 12 new clips), S-221 (Mr. Scott's Sheet address in the game)
+  - [ ] Next batch: S-219 (Rift Scan logic, prewritten), S-220 (Rift Scan screen, 12 new clips), S-221 (Mr. Scott's Sheet address in the game, plus the signed-in send if it works)
   - [ ] Spanish teacher: the S-218 Spanish lines (code question)
   - [ ] Hub tabs in the Sheet, designed with Mr. Scott once real rows arrive
   - [ ] Mr. Scott: confirm the free Azure plan's monthly audio limit on his Azure page

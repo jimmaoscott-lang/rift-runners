@@ -131,26 +131,44 @@ function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Opening the address in a browser shows this. Handy to check the deploy. */
-function doGet() {
-  return json_({ ok: true, script: 'rift-runners-report', format: FORMAT });
+/**
+ * Opening the address in a browser shows a short "ok" answer (handy to check the deploy).
+ * Signed-in send (Dec 13): when the district allows only its own accounts, the game sends through a script tag
+ * with the student's district sign-in: ?callback=<name>&d=<{"records":[...]}> and gets <name>({...}) back.
+ * The script never reads or stores who is signed in.
+ */
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  var cb = typeof p.callback === 'string' && /^[A-Za-z_$][A-Za-z0-9_$]{0,40}$/.test(p.callback) ? p.callback : '';
+  var reply = { ok: true, script: 'rift-runners-report', format: FORMAT };
+  if (cb && typeof p.d === 'string' && p.d) {
+    reply = receive_(p.d);
+  }
+  if (!cb) return json_(reply);
+  return ContentService.createTextOutput(cb + '(' + JSON.stringify(reply) + ');')
+    .setMimeType(ContentService.MimeType.JAVASCRIPT);
 }
 
 function doPost(e) {
   var text = e && e.postData && typeof e.postData.contents === 'string' ? e.postData.contents : '';
-  if (!text || text.length > MAX_BODY) return json_({ ok: false, error: 'empty or too big' });
+  return json_(receive_(text));
+}
+
+/** Both ways in (POST body, or the signed-in send's d= text) end here. */
+function receive_(text) {
+  if (!text || text.length > MAX_BODY) return { ok: false, error: 'empty or too big' };
   var body;
   try {
     body = JSON.parse(text);
   } catch (err) {
-    return json_({ ok: false, error: 'not JSON' });
+    return { ok: false, error: 'not JSON' };
   }
-  if (!body || !Array.isArray(body.records)) return json_({ ok: false, error: 'no records' });
-  if (body.records.length > MAX_RECORDS) return json_({ ok: false, error: 'too many records' });
+  if (!body || !Array.isArray(body.records)) return { ok: false, error: 'no records' };
+  if (body.records.length > MAX_RECORDS) return { ok: false, error: 'too many records' };
   var lock = LockService.getScriptLock();
-  if (!lock.tryLock(20000)) return json_({ ok: false, error: 'busy, try again' });
+  if (!lock.tryLock(20000)) return { ok: false, error: 'busy, try again' };
   try {
-    return json_({ ok: true, got: addRecords_(body.records) });
+    return { ok: true, got: addRecords_(body.records) };
   } finally {
     lock.releaseLock();
   }

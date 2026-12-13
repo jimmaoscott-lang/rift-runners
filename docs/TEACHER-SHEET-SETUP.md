@@ -36,6 +36,14 @@ If the work account will not let you pick "Anyone" or the deploy fails, stop and
 3. **The real test:** do step 2 again on a device that is not signed in to your district account: your phone on cell data, or a Chrome guest window. If that also says "It worked", students at home can send.
 4. Send Claude one line: which account, and whether both checks worked. Do not send the address in chat yet if it is the work one; Claude will tell you where it goes.
 
+## E. If outside devices get Error 404 (the district blocks outsiders)
+
+1. Open the Apps Script page. **Deploy**, **Manage deployments**. Check that "Who has access" says **Anyone** and that the address you tested is this deployment's Web app URL. If it was already Anyone, the district is blocking outsiders. Go on to step 2.
+2. Paste the newest script (same as A4 and A5; it adds the signed-in send).
+3. **Deploy**, **Manage deployments**, the pencil. Version: **New version**. Who has access: **Anyone within Brazosport ISD**. **Deploy**. The address stays the same.
+4. On a **school Chromebook signed in with a district account** (a student test account, or yours), open the Sheet check page, paste the address, press **Send as a signed-in student**. Then try it on your phone or an incognito window: there it should fail.
+5. Tell Claude which worked.
+
 ## Later
 
 - Each new student: **Rift Runners**, **Make 5 student codes**, and give one code to the student with the game's address.

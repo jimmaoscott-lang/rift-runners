@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Sheet check result, signed-in send (Opus)
+
+- Mr. Scott: the work account Sheet check worked from his district sign-in; Error 404 from incognito and his personal Google account. Read as the district blocking outsiders (deploy setting still to confirm).
+- Added the signed-in send: Code.gs doGet takes `callback` and `d` and answers through a script tag, so a district-only script ("Anyone within Brazosport ISD") can take records from students' signed-in school Chromebooks. The script never reads who is signed in. Fake Sheet check 25 of 25; sheet-check.html has a "Send as a signed-in student" button (tested against a faked script, working and 404).
+- Setup part E written. S-216 to S-218 still run as written; records wait on the device until S-221.
+
+---
+
 ## December 13, 2026: Teacher report batch 1, record format, Rift Scan design (Opus)
 
 - Record format version 1 written (docs/TEACHER-REPORT.md): level records at every level end, scan records, missed words with wrong taps and "heard first", which checker scored each word, supports, the Seal. No names, typed text, audio or heard text, ever.

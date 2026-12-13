@@ -19,7 +19,7 @@ Sheet.prototype.getRange = function (r, c, nr = 1, nc = 1) {
 const ctx = {
   SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: (n) => sheets[n] || null, insertSheet: (n) => (sheets[n] = new Sheet(n)) }) },
   LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock: () => {} }) },
-  ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (t) => ({ text: t, setMimeType() { return this; } }) },
+  ContentService: { MimeType: { JSON: 'json', JAVASCRIPT: 'js' }, createTextOutput: (t) => ({ text: t, setMimeType() { return this; } }) },
   JSON, Math, Date, String, Number, Array, isFinite, isNaN, Object, console,
 };
 vm.createContext(ctx); vm.runInContext(src, ctx);
@@ -80,5 +80,10 @@ const lvl = { ...game.records[0], id: 'EEEEEE-1-FFF' };
 sheets.Paste.appendRow(['Rift Runners report for ...']); sheets.Paste.appendRow(['RR1 ' + JSON.stringify(lvl)]); sheets.Paste.appendRow(['RR1 {broken']);
 const added = ctx.addPastedReports();
 ok(added === 1 && sheets.Levels.rows.length === 3, 'pasted report added');
+// signed-in send (script tag)
+const g1 = ctx.doGet({ parameter: { callback: 'rrcb1', d: JSON.stringify({ records: [{ v: 1, kind: 'test', id: 'TQ7BCE-1-XYZ', code: 'TEST' }] }) } }).text;
+ok(/^rrcb1\(\{"ok":true,"got":\["TQ7BCE-1-XYZ"\]\}\);$/.test(g1) && sheets.Checks.rows.length === 3, 'signed-in send ' + g1);
+ok(ctx.doGet({ parameter: { callback: 'alert(1)//' } }).text.startsWith('{'), 'bad callback name refused');
+ok(/^rrcb2\(\{"ok":true,"script"/.test(ctx.doGet({ parameter: { callback: 'rrcb2' } }).text), 'signed-in ping');
 console.log(`${pass} of ${pass + fail} passed`);
 process.exit(fail ? 1 : 0);
