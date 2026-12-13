@@ -232,8 +232,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
       - [x] Mr. Scott: run S-191, sync (done Dec 12, Studio f293026; Claude's Test 94 passed)
       - [ ] Mr. Scott: tap around the five spots from Dec 12 on the live site
       - [x] Claude (Sonnet, Dec 12): reran the Lab after side on Studio db7252d (76 cells, tools/placement/retune/retune_db7252d.jsonl); wrote S-192 (studio-code/S-192: 16 health lines, 39 of 76 cells move). W4-L2 decided: keep the water closed, cut health (Easy 0.25 to 0.114, Normal 0.33 to 0.218)
-      - [ ] **S-192 ON HOLD (Dec 12):** Mr. Scott's Expert play of Furnace Core and Mistveil Gorge felt right at today's health, but the Lab says Furnace Core is unwinnable. Fable session (docs/FABLE-DIFFICULTY.md) analyzes the runs and proposes a way to set difficulty; Claude then decides what ships
-      - [ ] Mr. Scott: start the Fable session (starting message in the session log)
+      - [x] Fable difficulty review done and merged (docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md, Dec 13). S-192 cancelled. Mr. Scott played Furnace Core Normal, Easy, Mirror Shoals Normal, Easy and Dawnbreak Expert (Section 6)
+      - [ ] Mr. Scott: run S-193 (Furnace Core Normal 0.27, Mirror Shoals Easy 0.22, bonus waves on W1-L5 and W2-L5), then S-194 (Lab robot spot repair), sync once
+      - [ ] Claude (Sonnet): test S-193 and S-194; rerun the four calibration cells on the synced build
+      - [ ] Mr. Scott: one play of Mirror Shoals Easy at 0.22 to confirm; then Siren Reef Normal if time (Fable play order 6)
+      - [ ] **Rift Lock rule on Easy and Normal (Claude, Opus, before any more health work):** the lock rule needs 83 to 91% first try right on every difficulty; a reader at 4 in 10 needs over 1,000 words to close a level, and the robot hides it because its reader gains 5 points a wave. Set a softer Easy and Normal rule, then a flat reader in the robot for Easy and Normal (docs/DESIGN.md 5.1, Dec 13 note). Prewrite as S-195
+      - [ ] Claude (after S-194 and S-195): rerun Expert on all levels with the repaired robot (8 seeds) and step Hard, Normal and Easy down from Expert (Fable Section 3); Mr. Scott plays only cells outside their range
+      - [ ] Later, Mr. Scott's idea to confirm: bonus waves pay from kills (Fable Section 6)
       - [ ] Later (World 2 revisit): retrace W2-L5's road so it stops crossing the rune pads (Test 92 problem 3)
     - [ ] Claude (stage 2, World, after the placement fix): W4-L4 map prompt (trace both roads; open sea no-build), Poison Fog, Barnacle Brute, Jelly Drifter, Mist Stalkers in the waves, draft waves and health (prewritten); after the S-188 sync
     - [ ] W4-L5 brief: use the Dec 12 ideas (docs/ARSENAL.md, "Decided for W4-L5 on"): first map with the Anchor near the middle and roads from two sides; Eel Strike leaps Golems and Spike Pits. Later: Net Boat at W4-L6, pond-bridge crossings where a map has water, radiation beam at W7-L3. Anchor healer dropped

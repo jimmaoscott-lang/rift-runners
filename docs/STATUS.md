@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 12, 2026 (Test 94: S-191 and S-188B passed on Studio db7252d): the four maps are retraced and synced. The Lab ran on that ground and S-192 (health on the final ground) is written, ready to run. S-132, S-133 and S-93 are on hold (Mr. Scott, Dec 7). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 13, 2026 (Fable difficulty review merged; S-193 and S-194 ready; S-192 cancelled). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 12, 2026 (Test 94: S-191 and S-188B passed on Studio db7252d): 
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 13 (Opus): Fable's difficulty review merged (docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md). S-192 cancelled. S-193 (prewritten): Furnace Core Normal 0.27 and Mirror Shoals Easy 0.22 from Mr. Scott's plays, bonus waves on for Thornking's Heart and The Furnace Core. S-194 (prewritten): the Lab robot no longer uses tower spots that reach no road (Ironrift 15, Furnace Core 14 before; 0 after). New scoring tool tools/difficulty/score.mts (winning plans; the mix score is retired). New top problem: the Rift Lock rule asks 83 to 91% right on every difficulty, so a weak reader can need hundreds of words to finish; S-195 softens it on Easy and Normal (decided in DESIGN.md 5.1).
 - Dec 12 (Mr. Scott play check, S-192 on hold): he and his son played Furnace Core and Mistveil Gorge on Expert at today's health on the new ground; both felt where they should (several attempts each). The Lab says Furnace Core Expert at 0.22 cannot be won (S-192 would cut it to 0.175). The method may be off, so nothing ships from S-192 until a Fable session looks at all 152 saved runs (docs/FABLE-DIFFICULTY.md).
 - Dec 12 (S-192 prewritten, Sonnet): Lab after side on Studio db7252d, all 76 cells: 37 hold, 39 move. Biggest cuts: W4-L2 Easy 0.25 to 0.114 and Normal 0.33 to 0.218 (the closed deep water took away its easy wins; Claude keeps the water closed and cuts health), W2-L5 down 20 to 28%, W2-L3 Easy and Normal down 14 to 27%, W4-L3 Easy 0.24 to 0.174, W1-L5 Easy 0.435 to 0.316. Up: W3-L4 Easy, Normal, Hard (6 to 13%). Tested on a scratch copy: all 76 numbers read back right, lint and build pass, edits apply cleanly. studio-code/S-192, prompt S-192 ready. Numbers: tools/placement/retune/.
 - Dec 12 (stage 4, Barnacle Wreck listening): Mr. Scott marked two wrong: twow and wole (made-up tap choices; both need long o). S-188B re-records them. S-191 synced (Studio f293026); its two files equal studio-code. Mr. Scott asked about syncing the shop before the S-191 test: fine (see the session log).
@@ -39,8 +40,8 @@ Updated December 12, 2026 (Test 94: S-191 and S-188B passed on Studio db7252d): 
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott:** tap around the five Dec 12 spots on the live site (S-191 and S-188B are in and tested).
 2. **Mr. Scott, optional:** sync the shop work (fewer than 150 files and 15 MB per sync).
-3. **S-192 is ON HOLD** (do not run). Mr. Scott and his son found Furnace Core and Mistveil Gorge on Expert right at today's health, but the Lab robot calls Furnace Core impossible, so the robot may read levels too hard. **Fable session:** docs/FABLE-DIFFICULTY.md (writes docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md). Then Claude decides what to ship and how to set health for W4-L4 on.
-4. **Claude (Sonnet tests S-192; Opus then writes):** the W4-L4 World prompts on the fixed code (its map gets a ground map traced with the World batch).
+3. **Mr. Scott:** run S-193, then S-194, sync once. Then play Mirror Shoals Easy once (0.22) and check the bonus waves choice on a boss level.
+4. **Claude:** test S-193 and S-194 (Sonnet); then S-195, the Easy and Normal lock rule (Opus); then the W4-L4 World prompts on the fixed code (its map gets a ground map traced with the World batch).
 5. **Mr. Scott, later:** at the Barnacle Wreck play check, try the Golem trap on Expert.
 6. **Mr. Scott, optional, spare AI Studio time:** bank the Siren Reef repaint (docs/ART-LIST-W4.md, W4-L3-A2), run S-185, sync. (Its ground map would need retracing; tell Claude before running it.)
 7. **Mr. Scott, when convenient:** on the learning card page re-check boxes that say "Re-recorded since you marked it"; listen to the Saltglass Shore section of the listening page; send the Spanish teacher the Spanish review link. Also on the to-do: the music prompt.

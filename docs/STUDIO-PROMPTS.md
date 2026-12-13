@@ -23,6 +23,82 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-193: Two health numbers from Mr. Scott's play, and bonus waves on every level
+
+Status: ready
+Prewritten code: yes (studio-code/S-193)
+Goes with: docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md, Section 6 (Mr. Scott's Dec 12 plays and decision). Runs first in the batch. No sync needed until after S-194.
+
+Why: Mr. Scott played The Furnace Core on Normal at 0.323 about 8 times with no win, then won on the first try with the Creature health dial at 84% (0.27). He lost The Mirror Shoals on Easy once and won once at 0.25 while reading well above the Easy target reader. He also decided that every level offers bonus waves; Thornking's Heart and The Furnace Core were the only two with none. S-192 is cancelled: every other health number stays as it is.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-193: set two health numbers and turn bonus waves on for the two boss levels. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-193 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. level1.ts.edits.txt lists 4 FIND and REPLACE blocks for src/data/level1.ts; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files to change: src/data/level1.ts (4 edits), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else (other health numbers, waves, creatures, towers, word lists, src/data/buildGround.ts, src/balance/, audio, save data, the bonus wave code in src/game/CanvasBattleEngine.ts).
+
+1. Apply the 4 edits. They set:
+   - Thornking's Heart (w1-l5): bonusSurgeWaves 3 (was 0).
+   - The Furnace Core (w2-l5): bonusSurgeWaves 3 (was 0), Normal health 0.27 (was 0.323).
+   - The Mirror Shoals (w4-l2): Easy health 0.22 (was 0.25).
+2. In BUILD.md, Mr. Scott's decisions, add these three lines:
+   - "Bonus waves on every level (Mr. Scott, Dec 12): every level offers 3 bonus waves after the win, the World 1 and World 2 boss levels included (S-193)."
+   - "Health from play (Mr. Scott and Claude, Dec 13, S-193): The Furnace Core Normal 0.27 and The Mirror Shoals Easy 0.22, set from Mr. Scott's plays. A health number Mr. Scott has played and approved is locked; only Claude changes it, and only after a new play."
+   - "S-192 is cancelled (Claude, Dec 13). Do not run it. Every other health number stays as it is."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-193: Furnace Core Normal 0.27, Mirror Shoals Easy 0.22, bonus waves on for w1-l5 and w2-l5 (studio-code/S-193)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Win Thornking's Heart or The Furnace Core on any difficulty: the bonus waves choice appears after the final wave. (Bonus waves reuse the last waves, so the boss comes back, stronger. The win is already saved.)
+3. Every other level still opens and plays as before.
+
+CLAUDE TESTS AFTER:
+- src/data/level1.ts equals db7252d plus the 4 edits, byte for byte; nothing else in src changed; every level has bonusSurgeWaves 3; lint, build.
+
+---
+
+## S-194: Repair the Lab robot's tower spots on tight maps
+
+Status: ready
+Prewritten code: yes (studio-code/S-194)
+Goes with: docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md, finding B and Step 1. Runs after S-193. Sync after it (one sync for the batch).
+
+Why: on maps with little open ground the Lab robot scans for tower spots, and it kept spots that reach no road: 15 of 35 on Ironrift Crossing and 14 of 34 on The Furnace Core. That made those maps look harder to the robot than they are for a person, and it is why S-192 wanted to cut Ironrift's health. The repair scans finer, takes the spots with the best road reach first and drops any spot that reaches no road. Only the robot changes; no student sees a difference.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-194: repair how the Balance Lab robot picks tower spots on tight maps. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-194 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. edits.txt lists 2 FIND and REPLACE blocks: EDIT 1 is in src/balance/bot.ts (inside samplePlacementSpots, the grid scan block that starts "// S-189: maps with little open ground get a 20 px grid scan"), EDIT 2 is in src/balance/labTypes.ts (the LAB_ROBOT_VERSION line). Apply them in order; each FIND appears once in its file. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files to change: src/balance/bot.ts (1 edit), src/balance/labTypes.ts (1 edit), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else. In particular src/game/ (the game's own placement rule), src/data/buildGround.ts, src/data/level1.ts, the Lab screen (src/components/BalanceLabScreen.tsx), words, audio and save data.
+
+Must keep working: tower placement in the game exactly as now (the robot change does not touch it), the Balance Lab screen and its runs, Teacher Mode, speech checking, Spanish supports, save data.
+
+1. Apply the 2 edits.
+2. In BUILD.md, Mr. Scott's decisions, add: "Lab robot v2.9 (Claude, Dec 13, S-194): on tight maps the robot scans for tower spots on a 6 px grid, takes the spots with the best road reach first, and never uses a spot with no road within reach. Do not change the robot's spot rules without Claude."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-194: Lab robot v2.9, tower spot repair on tight maps (studio-code/S-194)."
+4. Sync now.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync (this is the batch sync; it includes S-193).
+3. Open the Balance Lab (Builder Mode): the line at the top reads "Robot v2.9 (S-194, Dec 13 2026)". Nothing else on the Lab screen looks different.
+4. Play any level once: placing towers works exactly as before.
+
+CLAUDE TESTS AFTER:
+- bot.ts and labTypes.ts equal db7252d plus the 2 edits, byte for byte; nothing else in src changed; lint, build; s189.test.mts passes; tools/difficulty/dead_spots.mts shows 0 dead spots on all 20 maps; the four calibration cells in studio-code/S-194/README.md give the same numbers on the synced build.
+
+---
+
 ## S-188B: Re-record two wrong sounds (twow, wole)
 
 Status: tested (Test 94, Studio db7252d; Mr. Scott listened, both words pass)
@@ -66,7 +142,7 @@ CLAUDE TESTS AFTER:
 
 ## S-192: Health on the final tower ground (16 lines, 39 of the 76 tuned cells)
 
-Status: ON HOLD (Dec 12). Do not run. Mr. Scott and his son played Furnace Core and Mistveil Gorge on Expert at today's health and both felt right, while the Lab robot called Furnace Core impossible on the new ground. The robot may read some levels too hard, so S-192 would make the game easier than wanted. A Fable session (docs/FABLE-DIFFICULTY.md) analyzes the runs first.
+Status: CANCELLED (Dec 13). Do not run. Fable's review (docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md) found most of its moves came from a robot flaw or noise; Mr. Scott's plays set the two cells that needed a change (S-193). Was on hold from Dec 12: Mr. Scott and his son played Furnace Core and Mistveil Gorge on Expert at today's health and both felt right, while the Lab robot called Furnace Core impossible on the new ground. The robot may read some levels too hard, so S-192 would make the game easier than wanted. A Fable session (docs/FABLE-DIFFICULTY.md) analyzes the runs first.
 Prewritten code: yes (studio-code/S-192)
 Goes with: Test 94 problem 2; docs/PLACEMENT-FIX-PLAN.md. Sync after it. Play check afterward (see Done when).
 

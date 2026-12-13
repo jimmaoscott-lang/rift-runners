@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Fable review merged; S-193 and S-194
+
+Opus. Studio read at db7252d (no new commits); Studio repo only read.
+- Merged PR 2 (docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md). S-192 cancelled.
+- S-193 prewritten (studio-code/S-193): Furnace Core Normal 0.27, Mirror Shoals Easy 0.22, bonusSurgeWaves 3 on W1-L5 and W2-L5. 4 values move, lint and build pass, bonus waves run in the sim.
+- S-194 prewritten (studio-code/S-194): robot tower spot scan on tight maps at 6 px, best road reach first, no spot without road in reach; robot v2.9. Dead spots 15 and 14 to 0; s189 test 63 of 63.
+- Retired the mix score; tools/difficulty/score.mts reports winning plans. Calibration: Furnace Core Expert 8%, Mistveil Expert 50%, Furnace Core Normal 39% at 0.323 and 55% at 0.27, Mirror Shoals Easy 67% at 0.22.
+- Lock length finding checked: the lock rule is 83 to 91% on every difficulty and the robot's reader gains 5 points a wave. Decided: softer count-based locks on Easy and Normal (DESIGN.md 5.1); numbers in S-195.
+- AI-STUDIO decisions updated (bonus waves, health from play, robot v2.9, kill pay idea pending).
+
+---
+
 ## December 12, 2026: S-192 on hold; Fable difficulty review written
 
 Sonnet. Mr. Scott and his son played Furnace Core and Mistveil Gorge on Expert at today's health on the new ground and both felt right (several attempts). The Lab calls Furnace Core Expert unwinnable at that health, so S-192 would make it easier than approved. Claude agreed the robot may read levels too hard and that cutting health to match it would leave the rest of the build too easy. S-192 marked on hold in STUDIO-PROMPTS, STATUS and CHECKLIST. Wrote docs/FABLE-DIFFICULTY.md: the problem, the data files, five questions, and the one file Fable delivers (docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md). Nothing in the Studio changed.

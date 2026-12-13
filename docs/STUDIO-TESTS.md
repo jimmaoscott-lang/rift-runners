@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Fable review checked; S-193 and S-194 written (Studio db7252d, December 13, 2026)
+
+Not a Studio test: no Studio commit since db7252d. Claude merged Fable's review (PR 2), reproduced its key numbers, and tested S-193 and S-194 on scratch copies. Lint and build pass on both. Headless runs cannot hear, use a mic or play like a person.
+
+| Check | Result |
+|---|---|
+| Fable finding B (dead spots) | Reproduced exactly: Ironrift Crossing 15 of 35 robot tower spots reach no road, The Furnace Core 14 of 34. With S-194: 0 on all 20 maps. |
+| Expert anchors, repaired robot, 8 seeds | Furnace Core 0.22: winning plans 8%, best plan 95 / 57. Mistveil Gorge 0.213: 50%, 100 / 99. Same as Fable. |
+| Furnace Core Normal | 0.323: 39% (Mr. Scott lost about 8 times). 0.27: 55%, best 95 / 91 (he won on the first try). |
+| Mirror Shoals Easy | 0.22: 67%, random plans 40%, best 95 / 99. |
+| S-193 | Exactly 4 values move in all 20 levels; no level left without bonus waves; the robot plays 3 bonus waves on both boss levels. |
+| S-194 | Edits reproduce the tested files; s189.test.mts 63 of 63; about 0.2 s more per robot run on four tight maps. |
+
+**Ranked problems:**
+1. **Rank 1 (students): the Rift Lock rule can keep a struggling reader in a level for hundreds of words.** Every difficulty asks 83 to 91% first try right in the last 6 to 11 reads of each pattern. Rough model: a reader at 4 in 10 needs over 1,000 words to close every lock; at 6 in 10 about 200 on Furnace Core's rule and about 700 on a 9 of 10 rule. Mr. Scott's Easy plays at 61% and 69% ran 98 and 112 words. The Lab misses it because its reader gains 5 points a wave. Fairly sure of the size (simple model, real words are not spread evenly). Fix: S-195, a softer Easy and Normal lock rule (decided in docs/DESIGN.md 5.1), then a flat reader in the robot for Easy and Normal. No new level starts until it is in.
+2. Rank 2: the robot's Easy and Normal numbers sit below Fable's bands on cells that play fine (Furnace Core Normal 55% against 60 to 70; Mirror Shoals Easy 67% and random 40% against 85 to 95 and 70). Partly the lock rule above; recheck the bands after S-195. Sure of the numbers, unsure of the cause.
+3. Rank 3: bonus waves on the boss levels bring the boss back at 1.4 to 1.9 times health. Optional and after the saved win; Mr. Scott can say if it feels unfair.
+4. Rank 3: still open: Mr. Scott's tap check of the five Dec 12 spots.
+
+**By hand (Mr. Scott):** after the sync, win Thornking's Heart or The Furnace Core and check the bonus waves choice appears; play Mirror Shoals Easy once at 0.22.
+
+---
+
 ## Lab after side on the S-191 ground (Studio db7252d, December 12, 2026)
 
 Not a Studio test: Claude ran the Balance Lab robot on all 76 tuned cells (W1-L1 to W4-L3, 4 Lab seeds) and compared each with its score before the ground fix (da28daf). 37 cells hold (within 0.06), 39 move; W4-L2 Easy and Normal need about half the health because its closed water took away the easy wins (Test 94 problem 2, now answered: S-192). Numbers in tools/placement/retune/ (`summary_db7252d.txt`); prompt S-192, code studio-code/S-192. No Studio problem ranked 1 or 2 is open. Still to check after the sync: s189.test.mts, all 76 numbers equal studio-code/S-192/final_health.json.

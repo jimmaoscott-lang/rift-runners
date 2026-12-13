@@ -1,0 +1,57 @@
+EDITS FOR src/data/level1.ts  (4 edits)
+Written and tested by Claude on Studio commit db7252d. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 3451): Thornking's Heart (W1-L5): bonus waves on (Mr. Scott, Dec 12) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  anchor: 20,
+  minWaves: 6,
+  bonusSurgeWaves: 0,
+  mastery: {
+    window: 6,
+    need: 5,
+  },
+----- REPLACE it with this exact text -----
+  anchor: 20,
+  minWaves: 6,
+  bonusSurgeWaves: 3,
+  mastery: {
+    window: 6,
+    need: 5,
+  },
+----- END -----
+
+===== EDIT 2 of 4 (near line 4957): The Furnace Core (W2-L5): bonus waves on (Mr. Scott, Dec 12) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  anchor: 20,
+  minWaves: 7,
+  bonusSurgeWaves: 0,
+  mastery: {
+    window: 7,
+    need: 6,
+  },
+----- REPLACE it with this exact text -----
+  anchor: 20,
+  minWaves: 7,
+  bonusSurgeWaves: 3,
+  mastery: {
+    window: 7,
+    need: 6,
+  },
+----- END -----
+
+===== EDIT 3 of 4 (near line 4969): The Furnace Core (W2-L5): Normal health 0.323 to 0.27 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  balance: { easy: 0.18, normal: 0.323, hard: 0.211, expert: 0.22 },
+----- REPLACE it with this exact text -----
+  balance: { easy: 0.18, normal: 0.27, hard: 0.211, expert: 0.22 }, // S-193 (Dec 13): Normal set by Mr. Scott's play at 0.27.
+----- END -----
+
+===== EDIT 4 of 4 (near line 7295): The Mirror Shoals (W4-L2): Easy health 0.25 to 0.22 =====
+----- FIND this exact text (it appears once; keep every space) -----
+W4_LEVEL2.balance = { easy: 0.25, normal: 0.33, hard: 0.285, expert: 0.29 }; // S-171 (Claude, Dec 11): final health on the traced roads.
+----- REPLACE it with this exact text -----
+W4_LEVEL2.balance = { easy: 0.22, normal: 0.33, hard: 0.285, expert: 0.29 }; // S-171 (Claude, Dec 11); S-193 (Dec 13): Easy 0.25 to 0.22 from Mr. Scott's play.
+----- END -----
