@@ -19,7 +19,8 @@ Two Studio commits on top of 8993f1e: 359f602 (S-197 map and the four banked W4-
 **Ranked problems:**
 1. Rank 2 (students, Mr. Scott's report, fixed by S-200): towers can be built on the mast, crates, ship ribs, rocks and tide pools on Barnacle Wreck. S-200 adds the traced ground.
 2. Rank 3 (balance, fixed by S-200): on the traced roads Normal (77) and Expert (36) are easier than their bands. S-200 sets Normal 0.30 and Expert 0.30.
-3. Rank 4: the lower rift's portal is half off the left screen edge (the cave mouth is painted there). Creatures still come out and walk the road; no change unless Mr. Scott finds it confusing.
+3. Rank 2 (Expert feel, open; Mr. Scott's play Dec 13 on d56f7c4, Expert 0.285, playtest buttons): won the first try, "nobody even got close," 2 Golems (93 stops) with Rails, Mortar, Laser, Fog, Harpoon and Flame built toward the rift and the middle folds. Lab: the Golem trap plan wins Expert 8 of 8 even at 0.36; a Golem at 60% health, with no regrowth, or holding fewer creatures changes nothing; a useless Golem drops it to 0 of 8. But the robot's own plans do as well with no Golem at all (Hard 48, Expert 0.30 33 with the best plan at 100 wins and 99% Anchor), and with no Rail (Hard 47). So the folds, not one tower, make Expert comfortable for a player who finds the right spot. Waiting on Mr. Scott's no-Golem game before choosing a fix. Lab outputs: tools/power-plan/step8w4l4/results/stage6/ (golem_variants, nogolem, norail).
+4. Rank 4: the lower rift's portal is half off the left screen edge (the cave mouth is painted there). Creatures still come out and walk the road; no change unless Mr. Scott finds it confusing.
 
 **By hand (Mr. Scott, stage 8 after S-200):** Normal and Expert on Barnacle Wreck, 10 words on the mic, the Golem trap on Expert, and whether the fog cloud reads clearly.
 
