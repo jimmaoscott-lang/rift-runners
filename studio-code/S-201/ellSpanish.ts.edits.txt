@@ -1,0 +1,54 @@
+EDITS FOR src/data/ellSpanish.ts  (2 edits)
+Written and tested by Claude on Studio commit 7722e98 (S-200 synced). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 964) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  dread: { es: 'miedo o temor', enDef: 'A strong fear of what will come.' },
+};
+----- REPLACE it with this exact text -----
+  dread: { es: 'miedo o temor', enDef: 'A strong fear of what will come.' },
+  // S-201: World 4 Level 5, The Leviathan Deep (Claude, Dec 13).
+  beast: { es: 'bestia', enDef: 'A big, wild animal.' },
+  stream: { es: 'arroyo o corriente', enDef: 'A small river.' },
+  seal: { es: 'foca o sello', enDef: 'A sea animal with flippers, or to close up tight.' },
+  leak: { es: 'gotear o fuga', enDef: 'To let water or air out by mistake.' },
+  glow: { es: 'brillar o brillo', enDef: 'To shine with a soft light.' },
+  flow: { es: 'fluir o corriente', enDef: 'To move along like water.' },
+  grown: { es: 'crecido', enDef: 'Bigger than before (from grow).' },
+  owl: { es: 'búho', enDef: 'A night bird with big eyes.' },
+  growl: { es: 'gruñir o gruñido', enDef: 'A low, angry sound.' },
+  howl: { es: 'aullar o aullido', enDef: 'A long, loud cry, like a wolf.' },
+  frown: { es: 'fruncir el ceño', enDef: 'To turn your mouth down when you are sad or mad.' },
+  blown: { es: 'soplado', enDef: 'Pushed by the wind (from blow).' },
+  gloom: { es: 'penumbra o tristeza', enDef: 'Darkness, or a sad feeling.' },
+  doom: { es: 'perdición o destino', enDef: 'A terrible end that cannot be stopped.' },
+  boom: { es: 'estruendo o auge', enDef: 'A loud, deep sound.' },
+  loom: { es: 'asomarse', enDef: 'To rise up, big and dark.' },
+  hook: { es: 'gancho', enDef: 'A bent piece of metal for catching or hanging.' },
+  crook: { es: 'curva o gancho', enDef: 'A bend, or a bent hook.' },
+  brook: { es: 'arroyo', enDef: 'A small stream.' },
+  reef: { es: 'arrecife', enDef: 'A line of rock or coral near the top of the sea.' },
+  foam: { es: 'espuma', enDef: 'Many small bubbles on water.' },
+};
+----- END -----
+
+===== EDIT 2 of 2 (near line 1549) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  ],
+  'bt-open-v1-1': [
+----- REPLACE it with this exact text -----
+  ],
+  'w4-l05-open-v1-1': [
+    'La Profundidad del Leviatán. Lee cada equipo ea, ow y oo para defender el santuario hundido.',
+  ],
+  'w4-l05-vic-v1-1': [
+    'La Profundidad del Leviatán está sellada. El mar se quedó quieto.',
+  ],
+  'w4-l05-def-v1-1': [
+    'Las criaturas del rift tomaron el santuario. Reagrúpate e inténtalo de nuevo.',
+  ],
+  'bt-open-v1-1': [
+----- END -----

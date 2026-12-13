@@ -154,7 +154,7 @@ All pass: no single tower carries the level. With two roads every plan spreads i
 - **Rule cards:** the three flexing cards already in the game (ea as in head, ow, oo). No new card.
 - **Spanish:** cognates are few; ow as in cow and oo as in book have no Spanish match (both accepted where the World 4 rules say). Swap sets are in the word plan.
 - **Battle orders:** 12 new cards for the boss (`docs/W4-L5-ORDERS-AND-SEAL.md`), drawn with the four World 4 banks; at least one boss card a battle; 0 flags. Names: the sea beast, the dead crew, the eel, the net boat.
-- **Rift Seal: "The Deep Went Still."** Short 26 words, normal 66, long 88; 0 flags. The battle pauses for it (as in Stormspire Keep). Tap checks written for each length.
+- **Rift Seal: "The Deep Went Still."** Short 26 words, normal 61, long 89 (the game counts 89); 0 flags. The battle pauses for it (as in Stormspire Keep). Tap checks written for each length.
 - **New clips:** 8 for the orders and Seal (boom, dead, foam, gloom, leap, us, and the heart words there, water), plus the five new runes and the pool's words that have no clip yet (stage 2 counts them against the Studio).
 
 ## 10. Art (bank before the World sitting; stage 2 writes the full art list with the World 4 style lock)

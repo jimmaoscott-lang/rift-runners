@@ -1,0 +1,16 @@
+EDITS FOR src/components/TitleScreen.tsx  (1 edit)
+Written and tested by Claude on Studio commit 7722e98 (S-200 synced). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 39) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// Levels that are the boss of their world (the card says Boss).
+const BOSS_LEVEL_IDS = new Set(['w1-l5', 'w2-l5', 'w3-l6']);
+
+----- REPLACE it with this exact text -----
+// Levels that are the boss of their world (the card says Boss).
+const BOSS_LEVEL_IDS = new Set(['w1-l5', 'w2-l5', 'w3-l6', 'w4-l5']);
+
+----- END -----

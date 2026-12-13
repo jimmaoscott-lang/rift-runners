@@ -30,15 +30,15 @@ Tap choices (the key word is hidden; two wrong choices, never words of that card
 | 1 | east | west, south |
 | 2 | bell | boat, reef |
 | 3 | flew | grew, threw |
-| 4 | see | hit, net |
+| 4 | see | spot, find |
 | 5 | deep | cool, slow |
 | 6 | drag | sink, toss |
 | 7 | leap | seal, loop |
 | 8 | quick | slow, weak |
-| 9 | west | south, north |
+| 9 | west | south, main |
 | 10 | pack | crew, wave |
-| 11 | next | last, first |
-| 12 | line | wall, gate |
+| 11 | next | last, then |
+| 12 | line | gate, post |
 
 ## 2. The World 4 Rift Seal: "The Deep Went Still"
 
@@ -54,7 +54,7 @@ The sea went still.
 ### Normal
 The last wave broke on the reef.
 Then the sea beast rose from the deep.
-A cold wind blew, and the dead crew flew at us with a howl.
+The dead crew flew at us with a howl.
 We held the line by the bell.
 The net boat threw a net, and the beast sank down.
 The rift shook, then shut with a boom.
@@ -85,5 +85,5 @@ Tap checks (one is picked at random; sentence numbers count from 1):
 | Normal | 6 | boom | howl, bell |
 | Long | 1 | reef | road, deep |
 | Long | 5 | gloom | foam, day |
-| Long | 6 | bell | boat, wall |
+| Long | 6 | bell | boat, hull |
 | Long | 8 | boom | howl, bell |

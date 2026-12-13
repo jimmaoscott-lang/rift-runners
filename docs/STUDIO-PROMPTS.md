@@ -23,6 +23,83 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-202: The Leviathan Deep battle orders, the World 4 Seal and the clips
+
+Status: ready
+Prewritten code: yes (studio-code/S-202), plus clips AI Studio records
+Goes with: W4-L5 stage 2 (Words). Run after S-201. Sync now.
+
+Why: The Leviathan Deep needs its 12 own boss orders, the World 4 Seal "The Deep Went Still", and a clip for every new word, so every word can be tapped and heard.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-202: The Leviathan Deep battle orders, the World 4 Seal and the clips. Do only this task. S-201 must already be built.
+
+Part A, code (prewritten): copy studio-code/S-202 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts: battleOrders.ts.edits.txt (4 edits)
+- src/data/riftSeal.ts: riftSeal.ts.edits.txt (2 edits)
+Leave alone: every other file in Part A, speech, save data, every other level and every screen layout.
+
+Part B, clips (yours). Voice Leda for every word, as in BUILD.md section 5. Pack word clips into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Word clips, 114: every word, tap choice, rune and rune choice of The Leviathan Deep that has no clip yet, plus the order and Seal words dead, leap, loop, there, us and water. The list and how each one sounds: docs/drafts/w4l5-word-ipa.json in the rift-runners repo (sound spellings in IPA). Watch the made-up words: runes with ou or ow in them say the ow of cow (glou rhymes with how, groun with town); runes with oo use the moon sound (gloom, boom); veast, strim, drim, vreath and similar rhyme with real words as the IPA shows. No new sound or rule clips are needed.
+2. Run npm run check:audio. It must pass.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-202: The Leviathan Deep battle orders (12 own, 36 reused, studio-code/S-202), the World 4 Seal The Deep Went Still, 114 word clips."
+```
+
+Done when (Mr. Scott checks):
+1. Lint, build and check:audio pass.
+2. In The Leviathan Deep, tap several words (any choice, any rune): each plays a recorded voice, never the computer voice.
+3. The first order card of a battle is a boss card (sea beast, dead crew, eel, net boat or the two roads).
+4. The Seal "The Deep Went Still" is offered before the final wave and pays crystals on the tap check.
+5. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code applied to 7722e98 plus S-201; s202.test.mts 113 (CLIPS=1), s201.test.mts 104, s177.test.ts; s202_seal.py at both sizes; golden plans 0 moved; rebuild the listening page (stage 4).
+
+---
+
+## S-201: The Leviathan Deep words (ea, ow, oo; the ea lock counts both sounds)
+
+Status: ready
+Prewritten code: yes (studio-code/S-201)
+Goes with: W4-L5 stage 2 (Words). Run first, then S-202.
+
+Why: W4-L5 is the World 4 boss level. This prompt adds its 69 words and 23 runes, the ea lock that counts both ea sounds, and a stand-in battle (Barnacle Wreck's map) until the World sitting.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-201: add The Leviathan Deep (World 4, Level 5) words. Code only, no art, no audio. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-201 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (6 edits)
+- src/lib/lockRule.ts: lockRule.ts.edits.txt (3 edits)
+- src/lib/metrics.ts: metrics.ts.edits.txt (3 edits)
+- src/balance/sim.ts: sim.ts.edits.txt (2 edits)
+- src/data/ellSpanish.ts: ellSpanish.ts.edits.txt (2 edits)
+- src/components/TitleScreen.tsx, src/game/sprites.ts and src/data/buildGround.ts: their .edits.txt files (1 edit each).
+- w4l5-words.ts is a reference copy of the word rows. Do not add it as a file.
+Leave alone: speech, audio, save data, every other level, tower and creature numbers, Spanish supports and every screen layout. Do not build the Leviathan Deep's own map, towers or creatures. That comes later.
+
+1. Apply the files above.
+2. In BUILD.md section 3 add: "W4-L5 The Leviathan Deep: 69 words, 23 runes, rune share 0.30, locks ea ow oo. The ea lock counts both ea sounds (head words carry ea_short; lockKeyFor maps it to ea). Stand-in battle on Barnacle Wreck until the World prompts."
+3. In BUILD.md, Mr. Scott's decisions, add: "Dec 13, W4-L5: Pirate Wraiths are visible on Easy only (faint shimmer, still shootable); on Normal and above they are invisible. The Net Boat stays anchored where it is placed. The Leviathan always comes up the east road. Do not build these until the World prompts."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-201: The Leviathan Deep words (69 words, 23 runes, locks ea ow oo, lockKeyFor), from studio-code/S-201."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The World 4 tab shows The Leviathan Deep after Barnacle Wreck, with the Boss label.
+3. Opening it shows the ea, ow and oo locks and a word with three choices. It plays on Barnacle Wreck's map.
+4. Every other level opens and plays as before.
+5. No sync yet; sync after S-202.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code applied to 7722e98; s201.test.mts 104; s177.test.ts; s201_boss.py at both sizes; golden plans 0 moved.
+
+---
+
 ## S-200: Barnacle Wreck's tower ground and final health
 
 Status: tested (Test 99, Studio 7722e98)

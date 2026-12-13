@@ -1,0 +1,17 @@
+EDITS FOR src/data/buildGround.ts  (1 edit)
+Written and tested by Claude on Studio commit 7722e98 (S-200 synced). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1942) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+// Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+----- REPLACE it with this exact text -----
+
+// The Leviathan Deep (W4-L5) uses Barnacle Wreck's map until its own painting is wired in; it shares Barnacle Wreck's ground.
+BUILD_GROUND['w4-l5'] = BUILD_GROUND['w4-l4'];
+
+// Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+----- END -----

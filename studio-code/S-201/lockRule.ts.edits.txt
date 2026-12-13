@@ -1,0 +1,44 @@
+EDITS FOR src/lib/lockRule.ts  (3 edits)
+Written and tested by Claude on Studio commit 7722e98 (S-200 synced). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 9) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import type { DifficultyId, LevelConfig, PatternKey, WordEntry } from '../data/level1';
+
+----- REPLACE it with this exact text -----
+import type { DifficultyId, LevelConfig, PatternKey, WordEntry } from '../data/level1';
+
+/**
+ * S-201 (Claude, Dec 13): the lock a word counts toward. The head words (pattern ea_short: head, breath, dread) keep
+ * their own rule card and speech rule, and count toward the ea lock, as both ow sounds count toward the ow lock and both
+ * oo sounds toward the oo lock. Every other pattern counts toward itself.
+ */
+export function lockKeyFor(pattern: PatternKey): PatternKey {
+  return (pattern === 'ea_short' ? 'ea' : pattern) as PatternKey;
+}
+
+----- END -----
+
+===== EDIT 2 of 3 (near line 59) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  difficulty: DifficultyId | undefined,
+  patternOf: (w: WordEntry) => PatternKey,
+  rng: () => number
+----- REPLACE it with this exact text -----
+  difficulty: DifficultyId | undefined,
+  patternOfRaw: (w: WordEntry) => PatternKey,
+  rng: () => number
+----- END -----
+
+===== EDIT 3 of 3 (near line 62) =====
+----- FIND this exact text (it appears once; keep every space) -----
+): WordEntry[] {
+  const rule = FORGE_FOCUS[difficulty || 'normal'];
+----- REPLACE it with this exact text -----
+): WordEntry[] {
+  const patternOf = (w: WordEntry): PatternKey => lockKeyFor(patternOfRaw(w));
+  const rule = FORGE_FOCUS[difficulty || 'normal'];
+----- END -----

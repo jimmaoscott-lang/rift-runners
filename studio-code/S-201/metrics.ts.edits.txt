@@ -1,0 +1,36 @@
+EDITS FOR src/lib/metrics.ts  (3 edits)
+Written and tested by Claude on Studio commit 7722e98 (S-200 synced). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 14) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { asSealLength, DEFAULT_SEAL_LENGTH, SealLength } from '../data/riftSeal';
+
+----- REPLACE it with this exact text -----
+import { asSealLength, DEFAULT_SEAL_LENGTH, SealLength } from '../data/riftSeal';
+import { lockKeyFor } from './lockRule';
+
+----- END -----
+
+===== EDIT 2 of 3 (near line 864) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  progress: StoredProgress,
+  pattern: PatternKey,
+  firstTryClean: boolean,
+----- REPLACE it with this exact text -----
+  progress: StoredProgress,
+  patternRaw: PatternKey,
+  firstTryClean: boolean,
+----- END -----
+
+===== EDIT 3 of 3 (near line 869) =====
+----- FIND this exact text (it appears once; keep every space) -----
+): StoredProgress {
+  const prev = progress.patterns[pattern]?.reads || [];
+----- REPLACE it with this exact text -----
+): StoredProgress {
+  const pattern = lockKeyFor(patternRaw); // S-201: head words count toward the ea lock
+  const prev = progress.patterns[pattern]?.reads || [];
+----- END -----

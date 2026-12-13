@@ -1,0 +1,78 @@
+EDITS FOR src/data/riftSeal.ts  (2 edits)
+Written and tested by Claude on Studio commit 7722e98 plus S-201. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 80) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+/** Which passage a boss level's Seal uses. A level with no entry has no Seal. */
+----- REPLACE it with this exact text -----
+
+// World 4, The Leviathan Deep: "The Deep Went Still" (Claude, Dec 13; S-202). Short 26 words, normal 61, long 89.
+// One-syllable words only, no endings (World 4 patterns and heart words). Text: docs/W4-L5-ORDERS-AND-SEAL.md.
+const THE_DEEP_WENT_STILL: RiftSealPassage = {
+  id: 'w4-seal-deep-still',
+  title: 'The Deep Went Still',
+  sentences: {
+    short: [
+      'The sea beast rose from the deep.',
+      'The net boat threw a net, and it sank.',
+      'The rift shut with a boom.',
+      'The sea went still.',
+    ],
+    normal: [
+      'The last wave broke on the reef.',
+      'Then the sea beast rose from the deep.',
+      'The dead crew flew at us with a howl.',
+      'We held the line by the bell.',
+      'The net boat threw a net, and the beast sank down.',
+      'The rift shook, then shut with a boom.',
+      'The sea went still, and dawn came up on the coast.',
+    ],
+    long: [
+      'The last wave broke on the reef.',
+      'Then the sea beast rose from the deep, big like a ship.',
+      'Foam flew up, and the day went gray.',
+      'A cold wind blew, and the dead crew flew at us with a howl.',
+      'A bright beam shot out in the gloom.',
+      'We held the line by the bell.',
+      'The net boat threw a net, and the beast sank down.',
+      'The rift shook, then shut with a boom.',
+      'The sea went still, and dawn came up on the coast.',
+      'We went home.',
+    ],
+  },
+  checks: {
+    short: [
+      { sentence: 0, key: 'deep', others: ['reef', 'coast'] },
+      { sentence: 2, key: 'boom', others: ['howl', 'bell'] },
+      { sentence: 3, key: 'still', others: ['deep', 'low'] },
+    ],
+    normal: [
+      { sentence: 0, key: 'reef', others: ['road', 'deep'] },
+      { sentence: 2, key: 'howl', others: ['boom', 'growl'] },
+      { sentence: 5, key: 'boom', others: ['howl', 'bell'] },
+    ],
+    long: [
+      { sentence: 0, key: 'reef', others: ['road', 'deep'] },
+      { sentence: 4, key: 'gloom', others: ['foam', 'day'] },
+      { sentence: 5, key: 'bell', others: ['boat', 'hull'] },
+      { sentence: 7, key: 'boom', others: ['howl', 'bell'] },
+    ],
+  },
+};
+
+/** Which passage a boss level's Seal uses. A level with no entry has no Seal. */
+----- END -----
+
+===== EDIT 2 of 2 (near line 83) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w3-l6': THE_RIFT_FROZE,
+};
+----- REPLACE it with this exact text -----
+  'w3-l6': THE_RIFT_FROZE,
+  'w4-l5': THE_DEEP_WENT_STILL,
+};
+----- END -----

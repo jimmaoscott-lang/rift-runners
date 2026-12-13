@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: W4-L5 stage 2 (Words prompts)
+
+Sonnet. Studio read at 7722e98; Studio repo only read.
+- Wrote and tested S-201 (words: 69 real words, 23 runes, locks ea ow oo; lockKeyFor makes the ea lock count head words; Spanish glosses; stand-in battle on Barnacle Wreck) and S-202 (12 own boss orders plus 36 reused, the World 4 Seal "The Deep Went Still", 114 clips for AI Studio to record). Code in studio-code/S-201 and S-202.
+- Tests on scratch copies: lint and build pass; s201.test 104 of 104; s202.test 113 of 113; s177 3 of 3; golden plans 0 moved; apply_edits_check OK; browser s201_boss 5 of 5 and s202_seal 30 of 30 at 1366 x 768 and 1093 x 614.
+- Fixes along the way: order 4 choices changed to spot, find (hit was in the text); Seal Long check choices boat, hull; Normal Seal shortened (66 to 61 words) so it fits at 1093 x 614. Long Seal (89 words) still scrolls about 181 px inside its panel at that size; accepted.
+- word-ipa.json gained 114 keys; docs/drafts/w4l5-word-ipa.json is the clip list.
+- Next: Mr. Scott runs S-201 then S-202 (sync now after S-202); stage 4 listening page; then the World prompts (stage 5).
+
+---
+
 ## December 13, 2026: W4-L5 brief (stage 1)
 
 Opus. Studio read at 7722e98; Studio repo only read.

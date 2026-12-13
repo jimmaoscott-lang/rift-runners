@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 13, 2026 (W4-L5 brief, stage 1). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 13, 2026 (W4-L5 stage 2, Words prompts). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 13, 2026 (W4-L5 brief, stage 1). Keep this to one page. Replace
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 13 (W4-L5 stage 2, Sonnet): S-201 (words, locks ea ow oo, lockKeyFor) and S-202 (12 own orders, World 4 Seal The Deep Went Still, 114 clips) written and tested on scratch copies of 7722e98 (s201 104, s202 113, browser 5 of 5 and 30 of 30 at both sizes, golden plans 0 moved). Status: ready. Mr. Scott runs S-201 then S-202, syncs after S-202; then stage 4 (listening page), then the World prompts.
 - Dec 13 (W4-L5 brief, stage 1, Opus, docs/BRIEF-W4-L5.md): W4-L5 is the World 4 boss level, The Leviathan Deep (locked Power Plan); the Dec 12 Eel Strike and Net Boat both land here. Map: the first with roads that never meet (west and east rifts, Anchor in the middle, two deep bays only the Net Boat can use; coverage 0.71). New: Net Boat (the Net Launcher on deep water, at most 2), Eel Strike (leaps Golems and Spike Pits), Leviathan at 1,600 (plan 3,200) with Deep Call (calls 3 eels at 2/3 and 1/3), Pirate Wraiths halved and east road only. Draft health Easy 0.06, Normal 0.10, Hard 0.09, Expert 0.11 (winning plans about 70, 59, 45, 23; lower than Barnacle Wreck because each tower covers one road). Golem trap: 0 of 8 on Expert on this map (the map breaks it; the eel leap alone takes it 7 to 6 of 8 on a joined road). Rule 3 passes. Reading: ea lock counts both ea sounds; five review runes became oo runes; orders (12) and the World 4 Seal "The Deep Went Still" written, 0 flags. Three questions for Mr. Scott; answered the same day: wraiths visible on Easy only, Net Boat anchored, Leviathan on the east road.
 - Dec 13 (Mr. Scott): won Barnacle Wreck on Expert with no Golem, Anchor 2 of 20. The Expert feel we want; Expert stays 0.30.
 - Dec 13 (Test 99, stage 9, Sonnet): S-200 passed on Studio 7722e98 (code equals studio-code; ground 618 and 618, 0 differences; browser 14 of 14 at both sizes; health on the live build Easy 91, Normal 67, Hard 45, Expert 29). Golden plans saved. W4-L4 Barnacle Wreck closed. Mr. Scott's Normal play (about a 60% reader): easy with the Golem trap; lost twice with no Golem and no Fog on the last wave. No change; the Golem answer is the W4-L5 Eel Strike.
