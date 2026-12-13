@@ -1,0 +1,48 @@
+S-213: two edits to src/App.tsx. Copy exactly.
+
+EDIT 1. Add this import line with the other imports from './lib/...':
+
+import { finishBattleShop, startShopOnLoad } from './lib/shop';
+
+EDIT 2. Right after the two lines
+
+  const progressRef = useRef<StoredProgress>(progress);
+  progressRef.current = progress;
+
+add:
+
+  // S-213: skin shop back pay and rare feats from saved wins, once when the game loads (src/lib/shop.ts).
+  useEffect(() => {
+    startShopOnLoad(progressRef.current.levelDifficultyStars);
+  }, []);
+
+EDIT 3. In the battle-end handler, right before the line
+
+        sound.stopSpeaking();
+
+(the one just after the "[Rift Runners] End-of-level combat counts:" console.log), add:
+
+        // S-213: skin shop cogs and words read, once per battle end, outside setProgress (src/lib/shop.ts).
+        {
+          const prevWins = curProg.levelDifficultyStars || {};
+          const winsAfter =
+            res.win && !lv.isPlacement
+              ? {
+                  ...prevWins,
+                  [lv.id]: {
+                    ...(prevWins[lv.id] || {}),
+                    [countedDifficulty]: Math.max(1, prevWins[lv.id]?.[countedDifficulty] ?? 0),
+                  },
+                }
+              : prevWins;
+          finishBattleShop(
+            {
+              levelId: lv.id,
+              difficulty: countedDifficulty,
+              win: res.win,
+              words: forgeStatsRef.current.forged,
+              firstTry: forgeStatsRef.current.firstTry,
+            },
+            winsAfter
+          );
+        }

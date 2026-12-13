@@ -26,7 +26,9 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - [x] Claude: one-page design, done Dec 12: docs/SHOP-DESIGN.md (credit amounts by difficulty and by share of words read right; shop screen; saved inventory on the device; which rare skins and their feats, such as every World 4 level won on Expert)
   - [ ] Mr. Scott and his son: list skin ideas; start small (starter art list written Dec 11: docs/ART-LIST-SKINS.md, six tower pieces; Anchor art waits for the design) (two or three Anchor skins, one each for the three most-used towers); bank the art in spare AI Studio time
   - [x] Mr. Scott (Dec 12): the six starter tower skins are banked in the Studio (f1bfa47, src/assets/images/skin_*). Not wired in; they wait for the shop prompts
-  - [ ] Prompts after World 4 is complete (Mr. Scott, Dec 12: the skins are just placed for when we get there)
+  - [x] Prompts after World 4 is complete: S-213 (prewritten logic), S-214 (shop screen), S-215 (skins in battle, cog line, banner) written Dec 13; AI Studio designs the look (Mr. Scott)
+  - [ ] Mr. Scott runs S-213 to S-215, syncs; Claude tests the batch
+  - [ ] Later: Anchor glow skins (40 cogs each, Royal Gold 80), and art for Warden's Iron and Runeforged
   - Decided: a shop where every skin and price shows, plus rare skins earned by hard feats. No loot crates, no random draws. Credits are separate from crystals
 
 - [x] Mr. Scott runs S-43 and syncs; Claude tests it (passed Dec 2)

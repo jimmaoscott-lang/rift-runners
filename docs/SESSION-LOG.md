@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: skin shop batch S-213 to S-215 (Opus)
+
+- Mr. Scott: start the shop now that World 4 is complete; leave the graphics to AI Studio.
+- S-213 prewritten on a scratch copy of Studio 34ea773 (studio-code/S-213): src/data/skins.ts (5 sold skins, 3 rare; Warden's Iron and Runeforged have no art yet, hidden but earnable), src/lib/shop.ts (pay table, back pay once, buy, use, Try any skin, battle picture, Level Report line and banner text, card speech, own save key), 3 App.tsx edits (back pay on load, cogs and words read at battle end, outside setProgress), 3 metrics.ts edits (Teacher setting skinShop, default on).
+- Tests: lint and build pass; s213.test.mts 49 of 49; s213_browser.cjs 10 of 10 at 1366 x 768 and 1093 x 614 (back pay 50 cogs on a three-win save; Warden's Iron from an old Furnace Expert win; no console errors apart from the speech server). Not tested: a full battle end in the browser.
+- S-214 (shop screen and title button, Teacher Mode Try any skin, Teacher setting) and S-215 (skins in battle, Level Report cog line, rare banner, sync) written as look-only prompts.
+- Studio repo only read.
+
+---
+
 ## December 13, 2026: map-first workflow (Opus)
 
 - Mr. Scott asked for the build steps and where the Dec 13 changes fit, then why the map is built after the brief's battle check. The brief balances on a sketch; final health waits for the real map (W4-L5 draft 0.10 and 0.11 became 0.16 and 0.18; W4-L4 ground retrace 1,176 to 618 spots).

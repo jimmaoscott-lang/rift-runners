@@ -1,0 +1,16 @@
+S-213: three edits to src/lib/metrics.ts. Copy exactly.
+
+EDIT 1. In interface GameSettings, after the line
+  languageAsked: boolean; // S-129: the first-launch Spanish help question was answered on this device
+add:
+  skinShop: boolean; // S-213: Teacher setting, the Skins shop and the Level Report cog line show (on by default)
+
+EDIT 2. In DEFAULT_SETTINGS, after the line
+  languageAsked: false,
+add:
+  skinShop: true,
+
+EDIT 3. In loadProgress, after the line
+    mergedSettings.tapOnlyMode = mergedSettings.tapOnlyMode === true;
+add:
+    mergedSettings.skinShop = mergedSettings.skinShop !== false;

@@ -23,6 +23,130 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Skin shop batch: S-213, S-214, S-215 (run in this order, sync once after S-215)
+
+Mr. Scott (Dec 13): World 4 is complete, so the shop starts now. AI Studio designs the look of the shop screen, the cards, the title button, the Level Report line and the banner; Claude set only the rules, words and numbers (docs/SHOP-DESIGN.md). Anchor glow skins come in a later prompt.
+
+## S-213: Skin shop logic (cogs, buying, using skins, rare feats, saving)
+
+Status: ready
+Prewritten code: yes (studio-code/S-213)
+Goes with: CHECKLIST "Skins for towers and the Rift Anchor", prompts after World 4 is complete. Run first.
+
+Why: the shop's rules (how many cogs a win pays, back pay, rare feats, saving apart from progress) are logic, so Claude wrote and tested them. Students see no change yet; cogs start counting quietly.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-213: skin shop logic. Do only this task. No screens in this task.
+
+Copy studio-code/S-213 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Do not retype, reorder or change anything. If an edit's anchor line is not in the file, stop and tell Mr. Scott.
+- New file src/data/skins.ts: copy skins.ts whole.
+- New file src/lib/shop.ts: copy shop.ts whole.
+- src/App.tsx: App.tsx.edits.txt (3 edits).
+- src/lib/metrics.ts: metrics.ts.edits.txt (3 edits).
+Leave alone: the battle engine (src/game/), the Balance Lab (src/balance/), words, runes, speech, locks, the progress save, every screen.
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, add: "Skin shop (Dec 13, S-213): looks only. Cogs are earned by winning levels: first win Easy 10, Normal 15, Hard 20, Expert 25, plus 10 for 90% or more right on the first try or 5 for 75 to 89% (at least 10 words); a repeat win pays 3; losses and Basic Training pay nothing. Wins saved before the shop get one-time back pay. Prices 60 a skin, Royal Gold 100. Rare skins are never sold. No loot crates, no random draws. The shop saves under rift_runners_shop_v1, apart from progress. Skins never change battle numbers, the Balance Lab or the robot. Shop rules live in src/lib/shop.ts and src/data/skins.ts; do not change them without Claude. Every student screen says cogs."
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-213: skin shop logic, skins.ts and shop.ts, back pay on load, cogs at battle end, Teacher setting skinShop (studio-code/S-213)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The game loads and plays a level as before. Nothing new shows yet.
+
+CLAUDE TESTS AFTER:
+skins.ts and shop.ts equal studio-code; App.tsx and metrics.ts equal the patch; s213.test.mts 49 of 49; s213_browser.cjs 10 of 10 at both sizes.
+
+---
+
+## S-214: The Skins shop screen
+
+Status: ready
+Prewritten code: no (look only; the rules come from src/lib/shop.ts)
+Goes with: S-213. Run after S-213.
+
+Why: students need a place to spend cogs. Mr. Scott wants to see what AI Studio designs, so the look is AI Studio's choice inside the rules below.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-214: the Skins shop screen. Do only this task. S-213 must already be built.
+
+You design the look: layout, colors, frames, icons, any small animation. Make it feel like an armory for teens, not a toy store, and match the game's existing style. Use only what src/lib/shop.ts and src/data/skins.ts give you for every rule, number and word. Do not change those two files.
+
+Build:
+1. A "Skins" button on the title screen, beside Settings. Hidden when the Teacher setting skinShop is off.
+2. The shop screen. Load the shop with loadShop() each time it opens, and save with saveShop() after every change.
+   - Top: the title "Skins" and the student's cogs (a cog icon and the number).
+   - One section per tower from shopTowers(unlocked level ids). Use the same unlocked level list the title screen's level picker uses. Section heading: the tower's name from DEFENDERS.
+   - In each section, a Standard card first (the tower's normal sprite), then one card per skin from skinsForTower(tower).
+   - Each card: the picture (about 128 px), the name, priceText(skin), and for a rare skin the feat (RARE_FEATS[skin.feat].text) and featProgress(...).text. One button whose words come from cardButtonText(cardButton(...)). Use cardButton() to decide what the button does: buy asks first, use equips, in use and rare do nothing, short is dimmed.
+   - Under the last section, the line SHOP_TEXT.moreSoon ("More skins open as you meet new towers.").
+   - Buy asks one question with buyQuestion(skin) ("Buy Glacier for 60 cogs?") and Yes / No buttons. Yes calls buySkin(); the cog count updates at once.
+   - Use calls equipSkin(); the Standard card's Use calls equipSkin(state, tower, null).
+   - Every card has a speaker button that reads cardSpeech(...) aloud with the game's existing word voice (the same way other screens read a line).
+3. Teacher Mode only: a "Try any skin" switch at the top of the shop. While it is on, pass teacherTryAny = true to cardButton() and equipSkin(), so the teacher can show any skin without cogs. It is not saved and turns off when Teacher Mode ends.
+4. Teacher setting "Skin shop" (settings.skinShop, on by default), with the other Teacher settings behind the teacher lock. Off hides the Skins button. Cogs still save while it is off.
+
+Rules: Lexend (or OpenDyslexic when chosen) for all words, large and high contrast. Fits 1366 x 768 and 1093 x 614 with no sideways scroll; long lists scroll inside the screen. Works by mouse, touch and keyboard. Back or Close returns to the title screen.
+Leave alone: src/lib/shop.ts, src/data/skins.ts, the battle engine, the Balance Lab, words, speech, the progress save, Spanish supports.
+
+Then:
+1. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-214: Skins shop screen and title button; Teacher Mode Try any skin; Teacher setting Skin shop."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The title screen has a Skins button. The shop shows his cogs, the Standard card and skins for each tower he has met, with prices.
+3. With enough cogs, Buy asks "Buy Glacier for 60 cogs?", Yes takes 60 cogs and the button turns to Use, then In use. Close and reopen: it is still owned and in use.
+4. A skin he can't afford says "Need __ more cogs." Rift Shadow says Rare, with "World 4 on Expert: _ of 5".
+5. The speaker button reads the card aloud.
+6. Teacher Mode: Try any skin lets him use any skin with no cogs. Turning Teacher Mode off puts unbought skins back to Standard.
+7. Teacher setting Skin shop off hides the Skins button.
+8. He likes the look.
+
+CLAUDE TESTS AFTER:
+shop.ts and skins.ts unchanged; browser at both sizes: button, sections, buy, use, short, rare progress, speaker, Try any skin, setting off; cogs and owned skins survive reload; no sideways scroll.
+
+---
+
+## S-215: Skins in battle, the Level Report cog line, the rare banner
+
+Status: ready
+Prewritten code: no (look only; the rules come from src/lib/shop.ts)
+Goes with: S-213, S-214. Run after S-214. **Sync after this prompt** (end of the batch).
+
+Why: a skin has to show on the student's towers, and the Level Report should show what a win earned.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-215: skins on towers in battle, the Level Report cog line and the rare skin banner. Do only this task. S-213 and S-214 must already be built.
+
+1. Skins in battle. When a battle starts, load the shop once with loadShop(). For each tower type, the picture is towerSkinPicture(state, type, { shopOn: settings.skinShop, teacherTryAny }), or the normal sprite from SPRITE_URLS when it returns null. Load the skin pictures the same way the normal sprites load (src/game/sprites.ts). Every placed tower of that type uses it, at the same size and spot as the normal sprite. Upgrade marks, range rings, effects, the tower picker and loadout icons stay as they are. If a skin picture fails to load, use the normal sprite. Skins change only in the shop, never during a battle.
+2. Level Report cog line. On the Level Report after a battle (src/components/ResultsScreen.tsx), read lastBattleShopResult(). When its award is not null and settings.skinShop is on, show cogLine(award) as one line, for example "+20 cogs (15 Normal win, 5 read-right bonus)", with a speaker button that reads it aloud. You choose how it looks.
+3. Rare banner. When lastBattleShopResult().banners is not empty and settings.skinShop is on, show rareBannerText(id) for each, for example "Rare skin earned: Rift Shadow. Use it in the Skins shop.", on the Level Report, with a speaker button. You choose how it looks. It stays until the student closes the report, with no timer.
+
+Leave alone: src/lib/shop.ts, src/data/skins.ts, battle numbers, the Balance Lab and the robot (they must never read skins), words, speech, the progress save, Spanish supports.
+
+Then:
+1. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-215: equipped skins on towers in battle; Level Report cog line; rare skin banner."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. With Glacier in use, every Tesla Spire he places in battle is the ice one, same size and spot. Standard puts the old look back.
+3. A first win on a level shows a cog line on the Level Report, and the cogs show in the shop. A repeat win shows "+3 cogs (repeat win)". A loss shows no line.
+4. Teacher setting Skin shop off: towers use the normal look and the cog line is hidden.
+5. Sync now (end of the batch).
+
+CLAUDE TESTS AFTER:
+shop.ts, skins.ts and src/balance/ unchanged; browser at both sizes: a placed Tesla uses the Glacier picture when equipped; a won battle shows the right cog line and cogs saved; a loss shows none; the rare banner on a set-up save; setting off; Lab numbers unchanged on one level.
+
+---
+
 ## W4-L5 balance batch: S-208, S-209, S-210, S-211, S-212 (run in this order, sync once after S-212)
 
 From Fable's answer and Mr. Scott's dial tests (docs/fable-w4l5-expert/ANSWER.md, section 5), then the smart-plan trial and his approved numbers (Dec 13). All five are prewritten and tested together on Studio 46316dc. S-208 and S-212 are the changes students feel in battle (S-212 sets the final W4-L5 health; it needs S-208 first); S-209 and S-210 change only the Balance Lab; S-211 fixes a number on the end screen.

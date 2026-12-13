@@ -36,6 +36,7 @@ Rules:
 
 Settled. Do not change them unless Mr. Scott says so.
 
+- Skin shop look (Mr. Scott, Dec 13): AI Studio designs the shop screen, cards, title button, Level Report cog line and rare banner. Every rule, number and word comes from src/lib/shop.ts and src/data/skins.ts (S-213).
 - Map first (Mr. Scott, Dec 13): from World 5 Level 1 on, each level's map is painted and synced right after the brief, before the Words sitting. Claude traces it, and all balance work runs on the real map. The World sitting then adds the tower, creatures, waves and health.
 - Expert is judged with a 95% reader (Mr. Scott, Dec 13): a strong Expert student reads about 95% right on the first try, not 100%. Health is set so a good plan wins with that reading. S-212 makes the Balance Lab read Expert at 95% (robot v3.2).
 - The Leviathan Deep final health (Mr. Scott, Dec 13, S-212): Easy 0.06, Normal 0.16, Hard 0.14, Expert 0.18. Replaces the Expert 0.20 line below.
