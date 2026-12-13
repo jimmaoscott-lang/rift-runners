@@ -256,6 +256,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] W4-L5 brief (Dec 13, docs/BRIEF-W4-L5.md): W4-L5 is the World 4 boss level (Leviathan Deep); roads that never meet, Anchor in the middle, two deep bays; Net Boat, Eel Strike, Leviathan 1,600, wraiths east road only. Golem trap 0 of 8 on Expert on this map. Draft health Easy 0.06, Normal 0.10, Hard 0.09, Expert 0.11
     - [x] Mr. Scott answered the W4-L5 questions (Dec 13): wraiths visible on Easy only, Net Boat anchored, Leviathan on the east road
     - [x] W4-L5 stage 2 Words prompts (Dec 13, Sonnet): S-201 words and S-202 orders, Seal and clips written and tested, ready for Mr. Scott
+    - [x] W4-L5 stage 3 Build A (Dec 13): Mr. Scott ran S-201 and S-202, synced (Studio ae13bf5); Test 100 passed both
+    - [x] W4-L5 stage 4 listening page rebuilt (Dec 13): Changed only shows the 114 new clips
+    - [ ] Mr. Scott: listen to the 114 new clips (Changed only, Play changed, Copy my list) and paste the list to Claude
     - [ ] W4-L5 stage 2 (Sonnet): World prompts with the Lab robot changes (separate-road kill box, one Lens per road, Lens near air towers, water spots for the Net Boat)
     - [ ] Later briefs: on maps where roads join, give leaping creatures a bigger share or use a Dec 12 map type; weaken the Golem only if a joined-road trap still wins 8 of 8. Later: pond-bridge crossings, radiation beam at W7-L3. Anchor healer dropped
     - [x] Claude (look prompt, Dec 12): S-187 makes the laser (4 to 9.6 px with a glow), the Flamethrower (a flickering cone of fire) and Flak shots (dark shell, bright trail, smoke puff) easy to see; look only. Claude read the drawing code for these three; screenshots of every tower firing come with the S-187 test

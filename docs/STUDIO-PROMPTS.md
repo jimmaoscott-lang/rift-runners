@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-202: The Leviathan Deep battle orders, the World 4 Seal and the clips
 
-Status: ready
+Status: tested (Test 100, Studio ae13bf5)
 Prewritten code: yes (studio-code/S-202), plus clips AI Studio records
 Goes with: W4-L5 stage 2 (Words). Run after S-201. Sync now.
 
@@ -61,7 +61,7 @@ Studio files equal studio-code applied to 7722e98 plus S-201; s202.test.mts 113 
 
 ## S-201: The Leviathan Deep words (ea, ow, oo; the ea lock counts both sounds)
 
-Status: ready
+Status: tested (Test 100, Studio ae13bf5)
 Prewritten code: yes (studio-code/S-201)
 Goes with: W4-L5 stage 2 (Words). Run first, then S-202.
 

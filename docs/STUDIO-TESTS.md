@@ -4,6 +4,30 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 100: S-201 and S-202 synced; W4-L5 stage 4 listening page (Studio ae13bf5, December 13, 2026)
+
+One Studio commit on top of 7722e98: ae13bf5 (S-201 and S-202 together, with the 114 new clips). Lint and build pass. **Both prompts passed. No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or reach the speech worker.
+
+| Check | Result |
+|---|---|
+| Code | All ten changed source files equal studio-code applied to 7722e98 (S-201 on the base, then S-202 on top): TitleScreen, buildGround, ellSpanish, level1, lockRule, metrics, sim, sprites, battleOrders, riftSeal. Nothing else in src changed. BUILD.md has the Dec 13 decision line and the section 3 line; SESSION-LOG has the entries. |
+| Unit | s201.test.mts 104 of 104 (with the dump of the live build as WORDS_JSON); s202.test.mts with CLIPS=1 114 passed, 0 failed (113 expected, one more check counted; no failure); s177 3 of 3 (every tile of every word in every level has a recorded clip). |
+| Clips | Manifest 2,099 to 2,213: exactly the 114 asked for (the 108 in w4l5-word-ipa.json plus dead, leap, loop, there, us, water), none missing, none extra, no older clip moved or re-cut. |
+| Browser, 1366 x 768 and 1093 x 614 | s201_boss.py 5 of 5 at both sizes (W4-L5 opens, 580 crystals, 7 waves, locks ea ow oo, a level word with three choices, no sideways scroll). s202_seal.py 30 of 30 at both sizes (offer card, Seal screen, tap check pays 83 once, no clock text, first order card is an own boss card). The only console errors are the speech worker (unreachable from here) and a local 404 for its health check. |
+| Golden plans | W4-L4 set: 0 moved. W4-L3 set (19b5501, older): 7 plans moved, and the same 7 move on 7722e98, so S-201 and S-202 did not cause it; that set predates S-189 and S-200. Not re-saved (rank 4). |
+
+**Listening page (stage 4) rebuilt.** 22 sections, 1,114 rows, 0 words with no clip. Changed only shows exactly the 114 new clips (140 cards, because some words appear in more than one row). A new section "The Leviathan Deep battle order and World 4 Seal words" holds the order and Seal words. `build.py` gained `ONLY_NEW_SINCE=<old manifest.json>`: the Barnacle Wreck clips were already checked on Dec 12 but the page's saved baseline never held them, so a plain rebuild would have shown about 370 changed clips. Checked at both sizes: loads, 0 page errors, no sideways scroll.
+
+**Ranked problems:**
+1. Rank 3 (carried): the Golem trap makes Normal and Expert easy for a player who finds it. W4-L5's map and Eel Strike are the answer (World prompts, next).
+2. Rank 4: the Long Seal (89 words) scrolls about 181 px inside its panel at 1093 x 614. Accepted; the teacher picks the length and Normal fits.
+3. Rank 4: the saved W4-L3 golden set is out of date (7 plans moved before this sync). Re-save with the next full golden pass.
+4. Rank 4 (carried): the lower rift's portal on Barnacle Wreck is half off the left screen edge.
+
+**By hand (Mr. Scott, stage 4):** open the listening page, tick Changed only, press Play changed, mark any wrong clip, press Copy my list and paste it to Claude. Listen hardest to the made-up words. Runes with ou or ow say the ow of cow (glou rhymes with how, groun with town). Runes with oo say the moon sound (gloom, boom, ploon, sloof, throom, spoom, gloof). veast, strim, drim and vreath rhyme with real words as the IPA list shows. In the game, tap a few Leviathan Deep words and confirm each plays a recorded voice, never the computer voice.
+
+---
+
 ## Test 99: S-200 synced; Mr. Scott's Normal play; W4-L4 Barnacle Wreck closed (Studio 7722e98, December 13, 2026)
 
 One Studio commit on top of d56f7c4: 7722e98 (S-200). Lint and build pass. **S-200 passed. No problem ranked 1 or 2 is open, so W4-L4 is closed and W4-L5 can start.** Headless Chrome cannot hear, use a real mic or play like a person.

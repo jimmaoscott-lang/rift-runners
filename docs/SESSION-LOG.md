@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 100, S-201 and S-202 tested; W4-L5 stage 4 listening page
+
+Sonnet. Studio read at ae13bf5 (one commit on 7722e98); Studio repo only read.
+- Both prompts passed: ten source files equal studio-code; s201 104 of 104, s202 114 (CLIPS=1), s177 3 of 3; s201_boss 5 of 5 and s202_seal 30 of 30 at 1366 x 768 and 1093 x 614; golden W4-L4 0 moved (the old W4-L3 set moves 7 plans on 7722e98 too, so not this sync). Manifest +114 exactly as asked.
+- Listening page rebuilt with a new `ONLY_NEW_SINCE` option in tools/word-sound-check/build.py (so only the 114 new clips show as changed) and an order and Seal words section. Tested at both sizes.
+- Report: Test 100. Next: Mr. Scott listens and pastes his list; then the World prompts (stage 2, second half).
+
+---
+
 ## December 13, 2026: W4-L5 stage 2 (Words prompts)
 
 Sonnet. Studio read at 7722e98; Studio repo only read.

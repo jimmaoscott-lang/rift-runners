@@ -60,6 +60,12 @@ if os.environ.get("NEW_AS_CHANGED") == "1":
     fresh = [k for k in baseline if k not in old_base]
     baseline = {k: old_base[k] for k in baseline if k in old_base}  # older lengths stay too, so earlier re-cuts not yet checked still show
     print("left out of BASELINE (show as changed):", fresh)
+if os.environ.get("ONLY_NEW_SINCE"):
+    # Dec 13 (W4-L5 stage 4): path to the Studio manifest.json of the last checked build. Everything in it counts as checked
+    # (even clips the page's old BASELINE never held), so Changed only shows just the clips added since.
+    prev = json.load(open(os.environ["ONLY_NEW_SINCE"], encoding="utf-8"))["en"]
+    baseline = {k: round(v[1], 3) for k, v in sorted(man.items()) if k in prev}
+    print("ONLY_NEW_SINCE:", len([k for k in man if k not in prev]), "clips show as changed")
 recheck = [x for x in os.environ.get("RECHECK_LEVELS", "").split(",") if x]
 if recheck:
     rw = {x for l in levels if l[0] in recheck for r in l[2] for x in [r[0]] + r[1]}
