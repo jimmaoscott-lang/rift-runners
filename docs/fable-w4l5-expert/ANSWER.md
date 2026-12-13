@@ -78,7 +78,9 @@ He played Expert with the Builder Mode dial "Creature health %" (it multiplies t
 | 148 | 0.17 | Won, Anchor 18 of 20 |
 | **174** | **0.20** | **Won, Anchor 9 of 20.** 19 of 20 after ten waves; the Final Wave (Leviathan) took 10. Hero powers needed from Wave 4 |
 
-- **Fix 1 changes: Expert health 0.20** (`src/data/level1.ts` line 8602, `expert: 0.115` to `expert: 0.20`), if Mr. Scott confirms the feel. He plays better than the scripted copy of his layout, which lost at 0.22.
+- **Fix 1 changes: Expert health 0.20** (`src/data/level1.ts` line 8602, `expert: 0.115` to `expert: 0.20`). Approved by Mr. Scott. He plays better than the scripted copy of his layout, which lost at 0.22.
 - His build at 174: Wave 1 two Harpoons west; Laser, two Harpoons and the Lens east. Wave 2 a west Laser. Then upgrades (Anchor Harpoons first), two Frost Totems at Wave 9, a Tide Mortar before the Final Wave. Use this as the Test Plan.
 - **Shape to watch:** ten waves cost 1 Anchor point and the Final Wave cost 10. The level's difficulty sits almost all in the boss wave.
-- **Open, not reproduced:** the ea and oo locks sat at 6 of 9 for three waves (about 21 words) with every Playtest press a first try, so the Leviathan came in Wave 11. The counting code reads right (9 of the last 10, every word credited to its lock). Reproduce with the Playtest button before blaming the rule.
+- **Slow locks, explained (the rule, no fault):** on Expert the Forge does not lean toward lock words until the first lock closes, and before that about 1 word in 7 is an ea word. Once ow closed, oo filled in one gap. A 100% reader needed 70 words and 11 waves. Changing this would bring the boss sooner and make Expert harder; a separate decision.
+- End screen at 174: Harpoon 305 kills, Frost 178 slows, Laser 78, "Archer" 7 (the Lens's kills; no Archer was built), Mortar 6. Got through: 7 Eel Strikes, 1 Tide Runner. The Leviathan's called eels did the Final Wave damage. Bonus rounds cost no Anchor.
+- **Decision (Mr. Scott, Dec 13): option A.** Expert health 0.20, nothing else changes. An Expert-only wave list (tougher Waves 4 to 6) is the fallback if the quiet stretch bothers him after a play at the permanent 0.20.

@@ -36,6 +36,7 @@ Rules:
 
 Settled. Do not change them unless Mr. Scott says so.
 
+- The Leviathan Deep Expert (Mr. Scott, Dec 13): Expert health becomes 0.20 (from 0.115). He won at that health on the dial with the Anchor at 9 of 20 and approved the feel. No Expert-only wave list, no Golem change, no change to the Leviathan. Do not change the number until Claude writes the prompt.
 - Claude directs and tests; AI Studio builds. Claude never edits the Studio repo. (Nov 27)
 - Standard difficulty for all levels is set by prompt S-07, from Mr. Scott's dial test: Easy health 50% and speed 90% of the earlier preset, Normal health 60% and speed 90%, Hard unchanged, Expert speed 110% and creature count 110%. This replaces the earlier note to keep Hard and Expert as they were. (Nov 27)
 - Students may skip the Level 1 walkthrough. (Nov 27)
