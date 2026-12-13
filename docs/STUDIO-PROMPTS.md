@@ -23,11 +23,51 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Teacher report batch 5: S-226 (one prompt)
+
+## S-226: Rift Scan story box: a scrollbar students can see, and a larger "More below"
+
+Status: ready
+Prewritten code: no (screen only)
+Goes with: Test 107 problems 1 and 2. Sync now.
+
+Why: S-224 asked for a visible scrollbar. The classes AI Studio added lose to the global scrollbar rules in src/index.css (6 px wide, thumb about 1.8 to 1 against the card), so the bar is still faint on a Chromebook. The "More below" line also reads small next to the 24 px story.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-226: make the Rift Scan story box scrollbar visible and the "More below" line larger. Do only this task. Files: src/components/RiftScanScreen.tsx and src/index.css only.
+
+The story box (data-testid "scan-story-box") already has Tailwind scrollbar classes, but the global ::-webkit-scrollbar rules in src/index.css override them, so the story box still shows the old thin dim bar.
+1. In src/index.css add a class .scan-story-scroll with its own rules that win over the global ones for that class only (write them as .scan-story-scroll::-webkit-scrollbar, .scan-story-scroll::-webkit-scrollbar-track and .scan-story-scroll::-webkit-scrollbar-thumb, and a hover rule for the thumb):
+   - width 10px, track #475569 (slate-600) with fully rounded ends, thumb #a5f3fc (cyan-200) with fully rounded ends, thumb on hover #ffffff.
+   - Do not change the global scrollbar rules or any other scrollbar in the game.
+2. In src/components/RiftScanScreen.tsx put the class scan-story-scroll on the story box and remove the Tailwind [&::-webkit-scrollbar...] classes added in S-224.
+3. Make the "More below ↓" text 14px (text-sm) and keep it bold and centered, still plain text with pointer-events none.
+4. Do not change the story text size, the card size, the buttons or their place, the punctuation fix, or when the cue shows.
+
+Leave alone: src/lib/riftScan.ts, src/lib/sealReading.ts, src/lib/teacherReport.ts, SettingsModal.tsx, speech checking, words, audio, Spanish supports, the battle, the Balance Lab, the shop, save data, every other screen.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-226: Rift Scan story box scrollbar made visible with its own CSS class; More below text 14 px."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. At 125% zoom (or on a Chromebook), Teacher Mode, Start a Rift Scan, Start, tap to the first story: a bright thin bar shows along the right side of the story box, and "More below" is a little larger. Scroll down: the line goes.
+3. No other scrollbar in the game looks different.
+
+CLAUDE TESTS AFTER:
+at 1093 x 614 the story box scrollbar is 10 px wide and its colors measure at least 3 to 1 against the card on a screenshot; cue text 14 px; the cue behavior from Test 107 unchanged (shows on all three stories, goes at the bottom, none at 1366 x 768); other scrollbars (Settings window, level list) unchanged; s224_225.py all pass at both sizes; s223_layout.py 160 of 160.
+
+---
+
 ## Teacher report batch 4: S-224, S-225 (run in this order; S-224 says Sync now, sync again after S-225)
 
 ## S-224: The Rift Scan story box shows when there is more story below
 
-Status: ready
+Status: tested (Test 107, Studio 95d4557; the scrollbar part is redone in S-226)
 Prewritten code: no (screen only)
 Goes with: Test 106 problem 1. Sync now.
 
@@ -64,7 +104,7 @@ both sizes: the cue shows at 1093 x 614 on all three stories and goes at the bot
 
 ## S-225: Teacher Mode can pause sending records
 
-Status: ready
+Status: tested (Test 107, Studio 95d4557)
 Prewritten code: yes (studio-code/S-225)
 Goes with: Mr. Scott's request, Dec 13 ("turn off reporting if I want to"). Run after S-224. Sync after this prompt.
 

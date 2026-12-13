@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 107, S-224 and S-225 tested, S-226 written (Sonnet)
+
+- Studio 95d4557 (ab8d04f S-224, 95d4557 S-225). Lint and build pass. teacherReport.ts equals studio-code/S-225. Unit: s225 15 of 15, s221 10, s222 20, s219 69. Browser: s219_221 106 of 106, s223_layout 160 of 160, new tools/studio-tests/s224_225.py 82 of 82 (1366 x 768) and 103 of 103 (1093 x 614).
+- S-224: the "More below" cue works on all three stories at 1093 x 614 and is absent at 1366 x 768. Rank 3 found: the scrollbar is still the faint global one (src/index.css rules beat the added Tailwind classes; about 1.8 to 1). Wrote S-226 (own CSS class, 10 px bar, 14 px cue).
+- S-225: Pause and Resume sending behave as designed on a faked Sheet; nothing posts while paused; a student sees nothing.
+- s216_218.py is out of date since S-219 and S-221 (noted, not a Studio problem).
+- No rank 1 or 2 open: the first 3 to 5 students can start. Not checked here: audio, real mic, the real Apps Script.
+
+---
+
 ## December 13, 2026: Test 106, S-222 and S-223 tested, S-224 written (Sonnet)
 
 - Studio 4026d4c (one commit for S-222 and S-223). Lint and build pass. riftScan.ts equals studio-code/S-222. s222 20 of 20, s219 69 of 69, s219_221.py 106 of 106 at 1366 x 768 and 1093 x 614.

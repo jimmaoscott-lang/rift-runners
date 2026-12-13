@@ -31,6 +31,7 @@ async def new_ctx(b, progress=None, shop=None, report=None, posts=None):
   if shop is not None: seed += f"localStorage.setItem('{SHOP}', {json.dumps(json.dumps(shop))});"
   if report is not None: seed += f"localStorage.setItem('{REP}', {json.dumps(json.dumps(report))});"
   await ctx.add_init_script("(() => { window.__imgs = []; const D = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'); Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, set(v) { window.__imgs.push(String(v)); D.set.call(this, v); }, get() { return D.get.call(this); } }); })();")
+  await ctx.add_init_script("if (!localStorage.getItem('rift_runners_scan_v1')) localStorage.setItem('rift_runners_scan_v1', JSON.stringify({bossesDone: [], teacherAsked: false, doneCodes: ['RR-BCRH'], skippedCodes: []}));")  # Dec 13: since S-219 a code opens the Rift Scan; mark RR-BCRH done so this script tests S-216 and S-218 only
   await ctx.add_init_script(f"if (!localStorage.getItem('__seeded')) {{ {seed} localStorage.setItem('__seeded','1'); }}")
   async def handle(route, req):
     if req.method == 'POST':

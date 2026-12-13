@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 107: S-224 and S-225 synced, story cue and Pause sending (Studio 95d4557, December 13, 2026, Sonnet)
+
+Two Studio commits on top of 4026d4c: ab8d04f (S-224) and 95d4557 (S-225). Lint and build pass. **No problem ranked 1 or 2 is open.** The first 3 to 5 students can start; one small scrollbar fix (S-226) follows and does not need to hold them. Headless Chrome cannot hear, use a real mic, reach the speech worker or reach script.google.com.
+
+| Check | Result |
+|---|---|
+| Code (S-225) | src/lib/teacherReport.ts equals studio-code/S-225 byte for byte. BUILD.md has the Dec 13 pause line. |
+| Unit | s225.test.mts 15 of 15, s221 10 of 10, s222 20 of 20, s219 69 of 69 on the synced build. |
+| Old browser scripts | s219_221.py 106 of 106 and s223_layout.py 160 of 160 at 1366 x 768 and at 1093 x 614. |
+| Browser, new `tools/studio-tests/s224_225.py` | **82 of 82 at 1366 x 768 and 103 of 103 at 1093 x 614** (see below). |
+| S-224 at 1093 x 614 | "More below ↓" shows on all three stories (story 362, 421 and 362 px in a 281 px box), is plain text (a div, pointer-events none), sits inside the box, stays after a partial scroll, goes at the bottom (and within 4 px of it), comes back at the top, goes with a mouse-wheel scroll. A taller window removes it when the story fits and a return to the small size brings it back. Story text 24 px, Done inside the window, card bottom 595 of 614, tapping a story word still plays it, no cue on question screens. |
+| S-224 at 1366 x 768 | All three stories fit, so no cue shows. |
+| S-225 | Pause sending: "Sending: Paused" (amber), button reads "Resume sending" (same size and row as Send now), Send now disabled, the note line shows. A level ended while paused: no post left the device, one record waits. Reload keeps Paused and the queue. Going offline and online again while paused: no post. Resume: "Resumed. Sending what is waiting.", one post, Waiting 0, Sending On, Pause button back. A teacher scan while paused posts nothing. A student's Settings shows no Teacher report and no Pause button. No console errors. |
+
+**Ranked problems:**
+1. **Rank 3 (sure): the S-224 scrollbar is not the one the prompt asked for.** The cue works. The scrollbar is the old dim one: 6 px wide, thumb about #3a465c on the card color #141d35 (about 1.8 to 1, under the 3 to 1 a scrollbar needs). The Tailwind classes AI Studio added (8 px, cyan thumb, grey track) are in the built CSS, but the global `::-webkit-scrollbar` rules in `src/index.css` win over them. On a Chromebook the box still shows only a faint bar, so the "More below" line is the only strong sign. Fix: S-226.
+2. Rank 4 (note): the "More below" text is about 12 px. It reads, but it is small next to the 24 px story. S-226 makes it 14 px.
+3. Rank 4 (note, a stale script): `s216_218.py` no longer runs through. Since S-219 a code opens the Rift Scan and since S-221 the RR address posts a record at once, so its "one record waiting" and the next steps fail. Nothing in the Studio broke; the S-216 (skins) and S-218 pieces it covered were not touched by this batch, and the S-225 script covers the report panel. Update the script when the shop next changes.
+4. Rank 4 (carried from Test 106): the lit-sentence scroll on the read-aloud path past sentence 1, the 12 scan word clips and 10 scan voice lines unheard here.
+5. Rank 3 (carried from Test 105): Golem trap and Frost-ambush checks with Lenses; Easy near 73% in the Lab on W4-L5; golden sets W2-L2 to W4-L3 out of date; the 114 W4-L5 clips have no listening check.
+
+Mr. Scott checks by hand: (a) one scan with the mic on a Chromebook: a story read aloud, and the lit line stays on screen as it moves down; (b) on the scan, the speakers sound like Leda; (c) Pause sending, then play to a level end: nothing in the Sheet; Resume sending: the rows arrive (this needs the real script, which Claude cannot reach); (d) the S-221 Sheet steps, if not done yet.
+
+Next batch: S-226 (the scrollbar and cue size). Students can start now.
+
+---
+
 ## Test 106: S-222 and S-223 synced, Rift Scan fixes (Studio 4026d4c, December 13, 2026, Sonnet)
 
 One Studio commit on top of 119cc20: 4026d4c (S-222 and S-223 together; BUILD.md, SESSION-LOG.md, RiftScanScreen.tsx, riftScan.ts). Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or reach the speech worker.
