@@ -4,6 +4,27 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: map-first workflow (Opus)
+
+- Mr. Scott asked for the build steps and where the Dec 13 changes fit, then why the map is built after the brief's battle check. The brief balances on a sketch; final health waits for the real map (W4-L5 draft 0.10 and 0.11 became 0.16 and 0.18; W4-L4 ground retrace 1,176 to 618 spots).
+- Decision (Mr. Scott): map first, from W5-L1. New stage 1b: he paints and syncs the map right after the brief, Claude traces road and tower ground, and all waves and health are set on the real map. Old stage numbers kept so older notes still point right. Four AI Studio sittings per level.
+- Smart-plan method written into the workflow: two smart plans per brief, his winning plan replaces Claude's, Expert at a 95% reader, robot as floor alarm only.
+- Files: docs/LEVEL-WORKFLOW.md (stages, sittings, "How health is set", status table), CLAUDE.md, AI-STUDIO.md decisions list. Merged with Test 102's stage 8 change (he reports only problems).
+- Held the push until the Test 102 session finished (Mr. Scott). Studio repo not touched.
+
+---
+
+## December 13, 2026: Test 102, S-208 to S-212 tested, W4-L5 closed (Opus)
+
+- Studio 34ea773. Lint and build pass. S-208 to S-212 chain from a clean 46316dc equals the Studio in all six files; BUILD.md has the four decision lines.
+- s212.test.mts 9 of 9; s212_play.py 16 of 16 at 1366 x 768 and 1093 x 614; new tools/studio-tests/w4l5/s211_lens_report.py 6 of 6 at both sizes (Level Report "Sentinel Lens 1 KILLS", no Archer row).
+- Golden checks: newest set (W4-L4) moved only its Expert best plan (95% reader, by design). Sets before the Dec 12 ground fix are stale. A full 21-level re-save ran about 20 minutes per World 4 cell, so it was cut to W4-L4 and W4-L5 (plus World 1 if it finished); the rest is a checklist item.
+- Mr. Scott: Normal with a learning reader (50% early, fluent by the end, about 70%) felt right. He does not know where "three lines back" came from and will report only problems; LEVEL-WORKFLOW.md stage 8 and CLAUDE.md updated (it came from the Dec 7 workflow and Fable's Step 5). Expert counted from his 0.20 dial win (harder than 0.18).
+- W4-L5 closed; World 4 complete. Listening list for the 114 clips still parked. No prompts written: the next step is his choice (W5-L1 brief, skins, music).
+- Studio repo only read.
+
+---
+
 ## December 13, 2026: S-212, W4-L5 final health and Lab Expert at 95% (Opus)
 
 - Mr. Scott approved W4-L5 health Normal 0.16, Hard 0.14, Expert 0.18, and the Lab reads Expert at 95%. Studio still at 46316dc (S-208 to S-211 not synced), so S-212 runs after S-211 in the same batch and the sync moves to S-212.

@@ -30,7 +30,7 @@ Each level moves through the same stages. A stage is finished only when its gate
 | **5. Build B: World** | Mr. Scott in AI Studio | New tower, new creatures, waves and health (the map is already in from stage 1b). This is where AI Studio's art time goes. Mr. Scott judges the look himself. Sync | Synced, and he likes the look |
 | **6. Test** | Claude (Sonnet; Opus for the first level of a world) | Compares the synced files with `studio-code/`, plays the level at both screen sizes, runs the smart plans in the Lab to confirm the stage 2 health (Expert judged with a 95% reader), runs the robot as a floor alarm only (no single tower carries the level; Easy random plans), writes the ranked problem list and fix prompts, including re-records from stage 4 | Test report written |
 | **7. Build C: Fixes and balance** | Mr. Scott in AI Studio | Fix prompts, re-records, and any balance change from the stage 6 test. Sync | Synced |
-| **8. Play** | Mr. Scott | Plays the level once on Normal and once on Expert, reads 10 words on the mic, sends three lines: too easy or hard, anything unfair, anything confusing. His play is the final check on health. His winning plan replaces Claude's smart plan as the Lab's saved best plan for the level | Three lines sent |
+| **8. Play** | Mr. Scott | Plays the level once on Normal and once on Expert, reads 10 words on the mic. No report needed: he tells Claude only when something is wrong (Mr. Scott, Dec 13). His play is the final check on health. His winning plan replaces Claude's smart plan as the Lab's saved best plan for the level | He has played it, or says it felt right |
 | **9. Close** | Claude (Sonnet) | Final check, his winning plan saved in the Lab, golden plans saved, tracker row ticked, any last small fix prompt | Level marked done |
 
 **A level is done when:** its word list matches Claude's word for word, every clip passed the listening check, it has its own map, tower and creatures, the Lab numbers are on the ramp, Mr. Scott has played it on Normal and Expert, and no problem ranked 1 or 2 is open.
@@ -94,11 +94,11 @@ Updated December 13, 2026.
 |---|---|
 | Worlds 1 to 3 | Built |
 | W4-L1 to W4-L4 | Closed |
-| W4-L5 The Leviathan Deep (boss) | Old order. Stages 1 to 7 done (S-208 to S-212 synced, Studio 34ea773). Stage 6 re-check of that sync in progress. Stage 8: won on Normal; Expert play still open. Then stage 9 |
-| W5-L1 | Next. First level on the map-first order: brief (Opus), then the map sitting (1b) |
+| W4-L5 The Leviathan Deep (boss) | Closed (Test 102, Studio 34ea773), on the old order. World 4 complete. Its 114 clips still wait for the listening check |
+| W5-L1 | Next new level. First on the map-first order: brief (Opus), then the map sitting (1b) |
 
 ## Proposed order from here
 
-1. Finish W4-L5: the stage 6 re-check, Mr. Scott's Expert play, close.
-2. World 5 gate (Power Plan numbers, word plan, art list), then W5-L1 brief.
+1. Mr. Scott decides what comes next: the W5-L1 brief, the skins shop prompts, or the music prompt (STATUS.md, Do next).
+2. Before W5-L1: the World 5 gate (Power Plan numbers, word plan, art list), then the brief.
 3. W5-L1 map sitting (1b), then the rest of the stages in order.
