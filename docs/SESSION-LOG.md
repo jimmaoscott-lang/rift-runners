@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 99, S-200 and W4-L4 closed
+
+Sonnet. Studio read at 7722e98; Studio repo only read.
+- S-200 passed: buildGround.ts and level1.ts equal d56f7c4 plus the patch byte for byte; lint and build; s189.test with MASKS 84 of 84; game against the rule 618 and 618 (W4-L3 709 and 709); s198_barnacle.py 14 of 14 at both sizes; health on the live build 91, 67, 45, 29.
+- Mr. Scott played Normal at about a 60% reader: easy with the Golem trap; two losses with no Golem and no Fog on the last wave. No health change (Normal 0.30 in band; Golem answer is W4-L5).
+- Golden plans saved (tools/studio-tests/golden_7722e98_w4l4.json). W4-L4 closed. Next: W4-L5 brief (Opus).
+
+---
+
 ## December 13, 2026: Test 98, Barnacle Wreck ground and S-200
 
 Opus (same session as the World prompts). Studio read at d56f7c4; Studio repo only read.

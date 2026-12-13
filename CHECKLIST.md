@@ -228,9 +228,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude (Opus, stage 2, World, Dec 13): S-197 map trace (AI Studio), S-198 Poison Fog, Barnacle Brute, Jelly Drifter, zap rule (studio-code/S-198), S-199 waves and draft health Easy 0.16, Normal 0.25, Hard 0.28, Expert 0.285 (studio-code/S-199); 6 of 6, browser 14 of 14 at both sizes, rule 3 passes
     - [x] Mr. Scott (stage 5, World): banked the four W4-L4 pictures, ran S-197 to S-199, synced (Studio 359f602, d56f7c4). Reported towers can be built on the mast, crates and rocks
     - [x] Claude (stage 6, Opus, Dec 13, Test 98): all three passed (code equals the tested copy; browser 14 of 14 at both sizes); roads shared 83 to 88% (sketch 86%); Barnacle Wreck ground traced (618 spots, game equals the rule); final health Easy 0.16, Normal 0.30, Hard 0.28, Expert 0.30; rule 3 passes (no Fog 45 to 35). S-200 prewritten (studio-code/S-200). Golem trap left to Mr. Scott's play
-    - [ ] Mr. Scott (stage 7, Build C): run S-200, sync
-    - [ ] Mr. Scott (stage 8, Play): Barnacle Wreck on Normal, 10 words on the mic, three lines back. Expert done Dec 13 (Golem trap: easy first try; no Golem: lost to the last creature, would win next time)
-    - [ ] Claude (stage 9): test S-200, golden plans, close W4-L4
+    - [x] Mr. Scott (stage 7, Build C): ran S-200, synced (Studio 7722e98)
+    - [x] Mr. Scott (stage 8, Play): Barnacle Wreck on Normal, 10 words on the mic, three lines back. Expert done Dec 13 (Golem trap: easy first try; no Golem: lost to the last creature, would win next time)
+    - [x] Claude (stage 9, Dec 13, Test 99): S-200 passed (code equals studio-code; ground 618 and 618, 0 differences; 14 of 14 at both sizes; health 91, 67, 45, 29 on the live build); golden plans saved; W4-L4 closed. Mr. Scott on Normal (about a 60% reader): easy with the Golem trap; lost twice with no Golem and no Fog on the last wave. No change
     - [ ] **Tower placement fix (Mr. Scott, Dec 12), after the S-188 sync and before the W4-L4 World prompts:** docs/PLACEMENT-FIX-PLAN.md
       - [x] Claude (Opus, Dec 12, Test 92): audit of all 20 maps (placement-check.html); S-189 (one ground rule, Basic Training, W1, W2) and S-190 (W3, W4, old colour test removed) prewritten in studio-code/ and tested (game equals the Python rule, Lab spots all legal)
       - [x] Mr. Scott: run S-189, then S-190, then sync (Studio 68420c7); placement check on the live site (Dec 12: W2-L3, W2-L5, W1-L4, W3-L1, W3-L4 notes)

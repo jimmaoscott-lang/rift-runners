@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-200: Barnacle Wreck's tower ground and final health
 
-Status: ready
+Status: tested (Test 99, Studio 7722e98)
 Prewritten code: yes (studio-code/S-200)
 Goes with: W4-L4 stage 7 (Build C); Test 98 problem 1 (Mr. Scott, Dec 13: "the things sticking out the ground you can just build on"). Sync after it.
 

@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 99: S-200 synced; Mr. Scott's Normal play; W4-L4 Barnacle Wreck closed (Studio 7722e98, December 13, 2026)
+
+One Studio commit on top of d56f7c4: 7722e98 (S-200). Lint and build pass. **S-200 passed. No problem ranked 1 or 2 is open, so W4-L4 is closed and W4-L5 can start.** Headless Chrome cannot hear, use a real mic or play like a person.
+
+| Check | Result |
+|---|---|
+| Code | `buildGround.ts` and `level1.ts` equal d56f7c4 plus S-200.patch byte for byte. Nothing else in src changed. BUILD.md has the S-200 ground line and the new health line; SESSION-LOG has the entry (dated Dec 12 by AI Studio; harmless). |
+| Ground | s189.test.mts with MASKS (rebuilt from areas.json): 84 of 84. Built game against the Python rule (engine_grid.py): W4-L4 618 and 618, 0 differences; W4-L3 709 and 709, 0 differences. Lab spots: 783 checked, 1 rejected (the known W2-L3 spot). |
+| Browser, 1366 x 768 and 1093 x 614 | s198_barnacle.py 14 of 14 at both sizes; no console errors apart from the speech worker (unreachable from here). |
+| Health on the live build (score.mts, level's own health) | Easy 0.16: 91% (random 85, best 100 / 99). Normal 0.30: 67% (random 42, best 100 / 100). Hard 0.28: 45% (random 12, best 100 / 98). Expert 0.30: 29% (random 3, best 100 / 96). All four equal the Test 98 numbers. |
+| Golden plans | Saved: tools/studio-tests/golden_7722e98_w4l4.json (best plan and first-try p90 per difficulty; Easy 20/20 and 20/20, Normal 20/20 and 20/20, Hard 20/20 and 3/20, Expert 19/20 and 0/20). |
+
+**Mr. Scott's play (Normal, about a 60% reader):** "too easy with the Golem trap." Two tries with no Golem and no Fog: lost both, on the last level wave. Reading: Normal 0.30 sits in its band (67%, random plans 42%), and the Lab says the same two things he found: the Golem trap beats the level for a person who finds it (decided Dec 13: Eel Strike at W4-L5 is the first answer), and the level needs the Fog or the Golem folds (rule 3: no Fog 35 against 45 on Hard). A reader at 60% also gets fewer Forge towers than the Lab's target reader, so a loss without either key tower fits. No change.
+
+**Ranked problems:**
+1. Rank 3 (carried): the Golem trap makes Normal and Expert easy for a player who finds it. Answer is W4-L5 (Eel Strike), then weaken the Golem only if the trap still wins.
+2. Rank 4: the lower rift's portal is half off the left screen edge. No change unless Mr. Scott finds it confusing.
+3. Rank 4: BUILD.md section 3 item 8 still says Barnacle Wreck shares Siren Reef's ground. Out of date since S-200; harmless, fix with the next prompt that touches BUILD.md.
+
+**By hand (Mr. Scott):** 10 words on the mic on Barnacle Wreck; tell Claude if the fog cloud reads clearly.
+
+---
+
 ## Test 98: W4-L4 World sitting synced (S-197 to S-199); Barnacle Wreck ground traced; S-200 written (Studio d56f7c4, December 13, 2026)
 
 Two Studio commits on top of 8993f1e: 359f602 (S-197 map and the four banked W4-L4 pictures) and d56f7c4 (S-198 and S-199). Lint and build pass. **All three passed. One rank 2 problem (towers on the mast and rocks), fixed by S-200 once run.** Headless Chrome cannot hear, use a real mic or play like a person.
