@@ -1,0 +1,35 @@
+diff --git a/src/components/CutscenePlayer.tsx b/src/components/CutscenePlayer.tsx
+index 74611cd..e67a111 100644
+--- a/src/components/CutscenePlayer.tsx
++++ b/src/components/CutscenePlayer.tsx
+@@ -44,6 +44,12 @@ export const CutscenePlayer: React.FC<CutscenePlayerProps> = ({
+ 
+   const beat = script.beats[beatIndex];
+ 
++  // S-227: keep the newest onComplete in a ref, so a redraw of the app never restarts the voice line.
++  const onCompleteRef = useRef(onComplete);
++  useEffect(() => {
++    onCompleteRef.current = onComplete;
++  }, [onComplete]);
++
+   useEffect(() => {
+     setBeatIndex(0);
+     setCaptionIndex(0);
+@@ -114,7 +120,7 @@ export const CutscenePlayer: React.FC<CutscenePlayerProps> = ({
+             setBeatIndex((b) => b + 1);
+           } else {
+             sound.stopSpeaking();
+-            onComplete();
++            onCompleteRef.current();
+           }
+         }, 1450);
+       });
+@@ -125,7 +131,7 @@ export const CutscenePlayer: React.FC<CutscenePlayerProps> = ({
+       if (fallbackCapTimer !== null) clearTimeout(fallbackCapTimer);
+       sound.stopSpeaking();
+     };
+-  }, [beat, beatIndex, customVideoUrl, onComplete, replayNonce, script.beats, wardenVoice]);
++  }, [beat, beatIndex, customVideoUrl, replayNonce, script.beats, wardenVoice]);
+ 
+   // Subtle atmospheric embers / rift sparks canvas layer
+   useEffect(() => {

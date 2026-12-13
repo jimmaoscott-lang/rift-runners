@@ -23,6 +23,243 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Cutscene batch 1: S-227 to S-230 (run in this order; S-229 and S-230 say Sync now)
+
+Mr. Scott, Dec 13: the cutscene scripts are rewritten, the missing ones are written, and the recorded voice lines go in so the "Voice unavailable" message goes away. The words are in `docs/CUTSCENE-SCRIPTS.md` (read them there, tell Claude what to change). The four boss levels have no victory scene, because winning a boss level will trigger a short animated scene later. The pictures stay as they are (most are stand-ins; AI Studio makes the art).
+
+## S-227: The cutscene voice line must not restart when the app redraws
+
+Status: ready
+Prewritten code: yes (`studio-code/S-227/cutscenePlayer.patch`, tested on Studio 7dd3418)
+Goes with: Mr. Scott's report that a cutscene plays a few seconds, then starts over.
+
+Why: the cutscene player lists `onComplete` among the things that restart its voice line. App.tsx passes a new inline function every time it redraws, so any redraw (for example opening the voice picker) stops the line and plays it again from the start. Claude saw this happen: the clip started twice when the voice picker opened 3 seconds in.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-227: stop the cutscene voice line from restarting when the app redraws. Do only this task. File to change: src/components/CutscenePlayer.tsx only.
+
+Use the prewritten change in the director's repo: studio-code/S-227/cutscenePlayer.patch (jimmaoscott-lang/rift-runners, main). Make exactly these three edits:
+1. After the line "const beat = script.beats[beatIndex];" add:
+   // S-227: keep the newest onComplete in a ref, so a redraw of the app never restarts the voice line.
+   const onCompleteRef = useRef(onComplete);
+   useEffect(() => {
+     onCompleteRef.current = onComplete;
+   }, [onComplete]);
+2. In the voice effect, where the last beat finishes (the lines "sound.stopSpeaking();" then "onComplete();" inside the autoNextTimer), change "onComplete();" to "onCompleteRef.current();".
+3. In that effect's dependency list, remove onComplete. The list becomes: [beat, beatIndex, customVideoUrl, replayNonce, script.beats, wardenVoice].
+Leave every other onComplete in the file as it is (the Skip button, the custom video end handler and the Start Level button).
+
+Leave alone: src/App.tsx, src/data/level1.ts, src/lib/audio.ts, every cutscene text, picture and clip, speech checking, the battle, save data.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-227: cutscene voice no longer restarts when the app redraws (onComplete kept in a ref)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Start Level 2 with its opening cutscene. A few seconds into the voice, tap "Voice: Leda" at the top, then close it. The line keeps going and does not start over.
+3. Next, Skip and Start Level still work. After the last scene, the battle starts.
+
+CLAUDE TESTS AFTER:
+`tools/studio-tests/s227_228_cutscenes.py` check A at both sizes: the clip plays once, opening the voice picker does not play it again, still on scene 1, no console errors.
+
+---
+
+## S-228: The new cutscene words, and no victory scene after a boss level
+
+Status: ready
+Prewritten code: yes (`studio-code/S-228/`: `cutsceneScripts.ts`, `wiring.patch`, `s228.test.mts`; tested on Studio 7dd3418 plus S-227)
+Goes with: Mr. Scott's cutscene review. Run after S-227.
+
+Why: every level's words are rewritten against the game as it is now. The old ones told students that Frost Totems hit fliers and that locks are saved, and nine levels had no voice line at all. The pictures stay with the Studio. The four boss levels (W1-L5, W2-L5, W3-L6, W4-L5) get no victory scene: after the Level Report the game goes straight to the results, and a short animated scene will fill that place later.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-228: put the new cutscene words in the game. Do only this task. Files: src/data/cutsceneScripts.ts (new), src/App.tsx, src/components/CutscenePlayer.tsx, BUILD.md, docs/SESSION-LOG.md.
+
+Use the prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-228/. Read its README.md first. If src/components/CutscenePlayer.tsx does not have the S-227 change (onCompleteRef), stop and tell Mr. Scott.
+1. Copy studio-code/S-228/cutsceneScripts.ts into src/data/cutsceneScripts.ts exactly. Do not retype, reorder or improve it. The words were checked by Claude.
+2. Make the three wiring edits shown in studio-code/S-228/wiring.patch:
+   a. src/App.tsx: import { getCutsceneScript } from './data/cutsceneScripts'. Right after "const activeLevel = getLevelConfigById(state.activeLevelId);" add the two constants activeCutsceneScript and skipEmptyCutscene exactly as in the patch. Right after the line "const [victoryCutsceneFadeIn, setVictoryCutsceneFadeIn] = useState(false);" add the useEffect from the patch that skips an empty cutscene.
+   b. src/App.tsx: where <CutscenePlayer is rendered, change the condition to "state.scene === 'cutscene' && !skipEmptyCutscene" and change script={activeLevel.cutscenes[state.activeCutscene]} to script={activeCutsceneScript}.
+   c. src/components/CutscenePlayer.tsx: import getScriptSpanishCaption from '../data/cutsceneScripts' and change the Spanish caption line to: const esLine = getScriptSpanishCaption(beat.id, captionIndex) ?? getCutsceneSpanishCaption(beat.id, captionIndex);
+3. Do not change the cutscene data in src/data/level1.ts (its pictures, titles and old text stay; the new words sit on top and take the pictures from it). Do not change src/data/ellSpanish.ts.
+4. In BUILD.md, under Mr. Scott's decisions, add: "Cutscenes (Mr. Scott, Dec 13): every level has an opening (two scenes; W1-L1 three), a victory (two scenes) and a defeat (one scene), all spoken by the Rift Warden. The words live in src/data/cutsceneScripts.ts; the director's docs/CUTSCENE-SCRIPTS.md is the source. The four boss levels (W1-L5, W2-L5, W3-L6, W4-L5) have no victory scene: a short animated scene will play after a boss win later. Do not add a victory scene to a boss level. The pictures are stand-ins and stay AI Studio's job."
+
+Leave alone: speech checking, words and runes, the battle, the Balance Lab, the Rift Scan, the shop, save data, every recorded clip.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-228: new cutscene words (src/data/cutsceneScripts.ts) for all 21 levels; boss levels skip the victory scene."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Level 3 opening: scene 2 says the Archer Towers shoot the bats down and Frost Totems cannot hit fliers.
+3. Win Level 4: the Level Report, then a two-scene victory. Win Level 5 (Thornking's Heart): the Level Report, then straight to the results, no scene.
+4. A defeat still shows its one scene.
+5. Levels with no clip yet show "Voice unavailable. Press Next when ready." until S-229 and S-230 are run. That is expected.
+6. With Spanish help on, each scene shows its Spanish line under the caption.
+
+CLAUDE TESTS AFTER:
+`studio-code/S-228/s228.test.mts` (1,515 checks) with the Studio folder; `tools/studio-tests/s227_228_cutscenes.py` at both sizes (20 of 20 on the scratch build); the new words on a level opening, a victory and a defeat; the four boss levels go straight from the Level Report to the results; the old pictures and titles unchanged; lint and build.
+
+---
+
+## S-229: Record the voice lines for World 1 and World 2 (29 clips)
+
+Status: ready
+Prewritten code: no (audio only; the list is `studio-code/S-228/clips.json`)
+Goes with: the "Voice unavailable" message. Run after S-228. Sync now.
+
+Why: the Studio plays a recorded clip for each cutscene line. Missing clips show "Voice unavailable". These 29 lines are written and checked; they need Leda recordings.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-229: record the Rift Warden's voice lines for World 1 and World 2 cutscenes. Do only this task. Files to add: public/assets/audio/tts-cache/Leda_<id>.mp3 (new files only) and a docs/SESSION-LOG.md entry. Do not change any code.
+
+The lines are in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-228/clips.json. For the worlds "w1" and "w2", record every entry whose "recorded" value is false. These are the 29 ids:
+- l01-def-v3-1
+- l02-open-v1-2
+- l02-vic-v1-2
+- l02-def-v3-1
+- l03-open-v1-1
+- l03-open-v2-2
+- l03-vic-v1-1
+- l03-vic-v1-2
+- l03-def-v2-1
+- l04-open-v1-1
+- l04-open-v1-2
+- l04-vic-v1-1
+- l04-vic-v2-2
+- l04-def-v2-1
+- l05-open-v1-1
+- l05-open-v1-2
+- w2-l01-def-v2-1
+- w2-l02-open-v1-1
+- w2-l02-open-v1-2
+- w2-l02-vic-v1-1
+- w2-l02-vic-v1-2
+- w2-l02-def-v2-1
+- w2-l03-open-v2-2
+- w2-l03-vic-v1-1
+- w2-l03-vic-v1-2
+- w2-l03-def-v2-1
+- w2-l04-open-v2-1
+- w2-l04-def-v2-1
+- w2-l05-def-v2-1
+
+How to record each clip: the same way the existing Leda_l01-open-v2-1.mp3 was made. Use the Gemini voice Leda, the entry's "text" as the line and its "style" as the speaking style. Save it as a mono mp3 at 64 kbps named Leda_<id>.mp3 in public/assets/audio/tts-cache/. Use only the text in clips.json, exactly as written. Do not use the computer voice (speechSynthesis) for any clip.
+- Skip any id whose file already exists. Never overwrite or rename an existing file.
+- Record in groups of about 10. If the voice service says the quota is used up, stop, keep what is done, and tell Mr. Scott which ids are left.
+- Listen to the length of each file. A line of 30 words should run about 10 to 14 seconds. If a clip is cut off, silent, or the voice changes, record it again.
+- Keep each file under 250 KB. This sync adds about 29 files and about 3 MB.
+
+Leave alone: every existing file in public/assets/audio, every code file, cutscene words and pictures.
+
+Then add a docs/SESSION-LOG.md entry: "S-229: 29 Leda cutscene clips recorded for World 1 and World 2." Run npm run lint and npm run build.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. Play the opening of Level 3, the victory of Level 4 and the defeat of Level 2: each scene speaks in Leda's voice and moves on by itself. No "Voice unavailable".
+3. Play Level 5's opening: the voice matches the words under it.
+
+CLAUDE TESTS AFTER:
+`tools/studio-tests/cutscene_clip_check.py <studio folder> w1 w2`: all 47 beats have a clip (29 new), mono, 48 to 96 kbps, length matches the word count, no clipping, no long silence at the start or end; older clips unchanged byte for byte; no file over 250 KB; the sync under 5 MB; every World 1 and World 2 scene plays with no "Voice unavailable" in the browser at both sizes.
+
+---
+
+## S-230: Record the voice lines for World 3 and World 4 (51 clips)
+
+Status: ready
+Prewritten code: no (audio only; the list is `studio-code/S-228/clips.json`)
+Goes with: the "Voice unavailable" message. Run after S-228 (and after S-229, so the syncs stay small). Sync now.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-230: record the Rift Warden's voice lines for World 3 and World 4 cutscenes. Do only this task. Files to add: public/assets/audio/tts-cache/Leda_<id>.mp3 (new files only) and a docs/SESSION-LOG.md entry. Do not change any code.
+
+The lines are in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-228/clips.json. For the worlds "w3" and "w4", record every entry whose "recorded" value is false. That is all 51 entries (28 for w3, 23 for w4):
+- w3-l01-open-v1-1
+- w3-l01-open-v1-2
+- w3-l01-vic-v2-1
+- w3-l01-vic-v2-2
+- w3-l01-def-v2-1
+- w3-l02-open-v2-1
+- w3-l02-open-v2-2
+- w3-l02-vic-v2-1
+- w3-l02-vic-v2-2
+- w3-l02-def-v2-1
+- w3-l03-open-v2-1
+- w3-l03-open-v2-2
+- w3-l03-vic-v2-1
+- w3-l03-vic-v2-2
+- w3-l03-def-v2-1
+- w3-l04-open-v2-1
+- w3-l04-open-v2-2
+- w3-l04-vic-v2-1
+- w3-l04-vic-v2-2
+- w3-l04-def-v2-1
+- w3-l05-open-v2-1
+- w3-l05-open-v2-2
+- w3-l05-vic-v2-1
+- w3-l05-vic-v2-2
+- w3-l05-def-v2-1
+- w3-l06-open-v2-1
+- w3-l06-open-v2-2
+- w3-l06-def-v2-1
+- w4-l01-open-v2-1
+- w4-l01-open-v2-2
+- w4-l01-vic-v2-1
+- w4-l01-vic-v2-2
+- w4-l01-def-v2-1
+- w4-l02-open-v2-1
+- w4-l02-open-v2-2
+- w4-l02-vic-v2-1
+- w4-l02-vic-v2-2
+- w4-l02-def-v2-1
+- w4-l03-open-v2-1
+- w4-l03-open-v2-2
+- w4-l03-vic-v2-1
+- w4-l03-vic-v2-2
+- w4-l03-def-v2-1
+- w4-l04-open-v2-1
+- w4-l04-open-v2-2
+- w4-l04-vic-v2-1
+- w4-l04-vic-v2-2
+- w4-l04-def-v2-1
+- w4-l05-open-v2-1
+- w4-l05-open-v2-2
+- w4-l05-def-v2-1
+
+How to record each clip: the same way the existing Leda_l01-open-v2-1.mp3 was made. Use the Gemini voice Leda, the entry's "text" as the line and its "style" as the speaking style. Save it as a mono mp3 at 64 kbps named Leda_<id>.mp3 in public/assets/audio/tts-cache/. Use only the text in clips.json, exactly as written. Do not use the computer voice (speechSynthesis) for any clip.
+- Skip any id whose file already exists. Never overwrite or rename an existing file.
+- Record in groups of about 10. If the voice service says the quota is used up, stop, keep what is done, and tell Mr. Scott which ids are left.
+- Listen to the length of each file. A line of 30 words should run about 10 to 14 seconds. If a clip is cut off, silent, or the voice changes, record it again.
+- Keep each file under 250 KB. This sync adds about 51 files and about 6 MB.
+- Game names are said as written: "Drowned Coast", "Frostfang Wyrm", "Leviathan" and "Sentinel Lens". Say "Flak" like "flack".
+
+Leave alone: every existing file in public/assets/audio, every code file, cutscene words and pictures.
+
+Then add a docs/SESSION-LOG.md entry: "S-230: 51 Leda cutscene clips recorded for World 3 and World 4." Run npm run lint and npm run build.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. Play the opening of Stormspire Keep and The Leviathan Deep, the victory of Siren Reef and the defeat of Mistveil Gorge: each speaks in Leda's voice and moves on by itself. No "Voice unavailable".
+
+CLAUDE TESTS AFTER:
+`tools/studio-tests/cutscene_clip_check.py <studio folder>` with nothing missing (all 98 beats have a clip), the same checks as S-229, older clips unchanged; the sync under 8 MB; every scene of all 21 levels plays with no "Voice unavailable" at both sizes; `s228.test.mts` run with CLIPS and NEED_ALL.
+
+---
+
 ## Teacher report batch 5: S-226 (one prompt)
 
 ## S-226: Rift Scan story box: a scrollbar students can see, and a larger "More below"

@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: cutscene scripts, restart bug, clips (Sonnet)
+
+- Mr. Scott asked to examine the cutscene scripts, write the missing ones, check all of them against the game after the changes, find the repeat, leave out boss victories (a short animated scene later), and get the audio clips in. CLAUDE.md's "cutscenes are paused" rule changed to say scripts and voice are active work.
+- Found: nine levels (W3-L2 to W4-L5) had one caption and an empty voice line each, so the player always showed "Voice unavailable"; clips existed for only 27 beats (W1-L1, part of W1-L2, W1-L5 defeat and victory, most of W2-L1, W2-L4 and W2-L5). Accuracy errors in the old text: Frost Totems cannot hit fliers (W1-L3 open and defeat, W2-L3 defeat); Bramble Stalkers resist frost (W1-L2 defeat); defeat lines saying locks are saved (W1-L1, W2-L4, W2-L5) are false since every attempt clears them; map places that no longer exist; the Tesla Spire reward missing from W1-L4's victory.
+- The repeat: `CutscenePlayer` restarts its voice effect when `onComplete` changes, and `App.tsx` passes a new function every render. Reproduced on 7dd3418 (voice picker opened at 3 s: clip plays twice). Fix tested: one play, still scene 1.
+- Wrote 98 beats for 21 levels in `tools/cutscenes/scripts_source.py` (English voice, captions, Spanish); `build.py` writes `docs/CUTSCENE-SCRIPTS.md` and `studio-code/S-228/` (`cutsceneScripts.ts`, `clips.json`). Boss victories empty (W1-L5, W2-L5, W3-L6, W4-L5); old W1-L5 and W2-L5 victory words kept at the bottom of the doc.
+- Tests on a scratch copy of 7dd3418 + S-227 + S-228: lint and build pass; `s228.test.mts` 1,515 of 1,515; new `tools/studio-tests/s227_228_cutscenes.py` 20 of 20 at both sizes; new `cutscene_clip_check.py` (length, mono, bitrate, clipping, silence) run on the 18 existing clips: one note, l02-vic-v1-1 peaks at 0.0 dB.
+- Prompts S-227 to S-230 written (80 clips to record: 29 for W1 and W2, 51 for W3 and W4, about 9 MB in two syncs). Spanish lines are Claude's; they go in the Spanish review sheet.
+- Also tested S-226 (Test 108, earlier this session).
+- Studio repo only read.
+
+---
+
 ## December 13, 2026: Test 108, S-226 tested (Sonnet)
 
 - Studio 7dd3418 (S-226). Lint and build pass. The new CSS only adds four .scan-story-scroll rules, so no other scrollbar changed.

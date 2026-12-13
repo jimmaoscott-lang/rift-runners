@@ -893,3 +893,13 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - Hearing a word is always allowed and counts as not right. No timer on screen; reading time is measured quietly (the Rift Seal method). Tap path: no words a minute.
 - Kept number: the middle words-correct-per-minute of the passages read aloud. Stop rule: under 10 words right on passage 1 skips passages 2 and 3.
 - Basic Training (placement) stays as it is and still opens levels; the Rift Scan opens nothing.
+
+## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
+
+- **Shape.** Every level has an opening (two beats; W1-L1 three), a victory (two beats) and a defeat (one beat). One speaker, the Rift Warden (Leda). Each beat is one voice line of about 25 to 50 words with two captions that follow the voice, and one Spanish line per caption. The words are 3rd to 4th grade level, plain, and written for a teenage recruit (no baby talk, no reading-deficit wording).
+- **Boss levels have no victory scene.** W1-L5, W2-L5, W3-L6 and W4-L5. A short animated scene will play after a boss win (Mr. Scott, Dec 13; to be designed later). The old W1-L5 and W2-L5 victory words are kept at the bottom of `docs/CUTSCENE-SCRIPTS.md` for that scene.
+- **Story spine.** World 1 the Thornking, World 2 the Iron Warden, World 3 the Frostfang Wyrm, World 4 the Leviathan. Each victory points at the next level's place and its one new threat in a single line; each opening names the level's new tower and creatures and says which reading pattern to seal. The first level of each world (W2-L1, W3-L1, W4-L1) welcomes the student to the world, because the boss victory before it is now the animated scene.
+- **Accuracy rule.** A script may only say what the game does. Before any script ships, check each tower and creature claim against the Studio code (`hitsAir`, `airOnly`, `groundOnly`, the creature intel text). No map places (hairpins, center pads, islands) unless the map is traced and the place exists. **A defeat line never says the locks are saved**: the game clears a level's locks at the start of every attempt (`clearPatternLocks`). When a tower, creature or rule changes, update `tools/cutscenes/scripts_source.py` and rebuild.
+- **Spelling for the voice.** Letters a voice reads badly are spelled with spaces in the voice line (s h, c k, w r, o w) and plain in the captions.
+- **Where it lives.** Source `tools/cutscenes/scripts_source.py`; `tools/cutscenes/build.py` writes `docs/CUTSCENE-SCRIPTS.md` and `studio-code/S-228/` (`cutsceneScripts.ts`, `clips.json`). A beat whose words change gets a new id, so a recorded clip is never played against other words.
+

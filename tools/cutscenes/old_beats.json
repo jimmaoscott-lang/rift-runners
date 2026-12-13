@@ -1,0 +1,1430 @@
+{
+ "l01-open-v2-1": {
+  "id": "l01-open-v2-1",
+  "voiceText": "Runner, we have a breach at Thornwood Edge. Rift Wisps and Thornbacks are pouring down the trail toward our Anchor. Read words in the Rune Forge to power our crystals.",
+  "caps": [
+   "Breach at Thornwood Edge. Rift Wisps and Thornbacks are pushing down the trail.",
+   "Read words in the Rune Forge to charge our crystals."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9500,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_opening_rift_1795457393659.jpg'",
+  "es": [
+   "Brecha en el Borde Espinoso. Los Espectros y Espinosos avanzan por el sendero.",
+   "Lee palabras en la Forja de Runas para cargar nuestros cristales."
+  ]
+ },
+ "l01-open-v2-2": {
+  "id": "l01-open-v2-2",
+  "voiceText": "You have four defenses ready to deploy. Place Archer Towers and Frost Totems on any open ground beside the trail. Drop Spike Pits and Stone Golems anywhere along the dirt path to hold the line.",
+  "caps": [
+   "Four defenses ready: place Archer Towers and Frost Totems on any open ground beside the trail.",
+   "Drop Spike Pits and Stone Golems anywhere along the dirt path to hold the line."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "pan",
+  "dur": 11000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_opening_warden_1795457392314.jpg'",
+  "es": [
+   "Cuatro defensas listas: coloca Torres de Arqueros y Tótems de Escarcha en cualquier terreno abierto junto al camino.",
+   "Pon Fosos de Púas y Gólems de Piedra en cualquier parte del camino para detener la oleada."
+  ]
+ },
+ "l01-open-v2-3": {
+  "id": "l01-open-v2-3",
+  "voiceText": "Fill both Rift Locks on the left with clean short a and short i reads to unlock the final wave. When your top bar powers charge, fire Rally, Meteor, or Freeze. Ready, Runner? Let us hold the edge.",
+  "caps": [
+   "Fill both Rift Locks on the left with clean short a and short i reads.",
+   "Fire Rally, Meteor, and Freeze on the top bar when charged. Ready, Runner?"
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 10500,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_opening_warden_1795457392314.jpg'",
+  "es": [
+   "Llena los dos Sellos de Grieta a la izquierda con lecturas claras de \"a\" e \"i\" cortas.",
+   "Activa Impulso, Meteoro y Congelar en la barra superior cuando estén cargados. ¿Listo?"
+  ]
+ },
+ "l01-vic-v2-1": {
+  "id": "l01-vic-v2-1",
+  "voiceText": "First rift sealed. Solid work, Runner. Holding this border unlocked heavy firepower for your armory: the Ember Cannon is now yours, and the road to Bramble Crossing is open.",
+  "caps": [
+   "First rift sealed! Solid work, Runner.",
+   "Unlocked: Ember Cannon added to your armory. Bramble Crossing is open."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 10000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_victory_seal_1795457393110.jpg'",
+  "es": [
+   "¡Primera grieta sellada! Gran trabajo, Corredor.",
+   "Desbloqueado: Cañón de Brasas añadido a tu arsenal. El Cruce Espinoso está abierto."
+  ]
+ },
+ "l01-vic-v2-2": {
+  "id": "l01-vic-v2-2",
+  "voiceText": "Those were only scouts at the treeline. Something much larger is waking up deeper in the woods. Catch your breath. We push into Bramble Crossing next.",
+  "caps": [
+   "Those were only scouts. Something bigger is waking deeper in the woods.",
+   "Level Clear. Bramble Crossing awaits."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9500,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_victory_thornking_1795457393719.jpg'",
+  "es": [
+   "Esos eran solo exploradores. Algo más grande despierta en lo profundo del bosque.",
+   "Nivel completado. El Cruce Espinoso te espera."
+  ]
+ },
+ "l01-def-v2-1": {
+  "id": "l01-def-v2-1",
+  "voiceText": "The Anchor took too many hits, and the rift pushed through. Shake it off, Runner. Every word you forged already counts on your locks. Let us reset the line and try again.",
+  "caps": [
+   "The Anchor fell, and the rift pushed through.",
+   "Every clean word you forged still counts. Reset the line and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "El Ancla cayó y la grieta logró pasar.",
+   "Cada palabra limpia que forjaste sigue contando. Ajusta tu defensa e inténtalo de nuevo."
+  ]
+ },
+ "l02-open-v1-1": {
+  "id": "l02-open-v1-1",
+  "voiceText": "Welcome to Bramble Crossing, Runner. A fresh rift tore open above the ravine, and tough Bramble Stalkers are charging straight for our timber bridge.",
+  "caps": [
+   "Bramble Crossing is under attack. Tough Bramble Stalkers are charging the bridge.",
+   "Hold the gorge before they cross into our Anchor camp."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10500,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_l2_bramble_opening_1795467449678.jpg'",
+  "es": [
+   "El Cruce Espinoso está bajo ataque. Los Acechadores cargan hacia el puente.",
+   "Defiende el desfiladero antes de que crucen hacia nuestro campamento."
+  ]
+ },
+ "l02-open-v1-2": {
+  "id": "l02-open-v1-2",
+  "voiceText": "Your new Ember Cannon is live on the build bar. Place it near the bridge choke to blast packed waves with splash fire. Fill the short o and short u Rift Locks to unlock the final push.",
+  "caps": [
+   "Ember Cannon unlocked: place it by the bridge to blast packed waves with splash fire.",
+   "Fill the short o and short u Rift Locks to unlock the Final Wave."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "pan",
+  "dur": 11000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_l2_bramble_opening_1795467449678.jpg'",
+  "es": [
+   "Cañón de Brasas desbloqueado: colócalo junto al puente para frenar grupos con fuego.",
+   "Llena los Sellos de \"o\" y \"u\" cortas para desbloquear la Oleada Final."
+  ]
+ },
+ "l02-vic-v1-1": {
+  "id": "l02-vic-v1-1",
+  "voiceText": "Bramble Crossing is secure! Your Ember Cannons and clean short o and short u reads shattered the breach before the Stalkers could take the bridge.",
+  "caps": [
+   "Bramble Crossing is secure! The bridge and Anchor held strong.",
+   "Clean short o and short u reads sealed the gorge rift."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 10000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_l2_bramble_victory_1795467449886.jpg'",
+  "es": [
+   "¡El Cruce Espinoso está a salvo! El puente y el Ancla resistieron firmes.",
+   "Tus lecturas limpias de \"o\" y \"u\" cortas sellaron la grieta del cañón."
+  ]
+ },
+ "l02-vic-v1-2": {
+  "id": "l02-vic-v1-2",
+  "voiceText": "Look past the treeline. Ancient stone ruins are glowing through the mist, and the Thornking knows we are coming. Rest up, Runner. Hollow Bridge is next.",
+  "caps": [
+   "Ancient ruins glow beyond the mist. The Thornking knows we are coming.",
+   "Level 2 Clear. Road to Hollow Bridge unlocked."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9500,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_l2_bramble_victory_1795467449886.jpg'",
+  "es": [
+   "Ruinas antiguas brillan tras la niebla. El Rey Espina sabe que avanzamos.",
+   "Nivel 2 completado. Camino al Puente Hueco desbloqueado."
+  ]
+ },
+ "l02-def-v1-1": {
+  "id": "l02-def-v1-1",
+  "voiceText": "The Stalkers broke across the bridge and cracked our Anchor. Keep your head up, Runner. Pair Frost Totems with an Ember Cannon near the bend and we will lock this crossing down.",
+  "caps": [
+   "The Bramble Stalkers broke across the bridge.",
+   "Tip: pair Frost Totems with an Ember Cannon at the bend, then try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9500,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Los Acechadores cruzaron el puente.",
+   "Consejo: combina Tótems de Escarcha con un Cañón de Brasas en la curva e inténtalo otra vez."
+  ]
+ },
+ "l03-open-v1-1": {
+  "id": "l03-open-v1-1",
+  "voiceText": "We reached Hollow Bridge, Runner. Fast Rift Bats are pouring straight out of the gorge, and they fly clean over floor spikes and Stone Golems.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": "Steady, focused veteran guardian warning a teen recruit.",
+  "image": "'/src/assets/images/cutscene_l3_hollow_bridge_v2_1795472155574.jpg'",
+  "es": [
+   "Murciélagos de la Grieta salen volando del desfiladero.",
+   "Vuelan directo por encima de los Fosos de Púas y los Gólems de Piedra."
+  ]
+ },
+ "l03-open-v1-2": {
+  "id": "l03-open-v1-2",
+  "voiceText": "Anchor the stone arch with Archer Towers and Frost Totems to drop the bats out of the sky. Watch short e and short i closely in the Forge to seal this crossing.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "pan",
+  "dur": 10500,
+  "accent": "cyan",
+  "style": "Calm, tactical, encouraging veteran guardian.",
+  "image": "'/src/assets/images/cutscene_l3_hollow_bridge_v2_1795472155574.jpg'",
+  "es": [
+   "Usa Torres de Arqueros y Tótems de Escarcha para derribar a los voladores.",
+   "Llena los Sellos de \"e\" e \"i\" cortas para abrir la Oleada Final."
+  ]
+ },
+ "l03-vic-v1-1": {
+  "id": "l03-vic-v1-1",
+  "voiceText": "Hollow Bridge is clear! Your sharp short e and short i reads kept the skies locked down across the whole gorge.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 9500,
+  "accent": "cyan",
+  "style": "Warm, proud veteran guardian celebrating a clean win.",
+  "image": "'/src/assets/images/cutscene_l4_sunless_ruins_v2_1795472137783.jpg'",
+  "es": [
+   "¡El Puente Hueco está despejado! Los cielos sobre el cañón están seguros.",
+   "Tus lecturas precisas de \"e\" e \"i\" cortas mantuvieron la línea."
+  ]
+ },
+ "l03-vic-v1-2": {
+  "id": "l03-vic-v1-2",
+  "voiceText": "Just past the stone arch lie the Sunless Ruins. Every short vowel lock is firing at once down there, and strange crystal creatures are splitting apart in the courtyard.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9500,
+  "accent": "violet",
+  "style": "Low, steady, adventurous mentor setting up the next mission.",
+  "image": "'/src/assets/images/cutscene_l4_sunless_ruins_v2_1795472137783.jpg'",
+  "es": [
+   "Adelante están las Ruinas Sin Sol, donde se combinan las cinco vocales cortas.",
+   "Prepárate para los Divisores de Cristal en el patio."
+  ]
+ },
+ "l03-def-v1-1": {
+  "id": "l03-def-v1-1",
+  "voiceText": "The Rift Bats slipped past our line and hit the Anchor. Shake it off, Runner. Place two Archer Towers near the bridge bends and pair them with a Frost Totem next run.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9000,
+  "accent": "crimson",
+  "style": "Grounded, supportive veteran guardian after a defeat.",
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Los Murciélagos de la Grieta superaron la defensa del puente.",
+   "Combina Torres de Arqueros con un Tótem de Escarcha cerca de las curvas e inténtalo de nuevo."
+  ]
+ },
+ "l04-open-v1-1": {
+  "id": "l04-open-v1-1",
+  "voiceText": "We are deep inside the Sunless Ruins now. Heavy Rift Splitters are marching out of the temple gate, and each one bursts into two fast Rift Wisps when it shatters.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": "Calm, focused veteran guardian briefing a teen recruit.",
+  "image": "'/src/assets/images/cutscene_l4_sunless_ruins_v2_1795472137783.jpg'",
+  "es": [
+   "Los Divisores de Grieta marchan desde el portal del templo.",
+   "Cada Divisor se parte en dos Espectros al ser derrotado."
+  ]
+ },
+ "l04-open-v1-2": {
+  "id": "l04-open-v1-2",
+  "voiceText": "Keep Ember Cannons and Spike Pits behind your front line to wipe out the split wisps fast. All five short vowels are live in the Forge now. Fill every lock to break through to the Thornking.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "pan",
+  "dur": 10500,
+  "accent": "cyan",
+  "style": "Encouraging, steady, plain-spoken guardian.",
+  "image": "'/src/assets/images/cutscene_l4_sunless_ruins_v2_1795472137783.jpg'",
+  "es": [
+   "Los Cañones de Brasas y Fosos de Púas eliminan rápido a los espectros divididos.",
+   "Las cinco vocales cortas están activas en la Forja de Runas."
+  ]
+ },
+ "l04-vic-v1-1": {
+  "id": "l04-vic-v1-1",
+  "voiceText": "All five short vowels locked down, and the Sunless Ruins are ours! Every single Splitter wave shattered before reaching the Anchor.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 9500,
+  "accent": "cyan",
+  "style": "Warm, proud veteran guardian.",
+  "image": "'/src/assets/images/cutscene_l5_thornking_heart_v2_1795472137644.jpg'",
+  "es": [
+   "¡Las cinco vocales cortas dominadas! Las Ruinas Sin Sol están libres.",
+   "Solo queda una barrera más en el Bosque Espinoso."
+  ]
+ },
+ "l04-vic-v1-2": {
+  "id": "l04-vic-v1-2",
+  "voiceText": "Beyond the ruins sits the Thornking Heart. Ironbark Brutes guard the root causeway, and the Thornking himself is waking up. Ready your best towers, Runner. This is the final stand of World One.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": "Deep, resolute, dramatic mentor before the boss battle.",
+  "image": "'/src/assets/images/cutscene_l5_thornking_heart_v2_1795472137644.jpg'",
+  "es": [
+   "Siguiente parada: el Corazón del Rey Espina, la batalla final del Mundo 1.",
+   "Los Brutos de Corteza y el Rey Espina esperan adelante."
+  ]
+ },
+ "l04-def-v1-1": {
+  "id": "l04-def-v1-1",
+  "voiceText": "Those split wisps slipped past the courtyard arch. Keep your chin up, Runner. Drop an Ember Cannon near the rune circle and back it with Spike Pits next run.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9000,
+  "accent": "crimson",
+  "style": "Calm, encouraging mentor after a defeat.",
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Los espectros divididos superaron la defensa del patio.",
+   "Coloca un Cañón de Brasas junto al círculo de runas e inténtalo de nuevo."
+  ]
+ },
+ "l05-open-v1-1": {
+  "id": "l05-open-v1-1",
+  "voiceText": "This is the heart of the Thornwood, Runner. Massive Ironbark Brutes are marching down the root bridge, and the Thornking himself is stepping through the crown portal.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10500,
+  "accent": "violet",
+  "style": "Resolute, epic, grounded veteran guardian before a final boss fight.",
+  "image": "'/src/assets/images/cutscene_l5_thornking_heart_v2_1795472137644.jpg'",
+  "es": [
+   "Bienvenido al Corazón del Rey Espina, la batalla final del Mundo 1.",
+   "Los Brutos de Corteza y el Rey Espina marchan hacia la ciudadela."
+  ]
+ },
+ "l05-open-v1-2": {
+  "id": "l05-open-v1-2",
+  "voiceText": "We built our first arc-tech weapon for this fight: the Tesla Spire. Chain lightning across the swarms or push it to Overcharge Beam to melt the Thornking. Lock all five short vowels and seal World One for good.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "pan",
+  "dur": 10500,
+  "accent": "cyan",
+  "style": "Steadfast, inspiring guardian rallying a teen hero.",
+  "image": "'/src/assets/images/cutscene_l5_thornking_heart_v2_1795472137644.jpg'",
+  "es": [
+   "Nueva arma desbloqueada: la Aguja Tesla lanza rayos en cadena por tierra y aire.",
+   "Sella las cinco vocales cortas y derrota al Rey Espina para cerrar el Mundo 1."
+  ]
+ },
+ "l05-vic-v1-1": {
+  "id": "l05-vic-v1-1",
+  "voiceText": "You did it, Runner! The Thornking shattered, the crown rift collapsed, and sunlight is breaking back over the entire Thornwood.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 10500,
+  "accent": "cyan",
+  "style": "Triumphant, heartfelt veteran guardian celebrating World 1 victory.",
+  "image": "'/src/assets/images/cutscene_victory_thornking_1795457393719.jpg'",
+  "es": [
+   "¡El Rey Espina ha caído y la grieta principal está sellada!",
+   "La luz del sol regresa al Mundo 1: El Bosque Espinoso."
+  ]
+ },
+ "l05-vic-v1-2": {
+  "id": "l05-vic-v1-2",
+  "voiceText": "Every short vowel is yours now. Rest up and celebrate this win. Beyond the northern mountains, World Two is already calling for a Rift Runner.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": "Warm, inspiring, triumphant closing note.",
+  "image": "'/src/assets/images/cutscene_victory_seal_1795457393110.jpg'",
+  "es": [
+   "Dominaste las cinco vocales cortas en todo el Mundo 1.",
+   "Puedes cargar un video final en cualquier momento usando Load MP4."
+  ]
+ },
+ "l05-def-v1-1": {
+  "id": "l05-def-v1-1",
+  "voiceText": "The Thornking pushed through the citadel gate. Do not back down, Runner. Slow the Brutes on the root causeway with Frost Totems and hammer them with Sharpshooter and Inferno upgrades.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9500,
+  "accent": "crimson",
+  "style": "Steady, encouraging guardian after a tough boss attempt.",
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "El Rey Espina atravesó la puerta de la ciudadela.",
+   "Frena a los Brutos en el puente de raíces y usa especialidades de Nivel 3."
+  ]
+ },
+ "w2-l01-open-v1-1": {
+  "id": "w2-l01-open-v1-1",
+  "voiceText": "Welcome to the Sunken Foundry, Runner. A new breach just split the obsidian cliffs above Ashgate Outpost, and fast Cinder Imps are sprinting down the stone road in tight packs.",
+  "caps": [
+   "Breach at Ashgate Outpost, the border of World 2: The Sunken Foundry.",
+   "Fast Cinder Imps are sprinting down the ash road in tight packs."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l1_opening_1795525103158.jpg'",
+  "es": [
+   "Brecha en el Puesto Puerta Ceniza, frontera del Mundo 2: La Fundición Hundida.",
+   "Rápidos Diablillos de Ceniza corren en grupos cerrados por el camino volcánico."
+  ]
+ },
+ "w2-l01-open-v1-2": {
+  "id": "w2-l01-open-v1-2",
+  "voiceText": "Cinder Imps shrug off half of frost slows, so bring your full World One roster: chain lightning with Tesla Spires and blast clusters with Ember Cannons. Lock sh and ch digraphs in the Forge to seal the gate.",
+  "caps": [
+   "Cinder Imps resist half of slows. Use Tesla Spires and Ember Cannons against packs.",
+   "Fill the sh and ch Rift Locks in the Forge to unlock the Final Wave."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "pan",
+  "dur": 11000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l1_opening_1795525103158.jpg'",
+  "es": [
+   "Los Diablillos resisten la mitad del frío. Usa Agujas Tesla y Cañones de Brasas contra grupos.",
+   "Llena los Sellos de \"sh\" y \"ch\" en la Forja para abrir la Oleada Final."
+  ]
+ },
+ "w2-l01-vic-v1-1": {
+  "id": "w2-l01-vic-v1-1",
+  "voiceText": "Ashgate Outpost is ours, Runner! Your clean sh and ch reads locked the fissure down before the Cinder Imps could torch the Anchor.",
+  "caps": [
+   "Ashgate Outpost is secure! The Cinder Imp breach is sealed.",
+   "Clean sh and ch digraph reads held the foundry border."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 10000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l1_victory_1795525102801.jpg'",
+  "es": [
+   "¡El Puesto Puerta Ceniza está seguro! La brecha de Diablillos quedó sellada.",
+   "Tus lecturas limpias de \"sh\" y \"ch\" defendieron la frontera de la fundición."
+  ]
+ },
+ "w2-l01-vic-v1-2": {
+  "id": "w2-l01-vic-v1-2",
+  "voiceText": "Look past the iron arch. The smelters deeper in the gorge are roaring, and armored Shieldbearers are marching across Smelter Causeway. Our engineers are finishing the Rail Turret for what comes next.",
+  "caps": [
+   "Deeper inside the Sunken Foundry, armored Shieldbearers guard Smelter Causeway.",
+   "Next stage ahead: Smelter Causeway (Rail Turret unlock)."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l1_victory_1795525102801.jpg'",
+  "es": [
+   "En lo profundo de la Fundición Hundida, Portadores de Escudo protegen la Calzada.",
+   "Siguiente etapa: Calzada del Crisol (desbloqueo de Torreta Riel)."
+  ]
+ },
+ "w2-l01-def-v1-1": {
+  "id": "w2-l01-def-v1-1",
+  "voiceText": "The Cinder Imps outran our frost line and cracked the Anchor. Shake it off, Runner. Pair a Tesla Spire with an Ember Cannon at the center hairpin and drop Spike Pits along the bends next run.",
+  "caps": [
+   "The Cinder Imps slipped past the line and hit the Anchor.",
+   "Tip: pair Tesla Spires with Ember Cannons at the bends, then try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9500,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Los Diablillos de Ceniza cruzaron la línea y golpearon el Ancla.",
+   "Consejo: combina Agujas Tesla con Cañones de Brasas en las curvas e inténtalo de nuevo."
+  ]
+ },
+ "w2-l02-open-v1-1": {
+  "id": "w2-l02-open-v1-1",
+  "voiceText": "Welcome to Smelter Causeway, Runner. Heavily armored Shieldbearers are marching across the iron viaduct, and their forged shields block almost half of normal damage.",
+  "caps": [
+   "Armored Shieldbearers are marching across Smelter Causeway.",
+   "Their forged iron shields block nearly half of standard tower hits."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l2_opening_1795606912950.jpg'",
+  "es": [
+   "Portadores de Escudo blindados marchan por el viaducto de la Calzada del Crisol.",
+   "Sus escudos de hierro reducen casi la mitad del daño normal."
+  ]
+ },
+ "w2-l02-open-v1-2": {
+  "id": "w2-l02-open-v1-2",
+  "voiceText": "Our foundry engineers finished the Rail Turret just in time. Its electromagnetic rounds punch straight through heavy armor. Use the Loadout button below to pick your six active defenders, and lock th, wh, and ck in the Forge.",
+  "caps": [
+   "New tower unlocked: Rail Turret pierces heavy enemy armor on ground and air.",
+   "Use the Loadout picker below to customize 6 active towers, and seal th, wh, and -ck."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "pan",
+  "dur": 11000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l2_opening_1795606912950.jpg'",
+  "es": [
+   "Nueva torre lista: la Torreta Riel atraviesa armaduras pesadas por tierra y aire.",
+   "Usa el botón Loadout para elegir tus 6 defensores y sella los dígrafos \"th\", \"wh\" y \"-ck\"."
+  ]
+ },
+ "w2-l02-vic-v1-1": {
+  "id": "w2-l02-vic-v1-1",
+  "voiceText": "Smelter Causeway is clear! Your Rail Turrets punched straight through the Shieldbearer column, and your clean th, wh, and ck reads locked the viaduct breach down tight.",
+  "caps": [
+   "Smelter Causeway is clear! The armored Shieldbearer column is broken.",
+   "Your sharp th, wh, and -ck reads sealed the viaduct Rift."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 10000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l2_victory_1795606914624.jpg'",
+  "es": [
+   "¡Calzada del Crisol despejada! Las Torretas Riel destrozaron la columna blindada.",
+   "Tus lecturas limpias de \"th\", \"wh\" y \"-ck\" sellaron la grieta del viaducto."
+  ]
+ },
+ "w2-l02-vic-v1-2": {
+  "id": "w2-l02-vic-v1-2",
+  "voiceText": "Look past the smokestacks ahead. The high iron bridges of Ironrift Crossing are swarming with armored flying Shriekers. Keep those Rail Turrets and Tesla Spires tuned up for the skies.",
+  "caps": [
+   "Ahead rise the high foundry bridges of Ironrift Crossing.",
+   "Next stage ahead: Ironrift Crossing (armored Rift Shriekers + L and R blends)."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l2_victory_1795606914624.jpg'",
+  "es": [
+   "Más allá del humo se alzan las torres del Cruce de Hierro.",
+   "Próxima etapa: Cruce de Hierro con Chilladores voladores blindados."
+  ]
+ },
+ "w2-l02-def-v1-1": {
+  "id": "w2-l02-def-v1-1",
+  "voiceText": "The Shieldbearers shrugged off light fire and pushed through to the Anchor. Shake it off, Runner. Place a Rail Turret inside the center viaduct bend and upgrade it to Piercing Rail or Shatter Coil next run.",
+  "caps": [
+   "The armored Shieldbearers broke through to the Anchor.",
+   "Tip: place a Rail Turret inside the center bend to punch through armor, then try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9500,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Los Portadores de Escudo resistieron el fuego ligero y alcanzaron el Ancla.",
+   "Consejo: coloca una Torreta Riel cerca de la curva central para perforar su armadura."
+  ]
+ },
+ "w2-l03-open-v1-1": {
+  "id": "w2-l03-open-v1-1",
+  "voiceText": "Eyes up, Runner! Armored Rift Shriekers are diving straight across Ironrift Crossing. They fly right over Spike Pits and Stone Golems, and their steel plates shrug off light arrows.",
+  "caps": [
+   "Armored Rift Shriekers dive straight across Ironrift Crossing.",
+   "They fly over ground traps and deflect light arrows with steel plates."
+  ],
+  "speaker": "THE RIFT WARDEN",
+  "motion": "zoom",
+  "dur": 7400,
+  "accent": "violet",
+  "style": "Focused, urgent, grounded veteran guardian warning a teenage recruit about armored airborne enemies.",
+  "image": "'/src/assets/images/cutscene_w2_l3_opening_1795608966519.jpg'",
+  "es": [
+   "Chilladores de Grieta blindados descienden desde el cielo sobre el Cruce de Hierro.",
+   "Vuelan sobre los Fosos de Púas y Gólems, y sus placas de acero bloquean flechas ligeras."
+  ]
+ },
+ "w2-l03-open-v1-2": {
+  "id": "w2-l03-open-v1-2",
+  "voiceText": "Pair Rail Turrets and Tesla Spires across the central island to lock down the skies. Decode clean b l, c l, f r, and g r blends in the Rune Forge to unlock the Final Wave.",
+  "caps": [
+   "Pair Rail Turrets and Tesla Spires on the center island to lock the skies.",
+   "Seal the bl, cl, fr, and gr locks in the Forge to open the Final Wave."
+  ],
+  "speaker": "THE RIFT WARDEN",
+  "motion": "pan",
+  "dur": 7400,
+  "accent": "cyan",
+  "style": "Steady, tactical, encouraging mentor preparing a recruit for a combined air and ground defense.",
+  "image": "'/src/assets/images/cutscene_w2_l3_opening_1795608966519.jpg'",
+  "es": [
+   "Combina Torretas Riel y Agujas Tesla en la isla central para despejar los cielos.",
+   "Sella las combinaciones \"bl\", \"cl\", \"fr\" y \"gr\" en la Forja para abrir la Oleada Final."
+  ]
+ },
+ "w2-l03-vic-v1-1": {
+  "id": "w2-l03-vic-v1-1",
+  "voiceText": "Ironrift Crossing is clear! The armored Shrieker flock broke apart over the gorge, and your steady blend reads kept our air grid locked tight.",
+  "caps": [
+   "Ironrift Crossing is clear! The armored Shriekers broke above the gorge.",
+   "Your clean bl, cl, fr, and gr reads kept the anti-air grid locked."
+  ],
+  "speaker": "THE RIFT WARDEN",
+  "motion": "lift",
+  "dur": 7200,
+  "accent": "cyan",
+  "style": "Warm, proud, grounded mentor celebrating a clean anti-air victory.",
+  "image": "'/src/assets/images/cutscene_w2_l3_victory_1795608966935.jpg'",
+  "es": [
+   "¡Cruce de Hierro asegurado! Los Chilladores blindados huyeron sobre el abismo.",
+   "Tus lecturas limpias de \"bl\", \"cl\", \"fr\" y \"gr\" mantuvieron firme la defensa aérea."
+  ]
+ },
+ "w2-l03-vic-v1-2": {
+  "id": "w2-l03-vic-v1-2",
+  "voiceText": "Ahead stands Crucible Bastion, the last fortified gate before the Furnace Core. Catch your breath, Runner. The foundry is throwing everything it has left at us.",
+  "caps": [
+   "Ahead burns Crucible Bastion, the final barrier before the Furnace Core.",
+   "Level 3 cleared. Crucible Bastion lies ahead."
+  ],
+  "speaker": "THE RIFT WARDEN",
+  "motion": "zoom",
+  "dur": 7000,
+  "accent": "violet",
+  "style": "Calm, resolute veteran looking across the bridge toward the fortress ahead.",
+  "image": "'/src/assets/images/cutscene_w2_l3_victory_1795608966935.jpg'",
+  "es": [
+   "Más allá del puente arde el Bastión del Crisol, última barrera antes del núcleo.",
+   "Nivel 3 completado. Próxima etapa: Bastión del Crisol."
+  ]
+ },
+ "w2-l03-def-v1-1": {
+  "id": "w2-l03-def-v1-1",
+  "voiceText": "The armored Shriekers slipped past the skybridge and struck the Anchor. Try pairing Rail Turrets and Tesla Spires on the central pads with a Frost Totem to slow the flock.",
+  "caps": [
+   "The armored Shriekers slipped through and struck the Anchor.",
+   "Tip: pair Rail Turrets and Tesla Spires on the center pads with Frost Totem."
+  ],
+  "speaker": "THE RIFT WARDEN",
+  "motion": "zoom",
+  "dur": 6800,
+  "accent": "crimson",
+  "style": "Calm, supportive, steady mentor giving clear tactical advice after a tough run.",
+  "image": "'/src/assets/images/cutscene_w2_l3_opening_1795608966519.jpg'",
+  "es": [
+   "Los Chilladores blindados cruzaron el cielo y golpearon el Ancla.",
+   "Consejo: coloca Torretas Riel y Agujas Tesla en el centro con un Tótem de Escarcha para frenarlos."
+  ]
+ },
+ "w2-l04-open-v1-1": {
+  "id": "w2-l04-open-v1-1",
+  "voiceText": "Crucible Bastion stands just ahead of the Furnace Core. Cloaked Forge Weavers are healing the iron column and wrapping their allies in golden shields.",
+  "caps": [
+   "Crucible Bastion guards the gate to the Furnace Core.",
+   "Forge Weavers heal and shield nearby allies until brought down."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l4_opening_1795713155111.jpg'",
+  "es": [
+   "El Bastión del Crisol protege la entrada al Núcleo del Horno.",
+   "Los Tejedores de Forja curan y protegen con escudos dorados a los enemigos cercanos hasta caer."
+  ]
+ },
+ "w2-l04-open-v1-2": {
+  "id": "w2-l04-open-v1-2",
+  "voiceText": "Our engineers unlocked the Gravity Snare. Drop it on the trail to drag both flyers and armored foes into range, and read every sp, st, nd, and mp blend cleanly to crack their line.",
+  "caps": [
+   "New trap unlocked: Gravity Snare pulls ground and flying foes backward on the trail.",
+   "Fill the sp, st, nd, and mp Rift Locks to open the Final Wave."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "pan",
+  "dur": 11000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l4_opening_1795713155111.jpg'",
+  "es": [
+   "Nueva trampa desbloqueada: la Trampa de Gravedad jala hacia atrás a enemigos terrestres y voladores.",
+   "Llena los Sellos \"sp\", \"st\", \"nd\" y \"mp\" en la Forja para abrir la Oleada Final."
+  ]
+ },
+ "w2-l04-vic-v1-1": {
+  "id": "w2-l04-vic-v1-1",
+  "voiceText": "Every Forge Weaver fell, and the Gravity Snares pinned the bastion garrison in its tracks. Your starting and ending blends stayed crisp under pressure.",
+  "caps": [
+   "Crucible Bastion secured! Every Forge Weaver fell.",
+   "Your clean sp, st, nd, and mp blend reads broke the bastion line."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 9500,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l4_victory_1795713157719.jpg'",
+  "es": [
+   "¡Bastión del Crisol asegurado! Todos los Tejedores de Forja cayeron.",
+   "Tus lecturas limpias de \"sp\", \"st\", \"nd\" y \"mp\" quebraron la línea del bastión."
+  ]
+ },
+ "w2-l04-vic-v1-2": {
+  "id": "w2-l04-vic-v1-2",
+  "voiceText": "The heavy gates stand open to the Furnace Core. Deep inside waits the Iron Warden. Bring your strongest loadout and get ready to seal the Sunken Foundry for good.",
+  "caps": [
+   "The heavy gates stand open to the Furnace Core.",
+   "World 2 Boss Finale unlocked: The Iron Warden awaits."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l4_victory_1795713157719.jpg'",
+  "es": [
+   "Las grandes puertas se abren hacia el Núcleo del Horno.",
+   "Final del Mundo 2 desbloqueado: el Guardián de Hierro te espera adentro."
+  ]
+ },
+ "w2-l04-def-v1-1": {
+  "id": "w2-l04-def-v1-1",
+  "voiceText": "The Forge Weavers kept the armored column standing too long. Every lock progress count stays banked. Place a Gravity Snare at the bend with Rail Turrets overhead and try again.",
+  "caps": [
+   "The Forge Weavers kept the armored column standing past the line.",
+   "Tip: place a Gravity Snare at the bend with Rail Turrets overhead and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9800,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Los Tejedores de Forja mantuvieron en pie la columna blindada.",
+   "Consejo: coloca una Trampa de Gravedad en la curva con Torretas Riel arriba e inténtalo de nuevo."
+  ]
+ },
+ "w2-l05-open-v1-1": {
+  "id": "w2-l05-open-v1-1",
+  "voiceText": "We have reached the heart of the Sunken Foundry. Out of the magma rift rises the Iron Warden, armored in furnace steel and backed by Forge Weavers.",
+  "caps": [
+   "Boss Finale: The Iron Warden rises from the Furnace Core.",
+   "Armored in furnace steel and backed by Forge Weavers."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l5_opening_1795713159897.jpg'",
+  "es": [
+   "Batalla Final: el Guardián de Hierro emerge desde el Núcleo del Horno.",
+   "Blindado con acero volcánico y respaldado por Tejedores de Forja."
+  ]
+ },
+ "w2-l05-open-v1-2": {
+  "id": "w2-l05-open-v1-2",
+  "voiceText": "Combine Gravity Snares, Rail Turrets, and Tesla Spires around the furnace ring. Seal all five digraph and blend locks, shatter the Iron Warden, and close this foundry rift forever.",
+  "caps": [
+   "Combine Gravity Snares, Rail Turrets, and Tesla Spires around the molten ring.",
+   "Seal all five World 2 locks and defeat the Iron Warden."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "pan",
+  "dur": 11000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l5_opening_1795713159897.jpg'",
+  "es": [
+   "Combina Trampas de Gravedad, Torretas Riel y Agujas Tesla alrededor del anillo de lava.",
+   "Sella los cinco Sellos del Mundo 2 y derrota al Guardián de Hierro."
+  ]
+ },
+ "w2-l05-vic-v1-1": {
+  "id": "w2-l05-vic-v1-1",
+  "voiceText": "The Iron Warden is broken, and the Furnace Core grows cool. A pillar of pure Anchor light seals the last volcanic rift above the Sunken Foundry.",
+  "caps": [
+   "The Iron Warden is defeated and the Furnace Core grows cool!",
+   "Pure Anchor light seals the last volcanic rift above the Sunken Foundry."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 9600,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l5_victory_1795713159483.jpg'",
+  "es": [
+   "¡El Guardián de Hierro cayó y el Núcleo del Horno se enfría!",
+   "Un pilar de luz del Ancla sella la última grieta volcánica de la Fundición Hundida."
+  ]
+ },
+ "w2-l05-vic-v1-2": {
+  "id": "w2-l05-vic-v1-2",
+  "voiceText": "Every digraph and consonant blend in the foundry is yours now, Runner. Step into the silver dawn beyond these iron arches. New skies and stronger magic await ahead.",
+  "caps": [
+   "Every World 2 digraph and blend is mastered!",
+   "World 2: The Sunken Foundry Completed."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10200,
+  "accent": "violet",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w2_l5_victory_1795713159483.jpg'",
+  "es": [
+   "¡Dominaste todos los dígrafos y combinaciones del Mundo 2!",
+   "Mundo 2: La Fundición Hundida completado."
+  ]
+ },
+ "w2-l05-def-v1-1": {
+  "id": "w2-l05-def-v1-1",
+  "voiceText": "The Iron Warden takes serious firepower to bring down. Your lock progress is already saved. Crack his armor with a Shatter Coil Rail Turret and hold him inside a Gravity Snare on the next run.",
+  "caps": [
+   "The Iron Warden broke through the furnace ring.",
+   "Tip: shatter his armor with a Rail Turret and hold him in a Gravity Snare."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10200,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "El Guardián de Hierro logró abrirse paso por el anillo del horno.",
+   "Consejo: rompe su armadura con una Torreta Riel y retenlo con una Trampa de Gravedad."
+  ]
+ },
+ "w3-l01-open-v1-1": {
+  "id": "w3-l01-open-v1-1",
+  "voiceText": "Welcome to the Silver Spires, Runner. High above the clouds, Dawnbreak Terrace is under attack by Gale Wraiths that ride bursts of wind straight down the mountain road.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 10000,
+  "accent": "cyan",
+  "style": "Calm, inspiring veteran guardian surveying high mountain spires at sunrise.",
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "Bienvenido al Mundo 3: Las Agujas de Plata.",
+   "Espectros de Vendaval avanzan con ráfagas súbitas de viento por el sendero de montaña."
+  ]
+ },
+ "w3-l01-open-v1-2": {
+  "id": "w3-l01-open-v1-2",
+  "voiceText": "Watch for silent e in the Rune Forge. It makes the vowel say its long name. Lock in long a and long i to seal Dawnbreak Terrace.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "pan",
+  "dur": 11000,
+  "accent": "violet",
+  "style": "Encouraging, energetic mentor.",
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "Busca la e muda en la Forja de Runas.",
+   "Domina las vocales largas con e muda (\"a_e\" e \"i_e\") para sellar la Terraza del Alba."
+  ]
+ },
+ "w3-l01-vic-v1-1": {
+  "id": "w3-l01-vic-v1-1",
+  "voiceText": "Dawnbreak Terrace is clear! Your custom tower layout broke every Gale Wraith wind dash, and your silent-e readings locked in long a and long i.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 9500,
+  "accent": "cyan",
+  "style": "Warm, proud veteran guardian celebrating a crisp victory.",
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "¡Terraza del Alba asegurada! Tu diseño libre frenó cada ráfaga de los Espectros de Vendaval.",
+   "Sellos de vocal larga \"a_e\" e \"i_e\" completados."
+  ]
+ },
+ "w3-l01-vic-v1-2": {
+  "id": "w3-l01-vic-v1-2",
+  "voiceText": "The upper bridges of the Silver Spires gleam ahead in the morning sun. Rest your voice, Runner. Even higher peaks await.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9500,
+  "accent": "violet",
+  "style": "Hopeful, poised veteran mentor looking up toward alpine citadels.",
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "Los puentes superiores de las Agujas de Plata brillan frente a ti.",
+   "¡Mundo 3 · Nivel 1 completado!"
+  ]
+ },
+ "w3-l01-def-v1-1": {
+  "id": "w3-l01-def-v1-1",
+  "voiceText": "Those Gale Wraiths dashed right past our outer bend. Cluster a Frost Totem and Gravity Snare right on the hairpin curve to shut down their wind bursts.",
+  "caps": [],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 9000,
+  "accent": "crimson",
+  "style": "Calm, supportive mentor offering tactical advice after a defeat.",
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Los Espectros de Vendaval cruzaron la curva exterior con su impulso de viento.",
+   "Consejo: agrupa un Tótem de Escarcha y una Trampa de Gravedad en la curva central."
+  ]
+ },
+ "w3-l02-open-v1-1": {
+  "id": "w3-l02-open-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Stonewatch Pass. Master silent-e long o (o_e) to seal the pass."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "Paso de la Atalaya de Piedra. Domina la o larga con e muda (\"o_e\") para sellar el paso."
+  ]
+ },
+ "w3-l02-vic-v1-1": {
+  "id": "w3-l02-vic-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Stonewatch Pass is sealed. Long o (o_e) mastered."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "El Paso de la Atalaya de Piedra está sellado. Dominaste la o larga (\"o_e\")."
+  ]
+ },
+ "w3-l02-def-v1-1": {
+  "id": "w3-l02-def-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The rift creatures broke through the pass. Regroup and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Las criaturas del rift cruzaron el paso. Reagrúpate e inténtalo de nuevo."
+  ]
+ },
+ "w3-l03-open-v1-1": {
+  "id": "w3-l03-open-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Skyreach Bridge. Master silent-e long u (u_e) and long e (e_e) to cross the spires."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "Puente del Alcance Celeste. Domina la u larga (\"u_e\") y la e larga (\"e_e\") con e muda para cruzar las agujas."
+  ]
+ },
+ "w3-l03-vic-v1-1": {
+  "id": "w3-l03-vic-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Skyreach Bridge is sealed. Long u and long e mastered."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "El Puente del Alcance Celeste está sellado. Dominaste la u larga y la e larga."
+  ]
+ },
+ "w3-l03-def-v1-1": {
+  "id": "w3-l03-def-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The rift creatures took the bridge. Regroup and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Las criaturas del rift tomaron el puente. Reagrúpate e inténtalo de nuevo."
+  ]
+ },
+ "w3-l04-open-v1-1": {
+  "id": "w3-l04-open-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Mistveil Gorge. Master the endings ng, nk, tch and double letters to hold the pass."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "Desfiladero Velo de Bruma. Domina las terminaciones (ng, nk, tch) y las letras dobles para defender el paso."
+  ]
+ },
+ "w3-l04-vic-v1-1": {
+  "id": "w3-l04-vic-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Mistveil Gorge is sealed. The gorge endings are mastered."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "El Desfiladero Velo de Bruma está sellado. Dominaste las terminaciones del desfiladero."
+  ]
+ },
+ "w3-l04-def-v1-1": {
+  "id": "w3-l04-def-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The rift creatures flooded the gorge. Regroup and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Las criaturas del rift inundaron el desfiladero. Reagrúpate e inténtalo de nuevo."
+  ]
+ },
+ "w3-l05-open-v1-1": {
+  "id": "w3-l05-open-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The Silver Crown. Master soft c and g, three-letter blends and long vowels to hold the summit."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "La Corona de Plata. Domina la c y la g suaves, las combinaciones de tres letras y las vocales largas para defender la cima."
+  ]
+ },
+ "w3-l05-vic-v1-1": {
+  "id": "w3-l05-vic-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The Silver Crown is sealed. The summit is yours."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "La Corona de Plata está sellada. La cima es tuya."
+  ]
+ },
+ "w3-l05-def-v1-1": {
+  "id": "w3-l05-def-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The rift creatures swarmed the summit. Regroup and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Las criaturas del rift invadieron la cima. Reagrúpate e inténtalo de nuevo."
+  ]
+ },
+ "w3-l06-open-v1-1": {
+  "id": "w3-l06-open-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Stormspire Keep. Read every silent e word to hold the keep."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "La Fortaleza de la Aguja Tormentosa. Lee cada palabra con e muda para defender la fortaleza."
+  ]
+ },
+ "w3-l06-vic-v1-1": {
+  "id": "w3-l06-vic-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Stormspire Keep is sealed. The Silver Spires are yours."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "La Fortaleza de la Aguja Tormentosa está sellada. Las Agujas de Plata son tuyas."
+  ]
+ },
+ "w3-l06-def-v1-1": {
+  "id": "w3-l06-def-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The rift creatures stormed the keep. Regroup and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Las criaturas del rift asaltaron la fortaleza. Reagrúpate e inténtalo de nuevo."
+  ]
+ },
+ "w4-l01-open-v1-1": {
+  "id": "w4-l01-open-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Saltglass Shore. Read every long e and long a team to hold the lighthouse."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "La Costa de Vidrio Salado. Lee cada equipo de vocales de e larga y a larga para defender el faro."
+  ]
+ },
+ "w4-l01-vic-v1-1": {
+  "id": "w4-l01-vic-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Saltglass Shore is sealed. The Drowned Coast is waiting."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "La Costa de Vidrio Salado está sellada. La Costa Ahogada te espera."
+  ]
+ },
+ "w4-l01-def-v1-1": {
+  "id": "w4-l01-def-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Rift creatures took the shore. Regroup and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Las criaturas del rift tomaron la costa. Reagrúpate e inténtalo de nuevo."
+  ]
+ },
+ "w4-l02-open-v1-1": {
+  "id": "w4-l02-open-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The Mirror Shoals. Read every long i, long o and ow team to hold the tide tower."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "Los Bajíos Espejo. Lee cada equipo de i larga, o larga y ow para defender la torre de la marea."
+  ]
+ },
+ "w4-l02-vic-v1-1": {
+  "id": "w4-l02-vic-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The Mirror Shoals are sealed. The tide is turning."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "Los Bajíos Espejo están sellados. La marea está cambiando."
+  ]
+ },
+ "w4-l02-def-v1-1": {
+  "id": "w4-l02-def-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Rift creatures took the shoals. Regroup and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Las criaturas del rift tomaron los bajíos. Reagrúpate e inténtalo de nuevo."
+  ]
+ },
+ "w4-l03-open-v1-1": {
+  "id": "w4-l03-open-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Siren Reef. Read every oi, oy, aw and au team to hold the bell buoy."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "Arrecife de la Sirena. Lee cada equipo oi, oy, aw y au para defender la boya de campana."
+  ]
+ },
+ "w4-l03-vic-v1-1": {
+  "id": "w4-l03-vic-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Siren Reef is sealed. The song has gone quiet."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "El Arrecife de la Sirena está sellado. El canto se ha callado."
+  ]
+ },
+ "w4-l03-def-v1-1": {
+  "id": "w4-l03-def-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Rift creatures took the reef. Regroup and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Las criaturas del rift tomaron el arrecife. Reagrúpate e inténtalo de nuevo."
+  ]
+ },
+ "w4-l04-open-v1-1": {
+  "id": "w4-l04-open-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Barnacle Wreck. Read every oo, ew and ue team to hold the ship's bell."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "El Barco de Percebes. Lee cada equipo oo, ew y ue para defender la campana del barco."
+  ]
+ },
+ "w4-l04-vic-v1-1": {
+  "id": "w4-l04-vic-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Barnacle Wreck is sealed. The old bell rings clear."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "El Barco de Percebes está sellado. La vieja campana suena clara."
+  ]
+ },
+ "w4-l04-def-v1-1": {
+  "id": "w4-l04-def-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Rift creatures took the wreck. Regroup and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Las criaturas del rift tomaron el barco. Reagrúpate e inténtalo de nuevo."
+  ]
+ },
+ "w4-l05-open-v1-1": {
+  "id": "w4-l05-open-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The Leviathan Deep. Read every ea, ow and oo team to hold the sunken shrine."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg'",
+  "es": [
+   "La Profundidad del Leviatán. Lee cada equipo ea, ow y oo para defender el santuario hundido."
+  ]
+ },
+ "w4-l05-vic-v1-1": {
+  "id": "w4-l05-vic-v1-1",
+  "voiceText": "",
+  "caps": [
+   "The Leviathan Deep is sealed. The sea went still."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "lift",
+  "dur": 8000,
+  "accent": "cyan",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg'",
+  "es": [
+   "La Profundidad del Leviatán está sellada. El mar se quedó quieto."
+  ]
+ },
+ "w4-l05-def-v1-1": {
+  "id": "w4-l05-def-v1-1",
+  "voiceText": "",
+  "caps": [
+   "Rift creatures took the shrine. Regroup and try again."
+  ],
+  "speaker": "The Rift Warden",
+  "motion": "zoom",
+  "dur": 8000,
+  "accent": "crimson",
+  "style": null,
+  "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
+  "es": [
+   "Las criaturas del rift tomaron el santuario. Reagrúpate e inténtalo de nuevo."
+  ]
+ }
+}

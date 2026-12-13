@@ -23,7 +23,7 @@ One Studio commit on top of 95d4557: 7dd3418 (S-226). It changes RiftScanScreen.
 
 Mr. Scott checks by hand: one Rift Scan on a Chromebook at 125% zoom (the bright bar and "More below"), one story read aloud with the mic, Pause and Resume sending against the real Sheet.
 
-Next batch: none is waiting. The first 3 to 5 students can start. The next level (W5-L1) begins with its brief, stage 1, in an Opus session.
+Next batch: the cutscene batch (S-227 to S-230, written the same day). The first 3 to 5 students can start. The next level (W5-L1) begins with its brief, stage 1, in an Opus session.
 
 ---
 
