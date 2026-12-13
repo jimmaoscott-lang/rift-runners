@@ -48,10 +48,11 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
 
 Headless testing has limits: it cannot hear audio, use a real mic, or reach the speech worker from Claude's computer. Say so in the report, and list what Mr. Scott should check by hand.
 
-## Level workflow (Mr. Scott, Dec 7)
+## Level workflow (Mr. Scott, Dec 7; map first from Dec 13)
 
-Full version: `docs/LEVEL-WORKFLOW.md`. Every new level moves through nine stages: 1 Brief (Claude, Opus: word list, map path, tower, creatures, waves, reading text, one list of questions), 2 Prewrite (Claude tests the code and writes three batches), 3 Build A Words (Mr. Scott, sync), 4 Listen (listening page, Changed only, Copy my list), 5 Build B World (map, tower, creatures, sync), 6 Test (Claude), 7 Build C Fixes and balance (sync), 8 Play (Normal and Expert, 10 words on the mic, three lines back), 9 Close.
+Full version: `docs/LEVEL-WORKFLOW.md`. Every new level moves through these stages: 1 Brief (Claude, Opus: word list, sketched road, tower, creatures, draft waves, two smart plans, reading text, one list of questions), 1b Map (Mr. Scott paints and syncs the map; Claude traces road and tower ground, so all balance runs on the real map), 2 Prewrite (Claude tests the code and writes three batches), 3 Build A Words (Mr. Scott, sync), 4 Listen (listening page, Changed only, Copy my list), 5 Build B World (tower, creatures, waves, health, sync), 6 Test (Claude), 7 Build C Fixes and balance (sync), 8 Play (Normal and Expert, 10 words on the mic, three lines back), 9 Close.
 
+- Health is set with smart plans in the Lab (Expert judged with a 95% reader); Mr. Scott's play is the final check and his winning plan becomes the saved best plan. The robot is a floor alarm only (rule 3, Easy random plans). Starts with W5-L1.
 - Claude stays one level ahead of the build, never two.
 - **One Claude session writes to this repo at a time.** Before writing, fetch `main`; if another session is active, hand it the work or wait.
 - The art bank: each world has an art list (`docs/ART-LIST-W#.md`). Mr. Scott makes pieces in spare AI Studio time; they wait until their level's World batch wires them in.
@@ -115,7 +116,7 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `docs/ARSENAL.md` | Creature and defender design notes |
 | `tools/` | Decodability checker and other helpers |
 | `studio-code/` | Code Claude prewrote and tested for AI Studio to copy, one folder per prompt |
-| `docs/LEVEL-WORKFLOW.md` | The nine stages every new level goes through |
+| `docs/LEVEL-WORKFLOW.md` | The stages every new level goes through (map first from W5-L1) |
 | `test-links.html` | Mr. Scott's bookmark page: every listening, speaking and project page. Add any new test page here, and also to the copy list in `.github/workflows/deploy.yml` ("Put the website together"), or the page is not published |
 | `word-sound-check.html` | The listening page (rebuild with `tools/word-sound-check/build.py` after a sync that adds a level) |
 | `learning-card-check.html` | The learning card page: every rule card, its recording and marks (rebuild with `tools/rule-card-check/build.py` after a sync that adds rule cards) |

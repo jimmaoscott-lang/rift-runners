@@ -36,6 +36,7 @@ Rules:
 
 Settled. Do not change them unless Mr. Scott says so.
 
+- Map first (Mr. Scott, Dec 13): from World 5 Level 1 on, each level's map is painted and synced right after the brief, before the Words sitting. Claude traces it, and all balance work runs on the real map. The World sitting then adds the tower, creatures, waves and health.
 - Expert is judged with a 95% reader (Mr. Scott, Dec 13): a strong Expert student reads about 95% right on the first try, not 100%. Health is set so a good plan wins with that reading. S-212 makes the Balance Lab read Expert at 95% (robot v3.2).
 - The Leviathan Deep final health (Mr. Scott, Dec 13, S-212): Easy 0.06, Normal 0.16, Hard 0.14, Expert 0.18. Replaces the Expert 0.20 line below.
 - The Leviathan Deep Expert (Mr. Scott, Dec 13): Expert health becomes 0.20 (from 0.115). He won at that health on the dial with the Anchor at 9 of 20 and approved the feel. No Expert-only wave list, no Golem change, no change to the Leviathan. Claude wrote it as S-208 (Dec 13).

@@ -2,6 +2,8 @@
 
 Written December 7, 2026 (Claude) at Mr. Scott's request. Status: **approved by Mr. Scott, December 7, 2026.** Three sittings per level is fine (he gets about 10 hours of AI Studio time the way the work has been going). The art bank is on. The play check is Normal and Expert; he plays other difficulties when he wants to. The short version is in `CLAUDE.md`.
 
+**Updated December 13, 2026 (Mr. Scott approved):** the map is painted and traced right after the brief (stage 1b), so every balance number is set on the real map, and health is set with smart plans instead of the robot. Starts with World 5 Level 1; The Leviathan Deep (W4-L5) finishes on the old order.
+
 ## The idea
 
 Three workers, each doing only what it is best at:
@@ -20,27 +22,36 @@ Each level moves through the same stages. A stage is finished only when its gate
 
 | Stage | Who | What happens | Gate to move on |
 |---|---|---|---|
-| **1. Brief** | Claude (Opus), no AI Studio needed | One page for the level: final word list (checked), map path and where towers can go, the new tower and two new creatures with numbers from the Power Plan, waves designed on the robot, battle orders and other reading text. Ends with one short list of questions for Mr. Scott | Mr. Scott answers the questions in one message |
-| **2. Prewrite** | Claude (Sonnet) | Writes and tests the code for every logic and data part on a scratch copy. Writes the prompts in three batches (below). Writes the art list for AI Studio. With the World batch: traces the new map's ground map once its painting is in (tools/placement/README.md) | Every prompt says "Prewritten code: yes" or "look only", and its tests passed on the scratch copy |
+| **1. Brief** | Claude (Opus), no AI Studio needed | One page for the level: final word list (checked), a sketch of the road and where towers can go, the new tower and two new creatures with numbers from the Power Plan, draft waves, two smart plans (one best style, one careless), battle orders and other reading text, and the map's art list entry. Health here is a draft on the sketch, used only to check the level idea works. Ends with one short list of questions for Mr. Scott | Mr. Scott answers the questions in one message |
+| **1b. Map** | Mr. Scott in AI Studio, then Claude | Mr. Scott paints the map from the art list (spare AI Studio time is fine) and syncs. Claude checks it follows the sketched road, then traces the road and the tower ground (tools/placement/README.md). If the painting is wrong, it is fixed here, before any balance work | Map synced and traced, and he likes the look |
+| **2. Prewrite** | Claude (Sonnet) | Writes and tests the code for every logic and data part on a scratch copy, **on the real traced map**: waves, health from the smart plans in the Lab, and the robot floor check. Writes the prompts in three batches (below). Writes the art list for the tower and creatures | Every prompt says "Prewritten code: yes" or "look only", and its tests passed on the scratch copy |
 | **3. Build A: Words** | Mr. Scott in AI Studio | Code prompt, then words and clips prompt. Sync | Synced |
 | **4. Listen** | Mr. Scott, listening page | Tick Changed only, Play changed, mark Wrong, Copy my list, paste to Claude | List pasted (or "all good") |
-| **5. Build B: World** | Mr. Scott in AI Studio | Map, new tower, new creatures. This is where AI Studio's art time goes. Mr. Scott judges the look himself. Sync | Synced, and he likes the look |
-| **6. Test** | Claude (Sonnet; Opus for the first level of a world) | Compares the synced files with `studio-code/`, plays the level at both screen sizes, runs the Lab, writes the ranked problem list and fix prompts, including re-records from stage 4 | Test report written |
-| **7. Build C: Fixes and balance** | Mr. Scott in AI Studio | Fix prompts, re-records, the waves and balance numbers. Sync | Synced |
-| **8. Play** | Mr. Scott | Plays the level once on Normal and once on Expert, reads 10 words on the mic, sends three lines: too easy or hard, anything unfair, anything confusing | Three lines sent |
-| **9. Close** | Claude (Sonnet) | Final check, golden plans saved, tracker row ticked, any last small fix prompt | Level marked done |
+| **5. Build B: World** | Mr. Scott in AI Studio | New tower, new creatures, waves and health (the map is already in from stage 1b). This is where AI Studio's art time goes. Mr. Scott judges the look himself. Sync | Synced, and he likes the look |
+| **6. Test** | Claude (Sonnet; Opus for the first level of a world) | Compares the synced files with `studio-code/`, plays the level at both screen sizes, runs the smart plans in the Lab to confirm the stage 2 health (Expert judged with a 95% reader), runs the robot as a floor alarm only (no single tower carries the level; Easy random plans), writes the ranked problem list and fix prompts, including re-records from stage 4 | Test report written |
+| **7. Build C: Fixes and balance** | Mr. Scott in AI Studio | Fix prompts, re-records, and any balance change from the stage 6 test. Sync | Synced |
+| **8. Play** | Mr. Scott | Plays the level once on Normal and once on Expert, reads 10 words on the mic, sends three lines: too easy or hard, anything unfair, anything confusing. His play is the final check on health. His winning plan replaces Claude's smart plan as the Lab's saved best plan for the level | Three lines sent |
+| **9. Close** | Claude (Sonnet) | Final check, his winning plan saved in the Lab, golden plans saved, tracker row ticked, any last small fix prompt | Level marked done |
 
 **A level is done when:** its word list matches Claude's word for word, every clip passed the listening check, it has its own map, tower and creatures, the Lab numbers are on the ramp, Mr. Scott has played it on Normal and Expert, and no problem ranked 1 or 2 is open.
 
-## Three sittings per level
+## Four sittings per level
 
-Mr. Scott's AI Studio time for one level is three sittings, each ending in a sync:
+Mr. Scott's AI Studio time for one level is four sittings, each ending in a sync:
 
-1. **Words** (stage 3). Small, mostly copying. Has the clips, so it is the one that uses the most AI Studio effort.
-2. **World** (stage 5). The art and feel sitting.
-3. **Fixes and balance** (stage 7). Short.
+1. **Map** (stage 1b). One painting and a sync. Short; spare AI Studio time works.
+2. **Words** (stage 3). Small, mostly copying. Has the clips, so it is the one that uses the most AI Studio effort.
+3. **World** (stage 5). Tower and creature art, waves and health.
+4. **Fixes and balance** (stage 7). Short.
 
-Between sittings he does not need Claude unless something breaks. He comes back to Claude twice per level: after sitting 2 (for the test) and after playing (to close).
+Between sittings he does not need Claude unless something breaks. He comes back to Claude three times per level: after the map (for the trace), after the World sitting (for the test) and after playing (to close).
+
+## How health is set (Dec 13)
+
+- **Smart plans set health.** Each brief has two: one built the best way Claude can find, one careless. On boss levels, helper sessions can try to beat the best plan.
+- **Mr. Scott's play is the final check.** His winning plan becomes the level's saved best plan in the Lab.
+- **Expert is judged with a 95% reader**, not 100%.
+- **The robot is a floor alarm only:** no single tower carries a level (rule 3), and Easy is checked with random plans.
 
 ## Stay one level ahead, never two
 
@@ -77,20 +88,17 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-| Level | Words (stages 1 to 4) | World (stage 5) | Test, balance, play (6 to 9) |
-|---|---|---|---|
-| W3-L4 Mistveil Gorge | Done; 2 clips in S-126 | Waiting: own map, Sentinel Lens, Mist Stalker, Avalanche Ram | Waiting |
-| W3-L5 The Silver Crown | Done | Waiting: own map, Flak Cannon, Storm Hawk, Ice Gargoyle | Waiting |
-| W3-L6 Stormspire Keep | Built; 3 clips in S-126; full test running | Waiting: own map, Flamethrower, boss creature, Rift Seal | Waiting |
-| World 4 | Word plan done | Needs the world gate | Not started |
+Updated December 13, 2026.
 
-The World sittings for all three World 3 levels wait on one thing: the Power Plan lock (fix round 3, then steps 3 and 4).
+| Level | Where it is |
+|---|---|
+| Worlds 1 to 3 | Built |
+| W4-L1 to W4-L4 | Closed |
+| W4-L5 The Leviathan Deep (boss) | Old order. Stages 1 to 7 done (S-208 to S-212 synced, Studio 34ea773). Stage 6 re-check of that sync in progress. Stage 8: won on Normal; Expert play still open. Then stage 9 |
+| W5-L1 | Next. First level on the map-first order: brief (Opus), then the map sitting (1b) |
 
 ## Proposed order from here
 
-1. Finish the queue: S-126, S-121, S-122, S-124, S-125. Sync. Listen to the five re-records.
-2. Fix round 3 (Opus; started Dec 7, Mr. Scott said not to wait for Wednesday), then Mr. Scott's game-feel decisions, then lock the Power Plan.
-3. In the meantime, Claude writes the **World 3 art list** so Mr. Scott can start the art bank: three maps, three towers, five creatures and the boss.
-4. World sittings for W3-L4, W3-L5 and W3-L6, one level at a time through stages 5 to 9.
-5. Retune Worlds 1 to 3 once, to the plan.
-6. World 4 Level 1 is the first level to go through all nine stages in order.
+1. Finish W4-L5: the stage 6 re-check, Mr. Scott's Expert play, close.
+2. World 5 gate (Power Plan numbers, word plan, art list), then W5-L1 brief.
+3. W5-L1 map sitting (1b), then the rest of the stages in order.
