@@ -198,7 +198,7 @@ The Mortar shell (a dark round shell on a high arc, a gray splash ring where it 
 
 Reading lesson: oo (moon and book), ew and ue, and ea as in head. A rocky cove at low tide: the two rift roads meet just past a sea cave, then one shared road folds up and down three times across the sand flats past a big wrecked sailing ship. New tower: Poison Fog. New creatures: Barnacle Brute and Jelly Drifter (the Mist Stalker comes back with its World 3 picture). Brief: `docs/BRIEF-W4-L4.md` (sections 1, 3, 4 and 10). Map sketch: `docs/W4-L4-map-sketch.png`.
 
-**Order for W4-L4:** bank all four pieces before you run the W4-L4 map prompt (written at the World sitting). All four together are under 0.6 MB and 4 files.
+**Order for W4-L4:** bank all four pieces before you run S-197 (the map prompt). S-198 wires the three sprites. All four together are under 0.6 MB and 4 files.
 
 **Water (Claude's call, Dec 12):** from W4-L4 on, open deep water is no-build. This map is a sand cove, and the Lab scored it as all sand, so the painting keeps open sea to two thin edges (the top edge and the far right behind the wreck). Small tide pools and wet sand are fine; they stay buildable.
 
@@ -266,7 +266,7 @@ Make a game sprite of a Jelly Drifter, a flying creature for a teen fantasy towe
 
 ### Effects (drawn in code, nothing to bank)
 
-The fog cloud (bright yellow-green toxic cloud with slow bubbles on the road; creatures inside tinted yellow-green; no sound) and the Brute's regrowth (a small green plus rising, as the Crag Troll shows) are written in the W4-L4 World prompt. The weapon look prompt (S-187) makes the laser, the Flamethrower and the Flak shots easier to see.
+The fog cloud (bright yellow-green toxic cloud with slow bubbles on the road; creatures inside tinted yellow-green; no sound) and the Brute's regrowth (a small green plus rising, as the Crag Troll shows) are written in S-198 (prewritten; AI Studio may restyle the cloud). The weapon look prompt (S-187) makes the laser, the Flamethrower and the Flak shots easier to see.
 
 ---
 

@@ -1,0 +1,557 @@
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index 2f93dd6..3d5f940 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -192,9 +192,9 @@ export function reachRatio(r: number | undefined): number {
+ // S-144: towers built after the Power Plan locked (Dec 9) keep their planned place and planned numbers in the
+ // Power Plan, so the tower order and every Power Plan number stay as locked. The Flak Cannon is the first,
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+-// Tide Mortar the fifth (S-183).
++// Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog'
+ );
+ 
+ /**
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index d4e5d35..b662695 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -18,6 +18,7 @@ import {
+   isHealer,
+   getLevelWaves,
+   laserCannotHurt,
++  zapCannotHurt,
+   HERO_POWER_ORDER,
+   HERO_POWERS,
+   HeroPowerId,
+@@ -98,6 +99,8 @@ export const DEFENDER_FIELD_LIMITS: Partial<Record<DefenderType, number>> = {
+   golem: 2,
+   spike: 2,
+   rail: 3,
++  // S-198: Poison Fog, at most 2 (the game reads this list too).
++  fog: 2,
+ };
+ 
+ export type TargetPriority = 'first' | 'last' | 'strong';
+@@ -1877,6 +1880,8 @@ class HeadlessBattleSim {
+     const armorActive = effectiveArmor > 0;
+     let dType: SimDamageType = opts?.damageType || 'physical';
+     if (ownerCfg?.damageType && dType !== 'true') dType = ownerCfg.damageType;
++    // S-198: zap does nothing to a Jelly Drifter (zapCannotHurt), as in the game.
++    if (dType === 'electric' && zapCannotHurt(cfg)) return;
+     if (
+       this.powerPlanRules &&
+       cfg.phase &&
+@@ -2601,7 +2606,7 @@ class HeadlessBattleSim {
+                   cr.alive &&
+                   this.canTarget(cr) &&
+                   cr.id === def.beamTargetId &&
+-                  !(isLaser && laserCannotHurt(cr.cfg)) &&
++                  !(isLaser ? laserCannotHurt(cr.cfg) : zapCannotHurt(cr.cfg)) &&
+                   within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+               );
+               if (existing) target = existing;
+@@ -2612,7 +2617,7 @@ class HeadlessBattleSim {
+                   (cr) =>
+                     cr.alive &&
+                     this.canTarget(cr) &&
+-                    !(isLaser && laserCannotHurt(cr.cfg)) &&
++                    !(isLaser ? laserCannotHurt(cr.cfg) : zapCannotHurt(cr.cfg)) &&
+                     within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+                 ),
+                 def.targetMode
+@@ -2641,11 +2646,13 @@ class HeadlessBattleSim {
+               def.beamStacks = 0;
+             }
+           } else {
++            // S-198: the chain never aims or jumps at a creature zap cannot hurt (the Jelly Drifter), as in the game.
+             const inRange = this.sortTargetsByPriority(
+               this.creatures.filter(
+                 (cr) =>
+                   cr.alive &&
+                   this.canTarget(cr) &&
++                  !zapCannotHurt(cr.cfg) &&
+                   within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+               ),
+               def.targetMode
+@@ -2665,7 +2672,7 @@ class HeadlessBattleSim {
+                 let nextTarget: CreatureRuntime | null = null;
+                 let bestDist = chainRangePx;
+                 for (const cand of this.creatures) {
+-                  if (!cand.alive || struckIds.has(cand.id) || !this.canTarget(cand)) continue;
++                  if (!cand.alive || struckIds.has(cand.id) || !this.canTarget(cand) || zapCannotHurt(cand.cfg)) continue;
+                   const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                   if (d <= bestDist) {
+                     bestDist = d;
+@@ -2761,9 +2768,11 @@ class HeadlessBattleSim {
+         for (const cr of this.creatures) {
+           if (!cr.alive || this.isCreatureFlying(cr)) continue;
+           if (within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)) {
++            // S-198: a Poison Fog (acid) also takes armor off for armorShred seconds after the creature leaves it.
+             this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+               damageType: 'physical',
+               isDot: true,
++              armorShred: st.armorShred,
+             });
+             if (st.slow) {
+               const resist = cr.cfg.slowResist || 0;
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index 5e30528..719bb1f 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -72,6 +72,7 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   harpoon: 'b',
+   laser: 'b',
+   mortar: 'b',
++  fog: 'b',
+ };
+ 
+ // S-163: the Harpoon Gun joins both lists.
+@@ -109,6 +110,8 @@ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   deeplurker: ['laser', 'tesla', 'rail'],
+   siren: ['mortar', 'rail'],
+   tiderunner: ['tesla', 'flame', 'mortar'],
++  barnaclebrute: ['fog', 'flame', 'acid'],
++  jellydrifter: ['flak', 'harpoon', 'archer'],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index 2bd1dc4..fdd13b1 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1209,6 +1209,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-198 (Claude, Dec 13). New lines for the Spanish teacher review.
++  fog: {
++    nameEs: 'Niebla Venenosa',
++    descEs: 'Se queda en el camino. Las criaturas en la niebla reciben daño, pierden su armadura y no se pueden curar. Máximo 2.',
++    spec: {
++      a: {
++        nameEs: 'Niebla Densa',
++        descEs: 'Una nube más amplia.',
++      },
++      b: {
++        nameEs: 'Niebla Corrosiva',
++        descEs: 'Quita la armadura por más tiempo y golpea más fuerte.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index 001c0e2..a40a0f3 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -250,6 +250,21 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esDoes: 'Muy rápido. El hielo solo lo frena la mitad.',
+     esBeats: 'Atrápalo con Tesla, fuego o una explosión amplia.',
+   },
++  // S-198 (Claude, W4-L4 brief). New Spanish lines for the Spanish teacher review.
++  barnaclebrute: {
++    id: 'barnaclebrute',
++    does: 'A thick shell, and it heals itself fast.',
++    beats: 'Fire, acid or Poison Fog stop the healing. Fog also takes off its shell.',
++    esDoes: 'Un caparazón grueso, y se cura solo muy rápido.',
++    esBeats: 'El fuego, el ácido o la Poison Fog detienen la curación. La niebla también le quita el caparazón.',
++  },
++  jellydrifter: {
++    id: 'jellydrifter',
++    does: 'It floats over the road. Zap does nothing to it.',
++    beats: 'Use Flak, a Harpoon or arrows.',
++    esDoes: 'Flota sobre el camino. Los rayos no le hacen nada.',
++    esBeats: 'Usa Flak, un Harpoon o flechas.',
++  },
+ };
+ 
+ export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index d169b37..475802b 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -126,7 +126,8 @@ export type DefenderType =
+   | 'flame'
+   | 'harpoon'
+   | 'laser'
+-  | 'mortar';
++  | 'mortar'
++  | 'fog';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -185,7 +186,9 @@ export type CreatureType =
+   | 'mirrorcrab'
+   | 'deeplurker'
+   | 'siren'
+-  | 'tiderunner';
++  | 'tiderunner'
++  | 'barnaclebrute'
++  | 'jellydrifter';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -205,6 +208,7 @@ export interface CreatureDef {
+   gravityResist?: number;
+   armor?: number;
+   fireResist?: number;
++  // S-198: 1 = zap does nothing (the Jelly Drifter), so a Tesla never aims or chains to it (zapCannotHurt).
+   electricResist?: number;
+   arrowResist?: number;
+   // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+@@ -1588,8 +1592,53 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-198: Poison Fog (World 4 Level 4). Sits on the road like the Spike Pit. Creatures in the fog take acid damage
++  // (armor and resist do not count), cannot regrow health while in it and for 1 second after, and lose their armor
++  // while in it and for armorShred seconds after. Ground only. At most 2 on the field. Damage is the Power Plan's x0.7
++  // (W4-L4 brief, rule 3); cost, radius and armor time are the planned numbers. Both specialties open with the tower.
++  // The Balance Lab fights it as a Spike Pit (behavior 'spike') with acid damage. Do not change without Claude.
++  fog: {
++    id: 'fog',
++    name: 'Poison Fog',
++    shortName: 'Fog',
++    desc: 'Sits on the road. Creatures in the fog take damage, lose their armor and cannot heal. At most 2.',
++    kind: 'trail',
++    cost: 110,
++    up: [75, 115],
++    groundOnly: true,
++    behavior: 'spike',
++    damageType: 'acid',
++    levels: [
++      { dps: 23.9, radius: 3.0, armorShred: 3 },
++      { dps: 34.4, radius: 3.0, armorShred: 3 },
++      { dps: 47.7, radius: 3.0, armorShred: 3 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Dense Fog',
++        desc: 'A wider cloud.',
++        cost: 175,
++        stats: { dps: 53.7, radius: 3.8, armorShred: 3 },
++      },
++      b: {
++        id: 'b',
++        name: 'Corrosive Fog',
++        desc: 'Eats armor longer and hits harder.',
++        cost: 175,
++        stats: { dps: 75.5, radius: 3.0, armorShred: 5 },
++      },
++    },
++  },
+ };
+ 
++// S-198 (Claude, W4-L4 brief): zap does nothing to a creature with electricResist 1 (the Jelly Drifter). A Tesla
++// never aims at it and its chain never jumps to it; it picks other creatures. The game engine and the Balance Lab both
++// follow this. Do not change without Claude.
++export function zapCannotHurt(c: { electricResist?: number } | undefined): boolean {
++  return (c?.electricResist || 0) >= 1;
++}
++
+ // S-163 (Claude, W4-L1 brief, Mr. Scott Dec 10): the Harpoon Gun's pin. A Harpoon hit holds a flier (never a boss) in
+ // place for pinSeconds; the same creature can be pinned again pinCooldown seconds after the pin starts. The game
+ // engine and the Balance Lab both read these. Do not change without Claude.
+@@ -1679,6 +1728,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'harpoon',
+   'laser',
+   'mortar',
++  'fog',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -2045,6 +2095,33 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     size: 1.0,
+     slowResist: 0.5,
+   },
++  // S-198: World 4 Level 4 creatures, the planned numbers (Power Plan, locked Dec 9). Do not change without Claude.
++  // The Barnacle Brute has a thick shell and regrows 5% of its health a second (fire, acid and Poison Fog stop it).
++  // The Jelly Drifter flies, and zap does nothing to it (zapCannotHurt).
++  barnaclebrute: {
++    id: 'barnaclebrute',
++    name: 'Barnacle Brute',
++    hp: 360,
++    speed: 0.85,
++    anchor: 4,
++    shards: 10,
++    hit: 18,
++    size: 1.2,
++    armor: 0.5,
++    regen: 0.05,
++  },
++  jellydrifter: {
++    id: 'jellydrifter',
++    name: 'Jelly Drifter',
++    hp: 140,
++    speed: 1.3,
++    anchor: 2,
++    shards: 4,
++    hit: 10,
++    size: 1.0,
++    flying: true,
++    electricResist: 1,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+@@ -7785,6 +7862,8 @@ export const W4_LEVEL4: LevelConfig = {
+   nextLevelId: undefined,
+   vowels: ['oo', 'ew', 'ue'],
+   runeRate: 0.32,
++  // S-198: the Poison Fog joins (both specialties open). Chain Harpoon, Twin Laser and Cluster Mortar open in World 5.
++  defenders: [...W4_LEVEL3.defenders, 'fog'],
+   realWords: W4_L4_REAL_WORDS,
+   runes: W4_L4_RUNES,
+   cutscenes: W4_L4_CUTSCENES,
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index bbffe3f..64a7d6a 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -18,6 +18,7 @@ import {
+   HEALER_RULES,
+   isHealer,
+   laserCannotHurt,
++  zapCannotHurt,
+   WaveDef,
+ } from '../data/level1';
+ import { riftSealDue } from '../data/riftSeal';
+@@ -2287,6 +2288,8 @@ export class BattleEngine {
+       resistLabel = 'LASER RESIST';
+       if (laserCannotHurt(cfg)) return;
+     }
++    // S-198: zap does nothing to a Jelly Drifter (a Tesla never aims or chains to it anyway).
++    if (dType === 'electric' && zapCannotHurt(cfg)) return;
+ 
+     const ignoresArmor = Boolean(opts?.armorPierce) || dType === 'true' || dType === 'acid';
+     const armorFactor = armorActive && !ignoresArmor ? 1 - effectiveArmor : 1;
+@@ -3074,7 +3077,7 @@ export class BattleEngine {
+           let best: DefenderRuntime | null = null;
+           let bestD = Infinity;
+           for (const d of this.defenders) {
+-            if (d.type === 'spike' || (d.frozenTimer || 0) > 0) continue;
++            if (d.type === 'spike' || d.type === 'fog' || (d.frozenTimer || 0) > 0) continue;
+             const dd = Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y);
+             if (dd <= reach && dd < bestD) {
+               bestD = dd;
+@@ -3690,15 +3693,20 @@ export class BattleEngine {
+                   cr.alive &&
+                   this.canTarget(cr) &&
+                   cr.id === def.beamTargetId &&
++                  !zapCannotHurt(CREATURES[cr.type]) &&
+                   Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+               );
+               if (existing) target = existing;
+             }
+             if (!target) {
++              // S-198: a Tesla never aims at a creature zap cannot hurt (the Jelly Drifter).
+               const inRange = this.sortTargetsByPriority(
+                 this.creatures.filter(
+                   (cr) =>
+-                    cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++                    cr.alive &&
++                    this.canTarget(cr) &&
++                    !zapCannotHurt(CREATURES[cr.type]) &&
++                    Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+                 ),
+                 def.targetMode
+               );
+@@ -3756,10 +3764,14 @@ export class BattleEngine {
+             }
+           } else {
+             // Chain Lightning mode (hits primary target and arcs across nearby enemies, ground & air)
++            // S-198: the chain never aims or jumps at a creature zap cannot hurt (the Jelly Drifter).
+             const inRange = this.sortTargetsByPriority(
+               this.creatures.filter(
+                 (cr) =>
+-                  cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++                  cr.alive &&
++                  this.canTarget(cr) &&
++                  !zapCannotHurt(CREATURES[cr.type]) &&
++                  Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+               ),
+               def.targetMode
+             );
+@@ -3779,7 +3791,7 @@ export class BattleEngine {
+                 let nextTarget: CreatureRuntime | null = null;
+                 let bestDist = chainRangePx;
+                 for (const cand of this.creatures) {
+-                  if (!cand.alive || struckIds.has(cand.id) || !this.canTarget(cand)) continue;
++                  if (!cand.alive || struckIds.has(cand.id) || !this.canTarget(cand) || zapCannotHurt(CREATURES[cand.type])) continue;
+                   const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                   if (d <= bestDist) {
+                     bestDist = d;
+@@ -4135,6 +4147,25 @@ export class BattleEngine {
+             sound.sfx('spike', 155);
+           }
+         }
++      } else if (def.type === 'fog') {
++        // S-198 Poison Fog: every ground creature in the cloud takes acid damage (armor and resist do not count),
++        // cannot regrow health while in it and for 1 second after, and loses its armor while in it and for
++        // armorShred seconds after. Fliers pass over it. No sound (Mr. Scott, Dec 12). The Balance Lab fights the
++        // same way (behavior 'spike', acid damage).
++        const rangePx = (st.radius || 3) * this.RANGE_UNIT_PX;
++        for (const cr of this.creatures) {
++          if (!cr.alive || this.isFlying(cr)) continue;
++          if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx) {
++            this.damageCreature(cr, (st.dps || 0) * rateBoost * dt, {
++              damageType: 'acid',
++              isDot: true,
++              corrode: 1.0,
++              armorShred: st.armorShred,
++              source: def.type,
++              sourceDef: def,
++            });
++          }
++        }
+       } else if (def.type === 'gravity') {
+         const rangePx = (st.radius || 2.25) * this.RANGE_UNIT_PX;
+         let hitAny = false;
+@@ -5460,7 +5491,7 @@ export class BattleEngine {
+       // Ghost preview sprite of the defender being placed
+       const ghostSprite = this.sprites?.sprites[this.buildSel as SpriteKey];
+       if (ghostSprite) {
+-        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity';
++        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog';
+         const targetH =
+           this.buildSel === 'archer' || this.buildSel === 'lens'
+             ? 106
+@@ -5684,9 +5715,9 @@ export class BattleEngine {
+   }
+ 
+   private drawDepthSortedEntities(ctx: CanvasRenderingContext2D) {
+-    // 1. Flat trail traps (Spike Pit & Gravity Snare) lie recessed in the trail under walking creatures
++    // 1. Flat trail traps (Spike Pit, Gravity Snare, Poison Fog) lie recessed in the trail under walking creatures
+     for (const def of this.defenders) {
+-      if (def.type === 'spike' || def.type === 'gravity') {
++      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog') {
+         this.drawDefenderSprite(ctx, def);
+       }
+     }
+@@ -5696,7 +5727,7 @@ export class BattleEngine {
+     const items: DrawItem[] = [];
+ 
+     for (const def of this.defenders) {
+-      if (def.type === 'spike' || def.type === 'gravity') continue;
++      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog') continue;
+       items.push({ y: def.pad.y, draw: () => this.drawDefenderSprite(ctx, def) });
+     }
+ 
+@@ -5716,6 +5747,9 @@ export class BattleEngine {
+       it.draw();
+     }
+ 
++    // S-198: the Poison Fog cloud hangs over the road, over the creatures walking through it.
++    this.drawFogClouds(ctx);
++
+     // S-152B look: crystalline Frost Ward ring on warded creatures and faceted ice shell on frozen towers
+     for (const cr of this.creatures) {
+       if (!cr.alive || !((cr.frostWard || 0) > 0)) continue;
+@@ -5785,11 +5819,53 @@ export class BattleEngine {
+     }
+   }
+ 
++  // S-198 look: AI Studio may restyle (Mr. Scott, Dec 12: a bright yellow-green toxic cloud with slow bubbles; the
++  // creatures inside are tinted by the corrode tint; no sound). The cloud covers the Fog's damage radius exactly.
++  private drawFogClouds(ctx: CanvasRenderingContext2D) {
++    const calm = this.isCalmMotion();
++    for (const def of this.defenders) {
++      if (def.type !== 'fog') continue;
++      const r = (this.getDefenderStats(def).radius || 3) * this.RANGE_UNIT_PX;
++      const { x, y } = def.pad;
++      const t = calm ? 0 : this.clock;
++      ctx.save();
++      // A low cloud of overlapping puffs that drift slowly, brightest in the middle.
++      for (let k = 0; k < 5; k++) {
++        const ang = def.pulsePhase + k * 1.257 + t * 0.25;
++        const px = x + (k === 0 ? 0 : Math.cos(ang) * r * 0.42);
++        const py = y + (k === 0 ? 0 : Math.sin(ang) * r * 0.22);
++        const pr = k === 0 ? r : r * 0.62;
++        const g = ctx.createRadialGradient(px, py, pr * 0.1, px, py, pr);
++        g.addColorStop(0, 'rgba(217, 249, 157, 0.42)');
++        g.addColorStop(0.6, 'rgba(163, 230, 53, 0.30)');
++        g.addColorStop(1, 'rgba(132, 204, 22, 0)');
++        ctx.fillStyle = g;
++        ctx.beginPath();
++        ctx.ellipse(px, py, pr, pr * 0.62, 0, 0, Math.PI * 2);
++        ctx.fill();
++      }
++      // Slow bubbles rising inside the cloud
++      ctx.strokeStyle = 'rgba(236, 252, 203, 0.9)';
++      ctx.lineWidth = 2;
++      for (let i = 0; i < 7; i++) {
++        const seed = def.pulsePhase * 7 + i * 1.91;
++        const life = (t * 0.35 + i / 7) % 1;
++        const bx = x + Math.sin(seed * 3.7) * r * 0.62;
++        const by = y + Math.cos(seed * 2.3) * r * 0.32 - life * 26;
++        ctx.globalAlpha = calm ? 0.6 : Math.sin(life * Math.PI) * 0.9;
++        ctx.beginPath();
++        ctx.arc(bx, by, 3 + (i % 3) * 1.5, 0, Math.PI * 2);
++        ctx.stroke();
++      }
++      ctx.restore();
++    }
++  }
++
+   private drawDefenderSprite(ctx: CanvasRenderingContext2D, def: DefenderRuntime) {
+     const sprite = this.sprites?.sprites[def.type as SpriteKey];
+     const { x, y } = def.pad;
+     const isSelected = def === this.selectedDef;
+-    const isFlatTrap = def.type === 'spike' || def.type === 'gravity';
++    const isFlatTrap = def.type === 'spike' || def.type === 'gravity' || def.type === 'fog';
+ 
+     ctx.save();
+     ctx.translate(x, y);
+@@ -6195,6 +6271,10 @@ export class BattleEngine {
+         ? 82
+         : cr.type === 'tiderunner'
+         ? 74
++        : cr.type === 'barnaclebrute'
++        ? 110
++        : cr.type === 'jellydrifter'
++        ? 82
+         : 58;
+ 
+     const drawW = sprite
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 68243d2..ba970c0 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -18,6 +18,7 @@ export type SpriteKey =
+   | 'harpoon'
+   | 'laser'
+   | 'mortar'
++  | 'fog'
+   | 'thornback'
+   | 'wisp'
+   | 'bramble'
+@@ -47,6 +48,8 @@ export type SpriteKey =
+   | 'deeplurker'
+   | 'siren'
+   | 'tiderunner'
++  | 'barnaclebrute'
++  | 'jellydrifter'
+   | 'warden';
+ 
+ export interface SpriteAsset {
+@@ -109,6 +112,7 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   harpoon: '/src/assets/images/sprite_harpoon_gun_1796921119202.jpg',
+   laser: '/src/assets/images/sprite_laser_turret_1796956696480.jpg',
+   mortar: '/src/assets/images/sprite_tide_mortar_1797046500113.jpg',
++  fog: '/src/assets/images/sprite_spike_pit_1795459979609.jpg',
+   thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+   wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+   bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',
+@@ -138,6 +142,8 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   deeplurker: '/src/assets/images/sprite_deep_lurker_1796956922219.jpg',
+   siren: '/src/assets/images/sprite_siren_1797046591219.jpg',
+   tiderunner: '/src/assets/images/sprite_tide_runner_1797046663491.jpg',
++  barnaclebrute: '/src/assets/images/sprite_reef_crab_1796921121809.jpg',
++  jellydrifter: '/src/assets/images/sprite_gale_wraith_1795720707207.jpg',
+   warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+ };
+ 

@@ -4,7 +4,7 @@ The method is in `docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md`, Section 3. The mix 
 
 | File | What it does |
 |---|---|
-| `score.mts` | `NEW=<studio copy> tsx score.mts LEVEL DIFF h1,h2`: winning plans (share of every plan the robot tried that won; the main number), random plans win, best plan [wins, Anchor left]. 8 Lab seeds on Hard and Expert, 4 on Easy and Normal. No health list = the level's own health |
+| `score.mts` | `NEW=<studio copy> tsx score.mts LEVEL DIFF h1,h2`: winning plans (share of every plan the robot tried that won; the main number), random plans win, best plan [wins, Anchor left]. 8 Lab seeds on Hard and Expert, 4 on Easy and Normal. No health list = the level's own health. Env `EXCLUDE=fog,flame` takes towers off first (rule 3) |
 | `dead_spots.mts` | Robot tower spots per map, and how many reach no road (195 px). After S-194: 0 on every map |
 | `easy_focus.py` | S-195 model: words to close every lock with today's Forge picking against S-195's (focus, lean to misses, comeback), by rule and reader |
 | `lock_length.py` | Rough words needed to close every Rift Lock, by reader accuracy and lock rule |

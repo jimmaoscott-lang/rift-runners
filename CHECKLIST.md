@@ -224,6 +224,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Claude (Test 92, Dec 12): S-186 to S-188 passed; listening page (226 changed) and learning card page rebuilt
     - [x] Mr. Scott (stage 4): listening page done Dec 12: twow and wole wrong
     - [x] Mr. Scott: run S-188B (re-record twow and wole), sync; Claude checks only those two clips moved (Test 94: passed; Mr. Scott's ear: no wrong sounds)
+    - [x] Claude (Opus, stage 2, World, Dec 13): S-197 map trace (AI Studio), S-198 Poison Fog, Barnacle Brute, Jelly Drifter, zap rule (studio-code/S-198), S-199 waves and draft health Easy 0.16, Normal 0.25, Hard 0.28, Expert 0.285 (studio-code/S-199); 6 of 6, browser 14 of 14 at both sizes, rule 3 passes
+    - [ ] Mr. Scott (stage 5, World): bank the four W4-L4 pictures (docs/ART-LIST-W4.md, Level 4); run S-197, sync; run S-198, S-199, sync
+    - [ ] Claude (stage 6, Opus): test S-197 to S-199; trace Barnacle Wreck's tower ground; final health on the traced roads and ground; rule 3; Golem trap check; Build C prompt
     - [ ] **Tower placement fix (Mr. Scott, Dec 12), after the S-188 sync and before the W4-L4 World prompts:** docs/PLACEMENT-FIX-PLAN.md
       - [x] Claude (Opus, Dec 12, Test 92): audit of all 20 maps (placement-check.html); S-189 (one ground rule, Basic Training, W1, W2) and S-190 (W3, W4, old colour test removed) prewritten in studio-code/ and tested (game equals the Python rule, Lab spots all legal)
       - [x] Mr. Scott: run S-189, then S-190, then sync (Studio 68420c7); placement check on the live site (Dec 12: W2-L3, W2-L5, W1-L4, W3-L1, W3-L4 notes)

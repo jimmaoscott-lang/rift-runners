@@ -1,0 +1,37 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit 8993f1e. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 250; inside: export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    esDoes: 'Muy rápido. El hielo solo lo frena la mitad.',
+    esBeats: 'Atrápalo con Tesla, fuego o una explosión amplia.',
+  },
+};
+
+export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+----- REPLACE it with this exact text -----
+    esDoes: 'Muy rápido. El hielo solo lo frena la mitad.',
+    esBeats: 'Atrápalo con Tesla, fuego o una explosión amplia.',
+  },
+  // S-198 (Claude, W4-L4 brief). New Spanish lines for the Spanish teacher review.
+  barnaclebrute: {
+    id: 'barnaclebrute',
+    does: 'A thick shell, and it heals itself fast.',
+    beats: 'Fire, acid or Poison Fog stop the healing. Fog also takes off its shell.',
+    esDoes: 'Un caparazón grueso, y se cura solo muy rápido.',
+    esBeats: 'El fuego, el ácido o la Poison Fog detienen la curación. La niebla también le quita el caparazón.',
+  },
+  jellydrifter: {
+    id: 'jellydrifter',
+    does: 'It floats over the road. Zap does nothing to it.',
+    beats: 'Use Flak, a Harpoon or arrows.',
+    esDoes: 'Flota sobre el camino. Los rayos no le hacen nada.',
+    esBeats: 'Usa Flak, un Harpoon o flechas.',
+  },
+};
+
+export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+----- END EDIT -----

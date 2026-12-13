@@ -23,6 +23,113 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-197: Barnacle Wreck gets its own map (two cave mouths, one folding road, the ship's bell)
+
+Status: ready
+Prewritten code: no (wire the banked painting and trace the roads; Claude traces the tower ground at stage 6)
+Goes with: W4-L4 stage 5 (World sitting, first prompt); brief section 1. Needs the four banked W4-L4 pictures (docs/ART-LIST-W4.md, Level 4). **Sync now.**
+
+Why: Barnacle Wreck still borrows Siren Reef's map. Its own map has two roads from the two mouths of one sea cave that meet just past the cave, then one shared road that folds up and down three times across the sand flats to the ship's old bell, in front of a wrecked sailing ship.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-197: give Barnacle Wreck (W4_LEVEL4 in src/data/level1.ts) its own map. Do only this task. S-196 must already be built, and the painting src/assets/images/map_w4_l4_barnacle_wreck_<number>.jpg must be in the project (banked from docs/ART-LIST-W4.md in the jimmaoscott-lang/rift-runners repo).
+
+Files to change: src/data/level1.ts (W4_LEVEL4 only: add the map fields listed below directly after the line "  name: 'Barnacle Wreck'," inside it), src/game/sprites.ts (the 'w4-l4' MAP_URLS line, and the S-186 stand-in comment and line just below the list), src/data/buildGround.ts (delete only the two stand-in lines at the end of BUILD_GROUND: the comment "// Barnacle Wreck (W4-L4) uses Siren Reef's map until its own painting is wired in; it shares Siren Reef's ground." and the line "BUILD_GROUND['w4-l4'] = BUILD_GROUND['w4-l3'];"), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else in W4_LEVEL4 (words, runes, locks, towers, waves, health), every other level and every other BUILD_GROUND entry, src/balance/, the battle engine.
+
+1. backdropImage: the banked painting's path. In MAP_URLS set 'w4-l4' to the same file and delete the stand-in line MAP_URLS['w4-l4'] = MAP_URLS['w4-l3']; and its comment.
+2. Trace the two painted roads down their middle, as [u, v] fractions of the picture's width and height (1400 x 782), 15 to 30 points each, like other levels' pathUv:
+   - pathUv: starts in the middle of the UPPER cave mouth (rift A), follows road A to the meeting point, then the shared road to the middle of the bell's rock.
+   - extraPathsUv: [ <one list> ]: starts in the middle of the LOWER cave mouth (rift B), follows road B to the same meeting point, then the shared road to the bell.
+   - From the meeting point to the bell both lists must use the exact same points (copy them).
+   - The layout they should follow (from the brief): road A (0.04, 0.26), (0.15, 0.36), meeting point (0.20, 0.46). Road B (0.04, 0.70), (0.15, 0.58), the same meeting point. Shared road: (0.20, 0.46), up to (0.305, 0.22), across to (0.38, 0.22), down to (0.455, 0.66), across to (0.53, 0.66), up to (0.605, 0.22), across to (0.68, 0.22), down to the bell (0.775, 0.54). Put points on every bend so the line stays on the painted road. Trace what is painted; where the painting differs from these numbers, follow the painting.
+3. riftUv: the upper cave mouth's middle. extraRiftsUv: [ [u, v] of the lower cave mouth's middle ]. campUv: the last point of both roads (the bell). wardenUv: open sand next to the bell's rock, not on a road and not on the wreck.
+4. noBuildPolys (each with a label), traced from the painting and kept tight: the west cliff and sea cave around both mouths (one polygon); the wrecked ship, hull and leaning mast; the bell's post and rock; the strip of open sea along the top edge; the open sea along the right edge behind the wreck. The sand, wet sand, small tide pools and the open sand inside the folds stay buildable (Claude traces the small rocks, ribs and crates in the tower ground next). Keep the bottom-left Locks bar corner clear as usual. riverUv: [].
+5. Do not add pads; Barnacle Wreck keeps Free Placement.
+6. In BUILD.md, Mr. Scott's decisions, add: "Barnacle Wreck map (S-197): two roads from the two mouths of one sea cave meet once near the cave and share every point from the meeting point to the bell; the open sea on the top and right edges is no-build. Claude traces the tower ground (BUILD_GROUND['w4-l4']) in a later prompt; until then the trail gap and these outlines decide."
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-197: Barnacle Wreck map and two traced roads; Siren Reef stand-ins removed."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Barnacle Wreck on Easy. From Wave 1 creatures come out of both cave mouths, the two roads meet once near the cave, and every creature walks the folding road to the bell. (The waves are still Siren Reef's until S-199; that is expected.)
+3. Towers cannot be placed on the road, the cave, the wreck, the bell's rock or the open sea at the top and right; they can be placed on the sand inside the folds.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+- Overlay the traced roads on the painting; two-road coverage score (tools/power-plan/step8w4l4/mapcand.mts, target 0.9 to 1.1, sketch 0.90), shared road (sketch 86%), longest straight, the two strong areas. Then trace the tower ground (tools/placement/README.md, "A new map") for the stage 6 prompt.
+
+---
+
+## S-198: The Poison Fog, the Barnacle Brute and the Jelly Drifter
+
+Status: ready
+Prewritten code: yes for every rule and number (studio-code/S-198); the sprite paths and the looks are AI Studio's
+Goes with: W4-L4 stage 5; brief sections 3 and 4. Mr. Scott's decisions Dec 12 (bright yellow-green fog with bubbles, no sound).
+
+Why: the World sitting's tower and creatures. The Poison Fog sits on the road like the Spike Pit: creatures walking through it take acid damage, cannot regrow health and lose their armor for 3 seconds. The Barnacle Brute has a thick shell and heals itself fast, so the Fog (or fire, or acid) is its answer. The Jelly Drifter flies and zap does nothing to it, so a Tesla never aims at it: students need a second answer for fliers. The Balance Lab fights all of it the same way.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-198: add the Poison Fog, the Barnacle Brute and the Jelly Drifter. Do only this task. S-197 must already be built.
+
+Prewritten code: copy it exactly from studio-code/S-198 in the jimmaoscott-lang/rift-runners repo (read its README.md first): src/game/CanvasBattleEngine.ts (13 edits), src/balance/sim.ts (8), src/data/level1.ts (7), src/game/sprites.ts (4), src/balance/testPlans.ts (2), src/data/ellSpanish.ts (1), src/data/intel.ts (1), src/balance/planned/plannedLevels.ts (1). Each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+Leave alone: Barnacle Wreck's map lines from S-197, its words, every earlier level, every other tower's and creature's numbers, src/data/buildGround.ts, speech checking, voice fits, Spanish supports, save data, audio.
+
+1. Apply the edits.
+2. The sprites edit points fog, barnaclebrute and jellydrifter at stand-in pictures (the Spike Pit, the Reef Crab and the Gale Wraith). Change only those three paths to the banked files: sprite_poison_fog_<number>.jpg, sprite_barnacle_brute_<number>.jpg, sprite_jelly_drifter_<number>.jpg.
+3. Yours (looks only, no rule or number changes): the part marked "S-198 look: AI Studio may restyle" (drawFogClouds). Keep it a bright yellow-green toxic cloud with slow bubbles that covers the Fog's damage circle, drawn over the creatures so they look inside it, still when reduced motion is on, and no sound (Mr. Scott, Dec 12).
+4. In BUILD.md, Mr. Scott's decisions, add: "Poison Fog (S-198): a trail tower like the Spike Pit, at most 2. Acid damage (armor and resists do not count); no regrowth while in it and for 1 s after; armor off while in it and for 3 s after (Corrosive Fog 5 s). Ground only. Damage is the Power Plan's x0.7 (23.9, 34.4, 47.7; Dense 53.7, Corrosive 75.5); both specialties open with the tower. Barnacle Brute: 360 health, armor 0.5, regrows 5% a second. Jelly Drifter: 140 health, flies, zap does nothing: a Tesla never aims or chains to it (zapCannotHurt), in the game and the Balance Lab. (Claude and Mr. Scott, Dec 12 and 13)"
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-198: Poison Fog, Barnacle Brute, Jelly Drifter, zap rule, Intel and Lab lists, from studio-code/S-198; banked sprites wired."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Barnacle Wreck the tower bar ends with Poison Fog 110. Its popup shows both Dense Fog and Corrosive Fog at 175 (neither says "Opens in").
+3. A Poison Fog goes on the road, not beside it. A yellow-green cloud with bubbles hangs there; creatures walking through turn yellow-green and lose health. A third Fog is refused with a message.
+4. A Tesla never zaps a Jelly Drifter; it zaps the creatures around it.
+5. The Intel button shows Barnacle Brute and Jelly Drifter cards in English and Spanish.
+6. Siren Reef has no Poison Fog.
+
+CLAUDE TESTS AFTER:
+- Files equal studio-code/S-198 applied (the three sprite paths and the look aside); s198_199.test.ts 6 of 6; tools/studio-tests/s198_barnacle.py 14 of 14 at both sizes; the banked sprites and the cloud on a screenshot.
+
+---
+
+## S-199: Barnacle Wreck's own waves and draft health
+
+Status: ready
+Prewritten code: yes (studio-code/S-199)
+Goes with: W4-L4 stage 5 (last prompt of the World sitting); brief sections 2, 5 and 7. **Sync after this prompt.**
+
+Why: the level still plays Siren Reef's waves. This sets its own seven waves (both rifts from Wave 1; a Barnacle Brute alone at the end of Wave 1, a Jelly Drifter alone at the end of Wave 2, a Mist Stalker alone at the end of Wave 3) and draft health. Final health comes at stage 6 on the traced roads and ground.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-199: give Barnacle Wreck its own waves and draft health. Do only this task. S-198 must already be built.
+
+Prewritten code: copy studio-code/S-199/level1.ts.edits.txt into src/data/level1.ts exactly (1 edit, placed after the W4_LEVEL4 entry). Read studio-code/S-199/README.md first. If the FIND is not in the file, stop and tell Mr. Scott.
+Leave alone: everything else.
+
+1. Apply the edit.
+2. In BUILD.md, Mr. Scott's decisions, add: "Barnacle Wreck waves and health (S-199): draft numbers, Easy 0.16, Normal 0.25, Hard 0.28, Expert 0.285, start 580; Claude sets final health on the traced roads and ground. Do not change without Claude."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-199: Barnacle Wreck waves (7, labeled, both rifts) and draft health, from studio-code/S-199."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Barnacle Wreck starts with 580 crystals. Wave 1 comes from both cave mouths and ends with one Barnacle Brute; Wave 2 ends with one Jelly Drifter; Wave 3 ends with one Mist Stalker.
+3. Sync (end of the World sitting). Then come back to Claude for the stage 6 test.
+
+CLAUDE TESTS AFTER:
+- level1.ts equals studio-code/S-199 applied; waves equal waves_draft.json; ground trace for Barnacle Wreck; Lab on the traced roads and ground (tools/difficulty/score.mts), rule 3, the Golem trap check (World 4 level 4 of 5), golden plans saved.
+
+---
+
 ## S-196: Easy locks ask for 80%
 
 Status: tested (Test 97, Studio 8993f1e, passed)

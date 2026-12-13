@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 13, 2026 (Test 97: S-196 in and passed). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 13, 2026 (W4-L4 World prompts S-197 to S-199 written). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 13, 2026 (Test 97: S-196 in and passed). Keep this to one page.
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 13 (W4-L4 World prompts, Opus): S-197 (map trace, AI Studio; needs the four banked W4-L4 pictures), S-198 (prewritten: Poison Fog, Barnacle Brute, Jelly Drifter, Intel, Spanish, Lab lists, yellow-green fog cloud with bubbles) and S-199 (prewritten: waves and draft health Easy 0.16, Normal 0.25, Hard 0.28, Expert 0.285). New rule (Claude): zap does nothing to the Jelly Drifter and a Tesla never aims or chains to it, in the game and the Lab. Winning plans on the sketched roads 87, 73, 43, 30 (Siren Reef 86, 74, 37, 36); rule 3 on Hard passes (no Fog 43 to 31). Tests: 6 of 6, browser 14 of 14 at both sizes, edit files fit after the map prompt.
 - Dec 13 (Test 97, Sonnet): S-196 passed on Studio 8993f1e. lockRule.ts equals studio-code byte for byte, sim.ts and labTypes.ts match the patch, lint and build pass, s195.test 129 of 129, s189.test 63 of 63, browser 16 of 16 at both sizes (Mistveil Gorge Easy 0/8, Normal 0/9; Furnace Core 0/6; Lab line v3.1). No problem ranked 1 or 2 open, so the next level can start.
 - Dec 13 (Test 96 and S-196, Opus): S-195 synced (83e5000) and matches studio-code. Mr. Scott played Mistveil Gorge Easy at about half right: 63 words, 52%, every lock closed at 5 of 7. His call: length does not matter, "until they get it." S-196 (prewritten): Easy locks need 80% of the level's own window (8 of 10, 9 of 11; short windows unchanged, so Easy is never harder than Normal). Focus and comeback stay. Tests: 129 of 129, browser 16 of 16, Lab Easy moves 3 points.
 - Dec 13 (Test 95 and S-195, Opus): S-193 and S-194 passed on Studio 95f5103 (code equals studio-code byte for byte; bonus waves on all 20 levels; dead robot spots 0; the four calibration cells give the same numbers). S-195 prewritten: on Easy a lock needs 5 right in the last 7 (was 83 to 91%); Easy and Normal take most words from the open locks from the first word, leaning to the lock with recent misses, and a missed word comes back 3 words later; Hard and Expert unchanged. A reader at 6 in 10 right now closes every Easy lock in at most 60 words (median) on every level (78 to 341 today), about 8 to 13 minutes. No cutoff: a student with an open lock keeps playing. Tests: 129 of 129, browser 12 of 12 at both sizes, Hard and Expert Lab identical seed by seed.
@@ -44,7 +45,8 @@ Updated December 13, 2026 (Test 97: S-196 in and passed). Keep this to one page.
 1. **Mr. Scott, when convenient:** play Mistveil Gorge on Easy at about half right and check locks no longer close beside "Now 50%"; play Mirror Shoals Easy once (0.22) and check the bonus waves choice after a boss level win.
 2. **Mr. Scott:** tap around the five Dec 12 spots on the live site (S-191 and S-188B are in and tested).
 3. **Mr. Scott, optional:** sync the shop work (fewer than 150 files and 15 MB per sync).
-4. **Claude:** the W4-L4 World prompts on the fixed code (Opus; its map gets a ground map traced with the World batch); then the Expert rerun with the repaired robot (Fable Section 3).
+4. **Mr. Scott (W4-L4 World sitting):** bank the four W4-L4 pictures (docs/ART-LIST-W4.md, Level 4), then run S-197 and sync, then S-198 and S-199 and sync.
+4b. **Claude (stage 6, Opus):** test S-197 to S-199, trace Barnacle Wreck's tower ground, set final health on the traced roads and ground (one Build C prompt); then the Expert rerun with the repaired robot (Fable Section 3).
 5. **Mr. Scott, later:** at the Barnacle Wreck play check, try the Golem trap on Expert.
 6. **Mr. Scott, optional, spare AI Studio time:** bank the Siren Reef repaint (docs/ART-LIST-W4.md, W4-L3-A2), run S-185, sync. (Its ground map would need retracing; tell Claude before running it.)
 7. **Mr. Scott, when convenient:** on the learning card page re-check boxes that say "Re-recorded since you marked it"; listen to the Saltglass Shore section of the listening page; send the Spanish teacher the Spanish review link. Also on the to-do: the music prompt.

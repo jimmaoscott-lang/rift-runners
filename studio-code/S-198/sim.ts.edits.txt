@@ -1,0 +1,172 @@
+EDITS FOR src/balance/sim.ts  (8 edits)
+Written and tested by Claude on Studio commit 8993f1e. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 8 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 8 (near line 18) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  isHealer,
+  getLevelWaves,
+  laserCannotHurt,
+  HERO_POWER_ORDER,
+  HERO_POWERS,
+  HeroPowerId,
+----- REPLACE it with this exact text -----
+  isHealer,
+  getLevelWaves,
+  laserCannotHurt,
+  zapCannotHurt,
+  HERO_POWER_ORDER,
+  HERO_POWERS,
+  HeroPowerId,
+----- END EDIT -----
+
+===== EDIT 2 of 8 (near line 98; inside: export const DEFENDER_FIELD_LIMITS: Partial<Record<DefenderType, number>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  golem: 2,
+  spike: 2,
+  rail: 3,
+};
+
+export type TargetPriority = 'first' | 'last' | 'strong';
+----- REPLACE it with this exact text -----
+  golem: 2,
+  spike: 2,
+  rail: 3,
+  // S-198: Poison Fog, at most 2 (the game reads this list too).
+  fog: 2,
+};
+
+export type TargetPriority = 'first' | 'last' | 'strong';
+----- END EDIT -----
+
+===== EDIT 3 of 8 (near line 1877; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const armorActive = effectiveArmor > 0;
+    let dType: SimDamageType = opts?.damageType || 'physical';
+    if (ownerCfg?.damageType && dType !== 'true') dType = ownerCfg.damageType;
+    if (
+      this.powerPlanRules &&
+      cfg.phase &&
+----- REPLACE it with this exact text -----
+    const armorActive = effectiveArmor > 0;
+    let dType: SimDamageType = opts?.damageType || 'physical';
+    if (ownerCfg?.damageType && dType !== 'true') dType = ownerCfg.damageType;
+    // S-198: zap does nothing to a Jelly Drifter (zapCannotHurt), as in the game.
+    if (dType === 'electric' && zapCannotHurt(cfg)) return;
+    if (
+      this.powerPlanRules &&
+      cfg.phase &&
+----- END EDIT -----
+
+===== EDIT 4 of 8 (near line 2601; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  cr.alive &&
+                  this.canTarget(cr) &&
+                  cr.id === def.beamTargetId &&
+                  !(isLaser && laserCannotHurt(cr.cfg)) &&
+                  within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+              );
+              if (existing) target = existing;
+----- REPLACE it with this exact text -----
+                  cr.alive &&
+                  this.canTarget(cr) &&
+                  cr.id === def.beamTargetId &&
+                  !(isLaser ? laserCannotHurt(cr.cfg) : zapCannotHurt(cr.cfg)) &&
+                  within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+              );
+              if (existing) target = existing;
+----- END EDIT -----
+
+===== EDIT 5 of 8 (near line 2612; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  (cr) =>
+                    cr.alive &&
+                    this.canTarget(cr) &&
+                    !(isLaser && laserCannotHurt(cr.cfg)) &&
+                    within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+                ),
+                def.targetMode
+----- REPLACE it with this exact text -----
+                  (cr) =>
+                    cr.alive &&
+                    this.canTarget(cr) &&
+                    !(isLaser ? laserCannotHurt(cr.cfg) : zapCannotHurt(cr.cfg)) &&
+                    within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+                ),
+                def.targetMode
+----- END EDIT -----
+
+===== EDIT 6 of 8 (near line 2641; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              def.beamStacks = 0;
+            }
+          } else {
+            const inRange = this.sortTargetsByPriority(
+              this.creatures.filter(
+                (cr) =>
+                  cr.alive &&
+                  this.canTarget(cr) &&
+                  within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+              ),
+              def.targetMode
+----- REPLACE it with this exact text -----
+              def.beamStacks = 0;
+            }
+          } else {
+            // S-198: the chain never aims or jumps at a creature zap cannot hurt (the Jelly Drifter), as in the game.
+            const inRange = this.sortTargetsByPriority(
+              this.creatures.filter(
+                (cr) =>
+                  cr.alive &&
+                  this.canTarget(cr) &&
+                  !zapCannotHurt(cr.cfg) &&
+                  within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+              ),
+              def.targetMode
+----- END EDIT -----
+
+===== EDIT 7 of 8 (near line 2665; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                let nextTarget: CreatureRuntime | null = null;
+                let bestDist = chainRangePx;
+                for (const cand of this.creatures) {
+                  if (!cand.alive || struckIds.has(cand.id) || !this.canTarget(cand)) continue;
+                  const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                  if (d <= bestDist) {
+                    bestDist = d;
+----- REPLACE it with this exact text -----
+                let nextTarget: CreatureRuntime | null = null;
+                let bestDist = chainRangePx;
+                for (const cand of this.creatures) {
+                  if (!cand.alive || struckIds.has(cand.id) || !this.canTarget(cand) || zapCannotHurt(cand.cfg)) continue;
+                  const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                  if (d <= bestDist) {
+                    bestDist = d;
+----- END EDIT -----
+
+===== EDIT 8 of 8 (near line 2761; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        for (const cr of this.creatures) {
+          if (!cr.alive || this.isCreatureFlying(cr)) continue;
+          if (within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)) {
+            this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+              damageType: 'physical',
+              isDot: true,
+            });
+            if (st.slow) {
+              const resist = cr.cfg.slowResist || 0;
+----- REPLACE it with this exact text -----
+        for (const cr of this.creatures) {
+          if (!cr.alive || this.isCreatureFlying(cr)) continue;
+          if (within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)) {
+            // S-198: a Poison Fog (acid) also takes armor off for armorShred seconds after the creature leaves it.
+            this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+              damageType: 'physical',
+              isDot: true,
+              armorShred: st.armorShred,
+            });
+            if (st.slow) {
+              const resist = cr.cfg.slowResist || 0;
+----- END EDIT -----

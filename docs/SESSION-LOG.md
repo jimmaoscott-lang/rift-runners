@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: W4-L4 World prompts (S-197 to S-199)
+
+Opus. Studio read at 8993f1e; Studio repo only read.
+- Read the Studio BUILD.md decisions; no open problem ranked 1 or 2 (Test 97). The four W4-L4 pictures are not banked yet; S-197 needs them.
+- S-197 written (AI Studio's map trace, no prewritten code): wire the painting, trace both roads, outlines for the cave, wreck, bell rock and the sea on the top and right edges; remove the Siren Reef map and ground stand-ins. Claude traces the tower ground at stage 6.
+- S-198 prewritten (studio-code/S-198): Poison Fog (trail tower, acid, no regrowth, armor off 3 s, at most 2, damage x0.7), Barnacle Brute, Jelly Drifter, Intel and Spanish, Lab lists, a yellow-green cloud with bubbles drawn in code.
+- Decided (Claude): zap does nothing to the Jelly Drifter in both the game and the Lab (`zapCannotHurt`): a Tesla never aims or chains to it. The Lab used to let it take 22%. The Lab's Fog now keeps armor off for the Fog's armor time after a creature leaves, as the card says (it was 1 s).
+- S-199 prewritten (studio-code/S-199): the brief's waves; draft health Easy 0.16, Normal 0.25 (was 0.21 in the brief: 79% of plans won, Siren Reef 74%), Hard 0.28, Expert 0.285, from winning plans on the sketched roads. Rule 3 on Hard passes (no Fog 43 to 31; no Flamethrower, Mortar or Tesla under 5 points).
+- Tests on a scratch copy (S-198, a mock of S-197 on the sketched roads, S-199): lint and build; s198_199.test.ts 6 of 6; s198_barnacle.py 14 of 14 at 1366 x 768 and 1093 x 614; S-198's edit files applied after the mock S-197 equal the tested files byte for byte.
+- tools/difficulty/score.mts takes `EXCLUDE=` for rule 3.
+
+---
+
 ## December 13, 2026: Test 97 (S-196)
 
 Sonnet. Studio read at 8993f1e; Studio repo only read.
