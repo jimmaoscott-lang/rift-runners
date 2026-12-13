@@ -222,7 +222,7 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 - **Map:** Stand-in: The Furnace Core (w2-l5)
 - **Locks:** ea, ow (snow and cow), oo (moon and book)
 - **Rune share 0.30.** At least 49 reads: needs 49 real words and 21 runes. Pool: 69 real words, 23 runes.
-- All vowel teams mixed. The locks are the three teams with two sounds.
+- All vowel teams mixed. The locks are the three teams with two sounds. The ea lock counts both ea sounds: the six head words (review in the table) count toward it, as both ow sounds count toward the ow lock and both oo sounds toward the oo lock.
 
 | Pattern | Real words |
 |---|---|
@@ -242,7 +242,7 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 | review: ou | cloud, sound, shout, south |
 | review: ue | true, blue |
 
-Runes: ee: cheel, sleen, leem, dreesh; ai: taist, snaif, smaid; oa: poaf, sloam, droash, joat, stoap, floam; oi: shoid, croist, floik, sloik, proist, smoil; igh: vight, snigh; ou: smouch; aw: spawk
+Runes: oo (moon sound): ploon, sloof, throom, spoom, gloof; ee: cheel, sleen, leem, dreesh; ai: taist, snaif, smaid; oa: poaf, sloam, droash, joat; oi: shoid, croist, floik; igh: vight, snigh; ou: smouch; aw: spawk (brief, Dec 13: five review runes swapped for oo runes; no ea or ow runes, see `docs/BRIEF-W4-L5.md` section 9)
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 

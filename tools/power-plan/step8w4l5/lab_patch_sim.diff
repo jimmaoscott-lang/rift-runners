@@ -1,0 +1,49 @@
+--- /home/claude/tests/sim.orig.ts	2026-12-13 03:51:43.861987932 +0000
++++ /home/claude/tests/scratch/src/balance/sim.ts	2026-12-13 03:51:43.905574429 +0000
+@@ -956,6 +956,13 @@
+       return { x: px, y: py, s: nearest.s, valid: true, kind: 'trail' };
+     }
+ 
++    {
++      // W4-L5 brief (Lab only): Net Boat only on deep water (level.waterPolys); no other tower on deep water.
++      const wp: any[] = (this.level as any).waterPolys || [];
++      const inWater = wp.some((poly: any) => this.isInsideNoBuildPoly(wx, wy, poly.points, 0));
++      if ((cfg as any).waterOnly && !inWater) return { x: wx, y: wy, s: 0, valid: false, reason: 'Boats go on deep water', kind: 'tower' };
++      if (!(cfg as any).waterOnly && inWater) return { x: wx, y: wy, s: 0, valid: false, reason: 'Deep water', kind: 'tower' };
++    }
+     const u = wx / MAP_W;
+     const v = wy / MAP_H;
+     if (u < 0.045 || u > 0.945 || v < 0.095 || v > 0.905) {
+@@ -2315,6 +2322,15 @@
+             this.spawnCreature('frostwitch', FROSTFANG_RULES.callHp, Math.max(0.01, cr.s - 0.02), k === 0 ? -18 : 18);
+           }
+         }
++      } else if (cr.type === 'leviathan') {
++        // W4-L5 brief (Lab only): Deep Call. Under each share in LEV.callAt it calls LEV.callCount Eel Strikes beside it.
++        const LEV: any = (globalThis as any).__LEV || { callAt: [0.66, 0.33], callCount: 3, callHp: 1, callType: 'eelstrike' };
++        const frac = cr.hp / Math.max(1, cr.maxHp);
++        const k = cr.summonsUsed / Math.max(1, LEV.callCount);
++        if (LEV.callCount > 0 && k < LEV.callAt.length && frac < LEV.callAt[k]) {
++          cr.summonsUsed += LEV.callCount;
++          for (let j = 0; j < LEV.callCount; j++) this.spawnCreature(LEV.callType, LEV.callHp, Math.max(0.01, cr.s - 0.02), (j - 1) * 18);
++        }
+       } else if (cr.type === 'ironwarden') {
+         // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
+         cr.abilityCd -= dt;
+@@ -2767,6 +2783,7 @@
+         const rangePx = (st.radius || st.range || 2.2) * RANGE_UNIT_PX;
+         for (const cr of this.creatures) {
+           if (!cr.alive || this.isCreatureFlying(cr)) continue;
++          if (def.type === 'spike' && (cr.cfg as any).leapsTraps) continue; // W4-L5 brief: Eel Strike leaps Spike Pits
+           if (within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)) {
+             // S-198: a Poison Fog (acid) also takes armor off for armorShred seconds after the creature leaves it.
+             this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+@@ -2871,7 +2888,7 @@
+         const holdCap = st.hold || 2;
+         if (def.holding.length < holdCap) {
+           for (const cr of this.creatures) {
+-            if (!cr.alive || cr.heldBy || this.isCreatureFlying(cr) || def.holding.length >= holdCap) {
++            if (!cr.alive || cr.heldBy || this.isCreatureFlying(cr) || (cr.cfg as any).leapsTraps || (cr.cfg as any).noHold || def.holding.length >= holdCap) {
+               continue;
+             }
+             if (within(cr.x - def.pad.x, cr.y - def.pad.y, 68)) {

@@ -1,0 +1,114 @@
+--- /home/claude/tests/studio/src/balance/bot.ts	2026-12-13 01:33:26.374884855 +0000
++++ /home/claude/tests/scratch/src/balance/bot.ts	2026-12-13 04:00:58.224939051 +0000
+@@ -433,6 +433,15 @@
+   if (u < 0.045 || u > 0.945 || v < 0.095 || v > 0.905) {
+     return { valid: false, x: wx, y: wy, pathS: nearest.s };
+   }
++  // W4-L5 brief (Lab only): no ordinary tower on deep water (level.waterPolys).
++  for (const poly of ((level as any).waterPolys || [])) {
++    const pts = poly.points; let inside = false;
++    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
++      const xi = pts[i][0] * MAP_W, yi = pts[i][1] * MAP_H, xj = pts[j][0] * MAP_W, yj = pts[j][1] * MAP_H;
++      if ((yi > wy) !== (yj > wy) && wx < ((xj - xi) * (wy - yi)) / (yj - yi) + xi) inside = !inside;
++    }
++    if (inside) return { valid: false, x: wx, y: wy, pathS: nearest.s };
++  }
+   if ((u < 0.36 && v > 0.79) || (u < 0.24 && v < 0.12)) {
+     return { valid: false, x: wx, y: wy, pathS: nearest.s };
+   }
+@@ -1469,6 +1478,13 @@
+   const topAnchorCutoff = Math.max(1, Math.ceil(allSpotsSorted.length * 0.4));
+   const anchor1 = allSpotsSorted[Math.floor(rng() * topAnchorCutoff)] || allSpotsSorted[0];
+   let anchor2: PlacementSpot | null = null;
++  // W4-L5 brief (Lab only): on roads that never meet (level.separateRoads) the kill box always has a second
++  // anchor on the far side (more than 500 px away) and towers split between the two (below).
++  const sepRoads = Boolean((level as any).separateRoads);
++  if (useKillbox && sepRoads && allSpotsSorted.length > 4) {
++    const far = allSpotsSorted.filter((s) => Math.hypot(s.x - anchor1.x, s.y - anchor1.y) > 500);
++    if (far.length > 0) anchor2 = pick(rng, far.slice(0, Math.max(1, Math.ceil(far.length * 0.25))));
++  } else
+   if (useKillbox && rng() < 0.38 && allSpotsSorted.length > 4) {
+     const farCandidates = allSpotsSorted
+       .slice(0, Math.max(4, Math.ceil(allSpotsSorted.length * 0.7)))
+@@ -1487,7 +1503,7 @@
+     if (pool.length === 0) return null;
+ 
+     if (useKillbox && anchor1) {
+-      const targetAnchor = anchor2 && rng() < 0.3 ? anchor2 : anchor1;
++      const targetAnchor = anchor2 && rng() < (sepRoads ? 0.5 : 0.3) ? anchor2 : anchor1;
+       const byNear = [...pool].sort((a, b) => {
+         const da = Math.hypot(a.x - targetAnchor.x, a.y - targetAnchor.y) - a.coverage * 2.4;
+         const db = Math.hypot(b.x - targetAnchor.x, b.y - targetAnchor.y) - b.coverage * 2.4;
+@@ -1575,7 +1591,9 @@
+     // 1b. Camo answer (S-136): own a detecting defender (Sentinel Lens) before a camo wave
+     if (waveHasCamo(threat)) {
+       const detectors = detectorTypes(level);
+-      if (detectors.length > 0 && !ownedByWave().some((g) => Boolean(getDef(g.type)?.detects))) {
++      // W4-L5 brief (Lab only): roads that never meet need one detector per road (level.separateRoads).
++      const needDet = (level as any).separateRoads ? 1 + ((level as any).extraPathsUv?.length || 0) : 1;
++      for (let k = ownedByWave().filter((g) => Boolean(getDef(g.type)?.detects)).length; detectors.length > 0 && k < needDet; k++) {
+         addTower(pick(rng, detectors), w);
+       }
+     }
+@@ -1866,6 +1884,13 @@
+   const topAnchorCutoff = Math.max(1, Math.ceil(allSpotsSorted.length * 0.45));
+   const anchor1 = allSpotsSorted[Math.floor(rng() * topAnchorCutoff)] || allSpotsSorted[0];
+   let anchor2: PlacementSpot | null = null;
++  // W4-L5 brief (Lab only): on roads that never meet (level.separateRoads) the kill box always has a second
++  // anchor on the far side (more than 500 px away) and towers split between the two (below).
++  const sepRoads = Boolean((level as any).separateRoads);
++  if (useKillbox && sepRoads && allSpotsSorted.length > 4) {
++    const far = allSpotsSorted.filter((s) => Math.hypot(s.x - anchor1.x, s.y - anchor1.y) > 500);
++    if (far.length > 0) anchor2 = pick(rng, far.slice(0, Math.max(1, Math.ceil(far.length * 0.25))));
++  } else
+   if (useKillbox && rng() < 0.42 && allSpotsSorted.length > 4) {
+     const farCandidates = allSpotsSorted
+       .slice(0, Math.max(4, Math.ceil(allSpotsSorted.length * 0.75)))
+@@ -1893,7 +1918,7 @@
+     if (pool.length === 0) return null;
+ 
+     if (useKillbox && anchor1) {
+-      const targetAnchor = anchor2 && rng() < 0.3 ? anchor2 : anchor1;
++      const targetAnchor = anchor2 && rng() < (sepRoads ? 0.5 : 0.3) ? anchor2 : anchor1;
+       const byNear = [...pool].sort((a, b) => {
+         const da = Math.hypot(a.x - targetAnchor.x, a.y - targetAnchor.y) - a.coverage * 2.4;
+         const db = Math.hypot(b.x - targetAnchor.x, b.y - targetAnchor.y) - b.coverage * 2.4;
+@@ -2361,7 +2386,9 @@
+     // 1b. Camo answer (S-136): own a detecting defender (Sentinel Lens) before a camo wave
+     if (waveHasCamo(threat)) {
+       const detectors = detectorTypes(level);
+-      if (detectors.length > 0 && !ownedByWave().some((g) => Boolean(getDef(g.type)?.detects))) {
++      // W4-L5 brief (Lab only): roads that never meet need one detector per road (level.separateRoads).
++      const needDet = (level as any).separateRoads ? 1 + ((level as any).extraPathsUv?.length || 0) : 1;
++      for (let k = ownedByWave().filter((g) => Boolean(getDef(g.type)?.detects)).length; detectors.length > 0 && k < needDet; k++) {
+         addTower(pick(rng, detectors), w);
+       }
+     }
+@@ -2972,6 +2999,27 @@
+     origin: 'random' | 'refined' | 'opening',
+     saveHeroPowers = false
+   ): { genes: InternalTowerGene[]; saveHeroPowers: boolean; evalPlan: EvaluatedPlan } => {
++    // W4-L5 brief (Lab only, env LAB_LENS_FIX): a student who reads the Intel card puts the Sentinel Lens among the
++    // towers that can hit fliers. Each Lens moves to the free tower spot nearest the middle of the air towers on its
++    // side of the map (left or right half on a separate-roads map; all of them otherwise).
++    if ((globalThis as any).__LENS_FIX && freePlacement) {
++      const sep = Boolean((level as any).separateRoads);
++      const lensIdx = genes.map((g, i) => (getDef(g.type)?.detects ? i : -1)).filter((i) => i >= 0);
++      for (const li of lensIdx) {
++        const me = genes[li];
++        const side = me.spot.x < MAP_W / 2;
++        const air = genes.filter((g, i) => i !== li && !getDef(g.type)?.detects && getDef(g.type)?.kind === 'tower' && canTowerDamageAir(g.type) && (!sep || (g.spot.x < MAP_W / 2) === side));
++        if (air.length === 0) continue;
++        const cx = air.reduce((a, g) => a + g.spot.x, 0) / air.length, cy = air.reduce((a, g) => a + g.spot.y, 0) / air.length;
++        let best: PlacementSpot | null = null, bd = Infinity;
++        for (const sp of towerSpots) {
++          if (!canPlaceAtSpot(sp, genes, li)) continue;
++          const d = Math.hypot(sp.x - cx, sp.y - cy);
++          if (d < bd) { bd = d; best = sp; }
++        }
++        if (best) genes[li] = { ...me, spot: best };
++      }
++    }
+     const plan = genesToTowerPlan(genes, freePlacement, isMrScott);
+     const result = runSimWithSeed(plan, primarySimSeed, saveHeroPowers);
+     const score = scorePlan(result);

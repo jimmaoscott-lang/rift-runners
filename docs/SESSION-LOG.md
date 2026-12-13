@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: W4-L5 brief (stage 1)
+
+Opus. Studio read at 7722e98; Studio repo only read.
+- Found W4-L5 is the World 4 boss level in the locked Power Plan (The Leviathan Deep). The Dec 12 Eel Strike (W4-L5) and Net Boat (W4-L6) counted from the old seven-level table; both land in W4-L5 (note in docs/ARSENAL.md).
+- Map: 72 sketches of roads that never meet; chosen west and east zigzags to a central Anchor with two deep bays (coverage 0.71). docs/W4-L5-map-sketch.png.
+- Lab on a scratch copy (tools/power-plan/step8w4l5/): eel leap, Leviathan Deep Call, deep water for the Net Boat, and robot changes for separate roads (split kill box, one Lens per road, Lens near air towers). Without them the robot lost every plan.
+- Changes from the plan: Leviathan 3,200 to 1,600 (no plan won at 3,200); Pirate Wraiths halved and east road only. Draft health Easy 0.06, Normal 0.10, Hard 0.09, Expert 0.11. Rule 3 passes. Golem trap 0 of 8 on Expert on this map.
+- Reading: ea lock counts the head words; five review runes became oo runes (ploon, sloof, throom, spoom, gloof); 0 flags. Orders (12) and the World 4 Seal written (docs/W4-L5-ORDERS-AND-SEAL.md), 0 flags, 8 new clips.
+- Mr. Scott's Barnacle Wreck Expert win with no Golem (Anchor 2 of 20) logged in Test 99.
+
+---
+
 ## December 13, 2026: Test 99, S-200 and W4-L4 closed
 
 Sonnet. Studio read at 7722e98; Studio repo only read.

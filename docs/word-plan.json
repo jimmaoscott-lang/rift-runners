@@ -9776,7 +9776,7 @@
    ],
    "teaches": [],
    "runeShare": 0.3,
-   "note": "All vowel teams mixed. The locks are the three teams with two sounds.",
+   "note": "All vowel teams mixed. The locks are the three teams with two sounds. Brief (Dec 13): the ea lock counts both ea sounds (head words stay review in this plan and carry lock ea: the game counts them toward the ea lock); five review runes swapped for oo runes (moon sound) so the oo lock has runes; there are no ea or ow runes.",
    "need": {
     "reads": 49,
     "real": 49,
@@ -9886,7 +9886,6 @@
     {
      "w": "head",
      "kind": "real",
-     "review": true,
      "pattern": "ea_short",
      "keys": [
       "ea_short"
@@ -9897,12 +9896,13 @@
       "d"
      ],
      "targetTileIdx": 1,
-     "vowelSound": "ea_short"
+     "vowelSound": "ea_short",
+     "lock": "ea",
+     "review": true
     },
     {
      "w": "breath",
      "kind": "real",
-     "review": true,
      "pattern": "ea_short",
      "keys": [
       "blend2",
@@ -9915,12 +9915,13 @@
       "th"
      ],
      "targetTileIdx": 1,
-     "vowelSound": "ea_short"
+     "vowelSound": "ea_short",
+     "lock": "ea",
+     "review": true
     },
     {
      "w": "dread",
      "kind": "real",
-     "review": true,
      "pattern": "ea_short",
      "keys": [
       "blend2",
@@ -9932,12 +9933,13 @@
       "d"
      ],
      "targetTileIdx": 1,
-     "vowelSound": "ea_short"
+     "vowelSound": "ea_short",
+     "lock": "ea",
+     "review": true
     },
     {
      "w": "threat",
      "kind": "real",
-     "review": true,
      "pattern": "ea_short",
      "keys": [
       "blend3",
@@ -9949,12 +9951,13 @@
       "t"
      ],
      "targetTileIdx": 1,
-     "vowelSound": "ea_short"
+     "vowelSound": "ea_short",
+     "lock": "ea",
+     "review": true
     },
     {
      "w": "spread",
      "kind": "real",
-     "review": true,
      "pattern": "ea_short",
      "keys": [
       "blend3",
@@ -9966,12 +9969,13 @@
       "d"
      ],
      "targetTileIdx": 1,
-     "vowelSound": "ea_short"
+     "vowelSound": "ea_short",
+     "lock": "ea",
+     "review": true
     },
     {
      "w": "wealth",
      "kind": "real",
-     "review": true,
      "pattern": "ea_short",
      "keys": [
       "blendF",
@@ -9984,7 +9988,9 @@
       "lth"
      ],
      "targetTileIdx": 1,
-     "vowelSound": "ea_short"
+     "vowelSound": "ea_short",
+     "lock": "ea",
+     "review": true
     },
     {
      "w": "glow",
@@ -10983,22 +10989,6 @@
      "review": true
     },
     {
-     "w": "sloik",
-     "kind": "rune",
-     "pattern": "oi",
-     "keys": [
-      "blend2",
-      "oi"
-     ],
-     "tiles": [
-      "sl",
-      "oi",
-      "k"
-     ],
-     "targetTileIdx": 1,
-     "review": true
-    },
-    {
      "w": "smaid",
      "kind": "rune",
      "pattern": "ai",
@@ -11010,39 +11000,6 @@
       "sm",
       "ai",
       "d"
-     ],
-     "targetTileIdx": 1,
-     "review": true
-    },
-    {
-     "w": "proist",
-     "kind": "rune",
-     "pattern": "oi",
-     "keys": [
-      "blend2",
-      "oi",
-      "st"
-     ],
-     "tiles": [
-      "pr",
-      "oi",
-      "st"
-     ],
-     "targetTileIdx": 1,
-     "review": true
-    },
-    {
-     "w": "smoil",
-     "kind": "rune",
-     "pattern": "oi",
-     "keys": [
-      "blend2",
-      "oi"
-     ],
-     "tiles": [
-      "sm",
-      "oi",
-      "l"
      ],
      "targetTileIdx": 1,
      "review": true
@@ -11144,22 +11101,6 @@
      "review": true
     },
     {
-     "w": "stoap",
-     "kind": "rune",
-     "pattern": "oa",
-     "keys": [
-      "oa",
-      "st"
-     ],
-     "tiles": [
-      "st",
-      "oa",
-      "p"
-     ],
-     "targetTileIdx": 1,
-     "review": true
-    },
-    {
      "w": "snigh",
      "kind": "rune",
      "pattern": "igh",
@@ -11170,22 +11111,6 @@
      "tiles": [
       "sn",
       "igh"
-     ],
-     "targetTileIdx": 1,
-     "review": true
-    },
-    {
-     "w": "floam",
-     "kind": "rune",
-     "pattern": "oa",
-     "keys": [
-      "blend2",
-      "oa"
-     ],
-     "tiles": [
-      "fl",
-      "oa",
-      "m"
      ],
      "targetTileIdx": 1,
      "review": true
@@ -11206,6 +11131,81 @@
      ],
      "targetTileIdx": 1,
      "review": true
+    },
+    {
+     "w": "ploon",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "blend2",
+      "oo"
+     ],
+     "tiles": [
+      "pl",
+      "oo",
+      "n"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "sloof",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "blend2",
+      "oo"
+     ],
+     "tiles": [
+      "sl",
+      "oo",
+      "f"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "throom",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "blend3",
+      "oo"
+     ],
+     "tiles": [
+      "thr",
+      "oo",
+      "m"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "spoom",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "oo",
+      "sp"
+     ],
+     "tiles": [
+      "sp",
+      "oo",
+      "m"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "gloof",
+     "kind": "rune",
+     "pattern": "oo",
+     "keys": [
+      "blend2",
+      "oo"
+     ],
+     "tiles": [
+      "gl",
+      "oo",
+      "f"
+     ],
+     "targetTileIdx": 1
     }
    ],
    "swapSets": [

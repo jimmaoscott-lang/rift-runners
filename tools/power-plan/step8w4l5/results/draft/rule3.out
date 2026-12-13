@@ -1,0 +1,5 @@
+no-fog {"levelId":"w4-l5","diff":"hard","h":0.095,"seeds":8,"win":46,"rnd":11,"best":[100,96],"winBySeed":[58,31,49,52,46,52,35,49]}
+no-flame {"levelId":"w4-l5","diff":"hard","h":0.095,"seeds":8,"win":48,"rnd":14,"best":[100,93],"winBySeed":[60,37,50,49,46,54,37,52]}
+no-laser {"levelId":"w4-l5","diff":"hard","h":0.095,"seeds":8,"win":46,"rnd":9,"best":[100,93],"winBySeed":[53,39,51,48,46,48,36,44]}
+no-tesla {"levelId":"w4-l5","diff":"hard","h":0.095,"seeds":8,"win":44,"rnd":8,"best":[100,97],"winBySeed":[51,34,47,49,40,50,33,47]}
+no-mortar {"levelId":"w4-l5","diff":"hard","h":0.095,"seeds":8,"win":47,"rnd":10,"best":[93,88],"winBySeed":[54,36,52,49,42,52,39,49]}

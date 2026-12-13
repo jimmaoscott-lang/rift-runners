@@ -25,6 +25,8 @@ One Studio commit on top of d56f7c4: 7722e98 (S-200). Lint and build pass. **S-2
 
 **By hand (Mr. Scott):** 10 words on the mic on Barnacle Wreck; tell Claude if the fog cloud reads clearly.
 
+**Added Dec 13 (Mr. Scott's Expert play):** won Barnacle Wreck on Expert with no Golem, Anchor 2 of 20 (the build bar's tower totals are kills across all his games). A close win with no Golem is the Expert feel we want, so Expert stays at 0.30 and the Golem trap stays the only thing that made it easy. The W4-L5 brief answers the trap with the map (roads that never meet).
+
 ---
 
 ## Test 98: W4-L4 World sitting synced (S-197 to S-199); Barnacle Wreck ground traced; S-200 written (Studio d56f7c4, December 13, 2026)

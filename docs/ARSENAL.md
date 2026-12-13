@@ -228,6 +228,8 @@ Nothing here touches W4-L4 Barnacle Wreck or any closed level. Each idea goes in
 4. **Radiation beam:** replaces the Nanite Hive at W7-L3 with the same job (damage that keeps working). Creatures it hits keep losing health after they pass the tower. The Lab must count that lingering damage, since fix D ties damage to time in reach. Its reward path replaces Nanite Cloud (W8-L1); the brief names both.
 5. **Anchor-healing tower: dropped** (Mr. Scott, Dec 12). Too much balance risk for the time.
 
+**Numbering note (Claude, Dec 13, W4-L5 brief):** the locked Power Plan has five World 4 levels, and W4-L5 is the boss level (The Leviathan Deep, with the Net Launcher). Items 2 and 3 above counted from the old seven-level table, so both land in W4-L5: the Net Boat is its tower and the Eel Strike joins its creatures. Details: `docs/BRIEF-W4-L5.md`.
+
 Estimated cost (Claude, Dec 12): about 2 hours of Mr. Scott's time across Worlds 4 to 7, plus up to one fix prompt per new mechanic.
 
 ### Ideas waiting for a slot
