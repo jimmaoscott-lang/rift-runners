@@ -64,6 +64,8 @@ Five misses in 100 words cost his plan about 0.03 to 0.04 of health (fewer cryst
 
 **Mr. Scott's plays, same day (dials Normal 200 = 0.14, Expert 174 = 0.20; S-208 to S-211 not synced):** Expert, his own builds, about 81% reading: lost three times (Rail and Tesla: Jellies leaked, Tesla cannot zap them; Rail and Mortar: Jellies, Gulls and Wraiths leaked, no anti-air; Harpoons: Brutes leaked). Normal at 0.14, 71% reading, 112 words: won, Anchor 18 going into the bonus rounds, 1 Eel Strike through. Normal at double today's health is still easy for a strong planner.
 
+**Decision and prompt (same day):** Mr. Scott approved Normal 0.16, Hard 0.14, Expert 0.18, and the Lab reads Expert at 95%. Written as S-212 (studio-code/S-212; numbers in its README). At the new health, Lab: his saved plan Normal 8/8 (20), Hard 8/8 (18), Expert 3/8 (3.0); careless plan Normal 8/8 (20), Hard 4/8 (10), Expert 0/8. Robot: Normal 54% winning plans (random 20%), Hard 39%, Expert 3% (floor alarm only now). The ranked 2 problem closes when S-212 is synced and tested.
+
 **Not checked:** Normal and Hard in the real engine (the engine script has no reading-accuracy model); the real mic, sound and feel; the Net Boat (no helper used it).
 
 **Cost:** four Opus helpers, about 610,000 helper tokens together plus the main session; about 12 minutes of helper time running side by side, then about 15 minutes of engine runs. The Lab runs are nearly free (a second per ladder). **Worth doing on boss levels and whenever an Expert number is in doubt.** On regular levels two helpers are enough: one strong style the brief expects to be best, and the careless student (the one that tells us most about Normal and Hard). Sonnet should be able to run the helpers.

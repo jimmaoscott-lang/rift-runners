@@ -1,0 +1,16 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit 46316dc with S-208 to S-211 applied. Apply the edits in order. Each one
+says: find this text (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype
+from memory and do not reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits
+to the file after S-211 gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 8602) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// S-208: Expert 0.20 from Mr. Scott's dial tests (Dec 13): won at 174% with the Anchor at 9 of 20.
+W4_LEVEL5.balance = { easy: 0.06, normal: 0.07, hard: 0.095, expert: 0.2 };
+----- REPLACE it with this exact text -----
+// S-208: Expert 0.20 from Mr. Scott's dial tests (Dec 13): won at 174% with the Anchor at 9 of 20.
+// S-212 (Mr. Scott, Dec 13): Normal 0.16, Hard 0.14, Expert 0.18 after the smart-plan trial. Expert is judged with a
+// 95% reader. Easy stays 0.06.
+W4_LEVEL5.balance = { easy: 0.06, normal: 0.16, hard: 0.14, expert: 0.18 };
+----- END -----

@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: S-212, W4-L5 final health and Lab Expert at 95% (Opus)
+
+- Mr. Scott approved W4-L5 health Normal 0.16, Hard 0.14, Expert 0.18, and the Lab reads Expert at 95%. Studio still at 46316dc (S-208 to S-211 not synced), so S-212 runs after S-211 in the same batch and the sync moves to S-212.
+- Prewrote S-212 (studio-code/S-212): the W4_LEVEL5.balance line; labTypes.ts Expert target 0.95 and top Lab column 0.95 (Expert cells keep index 3 and their seeds), robot v3.2. The old W1-L1 grade targets (measured at 100%) left alone.
+- Tests on 46316dc plus S-208 to S-212: lint and build; chain from a clean 46316dc equals the tested files; s212.test.mts 9 of 9; new tools/studio-tests/w4l5/s212_play.py 16 of 16 at 1366 x 768 and 1093 x 614 (health read in the real engine, Leviathan 129 Normal and 288 Expert, Lab shows v3.2).
+- Lab at the new health: trial plans and robot numbers in the S-212 README. W4-L4 Expert robot 36% to 34% with the 95% reader. Golden sets read the Lab target, so Expert lines move after the sync; re-save.
+- Studio repo only read.
+
+---
+
 ## December 13, 2026: smart-plan trial W4-L5, four helpers (Opus)
 
 - Ran docs/SMART-PLANS-W4-L5.md. Studio 46316dc plus S-208 to S-211 on a scratch copy (not synced yet); lint and build pass. Helpers worked on a copy with the saved plan removed, so none saw Mr. Scott's plan or each other's.

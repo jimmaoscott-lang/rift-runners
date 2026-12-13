@@ -23,9 +23,9 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## W4-L5 Expert batch: S-208, S-209, S-210, S-211 (run in this order, sync once after S-211)
+## W4-L5 balance batch: S-208, S-209, S-210, S-211, S-212 (run in this order, sync once after S-212)
 
-From Fable's answer and Mr. Scott's dial tests (docs/fable-w4l5-expert/ANSWER.md, section 5). All four are prewritten and tested together on Studio 46316dc. S-208 is the only change students feel in battle; S-209 and S-210 change only the Balance Lab; S-211 fixes a number on the end screen.
+From Fable's answer and Mr. Scott's dial tests (docs/fable-w4l5-expert/ANSWER.md, section 5), then the smart-plan trial and his approved numbers (Dec 13). All five are prewritten and tested together on Studio 46316dc. S-208 and S-212 are the changes students feel in battle (S-212 sets the final W4-L5 health; it needs S-208 first); S-209 and S-210 change only the Balance Lab; S-211 fixes a number on the end screen.
 
 ---
 
@@ -33,7 +33,7 @@ From Fable's answer and Mr. Scott's dial tests (docs/fable-w4l5-expert/ANSWER.md
 
 Status: ready
 Prewritten code: yes (studio-code/S-208)
-Goes with: W4-L5 stage 7 (balance), Mr. Scott's decision Dec 13 (option A).
+Goes with: W4-L5 stage 7 (balance), Mr. Scott's decision Dec 13 (option A). S-212 later in this batch moves Expert to 0.18; run S-208 anyway (S-212's edit looks for S-208's line).
 
 PASTE INTO AI STUDIO:
 
@@ -126,7 +126,7 @@ bestKnownPlans.ts and bot.ts equal studio-code; check 21 on W4-L5 Expert prints 
 
 Status: ready
 Prewritten code: yes (studio-code/S-211)
-Goes with: Fable fix 4. Run after S-210. **Sync after this prompt** (end of the batch).
+Goes with: Fable fix 4. Run after S-210. No sync yet: S-212 comes next and ends the batch.
 
 Why: the Lens shoots the Archer's arrow, so its kills showed as "Archer Tower" and the Lens always showed 0, even on maps with no Archer.
 
@@ -146,10 +146,43 @@ Then:
 Done when (Mr. Scott checks):
 1. Lint and build pass.
 2. Play The Leviathan Deep with a Lens and no Archer Tower. The end screen shows a Sentinel Lens kill count above 0 and no Archer Tower line.
-3. Sync now (end of the batch).
 
 CLAUDE TESTS AFTER:
 CanvasBattleEngine.ts equals studio-code applied; browser play to the end screen at both sizes shows a Lens row with kills.
+
+---
+
+## S-212: The Leviathan Deep final health; the Lab reads Expert at 95%
+
+Status: ready
+Prewritten code: yes (studio-code/S-212)
+Goes with: W4-L5 stage 7 (balance), Mr. Scott's approval Dec 13 (Normal 0.16, Hard 0.14, Expert 0.18; the Lab reads Expert at 95%). Smart-plan trial ranked 2 problem. Run after S-211. **Sync after this prompt** (end of the batch).
+
+Why: the smart-plan trial found Normal 0.07 and Hard 0.095 far too easy (a careless plan lost nothing on Normal), and Mr. Scott won Normal at double health with the Anchor at 18. He decided an Expert player reads about 95% right, which costs about 0.02 to 0.04 of health, so Expert moves from 0.20 to 0.18.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-212: The Leviathan Deep (W4-L5) final health, and the Balance Lab reads Expert at 95%. Do only this task. S-208 to S-211 must already be built.
+
+Copy studio-code/S-212 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (1 edit)
+- src/balance/labTypes.ts: labTypes.ts.edits.txt (3 edits)
+Leave alone: Easy health on this level (0.06), every other level's health, the waves, words, runes, locks, speech, save data, the battle engine (src/game/), every screen.
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, add: "The Leviathan Deep (W4-L5) final health, Dec 13 (S-212): Easy 0.06, Normal 0.16, Hard 0.14, Expert 0.18. This replaces the Expert 0.20 line from S-208. Expert is judged with a 95% reader: the Balance Lab reads Expert at 95% (it was 100%), and its top column says 95%. Every level's Expert Lab score moves a little; locked health stays locked."
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-212: W4-L5 health Normal 0.16, Hard 0.14, Expert 0.18; Lab Expert reads 95%, robot v3.2 (studio-code/S-212)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The Balance Lab title line says Robot v3.2.
+3. Play The Leviathan Deep on Normal with the Builder Mode dial back at 100. It should feel a little harder than his dial-200 Normal test (that was 0.14, now 0.16): a real fight, the Anchor well above half for a good plan.
+4. Sync now (end of the batch).
+
+CLAUDE TESTS AFTER:
+level1.ts and labTypes.ts equal studio-code applied; s212.test.mts 9 of 9; s212_play.py 16 of 16 at both sizes; S-211's Lens row on the end screen; re-save golden plans (Expert lines move by design).
 
 ---
 

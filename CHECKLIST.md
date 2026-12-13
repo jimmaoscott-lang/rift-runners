@@ -265,12 +265,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] W4-L5 stage 7 Build C (Mr. Scott): ran S-207, synced (Studio 46316dc)
     - [x] Fable answer and Mr. Scott's dial tests (Dec 13, docs/fable-w4l5-expert/ANSWER.md): Expert 0.115 too easy; decision 0.20
     - [x] Claude (Dec 13): S-208 Expert 0.20, S-209 Lab Harpoon aim, S-210 his Expert win as the Lab's saved plan plus one east Lens for the robot, S-211 Lens kills on the end screen; prewritten and tested together on 46316dc
-    - [ ] Mr. Scott: run S-208, S-209, S-210, S-211, sync once after S-211; then W4-L5 stage 8 play (Normal and Expert)
-    - [ ] Claude (Sonnet): test the S-208 to S-211 sync, including the end screen Lens row in the browser
+    - [ ] Claude (Sonnet): test the S-208 to S-212 sync, including the end screen Lens row in the browser; re-save golden plans (Expert lines move by design)
     - [x] Smart-plan trial (Dec 13, Opus, docs/STUDIO-TESTS.md): two helper plans beat his Expert win (best about 10% more health); Expert 0.20 stands
-    - [ ] Mr. Scott: decide W4-L5 Normal and Hard (both far too easy in the trial); Claude then writes the health prompt
+    - [x] Mr. Scott (Dec 13): W4-L5 Normal 0.16, Hard 0.14 approved
     - [x] Mr. Scott (Dec 13): Expert is judged with a 95% reader. W4-L5 Lab at 95%: his plan reaches half the Anchor near 0.17 to 0.18 (engine estimate)
-    - [ ] Mr. Scott: W4-L5 Expert, keep 0.20 or move to 0.18; Claude then writes it with the Lab change (Expert reads 95%)
+    - [x] Mr. Scott (Dec 13): W4-L5 Expert 0.18, Lab Expert reads 95%. Claude prewrote and tested S-212 (studio-code/S-212)
+    - [ ] Mr. Scott: run S-208 to S-212 in order, sync once after S-212; then W4-L5 stage 8 play (Normal and Expert)
     - [ ] W4-L5 stage 4 listening (Mr. Scott, parked Dec 13): Changed only list of the 114 new clips, whenever he is ready
     - [ ] W4-L5 stage 6 leftovers: Golem trap and Frost-ambush checks with Lenses; robot water spots for the Net Boat (health assumes no boat)
     - [ ] Later briefs: on maps where roads join, give leaping creatures a bigger share or use a Dec 12 map type; weaken the Golem only if a joined-road trap still wins 8 of 8. Later: pond-bridge crossings, radiation beam at W7-L3. Anchor healer dropped
