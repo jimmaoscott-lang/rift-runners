@@ -1,0 +1,9 @@
+[
+ {"type":"harpoon","position":{"u":0.19,"v":0.44},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":2},{"level":3,"buyBeforeWave":4},{"spec":"b","buyBeforeWave":5}]},
+ {"type":"harpoon","position":{"u":0.81,"v":0.54},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":2},{"level":3,"buyBeforeWave":4},{"spec":"b","buyBeforeWave":5}]},
+ {"type":"harpoon","position":{"u":0.27,"v":0.48},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":2},{"level":3,"buyBeforeWave":5},{"spec":"b","buyBeforeWave":6}]},
+ {"type":"harpoon","position":{"u":0.73,"v":0.52},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":2},{"level":3,"buyBeforeWave":5},{"spec":"b","buyBeforeWave":6}]},
+ {"type":"lens","position":{"u":0.80,"v":0.40},"buyBeforeWave":1,"upgrades":[]},
+ {"type":"laser","position":{"u":0.20,"v":0.56},"buyBeforeWave":3,"upgrades":[{"level":2,"buyBeforeWave":4},{"level":3,"buyBeforeWave":6},{"spec":"b","buyBeforeWave":7}]},
+ {"type":"laser","position":{"u":0.80,"v":0.30},"buyBeforeWave":3,"upgrades":[{"level":2,"buyBeforeWave":4},{"level":3,"buyBeforeWave":6},{"spec":"b","buyBeforeWave":7}]}
+]

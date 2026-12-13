@@ -1,5 +1,7 @@
 # Smart-plan trial: The Leviathan Deep (W4-L5), Opus with helpers
 
+**Done Dec 13.** Results: `docs/STUDIO-TESTS.md`, "Smart-plan trial W4-L5".
+
 Written December 13, 2026. A trial of the new way to set health (Mr. Scott's idea, Dec 13): smart plans, not the robot. Mr. Scott asked for helpers and for a try at beating his Expert win.
 
 ## The question

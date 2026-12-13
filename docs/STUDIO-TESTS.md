@@ -4,6 +4,62 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Smart-plan trial W4-L5: four helpers against Mr. Scott's Expert win (December 13, 2026, Opus)
+
+Brief: `docs/SMART-PLANS-W4-L5.md`. Studio 46316dc plus S-208 to S-211 applied on a scratch copy (Expert 0.20, Harpoon aim fixed). Lint and build pass. No code changed in either repo. Plans, helper reports and tools: `tools/studio-tests/w4l5-expert/smart/`. Four helpers worked at the same time, each with the map facts (`FACTS.md`) and one style, and none saw Mr. Scott's plan or another helper's. Each made 4 versions. Lab numbers: Check 21 settings, 8 seeds, reading only between rounds. Engine numbers: the real game engine in headless Chrome (`eng.py`), 4 runs, reading between rounds.
+
+**Answer: yes, two helpers beat Mr. Scott's plan. The best (Helper 3, Frost and Tide Mortars) wins about 10% more health than his.** Expert 0.20 still stands: a near-perfect plan keeps more than half the Anchor there, a good human plan keeps about 9, a careless one loses. No prompt written.
+
+**Real engine, Expert (wins of 4, Anchor at the win)**
+
+| Plan | 0.20 | 0.22 | 0.24 | 0.26 |
+|---|---|---|---|---|
+| Mr. Scott (S-210 saved plan) | 4/4, 8 to 12 (his real play: 9) | 0/4 | | |
+| Helper 1: Harpoons and Lasers in the folds, tall | 4/4, 13 to 18 | 4/4, 3 to 7 | 1/4, 1 | 0/4 |
+| Helper 2: Golem and Fog on each road | 0/4 | | | |
+| **Helper 3: Frost Totems and Tide Mortars, wide** | **4/4, 3 to 17 (avg 12.5)** | **4/4, 9 to 13** | 2/4, 9 | 0/4 |
+| Helper 4: careless student (no specialties, late upgrades) | 0/4 | | | |
+
+**Lab, all three difficulties (wins of 8, average Anchor)**
+
+| Plan | Expert 0.20 | Expert 0.22 | Expert 0.24 | Hard 0.095 (now) | Hard 0.13 | Hard 0.16 | Normal 0.07 (now) | Normal 0.14 | Normal 0.17 | Normal 0.20 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Mr. Scott | 5/8, 4.6 | 1/8, 0.9 | 1/8, 0.6 | 8/8, 19.5 | 8/8, 18.8 | 6/8, 14.6 | 8/8, 20 | 8/8, 20 | 8/8, 19.8 | 8/8, 19.5 |
+| Helper 1 | 6/8, 8.4 | 2/8, 2.9 | 1/8, 0.6 | 8/8, 20 | 8/8, 18 | 7/8, 15 | 8/8, 20 | 8/8, 20 | 8/8, 20 | 8/8, 20 |
+| Helper 2 | 1/8, 0.1 | 0/8 | 0/8 | 8/8, 20 | 8/8, 18.8 | 5/8, 11 | 8/8, 20 | 8/8, 20 | 8/8, 20 | 8/8, 20 |
+| Helper 3 | 8/8, 17.4 | 6/8, 12 | 5/8, 6.5 | 8/8, 20 | 8/8, 19.8 | 8/8, 19.5 | 8/8, 20 | 8/8, 20 | 8/8, 19.4 | 8/8, 19.1 |
+| Helper 4 (careless) | 0/8 | 0/8 | 0/8 | 8/8, 18.3 | 6/8, 15 | 4/8, 4.8 | 8/8, 20 | 8/8, 20 | 8/8, 14.3 | 5/8, 12.5 |
+
+Expert at 0.16 and 0.18 is 8 of 8 for every smart plan (Helper 4: 1 of 8). Full ladders per version in each helper's `REPORT.md`.
+
+**The three questions**
+1. **Do smart plans land on 0.20?** Close. The best smart plan wins about 6 of 8 with the Anchor near half at **0.22 in the Lab and 0.22 to 0.23 in the engine**, about 10% above 0.20. Mr. Scott's own plan does that at about 0.19 to 0.20. Expert 0.20 asks for a good plan; a perfect one has room to spare. Keep 0.20 (his decision; nothing here argues for a change).
+2. **Did any plan beat his win?** Yes. Helper 3 keeps 12.5 Anchor at 0.20 (his plan 9) and wins every run at 0.22 (his plan 0 of 4). Helper 1 keeps 16 at 0.20 and wins at 0.22 too. Helper 2 (Golem and Fog) and Helper 4 (careless) lose at 0.20.
+3. **Are Normal and Hard too easy?** Yes, very sure (Lab only). The careless student wins Normal 8 of 8 with the full Anchor up to 0.14, twice today's 0.07, and Hard 0.095 with the Anchor at 18. Every smart plan wins Normal 8 of 8 at 0.20 with the Anchor at 19 or more.
+
+**Ranked problems**
+
+| Rank | Problem | Why it matters | How sure |
+|---|---|---|---|
+| 2 | **Normal (0.07) and Hard (0.095) on W4-L5 are far too easy.** A careless plan loses nothing on Normal until about 0.17 | The World 4 boss level is a walk on the two difficulties most students play. Other World 4 levels sit at Normal 0.25 to 0.33 | Very sure the direction (5 plans agree); the right number needs his play. Lab only |
+| 3 | **Smart play beats Expert 0.20 with room.** A Frost and Mortar plan keeps 12 to 17 | Fine for Expert: a near-perfect plan should win well. Only matters if Expert should hold strong planners to half the Anchor | Sure |
+| 4 | **Lab and engine disagree on flyers.** In the engine, Gull Swarms get past Helper 3's plan 3 to 5 times a game and Helper 2's 3 times; the Lab shows 0 to 0.5. The careless plan does worse in the engine than in the Lab (0 of 4 at Expert 0.16, Lab 1 of 8) | The Lab undercounts air leaks on this map, so air-light plans look better in the Lab than they play | Fairly sure of the gap; cause not found |
+| 4 | **The Golem and Fog style is the weakest smart plan** | Matches the Dec 12 design: Eel Strikes leap Golems, so the Golem trap no longer decides this level | Sure |
+
+**What each helper learned (for future briefs)**
+- Helper 3: a new Tide Mortar is the best damage per crystal here; schedule Mortars early with level 2 upgrades or the Lab's leftover rule spends the money on cheap upgrades. Fogs placed where 3 or 4 Mortars and a Frost overlap nearly end Barnacle Brute leaks.
+- Helper 1: the Harpoon and Laser "a" specialties are locked on this level (the Lab quietly swaps to "b"). Harpoons aim at fliers first, so Gulls and Wraiths pull them off Mirror Crabs on the east road. Runs are lost in the Final Wave to Eel Strikes the Leviathan calls.
+- Helper 2: Eel Strikes leap both the Golem and the Fog. A Flak beside the Lens from Wave 1 stopped early Wraith leaks.
+- Helper 4: the Sentinel Lens decides the game for a careless player. With no Lens every run is lost, at every health.
+
+**Not checked:** Normal and Hard in the real engine (the engine script has no reading-accuracy model); the real mic, sound and feel; the Net Boat (no helper used it).
+
+**Cost:** four Opus helpers, about 610,000 helper tokens together plus the main session; about 12 minutes of helper time running side by side, then about 15 minutes of engine runs. The Lab runs are nearly free (a second per ladder). **Worth doing on boss levels and whenever an Expert number is in doubt.** On regular levels two helpers are enough: one strong style the brief expects to be best, and the careless student (the one that tells us most about Normal and Hard). Sonnet should be able to run the helpers.
+
+**By hand (Mr. Scott):** nothing new for Expert. For Normal, see the question in chat.
+
+---
+
 ## Test 101: S-204, S-205, S-203 and S-206 synced; W4-L5 stage 6 (Studio c231533, December 13, 2026)
 
 Two Studio commits on top of ae13bf5: 209cc70 (the five pictures and a log entry) and c231533 (S-204 to S-206 and S-203 together). Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or reach the speech worker.

@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: smart-plan trial W4-L5, four helpers (Opus)
+
+- Ran docs/SMART-PLANS-W4-L5.md. Studio 46316dc plus S-208 to S-211 on a scratch copy (not synced yet); lint and build pass. Helpers worked on a copy with the saved plan removed, so none saw Mr. Scott's plan or each other's.
+- Engine, Expert 0.20: Mr. Scott's saved plan 4/4, Anchor 8 to 12 (his real play 9); Helper 1 (Harpoon and Laser) 4/4, 13 to 18; Helper 3 (Frost and Mortar) 4/4, avg 12.5, and 4/4 at 0.22; Helper 2 (Golem and Fog) and Helper 4 (careless) 0/4.
+- The best plan wins about 6 of 8 with the Anchor near half at about 0.22. Expert 0.20 stands. Normal 0.07 and Hard 0.095 are far too easy (Lab; careless plan wins Normal with the full Anchor up to 0.14). Ranked 2; asked Mr. Scott before writing a prompt.
+- Report: docs/STUDIO-TESTS.md "Smart-plan trial W4-L5". Plans, helper reports and tools: tools/studio-tests/w4l5-expert/smart/.
+- Cost about 610,000 helper tokens and 30 minutes. Worth it on boss levels; two helpers (best style and careless) on regular levels.
+- Studio repo only read.
+
+---
+
 ## December 13, 2026: W4-L5 Expert prompts S-208 to S-211 (Opus)
 
 - Read docs/fable-w4l5-expert/ANSWER.md (section 5: Mr. Scott's dial tests, decision 0.20). Studio 46316dc (S-207 synced).

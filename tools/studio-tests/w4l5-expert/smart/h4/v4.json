@@ -1,0 +1,148 @@
+[
+ {
+  "type": "laser",
+  "position": {
+   "u": 0.19,
+   "v": 0.46
+  },
+  "buyBeforeWave": 1,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 5
+   }
+  ]
+ },
+ {
+  "type": "tesla",
+  "position": {
+   "u": 0.81,
+   "v": 0.55
+  },
+  "buyBeforeWave": 1,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 6
+   }
+  ]
+ },
+ {
+  "type": "flame",
+  "position": {
+   "u": 0.29,
+   "v": 0.392
+  },
+  "buyBeforeWave": 1
+ },
+ {
+  "type": "harpoon",
+  "position": {
+   "u": 0.665,
+   "v": 0.426
+  },
+  "buyBeforeWave": 1,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 5
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 7
+   }
+  ]
+ },
+ {
+  "type": "lens",
+  "position": {
+   "u": 0.8,
+   "v": 0.47
+  },
+  "buyBeforeWave": 1
+ },
+ {
+  "type": "archer",
+  "position": {
+   "u": 0.835,
+   "v": 0.45
+  },
+  "buyBeforeWave": 2
+ },
+ {
+  "type": "archer",
+  "position": {
+   "u": 0.105,
+   "v": 0.468
+  },
+  "buyBeforeWave": 1
+ },
+ {
+  "type": "mortar",
+  "position": {
+   "u": 0.33,
+   "v": 0.608
+  },
+  "buyBeforeWave": 2
+ },
+ {
+  "type": "laser",
+  "position": {
+   "u": 0.785,
+   "v": 0.4
+  },
+  "buyBeforeWave": 3,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 6
+   }
+  ]
+ },
+ {
+  "type": "rail",
+  "position": {
+   "u": 0.24,
+   "v": 0.292
+  },
+  "buyBeforeWave": 3
+ },
+ {
+  "type": "ember",
+  "position": {
+   "u": 0.64,
+   "v": 0.572
+  },
+  "buyBeforeWave": 4
+ },
+ {
+  "type": "tesla",
+  "position": {
+   "u": 0.16,
+   "v": 0.62
+  },
+  "buyBeforeWave": 5
+ },
+ {
+  "type": "flame",
+  "position": {
+   "u": 0.815,
+   "v": 0.404
+  },
+  "buyBeforeWave": 6
+ },
+ {
+  "type": "flame",
+  "position": {
+   "u": 0.2,
+   "v": 0.62
+  },
+  "buyBeforeWave": 4,
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 7
+   }
+  ]
+ }
+]
