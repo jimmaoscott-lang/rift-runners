@@ -240,6 +240,13 @@ Decided (Claude with Mr. Scott, Dec 13, replaces the count-based idea from earli
 - Target (Mr. Scott): an Easy level takes his weakest readers under 15 minutes. S-195 sets the focus share and the Easy bar with the Lab (a flat reader, no gain across waves), Mr. Scott (Dec 13): at about 15 minutes with a lock still open, the student keeps playing; the level goes on with focused words until they win or the Anchor falls. No cutoff and no timer on reading.
 The 90% mastery record in the progress data and the teacher view does not change.
 
+**Numbers set (Claude, Dec 13, S-195, studio-code/S-195):**
+- Easy lock: 5 right in the last 7 first tries (about 70%, the instructional range for a newly taught pattern), never more than the level's own rule. Normal, Hard and Expert keep each level's own rule. Comeback reads count like any read.
+- Word focus: Easy 85% of words from the open locks, Normal 75%, both from the first word, picking the open lock with weight 1 plus its misses in the current window. Hard and Expert unchanged (75%, after a lock closes).
+- Missed word (wrong first try, or read after help): comes back after 3 other words, at most twice per battle, on Easy and Normal. Hard and Expert keep the old practice queue.
+- Why these numbers: with the real word lists and a flat reader, a 60% reader closes every Easy lock in at most 60 words median (84 at the 90th percentile) on every level; a 50% reader in at most 94 median. At about 9 seconds a word, 15 minutes is about 100 words, and the minimum waves already take 35 to 50 words. A 6 of 8 bar (75%) put the 90th percentile over 100 words on five-lock levels. Model: tools/difficulty/easy_focus.py and studio-code/S-195/s195.test.mts (LENGTH=1).
+- The Lab robot uses the same code (src/lib/lockRule.ts), robot v3.0; Hard and Expert Lab numbers are unchanged seed by seed.
+
 - A pattern is mastered when the student reads pattern words with about 90% accuracy across at least two separate play sessions.
 - Missed words come back more often (spaced review). Mastered words still appear occasionally so skills stay sharp.
 - Earlier patterns keep appearing in later worlds as review.

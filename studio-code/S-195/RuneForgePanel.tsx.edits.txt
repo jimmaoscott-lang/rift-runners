@@ -1,0 +1,142 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (10 edits)
+Written and tested by Claude on Studio commit 95f5103. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 10 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 10 (near line 22) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { isSilentETile, sound, tileSoundKey } from '../lib/audio';
+import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+----- REPLACE it with this exact text -----
+import { isSilentETile, sound, tileSoundKey } from '../lib/audio';
+import { ComebackQueue, focusCandidates, usesComeback } from '../lib/lockRule';
+import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+----- END -----
+
+===== EDIT 2 of 10 (near line 70) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  unlockedPatterns?: PatternKey[];
+  placementGuide?: PlacementForgeGuide | null;
+----- REPLACE it with this exact text -----
+  unlockedPatterns?: PatternKey[];
+  /** S-195: misses in each open lock's current window, so the Forge leans toward the weakest lock. */
+  lockMisses?: Partial<Record<PatternKey, number>>;
+  placementGuide?: PlacementForgeGuide | null;
+----- END -----
+
+===== EDIT 3 of 10 (near line 122) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  unlockedPatterns = [],
+  placementGuide = null,
+----- REPLACE it with this exact text -----
+  unlockedPatterns = [],
+  lockMisses = {},
+  placementGuide = null,
+----- END -----
+
+===== EDIT 4 of 10 (near line 205) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  unlockedPatternsRef.current = unlockedPatterns;
+  const placementGuideRef = useRef<PlacementForgeGuide | null>(placementGuide);
+----- REPLACE it with this exact text -----
+  unlockedPatternsRef.current = unlockedPatterns;
+  const lockMissesRef = useRef<Partial<Record<PatternKey, number>>>(lockMisses);
+  lockMissesRef.current = lockMisses;
+  const comebackRef = useRef(new ComebackQueue());
+  const difficultyRef = useRef(settings.difficulty);
+  difficultyRef.current = settings.difficulty;
+  const placementGuideRef = useRef<PlacementForgeGuide | null>(placementGuide);
+----- END -----
+
+===== EDIT 5 of 10 (near line 210) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    recentWordsRef.current = [next.w, ...recentWordsRef.current].slice(0, 6);
+    setCur(next);
+----- REPLACE it with this exact text -----
+    recentWordsRef.current = [next.w, ...recentWordsRef.current].slice(0, 6);
+    comebackRef.current.noteShown();
+    setCur(next);
+----- END -----
+
+===== EDIT 6 of 10 (near line 234) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    let next: WordEntry;
+    if (pg && pg.settled && pg.practicePool && pg.practicePool.length > 0) {
+      const fresh = pg.practicePool.filter((w) => !recentWordsRef.current.includes(w.w));
+----- REPLACE it with this exact text -----
+    let next: WordEntry;
+    const comeback = !pg && usesComeback(difficultyRef.current) ? comebackRef.current.takeDue() : null;
+    if (comeback) {
+      // S-195: a missed word comes back 3 words later (Easy and Normal).
+      next = comeback;
+    } else if (pg && pg.settled && pg.practicePool && pg.practicePool.length > 0) {
+      const fresh = pg.practicePool.filter((w) => !recentWordsRef.current.includes(w.w));
+----- END -----
+
+===== EDIT 7 of 10 (near line 238) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      next = candidates[Math.floor(Math.random() * candidates.length)];
+    } else if (practiceQueueRef.current.length > 0 && Math.random() < 0.35) {
+      next = practiceQueueRef.current.shift()!;
+----- REPLACE it with this exact text -----
+      next = candidates[Math.floor(Math.random() * candidates.length)];
+    } else if (
+      !usesComeback(difficultyRef.current) &&
+      practiceQueueRef.current.length > 0 &&
+      Math.random() < 0.35
+    ) {
+      next = practiceQueueRef.current.shift()!;
+----- END -----
+
+===== EDIT 8 of 10 (near line 246) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+      // Once some locks are already sealed, focus 75% of words on the remaining open locks
+      const open = unlockedPatternsRef.current;
+      if (open.length > 0 && open.length < level.vowels.length && Math.random() < 0.75) {
+        const focused = candidates.filter((w) =>
+          open.includes(getWordPattern(w, level.vowels[0]))
+        );
+        if (focused.length > 0) {
+          candidates = focused;
+        }
+      }
+
+----- REPLACE it with this exact text -----
+
+      // S-195: focus words on the open locks (src/lib/lockRule.ts). Easy and Normal: from the first word,
+      // leaning toward the lock with the most recent misses. Hard and Expert: 75% once a lock has closed.
+      candidates = focusCandidates(
+        candidates,
+        unlockedPatternsRef.current,
+        lockMissesRef.current,
+        level.vowels.length,
+        difficultyRef.current,
+        (w) => getWordPattern(w, level.vowels[0]),
+        Math.random
+      );
+
+----- END -----
+
+===== EDIT 9 of 10 (near line 266) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    practiceQueueRef.current = [];
+    spokenMissCountRef.current = {};
+----- REPLACE it with this exact text -----
+    practiceQueueRef.current = [];
+    comebackRef.current.clear();
+    spokenMissCountRef.current = {};
+----- END -----
+
+===== EDIT 10 of 10 (near line 428) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        practiceQueueRef.current.push(cur);
+      }
+----- REPLACE it with this exact text -----
+        practiceQueueRef.current.push(cur);
+      }
+      if (!firstClean && usesComeback(settings.difficulty)) {
+        comebackRef.current.addMiss(cur);
+      }
+----- END -----

@@ -1,0 +1,121 @@
+EDITS FOR src/balance/sim.ts  (8 edits)
+Written and tested by Claude on Studio commit 95f5103. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 8 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 8 (near line 40) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { forgeCrystalState, forgeWordPay } from '../lib/crystalLimit';
+import { towerGroundReason, towerRoadReason } from '../game/buildGround';
+----- REPLACE it with this exact text -----
+import { forgeCrystalState, forgeWordPay } from '../lib/crystalLimit';
+import { ComebackQueue, focusCandidates, lockRuleFor, usesComeback } from '../lib/lockRule';
+import { towerGroundReason, towerRoadReason } from '../game/buildGround';
+----- END -----
+
+===== EDIT 2 of 8 (near line 683) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private sealedLocks = new Set<PatternKey>();
+  private locksReady = false;
+----- REPLACE it with this exact text -----
+  private sealedLocks = new Set<PatternKey>();
+  // S-195: missed words come back 3 words later on Easy and Normal (src/lib/lockRule.ts).
+  private comeback = new ComebackQueue();
+  private locksReady = false;
+----- END -----
+
+===== EDIT 3 of 8 (near line 1124) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private pickSimulatedWord(): WordEntry {
+    // Mirrors RuneForgePanel.tsx lines 320-336
+    const wantRune = this.rng() < this.level.runeRate;
+----- REPLACE it with this exact text -----
+  private pickSimulatedWord(): WordEntry {
+    // Mirrors RuneForgePanel.tsx pickNextWord (S-195: comeback words, then focus from src/lib/lockRule.ts)
+    if (usesComeback(this.difficulty)) {
+      const due = this.comeback.takeDue();
+      if (due) {
+        this.comeback.noteShown();
+        this.recentWords = [due.w, ...this.recentWords].slice(0, 4);
+        return due;
+      }
+    }
+    const wantRune = this.rng() < this.level.runeRate;
+----- END -----
+
+===== EDIT 4 of 8 (near line 1132) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const open = this.level.vowels.filter((p) => !this.sealedLocks.has(p));
+    if (open.length > 0 && open.length < this.level.vowels.length && this.rng() < 0.75) {
+      const focused = candidates.filter((w) => open.includes(getWordPattern(w, this.level.vowels[0])));
+      if (focused.length > 0) {
+        candidates = focused;
+      }
+----- REPLACE it with this exact text -----
+    const open = this.level.vowels.filter((p) => !this.sealedLocks.has(p));
+    const misses: Partial<Record<PatternKey, number>> = {};
+    if (usesComeback(this.difficulty)) {
+      const rule = lockRuleFor(this.level, this.difficulty);
+      for (const p of open) {
+        const reads = this.patternReads.get(p) || [];
+        misses[p] = reads.slice(-rule.window).filter((x) => !x).length;
+      }
+----- END -----
+
+===== EDIT 5 of 8 (near line 1137) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      }
+    }
+
+    const chosen = candidates[Math.floor(this.rng() * candidates.length)];
+----- REPLACE it with this exact text -----
+      }
+    }
+    candidates = focusCandidates(
+      candidates,
+      open,
+      misses,
+      this.level.vowels.length,
+      this.difficulty,
+      (w) => getWordPattern(w, this.level.vowels[0]),
+      this.rng
+    );
+
+    const chosen = candidates[Math.floor(this.rng() * candidates.length)];
+----- END -----
+
+===== EDIT 6 of 8 (near line 1140) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const chosen = candidates[Math.floor(this.rng() * candidates.length)];
+    this.recentWords = [chosen.w, ...this.recentWords].slice(0, 4);
+----- REPLACE it with this exact text -----
+    const chosen = candidates[Math.floor(this.rng() * candidates.length)];
+    this.comeback.noteShown();
+    this.recentWords = [chosen.w, ...this.recentWords].slice(0, 4);
+----- END -----
+
+===== EDIT 7 of 8 (near line 1204) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      const isClean = this.rng() < curAccuracy;
+
+----- REPLACE it with this exact text -----
+      const isClean = this.rng() < curAccuracy;
+      if (!isClean && usesComeback(this.difficulty)) this.comeback.addMiss(entry);
+
+----- END -----
+
+===== EDIT 8 of 8 (near line 1245) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+        const win = this.level.mastery.window;
+        const need = this.level.mastery.need;
+        const slice = reads.slice(-win);
+----- REPLACE it with this exact text -----
+
+        // S-195: the lock rule depends on the difficulty (Easy: 5 of the last 7).
+        const lockRule = lockRuleFor(this.level, this.difficulty);
+        const win = lockRule.window;
+        const need = lockRule.need;
+        const slice = reads.slice(-win);
+----- END -----

@@ -1,0 +1,129 @@
+EDITS FOR src/App.tsx  (10 edits)
+Written and tested by Claude on Studio commit 95f5103. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 10 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 10 (near line 51) =====
+----- FIND this exact text (it appears once; keep every space) -----
+} from './lib/metrics';
+import { speech } from './lib/speech';
+----- REPLACE it with this exact text -----
+} from './lib/metrics';
+import { lockRuleFor } from './lib/lockRule';
+import { speech } from './lib/speech';
+----- END -----
+
+===== EDIT 2 of 10 (near line 697) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  const locks = getPatternLocks(
+----- REPLACE it with this exact text -----
+
+  // S-195: the lock rule depends on the difficulty (src/lib/lockRule.ts).
+  const lockRule = lockRuleFor(activeLevel, settings.difficulty);
+  const locks = getPatternLocks(
+----- END -----
+
+===== EDIT 3 of 10 (near line 700) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    activeLevel.vowels,
+    activeLevel.mastery.window,
+    activeLevel.mastery.need,
+    activeLevel.id
+----- REPLACE it with this exact text -----
+    activeLevel.vowels,
+    lockRule.window,
+    lockRule.need,
+    activeLevel.id
+----- END -----
+
+===== EDIT 4 of 10 (near line 1010) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    } else {
+      const initialLocks = getPatternLocks(
+----- REPLACE it with this exact text -----
+    } else {
+      const startRule = lockRuleFor(lv, battleDiff);
+      const initialLocks = getPatternLocks(
+----- END -----
+
+===== EDIT 5 of 10 (near line 1013) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        lv.vowels,
+        lv.mastery.window,
+        lv.mastery.need,
+        lv.id
+----- REPLACE it with this exact text -----
+        lv.vowels,
+        startRule.window,
+        startRule.need,
+        lv.id
+----- END -----
+
+===== EDIT 6 of 10 (near line 1442) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+      const prevLocks = getPatternLocks(
+----- REPLACE it with this exact text -----
+
+      const readRule = lockRuleFor(activeLevel, prev.settings.difficulty);
+      const prevLocks = getPatternLocks(
+----- END -----
+
+===== EDIT 7 of 10 (near line 1444) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        prev,
+        activeLevel.vowels,
+        activeLevel.mastery.window,
+        activeLevel.mastery.need,
+        activeLevel.id
+      );
+----- REPLACE it with this exact text -----
+        prev,
+        activeLevel.vowels,
+        readRule.window,
+        readRule.need,
+        activeLevel.id
+      );
+----- END -----
+
+===== EDIT 8 of 10 (near line 1454) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        activeLevel.id,
+        activeLevel.mastery
+      );
+----- REPLACE it with this exact text -----
+        activeLevel.id,
+        readRule
+      );
+----- END -----
+
+===== EDIT 9 of 10 (near line 1458) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        next,
+        activeLevel.vowels,
+        activeLevel.mastery.window,
+        activeLevel.mastery.need,
+        activeLevel.id
+      );
+----- REPLACE it with this exact text -----
+        next,
+        activeLevel.vowels,
+        readRule.window,
+        readRule.need,
+        activeLevel.id
+      );
+----- END -----
+
+===== EDIT 10 of 10 (near line 1742) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  unlockedPatterns={locks.filter((l) => !l.done).map((l) => l.vowel)}
+                  placementGuide={placementGuide}
+----- REPLACE it with this exact text -----
+                  unlockedPatterns={locks.filter((l) => !l.done).map((l) => l.vowel)}
+                  lockMisses={Object.fromEntries(
+                    locks.filter((l) => !l.done).map((l) => [l.vowel, l.recentCount - l.recentCorrect])
+                  )}
+                  placementGuide={placementGuide}
+----- END -----

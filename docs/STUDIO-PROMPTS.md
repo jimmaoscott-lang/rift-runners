@@ -23,9 +23,55 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-193: Two health numbers from Mr. Scott's play, and bonus waves on every level
+## S-195: Easy locks fit a 15-minute level; the Forge practices what is missing
 
 Status: ready
+Prewritten code: yes (studio-code/S-195)
+Goes with: Test 95 (S-193 and S-194 passed), docs/DESIGN.md 5.1 (lock rule and level length, Mr. Scott's Dec 13 decisions). One prompt; sync after it.
+
+Why: every level asks 83 to 91% right in the last 6 to 11 reads of each sound, on every difficulty, and the Forge only starts aiming words at the open locks after one lock closes. A reader at 6 in 10 right can need 300 or more words to finish an Easy level. Mr. Scott decided: locks keep asking for accuracy; on Easy the Forge gives more words from the open locks from the first word; an Easy level should take the weakest readers under 15 minutes; with a lock still open at 15 minutes, the student keeps playing. Claude set the numbers: Easy locks need 5 right in the last 7 (about 70%, the instructional range); Easy and Normal take 85% and 75% of words from the open locks from the first word, leaning to the lock with the most recent misses; a missed word comes back 3 words later. Hard and Expert do not change.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-195: Easy lock rule and Forge word focus. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-195 in the jimmaoscott-lang/rift-runners repo. Read its README.md first.
+- Copy studio-code/S-195/lockRule.ts whole into a new file src/lib/lockRule.ts.
+- Apply App.tsx.edits.txt to src/App.tsx (10 edits), RuneForgePanel.tsx.edits.txt to src/components/RuneForgePanel.tsx (10 edits), sim.ts.edits.txt to src/balance/sim.ts (8 edits) and labTypes.ts.edits.txt to src/balance/labTypes.ts (1 edit).
+Apply the edits in order; each FIND appears once in its file. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files to change: the 4 files above, the new src/lib/lockRule.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else. In particular: src/lib/metrics.ts (the progress record and the teacher view keep the 90% mastery numbers), src/data/level1.ts (every level's own mastery rule, health and waves), word lists, speech checking, voice fits, tap checks, Spanish supports, the crystal limit, the kill cap, save data keys, src/balance/bot.ts, src/data/buildGround.ts, audio.
+
+What it does (for your notes; the code already does all of it):
+- Easy: a lock fills at 5 right in the last 7 first tries. The lock counters on the battle screen show x/5.
+- Easy: 85% of Forge words come from the open locks from the first word, leaning to the lock with the most recent misses. Normal: 75%, same way. Hard and Expert pick words exactly as before.
+- Easy and Normal: a word read wrong, or read after help, comes back after 3 other words (at most twice in one battle).
+- No timer and no cutoff. A student with a lock still open keeps playing until they win or the Anchor falls.
+- The Balance Lab uses the same rules, so the robot version line reads v3.0.
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, add: "Lock rule and word focus (Mr. Scott and Claude, Dec 13, S-195): locks always ask for accuracy. On Easy a lock needs 5 right in the last 7 first tries; Normal, Hard and Expert use the level's own rule. On Easy and Normal the Forge takes most words from the open locks from the first word and brings a missed word back 3 words later. An Easy level should take the weakest readers under 15 minutes; a student with a lock still open keeps playing (no cutoff, no timer). Rules live in src/lib/lockRule.ts, shared by the game and the Lab. Do not change them without Claude."
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-195: Easy lock rule 5 of 7, Forge focus and missed-word comeback on Easy and Normal, Lab robot v3.0 (studio-code/S-195)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. Start any level on Easy: each lock counter on the battle screen reads 0/5.
+3. On Easy, read one word wrong on purpose (tap a wrong sound first). It comes back as the fourth word after it. Most of the next words use that word's sound.
+4. Start the same level on Normal: the counters read the same as before S-195 (for The Furnace Core, 0/6).
+5. Open the Balance Lab (Builder Mode): the line at the top reads "Robot v3.0 (S-195, Dec 13 2026)".
+6. Mic, tap mode, Spanish help and the teacher view all work as before.
+
+CLAUDE TESTS AFTER:
+- The 5 files equal 95f5103 plus studio-code/S-195 byte for byte (S-195.patch), nothing else in src changed; lint, build; s195.test.mts 129 of 129; s189.test.mts; tools/studio-tests/s195_play.py at both sizes; Furnace Core Expert 0.22 gives the same Lab numbers seed by seed as v2.9 (8%, 95 / 57).
+
+---
+
+## S-193: Two health numbers from Mr. Scott's play, and bonus waves on every level
+
+Status: tested (Test 95, Studio 95f5103, passed)
 Prewritten code: yes (studio-code/S-193)
 Goes with: docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md, Section 6 (Mr. Scott's Dec 12 plays and decision). Runs first in the batch. No sync needed until after S-194.
 
@@ -64,7 +110,7 @@ CLAUDE TESTS AFTER:
 
 ## S-194: Repair the Lab robot's tower spots on tight maps
 
-Status: ready
+Status: tested (Test 95, Studio 95f5103, passed)
 Prewritten code: yes (studio-code/S-194)
 Goes with: docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md, finding B and Step 1. Runs after S-193. Sync after it (one sync for the batch).
 

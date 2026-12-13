@@ -6,6 +6,7 @@ The method is in `docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md`, Section 3. The mix 
 |---|---|
 | `score.mts` | `NEW=<studio copy> tsx score.mts LEVEL DIFF h1,h2`: winning plans (share of every plan the robot tried that won; the main number), random plans win, best plan [wins, Anchor left]. 8 Lab seeds on Hard and Expert, 4 on Easy and Normal. No health list = the level's own health |
 | `dead_spots.mts` | Robot tower spots per map, and how many reach no road (195 px). After S-194: 0 on every map |
+| `easy_focus.py` | S-195 model: words to close every lock with today's Forge picking against S-195's (focus, lean to misses, comeback), by rule and reader |
 | `lock_length.py` | Rough words needed to close every Rift Lock, by reader accuracy and lock rule |
 
 Targets (winning plans, repaired robot): Expert 25 to 30% (10 to 45 allowed, best plan 80%+), Hard 40 to 50% and above Expert (best plan 95%+), Normal 60 to 70% (random 30%+), Easy 85 to 95% (random 70%+). A played and approved cell is locked. Change health only when a cell is more than 10 points outside its range on 8 seeds.

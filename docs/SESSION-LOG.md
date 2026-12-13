@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 95 (S-193, S-194) and S-195 prewritten
+
+Opus. Studio read at 95f5103; Studio repo only read.
+- S-193 and S-194 passed: code equals db7252d plus both patches byte for byte; all 20 levels have bonus waves; s189.test 63 of 63; dead robot spots 15 and 14 to 0; the four calibration cells equal the S-194 README; s191_smoke at both sizes. Test 95 written.
+- S-195 prewritten (studio-code/S-195): new src/lib/lockRule.ts shared by the game and the Lab. Easy lock 5 of 7; Easy 85% and Normal 75% of words from open locks from the first word, leaning to the lock with recent misses; missed word back after 3 words (at most twice); Hard and Expert unchanged (same random calls). Robot v3.0.
+- Decided (Claude): Easy bar 5 of 7 (about 70%, instructional range); 6 of 8 left the 90th percentile over 100 words on five-lock levels. Normal keeps each level's rule (Mr. Scott's Normal plays felt right). Comeback reads count like any read. Recorded in DESIGN.md 5.1 and the AI Studio decisions.
+- Tests: lint and build; s195.test.mts 129 of 129; s195_play.py 12 of 12 at both sizes; Lab Furnace Core Expert identical seed by seed, Normal 55 to 52% (noise), Easy random plans win more. Model: tools/difficulty/easy_focus.py.
+
+---
+
 ## December 13, 2026: Fable review merged; S-193 and S-194
 
 Opus. Studio read at db7252d (no new commits); Studio repo only read.

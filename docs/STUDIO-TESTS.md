@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 95: S-193 and S-194 synced; S-195 written (Studio 95f5103, December 13, 2026)
+
+One Studio commit on top of db7252d: 95f5103 (S-193 and S-194). Lint and build pass. Result: **both prompts passed. No problem ranked 1 or 2 left on the build; the rank 1 lock problem from the last report is answered by S-195 (prewritten).** Headless Chrome cannot hear, use a real mic or play like a person.
+
+| Check | Result |
+|---|---|
+| Code | `level1.ts`, `bot.ts` and `labTypes.ts` equal db7252d plus the S-193 and S-194 patches, byte for byte. Nothing else in src changed. BUILD.md has all four decision lines; SESSION-LOG has both entries (dated Dec 12 by AI Studio; harmless). |
+| S-193 numbers | All 20 levels have bonusSurgeWaves 3. Furnace Core health 0.18 / 0.27 / 0.211 / 0.22; Mirror Shoals 0.22 / 0.33 / 0.285 / 0.29. |
+| S-194 | s189.test.mts 63 of 63. Dead spots: Ironrift Crossing 15 to 0 and Furnace Core 14 to 0 robot spots with no road coverage. One spot on each of those two maps sits just past 195 px from the road line but still covers road (the robot's own reach check); fine. |
+| Calibration (robot v2.9, same seeds) | Furnace Core Expert 0.22: 8%, best 95 / 57. Mistveil Gorge Expert 0.213: 50%, 100 / 99. Furnace Core Normal 0.27: 55%, 95 / 91. Mirror Shoals Easy 0.22: 67%, 95 / 99. All four equal the S-194 README. |
+| Both screen sizes | s191_smoke.py: four maps open at 1366 x 768 and 1093 x 614, same spot counts as Test 94, no errors apart from the speech worker (unreachable from here). |
+
+**S-195 prewritten (studio-code/S-195), tested on 95f5103:** Easy locks need 5 right in the last 7; Easy and Normal take 85% and 75% of words from the open locks from the first word, leaning to the lock with recent misses; a missed word comes back 3 words later; Hard and Expert unchanged. Lint and build pass; s195.test.mts 129 of 129 (Hard and Expert pick the same words with the same random calls on all 20 levels); s195_play.py 12 of 12 at both sizes (Easy counters x/5, a missed word came back as the 4th word after it); Lab: Furnace Core Expert identical seed by seed, Normal 55% to 52% (noise), Easy random plans win more (Furnace Core 43% to 67%, Mirror Shoals 40% to 46%) because locks close sooner. A reader at 6 in 10 right closes every Easy lock in at most 60 words (median) on every level, against 78 to 341 today.
+
+**Ranked problems:**
+1. Rank 2 (students, fixed by S-195 once run): the lock rule kept weak readers in a level for hundreds of words.
+2. Rank 3: Easy cells still sit below Fable's bands after S-195 (Mirror Shoals Easy 71%, random 46%, against 85 to 95 and 70). Both played cells are locked by Mr. Scott's plays; recheck with his next Easy play, no health change now. Sure of the numbers.
+3. Rank 3: Normal keeps each level's own rule (83 to 91%). A Normal reader at 7 in 10 needs about 125 words on a 9 of 10 level with 4 locks. Mr. Scott's Normal plays felt right, so it stays; watch it when students play.
+4. Rank 3 (carried): bonus waves bring the boss back at 1.4 to 1.9 times health on boss levels. Mr. Scott checks the feel.
+5. Rank 4: the time estimate (about 9 seconds a word) is Claude's guess. Mr. Scott can time one Easy play.
+
+**Not tested here:** sound, the real mic, finger taps on a Chromebook, how long a real student takes per word.
+
+**By hand (Mr. Scott):** after S-195 syncs, play one level on Easy, miss a word on purpose and watch it come back; note how many minutes the level took and how many words (the Level Report shows words).
+
+---
+
 ## Fable review checked; S-193 and S-194 written (Studio db7252d, December 13, 2026)
 
 Not a Studio test: no Studio commit since db7252d. Claude merged Fable's review (PR 2), reproduced its key numbers, and tested S-193 and S-194 on scratch copies. Lint and build pass on both. Headless runs cannot hear, use a mic or play like a person.
