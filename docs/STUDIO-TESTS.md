@@ -66,6 +66,8 @@ Five misses in 100 words cost his plan about 0.03 to 0.04 of health (fewer cryst
 
 **Decision and prompt (same day):** Mr. Scott approved Normal 0.16, Hard 0.14, Expert 0.18, and the Lab reads Expert at 95%. Written as S-212 (studio-code/S-212; numbers in its README). At the new health, Lab: his saved plan Normal 8/8 (20), Hard 8/8 (18), Expert 3/8 (3.0); careless plan Normal 8/8 (20), Hard 4/8 (10), Expert 0/8. Robot: Normal 54% winning plans (random 20%), Hard 39%, Expert 3% (floor alarm only now). The ranked 2 problem closes when S-212 is synced and tested.
 
+**Mr. Scott's play after the sync (Studio 34ea773, Dec 13), most likely Normal at 0.16:** won, 105 words, 77% first try (a little above the 60% Normal target). "It felt good all the way through"; he needed all three hero powers in the Final Wave. Kills: Harpoon Gun 408, Poison Fog 19, Laser 14, Sentinel Lens 12 (S-211 works: the Lens has its own row), Net Boat 0. Locks ea, ow, oo all closed 9 of 9. The six changed code files equal the tested copy byte for byte. Normal 0.16 keeps.
+
 **Not checked:** Normal and Hard in the real engine (the engine script has no reading-accuracy model); the real mic, sound and feel; the Net Boat (no helper used it).
 
 **Cost:** four Opus helpers, about 610,000 helper tokens together plus the main session; about 12 minutes of helper time running side by side, then about 15 minutes of engine runs. The Lab runs are nearly free (a second per ladder). **Worth doing on boss levels and whenever an Expert number is in doubt.** On regular levels two helpers are enough: one strong style the brief expects to be best, and the careless student (the one that tells us most about Normal and Hard). Sonnet should be able to run the helpers.

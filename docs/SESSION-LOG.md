@@ -10,6 +10,7 @@ Newest entry at the top. Each session adds one entry.
 - Prewrote S-212 (studio-code/S-212): the W4_LEVEL5.balance line; labTypes.ts Expert target 0.95 and top Lab column 0.95 (Expert cells keep index 3 and their seeds), robot v3.2. The old W1-L1 grade targets (measured at 100%) left alone.
 - Tests on 46316dc plus S-208 to S-212: lint and build; chain from a clean 46316dc equals the tested files; s212.test.mts 9 of 9; new tools/studio-tests/w4l5/s212_play.py 16 of 16 at 1366 x 768 and 1093 x 614 (health read in the real engine, Leviathan 129 Normal and 288 Expert, Lab shows v3.2).
 - Lab at the new health: trial plans and robot numbers in the S-212 README. W4-L4 Expert robot 36% to 34% with the 95% reader. Golden sets read the Lab target, so Expert lines move after the sync; re-save.
+- Later the same session: Mr. Scott synced S-208 to S-212 (Studio 34ea773); the six code files equal the tested copy. His W4-L5 play: won, 77% first try, felt good, needed all three powers at the end; Lens row shows 12 kills. Full Sonnet test still to run.
 - Studio repo only read.
 
 ---
