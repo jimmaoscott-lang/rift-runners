@@ -1,0 +1,318 @@
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 612250d..f3fd035 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -20,6 +20,7 @@ import {
+   laserCannotHurt,
+   zapCannotHurt,
+   HERO_POWER_ORDER,
++  LEVIATHAN_RULES,
+   HERO_POWERS,
+   HeroPowerId,
+   LevelConfig,
+@@ -1670,6 +1671,8 @@ class HeadlessBattleSim {
+   }
+ 
+   private canTarget(cr: CreatureRuntime): boolean {
++    // S-204: on Easy a Pirate Wraith is plainly visible (camoEasyVisible), as in the game.
++    if ((cr.cfg as any).camoEasyVisible && this.difficulty === 'easy') return true;
+     return camoVisible(cr, this.detectRings);
+   }
+ 
+@@ -2315,6 +2318,14 @@ class HeadlessBattleSim {
+             this.spawnCreature('frostwitch', FROSTFANG_RULES.callHp, Math.max(0.01, cr.s - 0.02), k === 0 ? -18 : 18);
+           }
+         }
++      } else if (cr.type === 'leviathan') {
++        // S-204 Deep Call (as in the game): under each share in LEVIATHAN_RULES.callAt it calls callCount Eel Strikes beside it.
++        const frac = cr.hp / Math.max(1, cr.maxHp);
++        const k = cr.summonsUsed / Math.max(1, LEVIATHAN_RULES.callCount);
++        if (k < LEVIATHAN_RULES.callAt.length && frac < LEVIATHAN_RULES.callAt[k]) {
++          cr.summonsUsed += LEVIATHAN_RULES.callCount;
++          for (let j = 0; j < LEVIATHAN_RULES.callCount; j++) this.spawnCreature('eelstrike', LEVIATHAN_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 1) * 18);
++        }
+       } else if (cr.type === 'ironwarden') {
+         // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
+         cr.abilityCd -= dt;
+@@ -2767,6 +2778,7 @@ class HeadlessBattleSim {
+         const rangePx = (st.radius || st.range || 2.2) * RANGE_UNIT_PX;
+         for (const cr of this.creatures) {
+           if (!cr.alive || this.isCreatureFlying(cr)) continue;
++          if ((cr.cfg as any).leapsTraps) continue; // S-204: the Eel Strike leaps a Spike Pit
+           if (within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)) {
+             // S-198: a Poison Fog (acid) also takes armor off for armorShred seconds after the creature leaves it.
+             this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+@@ -2874,6 +2886,7 @@ class HeadlessBattleSim {
+             if (!cr.alive || cr.heldBy || this.isCreatureFlying(cr) || def.holding.length >= holdCap) {
+               continue;
+             }
++            if ((cr.cfg as any).leapsTraps || (cr.cfg as any).noHold) continue; // S-204: leaps the Golem; too big to hold
+             if (within(cr.x - def.pad.x, cr.y - def.pad.y, 68)) {
+               cr.heldBy = def;
+               def.holding.push(cr);
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index 719bb1f..9491153 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -112,6 +112,9 @@ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   tiderunner: ['tesla', 'flame', 'mortar'],
+   barnaclebrute: ['fog', 'flame', 'acid'],
+   jellydrifter: ['flak', 'harpoon', 'archer'],
++  eelstrike: ['laser', 'rail', 'mortar'],
++  piratewraith: ['lens', 'flak', 'harpoon'],
++  leviathan: [],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index a40a0f3..3899d71 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -265,6 +265,28 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esDoes: 'Flota sobre el camino. Los rayos no le hacen nada.',
+     esBeats: 'Usa Flak, un Harpoon o flechas.',
+   },
++  // S-204 (Claude, W4-L5 brief). New Spanish lines for the Spanish teacher review.
++  eelstrike: {
++    id: 'eelstrike',
++    does: 'A fast eel. It leaps over a Golem or a Spike Pit.',
++    beats: 'Hit it as it runs. Use beams and shells, not traps.',
++    esDoes: 'Una anguila rápida. Salta sobre un Golem o un Spike Pit.',
++    esBeats: 'Golpéala mientras corre. Usa rayos y proyectiles, no trampas.',
++  },
++  piratewraith: {
++    id: 'piratewraith',
++    does: 'A ghost that flies. You can not see it without a Lens. It comes from the east.',
++    beats: 'Put a Sentinel Lens near the east road, then use Flak or a Harpoon. Arrows do little.',
++    esDoes: 'Un fantasma que vuela. No puedes verlo sin una Lens. Viene del este.',
++    esBeats: 'Pon una Sentinel Lens cerca del camino del este y usa Flak o un Harpoon. Las flechas hacen poco.',
++  },
++  leviathan: {
++    id: 'leviathan',
++    does: 'A sea beast as big as a ship. Its shell is thick. Hurt it and it calls eels.',
++    beats: 'It comes up the east road. A Golem can not hold it. Hit it hard with fire and the Poison Fog.',
++    esDoes: 'Una bestia marina grande como un barco. Su caparazón es grueso. Si la hieres, llama a las anguilas.',
++    esBeats: 'Sube por el camino del este. Un Golem no puede sujetarla. Golpéala fuerte con fuego y con la Poison Fog.',
++  },
+ };
+ 
+ export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 0441f42..4678329 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -188,7 +188,10 @@ export type CreatureType =
+   | 'siren'
+   | 'tiderunner'
+   | 'barnaclebrute'
+-  | 'jellydrifter';
++  | 'jellydrifter'
++  | 'eelstrike'
++  | 'piratewraith'
++  | 'leviathan';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -210,6 +213,12 @@ export interface CreatureDef {
+   fireResist?: number;
+   // S-198: 1 = zap does nothing (the Jelly Drifter), so a Tesla never aims or chains to it (zapCannotHurt).
+   electricResist?: number;
++  // S-204: the Eel Strike leaps a Stone Golem (never held) and a Spike Pit (no damage). It does not leap a Poison Fog or a Gravity Snare.
++  leapsTraps?: boolean;
++  // S-204: a Stone Golem can never hold it (the Leviathan).
++  noHold?: boolean;
++  // S-204: a camo creature that is plainly visible and shootable on Easy (a faint shimmer). Normal and up: camo as usual.
++  camoEasyVisible?: boolean;
+   arrowResist?: number;
+   // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+   laserResist?: number;
+@@ -1695,6 +1704,15 @@ export const FROSTFANG_RULES = {
+   callHp: 1.6,
+ } as const;
+ 
++// S-204 (Claude, W4-L5 brief): the Leviathan's Deep Call. Under each of these shares of its health it calls callCount
++// Eel Strikes beside it (health multiplier callHp). The game engine and the Balance Lab both read this.
++// Do not change without Claude.
++export const LEVIATHAN_RULES = {
++  callAt: [0.66, 0.33],
++  callCount: 3,
++  callHp: 1,
++} as const;
++
+ // S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
+ // Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
+ export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+@@ -2122,6 +2140,50 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     flying: true,
+     electricResist: 1,
+   },
++  // S-204: World 4 Level 5 creatures. Planned numbers (Power Plan), with the W4-L5 brief's changes: the Leviathan's health is
++  // 1,600 (plan 3,200). The Eel Strike is new (Mr. Scott, Dec 12). Do not change without Claude.
++  eelstrike: {
++    id: 'eelstrike',
++    name: 'Eel Strike',
++    hp: 150,
++    speed: 2.2,
++    anchor: 2,
++    shards: 5,
++    hit: 10,
++    size: 1.0,
++    slowResist: 0.3,
++    leapsTraps: true,
++  },
++  piratewraith: {
++    id: 'piratewraith',
++    name: 'Pirate Wraith',
++    hp: 190,
++    speed: 1.6,
++    anchor: 2,
++    shards: 6,
++    hit: 18,
++    size: 1.0,
++    flying: true,
++    arrowResist: 0.4,
++    camo: true,
++    camoEasyVisible: true,
++  },
++  leviathan: {
++    id: 'leviathan',
++    name: 'The Leviathan',
++    hp: 1600,
++    speed: 0.5,
++    anchor: 14,
++    shards: 90,
++    hit: 18,
++    size: 1.6,
++    isBoss: true,
++    armor: 0.5,
++    fireResist: 0.3,
++    slowResist: 0.6,
++    gravityResist: 0.95,
++    noHold: true,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 64a7d6a..41069f7 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -14,6 +14,7 @@ import {
+   LevelConfig,
+   specOpensLabel,
+   FROSTFANG_RULES,
++  LEVIATHAN_RULES,
+   HARPOON_RULES,
+   HEALER_RULES,
+   isHealer,
+@@ -1919,7 +1920,9 @@ export class BattleEngine {
+ 
+   // Use this at EVERY place a defender picks a target. Area effects (splash, auras, pools, trail defenders) do not call it.
+   private canTarget(cr: CreatureRuntime): boolean {
+-    return isTargetable(CREATURES[cr.type].camo, cr.x, cr.y, this.lensRings);
++    // S-204: on Easy a Pirate Wraith is plainly visible and shootable (camoEasyVisible).
++    const cd = CREATURES[cr.type];
++    return isTargetable(cd.camo && !(cd.camoEasyVisible && this.difficulty === 'easy'), cr.x, cr.y, this.lensRings);
+   }
+ 
+   // S-152: is this creature in the air right now? Use this at EVERY place that asks whether a creature flies
+@@ -2452,6 +2455,8 @@ export class BattleEngine {
+             ? 'IRON WARDEN FALLS!'
+             : cr.type === 'frostwyrm'
+             ? 'THE WYRM FALLS!'
++            : cr.type === 'leviathan'
++            ? 'THE LEVIATHAN FALLS!'
+             : 'THORNKING FALLS!';
+         this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+         this.rings.push({
+@@ -3126,6 +3131,19 @@ export class BattleEngine {
+           // S-152B look: AI Studio may restyle
+           this.spawnFloatingText(cr.x, cr.y - 124, 'WITCH CALL!', '#c4b5fd', 1.1);
+         }
++      } else if (cr.type === 'leviathan') {
++        // S-204 The Leviathan. Deep Call: under each share of its health in LEVIATHAN_RULES.callAt it calls callCount Eel Strikes beside it.
++        const frac = cr.hp / Math.max(1, cr.maxHp);
++        const k = cr.summonsUsed / Math.max(1, LEVIATHAN_RULES.callCount);
++        if (k < LEVIATHAN_RULES.callAt.length && frac < LEVIATHAN_RULES.callAt[k]) {
++          cr.summonsUsed += LEVIATHAN_RULES.callCount;
++          for (let j = 0; j < LEVIATHAN_RULES.callCount; j++) {
++            this.spawnCreature('eelstrike', LEVIATHAN_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 1) * 18, false, cr.pathIdx);
++          }
++          // S-204 look: AI Studio may restyle
++          this.spawnBurst(cr.x, cr.y - 10, '#38bdf8', 14);
++          this.spawnFloatingText(cr.x, cr.y - 124, 'DEEP CALL!', '#7dd3fc', 1.1);
++        }
+       } else if (cr.type === 'ironwarden') {
+         // The Iron Warden boss: periodic Iron Aegis warhammer slam shields nearby escorts & spawns Cinder Imps
+         cr.abilityCd -= dt;
+@@ -4124,6 +4142,7 @@ export class BattleEngine {
+         let hitAny = false;
+         for (const cr of this.creatures) {
+           if (!cr.alive || this.isFlying(cr)) continue;
++          if (CREATURES[cr.type].leapsTraps) continue; // S-204: the Eel Strike leaps a Spike Pit
+           if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx) {
+             hitAny = true;
+             this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+@@ -4325,6 +4344,8 @@ export class BattleEngine {
+         if (def.holding.length < holdCap) {
+           for (const cr of this.creatures) {
+             if (!cr.alive || cr.heldBy || this.isFlying(cr) || def.holding.length >= holdCap) continue;
++            // S-204: the Eel Strike leaps over a Golem and the Leviathan is too big to hold.
++            if (CREATURES[cr.type].leapsTraps || CREATURES[cr.type].noHold) continue;
+             if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= 68) {
+               cr.heldBy = def;
+               def.holding.push(cr);
+@@ -6072,6 +6093,8 @@ export class BattleEngine {
+     ctx.translate(cr.x, cr.y);
+     // S-134 look: AI Studio may restyle. Hidden (camo) creatures outside every Lens ring are drawn faint.
+     if (!this.canTarget(cr)) ctx.globalAlpha = 0.35;
++    // S-204 look: AI Studio may restyle. On Easy a Pirate Wraith shimmers (faint, still shootable).
++    else if (CREATURES[cr.type].camoEasyVisible && this.difficulty === 'easy') ctx.globalAlpha = 0.62 + 0.18 * Math.sin(cr.animPhase * 1.7);
+ 
+     const facingLeft = cr.vx < -0.05;
+     const isFrozen = cr.freezeTimer > 0;
+@@ -6219,7 +6242,7 @@ export class BattleEngine {
+       : Math.sin(cr.animPhase) * 0.07;
+ 
+     const drawH =
+-      cr.type === 'frostwyrm'
++      cr.type === 'frostwyrm' || cr.type === 'leviathan'
+         ? 144
+         : cr.type === 'ironwarden'
+         ? 136
+@@ -6275,6 +6298,10 @@ export class BattleEngine {
+         ? 110
+         : cr.type === 'jellydrifter'
+         ? 82
++        : cr.type === 'eelstrike'
++        ? 70
++        : cr.type === 'piratewraith'
++        ? 84
+         : 58;
+ 
+     const drawW = sprite
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index dabb07d..8f10df9 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -50,6 +50,9 @@ export type SpriteKey =
+   | 'tiderunner'
+   | 'barnaclebrute'
+   | 'jellydrifter'
++  | 'eelstrike'
++  | 'piratewraith'
++  | 'leviathan'
+   | 'warden';
+ 
+ export interface SpriteAsset {
+@@ -144,6 +147,10 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   tiderunner: '/src/assets/images/sprite_tide_runner_1797046663491.jpg',
+   barnaclebrute: '/src/assets/images/sprite_barnacle_brute_1797128299965.jpg',
+   jellydrifter: '/src/assets/images/sprite_jelly_drifter_1797128447318.jpg',
++  // S-204: stand-in pictures (the Tide Runner, the Gale Wraith and the Frostfang Wyrm). AI Studio points these at the banked art.
++  eelstrike: '/src/assets/images/sprite_tide_runner_1797046663491.jpg',
++  piratewraith: '/src/assets/images/sprite_gale_wraith_1795720707207.jpg',
++  leviathan: '/src/assets/images/sprite_frostfang_wyrm_boss_1796913510250.jpg',
+   warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+ };
+ 

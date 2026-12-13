@@ -1,0 +1,189 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (9 edits)
+Written and tested by Claude on Studio commit ae13bf5. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 9 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 9 (near line 14) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  LevelConfig,
+  specOpensLabel,
+  FROSTFANG_RULES,
+  HARPOON_RULES,
+  HEALER_RULES,
+  isHealer,
+----- REPLACE it with this exact text -----
+  LevelConfig,
+  specOpensLabel,
+  FROSTFANG_RULES,
+  LEVIATHAN_RULES,
+  HARPOON_RULES,
+  HEALER_RULES,
+  isHealer,
+----- END EDIT -----
+
+===== EDIT 2 of 9 (near line 1919; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  // Use this at EVERY place a defender picks a target. Area effects (splash, auras, pools, trail defenders) do not call it.
+  private canTarget(cr: CreatureRuntime): boolean {
+    return isTargetable(CREATURES[cr.type].camo, cr.x, cr.y, this.lensRings);
+  }
+
+  // S-152: is this creature in the air right now? Use this at EVERY place that asks whether a creature flies
+----- REPLACE it with this exact text -----
+
+  // Use this at EVERY place a defender picks a target. Area effects (splash, auras, pools, trail defenders) do not call it.
+  private canTarget(cr: CreatureRuntime): boolean {
+    // S-204: on Easy a Pirate Wraith is plainly visible and shootable (camoEasyVisible).
+    const cd = CREATURES[cr.type];
+    return isTargetable(cd.camo && !(cd.camoEasyVisible && this.difficulty === 'easy'), cr.x, cr.y, this.lensRings);
+  }
+
+  // S-152: is this creature in the air right now? Use this at EVERY place that asks whether a creature flies
+----- END EDIT -----
+
+===== EDIT 3 of 9 (near line 2452; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 'IRON WARDEN FALLS!'
+            : cr.type === 'frostwyrm'
+            ? 'THE WYRM FALLS!'
+            : 'THORNKING FALLS!';
+        this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+        this.rings.push({
+----- REPLACE it with this exact text -----
+            ? 'IRON WARDEN FALLS!'
+            : cr.type === 'frostwyrm'
+            ? 'THE WYRM FALLS!'
+            : cr.type === 'leviathan'
+            ? 'THE LEVIATHAN FALLS!'
+            : 'THORNKING FALLS!';
+        this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+        this.rings.push({
+----- END EDIT -----
+
+===== EDIT 4 of 9 (near line 3125; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          }
+          // S-152B look: AI Studio may restyle
+          this.spawnFloatingText(cr.x, cr.y - 124, 'WITCH CALL!', '#c4b5fd', 1.1);
+        }
+      } else if (cr.type === 'ironwarden') {
+        // The Iron Warden boss: periodic Iron Aegis warhammer slam shields nearby escorts & spawns Cinder Imps
+----- REPLACE it with this exact text -----
+          }
+          // S-152B look: AI Studio may restyle
+          this.spawnFloatingText(cr.x, cr.y - 124, 'WITCH CALL!', '#c4b5fd', 1.1);
+        }
+      } else if (cr.type === 'leviathan') {
+        // S-204 The Leviathan. Deep Call: under each share of its health in LEVIATHAN_RULES.callAt it calls callCount Eel Strikes beside it.
+        const frac = cr.hp / Math.max(1, cr.maxHp);
+        const k = cr.summonsUsed / Math.max(1, LEVIATHAN_RULES.callCount);
+        if (k < LEVIATHAN_RULES.callAt.length && frac < LEVIATHAN_RULES.callAt[k]) {
+          cr.summonsUsed += LEVIATHAN_RULES.callCount;
+          for (let j = 0; j < LEVIATHAN_RULES.callCount; j++) {
+            this.spawnCreature('eelstrike', LEVIATHAN_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 1) * 18, false, cr.pathIdx);
+          }
+          // S-204 look: AI Studio may restyle
+          this.spawnBurst(cr.x, cr.y - 10, '#38bdf8', 14);
+          this.spawnFloatingText(cr.x, cr.y - 124, 'DEEP CALL!', '#7dd3fc', 1.1);
+        }
+      } else if (cr.type === 'ironwarden') {
+        // The Iron Warden boss: periodic Iron Aegis warhammer slam shields nearby escorts & spawns Cinder Imps
+----- END EDIT -----
+
+===== EDIT 5 of 9 (near line 4124; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        let hitAny = false;
+        for (const cr of this.creatures) {
+          if (!cr.alive || this.isFlying(cr)) continue;
+          if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx) {
+            hitAny = true;
+            this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+----- REPLACE it with this exact text -----
+        let hitAny = false;
+        for (const cr of this.creatures) {
+          if (!cr.alive || this.isFlying(cr)) continue;
+          if (CREATURES[cr.type].leapsTraps) continue; // S-204: the Eel Strike leaps a Spike Pit
+          if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx) {
+            hitAny = true;
+            this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+----- END EDIT -----
+
+===== EDIT 6 of 9 (near line 4325; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        if (def.holding.length < holdCap) {
+          for (const cr of this.creatures) {
+            if (!cr.alive || cr.heldBy || this.isFlying(cr) || def.holding.length >= holdCap) continue;
+            if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= 68) {
+              cr.heldBy = def;
+              def.holding.push(cr);
+----- REPLACE it with this exact text -----
+        if (def.holding.length < holdCap) {
+          for (const cr of this.creatures) {
+            if (!cr.alive || cr.heldBy || this.isFlying(cr) || def.holding.length >= holdCap) continue;
+            // S-204: the Eel Strike leaps over a Golem and the Leviathan is too big to hold.
+            if (CREATURES[cr.type].leapsTraps || CREATURES[cr.type].noHold) continue;
+            if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= 68) {
+              cr.heldBy = def;
+              def.holding.push(cr);
+----- END EDIT -----
+
+===== EDIT 7 of 9 (near line 6072; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    ctx.translate(cr.x, cr.y);
+    // S-134 look: AI Studio may restyle. Hidden (camo) creatures outside every Lens ring are drawn faint.
+    if (!this.canTarget(cr)) ctx.globalAlpha = 0.35;
+
+    const facingLeft = cr.vx < -0.05;
+    const isFrozen = cr.freezeTimer > 0;
+----- REPLACE it with this exact text -----
+    ctx.translate(cr.x, cr.y);
+    // S-134 look: AI Studio may restyle. Hidden (camo) creatures outside every Lens ring are drawn faint.
+    if (!this.canTarget(cr)) ctx.globalAlpha = 0.35;
+    // S-204 look: AI Studio may restyle. On Easy a Pirate Wraith shimmers (faint, still shootable).
+    else if (CREATURES[cr.type].camoEasyVisible && this.difficulty === 'easy') ctx.globalAlpha = 0.62 + 0.18 * Math.sin(cr.animPhase * 1.7);
+
+    const facingLeft = cr.vx < -0.05;
+    const isFrozen = cr.freezeTimer > 0;
+----- END EDIT -----
+
+===== EDIT 8 of 9 (near line 6219; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      : Math.sin(cr.animPhase) * 0.07;
+
+    const drawH =
+      cr.type === 'frostwyrm'
+        ? 144
+        : cr.type === 'ironwarden'
+        ? 136
+----- REPLACE it with this exact text -----
+      : Math.sin(cr.animPhase) * 0.07;
+
+    const drawH =
+      cr.type === 'frostwyrm' || cr.type === 'leviathan'
+        ? 144
+        : cr.type === 'ironwarden'
+        ? 136
+----- END EDIT -----
+
+===== EDIT 9 of 9 (near line 6275; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 110
+        : cr.type === 'jellydrifter'
+        ? 82
+        : 58;
+
+    const drawW = sprite
+----- REPLACE it with this exact text -----
+        ? 110
+        : cr.type === 'jellydrifter'
+        ? 82
+        : cr.type === 'eelstrike'
+        ? 70
+        : cr.type === 'piratewraith'
+        ? 84
+        : 58;
+
+    const drawW = sprite
+----- END EDIT -----

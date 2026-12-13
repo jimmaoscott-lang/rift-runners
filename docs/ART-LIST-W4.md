@@ -270,6 +270,94 @@ The fog cloud (bright yellow-green toxic cloud with slow bubbles on the road; cr
 
 ---
 
+## Level 5: The Leviathan Deep (the World 4 boss level)
+
+Reading lesson: ea, ow and oo, each with two sounds. A drowned sea shrine at low tide: two roads that never meet, one from a sea cave in the west and one from a wrecked reef in the east, zigzag across the tidal flats to a broken altar in the middle. Two bays of dark deep water cut in from the top and bottom edges, north and south of the altar; only the new Net Boat can float there. New tower: Net Boat. New creatures: Eel Strike, Pirate Wraith and the boss, The Leviathan. Brief: `docs/BRIEF-W4-L5.md` (sections 1, 3, 4 and 10). Map sketch: `docs/W4-L5-map-sketch.png`.
+
+**Order for W4-L5:** bank all five pieces before you run S-203 (the map prompt). S-204 and S-205 point the sprites at them. All five together are under 0.8 MB and 5 files.
+
+**Water (Claude's call, Dec 13):** this map has two deep bays that the game treats as water: no ordinary tower can stand in them and the Net Boat can only stand there. Paint them as dark, clearly deeper water than the pools elsewhere, with a soft shore line, so a student can see where boats go. Small tide pools stay buildable sand.
+
+### [ ] W4-L5-A. Map: The Leviathan Deep
+
+- **Where used:** the battlefield of W4-L5. The map prompt traces both roads and both bays on it, so the shapes must follow the layout below and the sketch `docs/W4-L5-map-sketch.png`.
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **Rift A** in a sea cave in the west cliff at (0.04, 0.30). **Rift B** on a wrecked reef at the east edge at (0.96, 0.70), a rotting ship hull half sunk beside it. Each rift is a purple swirl.
+  - **Road A (west)** zigzags: (0.04, 0.30), (0.10, 0.70), (0.187, 0.22), (0.273, 0.70), (0.36, 0.22), (0.42, 0.50), (0.485, 0.50), then the **Rift Anchor** at (0.50, 0.50).
+  - **Road B (east)** is the same shape turned half a turn: (0.96, 0.70), (0.90, 0.30), (0.813, 0.78), (0.727, 0.30), (0.64, 0.78), (0.58, 0.50), (0.515, 0.50), the same Anchor.
+  - **The two roads never touch** until the Anchor: the Anchor stands on the **broken altar of a drowned shrine** (round weathered stone with a cyan glow) in the middle, with cracked pillars and a few broken columns lying nearby.
+  - **Deep bays:** one cuts in from the top edge, between x 0.42 and 0.58, reaching down to y 0.29 at its tip. The other is the mirror from the bottom edge, up to y 0.71. Dark open water, deeper and darker than any tide pool, with a foam line along the shore. No road crosses a bay.
+  - **Between the folds:** wet sand flats, tide pools, broken pillars and a few dark rocks. Keep the sand inside the folds around (0.23, 0.47) and (0.77, 0.53) open, with only small details: towers stand there.
+- **Must show:** a drowned sea shrine at low tide, the cave in the west, the wrecked reef in the east, both bays, the altar. Both roads the same width and look as Saltglass Shore's road (cream with a thin darker edge). No painted tower pads.
+- **Keep clear of:** road, rift, Anchor or bay in the bottom-left corner (28% wide by 18% high; the Rift Locks bar sits there).
+- **Spec:** `src/assets/images/map_w4_l5_leviathan_deep_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** both roads start inside their own rift and zigzag the same way from opposite sides; they meet only at the altar; two dark bays, top and bottom middle, with no road in them; the insides of the folds are open sand; the bottom-left corner is plain sand; it looks like Saltglass Shore, not a cartoon (style lock); no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called The Leviathan Deep in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg): warm beige sand, cream road with a thin darker edge, the same road width. Scene: a drowned sea shrine at low tide. Positions are fractions of the picture's width and height, from the top left. In the west cliff is a sea cave with one purple swirling rift mouth at (0.04, 0.30). On the east edge, on a wrecked reef beside a rotting half-sunk ship hull, is a second purple swirling rift at (0.96, 0.70). The west road zigzags from the cave through (0.10, 0.70), (0.187, 0.22), (0.273, 0.70), (0.36, 0.22), (0.42, 0.50) and (0.485, 0.50) to the middle of the map at (0.50, 0.50). The east road is the same shape turned half a turn: from the reef through (0.90, 0.30), (0.813, 0.78), (0.727, 0.30), (0.64, 0.78), (0.58, 0.50) and (0.515, 0.50) to the same middle point. The two roads never touch until the middle. At (0.50, 0.50) stands the broken altar of a drowned shrine: round weathered stone with a glowing cyan light, cracked pillars and a few broken columns lying near it. Two bays of dark, deep open water cut into the map: one from the top edge between x 0.42 and 0.58, reaching down to y 0.29, and one from the bottom edge between x 0.42 and 0.58, reaching up to y 0.71. The bays are much darker and deeper than any tide pool, with a foam line along the shore, and no road crosses them. Between the folds of the roads: wet sand flats, small tide pools, broken pillars and a few dark rocks. Keep the sand inside the folds, around (0.23, 0.47) and (0.77, 0.53), open with only small details. Keep the bottom-left corner (the left 28 percent of the width, the bottom 18 percent of the height) plain sand with no road, rift, bay or building. No text, no painted tower pads.
+Style lock: match the look of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg. A detailed hand-inked illustration with real texture everywhere: sand grain and ripples, darker wet sand near water, layered and cracked rock, foam lines, scattered pebbles, shells and seaweed across the whole map. Natural, slightly muted colors. Every shape is irregular and organic: rocks, coral, pools and islands have rough natural edges and are never neat geometric shapes (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w4_l5_leviathan_deep_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W4-L5-B. Net Boat (tower sprite)
+
+- **Where used:** the new tower (code id `net`, cost 88, at most 2). It floats anchored on deep water and never moves. Seen from above at the game's tower angle.
+- **Must show:** a small wooden rowboat or skiff, patched planks, an iron-banded barrel and one purple rift gem in the stern, with a net launcher on the bow: a short iron tube or crossbow frame with a rolled fishing net loaded in it and a coiled rope. A little water ripple around the hull is fine (inside the picture, closed by the outline).
+- **Different from:** every land tower (no stone base) and the Harpoon Gun (a salvage launcher on a barrel). The boat hull and the rolled net are the key shapes.
+- **Spec:** `src/assets/images/sprite_net_boat_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Fills about 85% of the square. Front and back look the same enough to work facing either way.
+- **Check it:** at 64 pixels it reads as a small boat with a net launcher; pure white background; clearly not a land tower.
+- **Art request:**
+
+```
+Make a game sprite of a Net Boat, a tower for a teen fantasy tower defense game, in the same style and from the same angle as the Frost Totem tower sprite (src/assets/images/sprite_frost_totem_1795459978997.jpg). A small wooden rowboat or skiff with patched planks, an iron-banded barrel and one purple glowing rift gem in the stern, and on the bow a net launcher: a short iron tube or crossbow frame with a rolled fishing net loaded in it and a coiled rope. A little water ripple closed in by the outline around the hull. Serious fantasy style, not cute, no faces, no text. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no text, closed dark outline all around. Save as src/assets/images/sprite_net_boat_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W4-L5-C. Eel Strike (creature sprite)
+
+- **Where used:** new creature (code id `eelstrike`; 150 health, very fast; it leaps over Stone Golems and Spike Pits). Drawn about 70 units tall, wider than tall.
+- **Must show:** a long, fast sea eel with short fins and **no legs**, caught in mid-leap: the body in a low arc, jaws open with sharp teeth, dark green-gray and slate with a pale belly and a faint purple glow along the lateral line and in the eyes.
+- **Different from:** the Tide Runner (a four-legged eel-lizard). No legs is the key difference.
+- **Spec:** `src/assets/images/sprite_eel_strike_<number>.jpg`. 512 x 512, white background, 30 to 90 KB. Faces **right**. Fills 85% of the square, wider than tall is fine.
+- **Check it:** at 64 pixels it reads as a leaping eel, long and legless; clearly not the Tide Runner; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of an Eel Strike, a fast creature for a teen fantasy tower defense game, in the same style as the Tide Runner sprite (src/assets/images/sprite_tide_runner_1797046663491.jpg). A long, fast sea eel with short fins and no legs, caught in mid-leap with its body in a low arc and its jaws open showing sharp teeth. Dark green-gray and slate with a pale belly, and a faint purple glow along its side and in its eyes. Not cute, no blood. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_eel_strike_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W4-L5-D. Pirate Wraith (creature sprite)
+
+- **Where used:** new creature (code id `piratewraith`; 190 health, flies, camo: only a Sentinel Lens reveals it on Normal and up; on Easy it shows as a faint shimmer and can be shot). The shimmer is drawn in code.
+- **Must show:** the ghost of a drowned pirate flying: a torn long coat and a tricorn hat, a ragged cape trailing behind, no legs (the coat fades into tatters and mist), pale teal glowing eyes and a faint teal glow along the edges of the coat. One rusty cutlass in a hand.
+- **Different from:** the Gale Wraith and the Mist Stalker (hooded shapes). The tricorn hat and the cutlass make it a pirate.
+- **Spec:** `src/assets/images/sprite_pirate_wraith_<number>.jpg`. 512 x 512, white background, 30 to 90 KB. Faces **right**. Fills 85% of the square, taller than wide is fine.
+- **Check it:** at 64 pixels it reads as a ghost with a pirate hat; not cute; pure white background (the mist is closed by a thin outline, not white).
+- **Art request:**
+
+```
+Make a game sprite of a Pirate Wraith, a flying ghost creature for a teen fantasy tower defense game, in the same style as the Gale Wraith sprite (src/assets/images/sprite_gale_wraith_1795720707207.jpg). The ghost of a drowned pirate in flight: a torn long coat and a tricorn hat, a ragged cape trailing behind, no legs because the coat fades into tatters and mist, pale teal glowing eyes and a faint teal glow along the edges of the coat, one rusty cutlass in a bony hand. Eerie, not cute, no blood, no skull face. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text; the mist is closed by a thin dark outline and never pure white. Save as src/assets/images/sprite_pirate_wraith_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W4-L5-E. The Leviathan (boss sprite)
+
+- **Where used:** the World 4 boss (code id `leviathan`; 1,600 health, slow, armored; calls Eel Strikes when hurt). Shown big on the map, with a boss bar. Drawn 144 units tall, the same as the Frostfang Wyrm.
+- **Must show:** a colossal armored sea beast as big as a ship, **heavy and wide, not a thin curled serpent** (Mr. Scott found the first Frostfang Wyrm looked like a seahorse). A broad crocodile-like head with a heavy jaw and big teeth, a thick neck, a back covered in overlapping barnacled shell plates like a sunken ship's hull, two big flippers, a thick straight tail with a fin, dark green-gray and slate with pale barnacles, a faint purple rift glow in the eyes and between the plates, a little seaweed hanging from it.
+- **Different from:** the Frostfang Wyrm (blue ice, wings), the Barnacle Brute (a shelled crab on four legs) and the Eel Strike (a thin eel). Big, plated, ship-sized and sea-colored.
+- **Spec:** `src/assets/images/sprite_leviathan_boss_<number>.jpg` (follows `sprite_frostfang_wyrm_boss_...`). 512 x 512 JPG, white background, 60 to 120 KB. Faces **right**. Fills 92% of the square.
+- **Check it:** at 90 pixels it reads as a huge armored sea beast with a plated back; it looks like a boss; it is not a seahorse or a thin snake; no white leaks inside the outline.
+- **Art request:**
+
+```
+Make a game sprite of the Leviathan, the boss of a teen fantasy tower defense world, a colossal armored sea beast as big as a ship. Heavy and wide, not a thin curled serpent and not a seahorse: a broad crocodile-like head with a heavy jaw and big teeth, a thick neck, a back covered in overlapping barnacled shell plates like the hull of a sunken ship, two big flippers, a thick straight tail with a fin, a little seaweed hanging from it. Dark green-gray and slate with pale barnacles, a faint purple rift glow in the eyes and between the plates. Much bigger and more detailed than a normal creature, menacing and serious, not cute, no blood. Facing right, side view. Hand-inked dark outline, painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, with a closed dark outline all around so no white leaks inside it. Save as src/assets/images/sprite_leviathan_boss_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects (drawn in code, nothing to bank)
+
+The Eel Strike's leap, the nets from the Net Boat (a green-white ripple ring), the boss's Deep Call ("DEEP CALL!" with a blue burst) and the Pirate Wraith's Easy shimmer are written in S-204 and S-205 (prewritten; AI Studio may restyle).
+
+---
+
 ## Later World 4 levels
 
-Added at each level's stage 2 (W4-L5). Every map request ends with the style lock above.
+Added at each level's stage 2 (World 5). Every map request ends with the style lock above.

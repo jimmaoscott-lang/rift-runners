@@ -1,0 +1,103 @@
+EDITS FOR src/balance/sim.ts  (5 edits)
+Written and tested by Claude on Studio commit ae13bf5. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 20) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  laserCannotHurt,
+  zapCannotHurt,
+  HERO_POWER_ORDER,
+  HERO_POWERS,
+  HeroPowerId,
+  LevelConfig,
+----- REPLACE it with this exact text -----
+  laserCannotHurt,
+  zapCannotHurt,
+  HERO_POWER_ORDER,
+  LEVIATHAN_RULES,
+  HERO_POWERS,
+  HeroPowerId,
+  LevelConfig,
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 1670; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  }
+
+  private canTarget(cr: CreatureRuntime): boolean {
+    return camoVisible(cr, this.detectRings);
+  }
+
+----- REPLACE it with this exact text -----
+  }
+
+  private canTarget(cr: CreatureRuntime): boolean {
+    // S-204: on Easy a Pirate Wraith is plainly visible (camoEasyVisible), as in the game.
+    if ((cr.cfg as any).camoEasyVisible && this.difficulty === 'easy') return true;
+    return camoVisible(cr, this.detectRings);
+  }
+
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 2315; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            this.spawnCreature('frostwitch', FROSTFANG_RULES.callHp, Math.max(0.01, cr.s - 0.02), k === 0 ? -18 : 18);
+          }
+        }
+      } else if (cr.type === 'ironwarden') {
+        // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
+        cr.abilityCd -= dt;
+----- REPLACE it with this exact text -----
+            this.spawnCreature('frostwitch', FROSTFANG_RULES.callHp, Math.max(0.01, cr.s - 0.02), k === 0 ? -18 : 18);
+          }
+        }
+      } else if (cr.type === 'leviathan') {
+        // S-204 Deep Call (as in the game): under each share in LEVIATHAN_RULES.callAt it calls callCount Eel Strikes beside it.
+        const frac = cr.hp / Math.max(1, cr.maxHp);
+        const k = cr.summonsUsed / Math.max(1, LEVIATHAN_RULES.callCount);
+        if (k < LEVIATHAN_RULES.callAt.length && frac < LEVIATHAN_RULES.callAt[k]) {
+          cr.summonsUsed += LEVIATHAN_RULES.callCount;
+          for (let j = 0; j < LEVIATHAN_RULES.callCount; j++) this.spawnCreature('eelstrike', LEVIATHAN_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 1) * 18);
+        }
+      } else if (cr.type === 'ironwarden') {
+        // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
+        cr.abilityCd -= dt;
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 2767; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        const rangePx = (st.radius || st.range || 2.2) * RANGE_UNIT_PX;
+        for (const cr of this.creatures) {
+          if (!cr.alive || this.isCreatureFlying(cr)) continue;
+          if (within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)) {
+            // S-198: a Poison Fog (acid) also takes armor off for armorShred seconds after the creature leaves it.
+            this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+----- REPLACE it with this exact text -----
+        const rangePx = (st.radius || st.range || 2.2) * RANGE_UNIT_PX;
+        for (const cr of this.creatures) {
+          if (!cr.alive || this.isCreatureFlying(cr)) continue;
+          if ((cr.cfg as any).leapsTraps) continue; // S-204: the Eel Strike leaps a Spike Pit
+          if (within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)) {
+            // S-198: a Poison Fog (acid) also takes armor off for armorShred seconds after the creature leaves it.
+            this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 2874; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            if (!cr.alive || cr.heldBy || this.isCreatureFlying(cr) || def.holding.length >= holdCap) {
+              continue;
+            }
+            if (within(cr.x - def.pad.x, cr.y - def.pad.y, 68)) {
+              cr.heldBy = def;
+              def.holding.push(cr);
+----- REPLACE it with this exact text -----
+            if (!cr.alive || cr.heldBy || this.isCreatureFlying(cr) || def.holding.length >= holdCap) {
+              continue;
+            }
+            if ((cr.cfg as any).leapsTraps || (cr.cfg as any).noHold) continue; // S-204: leaps the Golem; too big to hold
+            if (within(cr.x - def.pad.x, cr.y - def.pad.y, 68)) {
+              cr.heldBy = def;
+              def.holding.push(cr);
+----- END EDIT -----

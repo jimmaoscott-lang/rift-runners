@@ -1,0 +1,137 @@
+EDITS FOR src/data/level1.ts  (4 edits)
+Written and tested by Claude on Studio commit ae13bf5. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 188; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'siren'
+  | 'tiderunner'
+  | 'barnaclebrute'
+  | 'jellydrifter';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'siren'
+  | 'tiderunner'
+  | 'barnaclebrute'
+  | 'jellydrifter'
+  | 'eelstrike'
+  | 'piratewraith'
+  | 'leviathan';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 210; inside: export interface CreatureDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  fireResist?: number;
+  // S-198: 1 = zap does nothing (the Jelly Drifter), so a Tesla never aims or chains to it (zapCannotHurt).
+  electricResist?: number;
+  arrowResist?: number;
+  // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+  laserResist?: number;
+----- REPLACE it with this exact text -----
+  fireResist?: number;
+  // S-198: 1 = zap does nothing (the Jelly Drifter), so a Tesla never aims or chains to it (zapCannotHurt).
+  electricResist?: number;
+  // S-204: the Eel Strike leaps a Stone Golem (never held) and a Spike Pit (no damage). It does not leap a Poison Fog or a Gravity Snare.
+  leapsTraps?: boolean;
+  // S-204: a Stone Golem can never hold it (the Leviathan).
+  noHold?: boolean;
+  // S-204: a camo creature that is plainly visible and shootable on Easy (a faint shimmer). Normal and up: camo as usual.
+  camoEasyVisible?: boolean;
+  arrowResist?: number;
+  // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+  laserResist?: number;
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 1695; inside: export const FROSTFANG_RULES = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  callHp: 1.6,
+} as const;
+
+// S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
+// Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
+export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+----- REPLACE it with this exact text -----
+  callHp: 1.6,
+} as const;
+
+// S-204 (Claude, W4-L5 brief): the Leviathan's Deep Call. Under each of these shares of its health it calls callCount
+// Eel Strikes beside it (health multiplier callHp). The game engine and the Balance Lab both read this.
+// Do not change without Claude.
+export const LEVIATHAN_RULES = {
+  callAt: [0.66, 0.33],
+  callCount: 3,
+  callHp: 1,
+} as const;
+
+// S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
+// Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
+export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 2121; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    size: 1.0,
+    flying: true,
+    electricResist: 1,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    size: 1.0,
+    flying: true,
+    electricResist: 1,
+  },
+  // S-204: World 4 Level 5 creatures. Planned numbers (Power Plan), with the W4-L5 brief's changes: the Leviathan's health is
+  // 1,600 (plan 3,200). The Eel Strike is new (Mr. Scott, Dec 12). Do not change without Claude.
+  eelstrike: {
+    id: 'eelstrike',
+    name: 'Eel Strike',
+    hp: 150,
+    speed: 2.2,
+    anchor: 2,
+    shards: 5,
+    hit: 10,
+    size: 1.0,
+    slowResist: 0.3,
+    leapsTraps: true,
+  },
+  piratewraith: {
+    id: 'piratewraith',
+    name: 'Pirate Wraith',
+    hp: 190,
+    speed: 1.6,
+    anchor: 2,
+    shards: 6,
+    hit: 18,
+    size: 1.0,
+    flying: true,
+    arrowResist: 0.4,
+    camo: true,
+    camoEasyVisible: true,
+  },
+  leviathan: {
+    id: 'leviathan',
+    name: 'The Leviathan',
+    hp: 1600,
+    speed: 0.5,
+    anchor: 14,
+    shards: 90,
+    hit: 18,
+    size: 1.6,
+    isBoss: true,
+    armor: 0.5,
+    fireResist: 0.3,
+    slowResist: 0.6,
+    gravityResist: 0.95,
+    noHold: true,
+  },
+};
+
+----- END EDIT -----

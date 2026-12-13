@@ -1,0 +1,156 @@
+EDITS FOR src/data/level1.ts  (6 edits)
+Written and tested by Claude on Studio commit ae13bf5 with S-204 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 100; inside: export interface DefenderLevelStats {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  maxHits?: number;
+  foam?: number;
+  burnDps?: number;
+}
+
+export interface DefenderSpec {
+----- REPLACE it with this exact text -----
+  maxHits?: number;
+  foam?: number;
+  burnDps?: number;
+  // S-205: Net Boat. Grounding Nets pull a flier to the ground for groundsAir seconds, at most once every groundEvery seconds per flier.
+  groundsAir?: number;
+  groundEvery?: number;
+}
+
+export interface DefenderSpec {
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 127; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'harpoon'
+  | 'laser'
+  | 'mortar'
+  | 'fog';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'harpoon'
+  | 'laser'
+  | 'mortar'
+  | 'fog'
+  | 'net';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 146; inside: export interface DefenderDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  airOnly?: boolean;
+  // S-152: Flamethrower. groundOnly: aims at and damages creatures on the ground only (its splash too).
+  groundOnly?: boolean;
+  // S-163: Harpoon Gun. Damage times airBonus against a creature in the air (the Balance Lab reads it too).
+  airBonus?: number;
+  behavior?: DefenderType;
+----- REPLACE it with this exact text -----
+  airOnly?: boolean;
+  // S-152: Flamethrower. groundOnly: aims at and damages creatures on the ground only (its splash too).
+  groundOnly?: boolean;
+  // S-205: Net Boat. waterOnly: can only be built on deep water (the level's waterPolys), and no other tower can.
+  waterOnly?: boolean;
+  // S-163: Harpoon Gun. Damage times airBonus against a creature in the air (the Balance Lab reads it too).
+  airBonus?: number;
+  behavior?: DefenderType;
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 337; inside: export interface LevelConfig {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  freePlacement?: boolean;
+  noBuildZones?: Array<{ u: number; v: number; r: number; label?: string }>;
+  noBuildPolys?: Array<{ points: [number, number][]; label?: string }>;
+  backdropImage: string;
+  pathUv: [number, number][];
+  riverUv: [number, number][];
+----- REPLACE it with this exact text -----
+  freePlacement?: boolean;
+  noBuildZones?: Array<{ u: number; v: number; r: number; label?: string }>;
+  noBuildPolys?: Array<{ points: [number, number][]; label?: string }>;
+  // S-205: deep water (points as fractions of the map, like noBuildPolys). Only a waterOnly tower (the Net Boat) can be built
+  // here, and no other tower can. Do not list the same shape in noBuildPolys.
+  waterPolys?: Array<{ points: [number, number][]; label?: string }>;
+  backdropImage: string;
+  pathUv: [number, number][];
+  riverUv: [number, number][];
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 1639; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-198 (Claude, W4-L4 brief): zap does nothing to a creature with electricResist 1 (the Jelly Drifter). A Tesla
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-205: Net Boat (World 4 Level 5). A small boat anchored on deep water; it never moves. Slows ground and air creatures in
+  // its ring. The planned Net Launcher's numbers. Both specialties open with the tower (no reward path). At most 2 on the field.
+  // Grounding Nets pull a flier down for 2.5 s (once every 5 s per flier) so ground towers can hit it. The Balance Lab fights it
+  // as a Frost Totem with the same grounding (behavior 'frost'). Do not change without Claude.
+  net: {
+    id: 'net',
+    name: 'Net Boat',
+    shortName: 'Net',
+    desc: 'Goes on deep water. Its nets slow creatures. At most 2.',
+    kind: 'tower',
+    cost: 88,
+    up: [62, 92],
+    waterOnly: true,
+    behavior: 'frost',
+    damageType: 'frost',
+    levels: [
+      { range: 8.0, slow: 0.5 },
+      { range: 8.0, slow: 0.5 },
+      { range: 8.0, slow: 0.5 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Grounding Nets',
+        desc: 'Nets pull fliers down to the ground.',
+        cost: 145,
+        stats: { range: 8.5, slow: 0.55, groundsAir: 2.5, groundEvery: 5 },
+      },
+      b: {
+        id: 'b',
+        name: 'Barbed Nets',
+        desc: 'Nets that hurt.',
+        cost: 145,
+        stats: { range: 8.5, slow: 0.5, dps: 10 },
+      },
+    },
+  },
+};
+
+// S-198 (Claude, W4-L4 brief): zap does nothing to a creature with electricResist 1 (the Jelly Drifter). A Tesla
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 1747; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'laser',
+  'mortar',
+  'fog',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'laser',
+  'mortar',
+  'fog',
+  'net',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----

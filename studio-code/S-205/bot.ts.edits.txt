@@ -1,0 +1,115 @@
+EDITS FOR src/balance/bot.ts  (5 edits)
+Written and tested by Claude on Studio commit ae13bf5 with S-204 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 453; inside: function isLegalFreeSpot() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  }
+  if (level.noBuildPolys) {
+    for (const poly of level.noBuildPolys) {
+      if (isInsideNoBuildPoly(wx, wy, poly.points, 12)) {
+        return { valid: false, x: wx, y: wy, pathS: nearest.s };
+      }
+----- REPLACE it with this exact text -----
+  }
+  if (level.noBuildPolys) {
+    for (const poly of level.noBuildPolys) {
+      if (isInsideNoBuildPoly(wx, wy, poly.points, 12)) {
+        return { valid: false, x: wx, y: wy, pathS: nearest.s };
+      }
+    }
+  }
+  // S-205: no ordinary tower spot on deep water.
+  if (level.waterPolys) {
+    for (const poly of level.waterPolys) {
+      if (isInsideNoBuildPoly(wx, wy, poly.points, 12)) {
+        return { valid: false, x: wx, y: wy, pathS: nearest.s };
+      }
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 1452; inside: function generateRandomGenes() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  difficulty: DifficultyId,
+  startCrystalsOverride?: number
+): InternalTowerGene[] {
+  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower');
+  const availableTrails = level.defenders.filter((t) => getDef(t).kind === 'trail');
+  const allAvailable = level.defenders;
+  const levelWaves = getLevelWaves(level, difficulty);
+  const planHorizon = Math.max(2, Math.min(maxPlanWave, levelWaves.length));
+
+----- REPLACE it with this exact text -----
+  difficulty: DifficultyId,
+  startCrystalsOverride?: number
+): InternalTowerGene[] {
+  // S-205: the robot leaves the Net Boat alone until it has water spots (S-206).
+  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower' && !(getDef(t) as { waterOnly?: boolean }).waterOnly);
+  const availableTrails = level.defenders.filter((t) => getDef(t).kind === 'trail');
+  const allAvailable = level.defenders.filter((t) => !(getDef(t) as { waterOnly?: boolean }).waterOnly);
+  const levelWaves = getLevelWaves(level, difficulty);
+  const planHorizon = Math.max(2, Math.min(maxPlanWave, levelWaves.length));
+
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 1845; inside: function generateRandomGenesMrScott() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  startCrystalsOverride?: number,
+  opening: 'none' | 'a' | 'b' | 'c' = 'none'
+): { genes: InternalTowerGene[]; saveHeroPowers: boolean } {
+  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower');
+  const allAvailable = level.defenders;
+  const hasRail = allAvailable.includes('rail');
+  const hasArcher = allAvailable.includes('archer');
+  const hasGravity = allAvailable.includes('gravity');
+----- REPLACE it with this exact text -----
+  startCrystalsOverride?: number,
+  opening: 'none' | 'a' | 'b' | 'c' = 'none'
+): { genes: InternalTowerGene[]; saveHeroPowers: boolean } {
+  // S-205: the robot leaves the Net Boat alone until it has water spots (S-206).
+  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower' && !(getDef(t) as { waterOnly?: boolean }).waterOnly);
+  const allAvailable = level.defenders.filter((t) => !(getDef(t) as { waterOnly?: boolean }).waterOnly);
+  const hasRail = allAvailable.includes('rail');
+  const hasArcher = allAvailable.includes('archer');
+  const hasGravity = allAvailable.includes('gravity');
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 2624; inside: function mutateGenes() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (child.length === 0) return child;
+  const maxAddTowers = mrScottMode ? 18 : 14;
+
+  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower');
+  const availableTrails = level.defenders.filter((t) => getDef(t).kind === 'trail');
+  const levelWaves = getLevelWaves(level, difficulty);
+  const planHorizon = Math.max(2, Math.min(maxPlanWave, levelWaves.length));
+----- REPLACE it with this exact text -----
+  if (child.length === 0) return child;
+  const maxAddTowers = mrScottMode ? 18 : 14;
+
+  // S-205: the robot leaves the Net Boat alone until it has water spots (S-206).
+  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower' && !(getDef(t) as { waterOnly?: boolean }).waterOnly);
+  const availableTrails = level.defenders.filter((t) => getDef(t).kind === 'trail');
+  const levelWaves = getLevelWaves(level, difficulty);
+  const planHorizon = Math.max(2, Math.min(maxPlanWave, levelWaves.length));
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 2796; inside: function mutateGenes() =====
+----- FIND this exact text (it appears once; keep every space) -----
+      const waveCreatures =
+        levelThreats[Math.min(buyWave - 1, levelThreats.length - 1)]?.entries.map((e) => e.type) ||
+        allLevelCreatures;
+      const legalTypes = level.defenders.filter((t) => canAddDefenderType(t, child));
+      if (legalTypes.length > 0) {
+        const type =
+          pickWeightedCounterType(rng, legalTypes, waveCreatures, false) ||
+----- REPLACE it with this exact text -----
+      const waveCreatures =
+        levelThreats[Math.min(buyWave - 1, levelThreats.length - 1)]?.entries.map((e) => e.type) ||
+        allLevelCreatures;
+      const legalTypes = level.defenders.filter((t) => !(getDef(t) as { waterOnly?: boolean }).waterOnly && canAddDefenderType(t, child));
+      if (legalTypes.length > 0) {
+        const type =
+          pickWeightedCounterType(rng, legalTypes, waveCreatures, false) ||
+----- END EDIT -----

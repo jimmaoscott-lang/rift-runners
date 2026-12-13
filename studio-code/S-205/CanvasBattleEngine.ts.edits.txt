@@ -1,0 +1,168 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (6 edits)
+Written and tested by Claude on Studio commit ae13bf5 with S-204 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 224; inside: interface CreatureRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  frostWard?: number;
+  /** S-152B Frostfang Wyrm: seconds left on the ground after a Frost Breath swoop. */
+  swoopTimer?: number;
+  /** S-152B Frostfang Wyrm: torn wing, on the ground for good. */
+  landed?: boolean;
+}
+----- REPLACE it with this exact text -----
+  frostWard?: number;
+  /** S-152B Frostfang Wyrm: seconds left on the ground after a Frost Breath swoop. */
+  swoopTimer?: number;
+  /** S-205 Net Boat: seconds until Grounding Nets can pull this flier down again. */
+  netCool?: number;
+  /** S-152B Frostfang Wyrm: torn wing, on the ground for good. */
+  landed?: boolean;
+}
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 979; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+    if ((u < 0.36 && v > 0.79) || (u < 0.24 && v < 0.12)) {
+      return { x: wx, y: wy, s: 0, valid: false, reason: 'Keep HUD clear', kind: 'tower' };
+    }
+    // S-189: every point of the tower's base must clear the road (src/game/buildGround.ts).
+    const roadReason = towerRoadReason(this.level.id, wx, wy, (x, y) => this.nearestRoad(x, y).dist);
+----- REPLACE it with this exact text -----
+    }
+    if ((u < 0.36 && v > 0.79) || (u < 0.24 && v < 0.12)) {
+      return { x: wx, y: wy, s: 0, valid: false, reason: 'Keep HUD clear', kind: 'tower' };
+    }
+    {
+      // S-205: deep water (level.waterPolys, same rule as the Balance Lab). Only a waterOnly tower (the Net Boat) stands in it, with
+      // its whole base in the water; no other tower may stand in it or on its shore.
+      const wp = this.level.waterPolys || [];
+      if (cfg.waterOnly) {
+        const inside = (x: number, y: number) => wp.some((poly) => this.isInsideNoBuildPoly(x, y, poly.points, 0));
+        const all = [[0, 0], [16, 0], [-16, 0], [0, 16], [0, -16]].every(([dx, dy]) => inside(wx + dx, wy + dy));
+        if (!all) return { x: wx, y: wy, s: 0, valid: false, reason: 'Boats go on deep water', kind: 'tower' };
+        if (Math.hypot(wx - this.campPos.x, wy - this.campPos.y) < 78) {
+          return { x: wx, y: wy, s: 0, valid: false, reason: 'Too close to Anchor', kind: 'tower' };
+        }
+        for (const def of this.defenders) {
+          if (Math.hypot(wx - def.pad.x, wy - def.pad.y) < 48) {
+            return { x: wx, y: wy, s: 0, valid: false, reason: 'Space occupied', kind: 'tower' };
+          }
+        }
+        return { x: wx, y: wy, s: 0, valid: true, kind: 'tower' };
+      }
+      if (wp.some((poly) => this.isInsideNoBuildPoly(wx, wy, poly.points, 12))) {
+        return { x: wx, y: wy, s: 0, valid: false, reason: 'Deep water', kind: 'tower' };
+      }
+    }
+    // S-189: every point of the tower's base must clear the road (src/game/buildGround.ts).
+    const roadReason = towerRoadReason(this.level.id, wx, wy, (x, y) => this.nearestRoad(x, y).dist);
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 2957; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      }
+      if ((cr.frostWard || 0) > 0) cr.frostWard = Math.max(0, (cr.frostWard || 0) - dt);
+      if ((cr.swoopTimer || 0) > 0) cr.swoopTimer = Math.max(0, (cr.swoopTimer || 0) - dt);
+      if (cr.shieldTimer > 0) {
+        cr.shieldTimer = Math.max(0, cr.shieldTimer - dt);
+      }
+----- REPLACE it with this exact text -----
+      }
+      if ((cr.frostWard || 0) > 0) cr.frostWard = Math.max(0, (cr.frostWard || 0) - dt);
+      if ((cr.swoopTimer || 0) > 0) cr.swoopTimer = Math.max(0, (cr.swoopTimer || 0) - dt);
+      if ((cr.netCool || 0) > 0) cr.netCool = Math.max(0, (cr.netCool || 0) - dt);
+      if (cr.shieldTimer > 0) {
+        cr.shieldTimer = Math.max(0, cr.shieldTimer - dt);
+      }
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 4403; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        } else if (def.hp < def.maxHp) {
+          def.hp = Math.min(def.maxHp, def.hp + def.maxHp * 0.08 * dt);
+        }
+      } else if (def.type === 'frost') {
+        const rangePx = (st.range || 3.8) * this.RANGE_UNIT_PX;
+        let slowedAny = false;
+----- REPLACE it with this exact text -----
+        } else if (def.hp < def.maxHp) {
+          def.hp = Math.min(def.maxHp, def.hp + def.maxHp * 0.08 * dt);
+        }
+      } else if (def.type === 'net') {
+        // S-205 Net Boat. Slows every creature in its ring (ground and air); Grounding Nets (specialty a) pull a flier down for
+        // groundsAir seconds, at most once every groundEvery seconds per flier; Barbed Nets (specialty b) hurt (dps).
+        const rangePx = (st.range || 8) * this.RANGE_UNIT_PX;
+        const groundsAir = st.groundsAir || 0;
+        const groundEvery = st.groundEvery || 5;
+        let netted = false;
+        for (const cr of this.creatures) {
+          if (!cr.alive) continue;
+          if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) > rangePx) continue;
+          const crCfg = CREATURES[cr.type];
+          if (groundsAir && crCfg.flying && !((cr.netCool || 0) > 0)) {
+            cr.swoopTimer = Math.max(cr.swoopTimer || 0, groundsAir);
+            cr.netCool = groundEvery;
+            this.recordSupportEffect(cr, def.type, def);
+          }
+          if (!crCfg.frostproof) {
+            netted = true;
+            const resist = crCfg.slowResist || 0;
+            const mult = 1 - (st.slow || 0.5) * (1 - resist);
+            if (mult < cr.slowMult) cr.slowMult = mult;
+            cr.slowTimer = Math.max(cr.slowTimer, 0.45 * (1 - resist * 0.5));
+            if (mult < 1) this.recordSupportEffect(cr, def.type, def);
+          }
+          if (st.dps) {
+            this.damageCreature(cr, st.dps * rateBoost * dt, { damageType: 'frost', isDot: true, source: def.type, sourceDef: def });
+          }
+        }
+        if (netted && Math.random() < dt * 2.2) {
+          // S-205 look: AI Studio may restyle
+          this.rings.push({ x: def.pad.x, y: def.pad.y, r0: 16, r1: rangePx * 0.85, color: '#a7f3d0', lineWidth: 2.5, age: 0, life: 0.65 });
+        }
+      } else if (def.type === 'frost') {
+        const rangePx = (st.range || 3.8) * this.RANGE_UNIT_PX;
+        let slowedAny = false;
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 5522; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar'
+            ? 104
+            : this.buildSel === 'frost'
+            ? 102
+            : this.buildSel === 'golem'
+            ? 86
+----- REPLACE it with this exact text -----
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar'
+            ? 104
+            : this.buildSel === 'frost' || this.buildSel === 'net'
+            ? 102
+            : this.buildSel === 'golem'
+            ? 86
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 5953; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 108
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar'
+        ? 104
+        : def.type === 'frost'
+        ? 102
+        : def.type === 'golem'
+        ? 86
+----- REPLACE it with this exact text -----
+        ? 108
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar'
+        ? 104
+        : def.type === 'frost' || def.type === 'net'
+        ? 102
+        : def.type === 'golem'
+        ? 86
+----- END EDIT -----

@@ -7,7 +7,7 @@ for f in sorted(os.listdir(folder)):
     if not f.endswith('.edits.txt'): continue
     t = open(os.path.join(folder, f), encoding='utf-8').read()
     rel = re.match(r'EDITS FOR (\S+)', t).group(1)
-    blocks = re.findall(r'----- FIND this exact text \(it appears once; keep every space\) -----\n(.*?)\n----- REPLACE it with this exact text -----\n(.*?)\n----- END -----', t, re.S)
+    blocks = re.findall(r'----- FIND this exact text[^\n]*\n(.*?)\n----- REPLACE it with this exact text -----\n(.*?)\n----- END(?: EDIT)? -----', t, re.S)
     s = open(os.path.join(base, rel), encoding='utf-8').read()
     for fi, rp in blocks:
         assert s.count(fi) == 1, (f, fi[:80]); s = s.replace(fi, rp)

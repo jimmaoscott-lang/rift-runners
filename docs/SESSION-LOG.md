@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: W4-L5 stage 2, World prompts (Sonnet)
+
+- Mr. Scott skipped the listening check for now ("move forward with world prompt"). The listening page stays rebuilt with 114 clips under Changed only.
+- Wrote and tested on scratch copies of ae13bf5: S-204 (Eel Strike leaps Golems and Spike Pits; Pirate Wraith visible on Easy only; Leviathan 1,600 health, no hold, Deep Call at 66% and 33%), S-205 (Net Boat, `waterOnly`, `waterPolys`, Grounding and Barbed specs, robot ignores water), S-206 (own waves, 700 crystals, `separateRoads` robot: two anchors, 50/50 split, one Lens per road). Each folder has edits, a patch, a test and a README in `studio-code/`.
+- Tests: s204 7 of 7, s205 7 of 7, s206 4 of 4; browser 10 of 10 (S-204) and 15 of 15 (S-205) at both sizes; the whole chain applies to a clean ae13bf5 (`tools/studio-tests/apply_edits_inplace.py`), lint and build pass; golden W4-L4 0 moved; `runBalanceBot` output identical on W4-L4 Hard, W3-L5 Normal, W2-L3 Expert.
+- Draft health on a mocked map (no Net Boat in the robot): Easy 73, Normal 59, Hard 53, Expert 36. Brief targets 85, 59, 45, 23. Claude sets final health at stage 6.
+- Wrote S-203 (map prompt for AI Studio) and the W4-L5 art list (A to E). Prompts in `docs/STUDIO-PROMPTS.md` in run order S-204, S-205, S-203, S-206.
+- Open: Mr. Scott's listening list; five pictures to bank; BUILD.md section 3 item 8 is out of date (S-206 prompt fixes it).
+
 ## December 13, 2026: Test 100, S-201 and S-202 tested; W4-L5 stage 4 listening page
 
 Sonnet. Studio read at ae13bf5 (one commit on 7722e98); Studio repo only read.

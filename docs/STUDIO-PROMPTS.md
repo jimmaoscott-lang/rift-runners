@@ -23,6 +23,160 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## W4-L5 batch: S-204, S-205, S-203, S-206 (run in this order, sync once after S-206)
+
+The batch builds The Leviathan Deep's creatures, the Net Boat, the map and the waves. Needs the banked pictures from `docs/ART-LIST-W4.md` (Level 5, pieces A to E) before S-205 and S-203: the Net Boat, Eel Strike, Pirate Wraith and Leviathan sprites and the map. S-204 and S-205 have a stand-in picture so they build without art, then you point the keys at the banked pictures. The level stays unlinked from play until S-206 turns on its waves.
+
+---
+
+## S-206: The Leviathan Deep's waves, health, start money and the two-road robot
+
+Status: ready
+Prewritten code: yes (studio-code/S-206)
+Goes with: W4-L5 stage 2 (World prompts). Run last, after S-204, S-205 and S-203. **Sync now** (the end of the batch).
+
+Why: gives the level its own 8 waves (wraiths and the Leviathan on the east road only), draft health, 700 start crystals and the Net Boat in its tower list, and teaches the Balance Lab robot to defend two roads that never meet.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-206: The Leviathan Deep's waves, health and the two-road Lab robot. Do only this task. S-204, S-205 and S-203 must already be built.
+
+Copy studio-code/S-206 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (2 edits)
+- src/balance/bot.ts: bot.ts.edits.txt (7 edits)
+Leave alone: speech, save data, words, runes, locks, every other level, every screen, the map and the water from S-203.
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, add: "The Leviathan Deep (W4-L5), Dec 13: on Easy only the Pirate Wraiths are visible (a faint shimmer, towers can still shoot them); Normal and up keep them invisible. The Net Boat stays anchored on its deep bay (it does not drift). The Leviathan always comes up the east road. The two roads never meet; one Rift Anchor. Health numbers are drafts until Claude's stage 6 test." Also change BUILD.md section 3 item 8 (it is out of date; the Net Boat is built now): say "8. The Net Boat is built (S-205): deep water only, at most 2."
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-206: The Leviathan Deep waves, draft health, 700 start crystals, Net Boat in the tower list, two-road robot (studio-code/S-206)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The Net Boat shows in The Leviathan Deep's tower bar and can be placed only on the two dark bays.
+3. Waves 1 to 7 and the Final Wave run. Pirate Wraiths come only from the east rift. The Leviathan comes only in the Final Wave, on the east road.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code applied; s206.test.ts 4 of 4; the Lab robot output on W4-L4, W3-L5 and W2-L3 unchanged; health runs (tools/difficulty/score.mts) at all four difficulties against the brief's targets; set the final health; play the level at both sizes; trace the tower ground (stage 6).
+
+---
+
+## S-203: The Leviathan Deep's map, the two roads and the deep bays
+
+Status: ready
+Prewritten code: no (wire the banked painting and trace the roads and the water; Claude traces the tower ground at stage 6)
+Goes with: W4-L5 stage 5 (World). Needs banked art W4-L5-A (docs/ART-LIST-W4.md, Level 5). Run after S-205. **Sync now** is not needed; the batch syncs after S-206.
+
+Why: The Leviathan Deep still borrows Barnacle Wreck's map. Its own map has two roads that never meet, from a sea cave in the west and a wrecked reef in the east, each folding three times to the altar where the Rift Anchor stands, and two bays of deep water that only the Net Boat may use.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-203: give The Leviathan Deep (W4_LEVEL5 in src/data/level1.ts) its own map. Do only this task. S-205 must already be built, and the painting src/assets/images/map_w4_l5_leviathan_deep_<number>.jpg must be in the project (banked from docs/ART-LIST-W4.md, Level 5, piece A, in the jimmaoscott-lang/rift-runners repo).
+
+Files to change: src/data/level1.ts (W4_LEVEL5 only: add the map fields below directly after the line "  name: 'The Leviathan Deep'," inside it, or wherever its name line is), src/game/sprites.ts (the 'w4-l5' MAP_URLS line), src/data/buildGround.ts (delete only the stand-in at the end: the line "BUILD_GROUND['w4-l5'] = BUILD_GROUND['w4-l4'];" and the comment just above it), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else in W4_LEVEL5 (words, runes, locks, towers, waves, health), every other level and every other BUILD_GROUND entry, src/balance/, the battle engine.
+
+1. backdropImage: the banked painting's path. In MAP_URLS set 'w4-l5' to the same file and delete the stand-in line that points it at 'w4-l4' and its comment.
+2. Trace the two painted roads down their middle, as [u, v] fractions of the picture's width and height (1400 x 782), 15 to 30 points each, like other levels' pathUv:
+   - pathUv: starts in the middle of rift A (the west sea cave) and follows road A to the altar.
+   - extraPathsUv: [ <one list> ]: starts in the middle of rift B (the east wrecked reef) and follows road B to the same altar.
+   - Both lists must END on the exact same last point (the Anchor). Before that they must not share any point.
+   - The layout they should follow (from the brief): road A (0.04, 0.30), (0.10, 0.70), (0.187, 0.22), (0.273, 0.70), (0.36, 0.22), (0.42, 0.50), (0.485, 0.50), Anchor (0.50, 0.50). Road B (0.96, 0.70), (0.90, 0.30), (0.813, 0.78), (0.727, 0.30), (0.64, 0.78), (0.58, 0.50), (0.515, 0.50), the same Anchor. Put points on every bend so the line stays on the painted road. Trace what is painted; where the painting differs from these numbers, follow the painting.
+3. riftUv: the middle of rift A. extraRiftsUv: [ [u, v] of the middle of rift B ]. campUv: the Anchor on the altar (the last point of both roads). wardenUv: open sand beside the altar, not on a road and not in a bay.
+4. waterPolys (NOT noBuildPolys; S-205 added this field): trace the two bays of dark deep water, each as one polygon with a label ("North bay", "South bay"), 10 to 20 points each, following the painted shoreline and staying a little inside it. The tide pools elsewhere are not deep water; leave them out.
+5. noBuildPolys (each with a label), traced from the painting and kept tight: the altar and its pillars around the Anchor; the west cliff and sea cave around rift A; the wrecked ship hull and the reef around rift B. The sand, wet sand, small pools and the open sand inside the folds stay buildable (Claude traces small rocks in the tower ground next). Keep the bottom-left Locks bar corner clear as usual. riverUv: [].
+6. Do not add pads; the level keeps Free Placement.
+7. Point the sprite keys at the banked pictures (they sit in src/assets/images, from docs/ART-LIST-W4.md, Level 5): eelstrike, piratewraith, leviathan and net in src/game/sprites.ts. Replace the stand-in paths S-204 and S-205 left (the Tide Runner, Gale Wraith, Frostfang Wyrm and Frost Totem pictures). If a banked picture is missing, leave that key's stand-in and say which one.
+8. In BUILD.md, Mr. Scott's decisions, add: "The Leviathan Deep map (S-203): two roads that never meet, from a west cave and an east reef, to one Anchor on the altar; the two dark bays are deep water (waterPolys), where only the Net Boat can be built. Claude traces the tower ground (BUILD_GROUND['w4-l5']) in a later prompt."
+9. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-203: The Leviathan Deep map, two traced roads, two deep bays, sprite keys pointed at banked art; Barnacle Wreck stand-ins removed."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open The Leviathan Deep. The painting shows; the creature paths start at the two rifts and walk the two painted roads without cutting corners.
+3. An ordinary tower cannot be placed in either dark bay or on the roads or the altar; it can be placed on the sand inside the folds.
+4. The Net Boat can be placed in a bay and nowhere on land.
+
+CLAUDE TESTS AFTER:
+Overlay the traced roads and bays on the painting; two-road coverage (sketch 0.71), the two strong areas, bay polygons inside the painted water; then trace the tower ground (tools/placement/README.md, "A new map") for the stage 6 prompt.
+
+---
+
+## S-205: The Net Boat and deep water
+
+Status: ready
+Prewritten code: yes (studio-code/S-205)
+Goes with: W4-L5 stage 2 (World prompts). Run after S-204. Needs banked art W4-L5-B (the Net Boat); builds with a stand-in without it.
+
+Why: adds the new tower. A Net Boat floats on deep water, never moves, slows creatures with nets, and its two specs pull fliers down to the ground or hurt what they catch. Only two at a time.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-205: the Net Boat and deep water. Do only this task. S-204 must already be built.
+
+Copy studio-code/S-205 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (6 edits)
+- src/game/CanvasBattleEngine.ts: CanvasBattleEngine.ts.edits.txt (6 edits)
+- src/balance/sim.ts: sim.ts.edits.txt (4 edits)
+- src/balance/bot.ts: bot.ts.edits.txt (5 edits)
+- src/data/ellSpanish.ts: ellSpanish.ts.edits.txt (1 edit)
+- src/balance/planned/plannedLevels.ts: plannedLevels.ts.edits.txt (1 edit)
+- src/balance/testPlans.ts: testPlans.ts.edits.txt (1 edit)
+- src/game/sprites.ts: sprites.ts.edits.txt (2 edits)
+Leave alone: speech, save data, words, every level's lists, every screen layout. No level lists the Net Boat yet.
+
+Then: if the banked picture src/assets/images/sprite_net_boat_<number>.jpg exists (docs/ART-LIST-W4.md, Level 5, piece B), change the 'net' key in src/game/sprites.ts from the stand-in to that picture. If not, leave the stand-in and say so.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-205: Net Boat and deep water (studio-code/S-205)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing else in the game changed: play one level quickly; towers, creatures and menus all look and act as before.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code applied; s205.test.ts 7 of 7; s205_game.py at both sizes (15 of 15); golden plans 0 moved.
+
+---
+
+## S-204: The Eel Strike, the Pirate Wraith and the Leviathan
+
+Status: ready
+Prewritten code: yes (studio-code/S-204)
+Goes with: W4-L5 stage 2 (World prompts). Run first in the batch. Needs banked art W4-L5-C, D and E; builds with stand-ins without it.
+
+Why: adds the three new creatures. The Eel Strike is fast and leaps over a Stone Golem and a Spike Pit. The Pirate Wraith flies and is invisible except on Easy. The Leviathan is the World 4 boss: a Golem cannot hold it, and it calls three Eel Strikes at two-thirds and at one-third health ("Deep Call").
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-204: the Eel Strike, the Pirate Wraith and the Leviathan. Do only this task. S-201 and S-202 must already be built.
+
+Copy studio-code/S-204 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (4 edits)
+- src/game/CanvasBattleEngine.ts: CanvasBattleEngine.ts.edits.txt (9 edits)
+- src/balance/sim.ts: sim.ts.edits.txt (5 edits)
+- src/data/intel.ts: intel.ts.edits.txt (1 edit)
+- src/balance/testPlans.ts: testPlans.ts.edits.txt (1 edit)
+- src/game/sprites.ts: sprites.ts.edits.txt (2 edits)
+Leave alone: speech, save data, words, every level's waves and lists, every screen layout. No level lists the new creatures yet.
+
+Then: point the three sprite keys at the banked pictures if they exist in src/assets/images (docs/ART-LIST-W4.md, Level 5): eelstrike at sprite_eel_strike_<number>.jpg, piratewraith at sprite_pirate_wraith_<number>.jpg, leviathan at sprite_leviathan_boss_<number>.jpg. Replace the stand-ins (Tide Runner, Gale Wraith, Frostfang Wyrm). If one is missing, leave its stand-in and say which.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-204: Eel Strike, Pirate Wraith, Leviathan with Deep Call (studio-code/S-204)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing else in the game changed: play one level quickly; creatures, towers and menus all look and act as before.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code applied; s204.test.ts 7 of 7; s204_game.py at both sizes (10 of 10); golden plans 0 moved.
+
+---
+
 ## S-202: The Leviathan Deep battle orders, the World 4 Seal and the clips
 
 Status: tested (Test 100, Studio ae13bf5)

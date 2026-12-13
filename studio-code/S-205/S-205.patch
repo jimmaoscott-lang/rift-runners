@@ -1,0 +1,398 @@
+diff --git a/src/balance/bot.ts b/src/balance/bot.ts
+index a9393d1..a75bab6 100644
+--- a/src/balance/bot.ts
++++ b/src/balance/bot.ts
+@@ -458,6 +458,14 @@ function isLegalFreeSpot(
+       }
+     }
+   }
++  // S-205: no ordinary tower spot on deep water.
++  if (level.waterPolys) {
++    for (const poly of level.waterPolys) {
++      if (isInsideNoBuildPoly(wx, wy, poly.points, 12)) {
++        return { valid: false, x: wx, y: wy, pathS: nearest.s };
++      }
++    }
++  }
+   if (towerGroundReason(level.id, wx, wy, nearest.dist)) return { valid: false, x: wx, y: wy, pathS: nearest.s };
+   return { valid: true, x: wx, y: wy, pathS: nearest.s };
+ }
+@@ -1452,9 +1460,10 @@ function generateRandomGenes(
+   difficulty: DifficultyId,
+   startCrystalsOverride?: number
+ ): InternalTowerGene[] {
+-  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower');
++  // S-205: the robot leaves the Net Boat alone until it has water spots (S-206).
++  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower' && !(getDef(t) as { waterOnly?: boolean }).waterOnly);
+   const availableTrails = level.defenders.filter((t) => getDef(t).kind === 'trail');
+-  const allAvailable = level.defenders;
++  const allAvailable = level.defenders.filter((t) => !(getDef(t) as { waterOnly?: boolean }).waterOnly);
+   const levelWaves = getLevelWaves(level, difficulty);
+   const planHorizon = Math.max(2, Math.min(maxPlanWave, levelWaves.length));
+ 
+@@ -1845,8 +1854,9 @@ function generateRandomGenesMrScott(
+   startCrystalsOverride?: number,
+   opening: 'none' | 'a' | 'b' | 'c' = 'none'
+ ): { genes: InternalTowerGene[]; saveHeroPowers: boolean } {
+-  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower');
+-  const allAvailable = level.defenders;
++  // S-205: the robot leaves the Net Boat alone until it has water spots (S-206).
++  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower' && !(getDef(t) as { waterOnly?: boolean }).waterOnly);
++  const allAvailable = level.defenders.filter((t) => !(getDef(t) as { waterOnly?: boolean }).waterOnly);
+   const hasRail = allAvailable.includes('rail');
+   const hasArcher = allAvailable.includes('archer');
+   const hasGravity = allAvailable.includes('gravity');
+@@ -2624,7 +2634,8 @@ function mutateGenes(
+   if (child.length === 0) return child;
+   const maxAddTowers = mrScottMode ? 18 : 14;
+ 
+-  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower');
++  // S-205: the robot leaves the Net Boat alone until it has water spots (S-206).
++  const availableTowers = level.defenders.filter((t) => getDef(t).kind === 'tower' && !(getDef(t) as { waterOnly?: boolean }).waterOnly);
+   const availableTrails = level.defenders.filter((t) => getDef(t).kind === 'trail');
+   const levelWaves = getLevelWaves(level, difficulty);
+   const planHorizon = Math.max(2, Math.min(maxPlanWave, levelWaves.length));
+@@ -2796,7 +2807,7 @@ function mutateGenes(
+       const waveCreatures =
+         levelThreats[Math.min(buyWave - 1, levelThreats.length - 1)]?.entries.map((e) => e.type) ||
+         allLevelCreatures;
+-      const legalTypes = level.defenders.filter((t) => canAddDefenderType(t, child));
++      const legalTypes = level.defenders.filter((t) => !(getDef(t) as { waterOnly?: boolean }).waterOnly && canAddDefenderType(t, child));
+       if (legalTypes.length > 0) {
+         const type =
+           pickWeightedCounterType(rng, legalTypes, waveCreatures, false) ||
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index 3d5f940..4cb3d3e 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -194,7 +194,7 @@ export function reachRatio(r: number | undefined): number {
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+ // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net'
+ );
+ 
+ /**
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index f3fd035..2f41c29 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -102,6 +102,8 @@ export const DEFENDER_FIELD_LIMITS: Partial<Record<DefenderType, number>> = {
+   rail: 3,
+   // S-198: Poison Fog, at most 2 (the game reads this list too).
+   fog: 2,
++  // S-205: Net Boat, at most 2 (the game reads this list too).
++  net: 2,
+ };
+ 
+ export type TargetPriority = 'first' | 'last' | 'strong';
+@@ -785,7 +787,8 @@ class HeadlessBattleSim {
+     return (
+       Boolean(cr.cfg.flying) &&
+       // S-152B: the Frostfang Wyrm is on the ground during a swoop and after its wing is torn (real levels too).
+-      !((this.powerPlanRules || cr.type === 'frostwyrm') && cr.groundUntil > this.simClock)
++      // S-205: Grounding Nets pull a flier down in real levels too (groundUntil is set only by the Wyrm and the Net Boat).
++      !(cr.groundUntil > this.simClock)
+     );
+   }
+ 
+@@ -965,6 +968,28 @@ class HeadlessBattleSim {
+     if ((u < 0.36 && v > 0.79) || (u < 0.24 && v < 0.12)) {
+       return { x: wx, y: wy, s: 0, valid: false, reason: 'Keep HUD clear', kind: 'tower' };
+     }
++    {
++      // S-205: deep water (level.waterPolys, same rule as the game). Only a waterOnly tower (the Net Boat) stands in it, with its
++      // whole base in the water; no other tower may stand in it or on its shore.
++      const wp = this.level.waterPolys || [];
++      if ((cfg as { waterOnly?: boolean }).waterOnly) {
++        const inside = (x: number, y: number) => wp.some((poly) => this.isInsideNoBuildPoly(x, y, poly.points, 0));
++        const all = [[0, 0], [16, 0], [-16, 0], [0, 16], [0, -16]].every(([dx, dy]) => inside(wx + dx, wy + dy));
++        if (!all) return { x: wx, y: wy, s: 0, valid: false, reason: 'Boats go on deep water', kind: 'tower' };
++        if (Math.hypot(wx - this.campPos.x, wy - this.campPos.y) < 78) {
++          return { x: wx, y: wy, s: 0, valid: false, reason: 'Too close to Anchor', kind: 'tower' };
++        }
++        for (const def of this.defenders) {
++          if (Math.hypot(wx - def.pad.x, wy - def.pad.y) < 48) {
++            return { x: wx, y: wy, s: 0, valid: false, reason: 'Space occupied', kind: 'tower' };
++          }
++        }
++        return { x: wx, y: wy, s: 0, valid: true, kind: 'tower' };
++      }
++      if (wp.some((poly) => this.isInsideNoBuildPoly(wx, wy, poly.points, 12))) {
++        return { x: wx, y: wy, s: 0, valid: false, reason: 'Deep water', kind: 'tower' };
++      }
++    }
+     // S-189: same two ground checks as the game (src/game/buildGround.ts).
+     const roadReason = towerRoadReason(this.level.id, wx, wy, (x, y) => this.nearestAny(x, y).dist);
+     if (roadReason) {
+@@ -2928,7 +2953,7 @@ class HeadlessBattleSim {
+           if (!cr.alive) continue;
+           if (within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)) {
+             const crCfg = cr.cfg;
+-            if (this.powerPlanRules && groundsAir && crCfg.flying && !(cr.groundNext > this.simClock)) {
++            if ((this.powerPlanRules || def.type === 'net') && groundsAir && crCfg.flying && !(cr.groundNext > this.simClock)) {
+               cr.groundUntil = this.simClock + groundsAir;
+               cr.groundNext = this.simClock + groundEvery;
+               this.recordSupport(def.type, cr);
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index 9491153..ded0f87 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -73,6 +73,7 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   laser: 'b',
+   mortar: 'b',
+   fog: 'b',
++  net: 'a',
+ };
+ 
+ // S-163: the Harpoon Gun joins both lists.
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index bbc0cb3..ae7d251 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1246,6 +1246,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-205 (Claude, Dec 13). New lines for the Spanish teacher review.
++  net: {
++    nameEs: 'Bote de Redes',
++    descEs: 'Va en aguas profundas. Sus redes frenan a las criaturas. Máximo 2.',
++    spec: {
++      a: {
++        nameEs: 'Redes de Tierra',
++        descEs: 'Las redes bajan a los voladores al suelo.',
++      },
++      b: {
++        nameEs: 'Redes de Púas',
++        descEs: 'Redes que hacen daño.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 4678329..f4afc01 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -100,6 +100,9 @@ export interface DefenderLevelStats {
+   maxHits?: number;
+   foam?: number;
+   burnDps?: number;
++  // S-205: Net Boat. Grounding Nets pull a flier to the ground for groundsAir seconds, at most once every groundEvery seconds per flier.
++  groundsAir?: number;
++  groundEvery?: number;
+ }
+ 
+ export interface DefenderSpec {
+@@ -127,7 +130,8 @@ export type DefenderType =
+   | 'harpoon'
+   | 'laser'
+   | 'mortar'
+-  | 'fog';
++  | 'fog'
++  | 'net';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -146,6 +150,8 @@ export interface DefenderDef {
+   airOnly?: boolean;
+   // S-152: Flamethrower. groundOnly: aims at and damages creatures on the ground only (its splash too).
+   groundOnly?: boolean;
++  // S-205: Net Boat. waterOnly: can only be built on deep water (the level's waterPolys), and no other tower can.
++  waterOnly?: boolean;
+   // S-163: Harpoon Gun. Damage times airBonus against a creature in the air (the Balance Lab reads it too).
+   airBonus?: number;
+   behavior?: DefenderType;
+@@ -337,6 +343,9 @@ export interface LevelConfig {
+   freePlacement?: boolean;
+   noBuildZones?: Array<{ u: number; v: number; r: number; label?: string }>;
+   noBuildPolys?: Array<{ points: [number, number][]; label?: string }>;
++  // S-205: deep water (points as fractions of the map, like noBuildPolys). Only a waterOnly tower (the Net Boat) can be built
++  // here, and no other tower can. Do not list the same shape in noBuildPolys.
++  waterPolys?: Array<{ points: [number, number][]; label?: string }>;
+   backdropImage: string;
+   pathUv: [number, number][];
+   riverUv: [number, number][];
+@@ -1639,6 +1648,43 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-205: Net Boat (World 4 Level 5). A small boat anchored on deep water; it never moves. Slows ground and air creatures in
++  // its ring. The planned Net Launcher's numbers. Both specialties open with the tower (no reward path). At most 2 on the field.
++  // Grounding Nets pull a flier down for 2.5 s (once every 5 s per flier) so ground towers can hit it. The Balance Lab fights it
++  // as a Frost Totem with the same grounding (behavior 'frost'). Do not change without Claude.
++  net: {
++    id: 'net',
++    name: 'Net Boat',
++    shortName: 'Net',
++    desc: 'Goes on deep water. Its nets slow creatures. At most 2.',
++    kind: 'tower',
++    cost: 88,
++    up: [62, 92],
++    waterOnly: true,
++    behavior: 'frost',
++    damageType: 'frost',
++    levels: [
++      { range: 8.0, slow: 0.5 },
++      { range: 8.0, slow: 0.5 },
++      { range: 8.0, slow: 0.5 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Grounding Nets',
++        desc: 'Nets pull fliers down to the ground.',
++        cost: 145,
++        stats: { range: 8.5, slow: 0.55, groundsAir: 2.5, groundEvery: 5 },
++      },
++      b: {
++        id: 'b',
++        name: 'Barbed Nets',
++        desc: 'Nets that hurt.',
++        cost: 145,
++        stats: { range: 8.5, slow: 0.5, dps: 10 },
++      },
++    },
++  },
+ };
+ 
+ // S-198 (Claude, W4-L4 brief): zap does nothing to a creature with electricResist 1 (the Jelly Drifter). A Tesla
+@@ -1747,6 +1793,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'laser',
+   'mortar',
+   'fog',
++  'net',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 41069f7..b67d9da 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -224,6 +224,8 @@ interface CreatureRuntime {
+   frostWard?: number;
+   /** S-152B Frostfang Wyrm: seconds left on the ground after a Frost Breath swoop. */
+   swoopTimer?: number;
++  /** S-205 Net Boat: seconds until Grounding Nets can pull this flier down again. */
++  netCool?: number;
+   /** S-152B Frostfang Wyrm: torn wing, on the ground for good. */
+   landed?: boolean;
+ }
+@@ -980,6 +982,28 @@ export class BattleEngine {
+     if ((u < 0.36 && v > 0.79) || (u < 0.24 && v < 0.12)) {
+       return { x: wx, y: wy, s: 0, valid: false, reason: 'Keep HUD clear', kind: 'tower' };
+     }
++    {
++      // S-205: deep water (level.waterPolys, same rule as the Balance Lab). Only a waterOnly tower (the Net Boat) stands in it, with
++      // its whole base in the water; no other tower may stand in it or on its shore.
++      const wp = this.level.waterPolys || [];
++      if (cfg.waterOnly) {
++        const inside = (x: number, y: number) => wp.some((poly) => this.isInsideNoBuildPoly(x, y, poly.points, 0));
++        const all = [[0, 0], [16, 0], [-16, 0], [0, 16], [0, -16]].every(([dx, dy]) => inside(wx + dx, wy + dy));
++        if (!all) return { x: wx, y: wy, s: 0, valid: false, reason: 'Boats go on deep water', kind: 'tower' };
++        if (Math.hypot(wx - this.campPos.x, wy - this.campPos.y) < 78) {
++          return { x: wx, y: wy, s: 0, valid: false, reason: 'Too close to Anchor', kind: 'tower' };
++        }
++        for (const def of this.defenders) {
++          if (Math.hypot(wx - def.pad.x, wy - def.pad.y) < 48) {
++            return { x: wx, y: wy, s: 0, valid: false, reason: 'Space occupied', kind: 'tower' };
++          }
++        }
++        return { x: wx, y: wy, s: 0, valid: true, kind: 'tower' };
++      }
++      if (wp.some((poly) => this.isInsideNoBuildPoly(wx, wy, poly.points, 12))) {
++        return { x: wx, y: wy, s: 0, valid: false, reason: 'Deep water', kind: 'tower' };
++      }
++    }
+     // S-189: every point of the tower's base must clear the road (src/game/buildGround.ts).
+     const roadReason = towerRoadReason(this.level.id, wx, wy, (x, y) => this.nearestRoad(x, y).dist);
+     if (roadReason) {
+@@ -2957,6 +2981,7 @@ export class BattleEngine {
+       }
+       if ((cr.frostWard || 0) > 0) cr.frostWard = Math.max(0, (cr.frostWard || 0) - dt);
+       if ((cr.swoopTimer || 0) > 0) cr.swoopTimer = Math.max(0, (cr.swoopTimer || 0) - dt);
++      if ((cr.netCool || 0) > 0) cr.netCool = Math.max(0, (cr.netCool || 0) - dt);
+       if (cr.shieldTimer > 0) {
+         cr.shieldTimer = Math.max(0, cr.shieldTimer - dt);
+       }
+@@ -4403,6 +4428,38 @@ export class BattleEngine {
+         } else if (def.hp < def.maxHp) {
+           def.hp = Math.min(def.maxHp, def.hp + def.maxHp * 0.08 * dt);
+         }
++      } else if (def.type === 'net') {
++        // S-205 Net Boat. Slows every creature in its ring (ground and air); Grounding Nets (specialty a) pull a flier down for
++        // groundsAir seconds, at most once every groundEvery seconds per flier; Barbed Nets (specialty b) hurt (dps).
++        const rangePx = (st.range || 8) * this.RANGE_UNIT_PX;
++        const groundsAir = st.groundsAir || 0;
++        const groundEvery = st.groundEvery || 5;
++        let netted = false;
++        for (const cr of this.creatures) {
++          if (!cr.alive) continue;
++          if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) > rangePx) continue;
++          const crCfg = CREATURES[cr.type];
++          if (groundsAir && crCfg.flying && !((cr.netCool || 0) > 0)) {
++            cr.swoopTimer = Math.max(cr.swoopTimer || 0, groundsAir);
++            cr.netCool = groundEvery;
++            this.recordSupportEffect(cr, def.type, def);
++          }
++          if (!crCfg.frostproof) {
++            netted = true;
++            const resist = crCfg.slowResist || 0;
++            const mult = 1 - (st.slow || 0.5) * (1 - resist);
++            if (mult < cr.slowMult) cr.slowMult = mult;
++            cr.slowTimer = Math.max(cr.slowTimer, 0.45 * (1 - resist * 0.5));
++            if (mult < 1) this.recordSupportEffect(cr, def.type, def);
++          }
++          if (st.dps) {
++            this.damageCreature(cr, st.dps * rateBoost * dt, { damageType: 'frost', isDot: true, source: def.type, sourceDef: def });
++          }
++        }
++        if (netted && Math.random() < dt * 2.2) {
++          // S-205 look: AI Studio may restyle
++          this.rings.push({ x: def.pad.x, y: def.pad.y, r0: 16, r1: rangePx * 0.85, color: '#a7f3d0', lineWidth: 2.5, age: 0, life: 0.65 });
++        }
+       } else if (def.type === 'frost') {
+         const rangePx = (st.range || 3.8) * this.RANGE_UNIT_PX;
+         let slowedAny = false;
+@@ -5522,7 +5579,7 @@ export class BattleEngine {
+             ? 108
+             : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar'
+             ? 104
+-            : this.buildSel === 'frost'
++            : this.buildSel === 'frost' || this.buildSel === 'net'
+             ? 102
+             : this.buildSel === 'golem'
+             ? 86
+@@ -5953,7 +6010,7 @@ export class BattleEngine {
+         ? 108
+         : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar'
+         ? 104
+-        : def.type === 'frost'
++        : def.type === 'frost' || def.type === 'net'
+         ? 102
+         : def.type === 'golem'
+         ? 86
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 8f10df9..309df63 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -19,6 +19,7 @@ export type SpriteKey =
+   | 'laser'
+   | 'mortar'
+   | 'fog'
++  | 'net'
+   | 'thornback'
+   | 'wisp'
+   | 'bramble'
+@@ -116,6 +117,8 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   laser: '/src/assets/images/sprite_laser_turret_1796956696480.jpg',
+   mortar: '/src/assets/images/sprite_tide_mortar_1797046500113.jpg',
+   fog: '/src/assets/images/sprite_poison_fog_1797128165989.jpg',
++  // S-205: stand-in picture (the Frost Totem). AI Studio points this at the banked Net Boat.
++  net: '/src/assets/images/sprite_frost_totem_1795459978997.jpg',
+   thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+   wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+   bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',
