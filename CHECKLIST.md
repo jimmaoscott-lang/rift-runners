@@ -88,6 +88,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [ ] ON HOLD (Mr. Scott, Dec 2): do not start until he asks. Expert needs a hero power (Mr. Scott, Nov 29): Lab prompt to compare the best Expert plan with powers off and on, then tune Expert so powers-off falls short and powers-on wins (Opus, after the ramp rebalance)
 - [ ] Play 2 or 3 levels on Normal, then decide Normal difficulty
 - [ ] Golem killbox (Mr. Scott, Dec 9): Golem, Spike Pit and Rail wins World 3 Expert with two Rails and Anchor 20 of 20. Leave it alone until World 4 is built, then test whether it wins every level (Lab plus Mr. Scott's play). If yes: weaker Stone Golem, maybe no regeneration. Remind Mr. Scott if he asks again
+  - Dec 13 (Barnacle Wreck, Test 98): with two Golems Mr. Scott won Expert first try, "nobody even got close"; without them he lost to the last creature and would win next time. Lab: Golem trap wins Expert 8 of 8 even at health 0.36; Golem at 60% health, no regrowth or holding fewer creatures change nothing. A real fix needs design (for example heavy creatures break free, or held creatures take less damage) and a retune of every level. Do it right after the W4-L5 boss level is built
 - [ ] Tool in reserve (Mr. Scott's idea, Nov 30): higher tower and upgrade prices on Hard and Expert. Lab says not needed now (Test 25b); recheck when Worlds 4 and up are built
 - [ ] Before release: remove Builder Mode and the dials (one prompt)
 
@@ -228,7 +229,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] Mr. Scott (stage 5, World): banked the four W4-L4 pictures, ran S-197 to S-199, synced (Studio 359f602, d56f7c4). Reported towers can be built on the mast, crates and rocks
     - [x] Claude (stage 6, Opus, Dec 13, Test 98): all three passed (code equals the tested copy; browser 14 of 14 at both sizes); roads shared 83 to 88% (sketch 86%); Barnacle Wreck ground traced (618 spots, game equals the rule); final health Easy 0.16, Normal 0.30, Hard 0.28, Expert 0.30; rule 3 passes (no Fog 45 to 35). S-200 prewritten (studio-code/S-200). Golem trap left to Mr. Scott's play
     - [ ] Mr. Scott (stage 7, Build C): run S-200, sync
-    - [ ] Mr. Scott (stage 8, Play): Barnacle Wreck on Normal and Expert, 10 words on the mic, the Golem trap on Expert, three lines back
+    - [ ] Mr. Scott (stage 8, Play): Barnacle Wreck on Normal, 10 words on the mic, three lines back. Expert done Dec 13 (Golem trap: easy first try; no Golem: lost to the last creature, would win next time)
     - [ ] Claude (stage 9): test S-200, golden plans, close W4-L4
     - [ ] **Tower placement fix (Mr. Scott, Dec 12), after the S-188 sync and before the W4-L4 World prompts:** docs/PLACEMENT-FIX-PLAN.md
       - [x] Claude (Opus, Dec 12, Test 92): audit of all 20 maps (placement-check.html); S-189 (one ground rule, Basic Training, W1, W2) and S-190 (W3, W4, old colour test removed) prewritten in studio-code/ and tested (game equals the Python rule, Lab spots all legal)
