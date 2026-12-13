@@ -36,6 +36,7 @@ Rules:
 
 Settled. Do not change them unless Mr. Scott says so.
 
+- Expert is judged with a 95% reader (Mr. Scott, Dec 13): a strong Expert student reads about 95% right on the first try, not 100%. Health is set so a good plan wins with that reading. The Lab still reads Expert at 100% until Claude writes the Lab change.
 - The Leviathan Deep Expert (Mr. Scott, Dec 13): Expert health becomes 0.20 (from 0.115). He won at that health on the dial with the Anchor at 9 of 20 and approved the feel. No Expert-only wave list, no Golem change, no change to the Leviathan. Claude wrote it as S-208 (Dec 13).
 - Balance Lab (Claude, Dec 13, S-209 and S-210): the Lab starts towers on the same target as the game (only the Rail Turret on Strongest; the Harpoon Gun on First). Check 21 (Best known plan) holds Mr. Scott's real Expert win on The Leviathan Deep. On roads that never meet, the robot owns one Lens per road that hidden creatures walk.
 - Claude directs and tests; AI Studio builds. Claude never edits the Studio repo. (Nov 27)

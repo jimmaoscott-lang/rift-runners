@@ -269,6 +269,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Claude (Sonnet): test the S-208 to S-211 sync, including the end screen Lens row in the browser
     - [x] Smart-plan trial (Dec 13, Opus, docs/STUDIO-TESTS.md): two helper plans beat his Expert win (best about 10% more health); Expert 0.20 stands
     - [ ] Mr. Scott: decide W4-L5 Normal and Hard (both far too easy in the trial); Claude then writes the health prompt
+    - [x] Mr. Scott (Dec 13): Expert is judged with a 95% reader. W4-L5 Lab at 95%: his plan reaches half the Anchor near 0.17 to 0.18 (engine estimate)
+    - [ ] Mr. Scott: W4-L5 Expert, keep 0.20 or move to 0.18; Claude then writes it with the Lab change (Expert reads 95%)
     - [ ] W4-L5 stage 4 listening (Mr. Scott, parked Dec 13): Changed only list of the 114 new clips, whenever he is ready
     - [ ] W4-L5 stage 6 leftovers: Golem trap and Frost-ambush checks with Lenses; robot water spots for the Net Boat (health assumes no boat)
     - [ ] Later briefs: on maps where roads join, give leaping creatures a bigger share or use a Dec 12 map type; weaken the Golem only if a joined-road trap still wins 8 of 8. Later: pond-bridge crossings, radiation beam at W7-L3. Anchor healer dropped
