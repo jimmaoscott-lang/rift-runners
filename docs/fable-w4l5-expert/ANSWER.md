@@ -67,3 +67,18 @@ Lab score (winning plans, 8 seeds): 0.115 gives 30% (Test 101). **0.17 gives 1%,
 - The last 15% gap between the Lab and the engine.
 
 **By hand (Mr. Scott), after the health change:** play Expert once with your usual layout, reading between rounds. Report the Anchor at the win or the wave where it fell, and which creature got through most.
+
+## 5. Mr. Scott's dial tests (Dec 13, after this answer) and the changed recommendation
+
+He played Expert with the Builder Mode dial "Creature health %" (it multiplies the level's health), reading only between rounds with the Playtest "1st try" button.
+
+| Dial | Same as health | Result |
+|---|---|---|
+| 100 | 0.115 | Won twice, Anchor 18 of 20 |
+| 148 | 0.17 | Won, Anchor 18 of 20 |
+| **174** | **0.20** | **Won, Anchor 9 of 20.** 19 of 20 after ten waves; the Final Wave (Leviathan) took 10. Hero powers needed from Wave 4 |
+
+- **Fix 1 changes: Expert health 0.20** (`src/data/level1.ts` line 8602, `expert: 0.115` to `expert: 0.20`), if Mr. Scott confirms the feel. He plays better than the scripted copy of his layout, which lost at 0.22.
+- His build at 174: Wave 1 two Harpoons west; Laser, two Harpoons and the Lens east. Wave 2 a west Laser. Then upgrades (Anchor Harpoons first), two Frost Totems at Wave 9, a Tide Mortar before the Final Wave. Use this as the Test Plan.
+- **Shape to watch:** ten waves cost 1 Anchor point and the Final Wave cost 10. The level's difficulty sits almost all in the boss wave.
+- **Open, not reproduced:** the ea and oo locks sat at 6 of 9 for three waves (about 21 words) with every Playtest press a first try, so the Leviathan came in Wave 11. The counting code reads right (9 of the last 10, every word credited to its lock). Reproduce with the Playtest button before blaming the rule.
