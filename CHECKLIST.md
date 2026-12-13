@@ -262,7 +262,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] W4-L5 stage 2 (Sonnet, Dec 13): World prompts written and tested on scratch copies: S-204 creatures, S-205 Net Boat and deep water, S-203 map (AI Studio traces), S-206 waves, draft health and two-road robot (studio-code/S-204 to S-206); W4-L5 art list (A map, B Net Boat, C Eel Strike, D Pirate Wraith, E Leviathan) in docs/ART-LIST-W4.md
     - [x] W4-L5 stage 5 Build B (Dec 13): pictures banked, S-204, S-205, S-203, S-206 run, synced (Studio c231533)
     - [x] W4-L5 stage 6 Test (Dec 13, Test 101): passed; S-207 (tower ground, final health) written
-    - [ ] W4-L5 stage 7 Build C (Mr. Scott): run S-207, sync
+    - [x] W4-L5 stage 7 Build C (Mr. Scott): ran S-207, synced (Studio 46316dc)
+    - [x] Fable answer and Mr. Scott's dial tests (Dec 13, docs/fable-w4l5-expert/ANSWER.md): Expert 0.115 too easy; decision 0.20
+    - [x] Claude (Dec 13): S-208 Expert 0.20, S-209 Lab Harpoon aim, S-210 his Expert win as the Lab's saved plan plus one east Lens for the robot, S-211 Lens kills on the end screen; prewritten and tested together on 46316dc
+    - [ ] Mr. Scott: run S-208, S-209, S-210, S-211, sync once after S-211; then W4-L5 stage 8 play (Normal and Expert)
+    - [ ] Claude (Sonnet): test the S-208 to S-211 sync, including the end screen Lens row in the browser
     - [ ] W4-L5 stage 4 listening (Mr. Scott, parked Dec 13): Changed only list of the 114 new clips, whenever he is ready
     - [ ] W4-L5 stage 6 leftovers: Golem trap and Frost-ambush checks with Lenses; robot water spots for the Net Boat (health assumes no boat)
     - [ ] Later briefs: on maps where roads join, give leaping creatures a bigger share or use a Dec 12 map type; weaken the Golem only if a joined-road trap still wins 8 of 8. Later: pond-bridge crossings, radiation beam at W7-L3. Anchor healer dropped

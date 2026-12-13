@@ -1,0 +1,14 @@
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index a5265be..deb9159 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -8599,7 +8599,8 @@ W4_LEVEL5.waves = [
+ ];
+ W4_LEVEL5.wavesByDifficulty = undefined;
+ W4_LEVEL5.countScale = undefined;
+-W4_LEVEL5.balance = { easy: 0.06, normal: 0.07, hard: 0.095, expert: 0.115 };
++// S-208: Expert 0.20 from Mr. Scott's dial tests (Dec 13): won at 174% with the Anchor at 9 of 20.
++W4_LEVEL5.balance = { easy: 0.06, normal: 0.07, hard: 0.095, expert: 0.2 };
+ 
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+ W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [

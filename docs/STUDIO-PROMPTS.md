@@ -23,9 +23,139 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-207: The Leviathan Deep's tower ground and final health (W4-L5 stage 7)
+## W4-L5 Expert batch: S-208, S-209, S-210, S-211 (run in this order, sync once after S-211)
+
+From Fable's answer and Mr. Scott's dial tests (docs/fable-w4l5-expert/ANSWER.md, section 5). All four are prewritten and tested together on Studio 46316dc. S-208 is the only change students feel in battle; S-209 and S-210 change only the Balance Lab; S-211 fixes a number on the end screen.
+
+---
+
+## S-208: The Leviathan Deep, Expert health 0.20
 
 Status: ready
+Prewritten code: yes (studio-code/S-208)
+Goes with: W4-L5 stage 7 (balance), Mr. Scott's decision Dec 13 (option A).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-208: The Leviathan Deep (W4-L5) Expert health 0.20. Do only this task.
+
+Copy studio-code/S-208 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (1 edit)
+Leave alone: Easy, Normal and Hard on this level, every other level, the waves, words, runes, locks, speech, save data, the Balance Lab.
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, add: "The Leviathan Deep (W4-L5) Expert health 0.20, Dec 13 (Mr. Scott's dial tests: won at 174%, Anchor 9 of 20). Nothing else changes. Fallback if the quiet middle waves bother him: an Expert-only wave list with tougher Waves 4 to 6."
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-208: W4-L5 Expert health 0.115 to 0.20 (studio-code/S-208)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The Leviathan Deep on Expert with the Builder Mode dial at 100 feels like his 174 test did (hero powers needed from about Wave 4).
+
+CLAUDE TESTS AFTER:
+level1.ts equals studio-code applied; score.mts w4-l5 expert reads 0.2.
+
+---
+
+## S-209: The Balance Lab aims the Harpoon Gun like the game
+
+Status: ready
+Prewritten code: yes (studio-code/S-209)
+Goes with: Fable fix 2 (docs/fable-w4l5-expert/ANSWER.md). Run after S-208.
+
+Why: in the game only the Rail Turret starts on "Strongest". The Lab started the Harpoon Gun on "Strongest" too, so its Harpoons chased Brutes while eels ran past, and every Lab number with a Harpoon was too gloomy. With the fix, Mr. Scott's Expert plan at 0.20 wins 5 of 8 in the Lab (0 of 8 before), which matches his real win.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-209: the Balance Lab aims the Harpoon Gun like the game. Do only this task. S-208 must already be built.
+
+Copy studio-code/S-209 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/balance/sim.ts: sim.ts.edits.txt (1 edit)
+- src/balance/bot.ts: bot.ts.edits.txt (5 edits)
+Leave alone: the battle engine (src/game/), every level's data, every screen, speech, save data, words, runes, locks.
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, add: "Balance Lab, Dec 13 (S-209): towers start on the same target as in the game. Only the Rail Turret starts on Strongest; the Harpoon Gun starts on First. Lab numbers for World 4 levels move up a little; locked health stays locked."
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-209: the Lab's Harpoon Gun starts on First, as in the game (studio-code/S-209)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The game plays the same as before (this changes only the Balance Lab).
+
+CLAUDE TESTS AFTER:
+sim.ts and bot.ts equal studio-code applied; the saved plan at 0.20 gives 5 of 8; golden plans on levels without the Harpoon 0 moved.
+
+---
+
+## S-210: Mr. Scott's Expert win as the Lab's saved plan, one east Lens for the robot
+
+Status: ready
+Prewritten code: yes (studio-code/S-210)
+Goes with: Fable fix 3. Run after S-209.
+
+Why: the Lab's "Best known plan" check (Test Plans check 21) has always been empty. It now holds Mr. Scott's real Expert win on The Leviathan Deep, so the Lab reports a smart human plan next to its robot. The robot also stops buying a Lens for the west road, where no hidden creature walks.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-210: Mr. Scott's Expert win as the Lab's saved plan, and one Lens per hidden road for the robot. Do only this task. S-208 and S-209 must already be built.
+
+Copy studio-code/S-210 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/balance/bestKnownPlans.ts: replace the whole file with studio-code/S-210/bestKnownPlans.ts
+- src/balance/bot.ts: bot.ts.edits.txt (5 edits)
+Leave alone: the battle engine (src/game/), every level's data, every screen, speech, save data, words, runes, locks. Do not change the Balance Lab screen.
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, add: "Balance Lab, Dec 13 (S-210): the Best known plan check holds Mr. Scott's Expert win on The Leviathan Deep (one Sentinel Lens, east road). On roads that never meet, the robot owns one Lens per road that hidden creatures walk, on that road's side."
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-210: Mr. Scott's W4-L5 Expert plan saved for check 21; robot buys one Lens per hidden road (studio-code/S-210)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The game plays the same as before (this changes only the Balance Lab).
+
+CLAUDE TESTS AFTER:
+bestKnownPlans.ts and bot.ts equal studio-code; check 21 on W4-L5 Expert prints "Mr. Scott's Expert win (Dec 13)" with about 5 of 8 wins; the robot's best plan has one Lens, east.
+
+---
+
+## S-211: The end screen counts the Sentinel Lens's kills
+
+Status: ready
+Prewritten code: yes (studio-code/S-211)
+Goes with: Fable fix 4. Run after S-210. **Sync after this prompt** (end of the batch).
+
+Why: the Lens shoots the Archer's arrow, so its kills showed as "Archer Tower" and the Lens always showed 0, even on maps with no Archer.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-211: the Level Report counts the Sentinel Lens's own kills. Do only this task.
+
+Copy studio-code/S-211 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: CanvasBattleEngine.ts.edits.txt (1 edit)
+Leave alone: the Level Report screen's look (it already lists every weapon by name), speech, save data, words, runes, locks, every level's data, the Balance Lab.
+
+Then:
+1. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-211: Sentinel Lens kills are booked to the Lens, not the Archer Tower (studio-code/S-211)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play The Leviathan Deep with a Lens and no Archer Tower. The end screen shows a Sentinel Lens kill count above 0 and no Archer Tower line.
+3. Sync now (end of the batch).
+
+CLAUDE TESTS AFTER:
+CanvasBattleEngine.ts equals studio-code applied; browser play to the end screen at both sizes shows a Lens row with kills.
+
+---
+
+## S-207: The Leviathan Deep's tower ground and final health (W4-L5 stage 7)
+
+Status: built (Studio 46316dc; Expert health replaced by S-208)
 Prewritten code: yes (studio-code/S-207)
 Goes with: W4-L5 stage 7 (Build C, Fixes and balance). **Sync now.**
 

@@ -36,7 +36,8 @@ Rules:
 
 Settled. Do not change them unless Mr. Scott says so.
 
-- The Leviathan Deep Expert (Mr. Scott, Dec 13): Expert health becomes 0.20 (from 0.115). He won at that health on the dial with the Anchor at 9 of 20 and approved the feel. No Expert-only wave list, no Golem change, no change to the Leviathan. Do not change the number until Claude writes the prompt.
+- The Leviathan Deep Expert (Mr. Scott, Dec 13): Expert health becomes 0.20 (from 0.115). He won at that health on the dial with the Anchor at 9 of 20 and approved the feel. No Expert-only wave list, no Golem change, no change to the Leviathan. Claude wrote it as S-208 (Dec 13).
+- Balance Lab (Claude, Dec 13, S-209 and S-210): the Lab starts towers on the same target as the game (only the Rail Turret on Strongest; the Harpoon Gun on First). Check 21 (Best known plan) holds Mr. Scott's real Expert win on The Leviathan Deep. On roads that never meet, the robot owns one Lens per road that hidden creatures walk.
 - Claude directs and tests; AI Studio builds. Claude never edits the Studio repo. (Nov 27)
 - Standard difficulty for all levels is set by prompt S-07, from Mr. Scott's dial test: Easy health 50% and speed 90% of the earlier preset, Normal health 60% and speed 90%, Hard unchanged, Expert speed 110% and creature count 110%. This replaces the earlier note to keep Hard and Expert as they were. (Nov 27)
 - Students may skip the Level 1 walkthrough. (Nov 27)

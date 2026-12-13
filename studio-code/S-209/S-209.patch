@@ -1,0 +1,59 @@
+--- st0/src/balance/bot.ts	2026-12-13 14:20:12.000000000 +0000
++++ stage/s209/src/balance/bot.ts	2026-12-13 14:25:39.449854580 +0000
+@@ -1539,7 +1539,7 @@
+     if (!canAddDefenderType(type, genes)) return null;
+     const spot = pickSpot(getDef(type).kind);
+     if (!spot) return null;
+-    const defaultMode: TargetPriority = beh(type) === 'rail' ? 'strong' : 'first';
++    const defaultMode: TargetPriority = type === 'rail' ? 'strong' : 'first'; // S-209: the Harpoon starts on First, as in the game
+     const targetMode: TargetPriority =
+       rng() < 0.9 ? defaultMode : pick(rng, ['first', 'strong', 'last'] as const);
+     const gene: InternalTowerGene = {
+@@ -2027,7 +2027,7 @@
+     if (!canAddDefenderType(type, genes)) return null;
+     if (!canPlaceAtSpot(spot, genes)) return null;
+ 
+-    const defaultMode: TargetPriority = beh(type) === 'rail' ? 'strong' : 'first';
++    const defaultMode: TargetPriority = type === 'rail' ? 'strong' : 'first'; // S-209: the Harpoon starts on First, as in the game
+     const targetMode =
+       opts?.targetMode ?? (rng() < 0.9 ? defaultMode : pick(rng, ['first', 'strong', 'last'] as const));
+ 
+@@ -2709,7 +2709,7 @@
+         if (g.spec !== null) {
+           g.spec = chooseSmartSpec(rng, g.type, levelThreats);
+         }
+-        g.targetMode = beh(g.type) === 'rail' ? 'strong' : g.targetMode;
++        g.targetMode = g.type === 'rail' ? 'strong' : g.targetMode; // S-209
+       } else {
+         // Cross-kind swap with a legal spot of the other kind near current position
+         const otherKind = getDef(g.type).kind === 'trail' ? 'tower' : 'trail';
+@@ -2727,7 +2727,7 @@
+           );
+           g.type = pickWeightedCounterType(rng, otherTypes, allLevelCreatures, false) || pick(rng, otherTypes);
+           g.spot = otherSpots[Math.floor(rng() * Math.min(4, otherSpots.length))];
+-          g.targetMode = beh(g.type) === 'rail' ? 'strong' : 'first';
++          g.targetMode = g.type === 'rail' ? 'strong' : 'first'; // S-209
+         }
+       }
+     } else if (op < 0.56) {
+@@ -2844,7 +2844,7 @@
+             lv3Wave: null,
+             spec: null,
+             specWave: null,
+-            targetMode: beh(type) === 'rail' ? 'strong' : 'first',
++            targetMode: type === 'rail' ? 'strong' : 'first', // S-209
+           };
+           normalizeGeneTiming(gene, maxPlanWave);
+           child.push(gene);
+--- st0/src/balance/sim.ts	2026-12-13 14:20:12.000000000 +0000
++++ st/src/balance/sim.ts	2026-12-13 14:20:44.828333525 +0000
+@@ -1609,7 +1609,8 @@
+       pad,
+       level: 1,
+       spec: null,
+-      targetMode: targetMode ?? (this.getBehavior(type) === 'rail' ? 'strong' : 'first'),
++      // S-209: aim like the game (CanvasBattleEngine): only the Rail Turret starts on Strongest. The Harpoon Gun shares the rail behavior but starts on First.
++      targetMode: targetMode ?? (type === 'rail' ? 'strong' : 'first'),
+       spent: cfg.cost,
+       cd: 0,
+       freezeCd: 4,

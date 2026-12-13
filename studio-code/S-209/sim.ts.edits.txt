@@ -1,0 +1,17 @@
+EDITS FOR src/balance/sim.ts  (1 edit)
+Written and tested by Claude on Studio commit 46316dc (after S-208). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1611) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      spec: null,
+      targetMode: targetMode ?? (this.getBehavior(type) === 'rail' ? 'strong' : 'first'),
+      spent: cfg.cost,
+----- REPLACE it with this exact text -----
+      spec: null,
+      // S-209: aim like the game (CanvasBattleEngine): only the Rail Turret starts on Strongest. The Harpoon Gun shares the rail behavior but starts on First.
+      targetMode: targetMode ?? (type === 'rail' ? 'strong' : 'first'),
+      spent: cfg.cost,
+----- END -----

@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: W4-L5 Expert prompts S-208 to S-211 (Opus)
+
+- Read docs/fable-w4l5-expert/ANSWER.md (section 5: Mr. Scott's dial tests, decision 0.20). Studio 46316dc (S-207 synced).
+- Prewrote and tested on a scratch copy: S-208 (W4-L5 Expert 0.115 to 0.2), S-209 (Lab target: `type === 'rail'`, 1 sim.ts and 5 bot.ts edits; Fable named 3 lines, there were 6), S-210 (BEST_KNOWN_PLANS gets Mr. Scott's Expert build; `camoRoadSides` gives one Lens per hidden road, on that road's side), S-211 (Lens arrow kills booked to 'lens'). Lint and build pass; chain applies to clean 46316dc and equals the tested files.
+- Lab results at Expert: his plan 0.17 0/8 to 8/8 and 0.20 0/8 to 5/8 (Anchor 4.6) with the aim fix. Robot score at 0.20: 0% before, 2% after (best 23/12). At 0.115: 44% (Test 101 said 30%). Robot best plan: 2 Lenses to 1 east.
+- The late Frosts and Mortar moved to Waves 7 and 8 in the saved plan: the Lab's game ends after about 8.5 waves, so Wave 9 purchases never happened.
+- Mr. Scott's idea: set levels by smart play and ignore the robot. Claude's call: yes for setting health. Each level gets 2 smart plans (Claude writes them in the brief, Mr. Scott's real wins replace them), run in the Lab with the aim fix; his play is the final check. The robot stays only as a floor alarm (rule 3: no single tower carries a level; Easy random plans). Not in this batch; it goes into the next brief.
+- Not tested: the end screen in a browser (after the sync). Tools: tools/studio-tests/w4l5-expert/.
+
+---
+
 ## December 13, 2026: W4-L5 stage 6, Test 101 (Sonnet)
 
 - Tested Studio c231533 (S-203 to S-206 and the five pictures). Code equals studio-code; unit s204 7, s205 7, s206 4; browser s204_game 10, s205_game 15, new s203_206_play.py 20 of 20 at 1366 x 768, 1093 x 614 and Easy. Map overlay and coverage 0.74. Golden W4-L4 0 moved; older W3 sets moved identically on ae13bf5.

@@ -1,0 +1,17 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (1 edit)
+Written and tested by Claude on Studio commit 46316dc. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 4883) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              damageType: 'arrow',
+              source: 'archer',
+              sourceDef: p.sourceDef,
+----- REPLACE it with this exact text -----
+              damageType: 'arrow',
+              // S-211: the Sentinel Lens shoots the same arrow; book its kills to the Lens.
+              source: p.sourceDef?.type === 'lens' ? 'lens' : 'archer',
+              sourceDef: p.sourceDef,
+----- END -----

@@ -1,0 +1,60 @@
+EDITS FOR src/balance/bot.ts  (5 edits)
+Written and tested by Claude on Studio commit 46316dc (after S-208). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 1541) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (!spot) return null;
+    const defaultMode: TargetPriority = beh(type) === 'rail' ? 'strong' : 'first';
+    const targetMode: TargetPriority =
+----- REPLACE it with this exact text -----
+    if (!spot) return null;
+    const defaultMode: TargetPriority = type === 'rail' ? 'strong' : 'first'; // S-209: the Harpoon starts on First, as in the game
+    const targetMode: TargetPriority =
+----- END -----
+
+===== EDIT 2 of 5 (near line 2029) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+    const defaultMode: TargetPriority = beh(type) === 'rail' ? 'strong' : 'first';
+    const targetMode =
+----- REPLACE it with this exact text -----
+
+    const defaultMode: TargetPriority = type === 'rail' ? 'strong' : 'first'; // S-209: the Harpoon starts on First, as in the game
+    const targetMode =
+----- END -----
+
+===== EDIT 3 of 5 (near line 2711) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        }
+        g.targetMode = beh(g.type) === 'rail' ? 'strong' : g.targetMode;
+      } else {
+----- REPLACE it with this exact text -----
+        }
+        g.targetMode = g.type === 'rail' ? 'strong' : g.targetMode; // S-209
+      } else {
+----- END -----
+
+===== EDIT 4 of 5 (near line 2729) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          g.spot = otherSpots[Math.floor(rng() * Math.min(4, otherSpots.length))];
+          g.targetMode = beh(g.type) === 'rail' ? 'strong' : 'first';
+        }
+----- REPLACE it with this exact text -----
+          g.spot = otherSpots[Math.floor(rng() * Math.min(4, otherSpots.length))];
+          g.targetMode = g.type === 'rail' ? 'strong' : 'first'; // S-209
+        }
+----- END -----
+
+===== EDIT 5 of 5 (near line 2846) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            specWave: null,
+            targetMode: beh(type) === 'rail' ? 'strong' : 'first',
+          };
+----- REPLACE it with this exact text -----
+            specWave: null,
+            targetMode: type === 'rail' ? 'strong' : 'first', // S-209
+          };
+----- END -----
