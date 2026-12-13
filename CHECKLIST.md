@@ -265,13 +265,15 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] W4-L5 stage 7 Build C (Mr. Scott): ran S-207, synced (Studio 46316dc)
     - [x] Fable answer and Mr. Scott's dial tests (Dec 13, docs/fable-w4l5-expert/ANSWER.md): Expert 0.115 too easy; decision 0.20
     - [x] Claude (Dec 13): S-208 Expert 0.20, S-209 Lab Harpoon aim, S-210 his Expert win as the Lab's saved plan plus one east Lens for the robot, S-211 Lens kills on the end screen; prewritten and tested together on 46316dc
-    - [ ] Claude (Sonnet): test the S-208 to S-212 sync, including the end screen Lens row in the browser; re-save golden plans (Expert lines move by design)
+    - [x] Claude (Test 102, Dec 13): S-208 to S-212 passed on Studio 34ea773, Lens row on the end screen checked in the browser, golden plans saved for W4-L4 and W4-L5
     - [x] Smart-plan trial (Dec 13, Opus, docs/STUDIO-TESTS.md): two helper plans beat his Expert win (best about 10% more health); Expert 0.20 stands
     - [x] Mr. Scott (Dec 13): W4-L5 Normal 0.16, Hard 0.14 approved
     - [x] Mr. Scott (Dec 13): Expert is judged with a 95% reader. W4-L5 Lab at 95%: his plan reaches half the Anchor near 0.17 to 0.18 (engine estimate)
     - [x] Mr. Scott (Dec 13): W4-L5 Expert 0.18, Lab Expert reads 95%. Claude prewrote and tested S-212 (studio-code/S-212)
     - [x] Mr. Scott: ran S-208 to S-212, synced (Studio 34ea773); Normal play won at 77%, felt good, all three powers in the Final Wave
-    - [ ] Mr. Scott: W4-L5 Expert play (stage 8), 10 words on the mic
+    - [x] Mr. Scott (Dec 13): W4-L5 Normal with a learning reader (50% early, fluent by the end, about 70%) felt right; Expert counted from his 0.20 dial win. He reports only problems from now on (no three lines)
+    - [x] W4-L5 closed (stage 9, Test 102). World 4 complete
+    - [ ] Claude, a quiet session (long background job): fresh golden sets for W1-L1 to W4-L3 on the current ground (about 20 minutes per World 4 cell)
     - [ ] W4-L5 stage 4 listening (Mr. Scott, parked Dec 13): Changed only list of the 114 new clips, whenever he is ready
     - [ ] W4-L5 stage 6 leftovers: Golem trap and Frost-ambush checks with Lenses; robot water spots for the Net Boat (health assumes no boat)
     - [ ] Later briefs: on maps where roads join, give leaping creatures a bigger share or use a Dec 12 map type; weaken the Golem only if a joined-road trap still wins 8 of 8. Later: pond-bridge crossings, radiation beam at W7-L3. Anchor healer dropped

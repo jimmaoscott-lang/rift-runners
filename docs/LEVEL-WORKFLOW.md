@@ -27,7 +27,7 @@ Each level moves through the same stages. A stage is finished only when its gate
 | **5. Build B: World** | Mr. Scott in AI Studio | Map, new tower, new creatures. This is where AI Studio's art time goes. Mr. Scott judges the look himself. Sync | Synced, and he likes the look |
 | **6. Test** | Claude (Sonnet; Opus for the first level of a world) | Compares the synced files with `studio-code/`, plays the level at both screen sizes, runs the Lab, writes the ranked problem list and fix prompts, including re-records from stage 4 | Test report written |
 | **7. Build C: Fixes and balance** | Mr. Scott in AI Studio | Fix prompts, re-records, the waves and balance numbers. Sync | Synced |
-| **8. Play** | Mr. Scott | Plays the level once on Normal and once on Expert, reads 10 words on the mic, sends three lines: too easy or hard, anything unfair, anything confusing | Three lines sent |
+| **8. Play** | Mr. Scott | Plays the level once on Normal and once on Expert, reads 10 words on the mic. No report needed: he tells Claude only when something is wrong (Mr. Scott, Dec 13) | He has played it, or says it felt right |
 | **9. Close** | Claude (Sonnet) | Final check, golden plans saved, tracker row ticked, any last small fix prompt | Level marked done |
 
 **A level is done when:** its word list matches Claude's word for word, every clip passed the listening check, it has its own map, tower and creatures, the Lab numbers are on the ramp, Mr. Scott has played it on Normal and Expert, and no problem ranked 1 or 2 is open.

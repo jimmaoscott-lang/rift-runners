@@ -4,6 +4,30 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 102: S-208 to S-212 synced; W4-L5 stage 8 and close (Studio 34ea773, December 13, 2026, Opus)
+
+One Studio commit on top of 46316dc. Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or reach the speech worker.
+
+| Check | Result |
+|---|---|
+| Code | S-208 to S-212 applied in order to a clean 46316dc (S-210's whole bestKnownPlans.ts) equal the Studio byte for byte in all six files: bestKnownPlans, bot, labTypes, sim, level1, CanvasBattleEngine. BUILD.md has all four decision lines (S-208, S-209, S-210, S-212). |
+| Unit | `s212.test.mts` 9 of 9 (health 0.06, 0.16, 0.14, 0.18; W4-L4 unchanged; Lab Expert reads 95%, columns 40 60 80 95, Expert keeps index 3; robot v3.2; Mr. Scott's saved plan at Expert 0.18: 3 of 8, Anchor 3.0, as in the trial). |
+| Browser, 1366 x 768 and 1093 x 614 | `s212_play.py` 16 of 16 at both sizes: health read in the real engine, Leviathan 129 on Normal, 206 on Hard, 288 on Expert; no sideways scroll; console clean apart from the speech worker; Balance Lab shows Robot v3.2. |
+| End screen (S-211, new `s211_lens_report.py`) | 6 of 6 at both sizes: a Sentinel Lens beside the road kills a creature, the engine books it to `lens` (Archer 0), and the Level Report's "This level" card shows "Sentinel Lens 1 KILLS" with no Archer row. Mr. Scott saw 12 Lens kills in his real play. |
+| Golden plans | Newest set (W4-L4, 7722e98): 1 of 8 moved, the Expert best plan 80% to 44% Anchor (13 of 20 wins). Expected: Expert now reads at 95%. Older sets (W1 to W4-L3) were made before the Dec 12 tower ground fix, so most of their plans stand on closed spots and lose; known since Test 100. New sets saved: GOLDEN_SAVED. |
+
+**Mr. Scott's play (stage 8).** Normal, reading like a learner: about 50% right in the first waves, rising wave by wave to fluent by the end (about 70% over the level). "The play felt right." Earlier the same day: won first try at 77%, needed all three hero powers in the Final Wave. Expert: his dial plays won at 0.20 (Anchor 9 of 20), harder than today's 0.18, so Expert counts as played. He dropped the "three lines back" step: he reports only problems from now on (recorded in docs/LEVEL-WORKFLOW.md).
+
+**Ranked problems:**
+1. Rank 3 (carried): Golem trap and Frost-ambush checks with Lenses; robot water spots for the Net Boat (health assumes no boat).
+2. Rank 3 (carried): Easy stays near 73% in the Lab on two roads; no Easy play yet.
+3. Rank 4: golden sets for W1-L1 to W4-L3 are out of date (made before the tower ground fix). A fresh save takes about 20 minutes per World 4 cell on this machine; run it as a long background job in a quiet session.
+4. Rank 4 (carried): the 114 W4-L5 clips have not had a listening check (parked by Mr. Scott).
+
+**W4-L5 The Leviathan Deep is closed (stage 9), with one item left by hand:** the listening list for the 114 clips (any wrong clip becomes a small re-record prompt). World 4 is complete.
+
+---
+
 ## Smart-plan trial W4-L5: four helpers against Mr. Scott's Expert win (December 13, 2026, Opus)
 
 Brief: `docs/SMART-PLANS-W4-L5.md`. Studio 46316dc plus S-208 to S-211 applied on a scratch copy (Expert 0.20, Harpoon aim fixed). Lint and build pass. No code changed in either repo. Plans, helper reports and tools: `tools/studio-tests/w4l5-expert/smart/`. Four helpers worked at the same time, each with the map facts (`FACTS.md`) and one style, and none saw Mr. Scott's plan or another helper's. Each made 4 versions. Lab numbers: Check 21 settings, 8 seeds, reading only between rounds. Engine numbers: the real game engine in headless Chrome (`eng.py`), 4 runs, reading between rounds.

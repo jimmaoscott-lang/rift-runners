@@ -31,7 +31,7 @@ From Fable's answer and Mr. Scott's dial tests (docs/fable-w4l5-expert/ANSWER.md
 
 ## S-208: The Leviathan Deep, Expert health 0.20
 
-Status: built (Studio 34ea773)
+Status: tested (Studio 34ea773, Test 102)
 Prewritten code: yes (studio-code/S-208)
 Goes with: W4-L5 stage 7 (balance), Mr. Scott's decision Dec 13 (option A). S-212 later in this batch moves Expert to 0.18; run S-208 anyway (S-212's edit looks for S-208's line).
 
@@ -60,7 +60,7 @@ level1.ts equals studio-code applied; score.mts w4-l5 expert reads 0.2.
 
 ## S-209: The Balance Lab aims the Harpoon Gun like the game
 
-Status: built (Studio 34ea773)
+Status: tested (Studio 34ea773, Test 102)
 Prewritten code: yes (studio-code/S-209)
 Goes with: Fable fix 2 (docs/fable-w4l5-expert/ANSWER.md). Run after S-208.
 
@@ -92,7 +92,7 @@ sim.ts and bot.ts equal studio-code applied; the saved plan at 0.20 gives 5 of 8
 
 ## S-210: Mr. Scott's Expert win as the Lab's saved plan, one east Lens for the robot
 
-Status: built (Studio 34ea773)
+Status: tested (Studio 34ea773, Test 102)
 Prewritten code: yes (studio-code/S-210)
 Goes with: Fable fix 3. Run after S-209.
 
@@ -124,7 +124,7 @@ bestKnownPlans.ts and bot.ts equal studio-code; check 21 on W4-L5 Expert prints 
 
 ## S-211: The end screen counts the Sentinel Lens's kills
 
-Status: built (Studio 34ea773)
+Status: tested (Studio 34ea773, Test 102)
 Prewritten code: yes (studio-code/S-211)
 Goes with: Fable fix 4. Run after S-210. No sync yet: S-212 comes next and ends the batch.
 
@@ -154,7 +154,7 @@ CanvasBattleEngine.ts equals studio-code applied; browser play to the end screen
 
 ## S-212: The Leviathan Deep final health; the Lab reads Expert at 95%
 
-Status: built (Studio 34ea773)
+Status: tested (Studio 34ea773, Test 102)
 Prewritten code: yes (studio-code/S-212)
 Goes with: W4-L5 stage 7 (balance), Mr. Scott's approval Dec 13 (Normal 0.16, Hard 0.14, Expert 0.18; the Lab reads Expert at 95%). Smart-plan trial ranked 2 problem. Run after S-211. **Sync after this prompt** (end of the batch).
 

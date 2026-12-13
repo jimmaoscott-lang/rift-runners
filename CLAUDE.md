@@ -50,7 +50,7 @@ Headless testing has limits: it cannot hear audio, use a real mic, or reach the 
 
 ## Level workflow (Mr. Scott, Dec 7)
 
-Full version: `docs/LEVEL-WORKFLOW.md`. Every new level moves through nine stages: 1 Brief (Claude, Opus: word list, map path, tower, creatures, waves, reading text, one list of questions), 2 Prewrite (Claude tests the code and writes three batches), 3 Build A Words (Mr. Scott, sync), 4 Listen (listening page, Changed only, Copy my list), 5 Build B World (map, tower, creatures, sync), 6 Test (Claude), 7 Build C Fixes and balance (sync), 8 Play (Normal and Expert, 10 words on the mic, three lines back), 9 Close.
+Full version: `docs/LEVEL-WORKFLOW.md`. Every new level moves through nine stages: 1 Brief (Claude, Opus: word list, map path, tower, creatures, waves, reading text, one list of questions), 2 Prewrite (Claude tests the code and writes three batches), 3 Build A Words (Mr. Scott, sync), 4 Listen (listening page, Changed only, Copy my list), 5 Build B World (map, tower, creatures, sync), 6 Test (Claude), 7 Build C Fixes and balance (sync), 8 Play (Normal and Expert, 10 words on the mic; he reports only problems, Dec 13), 9 Close.
 
 - Claude stays one level ahead of the build, never two.
 - **One Claude session writes to this repo at a time.** Before writing, fetch `main`; if another session is active, hand it the work or wait.

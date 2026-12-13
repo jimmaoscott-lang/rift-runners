@@ -102,7 +102,7 @@ Today's middle values are 42, 44, 67 and 90, so this keeps the shape Mr. Scott h
 
 **Step 4. Change health only for a real difference.** A cell moves when it is outside its range by more than 10 points on 8 seeds. Smaller gaps are noise.
 
-**Step 5. Play locks it.** A played and approved cell is never moved by the robot on the same ground. Per level, before health is locked: one Expert play and one Normal play, three lines back each (attempts until the first win, Anchor left, how it felt). Targets: Expert first win on try 2 to 5; Normal a win on try 1 or 2. This fits stage 8 of the level workflow as it stands.
+**Step 5. Play locks it.** A played and approved cell is never moved by the robot on the same ground. Per level, before health is locked: one Expert play and one Normal play, three lines back each (attempts until the first win, Anchor left, how it felt). Targets: Expert first win on try 2 to 5; Normal a win on try 1 or 2. This fits stage 8 of the level workflow as it stands. (Dec 13: Mr. Scott dropped the three lines; he reports only problems.)
 
 **What would change this plan:**
 - If attempt counts show Mistveil won in 2 tries and Furnace Core in 6, narrow the Expert range toward Furnace Core (10 to 25%).
