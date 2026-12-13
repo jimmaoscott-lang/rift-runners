@@ -23,13 +23,86 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Teacher report batch 3: S-222, S-223 (run in this order, sync once after S-223)
+
+Goes with: Test 105 problems 1 to 4. Students start after Claude tests this batch.
+
+## S-222: Each student code gets its own first Rift Scan; End scan takes back a teacher scan
+
+Status: ready
+Prewritten code: yes (studio-code/S-222)
+Goes with: Test 105 problems 1 and 2. Run first.
+
+Why: AI Studio copied the first version of riftScan.ts; Claude's fix for shared Chromebooks reached the director's repo a few minutes later. Today a teacher's test scan on a Chromebook uses up the student's first scan, so that student gets no baseline. Also, "End scan (teacher)" leaves the teacher's scan due, so it comes back right away.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-222: each student code gets its own first Rift Scan, and End scan takes back a teacher scan. Do only this task.
+
+Read studio-code/S-222/README.md in the director's repo (jimmaoscott-lang/rift-runners). The code was tested on Studio 119cc20.
+1. Copy studio-code/S-222/riftScan.ts whole to src/lib/riftScan.ts (it replaces the file; this is the version the director's repo holds now).
+2. In src/components/RiftScanScreen.tsx: add cancelTeacherScan to the import list from '../lib/riftScan', and make cancelTeacherScan(); the first line of handleTeacherEndClick. Change nothing else in that file.
+3. Add this to the "Mr. Scott's decisions" section of BUILD.md:
+   "Dec 13, 2026, Rift Scan on shared devices: each student code gets its own first Rift Scan, even on a Chromebook where another code (a teacher's test code) already did one. End scan (teacher) also takes back a scan the teacher asked for."
+
+Leave alone: src/lib/teacherReport.ts, src/lib/sealReading.ts, src/lib/speech.ts, every other screen, words, audio, Spanish supports, the battle, the Balance Lab, the shop, save data.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-222: riftScan.ts from studio-code/S-222 (first scan per student code; End scan takes back a teacher scan)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Settings, Teacher Mode, Teacher report: press "Start a Rift Scan", close Settings, press "End scan (teacher)". Open and close Settings: the scan does not come back, and Teacher report says "Rift Scan due: No".
+
+CLAUDE TESTS AFTER:
+riftScan.ts equals studio-code/S-222 byte for byte; the two-line screen change and nothing else; s222.test.mts 20 of 20 and s219.test.mts 69 of 69 on the synced build; s219_221.py 106 of 106 at both sizes (End scan, second code on the same device).
+
+---
+
+## S-223: The Rift Scan story screen fits a Chromebook; punctuation sits on its word
+
+Status: ready
+Prewritten code: no (screen only)
+Goes with: Test 105 problems 3 and 4. Run after S-222. Sync after this prompt.
+
+Why: on a Chromebook at 125% zoom (1093 x 614) the story card is taller than the screen, so the Done button (and the aloud Start and Next buttons) sit below the edge and the student has to find a hidden scroll. On the story and question screens a period or question mark also stands one space away from its word ("dock ." and "hold up ?"), which is not how print looks.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-223: the Rift Scan story screen fits a Chromebook, and punctuation sits on its word. Do only this task. File: src/components/RiftScanScreen.tsx only.
+
+1. Story screen (phase "read"): keep the action row (Start and Next on the read-aloud path, Done on the read-to-yourself path) always on screen at the bottom of the scan card, at every window size down to 1093 x 614. If the story does not fit, only the story box scrolls, inside the card. Keep the story text size as it is now; do not make it smaller. On the read-aloud path, when a sentence lights up, scroll it into view inside the story box if it is hidden.
+2. Story and question screens: a period, comma, question mark, exclamation mark or colon sits right after its word, with no space before it ("dock." and "hold up?"). The punctuation stays plain text (not a button). Every word stays a button that plays the word when tapped.
+3. Check the word check, question and done screens at 1093 x 614: their buttons are on screen without scrolling (they are today; keep it that way).
+
+Leave alone: src/lib/riftScan.ts, src/lib/sealReading.ts and the Rift Seal screen, src/lib/teacherReport.ts, speech checking, words, audio, Spanish supports, the battle, the Balance Lab, the shop, save data, every other screen.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-223: Rift Scan story screen keeps its buttons on screen at 1093 x 614; punctuation sits on its word."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now (end of batch).
+2. On a Chromebook (or a browser at 125% zoom), Teacher Mode, Start a Rift Scan, close Settings, Start. Tap through the word check until the first story shows: the Done button is on screen without scrolling. The story reads "The fog was thick on the dock." with the period right after "dock".
+3. Press "End scan (teacher)" to leave.
+
+CLAUDE TESTS AFTER:
+both sizes: Done, Start and Next inside the window on every story (aloud and tap); story text size unchanged; a lit sentence is in view; no space before punctuation on story and question screens; every word still a button with its clip; s219_221.py 106 of 106.
+
+---
+
 ## Teacher report batch 2: S-219, S-220, S-221 (run in this order; each says Sync now)
 
 Goes with: `docs/TEACHER-REPORT.md` build order step 3 and `docs/RIFT-SCAN.md`. After this batch the game asks for a code, gives the Rift Scan baseline, and sends records to Mr. Scott's work Sheet. Students start only after Claude tests this batch.
 
 ## S-219: The Rift Scan logic and its 12 new word clips
 
-Status: ready
+Status: tested (Test 105, Studio 3510464). AI Studio copied the first version of riftScan.ts (before 8035fb9); S-222 brings the newer one.
 Prewritten code: yes (studio-code/S-219)
 Goes with: Teacher report build order step 3. Run first. Sync now (new audio).
 
@@ -65,7 +138,7 @@ riftScan.ts equals the folder byte for byte; s219.test.mts 69 of 69 on the synce
 
 ## S-220: The Rift Scan screen
 
-Status: ready
+Status: tested (Test 105, Studio 27a5ef5). Follow-ups: S-222 (End scan), S-223 (story screen fit, punctuation).
 Prewritten code: no (screen; every rule and line is in src/lib/riftScan.ts from S-219)
 Goes with: Teacher report build order step 3. Run after S-219. Sync now (new voice lines).
 
@@ -129,7 +202,7 @@ both sizes: the order (Spanish question, code card, scan); no level while due; m
 
 ## S-221: Mr. Scott's Sheet address in the game
 
-Status: ready
+Status: tested (Test 105, Studio 119cc20). The real send to the Sheet is Mr. Scott's check.
 Prewritten code: yes (studio-code/S-221, one line)
 Goes with: Teacher report build order step 3. Run after S-220. Sync now.
 

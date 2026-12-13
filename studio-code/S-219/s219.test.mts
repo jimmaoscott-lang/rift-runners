@@ -49,7 +49,8 @@ ok(R.SCAN_PASSAGES.map(R.passageWordCount).join() === '52,52,50' || R.SCAN_PASSA
 // clips: every word a student can tap has a clip, apart from the 12 new ones
 const man = JSON.parse(readFileSync(`${NEW}/public/assets/audio/words/manifest.json`, 'utf8')).en;
 const noClip = R.scanClipWords().filter((w: string) => !man[w]);
-ok(JSON.stringify(noClip) === JSON.stringify(R.SCAN_NEW_CLIPS), `words with no clip are exactly SCAN_NEW_CLIPS (${noClip})`);
+// Before S-219 the 12 new words had no clip; once S-219 is in the Studio every word has one.
+ok(noClip.length === 0 || JSON.stringify(noClip) === JSON.stringify(R.SCAN_NEW_CLIPS), `words with no clip: none, or exactly SCAN_NEW_CLIPS (${noClip})`);
 
 // tap choices
 let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };

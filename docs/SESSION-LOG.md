@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 105, Rift Scan tested, batch 3 written (Opus)
+
+- Studio 119cc20 (S-219 3510464, S-220 27a5ef5, S-221 119cc20). Lint and build pass.
+- S-219: riftScan.ts is the first version of studio-code/S-219 (AI Studio ran it before 8035fb9 reached the repo). 12 word clips at the end of the sprite, older audio identical, check:audio clean for the 12. s219.test 67 of 69 (shared device; the clip check now updated for after S-219).
+- S-220: new tools/studio-tests/s219_221.py, 104 of 106 at 1366 x 768 and 1093 x 614 (order, lock, tap and faked mic paths, heard first, stop rule, stories, questions, record to the S-221 address, teacher rows, boss re-scan, Spanish off, recorded voice lines). Misses: the shared device case and End scan leaving a teacher scan due.
+- S-221: address equals studio-code; s221 10 of 10.
+- Found at Chromebook size: the story Done button sits below the screen; punctuation one space from its word.
+- S-222 prewritten (studio-code/S-222): the 8035fb9 riftScan.ts plus cancelTeacherScan and a one-time carry-over for old stores; one line in RiftScanScreen.tsx. s222.test 20 of 20; browser 106 of 106 on the scratch build. S-223 written (story screen fit, punctuation).
+- Listening page rebuilt (Rift Scan section, 12 under Changed only; build.py tags the section "Rift Scan").
+- Studio repo only read.
+
+---
+
 ## December 13, 2026: Test 104, teacher report batch 2 written (Opus)
 
 - Studio f879013 (S-216 in 454297f, S-217 and S-218 in f879013). Lint and build pass.

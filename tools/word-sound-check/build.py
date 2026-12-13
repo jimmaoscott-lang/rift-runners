@@ -49,7 +49,8 @@ for xp in sys.argv[3:]:
     rows = [[w, [], "real"] for w in sorted(set(extra["words"])) if w not in have]
     if rows:
         xid = extra.get("id", "w3-l6")
-        levels.append([xid, ["battle orders"] + (["Rift Seal"] if xid == "w3-l6" else []), rows, extra["title"]])
+        tags = ["Rift Scan"] if xid == "scan" else ["battle orders"] + (["Rift Seal"] if xid == "w3-l6" else [])
+        levels.append([xid, tags, rows, extra["title"]])
 
 levels.reverse()  # newest first
 baseline = {k: round(v[1], 3) for k, v in sorted(man.items())}

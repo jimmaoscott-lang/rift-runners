@@ -4,6 +4,34 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 105: S-219 to S-221 synced, the Rift Scan (Studio 119cc20, December 13, 2026, Opus)
+
+Three Studio commits on top of f879013: 3510464 (S-219), 27a5ef5 (S-220), 119cc20 (S-221). Lint and build pass. **One problem ranked 2 is open (problem 1); S-222 fixes it.** Students start after S-222 and S-223 are tested. Headless Chrome cannot hear, use a real mic, reach the speech worker or reach script.google.com.
+
+| Check | Result |
+|---|---|
+| Code (S-219) | src/lib/riftScan.ts equals the **first** version of studio-code/S-219 (before commit 8035fb9, the "each code gets its own first scan" change). AI Studio ran S-219 at 14:32 and the change reached the director's repo at 14:41 (Dec 13, Central). BUILD.md has the Rift Scan decision line. |
+| Unit (S-219) | s219.test.mts 67 of 69 on the synced code: the two misses are the shared-device case (problem 1) and the clip check written for the time before the clips existed (every scan word now has a clip; the check now accepts that). |
+| Word clips (S-219) | 12 new keys at the end of the word sprite (did, drone, he, hung, mine, no, raft, sent, shaft, she, slid, were). No older clip moved; the older 2,160 seconds decode sample for sample the same. check:audio: none of the 12 flagged (the same 207 older clips as before). |
+| Voice lines (S-220) | 10 new scan.* keys at the end of the UI sprite (1.3 to 8.5 s, peaks -0.2 to -2.5 dB, sound starts within 0.16 s). The 117 older UI clips decode the same. Speakers on the intro, tap line and made-up note play their recorded clip; the computer voice is never used. Whether they are Leda's voice needs an ear. |
+| Code (S-221) | teacherReport.ts differs from f879013 only in the RR address, equal to studio-code/S-221. s221.test 10 of 10; s217.test 49 of 50 (the expected no-address case). BUILD.md has the line. |
+| Browser (new `tools/studio-tests/s219_221.py`) | **104 of 106 at 1366 x 768 and at 1093 x 614.** Order: Spanish question, code card, then the scan; no scan before a code. Escape does nothing; Jump Straight to Battle is covered; no End scan button for a student; a reload mid-intro shows it again. Tap path (Tap only on): three Sound buttons that play three different words, one the target; Next waits for a pick; "Got it." after each answer, never right or wrong, no numbers or timer. The speaker on word 1, then the right pick: recorded as heard first and not right. Eight misses stop the word check after group 2. Tap story: every word a button, no numbers; questions hide the story and have a speaker on the question and each answer. Done: "Gear calibrated", record made before Continue, posted to the S-221 address with code, reason start, 8 tap checks, three tapped passages with no words a minute, no name fields. Continue opens the levels; no scan after a reload. Teacher report: "Rift Scan due: No", "Scans on this device: 1", "Sending to: Teacher Sheet"; Start a Rift Scan shows the scan with the "again" intro and the End scan button; Skip asks first, makes no record. A W1 boss win brings the scan back with the "again" intro. Spanish off: no Spanish lines. Mic path (fake mic, faked speech worker): "I did not catch that. Say the word again." on an empty answer (same word); a worker "miss" counts as an answer (said, azure in the record); when the mic is refused the next word offers the tap path; aloud story: a checker error shows "The mic stopped working..." and the tap path. Console clean apart from the speech worker. The two misses are problems 1 and 2. |
+| Fix checked | S-222's code on a scratch copy: 106 of 106 in the browser, s222.test 20 of 20, s219.test 69 of 69. |
+| Listening page | Rebuilt: a "Rift Scan words" section with the 12 new clips; "Changed only" shows exactly those 12. |
+
+**Ranked problems:**
+1. **Rank 2 (sure): the Studio has the first S-219 code, so a teacher's test scan uses up a student's first scan on that Chromebook.** The scan store keeps one device-wide flag. Example: a teacher saves a test code on a student's Chromebook and runs a scan, then saves the student's code: "Rift Scan due: No"; the student never takes the baseline (browser and unit checks). Mr. Scott asked for each code to get its own first scan (Dec 13); the change reached the repo after AI Studio had run S-219. Fix: S-222 (prewritten, tested), with a one-time carry-over for browsers that already ran the first version.
+2. **Rank 3 (sure): "End scan (teacher)" leaves a teacher-asked scan due.** It comes back as soon as Settings closes, and after the next battle; the scan covers the Settings button, so the teacher must press End again and then Skip. A student could meet the teacher's scan after the next battle. Fix: S-222 (End scan takes back a teacher scan; a first scan or a boss re-scan stays due).
+3. **Rank 3 (sure): at 1093 x 614 the story's Done button is below the screen** (button bottom at 689 of 614 pixels, inside a scrolling card). The student must find a hidden scroll; the read-aloud Start and Next sit in the same row. At 1366 x 768 it fits. Fix: S-223.
+4. **Rank 4 (sure): punctuation stands one space from its word on the story and question screens** ("dock ." and "hold up ?"). Fix: S-223 (scan screen only; the Rift Seal screen uses the same word pieces and was not changed).
+5. Rank 4 (note): the 12 word clips and 10 voice lines could not be heard here (listening page, "Changed only").
+6. Rank 4 (note): the words sprite is now 17.4 MB in one file, above the cautious 15 MB per sync number, so every prompt that adds word clips makes a sync above it. Today's sync worked. Watch it; if a sync fails, split the words sprite by world.
+7. Rank 3 (carried from Test 104): Golem trap and Frost-ambush checks with Lenses; Easy near 73% in the Lab on W4-L5; golden sets W2-L2 to W4-L3 out of date; the 114 W4-L5 clips have no listening check.
+
+Mr. Scott checks by hand: (a) the S-221 Sheet steps (a Roster code, a tapped scan gives a Scans row with "Baseline", a level gives a Levels row, "Waiting to send: 0"), if not done yet; (b) on the listening page, "Changed only": the 12 scan words; (c) on the scan, the speakers sound like Leda; (d) one scan with the mic on a Chromebook (a few words aloud, one story aloud).
+
+---
+
 ## Test 104: S-216 to S-218 synced, teacher report batch 1 (Studio f879013, December 13, 2026, Opus)
 
 Two Studio commits on top of f69237a: 454297f (S-216) and f879013 (S-217 and S-218, 10 files). Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic, reach the speech worker or reach script.google.com.
