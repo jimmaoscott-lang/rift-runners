@@ -36,7 +36,23 @@ The game's own placement rule is not touched. Every spot still passes the same g
 - The scan takes about 0.2 seconds per robot run on the four tight maps, once per run.
 - Repaired robot against Mr. Scott's play (winning plans = share of every plan the robot tried that won; `tools/difficulty/score.mts`):
 
-RESULTS_TABLE
+| Cell | Health | Winning plans | Random plans win | Best plan (wins / Anchor left) | Mr. Scott's play |
+|---|---|---|---|---|---|
+| Furnace Core Expert | 0.22 | 8% | 0% | 95 / 57 | approved, several tries |
+| Mistveil Gorge Expert | 0.213 | 50% | 14% | 100 / 99 | approved, several tries |
+| Furnace Core Normal | 0.323 | 39% | 5% | 90 / 81 | about 8 losses |
+| Furnace Core Normal | 0.27 | 55% | 18% | 95 / 91 | won on the first try |
+| Mirror Shoals Easy | 0.22 | 67% | 40% | 95 / 99 | not played yet at 0.22 |
+
+Old robot against repaired robot on the maps whose spots change (same health): see the table below.
+
+| Cell (today's health) | Old robot: winning plans, best | Repaired robot: winning plans, best |
+|---|---|---|
+| Ironrift Crossing Normal (0.414) | 65%, 100 / 99 | 74%, 100 / 100 |
+| Hollow Bridge Expert (0.696) | 45%, 100 / 94 | 48%, 100 / 92 |
+| Thornking's Heart Expert (0.483) | 48%, 100 / 100 | 52%, 100 / 96 |
+
+Ironrift reads easier once the dead spots are gone (Fable's finding B). The two World 1 maps move 3 to 4 points, inside the noise. Mirror Shoals Easy (no change to its spots) reads 64% at 0.25 and 67% at 0.22.
 
 ## What does not change
 Game code, levels, health, waves, towers, words, save data, the Lab screen. Only the robot's choice of tower spots on tight maps, and its version label.

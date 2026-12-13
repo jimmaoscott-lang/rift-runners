@@ -13,7 +13,8 @@ Not a Studio test: no Studio commit since db7252d. Claude merged Fable's review 
 | Fable finding B (dead spots) | Reproduced exactly: Ironrift Crossing 15 of 35 robot tower spots reach no road, The Furnace Core 14 of 34. With S-194: 0 on all 20 maps. |
 | Expert anchors, repaired robot, 8 seeds | Furnace Core 0.22: winning plans 8%, best plan 95 / 57. Mistveil Gorge 0.213: 50%, 100 / 99. Same as Fable. |
 | Furnace Core Normal | 0.323: 39% (Mr. Scott lost about 8 times). 0.27: 55%, best 95 / 91 (he won on the first try). |
-| Mirror Shoals Easy | 0.22: 67%, random plans 40%, best 95 / 99. |
+| Mirror Shoals Easy | 0.22: 67%, random plans 40%, best 95 / 99. (0.25: 64%.) |
+| Old robot against repaired | Ironrift Normal 65% to 74%; Hollow Bridge Expert 45% to 48%; Thornking's Heart Expert 48% to 52% (World 1 inside the noise). |
 | S-193 | Exactly 4 values move in all 20 levels; no level left without bonus waves; the robot plays 3 bonus waves on both boss levels. |
 | S-194 | Edits reproduce the tested files; s189.test.mts 63 of 63; about 0.2 s more per robot run on four tight maps. |
 
