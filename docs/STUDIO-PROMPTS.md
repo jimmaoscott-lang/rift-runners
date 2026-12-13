@@ -23,9 +23,47 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-195: Easy locks fit a 15-minute level; the Forge practices what is missing
+## S-196: Easy locks ask for 80%
 
 Status: ready
+Prewritten code: yes (studio-code/S-196)
+Goes with: Test 96 (S-195 synced at 83e5000, matches studio-code), Mr. Scott's Mistveil Gorge Easy play (Dec 13). One prompt; sync after it.
+
+Why: Mr. Scott read Mistveil Gorge on Easy at about half right (63 words, 52% first try) and every lock closed at 5 of 7, with a green check beside "Now 50%". His call: time does not matter, "until they get it." Claude set the Easy lock to 80% of each level's own window, rounded up (8 of 10, 9 of 11); levels with short windows (5 of 6, 6 of 7, 7 of 8) keep their rule so Easy is never harder than Normal. Word focus and the missed-word comeback stay.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-196: Easy locks ask for 80%. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-196 in the jimmaoscott-lang/rift-runners repo. Read its README.md first.
+- Replace src/lib/lockRule.ts with studio-code/S-196/lockRule.ts (whole file).
+- Apply sim.ts.edits.txt to src/balance/sim.ts (1 edit) and labTypes.ts.edits.txt to src/balance/labTypes.ts (1 edit).
+Each FIND appears once in its file. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+
+Files to change: src/lib/lockRule.ts, src/balance/sim.ts, src/balance/labTypes.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else (App.tsx, RuneForgePanel.tsx, metrics.ts, level1.ts, word lists, speech checking, voice fits, tap checks, Spanish supports, save data, audio).
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, find the line that starts "Lock rule and word focus (Mr. Scott and Claude, Dec 13, S-195)" and replace "On Easy a lock needs 5 right in the last 7 first tries" with "On Easy a lock needs 80% of the level's own window, rounded up (8 of 10, 9 of 11; short windows such as 5 of 6 keep their rule) (S-196)". Then replace "An Easy level should take the weakest readers under 15 minutes; a student with a lock still open keeps playing" with "Level length is not a target (Mr. Scott, Dec 13: "until they get it"); a student with a lock still open keeps playing".
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-196: Easy locks ask for 80% of the level's window, Lab robot v3.1 (studio-code/S-196)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. Mistveil Gorge on Easy: each lock counter reads 0/8. On Normal: 0/9.
+3. The Furnace Core on Easy: 0/6 (unchanged).
+4. A missed word still comes back as the fourth word after it.
+5. Balance Lab top line: "Robot v3.1 (S-196, Dec 13 2026)".
+
+CLAUDE TESTS AFTER:
+- The 3 files equal 83e5000 plus S-196.patch byte for byte, nothing else in src changed; lint, build; s195.test.mts 129 of 129; tools/studio-tests/s196_play.py 16 of 16 at both sizes.
+
+---
+
+## S-195: Easy locks fit a 15-minute level; the Forge practices what is missing
+
+Status: tested (Test 96, Studio 83e5000: code matches; Easy bar raised by S-196)
 Prewritten code: yes (studio-code/S-195)
 Goes with: Test 95 (S-193 and S-194 passed), docs/DESIGN.md 5.1 (lock rule and level length, Mr. Scott's Dec 13 decisions). One prompt; sync after it.
 

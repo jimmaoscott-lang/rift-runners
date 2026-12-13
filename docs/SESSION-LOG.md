@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 96 (S-195) and S-196 prewritten
+
+Opus, same session. Studio read at 83e5000; Studio repo only read.
+- S-195 synced: the five files equal studio-code/S-195 byte for byte.
+- Mr. Scott played Mistveil Gorge Easy at about half right: 63 words, 52%, every lock closed with "Now 50 to 60%". He said length does not matter, "until they get it."
+- Decided (Claude): Easy asks 80% of the level's own window, rounded up; short windows keep their rule (a flat 8 of 10 made Easy slower than Normal on three levels). studio-code/S-196, prompt S-196, robot v3.1. Tests: 129 of 129, s189 63 of 63, s196_play.py 16 of 16, Lab Easy down 3 points on two cells.
+
+---
+
 ## December 13, 2026: Test 95 (S-193, S-194) and S-195 prewritten
 
 Opus. Studio read at 95f5103; Studio repo only read.

@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 96: S-195 synced; Mr. Scott's Easy play; S-196 written (Studio 83e5000, December 13, 2026)
+
+One Studio commit on top of 95f5103: 83e5000 (S-195). The five changed files equal studio-code/S-195 byte for byte; BUILD.md and SESSION-LOG have their lines. Headless Chrome cannot hear or use a real mic.
+
+**Mr. Scott's play (Mistveil Gorge, Easy, buttons, about half right on purpose):** won, 63 words, 52% first try, every lock 5/5. The Level Report showed each lock checked beside "Now 50%" to "Now 60%". The word count fits the model (about 73 words for a reader at 50%). His call: length does not matter, "until they get it."
+
+**Ranked problems:**
+1. Rank 2 (students, fixed by S-196 once run): at 5 of 7 a reader at about half right closes every Easy lock by lucky runs, so the lock no longer shows the student has the sound, and the report contradicts the check. S-196: Easy asks 80% of the level's own window, rounded up (8 of 10, 9 of 11; short windows keep their rule, so Easy is never harder than Normal). With a window of 10 a lock closes only when "Now" is at least 80%.
+2. Rank 3 (carried): Easy cells sit below Fable's bands. Lab with S-196: Mirror Shoals Easy 0.22 68% (random 41%), Mistveil Gorge Easy 90% (random 84%), each 3 points under S-195. No health change.
+3. Rank 3 (carried): bonus waves bring the boss back stronger on boss levels; Mr. Scott checks the feel.
+
+**S-196 tests (83e5000 plus S-196):** lint and build; s195.test.mts 129 of 129 (updated Easy rule; Hard and Expert unchanged on all 20 levels); s189.test 63 of 63; s196_play.py 16 of 16 at both sizes (Mistveil Easy x/8, Normal x/9; Furnace Core Easy and Normal x/6; no errors).
+
+---
+
 ## Test 95: S-193 and S-194 synced; S-195 written (Studio 95f5103, December 13, 2026)
 
 One Studio commit on top of db7252d: 95f5103 (S-193 and S-194). Lint and build pass. Result: **both prompts passed. No problem ranked 1 or 2 left on the build; the rank 1 lock problem from the last report is answered by S-195 (prewritten).** Headless Chrome cannot hear, use a real mic or play like a person.

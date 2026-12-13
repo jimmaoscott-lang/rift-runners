@@ -1,4 +1,4 @@
-// S-195 check (Claude). Run from a Studio folder with the S-195 changes:  node_modules/.bin/tsx <this file>
+// S-195 and S-196 check (Claude). Run from a Studio folder with the S-195 changes:  node_modules/.bin/tsx <this file>
 // 1. Lock rule by level and difficulty.  2. Hard and Expert pick words exactly as before S-195 (same rng calls).
 // 3. Easy and Normal focus from the first word and lean to misses.  4. Missed words come back after 3 words.
 // 5. Words a flat reader needs to close every lock, on every level's real word list (today against S-195).
@@ -15,7 +15,7 @@ for (const id of ids) {
   const lv = L.LEVELS[id];
   for (const d of ['normal', 'hard', 'expert']) { const r = R.lockRuleFor(lv, d); ok(r.window === lv.mastery.window && r.need === lv.mastery.need, `${id} ${d} keeps own rule`); }
   const e = R.lockRuleFor(lv, 'easy');
-  ok(e.need / e.window <= lv.mastery.need / lv.mastery.window + 1e-9 && (e.window === 7 && e.need === 5 || (e.window === lv.mastery.window)), `${id} easy rule`);
+  ok(e.window === lv.mastery.window && e.need === Math.min(lv.mastery.need, Math.ceil(lv.mastery.window * 0.8 - 1e-9)), `${id} easy rule ${e.need}/${e.window}`);
 }
 ok(R.lockRuleFor({ mastery: { window: 6, need: 4 } }, 'easy').need === 4, 'easy never stricter than the level');
 // 2: old rule, copied from RuneForgePanel.tsx and sim.ts before S-195
