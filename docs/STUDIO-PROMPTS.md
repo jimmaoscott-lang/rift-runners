@@ -23,13 +23,51 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-216: Try any skin never changes the student's saved skins
+
+Status: ready
+Prewritten code: no (small screen change; the rules in src/lib/shop.ts stay)
+Goes with: Test 103 problem 1. Small; run it in the next sitting and sync with that batch.
+
+Why: in Teacher Mode, Try any skin saves the tried skin as the student's own choice. A student who bought and used Glacier finds the Tesla Spire back on Standard after a teacher shows skins on their Chromebook.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-216: Try any skin never changes the student's saved skins. Do only this task.
+
+Today, in src/components/SkinShopModal.tsx, handleEquip() calls saveShop() even while Teacher Mode "Try any skin" is on. That writes the tried skin into the student's saved equipped skins. Change it so trying is never saved:
+
+1. src/components/SkinShopModal.tsx, handleEquip(): when effectiveTryAny is true, do not call saveShop(). Update the screen with setShop(next) and record the pick with onChangeTeacherTried(tower, pick), where pick is the skin id, or null for Standard. Do this for every pick while trying, owned or not.
+2. The try list must be able to hold Standard. Change teacherTriedEquipped (in src/App.tsx and SkinShopModal.tsx) from Partial<Record<DefenderType, SkinId>> to Partial<Record<DefenderType, SkinId | null>>. onChangeTeacherTried(tower, null) stores null (Standard) for that tower; it no longer deletes the tower. The tower is removed from the list only when Try any skin turns off or Teacher Mode ends (both already clear the whole list).
+3. Where the try list is laid over the saved shop (loadInitialShopState in SkinShopModal.tsx and the battle start in App.tsx): a skin id sets that tower's equipped skin; null removes that tower from equipped, so it shows Standard. The saved shop in localStorage is not changed.
+4. When Try any skin is off, Use and Standard work exactly as now and save with saveShop().
+
+Leave alone: src/lib/shop.ts, src/data/skins.ts, the battle engine, the Balance Lab, buying, cogs, the Level Report, words, speech, the progress save, Spanish supports, the shop's look.
+
+Then:
+1. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-216: Teacher Mode Try any skin never saves; the student's own skins stay as they were."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. As a student, buy Glacier and use it.
+3. Teacher Mode, Try any skin on, Use Rift Shadow on the Tesla Spire. Start a battle: the Tesla Spire is Rift Shadow.
+4. Back in the shop (still trying), tap Standard on the Tesla Spire. A battle shows the normal Tesla Spire.
+5. End Teacher Mode. The shop shows Glacier In use, and a battle shows the Glacier Tesla Spire.
+
+CLAUDE TESTS AFTER:
+shop.ts and skins.ts unchanged; browser: steps 2 to 5 at both sizes; the shop save in localStorage never changes while trying; s214_215_shop.py still 37 of 37.
+
+---
+
 ## Skin shop batch: S-213, S-214, S-215 (run in this order, sync once after S-215)
 
 Mr. Scott (Dec 13): World 4 is complete, so the shop starts now. AI Studio designs the look of the shop screen, the cards, the title button, the Level Report line and the banner; Claude set only the rules, words and numbers (docs/SHOP-DESIGN.md). Anchor glow skins come in a later prompt.
 
 ## S-213: Skin shop logic (cogs, buying, using skins, rare feats, saving)
 
-Status: ready
+Status: tested (Test 103, Studio f69237a)
 Prewritten code: yes (studio-code/S-213)
 Goes with: CHECKLIST "Skins for towers and the Rift Anchor", prompts after World 4 is complete. Run first.
 
@@ -63,7 +101,7 @@ skins.ts and shop.ts equal studio-code; App.tsx and metrics.ts equal the patch; 
 
 ## S-214: The Skins shop screen
 
-Status: ready
+Status: tested (Test 103, Studio f69237a)
 Prewritten code: no (look only; the rules come from src/lib/shop.ts)
 Goes with: S-213. Run after S-213.
 
@@ -114,7 +152,7 @@ shop.ts and skins.ts unchanged; browser at both sizes: button, sections, buy, us
 
 ## S-215: Skins in battle, the Level Report cog line, the rare banner
 
-Status: ready
+Status: tested (Test 103, Studio f69237a)
 Prewritten code: no (look only; the rules come from src/lib/shop.ts)
 Goes with: S-213, S-214. Run after S-214. **Sync after this prompt** (end of the batch).
 

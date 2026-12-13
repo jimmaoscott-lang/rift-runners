@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 103, S-213 to S-215 tested (Opus)
+
+- Studio f69237a (one commit on 34ea773): lint and build pass. shop.ts and skins.ts equal studio-code; the S-213 patch gives metrics.ts exactly and every S-213 App.tsx edit is intact.
+- s213.test.mts 49 of 49; s213_browser.cjs 10 of 10 at both sizes; new tools/studio-tests/s214_215_shop.py 37 of 37 at 1366 x 768 and 1093 x 614 (shop screen, buy, use, short, rare progress, reload, Glacier on a placed Tesla, cog lines for first win, loss and repeat win, Rift Shadow banner, setting off).
+- src/balance unchanged; nothing in the Lab or battle numbers reads skins.
+- Found: Try any skin in Teacher Mode saves the tried skin as the student's choice (my S-214 wording, "save after every change"). Rank 3. S-216 written (no prewritten code; small screen change).
+- Prompts S-213 to S-215 marked tested. Studio repo only read.
+
+---
+
 ## December 13, 2026: skin shop batch S-213 to S-215 (Opus)
 
 - Mr. Scott: start the shop now that World 4 is complete; leave the graphics to AI Studio.

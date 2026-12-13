@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 103: S-213 to S-215 synced, the skin shop (Studio f69237a, December 13, 2026, Opus)
+
+One Studio commit on top of 34ea773 (13 files). Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or reach the speech worker.
+
+| Check | Result |
+|---|---|
+| Code (S-213) | skins.ts and shop.ts equal studio-code byte for byte. S-213.patch applied to a clean 34ea773 gives metrics.ts exactly; App.tsx holds every S-213 edit unchanged (S-214 and S-215 only added to it). BUILD.md has the skin shop decision line. |
+| Unit | `s213.test.mts` 49 of 49 on the synced code. |
+| Browser, S-213 | `s213_browser.cjs` 10 of 10 at both sizes (fresh device 0 cogs; old three-win save gets 50 cogs back pay and Warden's Iron). |
+| Browser, S-214 and S-215 (new `tools/studio-tests/s214_215_shop.py`) | 37 of 37 at 1366 x 768 and 1093 x 614. Shop: Skins button, 130 cogs shown, a section per tower met (Stone Golem, Tesla Spire, Rail Turret, Flamethrower), Standard first, Warden's Iron hidden (no art), every picture loads, no sideways scroll, "More skins open as you meet new towers." Buy asks "Buy Glacier for 60 cogs?", Yes leaves 70, button turns Use then In use; Royal Gold then says "Need 30 more cogs"; Rift Shadow says Rare and "World 4 on Expert: 0 of 5"; speaker button reads the card; reload keeps 70 cogs and Glacier in use; Escape closes. Battle: only the Tesla gets a skin picture, and a placed Tesla Spire is the Glacier one. First Normal win "+15 cogs (15 Normal win)" and 85 saved; a loss shows no line and pays 0; a repeat win "+3 cogs (repeat win)". Last World 4 level won on Expert: "Rare skin earned: Rift Shadow. Use it in the Skins shop." and "+25 cogs (25 Expert win)", Rift Shadow owned. Skin shop setting off: no Skins button, no skin in battle, no cog line, cogs still saved. Console clean apart from the speech worker. |
+| Balance | src/balance unchanged byte for byte; nothing in src/balance or the battle numbers reads skins or the shop. Lab and robot numbers cannot move. |
+| Mr. Scott by hand | Back pay about 650 cogs, first Hard win +30, repeat win +3, skins in battle, Try any skin and the Skin shop setting work. |
+
+**Ranked problems:**
+1. Rank 3 (new, sure; Claude's prompt wording caused it): Teacher Mode "Try any skin" saves the tried skin as the student's own choice. Example: a student owns Glacier and uses it; the teacher tries Rift Shadow on that device; after Teacher Mode ends the Tesla Spire shows Standard, not Glacier (unit check on shop.ts: saved equipped becomes Rift Shadow, battle picture null). Nothing is lost (Glacier is still owned; one tap on Use puts it back), but a teacher showing skins on a student's Chromebook quietly undoes the student's pick. Fix: S-216 (Try any never saves).
+2. Rank 4 (note): the card speaker and the cog line speak with the browser voice (no recorded clip), like other screen lines. Mr. Scott checks by ear that it reads clearly.
+3. Rank 4 (note): the Level Report's "This level" icons keep the Standard picture, as S-215 asked.
+4. Rank 3 (carried from Test 102): Golem trap and Frost-ambush checks with Lenses; Easy near 73% in the Lab on W4-L5; golden sets W2-L2 to W4-L3 out of date; the 114 W4-L5 clips have no listening check.
+
+Mr. Scott checks by hand: the speaker buttons in the shop and on the Level Report read aloud clearly on his Chromebook.
+
+---
+
 ## Test 102: S-208 to S-212 synced; W4-L5 stage 8 and close (Studio 34ea773, December 13, 2026, Opus)
 
 One Studio commit on top of 46316dc. Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or reach the speech worker.
