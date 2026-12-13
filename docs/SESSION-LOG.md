@@ -13,7 +13,7 @@ Opus. Studio read at db7252d (no new commits); Studio repo only read.
 - Retired the mix score; tools/difficulty/score.mts reports winning plans. Calibration: Furnace Core Expert 8%, Mistveil Expert 50%, Furnace Core Normal 39% at 0.323 and 55% at 0.27, Mirror Shoals Easy 67% at 0.22.
 - Lock length finding checked: the lock rule is 83 to 91% on every difficulty and the robot's reader gains 5 points a wave. Decided: softer count-based locks on Easy and Normal (DESIGN.md 5.1); numbers in S-195.
 - AI-STUDIO decisions updated (bonus waves, health from play, robot v2.9, kill pay idea pending).
-- Mr. Scott's answer: an Easy level should take his weakest readers about 15 minutes, 20 at most. Recorded in DESIGN.md 5.1, AI-STUDIO.md and CHECKLIST for S-195.
+- Mr. Scott's answer: an Easy level should take his weakest readers under 15 minutes (first said 15 to 20, then changed to under 15). Recorded in DESIGN.md 5.1, AI-STUDIO.md and CHECKLIST for S-195.
 
 ---
 
