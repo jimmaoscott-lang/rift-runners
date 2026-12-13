@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: Test 97 (S-196)
+
+Sonnet. Studio read at 8993f1e; Studio repo only read.
+- S-196 passed: lockRule.ts equals studio-code/S-196 byte for byte; sim.ts and labTypes.ts match the patch; lint and build; s195.test 129 of 129; s189.test 63 of 63; s196_play.py 16 of 16 at both sizes. Test 97 written.
+- Not re-run: s195_play.py (still expects Easy 0/5; needs the new numbers before reuse).
+- No prompts written this session; the next step is the W4-L4 World prompts (Opus).
+
+---
+
 ## December 13, 2026: Test 96 (S-195) and S-196 prewritten
 
 Opus, same session. Studio read at 83e5000; Studio repo only read.

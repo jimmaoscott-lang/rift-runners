@@ -240,8 +240,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
         - Written Dec 13 (Opus): studio-code/S-195, Easy 5 of 7, focus 85% Easy and 75% Normal from the first word, missed word back after 3 words; 129 of 129, browser 12 of 12, Hard and Expert Lab identical
       - [x] Mr. Scott: run S-195, sync now (Studio 83e5000). Played Mistveil Gorge Easy at about half right: 63 words, 52%, every lock closed. His call: length does not matter, "until they get it"
       - [x] Claude: test S-195 (Test 96: code matches) and write S-196 (Easy locks 80% of the level's window)
-      - [ ] Mr. Scott: run S-196, sync now; check Mistveil Easy counters read 0/8
-      - [ ] Claude (Sonnet): test S-196 (Test 97)
+      - [x] Mr. Scott: run S-196, sync now; check Mistveil Easy counters read 0/8
+      - [x] Claude (Sonnet): test S-196 (Test 97: passed, Studio 8993f1e)
       - [ ] Claude (after S-194 and S-195): rerun Expert on all levels with the repaired robot (8 seeds) and step Hard, Normal and Easy down from Expert (Fable Section 3); Mr. Scott plays only cells outside their range
       - [ ] Later, Mr. Scott's idea to confirm: bonus waves pay from kills (Fable Section 6)
       - [ ] Later (World 2 revisit): retrace W2-L5's road so it stops crossing the rune pads (Test 92 problem 3)

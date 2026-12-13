@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-196: Easy locks ask for 80%
 
-Status: ready
+Status: tested (Test 97, Studio 8993f1e, passed)
 Prewritten code: yes (studio-code/S-196)
 Goes with: Test 96 (S-195 synced at 83e5000, matches studio-code), Mr. Scott's Mistveil Gorge Easy play (Dec 13). One prompt; sync after it.
 

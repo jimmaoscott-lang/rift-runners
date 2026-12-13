@@ -4,6 +4,26 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 97: S-196 synced; Easy locks ask 80% (Studio 8993f1e, December 13, 2026)
+
+One Studio commit on top of 83e5000: 8993f1e (S-196). Lint and build pass. **Passed. No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or play like a person.
+
+| Check | Result |
+|---|---|
+| Code | `src/lib/lockRule.ts` equals studio-code/S-196 byte for byte. The `sim.ts` and `labTypes.ts` changes match S-196.patch line for line (a comment, and robot v3.1). Nothing else in src changed. BUILD.md has the new lock line (80% of the window, level length not a target); SESSION-LOG has the entry (dated 2026-12-12 by AI Studio; harmless). |
+| Unit | s195.test.mts 129 of 129 (Hard and Expert pick as before on all 20 levels); s189.test 63 of 63. |
+| Browser, 1366 x 768 and 1093 x 614 | s196_play.py 16 of 16: Mistveil Gorge Easy 0/8 and Normal 0/9; The Furnace Core Easy and Normal 0/6; no console errors apart from the speech worker. |
+| Missed-word comeback in the browser | Not re-run: s195_play.py still expects Easy 0/5 and needs updating; the comeback rule is unchanged and is covered by the 129 unit checks. |
+
+**Ranked problems:**
+1. Rank 3 (carried): Easy cells sit below Fable's bands (Mirror Shoals Easy 68%, Mistveil Gorge Easy 90% in the Lab). No health change; recheck with Mr. Scott's next Easy play.
+2. Rank 3 (carried): bonus waves bring the boss back stronger on boss levels. Mr. Scott checks the feel.
+3. Rank 4: a student at about half right now needs a long run on Easy (Mistveil Gorge median 270 words in the flat model). That is the decided design ("until they get it"); the Forge aims words at the missing sound.
+
+**By hand (Mr. Scott):** play Mistveil Gorge on Easy again at about the same accuracy and check that locks no longer close beside "Now 50%". Mirror Shoals Easy (0.22) once, and the bonus waves choice after a boss level win.
+
+---
+
 ## Test 96: S-195 synced; Mr. Scott's Easy play; S-196 written (Studio 83e5000, December 13, 2026)
 
 One Studio commit on top of 95f5103: 83e5000 (S-195). The five changed files equal studio-code/S-195 byte for byte; BUILD.md and SESSION-LOG have their lines. Headless Chrome cannot hear or use a real mic.
