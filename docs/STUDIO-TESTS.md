@@ -62,6 +62,8 @@ Expert at 0.16 and 0.18 is 8 of 8 for every smart plan (Helper 4: 1 of 8). Full 
 
 Five misses in 100 words cost his plan about 0.03 to 0.04 of health (fewer crystals, broken Mega Forge streaks, later locks). The Lab ran about 0.02 harsher than the engine for his plan at 100%, so his plan with a 95% reader is near half the Anchor at about **0.17 to 0.18** in the real game. At 0.20 a 95% reader needs a near-best plan. Question to Mr. Scott: keep 0.20 or move Expert to 0.18. Lab change also needed: `TARGET_ACCURACY_BY_DIFF.expert` 1.0 to 0.95 (every level's Expert Lab score moves).
 
+**Mr. Scott's plays, same day (dials Normal 200 = 0.14, Expert 174 = 0.20; S-208 to S-211 not synced):** Expert, his own builds, about 81% reading: lost three times (Rail and Tesla: Jellies leaked, Tesla cannot zap them; Rail and Mortar: Jellies, Gulls and Wraiths leaked, no anti-air; Harpoons: Brutes leaked). Normal at 0.14, 71% reading, 112 words: won, Anchor 18 going into the bonus rounds, 1 Eel Strike through. Normal at double today's health is still easy for a strong planner.
+
 **Not checked:** Normal and Hard in the real engine (the engine script has no reading-accuracy model); the real mic, sound and feel; the Net Boat (no helper used it).
 
 **Cost:** four Opus helpers, about 610,000 helper tokens together plus the main session; about 12 minutes of helper time running side by side, then about 15 minutes of engine runs. The Lab runs are nearly free (a second per ladder). **Worth doing on boss levels and whenever an Expert number is in doubt.** On regular levels two helpers are enough: one strong style the brief expects to be best, and the careless student (the one that tells us most about Normal and Hard). Sonnet should be able to run the helpers.
