@@ -238,7 +238,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
       - [ ] Mr. Scott: one play of Mirror Shoals Easy at 0.22 to confirm; then Siren Reef Normal if time (Fable play order 6)
       - [x] **Rift Locks on Easy and Normal (Claude, Opus, before any more health work):** locks keep asking for accuracy; the Forge focuses Easy words on the open locks from the first word (most recent misses first), missed words come back soon, and the Easy bar may drop a little. Target: an Easy level under 15 minutes for the weakest readers. At about 15 minutes with a lock still open, the student keeps playing (Mr. Scott, Dec 13). Prewrite as S-195 (docs/DESIGN.md 5.1)
         - Written Dec 13 (Opus): studio-code/S-195, Easy 5 of 7, focus 85% Easy and 75% Normal from the first word, missed word back after 3 words; 129 of 129, browser 12 of 12, Hard and Expert Lab identical
-      - [ ] Mr. Scott: run S-195, sync now. Play one level on Easy, miss a word on purpose and watch it come back; tell Claude the minutes and the words (Level Report)
+      - [ ] Mr. Scott: run S-195, sync now. Play one level on Easy, miss a word on purpose and watch it come back; read at about 60% right; tell Claude the words (main check: 60 or fewer expected, 84 at most) and the minutes (Level Report)
       - [ ] Claude (Sonnet): test S-195 (Test 96)
       - [ ] Claude (after S-194 and S-195): rerun Expert on all levels with the repaired robot (8 seeds) and step Hard, Normal and Easy down from Expert (Fable Section 3); Mr. Scott plays only cells outside their range
       - [ ] Later, Mr. Scott's idea to confirm: bonus waves pay from kills (Fable Section 6)

@@ -39,7 +39,7 @@ Updated December 13, 2026 (Test 95: S-193 and S-194 passed; S-195 ready). Keep t
 - Older news: `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 ## Do next
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
-1. **Mr. Scott:** run S-195 in AI Studio ("Run S-195"), sync now. Then play one level on Easy: miss a word on purpose and watch it come back; tell Claude the minutes and words from the Level Report. Also play Mirror Shoals Easy once (0.22) and check the bonus waves choice after a boss level win.
+1. **Mr. Scott:** run S-195 in AI Studio ("Run S-195"), sync now. Then play one level on Easy: miss a word on purpose and watch it come back; read at about 60% right (Mr. Scott, Dec 13: minutes depend on his own speed, so the word count is the main check; at 60% the model expects 60 words or fewer, 84 at most on a five-lock level); tell Claude the words and minutes from the Level Report. Also play Mirror Shoals Easy once (0.22) and check the bonus waves choice after a boss level win.
 2. **Mr. Scott:** tap around the five Dec 12 spots on the live site (S-191 and S-188B are in and tested).
 3. **Mr. Scott, optional:** sync the shop work (fewer than 150 files and 15 MB per sync).
 4. **Claude:** test S-195 (Sonnet); then the W4-L4 World prompts on the fixed code (Opus; its map gets a ground map traced with the World batch); then the Expert rerun with the repaired robot (Fable Section 3).
