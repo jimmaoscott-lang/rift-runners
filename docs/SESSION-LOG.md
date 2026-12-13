@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 13, 2026: W4-L5 stage 6, Test 101 (Sonnet)
+
+- Tested Studio c231533 (S-203 to S-206 and the five pictures). Code equals studio-code; unit s204 7, s205 7, s206 4; browser s204_game 10, s205_game 15, new s203_206_play.py 20 of 20 at 1366 x 768, 1093 x 614 and Easy. Map overlay and coverage 0.74. Golden W4-L4 0 moved; older W3 sets moved identically on ae13bf5.
+- Traced W4-L5 tower ground (areas.json), 621 and 621 against the game. Final health Normal 0.07, Hard 0.095, Expert 0.115, Easy 0.06 kept. Wrote S-207 (studio-code/S-207).
+- Found: Easy about 73% regardless of health (two roads); Net Boat reaches about 13% of one road. Scripted playtest (play_one_try.py) placed 0 towers because its tower names were not in the default bar: not a valid try; Mr. Scott asked for one try only, so no second run. Not run: Golem trap and Frost ambush with Lenses.
+- New tools in tools/studio-tests/w4l5: s203_206_play.py, play_one_try.py (needs the loadout fixed), cov_built.mts, diag_built.mts, score_patch.mts.
+
+---
+
 ## December 13, 2026: W4-L5 stage 2, World prompts (Sonnet)
 
 - Mr. Scott skipped the listening check for now ("move forward with world prompt"). The listening page stays rebuilt with 114 clips under Changed only.

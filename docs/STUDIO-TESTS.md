@@ -4,6 +4,41 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 101: S-204, S-205, S-203 and S-206 synced; W4-L5 stage 6 (Studio c231533, December 13, 2026)
+
+Two Studio commits on top of ae13bf5: 209cc70 (the five pictures and a log entry) and c231533 (S-204 to S-206 and S-203 together). Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or reach the speech worker.
+
+| Check | Result |
+|---|---|
+| Code | S-204, S-205 and S-206 patches applied to a clean ae13bf5 equal the Studio byte for byte in bot, plannedLevels, sim, testPlans, ellSpanish, intel and CanvasBattleEngine. level1.ts and sprites.ts differ only by what S-203 added (the map, roads, bays, no-build shapes, the five sprite keys) and the stand-ins removed. buildGround.ts lost only the old W4-L4 stand-in line. |
+| Unit (each at its own step on a clean copy) | s204 7 of 7, s205 7 of 7, s206 4 of 4 (with ROBOT=1 and the waves file). On the final build s204 and s205 stop at their "not listed yet" checks, as expected. |
+| Browser, real engine, 1366 x 768 and 1093 x 614 | s204_game 10 of 10 and s205_game 15 of 15 at both sizes. New `s203_206_play.py`: 20 of 20 at both sizes and on Easy: 2 roads that never come within 20 px (closest 208 px), same Anchor, 700 crystals, Net Boat in the bar, bays take only boats, 2 boats at most, spawn roads right (wraiths road 1 only, Leviathan Final Wave road 1 only), no sideways scroll, console clean. |
+| Map | Overlay on the painting: both roads sit on the painted sand, bays and cliff, reef and altar traced inside the painting. Coverage on the traced roads **0.74** (sketch 0.71), roads 1,929 and 1,920 px, shared road 1%, closest approach 183 px, strong areas (0.22, 0.47) and (0.78, 0.53), as planned. |
+| Golden plans | W4-L4 set 0 moved. W3-L5 (3) and W3-L6/W3-L4 (11) moved, and the output is **identical on the clean ae13bf5**, so this batch did not cause it (old sets, rank 4, carried). |
+| Ground (new) | S-203 left the level with no tower ground, as planned. Claude traced it (`areas.json`, `w4-l5`): bay shores, two tide pools, seaweed, rocks, cliff base. Built game against the Python rule 621 and 621, 0 differences. This is `studio-code/S-207`. |
+
+**Health (Lab, winning plans, `tools/difficulty/score.mts`, traced roads and ground).**
+
+| Difficulty | Target | Draft (S-206) | Tried | Final |
+|---|---|---|---|---|
+| Easy | 85 to 95, random 70+ | 0.06: 70 (random 50) | 0.03: 75, 0.045: 73; fewer creatures (x0.55): 77 | 0.06 kept (see problem 1) |
+| Normal | 60 to 70, random 30+ | 0.10: 56 (23) | 0.09: 58, 0.08: 60 (30), 0.07: 63 (32, best 100 / 100), 0.06: 64 | **0.07** |
+| Hard | 40 to 50, best 95+ | 0.09: 51 (best 98 / 92) | 0.095: 48 (best 100 / 92), 0.10: 46 (95 / 85) | **0.095** |
+| Expert | 25 to 30, best 80+ | 0.11: 33 | 0.115: 30 (98 / 85), 0.12: 28 (100 / 81) | **0.115** |
+
+**Rule 3 (no tower carries the level), Hard 0.095, 8 seeds, control 48:** without Fog 50, Flamethrower 51, Laser 47, Tesla 46 (Mortar not run). All within 3 points: passes.
+
+**Ranked problems:**
+1. Rank 3: **Easy stays at about 73%, under its 85 target, and no health or count change moves it** (0.03 to 0.06: 73 to 75; creatures x0.55: 77). Random plans lose by leaving one of the two roads with no tower, which health does not fix. The brief's 85% came from a mocked map. Mr. Scott's play on Easy decides; the likely fix if it is too hard is a help rule (a second Net Boat or a free Lens), not health.
+2. Rank 3: **the Net Boat reaches little.** From the best deep-water spot a boat covers about 13% of one road (north bay: the west road's last stretch; south bay: the east road's). The east road, where the wraiths and the Leviathan come, has only the south bay. At the bay centre a boat reaches no road (232 px away, range 208). The Lab robot has no water spots, so no health number includes a boat. Mr. Scott's play decides whether boats feel useful.
+3. Rank 3 (carried): Golem trap and Frost-ambush checks with Lenses, and rule 3 without the Mortar, were not run this session.
+4. Rank 4 (carried): old golden sets for W3-L5, W3-L6, W3-L4 out of date.
+5. Rank 4: the scripted playtest was **not a valid try**. The Level 1 script was adapted to W4-L5 (`play_one_try.py`), but its tower names are not in the default tower bar (the bar holds Flamethrower, Harpoon Gun, Laser, Mortar, Fog and Net Boat at that loadout), so it placed 0 towers and lost to Gull Swarms, Reef Crabs and a Pirate Wraith. It says nothing about the level. One try was spent; Mr. Scott asked for one only, so no second try was run.
+
+**By hand (Mr. Scott):** run S-207, sync, then play W4-L5 on Normal and Expert (10 words on the mic, three lines back). Watch: Easy fairness with two roads, whether a Net Boat is worth placing, the Pirate Wraith shimmer on Easy, the Deep Call pop-up, the Leviathan's art.
+
+---
+
 ## Test 100: S-201 and S-202 synced; W4-L5 stage 4 listening page (Studio ae13bf5, December 13, 2026)
 
 One Studio commit on top of 7722e98: ae13bf5 (S-201 and S-202 together, with the 114 new clips). Lint and build pass. **Both prompts passed. No problem ranked 1 or 2 is open.** Headless Chrome cannot hear, use a real mic or reach the speech worker.

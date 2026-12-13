@@ -23,6 +23,40 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-207: The Leviathan Deep's tower ground and final health (W4-L5 stage 7)
+
+Status: ready
+Prewritten code: yes (studio-code/S-207)
+Goes with: W4-L5 stage 7 (Build C, Fixes and balance). **Sync now.**
+
+Why: S-203 left the level with no traced tower ground, so a tower could stand on the bay shores, tide pools, seaweed and rocks. This closes them and sets the final health from Claude's Test 101 (Normal 0.07, Hard 0.095, Expert 0.115; Easy stays 0.06).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-207: The Leviathan Deep's tower ground and final health. Do only this task.
+
+Copy studio-code/S-207 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/buildGround.ts: buildGround.ts.edits.txt (2 edits)
+- src/data/level1.ts: level1.ts.edits.txt (1 edit)
+Leave alone: speech, save data, words, runes, locks, every other level, every other BUILD_GROUND entry, the map and the water from S-203.
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, add: "The Leviathan Deep (W4-L5) final health, Dec 13 (Claude, Test 101): Easy 0.06, Normal 0.07, Hard 0.095, Expert 0.115. Tower ground traced (S-207): bay shores, tide pools, seaweed, rocks and the cliff base are closed to towers."
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-207: The Leviathan Deep tower ground and final health (studio-code/S-207)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In The Leviathan Deep an ordinary tower cannot be placed on the bay shores, the tide pools, the seaweed, the rocks or the road edges. It can be placed on open sand inside the folds of both roads.
+3. The Net Boat still goes only on the two dark bays.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code applied; engine_grid.py on W4-L5; score.mts at all four difficulties on the level's own health; rule 3 and the Golem and Frost checks with Lenses; browser at both sizes.
+
+---
+
 ## W4-L5 batch: S-204, S-205, S-203, S-206 (run in this order, sync once after S-206)
 
 The batch builds The Leviathan Deep's creatures, the Net Boat, the map and the waves. Needs the banked pictures from `docs/ART-LIST-W4.md` (Level 5, pieces A to E) before S-205 and S-203: the Net Boat, Eel Strike, Pirate Wraith and Leviathan sprites and the map. S-204 and S-205 have a stand-in picture so they build without art, then you point the keys at the banked pictures. The level stays unlinked from play until S-206 turns on its waves.
@@ -31,7 +65,7 @@ The batch builds The Leviathan Deep's creatures, the Net Boat, the map and the w
 
 ## S-206: The Leviathan Deep's waves, health, start money and the two-road robot
 
-Status: ready
+Status: tested (Test 101, Studio c231533)
 Prewritten code: yes (studio-code/S-206)
 Goes with: W4-L5 stage 2 (World prompts). Run last, after S-204, S-205 and S-203. **Sync now** (the end of the batch).
 
@@ -65,7 +99,7 @@ Studio files equal studio-code applied; s206.test.ts 4 of 4; the Lab robot outpu
 
 ## S-203: The Leviathan Deep's map, the two roads and the deep bays
 
-Status: ready
+Status: tested (Test 101, Studio c231533)
 Prewritten code: no (wire the banked painting and trace the roads and the water; Claude traces the tower ground at stage 6)
 Goes with: W4-L5 stage 5 (World). Needs banked art W4-L5-A (docs/ART-LIST-W4.md, Level 5). Run after S-205. **Sync now** is not needed; the batch syncs after S-206.
 
@@ -107,7 +141,7 @@ Overlay the traced roads and bays on the painting; two-road coverage (sketch 0.7
 
 ## S-205: The Net Boat and deep water
 
-Status: ready
+Status: tested (Test 101, Studio c231533)
 Prewritten code: yes (studio-code/S-205)
 Goes with: W4-L5 stage 2 (World prompts). Run after S-204. Needs banked art W4-L5-B (the Net Boat); builds with a stand-in without it.
 
@@ -144,7 +178,7 @@ Studio files equal studio-code applied; s205.test.ts 7 of 7; s205_game.py at bot
 
 ## S-204: The Eel Strike, the Pirate Wraith and the Leviathan
 
-Status: ready
+Status: tested (Test 101, Studio c231533)
 Prewritten code: yes (studio-code/S-204)
 Goes with: W4-L5 stage 2 (World prompts). Run first in the batch. Needs banked art W4-L5-C, D and E; builds with stand-ins without it.
 
