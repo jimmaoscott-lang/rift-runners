@@ -23,7 +23,7 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## Teacher report batch 4: S-224 (one small prompt)
+## Teacher report batch 4: S-224, S-225 (run in this order; S-224 says Sync now, sync again after S-225)
 
 ## S-224: The Rift Scan story box shows when there is more story below
 
@@ -59,6 +59,48 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 both sizes: the cue shows at 1093 x 614 on all three stories and goes at the bottom; no cue when the story fits (1366 x 768, passage 2 may still need it); Done, Start and Next still inside the window; story text 24 px; s219_221.py 106 of 106; s223_layout.py all pass.
+
+---
+
+## S-225: Teacher Mode can pause sending records
+
+Status: ready
+Prewritten code: yes (studio-code/S-225)
+Goes with: Mr. Scott's request, Dec 13 ("turn off reporting if I want to"). Run after S-224. Sync after this prompt.
+
+Why: today the only ways to stop records leaving a device are to give it no code or to change the Sheet script. Mr. Scott wants a switch in the teacher panel. Paused means records still wait on the device and nothing is posted until he presses Resume.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-225: Teacher Mode can pause sending records. Do only this task.
+
+Read studio-code/S-225/README.md in the director's repo (jimmaoscott-lang/rift-runners). The code was tested on Studio 4026d4c.
+1. Copy studio-code/S-225/teacherReport.ts whole to src/lib/teacherReport.ts (it replaces the file). It adds setReportPaused(on), isReportPaused(), PAUSED_MESSAGE and reportStatus().paused.
+2. In src/components/SettingsModal.tsx, in the Teacher report panel (the block with "Waiting to send", "Send now" and "Copy report"), behind the Teacher Mode lock as that panel already is:
+   a. Add one status line under "Sending to:": "Sending: " then "On" (white) or "Paused" (amber), from repStatus.paused.
+   b. Add a button next to "Send now". When sending is on, it reads "Pause sending". When paused, it reads "Resume sending". Same size and style as "Send now" (a calm outline style for Pause, the cyan style for Resume). Pressing it calls setReportPaused(!repStatus.paused), then refreshReport(). When it resumes and records are waiting, show the message "Resumed. Sending what is waiting." in the same spot as the Send now message.
+   c. While paused, the "Send now" button is disabled, and a line under the buttons reads: "Paused. New records wait on this device and are not sent. Copy report still works."
+   d. Nothing about the pause shows anywhere a student sees. The pause is saved on this device only and stays after the page reloads.
+3. Add this to the "Mr. Scott's decisions" section of BUILD.md:
+   "Dec 13, 2026, teacher report: Teacher Mode has Pause sending and Resume sending (per device). While paused, records still queue on the device and nothing is posted; Resume sends what waits. Students see nothing different."
+
+Leave alone: src/lib/riftScan.ts, src/lib/sealReading.ts, speech checking, words, audio, Spanish supports, the battle, the Balance Lab, the shop, save data, every other screen, and every other part of the Settings window.
+
+Then:
+1. Run npm run lint and npm run build.
+2. Add a docs/SESSION-LOG.md entry: "S-225: teacherReport.ts from studio-code/S-225 (pause sending); Pause and Resume sending in the Teacher report panel."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now (end of batch).
+2. Settings, Teacher Mode, Teacher report: press "Pause sending". The button now reads "Resume sending", "Sending:" says Paused, and "Send now" is greyed out.
+3. Play a level to the end (or finish a Rift Scan). "Waiting to send" goes up by one and "Sending to" does not change. Nothing arrives in your Sheet.
+4. Reload the page, open Teacher report: still Paused.
+5. Press "Resume sending": within a couple of seconds "Waiting to send" goes to 0 and the rows show in your Sheet.
+
+CLAUDE TESTS AFTER:
+teacherReport.ts equals studio-code/S-225 byte for byte; s225.test.mts 15 of 15, s221 10 of 10, s222 20 of 20, s219 69 of 69 on the synced build; browser: Pause, play a level to the end, no post leaves (checked on a faked Sheet), waiting goes up, reload keeps Paused, Resume posts and empties the queue, Send now disabled while paused, no sign of the pause on a student screen, at 1366 x 768 and 1093 x 614; s219_221.py 106 of 106; s216_218.py still passes.
 
 ---
 

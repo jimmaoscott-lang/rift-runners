@@ -10,6 +10,7 @@ Newest entry at the top. Each session adds one entry.
 - New tools/studio-tests/s223_layout.py (160 of 160 at both sizes): action buttons and card inside the window on every story and question, text size 24 px, punctuation on its word, lit sentence in view.
 - Problem found (rank 3): the story box scrolls at 1093 x 614 with no cue, so the end of a story can stay hidden. Wrote S-224 (scroll cue, visible scrollbar).
 - Not checked here: audio, real mic, the lit-sentence scroll past sentence 1 (faked worker fails). Test 106 lists what Mr. Scott checks.
+- Mr. Scott asked for a pause switch for reporting. Wrote S-225 with prewritten teacherReport.ts (paused flag per device, records keep queuing, nothing posted, Resume sends; s225.test 15 of 15; s221, s222, s219 still pass; s217 49 of 50 as expected). The Teacher report panel buttons are AI Studio's.
 
 ---
 
