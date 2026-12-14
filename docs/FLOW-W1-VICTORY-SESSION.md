@@ -27,3 +27,59 @@ Keep every step short. Ask me what I see after each Flow step.
 - The player can already show a video in place of a still (customVideoUrl in CutscenePlayer.tsx). Check how it works before writing the prompt.
 - The old W1-L5 victory words are at the bottom of docs/CUTSCENE-SCRIPTS.md and can be reused for ideas.
 - Size estimate: about 4 MB per world at 720p, about 32 MB for all eight.
+
+## Progress (December 14, 2026 session)
+
+### Flow setup (done)
+
+- Flow has a new design: a library on the left, a chat helper on the right, and a timeline for each video.
+- Three saved characters in the Rift Runner project: **Runner** (from behind, hood up, cyan wristband on the left arm), **Rift Warden** (from Mr. Scott's saved Warden pictures), **Thornking**.
+- The Thornking is built from the game sprite (`src/assets/images/sprite_thornking_boss_1795470435149.jpg` in the Studio) and repainted in the painted style. Decision: the video follows the sprite (bark body, vines, branch crown with violet crystals, violet eyes, thorny club), not the character bible's shadow with red eyes.
+- Video defaults: Omni 1.2 Flash, 16:9, 2 outputs. Veo 3.1 Lite is the only other choice (lower quality).
+- Project memory rule "Cutscene rules", saved in Flow:
+
+```
+Rift Runner cutscene rules: Dark atmospheric fantasy, semi-realistic painted cinematic style, never cartoon, for a teen audience. Always 16:9. No text, captions, logos or letters in the picture. Characters never speak and their mouths stay closed. The Runner is only ever seen from behind or in silhouette, face never visible. Light effects swell and fade smoothly over at least one second: no flashing, flickering, strobing, sudden white flashes or flashing red. No gore or blood.
+```
+
+### Flashing rules
+
+No more than 2 flashes in any one second. Light swells and fades over about 2 seconds, never pops. No flicker, strobe, full-screen white flash or flashing red. Beams sweep slowly. Avoid the words "explosion", "burst" and "laser" in prompts. Claude measures the finished file frame by frame before it ships.
+
+### Scene plan (changed)
+
+Omni 1.2 Flash makes 4-second clips, and asking for a longer one does not change that. The scene is four 4-second clips joined on the Flow timeline with the + button (each continues from the last frame), about 16 seconds in total.
+
+| Clip | Picture | Voice |
+|---|---|---|
+| A (made) | Runner raises the wristband; the Thornking cracks with light and the light swells | Leda line 1 (congratulations) |
+| B | Beams sweep, the Thornking is gone, sparks fade into moonlight | Leda line 1 |
+| C | The Warden walks up beside the Runner in the calm clearing | Leda line 2 (World 2 brief) |
+| D | The Warden points her staff toward a far orange glow over black cliffs and a road opening | Leda line 2 |
+
+Each voice line gets about 8 seconds, so 20 to 25 words.
+
+### Flow prompts
+
+Clip A (characters Runner and Thornking attached):
+
+```
+Dark atmospheric fantasy, semi-realistic painted cinematic style, deep teal and violet palette, not cartoon. Night, a misty clearing of giant roots at the heart of an ancient pine forest. The Thornking stands in the clearing. In the foreground the Runner is seen only from behind, hood up, wristband glowing cyan, arm raised toward the Thornking. Camera: one slow push-in from behind the Runner. Action: glowing cracks of multicolored light spread across the Thornking's bark body, and over about two seconds the light swells out of him as he dissolves into it. Soft beams of cyan, violet, gold and green sweep slowly through the mist, then gently fade into floating sparks and calm moonlight. Smooth, steady glow only: no flashing, no flickering, no strobing, no sudden white flash. No text, no captions, no dialogue. 16:9 landscape.
+```
+
+Clip B (the + after clip A):
+
+```
+Continue from the last frame. The Thornking is gone; where he stood, soft beams of cyan, violet, gold and green sweep slowly through the misty clearing, then gently fade into floating sparks drifting upward and calm blue moonlight. The Runner stays in the foreground, seen from behind, hood up, lowering the glowing wristband. Camera: very slow push-in. Smooth, steady glow only: no flashing, flickering or sudden white flash.
+```
+
+Clips C and D: to be written once B is made (Rift Warden character attached; her mouth stays closed; she points toward far black cliffs with an orange ember glow and a stone road opening toward them).
+
+### Still to do
+
+1. Clips B, C, D in Flow.
+2. Join, download, put the file in Google Drive; Claude checks flashing, length and size.
+3. Leda's two voice lines, captions and Spanish captions, for Mr. Scott's approval.
+4. Compress (720p, about 1.5 Mbps, no audio track, under about 6 MB).
+5. S-prompts: wire the video into the W1-L5 boss victory slot, and record the two Leda clips. Add the beats to `tools/cutscenes/scripts_source.py` and rebuild.
+6. Notes for the other seven worlds.
