@@ -83,3 +83,51 @@ Clips C and D: to be written once B is made (Rift Warden character attached; her
 4. Compress (720p, about 1.5 Mbps, no audio track, under about 6 MB).
 5. S-prompts: wire the video into the W1-L5 boss victory slot, and record the two Leda clips. Add the beats to `tools/cutscenes/scripts_source.py` and rebuild.
 6. Notes for the other seven worlds.
+
+## For Gemini in AI Studio: write the Flow prompts (Dec 14)
+
+Mr. Scott will ask Gemini in AI Studio to write the Flow prompts for this scene. This is a writing job only: no game code changes, no files in the Studio repo. Read `docs/CUTSCENE-SPEC.md` (the cutscene guide: style, character bible, prompt template) and this file first.
+
+### What went wrong with the first clips
+
+Clip A came out almost still. The characters barely moved; only a swirl of light in the middle moved. Mr. Scott wants **beams of light shooting out of the Thornking's body as he dissolves**.
+
+Likely cause: Claude's first prompts said "slow", "gently", "calm" and "smooth, steady" many times to keep the light from flashing. The video model read that as "hardly move."
+
+### The fix: lots of motion, even brightness
+
+Motion and flashing are different things. Flashing means the **whole picture** gets brighter and darker again quickly. Beams can **shoot, spin and sweep fast** as long as the overall brightness of the frame rises once and fades once.
+
+- Use strong action verbs: shoots, splits, bursts outward (for beams, not light), spins, sweeps, shatters, flies, drifts.
+- Describe what moves in each part of the 4 seconds (second 1, seconds 2 to 3, second 4).
+- Give the camera one clear move (slow orbit, push-in or crane up). A moving camera makes the clip feel alive.
+- Keep one safety sentence at the end: "The overall brightness rises once and fades once; no flashing, flickering, strobing or full-screen white flash; no flashing red."
+- Do not repeat "slow", "gentle" or "calm" except in the last clip.
+
+### Facts the prompts must keep
+
+- Model: Omni 1.2 Flash, 16:9, 4-second clips. Clips B, C and D are added with the + after the previous clip on the Flow timeline, so each continues from the last frame.
+- Saved Flow characters: **Runner**, **Thornking**, **Rift Warden**. Attach the ones in each clip. The project memory rule "Cutscene rules" is already saved in Flow.
+- The Runner is only seen from behind, hood up, cyan wristband on the left arm.
+- The Thornking: twisted dark brown bark body wrapped in thorny green vines, a crown of jagged branches with violet crystals, violet crystals on his shoulders, a skull-like bark face with glowing violet eyes, a thorny wooden club.
+- The Warden's mouth stays closed. Leda's recorded voice plays over the video, so no one speaks on screen.
+- No text in the picture. No gore. Teen look, never cartoon or little-kid.
+
+### The four clips (about 16 seconds)
+
+| Clip | Picture |
+|---|---|
+| A | The Runner thrusts the glowing wristband forward. Bright cracks split across the Thornking's bark. Beams of cyan, violet, gold and green light shoot out of the cracks in every direction and sweep across the forest as his body starts to break apart. |
+| B | The Thornking shatters into glowing fragments and sparks that fly outward and upward; the beams spin once around the clearing and shrink back to nothing; sparks drift down in the moonlight. |
+| C | The clearing is quiet. The Rift Warden walks up beside the Runner, staff in hand, its cyan crystal glowing. |
+| D | The Warden raises her staff and points past the trees to far black cliffs with an orange ember glow; a stone road through the forest lights up toward them. Camera cranes up to show the road. |
+
+### Claude's example for Clip A (Gemini may improve it)
+
+```
+Dark fantasy, semi-realistic painted cinematic style, deep teal and violet palette, not cartoon. Night in a misty clearing of giant roots in an ancient pine forest. Attach Runner and Thornking. Second 1: in the foreground the Runner, seen from behind with the hood up, thrusts the glowing cyan wristband toward the Thornking. Seconds 2 to 3: bright cracks split across the Thornking's bark body, and narrow beams of cyan, violet, gold and green light shoot out of the cracks in every direction, sweeping across the trees and mist; bark pieces start to break off and fly outward. Second 4: more beams pour out as his body begins to come apart into light. Camera: a steady push-in past the Runner's shoulder. The overall brightness rises once and stays even; no flashing, flickering, strobing or full-screen white flash; no flashing red. No text, no dialogue.
+```
+
+### Before anything ships
+
+Claude measures the joined clip frame by frame for flashing (Mr. Scott puts the file in Google Drive), then writes Leda's two voice lines, the captions and the Spanish captions for approval.
