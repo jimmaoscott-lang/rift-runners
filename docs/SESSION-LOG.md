@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: Test 114, Fixes and balance and upgrade looks (Sonnet)
+
+Studio read at d5863cc; Studio repo only read.
+- Mr. Scott ran S-240, S-241, S-239, S-244 and S-245 and synced. The Studio log shows S-242 and S-243 ran too (commit 9029354).
+- S-240: exactly 15 manifest entries moved (chout, coant, coash, doan, moath, mutch, noaf, paf, snd:tr, snd:u_e_oo, soath, sproat, tast, tenk, vlew); no clip removed; Spanish audio identical.
+- S-239: only three color additions (map fallback, Level Report, title tab), World 1 to 4 unchanged.
+- Lint and build pass. s235_238 9 of 9 on the new Studio (no balance number moved). A diff of the engine with whitespace ignored shows no change to damage, slow, rate or cost code in S-241 to S-245; the changes are look and draw code.
+- Not done: no browser screenshots of the new tower looks (level 1, level 3, specialties); Mr. Scott's own look check covers it.
+- Listening page rebuilt: Changed only shows the 15 re-recorded clips (all sections kept).
+
+---
+
 ## December 15, 2026: Test 113, W5-L1 stage 6 (Opus)
 
 Studio read at 6a510fe; Studio repo only read.

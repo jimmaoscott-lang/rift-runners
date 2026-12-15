@@ -41,7 +41,7 @@ Run in order, each in its own AI Studio turn. Sync after S-243 (a save point) an
 
 ## S-242: Specialty rings, plus Archer Tower, Sentinel Lens, Harpoon Gun and Rail Turret upgrade looks
 
-Status: ready (second sitting, after S-239 is synced)
+Status: built (synced, Studio d5863cc; checked in Test 114)
 Prewritten code: no (look only)
 Goes with: Mr. Scott, Dec 15: every weapon's full upgrade and its two specialties must look different; Test 113b (upgrade look audit).
 
@@ -86,7 +86,7 @@ Diff against the synced engine: only draw code and look fields changed in the na
 
 ## S-243: Ember Cannon, Tide Mortar, Flak Cannon, Flamethrower and Acid Sprayer upgrade looks
 
-Status: ready (second sitting, after S-239 is synced)
+Status: built (synced, Studio d5863cc; checked in Test 114)
 Prewritten code: no (look only)
 Goes with: Mr. Scott, Dec 15: every weapon's full upgrade and its two specialties must look different; Test 113b (upgrade look audit).
 
@@ -128,7 +128,7 @@ Diff against the synced engine: only draw code and look fields changed in the na
 
 ## S-244: Tesla Spire, Laser Turret, Rift Crystal Launcher, Frost Totem and Net Boat upgrade looks
 
-Status: ready (second sitting, after S-239 is synced)
+Status: built (synced, Studio d5863cc; checked in Test 114)
 Prewritten code: no (look only)
 Goes with: Mr. Scott, Dec 15: every weapon's full upgrade and its two specialties must look different; Test 113b (upgrade look audit).
 
@@ -169,7 +169,7 @@ Diff against the synced engine: only draw code and look fields changed in the na
 
 ## S-245: Spike Pit, Poison Fog, Gravity Snare and Stone Golem upgrade looks
 
-Status: ready (second sitting, after S-239 is synced)
+Status: built (synced, Studio d5863cc; checked in Test 114)
 Prewritten code: no (look only)
 Goes with: Mr. Scott, Dec 15: every weapon's full upgrade and its two specialties must look different; Test 113b (upgrade look audit).
 
@@ -210,7 +210,7 @@ Diff against the synced engine: only draw code and look fields changed in the na
 
 ## S-241: The Cryo Cannon looks different when upgraded (Fixes and balance batch)
 
-Status: ready (run after S-240, before S-239)
+Status: built (synced, Studio d5863cc; checked in Test 114)
 Prewritten code: no (look only)
 Goes with: Mr. Scott, Dec 15: "the cryo cannon fully upgraded firing looks just like the unupgraded."
 
@@ -249,7 +249,7 @@ Only look fields and draw code changed in the cryo spots (diff against 6a510fe);
 
 ## S-240: Re-record 15 clips Mr. Scott marked wrong (Fixes and balance batch)
 
-Status: ready (run first in the Fixes and balance sitting, then S-241, then S-239, then sync)
+Status: built (synced, Studio d5863cc; checked in Test 114)
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's batched listening list, Dec 15 (stage 4); Test 113.
 
@@ -311,7 +311,7 @@ CLAUDE TESTS AFTER:
 
 ## S-239: World 5 colors (Fixes and balance batch)
 
-Status: ready (run it in the Fixes and balance sitting, after S-240 and S-241; sync after it)
+Status: built (synced, Studio d5863cc; checked in Test 114)
 Prewritten code: no (look only)
 Goes with: W5-L1 stage 7 (Build C, Fixes and balance).
 
