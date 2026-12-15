@@ -23,12 +23,10 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## W5-L2 Lava Steps: the three batches (stage 2, Dec 15)
+## W5-L2 Lava Steps: the three batches (stage 2, Dec 15; reordered the same day, no voice credits until Dec 16)
 
-Run in this order. Each batch is one AI Studio sitting and ends in a sync.
-
-1. **Words** (stage 3): S-246, then S-247. Sync after S-247. Then the listening page (stage 4).
-2. **World** (stage 5): S-248, S-249, S-250, S-251. Sync once after S-251. The map and the three pictures are already banked, so nothing here needs new art.
+1. **Dec 15, code only, no voice needed:** S-246, S-247A, S-248, S-249, S-250, S-251. Sync once after S-251. New words use the computer voice until S-247B.
+2. **Dec 16, after the voice limit resets:** S-231B (8 cutscene lines), then S-247B (Lava Steps clips). Sync. Then the listening page (stage 4).
 3. **Fixes and balance** (stage 7): no prompts yet. The stage 6 test writes them if it finds something, plus any re-records from the listening list.
 
 ---
@@ -56,34 +54,59 @@ Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-246
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. The map shows Lava Steps after Cinder Gate. It opens and the words end in er, ir or ur sounds. Voices may be the computer voice until S-247.
-3. Do not sync yet; S-247 comes next.
+2. The map shows Lava Steps after Cinder Gate. It opens and the words use er, ir or ur. Voices may be the computer voice until S-247B.
+3. Do not sync yet; S-247A comes next.
 
 CLAUDE TESTS AFTER:
 Studio files equal studio-code/S-246 applied to ddc9d71; s246.test.mts 8 of 8; golden plans for W5-L1 and W4-L4 unchanged.
 
 ---
 
-## S-247: Lava Steps battle orders, scout reports and clips
+## S-247A: Lava Steps battle orders and scout reports (code only)
 
 Status: ready
-Prewritten code: yes (studio-code/S-247), plus clips AI Studio records
-Goes with: W5-L2 stage 3. Run after S-246. Sync now.
+Prewritten code: yes (studio-code/S-247)
+Goes with: W5-L2 stage 3. Run after S-246. No voice credits needed. Do not sync yet.
 
-Why: Lava Steps needs its 48 battle orders, its six scout reports and a recorded clip for every new word, three new sounds and three rule lines.
+Why: Lava Steps needs its 48 battle orders and six scout reports. The recordings are a separate task (S-247B).
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-247: Lava Steps battle orders, scout reports and clips. Do only this task. S-246 must already be built.
+Task S-247A: Lava Steps battle orders and scout reports, code only. Do only this task. S-246 must already be built. Record no clips; that is task S-247B.
 
-Part A, code (prewritten): copy studio-code/S-247 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+This is prewritten code: copy studio-code/S-247 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
 - src/data/battleOrders.ts: battleOrders.ts.edits.txt
 - src/data/scoutReports.ts: new file, copy scoutReports.ts whole. No card shows it yet; that is a later task.
 Do not copy the test file.
 Leave alone: every other file in Part A.
 
-Part B, clips (yours). Voice Leda for every word, as in BUILD.md section 5. Pack word clips and sound clips into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-247A: Lava Steps battle orders (48) and scout reports (6), code only (studio-code/S-247)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code/S-247 applied to S-246; s247.test.mts.
+
+---
+
+## S-247B: Lava Steps clips
+
+Status: ready (needs voice credits: run Dec 16, after S-231B)
+Prewritten code: no (audio only)
+Goes with: W5-L2 stage 3. S-247A must already be built. Sync now.
+
+Why: every new word, three new sounds and three rule lines need a recorded voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-247B: Lava Steps clips. Audio only: change no code. Do only this task. S-247A must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every word, as in BUILD.md section 5. Pack word clips and sound clips into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
 1. Word clips, 194. The full list and how each one sounds is docs/drafts/w5l2-word-ipa.json in the rift-runners repo (sound spellings in IPA). Record every word in that file that has no clip yet. Watch these:
    - er, ir and ur all say the er of her. her, sir and fur have the same vowel.
    - Made-up choices with ar say the ar of car, and with or say the or of corn. Keep them clearly apart from the er words: her and har, per and par, term and tarm are different clips.
@@ -98,18 +121,17 @@ Part B, clips (yours). Voice Leda for every word, as in BUILD.md section 5. Pack
    rule.ir.v1: "When r comes after i, the two letters make one sound: ir, like in bird. er, ir and ur all say the same sound."
    rule.ur.v1: "When r comes after u, the two letters make one sound: ur, like in turn. er, ir and ur all say the same sound."
 4. Run npm run check:audio. No clip added in this task may be reported.
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-247: Lava Steps battle orders (48), scout reports (6), word clips, snd:er, snd:squ, snd:nt, rule.er.v1, rule.ir.v1, rule.ur.v1."
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-247B: Lava Steps word clips, snd:er, snd:squ, snd:nt, rule.er.v1, rule.ir.v1, rule.ur.v1."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass; check:audio reports none of the new clips.
 2. In Lava Steps, tap several words (any choice, any rune): each plays a recorded voice, never the computer voice.
 3. Miss an er word on purpose: the rule card plays its recorded line and the er tile plays its sound.
-4. A battle order card shows before Wave 4 and each word on it can be tapped and heard.
-5. Sync now.
+4. Sync now.
 
 CLAUDE TESTS AFTER:
-Studio files equal studio-code/S-247 applied to S-246; s247.test.mts with CLIPS=1; s246.test.mts with the sounds; manifests hold the new words, 3 sounds and 3 rule ids, no older clip moved; check the rule lines word for word against level1.ts; rebuild the listening page and the learning card page (stage 4).
+s247.test.mts with CLIPS=1; s246.test.mts with the sounds; manifests hold the new words, 3 sounds and 3 rule ids, no older clip moved; check the rule lines word for word against level1.ts; rebuild the listening page and the learning card page (stage 4).
 
 ---
 
@@ -186,7 +208,7 @@ Why: From Lava Steps on, some gaps between waves show a scout report: the studen
 PASTE INTO AI STUDIO:
 
 ```
-Task S-250: Scout report card. Do only this task. S-247 and S-249 must already be built.
+Task S-250: Scout report card. Do only this task. S-247A and S-249 must already be built.
 
 Part A, code (prewritten): copy studio-code/S-250 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
 - src/lib/scoutReport.ts: new file, copy scoutReport.ts whole.

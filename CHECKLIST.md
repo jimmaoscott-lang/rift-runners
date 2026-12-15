@@ -403,7 +403,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott answered the three W5-L2 questions (Dec 15): one road; rename to Spark Mite; words only on the scout report
   - [x] Mr. Scott paints the W5-L2 map (1b, art W5-L2-A) and syncs; Claude traces it and reruns the numbers (Dec 15, Opus: brief section 1b; health 0.16, 0.22, 0.34, 0.34)
   - [x] W5-L2 stage 2 (Dec 15, Sonnet): code prewritten and tested on the traced map (S-246 to S-251); Fixes batch waits for the stage 6 test
-  - [ ] W5-L2 stage 3: Mr. Scott runs S-246, S-247 and syncs; Claude checks
+  - [ ] W5-L2 stage 3: Mr. Scott runs S-246, S-247A, then the World code (Dec 15) and S-247B clips (Dec 16); Claude checks
   - [x] W5-L2 sprites banked (W5-L2-B to D) (Dec 15, Studio ddc9d71; checked on the map)
   - [x] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (done on Studio 8364dbc, 135 to 200 KB each)
   - [ ] W5-L1 and W5-L2 cutscene scripts (opening, victory, defeat) in tools/cutscenes/scripts_source.py; S-233 ships caption-only stand-ins
