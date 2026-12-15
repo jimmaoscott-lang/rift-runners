@@ -1,0 +1,11 @@
+start 505.5
+tower 0 harpoon 0.843 0.656 507.5
+tower 2 archer 0.868 0.61 609.6
+tower 2 archer 0.888 0.575 610.1
+tower 3 tesla 0.865 0.71 611.1
+tower 8 flak 0.701 0.343 611.3
+tower 11 gravity 0.759 0.514 611.4
+tower 11 gravity 0.779 0.514 611.8
+tower 3 tesla 0.825 0.708 612.1
+tower 4 frost 0.764 0.515 612.9
+best 612.9

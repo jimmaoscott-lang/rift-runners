@@ -1,0 +1,11 @@
+[
+ {"type":"ember","position":{"u":0.12,"v":0.22},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":3}]},
+ {"type":"archer","position":{"u":0.3,"v":0.2},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":4}]},
+ {"type":"flame","position":{"u":0.4,"v":0.3},"buyBeforeWave":2,"upgrades":[{"level":2,"buyBeforeWave":4}]},
+ {"type":"archer","position":{"u":0.55,"v":0.28},"buyBeforeWave":2,"upgrades":[]},
+ {"type":"golem","position":{"u":0.62,"v":0.75},"buyBeforeWave":3,"upgrades":[]},
+ {"type":"rail","position":{"u":0.3,"v":0.33},"buyBeforeWave":3,"upgrades":[{"level":2,"buyBeforeWave":5}]},
+ {"type":"rocket","position":{"u":0.2,"v":0.3},"buyBeforeWave":4,"upgrades":[]},
+ {"type":"ember","position":{"u":0.45,"v":0.8},"buyBeforeWave":5,"upgrades":[]},
+ {"type":"tesla","position":{"u":0.3,"v":0.12},"buyBeforeWave":6,"upgrades":[]}
+]

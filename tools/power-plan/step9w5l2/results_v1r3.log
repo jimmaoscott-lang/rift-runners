@@ -1,0 +1,10 @@
+archer {"levelId":"w5-l2","diff":"hard","h":0.32,"seeds":4,"win":53,"rnd":14,"best":[95,88],"winBySeed":[51,49,54,59]}
+cryo {"levelId":"w5-l2","diff":"hard","h":0.32,"seeds":4,"win":51,"rnd":13,"best":[95,91],"winBySeed":[50,51,48,56]}
+flak {"levelId":"w5-l2","diff":"hard","h":0.32,"seeds":4,"win":50,"rnd":13,"best":[100,92],"winBySeed":[49,49,39,60]}
+fog {"levelId":"w5-l2","diff":"hard","h":0.32,"seeds":4,"win":47,"rnd":10,"best":[95,90],"winBySeed":[47,39,44,58]}
+harpoon {"levelId":"w5-l2","diff":"hard","h":0.32,"seeds":4,"win":41,"rnd":8,"best":[100,92],"winBySeed":[34,40,36,56]}
+laser {"levelId":"w5-l2","diff":"hard","h":0.32,"seeds":4,"win":47,"rnd":9,"best":[100,88],"winBySeed":[46,42,44,57]}
+mortar {"levelId":"w5-l2","diff":"hard","h":0.32,"seeds":4,"win":48,"rnd":10,"best":[100,98],"winBySeed":[46,42,46,58]}
+none {"levelId":"w5-l2","diff":"hard","h":0.32,"seeds":4,"win":50,"rnd":13,"best":[100,96],"winBySeed":[44,48,46,62]}
+rocket {"levelId":"w5-l2","diff":"hard","h":0.32,"seeds":4,"win":46,"rnd":8,"best":[100,87],"winBySeed":[39,41,48,54]}
+tesla {"levelId":"w5-l2","diff":"hard","h":0.32,"seeds":4,"win":43,"rnd":7,"best":[100,99],"winBySeed":[41,36,42,54]}

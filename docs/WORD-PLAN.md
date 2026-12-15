@@ -293,7 +293,7 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 | ir | first, girl, third, sir, firm*, birth, bird, shirt, dirt, skirt, stir, thirst, birch, swirl, smirk, chirp, twirl, whirl, squirm |
 | ur | turn, church, hurt, burn, nurse, burst, curve*, urge*, burnt, fur, purse, surf, curb, turf, blur, curl, spur, churn, lurk, hurl, surge, curt |
 
-Runes: er: sherb, rerth, plerk, sterd, frerf, flerth, sherl, trert; ir: grirn, smirb, virf, virth, shirp, blirt, grirp; ur: blurp, jurn, drurt, turch, rurd, crurch, grurth
+Runes: er: sherb, rerth, plerk, sterd, frerf, flerth, sherl, trert; ir: grirn, smirb, virf, pirth, flirb, blirt, grirp; ur: blurp, jurn, drurt, turch, rurd, crurch, grurth
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 

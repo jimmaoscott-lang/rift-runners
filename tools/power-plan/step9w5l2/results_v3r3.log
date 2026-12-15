@@ -1,0 +1,6 @@
+cryo {"levelId":"w5-l2","diff":"hard","h":0.34,"seeds":4,"win":42,"rnd":6,"best":[100,97],"winBySeed":[45,44,32,48]}
+frost {"levelId":"w5-l2","diff":"hard","h":0.34,"seeds":4,"win":40,"rnd":4,"best":[85,77],"winBySeed":[45,36,33,46]}
+harpoon {"levelId":"w5-l2","diff":"hard","h":0.34,"seeds":4,"win":32,"rnd":3,"best":[100,86],"winBySeed":[39,32,16,41]}
+none {"levelId":"w5-l2","diff":"hard","h":0.34,"seeds":4,"win":43,"rnd":6,"best":[100,97],"winBySeed":[48,42,34,48]}
+rocket {"levelId":"w5-l2","diff":"hard","h":0.34,"seeds":4,"win":32,"rnd":4,"best":[85,73],"winBySeed":[45,36,8,40]}
+tesla {"levelId":"w5-l2","diff":"hard","h":0.34,"seeds":4,"win":28,"rnd":2,"best":[90,81],"winBySeed":[36,26,17,34]}

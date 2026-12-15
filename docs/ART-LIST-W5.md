@@ -120,6 +120,80 @@ Make a game sprite of an Ash Imp creature for a teen fantasy tower defense game,
 
 ---
 
+## Level 2: Lava Steps
+
+Reading lesson: er, ir and ur (one sound, three spellings). One rift. The road steps down a volcano slope in four terraces to the east cliff, turns, and steps back down in four terraces to the Rift Anchor (an old black-stone shrine). A lava fall runs down the slope under one bridge and pools inside the bend. New tower: Rocket Launcher. New creatures: Lava Drake and Cinder Swarm (name: question 2 of the brief). Brief: `docs/BRIEF-W5-L2.md` (sections 1, 3, 4 and 10).
+
+**Order (map first):** the map (W5-L2-A) in its own short sitting, synced, so Claude can trace it (stage 1b). The three sprites any time before the World sitting. All four together: under 0.5 MB, 4 files.
+
+### [ ] W5-L2-A. Map: Lava Steps
+
+- **Where used:** the battlefield of W5-L2. Claude traces the road, the lava fall, the lava pool, the bridge and the tower ground on it (stage 1b), so the road must follow the layout below and the sketch `docs/W5-L2-map-sketch.png`.
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The rift** in a cleft of black rock on the west edge at (0.04, 0.16). A purple swirl.
+  - **The road** is a staircase. It starts in the rift and runs level east to (0.24, 0.16), drops to (0.24, 0.245), runs east to (0.44, 0.245), drops to (0.44, 0.33), runs east to (0.64, 0.33), drops to (0.64, 0.415), runs east to (0.84, 0.415), then turns south along the foot of the east cliff to (0.84, 0.585). From there it steps back down to the west: to (0.755, 0.585), drop to (0.755, 0.67), west to (0.67, 0.67), drop to (0.67, 0.755), west to (0.585, 0.755), drop to (0.585, 0.84), west to the shrine at (0.50, 0.86). Each level run is a basalt terrace; each drop is a short flight of rough stone stairs cut into the ledge.
+  - **The lava fall** comes in at the top edge around (0.53, 0.0), runs down the slope (a channel about 0.04 of the width wide, leaning a little east) and passes under the road on the third terrace at about (0.57, 0.33), where a short stone bridge carries the road over it. Below the bridge it pours into **the lava pool** centered at (0.68, 0.53), inside the bend, about 0.11 of the width across and 0.20 of the height tall (it looks round on the stretched board), with a crusted, irregular edge.
+  - **The ledge:** between the pool's east edge and the road at the east cliff (around (0.75, 0.49)) is a narrow strip of solid open ground. Keep it clear of big rocks.
+  - **The Rift Anchor** at (0.50, 0.86): the Ember Shrine, a squat old shrine of black stone with a glowing amber core, on a low basalt step at the foot of the stairs.
+- **Must show:** the terraces clearly stepping down (each lower terrace a little darker, the stair flights visible), cracked basalt with glowing seams, ash drifts, a few obsidian outcrops and dead ash-coated trees, thin smoke over the pool. Open dark ground everywhere else (the big slope west and south of the stairs too), with no painted pads.
+- **Different from:** Cinder Gate (two rifts, two roads crossing on platforms in two pools). This map has one rift, one road, one bridge and one pool.
+- **Keep clear of:** road, rift or shrine in the bottom-left corner (28% wide by 18% high; the Rift Locks bar sits there).
+- **Spec:** `src/assets/images/map_w5_l2_lava_steps_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** the road starts inside the rift, steps down east in four terraces, turns at the east cliff, steps back west in four terraces and ends at the shrine; the lava fall passes under one bridge; the pool sits inside the bend; the ledge east of the pool is open; the bottom-left corner has no road; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Lava Steps in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Cinder Gate map (src/assets/images/map_w5_l1_cinder_gate_1797305116088.jpg): a volcano slope of black and dark gray cracked basalt with glowing orange seams, gray ash drifts and falling ash, a few obsidian outcrops and dead ash-coated trees, thin smoke. The road is pale ash-gray stone with a thin darker edge, the same width as Cinder Gate's road. Positions are fractions of the picture's width and height, from the top left. A purple swirling rift in a cleft of black rock on the west edge at (0.04, 0.16). The road is a staircase down the slope. From the rift it runs level east to (0.24, 0.16), drops to (0.24, 0.245), runs east to (0.44, 0.245), drops to (0.44, 0.33), runs east to (0.64, 0.33), drops to (0.64, 0.415), runs east to (0.84, 0.415), then turns south along the foot of a dark cliff on the east side to (0.84, 0.585). Then it steps back down to the west: to (0.755, 0.585), drop to (0.755, 0.67), west to (0.67, 0.67), drop to (0.67, 0.755), west to (0.585, 0.755), drop to (0.585, 0.84), west to the shrine at (0.50, 0.86). Each level run is a basalt terrace and each drop is a short flight of rough stone stairs cut into the ledge, so the steps are easy to see. A narrow lava fall comes in at the top edge near (0.53, 0.0), runs down the slope leaning slightly east, passes under the road on a short stone bridge at about (0.57, 0.33), and pours into a lava pool with a crusted irregular edge centered at (0.68, 0.53), about 0.11 of the width across and 0.20 of the height tall, inside the bend of the road. The ground between the pool and the east cliff road, around (0.75, 0.49), is a narrow strip of open dark ground. At (0.50, 0.86) stands the Ember Shrine: a squat old shrine of black stone with a glowing amber core, on a low basalt step. Everything else is open volcanic ground, with no tower pads. Keep the bottom-left corner (28% of the width, 18% of the height) free of road, rift and shrine. No text, no creatures, no towers.
+(paste the World 5 style lock here)
+Save as src/assets/images/map_w5_l2_lava_steps_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W5-L2-B. Rocket Launcher (tower sprite)
+
+- **Where used:** the new tower (code id `rocket`, cost 155). Tower bar, Loadout, Level Report, Intel and the map. It hits ground and fliers; the World prompt draws a small rocket with a smoke trail that curves onto its target.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem, a turning iron mount on top, and a pod of four short stubby rockets in a box rack, tilted up. Dark iron and soot, with brass caps and red-orange rocket tips.
+- **Different from:** the Flak Cannon (twin anti-air barrels: this one is a box of rockets), the Tide Mortar (a stubby bronze bowl), the Ember Cannon (one fat fire barrel), the Cryo Cannon (icy blue).
+- **Spec:** `src/assets/images/sprite_rocket_launcher_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view, nearly the same left and right. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a box of rockets on a tower; clearly not the Flak Cannon; closed dark outline; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of a Rocket Launcher defender tower for a teen fantasy tower defense game, in the same style as the Cryo Cannon sprite (src/assets/images/sprite_cryo_cannon_1797305271622.jpg). A wooden barrel base with iron bands and one small purple gem, a turning iron mount on top, and a box rack holding four short stubby rockets, tilted up, with brass caps and red-orange tips. Dark iron and soot. Front view, nearly the same left and right. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute, not modern military. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_rocket_launcher_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W5-L2-C. Lava Drake (creature sprite)
+
+- **Where used:** the new flier (code id `lavadrake`, health 320, armored, drawn 1.2 times a normal creature). Fire hurts it less.
+- **Must show:** a lean winged drake (a small dragon) covered in thick black plates like cooled lava, with glowing orange cracks between the plates, leathery dark wings with ember-red edges, a long tail, purple rift-glow eyes. In flight, wings spread, facing right.
+- **Different from:** the Frostfang Wyrm (the ice boss), the Storm Hawk (a bird), the Ash Imp (small, gray, with arms): this one is a heavy armored dragon.
+- **Spec:** `src/assets/images/sprite_lava_drake_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see an armored black and orange flying dragon; not the Ash Imp; not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Lava Drake creature for a teen fantasy tower defense game, in the same style as the Ash Imp sprite (src/assets/images/sprite_ash_imp_1797305663455.jpg). A lean winged drake, like a small dragon, covered in thick black armor plates like cooled lava, with glowing orange cracks between the plates, leathery dark wings with ember-red edges, a long tail and purple glowing eyes. In flight with wings spread, facing right. Heavy and menacing, not cute. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_lava_drake_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W5-L2-D. Cinder Swarm (creature sprite; name to be confirmed, question 2)
+
+- **Where used:** the new ground creature (code id `cinderswarm`, health 60, fast, comes 12 to 22 at a time). Fire does nothing to it.
+- **Must show:** one small six-legged mite or beetle made of glowing cinders: a round body of black crust with bright orange glowing cracks, thin ash-gray legs, small mandibles. Running, facing right. One creature per sprite; the game draws many of them.
+- **Different from:** the Cinder Imp from World 2 (a red imp on two legs) and the Ash Imp (winged): this one is a bug.
+- **Spec:** `src/assets/images/sprite_cinder_swarm_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square. Drawn at normal creature size.
+- **Check it:** at 64 pixels you see a glowing ember bug; not an imp; not cute.
+- **Art request:**
+
+```
+Make a game sprite of a small ember mite creature for a teen fantasy tower defense game, in the same style as the Magma Slug sprite (src/assets/images/sprite_magma_slug_1797305456277.jpg). One small six-legged mite like a beetle, made of glowing cinders: a round body of black crust with bright orange glowing cracks, thin ash-gray legs, small mandibles, a faint purple glow in its eyes. Running, facing right. Menacing, not cute: no big round eyes, no smile. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_cinder_swarm_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- The rocket: a short dark rocket with a smoke trail that curves onto its target (ground or air) and bursts in a small orange blast.
+- A drake hit by a rocket flashes; a Bunker Buster hit shows its plates cracking for the armor-off seconds.
+
+---
+
 ## Later World 5 levels (added at each level's brief)
 
 From the locked Power Plan (`docs/POWER-PLAN.md`, `docs/ARSENAL.md`). Names may change in the briefs.

@@ -13575,7 +13575,7 @@
      "targetTileIdx": 1
     },
     {
-     "w": "virth",
+     "w": "pirth",
      "kind": "rune",
      "pattern": "ir",
      "keys": [
@@ -13583,7 +13583,7 @@
       "th"
      ],
      "tiles": [
-      "v",
+      "p",
       "ir",
       "th"
      ],
@@ -13620,17 +13620,17 @@
      "targetTileIdx": 1
     },
     {
-     "w": "shirp",
+     "w": "flirb",
      "kind": "rune",
      "pattern": "ir",
      "keys": [
-      "ir",
-      "sh"
+      "fl",
+      "ir"
      ],
      "tiles": [
-      "sh",
+      "fl",
       "ir",
-      "p"
+      "b"
      ],
      "targetTileIdx": 1
     },

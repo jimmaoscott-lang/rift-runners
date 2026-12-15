@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 115: World 4 map repaint checked, W5-L1 closed (Studio a10568b, December 15, 2026, Opus)
+
+Two syncs since Test 114: 1f962ff (S-231, 7 of 15 cutscene clips) and a10568b (Mr. Scott restyled all five World 4 maps and the ten World 4 cutscene pictures in a dark, stormy look; no prompt from Claude).
+- **Maps:** each new picture laid beside the old one. Road, bay, pool, rift and Anchor shapes are where they were on all five maps; only the look changed. `level1.ts` changes only image paths. Lint passes.
+- **Balance:** golden plans `golden_34ea773_w4l5.json` and `golden_34ea773_w4l4.json`: 0 of 16 moved.
+- **W5-L1 closed:** golden set saved (`tools/studio-tests/golden_a10568b_w5l1.json`): Easy 20 of 20 both plans; Normal 20 of 20 both; Hard best 20 of 20, first-try p90 14 of 20 (Anchor 25%); Expert best 20 of 20 (Anchor 93%), p90 0 of 20.
+
+**Ranked problems**
+1. Rank 3 (sure): the new pictures are big. The five maps are 680 to 740 KB each and the ten cutscene pictures 710 to 910 KB (the art rule is under 300 KB for a map). About 11 MB more for a Chromebook to load across World 4. Fix when convenient: ask AI Studio to re-save each at JPG quality 80 (maps 1400 x 782). The old pictures still sit in the repo unused (harmless; delete only if the repo nears its limits).
+2. Note: the maps are now 1376 x 768 (were 1400 x 782). Same shape (0.1% off), so the traced roads still sit on the painting; no change needed.
+
+Not checked: the new pictures in the browser (look only; Mr. Scott chose them).
+
+---
+
 ## Test 113b: upgrade look audit, every tower (Studio 6a510fe, December 15, 2026, Opus)
 
 Mr. Scott asked: does every weapon look different when fully upgraded, and do its two final upgrades (specialties) look different from each other? Read from the synced engine code (src/game/CanvasBattleEngine.ts); no game play needed for this.

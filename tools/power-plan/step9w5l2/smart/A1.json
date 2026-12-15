@@ -1,0 +1,10 @@
+[
+ {"type":"rocket","position":{"u":0.755,"v":0.49},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":2},{"level":3,"buyBeforeWave":3},{"spec":"b","buyBeforeWave":5}]},
+ {"type":"tesla","position":{"u":0.795,"v":0.5},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":2},{"level":3,"buyBeforeWave":3},{"spec":"a","buyBeforeWave":4}]},
+ {"type":"harpoon","position":{"u":0.72,"v":0.74},"buyBeforeWave":2,"upgrades":[{"level":2,"buyBeforeWave":3},{"level":3,"buyBeforeWave":4},{"spec":"b","buyBeforeWave":5}]},
+ {"type":"cryo","position":{"u":0.62,"v":0.61},"buyBeforeWave":3,"upgrades":[{"level":2,"buyBeforeWave":4},{"level":3,"buyBeforeWave":5},{"spec":"b","buyBeforeWave":6}]},
+ {"type":"fog","position":{"u":0.76,"v":0.65},"buyBeforeWave":3,"upgrades":[{"level":2,"buyBeforeWave":4},{"level":3,"buyBeforeWave":5}]},
+ {"type":"rocket","position":{"u":0.5,"v":0.4},"buyBeforeWave":4,"upgrades":[{"level":2,"buyBeforeWave":5},{"level":3,"buyBeforeWave":6}]},
+ {"type":"tesla","position":{"u":0.69,"v":0.8},"buyBeforeWave":5,"upgrades":[{"level":2,"buyBeforeWave":6},{"level":3,"buyBeforeWave":6}]},
+ {"type":"flak","position":{"u":0.88,"v":0.6},"buyBeforeWave":6,"upgrades":[{"level":2,"buyBeforeWave":7}]}
+]

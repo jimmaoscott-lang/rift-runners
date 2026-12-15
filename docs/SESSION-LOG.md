@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: W5-L1 closed (Test 115), W5-L2 Lava Steps brief (Opus)
+
+Studio read at a10568b; Studio repo only read.
+- Mr. Scott: Cinder Gate play check done, nothing wrong. Stage 9: golden set saved (golden_a10568b_w5l1.json). Two new Studio syncs checked: S-231 partial (7 clips) and Mr. Scott's own World 4 map and cutscene restyle (roads unchanged, 0 of 16 golden plans moved; pictures 680 to 910 KB, rank 3).
+- W5-L2 brief (docs/BRIEF-W5-L2.md, tools/power-plan/step9w5l2/): 176 map sketches scored; chosen a one-rift stair road (four steps down east, turn at the east cliff, four steps back west), lava fall under one bridge, pool inside the bend at (0.68, 0.53), coverage 0.89. Waves from the Power Plan with Pirate Wraiths cut (Runners and Brutes in), each wave led by a different creature (for the scout question), swarm at 85% after rule 3 on the Tesla failed at full size. Smart plan A from the robot's Expert plan, re-placed and swapped to the lesson (Rocket on the ledge, Cryo for slugs). Draft health 0.18, 0.22, 0.32, 0.30; rule 3 passes; Test Plans: Golem trap Hard 2 of 8, Build only Hard 0 of 8; Easy random plans 82% (watch at 1b).
+- Reading (DESIGN.md 23): er, ir, ur as one sound with three spellings; tap choices never another spelling of the sound or a homophone; Spanish tap check for a clear vowel before a tapped r; runes virth and shirp swapped (both were swap choices). Scout reports designed (card like the order card, text per level checked in code against the waves, singular names until World 7) and six written. 48 orders, keys and choices: 0 flags.
+- Art list Level 2 (map, Rocket Launcher, Lava Drake, Cinder Swarm). Three questions for Mr. Scott.
+- Limits: all numbers are on the sketch; the traced map reruns them (stage 1b). The cutscene scripts for W5-L1 and W5-L2 are still not written.
+
+---
+
 ## December 15, 2026: Test 114, Fixes and balance and upgrade looks (Sonnet)
 
 Studio read at d5863cc; Studio repo only read.

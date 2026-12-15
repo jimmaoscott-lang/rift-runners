@@ -2,6 +2,19 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W5-L2 Lava Steps, draft health on the sketch (December 15, 2026; brief)
+
+Scratch copy of Studio a10568b. Smart plans (8 rolls; Expert with a 95% reader) set health; the robot is a floor alarm. Raw output: `tools/power-plan/step9w5l2/results/`. Full story: `docs/BRIEF-W5-L2.md` sections 7 and 8. Rerun on the traced map at stage 1b.
+
+| Cell | Health | Smart plan | Robot winning plans | Random plans |
+|---|---|---|---|---|
+| Easy | 0.18 | careless 8 of 8, Anchor 20 | 98 | 93 |
+| Normal | 0.22 | careless 7 of 8, Anchor 8 | 92 | 75 |
+| Hard | 0.32 | best 8 of 8, Anchor 17.5; careless 0 of 8 | 49 | 11 |
+| Expert | 0.30 | best 8 of 8, Anchor 16 (fresh rolls too) | 32 | 7 |
+
+Rule 3 on Hard 0.32: control 49, without Tesla 39, without Rocket 44 (pass). Golem trap Hard 2 of 8, Build only Hard 0 of 8.
+
 ## W5-L1 Cinder Gate, stage 2 health on the traced map (December 15, 2026; prompt S-238)
 
 Scratch copy of Studio d8e5568 with S-233 to S-238. Health is set with smart plans (8 rolls; Expert with a 95% reader); the robot is a floor alarm. Raw output: `tools/power-plan/step9w5l1/results/s2/`. Full story: `docs/BRIEF-W5-L1.md` section 1c.

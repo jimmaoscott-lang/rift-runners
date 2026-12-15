@@ -395,9 +395,15 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L1 stage 4b: Mr. Scott listened (Dec 15): 15 clips wrong across older levels; S-240 re-records them
   - [x] W5-L1 stage 5: Mr. Scott ran the World batch (S-235 to S-238), synced (Studio 6a510fe)
   - [x] W5-L1 stage 6 (Test 113, Dec 15): files equal studio-code (engine: looks only), 9 of 9, browser 14 and 22 at both sizes, smart plans unchanged, rule 3 Tesla 14 under, too strong alone kept, placement section added
-  - [ ] W5-L1 stage 7: Mr. Scott runs S-240 (15 re-records), then S-241 (Cryo upgrade looks), then S-239 (World 5 colors), syncs after S-239; Claude (Sonnet) checks
-  - [ ] Upgrade looks (Test 113b): Mr. Scott runs S-242, S-243 (sync), S-244, S-245 (sync); Claude screenshots every tower at level 1, level 3, A and B
-  - [ ] W5-L1 stage 8: Mr. Scott plays Normal and Expert, 10 words on the mic, one Hard win with Tesla Spires only; reports only problems
+  - [x] W5-L1 stage 7: Mr. Scott ran S-240, S-241, S-239 and synced; Claude checked (Test 114, Studio d5863cc)
+  - [x] Upgrade looks (Test 113b): S-242 to S-245 ran (Studio d5863cc); Mr. Scott checked the looks by hand ("looked great"; Claude took no screenshots)
+  - [x] W5-L1 stage 8: Mr. Scott's play check (Dec 15): nothing wrong
+  - [x] W5-L1 stage 9 closed (Dec 15, Test 115): golden set saved on Studio a10568b; World 4 map repaint moved 0 golden plans
+  - [x] W5-L2 brief (stage 1, Opus, Dec 15): docs/BRIEF-W5-L2.md, orders and scout reports (docs/W5-L2-ORDERS.md), art list Level 2, DESIGN.md 23
+  - [ ] Mr. Scott answers the three W5-L2 questions (one road; Cinder Swarm name; pictures on the scout report)
+  - [ ] Mr. Scott paints the W5-L2 map (1b, art W5-L2-A) and syncs; Claude traces it and reruns the numbers (Opus or Sonnet)
+  - [ ] W5-L2 sprites banked (W5-L2-B to D), any time before the World sitting
+  - [ ] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (quality 80); Mr. Scott gives AI Studio the line directly
   - [ ] W5-L1 cutscene scripts (opening, victory, defeat) in tools/cutscenes/scripts_source.py; S-233 ships caption-only stand-ins
   - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
