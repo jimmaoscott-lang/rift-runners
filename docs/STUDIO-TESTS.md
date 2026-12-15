@@ -4,6 +4,22 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 112: W5-L1 Words batch (S-233, S-234) checked (Studio 1f0bd4c, December 15, 2026, Opus)
+
+One Studio commit on d8e5568: 1f0bd4c "open World 5 (Cinder Gate) with ar and or sound rules".
+
+- S-233 and S-234 patches applied to a clean d8e5568 give files identical to 1f0bd4c (all 12 code files).
+- s233.test 7 of 7 (WORDS_TS and CLIPS=1), s234.test 8 of 8 (CLIPS=1): every word, choice, rune, order word and the snd:ar and snd:or sounds have a clip.
+- Word manifest grew; ui sprite grew (rule and voice lines).
+- Listening page rebuilt with NEW_AS_CHANGED=1: 242 under Changed only, 2455 sounds load, no errors, no sideways scroll at 1366 x 768 and 1093 x 614 (local copy of the sounds).
+- Learning card page rebuilt (37 lines, World 5 heading); test_page.py now counts world headings from the page (was fixed at 4); ALL PASS at both sizes.
+- Not checked by ear: the clips themselves. That is stage 4b.
+
+**Ranked problems**
+1. None at rank 1 or 2.
+
+---
+
 ## Test 111: S-232 tested, music mute button, new procedural music (Studio 5a8080d, December 15, 2026, Sonnet)
 
 One Studio commit on top of 6f7d4a3: 5a8080d "quick music mutes and tuned procedural audio" (S-232 edits, a music mute button on the title screen and the battle screen, `src/lib/audio.ts` rewritten (+507 lines), the two old music MP3s removed, 3.4 MB freed). Lint and build pass. The S-232 code equals studio-code/S-232 (the four edits are in App.tsx). S-231 was never run (Mr. Scott: AI Studio's voice is unavailable until tomorrow), so the 13 clips and two re-records are still open; the clip check still reads 83 good, 2 problems, 13 missing.

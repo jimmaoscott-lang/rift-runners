@@ -95,7 +95,7 @@ Updated December 15, 2026.
 | Worlds 1 to 3 | Built |
 | W4-L1 to W4-L4 | Closed |
 | W4-L5 The Leviathan Deep (boss) | Closed (Test 102, Studio 34ea773), on the old order. World 4 complete. Its 114 clips still wait for the listening check |
-| W5-L1 Cinder Gate | Brief done (Dec 15). Map painted and traced (1b, Dec 15). Stage 2 done (Dec 15): rule 3 fixed in the waves, health 0.08, 0.17, 0.26, 0.29, three batches written (S-233 to S-239). Next: stage 3, Mr. Scott runs the Words batch (S-233, S-234) |
+| W5-L1 Cinder Gate | Brief done (Dec 15). Map painted and traced (1b, Dec 15). Stage 2 done (Dec 15): rule 3 fixed in the waves, health 0.08, 0.17, 0.26, 0.29, three batches written (S-233 to S-239). Stage 3 done (Dec 15, Studio 1f0bd4c, Test 112). Listening page rebuilt. Next: stage 4, Mr. Scott listens (242 clips), then the World batch (S-235 to S-238) |
 
 ## Proposed order from here
 

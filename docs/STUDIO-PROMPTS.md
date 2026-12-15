@@ -222,7 +222,7 @@ Studio files equal studio-code applied, apart from the marked looks; s235_238.te
 
 ## S-234: Cinder Gate battle orders and the clips
 
-Status: ready
+Status: tested (Test 112, Studio 1f0bd4c)
 Prewritten code: yes (studio-code/S-234), plus clips AI Studio records
 Goes with: W5-L1 stage 3 (Build A, Words). Run after S-233. Sync now.
 
@@ -269,7 +269,7 @@ Studio files equal studio-code/S-234 applied to d8e5568 plus S-233; s234.test.mt
 
 ## S-233: Cinder Gate words (W5-L1: ar and or, World 5 opens)
 
-Status: ready
+Status: tested (Test 112, Studio 1f0bd4c)
 Prewritten code: yes (studio-code/S-233)
 Goes with: W5-L1 stage 3 (Build A, Words). Run first, then S-234.
 
