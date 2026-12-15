@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: Test 111, S-232 and the music mute tested (Sonnet)
+
+- Mr. Scott said S-231 was never run (AI Studio voice unavailable until tomorrow; my Test 110 note that it was "synced" came from his message, the repo showed otherwise), S-232 is pushed, and he added a music mute button and fixed the music buzz.
+- Studio 5a8080d: S-232 edits equal studio-code/S-232; audio.ts rewritten (procedural music, 125 Hz high-pass, war horn), two MP3s removed, mute buttons on the title and battle screens. Lint and build pass.
+- Tests: s232 15 of 15 at both sizes; mute button works and saves at both sizes; no legal tower spot under the battle button on all 21 levels (1093 x 614); measured output of calm, build-phase and wave music (no steady tone under 125 Hz, no clipping). `w3l2_open.py` gained an `init_script` option.
+- S-231 set back to "ready" for Dec 16. No new prompt this session; no rank 1 or 2 open.
+- Studio repo only read.
+
+---
+
 ## December 15, 2026: Test 110, restart Final Wave bug reproduced, S-232 written (Sonnet)
 
 - Mr. Scott said S-231 is synced and asked for a clip check, the restart bug reproduced, and S-232 written.

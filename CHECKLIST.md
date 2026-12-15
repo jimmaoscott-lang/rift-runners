@@ -16,8 +16,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 **Restart "Final Wave" bug (Mr. Scott, Dec 13): reproduced Dec 15 (Test 110), rank 2, fix is S-232 (prewritten).** Cause: the wave banner effect in App.tsx reads the last attempt's snapshot on Play again.
 - [x] Reproduce and rank the restart wave label bug (Test 110)
-- [ ] Mr. Scott runs S-232 (App.tsx, four small edits) and syncs; Claude re-runs `s232_restart_banner.py` (15 of 15 at both sizes)
-- [ ] S-231 is not on GitHub (Studio still 6f7d4a3): Mr. Scott re-syncs; Claude re-runs `cutscene_clip_check.py` (98 good)
+- [x] S-232 run, synced and tested (Test 111, Studio 5a8080d): 15 of 15 at both sizes
+- [ ] Mr. Scott runs S-231 tomorrow (Dec 16; AI Studio's voice was unavailable) and syncs; Claude re-runs `cutscene_clip_check.py` (98 good)
 
 **Balance note (Mr. Scott, Dec 12):** after playing The Mirror Shoals he thinks every level is a tiny bit easy. No change now (his earlier call: balance may move across the board once students play). Bring it up when World 4 is complete.
 

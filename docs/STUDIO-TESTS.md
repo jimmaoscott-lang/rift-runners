@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 111: S-232 tested, music mute button, new procedural music (Studio 5a8080d, December 15, 2026, Sonnet)
+
+One Studio commit on top of 6f7d4a3: 5a8080d "quick music mutes and tuned procedural audio" (S-232 edits, a music mute button on the title screen and the battle screen, `src/lib/audio.ts` rewritten (+507 lines), the two old music MP3s removed, 3.4 MB freed). Lint and build pass. The S-232 code equals studio-code/S-232 (the four edits are in App.tsx). S-231 was never run (Mr. Scott: AI Studio's voice is unavailable until tomorrow), so the 13 clips and two re-records are still open; the clip check still reads 83 good, 2 problems, 13 missing.
+
+**Ranked problems**
+1. None at rank 1 or 2.
+2. Rank 3, sure: S-231 still to run (tomorrow). Same two clip problems as Test 109.
+3. Rank 4, fairly sure: the music is now made in code (no MP3 files), so it plays only after the browser allows sound; the build adds an automatic unlock. Claude cannot hear it, so the buzz fix is Mr. Scott's ear to confirm (he says it is fixed).
+
+| Check | Result |
+|---|---|
+| S-232 | `s232_restart_banner.py` 15 of 15 at 1366 x 768 and 1093 x 614 (loss and win restarts show the level-name banner, no FINAL WAVE, WAVE 1 shows; fresh-battle WAVE 1, WAVE 2 and FINAL WAVE still show) |
+| Mute button, battle | Bottom right of the map, 32 x 32 px, on all 21 levels at 1093 x 614 no legal tower spot lies under it (450 spot and tower-type checks a level, 0 valid), touches no other button. Tap mutes (saved musicVol 5 to 0, icon struck through, label "Unmute background music"), tap again restores 5. Both sizes |
+| Mute button, title | In the top bar next to Settings (34 x 34 px), no overlap. Mute survives a reload (musicVol 0), unmute gives 5. Both sizes |
+| Music, measured | Sampled the real output in headless Chrome (script kept in the session only): title calm and battle build-phase music have no steady tone under 125 Hz (60 to 125 Hz 31 and 44 dB below the total, 20 to 60 Hz more than 70 dB below), peak 0.13, no clipping, DC 0. During a wave, drums add low energy (60 to 125 Hz 21 dB below) and peak 0.48 with sound effects, no clipping. A steady buzz would show as a lasting peak below 125 Hz; there is none |
+| Not checked | How it sounds. Mr. Scott's ear: calm versus battle feel, the horn, that muting is quiet at once |
+
+Next: Mr. Scott runs S-231 tomorrow and syncs; Claude re-runs `cutscene_clip_check.py`.
+
+---
+
 ## Test 110: restart "Final Wave" bug reproduced, S-231 not on GitHub yet (Studio 6f7d4a3, December 15, 2026, Sonnet)
 
 Studio main is 6f7d4a3 (Dec 14): the W4-L5 boss victory video (public/assets/video/w4-boss-victory.mp4, 16.0 s, 1280 x 720, 4.6 MB, wired in App.tsx) on top of 022bd2e. Lint and build pass. No other change.

@@ -29,7 +29,7 @@ Test 110 (Dec 15). Reproduced Mr. Scott's Dec 13 report: after a loss or a win, 
 
 ## S-232: Stop the old wave banner from showing after Play again
 
-Status: ready
+Status: tested (Test 111, Studio 5a8080d)
 Prewritten code: yes, `studio-code/S-232/` (a patch of `src/App.tsx`, four small edits)
 Goes with: Test 110 problem 1 (rank 2). Sync with S-231 or on its own; one file changes.
 
@@ -69,7 +69,7 @@ Test 109 (Dec 15): S-227 to S-229 passed and most of S-230 is in (38 of 51 clips
 
 ## S-231: Finish the cutscene voice lines (15 clips)
 
-Status: sent (Mr. Scott says synced; Dec 15 the Studio on GitHub was still 6f7d4a3 with none of the 15 clips)
+Status: ready (not run yet; AI Studio's voice is unavailable until Dec 16, so Mr. Scott runs it tomorrow)
 Prewritten code: no (audio only; the words are in `studio-code/S-228/clips.json`)
 Goes with: Test 109 problems 1 and 2. Sync now.
 
