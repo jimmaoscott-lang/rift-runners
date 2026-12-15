@@ -21,3 +21,11 @@ Used for `docs/BRIEF-W5-L1.md`. Everything runs on a scratch copy of the Studio 
 - `tp.mts`: Test Plans (Golem trap, Frost ambush, Build only, too strong alone).
 - `plan.mts`: runs a smart plan (`smart/A3.json` best style, `smart/B.json` careless). `ACC` sets reader accuracy, `FIX=1` moves spots to the nearest legal one.
 - `results/`: raw output of every run quoted in the brief (`final/` holds the draft numbers).
+
+## Stage 1b: the traced map (Dec 15)
+
+- `map_traced.json`: the traced Cinder Gate (written by `tools/placement/w5l1/make_map.py`). Run anything with `MAP=./map_traced.json`. `map_traced_weye.json`: the Warden in the eye (a rule 3 try; no help).
+- The scratch copy also needs the traced tower ground: paste `tools/placement/w5l1/buildGround_w5l1.ts` into the scratch `src/data/buildGround.ts` (inside `BUILD_GROUND`).
+- `smartopt.mts PLAN DIFF H OUT`: moves a smart plan's towers to better legal spots on the map. `smart/A_traced.json` is plan A re-placed for the traced map (Expert 0.26, 95% reader).
+- `plan.mts`: `SEEDS=` runs other seeds (the fresh-seed check used 11,22,...,88).
+- `traced1.sh` (draft health), `traced2.sh` (rule 3, Hard 0.24). Raw output in `results/traced/`.

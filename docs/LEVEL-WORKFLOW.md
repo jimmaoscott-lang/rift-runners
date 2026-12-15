@@ -95,7 +95,7 @@ Updated December 15, 2026.
 | Worlds 1 to 3 | Built |
 | W4-L1 to W4-L4 | Closed |
 | W4-L5 The Leviathan Deep (boss) | Closed (Test 102, Studio 34ea773), on the old order. World 4 complete. Its 114 clips still wait for the listening check |
-| W5-L1 Cinder Gate | Brief done (Dec 15, `docs/BRIEF-W5-L1.md`). Next: Mr. Scott answers three questions and paints the map (1b, `docs/ART-LIST-W5.md` W5-L1-A); Claude traces it |
+| W5-L1 Cinder Gate | Brief done (Dec 15). Map painted and traced (1b, Dec 15; brief section 1b). Next: stage 2 prewrite (Sonnet), starting with rule 3 on the Tesla |
 
 ## Proposed order from here
 

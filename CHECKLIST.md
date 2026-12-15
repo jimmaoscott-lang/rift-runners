@@ -388,7 +388,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] The first 3 to 5 students start
   - [x] W5-L1 brief (stage 1, Opus, Dec 15): docs/BRIEF-W5-L1.md, orders, World 5 art list
   - [x] Mr. Scott answered the three W5-L1 questions (Dec 15: yes to all three)
-  - [ ] Mr. Scott paints the W5-L1 map (1b); Claude traces it and reruns the numbers
+  - [x] Mr. Scott paints the W5-L1 map (1b); Claude traces it and reruns the numbers (Dec 15: traced, new draft health 0.08, 0.17, 0.24, 0.28; brief section 1b)
+  - [ ] W5-L1 stage 2 prewrite (Sonnet): fix rule 3 on the Tesla in the waves (Ash Imp flocks), reset health with the smart plans, then the three batches
   - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
   - [x] Mr. Scott runs S-227, S-228, S-229 (sync now), S-230 (sync now); Claude tests the batch (Test 109, Studio 022bd2e: 85 of 98 clips, 22 of 22 browser)

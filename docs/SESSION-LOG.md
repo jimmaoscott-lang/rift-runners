@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: W5-L1 stage 1b, map traced and numbers rerun (Opus)
+
+- Mr. Scott synced the Cinder Gate map and the three sprites (Studio d8e5568, art bank, not wired in). All four match their art list entries.
+- Traced (tools/placement/w5l1/, README there): roads fitted to the painted centre (21 points each, no loops), rifts, Anchor in the gate, Warden in front of it, lava pools, bridge boxes, tower ground (areas.json w5-l1). Picture: docs/W5-L1-map-traced.jpg.
+- Reran on the traced map (tools/power-plan/step9w5l1/results/traced/): smart plan A re-placed (smartopt.mts, smart/A_traced.json); new draft health Easy 0.08, Normal 0.17, Hard 0.24, Expert 0.28 (brief section 1b). Golem trap 0 of 8; "too strong alone" unchanged.
+- Open for stage 2: rule 3 fails on the Tesla (18% without it, 40% with it). Claude's call: fix in the waves (Ash Imp flocks), not by weakening the Tesla.
+- Slips in the brief's Lab setup, fixed: W4-L5's Anchor (0.50, 0.50) sat in the eye; setup.mts ignored wavesEasy (now read). The brief's control reruns match (plan A Expert 8 of 8, Anchor 12). Studio repo not touched.
+
+---
+
 ## December 15, 2026: W5-L1 Cinder Gate brief, stage 1 (Opus)
 
 - Mr. Scott asked for the W5-L1 brief. World gate met: Power Plan locked, word plan 0 flags (2,442 words), World 5 art list written (docs/ART-LIST-W5.md).

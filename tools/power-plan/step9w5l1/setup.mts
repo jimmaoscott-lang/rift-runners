@@ -2,6 +2,8 @@
 // W4-L5 (Studio 5a8080d) with World 5 rules, the planned Cryo Cannon, Magma Slug and Ash Imp, the World 5 reward
 // upgrades open (Chain Harpoon, Twin Laser, Cluster Mortar), Deep Freeze locked. Lab only; nothing here is game code.
 // The scratch copy also carries patch_lab.py (fireproof, frost stops regrowth, no traps on a bridge).
+// Dec 15 (stage 1b): a waves file's wavesEasy list now goes to wavesByDifficulty.easy (before, Easy silently used the full
+// flocks unless waves_v4easy.json was passed). Use MAP=./map_traced.json for the traced map.
 // Env: MAP (map file, default ./map.json), EXCLUDE=a,b, SLUG_JSON, IMP_JSON, CRYO_JSON, SEP=1 (separateRoads), NOCAMO=1 (Pirate Wraiths visible: the Golem test).
 import * as fs from 'fs';
 export async function apply(root: string, wavesFile?: string) {
@@ -32,7 +34,7 @@ export async function apply(root: string, wavesFile?: string) {
   delete lv.cutscenes; delete lv.backdropImage;
   const mu = new URL(process.env.MAP || './map.json', import.meta.url);
   if (fs.existsSync(mu)) { const m = JSON.parse(fs.readFileSync(mu, 'utf8')); delete m.name; Object.assign(lv, m); }
-  if (wavesFile) { const w = JSON.parse(fs.readFileSync(wavesFile, 'utf8')); lv.waves = w.waves; if (w.balance) lv.balance = w.balance; if (w.start) lv.startCrystals = w.start; }
+  if (wavesFile) { const w = JSON.parse(fs.readFileSync(wavesFile, 'utf8')); lv.waves = w.waves; if (w.wavesEasy) lv.wavesByDifficulty = { easy: w.wavesEasy }; if (w.balance) lv.balance = w.balance; if (w.start) lv.startCrystals = w.start; }
   if (process.env.NOCAMO) L.CREATURES.piratewraith = { ...L.CREATURES.piratewraith, camo: false };
   if (process.env.EXCLUDE) lv.defenders = lv.defenders.filter((d: string) => !process.env.EXCLUDE!.split(',').includes(d));
   L.LEVELS['w5-l1'] = lv;

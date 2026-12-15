@@ -8,11 +8,11 @@ Written December 15, 2026 (Claude, Opus). Stage 1 of `docs/LEVEL-WORKFLOW.md`, t
 |---|---|
 | World gate | Power Plan numbers locked (yes). World 5 word plan checked: 0 flags over 2,442 words. World 5 art list written today (`docs/ART-LIST-W5.md`) |
 | Words, runes, clips | Pool in `docs/WORD-PLAN.md` (W5-L1 Cinder Gate): 60 real words, 20 runes, 7 Spanish swap sets, 0 flags. Locks ar, or |
-| Map | Sketched and scored below. **Mr. Scott paints it next (stage 1b);** Claude traces road and lava pools from his painting |
+| Map | **Painted (Studio d8e5568) and traced Dec 15 (stage 1b, section 1b below).** Follows the sketch. Traced map: `tools/power-plan/step9w5l1/map_traced.json`; picture `docs/W5-L1-map-traced.jpg` |
 | Tower and creatures | Cryo Cannon (planned numbers), Magma Slug and Ash Imp (planned numbers, two new rules) |
 | Waves and balance | Draft below. Smart plans set the health; the robot is the floor alarm |
 | Battle orders | 48 written, 0 flags (`docs/W5-L1-ORDERS.md`) |
-| Art | Not banked. Map, Cryo Cannon, Magma Slug, Ash Imp (`docs/ART-LIST-W5.md`) |
+| Art | All four banked Dec 14 (Studio d8e5568) and checked: map, Cryo Cannon, Magma Slug, Ash Imp (`docs/ART-LIST-W5.md`) |
 
 ## 1. Map: two roads that braid over the lava
 
@@ -25,6 +25,38 @@ A gate in the side of a volcano. The Rift Anchor stands in an obsidian arch at t
 - **Coverage score 0.88** (target for joined roads 0.9 to 1.1; Barnacle Wreck 0.90). Roads 1,912 px each. Shared road 4% (the last step into the Anchor). Longest straight run 18%. One strong area: the eye between the two pools at (0.50, 0.47), where a tower reaches both roads four times.
 - **This level's map idea:** the roads cross twice, so the middle is worth a lot and the lava keeps it from being a free win. The crossings break the Golem trap (section 8).
 - Tries: 288 sketches in four families (`m1.json` to `m4.json`). One crossing scored 0.47 to 0.57 (long roads, the pool pushed towers away). Braids scored up to 0.88. The pool size barely changes the score (0.87 to 0.88), so Mr. Scott may paint it the size that looks right.
+
+## 1b. Stage 1b: the traced map (Dec 15, Claude, Opus)
+
+**The painting follows the sketch.** Both roads leave their rifts, braid, cross twice on a stone platform in a lava pool, and end at the obsidian gate. The eye between the pools is open ground. The bottom-left corner is clear. Mr. Scott answered the three questions (yes to all) and banked the map and all three sprites on Dec 14.
+
+**What was traced** (`tools/placement/w5l1/`, README there):
+- **Roads:** fitted to the painted road's centre, 21 points each, no loop or backtrack. Road A 2,058 px, road B 2,054 px (the sketch had 1,912). Average distance from the painted centre about 7 px.
+- **Rifts** (0.04, 0.30) and (0.96, 0.30), as sketched. **Anchor** (0.50, 0.86) in the gate. **Warden** (0.50, 0.72), on the open ground in front of the gate.
+- **Lava pools:** in the painting each pool is four small lava pockets around the platform. One no-tower shape per pool covers pockets, platform and bridges.
+- **Bridges** (no trail defender): a box around each platform and its four short bridges, out to where the pale road starts again.
+- **Tower ground** (`tools/placement/areas.json` `w5-l1`, rows in `tools/placement/w5l1/buildGround_w5l1.ts`): the whole slope minus the two cliffs and rift clefts, the south-east cliff, four rock and tree spots, the lava and the painted road. 1,268 legal spots on a 20 px grid.
+
+**Found while rerunning:** the brief's Lab runs borrowed W4-L5's Anchor spot (0.50, 0.50), which sat in the eye and blocked towers in its middle, and the Easy half-flock list in `waves_draft.json` was not read (the brief's Easy number came from `waves_v4easy.json`, so it stands). Both are fixed for stage 2 (`map_traced.json`, `setup.mts`).
+
+**Health on the traced map (new draft):**
+
+| | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| **New draft** | **0.08** (same) | **0.17** (was 0.21) | **0.24** (same) | **0.28** (was 0.26) |
+| Smart plan A (re-placed for the real map, `smart/A_traced.json`) | wins | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 (still 8 / 8 at 0.32) | 8 / 8, Anchor 17; fresh seeds 8 / 8, Anchor 15 |
+| Careless plan B | 8 / 8, Anchor 20 | 6 / 8, Anchor 9 | 0 / 8 | |
+| Robot: winning plans | 92% (half flocks) | 65% | 40% | 10% |
+| Target (winning plans) | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+
+- **Expert 0.28:** plan A wins 8 of 8 at 0.28 on two seed sets, 7 of 8 at 0.29 on fresh seeds. That is the brief's standard (best plan wins every game with about half the Anchor or more left, 95% reader). The open eye and the longer roads make the level easier for a smart player.
+- **Normal 0.17:** at 0.21 the careless plan won only 1 of 8 on the real map. At 0.17 it wins 6 of 8 with Anchor 9, the brief's Normal standard; the robot reads 65%.
+- **Hard 0.24** stays: robot 40% (floor), plan A wins easily, the careless plan loses.
+- **Easy 0.08** stays: 92% with half flocks.
+
+**Test plans at the draft health:** Golem trap still 0 of 8 on Hard and Expert. "Too strong alone" unchanged: Tesla alone 8 / 8, Harpoon alone 7 / 8, Twin Laser alone 8 / 8 on Hard (stage 6 watch, as before).
+
+**Rule 3 fails on the Tesla (open, for stage 2).** Hard 0.24, 8 seeds: plans without the Tesla win 18% against 40% with it, 22 points under (limit 15; the sketch was 11 under). Every other tower passes (Archer 40, Cryo 42, Harpoon 39, Mortar 42, Flamethrower 49, Golem 44). The lost games leak Ash Imps and Gull Swarms: the Tesla's chain is the robot's main answer to flocks. Moving the Warden into the eye changes nothing (41 and 20). **Claude's call for stage 2:** fix it in the waves (smaller Ash Imp flocks on Hard and Expert, or more space between flock groups), then reset health with the smart plans. Do not weaken the Tesla.
 
 ## 2. How the openings come in
 
@@ -94,7 +126,7 @@ New for stage 2 (all tried on a scratch copy of the Lab: `tools/power-plan/step9
 - **Intel and Spanish** for the Magma Slug, Ash Imp and Cryo Cannon.
 - World 5 on the title page and world map.
 
-## 7. Health (draft, on the sketched roads)
+## 7. Health (draft, on the sketched roads; replaced by section 1b)
 
 Set by the smart plans (section 9); the robot's winning plans are the floor alarm. Hard and Expert 8 Lab seeds, Easy and Normal 4. Expert judged with a 95% reader.
 
