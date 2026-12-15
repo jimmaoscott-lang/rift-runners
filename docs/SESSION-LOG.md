@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: W5-L1 Cinder Gate brief, stage 1 (Opus)
+
+- Mr. Scott asked for the W5-L1 brief. World gate met: Power Plan locked, word plan 0 flags (2,442 words), World 5 art list written (docs/ART-LIST-W5.md).
+- Brief: docs/BRIEF-W5-L1.md. Map sketch docs/W5-L1-map-sketch.png (288 sketches; braid with two lava bridges, 0.88). Orders docs/W5-L1-ORDERS.md (48, 0 flags) and tools/battle-orders/w5l1_orders.py. Lab tools and results tools/power-plan/step9w5l1/.
+- Decided (Claude): fireproof is zero fire damage (question 1 confirms); frost stops slug healing 2 s; wraiths cut; Brutes in; Jellies to Gull Swarms; half flocks on Easy; draft health 0.08, 0.21, 0.24, 0.26; reading decisions in DESIGN.md section 22.
+- Mistake caught: running tools/word_plan/build.py rewrote the word plan from an older source; restored with git right away. Use wordcheck_w5l1.py instead.
+- Three questions for Mr. Scott (fireproof, the Ash Imp name, a cooled slug look). Studio repo not touched.
+
+---
+
 ## December 15, 2026: what to fix next, Mr. Scott's checks recorded (Opus)
 
 - Mr. Scott asked what is next while S-231 waits for Dec 16. No rank 1 or 2 problem is open; next is the W5-L1 brief (Opus).

@@ -1,0 +1,11 @@
+[
+ {"type":"cryo","position":{"u":0.445,"v":0.47},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":3},{"level":3,"buyBeforeWave":4},{"spec":"b","buyBeforeWave":6}]},
+ {"type":"tesla","position":{"u":0.555,"v":0.47},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":3},{"level":3,"buyBeforeWave":5},{"spec":"a","buyBeforeWave":7}]},
+ {"type":"lens","position":{"u":0.50,"v":0.47},"buyBeforeWave":1,"upgrades":[]},
+ {"type":"harpoon","position":{"u":0.50,"v":0.76},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":4},{"level":3,"buyBeforeWave":5}]},
+ {"type":"tesla","position":{"u":0.62,"v":0.47},"buyBeforeWave":2,"upgrades":[{"level":2,"buyBeforeWave":4},{"level":3,"buyBeforeWave":6}]},
+ {"type":"cryo","position":{"u":0.38,"v":0.47},"buyBeforeWave":2,"upgrades":[{"level":2,"buyBeforeWave":4},{"level":3,"buyBeforeWave":6}]},
+ {"type":"fog","position":{"u":0.40,"v":0.80},"buyBeforeWave":3,"upgrades":[{"level":2,"buyBeforeWave":5}]},
+ {"type":"fog","position":{"u":0.60,"v":0.80},"buyBeforeWave":3,"upgrades":[{"level":2,"buyBeforeWave":5}]},
+ {"type":"flak","position":{"u":0.50,"v":0.20},"buyBeforeWave":4,"upgrades":[{"level":2,"buyBeforeWave":6}]}
+]

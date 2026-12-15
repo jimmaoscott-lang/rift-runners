@@ -1,0 +1,11 @@
+results/draft/e.out:{"levelId":"w5-l1","diff":"easy","h":0.05,"seeds":4,"win":86,"rnd":77,"best":[100,100],"winBySeed":[82,85,94,85]}
+results/draft/h.out:{"levelId":"w5-l1","diff":"hard","h":0.24,"seeds":8,"win":38,"rnd":5,"best":[100,95],"winBySeed":[50,36,37,47,36,40,31,30]}
+results/draft/n.out:{"levelId":"w5-l1","diff":"normal","h":0.23,"seeds":4,"win":63,"rnd":36,"best":[100,100],"winBySeed":[69,57,71,56]}
+results/draft/r3_archer.out:{"levelId":"w5-l1","diff":"hard","h":0.24,"seeds":8,"win":42,"rnd":8,"best":[100,96],"winBySeed":[46,41,37,43,45,46,36,39]}
+results/draft/r3_cryo.out:{"levelId":"w5-l1","diff":"hard","h":0.24,"seeds":8,"win":36,"rnd":6,"best":[100,100],"winBySeed":[43,36,33,33,39,36,37,33]}
+results/draft/r3_flame.out:{"levelId":"w5-l1","diff":"hard","h":0.24,"seeds":8,"win":45,"rnd":10,"best":[100,98],"winBySeed":[51,43,42,46,44,50,41,43]}
+results/draft/r3_harpoon.out:{"levelId":"w5-l1","diff":"hard","h":0.24,"seeds":8,"win":25,"rnd":2,"best":[100,84],"winBySeed":[33,8,18,32,29,31,26,21]}
+results/draft/r3_mortar.out:{"levelId":"w5-l1","diff":"hard","h":0.24,"seeds":8,"win":38,"rnd":5,"best":[100,99],"winBySeed":[39,37,42,41,35,41,39,33]}
+results/draft/r3_tesla.out:{"levelId":"w5-l1","diff":"hard","h":0.24,"seeds":8,"win":32,"rnd":4,"best":[100,97],"winBySeed":[37,24,32,33,29,33,36,31]}
+results/draft/x.out:{"levelId":"w5-l1","diff":"expert","h":0.24,"seeds":8,"win":26,"rnd":2,"best":[98,80],"winBySeed":[21,21,25,32,25,27,36,22]}
+results/draft/x.out:{"levelId":"w5-l1","diff":"expert","h":0.26,"seeds":8,"win":19,"rnd":1,"best":[100,76],"winBySeed":[18,14,19,25,14,16,27,15]}

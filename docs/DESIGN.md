@@ -894,6 +894,15 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - Kept number: the middle words-correct-per-minute of the passages read aloud. Stop rule: under 10 words right on passage 1 skips passages 2 and 3.
 - Basic Training (placement) stays as it is and still opens levels; the Rift Scan opens nothing.
 
+## 22. W5-L1 Cinder Gate (decided December 15, 2026, Claude; brief `docs/BRIEF-W5-L1.md`)
+
+- **Locks ar and or,** the first r-controlled vowels. Pool 60 real words (30 a side), 20 runes, rune share 0.25.
+- **Speech:** ar wants /ar/, or wants /or/; saying one for the other is a miss and shows the card. for, or and four sound the same: tap choices never put for against four or or against oar.
+- **Tile sounds:** the ar and or tiles play their r-controlled sound; a final se after or says /s/ (horse, as in house); final ce says /s/ (force) and final ge says /j/ (large, charge, forge).
+- **Spanish:** ar against or carries the short a and short o contrast (farm and form both in the pool). Swap sets sh/ch and b/v.
+- **One new rule card,** "ar and or".
+- **Orders:** 48 cards, 5 a battle; scout reports start at W5-L2. Intel cards have no audio from World 5 (teacher read-aloud still works) and are written to the grade level, meaning first.
+
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 
 - **Shape.** Every level has an opening (two beats; W1-L1 three), a victory (two beats) and a defeat (one beat). One speaker, the Rift Warden (Leda). Each beat is one voice line of about 25 to 50 words with two captions that follow the voice, and one Spanish line per caption. The words are 3rd to 4th grade level, plain, and written for a teenage recruit (no baby talk, no reading-deficit wording).

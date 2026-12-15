@@ -88,14 +88,14 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 13, 2026.
+Updated December 15, 2026.
 
 | Level | Where it is |
 |---|---|
 | Worlds 1 to 3 | Built |
 | W4-L1 to W4-L4 | Closed |
 | W4-L5 The Leviathan Deep (boss) | Closed (Test 102, Studio 34ea773), on the old order. World 4 complete. Its 114 clips still wait for the listening check |
-| W5-L1 | Next new level. First on the map-first order: brief (Opus), then the map sitting (1b) |
+| W5-L1 Cinder Gate | Brief done (Dec 15, `docs/BRIEF-W5-L1.md`). Next: Mr. Scott answers three questions and paints the map (1b, `docs/ART-LIST-W5.md` W5-L1-A); Claude traces it |
 
 ## Proposed order from here
 
