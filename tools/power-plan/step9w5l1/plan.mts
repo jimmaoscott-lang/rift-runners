@@ -1,4 +1,4 @@
-// plan.mts PLAN.json DIFF h1,h2 [WAVES]: one smart plan on the scratch W5-L1, Check 21's settings (8 report seeds,
+// plan.mts PLAN.json DIFF h1,h2 [WAVES]: one smart plan on the scratch W5-L1, Check 21's settings (8 report seeds, SEEDS=a,b,... replaces the 8 report seeds.
 // reading between rounds, buying when crystals allow, hero powers on). ACC env overrides the Lab reading accuracy
 // (Expert is judged with a 95% reader: ACC=0.95). FIX=1 moves each illegal tower to the nearest legal spot and prints
 // the fixed plan. V=1 prints per-seed wave lines. Lab only.
@@ -31,7 +31,7 @@ console.log(JSON.stringify({ placementWarnings: warn.length, warn }));
 const acc = Number(process.env.ACC || BT.TARGET_ACCURACY_BY_DIFF[diff]);
 for (const h of hs.split(',').map(Number)) {
   let wins = 0, anc = 0, waves = 0; const leak: Record<string, number> = {}; const dmg: Record<string, number> = {};
-  for (const seed of TP.TEST_PLAN_REPORT_SEEDS) {
+  for (const seed of (process.env.SEEDS ? process.env.SEEDS.split(",").map(Number) : TP.TEST_PLAN_REPORT_SEEDS)) {
     const r = S.simulateBattle({ levelId: 'w5-l1', difficulty: diff, towerPlan: JSON.parse(JSON.stringify(PLAN)), readingAccuracy: acc, dt: 0.05, seed, readMode: 'speak', playBonusSurge: false, maxWaves: 25, strictBuildOrder: false, validatePlacement: true, useHeroPowers: true, buyDuringWaves: true, spendLeftoverCrystals: true, preservePlanOrder: true, saveHeroPowersForFinal: false, overrideBalanceScale: h });
     if (r.win) wins++; anc += r.finalAnchor; waves += r.waves.length;
     for (const [k, v] of Object.entries<any>(r.leakedByType)) leak[k] = (leak[k] || 0) + v.count;

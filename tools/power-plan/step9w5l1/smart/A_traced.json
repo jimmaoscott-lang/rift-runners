@@ -1,0 +1,9 @@
+[{"type":"cryo","position":{"u":0.425,"v":0.571},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":2},{"level":3,"buyBeforeWave":3},{"spec":"b","buyBeforeWave":5}]},
+ {"type":"tesla","position":{"u":0.515,"v":0.466},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":3},{"level":3,"buyBeforeWave":4}]},
+ {"type":"fog","position":{"u":0.552,"v":0.676},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":3},{"level":3,"buyBeforeWave":4}]},
+ {"type":"harpoon","position":{"u":0.533,"v":0.71},"buyBeforeWave":1,"upgrades":[{"level":2,"buyBeforeWave":4},{"level":3,"buyBeforeWave":5},{"spec":"a","buyBeforeWave":6}]},
+ {"type":"tesla","position":{"u":0.585,"v":0.571},"buyBeforeWave":2,"upgrades":[{"level":2,"buyBeforeWave":4},{"level":3,"buyBeforeWave":5}]},
+ {"type":"mortar","position":{"u":0.639,"v":0.493},"buyBeforeWave":2,"upgrades":[{"level":2,"buyBeforeWave":4},{"level":3,"buyBeforeWave":5},{"spec":"a","buyBeforeWave":6}]},
+ {"type":"cryo","position":{"u":0.375,"v":0.466},"buyBeforeWave":3,"upgrades":[{"level":2,"buyBeforeWave":5},{"level":3,"buyBeforeWave":6}]},
+ {"type":"fog","position":{"u":0.395,"v":0.715},"buyBeforeWave":3,"upgrades":[{"level":2,"buyBeforeWave":5},{"level":3,"buyBeforeWave":6}]},
+ {"type":"harpoon","position":{"u":0.5,"v":0.2},"buyBeforeWave":5,"upgrades":[{"level":2,"buyBeforeWave":6}]}]

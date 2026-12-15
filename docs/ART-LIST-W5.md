@@ -49,7 +49,9 @@ When Claude writes a map layout, it names shapes by what they are (a lava pool, 
 
 Reading lesson: ar and or. The first crossing map: two roads from two rifts cross each other twice, each time on a stone platform in the middle of a lava pool, then reach the Rift Anchor (an ancient obsidian gate) from opposite sides. New tower: Cryo Cannon. New creatures: Magma Slug and Ash Imp. Brief: `docs/BRIEF-W5-L1.md` (sections 1, 3, 4 and 10).
 
-### [ ] W5-L1-A. Map: Cinder Gate
+### [x] W5-L1-A. Map: Cinder Gate
+
+**Banked Dec 14 (Studio d8e5568): `map_w5_l1_cinder_gate_1797305116088.jpg`, 1400 x 782, 182 KB. Traced Dec 15 (stage 1b): follows the sketch; roads, lava pools, bridges and tower ground in `tools/placement/w5l1/`.**
 
 - **Where used:** the battlefield of W5-L1. Claude traces the two roads, the two lava pools and the tower ground on it (stage 1b), so the road shapes must follow the layout below and the sketch `docs/W5-L1-map-sketch.png` (gold road A, violet road B; in the painting both roads look the same).
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -71,7 +73,9 @@ Make a battle map painting for a level called Cinder Gate in a teen fantasy towe
 Save as src/assets/images/map_w5_l1_cinder_gate_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W5-L1-B. Cryo Cannon (tower sprite)
+### [x] W5-L1-B. Cryo Cannon (tower sprite)
+
+**Banked Dec 14: `sprite_cryo_cannon_1797305271622.jpg`, 512 x 512, 26 KB. Checked Dec 15: matches.**
 
 - **Where used:** the new tower (code id `cryo`, cost 150). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws the frost shell from a point near the top of the sprite.
 - **Must show:** a sturdy cannon tower: the usual barrel base with iron bands and one purple rift gem, a thick round housing of frosted steel on top, and a short wide barrel pointing **straight up**, crusted with ice, with pale blue frost vapor at the mouth. A small glass tank of glowing pale-blue liquid on one side of the housing. Pale blue and white against dark iron.
@@ -84,7 +88,9 @@ Save as src/assets/images/map_w5_l1_cinder_gate_<number>.jpg, 1400 x 782 JPG, un
 Make a game sprite of a Cryo Cannon defender tower for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A wooden barrel base with iron bands and one small purple gem, a thick round housing of frosted steel on top, and a short wide cannon barrel pointing straight up, crusted with ice, with pale blue frost vapor curling from its mouth. A small glass tank of glowing pale-blue liquid on one side of the housing. Pale blue, white and dark iron. Front view, nothing pointing sideways. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_cryo_cannon_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W5-L1-C. Magma Slug (creature sprite)
+### [x] W5-L1-C. Magma Slug (creature sprite)
+
+**Banked Dec 14: `sprite_magma_slug_1797305456277.jpg`, 512 x 512, 41 KB. Checked Dec 15: matches.**
 
 - **Where used:** the new ground creature (code id `magmaslug`, health 380, slow, drawn 1.2 times a normal creature). Fire does nothing to it; frost stops it from healing.
 - **Must show:** a big low slug made of cooling lava: a black crusted back split by glowing orange cracks, a soft molten glowing underside, two short eye stalks with purple rift-glow tips. Drips of lava on the ground behind it. Seen from the side and a little above, facing right.
@@ -97,7 +103,9 @@ Make a game sprite of a Cryo Cannon defender tower for a teen fantasy tower defe
 Make a game sprite of a Magma Slug creature for a teen fantasy tower defense game, in the same style as the Barnacle Brute sprite in src/assets/images/. A big, low, long slug made of cooling lava: a black crusted back split by glowing orange cracks, a molten glowing underside, two short eye stalks tipped with a faint purple glow, a few drips of lava behind it. No legs, no shell plates. Seen from the side and a little above, facing right. Menacing and heavy, not cute: no big round eyes, no smile. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_magma_slug_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W5-L1-D. Ash Imp (creature sprite)
+### [x] W5-L1-D. Ash Imp (creature sprite)
+
+**Banked Dec 14: `sprite_ash_imp_1797305663455.jpg`, 512 x 512, 33 KB. Checked Dec 15: gray and winged, clearly different from the red Cinder Imp.**
 
 - **Where used:** the new flier (code id `ashimp`, health 70, very fast, comes in flocks). Fire does nothing to it.
 - **Must show:** a small, wiry, winged imp made of ash and ember: charcoal-gray skin flaking like ash, bat-like wings with glowing ember edges, a thin tail, small horns, purple glowing eyes. Mid-flight, wings spread, facing right.

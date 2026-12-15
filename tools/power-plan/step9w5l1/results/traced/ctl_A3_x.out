@@ -1,0 +1,2 @@
+{"placementWarnings":1,"warn":["Invalid free placement for mortar at (0.559, 0.600): Too close to trail."]}
+{"diff":"expert","h":0.26,"acc":0.95,"wins":"2/8","anchorAvg":1.8,"wavesAvg":7,"leaksPerRun":{"barnaclebrute":2.8,"tiderunner":1.8,"magmaslug":1.6,"gullswarm":1,"ashimp":0.6},"dmg":{"tesla":38,"cryo":36,"harpoon":15,"fog":9,"meteor":2}}
