@@ -81,7 +81,7 @@ Updated December 15, 2026 (W5-L1 stage 7 done; Test 114 is the newest test). Kee
 ## Do next
 - Done Dec 15 by Mr. Scott: listened to the 15 re-recorded clips (no wrong words) and checked the upgrade looks (S-241 to S-245: great).
 - **Mr. Scott (stage 8):** play Cinder Gate once on Normal and once on Expert, read 10 words on the mic, and try one Hard win using only Tesla Spires. Tell Claude only what felt wrong.
-- **Mr. Scott, Dec 16:** run S-231 (sync now); then Claude (Sonnet) re-runs cutscene_clip_check.py (98 good).
+- **Mr. Scott, Dec 16 (after the voice limit resets):** run S-231B (8 clips left: 7 new, 1 re-record), sync now. S-231 recorded 7 of 15 on Dec 15 (synced or not: tell Claude). Then Claude (Sonnet) re-runs cutscene_clip_check.py (98 good).
 - Done Dec 15 by Mr. Scott: the batched listening (his list of 15 is S-240). The S-231 clips get their own listen after S-231 syncs.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 - Done Dec 15 by Mr. Scott: Play again no longer shows FINAL WAVE (S-232 confirmed by hand); Mirror Shoals Easy plays easy, as it should.
