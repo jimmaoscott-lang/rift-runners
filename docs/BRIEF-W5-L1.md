@@ -153,4 +153,6 @@ Set by the smart plans (section 9); the robot's winning plans are the floor alar
 2. **The name "Ash Imp."** World 2 has the Cinder Imp (a red ground imp). My pick: keep "Ash Imp"; it flies and the art will look different. The other way: rename it (for example "Ash Wing").
 3. **A cooled slug.** My pick: after a frost hit, the Magma Slug turns dark blue-gray for 2 seconds while it cannot heal, so students see the rule work. The other way: no change in look; the Intel card explains it.
 
+**Answers (Mr. Scott, Dec 15): yes to all three.** 1. Fire does nothing to a Magma Slug or Ash Imp (no damage, no burn). 2. Keep the name Ash Imp (art must look different from the red Cinder Imp). 3. A frost-hit Magma Slug turns dark blue-gray for 2 seconds while it cannot heal.
+
 Decided without asking (reading and balance are Claude's call): the braided map with two lava bridges; the frost rule; Pirate Wraiths cut; Brutes added; Jelly Drifters swapped for Gull Swarms; half flocks on Easy; draft health; Deep Freeze locked until World 6; three reward specialties open; no Net Boat (no deep water); 5 orders a battle; horse's se says /s/.

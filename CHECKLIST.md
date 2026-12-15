@@ -387,7 +387,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott runs S-226 (sync now); passed, Test 108 (Studio 7dd3418, bar 10 px at 13.4 to 1, cue 14 px)
   - [ ] The first 3 to 5 students start
   - [x] W5-L1 brief (stage 1, Opus, Dec 15): docs/BRIEF-W5-L1.md, orders, World 5 art list
-  - [ ] Mr. Scott answers the three W5-L1 questions and paints the W5-L1 map (1b); Claude traces it and reruns the numbers
+  - [x] Mr. Scott answered the three W5-L1 questions (Dec 15: yes to all three)
+  - [ ] Mr. Scott paints the W5-L1 map (1b); Claude traces it and reruns the numbers
   - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
   - [x] Mr. Scott runs S-227, S-228, S-229 (sync now), S-230 (sync now); Claude tests the batch (Test 109, Studio 022bd2e: 85 of 98 clips, 22 of 22 browser)
