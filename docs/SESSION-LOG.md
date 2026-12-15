@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: what to fix next, Mr. Scott's checks recorded (Opus)
+
+- Mr. Scott asked what is next while S-231 waits for Dec 16. No rank 1 or 2 problem is open; next is the W5-L1 brief (Opus).
+- Mr. Scott confirmed by hand: Play again no longer shows FINAL WAVE (S-232); Mirror Shoals Easy plays easy, as it should.
+- Decided (Mr. Scott): clip listening is batched; he collects several levels of clips and listens in one sitting. S-231 runs Dec 16.
+- Updated STATUS, CHECKLIST. No prompt written. Studio repo not touched.
+
+---
+
 ## December 15, 2026: Test 111, S-232 and the music mute tested (Sonnet)
 
 - Mr. Scott said S-231 was never run (AI Studio voice unavailable until tomorrow; my Test 110 note that it was "synced" came from his message, the repo showed otherwise), S-232 is pushed, and he added a music mute button and fixed the music buzz.

@@ -17,6 +17,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 **Restart "Final Wave" bug (Mr. Scott, Dec 13): reproduced Dec 15 (Test 110), rank 2, fix is S-232 (prewritten).** Cause: the wave banner effect in App.tsx reads the last attempt's snapshot on Play again.
 - [x] Reproduce and rank the restart wave label bug (Test 110)
 - [x] S-232 run, synced and tested (Test 111, Studio 5a8080d): 15 of 15 at both sizes
+- [x] Mr. Scott checked by hand (Dec 15): Play again no longer shows FINAL WAVE
 - [ ] Mr. Scott runs S-231 tomorrow (Dec 16; AI Studio's voice was unavailable) and syncs; Claude re-runs `cutscene_clip_check.py` (98 good)
 
 **Balance note (Mr. Scott, Dec 12):** after playing The Mirror Shoals he thinks every level is a tiny bit easy. No change now (his earlier call: balance may move across the board once students play). Bring it up when World 4 is complete.
@@ -251,7 +252,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
       - [x] Fable difficulty review done and merged (docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md, Dec 13). S-192 cancelled. Mr. Scott played Furnace Core Normal, Easy, Mirror Shoals Normal, Easy and Dawnbreak Expert (Section 6)
       - [x] Mr. Scott: run S-193 (Furnace Core Normal 0.27, Mirror Shoals Easy 0.22, bonus waves on W1-L5 and W2-L5), then S-194 (Lab robot spot repair), sync once
       - [x] Claude: test S-193 and S-194; rerun the four calibration cells on the synced build (Test 95, Studio 95f5103, Dec 13: passed, all four cells equal)
-      - [ ] Mr. Scott: one play of Mirror Shoals Easy at 0.22 to confirm; then Siren Reef Normal if time (Fable play order 6)
+      - [x] Mr. Scott: one play of Mirror Shoals Easy at 0.22 to confirm (Dec 15: easy, as it should be)
+      - [ ] Mr. Scott, if time: Siren Reef Normal (Fable play order 6)
       - [x] **Rift Locks on Easy and Normal (Claude, Opus, before any more health work):** locks keep asking for accuracy; the Forge focuses Easy words on the open locks from the first word (most recent misses first), missed words come back soon, and the Easy bar may drop a little. Target: an Easy level under 15 minutes for the weakest readers. At about 15 minutes with a lock still open, the student keeps playing (Mr. Scott, Dec 13). Prewrite as S-195 (docs/DESIGN.md 5.1)
         - Written Dec 13 (Opus): studio-code/S-195, Easy 5 of 7, focus 85% Easy and 75% Normal from the first word, missed word back after 3 words; 129 of 129, browser 12 of 12, Hard and Expert Lab identical
       - [x] Mr. Scott: run S-195, sync now (Studio 83e5000). Played Mistveil Gorge Easy at about half right: 63 words, 52%, every lock closed. His call: length does not matter, "until they get it"
@@ -267,7 +269,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] W4-L5 stage 2 Words prompts (Dec 13, Sonnet): S-201 words and S-202 orders, Seal and clips written and tested, ready for Mr. Scott
     - [x] W4-L5 stage 3 Build A (Dec 13): Mr. Scott ran S-201 and S-202, synced (Studio ae13bf5); Test 100 passed both
     - [x] W4-L5 stage 4 listening page rebuilt (Dec 13): Changed only shows the 114 new clips
-    - [ ] Mr. Scott: listen to the 114 new clips (Changed only, Play changed, Copy my list) and paste the list to Claude
+    - [ ] Mr. Scott: listen to the 114 new clips (Changed only, Play changed, Copy my list) and paste the list to Claude. Batched (Dec 15): he listens to several levels' clips in one sitting
     - [x] W4-L5 stage 2 (Sonnet, Dec 13): World prompts written and tested on scratch copies: S-204 creatures, S-205 Net Boat and deep water, S-203 map (AI Studio traces), S-206 waves, draft health and two-road robot (studio-code/S-204 to S-206); W4-L5 art list (A map, B Net Boat, C Eel Strike, D Pirate Wraith, E Leviathan) in docs/ART-LIST-W4.md
     - [x] W4-L5 stage 5 Build B (Dec 13): pictures banked, S-204, S-205, S-203, S-206 run, synced (Studio c231533)
     - [x] W4-L5 stage 6 Test (Dec 13, Test 101): passed; S-207 (tower ground, final health) written

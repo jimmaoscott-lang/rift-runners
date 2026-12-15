@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 15, 2026 (Test 111; S-232 tested). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 15, 2026 (Test 111; S-232 tested and confirmed by Mr. Scott). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -71,14 +71,15 @@ Updated December 15, 2026 (Test 111; S-232 tested). Keep this to one page. Repla
 - Dec 11 (Test 86): S-171 to S-174 passed on Studio ff8e643. Mirror Shoals final health in; difficulty only goes down in a battle and the win counts for the lowest used; Expert opens per level after a Hard win (Teacher Mode opens all); the lock and down-only buttons work on the live site; the four ou runes re-recorded, appended without moving any older clip. Unit test 8 of 8, lint and build pass. check:audio flags left: World 4 keys missing from docs/word-ipa.json (added in the W4-L3 prewrite) and short silent tails on Mirror Shoals clips (passed by ear).
 - Older news: `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 ## Do next
-- **Mr. Scott, next AI Studio sitting:** run S-231 (sync now). Check its Done when list.
-- **Then Claude (Sonnet):** check the clips (cutscene_clip_check.py, 98 good), then reproduce the restart "Final Wave" bug and write S-232.
-- **Next level:** W5-L1 brief (stage 1, Opus), then its map (stage 1b). No rank 1 or 2 problem is open.
+- **Next session (Opus):** W5-L1 brief (stage 1), then its map (stage 1b). No rank 1 or 2 problem is open.
+- **Mr. Scott, Dec 16:** run S-231 (sync now); then Claude (Sonnet) re-runs cutscene_clip_check.py (98 good).
+- **Mr. Scott, one sitting later (his choice, Dec 15):** the listening is batched: he collects several levels of clips (the 114 W4-L5 clips and the S-231 clips onward) and listens to them all at once.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
-1. **Mr. Scott, when convenient:** play Mistveil Gorge on Easy at about half right and check locks no longer close beside "Now 50%"; play Mirror Shoals Easy once (0.22) and check the bonus waves choice after a boss level win.
+- Done Dec 15 by Mr. Scott: Play again no longer shows FINAL WAVE (S-232 confirmed by hand); Mirror Shoals Easy plays easy, as it should.
+1. **Mr. Scott, when convenient:** play Mistveil Gorge on Easy at about half right and check locks no longer close beside "Now 50%"; check the bonus waves choice after a boss level win.
 2. **Mr. Scott:** tap around the five Dec 12 spots on the live site (S-191 and S-188B are in and tested).
 3. **Mr. Scott, optional:** sync the shop work (fewer than 150 files and 15 MB per sync).
-4. **Mr. Scott, when convenient:** listening page, tick Changed only, Play changed, mark any Wrong, Copy my list, paste it to Claude (the 114 W4-L5 clips; the last open item of World 4).
+4. **Mr. Scott, batched sitting:** listening page, tick Changed only, Play changed, mark any Wrong, Copy my list, paste it to Claude (the 114 W4-L5 clips plus later levels, all at once).
 5. **Mr. Scott decides (World 4 is complete):** what comes next: the W5-L1 brief (Opus), the skins shop prompts, or the music prompt. His Dec 12 note that every level feels a tiny bit easy comes up now too.
 6. **Mr. Scott, optional, spare AI Studio time:** bank the Siren Reef repaint (docs/ART-LIST-W4.md, W4-L3-A2), run S-185, sync. (Its ground map would need retracing; tell Claude before running it.)
 7. **Mr. Scott, when convenient:** on the learning card page re-check boxes that say "Re-recorded since you marked it"; listen to the Saltglass Shore section of the listening page; send the Spanish teacher the Spanish review link. Also on the to-do: the music prompt.
