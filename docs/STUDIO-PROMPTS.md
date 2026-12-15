@@ -23,6 +23,288 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## W5-L1 Cinder Gate: the three batches (stage 2, Dec 15)
+
+Run in this order. Each batch is one AI Studio sitting and ends in a sync.
+
+1. **Words** (stage 3): S-233, then S-234. Sync after S-234. Then the listening page (stage 4).
+2. **World** (stage 5): S-235, S-236, S-237, S-238. Sync once after S-238. The map and the three pictures are already banked (Studio d8e5568), so nothing here needs new art. AI Studio's time goes to how the Cryo Cannon's shot, the NO HARM puff and the cooled slug look.
+3. **Fixes and balance** (stage 7): S-239 is ready now. Claude adds the rest after the stage 6 test.
+
+---
+
+## S-239: World 5 colors (Fixes and balance batch)
+
+Status: ready (run it in the Fixes and balance sitting; Claude adds any fix prompts from the stage 6 test above this one)
+Prewritten code: no (look only)
+Goes with: W5-L1 stage 7 (Build C, Fixes and balance).
+
+Why: World 5 has no color of its own yet. Three places still fall back to the World 1 green: the color behind the map while the painting loads, the Level Report background, and the World 5 tab on the title screen.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-239: give World 5 (The Ashfall Caldera) its own colors. Look only. Do only this task.
+
+Files to change: src/game/CanvasBattleEngine.ts (only the "Biome-aware backdrop fallback" color list), src/components/LevelReportOverlay.tsx (only the world background color list), src/components/TitleScreen.tsx (only the world tab colors).
+Leave alone: everything else in those files, every other file, speech, save data, words, towers, creatures, waves and health.
+
+1. In each of the three places there is a list that picks a color for 'w2', 'w3' and 'w4' and falls back to a World 1 green. Add a 'w5' choice in the same style: a dark ash gray with a little warm red in it for the two backgrounds (for example #1f1614), and an ember orange for the selected World 5 tab with dark text. The colors are yours to tune; keep the text on the tab easy to read.
+2. Do not change the World 1 to World 4 colors.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-239: World 5 colors (map fallback, Level Report, title tab)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The World 5 tab on the title screen has its own color when picked, and the words on it are easy to read.
+3. Win or lose Cinder Gate: the Level Report background is dark ash, not green.
+4. Sync with the rest of the Fixes and balance batch.
+
+CLAUDE TESTS AFTER:
+Only the three color lists changed; title screen and Level Report at both sizes; tab text contrast.
+
+---
+
+## S-238: Cinder Gate's waves, towers, start crystals and health
+
+Status: ready
+Prewritten code: yes (studio-code/S-238)
+Goes with: W5-L1 stage 5 (Build B, World). Run last, after S-235, S-236 and S-237. **Sync now** (the end of the batch).
+
+Why: gives Cinder Gate its own battle: 7 waves of Magma Slugs, Ash Imps, Tide Runners, Barnacle Brutes and Gull Swarms, 640 start crystals, the Cryo Cannon in the tower bar, and health set with smart plans on the traced map (Easy 0.08, Normal 0.17, Hard 0.26, Expert 0.29). The waves have fewer Ash Imps and Gull Swarms than the brief's draft, so a plan without the Tesla Spire still has a fair chance on Hard.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-238: Cinder Gate's waves, towers, start crystals and health. Do only this task. S-233 to S-237 must already be built.
+
+Copy studio-code/S-238 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (2 edits)
+Leave alone: speech, save data, words, runes, locks, every other level, every screen, the map from S-237, src/balance/.
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, add: "Cinder Gate (W5-L1) battle, Dec 15 (Claude, stage 2): 7 waves; one Magma Slug comes alone at the end of Wave 1 and the first four Ash Imps come alone at the end of Wave 2. Easy has half the flocks (Ash Imps and Gull Swarms). 640 start crystals. The Cryo Cannon is new here; Deep Freeze opens in World 6. Health: Easy 0.08, Normal 0.17, Hard 0.26, Expert 0.29, set with smart plans on the traced map (Expert judged with a 95% reader). Do not change a wave or a health number without Claude."
+2. In BUILD.md section 3, change the W5-L1 line S-233 added: replace "Stand-in battle on Barnacle Wreck until the World prompts." with "Own map, tower, creatures and waves from S-235 to S-238."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-238: Cinder Gate waves, Easy flocks, 640 start crystals, Cryo Cannon in the tower list, health 0.08 / 0.17 / 0.26 / 0.29 (studio-code/S-238)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Cinder Gate starts with 640 crystals and the Cryo Cannon is in the tower bar (150 crystals).
+3. Wave 1 ends with one Magma Slug walking in alone. Wave 2 ends with four Ash Imps flying in from the east rift.
+4. A Cryo Cannon at level 3 shows Ice Lance to buy and Deep Freeze locked ("Opens in World 6").
+5. Seven waves run and the last one says Final Wave.
+6. Flame does nothing to a Magma Slug or an Ash Imp (NO HARM shows). A Cryo Cannon hit turns a slug dark for a moment and it stops healing.
+7. Tap Intel in Cinder Gate: the Magma Slug and Ash Imp cards show with their pictures.
+8. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code S-233 to S-238 applied to d8e5568; s235_238.test.ts 9 of 9; s237_238_play.py 22 of 22 at both sizes; the smart plans and the robot floor check on the built level (stage 6); golden plans 0 moved.
+
+---
+
+## S-237: Cinder Gate's map, the lava pools and the bridges
+
+Status: ready
+Prewritten code: yes (studio-code/S-237)
+Goes with: W5-L1 stage 5 (Build B, World). Run after S-236.
+
+Why: Cinder Gate still plays on Barnacle Wreck's map. This wires in its own painting with the two roads, the two lava pools and the tower ground Claude traced from it, and adds the bridge rule (Mr. Scott, Dec 12): no Spike Pit, Stone Golem, Gravity Snare or Poison Fog on a bridge.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-237: Cinder Gate's map, lava pools and bridges. Do only this task. S-233 to S-236 must already be built, and the painting src/assets/images/map_w5_l1_cinder_gate_1797305116088.jpg must be in the project (it is banked).
+
+Copy studio-code/S-237 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (2 edits)
+- src/data/buildGround.ts: buildGround.ts.edits.txt (1 edit)
+- src/game/sprites.ts: sprites.ts.edits.txt (1 edit)
+- src/game/CanvasBattleEngine.ts: CanvasBattleEngine.ts.edits.txt (1 edit)
+- src/balance/sim.ts: sim.ts.edits.txt (1 edit)
+- src/balance/bot.ts: bot.ts.edits.txt (1 edit)
+Leave alone: speech, save data, words, runes, locks, every other level and every other BUILD_GROUND entry, the towers, waves and health of Cinder Gate (S-238 sets them). Do not retrace or move any road point: health was set on these roads.
+
+Then:
+1. In BUILD.md, Mr. Scott's decisions, add: "Cinder Gate map (S-237, Dec 15): two roads from a west rift and an east rift cross on bridges over two lava pools and meet at one Rift Anchor. No tower on lava. No trail defender (Spike Pit, Stone Golem, Gravity Snare, Poison Fog) on a bridge; the game says 'Not on a bridge' (level.bridgePolys; the Balance Lab follows the same rule). Roads, lava, bridges and tower ground traced by Claude; do not edit by hand."
+2. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-237: Cinder Gate map, traced roads, lava pools, bridge rule, tower ground (studio-code/S-237)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Cinder Gate. The volcano painting shows. Creatures walk the painted roads from both rifts, over the bridges, to the Anchor (they are still Barnacle Wreck's creatures until S-238).
+3. A tower can not be placed on the lava or on a road. It can be placed on the dark rock between the roads.
+4. Try a Poison Fog or a Stone Golem on a bridge: it is refused and says "Not on a bridge". On the road away from the bridges it places as usual.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code applied; s235_238.test.ts with UPTO=237, 7 of 7; s237_238_play.py map checks at both sizes; overlay of the roads and ground on the painting; the placement check page for Mr. Scott (stage 6).
+
+---
+
+## S-236: The Magma Slug, the Ash Imp and the two World 5 rules
+
+Status: ready
+Prewritten code: yes (studio-code/S-236)
+Goes with: W5-L1 stage 5 (Build B, World). Run after S-235. The two pictures are banked.
+
+Why: adds the two new creatures. The Magma Slug is slow, heals itself and can not be hurt by flame; a frost hit stops its healing for 2 seconds. The Ash Imp is a small fast flier that flame can not hurt and that comes in a flock. Students learn that the Flamethrower and Ember Mortar do nothing here, and that frost is the answer to the slug.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-236: the Magma Slug, the Ash Imp, the fireproof rule and the frost rule. Do only this task. S-235 must already be built.
+
+Copy studio-code/S-236 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (4 edits)
+- src/game/CanvasBattleEngine.ts: CanvasBattleEngine.ts.edits.txt (7 edits)
+- src/balance/sim.ts: sim.ts.edits.txt (3 edits)
+- src/game/sprites.ts: sprites.ts.edits.txt (2 edits)
+- src/data/intel.ts: intel.ts.edits.txt (1 edit)
+- src/balance/testPlans.ts: testPlans.ts.edits.txt (1 edit)
+Leave alone: speech, save data, words, every level's waves and lists, every screen layout. No level sends the new creatures yet. Do not change the Intel card words: Claude checked them against the word list.
+
+Then (the look is yours):
+1. Two places in src/game/CanvasBattleEngine.ts are marked "S-236 look: AI Studio may restyle": the gray puff and the words NO HARM when flame hits a fireproof creature, and the dark, cooled color of a Magma Slug for 2 seconds after a frost hit. Make them look good. Keep the words NO HARM, keep the puff to at most once every 1.6 seconds per creature, no flashing, and keep the rules and numbers as they are.
+2. The sprite keys magmaslug and ashimp already point at the banked pictures (sprite_magma_slug_1797305456277.jpg, sprite_ash_imp_1797305663455.jpg). If either looks wrong in the game (size, facing), fix the drawing only.
+3. In BUILD.md, Mr. Scott's decisions, add: "World 5 rules (S-236, Dec 15): a fireproof creature (fire resist 1: Magma Slug, Ash Imp) takes no fire damage and no burn; the game shows NO HARM. Any frost hit stops a Magma Slug's healing for 2 seconds (MAGMA_RULES.coolSeconds); Poison Fog and Acid stop it as before. The Balance Lab follows both rules."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-236: Magma Slug, Ash Imp, fireproof rule, frost stops the slug healing (studio-code/S-236)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing else in the game changed: play one level quickly; creatures, towers and menus all look and act as before. (The new creatures show up in Cinder Gate after S-238.)
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code applied, apart from the marked looks; s235_238.test.ts with UPTO=236, 5 of 5; s235_237_game.py 14 of 14 at both sizes; golden plans 0 moved.
+
+---
+
+## S-235: The Cryo Cannon
+
+Status: ready
+Prewritten code: yes (studio-code/S-235)
+Goes with: W5-L1 stage 5 (Build B, World). Run first in the batch. The picture is banked.
+
+Why: adds the World 5 tower. The Cryo Cannon lobs a frost shell that hurts ground creatures where it lands and slows them to half speed for 1 second. Its frost is what stops a Magma Slug from healing (S-236). It can not hit fliers.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-235: the Cryo Cannon. Do only this task. S-233 and S-234 must already be built.
+
+Copy studio-code/S-235 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists numbered edits with a FIND and a REPLACE block; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (4 edits)
+- src/game/CanvasBattleEngine.ts: CanvasBattleEngine.ts.edits.txt (8 edits)
+- src/balance/sim.ts: sim.ts.edits.txt (5 edits)
+- src/game/sprites.ts: sprites.ts.edits.txt (2 edits)
+- src/components/BattleHUD.tsx: BattleHUD.tsx.edits.txt (1 edit)
+- src/data/ellSpanish.ts: ellSpanish.ts.edits.txt (1 edit)
+- src/lib/metrics.ts: metrics.ts.edits.txt (1 edit)
+- src/balance/testPlans.ts: testPlans.ts.edits.txt (1 edit)
+- src/balance/planned/plannedLevels.ts: plannedLevels.ts.edits.txt (1 edit)
+Leave alone: speech, save data, words, every level's lists, every screen layout, every other tower. No level offers the Cryo Cannon yet.
+
+Then (the look is yours):
+1. The places in src/game/CanvasBattleEngine.ts marked "S-235 look: AI Studio may restyle" draw the frost shell in the air and where it lands. Make the shot look like frost (pale blue and white, no flashing). Keep the damage, range, splash, slow and timing numbers as they are.
+2. The sprite key cryo already points at the banked picture (sprite_cryo_cannon_1797305271622.jpg). If it looks wrong in the game (size, where it sits on its base), fix the drawing only.
+3. In BUILD.md, Mr. Scott's decisions, add: "Cryo Cannon (S-235, Dec 15, Power Plan numbers): 150 crystals, ground only, frost shell with splash, slows 50% for 1 second (CRYO_RULES.slowSeconds; Claude's call, health was set with it). Its card counts kills. Specialties: Deep Freeze (opens in World 6; the ice lock is not built yet) and Ice Lance."
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-235: Cryo Cannon (studio-code/S-235)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing else in the game changed: play one level quickly; towers, creatures and menus all look and act as before. (The Cryo Cannon shows up in Cinder Gate after S-238.)
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code applied, apart from the marked looks; s235_238.test.ts with UPTO=235, 2 of 2; s235_237_game.py at both sizes; golden plans 0 moved.
+
+---
+
+## S-234: Cinder Gate battle orders and the clips
+
+Status: ready
+Prewritten code: yes (studio-code/S-234), plus clips AI Studio records
+Goes with: W5-L1 stage 3 (Build A, Words). Run after S-233. Sync now.
+
+Why: Cinder Gate needs its 48 battle orders (five cards a battle) and a recorded clip for every new word, the two new sounds and the two new rule lines, so every word can be tapped and heard.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-234: Cinder Gate battle orders and the clips. Do only this task. S-233 must already be built.
+
+Part A, code (prewritten): copy studio-code/S-234 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts: battleOrders.ts.edits.txt (2 edits)
+Leave alone: every other file in Part A, speech, save data, every other level and every screen layout.
+
+Part B, clips (yours). Voice Leda for every word, as in BUILD.md section 5. Pack word clips and the sound clips into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Word clips, 228: every word, tap choice, rune and rune choice of Cinder Gate that has no clip yet (213), plus 15 order words: ash, bold, cave, crept, cross, flash, hide, lost, peak, pick, read, rune, sick, skin, slug. The full list and how each one sounds: docs/drafts/w5l1-word-ipa.json in the rift-runners repo (sound spellings in IPA). Watch these:
+   - ar says the ar of car. or says the or of corn. Keep the two clearly apart: far and for, farm and form, card and cord, part and port, star and stor, barn and born are different clips.
+   - Made-up words with ur say the er of turn: purt, sturt, hurd, lurge, murch, shurp, churt, furm, thurn, grurch (purt rhymes with hurt, murch with church).
+   - Made-up words with ar or or rhyme with real ones: larm with farm, flark with park, jarth with the ar of car plus th, grort with sort, clorb with orb, thord with cord, blorsh with or plus sh.
+   - th in tharn, thurn, thorch, thord, thorth, tharch, thard, tharth and the like is the quiet th of thorn.
+   - A final ce says s (force, farce, furce). A final ge says j (large, charge, lorge, sharge, farge). A final se says s (horse, hurse). A final ve says v (carve, corve, curve).
+   - read says "reed" (the order is "Read a rune."). foke rhymes with joke. dack rhymes with back. ar, or and ur as whole words are just the sound with nothing after it.
+2. Sound clips, 2, in the words manifest, the same length and loudness as the existing snd:aw clip. Just the sound, no word.
+   snd:ar: the sound in car and farm (/ɑɹ/).
+   snd:or: the sound in corn and fork (/ɔɹ/).
+3. Rule clips, 2, with exactly this text:
+   rule.ar.v1: "When r comes after a, the two letters make one sound: ar, like in car. You do not hear short a."
+   rule.or.v1: "When r comes after o, the two letters make one sound: or, like in corn. You do not hear short o."
+4. Run npm run check:audio. No clip added in this task may be reported.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-234: Cinder Gate battle orders (48, studio-code/S-234), 228 word clips, snd:ar, snd:or, rule.ar.v1, rule.or.v1."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio reports none of the new clips.
+2. In Cinder Gate, tap several words (any choice, any rune): each plays a recorded voice, never the computer voice.
+3. Miss an ar word and an or word on purpose: the rule card plays its recorded line and the ar or or tile plays its sound.
+4. A battle order card shows before Wave 3 and each word on it can be tapped and heard.
+5. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code/S-234 applied to d8e5568 plus S-233; s234.test.mts 7 of 7 and s233.test.mts 7 of 7 with CLIPS=1; s202.test.mts 113; s177.test.ts 3 of 3 (snd:ar and snd:or present); manifests hold all 228 words, the 2 sounds and the 2 rule ids, no older clip moved; s234_orders.py 9 of 9 at both sizes; rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-233: Cinder Gate words (W5-L1: ar and or, World 5 opens)
+
+Status: ready
+Prewritten code: yes (studio-code/S-233)
+Goes with: W5-L1 stage 3 (Build A, Words). Run first, then S-234.
+
+Why: Cinder Gate is the first level of World 5 and the first level with a vowel plus r. This prompt opens World 5, adds the level's 60 words and 20 runes with their tap choices, the ar and or locks and rule cards, and speech checking that can tell ar from or. The battle is a stand-in (Barnacle Wreck's) until the World batch.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-233: add Cinder Gate (World 5, Level 1) words and open World 5. Code only, no art, no audio. Do only this task.
+
+Prewritten code: copy it exactly from studio-code/S-233 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt (7 edits)
+- src/lib/speech.ts: speech.ts.edits.txt (7 edits)
+- src/data/ellSpanish.ts: ellSpanish.ts.edits.txt (3 edits)
+- src/lib/audio.ts, src/components/SoundRuleModal.tsx, src/components/BattleHUD.tsx, src/components/QuickVoiceCheckModal.tsx, src/game/sprites.ts and src/data/buildGround.ts: their .edits.txt files (1 edit each).
+- w5l1-words.ts is a reference copy of the word rows. Do not add it as a file.
+Leave alone: save data, every other level, tower and creature numbers, the Balance Lab, the title screen layout and every other screen layout. Do not build Cinder Gate's own map, tower, creatures or waves. That comes in the World prompts.
+
+1. Apply the files above.
+2. In BUILD.md section 3 add: "W5-L1 Cinder Gate (World 5: The Ashfall Caldera): 60 words, 20 runes, rune share 0.25, locks ar and or. Each word's vowelSound is its pattern (ar or or). Speech checks the ar or or sound as the word's vowel. Stand-in battle on Barnacle Wreck until the World prompts."
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-233: Cinder Gate words (World 5 opens; 60 words, 20 runes, locks ar and or, ar and or speech check), from studio-code/S-233."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The title screen shows a World 5 tab after World 4. It holds one level, Cinder Gate.
+3. Opening Cinder Gate shows the ar and or locks and a word with three choices. It plays on Barnacle Wreck's map for now, and new words use the computer voice for now.
+4. Every other level opens and plays as before.
+5. No sync yet; sync after S-234.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code/S-233 applied to d8e5568 (9 files, 26 edits); s233.test.mts 7 of 7; w5l1_list.py and word_check.py 0 flags; older levels' words unchanged; saved mic tries unchanged; s233_cinder.py 6 of 6 at both sizes.
+
+---
+
 ## S-232: Restart shows the wrong wave banner (one prompt)
 
 Test 110 (Dec 15). Reproduced Mr. Scott's Dec 13 report: after a loss or a win, Play again flashes a FINAL WAVE banner for about 3 seconds, and the new run's waves 1 to 6 get no wave banner. The code is prewritten and tested.

@@ -900,8 +900,18 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Speech:** ar wants /ar/, or wants /or/; saying one for the other is a miss and shows the card. for, or and four sound the same: tap choices never put for against four or or against oar.
 - **Tile sounds:** the ar and or tiles play their r-controlled sound; a final se after or says /s/ (horse, as in house); final ce says /s/ (force) and final ge says /j/ (large, charge, forge).
 - **Spanish:** ar against or carries the short a and short o contrast (farm and form both in the pool). Swap sets sh/ch and b/v.
-- **One new rule card,** "ar and or".
+- **Two rule cards,** one per pattern (stage 2 change: one lock, one card). ar: "When r comes after a, the two letters make one sound: ar, like in car. You do not hear short a." or: the same with o and corn. Key words car and corn.
 - **Orders:** 48 cards, 5 a battle; scout reports start at W5-L2. Intel cards have no audio from World 5 (teacher read-aloud still works) and are written to the grade level, meaning first.
+
+**Stage 2 additions (Dec 15, with the Words batch, `studio-code/S-233`):**
+- **Each word's checked vowel is its pattern.** Before, an ar or or word could pass on the whole-word score alone. Now "for" said for "far" is a miss, and so is "fur". Only ar and or words use this path; saved mic tries from older levels score the same as before (1,551 of 1,551).
+- **Tap choices:** the near choice swaps ar and or (farm, form); the far choice uses ur or another known pattern. Six of the word plan's seven swap sets are used.
+- **Classroom-safe choices:** chart no longer has "shart" as a choice (it uses chort and churt). No choice is dork, fart, fark, furk or harse.
+- **Tile sounds added:** a final ve says /v/ (carve).
+- **for and or** were World 3 heart words. In this level they are pattern words and count toward the or lock.
+- **Voice fit pair:** farm and form.
+- **World name:** "World 5: The Ashfall Caldera" (the Studio's planned name; section 5 says Ashfall for short).
+- **Battle order 35** reads "Short on cash? Read a rune." The draft said gold; the game's money is crystals, and crystals, gems and funds do not pass the word check.
 
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 

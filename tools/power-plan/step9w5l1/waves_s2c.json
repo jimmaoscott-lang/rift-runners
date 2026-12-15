@@ -1,0 +1,565 @@
+{
+ "waves": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "tiderunner",
+     "count": 8,
+     "gap": 0.9,
+     "path": "both"
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "magmaslug",
+     "count": 1,
+     "gap": 1.3,
+     "path": 0,
+     "delay": 8.2
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "tiderunner",
+     "count": 6,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 2,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "gullswarm",
+     "count": 9,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "ashimp",
+     "count": 4,
+     "gap": 0.5,
+     "path": 1,
+     "delay": 12.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 4,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "ashimp",
+     "count": 3,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tiderunner",
+     "count": 6,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "gullswarm",
+     "count": 6,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "ashimp",
+     "count": 3,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 12.8
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 5,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "ashimp",
+     "count": 4,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tiderunner",
+     "count": 8,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 4,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "gullswarm",
+     "count": 9,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "ashimp",
+     "count": 4,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 12.8
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 6,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "ashimp",
+     "count": 5,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tiderunner",
+     "count": 9,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 5,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "gullswarm",
+     "count": 9,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "ashimp",
+     "count": 5,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 12.8
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 7,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "ashimp",
+     "count": 6,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tiderunner",
+     "count": 10,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 6,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "gullswarm",
+     "count": 12,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "ashimp",
+     "count": 6,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 12.8
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 8,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "ashimp",
+     "count": 7,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tiderunner",
+     "count": 12,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 6,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "gullswarm",
+     "count": 12,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "ashimp",
+     "count": 7,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 12.8
+    }
+   ]
+  }
+ ],
+ "balance": {
+  "easy": 0.08,
+  "normal": 0.21,
+  "hard": 0.24,
+  "expert": 0.26
+ },
+ "wavesEasy": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "tiderunner",
+     "count": 8,
+     "gap": 0.9,
+     "path": "both"
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "magmaslug",
+     "count": 1,
+     "gap": 1.3,
+     "path": 0,
+     "delay": 8.2
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "tiderunner",
+     "count": 6,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 2,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "gullswarm",
+     "count": 5,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "ashimp",
+     "count": 2,
+     "gap": 0.5,
+     "path": 1,
+     "delay": 12.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 4,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "ashimp",
+     "count": 3,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tiderunner",
+     "count": 6,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "gullswarm",
+     "count": 3,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 5,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "ashimp",
+     "count": 4,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tiderunner",
+     "count": 8,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 4,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "gullswarm",
+     "count": 5,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 6,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "ashimp",
+     "count": 5,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tiderunner",
+     "count": 9,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 5,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "gullswarm",
+     "count": 5,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 7,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "ashimp",
+     "count": 6,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tiderunner",
+     "count": 10,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 6,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "gullswarm",
+     "count": 6,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "magmaslug",
+     "count": 8,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "ashimp",
+     "count": 7,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tiderunner",
+     "count": 12,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "barnaclebrute",
+     "count": 6,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "gullswarm",
+     "count": 6,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 8.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index 4cb3d3e..2ddcc5f 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -192,9 +192,9 @@ export function reachRatio(r: number | undefined): number {
+ // S-144: towers built after the Power Plan locked (Dec 9) keep their planned place and planned numbers in the
+ // Power Plan, so the tower order and every Power Plan number stay as locked. The Flak Cannon is the first,
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+-// Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198).
++// Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo'
+ );
+ 
+ /**
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index b585343..55262f7 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -12,6 +12,7 @@ import {
+   DIFFICULTIES,
+   DifficultyId,
+   FORGE_CONFIG,
++  CRYO_RULES,
+   FROSTFANG_RULES,
+   HARPOON_RULES,
+   HEALER_RULES,
+@@ -372,6 +373,8 @@ interface ProjectileRuntime {
+   foam?: number;
+   foamSlow?: number;
+   burnDps?: number;
++  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
++  chill?: number;
+   owner?: DefenderRuntime;
+ }
+ 
+@@ -795,6 +798,8 @@ class HeadlessBattleSim {
+   private getWeaponTrackingKind(type: string): 'kills' | 'slowed' | 'held' {
+     const base = this.getDefenderDef(type)?.levels[0];
+     if (!base) return 'kills';
++    // S-235: the Cryo Cannon slows, but it is a damage tower: it counts kills.
++    if (type === 'cryo') return 'kills';
+     if ((base.hold ?? 0) > 0) return 'held';
+     if ((base.slow ?? 0) > 0) return 'slowed';
+     return 'kills';
+@@ -2549,6 +2554,8 @@ class HeadlessBattleSim {
+               dmg: st.dmg || 22,
+               // S-144: an air-only cannon with no splash (Seeker Flak) hits one target, as in the game.
+               splashRadius: (st.splash || (defCfg.airOnly ? 0 : 2.3)) * RANGE_UNIT_PX,
++              // S-235: a frost shell (the Cryo Cannon) also slows, as in the game.
++              chill: defCfg.damageType === 'frost' ? st.slow : undefined,
+             });
+           }
+         }
+@@ -3024,6 +3031,13 @@ class HeadlessBattleSim {
+             if (!cr.alive) continue;
+             if (within(cr.x - p.tx, cr.y - p.ty, p.splashRadius)) {
+               this.damageCreature(cr, p.dmg, { damageType: 'fire' });
++              // S-235: the Cryo Cannon's slow (ground creatures only; CRYO_RULES).
++              if (p.chill && cr.alive && !this.isCreatureFlying(cr) && !cr.cfg.frostproof) {
++                const resist = cr.cfg.slowResist || 0;
++                const mult = 1 - p.chill * (1 - resist);
++                if (mult < cr.slowMult) cr.slowMult = mult;
++                cr.slowTimer = Math.max(cr.slowTimer, CRYO_RULES.slowSeconds * (1 - resist * 0.5));
++              }
+             }
+           }
+         } else if (p.kind === 'acid') {
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index ded0f87..3d0b266 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -74,12 +74,13 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   mortar: 'b',
+   fog: 'b',
+   net: 'a',
++  cryo: 'b',
+ };
+ 
+ // S-163: the Harpoon Gun joins both lists.
+ const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon'];
+ // S-169: the Laser Turret joins the damage list. S-183: the Tide Mortar too.
+-const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'mortar', 'archer'];
++const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'mortar', 'cryo', 'archer'];
+ 
+ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   wisp: [],
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index 29fb6b9..010a309 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -1070,7 +1070,7 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index e89cdd8..3f52cfb 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1333,6 +1333,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-235 (Claude, Dec 15). New lines for the Spanish teacher review.
++  cryo: {
++    nameEs: 'Cañón Criogénico',
++    descEs: 'Lanza escarcha que hiere y frena a una bestia de tierra. La escarcha no deja que una babosa se cure.',
++    spec: {
++      a: {
++        nameEs: 'Congelación Profunda',
++        descEs: 'Encierra a una bestia en hielo por un momento.',
++      },
++      b: {
++        nameEs: 'Lanza de Hielo',
++        descEs: 'Un gran disparo de escarcha que golpea fuerte en un solo punto.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 992c10d..e8d20e1 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -131,7 +131,8 @@ export type DefenderType =
+   | 'laser'
+   | 'mortar'
+   | 'fog'
+-  | 'net';
++  | 'net'
++  | 'cryo';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -1707,8 +1708,53 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-235: Cryo Cannon (World 5 Level 1). Ground only. Lobs a frost shell: every ground creature in the blast takes
++  // frost damage (a creature with slow resist takes less) and is slowed by `slow` for CRYO_RULES.slowSeconds. The
++  // planned numbers (Power Plan, locked Dec 9). Deep Freeze opens in World 6 (SPEC_OPENS_IN); its ice lock
++  // (freezeEvery, freezeTime) is built then. The Balance Lab fights it as an Ember Cannon (behavior 'ember') with
++  // frost damage and the same slow. Do not change without Claude.
++  cryo: {
++    id: 'cryo',
++    name: 'Cryo Cannon',
++    shortName: 'Cryo',
++    desc: 'Shoots frost that hurts and slows a ground beast. Frost stops a slug from healing.',
++    kind: 'tower',
++    cost: 150,
++    up: [100, 150],
++    groundOnly: true,
++    behavior: 'ember',
++    damageType: 'frost',
++    levels: [
++      { dmg: 40.6, range: 9.5, rate: 0.6, splash: 2.4, slow: 0.5 },
++      { dmg: 58.4, range: 9.5, rate: 0.6, splash: 2.4, slow: 0.5 },
++      { dmg: 81.2, range: 9.5, rate: 0.6, splash: 2.4, slow: 0.5 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Deep Freeze',
++        desc: 'Locks a beast in ice for a moment.',
++        cost: 215,
++        stats: { dmg: 87.5, range: 10.0, rate: 0.6, splash: 3.0, slow: 0.5, freezeEvery: 5, freezeTime: 1.2 },
++      },
++      b: {
++        id: 'b',
++        name: 'Ice Lance',
++        desc: 'A big frost shot that hits one spot hard.',
++        cost: 215,
++        stats: { dmg: 148.3, range: 10.5, rate: 0.55, splash: 1.4, slow: 0.5 },
++      },
++    },
++  },
+ };
+ 
++// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
++// slow resist is slowed less and for a shorter time (the Frost Totem's rule); a frostproof creature is never slowed.
++// The game engine and the Balance Lab both read this. Do not change without Claude.
++export const CRYO_RULES = {
++  slowSeconds: 1.0,
++} as const;
++
+ // S-198 (Claude, W4-L4 brief): zap does nothing to a creature with electricResist 1 (the Jelly Drifter). A Tesla
+ // never aims at it and its chain never jumps to it; it picks other creatures. The game engine and the Balance Lab both
+ // follow this. Do not change without Claude.
+@@ -1789,6 +1835,7 @@ export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+   harpoon: 'World 5',
+   laser: 'World 5',
+   mortar: 'World 5',
++  cryo: 'World 6',
+ };
+ 
+ export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+@@ -1816,6 +1863,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'mortar',
+   'fog',
+   'net',
++  'cryo',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index dca20e9..d2d2bc3 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -13,6 +13,7 @@ import {
+   HeroPowerId,
+   LevelConfig,
+   specOpensLabel,
++  CRYO_RULES,
+   FROSTFANG_RULES,
+   LEVIATHAN_RULES,
+   HARPOON_RULES,
+@@ -243,7 +244,9 @@ interface CreatureRuntime {
+ }
+ 
+ interface ProjectileRuntime {
+-  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar';
++  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo';
++  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
++  chill?: number;
+   sourceDef?: DefenderRuntime;
+   sx: number;
+   sy: number;
+@@ -3578,6 +3581,50 @@ export class BattleEngine {
+             sound.sfx('cannonFire', 70);
+           }
+         }
++      } else if (def.type === 'cryo') {
++        // S-235 Cryo Cannon: ground only. Lobs a frost shell; every ground creature within the splash where it lands
++        // takes frost damage and is slowed. The timing matches the Balance Lab (an Ember Cannon shot).
++        def.cd -= dt * rateBoost;
++        if (def.cd <= 0) {
++          const rangePx = (st.range || 9.5) * this.RANGE_UNIT_PX;
++          const inRange = this.sortTargetsByPriority(
++            this.creatures.filter(
++              (cr) =>
++                cr.alive &&
++                !this.isFlying(cr) &&
++                this.canTarget(cr) &&
++                Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++            ),
++            def.targetMode
++          );
++          const target = inRange[0] || null;
++          if (target) {
++            def.cd = 1 / (st.rate || 0.6);
++            def.recoil = 0.8;
++            def.facingLeft = target.x < def.pad.x;
++            this.projectiles.push({
++              kind: 'cryo',
++              sourceDef: def,
++              sx: def.pad.x,
++              sy: def.pad.y - 58,
++              x: def.pad.x,
++              y: def.pad.y - 58,
++              tx: target.x,
++              ty: target.y - 16,
++              target,
++              progress: 0,
++              duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
++              // S-235 look: AI Studio may restyle (the arc and the shell color)
++              arcHeight: 82,
++              dmg: st.dmg || 40.6,
++              splashRadius: (st.splash || 2.4) * this.RANGE_UNIT_PX,
++              chill: st.slow || 0,
++              color: def.spec === 'b' ? '#e0f2fe' : '#7dd3fc',
++            });
++            this.spawnBurst(def.pad.x, def.pad.y - 58, '#bae6fd', 6);
++            sound.sfx('cannonFire', 55);
++          }
++        }
+       } else if (def.type === 'flak') {
+         // S-144 Flak Cannon: aims at flying creatures only. Splash (base and Storm Flak) hurts fliers only.
+         // Seeker Flak has no splash: one heavy shell at one flier.
+@@ -4663,7 +4710,7 @@ export class BattleEngine {
+       const p = this.projectiles[i];
+       if (p.target.alive) {
+         p.tx = p.target.x;
+-        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' ? 14 : p.kind === 'flak' ? 34 : 22);
++        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' || p.kind === 'cryo' ? 14 : p.kind === 'flak' ? 34 : 22);
+       }
+       p.progress += dt / p.duration;
+       if (p.progress >= 1) {
+@@ -4783,6 +4830,36 @@ export class BattleEngine {
+             }
+           }
+           sound.sfx('explosion', 60);
++        } else if (p.kind === 'cryo') {
++          // S-235: the frost shell lands. Ground creatures within the splash take frost damage and are slowed
++          // (CRYO_RULES); fliers take nothing.
++          const r = p.splashRadius || 0;
++          // S-235 look: AI Studio may restyle (a pale blue frost ring and ice specks)
++          this.rings.push({
++            x: p.tx,
++            y: p.ty,
++            r0: 10,
++            r1: r * 1.05,
++            color: '#7dd3fc',
++            lineWidth: 6,
++            age: 0,
++            life: 0.45,
++            fillAlpha: 0.22,
++          });
++          if (!this.isCalmMotion()) this.spawnBurst(p.tx, p.ty, '#e0f2fe', 10);
++          for (const cr of this.creatures) {
++            if (!cr.alive || this.isFlying(cr)) continue;
++            if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
++              this.damageCreature(cr, p.dmg, { damageType: 'frost', source: 'cryo', sourceDef: p.sourceDef });
++              if (p.chill && cr.alive && !CREATURES[cr.type].frostproof) {
++                const resist = CREATURES[cr.type].slowResist || 0;
++                const mult = 1 - p.chill * (1 - resist);
++                if (mult < cr.slowMult) cr.slowMult = mult;
++                cr.slowTimer = Math.max(cr.slowTimer, CRYO_RULES.slowSeconds * (1 - resist * 0.5));
++              }
++            }
++          }
++          sound.sfx('explosion', 40);
+         } else if (p.kind === 'flame') {
+           // S-152: the fire lands. Ground creatures within the splash take fire damage; fliers take none.
+           const r = p.splashRadius || 0;
+@@ -5699,7 +5776,7 @@ export class BattleEngine {
+             ? 104
+             : this.buildSel === 'tesla'
+             ? 108
+-            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar'
++            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo'
+             ? 104
+             : this.buildSel === 'frost' || this.buildSel === 'net'
+             ? 102
+@@ -6145,7 +6222,7 @@ export class BattleEngine {
+         ? 104
+         : def.type === 'tesla'
+         ? 108
+-        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar'
++        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo'
+         ? 104
+         : def.type === 'frost' || def.type === 'net'
+         ? 102
+@@ -6912,6 +6989,21 @@ export class BattleEngine {
+         continue;
+       }
+ 
++      if (p.kind === 'cryo') {
++        // S-235 look: AI Studio may restyle (a pale blue round frost shell)
++        ctx.save();
++        ctx.translate(p.x, p.y);
++        ctx.fillStyle = p.color;
++        ctx.strokeStyle = '#0369a1';
++        ctx.lineWidth = 2.5;
++        ctx.beginPath();
++        ctx.arc(0, 0, 8, 0, Math.PI * 2);
++        ctx.fill();
++        ctx.stroke();
++        ctx.restore();
++        continue;
++      }
++
+       if (p.kind === 'mortar') {
+         // S-183 look: AI Studio may restyle (a dark round shell)
+         ctx.save();
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index c047bc6..7c2dd95 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -20,6 +20,7 @@ export type SpriteKey =
+   | 'mortar'
+   | 'fog'
+   | 'net'
++  | 'cryo'
+   | 'thornback'
+   | 'wisp'
+   | 'bramble'
+@@ -119,6 +120,7 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   mortar: '/src/assets/images/sprite_tide_mortar_1797046500113.jpg',
+   fog: '/src/assets/images/sprite_poison_fog_1797128165989.jpg',
+   net: '/src/assets/images/sprite_net_boat_1797142475609.jpg',
++  cryo: '/src/assets/images/sprite_cryo_cannon_1797305271622.jpg',
+   thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+   wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+   bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',
+diff --git a/src/lib/metrics.ts b/src/lib/metrics.ts
+index 9cfdf3e..17e313e 100644
+--- a/src/lib/metrics.ts
++++ b/src/lib/metrics.ts
+@@ -160,6 +160,8 @@ export interface LevelCombatTracking extends WeaponCounts {
+ export function getDefenderTrackingKind(type: DefenderType): WeaponTrackingKind {
+   const base = DEFENDERS[type]?.levels[0];
+   if (!base) return 'kills';
++  // S-235: the Cryo Cannon slows, but it is a damage tower: it counts kills.
++  if (type === 'cryo') return 'kills';
+   if ((base.hold ?? 0) > 0) return 'held';
+   if ((base.slow ?? 0) > 0) return 'slowed';
+   return 'kills';

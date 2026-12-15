@@ -1,0 +1,104 @@
+EDITS FOR src/balance/sim.ts  (5 edits)
+Written and tested by Claude on Studio commit d8e5568 with S-233 and S-234 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 12) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  DIFFICULTIES,
+  DifficultyId,
+  FORGE_CONFIG,
+  FROSTFANG_RULES,
+  HARPOON_RULES,
+  HEALER_RULES,
+----- REPLACE it with this exact text -----
+  DIFFICULTIES,
+  DifficultyId,
+  FORGE_CONFIG,
+  CRYO_RULES,
+  FROSTFANG_RULES,
+  HARPOON_RULES,
+  HEALER_RULES,
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 372; inside: interface ProjectileRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  foam?: number;
+  foamSlow?: number;
+  burnDps?: number;
+  owner?: DefenderRuntime;
+}
+
+----- REPLACE it with this exact text -----
+  foam?: number;
+  foamSlow?: number;
+  burnDps?: number;
+  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+  chill?: number;
+  owner?: DefenderRuntime;
+}
+
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 795; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private getWeaponTrackingKind(type: string): 'kills' | 'slowed' | 'held' {
+    const base = this.getDefenderDef(type)?.levels[0];
+    if (!base) return 'kills';
+    if ((base.hold ?? 0) > 0) return 'held';
+    if ((base.slow ?? 0) > 0) return 'slowed';
+    return 'kills';
+----- REPLACE it with this exact text -----
+  private getWeaponTrackingKind(type: string): 'kills' | 'slowed' | 'held' {
+    const base = this.getDefenderDef(type)?.levels[0];
+    if (!base) return 'kills';
+    // S-235: the Cryo Cannon slows, but it is a damage tower: it counts kills.
+    if (type === 'cryo') return 'kills';
+    if ((base.hold ?? 0) > 0) return 'held';
+    if ((base.slow ?? 0) > 0) return 'slowed';
+    return 'kills';
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 2549; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              dmg: st.dmg || 22,
+              // S-144: an air-only cannon with no splash (Seeker Flak) hits one target, as in the game.
+              splashRadius: (st.splash || (defCfg.airOnly ? 0 : 2.3)) * RANGE_UNIT_PX,
+            });
+          }
+        }
+----- REPLACE it with this exact text -----
+              dmg: st.dmg || 22,
+              // S-144: an air-only cannon with no splash (Seeker Flak) hits one target, as in the game.
+              splashRadius: (st.splash || (defCfg.airOnly ? 0 : 2.3)) * RANGE_UNIT_PX,
+              // S-235: a frost shell (the Cryo Cannon) also slows, as in the game.
+              chill: defCfg.damageType === 'frost' ? st.slow : undefined,
+            });
+          }
+        }
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 3024; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            if (!cr.alive) continue;
+            if (within(cr.x - p.tx, cr.y - p.ty, p.splashRadius)) {
+              this.damageCreature(cr, p.dmg, { damageType: 'fire' });
+            }
+          }
+        } else if (p.kind === 'acid') {
+----- REPLACE it with this exact text -----
+            if (!cr.alive) continue;
+            if (within(cr.x - p.tx, cr.y - p.ty, p.splashRadius)) {
+              this.damageCreature(cr, p.dmg, { damageType: 'fire' });
+              // S-235: the Cryo Cannon's slow (ground creatures only; CRYO_RULES).
+              if (p.chill && cr.alive && !this.isCreatureFlying(cr) && !cr.cfg.frostproof) {
+                const resist = cr.cfg.slowResist || 0;
+                const mult = 1 - p.chill * (1 - resist);
+                if (mult < cr.slowMult) cr.slowMult = mult;
+                cr.slowTimer = Math.max(cr.slowTimer, CRYO_RULES.slowSeconds * (1 - resist * 0.5));
+              }
+            }
+          }
+        } else if (p.kind === 'acid') {
+----- END EDIT -----

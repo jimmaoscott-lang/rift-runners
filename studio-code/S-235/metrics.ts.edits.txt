@@ -1,0 +1,24 @@
+EDITS FOR src/lib/metrics.ts  (1 edit)
+Written and tested by Claude on Studio commit d8e5568 with S-233 and S-234 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 160; inside: export function getDefenderTrackingKind(type: DefenderType): WeaponTrackingKind ) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export function getDefenderTrackingKind(type: DefenderType): WeaponTrackingKind {
+  const base = DEFENDERS[type]?.levels[0];
+  if (!base) return 'kills';
+  if ((base.hold ?? 0) > 0) return 'held';
+  if ((base.slow ?? 0) > 0) return 'slowed';
+  return 'kills';
+----- REPLACE it with this exact text -----
+export function getDefenderTrackingKind(type: DefenderType): WeaponTrackingKind {
+  const base = DEFENDERS[type]?.levels[0];
+  if (!base) return 'kills';
+  // S-235: the Cryo Cannon slows, but it is a damage tower: it counts kills.
+  if (type === 'cryo') return 'kills';
+  if ((base.hold ?? 0) > 0) return 'held';
+  if ((base.slow ?? 0) > 0) return 'slowed';
+  return 'kills';
+----- END EDIT -----

@@ -1,0 +1,26 @@
+EDITS FOR src/balance/bot.ts  (1 edit)
+Written and tested by Claude on Studio commit d8e5568 with S-233 to S-236 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 422; inside: function isLegalFreeSpot() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const v = py / MAP_H;
+    if (nearest.dist > 68) return { valid: false, x: wx, y: wy, pathS: nearest.s };
+    if (nearest.s < TRAIL_MIN_PROGRESS) return { valid: false, x: px, y: py, pathS: nearest.s };
+    if (u < 0.36 && v > 0.81) return { valid: false, x: px, y: py, pathS: nearest.s };
+    if (Math.hypot(px - riftPos.x, py - riftPos.y) < 70) return { valid: false, x: px, y: py, pathS: nearest.s };
+    if (Math.hypot(px - campPos.x, py - campPos.y) < 76) return { valid: false, x: px, y: py, pathS: nearest.s };
+----- REPLACE it with this exact text -----
+    const v = py / MAP_H;
+    if (nearest.dist > 68) return { valid: false, x: wx, y: wy, pathS: nearest.s };
+    if (nearest.s < TRAIL_MIN_PROGRESS) return { valid: false, x: px, y: py, pathS: nearest.s };
+    // S-237: no trail defender on a bridge (level.bridgePolys, same rule as the game).
+    if ((level.bridgePolys || []).some((bp) => isInsideNoBuildPoly(px, py, bp.points, 0))) {
+      return { valid: false, x: px, y: py, pathS: nearest.s };
+    }
+    if (u < 0.36 && v > 0.81) return { valid: false, x: px, y: py, pathS: nearest.s };
+    if (Math.hypot(px - riftPos.x, py - riftPos.y) < 70) return { valid: false, x: px, y: py, pathS: nearest.s };
+    if (Math.hypot(px - campPos.x, py - campPos.y) < 76) return { valid: false, x: px, y: py, pathS: nearest.s };
+----- END EDIT -----

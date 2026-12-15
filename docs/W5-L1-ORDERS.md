@@ -37,7 +37,7 @@ Written December 15, 2026 (Claude, Opus), with the W5-L1 brief (`docs/BRIEF-W5-L
 32. The bridge is hot. Do not stand on it.
 33. Let the slug cross. Then hit it with frost.
 34. Do not spend the frost on the imp.
-35. Short on gold? Read a rune.
+35. Short on cash? Read a rune.
 36. A big slug is at the back of the pack.
 37. The sun is red with ash.
 38. Hold this part of the road.

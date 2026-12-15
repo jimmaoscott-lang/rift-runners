@@ -389,7 +389,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L1 brief (stage 1, Opus, Dec 15): docs/BRIEF-W5-L1.md, orders, World 5 art list
   - [x] Mr. Scott answered the three W5-L1 questions (Dec 15: yes to all three)
   - [x] Mr. Scott paints the W5-L1 map (1b); Claude traces it and reruns the numbers (Dec 15: traced, new draft health 0.08, 0.17, 0.24, 0.28; brief section 1b)
-  - [ ] W5-L1 stage 2 prewrite (Sonnet): fix rule 3 on the Tesla in the waves (Ash Imp flocks), reset health with the smart plans, then the three batches
+  - [x] W5-L1 stage 2 prewrite (Dec 15): rule 3 on the Tesla fixed in the waves (11 to 13 points under, was 22); health 0.08, 0.17, 0.26, 0.29 from the smart plans; three batches written and prewritten (S-233 to S-239; brief section 1c)
+  - [ ] W5-L1 stage 3: Mr. Scott runs the Words batch (S-233, then S-234; sync after S-234)
+  - [ ] W5-L1 stage 4: Claude rebuilds the listening page and the learning card page; Mr. Scott listens (Changed only, Copy my list)
+  - [ ] W5-L1 stage 5: Mr. Scott runs the World batch (S-235, S-236, S-237, S-238; sync after S-238)
+  - [ ] W5-L1 stage 6: Claude tests the synced level (Opus, first level of a world): files against studio-code, smart plans and robot floor on the built level, rule 3 on the Tesla (13 under at stage 2), "too strong alone", the placement check page
+  - [ ] W5-L1 stage 7: Fixes and balance batch (S-239 world colors is ready; plus what stage 6 finds)
+  - [ ] W5-L1 cutscene scripts (opening, victory, defeat) in tools/cutscenes/scripts_source.py; S-233 ships caption-only stand-ins
   - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
   - [x] Mr. Scott runs S-227, S-228, S-229 (sync now), S-230 (sync now); Claude tests the batch (Test 109, Studio 022bd2e: 85 of 98 clips, 22 of 22 browser)

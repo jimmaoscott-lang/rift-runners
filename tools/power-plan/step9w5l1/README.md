@@ -29,3 +29,10 @@ Used for `docs/BRIEF-W5-L1.md`. Everything runs on a scratch copy of the Studio 
 - `smartopt.mts PLAN DIFF H OUT`: moves a smart plan's towers to better legal spots on the map. `smart/A_traced.json` is plan A re-placed for the traced map (Expert 0.26, 95% reader).
 - `plan.mts`: `SEEDS=` runs other seeds (the fresh-seed check used 11,22,...,88).
 - `traced1.sh` (draft health), `traced2.sh` (rule 3, Hard 0.24). Raw output in `results/traced/`.
+
+## Stage 2: waves, health and the code that ships (Dec 15)
+
+- The scratch copy now carries the real code (`tools/studio-tests/w5l1/s235_patch.py`, `s236_patch.py`, `s237_patch.py`) in place of `patch_lab.py`. `setup.mts` keeps a built Cryo Cannon and built creatures when it finds them.
+- `mkwaves5.py` wrote the rule 3 tries `waves_s2a.json` to `waves_s2g.json` (a: fewer Ash Imps; b: wider imp gap; c: split flocks; d: a and b; e: a, with Gull Swarms spaced 0.8 (not run); f: a plus fewer Gull Swarms; g: fewer still). **`waves_s2.json` is f with the final health and start crystals; it is what S-238 ships.**
+- `s2r3.sh NAME...`: rule 3 on the Tesla for each try (Hard 0.24). `s2health.sh`: the robot floor at candidate health. `s2final.sh`: every check at the final health (rule 3 for each tower on Hard 0.26, Test Plans, both smart plans).
+- Raw output: `results/s2/` (`*_ctl.out` and `*_notesla.out` are the tries on the Lab before the Cryo slow; `final_*.out` are on the final code). `results_s2_*.log` are run logs.

@@ -1,0 +1,162 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (7 edits)
+Written and tested by Claude on Studio commit d8e5568 with S-233 to S-235 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 7 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 7 (near line 21) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  isHealer,
+  laserCannotHurt,
+  zapCannotHurt,
+  WaveDef,
+} from '../data/level1';
+import { riftSealDue } from '../data/riftSeal';
+----- REPLACE it with this exact text -----
+  isHealer,
+  laserCannotHurt,
+  zapCannotHurt,
+  fireCannotHurt,
+  MAGMA_RULES,
+  WaveDef,
+} from '../data/level1';
+import { riftSealDue } from '../data/riftSeal';
+----- END EDIT -----
+
+===== EDIT 2 of 7 (near line 241; inside: interface CreatureRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  netBarbedTimer?: number;
+  /** S-152B Frostfang Wyrm: torn wing, on the ground for good. */
+  landed?: boolean;
+}
+
+interface ProjectileRuntime {
+----- REPLACE it with this exact text -----
+  netBarbedTimer?: number;
+  /** S-152B Frostfang Wyrm: torn wing, on the ground for good. */
+  landed?: boolean;
+  /** S-236 Magma Slug: seconds left that it cannot heal after a frost hit (it is drawn dark blue-gray). */
+  cooledTimer?: number;
+}
+
+interface ProjectileRuntime {
+----- END EDIT -----
+
+===== EDIT 3 of 7 (near line 2335; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const armorActive = effectiveArmor > 0;
+    const dType = opts?.damageType || 'physical';
+
+    let typeResist = 0;
+    let resistLabel = '';
+    if (dType === 'fire') {
+----- REPLACE it with this exact text -----
+    const armorActive = effectiveArmor > 0;
+    const dType = opts?.damageType || 'physical';
+
+    // S-236: fire does nothing to a fireproof creature: no damage, no burn (fireCannotHurt).
+    if (dType === 'fire' && fireCannotHurt(cfg)) {
+      // S-236 look: AI Studio may restyle (a small gray "no harm" puff and the words NO HARM, at most every 1.6 s)
+      if (cr.resistTextCd <= 0) {
+        cr.resistTextCd = 1.6;
+        this.spawnFloatingText(cr.x, cr.y - 56, 'NO HARM', '#cbd5e1', 0.78);
+        if (!this.isCalmMotion()) this.spawnBurst(cr.x, cr.y - 26, '#94a3b8', 4);
+      }
+      return;
+    }
+
+    let typeResist = 0;
+    let resistLabel = '';
+    if (dType === 'fire') {
+----- END EDIT -----
+
+===== EDIT 4 of 7 (near line 2434; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+    if (opts?.corrode && opts.corrode > 0) {
+      cr.corrodeTimer = Math.max(cr.corrodeTimer, opts.corrode);
+    }
+
+    if (dType === 'fire') {
+----- REPLACE it with this exact text -----
+
+    if (opts?.corrode && opts.corrode > 0) {
+      cr.corrodeTimer = Math.max(cr.corrodeTimer, opts.corrode);
+    }
+
+    // S-236: a frost hit stops a Magma Slug's healing for MAGMA_RULES.coolSeconds.
+    if (dType === 'frost' && cfg.frostStopsRegen) {
+      cr.cooledTimer = Math.max(cr.cooledTimer || 0, MAGMA_RULES.coolSeconds);
+    }
+
+    if (dType === 'fire') {
+----- END EDIT -----
+
+===== EDIT 5 of 7 (near line 3002; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      if (cr.burnTimer > 0) {
+        cr.burnTimer = Math.max(0, cr.burnTimer - dt);
+      }
+      const crCfg = CREATURES[cr.type];
+      if (crCfg.regen && crCfg.regen > 0 && cr.corrodeTimer <= 0 && cr.burnTimer <= 0) {
+        if (cr.hp < cr.maxHp) {
+          cr.hp = Math.min(cr.maxHp, cr.hp + crCfg.regen * cr.maxHp * dt);
+          if (!this.isCalmMotion() && Math.random() < dt * 5.5) {
+----- REPLACE it with this exact text -----
+      if (cr.burnTimer > 0) {
+        cr.burnTimer = Math.max(0, cr.burnTimer - dt);
+      }
+      // S-236: a cooled Magma Slug cannot heal.
+      if ((cr.cooledTimer || 0) > 0) {
+        cr.cooledTimer = Math.max(0, (cr.cooledTimer || 0) - dt);
+      }
+      const crCfg = CREATURES[cr.type];
+      if (crCfg.regen && crCfg.regen > 0 && cr.corrodeTimer <= 0 && cr.burnTimer <= 0 && !((cr.cooledTimer || 0) > 0)) {
+        if (cr.hp < cr.maxHp) {
+          cr.hp = Math.min(cr.maxHp, cr.hp + crCfg.regen * cr.maxHp * dt);
+          if (!this.isCalmMotion() && Math.random() < dt * 5.5) {
+----- END EDIT -----
+
+===== EDIT 6 of 7 (near line 6545; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 72
+        : cr.type === 'bat'
+        ? 66
+        : cr.type === 'cinderimp'
+        ? 64
+        : cr.type === 'frostwitch'
+        ? 90
+        : cr.type === 'icegargoyle'
+----- REPLACE it with this exact text -----
+        ? 72
+        : cr.type === 'bat'
+        ? 66
+        : cr.type === 'cinderimp' || cr.type === 'ashimp'
+        ? 64
+        : cr.type === 'magmaslug'
+        ? 100
+        : cr.type === 'frostwitch'
+        ? 90
+        : cr.type === 'icegargoyle'
+----- END EDIT -----
+
+===== EDIT 7 of 7 (near line 6598; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        tintFilter = 'brightness(1.85) saturate(1.4)';
+      } else if (isFrozen) {
+        tintFilter = 'hue-rotate(155deg) brightness(1.35) saturate(1.5)';
+      } else if (cr.corrodeTimer > 0) {
+        tintFilter = 'sepia(0.35) hue-rotate(65deg) saturate(1.75) brightness(1.08)';
+      } else if (isSlowed && !cfg.frostproof) {
+----- REPLACE it with this exact text -----
+        tintFilter = 'brightness(1.85) saturate(1.4)';
+      } else if (isFrozen) {
+        tintFilter = 'hue-rotate(155deg) brightness(1.35) saturate(1.5)';
+      } else if ((cr.cooledTimer || 0) > 0) {
+        // S-236 look: AI Studio may restyle (Mr. Scott, Dec 15: a frost-hit Magma Slug turns dark blue-gray for the
+        // 2 seconds it cannot heal)
+        tintFilter = 'grayscale(1) sepia(0.4) hue-rotate(175deg) saturate(1.5) brightness(0.62)';
+      } else if (cr.corrodeTimer > 0) {
+        tintFilter = 'sepia(0.35) hue-rotate(65deg) saturate(1.75) brightness(1.08)';
+      } else if (isSlowed && !cfg.frostproof) {
+----- END EDIT -----

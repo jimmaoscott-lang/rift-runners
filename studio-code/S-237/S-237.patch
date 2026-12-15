@@ -1,0 +1,218 @@
+diff --git a/src/balance/bot.ts b/src/balance/bot.ts
+index 9cf0980..418e087 100644
+--- a/src/balance/bot.ts
++++ b/src/balance/bot.ts
+@@ -422,6 +422,10 @@ function isLegalFreeSpot(
+     const v = py / MAP_H;
+     if (nearest.dist > 68) return { valid: false, x: wx, y: wy, pathS: nearest.s };
+     if (nearest.s < TRAIL_MIN_PROGRESS) return { valid: false, x: px, y: py, pathS: nearest.s };
++    // S-237: no trail defender on a bridge (level.bridgePolys, same rule as the game).
++    if ((level.bridgePolys || []).some((bp) => isInsideNoBuildPoly(px, py, bp.points, 0))) {
++      return { valid: false, x: px, y: py, pathS: nearest.s };
++    }
+     if (u < 0.36 && v > 0.81) return { valid: false, x: px, y: py, pathS: nearest.s };
+     if (Math.hypot(px - riftPos.x, py - riftPos.y) < 70) return { valid: false, x: px, y: py, pathS: nearest.s };
+     if (Math.hypot(px - campPos.x, py - campPos.y) < 76) return { valid: false, x: px, y: py, pathS: nearest.s };
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index c9254d7..2b720eb 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -950,6 +950,10 @@ class HeadlessBattleSim {
+       if (nearest.s < TRAIL_MIN_PROGRESS) {
+         return { x: px, y: py, s: nearest.s, valid: false, reason: 'Too close to Rift', kind: 'trail' };
+       }
++      // S-237: no trail defender on a bridge (level.bridgePolys, same rule as the game).
++      if ((this.level.bridgePolys || []).some((bp) => this.isInsideNoBuildPoly(px, py, bp.points, 0))) {
++        return { x: px, y: py, s: nearest.s, valid: false, reason: 'Not on a bridge', kind: 'trail' };
++      }
+       if (u < 0.36 && v > 0.81) {
+         return { x: px, y: py, s: nearest.s, valid: false, reason: 'Keep HUD clear', kind: 'trail' };
+       }
+diff --git a/src/data/buildGround.ts b/src/data/buildGround.ts
+index 5ebbbd6..4e0f37c 100644
+--- a/src/data/buildGround.ts
++++ b/src/data/buildGround.ts
+@@ -2033,8 +2033,100 @@ export const BUILD_GROUND: Record<string, number[][]> = {
+   ],
+ };
+ 
+-// S-233: Cinder Gate (W5-L1) uses Barnacle Wreck's map until its own painting is wired in; it shares Barnacle Wreck's ground.
+-BUILD_GROUND['w5-l1'] = BUILD_GROUND['w4-l4'];
++// S-237: Cinder Gate (W5-L1) tower ground, traced by Claude from its painting (Dec 15; the two roads, the lava pools,
++// the bridges, the gate and the rocks left out). Same format as the maps above. Do not edit by hand.
++BUILD_GROUND['w5-l1'] = [
++    [18, 135],
++    [18, 136],
++    [18, 136],
++    [18, 137],
++    [18, 115, 117, 137],
++    [19, 114, 118, 137],
++    [19, 113, 119, 137],
++    [19, 113, 119, 137],
++    [19, 37, 41, 113, 119, 138],
++    [18, 37, 42, 113, 119, 138],
++    [18, 36, 42, 115, 117, 138],
++    [17, 36, 42, 139],
++    [17, 37, 42, 139],
++    [16, 38, 40, 140],
++    [16, 140],
++    [16, 139],
++    [16, 23, 34, 127],
++    [16, 22, 43, 118],
++    [52, 107],
++    [60, 101],
++    [68, 92],
++    [28, 29, 70, 90, 131, 132],
++    [23, 40, 72, 88, 120, 137],
++    [21, 48, 73, 87, 113, 139],
++    [18, 59, 74, 86, 104, 141],
++    [15, 65, 75, 85, 96, 144],
++    [15, 68, 76, 79, 80, 83, 92, 145],
++    [15, 69, 91, 145],
++    [15, 72, 89, 145],
++    [15, 73, 87, 144],
++    [15, 74, 86, 108, 110, 144],
++    [15, 50, 55, 74, 85, 106, 111, 144],
++    [15, 49, 59, 73, 86, 102, 112, 144],
++    [15, 48, 61, 72, 88, 100, 112, 144],
++    [15, 48, 64, 69, 79, 81, 91, 97, 112, 144],
++    [15, 48, 66, 67, 76, 83, 93, 94, 112, 144],
++    [14, 48, 74, 85, 112, 144],
++    [14, 48, 73, 86, 112, 144],
++    [15, 48, 54, 55, 56, 59, 72, 87, 101, 103, 112, 145],
++    [15, 48, 54, 60, 72, 88, 99, 105, 112, 147],
++    [16, 48, 54, 64, 70, 91, 96, 106, 112, 149],
++    [16, 48, 54, 66, 68, 92, 94, 106, 112, 150],
++    [16, 48, 54, 106, 112, 151],
++    [17, 48, 54, 66, 68, 92, 94, 106, 112, 151],
++    [17, 48, 54, 64, 70, 90, 96, 106, 112, 152],
++    [18, 48, 54, 62, 71, 89, 98, 105, 112, 152],
++    [18, 48, 54, 55, 56, 59, 72, 88, 101, 103, 112, 151],
++    [17, 48, 56, 57, 74, 87, 112, 149],
++    [15, 48, 76, 86, 112, 148],
++    [12, 48, 77, 84, 112, 148],
++    [4, 48, 64, 71, 90, 96, 112, 148],
++    [0, 48, 62, 72, 89, 98, 111, 149],
++    [0, 49, 59, 73, 87, 102, 111, 152],
++    [0, 50, 55, 74, 86, 104, 111, 153],
++    [0, 74, 86, 107, 110, 153],
++    [0, 74, 87, 155],
++    [0, 73, 88, 156],
++    [0, 72, 89, 157],
++    [0, 68, 78, 82, 92, 156],
++    [0, 67, 76, 85, 93, 144],
++    [0, 65, 74, 86, 95, 142],
++    [0, 64, 73, 87, 96, 140],
++    [0, 62, 72, 88, 98, 137],
++    [0, 61, 71, 90, 100, 135],
++    [0, 59, 69, 91, 101, 135],
++    [0, 58, 68, 92, 102, 135],
++    [0, 56, 66, 94, 104, 135],
++    [0, 56, 65, 95, 104, 135],
++    [0, 55, 64, 96, 105, 135],
++    [0, 55, 64, 96, 105, 136],
++    [0, 56, 65, 95, 104, 136],
++    [0, 57, 66, 94, 105, 136],
++    [2, 58, 68, 92, 111, 136],
++    [5, 59, 69, 91, 101, 103, 112, 136],
++    [9, 61, 76, 84, 99, 105, 112, 136],
++    [10, 62, 98, 106, 112, 135],
++    [10, 64, 96, 106, 111, 135],
++    [10, 65, 95, 107, 110, 135],
++    [10, 66, 94, 135],
++    [11, 68, 74, 86, 92, 135],
++    [11, 134],
++    [11, 134],
++    [11, 134],
++    [11, 134],
++    [12, 134],
++    [12, 134],
++    [12, 133],
++    [12, 133],
++    [12, 133],
++    [13, 132],
++  ];
+ 
+ // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+ export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index d5777f7..9545955 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -354,6 +354,9 @@ export interface LevelConfig {
+   // S-205: deep water (points as fractions of the map, like noBuildPolys). Only a waterOnly tower (the Net Boat) can be built
+   // here, and no other tower can. Do not list the same shape in noBuildPolys.
+   waterPolys?: Array<{ points: [number, number][]; label?: string }>;
++  // S-237: bridges (points as fractions of the map, like noBuildPolys). No trail defender (Spike Pit, Stone Golem,
++  // Gravity Snare, Poison Fog) can be placed on the road inside one (Mr. Scott, Dec 12). Creatures walk across as usual.
++  bridgePolys?: Array<{ points: [number, number][]; label?: string }>;
+   backdropImage: string;
+   pathUv: [number, number][];
+   riverUv: [number, number][];
+@@ -8891,8 +8894,31 @@ export const W5_LEVEL1: LevelConfig = {
+   realWords: W5_L1_REAL_WORDS,
+   runes: W5_L1_RUNES,
+   cutscenes: W5_L1_CUTSCENES,
+-  // Stand-in battle (S-233): Barnacle Wreck's map (spread above), towers, waves, health and start crystals, until the
+-  // World sitting gives Cinder Gate its own. Each stand-in is on its own line below.
++  // S-237: Cinder Gate's own map, traced by Claude from the painting (1600 x 900; docs/BRIEF-W5-L1.md section 1b in the
++  // director's repo). Two roads: road A from the west rift, road B from the east rift. They cross on the bridges over the
++  // two lava pools and meet at the Anchor. Lava: no tower (noBuildPolys). Bridges: no trail defender (bridgePolys).
++  // Do not move a point without Claude: health is set on these roads.
++  backdropImage: '/src/assets/images/map_w5_l1_cinder_gate_1797305116088.jpg',
++  pathUv: [[0.04, 0.3], [0.085, 0.24], [0.1802, 0.2135], [0.2199, 0.2118], [0.3891, 0.2442], [0.4262, 0.2662], [0.5638, 0.4118], [0.5998, 0.4177], [0.6612, 0.3773], [0.68, 0.4006], [0.68, 0.5454], [0.6613, 0.5683], [0.6017, 0.5277], [0.566, 0.5338], [0.429, 0.6852], [0.3982, 0.7187], [0.3798, 0.7383], [0.3765, 0.7755], [0.3905, 0.8055], [0.4207, 0.8344], [0.5, 0.86]],
++  extraPathsUv: [[[0.96, 0.3], [0.915, 0.24], [0.8198, 0.2135], [0.7801, 0.2123], [0.6159, 0.2477], [0.5784, 0.269], [0.4316, 0.411], [0.3952, 0.4156], [0.3388, 0.3784], [0.3203, 0.4016], [0.3217, 0.5464], [0.3405, 0.5684], [0.4015, 0.5236], [0.4368, 0.5292], [0.5662, 0.6768], [0.5983, 0.7134], [0.6187, 0.7366], [0.6235, 0.7762], [0.6095, 0.8058], [0.5793, 0.8344], [0.5, 0.86]]],
++  riftUv: [0.04, 0.3],
++  extraRiftsUv: [[0.96, 0.3]],
++  campUv: [0.5, 0.86],
++  wardenUv: [0.5, 0.72],
++  riverUv: [],
++  noBuildZones: [],
++  noBuildPolys: [
++    { label: 'Upper lava pool', points: [[0.5, 0.2404], [0.53, 0.2737], [0.57, 0.335], [0.53, 0.4041], [0.5, 0.4348], [0.47, 0.4041], [0.43, 0.335], [0.47, 0.2737]] },
++    { label: 'Lower lava pool', points: [[0.5, 0.5064], [0.53, 0.5371], [0.57, 0.5972], [0.53, 0.6624], [0.5, 0.6931], [0.47, 0.6624], [0.43, 0.5972], [0.47, 0.5371]] },
++  ],
++  bridgePolys: [
++    { label: 'Upper crossing bridges', points: [[0.4464, 0.2711], [0.5536, 0.2711], [0.5536, 0.4118], [0.4464, 0.4118]] },
++    { label: 'Lower crossing bridges', points: [[0.4464, 0.5115], [0.5536, 0.5115], [0.5536, 0.6777], [0.4464, 0.6777]] },
++  ],
++  waterPolys: [],
++  separateRoads: false,
++  // Stand-in battle (S-233): Barnacle Wreck's towers, waves, health and start crystals, until S-238 gives Cinder Gate its
++  // own. Each stand-in is on its own line below.
+   startCrystals: W4_LEVEL4.startCrystals,
+   defenders: [...W4_LEVEL4.defenders],
+   lockedSpecs: W4_LEVEL4.lockedSpecs,
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 422a881..63396af 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -1003,6 +1003,10 @@ export class BattleEngine {
+       if (nearest.s < TRAIL_MIN_PROGRESS) {
+         return { x: px, y: py, s: nearest.s, valid: false, reason: 'Too close to Rift', kind: 'trail' };
+       }
++      // S-237: no trail defender on a bridge (level.bridgePolys, same rule as the Balance Lab).
++      if ((this.level.bridgePolys || []).some((bp) => this.isInsideNoBuildPoly(px, py, bp.points, 0))) {
++        return { x: px, y: py, s: nearest.s, valid: false, reason: 'Not on a bridge', kind: 'trail' };
++      }
+       if (u < 0.36 && v > 0.81) {
+         return { x: px, y: py, s: nearest.s, valid: false, reason: 'Keep HUD clear', kind: 'trail' };
+       }
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index f682778..360a72b 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -97,12 +97,9 @@ export const MAP_URLS: Record<LevelId, string> = {
+   'w4-l3': '/src/assets/images/map_w4_l3_siren_reef_1797046380961.jpg',
+   'w4-l4': '/src/assets/images/map_w4_l4_barnacle_wreck_1797127991217.jpg',
+   'w4-l5': '/src/assets/images/map_w4_l5_leviathan_deep_1797142359921.jpg',
+-  'w5-l1': '', // S-233: set just below this list
++  'w5-l1': '/src/assets/images/map_w5_l1_cinder_gate_1797305116088.jpg', // S-237: Cinder Gate's own painting
+ };
+ 
+-// S-233: stand-in until the World sitting wires the Cinder Gate painting: the level shows Barnacle Wreck's map.
+-MAP_URLS['w5-l1'] = MAP_URLS['w4-l4'];
+-
+ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   archer: '/src/assets/images/sprite_archer_tower_1795459978495.jpg',
+   spike: '/src/assets/images/sprite_spike_pit_1795459979609.jpg',

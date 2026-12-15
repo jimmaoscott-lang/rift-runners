@@ -9,8 +9,9 @@ Written December 15, 2026 (Claude, Opus). Stage 1 of `docs/LEVEL-WORKFLOW.md`, t
 | World gate | Power Plan numbers locked (yes). World 5 word plan checked: 0 flags over 2,442 words. World 5 art list written today (`docs/ART-LIST-W5.md`) |
 | Words, runes, clips | Pool in `docs/WORD-PLAN.md` (W5-L1 Cinder Gate): 60 real words, 20 runes, 7 Spanish swap sets, 0 flags. Locks ar, or |
 | Map | **Painted (Studio d8e5568) and traced Dec 15 (stage 1b, section 1b below).** Follows the sketch. Traced map: `tools/power-plan/step9w5l1/map_traced.json`; picture `docs/W5-L1-map-traced.jpg` |
-| Tower and creatures | Cryo Cannon (planned numbers), Magma Slug and Ash Imp (planned numbers, two new rules) |
-| Waves and balance | Draft below. Smart plans set the health; the robot is the floor alarm |
+| Tower and creatures | Cryo Cannon (planned numbers), Magma Slug and Ash Imp (planned numbers, two new rules). Prewritten and tested (stage 2): `studio-code/S-235`, `S-236` |
+| Waves and balance | **Stage 2 done (section 1c below): new waves, rule 3 passes, health Easy 0.08, Normal 0.17, Hard 0.26, Expert 0.29.** Prewritten: `studio-code/S-237`, `S-238` |
+| Prompts | Three batches in `docs/STUDIO-PROMPTS.md`: Words S-233, S-234; World S-235 to S-238; Fixes and balance S-239 plus what stage 6 finds |
 | Battle orders | 48 written, 0 flags (`docs/W5-L1-ORDERS.md`) |
 | Art | All four banked Dec 14 (Studio d8e5568) and checked: map, Cryo Cannon, Magma Slug, Ash Imp (`docs/ART-LIST-W5.md`) |
 
@@ -57,6 +58,45 @@ A gate in the side of a volcano. The Rift Anchor stands in an obsidian arch at t
 **Test plans at the draft health:** Golem trap still 0 of 8 on Hard and Expert. "Too strong alone" unchanged: Tesla alone 8 / 8, Harpoon alone 7 / 8, Twin Laser alone 8 / 8 on Hard (stage 6 watch, as before).
 
 **Rule 3 fails on the Tesla (open, for stage 2).** Hard 0.24, 8 seeds: plans without the Tesla win 18% against 40% with it, 22 points under (limit 15; the sketch was 11 under). Every other tower passes (Archer 40, Cryo 42, Harpoon 39, Mortar 42, Flamethrower 49, Golem 44). The lost games leak Ash Imps and Gull Swarms: the Tesla's chain is the robot's main answer to flocks. Moving the Warden into the eye changes nothing (41 and 20). **Claude's call for stage 2:** fix it in the waves (smaller Ash Imp flocks on Hard and Expert, or more space between flock groups), then reset health with the smart plans. Do not weaken the Tesla.
+
+## 1c. Stage 2: rule 3 fixed in the waves, health reset (Dec 15, Claude)
+
+Everything here ran on the traced map with the code that ships (`studio-code/S-235` to `S-238`), 8 rolls. Raw output: `tools/power-plan/step9w5l1/results/s2/`.
+
+**Rule 3 on the Tesla.** The draft waves failed: on Hard the robot's winning plans fell from 40% to 18% without the Tesla Spire, because nothing else stops big flocks of fliers. The Tesla was left alone. The flocks were cut instead.
+
+| Waves tried (Hard 0.24) | With Tesla | Without | Gap |
+|---|---|---|---|
+| Draft (Ash Imps 4, 6, 8, 10, 12, 14; Gull Swarms 9, 6, 9, 9, 12, 12) | 40 | 18 | 22, fail |
+| Ash Imps 4, 5, 6, 7, 8, 10 | 47 | 29 | 18, fail |
+| Imps spread out (gap 0.9) | 40 | 14 | 26, fail |
+| Flocks split in two | 40 | 16 | 24, fail |
+| **Ash Imps 4, 5, 6, 7, 8, 10 and Gull Swarms 6, 4, 6, 6, 8, 8 (chosen)** | 52 | 41 | 11, pass |
+| Ash Imps 3, 4, 5, 6, 7, 8 and those Gull Swarms | 53 | 48 | 5, pass |
+
+The chosen waves keep more of the new creature than the last row. Easy: Ash Imps 2, 3, 3, 4, 4, 5 and Gull Swarms 3, 3, 3, 3, 4, 4. Everything else is the draft (file `waves_s2.json`). Brutes are now what leaks most.
+
+**One Lab gap closed.** The Lab had never applied the Cryo Cannon's 50% slow. The Power Plan gave the slow and no length. Claude's call: **1 second** (a shot every 1.67 s, so a creature is slowed a little over half the time). The Lab and the game now both do it, and the numbers below include it. The tower card counts kills.
+
+**Final health (smart plans; the robot is a floor alarm only).**
+
+| | Health | Smart plan, 8 rolls | Robot winning plans (floor) |
+|---|---|---|---|
+| Easy | 0.08 | careless plan 8 of 8, Anchor 20 | 96% (random plans 93%) |
+| Normal | 0.17 | careless plan 5 of 8, Anchor 7 (6 of 8 at 0.15, 3 of 8 at 0.18) | 78% |
+| Hard | 0.26 | best plan 8 of 8, Anchor 20; careless plan 0 of 8 | 47% (band 40 to 50; 52% at 0.24) |
+| Expert | 0.29 | best plan, 95% reader: 8 of 8, Anchor 14 on the report rolls and on eight fresh rolls; 7 of 8 at 0.30; 4 to 6 of 8 at 0.31 | 19% |
+
+**Rule 3 at Hard 0.26 (control 47%).** Without the Tesla 34 (13 under, the closest; passes). Without the Cryo Cannon 43, Harpoon 44, Laser 47, Mortar 47, Archer 48, Golem 49, Flamethrower 54 (flame is useless against most of this level, so plans without it do better). If stage 6 finds the Tesla gap at 15 or more on the synced build, the next step is Hard 0.25 or one fewer Ash Imp in Waves 6 and 7.
+
+**Test plans at the final health** (`results/s2/final_tp.out`). The Golem trap, Frost ambush and Kill box plans win Easy and Normal and lose Hard 0 of 8, as at stage 1b. Three watches for stage 6, none new:
+- "Too strong alone": Tesla, Harpoon and Laser alone each win Hard 8 of 8 (W4-L5 raised and closed the same alarm).
+- Build only (many towers, no upgrades) wins Normal 8 of 8 and Hard 6 of 8. Mr. Scott decided on Dec 1 that this style should stop working from World 2; it has been a watch since W3-L6.
+- The Lab's "Strong and weak pairs" plan (cheapest and dearest tower in pairs) now wins Expert 8 of 8 with 71% of the Anchor, the same as smart plan A. It lost at stage 1b; the Cryo slow and the smaller flocks help it. Expert 0.29 follows the standard (best plan 8 of 8, half the Anchor or more); if Mr. Scott finds Expert easy, 0.30 is the tested step up (7 of 8).
+
+**Older levels.** Saved plans for W4-L4 and W4-L5 replay with the same results on the new code (0 of 16 moved).
+
+**Still Mr. Scott's to judge (stage 8):** Normal. The careless plan wins 5 of 8 with little Anchor left; if Normal feels hard in play, 0.15 is the tested step down.
 
 ## 2. How the openings come in
 
@@ -173,7 +213,7 @@ Set by the smart plans (section 9); the robot's winning plans are the floor alar
 2. W5-L1-B Cryo Cannon. 3. W5-L1-C Magma Slug. 4. W5-L1-D Ash Imp (must look different from the red Cinder Imp).
 5. Effects in code: frost hits, a cooled Magma Slug (question 3), "no harm" puff when fire hits a fireproof creature.
 
-## 12. Prompts (stage 2 writes them; three AI Studio sittings)
+## 12. Prompts (written at stage 2, Dec 15: S-233 to S-239 in `docs/STUDIO-PROMPTS.md`)
 
 1. **Words:** the pool, runes, swap sets, orders, the r-controlled tile sounds (prewritten), the ar and or rule card, clips. Sync.
 2. **World:** map (painted, traced; Sync now), lava pools and the bridge rule, Cryo Cannon, Magma Slug, Ash Imp, fireproof and frost rules, Easy wave list, Intel and Spanish, Lab changes (prewritten). Draft waves and health. Sync.

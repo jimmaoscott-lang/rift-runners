@@ -1,0 +1,41 @@
+EDITS FOR src/components/QuickVoiceCheckModal.tsx  (1 edit)
+Written and tested by Claude on Studio commit d8e5568 (the Dec 15 art bank sync). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 493; inside: const VOICE_CHECK_PROFILES: Record<string, VoiceCheckProfile> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    contrastPattern: 'ee',
+    tip: 'Here ea says short e. Open your mouth a little: e, like in head.',
+    swapHint: 'Say the short e, so head does not turn into heed.',
+  },
+};
+
+----- REPLACE it with this exact text -----
+    contrastPattern: 'ee',
+    tip: 'Here ea says short e. Open your mouth a little: e, like in head.',
+    swapHint: 'Say the short e, so head does not turn into heed.',
+  },
+  // S-233: ar and or.
+  ar: {
+    label: 'Vowel with r (ar)',
+    soundTile: 'ar',
+    anchor: 'farm',
+    contrast: 'form',
+    contrastPattern: 'or',
+    tip: 'Open your mouth wide, then pull your tongue back for the r: ar, like in car.',
+    swapHint: 'Keep your mouth open wide, so farm does not turn into form.',
+  },
+  or: {
+    label: 'Vowel with r (or)',
+    soundTile: 'or',
+    anchor: 'form',
+    contrast: 'farm',
+    contrastPattern: 'ar',
+    tip: 'Round your lips, then pull your tongue back for the r: or, like in corn.',
+    swapHint: 'Keep your lips round, so form does not turn into farm.',
+  },
+};
+
+----- END EDIT -----

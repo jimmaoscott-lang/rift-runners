@@ -1,0 +1,125 @@
+EDITS FOR src/data/level1.ts  (4 edits)
+Written and tested by Claude on Studio commit d8e5568 with S-233 to S-235 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 198; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'jellydrifter'
+  | 'eelstrike'
+  | 'piratewraith'
+  | 'leviathan';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'jellydrifter'
+  | 'eelstrike'
+  | 'piratewraith'
+  | 'leviathan'
+  | 'magmaslug'
+  | 'ashimp';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 217; inside: export interface CreatureDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  slowResist?: number;
+  gravityResist?: number;
+  armor?: number;
+  fireResist?: number;
+  // S-198: 1 = zap does nothing (the Jelly Drifter), so a Tesla never aims or chains to it (zapCannotHurt).
+  electricResist?: number;
+  // S-204: the Eel Strike leaps a Stone Golem (never held) and a Spike Pit (no damage). It does not leap a Poison Fog or a Gravity Snare.
+----- REPLACE it with this exact text -----
+  slowResist?: number;
+  gravityResist?: number;
+  armor?: number;
+  // S-236: 1 = fireproof. Fire does nothing at all (no damage, no burn); see fireCannotHurt.
+  fireResist?: number;
+  // S-236: a frost hit stops this creature's healing for MAGMA_RULES.coolSeconds (the Magma Slug).
+  frostStopsRegen?: boolean;
+  // S-198: 1 = zap does nothing (the Jelly Drifter), so a Tesla never aims or chains to it (zapCannotHurt).
+  electricResist?: number;
+  // S-204: the Eel Strike leaps a Stone Golem (never held) and a Spike Pit (no damage). It does not leap a Poison Fog or a Gravity Snare.
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 1762; inside: export function zapCannotHurt(c: { electricResist?: number } | undefined): boole) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  return (c?.electricResist || 0) >= 1;
+}
+
+// S-163 (Claude, W4-L1 brief, Mr. Scott Dec 10): the Harpoon Gun's pin. A Harpoon hit holds a flier (never a boss) in
+// place for pinSeconds; the same creature can be pinned again pinCooldown seconds after the pin starts. The game
+// engine and the Balance Lab both read these. Do not change without Claude.
+----- REPLACE it with this exact text -----
+  return (c?.electricResist || 0) >= 1;
+}
+
+// S-236 (Claude, W5-L1 brief; Mr. Scott, Dec 15): fireproof. Fire does nothing to a creature with fireResist 1 (the
+// Magma Slug and the Ash Imp): no damage and no burn, so fire never stops its healing. Fire towers still shoot at it
+// (a student sees the shot do nothing and learns to pick another tower). The game engine and the Balance Lab both
+// follow this. Do not change without Claude.
+export function fireCannotHurt(c: { fireResist?: number } | undefined): boolean {
+  return (c?.fireResist || 0) >= 1;
+}
+
+// S-236 (Claude, W5-L1 brief): a frost hit (the Cryo Cannon, a Blizzard Totem) stops a Magma Slug's healing for
+// coolSeconds, the way acid stops every healer. The game engine and the Balance Lab both read this.
+export const MAGMA_RULES = {
+  coolSeconds: 2,
+} as const;
+
+// S-163 (Claude, W4-L1 brief, Mr. Scott Dec 10): the Harpoon Gun's pin. A Harpoon hit holds a flier (never a boss) in
+// place for pinSeconds; the same creature can be pinned again pinCooldown seconds after the pin starts. The game
+// engine and the Balance Lab both read these. Do not change without Claude.
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 2300; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    slowResist: 0.6,
+    gravityResist: 0.95,
+    noHold: true,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    slowResist: 0.6,
+    gravityResist: 0.95,
+    noHold: true,
+  },
+  // S-236: World 5 Level 1 creatures, the planned numbers (Power Plan, locked Dec 9). Do not change without Claude.
+  // Both are fireproof (fireResist 1: fire does nothing, fireCannotHurt). The Magma Slug heals 5% of its health a
+  // second; acid, the Poison Fog or a frost hit stop the healing (frost for MAGMA_RULES.coolSeconds).
+  // The Ash Imp flies and comes in flocks.
+  magmaslug: {
+    id: 'magmaslug',
+    name: 'Magma Slug',
+    hp: 380,
+    speed: 0.8,
+    anchor: 3,
+    shards: 9,
+    hit: 18,
+    size: 1.2,
+    fireResist: 1,
+    regen: 0.05,
+    frostStopsRegen: true,
+  },
+  ashimp: {
+    id: 'ashimp',
+    name: 'Ash Imp',
+    hp: 70,
+    speed: 2.7,
+    anchor: 1,
+    shards: 2,
+    hit: 10,
+    size: 1.0,
+    flying: true,
+    fireResist: 1,
+  },
+};
+
+----- END EDIT -----

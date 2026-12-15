@@ -1,0 +1,28 @@
+EDITS FOR src/game/sprites.ts  (1 edit)
+Written and tested by Claude on Studio commit d8e5568 (the Dec 15 art bank sync). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 94; inside: export const MAP_URLS: Record<LevelId, string> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w4-l3': '/src/assets/images/map_w4_l3_siren_reef_1797046380961.jpg',
+  'w4-l4': '/src/assets/images/map_w4_l4_barnacle_wreck_1797127991217.jpg',
+  'w4-l5': '/src/assets/images/map_w4_l5_leviathan_deep_1797142359921.jpg',
+};
+
+export const SPRITE_URLS: Record<SpriteKey, string> = {
+  archer: '/src/assets/images/sprite_archer_tower_1795459978495.jpg',
+----- REPLACE it with this exact text -----
+  'w4-l3': '/src/assets/images/map_w4_l3_siren_reef_1797046380961.jpg',
+  'w4-l4': '/src/assets/images/map_w4_l4_barnacle_wreck_1797127991217.jpg',
+  'w4-l5': '/src/assets/images/map_w4_l5_leviathan_deep_1797142359921.jpg',
+  'w5-l1': '', // S-233: set just below this list
+};
+
+// S-233: stand-in until the World sitting wires the Cinder Gate painting: the level shows Barnacle Wreck's map.
+MAP_URLS['w5-l1'] = MAP_URLS['w4-l4'];
+
+export const SPRITE_URLS: Record<SpriteKey, string> = {
+  archer: '/src/assets/images/sprite_archer_tower_1795459978495.jpg',
+----- END EDIT -----

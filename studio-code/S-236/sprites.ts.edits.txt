@@ -1,0 +1,43 @@
+EDITS FOR src/game/sprites.ts  (2 edits)
+Written and tested by Claude on Studio commit d8e5568 with S-233 to S-235 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 55; inside: export type SpriteKey =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'eelstrike'
+  | 'piratewraith'
+  | 'leviathan'
+  | 'warden';
+
+export interface SpriteAsset {
+----- REPLACE it with this exact text -----
+  | 'eelstrike'
+  | 'piratewraith'
+  | 'leviathan'
+  | 'magmaslug'
+  | 'ashimp'
+  | 'warden';
+
+export interface SpriteAsset {
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 155; inside: export const SPRITE_URLS: Record<SpriteKey, string> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  eelstrike: '/src/assets/images/sprite_eel_strike_1797142577956.jpg',
+  piratewraith: '/src/assets/images/sprite_pirate_wraith_1797142666980.jpg',
+  leviathan: '/src/assets/images/sprite_leviathan_boss_1797142791869.jpg',
+  warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+};
+
+----- REPLACE it with this exact text -----
+  eelstrike: '/src/assets/images/sprite_eel_strike_1797142577956.jpg',
+  piratewraith: '/src/assets/images/sprite_pirate_wraith_1797142666980.jpg',
+  leviathan: '/src/assets/images/sprite_leviathan_boss_1797142791869.jpg',
+  magmaslug: '/src/assets/images/sprite_magma_slug_1797305456277.jpg',
+  ashimp: '/src/assets/images/sprite_ash_imp_1797305663455.jpg',
+  warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+};
+
+----- END EDIT -----

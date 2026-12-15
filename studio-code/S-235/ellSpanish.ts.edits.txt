@@ -1,0 +1,37 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit d8e5568 with S-233 and S-234 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1333; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-235 (Claude, Dec 15). New lines for the Spanish teacher review.
+  cryo: {
+    nameEs: 'Cañón Criogénico',
+    descEs: 'Lanza escarcha que hiere y frena a una bestia de tierra. La escarcha no deja que una babosa se cure.',
+    spec: {
+      a: {
+        nameEs: 'Congelación Profunda',
+        descEs: 'Encierra a una bestia en hielo por un momento.',
+      },
+      b: {
+        nameEs: 'Lanza de Hielo',
+        descEs: 'Un gran disparo de escarcha que golpea fuerte en un solo punto.',
+      },
+    },
+  },
+};
+
+export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+----- END EDIT -----

@@ -1,0 +1,7 @@
+results/s2/final_r3_archer.out:{"levelId":"w5-l1","diff":"hard","h":0.26,"seeds":8,"win":48,"rnd":10,"best":[100,98],"winBySeed":[51,52,39,52,50,50,41,48]}
+results/s2/final_r3_cryo.out:{"levelId":"w5-l1","diff":"hard","h":0.26,"seeds":8,"win":43,"rnd":7,"best":[100,98],"winBySeed":[49,44,37,47,46,51,27,44]}
+results/s2/final_r3_flame.out:{"levelId":"w5-l1","diff":"hard","h":0.26,"seeds":8,"win":54,"rnd":19,"best":[100,99],"winBySeed":[58,55,48,58,53,57,53,51]}
+results/s2/final_r3_golem.out:{"levelId":"w5-l1","diff":"hard","h":0.26,"seeds":8,"win":49,"rnd":11,"best":[100,99],"winBySeed":[56,49,42,49,49,52,45,46]}
+results/s2/final_r3_harpoon.out:{"levelId":"w5-l1","diff":"hard","h":0.26,"seeds":8,"win":44,"rnd":7,"best":[100,98],"winBySeed":[51,41,38,49,44,47,42,44]}
+results/s2/final_r3_laser.out:{"levelId":"w5-l1","diff":"hard","h":0.26,"seeds":8,"win":47,"rnd":9,"best":[100,99],"winBySeed":[54,46,44,51,49,46,41,43]}
+results/s2/final_r3_mortar.out:{"levelId":"w5-l1","diff":"hard","h":0.26,"seeds":8,"win":47,"rnd":9,"best":[100,99],"winBySeed":[52,48,43,49,38,51,45,47]}

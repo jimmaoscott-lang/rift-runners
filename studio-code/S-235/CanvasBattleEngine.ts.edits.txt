@@ -1,0 +1,241 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (8 edits)
+Written and tested by Claude on Studio commit d8e5568 with S-233 and S-234 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 8 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 8 (near line 13) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  HeroPowerId,
+  LevelConfig,
+  specOpensLabel,
+  FROSTFANG_RULES,
+  LEVIATHAN_RULES,
+  HARPOON_RULES,
+----- REPLACE it with this exact text -----
+  HeroPowerId,
+  LevelConfig,
+  specOpensLabel,
+  CRYO_RULES,
+  FROSTFANG_RULES,
+  LEVIATHAN_RULES,
+  HARPOON_RULES,
+----- END EDIT -----
+
+===== EDIT 2 of 8 (near line 243; inside: interface CreatureRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+}
+
+interface ProjectileRuntime {
+  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar';
+  sourceDef?: DefenderRuntime;
+  sx: number;
+  sy: number;
+----- REPLACE it with this exact text -----
+}
+
+interface ProjectileRuntime {
+  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo';
+  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+  chill?: number;
+  sourceDef?: DefenderRuntime;
+  sx: number;
+  sy: number;
+----- END EDIT -----
+
+===== EDIT 3 of 8 (near line 3578; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            sound.sfx('cannonFire', 70);
+          }
+        }
+      } else if (def.type === 'flak') {
+        // S-144 Flak Cannon: aims at flying creatures only. Splash (base and Storm Flak) hurts fliers only.
+        // Seeker Flak has no splash: one heavy shell at one flier.
+----- REPLACE it with this exact text -----
+            sound.sfx('cannonFire', 70);
+          }
+        }
+      } else if (def.type === 'cryo') {
+        // S-235 Cryo Cannon: ground only. Lobs a frost shell; every ground creature within the splash where it lands
+        // takes frost damage and is slowed. The timing matches the Balance Lab (an Ember Cannon shot).
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 9.5) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+                !this.isFlying(cr) &&
+                this.canTarget(cr) &&
+                Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+            ),
+            def.targetMode
+          );
+          const target = inRange[0] || null;
+          if (target) {
+            def.cd = 1 / (st.rate || 0.6);
+            def.recoil = 0.8;
+            def.facingLeft = target.x < def.pad.x;
+            this.projectiles.push({
+              kind: 'cryo',
+              sourceDef: def,
+              sx: def.pad.x,
+              sy: def.pad.y - 58,
+              x: def.pad.x,
+              y: def.pad.y - 58,
+              tx: target.x,
+              ty: target.y - 16,
+              target,
+              progress: 0,
+              duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
+              // S-235 look: AI Studio may restyle (the arc and the shell color)
+              arcHeight: 82,
+              dmg: st.dmg || 40.6,
+              splashRadius: (st.splash || 2.4) * this.RANGE_UNIT_PX,
+              chill: st.slow || 0,
+              color: def.spec === 'b' ? '#e0f2fe' : '#7dd3fc',
+            });
+            this.spawnBurst(def.pad.x, def.pad.y - 58, '#bae6fd', 6);
+            sound.sfx('cannonFire', 55);
+          }
+        }
+      } else if (def.type === 'flak') {
+        // S-144 Flak Cannon: aims at flying creatures only. Splash (base and Storm Flak) hurts fliers only.
+        // Seeker Flak has no splash: one heavy shell at one flier.
+----- END EDIT -----
+
+===== EDIT 4 of 8 (near line 4663; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      const p = this.projectiles[i];
+      if (p.target.alive) {
+        p.tx = p.target.x;
+        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' ? 14 : p.kind === 'flak' ? 34 : 22);
+      }
+      p.progress += dt / p.duration;
+      if (p.progress >= 1) {
+----- REPLACE it with this exact text -----
+      const p = this.projectiles[i];
+      if (p.target.alive) {
+        p.tx = p.target.x;
+        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' || p.kind === 'cryo' ? 14 : p.kind === 'flak' ? 34 : 22);
+      }
+      p.progress += dt / p.duration;
+      if (p.progress >= 1) {
+----- END EDIT -----
+
+===== EDIT 5 of 8 (near line 4783; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            }
+          }
+          sound.sfx('explosion', 60);
+        } else if (p.kind === 'flame') {
+          // S-152: the fire lands. Ground creatures within the splash take fire damage; fliers take none.
+          const r = p.splashRadius || 0;
+----- REPLACE it with this exact text -----
+            }
+          }
+          sound.sfx('explosion', 60);
+        } else if (p.kind === 'cryo') {
+          // S-235: the frost shell lands. Ground creatures within the splash take frost damage and are slowed
+          // (CRYO_RULES); fliers take nothing.
+          const r = p.splashRadius || 0;
+          // S-235 look: AI Studio may restyle (a pale blue frost ring and ice specks)
+          this.rings.push({
+            x: p.tx,
+            y: p.ty,
+            r0: 10,
+            r1: r * 1.05,
+            color: '#7dd3fc',
+            lineWidth: 6,
+            age: 0,
+            life: 0.45,
+            fillAlpha: 0.22,
+          });
+          if (!this.isCalmMotion()) this.spawnBurst(p.tx, p.ty, '#e0f2fe', 10);
+          for (const cr of this.creatures) {
+            if (!cr.alive || this.isFlying(cr)) continue;
+            if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
+              this.damageCreature(cr, p.dmg, { damageType: 'frost', source: 'cryo', sourceDef: p.sourceDef });
+              if (p.chill && cr.alive && !CREATURES[cr.type].frostproof) {
+                const resist = CREATURES[cr.type].slowResist || 0;
+                const mult = 1 - p.chill * (1 - resist);
+                if (mult < cr.slowMult) cr.slowMult = mult;
+                cr.slowTimer = Math.max(cr.slowTimer, CRYO_RULES.slowSeconds * (1 - resist * 0.5));
+              }
+            }
+          }
+          sound.sfx('explosion', 40);
+        } else if (p.kind === 'flame') {
+          // S-152: the fire lands. Ground creatures within the splash take fire damage; fliers take none.
+          const r = p.splashRadius || 0;
+----- END EDIT -----
+
+===== EDIT 6 of 8 (near line 5699; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 104
+            : this.buildSel === 'tesla'
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar'
+            ? 104
+            : this.buildSel === 'frost' || this.buildSel === 'net'
+            ? 102
+----- REPLACE it with this exact text -----
+            ? 104
+            : this.buildSel === 'tesla'
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo'
+            ? 104
+            : this.buildSel === 'frost' || this.buildSel === 'net'
+            ? 102
+----- END EDIT -----
+
+===== EDIT 7 of 8 (near line 6145; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 104
+        : def.type === 'tesla'
+        ? 108
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar'
+        ? 104
+        : def.type === 'frost' || def.type === 'net'
+        ? 102
+----- REPLACE it with this exact text -----
+        ? 104
+        : def.type === 'tesla'
+        ? 108
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo'
+        ? 104
+        : def.type === 'frost' || def.type === 'net'
+        ? 102
+----- END EDIT -----
+
+===== EDIT 8 of 8 (near line 6909; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          }
+          ctx.restore();
+        }
+        continue;
+      }
+
+----- REPLACE it with this exact text -----
+          }
+          ctx.restore();
+        }
+        continue;
+      }
+
+      if (p.kind === 'cryo') {
+        // S-235 look: AI Studio may restyle (a pale blue round frost shell)
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = '#0369a1';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+        continue;
+      }
+
+----- END EDIT -----

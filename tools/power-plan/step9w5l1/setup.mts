@@ -13,9 +13,12 @@ export async function apply(root: string, wavesFile?: string) {
   const PL: any = await import(`${root}/src/balance/planned/plannedLevels.ts`);
   const cryo = JSON.parse(JSON.stringify(PD.PLANNED_DEFENDERS.cryo)); delete cryo.reward; delete cryo.first; delete cryo.problem;
   if (process.env.CRYO_JSON) Object.assign(cryo, JSON.parse(process.env.CRYO_JSON));
-  L.DEFENDERS.cryo = cryo;
-  for (const c of ['magmaslug', 'ashimp']) { const x = JSON.parse(JSON.stringify(PC.PLANNED_CREATURES[c])); delete x.first; L.CREATURES[c] = x; }
-  L.CREATURES.magmaslug.frostStopsRegen = true;
+  // Stage 2 (Dec 15): once the scratch copy has the built Cryo Cannon and creatures (S-235, S-236), keep them.
+  if (!L.DEFENDERS.cryo || process.env.CRYO_JSON) L.DEFENDERS.cryo = { ...cryo, ...(L.DEFENDERS.cryo || {}), ...(process.env.CRYO_JSON ? JSON.parse(process.env.CRYO_JSON) : {}) };
+  if (!L.CREATURES.magmaslug) {
+    for (const c of ['magmaslug', 'ashimp']) { const x = JSON.parse(JSON.stringify(PC.PLANNED_CREATURES[c])); delete x.first; L.CREATURES[c] = x; }
+    L.CREATURES.magmaslug.frostStopsRegen = true;
+  }
   if (process.env.SLUG_JSON) Object.assign(L.CREATURES.magmaslug, JSON.parse(process.env.SLUG_JSON));
   if (process.env.IMP_JSON) Object.assign(L.CREATURES.ashimp, JSON.parse(process.env.IMP_JSON));
   const P = PL.PLANNED_LEVELS['w5-l1'];

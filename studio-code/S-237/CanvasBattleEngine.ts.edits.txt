@@ -1,0 +1,26 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (1 edit)
+Written and tested by Claude on Studio commit d8e5568 with S-233 to S-236 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1002; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      }
+      if (nearest.s < TRAIL_MIN_PROGRESS) {
+        return { x: px, y: py, s: nearest.s, valid: false, reason: 'Too close to Rift', kind: 'trail' };
+      }
+      if (u < 0.36 && v > 0.81) {
+        return { x: px, y: py, s: nearest.s, valid: false, reason: 'Keep HUD clear', kind: 'trail' };
+----- REPLACE it with this exact text -----
+      }
+      if (nearest.s < TRAIL_MIN_PROGRESS) {
+        return { x: px, y: py, s: nearest.s, valid: false, reason: 'Too close to Rift', kind: 'trail' };
+      }
+      // S-237: no trail defender on a bridge (level.bridgePolys, same rule as the Balance Lab).
+      if ((this.level.bridgePolys || []).some((bp) => this.isInsideNoBuildPoly(px, py, bp.points, 0))) {
+        return { x: px, y: py, s: nearest.s, valid: false, reason: 'Not on a bridge', kind: 'trail' };
+      }
+      if (u < 0.36 && v > 0.81) {
+        return { x: px, y: py, s: nearest.s, valid: false, reason: 'Keep HUD clear', kind: 'trail' };
+----- END EDIT -----

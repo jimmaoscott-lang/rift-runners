@@ -1,0 +1,31 @@
+EDITS FOR src/lib/audio.ts  (1 edit)
+Written and tested by Claude on Studio commit d8e5568 (the Dec 15 art bank sync). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 151; inside: export function tileSoundKey() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  }
+  if (pat === 'ea_short') {
+    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || 'e';
+    return normalizeTileSound(rawTile);
+  }
+
+----- REPLACE it with this exact text -----
+  }
+  if (pat === 'ea_short') {
+    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || 'e';
+    return normalizeTileSound(rawTile);
+  }
+
+  // S-233: ar and or. The ar or or tile plays its own sound (snd:ar, snd:or). A final se says s (horse), a final ve
+  // says v (carve). A final ce (force) and ge (large, charge, forge) play their own clips, which say s and j.
+  if (pat === 'ar' || pat === 'or') {
+    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || pat;
+    if (rawTile === 'se' && idx === tiles.length - 1) return 's';
+    if (rawTile === 've' && idx === tiles.length - 1) return 'v';
+    return normalizeTileSound(rawTile);
+  }
+
+----- END EDIT -----

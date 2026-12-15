@@ -1,0 +1,125 @@
+EDITS FOR src/data/level1.ts  (4 edits)
+Written and tested by Claude on Studio commit d8e5568 with S-233 and S-234 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 131; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'laser'
+  | 'mortar'
+  | 'fog'
+  | 'net';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'laser'
+  | 'mortar'
+  | 'fog'
+  | 'net'
+  | 'cryo';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 1707; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-198 (Claude, W4-L4 brief): zap does nothing to a creature with electricResist 1 (the Jelly Drifter). A Tesla
+// never aims at it and its chain never jumps to it; it picks other creatures. The game engine and the Balance Lab both
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-235: Cryo Cannon (World 5 Level 1). Ground only. Lobs a frost shell: every ground creature in the blast takes
+  // frost damage (a creature with slow resist takes less) and is slowed by `slow` for CRYO_RULES.slowSeconds. The
+  // planned numbers (Power Plan, locked Dec 9). Deep Freeze opens in World 6 (SPEC_OPENS_IN); its ice lock
+  // (freezeEvery, freezeTime) is built then. The Balance Lab fights it as an Ember Cannon (behavior 'ember') with
+  // frost damage and the same slow. Do not change without Claude.
+  cryo: {
+    id: 'cryo',
+    name: 'Cryo Cannon',
+    shortName: 'Cryo',
+    desc: 'Shoots frost that hurts and slows a ground beast. Frost stops a slug from healing.',
+    kind: 'tower',
+    cost: 150,
+    up: [100, 150],
+    groundOnly: true,
+    behavior: 'ember',
+    damageType: 'frost',
+    levels: [
+      { dmg: 40.6, range: 9.5, rate: 0.6, splash: 2.4, slow: 0.5 },
+      { dmg: 58.4, range: 9.5, rate: 0.6, splash: 2.4, slow: 0.5 },
+      { dmg: 81.2, range: 9.5, rate: 0.6, splash: 2.4, slow: 0.5 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Deep Freeze',
+        desc: 'Locks a beast in ice for a moment.',
+        cost: 215,
+        stats: { dmg: 87.5, range: 10.0, rate: 0.6, splash: 3.0, slow: 0.5, freezeEvery: 5, freezeTime: 1.2 },
+      },
+      b: {
+        id: 'b',
+        name: 'Ice Lance',
+        desc: 'A big frost shot that hits one spot hard.',
+        cost: 215,
+        stats: { dmg: 148.3, range: 10.5, rate: 0.55, splash: 1.4, slow: 0.5 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+// slow resist is slowed less and for a shorter time (the Frost Totem's rule); a frostproof creature is never slowed.
+// The game engine and the Balance Lab both read this. Do not change without Claude.
+export const CRYO_RULES = {
+  slowSeconds: 1.0,
+} as const;
+
+// S-198 (Claude, W4-L4 brief): zap does nothing to a creature with electricResist 1 (the Jelly Drifter). A Tesla
+// never aims at it and its chain never jumps to it; it picks other creatures. The game engine and the Balance Lab both
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 1789; inside: export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  harpoon: 'World 5',
+  laser: 'World 5',
+  mortar: 'World 5',
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- REPLACE it with this exact text -----
+  harpoon: 'World 5',
+  laser: 'World 5',
+  mortar: 'World 5',
+  cryo: 'World 6',
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 1816; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'mortar',
+  'fog',
+  'net',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'mortar',
+  'fog',
+  'net',
+  'cryo',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----

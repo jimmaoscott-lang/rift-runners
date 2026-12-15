@@ -2,6 +2,19 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W5-L1 Cinder Gate, stage 2 health on the traced map (December 15, 2026; prompt S-238)
+
+Scratch copy of Studio d8e5568 with S-233 to S-238. Health is set with smart plans (8 rolls; Expert with a 95% reader); the robot is a floor alarm. Raw output: `tools/power-plan/step9w5l1/results/s2/`. Full story: `docs/BRIEF-W5-L1.md` section 1c.
+
+| Cell | Health | Smart plan | Robot winning plans | Random plans |
+|---|---|---|---|---|
+| Easy | 0.08 | careless 8 of 8, Anchor 20 | 96 | 93 |
+| Normal | 0.17 | careless 5 of 8, Anchor 7 | 78 | 66 |
+| Hard | 0.26 | best 8 of 8, Anchor 20; careless 0 of 8 | 47 | 10 |
+| Expert | 0.29 | best 8 of 8, Anchor 14 (7 of 8 at 0.30) | 19 | 1 |
+
+Rule 3, Hard 0.26, winning plans without each tower (control 47): Tesla 34, Cryo Cannon 43, Harpoon 44, Laser 47, Mortar 47, Archer 48, Golem 49, Flamethrower 54. All inside 15 points. Waves: Ash Imps 4, 5, 6, 7, 8, 10 and Gull Swarms 6, 4, 6, 6, 8, 8 (the draft flocks failed rule 3 on the Tesla by 22 points). Alarm kept for stage 6: Tesla, Harpoon and Laser alone each win Hard 8 of 8.
+
 ## World 3 Expert, robot fix plan step 7 first part (December 4, 2026, Opus; prompt S-89)
 
 Robot v2.8, 8 Lab seeds, Lab W / A = best plan on fresh rolls. Full table and calls: docs/balance-sweeps/2026-12-04-step7-w3-expert.md.

@@ -1,0 +1,268 @@
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 55262f7..c9254d7 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -20,6 +20,8 @@ import {
+   getLevelWaves,
+   laserCannotHurt,
+   zapCannotHurt,
++  fireCannotHurt,
++  MAGMA_RULES,
+   HERO_POWER_ORDER,
+   LEVIATHAN_RULES,
+   HERO_POWERS,
+@@ -1937,6 +1939,8 @@ class HeadlessBattleSim {
+ 
+     let typeResist = 0;
+     if (dType === 'fire') {
++      // S-236: fire does nothing to a fireproof creature (no damage, no burn), as in the game.
++      if (fireCannotHurt(cfg)) return;
+       typeResist = cfg.fireResist || 0;
+     } else if (dType === 'electric') {
+       typeResist = cfg.electricResist || 0;
+@@ -1993,6 +1997,11 @@ class HeadlessBattleSim {
+       cr.corrodeTimer = Math.max(cr.corrodeTimer, opts.corrode);
+     }
+ 
++    // S-236: a frost hit stops a Magma Slug's healing (the Lab's corrode timer only ever stops healing).
++    if (dType === 'frost' && cfg.frostStopsRegen) {
++      cr.corrodeTimer = Math.max(cr.corrodeTimer, MAGMA_RULES.coolSeconds);
++    }
++
+     if (dType === 'fire') {
+       // S-152B: any fire hit melts a Frost Ward.
+       cr.frostWard = 0;
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index 3d0b266..5c18b8e 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -117,6 +117,8 @@ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   eelstrike: ['laser', 'rail', 'mortar'],
+   piratewraith: ['lens', 'flak', 'harpoon'],
+   leviathan: [],
++  magmaslug: ['cryo', 'fog', 'acid'],
++  ashimp: ['flak', 'harpoon', 'tesla'],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index 3899d71..bdb95be 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -287,6 +287,22 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esDoes: 'Una bestia marina grande como un barco. Su caparazón es grueso. Si la hieres, llama a las anguilas.',
+     esBeats: 'Sube por el camino del este. Un Golem no puede sujetarla. Golpéala fuerte con fuego y con la Poison Fog.',
+   },
++  // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
++  // New Spanish lines for the Spanish teacher review.
++  magmaslug: {
++    id: 'magmaslug',
++    does: 'A slug of hot rock. Flame can not harm it. It heals fast.',
++    beats: 'Frost or fog will stop the heal.',
++    esDoes: 'Una babosa de roca caliente. Las llamas no le hacen daño. Se cura rápido.',
++    esBeats: 'La escarcha o la niebla detienen la curación.',
++  },
++  ashimp: {
++    id: 'ashimp',
++    does: 'A small imp with wings of ash. It is quick and comes in a flock.',
++    beats: 'Flame can not harm it. Use Flak, a Harpoon or a Tesla.',
++    esDoes: 'Un diablillo pequeño con alas de ceniza. Es rápido y viene en bandada.',
++    esBeats: 'Las llamas no le hacen daño. Usa Flak, un Harpoon o una Tesla.',
++  },
+ };
+ 
+ export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index e8d20e1..d5777f7 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -198,7 +198,9 @@ export type CreatureType =
+   | 'jellydrifter'
+   | 'eelstrike'
+   | 'piratewraith'
+-  | 'leviathan';
++  | 'leviathan'
++  | 'magmaslug'
++  | 'ashimp';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -217,7 +219,10 @@ export interface CreatureDef {
+   slowResist?: number;
+   gravityResist?: number;
+   armor?: number;
++  // S-236: 1 = fireproof. Fire does nothing at all (no damage, no burn); see fireCannotHurt.
+   fireResist?: number;
++  // S-236: a frost hit stops this creature's healing for MAGMA_RULES.coolSeconds (the Magma Slug).
++  frostStopsRegen?: boolean;
+   // S-198: 1 = zap does nothing (the Jelly Drifter), so a Tesla never aims or chains to it (zapCannotHurt).
+   electricResist?: number;
+   // S-204: the Eel Strike leaps a Stone Golem (never held) and a Spike Pit (no damage). It does not leap a Poison Fog or a Gravity Snare.
+@@ -1762,6 +1767,20 @@ export function zapCannotHurt(c: { electricResist?: number } | undefined): boole
+   return (c?.electricResist || 0) >= 1;
+ }
+ 
++// S-236 (Claude, W5-L1 brief; Mr. Scott, Dec 15): fireproof. Fire does nothing to a creature with fireResist 1 (the
++// Magma Slug and the Ash Imp): no damage and no burn, so fire never stops its healing. Fire towers still shoot at it
++// (a student sees the shot do nothing and learns to pick another tower). The game engine and the Balance Lab both
++// follow this. Do not change without Claude.
++export function fireCannotHurt(c: { fireResist?: number } | undefined): boolean {
++  return (c?.fireResist || 0) >= 1;
++}
++
++// S-236 (Claude, W5-L1 brief): a frost hit (the Cryo Cannon, a Blizzard Totem) stops a Magma Slug's healing for
++// coolSeconds, the way acid stops every healer. The game engine and the Balance Lab both read this.
++export const MAGMA_RULES = {
++  coolSeconds: 2,
++} as const;
++
+ // S-163 (Claude, W4-L1 brief, Mr. Scott Dec 10): the Harpoon Gun's pin. A Harpoon hit holds a flier (never a boss) in
+ // place for pinSeconds; the same creature can be pinned again pinCooldown seconds after the pin starts. The game
+ // engine and the Balance Lab both read these. Do not change without Claude.
+@@ -2301,6 +2320,35 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     gravityResist: 0.95,
+     noHold: true,
+   },
++  // S-236: World 5 Level 1 creatures, the planned numbers (Power Plan, locked Dec 9). Do not change without Claude.
++  // Both are fireproof (fireResist 1: fire does nothing, fireCannotHurt). The Magma Slug heals 5% of its health a
++  // second; acid, the Poison Fog or a frost hit stop the healing (frost for MAGMA_RULES.coolSeconds).
++  // The Ash Imp flies and comes in flocks.
++  magmaslug: {
++    id: 'magmaslug',
++    name: 'Magma Slug',
++    hp: 380,
++    speed: 0.8,
++    anchor: 3,
++    shards: 9,
++    hit: 18,
++    size: 1.2,
++    fireResist: 1,
++    regen: 0.05,
++    frostStopsRegen: true,
++  },
++  ashimp: {
++    id: 'ashimp',
++    name: 'Ash Imp',
++    hp: 70,
++    speed: 2.7,
++    anchor: 1,
++    shards: 2,
++    hit: 10,
++    size: 1.0,
++    flying: true,
++    fireResist: 1,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index d2d2bc3..422a881 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -21,6 +21,8 @@ import {
+   isHealer,
+   laserCannotHurt,
+   zapCannotHurt,
++  fireCannotHurt,
++  MAGMA_RULES,
+   WaveDef,
+ } from '../data/level1';
+ import { riftSealDue } from '../data/riftSeal';
+@@ -241,6 +243,8 @@ interface CreatureRuntime {
+   netBarbedTimer?: number;
+   /** S-152B Frostfang Wyrm: torn wing, on the ground for good. */
+   landed?: boolean;
++  /** S-236 Magma Slug: seconds left that it cannot heal after a frost hit (it is drawn dark blue-gray). */
++  cooledTimer?: number;
+ }
+ 
+ interface ProjectileRuntime {
+@@ -2335,6 +2339,17 @@ export class BattleEngine {
+     const armorActive = effectiveArmor > 0;
+     const dType = opts?.damageType || 'physical';
+ 
++    // S-236: fire does nothing to a fireproof creature: no damage, no burn (fireCannotHurt).
++    if (dType === 'fire' && fireCannotHurt(cfg)) {
++      // S-236 look: AI Studio may restyle (a small gray "no harm" puff and the words NO HARM, at most every 1.6 s)
++      if (cr.resistTextCd <= 0) {
++        cr.resistTextCd = 1.6;
++        this.spawnFloatingText(cr.x, cr.y - 56, 'NO HARM', '#cbd5e1', 0.78);
++        if (!this.isCalmMotion()) this.spawnBurst(cr.x, cr.y - 26, '#94a3b8', 4);
++      }
++      return;
++    }
++
+     let typeResist = 0;
+     let resistLabel = '';
+     if (dType === 'fire') {
+@@ -2436,6 +2451,11 @@ export class BattleEngine {
+       cr.corrodeTimer = Math.max(cr.corrodeTimer, opts.corrode);
+     }
+ 
++    // S-236: a frost hit stops a Magma Slug's healing for MAGMA_RULES.coolSeconds.
++    if (dType === 'frost' && cfg.frostStopsRegen) {
++      cr.cooledTimer = Math.max(cr.cooledTimer || 0, MAGMA_RULES.coolSeconds);
++    }
++
+     if (dType === 'fire') {
+       // S-152B: any fire hit melts a Frost Ward (this hit was still cut by it; the next is not).
+       if ((cr.frostWard || 0) > 0) {
+@@ -3002,8 +3022,12 @@ export class BattleEngine {
+       if (cr.burnTimer > 0) {
+         cr.burnTimer = Math.max(0, cr.burnTimer - dt);
+       }
++      // S-236: a cooled Magma Slug cannot heal.
++      if ((cr.cooledTimer || 0) > 0) {
++        cr.cooledTimer = Math.max(0, (cr.cooledTimer || 0) - dt);
++      }
+       const crCfg = CREATURES[cr.type];
+-      if (crCfg.regen && crCfg.regen > 0 && cr.corrodeTimer <= 0 && cr.burnTimer <= 0) {
++      if (crCfg.regen && crCfg.regen > 0 && cr.corrodeTimer <= 0 && cr.burnTimer <= 0 && !((cr.cooledTimer || 0) > 0)) {
+         if (cr.hp < cr.maxHp) {
+           cr.hp = Math.min(cr.maxHp, cr.hp + crCfg.regen * cr.maxHp * dt);
+           if (!this.isCalmMotion() && Math.random() < dt * 5.5) {
+@@ -6545,8 +6569,10 @@ export class BattleEngine {
+         ? 72
+         : cr.type === 'bat'
+         ? 66
+-        : cr.type === 'cinderimp'
++        : cr.type === 'cinderimp' || cr.type === 'ashimp'
+         ? 64
++        : cr.type === 'magmaslug'
++        ? 100
+         : cr.type === 'frostwitch'
+         ? 90
+         : cr.type === 'icegargoyle'
+@@ -6598,6 +6624,10 @@ export class BattleEngine {
+         tintFilter = 'brightness(1.85) saturate(1.4)';
+       } else if (isFrozen) {
+         tintFilter = 'hue-rotate(155deg) brightness(1.35) saturate(1.5)';
++      } else if ((cr.cooledTimer || 0) > 0) {
++        // S-236 look: AI Studio may restyle (Mr. Scott, Dec 15: a frost-hit Magma Slug turns dark blue-gray for the
++        // 2 seconds it cannot heal)
++        tintFilter = 'grayscale(1) sepia(0.4) hue-rotate(175deg) saturate(1.5) brightness(0.62)';
+       } else if (cr.corrodeTimer > 0) {
+         tintFilter = 'sepia(0.35) hue-rotate(65deg) saturate(1.75) brightness(1.08)';
+       } else if (isSlowed && !cfg.frostproof) {
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 7c2dd95..f682778 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -55,6 +55,8 @@ export type SpriteKey =
+   | 'eelstrike'
+   | 'piratewraith'
+   | 'leviathan'
++  | 'magmaslug'
++  | 'ashimp'
+   | 'warden';
+ 
+ export interface SpriteAsset {
+@@ -155,6 +157,8 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   eelstrike: '/src/assets/images/sprite_eel_strike_1797142577956.jpg',
+   piratewraith: '/src/assets/images/sprite_pirate_wraith_1797142666980.jpg',
+   leviathan: '/src/assets/images/sprite_leviathan_boss_1797142791869.jpg',
++  magmaslug: '/src/assets/images/sprite_magma_slug_1797305456277.jpg',
++  ashimp: '/src/assets/images/sprite_ash_imp_1797305663455.jpg',
+   warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+ };
+ 

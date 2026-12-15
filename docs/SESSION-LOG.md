@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: W5-L1 stage 2, rule 3 fixed, health reset, three batches written
+
+- Mr. Scott asked for stage 2: fix rule 3 on the Tesla in the waves, reset health with the smart plans on the traced map, write the three batches.
+- Rule 3: seven wave variants tried on Hard (tools/power-plan/step9w5l1/results/s2/). Chosen: Ash Imps 4, 5, 6, 7, 8, 10 and Gull Swarms 6, 4, 6, 6, 8, 8; Easy half of that. Without the Tesla the robot's winning plans now fall 13 points at the final Hard health (was 22). Every other tower is inside 15 too.
+- Found: the Lab never applied the Cryo Cannon's slow. Claude's call: the slow lasts 1 second; built into the game and the Lab. The card counts kills.
+- Health (smart plans; robot as floor): Easy 0.08, Normal 0.17, Hard 0.26, Expert 0.29. Brief section 1c, docs/BALANCE-RESULTS.md.
+- Prewritten and tested on scratch copies of Studio d8e5568 (never the Studio repo): studio-code/S-233 (words, World 5 opens, ar and or speech check), S-234 (48 orders), S-235 (Cryo Cannon), S-236 (Magma Slug, Ash Imp, fireproof and frost rules), S-237 (map, lava, bridge rule, tower ground), S-238 (waves and health). The whole chain applied to a fresh copy equals the tested copy; lint and build pass; s233 7 of 7, s234 7 of 7, s235_238 9 of 9; browser s235_237_game.py 14 of 14 and s237_238_play.py 22 of 22 at both sizes; golden plans W4-L4 and W4-L5 0 moved. A helper session wrote the Words batch; its work was reviewed here.
+- Reading decisions (DESIGN.md section 22): two rule cards (ar, or); the checked vowel of an ar or or word is its pattern; chart's choices changed for classroom safety; order 35 says cash (it said gold).
+- Prompts: S-233 to S-239 in docs/STUDIO-PROMPTS.md. S-239 (World 5 colors) starts the Fixes and balance batch; stage 6 adds to it.
+- Watches for stage 6: Tesla gap (13), "too strong alone" (Tesla, Harpoon, Laser on Hard), Build only wins Normal and Hard 6 of 8, a Lab set plan wins Expert 8 of 8.
+- Limits: no person has heard a clip or seen the looks; real voices on ar and or are untested (no saved tries hold those sounds); the speech worker is unreachable from here. W5-L1 cutscene scripts are not written (caption-only stand-ins ship in S-233).
+
+---
+
 ## December 15, 2026: W5-L1 stage 1b, map traced and numbers rerun (Opus)
 
 - Mr. Scott synced the Cinder Gate map and the three sprites (Studio d8e5568, art bank, not wired in). All four match their art list entries.

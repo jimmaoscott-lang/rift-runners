@@ -1,0 +1,13 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.29,"acc":0.95,"wins":"8/8","anchorAvg":14.4,"wavesAvg":7,"leaksPerRun":{"barnaclebrute":1.1,"magmaslug":0.4},"dmg":{"cryo":34,"tesla":32,"mortar":16,"harpoon":12,"fog":4,"meteor":2}}
+{"diff":"expert","h":0.3,"acc":0.95,"wins":"7/8","anchorAvg":5.9,"wavesAvg":7,"leaksPerRun":{"barnaclebrute":2.6,"magmaslug":1.3},"dmg":{"cryo":33,"tesla":33,"mortar":16,"harpoon":13,"fog":4,"meteor":1}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.29,"acc":0.95,"wins":"8/8","anchorAvg":14.3,"wavesAvg":7,"leaksPerRun":{"barnaclebrute":1.3,"magmaslug":0.3},"dmg":{"cryo":34,"tesla":33,"mortar":15,"harpoon":12,"fog":4,"meteor":2}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.26,"acc":0.8,"wins":"8/8","anchorAvg":20,"wavesAvg":7,"leaksPerRun":{},"dmg":{"tesla":36,"cryo":32,"mortar":19,"harpoon":10,"meteor":2,"fog":1}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.26,"acc":0.8,"wins":"0/8","anchorAvg":0,"wavesAvg":2.3,"leaksPerRun":{"barnaclebrute":3.6,"ashimp":3.1,"magmaslug":1.3,"gullswarm":0.4},"dmg":{"archer":52,"flame":15,"golem":11,"rail":9,"ember":8,"meteor":2,"cryo":2}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"normal","h":0.17,"acc":0.6,"wins":"5/8","anchorAvg":6.9,"wavesAvg":7.6,"leaksPerRun":{"barnaclebrute":2.5,"magmaslug":1.1,"ashimp":0.3,"gullswarm":0.1},"dmg":{"archer":50,"flame":13,"cryo":9,"ember":8,"rail":8,"tesla":6,"golem":4,"meteor":2}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"easy","h":0.08,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":8,"leaksPerRun":{},"dmg":{"archer":56,"flame":22,"ember":16,"meteor":5,"tesla":1,"golem":0,"rail":0}}

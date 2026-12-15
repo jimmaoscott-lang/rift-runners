@@ -1,0 +1,69 @@
+EDITS FOR src/data/level1.ts  (2 edits)
+Written and tested by Claude on Studio commit d8e5568 with S-233 to S-236 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 354; inside: export interface LevelConfig {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-205: deep water (points as fractions of the map, like noBuildPolys). Only a waterOnly tower (the Net Boat) can be built
+  // here, and no other tower can. Do not list the same shape in noBuildPolys.
+  waterPolys?: Array<{ points: [number, number][]; label?: string }>;
+  backdropImage: string;
+  pathUv: [number, number][];
+  riverUv: [number, number][];
+----- REPLACE it with this exact text -----
+  // S-205: deep water (points as fractions of the map, like noBuildPolys). Only a waterOnly tower (the Net Boat) can be built
+  // here, and no other tower can. Do not list the same shape in noBuildPolys.
+  waterPolys?: Array<{ points: [number, number][]; label?: string }>;
+  // S-237: bridges (points as fractions of the map, like noBuildPolys). No trail defender (Spike Pit, Stone Golem,
+  // Gravity Snare, Poison Fog) can be placed on the road inside one (Mr. Scott, Dec 12). Creatures walk across as usual.
+  bridgePolys?: Array<{ points: [number, number][]; label?: string }>;
+  backdropImage: string;
+  pathUv: [number, number][];
+  riverUv: [number, number][];
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 8891; inside: export const W5_LEVEL1: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  realWords: W5_L1_REAL_WORDS,
+  runes: W5_L1_RUNES,
+  cutscenes: W5_L1_CUTSCENES,
+  // Stand-in battle (S-233): Barnacle Wreck's map (spread above), towers, waves, health and start crystals, until the
+  // World sitting gives Cinder Gate its own. Each stand-in is on its own line below.
+  startCrystals: W4_LEVEL4.startCrystals,
+  defenders: [...W4_LEVEL4.defenders],
+  lockedSpecs: W4_LEVEL4.lockedSpecs,
+----- REPLACE it with this exact text -----
+  realWords: W5_L1_REAL_WORDS,
+  runes: W5_L1_RUNES,
+  cutscenes: W5_L1_CUTSCENES,
+  // S-237: Cinder Gate's own map, traced by Claude from the painting (1600 x 900; docs/BRIEF-W5-L1.md section 1b in the
+  // director's repo). Two roads: road A from the west rift, road B from the east rift. They cross on the bridges over the
+  // two lava pools and meet at the Anchor. Lava: no tower (noBuildPolys). Bridges: no trail defender (bridgePolys).
+  // Do not move a point without Claude: health is set on these roads.
+  backdropImage: '/src/assets/images/map_w5_l1_cinder_gate_1797305116088.jpg',
+  pathUv: [[0.04, 0.3], [0.085, 0.24], [0.1802, 0.2135], [0.2199, 0.2118], [0.3891, 0.2442], [0.4262, 0.2662], [0.5638, 0.4118], [0.5998, 0.4177], [0.6612, 0.3773], [0.68, 0.4006], [0.68, 0.5454], [0.6613, 0.5683], [0.6017, 0.5277], [0.566, 0.5338], [0.429, 0.6852], [0.3982, 0.7187], [0.3798, 0.7383], [0.3765, 0.7755], [0.3905, 0.8055], [0.4207, 0.8344], [0.5, 0.86]],
+  extraPathsUv: [[[0.96, 0.3], [0.915, 0.24], [0.8198, 0.2135], [0.7801, 0.2123], [0.6159, 0.2477], [0.5784, 0.269], [0.4316, 0.411], [0.3952, 0.4156], [0.3388, 0.3784], [0.3203, 0.4016], [0.3217, 0.5464], [0.3405, 0.5684], [0.4015, 0.5236], [0.4368, 0.5292], [0.5662, 0.6768], [0.5983, 0.7134], [0.6187, 0.7366], [0.6235, 0.7762], [0.6095, 0.8058], [0.5793, 0.8344], [0.5, 0.86]]],
+  riftUv: [0.04, 0.3],
+  extraRiftsUv: [[0.96, 0.3]],
+  campUv: [0.5, 0.86],
+  wardenUv: [0.5, 0.72],
+  riverUv: [],
+  noBuildZones: [],
+  noBuildPolys: [
+    { label: 'Upper lava pool', points: [[0.5, 0.2404], [0.53, 0.2737], [0.57, 0.335], [0.53, 0.4041], [0.5, 0.4348], [0.47, 0.4041], [0.43, 0.335], [0.47, 0.2737]] },
+    { label: 'Lower lava pool', points: [[0.5, 0.5064], [0.53, 0.5371], [0.57, 0.5972], [0.53, 0.6624], [0.5, 0.6931], [0.47, 0.6624], [0.43, 0.5972], [0.47, 0.5371]] },
+  ],
+  bridgePolys: [
+    { label: 'Upper crossing bridges', points: [[0.4464, 0.2711], [0.5536, 0.2711], [0.5536, 0.4118], [0.4464, 0.4118]] },
+    { label: 'Lower crossing bridges', points: [[0.4464, 0.5115], [0.5536, 0.5115], [0.5536, 0.6777], [0.4464, 0.6777]] },
+  ],
+  waterPolys: [],
+  separateRoads: false,
+  // Stand-in battle (S-233): Barnacle Wreck's towers, waves, health and start crystals, until S-238 gives Cinder Gate its
+  // own. Each stand-in is on its own line below.
+  startCrystals: W4_LEVEL4.startCrystals,
+  defenders: [...W4_LEVEL4.defenders],
+  lockedSpecs: W4_LEVEL4.lockedSpecs,
+----- END EDIT -----

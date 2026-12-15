@@ -1,0 +1,38 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit d8e5568 with S-233 to S-235 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 287; inside: export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    esDoes: 'Una bestia marina grande como un barco. Su caparazón es grueso. Si la hieres, llama a las anguilas.',
+    esBeats: 'Sube por el camino del este. Un Golem no puede sujetarla. Golpéala fuerte con fuego y con la Poison Fog.',
+  },
+};
+
+export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+----- REPLACE it with this exact text -----
+    esDoes: 'Una bestia marina grande como un barco. Su caparazón es grueso. Si la hieres, llama a las anguilas.',
+    esBeats: 'Sube por el camino del este. Un Golem no puede sujetarla. Golpéala fuerte con fuego y con la Poison Fog.',
+  },
+  // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+  // New Spanish lines for the Spanish teacher review.
+  magmaslug: {
+    id: 'magmaslug',
+    does: 'A slug of hot rock. Flame can not harm it. It heals fast.',
+    beats: 'Frost or fog will stop the heal.',
+    esDoes: 'Una babosa de roca caliente. Las llamas no le hacen daño. Se cura rápido.',
+    esBeats: 'La escarcha o la niebla detienen la curación.',
+  },
+  ashimp: {
+    id: 'ashimp',
+    does: 'A small imp with wings of ash. It is quick and comes in a flock.',
+    beats: 'Flame can not harm it. Use Flak, a Harpoon or a Tesla.',
+    esDoes: 'Un diablillo pequeño con alas de ceniza. Es rápido y viene en bandada.',
+    esBeats: 'Las llamas no le hacen daño. Usa Flak, un Harpoon o una Tesla.',
+  },
+};
+
+export function getCreatureIntel(type: CreatureType): CreatureIntelEntry | null {
+----- END EDIT -----
