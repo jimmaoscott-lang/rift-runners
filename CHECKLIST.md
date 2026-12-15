@@ -401,9 +401,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L1 stage 9 closed (Dec 15, Test 115): golden set saved on Studio a10568b; World 4 map repaint moved 0 golden plans
   - [x] W5-L2 brief (stage 1, Opus, Dec 15): docs/BRIEF-W5-L2.md, orders and scout reports (docs/W5-L2-ORDERS.md), art list Level 2, DESIGN.md 23
   - [x] Mr. Scott answered the three W5-L2 questions (Dec 15): one road; rename to Spark Mite; words only on the scout report
-  - [ ] Mr. Scott paints the W5-L2 map (1b, art W5-L2-A) and syncs; Claude traces it and reruns the numbers (Opus or Sonnet)
+  - [x] Mr. Scott paints the W5-L2 map (1b, art W5-L2-A) and syncs; Claude traces it and reruns the numbers (Dec 15, Opus: brief section 1b; health 0.16, 0.22, 0.34, 0.34)
+  - [ ] W5-L2 stage 2 (Sonnet): prewrite and test the code on the traced map; write the three batches
   - [ ] W5-L2 sprites banked (W5-L2-B to D), any time before the World sitting
-  - [ ] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (quality 80); Mr. Scott gives AI Studio the line directly
+  - [x] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (done on Studio 8364dbc, 135 to 200 KB each)
   - [ ] W5-L1 cutscene scripts (opening, victory, defeat) in tools/cutscenes/scripts_source.py; S-233 ships caption-only stand-ins
   - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)

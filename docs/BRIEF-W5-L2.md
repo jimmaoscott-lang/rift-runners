@@ -8,9 +8,9 @@ Written December 15, 2026 (Claude, Opus). Stage 1 of `docs/LEVEL-WORKFLOW.md`. S
 |---|---|
 | World gate | Done at W5-L1 (Power Plan locked, World 5 word plan checked, art list) |
 | Words, runes | Pool in `docs/WORD-PLAN.md` (W5-L2 Lava Steps): 58 real words, 22 runes, 10 Spanish swap sets. Two runes changed today (virth to pirth, shirp to flirb: both were also swap choices). Checked today: 0 flags. Locks er, ir, ur |
-| Map | Sketch only (section 1). Next: Mr. Scott paints it (stage 1b, art W5-L2-A), Claude traces it and reruns the numbers |
+| Map | Painted by Mr. Scott and traced (section 1b, Dec 15). Follows the sketch |
 | Tower and creatures | Rocket Launcher, Lava Drake, Cinder Swarm at the locked Power Plan numbers (sections 3 and 4) |
-| Waves and health | Draft on the sketch (sections 5 and 7): Easy 0.18, Normal 0.22, Hard 0.32, Expert 0.30. Rule 3 passes |
+| Waves and health | Draft on the traced map (section 1b): Easy 0.16, Normal 0.22, Hard 0.34, Expert 0.34. Rule 3 passes. Sections 5 and 7 are the sketch drafts |
 | Battle orders | 48 written, 0 flags; keys and choices 0 flags (`tools/battle-orders/w5l2_orders.py`) |
 | Scout reports | New here. Design in DESIGN.md 23; six reports written, 0 flags (`docs/W5-L2-ORDERS.md`) |
 | Art | Four pieces listed: map, Rocket Launcher, Lava Drake, Cinder Swarm (`docs/ART-LIST-W5.md`) |
@@ -25,6 +25,35 @@ One rift, one road. Cinder Gate had two rifts and two roads that crossed; Lava S
 - **Lava pool** inside the bend, centered (0.68, 0.53), 90 px across at 1600 wide.
 - **Coverage score 0.89** (target 0.9 to 1.1; Cinder Gate 0.88). Road 2,272 px. Longest straight 13%. One strong area: **the ledge** between the pool and the cliff road, around (0.75, 0.49), where a tower reaches the fourth step, the turn and the fifth step.
 - **Tries** (`m1.json`, `m2.json`, `mfinal.json`): 64 long zigzags scored 0.40 to 0.66 (roads 4,000 to 6,000 px, far too easy to cover a little of). 112 stair maps: two stair roads meeting in a V scored 0.79 to 0.82 (roads too short); one road that steps down and back scored 0.83 to 0.95. The pool decides the strong spot: inside the turn (0.71, 0.50) it scored 0.80 (too stingy), at (0.66, 0.54) 0.95 (the turn wide open), at **(0.68, 0.53) 0.89** (chosen: a narrow ledge left).
+
+## 1b. Stage 1b: the traced map (Dec 15, Claude, Opus)
+
+**The painting follows the sketch.** Mr. Scott synced it on Studio 8364dbc. Every step, the east turn, the bridge over the lava fall, the pool inside the bend and the shrine arch sit where the sketch put them (within about 10 px). Two changes, both fine: the rift sits lower, at (0.04, 0.30), and the first step is a purple ramp climbing from the rift; and every drop between steps is a short diagonal stair, so the road is 2,255 px (sketch 2,272). The painted pool is wider than tall, which leaves the strong ledge east of it a little bigger.
+
+**What was traced** (`tools/placement/w5l2/`, README there):
+- **Road:** 18 corners measured by hand on zoomed copies of the painting (the pale-stone finder misses the stairs, the bridge and the warm-lit stone), 34 points, no loop (worst turn 112 degrees in 20 px; the limit is 180).
+- **Rift** (0.044, 0.304) at the portal. **Anchor** (0.50, 0.86) in the arch. **Warden** (0.42, 0.80), as sketched.
+- **Lava** (no towers): the lava fall from the top edge to the pool, and the pool with its crust. **Bridge** (no trap): a box around the stone bridge.
+- **Tower ground** (`tools/placement/areas.json` `w5-l2`, rows in `tools/placement/w5l2/buildGround_w5l2.ts`): the volcano floor minus the west crags and portal, the rock faces under the ramp and under step 2, the crag west of the lava fall, the east cliffs, the east and south-east ash with dead trees and rocks, the shrine arch, four rock and tree spots, the lava and the painted road. 965 legal spots on a 20 px grid. Picture: `docs/W5-L2-map-traced.jpg`.
+
+**Health on the traced map (new draft):**
+
+| | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| **New draft** | **0.16** (was 0.18) | **0.22** (same) | **0.34** (was 0.32) | **0.34** (was 0.30) |
+| Smart plan A (re-placed, `smart/A_traced.json`) | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 | 8 / 8, Anchor 18.5 | 8 / 8, Anchor 14.5; fresh seeds 8 / 8, Anchor 15 |
+| Careless plan B (`smart/B_traced.json`) | 8 / 8, Anchor 20 | 7 / 8, Anchor 11; fresh seeds 5 / 8, Anchor 6.5 | 0 / 8 | |
+| Robot: winning plans | 98% | 93% | 46% | 27% |
+| Target (winning plans) | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+
+- **Expert 0.34:** re-placed for the real map, plan A won every game at 0.30 with the full Anchor. At 0.34 it wins 8 of 8 on both seed sets with about 15 Anchor left (the brief's standard); 7 of 8 at 0.35. Its first Rocket sits on the ledge (0.76, 0.52), as the sketch planned. The robot reads 27%, inside its band.
+- **Hard 0.34:** robot 46% (band 40 to 50); plan A wins easily; the careless plan loses every game by Wave 2.
+- **Normal 0.22 stays:** across 16 rolls the careless plan wins 12 with about 9 Anchor left, the same as on the sketch. The robot reads 93%, above its band, as on the sketch and on Cinder Gate.
+- **Easy 0.16:** the brief's watch. At 0.18 the Lab's random plans still won only 33 of 40 (82%); at 0.16 they win 36 of 40 (90%) and the kill box passes (6 of 8).
+
+**Rule 3 on Hard 0.34** (4 Lab seeds, control 46): without the Tesla 40 (6 under), Harpoon 38 (8 under), Rocket 44, Twin Laser 47, Cryo 48, Flak 49. Every tower passes; the limit is 15 under.
+
+**Test Plans** (`results/traced/tp.out`, `tp_e16.out`): Golem trap 0 of 8 on Hard and Expert (the sketch had Hard 2 of 8). Build only wins Easy and Normal and loses Hard. Every Test Plan loses Hard at 0.34, so its two "required tower" alarms (Tesla, Harpoon) are noise; the robot's rule 3 above passes. Watch for stage 2: Normal random plans win 21 of 40 (the robot's own random plans read 76%).
 
 ## 2. How the waves come in
 

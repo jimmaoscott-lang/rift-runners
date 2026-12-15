@@ -96,7 +96,7 @@ Updated December 15, 2026 (W5-L1 closed, W5-L2 brief).
 | W4-L1 to W4-L4 | Closed |
 | W4-L5 The Leviathan Deep (boss) | Closed (Test 102, Studio 34ea773), on the old order. World 4 complete. Its 114 clips still wait for the listening check |
 | W5-L1 Cinder Gate | Closed (Dec 15, Test 115, Studio a10568b). Mr. Scott's play check found nothing wrong |
-| W5-L2 Lava Steps | Brief done (Dec 15, `docs/BRIEF-W5-L2.md`): one-road stair map sketched (coverage 0.89), draft health 0.18, 0.22, 0.32, 0.30, rule 3 passes, 48 orders and the first scout reports. Next: Mr. Scott answers three questions and paints the map (1b) |
+| W5-L2 Lava Steps | Brief done (Dec 15). Map painted (Studio 8364dbc) and traced (stage 1b, Dec 15): draft health 0.16, 0.22, 0.34, 0.34, rule 3 passes. Next: stage 2 prewrite (Sonnet) |
 
 ## Proposed order from here
 

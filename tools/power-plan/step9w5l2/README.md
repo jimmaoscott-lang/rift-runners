@@ -25,3 +25,11 @@ Used for `docs/BRIEF-W5-L2.md`. Everything runs on a scratch copy of the Studio 
 ## Next (stage 1b)
 
 Trace the painted map (`tools/placement/README.md`), write `map_traced.json`, add the tower ground to the scratch `buildGround.ts`, and rerun with `MAP=./map_traced.json`: `coarse.sh`, `r3.sh ... tesla rocket harpoon`, `plan.mts smart/A.json expert ...` (after `smartopt.mts` re-places it), `plan.mts smart/B.json normal ...`, `tp.mts`.
+
+## Stage 1b: the traced map (Dec 15)
+
+- `map_traced.json`: the traced Lava Steps (written by `tools/placement/w5l2/make_map.py`). Run anything with `MAP=./map_traced.json`, and paste `tools/placement/w5l2/buildGround_w5l2.ts` into the scratch `src/data/buildGround.ts` as `BUILD_GROUND['w5-l2'] = [...]`.
+- `smartopt.mts` now reads `WAVES` (default `./waves_v3.json`); stage 1b used `WAVES=./waves_draft.json`.
+- `smart/A_fixed_traced.json` (plan A with illegal towers moved, `plan.mts FIX=1`), `smart/A_traced.json` (then re-placed, Expert 0.30, 95% reader; log `results_smartopt_traced.log`), `smart/B_traced.json` (plan B, illegal towers moved).
+- **`waves_traced.json` is the draft waves with the new draft health** (Easy 0.16, Normal 0.22, Hard 0.34, Expert 0.34).
+- Raw output in `results/traced/`: `A_x.out` (Expert sweep, report and fresh seeds), `AB_enh.out` (both plans, Easy to Hard), `robot/` (coarse sweep), `r3/` and `r3.log` (rule 3, Hard 0.34), `tp.out` (Test Plans, Easy 0.18) and `tp_e16.out` (Easy 0.16).

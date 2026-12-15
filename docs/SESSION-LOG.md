@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: W5-L2 stage 1b, map traced and numbers rerun (Opus)
+
+Studio read at 8364dbc; Studio repo only read.
+- Mr. Scott synced the Lava Steps map (8364dbc). It follows the sketch; the rift sits lower with a ramp for step 1, and the drops are diagonal stairs. The same sync re-saved the World 4 maps and cutscene pictures at 135 to 200 KB (Test 115 rank 3 closed).
+- Traced (tools/placement/w5l2/, README there): road from 18 hand-measured corners (the stone finder misses stairs and the bridge), 34 points, no loop; lava fall, pool, bridge box; tower ground in areas.json w5-l2 (965 spots). Picture docs/W5-L2-map-traced.jpg.
+- Reran on the traced map (tools/power-plan/step9w5l2/results/traced/): plan A re-placed (smart/A_traced.json), plan B moved to legal spots. New draft health Easy 0.16, Normal 0.22, Hard 0.34, Expert 0.34 (waves_traced.json; brief section 1b). Rule 3 passes on Hard 0.34 (Tesla 6 under, Harpoon 8). Test Plans: Golem trap 0 of 8 on Hard; Easy random plans 90% at 0.16 (82% at 0.18, the brief's watch).
+- Watch for stage 2: Normal random plans 21 of 40 in the Test Plans; the robot reads Normal 93% (above its band, as on the sketch).
+
+---
+
 ## December 15, 2026: W5-L1 closed (Test 115), W5-L2 Lava Steps brief (Opus)
 
 Studio read at a10568b; Studio repo only read.

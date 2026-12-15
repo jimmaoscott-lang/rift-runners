@@ -1,4 +1,4 @@
-// smartopt.mts PLAN.json DIFF H OUT.json: re-places a smart plan's towers on the traced map (Dec 15, stage 1b).
+// smartopt.mts PLAN.json DIFF H OUT.json: re-places a smart plan's towers on the traced map (Dec 15, stage 1b; WAVES env added at W5-L2 1b).
 // Keeps the plan's towers, order, timing and upgrades; moves one tower at a time to the legal spot (0.02 grid, within
 // R of where it stands) that scores best on the 8 report seeds: wins x 100 + Anchor left. Repeats until nothing improves.
 // ACC env: reader accuracy (Expert 0.95). MAP env as setup.mts (use ./map_traced.json). Lab only.
@@ -6,7 +6,7 @@ import * as fs from 'fs';
 import { apply } from './setup.mts';
 const root = process.env.ROOT || '/home/claude/tests/scratch';
 const [planPath, diff, hs, out] = process.argv.slice(2);
-await apply(root, './waves_v3.json');
+await apply(root, process.env.WAVES || './waves_v3.json');   // WAVES env (stage 1b: ./waves_draft.json)
 const S: any = await import(`${root}/src/balance/sim.ts`);
 const BT: any = await import(`${root}/src/balance/labTypes.ts`);
 const TP: any = await import(`${root}/src/balance/testPlans.ts`);
