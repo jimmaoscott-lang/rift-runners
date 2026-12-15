@@ -14,6 +14,7 @@ Studio read at d5863cc; Studio repo only read.
 - Not done: no browser screenshots of the new tower looks (level 1, level 3, specialties); Mr. Scott's own look check covers it.
 - Listening page rebuilt: Changed only shows the 15 re-recorded clips (all sections kept).
 
+- Later: Mr. Scott listened to the 15 clips (no wrong words) and checked the upgrade looks (great). Stage 7 closed.
 ---
 
 ## December 15, 2026: Test 113, W5-L1 stage 6 (Opus)
