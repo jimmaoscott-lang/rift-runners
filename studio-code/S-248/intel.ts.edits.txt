@@ -1,0 +1,29 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit the Studio with the earlier W5-L2 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 305) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  },
+};
+----- REPLACE it with this exact text -----
+  },
+  // S-248 (Claude, W5-L2 brief). New Spanish lines for the Spanish teacher review.
+  lavadrake: {
+    id: 'lavadrake',
+    does: 'A drake with plates of cooled lava. It flies, and its thick plates turn aside weak shots.',
+    beats: 'Flame does less harm to it. Use a Rocket or a Harpoon.',
+    esDoes: 'Un dragón con placas de lava fría. Vuela, y sus placas gruesas desvían los disparos débiles.',
+    esBeats: 'Las llamas le hacen menos daño. Usa un Rocket o un Harpoon.',
+  },
+  cinderswarm: {
+    id: 'cinderswarm',
+    does: 'Small bugs of hot cinder that rush in by the dozen. Flame can not harm them.',
+    beats: 'Hit the whole pack at once.',
+    esDoes: 'Pequeños bichos de ceniza caliente que llegan por docenas. Las llamas no les hacen daño.',
+    esBeats: 'Golpea a todo el grupo a la vez.',
+  },
+};
+----- END -----

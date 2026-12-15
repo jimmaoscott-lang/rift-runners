@@ -1,0 +1,42 @@
+EDITS FOR src/components/QuickVoiceCheckModal.tsx  (1 edit)
+Written and tested by Claude on Studio commit ddc9d71 (the Dec 15 sprite bank sync). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 514) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    swapHint: 'Keep your lips round, so form does not turn into farm.',
+  },
+----- REPLACE it with this exact text -----
+    swapHint: 'Keep your lips round, so form does not turn into farm.',
+  },
+  // S-246: er, ir and ur.
+  er: {
+    label: 'Vowel with r (er)',
+    soundTile: 'er',
+    anchor: 'fern',
+    contrast: 'farm',
+    contrastPattern: 'ar',
+    tip: 'Keep your mouth almost closed and pull your tongue back: er, like in her.',
+    swapHint: 'Keep your mouth small, so fern does not turn into farm.',
+  },
+  ir: {
+    label: 'Vowel with r (ir)',
+    soundTile: 'ir',
+    anchor: 'firm',
+    contrast: 'farm',
+    contrastPattern: 'ar',
+    tip: 'Keep your mouth almost closed and pull your tongue back: ir, like in bird.',
+    swapHint: 'Keep your mouth small, so firm does not turn into farm.',
+  },
+  ur: {
+    label: 'Vowel with r (ur)',
+    soundTile: 'ur',
+    anchor: 'burn',
+    contrast: 'barn',
+    contrastPattern: 'ar',
+    tip: 'Keep your mouth almost closed and pull your tongue back: ur, like in turn.',
+    swapHint: 'Keep your mouth small, so burn does not turn into barn.',
+  },
+----- END -----

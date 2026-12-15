@@ -1,0 +1,128 @@
+EDITS FOR src/App.tsx  (9 edits)
+Written and tested by Claude on Studio commit the Studio with the earlier W5-L2 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 9 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 9 (near line 56) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { BattleOrderCard } from './components/BattleOrderCard';
+import { RiftSealScreen } from './components/RiftSealScreen';
+----- REPLACE it with this exact text -----
+import { BattleOrderCard } from './components/BattleOrderCard';
+import { ScoutReportCard } from './components/ScoutReportCard';
+import { newScoutRun, nextGapCard, ScoutRun } from './lib/scoutReport';
+import { ScoutReport } from './data/scoutReports';
+import { RiftSealScreen } from './components/RiftSealScreen';
+----- END -----
+
+===== EDIT 2 of 9 (near line 61) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  newBattleOrderRun,
+  nextBattleOrder,
+  readingPayScale,
+----- REPLACE it with this exact text -----
+  newBattleOrderRun,
+  readingPayScale,
+----- END -----
+
+===== EDIT 3 of 9 (near line 471) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const battleOrderRunRef = useRef<BattleOrderRun>(newBattleOrderRun());
+  const [sealOpen, setSealOpen] = useState(false);
+----- REPLACE it with this exact text -----
+  const battleOrderRunRef = useRef<BattleOrderRun>(newBattleOrderRun());
+  // S-250: the scout report card (some gaps between waves, World 5 on).
+  const [activeScout, setActiveScout] = useState<{ report: ScoutReport; beforeWave: number } | null>(null);
+  const scoutRunRef = useRef<ScoutRun>(newScoutRun());
+  const [sealOpen, setSealOpen] = useState(false);
+----- END -----
+
+===== EDIT 4 of 9 (near line 945) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    setActiveOrder(null);
+    sealPaidRef.current = false;
+----- REPLACE it with this exact text -----
+    setActiveOrder(null);
+    scoutRunRef.current = newScoutRun();
+    setActiveScout(null);
+    sealPaidRef.current = false;
+----- END -----
+
+===== EDIT 5 of 9 (near line 1293) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      if (activeOrder) setActiveOrder(null);
+      if (sealOpen) setSealOpen(false);
+----- REPLACE it with this exact text -----
+      if (activeOrder) setActiveOrder(null);
+      if (activeScout) setActiveScout(null);
+      if (sealOpen) setSealOpen(false);
+----- END -----
+
+===== EDIT 6 of 9 (near line 1296) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+    if (activeOrder) return;
+    const next = nextBattleOrder(activeLevel, snap, battleOrderRunRef.current);
+    if (next) {
+      setActiveOrder(next);
+    }
+----- REPLACE it with this exact text -----
+    }
+    if (activeOrder || activeScout) return;
+    const next = nextGapCard(activeLevel, snap, battleOrderRunRef.current, scoutRunRef.current);
+    if (next?.kind === 'order') {
+      setActiveOrder({ order: next.order, beforeWave: next.beforeWave });
+    } else if (next?.kind === 'scout') {
+      setActiveScout({ report: next.report, beforeWave: next.beforeWave });
+    }
+----- END -----
+
+===== EDIT 7 of 9 (near line 1309) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    activeOrder,
+    sealOpen,
+----- REPLACE it with this exact text -----
+    activeOrder,
+    activeScout,
+    sealOpen,
+----- END -----
+
+===== EDIT 8 of 9 (near line 2011) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                    activeOrder !== null ||
+                    sealOpen ||
+----- REPLACE it with this exact text -----
+                    activeOrder !== null ||
+                    activeScout !== null ||
+                    sealOpen ||
+----- END -----
+
+===== EDIT 9 of 9 (near line 2067) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              )}
+              {snap.sealDue && activeSeal && !activeOrder && !sealOpen && (
+                <section
+----- REPLACE it with this exact text -----
+              )}
+              {activeScout && (
+                <ScoutReportCard
+                  key={`${state.battleKey}-scout-${activeScout.beforeWave}-${activeScout.report.id}`}
+                  level={activeLevel}
+                  report={activeScout.report}
+                  difficulty={snap.difficulty}
+                  speakMode={
+                    !settings.tapOnlyMode &&
+                    !speech.isTapOnly() &&
+                    azureStatus !== 'off' &&
+                    speech.engine() !== 'off'
+                  }
+                  spanishCaptions={settings.spanishCaptions}
+                  textSize={settings.textSize}
+                  onPay={handlePayCrystals}
+                  onClose={() => setActiveScout(null)}
+                />
+              )}
+              {snap.sealDue && activeSeal && !activeOrder && !activeScout && !sealOpen && (
+                <section
+----- END -----

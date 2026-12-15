@@ -1,0 +1,27 @@
+EDITS FOR src/balance/sim.ts  (2 edits)
+Written and tested by Claude on Studio commit the Studio with the earlier W5-L2 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 2571) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              chill: defCfg.damageType === 'frost' ? st.slow : undefined,
+            });
+----- REPLACE it with this exact text -----
+              chill: defCfg.damageType === 'frost' ? st.slow : undefined,
+              // S-248: a Bunker Buster rocket takes armor off, as in the game.
+              armorShred: st.armorShred,
+            });
+----- END -----
+
+===== EDIT 2 of 2 (near line 3045) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            if (within(cr.x - p.tx, cr.y - p.ty, p.splashRadius)) {
+              this.damageCreature(cr, p.dmg, { damageType: 'fire' });
+              // S-235: the Cryo Cannon's slow (ground creatures only; CRYO_RULES).
+----- REPLACE it with this exact text -----
+            if (within(cr.x - p.tx, cr.y - p.ty, p.splashRadius)) {
+              this.damageCreature(cr, p.dmg, { damageType: 'fire', armorShred: p.armorShred });
+              // S-235: the Cryo Cannon's slow (ground creatures only; CRYO_RULES).
+----- END -----

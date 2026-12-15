@@ -1,0 +1,116 @@
+EDITS FOR src/data/ellSpanish.ts  (3 edits)
+Written and tested by Claude on Studio commit ddc9d71 (the Dec 15 sprite bank sync). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 299) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    bridgeEs: 'La "o" es casi la de "por". Redondea los labios, para que "form" no suene como "farm".',
+  },
+----- REPLACE it with this exact text -----
+    bridgeEs: 'La "o" es casi la de "por". Redondea los labios, para que "form" no suene como "farm".',
+  },
+  // S-246 (Claude, Dec 15): er, ir and ur. New lines for the Spanish teacher review.
+  er: {
+    labelEs: 'Vocal con "r": "er"',
+    tipEs: 'En inglés, "er" es un solo sonido, como en "her". No digas la "e" del español: la boca casi cerrada y la lengua hacia atrás, sin vibrar.',
+    bridgeEs: '"er", "ir" y "ur" suenan igual. Cuidado: "burn" es quemar y "barn" es granero.',
+  },
+  ir: {
+    labelEs: 'Vocal con "r": "ir"',
+    tipEs: 'En inglés, "ir" es un solo sonido, como en "bird". No digas la "i" del español: la boca casi cerrada y la lengua hacia atrás, sin vibrar.',
+    bridgeEs: '"er", "ir" y "ur" suenan igual. Cuidado: "burn" es quemar y "barn" es granero.',
+  },
+  ur: {
+    labelEs: 'Vocal con "r": "ur"',
+    tipEs: 'En inglés, "ur" es un solo sonido, como en "turn". No digas la "u" del español: la boca casi cerrada y la lengua hacia atrás, sin vibrar.',
+    bridgeEs: '"er", "ir" y "ur" suenan igual. Cuidado: "burn" es quemar y "barn" es granero.',
+  },
+----- END -----
+
+===== EDIT 2 of 3 (near line 997) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  foam: { es: 'espuma', enDef: 'Many small bubbles on water.' },
+  // S-233: World 5 Level 1, Cinder Gate (Claude, Dec 15).
+----- REPLACE it with this exact text -----
+  foam: { es: 'espuma', enDef: 'Many small bubbles on water.' },
+  // S-246: World 5 Level 2, Lava Steps (Claude, Dec 15).
+  her: { es: 'su o ella', enDef: 'Belonging to a girl or woman.' },
+  per: { es: 'por o cada', enDef: 'For each one.' },
+  term: { es: 'término o periodo', enDef: 'A word for something, or a length of time.' },
+  serve: { es: 'servir', enDef: 'To give food or help to someone.' },
+  nerve: { es: 'nervio o valor', enDef: 'A thread in the body that carries feeling, or courage.' },
+  verse: { es: 'verso o estrofa', enDef: 'A part of a song or poem.' },
+  clerk: { es: 'empleado o dependiente', enDef: 'A person who works at a desk or a store counter.' },
+  stern: { es: 'severo', enDef: 'Very serious and strict.' },
+  perm: { es: 'permanente (de pelo)', enDef: 'A treatment that makes hair curly for a long time.' },
+  herd: { es: 'manada o rebaño', enDef: 'A large group of animals.' },
+  verb: { es: 'verbo', enDef: 'A word that shows action.' },
+  fern: { es: 'helecho', enDef: 'A green plant with long leaves and no flowers.' },
+  perch: { es: 'posarse o percha', enDef: 'To sit up high like a bird.' },
+  germ: { es: 'germen o microbio', enDef: 'A tiny living thing that can make you sick.' },
+  perk: { es: 'beneficio o ventaja', enDef: 'A nice extra thing you get.' },
+  merge: { es: 'unir o fusionar', enDef: 'To join into one.' },
+  swerve: { es: 'desviarse', enDef: 'To turn fast to one side.' },
+  first: { es: 'primero', enDef: 'Before all the others.' },
+  girl: { es: 'niña o muchacha', enDef: 'A young female person.' },
+  third: { es: 'tercero', enDef: 'Number three in line.' },
+  sir: { es: 'señor', enDef: 'A polite word for a man.' },
+  firm: { es: 'firme', enDef: 'Solid and steady, or not changing your mind.' },
+  birth: { es: 'nacimiento', enDef: 'The start of a life.' },
+  bird: { es: 'pájaro o ave', enDef: 'An animal with feathers and wings.' },
+  shirt: { es: 'camisa', enDef: 'A top with sleeves that you wear.' },
+  dirt: { es: 'tierra o suciedad', enDef: 'Loose soil or mud.' },
+  skirt: { es: 'falda', enDef: 'Clothing that hangs from the waist.' },
+  stir: { es: 'revolver o agitar', enDef: 'To mix something around with a spoon or stick.' },
+  thirst: { es: 'sed', enDef: 'The need to drink.' },
+  birch: { es: 'abedul', enDef: 'A tree with thin white bark.' },
+  swirl: { es: 'remolino o girar', enDef: 'To move in circles.' },
+  smirk: { es: 'sonrisa burlona', enDef: 'A smug little smile.' },
+  chirp: { es: 'piar o chirrido', enDef: 'A short high sound that a bird makes.' },
+  twirl: { es: 'dar vueltas', enDef: 'To spin around.' },
+  whirl: { es: 'girar rápido', enDef: 'To spin fast.' },
+  squirm: { es: 'retorcerse', enDef: 'To wiggle and twist.' },
+  turn: { es: 'girar o turno', enDef: 'To move around, or your time to go.' },
+  church: { es: 'iglesia', enDef: 'A building where people worship.' },
+  hurt: { es: 'lastimar o doler', enDef: 'To cause pain.' },
+  burn: { es: 'quemar', enDef: 'To be on fire, or to harm with heat.' },
+  nurse: { es: 'enfermera o enfermero', enDef: 'A person who cares for people who are sick or hurt.' },
+  burst: { es: 'estallar o ráfaga', enDef: 'To break open suddenly.' },
+  curve: { es: 'curva', enDef: 'A line that bends.' },
+  urge: { es: 'impulso o animar', enDef: 'A strong wish to do something.' },
+  burnt: { es: 'quemado', enDef: 'Harmed by fire or heat.' },
+  fur: { es: 'pelaje o piel', enDef: 'The soft hair on an animal.' },
+  purse: { es: 'bolso o cartera', enDef: 'A bag for money and small things.' },
+  surf: { es: 'surfear u olas', enDef: 'To ride waves, or the foam of the waves.' },
+  curb: { es: 'bordillo o frenar', enDef: 'The edge of a street, or to hold back.' },
+  turf: { es: 'césped o territorio', enDef: 'Grass and soil, or your own area.' },
+  blur: { es: 'borrón o mancha', enDef: 'Something you can not see clearly.' },
+  curl: { es: 'rizo o enroscar', enDef: 'A round bend in hair, or to roll up.' },
+  spur: { es: 'espuela o impulsar', enDef: 'A sharp tool on a boot, or to push someone to act.' },
+  churn: { es: 'agitar o revolver', enDef: 'To stir or shake with force.' },
+  lurk: { es: 'acechar', enDef: 'To hide and wait.' },
+  hurl: { es: 'lanzar con fuerza', enDef: 'To throw very hard.' },
+  surge: { es: 'oleada', enDef: 'A sudden strong rush.' },
+  curt: { es: 'cortante o seco', enDef: 'Short and a little rude in speech.' },
+  // S-233: World 5 Level 1, Cinder Gate (Claude, Dec 15).
+----- END -----
+
+===== EDIT 3 of 3 (near line 1691) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  ],
+  'bt-open-v1-1': [
+----- REPLACE it with this exact text -----
+  ],
+  'w5-l02-open-v1-1': [
+    'Los Escalones de Lava. Lee cada palabra con er, ir y ur para defender el campamento.',
+  ],
+  'w5-l02-vic-v1-1': [
+    'Los Escalones de Lava están a salvo. El campamento sigue en pie.',
+  ],
+  'w5-l02-def-v1-1': [
+    'Las criaturas del rift tomaron los escalones. Reagrúpate e inténtalo de nuevo.',
+  ],
+  'bt-open-v1-1': [
+----- END -----

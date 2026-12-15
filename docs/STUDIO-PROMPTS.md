@@ -23,6 +23,240 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## W5-L2 Lava Steps: the three batches (stage 2, Dec 15)
+
+Run in this order. Each batch is one AI Studio sitting and ends in a sync.
+
+1. **Words** (stage 3): S-246, then S-247. Sync after S-247. Then the listening page (stage 4).
+2. **World** (stage 5): S-248, S-249, S-250, S-251. Sync once after S-251. The map and the three pictures are already banked, so nothing here needs new art.
+3. **Fixes and balance** (stage 7): no prompts yet. The stage 6 test writes them if it finds something, plus any re-records from the listening list.
+
+---
+
+## S-246: Lava Steps words
+
+Status: ready
+Prewritten code: yes (studio-code/S-246)
+Goes with: W5-L2 stage 3 (Build A, Words). Run first.
+
+Why: World 5 needs its second level: er, ir and ur words, runes, rule cards and the speech rules for the one sound all three share.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-246: Lava Steps words. Do only this task.
+
+This is prewritten code: copy studio-code/S-246 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/ellSpanish.ts, src/data/buildGround.ts, src/lib/audio.ts, src/lib/speech.ts, src/lib/tapCheck.ts, src/game/sprites.ts, src/components/SoundRuleModal.tsx, src/components/BattleHUD.tsx, src/components/QuickVoiceCheckModal.tsx: use the .edits.txt file with the same name. If a file sits in a different folder, find it by name.
+Do not copy w5l2-words.ts or the test file.
+Leave alone: every other file, save data, every other level and every screen layout. Record no clips in this task.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-246: W5-L2 Lava Steps words (studio-code/S-246)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The map shows Lava Steps after Cinder Gate. It opens and the words end in er, ir or ur sounds. Voices may be the computer voice until S-247.
+3. Do not sync yet; S-247 comes next.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code/S-246 applied to ddc9d71; s246.test.mts 8 of 8; golden plans for W5-L1 and W4-L4 unchanged.
+
+---
+
+## S-247: Lava Steps battle orders, scout reports and clips
+
+Status: ready
+Prewritten code: yes (studio-code/S-247), plus clips AI Studio records
+Goes with: W5-L2 stage 3. Run after S-246. Sync now.
+
+Why: Lava Steps needs its 48 battle orders, its six scout reports and a recorded clip for every new word, three new sounds and three rule lines.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-247: Lava Steps battle orders, scout reports and clips. Do only this task. S-246 must already be built.
+
+Part A, code (prewritten): copy studio-code/S-247 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts: battleOrders.ts.edits.txt
+- src/data/scoutReports.ts: new file, copy scoutReports.ts whole. No card shows it yet; that is a later task.
+Do not copy the test file.
+Leave alone: every other file in Part A.
+
+Part B, clips (yours). Voice Leda for every word, as in BUILD.md section 5. Pack word clips and sound clips into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Word clips, 194. The full list and how each one sounds is docs/drafts/w5l2-word-ipa.json in the rift-runners repo (sound spellings in IPA). Record every word in that file that has no clip yet. Watch these:
+   - er, ir and ur all say the er of her. her, sir and fur have the same vowel.
+   - Made-up choices with ar say the ar of car, and with or say the or of corn. Keep them clearly apart from the er words: her and har, per and par, term and tarm are different clips.
+   - A final se says s (nurse, purse, verse). A final ve says v (serve, nerve, curve). A final ge says j (merge, urge, surge).
+   - here says "heer" and are says "ar".
+2. Sound clips, 3, in the words manifest, the same length and loudness as the existing snd:aw clip. Just the sound, no word.
+   snd:er: the sound in her and bird (/ɝ/).
+   snd:squ: the start of squirm (/skw/).
+   snd:nt: the end of burnt (/nt/).
+3. Rule clips, 3, with exactly this text:
+   rule.er.v1: "When r comes after e, the two letters make one sound: er, like in her. er, ir and ur all say the same sound."
+   rule.ir.v1: "When r comes after i, the two letters make one sound: ir, like in bird. er, ir and ur all say the same sound."
+   rule.ur.v1: "When r comes after u, the two letters make one sound: ur, like in turn. er, ir and ur all say the same sound."
+4. Run npm run check:audio. No clip added in this task may be reported.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-247: Lava Steps battle orders (48), scout reports (6), word clips, snd:er, snd:squ, snd:nt, rule.er.v1, rule.ir.v1, rule.ur.v1."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio reports none of the new clips.
+2. In Lava Steps, tap several words (any choice, any rune): each plays a recorded voice, never the computer voice.
+3. Miss an er word on purpose: the rule card plays its recorded line and the er tile plays its sound.
+4. A battle order card shows before Wave 4 and each word on it can be tapped and heard.
+5. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code/S-247 applied to S-246; s247.test.mts with CLIPS=1; s246.test.mts with the sounds; manifests hold the new words, 3 sounds and 3 rule ids, no older clip moved; check the rule lines word for word against level1.ts; rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-248: Rocket Launcher, Lava Drake and Spark Mite
+
+Status: ready
+Prewritten code: yes (studio-code/S-248)
+Goes with: W5-L2 stage 5 (Build B, World). Run first in the batch.
+
+Why: The level teaches an armored flier. The Rocket Launcher is the new answer; the Lava Drake and the Spark Mite are the new creatures.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-248: Rocket Launcher, Lava Drake and Spark Mite. Do only this task.
+
+Part A, code (prewritten): copy studio-code/S-248 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/balance/sim.ts, src/balance/testPlans.ts, src/balance/planned/plannedLevels.ts, src/components/BattleHUD.tsx: use the .edits.txt file with the same name. If a file sits in a different folder, find it by name.
+Leave alone: every other file, every number, speech, words, save data and every other tower.
+
+Part B, looks (yours, after Part A). Only the places marked "S-248 look" in CanvasBattleEngine.ts and how these three are drawn: the rocket in flight, its burst, and the draw size or bob of the Lava Drake and Spark Mite. Bunker Buster's rocket should look heavier than the plain one. No flashing; with calm motion on, no trails or sparks. Change no number that changes the fight.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-248: Rocket Launcher, Lava Drake, Spark Mite (studio-code/S-248)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing new shows on a level yet. That comes with S-251.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-248 apart from look lines; no fight number changed by Part B.
+
+---
+
+## S-249: Lava Steps map
+
+Status: ready
+Prewritten code: yes (studio-code/S-249)
+Goes with: Run after S-248.
+
+Why: Lava Steps still shows the Cinder Gate map.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-249: Lava Steps map. Do only this task. S-248 must already be built.
+
+This is prewritten code: copy studio-code/S-249 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/buildGround.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Leave alone: every other file. Do not move any point on the map.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-249: Lava Steps map (studio-code/S-249)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Lava Steps shows its own painting with one road and one bridge.
+3. You can not put a tower on the lava, or a Stone Golem on the bridge.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-249; s248_251_play.py map checks.
+
+---
+
+## S-250: Scout report card
+
+Status: ready
+Prewritten code: yes (studio-code/S-250) for the logic; AI Studio writes the card
+Goes with: Run after S-249.
+
+Why: From Lava Steps on, some gaps between waves show a scout report: the student reads which creatures are coming and answers one question.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-250: Scout report card. Do only this task. S-247 and S-249 must already be built.
+
+Part A, code (prewritten): copy studio-code/S-250 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/scoutReport.ts: new file, copy scoutReport.ts whole.
+- src/App.tsx: App.tsx.edits.txt. The build fails until Part B makes the card file.
+Do not copy the test file.
+
+Part B, the card (yours): new file src/components/ScoutReportCard.tsx, exporting ScoutReportCard. App.tsx already passes it: level, report, difficulty, speakMode, spanishCaptions, textSize, onPay, onClose.
+Build it like src/components/BattleOrderCard.tsx (same place, same size, same text sizes, same tap-a-word and Hear behavior, stop audio on close), with a teal or cyan accent so students can tell the two apart. Title: "Scout Report".
+Step 1, read:
+- Show report.text with scoutTokens(report.text) from ../lib/scoutReport. Every word is a button that plays sound.speakWord(word). A Hear button reads all the words in order.
+- Under it: "Tap any word to hear it." Then: "Read the report. Then tap Ready." With Spanish captions on, add "Toca cualquier palabra para oírla." and "Lee el informe. Luego toca Listo."
+- Ready button: call onPay(scoutReadPay(level, speakMode)) once, then go to step 2.
+Step 2, question:
+- The report stays on screen and can still be tapped.
+- Show SCOUT_QUESTION from ../data/scoutReports ("What will come first?"). Spanish caption: "¿Qué va a venir primero?"
+- Three big choice buttons in the order from scoutChoices(report), worked out once per card. Each has a small speaker button that says the word without picking it.
+- Right answer: onPay(scoutQuestionPay(level, speakMode, 'first')), or 'second' if it was the second try.
+- Wrong answer: if battleOrderAllowsSecondTry(difficulty) and it was the first try, grey that choice out, show "Try again" and pay nothing yet. In every other case onPay(scoutQuestionPay(level, speakMode, 'miss')) and show which choice was right.
+- Pay the question only once.
+Step 3, done:
+- Show the crystals earned, then the pictures of the creatures in report.named, left to right in that order, using the creature sprites the game already has. Pictures never show before the student answers.
+- A "Got it" button closes the card (onClose). After a right answer the card also closes by itself after 3 seconds.
+data-testid names: scout-report-card, scout-report-hear-all, scout-report-ready, scout-report-choice-<word>, scout-report-got-it.
+No timer on reading or answering. No flashing. The battle does not pause (same as battle orders).
+
+Leave alone: BattleOrderCard.tsx, every number, the files from Part A after copying them.
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-250: scout report card (studio-code/S-250 plus ScoutReportCard.tsx)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Lava Steps on Normal, a Scout Report card shows before Wave 3 and a battle order before Wave 4.
+3. Every word can be tapped and heard. No creature picture shows until you answer.
+4. The card fits at your Chromebook's zoom with no sideways scroll.
+
+CLAUDE TESTS AFTER:
+s250.test.mts 5 of 5; play the card at both sizes (pay once, second try on Expert, pictures after the answer, Spanish lines); update s248_251_play.py to read the answer from the report data.
+
+---
+
+## S-251: Lava Steps waves and health
+
+Status: ready
+Prewritten code: yes (studio-code/S-251)
+Goes with: Run last. Sync now.
+
+Why: This gives Lava Steps its own battle.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-251: Lava Steps waves and health. Do only this task. S-248 to S-250 must already be built.
+
+This is prewritten code: copy studio-code/S-251 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt
+Leave alone: every other file and every number.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-251: Lava Steps waves and health (studio-code/S-251)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Lava Steps starts with 640 crystals and the Rocket Launcher in the bar. Lava Drakes fly in from Wave 1; Spark Mites rush in from Wave 2.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-248 to S-251 apart from look files; s248_251_play.py at both sizes; golden plans for W5-L1 and W4-L4 unchanged; rerun built.mts smart and careless plans.
+
+---
+
 ## W5-L1 Cinder Gate: the three batches (stage 2, Dec 15)
 
 Run in this order. Each batch is one AI Studio sitting and ends in a sync.

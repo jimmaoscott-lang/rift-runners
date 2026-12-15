@@ -1,0 +1,18 @@
+EDITS FOR src/lib/audio.ts  (1 edit)
+Written and tested by Claude on Studio commit ddc9d71 (the Dec 15 sprite bank sync). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 158) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // says v (carve). A final ce (force) and ge (large, charge, forge) play their own clips, which say s and j.
+  if (pat === 'ar' || pat === 'or') {
+    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || pat;
+----- REPLACE it with this exact text -----
+  // says v (carve). A final ce (force) and ge (large, charge, forge) play their own clips, which say s and j.
+  // S-246: er, ir and ur tiles all play the one er sound (snd:er). A final se says s (nurse), a final ve says v
+  // (curve). A final ge (merge, urge) plays its own clip, which says j.
+  if (pat === 'ar' || pat === 'or' || pat === 'er' || pat === 'ir' || pat === 'ur') {
+    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || pat;
+----- END -----

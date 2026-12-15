@@ -1,0 +1,47 @@
+EDITS FOR src/game/sprites.ts  (4 edits)
+Written and tested by Claude on Studio commit the Studio with the earlier W5-L2 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 23) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'cryo'
+  | 'thornback'
+----- REPLACE it with this exact text -----
+  | 'cryo'
+  | 'rocket'
+  | 'thornback'
+----- END -----
+
+===== EDIT 2 of 4 (near line 59) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'ashimp'
+  | 'warden';
+----- REPLACE it with this exact text -----
+  | 'ashimp'
+  | 'lavadrake'
+  | 'cinderswarm'
+  | 'warden';
+----- END -----
+
+===== EDIT 3 of 4 (near line 123) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  cryo: '/src/assets/images/sprite_cryo_cannon_1797305271622.jpg',
+  thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+----- REPLACE it with this exact text -----
+  cryo: '/src/assets/images/sprite_cryo_cannon_1797305271622.jpg',
+  rocket: '/src/assets/images/sprite_rocket_launcher_1797364207663.jpg',
+  thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+----- END -----
+
+===== EDIT 4 of 4 (near line 159) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  ashimp: '/src/assets/images/sprite_ash_imp_1797305663455.jpg',
+  warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+----- REPLACE it with this exact text -----
+  ashimp: '/src/assets/images/sprite_ash_imp_1797305663455.jpg',
+  lavadrake: '/src/assets/images/sprite_lava_drake_1797364416877.jpg',
+  cinderswarm: '/src/assets/images/sprite_spark_mite_1797365397994.jpg',
+  warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+----- END -----

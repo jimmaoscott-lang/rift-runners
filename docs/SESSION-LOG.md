@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: W5-L2 stage 2, code and prompts (Sonnet)
+
+Studio read at ddc9d71; Studio repo only read.
+- Prewrote and tested S-246 (words, speech, rule cards), S-247 (48 orders, 6 scout reports, clip list), S-248 (Rocket Launcher, Lava Drake, Spark Mite), S-249 (map), S-250 (scout card logic and wiring; AI Studio writes the card), S-251 (waves and health). Prompts at the top of docs/STUDIO-PROMPTS.md.
+- Tests: s246 8 of 8, s247 4 of 4, s250 5 of 5, s248_251_play.py 31 of 31 at 1366 x 768 and 1093 x 614, golden W5-L1 and W4-L4 identical to the unchanged Studio.
+- Built level, smart plan: Easy, Normal, Hard, Expert (95% reader) all 8 of 8, Anchor 20, 20, 18.5, 15.3. Careless plan: Easy 8 of 8, Normal 7 of 8, Hard 0 of 8. Bunker Buster's armor crack (new in the Lab) made almost no difference.
+- Decisions in DESIGN.md 23 (perm for herb, two sound clips, report stays up during the question).
+- Not tested: AI Studio's card, the new clips, real voices on er, ir, ur.
+
+---
+
 ## December 15, 2026: W5-L2 stage 1b, map traced and numbers rerun (Opus)
 
 Studio read at 8364dbc; Studio repo only read.

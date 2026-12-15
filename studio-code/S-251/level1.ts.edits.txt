@@ -1,0 +1,158 @@
+EDITS FOR src/data/level1.ts  (2 edits)
+Written and tested by Claude on Studio commit the Studio with the earlier W5-L2 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 9286) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+export const W5_LEVEL2: LevelConfig = {
+----- REPLACE it with this exact text -----
+
+// S-251: Lava Steps' own battle (Claude, Dec 15; Lab runs on the traced map, tools/power-plan/step9w5l2 in the director's
+// repo). Seven waves on one road. Lava Drakes fly from Wave 1; Spark Mites come in packs from Wave 2. Easy has the same
+// waves with smaller flocks. Health is set with smart plans; the robot is a floor alarm only. Labels are for the Balance
+// Lab. Do not change a number without Claude.
+const W5_L2_WAVES: WaveDef[] = [
+  { hp: 1.0, label: 'intro', groups: [
+      { type: 'tiderunner', count: 8, gap: 0.9, path: 'both' },
+      { type: 'jellydrifter', count: 4, gap: 0.9, delay: 2.2, path: 'both' },
+      { type: 'lavadrake', count: 1, gap: 1.3, delay: 8.2, path: 'both' },
+  ] },
+  { hp: 1.18, label: 'intro', groups: [
+      { type: 'magmaslug', count: 2, gap: 1.3, path: 'both' },
+      { type: 'tiderunner', count: 6, gap: 0.9, delay: 2.2, path: 'both' },
+      { type: 'ashimp', count: 6, gap: 0.5, delay: 4.4, path: 'both' },
+      { type: 'lavadrake', count: 2, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'barnaclebrute', count: 2, gap: 1.3, delay: 8.8, path: 'both' },
+      { type: 'cinderswarm', count: 4, gap: 0.4, delay: 14.8, path: 'both' },
+  ] },
+  { hp: 1.4, label: 'normal', groups: [
+      { type: 'cinderswarm', count: 10, gap: 0.4, path: 'both' },
+      { type: 'lavadrake', count: 2, gap: 1.3, delay: 2.2, path: 'both' },
+      { type: 'tiderunner', count: 5, gap: 0.9, delay: 4.4, path: 'both' },
+      { type: 'barnaclebrute', count: 2, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'jellydrifter', count: 3, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'ashimp', count: 6, gap: 0.5, delay: 11.0, path: 'both' },
+  ] },
+  { hp: 1.65, label: 'normal', groups: [
+      { type: 'lavadrake', count: 2, gap: 1.3, path: 'both' },
+      { type: 'magmaslug', count: 2, gap: 1.3, delay: 2.2, path: 'both' },
+      { type: 'cinderswarm', count: 13, gap: 0.4, delay: 4.4, path: 'both' },
+      { type: 'jellydrifter', count: 4, gap: 0.9, delay: 6.6, path: 'both' },
+      { type: 'tiderunner', count: 6, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'barnaclebrute', count: 2, gap: 1.3, delay: 11.0, path: 'both' },
+      { type: 'ashimp', count: 7, gap: 0.5, delay: 13.2, path: 'both' },
+  ] },
+  { hp: 1.95, label: 'test', groups: [
+      { type: 'magmaslug', count: 2, gap: 1.3, path: 'both' },
+      { type: 'barnaclebrute', count: 3, gap: 1.3, delay: 2.2, path: 'both' },
+      { type: 'lavadrake', count: 3, gap: 1.3, delay: 4.4, path: 'both' },
+      { type: 'cinderswarm', count: 15, gap: 0.4, delay: 6.6, path: 'both' },
+      { type: 'jellydrifter', count: 5, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'ashimp', count: 8, gap: 0.5, delay: 11.0, path: 'both' },
+      { type: 'tiderunner', count: 7, gap: 0.9, delay: 13.2, path: 'both' },
+  ] },
+  { hp: 2.25, label: 'spike', groups: [
+      { type: 'ashimp', count: 10, gap: 0.5, path: 'both' },
+      { type: 'lavadrake', count: 3, gap: 1.3, delay: 2.2, path: 'both' },
+      { type: 'cinderswarm', count: 17, gap: 0.4, delay: 4.4, path: 'both' },
+      { type: 'jellydrifter', count: 6, gap: 0.9, delay: 6.6, path: 'both' },
+      { type: 'tiderunner', count: 8, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'barnaclebrute', count: 3, gap: 1.3, delay: 11.0, path: 'both' },
+      { type: 'magmaslug', count: 3, gap: 1.3, delay: 13.2, path: 'both' },
+  ] },
+  { hp: 2.6, label: 'spike', groups: [
+      { type: 'lavadrake', count: 4, gap: 1.3, path: 'both' },
+      { type: 'cinderswarm', count: 19, gap: 0.4, delay: 2.2, path: 'both' },
+      { type: 'barnaclebrute', count: 4, gap: 1.3, delay: 4.4, path: 'both' },
+      { type: 'magmaslug', count: 3, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'jellydrifter', count: 7, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'tiderunner', count: 9, gap: 0.9, delay: 11.0, path: 'both' },
+      { type: 'ashimp', count: 12, gap: 0.5, delay: 13.2, path: 'both' },
+  ] },
+];
+const W5_L2_WAVES_EASY: WaveDef[] = [
+  { hp: 1.0, label: 'intro', groups: [
+      { type: 'tiderunner', count: 8, gap: 0.9, path: 'both' },
+      { type: 'jellydrifter', count: 4, gap: 0.9, delay: 2.2, path: 'both' },
+      { type: 'lavadrake', count: 1, gap: 1.3, delay: 8.2, path: 'both' },
+  ] },
+  { hp: 1.18, label: 'intro', groups: [
+      { type: 'magmaslug', count: 2, gap: 1.3, path: 'both' },
+      { type: 'tiderunner', count: 6, gap: 0.9, delay: 2.2, path: 'both' },
+      { type: 'ashimp', count: 3, gap: 0.5, delay: 4.4, path: 'both' },
+      { type: 'lavadrake', count: 2, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'barnaclebrute', count: 2, gap: 1.3, delay: 8.8, path: 'both' },
+      { type: 'cinderswarm', count: 4, gap: 0.4, delay: 14.8, path: 'both' },
+  ] },
+  { hp: 1.4, label: 'normal', groups: [
+      { type: 'cinderswarm', count: 5, gap: 0.4, path: 'both' },
+      { type: 'lavadrake', count: 2, gap: 1.3, delay: 2.2, path: 'both' },
+      { type: 'tiderunner', count: 5, gap: 0.9, delay: 4.4, path: 'both' },
+      { type: 'barnaclebrute', count: 2, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'jellydrifter', count: 3, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'ashimp', count: 3, gap: 0.5, delay: 11.0, path: 'both' },
+  ] },
+  { hp: 1.65, label: 'normal', groups: [
+      { type: 'lavadrake', count: 2, gap: 1.3, path: 'both' },
+      { type: 'magmaslug', count: 2, gap: 1.3, delay: 2.2, path: 'both' },
+      { type: 'cinderswarm', count: 7, gap: 0.4, delay: 4.4, path: 'both' },
+      { type: 'jellydrifter', count: 4, gap: 0.9, delay: 6.6, path: 'both' },
+      { type: 'tiderunner', count: 6, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'barnaclebrute', count: 2, gap: 1.3, delay: 11.0, path: 'both' },
+      { type: 'ashimp', count: 4, gap: 0.5, delay: 13.2, path: 'both' },
+  ] },
+  { hp: 1.95, label: 'test', groups: [
+      { type: 'magmaslug', count: 2, gap: 1.3, path: 'both' },
+      { type: 'barnaclebrute', count: 3, gap: 1.3, delay: 2.2, path: 'both' },
+      { type: 'lavadrake', count: 3, gap: 1.3, delay: 4.4, path: 'both' },
+      { type: 'cinderswarm', count: 8, gap: 0.4, delay: 6.6, path: 'both' },
+      { type: 'jellydrifter', count: 5, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'ashimp', count: 4, gap: 0.5, delay: 11.0, path: 'both' },
+      { type: 'tiderunner', count: 7, gap: 0.9, delay: 13.2, path: 'both' },
+  ] },
+  { hp: 2.25, label: 'spike', groups: [
+      { type: 'ashimp', count: 5, gap: 0.5, path: 'both' },
+      { type: 'lavadrake', count: 3, gap: 1.3, delay: 2.2, path: 'both' },
+      { type: 'cinderswarm', count: 9, gap: 0.4, delay: 4.4, path: 'both' },
+      { type: 'jellydrifter', count: 6, gap: 0.9, delay: 6.6, path: 'both' },
+      { type: 'tiderunner', count: 8, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'barnaclebrute', count: 3, gap: 1.3, delay: 11.0, path: 'both' },
+      { type: 'magmaslug', count: 3, gap: 1.3, delay: 13.2, path: 'both' },
+  ] },
+  { hp: 2.6, label: 'spike', groups: [
+      { type: 'lavadrake', count: 4, gap: 1.3, path: 'both' },
+      { type: 'cinderswarm', count: 10, gap: 0.4, delay: 2.2, path: 'both' },
+      { type: 'barnaclebrute', count: 4, gap: 1.3, delay: 4.4, path: 'both' },
+      { type: 'magmaslug', count: 3, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'jellydrifter', count: 7, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'tiderunner', count: 9, gap: 0.9, delay: 11.0, path: 'both' },
+      { type: 'ashimp', count: 6, gap: 0.5, delay: 13.2, path: 'both' },
+  ] },
+];
+
+export const W5_LEVEL2: LevelConfig = {
+----- END -----
+
+===== EDIT 2 of 2 (near line 9323) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  separateRoads: false,
+  // Stand-in battle (S-246): Cinder Gate's towers, waves, health and start crystals (spread above), until S-251 gives
+  // Lava Steps its own.
+};
+----- REPLACE it with this exact text -----
+  separateRoads: false,
+  // S-251: the level's own battle. The Rocket Launcher joins the bar; Swarm Rockets opens in World 6.
+  minWaves: 7,
+  startCrystals: 640,
+  defenders: [...W5_LEVEL1.defenders, 'rocket'],
+  lockedSpecs: { cryo: 'a', rocket: 'a' },
+  waves: W5_L2_WAVES,
+  wavesByDifficulty: { easy: W5_L2_WAVES_EASY },
+  countScale: undefined,
+  balance: { easy: 0.16, normal: 0.22, hard: 0.34, expert: 0.34 }, // S-251: smart plans on the traced map (Dec 15)
+  enemiesSummary: 'Lava Drakes, Spark Mites, Magma Slugs, Ash Imps, Tide Runners, Barnacle Brutes and Jelly Drifters',
+};
+----- END -----

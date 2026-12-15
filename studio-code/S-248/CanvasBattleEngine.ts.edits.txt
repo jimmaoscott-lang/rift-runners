@@ -1,0 +1,182 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (7 edits)
+Written and tested by Claude on Studio commit the Studio with the earlier W5-L2 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 7 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 7 (near line 252) =====
+----- FIND this exact text (it appears once; keep every space) -----
+interface ProjectileRuntime {
+  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo';
+  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+----- REPLACE it with this exact text -----
+interface ProjectileRuntime {
+  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo' | 'rocket';
+  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+----- END -----
+
+===== EDIT 2 of 7 (near line 3871) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        }
+      } else if (def.type === 'flak') {
+----- REPLACE it with this exact text -----
+        }
+      } else if (def.type === 'rocket') {
+        // S-248 Rocket Launcher: ground and air. The rocket follows its target and bursts where it arrives. The timing
+        // matches the Balance Lab (an Ember Cannon shot).
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 11) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive &&
+                this.canTarget(cr) &&
+                Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+            ),
+            def.targetMode
+          );
+          const target = inRange[0] || null;
+          if (target) {
+            def.cd = 1 / (st.rate || 0.6);
+            def.recoil = 0.8;
+            def.facingLeft = target.x < def.pad.x;
+            this.projectiles.push({
+              kind: 'rocket',
+              sourceDef: def,
+              sx: def.pad.x,
+              sy: def.pad.y - 62,
+              x: def.pad.x,
+              y: def.pad.y - 62,
+              tx: target.x,
+              ty: target.y - 22,
+              target,
+              progress: 0,
+              duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
+              // S-248 look: AI Studio may restyle (the arc and the rocket color)
+              arcHeight: 46,
+              dmg: st.dmg || 31.2,
+              splashRadius: (st.splash || 2.2) * this.RANGE_UNIT_PX,
+              armorShred: st.armorShred,
+              color: def.spec === 'b' ? '#f97316' : '#e2e8f0',
+            });
+            this.spawnBurst(def.pad.x, def.pad.y - 62, '#fdba74', 6);
+            sound.sfx('cannonFire', 55);
+          }
+        }
+      } else if (def.type === 'flak') {
+----- END -----
+
+===== EDIT 3 of 7 (near line 5773) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          sound.sfx('explosion', 60);
+        } else if (p.kind === 'cryo') {
+----- REPLACE it with this exact text -----
+          sound.sfx('explosion', 60);
+        } else if (p.kind === 'rocket') {
+          // S-248: the rocket bursts. Every creature within the splash, ground or air, takes physical damage.
+          const r = p.splashRadius || 0;
+          const cx = p.tx;
+          const cy = p.ty + 22;
+          // S-248 look: AI Studio may restyle (the burst)
+          this.spawnExplosion(p.tx, p.ty, Math.max(34, r * 0.7), 'fire', { shake: 0, light: true });
+          this.rings.push({
+            x: p.tx,
+            y: p.ty,
+            r0: 8,
+            r1: r,
+            color: '#fdba74',
+            lineWidth: 5,
+            age: 0,
+            life: 0.4,
+            fillAlpha: 0.18,
+          });
+          for (const cr of this.creatures) {
+            if (!cr.alive) continue;
+            if (Math.hypot(cr.x - cx, cr.y - cy) <= r) {
+              this.damageCreature(cr, p.dmg, {
+                damageType: 'physical',
+                armorShred: p.armorShred,
+                source: 'rocket',
+                sourceDef: p.sourceDef,
+              });
+            }
+          }
+          sound.sfx('explosion', 55);
+        } else if (p.kind === 'cryo') {
+----- END -----
+
+===== EDIT 4 of 7 (near line 6916) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo'
+            ? 104
+----- REPLACE it with this exact text -----
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket'
+            ? 104
+----- END -----
+
+===== EDIT 5 of 7 (near line 7788) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 108
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo'
+        ? 104
+----- REPLACE it with this exact text -----
+        ? 108
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo' || def.type === 'rocket'
+        ? 104
+----- END -----
+
+===== EDIT 6 of 7 (near line 8432) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 64
+        : cr.type === 'magmaslug'
+----- REPLACE it with this exact text -----
+        ? 64
+        : cr.type === 'cinderswarm'
+        ? 50
+        : cr.type === 'lavadrake'
+        ? 108
+        : cr.type === 'magmaslug'
+----- END -----
+
+===== EDIT 7 of 7 (near line 9034) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          ctx.restore();
+        }
+        continue;
+      }
+----- REPLACE it with this exact text -----
+          ctx.restore();
+        }
+        continue;
+      }
+
+      if (p.kind === 'rocket') {
+        // S-248 look: AI Studio may restyle (a small rocket pointing where it flies, with a short flame tail)
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(Math.atan2(p.ty - p.y, p.tx - p.x));
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.moveTo(-10, -3);
+        ctx.lineTo(-20, 0);
+        ctx.lineTo(-10, 3);
+        ctx.fill();
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = '#7c2d12';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(14, 0);
+        ctx.lineTo(5, -5);
+        ctx.lineTo(-10, -5);
+        ctx.lineTo(-10, 5);
+        ctx.lineTo(5, 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+        continue;
+      }
+----- END -----

@@ -930,6 +930,7 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Pictures (Mr. Scott, Dec 15):** words only on the report; the creature pictures show after the student answers.
 - **Names.** No plural or -s endings before World 7, so types are named in the singular: "the drake", "the mite herd", "the imp flock", "the quick beast" (Tide Runner), "the float beast" (Jelly Drifter). The waves are built so each one leads with a different creature; otherwise the question would always have the same answer.
 - **Teacher report.** Scout questions are the first "detail" comprehension items. Stage 2 adds a count (asked, right first try) to the record only if record format version 1 has room for it without a format change; otherwise it waits for the report work.
+- **Stage 2 decisions (Claude, Dec 15).** herb left the pool for perm (American "herb" drops the h, so it does not decode). Two new sound clips: squ (squirm) and nt (burnt). During the scout question the report stays on screen and can be reread (this is finding a detail in text, the same as keeping the order's sentence up). The card closes 3 seconds after a right answer, or on Got it, so the creature pictures can be seen. Bunker Buster's armor crack now counts in the Lab as well as the game. Known limit: with the Spanish voice fit on, a clear short vowel with no r (bid for bird) also goes to the two sound tap check.
 
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 

@@ -1,0 +1,17 @@
+EDITS FOR src/components/BattleHUD.tsx  (1 edit)
+Written and tested by Claude on Studio commit ddc9d71 (the Dec 15 sprite bank sync). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 163) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  or: LOCK_STYLE_PALETTE[4],
+};
+----- REPLACE it with this exact text -----
+  or: LOCK_STYLE_PALETTE[4],
+  er: LOCK_STYLE_PALETTE[0],
+  ir: LOCK_STYLE_PALETTE[1],
+  ur: LOCK_STYLE_PALETTE[2],
+};
+----- END -----
