@@ -12,7 +12,8 @@ Studio read at 6a510fe; Studio repo only read.
 - Balance on the built level: smart plans exactly as stage 2; robot Easy 97, Hard 41 (stage 2 47, not explained; floor only); rule 3 Tesla 14 under (passes); Test Plans identical; new alarm "required tower: Cryo Cannon on Hard (new tower)", kept. "Too strong alone" on Hard kept (Claude); his stage 8 play adds a Tesla-only Hard try.
 - Placement section for Cinder Gate added to placement-check.html (tools/placement/s237_pictures.py; needs STUDIO=<studio clone>).
 - Listening: 15 wrong. "tast" was Claude's error (sound spelling of "taste" in the W4-L5 list); fixed in docs/word-ipa.json and the two W4-L5 sources. Scan: no other choice shares its target's sound. S-240 written (re-record 15). S-235 to S-238 marked tested.
-- Next: Fixes and balance sitting (S-240, then S-239, sync), then his stage 8 play. S-231 still due Dec 16.
+- Mr. Scott: the fully upgraded Cryo Cannon fires just like level 1. Cause: Ice Lance only changes the shell color, which AI Studio's S-235 drawing hides. S-241 (look only): bigger shell at levels 2 and 3, Ice Lance spear with ice spikes and a smaller ring, steady base glow.
+- Next: Fixes and balance sitting (S-240, S-241, then S-239, sync), then his stage 8 play. S-231 still due Dec 16.
 
 ---
 

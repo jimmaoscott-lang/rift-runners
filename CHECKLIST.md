@@ -395,7 +395,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L1 stage 4b: Mr. Scott listened (Dec 15): 15 clips wrong across older levels; S-240 re-records them
   - [x] W5-L1 stage 5: Mr. Scott ran the World batch (S-235 to S-238), synced (Studio 6a510fe)
   - [x] W5-L1 stage 6 (Test 113, Dec 15): files equal studio-code (engine: looks only), 9 of 9, browser 14 and 22 at both sizes, smart plans unchanged, rule 3 Tesla 14 under, too strong alone kept, placement section added
-  - [ ] W5-L1 stage 7: Mr. Scott runs S-240 (15 re-records), then S-239 (World 5 colors), syncs after S-239; Claude (Sonnet) checks
+  - [ ] W5-L1 stage 7: Mr. Scott runs S-240 (15 re-records), then S-241 (Cryo upgrade looks), then S-239 (World 5 colors), syncs after S-239; Claude (Sonnet) checks
   - [ ] W5-L1 stage 8: Mr. Scott plays Normal and Expert, 10 words on the mic, one Hard win with Tesla Spires only; reports only problems
   - [ ] W5-L1 cutscene scripts (opening, victory, defeat) in tools/cutscenes/scripts_source.py; S-233 ships caption-only stand-ins
   - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written

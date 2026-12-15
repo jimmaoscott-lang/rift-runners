@@ -29,13 +29,52 @@ Run in this order. Each batch is one AI Studio sitting and ends in a sync.
 
 1. **Words** (stage 3): S-233, then S-234. Sync after S-234. Then the listening page (stage 4).
 2. **World** (stage 5): S-235, S-236, S-237, S-238. Sync once after S-238. The map and the three pictures are already banked (Studio d8e5568), so nothing here needs new art. AI Studio's time goes to how the Cryo Cannon's shot, the NO HARM puff and the cooled slug look.
-3. **Fixes and balance** (stage 7): S-240 (re-records from Mr. Scott's listening list), then S-239 (World 5 colors). Sync after S-239. The stage 6 test (Test 113) found no code or balance fix to add.
+3. **Fixes and balance** (stage 7): S-240 (re-records from Mr. Scott's listening list), then S-241 (Cryo Cannon upgrade looks), then S-239 (World 5 colors). Sync after S-239. The stage 6 test (Test 113) found no code or balance fix to add.
+
+---
+
+## S-241: The Cryo Cannon looks different when upgraded (Fixes and balance batch)
+
+Status: ready (run after S-240, before S-239)
+Prewritten code: no (look only)
+Goes with: Mr. Scott, Dec 15: "the cryo cannon fully upgraded firing looks just like the unupgraded."
+
+Why: in World 5 the most a Cryo Cannon can be is level 3 with Ice Lance (Deep Freeze opens in World 6). Today the only change is a slightly paler shell color, which the S-235 shell drawing mostly hides. A student who pays 215 crystals for Ice Lance should see a different weapon: one big frost spear that hits one spot hard, which is what Ice Lance does (more damage, smaller blast).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-241: make the Cryo Cannon's upgrades easy to see. Look only. Do only this task.
+
+File to change: src/game/CanvasBattleEngine.ts, only these places:
+- the Cryo Cannon firing block (def.type === 'cryo'): only the projectile's look fields (color, arcHeight, and any new look-only field you add, such as level or isLance),
+- the cryo landing look (p.kind === 'cryo' where the rings and bursts are made),
+- the cryo projectile drawing (p.kind === 'cryo' in the draw code),
+- the Cryo Cannon tower drawing, if you add the base glow in step 3.
+Leave alone: dmg, splashRadius, chill, duration, rate, range, targeting, the damage and slow code, the Balance Lab (src/balance/), every other tower, speech, save data, words, waves and health.
+
+1. Level 2 and level 3 (no specialty yet): the frost shell is about 15% bigger at level 2 and 30% bigger at level 3 than level 1, and the landing ring is a little brighter. Level 1 stays as it is now.
+2. Ice Lance (def.spec === 'b'): the shot becomes a long ice spear, about three times as long as it is wide, pointed at the front, pale white-blue with a darker blue edge, always pointing the way it flies. It flies on a flatter arc (arcHeight about 40 instead of 82; the flight time stays the same). Where it lands: 5 to 7 ice spikes jump up from the ground in a tight circle and fade within half a second, with a small white ring the size of its real blast (Ice Lance's blast is smaller than the normal shell's, so the ring must be smaller too). A short puff of frost at the barrel when it fires.
+3. A Cryo Cannon with Ice Lance gets a steady pale blue frost glow around its base, so the upgrade shows even between shots. Steady means no pulsing or blinking.
+4. Deep Freeze (spec 'a') is locked until World 6. Do not draw anything for it yet.
+5. No flashing anywhere. When the calm motion setting is on (isCalmMotion), skip the trail and the spikes jumping and show only the spear, a still ring and the base glow.
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-241: Cryo Cannon upgrade looks (bigger shell at levels 2 and 3, Ice Lance spear with ice spikes, steady base glow). Look only."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Cinder Gate (Teacher Mode helps to get crystals fast), place three Cryo Cannons: leave one at level 1, raise one to level 3, and give one Ice Lance. Watch them fire at the same wave. You can tell all three apart at a glance, and the Ice Lance one clearly shoots a spear that bursts into ice spikes.
+3. Nothing flashes. With calm motion on, the spikes and trail are gone and the spear still shows.
+4. The fight feels the same: the Ice Lance tower does not hit a wider area than before.
+
+CLAUDE TESTS AFTER:
+Only look fields and draw code changed in the cryo spots (diff against 6a510fe); no change to dmg, splashRadius, chill, duration or rate; s235_238.test.ts still 9 of 9; screenshots of the three tower states at both sizes.
 
 ---
 
 ## S-240: Re-record 15 clips Mr. Scott marked wrong (Fixes and balance batch)
 
-Status: ready (run first in the Fixes and balance sitting, then S-239, then sync)
+Status: ready (run first in the Fixes and balance sitting, then S-241, then S-239, then sync)
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's batched listening list, Dec 15 (stage 4); Test 113.
 
@@ -87,7 +126,7 @@ Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Then run S-239, and sync once after S-239.
+2. Then run S-241 and S-239, and sync once after S-239.
 3. On the listening page (Ctrl + Shift + R, after Claude rebuilds it), Changed only shows the 15 clips; each one matches its note above. The tap choices no longer sound like the right answer.
 
 CLAUDE TESTS AFTER:
@@ -97,7 +136,7 @@ CLAUDE TESTS AFTER:
 
 ## S-239: World 5 colors (Fixes and balance batch)
 
-Status: ready (run it in the Fixes and balance sitting, after S-240; sync after it)
+Status: ready (run it in the Fixes and balance sitting, after S-240 and S-241; sync after it)
 Prewritten code: no (look only)
 Goes with: W5-L1 stage 7 (Build C, Fixes and balance).
 

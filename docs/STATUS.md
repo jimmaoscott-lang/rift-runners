@@ -76,9 +76,9 @@ Updated December 15, 2026 (W5-L1 stage 6 done; Test 113 is the newest test). Kee
 - Dec 11 (Test 86): S-171 to S-174 passed on Studio ff8e643. Mirror Shoals final health in; difficulty only goes down in a battle and the win counts for the lowest used; Expert opens per level after a Hard win (Teacher Mode opens all); the lock and down-only buttons work on the live site; the four ou runes re-recorded, appended without moving any older clip. Unit test 8 of 8, lint and build pass. check:audio flags left: World 4 keys missing from docs/word-ipa.json (added in the W4-L3 prewrite) and short silent tails on Mirror Shoals clips (passed by ear).
 - Older news: `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 ## Do next
-- **Mr. Scott, next AI Studio sitting (Fixes and balance, W5-L1 stage 7):** run S-240 (15 re-records), then S-239 (World 5 colors), sync after S-239 (docs/STUDIO-PROMPTS.md).
+- **Mr. Scott, next AI Studio sitting (Fixes and balance, W5-L1 stage 7):** run S-240 (15 re-records), then S-241 (Cryo Cannon upgrade looks, his Dec 15 note), then S-239 (World 5 colors), sync after S-239 (docs/STUDIO-PROMPTS.md).
 - **Then Mr. Scott (stage 8):** play Cinder Gate once on Normal and once on Expert, read 10 words on the mic, and try one Hard win using only Tesla Spires. Tell Claude only what felt wrong.
-- **Next Claude session (Sonnet, after the Fixes sync):** check S-240 (only the 15 clips moved) and S-239 (only the three color lists), rebuild the listening page so the 15 show under Changed only.
+- **Next Claude session (Sonnet, after the Fixes sync):** check S-240 (only the 15 clips moved), S-241 (look only, screenshots of level 1, level 3 and Ice Lance) and S-239 (only the three color lists), rebuild the listening page so the 15 show under Changed only.
 - **Mr. Scott, Dec 16:** run S-231 (sync now); then Claude (Sonnet) re-runs cutscene_clip_check.py (98 good).
 - Done Dec 15 by Mr. Scott: the batched listening (his list of 15 is S-240). The S-231 clips get their own listen after S-231 syncs.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
