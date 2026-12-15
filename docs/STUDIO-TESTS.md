@@ -4,6 +4,40 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 113b: upgrade look audit, every tower (Studio 6a510fe, December 15, 2026, Opus)
+
+Mr. Scott asked: does every weapon look different when fully upgraded, and do its two final upgrades (specialties) look different from each other? Read from the synced engine code (src/game/CanvasBattleEngine.ts); no game play needed for this.
+
+**What every tower shares today (drawDefenderSprite):** the picture grows 8% per level and 6% more with a specialty; a cyan ring at level 2, a gold ring at level 3; 2 or 3 gold dots. **Both specialties get the same pink ring and the same 4 dots**, so the tower never shows which specialty was bought. The draw code for shots, beams, clouds and traps never checks the level or the specialty; the only differences are colors chosen when a shot is made.
+
+| Tower | Level 3 shot vs level 1 | Specialty A | Specialty B | A vs B |
+|---|---|---|---|---|
+| Archer Tower | same | Sharpshooter: same as base | Volley: 3 gold arrows | clear |
+| Sentinel Lens | same | Beacon: same as base (bigger reveal ring only) | Hunter: gold shot | color only |
+| Ember Cannon | same | Inferno: orange shell | Cinder Repeater: base color, faster | color only |
+| Tide Mortar | same | Cluster: same | Siege: same | **none** |
+| Cryo Cannon | same | Deep Freeze (locked to World 6) | Ice Lance: paler color, hidden | **none**; S-241 fixes |
+| Flak Cannon | same | Storm: pale yellow | Seeker: base color | color only |
+| Flamethrower | same | Firestorm: base color | Blue Flame: blue | color only |
+| Acid Sprayer | same | Caustic Cloud: base color | Melt Jet: bright green | color only |
+| Rift Crystal Launcher | same | Ember Crystals: same | Crystal Bloom: same | **none** |
+| Tesla Spire | same | Storm Conduit: purple, 6 arcs | Overcharge: base color | A clear, B none |
+| Laser Turret | same | Twin: a second beam | Focus: same | B none |
+| Harpoon Gun | same | Chain: same | Anchor: thicker rope | slight |
+| Rail Turret | same | Piercing: wider cyan beam | Shatter: gold beam, fire blast | clear |
+| Spike Pit | trap same | Blade: same | Tar: same | **none** |
+| Poison Fog | cloud size only | Dense: wider cloud | Corrosive: same | size only |
+| Gravity Snare | same | Singularity: same | Stasis: same | **none** |
+| Stone Golem | same | Mountain: same | Quake: same | **none** |
+| Frost Totem | same | Glacier: same | Blizzard: same | **none** |
+| Net Boat | same | Grounding: same | Barbed: same | **none** |
+
+**Verdict:** 18 of 19 towers need work (Rail is fine apart from the shared specialty ring). Prompts S-242 to S-245, look only, grouped by weapon family; the Cryo Cannon is S-241. No numbers change, so balance and the Lab are untouched.
+
+**Rank 3:** students pay 200 or more crystals for a specialty and see little or no change; they can not tell at a glance which towers are upgraded or how, which matters for planning a defense.
+
+---
+
 ## Test 113: W5-L1 stage 6, the World batch (S-235 to S-238) on Cinder Gate (Studio 6a510fe, December 15, 2026, Opus)
 
 One Studio commit on 1f0bd4c: 6a510fe "implement Cinder Gate and Cryo Cannon updates".

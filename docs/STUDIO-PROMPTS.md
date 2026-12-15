@@ -33,6 +33,181 @@ Run in this order. Each batch is one AI Studio sitting and ends in a sync.
 
 ---
 
+## Upgrade looks batch: S-242 to S-245 (a second sitting, after the Fixes and balance sync)
+
+Run in order, each in its own AI Studio turn. Sync after S-243 (a save point) and again after S-245. All four are look only; nothing in the fight changes. From Test 113b, the upgrade look audit.
+
+---
+
+## S-242: Specialty rings, plus Archer Tower, Sentinel Lens, Harpoon Gun and Rail Turret upgrade looks
+
+Status: ready (second sitting, after S-239 is synced)
+Prewritten code: no (look only)
+Goes with: Mr. Scott, Dec 15: every weapon's full upgrade and its two specialties must look different; Test 113b (upgrade look audit).
+
+Why: both specialties now show the same pink ring and 4 dots, so no tower shows which specialty it has. The four arrow and beam towers also fire the same shot at level 1 and level 3, and three of their specialties look like the base tower.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-242: Specialty rings, plus Archer Tower, Sentinel Lens, Harpoon Gun and Rail Turret upgrade looks. Look only. Do only this task.
+
+Rules for this whole task (look only):
+- File: src/game/CanvasBattleEngine.ts only. Change only how things are drawn: shot looks made in each tower's firing block (color, size, arc and any new look-only field you add to a projectile, ring or burst, such as tier or specLook), the draw functions (drawProjectiles, drawLightningArcs, drawFogClouds, drawNetCasts, drawRings, drawParticles, drawExplosions) and drawDefenderSprite.
+- Do not change any number that changes the fight: dmg, rate, range, radius, splash, splashRadius, slow, chill, chain, pierce, freeze, pull, burn, hold, hp, timing, flight time, targeting. Leave src/balance/, src/data/, speech, words, save data and every screen alone.
+- Read each tower's level as def.level (1 to 3) and its specialty as def.spec ('a' or 'b', or none). Projectiles already carry sourceDef.
+- Level 1 looks the same as now. Level 2 is a little bigger or brighter than level 1, level 3 clearly more so. Each specialty looks clearly different from level 3 AND from the other specialty, and fits what it does (the words in brackets).
+- No flashing or blinking anywhere: a glow is steady, a sparkle fades. When calm motion is on (isCalmMotion()), skip trails, sparks and moving bits, and keep the shapes and colors so the differences still show.
+- Keep the game fast on a Chromebook: no new images, no per-frame filters on big areas, a few particles at most per shot.
+- Run npm run lint and npm run build.
+
+Part 1, every tower (drawDefenderSprite):
+- Specialty A keeps the pink ring (#e879f9) and a pink last dot. Specialty B gets a lime green ring (#a3e635) and a lime last dot. Level 2 cyan and level 3 gold stay. A student can now tell A from B on any tower at a glance.
+
+Part 2, these towers:
+1. Archer Tower. Level 3: a longer arrow with a short faint streak behind it. Sharpshooter (A) [heavy arrows that reach far and hit hard]: one long, heavy bolt with a bright white-blue streak and a small spark where it hits. Volley (B) [three arrows at once]: keep the three gold arrows; fan them out from the bow so the spread is easy to see.
+2. Sentinel Lens. Level 3: a brighter shot. Beacon Lens (A) [a much bigger ring shows hidden creatures]: a steady pale light on top of the tower and a soft beam sweep at the edge of its reveal ring now and then (slow, no flashing). Hunter Lens (B) [slow, heavy shots that go for hidden creatures first]: a thick gold bolt with a small target mark that shows on the creature it aims at.
+3. Harpoon Gun. Level 3: a bigger harpoon head. Chain Harpoon (A) [hits up to 3 in a line]: the rope is a metal chain, and each creature it passes through gets a small spark. Anchor Harpoon (B) [heavy, punches through armor]: a big anchor-shaped head on a thick rope and a heavy thud ring where it hits.
+4. Rail Turret. Already clear for A and B; only add level 3: a brighter, slightly wider beam than level 1.
+
+Then add a docs/SESSION-LOG.md entry: "S-242: specialty rings (A pink, B lime) and upgrade looks for Archer, Lens, Harpoon and Rail. Look only."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Place each of the four towers three times (Teacher Mode for crystals): leave one at level 1, raise one to level 3, give one specialty A, and on another try specialty B. All four looks of each tower are easy to tell apart.
+3. Every tower with a specialty shows a pink ring (A) or a lime ring (B).
+4. Nothing flashes; with calm motion on the differences still show.
+
+CLAUDE TESTS AFTER:
+Diff against the synced engine: only draw code and look fields changed in the named towers; no fight number changed; s235_238.test.ts and the golden plans unchanged; screenshots of level 1, level 3, specialty A and specialty B for each named tower at both sizes.
+
+---
+
+## S-243: Ember Cannon, Tide Mortar, Flak Cannon, Flamethrower and Acid Sprayer upgrade looks
+
+Status: ready (second sitting, after S-239 is synced)
+Prewritten code: no (look only)
+Goes with: Mr. Scott, Dec 15: every weapon's full upgrade and its two specialties must look different; Test 113b (upgrade look audit).
+
+Why: these five splash and spray towers fire the same shot at level 1 and level 3. Each has one specialty that only changes color, and the Tide Mortar's two specialties look exactly alike.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-243: Ember Cannon, Tide Mortar, Flak Cannon, Flamethrower and Acid Sprayer upgrade looks. Look only. Do only this task.
+
+Rules for this whole task (look only):
+- File: src/game/CanvasBattleEngine.ts only. Change only how things are drawn: shot looks made in each tower's firing block (color, size, arc and any new look-only field you add to a projectile, ring or burst, such as tier or specLook), the draw functions (drawProjectiles, drawLightningArcs, drawFogClouds, drawNetCasts, drawRings, drawParticles, drawExplosions) and drawDefenderSprite.
+- Do not change any number that changes the fight: dmg, rate, range, radius, splash, splashRadius, slow, chill, chain, pierce, freeze, pull, burn, hold, hp, timing, flight time, targeting. Leave src/balance/, src/data/, speech, words, save data and every screen alone.
+- Read each tower's level as def.level (1 to 3) and its specialty as def.spec ('a' or 'b', or none). Projectiles already carry sourceDef.
+- Level 1 looks the same as now. Level 2 is a little bigger or brighter than level 1, level 3 clearly more so. Each specialty looks clearly different from level 3 AND from the other specialty, and fits what it does (the words in brackets).
+- No flashing or blinking anywhere: a glow is steady, a sparkle fades. When calm motion is on (isCalmMotion()), skip trails, sparks and moving bits, and keep the shapes and colors so the differences still show.
+- Keep the game fast on a Chromebook: no new images, no per-frame filters on big areas, a few particles at most per shot.
+- Run npm run lint and npm run build.
+
+1. Ember Cannon. Level 3: a bigger shell with a short ember trail. Inferno Mortar (A) [massive fiery blasts with long reach]: a large shell on a high arc, a big fireball blast with a scorch mark that fades on the ground. Cinder Repeater (B) [rapid-fire shells]: small, quick shells in a flatter arc, each with a thin bright trail, small blasts.
+2. Tide Mortar. Level 3: a bigger shell and a water splash ring where it lands. Cluster Mortar (A) [splits into small shells over a wider blast]: the shell splits into 4 or 5 small shells just before it lands, each with its own small splash, spread across the real blast area. Siege Mortar (B) [one huge shell, slow, hits very hard]: one big dark shell with a heavy shadow on the ground under where it will land, and a heavy blast with a short screen shake (keep the shake small).
+3. Flak Cannon. Level 3: bigger bursts. Storm Flak (A) [bigger bursts over a wider sky]: each shell bursts into a wide ring of shrapnel puffs. Seeker Flak (B) [one heavy shell that tracks a flier]: a single shell with a red guiding light and a curved smoke trail that follows the flier, then one tight blast.
+4. Flamethrower. Level 3: a longer, brighter flame. Firestorm (A) [a wider blast]: a wider orange and red cone with rolling flame. Blue Flame (B) [hotter, narrower]: keep the blue; make it a narrow white-hot core inside the blue.
+5. Acid Sprayer. Level 3: a thicker spray. Caustic Cloud (A) [a wide burst that melts a whole pack]: a green mist that puffs out over the blast area and fades. Melt Jet (B) [a focused stream on one creature]: a thin bright green jet with drips and a hissing glow on the creature it hits.
+
+Then add a docs/SESSION-LOG.md entry: "S-243: upgrade looks for Ember Cannon, Tide Mortar, Flak Cannon, Flamethrower and Acid Sprayer. Look only."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. For each of the five towers, compare level 1, level 3, specialty A and specialty B (Teacher Mode for crystals). All four are easy to tell apart.
+3. Nothing flashes; with calm motion on the differences still show.
+4. Sync now (save point).
+
+CLAUDE TESTS AFTER:
+Diff against the synced engine: only draw code and look fields changed in the named towers; no fight number changed; s235_238.test.ts and the golden plans unchanged; screenshots of level 1, level 3, specialty A and specialty B for each named tower at both sizes.
+
+---
+
+## S-244: Tesla Spire, Laser Turret, Rift Crystal Launcher, Frost Totem and Net Boat upgrade looks
+
+Status: ready (second sitting, after S-239 is synced)
+Prewritten code: no (look only)
+Goes with: Mr. Scott, Dec 15: every weapon's full upgrade and its two specialties must look different; Test 113b (upgrade look audit).
+
+Why: the Rift Crystal Launcher, Frost Totem and Net Boat have no specialty look at all, the Tesla's Overcharge Beam and the Laser's Focus Laser look like the base towers, and none of the five changes at level 3.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-244: Tesla Spire, Laser Turret, Rift Crystal Launcher, Frost Totem and Net Boat upgrade looks. Look only. Do only this task.
+
+Rules for this whole task (look only):
+- File: src/game/CanvasBattleEngine.ts only. Change only how things are drawn: shot looks made in each tower's firing block (color, size, arc and any new look-only field you add to a projectile, ring or burst, such as tier or specLook), the draw functions (drawProjectiles, drawLightningArcs, drawFogClouds, drawNetCasts, drawRings, drawParticles, drawExplosions) and drawDefenderSprite.
+- Do not change any number that changes the fight: dmg, rate, range, radius, splash, splashRadius, slow, chill, chain, pierce, freeze, pull, burn, hold, hp, timing, flight time, targeting. Leave src/balance/, src/data/, speech, words, save data and every screen alone.
+- Read each tower's level as def.level (1 to 3) and its specialty as def.spec ('a' or 'b', or none). Projectiles already carry sourceDef.
+- Level 1 looks the same as now. Level 2 is a little bigger or brighter than level 1, level 3 clearly more so. Each specialty looks clearly different from level 3 AND from the other specialty, and fits what it does (the words in brackets).
+- No flashing or blinking anywhere: a glow is steady, a sparkle fades. When calm motion is on (isCalmMotion()), skip trails, sparks and moving bits, and keep the shapes and colors so the differences still show.
+- Keep the game fast on a Chromebook: no new images, no per-frame filters on big areas, a few particles at most per shot.
+- Run npm run lint and npm run build.
+
+1. Tesla Spire. Level 3: thicker arcs with a soft glow. Storm Conduit (A) [arcs chain across 6 creatures]: keep the purple chains. Overcharge Beam (B) [one surging arc that gets stronger each hit]: one thick white-blue arc locked on a single creature that gets thicker and brighter as its hits build up, and drops back when it switches target.
+2. Laser Turret. Level 3: a brighter beam. Twin Laser (A) [splits the beam onto a second creature]: two beams in two colors (red and orange) from the same lens. Focus Laser (B) [a tighter beam that heats up faster]: a thin beam that turns from red to white-hot as it holds, with a small glowing spot on the creature.
+3. Rift Crystal Launcher. Level 3: bigger shards. Ember Crystals (A) [crystals glow red-hot after 2 seconds and burn]: the crystals on creatures turn from purple to glowing red-orange after 2 seconds, with small embers rising. Crystal Bloom (B) [one huge shard bursts into crystals across a crowd]: one large shard that bursts at the landing spot into a ring of crystal spikes across the blast.
+4. Frost Totem. Level 3: a brighter frost ring on the ground. Glacier Totem (A) [now and then freezes creatures in its ring]: when it freezes, a quick wave of ice crawls out across the ring and frozen creatures wear an ice block that melts away. Blizzard Totem (B) [a wider icy storm that slows and chips packs]: snowflakes and wind streaks that drift around inside its ring all the time.
+5. Net Boat. Level 3: a bigger net. Grounding Nets (A) [pulls fliers down]: when it grounds a flier, a weighted net drops it with a small splash ring. Barbed Nets (B) [nets that hurt]: a dark net with metal barbs that glint, and small red sparks on creatures caught in it.
+
+Then add a docs/SESSION-LOG.md entry: "S-244: upgrade looks for Tesla Spire, Laser Turret, Rift Crystal Launcher, Frost Totem and Net Boat. Look only."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. For each of the five towers, compare level 1, level 3, specialty A and specialty B (the Net Boat needs The Leviathan Deep). All four are easy to tell apart.
+3. Nothing flashes; with calm motion on the differences still show.
+
+CLAUDE TESTS AFTER:
+Diff against the synced engine: only draw code and look fields changed in the named towers; no fight number changed; s235_238.test.ts and the golden plans unchanged; screenshots of level 1, level 3, specialty A and specialty B for each named tower at both sizes.
+
+---
+
+## S-245: Spike Pit, Poison Fog, Gravity Snare and Stone Golem upgrade looks
+
+Status: ready (second sitting, after S-239 is synced)
+Prewritten code: no (look only)
+Goes with: Mr. Scott, Dec 15: every weapon's full upgrade and its two specialties must look different; Test 113b (upgrade look audit).
+
+Why: the four trail defenders look the same at every level, and the Spike Pit, Gravity Snare and Stone Golem specialties look exactly like each other.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-245: Spike Pit, Poison Fog, Gravity Snare and Stone Golem upgrade looks. Look only. Do only this task.
+
+Rules for this whole task (look only):
+- File: src/game/CanvasBattleEngine.ts only. Change only how things are drawn: shot looks made in each tower's firing block (color, size, arc and any new look-only field you add to a projectile, ring or burst, such as tier or specLook), the draw functions (drawProjectiles, drawLightningArcs, drawFogClouds, drawNetCasts, drawRings, drawParticles, drawExplosions) and drawDefenderSprite.
+- Do not change any number that changes the fight: dmg, rate, range, radius, splash, splashRadius, slow, chill, chain, pierce, freeze, pull, burn, hold, hp, timing, flight time, targeting. Leave src/balance/, src/data/, speech, words, save data and every screen alone.
+- Read each tower's level as def.level (1 to 3) and its specialty as def.spec ('a' or 'b', or none). Projectiles already carry sourceDef.
+- Level 1 looks the same as now. Level 2 is a little bigger or brighter than level 1, level 3 clearly more so. Each specialty looks clearly different from level 3 AND from the other specialty, and fits what it does (the words in brackets).
+- No flashing or blinking anywhere: a glow is steady, a sparkle fades. When calm motion is on (isCalmMotion()), skip trails, sparks and moving bits, and keep the shapes and colors so the differences still show.
+- Keep the game fast on a Chromebook: no new images, no per-frame filters on big areas, a few particles at most per shot.
+- Run npm run lint and npm run build.
+
+1. Spike Pit. Level 3: taller, sharper spikes. Blade Pit (A) [sharper spikes, huge damage]: steel blades in place of spikes, with a cold glint now and then. Tar Pit (B) [sticky tar slows creatures]: a pool of black tar around the spikes with slow bubbles, and creatures in it leave small tar drips.
+2. Poison Fog. Level 3: a thicker cloud. Dense Fog (A) [a wider cloud]: keep the wider cloud; make it a heavier, darker yellow-green. Corrosive Fog (B) [eats armor longer and hits harder]: a sharper acid-green cloud with small hissing sparks on creatures inside it.
+3. Gravity Snare. Level 3: a stronger purple swirl. Singularity Well (A) [pulls creatures back and cracks armor]: a dark center with streaks spiraling inward, and a visible tug line on a creature when it is pulled. Stasis Anchor (B) [briefly locks creatures in place]: a wide pale violet ring; when it locks creatures, they show a still violet shell for the lock time.
+4. Stone Golem. Level 3: a bigger golem with glowing rune cracks. Mountain Golem (A) [huge and tough, holds 6]: bigger and bulkier with moss and stone plates. Quake Golem (B) [every slam hits all it holds]: each slam sends a dust shock ring across the ground under the creatures it holds. Keep its health bar as it is.
+
+Then add a docs/SESSION-LOG.md entry: "S-245: upgrade looks for Spike Pit, Poison Fog, Gravity Snare and Stone Golem. Look only."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. For each of the four, compare level 1, level 3, specialty A and specialty B. All four are easy to tell apart.
+3. Nothing flashes; with calm motion on the differences still show.
+4. Sync now (end of the batch).
+
+CLAUDE TESTS AFTER:
+Diff against the synced engine: only draw code and look fields changed in the named towers; no fight number changed; s235_238.test.ts and the golden plans unchanged; screenshots of level 1, level 3, specialty A and specialty B for each named tower at both sizes.
+
+---
+
 ## S-241: The Cryo Cannon looks different when upgraded (Fixes and balance batch)
 
 Status: ready (run after S-240, before S-239)
