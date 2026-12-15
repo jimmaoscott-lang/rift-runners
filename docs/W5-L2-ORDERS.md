@@ -2,7 +2,7 @@
 
 Written December 15, 2026 (Claude, Opus), with the W5-L2 brief (`docs/BRIEF-W5-L2.md`). Checked with `tools/word_plan/check_passages.py`. Keys and tap choices: `tools/battle-orders/w5l2_orders.py`.
 
-No plural or -s endings (they wait for World 7), so a creature type is named in the singular ("the drake", "the mite herd", "the imp flock"). Names on the cards: the Lava Drake is "the drake", the Cinder Swarm is "the mites" (question 2 of the brief; if Mr. Scott keeps the name Cinder Swarm, "mites" becomes "small beasts" at stage 2), the Magma Slug "the slug", the Ash Imp "the imp", the Barnacle Brute "the brute", the Tide Runner "the quick beast", the Jelly Drifter "the float beast". The Rocket Launcher's shot is "a burst" (rocket has two syllables, taught in World 6). The Anchor is "the shrine". No "gun" and no "fire" in reading text.
+No plural or -s endings (they wait for World 7), so a creature type is named in the singular ("the drake", "the mite herd", "the imp flock"). Names on the cards: the Lava Drake is "the drake", the Spark Mite (code id `cinderswarm`; renamed by Mr. Scott, Dec 15) is "the mite" or "the mite herd", the Magma Slug "the slug", the Ash Imp "the imp", the Barnacle Brute "the brute", the Tide Runner "the quick beast", the Jelly Drifter "the float beast". The Rocket Launcher's shot is "a burst" (rocket has two syllables, taught in World 6). The Anchor is "the shrine". No "gun" and no "fire" in reading text.
 
 ## Battle orders (48, 5 a battle)
 

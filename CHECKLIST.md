@@ -400,7 +400,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L1 stage 8: Mr. Scott's play check (Dec 15): nothing wrong
   - [x] W5-L1 stage 9 closed (Dec 15, Test 115): golden set saved on Studio a10568b; World 4 map repaint moved 0 golden plans
   - [x] W5-L2 brief (stage 1, Opus, Dec 15): docs/BRIEF-W5-L2.md, orders and scout reports (docs/W5-L2-ORDERS.md), art list Level 2, DESIGN.md 23
-  - [ ] Mr. Scott answers the three W5-L2 questions (one road; Cinder Swarm name; pictures on the scout report)
+  - [x] Mr. Scott answered the three W5-L2 questions (Dec 15): one road; rename to Spark Mite; words only on the scout report
   - [ ] Mr. Scott paints the W5-L2 map (1b, art W5-L2-A) and syncs; Claude traces it and reruns the numbers (Opus or Sonnet)
   - [ ] W5-L2 sprites banked (W5-L2-B to D), any time before the World sitting
   - [ ] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (quality 80); Mr. Scott gives AI Studio the line directly

@@ -28,7 +28,7 @@ Updated December 15, 2026 (W5-L1 closed; W5-L2 brief written; Test 115 is the ne
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
-- **Mr. Scott (W5-L2, stage 1):** answer the three questions at the end of `docs/BRIEF-W5-L2.md` (one road; rename Cinder Swarm to Spark Mite; words only on the scout report). Then paint the map from `docs/ART-LIST-W5.md` (W5-L2-A), sync, and bring it to Claude to trace (stage 1b). The three sprites (W5-L2-B to D) can be banked any time before the World sitting.
+- **Mr. Scott (W5-L2, stage 1b):** questions answered Dec 15 (one road, Spark Mite, words only). Paint the map from `docs/ART-LIST-W5.md` (W5-L2-A), sync, and bring it to Claude to trace (stage 1b). The three sprites (W5-L2-B to D) can be banked any time before the World sitting.
 - **Mr. Scott, Dec 16 (after the voice limit resets):** run S-231B (8 clips left), sync. Then Claude (Sonnet) re-runs cutscene_clip_check.py (98 good).
 - **Mr. Scott, when convenient (rank 3, Test 115):** tell AI Studio: "Re-save the five World 4 stormy maps and the ten World 4 v3 cutscene pictures as JPG quality 80, same size and names, under 300 KB each where possible. Change nothing else." Sync.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).

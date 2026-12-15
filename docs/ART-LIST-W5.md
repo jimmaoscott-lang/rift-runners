@@ -122,7 +122,7 @@ Make a game sprite of an Ash Imp creature for a teen fantasy tower defense game,
 
 ## Level 2: Lava Steps
 
-Reading lesson: er, ir and ur (one sound, three spellings). One rift. The road steps down a volcano slope in four terraces to the east cliff, turns, and steps back down in four terraces to the Rift Anchor (an old black-stone shrine). A lava fall runs down the slope under one bridge and pools inside the bend. New tower: Rocket Launcher. New creatures: Lava Drake and Cinder Swarm (name: question 2 of the brief). Brief: `docs/BRIEF-W5-L2.md` (sections 1, 3, 4 and 10).
+Reading lesson: er, ir and ur (one sound, three spellings). One rift. The road steps down a volcano slope in four terraces to the east cliff, turns, and steps back down in four terraces to the Rift Anchor (an old black-stone shrine). A lava fall runs down the slope under one bridge and pools inside the bend. New tower: Rocket Launcher. New creatures: Lava Drake and Spark Mite (code id `cinderswarm`; renamed by Mr. Scott, Dec 15). Brief: `docs/BRIEF-W5-L2.md` (sections 1, 3, 4 and 10).
 
 **Order (map first):** the map (W5-L2-A) in its own short sitting, synced, so Claude can trace it (stage 1b). The three sprites any time before the World sitting. All four together: under 0.5 MB, 4 files.
 
@@ -174,17 +174,17 @@ Make a game sprite of a Rocket Launcher defender tower for a teen fantasy tower 
 Make a game sprite of a Lava Drake creature for a teen fantasy tower defense game, in the same style as the Ash Imp sprite (src/assets/images/sprite_ash_imp_1797305663455.jpg). A lean winged drake, like a small dragon, covered in thick black armor plates like cooled lava, with glowing orange cracks between the plates, leathery dark wings with ember-red edges, a long tail and purple glowing eyes. In flight with wings spread, facing right. Heavy and menacing, not cute. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_lava_drake_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W5-L2-D. Cinder Swarm (creature sprite; name to be confirmed, question 2)
+### [ ] W5-L2-D. Spark Mite (creature sprite)
 
 - **Where used:** the new ground creature (code id `cinderswarm`, health 60, fast, comes 12 to 22 at a time). Fire does nothing to it.
 - **Must show:** one small six-legged mite or beetle made of glowing cinders: a round body of black crust with bright orange glowing cracks, thin ash-gray legs, small mandibles. Running, facing right. One creature per sprite; the game draws many of them.
 - **Different from:** the Cinder Imp from World 2 (a red imp on two legs) and the Ash Imp (winged): this one is a bug.
-- **Spec:** `src/assets/images/sprite_cinder_swarm_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square. Drawn at normal creature size.
+- **Spec:** `src/assets/images/sprite_spark_mite_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square. Drawn at normal creature size.
 - **Check it:** at 64 pixels you see a glowing ember bug; not an imp; not cute.
 - **Art request:**
 
 ```
-Make a game sprite of a small ember mite creature for a teen fantasy tower defense game, in the same style as the Magma Slug sprite (src/assets/images/sprite_magma_slug_1797305456277.jpg). One small six-legged mite like a beetle, made of glowing cinders: a round body of black crust with bright orange glowing cracks, thin ash-gray legs, small mandibles, a faint purple glow in its eyes. Running, facing right. Menacing, not cute: no big round eyes, no smile. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_cinder_swarm_<number>.jpg, 512 x 512 JPG, under 120 KB.
+Make a game sprite of a Spark Mite creature for a teen fantasy tower defense game, in the same style as the Magma Slug sprite (src/assets/images/sprite_magma_slug_1797305456277.jpg). One small six-legged mite like a beetle, made of glowing cinders: a round body of black crust with bright orange glowing cracks, thin ash-gray legs, small mandibles, a faint purple glow in its eyes. Running, facing right. Menacing, not cute: no big round eyes, no smile. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_spark_mite_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
 ### Effects drawn by code (written with the World prompt)
@@ -200,7 +200,7 @@ From the locked Power Plan (`docs/POWER-PLAN.md`, `docs/ARSENAL.md`). Names may 
 
 | Level | Tower | Creatures |
 |---|---|---|
-| W5-L2 Lava Steps | Rocket Launcher | Lava Drake, Cinder Swarm |
+| W5-L2 Lava Steps | Rocket Launcher | Lava Drake, Spark Mite |
 | W5-L3 Obsidian Hall | Prism Tower | Obsidian Knight, Smoke Phantom |
 | W5-L4 Charger Ridge | Shock Trap | Rock Charger, Ember Hound |
 | W5 boss Titan Forge | Plasma Cannon | The Ashfall Titan, Fire Elemental |

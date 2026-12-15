@@ -163,4 +163,6 @@ Every tower passes on the draft. The new tower is wanted but not required (5 und
 2. **The name "Cinder Swarm."** World 2 has the Cinder Imp, and "swarm" cannot be read until W5-L3, so the cards would need another name anyway. My pick: rename it **Spark Mite** (both words can be read now; the cards say "the mite herd"). The other way: keep Cinder Swarm; the cards say "the small beast".
 3. **Pictures on the scout report.** My pick: words only on the report, and the creature pictures show after the student answers (so the reading does the work). The other way: a small picture beside each name.
 
+**Answers (Mr. Scott, Dec 15):** 1. One road is fine. 2. Rename to Spark Mite (code id stays `cinderswarm`, the Power Plan's; cards say "the mite herd"). 3. Words only on the scout report; pictures show after the answer.
+
 Decided without asking (reading and balance are Claude's call): the stair map and the pool spot; the rocket blast hits ground and air; Pirate Wraiths cut, Runners and Brutes added; swarm at 85%; waves reordered for the scout reports; half flocks on Easy; draft health; two runes swapped; tap choice rules for one sound with three spellings; the Spanish tap check for er, ir and ur; singular names on cards; scout reports before Waves 3, 5 and 7 (the built schedule).
