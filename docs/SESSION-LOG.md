@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: Test 113, W5-L1 stage 6 (Opus)
+
+Studio read at 6a510fe; Studio repo only read.
+- Mr. Scott ran S-235 to S-238 and synced, and pasted his listening list (15 clips).
+- Code: the edits files on a clean 1f0bd4c equal 11 of 12 synced files; the engine differs only in the three marked looks. Lint, build, s235_238 9 of 9, browser 14 of 14 and 22 of 22 at both sizes.
+- Balance on the built level: smart plans exactly as stage 2; robot Easy 97, Hard 41 (stage 2 47, not explained; floor only); rule 3 Tesla 14 under (passes); Test Plans identical; new alarm "required tower: Cryo Cannon on Hard (new tower)", kept. "Too strong alone" on Hard kept (Claude); his stage 8 play adds a Tesla-only Hard try.
+- Placement section for Cinder Gate added to placement-check.html (tools/placement/s237_pictures.py; needs STUDIO=<studio clone>).
+- Listening: 15 wrong. "tast" was Claude's error (sound spelling of "taste" in the W4-L5 list); fixed in docs/word-ipa.json and the two W4-L5 sources. Scan: no other choice shares its target's sound. S-240 written (re-record 15). S-235 to S-238 marked tested.
+- Next: Fixes and balance sitting (S-240, then S-239, sync), then his stage 8 play. S-231 still due Dec 16.
+
+---
+
 ## December 15, 2026: Test 112, W5-L1 Words batch checked, stage 4 pages rebuilt
 
 Opus. Studio read at 1f0bd4c; Studio repo only read.

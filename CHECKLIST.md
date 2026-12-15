@@ -392,10 +392,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L1 stage 2 prewrite (Dec 15): rule 3 on the Tesla fixed in the waves (11 to 13 points under, was 22); health 0.08, 0.17, 0.26, 0.29 from the smart plans; three batches written and prewritten (S-233 to S-239; brief section 1c)
   - [x] W5-L1 stage 3: Mr. Scott ran the Words batch (S-233, S-234), synced (Studio 1f0bd4c); Claude checked (Test 112): files equal studio-code, s233 7 of 7, s234 8 of 8 with CLIPS=1
   - [x] W5-L1 stage 4a: Claude rebuilt the listening page (242 under Changed only) and the learning card page (37 lines, 5 worlds; test_page ALL PASS at both sizes)
-  - [ ] W5-L1 stage 4b: Mr. Scott listens (Changed only, Play changed, mark Wrong, Copy my list) and pastes the list, or says "all good" or "skip"
-  - [ ] W5-L1 stage 5: Mr. Scott runs the World batch (S-235, S-236, S-237, S-238; sync after S-238)
-  - [ ] W5-L1 stage 6: Claude tests the synced level (Opus, first level of a world): files against studio-code, smart plans and robot floor on the built level, rule 3 on the Tesla (13 under at stage 2), "too strong alone", the placement check page
-  - [ ] W5-L1 stage 7: Fixes and balance batch (S-239 world colors is ready; plus what stage 6 finds)
+  - [x] W5-L1 stage 4b: Mr. Scott listened (Dec 15): 15 clips wrong across older levels; S-240 re-records them
+  - [x] W5-L1 stage 5: Mr. Scott ran the World batch (S-235 to S-238), synced (Studio 6a510fe)
+  - [x] W5-L1 stage 6 (Test 113, Dec 15): files equal studio-code (engine: looks only), 9 of 9, browser 14 and 22 at both sizes, smart plans unchanged, rule 3 Tesla 14 under, too strong alone kept, placement section added
+  - [ ] W5-L1 stage 7: Mr. Scott runs S-240 (15 re-records), then S-239 (World 5 colors), syncs after S-239; Claude (Sonnet) checks
+  - [ ] W5-L1 stage 8: Mr. Scott plays Normal and Expert, 10 words on the mic, one Hard win with Tesla Spires only; reports only problems
   - [ ] W5-L1 cutscene scripts (opening, victory, defeat) in tools/cutscenes/scripts_source.py; S-233 ships caption-only stand-ins
   - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)

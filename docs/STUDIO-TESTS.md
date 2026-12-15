@@ -4,6 +4,45 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 113: W5-L1 stage 6, the World batch (S-235 to S-238) on Cinder Gate (Studio 6a510fe, December 15, 2026, Opus)
+
+One Studio commit on 1f0bd4c: 6a510fe "implement Cinder Gate and Cryo Cannon updates".
+
+**Code against studio-code**
+- The S-235 to S-238 edit files applied to a clean 1f0bd4c (tools/studio-tests/apply_edits_inplace.py) give 11 of 12 changed source files byte for byte: level1.ts, buildGround.ts, sim.ts, bot.ts, testPlans.ts, plannedLevels.ts, intel.ts, ellSpanish.ts, sprites.ts, BattleHUD.tsx, metrics.ts.
+- CanvasBattleEngine.ts differs only inside the three spots marked "AI Studio may restyle": the NO HARM puff (adds a soft gray ring), the Cryo shell (a six-sided ice shell with a short vapor trail and a pale ring where it lands) and the cooled Magma Slug (darker blue-gray plus steady frost specks). No number, timing or rule changed. Nothing flashes; the shell turns as it flies.
+- Note for later sessions: `tools/studio-tests/w5l1/s238_patch.py` no longer applies to 1f0bd4c (it expects the stand-in comment from the scratch chain). The edits files are the shipped truth; use apply_edits_inplace.py.
+
+**Build and play**
+- Lint and build pass.
+- s235_238.test.ts on the synced build: 9 of 9 (Cryo Cannon numbers and 1 s slow, fireproof rule, frost stops slug healing, map equals the trace, no tower on lava, no trail defender on a bridge, waves, Easy flocks, health, 640 crystals; the best plan wins Expert with a 95% reader, Anchor 16 and 17).
+- s235_237_game.py 14 of 14 and s237_238_play.py 22 of 22 at 1366 x 768 and 1093 x 614. Console clean apart from the speech worker, which this computer cannot reach.
+
+**Balance on the built level (Lab output: tools/studio-tests/w5l1/stage6/)**
+| | Health | Smart plan (stage 2) | Smart plan (built) | Robot winning plans |
+|---|---|---|---|---|
+| Easy | 0.08 | careless 8 of 8, Anchor 20 | same | 97% (stage 2: 96) |
+| Normal | 0.17 | careless 5 of 8 | same | not rerun |
+| Hard | 0.26 | best 8 of 8, Anchor 20; careless 0 of 8 | same | 41% (stage 2: 47) |
+| Expert | 0.29 | best, 95% reader, 8 of 8, Anchor 14.4 | same | not rerun |
+
+- Rule 3 on Hard: without the Tesla Spire the robot's winning plans fall from 41 to 27, 14 points under (limit 15). Passes, close to the line (stage 2: 13).
+- The robot reads Hard 6 points lower than at stage 2 on the same code and seeds. Not explained (the sim, waves, map, ground and tower list are identical). The robot is a floor alarm only, so no change.
+- Test Plans: every row identical to stage 2 (Golem trap 0 of 8 on Hard and Expert, Build only Hard 6 of 8, Counter plan 8 of 8). Alarms: too strong alone on Hard for the Tesla, Harpoon and Laser (8 of 8 each, the brief's watch item, same as stage 2), plus one new: "required tower: Cryo Cannon on Hard (new tower)". The new one comes from the robot's lower Hard numbers. The new tower being needed on Hard is the level's lesson (frost stops the slug healing); World 4 raised the same alarm for the Tesla and kept it.
+- **"Too strong alone" verdict (Claude):** keep. It fires on Hard only, never on Expert, and W4-L5 closed the same alarm. Mr. Scott's stage 8 play adds one check: try one Hard win with one tower type (Tesla only); tell Claude if it felt like a cheat, and Hard health goes up then.
+- Placement: 1,209 tower spots (754 within 160 px of a road), none on a road, lava pool, rift or the gate. New section at the top of placement-check.html (tools/placement/s237_pictures.py).
+
+**Listening list (stage 4b, Mr. Scott, Dec 15): 15 clips marked wrong.** Twelve made-up tap choices (coant, coash, doan, moath, soath, sproat, chout, mutch, paf, tast, vlew), two runes (noaf, tenk) and two sound tiles (snd:tr, snd:u_e_oo). Most are older levels (World 2 to World 4); none are Cinder Gate words. One was Claude's error: "tast" (beside the rune "taist") had the sound spelling of "taste" in the W4-L5 list, so its clip says the right answer. Fixed in docs/word-ipa.json, docs/drafts/w4l5-word-ipa.json and tools/studio-tests/w4l5_list.py (now /tæst/). A scan of every level found no other tap choice that shares its target's sound spelling. The edges of all 15 clips measure clean (quiet start and end), so the problem is the spoken sound. S-240 re-records all 15.
+
+**Not checked here:** audio by ear, the real mic, how the new looks feel to a player (Mr. Scott judges the look).
+
+**Ranked problems**
+1. Rank 2: 15 clips say the wrong sound (Mr. Scott's list). Tap choices that sound like the right answer give a student two right-sounding answers. Fix: S-240 (audio only).
+2. Rank 4 (watch): one tower type alone wins Hard (Tesla, Harpoon or Laser). Kept; checked in his stage 8 play.
+3. Rank 4 (watch): rule 3 on the Tesla is 14 points under, one point inside the limit.
+
+---
+
 ## Test 112: W5-L1 Words batch (S-233, S-234) checked (Studio 1f0bd4c, December 15, 2026, Opus)
 
 One Studio commit on d8e5568: 1f0bd4c "open World 5 (Cinder Gate) with ar and or sound rules".

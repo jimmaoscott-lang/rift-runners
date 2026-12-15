@@ -29,13 +29,75 @@ Run in this order. Each batch is one AI Studio sitting and ends in a sync.
 
 1. **Words** (stage 3): S-233, then S-234. Sync after S-234. Then the listening page (stage 4).
 2. **World** (stage 5): S-235, S-236, S-237, S-238. Sync once after S-238. The map and the three pictures are already banked (Studio d8e5568), so nothing here needs new art. AI Studio's time goes to how the Cryo Cannon's shot, the NO HARM puff and the cooled slug look.
-3. **Fixes and balance** (stage 7): S-239 is ready now. Claude adds the rest after the stage 6 test.
+3. **Fixes and balance** (stage 7): S-240 (re-records from Mr. Scott's listening list), then S-239 (World 5 colors). Sync after S-239. The stage 6 test (Test 113) found no code or balance fix to add.
+
+---
+
+## S-240: Re-record 15 clips Mr. Scott marked wrong (Fixes and balance batch)
+
+Status: ready (run first in the Fixes and balance sitting, then S-239, then sync)
+Prewritten code: none needed (audio only)
+Goes with: Mr. Scott's batched listening list, Dec 15 (stage 4); Test 113.
+
+Why: Mr. Scott listened and marked 15 clips wrong. Twelve are made-up tap choices set beside a real word so students compare one sound. If the made-up choice sounds like the real word (chout like shout, coant like count, sproat like sprout), the tap question has two right-sounding answers. One more is a rune (noaf), one is a W2 rune (tenk) and two are sound tiles (snd:tr, snd:u_e_oo). One mistake was Claude's: "tast" had the sound spelling of "taste" in Claude's W4-L5 list, so its clip says the right answer. That spelling is fixed in docs/word-ipa.json (now /tæst/). No other choice in the game shares its target's sound spelling (Claude checked every level).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-240: re-record 15 clips in public/assets/audio/words/sprite.mp3. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section; "es" timings only if they have to move), docs/SESSION-LOG.md.
+Leave alone: everything in src/, scripts/, all other word and sound clips, the "es" Spanish audio, UI sounds and rule clips, word lists and levels.
+
+Record in Leda's voice, American English, each from a new take. Mr. Scott listened to the current clips and marked every one wrong. Most are made-up words. Read each one exactly as spelled, by its letter sounds. The voice must never swap in the real word written in the "must not sound like" note.
+
+Made-up tap choices with a long o (the o of "go", /oʊ/):
+1. "coant" /koʊnt/. k, long o, n, t. Rhymes with "don't". Must not sound like "count" or "can't".
+2. "coash" /koʊʃ/. k, long o, sh. Like "coach" but ending in sh. Must not sound like "coach" or "cash".
+3. "doan" /doʊn/. Rhymes with "loan" and "phone". Must not sound like "down" or "Don".
+4. "moath" /moʊθ/. Rhymes with "both". Must not sound like "mouth" or "math".
+5. "soath" /soʊθ/. Rhymes with "both". Must not sound like "south" or "sooth".
+6. "sproat" /sproʊt/. Rhymes with "boat" and "float". Must not sound like "sprout" or "sprite".
+
+Made-up tap choices with other sounds:
+7. "chout" /tʃaʊt/. ch as in "chin", then "out". Rhymes with "out". Must start with ch: must not sound like "shout".
+8. "mutch" /mʌtʃ/. Sounds exactly like the word "much" (short u as in "cup"). Must not sound like "match".
+9. "paf" /pæf/. Short a as in "cat". Rhymes with "half" and "laugh". Must not sound like "puff", "pave", "pafe" or "poff".
+10. "tast" /tæst/. Short a as in "cat". Rhymes with "fast" and "last". Must not sound like "taste" (its partner on screen is "taist", which says "taste").
+11. "vlew" /vluː/. v, l, then the oo of "moon". Rhymes with "blew" and "flew". Must start with a clear v: must not sound like "blew" or "flew".
+
+Runes:
+12. "noaf" /noʊf/. Rhymes with "loaf". Must not sound like "nof", "naf" or "nuff".
+13. "tenk" /tɛŋk/. Short e as in "bed", then the nk of "sink" and "bank". Must not sound like "tank", "think", "tech" or "ten".
+
+Sound tiles (spoken, never sung or held on one note; no "uh" after):
+14. "snd:tr" /tɹ/. The tr at the start of "trip" and "truck", nothing after it. Must not sound like "truh", "ter" or "chr".
+15. "snd:u_e_oo" /uː/. The oo of "moon" and "blue". Must not start with a y (not "you"), and must not sound like the oo of "book".
+
+If the voice keeps the wrong sound with the plain spelling, give it a hint spelling for the take (for example "kohnt", "kohsh", "dohn", "mohth", "sohth", "sprohte", "chowt", "much", "paff", "tasst", "vloo", "nohf", "tenk as in bank with e", "trrr" cut short, "oo") and keep the clip's key name exactly as it is.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Sound tiles: the same edges, as short as the sound itself. Append the new takes to the end of the sprite; do not move any other clip.
+
+Before packing, listen back to each new take (or have the model write down what it hears). If it does not match the notes above, record it again. In your reply, say how you checked each one.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-240: re-recorded 15 clips from Mr. Scott's listening list (coant, coash, doan, moath, soath, sproat, chout, mutch, paf, tast, vlew, noaf, tenk, snd:tr, snd:u_e_oo)" with the check:audio output.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Then run S-239, and sync once after S-239.
+3. On the listening page (Ctrl + Shift + R, after Claude rebuilds it), Changed only shows the 15 clips; each one matches its note above. The tap choices no longer sound like the right answer.
+
+CLAUDE TESTS AFTER:
+- Only those 15 manifest entries move; every other clip's start and length is unchanged; check:audio reads tast as /tæst/; listening page rebuilt with the 15 under Changed only.
 
 ---
 
 ## S-239: World 5 colors (Fixes and balance batch)
 
-Status: ready (run it in the Fixes and balance sitting; Claude adds any fix prompts from the stage 6 test above this one)
+Status: ready (run it in the Fixes and balance sitting, after S-240; sync after it)
 Prewritten code: no (look only)
 Goes with: W5-L1 stage 7 (Build C, Fixes and balance).
 
@@ -67,7 +129,7 @@ Only the three color lists changed; title screen and Level Report at both sizes;
 
 ## S-238: Cinder Gate's waves, towers, start crystals and health
 
-Status: ready
+Status: tested (Test 113, Studio 6a510fe)
 Prewritten code: yes (studio-code/S-238)
 Goes with: W5-L1 stage 5 (Build B, World). Run last, after S-235, S-236 and S-237. **Sync now** (the end of the batch).
 
@@ -105,7 +167,7 @@ Studio files equal studio-code S-233 to S-238 applied to d8e5568; s235_238.test.
 
 ## S-237: Cinder Gate's map, the lava pools and the bridges
 
-Status: ready
+Status: tested (Test 113, Studio 6a510fe)
 Prewritten code: yes (studio-code/S-237)
 Goes with: W5-L1 stage 5 (Build B, World). Run after S-236.
 
@@ -143,7 +205,7 @@ Studio files equal studio-code applied; s235_238.test.ts with UPTO=237, 7 of 7; 
 
 ## S-236: The Magma Slug, the Ash Imp and the two World 5 rules
 
-Status: ready
+Status: tested (Test 113, Studio 6a510fe)
 Prewritten code: yes (studio-code/S-236)
 Goes with: W5-L1 stage 5 (Build B, World). Run after S-235. The two pictures are banked.
 
@@ -181,7 +243,7 @@ Studio files equal studio-code applied, apart from the marked looks; s235_238.te
 
 ## S-235: The Cryo Cannon
 
-Status: ready
+Status: tested (Test 113, Studio 6a510fe)
 Prewritten code: yes (studio-code/S-235)
 Goes with: W5-L1 stage 5 (Build B, World). Run first in the batch. The picture is banked.
 

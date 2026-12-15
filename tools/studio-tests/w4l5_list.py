@@ -87,7 +87,7 @@ OVERRIDE = {
     "loam": "loʊm", "hoke": "hoʊk", "hake": "heɪk", "croke": "kɹoʊk", "crake": "kɹeɪk", "vrook": "vɹʊk",
     "breek": "bɹik", "rif": "ɹɪf", "rafe": "ɹeɪf", "fom": "fɑm", "vreath": "vɹɛθ", "broath": "bɹoʊθ",
     "drim": "dɹɪm", "droam": "dɹoʊm", "hoot": "hut",
-    "chil": "tʃɪl", "chol": "tʃɑl", "tast": "teɪst", "tist": "tɪst", "pof": "pɑf", "paf": "pæf", "shode": "ʃoʊd",
+    "chil": "tʃɪl", "chol": "tʃɑl", "tast": "tæst", "tist": "tɪst", "pof": "pɑf", "paf": "pæf", "shode": "ʃoʊd",
     "shade": "ʃeɪd", "vit": "vɪt", "vat": "væt", "crote": "kɹoʊt", "crate": "kɹeɪt", "snaf": "snæf", "snif": "snɪf",
     "slom": "slɑm", "slam": "slæm", "floke": "floʊk", "flake": "fleɪk", "smad": "smæd", "smid": "smɪd",
     "smoach": "smoʊtʃ", "smatch": "smætʃ", "drosh": "dɹɑʃ", "drash": "dɹæʃ", "spouk": "spaʊk", "spake": "speɪk",
