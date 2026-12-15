@@ -1,4 +1,4 @@
-# Shared helper: open World 3 Level 2 battle with all levels unlocked. Returns page with window.__eng.
+# Shared helper (Dec 15: now also closes the student code card): open World 3 Level 2 battle with all levels unlocked. Returns page with window.__eng.
 import asyncio, json, re
 URL="http://localhost:8765/rift-runners-studio/"
 KEY='rift_runners_gemini_w1l1_v1'
@@ -30,6 +30,9 @@ async def open_level(b, W, H, world=3, level=2, diff='Normal', reduced=False, ex
   pg.on("console", lambda m: pg._errs.append(m.text) if m.type=="error" else None)
   pg.on("pageerror", lambda e: pg._errs.append(str(e)))
   await pg.goto(URL,wait_until="networkidle")
+  await pg.wait_for_timeout(800)
+  sk=pg.get_by_role("button",name="I don't have a code")  # Dec 15: the student code card (S-216) covers the title screen
+  if await sk.count(): await sk.first.click(); await pg.wait_for_timeout(400)
   await pg.get_by_role("button",name=f"World {world}:",exact=False).first.click(); await pg.wait_for_timeout(300)
   await pg.locator("button").filter(has_text=f"{level} ").nth(0).click() if False else None
   ok=await pg.evaluate("(n)=>{const b=[...document.querySelectorAll('button')].find(e=>e.offsetParent && e.innerText.trim().startsWith(n+' ') || (e.offsetParent && e.innerText.trim().startsWith(n+'\\n'))); if(b){b.click();return b.innerText.replace(/\\s+/g,' ')} return null}", str(level))

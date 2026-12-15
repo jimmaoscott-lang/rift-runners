@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: Test 110, restart Final Wave bug reproduced, S-232 written (Sonnet)
+
+- Mr. Scott said S-231 is synced and asked for a clip check, the restart bug reproduced, and S-232 written.
+- Studio main is still 6f7d4a3 (Dec 14, W4 boss victory video). None of the 15 S-231 clips are in it (`cutscene_clip_check.py`: 83 good, 2 problems, 13 missing). Told Mr. Scott; he re-syncs. W4 video checked: 16.0 s, 0 flashes.
+- Reproduced the bug in headless Chrome (both sizes, loss and win, W3-L2 and W1-L2): after Play again a FINAL WAVE banner shows about 3 s, and wave 1 gets no banner. The HUD, engine and locks are right. Cause: the wave banner effect in App.tsx runs with the old snapshot in the same pass as the setup effect's reset.
+- Fix written and tested on a scratch copy: studio-code/S-232 (App.tsx, four edits). New `tools/studio-tests/s232_restart_banner.py` (9 of 15 before, 15 of 15 after at both sizes); `s227_228_cutscenes.py` 22 of 22. `w3l2_open.py` now closes the student code card.
+- Prompt S-232 in docs/STUDIO-PROMPTS.md; S-231 marked "sent". Studio repo only read.
+
+---
+
 ## December 15, 2026: Test 109, cutscene batch and graphics checked, S-231 written (Opus)
 
 - Mr. Scott asked for a check of the repo updates, the World 1 and 2 words, the cutscenes and the graphics work.

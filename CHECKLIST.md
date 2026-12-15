@@ -14,8 +14,10 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 ## Do next
 
-**Bug report (Mr. Scott, Dec 13): after restarting a level, some waves show "Final Wave" when they should show wave 1.** First thing after Test 109 (not started Dec 15). Look at `snap.finalWave` and `nextIsFinal` in `src/components/BattleHUD.tsx` (lines about 499 to 600) and where the battle sets `finalWave` on restart (probably left over from the last attempt, or computed before the new level's waves load). Reproduce in headless Chrome: play to the last wave, press Play again, read the wave label at the start. Rank 2 if it repeats on every restart. Then write a small fix prompt (S-232).
-- [ ] Reproduce and rank the restart wave label bug
+**Restart "Final Wave" bug (Mr. Scott, Dec 13): reproduced Dec 15 (Test 110), rank 2, fix is S-232 (prewritten).** Cause: the wave banner effect in App.tsx reads the last attempt's snapshot on Play again.
+- [x] Reproduce and rank the restart wave label bug (Test 110)
+- [ ] Mr. Scott runs S-232 (App.tsx, four small edits) and syncs; Claude re-runs `s232_restart_banner.py` (15 of 15 at both sizes)
+- [ ] S-231 is not on GitHub (Studio still 6f7d4a3): Mr. Scott re-syncs; Claude re-runs `cutscene_clip_check.py` (98 good)
 
 **Balance note (Mr. Scott, Dec 12):** after playing The Mirror Shoals he thinks every level is a tiny bit easy. No change now (his earlier call: balance may move across the board once students play). Bring it up when World 4 is complete.
 

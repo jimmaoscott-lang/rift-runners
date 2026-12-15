@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 15, 2026 (Test 109; S-231 written). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 15, 2026 (Test 110; S-232 written). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 15, 2026 (Test 109; S-231 written). Keep this to one page. Repl
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 15 (Test 110, Sonnet): Studio on GitHub is 6f7d4a3 (adds the W4-L5 boss victory video, 0 flashes); S-231's clips are not there yet (13 still missing), so Mr. Scott re-syncs. The restart "Final Wave" bug is reproduced (rank 2): Play again flashes a FINAL WAVE banner for 3 seconds and the new run's waves 1 to 6 get no banner; the top bar and engine are right. S-232 fixes it (prewritten, one file, tested 15 of 15 at both sizes on a scratch copy).
 - Dec 15 (Test 109, Opus): Studio 022bd2e checked. World 1 and 2 words unchanged. Cutscenes: S-227 and S-228 in; World 1 and 2 fully voiced (47 of 47); World 3 and 4 at 38 of 51; one World 3 line cut short. Boss victory videos for W1-L5, W2-L5 and W3-L6 play after the Level Report with Skip, 0 flashes. 30 new cutscene pictures, consistent style. Net Boat look is drawing only (no balance change). Browser 22 of 22 at both sizes. No rank 1 or 2. S-231 finishes the clips.
 - Dec 13 (cutscenes, Sonnet): Mr. Scott asked for the cutscene scripts to be checked, the missing ones written, and the voice clips put in. All 21 levels rewritten against the game as it is now (docs/CUTSCENE-SCRIPTS.md; source tools/cutscenes/scripts_source.py): nine levels (W3-L2 to W4-L5) had no voice line at all; the W1-L3, W1-L2 and W2-L3 lines wrongly said frost hits fliers or slows Stalkers; three defeat lines said locks are saved (the game clears them each attempt); old map places removed. The four boss levels have no victory scene (the animated scene comes later). The repeat bug: the player restarted its voice line whenever the app redrew (opening the voice picker 3 seconds in gave two plays); S-227 fixes it. Prompts: S-227 (restart fix), S-228 (the words, prewritten, 1,515 checks, browser 20 of 20 at both sizes), S-229 (29 clips, W1 and W2), S-230 (51 clips, W3 and W4); 18 of 98 clips exist now. Cutscene pictures stay AI Studio's (stand-ins).
 - Dec 13 (Test 108, Sonnet): S-226 tested on Studio 7dd3418. The Rift Scan story box scrollbar is now 10 px, thumb 13.4 to 1 against the card (was 1.8 to 1), and "More below" is 14 px; nothing else changed (the CSS only adds rules); s226_scrollbar.py 53 of 53 (1093 x 614) and 47 of 47 (1366 x 768), s224_225 and s223_layout still pass. No rank 1 or 2 open. Students can start; next is the W5-L1 brief.

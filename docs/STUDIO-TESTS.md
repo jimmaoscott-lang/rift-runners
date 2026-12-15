@@ -4,6 +4,28 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 110: restart "Final Wave" bug reproduced, S-231 not on GitHub yet (Studio 6f7d4a3, December 15, 2026, Sonnet)
+
+Studio main is 6f7d4a3 (Dec 14): the W4-L5 boss victory video (public/assets/video/w4-boss-victory.mp4, 16.0 s, 1280 x 720, 4.6 MB, wired in App.tsx) on top of 022bd2e. Lint and build pass. No other change.
+
+**Ranked problems**
+1. Rank 2, sure: after Play again, a FINAL WAVE banner shows for about 3 seconds on a restart that is at wave 0, and the new run's waves 1 to 6 get no wave banner (the first wave banner after a restart is the wave the last attempt reached). Cause: Play again turns the screen to battle while React still holds the last attempt's numbers (wave 7, finalWave true). The battle setup effect in App.tsx sets prevWaveRef to 0, then the wave banner effect runs in the same pass with the old snapshot, shows FINAL WAVE and sets prevWaveRef to 7. The engine and the top bar are correct (engine wave 0, finalWave false, locks off; the bar reads "Wave 1 of 7"). Fix: S-232 (prewritten, four small edits in App.tsx).
+2. Rank 3, sure: S-231 is not on GitHub. Mr. Scott said it is synced, but the Studio repo still ends at 6f7d4a3 (Dec 14): 175 Leda clips, the 13 missing ones are still missing, w3-l05-open-v2-2 and l02-vic-v1-1 unchanged (`cutscene_clip_check.py`: 83 good, 2 problems, 13 missing, same as Test 109). The sync may not have gone through, or the clips went to a different place. Mr. Scott re-syncs, then Claude re-runs the check.
+3. Carried: Test 109 items on the clips stay open until problem 2 clears.
+
+| Check | Result |
+|---|---|
+| Reproduced | New `tools/studio-tests/s232_restart_banner.py`: on the unfixed build 9 of 15 at 1366 x 768 (loss and win both flash FINAL WAVE, no level-name banner, no WAVE 1 banner). Same at 1093 x 614 and on W1-L2 in the earlier run. A fresh start (no restart) gets its WAVE 1 banner, so only restarts are hit |
+| Not the cause | Locks (cleared on restart, locksReady false), engine state, HUD label (reads "Wave 1 of 7"), engine cleanup (dispose stops the old loop) |
+| Fix tested on a scratch copy | studio-code/S-232 (App.tsx, +11 -1): lint and build pass; s232 15 of 15 at both sizes; level-name banner back on restart; WAVE 1, WAVE 2 and FINAL WAVE banners still show in a fresh battle; `s227_228_cutscenes.py` 22 of 22 at both sizes |
+| W4 boss victory video | 16.0 s, h264 and aac; brightness checked at 15 frames a second: largest change between frames 18.7 of 255, none over 40, so 0 flashes. Wiring is one line (w4-l5). Not played through in a real boss win here |
+
+Not checked here: audio, real mic, the speech worker (the proxy refuses it). Mr. Scott by hand after S-232: lose a level, press Play again, and read the banner and the top bar.
+
+Next: Mr. Scott re-syncs S-231 and runs S-232; then Claude re-checks the clips and the banner on the new build.
+
+---
+
 ## Test 109: cutscene batch, boss victory videos, new cutscene art, Net Boat look (Studio 022bd2e, December 15, 2026, Opus)
 
 Eight Studio commits on top of 7dd3418 (Dec 13 to 14): 22bd068 (S-227, S-228, part of S-229), 1215cb2 (W1 boss victory video), b83e844 (rest of S-229, W2 boss victory video, W1 and W2 art, intro video smoothed), 52a1b32 (W3 and W4 art part 1), 0237dab (W4 art done, one voice line reworded), d84ec5a (Net Boat and creature look), 7bf498a (most of S-230, 3 old WAV clips made MP3), 022bd2e (W3 boss victory video). Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear; clip checks are by length, loudness and silence only.

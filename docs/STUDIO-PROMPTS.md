@@ -23,13 +23,53 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-232: Restart shows the wrong wave banner (one prompt)
+
+Test 110 (Dec 15). Reproduced Mr. Scott's Dec 13 report: after a loss or a win, Play again flashes a FINAL WAVE banner for about 3 seconds, and the new run's waves 1 to 6 get no wave banner. The code is prewritten and tested.
+
+## S-232: Stop the old wave banner from showing after Play again
+
+Status: ready
+Prewritten code: yes, `studio-code/S-232/` (a patch of `src/App.tsx`, four small edits)
+Goes with: Test 110 problem 1 (rank 2). Sync with S-231 or on its own; one file changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-232: fix the wave banner after Play again. Do only this task. File to change: src/App.tsx only.
+
+The problem: when a student presses Play again on the Level Report, the screen goes back to battle while the app still holds the last attempt's numbers (for example wave 7 and Final Wave). The wave banner effect reads those old numbers and shows "FINAL WAVE" for about 3 seconds on a restart that is at wave 0. It also marks wave 7 as already announced, so waves 1 to 6 of the new run get no banner.
+
+Copy the change exactly from the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-232/App.tsx.patch. It has four small edits:
+1. Add a ref named engineSnapRef (type BattleSnapshot | null, starts null) right after prevWaveRef.
+2. In the battle setup effect, right after "prevWaveRef.current = 0;", add "engineSnapRef.current = null;".
+3. In the BattleEngine callbacks, change onSnapshot to: (nextSnap) => { engineSnapRef.current = nextSnap; setSnap(nextSnap); }
+4. In the wave banner effect ("Trigger dramatic fly-in & dissolve Wave Announcement"), add "if (snap !== engineSnapRef.current) return;" right after the scene check, and add "snap" to the front of that effect's dependency list.
+
+Copy it as written. Do not retype, rename or improve it. If the file no longer matches the patch, stop and tell Mr. Scott.
+
+Leave alone: every other file, every other effect, the level-start banner ("LEVEL 2: STONEWATCH PASS" must still show on a restart), the engine, speech, saves and the cutscenes.
+
+Then add a docs/SESSION-LOG.md entry: "S-232: wave banner ignores the last attempt's snapshot after Play again (engineSnapRef)." Add one line to BUILD.md or docs/DESIGN.md only if a rule changed (none expected). Run npm run lint and npm run build.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play any level to a loss (or a win), press Play again: the banner says the level name (for example "LEVEL 2: STONEWATCH PASS"), not "FINAL WAVE". The top bar says "Wave 1 of N".
+3. Press Send for wave 1: the banner says "WAVE 1". Later waves still say "WAVE 2" and so on, and the last one says "FINAL WAVE".
+
+CLAUDE TESTS AFTER:
+`tools/studio-tests/s232_restart_banner.py` 15 of 15 at both sizes; `s227_228_cutscenes.py` 22 of 22; the Studio's App.tsx has the four edits and nothing else changed.
+
+---
+
 ## Cutscene batch 2: S-231 (one prompt, Sync now)
 
 Test 109 (Dec 15): S-227 to S-229 passed and most of S-230 is in (38 of 51 clips; AI Studio hit its daily voice limit). S-231 finishes the last 13, re-records one World 3 line that is cut short, and re-records one World 1 line that is too loud.
 
 ## S-231: Finish the cutscene voice lines (15 clips)
 
-Status: ready
+Status: sent (Mr. Scott says synced; Dec 15 the Studio on GitHub was still 6f7d4a3 with none of the 15 clips)
 Prewritten code: no (audio only; the words are in `studio-code/S-228/clips.json`)
 Goes with: Test 109 problems 1 and 2. Sync now.
 
