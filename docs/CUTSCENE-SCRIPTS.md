@@ -575,7 +575,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
   - Captions: Welcome to the Drowned Coast, Runner. Two rifts tore open over the salt flats at Saltglass Shore, and creatures are coming from both sides. | Reef Crabs wear shells like stone, and Gull Swarms fly in fast flocks. We must hold the old lighthouse.
   - Spanish: Bienvenido a la Costa Hundida, Corredor. Dos grietas se abrieron sobre las salinas de la Orilla de Cristal de Sal y vienen criaturas por ambos lados. | Los Reef Crabs tienen caparazones de piedra y los Gull Swarms vuelan en bandadas veloces. Debemos defender el viejo faro.
 - `w4-l01-open-v2-2` (new)
-  - Voice: Your new Harpoon Gun has long range and spears fliers first. Use Flak on the flocks and acid on the crabs. Read the vowel teams e e, e a, a i, and a y to seal the shore.
+  - Voice: Your new Harpoon Gun has long range and spears fliers first. Use Flak on the flocks and acid on the crabs. Read the vowel teams E-E, E-A, A-I, and A-Y to seal the shore.
   - Captions: Your new Harpoon Gun has long range and spears fliers first. Use Flak on the flocks and acid on the crabs. | Read the vowel teams ee, ea, ai, and ay to seal the shore.
   - Spanish: Tu nuevo Cañón Arpón tiene largo alcance y atraviesa primero a los voladores. Usa el Cañón Antiaéreo contra las bandadas y ácido contra los cangrejos. | Lee los equipos de vocales "ee", "ea", "ai" y "ay" para sellar la orilla.
 

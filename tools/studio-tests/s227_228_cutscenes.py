@@ -294,6 +294,12 @@ async def main():
       tag = f"W{world}-L{lvl}"
       if boss:
         ck(f"C {tag} boss win: no victory scene (straight to the results)", "Scene 1 of" not in t and "The Rift Warden" not in t, t[:160])
+        # Dec 14: W1-L5, W2-L5 and W3-L6 now play a boss victory video (Skip), then the results.
+        vid = await pg.locator("video").count()
+        ck(f"C {tag} boss win: victory video plays", vid > 0, t[:160])
+        if vid:
+          await pg.get_by_role("button", name="Skip").first.click(); await pg.wait_for_timeout(1500)
+          t = await scene_text(pg)
         ck(f"C {tag} boss win: results or report on screen", re.search(r"Level Report|Victory|Rift Sealed|Next|Menu|Replay", t) is not None, t[:200])
       else:
         ck(f"C {tag} normal win: victory scene plays", "Scene 1 of 2" in t, t[:160])
@@ -302,8 +308,14 @@ async def main():
     pg = await seeded_ctx(b, posts)
     await start_battle(pg, 2, 5, "Easy")
     await end_battle(pg, False)
-    await pg.get_by_role("button", name="Hide report").first.click(); await pg.wait_for_timeout(5000)
-    t = await scene_text(pg); ck("C W2-L5 defeat scene shows the new tip", "Scene 1 of 1" in t and "Rail Turrets pierce his armor" in t, t[:300])
+    await pg.get_by_role("button", name="Hide report").first.click()
+    t = ""  # Dec 14: the caption pages with the recorded voice, so wait for the second line
+    for _i in range(30):
+      await pg.wait_for_timeout(500); t2 = await scene_text(pg)
+      if "Scene 1 of 1" not in t2: break
+      t = t2
+      if "Rail Turrets pierce his armor" in t: break
+    ck("C W2-L5 defeat scene shows the new tip", "Scene 1 of 1" in t and "Rail Turrets pierce his armor" in t, t[:300])
     await pg.context.close()
     await b.close()
   print(f"{sum(R)} of {len(R)}")

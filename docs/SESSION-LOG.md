@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 15, 2026: Test 109, cutscene batch and graphics checked, S-231 written (Opus)
+
+- Mr. Scott asked for a check of the repo updates, the World 1 and 2 words, the cutscenes and the graphics work.
+- Studio 022bd2e (eight commits since 7dd3418). Lint and build pass. World 1 and 2 word data unchanged. S-227 and S-228 in; S-229 complete (W1 and W2 all voiced); S-230 38 of 51. Three boss victory videos wired (W1-L5, W2-L5, W3-L6), 0 flashes. 30 new cutscene pictures. Net Boat look is drawing only.
+- AI Studio reworded one voice line (letter names for the W4-L1 vowel teams); adopted in scripts_source.py and rebuilt, so studio-code/S-228 equals the Studio again.
+- s227_228_cutscenes.py updated for the boss videos and the voice-paced captions: 22 of 22 at both sizes.
+- S-231 written: 13 missing clips plus 2 re-records. S-227 to S-229 marked tested, S-230 built in part.
+- Restart "Final Wave" bug not started; first job next session (fix prompt will be S-232).
+- Studio repo only read.
+
+---
+
 ## December 13, 2026: cutscene scripts, restart bug, clips (Sonnet)
 
 - Mr. Scott asked to examine the cutscene scripts, write the missing ones, check all of them against the game after the changes, find the repeat, leave out boss victories (a short animated scene later), and get the audio clips in. CLAUDE.md's "cutscenes are paused" rule changed to say scripts and voice are active work.

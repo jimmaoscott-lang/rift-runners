@@ -14,7 +14,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 ## Do next
 
-**Bug report (Mr. Scott, Dec 13): after restarting a level, some waves show "Final Wave" when they should show wave 1.** First thing after the cutscene batch test (Test 109). Look at `snap.finalWave` and `nextIsFinal` in `src/components/BattleHUD.tsx` (lines about 499 to 600) and where the battle sets `finalWave` on restart (probably left over from the last attempt, or computed before the new level's waves load). Reproduce in headless Chrome: play to the last wave, press Play again, read the wave label at the start. Rank 2 if it repeats on every restart. Then write a small fix prompt (S-231).
+**Bug report (Mr. Scott, Dec 13): after restarting a level, some waves show "Final Wave" when they should show wave 1.** First thing after Test 109 (not started Dec 15). Look at `snap.finalWave` and `nextIsFinal` in `src/components/BattleHUD.tsx` (lines about 499 to 600) and where the battle sets `finalWave` on restart (probably left over from the last attempt, or computed before the new level's waves load). Reproduce in headless Chrome: play to the last wave, press Play again, read the wave label at the start. Rank 2 if it repeats on every restart. Then write a small fix prompt (S-232).
 - [ ] Reproduce and rank the restart wave label bug
 
 **Balance note (Mr. Scott, Dec 12):** after playing The Mirror Shoals he thinks every level is a tiny bit easy. No change now (his earlier call: balance may move across the board once students play). Bring it up when World 4 is complete.
@@ -384,7 +384,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] The first 3 to 5 students start; next level work is the W5-L1 brief (stage 1, Opus)
   - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
-  - [ ] Mr. Scott runs S-227, S-228, S-229 (sync now), S-230 (sync now); Claude tests the batch with s227_228_cutscenes.py, s228.test.mts and cutscene_clip_check.py
+  - [x] Mr. Scott runs S-227, S-228, S-229 (sync now), S-230 (sync now); Claude tests the batch (Test 109, Studio 022bd2e: 85 of 98 clips, 22 of 22 browser)
+  - [ ] Mr. Scott runs S-231 (13 missing clips, 2 re-records, sync now); Claude checks with cutscene_clip_check.py (98 good)
+  - [ ] Boss victory videos: W1-L5, W2-L5, W3-L6 in (Test 109, 0 flashes); W4-L5 still to make
   - [ ] Later: the short animated scene after a boss win (all four boss levels; design not started)
   - [ ] Mr. Scott by hand: the S-221 Sheet steps (Scans row "Baseline", Levels row), the 12 scan words on the listening page, one mic scan on a Chromebook
   - [ ] Spanish teacher: the S-218 Spanish lines (code question)

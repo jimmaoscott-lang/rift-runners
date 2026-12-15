@@ -338,7 +338,7 @@ LEVELS["w4-l1"] = dict(
              "Los Reef Crabs tienen caparazones de piedra y los Gull Swarms vuelan en bandadas veloces. Debemos defender el viejo faro."]),
         new("w4-l01-open-v2-2",
             ["Your new Harpoon Gun has long range and spears fliers first. Use Flak on the flocks and acid on the crabs.",
-             "Read the vowel teams e e, e a, a i, and a y to seal the shore."],
+             "Read the vowel teams E-E, E-A, A-I, and A-Y to seal the shore."],
             ["Tu nuevo Cañón Arpón tiene largo alcance y atraviesa primero a los voladores. Usa el Cañón Antiaéreo contra las bandadas y ácido contra los cangrejos.",
              "Lee los equipos de vocales \"ee\", \"ea\", \"ai\" y \"ay\" para sellar la orilla."],
             c=["Your new Harpoon Gun has long range and spears fliers first. Use Flak on the flocks and acid on the crabs.",

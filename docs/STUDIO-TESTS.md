@@ -4,6 +4,34 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 109: cutscene batch, boss victory videos, new cutscene art, Net Boat look (Studio 022bd2e, December 15, 2026, Opus)
+
+Eight Studio commits on top of 7dd3418 (Dec 13 to 14): 22bd068 (S-227, S-228, part of S-229), 1215cb2 (W1 boss victory video), b83e844 (rest of S-229, W2 boss victory video, W1 and W2 art, intro video smoothed), 52a1b32 (W3 and W4 art part 1), 0237dab (W4 art done, one voice line reworded), d84ec5a (Net Boat and creature look), 7bf498a (most of S-230, 3 old WAV clips made MP3), 022bd2e (W3 boss victory video). Lint and build pass. **No problem ranked 1 or 2 is open.** Headless Chrome cannot hear; clip checks are by length, loudness and silence only.
+
+| Check | Result |
+|---|---|
+| World 1 and 2 words | Unchanged. The only level1.ts changes in all eight commits are cutscene picture paths; no word, rune, lock or wave line moved. |
+| S-227 | CutscenePlayer keeps onComplete in a ref (onCompleteRef), as prewritten. |
+| S-228 | cutsceneScripts.ts equals studio-code/S-228 except one voice line AI Studio changed so the voice says letter names: W4-L1 opening scene 2, "e e, e a, a i, and a y" became "E-E, E-A, A-I, and A-Y" (spoken text only; the caption is unchanged). Claude adopted it in tools/cutscenes/scripts_source.py; the files are now identical. s228.test.mts 1,515 of 1,515. |
+| Clips | cutscene_clip_check.py: 85 of 98 beats have a clip. **World 1 and World 2 (S-229): all 47 beats recorded, all good** apart from the old l02-vic-v1-1 (peaks at full volume). World 3 and 4 (S-230): 38 of 51; 13 missing (mostly the second victory scene). w3-l05-open-v2-2 lasts 7.0 s for 43 words with no pause inside: cut short. |
+| Browser | s227_228_cutscenes.py, updated for the boss videos: **22 of 22 at 1366 x 768 and at 1093 x 614**. A W1-L5 and W2-L5 win shows the Level Report, then the video with Skip, then the results. W1-L4 victory scene plays; W2-L5 defeat shows the new tip (the caption now pages with the voice, so the second line appears at about 7 s). No console errors. |
+| Boss victory videos | W1-L5 (14.1 s, 2.9 MB), W2-L5 (15.9 s, 3.9 MB), W3-L6 (16.0 s, 4.2 MB), all 1280 x 720 with sound. Brightness check frame by frame: 0 flashes in all three and in the intro video (largest change between frames 25 of 255, on W3-L6; the flash line is 51). W4-L5 has no video yet, so it goes straight to the results, as designed. |
+| Cutscene art | 30 new pictures, 1280 x 720 JPG, 85 to 200 KB each. Every picture the game asks for exists; none of the 5 removed pictures is still used. Same two characters throughout, teen look, one style. One older picture (basic training) is unused (harmless). |
+| Net Boat look (d84ec5a) | Drawing only: nets thrown from the boat, rope wrap on slowed creatures, "GROUNDED!" call-out; Eel Strike and Tide Runner drawn 40% smaller. The slow, grounding and damage lines are unchanged and sim.ts (the Lab) is untouched, so balance does not move. |
+| Audio check | The game looks for .mp3 then .wav, so the three WAV clips turned into MP3 still play. |
+
+**Ranked problems:**
+1. Rank 3: 13 cutscene clips missing (W3-L3 and W3-L5 victories, W4-L1 opening scene 2, W4-L2 to W4-L4 victories, W4-L4 and W4-L5 defeats). Those scenes show "Voice unavailable" and wait for Next. S-231. Sure.
+2. Rank 3: w3-l05-open-v2-2 (The Silver Crown opening, the Flak Cannon and the skills) is cut short; students hear about half the line. S-231. Fairly sure (length only; Mr. Scott can confirm by ear).
+3. Rank 4: l02-vic-v1-1 peaks at full volume (may crackle). S-231.
+4. Carried: the restart "Final Wave" label bug (CHECKLIST) is not yet reproduced; first job next session. Test 108 items 1 to 3 carried.
+
+Mr. Scott checks by hand: watch the three boss videos with sound once; listen to The Silver Crown opening.
+
+Next: S-231, then the restart bug.
+
+---
+
 ## Test 108: S-226 synced, the story box scrollbar and cue size (Studio 7dd3418, December 13, 2026, Sonnet)
 
 One Studio commit on top of 95d4557: 7dd3418 (S-226). It changes RiftScanScreen.tsx (two lines), src/index.css (19 lines added, none removed) and SESSION-LOG.md. Lint and build pass. **No problem ranked 1 or 2 is open; Test 107 problems 1 and 2 are fixed.** Headless Chrome cannot hear, use a real mic, reach the speech worker or reach script.google.com.
