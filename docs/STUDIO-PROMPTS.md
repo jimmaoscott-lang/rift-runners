@@ -197,7 +197,7 @@ Studio equals studio-code/S-257; s257.test.mts with CLIPS=1; w5l3_play.py all ch
 
 ## S-258: Twin Laser second beam does damage
 
-Status: ready
+Status: built and checked (Studio 0bbd5ef equals studio-code/S-258)
 Prewritten code: yes (studio-code/S-258)
 Goes with: Test 117 problem 1. Sync after it.
 

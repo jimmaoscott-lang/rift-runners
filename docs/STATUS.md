@@ -35,7 +35,6 @@ Updated December 16, 2026 (W5-L3 Obsidian Hall built and checked, Test 118, Stud
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
-- **Mr. Scott (AI Studio):** run S-258 (Twin Laser fix), sync.
 - **Mr. Scott (stage 4):** listening page, Changed only (Lava Steps and Obsidian Hall), Copy my list; then er, ir, ur, ore, oar and the w rule on the learning card page.
 - **Mr. Scott (stage 8):** play Obsidian Hall on Normal and Expert; 10 words on the mic there and in Lava Steps. Report only problems.
 - **Claude (Sonnet):** write the fixes batch (his list, Twin Laser), then close W5-L2 and W5-L3 (golden sets).

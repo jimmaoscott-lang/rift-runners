@@ -4,6 +4,15 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 119: every tower and upgrade (December 16, 2026, Studio 0bbd5ef)
+
+Each offered tower and upgrade was placed against creatures in headless Chrome. S-258 in the Studio equals the tested code.
+
+1. **Rank 3, sure: Mountain Golem does not rebuild faster.** Every Golem is down 10 seconds (game and Lab). The data says 14, and 9 for Mountain; the card says "rebuilds faster". Also in docs/FABLE-RECOMMENDATIONS.md item 7.
+2. **Rank 3, sure: Firestorm has no burn.** Its burnDps 17.1 is used by neither the game nor the Lab. The card text does not mention burn.
+
+The other towers and offered upgrades did what their cards say. Hunter Lens camo order and frost stopping slug healing were read in code only. Solar Prism draws two beams for one hit, as planned. Spells were not checked.
+
 ## Test 118: Obsidian Hall built and checked (Studio 2ab9d36, December 16, 2026, Sonnet)
 
 Two syncs: ce1d28e (S-254 clips) and 2ab9d36 (S-253, S-255 to S-257).
