@@ -33,6 +33,7 @@ Updated December 15, 2026 (W5-L1 closed; W5-L2 Words code synced and checked, c1
 - **Mr. Scott, when AI Studio's limit resets:** run S-248, S-249, S-250, S-251, sync after S-251. Checked Dec 15 evening on Studio c170645: S-246 and S-247A equal studio-code in all 12 files (lint and build pass, s246 8 of 8, s247 4 of 4); S-248 left nothing behind and all 27 of its edits still fit.
 - **Mr. Scott, Dec 16 (voice limit reset):** run S-231B, then S-247B, sync. Then Claude rebuilds the listening page and learning card page.
 - **Mr. Scott, Dec 16 (after the voice limit resets):** run S-231B (8 clips left), sync. Then Claude (Sonnet) re-runs cutscene_clip_check.py (98 good).
+- **Optional, paused (Mr. Scott, Dec 15):** the Leda clip trial. Claude can likely make clips in the real Leda voice through Google's speech service with his API key (free tier, 3 requests a minute). The saved key needs its header changed to x-goog-api-key in the rift-runners environment settings before it returns audio; script tools/leda-trial/make_clips.py is written and not yet run. He chose to record with AI Studio as usual for now.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott, when convenient:** play Mistveil Gorge on Easy at about half right and check locks no longer close beside "Now 50%"; check the bonus waves choice after a boss level win.
 2. **Mr. Scott:** tap around the five Dec 12 spots on the live site (S-191 and S-188B are in and tested).
