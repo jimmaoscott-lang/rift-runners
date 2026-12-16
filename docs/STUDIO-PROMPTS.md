@@ -33,7 +33,7 @@ CLAUDE TESTS AFTER:
 
 ## S-246: Lava Steps words
 
-Status: ready
+Status: built (Studio c170645; code equals studio-code, Dec 15)
 Prewritten code: yes (studio-code/S-246)
 Goes with: W5-L2 stage 3 (Build A, Words). Run first.
 
@@ -64,7 +64,7 @@ Studio files equal studio-code/S-246 applied to ddc9d71; s246.test.mts 8 of 8; g
 
 ## S-247A: Lava Steps battle orders and scout reports (code only)
 
-Status: ready
+Status: built (Studio c170645; code equals studio-code, Dec 15)
 Prewritten code: yes (studio-code/S-247)
 Goes with: W5-L2 stage 3. Run after S-246. No voice credits needed. Do not sync yet.
 
