@@ -404,8 +404,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott paints the W5-L2 map (1b, art W5-L2-A) and syncs; Claude traces it and reruns the numbers (Dec 15, Opus: brief section 1b; health 0.16, 0.22, 0.34, 0.34)
   - [x] W5-L2 stage 2 (Dec 15, Sonnet): code prewritten and tested on the traced map (S-246 to S-251); Fixes batch waits for the stage 6 test
   - [x] W5-L2 stage 3: Mr. Scott ran S-246 to S-251 and S-247B; Claude checked (Dec 16, Test 116)
-  - [ ] W5-L2 stage 4: Mr. Scott listens (Changed only, Copy my list) and checks the er, ir, ur learning cards
-  - [ ] W5-L2 stage 7: S-252 (scout card button) plus any re-records
+  - [ ] W5-L2 stage 4: Mr. Scott listens (Changed only, Copy my list) and checks the er, ir, ur learning cards (list in Dec 16: grirn wrong, S-259; learning cards not reported)
+  - [ ] W5-L2 stage 7: S-252 (scout card button) plus re-records (S-259: grirn, war)
   - [ ] W5-L2 stage 8: Mr. Scott plays Normal and Expert, 10 words on the mic (play passed Dec 16; mic words to do at home)
 - [x] W5-L3 brief (stage 1, Opus, Dec 16): docs/BRIEF-W5-L3.md, orders and scout reports (docs/W5-L3-ORDERS.md), art list Level 3, DESIGN.md 24
   - [x] Mr. Scott answered the three W5-L3 questions (Dec 16): two roads into one; rename to Smoke Shade; camo on Normal
@@ -413,7 +413,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L3 sprites banked (W5-L3-B to D) (Dec 16, Studio d79e5bf; checked against the art list)
   - [x] W5-L3 stage 2 (Sonnet): prewrite and test the code on the traced map (Words, World batches) (Dec 16: S-253 to S-257)
   - [x] W5-L3 stage 3 (Build A): Mr. Scott runs S-253, then S-254 (clips), syncs (Dec 16)
-  - [ ] W5-L3 stage 4: listening page and learning cards (pages rebuilt Dec 16; Mr. Scott listens)
+  - [ ] W5-L3 stage 4: listening page and learning cards (list in Dec 16: war wrong, S-259; learning cards not reported)
   - [x] W5-L3 stage 5 (Build B): S-255, S-256, S-257, sync after S-257 (Dec 16)
   - [ ] W5-L3 stage 6 to 9: Claude tests (done, Test 118), fixes, Mr. Scott plays, close
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)

@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 16, 2026 (W5-L3 Obsidian Hall built and checked, Test 118, Studio 2ab9d36. Next: Mr. Scott listens (Lava Steps and Obsidian Hall) and plays). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 16, 2026 (listening list in; S-259 and S-252 ready; Mr. Scott tests more tonight). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 16, 2026 (W5-L3 Obsidian Hall built and checked, Test 118, Stud
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 16 (Sonnet): Mr. Scott's listening list for Lava Steps and Obsidian Hall has two wrong clips, grirn and war (S-259 re-records them). Play is satisfactory so far; he tests more tonight.
 - Dec 16 (Test 118, Sonnet): Obsidian Hall is built and passes (lint, build, tests, browser 31 of 31 at both sizes, older plans unchanged). 165 words and 3 rule lines recorded. Listening page and learning card page rebuilt.
 - Dec 16 (W5-L3 stage 2, Sonnet): Obsidian Hall code is prewritten and tested (S-253, S-255 to S-257; S-254 is the clips). Browser 31 of 31 at both sizes; smart plan 8 of 8 on all four (Expert Anchor 17); rule 3 passes. Found: Twin Laser's second beam does nothing (rank 3, Test 117). Not yet built, seen or heard by a person.
 - Dec 16 (W5-L3 stage 1b, Opus): Mr. Scott's Obsidian Hall painting follows the sketch (west rift a little lower with a purple ramp, the throne a little higher at (0.51, 0.79)). Both roads, the eight pillars, the throne, two fallen pillars and the tower ground traced (1,240 spots; docs/W5-L3-map-traced.jpg, tools/placement/w5l3/). Prism Tower, Obsidian Knight and Smoke Shade sprites banked and checked. Smart plan A re-placed for the real map: Expert goes to 0.27 (8 of 8, Anchor 16.5; fresh seeds 19.5); Easy 0.12, Normal 0.22, Hard 0.25 stay (robot 87, 64, 39, 24). Rule 3 passes (Tesla and Harpoon 7 under, limit 15). Careless plan still loses Normal (camo gate, as decided). Brief section 1b.
@@ -35,10 +36,9 @@ Updated December 16, 2026 (W5-L3 Obsidian Hall built and checked, Test 118, Stud
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
-- **Mr. Scott (stage 4):** listening page, Changed only (Lava Steps and Obsidian Hall), Copy my list; then er, ir, ur, ore, oar and the w rule on the learning card page.
-- **Mr. Scott (stage 8):** play Obsidian Hall on Normal and Expert; 10 words on the mic there and in Lava Steps. Report only problems.
-- **Claude (Sonnet):** write the fixes batch (his list, Twin Laser), then close W5-L2 and W5-L3 (golden sets).
-- **Mr. Scott, any time:** run S-252 (scout card button). It can go with the re-records.
+- **Mr. Scott:** run S-259, then S-252, sync once.
+- **Mr. Scott, tonight:** more play on Lava Steps and Obsidian Hall; 10 words on the mic in each. Report only problems. When convenient: er, ir, ur, ore, oar and the w rule on the learning card page.
+- **Claude (Sonnet):** check the sync, rebuild the listening page, then close W5-L2 and W5-L3 (golden sets).
 - **Optional, paused (Mr. Scott, Dec 15):** the Leda clip trial. Claude can likely make clips in the real Leda voice through Google's speech service with his API key (free tier, 3 requests a minute). The saved key needs its header changed to x-goog-api-key in the rift-runners environment settings before it returns audio; script tools/leda-trial/make_clips.py is written and not yet run. He chose to record with AI Studio as usual for now.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott, when convenient:** play Mistveil Gorge on Easy at about half right and check locks no longer close beside "Now 50%"; check the bonus waves choice after a boss level win.

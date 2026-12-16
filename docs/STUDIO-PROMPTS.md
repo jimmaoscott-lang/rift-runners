@@ -195,6 +195,45 @@ Studio equals studio-code/S-257; s257.test.mts with CLIPS=1; w5l3_play.py all ch
 
 ---
 
+## S-259: Re-record grirn and war (Fixes batch)
+
+Status: ready
+Prewritten code: none needed (audio only)
+Goes with: Mr. Scott's listening list, Dec 16 (Lava Steps and Obsidian Hall, stage 4). Run it, then S-252, then sync once.
+
+Why: Mr. Scott marked both clips wrong. The sound spellings are right, so only the takes are bad.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-259: re-record 2 clips in public/assets/audio/words/sprite.mp3. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section; "es" timings only if they have to move), docs/SESSION-LOG.md.
+Leave alone: everything in src/, scripts/, all other word and sound clips, the "es" Spanish audio, UI sounds and rule clips, word lists and levels.
+
+Record in Leda's voice, American English, each from a new take.
+1. "grirn" /ɡɹɝn/. A made-up word. gr as in "green", then the ir of "bird", then n. Rhymes with "burn" and "turn". One syllable. Must not sound like "grin", "green", "grain" or "girn".
+2. "war" /wɔɹ/. Rhymes with "for" and "more". Must not rhyme with "car" and must not sound like "wire", "were" or "jar".
+
+If the voice keeps the wrong sound with the plain spelling, give it a hint spelling for the take (for example "grurn" and "wor") and keep the clip's key name exactly as it is.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Append the new takes to the end of the sprite; do not move any other clip.
+
+Before packing, listen back to each new take (or have the model write down what it hears). If it does not match the notes above, record it again. In your reply, say how you checked each one.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-259: re-recorded grirn and war from Mr. Scott's listening list" with the check:audio output.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Then run S-252 and sync once.
+3. After Claude rebuilds the listening page: Changed only shows grirn and war, and both sound right.
+
+CLAUDE TESTS AFTER:
+Only those 2 manifest entries move; check:audio does not report them; listening page rebuilt with the 2 under Changed only.
+
+---
+
 ## S-258: Twin Laser second beam does damage
 
 Status: built and checked (Studio 0bbd5ef equals studio-code/S-258)

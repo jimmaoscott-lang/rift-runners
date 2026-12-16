@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 16, 2026: Listening list for Lava Steps and Obsidian Hall, S-259 (Sonnet)
+
+Studio read at 0bbd5ef; Studio repo only read. Mr. Scott marked two clips wrong: grirn (W5-L2 rune) and war (W5-L3 word). Every other new clip passes. Both sound spellings are right, so S-259 re-records the takes. His play of both levels is satisfactory so far; he will test more tonight, so neither level is closed. Mic words not reported.
+
+---
+
 ## December 16, 2026: S-258 Twin Laser fix (Sonnet)
 
 At Mr. Scott's request. Prewritten and tested on a scratch copy of Studio 2ab9d36: the second beam now does 86% damage to the next creature in range, in the game and the Lab (studio-code/S-258; Claude's call on the 86%). World 5 smart plans unchanged.
