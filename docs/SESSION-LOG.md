@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 16, 2026: W5-L3 Obsidian Hall brief (Opus)
+
+Studio read at 0ea83e6; Studio repo only read.
+- Brief docs/BRIEF-W5-L3.md, tools in tools/power-plan/step9w5l3/ (README there). 62 map sketches scored; chosen two rifts whose roads loop through side galleries and join into one nave with eight obsidian pillars (coverage 0.96, 57% shared road).
+- Two new Lab rules on the scratch copy (stage 2 puts them in the game): arrows do nothing to the Obsidian Knight; the shield lets light (laser) through, so the Prism is the knight answer (without it the Tesla did 100% and the Prism 35%). Smoke Phantom visible on Easy (the Pirate Wraith rule).
+- Waves from the Power Plan, reordered so each wave leads with a different creature; Wave 1 and 2 imps cut to 6 (Easy random plans lost to early imp flocks); Easy imps to a third (random plans 74% to 86%).
+- Draft health Easy 0.12 (robot 90, random 83), Normal 0.22 (68), Hard 0.25 (41), Expert 0.25 (smart plan A 8 of 8, Anchor 14.8 and 15.9 on two roll sets; robot about 33). Rule 3 on Hard: every tower passes (Prism 3 under; Lens 0 under: fog, acid and blast splash hurt phantoms without aiming). Careless plan loses Normal (wins 5 to 6 of 8 at 0.14). Test Plans: plans with no Lens lose Normal even at 0.16; with phantoms visible they win at 0.22 (question 3: camo on Normal or not).
+- Reading (DESIGN.md 24): ore, oar and the w rule (three sounds, no w-rule runes, war and jar near choices); 48 orders, six scout reports, keys and choices, 0 flags. Art list Level 3 (map, Prism Tower, Obsidian Knight, Smoke Phantom).
+- Not done: smartopt re-placement (stage 1b, on the traced map).
+
+---
+
 ## December 16, 2026: W5-L2 stage 6 test (Sonnet)
 
 Studio 0ea83e6, read only. Test 116: Lava Steps passes; one rank 3 (scout card Got it button below the edge at 1093 x 614; S-252). 98 of 98 cutscene clips good. W5-L1 and W5-L2 word spellings merged into docs/word-ipa.json (quiets the "extra key" audio warnings). Listening page rebuilt (197 new clips under Changed only; Lava Steps order and scout section added) and learning card page rebuilt.

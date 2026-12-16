@@ -194,6 +194,82 @@ Make a game sprite of a Spark Mite creature for a teen fantasy tower defense gam
 
 ---
 
+## Level 3: Obsidian Hall
+
+Reading lesson: ore, oar and the w rule (want, war, word). Two rifts high on the west and east walls of an old roofless hall cut into the volcano. Each road loops through its own side gallery; the two roads join at the head of the nave and wind down it, around black glass pillars, to the Rift Anchor (an obsidian throne on a dais). New tower: Prism Tower. New creatures: Obsidian Knight and the Smoke Phantom (name: brief question 2). Brief: `docs/BRIEF-W5-L3.md` (sections 1, 3, 4 and 10).
+
+**Order (map first):** the map (W5-L3-A) in its own short sitting, synced, so Claude can trace it (stage 1b). The three sprites any time before the World sitting. All four together: under 0.5 MB, 4 files.
+
+### [ ] W5-L3-A. Map: Obsidian Hall
+
+- **Where used:** the battlefield of W5-L3. Claude traces the two roads, the pillars and the tower ground on it (stage 1b), so the roads must follow the layout below and the sketch `docs/W5-L3-map-sketch.png`.
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **Rift A** on the west wall at (0.04, 0.22) and **rift B** on the east wall at (0.96, 0.22). Purple swirls in cracks of black rock.
+  - **Road A (west gallery):** from rift A east to (0.18, 0.22), north to (0.18, 0.10), east to (0.34, 0.10), south to (0.34, 0.34), east to the join at (0.50, 0.34).
+  - **Road B (east gallery)** is its mirror: from rift B west to (0.82, 0.22), north to (0.82, 0.10), west to (0.66, 0.10), south to (0.66, 0.34), west to the join at (0.50, 0.34).
+  - **The nave (one road from the join):** south to (0.50, 0.44), west to (0.35, 0.44), south to (0.35, 0.64), east to (0.65, 0.64), south to (0.65, 0.78), west to (0.50, 0.78), south to the throne at (0.50, 0.86).
+  - **Obsidian pillars** (no towers; each about 0.04 of the width across): (0.50, 0.20) between the galleries; (0.44, 0.56) and (0.56, 0.56) inside the nave's first bend; (0.26, 0.40) and (0.74, 0.40) below the galleries; (0.42, 0.71), (0.26, 0.70) and (0.74, 0.56). Round black glass columns seen from above, with a faint purple shine.
+  - **The Rift Anchor** at (0.50, 0.86): the Obsidian Throne, a tall throne of black glass with a glowing amber core in its back, on a low three-step dais.
+- **Must show:** a floor of big cracked black and dark gray stone slabs with glowing orange seams, the outline of the old hall (low broken walls along the top edge and both side edges, no roof), ash drifts in the corners, a few fallen pillar pieces, thin smoke. Open floor everywhere else between the pillars, with no painted pads.
+- **Different from:** Cinder Gate (two roads that cross over lava pools) and Lava Steps (one stair road, a lava fall). This map has no lava on the floor: two roads that meet and become one, and pillars.
+- **Keep clear of:** road, rift or throne in the bottom-left corner (28% wide by 18% high; the Rift Locks bar sits there).
+- **Spec:** `src/assets/images/map_w5_l3_obsidian_hall_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** each road starts inside its rift and loops up through its gallery; the two roads meet at (0.50, 0.34) and only one road goes on; the nave winds around the two middle pillars to the throne; every pillar sits off the road; the bottom-left corner has no road; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Obsidian Hall in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Lava Steps map (src/assets/images/map_w5_l2_lava_steps_1797363845398.jpg). The place is an old roofless great hall cut into a volcano, seen from above: a floor of big cracked black and dark gray stone slabs with glowing orange seams, low broken walls along the top and side edges, ash drifts in the corners, a few fallen pillar pieces, thin smoke. The road is pale ash-gray stone with a thin darker edge, the same width as Lava Steps' road. Positions are fractions of the picture's width and height, from the top left. A purple swirling rift in a crack of black rock on the west wall at (0.04, 0.22), and a second one on the east wall at (0.96, 0.22). Road A starts in the west rift and runs east to (0.18, 0.22), north to (0.18, 0.10), east to (0.34, 0.10), south to (0.34, 0.34) and east to (0.50, 0.34). Road B is its mirror from the east rift: west to (0.82, 0.22), north to (0.82, 0.10), west to (0.66, 0.10), south to (0.66, 0.34) and west to (0.50, 0.34). The two roads meet at (0.50, 0.34) and become one road, which runs south to (0.50, 0.44), west to (0.35, 0.44), south to (0.35, 0.64), east to (0.65, 0.64), south to (0.65, 0.78), west to (0.50, 0.78) and south to the throne at (0.50, 0.86). Round black glass pillars seen from above, each about 0.04 of the picture's width across, with a faint purple shine, stand at (0.50, 0.20), (0.44, 0.56), (0.56, 0.56), (0.26, 0.40), (0.74, 0.40), (0.42, 0.71), (0.26, 0.70) and (0.74, 0.56), all off the road. At (0.50, 0.86) stands the Obsidian Throne: a tall throne of black glass with a glowing amber core in its back, on a low three-step dais. Everything else is open stone floor, with no tower pads and no lava pools. Keep the bottom-left corner (28% of the width, 18% of the height) free of road, rift and throne. No text, no creatures, no towers.
+(paste the World 5 style lock here)
+Save as src/assets/images/map_w5_l3_obsidian_hall_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W5-L3-B. Prism Tower (tower sprite)
+
+- **Where used:** the new tower (code id `prism`, cost 165). Tower bar, Loadout, Level Report, Intel and the map. It fires a beam of light that splits and jumps to two more creatures.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem, a short stone column on top, and a large clear crystal prism held in a brass claw at the top, with a faint rainbow glint on one face.
+- **Different from:** the Laser Turret (a metal lens barrel), the Sentinel Lens (a ring with an eye), the Tesla Tower (a copper coil): this one is a big glass prism.
+- **Spec:** `src/assets/images/sprite_prism_tower_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view, nearly the same left and right. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a crystal prism on a tower; clearly not the Laser Turret or the Lens; closed dark outline; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of a Prism Tower defender for a teen fantasy tower defense game, in the same style as the Rocket Launcher sprite (src/assets/images/sprite_rocket_launcher_1797364207663.jpg). A wooden barrel base with iron bands and one small purple gem, a short stone column on top, and a large clear three-sided crystal prism held upright in a brass claw at the top, with a faint rainbow glint on one face. Front view, nearly the same left and right. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_prism_tower_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W5-L3-C. Obsidian Knight (creature sprite)
+
+- **Where used:** the new heavy ground creature (code id `obsidianknight`, health 420, slow, armored and shielded, drawn 1.2 times a normal creature). Arrows do nothing to it.
+- **Must show:** a tall walking knight in full armor of black volcanic glass, sharp-edged plates with a glassy shine and thin glowing orange cracks, a tall black glass tower shield, a jagged glass sword, purple rift-glow through the helmet slit. Walking, facing right.
+- **Different from:** the Barnacle Brute (a hulking sea beast) and the Shieldbearer from World 2 (bronze and iron): this one is black glass.
+- **Spec:** `src/assets/images/sprite_obsidian_knight_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a black glass knight with a big shield; not the Shieldbearer; menacing.
+- **Art request:**
+
+```
+Make a game sprite of an Obsidian Knight creature for a teen fantasy tower defense game, in the same style as the Lava Drake sprite (src/assets/images/sprite_lava_drake_1797364416877.jpg). A tall knight in full armor of black volcanic glass: sharp-edged plates with a glassy shine and thin glowing orange cracks, a tall black glass tower shield, a jagged glass sword, purple glow through the helmet slit, no face showing. Walking, facing right. Heavy and menacing. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_obsidian_knight_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W5-L3-D. Smoke Phantom (creature sprite)
+
+- **Where used:** the new camo creature (code id `smokephantom`, health 170, fast). Towers can target it only inside a Sentinel Lens ring; outside, the game draws it faint (the Pirate Wraith rule).
+- **Must show:** a hooded figure made of drifting gray-black smoke, no legs (the body trails into wisps), two ember-orange eyes in the hood, thin smoky arms with claws. Gliding, facing right. Partly see-through at the edges.
+- **Different from:** the Pirate Wraith (a pale blue-green ghost sailor) and the Ash Imp (winged): this one is a hooded smoke shape.
+- **Spec:** `src/assets/images/sprite_smoke_phantom_<number>.jpg` (the file name stays even if the creature is renamed). 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a smoky hooded shape with orange eyes; not the Pirate Wraith; not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Smoke Phantom creature for a teen fantasy tower defense game, in the same style as the Ash Imp sprite (src/assets/images/sprite_ash_imp_1797305663455.jpg). A hooded figure made of drifting gray-black smoke, with no legs (the lower body trails away into wisps), two glowing ember-orange eyes inside the hood, thin smoky arms with clawed hands. Gliding, facing right. Partly see-through at the edges, but with a clear dark outline so it reads on any background. Menacing, not cute. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_smoke_phantom_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- The prism beam: a thin bright beam from the prism to its target, splitting into two more short beams that jump to nearby creatures, with a faint rainbow edge.
+- An Obsidian Knight's shield: a glassy shimmer on hits that it halves; a small gray NO HARM puff when an arrow hits it (the fireproof look).
+- The Smoke Phantom outside every Lens ring is drawn faint, as the Pirate Wraith already is.
+
+---
+
 ## Later World 5 levels (added at each level's brief)
 
 From the locked Power Plan (`docs/POWER-PLAN.md`, `docs/ARSENAL.md`). Names may change in the briefs.

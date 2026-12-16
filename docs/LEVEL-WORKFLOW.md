@@ -96,7 +96,8 @@ Updated December 15, 2026 (W5-L1 closed, W5-L2 brief).
 | W4-L1 to W4-L4 | Closed |
 | W4-L5 The Leviathan Deep (boss) | Closed (Test 102, Studio 34ea773), on the old order. World 4 complete. Its 114 clips still wait for the listening check |
 | W5-L1 Cinder Gate | Closed (Dec 15, Test 115, Studio a10568b). Mr. Scott's play check found nothing wrong |
-| W5-L2 Lava Steps | Brief done (Dec 15). Map painted (Studio 8364dbc) and traced (stage 1b, Dec 15): draft health 0.16, 0.22, 0.34, 0.34, rule 3 passes. Next: stage 2 prewrite (Sonnet) |
+| W5-L2 Lava Steps | Built and checked (Test 116, Studio 0ea83e6). Play test passed (Dec 16). Waiting: listening, mic words, S-252, then close |
+| W5-L3 Obsidian Hall | Brief done (Dec 16): two rifts that join into one nave, Prism Tower, Obsidian Knight, Smoke Phantom; draft health 0.12, 0.22, 0.25, 0.25; rule 3 passes. Next: Mr. Scott answers three questions and paints the map (stage 1b) |
 
 ## Proposed order from here
 
