@@ -4,6 +4,17 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 117: W5-L3 stage 2 checks on the scratch copy (Studio d79e5bf plus S-253 to S-257, December 16, 2026, Sonnet)
+
+Not yet built by AI Studio. Lint and build pass; s253 9 of 9, s255 4 of 4, s257 5 of 5; browser 31 of 31 at 1366 x 768 and at 1093 x 614; saved plans for W3-L4, W3-L6, W4-L2, W4-L4, W4-L5 and W5-L1 replay the same as on the untouched Studio. Smart plan 8 of 8 on all four (Anchor 20, 20, 19.4, 17). Easy random plans 81%. Rule 3 on Hard passes (worst 6 points, limit 15). The robot reads 26% on Hard on the built level (39% in the draft): the only change is its random seeds, which come from the level's place in the level list.
+
+**Ranked problems (already in the live build, found while writing the Prism)**
+1. Rank 3 (sure): Laser Turret "Twin Laser" says it splits the beam onto a second creature. The game only draws the second beam, and the Lab also hits one. A student pays for it and gets no second hit. Fix with the W5-L3 fixes batch.
+
+Not checked (needs a person): how any clip sounds, the mic, the look in motion.
+
+---
+
 ## Test 116: Lava Steps built and checked (Studio 0ea83e6, December 16, 2026, Sonnet)
 
 Three syncs since c170645: S-247A, S-248 to S-251 with the scout card (3fd1060), and S-247B plus S-231B (0ea83e6).

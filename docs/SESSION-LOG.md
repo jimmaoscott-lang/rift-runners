@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 16, 2026: W5-L3 stage 2, code and prompts (Sonnet)
+
+Studio read at d79e5bf; Studio repo only read.
+- Prewritten and tested: studio-code/S-253 (words, speech), S-255 (Prism Tower, Obsidian Knight, Smoke Shade), S-256 (map, waves, health), S-257 (48 orders, six scout reports). Prompts S-253 to S-257 in docs/STUDIO-PROMPTS.md (S-254 is the clips: 165 words, 3 rule lines, no new sounds).
+- Claude's calls (DESIGN.md 24): w rule tiles reuse recorded sounds; a Harpoon is not an arrow; a blast is a Level 3 splash tower, not damage over time.
+- Checks: Test 117. Lab tool added: tools/power-plan/step9w5l3/built.mts; browser test tools/studio-tests/w5l3/w5l3_play.py.
+- Found: Twin Laser draws a second beam that does nothing (rank 3, on the checklist).
+
 ## December 16, 2026: W5-L3 Obsidian Hall map traced (stage 1b, Opus)
 
 Studio read at d79e5bf (map and three sprites banked); Studio repo only read.

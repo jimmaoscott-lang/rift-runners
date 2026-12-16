@@ -411,10 +411,15 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott answered the three W5-L3 questions (Dec 16): two roads into one; rename to Smoke Shade; camo on Normal
   - [x] Mr. Scott paints the W5-L3 map (1b, art W5-L3-A) and syncs; Claude traces it and reruns the numbers (Dec 16, Opus: brief section 1b; health 0.12, 0.22, 0.25, 0.27)
   - [x] W5-L3 sprites banked (W5-L3-B to D) (Dec 16, Studio d79e5bf; checked against the art list)
-  - [ ] W5-L3 stage 2 (Sonnet): prewrite and test the code on the traced map (Words, World batches)
+  - [x] W5-L3 stage 2 (Sonnet): prewrite and test the code on the traced map (Words, World batches) (Dec 16: S-253 to S-257)
+  - [ ] W5-L3 stage 3 (Build A): Mr. Scott runs S-253, then S-254 (clips), syncs
+  - [ ] W5-L3 stage 4: listening page and learning cards
+  - [ ] W5-L3 stage 5 (Build B): S-255, S-256, S-257, sync after S-257
+  - [ ] W5-L3 stage 6 to 9: Claude tests, fixes, Mr. Scott plays, close
+  - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). Fix with the W5-L3 fixes batch
   - [x] W5-L2 sprites banked (W5-L2-B to D) (Dec 15, Studio ddc9d71; checked on the map)
   - [x] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (done on Studio 8364dbc, 135 to 200 KB each)
-  - [ ] W5-L1 and W5-L2 cutscene scripts (opening, victory, defeat) in tools/cutscenes/scripts_source.py; S-233 ships caption-only stand-ins
+  - [ ] W5-L1, W5-L2 and W5-L3 cutscene scripts (opening, victory, defeat) in tools/cutscenes/scripts_source.py; S-233, S-246 and S-253 ship caption-only stand-ins
   - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
   - [x] Mr. Scott runs S-227, S-228, S-229 (sync now), S-230 (sync now); Claude tests the batch (Test 109, Studio 022bd2e: 85 of 98 clips, 22 of 22 browser)

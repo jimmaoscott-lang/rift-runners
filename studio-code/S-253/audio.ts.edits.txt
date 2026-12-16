@@ -1,0 +1,29 @@
+EDITS FOR src/lib/audio.ts  (2 edits)
+Written and tested by Claude on Studio commit d79e5bf. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 160) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // (curve). A final ge (merge, urge) plays its own clip, which says j.
+  if (pat === 'ar' || pat === 'or' || pat === 'er' || pat === 'ir' || pat === 'ur') {
+    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || pat;
+----- REPLACE it with this exact text -----
+  // (curve). A final ge (merge, urge) plays its own clip, which says j.
+  // S-253: ore, oar and w-rule tiles play the word's vowelSound (or, o, er, aw), all clips already recorded.
+  if (['ar', 'or', 'er', 'ir', 'ur', 'ore', 'oar', 'w_rule'].includes(pat)) {
+    if (targetIdx !== undefined && idx === targetIdx) return vowelSound || pat;
+----- END -----
+
+===== EDIT 2 of 2 (near line 858) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        rawKey === 'll' ? 'l' : rawKey === 'ss' ? 's' : rawKey === 'ff' ? 'f' : rawKey === 'zz' ? 'z'
+        : rawKey === 'oo' || rawKey === 'ew' || rawKey === 'ue' ? 'u_e_oo' : rawKey;
+      const rel = this.wordManifest.en[`snd:${key}`];
+----- REPLACE it with this exact text -----
+        rawKey === 'll' ? 'l' : rawKey === 'ss' ? 's' : rawKey === 'ff' ? 'f' : rawKey === 'zz' ? 'z'
+        : rawKey === 'oo' || rawKey === 'ew' || rawKey === 'ue' ? 'u_e_oo'
+        : rawKey === 'ore' || rawKey === 'oar' ? 'or' : rawKey;
+      const rel = this.wordManifest.en[`snd:${key}`];
+----- END -----

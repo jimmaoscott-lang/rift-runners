@@ -1,0 +1,47 @@
+EDITS FOR src/game/sprites.ts  (4 edits)
+Written and tested by Claude on Studio commit d79e5bf with the earlier W5-L3 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 24) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'rocket'
+  | 'thornback'
+----- REPLACE it with this exact text -----
+  | 'rocket'
+  | 'prism'
+  | 'thornback'
+----- END -----
+
+===== EDIT 2 of 4 (near line 62) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'cinderswarm'
+  | 'warden';
+----- REPLACE it with this exact text -----
+  | 'cinderswarm'
+  | 'obsidianknight'
+  | 'smokephantom'
+  | 'warden';
+----- END -----
+
+===== EDIT 3 of 4 (near line 128) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  rocket: '/src/assets/images/sprite_rocket_launcher_1797364207663.jpg',
+  thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+----- REPLACE it with this exact text -----
+  rocket: '/src/assets/images/sprite_rocket_launcher_1797364207663.jpg',
+  prism: '/src/assets/images/sprite_prism_tower_1797435515243.jpg',
+  thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+----- END -----
+
+===== EDIT 4 of 4 (near line 166) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  cinderswarm: '/src/assets/images/sprite_spark_mite_1797365397994.jpg',
+  warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+----- REPLACE it with this exact text -----
+  cinderswarm: '/src/assets/images/sprite_spark_mite_1797365397994.jpg',
+  obsidianknight: '/src/assets/images/sprite_obsidian_knight_1797436005229.jpg',
+  smokephantom: '/src/assets/images/sprite_smoke_shade_1797436651442.jpg',
+  warden: '/src/assets/images/sprite_rift_warden_1795459980237.jpg',
+----- END -----

@@ -1,0 +1,42 @@
+EDITS FOR src/components/QuickVoiceCheckModal.tsx  (1 edit)
+Written and tested by Claude on Studio commit d79e5bf. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 542) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    swapHint: 'Keep your mouth small, so burn does not turn into barn.',
+  },
+----- REPLACE it with this exact text -----
+    swapHint: 'Keep your mouth small, so burn does not turn into barn.',
+  },
+  // S-253: ore, oar and the w rule.
+  ore: {
+    label: 'ore',
+    soundTile: 'ore',
+    anchor: 'store',
+    contrast: 'star',
+    contrastPattern: 'ar',
+    tip: 'Round your lips and pull your tongue back: ore, like in more.',
+    swapHint: 'Keep your lips round, so store does not turn into star.',
+  },
+  oar: {
+    label: 'oar',
+    soundTile: 'oar',
+    anchor: 'board',
+    contrast: 'bard',
+    contrastPattern: 'ar',
+    tip: 'Round your lips and pull your tongue back: oar, like in roar.',
+    swapHint: 'Keep your lips round, so board does not turn into bard.',
+  },
+  w_rule: {
+    label: 'The w rule',
+    soundTile: 'w',
+    anchor: 'wash',
+    contrast: 'cash',
+    contrastPattern: 'a',
+    tip: 'After w, the a in wash sounds like the o in hot.',
+    swapHint: 'Open your mouth wide for wash. In cash, smile.',
+  },
+----- END -----

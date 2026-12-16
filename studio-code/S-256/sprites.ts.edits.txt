@@ -1,0 +1,16 @@
+EDITS FOR src/game/sprites.ts  (1 edit)
+Written and tested by Claude on Studio commit d79e5bf with the earlier W5-L3 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 107) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w5-l2': '/src/assets/images/map_w5_l2_lava_steps_1797363845398.jpg', // S-249: Lava Steps' own painting
+  'w5-l3': '/src/assets/images/map_w5_l2_lava_steps_1797363845398.jpg', // S-253: stand-in until the World sitting
+};
+----- REPLACE it with this exact text -----
+  'w5-l2': '/src/assets/images/map_w5_l2_lava_steps_1797363845398.jpg', // S-249: Lava Steps' own painting
+  'w5-l3': '/src/assets/images/map_w5_l3_obsidian_hall_1797435344191.jpg', // S-256: Obsidian Hall's own painting
+};
+----- END -----

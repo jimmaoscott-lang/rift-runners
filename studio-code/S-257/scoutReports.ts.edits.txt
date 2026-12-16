@@ -1,0 +1,47 @@
+EDITS FOR src/data/scoutReports.ts  (2 edits)
+Written and tested by Claude on Studio commit d79e5bf with the earlier W5-L3 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 27) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  brute: 'barnaclebrute',
+};
+----- REPLACE it with this exact text -----
+  brute: 'barnaclebrute',
+  // S-257: World 5 Level 3.
+  knight: 'obsidianknight',
+  shade: 'smokephantom',
+};
+----- END -----
+
+===== EDIT 2 of 2 (near line 50) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  ],
+};
+----- REPLACE it with this exact text -----
+  ],
+  // S-257 (Claude, Dec 16): Obsidian Hall. Text source: docs/W5-L3-ORDERS.md.
+  'w5-l3': [
+    { id: 'w5t02', wave: 2, answer: 'imp', others: ['drake', 'knight'],
+      text: 'First up is the imp flock. Then come the drake, the mite herd and the knight. A new beast is at the back.',
+      named: ['ashimp', 'lavadrake', 'cinderswarm', 'obsidianknight'] },
+    { id: 'w5t03', wave: 3, answer: 'shade', others: ['knight', 'mite'],
+      text: 'The scout saw the shade first. Then come the knight, the slug, the imp, the drake and the mite herd.',
+      named: ['smokephantom', 'obsidianknight', 'magmaslug', 'ashimp', 'lavadrake', 'cinderswarm'] },
+    { id: 'w5t04', wave: 4, answer: 'knight', others: ['slug', 'shade'],
+      text: 'First up is the knight. Then come the slug, the shade, the mite herd, the drake and the imp.',
+      named: ['obsidianknight', 'magmaslug', 'smokephantom', 'cinderswarm', 'lavadrake', 'ashimp'] },
+    { id: 'w5t05', wave: 5, answer: 'mite', others: ['knight', 'drake'],
+      text: 'The mite herd will rush out first! The knight, the shade, the drake, the slug and the imp come next.',
+      named: ['cinderswarm', 'obsidianknight', 'smokephantom', 'lavadrake', 'magmaslug', 'ashimp'] },
+    { id: 'w5t06', wave: 6, answer: 'drake', others: ['shade', 'slug'],
+      text: 'First up is the drake. Next are the shade, the knight, the imp flock, the slug and the mite herd.',
+      named: ['lavadrake', 'smokephantom', 'obsidianknight', 'ashimp', 'magmaslug', 'cinderswarm'] },
+    { id: 'w5t07', wave: 7, answer: 'knight', others: ['shade', 'mite'],
+      text: 'The knight will march out first. The shade, the drake, the mite herd, the slug and the imp come next.',
+      named: ['obsidianknight', 'smokephantom', 'lavadrake', 'cinderswarm', 'magmaslug', 'ashimp'] },
+  ],
+};
+----- END -----

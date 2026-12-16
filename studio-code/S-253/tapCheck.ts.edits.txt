@@ -1,0 +1,29 @@
+EDITS FOR src/lib/tapCheck.ts  (2 edits)
+Written and tested by Claude on Studio commit d79e5bf. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 147) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const patternKey = String(input.pattern || '').toLowerCase();
+  if (['er', 'ir', 'ur'].includes(patternKey)) {
+    if (
+----- REPLACE it with this exact text -----
+  const patternKey = String(input.pattern || '').toLowerCase();
+  // S-253: w-rule words too (want read with a clear a).
+  if (['er', 'ir', 'ur', 'w_rule'].includes(patternKey)) {
+    if (
+----- END -----
+
+===== EDIT 2 of 2 (near line 205) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'twarl', 'varb', 'varf', 'varse', 'wharl',
+];
+----- REPLACE it with this exact text -----
+  'twarl', 'varb', 'varf', 'varse', 'wharl',
+  // S-253: the plain-vowel choice of every W5-L3 w-rule word (Claude, Dec 16).
+  'band', 'card', 'carp', 'cord', 'cork', 'farm', 'gasp', 'horse', 'jar', 'match', 'north',
+  'pal', 'pant', 'scad', 'scan', 'scat', 'slab', 'slap', 'stamp', 'starm', 'stash', 'torld',
+];
+----- END -----

@@ -1,0 +1,48 @@
+EDITS FOR src/balance/testPlans.ts  (4 edits)
+Written and tested by Claude on Studio commit d79e5bf with the earlier W5-L3 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 78) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  rocket: 'b',
+};
+----- REPLACE it with this exact text -----
+  rocket: 'b',
+  prism: 'b',
+};
+----- END -----
+
+===== EDIT 2 of 4 (near line 81) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// S-163: the Harpoon Gun joins both lists.
+const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon'];
+// S-169: the Laser Turret joins the damage list. S-183: the Tide Mortar too.
+----- REPLACE it with this exact text -----
+// S-163: the Harpoon Gun joins both lists.
+const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon', 'prism'];
+// S-169: the Laser Turret joins the damage list. S-183: the Tide Mortar too.
+----- END -----
+
+===== EDIT 3 of 4 (near line 83) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// S-169: the Laser Turret joins the damage list. S-183: the Tide Mortar too.
+const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'archer'];
+
+----- REPLACE it with this exact text -----
+// S-169: the Laser Turret joins the damage list. S-183: the Tide Mortar too.
+const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'archer'];
+
+----- END -----
+
+===== EDIT 4 of 4 (near line 124) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  cinderswarm: ['rocket', 'tesla', 'fog'],
+};
+----- REPLACE it with this exact text -----
+  cinderswarm: ['rocket', 'tesla', 'fog'],
+  obsidianknight: ['prism', 'tesla', 'laser'],
+  smokephantom: ['lens', 'fog', 'acid'],
+};
+----- END -----

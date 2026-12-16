@@ -1,0 +1,127 @@
+EDITS FOR src/lib/speech.ts  (9 edits)
+Written and tested by Claude on Studio commit d79e5bf. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 9 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 9 (near line 510) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  ur: { base: 52, min: 28, forbiddenSwaps: ['ɑ', 'ɔ', 'oʊ', 'æ', 'ʌ'] },
+};
+----- REPLACE it with this exact text -----
+  ur: { base: 52, min: 28, forbiddenSwaps: ['ɑ', 'ɔ', 'oʊ', 'æ', 'ʌ'] },
+  // S-253: ore and oar want the or sound. The w rule's sound comes from the word, so only never-right vowels are listed.
+  ore: { base: 52, min: 28, forbiddenSwaps: ['ɑ', 'ɝ', 'ɚ', 'ʌ', 'aʊ'] },
+  oar: { base: 52, min: 28, forbiddenSwaps: ['ɑ', 'ɝ', 'ɚ', 'ʌ', 'aʊ'] },
+  w_rule: { base: 52, min: 28, forbiddenSwaps: ['æ', 'eɪ', 'aɪ'] },
+};
+----- END -----
+
+===== EDIT 2 of 9 (near line 673) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const vceMatch = /^[bcdfghjklmnpqrstvwxyz]*([aeiou])[bcdfghjklmnpqstvxz]e$/.exec(t);
+  if (['oo', 'ew', 'ue', 'ea_short', 'ar', 'or', 'er', 'ir', 'ur'].includes(explicit)) {
+    // no single-vowel key (S-233: car is not short a)
+----- REPLACE it with this exact text -----
+  const vceMatch = /^[bcdfghjklmnpqrstvwxyz]*([aeiou])[bcdfghjklmnpqstvxz]e$/.exec(t);
+  if (['oo', 'ew', 'ue', 'ea_short', 'ar', 'or', 'er', 'ir', 'ur', 'ore', 'oar', 'w_rule'].includes(explicit)) {
+    // no single-vowel key (S-233: car is not short a)
+----- END -----
+
+===== EDIT 3 of 9 (near line 763) =====
+----- FIND this exact text (it appears once; keep every space) -----
+const R_CONTROLLED_OK: Record<string, string[]> = { ar: ['ɑ', 'a'], or: ['ɔ', 'oʊ', 'o'], er: ['ɝ'], ir: ['ɝ'], ur: ['ɝ'] };
+// S-246: er, ir and ur say one sound. Azure may write it several ways; all of them are read as ɝ.
+----- REPLACE it with this exact text -----
+const R_CONTROLLED_OK: Record<string, string[]> = { ar: ['ɑ', 'a'], or: ['ɔ', 'oʊ', 'o'], er: ['ɝ'], ir: ['ɝ'], ur: ['ɝ'] };
+// S-253: the sound a w-rule word wants: its vowelSound (o want, or war, er word, aw wall), else worked out from the word.
+export function wRuleSound(word: string, vowelSound?: string): string {
+  if (vowelSound === 'o' || vowelSound === 'or' || vowelSound === 'er' || vowelSound === 'aw') return vowelSound;
+  const w = String(word || '').toLowerCase();
+  if (/(w|qu)ar/.test(w)) return 'or';
+  if (/wor/.test(w)) return 'er';
+  return /all$/.test(w) ? 'aw' : 'o';
+}
+// S-246: er, ir and ur say one sound. Azure may write it several ways; all of them are read as ɝ.
+----- END -----
+
+===== EDIT 4 of 9 (near line 865) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-233: only for ar and or words, an r-coloured vowel (ar, or) is read as its vowel.
+  const erKey = ER_KEYS.includes(normalizePatternKey(opts?.pattern));
+  const rControlled = erKey || ['ar', 'or'].includes(normalizePatternKey(opts?.pattern));
+  const juToU = (q: string) =>
+----- REPLACE it with this exact text -----
+  // S-233: only for ar and or words, an r-coloured vowel (ar, or) is read as its vowel.
+  // S-253: a w-rule word is scored by the sound it wants; ore and oar are scored as or.
+  const wSound = normalizePatternKey(opts?.pattern) === 'w_rule' ? wRuleSound(target, opts?.vowelSound) : '';
+  const rKey =
+    wSound === 'or' || wSound === 'er'
+      ? wSound
+      : ['ore', 'oar'].includes(normalizePatternKey(opts?.pattern))
+      ? 'or'
+      : normalizePatternKey(opts?.pattern);
+  const erKey = ER_KEYS.includes(rKey);
+  const rControlled = erKey || ['ar', 'or'].includes(rKey);
+  const juToU = (q: string) =>
+----- END -----
+
+===== EDIT 5 of 9 (near line 895) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const profileForVowel =
+    activeProfile && ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e', 'e_e', 'long_closed', 'ee', 'ea', 'ai', 'ay', 'igh', 'oa', 'ow', 'ou', 'oi', 'oy', 'aw', 'au', 'oo', 'ew', 'ue', 'ea_short', 'ar', 'or', 'er', 'ir', 'ur'].includes(activeProfile.pattern)
+      ? activeProfile
+----- REPLACE it with this exact text -----
+  const profileForVowel =
+    activeProfile && ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e', 'e_e', 'long_closed', 'ee', 'ea', 'ai', 'ay', 'igh', 'oa', 'ow', 'ou', 'oi', 'oy', 'aw', 'au', 'oo', 'ew', 'ue', 'ea_short', 'ar', 'or', 'er', 'ir', 'ur', 'ore', 'oar', 'w_rule'].includes(activeProfile.pattern)
+      ? activeProfile
+----- END -----
+
+===== EDIT 6 of 9 (near line 945) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      : rControlled
+      ? R_CONTROLLED_OK[explicitKey][0]
+      : VOWEL_TEAM_WANT[explicitKey] || shortVowel(target) || v.p;
+----- REPLACE it with this exact text -----
+      : rControlled
+      ? R_CONTROLLED_OK[rKey][0]
+      : wSound
+      ? wSound === 'aw' ? 'ɔ' : 'ɑ'
+      : VOWEL_TEAM_WANT[explicitKey] || shortVowel(target) || v.p;
+----- END -----
+
+===== EDIT 7 of 9 (near line 951) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (explicitKey === 'oo') ok = ['u', 'ʊ'];
+  if (rControlled) ok = R_CONTROLLED_OK[explicitKey].slice();
+  if (nasal && (want === 'ɪ' || want === 'ɛ')) {
+----- REPLACE it with this exact text -----
+  if (explicitKey === 'oo') ok = ['u', 'ʊ'];
+  if (rControlled) ok = R_CONTROLLED_OK[rKey].slice();
+  if (nasal && (want === 'ɪ' || want === 'ɛ')) {
+----- END -----
+
+===== EDIT 8 of 9 (near line 1880) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      heard:
+        erKey && spanishL1 && top && CLEAR_VOWELS.includes(top)
+          ? 'clear vowel'
+----- REPLACE it with this exact text -----
+      heard:
+        (erKey && spanishL1 && top && CLEAR_VOWELS.includes(top)) ||
+        // S-253: a clear Spanish a on a wa word (want) goes to the tap check too.
+        (wSound === 'o' && spanishL1 && (top === 'a' || top === 'æ'))
+          ? 'clear vowel'
+----- END -----
+
+===== EDIT 9 of 9 (near line 2640) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  // S-246: the word's own ar or or choice, for er, ir and ur words.
+                  partner: word.options?.find((o) => /ar|or/.test(o)),
+                  taughtPatterns: options?.taughtPatterns,
+----- REPLACE it with this exact text -----
+                  // S-246: the word's own ar or or choice, for er, ir and ur words.
+                  // S-253: a w-rule word's partner is its first choice (the plain vowel: want, pant).
+                  partner: word.pattern === 'w_rule' ? word.options?.[0] : word.options?.find((o) => /ar|or/.test(o)),
+                  taughtPatterns: options?.taughtPatterns,
+----- END -----

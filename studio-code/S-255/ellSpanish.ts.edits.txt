@@ -1,0 +1,29 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit d79e5bf with the earlier W5-L3 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1499) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  },
+  // S-248 (Claude, Dec 15). New lines for the Spanish teacher review.
+----- REPLACE it with this exact text -----
+  },
+  // S-255 (Claude, Dec 16). New lines for the Spanish teacher review.
+  prism: {
+    nameEs: 'Torre de Prisma',
+    descEs: 'Dispara un rayo de luz que se divide y golpea a tres criaturas. La luz atraviesa el escudo de un caballero.',
+    spec: {
+      a: {
+        nameEs: 'Prisma Arcoíris',
+        descEs: 'Se divide en cinco rayos.',
+      },
+      b: {
+        nameEs: 'Prisma Solar',
+        descEs: 'Dos rayos fuertes que se calientan más sobre el mismo objetivo.',
+      },
+    },
+  },
+  // S-248 (Claude, Dec 15). New lines for the Spanish teacher review.
+----- END -----

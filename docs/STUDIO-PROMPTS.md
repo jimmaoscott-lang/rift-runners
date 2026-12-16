@@ -23,6 +23,178 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## W5-L3 Obsidian Hall: the two batches (stage 2, Dec 16)
+
+1. **Words:** S-253 (code), then S-254 (clips, needs voice credits). Sync after S-254. Then the listening page (stage 4).
+2. **World:** S-255, S-256, S-257. Sync after S-257.
+3. **Fixes and balance** (stage 7): no prompts yet. The stage 6 test writes them if it finds something.
+
+---
+
+## S-253: Obsidian Hall words
+
+Status: ready
+Prewritten code: yes (studio-code/S-253)
+Goes with: W5-L3 stage 3 (Build A, Words). Run first.
+
+Why: World 5 needs its third level: ore, oar and w rule words, runes, rule cards and speech rules.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-253: Obsidian Hall words. Do only this task.
+
+This is prewritten code: copy studio-code/S-253 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/ellSpanish.ts, src/data/buildGround.ts, src/lib/audio.ts, src/lib/speech.ts, src/lib/tapCheck.ts, src/game/sprites.ts, src/components/SoundRuleModal.tsx, src/components/BattleHUD.tsx, src/components/QuickVoiceCheckModal.tsx: use the .edits.txt file with the same name. If a file sits in a different folder, find it by name.
+Do not copy w5l3-words.ts or the test file.
+Leave alone: every other file, save data, every other level and every screen layout. Record no clips in this task.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-253: W5-L3 Obsidian Hall words (studio-code/S-253)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The map shows Obsidian Hall after Lava Steps. It still looks like Lava Steps until S-256. Words use ore, oar or the w rule, plus review words. Voices may be the computer voice until S-254.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code/S-253; s253.test.mts 9 of 9.
+
+---
+
+## S-254: Obsidian Hall clips
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W5-L3 stage 3. Run after S-253. Sync now.
+
+Why: Every new word and three rule lines need a recorded voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-254: Obsidian Hall clips. Audio only: change no code. Do only this task. S-253 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every word, as in BUILD.md section 5. Pack word clips into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Word clips, 165. The full list and how each one sounds is docs/drafts/w5l3-word-ipa.json in the rift-runners repo (sound spellings in IPA). Record every word in that file that has no clip yet. Watch these:
+   - or, ore and oar all say the or of corn: for, more, roar.
+   - a after w says short o: want sounds like "wont". ar after w says or: war sounds like "wor". or after w says er: word sounds like "werd".
+   - Made-up choices must be clearly different from the real word. Say exactly the sound spelling in the file.
+2. No new sound clips. The tiles use sounds already recorded.
+3. Rule clips, 3, with exactly this text:
+   rule.ore.v1: "When o, r and e come together, they make one sound: ore, like in more. The e is silent. or, ore and oar all say the same sound."
+   rule.oar.v1: "When o, a and r come together, they make one sound: oar, like in roar. or, ore and oar all say the same sound."
+   rule.w.v1: "A w can change the vowel after it. a after w says short o, as in want. ar after w says or, as in war. or after w says er, as in word."
+4. Run npm run check:audio. No clip added in this task may be reported.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-254: Obsidian Hall word clips, rule.ore.v1, rule.oar.v1, rule.w.v1."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio reports none of the new clips.
+2. In Obsidian Hall, tap several words: each plays a recorded voice.
+3. Miss a want or war word on purpose: the rule card plays its recorded line.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+Manifests hold the 165 words and 3 rule ids, no older clip moved; s253.test.mts with clips; rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-255: Prism Tower, Obsidian Knight and Smoke Shade
+
+Status: ready
+Prewritten code: yes (studio-code/S-255)
+Goes with: W5-L3 stage 5 (Build B, World). Run after S-254.
+
+Why: The level teaches a shielded knight and a hidden shade. The Prism Tower is the new answer.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-255: Prism Tower, Obsidian Knight and Smoke Shade. Do only this task. S-253 must already be built.
+
+Part A, code (prewritten): This is prewritten code: copy studio-code/S-255 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/balance/sim.ts, src/balance/bot.ts, src/balance/testPlans.ts, src/balance/planned/plannedLevels.ts, src/components/BattleHUD.tsx: use the .edits.txt file with the same name. If a file sits in a different folder, find it by name.
+Do not copy the test file.
+Leave alone: every other file, every number, speech, words, save data and every other tower.
+
+Part B, looks (yours, after Part A). Only the places marked "S-255 look" in CanvasBattleEngine.ts and how these three are drawn: the Prism's beams (rainbow colored light; Solar Prism gold), a glassy shimmer on the Obsidian Knight when its shield halves a hit, and the draw size or bob of the knight and the shade. No flashing; with calm motion on, no shimmer or sparks. Change no number that changes the fight.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-255: Prism Tower, Obsidian Knight, Smoke Shade (studio-code/S-255)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing new shows on a level yet. That comes with S-256.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-255 apart from look lines; s255.test.mts 4 of 4; no fight number changed by Part B.
+
+---
+
+## S-256: Obsidian Hall map, waves and health
+
+Status: ready
+Prewritten code: yes (studio-code/S-256)
+Goes with: Run after S-255.
+
+Why: Obsidian Hall still borrows the Lava Steps map and waves.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-256: Obsidian Hall map, waves and health. Do only this task. S-255 must already be built.
+
+This is prewritten code: copy studio-code/S-256 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/buildGround.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Leave alone: every other file. Do not move any point on the map.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-256: Obsidian Hall map, waves and health (studio-code/S-256)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Obsidian Hall shows your painting with two roads, and the Prism Tower is on the tower bar.
+3. You can not put a tower on a pillar or a road.
+4. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-256; w5l3_play.py map and wave checks.
+
+---
+
+## S-257: Obsidian Hall battle orders and scout reports
+
+Status: ready
+Prewritten code: yes (studio-code/S-257)
+Goes with: Run after S-256. Sync now.
+
+Why: Obsidian Hall needs its own 48 battle orders and six scout reports.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-257: Obsidian Hall battle orders and scout reports. Do only this task. S-256 must already be built. Record no clips.
+
+This is prewritten code: copy studio-code/S-257 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy the test file.
+Leave alone: every other file.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-257: Obsidian Hall battle orders and scout reports (studio-code/S-257)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Obsidian Hall, a scout report shows before Wave 3 and a battle order before Wave 4, in Obsidian Hall words.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-257; s257.test.mts with CLIPS=1; w5l3_play.py all checks at both sizes; golden plans for older levels unchanged.
+
+---
+
 ## S-252: Keep the scout card's Got it button on screen
 
 Status: ready

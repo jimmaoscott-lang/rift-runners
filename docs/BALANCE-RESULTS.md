@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W5-L3 Obsidian Hall on the built level (December 16, 2026; S-253 to S-257 on a scratch copy)
+
+Health: Easy 0.12, Normal 0.22, Hard 0.25, Expert 0.27. Smart plan A 8 of 8 on all four (Anchor 20, 20, 19.4, 17; Expert with a 95% reader). Careless plan loses Normal, wins Easy. Robot: Easy random plans 81%; Hard winning plans 26% (4 seeds, spread 3 to 44). Rule 3 on Hard: control 26; without Prism 22, Lens 28, Tesla 20, Harpoon 20, Rocket 31, Fog 24, Cryo 27. All pass.
+
 ## W5-L2 Lava Steps, draft health on the sketch (December 15, 2026; brief)
 
 Scratch copy of Studio a10568b. Smart plans (8 rolls; Expert with a 95% reader) set health; the robot is a floor alarm. Raw output: `tools/power-plan/step9w5l2/results/`. Full story: `docs/BRIEF-W5-L2.md` sections 7 and 8. Rerun on the traced map at stage 1b.

@@ -1,0 +1,36 @@
+EDITS FOR src/components/SoundRuleModal.tsx  (2 edits)
+Written and tested by Claude on Studio commit d79e5bf. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 54) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    pattern === 'ir' ||
+    pattern === 'ur';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+----- REPLACE it with this exact text -----
+    pattern === 'ir' ||
+    pattern === 'ur' ||
+    pattern === 'ore' ||
+    pattern === 'oar' ||
+    pattern === 'w_rule';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+----- END -----
+
+===== EDIT 2 of 2 (near line 80) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        : { letter: String(pattern), show: '/oo/', sound: 'u_e_oo', word: pattern === 'ew' ? 'new' : 'true' }
+      : null;
+----- REPLACE it with this exact text -----
+        : { letter: String(pattern), show: '/oo/', sound: 'u_e_oo', word: pattern === 'ew' ? 'new' : 'true' }
+      : pattern === 'w_rule'
+      ? vowelSound === 'or'
+        ? { letter: 'ar', show: '/or/', sound: 'or', word: 'war' }
+        : vowelSound === 'er'
+        ? { letter: 'or', show: '/er/', sound: 'er', word: 'word' }
+        : vowelSound === 'aw'
+        ? { letter: 'a', show: '/aw/', sound: 'aw', word: 'wall' }
+        : { letter: 'a', show: '/o/', sound: 'o', word: 'want' }
+      : null;
+----- END -----

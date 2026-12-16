@@ -1,0 +1,212 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (10 edits)
+Written and tested by Claude on Studio commit d79e5bf with the earlier W5-L3 prompts applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 10 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 10 (near line 24) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  fireCannotHurt,
+  MAGMA_RULES,
+----- REPLACE it with this exact text -----
+  fireCannotHurt,
+  arrowCannotHurt,
+  MAGMA_RULES,
+----- END -----
+
+===== EDIT 2 of 10 (near line 2410) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // S-236: fire does nothing to a fireproof creature: no damage, no burn (fireCannotHurt).
+    if (dType === 'fire' && fireCannotHurt(cfg)) {
+      // S-236 look: AI Studio may restyle (a small gray "no harm" puff and the words NO HARM, at most every 1.6 s)
+----- REPLACE it with this exact text -----
+    // S-236: fire does nothing to a fireproof creature: no damage, no burn (fireCannotHurt).
+    // S-255: and arrows do nothing to a knight (a Harpoon is not an arrow).
+    const hitBy: string = opts?.sourceDef?.type ?? opts?.source ?? '';
+    if ((dType === 'fire' && fireCannotHurt(cfg)) || (dType === 'arrow' && hitBy !== 'harpoon' && arrowCannotHurt(cfg))) {
+      // S-236 look: AI Studio may restyle (a small gray "no harm" puff and the words NO HARM, at most every 1.6 s)
+----- END -----
+
+===== EDIT 3 of 10 (near line 2443) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    } else if (dType === 'arrow') {
+      typeResist = cfg.arrowResist || 0;
+      resistLabel = 'ARROW RESIST';
+----- REPLACE it with this exact text -----
+    } else if (dType === 'arrow') {
+      typeResist = arrowCannotHurt(cfg) ? 0 : cfg.arrowResist || 0;
+      resistLabel = 'ARROW RESIST';
+----- END -----
+
+===== EDIT 4 of 10 (near line 2463) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const typeFactor = dType !== 'true' && dType !== 'acid' ? 1 - typeResist : 1;
+    const totalMult = Math.max(0.22, armorFactor * typeFactor);
+    const mitigated = dmg * totalMult;
+----- REPLACE it with this exact text -----
+    const typeFactor = dType !== 'true' && dType !== 'acid' ? 1 - typeResist : 1;
+    // S-255: a knight's shield halves every hit except zaps, beams of light, blasts (a tower whose Level 3 bursts)
+    // and true damage. Damage over time is not a blast. The Balance Lab does the same.
+    const blast = !opts?.isDot && Boolean((DEFENDERS as Record<string, any>)[hitBy]?.levels?.[2]?.splash);
+    const shieldHit = Boolean(cfg.shielded) && dType !== 'electric' && dType !== 'laser' && dType !== 'true' && !blast;
+    const totalMult = Math.max(0.22, armorFactor * typeFactor) * (shieldHit ? 0.5 : 1);
+    const mitigated = dmg * totalMult;
+----- END -----
+
+===== EDIT 5 of 10 (near line 2465) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const mitigated = dmg * totalMult;
+    const heavilyResisted = typeResist >= 0.4 || (armorActive && !ignoresArmor);
+
+----- REPLACE it with this exact text -----
+    const mitigated = dmg * totalMult;
+    const heavilyResisted = shieldHit || typeResist >= 0.4 || (armorActive && !ignoresArmor);
+
+----- END -----
+
+===== EDIT 6 of 10 (near line 4369) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              sound.sfx('zap', 60);
+            }
+          }
+        }
+----- REPLACE it with this exact text -----
+              sound.sfx('zap', 60);
+            }
+          }
+        }
+      } else if (def.type === 'prism') {
+        // S-255 Prism Tower: light that splits (chain) or, as Solar Prism, one hot beam on one creature (beamRamp).
+        // Laser damage, ground and air, never aimed at a creature lasers cannot hurt. Same timing and hops as the
+        // Balance Lab (behavior 'tesla', laser damage). Change no number here without Claude.
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 9.5) * this.RANGE_UNIT_PX;
+          const canHit = (cr: CreatureRuntime) => cr.alive && this.canTarget(cr) && !laserCannotHurt(CREATURES[cr.type]);
+          const inRange = (cr: CreatureRuntime) => canHit(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx;
+          let first: CreatureRuntime | null =
+            st.beamRamp && def.beamTargetId
+              ? this.creatures.find((cr) => cr.id === def.beamTargetId && inRange(cr)) || null
+              : null;
+          if (!first) first = this.sortTargetsByPriority(this.creatures.filter(inRange), def.targetMode)[0] || null;
+          if (!first) {
+            def.beamTargetId = null;
+            def.beamStacks = 0;
+          } else {
+            def.cd = 1 / (st.rate || 1.3);
+            def.recoil = 0.2;
+            def.facingLeft = first.x < def.pad.x;
+            // S-255 look: AI Studio may restyle (where the light leaves the tower, the beam colors and widths)
+            const lightX = def.pad.x;
+            const lightY = def.pad.y - 78;
+            const chest = (cr: CreatureRuntime) => cr.y - (this.isFlying(cr) ? 34 : 22);
+            const beam = (x1: number, y1: number, x2: number, y2: number, color: string, width: number) =>
+              this.lightningArcs.push({
+                points: [
+                  { x: x1, y: y1 },
+                  { x: x2, y: y2 },
+                ],
+                color,
+                coreColor: '#ffffff',
+                width,
+                age: 0,
+                life: 1 / (st.rate || 1.3) / 2,
+                style: 'laser',
+              });
+            if (st.beamRamp) {
+              def.beamStacks = def.beamTargetId === first.id ? Math.min(7, (def.beamStacks || 0) + 1) : 0;
+              def.beamTargetId = first.id;
+              const stacks = def.beamStacks || 0;
+              beam(lightX - 8, lightY, first.x, chest(first), '#fbbf24', 3.2 + stacks * 0.4);
+              beam(lightX + 8, lightY, first.x, chest(first), '#fb923c', 3.2 + stacks * 0.4);
+              this.damageCreature(first, Math.round((st.dmg || 38.2) * (1 + stacks * st.beamRamp)), {
+                damageType: 'laser',
+                source: def.type,
+                sourceDef: def,
+              });
+            } else {
+              const struck: CreatureRuntime[] = [first];
+              const reach = (st.chainRange || 4.2) * this.RANGE_UNIT_PX;
+              while (struck.length < Math.max(1, st.chain || 3)) {
+                const prev = struck[struck.length - 1];
+                let next: CreatureRuntime | null = null;
+                let best = reach;
+                for (const cand of this.creatures) {
+                  if (struck.includes(cand) || !canHit(cand)) continue;
+                  const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                  if (d <= best) {
+                    best = d;
+                    next = cand;
+                  }
+                }
+                if (!next) break;
+                struck.push(next);
+              }
+              const colors = ['#f8fafc', '#67e8f9', '#f0abfc', '#fde047', '#86efac'];
+              let px = lightX;
+              let py = lightY;
+              struck.forEach((cr, hop) => {
+                beam(px, py, cr.x, chest(cr), colors[hop % colors.length], Math.max(2.4, 4.6 - hop * 0.5));
+                px = cr.x;
+                py = chest(cr);
+                this.damageCreature(cr, Math.round((st.dmg || 13.5) * Math.max(0.55, Math.pow(0.86, hop))), {
+                  damageType: 'laser',
+                  source: def.type,
+                  sourceDef: def,
+                });
+              });
+            }
+            sound.sfx('zap', 35);
+          }
+        }
+----- END -----
+
+===== EDIT 7 of 10 (near line 7022) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 104
+            : this.buildSel === 'tesla'
+            ? 108
+----- REPLACE it with this exact text -----
+            ? 104
+            : this.buildSel === 'tesla' || this.buildSel === 'prism'
+            ? 108
+----- END -----
+
+===== EDIT 8 of 10 (near line 7894) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 104
+        : def.type === 'tesla'
+        ? 108
+----- REPLACE it with this exact text -----
+        ? 104
+        : def.type === 'tesla' || def.type === 'prism'
+        ? 108
+----- END -----
+
+===== EDIT 9 of 10 (near line 8476) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        : -Math.abs(Math.sin(cr.animPhase * 1.65)) * 3.5
+      : cr.type === 'bat'
+----- REPLACE it with this exact text -----
+        : -Math.abs(Math.sin(cr.animPhase * 1.65)) * 3.5
+      : cr.type === 'smokephantom'
+      ? calmLocomotion
+        ? -8
+        : -8 + Math.sin(cr.animPhase * 1.1) * 4
+      : cr.type === 'obsidianknight'
+      ? -Math.abs(Math.sin(cr.animPhase * 0.65)) * 3.5
+      : cr.type === 'bat'
+----- END -----
+
+===== EDIT 10 of 10 (near line 8559) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 64
+        : cr.type === 'cinderswarm'
+----- REPLACE it with this exact text -----
+        ? 64
+        : cr.type === 'obsidianknight'
+        ? 98
+        : cr.type === 'smokephantom'
+        ? 78
+        : cr.type === 'cinderswarm'
+----- END -----
