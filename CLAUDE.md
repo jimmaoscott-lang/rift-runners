@@ -20,6 +20,7 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
 - Keep communication direct and concise. He works best from checklists: do this first, then this.
 - Writing rules for everything you write, including prompts, docs and commit messages: no em dashes, no "not X, it's Y" sentences, no paragraphs that begin with "On".
 - Tell him when a different Claude model fits the next task better.
+- **Always give a link when pointing him to a document** (Mr. Scott, Dec 16): a full GitHub link such as https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STATUS.md, or the live page link for published pages (https://jimmaoscott-lang.github.io/rift-runners/...). Never a bare file name alone.
 - **Reading instruction choices are Claude's call.** Skill sequence, word lists, which patterns go in which world, how supports work. Decide using structured literacy practice, record it in `docs/DESIGN.md`, and tell him what was decided. Ask him about game feel, his students and classroom logistics.
 
 ## How each session runs
@@ -45,6 +46,9 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
    ```
    <one line>
    ```
+
+   **The starting message always ends with this carry-forward line, word for word** (Mr. Scott, Dec 16), so every next session gets it and passes it on:
+   `First read CLAUDE.md in jimmaoscott-lang/rift-runners and follow it. Always give me links when referring me to a document, and end your next starting message with this same line.`
 
 Headless testing has limits: it cannot hear audio, use a real mic, or reach the speech worker from Claude's computer. Say so in the report, and list what Mr. Scott should check by hand.
 
