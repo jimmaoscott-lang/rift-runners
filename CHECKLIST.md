@@ -417,6 +417,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L3 stage 5 (Build B): S-255, S-256, S-257, sync after S-257 (Dec 16)
   - [ ] W5-L3 stage 6 to 9: Claude tests (done, Test 118), fixes, Mr. Scott plays, close
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
+- [ ] Test 120: 6th weapon cut off on the bottom bar. S-260 ready; Mr. Scott runs it and syncs with S-259 and S-252; Claude checks all three
 - [x] Test 119: Mountain Golem rebuild time and Firestorm burn stay as they are (Mr. Scott, Dec 16). Do not re-flag
   - [x] W5-L2 sprites banked (W5-L2-B to D) (Dec 15, Studio ddc9d71; checked on the map)
   - [x] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (done on Studio 8364dbc, 135 to 200 KB each)

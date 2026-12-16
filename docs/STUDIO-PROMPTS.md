@@ -195,6 +195,42 @@ Studio equals studio-code/S-257; s257.test.mts with CLIPS=1; w5l3_play.py all ch
 
 ---
 
+## S-260: Fit all six weapons on the bottom bar
+
+Status: ready
+Prewritten code: no (look only; Claude tried these class changes on a scratch copy of Studio 0bbd5ef)
+Goes with: Test 120. Run after S-259 and S-252, then sync once.
+
+Why: the 6th weapon card is cut off under the Loadout button at laptop and Chromebook 125% widths once the kill totals get long.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-260: fit all six weapons on the bottom bar. Look only. Do only this task.
+
+In src/App.tsx, the footer "Compact Bottom Defender Bar". Change class names only:
+1. The row that holds data-tut="defender-bar", Loadout and Intel: add flex-1. Add flex-1 to the data-tut="defender-bar" div too.
+2. Each weapon card button: replace shrink-0 with min-w-0 flex-1 basis-0 max-w-[230px], so the six cards share the width equally.
+3. The card's text column: add min-w-0.
+4. The weapon name and the Spanish name: remove max-w-[126px], xl:max-w-none and xl:whitespace-nowrap, so long names wrap to a second line.
+5. The price and Total line: add flex-wrap, so Total drops under the price when the card is narrow. Remove the "·" dot between them.
+6. The placement guidance block on the right side: replace 2xl:flex with min-[1800px]:flex, so it shows only on very wide screens.
+
+Leave alone: which six weapons show, their order, Loadout, Intel, taps, the tutorial spotlight, all words and numbers, and every other file.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-260: six weapon cards fit on the bottom bar."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On the Obsidian Hall screen all six weapons show in full, with no sideways scroll bar.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+At 1920, 1536, 1440, 1366 and 1093 wide, long kill totals, Spanish on and off: bar scrollWidth equals clientWidth.
+
+---
+
 ## S-259: Re-record grirn and war (Fixes batch)
 
 Status: ready

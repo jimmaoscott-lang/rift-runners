@@ -4,6 +4,14 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 120: weapon bar cuts off the 6th card (Studio 0bbd5ef, December 16, 2026)
+
+From Mr. Scott's Obsidian Hall screenshot. Reproduced in headless Chrome with long kill totals.
+
+1. **Rank 3, sure:** at 1536 and 1093 wide the six cards are wider than the bar, so the 6th is cut off beside Loadout and the row scrolls sideways. At 1920, 1440 and 1366 it fits. Fix: S-260 (tried on a scratch copy: all five widths fit, Spanish on and off).
+
+---
+
 ## Test 119: every tower and upgrade (December 16, 2026, Studio 0bbd5ef)
 
 Each offered tower and upgrade was placed against creatures in headless Chrome. S-258 in the Studio equals the tested code.

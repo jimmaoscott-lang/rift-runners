@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 16, 2026: weapon bar overlap, S-260 (Sonnet)
+
+Studio read at 0bbd5ef; Studio repo only read. Mr. Scott ran S-259 and S-252 but the Studio on GitHub does not have them yet (not synced). His screenshot shows the 6th weapon cut off beside Loadout. Reproduced (Test 120), wrote S-260. He syncs once after S-260.
+
+---
+
 ## December 16, 2026: Listening list for Lava Steps and Obsidian Hall, S-259 (Sonnet)
 
 Studio read at 0bbd5ef; Studio repo only read. Mr. Scott marked two clips wrong: grirn (W5-L2 rune) and war (W5-L3 word). Every other new clip passes. Both sound spellings are right, so S-259 re-records the takes. His play of both levels is satisfactory so far; he will test more tonight, so neither level is closed. Mic words not reported.
