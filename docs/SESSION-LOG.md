@@ -8,6 +8,8 @@ Newest entry at the top. Each session adds one entry.
 
 Studio 0ea83e6, read only. Test 116: Lava Steps passes; one rank 3 (scout card Got it button below the edge at 1093 x 614; S-252). 98 of 98 cutscene clips good. W5-L1 and W5-L2 word spellings merged into docs/word-ipa.json (quiets the "extra key" audio warnings). Listening page rebuilt (197 new clips under Changed only; Lava Steps order and scout section added) and learning card page rebuilt.
 
+Later: Mr. Scott's Lava Steps play test is fine. He will do the listening and mic tests at home and asked to start the next level (W5-L3 brief, Opus).
+
 ---
 
 ## December 15, 2026: W5-L2 stage 2, code and prompts (Sonnet)

@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 16, 2026 (W5-L2 Lava Steps built and checked on Studio 0ea83e6, Test 116; next: Mr. Scott listens and plays it). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 16, 2026 (W5-L2 Lava Steps built and checked on Studio 0ea83e6, Test 116; Mr. Scott's play test passed; listening and mic words at home; next: W5-L3 brief, Opus). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -32,7 +32,8 @@ Updated December 16, 2026 (W5-L2 Lava Steps built and checked on Studio 0ea83e6,
 
 ## Do next
 - **Mr. Scott (stage 4):** listening page, Changed only, Copy my list; then er, ir, ur on the learning card page.
-- **Mr. Scott (stage 8):** play Lava Steps on Normal and Expert, 10 words on the mic; report only problems.
+- **Mr. Scott (at home):** 10 words on the mic in Lava Steps (his play test passed Dec 16).
+- **Claude (Opus):** W5-L3 Obsidian Hall brief (allowed: no rank 1 or 2 open on W5-L2). Close W5-L2 (golden set) after the listening and mic results.
 - **Mr. Scott, any time:** run S-252 (scout card button). It can go with the re-records.
 - **Optional, paused (Mr. Scott, Dec 15):** the Leda clip trial. Claude can likely make clips in the real Leda voice through Google's speech service with his API key (free tier, 3 requests a minute). The saved key needs its header changed to x-goog-api-key in the rift-runners environment settings before it returns audio; script tools/leda-trial/make_clips.py is written and not yet run. He chose to record with AI Studio as usual for now.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
