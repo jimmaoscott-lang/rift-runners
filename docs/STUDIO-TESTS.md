@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 118: Obsidian Hall built and checked (Studio 2ab9d36, December 16, 2026, Sonnet)
+
+Two syncs: ce1d28e (S-254 clips) and 2ab9d36 (S-253, S-255 to S-257).
+
+**Passed**
+- Lint and build.
+- Code matches the tested chain everywhere except CanvasBattleEngine.ts, where every difference is look only: shield shimmer, Prism beam styling, knight and shade motion and draw size, and Frost Totem ground rings at half strength (Mr. Scott's own tweak). No fight number changed.
+- Tests with clips on: s253 9 of 9, s255 4 of 4, s257 5 of 5. Browser play 31 of 31 at 1366 x 768 and at 1093 x 614.
+- Saved plans for W3-L4, W3-L6, W4-L2, W4-L4, W4-L5 and W5-L1 replay the same.
+- Clips: all 165 words and 3 rule lines are in, no older clip moved, check:audio reports none of them.
+
+**Ranked problems**
+1. Rank 3 (not sure): the learning card page marks rule.ore.v1, rule.oar.v1 and rule.w.v1 "Long for its words" (15.5, 13.1 and 19.2 seconds). rule.er.v1 carries the same mark. Mr. Scott's ear decides.
+2. Still open: Twin Laser second beam (Test 117), S-252 not run.
+
+Not checked (needs a person): how any clip sounds, the mic on ore, oar and w words, the new looks in motion, Spanish captions.
+
+---
+
 ## Test 117: W5-L3 stage 2 checks on the scratch copy (Studio d79e5bf plus S-253 to S-257, December 16, 2026, Sonnet)
 
 Not yet built by AI Studio. Lint and build pass; s253 9 of 9, s255 4 of 4, s257 5 of 5; browser 31 of 31 at 1366 x 768 and at 1093 x 614; saved plans for W3-L4, W3-L6, W4-L2, W4-L4, W4-L5 and W5-L1 replay the same as on the untouched Studio. Smart plan 8 of 8 on all four (Anchor 20, 20, 19.4, 17). Easy random plans 81%. Rule 3 on Hard passes (worst 6 points, limit 15). The robot reads 26% on Hard on the built level (39% in the draft): the only change is its random seeds, which come from the level's place in the level list.

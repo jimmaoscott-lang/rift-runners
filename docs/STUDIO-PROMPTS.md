@@ -33,7 +33,7 @@ CLAUDE TESTS AFTER:
 
 ## S-253: Obsidian Hall words
 
-Status: ready
+Status: tested (Studio 2ab9d36, Test 118)
 Prewritten code: yes (studio-code/S-253)
 Goes with: W5-L3 stage 3 (Build A, Words). Run first.
 
@@ -64,7 +64,7 @@ Studio files equal studio-code/S-253; s253.test.mts 9 of 9.
 
 ## S-254: Obsidian Hall clips
 
-Status: ready
+Status: tested (Studio 2ab9d36, Test 118)
 Prewritten code: no (audio only)
 Goes with: W5-L3 stage 3. Run after S-253. Sync now.
 
@@ -102,7 +102,7 @@ Manifests hold the 165 words and 3 rule ids, no older clip moved; s253.test.mts 
 
 ## S-255: Prism Tower, Obsidian Knight and Smoke Shade
 
-Status: ready
+Status: tested (Studio 2ab9d36, Test 118)
 Prewritten code: yes (studio-code/S-255)
 Goes with: W5-L3 stage 5 (Build B, World). Run after S-254.
 
@@ -135,7 +135,7 @@ Studio equals studio-code/S-255 apart from look lines; s255.test.mts 4 of 4; no 
 
 ## S-256: Obsidian Hall map, waves and health
 
-Status: ready
+Status: tested (Studio 2ab9d36, Test 118)
 Prewritten code: yes (studio-code/S-256)
 Goes with: Run after S-255.
 
@@ -166,7 +166,7 @@ Studio equals studio-code/S-256; w5l3_play.py map and wave checks.
 
 ## S-257: Obsidian Hall battle orders and scout reports
 
-Status: ready
+Status: tested (Studio 2ab9d36, Test 118)
 Prewritten code: yes (studio-code/S-257)
 Goes with: Run after S-256. Sync now.
 
