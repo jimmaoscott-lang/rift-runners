@@ -196,7 +196,7 @@ Make a game sprite of a Spark Mite creature for a teen fantasy tower defense gam
 
 ## Level 3: Obsidian Hall
 
-Reading lesson: ore, oar and the w rule (want, war, word). Two rifts high on the west and east walls of an old roofless hall cut into the volcano. Each road loops through its own side gallery; the two roads join at the head of the nave and wind down it, around black glass pillars, to the Rift Anchor (an obsidian throne on a dais). New tower: Prism Tower. New creatures: Obsidian Knight and the Smoke Phantom (name: brief question 2). Brief: `docs/BRIEF-W5-L3.md` (sections 1, 3, 4 and 10).
+Reading lesson: ore, oar and the w rule (want, war, word). Two rifts high on the west and east walls of an old roofless hall cut into the volcano. Each road loops through its own side gallery; the two roads join at the head of the nave and wind down it, around black glass pillars, to the Rift Anchor (an obsidian throne on a dais). New tower: Prism Tower. New creatures: Obsidian Knight and the Smoke Shade (code id `smokephantom`; renamed by Mr. Scott, Dec 16). Brief: `docs/BRIEF-W5-L3.md` (sections 1, 3, 4 and 10).
 
 **Order (map first):** the map (W5-L3-A) in its own short sitting, synced, so Claude can trace it (stage 1b). The three sprites any time before the World sitting. All four together: under 0.5 MB, 4 files.
 
@@ -249,24 +249,24 @@ Make a game sprite of a Prism Tower defender for a teen fantasy tower defense ga
 Make a game sprite of an Obsidian Knight creature for a teen fantasy tower defense game, in the same style as the Lava Drake sprite (src/assets/images/sprite_lava_drake_1797364416877.jpg). A tall knight in full armor of black volcanic glass: sharp-edged plates with a glassy shine and thin glowing orange cracks, a tall black glass tower shield, a jagged glass sword, purple glow through the helmet slit, no face showing. Walking, facing right. Heavy and menacing. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_obsidian_knight_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W5-L3-D. Smoke Phantom (creature sprite)
+### [ ] W5-L3-D. Smoke Shade (creature sprite)
 
 - **Where used:** the new camo creature (code id `smokephantom`, health 170, fast). Towers can target it only inside a Sentinel Lens ring; outside, the game draws it faint (the Pirate Wraith rule).
 - **Must show:** a hooded figure made of drifting gray-black smoke, no legs (the body trails into wisps), two ember-orange eyes in the hood, thin smoky arms with claws. Gliding, facing right. Partly see-through at the edges.
 - **Different from:** the Pirate Wraith (a pale blue-green ghost sailor) and the Ash Imp (winged): this one is a hooded smoke shape.
-- **Spec:** `src/assets/images/sprite_smoke_phantom_<number>.jpg` (the file name stays even if the creature is renamed). 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Spec:** `src/assets/images/sprite_smoke_shade_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
 - **Check it:** at 64 pixels you see a smoky hooded shape with orange eyes; not the Pirate Wraith; not cute.
 - **Art request:**
 
 ```
-Make a game sprite of a Smoke Phantom creature for a teen fantasy tower defense game, in the same style as the Ash Imp sprite (src/assets/images/sprite_ash_imp_1797305663455.jpg). A hooded figure made of drifting gray-black smoke, with no legs (the lower body trails away into wisps), two glowing ember-orange eyes inside the hood, thin smoky arms with clawed hands. Gliding, facing right. Partly see-through at the edges, but with a clear dark outline so it reads on any background. Menacing, not cute. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_smoke_phantom_<number>.jpg, 512 x 512 JPG, under 120 KB.
+Make a game sprite of a Smoke Shade creature for a teen fantasy tower defense game, in the same style as the Ash Imp sprite (src/assets/images/sprite_ash_imp_1797305663455.jpg). A hooded figure made of drifting gray-black smoke, with no legs (the lower body trails away into wisps), two glowing ember-orange eyes inside the hood, thin smoky arms with clawed hands. Gliding, facing right. Partly see-through at the edges, but with a clear dark outline so it reads on any background. Menacing, not cute. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_smoke_shade_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
 ### Effects drawn by code (written with the World prompt)
 
 - The prism beam: a thin bright beam from the prism to its target, splitting into two more short beams that jump to nearby creatures, with a faint rainbow edge.
 - An Obsidian Knight's shield: a glassy shimmer on hits that it halves; a small gray NO HARM puff when an arrow hits it (the fireproof look).
-- The Smoke Phantom outside every Lens ring is drawn faint, as the Pirate Wraith already is.
+- The Smoke Shade outside every Lens ring is drawn faint, as the Pirate Wraith already is.
 
 ---
 
@@ -277,6 +277,6 @@ From the locked Power Plan (`docs/POWER-PLAN.md`, `docs/ARSENAL.md`). Names may 
 | Level | Tower | Creatures |
 |---|---|---|
 | W5-L2 Lava Steps | Rocket Launcher | Lava Drake, Spark Mite |
-| W5-L3 Obsidian Hall | Prism Tower | Obsidian Knight, Smoke Phantom |
+| W5-L3 Obsidian Hall | Prism Tower | Obsidian Knight, Smoke Shade |
 | W5-L4 Charger Ridge | Shock Trap | Rock Charger, Ember Hound |
 | W5 boss Titan Forge | Plasma Cannon | The Ashfall Titan, Fire Elemental |

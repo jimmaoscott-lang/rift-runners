@@ -2,7 +2,7 @@
 
 Written December 16, 2026 (Claude, Opus), with the W5-L3 brief (`docs/BRIEF-W5-L3.md`). Checked with `tools/word_plan/check_passages.py` (0 flags). Keys and tap choices: `tools/battle-orders/w5l3_orders.py`.
 
-No plural or -s endings (they wait for World 7), so creature types are named in the singular. Names on the cards: the Obsidian Knight is "the knight", the Smoke Phantom "the shade" (question 2 in the brief), the Lava Drake "the drake", the Spark Mite "the mite" or "the mite herd", the Magma Slug "the slug", the Ash Imp "the imp" or "the imp flock". The Prism Tower's shot is "the beam" (prism has two syllables). The Sentinel Lens is "an eye" ("Keep an eye on the road", as on Barnacle Wreck; lens fails the check as len plus s). The Anchor is "the throne". "Hall" fails the check (a says /aw/ before ll; only wall passes, by the w rule), so no card says hall. No "gun", "fire" or "lava".
+No plural or -s endings (they wait for World 7), so creature types are named in the singular. Names on the cards: the Obsidian Knight is "the knight", the Smoke Shade (code id `smokephantom`; renamed by Mr. Scott, Dec 16) "the shade", the Lava Drake "the drake", the Spark Mite "the mite" or "the mite herd", the Magma Slug "the slug", the Ash Imp "the imp" or "the imp flock". The Prism Tower's shot is "the beam" (prism has two syllables). The Sentinel Lens is "an eye" ("Keep an eye on the road", as on Barnacle Wreck; lens fails the check as len plus s). The Anchor is "the throne". "Hall" fails the check (a says /aw/ before ll; only wall passes, by the w rule), so no card says hall. No "gun", "fire" or "lava".
 
 ## Battle orders (48, 5 a battle)
 

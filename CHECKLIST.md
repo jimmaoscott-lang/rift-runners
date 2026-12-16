@@ -408,7 +408,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] W5-L2 stage 7: S-252 (scout card button) plus any re-records
   - [ ] W5-L2 stage 8: Mr. Scott plays Normal and Expert, 10 words on the mic (play passed Dec 16; mic words to do at home)
 - [x] W5-L3 brief (stage 1, Opus, Dec 16): docs/BRIEF-W5-L3.md, orders and scout reports (docs/W5-L3-ORDERS.md), art list Level 3, DESIGN.md 24
-  - [ ] Mr. Scott answers the three W5-L3 questions (brief section 13)
+  - [x] Mr. Scott answered the three W5-L3 questions (Dec 16): two roads into one; rename to Smoke Shade; camo on Normal
   - [ ] Mr. Scott paints the W5-L3 map (1b, art W5-L3-A) and syncs; Claude traces it and reruns the numbers (Opus)
   - [ ] W5-L3 sprites banked (W5-L3-B to D), any time before the World sitting
   - [x] W5-L2 sprites banked (W5-L2-B to D) (Dec 15, Studio ddc9d71; checked on the map)

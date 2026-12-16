@@ -14,6 +14,8 @@ Studio read at 0ea83e6; Studio repo only read.
 - Reading (DESIGN.md 24): ore, oar and the w rule (three sounds, no w-rule runes, war and jar near choices); 48 orders, six scout reports, keys and choices, 0 flags. Art list Level 3 (map, Prism Tower, Obsidian Knight, Smoke Phantom).
 - Not done: smartopt re-placement (stage 1b, on the traced map).
 
+Later: Mr. Scott answered (Dec 16): two roads into one is fine; rename to Smoke Shade (code id stays smokephantom); camo on Normal is fine. Recorded in the brief, AI-STUDIO.md decisions, the art list (sprite now sprite_smoke_shade), DESIGN.md 24.
+
 ---
 
 ## December 16, 2026: W5-L2 stage 6 test (Sonnet)
