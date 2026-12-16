@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 16, 2026 (W5-L3 Obsidian Hall brief written; three questions for Mr. Scott, then he paints the map. W5-L2 waits on his listening and mic words). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 16, 2026 (W5-L3 Obsidian Hall map traced, stage 1b; health 0.12, 0.22, 0.25, 0.27. Next: W5-L3 stage 2 prewrite. W5-L2 waits on his listening and mic words). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 16, 2026 (W5-L3 Obsidian Hall brief written; three questions fo
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 16 (W5-L3 stage 1b, Opus): Mr. Scott's Obsidian Hall painting follows the sketch (west rift a little lower with a purple ramp, the throne a little higher at (0.51, 0.79)). Both roads, the eight pillars, the throne, two fallen pillars and the tower ground traced (1,240 spots; docs/W5-L3-map-traced.jpg, tools/placement/w5l3/). Prism Tower, Obsidian Knight and Smoke Shade sprites banked and checked. Smart plan A re-placed for the real map: Expert goes to 0.27 (8 of 8, Anchor 16.5; fresh seeds 19.5); Easy 0.12, Normal 0.22, Hard 0.25 stay (robot 87, 64, 39, 24). Rule 3 passes (Tesla and Harpoon 7 under, limit 15). Careless plan still loses Normal (camo gate, as decided). Brief section 1b.
 - Dec 16 (W5-L3 brief, stage 1, Opus, docs/BRIEF-W5-L3.md): Obsidian Hall. Two rifts whose roads loop through side galleries and join into one nave that winds around obsidian pillars to the throne (coverage 0.96). New: Prism Tower (three beams, laser; Rainbow Prism opens in World 6), Obsidian Knight (arrows do nothing; shield halves hits except zaps, blasts and light), Smoke Phantom (camo, visible on Easy). Waves reordered for the scout question; Wave 1 and 2 imps cut; Easy imps a third. Draft health Easy 0.12, Normal 0.22, Hard 0.25, Expert 0.25 (smart plan 8 of 8, Anchor 15). Rule 3 passes (Prism 3 under; the Lens is not required). Careless and lens-less plans lose Normal at any health: camo is the gate (question 3). Reading: ore, oar, w rule (DESIGN.md 24); 48 orders and six scout reports, 0 flags. Mr. Scott's answers (Dec 16): two roads into one; Smoke Phantom renamed Smoke Shade; camo on Normal, visible on Easy only.
 - Dec 16 (Test 116, Sonnet): Lava Steps is built and passes on Studio 0ea83e6 (lint, build, tests, browser 31 of 31 at both sizes, smart plan 8 of 8 on all four). All 194 words, 3 sounds, 3 rule lines and 98 cutscene clips are in. One rank 3 problem (scout card button, S-252). Listening page (197 clips under Changed only) and learning card page rebuilt.
 - Dec 15 (W5-L2 stage 2, Sonnet): all Lava Steps code prewritten and tested on a scratch copy of ddc9d71: S-246 and S-247 (Words), S-248 to S-251 (World). The whole chain builds; browser 31 of 31 at both sizes; W5-L1 and W4-L4 saved plans unchanged. On the built level the smart plan wins 8 of 8 on every difficulty (Expert Anchor 15); the careless plan loses Hard. AI Studio still has to record 194 words, 3 sounds, 3 rule lines and write the scout card. Not yet seen or heard by a person.
@@ -34,8 +35,7 @@ Updated December 16, 2026 (W5-L3 Obsidian Hall brief written; three questions fo
 ## Do next
 - **Mr. Scott (stage 4):** listening page, Changed only, Copy my list; then er, ir, ur on the learning card page.
 - **Mr. Scott (at home):** 10 words on the mic in Lava Steps (his play test passed Dec 16).
-- **Mr. Scott:** paint the Obsidian Hall map (docs/ART-LIST-W5.md, W5-L3-A) and sync.
-- **Claude (Opus):** trace the Obsidian Hall map (stage 1b). Close W5-L2 (golden set) after the listening and mic results.
+- **Claude (Sonnet):** W5-L3 stage 2, prewrite and test the Obsidian Hall code on the traced map (brief section 1b). Close W5-L2 (golden set) after the listening and mic results.
 - **Mr. Scott, any time:** run S-252 (scout card button). It can go with the re-records.
 - **Optional, paused (Mr. Scott, Dec 15):** the Leda clip trial. Claude can likely make clips in the real Leda voice through Google's speech service with his API key (free tier, 3 requests a minute). The saved key needs its header changed to x-goog-api-key in the rift-runners environment settings before it returns audio; script tools/leda-trial/make_clips.py is written and not yet run. He chose to record with AI Studio as usual for now.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).

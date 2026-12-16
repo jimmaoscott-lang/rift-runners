@@ -200,7 +200,7 @@ Reading lesson: ore, oar and the w rule (want, war, word). Two rifts high on the
 
 **Order (map first):** the map (W5-L3-A) in its own short sitting, synced, so Claude can trace it (stage 1b). The three sprites any time before the World sitting. All four together: under 0.5 MB, 4 files.
 
-### [ ] W5-L3-A. Map: Obsidian Hall
+### [x] W5-L3-A. Map: Obsidian Hall
 
 - **Where used:** the battlefield of W5-L3. Claude traces the two roads, the pillars and the tower ground on it (stage 1b), so the roads must follow the layout below and the sketch `docs/W5-L3-map-sketch.png`.
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -223,7 +223,7 @@ Make a battle map painting for a level called Obsidian Hall in a teen fantasy to
 Save as src/assets/images/map_w5_l3_obsidian_hall_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W5-L3-B. Prism Tower (tower sprite)
+### [x] W5-L3-B. Prism Tower (tower sprite)
 
 - **Where used:** the new tower (code id `prism`, cost 165). Tower bar, Loadout, Level Report, Intel and the map. It fires a beam of light that splits and jumps to two more creatures.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem, a short stone column on top, and a large clear crystal prism held in a brass claw at the top, with a faint rainbow glint on one face.
@@ -236,7 +236,7 @@ Save as src/assets/images/map_w5_l3_obsidian_hall_<number>.jpg, 1400 x 782 JPG, 
 Make a game sprite of a Prism Tower defender for a teen fantasy tower defense game, in the same style as the Rocket Launcher sprite (src/assets/images/sprite_rocket_launcher_1797364207663.jpg). A wooden barrel base with iron bands and one small purple gem, a short stone column on top, and a large clear three-sided crystal prism held upright in a brass claw at the top, with a faint rainbow glint on one face. Front view, nearly the same left and right. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_prism_tower_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W5-L3-C. Obsidian Knight (creature sprite)
+### [x] W5-L3-C. Obsidian Knight (creature sprite)
 
 - **Where used:** the new heavy ground creature (code id `obsidianknight`, health 420, slow, armored and shielded, drawn 1.2 times a normal creature). Arrows do nothing to it.
 - **Must show:** a tall walking knight in full armor of black volcanic glass, sharp-edged plates with a glassy shine and thin glowing orange cracks, a tall black glass tower shield, a jagged glass sword, purple rift-glow through the helmet slit. Walking, facing right.
@@ -249,7 +249,7 @@ Make a game sprite of a Prism Tower defender for a teen fantasy tower defense ga
 Make a game sprite of an Obsidian Knight creature for a teen fantasy tower defense game, in the same style as the Lava Drake sprite (src/assets/images/sprite_lava_drake_1797364416877.jpg). A tall knight in full armor of black volcanic glass: sharp-edged plates with a glassy shine and thin glowing orange cracks, a tall black glass tower shield, a jagged glass sword, purple glow through the helmet slit, no face showing. Walking, facing right. Heavy and menacing. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_obsidian_knight_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W5-L3-D. Smoke Shade (creature sprite)
+### [x] W5-L3-D. Smoke Shade (creature sprite)
 
 - **Where used:** the new camo creature (code id `smokephantom`, health 170, fast). Towers can target it only inside a Sentinel Lens ring; outside, the game draws it faint (the Pirate Wraith rule).
 - **Must show:** a hooded figure made of drifting gray-black smoke, no legs (the body trails into wisps), two ember-orange eyes in the hood, thin smoky arms with claws. Gliding, facing right. Partly see-through at the edges.

@@ -8,12 +8,12 @@ Written December 16, 2026 (Claude, Opus). Stage 1 of `docs/LEVEL-WORKFLOW.md`. S
 |---|---|
 | World gate | Done at W5-L1 |
 | Words, runes | Pool in `docs/WORD-PLAN.md` (W5-L3 Obsidian Hall): 57 real words, 23 runes, 8 Spanish swap sets. Checked today: 0 flags. Locks ore, oar, w rule |
-| Map | Sketch scored (section 1). Mr. Scott paints it next (stage 1b) |
+| Map | Painted by Mr. Scott and traced (section 1b, Dec 16). Follows the sketch |
 | Tower and creatures | Prism Tower, Obsidian Knight, Smoke Phantom at the locked Power Plan numbers, plus two rules (section 4) |
-| Waves and health | Draft on the sketch: Easy 0.12, Normal 0.22, Hard 0.25, Expert 0.25 (sections 5 and 7). Rule 3 passes |
+| Waves and health | Draft on the traced map (section 1b): Easy 0.12, Normal 0.22, Hard 0.25, Expert 0.27. Rule 3 passes. Sections 5 and 7 are the sketch drafts |
 | Battle orders | 48 written, 0 flags; keys and choices 0 flags (`tools/battle-orders/w5l3_orders.py`) |
 | Scout reports | Six written, 0 flags (`docs/W5-L3-ORDERS.md`) |
-| Art | Four pieces listed: map, Prism Tower, Obsidian Knight, Smoke Phantom (`docs/ART-LIST-W5.md`) |
+| Art | All four banked (Studio d79e5bf): map, Prism Tower, Obsidian Knight, Smoke Shade. Checked against `docs/ART-LIST-W5.md` (section 1b) |
 | Prompts | Written at stage 2, after the map is traced |
 
 ## 1. Map: two galleries and one nave
@@ -25,6 +25,38 @@ An old roofless hall cut into the volcano. Two rifts, high on the west and east 
 - **Pillars** (no towers): eight black glass columns, two of them inside the nave's first bend. No lava and no bridge on this map, so no bridge rule.
 - **Coverage score 0.96** (target 0.9 to 1.1; Lava Steps 0.89). Roads 2,309 and 2,300 px, 57% shared, longest straight 20%. One strong area: **the nave floor** inside the first bend, around (0.45, 0.52), between the pillars, where a tower reaches both sides of the bend.
 - **Tries** (`m1.json`, `mfinal.json`): 54 sketches with three join heights, three gallery shapes and three nave shapes scored 0.55 to 1.20. A straight nave scores 0.55 to 0.78 (too easy to cover a little of); an S nave with long galleries 0.72 to 0.91; the short U gallery with a one-bend nave 1.10 to 1.20 (too stingy). The U gallery with a two-bend nave scored 0.93 to 1.08; the eight final tries (join height, nave width, pillar set) 0.96 to 1.07. **Chosen: join 0.34, nave half-width 0.15, eight pillars, 0.96.**
+
+## 1b. Stage 1b: the traced map (Dec 16, Claude, Opus)
+
+**The painting follows the sketch.** Mr. Scott synced it on Studio d79e5bf with the three sprites. Both galleries, the join at (0.50, 0.34), the nave's two bends and all eight pillars sit where the sketch put them (within about 10 px). Three small changes, all fine: the west rift sits a little lower, at (0.04, 0.29), with a purple ramp climbing to the gallery; the east rift sits a little higher, at (0.96, 0.22), with a flat purple stretch; and the nave's last turn ends at the side of the Obsidian Throne at (0.51, 0.79), so the throne sits higher than the sketch's dais (0.86). The roads are 2,430 and 2,436 px (sketch 2,309 and 2,300). Two fallen pillar pieces lie on the floor (west of the west gallery and south of the east rift).
+
+**What was traced** (`tools/placement/w5l3/`, README there):
+- **Roads:** 13 corners each, measured by hand on 2x zoomed copies with a 20 px grid; the last 7 (the nave) are shared. 24 points each, no loop (worst turn 150 degrees in 20 px; the limit is 180). Off the painted stone only at the two rift mouths and the glowing stone by the throne.
+- **Rifts** (0.041, 0.286) and (0.964, 0.221). **Anchor** (0.505, 0.79) at the throne. **Warden** (0.42, 0.84), as sketched.
+- **Pillars** (no towers): the eight black glass columns, 56 px across on the painting, as no-build shapes in the level and in the tower ground.
+- **Tower ground** (`tools/placement/areas.json` `w5-l3`, rows in `tools/placement/w5l3/buildGround_w5l3.ts`): the hall floor minus the west and east crags, rifts and broken walls, the top wall, the throne and dais, the two fallen pillars, the eight pillars, two rock spots and the painted road. 1,240 legal spots on a 20 px grid (Lava Steps 965). Picture: `docs/W5-L3-map-traced.jpg`.
+- **Sprites:** Prism Tower (a clear crystal prism in a brass claw on the barrel base, rainbow glint), Obsidian Knight (black glass armor with orange cracks, tall shield, purple helmet slit) and Smoke Shade (hooded smoke, orange eyes, trailing wisps) all match their art list entries; 512 x 512, white background, 22 to 40 KB.
+
+**Health on the traced map (new draft):**
+
+| | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| **New draft** | **0.12** (same) | **0.22** (same) | **0.25** (same) | **0.27** (was 0.25) |
+| Smart plan A (re-placed, `smart/A_traced.json`) | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 | 8 / 8, Anchor 19.4 | 8 / 8, Anchor 16.5; fresh seeds 8 / 8, Anchor 19.5 |
+| Careless plan B (`smart/B_traced.json`) | 8 / 8, Anchor 20 | 0 / 8 (7 / 8 at 0.14) | 0 / 8 | |
+| Robot: winning plans | 87% (random plans 77%) | 64% | 39% | 32% at 0.25, 24% at 0.27 |
+| Target (winning plans) | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+
+- **Expert 0.27:** re-placed for the real map, plan A won every game at 0.25 with the full Anchor. At 0.27 it wins 8 of 8 with 16.5 Anchor left (19.5 on fresh seeds); at 0.28 it drops to 7 of 8, at 0.29 to 6 of 8. The re-placement moved its Harpoon to the west nave wall (0.35, 0.73), the Prism to the floor just west of the nave's west leg (0.30, 0.51) and the Lens into the nave pocket (0.40, 0.57), where it sees both roads after the join. The robot reads 24%, just under its band (it was 32% at 0.25).
+- **Hard 0.25 stays:** robot 39% (band 40 to 50; 41% on the sketch). Plan A wins easily; the careless plan loses by Wave 2.
+- **Normal 0.22 stays:** the careless plan still loses every game, as on the sketch, because it never sees the shades (Mr. Scott's Dec 16 call: camo on Normal). It wins 7 of 8 at 0.14. Robot 64%.
+- **Easy 0.12 stays:** robot 87%; the Test Plans' random plans win 36 of 40 (90%), the floor check.
+
+**Rule 3 on Hard 0.25** (4 Lab seeds, control 39): without the Prism 38 (1 under), Lens 41, Tesla 32 (7 under), Harpoon 32 (7 under), Rocket 34 (5 under), Poison Fog 36, Cryo 38. Every tower passes; the limit is 15 under.
+
+**Test Plans** (`results/traced/tp.out`): almost the same as the sketch. Easy: every plan wins, random 36 of 40. Normal: Golem trap, Intel cards and One of each win; plans with no Lens lose (the camo gate); random 9 of 40. Hard: every fixed plan loses (Golem trap 1 of 8, Anchor 3%). The "Rocket required on Hard" alarm comes from plans that lose Hard anyway; the robot's rule 3 above passes. The two Intel warnings go away when stage 2 adds the Intel entries.
+
+**For stage 2:** use `tools/power-plan/step9w5l3/map_traced.json` and `waves_traced.json` (the draft waves with Expert 0.27). The scratch patch in the step9w5l3 README (arrows do nothing to the knight; light passes the shield) is still Lab only.
 
 ## 2. How the waves come in
 

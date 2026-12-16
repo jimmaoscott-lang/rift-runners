@@ -26,6 +26,10 @@ Stage 2 puts both rules in the game and the Lab (studio-code).
 - `smart/`: `A_draft.json` (plan A; same as `A2.json`), `robot_x024.json` (the robot plan it came from), `B_draft.json` (plan B; same as `B2.json`), `B.json` and `B3.json` (careless tries).
 - `results/`: `v1` (first sweep, before the arrow and shield rules), `v1b` (after them), `v2_easy.out`, `draft` (robot at the draft health, plus `expert27.out`), `r3` (rule 3 on Hard 0.25); `results_tp_draft.out` (Test Plans at the draft health), `results_tp_nocamo.out` (phantoms made visible, `PHANTOM_JSON={"camo":false}`), `results_tp_n16.out` (Normal 0.16, `waves_n16.json`).
 
-## Next (stage 1b)
+## Stage 1b (done Dec 16)
+
+Traced map `map_traced.json` (from `tools/placement/w5l3/`), waves `waves_traced.json` (the draft with Expert 0.27). The scratch `src/data/buildGround.ts` got the `w5-l3` rows from `tools/placement/w5l3/buildGround_w5l3.ts`. Results in `results/traced/`: `draft/` (robot at the draft health), `robot_expert.out` (0.27, 0.28), `A_fix.out` (plan A with illegal towers moved), `A_expert_sweep.out`, `A_expert_fresh.out` (`SEEDS=11..18`), `A_other.out`, `B_fix.out`, `B.out`, `tp.out`, `r3/` (rule 3 on Hard 0.25). Smart plans: `smart/A_fix.json`, `smart/A_traced.json` (re-placed, Expert 0.25, 95% reader; log `results_smartopt_traced.log`), `smart/B_traced.json`. All with `MAP=./map_traced.json`.
+
+## Before stage 1b (the plan)
 
 Trace the painted map (`tools/placement/README.md`), write `map_traced.json`, add the tower ground to the scratch `buildGround.ts`, and rerun with `MAP=./map_traced.json`: `coarse.sh`, `r3.sh ... prism lens tesla harpoon`, `smartopt.mts smart/A_draft.json expert 0.25 smart/A_traced.json` (`WAVES=./waves_draft.json ACC=0.95`), `plan.mts` on both plans, `tp.mts`. Remember the scratch patch above.

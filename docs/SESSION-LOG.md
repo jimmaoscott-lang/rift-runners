@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 16, 2026: W5-L3 Obsidian Hall map traced (stage 1b, Opus)
+
+Studio read at d79e5bf (map and three sprites banked); Studio repo only read.
+- The painting follows the sketch. Traced (tools/placement/w5l3/, README there): two roads from 13 hand-measured corners each (nave shared), 24 points each, no loop; eight pillars as no-build shapes; tower ground in areas.json w5-l3 (1,240 spots). Picture docs/W5-L3-map-traced.jpg. Rifts (0.041, 0.286) and (0.964, 0.221); Anchor (0.505, 0.79) at the throne; Warden (0.42, 0.84).
+- Sprites checked against the art list: Prism Tower, Obsidian Knight, Smoke Shade (ART-LIST-W5 Level 3 all checked).
+- Balance on the traced map (tools/power-plan/step9w5l3/results/traced/): plan A re-placed with smartopt (A_traced.json); Expert 0.25 to 0.27 (8 of 8, Anchor 16.5; fresh seeds 19.5; 0.28 is 7 of 8). Easy 0.12, Normal 0.22, Hard 0.25 unchanged (robot 87, 64, 39; Expert robot 24 at 0.27). Careless plan B loses Normal (camo, decided). Rule 3 on Hard 0.25: control 39, worst Tesla and Harpoon 32. Test Plans as on the sketch; Easy random 36 of 40.
+- waves_traced.json holds the draft waves with Expert 0.27 for stage 2.
+
+---
+
 ## December 16, 2026: W5-L3 Obsidian Hall brief (Opus)
 
 Studio read at 0ea83e6; Studio repo only read.
