@@ -30,7 +30,7 @@ Updated December 15, 2026 (W5-L1 closed; W5-L2 stage 2 written, ready for AI Stu
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
-- **Mr. Scott, Dec 15 (no voice needed):** run S-246, S-247A, S-248, S-249, S-250, S-251, sync once. Then Claude (Sonnet) tests them.
+- **Mr. Scott (Dec 15 evening):** S-246 and S-247A ran; AI Studio's limit ran out at S-248, which did not run. Not synced yet (Studio on GitHub is still ddc9d71). Next: sync what is built so Claude can check S-248 left nothing half done, then run S-248, S-249, S-250, S-251 when the limit resets and sync again.
 - **Mr. Scott, Dec 16 (voice limit reset):** run S-231B, then S-247B, sync. Then Claude rebuilds the listening page and learning card page.
 - **Mr. Scott, Dec 16 (after the voice limit resets):** run S-231B (8 clips left), sync. Then Claude (Sonnet) re-runs cutscene_clip_check.py (98 good).
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
