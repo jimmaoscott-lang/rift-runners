@@ -4,6 +4,10 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 16, 2026: S-258 Twin Laser fix (Sonnet)
+
+At Mr. Scott's request. Prewritten and tested on a scratch copy of Studio 2ab9d36: the second beam now does 86% damage to the next creature in range, in the game and the Lab (studio-code/S-258; Claude's call on the 86%). World 5 smart plans unchanged.
+
 ## December 16, 2026: W5-L3 stage 6 test (Sonnet)
 
 Studio 2ab9d36, read only. Test 118: Obsidian Hall passes; no rank 1 or 2. Listening page rebuilt (Lava Steps and Obsidian Hall clips under Changed only, 362) and learning card page rebuilt (43 rule lines). Fixes batch waits for Mr. Scott's listening list and play.

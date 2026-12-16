@@ -195,6 +195,36 @@ Studio equals studio-code/S-257; s257.test.mts with CLIPS=1; w5l3_play.py all ch
 
 ---
 
+## S-258: Twin Laser second beam does damage
+
+Status: ready
+Prewritten code: yes (studio-code/S-258)
+Goes with: Test 117 problem 1. Sync after it.
+
+Why: students pay 200 crystals for a second beam that does nothing.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-258: Twin Laser second beam. Do only this task.
+
+This is prewritten code: copy studio-code/S-258 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts, src/balance/sim.ts: use the .edits.txt file with the same name.
+Leave alone: every other file, every number, the beam drawings, words and save data.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-258: Twin Laser second beam does damage (studio-code/S-258)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In a World 5 level, buy a Twin Laser: both creatures under the two beams lose health.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-258; s258_play.py 7 of 7.
+
+---
+
 ## S-252: Keep the scout card's Got it button on screen
 
 Status: ready

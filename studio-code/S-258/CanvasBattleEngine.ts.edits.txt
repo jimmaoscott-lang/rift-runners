@@ -1,0 +1,55 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (2 edits)
+Written and tested by Claude on Studio commit 2ab9d36. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all of them to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 4542) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            if (def.spec === 'a') {
+              // S-244 look: Twin Laser — two beams in two colors (red and orange) from the same lens (purely visual second beam)
+              const second =
+                this.sortTargetsByPriority(
+                  this.creatures.filter((cr) => cr.id !== target!.id && canHit(cr)),
+                  def.targetMode
+                )[0] || null;
+              const yOff1
+----- REPLACE it with this exact text -----
+            // S-258: Twin Laser's second beam. It takes the next creature in range and does real damage (below).
+            const second =
+              def.spec === 'a'
+                ? this.sortTargetsByPriority(
+                    this.creatures.filter((cr) => cr.id !== target!.id && canHit(cr)),
+                    def.targetMode
+                  )[0] || null
+                : null;
+
+            if (def.spec === 'a') {
+              // S-244 look: Twin Laser — two beams in two colors (red and orange) from the same lens
+              const yOff1
+----- END -----
+
+===== EDIT 2 of 2 (near line 4661) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            this.damageCreature(target, hitDmg, {
+              damageType: 'laser',
+              source: def.type,
+              sourceDef: def,
+            });
+            sound.sfx('zap', 35);
+----- REPLACE it with this exact text -----
+            this.damageCreature(target, hitDmg, {
+              damageType: 'laser',
+              source: def.type,
+              sourceDef: def,
+            });
+            // S-258: the second beam hits for 86% (the same step a chain takes). The Balance Lab does the same.
+            if (second) {
+              this.damageCreature(second, Math.round(hitDmg * 0.86), {
+                damageType: 'laser',
+                source: def.type,
+                sourceDef: def,
+              });
+            }
+            sound.sfx('zap', 35);
+----- END -----

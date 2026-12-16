@@ -416,7 +416,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] W5-L3 stage 4: listening page and learning cards (pages rebuilt Dec 16; Mr. Scott listens)
   - [x] W5-L3 stage 5 (Build B): S-255, S-256, S-257, sync after S-257 (Dec 16)
   - [ ] W5-L3 stage 6 to 9: Claude tests (done, Test 118), fixes, Mr. Scott plays, close
-  - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). Fix with the W5-L3 fixes batch
+  - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 written and tested (Dec 16); Mr. Scott runs it
   - [x] W5-L2 sprites banked (W5-L2-B to D) (Dec 15, Studio ddc9d71; checked on the map)
   - [x] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (done on Studio 8364dbc, 135 to 200 KB each)
   - [ ] W5-L1, W5-L2 and W5-L3 cutscene scripts (opening, victory, defeat) in tools/cutscenes/scripts_source.py; S-233, S-246 and S-253 ship caption-only stand-ins
