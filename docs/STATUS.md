@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 15, 2026 (W5-L1 closed; W5-L2 Words code synced and checked, c170645; World code S-248 to S-251 next; Test 115 is the newest test). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 16, 2026 (W5-L2 Lava Steps built and checked on Studio 0ea83e6, Test 116; next: Mr. Scott listens and plays it). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 15, 2026 (W5-L1 closed; W5-L2 Words code synced and checked, c1
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 16 (Test 116, Sonnet): Lava Steps is built and passes on Studio 0ea83e6 (lint, build, tests, browser 31 of 31 at both sizes, smart plan 8 of 8 on all four). All 194 words, 3 sounds, 3 rule lines and 98 cutscene clips are in. One rank 3 problem (scout card button, S-252). Listening page (197 clips under Changed only) and learning card page rebuilt.
 - Dec 15 (W5-L2 stage 2, Sonnet): all Lava Steps code prewritten and tested on a scratch copy of ddc9d71: S-246 and S-247 (Words), S-248 to S-251 (World). The whole chain builds; browser 31 of 31 at both sizes; W5-L1 and W4-L4 saved plans unchanged. On the built level the smart plan wins 8 of 8 on every difficulty (Expert Anchor 15); the careless plan loses Hard. AI Studio still has to record 194 words, 3 sounds, 3 rule lines and write the scout card. Not yet seen or heard by a person.
 - Dec 15 (W5-L2 stage 1b, Opus): Mr. Scott's Lava Steps painting follows the sketch (rift a little lower, a ramp for step 1, diagonal stairs). Road, lava fall, pool, bridge and tower ground traced (965 spots; docs/W5-L2-map-traced.jpg, tools/placement/w5l2/). New draft health on the real map: Easy 0.16 (random plans 90%), Normal 0.22 (careless plan wins 12 of 16), Hard 0.34 (robot 46%), Expert 0.34 (re-placed plan A 8 of 8, Anchor 15; robot 27%). Rule 3 passes (Tesla 6 under, Harpoon 8). Golem trap 0 of 8 on Hard. Brief section 1b.
 - Dec 15 (W5-L2 brief, stage 1, Opus, docs/BRIEF-W5-L2.md): Lava Steps. One rift, one road that steps down east in four terraces, turns at the east cliff and steps back west to the shrine; a lava fall under one bridge (no traps) and a lava pool inside the bend (coverage 0.89). New: Rocket Launcher (hits ground and air, blast hurts both; Swarm Rockets opens in World 6), Lava Drake (armored flier), Cinder Swarm (fireproof, fast, 10 to 19 at a time). Pirate Wraiths cut, swarm at 85% (rule 3 on the Tesla failed at full size). Draft health Easy 0.18, Normal 0.22, Hard 0.32, Expert 0.30; rule 3 passes (Tesla 10 under, Rocket 5); Golem trap Hard 2 of 8. Reading: er, ir, ur (one sound, three spellings; DESIGN.md 23); two runes swapped; 48 orders and the first six scout reports, 0 flags. Three questions for Mr. Scott.
@@ -30,9 +31,9 @@ Updated December 15, 2026 (W5-L1 closed; W5-L2 Words code synced and checked, c1
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
-- **Mr. Scott, when AI Studio's limit resets:** run S-248, S-249, S-250, S-251, sync after S-251. Checked Dec 15 evening on Studio c170645: S-246 and S-247A equal studio-code in all 12 files (lint and build pass, s246 8 of 8, s247 4 of 4); S-248 left nothing behind and all 27 of its edits still fit.
-- **Mr. Scott, Dec 16 (voice limit reset):** run S-231B, then S-247B, sync. Then Claude rebuilds the listening page and learning card page.
-- **Mr. Scott, Dec 16 (after the voice limit resets):** run S-231B (8 clips left), sync. Then Claude (Sonnet) re-runs cutscene_clip_check.py (98 good).
+- **Mr. Scott (stage 4):** listening page, Changed only, Copy my list; then er, ir, ur on the learning card page.
+- **Mr. Scott (stage 8):** play Lava Steps on Normal and Expert, 10 words on the mic; report only problems.
+- **Mr. Scott, any time:** run S-252 (scout card button). It can go with the re-records.
 - **Optional, paused (Mr. Scott, Dec 15):** the Leda clip trial. Claude can likely make clips in the real Leda voice through Google's speech service with his API key (free tier, 3 requests a minute). The saved key needs its header changed to x-goog-api-key in the rift-runners environment settings before it returns audio; script tools/leda-trial/make_clips.py is written and not yet run. He chose to record with AI Studio as usual for now.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott, when convenient:** play Mistveil Gorge on Easy at about half right and check locks no longer close beside "Now 50%"; check the bonus waves choice after a boss level win.

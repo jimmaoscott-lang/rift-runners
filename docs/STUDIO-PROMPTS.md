@@ -23,6 +23,31 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-252: Keep the scout card's Got it button on screen
+
+Status: ready
+Goes with: Test 116 problem 1. Run it any time; it can wait for the re-records.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-252: scout card button. Do only this task.
+
+In src/components/ScoutReportCard.tsx, the last step (the one with data-testid "scout-report-got-it"): on a 1093 x 614 screen the Got it button sits below the visible card. Keep the button pinned to the bottom of the card so it is always visible without scrolling (sticky bottom, with the card's background behind it so pictures scroll underneath). Do the same for nothing else.
+Leave alone: the pay, the question, the timing, all words and every other file.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-252: scout card Got it button stays on screen."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Miss a scout question on a Chromebook: Got it shows without scrolling.
+
+CLAUDE TESTS AFTER:
+Scout miss path at 1093 x 614 and 1366 x 768, Spanish captions on: the button is inside the visible card.
+
+---
+
 ## W5-L2 Lava Steps: the three batches (stage 2, Dec 15; reordered the same day, no voice credits until Dec 16)
 
 1. **Dec 15, code only, no voice needed:** S-246, S-247A, S-248, S-249, S-250, S-251. Sync once after S-251. New words use the computer voice until S-247B.
@@ -33,7 +58,7 @@ CLAUDE TESTS AFTER:
 
 ## S-246: Lava Steps words
 
-Status: built (Studio c170645; code equals studio-code, Dec 15)
+Status: tested (Studio 0ea83e6, Test 116)
 Prewritten code: yes (studio-code/S-246)
 Goes with: W5-L2 stage 3 (Build A, Words). Run first.
 
@@ -64,7 +89,7 @@ Studio files equal studio-code/S-246 applied to ddc9d71; s246.test.mts 8 of 8; g
 
 ## S-247A: Lava Steps battle orders and scout reports (code only)
 
-Status: built (Studio c170645; code equals studio-code, Dec 15)
+Status: tested (Studio 0ea83e6, Test 116)
 Prewritten code: yes (studio-code/S-247)
 Goes with: W5-L2 stage 3. Run after S-246. No voice credits needed. Do not sync yet.
 
@@ -95,7 +120,7 @@ Studio files equal studio-code/S-247 applied to S-246; s247.test.mts.
 
 ## S-247B: Lava Steps clips
 
-Status: ready (needs voice credits: run Dec 16, after S-231B)
+Status: tested (Studio 0ea83e6, Test 116)
 Prewritten code: no (audio only)
 Goes with: W5-L2 stage 3. S-247A must already be built. Sync now.
 
@@ -137,7 +162,7 @@ s247.test.mts with CLIPS=1; s246.test.mts with the sounds; manifests hold the ne
 
 ## S-248: Rocket Launcher, Lava Drake and Spark Mite
 
-Status: ready
+Status: tested (Studio 0ea83e6, Test 116)
 Prewritten code: yes (studio-code/S-248)
 Goes with: W5-L2 stage 5 (Build B, World). Run first in the batch.
 
@@ -169,7 +194,7 @@ Studio equals studio-code/S-248 apart from look lines; no fight number changed b
 
 ## S-249: Lava Steps map
 
-Status: ready
+Status: tested (Studio 0ea83e6, Test 116)
 Prewritten code: yes (studio-code/S-249)
 Goes with: Run after S-248.
 
@@ -199,7 +224,7 @@ Studio equals studio-code/S-249; s248_251_play.py map checks.
 
 ## S-250: Scout report card
 
-Status: ready
+Status: tested (Studio 0ea83e6, Test 116)
 Prewritten code: yes (studio-code/S-250) for the logic; AI Studio writes the card
 Goes with: Run after S-249.
 
@@ -251,7 +276,7 @@ s250.test.mts 5 of 5; play the card at both sizes (pay once, second try on Exper
 
 ## S-251: Lava Steps waves and health
 
-Status: ready
+Status: tested (Studio 0ea83e6, Test 116)
 Prewritten code: yes (studio-code/S-251)
 Goes with: Run last. Sync now.
 
@@ -883,7 +908,7 @@ Test 109 (Dec 15): S-227 to S-229 passed and most of S-230 is in (38 of 51 clips
 
 ## S-231B: Finish the last 8 cutscene voice lines
 
-Status: ready (run after the daily voice limit resets, about 2:00 AM Dec 16 Central)
+Status: tested (Studio 0ea83e6, Test 116)
 Prewritten code: no (audio only; the words are in `studio-code/S-228/clips.json`)
 Goes with: S-231, which recorded 7 of its 15 clips on Dec 15 before the voice limit stopped it. Sync now.
 

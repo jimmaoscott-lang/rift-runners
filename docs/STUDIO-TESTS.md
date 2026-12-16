@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 116: Lava Steps built and checked (Studio 0ea83e6, December 16, 2026, Sonnet)
+
+Three syncs since c170645: S-247A, S-248 to S-251 with the scout card (3fd1060), and S-247B plus S-231B (0ea83e6).
+
+**Passed**
+- Lint and build.
+- Code: matches the tested chain except `ScoutReportCard.tsx` (AI Studio's to write) and `CanvasBattleEngine.ts` (S-248 looks only: rocket drawing, burst rings, new creature motion; no fight numbers).
+- Tests with clips on: s246 8 of 8, s247 4 of 4, s250 5 of 5. Browser play 31 of 31 at 1366 x 768 and at 1093 x 614.
+- Scout card played: read, pay, question, Expert second try, miss path, six creature pictures load, closes by itself after a right answer. No page errors.
+- Balance on the built level: smart plan 8 of 8 on all four (Anchor 20, 20, 18.5, 15.3); careless plan Easy not rerun, Normal 7 of 8, Hard 0 of 8. W5-L1 and W4-L4 saved plans unchanged.
+- Clips: all 194 words, 3 sounds and 3 rule lines are in, no older clip moved. All 98 cutscene beats have a clip and pass.
+
+**Ranked problems**
+1. Rank 3 (sure): at 1093 x 614, after a wrong answer the scout card's Got it button is below the screen edge. The card scrolls, but a student may not know to. Fix: S-252.
+2. Note: `npm run check:audio` listed the new W5 words as "extra key" because their spellings were only in the draft files. Fixed here: W5-L1 and W5-L2 spellings are now in `docs/word-ipa.json`. The older audio warnings are unchanged.
+3. Note: `rule.er.v1` measures as starting with no quiet lead (so do `rule.au.v1` and `rule.th.v2`). Mr. Scott's ear decides on the learning card page.
+
+Not checked (needs a person): how any clip sounds, the mic, the look of the rocket and new creatures in motion, Spanish captions on the card.
+
+---
+
 ## Test 115: World 4 map repaint checked, W5-L1 closed (Studio a10568b, December 15, 2026, Opus)
 
 Two syncs since Test 114: 1f962ff (S-231, 7 of 15 cutscene clips) and a10568b (Mr. Scott restyled all five World 4 maps and the ten World 4 cutscene pictures in a dark, stormy look; no prompt from Claude).

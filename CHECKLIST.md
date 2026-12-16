@@ -18,7 +18,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Reproduce and rank the restart wave label bug (Test 110)
 - [x] S-232 run, synced and tested (Test 111, Studio 5a8080d): 15 of 15 at both sizes
 - [x] Mr. Scott checked by hand (Dec 15): Play again no longer shows FINAL WAVE
-- [ ] Mr. Scott runs S-231 tomorrow (Dec 16; AI Studio's voice was unavailable) and syncs; Claude re-runs `cutscene_clip_check.py` (98 good)
+- [x] Mr. Scott runs S-231 tomorrow (Dec 16; AI Studio's voice was unavailable) and syncs; Claude re-runs `cutscene_clip_check.py` (98 good) (done Dec 16: 98 good)
 
 **Balance note (Mr. Scott, Dec 12):** after playing The Mirror Shoals he thinks every level is a tiny bit easy. No change now (his earlier call: balance may move across the board once students play). Bring it up when World 4 is complete.
 
@@ -403,14 +403,17 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott answered the three W5-L2 questions (Dec 15): one road; rename to Spark Mite; words only on the scout report
   - [x] Mr. Scott paints the W5-L2 map (1b, art W5-L2-A) and syncs; Claude traces it and reruns the numbers (Dec 15, Opus: brief section 1b; health 0.16, 0.22, 0.34, 0.34)
   - [x] W5-L2 stage 2 (Dec 15, Sonnet): code prewritten and tested on the traced map (S-246 to S-251); Fixes batch waits for the stage 6 test
-  - [ ] W5-L2 stage 3: Mr. Scott runs S-246, S-247A, then the World code (Dec 15) and S-247B clips (Dec 16); Claude checks
+  - [x] W5-L2 stage 3: Mr. Scott ran S-246 to S-251 and S-247B; Claude checked (Dec 16, Test 116)
+  - [ ] W5-L2 stage 4: Mr. Scott listens (Changed only, Copy my list) and checks the er, ir, ur learning cards
+  - [ ] W5-L2 stage 7: S-252 (scout card button) plus any re-records
+  - [ ] W5-L2 stage 8: Mr. Scott plays Normal and Expert, 10 words on the mic
   - [x] W5-L2 sprites banked (W5-L2-B to D) (Dec 15, Studio ddc9d71; checked on the map)
   - [x] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (done on Studio 8364dbc, 135 to 200 KB each)
   - [ ] W5-L1 and W5-L2 cutscene scripts (opening, victory, defeat) in tools/cutscenes/scripts_source.py; S-233 ships caption-only stand-ins
   - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
   - [x] Mr. Scott runs S-227, S-228, S-229 (sync now), S-230 (sync now); Claude tests the batch (Test 109, Studio 022bd2e: 85 of 98 clips, 22 of 22 browser)
-  - [ ] Mr. Scott runs S-231 (13 missing clips, 2 re-records, sync now); Claude checks with cutscene_clip_check.py (98 good)
+  - [x] Mr. Scott runs S-231 (13 missing clips, 2 re-records, sync now); Claude checks with cutscene_clip_check.py (98 good) (done Dec 16: 98 good)
   - [ ] Boss victory videos: W1-L5, W2-L5, W3-L6 in (Test 109, 0 flashes); W4-L5 still to make
   - [ ] Later: the short animated scene after a boss win (all four boss levels; design not started)
   - [ ] Mr. Scott by hand: the S-221 Sheet steps (Scans row "Baseline", Levels row), the 12 scan words on the listening page, one mic scan on a Chromebook
