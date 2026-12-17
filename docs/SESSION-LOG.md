@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026: W5-L5 Titan Forge stage 1b, map traced (Opus)
+
+Studio 60ffa0c, read only. The painting follows the sketch (corners within 0.02); new: three lava pools, a metal pool by the anvil, beacon higher. Traced road (2,706 world px, worst turn 92 degrees), forge and pools as no-build, tower ground 1,297 spots (tools/placement/w5l5/, docs/W5-L5-map-traced.jpg). Sprites match. Slam freeze moved into patch_titan.py. Lab on the traced map: health 0.11 / 0.23 / 0.19 / 0.19 (robot 88, 69, 48, 31); plan A Expert 95% reader 8 of 8 (Anchor 14.6), 0.20 3 of 8; plan B wins Easy, loses Normal and Hard; rule 3 passes at Hard 0.20; Golem trap wins Hard 7 of 8 at 16% Anchor (accepted, watch). Brief section 1b.
+
+---
+
 ## December 17, 2026: Test 128, S-273 to S-275 passed (Sonnet)
 
 Studio 60ffa0c, read only. All three match studio-code (plus the S-275 look lines); lint and build pass; trap and looks 8 of 8 and w5l4_play 24 of 24 at both sizes; smart plan 13 of 16 on Expert (Test 128). He also synced the Titan Forge map and three sprites; the map follows the sketch. New test: tools/studio-tests/w5l4/s273_275.py. Next: Opus traces the map (stage 1b).

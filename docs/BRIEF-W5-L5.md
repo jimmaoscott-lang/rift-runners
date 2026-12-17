@@ -8,10 +8,10 @@ Written December 17, 2026 (Claude, Opus). Stage 1 of `docs/LEVEL-WORKFLOW.md`. S
 |---|---|
 | Level number | **W5-L5 is the World 5 boss level** (the locked Power Plan has five World 5 levels; `plannedLevels.ts`: Titan Forge, Plasma Cannon, the Ashfall Titan, the Fire Elemental) |
 | Words, runes, clips | Pool written into `docs/word-plan.json` (60 words, 22 runes, 13 swap sets, 0 flags). Every word and rune comes from W5-L1 to W5-L4, so it already has a clip and a speech rule. Orders, scout reports, Intel and the Seal: 0 flags, **one new clip (heart)** |
-| Map | Sketched and scored: the first spiral map, and the first rift in the middle of a map |
+| Map | **Painted and traced (stage 1b, Dec 17).** Follows the sketch within a few pixels; section 1b |
 | Tower and creatures | Planned numbers, with two changes: the Plasma Cannon hits as a blast (fireproof creatures take it), and the Titan has one rule (Eruption) |
 | Waves and balance | Draft below, on the sketched road |
-| Art | Not banked. Art list written (`docs/ART-LIST-W5.md`, Level 5), with the style lock inside the map request |
+| Art | Map, Plasma Cannon, Ashfall Titan and Fire Elemental banked (Studio 60ffa0c). Boss victory video still to make |
 
 ## 1. Map: the Titan's forge
 
@@ -23,6 +23,49 @@ The floor of the caldera. In the middle stands the great forge of a giant: an an
 - **One strong area:** inside the first lap, just below the rift, around (0.50, 0.58). A tower there reaches the first two laps.
 - **This level's map idea:** every World 5 map so far brought creatures in from the edge. Here they come out of the middle, and the road coils outward, so a tower near the forge hits the same creature on two laps early, and the last long run along the top is where a plan must still have something left.
 - Tries: 36 round spirals (`m1.json`; too small, left the map edges empty) and 12 square spirals (`m2.json`). The chosen one is the square spiral with 120 px laps; 160 px laps scored 0.7 (too little overlap), and round spirals that fit the map scored 1.0 to 1.6 with long empty corners.
+
+## 1b. Stage 1b: the traced map (Dec 17, Claude, Opus)
+
+**The painting follows the sketch.** Mr. Scott synced it on Studio 60ffa0c with the three sprites. The style lock was in the request this time, and it shows: every road corner sits within 0.02 of the sketch (rift (0.513, 0.508); corners at x 0.579, 0.441, 0.659, 0.36 and y 0.644, 0.385, 0.783, 0.216; sketch 0.58, 0.44, 0.66, 0.36 and 0.64, 0.38, 0.78, 0.21). **No redo needed.** Three things the sketch did not have:
+- **Three lava pools** (north-east, west, south-east) on open ground away from the road. No towers on them, as on Cinder Gate. They take ground from the plans but sit outside the laps, so the strong area is untouched.
+- **A white-hot metal pool** east of the anvil, inside the first lap. It is part of the forge (no towers). One tower of plan A stood there and moved north to the gap between the laps.
+- **The beacon sits higher** (0.09, 0.28; sketch 0.33), at the end of the top run. The road drops into it from the north-west corner.
+
+**What was traced** (`tools/placement/w5l5/`, README there):
+- **Road:** rift, 9 corners and the Anchor, measured as centre lines of the pale stone and checked on 2x zoomed copies. 20 points, 2,706 world px (sketch 2,998 at the same scale; the painted corners are rounder). Worst turn 92 degrees in 20 px (limit 180).
+- **Rift** (0.5129, 0.5077), **Anchor** (0.0893, 0.2839) at the beacon, **Warden** (0.14, 0.40) as sketched.
+- **No-build shapes** (in the game and the Lab): the forge (anvil, rock dais and metal pool) and the three lava pools.
+- **Tower ground** (`tools/placement/areas.json` `w5-l5`, rows in `tools/placement/w5l5/buildGround_w5l5.ts`): the caldera floor minus the west ash, dead tree and beacon ledge, and the east ash, crags, dead trees and rocks. **1,297 legal spots** on a 20 px grid. Picture: [docs/W5-L5-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W5-L5-map-traced.jpg). Only about 8 spots fit inside the first lap below the rift (the dais and road take the rest), so the "strong area" is small, as a boss level should have it.
+- **Sprites:** Plasma Cannon (iron rings round a glowing chamber on a wooden drum; the chamber is orange-hot, not white-hot, which is fine), the Ashfall Titan (basalt and lava giant, purple core, carrying an anvil, smoke behind it) and the Fire Elemental (flame beast round a dark rock core). 512 x 512, white background, 36, 57 and 69 KB. All match the art list.
+
+**Slam freeze in the Lab:** now part of `tools/power-plan/step9w5l5/patch_titan.py` (it was a hand edit before), so the scratch copy can be rebuilt on any Studio. Checked: plan A on Expert 0.20 wins 6 of 8 with the freeze off and 3 of 8 with it on.
+
+**Health on the traced map (new draft)** (`tools/power-plan/step9w5l5/waves_traced.json`, same waves as `waves_v2.json`):
+
+| | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| **New draft** | **0.11** (same) | **0.23** (was 0.19) | **0.19** (same) | **0.19** (was 0.18) |
+| Robot: winning plans | 88% (random 79%) | 69% (0.19: 78%, 0.21: 74%) | 48% (0.20: 44%, 0.21: 38%) | 31% (0.18: 42%, 0.20: 26%) |
+| Target (winning plans) | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+| Smart plan A (`smart/A_traced.json`) | 8 / 8, Anchor 20 | 8 / 8, Anchor 19.9 | 8 / 8, Anchor 15.6 (80% reader; fresh seeds 17.3) | **8 / 8, Anchor 14.6** (95% reader; fresh seeds 8 / 8, 14.6); 0.18: 15.1; 0.20: 3 / 8 |
+| Careless plan B (`smart/B_traced.json`) | 8 / 8, Anchor 20 | 0 / 8 | 0 / 8 | |
+| Test Plans' random plans | 35 / 40 | 13 / 40 | 0 / 40 | 1 / 40 |
+
+- **Why Normal went up:** on the traced map the robot won Normal 78% at 0.19, over its band. The real road keeps more of the laps inside a tower's reach than the sketch did. 0.23 puts it at 69%. Normal's number is now above Hard's; that is fine, because the Normal dial already cuts creature health to 60%, so a Normal creature is still much weaker than a Hard one.
+- **Hard 0.19 stays:** 48%, in its band, and plan A wins with an 80% reader (0.20 drops it to 7 of 8).
+- **Expert 0.19 (was 0.18):** the robot won 42% at 0.18, well over its band; 0.19 gives 31%. Plan A still wins 8 of 8 with a 95% reader on both seed sets (Anchor 14.6). 0.20 drops plan A to 3 of 8, so **0.19 is the edge**: one step under the cliff, as on the other boss levels. **Watch:** Mr. Scott found Charger Ridge's Lab-set Expert too easy (130% felt right). His Expert play here (stage 8) is the final check; with the slam cliff at 0.20 a smaller step (0.195) is the first thing to try if it feels easy.
+- **Plan A** needed five towers moved to legal ground (`FIX=1`); the Prism that stood in the metal pool moved to the gap between the laps. Its shape is unchanged.
+- **Plan B (careless, written now):** Archers, Teslas, Ember Cannons, one Flamethrower, a Rail, a Plasma Cannon bought late, all round the forge, no Lens, no frost, no Harpoon. Wins Easy, loses Normal and Hard: the Smoke Shades walk through unseen (about 10 a game), the camo gate as on Obsidian Hall. An all-fire version (`smart/B_fireonly.json`) loses even Easy by Wave 2 (14 Spark Mites through): fire does nothing in World 5, as the Intel cards say.
+
+**Rule 3 on Hard** (run at 0.20, one step harder than the new Hard; 2 Lab seeds, `results/traced/r3/`): control 44. Without the Plasma 40, Prism 41, Tesla 41, Harpoon 42, Mortar 46, Cryo 48. Every tower passes (none more than 4 under; limit 15).
+
+**Test Plans** (`results/traced/tp.out`, at the new health):
+- **The Golem trap now wins Hard 7 of 8, with only 16% of the Anchor left** (it lost 0 of 8 on the sketch). Raising Hard to 0.20 does not change it (`tp_h020.out`), so health is not the lever. It loses Expert 0 of 8. **Claude's call: accept it.** The Golem cannot hold the Titan, the win leaves about 3 Anchor points, and the trap sits on the spot the map is built around (towers that reach two laps). Stage 2 watches it; if Mr. Scott's own Golem kill box wins Hard easily in his play, the fix goes in the waves (more fliers on the top run), not the Golem.
+- Kill box loses Normal and Hard. Intel cards win Easy, Normal and Hard 8 of 8 and Expert 7 of 8: reading the cards is still the way through.
+- Easy: every named plan wins except Build only (5 of 8, as before); random 35 of 40.
+- The two "no Intel entry" warnings go away when stage 2 adds the Titan's and the Fire Elemental's Intel.
+
+**For stage 2:** use `tools/power-plan/step9w5l5/map_traced.json` and `waves_traced.json` (health 0.11, 0.23, 0.19, 0.19), smart plans `smart/A_traced.json` and `smart/B_traced.json`, and the `w5-l5` rows in `tools/placement/w5l5/buildGround_w5l5.ts`. The scratch patches (`patch_titan.py` with the slam, `patch_locks.py`) are still Lab only; stage 2 writes the real code.
 
 ## 2. How the waves come in
 

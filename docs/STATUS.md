@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 17, 2026 (S-273 to S-275 passed, Test 128; Titan Forge map banked; next: Mr. Scott listens to and plays Charger Ridge; Opus traces the Titan Forge map). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 17, 2026 (Titan Forge map traced, stage 1b done; next: Sonnet prewrites Titan Forge (stage 2); Mr. Scott listens to and plays Charger Ridge). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 17, 2026 (S-273 to S-275 passed, Test 128; Titan Forge map bank
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 17 (Opus): **W5-L5 stage 1b done** ([docs/BRIEF-W5-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W5-L5.md), section 1b). The Titan Forge painting follows the sketch within a few pixels (the style lock worked); no redo. New on the painting: three lava pools and a white-hot metal pool by the anvil (no towers), the beacon a little higher. Traced: road, forge, pools and 1,297 tower spots ([docs/W5-L5-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W5-L5-map-traced.jpg)). Three sprites match. New health Easy 0.11, Normal 0.23, Hard 0.19, Expert 0.19 (robot 88, 69, 48, 31). Plan A 8 of 8 on Expert with a 95% reader (Anchor 14.6, fresh seeds the same); 0.20 drops to 3 of 8, so Expert sits one step under the cliff. Careless plan B wins Easy, loses Normal and Hard (unseen Smoke Shades). Rule 3 passes. Watch: the Golem trap now wins Hard 7 of 8 with 16% Anchor left (accepted; health does not move it).
 - Dec 17 (Test 128): **S-273 to S-275 passed** (Studio 60ffa0c). Charger Ridge Expert health is 0.17, a charging Rock Charger is always zapped, and the stun shows sparks. The saved smart plan wins 13 of 16 on Expert with a 95% reader. Titan Forge map and three sprites are banked; the map follows the sketch and is ready to trace (stage 1b).
 - Dec 17 (Opus): **W5-L5 answers in.** Rift in the middle is fine; the Titan's slam also freezes towers within 3 range for 2 seconds. Lab with the freeze: plan A wins Expert 8 of 8 at 0.18 (Anchor 15.5), so Expert draft is 0.18; Hard stays 0.19 (49%). Intel card and one order updated (0 flags).
 - Dec 17 (Opus, Test 127): Mr. Scott's Charger Ridge Expert play: too easy (Anchor 20/20); Expert health at 130% felt right. The Shock Trap did not stop the charge (its one zap every 4 seconds goes to whatever walks in first) and its stun was drawn as ice. Fixes prewritten and tested: [S-273 to S-275](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) (Expert 0.17, a charging beast is always zapped, sparks not ice).
@@ -53,7 +54,7 @@ Updated December 17, 2026 (S-273 to S-275 passed, Test 128; Titan Forge map bank
 
 ## Do next
 - **Mr. Scott, when convenient:** on a part screen, listen to the five new scan clips; read one Rift Seal aloud twice on the mic.
-- **Next Claude session (Opus):** trace the Titan Forge map and re-check the W5-L5 health and smart plans on it (stage 1b).
+- **Next Claude session (Sonnet):** W5-L5 Titan Forge stage 2 (prewrite and test the code on the traced map; three batches). One level ahead only: Charger Ridge still needs Mr. Scott's listen and play.
 - **Mr. Scott, then (stage 4):** on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (147: Charger Ridge plus grirn and war); Copy my list.
 - **Mr. Scott, then (stage 8):** play Charger Ridge once on Normal and once on Expert, read 10 words on the mic. Report only problems.
 - **Mr. Scott, over the Christmas break, at his own pace:** the mic test page (https://jimmaoscott-lang.github.io/rift-runners/mic-test.html); grirn and war on the listening page (https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html, Changed only); the six new rule cards on the learning card page (https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).

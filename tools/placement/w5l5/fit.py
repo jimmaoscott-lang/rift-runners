@@ -1,0 +1,37 @@
+"""W5-L5 trace step 1 (Dec 17, 2026): the Titan Forge road from corners measured on the painting
+(pale stone centre lines measured band by band, corners checked on 2x zoomed copies with a 20 px grid).
+One road: out of the rift at the forge, east, then clockwise around the forge one and a quarter times,
+west along the top to the beacon on the west ledge. Each corner becomes two points HELP world px back
+along its legs (as w5l4/fit.py). Writes fit_paths.json [road]."""
+import json, sys, os, numpy as np
+from PIL import Image, ImageFilter
+from scipy import ndimage as ndi
+sys.path.insert(0, '..'); from geom import catmull, MAP_W, MAP_H
+PW, PH = 1400, 782
+RIFT, CAMP = (718, 397), (125, 222)
+R = [RIFT, (811, 400), (811, 504), (617, 504), (617, 301), (923, 301), (923, 612), (504, 612), (504, 169), (150, 169), CAMP]
+img = Image.open(sys.argv[1]).convert('RGB').filter(ImageFilter.GaussianBlur(2))
+a = np.asarray(img).astype(float); mx = a.max(2); mn = a.min(2); sat = (mx - mn) / (mx + 1)
+hand = np.zeros((PH, PW), bool)
+for (x0, y0), (x1, y1) in zip(R, R[1:]):
+    for t in np.linspace(0, 1, 600): hand[int(y0 + t * (y1 - y0)), int(x0 + t * (x1 - x0))] = True
+near = ndi.distance_transform_edt(~hand) < 30
+pale = (mx > 120) & (sat < 0.25)
+road = ndi.binary_closing(pale & near, iterations=4) & near
+Image.fromarray((road * 255).astype(np.uint8)).save('road_px.png')
+inside = ndi.distance_transform_edt(road)
+HELP = float(os.environ.get('HELP', 55))
+def build(C):
+    P = [np.array(c, float) / [PW, PH] for c in C]; pts = [tuple(P[0])]
+    for i in range(1, len(P) - 1):
+        c = P[i] * [MAP_W, MAP_H]
+        for nb in (P[i - 1], P[i + 1]):
+            v = nb * [MAP_W, MAP_H] - c; L = np.hypot(*v); pts.append(tuple((c + v / L * min(HELP, 0.3 * L)) / [MAP_W, MAP_H]))
+    pts.append(tuple(P[-1])); return pts
+pts = build(R); c = catmull(pts, 12)
+x = np.clip(c[:, 0] * PW / MAP_W, 0, PW - 1).astype(int); y = np.clip(c[:, 1] * PH / MAP_H, 0, PH - 1).astype(int)
+k = int(len(c) * 0.04); d = inside[y, x][k:-k]
+L = float(np.sum(np.hypot(*np.diff(c, axis=0).T)))
+print('road', len(pts), 'points;', round(L), 'world px; mean depth inside the painted road', round(float(np.mean(np.minimum(d, 22))), 1),
+      'px; samples off the road', int((d == 0).sum()), 'of', len(d))
+json.dump([[[round(u, 4), round(v, 4)] for u, v in pts]], open('fit_paths.json', 'w'), indent=0)

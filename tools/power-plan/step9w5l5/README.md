@@ -11,3 +11,10 @@ Used for `docs/BRIEF-W5-L5.md`. Runs on a scratch copy of the Studio (3540788), 
 - `smart/A_draft.json`: plan A, the robot's best Expert plan at 0.21 on `waves_v2.json` (seed 101). `smart/robot_h020_101.json`, `robot_x020_101.json`: robot plans on the first waves (fire plasma).
 - Slam freeze (Mr. Scott, Dec 17) added by hand to the scratch sim.ts after the spawn line: towers (not traps) within `TITAN_SLAM_R` (default 3) freeze for `TITAN_SLAM_T` (default 2) seconds. `results/v2/A_expert_slam.out`, `hard_slam.out`.
 - `results/`: `c1/`, `c2/` (sweeps on `waves_draft.json`, plasma as fire), `draft/` (diag at 0.20, fire), `plasma/` (blast test), `v2/` (Easy 0.11, Expert diag and plan A on `waves_v2.json`), `r3/` (rule 3, Hard 0.19), `tp.out` (Test Plans).
+
+## Stage 1b (Dec 17, 2026, Opus): the traced map
+- Scratch rebuilt on Studio 60ffa0c: copy the Studio (no node_modules, .git), link node_modules, run `patch_titan.py` (now includes the slam freeze, env `TITAN_SLAM_R`, `TITAN_SLAM_T`) and `patch_locks.py`, and add the `w5-l5` rows from `tools/placement/w5l5/buildGround_w5l5.ts` to the scratch `src/data/buildGround.ts` (before `BUILD_PADS`).
+- `map_traced.json` (from `tools/placement/w5l5/make_map.py`): run every tool with `MAP=./map_traced.json`.
+- `waves_traced.json`: `waves_v2.json` with the new health (0.11, 0.23, 0.19, 0.19). `waves_traced_h020.json`: Hard 0.20, for `tp_h020.out`.
+- `smart/A_traced.json` (plan A, five towers moved to legal ground with `FIX=1`), `smart/B_traced.json` (careless plan B), `smart/B_fireonly.json` (all fire; loses Easy).
+- `results/traced/`: `A_expert_fix.out`, `B_easy.out`, `c1/` to `c3/` (robot sweeps), `r3/` and `r3.txt` (rule 3, Hard 0.20), `tp.out`, `tp_h020.out` (Test Plans).
