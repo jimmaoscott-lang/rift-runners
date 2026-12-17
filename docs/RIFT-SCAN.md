@@ -18,6 +18,25 @@ The student sees "Gear calibrated" and a thank-you at the end. The numbers go to
 - **Teacher:** Teacher settings can start a scan at any time (reason `teacher`).
 - **No code, no scan.** A device with no student code never runs it on its own (public players are not tested).
 
+## Proposed change: the scan in three short pieces (Dec 17; waits for Mr. Scott's pick)
+
+Mr. Scott's worry (Dec 17): a test before any play may turn students off before they have played. Nothing is built yet for this change; the scan still runs at the very start.
+
+**Claude's proposal (reading-instruction call; the timing and feel are his):**
+- The student plays Level 1 first. No scan before the first battle.
+- The scan is cut into three pieces of about 3 to 4 minutes, one after each of World 1 Levels 1, 2 and 3. Each piece is four word groups (16 words; the stop rule carries across pieces) and one cold read with its two questions.
+- Each finished piece pays a small reward for finishing, never for being right.
+- The record says how many levels were played before each piece.
+- The teacher can still start a whole scan at any time.
+
+**Why this still counts as a baseline:** World 1 Levels 1 to 3 teach short vowels, which most of these students can already read, so three levels of play change little. Every later word group is still measured long before its pattern is taught. The three cold reads all land in the first week, so their middle score is still a fair starting number.
+
+**The other ideas, and why not:**
+- One whole scan between World 1 and World 2: still one long sitting, it comes after five levels of practice, and a student who stops before the World 1 boss never gets a baseline.
+- A small piece after every level for many levels: the later pieces would come after weeks of practice, so they would no longer be a starting point.
+
+**Not decided:** whether the re-scan after a boss win is also split.
+
 ## Rules for both parts (structured literacy practice)
 
 - **Every word can be heard** (hard rule). Tapping a word to hear it is always allowed. A word heard before it was answered counts as not right, and the record says it was heard.

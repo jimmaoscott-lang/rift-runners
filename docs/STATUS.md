@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 17, 2026 (S-259, S-252 and S-260 are in and tested, Test 121; W5-L2 and W5-L3 wait only on two clips by ear, mic words and his go to close). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 17, 2026 (W5-L2 and W5-L3 closed; mic test page rebuilt; Rift Scan placement waits for his pick; W5-L4 brief is next). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 17, 2026 (S-259, S-252 and S-260 are in and tested, Test 121; W
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 17: **W5-L2 Lava Steps and W5-L3 Obsidian Hall closed** at Mr. Scott's word; golden sets saved on Studio 409fc2f (the robot's best plan wins Expert 20 of 20 and 19 of 20, like Cinder Gate). Mic test page rebuilt from 409fc2f (was a Dec 13 build): Cinder Gate, Lava Steps and Obsidian Hall are in; loads clean at both sizes. He works through it over the Christmas break. He worries the Rift Scan before any play may turn students off; Claude's proposal (three short pieces after Levels 1, 2 and 3) is in docs/RIFT-SCAN.md and waits for his pick.
 - Dec 17 (Test 121): Studio 409fc2f checked. S-260: all six weapon cards fit at five screen widths, Spanish on and off. S-252: the scout card's Got it button stays on screen at both sizes. S-259: only grirn and war were re-recorded. 18 of 18 screen checks; lint and build pass. No problems found. The listening page now shows just grirn and war under Changed only.
 - Dec 16 (Test 120): the 6th weapon card is cut off beside Loadout on some screen widths; S-260 fixes it. S-259 and S-252 are run but not yet synced.
 - Dec 16 (Sonnet): Mr. Scott's listening list for Lava Steps and Obsidian Hall has two wrong clips, grirn and war (S-259 re-records them). Play is satisfactory so far; he tests more tonight.
@@ -38,9 +39,9 @@ Updated December 17, 2026 (S-259, S-252 and S-260 are in and tested, Test 121; W
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
-- **Mr. Scott:** on the listening page (https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) tick Changed only and listen to grirn and war. Read 10 words on the mic in Lava Steps and in Obsidian Hall. Tell Claude if anything is wrong, or say both levels can close.
-- **Mr. Scott, when convenient:** er, ir, ur, ore, oar and the w rule on the learning card page (https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
-- **Claude (Sonnet), once he says so:** close W5-L2 and W5-L3 (golden sets, tracker rows). Then the W5-L4 brief (Opus).
+- **Mr. Scott decides:** where the Rift Scan goes (docs/RIFT-SCAN.md, "Proposed change"). Then Claude (Opus) writes the prompts.
+- **Claude (Opus):** the W5-L4 brief.
+- **Mr. Scott, over the Christmas break, at his own pace:** the mic test page (https://jimmaoscott-lang.github.io/rift-runners/mic-test.html); grirn and war on the listening page (https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html, Changed only); the six new rule cards on the learning card page (https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - **Optional, paused (Mr. Scott, Dec 15):** the Leda clip trial. Claude can likely make clips in the real Leda voice through Google's speech service with his API key (free tier, 3 requests a minute). The saved key needs its header changed to x-goog-api-key in the rift-runners environment settings before it returns audio; script tools/leda-trial/make_clips.py is written and not yet run. He chose to record with AI Studio as usual for now.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
 1. **Mr. Scott, when convenient:** play Mistveil Gorge on Easy at about half right and check locks no longer close beside "Now 50%"; check the bonus waves choice after a boss level win.

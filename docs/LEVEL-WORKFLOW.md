@@ -96,8 +96,8 @@ Updated December 16, 2026 (W5-L3 stage 2).
 | W4-L1 to W4-L4 | Closed |
 | W4-L5 The Leviathan Deep (boss) | Closed (Test 102, Studio 34ea773), on the old order. World 4 complete. Its 114 clips still wait for the listening check |
 | W5-L1 Cinder Gate | Closed (Dec 15, Test 115, Studio a10568b). Mr. Scott's play check found nothing wrong |
-| W5-L2 Lava Steps | Built and checked (Test 116, Studio 0ea83e6). Play test passed (Dec 16). S-252 and the grirn re-record are in (Test 121). Waiting: grirn by ear, mic words, then close |
-| W5-L3 Obsidian Hall | Built and checked (Test 118, Studio 2ab9d36). Health 0.12, 0.22, 0.25, 0.27. Fixes in (Test 121: war re-recorded, six weapon cards fit). Waiting: war by ear, mic words, his go, then close |
+| W5-L2 Lava Steps | **Closed Dec 17.** Built and checked (Tests 116 and 121), play passed (Dec 16), golden set saved on Studio 409fc2f |
+| W5-L3 Obsidian Hall | **Closed Dec 17.** Built and checked (Tests 118 and 121). Health 0.12, 0.22, 0.25, 0.27. Golden set saved on Studio 409fc2f |
 
 ## Proposed order from here
 

@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026: W5-L2 and W5-L3 closed, mic test page rebuilt, Rift Scan placement proposal
+
+Mr. Scott said to close both levels and update the voice recognition page; he will work through it over the Christmas break. Golden sets saved on a scratch copy of Studio 409fc2f (bot.ts returning allEvaluated): tools/studio-tests/golden_409fc2f_w5l2.json and golden_409fc2f_w5l3.json. mic-test.html rebuilt from 409fc2f (the page was a Dec 13 build); it lists W5-L1, W5-L2 and W5-L3 and loads with no page errors at 1366 x 768 and 1093 x 614. A real mic was not tried here. He worries the Rift Scan up front may turn students off; Claude's proposal (three pieces after World 1 Levels 1 to 3) is in docs/RIFT-SCAN.md and waits for his pick. Nothing built for it. Studio repo only read.
+
+---
+
 ## December 17, 2026: Test 121, the three fixes checked
 
 Mr. Scott asked for a catch-up after work on Dec 16. Studio read at 409fc2f, read only. S-259, S-252 and S-260 are all in the one sync. Lint and build pass; only grirn and war moved in the manifest; new script tools/studio-tests/s252_260_check.py 18 of 18 (bar at five widths, Spanish off and on; Got it button at both sizes). No problems found. Listening page: checked list reset in place from the 0bbd5ef manifest so only grirn and war show under Changed only (the page's sections were not rebuilt). W5-L2 and W5-L3 are not closed: they wait on his ear for the two clips, 10 mic words each, and his go. Not checked: sound of the two clips; the speech worker is unreachable from here.
