@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 124: S-266 and S-267 checked (Studio 8f155db, December 17)
+
+- **Code:** all ten files equal the S-266 edits applied to 0ae08ce exactly. BUILD.md has the decision line.
+- **Lint and build** pass. **s266** 11 of 11 with CLIPS=1.
+- **Clips:** 143 words plus snd:air and snd:ear, and 4 rule lines. No older clip moved. Nothing in the clip list is missing. The audio check reports no new clip for loudness, silence or a clipped end (only "not in the sound list", fixed by adding 150 spellings to docs/word-ipa.json). Not heard by a person yet.
+- **Ember Hound picture** is in the Studio (sprite_ember_hound_1797513833295.jpg) and looks right.
+- **Dry run of the World batch** on a scratch copy of 8f155db: S-268, S-270 and S-271 apply, lint and build pass at each step, s271 5 of 5, browser 24 of 24 at 1366 x 768 and 1093 x 614.
+
+**Problems:**
+1. **Rank 2, fixed before it reached the game:** S-268's files already held the whole Shock Trap, so S-269 would have stopped with "text not found". S-269 is cancelled. Sure.
+
+---
+
 ## Test 123: S-264 and S-265 checked (Studio c44eb54, December 17)
 
 - **Code:** riftScan.ts, teacherReport.ts and RiftSealScreen.tsx equal the S-264 and S-265 edits applied to e9dde1c exactly. BUILD.md decisions updated with both (two scans only; the Seal record).

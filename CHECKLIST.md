@@ -428,10 +428,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L4 brief (stage 1, Opus, Dec 17): reading, tower, creatures, map sketch (approved), charge rule in the Lab, waves, draft health 0.06 / 0.07 / 0.10 / 0.11, smart plans, rule 3, 48 orders, six scout reports, card text, art list
   - [x] W5-L4 question 1 answered (Mr. Scott, Dec 17): no first-battle tip
   - [x] W5-L4 stage 1b (Dec 17, Opus): map synced (Studio 0ae08ce), S-shaped roads kept, traced (1,299 spots); health Easy 0.06, Normal 0.09, Hard 0.12, Expert 0.13; plan A 8 of 8 on Expert (Anchor 18); rule 3 passes
-  - [ ] W5-L4 sprites banked: Shock Trap and Rock Charger done (Dec 17); Ember Hound (W5-L4-D) still to bank
+  - [x] W5-L4 sprites banked: Shock Trap, Rock Charger, Ember Hound (Dec 17)
   - [x] W5-L4 stage 2 (Sonnet, Dec 17): code prewritten and tested (studio-code/S-266, S-268 to S-271), prompts S-266 to S-271 written
-  - [ ] W5-L4 stage 3 (Mr. Scott): run S-266, then S-267, sync, then listen (stage 4)
-  - [ ] W5-L4 stage 5 (Mr. Scott): run S-268 to S-271, sync
+  - [x] W5-L4 stage 3 (Mr. Scott): S-266 and S-267 run and synced; Test 124 passed
+  - [ ] W5-L4 stage 4 (Mr. Scott): listening page, Changed only
+  - [ ] W5-L4 stage 5 (Mr. Scott): run S-268, S-270, S-271 (no S-269), sync
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
 - [x] Test 120: 6th weapon cut off on the bottom bar. S-260 in and tested with S-259 and S-252 (Test 121, Studio 409fc2f, Dec 17)
 - [x] Test 119: Mountain Golem rebuild time and Firestorm burn stay as they are (Mr. Scott, Dec 16). Do not re-flag

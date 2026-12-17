@@ -1,3 +1,5 @@
+**Do not use (Dec 17, Test 124).** Every edit here is already inside studio-code/S-268. S-269 is cancelled.
+
 # S-269: Shock Trap
 
 Written and tested by Claude (Dec 17, 2026) on a scratch copy of the Studio at 0ae08ce with every earlier W5-L4 prompt applied (the S-268 state). Nothing was pushed to the Studio.

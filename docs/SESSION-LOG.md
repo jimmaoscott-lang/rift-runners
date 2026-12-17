@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026: Test 124, S-266 and S-267 passed, S-269 folded into S-268 (Sonnet)
+
+Studio 8f155db, read only. Words batch passes. Listening page rebuilt (147 under Changed only: 145 Charger Ridge sounds plus grirn and war; new order and scout words section). Learning card page rebuilt (47 rule lines; its test ALL PASS). Found S-268 already contains S-269, so the World batch is now S-268, S-270, S-271 (dry run passes). W5-L4 clip spellings added to docs/word-ipa.json. Next: Mr. Scott listens, then runs the World batch.
+
+---
+
 ## December 17, 2026: Ember Hound made, S-268 updated (Sonnet)
 
 Mr. Scott made the Ember Hound picture; it is not on GitHub yet (Studio still 0ae08ce). S-268 now tells AI Studio to use that picture in place of the tinted Rime Hound. Claude checks the picture after the next sync.

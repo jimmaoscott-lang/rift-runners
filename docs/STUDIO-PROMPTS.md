@@ -5,7 +5,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 Newest at the top.
 
 Finished and cancelled prompts are in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Do not run them again.
-Archived: S-174, S-171, S-172, S-173, S-166, S-167, S-168, S-169, S-170, S-165, S-159, S-160, S-161, S-162, S-163, S-164, S-157, S-158, S-156, S-155, S-154, S-153, S-152B, S-152, S-151, S-150, S-149, S-148, S-147, S-146, S-145, S-144, S-143, S-142, S-141, S-139, S-140, S-138, S-137, S-136, S-134, S-135, S-131, S-130, S-129, S-128, S-127, S-126, S-125, S-124, S-123, S-122, S-121, S-120, S-119, S-111, S-112, S-113 (moved Dec 12), S-117, S-108, S-109, S-110, S-100, S-99, S-98, S-97, S-96, S-95, S-94, S-92, S-91, S-90 and every older prompt that was still in this file (moved Dec 6), S-114, S-115, S-116, S-106, S-107, S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
+Archived: S-269 (folded into S-268, Dec 17), S-174, S-171, S-172, S-173, S-166, S-167, S-168, S-169, S-170, S-165, S-159, S-160, S-161, S-162, S-163, S-164, S-157, S-158, S-156, S-155, S-154, S-153, S-152B, S-152, S-151, S-150, S-149, S-148, S-147, S-146, S-145, S-144, S-143, S-142, S-141, S-139, S-140, S-138, S-137, S-136, S-134, S-135, S-131, S-130, S-129, S-128, S-127, S-126, S-125, S-124, S-123, S-122, S-121, S-120, S-119, S-111, S-112, S-113 (moved Dec 12), S-117, S-108, S-109, S-110, S-100, S-99, S-98, S-97, S-96, S-95, S-94, S-92, S-91, S-90 and every older prompt that was still in this file (moved Dec 6), S-114, S-115, S-116, S-106, S-107, S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
 
 ## Template
 
@@ -26,7 +26,7 @@ CLAUDE TESTS AFTER:
 ## W5-L4 Charger Ridge: the three batches (stage 2, Dec 17)
 
 1. **Words:** S-266 (code), then S-267 (clips, needs voice credits). Sync after S-267. Then the listening page (stage 4).
-2. **World:** S-268 (Rock Charger, Ember Hound, the charge), S-269 (Shock Trap), S-270 (map, waves, health), S-271 (battle orders and scout reports). Sync after S-271.
+2. **World:** S-268 (Rock Charger, Ember Hound, the charge and the Shock Trap), S-270 (map, waves, health), S-271 (battle orders and scout reports). Sync after S-271. **There is no S-269 to run:** its code is inside S-268 (Test 124).
 3. **Fixes and balance** (stage 7): no prompts yet. The stage 6 test writes them if it finds something.
 
 Run them in this order. Each prompt says which Studio files to touch. The Studio must be at the commit after S-265 (0ae08ce or later with no other W5 changes).
@@ -35,7 +35,7 @@ Run them in this order. Each prompt says which Studio files to touch. The Studio
 
 ## S-266: Charger Ridge words
 
-Status: ready
+Status: tested (Studio 8f155db, Test 124)
 Prewritten code: yes (studio-code/S-266)
 Goes with: W5-L4 stage 3 (Build A, Words). Run first.
 
@@ -66,7 +66,7 @@ Studio files equal studio-code/S-266; s266.test.mts 11 of 11.
 
 ## S-267: Charger Ridge clips
 
-Status: ready
+Status: tested (Studio 8f155db, Test 124)
 Prewritten code: no (audio only)
 Goes with: W5-L4 stage 3. Run after S-266. Sync now.
 
@@ -105,27 +105,28 @@ Manifests hold the 143 words, 2 sound tiles and 4 rule ids, no older clip moved;
 
 ---
 
-## S-268: Rock Charger, Ember Hound and the charge
+## S-268: Rock Charger, Ember Hound, the charge and the Shock Trap
 
 Status: ready
 Prewritten code: yes (studio-code/S-268)
-Goes with: W5-L4 stage 5 (Build B, World). Run after S-267.
+Goes with: W5-L4 stage 5 (Build B, World). Run next. It includes the Shock Trap (the old S-269).
 
-Why: The level teaches a beast that charges when shot. The Rock Charger runs at double speed for 2 seconds after the first hit, then walks for 3 seconds. The Ember Hound is a fast pack that fire does little to.
+Why: The level teaches a beast that charges when shot. The Rock Charger runs at double speed for 2 seconds after the first hit, then walks for 3 seconds. The Ember Hound is a fast pack that fire does little to. The Shock Trap is the new answer: it sits on the road, hurts every ground creature in it, and stuns them every few seconds. A stun stops a charge.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-268: Rock Charger, Ember Hound and the charge. Do only this task. S-266 must already be built.
+Task S-268: Rock Charger, Ember Hound, the charge and the Shock Trap. Do only this task. S-266 must already be built.
 
 Part A, code (prewritten): This is prewritten code: copy studio-code/S-268 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
 - src/data/level1.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/balance/sim.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name. If a file sits in a different folder, find it by name.
 Do not copy the .patch file.
+The Shock Trap code is in these same files. Its picture (src/assets/images/sprite_shock_trap_1797476106988.jpg) is already in the project. There is no separate S-269 task.
 Leave alone: every other file, every number, speech, words, save data and every other creature.
 
-Part B, looks (yours, after Part A). Only the places marked "S-268 look" in CanvasBattleEngine.ts and how these two are drawn: a short dust trail behind a charging Rock Charger and a "CHARGE!" word that already shows; the draw size and bob of the Rock Charger and the Ember Hound. The Ember Hound has its own picture now, banked as src/assets/images/sprite_ember_hound_<number>.jpg. In src/game/sprites.ts, change only the emberhound line (and its stand-in comment) from the Rime Hound picture to that file. Do not tint it. If you cannot find the file, leave the line as it is and tell Mr. Scott. No flashing; with calm motion on, no dust. Change no number that changes the fight.
+Part B, looks (yours, after Part A). Only the places marked "S-268 look" in CanvasBattleEngine.ts and how these two are drawn: a short dust trail behind a charging Rock Charger and a "CHARGE!" word that already shows; the draw size and bob of the Rock Charger and the Ember Hound. The Ember Hound has its own picture now, banked as src/assets/images/sprite_ember_hound_1797513833295.jpg. In src/game/sprites.ts, change only the emberhound line (and its stand-in comment) from the Rime Hound picture to that file. Do not tint it. If you cannot find the file, leave the line as it is and tell Mr. Scott. No flashing; with calm motion on, no dust. Change no number that changes the fight.
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-268: Rock Charger, Ember Hound and the charge (studio-code/S-268)." Add to the "Mr. Scott's decisions" section of BUILD.md: "The Rock Charger charges: the first shot that hurts it starts a 2 second sprint at double speed, then it walks for 3 seconds and no hit starts a new sprint. A stun or a Stone Golem hold ends the sprint. Damage over time never starts a sprint."
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-268: Rock Charger, Ember Hound, the charge and the Shock Trap (studio-code/S-268)." Add to the "Mr. Scott's decisions" section of BUILD.md: "The Rock Charger charges: the first shot that hurts it starts a 2 second sprint at double speed, then it walks for 3 seconds and no hit starts a new sprint. A stun or a Stone Golem hold ends the sprint. Damage over time never starts a sprint."
 ```
 
 Done when (Mr. Scott checks):
@@ -134,38 +135,7 @@ Done when (Mr. Scott checks):
 3. Do not sync yet.
 
 CLAUDE TESTS AFTER:
-Studio equals studio-code/S-268 apart from look lines; Lab chargecheck; browser sprint check.
-
----
-
-## S-269: Shock Trap
-
-Status: ready
-Prewritten code: yes (studio-code/S-269)
-Goes with: Run after S-268.
-
-Why: The Shock Trap is the new answer: it sits on the road, hurts every ground creature in it, and stuns them every few seconds. A stun stops a charge.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-269: Shock Trap. Do only this task. S-268 must already be built.
-
-This is prewritten code: copy studio-code/S-269 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/level1.ts, src/data/ellSpanish.ts, src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/balance/sim.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name. If a file sits in a different folder, find it by name.
-Do not copy the .patch file.
-Leave alone: every other file and every number. The Shock Trap picture (src/assets/images/sprite_shock_trap_1797476106988.jpg) is already in the project.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-269: Shock Trap (studio-code/S-269)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Nothing new shows on a level yet. That comes with S-270.
-3. Do not sync yet.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-269; Lab chargecheck (the trap stuns a charging beast); browser placement on both roads.
+Studio equals studio-code/S-268 apart from look lines; Lab chargecheck (charge and trap stun); browser sprint check and trap placement.
 
 ---
 
@@ -173,14 +143,14 @@ Studio equals studio-code/S-269; Lab chargecheck (the trap stuns a charging beas
 
 Status: ready
 Prewritten code: yes (studio-code/S-270)
-Goes with: Run after S-269.
+Goes with: Run after S-268.
 
 Why: Charger Ridge still borrows the Obsidian Hall map and waves.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-270: Charger Ridge map, waves and health. Do only this task. S-269 must already be built.
+Task S-270: Charger Ridge map, waves and health. Do only this task. S-268 must already be built.
 
 This is prewritten code: copy studio-code/S-270 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
 - src/data/level1.ts, src/data/buildGround.ts, src/game/sprites.ts: use the .edits.txt file with the same name.

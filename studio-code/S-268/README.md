@@ -1,4 +1,6 @@
-# S-268: Rock Charger and Ember Hound
+# S-268: Rock Charger, Ember Hound, the charge and the Shock Trap
+
+**Also holds all of the old S-269 (Shock Trap), found in Test 124. Run S-268, then S-270.**
 
 Written and tested by Claude (Dec 17, 2026) on a scratch copy of the Studio at 0ae08ce with every earlier W5-L4 prompt applied (the S-266 state). Nothing was pushed to the Studio.
 

@@ -8210,3 +8210,36 @@ CLAUDE TESTS AFTER:
 - Browser run (tools/studio-tests/s102_soundkeys.py 5 with the 13 words above) at 1366 x 768 and 1093 x 614: the clip keys for Slow blend, Forge tiles and the rule card tiles match the expected list; W3-L1 to W3-L4 and W1-L1 words play the same keys as before.
 
 ---
+
+---
+
+## S-269: Shock Trap
+
+Status: cancelled Dec 17 (Test 124): its code is inside S-268. Do not run.
+Prewritten code: yes (studio-code/S-269)
+Goes with: Run after S-268.
+
+Why: The Shock Trap is the new answer: it sits on the road, hurts every ground creature in it, and stuns them every few seconds. A stun stops a charge.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-269: Shock Trap. Do only this task. S-268 must already be built.
+
+This is prewritten code: copy studio-code/S-269 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/ellSpanish.ts, src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/balance/sim.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name. If a file sits in a different folder, find it by name.
+Do not copy the .patch file.
+Leave alone: every other file and every number. The Shock Trap picture (src/assets/images/sprite_shock_trap_1797476106988.jpg) is already in the project.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-269: Shock Trap (studio-code/S-269)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing new shows on a level yet. That comes with S-270.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-269; Lab chargecheck (the trap stuns a charging beast); browser placement on both roads.
+
+
