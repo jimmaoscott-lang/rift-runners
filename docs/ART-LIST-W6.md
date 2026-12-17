@@ -1,0 +1,120 @@
+# World 6 Art List (the art bank)
+
+Written December 17, 2026 (Claude, Opus), with the W6-L1 brief ([docs/BRIEF-W6-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L1.md)). Checked against Studio b6c337d (`src/assets/images/`). This list starts with Level 1 (Skyport Docks). Later World 6 levels are added here at their own brief.
+
+The how-to and the banking rules are the same as World 5: read the first sections of [docs/ART-LIST-W5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W5.md) once. The short version is below.
+
+## How to use this list (Mr. Scott)
+
+1. Open AI Studio. Paste the **Banking rules** below once at the start of the sitting.
+2. Paste one piece's **Art request**. Check the result against **Check it**. Shrink it to a thumbnail: if you cannot tell what it is at about 64 pixels high, ask for a redo and say what to fix.
+3. Make sure the file is saved under `src/assets/images/` with the name pattern shown. AI Studio adds its own number; that is fine.
+4. Sync after the sitting. All four W6-L1 pieces together are under 0.7 MB and 4 files.
+5. Tick the box here (or tell Claude which are done). Banked art changes nothing for students until the World prompts wire it in.
+
+**Order for W6-L1 (map first):** the map (W6-L1-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites can be banked any time before the World sitting.
+
+## Banking rules (paste this once at the start of each art sitting)
+
+```
+Art bank task. Do only this: make the picture I ask for and save it into src/assets/images/ with the file name pattern I give.
+Do NOT change any code. Do not touch any .ts or .tsx file, sprites.ts, level1.ts, App.tsx, BattleHUD.tsx, intel.ts or the Balance Lab. Do not add the picture to any level, defender list, creature list, loadout or wave. Do not replace, rename or delete any existing image. Do not make cutscene images.
+Keep every picture under the size I give. Compress it. Save as JPG.
+When you finish a piece, tell me the file name, the pixel size and the file size in KB.
+Add one line to docs/SESSION-LOG.md: "Art bank: added <file names> (not wired in)." Run npm run build to confirm it still builds. Then remind me to sync.
+```
+
+## The World 6 look (Skyport Zero)
+
+A sky city above the clouds. Docks and platforms float in open air, joined by long narrow bridges. Below them, far down, a sea of clouds. It must look like nothing before it: no lava, no beach, no snow.
+
+- **Map:** the same 2.5D top-down hand-inked style as every world. Dock platforms of weathered wooden planks on iron frames, with brass rivets, rope coils, crates, mooring posts and small signal lamps. The open sky between platforms shows clouds far below, pale blue and white, with soft shadows; it must read at once as "a drop, nothing to stand on". Bridges are long, narrow plank walkways with rope or iron rails. The road is the plank walkway itself, a little lighter than the dock, the same width as World 5's roads. Each rift is the usual purple swirl (purple against sky blue and warm wood is the World 6 contrast).
+- **Creatures:** machines and sky beasts of the rift: dark outline, steel, brass and storm-gray colors, one purple rift glow in the eyes or core, as in every world.
+- **Towers:** the usual barrel base with iron bands and one purple rift gem, with a main part on top in its own color. The Drone Bay is the first tower that launches something that flies on its own.
+- **Effects are drawn by code** (written with the World prompt): small drones that fly from the bay to their target and back, a zap spark where a drone hits, a faint blue shell around a Hover Bot that flickers when a hit is halved.
+
+## World 6 style lock for maps
+
+Claude writes this block into every World 6 map request, so there is nothing to paste:
+
+```
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with floating sky docks instead of a beach. A detailed hand-inked illustration with real texture everywhere: weathered wood planks with grain and nail heads, iron frames with rivets, rope coils, crates and mooring posts on the docks, and soft layered clouds far below in the open sky. Natural, slightly muted colors. Every dock edge is irregular (broken plank ends, jutting beams), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. No buildings except the ones named. The road shapes must still follow the positions given exactly.
+```
+
+When Claude writes a map layout, it names shapes by what they are (a dock, a plank bridge, open sky) and never as a geometric figure.
+
+---
+
+## Level 1: Skyport Docks
+
+Reading lesson: compound words and VC/CV (the first two-syllable words). The map: three floating docks and a hub in open sky. Two roads leave their rifts on the west and east docks, cross open sky on long plank bridges, meet at the hub, and one road crosses a third bridge to the south dock, where it zigzags to the Rift Anchor. No tower can stand in the open sky, so the middle of each long bridge is out of reach of short-range towers. New tower: Drone Bay. New creatures: Sky Glider and Hover Bot. Brief: [docs/BRIEF-W6-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L1.md) (sections 1, 3, 4 and 10).
+
+### [ ] W6-L1-A. Map: Skyport Docks
+
+- **Where used:** the battlefield of W6-L1. Claude traces the two roads, the open sky and the tower ground on it (stage 1b), so the road and dock shapes must follow the layout below and the sketch [docs/W6-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L1-map-sketch.png) (grey = docks, blue = open sky).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **West dock:** from the west edge to 0.21 wide, from the top to 0.42 high. **Rift A** on it at (0.03, 0.10).
+  - **East dock:** from 0.79 wide to the east edge, from 0.14 to 0.52 high. **Rift B** on it at (0.97, 0.20).
+  - **The hub:** a smaller dock in the middle, from 0.37 to 0.63 wide and 0.40 to 0.60 high.
+  - **South dock:** from 0.37 to 0.63 wide, from 0.74 high to the bottom edge. The **Rift Anchor** on it at (0.50, 0.92).
+  - **Open sky** everywhere else: clouds far below, nothing to stand on.
+  - **Road A:** from rift A east along the dock to (0.15, 0.10), south to (0.15, 0.36), then a long plank bridge across open sky to the hub at (0.41, 0.50), and on to the middle of the hub (0.50, 0.50).
+  - **Road B:** from rift B west to (0.85, 0.20), south to (0.85, 0.46), then a long plank bridge across open sky to the hub at (0.59, 0.50), and on to (0.50, 0.50).
+  - **The one road:** from the middle of the hub straight south over a short plank bridge to the south dock at (0.50, 0.79), east to (0.64, 0.79), south to (0.64, 0.87), west to (0.36, 0.87), south to (0.36, 0.92), and east to the Anchor at (0.50, 0.92). The zigzag runs along the dock's edges.
+  - **The Rift Anchor** at (0.50, 0.92): the skyport's signal tower, a short round brass tower with a glass lamp room at the top that glows amber, on a stone base, with mooring ropes.
+- **Must show:** plank docks with crates, rope coils, mooring posts and small signal lamps; long rope-railed plank bridges; clouds far below in the open sky. Keep the docks open for towers (no painted pads, no large crates in the middle of a dock).
+- **Keep clear of:** road, rift or Anchor in the bottom-left corner (28% wide by 18% high; the Rift Locks bar sits there). That corner is open sky in this layout.
+- **Spec:** `src/assets/images/map_w6_l1_skyport_docks_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** two rifts, two long bridges over open sky meeting at the hub, one short bridge south, the zigzag on the south dock, the brass signal tower at the end; the sky clearly reads as a drop; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Skyport Docks in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg), but the land is a sky city: floating docks of weathered wooden planks on iron frames, high above a sea of clouds. Positions are fractions of the picture's width and height, from the top left. Four floating docks with rough, broken plank edges: a west dock from the left edge to 0.21 of the width and from the top to 0.42 of the height; an east dock from 0.79 of the width to the right edge and from 0.14 to 0.52 of the height; a smaller hub dock in the middle from 0.37 to 0.63 of the width and 0.40 to 0.60 of the height; a south dock from 0.37 to 0.63 of the width and from 0.74 of the height to the bottom edge. Everything else is open sky with soft layered clouds far below, clearly a drop. A purple swirling rift on the west dock at (0.03, 0.10) and a second purple swirling rift on the east dock at (0.97, 0.20). The road is a plank walkway a little lighter than the docks, the same width as Saltglass Shore's road. Road A starts in the west rift, runs east to (0.15, 0.10), south to (0.15, 0.36), then becomes a long narrow rope-railed plank bridge across open sky to the hub at (0.41, 0.50) and on to (0.50, 0.50). Road B starts in the east rift, runs west to (0.85, 0.20), south to (0.85, 0.46), then a long rope-railed plank bridge across open sky to the hub at (0.59, 0.50) and on to (0.50, 0.50). From (0.50, 0.50) one road runs south over a short plank bridge to the south dock at (0.50, 0.79), east to (0.64, 0.79), south to (0.64, 0.87), west to (0.36, 0.87), south to (0.36, 0.92), and east to (0.50, 0.92). At (0.50, 0.92) stands the skyport signal tower: a short round brass tower with a glass lamp room on top that glows amber, on a stone base, with mooring ropes. On the docks: crates, rope coils, mooring posts and small signal lamps near the edges, with open plank floor in the middle and no tower pads. Keep the bottom-left corner (28% of the width, 18% of the height) free of road, rift and tower. No text, no creatures, no towers, no airships.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with floating sky docks instead of a beach. A detailed hand-inked illustration with real texture everywhere: weathered wood planks with grain and nail heads, iron frames with rivets, rope coils, crates and mooring posts on the docks, and soft layered clouds far below in the open sky. Natural, slightly muted colors. Every dock edge is irregular (broken plank ends, jutting beams), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. No buildings except the ones named. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w6_l1_skyport_docks_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W6-L1-B. Drone Bay (tower sprite)
+
+- **Where used:** the new tower (code id `drone`, cost 170). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws small drones leaving from a point near the top of the sprite.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a round brass launch deck with an open hatch, and two small four-rotor drones hovering just above it (one lifting off, one landing), each with a tiny blue spark at its nose. Brass, steel and blue.
+- **Different from:** the Tesla Spire (a coil with lightning), the Rocket Launcher (tubes), the Harpoon Gun (a barrel): this one has no barrel; its weapon is the little drones.
+- **Spec:** `src/assets/images/sprite_drone_bay_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a tower with little drones above it; not a Tesla coil; closed dark outline; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of a Drone Bay defender tower for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A wooden barrel base with iron bands and one small purple gem. On top, a round brass launch deck with an open hatch, and two small four-rotor drones hovering just above it, one lifting off and one landing, each with a tiny blue electric spark at its nose. Brass, steel and blue. No gun barrel, no coil. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_drone_bay_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W6-L1-C. Sky Glider (creature sprite)
+
+- **Where used:** the new flier (code id `skyglider`, health 160, fast). Called "the wing" in the battle orders.
+- **Must show:** a lean rift creature that glides on wide stiff wings like a manta ray or a hang glider: storm-gray leathery wings with thin bone struts, a narrow body, a long thin tail, two purple glowing eyes. Wings spread flat, seen from above and a little to the side, facing right.
+- **Different from:** the Storm Hawk (a bird with feathers), the Ash Imp (a small imp with arms), the Rift Bat (bat wings, small): this one is a wide flat glider with no arms and no feathers.
+- **Spec:** `src/assets/images/sprite_sky_glider_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square. Drawn at normal creature size.
+- **Check it:** at 64 pixels you see a flat gray glider shape with purple eyes; clearly not a bird or the Ash Imp; not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Sky Glider creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A lean rift creature that glides on wide, stiff wings like a manta ray or a hang glider: storm-gray leathery wings stretched over thin bone struts, a narrow body, a long thin tail, two purple glowing eyes. Wings spread flat, seen from above and a little to the side, facing right. No feathers, no arms. Menacing, not cute. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_sky_glider_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W6-L1-D. Hover Bot (creature sprite)
+
+- **Where used:** the new ground creature (code id `hoverbot`, health 300, steady, drawn 1.2 times a normal creature). It hovers just above the road (it walks the road; towers that hit ground creatures hit it). Its shell halves every hit except zaps, beams of light and big blasts.
+- **Must show:** a squat round machine the size of a barrel, dented steel plates with brass rivets, one purple glowing eye-lens on the front, three short stubby legs folded under it and a faint blue glow beneath (it floats a hand's width above the ground). A pale blue shimmer around it like a shell of force.
+- **Different from:** the Obsidian Knight (a knight with a shield), the Rock Charger (a beast): this one is a machine with no face except the eye-lens.
+- **Spec:** `src/assets/images/sprite_hover_bot_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a round steel robot with one purple eye and a blue glow under it; not cute (no smile, no big round cartoon eyes).
+- **Art request:**
+
+```
+Make a game sprite of a Hover Bot creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A squat round machine the size of a barrel: dented steel plates with brass rivets, one purple glowing eye-lens on the front, three short legs folded under it, and a faint blue glow beneath it because it floats a little above the ground. A pale blue shimmer around the whole body like a shell of force. Seen from the side and a little above, facing right. Menacing and heavy, not cute: no smile, no cartoon eyes. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_hover_bot_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- Drones: two small drone shapes fly from the bay to each target and back (a dot with a short trail is enough), a blue zap spark on a hit.
+- Hover Bot shell: a faint blue ring that flickers when a hit is halved (off in calm motion), the same idea as the Obsidian Knight's shimmer.
+- Open sky: a "No tower can stand in open sky" message when a student taps it, and "No traps on a bridge" on a bridge (the Cinder Gate message).

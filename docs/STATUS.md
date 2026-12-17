@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 17, 2026 (Titan Forge is built and passes; S-282, a small picture fix, is next). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 17, 2026 (the World 6 brief, W6-L1 Skyport Docks, is written; Titan Forge is built and passes). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 17, 2026 (Titan Forge is built and passes; S-282, a small pictu
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 17 (Opus): **World 6 started: the W6-L1 Skyport Docks brief is written** ([docs/BRIEF-W6-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L1.md)). The first two-syllable words (compound words and VC/CV), with syllable tiles designed (each tile a syllable, Slow blend syllable by syllable, runes tap only). Map: four floating docks in open sky (sketch: [docs/W6-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L1-map-sketch.png)). New tower Drone Bay (drones zap, so they pass the Hover Bot's shell), new creatures Sky Glider and Hover Bot. Draft health 0.12 / 0.19 / 0.24 / 0.22; smart plan A wins Expert 8 of 8; rule 3 passes; Golem trap loses Hard and Expert. Orders, scout reports and card text: 0 flags. Art list: [docs/ART-LIST-W6.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W6.md).
 - Dec 17 (Test 131, Sonnet): **S-282 synced (Studio b6c337d), passed.** Titan Forge 28 of 28 and Charger Ridge 24 of 24 at both sizes. Next for Mr. Scott: look for the white patch once, listen to Titan Forge (stage 4), play Charger Ridge and Titan Forge. Idea parked: a point-target aiming weapon (CHECKLIST).
 - Dec 17 (Test 130, Sonnet): **Titan Forge is built and passes** (Studio 2124dab, S-279 to S-281). Browser 28 of 28 at both sizes; Charger Ridge still 24 of 24. One small flaw: a white patch on the Titan, fixed by [S-282](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Mr. Scott: Charger Ridge is not done yet. Report: [Test 130](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
 - Dec 17 (Test 129, Sonnet): **S-276 to S-278 passed** (Studio c0b7be1). [Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt: 148 under Changed only (147 from before plus heart). A dry run of S-279 and S-280 builds and plays. Mr. Scott reported "none" for Charger Ridge; read as no problems to report, W5-L4 is not marked closed yet.
@@ -57,6 +58,7 @@ Updated December 17, 2026 (Titan Forge is built and passes; S-282, a small pictu
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
+- **Mr. Scott, World 6:** answer the two questions at the end of the [W6-L1 brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L1.md) (section 13), then, when you have AI Studio time, paint the Skyport Docks map from the [World 6 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W6.md) (W6-L1-A) and sync. Claude (Opus) traces it next (stage 1b). The three sprites can be banked any time.
 - **Mr. Scott, when convenient:** on a part screen, listen to the five new scan clips; read one Rift Seal aloud twice on the mic.
 - **Mr. Scott, next:** in AI Studio run S-282, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Then play Titan Forge on Normal and Expert, 10 words on the mic (stage 8), and report only problems. Expert has very little room to go up (BRIEF-W5-L5 section 13). Claude checks S-282 next session (Sonnet).
 - **Mr. Scott, when convenient:** on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (148); if Charger Ridge is already checked, only heart is new (first section).

@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.23,"acc":0.95,"wins":"7/8","anchorAvg":13.1,"wavesAvg":7,"leaksPerRun":{"skyglider":2.1,"rockcharger":0.9},"dmg":{"tesla":40,"drone":15,"plasma":11,"prism":11,"ember":7,"flame":6,"shocktrap":5,"acid":3,"fog":2,"meteor":1,"foam":1}}

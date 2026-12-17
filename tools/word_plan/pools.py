@@ -110,6 +110,8 @@ air* chair stair flair share scare square glare near clear spear smear steer che
 war warm swarm worst world worth word wand swamp watch
 """
 
+# W6-L1: replaced Dec 17 by tools/power-plan/step9w6l1/mkpool.py (made-up word share 0.15, new pool). Do not rebuild
+# docs/word-plan.json from this draft without rerunning that script after build.py.
 REAL["w6-l1"] = """
 out+side in+side sun+set air+port net+work bed+room rail+way rail+road mid+night mean+while feed+back lap+top
 high+way back+ground down+town class+room light+house foot+print coast+line land+slide sun+rise text+book

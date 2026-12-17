@@ -1,0 +1,2 @@
+{"placementWarnings":1,"warn":["Invalid free placement for archer at (0.580, 0.900): Too close to trail."]}
+{"diff":"normal","h":0.18,"acc":0.6,"wins":"5/8","anchorAvg":5.5,"wavesAvg":7.4,"leaksPerRun":{"smokephantom":5.6,"rockcharger":0.8,"skyglider":0.3,"fireelemental":0.3},"dmg":{"archer":37,"flame":28,"ember":22,"rail":7,"golem":3,"meteor":2}}

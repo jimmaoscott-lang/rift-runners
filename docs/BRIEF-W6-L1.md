@@ -1,0 +1,186 @@
+# Level brief: W6-L1 Skyport Docks (World 6, level 1)
+
+Written December 17, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md), the first level of World 6 and the first level with two-syllable words. Studio checked at b6c337d (S-282 in). Tools and raw results: `tools/power-plan/step9w6l1/` (README there). Map picture: [docs/W6-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L1-map-sketch.png). Orders, scout reports and Intel text: [docs/W6-L1-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L1-ORDERS.md). Art: [docs/ART-LIST-W6.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W6.md).
+
+## Where the level stands
+
+| Part | State |
+|---|---|
+| World gate | Power Plan numbers locked (yes, Dec 9). World 6 word plan: W6-L1 pool rewritten today at the new made-up word share (0.15) and checked, 0 flags. World 6 art list started today (Level 1). |
+| Words, runes, clips | Pool in `docs/word-plan.json` (W6-L1): 64 real words (29 compound, 35 VC/CV), 12 runes (all tap only), 8 Spanish swap sets, 0 flags in both checkers. Locks: compound words, VC/CV. |
+| Map | Sketch only (section 1). Next: Mr. Scott paints it (stage 1b). |
+| Tower and creatures | Drone Bay, Sky Glider, Hover Bot at their planned numbers, with one call: drones zap (section 3). |
+| Waves and balance | Draft on the sketch (sections 5 and 7). Rule 3 passes. Golem trap loses Hard and Expert. |
+| Reading text | 48 orders, 6 scout reports with a sequence question, Intel and tower card text: 0 flags. 3 new clip words outside the pool (bot, crash, blow). |
+| The big new code | **Syllable tiles.** The Studio has no syllable support today. Stage 2 prewrites it (section 10). This is the largest prewrite since the speech rules. |
+
+## 1. Map: floating docks in open sky
+
+Skyport Zero is a city above the clouds. Four docks float in open sky. Rift A opens on the west dock, rift B on the east dock. Each road runs along its dock, then crosses open sky on a long plank bridge to the hub in the middle, where the two roads join. One road crosses a short bridge south to the south dock and zigzags along its edges to the Rift Anchor (the skyport's signal tower).
+
+- Road A (fractions of width and height): rift (0.03, 0.10), (0.15, 0.10), (0.15, 0.36), bridge to (0.41, 0.50), hub (0.50, 0.50).
+- Road B: rift (0.97, 0.20), (0.85, 0.20), (0.85, 0.46), bridge to (0.59, 0.50), hub (0.50, 0.50).
+- The one road: (0.50, 0.50), short bridge to (0.50, 0.79), (0.64, 0.79), (0.64, 0.87), (0.36, 0.87), (0.36, 0.92), Anchor (0.50, 0.92).
+- **Open sky is no-build for every tower** (no tower of any kind). **The three bridges are bridges** (no trail defender: Golem, Spike Pit, Gravity Snare, Fog, Shock Trap), the Cinder Gate rule.
+- **Coverage score 1.05** (target 0.9 to 1.1). Roads 2,124 and 2,112 px; 52% of each is the shared road after the hub. Longest straight run 20%. 256 legal spots on the sketch grid (about a fifth of a World 5 map): towers fit only on the docks.
+- **One strong area:** the north edge of the south dock, around (0.46, 0.80), where a tower reaches the short bridge and the zigzag.
+- **This level's map idea:** the middle of each long bridge is out of reach of a short-range tower on any dock. Long-range towers (the Drone Bay reaches 14, most towers 8 to 11) can still hit creatures out over the sky. The map teaches the Drone Bay's job without making it a must-have.
+- Tries: 16 sketches (`m1.json`): hub size 0.10 or 0.13, sky gaps 0.10 or 0.16 wide, one or two zigzags, west dock high or low. Wide sky with one zigzag scored 0.76 to 0.89; two zigzags brought it back into the band. The chosen one has the wide sky (so the bridges matter) and two zigzags.
+
+## 2. How the openings come in
+
+Both rifts from Wave 1; groups alternate rift A and rift B. The first Sky Glider comes alone at the end of Wave 1 from rift A; the first Hover Bot comes alone at the end of Wave 2 from rift B (a new problem appears alone first).
+
+## 3. New tower: the Drone Bay
+
+| | Cost | Damage | Drones | Range | Rate |
+|---|---|---|---|---|---|
+| Level 1 | 170 | 10.9 | 2 | 14.0 | 1.2 |
+| Level 2 | +115 | 15.6 | 2 | 14.0 | 1.2 |
+| Level 3 | +170 | 21.7 | 2 | 14.0 | 1.2 |
+| Specialty A **Drone Swarm** (opens at W7-L1, reward rule) | 240 | 20.5 | 4 | 15.0 | 1.25 |
+| Specialty B **Hunter Drones** (opens with the tower) | 240 | 42.2 | 1 | 15.0 | 1.1 |
+
+- Hits ground and air. Two drones each pick a target, so it hits two creatures at once.
+- **One change from the plan (Claude's call): drones zap.** The plan had them as plain hits. As zaps they pass the Hover Bot's shell (the shield rule from Obsidian Hall: a shield halves every hit except zaps, beams of light and big blasts). That gives the new tower a clear job against the new creature, uses a rule students already know, and needs no new code for the shell. In World 6 Level 3 the Storm Mech is zap-proof, so the drone's edge ends there by plan.
+- The Lab's robot still prefers the Tesla Spire (cheaper, chains through flocks). A Drone Bay alone at the hub does about what a Tesla does (`solo.mts`: 496 and 503 damage in Waves 1 to 3). Smart plan A swaps two Teslas for Drone Bays and does a little better than the robot's own plan (section 9).
+- Card text (checked): "It can send a drone a long way, out past the edge of the dock. The drone will zap a beast on the land or in the air." Hunter Drones: "One big drone. It can hit hard." Drone Swarm: "A swarm of drone help." plus "Opens in World 7".
+
+## 4. Creatures
+
+| Creature | Health | Speed | Traits | Anchor / shards / hit | Size |
+|---|---|---|---|---|---|
+| **Sky Glider** | 160 | 2.2 | flies, fast | 2 / 4 / 18 | 1.0 |
+| **Hover Bot** | 300 | 1.3 | ground, shielded (halves hits except zap, light, blasts) | 3 / 7 / 18 | 1.2 |
+
+- Planned numbers, unchanged. The plan also tags the Hover Bot "machine"; no rule reads that tag yet, and none is added here (World 6 Level 2's Riot Mech and Level 3's Storm Mech are the machines that matter).
+- The Hover Bot hovers a hand's width above the road. It counts as a ground creature: ground towers and traps hit it.
+- Fliers (Sky Gliders) are 28% of the level's creature health; Hover Bots 26%. In the Lab the Gliders leak most in lost games (4.6 a lost random game on Expert); the Bots almost never leak. The Bot's job is to soak up the wrong kind of damage, so a plan of only arrows and fire runs short of crystals and time.
+- Intel cards (checked; World 6 keeps intel audio off, the teacher read-aloud setting still works):
+  - Sky Glider: "A wing that can glide fast in the air. It is quick and thin. It will dive at the airport."
+  - Hover Bot: "A bot with a hard shell. With the shell on, a hit will do less harm. A zap or a big blast will pass the shell."
+
+## 5. Waves (draft, `tools/power-plan/step9w6l1/waves_draft2.json`)
+
+Seven waves at the locked wave health (1.0 to 2.6), counts scaled so the seven waves carry the same total creature health as the locked plan. Start 700 crystals (planned), Anchor 20. Each wave starts with a different creature, so the scout question has a fresh answer.
+
+| Wave | Creatures (in order) |
+|---|---|
+| 1 | 11 Ember Hounds, 4 Rock Chargers, then 1 Sky Glider alone (rift A) |
+| 2 | 8 Sky Gliders, 8 Ember Hounds, 4 Fire Elementals, then 1 Hover Bot alone (rift B) |
+| 3 | 5 Hover Bots, 11 Sky Gliders, 11 Ember Hounds, 4 Smoke Shades |
+| 4 | 4 Rock Chargers, 13 Sky Gliders, 7 Hover Bots, 5 Fire Elementals |
+| 5 | 5 Smoke Shades, 8 Hover Bots, 13 Ember Hounds, 16 Sky Gliders |
+| 6 | 7 Fire Elementals, 19 Sky Gliders, 9 Hover Bots, 5 Rock Chargers, 13 Ember Hounds |
+| 7 | 21 Sky Gliders, 12 Hover Bots, 7 Smoke Shades, 5 Rock Chargers, 8 Fire Elementals, 16 Ember Hounds |
+
+**Easy has its own list:** every count times 0.6 (the lone scouts stay). With one list for every difficulty the robot won Easy only 76 to 82% at any health; with the Easy list, 86 to 87%.
+
+**Changed from the planned waves:** the plan opened with 8 Smoke Shades in Wave 1 (camo before anything else in a new world). The draft opens with hounds and chargers, brings the Glider and the Bot in alone, and holds the Shades to Wave 3. Same total creature health.
+
+## 6. Rules already in the game, and what is new
+
+In the game: two roads that join, the bridge rule (no trail defender on a bridge, from Cinder Gate), no-build shapes, the shield rule (Obsidian Hall), camo (Smoke Shades), the charge (Rock Chargers), fireproof Fire Elementals, scout reports, kill cap by world, reading pay x1.15 a world.
+
+New for stage 2:
+- **Open sky:** no-build shapes that cover most of the map (the code exists; the World 6 message "No tower can stand in open sky" is new).
+- **World 6 pay and cap:** World 6 reading pay (x1.52) and kill cap (61 a wave) come from the existing world rule once the level's world is `w6`. The Lab's scout and Seal pay tables need a World 6 row (`readingExtras.ts`).
+- **Drone Bay** with the electric damage type, two targets at once, range 14, and a look (small drones flying out and back).
+- **Sky Glider, Hover Bot,** their Intel and Spanish.
+- **Reward specialties that open here:** Deep Freeze (Cryo), Swarm Rockets (Rocket), Rainbow Prism (Prism), Plasma Storm (Plasma). Drone Swarm shows "Opens in World 7".
+- **World 6 on the title page and world map,** and a World 6 intro (cutscene scripts are a separate job).
+- **Syllable tiles** (section 10): the reading code, the biggest part of stage 2.
+
+## 7. Health (draft, on the sketched roads)
+
+Set by the smart plans (section 9); the robot is the floor alarm. 2 Lab seeds for sweeps, 8 for plans. Expert judged with a 95% reader.
+
+| | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| **Draft health** | **0.12** (Easy list) | **0.19** | **0.24** | **0.22** |
+| Smart plan A (`smart/A_draft.json`) | wins | 8 / 8, Anchor 20 | 8 / 8, Anchor 19.8 | **8 / 8, Anchor 16.5** (0.23: 7 / 8 report seeds, 8 / 8 fresh seeds; 0.24: 7 / 8, Anchor 10.6) |
+| Careless plan B (`smart/B_fix.json`) | 8 / 8, Anchor 20 | 4 / 8, Anchor 3.9 (0.18: 5 / 8, Anchor 5.5) | 0 / 8 | |
+| Robot: winning plans | 86% (0.10: 87%) | about 71% (0.20) | 45% | 20% at 0.23, 30% at 0.22 |
+| Target (winning plans) | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+
+- **Expert 0.22:** plan A wins every game on the report seeds with most of the Anchor left. 0.23 is the tested next step if Mr. Scott finds Expert easy in play (he found the Lab's Expert too easy on Charger Ridge).
+- **Normal 0.19:** the careless plan wins about half with little Anchor left, the W5-L1 standard. 0.18 is the tested step down.
+- **Hard 0.24** sits above Expert 0.22 by number. That is fine: Expert's other dials (fewer crystals, a stronger reader target) make it harder at the same number, as on W5-L5.
+- These numbers are on the sketch. Stage 1b resets them on the traced map, as every map-first level has done.
+
+## 8. Rule 3, the Golem trap and the other test plans
+
+**Rule 3 on Hard 0.24** (2 seeds, `results/r3/`): control 45%. Without the Shock Trap 40, Prism 42, Tesla 43, Drone Bay 43, Plasma 44, Flamethrower 50. No tower is more than 5 points under (limit 15). The robot's Tesla does 34 to 57% of the damage in its best plans, but plans without it do as well: it is popular, not required.
+
+**Test Plans** (`results/v1/tp.out`, at the draft health):
+- **Golem trap: wins Easy and Normal, loses Hard and Expert 0 of 8.** The bridges keep the Golem off the crossings and the Gliders fly over it.
+- Kill box, Gravity cluster, Intel cards, Strong and weak pairs: win Easy and Normal, lose Hard.
+- **Watch for stage 6:** "One of each" (one of every tower) wins Hard 6 of 8 (Anchor 31%) and Expert 6 of 8 (Anchor 24%). It loses on most World 5 levels. Spreading towers works here because each dock needs its own defense; if it still wins on the traced map, the first try is a little more Expert health, not a rule.
+- Build only (many towers, no upgrades) wins Easy and only 2 of 8 on Normal: it stopped working, as Mr. Scott wanted (Dec 1).
+- The Intel cards plan skips the Glider and the Bot until stage 2 adds their Intel (two warnings).
+
+## 9. Smart plans (`tools/power-plan/step9w6l1/smart/`)
+
+- **Plan A (best style, `A_draft.json`):** the robot's best Expert plan with two of its four Teslas swapped for Drone Bays. Wave 1: Prism and Tesla at the top of the south dock, a Shock Trap and Fog at the zigzag, a Tesla and an Ember Cannon at the hub, a Drone Bay at the hub. Wave 2 to 4: a Flamethrower, the Lens, Acid, a Plasma Cannon at the hub. Later: a second Drone Bay at the north edge of the hub, three more Flamethrowers (one on the east dock), a Golem on the south dock. Damage: Tesla 39%, Drone Bay 15%, Plasma 11%, Prism 11%. It beats the robot's all-Tesla plan on Expert (8 of 8 at 0.22 with Anchor 16.5 against 14.9).
+- **Plan B (careless, `B_fix.json`):** Archers, Flamethrowers and Ember Cannons on the side docks near the rifts, a Rail and a Golem by the Anchor, few upgrades, no Lens, no zap. It wins Easy, wins about half of Normal and loses Hard in Wave 3 or 4: Rock Chargers and Smoke Shades get through, and fire does nothing to the Fire Elementals.
+
+## 10. Reading
+
+**Locks: compound words and VC/CV.** The first two-syllable words. Two-syllable words in general are taught with no lock.
+
+**Pool (checked, 0 flags in `check_decodable.py --plan` and the planned-level `word_check`):**
+- Compound (29): outside, inside, sunset, airport, network, bedroom, railway, railroad, midnight, laptop, highway, background, downtown, classroom, lighthouse, footprint, sunrise, playground, spaceship, shipwreck, sunlight, airship, lookout, takeoff, sandstorm, moonlight, starlight, windmill, sunburn.
+- VC/CV (35): public, problem, market, common, perfect, happen, attack, forget, normal, contact, insect, sister, impact, winter, bottom, target, silver, garden, border, chapter, signal, button, pattern, plastic, shelter, basket, magnet, helmet, cannon, contest, rescue, escape, collect, connect, follow.
+- Runes (12, closed + closed, short vowels): hupjen, vumfom, rinfup, jundig, bibvig, natfop, kagteb, rigmin, dopshob, leddond, chetchen, fitsheg.
+- **Changed from the Dec 6 draft:** made-up word share 0.15 (DESIGN.md, Dec 17), so the pool needs 59 real words and 11 runes. playground split play-ground (the draft had playg-round). Dropped: mountain and captain (the second syllable is not a clear short vowel), success (cc says /ks/), respect and effect (the first syllable is not a closed short vowel), and to trim: meanwhile, feedback, coastline, textbook, landslide, rainbow (bow says two ways), western, expect, subject, traffic, artist, window, tablet, trumpet. Added: the order words basket, magnet, helmet, cannon, contest, rescue, escape, collect, connect, follow, and the compounds airship, lookout, takeoff, sandstorm, moonlight, starlight, windmill, sunburn. Runes with a long vowel or a real word inside were dropped (hotmind, radjind, themmen, shagthag).
+- Cognates (marked * in the word plan): airport, public, problem, perfect, normal, contact, insect, impact, target, signal, pattern, plastic, magnet, helmet, cannon, contest, rescue, collect, connect.
+
+**Syllable tiles (Claude's design; stage 2 prewrites the code):**
+- **Each tile is a syllable** (sun | set, bas | ket). Tapping a tile plays that syllable. The tiles sit with a small gap and a thin split mark between them.
+- **Slow blend reads syllable by syllable:** "sun" ... "set" ... "sunset". This is the scoop-and-blend routine used in structured literacy programs for multisyllable words.
+- **The target is the split.** For VC/CV the split mark glows between the two middle consonants; for compounds it glows between the two small words. The rule card plays when the student misses.
+- **Flexing:** in many VC/CV words the second syllable is said with a relaxed vowel (but-ton sounds like "butn", com-mon like "comun"). Students read each syllable with its short vowel, then say the word the way they know it. The rule card says so in plain words, and the mic accepts the natural way the word is said.
+- **Clips:** one clip per syllable: 128 distinct syllables in the pool (many already exist as word clips: sun, set, air, side, ship, light). Each is recorded the way it reads alone with a short vowel (ton as /tɒn/). Stage 2 counts what is new. Watch: "wind" in windmill must be the short i clip, and every syllable clip is checked against the classroom-safe list on its own.
+- **Rule cards (two new):**
+  - Compound: "Two small words can join to make one big word. Find the two words. Read each one, then put them together: sun, set, sunset."
+  - VC/CV: "Two consonants in the middle? Split the word between them. Each part has a short vowel. Read each part, then say the whole word: bas, ket, basket. If it does not sound quite right, say it the way you know it."
+- **Lock counting** stays by pattern (`compound`, `vccv`), as today.
+
+**Speech:** a two-syllable real word must be read as the whole word. The check accepts the natural pronunciation (relaxed second vowel, normal stress) and does not judge each syllable's vowel. A student who reads only the first syllable ("bas") gets the miss, then the syllable tiles and Slow blend. **Runes are tap only** (noSpeak, which the game already has): a made-up two-syllable word has no dictionary pronunciation for the speech service to compare to, and the Dec 17 mic test showed runes are where the mic is weakest. A rune still counts toward its lock when read in tap mode.
+
+**Tap choices** (stage 2 writes the lists and runs `word_check.py`): choices are heard. One choice changes the vowel of the stressed syllable (magnet: mognet); the other changes a consonant at the split (helmet: hedmet). No choice changes only the relaxed second vowel (button: buttin would sound the same). The pin and pen rule and the cot and caught rule still apply. The 8 Spanish swap sets (sh and ch: spaceship, shipwreck, chapter, shelter; b and v: bedroom, background, bottom, border) are kept from the plan.
+
+**Spanish:** Spanish syllables mostly end in a vowel, so closed syllables (bas-ket) are a real contrast for emergent bilingual students; the cognate list gives them meaning support. Spanish meanings for the 64 words come with the words prompt.
+
+**World 6 heart words** (busy, build, built, listen, island, answer, through, though, thought, enough, touch, young, country, cousin, trouble, double, ocean, lose, whose) are available from this level. Orders use "build".
+
+**Battle orders:** 48 cards, 5 a battle, 0 flags ([docs/W6-L1-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L1-ORDERS.md); keys in `tools/battle-orders/w6l1_orders.py`). They use the new words (attack, target, signal, basket, airport, sunset). Names: the Glider is "the wing", the Bot "the bot", the Anchor "the airport", the junction "the hub".
+
+**Scout reports:** World 6 length, 2 to 3 sentences, and the World 6 question type, **sequence**: "What will follow the wing?" Every wrong choice is another creature in that wave.
+
+**No Rift Seal** (boss levels only).
+
+**New clips:** the pool's words and syllables (stage 2 counts them against the Studio), the 12 runes and their syllables, two rule card lines, and 3 order words outside the pool (bot, crash, blow).
+
+## 11. Art ([docs/ART-LIST-W6.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W6.md))
+
+1. **W6-L1-A map,** painted first (stage 1b): four plank docks in open sky above clouds, two long rope bridges to the hub, a short bridge south, the zigzag, and a brass signal tower as the Anchor. 1400 x 782, under 300 KB. The World 6 style lock is written into the request.
+2. W6-L1-B Drone Bay. 3. W6-L1-C Sky Glider. 4. W6-L1-D Hover Bot.
+5. Effects in code: drones flying out and back, a zap spark, the Hover Bot's shell flicker, the open sky message.
+
+## 12. Prompts (written at stage 2)
+
+1. **Code first (its own sync):** syllable tiles, syllable Slow blend, the split mark, the two rule cards, the speech rule for two-syllable words, tap-only runes in World 6. Prewritten and tested on a scratch copy, with every built level's words checked to show no change.
+2. **Words:** the pool, runes, tap choices, swap sets, Spanish meanings, orders, scout reports, clips (words and syllables). Sync.
+3. **World:** the traced map with open sky and bridges, Drone Bay, Sky Glider, Hover Bot, waves and health, Intel and Spanish, the World 6 pay rows in the Lab, World 6 on the title page and world map. Sync.
+4. **Fixes and balance** from stage 6.
+
+Because the code batch is large, stage 2 should be an Opus session.
+
+## 13. Questions for Mr. Scott
+
+1. **The drones.** My pick: the Drone Bay launches two small drones you can see fly out to a creature, zap it, and fly back. The other way: no drones on screen, just a zap line from the tower (simpler, a little less fun to watch).
+2. **A map with very little ground.** Towers can stand only on the four docks; the rest is open sky. My pick: keep it, because it makes long reach matter and every World 6 map can use sky in its own way. The other way: bigger docks, so it plays more like World 5.
+3. **When to paint the map.** The map is the next step (stage 1b). Paint it when you have AI Studio time; it does not need Titan Forge or Charger Ridge to be closed first.
+
+Decided without asking (reading and balance are Claude's call): the pool and its changes; syllable tiles and the syllable Slow blend; whole-word speech checking with relaxed vowels accepted; runes tap only in World 6; tap choice rules; drones zap; the Glider and Bot alone first; Smoke Shades held to Wave 3; an Easy wave list at 0.6; the draft health; the Anchor called "the airport" in orders.

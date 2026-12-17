@@ -1,0 +1,249 @@
+{
+ "waves": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "emberhound",
+     "count": 11,
+     "gap": 0.45,
+     "path": "both"
+    },
+    {
+     "type": "rockcharger",
+     "count": 4,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "skyglider",
+     "count": 1,
+     "gap": 0.5,
+     "delay": 10.4,
+     "path": 0
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "skyglider",
+     "count": 8,
+     "gap": 0.5,
+     "path": "both"
+    },
+    {
+     "type": "emberhound",
+     "count": 8,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "fireelemental",
+     "count": 4,
+     "gap": 1.2,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "hoverbot",
+     "count": 1,
+     "gap": 1.1,
+     "delay": 12.6,
+     "path": 1
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "hoverbot",
+     "count": 5,
+     "gap": 1.1,
+     "path": "both"
+    },
+    {
+     "type": "skyglider",
+     "count": 11,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "emberhound",
+     "count": 11,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "smokephantom",
+     "count": 4,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "rockcharger",
+     "count": 4,
+     "gap": 1.4,
+     "path": "both"
+    },
+    {
+     "type": "skyglider",
+     "count": 13,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "hoverbot",
+     "count": 7,
+     "gap": 1.1,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "fireelemental",
+     "count": 5,
+     "gap": 1.2,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "smokephantom",
+     "count": 5,
+     "gap": 0.9,
+     "path": "both"
+    },
+    {
+     "type": "hoverbot",
+     "count": 8,
+     "gap": 1.1,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "emberhound",
+     "count": 13,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "skyglider",
+     "count": 16,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "fireelemental",
+     "count": 7,
+     "gap": 1.2,
+     "path": "both"
+    },
+    {
+     "type": "skyglider",
+     "count": 19,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "hoverbot",
+     "count": 9,
+     "gap": 1.1,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "rockcharger",
+     "count": 5,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "emberhound",
+     "count": 13,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "skyglider",
+     "count": 21,
+     "gap": 0.5,
+     "path": "both"
+    },
+    {
+     "type": "hoverbot",
+     "count": 12,
+     "gap": 1.1,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "smokephantom",
+     "count": 7,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "rockcharger",
+     "count": 5,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "fireelemental",
+     "count": 8,
+     "gap": 1.2,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "emberhound",
+     "count": 16,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  }
+ ],
+ "start": 700,
+ "balance": {
+  "easy": 0.12,
+  "normal": 0.2,
+  "hard": 0.2,
+  "expert": 0.2
+ }
+}

@@ -394,18 +394,18 @@ four, pour, door, floor, poor, earth, learn, early, heard, search, bear, pear, w
 
 ### W6-L1 Skyport Docks
 
-- **Map:** Stand-in: Skyreach Bridge (w3-l3)
+- **Map:** Skyport Docks (own map, sketched in the brief, Dec 17)
 - **Locks:** compound words, VC/CV (bas-ket)
 - **Taught, no lock:** two-syllable words
-- **Rune share 0.25.** At least 49 reads: needs 52 real words and 18 runes. Pool: 63 real words, 20 runes.
-- First two-syllable words: compound words, then two consonants in the middle split between them (bas-ket). Needs syllable tiles and syllable Slow blend in the Studio build first.
+- **Made-up word share 0.15** (rewritten Dec 17 with the W6-L1 brief: docs/BRIEF-W6-L1.md section 10). At least 49 reads: needs 59 real words and 11 runes. Pool: 64 real words, 12 runes.
+- First two-syllable words: compound words, then two consonants in the middle split between them (bas-ket). Tiles are syllables. Runes are closed + closed and tap only (noSpeak). Built by `tools/power-plan/step9w6l1/mkpool.py`; 0 flags.
 
 | Pattern | Real words |
 |---|---|
-| compound words | out-side, in-side, sun-set, air-port, net-work, bed-room, rail-way, rail-road, mid-night, mean-while, feed-back, lap-top, high-way, back-ground, down-town [ow_cow], class-room, light-house, foot-print [oo_book], coast-line, land-slide, sun-rise, text-book [oo_book], playg-round, space-ship, ship-wreck, sun-light, rain-bow |
-| VC/CV (bas-ket) | pub-lic, prob-lem, mar-ket, com-mon, per-fect, hap-pen, at-tack, for-get, suc-cess, res-pect, ef-fect, ex-pect, nor-mal, wes-tern, con-tact, in-sect, sub-ject, sis-ter, im-pact, cap-tain, win-ter, traf-fic, bot-tom, tar-get, sil-ver, ar-tist, win-dow, gar-den, bor-der, chap-ter, sig-nal, but-ton, pat-tern, plas-tic, shel-ter, moun-tain |
+| compound words | out-side, in-side, sun-set, air-port*, net-work, bed-room, rail-way, rail-road, mid-night, lap-top, high-way, back-ground, down-town [ow_cow], class-room, light-house, foot-print [oo_book], sun-rise, play-ground, space-ship, ship-wreck, sun-light, air-ship, look-out [oo_book], take-off, sand-storm, moon-light, star-light, wind-mill, sun-burn |
+| VC/CV (bas-ket) | pub-lic*, prob-lem*, mar-ket, com-mon, per-fect*, hap-pen, at-tack, for-get, nor-mal*, con-tact*, in-sect*, sis-ter, im-pact*, win-ter, bot-tom, tar-get*, sil-ver, gar-den, bor-der, chap-ter, sig-nal*, but-ton, pat-tern*, plas-tic*, shel-ter, bas-ket, mag-net*, hel-met*, can-non*, con-test*, res-cue*, es-cape, col-lect*, con-nect*, fol-low |
 
-Runes: VC/CV (bas-ket): dag-dump, hot-mind, hup-jen, reg-chip, chet-chen, vum-fom, rad-jind, rin-fup, jun-dig, bib-vig, nat-fop, fit-sheg, shab-fond, fud-zamp, led-dond, shag-thag, rig-min, dop-shob, them-men, kag-teb
+Runes (tap only): VC/CV (bas-ket): hup-jen, vum-fom, rin-fup, jun-dig, bib-vig, nat-fop, kag-teb, rig-min, dop-shob, led-dond, chet-chen, fit-sheg
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 
