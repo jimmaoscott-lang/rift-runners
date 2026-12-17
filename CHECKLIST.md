@@ -445,7 +445,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] W5-L5 stage 4 (Mr. Scott): listening page, Changed only
   - [x] W5-L5 stage 5 (Mr. Scott, Dec 17): S-279 to S-281 run and synced
   - [x] W5-L5 stage 6 (Sonnet, Dec 17): Test 130 passed (Studio 2124dab)
-  - [ ] W5-L5 stage 7 (Mr. Scott): run S-282 (white patch on the Titan), sync
+  - [x] W5-L5 stage 7 (Mr. Scott, Dec 17): S-282 run and synced, passed (Test 131, Studio b6c337d); look once for the white patch
+- [ ] Idea parked (Mr. Scott, Dec 17): a point-target aiming weapon. Claude's note: for the Plasma Cannon, a tap-to-aim override on top of automatic fire keeps the Lab results valid (assume about half the shots land on a better point). Revisit when a later weapon fits, then write the Lab rule first and the prompt after.
   - [ ] W5-L5 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
 - [x] Test 120: 6th weapon cut off on the bottom bar. S-260 in and tested with S-259 and S-252 (Test 121, Studio 409fc2f, Dec 17)

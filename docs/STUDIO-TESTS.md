@@ -4,6 +4,15 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 131: S-282, white gap on the Ashfall Titan (Studio b6c337d, December 17)
+
+- **Code:** `src/game/sprites.ts` equals studio-code/S-282 applied to 2124dab (3 of 3 edits). Only that file and the session log changed.
+- **Lint and build** pass. Browser: Titan Forge 28 of 28 and Charger Ridge 24 of 24 at 1366 x 768 and 1093 x 614.
+- **Not checked by Claude:** by eye, that the white patch is gone. Mr. Scott looks once on Titan Forge.
+- **Problems:** none. Test 130 problem 2 is closed.
+
+---
+
 ## Test 130: S-279 to S-281, Titan Forge built (Studio 2124dab, December 17)
 
 - **Code:** S-279 and S-280 equal studio-code, apart from the S-281 drawing lines in CanvasBattleEngine.ts. BUILD.md has the decision line. S-281 is look only; it also steadies the boss ground ring for all bosses in calm motion.
