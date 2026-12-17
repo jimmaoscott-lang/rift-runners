@@ -25,7 +25,7 @@ CLAUDE TESTS AFTER:
 
 ## S-272: Show the Anchor count on Charger Ridge
 
-Status: ready
+Status: tested (Test 126, Studio 3540788)
 Prewritten code: yes (studio-code/S-272)
 Goes with: Test 125, problem 1. Run by itself. Sync now.
 

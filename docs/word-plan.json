@@ -16362,6 +16362,1331 @@
    ]
   },
   {
+   "id": "w5-l5",
+   "world": 5,
+   "name": "Titan Forge (boss)",
+   "map": "Titan Forge (own map, brief Dec 17)",
+   "locks": [
+    "ar",
+    "or",
+    "er",
+    "air"
+   ],
+   "teaches": [],
+   "runeShare": 0.3,
+   "note": "Boss: every r sound. Locks by sound: ar; or (or, ore, oar); er (er, ir, ur); air (air, are). Review: ear, eer, w rule. Every word and rune comes from W5-L1 to W5-L4 with its own clip and speech rule.",
+   "need": {
+    "reads": 49,
+    "real": 49,
+    "runes": 21
+   },
+   "realWords": [
+    {
+     "w": "spark",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "sp"
+     ],
+     "tiles": [
+      "sp",
+      "ar",
+      "k"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "charge",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "ch",
+      "emark",
+      "soft_g"
+     ],
+     "tiles": [
+      "ch",
+      "ar",
+      "ge"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "march",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "ch"
+     ],
+     "tiles": [
+      "m",
+      "ar",
+      "ch"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "harsh",
+     "kind": "real",
+     "review": true,
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "sh"
+     ],
+     "tiles": [
+      "h",
+      "ar",
+      "sh"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "sharp",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "sh"
+     ],
+     "tiles": [
+      "sh",
+      "ar",
+      "p"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "scar",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "blend2"
+     ],
+     "tiles": [
+      "sc",
+      "ar"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "barn",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar"
+     ],
+     "tiles": [
+      "b",
+      "ar",
+      "n"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "chart",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "ch"
+     ],
+     "tiles": [
+      "ch",
+      "ar",
+      "t"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "yard",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar"
+     ],
+     "tiles": [
+      "y",
+      "ar",
+      "d"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "arch",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "ch"
+     ],
+     "tiles": [
+      "ar",
+      "ch"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "star",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "st"
+     ],
+     "tiles": [
+      "st",
+      "ar"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "dark",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar"
+     ],
+     "tiles": [
+      "d",
+      "ar",
+      "k"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "carve",
+     "kind": "real",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "emark"
+     ],
+     "tiles": [
+      "c",
+      "ar",
+      "ve"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "forge",
+     "kind": "real",
+     "pattern": "or",
+     "keys": [
+      "emark",
+      "or",
+      "soft_g"
+     ],
+     "tiles": [
+      "f",
+      "or",
+      "ge"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "storm",
+     "kind": "real",
+     "pattern": "or",
+     "keys": [
+      "or",
+      "st"
+     ],
+     "tiles": [
+      "st",
+      "or",
+      "m"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "horn",
+     "kind": "real",
+     "pattern": "or",
+     "keys": [
+      "or"
+     ],
+     "tiles": [
+      "h",
+      "or",
+      "n"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "torch",
+     "kind": "real",
+     "pattern": "or",
+     "keys": [
+      "ch",
+      "or"
+     ],
+     "tiles": [
+      "t",
+      "or",
+      "ch"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "scorn",
+     "kind": "real",
+     "pattern": "or",
+     "keys": [
+      "blend2",
+      "or"
+     ],
+     "tiles": [
+      "sc",
+      "or",
+      "n"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "thorn",
+     "kind": "real",
+     "pattern": "or",
+     "keys": [
+      "or",
+      "th"
+     ],
+     "tiles": [
+      "th",
+      "or",
+      "n"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "fork",
+     "kind": "real",
+     "pattern": "or",
+     "keys": [
+      "or"
+     ],
+     "tiles": [
+      "f",
+      "or",
+      "k"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "score",
+     "kind": "real",
+     "pattern": "ore",
+     "keys": [
+      "blend2",
+      "ore"
+     ],
+     "tiles": [
+      "sc",
+      "ore"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "shore",
+     "kind": "real",
+     "pattern": "ore",
+     "keys": [
+      "ore",
+      "sh"
+     ],
+     "tiles": [
+      "sh",
+      "ore"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "core",
+     "kind": "real",
+     "pattern": "ore",
+     "keys": [
+      "ore"
+     ],
+     "tiles": [
+      "c",
+      "ore"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "swore",
+     "kind": "real",
+     "pattern": "ore",
+     "keys": [
+      "blend2",
+      "ore"
+     ],
+     "tiles": [
+      "sw",
+      "ore"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "roar",
+     "kind": "real",
+     "pattern": "oar",
+     "keys": [
+      "oar"
+     ],
+     "tiles": [
+      "r",
+      "oar"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "board",
+     "kind": "real",
+     "pattern": "oar",
+     "keys": [
+      "oar"
+     ],
+     "tiles": [
+      "b",
+      "oar",
+      "d"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "soar",
+     "kind": "real",
+     "pattern": "oar",
+     "keys": [
+      "oar"
+     ],
+     "tiles": [
+      "s",
+      "oar"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "stern",
+     "kind": "real",
+     "pattern": "er",
+     "keys": [
+      "er",
+      "st"
+     ],
+     "tiles": [
+      "st",
+      "er",
+      "n"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "serve",
+     "kind": "real",
+     "cognate": true,
+     "pattern": "er",
+     "keys": [
+      "emark",
+      "er"
+     ],
+     "tiles": [
+      "s",
+      "er",
+      "ve"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "verse",
+     "kind": "real",
+     "cognate": true,
+     "pattern": "er",
+     "keys": [
+      "emark",
+      "er"
+     ],
+     "tiles": [
+      "v",
+      "er",
+      "se"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "herd",
+     "kind": "real",
+     "pattern": "er",
+     "keys": [
+      "er"
+     ],
+     "tiles": [
+      "h",
+      "er",
+      "d"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "swerve",
+     "kind": "real",
+     "pattern": "er",
+     "keys": [
+      "blend2",
+      "emark",
+      "er"
+     ],
+     "tiles": [
+      "sw",
+      "er",
+      "ve"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "first",
+     "kind": "real",
+     "pattern": "ir",
+     "keys": [
+      "ir",
+      "st"
+     ],
+     "tiles": [
+      "f",
+      "ir",
+      "st"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "birth",
+     "kind": "real",
+     "pattern": "ir",
+     "keys": [
+      "ir",
+      "th"
+     ],
+     "tiles": [
+      "b",
+      "ir",
+      "th"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "third",
+     "kind": "real",
+     "pattern": "ir",
+     "keys": [
+      "ir",
+      "th"
+     ],
+     "tiles": [
+      "th",
+      "ir",
+      "d"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "swirl",
+     "kind": "real",
+     "pattern": "ir",
+     "keys": [
+      "blend2",
+      "ir"
+     ],
+     "tiles": [
+      "sw",
+      "ir",
+      "l"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "stir",
+     "kind": "real",
+     "pattern": "ir",
+     "keys": [
+      "ir",
+      "st"
+     ],
+     "tiles": [
+      "st",
+      "ir"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "burn",
+     "kind": "real",
+     "pattern": "ur",
+     "keys": [
+      "ur"
+     ],
+     "tiles": [
+      "b",
+      "ur",
+      "n"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "burst",
+     "kind": "real",
+     "pattern": "ur",
+     "keys": [
+      "st",
+      "ur"
+     ],
+     "tiles": [
+      "b",
+      "ur",
+      "st"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "curve",
+     "kind": "real",
+     "cognate": true,
+     "pattern": "ur",
+     "keys": [
+      "emark",
+      "ur"
+     ],
+     "tiles": [
+      "c",
+      "ur",
+      "ve"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "churn",
+     "kind": "real",
+     "pattern": "ur",
+     "keys": [
+      "ch",
+      "ur"
+     ],
+     "tiles": [
+      "ch",
+      "ur",
+      "n"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "surge",
+     "kind": "real",
+     "pattern": "ur",
+     "keys": [
+      "emark",
+      "soft_g",
+      "ur"
+     ],
+     "tiles": [
+      "s",
+      "ur",
+      "ge"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "air",
+     "kind": "real",
+     "cognate": true,
+     "pattern": "air",
+     "keys": [
+      "air"
+     ],
+     "tiles": [
+      "air"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "chair",
+     "kind": "real",
+     "pattern": "air",
+     "keys": [
+      "air",
+      "ch"
+     ],
+     "tiles": [
+      "ch",
+      "air"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "stair",
+     "kind": "real",
+     "pattern": "air",
+     "keys": [
+      "air",
+      "st"
+     ],
+     "tiles": [
+      "st",
+      "air"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "flair",
+     "kind": "real",
+     "pattern": "air",
+     "keys": [
+      "air",
+      "blend2"
+     ],
+     "tiles": [
+      "fl",
+      "air"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "lair",
+     "kind": "real",
+     "pattern": "air",
+     "keys": [
+      "air"
+     ],
+     "tiles": [
+      "l",
+      "air"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "share",
+     "kind": "real",
+     "pattern": "are",
+     "keys": [
+      "are",
+      "sh"
+     ],
+     "tiles": [
+      "sh",
+      "are"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "scare",
+     "kind": "real",
+     "pattern": "are",
+     "keys": [
+      "are",
+      "blend2"
+     ],
+     "tiles": [
+      "sc",
+      "are"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "square",
+     "kind": "real",
+     "pattern": "are",
+     "keys": [
+      "are",
+      "blend3"
+     ],
+     "tiles": [
+      "squ",
+      "are"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "glare",
+     "kind": "real",
+     "pattern": "are",
+     "keys": [
+      "are",
+      "blend2"
+     ],
+     "tiles": [
+      "gl",
+      "are"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "flare",
+     "kind": "real",
+     "pattern": "are",
+     "keys": [
+      "are",
+      "blend2"
+     ],
+     "tiles": [
+      "fl",
+      "are"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "stare",
+     "kind": "real",
+     "pattern": "are",
+     "keys": [
+      "are",
+      "st"
+     ],
+     "tiles": [
+      "st",
+      "are"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "spare",
+     "kind": "real",
+     "pattern": "are",
+     "keys": [
+      "are",
+      "sp"
+     ],
+     "tiles": [
+      "sp",
+      "are"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "near",
+     "kind": "real",
+     "pattern": "ear",
+     "keys": [
+      "ear"
+     ],
+     "tiles": [
+      "n",
+      "ear"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "clear",
+     "kind": "real",
+     "pattern": "ear",
+     "keys": [
+      "cl",
+      "ear"
+     ],
+     "tiles": [
+      "cl",
+      "ear"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "spear",
+     "kind": "real",
+     "pattern": "ear",
+     "keys": [
+      "ear",
+      "sp"
+     ],
+     "tiles": [
+      "sp",
+      "ear"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "steer",
+     "kind": "real",
+     "pattern": "eer",
+     "keys": [
+      "eer",
+      "st"
+     ],
+     "tiles": [
+      "st",
+      "eer"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "cheer",
+     "kind": "real",
+     "pattern": "eer",
+     "keys": [
+      "ch",
+      "eer"
+     ],
+     "tiles": [
+      "ch",
+      "eer"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "swarm",
+     "kind": "real",
+     "pattern": "w_rule",
+     "keys": [
+      "blend2",
+      "w_rule"
+     ],
+     "tiles": [
+      "sw",
+      "ar",
+      "m"
+     ],
+     "targetTileIdx": 1
+    }
+   ],
+   "runes": [
+    {
+     "w": "plarth",
+     "kind": "rune",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "blend2",
+      "th"
+     ],
+     "tiles": [
+      "pl",
+      "ar",
+      "th"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "slarb",
+     "kind": "rune",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "blend2"
+     ],
+     "tiles": [
+      "sl",
+      "ar",
+      "b"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "drarp",
+     "kind": "rune",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "blend2"
+     ],
+     "tiles": [
+      "dr",
+      "ar",
+      "p"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "crart",
+     "kind": "rune",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "blend2"
+     ],
+     "tiles": [
+      "cr",
+      "ar",
+      "t"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "flark",
+     "kind": "rune",
+     "pattern": "ar",
+     "keys": [
+      "ar",
+      "blend2"
+     ],
+     "tiles": [
+      "fl",
+      "ar",
+      "k"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "blorsh",
+     "kind": "rune",
+     "pattern": "or",
+     "keys": [
+      "bl",
+      "or",
+      "sh"
+     ],
+     "tiles": [
+      "bl",
+      "or",
+      "sh"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "grorch",
+     "kind": "rune",
+     "pattern": "or",
+     "keys": [
+      "ch",
+      "gr",
+      "or"
+     ],
+     "tiles": [
+      "gr",
+      "or",
+      "ch"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "prorl",
+     "kind": "rune",
+     "pattern": "or",
+     "keys": [
+      "blend2",
+      "or"
+     ],
+     "tiles": [
+      "pr",
+      "or",
+      "l"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "plore",
+     "kind": "rune",
+     "pattern": "ore",
+     "keys": [
+      "blend2",
+      "ore"
+     ],
+     "tiles": [
+      "pl",
+      "ore"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "jore",
+     "kind": "rune",
+     "pattern": "ore",
+     "keys": [
+      "ore"
+     ],
+     "tiles": [
+      "j",
+      "ore"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "stoard",
+     "kind": "rune",
+     "pattern": "oar",
+     "keys": [
+      "oar",
+      "st"
+     ],
+     "tiles": [
+      "st",
+      "oar",
+      "d"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "sherb",
+     "kind": "rune",
+     "pattern": "er",
+     "keys": [
+      "er",
+      "sh"
+     ],
+     "tiles": [
+      "sh",
+      "er",
+      "b"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "plerk",
+     "kind": "rune",
+     "pattern": "er",
+     "keys": [
+      "blend2",
+      "er"
+     ],
+     "tiles": [
+      "pl",
+      "er",
+      "k"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "frerf",
+     "kind": "rune",
+     "pattern": "er",
+     "keys": [
+      "er",
+      "fr"
+     ],
+     "tiles": [
+      "fr",
+      "er",
+      "f"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "smirb",
+     "kind": "rune",
+     "pattern": "ir",
+     "keys": [
+      "blend2",
+      "ir"
+     ],
+     "tiles": [
+      "sm",
+      "ir",
+      "b"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "flirb",
+     "kind": "rune",
+     "pattern": "ir",
+     "keys": [
+      "fl",
+      "ir"
+     ],
+     "tiles": [
+      "fl",
+      "ir",
+      "b"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "blurp",
+     "kind": "rune",
+     "pattern": "ur",
+     "keys": [
+      "bl",
+      "ur"
+     ],
+     "tiles": [
+      "bl",
+      "ur",
+      "p"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "drurt",
+     "kind": "rune",
+     "pattern": "ur",
+     "keys": [
+      "blend2",
+      "ur"
+     ],
+     "tiles": [
+      "dr",
+      "ur",
+      "t"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "pairf",
+     "kind": "rune",
+     "pattern": "air",
+     "keys": [
+      "air"
+     ],
+     "tiles": [
+      "p",
+      "air",
+      "f"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "glairl",
+     "kind": "rune",
+     "pattern": "air",
+     "keys": [
+      "air",
+      "blend2"
+     ],
+     "tiles": [
+      "gl",
+      "air",
+      "l"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "slare",
+     "kind": "rune",
+     "pattern": "are",
+     "keys": [
+      "are",
+      "blend2"
+     ],
+     "tiles": [
+      "sl",
+      "are"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "plare",
+     "kind": "rune",
+     "pattern": "are",
+     "keys": [
+      "are",
+      "blend2"
+     ],
+     "tiles": [
+      "pl",
+      "are"
+     ],
+     "targetTileIdx": 1
+    }
+   ],
+   "swapSets": [
+    {
+     "type": "sh/ch",
+     "w": "charge",
+     "options": [
+      "sharge",
+      "churge"
+     ]
+    },
+    {
+     "type": "sh/ch",
+     "w": "march",
+     "options": [
+      "marsh",
+      "murch"
+     ]
+    },
+    {
+     "type": "sh/ch",
+     "w": "harsh",
+     "options": [
+      "harch",
+      "heersh"
+     ]
+    },
+    {
+     "type": "sh/ch",
+     "w": "sharp",
+     "options": [
+      "charp",
+      "shurp"
+     ]
+    },
+    {
+     "type": "sh/ch",
+     "w": "chart",
+     "options": [
+      "shart",
+      "churt"
+     ]
+    },
+    {
+     "type": "sh/ch",
+     "w": "shore",
+     "options": [
+      "chore",
+      "shire"
+     ]
+    },
+    {
+     "type": "b/v",
+     "w": "board",
+     "options": [
+      "voard",
+      "burd"
+     ]
+    },
+    {
+     "type": "b/v",
+     "w": "verse",
+     "options": [
+      "berse",
+      "varse"
+     ]
+    },
+    {
+     "type": "b/v",
+     "w": "birth",
+     "options": [
+      "virth",
+      "barth"
+     ]
+    },
+    {
+     "type": "b/v",
+     "w": "burn",
+     "options": [
+      "vurn",
+      "barn"
+     ]
+    },
+    {
+     "type": "sh/ch",
+     "w": "chair",
+     "options": [
+      "shair",
+      "chur"
+     ]
+    },
+    {
+     "type": "sh/ch",
+     "w": "share",
+     "options": [
+      "chare",
+      "shore"
+     ]
+    },
+    {
+     "type": "sh/ch",
+     "w": "cheer",
+     "options": [
+      "sheer",
+      "char"
+     ]
+    }
+   ]
+  },
+  {
    "id": "w5-boss",
    "world": 5,
    "name": "Titan Forge (boss)",

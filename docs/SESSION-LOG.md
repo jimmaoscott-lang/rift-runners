@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026: Test 126 (S-272 passed) and the W5-L5 Titan Forge brief (Opus)
+
+Studio 3540788, read only. S-272 equals studio-code exactly; lint and build pass; the Anchor badge shows whole above the Anchor at both sizes (Test 126). W5-L5 brief written (docs/BRIEF-W5-L5.md), the World 5 boss: spiral map with the rift in the forge (coverage 1.06), Plasma Cannon as a blast (as fire the robot never built it), Fire Elemental, the Ashfall Titan with Eruption, every World 5 creature in the waves, draft health 0.11 / 0.19 / 0.19 / 0.19, plan A 8 of 8 on Expert with a 95% reader, rule 3 passes (Plasma 5 under), Golem trap 0 of 8 on Hard and Expert. Reading: locks by sound, pool from W5-L1 to L4 written into docs/word-plan.json (0 flags), 40 orders, scout reports, Intel and the Seal (0 flags, one new clip). Art list Level 5 with the style lock inside the map request. Tools in tools/power-plan/step9w5l5/. Next: Mr. Scott answers two questions and banks the map; Opus traces it (stage 1b).
+
+---
+
 ## December 17, 2026: Test 125, W5-L4 World batch passes; S-272 written (Sonnet)
 
 Studio ad7dbb9, read only. S-268, S-270, S-271 pass (details in docs/STUDIO-TESTS.md, Test 125). One rank 2 problem: the Rift Locks bar covers the Anchor count on Charger Ridge. S-272 prewritten and tested. Mr. Scott will do the Charger Ridge listening check later. Next: he runs S-272, then listens and plays W5-L4; Opus checks S-272 and writes the W5-L5 brief.

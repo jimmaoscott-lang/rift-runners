@@ -353,6 +353,80 @@ Make a game sprite of an Ember Hound creature for a teen fantasy tower defense g
 
 ---
 
+## Level 5: Titan Forge (World 5 boss level)
+
+Reading lesson: every r sound together (the boss review). The first spiral map: the rift opens in the great forge in the middle of the caldera, and one road winds out around the forge one and a quarter times, then runs to the Rift Anchor on a ledge at the upper west edge. New tower: Plasma Cannon. New creatures: the Ashfall Titan (boss) and the Fire Elemental. Brief: `docs/BRIEF-W5-L5.md` (sections 1, 3, 4 and 10).
+
+**Order (map first):** the map (W5-L5-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites can be banked any time before the World sitting. The style lock is already inside the map request below: paste the request as it is.
+
+### [ ] W5-L5-A. Map: Titan Forge
+
+- **Where used:** the battlefield of W5-L5. Claude traces the road, the forge and the tower ground on it (stage 1b), so the road must follow the layout below and the sketch `docs/W5-L5-map-sketch.png`.
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The great forge** in the middle: a huge anvil of black iron and basalt on a rock dais, with a pool of white-hot molten metal, between x 0.455 and 0.565 and y 0.40 and 0.485. No road crosses it.
+  - **The rift** at (0.51, 0.51), a purple swirl opening in the front of the forge, just below it.
+  - **The road** starts in the rift and winds out clockwise in a square spiral with cut corners: east to (0.58, 0.51), south to (0.58, 0.64), west to (0.44, 0.64), north to (0.44, 0.38), east to (0.66, 0.38), south to (0.66, 0.78), west to (0.36, 0.78), north to (0.36, 0.21), west along the top to (0.09, 0.21), then south to the Rift Anchor at (0.09, 0.33). Every corner is cut short, so the road turns in two small bends.
+  - **The Rift Anchor** at (0.09, 0.33): a beacon fire in an iron basket on a stone cairn on a basalt ledge (the same beacon as Charger Ridge).
+- **Must show:** the floor of a volcano caldera: cracked black basalt plates with glowing orange seams, ash drifts, a few lava pools well away from the road (the east third of the map, x above 0.72, and the south-west below the top run), obsidian outcrops, a few ash-coated dead trees, thin smoke, molten light from the forge. Open rough ground between the laps of the road for towers, with no painted pads.
+- **Different from:** The Furnace Core (World 2: a factory with machines) and the other World 5 maps: this one is one road winding out of a giant forge, the Titan's own forge.
+- **Keep clear of:** road, rift or beacon in the bottom-left corner (33% wide by 18% high; the Rift Locks bar sits there).
+- **Spec:** `src/assets/images/map_w5_l5_titan_forge_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** the road starts inside the rift by the forge and winds out clockwise around it one and a quarter times; the laps never touch; the road ends at the beacon on the west ledge; nothing crosses the forge; the bottom-left corner has no road; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Titan Forge in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Charger Ridge map (src/assets/images/map_w5_l4_charger_ridge_1797475931697.jpg). The place is the floor of a volcano caldera seen from above: cracked black basalt plates with glowing orange seams, gray ash drifts, a few lava pools far from the road, obsidian outcrops, a few ash-coated dead trees and thin smoke. In the middle stands the great forge of a giant: a huge anvil of black iron and basalt on a rock dais beside a pool of white-hot molten metal, between 0.455 and 0.565 of the width and between 0.40 and 0.485 of the height. Positions are fractions of the picture's width and height, from the top left. A purple swirling rift opens at (0.51, 0.51), at the front of the forge. The road is pale ash-gray stone with a thin darker edge, the same width as Charger Ridge's road. It starts in the rift and winds out clockwise around the forge in a square spiral with every corner cut short: east to (0.58, 0.51), south to (0.58, 0.64), west to (0.44, 0.64), north to (0.44, 0.38), east to (0.66, 0.38), south to (0.66, 0.78), west to (0.36, 0.78), north to (0.36, 0.21), west to (0.09, 0.21), then south to the beacon at (0.09, 0.33). The laps of the road never touch each other, and no road crosses the forge. At (0.09, 0.33), on a basalt ledge, stands a beacon fire: a tall bright flame in an iron basket on a stone cairn. Lava pools only in the east third of the map (right of 0.72 of the width) and below the top run of road in the south-west, never on the road. Everything else is open rough ground with no tower pads. Keep the bottom-left corner (33% of the width, 18% of the height) free of road, rift and beacon. No text, no creatures, no towers.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with a volcano instead of a beach. A detailed hand-inked illustration with real texture everywhere: cracked basalt plates, ash drifts and falling ash flakes, glowing orange seams in the rock cracks, crusted lava edges, scattered pebbles and obsidian shards across the whole map. Natural, slightly muted colors except the glowing lava. Every shape is irregular and organic: rocks, pools and ledges have rough natural edges and are never neat geometric shapes (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. Not a factory or forge: no machines, pipes or buildings except the ones named. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w5_l5_titan_forge_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W5-L5-B. Plasma Cannon (tower sprite)
+
+- **Where used:** the new tower (code id `plasma`, cost 190, long range, a big fire blast with a wide splash). Tower bar, Loadout, Level Report, Intel and the map.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a heavy short cannon with a glowing white-orange plasma chamber in rings of dark iron, the muzzle glowing.
+- **Different from:** the Ember Cannon (a small fire cannon), the Rocket Launcher (rocket tubes) and the Cryo Cannon (pale blue): this one is big and heavy, with a white-hot glowing chamber.
+- **Spec:** `src/assets/images/sprite_plasma_cannon_<number>.jpg`. 512 x 512, white `#FFFFFF` background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a heavy cannon with a glowing chamber; clearly not the Ember Cannon.
+- **Art request:**
+
+```
+Make a game sprite of a Plasma Cannon tower for a teen fantasy tower defense game, in the same style as the Cryo Cannon sprite (src/assets/images/sprite_cryo_cannon_1797305271622.jpg). A wooden barrel base with iron bands and one small purple gem, and on top a heavy short cannon of dark iron with a glowing white-orange plasma chamber held in thick iron rings, the muzzle glowing hot. Serious fantasy style, not cute. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_plasma_cannon_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W5-L5-C. The Ashfall Titan (boss sprite)
+
+- **Where used:** the World 5 boss (code id `ashtitan`, health 4,600 before the level's health number, armored, drawn 1.6 times a normal creature). It walks slowly up the road in the Final Wave.
+- **Must show:** a giant made of black basalt and cooled lava plates, broad shoulders, glowing orange cracks all over, a smoldering ash cloud rising off its back, a huge stone hammer or a forge-anvil fist, purple rift glow in the eyes and the chest crack. Walking, facing right. As impressive as the Frostfang Wyrm and the Leviathan.
+- **Different from:** the Stone Golem (our small tower) and the Obsidian Knight (a knight in black glass armor): this one is a towering stone and lava giant.
+- **Spec:** `src/assets/images/sprite_ash_titan_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 90% of the square.
+- **Check it:** at 64 pixels it reads as a huge lava giant, clearly a boss; menacing, not cute.
+- **Art request:**
+
+```
+Make a game sprite of the Ashfall Titan, the boss of the volcano world in a teen fantasy tower defense game, in the same style as the Leviathan sprite (src/assets/images/sprite_leviathan_boss_1797142791869.jpg). A towering giant built of black basalt and cooled lava plates, with broad shoulders, glowing orange cracks all over its body, a cloud of smoldering ash rising off its back, one fist like a forge anvil, and purple glowing eyes and a purple glow in a crack in its chest. Walking, facing right. Huge, heavy and menacing, an epic boss. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_ash_titan_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W5-L5-D. Fire Elemental (creature sprite)
+
+- **Where used:** the new creature (code id `fireelemental`, health 260, fireproof, frost hurts it twice as much). It also bursts out beside the Titan when the Titan is hurt.
+- **Must show:** a walking shape made of living flame around a dark core of glowing coal, flame arms, bright yellow-orange in the middle and red at the edges, purple glow in the eyes. A beast shape on two legs, facing right.
+- **Different from:** the Ember Hound (a running ash hound) and the Ash Imp (a small gray flier): this one is made of flame itself.
+- **Spec:** `src/assets/images/sprite_fire_elemental_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a walking creature made of fire; menacing, not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Fire Elemental creature for a teen fantasy tower defense game, in the same style as the Ember Hound sprite (src/assets/images/sprite_ember_hound_1797513833295.jpg). A creature made of living flame walking on two legs around a dark core of glowing coal, with flame arms, bright yellow-orange in the middle and deep red at the edges, and purple glowing eyes. Facing right. Fierce, not cute. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_fire_elemental_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- The Plasma Cannon's shot: a white-orange ball with a short trail that bursts in a wide orange ring.
+- The Titan's Eruption: a ground slam (a short shake of the Titan and a ring of sparks), then two Fire Elementals climb out beside it.
+- The Fire Elemental: a faint flicker; a "NO HARM" puff when fire hits it (the same puff fireproof creatures already use).
+
+---
+
 ## Later World 5 levels (added at each level's brief)
 
 From the locked Power Plan (`docs/POWER-PLAN.md`, `docs/ARSENAL.md`). Names may change in the briefs.
@@ -362,4 +436,4 @@ From the locked Power Plan (`docs/POWER-PLAN.md`, `docs/ARSENAL.md`). Names may 
 | W5-L2 Lava Steps | Rocket Launcher | Lava Drake, Spark Mite |
 | W5-L3 Obsidian Hall | Prism Tower | Obsidian Knight, Smoke Shade |
 | W5-L4 Charger Ridge | Shock Trap | Rock Charger, Ember Hound |
-| W5 boss Titan Forge | Plasma Cannon | The Ashfall Titan, Fire Elemental |
+| W5-L5 Titan Forge (boss) | Plasma Cannon | The Ashfall Titan, Fire Elemental (written above, Dec 17) |

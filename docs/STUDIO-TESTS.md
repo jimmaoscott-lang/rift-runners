@@ -4,6 +4,17 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 126: S-272 checked (Studio 3540788, December 17)
+
+- **Code:** CanvasBattleEngine.ts equals the S-272 edit applied to ad7dbb9 exactly (one line moves the badge on w5-l4 only). SESSION-LOG entry added by AI Studio.
+- **Lint and build** pass.
+- **Screens:** Charger Ridge at 1093 x 614 and 1366 x 768: the whole "Rift Anchor 20/20" badge shows above the Anchor, clear of the Rift Locks bar. Other levels unchanged (the edit only touches w5-l4).
+- **Not tested:** audio, the real mic, the speech worker (blocked from Claude's computer).
+
+**Problems:** none. Rank 2 from Test 125 closed.
+
+---
+
 ## Test 125: S-268, S-270 and S-271 checked (Studio ad7dbb9, December 17)
 
 - **Code:** equals the edit files applied to 8f155db, except the look lines S-268 asked AI Studio for (dust trail, shadow, bob, draw size, Ember Hound picture). No fight number changed.

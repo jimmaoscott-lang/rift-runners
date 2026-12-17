@@ -959,6 +959,12 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Spanish:** both vowels exist in Spanish; the American r is the hard part, so a clear vowel before a tapped r gets the S-128 two-sound tap check with the voice fit on. Voice fit pair chair and cheer. Swap sets from the word plan.
 - **Cards:** "the rock beast" (Rock Charger), "the hound" (Ember Hound), "the shock trap", "the flare" for the Rift Anchor (a beacon fire; beacon has two syllables), "the west ridge" and "the east ridge". No card says "guard" (gu fails the check). Orders and scout reports: `docs/W5-L4-ORDERS.md` (0 flags).
 
+## 26. W5-L5 Titan Forge, the World 5 boss (decided December 17, 2026, Claude; brief `docs/BRIEF-W5-L5.md`)
+
+- **Locks by sound, four:** ar; or (or, ore, oar); er (er, ir, ur); air (air, are). Each lock counts every spelling of its sound, as World 4's ea lock counts both ea sounds. It needs a per-level lock list in the code (the global lockKeyFor rule would change Lava Steps, Obsidian Hall and Charger Ridge). ear, eer and the w rule are review with no lock.
+- **Pool:** 60 real words, 22 runes, rune share 0.30, 13 swap sets, 0 flags (`docs/word-plan.json`). Every word and rune is taken from W5-L1 to W5-L4 with its tiles, tap choices, speech rule and clip, so nothing new is recorded for the pool. No new rule card.
+- **Cards:** "the forge lord" (the Ashfall Titan), "the blaze" (Fire Elemental), "the sun torch" (Plasma Cannon), "the flare" (Rift Anchor). No "fire", "gun", "lava" or "golem" (two syllables). 40 orders, scout reports for Waves 2 to 7 (two Wave 7 texts), Intel and the Seal "The Forge Went Dark" in `docs/W5-L5-ORDERS-AND-SEAL.md`, 0 flags; one new clip, heart.
+
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 
 - **Shape.** Every level has an opening (two beats; W1-L1 three), a victory (two beats) and a defeat (one beat). One speaker, the Rift Warden (Leda). Each beat is one voice line of about 25 to 50 words with two captions that follow the voice, and one Spanish line per caption. The words are 3rd to 4th grade level, plain, and written for a teenage recruit (no baby talk, no reading-deficit wording).

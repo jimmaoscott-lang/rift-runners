@@ -352,6 +352,8 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 
 ### W5-BOSS Titan Forge (boss)
 
+**Replaced Dec 17 (W5-L5 brief):** the pool below is the old plan. The level's pool is now in `docs/word-plan.json` (w5-l5): locks by sound (ar; or, ore, oar; er, ir, ur; air, are), 60 words and 22 runes taken from W5-L1 to W5-L4. See `docs/BRIEF-W5-L5.md` section 9 and DESIGN.md section 26.
+
 - **Map:** Stand-in: Crucible Bastion (w2-l4)
 - **Locks:** ar, or, er, air
 - **Rune share 0.30.** At least 49 reads: needs 49 real words and 21 runes. Pool: 61 real words, 23 runes.
