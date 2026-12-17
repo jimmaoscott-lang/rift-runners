@@ -405,7 +405,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L2 stage 2 (Dec 15, Sonnet): code prewritten and tested on the traced map (S-246 to S-251); Fixes batch waits for the stage 6 test
   - [x] W5-L2 stage 3: Mr. Scott ran S-246 to S-251 and S-247B; Claude checked (Dec 16, Test 116)
   - [ ] W5-L2 stage 4: Mr. Scott listens (Changed only, Copy my list) and checks the er, ir, ur learning cards (list in Dec 16: grirn wrong, S-259; learning cards not reported)
-  - [ ] W5-L2 stage 7: S-252 (scout card button) plus re-records (S-259: grirn, war)
+  - [x] W5-L2 stage 7: S-252 (scout card button) plus re-records (S-259: grirn, war); in and tested, Test 121 (Dec 17); Mr. Scott still listens to the two clips
   - [ ] W5-L2 stage 8: Mr. Scott plays Normal and Expert, 10 words on the mic (play passed Dec 16; mic words to do at home)
 - [x] W5-L3 brief (stage 1, Opus, Dec 16): docs/BRIEF-W5-L3.md, orders and scout reports (docs/W5-L3-ORDERS.md), art list Level 3, DESIGN.md 24
   - [x] Mr. Scott answered the three W5-L3 questions (Dec 16): two roads into one; rename to Smoke Shade; camo on Normal
@@ -417,7 +417,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L3 stage 5 (Build B): S-255, S-256, S-257, sync after S-257 (Dec 16)
   - [ ] W5-L3 stage 6 to 9: Claude tests (done, Test 118), fixes, Mr. Scott plays, close
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
-- [ ] Test 120: 6th weapon cut off on the bottom bar. S-260 ready; Mr. Scott runs it and syncs with S-259 and S-252; Claude checks all three
+- [x] Test 120: 6th weapon cut off on the bottom bar. S-260 in and tested with S-259 and S-252 (Test 121, Studio 409fc2f, Dec 17)
 - [x] Test 119: Mountain Golem rebuild time and Firestorm burn stay as they are (Mr. Scott, Dec 16). Do not re-flag
   - [x] W5-L2 sprites banked (W5-L2-B to D) (Dec 15, Studio ddc9d71; checked on the map)
   - [x] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (done on Studio 8364dbc, 135 to 200 KB each)

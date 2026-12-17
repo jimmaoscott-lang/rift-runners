@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026: Test 121, the three fixes checked
+
+Mr. Scott asked for a catch-up after work on Dec 16. Studio read at 409fc2f, read only. S-259, S-252 and S-260 are all in the one sync. Lint and build pass; only grirn and war moved in the manifest; new script tools/studio-tests/s252_260_check.py 18 of 18 (bar at five widths, Spanish off and on; Got it button at both sizes). No problems found. Listening page: checked list reset in place from the 0bbd5ef manifest so only grirn and war show under Changed only (the page's sections were not rebuilt). W5-L2 and W5-L3 are not closed: they wait on his ear for the two clips, 10 mic words each, and his go. Not checked: sound of the two clips; the speech worker is unreachable from here.
+
+---
+
 ## December 16, 2026: weapon bar overlap, S-260 (Sonnet)
 
 Studio read at 0bbd5ef; Studio repo only read. Mr. Scott ran S-259 and S-252 but the Studio on GitHub does not have them yet (not synced). His screenshot shows the 6th weapon cut off beside Loadout. Reproduced (Test 120), wrote S-260. He syncs once after S-260.

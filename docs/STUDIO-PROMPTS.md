@@ -197,7 +197,7 @@ Studio equals studio-code/S-257; s257.test.mts with CLIPS=1; w5l3_play.py all ch
 
 ## S-260: Fit all six weapons on the bottom bar
 
-Status: ready
+Status: tested (Test 121, Studio 409fc2f)
 Prewritten code: no (look only; Claude tried these class changes on a scratch copy of Studio 0bbd5ef)
 Goes with: Test 120. Run after S-259 and S-252, then sync once.
 
@@ -233,7 +233,7 @@ At 1920, 1536, 1440, 1366 and 1093 wide, long kill totals, Spanish on and off: b
 
 ## S-259: Re-record grirn and war (Fixes batch)
 
-Status: ready
+Status: built (Studio 409fc2f, Test 121: only grirn and war moved); Mr. Scott still listens to the two
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's listening list, Dec 16 (Lava Steps and Obsidian Hall, stage 4). Run it, then S-252, then sync once.
 
@@ -302,7 +302,7 @@ Studio equals studio-code/S-258; s258_play.py 7 of 7.
 
 ## S-252: Keep the scout card's Got it button on screen
 
-Status: ready
+Status: tested (Test 121, Studio 409fc2f)
 Goes with: Test 116 problem 1. Run it any time; it can wait for the re-records.
 
 PASTE INTO AI STUDIO:

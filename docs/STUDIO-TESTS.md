@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 121: S-259, S-252 and S-260 checked (Studio 409fc2f, December 16 sync, checked December 17)
+
+One sync, five files: `src/App.tsx`, `src/components/ScoutReportCard.tsx`, the word sprite and its manifest, the Studio session log.
+
+**Passed**
+- Lint and build.
+- S-259: exactly two manifest entries moved, grirn (0.62 s to 0.90 s) and war (0.69 s to 0.91 s), both appended at the end of the sprite. No clip added or removed. `check:audio` does not report either one (it still lists 204 older clips, as before).
+- S-260: all six weapon cards sit inside the bar with no sideways scroll at 1920, 1536, 1440, 1366 and 1093 wide, with six-digit kill totals, Spanish names off and on (10 of 10).
+- S-252: after a missed scout question the Got it button is inside the card and the window and can be tapped, at 1366 x 768 and 1093 x 614 with Spanish captions on. It closes the card. Console clean.
+- Script: `tools/studio-tests/s252_260_check.py PORT` (18 of 18).
+
+**No problems found.** No rank 1 or 2 open.
+
+**Not checked here:** how grirn and war sound (Mr. Scott's ear; the listening page now shows only those two under Changed only). The speech worker can not be reached from Claude's computer.
+
+---
+
 ## Test 120: weapon bar cuts off the 6th card (Studio 0bbd5ef, December 16, 2026)
 
 From Mr. Scott's Obsidian Hall screenshot. Reproduced in headless Chrome with long kill totals.
