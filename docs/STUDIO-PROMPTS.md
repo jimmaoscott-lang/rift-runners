@@ -31,7 +31,7 @@ Mr. Scott's decision (Dec 17): only two scans, the baseline (three parts in Worl
 
 ## S-264: Only two Rift Scans
 
-Status: ready
+Status: tested (Studio c44eb54, Test 123)
 Prewritten code: yes (studio-code/S-264)
 Goes with: Mr. Scott's Dec 17 decision (two scans only). Run first.
 
@@ -61,7 +61,7 @@ riftScan.ts equals the S-264 edits; s264.test.mts 8 of 8.
 
 ## S-265: Rift Seal record keeps the cold read
 
-Status: ready
+Status: tested (Studio c44eb54, Test 123)
 Prewritten code: yes (studio-code/S-265)
 Goes with: run after S-264. Sync after this one.
 

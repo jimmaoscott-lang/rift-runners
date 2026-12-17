@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026 (evening): Test 123, S-264 and S-265 (Opus)
+
+Studio c44eb54: the three files equal the edits; lint, build, s264 8 of 8, s265 7 of 7, Sheet script 25 of 25, browser s261.py 74 of 74 at both sizes. Rift Scan work finished. Studio repo only read.
+
+---
+
 ## December 17, 2026 (later): Test 122, two scans only, S-264 and S-265 (Opus)
 
 Mr. Scott ran and synced S-261 to S-263 (Studio e9dde1c). Test 122 passed: files equal studio-code exactly, five clips appended, lint and build, 79 of 79 unit, 74 of 74 browser at both sizes. He then decided: only two scans (the World 1 baseline in parts and one end scan, the same test, compared), fluency in between from the Rift Seals. S-264 (studio-code/S-264: no boss level brings a scan; the teacher gives the end scan until the final boss exists; 8 of 8) and S-265 (studio-code/S-265: the Seal record keeps the cold first read, plus reads, best re-read, missed words, first read of that passage; 7 of 7; Sheet script 25 of 25) prewritten on e9dde1c; each alone lints and builds. RIFT-SCAN.md, TEACHER-REPORT.md, DESIGN.md section 21 and AI-STUDIO.md updated. An interrupted command changed only a scratch copy; studio-code/S-261 is as run.

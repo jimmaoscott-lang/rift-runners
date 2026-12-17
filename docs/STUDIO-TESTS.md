@@ -4,6 +4,16 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 123: S-264 and S-265 checked (Studio c44eb54, December 17)
+
+- **Code:** riftScan.ts, teacherReport.ts and RiftSealScreen.tsx equal the S-264 and S-265 edits applied to e9dde1c exactly. BUILD.md decisions updated with both (two scans only; the Seal record).
+- **Lint and build** pass. **s264** 8 of 8, **s265** 7 of 7, **s261** 78 of 79 (the one miss is the planned change: no re-scan after W2-L5). Sheet script with a record made by the synced code: 25 of 25 (Seal column shows the cold first read).
+- **Browser** (tools/studio-tests/s261.py, now checking no scan after the World 2 boss): 74 of 74 at 1366 x 768 and at 1093 x 614.
+
+**Problems:** none. **Mr. Scott checks by hand when convenient:** read a Rift Seal aloud twice on the mic; the teacher report should show the first read's numbers.
+
+---
+
 ## Test 122: S-261, S-262 and S-263 checked (Studio e9dde1c, December 17)
 
 Mr. Scott ran all three and synced once. Claude (Opus) checked the sync on a clean copy; Studio repo only read.
