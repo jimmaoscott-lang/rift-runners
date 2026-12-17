@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026: Ember Hound made, S-268 updated (Sonnet)
+
+Mr. Scott made the Ember Hound picture; it is not on GitHub yet (Studio still 0ae08ce). S-268 now tells AI Studio to use that picture in place of the tinted Rime Hound. Claude checks the picture after the next sync.
+
+---
+
 ## December 17, 2026: repo check, S-266 handed to Mr. Scott (Sonnet)
 
 Studio on GitHub is still 0ae08ce (art only), so nothing new to test. Charger Ridge Words batch (S-266, S-267) is next. STATUS "Do next" updated.
