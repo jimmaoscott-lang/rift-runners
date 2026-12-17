@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026: Test 125, W5-L4 World batch passes; S-272 written (Sonnet)
+
+Studio ad7dbb9, read only. S-268, S-270, S-271 pass (details in docs/STUDIO-TESTS.md, Test 125). One rank 2 problem: the Rift Locks bar covers the Anchor count on Charger Ridge. S-272 prewritten and tested. Mr. Scott will do the Charger Ridge listening check later. Next: he runs S-272, then listens and plays W5-L4; Opus checks S-272 and writes the W5-L5 brief.
+
+---
+
 ## December 17, 2026: Test 124, S-266 and S-267 passed, S-269 folded into S-268 (Sonnet)
 
 Studio 8f155db, read only. Words batch passes. Listening page rebuilt (147 under Changed only: 145 Charger Ridge sounds plus grirn and war; new order and scout words section). Learning card page rebuilt (47 rule lines; its test ALL PASS). Found S-268 already contains S-269, so the World batch is now S-268, S-270, S-271 (dry run passes). W5-L4 clip spellings added to docs/word-ipa.json. Next: Mr. Scott listens, then runs the World batch.

@@ -23,6 +23,36 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-272: Show the Anchor count on Charger Ridge
+
+Status: ready
+Prewritten code: yes (studio-code/S-272)
+Goes with: Test 125, problem 1. Run by itself. Sync now.
+
+Why: The Rift Locks bar covers the "Rift Anchor 20/20" badge on Charger Ridge, so students can not see how much health is left.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-272: show the Anchor count on Charger Ridge. Do only this task. S-271 must already be built.
+
+This is prewritten code: copy studio-code/S-272 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has one FIND and REPLACE block; the FIND appears once. Do not retype, reorder or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use the .edits.txt file with the same name.
+Leave alone: every other file, every number, the Rift Locks bar, speech, words and save data.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-272: Anchor count above the Anchor on Charger Ridge (studio-code/S-272)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On Charger Ridge the whole "Rift Anchor 20/20" badge shows above the Anchor.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-272; screenshot at 1093 x 614 and 1366 x 768.
+
+---
+
 ## W5-L4 Charger Ridge: the three batches (stage 2, Dec 17)
 
 1. **Words:** S-266 (code), then S-267 (clips, needs voice credits). Sync after S-267. Then the listening page (stage 4).
@@ -107,7 +137,7 @@ Manifests hold the 143 words, 2 sound tiles and 4 rule ids, no older clip moved;
 
 ## S-268: Rock Charger, Ember Hound, the charge and the Shock Trap
 
-Status: ready
+Status: tested (Studio ad7dbb9, Test 125)
 Prewritten code: yes (studio-code/S-268)
 Goes with: W5-L4 stage 5 (Build B, World). Run next. It includes the Shock Trap (the old S-269).
 
@@ -141,7 +171,7 @@ Studio equals studio-code/S-268 apart from look lines; Lab chargecheck (charge a
 
 ## S-270: Charger Ridge map, waves and health
 
-Status: ready
+Status: tested (Studio ad7dbb9, Test 125)
 Prewritten code: yes (studio-code/S-270)
 Goes with: Run after S-268.
 
@@ -173,7 +203,7 @@ Studio equals studio-code/S-270; w5l4_play.py map and wave checks.
 
 ## S-271: Charger Ridge battle orders and scout reports
 
-Status: ready
+Status: tested (Studio ad7dbb9, Test 125)
 Prewritten code: yes (studio-code/S-271)
 Goes with: Run after S-270. Sync now.
 

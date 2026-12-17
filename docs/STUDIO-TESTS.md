@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 125: S-268, S-270 and S-271 checked (Studio ad7dbb9, December 17)
+
+- **Code:** equals the edit files applied to 8f155db, except the look lines S-268 asked AI Studio for (dust trail, shadow, bob, draw size, Ember Hound picture). No fight number changed.
+- **Lint and build** pass. **s271** 5 of 5 with CLIPS=1. **w5l4_play** 24 of 24 at 1366 x 768 and 1093 x 614.
+- **Lab on the synced level:** best plan wins Easy, Normal and Hard 8 of 8; Expert with a 95% reader 34 of 36 over five seed sets (stage 2 said 8 of 8, Anchor 18; the report seeds now give 7 of 8, Anchor 16). Careless plan wins Easy, loses Normal and Hard. Random Easy 31 of 40.
+- **One tower check (rule 3), Hard 0.12:** passes. Control 42; lowest without one tower is 37 (Rocket); the best plan stays at 100% without any one tower. Test Plans prints "required tower" for Tesla and Rail on Hard; the robot check disagrees, so no change.
+- **Not tested:** audio, the real mic, the speech worker (blocked from Claude's computer), the robot voice test.
+
+**Problems:**
+1. **Rank 2, sure:** on Charger Ridge the Rift Locks bar covers the "Rift Anchor 20/20" badge. Hidden at 1093 x 614, half hidden at 1366 x 768. It is the only place the Anchor count shows. The other World 5 levels are clear. Fix: S-272 (tested).
+
+---
+
 ## Test 124: S-266 and S-267 checked (Studio 8f155db, December 17)
 
 - **Code:** all ten files equal the S-266 edits applied to 0ae08ce exactly. BUILD.md has the decision line.

@@ -98,7 +98,7 @@ Updated December 16, 2026 (W5-L3 stage 2).
 | W5-L1 Cinder Gate | Closed (Dec 15, Test 115, Studio a10568b). Mr. Scott's play check found nothing wrong |
 | W5-L2 Lava Steps | **Closed Dec 17.** Built and checked (Tests 116 and 121), play passed (Dec 16), golden set saved on Studio 409fc2f |
 | W5-L3 Obsidian Hall | **Closed Dec 17.** Built and checked (Tests 118 and 121). Health 0.12, 0.22, 0.25, 0.27. Golden set saved on Studio 409fc2f |
-| W5-L4 Charger Ridge | **Stage 2 done Dec 17** (prompts S-266 to S-271 ready). Next: stage 3, Mr. Scott runs S-266 and S-267 |
+| W5-L4 Charger Ridge | **Stage 6 done Dec 17** (Test 125). Next: S-272, then listening (stage 4) and play (stage 8) |
 
 ## Proposed order from here
 
