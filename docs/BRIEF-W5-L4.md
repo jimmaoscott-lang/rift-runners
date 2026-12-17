@@ -1,6 +1,6 @@
 # Level brief: W5-L4 Charger Ridge (World 5, level 4)
 
-Started December 17, 2026 (Claude, Opus). Stage 1 of `docs/LEVEL-WORKFLOW.md`. Studio checked at 409fc2f (Obsidian Hall closed). **This brief is half done:** the reading part, the tower, the creatures and the map idea are written; the map sketch and its score, waves, health, smart plans, battle orders, scout reports and the art list come in the next Opus session. Tools: `tools/power-plan/step9w5l4/`.
+Started December 17, 2026 (Claude, Opus). Stage 1 of `docs/LEVEL-WORKFLOW.md`. Studio checked at 409fc2f (Obsidian Hall closed). **This brief is half done:** the reading part, the tower, the creatures and the map sketch are written, and Mr. Scott approved them (section 7). Waves, health, smart plans, battle orders, scout reports and the art list come in the next Opus session (section 8). Tools: `tools/power-plan/step9w5l4/`.
 
 ## Where the level stands
 
@@ -10,7 +10,7 @@ Started December 17, 2026 (Claude, Opus). Stage 1 of `docs/LEVEL-WORKFLOW.md`. S
 | Words, runes | Pool in `docs/WORD-PLAN.md` (W5-L4 Charger Ridge): 59 real words, 24 runes, 10 Spanish swap sets. Checked today (`tools/power-plan/step9w5l4/wordcheck_w5l4.py`): 0 flags. Locks air, are, ear (near), eer. One word leaves at stage 2 (rear, section 6) |
 | Reading decisions | Written (section 6; DESIGN.md section 25) |
 | Tower and creatures | Shock Trap, Rock Charger, Ember Hound at the locked Power Plan numbers; two new rules to build (section 3 and 4) |
-| Map | Idea written (section 1). **Next session:** sketch tries and the coverage score |
+| Map | Sketched and scored (section 1, `docs/W5-L4-map-sketch.png`). Mr. Scott approved the idea Dec 17 |
 | Waves and health | **Next session** (draft on the sketch) |
 | Smart plans | **Next session** (one best, one careless) |
 | Battle orders, scout reports | **Next session** (48 orders, six reports, word check) |
@@ -24,7 +24,9 @@ A high volcanic ridge split down the middle by a deep gorge. Two rifts at the to
 - **The fourth road shape of World 5.** Cinder Gate's two roads crossed, Lava Steps had one road, Obsidian Hall's two roads merged early. Here the two roads stay apart until the very end, so a student defends two fronts.
 - **Each road has one long straight run** down its ridge (the "charge run") and then tight switchbacks just above the Anchor. Rock Chargers sprint when hit (section 4), so towers that hit them on the long run only make them faster. The lesson: a Shock Trap on each road where the switchbacks start stops the sprint, and towers around the switchbacks finish the job.
 - **The gorge** (no towers) runs between the ridges. Towers on the inner edge of each ridge reach only their own road; a few spots near the saddle reach both. The Shock Trap's field limit of 2 (Power Plan) means one trap a road, which the two separate roads make plain.
-- **Coverage target** 0.9 to 1.1, as every World 5 level. The next session scores sketch tries (run length, switchback count, saddle size) with `tools/power-plan/step9w5l3/score.mts` and picks one.
+- **The sketch (Dec 17, `map.json`, picture `docs/W5-L4-map-sketch.png`):** each rift sits at the inner top of its ridge (0.22, 0.03) and (0.78, 0.03). Road A: (0.22, 0.10), (0.32, 0.10), the charge run straight down to (0.32, 0.54), out to (0.14, 0.54), the switchback down to (0.14, 0.76), across to (0.44, 0.76), the Anchor (0.50, 0.86). Road B is its mirror. The gorge (no towers) runs from the top down to (0.50, 0.74) between x 0.42 and 0.58. Roads 1,577 px each, no shared road.
+- **Coverage 0.64, under the usual 0.9 to 1.1, and that is by design.** The score asks how much of all the creatures one good tower reaches. With two roads that never meet, a tower guards one road, so it reaches at most half. Round 1 (`m1.json`, 24 tries: run length, one or two switchbacks, gorge width, rift spot) scored 0.51 to 0.65; round 2 (`m2.json`, 32 tries with the roads pulled close beside a narrow gorge tail so spots near the Anchor see both) scored only 0.44 to 0.49, because the longer roads spread every tower thinner. Two separate fronts is the level's idea (Mr. Scott, Dec 17), so the student needs more towers, and the smart plans will set the health lower to match. Strong spots: inside each switchback, around (0.23, 0.65) and (0.77, 0.65).
+- **Chosen: charge run to 0.54, one switchback, gorge half-width 0.08, inner rifts** (0.64, the best score with the longest charge run).
 
 ## 2. How the waves come in (plan for the next session)
 
@@ -78,8 +80,16 @@ New at stage 2: the Shock Trap (trail tower with a stun and a field limit of 2),
 - **Spanish.** Spanish has both vowels (/e/ and /i/), so the chair and cheer contrast is reachable; the hard part is the American r. With the voice fit on, a clear vowel before a tapped r gets the S-128 two-sound tap check, never a plain miss (the er, ir, ur rule). Voice fit pair: chair and cheer. Swap sets sh/ch (chair, share, shear, cheer, sheer) and b/v (bare, beard, bird, burn, board), from the word plan. Cognates: air (aire), pair (par), rare (raro).
 - **Cards.** Names in the singular, decodable to World 5: "the rock beast" (Rock Charger; "charger" has an ending, not taught until World 7), "the hound" (Ember Hound), "the shock trap", "the beacon" for the Anchor if the map draws one. New verbs: scare, share, steer, clear, cheer, spare, stare, glare, flare, fear, snare.
 
-## 7. Questions for Mr. Scott (one message is fine)
+## 7. Mr. Scott's answers (Dec 17)
 
-1. **The map:** two roads down two ridges with a gorge between, meeting only at the Anchor. Good, or do you want them to meet earlier?
-2. **The charge:** a Rock Charger hit by a tower sprints at double speed for 2 seconds; a Shock Trap stops it. Does that feel right, or should the charge be something else (for example, it charges at the first tower it sees)?
-3. **Names:** keep Rock Charger and Ember Hound?
+1. **The map:** two roads that meet only at the Anchor is good; the map idea is fine, "let's try it".
+2. **The charge and the new tower:** good as written (sprint at double speed for 2 seconds when hit; the Shock Trap stops it).
+3. **Names:** the new tower and creatures are good: Rock Charger, Ember Hound, Shock Trap.
+
+## 8. Next session (Opus)
+
+1. Add the charge rule to the scratch Lab (`src/balance/sim.ts`), as section 4 says, and check a Rock Charger sprints and a stun stops it.
+2. Draft waves from the Power Plan's W5-L4 (`dump_waves.mts` as in step9w5l3), each wave leading with a different creature; Easy halves the hound packs.
+3. Draft health with the robot, two smart plans (best and careless), rule 3 on Hard, the Test Plans.
+4. 48 battle orders, six scout reports, intel cards; word check.
+5. Art list entries in `docs/ART-LIST-W5.md` (map, Shock Trap, Rock Charger, Ember Hound). Then Mr. Scott paints the map (stage 1b).
