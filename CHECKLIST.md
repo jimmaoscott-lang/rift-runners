@@ -427,8 +427,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Later: the final world's boss goes in SCAN_AFTER_BOSSES when it is built (the end scan); until then the teacher gives it
   - [x] W5-L4 brief (stage 1, Opus, Dec 17): reading, tower, creatures, map sketch (approved), charge rule in the Lab, waves, draft health 0.06 / 0.07 / 0.10 / 0.11, smart plans, rule 3, 48 orders, six scout reports, card text, art list
   - [x] W5-L4 question 1 answered (Mr. Scott, Dec 17): no first-battle tip
-  - [ ] W5-L4 stage 1b: Mr. Scott paints and syncs the map (W5-L4-A); Claude traces it and reruns health and smart plans
-  - [ ] W5-L4 sprites banked (W5-L4-B to D)
+  - [x] W5-L4 stage 1b (Dec 17, Opus): map synced (Studio 0ae08ce), S-shaped roads kept, traced (1,299 spots); health Easy 0.06, Normal 0.09, Hard 0.12, Expert 0.13; plan A 8 of 8 on Expert (Anchor 18); rule 3 passes
+  - [ ] W5-L4 sprites banked: Shock Trap and Rock Charger done (Dec 17); Ember Hound (W5-L4-D) still to bank
+  - [ ] W5-L4 stage 2 (Sonnet): prewrite and test the code, write the three batches
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
 - [x] Test 120: 6th weapon cut off on the bottom bar. S-260 in and tested with S-259 and S-252 (Test 121, Studio 409fc2f, Dec 17)
 - [x] Test 119: Mountain Golem rebuild time and Firestorm burn stay as they are (Mr. Scott, Dec 16). Do not re-flag

@@ -1,0 +1,6 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"easy","h":0.06,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":11.6,"leaksPerRun":{},"dmg":{"rail":66,"mortar":15,"prism":13,"meteor":3,"rocket":2,"gravity":1}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"normal","h":0.09,"acc":0.6,"wins":"8/8","anchorAvg":20,"wavesAvg":9.9,"leaksPerRun":{},"dmg":{"rail":47,"prism":25,"mortar":13,"rocket":9,"gravity":5,"meteor":2,"shocktrap":0,"acid":0}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.12,"acc":0.8,"wins":"8/8","anchorAvg":20,"wavesAvg":8.1,"leaksPerRun":{},"dmg":{"rail":38,"prism":28,"mortar":11,"rocket":8,"gravity":8,"shocktrap":4,"meteor":2,"cryo":0,"acid":0}}

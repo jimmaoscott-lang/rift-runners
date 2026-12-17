@@ -41,6 +41,8 @@ The World 4 lock (Mr. Scott, Dec 12: maps drifted toward a cartoon look) carries
 Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with a volcano instead of a beach. A detailed hand-inked illustration with real texture everywhere: cracked basalt plates, ash drifts and falling ash flakes, glowing orange seams in the rock cracks, crusted lava edges, scattered pebbles and obsidian shards across the whole map. Natural, slightly muted colors except the glowing lava. Every shape is irregular and organic: rocks, pools and ledges have rough natural edges and are never neat geometric shapes (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. Not a factory or forge: no machines, pipes or buildings except the ones named. The road shapes must still follow the positions given exactly.
 ```
 
+From W5-L5 on (Dec 17, after the Charger Ridge roads drifted with the lock likely left out), Claude writes the lock into each map request itself, so there is nothing to paste.
+
 When Claude writes a map layout, it names shapes by what they are (a lava pool, a basalt ledge, a stone bridge) and never as a geometric figure.
 
 ---
@@ -276,7 +278,9 @@ Reading lesson: air, are, ear (near) and eer. A high volcanic ridge split down t
 
 **Order (map first):** the map (W5-L4-A) in its own short sitting, synced, so Claude can trace it (stage 1b). The three sprites any time before the World sitting. All four together: under 0.5 MB, 4 files.
 
-### [ ] W5-L4-A. Map: Charger Ridge
+### [x] W5-L4-A. Map: Charger Ridge
+
+**Banked Dec 17: `map_w5_l4_charger_ridge_1797475931697.jpg`, 1400 x 782, 146 KB (Studio 0ae08ce). Checked and traced Dec 17: the roads are S-shaped (two bends) instead of one long run; kept (brief section 1b). The style lock was probably not pasted; the look is still fine.**
 
 - **Where used:** the battlefield of W5-L4. Claude traces the two roads, the gorge and the tower ground on it (stage 1b), so the roads must follow the layout below and the sketch `docs/W5-L4-map-sketch.png`.
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -298,7 +302,9 @@ Make a battle map painting for a level called Charger Ridge in a teen fantasy to
 Save as src/assets/images/map_w5_l4_charger_ridge_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W5-L4-B. Shock Trap (trail tower sprite)
+### [x] W5-L4-B. Shock Trap (trail tower sprite)
+
+**Banked Dec 17: `sprite_shock_trap_1797476106988.jpg`, 512 x 512, 42 KB. Checked: matches.**
 
 - **Where used:** the new trail tower (code id `shocktrap`, cost 120). It sits on the road like the Spike Pit. Tower bar, Loadout, Level Report, Intel and the map. It zaps ground creatures on it and stuns them every few seconds.
 - **Must show:** seen from above at a slight angle, a round iron plate set into the road with four short copper prongs at the edge, a purple rift gem in the middle, and small blue-white sparks jumping between the prongs.
@@ -311,7 +317,9 @@ Save as src/assets/images/map_w5_l4_charger_ridge_<number>.jpg, 1400 x 782 JPG, 
 Make a game sprite of a Shock Trap for a teen fantasy tower defense game, in the same style as the Spike Pit sprite (src/assets/images/sprite_spike_pit_1795459979609.jpg). Seen from above at a slight angle: a round iron plate meant to sit flat in a road, with four short copper prongs around its edge, a small purple gem in the middle, and thin blue-white sparks jumping between the prongs. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_shock_trap_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W5-L4-C. Rock Charger (creature sprite)
+### [x] W5-L4-C. Rock Charger (creature sprite)
+
+**Banked Dec 17: `sprite_rock_charger_1797476193174.jpg`, 512 x 512, 34 KB. Checked: matches.**
 
 - **Where used:** the new heavy ground creature (code id `rockcharger`, health 340, armored, drawn 1.2 times a normal creature). When hit, it charges at double speed.
 - **Must show:** a big four-legged beast made of black and gray rock plates, like a rhino or bull of stone, with two thick curved horns, glowing orange cracks between the plates, purple rift glow in the eyes, head lowered, mid-charge. Facing right.

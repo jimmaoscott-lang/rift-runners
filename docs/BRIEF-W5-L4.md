@@ -10,13 +10,13 @@ Started December 17, 2026 (Claude, Opus); finished the same night (second Opus s
 | Words, runes | Pool in `docs/WORD-PLAN.md` (W5-L4 Charger Ridge): 59 real words, 24 runes, 10 Spanish swap sets. Checked today (`tools/power-plan/step9w5l4/wordcheck_w5l4.py`): 0 flags. Locks air, are, ear (near), eer. One word leaves at stage 2 (rear, section 6) |
 | Reading decisions | Written (section 6; DESIGN.md section 25) |
 | Tower and creatures | Shock Trap, Rock Charger, Ember Hound at the locked Power Plan numbers; two new rules to build (section 3 and 4) |
-| Map | Sketched and scored (section 1, `docs/W5-L4-map-sketch.png`). Mr. Scott approved the idea Dec 17 |
+| Map | Painted by Mr. Scott (Studio 0ae08ce) and traced (section 1b, Dec 17). The roads are S-shaped instead of the sketch's one long run; checked in the Lab and kept |
 | Charge rule | In the scratch Lab and checked (section 8) |
-| Waves and health | Draft on the sketch (sections 9 and 10): Easy 0.06, Normal 0.07, Hard 0.10, Expert 0.11. Rule 3 passes (section 11) |
-| Smart plans | Plan A wins Expert 8 of 8 with a 95% reader (Anchor 19); careless plan B wins Easy, loses Normal and Hard (section 12) |
+| Waves and health | Draft on the traced map (section 1b): Easy 0.06, Normal 0.09, Hard 0.12, Expert 0.13. Rule 3 passes. Sections 9 to 11 are the sketch drafts |
+| Smart plans | On the traced map plan A wins Expert 8 of 8 with a 95% reader (Anchor 18; fresh seeds 19); careless plan B wins Easy, loses Normal and Hard (section 1b) |
 | Battle orders, scout reports | 48 orders, six scout reports, intel and tower card text: 0 flags (`docs/W5-L4-ORDERS.md`) |
-| Art | Written: map, Shock Trap, Rock Charger, Ember Hound (`docs/ART-LIST-W5.md`, Level 4) |
-| Next | Mr. Scott paints the map (stage 1b). Question 1 answered: no tip (section 14) |
+| Art | Map, Shock Trap and Rock Charger banked (Studio 0ae08ce) and checked (section 1b). Ember Hound not yet banked |
+| Next | Stage 2 (Sonnet): prewrite and test the code. Ember Hound sprite any time before the World sitting |
 | Prompts | Stage 2, after the map is painted and traced |
 
 ## 1. Map idea: two ridges and a gorge
@@ -29,6 +29,43 @@ A high volcanic ridge split down the middle by a deep gorge. Two rifts at the to
 - **The sketch (Dec 17, `map.json`, picture `docs/W5-L4-map-sketch.png`):** each rift sits at the inner top of its ridge (0.22, 0.03) and (0.78, 0.03). Road A: (0.22, 0.10), (0.32, 0.10), the charge run straight down to (0.32, 0.54), out to (0.14, 0.54), the switchback down to (0.14, 0.76), across to (0.44, 0.76), the Anchor (0.50, 0.86). Road B is its mirror. The gorge (no towers) runs from the top down to (0.50, 0.74) between x 0.42 and 0.58. Roads 1,577 px each, no shared road.
 - **Coverage 0.64, under the usual 0.9 to 1.1, and that is by design.** The score asks how much of all the creatures one good tower reaches. With two roads that never meet, a tower guards one road, so it reaches at most half. Round 1 (`m1.json`, 24 tries: run length, one or two switchbacks, gorge width, rift spot) scored 0.51 to 0.65; round 2 (`m2.json`, 32 tries with the roads pulled close beside a narrow gorge tail so spots near the Anchor see both) scored only 0.44 to 0.49, because the longer roads spread every tower thinner. Two separate fronts is the level's idea (Mr. Scott, Dec 17), so the student needs more towers, and the smart plans will set the health lower to match. Strong spots: inside each switchback, around (0.23, 0.65) and (0.77, 0.65).
 - **Chosen: charge run to 0.54, one switchback, gorge half-width 0.08, inner rifts** (0.64, the best score with the longest charge run).
+
+## 1b. Stage 1b: the traced map (Dec 17, Claude, Opus)
+
+**The painting keeps the level's idea but changes the road shape.** Mr. Scott synced it on Studio 0ae08ce with the Shock Trap and Rock Charger sprites. Two rifts at the top, two ridges, a gorge down the middle, two roads that meet only at the flare, nothing crosses the gorge, the bottom-left corner is clear: all as sketched. The difference: each road is an S with two bends instead of one long straight charge run. Road A leaves its rift at (0.25, 0.08), runs down to (0.25, 0.27), east to (0.39, 0.27), down to (0.39, 0.52), back west to (0.27, 0.52), down to (0.27, 0.70), then a long diagonal into the flare at (0.50, 0.90). Road B is its exact mirror. The rifts sit lower and further out than sketched, the gorge is narrower and ends at (0.50, 0.67), and the flare sits lower (0.90, sketch 0.86). The style lock was probably not pasted (Mr. Scott, Dec 17); the look still matches World 5 (inked basalt, orange seams, ash, dead trees, no cartoon shapes), so it is fine. The road drift is the more likely result of the missing lock's last line ("The road shapes must still follow the positions given exactly").
+
+**Does the map need a redo? No.** The charge lesson still works on the S roads, and the health and plans are in their bands (below). The long diagonal into the flare is now the "long run" in the orders; the bends above it are where to stop the beast. Orders 11, 12, 35, 39 and 40 still read true.
+
+**What was traced** (`tools/placement/w5l4/`, README there):
+- **Roads:** 7 corners each, measured on 2x zoomed copies with a 20 px grid; the long diagonal measured from the road's pale stone column by column (slope 0.56). 14 points each, 1,360 world px each (sketch 1,577), no loop (worst turn 95 degrees in 20 px; limit 180).
+- **Rifts** (0.2536, 0.0844) and (0.7464, 0.0844). **Anchor** (0.50, 0.90) at the flare. **Warden** (0.42, 0.86).
+- **Gorge** (no towers): traced from its painted cliffs, from the top edge (x 0.42 to 0.58) narrowing to its tip at (0.50, 0.675).
+- **Tower ground** (`tools/placement/areas.json` `w5-l4`, rows in `tools/placement/w5l4/buildGround_w5l4.ts`): the ridge rock minus the gorge, the west and east crags and dead trees, the two rift crags, the flare's outcrop and the painted road. 1,299 legal spots on a 20 px grid. Picture: `docs/W5-L4-map-traced.jpg`.
+- **Sprites:** Shock Trap (round iron plate, four copper prongs, purple gem, blue-white sparks) and Rock Charger (four-legged rock beast, curved horns, orange cracks, purple eyes, head down, facing right) match their art list entries; 512 x 512, white background, 42 and 34 KB. Ember Hound not yet banked.
+
+**The charge on the real roads** (careless plan B, Hard): with the charge, 3.1 Rock Chargers get through a game and it falls by Wave 3.8; with the charge off, 1.8 and Wave 5. The rule still punishes hitting chargers carelessly.
+
+**Health on the traced map (new draft):**
+
+| | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| **New draft** | **0.06** (same) | **0.09** (was 0.07) | **0.12** (was 0.10) | **0.13** (was 0.11) |
+| Smart plan A (`smart/A_traced.json`) | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 | 8 / 8, Anchor 18.1; fresh seeds 8 / 8, Anchor 19.3; 0.14: 8 / 8, Anchor 15.5; 0.15: 6 / 8 |
+| Careless plan B (`smart/B_draft.json`, placement fixed) | 8 / 8, Anchor 16 | 0 / 8 | 0 / 8 | |
+| Robot: winning plans | 84% (random plans 70%) | 65% | 46% | 34% (0.14: 22%) |
+| Test Plans' random plans | 34 / 40 | 11 / 40 | 2 / 40 | 0 / 40 |
+| Target (winning plans) | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+
+- **Why higher than on the sketch:** the S roads put more road near each good spot (the bends), so towers reach more of each road. At the sketch health the robot won Hard 52% and Expert 42%, above their bands.
+- **Plan A is the robot's best Expert plan at 0.13** (it already wins 8 of 8 with a 95% reader, so no hand fix was needed). Shape: a Rail Turret on each side, Prisms by the west bends, Gravity, Mortar, Rocket, Cryo and Acid by the bends, a Shock Trap (Overload by Wave 7) on the west road where it starts the long diagonal. Damage: Rail 35%, Prism 26%, Gravity 11%, Mortar 10%, Shock Trap 7%. The plan from the sketch (`A_fix.json`) no longer fits: its trail towers sat on roads that moved.
+- **Expert 0.13:** robot 34%, a little over its band; 0.14 gives 22%, under it. 0.13 keeps the student's margin (plan A 8 of 8 to 0.14).
+- **Easy 0.06 stays:** robot 84% (one under the band; 0.07 gives 83%, so lower health does not help: losing plans leave one road thin, as on the sketch). Random plans 34 of 40, the floor check.
+
+**Rule 3 on Hard 0.12** (4 Lab seeds, control 46): without the Shock Trap 44, Rail 41, Prism 41, Tesla 41, Harpoon 43, Gravity 41, Lens 44, Rocket 41. Every tower passes; none more than 5 under (limit 15). The Test Plans' "Rocket required on Hard" alarm comes from fixed plans that lose Hard anyway.
+
+**Test Plans** (`results/traced/tp.out`): the same shape as on the sketch. Easy: Kill box, Golem trap and Gravity cluster lose (one spot, one road open; Mr. Scott's call, no tip), most others win, random 34 of 40. Normal: Intel cards and One of each win; random 11 of 40. Hard: only Intel cards wins (8 of 8, Anchor 70%). The two Intel warnings go away when stage 2 adds the new creatures' Intel entries.
+
+**For stage 2:** use `tools/power-plan/step9w5l4/map_traced.json` and `waves_traced.json` (the draft waves with the new health). The scratch patch `patch_charge.py` is still Lab only. Results: `results/traced/` (README there).
 
 ## 2. How the waves come in
 
@@ -137,7 +174,7 @@ Set by the smart plans (section 12) and the robot's winning plans; Expert judged
 - **Normal 0.07:** robot 63%. The careless plan loses every game: its one Lens sits by the west road, so the shades on the east road walk past unseen (camo on Normal, Mr. Scott's Dec 16 call for Obsidian Hall).
 - **Hard 0.10:** robot 40% (band 40 to 50). The careless plan loses by Wave 2 or 3, mostly to Rock Chargers its Archers made sprint.
 - **Expert 0.11:** robot about 26% (37% and 15% on two seeds), in its band. Plan A wins every game with 19 Anchor left; it holds 8 of 8 to 0.14 (Anchor 12.3), so the student has room. 0.12 drops the robot to 13%.
-- Stage 1b reruns all of this on the traced map.
+- Stage 1b reran all of this on the traced map (section 1b): Easy 0.06, Normal 0.09, Hard 0.12, Expert 0.13.
 
 ## 11. Rule 3 and the Test Plans
 
@@ -179,5 +216,5 @@ Decided without asking (reading and balance are Claude's call): only shots start
 ## 15. Next
 
 1. Question 1 answered Dec 17: no tip.
-2. Stage 1b: he paints the map (W5-L4-A) in a short sitting and syncs; Claude checks it follows the sketch, traces the roads, the gorge and the tower ground, and reruns sections 10 to 12 on the real map. The three sprites any time before the World sitting.
+2. Stage 1b: done Dec 17 (section 1b). The Ember Hound sprite any time before the World sitting.
 3. Stage 2 (Sonnet): prewrite and test the code (charge rule and Shock Trap stun in the game and the Lab, the level, words, orders, scout reports, cards) and write the three batches.

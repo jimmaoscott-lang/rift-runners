@@ -19,3 +19,10 @@ Scratch Studio c44eb54 at `/home/claude/tests/scratch` (env `ROOT`), tsx from `/
 - `map_m2_2.json`, `map_m2_3.json`: two round 2 map tries, used to check whether roads that run close near the Anchor fix the Easy floor (they do not: random 46% and 24% before `separateRoads`).
 - `smart/`: `A_fix.json` (plan A), `robot_x011_101.json` and `_202` (robot plans at Expert 0.11), `A_draft.json` (= robot 101), `A_v1.json` to `A_v3.json` (tries), `B_draft.json` (plan B), `B_try.json` (before placement fix).
 - `results/`: `v1/` (first sweep, no `separateRoads`), `probe/` (Easy floor probes), `e6/` (sweep with the draft's Easy), `draft/` (robot, plan A and B, Test Plans `tp.out` at the draft health), `r3/` (rule 3 on Hard 0.10).
+
+## Stage 1b (done Dec 17, Opus)
+
+Scratch Studio 0ae08ce at `/home/claude/tests/scratch` with `patch_charge.py` applied and the `w5-l4` rows from `tools/placement/w5l4/buildGround_w5l4.ts` appended to its `src/data/buildGround.ts`. All runs with `MAP=./map_traced.json`.
+- `map_traced.json` (from `tools/placement/w5l4/`), `waves_traced.json` (the draft waves with health Easy 0.06, Normal 0.09, Hard 0.12, Expert 0.13).
+- `smart/A_traced.json`: plan A on the real map (the robot's best Expert plan at 0.13, seed 101; it wins 8 of 8 with a 95% reader as it is). `A_fix.json` no longer fits (its trail towers sat on the sketch roads).
+- `results/traced/`: `draft/` (robot at the sketch health), `sweep2/` (higher health), `expert_013.out`, `diag_x013_*.out`, `A_fix_x.out` (old plan A, 7 illegal spots), `A_expert_fresh.out` (`SEEDS=11..18`), `A_other.out`, `B_fix_h.out` and `B_fix_h_nocharge.out` (careless plan on Hard with and without the charge), `B_fix_n.out`, `B_easy.out`, `r3/` (rule 3 on Hard 0.12), `tp.out` (Test Plans).

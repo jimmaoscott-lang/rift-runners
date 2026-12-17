@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.13,"acc":0.95,"wins":"8/8","anchorAvg":19.3,"wavesAvg":7.4,"leaksPerRun":{"rockcharger":0.1,"lavadrake":0.1},"dmg":{"rail":38,"prism":26,"gravity":11,"mortar":11,"shocktrap":6,"rocket":6,"cryo":1,"meteor":1,"acid":1}}
