@@ -23,6 +23,103 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Charger Ridge play fixes: one batch (Dec 17, after Mr. Scott's Expert play)
+
+Run S-273, then S-274, then S-275. Sync once after S-275.
+
+---
+
+## S-273: Charger Ridge Expert health
+
+Status: ready
+Prewritten code: yes (studio-code/S-273)
+Goes with: Test 127, problem 3. Mr. Scott's dial play (Expert health 130% felt right).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-273: Charger Ridge Expert health. Do only this task.
+
+This is prewritten code: copy studio-code/S-273 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has one FIND and REPLACE block; the FIND appears once. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: use level1.ts.edits.txt.
+Leave alone: every other number, every other level, the difficulty dials, speech, words and save data.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "Charger Ridge (W5-L4) Expert health is 0.17, from Mr. Scott's dial play at 130% (Dec 17)."
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-273: Charger Ridge Expert health 0.17 (studio-code/S-273)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Before playing, set the Expert dials back to 100 / 100 / 100 / 0.
+
+CLAUDE TESTS AFTER:
+Studio level1.ts equals studio-code/S-273 applied to 3540788.
+
+---
+
+## S-274: Shock Trap always zaps a charging Rock Charger
+
+Status: ready
+Prewritten code: yes (studio-code/S-274)
+Goes with: Test 127, problem 1. Run after S-273.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-274: a Rock Charger that charges onto a Shock Trap is always zapped. Do only this task. S-273 must already be built.
+
+This is prewritten code: copy studio-code/S-274 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file has one FIND and REPLACE block; each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in its file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
+- src/balance/sim.ts: use sim.ts.edits.txt.
+Leave alone: every number, the charge rule, the Shock Trap's prices and upgrades, speech, words and save data.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-274: a charging Rock Charger is zapped at once by a Shock Trap (studio-code/S-274)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On Charger Ridge, a Rock Charger that sprints onto a Shock Trap shows ZAP! and stops its sprint, even right after the trap zapped a hound.
+
+CLAUDE TESTS AFTER:
+Both files equal studio-code/S-274 applied after S-273.
+
+---
+
+## S-275: the Shock Trap's stun looks like a shock
+
+Status: ready
+Prewritten code: no (look only)
+Goes with: Test 127, problem 2. Run after S-274. Sync after this one.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-275: the Shock Trap's stun should look like an electric shock, not a block of ice. Do only this task. S-274 must already be built. This is a look-only change.
+
+Today a creature stunned by a Shock Trap is drawn inside the Glacier Totem's ice block, because the stun uses freezeTimer. Players think a frost tower froze it.
+
+In src/game/CanvasBattleEngine.ts only:
+1. Add a look-only flag to CreatureRuntime, shockStunned?: boolean (like stasisLocked).
+2. In the Shock Trap block (def.type === 'shocktrap'), in both places where a stun is set (the every-4-seconds zap and the S-274 charging zap), set cr.shockStunned = true right where freezeTimer is set.
+3. Wherever any other source sets a creature's freezeTimer (Time Freeze hero power, Glacier Totem, Stasis Anchor and any other), set shockStunned = false there, so ice still looks like ice.
+4. When freezeTimer counts down to 0, set shockStunned = false.
+5. In the creature drawing, before the ice block branch (else if (cr.freezeTimer > 0)), add a branch for freezeTimer > 0 and shockStunned: no ice block. Draw the creature as normal with 3 to 4 small jagged yellow and pale blue lightning lines flickering around it and a faint yellow glow. Keep it small, about the creature's size.
+
+Change nothing else: no numbers, no stun times, no game rules, no Balance Lab files, no other look.
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-275: the Shock Trap stun is drawn as sparks, not ice."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On Charger Ridge, a creature zapped by a Shock Trap shows yellow sparks for a moment, never an ice block.
+3. The Glacier Totem and the Time Freeze power still show ice.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+Only drawing code and the flag changed in CanvasBattleEngine.ts; sim.ts and level1.ts untouched by S-275.
+
+---
+
 ## S-272: Show the Anchor count on Charger Ridge
 
 Status: tested (Test 126, Studio 3540788)

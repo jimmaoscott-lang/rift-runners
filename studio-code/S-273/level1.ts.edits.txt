@@ -1,0 +1,10 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit 3540788. Find this text (it appears exactly once), replace it with the new
+text. Keep the spaces exactly. If the FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 1 (inside: W5_LEVEL4) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  balance: { easy: 0.06, normal: 0.09, hard: 0.12, expert: 0.13 }, // S-270: smart plans on the traced map (Dec 17)
+----- REPLACE it with this exact text -----
+  balance: { easy: 0.06, normal: 0.09, hard: 0.12, expert: 0.17 }, // S-270: smart plans on the traced map (Dec 17). S-273: Expert 0.17 from Mr. Scott's dial play (health 130%, Dec 17)
+----- END EDIT -----

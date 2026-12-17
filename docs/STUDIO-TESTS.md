@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 127: Mr. Scott's Charger Ridge Expert play (Studio 3540788, December 17)
+
+Mr. Scott played Expert and won with the Anchor at 20/20 into the bonus waves. He tried Expert health at 130% on the dials and it felt right. Claude read the code and ran the Lab.
+
+**Problems:**
+1. **Rank 2, sure:** the Shock Trap does not stop the charge. The stun does end a sprint, but the trap zaps everything in it only once every 4 seconds. A hound pack in front uses the zap, and a Rock Charger sprinting in behind runs through. The trap is the level's counter to the charger, so it has to work. Fix: S-274 (a charging beast is zapped at once; tested, lint and build pass).
+2. **Rank 3, sure:** "something is freezing creatures without a freeze tower." It is the Shock Trap: its stun uses the same timer as frost, so the creature is drawn in the Glacier Totem's ice block. The Sentinel Lens does not freeze anything (checked in the code). Fix: S-275 (look only: sparks, not ice).
+3. **Rank 3, sure:** Expert too easy (Anchor 20/20). Health 0.13 to 0.17 (130%). Lab with S-274: the robot's best plan still wins 100% at 0.17 with about half the Anchor left. Fix: S-273.
+
+**Not tested:** audio, the real mic, the speech worker.
+
+---
+
 ## Test 126: S-272 checked (Studio 3540788, December 17)
 
 - **Code:** CanvasBattleEngine.ts equals the S-272 edit applied to ad7dbb9 exactly (one line moves the badge on w5-l4 only). SESSION-LOG entry added by AI Studio.

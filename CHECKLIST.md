@@ -435,7 +435,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L4 stage 5 (Mr. Scott): S-268, S-270, S-271 run and synced
   - [x] W5-L4 stage 6 (Sonnet, Dec 17): Test 125 passed
   - [x] W5-L4 stage 7 (Mr. Scott): run S-272 (Anchor count badge), sync; Test 126 passed (Studio 3540788, Dec 17)
-  - [ ] W5-L4 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic
+  - [ ] W5-L4 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic. Expert played Dec 17: too easy, 130% health felt right; Shock Trap did not stop the charge; trap stun looked like ice (Test 127)
+  - [ ] W5-L4 fixes (Mr. Scott): run S-273, S-274, S-275, sync once after S-275
   - [x] W5-L5 brief (stage 1, Opus, Dec 17): docs/BRIEF-W5-L5.md. Spiral map out of the forge (coverage 1.06), Plasma Cannon as a blast, Fire Elemental, the Ashfall Titan with Eruption, waves, draft health 0.11 / 0.19 / 0.19 / 0.19, smart plan A 8 of 8 on Expert, locks by sound, pool from W5-L1 to L4 (0 flags), 40 orders, scout reports, Seal (0 flags), art list
   - [ ] W5-L5 questions answered (Mr. Scott)
   - [ ] W5-L5 stage 1b: Mr. Scott banks and syncs the map (docs/ART-LIST-W5.md, W5-L5-A); Claude (Opus) traces it and resets health

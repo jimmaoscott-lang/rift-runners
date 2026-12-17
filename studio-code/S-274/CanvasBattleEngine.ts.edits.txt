@@ -1,0 +1,31 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (1 edit)
+Written and tested by Claude on Studio commit 3540788. Find this text (it appears exactly once), replace it with the new
+text. Keep the spaces exactly. If the FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 1 (inside: the Shock Trap block in the defender update) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            this.spawnFloatingText(cr.x, cr.y - 46, 'ZAP!', '#fde047', 0.6);
+          }
+          sound.sfx('spike', 155);
+        }
+----- REPLACE it with this exact text -----
+            this.spawnFloatingText(cr.x, cr.y - 46, 'ZAP!', '#fde047', 0.6);
+          }
+          sound.sfx('spike', 155);
+        } else if (inField.length > 0) {
+          // S-274 (Mr. Scott, Dec 17: the trap did not stop the charge): a charging beast that runs onto the trap is
+          // zapped at once, even while the trap waits for its next zap. It ends the sprint (the charge rule). The wait
+          // is not reset. The Balance Lab fights the same way (sim.ts).
+          let zapped = false;
+          for (const cr of inField) {
+            if (!((cr.chargeT || 0) > 0) || cr.freezeTimer > 0) continue;
+            const dur = (st.zapStun || 0.8) * (CREATURES[cr.type].isBoss ? 0.45 : 1);
+            cr.freezeTimer = dur;
+            this.recordSupportEffect(cr, def.type, def);
+            if (!this.isCalmMotion()) this.spawnBurst(cr.x, cr.y - 14, '#facc15', 5);
+            this.spawnFloatingText(cr.x, cr.y - 46, 'ZAP!', '#fde047', 0.6);
+            zapped = true;
+          }
+          if (zapped) sound.sfx('spike', 155);
+        }
+----- END EDIT -----
