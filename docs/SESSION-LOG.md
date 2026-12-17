@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026 (latest): W5-L4 Charger Ridge stage 2 (Sonnet)
+
+Prewrote and tested all Charger Ridge code on a scratch copy of Studio 0ae08ce: S-266 (words, rule cards, speech rules), S-268 (Rock Charger, Ember Hound, the charge in the game and the Lab), S-269 (Shock Trap family), S-270 (traced map, waves, health) and S-271 (48 orders, six scout reports); S-267 is the clips prompt (143 words, snd:air, snd:ear, four rule lines; `tools/studio-tests/w5l4_clips.py` wrote `docs/drafts/w5l4-word-ipa.json`). Each edit set was checked against the pristine file for its step. Lab on the traced map: plan A 8 of 8 on all four difficulties (Expert Anchor 18), plan B wins Easy only, rule 3 passes, random Easy 32 of 40. Browser 24 of 24 at both sizes. One design fix on the way: the Shock Trap starts ready so the first creature in is zapped at once. Not tested: audio, the real mic, the speech worker. Prompts S-266 to S-271 are ready in docs/STUDIO-PROMPTS.md. Next: Mr. Scott runs the Words batch (stage 3).
+
+---
+
 ## December 17, 2026 (latest): W5-L4 Charger Ridge stage 1b (Opus)
 
 Studio pulled at 0ae08ce (map, Shock Trap and Rock Charger sprites; no code change), only read. The painting keeps two ridges, a gorge and roads that meet only at the flare, but each road is an S with two bends instead of one long charge run (the style lock was probably not pasted). Traced (tools/placement/w5l4/): 7 corners a road, mirrored, 1,360 px, worst turn 95 degrees; gorge as no-build; 1,299 tower spots (docs/W5-L4-map-traced.jpg). Lab on the traced map: careless plan with the charge lets 3.1 chargers through on Hard (1.8 without), so the lesson holds and no redo is needed. Robot at the sketch health ran high (Hard 52, Expert 42); new health Easy 0.06, Normal 0.09, Hard 0.12, Expert 0.13 (robot 84, 65, 46, 34). Plan A = the robot's best Expert plan at 0.13: 8 of 8 with a 95% reader (Anchor 18.1; fresh seeds 19.3; 0.14 still 8 of 8). Careless plan B wins Easy (Anchor 16), loses Normal and Hard. Rule 3 on Hard 0.12: none more than 5 under. Test Plans: random Easy 34 of 40. Sprites match. Brief section 1b, art list, CHECKLIST, STATUS updated; style lock now written into future map requests.

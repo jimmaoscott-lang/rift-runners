@@ -23,6 +23,215 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## W5-L4 Charger Ridge: the three batches (stage 2, Dec 17)
+
+1. **Words:** S-266 (code), then S-267 (clips, needs voice credits). Sync after S-267. Then the listening page (stage 4).
+2. **World:** S-268 (Rock Charger, Ember Hound, the charge), S-269 (Shock Trap), S-270 (map, waves, health), S-271 (battle orders and scout reports). Sync after S-271.
+3. **Fixes and balance** (stage 7): no prompts yet. The stage 6 test writes them if it finds something.
+
+Run them in this order. Each prompt says which Studio files to touch. The Studio must be at the commit after S-265 (0ae08ce or later with no other W5 changes).
+
+---
+
+## S-266: Charger Ridge words
+
+Status: ready
+Prewritten code: yes (studio-code/S-266)
+Goes with: W5-L4 stage 3 (Build A, Words). Run first.
+
+Why: World 5 needs its fourth level: air, are, ear and eer words, runes, rule cards and speech rules. air and are say /ɛr/; ear and eer say /ɪr/.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-266: Charger Ridge words. Do only this task.
+
+This is prewritten code: copy studio-code/S-266 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/ellSpanish.ts, src/data/buildGround.ts, src/lib/audio.ts, src/lib/speech.ts, src/lib/tapCheck.ts, src/game/sprites.ts, src/components/SoundRuleModal.tsx, src/components/BattleHUD.tsx, src/components/QuickVoiceCheckModal.tsx: use the .edits.txt file with the same name. If a file sits in a different folder, find it by name.
+Do not copy the .patch file or the test file.
+Leave alone: every other file, save data, every other level and every screen layout. Record no clips in this task.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-266: W5-L4 Charger Ridge words (studio-code/S-266)." Add to the "Mr. Scott's decisions" section of BUILD.md: "W5-L4 Charger Ridge teaches air and are (one sound, /ɛr/) and ear and eer (one sound, /ɪr/). The ear lock uses real words only. bear, pear, wear, earth, learn, heard, early and search stay heart words."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The map shows Charger Ridge after Obsidian Hall. It still looks like Obsidian Hall until S-270. Words use air, are, ear or eer, plus review words. Voices may be the computer voice until S-267.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code/S-266; s266.test.mts 11 of 11.
+
+---
+
+## S-267: Charger Ridge clips
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W5-L4 stage 3. Run after S-266. Sync now.
+
+Why: Every new word, two new sound tiles and four rule lines need a recorded voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-267: Charger Ridge clips. Audio only: change no code. Do only this task. S-266 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every word, as in BUILD.md section 5. Pack word clips into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Word clips, 143. The full list and how each one sounds is docs/drafts/w5l4-word-ipa.json in the rift-runners repo (sound spellings in IPA). Record every word in that file that has no clip yet. Watch these:
+   - air, are and the like say /ɛr/ as in chair and care. ear and eer say /ɪr/ as in near and deer. These two sounds are different: chair is not cheer.
+   - Made-up choices must be clearly different from the real word. Say exactly the sound spelling in the file.
+   - bear and pear say /ɛr/ (heart words). earth, learn, heard and search keep their old clips.
+2. Sound clips, 2, in the words manifest, the same length and loudness as the existing snd:aw clip. Just the sound, no word.
+   snd:air: the sound in chair and care (/ɛr/).
+   snd:ear: the sound in near and deer (/ɪr/).
+3. Rule clips, 4, with exactly this text:
+   rule.air.v1: "When a, i and r come together, they make one sound: air, like in chair. air and are say the same sound."
+   rule.are.v1: "When a, r and e come together, they make one sound: are, like in care. The e is silent. air and are say the same sound."
+   rule.ear.v1: "When e, a and r come together, they often say ear, like in near. ear and eer say the same sound."
+   rule.eer.v1: "When e, e and r come together, they make one sound: eer, like in deer. ear and eer say the same sound."
+4. Run npm run check:audio. No clip added in this task may be reported.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-267: Charger Ridge word clips, snd:air, snd:ear, rule.air.v1, rule.are.v1, rule.ear.v1, rule.eer.v1."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio reports none of the new clips.
+2. In Charger Ridge, tap several words: each plays a recorded voice. chair and cheer sound different.
+3. Miss a chair or deer word on purpose: the rule card plays its recorded line.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+Manifests hold the 143 words, 2 sound tiles and 4 rule ids, no older clip moved; s271.test.mts with CLIPS=1; rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-268: Rock Charger, Ember Hound and the charge
+
+Status: ready
+Prewritten code: yes (studio-code/S-268)
+Goes with: W5-L4 stage 5 (Build B, World). Run after S-267.
+
+Why: The level teaches a beast that charges when shot. The Rock Charger runs at double speed for 2 seconds after the first hit, then walks for 3 seconds. The Ember Hound is a fast pack that fire does little to.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-268: Rock Charger, Ember Hound and the charge. Do only this task. S-266 must already be built.
+
+Part A, code (prewritten): This is prewritten code: copy studio-code/S-268 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/balance/sim.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name. If a file sits in a different folder, find it by name.
+Do not copy the .patch file.
+Leave alone: every other file, every number, speech, words, save data and every other creature.
+
+Part B, looks (yours, after Part A). Only the places marked "S-268 look" in CanvasBattleEngine.ts and how these two are drawn: a short dust trail behind a charging Rock Charger and a "CHARGE!" word that already shows; the draw size and bob of the Rock Charger and the Ember Hound. The Ember Hound uses the Rime Hound picture for now: tint it a warm orange-red so it reads as ash and ember, nothing else. No flashing; with calm motion on, no dust. Change no number that changes the fight.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-268: Rock Charger, Ember Hound and the charge (studio-code/S-268)." Add to the "Mr. Scott's decisions" section of BUILD.md: "The Rock Charger charges: the first shot that hurts it starts a 2 second sprint at double speed, then it walks for 3 seconds and no hit starts a new sprint. A stun or a Stone Golem hold ends the sprint. Damage over time never starts a sprint."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing new shows on a level yet. That comes with S-270.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-268 apart from look lines; Lab chargecheck; browser sprint check.
+
+---
+
+## S-269: Shock Trap
+
+Status: ready
+Prewritten code: yes (studio-code/S-269)
+Goes with: Run after S-268.
+
+Why: The Shock Trap is the new answer: it sits on the road, hurts every ground creature in it, and stuns them every few seconds. A stun stops a charge.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-269: Shock Trap. Do only this task. S-268 must already be built.
+
+This is prewritten code: copy studio-code/S-269 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/ellSpanish.ts, src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/balance/sim.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name. If a file sits in a different folder, find it by name.
+Do not copy the .patch file.
+Leave alone: every other file and every number. The Shock Trap picture (src/assets/images/sprite_shock_trap_1797476106988.jpg) is already in the project.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-269: Shock Trap (studio-code/S-269)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing new shows on a level yet. That comes with S-270.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-269; Lab chargecheck (the trap stuns a charging beast); browser placement on both roads.
+
+---
+
+## S-270: Charger Ridge map, waves and health
+
+Status: ready
+Prewritten code: yes (studio-code/S-270)
+Goes with: Run after S-269.
+
+Why: Charger Ridge still borrows the Obsidian Hall map and waves.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-270: Charger Ridge map, waves and health. Do only this task. S-269 must already be built.
+
+This is prewritten code: copy studio-code/S-270 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/buildGround.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy the .patch file.
+Leave alone: every other file. Do not move any point on the map.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-270: Charger Ridge map, waves and health (studio-code/S-270)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Charger Ridge shows your painting with two roads, and the Shock Trap is on the tower bar.
+3. You can not put a tower on a road or in the gorge. A Shock Trap can go on either road.
+4. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-270; w5l4_play.py map and wave checks.
+
+---
+
+## S-271: Charger Ridge battle orders and scout reports
+
+Status: ready
+Prewritten code: yes (studio-code/S-271)
+Goes with: Run after S-270. Sync now.
+
+Why: Charger Ridge needs its own 48 battle orders and six scout reports.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-271: Charger Ridge battle orders and scout reports. Do only this task. S-270 must already be built.
+
+This is prewritten code: copy studio-code/S-271 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy the .patch file or the test file.
+Leave alone: every other file.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-271: Charger Ridge battle orders and scout reports (studio-code/S-271)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Charger Ridge on Normal: a scout card shows before Wave 3, and a Battle Order card shows between other waves.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-271; s271.test.mts with clips; w5l4_play.py at both sizes; stage 6 test report with the ranked problem list.
+
+---
+
 ## Two scans and the Seal record: one batch (Dec 17, later)
 
 Mr. Scott's decision (Dec 17): only two scans, the baseline (three parts in World 1) and one end scan, the same test; fluency in between comes from the Rift Seals. Run S-264, then S-265. Sync once, after S-265. Both are logic only; students see no change.

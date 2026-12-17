@@ -218,3 +218,34 @@ Decided without asking (reading and balance are Claude's call): only shots start
 1. Question 1 answered Dec 17: no tip.
 2. Stage 1b: done Dec 17 (section 1b). The Ember Hound sprite any time before the World sitting.
 3. Stage 2 (Sonnet): prewrite and test the code (charge rule and Shock Trap stun in the game and the Lab, the level, words, orders, scout reports, cards) and write the three batches.
+
+## 16. Stage 2 results (Dec 17, 2026, Sonnet)
+
+Prewritten on a scratch copy of Studio 0ae08ce, one commit per prompt (`/home/claude/tests/scratch`, tags s266 to s271). Each `studio-code/S-###` edit set applies to the pristine copy of the step before it and gives exactly the tested file (`tools/studio-tests/apply_edits_check.py`).
+
+| Prompt | What | Code |
+|---|---|---|
+| S-266 | air, are, ear, eer words, rule cards, speech rules, Spanish | studio-code/S-266 |
+| S-267 | 143 word clips, snd:air, snd:ear, 4 rule lines | audio only (docs/drafts/w5l4-word-ipa.json) |
+| S-268 | Rock Charger, Ember Hound, the charge (game and Lab) | studio-code/S-268 |
+| S-269 | Shock Trap, Storm Trap, Overload Trap (game and Lab) | studio-code/S-269 |
+| S-270 | traced map, waves, health, 1,299 tower spots | studio-code/S-270 |
+| S-271 | 48 battle orders, six scout reports | studio-code/S-271 |
+
+**Decisions made while prewriting** (also in DESIGN.md section 25):
+- air and are accept the vowels e, eɪ, ɛ and æ; ear and eer accept ɪ and i. Azure merges r-colored vowels, so ɛɹ and ɪɹ now map to the bare vowel. A rune guard stops a reading of the wrong family (an ear word read as air) from passing.
+- The tap check partner for the Spanish voice fit is the other sound (chair with cheer, bare with bier).
+- A Shock Trap with nobody in it stays ready, so the first creature in is zapped at once; after a zap it waits 4 s (6 s for the Overload Trap). Slow resist does not cut the stun; bosses get 45%.
+- Rock Charger: the first SHOT starts the sprint; damage over time never does. A stun or a golem hold ends the sprint and starts the 3 s rest. With the stun starting the rest early, a charger stunned partway can sprint again sooner than one left alone: the Lab and the game agree.
+
+**Checks on the real traced map** (`tools/power-plan/step9w5l4`, results in `results/s270`):
+- Smart plan A (8 report seeds): Expert 0.13 with a 95% reader 8 of 8, Anchor 18; Hard 0.12, Normal 0.09 and Easy 0.06 8 of 8, Anchor 20.
+- Careless plan B (reader 40%): Easy 8 of 8, Normal 0 of 8, Hard 0 of 8.
+- Rule 3 on Hard 0.12: control 42 wins; no tower left out costs more than 5 (rocket 37, rail 38, tesla 38); limit 15.
+- Test Plans: random Easy 32 of 40, Normal 10 of 40, Hard 2 of 40, Expert 0 of 40.
+- Browser (`tools/studio-tests/w5l4/w5l4_play.py`): 24 of 24 at 1366 x 768 and at 1093 x 614.
+- Scout reports match the final waves on every difficulty (Easy keeps every creature type).
+
+**Not tested:** audio, the real mic, the speech worker, the robot voice test. **For Mr. Scott by hand:** after S-267, listen to chair and cheer (they must sound different) and to the four rule lines on the listening page.
+
+**Still open:** the Ember Hound sprite (W5-L4-D); it uses the Rime Hound picture until banked.

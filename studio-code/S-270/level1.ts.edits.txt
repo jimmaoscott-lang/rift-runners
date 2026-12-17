@@ -1,0 +1,180 @@
+EDITS FOR src/data/level1.ts  (2 edits)
+Written and tested by Claude on Studio commit S-270 (Claude, W5-L4). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 10157; inside: export const W5_LEVEL3: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  enemiesSummary: 'Obsidian Knights, Smoke Shades, Lava Drakes, Spark Mites, Magma Slugs and Ash Imps',
+};
+
+// S-266: Charger Ridge. Words only in this task; the map, towers, waves and health are Obsidian Hall's until the World sitting.
+export const W5_LEVEL4: LevelConfig = {
+  ...W5_LEVEL3,
+  id: 'w5-l4',
+----- REPLACE it with this exact text -----
+  enemiesSummary: 'Obsidian Knights, Smoke Shades, Lava Drakes, Spark Mites, Magma Slugs and Ash Imps',
+};
+
+const W5_L4_WAVES: WaveDef[] = [
+  { hp: 1.0, label: 'intro', groups: [
+      { type: 'lavadrake', count: 3, gap: 1.3, path: 'both' },
+      { type: 'cinderswarm', count: 19, gap: 0.4, delay: 2.2, path: 'both' },
+      { type: 'rockcharger', count: 1, gap: 1.4, delay: 8.2, path: 'both' },
+  ] },
+  { hp: 1.18, label: 'intro', groups: [
+      { type: 'cinderswarm', count: 13, gap: 0.4, path: 'both' },
+      { type: 'obsidianknight', count: 2, gap: 1.3, delay: 2.2, path: 'both' },
+      { type: 'smokephantom', count: 5, gap: 0.9, delay: 4.4, path: 'both' },
+      { type: 'rockcharger', count: 4, gap: 1.4, delay: 6.6, path: 'both' },
+      { type: 'emberhound', count: 4, gap: 0.45, delay: 12.6, path: 'both' },
+  ] },
+  { hp: 1.4, label: 'normal', groups: [
+      { type: 'rockcharger', count: 3, gap: 1.4, path: 'both' },
+      { type: 'emberhound', count: 10, gap: 0.45, delay: 2.2, path: 'both' },
+      { type: 'lavadrake', count: 2, gap: 1.3, delay: 4.4, path: 'both' },
+      { type: 'cinderswarm', count: 11, gap: 0.4, delay: 6.6, path: 'both' },
+      { type: 'obsidianknight', count: 2, gap: 1.3, delay: 8.8, path: 'both' },
+      { type: 'smokephantom', count: 4, gap: 0.9, delay: 11.0, path: 'both' },
+  ] },
+  { hp: 1.65, label: 'normal', groups: [
+      { type: 'emberhound', count: 13, gap: 0.45, path: 'both' },
+      { type: 'rockcharger', count: 4, gap: 1.4, delay: 2.2, path: 'both' },
+      { type: 'smokephantom', count: 5, gap: 0.9, delay: 4.4, path: 'both' },
+      { type: 'lavadrake', count: 3, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'cinderswarm', count: 15, gap: 0.4, delay: 8.8, path: 'both' },
+      { type: 'obsidianknight', count: 2, gap: 1.3, delay: 11.0, path: 'both' },
+  ] },
+  { hp: 1.95, label: 'test', groups: [
+      { type: 'smokephantom', count: 6, gap: 0.9, path: 'both' },
+      { type: 'rockcharger', count: 5, gap: 1.4, delay: 2.2, path: 'both' },
+      { type: 'emberhound', count: 15, gap: 0.45, delay: 4.4, path: 'both' },
+      { type: 'obsidianknight', count: 3, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'cinderswarm', count: 18, gap: 0.4, delay: 8.8, path: 'both' },
+      { type: 'lavadrake', count: 3, gap: 1.3, delay: 11.0, path: 'both' },
+  ] },
+  { hp: 2.25, label: 'spike', groups: [
+      { type: 'obsidianknight', count: 3, gap: 1.3, path: 'both' },
+      { type: 'emberhound', count: 18, gap: 0.45, delay: 2.2, path: 'both' },
+      { type: 'rockcharger', count: 6, gap: 1.4, delay: 4.4, path: 'both' },
+      { type: 'lavadrake', count: 4, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'smokephantom', count: 7, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'cinderswarm', count: 21, gap: 0.4, delay: 11.0, path: 'both' },
+  ] },
+  { hp: 2.6, label: 'spike', groups: [
+      { type: 'rockcharger', count: 7, gap: 1.4, path: 'both' },
+      { type: 'emberhound', count: 11, gap: 0.45, delay: 2.2, path: 'both' },
+      { type: 'smokephantom', count: 9, gap: 0.9, delay: 4.4, path: 'both' },
+      { type: 'obsidianknight', count: 4, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'emberhound', count: 10, gap: 0.45, delay: 8.8, path: 'both' },
+      { type: 'lavadrake', count: 5, gap: 1.3, delay: 11.0, path: 'both' },
+      { type: 'cinderswarm', count: 24, gap: 0.4, delay: 13.2, path: 'both' },
+  ] },
+];
+
+const W5_L4_WAVES_EASY: WaveDef[] = [
+  { hp: 1.0, label: 'intro', groups: [
+      { type: 'lavadrake', count: 1, gap: 1.3, path: 'both' },
+      { type: 'cinderswarm', count: 6, gap: 0.4, delay: 2.2, path: 'both' },
+      { type: 'rockcharger', count: 1, gap: 1.4, delay: 8.2, path: 'both' },
+  ] },
+  { hp: 1.18, label: 'intro', groups: [
+      { type: 'cinderswarm', count: 4, gap: 0.4, path: 'both' },
+      { type: 'obsidianknight', count: 2, gap: 1.3, delay: 2.2, path: 'both' },
+      { type: 'smokephantom', count: 5, gap: 0.9, delay: 4.4, path: 'both' },
+      { type: 'rockcharger', count: 2, gap: 1.4, delay: 6.6, path: 'both' },
+      { type: 'emberhound', count: 1, gap: 0.45, delay: 12.6, path: 'both' },
+  ] },
+  { hp: 1.4, label: 'normal', groups: [
+      { type: 'rockcharger', count: 2, gap: 1.4, path: 'both' },
+      { type: 'emberhound', count: 3, gap: 0.45, delay: 2.2, path: 'both' },
+      { type: 'lavadrake', count: 1, gap: 1.3, delay: 4.4, path: 'both' },
+      { type: 'cinderswarm', count: 4, gap: 0.4, delay: 6.6, path: 'both' },
+      { type: 'obsidianknight', count: 2, gap: 1.3, delay: 8.8, path: 'both' },
+      { type: 'smokephantom', count: 4, gap: 0.9, delay: 11.0, path: 'both' },
+  ] },
+  { hp: 1.65, label: 'normal', groups: [
+      { type: 'emberhound', count: 4, gap: 0.45, path: 'both' },
+      { type: 'rockcharger', count: 2, gap: 1.4, delay: 2.2, path: 'both' },
+      { type: 'smokephantom', count: 5, gap: 0.9, delay: 4.4, path: 'both' },
+      { type: 'lavadrake', count: 1, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'cinderswarm', count: 5, gap: 0.4, delay: 8.8, path: 'both' },
+      { type: 'obsidianknight', count: 2, gap: 1.3, delay: 11.0, path: 'both' },
+  ] },
+  { hp: 1.95, label: 'test', groups: [
+      { type: 'smokephantom', count: 6, gap: 0.9, path: 'both' },
+      { type: 'rockcharger', count: 3, gap: 1.4, delay: 2.2, path: 'both' },
+      { type: 'emberhound', count: 5, gap: 0.45, delay: 4.4, path: 'both' },
+      { type: 'obsidianknight', count: 3, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'cinderswarm', count: 6, gap: 0.4, delay: 8.8, path: 'both' },
+      { type: 'lavadrake', count: 1, gap: 1.3, delay: 11.0, path: 'both' },
+  ] },
+  { hp: 2.25, label: 'spike', groups: [
+      { type: 'obsidianknight', count: 3, gap: 1.3, path: 'both' },
+      { type: 'emberhound', count: 6, gap: 0.45, delay: 2.2, path: 'both' },
+      { type: 'rockcharger', count: 3, gap: 1.4, delay: 4.4, path: 'both' },
+      { type: 'lavadrake', count: 1, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'smokephantom', count: 7, gap: 0.9, delay: 8.8, path: 'both' },
+      { type: 'cinderswarm', count: 7, gap: 0.4, delay: 11.0, path: 'both' },
+  ] },
+  { hp: 2.6, label: 'spike', groups: [
+      { type: 'rockcharger', count: 4, gap: 1.4, path: 'both' },
+      { type: 'emberhound', count: 4, gap: 0.45, delay: 2.2, path: 'both' },
+      { type: 'smokephantom', count: 9, gap: 0.9, delay: 4.4, path: 'both' },
+      { type: 'obsidianknight', count: 4, gap: 1.3, delay: 6.6, path: 'both' },
+      { type: 'emberhound', count: 3, gap: 0.45, delay: 8.8, path: 'both' },
+      { type: 'lavadrake', count: 1, gap: 1.3, delay: 11.0, path: 'both' },
+      { type: 'cinderswarm', count: 8, gap: 0.4, delay: 13.2, path: 'both' },
+  ] },
+];
+
+// S-270: Charger Ridge's own map, traced by Claude from the painting (docs/BRIEF-W5-L4.md in the director's repo). Two roads,
+// from the west rift and the east rift, run down two ridges and meet at the flare. The gorge between them: no tower. Do not
+// move a point without Claude: health is set on these roads.
+export const W5_LEVEL4: LevelConfig = {
+  ...W5_LEVEL3,
+  id: 'w5-l4',
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 10174; inside: export const W5_LEVEL4: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  realWords: W5_L4_REAL_WORDS,
+  runes: W5_L4_RUNES,
+  cutscenes: W5_L4_CUTSCENES,
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+----- REPLACE it with this exact text -----
+  realWords: W5_L4_REAL_WORDS,
+  runes: W5_L4_RUNES,
+  cutscenes: W5_L4_CUTSCENES,
+  backdropImage: '/src/assets/images/map_w5_l4_charger_ridge_1797475931697.jpg',
+  pathUv: [[0.2536, 0.0844], [0.2536, 0.2483], [0.2686, 0.2749], [0.375, 0.2749], [0.39, 0.3016], [0.39, 0.4887], [0.375, 0.5153], [0.285, 0.5153], [0.27, 0.542], [0.27, 0.669], [0.2831, 0.7088], [0.4312, 0.8577], [0.4587, 0.8784], [0.5, 0.9003]],
+  extraPathsUv: [[[0.7464, 0.0844], [0.7464, 0.2483], [0.7314, 0.2749], [0.625, 0.2749], [0.61, 0.3016], [0.61, 0.4887], [0.625, 0.5153], [0.715, 0.5153], [0.73, 0.542], [0.73, 0.669], [0.7169, 0.7088], [0.5688, 0.8577], [0.5413, 0.8784], [0.5, 0.9003]]],
+  riftUv: [0.2536, 0.0844],
+  extraRiftsUv: [[0.7464, 0.0844]],
+  campUv: [0.5, 0.9003],
+  wardenUv: [0.42, 0.86],
+  riverUv: [],
+  noBuildZones: [],
+  noBuildPolys: [
+    { label: 'gorge', points: [[0.42, 0.0], [0.58, 0.0], [0.5714, 0.1279], [0.5657, 0.3197], [0.55, 0.5115], [0.53, 0.601], [0.5, 0.6752], [0.47, 0.601], [0.45, 0.5115], [0.4343, 0.3197], [0.4286, 0.1279]] },
+  ],
+  bridgePolys: [],
+  waterPolys: [],
+  separateRoads: true,
+  // S-270: the level's own battle. The Shock Trap joins the bar; Storm Trap and Overload Trap open with the tower.
+  minWaves: 7,
+  startCrystals: 640,
+  defenders: [...W5_LEVEL3.defenders, 'shocktrap'],
+  lockedSpecs: { cryo: 'a', rocket: 'a', prism: 'a' },
+  waves: W5_L4_WAVES,
+  wavesByDifficulty: { easy: W5_L4_WAVES_EASY },
+  countScale: undefined,
+  balance: { easy: 0.06, normal: 0.09, hard: 0.12, expert: 0.13 }, // S-270: smart plans on the traced map (Dec 17)
+  enemiesSummary: 'Rock Chargers, Ember Hounds, Obsidian Knights, Smoke Shades, Lava Drakes and Cinder Swarms',
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+----- END EDIT -----

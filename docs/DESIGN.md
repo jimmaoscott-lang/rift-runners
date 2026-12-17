@@ -968,3 +968,8 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Spelling for the voice.** Letters a voice reads badly are spelled with spaces in the voice line (s h, c k, w r, o w) and plain in the captions.
 - **Where it lives.** Source `tools/cutscenes/scripts_source.py`; `tools/cutscenes/build.py` writes `docs/CUTSCENE-SCRIPTS.md` and `studio-code/S-228/` (`cutsceneScripts.ts`, `clips.json`). A beat whose words change gets a new id, so a recorded clip is never played against other words.
 
+
+### 25b. Stage 2 speech decisions (December 17, 2026, Claude)
+- air and are accept the vowels e, eɪ, ɛ and æ; ear and eer accept ɪ and i. The Azure r-colored vowels ɛɹ and ɪɹ map to the bare vowel, as ɑɹ and ɔɹ already do.
+- A reading in the other family (ear word read with ɛ, air word read with ɪ) does not pass the rune guard.
+- The Spanish voice fit routes a clear vowel of the other sound to the tap check, with the other-sound word as partner (chair with cheer, bare with bier). With the fit off it is a plain miss that names the sound.
