@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026: W5-L5 answers (Opus)
+
+Mr. Scott: rift in the middle is fine; the Titan's slam also freezes nearby towers. Scratch Lab: slam freezes towers (not traps) within 3 range for 2 s. Plan A Expert 95% reader: 0.19 7 of 8 (Anchor 11), 0.18 8 of 8 (Anchor 15.5); Hard 0.19 49%, 0.18 53%. Draft health now 0.11 / 0.19 / 0.19 / 0.18. Titan Intel and order 11 mention the freeze (0 flags). Next: S-273 to S-275 batch, then the Titan Forge map (stage 1b).
+
+---
+
 ## December 17, 2026: Test 127, Charger Ridge Expert play fixes (Opus)
 
 Mr. Scott: Expert too easy, 130% health felt right, the Shock Trap did not stop the charge, something froze creatures. Code read on Studio 3540788: the trap zaps once every 4 seconds for all, so a charger behind a hound pack runs through; its stun is drawn as Glacier ice (the Lens freezes nothing). S-273 (Expert 0.17) and S-274 (a charging beast is zapped at once, game and Lab) prewritten and tested (lint, build, Lab: best plan wins at 0.17 with half the Anchor). S-275 look only (sparks). Next: he runs the batch and syncs; Sonnet checks it.

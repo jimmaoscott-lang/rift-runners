@@ -438,7 +438,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] W5-L4 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic. Expert played Dec 17: too easy, 130% health felt right; Shock Trap did not stop the charge; trap stun looked like ice (Test 127)
   - [ ] W5-L4 fixes (Mr. Scott): run S-273, S-274, S-275, sync once after S-275
   - [x] W5-L5 brief (stage 1, Opus, Dec 17): docs/BRIEF-W5-L5.md. Spiral map out of the forge (coverage 1.06), Plasma Cannon as a blast, Fire Elemental, the Ashfall Titan with Eruption, waves, draft health 0.11 / 0.19 / 0.19 / 0.19, smart plan A 8 of 8 on Expert, locks by sound, pool from W5-L1 to L4 (0 flags), 40 orders, scout reports, Seal (0 flags), art list
-  - [ ] W5-L5 questions answered (Mr. Scott)
+  - [x] W5-L5 questions answered (Mr. Scott, Dec 17): rift in the middle is fine; the slam also freezes nearby towers for 2 s. Expert draft 0.18 (plan A 8 of 8, Anchor 15.5)
   - [ ] W5-L5 stage 1b: Mr. Scott banks and syncs the map (docs/ART-LIST-W5.md, W5-L5-A); Claude (Opus) traces it and resets health
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
 - [x] Test 120: 6th weapon cut off on the bottom bar. S-260 in and tested with S-259 and S-252 (Test 121, Studio 409fc2f, Dec 17)

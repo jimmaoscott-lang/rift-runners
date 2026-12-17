@@ -17,7 +17,7 @@ Names on the cards: the Ashfall Titan is "the forge lord" or "the lord" (titan h
 8. The road is a big curl out of the forge. Watch each turn.
 9. The rift is in the heart of the forge.
 10. The forge lord will rise at the last wave.
-11. Hurt the forge lord, and the blaze will burst out.
+11. Hurt the forge lord, and it will slam the ground. The slam can freeze what is next to it.
 12. Keep frost by the road for the blaze.
 13. The lord is slow, but it can take a lot of harm.
 14. No one can hold the forge lord in place. It is too big.
@@ -78,14 +78,14 @@ Same design as Lava Steps to Charger Ridge (DESIGN.md 23): a card before Waves 3
 
 The names (Ashfall Titan, Fire Elemental, Plasma Cannon, Plasma Storm, Sun Core) are titles, shown as on every card; the text under each is checked.
 
-- **The Ashfall Titan:** A huge lord of stone and ash. The hide is hard, and burn will not harm it much. No one can hold it in place. Hurt it, and the blaze will burst out of the forge.
+- **The Ashfall Titan:** A huge lord of stone and ash. The hide is hard, and burn will not harm it much. No one can hold it in place. Hurt it, and it will slam the ground. The blaze will burst out, and the slam will freeze what is near.
 - **Fire Elemental:** A blaze in the shape of a beast. Burn will not harm it at all. Frost will hurt it a lot more.
 - **Plasma Cannon:** It will shoot a hot blast that can scorch a big part of the road.
 - **Plasma Storm:** A wide blast.
 - **Sun Core:** One huge blast. It can hurt the forge lord a lot.
 
 <!-- check: w5-boss -->
-> A huge lord of stone and ash. The hide is hard, and burn will not harm it much. No one can hold it in place. Hurt it, and the blaze will burst out of the forge.
+> A huge lord of stone and ash. The hide is hard, and burn will not harm it much. No one can hold it in place. Hurt it, and it will slam the ground. The blaze will burst out, and the slam will freeze what is near.
 > A blaze in the shape of a beast. Burn will not harm it at all. Frost will hurt it a lot more.
 > It will shoot a hot blast that can scorch a big part of the road.
 > A wide blast.

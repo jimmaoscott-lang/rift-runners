@@ -20,3 +20,5 @@ add = """      } else if (cr.type === 'ashtitan' && !process.env.TITAN_CALL_OFF)
 """
 p.write_text(s.replace(anchor, add + anchor))
 print('patched')
+# Dec 17 (Mr. Scott's answer): the slam also freezes towers (not traps) within TITAN_SLAM_R (default 3) of the Titan for
+# TITAN_SLAM_T seconds (default 2). Added to the scratch by hand right after the spawn line (see README).

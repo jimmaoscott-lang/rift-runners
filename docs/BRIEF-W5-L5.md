@@ -49,7 +49,7 @@ One rift, one road. The first Fire Elemental comes alone at the end of Wave 1 (a
 | **The Ashfall Titan** (boss) | 4,600 | 0.45 | ground, armor 0.55, fire resist 0.5, slow resist 0.6, gravity resist 0.95, a Golem cannot hold it, **Eruption** | 16 / 110 / 18 | 1.6 |
 
 - **The Fire Elemental** keeps its planned numbers. It is the world's lesson made into one creature: fire does nothing, frost does double, so the Cryo Cannon, the Frost Totem and other frost towers earn their place. Fire Elementals are 24% of the level's creature health.
-- **Eruption (Claude's call):** at two thirds and at one third of its health, the Titan slams the ground and 2 Fire Elementals climb out beside it. The same code as the Leviathan's Deep Call with another creature, so it is cheap and already tested. It ties the boss to the level's lesson: a plan that brought frost near the road handles the burst.
+- **Eruption (Mr. Scott, Dec 17):** at two thirds and at one third of its health, the Titan slams the ground: 2 Fire Elementals climb out beside it, and **every tower within 3 range of the Titan freezes for 2 seconds** (traps keep working; Claude's numbers, as "the towers right next to it"). The summon is the Leviathan's Deep Call code with another creature; the freeze uses the tower freeze the Frostfang Wyrm's breath already uses. It ties the boss to the level's lesson (bring frost for the burst) and punishes stacking every tower on one spot of the road.
 - **Health 4,600 stays** for the draft. On one road every tower can reach the Titan (the Leviathan and the Frostfang Wyrm were halved because only half the towers could reach them). In the Lab the Titan leaked in under 1 run in 10 on the best plans at the draft health.
 - Intel cards (checked, no audio in World 5): Titan: "A huge lord of stone and ash. The hide is hard, and burn will not harm it much. No one can hold it in place. Hurt it, and the blaze will burst out of the forge." Fire Elemental: "A blaze in the shape of a beast. Burn will not harm it at all. Frost will hurt it a lot more."
 
@@ -85,17 +85,17 @@ Winning plans (share of every plan the robot tried that won), the method from `d
 
 | | Easy | Normal | Hard | Expert |
 |---|---|---|---|---|
-| **Draft health** | **0.11** | **0.19** | **0.19** | **0.19** |
+| **Draft health** | **0.11** | **0.19** | **0.19** | **0.18** |
 | Winning plans | **89%** | about 70% (0.20: 68%) | about 50% (0.20: 47%) | about 25% (0.20: 24%) |
 | Random plans win | 80% | 32% at 0.20 | 10% at 0.20 | 2% at 0.20 |
-| Smart plan A, Expert, 95% reader | | | | **8 of 8, Anchor 14.9** (0.20: 7 of 8) |
+| Smart plan A, Expert, 95% reader | | | | **8 of 8, Anchor 15.5** with the slam freeze (0.19: 7 of 8) |
 | Target (winning plans) | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
 | Power Plan starting health | 0.25 | 0.40 | 0.387 | 0.371 |
 
 - **Why lower than the plan:** the road is long and coils, so every tower gets more time on each creature; and the boss level's waves now carry slower, tankier World 5 creatures. Same reason, smaller size, as World 4's boss.
-- Normal, Hard and Expert share one number; the difficulty dials (more creatures, faster on Expert) separate them. Hard falls off fast above 0.20 (0.24: 19%, 0.30: 0%), so the band is narrow, as on other boss levels.
+- Normal and Hard share one number and Expert is a step under it (the slam freeze lands hardest on Expert's packed plans); the difficulty dials (more creatures, faster on Expert) separate them. Hard falls off fast above 0.20 (0.24: 19%, 0.30: 0%), so the band is narrow, as on other boss levels.
 - Easy random plans lose mainly to **Ash Imps** (7 to 8 leaked per lost run): plans with no air cover. A student reads the scout card and the imps' Intel; stage 1b checks Easy again on the traced map.
-- **Smart plan A** (`smart/A_draft.json`): the robot's best Expert plan. Mortars and a Prism near the forge, a Cryo Cannon and Poison Fog on the second lap, a Harpoon and a Gravity Snare on the top run for fliers, a Plasma Cannon bought for the Final Wave. With a 95% reader it wins 8 of 8 at 0.19 (Anchor 14.9 of 20) and 7 of 8 at 0.20.
+- **Smart plan A** (`smart/A_draft.json`): the robot's best Expert plan. Mortars and a Prism near the forge, a Cryo Cannon and Poison Fog on the second lap, a Harpoon and a Gravity Snare on the top run for fliers, a Plasma Cannon bought for the Final Wave. With a 95% reader, before the slam freeze: 8 of 8 at 0.19 (Anchor 14.9). **With the slam freeze (Dec 17):** 7 of 8 at 0.19 (Anchor 11), **8 of 8 at 0.18 (Anchor 15.5)**, so Expert is 0.18. A 4-range freeze gave 7 of 8 at 0.19 (Anchor 9). Hard with the freeze: 0.19 wins 49% of plans, 0.18 53%; Hard stays 0.19.
 - **Plan B (careless)** is written at stage 1b with the traced map (fire towers only near the forge, no air cover).
 
 ## 8. Rule 3 and the Golem trap
@@ -147,5 +147,7 @@ All pass (the most any one tower is worth is 5 points; the limit is 15). The bes
 
 1. **The map.** The rift opens in the middle, at the front of the Titan's forge, and one road winds out around the forge one and a quarter times to the beacon on the upper west ledge (sketch: https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W5-L5-map-sketch.png). Creatures have always come in from the edge; here they come out of the middle. Is that good, or would you rather the rift sit at an edge and the road spiral in to a beacon at the forge?
 2. **The Titan's Eruption.** My pick: when it is hurt to two thirds and to one third, it slams the ground and 2 Fire Elementals climb out beside it (the same idea as the Leviathan's eels, and it rewards bringing frost). The other way: the slam also freezes the towers right next to it for 2 seconds (harder, and it acts on the student's towers, which no boss has done since the Frostfang Wyrm's breath).
+
+**Answers (Mr. Scott, Dec 17):** 1. **The rift in the middle is fine.** 2. **The slam also freezes the towers next to it** (2 seconds, within 3 range; traps keep working). Expert draft health moved to 0.18; the Titan's Intel card and order 11 now say the slam freezes what is near (0 flags).
 
 Decided without asking (reading and balance are Claude's call): the level is the World 5 boss; the spiral map with the rift in the forge; the plasma blast hurts fireproof creatures; Eruption; the Titan at full planned health; every World 5 creature back in the waves; locks by sound; the pool from the built levels; the orders, scout reports and the Seal.
