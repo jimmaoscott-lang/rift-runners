@@ -13,14 +13,14 @@ The student sees "Gear calibrated" and a thank-you at the end. The numbers go to
 
 ## When it runs
 
-- **Start:** right after the student enters a code, before any level (Mr. Scott's decision 9). If the student closes the game mid-scan, it starts over from the beginning next time, until one scan is finished.
-- **Re-scan:** the next time the student opens the title screen after winning a boss level for the first time (W1-L5, W2-L5, W3-L6, W4-L5, and each later boss). Same words, same passages, no practice between.
+- **Start:** in three parts after World 1 Levels 1, 2 and 3 (Mr. Scott, Dec 17; see below). This replaced "right after the student enters a code, before any level" (S-261 and S-262).
+- **Re-scan:** the next time the student opens the title screen after winning a boss level for the first time (W2-L5, W3-L6, W4-L5, and each later boss; W1-L5 dropped Dec 17). Same words, same passages, no practice between.
 - **Teacher:** Teacher settings can start a scan at any time (reason `teacher`).
 - **No code, no scan.** A device with no student code never runs it on its own (public players are not tested).
 
 ## Decided: the scan in three short pieces (Mr. Scott, Dec 17: "three short pieces between the levels")
 
-Mr. Scott's worry (Dec 17): a test before any play may turn students off before they have played. **He chose the three pieces below.** Not built yet: until the prompts are written, run and tested, the game still runs the whole scan at the very start.
+Mr. Scott's worry (Dec 17): a test before any play may turn students off before they have played. **He chose the three pieces below.** Prewritten and tested Dec 17 (studio-code/S-261 and S-262; prompts S-261 to S-263). Until Mr. Scott runs and syncs them, the Studio still runs the whole scan at the very start.
 
 **The plan:**
 - The student plays Level 1 first. No scan before the first battle.
@@ -35,7 +35,18 @@ Mr. Scott's worry (Dec 17): a test before any play may turn students off before 
 - One whole scan between World 1 and World 2: still one long sitting, it comes after five levels of practice, and a student who stops before the World 1 boss never gets a baseline.
 - A small piece after every level for many levels: the later pieces would come after weeks of practice, so they would no longer be a starting point.
 
-**Not decided:** whether the re-scan after a boss win is also split.
+**How it is built (Claude, Dec 17, S-261 and S-262):**
+- Part 1: groups 1 to 4 (short a and i through blends) and the dock story. Part 2: groups 5 to 8 and the mine story. Part 3: groups 9 to 12 and the ledge story.
+- A part is due once its level is won (W1-L1, W1-L2, W1-L3). Parts 2 and 3 also need one more battle since the part before, so a student never gets two parts in a row.
+- A part closed before it ends starts over. Finished parts are kept on the device for that student code.
+- Stop rules carry across parts: two weak groups in a row end the words for good (later parts are a story only); story 1 read aloud under 10 words right ends the stories (later parts are words only). If nothing is left, the record goes at once.
+- One scan record after the last part, reason `start`. Its minutes are the parts' minutes added up. A `pieces` list gives, for each part, the level that opened it, battles played and levels won before it, the day, minutes, words answered and the story read. The Sheet keeps it in its data column (no Sheet change).
+- Reward: 10 cogs for each finished part (30 in all), the same for any answers.
+- Next level on the results screen goes to the title screen when a part is due, so the part is not skipped.
+
+**Changed with it (Claude's call, Dec 17):** no re-scan after W1-L5. The baseline now ends after W1-L3, only two levels before that boss, so a re-scan there would measure almost nothing. The first re-scan is after the World 2 boss (W2-L5).
+
+**Re-scans after boss wins stay whole for now** (one sitting, about 10 minutes, as before). By then the student has played many levels, and a whole sitting keeps every re-scan the same. Mr. Scott may still want them split for game feel (question in the Dec 17 session).
 
 ## Rules for both parts (structured literacy practice)
 

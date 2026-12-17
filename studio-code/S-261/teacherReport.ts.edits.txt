@@ -1,0 +1,63 @@
+EDITS FOR src/lib/teacherReport.ts  (4 edits)
+Written and tested by Claude on Studio commit 409fc2f. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 321) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+export interface ScanRecord extends RecordBase {
+----- REPLACE it with this exact text -----
+
+/** S-261: one part of a baseline read in three parts (after W1-L1, W1-L2 and W1-L3). */
+export interface ScanPiece {
+  part: number;
+  /** The level whose win opened this part. */
+  after: string;
+  /** Battles played (wins and losses) before this part, or null if the game did not say. */
+  battles: number | null;
+  /** Levels won before this part. */
+  levelsWon: number;
+  /** The day the part was read (device date, YYYY-MM-DD). */
+  day: string;
+  minutes: number;
+  /** Words answered in this part. */
+  words: number;
+  /** The story read in this part, or ''. */
+  passage: string;
+}
+
+export interface ScanRecord extends RecordBase {
+----- END -----
+
+===== EDIT 2 of 4 (near line 336) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  checker: Record<CheckerId, number>;
+}
+----- REPLACE it with this exact text -----
+  checker: Record<CheckerId, number>;
+  /** S-261: present when the baseline was read in parts. */
+  pieces?: ScanPiece[];
+}
+----- END -----
+
+===== EDIT 3 of 4 (near line 542) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    checker: Record<CheckerId, number>;
+  },
+----- REPLACE it with this exact text -----
+    checker: Record<CheckerId, number>;
+    pieces?: ScanPiece[];
+  },
+----- END -----
+
+===== EDIT 4 of 4 (near line 561) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    checker: scan.checker,
+  };
+----- REPLACE it with this exact text -----
+    checker: scan.checker,
+    ...(scan.pieces && scan.pieces.length ? { pieces: scan.pieces } : {}),
+  };
+----- END -----

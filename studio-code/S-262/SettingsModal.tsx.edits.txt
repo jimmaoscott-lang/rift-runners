@@ -1,0 +1,65 @@
+EDITS FOR src/components/SettingsModal.tsx  (5 edits)
+Written and tested by Claude on Studio commit 409fc2f. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 61) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  scanDue,
+  skipDueScan,
+----- REPLACE it with this exact text -----
+  scanDue,
+  scanDueLabel,
+  baselinePartsDone,
+  skipDueScan,
+----- END -----
+
+===== EDIT 2 of 5 (near line 178) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-220: Teacher report Rift Scan status & controls
+  const [scanDueReason, setScanDueReason] = useState<string | null>(() =>
+----- REPLACE it with this exact text -----
+  // S-220: Teacher report Rift Scan status & controls
+  const battlesPlayed = progress.wins + (progress.losses || 0);
+  const [scanDueReason, setScanDueReason] = useState<string | null>(() =>
+----- END -----
+
+===== EDIT 3 of 5 (near line 179) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const [scanDueReason, setScanDueReason] = useState<string | null>(() =>
+    scanDue(progress.levelDifficultyStars)
+  );
+----- REPLACE it with this exact text -----
+  const [scanDueReason, setScanDueReason] = useState<string | null>(() =>
+    scanDue(progress.levelDifficultyStars, battlesPlayed)
+  );
+----- END -----
+
+===== EDIT 4 of 5 (near line 188) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    setRepStatus(reportStatus());
+    setScanDueReason(scanDue(progress.levelDifficultyStars));
+    setScansOnDevice(loadReportStore().scans);
+----- REPLACE it with this exact text -----
+    setRepStatus(reportStatus());
+    setScanDueReason(scanDue(progress.levelDifficultyStars, battlesPlayed));
+    setScansOnDevice(loadReportStore().scans);
+----- END -----
+
+===== EDIT 5 of 5 (near line 1647) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                      Rift Scan due:{' '}
+                      <strong className="text-white">{scanDueReason || 'No'}</strong>
+                    </div>
+----- REPLACE it with this exact text -----
+                      Rift Scan due:{' '}
+                      <strong className="text-white">
+                        {scanDueReason ? scanDueLabel(progress.levelDifficultyStars, battlesPlayed) : 'No'}
+                      </strong>
+                    </div>
+                    <div>
+                      Baseline parts done:{' '}
+                      <strong className="text-white">{baselinePartsDone()} of 3</strong>
+                    </div>
+----- END -----

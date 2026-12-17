@@ -1,0 +1,156 @@
+EDITS FOR src/components/RiftScanScreen.tsx  (12 edits)
+Written and tested by Claude on Studio commit 409fc2f. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 12 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 12 (near line 10) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  cancelTeacherScan,
+  createScan,
+  currentPassage,
+----- REPLACE it with this exact text -----
+  cancelTeacherScan,
+  createScanFor,
+  scanPartInfo,
+  currentPassage,
+----- END -----
+
+===== EDIT 2 of 12 (near line 36) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  levelDifficultyStars: StoredProgress['levelDifficultyStars'];
+  spanishCaptions: boolean;
+----- REPLACE it with this exact text -----
+  levelDifficultyStars: StoredProgress['levelDifficultyStars'];
+  /** S-261: battles played (progress.wins + progress.losses), saved with each baseline part. */
+  battlesPlayed: number;
+  spanishCaptions: boolean;
+----- END -----
+
+===== EDIT 3 of 12 (near line 99) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  levelDifficultyStars,
+  spanishCaptions,
+----- REPLACE it with this exact text -----
+  levelDifficultyStars,
+  battlesPlayed,
+  spanishCaptions,
+----- END -----
+
+===== EDIT 4 of 12 (near line 105) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const [started, setStarted] = useState(false);
+  const [scan, setScan] = useState<ScanState>(() => createScan(reason));
+
+----- REPLACE it with this exact text -----
+  const [started, setStarted] = useState(false);
+  const [scan, setScan] = useState<ScanState>(() => createScanFor(reason));
+
+----- END -----
+
+===== EDIT 5 of 12 (near line 172) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      finishedRef.current = true;
+      finishRiftScan(scan, levelDifficultyStars);
+    }
+----- REPLACE it with this exact text -----
+      finishedRef.current = true;
+      finishRiftScan(scan, levelDifficultyStars, new Date(), battlesPlayed);
+    }
+----- END -----
+
+===== EDIT 6 of 12 (near line 174) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+  }, [started, scan, levelDifficultyStars]);
+
+----- REPLACE it with this exact text -----
+    }
+  }, [started, scan, levelDifficultyStars, battlesPlayed]);
+
+----- END -----
+
+===== EDIT 7 of 12 (near line 258) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    sound.sfx('select');
+    setScan(createScan(reason));
+    setStarted(true);
+----- REPLACE it with this exact text -----
+    sound.sfx('select');
+    setScan(createScanFor(reason));
+    setStarted(true);
+----- END -----
+
+===== EDIT 8 of 12 (near line 504) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  const introEn = reason === 'start' ? SCAN_TEXT.intro : SCAN_TEXT.introAgain;
+  const introEs = reason === 'start' ? SCAN_TEXT.introEs : SCAN_TEXT.introAgainEs;
+  const introAudioId = reason === 'start' ? 'scan.intro' : 'scan.introAgain';
+
+----- REPLACE it with this exact text -----
+
+  // S-261: a baseline part has its own intro and done lines.
+  const part = scanPartInfo(scan);
+  const introEn = part ? SCAN_TEXT.partIntro[part.part - 1] : reason === 'start' ? SCAN_TEXT.intro : SCAN_TEXT.introAgain;
+  const introEs = part ? SCAN_TEXT.partIntroEs[part.part - 1] : reason === 'start' ? SCAN_TEXT.introEs : SCAN_TEXT.introAgainEs;
+  const introAudioId = part ? `scan.part${part.part}` : reason === 'start' ? 'scan.intro' : 'scan.introAgain';
+  const partMidway = Boolean(part && !part.last);
+  const doneTitle = part && !part.last ? SCAN_TEXT.partDoneTitle[part.part - 1] : SCAN_TEXT.doneTitle;
+  const doneLine = partMidway ? SCAN_TEXT.partDoneLine : SCAN_TEXT.doneLine;
+  const doneLineEs = partMidway ? SCAN_TEXT.partDoneLineEs : SCAN_TEXT.doneLineEs;
+  const doneAudioId = partMidway ? 'scan.partDone' : 'scan.doneLine';
+
+----- END -----
+
+===== EDIT 9 of 12 (near line 1084) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              >
+                {SCAN_TEXT.doneTitle}
+              </h2>
+----- REPLACE it with this exact text -----
+              >
+                {doneTitle}
+              </h2>
+----- END -----
+
+===== EDIT 10 of 12 (near line 1091) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                <p className="text-lg sm:text-xl font-bold leading-snug text-white">
+                  {SCAN_TEXT.doneLine}
+                </p>
+----- REPLACE it with this exact text -----
+                <p className="text-lg sm:text-xl font-bold leading-snug text-white">
+                  {doneLine}
+                </p>
+----- END -----
+
+===== EDIT 11 of 12 (near line 1095) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  <p className="text-base sm:text-lg font-medium leading-snug text-cyan-200">
+                    {SCAN_TEXT.doneLineEs}
+                  </p>
+----- REPLACE it with this exact text -----
+                  <p className="text-base sm:text-lg font-medium leading-snug text-cyan-200">
+                    {doneLineEs}
+                  </p>
+                )}
+                {part && (
+                  <p data-testid="scan-cogs-line" className="text-base sm:text-lg font-bold leading-snug text-amber-200">
+                    {SCAN_TEXT.cogsLine}
+                    {spanishCaptions && <span className="block font-medium text-cyan-200">{SCAN_TEXT.cogsLineEs}</span>}
+                  </p>
+----- END -----
+
+===== EDIT 12 of 12 (near line 1102) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                onClick={() =>
+                  void sound.speakUI('scan.doneLine', SCAN_TEXT.doneLine)
+                }
+----- REPLACE it with this exact text -----
+                onClick={() =>
+                  void sound
+                    .speakUI(doneAudioId, doneLine)
+                    .then(() => (part ? sound.speakUI('scan.cogs', SCAN_TEXT.cogsLine) : undefined))
+                }
+----- END -----

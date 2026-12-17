@@ -1,0 +1,52 @@
+EDITS FOR src/App.tsx  (4 edits)
+Written and tested by Claude on Studio commit 409fc2f. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 520) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    ) {
+      const due = scanDue(progress.levelDifficultyStars);
+      setActiveScanReason(due);
+----- REPLACE it with this exact text -----
+    ) {
+      const due = scanDue(progress.levelDifficultyStars, progress.wins + (progress.losses || 0));
+      setActiveScanReason(due);
+----- END -----
+
+===== EDIT 2 of 4 (near line 531) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    progress.levelDifficultyStars,
+  ]);
+----- REPLACE it with this exact text -----
+    progress.levelDifficultyStars,
+    progress.wins,
+    progress.losses,
+  ]);
+----- END -----
+
+===== EDIT 3 of 4 (near line 1869) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            levelDifficultyStars={progress.levelDifficultyStars}
+            spanishCaptions={settings.spanishCaptions}
+----- REPLACE it with this exact text -----
+            levelDifficultyStars={progress.levelDifficultyStars}
+            battlesPlayed={progress.wins + (progress.losses || 0)}
+            spanishCaptions={settings.spanishCaptions}
+----- END -----
+
+===== EDIT 4 of 4 (near line 2423) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  setShowHalfSpeedTip(false);
+                  dispatch({
+----- REPLACE it with this exact text -----
+                  setShowHalfSpeedTip(false);
+                  // S-261: a Rift Scan part is due: go to the title screen (it runs there), with the next level picked.
+                  const p = progressRef.current;
+                  if (scanDue(p.levelDifficultyStars, p.wins + (p.losses || 0))) {
+                    dispatch({ type: 'RETURN_TITLE', levelId: activeLevel.nextLevelId! });
+                    return;
+                  }
+                  dispatch({
+----- END -----

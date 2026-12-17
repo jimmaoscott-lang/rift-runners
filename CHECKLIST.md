@@ -418,7 +418,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L3 stages 6 to 9: tested (Test 118), fixes in (Test 121), **closed Dec 17** at Mr. Scott's word; golden set tools/studio-tests/golden_409fc2f_w5l3.json
   - [ ] Christmas break, Mr. Scott, at his own pace: the mic test page (rebuilt Dec 17 from Studio 409fc2f, World 5 levels in); grirn and war by ear on the listening page; the six new rule cards on the learning card page
   - [x] Rift Scan placement decided (Mr. Scott, Dec 17): three short pieces, one after each of World 1 Levels 1, 2 and 3 (docs/RIFT-SCAN.md)
-  - [ ] Rift Scan in three pieces: prewrite the logic and write the prompts (Opus), Mr. Scott runs them, Claude tests. Do this before the first students start
+  - [x] Rift Scan in three pieces: logic and screen prewritten and tested (Dec 17, studio-code/S-261, S-262; 79 of 79 unit, 74 of 74 browser at both sizes); prompts S-261 to S-263 written
+  - [ ] Mr. Scott runs S-261, S-262, S-263 and syncs after S-263; Claude tests (Sonnet). Do this before the first students start
+  - [ ] Mr. Scott answers: should the re-scans after boss wins also come in parts? (Claude kept them whole)
   - [ ] W5-L4 brief (stage 1, Opus)
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
 - [x] Test 120: 6th weapon cut off on the bottom bar. S-260 in and tested with S-259 and S-252 (Test 121, Studio 409fc2f, Dec 17)

@@ -23,6 +23,123 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Rift Scan in three parts: one batch (Dec 17)
+
+Mr. Scott's decision (Dec 17): students play World 1 Level 1 before any scan; the baseline comes in three short parts, after Levels 1, 2 and 3. Run S-261, then S-262, then S-263. Sync once, after S-263. Design: docs/RIFT-SCAN.md.
+
+---
+
+## S-261: Rift Scan in three parts (logic)
+
+Status: ready
+Prewritten code: yes (studio-code/S-261)
+Goes with: CHECKLIST "Rift Scan in three pieces". Run first.
+
+Why: a reading test before any play may turn students off. The scan moves after Level 1 and splits into three parts of about 3 to 4 minutes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-261: Rift Scan in three parts, the logic. Do only this task.
+
+This is prewritten code: copy studio-code/S-261 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Do not retype, reorder or change anything.
+1. Copy studio-code/S-261/riftScan.ts whole over src/lib/riftScan.ts.
+2. Apply studio-code/S-261/teacherReport.ts.edits.txt to src/lib/teacherReport.ts. It lists FIND and REPLACE blocks; apply them in order, each FIND appears once. If a FIND is not in the file, stop and tell Mr. Scott.
+Do not copy the .mts test files.
+Leave alone: every other file, every screen, the words, the stories, the questions, save data of other features, and the Sheet script. The scan screen changes in the next task (S-262).
+
+Add this to the "Mr. Scott's decisions" section of BUILD.md: "Rift Scan placement (Mr. Scott, Dec 17): no scan before World 1 Level 1. The first scan comes in three short parts, after wins on W1-L1, W1-L2 and W1-L3 (four word groups and one story each; the stop rules carry across parts; 10 cogs for finishing each part, never more for being right). One scan record is sent after the last part. No re-scan after W1-L5; the first re-scan is after the World 2 boss. Teacher scans and re-scans run whole. Built from studio-code/S-261 and S-262."
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-261: Rift Scan in three parts, logic (studio-code/S-261)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. With a runner code saved and no level won, no scan shows and Level 1 starts. (Until S-262 the scan after a Level 1 win still runs whole. That is expected.)
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+riftScan.ts equals studio-code/S-261 exactly; teacherReport.ts equals the edits; s261.test.mts 79 of 79.
+
+---
+
+## S-262: Rift Scan in three parts (screen)
+
+Status: ready
+Prewritten code: yes, as a starting point (studio-code/S-262)
+Goes with: run after S-261.
+
+Why: the scan screen has to show which part this is, say when the next part comes, and pay the cogs.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-262: Rift Scan in three parts, the screen. Do only this task. S-261 must already be built.
+
+Apply the prewritten edits from studio-code/S-262 in the jimmaoscott-lang/rift-runners repo. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/RiftScanScreen.tsx: RiftScanScreen.tsx.edits.txt
+- src/App.tsx: App.tsx.edits.txt
+- src/components/SettingsModal.tsx: SettingsModal.tsx.edits.txt
+
+What the student sees (exact text comes from SCAN_TEXT in src/lib/riftScan.ts; do not retype it):
+1. Part intro: the title "Calibrating your rift gear", then "Gear check, part 1 of 3. A few words and one short story. There is no timer." (part 2 and 3 say 2 and 3). Spanish line under it when Spanish captions are on.
+2. End of part 1 or 2: "Part 1 of 3 done" (or 2), then "Nice work, runner. The next part comes after your next level." Then "You earned 10 cogs for finishing." Spanish lines under each when Spanish captions are on.
+3. End of the last part: "Gear calibrated", "Thanks, runner. Your gear is ready.", then the cogs line.
+4. The done speaker reads the done line, then the cogs line.
+5. Next level on the results screen: when a scan part is due, it goes to the title screen with the next level picked, and the part shows there.
+6. Teacher Mode, Settings, Teacher report: "Rift Scan due:" shows words such as "Baseline part 2 of 3", and a new row "Baseline parts done: 1 of 3".
+
+You may restyle the cogs line to match the skin shop's look (a cog icon is fine). Keep it under the done line, readable, with no score or percent anywhere on the scan.
+Leave alone: the word check, the stories, the questions, the Rift Seal reader, scoring, the progress bar logic, Escape and close behavior, the Spanish question and code card order, and every other screen.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-262: Rift Scan in three parts, screen (studio-code/S-262)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On a fresh browser with a runner code: win Level 1, press Next level. The title screen shows "Gear check, part 1 of 3". Finish it: "Part 1 of 3 done" and "You earned 10 cogs for finishing." Open Skins: 10 more cogs than before.
+3. Win Level 2: part 2 shows. Win Level 3: part 3 ends on "Gear calibrated".
+4. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+The three files equal the S-262 edits (looks may differ); tools/studio-tests/s261.py at 1366 x 768 and 1093 x 614 (74 of 74 each on the scratch build); s219_221.py for the older scan paths (teacher scan, mic path).
+
+---
+
+## S-263: Rift Scan part clips
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: run after S-262. Sync now (end of the batch).
+
+Why: every line on the scan has a speaker, and each must play a recorded voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-263: Rift Scan part clips. Audio only: change no code. Do only this task. S-262 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda, as in BUILD.md section 5, like the other scan lines. Append to the end of public/assets/audio/ui/sprite.mp3 and add each id to its manifest. Do not move or re-record any existing clip. Record exactly this text:
+   scan.part1: "Gear check, part 1 of 3. A few words and one short story. There is no timer."
+   scan.part2: "Gear check, part 2 of 3. A few words and one short story. There is no timer."
+   scan.part3: "Gear check, part 3 of 3. A few words and one short story. There is no timer."
+   scan.partDone: "Nice work, runner. The next part comes after your next level."
+   scan.cogs: "You earned 10 cogs for finishing."
+Say "1 of 3" as "one of three".
+
+Then run npm run check:audio (none of the five may be reported), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-263: Rift Scan part clips scan.part1, scan.part2, scan.part3, scan.partDone, scan.cogs."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio reports none of the five.
+2. On a part intro and a part done screen, the speaker plays a recorded voice (not the computer voice).
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+The ui manifest holds the five ids, no older clip moved; each speaker plays its own clip in the browser; the listening page gets the five under Changed only (rebuild it).
+
+---
+
 ## W5-L3 Obsidian Hall: the two batches (stage 2, Dec 16)
 
 1. **Words:** S-253 (code), then S-254 (clips, needs voice credits). Sync after S-254. Then the listening page (stage 4).
