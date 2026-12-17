@@ -119,3 +119,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 
 - `s252_260_check.py PORT` (Dec 17, Test 121): the bottom weapon bar at 1920, 1536, 1440, 1366 and 1093 wide with six-digit totals, Spanish names off and on (bar scrollWidth equals clientWidth, six cards inside), and the scout card's Got it button after a miss at both test sizes. Env `STUDIO` is the Studio clone (for the scout answers).
 - `golden_409fc2f_w5l2.json` and `golden_409fc2f_w5l3.json` (with `.log`, Dec 17): golden plans for Lava Steps and Obsidian Hall at their final health. Use with `golden_a10568b_w5l1.json` for `check`. Saved with the scratch bot.ts returning `allEvaluated`.
+- `w5l4/s273_275.py W H` (Dec 17, Test 128): Charger Ridge Expert health, a charging Rock Charger zapped while the Shock Trap waits, spark and ice stun looks. Opens on Normal (Expert is locked until a Hard win).

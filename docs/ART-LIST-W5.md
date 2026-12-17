@@ -359,7 +359,7 @@ Reading lesson: every r sound together (the boss review). The first spiral map: 
 
 **Order (map first):** the map (W5-L5-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites can be banked any time before the World sitting. The style lock is already inside the map request below: paste the request as it is.
 
-### [ ] W5-L5-A. Map: Titan Forge
+### [x] W5-L5-A. Map: Titan Forge
 
 - **Where used:** the battlefield of W5-L5. Claude traces the road, the forge and the tower ground on it (stage 1b), so the road must follow the layout below and the sketch `docs/W5-L5-map-sketch.png`.
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -380,7 +380,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w5_l5_titan_forge_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W5-L5-B. Plasma Cannon (tower sprite)
+### [x] W5-L5-B. Plasma Cannon (tower sprite)
 
 - **Where used:** the new tower (code id `plasma`, cost 190, long range, a big fire blast with a wide splash). Tower bar, Loadout, Level Report, Intel and the map.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a heavy short cannon with a glowing white-orange plasma chamber in rings of dark iron, the muzzle glowing.
@@ -393,7 +393,7 @@ Save as src/assets/images/map_w5_l5_titan_forge_<number>.jpg, 1400 x 782 JPG, un
 Make a game sprite of a Plasma Cannon tower for a teen fantasy tower defense game, in the same style as the Cryo Cannon sprite (src/assets/images/sprite_cryo_cannon_1797305271622.jpg). A wooden barrel base with iron bands and one small purple gem, and on top a heavy short cannon of dark iron with a glowing white-orange plasma chamber held in thick iron rings, the muzzle glowing hot. Serious fantasy style, not cute. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_plasma_cannon_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W5-L5-C. The Ashfall Titan (boss sprite)
+### [x] W5-L5-C. The Ashfall Titan (boss sprite)
 
 - **Where used:** the World 5 boss (code id `ashtitan`, health 4,600 before the level's health number, armored, drawn 1.6 times a normal creature). It walks slowly up the road in the Final Wave.
 - **Must show:** a giant made of black basalt and cooled lava plates, broad shoulders, glowing orange cracks all over, a smoldering ash cloud rising off its back, a huge stone hammer or a forge-anvil fist, purple rift glow in the eyes and the chest crack. Walking, facing right. As impressive as the Frostfang Wyrm and the Leviathan.
@@ -406,7 +406,7 @@ Make a game sprite of a Plasma Cannon tower for a teen fantasy tower defense gam
 Make a game sprite of the Ashfall Titan, the boss of the volcano world in a teen fantasy tower defense game, in the same style as the Leviathan sprite (src/assets/images/sprite_leviathan_boss_1797142791869.jpg). A towering giant built of black basalt and cooled lava plates, with broad shoulders, glowing orange cracks all over its body, a cloud of smoldering ash rising off its back, one fist like a forge anvil, and purple glowing eyes and a purple glow in a crack in its chest. Walking, facing right. Huge, heavy and menacing, an epic boss. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_ash_titan_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W5-L5-D. Fire Elemental (creature sprite)
+### [x] W5-L5-D. Fire Elemental (creature sprite)
 
 - **Where used:** the new creature (code id `fireelemental`, health 260, fireproof, frost hurts it twice as much). It also bursts out beside the Titan when the Titan is hurt.
 - **Must show:** a walking shape made of living flame around a dark core of glowing coal, flame arms, bright yellow-orange in the middle and red at the edges, purple glow in the eyes. A beast shape on two legs, facing right.

@@ -31,7 +31,7 @@ Run S-273, then S-274, then S-275. Sync once after S-275.
 
 ## S-273: Charger Ridge Expert health
 
-Status: ready
+Status: tested (Test 128, Studio 60ffa0c)
 Prewritten code: yes (studio-code/S-273)
 Goes with: Test 127, problem 3. Mr. Scott's dial play (Expert health 130% felt right).
 
@@ -59,7 +59,7 @@ Studio level1.ts equals studio-code/S-273 applied to 3540788.
 
 ## S-274: Shock Trap always zaps a charging Rock Charger
 
-Status: ready
+Status: tested (Test 128, Studio 60ffa0c)
 Prewritten code: yes (studio-code/S-274)
 Goes with: Test 127, problem 1. Run after S-273.
 
@@ -87,7 +87,7 @@ Both files equal studio-code/S-274 applied after S-273.
 
 ## S-275: the Shock Trap's stun looks like a shock
 
-Status: ready
+Status: tested (Test 128, Studio 60ffa0c)
 Prewritten code: no (look only)
 Goes with: Test 127, problem 2. Run after S-274. Sync after this one.
 

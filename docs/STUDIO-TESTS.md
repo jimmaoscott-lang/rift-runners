@@ -4,6 +4,20 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 128: S-273 to S-275 checked (Studio 60ffa0c, December 17)
+
+- **Code:** level1.ts and sim.ts equal the studio-code edits applied to 3540788 exactly. CanvasBattleEngine.ts differs from the S-274 edit only by the S-275 look lines. BUILD.md has the decision line.
+- **Lint and build** pass.
+- **Trap (tools/studio-tests/w5l4/s273_275.py):** 8 of 8 at 1366 x 768 and 1093 x 614. The hound takes the zap, a charging Rock Charger behind it is zapped at once and stops, the trap's wait is not reset, a walking charger waits for the next zap. Sparks and ZAP! show with no ice block; a frost stun still shows ice.
+- **w5l4_play:** 24 of 24 at both sizes (its health line now expects 0.17).
+- **Lab, saved smart plan on Expert, 95% reader:** 6 of 8 (report seeds, Anchor 10.8) and 7 of 8 (seeds 11 to 18, Anchor 13.0). Winnable.
+- **Also synced:** the Titan Forge map (map_w5_l5_titan_forge_1797526636604.jpg) and the Plasma Cannon, Fire Elemental and Ashfall Titan sprites, not wired in. A first look: the map follows the sketch. Not traced yet.
+- **Not tested:** audio, the real mic, the speech worker.
+
+**Problems:** none. Test 127's three problems are closed.
+
+---
+
 ## Test 127: Mr. Scott's Charger Ridge Expert play (Studio 3540788, December 17)
 
 Mr. Scott played Expert and won with the Anchor at 20/20 into the bonus waves. He tried Expert health at 130% on the dials and it felt right. Claude read the code and ran the Lab.
