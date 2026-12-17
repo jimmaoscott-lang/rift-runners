@@ -1,0 +1,16 @@
+EDITS FOR src/components/RiftSealScreen.tsx  (1 edit)
+Written and tested by Claude on Studio commit e9dde1c. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 265) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        const speed = recordSealRead(seal.id, length, r);
+        logSealRead({ passage: seal.id, length, mode: 'aloud', right: r.wordsRight, total: r.wordsTotal, wcpm: r.wcpm }); // S-217
+        const amount = sealPay(level, true, result);
+----- REPLACE it with this exact text -----
+        const speed = recordSealRead(seal.id, length, r);
+        logSealRead({ passage: seal.id, length, mode: 'aloud', right: r.wordsRight, total: r.wordsTotal, wcpm: r.wcpm, missed: r.missed, cold: speed.isFirst }); // S-217, S-265
+        const amount = sealPay(level, true, result);
+----- END -----

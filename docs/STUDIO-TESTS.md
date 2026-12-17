@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 122: S-261, S-262 and S-263 checked (Studio e9dde1c, December 17)
+
+Mr. Scott ran all three and synced once. Claude (Opus) checked the sync on a clean copy; Studio repo only read.
+
+- **Code:** riftScan.ts equals studio-code/S-261 exactly; teacherReport.ts, RiftScanScreen.tsx, App.tsx and SettingsModal.tsx equal the S-261 and S-262 edits applied to 409fc2f exactly (no AI Studio changes to the look).
+- **Clips:** the ui manifest adds exactly scan.part1, scan.part2, scan.part3, scan.partDone and scan.cogs (English), appended at the end; no older clip moved. check:audio reports none of the five (its 204 flags are older clips already passed by ear).
+- **Lint and build** pass. **s261.test.mts** 79 of 79 on the synced code.
+- **Browser** (tools/studio-tests/s261.py, tap path, wins set in saved progress): **74 of 74 at 1366 x 768 and 74 of 74 at 1093 x 614.** No scan before a win; parts 1, 2 and 3 after W1-L1, L2, L3 with the right first words (cab, notch, steam), part screens, cogs lines in English and Spanish, 10, 20, 30 cogs, one record after part 3 with the three parts and battles 1, 2, 3, teacher rows, console clean.
+
+**Problems:** none ranked. The same day Mr. Scott changed the plan to two scans only (S-264) and asked for more from the Rift Seals (S-265); see those prompts.
+
+**Mr. Scott checks by hand** (headless cannot): the five new clips by ear on a part screen; Next level after a real Level 1 win goes to the title screen and part 1 shows; a real mic read during a part.
+
+---
+
 ## Test 121: S-259, S-252 and S-260 checked (Studio 409fc2f, December 16 sync, checked December 17)
 
 One sync, five files: `src/App.tsx`, `src/components/ScoutReportCard.tsx`, the word sprite and its manifest, the Studio session log.

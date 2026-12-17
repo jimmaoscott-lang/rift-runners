@@ -14,7 +14,7 @@ The student sees "Gear calibrated" and a thank-you at the end. The numbers go to
 ## When it runs
 
 - **Start:** in three parts after World 1 Levels 1, 2 and 3 (Mr. Scott, Dec 17; see below). This replaced "right after the student enters a code, before any level" (S-261 and S-262).
-- **Re-scan:** the next time the student opens the title screen after winning a boss level for the first time (W2-L5, W3-L6, W4-L5, and each later boss; W1-L5 dropped Dec 17). Same words, same passages, no practice between.
+- **End scan (Mr. Scott, Dec 17: "once during the first world split up, once at the end same test. compare those two"):** one more scan, the same 48 words and three stories in one sitting. It comes after the final world's boss win once that level is built; until then the teacher gives it with Start a Rift Scan. **No re-scans after boss levels** (S-264). Fluency between the two scans comes from the Rift Seals (S-265).
 - **Teacher:** Teacher settings can start a scan at any time (reason `teacher`).
 - **No code, no scan.** A device with no student code never runs it on its own (public players are not tested).
 
@@ -44,9 +44,7 @@ Mr. Scott's worry (Dec 17): a test before any play may turn students off before 
 - Reward: 10 cogs for each finished part (30 in all), the same for any answers.
 - Next level on the results screen goes to the title screen when a part is due, so the part is not skipped.
 
-**Changed with it (Claude's call, Dec 17):** no re-scan after W1-L5. The baseline now ends after W1-L3, only two levels before that boss, so a re-scan there would measure almost nothing. The first re-scan is after the World 2 boss (W2-L5).
-
-**Re-scans after boss wins stay whole for now** (one sitting, about 10 minutes, as before). By then the student has played many levels, and a whole sitting keeps every re-scan the same. Mr. Scott may still want them split for game feel (question in the Dec 17 session).
+**Only two scans (Mr. Scott, Dec 17, later the same day):** the baseline above and one end scan, the same test, compared with each other. No re-scans after boss levels (S-264 empties the boss list). The end scan runs whole: it is the last thing a student does, so there are no later levels to split it across. Fluency in between: every Rift Seal record now keeps the cold first read, the read count, the best re-read, the missed words and whether it was the first read of that passage (S-265). Seals start at the World 3 boss level.
 
 ## Rules for both parts (structured literacy practice)
 

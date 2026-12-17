@@ -2,7 +2,7 @@
 Usage: python3 -I s261.py WIDTH HEIGHT  (serve dist under /rift-runners-studio/ on port 8765 first)
 Helpers copied from s219_221.py. Wins are set in saved progress, so no battle is played here.
 """
-import asyncio, sys, re, json
+import asyncio, sys, re, json, os
 from playwright.async_api import async_playwright
 URL = "http://localhost:8765/rift-runners-studio/"
 KEY = 'rift_runners_gemini_w1l1_v1'
@@ -187,7 +187,7 @@ async def run_part(pg, n, first_word, last):
   ck(f"P{n} Continue closes the scan", not await scan_open(pg))
 
 async def main():
-  import os; os.makedirs(OUT, exist_ok=True)
+  os.makedirs(OUT, exist_ok=True)
   async with async_playwright() as p:
     b = await p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
     posts = []
@@ -237,8 +237,11 @@ async def main():
     await set_wins(pg, ['w1-l1', 'w1-l2', 'w1-l3', 'w1-l4', 'w1-l5'])
     ck("R no re-scan after W1-L5", not await scan_open(pg))
     await set_wins(pg, ['w1-l1', 'w1-l2', 'w1-l3', 'w1-l4', 'w1-l5', 'w2-l5'])
-    t = await stext(pg)
-    ck("R World 2 boss win: whole re-scan with the 'again' intro", "Time to calibrate your gear again." in t, t[:200])
+    if os.environ.get('BEFORE_S264'):  # Test 122 (Studio e9dde1c) ran with this set: W2-L5 still brought a re-scan
+      t = await stext(pg)
+      ck("R World 2 boss win: whole re-scan with the 'again' intro", "Time to calibrate your gear again." in t, t[:200])
+    else:  # S-264: only two scans; no boss level brings a scan
+      ck("R no re-scan after the World 2 boss (S-264)", not await scan_open(pg))
     ck("R console clean", not pg._errs, pg._errs[:3])
     await b.close()
   print(f"{sum(R)} of {len(R)} passed at {Wd} x {Ht}")

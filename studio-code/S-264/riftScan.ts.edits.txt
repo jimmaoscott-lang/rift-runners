@@ -1,0 +1,46 @@
+EDITS FOR src/lib/riftScan.ts  (3 edits)
+Written and tested by Claude on Studio commit e9dde1c. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 16) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// One scan record is sent when the last part ends. Each finished part pays SCAN_PART_COGS cogs, never more for
+// being right. A teacher scan and the re-scans after boss wins still run whole, in one sitting.
+//
+----- REPLACE it with this exact text -----
+// One scan record is sent when the last part ends. Each finished part pays SCAN_PART_COGS cogs, never more for
+// being right. S-264: the only other scan is the end scan (a teacher scan, or after the final boss once it is listed
+// in SCAN_AFTER_BOSSES), the same test in one sitting. No re-scans after boss levels.
+//
+----- END -----
+
+===== EDIT 2 of 3 (near line 450) =====
+----- FIND this exact text (it appears once; keep every space) -----
+/**
+ * Boss levels. The first win of each (any difficulty) brings a re-scan the next time the title screen opens.
+ * Add each new world's boss level here when it is built.
+ * S-261: no re-scan after W1-L5. The baseline ends after W1-L3, only two levels before it; the first re-scan is
+ * after the World 2 boss.
+ */
+----- REPLACE it with this exact text -----
+/**
+ * The end scan. The first win of a level listed here brings the one end scan (the same test as the baseline, in one
+ * sitting) the next time the title screen opens.
+ * S-264 (Mr. Scott, Dec 17): only two scans, the baseline in World 1 and one at the end; fluency in between comes from
+ * the Rift Seals. No re-scan after boss levels. Put the final world's boss level here when it is built. Until then a
+ * teacher gives the end scan with "Start a Rift Scan" in Teacher settings.
+ */
+----- END -----
+
+===== EDIT 3 of 3 (near line 455) =====
+----- FIND this exact text (it appears once; keep every space) -----
+ */
+export const SCAN_AFTER_BOSSES: LevelId[] = ['w2-l5', 'w3-l6', 'w4-l5'];
+
+----- REPLACE it with this exact text -----
+ */
+export const SCAN_AFTER_BOSSES: LevelId[] = [];
+
+----- END -----

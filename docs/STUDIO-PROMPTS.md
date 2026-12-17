@@ -23,6 +23,76 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Two scans and the Seal record: one batch (Dec 17, later)
+
+Mr. Scott's decision (Dec 17): only two scans, the baseline (three parts in World 1) and one end scan, the same test; fluency in between comes from the Rift Seals. Run S-264, then S-265. Sync once, after S-265. Both are logic only; students see no change.
+
+---
+
+## S-264: Only two Rift Scans
+
+Status: ready
+Prewritten code: yes (studio-code/S-264)
+Goes with: Mr. Scott's Dec 17 decision (two scans only). Run first.
+
+Why: no re-scans after boss levels. The baseline and one end scan are compared; the Rift Seals give the fluency in between.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-264: Only two Rift Scans. Do only this task.
+
+This is prewritten code: apply studio-code/S-264/riftScan.ts.edits.txt from the jimmaoscott-lang/rift-runners repo to src/lib/riftScan.ts exactly. Read its README.md first. It lists FIND and REPLACE blocks; apply them in order, each FIND appears once. If a FIND is not in the file, stop and tell Mr. Scott. Do not copy the test file.
+Leave alone: every other file and every screen. The Teacher settings button "Start a Rift Scan" stays as it is: it is how a teacher gives the end scan.
+
+In the "Mr. Scott's decisions" section of BUILD.md, replace the end of the Rift Scan placement entry ("No re-scan after W1-L5; the first re-scan is after the World 2 boss. Teacher scans and re-scans run whole.") with: "Only two scans (Mr. Scott, Dec 17): the baseline in three parts in World 1, and one end scan, the same test in one sitting. No re-scans after boss levels. The end scan comes after the final world's boss once it is built; until then a teacher gives it with Start a Rift Scan. Fluency between the two scans comes from the Rift Seals."
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-264: only two Rift Scans (studio-code/S-264)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing looks different. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+riftScan.ts equals the S-264 edits; s264.test.mts 8 of 8.
+
+---
+
+## S-265: Rift Seal record keeps the cold read
+
+Status: ready
+Prewritten code: yes (studio-code/S-265)
+Goes with: run after S-264. Sync after this one.
+
+Why: when a student taps Read it again, the record kept only the newest read, so a practiced re-read replaced the cold first read and the Sheet's words a minute came out too high. This keeps the first read and adds the read count, the best re-read, the missed words and whether it was the first read of that passage ever.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-265: Rift Seal record keeps the cold read. Do only this task. S-264 must already be built.
+
+This is prewritten code: apply the .edits.txt files in studio-code/S-265 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each lists FIND and REPLACE blocks; apply them in order, each FIND appears once. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/teacherReport.ts: teacherReport.ts.edits.txt
+- src/components/RiftSealScreen.tsx: RiftSealScreen.tsx.edits.txt
+Do not copy the .mts files.
+Leave alone: every screen and what the student sees on the Rift Seal (first read, this read, personal best, Words to practice), the Sheet script and every other file.
+
+Add to the "Mr. Scott's decisions" section of BUILD.md: "Rift Seal record (Mr. Scott, Dec 17; built from studio-code/S-265): a level record's Seal part keeps the battle's first read (the cold read), plus the number of reads, the best words a minute of any re-read, the words missed in the first read, and whether it was the student's first read of that passage."
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-265: Rift Seal record keeps the cold read (studio-code/S-265)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. A Rift Seal still reads and shows its result as before.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+The two files equal the S-265 edits; s265.test.mts 7 of 7; Sheet script check with make_seal_record.mts 25 of 25.
+
+---
+
 ## Rift Scan in three parts: one batch (Dec 17)
 
 Mr. Scott's decision (Dec 17): students play World 1 Level 1 before any scan; the baseline comes in three short parts, after Levels 1, 2 and 3. Run S-261, then S-262, then S-263. Sync once, after S-263. Design: docs/RIFT-SCAN.md.
@@ -31,7 +101,7 @@ Mr. Scott's decision (Dec 17): students play World 1 Level 1 before any scan; th
 
 ## S-261: Rift Scan in three parts (logic)
 
-Status: ready
+Status: tested (Studio e9dde1c, Dec 17)
 Prewritten code: yes (studio-code/S-261)
 Goes with: CHECKLIST "Rift Scan in three pieces". Run first.
 
@@ -65,7 +135,7 @@ riftScan.ts equals studio-code/S-261 exactly; teacherReport.ts equals the edits;
 
 ## S-262: Rift Scan in three parts (screen)
 
-Status: ready
+Status: tested (Studio e9dde1c, Dec 17)
 Prewritten code: yes, as a starting point (studio-code/S-262)
 Goes with: run after S-261.
 
@@ -108,7 +178,7 @@ The three files equal the S-262 edits (looks may differ); tools/studio-tests/s26
 
 ## S-263: Rift Scan part clips
 
-Status: ready
+Status: tested (Studio e9dde1c, Dec 17)
 Prewritten code: no (audio only)
 Goes with: run after S-262. Sync now (end of the batch).
 

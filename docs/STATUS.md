@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 17, 2026 (Rift Scan in three parts prewritten, prompts S-261 to S-263 ready; W5-L4 brief half done). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 17, 2026 (Rift Scan in three parts built and tested; two scans only, S-264 and S-265 ready; W5-L4 brief half done). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 17, 2026 (Rift Scan in three parts prewritten, prompts S-261 to
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 17 (Test 122): **S-261 to S-263 built and synced (Studio e9dde1c), passed**: code equals studio-code exactly, five clips in, 74 of 74 at both sizes. Mr. Scott's new call: **only two scans** (the three-part baseline and one end scan, the same test, compared), fluency in between from the Rift Seals. S-264 (no re-scans after bosses) and S-265 (the Seal record keeps the cold first read, read count, best re-read, missed words) prewritten and tested.
 - Dec 17 (Opus): **Rift Scan in three parts prewritten and tested** (studio-code/S-261, S-262; prompts S-261 to S-263). No scan before a Level 1 win; one part after each of W1-L1, L2 and L3; 10 cogs a part; one record after the last part. No re-scan after W1-L5 (the first is after the World 2 boss). Unit 79 of 79, browser 74 of 74 at both sizes, Sheet script 25 of 25. **W5-L4 Charger Ridge brief half done** (docs/BRIEF-W5-L4.md): reading, Shock Trap, Rock Charger (new charge rule), Ember Hound, and the two-ridge map sketch (coverage 0.64, low by design: each tower guards one road). Mr. Scott approved the map, tower and creatures.
 - Dec 17: **W5-L2 Lava Steps and W5-L3 Obsidian Hall closed** at Mr. Scott's word; golden sets saved on Studio 409fc2f (the robot's best plan wins Expert 20 of 20 and 19 of 20, like Cinder Gate). Mic test page rebuilt from 409fc2f (was a Dec 13 build): Cinder Gate, Lava Steps and Obsidian Hall are in; loads clean at both sizes. He works through it over the Christmas break. He worries the Rift Scan before any play may turn students off; Claude's proposal (three short pieces after Levels 1, 2 and 3) is in docs/RIFT-SCAN.md and waits for his pick.
 - Dec 17 (Test 121): Studio 409fc2f checked. S-260: all six weapon cards fit at five screen widths, Spanish on and off. S-252: the scout card's Got it button stays on screen at both sizes. S-259: only grirn and war were re-recorded. 18 of 18 screen checks; lint and build pass. No problems found. The listening page now shows just grirn and war under Changed only.
@@ -40,8 +41,8 @@ Updated December 17, 2026 (Rift Scan in three parts prewritten, prompts S-261 to
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
-- **Mr. Scott:** run S-261, S-262, S-263 in AI Studio, sync after S-263. Until then the scan still runs at the very start, so hold the first students. Answer one question: should re-scans after boss wins also come in parts?
-- **Claude (Sonnet):** test S-261 to S-263 after the sync (tools/studio-tests/s261.py).
+- **Mr. Scott:** run S-264, then S-265 in AI Studio, sync after S-265.
+- **Claude (Sonnet):** test S-264 and S-265 after the sync (s264, s265 tests; tools/studio-tests/s261.py).
 - **Claude (Opus):** finish the W5-L4 brief (BRIEF-W5-L4.md section 8: charge rule in the Lab, waves, draft health, smart plans, orders, scout reports, art list).
 - **Mr. Scott, over the Christmas break, at his own pace:** the mic test page (https://jimmaoscott-lang.github.io/rift-runners/mic-test.html); grirn and war on the listening page (https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html, Changed only); the six new rule cards on the learning card page (https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - **Optional, paused (Mr. Scott, Dec 15):** the Leda clip trial. Claude can likely make clips in the real Leda voice through Google's speech service with his API key (free tier, 3 requests a minute). The saved key needs its header changed to x-goog-api-key in the rift-runners environment settings before it returns audio; script tools/leda-trial/make_clips.py is written and not yet run. He chose to record with AI Studio as usual for now.

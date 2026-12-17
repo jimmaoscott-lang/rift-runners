@@ -12,7 +12,7 @@ Started December 13, 2026 (brainstorm with Mr. Scott). This is the working plan 
 6. **First group: 3 to 5 of his highest-needs students.** He will warn them that two students on the mic at once can collide on the free speech plan, and that this is not a glitch.
 7. **A new computer means game progress starts over.** Accepted.
 8. **Other teachers may use it this year.**
-9. **The baseline is read at the very start**, before any level, so later comparisons are honest. **Changed Dec 17 (Mr. Scott):** the student plays Level 1 first; the baseline is read in three short pieces, one after each of World 1 Levels 1, 2 and 3 (docs/RIFT-SCAN.md). Not built yet.
+9. **The baseline is read at the very start**, before any level, so later comparisons are honest. **Changed Dec 17 (Mr. Scott):** the student plays Level 1 first; the baseline is read in three short pieces, one after each of World 1 Levels 1, 2 and 3 (docs/RIFT-SCAN.md). Built (S-261 to S-263, Studio e9dde1c). **Also Dec 17:** only one more scan, at the end, the same test, compared with the baseline; no re-scans after boss levels; fluency in between from the Rift Seals (S-264, S-265).
 
 Rule change that follows from these: "progress stays on the student's device" now has one exception. Records with a student code and no name go to the teacher's own district Google Sheet. `CLAUDE.md` and `AI-STUDIO.md` say so. The first teacher report prompt tells AI Studio to add it to the Studio `BUILD.md` decisions.
 

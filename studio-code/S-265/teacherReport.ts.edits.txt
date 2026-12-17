@@ -1,0 +1,82 @@
+EDITS FOR src/lib/teacherReport.ts  (5 edits)
+Written and tested by Claude on Studio commit e9dde1c. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 267) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  wcpm: number | null;
+}
+----- REPLACE it with this exact text -----
+  wcpm: number | null;
+  /**
+   * S-265: the numbers above are the battle's first read (its cold read; a first read aloud wins over a tap read).
+   * reads: Seal reads in this battle. bestWcpm: the best words a minute of any read aloud in this battle (re-reads are
+   * practice). missed: words missed in the first read aloud (first 30). cold: true when this was the student's first
+   * read of this passage on this device.
+   */
+  reads?: number;
+  bestWcpm?: number | null;
+  missed?: string[];
+  cold?: boolean;
+}
+----- END -----
+
+===== EDIT 2 of 5 (near line 460) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+/** A Rift Seal was read in this battle (the newest read is kept). */
+export function logSealRead(part: SealPart): void {
+----- REPLACE it with this exact text -----
+
+/**
+ * A Rift Seal was read in this battle. S-265: the first read is kept (the cold read; re-reads are practice), except
+ * that a first read aloud replaces an earlier tap read. Every read adds to reads and may raise bestWcpm.
+ */
+export function logSealRead(part: SealPart): void {
+----- END -----
+
+===== EDIT 3 of 5 (near line 463) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (!battle) return;
+  battle.seal = {
+----- REPLACE it with this exact text -----
+  if (!battle) return;
+  const aloud = part.mode !== 'tap';
+  const wcpm = !aloud || part.wcpm === null ? null : Math.max(0, Math.round(part.wcpm));
+  const prev = battle.seal;
+  const reads = (prev?.reads ?? 0) + 1;
+  const bestWcpm = wcpm === null ? prev?.bestWcpm ?? null : Math.max(wcpm, prev?.bestWcpm ?? 0);
+  if (prev && !(prev.mode === 'tap' && aloud)) {
+    battle.seal = { ...prev, reads, bestWcpm };
+    return;
+  }
+  battle.seal = {
+----- END -----
+
+===== EDIT 4 of 5 (near line 466) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    length: String(part.length),
+    mode: part.mode === 'tap' ? 'tap' : 'aloud',
+    right: Math.max(0, Math.round(part.right)),
+----- REPLACE it with this exact text -----
+    length: String(part.length),
+    mode: aloud ? 'aloud' : 'tap',
+    right: Math.max(0, Math.round(part.right)),
+----- END -----
+
+===== EDIT 5 of 5 (near line 469) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    total: Math.max(0, Math.round(part.total)),
+    wcpm: part.mode === 'tap' || part.wcpm === null ? null : Math.max(0, Math.round(part.wcpm)),
+  };
+----- REPLACE it with this exact text -----
+    total: Math.max(0, Math.round(part.total)),
+    wcpm,
+    reads,
+    bestWcpm,
+    missed: aloud && Array.isArray(part.missed) ? part.missed.map((w) => String(w).slice(0, 30)).slice(0, 30) : [],
+    cold: part.cold === true,
+  };
+----- END -----

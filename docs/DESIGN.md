@@ -888,6 +888,7 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 
 ## 21. The Rift Scan baseline (decided December 13, 2026, Claude; `docs/RIFT-SCAN.md`)
 
+- **Changed Dec 17 (Mr. Scott):** the baseline comes in three parts after World 1 Levels 1, 2 and 3 (S-261 to S-263), and there is only one more scan, at the end, the same test (S-264). No re-scans after boss levels. Fluency between the two comes from Rift Seal records, which keep the cold first read (S-265). The lines below are the Dec 13 plan.
 - A calm screen before the first level, after the student code is entered: a word check (12 groups of 2 real and 2 made-up words, World 1 to 4, stop after two groups in a row with 1 or 0 right) and three matched cold reads decodable through World 3, each with a detail and an inference question.
 - Same words and passages at every re-scan (after each first boss win, or when a teacher starts one). The passages appear nowhere else in the game, so practice cannot inflate them.
 - Hearing a word is always allowed and counts as not right. No timer on screen; reading time is measured quietly (the Rift Seal method). Tap path: no words a minute.
