@@ -194,3 +194,16 @@ All pass (the most any one tower is worth is 5 points; the limit is 15). The bes
 **Answers (Mr. Scott, Dec 17):** 1. **The rift in the middle is fine.** 2. **The slam also freezes the towers next to it** (2 seconds, within 3 range; traps keep working). Expert draft health moved to 0.18; the Titan's Intel card and order 11 now say the slam freezes what is near (0 flags).
 
 Decided without asking (reading and balance are Claude's call): the level is the World 5 boss; the spiral map with the rift in the forge; the plasma blast hurts fireproof creatures; Eruption; the Titan at full planned health; every World 5 creature back in the waves; locks by sound; the pool from the built levels; the orders, scout reports and the Seal.
+
+## 13. Stage 2 results (Dec 17, 2026)
+
+Code prewritten and tested on a scratch copy of Studio 60ffa0c: `studio-code/S-276`, `S-277`, `S-279`, `S-280`; prompts S-276 to S-281 in `docs/STUDIO-PROMPTS.md`.
+
+- **Checks:** lint and build pass at each step; `s277.test.mts` 8 of 8, `s280.test.mts` 4 of 4; browser `tools/studio-tests/w5l5/w5l5_play.py` 28 of 28 at 1366 x 768 and 1093 x 614; Charger Ridge 24 of 24 at 1366 x 768.
+- **Lab on the built level:** plan A 8 of 8 on all four (Expert 95% reader, Anchor 14.6; 0.195 gives 4 of 8, 0.20 gives 3 of 8). Plan B wins Easy, loses Normal and Hard. Rule 3 on Hard 0.20 (2 Lab seeds): control 42, without Plasma 36, Prism 34, Tesla 40, Harpoon 40, Mortar 37, Cryo 37: passes. Robot winning plans: Easy 86, Normal 71.
+- **Expert dial:** 0.195 already drops plan A to 4 of 8, so a "feels easy" report from Mr. Scott should try 0.195 and no higher.
+- **Test Plans:** as in stage 1b except Intel cards: Hard 7 of 8, Expert 0 of 8 (was 7 of 8). The difference is the new Intel entries (Fire Elemental points to Cryo and Frost). Cards still win Easy, Normal and Hard. Golem trap Hard 7 of 8, 16% Anchor, as before.
+- **Decided in code:** the Eruption freeze skips all three traps (Spike Pit, Poison Fog, Shock Trap). Two rune swap choices for "chart" stay as W5-L1 has them. Wave 7's scout report names the forge lord only when the locks are full as the card opens; if they fill after it, the card was the other one.
+- **Seal checks:** three wrong choices were in their own sentence and were changed (Normal 7, Long 2, Long 9).
+- **Not tested:** audio, the real mic, the speech worker, the robot voice test, how the effects look to a person. The boss victory video is still to make.
+

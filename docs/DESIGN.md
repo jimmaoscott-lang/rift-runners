@@ -964,6 +964,7 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Locks by sound, four:** ar; or (or, ore, oar); er (er, ir, ur); air (air, are). Each lock counts every spelling of its sound, as World 4's ea lock counts both ea sounds. It needs a per-level lock list in the code (the global lockKeyFor rule would change Lava Steps, Obsidian Hall and Charger Ridge). ear, eer and the w rule are review with no lock.
 - **Pool:** 60 real words, 22 runes, rune share 0.30, 13 swap sets, 0 flags (`docs/word-plan.json`). Every word and rune is taken from W5-L1 to W5-L4 with its tiles, tap choices, speech rule and clip, so nothing new is recorded for the pool. No new rule card.
 - **Cards:** "the forge lord" (the Ashfall Titan), "the blaze" (Fire Elemental), "the sun torch" (Plasma Cannon), "the flare" (Rift Anchor). No "fire", "gun", "lava" or "golem" (two syllables). 40 orders, scout reports for Waves 2 to 7 (two Wave 7 texts), Intel and the Seal "The Forge Went Dark" in `docs/W5-L5-ORDERS-AND-SEAL.md`, 0 flags; one new clip, heart.
+- **In the code (stage 2, Dec 17):** the per-level lock list is `lockGroups` on the level (ore, oar count for or; ir, ur for er; are for air). The progress record for each spelling is unchanged; only the level's lock groups them.
 
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 

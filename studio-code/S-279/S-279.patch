@@ -1,0 +1,538 @@
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index 97a1497..e96b621 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -194,7 +194,7 @@ export function reachRatio(r: number | undefined): number {
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+ // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh), the Rocket Launcher the ninth (S-248), the Prism Tower the tenth (S-255).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma'
+ );
+ 
+ /**
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index d1ce71e..4df84ad 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -26,6 +26,7 @@ import {
+   MAGMA_RULES,
+   HERO_POWER_ORDER,
+   LEVIATHAN_RULES,
++  ERUPTION_RULES,
+   HERO_POWERS,
+   HeroPowerId,
+   LevelConfig,
+@@ -2399,6 +2400,23 @@ class HeadlessBattleSim {
+           cr.summonsUsed += LEVIATHAN_RULES.callCount;
+           for (let j = 0; j < LEVIATHAN_RULES.callCount; j++) this.spawnCreature('eelstrike', LEVIATHAN_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 1) * 18);
+         }
++      } else if (cr.type === 'ashtitan') {
++        // S-279 Eruption (as in the game): under each share in ERUPTION_RULES.callAt it calls Fire Elementals beside it
++        // and every tower (not traps) close by freezes.
++        const frac = cr.hp / Math.max(1, cr.maxHp);
++        const k = cr.summonsUsed / Math.max(1, ERUPTION_RULES.callCount);
++        if (k < ERUPTION_RULES.callAt.length && frac < ERUPTION_RULES.callAt[k]) {
++          cr.summonsUsed += ERUPTION_RULES.callCount;
++          for (let j = 0; j < ERUPTION_RULES.callCount; j++) {
++            this.spawnCreature('fireelemental', ERUPTION_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 0.5) * 22);
++          }
++          for (const d of this.defenders) {
++            if (['spike', 'fog', 'shocktrap'].includes(d.type)) continue;
++            if (Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y) <= ERUPTION_RULES.freezeRange * RANGE_UNIT_PX) {
++              d.frozenUntil = Math.max(d.frozenUntil || 0, this.simClock + ERUPTION_RULES.freezeSeconds);
++            }
++          }
++        }
+       } else if (cr.type === 'ironwarden') {
+         // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
+         cr.abilityCd -= dt;
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index 608bc53..2091c31 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -77,13 +77,14 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   cryo: 'b',
+   rocket: 'b',
+   prism: 'b',
++  plasma: 'b',
+   shocktrap: 'a',
+ };
+ 
+ // S-163: the Harpoon Gun joins both lists.
+-const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon', 'prism'];
++const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon', 'prism', 'plasma'];
+ // S-169: the Laser Turret joins the damage list. S-183: the Tide Mortar too.
+-const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'archer'];
++const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'archer'];
+ 
+ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   wisp: [],
+@@ -129,6 +130,9 @@ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   // S-268: the card says a shock or a stun stops the charge; fast hounds fall to quick zaps and blasts.
+   rockcharger: ['gravity', 'golem', 'tesla'],
+   emberhound: ['tesla', 'mortar', 'rail'],
++  // S-279: the Fire Elemental's card says frost; the boss card names no tower.
++  fireelemental: ['cryo', 'frost'],
++  ashtitan: [],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index fd881ed..e0d2841 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -1080,7 +1080,7 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index b08d5e6..d0afad1 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1605,6 +1605,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-279 (Claude). New lines for the Spanish teacher review.
++  plasma: {
++    nameEs: 'Cañón de Plasma',
++    descEs: 'Dispara una explosión muy caliente que puede quemar una gran parte del camino.',
++    spec: {
++      a: {
++        nameEs: 'Tormenta de Plasma',
++        descEs: 'Una explosión ancha.',
++      },
++      b: {
++        nameEs: 'Núcleo Solar',
++        descEs: 'Una explosión enorme. Puede herir mucho al señor de la forja.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index 147e04e..feb8c23 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -287,6 +287,21 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esDoes: 'Una bestia marina grande como un barco. Su caparazón es grueso. Si la hieres, llama a las anguilas.',
+     esBeats: 'Sube por el camino del este. Un Golem no puede sujetarla. Golpéala fuerte con fuego y con la Poison Fog.',
+   },
++  // S-279 (Claude, W5-L5 brief). New Spanish lines for the Spanish teacher review.
++  fireelemental: {
++    id: 'fireelemental',
++    does: 'A blaze in the shape of a beast. Burn will not harm it at all.',
++    beats: 'Frost will hurt it a lot more.',
++    esDoes: 'Una llama con forma de bestia. El fuego no le hace ningún daño.',
++    esBeats: 'La escarcha le hace mucho más daño.',
++  },
++  ashtitan: {
++    id: 'ashtitan',
++    does: 'A huge lord of stone and ash. Hurt it, and it will slam the ground. The blaze will burst out, and the slam will freeze what is near.',
++    beats: 'The hide is hard, and burn will not harm it much. No one can hold it in place.',
++    esDoes: 'Un señor enorme de piedra y ceniza. Si lo hieres, golpea el suelo. Salen las llamas y el golpe congela lo que está cerca.',
++    esBeats: 'Su piel es dura y el fuego no le hace mucho daño. Nadie puede sujetarlo.',
++  },
+   // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+   // New Spanish lines for the Spanish teacher review.
+   magmaslug: {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 0602ea8..4e1624d 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -137,7 +137,8 @@ export type DefenderType =
+   | 'cryo'
+   | 'rocket'
+   | 'prism'
+-  | 'shocktrap';
++  | 'shocktrap'
++  | 'plasma';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -211,7 +212,9 @@ export type CreatureType =
+   | 'obsidianknight'
+   | 'smokephantom'
+   | 'rockcharger'
+-  | 'emberhound';
++  | 'emberhound'
++  | 'ashtitan'
++  | 'fireelemental';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -243,6 +246,8 @@ export interface CreatureDef {
+   // S-204: a camo creature that is plainly visible and shootable on Easy (a faint shimmer). Normal and up: camo as usual.
+   camoEasyVisible?: boolean;
+   arrowResist?: number;
++  /** S-279: frost damage is multiplied by this (the Fire Elemental takes double). */
++  frostWeak?: number;
+   /** S-255: a shield halves every hit except zaps, beams of light, blasts and true damage. */
+   shielded?: boolean;
+   /** S-268: the first shot that hurts it starts a charge (CHARGE_RULES): double speed for a few seconds (the Rock Charger). */
+@@ -1974,6 +1979,42 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-279: Plasma Cannon (World 5 Level 5). A slow, heavy shot that bursts over a wide patch of road, ground and air.
++  // The blast is physical, not fire (W5-L5 brief): fireproof creatures take all of it, and it halves no shield. It fires
++  // like the Ember Cannon. The planned numbers (Power Plan, locked Dec 9). Plasma Storm opens in World 6. Do not change
++  // without Claude.
++  plasma: {
++    id: 'plasma',
++    name: 'Plasma Cannon',
++    shortName: 'Plasma',
++    desc: 'It will shoot a hot blast that can scorch a big part of the road.',
++    kind: 'tower',
++    cost: 190,
++    up: [130, 190],
++    behavior: 'ember',
++    damageType: 'physical',
++    levels: [
++      { dmg: 54.8, range: 10.0, rate: 0.45, splash: 3.0 },
++      { dmg: 78.8, range: 10.0, rate: 0.45, splash: 3.0 },
++      { dmg: 109.5, range: 10.0, rate: 0.45, splash: 3.0 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Plasma Storm',
++        desc: 'A wide blast.',
++        cost: 260,
++        stats: { dmg: 114.0, range: 10.5, rate: 0.48, splash: 3.9 },
++      },
++      b: {
++        id: 'b',
++        name: 'Sun Core',
++        desc: 'One huge blast. It can hurt the forge lord a lot.',
++        cost: 260,
++        stats: { dmg: 209.7, range: 11.0, rate: 0.4, splash: 2.2 },
++      },
++    },
++  },
+ };
+ 
+ // S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+@@ -2083,6 +2124,17 @@ export const LEVIATHAN_RULES = {
+   callHp: 1,
+ } as const;
+ 
++// S-279 (Claude, W5-L5 brief; Mr. Scott, Dec 17): the Ashfall Titan's Eruption. Under each of these shares of its health
++// it slams the ground: callCount Fire Elementals climb out beside it, and every tower (not traps) within freezeRange of
++// the Titan freezes for freezeSeconds. The game engine and the Balance Lab both read this. Do not change without Claude.
++export const ERUPTION_RULES = {
++  callAt: [0.66, 0.33],
++  callCount: 2,
++  callHp: 1,
++  freezeRange: 3,
++  freezeSeconds: 2,
++} as const;
++
+ // S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
+ // Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
+ export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+@@ -2094,6 +2146,7 @@ export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+   cryo: 'World 6',
+   rocket: 'World 6',
+   prism: 'World 6',
++  plasma: 'World 6',
+ };
+ 
+ export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+@@ -2125,6 +2178,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'rocket',
+   'prism',
+   'shocktrap',
++  'plasma',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -2675,6 +2729,37 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     size: 1.0,
+     fireResist: 0.6,
+   },
++  // S-279: World 5 Level 5 creatures, the planned numbers (Power Plan, locked Dec 9). The Fire Elemental is fireproof
++  // and takes double from frost. The Ashfall Titan is the World 5 boss: a Golem cannot hold it, and it has the
++  // Eruption (ERUPTION_RULES). Do not change without Claude.
++  fireelemental: {
++    id: 'fireelemental',
++    name: 'Fire Elemental',
++    hp: 260,
++    speed: 1.3,
++    anchor: 3,
++    shards: 7,
++    hit: 18,
++    size: 1.2,
++    fireResist: 1,
++    frostWeak: 2.0,
++  },
++  ashtitan: {
++    id: 'ashtitan',
++    name: 'The Ashfall Titan',
++    hp: 4600,
++    speed: 0.45,
++    anchor: 16,
++    shards: 110,
++    hit: 18,
++    size: 1.6,
++    isBoss: true,
++    slowResist: 0.6,
++    gravityResist: 0.95,
++    armor: 0.55,
++    fireResist: 0.5,
++    noHold: true,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 8ac5ab1..fd921d2 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -16,6 +16,7 @@ import {
+   CRYO_RULES,
+   FROSTFANG_RULES,
+   LEVIATHAN_RULES,
++  ERUPTION_RULES,
+   HARPOON_RULES,
+   HEALER_RULES,
+   isHealer,
+@@ -260,7 +261,7 @@ interface CreatureRuntime {
+ }
+ 
+ interface ProjectileRuntime {
+-  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo' | 'rocket';
++  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo' | 'rocket' | 'plasma';
+   // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+   chill?: number;
+   sourceDef?: DefenderRuntime;
+@@ -2482,7 +2483,9 @@ export class BattleEngine {
+       // S-255 look: glassy shimmer on the Obsidian Knight when its shield halves a hit (off in calm motion)
+       cr.shieldShimmerTimer = 0.36;
+     }
+-    const totalMult = Math.max(0.22, armorFactor * typeFactor) * (shieldHit ? 0.5 : 1);
++    // S-279: a Fire Elemental takes double from frost. The Balance Lab does the same.
++    const frostWeak = dType === 'frost' && cfg.frostWeak ? cfg.frostWeak : 1;
++    const totalMult = Math.max(0.22, armorFactor * typeFactor) * frostWeak * (shieldHit ? 0.5 : 1);
+     const mitigated = dmg * totalMult;
+     const heavilyResisted = shieldHit || typeResist >= 0.4 || (armorActive && !ignoresArmor);
+ 
+@@ -2654,6 +2657,8 @@ export class BattleEngine {
+             ? 'THE WYRM FALLS!'
+             : cr.type === 'leviathan'
+             ? 'THE LEVIATHAN FALLS!'
++            : cr.type === 'ashtitan'
++            ? 'THE TITAN FALLS!'
+             : 'THORNKING FALLS!';
+         this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+         this.rings.push({
+@@ -3385,6 +3390,42 @@ export class BattleEngine {
+           this.spawnBurst(cr.x, cr.y - 10, '#38bdf8', 14);
+           this.spawnFloatingText(cr.x, cr.y - 124, 'DEEP CALL!', '#7dd3fc', 1.1);
+         }
++      } else if (cr.type === 'ashtitan') {
++        // S-279 The Ashfall Titan. Eruption: under each share of its health in ERUPTION_RULES.callAt it slams the ground.
++        // Fire Elementals climb out beside it, and every tower (not traps) close by freezes.
++        const frac = cr.hp / Math.max(1, cr.maxHp);
++        const k = cr.summonsUsed / Math.max(1, ERUPTION_RULES.callCount);
++        if (k < ERUPTION_RULES.callAt.length && frac < ERUPTION_RULES.callAt[k]) {
++          cr.summonsUsed += ERUPTION_RULES.callCount;
++          for (let j = 0; j < ERUPTION_RULES.callCount; j++) {
++            this.spawnCreature('fireelemental', ERUPTION_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 0.5) * 22, false, cr.pathIdx);
++          }
++          for (const d of this.defenders) {
++            if (d.type === 'spike' || d.type === 'fog' || d.type === 'shocktrap') continue;
++            if (Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y) <= ERUPTION_RULES.freezeRange * this.RANGE_UNIT_PX) {
++              d.frozenTimer = Math.max(d.frozenTimer || 0, ERUPTION_RULES.freezeSeconds);
++              this.spawnFloatingText(d.pad.x, d.pad.y - 84, 'FROZEN', '#bae6fd', 1.0);
++            }
++          }
++          // S-279 look: AI Studio may restyle
++          this.shakeTimer = Math.max(this.shakeTimer, 0.3);
++          this.shakeStrength = Math.max(this.shakeStrength, 7);
++          this.spawnBurst(cr.x, cr.y - 10, '#fb923c', 16);
++          this.rings.push({
++            x: cr.x,
++            y: cr.y,
++            r0: 20,
++            r1: ERUPTION_RULES.freezeRange * this.RANGE_UNIT_PX,
++            color: '#fb923c',
++            lineWidth: 6,
++            age: 0,
++            life: 0.6,
++            fillAlpha: 0.14,
++            still: this.isCalmMotion(),
++          });
++          this.spawnFloatingText(cr.x, cr.y - 124, 'ERUPTION!', '#fdba74', 1.1);
++          sound.sfx('explosion', 55);
++        }
+       } else if (cr.type === 'ironwarden') {
+         // The Iron Warden boss: periodic Iron Aegis warhammer slam shields nearby escorts & spawns Cinder Imps
+         cr.abilityCd -= dt;
+@@ -3828,6 +3869,44 @@ export class BattleEngine {
+             sound.sfx('cannonFire', 60);
+           }
+         }
++      } else if (def.type === 'plasma') {
++        // S-279 Plasma Cannon: ground and air. A slow heavy shot that bursts over the splash where it lands. The blast
++        // is physical (armor counts, fire resist does not). Target and timing match the Balance Lab (an Ember Cannon shot).
++        def.cd -= dt * rateBoost;
++        if (def.cd <= 0) {
++          const rangePx = (st.range || 10) * this.RANGE_UNIT_PX;
++          const inRange = this.sortTargetsByPriority(
++            this.creatures.filter(
++              (cr) =>
++                cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++            ),
++            def.targetMode
++          );
++          const target = inRange[0] || null;
++          if (target) {
++            def.cd = 1 / (st.rate || 0.45);
++            def.recoil = 0.72;
++            def.facingLeft = target.x < def.pad.x;
++            this.projectiles.push({
++              kind: 'plasma',
++              sourceDef: def,
++              sx: def.pad.x,
++              sy: def.pad.y - 58,
++              x: def.pad.x,
++              y: def.pad.y - 58,
++              tx: target.x,
++              ty: target.y - 16,
++              target,
++              progress: 0,
++              duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
++              arcHeight: 40, // S-279 look: AI Studio may restyle
++              dmg: st.dmg || 54.8,
++              splashRadius: (st.splash || 3) * this.RANGE_UNIT_PX,
++              color: '#7dd3fc', // S-279 look: AI Studio may restyle
++            });
++            sound.sfx('cannonFire', 60);
++          }
++        }
+       } else if (def.type === 'mortar') {
+         // S-183 Tide Mortar: ground only. Lobs a heavy shell; every ground creature within the splash where it lands
+         // takes physical damage (armor counts). The timing matches the Balance Lab (an Ember Cannon shot).
+@@ -5710,7 +5789,7 @@ export class BattleEngine {
+       const p = this.projectiles[i];
+       if (p.target.alive) {
+         p.tx = p.target.x;
+-        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' || p.kind === 'cryo' ? 14 : p.kind === 'flak' ? 34 : 22);
++        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' || p.kind === 'cryo' || p.kind === 'plasma' ? 14 : p.kind === 'flak' ? 34 : 22);
+       }
+       p.progress += dt / p.duration;
+       if (p.progress >= 1) {
+@@ -5828,6 +5907,30 @@ export class BattleEngine {
+             }
+           }
+           sound.sfx('explosion', 55);
++        } else if (p.kind === 'plasma') {
++          // S-279: the plasma shot bursts. Every creature within the splash, ground or air, takes physical damage.
++          const r = p.splashRadius || 0;
++          // S-279 look: AI Studio may restyle
++          this.spawnExplosion(p.tx, p.ty, Math.max(58, r), 'plasma', { shake: this.isCalmMotion() ? 0 : 4 });
++          this.rings.push({
++            x: p.tx,
++            y: p.ty,
++            r0: 10,
++            r1: r,
++            color: '#bae6fd',
++            lineWidth: 6,
++            age: 0,
++            life: 0.45,
++            fillAlpha: 0.2,
++            still: this.isCalmMotion(),
++          });
++          for (const cr of this.creatures) {
++            if (!cr.alive) continue;
++            if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
++              this.damageCreature(cr, p.dmg, { damageType: 'physical', source: 'plasma', sourceDef: p.sourceDef });
++            }
++          }
++          sound.sfx('explosion', 55);
+         } else if (p.kind === 'flak') {
+           // S-144: flak bursts in the air. Only flying creatures take damage (splash and Seeker shell alike).
+           const r = p.splashRadius || 0;
+@@ -7268,7 +7371,7 @@ export class BattleEngine {
+             ? 104
+             : this.buildSel === 'tesla' || this.buildSel === 'prism'
+             ? 108
+-            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket'
++            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'plasma'
+             ? 104
+             : this.buildSel === 'frost' || this.buildSel === 'net'
+             ? 102
+@@ -8140,7 +8243,7 @@ export class BattleEngine {
+         ? 104
+         : def.type === 'tesla' || def.type === 'prism'
+         ? 108
+-        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo' || def.type === 'rocket'
++        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo' || def.type === 'rocket' || def.type === 'plasma'
+         ? 104
+         : def.type === 'frost' || def.type === 'net'
+         ? 102
+@@ -8821,6 +8924,10 @@ export class BattleEngine {
+     const drawH =
+       cr.type === 'frostwyrm' || cr.type === 'leviathan'
+         ? 144
++        : cr.type === 'ashtitan'
++        ? 150
++        : cr.type === 'fireelemental'
++        ? 92
+         : cr.type === 'ironwarden'
+         ? 136
+         : cr.type === 'thornking'
+@@ -9251,6 +9358,21 @@ export class BattleEngine {
+ 
+   private drawProjectiles(ctx: CanvasRenderingContext2D) {
+     for (const p of this.projectiles) {
++      if (p.kind === 'plasma') {
++        // S-279 look: AI Studio may restyle (the plasma shot)
++        ctx.save();
++        ctx.translate(p.x, p.y);
++        const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 20);
++        glow.addColorStop(0, '#ffffff');
++        glow.addColorStop(0.45, '#7dd3fc');
++        glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
++        ctx.fillStyle = glow;
++        ctx.beginPath();
++        ctx.arc(0, 0, 20, 0, Math.PI * 2);
++        ctx.fill();
++        ctx.restore();
++        continue;
++      }
+       if (p.kind === 'ember') {
+         const calm = this.isCalmMotion();
+         ctx.save();
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index b32681f..eaff8e6 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -24,6 +24,9 @@ export type SpriteKey =
+   | 'rocket'
+   | 'prism'
+   | 'shocktrap'
++  | 'plasma'
++  | 'ashtitan'
++  | 'fireelemental'
+   | 'thornback'
+   | 'wisp'
+   | 'bramble'
+@@ -135,6 +138,9 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   cryo: '/src/assets/images/sprite_cryo_cannon_1797305271622.jpg',
+   rocket: '/src/assets/images/sprite_rocket_launcher_1797364207663.jpg',
+   prism: '/src/assets/images/sprite_prism_tower_1797435515243.jpg',
++  plasma: '/src/assets/images/sprite_plasma_cannon_1797526724037.jpg', // S-279
++  ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
++  fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+   shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
+   thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+   wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',

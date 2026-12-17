@@ -99,7 +99,7 @@ Updated December 16, 2026 (W5-L3 stage 2).
 | W5-L2 Lava Steps | **Closed Dec 17.** Built and checked (Tests 116 and 121), play passed (Dec 16), golden set saved on Studio 409fc2f |
 | W5-L3 Obsidian Hall | **Closed Dec 17.** Built and checked (Tests 118 and 121). Health 0.12, 0.22, 0.25, 0.27. Golden set saved on Studio 409fc2f |
 | W5-L4 Charger Ridge | **Stage 7 done Dec 17** (S-272, Test 126). Next: listening (stage 4) and play (stage 8) |
-| W5-L5 Titan Forge (boss) | **Stage 1b done Dec 17** (docs/BRIEF-W5-L5.md section 1b: traced, health 0.11 / 0.23 / 0.19 / 0.19). Next: stage 2 prewrite (Sonnet) |
+| W5-L5 Titan Forge (boss) | **Stage 1b done Dec 17** (docs/BRIEF-W5-L5.md section 1b: traced, health 0.11 / 0.23 / 0.19 / 0.19). **Stage 2 done Dec 17** (studio-code/S-276, S-277, S-279, S-280; prompts S-276 to S-281). Next: stage 3, Mr. Scott runs S-276 to S-278 |
 
 ## Proposed order from here
 

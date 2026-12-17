@@ -1,0 +1,29 @@
+EDITS FOR src/game/sprites.ts  (2 edits)
+Written and tested by Claude on Studio commit 60ffa0c with S-276 and S-277 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 26) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'shocktrap'
+  | 'thornback'
+----- REPLACE it with this exact text -----
+  | 'shocktrap'
+  | 'plasma'
+  | 'ashtitan'
+  | 'fireelemental'
+  | 'thornback'
+----- END -----
+
+===== EDIT 2 of 2 (near line 137) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  prism: '/src/assets/images/sprite_prism_tower_1797435515243.jpg',
+  shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
+----- REPLACE it with this exact text -----
+  prism: '/src/assets/images/sprite_prism_tower_1797435515243.jpg',
+  plasma: '/src/assets/images/sprite_plasma_cannon_1797526724037.jpg', // S-279
+  ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+  fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+  shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
+----- END -----

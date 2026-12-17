@@ -1,0 +1,50 @@
+EDITS FOR src/lib/metrics.ts  (4 edits)
+Written and tested by Claude on Studio commit 60ffa0c. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 873) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  levelId?: LevelId,
+  mastery?: { window: number; need: number }
+): StoredProgress {
+----- REPLACE it with this exact text -----
+  levelId?: LevelId,
+  mastery?: { window: number; need: number },
+  lockGroups?: Partial<Record<PatternKey, PatternKey>>
+): StoredProgress {
+----- END -----
+
+===== EDIT 2 of 4 (near line 876) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const pattern = lockKeyFor(patternRaw); // S-201: head words count toward the ea lock
+  const prev = progress.patterns[pattern]?.reads || [];
+----- REPLACE it with this exact text -----
+  const pattern = lockKeyFor(patternRaw); // S-201: head words count toward the ea lock
+  // S-276: on a level with locks by sound, its own lock counts under the group; the all-time record keeps the spelling.
+  const lockPattern = lockKeyFor(patternRaw, lockGroups);
+  const prev = progress.patterns[pattern]?.reads || [];
+----- END -----
+
+===== EDIT 3 of 4 (near line 882) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const prevLv = progress.levelPatterns?.[levelId] || {};
+    const prevEntry = prevLv[pattern];
+    const prevLvReads = prevEntry?.reads || [];
+----- REPLACE it with this exact text -----
+    const prevLv = progress.levelPatterns?.[levelId] || {};
+    const prevEntry = prevLv[lockPattern];
+    const prevLvReads = prevEntry?.reads || [];
+----- END -----
+
+===== EDIT 4 of 4 (near line 895) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ...prevLv,
+        [pattern]: { reads: nextLvReads, locked: isLocked },
+      },
+----- REPLACE it with this exact text -----
+        ...prevLv,
+        [lockPattern]: { reads: nextLvReads, locked: isLocked },
+      },
+----- END -----

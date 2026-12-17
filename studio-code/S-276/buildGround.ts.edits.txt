@@ -1,0 +1,17 @@
+EDITS FOR src/data/buildGround.ts  (1 edit)
+Written and tested by Claude on Studio commit 60ffa0c. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2413) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+// Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+----- REPLACE it with this exact text -----
+
+// S-276: Titan Forge (W5-L5) stands in on Charger Ridge's map until the World sitting, so it shares that ground.
+BUILD_GROUND['w5-l5'] = BUILD_GROUND['w5-l4'];
+
+// Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+----- END -----

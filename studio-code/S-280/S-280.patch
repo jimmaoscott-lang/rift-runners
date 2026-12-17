@@ -1,0 +1,370 @@
+diff --git a/src/data/buildGround.ts b/src/data/buildGround.ts
+index ffca943..7173d96 100644
+--- a/src/data/buildGround.ts
++++ b/src/data/buildGround.ts
+@@ -2411,8 +2411,99 @@ BUILD_GROUND['w5-l4'] = [
+     [0, 59, 100, 136],
+   ];
+ 
+-// S-276: Titan Forge (W5-L5) stands in on Charger Ridge's map until the World sitting, so it shares that ground.
+-BUILD_GROUND['w5-l5'] = BUILD_GROUND['w5-l4'];
++// S-280: Titan Forge (W5-L5) tower ground, made from the traced map (1,297 spots).
++BUILD_GROUND['w5-l5'] = [
++    [17, 142],
++    [17, 143],
++    [17, 143],
++    [17, 143],
++    [16, 143],
++    [16, 143],
++    [16, 143],
++    [16, 143],
++    [15, 143],
++    [14, 143],
++    [14, 144],
++    [13, 144],
++    [12, 144],
++    [13, 144],
++    [15, 145],
++    [17, 145],
++    [19, 145],
++    [56, 145],
++    [58, 145],
++    [59, 145],
++    [59, 145],
++    [60, 145],
++    [19, 54, 60, 145],
++    [19, 55, 60, 144],
++    [19, 55, 60, 144],
++    [19, 55, 60, 144],
++    [19, 55, 60, 144],
++    [19, 55, 60, 144],
++    [19, 55, 60, 145],
++    [19, 55, 60, 146],
++    [19, 55, 60, 147],
++    [19, 55, 60, 147],
++    [19, 55, 60, 73, 100, 101, 103, 147],
++    [19, 56, 60, 72, 105, 147],
++    [15, 56, 60, 70, 106, 146],
++    [14, 56, 60, 69, 107, 146],
++    [14, 55, 60, 68, 90, 99, 108, 146],
++    [14, 55, 60, 68, 74, 102, 108, 145],
++    [15, 55, 60, 68, 73, 103, 108, 145],
++    [16, 56, 60, 68, 73, 103, 108, 145],
++    [17, 56, 60, 68, 73, 104, 108, 145],
++    [19, 56, 60, 68, 73, 104, 108, 145],
++    [21, 56, 60, 68, 73, 104, 108, 145],
++    [23, 56, 60, 68, 73, 104, 108, 145],
++    [25, 55, 60, 68, 73, 80, 91, 104, 108, 145],
++    [27, 55, 60, 68, 73, 80, 92, 103, 108, 145],
++    [28, 55, 60, 68, 73, 80, 93, 103, 108, 145],
++    [30, 55, 60, 68, 73, 81, 94, 103, 108, 145],
++    [29, 55, 60, 68, 73, 89, 95, 103, 108, 145],
++    [29, 56, 60, 68, 73, 90, 95, 103, 108, 145],
++    [21, 56, 60, 68, 73, 90, 95, 103, 108, 146],
++    [15, 56, 60, 68, 73, 90, 95, 103, 108, 146],
++    [13, 55, 60, 68, 73, 90, 95, 103, 108, 146],
++    [10, 55, 60, 68, 73, 90, 95, 103, 108, 147],
++    [9, 55, 60, 68, 74, 89, 95, 103, 108, 147],
++    [8, 55, 60, 68, 75, 88, 95, 103, 108, 148],
++    [7, 55, 60, 69, 95, 103, 108, 148],
++    [6, 55, 60, 70, 94, 103, 108, 149],
++    [6, 55, 60, 71, 93, 103, 108, 148],
++    [5, 55, 60, 72, 92, 103, 108, 148],
++    [0, 55, 60, 103, 108, 148],
++    [0, 55, 60, 103, 108, 148],
++    [0, 55, 60, 103, 108, 148],
++    [0, 55, 60, 103, 108, 148],
++    [0, 56, 60, 103, 108, 147],
++    [0, 55, 60, 103, 108, 147],
++    [0, 55, 60, 103, 108, 147],
++    [0, 56, 61, 102, 108, 147],
++    [0, 56, 108, 147],
++    [0, 56, 107, 147],
++    [0, 56, 106, 147],
++    [0, 56, 106, 147],
++    [0, 60, 104, 147],
++    [0, 147],
++    [0, 146],
++    [0, 144],
++    [0, 142],
++    [0, 141],
++    [0, 139],
++    [0, 138],
++    [0, 138],
++    [0, 138],
++    [0, 138],
++    [0, 137],
++    [0, 137],
++    [0, 137],
++    [0, 137],
++    [0, 137],
++    [0, 137],
++    [0, 136],
++  ];
+ 
+ // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+ export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 4e1624d..29d1c01 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -10406,8 +10406,7 @@ export const W5_LEVEL4: LevelConfig = {
+ // S-276 (Claude, Dec 17): World 5 · Level 5, Titan Forge, the World 5 boss level. The boss review: every r sound.
+ // Four locks by sound (lockGroups): ar; or (or, ore, oar); er (er, ir, ur); air (air, are). Every word and rune comes
+ // from W5-L1 to W5-L4 with the same tiles, tap choices, speech rule and clip, so they are picked from those banks by
+-// name. Do not add, drop or change a word without Claude. Until the World sitting it borrows Charger Ridge's map,
+-// towers, waves and health (stand-in, like S-266).
++// name. Do not add, drop or change a word without Claude. S-280 gave it its own map, waves and health.
+ // ---------------------------------------------------------------------------
+ function pickWords(pool: WordEntry[], names: string[]): WordEntry[] {
+   return names.map((n) => {
+@@ -10496,6 +10495,78 @@ export const W5_L5_CUTSCENES: Record<CutsceneId, CutsceneScript> = {
+   },
+ };
+ 
++// S-280: Titan Forge waves (one road, one list for every difficulty). The Titan comes only on the Final Wave.
++export const W5_L5_WAVES: WaveDef[] = [
++  {
++    hp: 1.0,
++    groups: [
++      { type: 'obsidianknight', count: 5, gap: 1.3 },
++      { type: 'cinderswarm', count: 14, gap: 0.4, delay: 2.2 },
++      { type: 'fireelemental', count: 1, gap: 1.2, delay: 10.4 },
++    ],
++  },
++  {
++    hp: 1.18,
++    groups: [
++      { type: 'magmaslug', count: 5, gap: 1.4 },
++      { type: 'smokephantom', count: 3, gap: 0.9, delay: 2.2 },
++      { type: 'emberhound', count: 7, gap: 0.45, delay: 4.4 },
++      { type: 'fireelemental', count: 2, gap: 1.2, delay: 6.6 },
++      { type: 'ashimp', count: 9, gap: 0.5, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 1.4,
++    groups: [
++      { type: 'rockcharger', count: 3, gap: 1.4 },
++      { type: 'fireelemental', count: 6, gap: 1.2, delay: 2.2 },
++      { type: 'lavadrake', count: 3, gap: 1.3, delay: 4.4 },
++      { type: 'emberhound', count: 9, gap: 0.45, delay: 6.6 },
++      { type: 'obsidianknight', count: 3, gap: 1.3, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 1.65,
++    groups: [
++      { type: 'smokephantom', count: 5, gap: 0.9 },
++      { type: 'fireelemental', count: 9, gap: 1.2, delay: 2.2 },
++      { type: 'magmaslug', count: 5, gap: 1.4, delay: 4.4 },
++      { type: 'cinderswarm', count: 16, gap: 0.4, delay: 6.6 },
++    ],
++  },
++  {
++    hp: 1.95,
++    groups: [
++      { type: 'obsidianknight', count: 5, gap: 1.3 },
++      { type: 'fireelemental', count: 9, gap: 1.2, delay: 2.2 },
++      { type: 'rockcharger', count: 5, gap: 1.4, delay: 4.4 },
++      { type: 'emberhound', count: 14, gap: 0.45, delay: 6.6 },
++      { type: 'ashimp', count: 12, gap: 0.5, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 2.25,
++    groups: [
++      { type: 'lavadrake', count: 5, gap: 1.3 },
++      { type: 'fireelemental', count: 12, gap: 1.2, delay: 2.2 },
++      { type: 'smokephantom', count: 6, gap: 0.9, delay: 4.4 },
++      { type: 'magmaslug', count: 5, gap: 1.4, delay: 6.6 },
++      { type: 'cinderswarm', count: 19, gap: 0.4, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 2.6,
++    groups: [
++      { type: 'ashtitan', count: 1, gap: 1, finalOnly: true },
++      { type: 'fireelemental', count: 7, gap: 1.2, delay: 2.2 },
++      { type: 'obsidianknight', count: 5, gap: 1.3, delay: 4.4 },
++      { type: 'rockcharger', count: 5, gap: 1.4, delay: 6.6 },
++      { type: 'emberhound', count: 12, gap: 0.45, delay: 8.8 },
++      { type: 'lavadrake', count: 5, gap: 1.3, delay: 11.0 },
++    ],
++  },
++];
++
+ export const W5_LEVEL5: LevelConfig = {
+   ...W5_LEVEL4,
+   id: 'w5-l5',
+@@ -10507,6 +10578,66 @@ export const W5_LEVEL5: LevelConfig = {
+   wordsSummary: 'every r sound: ar; or, ore, oar; er, ir, ur; air, are, plus review words and runes',
+   rewardSummary: 'The forge went dark. World 5 complete',
+   nextLevelId: undefined,
++  // S-280: the Titan Forge map, traced from the painting. One road out of the rift in the middle. Do not change a
++  // point without Claude.
++  backdropImage: '/src/assets/images/map_w5_l5_titan_forge_1797526636604.jpg',
++  pathUv: [
++    [0.5129, 0.5077], [0.5594, 0.5104], [0.5793, 0.5514], [0.5793, 0.6046], [0.5449, 0.6445], [0.4751, 0.6445],
++    [0.4407, 0.5834], [0.4407, 0.446], [0.4751, 0.3849], [0.6249, 0.3849], [0.6593, 0.446], [0.6593, 0.7215],
++    [0.6249, 0.7826], [0.3944, 0.7826], [0.36, 0.7215], [0.36, 0.2772], [0.3256, 0.2161], [0.1415, 0.2161],
++    [0.1018, 0.2364], [0.0893, 0.2839],
++  ],
++  extraPathsUv: [],
++  riftUv: [0.5129, 0.5077],
++  extraRiftsUv: [],
++  campUv: [0.0893, 0.2839],
++  wardenUv: [0.14, 0.4],
++  riverUv: [],
++  noBuildZones: [],
++  noBuildPolys: [
++    {
++      label: 'Forge: anvil, dais and molten metal',
++      points: [
++        [0.4557, 0.4066], [0.5607, 0.4066], [0.5714, 0.4246], [0.6393, 0.422], [0.6443, 0.4668],
++        [0.6286, 0.5013], [0.5643, 0.5013], [0.5557, 0.5627], [0.4571, 0.5691],
++      ],
++    },
++    {
++      label: 'Lava pool (north-east)',
++      points: [
++        [0.9036, 0.2302], [0.8973, 0.2668], [0.8799, 0.2962], [0.8547, 0.3125], [0.8267, 0.3125],
++        [0.8015, 0.2962], [0.7841, 0.2668], [0.7779, 0.2302], [0.7841, 0.1936], [0.8015, 0.1642],
++        [0.8267, 0.1479], [0.8547, 0.1479], [0.8799, 0.1642], [0.8973, 0.1936],
++      ],
++    },
++    {
++      label: 'Lava pool (west)',
++      points: [
++        [0.18, 0.6586], [0.1736, 0.6952], [0.1558, 0.7246], [0.13, 0.7409], [0.1014, 0.7409], [0.0756, 0.7246],
++        [0.0578, 0.6952], [0.0514, 0.6586], [0.0578, 0.6219], [0.0756, 0.5926], [0.1014, 0.5763],
++        [0.13, 0.5763], [0.1558, 0.5926], [0.1736, 0.6219],
++      ],
++    },
++    {
++      label: 'Lava pool (south-east)',
++      points: [
++        [0.9157, 0.7161], [0.9089, 0.7527], [0.8899, 0.7821], [0.8624, 0.7984], [0.8319, 0.7984],
++        [0.8044, 0.7821], [0.7854, 0.7527], [0.7786, 0.7161], [0.7854, 0.6795], [0.8044, 0.6501],
++        [0.8319, 0.6338], [0.8624, 0.6338], [0.8899, 0.6501], [0.9089, 0.6795],
++      ],
++    },
++  ],
++  bridgePolys: [],
++  waterPolys: [],
++  separateRoads: false,
++  minWaves: 7,
++  startCrystals: 760,
++  defenders: [...W5_LEVEL4.defenders, 'plasma'],
++  lockedSpecs: { ...W5_LEVEL4.lockedSpecs, plasma: 'a' },
++  waves: W5_L5_WAVES,
++  wavesByDifficulty: undefined,
++  balance: { easy: 0.11, normal: 0.23, hard: 0.19, expert: 0.19 },
++  enemiesSummary: 'Fire Elementals with every World 5 creature, then the Ashfall Titan',
+   vowels: ['ar', 'or', 'er', 'air'],
+   lockGroups: { ore: 'or', oar: 'or', ir: 'er', ur: 'er', are: 'air' },
+   runeRate: 0.3,
+diff --git a/src/data/scoutReports.ts b/src/data/scoutReports.ts
+index f83324e..ef66652 100644
+--- a/src/data/scoutReports.ts
++++ b/src/data/scoutReports.ts
+@@ -6,6 +6,8 @@ export interface ScoutReport {
+   id: string;
+   /** The wave this report is about: the card shows in the gap before it. */
+   wave: number;
++  /** S-280: a second report for the same wave, shown when the Rift Locks are full, so the boss is coming. */
++  final?: boolean;
+   /** The report exactly as the student reads it. */
+   text: string;
+   /** The right answer to SCOUT_QUESTION: the word for the kind that comes first. */
+@@ -31,6 +33,9 @@ export const SCOUT_CREATURE: Record<string, string> = {
+   // S-271: World 5 Level 4.
+   beast: 'rockcharger',
+   hound: 'emberhound',
++  // S-280: World 5 Level 5.
++  blaze: 'fireelemental',
++  lord: 'ashtitan',
+ };
+ 
+ export const SCOUT_REPORTS: Record<string, ScoutReport[]> = {
+@@ -96,4 +101,28 @@ export const SCOUT_REPORTS: Record<string, ScoutReport[]> = {
+       text: 'The rock beast will charge out first. The hound pack, the shade, the knight, the drake and the mite herd come next.',
+       named: ['rockcharger', 'emberhound', 'smokephantom', 'obsidianknight', 'lavadrake', 'cinderswarm'] },
+   ],
++  // S-280 (Claude, Dec 17): Titan Forge. Text source: docs/W5-L5-ORDERS-AND-SEAL.md.
++  'w5-l5': [
++    { id: 'w5v02', wave: 2, answer: 'slug', others: ['shade', 'imp'],
++      text: 'First up is the slug. Then come the shade, the hound pack and the blaze. The imp is at the back.',
++      named: ['magmaslug', 'smokephantom', 'emberhound', 'fireelemental', 'ashimp'] },
++    { id: 'w5v03', wave: 3, answer: 'beast', others: ['blaze', 'knight'],
++      text: 'The scout saw the rock beast first. Then come the blaze, the drake, the hound pack and the knight.',
++      named: ['rockcharger', 'fireelemental', 'lavadrake', 'emberhound', 'obsidianknight'] },
++    { id: 'w5v04', wave: 4, answer: 'shade', others: ['slug', 'mite'],
++      text: 'The shade will slip out first! The blaze, the slug and the mite herd come next.',
++      named: ['smokephantom', 'fireelemental', 'magmaslug', 'cinderswarm'] },
++    { id: 'w5v05', wave: 5, answer: 'knight', others: ['blaze', 'imp'],
++      text: 'First up is the knight. Next are the blaze, the rock beast, the hound pack and the imp.',
++      named: ['obsidianknight', 'fireelemental', 'rockcharger', 'emberhound', 'ashimp'] },
++    { id: 'w5v06', wave: 6, answer: 'drake', others: ['shade', 'mite'],
++      text: 'The drake will soar out first. The blaze, the shade, the slug and the mite herd come next.',
++      named: ['lavadrake', 'fireelemental', 'smokephantom', 'magmaslug', 'cinderswarm'] },
++    { id: 'w5v07', wave: 7, answer: 'blaze', others: ['knight', 'drake'],
++      text: 'First up is the blaze. The knight, the rock beast, the hound pack and the drake come next.',
++      named: ['fireelemental', 'obsidianknight', 'rockcharger', 'emberhound', 'lavadrake'] },
++    { id: 'w5v07b', wave: 7, final: true, answer: 'lord', others: ['blaze', 'drake'],
++      text: 'The forge lord will rise first! The blaze, the knight, the rock beast, the hound pack and the drake come next.',
++      named: ['ashtitan', 'fireelemental', 'obsidianknight', 'rockcharger', 'emberhound', 'lavadrake'] },
++  ],
+ };
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index eaff8e6..4bf61a8 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -113,7 +113,7 @@ export const MAP_URLS: Record<LevelId, string> = {
+   'w5-l2': '/src/assets/images/map_w5_l2_lava_steps_1797363845398.jpg', // S-249: Lava Steps' own painting
+   'w5-l3': '/src/assets/images/map_w5_l3_obsidian_hall_1797435344191.jpg', // S-256: Obsidian Hall's own painting
+   'w5-l4': '/src/assets/images/map_w5_l4_charger_ridge_1797475931697.jpg', // S-270: Charger Ridge's own painting
+-  'w5-l5': '/src/assets/images/map_w5_l4_charger_ridge_1797475931697.jpg', // S-276: stand-in until the World sitting
++  'w5-l5': '/src/assets/images/map_w5_l5_titan_forge_1797526636604.jpg', // S-280: Titan Forge's own painting
+ };
+ 
+ export const SPRITE_URLS: Record<SpriteKey, string> = {
+diff --git a/src/lib/scoutReport.ts b/src/lib/scoutReport.ts
+index 7f43ec0..8d73d5f 100644
+--- a/src/lib/scoutReport.ts
++++ b/src/lib/scoutReport.ts
+@@ -22,10 +22,14 @@ export function scoutReportFor(
+   level: LevelConfig,
+   difficulty: DifficultyId,
+   nextWave: number,
+-  bonusActive = false
++  bonusActive = false,
++  locksReady = false
+ ): ScoutReport | null {
+   if (bonusActive) return null;
+-  const report = (SCOUT_REPORTS[level.id] || []).find((r) => r.wave === nextWave);
++  // S-280: a boss wave has two reports. With the Rift Locks full the next wave past the floor is the Final Wave, so the
++  // report that names the boss shows; without them, the other one.
++  const forWave = (SCOUT_REPORTS[level.id] || []).filter((r) => r.wave === nextWave);
++  const report = forWave.find((r) => Boolean(r.final) === locksReady) || forWave.find((r) => !r.final);
+   const rule = getReadingExtrasRule(level);
+   if (!report || !rule) return null;
+   const waveCount = Math.max(getLevelWaves(level, difficulty).length, level.minWaves);
+@@ -93,7 +97,7 @@ export type GapCard =
+  */
+ export function nextGapCard(
+   level: LevelConfig,
+-  snap: { phase: string; wave: number; difficulty: DifficultyId; bonusActive: boolean },
++  snap: { phase: string; wave: number; difficulty: DifficultyId; bonusActive: boolean; locksReady?: boolean },
+   orderRun: BattleOrderRun,
+   scoutRun: ScoutRun,
+   rand: () => number = Math.random
+@@ -101,7 +105,7 @@ export function nextGapCard(
+   if (snap.phase !== 'build' && snap.phase !== 'between') return null;
+   if (snap.bonusActive) return null;
+   const nextWave = snap.wave + 1;
+-  const report = scoutReportFor(level, snap.difficulty, nextWave);
++  const report = scoutReportFor(level, snap.difficulty, nextWave, false, Boolean(snap.locksReady));
+   // An order owed from an earlier gap comes first. (A scout gap is never an order gap.)
+   const owed = nextBattleOrder(level, snap, orderRun, rand);
+   if (owed) return { kind: 'order', order: owed.order, beforeWave: owed.beforeWave };

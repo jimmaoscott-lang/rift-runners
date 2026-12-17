@@ -1,0 +1,77 @@
+EDITS FOR src/data/riftSeal.ts  (2 edits)
+Written and tested by Claude on Studio commit 60ffa0c with S-276 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 134) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+/** Which passage a boss level's Seal uses. A level with no entry has no Seal. */
+----- REPLACE it with this exact text -----
+
+// S-277 (Claude, Dec 17): the World 5 Seal. Text source: docs/W5-L5-ORDERS-AND-SEAL.md section 4.
+const THE_FORGE_WENT_DARK: RiftSealPassage = {
+  id: 'w5-seal-forge-dark',
+  title: 'The Forge Went Dark',
+  sentences: {
+    short: [
+      'The forge lord rose from the heart of the forge.',
+      'We hit it with frost and the sun torch.',
+      'It fell with a roar, and the rift shut.',
+      'The forge went dark.',
+    ],
+    normal: [
+      'The last wave came down the road.',
+      'Then the forge lord rose from the heart of the forge.',
+      'It let out a roar, and a blaze burst out at us.',
+      'We held the flare by the cliff.',
+      'We hit the lord with frost and the sun torch, and it fell.',
+      'The rift shook, then shut with a crack.',
+      'The forge went dark, and the ash fell like snow.',
+    ],
+    long: [
+      'The last wave came down the road.',
+      'Then the forge lord rose from the heart of the forge, big like a hill.',
+      'It let out a roar, and the smoke went red.',
+      'A blaze burst out at us, then one more.',
+      'We kept the frost near the road, and the blaze fell back.',
+      'We held the flare by the cliff.',
+      'We hit the lord with frost and the sun torch, and it fell.',
+      'The rift shook, then shut with a crack.',
+      'The forge went dark, and the ash fell like snow.',
+      'We went home at dawn.',
+    ],
+  },
+  checks: {
+    short: [
+      { sentence: 0, key: 'heart', others: ['hill', 'flare'] },
+      { sentence: 2, key: 'roar', others: ['crack', 'storm'] },
+      { sentence: 3, key: 'dark', others: ['dawn', 'red'] },
+    ],
+    normal: [
+      { sentence: 1, key: 'heart', others: ['hill', 'road'] },
+      { sentence: 2, key: 'roar', others: ['crack', 'snow'] },
+      { sentence: 6, key: 'snow', others: ['rain', 'dawn'] },
+    ],
+    long: [
+      { sentence: 1, key: 'hill', others: ['road', 'cliff'] },
+      { sentence: 2, key: 'red', others: ['dark', 'gray'] },
+      { sentence: 5, key: 'cliff', others: ['road', 'hill'] },
+      { sentence: 8, key: 'snow', others: ['rain', 'smoke'] },
+    ],
+  },
+};
+
+/** Which passage a boss level's Seal uses. A level with no entry has no Seal. */
+----- END -----
+
+===== EDIT 2 of 2 (near line 138) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w4-l5': THE_DEEP_WENT_STILL,
+};
+----- REPLACE it with this exact text -----
+  'w4-l5': THE_DEEP_WENT_STILL,
+  'w5-l5': THE_FORGE_WENT_DARK,
+};
+----- END -----

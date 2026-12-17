@@ -1,0 +1,41 @@
+EDITS FOR src/balance/sim.ts  (2 edits)
+Written and tested by Claude on Studio commit 60ffa0c with S-276 and S-277 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 28) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  LEVIATHAN_RULES,
+  HERO_POWERS,
+----- REPLACE it with this exact text -----
+  LEVIATHAN_RULES,
+  ERUPTION_RULES,
+  HERO_POWERS,
+----- END -----
+
+===== EDIT 2 of 2 (near line 2401) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        }
+      } else if (cr.type === 'ironwarden') {
+----- REPLACE it with this exact text -----
+        }
+      } else if (cr.type === 'ashtitan') {
+        // S-279 Eruption (as in the game): under each share in ERUPTION_RULES.callAt it calls Fire Elementals beside it
+        // and every tower (not traps) close by freezes.
+        const frac = cr.hp / Math.max(1, cr.maxHp);
+        const k = cr.summonsUsed / Math.max(1, ERUPTION_RULES.callCount);
+        if (k < ERUPTION_RULES.callAt.length && frac < ERUPTION_RULES.callAt[k]) {
+          cr.summonsUsed += ERUPTION_RULES.callCount;
+          for (let j = 0; j < ERUPTION_RULES.callCount; j++) {
+            this.spawnCreature('fireelemental', ERUPTION_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 0.5) * 22);
+          }
+          for (const d of this.defenders) {
+            if (['spike', 'fog', 'shocktrap'].includes(d.type)) continue;
+            if (Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y) <= ERUPTION_RULES.freezeRange * RANGE_UNIT_PX) {
+              d.frozenUntil = Math.max(d.frozenUntil || 0, this.simClock + ERUPTION_RULES.freezeSeconds);
+            }
+          }
+        }
+      } else if (cr.type === 'ironwarden') {
+----- END -----

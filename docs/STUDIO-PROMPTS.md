@@ -23,6 +23,202 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## W5-L5 Titan Forge: the three batches (stage 2, Dec 17)
+
+1. **Words:** S-276, S-277, S-278. Sync after S-278. Then tell Claude, so the listening page can be rebuilt.
+2. **World:** S-279, S-280, S-281. Sync after S-281.
+3. **Fixes and balance:** no prompts yet. Claude's test of the built level (stage 6) writes them.
+
+**Before you start:** Charger Ridge still needs your listen and your play (see STATUS.md). Claude stays only one level ahead.
+
+---
+
+## S-276: Titan Forge words and locks by sound
+
+Status: ready
+Prewritten code: yes (studio-code/S-276)
+Goes with: W5-L5 stage 3 (Build A, Words). Run first.
+
+Why: The World 5 boss reviews every r sound, so spellings of one sound share one lock.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-276: Titan Forge words and locks by sound. Do only this task.
+
+This is prewritten code: copy studio-code/S-276 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/App.tsx, src/components/RuneForgePanel.tsx, src/components/TitleScreen.tsx, src/data/buildGround.ts, src/data/level1.ts, src/lib/lockRule.ts, src/lib/metrics.ts, src/balance/sim.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy the .patch file or any test file.
+Leave alone: every other file.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-276: Titan Forge words and locks by sound (studio-code/S-276)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. World 5 shows Level 5, Titan Forge, as a boss level. The Rift Locks show ar, or, er, air. (It still looks like Charger Ridge until S-280.)
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-276; s277.test.mts.
+
+---
+
+## S-277: Titan Forge battle orders and the Rift Seal
+
+Status: ready
+Prewritten code: yes (studio-code/S-277)
+Goes with: Run after S-276.
+
+Why: The boss level needs its own 40 orders and the World 5 Seal.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-277: Titan Forge battle orders and the Rift Seal. Do only this task. S-276 must already be built.
+
+This is prewritten code: copy studio-code/S-277 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/riftSeal.ts: use the .edits.txt file with the same name.
+Do not copy the .patch file or any test file.
+Leave alone: every other file.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-277: Titan Forge battle orders and the Rift Seal (studio-code/S-277)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-277; s277.test.mts 8 of 8.
+
+---
+
+## S-278: One new clip: heart
+
+Status: ready
+Prewritten code: no
+Goes with: W5-L5 stage 3. Run after S-277. Sync now.
+
+Why: The orders and the Seal use the word heart, which has no recorded voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-278: record one word clip. Audio only: change no code. Do only this task.
+
+Voice Leda, as in BUILD.md section 5. Record the word "heart" (/hɑrt/, the thing that beats in your chest; rhymes with art). Pack it into public/assets/audio/words/sprite.mp3 and its manifest, the same loudness as the other words. Do not move or re-record any existing clip.
+
+Run npm run check:audio. The new clip may not be reported. Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-278: word clip heart."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio does not report heart.
+2. Sync now.
+
+CLAUDE TESTS AFTER:
+Manifest holds heart, no older clip moved; s277.test.mts with CLIPS=1; rebuild the listening page (stage 4).
+
+---
+
+## S-279: Plasma Cannon, Fire Elemental and the Ashfall Titan
+
+Status: ready
+Prewritten code: yes (studio-code/S-279)
+Goes with: W5-L5 stage 5 (Build B, World). Run first in this batch.
+
+Why: The new tower, the new creature and the World 5 boss.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-279: Plasma Cannon, Fire Elemental and the Ashfall Titan. Do only this task. S-277 must already be built.
+
+This is prewritten code: copy studio-code/S-279 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/balance/planned/plannedLevels.ts, src/balance/sim.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
+Do not copy the .patch file or any test file.
+Leave alone: every other file. Do not change any number.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-279: Plasma Cannon, Fire Elemental and the Ashfall Titan (studio-code/S-279)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Do not sync yet. (The Titan and the Plasma Cannon show up after S-280.)
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-279.
+
+---
+
+## S-280: Titan Forge map, waves, health and scout reports
+
+Status: ready
+Prewritten code: yes (studio-code/S-280)
+Goes with: Run after S-279.
+
+Why: Titan Forge gets its own painting, waves and scout reports.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-280: Titan Forge map, waves, health and scout reports. Do only this task. S-279 must already be built.
+
+This is prewritten code: copy studio-code/S-280 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/buildGround.ts, src/data/level1.ts, src/lib/scoutReport.ts, src/data/scoutReports.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy the .patch file or any test file.
+Leave alone: every other file. Do not move any point on the map.
+
+Add this to the "Mr. Scott's decisions" section of BUILD.md: "Titan Forge W5-L5 (Mr. Scott, Dec 17): the rift opens in the middle of the map, at the Titan's forge, and one road spirals out to the beacon. The Ashfall Titan's slam at two thirds and one third health calls 2 Fire Elementals and freezes the towers within 3 range for 2 seconds (traps keep working)."
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-280: Titan Forge map, waves, health and scout reports (studio-code/S-280)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Titan Forge shows your painting with one road from the middle, and the Plasma Cannon is on the tower bar.
+3. You can not put a tower on the road or on the forge.
+4. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-280; s280.test.mts; w5l5_play.py at both sizes.
+
+---
+
+## S-281: Titan Forge looks
+
+Status: ready
+Prewritten code: no
+Goes with: Run after S-280. Sync now.
+
+Why: Claude wrote plain stand-in effects. The look is your job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-281: make the Titan Forge effects look good. Do only this task. S-280 must already be built.
+
+Change drawing only, in src/game/CanvasBattleEngine.ts: the places marked "S-279 look" (Eruption and the Plasma shot), and the way the Ashfall Titan and the Fire Elemental are drawn:
+1. Plasma Cannon (the lines marked "S-279 look" and the draw branch for the plasma shot): the shot (a heavy blue-white ball of plasma with a short trail) and its burst where it lands. The burst ring must still match the real blast size.
+2. Eruption: the Titan slams the ground, cracks and embers fly out to the edge of the ring, the two Fire Elementals climb out. The ring must still end at the same radius.
+3. Fire Elemental: a soft flicker of flame and a few embers as it moves.
+4. Ashfall Titan: a heavy glow under its feet and slow smoke from its shoulders.
+No flashing: nothing may blink or flash the screen. Follow the calm motion setting (this.isCalmMotion()) for shake, particles and trails. Keep it light enough for a school Chromebook.
+Do not change any damage, range, timing, number, creature, sound or word. Leave every other file alone.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-281: Titan Forge looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Titan Forge: the Plasma shot and the Titan slam look right to you, and nothing flashes.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Diff is drawing only; s280.test.mts; w5l5_play.py at both sizes; stage 6 test report with the ranked problem list.
+
+---
+
 ## Charger Ridge play fixes: one batch (Dec 17, after Mr. Scott's Expert play)
 
 Run S-273, then S-274, then S-275. Sync once after S-275.

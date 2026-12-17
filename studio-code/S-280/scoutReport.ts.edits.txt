@@ -1,0 +1,53 @@
+EDITS FOR src/lib/scoutReport.ts  (4 edits)
+Written and tested by Claude on Studio commit 60ffa0c with S-276, S-277 and S-279 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 24) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  nextWave: number,
+  bonusActive = false
+): ScoutReport | null {
+----- REPLACE it with this exact text -----
+  nextWave: number,
+  bonusActive = false,
+  locksReady = false
+): ScoutReport | null {
+----- END -----
+
+===== EDIT 2 of 4 (near line 27) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (bonusActive) return null;
+  const report = (SCOUT_REPORTS[level.id] || []).find((r) => r.wave === nextWave);
+  const rule = getReadingExtrasRule(level);
+----- REPLACE it with this exact text -----
+  if (bonusActive) return null;
+  // S-280: a boss wave has two reports. With the Rift Locks full the next wave past the floor is the Final Wave, so the
+  // report that names the boss shows; without them, the other one.
+  const forWave = (SCOUT_REPORTS[level.id] || []).filter((r) => r.wave === nextWave);
+  const report = forWave.find((r) => Boolean(r.final) === locksReady) || forWave.find((r) => !r.final);
+  const rule = getReadingExtrasRule(level);
+----- END -----
+
+===== EDIT 3 of 4 (near line 95) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  level: LevelConfig,
+  snap: { phase: string; wave: number; difficulty: DifficultyId; bonusActive: boolean },
+  orderRun: BattleOrderRun,
+----- REPLACE it with this exact text -----
+  level: LevelConfig,
+  snap: { phase: string; wave: number; difficulty: DifficultyId; bonusActive: boolean; locksReady?: boolean },
+  orderRun: BattleOrderRun,
+----- END -----
+
+===== EDIT 4 of 4 (near line 103) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const nextWave = snap.wave + 1;
+  const report = scoutReportFor(level, snap.difficulty, nextWave);
+  // An order owed from an earlier gap comes first. (A scout gap is never an order gap.)
+----- REPLACE it with this exact text -----
+  const nextWave = snap.wave + 1;
+  const report = scoutReportFor(level, snap.difficulty, nextWave, false, Boolean(snap.locksReady));
+  // An order owed from an earlier gap comes first. (A scout gap is never an order gap.)
+----- END -----

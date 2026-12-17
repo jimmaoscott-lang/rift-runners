@@ -134,8 +134,8 @@ Tap checks (one is picked at random; sentence numbers count from 1):
 | Short | 4 | dark | dawn, red |
 | Normal | 2 | heart | hill, road |
 | Normal | 3 | roar | crack, snow |
-| Normal | 7 | snow | ash, dawn |
-| Long | 2 | hill | heart, cliff |
+| Normal | 7 | snow | rain, dawn |
+| Long | 2 | hill | road, cliff |
 | Long | 3 | red | dark, gray |
 | Long | 6 | cliff | road, hill |
-| Long | 9 | snow | ash, smoke |
+| Long | 9 | snow | rain, smoke |

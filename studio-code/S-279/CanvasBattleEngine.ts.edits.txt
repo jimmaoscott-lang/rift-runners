@@ -1,0 +1,253 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (12 edits)
+Written and tested by Claude on Studio commit 60ffa0c with S-276 and S-277 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 12 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 12 (near line 18) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  LEVIATHAN_RULES,
+  HARPOON_RULES,
+----- REPLACE it with this exact text -----
+  LEVIATHAN_RULES,
+  ERUPTION_RULES,
+  HARPOON_RULES,
+----- END -----
+
+===== EDIT 2 of 12 (near line 262) =====
+----- FIND this exact text (it appears once; keep every space) -----
+interface ProjectileRuntime {
+  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo' | 'rocket';
+  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+----- REPLACE it with this exact text -----
+interface ProjectileRuntime {
+  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo' | 'rocket' | 'plasma';
+  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+----- END -----
+
+===== EDIT 3 of 12 (near line 2484) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+    const totalMult = Math.max(0.22, armorFactor * typeFactor) * (shieldHit ? 0.5 : 1);
+    const mitigated = dmg * totalMult;
+----- REPLACE it with this exact text -----
+    }
+    // S-279: a Fire Elemental takes double from frost. The Balance Lab does the same.
+    const frostWeak = dType === 'frost' && cfg.frostWeak ? cfg.frostWeak : 1;
+    const totalMult = Math.max(0.22, armorFactor * typeFactor) * frostWeak * (shieldHit ? 0.5 : 1);
+    const mitigated = dmg * totalMult;
+----- END -----
+
+===== EDIT 4 of 12 (near line 2656) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 'THE LEVIATHAN FALLS!'
+            : 'THORNKING FALLS!';
+----- REPLACE it with this exact text -----
+            ? 'THE LEVIATHAN FALLS!'
+            : cr.type === 'ashtitan'
+            ? 'THE TITAN FALLS!'
+            : 'THORNKING FALLS!';
+----- END -----
+
+===== EDIT 5 of 12 (near line 3387) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        }
+      } else if (cr.type === 'ironwarden') {
+----- REPLACE it with this exact text -----
+        }
+      } else if (cr.type === 'ashtitan') {
+        // S-279 The Ashfall Titan. Eruption: under each share of its health in ERUPTION_RULES.callAt it slams the ground.
+        // Fire Elementals climb out beside it, and every tower (not traps) close by freezes.
+        const frac = cr.hp / Math.max(1, cr.maxHp);
+        const k = cr.summonsUsed / Math.max(1, ERUPTION_RULES.callCount);
+        if (k < ERUPTION_RULES.callAt.length && frac < ERUPTION_RULES.callAt[k]) {
+          cr.summonsUsed += ERUPTION_RULES.callCount;
+          for (let j = 0; j < ERUPTION_RULES.callCount; j++) {
+            this.spawnCreature('fireelemental', ERUPTION_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 0.5) * 22, false, cr.pathIdx);
+          }
+          for (const d of this.defenders) {
+            if (d.type === 'spike' || d.type === 'fog' || d.type === 'shocktrap') continue;
+            if (Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y) <= ERUPTION_RULES.freezeRange * this.RANGE_UNIT_PX) {
+              d.frozenTimer = Math.max(d.frozenTimer || 0, ERUPTION_RULES.freezeSeconds);
+              this.spawnFloatingText(d.pad.x, d.pad.y - 84, 'FROZEN', '#bae6fd', 1.0);
+            }
+          }
+          // S-279 look: AI Studio may restyle
+          this.shakeTimer = Math.max(this.shakeTimer, 0.3);
+          this.shakeStrength = Math.max(this.shakeStrength, 7);
+          this.spawnBurst(cr.x, cr.y - 10, '#fb923c', 16);
+          this.rings.push({
+            x: cr.x,
+            y: cr.y,
+            r0: 20,
+            r1: ERUPTION_RULES.freezeRange * this.RANGE_UNIT_PX,
+            color: '#fb923c',
+            lineWidth: 6,
+            age: 0,
+            life: 0.6,
+            fillAlpha: 0.14,
+            still: this.isCalmMotion(),
+          });
+          this.spawnFloatingText(cr.x, cr.y - 124, 'ERUPTION!', '#fdba74', 1.1);
+          sound.sfx('explosion', 55);
+        }
+      } else if (cr.type === 'ironwarden') {
+----- END -----
+
+===== EDIT 6 of 12 (near line 3827) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            }
+            sound.sfx('cannonFire', 60);
+----- REPLACE it with this exact text -----
+            }
+            sound.sfx('cannonFire', 60);
+          }
+        }
+      } else if (def.type === 'plasma') {
+        // S-279 Plasma Cannon: ground and air. A slow heavy shot that bursts over the splash where it lands. The blast
+        // is physical (armor counts, fire resist does not). Target and timing match the Balance Lab (an Ember Cannon shot).
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 10) * this.RANGE_UNIT_PX;
+          const inRange = this.sortTargetsByPriority(
+            this.creatures.filter(
+              (cr) =>
+                cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+            ),
+            def.targetMode
+          );
+          const target = inRange[0] || null;
+          if (target) {
+            def.cd = 1 / (st.rate || 0.45);
+            def.recoil = 0.72;
+            def.facingLeft = target.x < def.pad.x;
+            this.projectiles.push({
+              kind: 'plasma',
+              sourceDef: def,
+              sx: def.pad.x,
+              sy: def.pad.y - 58,
+              x: def.pad.x,
+              y: def.pad.y - 58,
+              tx: target.x,
+              ty: target.y - 16,
+              target,
+              progress: 0,
+              duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
+              arcHeight: 40, // S-279 look: AI Studio may restyle
+              dmg: st.dmg || 54.8,
+              splashRadius: (st.splash || 3) * this.RANGE_UNIT_PX,
+              color: '#7dd3fc', // S-279 look: AI Studio may restyle
+            });
+            sound.sfx('cannonFire', 60);
+----- END -----
+
+===== EDIT 7 of 12 (near line 5712) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        p.tx = p.target.x;
+        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' || p.kind === 'cryo' ? 14 : p.kind === 'flak' ? 34 : 22);
+      }
+----- REPLACE it with this exact text -----
+        p.tx = p.target.x;
+        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' || p.kind === 'cryo' || p.kind === 'plasma' ? 14 : p.kind === 'flak' ? 34 : 22);
+      }
+----- END -----
+
+===== EDIT 8 of 12 (near line 5825) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                source: 'ember',
+                sourceDef: p.sourceDef,
+              });
+            }
+          }
+          sound.sfx('explosion', 55);
+----- REPLACE it with this exact text -----
+                source: 'ember',
+                sourceDef: p.sourceDef,
+              });
+            }
+          }
+          sound.sfx('explosion', 55);
+        } else if (p.kind === 'plasma') {
+          // S-279: the plasma shot bursts. Every creature within the splash, ground or air, takes physical damage.
+          const r = p.splashRadius || 0;
+          // S-279 look: AI Studio may restyle
+          this.spawnExplosion(p.tx, p.ty, Math.max(58, r), 'plasma', { shake: this.isCalmMotion() ? 0 : 4 });
+          this.rings.push({
+            x: p.tx,
+            y: p.ty,
+            r0: 10,
+            r1: r,
+            color: '#bae6fd',
+            lineWidth: 6,
+            age: 0,
+            life: 0.45,
+            fillAlpha: 0.2,
+            still: this.isCalmMotion(),
+          });
+          for (const cr of this.creatures) {
+            if (!cr.alive) continue;
+            if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
+              this.damageCreature(cr, p.dmg, { damageType: 'physical', source: 'plasma', sourceDef: p.sourceDef });
+            }
+          }
+          sound.sfx('explosion', 55);
+----- END -----
+
+===== EDIT 9 of 12 (near line 7270) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket'
+            ? 104
+----- REPLACE it with this exact text -----
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'plasma'
+            ? 104
+----- END -----
+
+===== EDIT 10 of 12 (near line 8142) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 108
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo' || def.type === 'rocket'
+        ? 104
+----- REPLACE it with this exact text -----
+        ? 108
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo' || def.type === 'rocket' || def.type === 'plasma'
+        ? 104
+----- END -----
+
+===== EDIT 11 of 12 (near line 8823) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 144
+        : cr.type === 'ironwarden'
+----- REPLACE it with this exact text -----
+        ? 144
+        : cr.type === 'ashtitan'
+        ? 150
+        : cr.type === 'fireelemental'
+        ? 92
+        : cr.type === 'ironwarden'
+----- END -----
+
+===== EDIT 12 of 12 (near line 9253) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    for (const p of this.projectiles) {
+      if (p.kind === 'ember') {
+----- REPLACE it with this exact text -----
+    for (const p of this.projectiles) {
+      if (p.kind === 'plasma') {
+        // S-279 look: AI Studio may restyle (the plasma shot)
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 20);
+        glow.addColorStop(0, '#ffffff');
+        glow.addColorStop(0.45, '#7dd3fc');
+        glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        continue;
+      }
+      if (p.kind === 'ember') {
+----- END -----
