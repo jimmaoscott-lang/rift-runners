@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 17, 2026 (W5-L2 and W5-L3 closed; mic test page rebuilt; Rift Scan placement waits for his pick; W5-L4 brief is next). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 17, 2026 (W5-L2 and W5-L3 closed; mic test page rebuilt; Rift Scan goes to three short pieces, prompts to write; then the W5-L4 brief). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -39,7 +39,7 @@ Updated December 17, 2026 (W5-L2 and W5-L3 closed; mic test page rebuilt; Rift S
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
-- **Mr. Scott decides:** where the Rift Scan goes (docs/RIFT-SCAN.md, "Proposed change"). Then Claude (Opus) writes the prompts.
+- **Claude (Opus), next:** the Rift Scan in three short pieces after World 1 Levels 1, 2 and 3 (Mr. Scott's pick, Dec 17; docs/RIFT-SCAN.md): prewrite the logic, write the prompts. Until they are built the scan still runs at the very start, so hold the first students until then.
 - **Claude (Opus):** the W5-L4 brief.
 - **Mr. Scott, over the Christmas break, at his own pace:** the mic test page (https://jimmaoscott-lang.github.io/rift-runners/mic-test.html); grirn and war on the listening page (https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html, Changed only); the six new rule cards on the learning card page (https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - **Optional, paused (Mr. Scott, Dec 15):** the Leda clip trial. Claude can likely make clips in the real Leda voice through Google's speech service with his API key (free tier, 3 requests a minute). The saved key needs its header changed to x-goog-api-key in the rift-runners environment settings before it returns audio; script tools/leda-trial/make_clips.py is written and not yet run. He chose to record with AI Studio as usual for now.

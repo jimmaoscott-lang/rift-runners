@@ -6,7 +6,7 @@ Newest entry at the top. Each session adds one entry.
 
 ## December 17, 2026: W5-L2 and W5-L3 closed, mic test page rebuilt, Rift Scan placement proposal
 
-Mr. Scott said to close both levels and update the voice recognition page; he will work through it over the Christmas break. Golden sets saved on a scratch copy of Studio 409fc2f (bot.ts returning allEvaluated): tools/studio-tests/golden_409fc2f_w5l2.json and golden_409fc2f_w5l3.json. mic-test.html rebuilt from 409fc2f (the page was a Dec 13 build); it lists W5-L1, W5-L2 and W5-L3 and loads with no page errors at 1366 x 768 and 1093 x 614. A real mic was not tried here. He worries the Rift Scan up front may turn students off; Claude's proposal (three pieces after World 1 Levels 1 to 3) is in docs/RIFT-SCAN.md and waits for his pick. Nothing built for it. Studio repo only read.
+Mr. Scott said to close both levels and update the voice recognition page; he will work through it over the Christmas break. Golden sets saved on a scratch copy of Studio 409fc2f (bot.ts returning allEvaluated): tools/studio-tests/golden_409fc2f_w5l2.json and golden_409fc2f_w5l3.json. mic-test.html rebuilt from 409fc2f (the page was a Dec 13 build); it lists W5-L1, W5-L2 and W5-L3 and loads with no page errors at 1366 x 768 and 1093 x 614. A real mic was not tried here. He worries the Rift Scan up front may turn students off; Claude's proposal (three pieces after World 1 Levels 1 to 3) is in docs/RIFT-SCAN.md and waits for his pick. Later the same session he picked it: three short pieces between the levels. Recorded in docs/RIFT-SCAN.md, docs/TEACHER-REPORT.md decision 9 and the AI-STUDIO.md decisions list. Nothing built for it; the prompts are the next Opus session. Studio repo only read.
 
 ---
 
