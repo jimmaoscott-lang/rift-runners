@@ -1,0 +1,1 @@
+{"diff":"easy","h":"0.08","byFirstWave":{"both":[100,166],"one":[0,34]},"leaksInLosses":{"both":{"lavadrake":139,"emberhound":83,"cinderswarm":129,"smokephantom":56,"rockcharger":150,"obsidianknight":47},"one":{"cinderswarm":134,"rockcharger":109,"smokephantom":49,"emberhound":28,"obsidianknight":21,"lavadrake":10}},"lostInWave":{"both":[0,5,4,11,11,4,5],"one":[0,22,4,2,2,1,2]}}

@@ -1,0 +1,609 @@
+{
+ "waves": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "lavadrake",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "cinderswarm",
+     "count": 19,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "rockcharger",
+     "count": 1,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 8.2
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "cinderswarm",
+     "count": 13,
+     "gap": 0.4,
+     "path": "both"
+    },
+    {
+     "type": "obsidianknight",
+     "count": 2,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "smokephantom",
+     "count": 5,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "rockcharger",
+     "count": 4,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "emberhound",
+     "count": 4,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 12.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "rockcharger",
+     "count": 3,
+     "gap": 1.4,
+     "path": "both"
+    },
+    {
+     "type": "emberhound",
+     "count": 10,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "lavadrake",
+     "count": 2,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "cinderswarm",
+     "count": 11,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "obsidianknight",
+     "count": 2,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "smokephantom",
+     "count": 4,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "emberhound",
+     "count": 13,
+     "gap": 0.45,
+     "path": "both"
+    },
+    {
+     "type": "rockcharger",
+     "count": 4,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "smokephantom",
+     "count": 5,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "lavadrake",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "cinderswarm",
+     "count": 15,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "obsidianknight",
+     "count": 2,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "smokephantom",
+     "count": 6,
+     "gap": 0.9,
+     "path": "both"
+    },
+    {
+     "type": "rockcharger",
+     "count": 5,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "emberhound",
+     "count": 15,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "obsidianknight",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "cinderswarm",
+     "count": 18,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "lavadrake",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "obsidianknight",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "emberhound",
+     "count": 18,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "rockcharger",
+     "count": 6,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "lavadrake",
+     "count": 4,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "smokephantom",
+     "count": 7,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "cinderswarm",
+     "count": 21,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "rockcharger",
+     "count": 7,
+     "gap": 1.4,
+     "path": "both"
+    },
+    {
+     "type": "emberhound",
+     "count": 11,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "smokephantom",
+     "count": 9,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "obsidianknight",
+     "count": 4,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "emberhound",
+     "count": 10,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "lavadrake",
+     "count": 5,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 11.0
+    },
+    {
+     "type": "cinderswarm",
+     "count": 24,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 13.2
+    }
+   ]
+  }
+ ],
+ "wavesEasy": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "lavadrake",
+     "count": 1,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "cinderswarm",
+     "count": 6,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "rockcharger",
+     "count": 1,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 8.2
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "cinderswarm",
+     "count": 4,
+     "gap": 0.4,
+     "path": "both"
+    },
+    {
+     "type": "obsidianknight",
+     "count": 2,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "smokephantom",
+     "count": 5,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "rockcharger",
+     "count": 2,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "emberhound",
+     "count": 1,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 12.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "rockcharger",
+     "count": 2,
+     "gap": 1.4,
+     "path": "both"
+    },
+    {
+     "type": "emberhound",
+     "count": 3,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "lavadrake",
+     "count": 1,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "cinderswarm",
+     "count": 4,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "obsidianknight",
+     "count": 2,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "smokephantom",
+     "count": 4,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "emberhound",
+     "count": 4,
+     "gap": 0.45,
+     "path": "both"
+    },
+    {
+     "type": "rockcharger",
+     "count": 2,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "smokephantom",
+     "count": 5,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "lavadrake",
+     "count": 1,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "cinderswarm",
+     "count": 5,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "obsidianknight",
+     "count": 2,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "smokephantom",
+     "count": 6,
+     "gap": 0.9,
+     "path": "both"
+    },
+    {
+     "type": "rockcharger",
+     "count": 3,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "emberhound",
+     "count": 5,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "obsidianknight",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "cinderswarm",
+     "count": 6,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "lavadrake",
+     "count": 1,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "obsidianknight",
+     "count": 3,
+     "gap": 1.3,
+     "path": "both"
+    },
+    {
+     "type": "emberhound",
+     "count": 6,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "rockcharger",
+     "count": 3,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "lavadrake",
+     "count": 1,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "smokephantom",
+     "count": 7,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "cinderswarm",
+     "count": 7,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "rockcharger",
+     "count": 4,
+     "gap": 1.4,
+     "path": "both"
+    },
+    {
+     "type": "emberhound",
+     "count": 4,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "smokephantom",
+     "count": 9,
+     "gap": 0.9,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "obsidianknight",
+     "count": 4,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "emberhound",
+     "count": 3,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "lavadrake",
+     "count": 1,
+     "gap": 1.3,
+     "path": "both",
+     "delay": 11.0
+    },
+    {
+     "type": "cinderswarm",
+     "count": 8,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 13.2
+    }
+   ]
+  }
+ ],
+ "start": 640
+}

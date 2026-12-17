@@ -425,7 +425,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Decided (Mr. Scott, Dec 17): only two scans, the baseline and one end scan, the same test; fluency in between from the Rift Seals
   - [x] Mr. Scott ran S-264 and S-265 and synced (Studio c44eb54); Test 123 passed
   - [ ] Later: the final world's boss goes in SCAN_AFTER_BOSSES when it is built (the end scan); until then the teacher gives it
-  - [ ] W5-L4 brief (stage 1, Opus): reading, tower, creatures and map sketch done Dec 17; Mr. Scott approved the map, tower and creatures. Next (section 8): charge rule in the Lab, waves, draft health, two smart plans, 48 orders and six scout reports, art list
+  - [x] W5-L4 brief (stage 1, Opus, Dec 17): reading, tower, creatures, map sketch (approved), charge rule in the Lab, waves, draft health 0.06 / 0.07 / 0.10 / 0.11, smart plans, rule 3, 48 orders, six scout reports, card text, art list
+  - [ ] Mr. Scott: answer W5-L4 question 1 (first-battle tip "Two roads! Build on both ridges.")
+  - [ ] W5-L4 stage 1b: Mr. Scott paints and syncs the map (W5-L4-A); Claude traces it and reruns health and smart plans
+  - [ ] W5-L4 sprites banked (W5-L4-B to D)
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
 - [x] Test 120: 6th weapon cut off on the bottom bar. S-260 in and tested with S-259 and S-252 (Test 121, Studio 409fc2f, Dec 17)
 - [x] Test 119: Mountain Golem rebuild time and Firestorm burn stay as they are (Mr. Scott, Dec 16). Do not re-flag

@@ -957,7 +957,7 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Tiles:** two new sound clips, snd:air and snd:ear. air and are tiles play snd:air; ear and eer tiles play snd:ear. The are tile's e is silent.
 - **Rule cards (four),** key words chair, care, near, deer. air and are end "air and are say the same sound"; ear and eer end "ear and eer say the same sound". The ear card says "often", because bear, pear and wear (/ɛr/) and earth, learn, heard, early and search (/ɝ/) stay World 5 heart words.
 - **Spanish:** both vowels exist in Spanish; the American r is the hard part, so a clear vowel before a tapped r gets the S-128 two-sound tap check with the voice fit on. Voice fit pair chair and cheer. Swap sets from the word plan.
-- **Cards:** "the rock beast" (Rock Charger), "the hound" (Ember Hound), "the shock trap".
+- **Cards:** "the rock beast" (Rock Charger), "the hound" (Ember Hound), "the shock trap", "the flare" for the Rift Anchor (a beacon fire; beacon has two syllables), "the west ridge" and "the east ridge". No card says "guard" (gu fails the check). Orders and scout reports: `docs/W5-L4-ORDERS.md` (0 flags).
 
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 

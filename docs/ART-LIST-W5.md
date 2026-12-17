@@ -270,6 +270,81 @@ Make a game sprite of a Smoke Shade creature for a teen fantasy tower defense ga
 
 ---
 
+## Level 4: Charger Ridge
+
+Reading lesson: air, are, ear (near) and eer. A high volcanic ridge split down the middle by a deep gorge. Two rifts at the top, one on each side of the gorge. Each road runs straight down its own ridge (the charge run), turns out to the edge, zigzags down, and comes back in to the Rift Anchor (a beacon fire on the saddle where the two ridges join). The two roads meet only at the Anchor. New tower: Shock Trap (a trail tower). New creatures: Rock Charger and Ember Hound. Brief: `docs/BRIEF-W5-L4.md` (sections 1, 3, 4 and 6).
+
+**Order (map first):** the map (W5-L4-A) in its own short sitting, synced, so Claude can trace it (stage 1b). The three sprites any time before the World sitting. All four together: under 0.5 MB, 4 files.
+
+### [ ] W5-L4-A. Map: Charger Ridge
+
+- **Where used:** the battlefield of W5-L4. Claude traces the two roads, the gorge and the tower ground on it (stage 1b), so the roads must follow the layout below and the sketch `docs/W5-L4-map-sketch.png`.
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **Rift A** at (0.22, 0.03) and **rift B** at (0.78, 0.03), at the top edge, one on each ridge, just beside the gorge. Purple swirls in cracks of black rock.
+  - **Road A (west ridge):** from rift A down to (0.22, 0.10), east to (0.32, 0.10), then the long straight charge run south down the ridge crest to (0.32, 0.54), west to (0.14, 0.54), south to (0.14, 0.76), east to (0.44, 0.76) and on to the Anchor at (0.50, 0.86).
+  - **Road B (east ridge)** is its mirror: from rift B down to (0.78, 0.10), west to (0.68, 0.10), the charge run south to (0.68, 0.54), east to (0.86, 0.54), south to (0.86, 0.76), west to (0.56, 0.76) and on to the Anchor at (0.50, 0.86).
+  - **The gorge** (no towers): a deep dark crack between the ridges, from the top edge down to about (0.50, 0.74), between x 0.42 and 0.58 at its widest, narrowing to a point at the bottom. Dark depths with a faint orange glow far below and wisps of smoke rising. The roads never cross it.
+  - **The Rift Anchor** at (0.50, 0.86): a beacon fire on a stone cairn on the saddle where the two ridges join, a tall bright flame in an iron basket.
+- **Must show:** two broad ridge tops of cracked black basalt with glowing orange seams and gray ash drifts, steep rocky slopes down toward the gorge, a few ash-coated dead trees and obsidian outcrops on the outer ground, thin smoke. Open rough ground beside each road for towers, with no painted pads.
+- **Different from:** Cinder Gate (roads that cross over lava pools), Lava Steps (one stair road) and Obsidian Hall (a hall floor with pillars). This map is outdoors on a mountain ridge, with a gorge down the middle and two roads that stay apart.
+- **Keep clear of:** road, rift or beacon in the bottom-left corner (28% wide by 18% high; the Rift Locks bar sits there).
+- **Spec:** `src/assets/images/map_w5_l4_charger_ridge_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** each road starts inside its rift; each has one long straight run down its ridge, then turns out, zigzags down and comes back in; the two roads meet only at the beacon; nothing crosses the gorge; the bottom-left corner has no road; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Charger Ridge in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Obsidian Hall map (src/assets/images/map_w5_l3_obsidian_hall_1797435344191.jpg). The place is the top of a volcanic mountain ridge seen from above, split down the middle by a deep gorge: two broad ridge tops of cracked black basalt with glowing orange seams and gray ash drifts, steep rocky slopes down into the gorge, a few ash-coated dead trees and obsidian outcrops on the outer ground, thin smoke. The road is pale ash-gray stone with a thin darker edge, the same width as Obsidian Hall's road. Positions are fractions of the picture's width and height, from the top left. The gorge is a deep dark crack from the top edge down to about (0.50, 0.74), between 0.42 and 0.58 of the width at its widest and narrowing to a point at the bottom, with a faint orange glow far below and wisps of smoke rising; no road crosses it. A purple swirling rift in a crack of black rock at the top edge at (0.22, 0.03), and a second one at (0.78, 0.03). Road A starts in the west rift and runs south to (0.22, 0.10), east to (0.32, 0.10), then straight south down the west ridge crest to (0.32, 0.54), west to (0.14, 0.54), south to (0.14, 0.76), east to (0.44, 0.76) and on to the beacon at (0.50, 0.86). Road B is its mirror from the east rift: south to (0.78, 0.10), west to (0.68, 0.10), straight south to (0.68, 0.54), east to (0.86, 0.54), south to (0.86, 0.76), west to (0.56, 0.76) and on to the beacon at (0.50, 0.86). The two roads meet only at the beacon. At (0.50, 0.86), on the saddle where the ridges join, stands a beacon fire: a tall bright flame in an iron basket on a stone cairn. Everything else is open rough ground, with no tower pads and no lava pools. Keep the bottom-left corner (28% of the width, 18% of the height) free of road, rift and beacon. No text, no creatures, no towers.
+(paste the World 5 style lock here)
+Save as src/assets/images/map_w5_l4_charger_ridge_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W5-L4-B. Shock Trap (trail tower sprite)
+
+- **Where used:** the new trail tower (code id `shocktrap`, cost 120). It sits on the road like the Spike Pit. Tower bar, Loadout, Level Report, Intel and the map. It zaps ground creatures on it and stuns them every few seconds.
+- **Must show:** seen from above at a slight angle, a round iron plate set into the road with four short copper prongs at the edge, a purple rift gem in the middle, and small blue-white sparks jumping between the prongs.
+- **Different from:** the Spike Pit (a pit of spikes) and the Tesla Tower (a tall copper coil): this one is a flat plate on the ground with sparks.
+- **Spec:** `src/assets/images/sprite_shock_trap_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a flat trap with sparks; clearly not the Spike Pit or the Tesla; closed dark outline; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of a Shock Trap for a teen fantasy tower defense game, in the same style as the Spike Pit sprite (src/assets/images/sprite_spike_pit_1795459979609.jpg). Seen from above at a slight angle: a round iron plate meant to sit flat in a road, with four short copper prongs around its edge, a small purple gem in the middle, and thin blue-white sparks jumping between the prongs. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_shock_trap_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W5-L4-C. Rock Charger (creature sprite)
+
+- **Where used:** the new heavy ground creature (code id `rockcharger`, health 340, armored, drawn 1.2 times a normal creature). When hit, it charges at double speed.
+- **Must show:** a big four-legged beast made of black and gray rock plates, like a rhino or bull of stone, with two thick curved horns, glowing orange cracks between the plates, purple rift glow in the eyes, head lowered, mid-charge. Facing right.
+- **Different from:** the Stone Golem (a standing stone man, our tower) and the Obsidian Knight (black glass armor): this one is a charging four-legged rock beast.
+- **Spec:** `src/assets/images/sprite_rock_charger_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a horned rock beast charging; menacing, not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Rock Charger creature for a teen fantasy tower defense game, in the same style as the Obsidian Knight sprite (src/assets/images/sprite_obsidian_knight_1797436005229.jpg). A big four-legged beast made of black and gray rock plates, built like a rhino or a bull of stone, with two thick curved stone horns, thin glowing orange cracks between the plates and purple glowing eyes. Head lowered, mid-charge, facing right. Heavy and menacing. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_rock_charger_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W5-L4-D. Ember Hound (creature sprite)
+
+- **Where used:** the new fast pack creature (code id `emberhound`, health 110, comes 6 to 12 at a time). Fire does only a little to it.
+- **Must show:** a lean, long-legged hound of charcoal-black ash with glowing ember-orange cracks along its body, a smoking ember tail, sharp ears, purple rift glow in the eyes, running fast. Facing right.
+- **Different from:** the Magma Slug (slow, low) and the Ash Imp (winged): this one is a lean running dog shape.
+- **Spec:** `src/assets/images/sprite_ember_hound_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a running ash hound; menacing, not a pet.
+- **Art request:**
+
+```
+Make a game sprite of an Ember Hound creature for a teen fantasy tower defense game, in the same style as the Lava Drake sprite (src/assets/images/sprite_lava_drake_1797364416877.jpg). A lean, long-legged hound made of charcoal-black ash with glowing ember-orange cracks along its body, a smoking ember tail, sharp ears and purple glowing eyes, running fast, facing right. Fierce, not a pet. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_ember_hound_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- The Shock Trap's field: a faint blue ring on the road; every 4 seconds a bright blue-white crackle flashes across it, and each stunned creature shows small sparks for the stun time.
+- The Rock Charger's charge: when it starts a sprint, a short dust trail and the beast tilts forward; the trail stops the moment a stun ends the charge.
+- The Ember Hound: no special effect (the pack and the speed are the look).
+
+---
+
 ## Later World 5 levels (added at each level's brief)
 
 From the locked Power Plan (`docs/POWER-PLAN.md`, `docs/ARSENAL.md`). Names may change in the briefs.

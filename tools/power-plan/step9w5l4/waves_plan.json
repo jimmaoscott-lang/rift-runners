@@ -1,0 +1,267 @@
+{
+ "waves": [
+  {
+   "hp": 1,
+   "groups": [
+    {
+     "type": "lavadrake",
+     "count": 3,
+     "gap": 1.3
+    },
+    {
+     "type": "cinderswarm",
+     "count": 19,
+     "gap": 0.5,
+     "delay": 2.2
+    },
+    {
+     "type": "rockcharger",
+     "count": 1,
+     "gap": 1,
+     "delay": 6
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "cinderswarm",
+     "count": 13,
+     "gap": 0.5
+    },
+    {
+     "type": "obsidianknight",
+     "count": 2,
+     "gap": 1.3,
+     "delay": 2.2
+    },
+    {
+     "type": "smokephantom",
+     "count": 5,
+     "gap": 0.9,
+     "delay": 4.4
+    },
+    {
+     "type": "rockcharger",
+     "count": 4,
+     "gap": 1.3,
+     "delay": 6.6
+    },
+    {
+     "type": "emberhound",
+     "count": 1,
+     "gap": 1,
+     "delay": 6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "rockcharger",
+     "count": 3,
+     "gap": 1.3
+    },
+    {
+     "type": "emberhound",
+     "count": 10,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "lavadrake",
+     "count": 2,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "cinderswarm",
+     "count": 11,
+     "gap": 0.5,
+     "delay": 6.6
+    },
+    {
+     "type": "obsidianknight",
+     "count": 2,
+     "gap": 1.3,
+     "delay": 8.8
+    },
+    {
+     "type": "smokephantom",
+     "count": 4,
+     "gap": 0.9,
+     "delay": 11
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "rockcharger",
+     "count": 4,
+     "gap": 1.3
+    },
+    {
+     "type": "emberhound",
+     "count": 13,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "lavadrake",
+     "count": 3,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "cinderswarm",
+     "count": 15,
+     "gap": 0.5,
+     "delay": 6.6
+    },
+    {
+     "type": "obsidianknight",
+     "count": 2,
+     "gap": 1.3,
+     "delay": 8.8
+    },
+    {
+     "type": "smokephantom",
+     "count": 5,
+     "gap": 0.9,
+     "delay": 11
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "rockcharger",
+     "count": 5,
+     "gap": 1.3
+    },
+    {
+     "type": "emberhound",
+     "count": 15,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "lavadrake",
+     "count": 3,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "cinderswarm",
+     "count": 18,
+     "gap": 0.5,
+     "delay": 6.6
+    },
+    {
+     "type": "obsidianknight",
+     "count": 3,
+     "gap": 1.3,
+     "delay": 8.8
+    },
+    {
+     "type": "smokephantom",
+     "count": 6,
+     "gap": 0.9,
+     "delay": 11
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "rockcharger",
+     "count": 6,
+     "gap": 1.3
+    },
+    {
+     "type": "emberhound",
+     "count": 18,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "lavadrake",
+     "count": 4,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "cinderswarm",
+     "count": 21,
+     "gap": 0.5,
+     "delay": 6.6
+    },
+    {
+     "type": "obsidianknight",
+     "count": 3,
+     "gap": 1.3,
+     "delay": 8.8
+    },
+    {
+     "type": "smokephantom",
+     "count": 7,
+     "gap": 0.9,
+     "delay": 11
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "rockcharger",
+     "count": 7,
+     "gap": 1.3
+    },
+    {
+     "type": "emberhound",
+     "count": 21,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "lavadrake",
+     "count": 5,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "cinderswarm",
+     "count": 24,
+     "gap": 0.5,
+     "delay": 6.6
+    },
+    {
+     "type": "obsidianknight",
+     "count": 4,
+     "gap": 1.3,
+     "delay": 8.8
+    },
+    {
+     "type": "smokephantom",
+     "count": 9,
+     "gap": 0.9,
+     "delay": 11
+    }
+   ]
+  }
+ ],
+ "balance": {
+  "easy": 0.25,
+  "normal": 0.4,
+  "hard": 0.282,
+  "expert": 0.291
+ },
+ "start": 640
+}

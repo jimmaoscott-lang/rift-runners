@@ -1,6 +1,7 @@
 // W5-L4 Charger Ridge brief (Dec 17, 2026, Claude): builds a scratch LEVELS['w5-l4'] at run time from the built W5-L3
 // (Studio 409fc2f) with the planned Shock Trap, Rock Charger and Ember Hound, locks air are ear eer, rune share 0.32.
-// The charge rule is not in the Lab yet (stage 2). Lab only; nothing here is game code.
+// The charge rule is added to the scratch sim.ts by patch_charge.py (Dec 17, second half). separateRoads: true (the robot
+// splits towers between the two roads). Lab only; nothing here is game code.
 // Env: MAP (map file, default ./map.json), EXCLUDE=a,b, CHARGER_JSON, HOUND_JSON, TRAP_JSON, WAVES via the second argument.
 import * as fs from 'fs';
 export async function apply(root: string, wavesFile?: string) {
@@ -27,7 +28,7 @@ export async function apply(root: string, wavesFile?: string) {
     defenders: [...base.defenders, 'shocktrap'], lockedSpecs: { ...(base.lockedSpecs || {}) },
     waves: P.waves.map((w: any) => ({ ...w, groups: w.groups.map((g: any) => ({ ...g, path: 'both' })) })),
     balance: { ...P.balance }, wavesByDifficulty: undefined, countScale: undefined,
-    realWords: W.realWords, runes: W.runes, nextLevelId: undefined, waterPolys: [], bridgePolys: [], noBuildPolys: [], extraPathsUv: [], extraRiftsUv: [],
+    separateRoads: true, realWords: W.realWords, runes: W.runes, nextLevelId: undefined, waterPolys: [], bridgePolys: [], noBuildPolys: [], extraPathsUv: [], extraRiftsUv: [],
   };
   delete lv.cutscenes; delete lv.backdropImage;
   const mu = new URL(process.env.MAP || './map.json', import.meta.url);

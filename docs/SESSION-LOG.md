@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026 (late night): W5-L4 Charger Ridge brief finished (Opus)
+
+Studio pulled at c44eb54, only read. Scratch copy at /home/claude/tests/scratch. **Charge rule** added to the scratch Lab (tools/power-plan/step9w5l4/patch_charge.py): a shot starts a 2 s sprint at double speed, then a 3 s rest; damage over time does not start one; a stun or a Golem hold ends it. Shock Trap stun added (every 4 s, 0.8 s, all ground creatures in the field). chargecheck.mts: an Archer on the run makes the charger arrive 2 s sooner; a trap stun ends the sprint. **Waves** from the Power Plan, reordered for the scout question, Wave 2 hound pack of 4. **Finding:** on two roads that never meet, plans that build on one ridge lose even on Easy at any health; with the W4-L5 robot setting (separateRoads) and much lighter Easy waves, Test Plans' random plans win Easy 34 of 40. **Draft health** Easy 0.06, Normal 0.07, Hard 0.10, Expert 0.11 (robot 78, 63, 40, about 26). Smart plan A (robot plan plus an east Harpoon) 8 of 8 on all four, Expert Anchor 19 with a 95% reader; careless plan B wins Easy, loses Normal and Hard. Rule 3 on Hard: no tower more than 4 under. The brief's Shock Trap table was corrected to the locked Lab numbers (2.6 times the sheet's). 48 orders, six scout reports, intel and tower card text, 0 flags (docs/W5-L4-ORDERS.md, tools/battle-orders/w5l4_orders.py); 17 new clip words. Art list Level 4 (map, Shock Trap, Rock Charger, Ember Hound). One question for Mr. Scott (brief section 14). Not done: anything on the real map (waits for stage 1b).
+
+---
+
 ## December 17, 2026 (night): mic test review and robot voice pilot
 
 Mr. Scott's mic test (48 rows, Studio 409fc2f): 11 wrong accepts (7 real: job for jab, nest for next, florth and flarth for flerth, shorl for sherl) and 37 refusals of right words (th, ng, tch, clipped first sounds, Azure misreading baf, theng and chot, Chrome checking runes). Cause of the accepts: the "clearly another vowel" check in scoreAzureWord is off for runes and after j, ch, sh and y. Robot voice pilot: 256 clips, worked, saved in tools/robot-voice-test/. The speech worker's site is now allowed in the cloud environment. Decisions: the full test waits for the finished game (Mr. Scott); rune share drops to 0.15 in Worlds 6 and 7 (Claude, DESIGN.md). Open: why nest passed for his voice and not the robot voices; the 12 azure-401 answers. Studio repo only read.
