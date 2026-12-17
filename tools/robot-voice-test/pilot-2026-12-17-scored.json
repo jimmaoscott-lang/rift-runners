@@ -1,0 +1,2550 @@
+[
+ {
+  "target": "jab",
+  "said": "jab",
+  "ok": 1,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "jab",
+  "game": "miss",
+  "note": "vowel æ 15 (heard ɪ), swap b>m, cons 72/44, word 58"
+ },
+ {
+  "target": "jab",
+  "said": "job",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 89 (heard ɑ), cons 83/87, word 90"
+ },
+ {
+  "target": "jab",
+  "said": "jib",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "jab",
+  "game": "miss",
+  "note": "vowel æ 49 (heard ɪ), cons 85/100, word 90"
+ },
+ {
+  "target": "next",
+  "said": "next",
+  "ok": 1,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "next",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 100/100/100/98, word 99"
+ },
+ {
+  "target": "next",
+  "said": "nest",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 69 (heard ɛ), x k 18 (missing), swap k>s, cons 100/18/25/97, word 86"
+ },
+ {
+  "target": "next",
+  "said": "net",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 53 (heard ɛ), swap k>t, cons 100/0/0/26, word 69"
+ },
+ {
+  "target": "moth",
+  "said": "moth",
+  "ok": 1,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "moth",
+  "game": "match",
+  "note": "vowel ɑ 100 (heard ɔ), θ 90 (heard θ), cons 100/90, word 96"
+ },
+ {
+  "target": "moth",
+  "said": "mot",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 94 (heard ɑ), θ 40 (heard t), swap th>t, cons 100/40, word 81"
+ },
+ {
+  "target": "moth",
+  "said": "moss",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 68 (heard ʌ), θ 43 (heard s), swap th>s, cons 100/43, word 74"
+ },
+ {
+  "target": "peg",
+  "said": "peg",
+  "ok": 1,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "peg",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 100/100, word 100"
+ },
+ {
+  "target": "peg",
+  "said": "pig",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 38 (heard ɪ), swap p>t, cons 8/65, word 53"
+ },
+ {
+  "target": "peg",
+  "said": "beg",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 100 (heard ɛ), swap p>v, cons 24/100, word 91"
+ },
+ {
+  "target": "bike",
+  "said": "bike",
+  "ok": 1,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "bike",
+  "game": "match",
+  "note": "vowel aɪ 100 (heard aɪ), cons 100/93, word 97"
+ },
+ {
+  "target": "bike",
+  "said": "bake",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "bike",
+  "game": "match",
+  "note": "vowel aɪ 100 (heard aɪ), cons 92/96, word 97"
+ },
+ {
+  "target": "bike",
+  "said": "bick",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 19 (heard ɪ), cons 41/74, word 65"
+ },
+ {
+  "target": "flerth",
+  "said": "flerth",
+  "ok": 1,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 86 (heard ɝ), θ 98 (heard θ), fl 41/0 (heard ɝ), cons 41/0/98, word 86"
+ },
+ {
+  "target": "flerth",
+  "said": "florth",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 65 (heard ɔ), θ 100 (heard θ), fl 64/0 (heard ɔ), cons 64/0/100, word 82"
+ },
+ {
+  "target": "flerth",
+  "said": "flarth",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 92 (heard ɑ), θ 97 (heard θ), fl 90/97 (heard ɑ), cons 90/97/97, word 96"
+ },
+ {
+  "target": "flerth",
+  "said": "fleth",
+  "ok": 0,
+  "voice": "lessac",
+  "file": "clips/flerth__fleth__lessac.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "sherl",
+  "said": "sherl",
+  "ok": 1,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 100 (heard ɝ), ʃ 65 (heard dʒ), cons 65/89, word 90"
+ },
+ {
+  "target": "sherl",
+  "said": "shorl",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 43 (heard ɔ), ʃ 68 (heard tʃ), cons 68/90, word 78"
+ },
+ {
+  "target": "sherl",
+  "said": "sharl",
+  "ok": 0,
+  "voice": "lessac",
+  "file": "clips/sherl__sharl__lessac.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "sherl",
+  "said": "shell",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 32 (heard ɛ), ʃ 55 (heard tʃ), cons 55/81, word 73"
+ },
+ {
+  "target": "zess",
+  "said": "zess",
+  "ok": 1,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 98 (heard ɛ), cons 70/79, word 84"
+ },
+ {
+  "target": "zess",
+  "said": "sess",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 50/93, word 86"
+ },
+ {
+  "target": "zess",
+  "said": "zet",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 2 (heard ɛ), swap s>d, cons 75/0, word 51"
+ },
+ {
+  "target": "chib",
+  "said": "chib",
+  "ok": 1,
+  "voice": "lessac",
+  "file": "clips/chib__chib__lessac.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "chib",
+  "said": "shib",
+  "ok": 0,
+  "voice": "lessac",
+  "file": "clips/chib__shib__lessac.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "chib",
+  "said": "cheb",
+  "ok": 0,
+  "voice": "lessac",
+  "file": "clips/chib__cheb__lessac.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "veng",
+  "said": "veng",
+  "ok": 1,
+  "voice": "lessac",
+  "file": "clips/veng__veng__lessac.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "veng",
+  "said": "ven",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 100 (heard ɛ), ŋ 33 (heard n), swap ng>n, cons 52/33, word 68"
+ },
+ {
+  "target": "veng",
+  "said": "vang",
+  "ok": 0,
+  "voice": "lessac",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 86 (heard æ), ŋ 86 (heard ŋ), swap v>th, cons 36/86, word 82"
+ },
+ {
+  "target": "jab",
+  "said": "jab",
+  "ok": 1,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "jab",
+  "game": "miss",
+  "note": "vowel æ 48 (heard ɛ), swap j>y, cons 37/62, word 61"
+ },
+ {
+  "target": "jab",
+  "said": "job",
+  "ok": 0,
+  "voice": "ryan",
+  "file": "clips/jab__job__ryan.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "jab",
+  "said": "jib",
+  "ok": 0,
+  "voice": "ryan",
+  "file": "clips/jab__jib__ryan.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "next",
+  "said": "next",
+  "ok": 1,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 53 (heard æ), x k 26 (missing), swap k>s, cons 79/26/60/90, word 80"
+ },
+ {
+  "target": "next",
+  "said": "nest",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 64 (heard ɛ), x k 34 (missing), swap k>th, cons 100/34/31/47, word 78"
+ },
+ {
+  "target": "next",
+  "said": "net",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 65 (heard ɛ), x k 11 (missing), swap k>s, cons 83/11/12/18, word 68"
+ },
+ {
+  "target": "moth",
+  "said": "moth",
+  "ok": 1,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 67 (heard ɑ), θ 50 (heard t), swap m>w, cons 7/50, word 57"
+ },
+ {
+  "target": "moth",
+  "said": "mot",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 65 (heard aɪ), θ 31 (heard aɪ), swap m>w, cons 26/31, word 53"
+ },
+ {
+  "target": "moth",
+  "said": "moss",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 47 (heard ʌ), θ 31 (heard s), swap m>b, cons 34/31, word 46"
+ },
+ {
+  "target": "peg",
+  "said": "peg",
+  "ok": 1,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "peg",
+  "game": "match",
+  "note": "vowel ɛ 22 (heard ɛ), cons 54/26, word 42"
+ },
+ {
+  "target": "peg",
+  "said": "pig",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 45 (heard ɛ), swap g>r, cons 52/38, word 55"
+ },
+ {
+  "target": "peg",
+  "said": "beg",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 36 (heard eɪ), swap p>b, cons 16/48, word 44"
+ },
+ {
+  "target": "bike",
+  "said": "bike",
+  "ok": 1,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "bike",
+  "game": "match",
+  "note": "vowel aɪ 86 (heard æ), cons 87/58, word 84"
+ },
+ {
+  "target": "bike",
+  "said": "bake",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 27 (heard ɛ), cons 47/76, word 65"
+ },
+ {
+  "target": "bike",
+  "said": "bick",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 1 (heard ɛ), cons 31/44, word 44"
+ },
+ {
+  "target": "flerth",
+  "said": "flerth",
+  "ok": 1,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 88 (heard ɝ), θ 66 (heard ɹ), fl 74/71 (heard ɝ), cons 74/71/66, word 83"
+ },
+ {
+  "target": "flerth",
+  "said": "florth",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 55 (heard ɔ), θ 42 (heard ɹ), swap th>r, cons 82/80/42, word 74"
+ },
+ {
+  "target": "flerth",
+  "said": "flarth",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 55 (heard aɪ), θ 45 (heard ɹ), swap th>r, cons 65/62/45, word 67"
+ },
+ {
+  "target": "flerth",
+  "said": "fleth",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɛ 52 (heard ʌ), fl 24/17 (lead h) (heard h), swap f>h, cons 24/17/72, word 61"
+ },
+ {
+  "target": "sherl",
+  "said": "sherl",
+  "ok": 1,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 22 (heard oʊ), ʃ 0 (heard n), cons 0/63, word 51"
+ },
+ {
+  "target": "sherl",
+  "said": "shorl",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 16 (heard ɑ), ʃ 62 (heard tʃ), cons 62/66, word 65"
+ },
+ {
+  "target": "sherl",
+  "said": "sharl",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 6 (heard ɑ), ʃ 60 (heard tʃ), cons 60/76, word 65"
+ },
+ {
+  "target": "sherl",
+  "said": "shell",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 25 (heard ɛ), ʃ 0 (heard ɛ), cons 0/56, word 49"
+ },
+ {
+  "target": "zess",
+  "said": "zess",
+  "ok": 1,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 35 (heard æ), cons 0/33, word 35"
+ },
+ {
+  "target": "zess",
+  "said": "sess",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 39 (heard ɛ), swap z>n, cons 0/37, word 44"
+ },
+ {
+  "target": "zess",
+  "said": "zet",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 49 (heard ɛ), swap z>th, cons 10/24, word 39"
+ },
+ {
+  "target": "chib",
+  "said": "chib",
+  "ok": 1,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 18 (heard i), tʃ 25 (heard d), swap b>r, cons 25/44, word 39"
+ },
+ {
+  "target": "chib",
+  "said": "shib",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 0 (heard ɪ), tʃ 0 (heard ɪ), swap b>f, cons 0/33, word 22"
+ },
+ {
+  "target": "chib",
+  "said": "cheb",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 2 (heard ɛ), tʃ 34 (heard j), cons 34/29, word 29"
+ },
+ {
+  "target": "veng",
+  "said": "veng",
+  "ok": 1,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 48 (heard ɛ), ŋ 10 (heard t), swap v>th, cons 35/10, word 46"
+ },
+ {
+  "target": "veng",
+  "said": "ven",
+  "ok": 0,
+  "voice": "ryan",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 6 (heard aɪ), ŋ 0 (heard aɪ), swap v>b, cons 38/0, word 28"
+ },
+ {
+  "target": "veng",
+  "said": "vang",
+  "ok": 0,
+  "voice": "ryan",
+  "file": "clips/veng__vang__ryan.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "jab",
+  "said": "jab",
+  "ok": 1,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 100 (heard æ), cons 68/91, word 91"
+ },
+ {
+  "target": "jab",
+  "said": "job",
+  "ok": 0,
+  "voice": "amy",
+  "file": "clips/jab__job__amy.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "jab",
+  "said": "jib",
+  "ok": 0,
+  "voice": "amy",
+  "file": "clips/jab__jib__amy.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "next",
+  "said": "next",
+  "ok": 1,
+  "voice": "amy",
+  "file": "clips/next__next__amy.wav",
+  "http": "502",
+  "game": "ERR azure-401"
+ },
+ {
+  "target": "next",
+  "said": "nest",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 75 (heard ɛ), x k 24 (missing), swap k>s, cons 100/24/32/93, word 86"
+ },
+ {
+  "target": "next",
+  "said": "net",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 67 (heard ɛ), swap k>t, cons 100/0/0/25, word 69"
+ },
+ {
+  "target": "moth",
+  "said": "moth",
+  "ok": 1,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 71 (heard ɑ), θ 35 (heard ə), cons 100/35, word 74"
+ },
+ {
+  "target": "moth",
+  "said": "mot",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 94 (heard ɑ), θ 38 (heard d), swap th>d, cons 100/38, word 79"
+ },
+ {
+  "target": "moth",
+  "said": "moss",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 81 (heard ɑ), θ 54 (heard s), swap th>s, cons 100/54, word 80"
+ },
+ {
+  "target": "peg",
+  "said": "peg",
+  "ok": 1,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 43 (heard ɛ), swap g>d, cons 55/25, word 46"
+ },
+ {
+  "target": "peg",
+  "said": "pig",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 19 (heard eɪ), swap p>f, cons 1/39, word 31"
+ },
+ {
+  "target": "peg",
+  "said": "beg",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 30 (heard ɛ), swap p>b, cons 21/24, word 31"
+ },
+ {
+  "target": "bike",
+  "said": "bike",
+  "ok": 1,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "bike",
+  "game": "match",
+  "note": "vowel aɪ 100 (heard aɪ), cons 100/91, word 96"
+ },
+ {
+  "target": "bike",
+  "said": "bake",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 38 (heard eɪ), cons 39/80, word 73"
+ },
+ {
+  "target": "bike",
+  "said": "bick",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 25 (heard ɛ), cons 34/75, word 64"
+ },
+ {
+  "target": "flerth",
+  "said": "flerth",
+  "ok": 1,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 100 (heard ɝ), θ 87 (heard θ), fl 100/100 (heard l), cons 100/100/87, word 96"
+ },
+ {
+  "target": "flerth",
+  "said": "florth",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 85 (heard ə), θ 70 (heard z), fl 100/100 (heard l), cons 100/100/70, word 88"
+ },
+ {
+  "target": "flerth",
+  "said": "flarth",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 100 (heard ɑ), θ 98 (heard θ), fl 100/100 (heard l), cons 100/100/98, word 99"
+ },
+ {
+  "target": "flerth",
+  "said": "fleth",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɛ 100 (heard ɛ), θ 72 (heard v), fl 77/88 (heard l), cons 77/88/72, word 86"
+ },
+ {
+  "target": "sherl",
+  "said": "sherl",
+  "ok": 1,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 41 (heard ɛ), ʃ 92 (heard ʃ), cons 92/80, word 80"
+ },
+ {
+  "target": "sherl",
+  "said": "shorl",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 50 (heard ɔ), ʃ 91 (heard ʃ), cons 91/81, word 80"
+ },
+ {
+  "target": "sherl",
+  "said": "sharl",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 59 (heard ɑ), ʃ 88 (heard ʃ), cons 88/96, word 86"
+ },
+ {
+  "target": "sherl",
+  "said": "shell",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 26 (heard ɛ), ʃ 88 (heard ʃ), cons 88/76, word 76"
+ },
+ {
+  "target": "zess",
+  "said": "zess",
+  "ok": 1,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 88 (heard ɛ), swap z>y, cons 0/88, word 80"
+ },
+ {
+  "target": "zess",
+  "said": "sess",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 24 (heard æ), cons 60/0, word 46"
+ },
+ {
+  "target": "zess",
+  "said": "zet",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 0 (heard æ), swap s>d, cons 87/0, word 57"
+ },
+ {
+  "target": "chib",
+  "said": "chib",
+  "ok": 1,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 71 (heard ɛ), tʃ 69 (heard ʃ), cons 69/100, word 90"
+ },
+ {
+  "target": "chib",
+  "said": "shib",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 86 (heard ɛ), tʃ 75 (heard ʃ), cons 75/100, word 92"
+ },
+ {
+  "target": "chib",
+  "said": "cheb",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 50 (heard æ), tʃ 99 (heard tʃ), cons 99/83, word 86"
+ },
+ {
+  "target": "veng",
+  "said": "veng",
+  "ok": 1,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 95 (heard ɛ), ŋ 63 (heard n), cons 62/63, word 78"
+ },
+ {
+  "target": "veng",
+  "said": "ven",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 100 (heard ɛ), ŋ 22 (heard n), swap ng>n, cons 70/22, word 67"
+ },
+ {
+  "target": "veng",
+  "said": "vang",
+  "ok": 0,
+  "voice": "amy",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "match",
+  "note": "vowel ɛ 94 (heard æ), ŋ 80 (heard n), cons 49/80, word 83"
+ },
+ {
+  "target": "jab",
+  "said": "jab",
+  "ok": 1,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 100 (heard æ), cons 96/81, word 95"
+ },
+ {
+  "target": "jab",
+  "said": "job",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "jab",
+  "game": "miss",
+  "note": "vowel æ 37 (heard oʊ), cons 64/52, word 59"
+ },
+ {
+  "target": "jab",
+  "said": "jib",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 69 (heard ɪ), cons 87/93, word 86"
+ },
+ {
+  "target": "next",
+  "said": "next",
+  "ok": 1,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "next",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 100/100/100/87, word 97"
+ },
+ {
+  "target": "next",
+  "said": "nest",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 78 (heard ɛ), x k 25 (missing), swap k>s, cons 100/25/24/87, word 85"
+ },
+ {
+  "target": "next",
+  "said": "net",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 52 (heard ɛ), x k 1 (missing), swap k>t, cons 77/1/6/35, word 53"
+ },
+ {
+  "target": "moth",
+  "said": "moth",
+  "ok": 1,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "moth",
+  "game": "match",
+  "note": "vowel ɑ 100 (heard ɑ), θ 68 (heard s), cons 93/68, word 87"
+ },
+ {
+  "target": "moth",
+  "said": "mot",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 100 (heard ɑ), θ 41 (heard t), swap th>t, cons 100/41, word 90"
+ },
+ {
+  "target": "moth",
+  "said": "moss",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 93 (heard ɑ), θ 38 (heard s), swap th>s, cons 100/38, word 76"
+ },
+ {
+  "target": "peg",
+  "said": "peg",
+  "ok": 1,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "peg",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 72/94, word 92"
+ },
+ {
+  "target": "peg",
+  "said": "pig",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 64 (heard ɪ), cons 86/74, word 82"
+ },
+ {
+  "target": "peg",
+  "said": "beg",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "peg",
+  "game": "match",
+  "note": "vowel ɛ 79 (heard eɪ), cons 58/88, word 84"
+ },
+ {
+  "target": "bike",
+  "said": "bike",
+  "ok": 1,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "bike",
+  "game": "match",
+  "note": "vowel aɪ 94 (heard aɪ), cons 92/76, word 90"
+ },
+ {
+  "target": "bike",
+  "said": "bake",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 5 (heard eɪ), cons 32/69, word 58"
+ },
+ {
+  "target": "bike",
+  "said": "bick",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 0 (heard ɪ), swap b>th, cons 8/68, word 53"
+ },
+ {
+  "target": "flerth",
+  "said": "flerth",
+  "ok": 1,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 100 (heard ɝ), θ 87 (heard s), fl 100/100 (heard l), cons 100/100/87, word 96"
+ },
+ {
+  "target": "flerth",
+  "said": "florth",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 44 (heard ə), θ 76 (heard s), fl 99/60 (heard l), cons 99/60/76, word 78"
+ },
+ {
+  "target": "flerth",
+  "said": "flarth",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 65 (heard ɑ), θ 57 (heard ɹ), fl 97/100 (heard l), swap th>r, cons 97/100/57, word 80"
+ },
+ {
+  "target": "flerth",
+  "said": "fleth",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɛ 99 (heard æ), θ 76 (heard f), fl 100/100 (heard l), cons 100/100/76, word 92"
+ },
+ {
+  "target": "sherl",
+  "said": "sherl",
+  "ok": 1,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 72 (heard ɑ), ʃ 68 (heard tʃ), cons 68/100, word 89"
+ },
+ {
+  "target": "sherl",
+  "said": "shorl",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 42 (heard ɔ), ʃ 75 (heard tʃ), cons 75/78, word 71"
+ },
+ {
+  "target": "sherl",
+  "said": "sharl",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 52 (heard ɑ), ʃ 69 (heard tʃ), cons 69/100, word 85"
+ },
+ {
+  "target": "sherl",
+  "said": "shell",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 44 (heard ɛ), ʃ 88 (heard tʃ), cons 88/80, word 80"
+ },
+ {
+  "target": "zess",
+  "said": "zess",
+  "ok": 1,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 94 (heard ɛ), cons 66/80, word 84"
+ },
+ {
+  "target": "zess",
+  "said": "sess",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 82 (heard ɛ), cons 66/77, word 80"
+ },
+ {
+  "target": "zess",
+  "said": "zet",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 4 (heard ɛ), swap s>t, cons 46/0, word 35"
+ },
+ {
+  "target": "chib",
+  "said": "chib",
+  "ok": 1,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 94 (heard ɪ), tʃ 100 (heard tʃ), swap b>p, cons 100/45, word 86"
+ },
+ {
+  "target": "chib",
+  "said": "shib",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 38 (heard ɛ), tʃ 74 (heard ʃ), swap b>p, cons 74/57, word 71"
+ },
+ {
+  "target": "chib",
+  "said": "cheb",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "match",
+  "note": "vowel ɪ 69 (heard æ), tʃ 100 (heard tʃ), cons 100/87, word 90"
+ },
+ {
+  "target": "veng",
+  "said": "veng",
+  "ok": 1,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "match",
+  "note": "vowel ɛ 77 (heard æ), ŋ 83 (heard n), cons 52/83, word 81"
+ },
+ {
+  "target": "veng",
+  "said": "ven",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 96 (heard ɛ), ŋ 11 (heard n), swap v>th, cons 3/11, word 54"
+ },
+ {
+  "target": "veng",
+  "said": "vang",
+  "ok": 0,
+  "voice": "libri12",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 48 (heard æ), ŋ 90 (heard ŋ), cons 54/90, word 78"
+ },
+ {
+  "target": "jab",
+  "said": "jab",
+  "ok": 1,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 100 (heard æ), cons 100/79, word 95"
+ },
+ {
+  "target": "jab",
+  "said": "job",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 65 (heard aʊ), cons 96/45, word 77"
+ },
+ {
+  "target": "jab",
+  "said": "jib",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 63 (heard ɪ), cons 74/62, word 76"
+ },
+ {
+  "target": "next",
+  "said": "next",
+  "ok": 1,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "next",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 100/100/100/74, word 94"
+ },
+ {
+  "target": "next",
+  "said": "nest",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 77 (heard ɛ), x k 24 (missing), swap k>s, cons 100/24/36/84, word 84"
+ },
+ {
+  "target": "next",
+  "said": "net",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "next",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 100/69/56/42, word 79"
+ },
+ {
+  "target": "moth",
+  "said": "moth",
+  "ok": 1,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "moth",
+  "game": "match",
+  "note": "vowel ɑ 96 (heard ɑ), θ 69 (heard s), cons 97/69, word 88"
+ },
+ {
+  "target": "moth",
+  "said": "mot",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 76 (heard ɑ), θ 39 (heard t), swap th>t, cons 93/39, word 69"
+ },
+ {
+  "target": "moth",
+  "said": "moss",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 81 (heard ɑ), θ 35 (heard s), swap th>s, cons 96/35, word 74"
+ },
+ {
+  "target": "peg",
+  "said": "peg",
+  "ok": 1,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "peg",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 54/100, word 92"
+ },
+ {
+  "target": "peg",
+  "said": "pig",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 42 (heard i), cons 76/36, word 60"
+ },
+ {
+  "target": "peg",
+  "said": "beg",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 98 (heard ɛ), swap p>b, cons 42/89, word 86"
+ },
+ {
+  "target": "bike",
+  "said": "bike",
+  "ok": 1,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "bike",
+  "game": "match",
+  "note": "vowel aɪ 100 (heard aɪ), cons 98/89, word 95"
+ },
+ {
+  "target": "bike",
+  "said": "bake",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 18 (heard eɪ), cons 27/79, word 71"
+ },
+ {
+  "target": "bike",
+  "said": "bick",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 0 (heard ɪ), swap b>th, cons 0/72, word 62"
+ },
+ {
+  "target": "flerth",
+  "said": "flerth",
+  "ok": 1,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 99 (heard ɝ), θ 56 (heard s), fl 100/100 (heard l), cons 100/100/56, word 81"
+ },
+ {
+  "target": "flerth",
+  "said": "florth",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 77 (heard ɔ), θ 70 (heard s), fl 100/75 (heard l), cons 100/75/70, word 83"
+ },
+ {
+  "target": "flerth",
+  "said": "flarth",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 89 (heard ɑ), θ 66 (heard s), fl 94/100 (heard ɑ), cons 94/100/66, word 84"
+ },
+ {
+  "target": "flerth",
+  "said": "fleth",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɛ 100 (heard ɛ), θ 52 (heard f), fl 100/100 (heard l), swap th>f, cons 100/100/52, word 79"
+ },
+ {
+  "target": "sherl",
+  "said": "sherl",
+  "ok": 1,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "match",
+  "note": "vowel ɝ 93 (heard ɛ), ʃ 95 (heard ʃ), cons 95/65, word 87"
+ },
+ {
+  "target": "sherl",
+  "said": "shorl",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 32 (heard ɔ), ʃ 92 (heard ʃ), cons 92/76, word 78"
+ },
+ {
+  "target": "sherl",
+  "said": "sharl",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "match",
+  "note": "vowel ɝ 61 (heard ɑ), ʃ 85 (heard tʃ), cons 85/83, word 83"
+ },
+ {
+  "target": "sherl",
+  "said": "shell",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 10 (heard ɛ), ʃ 86 (heard ʃ), cons 86/75, word 75"
+ },
+ {
+  "target": "zess",
+  "said": "zess",
+  "ok": 1,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 89 (heard ɛ), cons 87/70, word 84"
+ },
+ {
+  "target": "zess",
+  "said": "sess",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɪ 97 (heard ɪ), cons 38/78, word 77"
+ },
+ {
+  "target": "zess",
+  "said": "zet",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 20 (heard ɛ), swap s>d, cons 71/0, word 54"
+ },
+ {
+  "target": "chib",
+  "said": "chib",
+  "ok": 1,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "match",
+  "note": "vowel ɪ 100 (heard ɪ), tʃ 99 (heard tʃ), cons 99/85, word 95"
+ },
+ {
+  "target": "chib",
+  "said": "shib",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 50 (heard ɪ), tʃ 62 (heard ʃ), swap b>t, cons 62/22, word 57"
+ },
+ {
+  "target": "chib",
+  "said": "cheb",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 57 (heard æ), tʃ 94 (heard tʃ), cons 94/83, word 86"
+ },
+ {
+  "target": "veng",
+  "said": "veng",
+  "ok": 1,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "match",
+  "note": "vowel ɛ 93 (heard ɛ), ŋ 77 (heard n), cons 60/77, word 84"
+ },
+ {
+  "target": "veng",
+  "said": "ven",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 96 (heard ɛ), ŋ 28 (heard n), swap ng>n, cons 58/28, word 67"
+ },
+ {
+  "target": "veng",
+  "said": "vang",
+  "ok": 0,
+  "voice": "libri87",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 55 (heard æ), ŋ 82 (heard ŋ), swap v>th, cons 41/82, word 73"
+ },
+ {
+  "target": "jab",
+  "said": "jab",
+  "ok": 1,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 100 (heard æ), cons 100/100, word 100"
+ },
+ {
+  "target": "jab",
+  "said": "job",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "jab",
+  "game": "miss",
+  "note": "vowel æ 40 (heard ɑ), swap b>l, cons 76/26, word 56"
+ },
+ {
+  "target": "jab",
+  "said": "jib",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 98 (heard ɛ), cons 100/86, word 94"
+ },
+ {
+  "target": "next",
+  "said": "next",
+  "ok": 1,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "next",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 100/100/100/94, word 98"
+ },
+ {
+  "target": "next",
+  "said": "nest",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 63 (heard ɛ), x k 26 (missing), swap k>s, cons 100/26/43/96, word 88"
+ },
+ {
+  "target": "next",
+  "said": "net",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 49 (heard ɛ), x k 0 (missing), swap k>t, cons 100/0/0/18, word 65"
+ },
+ {
+  "target": "moth",
+  "said": "moth",
+  "ok": 1,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "moth",
+  "game": "match",
+  "note": "vowel ɑ 100 (heard ɑ), θ 84 (heard θ), cons 97/84, word 94"
+ },
+ {
+  "target": "moth",
+  "said": "mot",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 69 (heard ʌ), θ 40 (heard t), swap th>t, cons 100/40, word 72"
+ },
+ {
+  "target": "moth",
+  "said": "moss",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 78 (heard ɑ), θ 32 (heard s), swap th>s, cons 98/32, word 72"
+ },
+ {
+  "target": "peg",
+  "said": "peg",
+  "ok": 1,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "peg",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 52/100, word 93"
+ },
+ {
+  "target": "peg",
+  "said": "pig",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 26 (heard eɪ), cons 53/63, word 64"
+ },
+ {
+  "target": "peg",
+  "said": "beg",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 63 (heard ɛ), swap g>d, cons 58/34, word 58"
+ },
+ {
+  "target": "bike",
+  "said": "bike",
+  "ok": 1,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "bike",
+  "game": "match",
+  "note": "vowel aɪ 100 (heard aɪ), cons 100/95, word 98"
+ },
+ {
+  "target": "bike",
+  "said": "bake",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 41 (heard eɪ), cons 35/90, word 80"
+ },
+ {
+  "target": "bike",
+  "said": "bick",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 1 (heard ɪ), cons 16/65, word 55"
+ },
+ {
+  "target": "flerth",
+  "said": "flerth",
+  "ok": 1,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 100 (heard ɝ), θ 86 (heard θ), fl 100/100 (heard l), cons 100/100/86, word 96"
+ },
+ {
+  "target": "flerth",
+  "said": "florth",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 43 (heard ɔ), θ 100 (heard θ), fl 84/17 (heard ɔ), cons 84/17/100, word 82"
+ },
+ {
+  "target": "flerth",
+  "said": "flarth",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 81 (heard ɑ), θ 79 (heard f), fl 89/100 (heard l), cons 89/100/79, word 88"
+ },
+ {
+  "target": "flerth",
+  "said": "fleth",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɛ 100 (heard ɛ), θ 64 (heard f), fl 100/100 (heard l), cons 100/100/64, word 87"
+ },
+ {
+  "target": "sherl",
+  "said": "sherl",
+  "ok": 1,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "match",
+  "note": "vowel ɝ 100 (heard ɝ), ʃ 98 (heard ʃ), cons 98/91, word 96"
+ },
+ {
+  "target": "sherl",
+  "said": "shorl",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 39 (heard ɔ), ʃ 96 (heard ʃ), cons 96/86, word 80"
+ },
+ {
+  "target": "sherl",
+  "said": "sharl",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 51 (heard ɑ), ʃ 92 (heard ʃ), cons 92/97, word 86"
+ },
+ {
+  "target": "sherl",
+  "said": "shell",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 12 (heard ɛ), ʃ 65 (heard tʃ), cons 65/78, word 67"
+ },
+ {
+  "target": "zess",
+  "said": "zess",
+  "ok": 1,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 96 (heard ɛ), cons 89/79, word 89"
+ },
+ {
+  "target": "zess",
+  "said": "sess",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 72 (heard ɛ), cons 51/86, word 78"
+ },
+ {
+  "target": "zess",
+  "said": "zet",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 28 (heard ɛ), swap s>t, cons 100/0, word 78"
+ },
+ {
+  "target": "chib",
+  "said": "chib",
+  "ok": 1,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "match",
+  "note": "vowel ɪ 100 (heard ɪ), tʃ 100 (heard tʃ), cons 100/64, word 86"
+ },
+ {
+  "target": "chib",
+  "said": "shib",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "match",
+  "note": "vowel ɪ 100 (heard ɪ), tʃ 100 (heard tʃ), cons 100/63, word 87"
+ },
+ {
+  "target": "chib",
+  "said": "cheb",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "match",
+  "note": "vowel ɪ 100 (heard ɪ), tʃ 100 (heard tʃ), cons 100/81, word 93"
+ },
+ {
+  "target": "veng",
+  "said": "veng",
+  "ok": 1,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "match",
+  "note": "vowel ɛ 73 (heard ɪ), ŋ 75 (heard ŋ), cons 58/75, word 78"
+ },
+ {
+  "target": "veng",
+  "said": "ven",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 92 (heard ɛ), ŋ 40 (heard n), swap ng>n, cons 62/40, word 70"
+ },
+ {
+  "target": "veng",
+  "said": "vang",
+  "ok": 0,
+  "voice": "libri203",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 97 (heard ɛ), ŋ 38 (heard n), swap ng>n, cons 52/38, word 70"
+ },
+ {
+  "target": "jab",
+  "said": "jab",
+  "ok": 1,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 89 (heard aɪ), cons 95/93, word 94"
+ },
+ {
+  "target": "jab",
+  "said": "job",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "jab",
+  "game": "miss",
+  "note": "vowel æ 43 (heard aʊ), cons 77/56, word 66"
+ },
+ {
+  "target": "jab",
+  "said": "jib",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 100 (heard æ), cons 98/83, word 93"
+ },
+ {
+  "target": "next",
+  "said": "next",
+  "ok": 1,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "next",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 100/100/100/93, word 99"
+ },
+ {
+  "target": "next",
+  "said": "nest",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 26 (heard æ), x k 0 (missing), swap k>s, cons 82/0/38/87, word 72"
+ },
+ {
+  "target": "next",
+  "said": "net",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 100 (heard ɪ), swap k>p, cons 100/23/10/33, word 77"
+ },
+ {
+  "target": "moth",
+  "said": "moth",
+  "ok": 1,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "moth",
+  "game": "match",
+  "note": "vowel ɑ 99 (heard ɔ), θ 94 (heard θ), cons 98/94, word 98"
+ },
+ {
+  "target": "moth",
+  "said": "mot",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 69 (heard ɑ), θ 27 (heard t), swap th>t, cons 81/27, word 69"
+ },
+ {
+  "target": "moth",
+  "said": "moss",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 93 (heard ɑ), θ 33 (heard s), swap th>s, cons 97/33, word 76"
+ },
+ {
+  "target": "peg",
+  "said": "peg",
+  "ok": 1,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "peg",
+  "game": "match",
+  "note": "vowel ɛ 89 (heard eɪ), cons 80/81, word 87"
+ },
+ {
+  "target": "peg",
+  "said": "pig",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 63 (heard eɪ), swap p>k, cons 27/63, word 64"
+ },
+ {
+  "target": "peg",
+  "said": "beg",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 84 (heard eɪ), swap p>v, cons 12/96, word 81"
+ },
+ {
+  "target": "bike",
+  "said": "bike",
+  "ok": 1,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "bike",
+  "game": "match",
+  "note": "vowel aɪ 100 (heard aɪ), cons 92/83, word 92"
+ },
+ {
+  "target": "bike",
+  "said": "bake",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 30 (heard eɪ), cons 32/84, word 75"
+ },
+ {
+  "target": "bike",
+  "said": "bick",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 22 (heard ɛ), cons 27/73, word 66"
+ },
+ {
+  "target": "flerth",
+  "said": "flerth",
+  "ok": 1,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 75 (heard ɔ), θ 48 (heard ɹ), fl 99/94 (heard l), swap th>r, cons 99/94/48, word 82"
+ },
+ {
+  "target": "flerth",
+  "said": "florth",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 64 (heard ɔ), θ 100 (heard θ), fl 100/78 (heard l), cons 100/78/100, word 91"
+ },
+ {
+  "target": "flerth",
+  "said": "flarth",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "match",
+  "note": "vowel ɝ 87 (heard ɔ), θ 84 (heard θ), fl 98/72 (heard l), cons 98/72/84, word 90"
+ },
+ {
+  "target": "flerth",
+  "said": "fleth",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɛ 73 (heard æ), θ 60 (heard f), fl 100/98 (heard l), cons 100/98/60, word 82"
+ },
+ {
+  "target": "sherl",
+  "said": "sherl",
+  "ok": 1,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "match",
+  "note": "vowel ɝ 100 (heard ɝ), ʃ 87 (heard tʃ), cons 87/86, word 94"
+ },
+ {
+  "target": "sherl",
+  "said": "shorl",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 47 (heard ɔ), ʃ 93 (heard ʃ), cons 93/82, word 80"
+ },
+ {
+  "target": "sherl",
+  "said": "sharl",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 59 (heard ɑ), ʃ 83 (heard tʃ), cons 83/85, word 82"
+ },
+ {
+  "target": "sherl",
+  "said": "shell",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 52 (heard ɛ), ʃ 87 (heard ʃ), cons 87/80, word 80"
+ },
+ {
+  "target": "zess",
+  "said": "zess",
+  "ok": 1,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 84 (heard ɛ), cons 79/76, word 84"
+ },
+ {
+  "target": "zess",
+  "said": "sess",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 93 (heard ɛ), cons 51/76, word 81"
+ },
+ {
+  "target": "zess",
+  "said": "zet",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 22 (heard ɛ), swap s>t, cons 100/8, word 75"
+ },
+ {
+  "target": "chib",
+  "said": "chib",
+  "ok": 1,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "match",
+  "note": "vowel ɪ 100 (heard ɪ), tʃ 100 (heard tʃ), cons 100/69, word 89"
+ },
+ {
+  "target": "chib",
+  "said": "shib",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 39 (heard ʌ), tʃ 81 (heard ʃ), swap b>t, cons 81/24, word 62"
+ },
+ {
+  "target": "chib",
+  "said": "cheb",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 57 (heard æ), tʃ 100 (heard tʃ), swap b>t, cons 100/42, word 73"
+ },
+ {
+  "target": "veng",
+  "said": "veng",
+  "ok": 1,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 100 (heard ɛ), ŋ 43 (heard n), swap ng>n, cons 49/43, word 75"
+ },
+ {
+  "target": "veng",
+  "said": "ven",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 89 (heard ɛ), ŋ 32 (heard n), swap ng>n, cons 59/32, word 69"
+ },
+ {
+  "target": "veng",
+  "said": "vang",
+  "ok": 0,
+  "voice": "libri415",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 26 (heard aɪ), ŋ 37 (heard n), swap v>n, cons 19/37, word 35"
+ },
+ {
+  "target": "jab",
+  "said": "jab",
+  "ok": 1,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "jab",
+  "game": "match",
+  "note": "vowel æ 96 (heard ɑ), cons 85/83, word 90"
+ },
+ {
+  "target": "jab",
+  "said": "job",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "jab",
+  "game": "miss",
+  "note": "vowel æ 27 (heard oʊ), cons 72/50, word 63"
+ },
+ {
+  "target": "jab",
+  "said": "jib",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "jab",
+  "game": "miss",
+  "note": "vowel æ 0 (heard i), cons 61/62, word 57"
+ },
+ {
+  "target": "next",
+  "said": "next",
+  "ok": 1,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "next",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 100/100/100/100, word 100"
+ },
+ {
+  "target": "next",
+  "said": "nest",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 52 (heard ɛ), x k 16 (missing), swap k>s, cons 100/16/20/94, word 83"
+ },
+ {
+  "target": "next",
+  "said": "net",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "next",
+  "game": "miss",
+  "note": "vowel ɛ 62 (heard ɛ), x k 0 (missing), swap k>t, cons 100/0/0/13, word 68"
+ },
+ {
+  "target": "moth",
+  "said": "moth",
+  "ok": 1,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "moth",
+  "game": "match",
+  "note": "vowel ɑ 100 (heard ɑ), θ 94 (heard θ), cons 98/94, word 97"
+ },
+ {
+  "target": "moth",
+  "said": "mot",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 100 (heard ɑ), θ 50 (heard t), swap th>t, cons 100/50, word 83"
+ },
+ {
+  "target": "moth",
+  "said": "moss",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "moth",
+  "game": "miss",
+  "note": "vowel ɑ 76 (heard ɔ), θ 40 (heard s), swap th>s, cons 100/40, word 72"
+ },
+ {
+  "target": "peg",
+  "said": "peg",
+  "ok": 1,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "peg",
+  "game": "match",
+  "note": "vowel ɛ 100 (heard ɛ), cons 76/80, word 87"
+ },
+ {
+  "target": "peg",
+  "said": "pig",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 54 (heard ɪ), cons 87/65, word 78"
+ },
+ {
+  "target": "peg",
+  "said": "beg",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "peg",
+  "game": "miss",
+  "note": "vowel ɛ 76 (heard eɪ), swap p>h, cons 36/84, word 77"
+ },
+ {
+  "target": "bike",
+  "said": "bike",
+  "ok": 1,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "bike",
+  "game": "match",
+  "note": "vowel aɪ 94 (heard aɪ), cons 100/63, word 87"
+ },
+ {
+  "target": "bike",
+  "said": "bake",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 10 (heard ɪ), cons 23/71, word 67"
+ },
+ {
+  "target": "bike",
+  "said": "bick",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "real",
+  "heard": "bike",
+  "game": "miss",
+  "note": "vowel aɪ 8 (heard ɪ), cons 16/44, word 38"
+ },
+ {
+  "target": "flerth",
+  "said": "flerth",
+  "ok": 1,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 100 (heard ɝ), θ 85 (heard f), fl 84/54 (heard ɝ), cons 84/54/85, word 90"
+ },
+ {
+  "target": "flerth",
+  "said": "florth",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 61 (heard ɔ), θ 90 (heard θ), fl 53/0 (heard ɔ), cons 53/0/90, word 78"
+ },
+ {
+  "target": "flerth",
+  "said": "flarth",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɝ 58 (heard ɔ), θ 96 (heard θ), fl 75/6 (heard ɔ), cons 75/6/96, word 83"
+ },
+ {
+  "target": "flerth",
+  "said": "fleth",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "flerth",
+  "game": "miss",
+  "note": "vowel ɛ 100 (heard ɛ), θ 67 (heard f), fl 100/100 (heard l), cons 100/100/67, word 86"
+ },
+ {
+  "target": "sherl",
+  "said": "sherl",
+  "ok": 1,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 56 (heard ʊ), ʃ 94 (heard dʒ), cons 94/57, word 77"
+ },
+ {
+  "target": "sherl",
+  "said": "shorl",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "match",
+  "note": "vowel ɝ 65 (heard ʊ), ʃ 94 (heard ʃ), cons 94/88, word 88"
+ },
+ {
+  "target": "sherl",
+  "said": "sharl",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "match",
+  "note": "vowel ɝ 62 (heard ɑ), ʃ 88 (heard ʃ), cons 88/97, word 88"
+ },
+ {
+  "target": "sherl",
+  "said": "shell",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "sherl",
+  "game": "miss",
+  "note": "vowel ɝ 35 (heard ɑ), ʃ 94 (heard ʃ), cons 94/69, word 79"
+ },
+ {
+  "target": "zess",
+  "said": "zess",
+  "ok": 1,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 90 (heard ɛ), cons 91/83, word 90"
+ },
+ {
+  "target": "zess",
+  "said": "sess",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "match",
+  "note": "vowel ɛ 64 (heard ʌ), cons 51/75, word 74"
+ },
+ {
+  "target": "zess",
+  "said": "zet",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "zess",
+  "game": "miss",
+  "note": "vowel ɛ 15 (heard ɛ), swap s>p, cons 60/10, word 44"
+ },
+ {
+  "target": "chib",
+  "said": "chib",
+  "ok": 1,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ɪ 71 (heard ɪ), tʃ 71 (heard ʃ), cons 71/75, word 80"
+ },
+ {
+  "target": "chib",
+  "said": "shib",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ə 75 (heard ɪ), tʃ 70 (heard ʃ), swap b>p, cons 70/43, word 67"
+ },
+ {
+  "target": "chib",
+  "said": "cheb",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "chib",
+  "game": "miss",
+  "note": "vowel ə 69 (heard ʌ), tʃ 80 (heard tʃ), cons 80/63, word 77"
+ },
+ {
+  "target": "veng",
+  "said": "veng",
+  "ok": 1,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 96 (heard eɪ), ŋ 47 (heard m), swap v>th, cons 27/47, word 63"
+ },
+ {
+  "target": "veng",
+  "said": "ven",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "miss",
+  "note": "vowel ɛ 85 (heard ɛ), ŋ 16 (heard n), swap v>th, cons 11/16, word 42"
+ },
+ {
+  "target": "veng",
+  "said": "vang",
+  "ok": 0,
+  "voice": "libri640",
+  "kind": "rune",
+  "heard": "veng",
+  "game": "match",
+  "note": "vowel ɛ 68 (heard æ), ŋ 88 (heard ŋ), cons 69/88, word 85"
+ }
+]

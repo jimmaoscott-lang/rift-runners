@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026 (night): mic test review and robot voice pilot
+
+Mr. Scott's mic test (48 rows, Studio 409fc2f): 11 wrong accepts (7 real: job for jab, nest for next, florth and flarth for flerth, shorl for sherl) and 37 refusals of right words (th, ng, tch, clipped first sounds, Azure misreading baf, theng and chot, Chrome checking runes). Cause of the accepts: the "clearly another vowel" check in scoreAzureWord is off for runes and after j, ch, sh and y. Robot voice pilot: 256 clips, worked, saved in tools/robot-voice-test/. The speech worker's site is now allowed in the cloud environment. Decisions: the full test waits for the finished game (Mr. Scott); rune share drops to 0.15 in Worlds 6 and 7 (Claude, DESIGN.md). Open: why nest passed for his voice and not the robot voices; the 12 azure-401 answers. Studio repo only read.
+
+---
+
 ## December 17, 2026 (evening): Test 123, S-264 and S-265 (Opus)
 
 Studio c44eb54: the three files equal the edits; lint, build, s264 8 of 8, s265 7 of 7, Sheet script 25 of 25, browser s261.py 74 of 74 at both sizes. Rift Scan work finished. Studio repo only read.

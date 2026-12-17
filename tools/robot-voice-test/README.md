@@ -1,0 +1,28 @@
+# Robot voice mic test (pilot, Dec 17, 2026)
+
+Checks the game's speech rules without a person at the mic. Free offline voices say each word correctly and with planned mistakes, the clips go to the game's own speech checker, and the Studio's `scoreAzureWord` rules give the verdict.
+
+**Status: pilot only. The full run waits until every level's words are built (Mr. Scott, Dec 17).** See the checklist item "Robot voice mic test".
+
+## Steps the pilot used
+
+1. Voices: `pip install piper-tts`, then download voices from `https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-libritts-high.tar.gz` (904 speakers; 12, 87, 203, 415 and 640 read well). The lessac, ryan and amy voices read poorly for the checker; drop them.
+2. `gen.py` makes 16 kHz WAV clips from exact sounds (`[[ dʒˈɑːb ]]` says "job"). Each row: target word, what is said, the sounds, and whether the game should accept it.
+3. `run.py` posts each clip to the speech worker's `/check?ref=word`, one at a time. The worker's site must be allowed in the cloud environment (done Dec 17).
+4. `score.ts` is bundled with esbuild beside a read-only Studio clone and runs `scoreAzureWord` on each answer. Build line: `npx esbuild score.ts --bundle --platform=node --format=cjs --outfile=score.cjs --banner:js="globalThis.window=globalThis;globalThis.location={hostname:'localhost',search:'',href:'http://localhost/'};globalThis.localStorage={getItem(){return null},setItem(){},removeItem(){}};globalThis.navigator=globalThis.navigator||{};" --define:import.meta.env.BASE_URL='"/"'`
+
+Paths inside the three scripts point at the pilot's scratch folders (`../voices/`, `../studio/`). Fix them when this becomes a real tool.
+
+## Pilot result (Studio 409fc2f, 10 words, 8 voices, 256 clips, 4 min 44 s)
+
+Wrong readings the game accepted: job for jab 2 of 8, jib for jab 4, flarth for flerth 5, florth for flerth 3, sess for zess 6 (the z and s rule), cheb for chib 2, vang for veng 2, sharl for sherl 2. Refused by every voice: nest for next, mot and moss for moth, pig for peg, shell for sherl. Full rows: `pilot-2026-12-17-scored.json`.
+
+## Rules for the full run
+
+- Test the risky words only: every made-up word; er, ir, ur, ar and or words; words starting with j, ch, sh or y; short e or i before n, m or ng; x words and blends; z and j words; th, ng and tch endings.
+- Send one clip per made-up word first and read the sounds Azure expects, to catch misread spellings (baf as letters, chot as shot).
+- Planned mistakes come from each word's own tap `options`, plus one vowel swap.
+- Count a wrong word as accepted only when 2 or more voices agree (a voice sometimes says the word wrong itself).
+- 12 pilot clips came back `azure-401`; cause not confirmed. Retry those.
+- Azure free plan: one clip at a time and 5 audio hours a month (about 600 words at 20 clips a word). Count the words first, then Mr. Scott decides about a paid plan.
+- Limit: clean adult voices test "accepts wrong words" well and "refuses right words" only roughly. Mr. Scott's Dec 17 mic list (48 rows) is the evidence for refusals.
