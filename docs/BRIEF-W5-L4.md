@@ -16,7 +16,7 @@ Started December 17, 2026 (Claude, Opus); finished the same night (second Opus s
 | Smart plans | Plan A wins Expert 8 of 8 with a 95% reader (Anchor 19); careless plan B wins Easy, loses Normal and Hard (section 12) |
 | Battle orders, scout reports | 48 orders, six scout reports, intel and tower card text: 0 flags (`docs/W5-L4-ORDERS.md`) |
 | Art | Written: map, Shock Trap, Rock Charger, Ember Hound (`docs/ART-LIST-W5.md`, Level 4) |
-| Next | Mr. Scott answers question 1 (section 14), then paints the map (stage 1b) |
+| Next | Mr. Scott paints the map (stage 1b). Question 1 answered: no tip (section 14) |
 | Prompts | Stage 2, after the map is painted and traced |
 
 ## 1. Map idea: two ridges and a gorge
@@ -172,10 +172,12 @@ Every tower passes; none is more than 4 under. The Shock Trap does 30% of plan A
 
 1. **Two roads that never meet: a plan that builds on one ridge loses, even on Easy.** In the Lab, a plan that puts all its towers round one spot leaves the other road open, and loses Wave 1 or 2 on every difficulty at any health. Plans that build on both ridges are fine (random plans win Easy 85%). Students see two rifts, so most will build on both, but a student who builds only on one side will lose quickly on Easy too. **My pick:** keep it (it is the level's lesson), with lighter Easy waves (done) and a one-time tip at the start of the first battle on this level, on every difficulty: "Two roads! Build on both ridges." (also in Spanish). **The other way:** no tip; the opening scene and the first battle orders ("Watch the west ridge." "Watch the east ridge too.") are the only warning.
 
+**Answer (Mr. Scott, Dec 17): no tip.** The opening scene and the first battle orders ("Watch the west ridge." "Watch the east ridge too.") are the only warning. A plan that builds on one ridge loses, on every difficulty.
+
 Decided without asking (reading and balance are Claude's call): only shots start a charge, a Golem hold ends it; the corrected Shock Trap numbers; the wave order, the Wave 2 hound pack of 4 and the light Easy waves; draft health; plan A's second Harpoon; "the flare" for the Anchor; no "guard" on cards.
 
 ## 15. Next
 
-1. Mr. Scott answers question 1.
+1. Question 1 answered Dec 17: no tip.
 2. Stage 1b: he paints the map (W5-L4-A) in a short sitting and syncs; Claude checks it follows the sketch, traces the roads, the gorge and the tower ground, and reruns sections 10 to 12 on the real map. The three sprites any time before the World sitting.
 3. Stage 2 (Sonnet): prewrite and test the code (charge rule and Shock Trap stun in the game and the Lab, the level, words, orders, scout reports, cards) and write the three batches.
