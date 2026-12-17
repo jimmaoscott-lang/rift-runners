@@ -90,9 +90,10 @@ async def main():
     ck("the far tower and the trap keep working", r['far'] == 0 and r['trap'] == 0, r)
     await pg.screenshot(path=f"{OUT}/w5l5_eruption_{Wd}.png")
     await pg.evaluate("() => { const e = window.__eng; e.defenders = []; window.__c.t.hp = 4600 * 0.3; }")
-    await pg.wait_for_timeout(200)
+    # A stunned Titan holds its slam until the stun ends (the Shock Trap under it), so wait for the slam, not a fixed time
+    await pg.wait_for_function("() => window.__eng.creatures.filter(c => c.type === 'fireelemental').length >= 4", timeout=8000)
     n = await pg.evaluate("() => window.__eng.creatures.filter(c => c.type === 'fireelemental').length")
-    await pg.wait_for_timeout(600)
+    await pg.wait_for_timeout(1200)
     n2 = await pg.evaluate("() => window.__eng.creatures.filter(c => c.type === 'fireelemental').length")
     ck("under one third: 2 more, then no more", n == 4 and n2 == 4, [n, n2])
 

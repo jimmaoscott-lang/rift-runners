@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 130: S-279 to S-281, Titan Forge built (Studio 2124dab, December 17)
+
+- **Code:** S-279 and S-280 equal studio-code, apart from the S-281 drawing lines in CanvasBattleEngine.ts. BUILD.md has the decision line. S-281 is look only; it also steadies the boss ground ring for all bosses in calm motion.
+- **Lint and build** pass. s280.test.mts 4 of 4.
+- **Browser (w5l5_play.py):** 28 of 28 at 1366 x 768 and 1093 x 614. Charger Ridge (w5l4_play.py) 24 of 24 at both.
+- **The timing miss from Test 129 is explained:** a stunned Titan holds its slam until the stun ends (a Shock Trap was under it in the test). The Lab does the same. The test now waits for the slam. Not a game problem.
+- **Looks (screenshots, normal and calm motion):** plasma ball and trail, slam ring and climbing Fire Elementals show; calm motion drops the trail. No flashing seen in code or pictures.
+- **Speed:** 12 towers in Wave 7 on the test machine run the same with and without S-281 (middle frame 33 to 34 ms, no graphics card). Not measured on a Chromebook.
+- **Lab on the built level:** plan A wins Easy, Normal, Hard 8 of 8 on both seed sets; Expert (95% reader) 8 of 8 (Anchor 14.6) and 7 of 8 (seeds 11 to 18, Anchor 13.9). Plan B wins Easy, loses Normal, Hard and Expert.
+- **Not tested:** audio, the real mic, the speech worker (blocked from Claude's computer).
+
+**Problems:**
+1. None at rank 1 or 2.
+2. Rank 3 (sure): a white patch shows on the Ashfall Titan between its arm and body. It is in the picture itself. Fix: S-282.
+3. Note only (seen in a test screenshot at 1093 x 614): the floating words "Wave Bonus" beside the Anchor are cut at the left edge of the map.
+
+---
+
 ## Test 129: S-276 to S-278 checked; listening page rebuilt (Studio c0b7be1, December 17)
 
 - **Code:** all 11 files equal the studio-code edits applied to 60ffa0c exactly. Lint and build pass. s277.test.mts 9 of 9 with CLIPS=1.

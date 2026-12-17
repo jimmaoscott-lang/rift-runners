@@ -4,6 +4,34 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-282: Close the white gap on the Ashfall Titan
+
+Status: ready
+Prewritten code: yes (studio-code/S-282)
+Goes with: Test 130, problem 2. Run by itself. Sync now.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-282: close the white gap on the Ashfall Titan. Do only this task. S-281 must already be built.
+
+This is prewritten code: copy studio-code/S-282 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has three FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/sprites.ts: use sprites.ts.edits.txt.
+Leave alone: every other file and every picture file. Change no number.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-282: white gap on the Ashfall Titan cut out (studio-code/S-282)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On Titan Forge, the Titan has no white patch beside its arm.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio sprites.ts equals studio-code/S-282 applied to 2124dab.
+
+---
+
 Finished and cancelled prompts are in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Do not run them again.
 Archived: S-269 (folded into S-268, Dec 17), S-174, S-171, S-172, S-173, S-166, S-167, S-168, S-169, S-170, S-165, S-159, S-160, S-161, S-162, S-163, S-164, S-157, S-158, S-156, S-155, S-154, S-153, S-152B, S-152, S-151, S-150, S-149, S-148, S-147, S-146, S-145, S-144, S-143, S-142, S-141, S-139, S-140, S-138, S-137, S-136, S-134, S-135, S-131, S-130, S-129, S-128, S-127, S-126, S-125, S-124, S-123, S-122, S-121, S-120, S-119, S-111, S-112, S-113 (moved Dec 12), S-117, S-108, S-109, S-110, S-100, S-99, S-98, S-97, S-96, S-95, S-94, S-92, S-91, S-90 and every older prompt that was still in this file (moved Dec 6), S-114, S-115, S-116, S-106, S-107, S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
 
@@ -123,7 +151,7 @@ Manifest holds heart, no older clip moved; s277.test.mts with CLIPS=1; rebuild t
 
 ## S-279: Plasma Cannon, Fire Elemental and the Ashfall Titan
 
-Status: ready
+Status: tested (Studio 2124dab, Test 130)
 Prewritten code: yes (studio-code/S-279)
 Goes with: W5-L5 stage 5 (Build B, World). Run first in this batch.
 
@@ -153,7 +181,7 @@ Studio equals studio-code/S-279.
 
 ## S-280: Titan Forge map, waves, health and scout reports
 
-Status: ready
+Status: tested (Studio 2124dab, Test 130)
 Prewritten code: yes (studio-code/S-280)
 Goes with: Run after S-279.
 
@@ -187,7 +215,7 @@ Studio equals studio-code/S-280; s280.test.mts; w5l5_play.py at both sizes.
 
 ## S-281: Titan Forge looks
 
-Status: ready
+Status: tested (Studio 2124dab, Test 130)
 Prewritten code: no
 Goes with: Run after S-280. Sync now.
 

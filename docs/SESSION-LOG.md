@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 17, 2026 (Sonnet): Test 130, Titan Forge built
+
+Studio 2124dab, read only. S-279 to S-281 pass (code, lint, build, 4 of 4, 28 of 28 at both sizes, Charger Ridge 24 of 24, Lab plans). The Test 129 Eruption miss was a stun holding the slam; w5l5_play.py now waits for it. Wrote and tested S-282 (white gap on the Titan picture). Mr. Scott: Charger Ridge not done yet. Next: he runs S-282, syncs, then plays Titan Forge.
+
+---
+
 ## Dec 17, 2026 (Sonnet): Test 129, S-276 to S-278
 
 Studio c0b7be1, read only. Words batch passes (code equals studio-code, lint, build, 9 of 9, only heart added). Added heart to docs/word-ipa.json. Listening page rebuilt (148 under Changed only). Dry run of S-279 and S-280 applies, builds and plays; the second Eruption check is timing-sensitive on a busy machine (Test 129). New: tools/studio-tests/w5l5/order_words.mts. Mr. Scott's Charger Ridge results: "none"; not marked closed. Next: he runs S-279 to S-281 and syncs.

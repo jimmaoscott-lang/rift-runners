@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 17, 2026 (Titan Forge words synced and tested; World prompts S-279 to S-281 are next). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 17, 2026 (Titan Forge is built and passes; S-282, a small picture fix, is next). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 17, 2026 (Titan Forge words synced and tested; World prompts S-
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 17 (Test 130, Sonnet): **Titan Forge is built and passes** (Studio 2124dab, S-279 to S-281). Browser 28 of 28 at both sizes; Charger Ridge still 24 of 24. One small flaw: a white patch on the Titan, fixed by [S-282](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Mr. Scott: Charger Ridge is not done yet. Report: [Test 130](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
 - Dec 17 (Test 129, Sonnet): **S-276 to S-278 passed** (Studio c0b7be1). [Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt: 148 under Changed only (147 from before plus heart). A dry run of S-279 and S-280 builds and plays. Mr. Scott reported "none" for Charger Ridge; read as no problems to report, W5-L4 is not marked closed yet.
 - Dec 17 (Sonnet): **W5-L5 Titan Forge code is prewritten and tested** (stage 2). Six prompts in [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md): Words S-276 to S-278 (one new clip, heart), World S-279 to S-281. Browser 28 of 28 at both sizes; plan A wins Expert 8 of 8 (Anchor 14.6). Not yet built, seen or heard by a person. Details: [brief section 13](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W5-L5.md).
 - Dec 17 (Opus): **W5-L5 stage 1b done** ([docs/BRIEF-W5-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W5-L5.md), section 1b). The Titan Forge painting follows the sketch within a few pixels (the style lock worked); no redo. New on the painting: three lava pools and a white-hot metal pool by the anvil (no towers), the beacon a little higher. Traced: road, forge, pools and 1,297 tower spots ([docs/W5-L5-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W5-L5-map-traced.jpg)). Three sprites match. New health Easy 0.11, Normal 0.23, Hard 0.19, Expert 0.19 (robot 88, 69, 48, 31). Plan A 8 of 8 on Expert with a 95% reader (Anchor 14.6, fresh seeds the same); 0.20 drops to 3 of 8, so Expert sits one step under the cliff. Careless plan B wins Easy, loses Normal and Hard (unseen Smoke Shades). Rule 3 passes. Watch: the Golem trap now wins Hard 7 of 8 with 16% Anchor left (accepted; health does not move it).
@@ -56,7 +57,7 @@ Updated December 17, 2026 (Titan Forge words synced and tested; World prompts S-
 
 ## Do next
 - **Mr. Scott, when convenient:** on a part screen, listen to the five new scan clips; read one Rift Seal aloud twice on the mic.
-- **Mr. Scott, next:** in AI Studio run S-279, S-280, S-281, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Then a Claude session (Sonnet) tests the built level (stage 6).
+- **Mr. Scott, next:** in AI Studio run S-282, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Then play Titan Forge on Normal and Expert, 10 words on the mic (stage 8), and report only problems. Expert has very little room to go up (BRIEF-W5-L5 section 13). Claude checks S-282 next session (Sonnet).
 - **Mr. Scott, when convenient:** on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (148); if Charger Ridge is already checked, only heart is new (first section).
 - **Charger Ridge close:** waits for Mr. Scott to say "close Charger Ridge" (after his listen and his Normal and Expert play); then Claude saves its golden set.
 - **Mr. Scott, over the Christmas break, at his own pace:** the mic test page (https://jimmaoscott-lang.github.io/rift-runners/mic-test.html); grirn and war on the listening page (https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html, Changed only); the six new rule cards on the learning card page (https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
