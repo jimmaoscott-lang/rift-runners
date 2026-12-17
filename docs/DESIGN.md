@@ -946,6 +946,16 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Cards.** Names in the singular: "the knight" (Obsidian Knight), "the shade" (the Smoke Shade, code id `smokephantom`; named by Mr. Scott, Dec 16), "the beam" (the Prism's shot), "an eye" for the Sentinel Lens ("Keep an eye on the road", as on Barnacle Wreck), "the throne" for the Anchor. "hall" and "fall" fail the check (all says /awl/), so no card says hall; "lens" reads as len plus s.
 - **Fight rules (Claude, stage 2, Dec 16).** A Harpoon is not an arrow, so it hurts the Obsidian Knight. The shield's blast exception means a tower whose Level 3 bursts (splash), and damage over time is not a blast. Solar Prism draws two beams on one creature and counts one damage.
 
+## 25. W5-L4 Charger Ridge (decided December 17, 2026, Claude; brief `docs/BRIEF-W5-L4.md`)
+
+- **Locks air, are, ear (near), eer.** air and are say /ɛr/ (chair, care); ear and eer say /ɪr/ (near, deer). Pool 59 real words, 24 runes (air, are, eer; no ear runes, because a made-up ear word could be read three ways), rune share 0.32. 0 flags. rear leaves the pool at stage 2 (teen classroom), leaving 58.
+- **Speech checks the sound only;** homophones in the pool (stair and stare, flair and flare, hair and hare, fair and fare, dear and deer, shear and sheer) are all accepted. /ɪr/ for an air or are word, or /ɛr/ for an ear or eer word, is a miss with the card (S-233 checked-vowel rule).
+- **Tap choices:** never the other spelling of the same sound and never a homophone (also bare and bear, pair and pear, peer and pier). The near choice swaps /ɛr/ and /ɪr/ in the same frame (chair and cheer, stair and steer, spare and spear); a made-up one where no real word fits (care: keer). Classroom-safe check on every choice.
+- **Tiles:** two new sound clips, snd:air and snd:ear. air and are tiles play snd:air; ear and eer tiles play snd:ear. The are tile's e is silent.
+- **Rule cards (four),** key words chair, care, near, deer. air and are end "air and are say the same sound"; ear and eer end "ear and eer say the same sound". The ear card says "often", because bear, pear and wear (/ɛr/) and earth, learn, heard, early and search (/ɝ/) stay World 5 heart words.
+- **Spanish:** both vowels exist in Spanish; the American r is the hard part, so a clear vowel before a tapped r gets the S-128 two-sound tap check with the voice fit on. Voice fit pair chair and cheer. Swap sets from the word plan.
+- **Cards:** "the rock beast" (Rock Charger), "the hound" (Ember Hound), "the shock trap".
+
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 
 - **Shape.** Every level has an opening (two beats; W1-L1 three), a victory (two beats) and a defeat (one beat). One speaker, the Rift Warden (Leda). Each beat is one voice line of about 25 to 50 words with two captions that follow the voice, and one Spanish line per caption. The words are 3rd to 4th grade level, plain, and written for a teenage recruit (no baby talk, no reading-deficit wording).
