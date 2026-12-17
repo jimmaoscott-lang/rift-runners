@@ -1,0 +1,292 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (12 edits)
+Written and tested by Claude on Studio commit S-268 (Claude, W5-L4). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 12 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 12 (near line 23) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  zapCannotHurt,
+  fireCannotHurt,
+  arrowCannotHurt,
+  MAGMA_RULES,
+  WaveDef,
+} from '../data/level1';
+----- REPLACE it with this exact text -----
+  zapCannotHurt,
+  fireCannotHurt,
+  arrowCannotHurt,
+  CHARGE_RULES,
+  MAGMA_RULES,
+  WaveDef,
+} from '../data/level1';
+----- END EDIT -----
+
+===== EDIT 2 of 12 (near line 176; inside: interface DefenderRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  beamTargetId?: string | null;
+  beamStacks?: number;
+  pullCd?: number;
+  kills: number;
+  supportCount: number;
+  /** S-152B Frost Breath: seconds this tower stays frozen (it does nothing while frozen). */
+----- REPLACE it with this exact text -----
+  beamTargetId?: string | null;
+  beamStacks?: number;
+  pullCd?: number;
+  zapCd?: number;
+  kills: number;
+  supportCount: number;
+  /** S-152B Frost Breath: seconds this tower stays frozen (it does nothing while frozen). */
+----- END EDIT -----
+
+===== EDIT 3 of 12 (near line 250; inside: interface CreatureRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  stasisLocked?: boolean;
+  /** S-255 look-only timer: brief volcanic-glass shield shimmer when an Obsidian Knight's shield halves a hit (skipped in calm motion). */
+  shieldShimmerTimer?: number;
+}
+
+interface ProjectileRuntime {
+----- REPLACE it with this exact text -----
+  stasisLocked?: boolean;
+  /** S-255 look-only timer: brief volcanic-glass shield shimmer when an Obsidian Knight's shield halves a hit (skipped in calm motion). */
+  shieldShimmerTimer?: number;
+  /** S-268 Rock Charger: seconds of sprint left (CHARGE_RULES), and seconds of rest before a hit can start another. */
+  chargeT?: number;
+  chargeRest?: number;
+}
+
+interface ProjectileRuntime {
+----- END EDIT -----
+
+===== EDIT 4 of 12 (near line 2478; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const mitigated = dmg * totalMult;
+    const heavilyResisted = shieldHit || typeResist >= 0.4 || (armorActive && !ignoresArmor);
+
+    if (opts?.isDot) {
+      cr.hp -= mitigated;
+      cr.dotAccum += mitigated;
+----- REPLACE it with this exact text -----
+    const mitigated = dmg * totalMult;
+    const heavilyResisted = shieldHit || typeResist >= 0.4 || (armorActive && !ignoresArmor);
+
+    // S-268: a shot that hurts a Rock Charger starts its charge. Damage over time never does; a stunned or held one
+    // cannot start one; no new sprint starts during the rest.
+    if (cfg.charges && !opts?.isDot && !(cr.chargeT && cr.chargeT > 0) && !(cr.chargeRest && cr.chargeRest > 0) && !(cr.freezeTimer > 0) && !cr.heldBy) {
+      cr.chargeT = CHARGE_RULES.sprintSeconds;
+      this.spawnFloatingText(cr.x, cr.y - 66, 'CHARGE!', '#fb923c', 0.9);
+    }
+
+    if (opts?.isDot) {
+      cr.hp -= mitigated;
+      cr.dotAccum += mitigated;
+----- END EDIT -----
+
+===== EDIT 5 of 12 (near line 3184; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        cr.shieldShimmerTimer = Math.max(0, (cr.shieldShimmerTimer || 0) - dt);
+      }
+
+      if (cr.freezeTimer > 0) {
+        cr.freezeTimer = Math.max(0, cr.freezeTimer - dt);
+        continue;
+----- REPLACE it with this exact text -----
+        cr.shieldShimmerTimer = Math.max(0, (cr.shieldShimmerTimer || 0) - dt);
+      }
+
+      // S-268: the charge. A stun or a Golem hold ends the sprint at once and starts the rest; a sprint that runs out
+      // starts the rest too. During the sprint the Rock Charger kicks up dust (S-268 look: AI Studio may restyle).
+      if ((cr.chargeT || 0) > 0) {
+        if (cr.freezeTimer > 0 || cr.heldBy) {
+          cr.chargeT = 0;
+          cr.chargeRest = CHARGE_RULES.restSeconds;
+        } else {
+          cr.chargeT = Math.max(0, (cr.chargeT || 0) - dt);
+          if (cr.chargeT === 0) cr.chargeRest = CHARGE_RULES.restSeconds;
+          if (!this.isCalmMotion() && Math.random() < dt * 16) {
+            this.pushParticle({
+              x: cr.x - 10 + (Math.random() - 0.5) * 16,
+              y: cr.y + 4 + (Math.random() - 0.5) * 6,
+              vx: -18 - Math.random() * 14,
+              vy: -6 - Math.random() * 10,
+              r: 3.4 + Math.random() * 2.2,
+              color: '#a8a29e',
+              age: 0,
+              life: 0.5 + Math.random() * 0.3,
+              kind: 'dot',
+            });
+          }
+        }
+      } else if ((cr.chargeRest || 0) > 0) {
+        cr.chargeRest = Math.max(0, (cr.chargeRest || 0) - dt);
+      }
+
+      if (cr.freezeTimer > 0) {
+        cr.freezeTimer = Math.max(0, cr.freezeTimer - dt);
+        continue;
+----- END EDIT -----
+
+===== EDIT 6 of 12 (near line 3276; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          let best: DefenderRuntime | null = null;
+          let bestD = Infinity;
+          for (const d of this.defenders) {
+            if (d.type === 'spike' || d.type === 'fog' || (d.frozenTimer || 0) > 0) continue;
+            const dd = Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y);
+            if (dd <= reach && dd < bestD) {
+              bestD = dd;
+----- REPLACE it with this exact text -----
+          let best: DefenderRuntime | null = null;
+          let bestD = Infinity;
+          for (const d of this.defenders) {
+            if (d.type === 'spike' || d.type === 'fog' || d.type === 'shocktrap' || (d.frozenTimer || 0) > 0) continue;
+            const dd = Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y);
+            if (dd <= reach && dd < bestD) {
+              bestD = dd;
+----- END EDIT -----
+
+===== EDIT 7 of 12 (near line 3446; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+      const prevX = cr.x;
+      const prevY = cr.y;
+      const dashMult = cr.dashTimer > 0 ? 1.85 : 1;
+      // S-163: a pinned flier holds still.
+      if (!((cr.pinTimer || 0) > 0)) cr.s += cr.speed * cr.slowMult * dashMult * pathUnitFactor * dt;
+
+----- REPLACE it with this exact text -----
+
+      const prevX = cr.x;
+      const prevY = cr.y;
+      const dashMult = (cr.dashTimer > 0 ? 1.85 : 1) * ((cr.chargeT || 0) > 0 ? CHARGE_RULES.speedMult : 1);
+      // S-163: a pinned flier holds still.
+      if (!((cr.pinTimer || 0) > 0)) cr.s += cr.speed * cr.slowMult * dashMult * pathUnitFactor * dt;
+
+----- END EDIT -----
+
+===== EDIT 8 of 12 (near line 5058; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            }
+            sound.sfx('spike', 155);
+          }
+        }
+      } else if (def.type === 'fog') {
+        // S-198 Poison Fog: every ground creature in the cloud takes acid damage (armor and resist do not count),
+----- REPLACE it with this exact text -----
+            }
+            sound.sfx('spike', 155);
+          }
+        }
+      } else if (def.type === 'shocktrap') {
+        // S-269 Shock Trap: every ground creature in the field takes electric damage over time, and every zapEvery
+        // seconds the field stuns each of them for zapStun seconds. Slow resist does not cut the stun; a boss gets 45%.
+        // The Balance Lab fights the same way (behavior 'shocktrap'). Fliers pass over it.
+        const rangePx = (st.radius || 2.8) * this.RANGE_UNIT_PX;
+        const inField: CreatureRuntime[] = [];
+        for (const cr of this.creatures) {
+          if (!cr.alive || this.isFlying(cr)) continue;
+          if (CREATURES[cr.type].leapsTraps) continue;
+          if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx) {
+            inField.push(cr);
+            this.damageCreature(cr, (st.dps || 0) * rateBoost * dt, {
+              damageType: 'electric',
+              isDot: true,
+              source: def.type,
+              sourceDef: def,
+            });
+          }
+        }
+        // A trap with nobody in it stays ready, so the first creature in is zapped at once; then it waits zapEvery seconds.
+        def.zapCd = Math.max(0, (def.zapCd ?? 0) - dt * rateBoost);
+        if (def.zapCd <= 0 && inField.length > 0) {
+          def.zapCd = st.zapEvery || 4;
+          for (const cr of inField) {
+            const dur = (st.zapStun || 0.8) * (CREATURES[cr.type].isBoss ? 0.45 : 1);
+            if (dur > cr.freezeTimer) cr.freezeTimer = dur;
+            this.recordSupportEffect(cr, def.type, def);
+            if (!this.isCalmMotion()) this.spawnBurst(cr.x, cr.y - 14, '#facc15', 5);
+            this.spawnFloatingText(cr.x, cr.y - 46, 'ZAP!', '#fde047', 0.6);
+          }
+          sound.sfx('spike', 155);
+        }
+      } else if (def.type === 'fog') {
+        // S-198 Poison Fog: every ground creature in the cloud takes acid damage (armor and resist do not count),
+----- END EDIT -----
+
+===== EDIT 9 of 12 (near line 7158; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      const ghostSprite =
+        this.towerSkinSprites[this.buildSel] || this.sprites?.sprites[this.buildSel as SpriteKey];
+      if (ghostSprite) {
+        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog';
+        const targetH =
+          this.buildSel === 'archer' || this.buildSel === 'lens'
+            ? 106
+----- REPLACE it with this exact text -----
+      const ghostSprite =
+        this.towerSkinSprites[this.buildSel] || this.sprites?.sprites[this.buildSel as SpriteKey];
+      if (ghostSprite) {
+        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog' || this.buildSel === 'shocktrap';
+        const targetH =
+          this.buildSel === 'archer' || this.buildSel === 'lens'
+            ? 106
+----- END EDIT -----
+
+===== EDIT 10 of 12 (near line 7384; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private drawDepthSortedEntities(ctx: CanvasRenderingContext2D) {
+    // 1. Flat trail traps (Spike Pit, Gravity Snare, Poison Fog) lie recessed in the trail under walking creatures
+    for (const def of this.defenders) {
+      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog') {
+        this.drawDefenderSprite(ctx, def);
+      }
+    }
+----- REPLACE it with this exact text -----
+  private drawDepthSortedEntities(ctx: CanvasRenderingContext2D) {
+    // 1. Flat trail traps (Spike Pit, Gravity Snare, Poison Fog) lie recessed in the trail under walking creatures
+    for (const def of this.defenders) {
+      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog' || def.type === 'shocktrap') {
+        this.drawDefenderSprite(ctx, def);
+      }
+    }
+----- END EDIT -----
+
+===== EDIT 11 of 12 (near line 7394; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const items: DrawItem[] = [];
+
+    for (const def of this.defenders) {
+      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog') continue;
+      items.push({ y: def.pad.y, draw: () => this.drawDefenderSprite(ctx, def) });
+    }
+
+----- REPLACE it with this exact text -----
+    const items: DrawItem[] = [];
+
+    for (const def of this.defenders) {
+      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog' || def.type === 'shocktrap') continue;
+      items.push({ y: def.pad.y, draw: () => this.drawDefenderSprite(ctx, def) });
+    }
+
+----- END EDIT -----
+
+===== EDIT 12 of 12 (near line 7595; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      this.towerSkinSprites[def.type] || this.sprites?.sprites[def.type as SpriteKey];
+    const { x, y } = def.pad;
+    const isSelected = def === this.selectedDef;
+    const isFlatTrap = def.type === 'spike' || def.type === 'gravity' || def.type === 'fog';
+
+    ctx.save();
+    ctx.translate(x, y);
+----- REPLACE it with this exact text -----
+      this.towerSkinSprites[def.type] || this.sprites?.sprites[def.type as SpriteKey];
+    const { x, y } = def.pad;
+    const isSelected = def === this.selectedDef;
+    const isFlatTrap = def.type === 'spike' || def.type === 'gravity' || def.type === 'fog' || def.type === 'shocktrap';
+
+    ctx.save();
+    ctx.translate(x, y);
+----- END EDIT -----

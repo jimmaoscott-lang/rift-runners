@@ -1,0 +1,167 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (7 edits)
+Written and tested by Claude on Studio commit S-269 (Claude, W5-L4). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 7 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 7 (near line 177; inside: interface DefenderRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  beamTargetId?: string | null;
+  beamStacks?: number;
+  pullCd?: number;
+  kills: number;
+  supportCount: number;
+  /** S-152B Frost Breath: seconds this tower stays frozen (it does nothing while frozen). */
+----- REPLACE it with this exact text -----
+  beamTargetId?: string | null;
+  beamStacks?: number;
+  pullCd?: number;
+  zapCd?: number;
+  kills: number;
+  supportCount: number;
+  /** S-152B Frost Breath: seconds this tower stays frozen (it does nothing while frozen). */
+----- END EDIT -----
+
+===== EDIT 2 of 7 (near line 3314; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          let best: DefenderRuntime | null = null;
+          let bestD = Infinity;
+          for (const d of this.defenders) {
+            if (d.type === 'spike' || d.type === 'fog' || (d.frozenTimer || 0) > 0) continue;
+            const dd = Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y);
+            if (dd <= reach && dd < bestD) {
+              bestD = dd;
+----- REPLACE it with this exact text -----
+          let best: DefenderRuntime | null = null;
+          let bestD = Infinity;
+          for (const d of this.defenders) {
+            if (d.type === 'spike' || d.type === 'fog' || d.type === 'shocktrap' || (d.frozenTimer || 0) > 0) continue;
+            const dd = Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y);
+            if (dd <= reach && dd < bestD) {
+              bestD = dd;
+----- END EDIT -----
+
+===== EDIT 3 of 7 (near line 5096; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            }
+            sound.sfx('spike', 155);
+          }
+        }
+      } else if (def.type === 'fog') {
+        // S-198 Poison Fog: every ground creature in the cloud takes acid damage (armor and resist do not count),
+----- REPLACE it with this exact text -----
+            }
+            sound.sfx('spike', 155);
+          }
+        }
+      } else if (def.type === 'shocktrap') {
+        // S-269 Shock Trap: every ground creature in the field takes electric damage over time, and every zapEvery
+        // seconds the field stuns each of them for zapStun seconds. Slow resist does not cut the stun; a boss gets 45%.
+        // The Balance Lab fights the same way (behavior 'shocktrap'). Fliers pass over it.
+        const rangePx = (st.radius || 2.8) * this.RANGE_UNIT_PX;
+        const inField: CreatureRuntime[] = [];
+        for (const cr of this.creatures) {
+          if (!cr.alive || this.isFlying(cr)) continue;
+          if (CREATURES[cr.type].leapsTraps) continue;
+          if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx) {
+            inField.push(cr);
+            this.damageCreature(cr, (st.dps || 0) * rateBoost * dt, {
+              damageType: 'electric',
+              isDot: true,
+              source: def.type,
+              sourceDef: def,
+            });
+          }
+        }
+        // A trap with nobody in it stays ready, so the first creature in is zapped at once; then it waits zapEvery seconds.
+        def.zapCd = Math.max(0, (def.zapCd ?? 0) - dt * rateBoost);
+        if (def.zapCd <= 0 && inField.length > 0) {
+          def.zapCd = st.zapEvery || 4;
+          for (const cr of inField) {
+            const dur = (st.zapStun || 0.8) * (CREATURES[cr.type].isBoss ? 0.45 : 1);
+            if (dur > cr.freezeTimer) cr.freezeTimer = dur;
+            this.recordSupportEffect(cr, def.type, def);
+            if (!this.isCalmMotion()) this.spawnBurst(cr.x, cr.y - 14, '#facc15', 5);
+            this.spawnFloatingText(cr.x, cr.y - 46, 'ZAP!', '#fde047', 0.6);
+          }
+          sound.sfx('spike', 155);
+        }
+      } else if (def.type === 'fog') {
+        // S-198 Poison Fog: every ground creature in the cloud takes acid damage (armor and resist do not count),
+----- END EDIT -----
+
+===== EDIT 4 of 7 (near line 7196; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      const ghostSprite =
+        this.towerSkinSprites[this.buildSel] || this.sprites?.sprites[this.buildSel as SpriteKey];
+      if (ghostSprite) {
+        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog';
+        const targetH =
+          this.buildSel === 'archer' || this.buildSel === 'lens'
+            ? 106
+----- REPLACE it with this exact text -----
+      const ghostSprite =
+        this.towerSkinSprites[this.buildSel] || this.sprites?.sprites[this.buildSel as SpriteKey];
+      if (ghostSprite) {
+        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog' || this.buildSel === 'shocktrap';
+        const targetH =
+          this.buildSel === 'archer' || this.buildSel === 'lens'
+            ? 106
+----- END EDIT -----
+
+===== EDIT 5 of 7 (near line 7422; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private drawDepthSortedEntities(ctx: CanvasRenderingContext2D) {
+    // 1. Flat trail traps (Spike Pit, Gravity Snare, Poison Fog) lie recessed in the trail under walking creatures
+    for (const def of this.defenders) {
+      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog') {
+        this.drawDefenderSprite(ctx, def);
+      }
+    }
+----- REPLACE it with this exact text -----
+  private drawDepthSortedEntities(ctx: CanvasRenderingContext2D) {
+    // 1. Flat trail traps (Spike Pit, Gravity Snare, Poison Fog) lie recessed in the trail under walking creatures
+    for (const def of this.defenders) {
+      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog' || def.type === 'shocktrap') {
+        this.drawDefenderSprite(ctx, def);
+      }
+    }
+----- END EDIT -----
+
+===== EDIT 6 of 7 (near line 7432; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const items: DrawItem[] = [];
+
+    for (const def of this.defenders) {
+      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog') continue;
+      items.push({ y: def.pad.y, draw: () => this.drawDefenderSprite(ctx, def) });
+    }
+
+----- REPLACE it with this exact text -----
+    const items: DrawItem[] = [];
+
+    for (const def of this.defenders) {
+      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog' || def.type === 'shocktrap') continue;
+      items.push({ y: def.pad.y, draw: () => this.drawDefenderSprite(ctx, def) });
+    }
+
+----- END EDIT -----
+
+===== EDIT 7 of 7 (near line 7633; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      this.towerSkinSprites[def.type] || this.sprites?.sprites[def.type as SpriteKey];
+    const { x, y } = def.pad;
+    const isSelected = def === this.selectedDef;
+    const isFlatTrap = def.type === 'spike' || def.type === 'gravity' || def.type === 'fog';
+
+    ctx.save();
+    ctx.translate(x, y);
+----- REPLACE it with this exact text -----
+      this.towerSkinSprites[def.type] || this.sprites?.sprites[def.type as SpriteKey];
+    const { x, y } = def.pad;
+    const isSelected = def === this.selectedDef;
+    const isFlatTrap = def.type === 'spike' || def.type === 'gravity' || def.type === 'fog' || def.type === 'shocktrap';
+
+    ctx.save();
+    ctx.translate(x, y);
+----- END EDIT -----

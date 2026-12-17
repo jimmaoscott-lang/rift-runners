@@ -1,0 +1,28 @@
+EDITS FOR src/components/SoundRuleModal.tsx  (1 edit)
+Written and tested by Claude on Studio commit 0ae08ce. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 55; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    pattern === 'ur' ||
+    pattern === 'ore' ||
+    pattern === 'oar' ||
+    pattern === 'w_rule';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+  const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+  const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+----- REPLACE it with this exact text -----
+    pattern === 'ur' ||
+    pattern === 'ore' ||
+    pattern === 'oar' ||
+    pattern === 'w_rule' ||
+    pattern === 'air' ||
+    pattern === 'are' ||
+    pattern === 'ear' ||
+    pattern === 'eer';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+  const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+  const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+----- END EDIT -----

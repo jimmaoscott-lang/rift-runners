@@ -1,0 +1,116 @@
+EDITS FOR src/data/level1.ts  (4 edits)
+Written and tested by Claude on Studio commit S-269 (Claude, W5-L4). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 87; inside: export interface DefenderLevelStats {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  respawn?: number;
+  freezeEvery?: number;
+  freezeTime?: number;
+  cleave?: boolean;
+  chain?: number;
+  chainRange?: number;
+----- REPLACE it with this exact text -----
+  respawn?: number;
+  freezeEvery?: number;
+  freezeTime?: number;
+  zapStun?: number;
+  zapEvery?: number;
+  cleave?: boolean;
+  chain?: number;
+  chainRange?: number;
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 134; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'net'
+  | 'cryo'
+  | 'rocket'
+  | 'prism';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'net'
+  | 'cryo'
+  | 'rocket'
+  | 'prism'
+  | 'shocktrap';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 1932; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-269 (Claude, W5-L4 brief section 7): the Shock Trap (World 5 Level 4). A trail tower like the Spike Pit: ground only,
+  // at most 2. Every ground creature in the field takes electric damage over time, and every zapEvery seconds the field
+  // stuns each of them for zapStun seconds. Slow resist does not shorten the stun; a boss gets 45% of it. Fliers pass over
+  // it. Both specialties open with the tower. The Balance Lab fights it with behavior 'shocktrap'. Do not change without Claude.
+  shocktrap: {
+    id: 'shocktrap',
+    name: 'Shock Trap',
+    shortName: 'Shock',
+    desc: 'Set it on the road. It will zap a beast on it and stop it cold for a bit. Two at most.',
+    kind: 'trail',
+    cost: 120,
+    up: [80, 125],
+    groundOnly: true,
+    behavior: 'shocktrap',
+    damageType: 'electric',
+    levels: [
+      { dps: 44.5, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+      { dps: 64.0, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+      { dps: 88.9, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Storm Trap',
+        desc: 'A wide trap.',
+        cost: 185,
+        stats: { dps: 104.6, radius: 3.4, zapStun: 0.8, zapEvery: 4 },
+      },
+      b: {
+        id: 'b',
+        name: 'Overload Trap',
+        desc: 'It can zap hard, but it will stun less.',
+        cost: 185,
+        stats: { dps: 143.9, radius: 2.8, zapStun: 0.6, zapEvery: 6 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 2082; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'cryo',
+  'rocket',
+  'prism',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'cryo',
+  'rocket',
+  'prism',
+  'shocktrap',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----

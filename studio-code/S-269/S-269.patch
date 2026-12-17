@@ -1,0 +1,280 @@
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 3a6403b..2ec4301 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -107,6 +107,8 @@ export const DEFENDER_FIELD_LIMITS: Partial<Record<DefenderType, number>> = {
+   rail: 3,
+   // S-198: Poison Fog, at most 2 (the game reads this list too).
+   fog: 2,
++  // S-269: Shock Trap, at most 2 (the game reads this list too).
++  shocktrap: 2,
+   // S-205: Net Boat, at most 2 (the game reads this list too).
+   net: 2,
+ };
+@@ -313,6 +315,7 @@ interface DefenderRuntime {
+   beamTargetId?: string | null;
+   beamStacks?: number;
+   pullCd?: number;
++  zapCd?: number;
+ }
+ 
+ interface CreatureRuntime {
+@@ -2887,6 +2890,29 @@ class HeadlessBattleSim {
+             }
+           }
+         }
++      } else if (behavior === 'shocktrap') {
++        // S-269 Shock Trap: ground-only electric damage over time. Every zapEvery seconds every ground creature in the
++        // field is stunned for zapStun seconds (slow resist does not cut it; a boss gets 45%).
++        const rangePx = (st.radius || 2.8) * RANGE_UNIT_PX;
++        const inField: CreatureRuntime[] = [];
++        for (const cr of this.creatures) {
++          if (!cr.alive || this.isCreatureFlying(cr)) continue;
++          if ((cr.cfg as any).leapsTraps) continue;
++          if (within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)) {
++            inField.push(cr);
++            this.damageCreature(cr, (st.dps || 0) * rateBoost * dt, { damageType: 'electric', isDot: true });
++          }
++        }
++        // A trap with nobody in it stays ready, so the first creature in is zapped at once; then it waits zapEvery seconds.
++        def.zapCd = Math.max(0, (def.zapCd ?? 0) - dt * rateBoost);
++        if (def.zapCd <= 0 && inField.length > 0) {
++          def.zapCd = st.zapEvery || 4;
++          for (const cr of inField) {
++            const dur = (st.zapStun || 0.8) * (cr.cfg.isBoss ? 0.45 : 1);
++            if (dur > cr.freezeTimer) cr.freezeTimer = dur;
++            this.recordSupport(def.type, cr);
++          }
++        }
+       } else if (behavior === 'gravity') {
+         // Gravity Snare / Singularity Well / Stasis Anchor (lines 2832-2958)
+         const rangePx = (st.radius || 2.25) * RANGE_UNIT_PX;
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index 877f54f..608bc53 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -77,6 +77,7 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   cryo: 'b',
+   rocket: 'b',
+   prism: 'b',
++  shocktrap: 'a',
+ };
+ 
+ // S-163: the Harpoon Gun joins both lists.
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index a8cae1a..b08d5e6 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1560,6 +1560,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-269 (Claude, Dec 17). New lines for the Spanish teacher review.
++  shocktrap: {
++    nameEs: 'Trampa de Descarga',
++    descEs: 'Ponla en el camino. Da una descarga a la bestia que pase y la detiene un rato. Máximo 2.',
++    spec: {
++      a: {
++        nameEs: 'Trampa de Tormenta',
++        descEs: 'Una trampa más ancha.',
++      },
++      b: {
++        nameEs: 'Trampa de Sobrecarga',
++        descEs: 'Descarga más fuerte, pero detiene menos.',
++      },
++    },
++  },
+   // S-255 (Claude, Dec 16). New lines for the Spanish teacher review.
+   prism: {
+     nameEs: 'Torre de Prisma',
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index ca680b7..3fca9c1 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -87,6 +87,8 @@ export interface DefenderLevelStats {
+   respawn?: number;
+   freezeEvery?: number;
+   freezeTime?: number;
++  zapStun?: number;
++  zapEvery?: number;
+   cleave?: boolean;
+   chain?: number;
+   chainRange?: number;
+@@ -134,7 +136,8 @@ export type DefenderType =
+   | 'net'
+   | 'cryo'
+   | 'rocket'
+-  | 'prism';
++  | 'prism'
++  | 'shocktrap';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -1932,6 +1935,43 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-269 (Claude, W5-L4 brief section 7): the Shock Trap (World 5 Level 4). A trail tower like the Spike Pit: ground only,
++  // at most 2. Every ground creature in the field takes electric damage over time, and every zapEvery seconds the field
++  // stuns each of them for zapStun seconds. Slow resist does not shorten the stun; a boss gets 45% of it. Fliers pass over
++  // it. Both specialties open with the tower. The Balance Lab fights it with behavior 'shocktrap'. Do not change without Claude.
++  shocktrap: {
++    id: 'shocktrap',
++    name: 'Shock Trap',
++    shortName: 'Shock',
++    desc: 'Set it on the road. It will zap a beast on it and stop it cold for a bit. Two at most.',
++    kind: 'trail',
++    cost: 120,
++    up: [80, 125],
++    groundOnly: true,
++    behavior: 'shocktrap',
++    damageType: 'electric',
++    levels: [
++      { dps: 44.5, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
++      { dps: 64.0, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
++      { dps: 88.9, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Storm Trap',
++        desc: 'A wide trap.',
++        cost: 185,
++        stats: { dps: 104.6, radius: 3.4, zapStun: 0.8, zapEvery: 4 },
++      },
++      b: {
++        id: 'b',
++        name: 'Overload Trap',
++        desc: 'It can zap hard, but it will stun less.',
++        cost: 185,
++        stats: { dps: 143.9, radius: 2.8, zapStun: 0.6, zapEvery: 6 },
++      },
++    },
++  },
+ };
+ 
+ // S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+@@ -2082,6 +2122,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'cryo',
+   'rocket',
+   'prism',
++  'shocktrap',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 0c30576..52305d5 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -177,6 +177,7 @@ interface DefenderRuntime {
+   beamTargetId?: string | null;
+   beamStacks?: number;
+   pullCd?: number;
++  zapCd?: number;
+   kills: number;
+   supportCount: number;
+   /** S-152B Frost Breath: seconds this tower stays frozen (it does nothing while frozen). */
+@@ -3314,7 +3315,7 @@ export class BattleEngine {
+           let best: DefenderRuntime | null = null;
+           let bestD = Infinity;
+           for (const d of this.defenders) {
+-            if (d.type === 'spike' || d.type === 'fog' || (d.frozenTimer || 0) > 0) continue;
++            if (d.type === 'spike' || d.type === 'fog' || d.type === 'shocktrap' || (d.frozenTimer || 0) > 0) continue;
+             const dd = Math.hypot(d.pad.x - cr.x, d.pad.y - cr.y);
+             if (dd <= reach && dd < bestD) {
+               bestD = dd;
+@@ -5097,6 +5098,38 @@ export class BattleEngine {
+             sound.sfx('spike', 155);
+           }
+         }
++      } else if (def.type === 'shocktrap') {
++        // S-269 Shock Trap: every ground creature in the field takes electric damage over time, and every zapEvery
++        // seconds the field stuns each of them for zapStun seconds. Slow resist does not cut the stun; a boss gets 45%.
++        // The Balance Lab fights the same way (behavior 'shocktrap'). Fliers pass over it.
++        const rangePx = (st.radius || 2.8) * this.RANGE_UNIT_PX;
++        const inField: CreatureRuntime[] = [];
++        for (const cr of this.creatures) {
++          if (!cr.alive || this.isFlying(cr)) continue;
++          if (CREATURES[cr.type].leapsTraps) continue;
++          if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx) {
++            inField.push(cr);
++            this.damageCreature(cr, (st.dps || 0) * rateBoost * dt, {
++              damageType: 'electric',
++              isDot: true,
++              source: def.type,
++              sourceDef: def,
++            });
++          }
++        }
++        // A trap with nobody in it stays ready, so the first creature in is zapped at once; then it waits zapEvery seconds.
++        def.zapCd = Math.max(0, (def.zapCd ?? 0) - dt * rateBoost);
++        if (def.zapCd <= 0 && inField.length > 0) {
++          def.zapCd = st.zapEvery || 4;
++          for (const cr of inField) {
++            const dur = (st.zapStun || 0.8) * (CREATURES[cr.type].isBoss ? 0.45 : 1);
++            if (dur > cr.freezeTimer) cr.freezeTimer = dur;
++            this.recordSupportEffect(cr, def.type, def);
++            if (!this.isCalmMotion()) this.spawnBurst(cr.x, cr.y - 14, '#facc15', 5);
++            this.spawnFloatingText(cr.x, cr.y - 46, 'ZAP!', '#fde047', 0.6);
++          }
++          sound.sfx('spike', 155);
++        }
+       } else if (def.type === 'fog') {
+         // S-198 Poison Fog: every ground creature in the cloud takes acid damage (armor and resist do not count),
+         // cannot regrow health while in it and for 1 second after, and loses its armor while in it and for
+@@ -7196,7 +7229,7 @@ export class BattleEngine {
+       const ghostSprite =
+         this.towerSkinSprites[this.buildSel] || this.sprites?.sprites[this.buildSel as SpriteKey];
+       if (ghostSprite) {
+-        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog';
++        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog' || this.buildSel === 'shocktrap';
+         const targetH =
+           this.buildSel === 'archer' || this.buildSel === 'lens'
+             ? 106
+@@ -7422,7 +7455,7 @@ export class BattleEngine {
+   private drawDepthSortedEntities(ctx: CanvasRenderingContext2D) {
+     // 1. Flat trail traps (Spike Pit, Gravity Snare, Poison Fog) lie recessed in the trail under walking creatures
+     for (const def of this.defenders) {
+-      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog') {
++      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog' || def.type === 'shocktrap') {
+         this.drawDefenderSprite(ctx, def);
+       }
+     }
+@@ -7432,7 +7465,7 @@ export class BattleEngine {
+     const items: DrawItem[] = [];
+ 
+     for (const def of this.defenders) {
+-      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog') continue;
++      if (def.type === 'spike' || def.type === 'gravity' || def.type === 'fog' || def.type === 'shocktrap') continue;
+       items.push({ y: def.pad.y, draw: () => this.drawDefenderSprite(ctx, def) });
+     }
+ 
+@@ -7633,7 +7666,7 @@ export class BattleEngine {
+       this.towerSkinSprites[def.type] || this.sprites?.sprites[def.type as SpriteKey];
+     const { x, y } = def.pad;
+     const isSelected = def === this.selectedDef;
+-    const isFlatTrap = def.type === 'spike' || def.type === 'gravity' || def.type === 'fog';
++    const isFlatTrap = def.type === 'spike' || def.type === 'gravity' || def.type === 'fog' || def.type === 'shocktrap';
+ 
+     ctx.save();
+     ctx.translate(x, y);
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 0d1d50a..7c4105e 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -23,6 +23,7 @@ export type SpriteKey =
+   | 'cryo'
+   | 'rocket'
+   | 'prism'
++  | 'shocktrap'
+   | 'thornback'
+   | 'wisp'
+   | 'bramble'
+@@ -133,6 +134,7 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   cryo: '/src/assets/images/sprite_cryo_cannon_1797305271622.jpg',
+   rocket: '/src/assets/images/sprite_rocket_launcher_1797364207663.jpg',
+   prism: '/src/assets/images/sprite_prism_tower_1797435515243.jpg',
++  shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
+   thornback: '/src/assets/images/sprite_thornback_1795459978268.jpg',
+   wisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg',
+   bramble: '/src/assets/images/sprite_bramble_stalker_1795467449198.jpg',

@@ -1,0 +1,224 @@
+EDITS FOR src/data/level1.ts  (8 edits)
+Written and tested by Claude on Studio commit S-268 (Claude, W5-L4). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 8 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 8 (near line 87; inside: export interface DefenderLevelStats {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  respawn?: number;
+  freezeEvery?: number;
+  freezeTime?: number;
+  cleave?: boolean;
+  chain?: number;
+  chainRange?: number;
+----- REPLACE it with this exact text -----
+  respawn?: number;
+  freezeEvery?: number;
+  freezeTime?: number;
+  zapStun?: number;
+  zapEvery?: number;
+  cleave?: boolean;
+  chain?: number;
+  chainRange?: number;
+----- END EDIT -----
+
+===== EDIT 2 of 8 (near line 134; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'net'
+  | 'cryo'
+  | 'rocket'
+  | 'prism';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'net'
+  | 'cryo'
+  | 'rocket'
+  | 'prism'
+  | 'shocktrap';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 3 of 8 (near line 206; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'lavadrake'
+  | 'cinderswarm'
+  | 'obsidianknight'
+  | 'smokephantom';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'lavadrake'
+  | 'cinderswarm'
+  | 'obsidianknight'
+  | 'smokephantom'
+  | 'rockcharger'
+  | 'emberhound';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 4 of 8 (near line 240; inside: export interface CreatureDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  arrowResist?: number;
+  /** S-255: a shield halves every hit except zaps, beams of light, blasts and true damage. */
+  shielded?: boolean;
+  // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+  laserResist?: number;
+  // S-183: a healer pulses like the Forge Weaver (HEALER_RULES). The Balance Lab already reads this field.
+----- REPLACE it with this exact text -----
+  arrowResist?: number;
+  /** S-255: a shield halves every hit except zaps, beams of light, blasts and true damage. */
+  shielded?: boolean;
+  /** S-268: the first shot that hurts it starts a charge (CHARGE_RULES): double speed for a few seconds (the Rock Charger). */
+  charges?: boolean;
+  // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+  laserResist?: number;
+  // S-183: a healer pulses like the Forge Weaver (HEALER_RULES). The Balance Lab already reads this field.
+----- END EDIT -----
+
+===== EDIT 5 of 8 (near line 1928; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-269 (Claude, W5-L4 brief section 7): the Shock Trap (World 5 Level 4). A trail tower like the Spike Pit: ground only,
+  // at most 2. Every ground creature in the field takes electric damage over time, and every zapEvery seconds the field
+  // stuns each of them for zapStun seconds. Slow resist does not shorten the stun; a boss gets 45% of it. Fliers pass over
+  // it. Both specialties open with the tower. The Balance Lab fights it with behavior 'shocktrap'. Do not change without Claude.
+  shocktrap: {
+    id: 'shocktrap',
+    name: 'Shock Trap',
+    shortName: 'Shock',
+    desc: 'Set it on the road. It will zap a beast on it and stop it cold for a bit. Two at most.',
+    kind: 'trail',
+    cost: 120,
+    up: [80, 125],
+    groundOnly: true,
+    behavior: 'shocktrap',
+    damageType: 'electric',
+    levels: [
+      { dps: 44.5, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+      { dps: 64.0, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+      { dps: 88.9, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Storm Trap',
+        desc: 'A wide trap.',
+        cost: 185,
+        stats: { dps: 104.6, radius: 3.4, zapStun: 0.8, zapEvery: 4 },
+      },
+      b: {
+        id: 'b',
+        name: 'Overload Trap',
+        desc: 'It can zap hard, but it will stun less.',
+        cost: 185,
+        stats: { dps: 143.9, radius: 2.8, zapStun: 0.6, zapEvery: 6 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 6 of 8 (near line 1954; inside: export function arrowCannotHurt(c: { arrowResist?: number } | undefined): boolea) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export function arrowCannotHurt(c: { arrowResist?: number } | undefined): boolean {
+  return (c?.arrowResist || 0) >= 1;
+}
+
+export function fireCannotHurt(c: { fireResist?: number } | undefined): boolean {
+  return (c?.fireResist || 0) >= 1;
+----- REPLACE it with this exact text -----
+export function arrowCannotHurt(c: { arrowResist?: number } | undefined): boolean {
+  return (c?.arrowResist || 0) >= 1;
+}
+
+// S-268 (Claude, W5-L4 brief section 8): the charge. The first SHOT that hurts a creature with charges set makes it lower
+// its horns and run at double speed for sprintSeconds. After the sprint it walks for restSeconds, and no hit starts a new
+// sprint in that time. A stun (a creature that cannot move: Gravity freeze, Shock Trap) or a Stone Golem's hold ends the
+// sprint at once and starts the rest. Damage over time (Shock Trap field, Poison Fog, Spike Pit, burn, Frost Totem) never
+// starts a sprint. The game engine and the Balance Lab both follow this. Do not change without Claude.
+export const CHARGE_RULES = { sprintSeconds: 2, speedMult: 2, restSeconds: 3 };
+
+export function fireCannotHurt(c: { fireResist?: number } | undefined): boolean {
+  return (c?.fireResist || 0) >= 1;
+----- END EDIT -----
+
+===== EDIT 7 of 8 (near line 2071; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'cryo',
+  'rocket',
+  'prism',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'cryo',
+  'rocket',
+  'prism',
+  'shocktrap',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 8 of 8 (near line 2593; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    fireResist: 0.5,
+    camo: true,
+    camoEasyVisible: true,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    fireResist: 0.5,
+    camo: true,
+    camoEasyVisible: true,
+  },
+  // S-268: World 5 Level 4 creatures, the planned numbers (Power Plan, locked Dec 9). Do not change without Claude. The Rock
+  // Charger is armored rock that sprints when shot (CHARGE_RULES); frost, cryo and net slows work at half strength. The
+  // Ember Hound comes in fast packs and takes little from fire.
+  rockcharger: {
+    id: 'rockcharger',
+    name: 'Rock Charger',
+    hp: 340,
+    speed: 2.0,
+    anchor: 3,
+    shards: 8,
+    hit: 18,
+    size: 1.2,
+    armor: 0.45,
+    slowResist: 0.5,
+    charges: true,
+  },
+  emberhound: {
+    id: 'emberhound',
+    name: 'Ember Hound',
+    hp: 110,
+    speed: 2.4,
+    anchor: 1,
+    shards: 3,
+    hit: 10,
+    size: 1.0,
+    fireResist: 0.6,
+  },
+};
+
+----- END EDIT -----

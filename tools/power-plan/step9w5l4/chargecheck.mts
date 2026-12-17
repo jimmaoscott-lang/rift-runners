@@ -14,8 +14,14 @@ const cases: Record<string, any[]> = {
   none: [],
   archer_run: [T('archer', 0.37, 0.25)],
   archer_run_x2: [T('archer', 0.37, 0.25), T('archer', 0.37, 0.42)],
-  trap_only: [T('shocktrap', 0.2, 0.54)],
-  archer_and_trap: [T('archer', 0.37, 0.25), T('archer', 0.37, 0.42), T('shocktrap', 0.2, 0.54)],
+  trap_only: [T('shocktrap', 0.39, 0.40)],
+  archer_and_trap: [T('archer', 0.33, 0.40), T('shocktrap', 0.39, 0.40)],
+  archer_only: [T('archer', 0.33, 0.40)],
+  at_late: [T('archer', 0.33, 0.40), T('shocktrap', 0.27, 0.60)],
+  at_mid: [T('archer', 0.33, 0.40), T('shocktrap', 0.375, 0.2749)],
+  t35: [T('archer', 0.33, 0.40), T('shocktrap', 0.39, 0.35)],
+  t45: [T('archer', 0.33, 0.40), T('shocktrap', 0.39, 0.45)],
+  t45n: [T('shocktrap', 0.39, 0.45)],
   archer_switchback: [T('archer', 0.23, 0.65)],
 };
 for (const [name, plan] of Object.entries(cases)) {
