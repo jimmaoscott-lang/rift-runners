@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## December 17, 2026: repo check, S-266 handed to Mr. Scott (Sonnet)
+
+Studio on GitHub is still 0ae08ce (art only), so nothing new to test. Charger Ridge Words batch (S-266, S-267) is next. STATUS "Do next" updated.
+
+---
+
 ## December 17, 2026 (latest): W5-L4 Charger Ridge stage 2 (Sonnet)
 
 Prewrote and tested all Charger Ridge code on a scratch copy of Studio 0ae08ce: S-266 (words, rule cards, speech rules), S-268 (Rock Charger, Ember Hound, the charge in the game and the Lab), S-269 (Shock Trap family), S-270 (traced map, waves, health) and S-271 (48 orders, six scout reports); S-267 is the clips prompt (143 words, snd:air, snd:ear, four rule lines; `tools/studio-tests/w5l4_clips.py` wrote `docs/drafts/w5l4-word-ipa.json`). Each edit set was checked against the pristine file for its step. Lab on the traced map: plan A 8 of 8 on all four difficulties (Expert Anchor 18), plan B wins Easy only, rule 3 passes, random Easy 32 of 40. Browser 24 of 24 at both sizes. One design fix on the way: the Shock Trap starts ready so the first creature in is zapped at once. Not tested: audio, the real mic, the speech worker. Prompts S-266 to S-271 are ready in docs/STUDIO-PROMPTS.md. Next: Mr. Scott runs the Words batch (stage 3).

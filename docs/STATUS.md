@@ -48,7 +48,7 @@ Updated December 17, 2026 (W5-L4 Charger Ridge stage 2 done; next is stage 3, Mr
 ## Do next
 - **Mr. Scott, when convenient:** on a part screen, listen to the five new scan clips; read one Rift Seal aloud twice on the mic.
 - **Mr. Scott, any time before the World sitting:** bank the Ember Hound sprite (W5-L4-D in [docs/ART-LIST-W5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W5.md)).
-- **Claude (Sonnet), next:** W5-L4 stage 2 (prewrite and test the code, write the three batches).
+- **Mr. Scott, next (stage 3):** run S-266, then S-267, sync once after S-267. Then the listening page.
 - **Mr. Scott, over the Christmas break, at his own pace:** the mic test page (https://jimmaoscott-lang.github.io/rift-runners/mic-test.html); grirn and war on the listening page (https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html, Changed only); the six new rule cards on the learning card page (https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - **Optional, paused (Mr. Scott, Dec 15):** the Leda clip trial. Claude can likely make clips in the real Leda voice through Google's speech service with his API key (free tier, 3 requests a minute). The saved key needs its header changed to x-goog-api-key in the rift-runners environment settings before it returns audio; script tools/leda-trial/make_clips.py is written and not yet run. He chose to record with AI Studio as usual for now.
 - **After World 5 is complete:** remind Mr. Scott to test the learning cards as a batch again (rebuild the learning card page first).
