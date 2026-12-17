@@ -35,7 +35,7 @@ CLAUDE TESTS AFTER:
 
 ## S-276: Titan Forge words and locks by sound
 
-Status: ready
+Status: tested (Test 129, Studio c0b7be1)
 Prewritten code: yes (studio-code/S-276)
 Goes with: W5-L5 stage 3 (Build A, Words). Run first.
 
@@ -66,7 +66,7 @@ Studio equals studio-code/S-276; s277.test.mts.
 
 ## S-277: Titan Forge battle orders and the Rift Seal
 
-Status: ready
+Status: tested (Test 129, Studio c0b7be1)
 Prewritten code: yes (studio-code/S-277)
 Goes with: Run after S-276.
 
@@ -96,7 +96,7 @@ Studio equals studio-code/S-277; s277.test.mts 8 of 8.
 
 ## S-278: One new clip: heart
 
-Status: ready
+Status: tested (Test 129, Studio c0b7be1)
 Prewritten code: no
 Goes with: W5-L5 stage 3. Run after S-277. Sync now.
 

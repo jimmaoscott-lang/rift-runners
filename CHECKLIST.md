@@ -441,7 +441,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L5 questions answered (Mr. Scott, Dec 17): rift in the middle is fine; the slam also freezes nearby towers for 2 s. Expert draft 0.18 (plan A 8 of 8, Anchor 15.5)
   - [x] W5-L5 stage 1b: map banked and synced (Dec 17, Studio 60ffa0c); traced (1,297 spots), health 0.11 / 0.23 / 0.19 / 0.19, plan A 8 of 8 on Expert (Anchor 14.6), plan B written (BRIEF-W5-L5 section 1b)
   - [x] W5-L5 stage 2 (Sonnet, Dec 17): code prewritten and tested (studio-code/S-276, S-277, S-279, S-280), prompts S-276 to S-281 written
-  - [ ] W5-L5 stage 3 (Mr. Scott): S-276 to S-278 run and synced
+  - [x] W5-L5 stage 3 (Mr. Scott, Dec 17): S-276 to S-278 run and synced, passed (Test 129, Studio c0b7be1)
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
 - [x] Test 120: 6th weapon cut off on the bottom bar. S-260 in and tested with S-259 and S-252 (Test 121, Studio 409fc2f, Dec 17)
 - [x] Test 119: Mountain Golem rebuild time and Firestorm burn stay as they are (Mr. Scott, Dec 16). Do not re-flag

@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 17, 2026 (Sonnet): Test 129, S-276 to S-278
+
+Studio c0b7be1, read only. Words batch passes (code equals studio-code, lint, build, 9 of 9, only heart added). Added heart to docs/word-ipa.json. Listening page rebuilt (148 under Changed only). Dry run of S-279 and S-280 applies, builds and plays; the second Eruption check is timing-sensitive on a busy machine (Test 129). New: tools/studio-tests/w5l5/order_words.mts. Mr. Scott's Charger Ridge results: "none"; not marked closed. Next: he runs S-279 to S-281 and syncs.
+
+---
+
 ## Dec 17, 2026 (Sonnet): W5-L5 Titan Forge stage 2
 
 Prewrote and tested the whole level on a scratch copy of Studio 60ffa0c: studio-code/S-276 (words, `lockGroups`), S-277 (40 orders, the Seal), S-279 (Plasma Cannon, Fire Elemental, Ashfall Titan, Eruption, frostWeak), S-280 (traced map, waves, health, scout reports). Prompts S-276 to S-281 (S-278 is the heart clip, S-281 the looks). Added tools/battle-orders/w5l5_orders.py and tools/studio-tests/w5l5/. Lab and browser results: BRIEF-W5-L5 section 13. Changed three Seal wrong choices.

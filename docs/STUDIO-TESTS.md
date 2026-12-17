@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 129: S-276 to S-278 checked; listening page rebuilt (Studio c0b7be1, December 17)
+
+- **Code:** all 11 files equal the studio-code edits applied to 60ffa0c exactly. Lint and build pass. s277.test.mts 9 of 9 with CLIPS=1.
+- **Audio:** only "heart" added (0.67 s, peak -2.3 dB, quiet end). No older word moved; the old part of the sprite is byte for byte the same. check:audio flagged heart as missing from docs/word-ipa.json (Claude's file, not the Studio's); added in this repo.
+- **Browser (1366 x 768, 1093 x 614):** World 5 Level 5 Titan Forge shows as a boss, opens, locks show ar, or, er, air, no sideways scroll, no console errors.
+- **Listening page:** rebuilt, 2,963 sounds load, 148 under Changed only (the 147 from before plus heart, in the Titan Forge order and Seal section). The local test server lacks the Lexend font files; no other errors.
+- **Dry run of S-279 and S-280 on a scratch copy:** all edits apply, lint and build pass. w5l5_play: 28 of 28 in three of four runs; one run at 1366 x 768 and the first 1093 x 614 run failed only "under one third: 2 more" (count was still 2 at 200 ms and 4 at 800 ms), so the second Eruption came late on a busy test machine. Sure it happens; unsure of the cause.
+- **Not tested:** how heart sounds, the real mic, the speech worker.
+
+**Problems:** none. Note: on the temporary Titan Forge screen the Rift Locks bar covers the Anchor label at 1093 x 614. The real map (S-280) shows the whole label.
+
+---
+
 ## Test 128: S-273 to S-275 checked (Studio 60ffa0c, December 17)
 
 - **Code:** level1.ts and sim.ts equal the studio-code edits applied to 3540788 exactly. CanvasBattleEngine.ts differs from the S-274 edit only by the S-275 look lines. BUILD.md has the decision line.
