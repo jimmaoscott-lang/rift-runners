@@ -182,7 +182,7 @@ Diff is drawing and one picture only; s290_292.test.mts; w6l1_play.py at both si
 
 ## S-287: Skyport Docks words and syllable tiles
 
-Status: sent (Mr. Scott ran it Dec 18; not on GitHub yet, Test 134)
+Status: built, tested (Test 135, Dec 18, Studio 0d272ff)
 Prewritten code: yes (studio-code/S-287)
 Goes with: W6-L1 stage 3 (Build A, Words). Run after S-286.
 
@@ -220,7 +220,7 @@ Studio equals studio-code/S-287; s287.test.mts; s287_skyport.py at both sizes; w
 
 ## S-288: Skyport Docks clips: words, runes, syllables and rule lines
 
-Status: sent (Mr. Scott ran it Dec 18; not on GitHub yet, Test 134)
+Status: built, tested (Test 135, Dec 18, Studio 0d272ff)
 Prewritten code: no (audio only)
 Goes with: W6-L1 stage 3. Run after S-287. Sync now.
 
@@ -256,7 +256,7 @@ Manifests hold all 164 keys and 2 rule ids, no older clip moved; s287.test.mts w
 
 ## S-289: Skyport Docks clips: tap choices
 
-Status: sent (Mr. Scott ran it Dec 18; not on GitHub yet, Test 134)
+Status: built, tested (Test 135, Dec 18, Studio 0d272ff)
 Prewritten code: no (audio only)
 Goes with: W6-L1 stage 3. Run after S-288. Sync now.
 
@@ -287,7 +287,7 @@ Manifest holds all 152 choices, no older clip moved; s287.test.mts with CLIPS=1;
 
 ## S-286: One old line in BUILD.md (Charger Ridge Expert health)
 
-Status: sent (Mr. Scott ran it Dec 18; not on GitHub yet, Test 134)
+Status: built, tested (Test 135, Dec 18, Studio 0d272ff)
 Prewritten code: no (one line of text)
 Goes with: Test 133 problem 1. Run it with the next batch; no sync of its own.
 

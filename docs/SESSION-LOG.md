@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 18, 2026 (Sonnet): Test 135, S-286 to S-289 pass; listening and learning card pages rebuilt
+
+Studio 0d272ff, read only. S-287 code equals studio-code/S-287 exactly; unit 10 of 11 (the miss is the known cintact versus cantact choice, fixed by S-290); browser 13 of 13 at both sizes; Titan Forge 28 of 28. Manifests: 316 new word clips and 2 rule lines, none of the older clips moved. check:audio shows only "extra key" on the new clips. W6-L1 IPA drafts merged into docs/word-ipa.json. Listening page rebuilt with ONLY_NEW_SINCE (316 under Changed only, plus a Skyport Docks section) and the learning card page rebuilt. Next: Mr. Scott listens, then runs S-290 to S-294.
+
+---
+
 ## Dec 18, 2026 (Opus): Test 134, Words batch not on GitHub; W6-L1 World batch prewritten
 
 Studio on GitHub still fe5bebc (ls-remote, fetch, one branch): S-286 to S-289 not synced, so no test and no listening page rebuild. Found that S-287 gives contact the choice cintact while S-289 records cantact (151 of 152 choices match); fixed in S-290. Scratch: fe5bebc + S-287 (apply_edits_inplace), patch scripts tools/studio-tests/w6l1/s290_patch.py, s291_patch.py (from map_traced.json, waves_traced.json, buildGround_w6l1.ts), s292_patch.py, edit files by w4l2/mkedits_all.py; chain to a clean fe5bebc identical. S-290 Drone Bay (archer behavior, multi 2, electric, look 'drone'), Sky Glider, Hover Bot, Intel, Spanish, sprites, testPlans; S-291 map, open sky, bridges, ground, waves, health, 700 crystals, towers, lockedSpecs drone only; S-292 48 orders and six scout reports with their own questions (Mr. Scott's note; kinds last, follows X, X follows, not in wave; "before" and "after" not decodable yet, so "follow" both ways), question words tappable, questionEs, "Answer:" on a miss. New: dumplevel.mts (Lab level and built level: no field differs), plan.mts BUILT=1 (A Expert 8/8 19.4, Hard and Normal 8/8; B Easy 8/8, Normal 4/8 2.4, Hard 0/8), s290_292.test.mts 7 of 7, w6l1_play.py 29 of 29 at both sizes; Titan Forge 28, Charger Ridge 24, s287_skyport 13 at both sizes, s287.test 10. Word checks 0 flags; new clips bot, crash, blow (S-293). S-294 looks written for AI Studio (drone-less picture, code drones). Docs: STUDIO-PROMPTS (S-290 to S-294, Words batch status sent), STUDIO-TESTS Test 134, DESIGN 27, W6-L1-ORDERS scout section, BRIEF-W6-L1 World batch, AI-STUDIO decisions, CHECKLIST, STATUS. Next: Mr. Scott syncs the Words batch; then the World batch.

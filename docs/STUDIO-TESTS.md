@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 135: S-286 to S-289 synced (Studio 0d272ff, December 18)
+
+Mr. Scott synced the Words batch. The Studio on GitHub is now 0d272ff (three commits after fe5bebc: S-287 code, the audio assets, the tap choice clips). Lint and build pass.
+
+- **S-286:** passes. BUILD.md has the new 0.14 / 0.2 line and the three S-287 decisions. Nothing else in BUILD.md moved.
+- **S-287:** the Studio code equals studio-code/S-287 exactly (all 10 files, 40 edits, `apply_edits_check.py`). `s287.test.mts` with clips: 10 of 11 (the one miss is problem 1). Browser `s287_skyport.py` 13 of 13 at 1366 x 768 and at 1093 x 614 (World 6 tab, two locks, rule card with split mark, Forge tiles). `w5l5_play.py` 28 of 28, so Titan Forge is untouched.
+- **S-288 and S-289:** the words manifest grew by 316 (164 word, rune and syllable clips plus 152 tap choices) and the UI manifest by 2 (rule.compound.v1, rule.vccv.v1). 0 older clips moved or gone; the old audio bytes are identical at the start of both sprite files. Every key in docs/drafts/w6l1-word-ipa.json and w6l1-choice-ipa.json is in the manifest. `npm run check:audio`: all 316 new clips show only "extra key not in docs/word-ipa.json"; the 199 other failures are older clips (end-not-quiet on old words, as before).
+- **Done:** both drafts merged into [docs/word-ipa.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/word-ipa.json) (3,271 spellings), which quiets the "extra key" notes. [Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt: 316 clips under Changed only, Skyport Docks level section added, battle order and Rift Scan sections kept. [Learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) rebuilt (Studio 0d272ff, adds the compound and VC/CV cards); its page test passes (ALL PASS).
+- **Not tested:** audio (no one has heard the 316 clips yet), the real mic, the speech worker, a Chromebook. The console shows only the speech worker and Google Fonts requests that this computer cannot reach, and one missing /api/speech/health (as before).
+- **How sure:** sure about the code match, manifests and audio bytes. Not sure how the clips sound; that is the listening page.
+
+**Problems:**
+1. Rank 2 (sure, known from Test 134): S-287 gives contact the choice "cintact", but S-289 recorded "cantact". The unit test's clip check fails on exactly that one word. In the game the first choice for contact plays in the device voice and the cantact clip never plays. Fix: one line in [S-290](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), ready. It must run before anyone plays the word.
+2. Watch (carried from Test 134): the rifts sit at the very edge of the painting; the Drone Bay is not in the best plan; Rule 3 on the Golem is 11.5 under (limit 15).
+
+---
+
 ## Test 134: the Words batch is not on GitHub yet; World batch prewritten (Studio fe5bebc, December 18)
 
 Mr. Scott said he ran S-286 to S-289 and synced. The Studio repo on GitHub still ends at fe5bebc (the S-284 and S-285 sync), checked three ways (git ls-remote, a fresh fetch, the only branch is main). None of S-286 to S-289 is there, so there was nothing new to test and the listening page cannot be rebuilt yet (its new clips are in S-288 and S-289).
