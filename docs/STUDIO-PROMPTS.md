@@ -6,15 +6,53 @@ Newest at the top.
 
 ## W6-L1 Skyport Docks: the three batches (stage 2, Dec 18)
 
-1. **Words:** S-286 (one line of text, left from Test 133), S-287, S-288, S-289. S-288 and S-289 each say "Sync now". Mr. Scott ran them Dec 18; the sync has not reached GitHub yet (Test 134). Then tell Claude, so the listening page can be rebuilt.
-2. **World:** S-290 (Drone Bay, Sky Glider, Hover Bot), S-291 (map, ground, waves, health), S-292 (battle orders and scout reports), S-293 (three clips, Sync now), S-294 (looks, Sync now). Run them only after the Words batch is on GitHub.
-3. **Fixes and balance:** no prompts yet. Claude's test of the built level (stage 6) writes them.
+1. **Words:** S-286 (one line of text, left from Test 133), S-287, S-288, S-289. S-288 and S-289 each say "Sync now". Built and synced Dec 18 (Test 135).
+2. **World:** S-290 (Drone Bay, Sky Glider, Hover Bot), S-291 (map, ground, waves, health), S-292 (battle orders and scout reports), S-293 (three clips, Sync now), S-294 (looks, Sync now). Built and synced Dec 18 (Test 136).
+3. **Fixes and balance:** S-295 (re-record jorth, from Mr. Scott's listening list; Sync now). Test 136 found nothing else to fix.
+
+---
+
+## S-295: Re-record jorth (Fixes batch)
+
+Status: ready
+Prewritten code: none needed (audio only)
+Goes with: Mr. Scott's listening list, Dec 18 ("jorth sounds like jort"). Sync now.
+
+Why: the jorth clip ends in a short sharp t sound. Claude measured the ending: a loud burst of about 60 ms, where the clips for north and jurth end in a long soft hiss. The word is a Cinder Gate rune choice for jarth, so students hear it as a wrong answer that sounds like "jort".
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-295: re-record 1 clip in public/assets/audio/words/sprite.mp3. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section, the "jorth" entry only), docs/SESSION-LOG.md.
+Leave alone: everything in src/, scripts/, all other word and sound clips, the "es" Spanish audio, UI sounds and rule clips, word lists and levels.
+
+Record in Leda's voice, American English, from a new take.
+1. "jorth" /dʒɔɹθ/. A made-up word. j as in "jam", then the or of "north", then th as in "north" and "forth": the tongue tip between the teeth, soft breathy air, about 0.15 seconds long. Rhymes with "north" and "forth". One syllable. It must end in soft air and have no t sound. It must not sound like "jort", "jot", "jaw" or "jorf".
+
+If the voice keeps the t with the plain spelling, give it a hint spelling for the take (for example "jorrth" or "jawrth") and keep the clip's key name exactly "jorth".
+
+Clean it the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Append the new take to the end of the sprite and point the "jorth" manifest entry at it; do not move any other clip.
+
+Before packing, listen back to the new take (or have the model write down what it hears). If the end sounds like t, record it again. In your reply, say how you checked it.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-295: re-recorded jorth from Mr. Scott's listening list" with the check:audio output.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now.
+3. After Claude rebuilds the listening page: Changed only shows jorth, and it ends in soft air like "north".
+
+CLAUDE TESTS AFTER:
+Only the jorth manifest entry moves; its ending is a quiet hiss of at least 80 ms with no loud burst after the vowel (compare north and jurth); check:audio does not report it; listening page rebuilt with jorth under Changed only.
 
 ---
 
 ## S-290: Drone Bay, Sky Glider and Hover Bot
 
-Status: ready
+Status: built, tested (Test 136, Dec 18, Studio e88f2d6)
 Prewritten code: yes (studio-code/S-290)
 Goes with: W6-L1 stage 5 (Build B, World). Run after the Words batch (S-286 to S-289) is synced.
 
@@ -49,7 +87,7 @@ Studio equals studio-code/S-290 (apply_edits_check); s290_292.test.mts after S-2
 
 ## S-291: Skyport Docks map, waves and health
 
-Status: ready
+Status: built, tested (Test 136, Dec 18, Studio e88f2d6)
 Prewritten code: yes (studio-code/S-291)
 Goes with: W6-L1 stage 5. Run after S-290.
 
@@ -84,7 +122,7 @@ Studio equals studio-code/S-291; Lab on the built level (plan A 8 of 8 on Expert
 
 ## S-292: Skyport Docks battle orders and scout reports
 
-Status: ready
+Status: built, tested (Test 136, Dec 18, Studio e88f2d6)
 Prewritten code: yes (studio-code/S-292)
 Goes with: W6-L1 stage 5; CHECKLIST "Scout report questions all ask the same thing". Run after S-291.
 
@@ -118,7 +156,7 @@ Studio equals studio-code/S-292; s290_292.test.mts 7 of 7; w6l1_play.py at both 
 
 ## S-293: Three new clips: bot, crash, blow
 
-Status: ready
+Status: built, tested (Test 136, Dec 18, Studio e88f2d6)
 Prewritten code: no (audio only)
 Goes with: W6-L1 stage 5. Run after S-292. Sync now.
 
@@ -149,7 +187,7 @@ Manifest has bot, crash and blow, no older clip moved; orderwords check for w6-l
 
 ## S-294: Skyport Docks looks
 
-Status: ready
+Status: built, tested (Test 136, Dec 18, Studio e88f2d6)
 Prewritten code: no
 Goes with: W6-L1 stage 5. Run after S-293. Sync now.
 

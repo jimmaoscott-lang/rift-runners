@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 18, 2026 (Sonnet): Test 136, S-290 to S-294 pass; S-295 re-records jorth
+
+Studio e88f2d6, read only. Chained S-290 to S-292 edits equal the Studio at 8729c32 in all 12 files; unit 7 of 7; browser 29 of 29 at both sizes; Titan Forge 28, Charger Ridge 24, S-287 13. S-294 look check: 2 drones per bay at most, calm motion fine. Listening page rebuilt with the extras kept (build.py, ONLY_NEW_SINCE the 0d272ff manifest): contact cantact, new Skyport orders section, 3 changed clips. IPA for bot, crash, blow added to docs/word-ipa.json. Mr. Scott's list: jorth ends in a t burst (measured). S-295 written. Next: he runs S-295 and syncs, then plays Skyport Docks on Normal and Expert.
+
+---
+
 ## Dec 18, 2026 (Sonnet): Test 135, S-286 to S-289 pass; listening and learning card pages rebuilt
 
 Studio 0d272ff, read only. S-287 code equals studio-code/S-287 exactly; unit 10 of 11 (the miss is the known cintact versus cantact choice, fixed by S-290); browser 13 of 13 at both sizes; Titan Forge 28 of 28. Manifests: 316 new word clips and 2 rule lines, none of the older clips moved. check:audio shows only "extra key" on the new clips. W6-L1 IPA drafts merged into docs/word-ipa.json. Listening page rebuilt with ONLY_NEW_SINCE (316 under Changed only, plus a Skyport Docks section) and the learning card page rebuilt. Next: Mr. Scott listens, then runs S-290 to S-294.

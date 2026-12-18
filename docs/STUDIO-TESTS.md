@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 136: S-290 to S-294 synced (Studio e88f2d6, December 18)
+
+Mr. Scott ran S-290 to S-294 and synced; his listening list had one item (jorth). The Studio is e88f2d6 (two commits after 0d272ff). Lint and build pass.
+
+- **S-290 to S-292:** the Studio files equal the prewritten code exactly (12 files, S-290 then S-291 then S-292 applied in order to 0d272ff, compared with 8729c32). `s290_292.test.mts` 7 of 7 (contact now has cantact). Browser `w6l1_play.py` 29 of 29 at 1366 x 768 and 1093 x 614. Older levels: Titan Forge 28 of 28, Charger Ridge 24 of 24, `s287_skyport.py` 13 of 13, all at both sizes.
+- **S-293:** bot, crash and blow are in the manifest; 0 older clips moved; the Spanish audio is unchanged. check:audio shows only "extra key" on the three (their IPA is now in [docs/word-ipa.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/word-ipa.json)). The orders check for w6-l1: 48 orders, 180 words, none without a clip.
+- **S-294:** only CanvasBattleEngine.ts, sprites.ts and one new picture changed (the Obsidian Knight sheen moved, not removed). Two Drone Bays fire at 4 Sky Gliders and 3 Hover Bots: never more than 2 drones per bay, drones go out and return, same at both sizes and with Reduced Motion, console clean. The Hover Bot glows and the Glider looks right in the screenshot.
+- **Listening page** rebuilt ([page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html)): contact now lists cantact, a Skyport Docks battle order words section added, Changed only shows bot, crash, blow. The learning card page did not change (no new rule cards).
+- **Not tested:** audio, the real mic, the speech worker, a Chromebook, the Lab (the Studio code equals the tested code, so the stage 2 numbers stand), how the drones feel in a real wave.
+- **How sure:** sure about the code match, clips and drone count. Not sure how the drone look feels to a student.
+
+**Problems:**
+1. Rank 2 (sure): "jorth" sounds like "jort" (Mr. Scott's list). The clip ends in a loud burst of about 60 ms; north and jurth end in a long soft hiss. It is a Cinder Gate rune choice. Fix: [S-295](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), ready.
+2. Watch: jarth and plarth end with very little hiss, but he did not flag them.
+3. Watch (carried): the edge rifts, the Drone Bay missing from the best plan, Golem rule 3 at 11.5 under.
+
+---
+
 ## Test 135: S-286 to S-289 synced (Studio 0d272ff, December 18)
 
 Mr. Scott synced the Words batch. The Studio on GitHub is now 0d272ff (three commits after fe5bebc: S-287 code, the audio assets, the tap choice clips). Lint and build pass.
