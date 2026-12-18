@@ -1,0 +1,37 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit fe5bebc with S-287 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 302; inside: export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    esDoes: 'Un señor enorme de piedra y ceniza. Si lo hieres, golpea el suelo. Salen las llamas y el golpe congela lo que está cerca.',
+    esBeats: 'Su piel es dura y el fuego no le hace mucho daño. Nadie puede sujetarlo.',
+  },
+  // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+  // New Spanish lines for the Spanish teacher review.
+  magmaslug: {
+----- REPLACE it with this exact text -----
+    esDoes: 'Un señor enorme de piedra y ceniza. Si lo hieres, golpea el suelo. Salen las llamas y el golpe congela lo que está cerca.',
+    esBeats: 'Su piel es dura y el fuego no le hace mucho daño. Nadie puede sujetarlo.',
+  },
+  // S-290 (Claude, W6-L1 brief). World 6 cards have no audio either. New Spanish lines for the Spanish teacher review.
+  skyglider: {
+    id: 'skyglider',
+    does: 'A wing that can glide fast in the air. It is quick and thin. It will dive at the airport.',
+    beats: 'A trap will not stop it.',
+    esDoes: 'Un ala que planea rápido por el aire. Es veloz y delgada. Se lanza en picada hacia el aeropuerto.',
+    esBeats: 'Una trampa no la detiene.',
+  },
+  hoverbot: {
+    id: 'hoverbot',
+    does: 'A bot with a hard shell. With the shell on, a hit will do less harm.',
+    beats: 'A zap or a big blast will pass the shell.',
+    esDoes: 'Un robot con un caparazón duro. Con el caparazón puesto, un golpe hace menos daño.',
+    esBeats: 'Una descarga o una gran explosión atraviesa el caparazón.',
+  },
+  // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+  // New Spanish lines for the Spanish teacher review.
+  magmaslug: {
+----- END EDIT -----

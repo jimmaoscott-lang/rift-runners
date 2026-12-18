@@ -1,0 +1,84 @@
+EDITS FOR src/components/ScoutReportCard.tsx  (3 edits)
+Written and tested by Claude on Studio commit fe5bebc with S-287, S-290 and S-291 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 64; inside: export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const closeTimerRef = useRef<number | null>(null);
+
+  const tokens = useMemo(() => scoutTokens(report.text), [report.text]);
+  const choices = useMemo(() => scoutChoices(report), [report]);
+
+  useEffect(() => {
+----- REPLACE it with this exact text -----
+  const closeTimerRef = useRef<number | null>(null);
+
+  const tokens = useMemo(() => scoutTokens(report.text), [report.text]);
+  // S-292: a report may carry its own question (World 6 on). Every word of it can be tapped to hear it.
+  const questionText = report.question ?? SCOUT_QUESTION;
+  const questionTokens = useMemo(() => scoutTokens(questionText), [questionText]);
+  const choices = useMemo(() => scoutChoices(report), [report]);
+
+  useEffect(() => {
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 319; inside: export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      {step === 'question' && (
+        <div className="mt-3 flex flex-1 flex-col gap-2.5">
+          <div className="rounded-xl border border-teal-400/40 bg-[#122234] px-3 py-2 text-sm font-semibold text-teal-100 leading-snug shrink-0">
+            <div className="font-reading">{SCOUT_QUESTION}</div>
+            {spanishCaptions && (
+              <div className="mt-0.5 font-reading text-xs font-medium text-cyan-200/90">
+                ¿Qué va a venir primero?
+              </div>
+            )}
+          </div>
+----- REPLACE it with this exact text -----
+      {step === 'question' && (
+        <div className="mt-3 flex flex-1 flex-col gap-2.5">
+          <div className="rounded-xl border border-teal-400/40 bg-[#122234] px-3 py-2 text-sm font-semibold text-teal-100 leading-snug shrink-0">
+            <div className="font-reading" data-testid="scout-report-question">
+              {questionTokens.map((tok, idx) =>
+                tok.word === null ? (
+                  <span key={idx}>{tok.text}</span>
+                ) : (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => handleTapWord(tok.word!, null)}
+                    className="inline rounded-md px-0.5 transition-colors cursor-pointer hover:bg-teal-400/20 hover:text-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                  >
+                    {tok.text}
+                  </button>
+                )
+              )}
+            </div>
+            {spanishCaptions && (
+              <div className="mt-0.5 font-reading text-xs font-medium text-cyan-200/90">
+                {report.questionEs ?? '¿Qué va a venir primero?'}
+              </div>
+            )}
+          </div>
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 399; inside: export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                </div>
+                {outcome.kind === 'miss' && (
+                  <div className="mt-0.5 font-reading text-xs font-semibold text-amber-100/90">
+                    First up: <span className="underline">{report.answer}</span>
+                  </div>
+                )}
+              </div>
+----- REPLACE it with this exact text -----
+                </div>
+                {outcome.kind === 'miss' && (
+                  <div className="mt-0.5 font-reading text-xs font-semibold text-amber-100/90">
+                    {report.question ? 'Answer' : 'First up'}: <span className="underline">{report.answer}</span>
+                  </div>
+                )}
+              </div>
+----- END EDIT -----

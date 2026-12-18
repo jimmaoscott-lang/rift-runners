@@ -13,6 +13,7 @@ Written December 17, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 | Waves and balance | Re-run at stage 2 with the new Shock Trap: health unchanged, full trap power, new plan A (see "Stage 2"). |
 | Reading text | 48 orders, 6 scout reports with a sequence question, Intel and tower card text: 0 flags. 3 new clip words outside the pool (bot, crash, blow). |
 | The big new code | **Syllable tiles: prewritten and tested (S-287, Dec 18).** Clips in S-288 and S-289. |
+| World batch | **Prewritten and tested (S-290 to S-292, Dec 18);** S-293 (clips) and S-294 (looks) are AI Studio's. See "World batch" at the end. |
 
 ## 1. Map: floating docks in open sky
 
@@ -265,3 +266,15 @@ Studio fe5bebc, read only. Tools and raw results: `tools/power-plan/step9w6l1/re
 **Moved to the World batch (next session):** battle orders and scout reports, with their three new clips (bot, crash, blow), join the map, Drone Bay, Sky Glider, Hover Bot, waves, health and Intel. Numbers for it: health 0.12 / 0.20 / 0.24 / 0.22, no trap power, plan A `smart/A_s2.json`, plan B `smart/B_traced.json`, map `map_traced.json`, waves `waves_traced.json`, build ground in `tools/placement/w6l1/buildGround_w6l1.ts`.
 
 **Tests on the scratch copy:** lint and build pass; `s287.test.mts` 10 of 10; browser `s287_skyport.py` 13 of 13 at 1366 x 768 and 1093 x 614 (six world tabs wrap to two rows; no sideways scroll); Titan Forge play test 28 of 28. Not tested: audio, the real mic, the speech worker.
+
+## World batch: prewrite (Dec 18, Claude, Opus; Test 134)
+
+The Words batch (S-286 to S-289) was not on GitHub yet (Studio still fe5bebc), so the World batch was written on a scratch copy of fe5bebc with S-287 applied. Code: [studio-code/S-290](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-290/README.md), [S-291](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-291/README.md), [S-292](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-292/README.md). Prompts S-290 to S-294.
+
+- **S-290:** Drone Bay (behavior archer with two targets, zap damage, planned numbers), Sky Glider, Hover Bot (shielded ground creature), Intel and Spanish, pictures, Test Plans lists. The drone's shot carries `look: 'drone'` for S-294. Fix: contact's choice cintact becomes cantact, the clip S-289 recorded.
+- **S-291:** map, no-build open sky (seven shapes) and lighthouse, three bridges, tower ground, waves and Easy list, health 0.12 / 0.20 / 0.24 / 0.22, 700 crystals, towers (Titan Forge's plus the Drone Bay), locked specialty Drone Swarm only. Written by `tools/studio-tests/w6l1/s291_patch.py` from the Lab files; `tools/power-plan/step9w6l1/dumplevel.mts` finds no field that differs from the Lab's level.
+- **S-292:** 48 orders; six scout reports, each with its own question (DESIGN.md section 27; [docs/W6-L1-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L1-ORDERS.md)). The card shows the report's question as tappable words, the Spanish line from the report, and "Answer:" on a miss.
+- **S-293:** clips bot, crash, blow. **S-294:** looks (a drone-less Drone Bay picture for the map, two code-drawn drones that fly out and back, the Hover Bot's float and shimmer, the Glider's tilt).
+- **Lab on the built level (`plan.mts` with `BUILT=1`):** plan A Expert 8 / 8 (95% reader, Anchor 19.4), Hard 8 / 8, Normal 8 / 8; plan B Easy 8 / 8, Normal 4 / 8 (Anchor 2.4), Hard 0 / 8.
+- **Tests:** lint, build, chain of edit files identical, `s290_292.test.mts` 7 of 7, `w6l1_play.py` 29 of 29 at both sizes, older levels unchanged (Titan Forge 28, Charger Ridge 24, S-287 13 at both sizes, `s287.test.mts` 10).
+- **For stage 6:** rifts sit just off screen at the painting's edges (like Obsidian Hall); the Drone Bay is not in plan A; Golem rule 3 at 11.5 under.

@@ -6,7 +6,8 @@ import * as fs from 'fs';
 import { apply } from './setup.mts';
 const root = process.env.ROOT || '/home/claude/tests/scratch';
 const [planPath, diff, hs, waves] = process.argv.slice(2);
-await apply(root, waves || './waves_v2.json');
+// BUILT=1 (Dec 18, World batch): fight the level as the game file has it, with no setup.
+if (!process.env.BUILT) await apply(root, waves || './waves_v2.json');
 const S: any = await import(`${root}/src/balance/sim.ts`);
 const BT: any = await import(`${root}/src/balance/labTypes.ts`);
 const TP: any = await import(`${root}/src/balance/testPlans.ts`);

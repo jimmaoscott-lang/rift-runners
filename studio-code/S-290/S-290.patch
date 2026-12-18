@@ -1,0 +1,323 @@
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index e96b621..082f892 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -194,7 +194,7 @@ export function reachRatio(r: number | undefined): number {
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+ // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh), the Rocket Launcher the ninth (S-248), the Prism Tower the tenth (S-255).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone'
+ );
+ 
+ /**
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index 2091c31..898763a 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -78,13 +78,14 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   rocket: 'b',
+   prism: 'b',
+   plasma: 'b',
++  drone: 'b',
+   shocktrap: 'a',
+ };
+ 
+ // S-163: the Harpoon Gun joins both lists.
+-const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon', 'prism', 'plasma'];
++const AIR: readonly DefenderType[] = ['archer', 'ember', 'tesla', 'rail', 'flak', 'harpoon', 'prism', 'plasma', 'drone'];
+ // S-169: the Laser Turret joins the damage list. S-183: the Tide Mortar too.
+-const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'archer'];
++const DMG: readonly DefenderType[] = ['rail', 'tesla', 'ember', 'flame', 'acid', 'flak', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'archer'];
+ 
+ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   wisp: [],
+@@ -133,6 +134,9 @@ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   // S-279: the Fire Elemental's card says frost; the boss card names no tower.
+   fireelemental: ['cryo', 'frost'],
+   ashtitan: [],
++  // S-290: the Glider's card says a trap will not stop it; the Bot's card says a zap or a big blast passes its shell.
++  skyglider: [],
++  hoverbot: ['drone', 'tesla', 'plasma'],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index d4bfe33..2658831 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -1082,7 +1082,7 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index d3d7451..bef4818 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1696,6 +1696,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-290 (Claude). New lines for the Spanish teacher review.
++  drone: {
++    nameEs: 'Bahía de Drones',
++    descEs: 'Puede enviar un dron muy lejos, más allá del borde del muelle. El dron da una descarga a una bestia en la tierra o en el aire.',
++    spec: {
++      a: {
++        nameEs: 'Enjambre de Drones',
++        descEs: 'Un enjambre de drones que ayudan.',
++      },
++      b: {
++        nameEs: 'Drones Cazadores',
++        descEs: 'Un dron grande. Puede golpear fuerte.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index bece83e..ae27063 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -302,6 +302,21 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esDoes: 'Un señor enorme de piedra y ceniza. Si lo hieres, golpea el suelo. Salen las llamas y el golpe congela lo que está cerca.',
+     esBeats: 'Su piel es dura y el fuego no le hace mucho daño. Nadie puede sujetarlo.',
+   },
++  // S-290 (Claude, W6-L1 brief). World 6 cards have no audio either. New Spanish lines for the Spanish teacher review.
++  skyglider: {
++    id: 'skyglider',
++    does: 'A wing that can glide fast in the air. It is quick and thin. It will dive at the airport.',
++    beats: 'A trap will not stop it.',
++    esDoes: 'Un ala que planea rápido por el aire. Es veloz y delgada. Se lanza en picada hacia el aeropuerto.',
++    esBeats: 'Una trampa no la detiene.',
++  },
++  hoverbot: {
++    id: 'hoverbot',
++    does: 'A bot with a hard shell. With the shell on, a hit will do less harm.',
++    beats: 'A zap or a big blast will pass the shell.',
++    esDoes: 'Un robot con un caparazón duro. Con el caparazón puesto, un golpe hace menos daño.',
++    esBeats: 'Una descarga o una gran explosión atraviesa el caparazón.',
++  },
+   // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+   // New Spanish lines for the Spanish teacher review.
+   magmaslug: {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index b89021c..895d766 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -138,7 +138,8 @@ export type DefenderType =
+   | 'rocket'
+   | 'prism'
+   | 'shocktrap'
+-  | 'plasma';
++  | 'plasma'
++  | 'drone';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -214,7 +215,9 @@ export type CreatureType =
+   | 'rockcharger'
+   | 'emberhound'
+   | 'ashtitan'
+-  | 'fireelemental';
++  | 'fireelemental'
++  | 'skyglider'
++  | 'hoverbot';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -2049,6 +2052,42 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-290: Drone Bay (World 6 Level 1). Two drones fly out, each zaps one creature, ground or air, and flies back.
++  // Zap damage (W6-L1 brief, Claude): a Hover Bot's shell does not halve it. It fires like the Archer Tower with two
++  // targets (multi). The planned numbers (Power Plan, locked Dec 9). Drone Swarm opens in World 7. Do not change
++  // without Claude.
++  drone: {
++    id: 'drone',
++    name: 'Drone Bay',
++    shortName: 'Drone',
++    desc: 'It can send a drone a long way, out past the edge of the dock. The drone will zap a beast on the land or in the air.',
++    kind: 'tower',
++    cost: 170,
++    up: [115, 170],
++    behavior: 'archer',
++    damageType: 'electric',
++    levels: [
++      { dmg: 10.9, range: 14.0, rate: 1.2, multi: 2 },
++      { dmg: 15.6, range: 14.0, rate: 1.2, multi: 2 },
++      { dmg: 21.7, range: 14.0, rate: 1.2, multi: 2 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Drone Swarm',
++        desc: 'A swarm of drone help.',
++        cost: 240,
++        stats: { dmg: 20.5, range: 15.0, rate: 1.25, multi: 4 },
++      },
++      b: {
++        id: 'b',
++        name: 'Hunter Drones',
++        desc: 'One big drone. It can hit hard.',
++        cost: 240,
++        stats: { dmg: 42.2, range: 15.0, rate: 1.1, multi: 1 },
++      },
++    },
++  },
+ };
+ 
+ // S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+@@ -2181,6 +2220,7 @@ export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+   rocket: 'World 6',
+   prism: 'World 6',
+   plasma: 'World 6',
++  drone: 'World 7',
+ };
+ 
+ export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+@@ -2213,6 +2253,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'prism',
+   'shocktrap',
+   'plasma',
++  'drone',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -2798,6 +2839,31 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     fireResist: 0.5,
+     noHold: true,
+   },
++  // S-290: World 6 Level 1 creatures, the planned numbers (Power Plan, locked Dec 9). The Sky Glider flies fast. The
++  // Hover Bot floats just above the road (a ground creature: traps and ground towers hit it) and has a shell that
++  // halves every hit except zaps, beams of light and blasts (the S-255 shield rule). Do not change without Claude.
++  skyglider: {
++    id: 'skyglider',
++    name: 'Sky Glider',
++    hp: 160,
++    speed: 2.2,
++    anchor: 2,
++    shards: 4,
++    hit: 18,
++    size: 1.0,
++    flying: true,
++  },
++  hoverbot: {
++    id: 'hoverbot',
++    name: 'Hover Bot',
++    hp: 300,
++    speed: 1.3,
++    anchor: 3,
++    shards: 7,
++    hit: 18,
++    size: 1.2,
++    shielded: true,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+@@ -10732,7 +10798,7 @@ export const W6_L1_REAL_WORDS: WordEntry[] = [
+   { w: 'attack', kind: 'real', pattern: 'vccv', tiles: ['at', 'tack'], targetTileIdx: 1, options: ['attock', 'aptack'], es: 'ataque o atacar' },
+   { w: 'forget', kind: 'real', pattern: 'vccv', tiles: ['for', 'get'], targetTileIdx: 1, options: ['forgat', 'forbet'], es: 'olvidar' },
+   { w: 'normal', kind: 'real', pattern: 'vccv', tiles: ['nor', 'mal'], targetTileIdx: 1, options: ['narmal', 'norpal'], es: 'normal', cognate: true },
+-  { w: 'contact', kind: 'real', pattern: 'vccv', tiles: ['con', 'tact'], targetTileIdx: 1, options: ['cintact', 'condact'], es: 'contacto', cognate: true },
++  { w: 'contact', kind: 'real', pattern: 'vccv', tiles: ['con', 'tact'], targetTileIdx: 1, options: ['cantact', 'condact'], es: 'contacto', cognate: true },
+   { w: 'insect', kind: 'real', pattern: 'vccv', tiles: ['in', 'sect'], targetTileIdx: 1, options: ['ansect', 'inpect'], es: 'insecto', cognate: true },
+   { w: 'sister', kind: 'real', pattern: 'vccv', tiles: ['sis', 'ter'], targetTileIdx: 1, options: ['sester', 'sipter'], es: 'hermana' },
+   { w: 'impact', kind: 'real', pattern: 'vccv', tiles: ['im', 'pact'], targetTileIdx: 1, options: ['ampact', 'imtact'], es: 'impacto', cognate: true },
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 56ed31c..e4f7a7e 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -296,6 +296,7 @@ interface ProjectileRuntime {
+     | 'archer_l3'
+     | 'archer_a'
+     | 'archer_b'
++    | 'drone'
+     | 'lens_l2'
+     | 'lens_l3'
+     | 'lens_a'
+@@ -3770,7 +3771,8 @@ export class BattleEngine {
+ 
+       const st = this.getDefenderStats(def);
+ 
+-      if (def.type === 'archer' || def.type === 'lens') {
++      // S-290: the Drone Bay fires like the Archer Tower (two targets), with zap damage and its own shot look.
++      if (def.type === 'archer' || def.type === 'lens' || def.type === 'drone') {
+         def.cd -= dt * rateBoost;
+         if (def.cd <= 0) {
+           const rangePx = (st.range || 6.8) * this.RANGE_UNIT_PX;
+@@ -3793,7 +3795,9 @@ export class BattleEngine {
+             def.facingLeft = targets[0].x < def.pad.x;
+             const calm = this.isCalmMotion();
+             const isLens = def.type === 'lens';
+-            const shotLook: ProjectileRuntime['look'] = isLens
++            const shotLook: ProjectileRuntime['look'] = def.type === 'drone'
++              ? 'drone'
++              : isLens
+               ? def.spec === 'a'
+                 ? 'lens_a'
+                 : def.spec === 'b'
+@@ -6724,9 +6728,10 @@ export class BattleEngine {
+         } else {
+           if (p.target.alive) {
+             this.damageCreature(p.target, p.dmg, {
+-              damageType: 'arrow',
+-              // S-211: the Sentinel Lens shoots the same arrow; book its kills to the Lens.
+-              source: p.sourceDef?.type === 'lens' ? 'lens' : 'archer',
++              // S-290: a drone's shot is a zap (it passes a Hover Bot's shell). The Balance Lab does the same.
++              damageType: p.sourceDef?.type === 'drone' ? 'electric' : 'arrow',
++              // S-211: the Sentinel Lens shoots the same arrow; book its kills to the Lens. S-290: and the Drone Bay's.
++              source: p.sourceDef?.type === 'lens' ? 'lens' : p.sourceDef?.type === 'drone' ? 'drone' : 'archer',
+               sourceDef: p.sourceDef,
+             });
+           }
+@@ -7523,7 +7528,7 @@ export class BattleEngine {
+             ? 106
+             : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+             ? 104
+-            : this.buildSel === 'tesla' || this.buildSel === 'prism'
++            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'drone'
+             ? 108
+             : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'plasma'
+             ? 104
+@@ -8469,7 +8474,7 @@ export class BattleEngine {
+         ? 106
+         : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+         ? 104
+-        : def.type === 'tesla' || def.type === 'prism'
++        : def.type === 'tesla' || def.type === 'prism' || def.type === 'drone'
+         ? 108
+         : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo' || def.type === 'rocket' || def.type === 'plasma'
+         ? 104
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 512b679..ce47135 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -25,6 +25,9 @@ export type SpriteKey =
+   | 'prism'
+   | 'shocktrap'
+   | 'plasma'
++  | 'drone'
++  | 'skyglider'
++  | 'hoverbot'
+   | 'ashtitan'
+   | 'fireelemental'
+   | 'thornback'
+@@ -143,6 +146,9 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   rocket: '/src/assets/images/sprite_rocket_launcher_1797364207663.jpg',
+   prism: '/src/assets/images/sprite_prism_tower_1797435515243.jpg',
+   plasma: '/src/assets/images/sprite_plasma_cannon_1797526724037.jpg', // S-279
++  drone: '/src/assets/images/sprite_drone_bay_1797556112105.jpg', // S-290
++  skyglider: '/src/assets/images/sprite_sky_glider_1797556244181.jpg',
++  hoverbot: '/src/assets/images/sprite_hover_bot_1797556363695.jpg',
+   ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+   fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+   shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',

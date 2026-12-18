@@ -1,0 +1,126 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (6 edits)
+Written and tested by Claude on Studio commit fe5bebc with S-287 applied. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 296; inside: interface ProjectileRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    | 'archer_l3'
+    | 'archer_a'
+    | 'archer_b'
+    | 'lens_l2'
+    | 'lens_l3'
+    | 'lens_a'
+----- REPLACE it with this exact text -----
+    | 'archer_l3'
+    | 'archer_a'
+    | 'archer_b'
+    | 'drone'
+    | 'lens_l2'
+    | 'lens_l3'
+    | 'lens_a'
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 3770; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+      const st = this.getDefenderStats(def);
+
+      if (def.type === 'archer' || def.type === 'lens') {
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 6.8) * this.RANGE_UNIT_PX;
+----- REPLACE it with this exact text -----
+
+      const st = this.getDefenderStats(def);
+
+      // S-290: the Drone Bay fires like the Archer Tower (two targets), with zap damage and its own shot look.
+      if (def.type === 'archer' || def.type === 'lens' || def.type === 'drone') {
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 6.8) * this.RANGE_UNIT_PX;
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 3793; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            def.facingLeft = targets[0].x < def.pad.x;
+            const calm = this.isCalmMotion();
+            const isLens = def.type === 'lens';
+            const shotLook: ProjectileRuntime['look'] = isLens
+              ? def.spec === 'a'
+                ? 'lens_a'
+                : def.spec === 'b'
+----- REPLACE it with this exact text -----
+            def.facingLeft = targets[0].x < def.pad.x;
+            const calm = this.isCalmMotion();
+            const isLens = def.type === 'lens';
+            const shotLook: ProjectileRuntime['look'] = def.type === 'drone'
+              ? 'drone'
+              : isLens
+              ? def.spec === 'a'
+                ? 'lens_a'
+                : def.spec === 'b'
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 6724; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        } else {
+          if (p.target.alive) {
+            this.damageCreature(p.target, p.dmg, {
+              damageType: 'arrow',
+              // S-211: the Sentinel Lens shoots the same arrow; book its kills to the Lens.
+              source: p.sourceDef?.type === 'lens' ? 'lens' : 'archer',
+              sourceDef: p.sourceDef,
+            });
+          }
+----- REPLACE it with this exact text -----
+        } else {
+          if (p.target.alive) {
+            this.damageCreature(p.target, p.dmg, {
+              // S-290: a drone's shot is a zap (it passes a Hover Bot's shell). The Balance Lab does the same.
+              damageType: p.sourceDef?.type === 'drone' ? 'electric' : 'arrow',
+              // S-211: the Sentinel Lens shoots the same arrow; book its kills to the Lens. S-290: and the Drone Bay's.
+              source: p.sourceDef?.type === 'lens' ? 'lens' : p.sourceDef?.type === 'drone' ? 'drone' : 'archer',
+              sourceDef: p.sourceDef,
+            });
+          }
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 7523; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+            ? 104
+            : this.buildSel === 'tesla' || this.buildSel === 'prism'
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'plasma'
+            ? 104
+----- REPLACE it with this exact text -----
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+            ? 104
+            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'drone'
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'plasma'
+            ? 104
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 8469; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+        ? 104
+        : def.type === 'tesla' || def.type === 'prism'
+        ? 108
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo' || def.type === 'rocket' || def.type === 'plasma'
+        ? 104
+----- REPLACE it with this exact text -----
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+        ? 104
+        : def.type === 'tesla' || def.type === 'prism' || def.type === 'drone'
+        ? 108
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo' || def.type === 'rocket' || def.type === 'plasma'
+        ? 104
+----- END EDIT -----

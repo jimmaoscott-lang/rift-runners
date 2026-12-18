@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 134: the Words batch is not on GitHub yet; World batch prewritten (Studio fe5bebc, December 18)
+
+Mr. Scott said he ran S-286 to S-289 and synced. The Studio repo on GitHub still ends at fe5bebc (the S-284 and S-285 sync), checked three ways (git ls-remote, a fresh fetch, the only branch is main). None of S-286 to S-289 is there, so there was nothing new to test and the listening page cannot be rebuilt yet (its new clips are in S-288 and S-289).
+
+- **What was done instead:** the Skyport Docks World batch, prewritten and tested on a scratch copy of fe5bebc with S-287 applied (S-288 and S-289 are audio only, so the code is the same). Prompts S-290 to S-294 in [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Details in [BRIEF-W6-L1, World batch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L1.md).
+- **Tests on the scratch copy:** lint and build pass. The edit files of S-287, S-290, S-291 and S-292 applied in order to a clean fe5bebc give exactly the tested files. `s290_292.test.mts` 7 of 7; `s287.test.mts` still 10 of 10. Browser `w6l1_play.py` 29 of 29 at 1366 x 768 and at 1093 x 614 (painting, two roads, open sky message, bridges refuse traps and the Golem, plan A's spots legal, two drone shots a volley, zap passes the Hover Bot's shell and a dart does not, Spike Pit hits the Bot and not the Glider, waves equal the Lab file, the Wave 2 scout report with its own question, Battle Order before Wave 3, console clean). Older levels: Titan Forge 28 of 28, Charger Ridge 24 of 24, S-287 browser 13 of 13 at both sizes.
+- **Balance Lab on the built level** (no setup, the game file as it is): no field of the level differs from the Lab's stage 2 level. Plan A: Expert 8 of 8 with a 95% reader (Anchor 19.4), Hard 8 of 8 and Normal 8 of 8 (Anchor 20). Plan B: Easy 8 of 8, Normal 4 of 8 (Anchor 2.4), Hard 0 of 8. Same as stage 2.
+- **Not tested:** audio, a real mic, the speech worker, a Chromebook, the drone look (S-294 is AI Studio's).
+- **How sure:** sure the Studio on GitHub has no new commit. Sure about the code chain and the Lab numbers.
+
+**Problems:**
+1. Rank 2 (sure): the Words batch (S-286 to S-289) is not on GitHub. Until it is, Claude cannot test it, the listening page cannot be rebuilt, and the World batch cannot start (S-290 builds on S-287). Fix: Mr. Scott checks AI Studio's GitHub panel and syncs again (steps in chat).
+2. Rank 2 (sure, found in the prewrite): S-287 gives the word contact the tap choice "cintact", but S-289 recorded "cantact" (the choice the check settled on; c before i says /s/). In the built game the first choice for contact would play in the device voice, and the cantact clip would never play. Every other choice matches its clip (151 of 152). Fix: one line in [S-290](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+3. Watch (stage 6): each rift sits at the very edge of the painting (x 0.03 and 0.97), a little outside what the screen shows at both test sizes, so creatures walk in from the edge. Obsidian Hall (0.04 and 0.96) is the same and played fine. Every tower spot the Lab uses is on screen.
+4. Watch (stage 6): the Drone Bay is not in the best plan (carried from stage 2). Look at how often students and the robot use it on the built level.
+5. Watch: Rule 3 on the Golem, 11.5 under (limit 15), carried from stage 2.
+
+---
+
 ## Test 133: S-283, S-284 and S-285 pass; Charger Ridge and Titan Forge played (Studio fe5bebc, December 18)
 
 Mr. Scott ran S-284 and S-285 and synced (S-283, the boss video, is in the same sync). His play report: "Both levels feel good, Titan is great, the level before is not bad."

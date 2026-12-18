@@ -24,3 +24,7 @@ Used for `docs/BRIEF-W6-L1.md`. Runs on a scratch copy of the Studio (b6c337d), 
 - `legal_spots.mts`: writes `results/s2/legal.json` (134 legal trap points, 64 tower grid spots), used to build the ground-hold walls by hand.
 - **`smart/A_s2.json`**: new plan A, the robot's best Expert 0.22 plan on seed 404 (`results/s2/robot_x022_404.json`): 8 of 8, Anchor 19.4 at a 95% reader.
 - `results/s2/`: `A_*.out`, `B_*.out` (old plans on the new rules), `robot_x022_*.json` and `R*_x*.out` (robot seeds 101 to 404), `A_v_*` (Drone Bay swaps), `walls/` and `gh_full_*.txt`, `gh_half_*.txt` (ground-hold, full and 0.5 trap power), `robot/` (floor at all four difficulties), `r3/`, `r3.txt`, `r3b/`, `r3b.txt` (rule 3, Hard 0.24, seeds 101 and 202, then 303 and 404).
+
+## World batch (Dec 18, 2026, Opus)
+- `plan.mts` takes `BUILT=1`: no setup, fight the level as the game file has it (scratch with S-290 and S-291).
+- `dumplevel.mts` (env `ROOT`, `MODE=lab|built`, `OUT`): writes the level's fields (no words, cutscenes or card text) plus the Drone Bay, Sky Glider and Hover Bot, so the Lab level and the built level can be compared. Dec 18: no field differs.

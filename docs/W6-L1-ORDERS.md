@@ -59,30 +59,33 @@ World 6 is the first world with two-syllable words, so orders may use any compou
 
 ## Scout reports
 
-Same design as World 5 (DESIGN.md 5.3): a card before Waves 3, 5 and 7; reports for Waves 2, 4 and 6 are written too. Each names the types in the next wave in the order they come, gives no tower hint, and is the same on every difficulty (Easy has the same types, smaller flocks). World 6 reports are 2 to 3 sentences, and the question is about **sequence** (World 5 asked what comes first). The texts follow the draft waves (`tools/power-plan/step9w6l1/waves_draft2.json`); stage 2 checks each against the final waves in code.
+Rewritten Dec 18 (World batch, S-292) after Mr. Scott's note that every report asked "What will come first?": each report now carries its own question, and no two in a row ask the same kind (DESIGN.md section 27). The texts follow the final waves (`tools/power-plan/step9w6l1/waves_traced.json`); `tools/studio-tests/w6l1/s290_292.test.mts` checks every answer against the waves in code, on Easy and the main list. With six cards a level in World 6, the report cards show before Waves 2, 4 and 6; the others are written for a later schedule.
 
 <!-- check: w6-l1 -->
-> Wave 2. The wing will glide in first. Then the hound pack and the blaze beast come next. A new bot is at the back.
-> Wave 3. The bot is first in line. Then the wing will glide in, and the hound pack will follow. The shade is last.
-> Wave 4. The rock beast will charge out first. The wing is next, then the bot. The blaze beast is last.
-> Wave 5. The shade will slip out first. Next is the bot, then the hound pack. The wing is last.
-> Wave 6. The blaze beast is first. Then come the wing and the bot. The rock beast and the hound pack are at the back.
-> Wave 7. The wing will glide in first, and the bot will follow it. Then come the shade, the rock beast and the blaze beast. The hound pack is last.
-> What will follow the wing?
+> Wave 2. The wing will glide in to start this wave. The hound pack and the blaze beast will run in next. A new bot will hum in at the end.
+> Wave 3. The bot will lead this wave. Then the wing will glide in, and the hound pack will run in next. The shade will slip in at the end.
+> Wave 4. The rock beast will charge out to start. The wing and then the bot come next. The blaze beast is at the back.
+> Wave 5. The wing will come at the back of this wave. The shade will slip out to start it. Then the bot will lead the hound pack in.
+> Wave 6. The blaze beast will lead this wave. The wing will glide in next, and the bot will follow it. Then the rock beast will charge, and the hound pack will run in at the end.
+> Wave 7. The hound pack will be at the end of this wave. The wing will glide in to start, and the bot will follow it. Then come the shade, the rock beast and the blaze beast.
+> What will come last?
+> What will the shade follow?
+> What will not come in this wave?
 > What will follow the bot?
+> What will the rock beast follow?
 > What will follow the shade?
 <!-- end check -->
 
-| Before wave | Question | Right | Wrong choices |
-|---|---|---|---|
-| 2 | What will follow the wing? | the hound pack | the blaze beast, the bot |
-| 3 | What will follow the bot? | the wing | the hound pack, the shade |
-| 4 | What will follow the wing? | the bot | the blaze beast, the rock beast |
-| 5 | What will follow the shade? | the bot | the hound pack, the wing |
-| 6 | What will follow the bot? | the rock beast | the wing, the hound pack |
-| 7 | What will follow the shade? | the rock beast | the bot, the blaze beast |
+| Before wave | Kind | Question | Right | Wrong choices |
+|---|---|---|---|---|
+| 2 | last | What will come last? | bot | wing, hound |
+| 3 | what X follows | What will the shade follow? | hound | bot, wing |
+| 4 | not in the wave | What will not come in this wave? | shade | wing, bot |
+| 5 | what follows X | What will follow the bot? | hound | shade, wing |
+| 6 | what X follows | What will the rock beast follow? | bot | wing, hound |
+| 7 | what follows X | What will follow the shade? | rock | bot, blaze |
 
-Every choice names a creature in that wave, so the student must track the order, not just spot a name.
+Answer words on the buttons: wing, bot, hound, blaze, shade, rock. 0 flags (`tools/word_plan/check_passages.py`); new clip: bot (S-293).
 
 ## Intel cards and tower card (World 6: no audio, the teacher read-aloud setting still works)
 
