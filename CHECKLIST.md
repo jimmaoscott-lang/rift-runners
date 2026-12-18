@@ -435,10 +435,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W5-L4 stage 5 (Mr. Scott): S-268, S-270, S-271 run and synced
   - [x] W5-L4 stage 6 (Sonnet, Dec 17): Test 125 passed
   - [x] W5-L4 stage 7 (Mr. Scott): run S-272 (Anchor count badge), sync; Test 126 passed (Studio 3540788, Dec 17)
-  - [ ] W5-L4 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic. Expert played Dec 17: too easy, 130% health felt right; Shock Trap did not stop the charge; trap stun looked like ice (Test 127)
+  - [x] W5-L4 stage 8 (Mr. Scott; played again Dec 18 after S-284, "not bad", no problems): play Normal and Expert, 10 words on the mic. Expert played Dec 17: too easy, 130% health felt right; Shock Trap did not stop the charge; trap stun looked like ice (Test 127)
   - [x] W5-L4 fixes (Mr. Scott ran S-273 to S-275; passed Test 128, Dec 17)
   - [x] Trap retune (Opus, Dec 18, Test 132): road traps held Charger Ridge alone (his layout 10 of 10 on Expert, Shock Trap 69% of damage). Prewritten S-284 (hounds leap traps, Shock Trap damage 18%, trap power 0.5 for Spike Pit and Fog on W5-L4 and W5-L5, Expert 0.14 and 0.20) and S-285 (the hop, look only). Ground-hold check added to docs/LEVEL-WORKFLOW.md and passes on both levels
-  - [ ] Mr. Scott: run S-284 and S-285, sync, then play Charger Ridge and Titan Forge on Expert (his play is the final check on 0.14 and 0.20)
+  - [x] Mr. Scott: ran S-283, S-284 and S-285 and synced (Studio fe5bebc); all pass (Test 133, Dec 18); he played both levels and they feel good
+  - [x] W5-L4 and W5-L5 closed (Dec 18, Test 133); golden sets saved on fe5bebc. World 5 complete
+  - [ ] Mr. Scott: run S-286 with the next batch (one old line in the Studio BUILD.md)
+  - [ ] After World 5: remind Mr. Scott to test the learning cards as a batch (rebuild the learning card page first)
   - [ ] Claude after the sync: test S-284 and S-285 (their CLAUDE TESTS AFTER lists)
   - [x] W5-L5 brief (stage 1, Opus, Dec 17): docs/BRIEF-W5-L5.md. Spiral map out of the forge (coverage 1.06), Plasma Cannon as a blast, Fire Elemental, the Ashfall Titan with Eruption, waves, draft health 0.11 / 0.19 / 0.19 / 0.19, smart plan A 8 of 8 on Expert, locks by sound, pool from W5-L1 to L4 (0 flags), 40 orders, scout reports, Seal (0 flags), art list
   - [x] W5-L5 questions answered (Mr. Scott, Dec 17): rift in the middle is fine; the slam also freezes nearby towers for 2 s. Expert draft 0.18 (plan A 8 of 8, Anchor 15.5)
@@ -464,7 +467,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Check the battle orders the same way: can any be answered from one word's place without reading the sentence?
   - [ ] Run every new question, answer and wrong choice through the reading check (0 flags), prewrite the code and data, and apply it to W5-L2 to W5-L5 and the W6-L1 draft (six sequence reports there)
 - [ ] Idea parked (Mr. Scott, Dec 17): a point-target aiming weapon. Claude's note: for the Plasma Cannon, a tap-to-aim override on top of automatic fire keeps the Lab results valid (assume about half the shots land on a better point). Revisit when a later weapon fits, then write the Lab rule first and the prompt after.
-  - [ ] W5-L5 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic
+  - [x] W5-L5 stage 8 (Mr. Scott, Dec 18): played, "Titan is great", no problems
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
 - [x] Test 120: 6th weapon cut off on the bottom bar. S-260 in and tested with S-259 and S-252 (Test 121, Studio 409fc2f, Dec 17)
 - [x] Test 119: Mountain Golem rebuild time and Firestorm burn stay as they are (Mr. Scott, Dec 16). Do not re-flag

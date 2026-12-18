@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 133: S-283, S-284 and S-285 pass; Charger Ridge and Titan Forge played (Studio fe5bebc, December 18)
+
+Mr. Scott ran S-284 and S-285 and synced (S-283, the boss video, is in the same sync). His play report: "Both levels feel good, Titan is great, the level before is not bad."
+
+- **Build:** Studio fe5bebc, read only. Lint and build pass. One commit, 8 files, 4.3 MB (the video).
+- **S-284 (trap retune), passed.** level1.ts, sim.ts and intel.ts equal studio-code/S-284 applied to 006d90b, character for character. The engine file has the four S-284 edits plus the S-285 drawing code and nothing else. Ground-hold check passes on both levels with the Studio's own files: Charger Ridge Expert 0.14, his trap layout 1 of 10 (with Lenses 1 of 10, six traps 0 of 10, Fog and Blade Pits 1 of 10), top trap 25 to 29% of damage, smart plan A 8 of 8, Anchor 15.5. Titan Forge Expert 0.20: trap walls 0 of 10, plan A 8 of 8, Anchor 15.8. Browser: s284_traps.py 17 of 17 at 1366 x 768 and 1093 x 614.
+- **S-285 (the hop), passed.** New script tools/studio-tests/w5l4/s285_hop.py, 19 of 19 at both sizes. The Ember Hound hops over a Shock Trap, a Spike Pit, a Poison Fog and a standing Golem; the Eel Strike hops over a Spike Pit, a Shock Trap and a Golem and still wades through fog and is hurt by it; a plain creature never hops. The creature's real place on the road does not move. With Reduced Motion the lift is off and only the smaller shadow shows. A pack over a fog is drawn above the cloud. level1.ts, sim.ts and intel.ts are untouched by S-285. Console clean.
+- **S-283 (World 5 boss video), passed.** The Studio file equals studio-code/S-283/w5-boss-victory.mp4 byte for byte; App.tsx has the one line; s283_w5_video.py 14 of 14 at both sizes.
+- **Play tests:** Charger Ridge 24 of 24 and Titan Forge 28 of 28 at both sizes.
+- **Decisions:** the Studio BUILD.md has the boss video rule and the road trap rule.
+- **Closed:** W5-L4 Charger Ridge and W5-L5 Titan Forge, on Mr. Scott's play report. Golden sets saved on fe5bebc (tools/studio-tests/golden_fe5bebc_w5l4.json and golden_fe5bebc_w5l5.json). World 5 is complete. The listening check (stage 4) for both levels stays in his batch.
+- **Not tested:** audio, a real mic, the speech worker, a Chromebook. Headless Chrome held 60 frames a second with and without the hop on an 18 hound pack, so it cannot show a small slowdown; a Chromebook is the real check.
+- **How sure:** sure about the code match and the Lab numbers. The hop look and the feel of both levels rest on Mr. Scott's play, and he likes them.
+
+**Problems:**
+1. Rank 3 (sure): the Studio BUILD.md still has the old line "Charger Ridge (W5-L4) Expert health is 0.17". The game uses 0.14, but AI Studio reads that list every time and could "fix" the number back. Fix: [S-286](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), one line of text, with the next batch.
+2. Watch (carried from Test 132): W6-L1 stage 2 must re-run Skyport Docks health and the ground-hold check with the new Shock Trap numbers.
+3. Watch: hop speed on a real Chromebook, when one arrives (add to the Chromebook speed check).
+
+---
+
 ## Test 132: road traps hold the ground alone (Studio 006d90b, December 18, Opus)
 
 Mr. Scott's report: on Charger Ridge two Overload Traps, two Poison Fogs and four Prisms win Expert, and the traps make most of the kills. He sent a screenshot of the layout (trap then fog at the first bend of each road, Prisms inside the second bend).

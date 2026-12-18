@@ -4,9 +4,38 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-## S-284: Road traps retuned (Charger Ridge and Titan Forge)
+## S-286: One old line in BUILD.md (Charger Ridge Expert health)
 
 Status: ready
+Prewritten code: no (one line of text)
+Goes with: Test 133 problem 1. Run it with the next batch; no sync of its own.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-286: fix one old line in BUILD.md. Do only this task. Change no code, no number in src, no picture, no sound.
+
+In BUILD.md, in "Mr. Scott's decisions", find this line:
+- Charger Ridge (W5-L4) Expert health is 0.17, from Mr. Scott's dial play at 130% (Dec 17).
+Replace it with this line, copied exactly:
+- Charger Ridge (W5-L4) Expert health is 0.14 and Titan Forge (W5-L5) Expert health is 0.2 (S-284, Dec 18, set with the road trap retune; Mr. Scott played both and they feel good). The older 0.17 is replaced. Do not change without Claude.
+
+Leave alone: every other line of BUILD.md and every other file. src/data/level1.ts already has 0.14 and 0.2; do not touch it.
+
+Add a docs/SESSION-LOG.md entry: "S-286: BUILD.md Charger Ridge Expert health line updated to 0.14 (text only)."
+```
+
+Done when (Mr. Scott checks):
+1. AI Studio says it changed one line in BUILD.md and nothing else.
+
+CLAUDE TESTS AFTER:
+BUILD.md has the new line and no line saying 0.17 for Charger Ridge; src unchanged from fe5bebc.
+
+---
+
+## S-284: Road traps retuned (Charger Ridge and Titan Forge)
+
+Status: tested (Test 133, Dec 18, Studio fe5bebc)
 Prewritten code: yes (studio-code/S-284)
 Goes with: Test 132 (Dec 18). Batch of two: S-284, then S-285. Sync after S-285.
 
@@ -46,7 +75,7 @@ Studio files equal studio-code/S-284 applied to 006d90b (tools/studio-tests/appl
 
 ## S-285: Hounds hop over road traps (look only)
 
-Status: ready
+Status: tested (Test 133, Dec 18, Studio fe5bebc)
 Prewritten code: no (look only)
 Goes with: S-284. Run after S-284. Sync after this one.
 
@@ -82,7 +111,7 @@ level1.ts, sim.ts and intel.ts unchanged from S-284; s284_traps.py still 17 of 1
 
 ## S-283: The World 5 boss victory video
 
-Status: ready
+Status: tested (Test 133, Dec 18, Studio fe5bebc)
 Prewritten code: yes (studio-code/S-283: the finished video and one line)
 Goes with: Mr. Scott's Titan clips (Dec 18). Run by itself in a NEW AI Studio chat. Sync now.
 

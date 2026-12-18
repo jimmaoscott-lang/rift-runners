@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 18, 2026: Test 133, S-283 to S-285 pass, World 5 closed
+
+Studio fe5bebc, read only. Mr. Scott ran S-284 and S-285 and synced (S-283 in the same sync) and reported both levels feel good. Files equal the prewritten code (apply_edits_check; engine has the S-284 edits plus S-285 drawing only); video byte for byte. Ground-hold check passes on both levels on the Studio's own files. Browser: s284_traps.py 17 of 17, new s285_hop.py 19 of 19, w5l4_play.py 24 of 24, w5l5_play.py 28 of 28, s283_w5_video.py 14 of 14 (needs env STUDIO=clone), all at both sizes. Closed W5-L4 and W5-L5; golden sets saved on fe5bebc. One problem, rank 3: the Studio BUILD.md still says Charger Ridge Expert 0.17; S-286 written (one line). AI-STUDIO.md decision line updated to 0.14. Next: W6-L1 stage 2 (Opus), starting with Skyport Docks health and the ground-hold check on the new Shock Trap numbers; the scout report question variety.
+
+---
+
 ## Dec 18, 2026 (Opus): Test 132, road traps retuned (S-284, S-285)
 
 Studio 006d90b, read only; scratch copy for the Lab and browser. Mr. Scott: two Overload Traps, two Fogs and four Prisms win Charger Ridge Expert with the traps making most kills; he sent a screenshot and two ideas mid-session (hordes that jump traps; flier hordes do the same). Rebuilt his layout: 10 of 10 at 0.17, Shock Trap 69% of damage; the traps hold the ground at any health. New tools in tools/power-plan/trap-retune/ (run, robot, search, sweep, patch switches, groundhold.mts). Sweeps: a trap alone loses Wave 1, so the check uses walls and damage share; damage cuts alone need about 10%; leaping hounds plus Shock Trap 18% and trap power 0.5 for Spike Pit and Fog pass. New per-level `trapPower` (closed levels untouched), `leapsFog` flag, new smart plans (A_s284.json for both levels), Charger Ridge Expert 0.14, Titan Forge Expert 0.20. Prewrote studio-code/S-284 (18 edits in 4 files), lint and build pass, ground-hold check passes on both levels, browser s284_traps.py 17 of 17 at both sizes; play tests now expect the S-284 health. Hound Intel card rewritten, 0 flags. Ground-hold check added to LEVEL-WORKFLOW. Next: Mr. Scott runs S-284 and S-285, syncs, plays Charger Ridge and Titan Forge on Expert. W6-L1 stage 2 must re-run health and the check.
