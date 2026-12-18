@@ -457,6 +457,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] W6-L1 stage 2 (Opus, the syllable tile code is large): prewrite syllable tiles, Slow blend, rule cards, speech, words, World batch
     - [ ] First in stage 2 (from Test 132): re-run W6-L1 health with the new Shock Trap numbers, run the ground-hold check and set the level's trap power
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list
+- [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):
+  - [ ] Write a bank of question types that each need the whole report: what comes last, what comes after the X, what comes before the X, which one is new, which one is not in this wave, how many kinds
+  - [ ] Rewrite the report text so the answer is never next to a cue word ("First up is", "first", "last"), and vary where the answer sits in the sentence
+  - [ ] Each report carries its own question and answer (today one fixed question, SCOUT_QUESTION in src/data/scoutReports.ts); a level never asks the same type twice in a row
+  - [ ] Check the battle orders the same way: can any be answered from one word's place without reading the sentence?
+  - [ ] Run every new question, answer and wrong choice through the reading check (0 flags), prewrite the code and data, and apply it to W5-L2 to W5-L5 and the W6-L1 draft (six sequence reports there)
 - [ ] Idea parked (Mr. Scott, Dec 17): a point-target aiming weapon. Claude's note: for the Plasma Cannon, a tap-to-aim override on top of automatic fire keeps the Lab results valid (assume about half the shots land on a better point). Revisit when a later weapon fits, then write the Lab rule first and the prompt after.
   - [ ] W5-L5 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)

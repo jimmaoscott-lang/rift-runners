@@ -61,6 +61,7 @@ Updated December 18, 2026 (trap retune S-284 and S-285 ready; Skyport Docks map 
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
+- **Claude, soon (Mr. Scott, Dec 18):** scout reports always ask "What will come first?", so students hunt for the first word and stop reading. Vary the questions and the report wording ([CHECKLIST.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md)).
 - **Mr. Scott, first:** run [S-284 and S-285](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) in that order, sync after S-285. Then play Charger Ridge and Titan Forge on Expert; your play is the final check on the new Expert health (0.14 and 0.20). Try your trap layout: it should lose by itself.
 - **Claude, W6-L1 stage 2:** start by re-running Skyport Docks health with the new Shock Trap numbers and the ground-hold check.
 - **World 6:** map traced and sprites banked (Dec 18). Next is Claude's: W6-L1 stage 2 (Opus), the syllable tile code, words and the World batch, all prewritten and tested before any prompt goes to AI Studio. Nothing for Mr. Scott on World 6 until those prompts are ready.
