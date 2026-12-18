@@ -17,7 +17,7 @@ if (process.env.FIX) {
     const head = PLAN.slice(0, i + 1);
     if (probe(head).length === 0) continue;
     const t = PLAN[i]; let best: any = null;
-    for (let r = 0.005; r < 0.12 && !best; r += 0.005) for (let a = 0; a < 16 && !best; a++) {
+    for (let r = 0.005; r < Number(process.env.FIXR || 0.12) && !best; r += 0.005) for (let a = 0; a < 16 && !best; a++) {
       const u = +(t.position.u + r * Math.cos(a * Math.PI / 8)).toFixed(4), v = +(t.position.v + r * 1.78 * Math.sin(a * Math.PI / 8)).toFixed(4);
       const cand = [...PLAN.slice(0, i), { ...t, position: { u, v } }];
       if (probe(cand).length === 0) best = { u, v };

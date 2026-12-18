@@ -88,7 +88,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 17, 2026 (W6-L1 stage 1).
+Updated December 18, 2026 (W6-L1 stage 1b).
 
 | Level | Where it is |
 |---|---|
@@ -100,7 +100,7 @@ Updated December 17, 2026 (W6-L1 stage 1).
 | W5-L3 Obsidian Hall | **Closed Dec 17.** Built and checked (Tests 118 and 121). Health 0.12, 0.22, 0.25, 0.27. Golden set saved on Studio 409fc2f |
 | W5-L4 Charger Ridge | **Stage 7 done Dec 17** (S-272, Test 126). Next: listening (stage 4) and play (stage 8) |
 | W5-L5 Titan Forge (boss) | **Stage 1b done Dec 17** (docs/BRIEF-W5-L5.md section 1b: traced, health 0.11 / 0.23 / 0.19 / 0.19). **Stage 2 done Dec 17** (studio-code/S-276, S-277, S-279, S-280; prompts S-276 to S-281). Next: stage 3, Mr. Scott runs S-276 to S-278 |
-| W6-L1 Skyport Docks | **Stage 1 done Dec 17** (docs/BRIEF-W6-L1.md: sky docks map sketch, Drone Bay, syllable tiles designed, draft health 0.12 / 0.19 / 0.24 / 0.22). Questions answered Dec 18 (visible drones, open sky kept). Next: Mr. Scott paints the map (stage 1b) |
+| W6-L1 Skyport Docks | **Stage 1 done Dec 17** (docs/BRIEF-W6-L1.md: sky docks map sketch, Drone Bay, syllable tiles designed). Questions answered Dec 18 (visible drones, open sky kept). **Stage 1b done Dec 18** (section 1b: traced, 131 tower spots, health 0.12 / 0.20 / 0.24 / 0.22; sprites banked). Next: stage 2 (Claude, Opus): prewrite syllable tiles, words and the World batch |
 
 ## Proposed order from here
 

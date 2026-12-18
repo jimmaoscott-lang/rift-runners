@@ -49,7 +49,7 @@ When Claude writes a map layout, it names shapes by what they are (a dock, a pla
 
 Reading lesson: compound words and VC/CV (the first two-syllable words). The map: three floating docks and a hub in open sky. Two roads leave their rifts on the west and east docks, cross open sky on long plank bridges, meet at the hub, and one road crosses a third bridge to the south dock, where it zigzags to the Rift Anchor. No tower can stand in the open sky, so the middle of each long bridge is out of reach of short-range towers. New tower: Drone Bay. New creatures: Sky Glider and Hover Bot. Brief: [docs/BRIEF-W6-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L1.md) (sections 1, 3, 4 and 10).
 
-### [ ] W6-L1-A. Map: Skyport Docks
+### [x] W6-L1-A. Map: Skyport Docks
 
 - **Where used:** the battlefield of W6-L1. Claude traces the two roads, the open sky and the tower ground on it (stage 1b), so the road and dock shapes must follow the layout below and the sketch [docs/W6-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L1-map-sketch.png) (grey = docks, blue = open sky).
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -74,7 +74,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w6_l1_skyport_docks_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W6-L1-B. Drone Bay (tower sprite)
+### [x] W6-L1-B. Drone Bay (tower sprite)
 
 - **Where used:** the new tower (code id `drone`, cost 170). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws small drones leaving from a point near the top of the sprite.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a round brass launch deck with an open hatch, and two small four-rotor drones hovering just above it (one lifting off, one landing), each with a tiny blue spark at its nose. Brass, steel and blue.
@@ -87,7 +87,7 @@ Save as src/assets/images/map_w6_l1_skyport_docks_<number>.jpg, 1400 x 782 JPG, 
 Make a game sprite of a Drone Bay defender tower for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A wooden barrel base with iron bands and one small purple gem. On top, a round brass launch deck with an open hatch, and two small four-rotor drones hovering just above it, one lifting off and one landing, each with a tiny blue electric spark at its nose. Brass, steel and blue. No gun barrel, no coil. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_drone_bay_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W6-L1-C. Sky Glider (creature sprite)
+### [x] W6-L1-C. Sky Glider (creature sprite)
 
 - **Where used:** the new flier (code id `skyglider`, health 160, fast). Called "the wing" in the battle orders.
 - **Must show:** a lean rift creature that glides on wide stiff wings like a manta ray or a hang glider: storm-gray leathery wings with thin bone struts, a narrow body, a long thin tail, two purple glowing eyes. Wings spread flat, seen from above and a little to the side, facing right.
@@ -100,7 +100,7 @@ Make a game sprite of a Drone Bay defender tower for a teen fantasy tower defens
 Make a game sprite of a Sky Glider creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A lean rift creature that glides on wide, stiff wings like a manta ray or a hang glider: storm-gray leathery wings stretched over thin bone struts, a narrow body, a long thin tail, two purple glowing eyes. Wings spread flat, seen from above and a little to the side, facing right. No feathers, no arms. Menacing, not cute. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_sky_glider_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W6-L1-D. Hover Bot (creature sprite)
+### [x] W6-L1-D. Hover Bot (creature sprite)
 
 - **Where used:** the new ground creature (code id `hoverbot`, health 300, steady, drawn 1.2 times a normal creature). It hovers just above the road (it walks the road; towers that hit ground creatures hit it). Its shell halves every hit except zaps, beams of light and big blasts.
 - **Must show:** a squat round machine the size of a barrel, dented steel plates with brass rivets, one purple glowing eye-lens on the front, three short stubby legs folded under it and a faint blue glow beneath (it floats a hand's width above the ground). A pale blue shimmer around it like a shell of force.

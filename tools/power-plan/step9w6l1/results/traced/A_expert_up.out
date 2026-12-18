@@ -1,0 +1,3 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.23,"acc":0.95,"wins":"8/8","anchorAvg":15.4,"wavesAvg":7,"leaksPerRun":{"skyglider":1.8,"rockcharger":0.4},"dmg":{"tesla":41,"drone":14,"prism":9,"plasma":9,"ember":7,"flame":6,"shocktrap":5,"acid":3,"fog":2,"meteor":1,"foam":1}}
+{"diff":"expert","h":0.24,"acc":0.95,"wins":"7/8","anchorAvg":14.1,"wavesAvg":7,"leaksPerRun":{"skyglider":2.4,"rockcharger":0.4},"dmg":{"tesla":41,"drone":14,"prism":9,"plasma":9,"ember":7,"flame":6,"shocktrap":6,"acid":3,"fog":2,"meteor":1,"foam":1}}

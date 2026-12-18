@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 18, 2026 (Opus): W6-L1 Skyport Docks stage 1b, map traced
+
+Studio 006d90b (map c21d8d8, sprites 006d90b), read only. The painting follows the sketch (corners within 0.01); new: the lighthouse is the Anchor (the road passes its lamp and runs behind it), rope bridges, crates. Traced two roads (2,267 and 2,240 world px, worst turn 147 degrees), the four dock tops by colour, open sky as no-build labelled "No tower can stand in open sky", the lighthouse, three bridges; painted-road colour test off (plank road and deck match), the 26 px road clearance covers it. 131 tower spots (tools/placement/w6l1/, docs/W6-L1-map-traced.jpg). Warden moved to (0.58, 0.93) so it does not cover the strong area. Lab on the traced map: health 0.12 / 0.20 / 0.24 / 0.22 (Normal up from 0.19: careless plan 4 of 8 at 0.20); plan A on legal ground (14 of 17 buys moved, plan.mts FIXR) Expert 8 of 8, Anchor 17.1; rule 3 max 7 under; Golem trap and One of each lose Hard and Expert; "required tower: Golem on Hard" alarm is noise (robot without it 39 vs 45). Sprites match the art list; stage 2 note on the painted drones. Brief section 1b.
+
+---
+
 ## Dec 18, 2026 (Opus): World 5 boss video (S-283)
 
 AI Studio froze while stitching the World 5 boss clips ("Failed to restore"); after a reload it reported no file changes after S-282. Mr. Scott shared the three clips by Drive link (environment now allows drive.google.com and drive.usercontent.google.com; the Drive connector is a different account). Claude made the video: clip 1 from 0.25 s, clip 2 whole, clip 3 to 7.5 s with its first 68 frames zoomed past the black bars (tools/boss-video/debar.py), short sound fades at the cuts, loudnorm I=-15, 0.6 s fade out, two-pass H.264 1650k + AAC 128k 44.1 kHz. Result 19.25 s, 4,311,341 bytes, largest brightness jump 14.5 (limit 51). Stored in studio-code/S-283 with prompt S-283 (attach the file in a new chat; AI Studio never edits video, added to AI-STUDIO.md decisions and CLAUDE.md). Scratch copy of Studio b6c337d: lint, build, tools/studio-tests/s283_w5_video.py 14 of 14 at both sizes. Skyport Docks map synced (Studio c21d8d8); trace next.

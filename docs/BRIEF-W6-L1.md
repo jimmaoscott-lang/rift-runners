@@ -8,7 +8,7 @@ Written December 17, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 |---|---|
 | World gate | Power Plan numbers locked (yes, Dec 9). World 6 word plan: W6-L1 pool rewritten today at the new made-up word share (0.15) and checked, 0 flags. World 6 art list started today (Level 1). |
 | Words, runes, clips | Pool in `docs/word-plan.json` (W6-L1): 64 real words (29 compound, 35 VC/CV), 12 runes (all tap only), 8 Spanish swap sets, 0 flags in both checkers. Locks: compound words, VC/CV. |
-| Map | Sketch approved (Mr. Scott, Dec 18: keep the open sky). Next: Mr. Scott paints it (stage 1b). |
+| Map | **Painted and traced (Dec 18, section 1b).** Studio c21d8d8. Road, docks, sky, bridges and tower ground traced; health reset on the traced map (Easy 0.12, Normal 0.20, Hard 0.24, Expert 0.22). |
 | Tower and creatures | Drone Bay, Sky Glider, Hover Bot at their planned numbers, with one call: drones zap (section 3). |
 | Waves and balance | Draft on the sketch (sections 5 and 7). Rule 3 passes. Golem trap loses Hard and Expert. |
 | Reading text | 48 orders, 6 scout reports with a sequence question, Intel and tower card text: 0 flags. 3 new clip words outside the pool (bot, crash, blow). |
@@ -26,6 +26,49 @@ Skyport Zero is a city above the clouds. Four docks float in open sky. Rift A op
 - **One strong area:** the north edge of the south dock, around (0.46, 0.80), where a tower reaches the short bridge and the zigzag.
 - **This level's map idea:** the middle of each long bridge is out of reach of a short-range tower on any dock. Long-range towers (the Drone Bay reaches 14, most towers 8 to 11) can still hit creatures out over the sky. The map teaches the Drone Bay's job without making it a must-have.
 - Tries: 16 sketches (`m1.json`): hub size 0.10 or 0.13, sky gaps 0.10 or 0.16 wide, one or two zigzags, west dock high or low. Wide sky with one zigzag scored 0.76 to 0.89; two zigzags brought it back into the band. The chosen one has the wide sky (so the bridges matter) and two zigzags.
+
+## 1b. Stage 1b: the traced map (Dec 18, Claude, Opus)
+
+**The painting follows the sketch.** Mr. Scott synced it on Studio c21d8d8; the three sprites came in 006d90b. Every road corner sits within 0.01 of the sketch (road A corners at x 0.150, y 0.097 and 0.364; road B at x 0.850, y 0.199 and 0.463; the zigzag at x 0.640 and 0.361, y 0.790, 0.870 and 0.921). **No redo needed.** Three things the sketch did not have:
+- **The Anchor is a lighthouse** standing where the short bridge lands. The road from the bridge runs past its lamp, and the middle run of the zigzag passes behind it, so creatures walk across the lighthouse twice before they reach its door. That is how it is painted; it reads as the road going around the tower. Mr. Scott judges the look when he plays.
+- **Rope bridges** with posts, as asked. The west bridge's first posts stand on the west dock, so the bridge rule starts there.
+- **Crates, coiled rope and lanterns** on every dock. The crate stacks are no-build; the small lanterns and posts are not.
+
+**What was traced** (`tools/placement/w6l1/`, README there):
+- **Roads:** two roads from their rifts, measured as centre lines of the pale planks with brightness profiles and checked on 2x zoomed copies. Road A 2,267 world px and road B 2,240 (sketch 2,124 and 2,112). They share the road from the hub on. Worst turn 147 degrees in 20 px (limit 180).
+- **Rifts** (0.0286, 0.0972) and (0.9679, 0.1995). **Anchor** (0.4964, 0.9233) at the lighthouse door. **Warden** (0.58, 0.93), beside the lighthouse below the zigzag, on deck no tower can use. The sketch's spot (0.42, 0.80) would have covered the strong area.
+- **No-build shapes** (game and Lab): **open sky**, labelled with the World 6 message "No tower can stand in open sky" (the game shows a no-build shape's label when a tower is refused), and the lighthouse.
+- **Bridges** (no trail defender): the west and east rope bridges post to post, and the short south bridge.
+- **Tower ground** (`tools/placement/areas.json` `w6-l1`, rows in `tools/placement/w6l1/buildGround_w6l1.ts`): the four dock tops, minus the crate stacks, coiled rope and the lighthouse. **131 legal spots** on a 20 px grid (the sketch's count was 256 by a looser rule: it had no ground map, no crates and square docks). Picture: [docs/W6-L1-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L1-map-traced.jpg). Most of the south dock is road: only about 7 spots fit there, at the strong area between the crates and the lighthouse. The hub has two rows, one each side of its road; each side dock has a block inside its road's bend.
+- The painted-road colour test is off for this map (the plank road and plank deck are too close in colour). The game's own rule keeps every point of a tower base 26 px from the road's centre line, which covers the painted road.
+- **Sprites:** Drone Bay (barrel base, purple gem, brass launch deck with an open hatch, two four-rotor drones with blue sparks), Sky Glider (gray manta-winged glider, purple eyes), Hover Bot (riveted steel ball, purple eye, folded legs, blue shell and glow beneath). 512 x 512, white background, 35, 28 and 47 KB. All match the art list. **For stage 2:** the Drone Bay picture has its two drones painted on. The code-drawn drones that fly out should start from the two painted ones (or the World prompt hides the painted ones while the code drones are out), so a student never sees four.
+
+**Health on the traced map** (`tools/power-plan/step9w6l1/waves_traced.json`, same waves as `waves_draft2.json`):
+
+| | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| **Health** | **0.12** (same) | **0.20** (was 0.19) | **0.24** (same) | **0.22** (same) |
+| Robot: winning plans | 85% (0.10: 86, 0.14: 83) | 71% (0.19: 72, 0.21: 69) | 45% (0.26: 41) | 26% (0.23: 22, 0.24: 18) |
+| Target (winning plans) | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+| Smart plan A (`smart/A_fix2.json`) | | 8 / 8, Anchor 20 (at 0.19) | 8 / 8, Anchor 18.5 (0.26: 16.8) | **8 / 8, Anchor 17.1** (95% reader; fresh seeds 8 / 8, 19.5); 0.23: 8 / 8, 15.4; 0.24: 7 / 8 |
+| Careless plan B (`smart/B_traced.json`) | 8 / 8, Anchor 20 | **4 / 8, Anchor 2.4** (0.19: 6 / 8, 7.6; 0.21: 3 / 8) | 0 / 8 | |
+
+- **Normal 0.20 (was 0.19):** on the traced map the careless plan won 6 of 8 at 0.19 with a third of the Anchor left. At 0.20 it wins half with little Anchor left, the W5-L1 standard, and the robot sits at 71% (one point over its band, inside the noise of 2 seeds; 0.21 drops the careless plan to 3 of 8).
+- **Easy 0.12 stays:** the robot reads 83 to 86% from 0.10 to 0.14, so health is not the lever on Easy; its losses are random plans that leave a dock bare. The careless plan wins 8 of 8.
+- **Hard 0.24 and Expert 0.22 stay:** both in band. Plan A wins Expert 8 of 8 on both seed sets with a 95% reader. **0.23 is the tested next step** if Mr. Scott finds Expert easy in his play (plan A still 8 of 8, Anchor 15.4).
+- **Plan A** needed 14 of its 17 buys moved to legal ground (`FIX=1 FIXR=0.3`): the docks are smaller than the sketch's. Its shape holds: Prism and Shock Trap at the south dock, Teslas, Ember Cannon, Drone Bays and Plasma at the hub, the Lens and a Flamethrower on the south side of the hub, one Flamethrower on the east dock. Damage: Tesla 41%, Drone Bay 15%, Plasma 9%, Prism 9%.
+- **Plan B** moved to legal ground too. It loses Hard by Wave 3 or 4 (Rock Chargers, Ember Hounds and Sky Gliders through).
+
+**Rule 3 on Hard 0.24** (2 Lab seeds, `results/traced/r3.txt`): control 45. Without the Plasma 38, Prism 38, Golem 39, Tesla 42, Shock Trap 43, Drone Bay 46, Flamethrower 52. No tower more than 7 under (limit 15).
+
+**Test Plans** (`results/traced/tp.out`, at the new health):
+- **Golem trap still loses Hard and Expert 0 of 8.**
+- **"One of each" no longer wins Hard or Expert** (0 of 8; it won 6 of 8 on the sketch). The brief's watch item is closed: on the real docks one of every tower does not fit where it matters.
+- Intel cards: Easy and Normal 8 of 8, Hard 1 of 8. Kill box, Gravity cluster: win Easy and Normal, lose Hard. Build only: wins Easy, 1 of 8 on Normal.
+- **New alarm: "required tower: Stone Golem on Hard."** Few fixed plans win Hard, so the Test Plans' check leans on a short robot run. The robot's rule 3 run without the Golem (`results/traced/r3g/`) wins 39% against 45% with it, and its best plan still wins, so the Golem is not required. Same kind of alarm as Saltglass Shore and W5-L2; kept as noise.
+- The two "no Intel entry" warnings go away when stage 2 adds the Glider's and the Bot's Intel.
+
+**For stage 2:** use `tools/power-plan/step9w6l1/map_traced.json` and `waves_traced.json` (health 0.12, 0.20, 0.24, 0.22), smart plans `smart/A_fix2.json` and `smart/B_traced.json`, and the `w6-l1` rows in `tools/placement/w6l1/buildGround_w6l1.ts`.
 
 ## 2. How the openings come in
 
@@ -106,7 +149,7 @@ Set by the smart plans (section 9); the robot is the floor alarm. 2 Lab seeds fo
 - **Expert 0.22:** plan A wins every game on the report seeds with most of the Anchor left. 0.23 is the tested next step if Mr. Scott finds Expert easy in play (he found the Lab's Expert too easy on Charger Ridge).
 - **Normal 0.19:** the careless plan wins about half with little Anchor left, the W5-L1 standard. 0.18 is the tested step down.
 - **Hard 0.24** sits above Expert 0.22 by number. That is fine: Expert's other dials (fewer crystals, a stronger reader target) make it harder at the same number, as on W5-L5.
-- These numbers are on the sketch. Stage 1b resets them on the traced map, as every map-first level has done.
+- These numbers are on the sketch. Stage 1b reset them on the traced map (section 1b): only Normal moved, to 0.20.
 
 ## 8. Rule 3, the Golem trap and the other test plans
 

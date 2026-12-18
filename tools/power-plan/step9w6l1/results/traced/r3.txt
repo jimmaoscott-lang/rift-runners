@@ -1,0 +1,7 @@
+drone {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":46,"rnd":8,"best":[100,94],"winBySeed":[46,45]}
+flame {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":52,"rnd":12,"best":[100,100],"winBySeed":[52,52]}
+none {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":45,"rnd":8,"best":[100,97],"winBySeed":[46,45]}
+plasma {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":38,"rnd":5,"best":[100,96],"winBySeed":[38,38]}
+prism {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":38,"rnd":3,"best":[100,99],"winBySeed":[40,36]}
+shocktrap {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":43,"rnd":7,"best":[100,99],"winBySeed":[43,42]}
+tesla {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":42,"rnd":6,"best":[100,96],"winBySeed":[43,41]}

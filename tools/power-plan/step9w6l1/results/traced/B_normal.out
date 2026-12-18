@@ -1,0 +1,4 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"normal","h":0.19,"acc":0.6,"wins":"6/8","anchorAvg":7.6,"wavesAvg":7.4,"leaksPerRun":{"smokephantom":4.5,"rockcharger":1.1},"dmg":{"archer":36,"flame":30,"ember":23,"rail":6,"golem":3,"meteor":2}}
+{"diff":"normal","h":0.2,"acc":0.6,"wins":"4/8","anchorAvg":2.4,"wavesAvg":7.3,"leaksPerRun":{"smokephantom":4.9,"rockcharger":2.8},"dmg":{"archer":36,"flame":29,"ember":23,"rail":6,"golem":3,"meteor":2}}
+{"diff":"normal","h":0.21,"acc":0.6,"wins":"3/8","anchorAvg":1.4,"wavesAvg":7.3,"leaksPerRun":{"smokephantom":4,"rockcharger":3.8,"emberhound":0.1},"dmg":{"archer":35,"flame":30,"ember":23,"rail":6,"golem":3,"meteor":2}}
