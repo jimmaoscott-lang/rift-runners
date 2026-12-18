@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 137: S-295 and S-296 synced (Studio 43f93f1, December 18)
+
+Mr. Scott ran S-295 and S-296 and synced. The Studio is 43f93f1 (two commits after e88f2d6: 252fc6f jorth, 43f93f1 Swarm Rockets). Lint and build pass. He also played Skyport Docks on Expert and beat it; he will playtest more later.
+
+- **S-296:** the Studio's CanvasBattleEngine.ts and sim.ts equal the prewritten code exactly (`apply_edits_check.py`, 2 of 2 OK). The only other changes are the BUILD.md decision line and the SESSION-LOG entry. Browser `s296_rocket.py` 6 of 6 at 1366 x 768 and 1093 x 614 (5 creatures give 3 rockets at 3 different creatures, 2 give 2, 1 gives 1, plain Rocket Launcher and Bunker Buster give 1, console clean). `w6l1_play.py` 29 of 29 and Titan Forge `w5l5_play.py` 28 of 28, both sizes.
+- **S-295:** only the "jorth" entry in the "en" manifest moved (3,282 entries; 1 differs). The new take sits at the end of the sprite; the first 26,030,061 bytes of sprite.mp3 are identical to e88f2d6, so no older clip moved. Measured: the clip fades out softly (last 100 ms drifts from -38 to -44 dB, no loud burst, the same shape as north and jurth), peak -3.4 dB, 0.78 s. `npm run check:audio` reports nothing for jorth. The manifest file shows a large line diff because AI Studio re-formatted it; the contents are the same except jorth.
+- **Listening page:** jorth's new length (0.778 to 0.780) is under the page's 0.004 change threshold, so Claude took jorth out of the page's BASELINE by hand. [Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) now shows jorth under Changed only once it deploys.
+- **Not tested:** audio by ear (my check is measured, not heard), the real mic, the speech worker, a Chromebook, how Swarm Rockets feel in a real wave. The Lab was not rerun: the Studio code equals the tested code, and plan A does not use the Rocket Launcher (Expert 0.22, 8 of 8, Anchor 19.4 in Test 136).
+- **How sure:** sure about the code match, manifest and audio bytes. Not sure whether jorth now sounds right to a listener.
+
+**Problems:**
+1. Watch: jorth by ear (Mr. Scott; the measurement looks right).
+2. Watch (carried): the edge rifts, the Drone Bay missing from the best plan, Golem rule 3 at 11.5 under, how the drones feel.
+3. Watch (new): Swarm Rockets are now stronger on paper. The Lab will fight them the same way, but only Skyport Docks onward can use them, so balance waits for his playtest of Skyport Docks.
+
+No rank 1 or 2 problem is open on Skyport Docks.
+
+---
+
 ## Test 136: S-290 to S-294 synced (Studio e88f2d6, December 18)
 
 Mr. Scott ran S-290 to S-294 and synced; his listening list had one item (jorth). The Studio is e88f2d6 (two commits after 0d272ff). Lint and build pass.

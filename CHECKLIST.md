@@ -464,7 +464,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott ran S-290 to S-294 and synced (Studio e88f2d6, Dec 18)
   - [x] W6-L1 stage 6 (Claude, Dec 18, Test 136): passes; watch the edge rifts, Drone Bay use, Golem rule 3
   - [x] Rocket Launcher: Swarm Rockets sent one rocket (Mr. Scott, Dec 18); fix prewritten and tested: S-296
-  - [ ] Mr. Scott runs S-295 (re-record jorth) and S-296 (Swarm Rockets) and syncs, then Claude rebuilds the listening page (jorth under Changed only)
+  - [x] Mr. Scott ran S-295 and S-296 and synced (Studio 43f93f1); Claude tested them (Test 137, Dec 18) and rebuilt the listening page (jorth under Changed only)
+  - [ ] Mr. Scott: listen to jorth on the listening page; play Skyport Docks on Normal and Expert (he beat Expert once on Dec 18 and will playtest more) and report only problems
   - [ ] W6-L1 stage 8: Mr. Scott plays Skyport Docks on Normal and Expert, 10 words on the mic, and reports only problems
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list

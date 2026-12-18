@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 18, 2026 (Sonnet): Test 137, S-295 and S-296 pass
+
+Studio 43f93f1, read only. S-296 edit files equal the Studio (2 of 2); s296_rocket.py 6 of 6, w6l1_play.py 29 of 29, w5l5_play.py 28 of 28, both sizes. jorth: only its manifest entry moved, old sprite bytes identical, ending fades softly (no burst), check:audio quiet. Listening page: jorth removed from BASELINE by hand (its length change is under the 0.004 threshold). Mr. Scott beat Skyport Docks on Expert and will playtest more later. No new prompts: Skyport Docks closes after his playtest, then the W6-L2 brief (Opus).
+
+---
+
 ## Dec 18, 2026 (Sonnet): S-296, Swarm Rockets fire three rockets
 
 Mr. Scott: Swarm Rockets sends one rocket. Cause: the Rocket Launcher branch in CanvasBattleEngine.ts and the Ember Cannon branch in sim.ts both ignored multi 3 (only the archer branch used it). Fixed on a scratch copy of e88f2d6 (studio-code/S-296): one rocket per target, up to three. Browser s296_rocket.py 6 of 6 at both sizes; plan A Expert 0.22 identical (8 of 8, Anchor 19.4); robot floor within noise. Prompt S-296 written.

@@ -8,13 +8,13 @@ Newest at the top.
 
 1. **Words:** S-286 (one line of text, left from Test 133), S-287, S-288, S-289. S-288 and S-289 each say "Sync now". Built and synced Dec 18 (Test 135).
 2. **World:** S-290 (Drone Bay, Sky Glider, Hover Bot), S-291 (map, ground, waves, health), S-292 (battle orders and scout reports), S-293 (three clips, Sync now), S-294 (looks, Sync now). Built and synced Dec 18 (Test 136).
-3. **Fixes and balance:** S-295 (re-record jorth, from Mr. Scott's listening list; Sync now) and S-296 (Swarm Rockets fire three rockets; Sync now).
+3. **Fixes and balance:** S-295 (re-record jorth, from Mr. Scott's listening list; Sync now) and S-296 (Swarm Rockets fire three rockets; Sync now). Built and synced Dec 18 (Test 137).
 
 ---
 
 ## S-296: Swarm Rockets fire three rockets (Fixes batch)
 
-Status: ready
+Status: built, tested (Test 137, Dec 18, Studio 43f93f1)
 Prewritten code: yes (studio-code/S-296)
 Goes with: Mr. Scott's report, Dec 18 ("Swarm Rockets sends one rocket instead of three"). Run after S-295, then sync.
 
@@ -47,7 +47,7 @@ Studio equals studio-code/S-296 (apply_edits_check); s296_rocket.py at both size
 
 ## S-295: Re-record jorth (Fixes batch)
 
-Status: ready
+Status: built, tested (Test 137, Dec 18, Studio 43f93f1)
 Prewritten code: none needed (audio only)
 Goes with: Mr. Scott's listening list, Dec 18 ("jorth sounds like jort"). Sync now.
 
