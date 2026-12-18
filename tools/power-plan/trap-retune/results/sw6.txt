@@ -1,0 +1,33 @@
+LEAP=emberhound TPOW=fog:0.5,spike:0.5           l4 w5l4_fogspike_lens  ex 0.11 3/10 2.2 dmg prism59 fog24 spike15 meteor2 | leak smoke3.4 lavad3.2 rockc0.7
+LEAP=emberhound TPOW=fog:0.5,spike:0.5           l4 w5l4_fogspike_lens  ex 0.13 1/10 1 dmg prism59 fog25 spike15 meteor2 | leak smoke4.7 rockc2.4 lavad1.1
+LEAP=emberhound TPOW=fog:0.5,spike:0.5           l4 w5l4_fogspike_lens  ex 0.15 0/10 0 dmg prism59 fog24 spike15 meteor2 | leak smoke4.1 rockc3.3 lavad0.9
+LEAP=emberhound TPOW=fog:0.7,spike:0.7           l4 w5l4_fogspike_lens  ex 0.11 10/10 14.9 dmg prism54 fog26 spike18 meteor2 | leak lavad1.6 rockc0.1
+LEAP=emberhound TPOW=fog:0.7,spike:0.7           l4 w5l4_fogspike_lens  ex 0.13 5/10 3.7 dmg prism55 fog26 spike17 meteor2 | leak lavad4 rockc1.3 smoke0.4
+LEAP=emberhound TPOW=fog:0.7,spike:0.7           l4 w5l4_fogspike_lens  ex 0.15 1/10 1.4 dmg prism54 fog27 spike17 meteor2 | leak lavad2.7 rockc2.6 smoke1.5
+LEAP=emberhound TPOW=fog:1,spike:1               l4 w5l4_fogspike_lens  ex 0.11 10/10 19.4 dmg prism49 fog27 spike22 meteor2 | leak lavad0.2
+LEAP=emberhound TPOW=fog:1,spike:1               l4 w5l4_fogspike_lens  ex 0.13 10/10 12.2 dmg prism50 fog28 spike21 meteor2 | leak lavad2.5 rockc0.1
+LEAP=emberhound TPOW=fog:1,spike:1               l4 w5l4_fogspike_lens  ex 0.15 3/10 2.4 dmg prism50 fog29 spike20 meteor2 | leak lavad3.8 rockc2.1 ember0.7
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.6,spike l4 w5l4_scott_lens     ex 0.11 10/10 11.9 dmg prism50 shocktrap30 fog19 meteor2 | leak lavad1.4 rockc1.2 ember0.3
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.6,spike l4 w5l4_scott_lens     ex 0.13 4/10 2.6 dmg prism50 shocktrap29 fog20 meteor2 | leak rockc2.7 lavad2.7 ember1
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.6,spike l4 w5l4_scott_lens     ex 0.15 1/10 1.7 dmg prism49 shocktrap29 fog20 meteor2 | leak rockc2.8 lavad2.6 ember1.9
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.6,spike l4 w5l4_wall6_lens     ex 0.11 9/10 8.9 dmg prism48 shocktrap30 fog18 meteor2 | leak lavad2.5 rockc1 ember0.7
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.6,spike l4 w5l4_wall6_lens     ex 0.13 1/10 0.8 dmg prism47 shocktrap30 fog20 meteor2 | leak lavad3.4 rockc2.6 ember1.9
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.6,spike l4 w5l4_wall6_lens     ex 0.15 0/10 0 dmg prism46 shocktrap31 fog20 meteor2 | leak lavad4.2 rockc2.4 ember1
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.8,spike l4 w5l4_scott_lens     ex 0.11 10/10 15 dmg prism48 shocktrap28 fog22 meteor2 | leak rockc1 lavad0.6 ember0.2
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.8,spike l4 w5l4_scott_lens     ex 0.13 7/10 5.8 dmg prism48 shocktrap27 fog23 meteor2 | leak lavad2.6 rockc1.9 ember1.1
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.8,spike l4 w5l4_scott_lens     ex 0.15 1/10 1.7 dmg prism46 shocktrap28 fog24 meteor2 | leak lavad3.2 rockc2.5 ember2.2
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.8,spike l4 w5l4_wall6_lens     ex 0.11 10/10 10.4 dmg prism46 shocktrap29 fog22 meteor2 | leak lavad2.1 rockc1 ember0.3
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.8,spike l4 w5l4_wall6_lens     ex 0.13 5/10 2.8 dmg prism45 shocktrap28 fog23 meteor2 | leak lavad3.8 rockc1.6 ember1.6
+LEAP=emberhound TPOW=shocktrap:0.2,fog:0.8,spike l4 w5l4_wall6_lens     ex 0.15 0/10 0 dmg prism44 shocktrap29 fog24 spike2 | leak lavad4.6 rockc2 ember1.2
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.6,spik l4 w5l4_scott_lens     ex 0.11 10/10 14.6 dmg prism48 shocktrap34 fog16 meteor2 | leak rockc1.1 lavad0.6 ember0.3
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.6,spik l4 w5l4_scott_lens     ex 0.13 5/10 4.3 dmg prism48 shocktrap33 fog17 meteor2 | leak lavad2.7 rockc2.4 ember0.9
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.6,spik l4 w5l4_scott_lens     ex 0.15 1/10 1.7 dmg prism47 shocktrap34 fog18 meteor2 | leak lavad2.9 ember2.8 rockc2.5
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.6,spik l4 w5l4_wall6_lens     ex 0.11 9/10 9.6 dmg prism46 shocktrap35 fog16 meteor2 | leak lavad2.2 rockc1.1 ember0.5
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.6,spik l4 w5l4_wall6_lens     ex 0.13 2/10 1 dmg prism45 shocktrap34 fog17 meteor2 | leak lavad3.4 rockc2.4 ember2.2
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.6,spik l4 w5l4_wall6_lens     ex 0.15 0/10 0 dmg prism44 shocktrap35 fog18 meteor2 | leak lavad4.2 rockc2.3 ember1.1
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.8,spik l4 w5l4_scott_lens     ex 0.11 10/10 16 dmg prism46 shocktrap33 fog19 meteor2 | leak rockc1 lavad0.3 ember0.1
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.8,spik l4 w5l4_scott_lens     ex 0.13 7/10 7 dmg prism46 shocktrap31 fog21 meteor2 | leak lavad2.4 rockc1.8 ember0.9
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.8,spik l4 w5l4_scott_lens     ex 0.15 1/10 1.7 dmg prism45 shocktrap32 fog22 meteor2 | leak lavad3.1 rockc2.6 ember2.3
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.8,spik l4 w5l4_wall6_lens     ex 0.11 10/10 10.5 dmg prism45 shocktrap33 fog19 meteor2 | leak lavad2.1 rockc1 ember0.2
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.8,spik l4 w5l4_wall6_lens     ex 0.13 5/10 3.5 dmg prism44 shocktrap33 fog21 meteor2 | leak lavad3.8 ember1.6 rockc1.4
+LEAP=emberhound TPOW=shocktrap:0.25,fog:0.8,spik l4 w5l4_wall6_lens     ex 0.15 0/10 0 dmg prism42 shocktrap33 fog22 meteor2 | leak lavad4.6 rockc1.9 ember1.4

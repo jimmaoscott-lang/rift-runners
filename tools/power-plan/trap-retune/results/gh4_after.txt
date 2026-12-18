@@ -1,0 +1,12 @@
+== AFTER (S-284 on the scratch copy)
+Ground-hold check, w5-l4, Expert health 0.14, trapPower {"spike":0.5,"fog":0.5}
+PASS wall  w5l4_scott: wins 1/10, Anchor 1.5
+PASS share w5l4_scott: top trap shocktrap 28%  {"prism":50,"shocktrap":28,"fog":21,"meteor":2}
+PASS wall  w5l4_scott_lens: wins 1/10, Anchor 1.7
+PASS share w5l4_scott_lens: top trap shocktrap 28%  {"prism":51,"shocktrap":28,"fog":19,"meteor":2}
+PASS wall  w5l4_wall6_lens: wins 0/10, Anchor 0
+PASS share w5l4_wall6_lens: top trap shocktrap 29%  {"prism":48,"shocktrap":29,"fog":19,"meteor":2,"spike":2}
+PASS wall  w5l4_fogspike_lens: wins 1/10, Anchor 0.5
+PASS share w5l4_fogspike_lens: top trap fog 25%  {"prism":59,"fog":25,"spike":15,"meteor":2}
+PASS plan A w5l4_A_new2: wins 8/8, Anchor 15.5, top tower tesla 39%  {"tesla":39,"prism":27,"rocket":15,"mortar":11,"golem":4,"fog":2,"flak":1,"meteor":1}
+GROUND-HOLD CHECK PASSES

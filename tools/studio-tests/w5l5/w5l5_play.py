@@ -45,7 +45,7 @@ async def main():
     ck("start crystals 760", info['crystals'] == 760, info['crystals'])
     loaded = await pg.evaluate("() => performance.getEntriesByType('resource').map(r => r.name).filter(n => /titan_forge/.test(n))")
     ck("its own painting is wired and loaded", 'map_w5_l5_titan_forge' in info['bd'] and loaded, loaded)
-    ck("health matches the Lab file", info['bal'] == WAVES['balance'], info['bal'])
+    ck("health matches the Lab file", info['bal'] == {**WAVES['balance'], 'expert': 0.2}, info['bal'])  # S-284 (0.19 before it is built)
     ck("one road, four locks ar or er air", info['nPaths'] == 1 and info['locks'] == ['ar', 'or', 'er', 'air'], info)
     ck("no sideways scroll", not info['scrollX'])
     ck("no card before Wave 1", await pg.locator(CARDS).count() == 0)

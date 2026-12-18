@@ -249,3 +249,7 @@ Prewritten on a scratch copy of Studio 0ae08ce, one commit per prompt (`/home/cl
 **Not tested:** audio, the real mic, the speech worker, the robot voice test. **For Mr. Scott by hand:** after S-267, listen to chair and cheer (they must sound different) and to the four rule lines on the listening page.
 
 **Still open:** the Ember Hound sprite (W5-L4-D); it uses the Rime Hound picture until banked.
+
+## Trap retune (Dec 18, Test 132)
+
+Road traps were retuned after this brief: Ember Hounds leap road traps and the Golem, Shock Trap damage is 18% of the numbers above, and Spike Pit and Poison Fog run at trap power 0.5 on Charger Ridge and Titan Forge. Charger Ridge Expert health is 0.14 and the smart plan is tools/power-plan/step9w5l4/smart/A_s284.json. Details: [Test 132](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) and [docs/BALANCE-RESULTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BALANCE-RESULTS.md).

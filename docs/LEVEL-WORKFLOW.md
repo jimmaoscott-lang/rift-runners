@@ -52,6 +52,7 @@ Between sittings he does not need Claude unless something breaks. He comes back 
 - **Mr. Scott's play is the final check.** His winning plan becomes the level's saved best plan in the Lab.
 - **Expert is judged with a 95% reader**, not 100%.
 - **The robot is a floor alarm only:** no single tower carries a level (rule 3), and Easy is checked with random plans.
+- **No tower holds the ground alone (Mr. Scott, Dec 18): the ground-hold check.** Rule 3 asks whether the level can be won without a tower. This asks the opposite: whether a few traps can win it with almost nothing else. Run at stage 1b, stage 2 and stage 6 with `tools/power-plan/trap-retune/groundhold.mts`, on Expert at the level's health with a 95% reader. A "wall" is every road trap at its limit with its best specialty plus four of one shooter, with and without Lenses, placed the best way Claude can find. It passes when (1) each wall wins at most 3 of 10, (2) no road trap type deals more than 35% of a wall's damage, and (3) smart plan A wins 8 of 8 with no tower type above 60% of its damage. When it fails, fix it in this order: a creature in the level that leaps traps or flies in numbers, then the level's road trap power (`trapPower`: Spike Pit, Poison Fog, Shock Trap), then health. Started with W5-L4 and W5-L5 (Test 132, S-284). Every brief from W6-L1 on sets the level's trap power and shows the check.
 
 ## Stay one level ahead, never two
 

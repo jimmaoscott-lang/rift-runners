@@ -1,0 +1,16 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit 006d90b. Apply the edits in order. For each one, find the text (it appears
+exactly once), replace it with the new text. Keep the spaces exactly. If a FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 1 (inside: emberhound) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    does: 'A hound of hot ash. The hound pack is fast.',
+    beats: 'A flame will not harm it much.',
+    esDoes: 'Un sabueso de ceniza caliente. La jauría es muy rápida.',
+    esBeats: 'Las llamas casi no le hacen daño.',
+----- REPLACE it with this exact text -----
+    does: 'A hound of hot ash. The pack is fast. It can leap a trap or a block on the road.',
+    beats: 'A flame will not harm it much, and a trap will not stop it.',
+    esDoes: 'Un sabueso de ceniza caliente. La jauría es rápida. Puede saltar una trampa o un bloqueo en el camino.',
+    esBeats: 'Las llamas casi no le hacen daño, y una trampa no lo detiene.',
+----- END EDIT -----

@@ -1,0 +1,14 @@
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_fogspike_lens  ex 0.13 1/10 1 dmg prism59 fog25 spike15 meteor2 | leak smoke4.7 rockc2.4 lavad1.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_scott          ex 0.13 4/10 3 dmg prism50 shocktrap28 fog20 meteor2 | leak smoke4 rockc1.5 lavad1.5
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_scott_lens     ex 0.13 1/10 1.7 dmg prism51 shocktrap28 fog19 meteor2 | leak rockc3.2 lavad1.8 smoke1.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_wall6_lens     ex 0.13 1/10 0.8 dmg prism49 shocktrap29 fog19 meteor2 | leak rockc3.4 ember2.8 lavad2.2
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_A_new fresh    ex 0.13 8/8 16.3 dmg tesla55 gravity27 rocket8 harpoon4 | leak rockc1 smoke0.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 A_traced            ex 0.13 6/8 13.5 dmg rail36 prism29 gravity11 mortar10 | leak smoke1.8 lavad0.4 cinde0.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_A_new          ex 0.13 7/8 14.5 dmg tesla54 gravity26 rocket8 fog4 | leak rockc1.6 smoke0.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_A_new          ex 0.14 6/8 12.4 dmg tesla55 gravity26 rocket7 harpoon5 | leak rockc2.4 smoke0.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_A_new          ea 0.06 8/8 20 dmg tesla51 gravity37 rocket6 meteor3 | leak 
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_A_new          ha 0.12 8/8 18.9 dmg tesla55 gravity27 rocket10 fog4 | leak rockc0.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_A_new          no 0.09 8/8 20 dmg tesla49 gravity36 rocket9 fog4 | leak 
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_B              ea 0.06 8/8 16 dmg archer42 rail24 rocket17 ember14 | leak obsid1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_B              ha 0.12 0/8 0 dmg archer66 ember25 rail7 meteor2 | leak rockc4.6 smoke2.3 cinde0.9
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_B              no 0.09 0/8 0 dmg archer51 rail23 ember17 rocket5 | leak smoke7.5 obsid0.9 rockc0.5

@@ -2,6 +2,23 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W5-L4 Charger Ridge and W5-L5 Titan Forge after the trap retune (December 18, 2026; S-284 on a scratch copy of 006d90b)
+
+Rules: Ember Hounds leap road traps and the Golem; Shock Trap damage 18%; Spike Pit and Poison Fog at trap power 0.5 on these two levels. Raw output: `tools/power-plan/trap-retune/results/`. Report: Test 132.
+
+| Level | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| Charger Ridge health | 0.06 | 0.09 | 0.12 | **0.14** (was 0.17) |
+| Smart plan A (`step9w5l4/smart/A_s284.json`) | 8 / 8, Anchor 20 | 8 / 8, Anchor 19.5 | 8 / 8, Anchor 20 | 8 / 8, Anchor 15.5; fresh seeds 8 / 8, 18.5; 0.15: 6 / 8 |
+| Careless plan B | 8 / 8 | 0 / 8 | 0 / 8 | |
+| Robot winning plans, 4 seeds (before) | 82 (83) | 64 (65) | 36 (43) | best plan wins 100%, Anchor 68% at 0.13 |
+| Titan Forge health | 0.11 | 0.23 | 0.19 | **0.20** (was 0.19) |
+| Smart plan A (`step9w5l5/smart/A_s284.json`) | 8 / 8, Anchor 20 | 8 / 8, Anchor 19 | 8 / 8, Anchor 20 | 8 / 8, Anchor 15.8; 0.21: 7 / 8, Anchor 7.4 |
+| Careless plan B | 8 / 8 | 0 / 8 | 0 / 8 | |
+| Robot winning plans, 4 seeds (before) | 86 (86) | 61 (65) | 43 (49) | |
+
+Ground-hold check on Charger Ridge Expert, wins of 10 before and after: Mr. Scott's layout 10 and 1; with Lenses 7 and 1; all six traps 3 and 0; Fog and Blade Pits 10 and 1. Top trap's share of damage 69 to 74% before, 25 to 29% after. Titan Forge walls 0 of 10 before and after. Rule 3 on Charger Ridge Hard (control 37): without Shock Trap 37, Fog 39, Tesla 30.
+
 ## W5-L3 Obsidian Hall on the built level (December 16, 2026; S-253 to S-257 on a scratch copy)
 
 Health: Easy 0.12, Normal 0.22, Hard 0.25, Expert 0.27. Smart plan A 8 of 8 on all four (Anchor 20, 20, 19.4, 17; Expert with a 95% reader). Careless plan loses Normal, wins Easy. Robot: Easy random plans 81%; Hard winning plans 26% (4 seeds, spread 3 to 44). Rule 3 on Hard: control 26; without Prism 22, Lens 28, Tesla 20, Harpoon 20, Rocket 31, Fog 24, Cryo 27. All pass.

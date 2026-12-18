@@ -1,0 +1,7 @@
+Ground-hold check, w5-l5, Expert health 0.19, trapPower {}
+PASS wall  w5l5_wall_search1: wins 0/10, Anchor 0
+PASS share w5l5_wall_search1: top trap shocktrap 32%  {"prism":52,"shocktrap":32,"fog":10,"spike":4,"meteor":2}
+PASS wall  w5l5_wall_search2: wins 0/10, Anchor 0
+PASS share w5l5_wall_search2: top trap shocktrap 20%  {"prism":53,"shocktrap":20,"fog":15,"spike":10,"meteor":1}
+PASS plan A A_traced: wins 8/8, Anchor 14.6, top tower mortar 28%  {"mortar":28,"prism":20,"harpoon":16,"cryo":15,"fog":5,"flame":5,"laser":4,"acid":4,"golem":2,"foam":1,"meteor":1,"gravity":0}
+GROUND-HOLD CHECK PASSES

@@ -1,0 +1,14 @@
+NOAIR=1                                          l4 w5l4_scott          ex 0.17 10/10 20 dmg shocktrap76 prism14 fog10 meteor1 | leak 
+NOAIR=1                                          l4 w5l4_scott          ex 0.3 10/10 18.6 dmg shocktrap71 fog15 prism14 meteor1 | leak rockc0.4 smoke0.1
+TS=shocktrap:0.25,fog:0.25,spike:0.25            l4 w5l4_fogspike       ex 0.13 0/10 0 dmg prism53 fog22 spike17 meteor7 | leak smoke9 rockc0.9
+TS=shocktrap:0.25,fog:0.25,spike:0.25            l4 w5l4_fogspike       ex 0.17 0/10 0 dmg prism62 fog18 spike14 meteor6 | leak smoke8 rockc1.6
+TS=shocktrap:0.25,fog:0.25,spike:0.25            l4 w5l4_scott          ex 0.13 7/10 1.9 dmg shocktrap50 prism36 fog13 meteor2 | leak smoke8.1 rockc0.6 lavad0.1
+TS=shocktrap:0.25,fog:0.25,spike:0.25            l4 w5l4_scott          ex 0.17 0/10 0 dmg shocktrap55 prism29 fog13 meteor4 | leak smoke6 rockc1.6 lavad1.4
+TS=shocktrap:0.35,fog:0.35,spike:0.35            l4 w5l4_fogspike       ex 0.13 0/10 0 dmg prism41 fog29 spike23 meteor7 | leak smoke9.4 rockc0.6
+TS=shocktrap:0.35,fog:0.35,spike:0.35            l4 w5l4_fogspike       ex 0.17 0/10 0 dmg prism52 fog24 spike18 meteor5 | leak smoke8.4 rockc1.4
+TS=shocktrap:0.35,fog:0.35,spike:0.35            l4 w5l4_scott          ex 0.13 10/10 17.8 dmg shocktrap55 prism31 fog12 meteor2 | leak smoke0.5 rockc0.4
+TS=shocktrap:0.35,fog:0.35,spike:0.35            l4 w5l4_scott          ex 0.17 1/10 1 dmg shocktrap55 prism30 fog14 meteor1 | leak smoke4.2 lavad2.5 rockc1.2
+TS=shocktrap:0.5,fog:0.5,spike:0.5               l4 w5l4_fogspike       ex 0.13 1/10 0.6 dmg prism45 fog33 spike20 meteor2 | leak smoke9.1 rockc0.6
+TS=shocktrap:0.5,fog:0.5,spike:0.5               l4 w5l4_fogspike       ex 0.17 0/10 0 dmg prism43 fog33 spike22 meteor3 | leak smoke8.5 rockc1.3
+TS=shocktrap:0.5,fog:0.5,spike:0.5               l4 w5l4_scott          ex 0.13 10/10 18.8 dmg shocktrap62 prism26 fog10 meteor2 | leak lavad0.2 rockc0.2
+TS=shocktrap:0.5,fog:0.5,spike:0.5               l4 w5l4_scott          ex 0.17 9/10 9.6 dmg shocktrap59 prism27 fog12 meteor1 | leak lavad2.5 rockc1

@@ -1,0 +1,15 @@
+                                                 l4 w5l4_scott_lens     ex 0.13 10/10 17.6 dmg shocktrap71 prism21 fog6 meteor2 | leak lavad0.6 rockc0.2
+                                                 l4 w5l4_scott_lens     ex 0.17 7/10 4.4 dmg shocktrap71 prism19 fog8 meteor1 | leak lavad4.3 rockc1
+LEAP=emberhound                                  l4 w5l4_scott_lens     ex 0.13 10/10 15.9 dmg shocktrap55 prism38 fog5 meteor2 | leak lavad1.1 rockc0.2 ember0.2
+LEAP=emberhound                                  l4 w5l4_scott_lens     ex 0.17 1/10 1.4 dmg shocktrap57 prism35 fog7 meteor2 | leak lavad5.2 rockc1 ember0.7
+LEAP=emberhound TPOW=shocktrap:0.3,fog:0.6,spike l4 w5l4_scott_lens     ex 0.13 7/10 6.4 dmg prism46 shocktrap37 fog15 meteor2 | leak lavad2.4 rockc1.9 ember1
+LEAP=emberhound TPOW=shocktrap:0.3,fog:0.6,spike l4 w5l4_scott_lens     ex 0.17 0/10 0 dmg prism44 shocktrap38 fog16 meteor2 | leak lavad5 rockc1.9 ember0.7
+LEAP=emberhound,cinderswarm                      l4 w5l4_scott_lens     ex 0.13 9/10 10.5 dmg prism51 shocktrap42 fog5 meteor2 | leak lavad2.9 cinde0.6 ember0.2
+LEAP=emberhound,cinderswarm                      l4 w5l4_scott_lens     ex 0.17 1/10 0.2 dmg prism48 shocktrap43 fog7 meteor2 | leak lavad6.4 cinde1 ember0.9
+LEAP=emberhound,cinderswarm TPOW=shocktrap:0.3,f l4 w5l4_scott_lens     ex 0.13 2/10 1.9 dmg prism59 shocktrap27 fog13 meteor2 | leak lavad3.5 rockc1.9 cinde1.2
+LEAP=emberhound,cinderswarm TPOW=shocktrap:0.3,f l4 w5l4_scott_lens     ex 0.17 0/10 0 dmg prism59 shocktrap26 fog13 meteor2 | leak lavad5.6 rockc1.3 cinde0.6
+LEAP=emberhound                                  l4 A_traced            ex 0.13 8/8 17.9 dmg rail35 prism26 gravity12 mortar10 | leak lavad0.4 smoke0.3 ember0.1
+LEAP=emberhound                                  l4 A_traced            ex 0.15 6/8 14.1 dmg rail33 prism25 gravity13 shocktrap10 | leak ember1.6 lavad0.6 rockc0.6
+LEAP=emberhound                                  l4 A_traced            ex 0.17 6/8 9.4 dmg rail32 prism24 gravity13 shocktrap11 | leak rockc2.1 ember1.5 lavad0.6
+TPOW=shocktrap:0.3,fog:0.6,spike:0.6             l4 w5l4_scott_lens     ex 0.13 10/10 15.8 dmg shocktrap48 prism31 fog19 meteor2 | leak rockc1 lavad0.4
+TPOW=shocktrap:0.3,fog:0.6,spike:0.6             l4 w5l4_scott_lens     ex 0.17 5/10 2.8 dmg shocktrap46 prism32 fog21 meteor1 | leak lavad4.5 rockc1.3 smoke0.2

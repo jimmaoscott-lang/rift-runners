@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 18, 2026 (Opus): Test 132, road traps retuned (S-284, S-285)
+
+Studio 006d90b, read only; scratch copy for the Lab and browser. Mr. Scott: two Overload Traps, two Fogs and four Prisms win Charger Ridge Expert with the traps making most kills; he sent a screenshot and two ideas mid-session (hordes that jump traps; flier hordes do the same). Rebuilt his layout: 10 of 10 at 0.17, Shock Trap 69% of damage; the traps hold the ground at any health. New tools in tools/power-plan/trap-retune/ (run, robot, search, sweep, patch switches, groundhold.mts). Sweeps: a trap alone loses Wave 1, so the check uses walls and damage share; damage cuts alone need about 10%; leaping hounds plus Shock Trap 18% and trap power 0.5 for Spike Pit and Fog pass. New per-level `trapPower` (closed levels untouched), `leapsFog` flag, new smart plans (A_s284.json for both levels), Charger Ridge Expert 0.14, Titan Forge Expert 0.20. Prewrote studio-code/S-284 (18 edits in 4 files), lint and build pass, ground-hold check passes on both levels, browser s284_traps.py 17 of 17 at both sizes; play tests now expect the S-284 health. Hound Intel card rewritten, 0 flags. Ground-hold check added to LEVEL-WORKFLOW. Next: Mr. Scott runs S-284 and S-285, syncs, plays Charger Ridge and Titan Forge on Expert. W6-L1 stage 2 must re-run health and the check.
+
+---
+
 ## Dec 18, 2026 (Opus): W6-L1 Skyport Docks stage 1b, map traced
 
 Studio 006d90b (map c21d8d8, sprites 006d90b), read only. The painting follows the sketch (corners within 0.01); new: the lighthouse is the Anchor (the road passes its lamp and runs behind it), rope bridges, crates. Traced two roads (2,267 and 2,240 world px, worst turn 147 degrees), the four dock tops by colour, open sky as no-build labelled "No tower can stand in open sky", the lighthouse, three bridges; painted-road colour test off (plank road and deck match), the 26 px road clearance covers it. 131 tower spots (tools/placement/w6l1/, docs/W6-L1-map-traced.jpg). Warden moved to (0.58, 0.93) so it does not cover the strong area. Lab on the traced map: health 0.12 / 0.20 / 0.24 / 0.22 (Normal up from 0.19: careless plan 4 of 8 at 0.20); plan A on legal ground (14 of 17 buys moved, plan.mts FIXR) Expert 8 of 8, Anchor 17.1; rule 3 max 7 under; Golem trap and One of each lose Hard and Expert; "required tower: Golem on Hard" alarm is noise (robot without it 39 vs 45). Sprites match the art list; stage 2 note on the painted drones. Brief section 1b.

@@ -46,7 +46,7 @@ async def main():
     ck("its own painting is wired", 'map_w5_l4_charger_ridge' in info['bd'], info['bd'])
     loaded = await pg.evaluate("() => performance.getEntriesByType('resource').map(r => r.name).filter(n => /charger_ridge/.test(n))")
     ck("the painting file was loaded by the page", bool(loaded), loaded)
-    ck("health matches the Lab file", info['bal'] == {**WAVES['balance'], 'expert': 0.17}, info['bal'])
+    ck("health matches the Lab file", info['bal'] == {**WAVES['balance'], 'expert': 0.14}, info['bal'])  # S-284 (0.17 before it is built)
     ck("the Shock Trap is offered", 'shocktrap' in info['defs'], info['defs'])
     ck("two roads", info['nPaths'] == 2, info['nPaths'])
     ck("no sideways scroll", not info['scrollX'])

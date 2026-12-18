@@ -4,6 +4,82 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-284: Road traps retuned (Charger Ridge and Titan Forge)
+
+Status: ready
+Prewritten code: yes (studio-code/S-284)
+Goes with: Test 132 (Dec 18). Batch of two: S-284, then S-285. Sync after S-285.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-284: retune the road traps. Do only this task. S-282 must already be built (S-283 may or may not be).
+
+This is prewritten code: copy studio-code/S-284 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file has FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: use level1.ts.edits.txt (10 blocks).
+- src/balance/sim.ts: use sim.ts.edits.txt (3 blocks).
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt (4 blocks).
+- src/data/intel.ts: use intel.ts.edits.txt (1 block).
+Leave alone: every other file, every picture and sound, every word list, every wave list, and every number not in those blocks. Do not change the Spike Pit or Poison Fog numbers in DEFENDERS. Do not change any other level's health.
+
+What it does, so you can check your work:
+- Ember Hounds leap every road trap (Spike Pit, Poison Fog, Shock Trap) and a Stone Golem cannot hold them.
+- Shock Trap damage: 8.0, 11.5, 16.0; Storm Trap 18.8; Overload Trap 25.9. Cost, size and stun stay.
+- New level field trapPower. Charger Ridge and Titan Forge set { spike: 0.5, fog: 0.5 }. No other level sets it.
+- Charger Ridge Expert health 0.14. Titan Forge Expert health 0.2.
+- The Ember Hound Intel card reads: "A hound of hot ash. The pack is fast. It can leap a trap or a block on the road." and "A flame will not harm it much, and a trap will not stop it."
+
+Must keep working: speech checking, voice fits, Spanish supports, save data, the Shock Trap stopping a charging Rock Charger (S-274), the Eel Strike on The Leviathan Deep (it still leaps a Spike Pit and is still hurt by Poison Fog).
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-284: road traps retuned, Ember Hounds leap traps, trapPower on W5-L4 and W5-L5 (studio-code/S-284)." Add to Mr. Scott's decisions in BUILD.md: "Road traps (Mr. Scott and Claude, Dec 18): no tower holds the ground alone. Ember Hounds leap every road trap and the Golem. A level may set trapPower to scale Spike Pit, Poison Fog and Shock Trap damage on that level; the game and the Lab read it through trapPowerFor. Claude sets it from the ground-hold check. Do not change without Claude."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Charger Ridge, Expert: build your trap layout from Dec 18 (an Overload Trap and a Poison Fog at the first bend of each road, four Prisms). Hound packs run through the traps unhurt, and the layout loses by itself.
+3. A Rock Charger that charges onto a Shock Trap still stops.
+
+CLAUDE TESTS AFTER:
+Studio files equal studio-code/S-284 applied to 006d90b (tools/studio-tests/apply_edits_check.py); lint, build; tools/power-plan/trap-retune/groundhold.mts passes on w5-l4 and w5-l5; tools/studio-tests/w5l4/s284_traps.py 17 of 17 at both sizes; w5l4_play.py 24 of 24 and w5l5_play.py 28 of 28.
+
+---
+
+## S-285: Hounds hop over road traps (look only)
+
+Status: ready
+Prewritten code: no (look only)
+Goes with: S-284. Run after S-284. Sync after this one.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-285: show the leap. Do only this task. S-284 must already be built.
+
+Look only. Change no number and no rule. In src/game/CanvasBattleEngine.ts, where creatures are drawn:
+- When a creature with leapsTraps crosses a Spike Pit or a Shock Trap, or passes a Stone Golem, draw it in a short hop: it rises about half its own height and comes back down as it crosses. A small shadow stays on the road under it.
+- When a creature with leapsFog crosses a Poison Fog, draw the same hop.
+- This is the Ember Hound on Charger Ridge and Titan Forge, and the Eel Strike in World 4 (Spike Pit and Golem only for the eel; it has no leapsFog).
+- The hop is drawing only. The creature's real place on the road, its speed, its hit area and what towers aim at do not change.
+- No flashes. With Reduced Motion on, draw no hop; show the small shadow only.
+- Keep it cheap: no new picture files, no particles per frame. It must not slow a wave of 18 hounds on a Chromebook.
+Leave alone: src/data/level1.ts, src/balance/sim.ts, src/data/intel.ts, every other file, every number.
+
+Must keep working: everything in S-284, the Shock Trap sparks (S-275), the Rock Charger charge.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-285: leaping creatures hop over road traps (look only)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On Charger Ridge, hounds visibly hop over a Shock Trap, a Poison Fog and a Spike Pit, and the hop looks right to you.
+3. With Reduced Motion on there is no hop.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+level1.ts, sim.ts and intel.ts unchanged from S-284; s284_traps.py still 17 of 17 at both sizes; screenshots of the hop at both sizes with and without Reduced Motion; frame time on a Wave 6 hound pack with and without the hop.
+
+---
+
 ## S-283: The World 5 boss victory video
 
 Status: ready

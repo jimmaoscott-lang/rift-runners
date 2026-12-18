@@ -229,3 +229,7 @@ Because the code batch is large, stage 2 should be an Opus session.
 **Answers (Mr. Scott, Dec 18): yes to both picks.** 1. The Drone Bay launches two small drones you can see fly out, zap and fly back. 2. Keep the map mostly open sky, towers only on the four docks. Question 3 needed no answer: he paints the map when he has AI Studio time.
 
 Decided without asking (reading and balance are Claude's call): the pool and its changes; syllable tiles and the syllable Slow blend; whole-word speech checking with relaxed vowels accepted; runes tap only in World 6; tap choice rules; drones zap; the Glider and Bot alone first; Smoke Shades held to Wave 3; an Easy wave list at 0.6; the draft health; the Anchor called "the airport" in orders.
+
+## Trap retune (Dec 18, Test 132)
+
+Road traps were retuned after this brief: Ember Hounds leap road traps and the Golem, Shock Trap damage is 18% of the numbers above, and Spike Pit and Poison Fog run at trap power 0.5 on Charger Ridge and Titan Forge. Skyport Docks health in this brief was set with the old Shock Trap numbers: stage 2 starts by re-running it, running the ground-hold check and setting the trap power. Details: [Test 132](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) and [docs/BALANCE-RESULTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BALANCE-RESULTS.md).

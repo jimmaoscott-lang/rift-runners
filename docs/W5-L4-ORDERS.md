@@ -85,14 +85,14 @@ Same design as Lava Steps and Obsidian Hall (DESIGN.md 23): a card before Waves 
 The names (Rock Charger, Ember Hound, Shock Trap, Storm Trap, Overload Trap) are titles, shown as on every card; the text under each is checked.
 
 - **Rock Charger:** A beast of rock. It has a big horn. If you hit it, it will charge and run fast. A shock or a stun will stop the charge.
-- **Ember Hound:** A hound of hot ash. The hound pack is fast. A flame will not harm it much.
+- **Ember Hound:** A hound of hot ash. The pack is fast. It can leap a trap or a block on the road. A flame will not harm it much, and a trap will not stop it. (changed Dec 18, S-284: the pack leaps road traps and the Golem)
 - **Shock Trap:** Set it on the road. It will zap a beast on it and stop it cold for a bit. Two at most.
 - **Storm Trap:** A wide trap.
 - **Overload Trap:** It can zap hard, but it will stun less.
 
 <!-- check: w5-l4 -->
 > A beast of rock. It has a big horn. If you hit it, it will charge and run fast. A shock or a stun will stop the charge.
-> A hound of hot ash. The hound pack is fast. A flame will not harm it much.
+> A hound of hot ash. The pack is fast. It can leap a trap or a block on the road. A flame will not harm it much, and a trap will not stop it.
 > Set it on the road. It will zap a beast on it and stop it cold for a bit. Two at most.
 > A wide trap.
 > It can zap hard, but it will stun less.

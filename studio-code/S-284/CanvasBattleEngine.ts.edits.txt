@@ -1,0 +1,46 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (4 edits)
+Written and tested by Claude on Studio commit 006d90b. Apply the edits in order. For each one, find the text (it appears
+exactly once), replace it with the new text. Keep the spaces exactly. If a FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 4 (inside: the import from '../data/level1') =====
+----- FIND this exact text (it appears once; keep every space) -----
+import {
+  CREATURE_HEALTH_SPREAD,
+  CREATURES,
+----- REPLACE it with this exact text -----
+import {
+  CREATURE_HEALTH_SPREAD,
+  trapPowerFor,
+  CREATURES,
+----- END EDIT -----
+
+===== EDIT 2 of 4 (inside: def.type === 'spike') =====
+----- FIND this exact text (it appears once; keep every space) -----
+            this.damageCreature(cr, (st.dps || 12) * rateBoost * dt, {
+              damageType: 'physical',
+----- REPLACE it with this exact text -----
+            // S-284: road trap power for this level (1 unless the level sets trapPower).
+            this.damageCreature(cr, (st.dps || 12) * trapPowerFor(this.level, def.type) * rateBoost * dt, {
+              damageType: 'physical',
+----- END EDIT -----
+
+===== EDIT 3 of 4 (inside: def.type === 'shocktrap') =====
+----- FIND this exact text (it appears once; keep every space) -----
+            this.damageCreature(cr, (st.dps || 0) * rateBoost * dt, {
+              damageType: 'electric',
+----- REPLACE it with this exact text -----
+            this.damageCreature(cr, (st.dps || 0) * trapPowerFor(this.level, def.type) * rateBoost * dt, {
+              damageType: 'electric',
+----- END EDIT -----
+
+===== EDIT 4 of 4 (inside: def.type === 'fog') =====
+----- FIND this exact text (it appears once; keep every space) -----
+          if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx) {
+            this.damageCreature(cr, (st.dps || 0) * rateBoost * dt, {
+              damageType: 'acid',
+----- REPLACE it with this exact text -----
+          if (CREATURES[cr.type].leapsFog) continue; // S-284: the Ember Hound leaps the fog
+          if (Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx) {
+            this.damageCreature(cr, (st.dps || 0) * trapPowerFor(this.level, def.type) * rateBoost * dt, {
+              damageType: 'acid',
+----- END EDIT -----

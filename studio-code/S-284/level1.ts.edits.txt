@@ -1,0 +1,124 @@
+EDITS FOR src/data/level1.ts  (10 edits)
+Written and tested by Claude on Studio commit 006d90b. Apply the edits in order. For each one, find the text (it appears
+exactly once), replace it with the new text. Keep the spaces exactly. If a FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 10 (inside: CreatureDef, the leapsTraps line) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  leapsTraps?: boolean;
+  // S-204: a Stone Golem can never hold it (the Leviathan).
+----- REPLACE it with this exact text -----
+  leapsTraps?: boolean;
+  // S-284: it also leaps a Poison Fog (the Ember Hound). The Eel Strike does not have this, so World 4 plays as before.
+  leapsFog?: boolean;
+  // S-204: a Stone Golem can never hold it (the Leviathan).
+----- END EDIT -----
+
+===== EDIT 2 of 10 (inside: LevelConfig, before wavesByDifficulty) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // Optional wave list for one difficulty. Uses only creature types already in waves. Missing = use waves.
+
+----- REPLACE it with this exact text -----
+  // S-284: road trap power on this level. Multiplies the damage over time of a road trap (Spike Pit, Poison Fog, Shock
+  // Trap) on this level only. The game and the Balance Lab both read it through trapPowerFor. Missing = 1 (no change).
+  // Claude sets it from the ground-hold check (docs/LEVEL-WORKFLOW.md). Do not change without Claude.
+  trapPower?: Partial<Record<DefenderType, number>>;
+  // Optional wave list for one difficulty. Uses only creature types already in waves. Missing = use waves.
+
+----- END EDIT -----
+
+===== EDIT 3 of 10 (inside: just above getLevelWaves) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export function getLevelWaves(level: LevelConfig, difficulty: DifficultyId): WaveDef[] {
+----- REPLACE it with this exact text -----
+// S-284: the road trap power for one tower type on one level (1 when the level sets none).
+export function trapPowerFor(
+  level: { trapPower?: Partial<Record<DefenderType, number>> } | undefined,
+  type: string
+): number {
+  const v = level?.trapPower?.[type as DefenderType];
+  return typeof v === 'number' && v >= 0 ? v : 1;
+}
+
+export function getLevelWaves(level: LevelConfig, difficulty: DifficultyId): WaveDef[] {
+----- END EDIT -----
+
+===== EDIT 4 of 10 (inside: DEFENDERS.shocktrap, the comment and the five damage numbers) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // it. Both specialties open with the tower. The Balance Lab fights it with behavior 'shocktrap'. Do not change without Claude.
+  shocktrap: {
+----- REPLACE it with this exact text -----
+  // it. Both specialties open with the tower. The Balance Lab fights it with behavior 'shocktrap'. Do not change without Claude.
+  // S-284 (Dec 18): damage cut to 18% of the planned numbers (two Overload Traps were holding both roads of Charger
+  // Ridge alone). The stun is unchanged: its job is to stop a charge, not to clear the road.
+  shocktrap: {
+----- END EDIT -----
+
+===== EDIT 5 of 10 (inside: DEFENDERS.shocktrap levels) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      { dps: 44.5, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+      { dps: 64.0, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+      { dps: 88.9, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+----- REPLACE it with this exact text -----
+      { dps: 8.0, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+      { dps: 11.5, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+      { dps: 16.0, radius: 2.8, zapStun: 0.8, zapEvery: 4 },
+----- END EDIT -----
+
+===== EDIT 6 of 10 (inside: DEFENDERS.shocktrap, Storm Trap) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        stats: { dps: 104.6, radius: 3.4, zapStun: 0.8, zapEvery: 4 },
+----- REPLACE it with this exact text -----
+        stats: { dps: 18.8, radius: 3.4, zapStun: 0.8, zapEvery: 4 },
+----- END EDIT -----
+
+===== EDIT 7 of 10 (inside: DEFENDERS.shocktrap, Overload Trap) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        stats: { dps: 143.9, radius: 2.8, zapStun: 0.6, zapEvery: 6 },
+----- REPLACE it with this exact text -----
+        stats: { dps: 25.9, radius: 2.8, zapStun: 0.6, zapEvery: 6 },
+----- END EDIT -----
+
+===== EDIT 8 of 10 (inside: CREATURES.emberhound) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    id: 'emberhound',
+    name: 'Ember Hound',
+    hp: 110,
+    speed: 2.4,
+    anchor: 1,
+    shards: 3,
+    hit: 10,
+    size: 1.0,
+    fireResist: 0.6,
+  },
+----- REPLACE it with this exact text -----
+    id: 'emberhound',
+    name: 'Ember Hound',
+    hp: 110,
+    speed: 2.4,
+    anchor: 1,
+    shards: 3,
+    hit: 10,
+    size: 1.0,
+    fireResist: 0.6,
+    // S-284 (Mr. Scott's idea, Dec 18): the pack leaps every road trap (Spike Pit, Poison Fog, Shock Trap) and a Stone
+    // Golem cannot hold it, so no trap holds a road alone. Do not change without Claude.
+    leapsTraps: true,
+    leapsFog: true,
+  },
+----- END EDIT -----
+
+===== EDIT 9 of 10 (inside: W5_LEVEL4, the balance line) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  balance: { easy: 0.06, normal: 0.09, hard: 0.12, expert: 0.17 }, // S-270: smart plans on the traced map (Dec 17). S-273: Expert 0.17 from Mr. Scott's dial play (health 130%, Dec 17)
+----- REPLACE it with this exact text -----
+  balance: { easy: 0.06, normal: 0.09, hard: 0.12, expert: 0.14 }, // S-270: smart plans on the traced map (Dec 17). S-284: Expert 0.14 with the trap retune (Dec 18; S-273's 0.17 was set while traps held the roads)
+  trapPower: { spike: 0.5, fog: 0.5 }, // S-284: ground-hold check (Dec 18). Do not change without Claude.
+----- END EDIT -----
+
+===== EDIT 10 of 10 (inside: W5_LEVEL5, the balance line) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  balance: { easy: 0.11, normal: 0.23, hard: 0.19, expert: 0.19 },
+----- REPLACE it with this exact text -----
+  balance: { easy: 0.11, normal: 0.23, hard: 0.19, expert: 0.2 }, // S-284: Expert 0.20 with the trap retune (Dec 18)
+  trapPower: { spike: 0.5, fog: 0.5 }, // S-284: ground-hold check (Dec 18). Do not change without Claude.
+----- END EDIT -----

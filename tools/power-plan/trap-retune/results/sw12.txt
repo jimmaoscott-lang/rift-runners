@@ -1,0 +1,17 @@
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 s_w5l5_21           ex 0.19 0/10 0 dmg prism78 shocktrap10 fog7 spike3 | leak obsid4.7 lavad0.3 firee0.2
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 s_w5l5_22           ex 0.19 0/10 0 dmg prism70 shocktrap10 fog10 spike8 | leak ashim3.9 ember2.8 smoke2.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 w5l5_A_new fresh    ex 0.19 8/8 15.4 dmg plasma34 tesla16 cryo15 prism14 | leak ashti0.3 ember0.3 lavad0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 w5l5_A_new fresh    ex 0.21 8/8 13.3 dmg plasma34 cryo17 tesla16 prism13 | leak ashti0.4 lavad0.3
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 w5l5_A_new fresh    ex 0.22 7/8 11 dmg plasma34 tesla17 cryo17 prism13 | leak ashti0.5 lavad0.3 firee0.3
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 w5l5_A_new          ex 0.2 8/8 15.8 dmg plasma35 tesla16 cryo16 prism13 | leak ember0.3 ashti0.3
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 w5l5_A_new          ex 0.21 7/8 7.4 dmg plasma34 cryo16 tesla16 prism13 | leak ashti0.8 firee0.3 ember0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 w5l5_A_new          ex 0.22 8/8 7.4 dmg plasma34 cryo17 tesla16 prism13 | leak ashti0.8 ember0.3 lavad0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 w5l5_A_new          ex 0.23 8/8 3.1 dmg plasma34 cryo17 tesla16 prism13 | leak ashti1 ember0.3 smoke0.1
+                                                 l5 w5l5_A_new          ex 0.19 8/8 17.6 dmg plasma34 cryo16 tesla16 prism13 | leak lavad0.1 ashti0.1
+                                                 l5 w5l5_A_new          ex 0.21 8/8 6 dmg plasma33 cryo16 tesla16 prism13 | leak ashti0.9
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 B_traced            ea 0.11 8/8 20 dmg tesla51 archer20 plasma11 ember10 | leak 
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 B_traced            ha 0.19 0/8 0 dmg tesla54 archer24 plasma11 flame4 | leak smoke10
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 B_traced            no 0.23 0/8 0 dmg tesla56 archer25 plasma10 ember3 | leak smoke10
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 w5l5_A_new          ea 0.11 8/8 20 dmg plasma27 prism24 harpoon14 tesla14 | leak 
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 w5l5_A_new          ha 0.19 8/8 20 dmg plasma35 cryo16 tesla15 prism15 | leak 
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 w5l5_A_new          no 0.23 8/8 19 dmg plasma33 cryo16 prism16 tesla14 | leak smoke0.5

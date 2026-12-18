@@ -1,0 +1,24 @@
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_101           ex 0.17 8/8 18 dmg tesla33 rail25 frost17 mortar9 | leak lavad0.5 ember0.4 ashim0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_101           ex 0.18 7/8 16.4 dmg tesla33 rail24 frost17 mortar9 | leak lavad0.9 ember0.6 ashim0.3
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_101           ex 0.19 7/8 15.9 dmg tesla33 rail23 frost17 mortar9 | leak lavad1 ember0.6 ashim0.3
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_202           ex 0.17 6/8 10.4 dmg tesla36 plasma35 mortar21 frost3 | leak rockc0.8 lavad0.5 ashti0.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_202           ex 0.18 4/8 5.1 dmg plasma35 tesla35 mortar22 gravity3 | leak ashti0.8 lavad0.6 ember0.6
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_202           ex 0.19 3/8 0.6 dmg plasma36 tesla34 mortar22 gravity3 | leak lavad1.3 rockc1 ashti1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_303           ex 0.17 5/8 10.4 dmg plasma46 tesla15 flame14 rocket13 | leak lavad1.9 ember0.4 ashti0.3
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_303           ex 0.18 4/8 5.4 dmg plasma46 tesla15 flame14 rocket12 | leak lavad2.1 ashim0.9 ember0.9
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_303           ex 0.19 4/8 7 dmg plasma47 tesla15 flame14 rocket11 | leak lavad2.5 ashim0.8 ember0.6
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_404           ex 0.17 8/8 20 dmg plasma33 cryo17 tesla16 prism14 | leak 
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_404           ex 0.18 8/8 19.6 dmg plasma34 cryo16 tesla16 prism14 | leak lavad0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x17_404           ex 0.19 8/8 19.6 dmg plasma34 cryo16 tesla16 prism13 | leak lavad0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_101           ex 0.17 6/8 11.5 dmg tesla42 rail22 prism17 mortar10 | leak lavad2 ashti0.3 ember0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_101           ex 0.18 4/8 7 dmg tesla42 rail21 prism17 mortar9 | leak lavad2.4 ashti0.5
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_101           ex 0.19 1/8 1.8 dmg tesla42 rail21 prism16 mortar10 | leak lavad3.3 ashti0.9
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_202           ex 0.17 8/8 15.5 dmg tesla34 prism20 mortar20 plasma13 | leak rockc1.1 lavad0.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_202           ex 0.18 8/8 13.9 dmg tesla33 mortar20 prism20 plasma14 | leak rockc1.6 lavad0.4 ember0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_202           ex 0.19 8/8 13.1 dmg tesla33 mortar22 prism20 plasma13 | leak rockc1.8 lavad0.5 ember0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_303           ex 0.17 8/8 14.8 dmg plasma45 tesla15 flame13 rocket13 | leak lavad1.6 ember0.3 ashim0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_303           ex 0.18 6/8 8.9 dmg plasma45 tesla15 flame14 rocket12 | leak lavad2.4 ashim0.9 ember0.5
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_303           ex 0.19 3/8 3.9 dmg plasma46 tesla15 flame14 rocket12 | leak lavad3.4 ashti0.6 ashim0.5
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_404           ex 0.17 5/8 6 dmg plasma39 cryo21 tesla19 mortar9 | leak lavad1.1 ashti0.8 ember0.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_404           ex 0.18 5/8 10.3 dmg plasma38 cryo22 tesla20 mortar10 | leak lavad1.6 ember0.4 ashti0.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l5 g5x18_404           ex 0.19 0/8 0 dmg plasma38 cryo22 tesla19 mortar10 | leak lavad2.5 ashti1 smoke0.4

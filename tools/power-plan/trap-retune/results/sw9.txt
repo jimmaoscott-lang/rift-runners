@@ -1,0 +1,16 @@
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_scott          ex 0.12 8/10 10.3 dmg prism50 shocktrap28 fog20 meteor2 | leak lavad2 smoke1.5 rockc0.3
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_scott_lens     ex 0.12 4/10 4.4 dmg prism52 shocktrap28 fog18 meteor2 | leak lavad2.7 rockc2.1 smoke0.8
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_wall6_lens     ex 0.12 3/10 1.5 dmg prism49 shocktrap29 fog18 meteor2 | leak lavad3.4 rockc2.5 ember1.6
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_101             ex 0.12 6/8 9.9 dmg mortar31 prism22 tesla16 harpoon12 | leak rockc1.3 lavad1.3 cinde1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_101             ex 0.13 5/8 7.6 dmg mortar31 prism21 tesla17 harpoon12 | leak cinde2.1 lavad1.5 rockc1.3
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_101             ex 0.14 4/8 4.8 dmg mortar31 prism21 tesla17 harpoon12 | leak cinde2.9 rockc1.6 lavad1.6
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_202             ex 0.12 7/8 13.5 dmg tesla35 rocket19 rail13 harpoon11 | leak ember3.8 cinde0.8 lavad0.4
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_202             ex 0.13 6/8 12.1 dmg tesla35 rocket19 rail13 harpoon11 | leak ember4.8 cinde1.1 lavad0.3
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_202             ex 0.14 6/8 10.6 dmg tesla36 rocket18 rail13 flame11 | leak ember4 cinde1.6 lavad0.5
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_303             ex 0.12 7/8 12 dmg tesla29 rocket17 mortar16 harpoon11 | leak cinde1.5 rockc1.3 lavad0.5
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_303             ex 0.13 6/8 11.1 dmg tesla29 rocket18 mortar15 harpoon11 | leak cinde1.8 rockc1.5 lavad0.6
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_303             ex 0.14 5/8 6.5 dmg tesla28 rocket17 mortar15 harpoon11 | leak rockc2.9 cinde2.4 smoke0.6
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_404             ex 0.12 8/8 18.1 dmg tesla39 prism28 rocket15 mortar11 | leak rockc0.6
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_404             ex 0.13 8/8 17 dmg tesla40 prism28 rocket14 mortar11 | leak rockc0.9 lavad0.1
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 g4x_404             ex 0.14 8/8 15.5 dmg tesla39 prism27 rocket15 mortar11 | leak rockc1.3 lavad0.3
+LEAP=emberhound TPOW=spike:0.5,fog:0.5           l4 w5l4_A_new          ex 0.12 8/8 17.1 dmg tesla54 gravity26 rocket9 fog5 | leak rockc0.9 smoke0.1

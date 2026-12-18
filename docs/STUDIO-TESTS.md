@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 132: road traps hold the ground alone (Studio 006d90b, December 18, Opus)
+
+Mr. Scott's report: on Charger Ridge two Overload Traps, two Poison Fogs and four Prisms win Expert, and the traps make most of the kills. He sent a screenshot of the layout (trap then fog at the first bend of each road, Prisms inside the second bend).
+
+- **Build:** Studio 006d90b, read only. Lint and build pass.
+- **Confirmed in the Lab** (his layout read off the screenshot, Expert 0.17, 95% reader, 10 seeds): wins 10 of 10. Shock Traps 69% of the damage and 77% of the kills, all traps 89% of the kills. At health 0.28 and 0.36 the traps still kill every ground creature; the plan loses only to Lava Drakes. Fog and Blade Pits with four Prisms, no Shock Trap: 10 of 10 at 0.17.
+- **Why:** a road trap hurts every creature standing on it, with no limit, and creature health on this level is low (two roads split the towers, so health was set low; one trap per road is at full strength on each). The Shock Trap's planned numbers were far above the other traps.
+- **Titan Forge:** the same traps lose there (0 of 10 for the best walls a search found) because of its flier flocks, as Mr. Scott guessed. It passes the new check before and after.
+- **The fix (prewritten, [S-284](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), studio-code/S-284):** Ember Hounds leap every road trap and the Golem (Mr. Scott's idea); Shock Trap damage 18% of before; Spike Pit and Poison Fog at half damage on Charger Ridge and Titan Forge only (new per-level trap power, closed levels untouched); Charger Ridge Expert 0.17 to 0.14, Titan Forge Expert 0.19 to 0.20. S-285 draws the hop (look only).
+- **After, on the scratch copy:** ground-hold check passes on both levels. Charger Ridge Expert 0.14: his layout 1 of 10 (with Lenses 1 of 10, all six traps 0 of 10, Fog and Blade Pits 1 of 10); top trap 25 to 29% of damage; new smart plan A 8 of 8, Anchor 15.5 (0.15: 6 of 8). Easy, Normal, Hard: plan A 8 of 8; careless plan wins Easy, loses Normal and Hard; robot winning plans 82, 64, 36 (before 83, 65, 43). Titan Forge Expert 0.20: plan A 8 of 8, Anchor 15.8 (0.21: 7 of 8); robot 86, 61, 43 (before 86, 65, 49).
+- **Browser:** tools/studio-tests/w5l4/s284_traps.py 17 of 17 at 1366 x 768 and 1093 x 614 (hounds unhurt by all three traps, half power on the two levels, full power on Obsidian Hall, Eel Strike unchanged). Charger Ridge play test 24 of 24 and Titan Forge 28 of 28 (their health lines now expect S-284). Console clean.
+- **Not tested:** audio, a real mic, the speech worker, a Chromebook. The hop look (S-285) is not built yet.
+- **How sure:** sure the traps were holding the roads and that the fix ends it in the Lab. Less sure about Expert 0.14 as a feel: the Lab's best plan sets it, and Mr. Scott's play is the final check. The hand-built walls are strong, but a person may find a stronger one.
+
+**Problems:**
+1. Rank 2 (sure): road traps hold Charger Ridge alone on every difficulty. Fix: S-284.
+2. Rank 3 (sure): leaping creatures show no jump (the Eel Strike has none either). Fix: S-285.
+3. Rank 3 (note): in the Lab the Eel Strike leaps Poison Fog; in the game the fog hurts it. The game is the easier of the two, so The Leviathan Deep stays as tuned. Left alone.
+4. Watch: in the robot's best plans one tower type sometimes deals over half the damage (Tesla 53 to 60% on Charger Ridge). Report only; the check judges traps.
+5. For W6-L1 stage 2: the Shock Trap numbers changed, so re-run its health and the ground-hold check and set its trap power before prompts are written.
+
+---
+
 ## Test 131: S-282, white gap on the Ashfall Titan (Studio b6c337d, December 17)
 
 - **Code:** `src/game/sprites.ts` equals studio-code/S-282 applied to 2124dab (3 of 3 edits). Only that file and the session log changed.
