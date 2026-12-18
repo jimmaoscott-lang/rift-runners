@@ -8,7 +8,7 @@ Written December 17, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 |---|---|
 | World gate | Power Plan numbers locked (yes, Dec 9). World 6 word plan: W6-L1 pool rewritten today at the new made-up word share (0.15) and checked, 0 flags. World 6 art list started today (Level 1). |
 | Words, runes, clips | Pool in `docs/word-plan.json` (W6-L1): 64 real words (29 compound, 35 VC/CV), 12 runes (all tap only), 8 Spanish swap sets, 0 flags in both checkers. Locks: compound words, VC/CV. |
-| Map | Sketch only (section 1). Next: Mr. Scott paints it (stage 1b). |
+| Map | Sketch approved (Mr. Scott, Dec 18: keep the open sky). Next: Mr. Scott paints it (stage 1b). |
 | Tower and creatures | Drone Bay, Sky Glider, Hover Bot at their planned numbers, with one call: drones zap (section 3). |
 | Waves and balance | Draft on the sketch (sections 5 and 7). Rule 3 passes. Golem trap loses Hard and Expert. |
 | Reading text | 48 orders, 6 scout reports with a sequence question, Intel and tower card text: 0 flags. 3 new clip words outside the pool (bot, crash, blow). |
@@ -182,5 +182,7 @@ Because the code batch is large, stage 2 should be an Opus session.
 1. **The drones.** My pick: the Drone Bay launches two small drones you can see fly out to a creature, zap it, and fly back. The other way: no drones on screen, just a zap line from the tower (simpler, a little less fun to watch).
 2. **A map with very little ground.** Towers can stand only on the four docks; the rest is open sky. My pick: keep it, because it makes long reach matter and every World 6 map can use sky in its own way. The other way: bigger docks, so it plays more like World 5.
 3. **When to paint the map.** The map is the next step (stage 1b). Paint it when you have AI Studio time; it does not need Titan Forge or Charger Ridge to be closed first.
+
+**Answers (Mr. Scott, Dec 18): yes to both picks.** 1. The Drone Bay launches two small drones you can see fly out, zap and fly back. 2. Keep the map mostly open sky, towers only on the four docks. Question 3 needed no answer: he paints the map when he has AI Studio time.
 
 Decided without asking (reading and balance are Claude's call): the pool and its changes; syllable tiles and the syllable Slow blend; whole-word speech checking with relaxed vowels accepted; runes tap only in World 6; tap choice rules; drones zap; the Glider and Bot alone first; Smoke Shades held to Wave 3; an Easy wave list at 0.6; the draft health; the Anchor called "the airport" in orders.

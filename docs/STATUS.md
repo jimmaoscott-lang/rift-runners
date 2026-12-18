@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 17, 2026 (the World 6 brief, W6-L1 Skyport Docks, is written; Titan Forge is built and passes). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 18, 2026 (W6-L1 Skyport Docks brief written and its questions answered; the map painting is next). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -58,7 +58,7 @@ Updated December 17, 2026 (the World 6 brief, W6-L1 Skyport Docks, is written; T
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
-- **Mr. Scott, World 6:** answer the two questions at the end of the [W6-L1 brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L1.md) (section 13), then, when you have AI Studio time, paint the Skyport Docks map from the [World 6 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W6.md) (W6-L1-A) and sync. Claude (Opus) traces it next (stage 1b). The three sprites can be banked any time.
+- **Mr. Scott, World 6:** questions answered Dec 18 (visible drones, open sky map kept). When you have AI Studio time, paint the Skyport Docks map from the [World 6 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W6.md) (W6-L1-A) and sync. Claude (Opus) traces it next (stage 1b). The three sprites can be banked any time.
 - **Mr. Scott, when convenient:** on a part screen, listen to the five new scan clips; read one Rift Seal aloud twice on the mic.
 - **Mr. Scott, next:** in AI Studio run S-282, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Then play Titan Forge on Normal and Expert, 10 words on the mic (stage 8), and report only problems. Expert has very little room to go up (BRIEF-W5-L5 section 13). Claude checks S-282 next session (Sonnet).
 - **Mr. Scott, when convenient:** on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (148); if Charger Ridge is already checked, only heart is new (first section).

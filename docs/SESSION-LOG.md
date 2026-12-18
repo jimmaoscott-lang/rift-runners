@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 18, 2026 (Opus): W6-L1 answers
+
+Mr. Scott said yes to both picks: the Drone Bay shows two small drones flying out, zapping and flying back; the Skyport Docks map stays mostly open sky with towers only on the docks. Recorded in the brief (section 13), AI-STUDIO.md decisions, CHECKLIST, STATUS and LEVEL-WORKFLOW. Next: he paints the map (stage 1b).
+
+---
+
 ## Dec 17, 2026 (Opus): W6-L1 Skyport Docks brief, World 6 gate
 
 Studio b6c337d, read only (scratch copy for the Lab). World gate: Power Plan locked; W6-L1 pool rewritten at made-up word share 0.15 (64 real, 12 runes, all runes tap only; tools/power-plan/step9w6l1/mkpool.py; 0 flags in both checkers); docs/ART-LIST-W6.md started. Brief docs/BRIEF-W6-L1.md: sky docks map (coverage 1.05, open sky no-build, three bridges), Drone Bay with zap damage, Sky Glider, Hover Bot, waves with an Easy list at 0.6, draft health 0.12 / 0.19 / 0.24 / 0.22 (robot 86, about 71, 45, 20 to 30), plan A (two Teslas swapped for Drone Bays) 8 of 8 on Expert with a 95% reader (Anchor 16.5), plan B wins Easy only and half of Normal, rule 3 passes (max 5 under), Golem trap 0 of 8 on Hard and Expert, "One of each" wins Hard and Expert 6 of 8 (watch). Syllable tiles, speech and tap choice rules designed (DESIGN.md). 48 orders, six scout reports (sequence question), Intel and tower text: 0 flags (docs/W6-L1-ORDERS.md, tools/battle-orders/w6l1_orders.py). Next: Mr. Scott answers two questions and paints the map.
