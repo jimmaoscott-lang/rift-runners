@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 18, 2026 (W6-L1 Skyport Docks brief written and its questions answered; the map painting is next). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 18, 2026 (World 5 boss video made, S-283 ready; the Skyport Docks map is synced, Studio c21d8d8, and the trace is next). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 18, 2026 (W6-L1 Skyport Docks brief written and its questions a
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 18 (Opus): **World 5 boss victory video made** from Mr. Scott's three clips (AI Studio froze trying to stitch them; nothing was lost). 19.3 s, 1280 x 720, 4.3 MB, no flashes, black bars removed. [S-283](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) adds it (download the file, attach it in a new AI Studio chat). Scratch test 14 of 14 at both sizes. The Skyport Docks map is synced (Studio c21d8d8); the trace (stage 1b) is next.
 - Dec 17 (Opus): **World 6 started: the W6-L1 Skyport Docks brief is written** ([docs/BRIEF-W6-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L1.md)). The first two-syllable words (compound words and VC/CV), with syllable tiles designed (each tile a syllable, Slow blend syllable by syllable, runes tap only). Map: four floating docks in open sky (sketch: [docs/W6-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L1-map-sketch.png)). New tower Drone Bay (drones zap, so they pass the Hover Bot's shell), new creatures Sky Glider and Hover Bot. Draft health 0.12 / 0.19 / 0.24 / 0.22; smart plan A wins Expert 8 of 8; rule 3 passes; Golem trap loses Hard and Expert. Orders, scout reports and card text: 0 flags. Art list: [docs/ART-LIST-W6.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W6.md).
 - Dec 17 (Test 131, Sonnet): **S-282 synced (Studio b6c337d), passed.** Titan Forge 28 of 28 and Charger Ridge 24 of 24 at both sizes. Next for Mr. Scott: look for the white patch once, listen to Titan Forge (stage 4), play Charger Ridge and Titan Forge. Idea parked: a point-target aiming weapon (CHECKLIST).
 - Dec 17 (Test 130, Sonnet): **Titan Forge is built and passes** (Studio 2124dab, S-279 to S-281). Browser 28 of 28 at both sizes; Charger Ridge still 24 of 24. One small flaw: a white patch on the Titan, fixed by [S-282](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Mr. Scott: Charger Ridge is not done yet. Report: [Test 130](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

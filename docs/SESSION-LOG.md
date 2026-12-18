@@ -4,6 +4,10 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 18, 2026 (Opus): World 5 boss video (S-283)
+
+AI Studio froze while stitching the World 5 boss clips ("Failed to restore"); after a reload it reported no file changes after S-282. Mr. Scott shared the three clips by Drive link (environment now allows drive.google.com and drive.usercontent.google.com; the Drive connector is a different account). Claude made the video: clip 1 from 0.25 s, clip 2 whole, clip 3 to 7.5 s with its first 68 frames zoomed past the black bars (tools/boss-video/debar.py), short sound fades at the cuts, loudnorm I=-15, 0.6 s fade out, two-pass H.264 1650k + AAC 128k 44.1 kHz. Result 19.25 s, 4,311,341 bytes, largest brightness jump 14.5 (limit 51). Stored in studio-code/S-283 with prompt S-283 (attach the file in a new chat; AI Studio never edits video, added to AI-STUDIO.md decisions and CLAUDE.md). Scratch copy of Studio b6c337d: lint, build, tools/studio-tests/s283_w5_video.py 14 of 14 at both sizes. Skyport Docks map synced (Studio c21d8d8); trace next.
+
 ## Dec 18, 2026 (Opus): W6-L1 answers
 
 Mr. Scott said yes to both picks: the Drone Bay shows two small drones flying out, zapping and flying back; the Skyport Docks map stays mostly open sky with towers only on the docks. Recorded in the brief (section 13), AI-STUDIO.md decisions, CHECKLIST, STATUS and LEVEL-WORKFLOW. Next: he paints the map (stage 1b).

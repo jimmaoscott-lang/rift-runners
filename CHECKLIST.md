@@ -449,7 +449,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] World 6 gate (Opus, Dec 17): Power Plan locked (Dec 9); W6-L1 pool rewritten at made-up word share 0.15 and checked (0 flags); World 6 art list started (docs/ART-LIST-W6.md)
   - [x] W6-L1 brief (stage 1, Opus, Dec 17): docs/BRIEF-W6-L1.md. Floating docks in open sky (coverage 1.05), Drone Bay (drones zap), Sky Glider, Hover Bot, waves with an Easy list, draft health 0.12 / 0.19 / 0.24 / 0.22, plan A 8 of 8 on Expert (Anchor 16.5), rule 3 passes, Golem trap loses Hard and Expert, syllable tiles designed, 48 orders, six scout reports (sequence), card text (0 flags)
   - [x] W6-L1 questions answered (Mr. Scott, Dec 18): yes to both picks, visible drones and a map that is mostly open sky
-  - [ ] W6-L1 stage 1b: Mr. Scott paints and syncs the map (docs/ART-LIST-W6.md, W6-L1-A); Claude (Opus) traces it and resets health
+  - [x] W6-L1 map painted and synced (Studio c21d8d8, Dec 18)
+  - [ ] W6-L1 stage 1b: Claude (Opus) traces the map and resets health
   - [ ] W6-L1 stage 2 (Opus, the syllable tile code is large): prewrite syllable tiles, Slow blend, rule cards, speech, words, World batch
   - [ ] W6-L1 sprites banked: Drone Bay, Sky Glider, Hover Bot
 - [ ] Idea parked (Mr. Scott, Dec 17): a point-target aiming weapon. Claude's note: for the Plasma Cannon, a tap-to-aim override on top of automatic fire keeps the Lab results valid (assume about half the shots land on a better point). Revisit when a later weapon fits, then write the Lab rule first and the prompt after.

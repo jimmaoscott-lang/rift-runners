@@ -4,6 +4,41 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-283: The World 5 boss victory video
+
+Status: ready
+Prewritten code: yes (studio-code/S-283: the finished video and one line)
+Goes with: Mr. Scott's Titan clips (Dec 18). Run by itself in a NEW AI Studio chat. Sync now.
+
+Before you paste:
+1. Download the finished video: https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-283/w5-boss-victory.mp4 (it saves to your Downloads, 4.3 MB).
+2. In AI Studio, start a new chat with the + button.
+3. Attach the downloaded file to your message, then paste the prompt below with it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-283: add the World 5 boss victory video. Do only this task. S-282 must already be built.
+
+I attached w5-boss-victory.mp4. It is finished. Do not edit, trim, re-encode, compress or stitch it. Do not open it to work on it. Save it exactly as it is at public/assets/video/w5-boss-victory.mp4. It must be 4,311,341 bytes. If you cannot save it unchanged, stop and tell Mr. Scott.
+
+This is prewritten code: read studio-code/S-283/README.md in the jimmaoscott-lang/rift-runners repo. Add one line to src/App.tsx, in BOSS_VICTORY_VIDEOS, right after the 'w4-l5' line, copied exactly:
+    'w5-l5': '/assets/video/w5-boss-victory.mp4',
+Leave alone: every other file, every other video, every picture and sound. Change no number.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-283: World 5 boss victory video added (studio-code/S-283)." Add to Mr. Scott's decisions in BUILD.md: "Boss videos (Dec 18): Claude makes the finished video file. AI Studio only adds the file and its line; it never edits video."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Win Titan Forge (any difficulty): the video plays after the Level Report, with sound, and Skip works.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+The Studio file equals studio-code/S-283/w5-boss-victory.mp4 byte for byte; App.tsx has the one line; tools/studio-tests/s283_w5_video.py 14 of 14 at both sizes.
+
+---
+
 ## S-282: Close the white gap on the Ashfall Titan
 
 Status: ready
