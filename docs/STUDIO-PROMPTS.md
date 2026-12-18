@@ -8,7 +8,40 @@ Newest at the top.
 
 1. **Words:** S-286 (one line of text, left from Test 133), S-287, S-288, S-289. S-288 and S-289 each say "Sync now". Built and synced Dec 18 (Test 135).
 2. **World:** S-290 (Drone Bay, Sky Glider, Hover Bot), S-291 (map, ground, waves, health), S-292 (battle orders and scout reports), S-293 (three clips, Sync now), S-294 (looks, Sync now). Built and synced Dec 18 (Test 136).
-3. **Fixes and balance:** S-295 (re-record jorth, from Mr. Scott's listening list; Sync now). Test 136 found nothing else to fix.
+3. **Fixes and balance:** S-295 (re-record jorth, from Mr. Scott's listening list; Sync now) and S-296 (Swarm Rockets fire three rockets; Sync now).
+
+---
+
+## S-296: Swarm Rockets fire three rockets (Fixes batch)
+
+Status: ready
+Prewritten code: yes (studio-code/S-296)
+Goes with: Mr. Scott's report, Dec 18 ("Swarm Rockets sends one rocket instead of three"). Run after S-295, then sync.
+
+Why: the Rocket Launcher's firing code ignored the "three rockets" setting. Now each shot sends one rocket at each of up to three different creatures. With two creatures in range it sends two; with one, one. Damage, range and rate do not change.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-296: Swarm Rockets fire three rockets. Do only this task.
+
+This is prewritten code: copy studio-code/S-296 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts and src/balance/sim.ts: use the .edits.txt file with the same name.
+Leave alone: every other file. The base Rocket Launcher and the Bunker Buster still fire one rocket. Every damage, range, rate and splash number stays as it is. Speech checking, voice fits, Spanish supports, save data and every level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Swarm Rockets send one rocket at each of up to three different creatures per shot (fewer creatures in range, fewer rockets). The Balance Lab fights it the same way. (Mr. Scott, Dec 18, S-296)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-296: Swarm Rockets fire three rockets (studio-code/S-296)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Skyport Docks: build a Rocket Launcher, buy Swarm Rockets, and watch a wave. Each shot sends three rockets at three different creatures. The base launcher and Bunker Buster still send one.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-296 (apply_edits_check); s296_rocket.py at both sizes; the Lab on Skyport Docks unchanged for plan A.
 
 ---
 

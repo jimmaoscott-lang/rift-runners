@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 18, 2026 (Sonnet): S-296, Swarm Rockets fire three rockets
+
+Mr. Scott: Swarm Rockets sends one rocket. Cause: the Rocket Launcher branch in CanvasBattleEngine.ts and the Ember Cannon branch in sim.ts both ignored multi 3 (only the archer branch used it). Fixed on a scratch copy of e88f2d6 (studio-code/S-296): one rocket per target, up to three. Browser s296_rocket.py 6 of 6 at both sizes; plan A Expert 0.22 identical (8 of 8, Anchor 19.4); robot floor within noise. Prompt S-296 written.
+
+---
+
 ## Dec 18, 2026 (Sonnet): Test 136, S-290 to S-294 pass; S-295 re-records jorth
 
 Studio e88f2d6, read only. Chained S-290 to S-292 edits equal the Studio at 8729c32 in all 12 files; unit 7 of 7; browser 29 of 29 at both sizes; Titan Forge 28, Charger Ridge 24, S-287 13. S-294 look check: 2 drones per bay at most, calm motion fine. Listening page rebuilt with the extras kept (build.py, ONLY_NEW_SINCE the 0d272ff manifest): contact cantact, new Skyport orders section, 3 changed clips. IPA for bot, crash, blow added to docs/word-ipa.json. Mr. Scott's list: jorth ends in a t burst (measured). S-295 written. Next: he runs S-295 and syncs, then plays Skyport Docks on Normal and Expert.
