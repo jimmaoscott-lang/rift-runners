@@ -17,3 +17,10 @@ Used for `docs/BRIEF-W6-L1.md`. Runs on a scratch copy of the Studio (b6c337d), 
 - `plan.mts` takes `FIXR` (how far FIX may move a tower, default 0.12). The traced docks are small: plan A needed `FIXR=0.3`.
 - `smart/A_fix2.json` (plan A on legal ground, 14 of 17 buys moved), `smart/B_traced.json` (careless plan B on legal ground).
 - `results/traced/`: `A_*.out`, `B_*.out` (plans), `c1/`, `c2/` (robot sweeps), `r3/` and `r3.txt` (rule 3, Hard 0.24), `tp.out` (Test Plans).
+
+## Stage 2 (Dec 18, 2026, Opus): the new Shock Trap, ground-hold, plan A
+- Scratch on Studio fe5bebc (S-284 in), same set-up as stage 1b. `setup.mts` now deletes `trapPower` (it was copying Titan Forge's Spike Pit 0.5 and Fog 0.5); Skyport Docks runs at full trap power. `r3.sh` and `coarse.sh` take env `TSX`.
+- `w6wrap.mts TOOL ...`: applies the setup (env `WAVES`, default `./waves_traced.json`), then runs `../trap-retune/<TOOL>.mts` (robot, run, groundhold) on `w6-l1`.
+- `legal_spots.mts`: writes `results/s2/legal.json` (134 legal trap points, 64 tower grid spots), used to build the ground-hold walls by hand.
+- **`smart/A_s2.json`**: new plan A, the robot's best Expert 0.22 plan on seed 404 (`results/s2/robot_x022_404.json`): 8 of 8, Anchor 19.4 at a 95% reader.
+- `results/s2/`: `A_*.out`, `B_*.out` (old plans on the new rules), `robot_x022_*.json` and `R*_x*.out` (robot seeds 101 to 404), `A_v_*` (Drone Bay swaps), `walls/` and `gh_full_*.txt`, `gh_half_*.txt` (ground-hold, full and 0.5 trap power), `robot/` (floor at all four difficulties), `r3/`, `r3.txt`, `r3b/`, `r3b.txt` (rule 3, Hard 0.24, seeds 101 and 202, then 303 and 404).

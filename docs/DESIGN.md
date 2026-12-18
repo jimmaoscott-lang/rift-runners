@@ -973,6 +973,16 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Cards:** "the forge lord" (the Ashfall Titan), "the blaze" (Fire Elemental), "the sun torch" (Plasma Cannon), "the flare" (Rift Anchor). No "fire", "gun", "lava" or "golem" (two syllables). 40 orders, scout reports for Waves 2 to 7 (two Wave 7 texts), Intel and the Seal "The Forge Went Dark" in `docs/W5-L5-ORDERS-AND-SEAL.md`, 0 flags; one new clip, heart.
 - **In the code (stage 2, Dec 17):** the per-level lock list is `lockGroups` on the level (ore, oar count for or; ir, ur for er; are for air). The progress record for each spelling is unchanged; only the level's lock groups them.
 
+## 27. W6-L1 Skyport Docks, the first two-part words (decided December 18, 2026, Claude; brief `docs/BRIEF-W6-L1.md`, stage 2)
+
+- **Syllable tiles.** Each World 6 word shows two tiles (sun | set, bas | ket) with a thin split mark between them on the rule card and in the Rune Forge. The split is the target (targetTileIdx 1).
+- **Tile sounds.** A compound part plays its `syl:` clip if recorded, else its own word clip (`part:` key). A VC/CV part or rune part plays only its own `syl:` clip (`syl:` key), said the way it is spelled, so "ton" in button is never the word ton. Slow blend: part, 320 ms, part, then the whole word.
+- **VC/CV rule line:** "Two consonants in the middle? Split the word between them. Read each part, then put them together: bas, ket, basket. If it does not sound quite right, say it the way you know it." The brief's "Each part has a short vowel" is dropped: mar, per, for, cape, cue and low in the pool break it.
+- **Compound rule line:** "Two small words can join to make one big word. Find the two words. Read each one, then put them together: sun, set, sunset."
+- **Speech:** a two-part word counts as read only when both parts are heard. The scorer splits the sounds between the first two vowels and checks each part's consonants and the whole word, so relaxed vowels (butn, comun) pass and "bas" alone is a miss. Runes are tap only in World 6.
+- **Tap choices:** one choice changes the vowel of a part, the other a consonant at the split; none changes only a relaxed vowel; no t and d swap (they blur in the middle of a word); no c before i, e or y unless the word has it; no choice whose sounds run together into the word's sound when said (t then sh sounds like ch). Each choice clip says the shared part the way the real word says it and the changed part in full.
+- **Health and traps:** 0.12, 0.20, 0.24, 0.22 with the S-284 Shock Trap; full trap power (the ground-hold check passes at full power).
+
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 
 - **Shape.** Every level has an opening (two beats; W1-L1 three), a victory (two beats) and a defeat (one beat). One speaker, the Rift Warden (Leda). Each beat is one voice line of about 25 to 50 words with two captions that follow the voice, and one Spanish line per caption. The words are 3rd to 4th grade level, plain, and written for a teenage recruit (no baby talk, no reading-deficit wording).

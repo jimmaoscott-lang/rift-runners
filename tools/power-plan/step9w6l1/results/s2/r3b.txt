@@ -1,0 +1,6 @@
+golem {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":25,"rnd":2,"best":[100,90],"winBySeed":[31,20]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":25,"rnd":2,"best":[100,90],"winBySeed":[31,20]}
+none {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":34,"rnd":5,"best":[100,92],"winBySeed":[27,40]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":34,"rnd":5,"best":[100,92],"winBySeed":[27,40]}
+tesla {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":33,"rnd":5,"best":[100,99],"winBySeed":[32,33]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":33,"rnd":5,"best":[100,99],"winBySeed":[32,33]}

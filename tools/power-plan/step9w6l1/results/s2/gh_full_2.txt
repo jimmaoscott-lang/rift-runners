@@ -1,0 +1,9 @@
+Ground-hold check, w6-l1, Expert health 0.22, trapPower {"spike":1,"fog":1}
+PASS wall  hand_tesla_lens: wins 0/10, Anchor 0
+PASS share hand_tesla_lens: top trap fog 18%  {"tesla":76,"fog":18,"shocktrap":4,"spike":2}
+PASS wall  hand_flame: wins 0/10, Anchor 0
+PASS share hand_flame: top trap fog 31%  {"flame":57,"fog":31,"shocktrap":8,"spike":3}
+PASS wall  hand_flame_lens: wins 0/10, Anchor 0
+PASS share hand_flame_lens: top trap fog 31%  {"flame":57,"fog":31,"shocktrap":8,"spike":3}
+PASS plan A A_s2: wins 8/8, Anchor 19.4, top tower tesla 32%  {"tesla":32,"prism":25,"mortar":10,"rail":9,"flame":8,"ember":6,"fog":4,"gravity":3,"spike":1,"golem":1,"meteor":1}
+GROUND-HOLD CHECK PASSES

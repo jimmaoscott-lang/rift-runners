@@ -1,0 +1,20 @@
+drone {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":41,"rnd":6,"best":[100,97],"winBySeed":[39,42]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":41,"rnd":6,"best":[100,97],"winBySeed":[39,42]}
+flame {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":42,"rnd":6,"best":[100,97],"winBySeed":[47,37]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":42,"rnd":6,"best":[100,97],"winBySeed":[47,37]}
+golem {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":27,"rnd":2,"best":[100,83],"winBySeed":[31,24]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":27,"rnd":2,"best":[100,83],"winBySeed":[31,24]}
+mortar {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":38,"rnd":5,"best":[100,93],"winBySeed":[38,37]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":38,"rnd":5,"best":[100,93],"winBySeed":[38,37]}
+none {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":41,"rnd":6,"best":[100,92],"winBySeed":[40,41]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":41,"rnd":6,"best":[100,92],"winBySeed":[40,41]}
+plasma {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":32,"rnd":3,"best":[100,99],"winBySeed":[36,29]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":32,"rnd":3,"best":[100,99],"winBySeed":[36,29]}
+prism {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":37,"rnd":4,"best":[100,100],"winBySeed":[38,35]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":37,"rnd":4,"best":[100,100],"winBySeed":[38,35]}
+rocket {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":36,"rnd":4,"best":[100,100],"winBySeed":[32,41]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":36,"rnd":4,"best":[100,100],"winBySeed":[32,41]}
+shocktrap {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":41,"rnd":6,"best":[100,92],"winBySeed":[40,41]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":41,"rnd":6,"best":[100,92],"winBySeed":[40,41]}
+tesla {"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":31,"rnd":2,"best":[100,95],"winBySeed":[37,25]}
+{"levelId":"w6-l1","diff":"hard","h":0.24,"seeds":2,"win":31,"rnd":2,"best":[100,95],"winBySeed":[37,25]}

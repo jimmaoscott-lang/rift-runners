@@ -4,6 +4,119 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## W6-L1 Skyport Docks: the three batches (stage 2, Dec 18)
+
+1. **Words:** S-286 (one line of text, left from Test 133), S-287, S-288, S-289. S-288 and S-289 each say "Sync now". Then tell Claude, so the listening page can be rebuilt.
+2. **World:** map wiring, Drone Bay, Sky Glider, Hover Bot, waves, health, battle orders and scout reports. Claude prewrites it next session from the numbers already set (see docs/BRIEF-W6-L1.md, stage 2).
+3. **Fixes and balance:** no prompts yet. Claude's test of the built level (stage 6) writes them.
+
+---
+
+## S-287: Skyport Docks words and syllable tiles
+
+Status: ready
+Prewritten code: yes (studio-code/S-287)
+Goes with: W6-L1 stage 3 (Build A, Words). Run after S-286.
+
+Why: World 6 teaches words in two parts. Students see two tiles (sun | set, bas | ket), hear each part, and blend them.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-287: Skyport Docks words and syllable tiles. Do only this task.
+
+This is prewritten code: copy studio-code/S-287 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/lib/audio.ts, src/lib/speech.ts, src/components/SoundRuleModal.tsx, src/components/RuneForgePanel.tsx, src/components/BattleHUD.tsx, src/components/TitleScreen.tsx, src/data/ellSpanish.ts, src/data/buildGround.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-287.patch, w6l1-words.ts or s287.test.mts.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 6 words are split into two syllable tiles. A compound part (sun, set) plays its syl: clip if one is recorded, else its own word clip. A VC/CV part or rune part (bas, ket) plays only its own syl: clip, read the way it is spelled. Slow blend: part, 320 ms, part, then the whole word. (Claude, Dec 18, S-287)
+- A two-part word counts as read only when both parts are heard. (Claude, Dec 18, S-287)
+- World 6 runes are tap only. (Claude, Dec 18, S-287)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-287: Skyport Docks words and syllable tiles (studio-code/S-287)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The title screen shows a World 6 tab (the tabs may wrap to two rows). World 6 Level 1 is Skyport Docks. It still looks like Charger Ridge until the World batch.
+3. Play a wave. Words show two parts. Tap a part to hear it (until S-288 some parts use the device voice).
+4. Miss a word on purpose: the rule card shows a thin line between the two parts and reads the rule.
+5. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-287; s287.test.mts; s287_skyport.py at both sizes; w5l5_play.py.
+
+---
+
+## S-288: Skyport Docks clips: words, runes, syllables and rule lines
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W6-L1 stage 3. Run after S-287. Sync now.
+
+Why: Every word, rune and syllable part needs a recorded voice, plus the two new rule lines.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-288: Skyport Docks clips (words, runes, syllables, rule lines). Audio only: change no code. Do only this task. S-287 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every clip, as in BUILD.md section 5. Pack word and syllable clips into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Word and syllable clips, 164. The full list and how each one sounds is docs/drafts/w6l1-word-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file, using the key exactly as the clip name (syl:bas is a clip named syl:bas). Watch these:
+   - A syl: clip is one part said alone, the way it is spelled, short and clear: syl:ton is /tɑn/ (rhymes with on), never the word "ton". syl:mon is /mɑn/. syl:ter is /tɝ/. syl:cue is /kju/. syl:low is /loʊ/. Same loudness as a one-syllable word clip.
+   - Two-part words stress the part after the mark ˈ. Most stress the first part (SUN-set, BAS-ket). attack, forget, escape, collect and connect stress the second part.
+   - Runes (hupjen, chetchen and the rest) are made up. Say exactly the sound spelling.
+2. Rule clips, 2, with exactly this text:
+   rule.compound.v1: "Two small words can join to make one big word. Find the two words. Read each one, then put them together: sun, set, sunset."
+   rule.vccv.v1: "Two consonants in the middle? Split the word between them. Read each part, then put them together: bas, ket, basket. If it does not sound quite right, say it the way you know it."
+3. Run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json" (Claude adds those spellings after). Any other reason on a new clip must be fixed.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-288: Skyport Docks word, rune and syllable clips, rule.compound.v1, rule.vccv.v1."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows no new clip with a reason other than "extra key".
+2. In Skyport Docks, tap the two parts of a word such as basket: you hear "bas", then "ket", in the recorded voice.
+3. Miss a word on purpose: the rule card plays its recorded line.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+Manifests hold all 164 keys and 2 rule ids, no older clip moved; s287.test.mts with CLIPS=1 after S-289.
+
+---
+
+## S-289: Skyport Docks clips: tap choices
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W6-L1 stage 3. Run after S-288. Sync now.
+
+Why: Students hear each tap choice beside the real word, so every made-up choice needs a voice that differs from the word in one part.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-289: Skyport Docks tap choice clips. Audio only: change no code. Do only this task. S-288 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every clip, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Choice clips, 152. The full list and how each one sounds is docs/drafts/w6l1-choice-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file. Watch these:
+   - Each choice is made up and must sound different from its real word. Say exactly the sound spelling. sonset is /ˈsɑnsɛt/ (o as in hot), never "sunset". earport is /ˈɪɹpɔɹt/ (ear as in near). cantact is /ˈkæntækt/ (a as in cat). dawntown is /ˈdɔntaʊn/.
+   - Stress the part after the mark ˈ, the same as the real word.
+2. Run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-289: Skyport Docks tap choice clips."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows no new clip with a reason other than "extra key".
+2. In Skyport Docks, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
+3. Sync now. Then tell Claude, so the listening page can be rebuilt.
+
+CLAUDE TESTS AFTER:
+Manifest holds all 152 choices, no older clip moved; s287.test.mts with CLIPS=1; merge both drafts into docs/word-ipa.json; rebuild the listening page and the learning card page (stage 4).
+
+---
+
 ## S-286: One old line in BUILD.md (Charger Ridge Expert health)
 
 Status: ready

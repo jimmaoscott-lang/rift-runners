@@ -10,9 +10,9 @@ Written December 17, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 | Words, runes, clips | Pool in `docs/word-plan.json` (W6-L1): 64 real words (29 compound, 35 VC/CV), 12 runes (all tap only), 8 Spanish swap sets, 0 flags in both checkers. Locks: compound words, VC/CV. |
 | Map | **Painted and traced (Dec 18, section 1b).** Studio c21d8d8. Road, docks, sky, bridges and tower ground traced; health reset on the traced map (Easy 0.12, Normal 0.20, Hard 0.24, Expert 0.22). |
 | Tower and creatures | Drone Bay, Sky Glider, Hover Bot at their planned numbers, with one call: drones zap (section 3). |
-| Waves and balance | Draft on the sketch (sections 5 and 7). Rule 3 passes. Golem trap loses Hard and Expert. |
+| Waves and balance | Re-run at stage 2 with the new Shock Trap: health unchanged, full trap power, new plan A (see "Stage 2"). |
 | Reading text | 48 orders, 6 scout reports with a sequence question, Intel and tower card text: 0 flags. 3 new clip words outside the pool (bot, crash, blow). |
-| The big new code | **Syllable tiles.** The Studio has no syllable support today. Stage 2 prewrites it (section 10). This is the largest prewrite since the speech rules. |
+| The big new code | **Syllable tiles: prewritten and tested (S-287, Dec 18).** Clips in S-288 and S-289. |
 
 ## 1. Map: floating docks in open sky
 
@@ -233,3 +233,35 @@ Decided without asking (reading and balance are Claude's call): the pool and its
 ## Trap retune (Dec 18, Test 132)
 
 Road traps were retuned after this brief: Ember Hounds leap road traps and the Golem, Shock Trap damage is 18% of the numbers above, and Spike Pit and Poison Fog run at trap power 0.5 on Charger Ridge and Titan Forge. Skyport Docks health in this brief was set with the old Shock Trap numbers: stage 2 starts by re-running it, running the ground-hold check and setting the trap power. Details: [Test 132](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) and [docs/BALANCE-RESULTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BALANCE-RESULTS.md).
+
+## Stage 2: Prewrite (Dec 18, Claude, Opus)
+
+Studio fe5bebc, read only. Tools and raw results: `tools/power-plan/step9w6l1/results/s2/`. Code: [studio-code/S-287](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-287/README.md). Prompts S-287 to S-289 in [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+**Health with the new Shock Trap (S-284 numbers), full trap power:**
+
+| | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| **Health** | **0.12** (same) | **0.20** (same) | **0.24** (same) | **0.22** (same; 0.23 the tested next step) |
+| Robot: winning plans (2 seeds) | 87% | 74% | 41% | 14% |
+| Smart plan A (new, `smart/A_s2.json`) | | | | **8 / 8, Anchor 19.4** (95% reader; fresh seeds 8 / 8, 19.1); 0.23: 8 / 8, 17.8; 0.24: 7 / 8; 0.25: 6 / 8 |
+
+- **The old plan A leaned on the Shock Trap.** With the new numbers it won Expert 1 of 8 and Hard 3 of 8. The robot searched Expert 0.22 again on four seeds; every seed's best plan won 8 of 8 with a 95% reader. The new plan A is the best of them (seed 404): Railgun, Tesla, Ember Cannon, Prism, Gravity Snare, two Golems, Mortar, Lens, two Fogs, Flamethrower, a second Gravity Snare, Spike Pit, Cryo. Top tower: Tesla, 32% of the damage.
+- **The Drone Bay is not in plan A.** Swapping it in made the plan weaker (Railgun swapped for a Drone Bay: 8 / 8, Anchor 12.9; Mortar swapped: 4 / 8). The World batch keeps the Drone Bay at its planned numbers; stage 6 looks at it on the built level.
+- **Ground-hold check passes at full trap power** (Expert 0.22, `results/s2/gh_full_*.txt`): all six hand walls of ground defenders (Prism, Tesla, Flamethrower, each with and without the Lens) lose 10 of 10 with Anchor 0. The biggest trap share in plan A is the Fog at 17 to 31%. At trap power 0.5 the walls still lose and the share drops to 10 to 20%. **Decision: Skyport Docks gets no trap power setting** (full power). The bridges already keep trail defenders off a third of the road.
+- **Rule 3 on Hard 0.24** (4 seeds, `results/s2/r3.txt` and `r3b.txt`): control 37.5, without the Golem 26 (11.5 under, limit 15: watch at stage 6), without the Tesla 32. The other towers on the first 2 seeds (control 41): without the Plasma 32, Rocket 36, Prism 37, Mortar 38, Drone Bay 41, Shock Trap 41, Flamethrower 42. Passes.
+
+**Words (S-287):**
+- The 64 words, 12 runes, tap choices, Spanish meanings and English meanings are built by `tools/studio-tests/w6l1_list.py` from `docs/word-plan.json`. Checks: 0 flags on every word, choice and syllable.
+- Choice changes during the check: garden (gorden, garmen), contest (cantest, conbest) and sandstorm (sondstorm, sangstorm) dropped choices where t and d blur; contact's cintact became cantact (c before i says /s/, a second change). Two rune choices sounded like their runes when said aloud: fitsheg's fitcheg became fitseg, chetchen's chetshen became chetjen.
+- Real-word choices allowed: cammon, gorden, bitton, connon are names, which is fine.
+- **The VC/CV rule line drops "Each part has a short vowel."** Six of the pool's parts break it (mar, per, for, cape, cue, low). The line keeps "If it does not sound quite right, say it the way you know it."
+- **Tile sound keys:** a compound part (`part:sun`) plays its `syl:` clip if there is one, else its own word clip. A VC/CV or rune part (`syl:ton`) plays only its own clip, read the way it is spelled, so "ton" is never the word ton. Every compound part already has a word clip except mid, which gets `syl:mid`.
+- **Speech:** both parts must be heard. The scorer splits the word's sounds between the first two vowels and checks each part's consonants, so relaxed vowels pass and "bas" alone for basket is a miss ("second part missing"). Saved mic tries on every older level: no change.
+- **Stand-in battle:** until the World batch, Skyport Docks borrows Charger Ridge's map, build ground, towers and waves.
+
+**Clips (S-288, S-289):** 316 new: 64 words, 12 runes, 88 syllable clips (`syl:`), 152 choices, plus 2 rule lines. Sound spellings: [docs/drafts/w6l1-word-ipa.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/drafts/w6l1-word-ipa.json) and [docs/drafts/w6l1-choice-ipa.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/drafts/w6l1-choice-ipa.json) (`tools/studio-tests/w6l1_clips.py`). Each choice keeps the part it shares with the word as the word says it, and says the changed part in full, so it differs from the word in one part. Split in two prompts to keep each sync small.
+
+**Moved to the World batch (next session):** battle orders and scout reports, with their three new clips (bot, crash, blow), join the map, Drone Bay, Sky Glider, Hover Bot, waves, health and Intel. Numbers for it: health 0.12 / 0.20 / 0.24 / 0.22, no trap power, plan A `smart/A_s2.json`, plan B `smart/B_traced.json`, map `map_traced.json`, waves `waves_traced.json`, build ground in `tools/placement/w6l1/buildGround_w6l1.ts`.
+
+**Tests on the scratch copy:** lint and build pass; `s287.test.mts` 10 of 10; browser `s287_skyport.py` 13 of 13 at 1366 x 768 and 1093 x 614 (six world tabs wrap to two rows; no sideways scroll); Titan Forge play test 28 of 28. Not tested: audio, the real mic, the speech worker.

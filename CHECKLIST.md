@@ -457,8 +457,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W6-L1 questions answered (Mr. Scott, Dec 18): yes to both picks, visible drones and a map that is mostly open sky
   - [x] W6-L1 map painted and synced (Studio c21d8d8, Dec 18)
   - [x] W6-L1 stage 1b (Opus, Dec 18): map traced (BRIEF-W6-L1 section 1b). Painting follows the sketch, 131 tower spots on the docks, health 0.12 / 0.20 / 0.24 / 0.22 (only Normal moved), plan A Expert 8 of 8 (Anchor 17.1), rule 3 passes, Golem trap and "One of each" lose Hard and Expert
-  - [ ] W6-L1 stage 2 (Opus, the syllable tile code is large): prewrite syllable tiles, Slow blend, rule cards, speech, words, World batch
-    - [ ] First in stage 2 (from Test 132): re-run W6-L1 health with the new Shock Trap numbers, run the ground-hold check and set the level's trap power
+  - [x] W6-L1 stage 2, Words batch (Opus, Dec 18): S-287 (prewritten: World 6, words, syllable tiles, split mark, Slow blend, rule cards, two-part speech, runes tap only), S-288 and S-289 (316 clips, 2 rule lines). Unit 10 of 10, browser 13 of 13 at both sizes, mic replay no change, 0 word flags
+    - [x] Re-run W6-L1 health with the new Shock Trap (Dec 18): health unchanged 0.12 / 0.20 / 0.24 / 0.22, new plan A (smart/A_s2.json) Expert 8 of 8 Anchor 19.4, ground-hold check passes at full power (no trapPower), rule 3 passes (Golem 11.5 under, watch)
+  - [ ] Mr. Scott runs S-286 to S-289 (Sync after S-288 and after S-289), then tells Claude
+  - [ ] W6-L1 stage 2, World batch (Sonnet): prewrite map wiring, Drone Bay, Sky Glider, Hover Bot, waves, health, orders, scout reports (with clips bot, crash, blow), Intel, from BRIEF-W6-L1 Stage 2
+  - [ ] W6-L1 stage 4: merge docs/drafts/w6l1-word-ipa.json and w6l1-choice-ipa.json into docs/word-ipa.json, rebuild the listening page and learning card page; Mr. Scott listens
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list
 - [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):
   - [ ] Write a bank of question types that each need the whole report: what comes last, what comes after the X, what comes before the X, which one is new, which one is not in this wave, how many kinds

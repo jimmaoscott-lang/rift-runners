@@ -1,0 +1,3 @@
+{"placementWarnings":1,"warn":["Invalid free placement for mortar at (0.538, 0.540): Space occupied."]}
+{"diff":"expert","h":0.22,"acc":0.95,"wins":"8/8","anchorAvg":15.4,"wavesAvg":7,"leaksPerRun":{"skyglider":2.1,"rockcharger":0.1},"dmg":{"prism":23,"rocket":22,"gravity":13,"cryo":12,"mortar":12,"flame":10,"laser":5,"golem":2,"meteor":1}}
+{"diff":"expert","h":0.22,"acc":0.95,"wins":"8/8","anchorAvg":15.4,"wavesAvg":7,"leaksPerRun":{"skyglider":2.1,"rockcharger":0.1},"dmg":{"prism":23,"rocket":22,"gravity":13,"cryo":12,"mortar":12,"flame":10,"laser":5,"golem":2,"meteor":1}}

@@ -1,0 +1,121 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (5 edits)
+Written and tested by Claude on Studio commit fe5bebc. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 19) =====
+----- FIND this exact text (it appears once; keep every space) -----
+} from '../data/level1';
+import { readingPayScale } from '../data/battleOrders';
+import { getWordGloss } from '../data/ellSpanish';
+import { isSilentETile, sound, tileSoundKey } from '../lib/audio';
+import { ComebackQueue, focusCandidates, lockKeyFor, usesComeback } from '../lib/lockRule';
+import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+import { speech } from '../lib/speech';
+----- REPLACE it with this exact text -----
+} from '../data/level1';
+import { readingPayScale } from '../data/battleOrders';
+import { getWordGloss } from '../data/ellSpanish';
+import { isSilentETile, isSyllablePattern, sound, tileSoundKey } from '../lib/audio';
+import { ComebackQueue, focusCandidates, lockKeyFor, usesComeback } from '../lib/lockRule';
+import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+import { speech } from '../lib/speech';
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 104; inside: function hintSoundName(entry: WordEntry, pat: string): string {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+}
+
+function hintSoundPhrase(entry: WordEntry, pat: string): string {
+  if (pat === 'soft_c') return 'soft c';
+  if (pat === 'soft_g') return 'soft g';
+  if (pat === 'long_closed') return 'long vowel';
+----- REPLACE it with this exact text -----
+}
+
+function hintSoundPhrase(entry: WordEntry, pat: string): string {
+  if (isSyllablePattern(pat)) return 'split between the parts'; // S-287
+  if (pat === 'soft_c') return 'soft c';
+  if (pat === 'soft_g') return 'soft g';
+  if (pat === 'long_closed') return 'long vowel';
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 1010; inside: export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              {(() => {
+                const tileArr = cur.tiles || cur.w.split('');
+                const curPat = String(getWordPattern(cur, level.vowels[0]));
+                return tileArr.map((tile, idx) => {
+                  const isTarget = idx === (cur.targetTileIdx ?? 1);
+                  const isSilentE = isSilentETile(tileArr, idx, curPat);
+                  const isBlendingNow = blendTileIdx === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() =>
+                        sound.speakPhoneme(
+----- REPLACE it with this exact text -----
+              {(() => {
+                const tileArr = cur.tiles || cur.w.split('');
+                const curPat = String(getWordPattern(cur, level.vowels[0]));
+                // S-287: syllable tiles. No tile is the target; the split mark sits before tile targetTileIdx.
+                const syllableTiles = isSyllablePattern(curPat);
+                return tileArr.map((tile, idx) => {
+                  const isTarget = !syllableTiles && idx === (cur.targetTileIdx ?? 1);
+                  const isSilentE = isSilentETile(tileArr, idx, curPat);
+                  const isBlendingNow = blendTileIdx === idx;
+                  return (
+                    <React.Fragment key={idx}>
+                    {syllableTiles && idx === (cur.targetTileIdx ?? 1) && (
+                      <span
+                        aria-hidden="true"
+                        data-split-mark="true"
+                        className="h-12 w-1 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.7)]"
+                      />
+                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        sound.speakPhoneme(
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 1028; inside: export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                        )
+                      }
+                      title={
+                        isSilentE
+                          ? 'Silent e makes the vowel say its long name'
+                          : 'Tap to hear this sound'
+                      }
+----- REPLACE it with this exact text -----
+                        )
+                      }
+                      title={
+                        syllableTiles
+                          ? 'Tap to hear this part'
+                          : isSilentE
+                          ? 'Silent e makes the vowel say its long name'
+                          : 'Tap to hear this sound'
+                      }
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 1044; inside: export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                    >
+                      {tile}
+                    </button>
+                  );
+                });
+              })()}
+----- REPLACE it with this exact text -----
+                    >
+                      {tile}
+                    </button>
+                    </React.Fragment>
+                  );
+                });
+              })()}
+----- END EDIT -----

@@ -1,0 +1,232 @@
+EDITS FOR src/components/SoundRuleModal.tsx  (10 edits)
+Written and tested by Claude on Studio commit fe5bebc. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 10 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 10 (near line 2) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { Languages, Volume2 } from 'lucide-react';
+import { getSpanishRuleTip } from '../data/ellSpanish';
+import { getPatternRule, PatternKey } from '../data/level1';
+import { isSilentETile, sound, tileSoundKey } from '../lib/audio';
+
+interface SoundRuleModalProps {
+  word: string;
+----- REPLACE it with this exact text -----
+import { Languages, Volume2 } from 'lucide-react';
+import { getSpanishRuleTip } from '../data/ellSpanish';
+import { getPatternRule, PatternKey } from '../data/level1';
+import { isSilentETile, isSyllablePattern, sound, tileSoundKey } from '../lib/audio';
+
+interface SoundRuleModalProps {
+  word: string;
+----- END EDIT -----
+
+===== EDIT 2 of 10 (near line 59; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    pattern === 'air' ||
+    pattern === 'are' ||
+    pattern === 'ear' ||
+    pattern === 'eer';
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+  const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+  const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+----- REPLACE it with this exact text -----
+    pattern === 'air' ||
+    pattern === 'are' ||
+    pattern === 'ear' ||
+    pattern === 'eer' ||
+    isSyllablePattern(pattern);
+  // S-287: syllable cards (compound, VC/CV) show the split, not one sound and a key word.
+  const syllableCard = isSyllablePattern(pattern);
+  const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+  const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+  const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+----- END EDIT -----
+
+===== EDIT 3 of 10 (near line 121; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        });
+        steps.push({ pause: 700 });
+      }
+      steps.push({ snd: rowSound, on: () => setLitTarget('vowel') });
+      steps.push({ pause: 350 });
+      steps.push({ id: 'rule.asIn', text: 'as in' });
+      steps.push({ pause: 200 });
+      steps.push({ word: rowWord, on: () => setLitTarget('keyword') });
+      steps.push({ pause: 550 });
+    }
+
+    soundTiles.forEach((_tile, idx) => {
+----- REPLACE it with this exact text -----
+        });
+        steps.push({ pause: 700 });
+      }
+      if (!syllableCard) {
+        steps.push({ snd: rowSound, on: () => setLitTarget('vowel') });
+        steps.push({ pause: 350 });
+        steps.push({ id: 'rule.asIn', text: 'as in' });
+        steps.push({ pause: 200 });
+        steps.push({ word: rowWord, on: () => setLitTarget('keyword') });
+        steps.push({ pause: 550 });
+      }
+    }
+
+    soundTiles.forEach((_tile, idx) => {
+----- END EDIT -----
+
+===== EDIT 4 of 10 (near line 137; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        targetTileIdx: highlightIdx,
+      });
+      steps.push({ snd: sndKey, on: () => setLitTarget(idx) });
+      steps.push({ pause: 130 });
+    });
+
+    steps.push({
+----- REPLACE it with this exact text -----
+        targetTileIdx: highlightIdx,
+      });
+      steps.push({ snd: sndKey, on: () => setLitTarget(idx) });
+      steps.push({ pause: syllableCard ? 320 : 130 });
+    });
+
+    steps.push({
+----- END EDIT -----
+
+===== EDIT 5 of 10 (near line 212; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              {rule.ruleLine}
+            </button>
+
+            <div
+              className={`flex flex-wrap items-center justify-center gap-3 rounded-xl border px-3.5 py-2 transition-colors ${
+                litTarget === 'vowel'
+----- REPLACE it with this exact text -----
+              {rule.ruleLine}
+            </button>
+
+            {!syllableCard && (
+            <div
+              className={`flex flex-wrap items-center justify-center gap-3 rounded-xl border px-3.5 py-2 transition-colors ${
+                litTarget === 'vowel'
+----- END EDIT -----
+
+===== EDIT 6 of 10 (near line 268; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                </span>
+              </button>
+            </div>
+          </div>
+        )}
+
+----- REPLACE it with this exact text -----
+                </span>
+              </button>
+            </div>
+            )}
+          </div>
+        )}
+
+----- END EDIT -----
+
+===== EDIT 7 of 10 (near line 302; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {soundTiles.map((tile, idx) => {
+              const isSilentEPat = /^[aeiou]_e$/.test(String(pattern));
+              const isTarget = idx === highlightIdx;
+              const isSilentE = isSilentETile(soundTiles, idx, String(pattern));
+              const silentEVowelLitIdx = isSilentEPat ? highlightIdx : soundTiles.length - 3;
+              const isLit = litTarget === idx || litTarget === 'whole' || (isSilentE && litTarget === silentEVowelLitIdx);
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() =>
+                    ready &&
+----- REPLACE it with this exact text -----
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {soundTiles.map((tile, idx) => {
+              const isSilentEPat = /^[aeiou]_e$/.test(String(pattern));
+              const isTarget = !syllableCard && idx === highlightIdx;
+              const isSilentE = isSilentETile(soundTiles, idx, String(pattern));
+              const silentEVowelLitIdx = isSilentEPat ? highlightIdx : soundTiles.length - 3;
+              const isLit = litTarget === idx || litTarget === 'whole' || (isSilentE && litTarget === silentEVowelLitIdx);
+              return (
+                <React.Fragment key={idx}>
+                {syllableCard && idx === highlightIdx && (
+                  <span
+                    aria-hidden="true"
+                    data-split-mark="true"
+                    className="h-14 sm:h-16 w-1 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.7)]"
+                  />
+                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    ready &&
+----- END EDIT -----
+
+===== EDIT 8 of 10 (near line 320; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                      })
+                    )
+                  }
+                  title={isSilentE ? 'Silent e makes the vowel say its long name' : 'Tap to hear this sound'}
+                  className={`flex h-14 min-w-14 sm:h-16 sm:min-w-16 px-2.5 items-center justify-center rounded-xl border-2 font-reading text-2xl sm:text-3xl font-bold transition-transform cursor-pointer ${
+                    isLit
+                      ? 'scale-105 border-amber-300 bg-amber-400/25 text-white'
+----- REPLACE it with this exact text -----
+                      })
+                    )
+                  }
+                  title={
+                    syllableCard
+                      ? 'Tap to hear this part'
+                      : isSilentE
+                      ? 'Silent e makes the vowel say its long name'
+                      : 'Tap to hear this sound'
+                  }
+                  className={`flex h-14 min-w-14 sm:h-16 sm:min-w-16 px-2.5 items-center justify-center rounded-xl border-2 font-reading text-2xl sm:text-3xl font-bold transition-transform cursor-pointer ${
+                    isLit
+                      ? 'scale-105 border-amber-300 bg-amber-400/25 text-white'
+----- END EDIT -----
+
+===== EDIT 9 of 10 (near line 333; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                >
+                  {tile}
+                </button>
+              );
+            })}
+          </div>
+----- REPLACE it with this exact text -----
+                >
+                  {tile}
+                </button>
+                </React.Fragment>
+              );
+            })}
+          </div>
+----- END EDIT -----
+
+===== EDIT 10 of 10 (near line 356; inside: export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        </div>
+
+        <p className="mt-2 text-xs text-slate-400">
+          Tap any letter or word to hear it again.
+        </p>
+
+        {/* Footer Controls */}
+----- REPLACE it with this exact text -----
+        </div>
+
+        <p className="mt-2 text-xs text-slate-400">
+          {syllableCard ? 'Tap any part or the word to hear it again.' : 'Tap any letter or word to hear it again.'}
+        </p>
+
+        {/* Footer Controls */}
+----- END EDIT -----

@@ -32,6 +32,9 @@ export async function apply(root: string, wavesFile?: string) {
     separateRoads: Boolean(process.env.SEP), realWords: W.realWords, runes: W.runes, nextLevelId: undefined, waterPolys: [], bridgePolys: [], noBuildPolys: [], extraPathsUv: [], extraRiftsUv: [],
   };
   delete lv.cutscenes; delete lv.backdropImage; delete lv.boss; delete lv.lockGroups; delete lv.seal;
+  // Stage 2 (Dec 18): W5-L5's trapPower (S-284) is not copied. Skyport Docks runs road traps at full power (ground-hold
+  // check passes at full power: the Sky Gliders fly over traps).
+  delete lv.trapPower;
   const mu = new URL(process.env.MAP || './map.json', import.meta.url);
   if (fs.existsSync(mu)) { const m = JSON.parse(fs.readFileSync(mu, 'utf8')); delete m.name; Object.assign(lv, m); }
   if (wavesFile) { const w = JSON.parse(fs.readFileSync(wavesFile, 'utf8')); lv.waves = w.waves; if (w.wavesEasy) lv.wavesByDifficulty = { easy: w.wavesEasy }; if (w.balance) lv.balance = w.balance; if (w.start) lv.startCrystals = w.start; }

@@ -1,0 +1,817 @@
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index e0d2841..d4bfe33 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -171,6 +171,8 @@ const VOWEL_LOCK_STYLES: Record<string, { icon: string; filled: string; btn: str
+   are: LOCK_STYLE_PALETTE[1],
+   ear: LOCK_STYLE_PALETTE[2],
+   eer: LOCK_STYLE_PALETTE[3],
++  compound: LOCK_STYLE_PALETTE[1], // S-287
++  vccv: LOCK_STYLE_PALETTE[3], // S-287
+ };
+ 
+ function getLockStyle(pattern: PatternKey, index: number) {
+diff --git a/src/components/RuneForgePanel.tsx b/src/components/RuneForgePanel.tsx
+index 9b60b8d..6861751 100644
+--- a/src/components/RuneForgePanel.tsx
++++ b/src/components/RuneForgePanel.tsx
+@@ -19,7 +19,7 @@ import {
+ } from '../data/level1';
+ import { readingPayScale } from '../data/battleOrders';
+ import { getWordGloss } from '../data/ellSpanish';
+-import { isSilentETile, sound, tileSoundKey } from '../lib/audio';
++import { isSilentETile, isSyllablePattern, sound, tileSoundKey } from '../lib/audio';
+ import { ComebackQueue, focusCandidates, lockKeyFor, usesComeback } from '../lib/lockRule';
+ import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+ import { speech } from '../lib/speech';
+@@ -104,6 +104,7 @@ function hintSoundName(entry: WordEntry, pat: string): string {
+ }
+ 
+ function hintSoundPhrase(entry: WordEntry, pat: string): string {
++  if (isSyllablePattern(pat)) return 'split between the parts'; // S-287
+   if (pat === 'soft_c') return 'soft c';
+   if (pat === 'soft_g') return 'soft g';
+   if (pat === 'long_closed') return 'long vowel';
+@@ -1010,13 +1011,22 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+               {(() => {
+                 const tileArr = cur.tiles || cur.w.split('');
+                 const curPat = String(getWordPattern(cur, level.vowels[0]));
++                // S-287: syllable tiles. No tile is the target; the split mark sits before tile targetTileIdx.
++                const syllableTiles = isSyllablePattern(curPat);
+                 return tileArr.map((tile, idx) => {
+-                  const isTarget = idx === (cur.targetTileIdx ?? 1);
++                  const isTarget = !syllableTiles && idx === (cur.targetTileIdx ?? 1);
+                   const isSilentE = isSilentETile(tileArr, idx, curPat);
+                   const isBlendingNow = blendTileIdx === idx;
+                   return (
++                    <React.Fragment key={idx}>
++                    {syllableTiles && idx === (cur.targetTileIdx ?? 1) && (
++                      <span
++                        aria-hidden="true"
++                        data-split-mark="true"
++                        className="h-12 w-1 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.7)]"
++                      />
++                    )}
+                     <button
+-                      key={idx}
+                       type="button"
+                       onClick={() =>
+                         sound.speakPhoneme(
+@@ -1028,7 +1038,9 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+                         )
+                       }
+                       title={
+-                        isSilentE
++                        syllableTiles
++                          ? 'Tap to hear this part'
++                          : isSilentE
+                           ? 'Silent e makes the vowel say its long name'
+                           : 'Tap to hear this sound'
+                       }
+@@ -1044,6 +1056,7 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+                     >
+                       {tile}
+                     </button>
++                    </React.Fragment>
+                   );
+                 });
+               })()}
+diff --git a/src/components/SoundRuleModal.tsx b/src/components/SoundRuleModal.tsx
+index f20df13..e8bfa9f 100644
+--- a/src/components/SoundRuleModal.tsx
++++ b/src/components/SoundRuleModal.tsx
+@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
+ import { Languages, Volume2 } from 'lucide-react';
+ import { getSpanishRuleTip } from '../data/ellSpanish';
+ import { getPatternRule, PatternKey } from '../data/level1';
+-import { isSilentETile, sound, tileSoundKey } from '../lib/audio';
++import { isSilentETile, isSyllablePattern, sound, tileSoundKey } from '../lib/audio';
+ 
+ interface SoundRuleModalProps {
+   word: string;
+@@ -59,7 +59,10 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+     pattern === 'air' ||
+     pattern === 'are' ||
+     pattern === 'ear' ||
+-    pattern === 'eer';
++    pattern === 'eer' ||
++    isSyllablePattern(pattern);
++  // S-287: syllable cards (compound, VC/CV) show the split, not one sound and a key word.
++  const syllableCard = isSyllablePattern(pattern);
+   const rule = getPatternRule(useOwnPattern ? pattern : vowelSound || pattern);
+   const spanishTip = showSpanishRule ? getSpanishRuleTip(pattern) : null;
+   const soundTiles = tiles && tiles.length > 0 ? tiles : word.split('');
+@@ -121,12 +124,14 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+         });
+         steps.push({ pause: 700 });
+       }
+-      steps.push({ snd: rowSound, on: () => setLitTarget('vowel') });
+-      steps.push({ pause: 350 });
+-      steps.push({ id: 'rule.asIn', text: 'as in' });
+-      steps.push({ pause: 200 });
+-      steps.push({ word: rowWord, on: () => setLitTarget('keyword') });
+-      steps.push({ pause: 550 });
++      if (!syllableCard) {
++        steps.push({ snd: rowSound, on: () => setLitTarget('vowel') });
++        steps.push({ pause: 350 });
++        steps.push({ id: 'rule.asIn', text: 'as in' });
++        steps.push({ pause: 200 });
++        steps.push({ word: rowWord, on: () => setLitTarget('keyword') });
++        steps.push({ pause: 550 });
++      }
+     }
+ 
+     soundTiles.forEach((_tile, idx) => {
+@@ -137,7 +142,7 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+         targetTileIdx: highlightIdx,
+       });
+       steps.push({ snd: sndKey, on: () => setLitTarget(idx) });
+-      steps.push({ pause: 130 });
++      steps.push({ pause: syllableCard ? 320 : 130 });
+     });
+ 
+     steps.push({
+@@ -212,6 +217,7 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+               {rule.ruleLine}
+             </button>
+ 
++            {!syllableCard && (
+             <div
+               className={`flex flex-wrap items-center justify-center gap-3 rounded-xl border px-3.5 py-2 transition-colors ${
+                 litTarget === 'vowel'
+@@ -268,6 +274,7 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+                 </span>
+               </button>
+             </div>
++            )}
+           </div>
+         )}
+ 
+@@ -302,13 +309,20 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+           <div className="flex flex-wrap items-center justify-center gap-2.5">
+             {soundTiles.map((tile, idx) => {
+               const isSilentEPat = /^[aeiou]_e$/.test(String(pattern));
+-              const isTarget = idx === highlightIdx;
++              const isTarget = !syllableCard && idx === highlightIdx;
+               const isSilentE = isSilentETile(soundTiles, idx, String(pattern));
+               const silentEVowelLitIdx = isSilentEPat ? highlightIdx : soundTiles.length - 3;
+               const isLit = litTarget === idx || litTarget === 'whole' || (isSilentE && litTarget === silentEVowelLitIdx);
+               return (
++                <React.Fragment key={idx}>
++                {syllableCard && idx === highlightIdx && (
++                  <span
++                    aria-hidden="true"
++                    data-split-mark="true"
++                    className="h-14 sm:h-16 w-1 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.7)]"
++                  />
++                )}
+                 <button
+-                  key={idx}
+                   type="button"
+                   onClick={() =>
+                     ready &&
+@@ -320,7 +334,13 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+                       })
+                     )
+                   }
+-                  title={isSilentE ? 'Silent e makes the vowel say its long name' : 'Tap to hear this sound'}
++                  title={
++                    syllableCard
++                      ? 'Tap to hear this part'
++                      : isSilentE
++                      ? 'Silent e makes the vowel say its long name'
++                      : 'Tap to hear this sound'
++                  }
+                   className={`flex h-14 min-w-14 sm:h-16 sm:min-w-16 px-2.5 items-center justify-center rounded-xl border-2 font-reading text-2xl sm:text-3xl font-bold transition-transform cursor-pointer ${
+                     isLit
+                       ? 'scale-105 border-amber-300 bg-amber-400/25 text-white'
+@@ -333,6 +353,7 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+                 >
+                   {tile}
+                 </button>
++                </React.Fragment>
+               );
+             })}
+           </div>
+@@ -356,7 +377,7 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+         </div>
+ 
+         <p className="mt-2 text-xs text-slate-400">
+-          Tap any letter or word to hear it again.
++          {syllableCard ? 'Tap any part or the word to hear it again.' : 'Tap any letter or word to hear it again.'}
+         </p>
+ 
+         {/* Footer Controls */}
+diff --git a/src/components/TitleScreen.tsx b/src/components/TitleScreen.tsx
+index 03780a5..cfb9b18 100644
+--- a/src/components/TitleScreen.tsx
++++ b/src/components/TitleScreen.tsx
+@@ -271,7 +271,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
+           <div className="mb-5">
+             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-300 mb-2.5">
+               {WORLD_ORDER.length > 1 ? (
+-                <div className="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-950/75 p-0.5">
++                <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-950/75 p-0.5">
+                   {WORLD_ORDER.map((wid) => {
+                     const w = WORLDS[wid];
+                     const isCurrent = w.id === activeWorld.id;
+@@ -293,6 +293,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
+                               ? 'bg-teal-400 text-slate-950'
+                               : wid === 'w5'
+                               ? 'bg-orange-400 text-slate-950'
++                              : wid === 'w6'
++                              ? 'bg-violet-300 text-slate-950'
+                               : 'bg-cyan-400 text-slate-950'
+                             : 'text-slate-300 hover:text-white'
+                         }`}
+diff --git a/src/data/buildGround.ts b/src/data/buildGround.ts
+index 7173d96..fbfc080 100644
+--- a/src/data/buildGround.ts
++++ b/src/data/buildGround.ts
+@@ -2505,6 +2505,9 @@ BUILD_GROUND['w5-l5'] = [
+     [0, 136],
+   ];
+ 
++// S-287: Skyport Docks (W6-L1) uses Charger Ridge's map until its own painting is wired in; it shares its ground.
++BUILD_GROUND['w6-l1'] = BUILD_GROUND['w5-l4'];
++
+ // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+ export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+   'w2-l5': [
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index d0afad1..d3d7451 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -350,6 +350,17 @@ export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {
+     tipEs: '"eer" suena como "ir" en "deer". Sonríe un poco.',
+     bridgeEs: '"ear" y "eer" suenan igual. Cuidado: "cheer" es vitorear y "chair" es silla.',
+   },
++  // S-287 (Claude, Dec 18): compound words and VC/CV. New lines for the Spanish teacher review.
++  compound: {
++    labelEs: 'Palabras compuestas',
++    tipEs: 'Dos palabras pequeñas se juntan para formar una palabra grande: "sun" y "set" forman "sunset". Lee cada parte y luego júntalas.',
++    bridgeEs: 'En español también pasa: "para" y "aguas" forman "paraguas".',
++  },
++  vccv: {
++    labelEs: 'Dos consonantes en el medio',
++    tipEs: 'Si hay dos consonantes en el medio, separa la palabra entre ellas: "bas" y "ket". Lee cada parte y luego di la palabra entera: "basket".',
++    bridgeEs: 'En español muchas sílabas terminan en vocal (ca-sa). En inglés muchas terminan en consonante: "bas", "ket". No agregues una vocal al final de "bas".',
++  },
+ 
+   long_closed: {
+     labelEs: 'Vocal larga sin "e" final',
+@@ -1106,6 +1117,71 @@ export const WORD_GLOSSES: Record<string, WordGloss> = {
+   dorm: { es: 'dormitorio', enDef: 'A building where students sleep.' },
+   gorge: { es: 'desfiladero', enDef: 'A deep, narrow valley.' },
+   tarp: { es: 'lona', enDef: 'A large waterproof cloth.' },
++  // S-287: World 6 Level 1, Skyport Docks (Claude, Dec 18).
++  outside: { es: 'afuera', enDef: 'Not in a building; out in the open air.' },
++  inside: { es: 'adentro', enDef: 'In a room, a building or a box.' },
++  sunset: { es: 'atardecer', enDef: 'The time in the evening when the sun goes down.' },
++  airport: { es: 'aeropuerto', enDef: 'A place where planes take off and land.' },
++  network: { es: 'red', enDef: 'A group of things, like computers, that are linked.' },
++  bedroom: { es: 'dormitorio o cuarto', enDef: 'A room where you sleep.' },
++  railway: { es: 'ferrocarril', enDef: 'A track for trains.' },
++  railroad: { es: 'ferrocarril', enDef: 'A track for trains, or the trains on it.' },
++  midnight: { es: 'medianoche', enDef: 'Twelve o\'clock at night.' },
++  laptop: { es: 'computadora portátil', enDef: 'A small computer you can carry.' },
++  highway: { es: 'carretera', enDef: 'A big road for fast cars.' },
++  background: { es: 'fondo', enDef: 'The part of a picture that is behind the main thing.' },
++  downtown: { es: 'centro de la ciudad', enDef: 'The main part of a city, with shops and offices.' },
++  classroom: { es: 'salón de clases', enDef: 'A room where a class meets.' },
++  lighthouse: { es: 'faro', enDef: 'A tower with a bright light that warns ships.' },
++  footprint: { es: 'huella', enDef: 'The mark a foot leaves on the ground.' },
++  sunrise: { es: 'amanecer', enDef: 'The time in the morning when the sun comes up.' },
++  playground: { es: 'patio de recreo', enDef: 'A place outside with things for kids to play on.' },
++  spaceship: { es: 'nave espacial', enDef: 'A ship that flies in space.' },
++  shipwreck: { es: 'naufragio', enDef: 'A ship that has sunk or broken apart.' },
++  sunlight: { es: 'luz del sol', enDef: 'The light that comes from the sun.' },
++  airship: { es: 'dirigible', enDef: 'A big balloon ship that floats and flies.' },
++  lookout: { es: 'vigía', enDef: 'A person or a high place for watching.' },
++  takeoff: { es: 'despegue', enDef: 'The moment a plane leaves the ground.' },
++  sandstorm: { es: 'tormenta de arena', enDef: 'A strong wind that blows sand through the air.' },
++  moonlight: { es: 'luz de la luna', enDef: 'The light that comes from the moon.' },
++  starlight: { es: 'luz de las estrellas', enDef: 'The light that comes from the stars.' },
++  windmill: { es: 'molino de viento', enDef: 'A tower with big blades turned by the wind.' },
++  sunburn: { es: 'quemadura de sol', enDef: 'Red, sore skin from too much sun.' },
++  public: { es: 'público', enDef: 'Open to all people.' },
++  problem: { es: 'problema', enDef: 'Something hard that needs to be fixed.' },
++  market: { es: 'mercado', enDef: 'A place where people buy and sell things.' },
++  common: { es: 'común', enDef: 'Found in many places; not rare.' },
++  perfect: { es: 'perfecto', enDef: 'With nothing wrong.' },
++  happen: { es: 'pasar u ocurrir', enDef: 'To take place.' },
++  attack: { es: 'ataque o atacar', enDef: 'To try to hurt or beat something.' },
++  forget: { es: 'olvidar', enDef: 'To not remember.' },
++  normal: { es: 'normal', enDef: 'The usual way; not strange.' },
++  contact: { es: 'contacto', enDef: 'A touch, or a way to reach someone.' },
++  insect: { es: 'insecto', enDef: 'A small bug with six legs.' },
++  sister: { es: 'hermana', enDef: 'A girl or woman with the same parents as you.' },
++  impact: { es: 'impacto', enDef: 'A hard hit, or a big effect.' },
++  winter: { es: 'invierno', enDef: 'The cold time of the year.' },
++  bottom: { es: 'fondo', enDef: 'The lowest part of something.' },
++  target: { es: 'blanco u objetivo', enDef: 'The thing you aim at.' },
++  silver: { es: 'plata', enDef: 'A shiny gray metal.' },
++  garden: { es: 'jardín', enDef: 'A place where plants and flowers grow.' },
++  border: { es: 'frontera o borde', enDef: 'The line or edge where one place ends.' },
++  chapter: { es: 'capítulo', enDef: 'One part of a book.' },
++  signal: { es: 'señal', enDef: 'A light, sound or sign that sends a message.' },
++  button: { es: 'botón', enDef: 'A small thing you push, or one that holds a shirt shut.' },
++  pattern: { es: 'patrón', enDef: 'Shapes or things that repeat in the same way.' },
++  plastic: { es: 'plástico', enDef: 'A light, strong material made in factories.' },
++  shelter: { es: 'refugio', enDef: 'A place that keeps you safe from weather or danger.' },
++  basket: { es: 'canasta', enDef: 'A box made of woven strips, for carrying things.' },
++  magnet: { es: 'imán', enDef: 'A metal that pulls iron to it.' },
++  helmet: { es: 'casco', enDef: 'A hard hat that keeps your head safe.' },
++  cannon: { es: 'cañón', enDef: 'A big gun on wheels that fires heavy balls.' },
++  contest: { es: 'concurso', enDef: 'A game or test to see who is best.' },
++  rescue: { es: 'rescate o rescatar', enDef: 'To save someone from danger.' },
++  escape: { es: 'escapar', enDef: 'To get away.' },
++  collect: { es: 'coleccionar o recoger', enDef: 'To pick up and keep things.' },
++  connect: { es: 'conectar', enDef: 'To join or link things.' },
++  follow: { es: 'seguir', enDef: 'To go after someone.' },
+   // S-266: World 5 Level 4, Charger Ridge (Claude, Dec 17).
+   air: { es: 'aire', enDef: 'The gas all around us that we breathe.' },
+   hair: { es: 'pelo o cabello', enDef: 'The soft thin strands that grow on your head.' },
+@@ -1967,6 +2043,15 @@ export const SPANISH_CUTSCENE_CAPTIONS: Record<string, string[]> = {
+   'w5-l04-vic-v1-1': [
+     'La Cresta está a salvo. La llama sigue encendida.',
+   ],
++  'w6-l01-open-v1-1': [
++    'Los Muelles del Cielo. Separa cada palabra larga en partes, lee las partes y luego lee la palabra entera.',
++  ],
++  'w6-l01-vic-v1-1': [
++    'Los muelles resisten. El faro sigue brillando.',
++  ],
++  'w6-l01-def-v1-1': [
++    'Las criaturas del rift tomaron los muelles. Reagrúpate e inténtalo de nuevo.',
++  ],
+   'w5-l04-def-v1-1': [
+     'Las criaturas del rift tomaron la cresta. Reagrúpate e inténtalo de nuevo.',
+   ],
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 03c96fe..a8005b9 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -1,7 +1,7 @@
+-export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5';
++export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6';
+ export type VowelKey = 'a' | 'e' | 'i' | 'o' | 'u';
+ export type PatternKey = VowelKey | (string & {});
+-export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | (string & {});
++export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | (string & {});
+ export type DifficultyId = 'easy' | 'normal' | 'hard' | 'expert';
+ 
+ export interface DifficultyConfig {
+@@ -1044,6 +1044,23 @@ export const PATTERN_RULES: Record<string, PatternRule> = {
+     ruleAudioId: 'rule.eer.v1',
+     ruleLine: 'When e, e and r come together, they make one sound: eer, like in deer. ear and eer say the same sound.',
+   },
++  // S-287 (Claude, Dec 18): the first two-syllable words. Each tile is a syllable; the card shows the split.
++  compound: {
++    label: 'Compound words',
++    shortLabel: 'compound',
++    show: 'sun | set',
++    word: 'sunset',
++    ruleAudioId: 'rule.compound.v1',
++    ruleLine: 'Two small words can join to make one big word. Find the two words. Read each one, then put them together: sun, set, sunset.',
++  },
++  vccv: {
++    label: 'Two consonants in the middle',
++    shortLabel: 'VC/CV',
++    show: 'bas | ket',
++    word: 'basket',
++    ruleAudioId: 'rule.vccv.v1',
++    ruleLine: 'Two consonants in the middle? Split the word between them. Read each part, then put them together: bas, ket, basket. If it does not sound quite right, say it the way you know it.',
++  },
+   br: {
+     label: 'br blend',
+     shortLabel: 'br',
+@@ -10599,7 +10616,7 @@ export const W5_LEVEL5: LevelConfig = {
+     'The great forge of a giant, in the middle of the caldera. Hold the flare while you read words with every r sound.',
+   wordsSummary: 'every r sound: ar; or, ore, oar; er, ir, ur; air, are, plus review words and runes',
+   rewardSummary: 'The forge went dark. World 5 complete',
+-  nextLevelId: undefined,
++  nextLevelId: 'w6-l1', // S-287
+   // S-280: the Titan Forge map, traced from the painting. One road out of the rift in the middle. Do not change a
+   // point without Claude.
+   backdropImage: '/src/assets/images/map_w5_l5_titan_forge_1797526636604.jpg',
+@@ -10669,6 +10686,176 @@ export const W5_LEVEL5: LevelConfig = {
+   cutscenes: W5_L5_CUTSCENES,
+ };
+ 
++// ---------------------------------------------------------------------------
++// S-287 (Claude, Dec 18): World 6 · Level 1, Skyport Docks. The first two-syllable words. Locks compound (sun|set)
++// and vccv (bas|ket). Tiles are syllables; targetTileIdx names the tile the split mark sits before. Runes are tap only
++// (noSpeak). Rows written by tools/studio-tests/w6l1_list.py in the director's repo: do not add, drop or change a row
++// without Claude. Until the World sitting it borrows Charger Ridge's map, towers, waves and health (stand-in, like
++// S-233). Road traps run at full power here (no trapPower): the ground-hold check passes (Dec 18).
++// ---------------------------------------------------------------------------
++export const W6_L1_REAL_WORDS: WordEntry[] = [
++  { w: 'outside', kind: 'real', pattern: 'compound', tiles: ['out', 'side'], targetTileIdx: 1, options: ['otside', 'oupside'], es: 'afuera' },
++  { w: 'inside', kind: 'real', pattern: 'compound', tiles: ['in', 'side'], targetTileIdx: 1, options: ['anside', 'itside'], es: 'adentro' },
++  { w: 'sunset', kind: 'real', pattern: 'compound', tiles: ['sun', 'set'], targetTileIdx: 1, options: ['sonset', 'sunbet'], es: 'atardecer' },
++  { w: 'airport', kind: 'real', pattern: 'compound', tiles: ['air', 'port'], targetTileIdx: 1, options: ['earport', 'airfort'], es: 'aeropuerto', cognate: true },
++  { w: 'network', kind: 'real', pattern: 'compound', tiles: ['net', 'work'], targetTileIdx: 1, options: ['natwork', 'nekwork'], es: 'red' },
++  { w: 'bedroom', kind: 'real', pattern: 'compound', tiles: ['bed', 'room'], targetTileIdx: 1, options: ['vedroom', 'bodroom'], es: 'dormitorio o cuarto' },
++  { w: 'railway', kind: 'real', pattern: 'compound', tiles: ['rail', 'way'], targetTileIdx: 1, options: ['roilway', 'raidway'], es: 'ferrocarril' },
++  { w: 'railroad', kind: 'real', pattern: 'compound', tiles: ['rail', 'road'], targetTileIdx: 1, options: ['reelroad', 'rainroad'], es: 'ferrocarril' },
++  { w: 'midnight', kind: 'real', pattern: 'compound', tiles: ['mid', 'night'], targetTileIdx: 1, options: ['madnight', 'mignight'], es: 'medianoche' },
++  { w: 'laptop', kind: 'real', pattern: 'compound', tiles: ['lap', 'top'], targetTileIdx: 1, options: ['loptop', 'lattop'], es: 'computadora portátil' },
++  { w: 'highway', kind: 'real', pattern: 'compound', tiles: ['high', 'way'], targetTileIdx: 1, options: ['heeway', 'highray'], es: 'carretera' },
++  { w: 'background', kind: 'real', pattern: 'compound', tiles: ['back', 'ground'], targetTileIdx: 1, options: ['vackground', 'bickground'], es: 'fondo' },
++  { w: 'downtown', kind: 'real', pattern: 'compound', tiles: ['down', 'town'], targetTileIdx: 1, options: ['dawntown', 'downcown'], es: 'centro de la ciudad' },
++  { w: 'classroom', kind: 'real', pattern: 'compound', tiles: ['class', 'room'], targetTileIdx: 1, options: ['clossroom', 'classloom'], es: 'salón de clases' },
++  { w: 'lighthouse', kind: 'real', pattern: 'compound', tiles: ['light', 'house'], targetTileIdx: 1, options: ['lothouse', 'lightmouse'], es: 'faro' },
++  { w: 'footprint', kind: 'real', pattern: 'compound', tiles: ['foot', 'print'], targetTileIdx: 1, options: ['fitprint', 'foodprint'], es: 'huella' },
++  { w: 'sunrise', kind: 'real', pattern: 'compound', tiles: ['sun', 'rise'], targetTileIdx: 1, options: ['sanrise', 'sunlise'], es: 'amanecer' },
++  { w: 'playground', kind: 'real', pattern: 'compound', tiles: ['play', 'ground'], targetTileIdx: 1, options: ['ployground', 'playbround'], es: 'patio de recreo' },
++  { w: 'spaceship', kind: 'real', pattern: 'compound', tiles: ['space', 'ship'], targetTileIdx: 1, options: ['spacechip', 'spiceship'], es: 'nave espacial' },
++  { w: 'shipwreck', kind: 'real', pattern: 'compound', tiles: ['ship', 'wreck'], targetTileIdx: 1, options: ['chipwreck', 'shapwreck'], es: 'naufragio' },
++  { w: 'sunlight', kind: 'real', pattern: 'compound', tiles: ['sun', 'light'], targetTileIdx: 1, options: ['senlight', 'sunbight'], es: 'luz del sol' },
++  { w: 'airship', kind: 'real', pattern: 'compound', tiles: ['air', 'ship'], targetTileIdx: 1, options: ['earship', 'airchip'], es: 'dirigible' },
++  { w: 'lookout', kind: 'real', pattern: 'compound', tiles: ['look', 'out'], targetTileIdx: 1, options: ['lackout', 'loopout'], es: 'vigía' },
++  { w: 'takeoff', kind: 'real', pattern: 'compound', tiles: ['take', 'off'], targetTileIdx: 1, options: ['tikeoff', 'tadeoff'], es: 'despegue' },
++  { w: 'sandstorm', kind: 'real', pattern: 'compound', tiles: ['sand', 'storm'], targetTileIdx: 1, options: ['sondstorm', 'sangstorm'], es: 'tormenta de arena' },
++  { w: 'moonlight', kind: 'real', pattern: 'compound', tiles: ['moon', 'light'], targetTileIdx: 1, options: ['mainlight', 'moonsight'], es: 'luz de la luna' },
++  { w: 'starlight', kind: 'real', pattern: 'compound', tiles: ['star', 'light'], targetTileIdx: 1, options: ['storlight', 'starmight'], es: 'luz de las estrellas' },
++  { w: 'windmill', kind: 'real', pattern: 'compound', tiles: ['wind', 'mill'], targetTileIdx: 1, options: ['wandmill', 'windbill'], es: 'molino de viento' },
++  { w: 'sunburn', kind: 'real', pattern: 'compound', tiles: ['sun', 'burn'], targetTileIdx: 1, options: ['sinburn', 'sunturn'], es: 'quemadura de sol' },
++  { w: 'public', kind: 'real', pattern: 'vccv', tiles: ['pub', 'lic'], targetTileIdx: 1, options: ['poblic', 'pudlic'], es: 'público', cognate: true },
++  { w: 'problem', kind: 'real', pattern: 'vccv', tiles: ['prob', 'lem'], targetTileIdx: 1, options: ['preblem', 'prodlem'], es: 'problema', cognate: true },
++  { w: 'market', kind: 'real', pattern: 'vccv', tiles: ['mar', 'ket'], targetTileIdx: 1, options: ['morket', 'marpet'], es: 'mercado' },
++  { w: 'common', kind: 'real', pattern: 'vccv', tiles: ['com', 'mon'], targetTileIdx: 1, options: ['cammon', 'cotmon'], es: 'común' },
++  { w: 'perfect', kind: 'real', pattern: 'vccv', tiles: ['per', 'fect'], targetTileIdx: 1, options: ['parfect', 'pertect'], es: 'perfecto', cognate: true },
++  { w: 'happen', kind: 'real', pattern: 'vccv', tiles: ['hap', 'pen'], targetTileIdx: 1, options: ['hoppen', 'hapten'], es: 'pasar u ocurrir' },
++  { w: 'attack', kind: 'real', pattern: 'vccv', tiles: ['at', 'tack'], targetTileIdx: 1, options: ['attock', 'aptack'], es: 'ataque o atacar' },
++  { w: 'forget', kind: 'real', pattern: 'vccv', tiles: ['for', 'get'], targetTileIdx: 1, options: ['forgat', 'forbet'], es: 'olvidar' },
++  { w: 'normal', kind: 'real', pattern: 'vccv', tiles: ['nor', 'mal'], targetTileIdx: 1, options: ['narmal', 'norpal'], es: 'normal', cognate: true },
++  { w: 'contact', kind: 'real', pattern: 'vccv', tiles: ['con', 'tact'], targetTileIdx: 1, options: ['cintact', 'condact'], es: 'contacto', cognate: true },
++  { w: 'insect', kind: 'real', pattern: 'vccv', tiles: ['in', 'sect'], targetTileIdx: 1, options: ['ansect', 'inpect'], es: 'insecto', cognate: true },
++  { w: 'sister', kind: 'real', pattern: 'vccv', tiles: ['sis', 'ter'], targetTileIdx: 1, options: ['sester', 'sipter'], es: 'hermana' },
++  { w: 'impact', kind: 'real', pattern: 'vccv', tiles: ['im', 'pact'], targetTileIdx: 1, options: ['ampact', 'imtact'], es: 'impacto', cognate: true },
++  { w: 'winter', kind: 'real', pattern: 'vccv', tiles: ['win', 'ter'], targetTileIdx: 1, options: ['wanter', 'wilter'], es: 'invierno' },
++  { w: 'bottom', kind: 'real', pattern: 'vccv', tiles: ['bot', 'tom'], targetTileIdx: 1, options: ['vottom', 'bittom'], es: 'fondo' },
++  { w: 'target', kind: 'real', pattern: 'vccv', tiles: ['tar', 'get'], targetTileIdx: 1, options: ['turget', 'tarpet'], es: 'blanco u objetivo', cognate: true },
++  { w: 'silver', kind: 'real', pattern: 'vccv', tiles: ['sil', 'ver'], targetTileIdx: 1, options: ['sulver', 'silder'], es: 'plata' },
++  { w: 'garden', kind: 'real', pattern: 'vccv', tiles: ['gar', 'den'], targetTileIdx: 1, options: ['gorden', 'garmen'], es: 'jardín' },
++  { w: 'border', kind: 'real', pattern: 'vccv', tiles: ['bor', 'der'], targetTileIdx: 1, options: ['vorder', 'berder'], es: 'frontera o borde' },
++  { w: 'chapter', kind: 'real', pattern: 'vccv', tiles: ['chap', 'ter'], targetTileIdx: 1, options: ['shapter', 'chipter'], es: 'capítulo' },
++  { w: 'signal', kind: 'real', pattern: 'vccv', tiles: ['sig', 'nal'], targetTileIdx: 1, options: ['sagnal', 'sidnal'], es: 'señal', cognate: true },
++  { w: 'button', kind: 'real', pattern: 'vccv', tiles: ['but', 'ton'], targetTileIdx: 1, options: ['bitton', 'bupton'], es: 'botón' },
++  { w: 'pattern', kind: 'real', pattern: 'vccv', tiles: ['pat', 'tern'], targetTileIdx: 1, options: ['pottern', 'pactern'], es: 'patrón', cognate: true },
++  { w: 'plastic', kind: 'real', pattern: 'vccv', tiles: ['plas', 'tic'], targetTileIdx: 1, options: ['plostic', 'plaptic'], es: 'plástico', cognate: true },
++  { w: 'shelter', kind: 'real', pattern: 'vccv', tiles: ['shel', 'ter'], targetTileIdx: 1, options: ['chelter', 'sholter'], es: 'refugio' },
++  { w: 'basket', kind: 'real', pattern: 'vccv', tiles: ['bas', 'ket'], targetTileIdx: 1, options: ['bosket', 'baspet'], es: 'canasta' },
++  { w: 'magnet', kind: 'real', pattern: 'vccv', tiles: ['mag', 'net'], targetTileIdx: 1, options: ['mognet', 'madnet'], es: 'imán', cognate: true },
++  { w: 'helmet', kind: 'real', pattern: 'vccv', tiles: ['hel', 'met'], targetTileIdx: 1, options: ['holmet', 'hedmet'], es: 'casco', cognate: true },
++  { w: 'cannon', kind: 'real', pattern: 'vccv', tiles: ['can', 'non'], targetTileIdx: 1, options: ['connon', 'candon'], es: 'cañón', cognate: true },
++  { w: 'contest', kind: 'real', pattern: 'vccv', tiles: ['con', 'test'], targetTileIdx: 1, options: ['cantest', 'conbest'], es: 'concurso', cognate: true },
++  { w: 'rescue', kind: 'real', pattern: 'vccv', tiles: ['res', 'cue'], targetTileIdx: 1, options: ['rascue', 'repcue'], es: 'rescate o rescatar', cognate: true },
++  { w: 'escape', kind: 'real', pattern: 'vccv', tiles: ['es', 'cape'], targetTileIdx: 1, options: ['escope', 'espape'], es: 'escapar' },
++  { w: 'collect', kind: 'real', pattern: 'vccv', tiles: ['col', 'lect'], targetTileIdx: 1, options: ['collact', 'colpect'], es: 'coleccionar o recoger', cognate: true },
++  { w: 'connect', kind: 'real', pattern: 'vccv', tiles: ['con', 'nect'], targetTileIdx: 1, options: ['connact', 'condect'], es: 'conectar', cognate: true },
++  { w: 'follow', kind: 'real', pattern: 'vccv', tiles: ['fol', 'low'], targetTileIdx: 1, options: ['fillow', 'folrow'], es: 'seguir' },
++];
++
++export const W6_L1_RUNES: WordEntry[] = [
++  { w: 'hupjen', kind: 'rune', pattern: 'vccv', tiles: ['hup', 'jen'], targetTileIdx: 1, options: ['hipjen', 'hupken'], azureRef: 'hupjen', noSpeak: true },
++  { w: 'vumfom', kind: 'rune', pattern: 'vccv', tiles: ['vum', 'fom'], targetTileIdx: 1, options: ['vimfom', 'vumtom'], azureRef: 'vumfom', noSpeak: true },
++  { w: 'rinfup', kind: 'rune', pattern: 'vccv', tiles: ['rin', 'fup'], targetTileIdx: 1, options: ['ranfup', 'rindup'], azureRef: 'rinfup', noSpeak: true },
++  { w: 'jundig', kind: 'rune', pattern: 'vccv', tiles: ['jun', 'dig'], targetTileIdx: 1, options: ['jondig', 'junbig'], azureRef: 'jundig', noSpeak: true },
++  { w: 'bibvig', kind: 'rune', pattern: 'vccv', tiles: ['bib', 'vig'], targetTileIdx: 1, options: ['babvig', 'bibdig'], azureRef: 'bibvig', noSpeak: true },
++  { w: 'natfop', kind: 'rune', pattern: 'vccv', tiles: ['nat', 'fop'], targetTileIdx: 1, options: ['notfop', 'natpop'], azureRef: 'natfop', noSpeak: true },
++  { w: 'kagteb', kind: 'rune', pattern: 'vccv', tiles: ['kag', 'teb'], targetTileIdx: 1, options: ['kogteb', 'kagdeb'], azureRef: 'kagteb', noSpeak: true },
++  { w: 'rigmin', kind: 'rune', pattern: 'vccv', tiles: ['rig', 'min'], targetTileIdx: 1, options: ['ragmin', 'rigpin'], azureRef: 'rigmin', noSpeak: true },
++  { w: 'dopshob', kind: 'rune', pattern: 'vccv', tiles: ['dop', 'shob'], targetTileIdx: 1, options: ['dapshob', 'dopchob'], azureRef: 'dopshob', noSpeak: true },
++  { w: 'leddond', kind: 'rune', pattern: 'vccv', tiles: ['led', 'dond'], targetTileIdx: 1, options: ['laddond', 'legdond'], azureRef: 'leddond', noSpeak: true },
++  { w: 'chetchen', kind: 'rune', pattern: 'vccv', tiles: ['chet', 'chen'], targetTileIdx: 1, options: ['chatchen', 'chetjen'], azureRef: 'chetchen', noSpeak: true },
++  { w: 'fitsheg', kind: 'rune', pattern: 'vccv', tiles: ['fit', 'sheg'], targetTileIdx: 1, options: ['fatsheg', 'fitseg'], azureRef: 'fitsheg', noSpeak: true },
++];
++
++export const W6_L1_CUTSCENES: Record<CutsceneId, CutsceneScript> = {
++  opening: {
++    id: 'opening',
++    title: 'Skyport Docks',
++    subtitle: 'World 6 · Level 1 Opening',
++    beats: [
++      {
++        id: 'w6-l01-open-v1-1',
++        image: '/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Skyport Docks. Split each long word into parts, read the parts, then read the whole word.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  victory: {
++    id: 'victory',
++    title: 'Skyport Docks Held',
++    subtitle: 'World 6 · Level 1 Victory',
++    beats: [
++      {
++        id: 'w6-l01-vic-v1-1',
++        image: '/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg',
++        motion: 'lift',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'The docks are held. The lighthouse still shines.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  defeat: {
++    id: 'defeat',
++    title: 'The Docks Fell',
++    subtitle: 'World 6 · Level 1 Defeat',
++    beats: [
++      {
++        id: 'w6-l01-def-v1-1',
++        image: '/src/assets/images/cutscene_defeat_breach_1795457392970.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Rift creatures took the docks. Regroup and try again.',
++        ],
++        accent: 'crimson',
++      },
++    ],
++  },
++};
++
++export const W6_LEVEL1: LevelConfig = {
++  ...W5_LEVEL4,
++  id: 'w6-l1',
++  worldId: 'w6',
++  num: 1,
++  worldName: 'World 6: Skyport Zero',
++  name: 'Skyport Docks',
++  headline: 'Hold Skyport Docks',
++  description:
++    'Four docks float in open sky, joined by rope bridges. Hold the lighthouse while you read words in two parts.',
++  wordsSummary: 'two small words in one (sun|set) and two consonants in the middle (bas|ket), plus runes',
++  rewardSummary: 'Skyport Docks held',
++  nextLevelId: undefined,
++  vowels: ['compound', 'vccv'],
++  runeRate: 0.15,
++  realWords: W6_L1_REAL_WORDS,
++  runes: W6_L1_RUNES,
++  cutscenes: W6_L1_CUTSCENES,
++  trapPower: undefined,
++};
++
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+ W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+   { hp: 1.0, groups: [
+@@ -10729,6 +10916,7 @@ export const LEVELS: Record<string, LevelConfig> = {
+   'w5-l3': W5_LEVEL3,
+   'w5-l4': W5_LEVEL4,
+   'w5-l5': W5_LEVEL5,
++  'w6-l1': W6_LEVEL1,
+ };
+ 
+ export const LEVEL_ORDER: LevelId[] = [
+@@ -10758,6 +10946,7 @@ export const LEVEL_ORDER: LevelId[] = [
+   'w5-l3',
+   'w5-l4',
+   'w5-l5',
++  'w6-l1',
+ ];
+ 
+ export interface WorldDef {
+@@ -10804,6 +10993,14 @@ export const WORLDS: Record<string, WorldDef> = {
+     subtitle: 'Vowels with r (ar, or and more) · Lava Bridges',
+     levelIds: ['w5-l1', 'w5-l2', 'w5-l3', 'w5-l4', 'w5-l5'],
+   },
++  // S-287: World 6. More levels join levelIds as they are built.
++  w6: {
++    id: 'w6',
++    num: 6,
++    name: 'World 6: Skyport Zero',
++    subtitle: 'Words in Two Parts (compound words, VC/CV and more) · Open Sky',
++    levelIds: ['w6-l1'],
++  },
+ };
+ 
+-export const WORLD_ORDER: WorldId[] = ['w1', 'w2', 'w3', 'w4', 'w5'];
++export const WORLD_ORDER: WorldId[] = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'];
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 9c44cd2..512b679 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -114,8 +114,12 @@ export const MAP_URLS: Record<LevelId, string> = {
+   'w5-l3': '/src/assets/images/map_w5_l3_obsidian_hall_1797435344191.jpg', // S-256: Obsidian Hall's own painting
+   'w5-l4': '/src/assets/images/map_w5_l4_charger_ridge_1797475931697.jpg', // S-270: Charger Ridge's own painting
+   'w5-l5': '/src/assets/images/map_w5_l5_titan_forge_1797526636604.jpg', // S-280: Titan Forge's own painting
++  'w6-l1': '', // S-287: set just below this list
+ };
+ 
++// S-287: stand-in until the World sitting wires the Skyport Docks painting: the level shows Charger Ridge's map.
++MAP_URLS['w6-l1'] = MAP_URLS['w5-l4'];
++
+ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   archer: '/src/assets/images/sprite_archer_tower_1795459978495.jpg',
+   spike: '/src/assets/images/sprite_spike_pit_1795459979609.jpg',
+diff --git a/src/lib/audio.ts b/src/lib/audio.ts
+index 9574f07..66acb1e 100644
+--- a/src/lib/audio.ts
++++ b/src/lib/audio.ts
+@@ -52,6 +52,19 @@ export function isSilentETile(tiles: string[], idx: number, pattern?: string): b
+   return false;
+ }
+ 
++// S-287 (Claude, Dec 18): syllable tiles, from World 6. In a compound or VC/CV word each tile is a syllable. Its key
++// is syl:<tile> (a VC/CV or rune syllable: always its own clip, read the way it is spelled, so ton is never the word
++// ton) or part:<tile> (a compound part, a real word: its syl: clip if one is recorded, else the word's own clip).
++export const SYLLABLE_PATTERNS = ['compound', 'vccv'];
++
++export function isSyllablePattern(pattern?: string): boolean {
++  return SYLLABLE_PATTERNS.includes(String(pattern || ''));
++}
++
++export function isSyllableSoundKey(key?: string): boolean {
++  return /^(syl|part):/.test(String(key || ''));
++}
++
+ export function tileSoundKey(
+   tiles: string[],
+   idx: number,
+@@ -63,6 +76,11 @@ export function tileSoundKey(
+ ): string {
+   const rawTile = (tiles[idx] || '').toLowerCase();
+   const pat = String(opts?.pattern || '');
++
++  // S-287: a syllable tile plays the whole syllable.
++  if (isSyllablePattern(pat)) {
++    return `${pat === 'compound' ? 'part' : 'syl'}:${rawTile}`;
++  }
+   const vowelSound = opts?.vowelSound;
+   const targetIdx = opts?.targetTileIdx;
+ 
+@@ -768,7 +786,10 @@ class SoundManager {
+         onTileIdx?.(i);
+         const key = tileSoundKey(parts, i, { pattern, vowelSound, targetTileIdx });
+         const rel = this.wordManifest.en[`snd:${key}`];
+-        if (rel) {
++        if (isSyllableSoundKey(key)) {
++          // S-287: syllable by syllable, with a longer gap ("sun" ... "set" ... "sunset").
++          await this.playSyllable(key, myToken);
++        } else if (rel) {
+           await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken);
+         } else {
+           const spoken = this.phonemeFallbackText(key);
+@@ -782,7 +803,7 @@ class SoundManager {
+         }
+         if (myToken !== this.seqToken) return;
+         if (i < lastSpokenIdx) {
+-          await new Promise((r) => setTimeout(r, 175));
++          await new Promise((r) => setTimeout(r, isSyllablePattern(pattern) ? 320 : 175));
+         }
+       }
+ 
+@@ -848,6 +869,36 @@ class SoundManager {
+     return fallbackMap[key] || key;
+   }
+ 
++  // S-287: the clip for a syllable key. syl:<x> plays only its own clip; part:<x> (a compound part) plays syl:<x> if
++  // recorded, else the word clip <x>. Undefined when there is no clip (the computer voice then says the part).
++  private syllableClip(key: string): ManifestEntry | undefined {
++    const k = String(key || '').toLowerCase();
++    const m = /^(syl|part):(.+)$/.exec(k);
++    if (!m) return undefined;
++    const map = this.wordManifest.en || {};
++    return map[`syl:${m[2]}`] || (m[1] === 'part' ? map[m[2]] : undefined);
++  }
++
++  // S-287: true when a syllable key has a recorded clip (the S-288 check uses it).
++  hasSyllableClip(key: string): boolean {
++    return Boolean(this.syllableClip(key));
++  }
++
++  private async playSyllable(key: string, myToken: number): Promise<void> {
++    const rel = this.syllableClip(key);
++    if (rel) {
++      await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken);
++      return;
++    }
++    const text = String(key).replace(/^(syl|part):/, '');
++    await this.playNeuralOrFallback(
++      `syl-${text.replace(/[^a-z0-9_-]/g, '-')}`,
++      text,
++      'Reading teacher saying one short part of a longer word, exactly as it is spelled, clearly, with no extra words.',
++      myToken
++    );
++  }
++
+   async speakPhoneme(letter: string): Promise<void> {
+     const release = this.enterWordAudio();
+     try {
+@@ -855,6 +906,11 @@ class SoundManager {
+       this.stopSpeaking();
+       const myToken = this.seqToken;
+       const rawKey = letter.toLowerCase();
++      // S-287: a syllable tile.
++      if (isSyllableSoundKey(rawKey)) {
++        await this.playSyllable(rawKey, myToken);
++        return;
++      }
+       // S-186: the oo, ew and ue Voice Check buttons play the moon sound.
+       const key =
+         rawKey === 'll' ? 'l' : rawKey === 'ss' ? 's' : rawKey === 'ff' ? 'f' : rawKey === 'zz' ? 'z'
+@@ -969,7 +1025,9 @@ class SoundManager {
+         const key =
+           rawKey === 'll' ? 'l' : rawKey === 'ss' ? 's' : rawKey === 'ff' ? 'f' : rawKey === 'zz' ? 'z' : rawKey;
+         const rel = this.wordManifest.en[`snd:${key}`];
+-        if (rel) {
++        if (isSyllableSoundKey(key)) {
++          await this.playSyllable(key, myToken); // S-287
++        } else if (rel) {
+           await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken);
+         } else {
+           const spoken = this.phonemeFallbackText(key);
+diff --git a/src/lib/speech.ts b/src/lib/speech.ts
+index 64ddc1f..2e3fd6b 100644
+--- a/src/lib/speech.ts
++++ b/src/lib/speech.ts
+@@ -641,6 +641,8 @@ export function inferWordPatterns(target: string, explicitPattern?: string): str
+   const keys = new Set<string>();
+   const explicit = normalizePatternKey(explicitPattern);
+   if (explicit) keys.add(explicit);
++  // S-287: a two-syllable word (compound, VC/CV) is checked as a whole word; no single-sound key applies.
++  if (TWO_SYLLABLE_KEYS.includes(explicit)) return Array.from(keys);
+   const t = String(target || '').toLowerCase();
+   if (t.includes('sh')) keys.add('sh');
+   if (t.includes('ch')) keys.add('ch');
+@@ -693,6 +695,51 @@ export function inferWordPatterns(target: string, explicitPattern?: string): str
+   return Array.from(keys);
+ }
+ 
++// S-287 (Claude, Dec 18): two-syllable words (World 6). The whole word is checked: the relaxed second vowel and
++// natural stress are accepted (button said "butn", common said "comun"), so no syllable's vowel is judged on its own.
++// Both parts must be there: reading only the first part ("bas" for basket) is a miss. The phonemes are split between
++// the first two vowels (half the consonants between them go to each part); each part's consonants must average at
++// least the consonant floor, and the word score must pass.
++export const TWO_SYLLABLE_KEYS = ['compound', 'vccv'];
++
++export function scoreTwoSyllableWord(
++  w: { accuracy?: number },
++  ph: Array<{ p: string; score: number }>,
++  wordMin: number,
++  consAvgMin: number,
++  graceActive: boolean,
++  usedProfile: boolean
++): { outcome: 'match' | 'miss'; note: string; diagnostic: SpeechDiagnostic } {
++  const acc = Math.round(w.accuracy || 0);
++  const vi = ph.map((q, i) => (VOWELS.includes(q.p) ? i : -1)).filter((i) => i >= 0);
++  const tag = usedProfile ? ' [adapted]' : graceActive ? ' [grace]' : '';
++  const avg = (xs: Array<{ score: number }>) => (xs.length ? xs.reduce((a, q) => a + (q.score || 0), 0) / xs.length : 100);
++  let part1 = 100;
++  let part2 = 100;
++  if (vi.length >= 2) {
++    const between = vi[1] - vi[0] - 1;
++    const split = vi[0] + 1 + Math.floor(between / 2);
++    const cons = (xs: Array<{ p: string; score: number }>) => xs.filter((q) => !VOWELS.includes(q.p));
++    const c1 = cons(ph.slice(0, split));
++    const c2 = cons(ph.slice(split));
++    part1 = Math.round(c1.length ? avg(c1) : avg(ph.slice(0, split)));
++    part2 = Math.round(c2.length ? avg(c2) : avg(ph.slice(split)));
++  }
++  const pass = acc >= wordMin && part1 >= consAvgMin && part2 >= consAvgMin;
++  const firstOnly = !pass && part1 >= consAvgMin && part2 < consAvgMin;
++  return {
++    outcome: pass ? 'match' : 'miss',
++    note: `two parts ${part1}/${part2} word ${acc}${firstOnly ? ' (second part missing)' : ''}${tag}`,
++    diagnostic: {
++      kind: pass ? 'pass' : 'unclear',
++      score: acc,
++      usedGrace: graceActive,
++      usedProfile,
++      observed: { wordScore: acc },
++    },
++  };
++}
++
+ function ipaToPlainSound(ipa?: string | null): string | undefined {
+   if (!ipa) return undefined;
+   const map: Record<string, string> = {
+@@ -949,6 +996,11 @@ export function scoreAzureWord(
+     ? Math.max(32, s.wordMin - 8)
+     : s.wordMin;
+ 
++  // S-287: compound and VC/CV words are checked as whole words in two parts.
++  if (TWO_SYLLABLE_KEYS.includes(explicitKey)) {
++    return scoreTwoSyllableWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile));
++  }
++
+   const vi = ph.findIndex((p) => VOWELS.includes(p.p));
+   if (vi < 0) {
+     const pass = (w.accuracy || 0) >= wordMin;
