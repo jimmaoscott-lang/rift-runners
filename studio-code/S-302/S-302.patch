@@ -1,0 +1,799 @@
+diff --git a/src/balance/readingExtras.ts b/src/balance/readingExtras.ts
+index 118d697..d130955 100644
+--- a/src/balance/readingExtras.ts
++++ b/src/balance/readingExtras.ts
+@@ -19,6 +19,22 @@ export const ORDER_WORD_EQ = 1.5;
+ export const SCOUT_READ_WORD_EQ: Record<number, number> = { 5: 2, 6: 2, 7: 3, 8: 3 };
+ /** Scout report question: paid like one word (first try right) or the help share (missed). */
+ export const SCOUT_QUESTION_WORD_EQ = 1;
++/**
++ * S-302 (Claude, Dec 19): the scout report bonus, from W6-L2 Hangar Nine on (docs/DESIGN.md, "Scout report bonus from
++ * W6-L2"). Pay in Forge words: a quarter at Ready, the rest on the question. Keep the report and answer right: show.
++ * Hide the report and answer right on the first pick: hide. Hidden, missed once, then right with the report back:
++ * second. A miss pays the help share, and Expert's second try with the report showing pays as today. Earlier levels
++ * keep SCOUT_READ_WORD_EQ and SCOUT_QUESTION_WORD_EQ.
++ */
++export const SCOUT_BONUS_WORD_EQ = { ready: 0.75, show: 2.25, hide: 3.25, second: 1.5 } as const;
++
++/** Does this level use the scout report bonus? W6-L2 and every later level. */
++export function scoutBonusOn(level: Pick<LevelConfig, 'worldId' | 'num'>): boolean {
++  const worldNum = Number(String(level.worldId).replace('w', '')) || 1;
++  const num = Number(level.num) || 0;
++  return worldNum > 6 || (worldNum === 6 && num >= 2);
++}
++
+ /** Rift Seal (boss levels from the World 3 boss), by world number. Same at every Teacher length. */
+ export const SEAL_WORD_EQ: Record<number, number> = { 3: 5, 4: 6, 5: 7, 6: 8, 7: 9, 8: 10 };
+ /** Boss levels that end with a Rift Seal. w3-l6 is the World 3 boss level (S-120). */
+@@ -35,6 +51,8 @@ export interface ReadingExtrasRule {
+   worldNum: number;
+   orders: boolean;
+   scouts: boolean;
++  /** S-302: scout cards use the bonus pay (W6-L2 on). */
++  scoutBonus: boolean;
+   seal: boolean;
+   cards: number;
+ }
+@@ -49,7 +67,7 @@ export function getReadingExtrasRule(level: LevelConfig): ReadingExtrasRule | nu
+   const seal = SEAL_LEVEL_IDS.includes(String(level.id));
+   if (!orders && !scouts && !seal) return null;
+   const cards = orders || scouts ? (CARDS_PER_LEVEL[worldNum] ?? 6) : 0;
+-  return { worldNum, orders, scouts, seal, cards };
++  return { worldNum, orders, scouts, scoutBonus: scouts && scoutBonusOn(level), seal, cards };
+ }
+ 
+ /**
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index 799aa72..da208d0 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -42,6 +42,7 @@ import {
+   getReadingExtrasRule,
+   ORDER_WORD_EQ,
+   ReadingExtrasRule,
++  SCOUT_BONUS_WORD_EQ,
+   SCOUT_QUESTION_WORD_EQ,
+   SCOUT_READ_WORD_EQ,
+   SEAL_WORD_EQ,
+@@ -1232,6 +1233,13 @@ class HeadlessBattleSim {
+       pay += this.extrasRng() < curAccuracy
+         ? payEq(ORDER_WORD_EQ, cleanBase)
+         : payEq(ORDER_WORD_EQ, missBase);
++    } else if (kind === 'scout' && rule.scoutBonus) {
++      // S-302: the scout report bonus (W6-L2 on). The Lab's student keeps the report: a quarter at Ready, the rest
++      // for a right answer, at the Forge's own rate (mic or Tap only); a miss gets the help share.
++      pay += payEq(SCOUT_BONUS_WORD_EQ.ready, cleanBase);
++      pay += this.extrasRng() < curAccuracy
++        ? payEq(SCOUT_BONUS_WORD_EQ.show, cleanBase)
++        : payEq(SCOUT_QUESTION_WORD_EQ, missBase);
+     } else if (kind === 'scout') {
+       pay += payEq(SCOUT_READ_WORD_EQ[rule.worldNum] ?? 3, cleanBase);
+       pay += this.extrasRng() < curAccuracy
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index 2658831..4e727a4 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -173,6 +173,10 @@ const VOWEL_LOCK_STYLES: Record<string, { icon: string; filled: string; btn: str
+   eer: LOCK_STYLE_PALETTE[3],
+   compound: LOCK_STYLE_PALETTE[1], // S-287
+   vccv: LOCK_STYLE_PALETTE[3], // S-287
++  open: LOCK_STYLE_PALETTE[0], // S-302
++  flex: LOCK_STYLE_PALETTE[2], // S-302
++  y_i: LOCK_STYLE_PALETTE[4], // S-302
++  y_e: LOCK_STYLE_PALETTE[1], // S-302
+ };
+ 
+ function getLockStyle(pattern: PatternKey, index: number) {
+diff --git a/src/components/ScoutReportCard.tsx b/src/components/ScoutReportCard.tsx
+index a47ddb3..8b1817c 100644
+--- a/src/components/ScoutReportCard.tsx
++++ b/src/components/ScoutReportCard.tsx
+@@ -11,11 +11,22 @@ import { assetUrl } from '../lib/assetUrl';
+ import { sound } from '../lib/audio';
+ import { GameSettings } from '../lib/metrics';
+ import {
++  markScoutDareSeen,
++  SCOUT_BONUS_TEXT,
++  scoutBonusAct,
++  scoutBonusOn,
++  scoutBonusRecord,
++  ScoutBonusResult,
++  scoutBonusStart,
+   scoutChoices,
++  scoutDareSeen,
++  scoutHideBonus,
+   scoutQuestionPay,
+   scoutReadPay,
++  scoutReportVisible,
+   scoutTokens,
+ } from '../lib/scoutReport';
++import { logScoutCard } from '../lib/teacherReport';
+ 
+ interface ScoutReportCardProps {
+   level: LevelConfig;
+@@ -48,7 +59,13 @@ export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({
+   onPay,
+   onClose,
+ }) => {
+-  const [step, setStep] = useState<'read' | 'question' | 'done'>('read');
++  // S-302: 'choose' is the bonus step (Keep the report or Hide the report), W6-L2 on.
++  const [step, setStep] = useState<'read' | 'choose' | 'question' | 'done'>('read');
++  const bonusOn = scoutBonusOn(level);
++  const [bonus, setBonus] = useState(scoutBonusStart);
++  const bonusRef = useRef(bonus);
++  const [showDare] = useState(() => bonusOn && !scoutDareSeen());
++  const hideBonus = scoutHideBonus(level, speakMode);
+   const [activeTokenIdx, setActiveTokenIdx] = useState<number | null>(null);
+   const [playingAll, setPlayingAll] = useState(false);
+   const [missedChoices, setMissedChoices] = useState<string[]>([]);
+@@ -143,10 +160,33 @@ export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({
+     }
+   }, [playingAll, stopAudio, tokens]);
+ 
++  // S-302: one step of the bonus card. Pays what the step pays and moves the card on.
++  const bonusStep = useCallback(
++    (action: Parameters<typeof scoutBonusAct>[5]) => {
++      const r = scoutBonusAct(level, speakMode, difficulty, report.answer, bonusRef.current, action);
++      if (r.state === bonusRef.current) return null;
++      bonusRef.current = r.state;
++      setBonus(r.state);
++      if (r.pay > 0) onPay(r.pay);
++      return r;
++    },
++    [difficulty, level, onPay, report.answer, speakMode]
++  );
++
+   const handleReady = useCallback(() => {
+     if (step !== 'read') return;
+     stopAudio();
+     sound.sfx('tap');
++    if (bonusOn) {
++      const r = bonusStep({ type: 'ready' });
++      if (r) {
++        readAmountRef.current = r.pay;
++        readPaidRef.current = true;
++        if (showDare) markScoutDareSeen();
++        setStep('choose');
++      }
++      return;
++    }
+     if (!readPaidRef.current) {
+       readPaidRef.current = true;
+       const amt = scoutReadPay(level, speakMode);
+@@ -154,13 +194,56 @@ export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({
+       onPay(amt);
+     }
+     setStep('question');
+-  }, [level, onPay, speakMode, step, stopAudio]);
++  }, [bonusOn, bonusStep, level, onPay, showDare, speakMode, step, stopAudio]);
++
++  const handleKeepOrHide = useCallback(
++    (hide: boolean) => {
++      if (step !== 'choose') return;
++      stopAudio();
++      sound.sfx('tap');
++      if (bonusStep({ type: hide ? 'hide' : 'keep' })) setStep('question');
++    },
++    [bonusStep, step, stopAudio]
++  );
++
++  const handleHearDirections = useCallback(() => {
++    stopAudio();
++    void sound.speakUI(SCOUT_BONUS_TEXT.dareAudioId, SCOUT_BONUS_TEXT.dare);
++  }, [stopAudio]);
+ 
+   const handlePickChoice = useCallback(
+     (choice: string) => {
+       if (step !== 'question' || missedChoices.includes(choice)) return;
+       stopAudio();
+ 
++      if (bonusOn) {
++        const r = bonusStep({ type: 'pick', choice });
++        if (!r) return;
++        if (r.state.phase !== 'done') {
++          // A first miss: crossed out; a hidden report comes back ("Look back"), Expert's report showing says Try again.
++          sound.sfx('soft');
++          setMissedChoices(r.state.missed);
++          setTryAgainMsg(!r.state.hidden);
++          return;
++        }
++        const res = r.state.result as ScoutBonusResult;
++        const kind: BattleOrderResult = res === 'miss' ? 'miss' : res === 'show' || res === 'hide' ? 'first' : 'second';
++        questionPaidRef.current = true;
++        const rec = scoutBonusRecord(r.state);
++        if (rec) logScoutCard(rec);
++        sound.sfx(kind === 'miss' ? 'soft' : 'select');
++        setMissedChoices(r.state.missed);
++        setTryAgainMsg(false);
++        setOutcome({ kind, readAmount: readAmountRef.current, questionAmount: r.pay });
++        setStep('done');
++        if (kind !== 'miss') {
++          closeTimerRef.current = window.setTimeout(() => {
++            finishClose();
++          }, 3000);
++        }
++        return;
++      }
++
+       if (choice === report.answer) {
+         const kind: BattleOrderResult = missedChoices.length > 0 ? 'second' : 'first';
+         const qAmount = scoutQuestionPay(level, speakMode, kind);
+@@ -204,7 +287,7 @@ export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({
+       });
+       setStep('done');
+     },
+-    [difficulty, finishClose, level, missedChoices, onPay, report.answer, speakMode, step, stopAudio]
++    [bonusOn, bonusStep, difficulty, finishClose, level, missedChoices, onPay, report.answer, speakMode, step, stopAudio]
+   );
+ 
+   const reportTextSize =
+@@ -240,7 +323,7 @@ export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({
+           </h2>
+         </div>
+ 
+-        {(step === 'read' || step === 'question') && (
++        {(step === 'read' || step === 'question') && (!bonusOn || scoutReportVisible(bonus)) && (
+           <button
+             type="button"
+             data-testid="scout-report-hear-all"
+@@ -258,8 +341,23 @@ export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({
+         )}
+       </div>
+ 
+-      {/* Report Text Card */}
+-      <div className="mt-3 rounded-2xl border-2 border-teal-400/60 bg-[#132438] px-3.5 py-3.5 shadow-inner shrink-0">
++      {/* Report Text Card (S-302: hidden after Hide the report until a miss brings it back as Look back) */}
++      {(!bonusOn || scoutReportVisible(bonus)) && (
++      <div
++        data-testid="scout-report-text"
++        data-look-back={bonus.lookBack ? 'true' : undefined}
++        className={`mt-3 rounded-2xl border-2 px-3.5 py-3.5 shadow-inner shrink-0 ${
++          bonus.lookBack ? 'border-violet-300/80 bg-[#241a3d]' : 'border-teal-400/60 bg-[#132438]'
++        }`}
++      >
++        {bonus.lookBack && (
++          <div data-testid="scout-report-look-back" className="mb-1.5 font-reading text-sm font-extrabold text-violet-200">
++            {SCOUT_BONUS_TEXT.lookBack}
++            {spanishCaptions && (
++              <span className="ml-2 text-xs font-medium text-cyan-200/90">{SCOUT_BONUS_TEXT.lookBackEs}</span>
++            )}
++          </div>
++        )}
+         <p className={`font-reading font-bold text-white break-words ${reportTextSize}`}>
+           {tokens.map((tok, idx) => {
+             if (tok.word === null) {
+@@ -294,6 +392,7 @@ export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({
+           </div>
+         )}
+       </div>
++      )}
+ 
+       {/* Step 1: Read */}
+       {step === 'read' && (
+@@ -318,6 +417,66 @@ export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({
+         </div>
+       )}
+ 
++      {/* S-302: Keep the report or hide it for a bonus */}
++      {step === 'choose' && (
++        <div className="mt-3 flex flex-1 flex-col justify-between gap-3" data-testid="scout-report-choose">
++          <div className="rounded-xl border border-violet-300/50 bg-[#1b1832] px-3 py-2.5 text-sm font-semibold text-violet-100 leading-snug">
++            <div className="flex items-start gap-2">
++              <button
++                type="button"
++                data-testid="scout-report-directions"
++                onClick={handleHearDirections}
++                aria-label="Hear the directions"
++                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-violet-300/60 bg-[#241f45] text-violet-100 hover:border-violet-200 cursor-pointer"
++              >
++                <Volume2 className="h-4 w-4" />
++              </button>
++              {showDare ? (
++                <div data-testid="scout-report-dare" className="font-reading">
++                  {scoutTokens(SCOUT_BONUS_TEXT.dare).map((tok, idx) =>
++                    tok.word === null ? (
++                      <span key={idx}>{tok.text}</span>
++                    ) : (
++                      <button
++                        key={idx}
++                        type="button"
++                        onClick={() => handleTapWord(tok.word!, null)}
++                        className="inline rounded-md px-0.5 cursor-pointer hover:bg-violet-400/20"
++                      >
++                        {tok.text}
++                      </button>
++                    )
++                  )}
++                  {spanishCaptions && (
++                    <div className="mt-1 text-xs font-medium text-cyan-200/90">{SCOUT_BONUS_TEXT.dareEs}</div>
++                  )}
++                </div>
++              ) : null}
++            </div>
++          </div>
++          <div className="flex flex-col gap-2">
++            <button
++              type="button"
++              data-testid="scout-report-keep"
++              onClick={() => handleKeepOrHide(false)}
++              className="min-h-[48px] w-full rounded-xl border-2 border-teal-300 bg-[#173049] px-4 py-2.5 font-reading text-base font-extrabold text-white hover:border-cyan-300 cursor-pointer"
++            >
++              {SCOUT_BONUS_TEXT.keep}
++              {spanishCaptions && <div className="text-xs font-medium text-cyan-200/90">{SCOUT_BONUS_TEXT.keepEs}</div>}
++            </button>
++            <button
++              type="button"
++              data-testid="scout-report-hide"
++              onClick={() => handleKeepOrHide(true)}
++              className="min-h-[48px] w-full rounded-xl border-2 border-violet-300 bg-gradient-to-b from-violet-400 to-fuchsia-500 px-4 py-2.5 font-reading text-base font-extrabold text-slate-950 hover:brightness-110 cursor-pointer"
++            >
++              {SCOUT_BONUS_TEXT.hide(hideBonus)}
++              {spanishCaptions && <div className="text-xs font-medium text-slate-900/80">{SCOUT_BONUS_TEXT.hideEs(hideBonus)}</div>}
++            </button>
++          </div>
++        </div>
++      )}
++
+       {/* Step 2: Question */}
+       {step === 'question' && (
+         <div className="mt-3 flex flex-1 flex-col gap-2.5">
+@@ -345,6 +504,19 @@ export const ScoutReportCard: React.FC<ScoutReportCardProps> = ({
+             )}
+           </div>
+ 
++          {bonus.lookBack && bonus.phase === 'question' && (
++            <div
++              role="status"
++              data-testid="scout-report-one-more"
++              className="rounded-xl border-2 border-violet-300/80 bg-violet-500/20 px-3 py-2 text-sm font-bold text-violet-100 shrink-0"
++            >
++              <div className="font-reading">{SCOUT_BONUS_TEXT.oneMore}</div>
++              {spanishCaptions && (
++                <div className="mt-0.5 font-reading text-xs font-medium text-cyan-200/90">{SCOUT_BONUS_TEXT.oneMoreEs}</div>
++              )}
++            </div>
++          )}
++
+           {tryAgainMsg && (
+             <div
+               role="status"
+diff --git a/src/components/SoundRuleModal.tsx b/src/components/SoundRuleModal.tsx
+index e8bfa9f..32dcadf 100644
+--- a/src/components/SoundRuleModal.tsx
++++ b/src/components/SoundRuleModal.tsx
+@@ -36,6 +36,7 @@ export const SoundRuleModal: React.FC<SoundRuleModalProps> = ({
+     pattern === 'ai' ||
+     pattern === 'ay' ||
+     pattern === 'igh' ||
++    pattern === 'y_i' ||
+     pattern === 'oa' ||
+     pattern === 'ow' ||
+     pattern === 'ou' ||
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index bef4818..7fccd19 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -361,6 +361,27 @@ export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {
+     tipEs: 'Si hay dos consonantes en el medio, separa la palabra entre ellas: "bas" y "ket". Lee cada parte y luego di la palabra entera: "basket".',
+     bridgeEs: 'En español muchas sílabas terminan en vocal (ca-sa). En inglés muchas terminan en consonante: "bas", "ket". No agregues una vocal al final de "bas".',
+   },
++  // S-302 (Claude, Dec 19): open syllables, the flex, y as a vowel. New lines for the Spanish teacher review.
++  open: {
++    labelEs: 'Sílabas abiertas',
++    tipEs: 'Si hay una sola consonante en el medio, separa antes de ella: "ro" y "bot". La primera parte termina en vocal, así que la vocal dice su nombre: "ro" como "ou". Luego di "robot".',
++    bridgeEs: 'En español casi todas las sílabas son así (ro-bot, pi-lo-to). Lo nuevo es el sonido largo: en inglés la vocal dice su nombre.',
++  },
++  flex: {
++    labelEs: 'Cambia la separación',
++    tipEs: 'Si el sonido largo no forma una palabra que conoces, separa después de la consonante y usa el sonido corto: "cab" y "in", "cabin".',
++    bridgeEs: 'Prueba las dos maneras. Quédate con la que suena como una palabra que conoces.',
++  },
++  y_i: {
++    labelEs: '"y" dice "ai"',
++    tipEs: 'Al final de una palabra corta, la "y" suena como "ai", como en "fly".',
++    bridgeEs: 'En español la "y" sola es "i" (tú y yo). En inglés, al final de "fly", "sky" o "why", suena "ai".',
++  },
++  y_e: {
++    labelEs: '"y" dice "i"',
++    tipEs: 'Al final de una palabra más larga, la "y" suena como la "i" en español, como en "happy".',
++    bridgeEs: 'Es el sonido de la "i" en "sí". No digas "ai" al final de "happy".',
++  },
+ 
+   long_closed: {
+     labelEs: 'Vocal larga sin "e" final',
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 4eb0f98..43f4587 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -1064,6 +1064,40 @@ export const PATTERN_RULES: Record<string, PatternRule> = {
+     ruleAudioId: 'rule.vccv.v1',
+     ruleLine: 'Two consonants in the middle? Split the word between them. Read each part, then put them together: bas, ket, basket. If it does not sound quite right, say it the way you know it.',
+   },
++  // S-302 (Claude, Dec 19): Hangar Nine. Long sound first (ro | bot), then the flex (cab | in); y as a vowel.
++  open: {
++    label: 'Open syllables',
++    shortLabel: 'open',
++    show: 'ro | bot',
++    word: 'robot',
++    ruleAudioId: 'rule.open.v1',
++    ruleLine: 'One consonant in the middle? Split the word in front of it. The first part ends in a vowel, so the vowel is long: ro, bot, robot.',
++  },
++  flex: {
++    label: 'Flex the split',
++    shortLabel: 'flex',
++    show: 'cab | in',
++    word: 'cabin',
++    ruleAudioId: 'rule.flex.v1',
++    ruleLine: 'If the long sound does not make a word you know, flex it. Split after the consonant and try the short sound: cab, in, cabin.',
++  },
++  y_i: {
++    label: 'y says long i',
++    shortLabel: 'y (fly)',
++    sound: 'i_e',
++    show: '/ī/',
++    word: 'fly',
++    ruleAudioId: 'rule.y_i.v1',
++    ruleLine: 'At the end of a short word, y says long i, like in fly.',
++  },
++  y_e: {
++    label: 'y says long e',
++    shortLabel: 'y (happy)',
++    show: 'hap | py',
++    word: 'happy',
++    ruleAudioId: 'rule.y_e.v1',
++    ruleLine: 'At the end of a longer word, y says long e, like in happy.',
++  },
+   br: {
+     label: 'br blend',
+     shortLabel: 'br',
+diff --git a/src/lib/audio.ts b/src/lib/audio.ts
+index 66acb1e..5431fe8 100644
+--- a/src/lib/audio.ts
++++ b/src/lib/audio.ts
+@@ -55,7 +55,10 @@ export function isSilentETile(tiles: string[], idx: number, pattern?: string): b
+ // S-287 (Claude, Dec 18): syllable tiles, from World 6. In a compound or VC/CV word each tile is a syllable. Its key
+ // is syl:<tile> (a VC/CV or rune syllable: always its own clip, read the way it is spelled, so ton is never the word
+ // ton) or part:<tile> (a compound part, a real word: its syl: clip if one is recorded, else the word's own clip).
+-export const SYLLABLE_PATTERNS = ['compound', 'vccv'];
++// S-302 (Claude, Dec 19): Hangar Nine adds open syllables (ro | bot), the flex (cab | in) and y as long e at the end of
++// a two-part word (hap | py). Their parts are syl: clips, read alone: an open first part says its long vowel (ro), and
++// a part that ends in y says long e (py).
++export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e'];
+ 
+ export function isSyllablePattern(pattern?: string): boolean {
+   return SYLLABLE_PATTERNS.includes(String(pattern || ''));
+@@ -101,6 +104,12 @@ export function tileSoundKey(
+     return normalizeTileSound(rawTile);
+   }
+ 
++  // S-302: y says long i at the end of a one-part word (fly): the y tile plays the long i sound.
++  if (pat === 'y_i') {
++    if (rawTile === 'y' && idx === (targetIdx ?? tiles.length - 1)) return vowelSound || 'i_e';
++    return normalizeTileSound(rawTile);
++  }
++
+   // 2. Silent-e shape detection for non-VCe patterns.
+   const silentEShape = hasSilentEShape(tiles);
+   const vceVowelIdx = silentEShape ? tiles.length - 3 : -1;
+diff --git a/src/lib/scoutReport.ts b/src/lib/scoutReport.ts
+index 8d73d5f..94f3b8a 100644
+--- a/src/lib/scoutReport.ts
++++ b/src/lib/scoutReport.ts
+@@ -4,6 +4,7 @@
+ import { DifficultyId, FORGE_CONFIG, getLevelWaves, LevelConfig } from '../data/level1';
+ import {
+   BattleOrder,
++  battleOrderAllowsSecondTry,
+   BattleOrderResult,
+   BattleOrderRun,
+   nextBattleOrder,
+@@ -13,10 +14,14 @@ import { ScoutReport, SCOUT_REPORTS } from '../data/scoutReports';
+ import {
+   getGapExtra,
+   getReadingExtrasRule,
++  SCOUT_BONUS_WORD_EQ,
+   SCOUT_QUESTION_WORD_EQ,
+   SCOUT_READ_WORD_EQ,
++  scoutBonusOn,
+ } from '../balance/readingExtras';
+ 
++export { scoutBonusOn };
++
+ /** Is the gap before wave `nextWave` a scout report gap, with a report written for that wave? */
+ export function scoutReportFor(
+   level: LevelConfig,
+@@ -115,3 +120,151 @@ export function nextGapCard(
+   }
+   return null;
+ }
++
++// ---------------------------------------------------------------------------------------------------------------
++// S-302 (Claude, Dec 19): the scout report bonus, from W6-L2 Hangar Nine on (Mr. Scott's idea; pay Claude's call).
++// After Ready the student picks Keep the report or Hide the report. Hidden: the report goes away and only the question
++// and choices show. A first miss brings the report back ("Look back"), crosses out the wrong pick and gives one more
++// chance. No timer, no mic, no typing. Copy exactly; do not change a number without Claude.
++// ---------------------------------------------------------------------------------------------------------------
++
++/** What a step of the bonus card pays. expertSecond = Expert's second try with the report showing (as today). */
++export type ScoutBonusPayStep = 'ready' | 'show' | 'hide' | 'second' | 'miss' | 'expertSecond';
++
++export function scoutBonusPay(level: LevelConfig, speakMode: boolean, step: ScoutBonusPayStep): number {
++  const scale = readingPayScale(level);
++  const clean = speakMode ? FORGE_CONFIG.speak : FORGE_CONFIG.real;
++  const eq =
++    step === 'miss'
++      ? FORGE_CONFIG.real * FORGE_CONFIG.helpShare
++      : step === 'expertSecond'
++      ? FORGE_CONFIG.real * FORGE_CONFIG.expertSecondShare
++      : SCOUT_BONUS_WORD_EQ[step] * clean;
++  return Math.round(eq * scale);
++}
++
++/** The number on the Hide button: what hiding adds to a right answer (one Forge word: 27 with the mic in World 6). */
++export function scoutHideBonus(level: LevelConfig, speakMode: boolean): number {
++  return scoutBonusPay(level, speakMode, 'hide') - scoutBonusPay(level, speakMode, 'show');
++}
++
++export type ScoutBonusPhase = 'read' | 'choose' | 'question' | 'done';
++export type ScoutBonusResult = 'show' | 'hide' | 'second' | 'miss' | 'expertSecond';
++
++export interface ScoutBonusState {
++  phase: ScoutBonusPhase;
++  /** true after Hide the report. */
++  hidden: boolean;
++  /** true when a hidden report came back after a miss ("Look back"). */
++  lookBack: boolean;
++  /** Wrong picks so far (crossed out). */
++  missed: string[];
++  /** How the question ended; null until done. */
++  result: ScoutBonusResult | null;
++  /** Crystals paid on this card so far. */
++  paid: number;
++}
++
++export type ScoutBonusAction =
++  | { type: 'ready' }
++  | { type: 'keep' }
++  | { type: 'hide' }
++  | { type: 'pick'; choice: string };
++
++export function scoutBonusStart(): ScoutBonusState {
++  return { phase: 'read', hidden: false, lookBack: false, missed: [], result: null, paid: 0 };
++}
++
++/** May the report text be seen now? Always, except after Hide until a miss brings it back. */
++export function scoutReportVisible(st: ScoutBonusState): boolean {
++  return !st.hidden || st.lookBack || st.phase === 'done';
++}
++
++/**
++ * One step of the card. Returns the new state and the crystals to pay now (0 for none). Pure: the card calls it and
++ * pays `pay` with onPay. Actions that do not fit the phase change nothing and pay nothing.
++ */
++export function scoutBonusAct(
++  level: LevelConfig,
++  speakMode: boolean,
++  difficulty: DifficultyId,
++  answer: string,
++  st: ScoutBonusState,
++  action: ScoutBonusAction
++): { state: ScoutBonusState; pay: number } {
++  const none = { state: st, pay: 0 };
++  const pay = (step: ScoutBonusPayStep) => scoutBonusPay(level, speakMode, step);
++  if (action.type === 'ready') {
++    if (st.phase !== 'read') return none;
++    const p = pay('ready');
++    return { state: { ...st, phase: 'choose', paid: st.paid + p }, pay: p };
++  }
++  if (action.type === 'keep' || action.type === 'hide') {
++    if (st.phase !== 'choose') return none;
++    return { state: { ...st, phase: 'question', hidden: action.type === 'hide' }, pay: 0 };
++  }
++  if (st.phase !== 'question' || st.missed.includes(action.choice)) return none;
++  const finish = (result: ScoutBonusResult, missedChoice?: string) => {
++    const p = pay(result === 'expertSecond' ? 'expertSecond' : result);
++    return {
++      state: {
++        ...st,
++        phase: 'done' as const,
++        result,
++        missed: missedChoice ? [...st.missed, missedChoice] : st.missed,
++        paid: st.paid + p,
++      },
++      pay: p,
++    };
++  };
++  if (action.choice === answer) {
++    if (st.hidden) return finish(st.missed.length ? 'second' : 'hide');
++    return finish(st.missed.length ? 'expertSecond' : 'show');
++  }
++  // A wrong pick.
++  if (st.missed.length === 0 && (st.hidden || battleOrderAllowsSecondTry(difficulty))) {
++    return { state: { ...st, missed: [action.choice], lookBack: st.hidden }, pay: 0 };
++  }
++  return finish('miss', action.choice);
++}
++
++/** For the level record (S-302): did the student hide the report, and were they right on the first pick? */
++export function scoutBonusRecord(st: ScoutBonusState): { hidden: boolean; firstRight: boolean } | null {
++  if (st.phase !== 'done' || !st.result) return null;
++  return { hidden: st.hidden, firstRight: st.result === 'hide' || st.result === 'show' };
++}
++
++const SCOUT_DARE_KEY = 'rift_runners_scout_dare_v1';
++
++/** The dare message shows once per device, on the first bonus card. */
++export function scoutDareSeen(): boolean {
++  try {
++    return typeof window !== 'undefined' && window.localStorage.getItem(SCOUT_DARE_KEY) === '1';
++  } catch {
++    return true;
++  }
++}
++
++export function markScoutDareSeen(): void {
++  try {
++    if (typeof window !== 'undefined') window.localStorage.setItem(SCOUT_DARE_KEY, '1');
++  } catch {
++    // private mode: the message may show again; that is fine
++  }
++}
++
++/** The card's words (every word can be tapped). The dare is also the directions clip (scout.dare.v1). */
++export const SCOUT_BONUS_TEXT = {
++  dare: 'You made it this far, so you get a new dare. Hide the report, then answer, and win a bonus. If you miss, the report will come back and you get one more chance.',
++  dareEs:
++    'Llegaste hasta aquí, así que tienes un nuevo reto. Oculta el informe, luego responde y gana un bono. Si fallas, el informe regresa y tienes una oportunidad más.',
++  dareAudioId: 'scout.dare.v1',
++  keep: 'Keep the report',
++  keepEs: 'Quédate con el informe',
++  hide: (bonus: number) => `Hide the report: +${bonus} bonus`,
++  hideEs: (bonus: number) => `Oculta el informe: +${bonus} de bono`,
++  lookBack: 'Look back',
++  lookBackEs: 'Mira otra vez',
++  oneMore: 'You get one more chance',
++  oneMoreEs: 'Tienes una oportunidad más',
++} as const;
+diff --git a/src/lib/speech.ts b/src/lib/speech.ts
+index 2e3fd6b..4fe3b20 100644
+--- a/src/lib/speech.ts
++++ b/src/lib/speech.ts
+@@ -487,6 +487,8 @@ const DEFAULT_PATTERN_FLOOR: Record<string, { base: number; min: number; forbidd
+   ay: { base: 52, min: 28, forbiddenSwaps: ['æ', 'ɛ', 'ɪ', 'i', 'aɪ'] },
+   // S-166: igh wants long i (aI); oa long o (oU); ou the ow sound (aU); ow long o or ow by the word (see VOWEL_TEAM_WANT).
+   igh: { base: 52, min: 28, forbiddenSwaps: ['ɪ', 'i', 'eɪ', 'æ'] },
++  // S-302: y at the end of a one-part word (fly) wants long i, like igh.
++  y_i: { base: 52, min: 28, forbiddenSwaps: ['ɪ', 'i', 'eɪ', 'æ'] },
+   oa: { base: 52, min: 28, forbiddenSwaps: ['ɑ', 'ɔ', 'ʌ', 'aʊ', 'u'] },
+   ow: { base: 52, min: 28, forbiddenSwaps: ['ɑ', 'ʌ', 'u'] },
+   ou: { base: 52, min: 28, forbiddenSwaps: ['oʊ', 'ɑ', 'ʌ', 'u'] },
+@@ -700,7 +702,11 @@ export function inferWordPatterns(target: string, explicitPattern?: string): str
+ // Both parts must be there: reading only the first part ("bas" for basket) is a miss. The phonemes are split between
+ // the first two vowels (half the consonants between them go to each part); each part's consonants must average at
+ // least the consonant floor, and the word score must pass.
+-export const TWO_SYLLABLE_KEYS = ['compound', 'vccv'];
++// S-302 (Claude, Dec 19): open (robot), flex (cabin) and y as long e (happy) words are two-part words too. A first
++// part that is one vowel (o in open) has no consonant, so that part is judged by its vowel score.
++export const TWO_SYLLABLE_KEYS = ['compound', 'vccv', 'open', 'flex', 'y_e'];
++/** S-302: two-part keys where a final vowel must be heard (World 5 and Skyport Docks words keep their rule). */
++export const VOWEL_END_KEYS = ['open', 'flex', 'y_e'];
+ 
+ export function scoreTwoSyllableWord(
+   w: { accuracy?: number },
+@@ -708,7 +714,8 @@ export function scoreTwoSyllableWord(
+   wordMin: number,
+   consAvgMin: number,
+   graceActive: boolean,
+-  usedProfile: boolean
++  usedProfile: boolean,
++  vowelEndHeard = false
+ ): { outcome: 'match' | 'miss'; note: string; diagnostic: SpeechDiagnostic } {
+   const acc = Math.round(w.accuracy || 0);
+   const vi = ph.map((q, i) => (VOWELS.includes(q.p) ? i : -1)).filter((i) => i >= 0);
+@@ -721,9 +728,14 @@ export function scoreTwoSyllableWord(
+     const split = vi[0] + 1 + Math.floor(between / 2);
+     const cons = (xs: Array<{ p: string; score: number }>) => xs.filter((q) => !VOWELS.includes(q.p));
+     const c1 = cons(ph.slice(0, split));
++    // S-302: with vowelEndHeard, a word that ends in a vowel (happy, hero, tiny) needs that vowel heard: the second
++    // part's score is at most the end vowel's, so "hap" for happy is a miss (its p is in both).
++    const tail = ph[ph.length - 1];
+     const c2 = cons(ph.slice(split));
++    const endVowel = vowelEndHeard && tail && VOWELS.includes(tail.p) && ph.length - 1 >= split ? tail : null;
+     part1 = Math.round(c1.length ? avg(c1) : avg(ph.slice(0, split)));
+     part2 = Math.round(c2.length ? avg(c2) : avg(ph.slice(split)));
++    if (endVowel) part2 = Math.min(part2, Math.round(endVowel.score || 0));
+   }
+   const pass = acc >= wordMin && part1 >= consAvgMin && part2 >= consAvgMin;
+   const firstOnly = !pass && part1 >= consAvgMin && part2 < consAvgMin;
+@@ -808,7 +820,7 @@ const CONS_PLAIN: Record<string, string> = {
+ const SHORT: Record<string, string> = { a: 'æ', e: 'ɛ', i: 'ɪ', o: 'ɑ', u: 'ʌ' };
+ const LONG_VCE: Record<string, string> = { a: 'eɪ', e: 'i', i: 'aɪ', o: 'oʊ', u: 'u' };
+ // S-159: the vowel a vowel team word wants. Set only by the word's own pattern (ee, ea, ai, ay).
+-const VOWEL_TEAM_WANT: Record<string, string> = { ee: 'i', ea: 'i', ai: 'eɪ', ay: 'eɪ', igh: 'aɪ', oa: 'oʊ', ou: 'aʊ', oi: 'ɔɪ', oy: 'ɔɪ', aw: 'ɔ', au: 'ɔ', ew: 'u', ue: 'u', ea_short: 'ɛ' };
++const VOWEL_TEAM_WANT: Record<string, string> = { ee: 'i', ea: 'i', ai: 'eɪ', ay: 'eɪ', igh: 'aɪ', y_i: 'aɪ', oa: 'oʊ', ou: 'aʊ', oi: 'ɔɪ', oy: 'ɔɪ', aw: 'ɔ', au: 'ɔ', ew: 'u', ue: 'u', ea_short: 'ɛ' };
+ // S-186: oo has two sounds. The word's vowelSound names the one it wants (oo_book: the book sound, else the moon sound),
+ // and either sound passes, because many students say roof and room with the book sound and Spanish has no book sound.
+ function ooWant(vowelSound?: string): string {
+@@ -975,7 +987,7 @@ export function scoreAzureWord(
+       : Boolean(activeProfile) || inferredPatterns.some((k) => getMicGraceStore().has(k));
+ 
+   const profileForVowel =
+-    activeProfile && ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e', 'e_e', 'long_closed', 'ee', 'ea', 'ai', 'ay', 'igh', 'oa', 'ow', 'ou', 'oi', 'oy', 'aw', 'au', 'oo', 'ew', 'ue', 'ea_short', 'ar', 'or', 'er', 'ir', 'ur', 'ore', 'oar', 'w_rule', 'air', 'are', 'ear', 'eer'].includes(activeProfile.pattern)
++    activeProfile && ['a', 'e', 'i', 'o', 'u', 'a_e', 'i_e', 'o_e', 'u_e', 'e_e', 'long_closed', 'ee', 'ea', 'ai', 'ay', 'igh', 'y_i', 'oa', 'ow', 'ou', 'oi', 'oy', 'aw', 'au', 'oo', 'ew', 'ue', 'ea_short', 'ar', 'or', 'er', 'ir', 'ur', 'ore', 'oar', 'w_rule', 'air', 'are', 'ear', 'eer'].includes(activeProfile.pattern)
+       ? activeProfile
+       : null;
+ 
+@@ -998,7 +1010,7 @@ export function scoreAzureWord(
+ 
+   // S-287: compound and VC/CV words are checked as whole words in two parts.
+   if (TWO_SYLLABLE_KEYS.includes(explicitKey)) {
+-    return scoreTwoSyllableWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile));
++    return scoreTwoSyllableWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), VOWEL_END_KEYS.includes(explicitKey));
+   }
+ 
+   const vi = ph.findIndex((p) => VOWELS.includes(p.p));
+diff --git a/src/lib/teacherReport.ts b/src/lib/teacherReport.ts
+index 149c700..05d6e28 100644
+--- a/src/lib/teacherReport.ts
++++ b/src/lib/teacherReport.ts
+@@ -277,6 +277,16 @@ export interface SealPart {
+   cold?: boolean;
+ }
+ 
++/**
++ * S-302 (Mr. Scott, Dec 19): scout report bonus cards in one battle (W6-L2 on). cards: bonus cards answered; hidden:
++ * answered with the report hidden; hiddenRight: of those, right on the first pick. A student near 1 in 3 is guessing.
++ */
++export interface ScoutPart {
++  cards: number;
++  hidden: number;
++  hiddenRight: number;
++}
++
+ export interface LevelRecord extends RecordBase {
+   kind: 'level';
+   level: string;
+@@ -310,6 +320,8 @@ export interface LevelRecord extends RecordBase {
+     soundChecksRight: number;
+   };
+   seal: SealPart | null;
++  /** S-302: scout report bonus counts; null on levels without the bonus (before W6-L2) or when no card was answered. */
++  scout?: ScoutPart | null;
+ }
+ 
+ export interface ScanGroupResult {
+@@ -403,6 +415,8 @@ interface BattleLog {
+   pendingPicks: Record<string, string[]>;
+   pendingHeard: Record<string, boolean>;
+   seal: SealPart | null;
++  /** S-302: scout report bonus cards this battle (W6-L2 on). */
++  scout?: ScoutPart;
+ }
+ 
+ let battle: BattleLog | null = null;
+@@ -497,6 +511,17 @@ export function logSealRead(part: SealPart): void {
+   };
+ }
+ 
++/** S-302: a scout report bonus card was answered (call once per card, from scoutBonusRecord). */
++export function logScoutCard(part: { hidden: boolean; firstRight: boolean }): void {
++  if (!battle) return;
++  const sc = (battle.scout = battle.scout || { cards: 0, hidden: 0, hiddenRight: 0 });
++  sc.cards += 1;
++  if (part.hidden) {
++    sc.hidden += 1;
++    if (part.firstRight) sc.hiddenRight += 1;
++  }
++}
++
+ /** Throws the battle log away without a record (Basic Training, a battle left to the title). */
+ export function cancelBattleLog(): void {
+   battle = null;
+@@ -568,6 +593,7 @@ export function finishBattleLog(
+       soundChecksRight: n(end.use?.tapCheckRight),
+     },
+     seal: log.seal,
++    scout: log.scout ? { ...log.scout } : null,
+   };
+   queueRecord(rec, store);
+   return rec;

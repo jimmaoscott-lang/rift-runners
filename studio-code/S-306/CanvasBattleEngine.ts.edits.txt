@@ -1,0 +1,165 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (8 edits)
+Written and tested by Claude on Studio commit a0a78ae with S-302 and S-303. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 8 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 8 (near line 5448; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            }
+          }
+        }
+      } else if (def.type === 'gravity') {
+        const rangePx = (st.radius || 2.25) * this.RANGE_UNIT_PX;
+        let hitAny = false;
+        const trapped: CreatureRuntime[] = [];
+----- REPLACE it with this exact text -----
+            }
+          }
+        }
+      } else if (def.type === 'gravity' || def.type === 'sonic') {
+        // S-306: the Sonic Cannon runs the Gravity Snare's code with its own numbers: plain damage (a shell halves it,
+        // a metal coat cuts it), pale blue rings of sound, no tug line. The Balance Lab does the same.
+        const isSonic = def.type === 'sonic';
+        const rangePx = (st.radius || 2.25) * this.RANGE_UNIT_PX;
+        let hitAny = false;
+        const trapped: CreatureRuntime[] = [];
+----- END EDIT -----
+
+===== EDIT 2 of 8 (near line 5461; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            trapped.push(cr);
+            this.damageCreature(cr, (st.dps || 9) * rateBoost * dt, {
+              armorPierce: Boolean(st.armorPierce),
+              damageType: 'gravity',
+              isDot: true,
+              source: def.type,
+              sourceDef: def,
+----- REPLACE it with this exact text -----
+            trapped.push(cr);
+            this.damageCreature(cr, (st.dps || 9) * rateBoost * dt, {
+              armorPierce: Boolean(st.armorPierce),
+              damageType: isSonic ? 'physical' : 'gravity',
+              isDot: true,
+              source: def.type,
+              sourceDef: def,
+----- END EDIT -----
+
+===== EDIT 3 of 8 (near line 5487; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          this.rings.push({
+            x: def.pad.x,
+            y: def.pad.y,
+            r0: rangePx * 0.85,
+            r1: 18,
+            color: def.spec === 'a' ? '#c084fc' : '#a855f7',
+            lineWidth: def.spec === 'a' || def.level >= 3 ? 5 : 4,
+            age: 0,
+            life: 0.44,
+----- REPLACE it with this exact text -----
+          this.rings.push({
+            x: def.pad.x,
+            y: def.pad.y,
+            // S-306: the Sonic Cannon's ring of sound spreads out from the cannon (pale blue); the Snare's pulls in.
+            r0: isSonic ? 18 : rangePx * 0.85,
+            r1: isSonic ? rangePx : 18,
+            color: isSonic ? '#bae6fd' : def.spec === 'a' ? '#c084fc' : '#a855f7',
+            lineWidth: def.spec === 'a' || def.level >= 3 ? 5 : 4,
+            age: 0,
+            life: 0.44,
+----- END EDIT -----
+
+===== EDIT 4 of 8 (near line 5501; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            y: def.pad.y,
+            r0: 14,
+            r1: rangePx * 0.65,
+            color: def.spec === 'a' ? '#7e22ce' : '#38e0ff',
+            lineWidth: 2.5,
+            age: 0,
+            life: 0.36,
+----- REPLACE it with this exact text -----
+            y: def.pad.y,
+            r0: 14,
+            r1: rangePx * 0.65,
+            color: isSonic ? '#7dd3fc' : def.spec === 'a' ? '#7e22ce' : '#38e0ff',
+            lineWidth: 2.5,
+            age: 0,
+            life: 0.36,
+----- END EDIT -----
+
+===== EDIT 5 of 8 (near line 5533; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                cr.pullImmuneTimer = 5.5;
+                this.recordSupportEffect(cr, def.type, def);
+                // S-245 look: Singularity Well visible tug line on a creature when pulled
+                if (def.spec === 'a') {
+                  this.lightningArcs.push({
+                    points: [
+                      { x: def.pad.x, y: def.pad.y },
+----- REPLACE it with this exact text -----
+                cr.pullImmuneTimer = 5.5;
+                this.recordSupportEffect(cr, def.type, def);
+                // S-245 look: Singularity Well visible tug line on a creature when pulled
+                if (def.spec === 'a' && !isSonic) {
+                  this.lightningArcs.push({
+                    points: [
+                      { x: def.pad.x, y: def.pad.y },
+----- END EDIT -----
+
+===== EDIT 6 of 8 (near line 5548; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  });
+                }
+                if (!calm) {
+                  this.spawnBurst(cr.x, cr.y - 16, '#c084fc', 7);
+                }
+              }
+            }
+----- REPLACE it with this exact text -----
+                  });
+                }
+                if (!calm) {
+                  this.spawnBurst(cr.x, cr.y - 16, isSonic ? '#bae6fd' : '#c084fc', 7);
+                }
+              }
+            }
+----- END EDIT -----
+
+===== EDIT 7 of 8 (near line 7654; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 102
+            : this.buildSel === 'golem'
+            ? 86
+            : this.buildSel === 'gravity'
+            ? 66
+            : 60;
+----- REPLACE it with this exact text -----
+            ? 102
+            : this.buildSel === 'golem'
+            ? 86
+            : this.buildSel === 'sonic'
+            ? 84
+            : this.buildSel === 'gravity'
+            ? 66
+            : 60;
+----- END EDIT -----
+
+===== EDIT 8 of 8 (near line 8603; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 102
+        : def.type === 'golem'
+        ? 86
+        : def.type === 'gravity'
+        ? 66
+        : 60;
+----- REPLACE it with this exact text -----
+        ? 102
+        : def.type === 'golem'
+        ? 86
+        : def.type === 'sonic'
+        ? 84
+        : def.type === 'gravity'
+        ? 66
+        : 60;
+----- END EDIT -----

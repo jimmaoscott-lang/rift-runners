@@ -1,0 +1,116 @@
+EDITS FOR src/lib/teacherReport.ts  (5 edits)
+Written and tested by Claude on Studio commit a0a78ae. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 277; inside: export interface SealPart {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  cold?: boolean;
+}
+
+export interface LevelRecord extends RecordBase {
+  kind: 'level';
+  level: string;
+----- REPLACE it with this exact text -----
+  cold?: boolean;
+}
+
+/**
+ * S-302 (Mr. Scott, Dec 19): scout report bonus cards in one battle (W6-L2 on). cards: bonus cards answered; hidden:
+ * answered with the report hidden; hiddenRight: of those, right on the first pick. A student near 1 in 3 is guessing.
+ */
+export interface ScoutPart {
+  cards: number;
+  hidden: number;
+  hiddenRight: number;
+}
+
+export interface LevelRecord extends RecordBase {
+  kind: 'level';
+  level: string;
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 310; inside: export interface LevelRecord extends RecordBase {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    soundChecksRight: number;
+  };
+  seal: SealPart | null;
+}
+
+export interface ScanGroupResult {
+----- REPLACE it with this exact text -----
+    soundChecksRight: number;
+  };
+  seal: SealPart | null;
+  /** S-302: scout report bonus counts; null on levels without the bonus (before W6-L2) or when no card was answered. */
+  scout?: ScoutPart | null;
+}
+
+export interface ScanGroupResult {
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 403; inside: interface BattleLog {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  pendingPicks: Record<string, string[]>;
+  pendingHeard: Record<string, boolean>;
+  seal: SealPart | null;
+}
+
+let battle: BattleLog | null = null;
+----- REPLACE it with this exact text -----
+  pendingPicks: Record<string, string[]>;
+  pendingHeard: Record<string, boolean>;
+  seal: SealPart | null;
+  /** S-302: scout report bonus cards this battle (W6-L2 on). */
+  scout?: ScoutPart;
+}
+
+let battle: BattleLog | null = null;
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 497; inside: export function logSealRead(part: SealPart): void {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  };
+}
+
+/** Throws the battle log away without a record (Basic Training, a battle left to the title). */
+export function cancelBattleLog(): void {
+  battle = null;
+----- REPLACE it with this exact text -----
+  };
+}
+
+/** S-302: a scout report bonus card was answered (call once per card, from scoutBonusRecord). */
+export function logScoutCard(part: { hidden: boolean; firstRight: boolean }): void {
+  if (!battle) return;
+  const sc = (battle.scout = battle.scout || { cards: 0, hidden: 0, hiddenRight: 0 });
+  sc.cards += 1;
+  if (part.hidden) {
+    sc.hidden += 1;
+    if (part.firstRight) sc.hiddenRight += 1;
+  }
+}
+
+/** Throws the battle log away without a record (Basic Training, a battle left to the title). */
+export function cancelBattleLog(): void {
+  battle = null;
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 568; inside: export function finishBattleLog() =====
+----- FIND this exact text (it appears once; keep every space) -----
+      soundChecksRight: n(end.use?.tapCheckRight),
+    },
+    seal: log.seal,
+  };
+  queueRecord(rec, store);
+  return rec;
+----- REPLACE it with this exact text -----
+      soundChecksRight: n(end.use?.tapCheckRight),
+    },
+    seal: log.seal,
+    scout: log.scout ? { ...log.scout } : null,
+  };
+  queueRecord(rec, store);
+  return rec;
+----- END EDIT -----

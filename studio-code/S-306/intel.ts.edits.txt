@@ -1,0 +1,37 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit a0a78ae with S-302 and S-303. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 317; inside: export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    esDoes: 'Un robot con un caparazón duro. Con el caparazón puesto, un golpe hace menos daño.',
+    esBeats: 'Una descarga o una gran explosión atraviesa el caparazón.',
+  },
+  // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+  // New Spanish lines for the Spanish teacher review.
+  magmaslug: {
+----- REPLACE it with this exact text -----
+    esDoes: 'Un robot con un caparazón duro. Con el caparazón puesto, un golpe hace menos daño.',
+    esBeats: 'Una descarga o una gran explosión atraviesa el caparazón.',
+  },
+  // S-306 (Claude, W6-L2 brief). New Spanish lines for the Spanish teacher review.
+  jettrooper: {
+    id: 'jettrooper',
+    does: 'A robot with a jet pack. It can fly fast.',
+    beats: 'The metal coat will block part of a hit.',
+    esDoes: 'Un robot con una mochila propulsora. Puede volar rápido.',
+    esBeats: 'La capa de metal bloquea parte de un golpe.',
+  },
+  riotmech: {
+    id: 'riotmech',
+    does: 'A heavy robot with a metal coat and a hard shell. It is slow, but it can take a big hit and keep on.',
+    beats: 'A zap or a big blast will pass the shell.',
+    esDoes: 'Un robot pesado con una capa de metal y un caparazón duro. Es lento, pero aguanta un golpe fuerte y sigue adelante.',
+    esBeats: 'Una descarga o una gran explosión atraviesa el caparazón.',
+  },
+  // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+  // New Spanish lines for the Spanish teacher review.
+  magmaslug: {
+----- END EDIT -----

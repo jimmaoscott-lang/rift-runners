@@ -1,0 +1,50 @@
+EDITS FOR src/lib/audio.ts  (2 edits)
+Written and tested by Claude on Studio commit a0a78ae. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 55; inside: export function isSilentETile(tiles: string[], idx: number, pattern?: string): b) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// S-287 (Claude, Dec 18): syllable tiles, from World 6. In a compound or VC/CV word each tile is a syllable. Its key
+// is syl:<tile> (a VC/CV or rune syllable: always its own clip, read the way it is spelled, so ton is never the word
+// ton) or part:<tile> (a compound part, a real word: its syl: clip if one is recorded, else the word's own clip).
+export const SYLLABLE_PATTERNS = ['compound', 'vccv'];
+
+export function isSyllablePattern(pattern?: string): boolean {
+  return SYLLABLE_PATTERNS.includes(String(pattern || ''));
+----- REPLACE it with this exact text -----
+// S-287 (Claude, Dec 18): syllable tiles, from World 6. In a compound or VC/CV word each tile is a syllable. Its key
+// is syl:<tile> (a VC/CV or rune syllable: always its own clip, read the way it is spelled, so ton is never the word
+// ton) or part:<tile> (a compound part, a real word: its syl: clip if one is recorded, else the word's own clip).
+// S-302 (Claude, Dec 19): Hangar Nine adds open syllables (ro | bot), the flex (cab | in) and y as long e at the end of
+// a two-part word (hap | py). Their parts are syl: clips, read alone: an open first part says its long vowel (ro), and
+// a part that ends in y says long e (py).
+export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e'];
+
+export function isSyllablePattern(pattern?: string): boolean {
+  return SYLLABLE_PATTERNS.includes(String(pattern || ''));
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 98; inside: export function tileSoundKey() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    ) {
+      return 'z';
+    }
+    return normalizeTileSound(rawTile);
+  }
+
+----- REPLACE it with this exact text -----
+    ) {
+      return 'z';
+    }
+    return normalizeTileSound(rawTile);
+  }
+
+  // S-302: y says long i at the end of a one-part word (fly): the y tile plays the long i sound.
+  if (pat === 'y_i') {
+    if (rawTile === 'y' && idx === (targetIdx ?? tiles.length - 1)) return vowelSound || 'i_e';
+    return normalizeTileSound(rawTile);
+  }
+
+----- END EDIT -----

@@ -1,0 +1,47 @@
+EDITS FOR src/balance/sim.ts  (2 edits)
+Written and tested by Claude on Studio commit a0a78ae. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 42) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  getReadingExtrasRule,
+  ORDER_WORD_EQ,
+  ReadingExtrasRule,
+  SCOUT_QUESTION_WORD_EQ,
+  SCOUT_READ_WORD_EQ,
+  SEAL_WORD_EQ,
+----- REPLACE it with this exact text -----
+  getReadingExtrasRule,
+  ORDER_WORD_EQ,
+  ReadingExtrasRule,
+  SCOUT_BONUS_WORD_EQ,
+  SCOUT_QUESTION_WORD_EQ,
+  SCOUT_READ_WORD_EQ,
+  SEAL_WORD_EQ,
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 1232; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      pay += this.extrasRng() < curAccuracy
+        ? payEq(ORDER_WORD_EQ, cleanBase)
+        : payEq(ORDER_WORD_EQ, missBase);
+    } else if (kind === 'scout') {
+      pay += payEq(SCOUT_READ_WORD_EQ[rule.worldNum] ?? 3, cleanBase);
+      pay += this.extrasRng() < curAccuracy
+----- REPLACE it with this exact text -----
+      pay += this.extrasRng() < curAccuracy
+        ? payEq(ORDER_WORD_EQ, cleanBase)
+        : payEq(ORDER_WORD_EQ, missBase);
+    } else if (kind === 'scout' && rule.scoutBonus) {
+      // S-302: the scout report bonus (W6-L2 on). The Lab's student keeps the report: a quarter at Ready, the rest
+      // for a right answer, at the Forge's own rate (mic or Tap only); a miss gets the help share.
+      pay += payEq(SCOUT_BONUS_WORD_EQ.ready, cleanBase);
+      pay += this.extrasRng() < curAccuracy
+        ? payEq(SCOUT_BONUS_WORD_EQ.show, cleanBase)
+        : payEq(SCOUT_QUESTION_WORD_EQ, missBase);
+    } else if (kind === 'scout') {
+      pay += payEq(SCOUT_READ_WORD_EQ[rule.worldNum] ?? 3, cleanBase);
+      pay += this.extrasRng() < curAccuracy
+----- END EDIT -----

@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.42,"acc":0.95,"wins":"8/8","anchorAvg":20,"wavesAvg":7.1,"leaksPerRun":{},"dmg":{"rocket":46,"plasma":37,"harpoon":12,"golem":2,"gravity":1,"meteor":1,"mortar":1,"foam":0,"fog":0}}

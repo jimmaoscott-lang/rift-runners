@@ -1025,6 +1025,8 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **What the bonus does not fix:** a student who never reads, always hides and guesses twice earns about 66 of 83. The guard is two counts in the level record (cards answered with the report hidden, and how many of those were right on the first pick), if Mr. Scott approves them.
 - **Game calls made with the reading in mind (Claude):** the Sonic Cannon is a road defender whose damage a shell halves, and Ember Hounds do not leap it; the first Jet Trooper and the first Riot Mech each come alone; no trap power setting (the ground-hold check passes at full power).
 
+- **Stage 2 decisions (Dec 19, Claude).** For a two-part word that ends in a vowel (hero, happy), the second part counts only as well as its last vowel is heard (else "hap" passes for happy). local's tap choice is loccal (lockal sounds the same). The part six (sixty) was reviewed and kept. The Resonator cracks the metal coat; the shell stays. The Lab's scout reader keeps the report and answers at its own rate, and Tap only questions pay the Tap only rate. damp, frozen, pull and who get clips (order choices).
+
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 
 - **Shape.** Every level has an opening (two beats; W1-L1 three), a victory (two beats) and a defeat (one beat). One speaker, the Rift Warden (Leda). Each beat is one voice line of about 25 to 50 words with two captions that follow the voice, and one Spanish line per caption. The words are 3rd to 4th grade level, plain, and written for a teenage recruit (no baby talk, no reading-deficit wording).

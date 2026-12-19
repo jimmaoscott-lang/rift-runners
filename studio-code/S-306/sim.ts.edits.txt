@@ -1,0 +1,24 @@
+EDITS FOR src/balance/sim.ts  (1 edit)
+Written and tested by Claude on Studio commit a0a78ae with S-302 and S-303. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 114; inside: export const DEFENDER_FIELD_LIMITS: Partial<Record<DefenderType, number>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  shocktrap: 2,
+  // S-205: Net Boat, at most 2 (the game reads this list too).
+  net: 2,
+};
+
+export type TargetPriority = 'first' | 'last' | 'strong';
+----- REPLACE it with this exact text -----
+  shocktrap: 2,
+  // S-205: Net Boat, at most 2 (the game reads this list too).
+  net: 2,
+  // S-306: Sonic Cannon, at most 2 (the game reads this list too).
+  sonic: 2,
+};
+
+export type TargetPriority = 'first' | 'last' | 'strong';
+----- END EDIT -----

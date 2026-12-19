@@ -11,8 +11,9 @@ Written December 19, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 | Tower and creatures | Sonic Cannon, Jet Trooper and Riot Mech at their planned numbers (sections 3 and 4). |
 | Waves and balance | Draft waves; health Easy 0.20, Normal 0.26, Hard 0.42, Expert 0.42, checked on the traced map at stage 1b (no change). |
 | Checks | On the traced map: rule 3 passes on Hard (Sonic Cannon now 3 under, was 14). Ground-hold check passes at full trap power. Watch: Tesla alone wins Hard 6 of 8 (section 1b). |
-| Reading text | 48 orders, 6 scout reports, bonus text, Intel and tower card text: 0 flags. 8 new clip words outside the pool. |
-| Scout report bonus | Designed and paid (section 11); the Lab run shows it moves no win. Built at stage 2. |
+| Reading text | 48 orders, 6 scout reports, bonus text, Intel and tower card text: 0 flags. 12 new clip words outside the pool (S-309). |
+| Scout report bonus | Designed and paid (section 11); the Lab run shows it moves no win. Prewritten and tested at stage 2 (S-302). |
+| Prompts | Stage 2 done (section 13b): S-302 to S-310 ready; six prewritten and tested on a scratch copy of a0a78ae. |
 
 ## 1. Map: a hangar floor with open pits
 
@@ -285,6 +286,27 @@ Plan: [DESIGN.md, "Scout report bonus from W6-L2"](https://github.com/jimmaoscot
 2. **Words:** the pool, runes, tap choices, swap sets, Spanish meanings, clips (words, parts, choices, rule lines, the bonus message). Sync.
 3. **World:** the traced map with its open sky, Sonic Cannon, Jet Trooper, Riot Mech, waves and health, Intel and Spanish, orders and scout reports, the bonus card's look. Sync.
 4. **Fixes and balance** from stage 6.
+
+## 13b. Stage 2 (Dec 19, Claude, Opus): the code, Words and World batches
+
+**Nine prompts are ready** in [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md): Code S-302 (sync), Words S-303 to S-305 (S-304 and S-305 sync), World S-306 to S-310 (S-309 and S-310 sync). Six are prewritten and tested on a scratch copy of Studio a0a78ae (`studio-code/S-302`, `S-303`, `S-306`, `S-307`, `S-308`); the edit files applied in order to a0a78ae give exactly the tested copy.
+
+**Code (S-302):** open, flex and y_e syllable tiles; y_i sound tile that plays long i; four rule cards; the scout report bonus card, pay, dare clip and the two record counts; the Lab rule for the bonus.
+- **Speech, new rule:** for a two-part word that ends in a vowel (hero, happy, zero), the second part counts only as well as its last vowel is heard. Without it "hap" passed for happy (the p is shared by both parts). 517 saved mic tries from older levels score exactly as before.
+- **Lab rule:** the Lab reader keeps the report and answers at its own reading rate; the Lab now pays Tap only questions at the Tap only rate (the brief noted it paid the mic rate).
+- **Record:** `scout: { cards, hidden, hiddenRight }` in the level record. It reaches the teacher's Sheet in the Data column with no Sheet change; a "Support use" line can wait until a teacher asks for it.
+
+**Words (S-303 to S-305):** the 64 words and 12 runes from section 10, made by `tools/studio-tests/w6l2_list.py`. Planned-level word check 0 flags; `check_decodable.py --plan` passes; tap choice check 0 flags (152 choices, 109 parts). Two changes: local's choice lockal became **loccal** (lockal sounds the same as local); the part **six** (in sixty) sounds like a word on the classroom-safe list's sound check and was reviewed and kept (it is the number). Clips: 175 words, runes and parts, 4 rule lines and the dare (S-304); 142 choices (S-305).
+
+**World (S-306 to S-310):** the Sonic Cannon, Jet Trooper and Riot Mech (planned numbers), the traced map, 998 tower spots, the waves and health from `waves_traced.json`, 48 orders and 6 scout reports, 12 new clips, and the looks.
+- **Correction to section 3:** the Resonator cracks the metal coat for 3 seconds; the shell stays (the Lab has always done it this way, and the card says "It can crack a metal coat").
+- **Four more clips than planned:** damp, frozen, pull and who are tap choices on orders and had no clip. S-309 records 12.
+- **Lab on the built level** (`BUILT=1`, `results/built/`): plan A Expert 8 of 8 with a 95% reader (Anchor 20), Hard 8 of 8 (Anchor 20); plan B Easy 8 of 8 (Anchor 19), Normal 0 of 8. Same as stage 1b.
+- **Browser** (`tools/studio-tests/w6l2/w6l2_play.py`): 42 of 42 at 1366 x 768 and 1093 x 614 (map, pits, post, plan A spots, the push, slow, air reach, damage, limit 2, Resonator, waves 1 and 2, the whole bonus card path and its pay). `s306_308.test.mts` 6 of 6.
+- **Older levels:** golden plans for Skyport Docks, Titan Forge and Lava Steps: 0 plans moved.
+- **Found in the browser test:** at 1093 x 614 the returned "Look back" report pushes the answer buttons below the panel's edge. S-310 asks AI Studio to fix it with the card's look.
+
+Not tested: audio, the real mic, the speech worker (blocked from Claude's computer), a Chromebook.
 
 ## 14. Questions for Mr. Scott
 

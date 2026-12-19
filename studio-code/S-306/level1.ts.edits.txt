@@ -1,0 +1,163 @@
+EDITS FOR src/data/level1.ts  (5 edits)
+Written and tested by Claude on Studio commit a0a78ae with S-302 and S-303. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 139; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'prism'
+  | 'shocktrap'
+  | 'plasma'
+  | 'drone';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'prism'
+  | 'shocktrap'
+  | 'plasma'
+  | 'drone'
+  | 'sonic';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 217; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'ashtitan'
+  | 'fireelemental'
+  | 'skyglider'
+  | 'hoverbot';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'ashtitan'
+  | 'fireelemental'
+  | 'skyglider'
+  | 'hoverbot'
+  | 'jettrooper'
+  | 'riotmech';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 2122; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-306: Sonic Cannon (World 6 Level 2). A road defender like the Gravity Snare (behavior 'gravity'): it sits on the
+  // road and works on everything inside its ring, ground and air. Every pullEvery seconds it knocks each creature in the
+  // ring back pullStrength of its road (about 55 px), then that creature cannot be pushed again for 5.5 s; bosses are
+  // pushed less. Plain damage (Claude, W6-L2 brief): a shell halves it and a metal coat cuts it. The Resonator takes the
+  // metal coat and shell off for 3 s. Ember Hounds do not leap it. At most 2 on the field. Both specialties open with
+  // the tower. The planned numbers (Power Plan, locked Dec 9). Do not change without Claude.
+  sonic: {
+    id: 'sonic',
+    name: 'Sonic Cannon',
+    shortName: 'Sonic',
+    desc: 'Set it on the road. The blast will slow a robot and push it back up the road. It can reach up in the air, too.',
+    kind: 'trail',
+    cost: 160,
+    up: [110, 160],
+    behavior: 'gravity',
+    damageType: 'physical',
+    levels: [
+      { dps: 15, radius: 3.0, slow: 0.5, pullEvery: 2.4, pullStrength: 0.03, hitsAir: true },
+      { dps: 21.6, radius: 3.0, slow: 0.5, pullEvery: 2.4, pullStrength: 0.03, hitsAir: true },
+      { dps: 30, radius: 3.0, slow: 0.5, pullEvery: 2.4, pullStrength: 0.03, hitsAir: true },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Shockwave',
+        desc: 'A big blast. It can push hard and reach far.',
+        cost: 230,
+        stats: { dps: 34, radius: 3.6, slow: 0.5, pullEvery: 2.0, pullStrength: 0.035, hitsAir: true },
+      },
+      b: {
+        id: 'b',
+        name: 'Resonator',
+        desc: 'A sharp blast. It can crack a metal coat.',
+        cost: 230,
+        stats: { dps: 50, radius: 3.0, slow: 0.45, pullEvery: 2.6, pullStrength: 0.03, hitsAir: true, armorShred: 3 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 2288; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'shocktrap',
+  'plasma',
+  'drone',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'shocktrap',
+  'plasma',
+  'drone',
+  'sonic',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 2896; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    shards: 7,
+    hit: 18,
+    size: 1.2,
+    shielded: true,
+  },
+};
+----- REPLACE it with this exact text -----
+    shards: 7,
+    hit: 18,
+    size: 1.2,
+    shielded: true,
+  },
+  // S-306: World 6 Level 2 creatures, the planned numbers (Power Plan, locked Dec 9). The Jet Trooper flies fast with a
+  // metal coat (25% off every hit). The Riot Mech is slow, with a metal coat (40% off) and the Hover Bot's shell (halves
+  // every hit except zaps, beams of light and blasts). Do not change without Claude.
+  jettrooper: {
+    id: 'jettrooper',
+    name: 'Jet Trooper',
+    hp: 200,
+    speed: 2.0,
+    anchor: 2,
+    shards: 5,
+    hit: 18,
+    size: 1.0,
+    flying: true,
+    armor: 0.25,
+  },
+  riotmech: {
+    id: 'riotmech',
+    name: 'Riot Mech',
+    hp: 520,
+    speed: 0.9,
+    anchor: 4,
+    shards: 12,
+    hit: 18,
+    size: 1.2,
+    armor: 0.4,
+    shielded: true,
+  },
+};
+----- END EDIT -----

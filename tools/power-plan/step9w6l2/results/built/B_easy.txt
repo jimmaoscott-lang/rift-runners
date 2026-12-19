@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"easy","h":0.2,"acc":0.4,"wins":"8/8","anchorAvg":19,"wavesAvg":10.8,"leaksPerRun":{"jettrooper":0.5},"dmg":{"archer":37,"flame":35,"ember":21,"rail":5,"meteor":3,"golem":0}}
