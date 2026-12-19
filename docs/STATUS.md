@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 19, 2026 (Test 138: S-297 passes, World 5 scout reports ask their own questions). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 19, 2026 (S-298 and S-299 written: the Rift Seal private result and the stronger tap check). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 19, 2026 (Test 138: S-297 passes, World 5 scout reports ask the
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 19: **S-298 and S-299 are ready (Rift Seal).** S-298 hides the Seal score behind a "Show my score" button after a read aloud. S-299 makes the tap path ask all 3 checks (4 on long): 2 of 3 or 3 of 4 right is a full read, pay unchanged, a blind guess now earns it about 26% and 11% of the time. Prewritten logic tested 6 of 6.
 - Dec 19 ([Test 138](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): **S-297 passes (Studio d645685).** The Studio file equals the prewritten code, unit 6 of 6, scout cards 24 of 24, Titan Forge 28 of 28 and Skyport Docks 29 of 29, both sizes. Not tested: audio, mic, Chromebook. No rank 1 or 2 problem is open.
 - Dec 19: **S-297 (built, tested): World 5 scout reports ask their own questions** ([docs/W5-SCOUT-QUESTIONS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W5-SCOUT-QUESTIONS.md)). All 25 reports rewritten: four kinds of question (first, last, which one will not come, which one does an action), no kind twice in a row, three different kinds on the cards a student sees, no "first" or "last" in the text, never opens with the answer. Reading check 0 flags, no new audio. Prewritten on a scratch copy of 43f93f1: unit 6 of 6, browser 24 of 24 at both sizes, Titan Forge 28 of 28.
 - Dec 18 ([Test 137](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): **S-295 and S-296 pass (Studio 43f93f1).** Swarm Rockets code equals the prewritten files; 6 of 6 rocket checks, Skyport Docks 29 of 29, Titan Forge 28 of 28, both sizes. jorth was re-recorded: only its entry moved, and its ending now fades softly (measured, not heard). The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) shows jorth under Changed only. Mr. Scott beat Skyport Docks on Expert and will playtest more later. No rank 1 or 2 problem is open.
@@ -25,10 +26,10 @@ Updated December 19, 2026 (Test 138: S-297 passes, World 5 scout reports ask the
 - Older news: `docs/archive/STATUS-news-2026-12-13.md` (Dec 12 and 13), `docs/archive/STATUS-news-2026-12-11.md` (Dec 11), `docs/archive/STATUS-news-2026-12-10.md` (Dec 9 and 10), `docs/archive/STATUS-news-2026-12-08.md` (Dec 6 to 8).
 
 ## Do next
-- **Mr. Scott, now:** tell Claude whether to write the Rift Seal prompts (see below).
+- **Mr. Scott, now:** run [S-298 and S-299](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) in AI Studio, in that order (S-298: the Seal result stays hidden until the student taps Show my score; S-299: the tap path asks all 3 or 4 checks). Check each Done when list, sync after S-299 (it says Sync now), then tell Claude (Sonnet tests them).
 - **Mr. Scott, when convenient:** listen to jorth on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) (Changed only); keep playing Skyport Docks on Normal and Expert and report only problems. When it is closed, Claude starts the W6-L2 brief (Opus).
 - **Claude, in the W6-L2 brief (Opus):** add the scout report bonus Mr. Scott approved Dec 19 (hide the report for bonus crystals, from W6-L2 forward), with the Lab run for its pay. The plan is in [DESIGN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md), "Scout report bonus from W6-L2".
-- **Claude, now that S-297 is tested:** write the Rift Seal prompts from the Dec 19 talk: the private result first (small), then the stronger tap check with two or three questions. The plan is in [DESIGN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md), "Rift Seal: practice, privacy and the tap path". Ask Mr. Scott for a go-ahead before writing.
+- **Claude, after S-298 and S-299 are tested:** the Rift Seal steps from the Dec 19 talk are written (private result, then the stronger tap check). Held back until the records show a need: the read again list and the teacher scoring screen. The plan is in [DESIGN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md), "Rift Seal: practice, privacy and the tap path". Ask Mr. Scott for a go-ahead before writing.
 - **Mr. Scott, now that World 5 is complete:** test the learning cards as a batch (Claude rebuilds the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) first; ask in the next session).
 - **Mr. Scott, when convenient:** on a part screen, listen to the five new scan clips; read one Rift Seal aloud twice on the mic.
 - **Mr. Scott, when convenient:** on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (148); if Charger Ridge is already checked, only heart is new (first section).

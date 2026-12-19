@@ -4,6 +4,91 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-298: The Rift Seal result is private until the student asks
+
+Status: ready (Dec 19)
+Prewritten code: no (screen only)
+Goes with: Mr. Scott's Rift Seal talk, Dec 19 (DESIGN.md, "Rift Seal: practice, privacy and the tap path", step 1). Run before S-299; sync once after S-299.
+
+Why: students often will not read aloud in front of others. Today the screen shows words right, words per minute and the amber missed words the moment the read ends, so anyone nearby sees how the read went. Now the screen first says only "Seal closed". The student taps a button to see the score. Nothing about pay, the saved record or Words to practice changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-298: the Rift Seal result is private until the student asks. Do only this task.
+
+Edit only src/components/RiftSealScreen.tsx (the 'aloud-result' stage). Leave alone: src/data/riftSeal.ts, src/lib/sealReading.ts, the tap path, the Rift Scan, and every other file.
+
+When a read aloud ends (stage 'aloud-result'):
+1. Show only a heading "Seal closed" (Spanish caption when Spanish captions are on: "Sello cerrado") and these three buttons: "Show my score" (Spanish: "Ver mi resultado"), "Read it again" and "Continue". Do not show the words right count, the words per minute, the personal best line, the amber marks on the passage or the "Tap the amber words" line yet. Do not show the crystal amount yet either.
+2. "Show my score" reveals exactly what the screen shows today: words right, the words per minute lines, "New personal best!" when it applies, the amber words (tap an amber word to hear it), the "Tap the amber words to hear them. Then read it again." line when the result is help, and the crystals line. After it is tapped, the button goes away.
+3. "Read it again" starts a new read and hides the score again. "Continue" works with the score shown or hidden.
+4. The record must be saved exactly as now, whether or not the student taps "Show my score": recordSealRead, logSealRead, onPayOnce (pay once per battle, same amount), and onRecordMissed (the missed words still go to Words to practice). Only what is drawn on the screen changes.
+5. Nothing in this stage may flash or move. No sound that tells the result (the select or soft sound that plays at the end of the read now plays only when the student taps "Show my score").
+
+Protect: the tap path and its screens, the "too quiet" and mic fallbacks, Read it again pay (still nothing more), the Seal length setting, the teacher report, Spanish captions, and keyboard use.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-298: Rift Seal result is private until the student taps Show my score." Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Rift Seal result is private (Dec 19, S-298): after a read aloud the screen says "Seal closed" and the student taps "Show my score" to see words right, words per minute, the personal best and the amber words. Pay, the saved record and Words to practice do not depend on the tap.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Stormspire Keep, mic on: read the Seal. The screen says "Seal closed" with Show my score, Read it again and Continue. No numbers, no amber words, no crystal amount.
+3. Tap Show my score: you see words right, words per minute, the amber words and the crystals. Tap an amber word: you hear it.
+4. Tap Read it again: the score is hidden again after the next read.
+5. Open Words to practice: the missed words are there even if you never tapped Show my score.
+
+CLAUDE TESTS AFTER:
+Only RiftSealScreen.tsx and BUILD.md and SESSION-LOG.md changed; faked mic path at both sizes (heading, hidden then shown, the same pay and record either way, missed words recorded, no sound before the tap); tap path and Rift Scan unchanged.
+
+---
+
+## S-299: The Rift Seal tap path asks every check, not one
+
+Status: ready (Dec 19)
+Prewritten code: yes (studio-code/S-299)
+Goes with: Mr. Scott's Rift Seal talk, Dec 19 (DESIGN.md, step 2). Run after S-298, then sync.
+
+Why: the tap path asks one question, so a blind guess pays the full 60 crystals (World 3) one time in three. Each passage already has 3 checks (short and normal length) or 4 (long). The tap path now asks all of them, one at a time, in reading order. A full read needs 2 right on the first pick out of 3, or 3 out of 4. A blind guesser earns it about 26% and 11% of the time. The pay amounts do not change. There is still no timer and no tap number called words per minute. Rules and numbers: studio-code/S-299/README.md.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-299: the Rift Seal tap path asks every check. Do only this task.
+
+Step 1, prewritten code: copy studio-code/S-299 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists one FIND and REPLACE block; the FIND appears once. Do not retype, reorder or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/data/riftSeal.ts: use riftSeal.ts.edits.txt.
+
+Step 2, yours: change the tap path in src/components/RiftSealScreen.tsx (handleEnterTapCheck, handlePickTapChoice and the 'tap-check' and 'tap-result' stages) to use the new functions:
+1. When the student taps Done, get the questions with sealCheckSet(seal, length). Ask them one at a time in that order. Above each, show "Question 1 of 3" (Spanish caption: "Pregunta 1 de 3"; use the real number of questions).
+2. Each question looks exactly as the single check does today: the sentence with one word hidden, three choices in random order (sealCheckChoices), every word can be tapped to hear it.
+3. After a pick, show the sentence with the word filled in. A right pick shows it in green with a check mark; a wrong pick shows the right word in amber (never red). Then a "Next" button (Spanish: "Siguiente"), or "See result" (Spanish: "Ver resultado") after the last question. A second pick on the same question is not allowed; the first pick is the one that counts.
+4. After the last question, count the first picks that were right and call sealTapSetResult(right, total). Pay once with sealPay(level, false, result) through onPayOnce, the same call as today. Show "N of M right" with the existing "+amount Rift Seal" line (or "Practice read. No crystals." when it was already paid this battle).
+5. Call logSealRead once at the end with mode 'tap', right = the count right, total = the number of questions, wcpm null.
+6. No timer, no clock, no speed shown. Do not call the tap result "words per minute" anywhere.
+
+Leave alone: pickSealCheck and sealTapResult (leave them in the file, unused is fine), sealPay, the read aloud path and its screens, the Seal length setting, the Rift Scan, the Balance Lab (the Lab pays the Seal as a fixed number of word reads and does not change), and every other file. Speech checking, voice fits, Spanish supports and save data must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Rift Seal tap path asks every check (Dec 19, S-299): all 3 checks (4 on long) one at a time in reading order; a full read needs 2 of 3 or 3 of 4 right on the first pick. Pay amounts do not change. No tap fluency score, no timer; a tap read is never called words per minute.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-299: Rift Seal tap path asks every check (studio-code/S-299)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Stormspire Keep with Tap only on, Seal length Normal: Done brings "Question 1 of 3", then 2 of 3, then 3 of 3, each with one word hidden and three choices. Tap a word in the sentence: you hear it.
+3. Pick right, right, wrong: the result says "2 of 3 right" and pays 60. Pick right, wrong, wrong: "1 of 3 right" and pays 18.
+4. A wrong pick shows the right word in amber, not red. There is no clock anywhere.
+5. Seal length Long asks 4 questions; Short asks 3.
+6. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-299 (apply_edits_check); s299.test.mts 6 of 6; faked tap path at both sizes for short, normal and long (question count, order, pay for 3, 2, 1 and 0 right, once per battle, log record, no red, console clean); read aloud path unchanged.
+
+---
+
 ## S-297: World 5 scout reports ask their own questions
 
 Status: built, tested (Test 138, Dec 19, Studio d645685)

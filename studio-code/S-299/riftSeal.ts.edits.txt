@@ -1,0 +1,37 @@
+EDITS FOR src/data/riftSeal.ts  (1 edit)
+Written and tested by Claude on Studio commit d645685. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 271; inside: export function sealTapResult) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export function sealTapResult(firstPickRight: boolean): SealResult {
+  return firstPickRight ? 'full' : 'help';
+}
+----- REPLACE it with this exact text -----
+export function sealTapResult(firstPickRight: boolean): SealResult {
+  return firstPickRight ? 'full' : 'help';
+}
+
+/**
+ * S-299 (Claude, Dec 19, 2026): the stronger tap check. The tap path asks every check of the passage's length, in
+ * reading order (short 3, normal 3, long 4), one at a time, instead of one pick. A blind guess of one in three on
+ * each question is right on enough of them only about 26% of the time (2 of 3) or 11% (3 of 4), against 33% for the
+ * single pick this replaces.
+ */
+export function sealCheckSet(seal: RiftSealPassage, length: SealLength): SealCheck[] {
+  return seal.checks[asSealLength(length)].slice().sort((a, b) => a.sentence - b.sentence);
+}
+
+/** How many questions must be right on the first pick for a full read: 2 of 3, 3 of 4 (never fewer than 1). */
+export function sealTapNeeded(total: number): number {
+  if (total <= 1) return 1;
+  return Math.ceil((total * 2) / 3);
+}
+
+/** Tap path with several questions: enough first picks right is a full read; fewer pays the help share. */
+export function sealTapSetResult(firstPicksRight: number, total: number): SealResult {
+  return firstPicksRight >= sealTapNeeded(total) ? 'full' : 'help';
+}
+----- END EDIT -----

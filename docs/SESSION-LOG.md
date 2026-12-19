@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026 (Sonnet): Rift Seal prompts S-298 and S-299 written
+
+Mr. Scott approved writing the Seal prompts from the Dec 19 talk. Read the Studio Seal code at d645685 (read only). S-298 (screen only): after a read aloud the screen says "Seal closed" and the score, amber words, personal best and crystals show only after "Show my score"; pay, record and Words to practice unchanged. S-299 (prewritten, studio-code/S-299): the tap path asks every check of the length (3, 3, 4) in reading order; full read at 2 of 3 or 3 of 4 first picks; pay unchanged; a blind guess earns it about 26% and 11% (was 33%). The passages already had these checks, so no new questions or clips. Scratch copy of d645685: lint passes, s299.test.mts 6 of 6. The Lab needs no run (the Seal is paid as a fixed number of word reads).
+
+---
+
 ## Dec 19, 2026 (Sonnet): Test 138, S-297 passes
 
 Studio d645685, read only. Lint and build pass. scoutReports.ts equals the S-297 edit file (apply_edits_check 1 of 1); only it, BUILD.md and SESSION-LOG.md changed. s297.test.mts 6 of 6; w5scout_play.py 24 of 24, w5l5_play.py 28 of 28 and w6l1_play.py 29 of 29, both sizes. Not tested: audio, mic, speech worker, Chromebook. No rank 1 or 2 problem open. No new prompts: the Rift Seal prompts wait for Mr. Scott's go-ahead, and the W6-L2 brief is an Opus session after he closes Skyport Docks.

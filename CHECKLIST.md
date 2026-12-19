@@ -582,3 +582,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 ## Old build
 
 The old Claude build stays live at https://jimmaoscott-lang.github.io/rift-runners/ as a backup. No new work goes into it. Its unfinished steps (painted battlefield 3c to 3g, art work orders, Boot Camp, difficulty dials) are replaced by the Studio build, which already has those features.
+
+- [ ] Rift Seal (Dec 19 talk, DESIGN.md "Rift Seal: practice, privacy and the tap path")
+  - [x] Write S-298 (private result) and S-299 (tap path asks every check; studio-code/S-299)
+  - [ ] Mr. Scott runs S-298 then S-299 and syncs; Claude tests them
+  - [ ] By hand: a headset mic with a low voice on a Chromebook (the "too quiet" fallback may need tuning)
