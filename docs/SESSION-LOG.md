@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026: Rift Seal talk with Mr. Scott (talk only, no prompt)
+
+Same chat as the scout report bonus. Mr. Scott asked how the Seal can show fluency when reading aloud is never required, and whether a tap fluency number could be trusted. Answer: no tap fluency score; the rule stays; the Seal is fluency practice and a teacher-started Rift Scan is the test. He says students tap mostly to avoid reading aloud near others, and most play will be at home or in spare time. Plan in DESIGN.md ("Rift Seal: practice, privacy and the tap path"): private result first, then a stronger tap check; the read again list is held back. He confirmed S-297 is run and synced (Studio d645685) and will start a Sonnet session to test it. Nothing built, no Lab run.
+
+---
+
 ## Dec 19, 2026: scout report bonus planned with Mr. Scott (talk only, no prompt)
 
 Mr. Scott's idea: let a student hide the scout report before answering for bonus crystals. Read the Studio cards at 43f93f1 (read only). Decided: scout reports only, from W6-L2 forward, framed as an earned unlock; question hidden until the pick; a hidden miss brings the report back in a new color with "You get another chance" and a lower second pay; "Answer: ..." only after the final miss; most pay moves from the Ready tap to the question from W6-L2 (today Ready pays with no check); one unlock message that is also the directions clip, with a replay button. World 5, Skyport Docks and battle orders unchanged. Recorded in DESIGN.md (after the World 5 scout questions entry) and AI-STUDIO.md. No code, no Lab run, no prompt. Next: S-297 first; the bonus goes into the W6-L2 brief (Opus) with the Lab run. Mr. Scott wants to talk about the Rift Seal next (its tap path has the same guess hole).
