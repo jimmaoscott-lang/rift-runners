@@ -1,0 +1,4 @@
+{"levelId":"w6-l3","diff":"easy","h":0.2,"seeds":2,"win":94,"rnd":86,"best":[100,100],"winBySeed":[95,92]}
+{"levelId":"w6-l3","diff":"expert","h":0.3,"seeds":2,"win":22,"rnd":3,"best":[90,84],"winBySeed":[19,25]}
+{"levelId":"w6-l3","diff":"hard","h":0.32,"seeds":2,"win":42,"rnd":8,"best":[100,100],"winBySeed":[38,46]}
+{"levelId":"w6-l3","diff":"normal","h":0.36,"seeds":2,"win":64,"rnd":32,"best":[100,85],"winBySeed":[67,62]}

@@ -436,22 +436,23 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 
 ### W6-L3 Cloud Deck
 
-- **Map:** Stand-in: Dawnbreak Terrace (w3-l1)
+- **Map:** Cloud Deck (own map, brief Dec 19)
 - **Locks:** consonant-le (can-dle), VCC/CV and VC/CCV (hun-dred)
-- **Rune share 0.30.** At least 49 reads: needs 49 real words and 21 runes. Pool: 60 real words, 23 runes.
-- Consonant-le (can-dle, ta-ble) and three consonants in the middle (hun-dred, mon-ster).
+- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 64 real words, 12 runes (all tap only).
+- Consonant-le: a consonant and le at the end of a word are their own part. Count back three letters and split there (can-dle, ta-ble). If the first part ends in a vowel, the vowel is long. Three consonants in the middle: two of them stay together as a blend (hun-dred, mon-ster, emp-ty). Rune share 0.15; runes are tap only (noSpeak).
+- Pool rewritten Dec 19 in the level brief (docs/BRIEF-W6-L3.md, section 10); this section was edited by hand to match `docs/word-plan.json`.
 
 | Pattern | Real words |
 |---|---|
-| consonant-le (can-dle) | lit-tle, mid-dle, ta-ble, sim-ple*, sin-gle, bat-tle, han-dle, ap-ple, bot-tle, cir-cle*, ca-ble*, sta-ble*, tem-ple*, un-cle, an-gle*, set-tle, no-ble*, gen-tle, cat-tle, eag-le, jun-gle, hum-ble, mar-ble, puz-zle, bun-dle, need-le, can-dle, ti-tle* |
-| VCC/CV and VC/CCV (hun-dred) | chil-dren, hun-dred, mon-ster, cen-tral*, com-plete*, com-plex*, dis-trict*, ex-tra*, con-tract*, ad-dress, con-gress*, ex-plain, con-flict*, ex-treme*, emp-ty, in-stant*, con-stant*, con-trast*, en-trance, hun-gry, an-gry, ex-plore*, sand-wich, pump-kin, lob-ster, in-spect, for-tress, in-stinct*, spec-trum, pil-grim, com-plain, con-crete* |
+| consonant-le (can-dle) | lit-tle, mid-dle, bat-tle*, bot-tle*, set-tle, puz-zle, sim-ple*, sin-gle, han-dle, can-dle, jun-gle*, tem-ple*, an-gle*, tum-ble, rum-ble, scram-ble, strug-gle, shut-tle, throt-tle, top-ple, hud-dle, ta-ble, ca-ble*, sta-ble*, no-ble*, ti-tle*, a-ble, i-dle, mar-ble, cir-cle*, pur-ple, star-tle, spar-kle, ea-gle*, nee-dle, bee-tle |
+| VCC/CV and VC/CCV (hun-dred) | hun-dred, chil-dren, mon-ster*, com-plete*, com-plex*, dis-trict*, ex-tra*, ad-dress, ex-plain, con-flict*, ex-treme*, emp-ty, in-stant*, con-trast*, hun-gry, an-gry, ex-plore*, ex-plode*, in-spect*, for-tress*, sen-try, en-try*, trans-mit*, in-struct*, con-struct*, part-ner, sur-prise*, sand-wich |
 
-Runes: consonant-le (can-dle): had-dle, sled-dle, blup-ple, rot-tle, prug-gle, plap-ple, flud-dle, blib-ble, prag-gle, glet-tle, pod-dle, glug-gle; VCC/CV and VC/CCV (hun-dred): tem-frop, spol-stab, snin-drid, tril-stot, stas-trud, ken-plim, crun-blen, don-speb, min-plim, ban-brib, shin-plup
+Runes (tap only): blup-ple, prug-gle, plap-ple, flud-dle, blib-ble, fla-dle, smi-ble, tem-frop, snin-drid, tril-stot, crun-blen, min-plim
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 
 - sh/ch: children: shildren, chaldren; sandwich: sandwish, sindwich
-- b/v: battle: vattle, buttle; bottle: vottle, bettle; bundle: vundle, bendle
+- b/v: battle: vattle, buttle; bottle: vottle, bettle
 
 ### W6-L4 Storm Gantry
 

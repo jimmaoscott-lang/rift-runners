@@ -1,0 +1,27 @@
+Ground-hold check, w6-l3, Expert health 0.3, trapPower {}
+PASS wall  hand_flame: wins 0/10, Anchor 0
+PASS share hand_flame: top trap fog 14%  {"flame":72,"fog":14,"shocktrap":13,"spike":1}
+PASS wall  hand_flame_lens: wins 0/10, Anchor 0
+PASS share hand_flame_lens: top trap fog 14%  {"flame":72,"fog":14,"shocktrap":13,"spike":1}
+PASS wall  hand_flame_radar: wins 0/10, Anchor 0
+PASS share hand_flame_radar: top trap fog 14%  {"flame":72,"fog":14,"shocktrap":13,"spike":1}
+PASS wall  hand_prism: wins 0/10, Anchor 0
+PASS share hand_prism: top trap fog 6%  {"prism":83,"meteor":7,"fog":6,"shocktrap":4,"spike":1}
+PASS wall  hand_prism_lens: wins 0/10, Anchor 0
+PASS share hand_prism_lens: top trap fog 7%  {"prism":85,"fog":7,"meteor":5,"shocktrap":3,"spike":1}
+PASS wall  hand_prism_radar: wins 0/10, Anchor 0
+PASS share hand_prism_radar: top trap fog 6%  {"prism":84,"fog":6,"meteor":5,"shocktrap":3,"radar":1,"spike":1}
+PASS wall  hand_tesla: wins 0/10, Anchor 0
+PASS share hand_tesla: top trap fog 7%  {"tesla":85,"fog":7,"shocktrap":6,"spike":2}
+PASS wall  hand_tesla_lens: wins 0/10, Anchor 0
+PASS share hand_tesla_lens: top trap fog 7%  {"tesla":85,"fog":7,"shocktrap":6,"spike":2}
+PASS wall  hand_tesla_lens_sonic: wins 0/10, Anchor 0
+PASS share hand_tesla_lens_sonic: top trap fog 7%  {"tesla":85,"fog":7,"shocktrap":6,"spike":2}
+PASS wall  hand_tesla_radar: wins 0/10, Anchor 0
+PASS share hand_tesla_radar: top trap fog 7%  {"tesla":85,"fog":7,"shocktrap":6,"spike":2}
+PASS wall  hand_tesla_radar_sonic: wins 0/10, Anchor 0
+PASS share hand_tesla_radar_sonic: top trap fog 7%  {"tesla":85,"fog":7,"shocktrap":6,"spike":2}
+PASS wall  hand_tesla_sonic: wins 0/10, Anchor 0
+PASS share hand_tesla_sonic: top trap fog 7%  {"tesla":85,"fog":7,"shocktrap":6,"spike":2}
+PASS plan A A_draft: wins 8/8, Anchor 17.5, top tower plasma 36%  {"plasma":36,"rocket":18,"harpoon":11,"fog":10,"prism":10,"flame":6,"radar":3,"tesla":2,"meteor":2,"golem":1,"gravity":0}
+GROUND-HOLD CHECK PASSES

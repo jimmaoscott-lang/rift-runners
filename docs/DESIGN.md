@@ -195,7 +195,7 @@ A structured literacy sequence built for older readers. Each world adds to every
 | W5 boss Titan Forge | ar, or, er, air | | 0.30 |
 | W6-L1 Skyport Docks | compound words, VC/CV | two-syllable words | 0.25 |
 | W6-L2 Hangar Nine | open V/CV, flex VC/V, y says long i, y says long e | | 0.15 |
-| W6-L3 Cloud Deck | consonant-le, three middle consonants (hun-dred) | | 0.30 |
+| W6-L3 Cloud Deck | consonant-le, three middle consonants (hun-dred) | | 0.15 |
 | W6-L4 Storm Gantry | three or more syllables, V/V (li-on) | | 0.32 |
 | W6 boss Overlord Spire | VC/CV, open, consonant-le, three syllables | | 0.30 |
 | W7-L1 Vault Gate | -s/-es, -ed (three sounds), -ing | doubling, drop e | 0.25 |
@@ -1026,6 +1026,19 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Game calls made with the reading in mind (Claude):** the Sonic Cannon is a road defender whose damage a shell halves, and Ember Hounds do not leap it; the first Jet Trooper and the first Riot Mech each come alone; no trap power setting (the ground-hold check passes at full power).
 
 - **Stage 2 decisions (Dec 19, Claude).** For a two-part word that ends in a vowel (hero, happy), the second part counts only as well as its last vowel is heard (else "hap" passes for happy). local's tap choice is loccal (lockal sounds the same). The part six (sixty) was reviewed and kept. The Resonator cracks the metal coat; the shell stays. The Lab's scout reader keeps the report and answers at its own rate, and Tap only questions pay the Tap only rate. damp, frozen, pull and who get clips (order choices).
+
+## 29. W6-L3 Cloud Deck: consonant-le and three middle consonants (decided December 19, 2026, Claude; brief `docs/BRIEF-W6-L3.md`)
+
+- **Locks:** consonant-le (can-dle), three middle consonants (hun-dred).
+- **Teaching order.** A consonant and le at the end of a word are their own part: count back three letters and split there (can | dle, ta | ble). Then use the Hangar Nine rule on the first part: it ends in a consonant, so the vowel is short (can | dle), or it ends in a vowel, so the vowel is long (ta | ble). A first part with r or a vowel team keeps the sound the student knows (mar | ble, ea | gle). Three consonants in the middle: two of them stay together as a blend or a team, and the split keeps them whole (hun | dred, mon | ster, emp | ty, sand | wich).
+- **Pool:** made-up word share 0.15, 64 real words (36 consonant-le: 21 closed, 7 open, 8 with r or a team in the first part; 28 with three middle consonants) and 12 runes, all tap only. 0 flags. The Dec 6 draft's eag-le and need-le splits are fixed to ea-gle and nee-dle. Words with -ckle (the split falls after ck) and -stle (silent t) stay out. empty and angry come in here. Runes with a real word inside are not used.
+- **Tiles.** Two tiles with the split mark. The le part is the target tile and plays its own clip, said the way it sounds in a word; eight clips cover the pool (ble, dle, gle, ple, tle, zle, cle, kle). An open first part plays its long-sound clip.
+- **n before g** (single, jungle, angle) says "ng". The Skyport Docks line covers it ("say it the way you know it"); no new rule is taught.
+- **Two rule cards:** consonant-le and three consonants (drafts in the brief, section 10).
+- **Tap choices.** Consonant-le word: one choice swaps the long and short reading of the first part, the other changes the consonant in the le part. Three middle consonants: one choice changes a vowel, the other a consonant in the blend.
+- **Speech.** The S-287 and S-302 rules hold. Stage 2 tests the le ending (an l with almost no vowel): the first part alone must miss, and the plain ending must pass.
+- **Names in the reading text:** the Cloud Ray is "the ray", the Storm Mech "the storm brute", the Radar Tower "the radar", the Rift Anchor "the beacon", the well "the open well". **No card says "deck":** the sentence checker flags it as sounding too close to a word on the blocked list, and every card word can be tapped and heard alone. Cards call the level "the base". The title Cloud Deck stays unless Mr. Scott renames it (brief, question 3).
+- **Game calls made with the reading in mind (Claude):** the Cloud Ray is plainly visible on Easy (draft, question 2); the first ray and the first Storm Mech each come alone; only World 6 machines come, four kinds in Waves 2 to 5, so a scout report can be held in mind with the report hidden; no trap power setting.
 
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 

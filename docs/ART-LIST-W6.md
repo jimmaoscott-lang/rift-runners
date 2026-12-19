@@ -194,3 +194,75 @@ Make a game sprite of a Riot Mech creature for a teen fantasy tower defense game
 ### Effects drawn by code (written with the World prompt)
 
 Rings of pale blue sound that spread from the Sonic Cannon to the edge of its ring, a short slide back up the road when a creature is pushed (no slide with Reduced Motion), and the Riot Mech's shell flicker (the Hover Bot's).
+
+## Level 3: Cloud Deck
+
+Reading lesson: consonant-le (can-dle, ta-ble) and three consonants in the middle (hun-dred, mon-ster). The map: the open top deck of the skyport, a ring of deck around one big open well. Two roads come in from the west edge. One runs round the north and east sides of the well, the other round the west and south sides; they meet at the south-east corner and one road runs on to the Rift Anchor, a beacon. No tower can stand in the well, the broken north-east corner or the low south-west corner. New tower: Radar Tower. New creatures: Cloud Ray and Storm Mech. Brief: [docs/BRIEF-W6-L3.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L3.md) (sections 1, 3, 4 and 12).
+
+### [ ] W6-L3-A. Map: Cloud Deck
+
+- **Where used:** the battlefield of W6-L3. Claude traces the two roads, the open sky and the tower ground on it (stage 1b), so the road and sky shapes must follow the layout below and the sketch [docs/W6-L3-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L3-map-sketch.png) (grey = deck, blue = open sky).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The deck:** the whole picture is open-air deck under the sky, except the three open sky areas.
+  - **The well (open sky):** from 0.34 to 0.60 wide, from 0.26 to 0.60 high, in the middle of the deck.
+  - **The broken corner (open sky):** from 0.76 wide to the right edge, from the top edge down to 0.36 high.
+  - **The low corner (open sky):** from the left edge to 0.34 wide, from 0.80 high to the bottom edge. The Rift Locks bar covers most of it.
+  - **Rift A** on the west edge at (0.03, 0.17). **Rift B** on the west edge at (0.03, 0.40).
+  - **Road A:** from rift A east to (0.24, 0.17), north to (0.24, 0.10), east to (0.67, 0.10), south to the join at (0.67, 0.69).
+  - **Road B:** from rift B east to (0.27, 0.40), south to (0.27, 0.76), east to (0.52, 0.76), north to (0.52, 0.69), east to the join at (0.67, 0.69).
+  - **The one road:** from the join east to (0.88, 0.69), south to (0.88, 0.90), west to the Anchor at (0.66, 0.90).
+  - **The Rift Anchor** at (0.66, 0.90): a beacon, a short steel and brass mast with one large amber lamp on top.
+- **Must show:** an open top deck of weathered planks and steel plates under a wide sky, with low rails, rope coils, crates and a few folded sail covers near the edges; thin drifting cloud wisps over parts of the deck (light enough that the road is always easy to see); clouds far below in the well and past the two corners. Keep the deck open for towers (no painted pads, no large objects in the middle of the deck, no parked airships).
+- **Keep clear of:** road, rift or Anchor in the bottom-left corner (the Rift Locks bar sits there). That corner is open sky in this layout.
+- **Spec:** `src/assets/images/map_w6_l3_cloud_deck_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** two rifts on the west edge, one road north and east of the well, one road west and south of it, the join at the south-east corner of the ring, the beacon at the end; a well that clearly reads as a drop; no road crosses open sky; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Cloud Deck in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg) and the same sky city as the Skyport Docks map (src/assets/images/map_w6_l1_skyport_docks_1797555230096.jpg) and the Hangar Nine map (src/assets/images/map_w6_l2_hangar_nine_1797714623253.jpg), but this is the open top deck of the skyport, out in the air, seen from above: a wide deck of weathered wooden planks and worn steel plates that fills the picture. Positions are fractions of the picture's width and height, from the top left. Three areas of open sky with rough, broken edges, each showing soft layered clouds far below, clearly a drop: a big well in the middle of the deck from 0.34 to 0.60 of the width and from 0.26 to 0.60 of the height; the broken north-east corner from 0.76 of the width to the right edge and from the top edge down to 0.36 of the height; the low south-west corner from the left edge to 0.34 of the width and from 0.80 of the height to the bottom edge. Everything else is deck. Two purple swirling rifts on the west edge, one at (0.03, 0.17) and one at (0.03, 0.40). The road is a plank walkway a little lighter than the deck, the same width as Saltglass Shore's road. Road A starts in the upper rift, runs east to (0.24, 0.17), north to (0.24, 0.10), east to (0.67, 0.10), then south to (0.67, 0.69). Road B starts in the lower rift, runs east to (0.27, 0.40), south to (0.27, 0.76), east to (0.52, 0.76), north to (0.52, 0.69), then east to (0.67, 0.69), where it meets road A. From (0.67, 0.69) one road runs east to (0.88, 0.69), south to (0.88, 0.90), and west to (0.66, 0.90). No road crosses open sky. At (0.66, 0.90) stands a beacon: a short steel and brass mast with one large amber lamp on top. A few thin, pale wisps of cloud drift over the deck, light enough that the road and the deck stay easy to see. Low rails, rope coils, crates and folded sail covers sit near the edges only. Keep the deck open: no painted pads, no large objects in the middle of the deck, no parked airships, no text.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with a sky city deck instead of a beach. A detailed hand-inked illustration with real texture everywhere: weathered wood planks with grain and nail heads, worn steel deck plates with rivets, iron rails, rope coils and crates, and soft layered clouds far below in the open sky. Natural, slightly muted colors. Every open sky edge is irregular (broken plank ends, jutting beams), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. No buildings except the beacon. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w6_l3_cloud_deck_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W6-L3-B. Radar Tower (tower sprite)
+
+- **Where used:** the new tower (code id `radar`, cost 120). Tower bar, Loadout, Level Report, Intel and the map. It stands beside the road; every tower can aim at a hidden Cloud Ray inside its ring, and it fires a small bolt of its own.
+- **Must show:** a slim steel and brass mast on a round base with one purple rift gem, a wide open-frame radar dish on top tilted to one side, and one thin pale green arc of signal leaving the dish. Brass, steel and pale green.
+- **Different from:** the Sentinel Lens (a glass lens on a stand, src/assets/images/sprite_sentinel_lens_1796656766483.jpg), the Sonic Cannon (a low brass horn with blue rings), the radar post painted on the Hangar Nine map (short and squat, with an amber lamp): this one is tall and slim with an open-frame dish and a green signal.
+- **Spec:** `src/assets/images/sprite_radar_tower_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Seen from the front and a little above. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a mast with a tilted dish and a green arc; not a lens, not a horn; closed dark outline; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of a Radar Tower defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A slim steel and brass mast on a round iron base with one small purple gem. On top sits a wide radar dish made of an open brass frame, tilted to one side. One thin arc of pale green signal leaves the dish. Brass, steel and pale green. No glass lens, no horn, no gun barrel. Seen from the front and a little above. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_radar_tower_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W6-L3-C. Cloud Ray (creature sprite)
+
+- **Where used:** the new hidden flier (code id `cloudray`, health 240, quick). Called "the ray" in the battle orders. Towers cannot aim at it until a Radar Tower or a Sentinel Lens sees it; the game draws it faint until then.
+- **Must show:** a flat flying machine shaped like a manta ray: wide curved wings of pale steel with brass ribs, a long thin tail, one purple glowing eye-lens on the front, and soft wisps of white cloud trailing from the wing tips. Facing right, seen from the side and a little above.
+- **Different from:** the Sky Glider (a narrow gray glider, src/assets/images/sprite_sky_glider_1797556244181.jpg), the Jet Trooper (a robot shaped like a person), the Storm Hawk (a bird): this one is a wide, flat ray with a long tail and cloud wisps.
+- **Spec:** `src/assets/images/sprite_cloud_ray_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square. Drawn at normal creature size. Keep the outline dark and closed so the white background can be cut away even though the body is pale.
+- **Check it:** at 64 pixels you see a wide flat ray with a tail and a purple eye; clearly not the Sky Glider; not cute, not a toy.
+- **Art request:**
+
+```
+Make a game sprite of a Cloud Ray creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A flat flying machine shaped like a manta ray: wide curved wings of pale steel with brass ribs, a long thin tail, and one purple glowing eye-lens on the front. Soft wisps of white cloud trail from the wing tips. Facing right, seen from the side and a little above. Menacing, not cute, not a toy. Hand-inked dark outline, rich painterly color. The outline is dark and closed all the way around, so the pale body stands out from the background. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_cloud_ray_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W6-L3-D. Storm Mech (creature sprite)
+
+- **Where used:** the new heavy ground creature (code id `stormmech`, health 480, drawn 1.2 times a normal creature). Called "the storm brute" in the battle orders. It has a metal coat, and a zap does nothing to it.
+- **Must show:** a tall walking machine on two legs with dark blue-gray steel plates and copper coils on its shoulders, a short copper rod rising from each shoulder with a small white-blue spark held between them, a narrow head with one purple glowing eye-lens, and heavy fists. No shield plate.
+- **Different from:** the Riot Mech (wide, behind a tall riot shield with a pale blue shell, src/assets/images/sprite_riot_mech_1797714983074.jpg), the Hover Bot (small, round, floats): this one is tall, dark blue-gray, with copper rods and a spark, and no shield.
+- **Spec:** `src/assets/images/sprite_storm_mech_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a tall dark machine with copper rods and a spark; clearly not the Riot Mech; not cute, not a toy.
+- **Art request:**
+
+```
+Make a game sprite of a Storm Mech creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A tall, heavy walking machine on two legs: dark blue-gray steel plates, copper coils on its shoulders, a short copper rod rising from each shoulder with one small white-blue spark held between the two rods, a narrow head with one purple glowing eye-lens, and heavy fists. No shield, no shell of light. Seen from the side and a little above, facing right. Menacing, not cute, not a toy. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_storm_mech_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+The Radar Tower's ring shown faintly while it is selected or being placed, a slow sweep line inside it (still with Reduced Motion), the Cloud Ray drawn faint until a Radar Tower or a Sentinel Lens sees it (the same look the Pirate Wraith and the Smoke Phantom use), and a small spark that fades when a zap hits the Storm Mech and does nothing.
