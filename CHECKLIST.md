@@ -14,6 +14,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 
 ## Do next
 
+- [x] S-298 to S-301 (Seal private result, stronger tap check, Skyport Docks Anchor badge, voice check ending) run, synced and tested (Test 139, Studio c77e4ae, Dec 19)
+
 **Restart "Final Wave" bug (Mr. Scott, Dec 13): reproduced Dec 15 (Test 110), rank 2, fix is S-232 (prewritten).** Cause: the wave banner effect in App.tsx reads the last attempt's snapshot on Play again.
 - [x] Reproduce and rank the restart wave label bug (Test 110)
 - [x] S-232 run, synced and tested (Test 111, Studio 5a8080d): 15 of 15 at both sizes
@@ -29,7 +31,8 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Mr. Scott runs S-172 and S-173 (after S-171), syncs; Claude tests them (Test 86, Studio ff8e643, Dec 11)
 - [x] Expert lock, per level: written with the button fix in S-172 and S-173 (Dec 11)
 - [ ] Scout report bonus (Mr. Scott, Dec 19): hide the report for bonus crystals, from W6-L2 forward. Claude writes it into the W6-L2 brief with the Lab run for its pay. Plan: docs/DESIGN.md, "Scout report bonus from W6-L2"
-- [ ] Rift Seal (talk with Mr. Scott, Dec 19): private result after an aloud read, then a stronger tap check (two or three questions). No tap fluency score. Plan: docs/DESIGN.md, "Rift Seal: practice, privacy and the tap path". Mr. Scott tests a headset mic with a low voice when he can
+- [x] Rift Seal (talk with Mr. Scott, Dec 19): private result after an aloud read (S-298) and the stronger tap check (S-299), built and tested (Test 139, Studio c77e4ae). No tap fluency score. Plan: docs/DESIGN.md, "Rift Seal: practice, privacy and the tap path".
+  - [ ] Mr. Scott tests a headset mic with a low voice when he can, and reports whether the 3 or 4 question tap read feels too long
 - [ ] Skins for towers and the Rift Anchor (his son's idea). Looks only. Plan, in order:
   - [x] Claude: one-page design, done Dec 12: docs/SHOP-DESIGN.md (credit amounts by difficulty and by share of words read right; shop screen; saved inventory on the device; which rare skins and their feats, such as every World 4 level won on Expert)
   - [ ] Mr. Scott and his son: list skin ideas; start small (starter art list written Dec 11: docs/ART-LIST-SKINS.md, six tower pieces; Anchor art waits for the design) (two or three Anchor skins, one each for the three most-used towers); bank the art in spare AI Studio time

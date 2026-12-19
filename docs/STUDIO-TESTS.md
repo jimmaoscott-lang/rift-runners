@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 139: S-298 to S-301 pass (Studio c77e4ae, December 19)
+
+Mr. Scott ran S-298 to S-301 and synced. The Studio is c77e4ae, three commits after d645685 (6b72b56 S-298 and S-299, 3fb1340 S-300, c77e4ae S-301). Lint and build pass.
+
+- **Code match:** the Studio's riftSeal.ts (S-299) and CanvasBattleEngine.ts (S-300) equal the prewritten code exactly (`apply_edits_check.py`, 1 of 1 OK each, edits applied to d645685). The changed files are RiftSealScreen.tsx, riftSeal.ts, CanvasBattleEngine.ts, QuickVoiceCheckModal.tsx, RuneForgePanel.tsx, BUILD.md and SESSION-LOG.md. Nothing else moved. The three BUILD.md decision lines are copied exactly.
+- **S-299 unit:** `s299.test.mts` 6 of 6 on the Studio.
+- **S-298 and S-299, browser:** new script [s298_s299.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/s298_s299.py), 298 of 298 at 1366 x 768 and 298 of 298 at 1093 x 614 (Stormspire Keep). Tap path: "Question N of M" on every question, one blank and three choices, questions in reading order, second pick refused, right pick green with a check, wrong pick shows the right word in amber and nothing red, "Next" then "See result", pay only at the end. Pay: 3 of 3 and 2 of 3 pay 60, 1 of 3 and 0 of 3 pay 18; Short asks 3, Normal 3, Long 4 (3 of 4 pays 60, 2 of 4 pays 18); a second pass in the same battle pays nothing and says "Practice read. No crystals."; Spanish captions show "Pregunta N de M", "Siguiente" and "Ver resultado"; no clock text and no "words a minute" on the tap path; every screen fits without scrolling. Read aloud (faked checker and Chrome's fake mic): the screen says "Seal closed" with Show my score, Read it again and Continue, and shows no words right, no speed, no personal best, no amber marks and no crystal amount. The crystals were already paid before the tap. After "Show my score" every old line appears, amber words are tapped without the computer voice, and the button goes away. "Read it again" hides the score again and pays nothing. Console clean.
+- **S-298 record and missed words:** the diff to d645685 shows recordSealRead, logSealRead, onPayOnce and onRecordMissed unchanged and still called in onDone before the screen draws; only the end-of-read sound moved behind the tap. The browser run confirms the pay. The missed-word list is in memory only, so Claude checked it by reading the code, not in the browser.
+- **S-300:** screenshots of Skyport Docks at both sizes, checked by eye: "Rift Anchor 20/20" sits above the crystal and shows in full. Charger Ridge still shows it above the crystal; Saltglass Shore (an older level) still shows it below. `w6l1_play.py` 29 of 29 at both sizes.
+- **S-301:** new script [s301_forge.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/s301_forge.py), 32 of 32 at both sizes (World 1 Hollow Bridge, a recorded vowel miss on "rip" three times opens the check). The footer says "Done: try the word again" and "Back to Battle" is gone. Closed with nothing saved (Done or the X): amber line "Voice check closed. Say rip again, or use Listen & Pick.", the word did not change, the miss counter is kept. Turn On then Done: green line "Voice check done. Your voice is saved. Now say rip again." and the miss counter is reset. Tapping SAY IT or a Listen & Pick sound clears the message, and the next miss counts like any other. Settings route: the check opens from "Check Short i" and its button still says "Done".
+- **Older levels:** Titan Forge `w5l5_play.py` 28 of 28 at both sizes.
+- **Old script retired:** `s153_seal.py` still expects the one-question tap check and the open score, so 12 of its 50 checks now fail by design. Its scenes A to D are replaced by `s298_s299.py`. Scene E (Settings row) fails only because the script does not close the student code card first. No game problem behind either.
+- **Not tested:** audio by ear (the sounds that now play at "Show my score"), the real mic, the speech worker (the proxy here blocks it), a Chromebook, a headset mic with a low voice, and how students find the hidden score and the longer tap check.
+- **How sure:** sure about the code match, the screens, the pay and the messages. Not sure how students feel about the longer tap check.
+
+**Problems:**
+1. None ranked 1 or 2. No rank 1 or 2 problem is open on any level.
+2. Watch (new): a tap read now takes 3 or 4 questions. Ask Mr. Scott's students after a few days whether it feels too long.
+3. Watch (new): the green line says "Your voice is saved" whenever the check ends with any saved fit, including one saved before. That is true, but a student who saved nothing new this time still sees it.
+4. Watch (carried): jorth by ear, the edge rifts, the Drone Bay missing from the best plan, Golem rule 3 at 11.5 under, Swarm Rockets feel, how the drones feel.
+
+**By hand (Mr. Scott):** read one Seal aloud on the mic with a headset and tap Show my score; do the tap path once on Normal; miss a word three times in the Forge on the real mic and finish the voice check once with a saved fit and once closed with nothing saved.
+
+---
+
 ## Test 138: S-297 passes (Studio d645685, December 19)
 
 Mr. Scott ran S-297 and synced. The Studio is d645685, one commit after 43f93f1. Lint and build pass. Only three files changed: src/data/scoutReports.ts, BUILD.md (the one decision line, copied exactly) and docs/SESSION-LOG.md (the S-297 entry).

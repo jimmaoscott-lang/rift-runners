@@ -1,4 +1,5 @@
-"""S-153 Rift Seal screen check in headless Chrome. Usage: python3 -I s153_seal.py WIDTH HEIGHT [PORT]
+"""NOTE (Dec 19): scenes A to D are replaced by s298_s299.py (S-298 and S-299 changed the screens). Scene E needs the student code card closed first.
+S-153 Rift Seal screen check in headless Chrome. Usage: python3 -I s153_seal.py WIDTH HEIGHT [PORT]
 Serve a build under /rift-runners-studio/ first; needs w3l2_open.py in /home/claude/tests.
 Opens Stormspire Keep (W3-L6), forces the Seal to be due (locks full, 6 waves done) and checks:
  A  default settings, checker offline (the test computer cannot reach it): offer card, no wave starts, the screen

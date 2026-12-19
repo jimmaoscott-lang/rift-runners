@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026 (Sonnet): Test 139, S-298 to S-301 pass
+
+Studio c77e4ae, read only. Lint and build pass. riftSeal.ts and CanvasBattleEngine.ts equal the S-299 and S-300 edit files (apply_edits_check 1 of 1 each). Wrote s298_s299.py (298 of 298 at both sizes), s301_forge.py (32 of 32 at both sizes) and s300_badge.py (screenshots); s299.test.mts 6 of 6, w6l1_play.py 29 of 29, w5l5_play.py 28 of 28. The python Playwright here needs the shim in tools/studio-tests/pyshim (a different browser build is installed). The old s153_seal.py is out of date by design and is marked as replaced. Not tested: audio, mic, speech worker, Chromebook. No rank 1 or 2 problem open. No new prompts: Mr. Scott plays Skyport Docks next, and the W6-L2 brief (with the scout report bonus) is an Opus session after he closes it.
+
+---
+
 ## Dec 19, 2026 (Sonnet): S-301 from Mr. Scott's playtest
 
 Mr. Scott: the voice check is not clear enough; after it finishes the Forge shows the same word again with no sign it is done. Read the Studio (read only): QuickVoiceCheckModal's footer button says "Back to Battle" and RuneForgePanel's onClose only closes the modal and resets the miss counter, with no feedback line. Prompt S-301 (screen only, no prewritten code): button "Done: try the word again", a green or amber Forge line naming the word, cleared on the next try; Settings route unchanged. Not run in a browser by me yet.

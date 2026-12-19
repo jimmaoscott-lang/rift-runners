@@ -6,7 +6,7 @@ Newest at the top.
 
 ## S-301: Quick Voice Check ends with a clear "done" message in the Forge
 
-Status: ready (Dec 19)
+Status: built, tested (Test 139, Dec 19, Studio c77e4ae)
 Prewritten code: no (screen only)
 Goes with: Mr. Scott's playtest report, Dec 19 ("the voice adapter is not clear enough for a student: after it does a voice check it gives the test the word again without making it clear that it is done"). Run it with the batch; sync once after the batch.
 
@@ -46,7 +46,7 @@ Only the two components, BUILD.md and SESSION-LOG.md changed; the Forge route at
 
 ## S-300: Rift Anchor badge above the crystal on Skyport Docks
 
-Status: ready (Dec 19)
+Status: built, tested (Test 139, Dec 19, Studio c77e4ae)
 Prewritten code: yes (studio-code/S-300)
 Goes with: Mr. Scott's playtest report, Dec 19 ("you can't see the anchor points at the bottom of the screen"). One line; run it with S-298 and S-299 and sync once after the batch.
 
@@ -76,7 +76,7 @@ Studio equals studio-code/S-300 (apply_edits_check); screenshots of Skyport Dock
 
 ## S-298: The Rift Seal result is private until the student asks
 
-Status: ready (Dec 19)
+Status: built, tested (Test 139, Dec 19, Studio c77e4ae)
 Prewritten code: no (screen only)
 Goes with: Mr. Scott's Rift Seal talk, Dec 19 (DESIGN.md, "Rift Seal: practice, privacy and the tap path", step 1). Run before S-299; sync once after S-299.
 
@@ -116,7 +116,7 @@ Only RiftSealScreen.tsx and BUILD.md and SESSION-LOG.md changed; faked mic path 
 
 ## S-299: The Rift Seal tap path asks every check, not one
 
-Status: ready (Dec 19)
+Status: built, tested (Test 139, Dec 19, Studio c77e4ae)
 Prewritten code: yes (studio-code/S-299)
 Goes with: Mr. Scott's Rift Seal talk, Dec 19 (DESIGN.md, step 2). Run after S-298, then sync.
 

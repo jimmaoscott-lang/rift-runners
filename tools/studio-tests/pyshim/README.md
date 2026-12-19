@@ -1,0 +1,1 @@
+Python Playwright here wants a Chromium build that is not installed. Run a test with `PYTHONPATH=tools/studio-tests/pyshim python3 script.py ...` (not `-I`) and this shim points it at /opt/pw-browsers/chromium. Copy mic-fixtures and the helper scripts to /home/claude/tests first; the scripts read them from there.
