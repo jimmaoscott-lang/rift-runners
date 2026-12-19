@@ -15,9 +15,40 @@ The World batch does not wait for the listening page; it may run the same day.
 
 ---
 
-## S-310: Hangar Nine looks and the bonus card's look
+## S-311: Rift Anchor badge above the crystal on Hangar Nine
 
 Status: ready
+Prewritten code: yes (studio-code/S-311)
+Goes with: W6-L2 stage 7 (Build C, fixes). Test 141, problem 1. One line. Sync after it.
+
+Why: on Hangar Nine the radar post sits near the bottom of the map, so at Chromebook size the "Rift Anchor 20/20" badge lands under the Rift Locks bar and a student cannot see the Anchor's health. Skyport Docks had the same problem (S-300). Here too the badge now goes above the crystal.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-311: show the Rift Anchor badge above the crystal on Hangar Nine. Do only this task.
+
+This is prewritten code: copy studio-code/S-311 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists one FIND and REPLACE block; the FIND appears once. Do not retype, reorder or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
+Leave alone: every other file and every other level. The Anchor, its health, the Rift Locks bar, Skyport Docks and Charger Ridge must work as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-311: Rift Anchor badge above the crystal on Hangar Nine (studio-code/S-311)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Hangar Nine: "Rift Anchor 20/20" shows in full above the crystal at the radar post, not under the Locks bar. Check it at Chromebook size (125% zoom).
+3. Skyport Docks still shows its badge above the crystal.
+4. Sync. Then play Hangar Nine (stage 8).
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-311 (apply_edits_check); s311_badge.py screenshots at both sizes; w6l2_play.py 42 of 42.
+
+---
+
+## S-310: Hangar Nine looks and the bonus card's look
+
+Status: built, tested (Test 141, Dec 19, Studio 157c4c2)
 Prewritten code: no
 Goes with: W6-L2 stage 5 (Build B, World). Run after S-309. Sync now.
 
@@ -51,7 +82,7 @@ Diff is drawing and card styling only; s306_308.test.mts; w6l2_play.py at both s
 
 ## S-309: Twelve new clips for the Hangar Nine cards
 
-Status: ready
+Status: built, tested (Test 141, Dec 19, Studio 157c4c2)
 Prewritten code: no (audio only)
 Goes with: W6-L2 stage 5. Run after S-308. Sync now.
 
@@ -91,7 +122,7 @@ Manifest has all twelve, no older clip moved; clipgap.mts for w6-l2 shows no wor
 
 ## S-308: Hangar Nine battle orders and scout reports
 
-Status: ready
+Status: built, tested (Test 141, Dec 19, Studio 157c4c2)
 Prewritten code: yes (studio-code/S-308)
 Goes with: W6-L2 stage 5. Run after S-307.
 
@@ -125,7 +156,7 @@ Studio equals studio-code/S-308; s306_308.test.mts; w6l2_play.py at both sizes.
 
 ## S-307: Hangar Nine map, waves and health
 
-Status: ready
+Status: built, tested (Test 141, Dec 19, Studio 157c4c2)
 Prewritten code: yes (studio-code/S-307)
 Goes with: W6-L2 stage 5. Run after S-306.
 
@@ -160,7 +191,7 @@ Studio equals studio-code/S-307; Lab BUILT=1 plan A Expert 8 of 8; w6l2_play.py.
 
 ## S-306: Sonic Cannon, Jet Trooper and Riot Mech
 
-Status: ready
+Status: built, tested (Test 141, Dec 19, Studio 157c4c2)
 Prewritten code: yes (studio-code/S-306)
 Goes with: W6-L2 stage 5 (Build B, World). Run after the Words batch (S-303 to S-305) is synced.
 

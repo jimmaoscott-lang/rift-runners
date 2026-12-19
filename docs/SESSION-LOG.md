@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026 (Opus): Test 141, Hangar Nine World batch passes (W6-L2 stage 6)
+
+Studio 157c4c2, read only (a3fa499 S-306 to S-309, 157c4c2 S-310). Mr. Scott sent no listening list. S-306, S-307 and S-308 edit files applied in order to 19f5337 equal a3fa499 (11 files); five BUILD.md lines in. S-309: 12 clips added, 0 older moved, old sprite bytes identical; clipgap.mts shows no gap. S-310 diff read: drawing and card styling only, every data-testid and word kept. Lint and build pass. s306_308.test.mts 6 of 6; w6l2_play.py 42 of 42 at both sizes (the Look back check now ignores case, since S-310 shows the label in capitals); Lab BUILT=1 equals stage 2 (plan A Expert 8 of 8 at 95%, Hard 8 of 8, plan B Easy 8 of 8, Normal 0 of 8); w6l1_play.py 29 of 29 and w5l5_play.py 28 of 28 at both sizes; golden w6-l1 and w5-l5 0 moved. Found: the Anchor badge sits under the Locks bar at 1093 x 614 (rank 2). S-311 prewritten (studio-code/S-311, one line, as S-300) and tested on a scratch copy with new s311_badge.py (before and after screenshots, four levels, both sizes). Listening page rebuilt (ONLY_NEW_SINCE the a0a78ae manifest, 329 under Changed only, a Hangar Nine order, scout and card words section added, older sections kept; page loads with no errors). Installed the Python playwright package again (the pyshim points it at the preinstalled browser). Not tested: audio, mic, speech worker, Chromebook.
+
+---
+
 ## Dec 19, 2026 (Opus): Test 140, Hangar Nine Words batch passes
 
 Studio 19f5337, read only. S-302 (65888c4) and S-302 plus S-303 (19f5337) src files equal the tested scratch copies byte for byte; five BUILD.md lines in. Manifests: 317 word clips and 5 UI clips added, 0 older moved; check:audio shows only "extra key" on the new clips. s303.test.mts CLIPS=1 7 of 7. New s303_words_play.py 8 of 8 at both sizes. W6-L2 IPA drafts merged into docs/word-ipa.json (3,591). Listening page rebuilt (ONLY_NEW_SINCE the a0a78ae manifest, 317 under Changed only, extra sections kept) and learning card page rebuilt (page test ALL PASS). S-302 to S-305 marked tested. Next: Mr. Scott finishes S-306 to S-310 and syncs; then the stage 6 test.

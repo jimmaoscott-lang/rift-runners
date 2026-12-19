@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 19, 2026 (Skyport Docks closed; W6-L2 stage 1).
+Updated December 19, 2026 (W6-L2 stage 6 done).
 
 | Level | Where it is |
 |---|---|
@@ -102,7 +102,7 @@ Updated December 19, 2026 (Skyport Docks closed; W6-L2 stage 1).
 | W5-L4 Charger Ridge | **Closed Dec 18** (Test 133, Studio fe5bebc). Trap retune S-284 in; Expert 0.14; Mr. Scott's play found nothing wrong. Golden set saved. Listening check still in his batch |
 | W5-L5 Titan Forge (boss) | **Closed Dec 18** (Test 133, Studio fe5bebc). Expert 0.20; boss video in (S-283); Mr. Scott: "Titan is great". Golden set saved. World 5 complete. Listening check still in his batch |
 | W6-L1 Skyport Docks | **Closed Dec 19** (Mr. Scott; Test 139, Studio c77e4ae). Health 0.12 / 0.20 / 0.24 / 0.22; full trap power; he beat Expert. Golden set saved (tools/studio-tests/golden_c77e4ae_w6l1.json) |
-| W6-L2 Hangar Nine | **Stage 1 done Dec 19** (docs/BRIEF-W6-L2.md: hangar floor map with three open pits, Sonic Cannon, Jet Trooper, Riot Mech, open syllables, flex and y, the scout report bonus with its pay). Questions answered Dec 19 (yes to all three). **Stage 1b done Dec 19:** map and three sprites synced (Studio a0a78ae), traced, 998 legal spots; health unchanged 0.20 / 0.26 / 0.42 / 0.42; rule 3 and ground-hold pass. Next: stage 2 (Claude) |
+| W6-L2 Hangar Nine | **Stage 1 done Dec 19** (docs/BRIEF-W6-L2.md: hangar floor map with three open pits, Sonic Cannon, Jet Trooper, Riot Mech, open syllables, flex and y, the scout report bonus with its pay). Questions answered Dec 19 (yes to all three). **Stage 1b done Dec 19:** map and three sprites synced (Studio a0a78ae), traced, 998 legal spots; health unchanged 0.20 / 0.26 / 0.42 / 0.42; rule 3 and ground-hold pass. **Stage 2 done Dec 19** (S-302 to S-310). **Stage 3 to 6 done Dec 19** (Studio 157c4c2, Test 140 and 141: all pass; one rank 2, the Anchor badge under the Locks bar, fixed by S-311). Next: stage 7 (Mr. Scott runs S-311 and syncs), then stage 8 (he plays) |
 
 ## Proposed order from here
 

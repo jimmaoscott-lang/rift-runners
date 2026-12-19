@@ -128,7 +128,7 @@ async def main():
     await pg.screenshot(path=f"{OUT}/w6l2_hidden_{Wd}.png")
     await pg.click('[data-testid="scout-report-choice-wing"]'); await pg.wait_for_timeout(500)
     lb = await txt(pg.locator('[data-testid="scout-report-look-back"]')); om = await txt(pg.locator('[data-testid="scout-report-one-more"]'))
-    ck("a miss brings the report back as 'Look back' with 'You get one more chance'", lb.startswith('Look back') and om.startswith('You get one more chance') and await pg.locator('[data-testid="scout-report-text"]').count() == 1, [lb, om])
+    ck("a miss brings the report back as 'Look back' with 'You get one more chance'", lb.lower().startswith('look back') and om.startswith('You get one more chance') and await pg.locator('[data-testid="scout-report-text"]').count() == 1, [lb, om])
     ck("no pay shows yet after the first miss", await pg.locator('[data-testid="scout-report-pay"]').count() == 0)
     await pg.screenshot(path=f"{OUT}/w6l2_lookback_{Wd}.png")
     await pg.click('[data-testid="scout-report-choice-bot"]'); await pg.wait_for_timeout(600)

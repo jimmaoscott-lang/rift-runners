@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 141: S-306 to S-310 pass, Hangar Nine is built (Studio 157c4c2, December 19)
+
+Mr. Scott ran S-306 to S-310 and synced (a3fa499 S-306 to S-309, 157c4c2 S-310). He sent no listening list. Lint and build pass. This is the W6-L2 stage 6 test.
+
+- **Code match (S-306 to S-308):** the edit files of S-306, S-307 and S-308 applied in order to 19f5337 give exactly the Studio files at a3fa499 (11 files, byte for byte). The five BUILD.md decision lines are in, word for word.
+- **S-309 clips:** the words manifest grew by 12 (answer, damp, door, frozen, hid, pull, push, report, runway, so, who, zoom). 0 older clips moved; the old sprite bytes are identical. `clipgap.mts`: no Hangar Nine order, scout or card word is without a clip.
+- **S-310 looks:** only CanvasBattleEngine.ts, ScoutReportCard.tsx and the log changed. Read line by line: the engine changes are drawing only (rings of sound, the 0.2 second slide, the range ring, jet flames, the Riot Mech's shell flicker, tilt). The real push, damage and timing are unchanged, and calm motion turns the motion off. The card keeps every data-testid and every word. The returned report is amber, and the crossed-out pick is rose.
+- **Unit:** `s306_308.test.mts` 6 of 6.
+- **Browser** ([w6l2_play.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w6l2/w6l2_play.py)): 42 of 42 at 1366 x 768 and 1093 x 614 (map, pits and their message, radar post, plan A spots, push, slow, air reach, damage, limit 2, Resonator, waves, the whole bonus card path and pay, console clean). The first run failed one check only because S-310 shows the "Look back" label in capitals; the script now ignores case. At 1093 x 614 all three answers show without scrolling when the report comes back (the S-310 fix works).
+- **Lab on the built level** (`BUILT=1`): plan A Expert 8 of 8 with a 95% reader (Anchor 20), Hard 8 of 8; plan B Easy 8 of 8, Normal 0 of 8. Same as stage 2.
+- **Older levels:** Skyport Docks `w6l1_play.py` 29 of 29 and Titan Forge `w5l5_play.py` 28 of 28 at both sizes; golden plans for Skyport Docks and Titan Forge: 0 plans moved.
+- **Listening page** rebuilt ([page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html)): a Hangar Nine order, scout report and bonus card words section added (14 words); Changed only shows 329 (the 317 from S-304 and S-305 plus the 12 from S-309). Every older section is kept.
+- **Not tested:** audio by ear, the real mic, the speech worker (blocked from Claude's computer), a Chromebook, and how the push and the bonus card feel to a student.
+- **How sure:** sure about the code match, the clips, the Lab and problem 1. Not sure how the new looks feel in a real wave.
+
+**Problems:**
+1. Rank 2 (sure): at 1093 x 614 (a Chromebook at 125% zoom) the Rift Locks bar covers the "Rift Anchor 20/20" badge on Hangar Nine. The radar post sits low on the map, the same as Skyport Docks before S-300. A student cannot see the Anchor's health. Fix: [S-311](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), one line, prewritten and tested (`studio-code/S-311`, `s311_badge.py`: the whole badge shows above the crystal at both sizes; Skyport Docks, Charger Ridge and an older level unchanged).
+2. Watch (new): S-310 shows the "Look back" label in small capital letters in the title font. The words are the same and the report text below it is in the reading font, so no prompt for now. If students miss that the report came back, make it normal case and larger.
+3. Watch (new): on the returned report at 1093 x 614 the report text is smaller (about 14 px) so the answers fit. That is what S-310 asked for. Check on a Chromebook that it is still easy to read.
+4. Watch (carried): Tesla alone wins Hard 6 of 8; the edge rifts and Drone Bay use on Skyport Docks; Golem rule 3 at 11.5 under.
+
+**By hand (Mr. Scott):** after S-311, play Hangar Nine on Normal and Expert (stage 8): watch a Sonic Cannon push, hide one scout report and miss on purpose, and read 10 words on the mic. Report only problems.
+
+---
+
 ## Test 140: S-302 to S-305 pass, Hangar Nine words are in (Studio 19f5337, December 19)
 
 Mr. Scott ran S-302 to S-305 and synced (65888c4 S-302, 42f10e1 S-303 and S-304, 19f5337 S-305). He is running S-306 to S-310 now. Lint and build pass.
