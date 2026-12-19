@@ -17,7 +17,7 @@ The World batch does not wait for the listening page; it may run the same day.
 
 ## S-311: Rift Anchor badge above the crystal on Hangar Nine
 
-Status: ready
+Status: tested (Studio 6ead68e, Test 142, Dec 19)
 Prewritten code: yes (studio-code/S-311)
 Goes with: W6-L2 stage 7 (Build C, fixes). Test 141, problem 1. One line. Sync after it.
 

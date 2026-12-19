@@ -483,8 +483,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mr. Scott: listen (listening page, Changed only, now 329 with the 12 S-309 clips) and check the four new learning cards
   - [x] Mr. Scott: run S-306, S-307, S-308, S-309 (sync), S-310 (sync) (Studio 157c4c2, Dec 19)
   - [x] W6-L2 stage 6 (Claude, Dec 19, Test 141): World batch passes (code equals studio-code, browser 42 of 42 at both sizes, Lab plan A Expert 8 of 8, older levels unchanged); listening page rebuilt (329 under Changed only); one rank 2: Anchor badge under the Locks bar, S-311 prewritten
-  - [ ] Mr. Scott: run S-311, sync (stage 7)
-  - [ ] W6-L2 stage 8: Mr. Scott plays Hangar Nine on Normal and Expert, 10 words on the mic; reports only problems
+  - [x] Mr. Scott: run S-311, sync (stage 7) (Studio 6ead68e, Dec 19; Test 142 passes)
+  - [x] W6-L2 stage 8: Mr. Scott played Hangar Nine on Hard and Expert, "play was good" (Dec 19)
+  - [x] W6-L2 stage 9 (Claude, Dec 19, Test 142): closed; golden set saved (golden_6ead68e_w6l2.json); Skyport Docks and Titan Forge golden 0 moved
+  - [ ] W6-L3 Cloud Deck brief (stage 1, Claude, Opus): consonant-le and three middle consonants (DESIGN.md skill table; empty and angry waiting here)
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list
 - [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):

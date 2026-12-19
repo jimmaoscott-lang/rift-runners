@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026 (Opus): Test 142, S-311 passes, Hangar Nine closed (W6-L2 stage 9)
+
+Studio 6ead68e, read only. apply_edits_check.py: studio-code/S-311 on 157c4c2 equals 6ead68e. Lint and build pass. s311_badge.py at both sizes: the Hangar Nine badge shows in full above the crystal; Skyport Docks, Charger Ridge and Saltglass Shore unchanged; console clean. w6l2_play.py 42 of 42 at both sizes. Golden set saved for w6-l2 (golden_6ead68e_w6l2.json); w6-l1 and w5-l5 golden 0 moved. Mr. Scott: "play was good at hard and expert"; listening list later (does not hold the close, as on Charger Ridge). Level closed. Installed the Python playwright package again (pyshim). Not tested: audio, mic, speech worker, Chromebook. Next: W6-L3 Cloud Deck brief (Opus).
+
+---
+
 ## Dec 19, 2026 (Opus): Test 141, Hangar Nine World batch passes (W6-L2 stage 6)
 
 Studio 157c4c2, read only (a3fa499 S-306 to S-309, 157c4c2 S-310). Mr. Scott sent no listening list. S-306, S-307 and S-308 edit files applied in order to 19f5337 equal a3fa499 (11 files); five BUILD.md lines in. S-309: 12 clips added, 0 older moved, old sprite bytes identical; clipgap.mts shows no gap. S-310 diff read: drawing and card styling only, every data-testid and word kept. Lint and build pass. s306_308.test.mts 6 of 6; w6l2_play.py 42 of 42 at both sizes (the Look back check now ignores case, since S-310 shows the label in capitals); Lab BUILT=1 equals stage 2 (plan A Expert 8 of 8 at 95%, Hard 8 of 8, plan B Easy 8 of 8, Normal 0 of 8); w6l1_play.py 29 of 29 and w5l5_play.py 28 of 28 at both sizes; golden w6-l1 and w5-l5 0 moved. Found: the Anchor badge sits under the Locks bar at 1093 x 614 (rank 2). S-311 prewritten (studio-code/S-311, one line, as S-300) and tested on a scratch copy with new s311_badge.py (before and after screenshots, four levels, both sizes). Listening page rebuilt (ONLY_NEW_SINCE the a0a78ae manifest, 329 under Changed only, a Hangar Nine order, scout and card words section added, older sections kept; page loads with no errors). Installed the Python playwright package again (the pyshim points it at the preinstalled browser). Not tested: audio, mic, speech worker, Chromebook.

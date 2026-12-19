@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 142: S-311 passes, Hangar Nine is closed (Studio 6ead68e, December 19)
+
+Mr. Scott ran S-311 and synced (6ead68e). He played Hangar Nine on Hard and Expert: "play was good." His listening list comes later. Lint and build pass. This is the W6-L2 stage 9 close.
+
+- **Code match:** studio-code/S-311 applied to 157c4c2 gives exactly the Studio CanvasBattleEngine.ts at 6ead68e (`apply_edits_check.py`). Only that file and the Studio log changed.
+- **Badge** ([s311_badge.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/s311_badge.py)): at 1366 x 768 and 1093 x 614 the whole "Rift Anchor 20/20" badge shows above the crystal on Hangar Nine, clear of the Locks bar and the radar dish. Skyport Docks, Charger Ridge and Saltglass Shore look as before. Console clean.
+- **Browser** ([w6l2_play.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w6l2/w6l2_play.py)): 42 of 42 at both sizes.
+- **Golden plans:** Hangar Nine set saved ([golden_6ead68e_w6l2.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/golden_6ead68e_w6l2.json)): best plan Expert 19 of 20, Hard 20 of 20, Normal 19 of 20, Easy 18 of 20; the 90th-percentile first try wins Hard 7 of 20 and Expert 0 of 20. Skyport Docks and Titan Forge sets: 0 plans moved.
+- **Play (stage 8):** Mr. Scott found no problems on Hard and Expert. He did not mention Normal or the 10 mic words; Hard is the harder test of the two, so the close goes ahead. Plan A stays the saved best plan (he sent no plan of his own).
+- **Not tested:** audio by ear, the real mic, the speech worker, a Chromebook.
+- **How sure:** sure about the code match, the badge and the golden set.
+
+**Problems:** no rank 1 or 2 open. Watches carried from Test 141: the "Look back" label in capitals, the 14 px returned report at 1093 x 614, Tesla alone wins Hard 6 of 8.
+
+**Still open (Mr. Scott):** the listening list (Changed only, 329) and the four new learning cards. Any wrong clip gets a small fix prompt; it does not reopen the level.
+
+---
+
 ## Test 141: S-306 to S-310 pass, Hangar Nine is built (Studio 157c4c2, December 19)
 
 Mr. Scott ran S-306 to S-310 and synced (a3fa499 S-306 to S-309, 157c4c2 S-310). He sent no listening list. Lint and build pass. This is the W6-L2 stage 6 test.
