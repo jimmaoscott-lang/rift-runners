@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026: scout report bonus planned with Mr. Scott (talk only, no prompt)
+
+Mr. Scott's idea: let a student hide the scout report before answering for bonus crystals. Read the Studio cards at 43f93f1 (read only). Decided: scout reports only, from W6-L2 forward, framed as an earned unlock; question hidden until the pick; a hidden miss brings the report back in a new color with "You get another chance" and a lower second pay; "Answer: ..." only after the final miss; most pay moves from the Ready tap to the question from W6-L2 (today Ready pays with no check); one unlock message that is also the directions clip, with a replay button. World 5, Skyport Docks and battle orders unchanged. Recorded in DESIGN.md (after the World 5 scout questions entry) and AI-STUDIO.md. No code, no Lab run, no prompt. Next: S-297 first; the bonus goes into the W6-L2 brief (Opus) with the Lab run. Mr. Scott wants to talk about the Rift Seal next (its tap path has the same guess hole).
+
+---
+
 ## Dec 19, 2026 (Opus): S-297, World 5 scout reports ask their own questions
 
 Caught up from Tests 135 to 137 (Skyport Docks built, no rank 1 or 2 open). Took the open CHECKLIST item from Mr. Scott's Dec 18 note. Wrote 25 new World 5 reports (docs/W5-SCOUT-QUESTIONS.md, source tools/studio-tests/w5scout/reports.py): kinds first, last, not in this wave, action; shown cards (Waves 3, 5, 7) three different kinds. Lava Steps has all seven kinds in Waves 4 to 7, so "not" works there only on Wave 3; that forced a fourth kind. Wave 2 reports of L2 to L4 fixed to the built waves. Reading check 0 flags, no new clips. Scratch 43f93f1: lint and build pass, edit file exact, unit 6 of 6, w5scout_play 24 of 24 and w5l5_play 28 of 28 at both sizes (w5l5_play updated for the new answers). STATUS Do next cleaned of stale Dec 18 lines. Prompt S-297 written.

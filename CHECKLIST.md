@@ -28,6 +28,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Difficulty button fix (Test 84 problem 1, rank 2): written Dec 11 as S-172 (prewritten, studio-code/S-172, 14 of 14 browser checks) and S-173 (looks)
 - [x] Mr. Scott runs S-172 and S-173 (after S-171), syncs; Claude tests them (Test 86, Studio ff8e643, Dec 11)
 - [x] Expert lock, per level: written with the button fix in S-172 and S-173 (Dec 11)
+- [ ] Scout report bonus (Mr. Scott, Dec 19): hide the report for bonus crystals, from W6-L2 forward. Claude writes it into the W6-L2 brief with the Lab run for its pay. Plan: docs/DESIGN.md, "Scout report bonus from W6-L2"
 - [ ] Skins for towers and the Rift Anchor (his son's idea). Looks only. Plan, in order:
   - [x] Claude: one-page design, done Dec 12: docs/SHOP-DESIGN.md (credit amounts by difficulty and by share of words read right; shop screen; saved inventory on the device; which rare skins and their feats, such as every World 4 level won on Expert)
   - [ ] Mr. Scott and his son: list skin ideas; start small (starter art list written Dec 11: docs/ART-LIST-SKINS.md, six tower pieces; Anchor art waits for the design) (two or three Anchor skins, one each for the three most-used towers); bank the art in spare AI Studio time

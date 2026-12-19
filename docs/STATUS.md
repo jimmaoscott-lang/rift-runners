@@ -26,6 +26,7 @@ Updated December 19, 2026 (S-297 prewritten: World 5 scout reports ask their own
 ## Do next
 - **Mr. Scott, now:** run [S-297](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) in AI Studio (one prompt, World 5 scout reports), check its Done when list, sync. Then tell Claude (Sonnet tests it).
 - **Mr. Scott, when convenient:** listen to jorth on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) (Changed only); keep playing Skyport Docks on Normal and Expert and report only problems. When it is closed, Claude starts the W6-L2 brief (Opus).
+- **Claude, in the W6-L2 brief (Opus):** add the scout report bonus Mr. Scott approved Dec 19 (hide the report for bonus crystals, from W6-L2 forward), with the Lab run for its pay. The plan is in [DESIGN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md), "Scout report bonus from W6-L2". Mr. Scott also wants to talk about the Rift Seal.
 - **Mr. Scott, now that World 5 is complete:** test the learning cards as a batch (Claude rebuilds the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) first; ask in the next session).
 - **Mr. Scott, when convenient:** on a part screen, listen to the five new scan clips; read one Rift Seal aloud twice on the mic.
 - **Mr. Scott, when convenient:** on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (148); if Charger Ridge is already checked, only heart is new (first section).
