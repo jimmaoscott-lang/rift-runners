@@ -478,8 +478,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W6-L2 stage 1b (Claude, Opus, Dec 19): map follows the sketch, traced (998 legal spots, docs/W6-L2-map-traced.jpg); health unchanged 0.20 / 0.26 / 0.42 / 0.42; rule 3 passes (Sonic Cannon 3 under, watch closed); ground-hold passes; new watch: Tesla alone wins Hard 6 of 8 (kept, as on W5-L1). docs/BRIEF-W6-L2.md section 1b
   - [x] Mr. Scott, spare AI Studio time: bank the three W6-L2 sprites (Sonic Cannon, Jet Trooper, Riot Mech) (Studio a0a78ae, all match)
   - [x] W6-L2 stage 2 (Claude, Opus, Dec 19): S-302 to S-310 in docs/STUDIO-PROMPTS.md; studio-code/S-302, S-303, S-306, S-307, S-308 tested on a scratch copy of a0a78ae (browser 42 of 42 at both sizes, Lab on the built level plan A Expert 8 of 8, older levels unchanged). docs/BRIEF-W6-L2.md section 13b
-  - [ ] Mr. Scott: run S-302 (sync); S-303, S-304 (sync), S-305 (sync); S-306, S-307, S-308, S-309 (sync), S-310 (sync)
-  - [ ] W6-L2 stage 4 (Claude): test the Words batch, merge the IPA drafts, rebuild the listening page and the learning card page; Mr. Scott listens (Changed only)
+  - [x] Mr. Scott: run S-302 (sync); S-303, S-304 (sync), S-305 (sync) (Studio 19f5337, Dec 19)
+  - [x] W6-L2 stage 4, Claude's part (Dec 19, Test 140): Words batch passes, IPA drafts merged, listening page and learning card page rebuilt
+  - [ ] Mr. Scott: listen (listening page, Changed only, 317) and check the four new learning cards
+  - [ ] Mr. Scott: run S-306, S-307, S-308, S-309 (sync), S-310 (sync)
   - [ ] W6-L2 stage 6 (Claude): test the World batch (w6l2_play.py, s306_308.test.mts, Lab BUILT=1)
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list

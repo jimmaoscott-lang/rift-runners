@@ -195,7 +195,7 @@ Studio equals studio-code/S-306; s306_308.test.mts after S-308.
 
 ## S-305: Hangar Nine clips: tap choices
 
-Status: ready
+Status: built, tested (Test 140, Dec 19, Studio 19f5337)
 Prewritten code: no (audio only)
 Goes with: W6-L2 stage 3. Run after S-304. Sync now.
 
@@ -227,7 +227,7 @@ Manifest holds all 142 choices, no older clip moved; s303.test.mts with CLIPS=1;
 
 ## S-304: Hangar Nine clips: words, runes, parts, rule lines and the dare
 
-Status: ready
+Status: built, tested (Test 140, Dec 19, Studio 19f5337)
 Prewritten code: no (audio only)
 Goes with: W6-L2 stage 3. Run after S-303. Sync now.
 
@@ -270,7 +270,7 @@ Manifests hold all 175 keys, 4 rule ids and the dare, no older clip moved; s303.
 
 ## S-303: Hangar Nine words
 
-Status: ready
+Status: built, tested (Test 140, Dec 19, Studio 19f5337)
 Prewritten code: yes (studio-code/S-303)
 Goes with: W6-L2 stage 3 (Build A, Words). Run after S-302 is synced.
 
@@ -305,7 +305,7 @@ Studio equals studio-code/S-303; s303.test.mts.
 
 ## S-302: Hangar Nine reading code and the scout report bonus
 
-Status: ready
+Status: built, tested (Test 140, Dec 19, Studio 19f5337)
 Prewritten code: yes (studio-code/S-302)
 Goes with: W6-L2 stage 2 (the Code batch). Sync now.
 

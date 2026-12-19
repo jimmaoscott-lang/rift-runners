@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026 (Opus): Test 140, Hangar Nine Words batch passes
+
+Studio 19f5337, read only. S-302 (65888c4) and S-302 plus S-303 (19f5337) src files equal the tested scratch copies byte for byte; five BUILD.md lines in. Manifests: 317 word clips and 5 UI clips added, 0 older moved; check:audio shows only "extra key" on the new clips. s303.test.mts CLIPS=1 7 of 7. New s303_words_play.py 8 of 8 at both sizes. W6-L2 IPA drafts merged into docs/word-ipa.json (3,591). Listening page rebuilt (ONLY_NEW_SINCE the a0a78ae manifest, 317 under Changed only, extra sections kept) and learning card page rebuilt (page test ALL PASS). S-302 to S-305 marked tested. Next: Mr. Scott finishes S-306 to S-310 and syncs; then the stage 6 test.
+
+---
+
 ## Dec 19, 2026 (Opus): W6-L2 Hangar Nine stage 2, nine prompts
 
 Studio a0a78ae (read only). Scratch copy at /home/user/work/scratch. Prewrote and tested: S-302 (open, flex, y_i and y_e tiles; four rule cards; speech: a two-part word that ends in a vowel needs its last vowel heard; the scout report bonus card, pay, dare and record counts; the Lab rule), S-303 (64 words, 12 runes, made by tools/studio-tests/w6l2_list.py; local's choice is now loccal; the part six reviewed and kept), S-306 (Sonic Cannon on the Gravity Snare's code with plain damage, limit 2; Jet Trooper; Riot Mech; Intel and Spanish), S-307 (map, 998 spots, waves and health from the Lab files, tools/studio-tests/w6l2/s307_patch.py), S-308 (48 orders, 6 scout reports). Audio and look prompts: S-304 (175 clips, 4 rule lines, the dare), S-305 (142 choices), S-309 (12 clips: answer, damp, door, frozen, hid, pull, push, report, runway, so, who, zoom), S-310 (looks, the bonus card's look, the Look back fit at 1093 x 614).

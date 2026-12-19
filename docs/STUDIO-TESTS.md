@@ -4,6 +4,20 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 140: S-302 to S-305 pass, Hangar Nine words are in (Studio 19f5337, December 19)
+
+Mr. Scott ran S-302 to S-305 and synced (65888c4 S-302, 42f10e1 S-303 and S-304, 19f5337 S-305). He is running S-306 to S-310 now. Lint and build pass.
+
+- **Code match:** every changed src file at 65888c4 equals the tested S-302 copy, and every changed src file at 19f5337 equals the tested S-302 plus S-303 copy (11 and 13 files, byte for byte). The five BUILD.md decision lines are in, word for word.
+- **Clips:** the words manifest grew by 317 (175 words, runes and parts; 142 tap choices) and the UI manifest by 5 (rule.open.v1, rule.flex.v1, rule.y_i.v1, rule.y_e.v1, scout.dare.v1). 0 older clips moved. `npm run check:audio`: the new clips show only "extra key not in docs/word-ipa.json"; the other failures are older clips, as before.
+- **Unit:** `s303.test.mts` with CLIPS=1, 7 of 7 (every word, choice, rune, part, rule line and the dare recorded; older levels unchanged).
+- **Browser** (`tools/studio-tests/w6l2/s303_words_play.py`): 8 of 8 at 1366 x 768 and 1093 x 614. Hangar Nine opens with 76 words and runes and its four locks; Skyport Docks' scout card still goes straight to the question (no Hide step); console clean.
+- **Done:** both W6-L2 drafts merged into [docs/word-ipa.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/word-ipa.json) (3,591 spellings). [Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt: 317 clips under Changed only, Hangar Nine section added, the order and Rift Scan sections kept. [Learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) rebuilt with the four new cards; its page test passes (ALL PASS).
+- **Problems:** none new. (The card page notes rule.sh.v2 and rule.ch.v2 sit outside the UI sound pack, as loose files since Obsidian Hall; they play, so no change.)
+- **Not tested:** how the clips sound (the listening page), the real mic, the speech worker, a Chromebook.
+
+---
+
 ## Test 139: S-298 to S-301 pass (Studio c77e4ae, December 19)
 
 Mr. Scott ran S-298 to S-301 and synced. The Studio is c77e4ae, three commits after d645685 (6b72b56 S-298 and S-299, 3fb1340 S-300, c77e4ae S-301). Lint and build pass.
