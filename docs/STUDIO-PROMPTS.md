@@ -4,6 +4,46 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-301: Quick Voice Check ends with a clear "done" message in the Forge
+
+Status: ready (Dec 19)
+Prewritten code: no (screen only)
+Goes with: Mr. Scott's playtest report, Dec 19 ("the voice adapter is not clear enough for a student: after it does a voice check it gives the test the word again without making it clear that it is done"). Run it with the batch; sync once after the batch.
+
+Why: after a missed word the Forge can open the Quick Voice Check. The student taps "Back to Battle" and the same word is simply there again, with no sign that the check is finished or that the next try is a normal try. Now the Forge says so: the check is done, whether it was saved, and what to do next. Only the Forge route changes; the check opened from Settings stays as it is.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-301: make the end of the Quick Voice Check clear in the Forge. Do only this task.
+
+Edit only src/components/QuickVoiceCheckModal.tsx (the footer button when source is 'forge') and src/components/RuneForgePanel.tsx (the onClose of QuickVoiceCheckModal, near the voiceCheckModal block). Leave alone: the check itself (listening, scoring, grace, profiles, word overrides), src/lib/speech.ts, the Settings route (source 'settings' keeps its "Done" button and no new message), the tap path and every other file.
+
+1. In the Forge route the footer button now reads "Done: try the word again" instead of "Back to Battle" (Spanish caption when Spanish captions are on: "Listo: prueba la palabra otra vez", matching how other buttons in this modal handle Spanish; if none do, leave Spanish out).
+2. When that button is tapped and the check passed or something was saved (the value onClose already receives as passedOrCalibrated), the Forge feedback line (the {feedback} in RuneForgePanel.tsx) shows, in the green success style the panel already uses: "Voice check done. Your voice is saved. Now say [the missed word] again." Use the real word, spelled as the Forge shows it.
+3. When it was closed with nothing saved, the same line shows in the amber style the panel already uses: "Voice check closed. Say [the missed word] again, or use Listen & Pick." Never red.
+4. The message stays until the student starts the next try (taps SAY IT or a Listen & Pick choice), then clears the way other feedback does.
+5. The word on screen does not change and nothing is scored by closing the check. Do not play a sound that sounds like a pass or a miss.
+
+Protect: speech checking, the voice fit and grace settings, Spanish supports, the "Use Listen & Pick for now" button, the miss counter reset in onClose, save data and the Forge's pay.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-301: Quick Voice Check ends with a clear done message in the Forge." Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Quick Voice Check ends clearly (Dec 19, S-301): in the Forge the button says "Done: try the word again" and the Forge line says the check is done, whether the voice was saved, and which word to say again.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Miss a word on the mic until the Forge offers the voice check. Open it, finish it, tap the bottom button: it says "Done: try the word again".
+3. The Forge now says "Voice check done. Your voice is saved. Now say [word] again." in green.
+4. Close the check without saving anything: the line is amber and says "Voice check closed. Say [word] again, or use Listen & Pick."
+5. Tap SAY IT: the message clears and the try counts like any other try.
+6. Open the voice check from Settings: its button still says "Done" and nothing new appears.
+
+CLAUDE TESTS AFTER:
+Only the two components, BUILD.md and SESSION-LOG.md changed; the Forge route at both sizes with a faked mic (button text, green and amber messages with the real word, cleared by the next try, miss counter reset as before); Settings route unchanged. The real mic is not tested here; Mr. Scott checks it by hand.
+
+---
+
 ## S-300: Rift Anchor badge above the crystal on Skyport Docks
 
 Status: ready (Dec 19)

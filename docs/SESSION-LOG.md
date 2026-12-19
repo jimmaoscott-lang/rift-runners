@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026 (Sonnet): S-301 from Mr. Scott's playtest
+
+Mr. Scott: the voice check is not clear enough; after it finishes the Forge shows the same word again with no sign it is done. Read the Studio (read only): QuickVoiceCheckModal's footer button says "Back to Battle" and RuneForgePanel's onClose only closes the modal and resets the miss counter, with no feedback line. Prompt S-301 (screen only, no prewritten code): button "Done: try the word again", a green or amber Forge line naming the word, cleared on the next try; Settings route unchanged. Not run in a browser by me yet.
+
+---
+
 ## Dec 19, 2026 (Sonnet): S-300 from Mr. Scott's playtest
 
 Mr. Scott, playtesting Skyport Docks, could not see the Rift Anchor points at the bottom of the screen. Cause (CanvasBattleEngine.ts, drawLandmarkBadges): the badge sits 44 px under the crystal and the Rift Locks bar covers it; only w5-l4 was special-cased (S-272). Reproduced at 1093 x 614 on d645685 ("ift Anchor 20/20"). One-line fix for w6-l1 tested on a scratch copy: lint and build pass, badge fully visible at 1366 x 768 and 1093 x 614. Prompt S-300 written (studio-code/S-300), kept separate from the Seal prompts (one job per prompt).

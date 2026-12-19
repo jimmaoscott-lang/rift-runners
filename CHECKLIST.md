@@ -589,3 +589,4 @@ The old Claude build stays live at https://jimmaoscott-lang.github.io/rift-runne
   - [ ] By hand: a headset mic with a low voice on a Chromebook (the "too quiet" fallback may need tuning)
   - [x] Write S-300 (Skyport Docks Rift Anchor badge hidden under the Locks bar, Mr. Scott's playtest Dec 19; studio-code/S-300)
   - [ ] Check the Anchor badge on every new map in its brief (S-272 Charger Ridge, S-300 Skyport Docks)
+  - [x] Write S-301 (Quick Voice Check ends with a clear done message in the Forge, Mr. Scott's playtest Dec 19)
