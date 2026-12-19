@@ -95,7 +95,8 @@ ok('S-292 cards: World 6 has a card before Waves 2 to 7, scout reports before 2,
   const rule = RX.getReadingExtrasRule(lv); const got: Record<number, string> = {};
   for (let w = 1; w <= 8; w++) { const x = RX.getGapExtra(rule, w, 7); if (x) got[w] = x; }
   assert.deepEqual(got, { 2: 'scout', 3: 'order', 4: 'scout', 5: 'order', 6: 'scout', 7: 'order' });
-  assert.equal(SR.SCOUT_REPORTS['w5-l5'].every((r: any) => r.question === undefined), true, 'World 5 reports unchanged');
+  // World 5 reports had no question until S-297 (Dec 19); that is checked in tools/studio-tests/w5scout/s297.test.mts.
+  assert.equal(SR.SCOUT_REPORTS['w5-l5'].length, 7);
 });
 console.log(`${pass} of ${n} passed`);
 if (pass !== n) process.exit(1);

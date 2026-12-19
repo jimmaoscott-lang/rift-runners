@@ -118,7 +118,7 @@ async def main():
     await pg.screenshot(path=f"{OUT}/w5l5_scout_{Wd}.png")
     if await card.count():
       await pg.click('[data-testid="scout-report-ready"]'); await pg.wait_for_timeout(300)
-      await pg.click('[data-testid="scout-report-choice-beast"]'); await pg.wait_for_timeout(3800)
+      await pg.click('[data-testid="scout-report-choice-mite"]'); await pg.wait_for_timeout(3800)
       ck("the card closes after the answer", await card.count() == 0)
     await pg.evaluate("() => { const e = window.__eng; e.wave = 3; e.phase = 'between'; }")
     await pg.wait_for_timeout(900)
@@ -146,7 +146,7 @@ async def main():
         if await gi.count(): await gi.click(); break
       await pg.wait_for_timeout(3800)
     txt = await card.inner_text() if await card.count() else ''
-    ck("with full locks the Wave 7 report names the forge lord", 'forge lord will rise first' in txt.replace('\n', ' '), txt[:300])
+    ck("with full locks the Wave 7 report names the forge lord", 'the forge lord will rise' in txt.replace('\n', ' '), txt[:300])
     await pg.screenshot(path=f"{OUT}/w5l5_scout7_{Wd}.png")
     if await card.count():
       await pg.click('[data-testid="scout-report-ready"]'); await pg.wait_for_timeout(300)

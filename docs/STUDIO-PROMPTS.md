@@ -4,6 +4,40 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-297: World 5 scout reports ask their own questions
+
+Status: ready (Dec 19)
+Prewritten code: yes (studio-code/S-297)
+Goes with: Mr. Scott's note, Dec 18 ("every report asks What will come first?"). One prompt; sync after it.
+
+Why: in World 5 every scout report asks "What will come first?" and most open with "First up is...", so a student can find the answer without reading the report. World 6 already asks a new question on each card (S-292). This gives the 25 World 5 reports the same treatment: four kinds of question (first, last, which one will not come, which one does an action), no kind twice in a row, and text that never says "first" or "last" or opens with the answer. Text and questions: docs/W5-SCOUT-QUESTIONS.md. No new audio: every word already has a clip.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-297: World 5 scout reports ask their own questions. Do only this task.
+
+This is prewritten code: copy studio-code/S-297 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists one FIND and REPLACE block; the FIND appears once. Do not retype, reorder or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/data/scoutReports.ts: use scoutReports.ts.edits.txt.
+Leave alone: every other file, including src/components/ScoutReportCard.tsx, src/lib/scoutReport.ts and the Skyport Docks ('w6-l1') reports. Card pay, the card schedule, the creature pictures, battle orders, Rift Seals, speech checking, voice fits, Spanish supports, save data and every level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 5 scout reports ask their own questions too (Dec 19, S-297): what comes first, what comes last, which one will not come in this wave, or which one does an action named in the report. No two in a row ask the same kind, and the report never says "first" or "last" or opens with the answer. Text source: docs/W5-SCOUT-QUESTIONS.md in jimmaoscott-lang/rift-runners.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-297: World 5 scout reports ask their own questions (studio-code/S-297)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Charger Ridge on Normal: before Wave 3 the scout report reads "To start this wave, the rock beast will charge out..." and asks "What will charge out?" Tap a word of the question: you hear it. Pick hound: the card shows "Answer: beast".
+3. Titan Forge: before Wave 3 the question is "What will not come in this wave?" (right answer: mite).
+4. Sync.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-297 (apply_edits_check); s297.test.mts; w5scout_play.py and w5l5_play.py at both sizes; Skyport Docks w6l1_play.py unchanged.
+
+---
+
 ## W6-L1 Skyport Docks: the three batches (stage 2, Dec 18)
 
 1. **Words:** S-286 (one line of text, left from Test 133), S-287, S-288, S-289. S-288 and S-289 each say "Sync now". Built and synced Dec 18 (Test 135).
