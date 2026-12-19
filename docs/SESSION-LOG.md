@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026 (Sonnet): S-300 from Mr. Scott's playtest
+
+Mr. Scott, playtesting Skyport Docks, could not see the Rift Anchor points at the bottom of the screen. Cause (CanvasBattleEngine.ts, drawLandmarkBadges): the badge sits 44 px under the crystal and the Rift Locks bar covers it; only w5-l4 was special-cased (S-272). Reproduced at 1093 x 614 on d645685 ("ift Anchor 20/20"). One-line fix for w6-l1 tested on a scratch copy: lint and build pass, badge fully visible at 1366 x 768 and 1093 x 614. Prompt S-300 written (studio-code/S-300), kept separate from the Seal prompts (one job per prompt).
+
+---
+
 ## Dec 19, 2026 (Sonnet): Rift Seal prompts S-298 and S-299 written
 
 Mr. Scott approved writing the Seal prompts from the Dec 19 talk. Read the Studio Seal code at d645685 (read only). S-298 (screen only): after a read aloud the screen says "Seal closed" and the score, amber words, personal best and crystals show only after "Show my score"; pay, record and Words to practice unchanged. S-299 (prewritten, studio-code/S-299): the tap path asks every check of the length (3, 3, 4) in reading order; full read at 2 of 3 or 3 of 4 first picks; pay unchanged; a blind guess earns it about 26% and 11% (was 33%). The passages already had these checks, so no new questions or clips. Scratch copy of d645685: lint passes, s299.test.mts 6 of 6. The Lab needs no run (the Seal is paid as a fixed number of word reads).

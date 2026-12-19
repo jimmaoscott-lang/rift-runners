@@ -4,6 +4,36 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-300: Rift Anchor badge above the crystal on Skyport Docks
+
+Status: ready (Dec 19)
+Prewritten code: yes (studio-code/S-300)
+Goes with: Mr. Scott's playtest report, Dec 19 ("you can't see the anchor points at the bottom of the screen"). One line; run it with S-298 and S-299 and sync once after the batch.
+
+Why: on Skyport Docks the Anchor crystal sits near the bottom of the map, so its "Rift Anchor 20/20" badge lands under the Rift Locks bar and the student cannot see how much health the Anchor has. Charger Ridge had the same problem (S-272). On Skyport Docks the badge now goes above the crystal.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-300: show the Rift Anchor badge above the crystal on Skyport Docks. Do only this task.
+
+This is prewritten code: copy studio-code/S-300 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists one FIND and REPLACE block; the FIND appears once. Do not retype, reorder or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
+Leave alone: every other file and every other level. The Anchor, its health, the Rift Locks bar and Charger Ridge must work as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-300: Rift Anchor badge above the crystal on Skyport Docks (studio-code/S-300)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Skyport Docks: "Rift Anchor 20/20" shows in full above the crystal, not under the Locks bar. Check it on the big screen and at Chromebook size (125% zoom).
+3. Charger Ridge still shows its badge above the crystal; Frozen Peaks or any older level still shows it below.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-300 (apply_edits_check); screenshots of Skyport Docks at 1366 x 768 and 1093 x 614; w6l1_play.py unchanged.
+
+---
+
 ## S-298: The Rift Seal result is private until the student asks
 
 Status: ready (Dec 19)
