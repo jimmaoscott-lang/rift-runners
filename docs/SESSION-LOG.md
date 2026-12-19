@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026 (Opus): Hangar Nine questions answered
+
+Mr. Scott: yes to all three (map as sketched, Sonic Cannon on the road with rings of sound, two scout report counts in the level record). Recorded in the brief (section 14), AI-STUDIO.md, STATUS, CHECKLIST and LEVEL-WORKFLOW. The Studio BUILD.md gets the decisions with the stage 2 prompts. Next: he paints map W6-L2-A.
+
+---
+
 ## Dec 19, 2026 (Opus): Skyport Docks closed, W6-L2 Hangar Nine brief (stage 1) with the scout report bonus
 
 Mr. Scott closed Skyport Docks. Saved its golden set (tools/studio-tests/golden_c77e4ae_w6l1.json, Studio c77e4ae, read only). Wrote docs/BRIEF-W6-L2.md. Pool rewritten in docs/word-plan.json at made-up word share 0.15: 64 real words (28 open, 16 flex, 8 y long i, 12 y long e), 12 tap-only runes, 0 flags in check_decodable --plan (669 words) and the planned-level word check; docs/WORD-PLAN.md section edited by hand. Map: 48 sketches scored 0.88 to 1.06; chosen a hangar floor with three open pits and one runway (1.05, about 1,100 legal spots, no bridges). Sonic Cannon, Jet Trooper and Riot Mech at planned numbers. Draft waves (four creature kinds in Waves 2 to 5, Easy list at 0.6). Draft health 0.20 / 0.26 / 0.42 / 0.42: plan A (robot seed 404) wins Expert 8 of 8 with a 95% reader up to 0.42, careless plan B wins Easy only, so Normal was set with the fixed Test Plans. Rule 3 on Hard passes (Sonic Cannon 14 under, limit 15, watch). Ground-hold check passes at full trap power (8 walls lose 10 of 10). Scout report bonus: pay set in Forge words (Ready 0.75, showing 2.25, hidden 3.25, second chance 1.5) and run in the Lab with a scratch patch of sim.ts; it moves no win. Wording changed to "one more chance" and a new message without "challenge", "earned" or "another". Reading text: 48 orders, 6 scout reports, Intel and card text, 0 flags (docs/W6-L2-ORDERS.md, tools/battle-orders/w6l2_orders.py). Art list Level 2 written (map and three sprites). DESIGN.md section 28 added; AI-STUDIO.md decision line updated. Tools: tools/power-plan/step9w6l2/ (README). Not done: no browser play, no audio, no mic; every balance number is on the sketch and is reset at stage 1b. Three questions for Mr. Scott (map as sketched, the Sonic Cannon's look, two new counts for the Sheet).

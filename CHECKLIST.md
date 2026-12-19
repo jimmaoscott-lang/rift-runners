@@ -473,7 +473,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mr. Scott: listen to jorth on the listening page (Changed only), if not done yet
   - [x] W6-L1 stage 8 and 9: Mr. Scott closed Skyport Docks (Dec 19). Golden set saved (tools/studio-tests/golden_c77e4ae_w6l1.json)
   - [x] W6-L2 brief (stage 1, Opus, Dec 19): docs/BRIEF-W6-L2.md. Hangar floor with three open pits and one runway (coverage 1.05), Sonic Cannon (road defender, slow and push), Jet Trooper, Riot Mech, pool rewritten at made-up word share 0.15 (64 words, 12 runes, 0 flags), draft health 0.20 / 0.26 / 0.42 / 0.42, rule 3 and ground-hold pass, 48 orders and 6 scout reports (0 flags), scout report bonus pay set, art list Level 2 written
-  - [ ] Mr. Scott: answer the 3 questions in the W6-L2 brief (section 14) and paint map W6-L2-A (docs/ART-LIST-W6.md), then sync
+  - [x] W6-L2 questions answered (Mr. Scott, Dec 19): yes to all three (map as sketched, Sonic Cannon on the road with rings of sound, two scout report counts in the record)
+  - [ ] Mr. Scott: paint map W6-L2-A (docs/ART-LIST-W6.md), then sync
   - [ ] W6-L2 stage 1b (Claude, Opus): trace the painted map, reset health on it, watch the Sonic Cannon in rule 3 (14 under, limit 15)
   - [ ] Mr. Scott, spare AI Studio time: bank the three W6-L2 sprites (Sonic Cannon, Jet Trooper, Riot Mech)
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards

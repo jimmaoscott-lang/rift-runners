@@ -243,6 +243,8 @@ Plan: [DESIGN.md, "Scout report bonus from W6-L2"](https://github.com/jimmaoscot
 
 ## 14. Questions for Mr. Scott
 
+**Answered Dec 19 (Mr. Scott): yes to all three.** The map stays as sketched; the Sonic Cannon sits on the road and sends out rings of sound; the level record adds the two scout report counts. Only the map painting (item 4) is left.
+
 1. **The map.** My pick: keep it as sketched, a wide hangar floor with three open pits (the hangar mouth and two launch shafts) and one long runway. It is the opposite of Skyport Docks: lots of ground, and the puzzle is where along the runway to stand. The other way: more sky and less floor, closer to Skyport Docks.
 2. **The Sonic Cannon's look.** My pick: it sits on the road like a Gravity Snare and sends out rings of sound you can see; creatures in the ring slide back a short way. The other way: a tower beside the road that fires a cone of sound (new code, and it would no longer be a road defender).
 3. **Two new counts for your Sheet.** May the level record add how many scout cards a student answered with the report hidden, and how many of those were right on the first pick? It is the only way to see a student who hides and guesses. My pick: yes.
