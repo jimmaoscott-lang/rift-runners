@@ -6,7 +6,7 @@ Newest at the top.
 
 ## S-297: World 5 scout reports ask their own questions
 
-Status: ready (Dec 19)
+Status: built, tested (Test 138, Dec 19, Studio d645685)
 Prewritten code: yes (studio-code/S-297)
 Goes with: Mr. Scott's note, Dec 18 ("every report asks What will come first?"). One prompt; sync after it.
 

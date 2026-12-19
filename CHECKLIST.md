@@ -476,7 +476,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Rewrite the report text so the answer is never next to a cue word ("First up is", "first", "last"), and vary where the answer sits in the sentence (W6-L1 in S-292; World 5 in S-297, Dec 19)
   - [x] Each report carries its own question and answer; a level never asks the same type twice in a row (code in S-292, Dec 18; W6-L1 done, DESIGN.md section 27)
   - [x] Retrofit W5-L2 to W5-L5 reports with their own questions (detail kinds for World 5) and rewrite their texts: prewritten and tested Dec 19 (studio-code/S-297, docs/W5-SCOUT-QUESTIONS.md; unit 6 of 6, browser 24 of 24 at both sizes)
-  - [ ] Mr. Scott runs S-297 and syncs; Claude tests it
+  - [x] Mr. Scott runs S-297 and syncs; Claude tests it (Test 138, Dec 19, Studio d645685: passes)
   - [ ] Check the battle orders the same way: can any be answered from one word's place without reading the sentence?
   - [x] Run every new question, answer and wrong choice through the reading check (0 flags), prewrite the code and data, and apply it to W5-L2 to W5-L5 and the W6-L1 draft (six sequence reports there) (W6-L1 Dec 18; World 5 Dec 19: 0 flags, no new clips)
 - [ ] Idea parked (Mr. Scott, Dec 17): a point-target aiming weapon. Claude's note: for the Plasma Cannon, a tap-to-aim override on top of automatic fire keeps the Lab results valid (assume about half the shots land on a better point). Revisit when a later weapon fits, then write the Lab rule first and the prompt after.

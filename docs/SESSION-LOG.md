@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026 (Sonnet): Test 138, S-297 passes
+
+Studio d645685, read only. Lint and build pass. scoutReports.ts equals the S-297 edit file (apply_edits_check 1 of 1); only it, BUILD.md and SESSION-LOG.md changed. s297.test.mts 6 of 6; w5scout_play.py 24 of 24, w5l5_play.py 28 of 28 and w6l1_play.py 29 of 29, both sizes. Not tested: audio, mic, speech worker, Chromebook. No rank 1 or 2 problem open. No new prompts: the Rift Seal prompts wait for Mr. Scott's go-ahead, and the W6-L2 brief is an Opus session after he closes Skyport Docks.
+
+---
+
 ## Dec 19, 2026: Rift Seal talk with Mr. Scott (talk only, no prompt)
 
 Same chat as the scout report bonus. Mr. Scott asked how the Seal can show fluency when reading aloud is never required, and whether a tap fluency number could be trusted. Answer: no tap fluency score; the rule stays; the Seal is fluency practice and a teacher-started Rift Scan is the test. He says students tap mostly to avoid reading aloud near others, and most play will be at home or in spare time. Plan in DESIGN.md ("Rift Seal: practice, privacy and the tap path"): private result first, then a stronger tap check; the read again list is held back. He confirmed S-297 is run and synced (Studio d645685) and will start a Sonnet session to test it. Nothing built, no Lab run.

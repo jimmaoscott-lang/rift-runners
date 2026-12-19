@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 138: S-297 passes (Studio d645685, December 19)
+
+Mr. Scott ran S-297 and synced. The Studio is d645685, one commit after 43f93f1. Lint and build pass. Only three files changed: src/data/scoutReports.ts, BUILD.md (the one decision line, copied exactly) and docs/SESSION-LOG.md (the S-297 entry).
+
+- **Code match:** the Studio's scoutReports.ts equals the prewritten code exactly (`apply_edits_check.py`, 1 of 1 OK, edit applied to 43f93f1).
+- **Unit:** `s297.test.mts` 6 of 6 on the Studio (25 reports each with their own question and Spanish line; wave lists follow the built waves; answers right for their question; no "first" or "last" cue and never opens with the answer; no kind twice in a row and three different kinds on the cards a student sees; World 6 unchanged).
+- **Browser:** `w5scout_play.py` 24 of 24 at 1366 x 768 and 24 of 24 at 1093 x 614 (the Wave 3 card on Lava Steps, Obsidian Hall, Charger Ridge and Titan Forge: new text, its own question with every word a button, the right three choices, "Answer: ..." after a wrong pick on Normal, console clean). Titan Forge `w5l5_play.py` 28 of 28 and Skyport Docks `w6l1_play.py` 29 of 29, both sizes, so older levels and the World 6 reports are unchanged.
+- **Mr. Scott's Done when list:** item 1 (lint and build) checked here. Items 2 and 3 (Charger Ridge Wave 3 asks "What will charge out?" and picking hound shows "Answer: beast"; Titan Forge Wave 3 asks "What will not come in this wave?" with right answer mite) are covered by the browser script's text, question, choices and answer checks. Item 4 (sync) is done.
+- **Not tested:** audio by ear, the real mic, the speech worker (the proxy here blocks it), a Chromebook, and how the new questions feel to a student in a real battle. No new clips were needed; the reading check from the prewrite stands (0 flags, 56 words, all with clips).
+- **How sure:** sure about the code match and the card behavior. Not sure how students will find the new question kinds.
+
+**Problems:**
+1. None ranked 1 or 2. No rank 1 or 2 problem is open on any level.
+2. Watch (carried): jorth by ear (Mr. Scott), the edge rifts, the Drone Bay missing from the best plan, Golem rule 3 at 11.5 under, Swarm Rockets feel, how the drones feel.
+
+---
+
 ## Test 137: S-295 and S-296 synced (Studio 43f93f1, December 18)
 
 Mr. Scott ran S-295 and S-296 and synced. The Studio is 43f93f1 (two commits after e88f2d6: 252fc6f jorth, 43f93f1 Swarm Rockets). Lint and build pass. He also played Skyport Docks on Expert and beat it; he will playtest more later.
