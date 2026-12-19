@@ -1,0 +1,4 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.34,"acc":0.95,"wins":"6/8","anchorAvg":11,"wavesAvg":6.9,"leaksPerRun":{"riotmech":1.9,"jettrooper":0.8,"emberhound":0.3},"dmg":{"plasma":43,"rocket":18,"flame":13,"flak":6,"frost":6,"cryo":5,"tesla":5,"sonic":1,"meteor":1,"golem":1,"ember":0}}
+{"diff":"expert","h":0.38,"acc":0.95,"wins":"4/8","anchorAvg":6,"wavesAvg":6,"leaksPerRun":{"jettrooper":2.1,"riotmech":1.8,"hoverbot":1.1,"emberhound":0.3},"dmg":{"plasma":45,"rocket":19,"flame":12,"flak":7,"cryo":5,"frost":4,"tesla":4,"sonic":1,"meteor":1,"ember":1,"golem":1}}
+{"diff":"expert","h":0.42,"acc":0.95,"wins":"1/8","anchorAvg":0.9,"wavesAvg":5.4,"leaksPerRun":{"emberhound":3.4,"jettrooper":2.6,"hoverbot":1.4,"riotmech":1,"fireelemental":0.9,"skyglider":0.4},"dmg":{"plasma":45,"rocket":20,"flame":11,"flak":7,"cryo":5,"frost":4,"tesla":4,"sonic":2,"ember":1,"meteor":1,"golem":1}}

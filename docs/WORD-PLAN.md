@@ -414,19 +414,20 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 
 ### W6-L2 Hangar Nine
 
-- **Map:** Stand-in: Crucible Bastion (w2-l4)
+- **Map:** Hangar Nine (own map, brief Dec 19)
 - **Locks:** open syllable V/CV (ro-bot), flex VC/V (cam-el), y says long i (fly), y says long e (happy)
-- **Rune share 0.28.** At least 49 reads: needs 50 real words and 20 runes. Pool: 60 real words, 22 runes.
-- Open syllables (ro-bot) and flexing to a closed first syllable when the long sound is not a word (cam-el). y as a vowel: long i (my, fly) and long e at the end of a longer word (happy).
+- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 64 real words, 12 runes (all tap only).
+- Open syllables (ro-bot): the first part ends in a vowel, so try the long sound. If that is not a word you know, close the part and try the short sound (cab-in). y as a vowel: long i at the end of a short word (fly), long e at the end of a longer word (happy). Rune share 0.15; runes are tap only (noSpeak).
+- Pool rewritten Dec 19 in the level brief (docs/BRIEF-W6-L2.md, section 10); this section was edited by hand to match `docs/word-plan.json`.
 
 | Pattern | Real words |
 |---|---|
-| open syllable V/CV (ro-bot) | mu-sic*, hu-man*, o-pen, fi-nal*, lo-cal*, ba-sic*, ro-bot*, ti-ger*, pi-lot*, he-ro*, ze-ro*, i-tem, fo-cus, cri-sis*, cli-mate*, stu-dent*, se-cret*, pro-tect*, pro-gram*, bro-ken, cra-zy, ti-ny, na-vy, du-ty |
-| flex VC/V (cam-el) | nev-er, sec-ond*, lev-el, sev-en, riv-er, vis-it*, mod-el*, mod-ern*, trav-el, sol-id*, fin-ish, lim-it*, plan-et*, nov-el*, pan-el*, cab-in*, com-et*, met-al*, luck-y, cit-y, stud-y |
+| open syllable V/CV (ro-bot) | mu-sic*, hu-man*, o-pen, fi-nal*, lo-cal*, ba-sic*, ro-bot*, ti-ger*, pi-lot*, he-ro*, ze-ro*, fo-cus, stu-dent*, se-cret*, pro-tect*, de-fend*, be-gin, bro-ken, bo-nus*, mo-ment*, si-lent*, ra-dar*, gli-der, pro-gram*, ti-ny, na-vy, du-ty, cra-zy |
+| flex VC/V (cam-el) | nev-er, sec-ond*, lev-el, sev-en, riv-er, vis-it*, mod-el*, trav-el, sol-id*, fin-ish, lim-it*, plan-et*, cab-in*, com-et*, met-al*, son-ic* |
 | y says long i (fly) | try, fly, dry, sky, cry, shy, spy, why |
-| y says long e (happy) | hap-py, par-ty, ar-my, plen-ty, twen-ty, hea-vy [ea_short], dir-ty |
+| y says long e (happy) | hap-py, par-ty, ar-my, plen-ty, twen-ty, hea-vy [ea_short], dir-ty, sun-ny, six-ty, fun-ny, win-dy, fif-ty |
 
-Runes: open syllable V/CV (ro-bot): pru-feg, su-flub, sla-promp, gla-chab, nu-blat, pa-spand, vi-dramp, ma-grup, ru-stup, si-sog, tra-shon, la-blid, re-drog, to-jeg, be-glap, gla-slun, pu-clod, bi-spamp, li-chib, pli-rimp, smo-jod, po-plit
+Runes (tap only): pru-feg, gla-chab, smo-jod, pli-rimp, li-chib, vi-dramp, zu-mep, fro-dib, gly, sny, bly, smy
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 

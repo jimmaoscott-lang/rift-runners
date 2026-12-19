@@ -1,0 +1,4 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.34,"acc":0.95,"wins":"8/8","anchorAvg":20,"wavesAvg":7.1,"leaksPerRun":{},"dmg":{"rocket":45,"plasma":38,"harpoon":13,"golem":2,"gravity":1,"meteor":1,"foam":0,"fog":0}}
+{"diff":"expert","h":0.38,"acc":0.95,"wins":"8/8","anchorAvg":19,"wavesAvg":7.1,"leaksPerRun":{"riotmech":0.3},"dmg":{"rocket":45,"plasma":38,"harpoon":12,"golem":2,"gravity":1,"meteor":1,"foam":0,"fog":0}}
+{"diff":"expert","h":0.42,"acc":0.95,"wins":"8/8","anchorAvg":18,"wavesAvg":7.1,"leaksPerRun":{"riotmech":0.5},"dmg":{"rocket":44,"plasma":39,"harpoon":12,"golem":2,"gravity":2,"meteor":1,"foam":0,"fog":0}}

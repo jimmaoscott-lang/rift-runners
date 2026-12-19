@@ -1,0 +1,3 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.36,"acc":0.8,"wins":"0/8","anchorAvg":0,"wavesAvg":1.1,"leaksPerRun":{"emberhound":6.5,"fireelemental":4,"jettrooper":1.1},"dmg":{"archer":75,"flame":16,"ember":9}}
+{"diff":"hard","h":0.42,"acc":0.8,"wins":"0/8","anchorAvg":0,"wavesAvg":1,"leaksPerRun":{"emberhound":8.4,"fireelemental":3.8,"jettrooper":1},"dmg":{"archer":75,"flame":17,"ember":8}}

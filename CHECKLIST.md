@@ -30,7 +30,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 - [x] Difficulty button fix (Test 84 problem 1, rank 2): written Dec 11 as S-172 (prewritten, studio-code/S-172, 14 of 14 browser checks) and S-173 (looks)
 - [x] Mr. Scott runs S-172 and S-173 (after S-171), syncs; Claude tests them (Test 86, Studio ff8e643, Dec 11)
 - [x] Expert lock, per level: written with the button fix in S-172 and S-173 (Dec 11)
-- [ ] Scout report bonus (Mr. Scott, Dec 19): hide the report for bonus crystals, from W6-L2 forward. Claude writes it into the W6-L2 brief with the Lab run for its pay. Plan: docs/DESIGN.md, "Scout report bonus from W6-L2"
+- [x] Scout report bonus (Mr. Scott, Dec 19): hide the report for bonus crystals, from W6-L2 forward. Written into the W6-L2 brief with the Lab run for its pay (Dec 19, docs/BRIEF-W6-L2.md section 11; built at W6-L2 stage 2). Plan: docs/DESIGN.md, "Scout report bonus from W6-L2"
 - [x] Rift Seal (talk with Mr. Scott, Dec 19): private result after an aloud read (S-298) and the stronger tap check (S-299), built and tested (Test 139, Studio c77e4ae). No tap fluency score. Plan: docs/DESIGN.md, "Rift Seal: practice, privacy and the tap path".
   - [ ] Mr. Scott tests a headset mic with a low voice when he can, and reports whether the 3 or 4 question tap read feels too long
 - [ ] Skins for towers and the Rift Anchor (his son's idea). Looks only. Plan, in order:
@@ -470,8 +470,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W6-L1 stage 6 (Claude, Dec 18, Test 136): passes; watch the edge rifts, Drone Bay use, Golem rule 3
   - [x] Rocket Launcher: Swarm Rockets sent one rocket (Mr. Scott, Dec 18); fix prewritten and tested: S-296
   - [x] Mr. Scott ran S-295 and S-296 and synced (Studio 43f93f1); Claude tested them (Test 137, Dec 18) and rebuilt the listening page (jorth under Changed only)
-  - [ ] Mr. Scott: listen to jorth on the listening page; play Skyport Docks on Normal and Expert (he beat Expert once on Dec 18 and will playtest more) and report only problems
-  - [ ] W6-L1 stage 8: Mr. Scott plays Skyport Docks on Normal and Expert, 10 words on the mic, and reports only problems
+  - [ ] Mr. Scott: listen to jorth on the listening page (Changed only), if not done yet
+  - [x] W6-L1 stage 8 and 9: Mr. Scott closed Skyport Docks (Dec 19). Golden set saved (tools/studio-tests/golden_c77e4ae_w6l1.json)
+  - [x] W6-L2 brief (stage 1, Opus, Dec 19): docs/BRIEF-W6-L2.md. Hangar floor with three open pits and one runway (coverage 1.05), Sonic Cannon (road defender, slow and push), Jet Trooper, Riot Mech, pool rewritten at made-up word share 0.15 (64 words, 12 runes, 0 flags), draft health 0.20 / 0.26 / 0.42 / 0.42, rule 3 and ground-hold pass, 48 orders and 6 scout reports (0 flags), scout report bonus pay set, art list Level 2 written
+  - [ ] Mr. Scott: answer the 3 questions in the W6-L2 brief (section 14) and paint map W6-L2-A (docs/ART-LIST-W6.md), then sync
+  - [ ] W6-L2 stage 1b (Claude, Opus): trace the painted map, reset health on it, watch the Sonic Cannon in rule 3 (14 under, limit 15)
+  - [ ] Mr. Scott, spare AI Studio time: bank the three W6-L2 sprites (Sonic Cannon, Jet Trooper, Riot Mech)
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list
 - [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):

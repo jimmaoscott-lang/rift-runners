@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 18, 2026 (W6-L1 stage 2, Words batch).
+Updated December 19, 2026 (Skyport Docks closed; W6-L2 stage 1).
 
 | Level | Where it is |
 |---|---|
@@ -101,7 +101,8 @@ Updated December 18, 2026 (W6-L1 stage 2, Words batch).
 | W5-L3 Obsidian Hall | **Closed Dec 17.** Built and checked (Tests 118 and 121). Health 0.12, 0.22, 0.25, 0.27. Golden set saved on Studio 409fc2f |
 | W5-L4 Charger Ridge | **Closed Dec 18** (Test 133, Studio fe5bebc). Trap retune S-284 in; Expert 0.14; Mr. Scott's play found nothing wrong. Golden set saved. Listening check still in his batch |
 | W5-L5 Titan Forge (boss) | **Closed Dec 18** (Test 133, Studio fe5bebc). Expert 0.20; boss video in (S-283); Mr. Scott: "Titan is great". Golden set saved. World 5 complete. Listening check still in his batch |
-| W6-L1 Skyport Docks | **Stage 1 done Dec 17** (docs/BRIEF-W6-L1.md: sky docks map sketch, Drone Bay, syllable tiles designed). Questions answered Dec 18 (visible drones, open sky kept). **Stage 1b done Dec 18** (section 1b: traced, 131 tower spots, health 0.12 / 0.20 / 0.24 / 0.22; sprites banked). **Stage 2 Words batch done Dec 18** (S-287 to S-289 ready: syllable tiles, words, 316 clips; health unchanged, full trap power, new plan A). Next: Mr. Scott runs S-286 to S-289; then Claude (Sonnet) prewrites the World batch |
+| W6-L1 Skyport Docks | **Closed Dec 19** (Mr. Scott; Test 139, Studio c77e4ae). Health 0.12 / 0.20 / 0.24 / 0.22; full trap power; he beat Expert. Golden set saved (tools/studio-tests/golden_c77e4ae_w6l1.json) |
+| W6-L2 Hangar Nine | **Stage 1 done Dec 19** (docs/BRIEF-W6-L2.md: hangar floor map sketch with three open pits, Sonic Cannon, Jet Trooper, Riot Mech, open syllables, flex and y, draft health 0.20 / 0.26 / 0.42 / 0.42, the scout report bonus with its pay). Next: Mr. Scott answers 3 questions and paints map W6-L2-A; then Claude traces it (stage 1b) |
 
 ## Proposed order from here
 

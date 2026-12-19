@@ -1,0 +1,489 @@
+{
+ "waves": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "emberhound",
+     "count": 11,
+     "gap": 0.45,
+     "path": "both"
+    },
+    {
+     "type": "fireelemental",
+     "count": 4,
+     "gap": 1.2,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 1,
+     "gap": 0.6,
+     "delay": 10.4,
+     "path": 0
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "skyglider",
+     "count": 5,
+     "gap": 0.5,
+     "path": "both"
+    },
+    {
+     "type": "hoverbot",
+     "count": 3,
+     "gap": 1.1,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 6,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "riotmech",
+     "count": 1,
+     "gap": 1.6,
+     "delay": 12.6,
+     "path": 1
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "riotmech",
+     "count": 2,
+     "gap": 1.6,
+     "path": "both"
+    },
+    {
+     "type": "jettrooper",
+     "count": 6,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "emberhound",
+     "count": 9,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "fireelemental",
+     "count": 3,
+     "gap": 1.2,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "jettrooper",
+     "count": 9,
+     "gap": 0.6,
+     "path": "both"
+    },
+    {
+     "type": "hoverbot",
+     "count": 4,
+     "gap": 1.1,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "riotmech",
+     "count": 3,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "skyglider",
+     "count": 6,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "fireelemental",
+     "count": 4,
+     "gap": 1.2,
+     "path": "both"
+    },
+    {
+     "type": "riotmech",
+     "count": 4,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 11,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "emberhound",
+     "count": 11,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "hoverbot",
+     "count": 5,
+     "gap": 1.1,
+     "path": "both"
+    },
+    {
+     "type": "jettrooper",
+     "count": 12,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "riotmech",
+     "count": 5,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "skyglider",
+     "count": 9,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "emberhound",
+     "count": 11,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "riotmech",
+     "count": 6,
+     "gap": 1.6,
+     "path": "both"
+    },
+    {
+     "type": "skyglider",
+     "count": 11,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "fireelemental",
+     "count": 6,
+     "gap": 1.2,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "jettrooper",
+     "count": 14,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "hoverbot",
+     "count": 6,
+     "gap": 1.1,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "emberhound",
+     "count": 13,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  }
+ ],
+ "start": 700,
+ "wavesEasy": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "emberhound",
+     "count": 6,
+     "gap": 0.45,
+     "path": "both"
+    },
+    {
+     "type": "fireelemental",
+     "count": 3,
+     "gap": 1.2,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 1,
+     "gap": 0.6,
+     "delay": 10.4,
+     "path": 0
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "skyglider",
+     "count": 3,
+     "gap": 0.5,
+     "path": "both"
+    },
+    {
+     "type": "hoverbot",
+     "count": 2,
+     "gap": 1.1,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "riotmech",
+     "count": 1,
+     "gap": 1.6,
+     "delay": 12.6,
+     "path": 1
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "riotmech",
+     "count": 1,
+     "gap": 1.6,
+     "path": "both"
+    },
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "emberhound",
+     "count": 5,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "fireelemental",
+     "count": 2,
+     "gap": 1.2,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "jettrooper",
+     "count": 5,
+     "gap": 0.6,
+     "path": "both"
+    },
+    {
+     "type": "hoverbot",
+     "count": 3,
+     "gap": 1.1,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "riotmech",
+     "count": 2,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "skyglider",
+     "count": 4,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "fireelemental",
+     "count": 3,
+     "gap": 1.2,
+     "path": "both"
+    },
+    {
+     "type": "riotmech",
+     "count": 3,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 6,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "emberhound",
+     "count": 6,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "hoverbot",
+     "count": 3,
+     "gap": 1.1,
+     "path": "both"
+    },
+    {
+     "type": "jettrooper",
+     "count": 7,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "riotmech",
+     "count": 3,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "skyglider",
+     "count": 5,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "emberhound",
+     "count": 6,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "riotmech",
+     "count": 4,
+     "gap": 1.6,
+     "path": "both"
+    },
+    {
+     "type": "skyglider",
+     "count": 6,
+     "gap": 0.5,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "fireelemental",
+     "count": 4,
+     "gap": 1.2,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "jettrooper",
+     "count": 8,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "hoverbot",
+     "count": 4,
+     "gap": 1.1,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "emberhound",
+     "count": 8,
+     "gap": 0.45,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  }
+ ],
+ "balance": {
+  "easy": 0.2,
+  "normal": 0.26,
+  "hard": 0.42,
+  "expert": 0.42
+ }
+}

@@ -1,0 +1,5 @@
+{"diff":"expert","h":0.46,"acc":0.95,"mode":"speak","rule":"today","wins":"7/8","anchorAvg":17.5,"extras":362,"reading":2569}
+{"diff":"expert","h":0.46,"acc":0.95,"mode":"speak","rule":"never hides","wins":"7/8","anchorAvg":17.5,"extras":361,"reading":2567}
+{"diff":"expert","h":0.46,"acc":0.95,"mode":"speak","rule":"hides, memory 0","wins":"7/8","anchorAvg":12.6,"extras":296,"reading":2502}
+{"diff":"expert","h":0.46,"acc":0.95,"mode":"speak","rule":"hides, memory 0.5","wins":"8/8","anchorAvg":19,"extras":389,"reading":2595}
+{"diff":"expert","h":0.46,"acc":0.95,"mode":"speak","rule":"hides, memory 1","wins":"7/8","anchorAvg":17.5,"extras":453,"reading":2660}

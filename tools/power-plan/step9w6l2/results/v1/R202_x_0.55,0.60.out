@@ -1,0 +1,3 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.55,"acc":0.95,"wins":"0/8","anchorAvg":0,"wavesAvg":3.9,"leaksPerRun":{"jettrooper":4,"emberhound":3.6,"fireelemental":1.6,"hoverbot":0.8,"riotmech":0.4,"skyglider":0.1},"dmg":{"rocket":31,"prism":29,"plasma":27,"frost":5,"gravity":2,"fog":2,"sonic":2,"tesla":1,"meteor":1,"foam":0}}
+{"diff":"expert","h":0.6,"acc":0.95,"wins":"0/8","anchorAvg":0,"wavesAvg":2.6,"leaksPerRun":{"jettrooper":4.8,"emberhound":3.9,"fireelemental":2.1,"hoverbot":0.3},"dmg":{"rocket":32,"prism":32,"plasma":23,"frost":4,"gravity":3,"fog":2,"sonic":2,"tesla":1,"meteor":1,"foam":0}}

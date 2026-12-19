@@ -12,6 +12,8 @@ The how-to and the banking rules are the same as World 5: read the first section
 4. Sync after the sitting. All four W6-L1 pieces together are under 0.7 MB and 4 files.
 5. Tick the box here (or tell Claude which are done). Banked art changes nothing for students until the World prompts wire it in.
 
+**Order for W6-L2 (map first):** the map (W6-L2-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W6-L2-B to D) can be banked any time before the World sitting.
+
 **Order for W6-L1 (map first):** the map (W6-L1-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites can be banked any time before the World sitting.
 
 ## Banking rules (paste this once at the start of each art sitting)
@@ -118,3 +120,77 @@ Make a game sprite of a Hover Bot creature for a teen fantasy tower defense game
 - Drones: two small drone shapes fly from the bay to each target and back (a dot with a short trail is enough), a blue zap spark on a hit.
 - Hover Bot shell: a faint blue ring that flickers when a hit is halved (off in calm motion), the same idea as the Obsidian Knight's shimmer.
 - Open sky: a "No tower can stand in open sky" message when a student taps it, and "No traps on a bridge" on a bridge (the Cinder Gate message).
+
+---
+
+## Level 2: Hangar Nine
+
+Reading lesson: open syllables (ro-bot), flexing to a closed first part (cab-in), and y as a vowel (fly, happy). The map: the skyport's biggest hangar, a wide steel and plank floor with three open pits. Two roads come in through the west and east hangar doors, meet at the head of a runway, and one road runs down the runway and around two bends to the Rift Anchor, a radar post. Almost all of the map is floor a tower can stand on; no tower can stand in the three pits. New tower: Sonic Cannon. New creatures: Jet Trooper and Riot Mech. Brief: [docs/BRIEF-W6-L2.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L2.md) (sections 1, 3, 4 and 12).
+
+### [ ] W6-L2-A. Map: Hangar Nine
+
+- **Where used:** the battlefield of W6-L2. Claude traces the two roads, the open pits and the tower ground on it (stage 1b), so the road and pit shapes must follow the layout below and the sketch [docs/W6-L2-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L2-map-sketch.png) (grey = floor, blue = open sky).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The floor:** the whole picture is hangar floor, except the three pits.
+  - **The hangar mouth (open sky):** from 0.39 to 0.61 wide, from the top edge down to 0.38 high.
+  - **West launch shaft (open sky):** from 0.06 to 0.25 wide, from 0.23 to 0.58 high.
+  - **East launch shaft (open sky):** from 0.75 to 0.94 wide, from 0.31 to 0.58 high.
+  - **Rift A** in the west hangar door at (0.03, 0.14). **Rift B** in the east hangar door at (0.97, 0.22).
+  - **Road A:** from rift A east to (0.32, 0.14), south to (0.32, 0.48), east to the join at (0.50, 0.48).
+  - **Road B:** from rift B west to (0.68, 0.22), south to (0.68, 0.48), west to the join at (0.50, 0.48).
+  - **The one road (the runway):** from the join straight south to (0.50, 0.74), east to (0.70, 0.74), south to (0.70, 0.90), west to the Anchor at (0.52, 0.90).
+  - **The Rift Anchor** at (0.52, 0.90): a radar post, a short steel and brass tower with a slowly turning radar dish on top and one amber lamp.
+- **Must show:** a hangar floor of steel deck plates and planks with crates, tool racks, fuel drums and rope coils near the walls and pit edges; painted runway marks along the straight road south of the join; clouds far below in the three pits. Keep the floor open for towers (no painted pads, no large objects in the middle of the floor, no parked airships).
+- **Keep clear of:** road, rift or Anchor in the bottom-left corner (28% wide by 18% high; the Rift Locks bar sits there). That corner is plain floor in this layout.
+- **Spec:** `src/assets/images/map_w6_l2_hangar_nine_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** two rifts in the two doors, both roads meeting at the head of the runway, one straight runway, two bends, the radar post at the end; three pits that clearly read as a drop; no road crosses a pit; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Hangar Nine in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg) and the same sky city as the Skyport Docks map (src/assets/images/map_w6_l1_skyport_docks_*.jpg), but this is the inside floor of the skyport's biggest hangar, seen from above: a wide floor of worn steel deck plates and weathered wooden planks that fills the whole picture. Positions are fractions of the picture's width and height, from the top left. Three open pits in the floor with rough, broken edges, each showing soft layered clouds far below, clearly a drop: the hangar mouth from 0.39 to 0.61 of the width and from the top edge down to 0.38 of the height; a west launch shaft from 0.06 to 0.25 of the width and from 0.23 to 0.58 of the height; an east launch shaft from 0.75 to 0.94 of the width and from 0.31 to 0.58 of the height. Everything else is floor. A purple swirling rift in a hangar door on the west edge at (0.03, 0.14) and a second purple swirling rift in a hangar door on the east edge at (0.97, 0.22). The road is a plank walkway a little lighter than the floor, the same width as Saltglass Shore's road. Road A starts in the west rift, runs east to (0.32, 0.14), south to (0.32, 0.48), then east to (0.50, 0.48). Road B starts in the east rift, runs west to (0.68, 0.22), south to (0.68, 0.48), then west to (0.50, 0.48). From (0.50, 0.48) one road, the runway, runs straight south to (0.50, 0.74) with faded painted runway marks along it, then east to (0.70, 0.74), south to (0.70, 0.90), and west to (0.52, 0.90). No road crosses a pit. At (0.52, 0.90) stands a radar post: a short steel and brass tower with a radar dish on top and one amber lamp. On the floor: crates, tool racks, fuel drums and rope coils near the walls and the pit edges, with open floor everywhere else and no tower pads. Keep the bottom-left corner (28% of the width, 18% of the height) free of road, rift and tower. No text, no creatures, no towers, no airships.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with a sky city hangar floor instead of a beach. A detailed hand-inked illustration with real texture everywhere: weathered wood planks with grain and nail heads, worn steel deck plates with rivets, iron frames, rope coils, crates and tool racks on the floor, and soft layered clouds far below in the open pits. Natural, slightly muted colors. Every pit edge is irregular (broken plank ends, jutting beams), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. No buildings except the ones named. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w6_l2_hangar_nine_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W6-L2-B. Sonic Cannon (tower sprite)
+
+- **Where used:** the new road defender (code id `sonic`, cost 160). Tower bar, Loadout, Level Report, Intel and the map. It sits on the road like the Gravity Snare, and the World prompt draws rings of sound spreading from it.
+- **Must show:** a low, wide device that could sit on a road: a round iron and brass base plate with one purple rift gem, and on it a wide brass horn like a big speaker cone pointing up and a little forward, with three thin rings of pale blue sound leaving the horn. Brass, steel and pale blue.
+- **Different from:** the Gravity Snare (a dark ring with a purple pull), the Ember Cannon and Plasma Cannon (gun barrels), the Drone Bay (a launch deck): this one is a horn; it has no barrel and fires nothing solid.
+- **Spec:** `src/assets/images/sprite_sonic_cannon_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Seen from the front and a little above. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a low brass horn with blue rings; not a gun; closed dark outline; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of a Sonic Cannon defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A low, wide device that sits on a road: a round iron and brass base plate with one small purple gem, and on it a wide brass horn like a large speaker cone, pointing up and a little forward. Three thin rings of pale blue sound leave the mouth of the horn. Brass, steel and pale blue. No gun barrel, no coil, no drones. Seen from the front and a little above. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_sonic_cannon_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W6-L2-C. Jet Trooper (creature sprite)
+
+- **Where used:** the new flier (code id `jettrooper`, health 200, fast, metal coat). Called "the jet" in the battle orders.
+- **Must show:** a lean robot soldier flying with a jet pack: dark steel plates with brass edges, a narrow helmet with one purple glowing visor slit, two short jet tubes on its back with small blue flames, body tilted forward in flight, facing right. Arms tucked in, no weapon held out.
+- **Different from:** the Sky Glider (a flat gray glider creature), the Hover Bot (a round barrel machine near the ground), the Storm Hawk (a bird): this one is a robot shaped like a person, flying upright and tilted forward.
+- **Spec:** `src/assets/images/sprite_jet_trooper_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square. Drawn at normal creature size.
+- **Check it:** at 64 pixels you see a steel robot with a jet pack and a purple visor; clearly not the Hover Bot; not cute, not a toy.
+- **Art request:**
+
+```
+Make a game sprite of a Jet Trooper creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A lean robot soldier flying with a jet pack: dark steel armor plates with brass edges, a narrow helmet with one purple glowing visor slit, two short jet tubes on its back with small blue flames. Its body is tilted forward in flight, arms tucked in, facing right, seen from the side and a little above. No held weapon. Menacing, not cute, not a toy. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_jet_trooper_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W6-L2-D. Riot Mech (creature sprite)
+
+- **Where used:** the new heavy ground creature (code id `riotmech`, health 520, slow, drawn 1.2 times a normal creature). Called "the tank" in the battle orders. It has a metal coat and a shell that halves every hit except zaps, beams of light and big blasts.
+- **Must show:** a wide, heavy walking machine on two thick legs: thick dented steel plates with brass rivets, a low head sunk between the shoulders with one purple glowing eye-lens, and a tall curved steel shield plate fixed to its front like a riot shield. A pale blue shimmer around it like a shell of force.
+- **Different from:** the Hover Bot (small, round, floats), the Obsidian Knight (a knight of black stone), the Ash Titan (a giant of rock and ash): this one is a wide steel machine behind a shield plate.
+- **Spec:** `src/assets/images/sprite_riot_mech_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a wide steel walker behind a shield with one purple eye; heavier than the Hover Bot; not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Riot Mech creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A wide, heavy walking machine on two thick legs: thick dented steel plates with brass rivets, a low head sunk between the shoulders with one purple glowing eye-lens, and a tall curved steel shield plate fixed to its front like a riot shield. A pale blue shimmer around the whole body like a shell of force. Seen from the side and a little above, facing right. Menacing and heavy, not cute: no smile, no cartoon eyes. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_riot_mech_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+Rings of pale blue sound that spread from the Sonic Cannon to the edge of its ring, a short slide back up the road when a creature is pushed (no slide with Reduced Motion), and the Riot Mech's shell flicker (the Hover Bot's).

@@ -1,0 +1,4 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"normal","h":0.2,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":8.8,"leaksPerRun":{"jettrooper":8.6,"emberhound":1.1,"skyglider":0.6,"fireelemental":0.3,"riotmech":0.1},"dmg":{"archer":35,"flame":34,"ember":22,"rail":5,"meteor":2,"golem":1}}
+{"diff":"normal","h":0.24,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":7,"leaksPerRun":{"jettrooper":6.8,"emberhound":2.6,"skyglider":1.6,"fireelemental":0.3},"dmg":{"archer":34,"flame":32,"ember":23,"rail":7,"meteor":3,"golem":1}}
+{"diff":"normal","h":0.28,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":5.9,"leaksPerRun":{"jettrooper":5.6,"emberhound":2.4,"skyglider":1.8,"fireelemental":0.9,"riotmech":0.3},"dmg":{"archer":37,"flame":30,"ember":22,"rail":8,"meteor":2,"golem":1}}
