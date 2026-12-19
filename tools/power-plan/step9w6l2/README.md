@@ -11,3 +11,9 @@ Used for `docs/BRIEF-W6-L2.md`. Runs on a scratch copy of the Studio (c77e4ae), 
 - **`scout.mts`**: the scout report bonus run. It needs a scratch-only patch of `src/balance/sim.ts` `runReadingExtras`: the scout branch reads `globalThis.__SCOUT = {ready, show, hide, second, policy: 'show' | 'hide', mem}` (pay in Forge words) in place of the built pay. The patch is not in the Studio; stage 2 writes the real rule.
 - `results/`: `c1`, `c2`, `c2.txt` (robot sweeps), `v1/` (plans, Test Plans `tp2.out` at Normal 0.26), `r3/` and `r3.txt` (rule 3, Hard 0.42, 2 seeds), `gh/` (ground-hold walls and `gh_full.txt`), `scout/` (the bonus run), `robot_x028_101.json`.
 - The golden set for Skyport Docks (`tools/studio-tests/golden_c77e4ae_w6l1.json`) was saved in the same session with the scratch `bot.ts` returning `allEvaluated`.
+
+## Stage 1b (Dec 19, 2026, Opus): the traced map
+- Scratch on Studio a0a78ae (c77e4ae plus the map and the three sprites): copy the Studio (no node_modules, .git, dist), link node_modules, and add the `w6-l2` rows from `tools/placement/w6l2/buildGround_w6l2.ts` to the scratch `src/data/buildGround.ts` (before `BUILD_PADS`). Every tool runs with `MAP=./map_traced.json` (from `tools/placement/w6l2/make_map.py`).
+- `waves_traced.json`: the same waves and health as `waves_draft.json` (Easy 0.20, Normal 0.26, Hard 0.42, Expert 0.42). Nothing changed.
+- `smart/A_traced.json` (plan A on legal ground: 2 of 13 buys moved a hair, both Frost Totems), `smart/B_traced.json` (careless plan B on legal ground, 2 of 11 buys moved, `FIX=1 FIXR=0.3`).
+- `results/traced/`: `A_*.out`, `B_*.out` (plans; `A_x_sweep.out` Expert 0.38 to 0.50, `A_x_fresh.out` seeds 11 to 88), `c1/` (robot sweep), `r3/` and `r3.txt` (rule 3, Hard 0.42, 2 seeds), `tp.out` (Test Plans), `gh/` (walls moved to legal ground with `plan.mts FIX=1`, then `gh_full.txt`).

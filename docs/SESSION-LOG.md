@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 19, 2026 (Opus): W6-L2 Hangar Nine stage 1b, the map traced
+
+Studio a0a78ae (read only): the Hangar Nine map and the Sonic Cannon, Jet Trooper and Riot Mech sprites. The painting follows the sketch (road corners within 0.01, pits within 0.02, the Anchor 0.016 east at the radar post's side); no redo. Traced in tools/placement/w6l2/ (README): roads from brightness profiles across the road's dark edge lines (A 1,960, B 1,897 world px; a guide point on long legs fixed a 244 degree spline kink at road A's first corner, worst turn now 91); the three pits by hand on 2x crops, guided by a sky colour mask that also caught one steel plate (left buildable); the radar post and six crate and barrel stacks cut. 998 legal spots (docs/W6-L2-map-traced.jpg). Lab on a scratch copy of a0a78ae with the w6-l2 ground rows: the Lab refuses each pit with the open sky message. Plan A moved 2 of 13 buys, plan B 2 of 11. Health unchanged 0.20 / 0.26 / 0.42 / 0.42: plan A Expert 8 of 8 (95% reader, fresh seeds too; 0.44 fresh 7 of 8), plan B Easy 8 of 8 and Normal 0 of 8; robot 87 / 82 / 48 / 12 (as on the sketch). Rule 3 Hard 0.42: control 48, no tower more than 7 under; Sonic Cannon 3 under (was 14), watch closed. Ground-hold (walls moved to legal ground): passes, top trap share 33%, plan A top tower 47%. Test Plans: Golem trap and Rail sniper now lose Normal; new alarm "too strong alone: Tesla Spire on Hard (6/8)", kept as a watch (Claude's call, as on W5-L1). Sprites match the art list. Brief section 1b, art list, CHECKLIST, LEVEL-WORKFLOW, STATUS updated. Not done: no browser play, audio or mic (nothing new is built in the game yet). Next: stage 2 (Opus).
+
+---
+
 ## Dec 19, 2026 (Opus): Hangar Nine questions answered
 
 Mr. Scott: yes to all three (map as sketched, Sonic Cannon on the road with rings of sound, two scout report counts in the level record). Recorded in the brief (section 14), AI-STUDIO.md, STATUS, CHECKLIST and LEVEL-WORKFLOW. The Studio BUILD.md gets the decisions with the stage 2 prompts. Next: he paints map W6-L2-A.

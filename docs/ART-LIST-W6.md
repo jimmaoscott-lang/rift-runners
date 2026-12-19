@@ -127,7 +127,7 @@ Make a game sprite of a Hover Bot creature for a teen fantasy tower defense game
 
 Reading lesson: open syllables (ro-bot), flexing to a closed first part (cab-in), and y as a vowel (fly, happy). The map: the skyport's biggest hangar, a wide steel and plank floor with three open pits. Two roads come in through the west and east hangar doors, meet at the head of a runway, and one road runs down the runway and around two bends to the Rift Anchor, a radar post. Almost all of the map is floor a tower can stand on; no tower can stand in the three pits. New tower: Sonic Cannon. New creatures: Jet Trooper and Riot Mech. Brief: [docs/BRIEF-W6-L2.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L2.md) (sections 1, 3, 4 and 12).
 
-### [ ] W6-L2-A. Map: Hangar Nine
+### [x] W6-L2-A. Map: Hangar Nine
 
 - **Where used:** the battlefield of W6-L2. Claude traces the two roads, the open pits and the tower ground on it (stage 1b), so the road and pit shapes must follow the layout below and the sketch [docs/W6-L2-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L2-map-sketch.png) (grey = floor, blue = open sky).
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -152,7 +152,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w6_l2_hangar_nine_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W6-L2-B. Sonic Cannon (tower sprite)
+### [x] W6-L2-B. Sonic Cannon (tower sprite)
 
 - **Where used:** the new road defender (code id `sonic`, cost 160). Tower bar, Loadout, Level Report, Intel and the map. It sits on the road like the Gravity Snare, and the World prompt draws rings of sound spreading from it.
 - **Must show:** a low, wide device that could sit on a road: a round iron and brass base plate with one purple rift gem, and on it a wide brass horn like a big speaker cone pointing up and a little forward, with three thin rings of pale blue sound leaving the horn. Brass, steel and pale blue.
@@ -165,7 +165,7 @@ Save as src/assets/images/map_w6_l2_hangar_nine_<number>.jpg, 1400 x 782 JPG, un
 Make a game sprite of a Sonic Cannon defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A low, wide device that sits on a road: a round iron and brass base plate with one small purple gem, and on it a wide brass horn like a large speaker cone, pointing up and a little forward. Three thin rings of pale blue sound leave the mouth of the horn. Brass, steel and pale blue. No gun barrel, no coil, no drones. Seen from the front and a little above. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_sonic_cannon_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W6-L2-C. Jet Trooper (creature sprite)
+### [x] W6-L2-C. Jet Trooper (creature sprite)
 
 - **Where used:** the new flier (code id `jettrooper`, health 200, fast, metal coat). Called "the jet" in the battle orders.
 - **Must show:** a lean robot soldier flying with a jet pack: dark steel plates with brass edges, a narrow helmet with one purple glowing visor slit, two short jet tubes on its back with small blue flames, body tilted forward in flight, facing right. Arms tucked in, no weapon held out.
@@ -178,7 +178,7 @@ Make a game sprite of a Sonic Cannon defender for a teen fantasy tower defense g
 Make a game sprite of a Jet Trooper creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A lean robot soldier flying with a jet pack: dark steel armor plates with brass edges, a narrow helmet with one purple glowing visor slit, two short jet tubes on its back with small blue flames. Its body is tilted forward in flight, arms tucked in, facing right, seen from the side and a little above. No held weapon. Menacing, not cute, not a toy. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_jet_trooper_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W6-L2-D. Riot Mech (creature sprite)
+### [x] W6-L2-D. Riot Mech (creature sprite)
 
 - **Where used:** the new heavy ground creature (code id `riotmech`, health 520, slow, drawn 1.2 times a normal creature). Called "the tank" in the battle orders. It has a metal coat and a shell that halves every hit except zaps, beams of light and big blasts.
 - **Must show:** a wide, heavy walking machine on two thick legs: thick dented steel plates with brass rivets, a low head sunk between the shoulders with one purple glowing eye-lens, and a tall curved steel shield plate fixed to its front like a riot shield. A pale blue shimmer around it like a shell of force.

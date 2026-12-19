@@ -1,0 +1,6 @@
+frost {"levelId":"w6-l2","diff":"hard","h":0.42,"seeds":2,"win":44,"rnd":5,"best":[100,98],"winBySeed":[45,42]}
+none {"levelId":"w6-l2","diff":"hard","h":0.42,"seeds":2,"win":48,"rnd":5,"best":[100,100],"winBySeed":[47,48]}
+plasma {"levelId":"w6-l2","diff":"hard","h":0.42,"seeds":2,"win":41,"rnd":5,"best":[100,92],"winBySeed":[38,45]}
+rocket {"levelId":"w6-l2","diff":"hard","h":0.42,"seeds":2,"win":45,"rnd":6,"best":[100,89],"winBySeed":[51,39]}
+sonic {"levelId":"w6-l2","diff":"hard","h":0.42,"seeds":2,"win":45,"rnd":5,"best":[70,62],"winBySeed":[45,44]}
+tesla {"levelId":"w6-l2","diff":"hard","h":0.42,"seeds":2,"win":46,"rnd":6,"best":[100,96],"winBySeed":[47,45]}

@@ -7,10 +7,10 @@ Written December 19, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 | Part | State |
 |---|---|
 | Words, runes | Pool in `docs/word-plan.json` (W6-L2) rewritten at made-up word share 0.15: 64 real words (28 open, 16 flex, 8 y says long i, 12 y says long e), 12 runes (all tap only), 4 Spanish swap sets, 0 flags in both checkers. Locks: open syllable, flex, y long i, y long e. |
-| Map | Sketched (section 1). Mr. Scott paints it next (stage 1b). |
+| Map | Painted and synced (Studio a0a78ae), follows the sketch, traced Dec 19 (section 1b): 998 legal spots. |
 | Tower and creatures | Sonic Cannon, Jet Trooper and Riot Mech at their planned numbers (sections 3 and 4). |
-| Waves and balance | Draft waves; draft health Easy 0.20, Normal 0.26, Hard 0.42, Expert 0.42 on the sketch. Reset on the traced map at stage 1b. |
-| Checks | Rule 3 passes on Hard. Ground-hold check passes at full trap power. |
+| Waves and balance | Draft waves; health Easy 0.20, Normal 0.26, Hard 0.42, Expert 0.42, checked on the traced map at stage 1b (no change). |
+| Checks | On the traced map: rule 3 passes on Hard (Sonic Cannon now 3 under, was 14). Ground-hold check passes at full trap power. Watch: Tesla alone wins Hard 6 of 8 (section 1b). |
 | Reading text | 48 orders, 6 scout reports, bonus text, Intel and tower card text: 0 flags. 8 new clip words outside the pool. |
 | Scout report bonus | Designed and paid (section 11); the Lab run shows it moves no win. Built at stage 2. |
 
@@ -27,6 +27,51 @@ Hangar Nine is the skyport's biggest hangar, a wide steel and plank floor. Rift 
 - **One strong area:** east of the runway's foot, around (0.59, 0.73), where a tower reaches the runway and both bends.
 - **This level's map idea:** Skyport Docks was almost all sky. Hangar Nine is almost all floor, with one runway every creature must walk. A Sonic Cannon on the runway pushes creatures back up it, so the towers beside it get a second turn.
 - Tries: 48 sketches (`m1.json`): where the roads turn, where they join, one or two bends after the runway, pits in the mouth, the bends or both, the east door level or lower. All scored 0.88 to 1.06; the pits barely change the score because the best ground is by the runway. The chosen one has all three pits (so the hangar reads as part of a sky city), a join at 0.48 and two bends.
+
+## 1b. Stage 1b: the traced map (Dec 19, Claude, Opus)
+
+**The painting follows the sketch.** Mr. Scott synced it with the three sprites on Studio a0a78ae. Every road corner sits within 0.01 of the sketch (road A turns at x 0.319, y 0.141 and 0.482; road B at x 0.681, y 0.219 and 0.482; the runway at x 0.500 down to y 0.742; the loop at x 0.700 and y 0.902). The road ends at the radar post's east side, 0.016 east of the sketch's Anchor. The three pits sit within 0.02 of the sketch. **No redo needed.** What the painting adds:
+- **The radar post** stands where the loop's last run ends, its dish leaning over the runway's last corner. Creatures walk the loop and stop at the post's side.
+- **Broken plank rims and beams** around each pit, as asked. The no-build shape takes in the beams seen through the hole and the broken plank stubs on the rim: no tower stands on a broken plank over the sky.
+- **Steel plates** set into the plank floor. Both count as floor.
+- **Crates, barrels, rope and a tool rack** along both walls (six stacks). All no-build.
+
+**What was traced** (`tools/placement/w6l2/`, README there):
+- **Roads:** two roads from their doors, measured as centre lines between the dark edge lines of the plank road with brightness profiles. Road A 1,960 world px and road B 1,897 (sketch 1,850 and 1,794). They share the road from the runway head on. Worst turn 91 degrees in 20 px (limit 180).
+- **Rifts** (0.0321, 0.1407) and (0.9679, 0.2187). **Anchor** (0.5357, 0.9015) at the radar post. **Warden** (0.44, 0.94), as sketched, on open floor west of the post.
+- **No-build shapes** (game and Lab): the three pits, labelled with the World 6 message "No tower can stand in open sky", and the radar post. No bridges, as planned: a Sonic Cannon may sit anywhere on the road.
+- **Tower ground** (`tools/placement/areas.json` `w6-l2`, rows in `tools/placement/w6l2/buildGround_w6l2.ts`): the whole floor minus the pits, the post and the six stacks. **998 legal spots** on a 20 px grid (about 1,100 on the sketch). Picture: [docs/W6-L2-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L2-map-traced.jpg). The Lab refuses a tower in each pit with the open sky message, and on the crates.
+- **The strong ground moved a little.** The sketch's spot (0.59, 0.73) is now too close to the loop's top run. The floor inside the loop (two short rows) and the floor beside the runway's foot do the same job: a tower there reaches the runway and both arms of the loop.
+- The painted-road colour test is off for this map, as on Skyport Docks (plank road on plank floor). The game's own rule keeps every point of a tower base 26 px from the road's centre line.
+- **Sprites** (all match the art list): Sonic Cannon (a brass horn on a round iron and brass base with one purple gem, three pale blue rings rising from it), Jet Trooper (a steel and brass robot flying forward on a two-tube jet pack, purple visor slit, small blue flames), Riot Mech (a wide steel machine on thick legs behind a tall riot shield, one purple eye, a pale blue shell around it). 512 x 512, white background, 51, 44 and 61 KB.
+
+**Health on the traced map** (`tools/power-plan/step9w6l2/waves_traced.json`, same waves as `waves_draft.json`):
+
+| | Easy | Normal | Hard | Expert |
+|---|---|---|---|---|
+| **Health** | **0.20** (same) | **0.26** (same) | **0.42** (same) | **0.42** (same) |
+| Robot: winning plans | 87% (0.16: 90, 0.24: 84) | 82% (0.22: 85, 0.30: 79) | 48% (0.38: 55, 0.46: 41) | 12% (0.38: 27) |
+| Target (winning plans) | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+| Smart plan A (`smart/A_traced.json`) | | 8 / 8, Anchor 20 (0.34: same) | 8 / 8, Anchor 20 (0.46: same; 0.50: 8 / 8, 19.5) | **8 / 8, Anchor 19.5** (95% reader; fresh seeds 8 / 8, 19.5); fresh seeds 0.44: 7 / 8, 15.5 |
+| Careless plan B (`smart/B_traced.json`) | 8 / 8, Anchor 18 (0.16: 20; 0.24: 3 / 8) | 0 / 8 (0.20: 0 / 8) | | |
+
+- **No health changes.** Every number lands where it did on the sketch. Only 2 of plan A's 13 buys had to move (both Frost Totems, by a hair), and 2 of plan B's 11.
+- **Plan A is a little stronger on the real floor:** on the report seeds it wins Expert 8 of 8 up to 0.50 (sketch: 7 of 8 at 0.46). On fresh seeds 0.44 drops a game, so **0.44 stays the tested next step** if Mr. Scott finds Expert easy in play.
+- **Normal 0.26 stays.** The plain Test Plans still split about evenly on Normal (random plans 21 of 40, sketch 20), and the robot reads above its band, as on the sketch.
+
+**Rule 3 on Hard 0.42** (2 Lab seeds, `results/traced/r3.txt`): control 48. Without the Plasma 41, Frost 44, Rocket 45, Sonic Cannon 45, Tesla 46. No tower more than 7 under (limit 15). **The watch item is closed:** the Sonic Cannon is 3 under (14 on the sketch). It still matters to the best plans: without it the robot's best plans win 70 and 62% of their games, against 100% with it.
+
+**Ground-hold check at full trap power** (Expert 0.42, `results/traced/gh/gh_full.txt`, walls moved to legal ground): all eight walls lose 10 of 10 with the Anchor at 0. Biggest trap share: the Fog at 33% in the Flamethrower wall (limit 35). Plan A wins 8 of 8, top tower Rocket Launcher 47% (limit 60). **Passes; Hangar Nine keeps full trap power.**
+
+**Test Plans** (`results/traced/tp.out`, at the health above):
+- Win Easy and Normal, lose Hard: Gravity cluster, Intel cards, Strong and weak pairs, One of each. Kill box now wins Normal 6 of 8 (sketch 3), Last stand 7 of 8 (5), Frost ambush 4 of 8 (0).
+- **Golem trap now loses Normal** (0 of 8; it won 8 of 8 on the sketch), and Rail sniper loses Normal 0 of 8 (4). A wall of Golems by one road no longer holds both roads on the real floor.
+- Build only: Easy 5 of 8, Normal 2 of 8 (same).
+- **New alarm: "too strong alone: Tesla Spire on Hard (6/8)".** A plan of only Tesla Spires wins Hard 6 of 8. It does not fire on Expert. Mistveil Gorge, The Silver Crown and Cinder Gate raised the same Tesla alarm on Hard and kept it as a watch, and the ground-hold Tesla walls lose Expert 10 of 10 here. **Kept as a watch (Claude's call); no health change.** At stage 8, Mr. Scott can try one Hard game with Teslas only and say if it felt like a cheat; Hard health goes up then.
+- The three "required tower" alarms (Frost Totem, Plasma Cannon, Sonic Cannon on Hard) are the same kind as on the sketch and on Skyport Docks: few fixed plans win Hard, so that check leans on a short robot run. The rule 3 run above is the real test, and it passes. The Tesla Spire "required" alarm from the sketch is gone.
+- The two "no Intel entry" warnings go away when stage 2 adds the Jet Trooper's and the Riot Mech's Intel.
+
+**For stage 2:** use `tools/power-plan/step9w6l2/map_traced.json` and `waves_traced.json` (health 0.20, 0.26, 0.42, 0.42), smart plans `smart/A_traced.json` and `smart/B_traced.json`, and the `w6-l2` rows in `tools/placement/w6l2/buildGround_w6l2.ts`.
 
 ## 2. How the openings come in
 
@@ -109,11 +154,11 @@ Set by the smart plans and the fixed Test Plans (sections 8 and 9); the robot is
 - **Hard 0.42:** the robot is in band (47%) and plan A wins with the Anchor full.
 - **Expert 0.42:** plan A wins every game with most of the Anchor left; 0.46 is the first health where it drops a game. **0.44 is the next step** if Mr. Scott finds Expert easy in play. The robot's share is low (about 10%) because few random plans hold the jets; its best plans still win.
 - Hard and Expert share a number. Expert's other dials (fewer crystals, a stronger reader target) make it harder at the same number, as on Skyport Docks and Titan Forge.
-- These numbers are on the sketch. Stage 1b resets them on the traced map.
+- These numbers are on the sketch. Stage 1b checked them on the traced map: no change (section 1b).
 
 ## 8. Rule 3, the ground-hold check and the Test Plans
 
-**Rule 3 on Hard 0.42** (2 seeds, `results/r3.txt`): control 47%. Without the Sonic Cannon 33, Frost Totem 35, Plasma Cannon 37, Rocket Launcher 41, Tesla Spire 43. No tower is more than 14 points under (limit 15). **Watch at stage 1b and stage 6: the Sonic Cannon sits one point inside the limit.** A new tower that matters is the goal; a new tower the level cannot be won without is a fail.
+**Rule 3 on Hard 0.42** (2 seeds, `results/r3.txt`): control 47%. Without the Sonic Cannon 33, Frost Totem 35, Plasma Cannon 37, Rocket Launcher 41, Tesla Spire 43. No tower is more than 14 points under (limit 15). **Watch at stage 1b and stage 6: the Sonic Cannon sits one point inside the limit.** (Stage 1b, traced map: 3 under. Closed.) A new tower that matters is the goal; a new tower the level cannot be won without is a fail.
 
 **Ground-hold check at full trap power** (Expert 0.42, `results/gh/gh_full.txt`): eight walls (every road trap at its limit with its best specialty, plus four Teslas, Prisms or Flamethrowers, with and without a Lens and two Sonic Cannons) all lose 10 of 10 with the Anchor at 0. Biggest trap share: the Fog at 35% in the Flamethrower wall (the limit is 35), 13 to 15% in the others. Plan A wins 8 of 8 and its top tower is the Rocket Launcher at 44% (limit 60). **Decision: Hangar Nine gets no trap power setting** (full power). The jets fly over every trap and the hounds leap them.
 
