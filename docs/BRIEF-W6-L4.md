@@ -7,7 +7,7 @@ Written December 20, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 | Part | State |
 |---|---|
 | Words, runes | Pool in `docs/word-plan.json` (W6-L4) rewritten at made-up word share 0.15: 64 real words (43 long words, 14 two-part words with two vowels that split, 7 long words with a vowel split inside), 12 runes (all tap only), 4 Spanish swap sets, 0 flags in both checkers. Locks: three or more syllables, V/V. |
-| Map | Sketched (section 1). Mr. Scott paints it next (stage 1b). |
+| Map | **Painted and traced (section 1b, Dec 20).** Health unchanged on the real map. |
 | Tower and creatures | Missile Silo and Airship at their planned numbers. Gun Drone at its planned numbers, with its "shoots defenders" rule written for the first time (sections 3 and 4). |
 | Waves and balance | Draft waves; draft health on the sketch: Easy 0.22, Normal 0.36, Hard 0.34, Expert 0.29. |
 | Checks | On the sketch: rule 3 passes on Hard (worst tower 9 under, limit 15). Ground-hold check passes at full trap power. A field of Missile Silos alone loses every game. |
@@ -30,6 +30,37 @@ Storm Gantry is the top of a great steel crane frame, high in a storm sky. Both 
 - **This level's map idea:** it is the first map where the two roads meet, part and meet again. Every creature crosses the beam, so the floor inside the frame is the best ground on the map. It is also where every Gun Drone flies past. The student has to choose: build close to the beam and get jammed, build a step back with longer reach, or put a Missile Silo on the far floor to the west or east, where no drone comes.
 - **Rifts at the top** are new for World 6 (Skyport Docks had them west and east, Hangar Nine and Cloud Deck on the west).
 - Tries (`m1.json` to `m4.json`, scores in the `.out` files): 48 sketches with the two legs running apart all the way to the Anchor scored 0.59 to 0.81, because no tower could see both. 36 with the legs closer scored up to 0.91, but the roads were short (1,450 to 1,600 px) with one straight run of over a third. 32 with the legs joining at a foot and the rifts on the sides scored 0.72 to 0.80 with roads of 2,450 to 2,800 px. 32 with the rifts at the top scored 0.74 to 1.10. The chosen one is try 6 of `m4.json` with the two open top corners added (`map.json`, score 0.91).
+
+## 1b. Stage 1b: the traced map (Dec 20, Claude, Opus)
+
+Mr. Scott answered **yes to all three questions** (section 13): the map as sketched with the shared cross beam, the 2 second jam, and the creature's name is now **Hornet Drone**. He painted the map and banked the three sprites (Studio 8e2a4af, art only: the map 1400 x 782, 179 KB; Missile Silo, Airship and the hornet at 512 x 512). The sprites match their art requests; the hornet reads as a machine and looks nothing like the player's drones.
+
+- **The painting follows the sketch; no redo.** Same shape and the same order of turns. The legs stand a little wider (0.33 and 0.67 of the width; sketch 0.36 and 0.64) and the cross beam sits higher (0.275 of the height; sketch 0.36). The foot, the stem, the lower run and the last loop are within 0.01. The road ends at the storm rod's base, at 0.686 of the width (sketch 0.60).
+- **Traced roads** (painting px): rifts (460, 42) and (938, 42); cross beam y 215; legs x 460 and 938; foot run y 516; stem x 700; lower run y 611; east down x 1148; bottom run y 713; Anchor (960, 713). Both roads 2,237 px, worst turn 78 degrees in 20 px (limit 180).
+- **Open sky:** the three corners as painted (north-west to x 362 and y 277, north-east from x 1058 and to y 287, the low corner to x 484 from y 624). The storm rod's base and mast are a no-build shape. Ten prop spots (hook rails, rope coils, crates, bollards, the winch, rails) are cut from the tower ground.
+- **1,363 tower spots, all on deck** (picture: [docs/W6-L4-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L4-map-traced.jpg)). Warden at (0.56, 0.93), west of the rod.
+- **Coverage score 0.87** (sketch 0.91; target 0.9 to 1.1). The wider frame means a tower inside it sees a little less of both legs. It is just under the target and every plan below still holds, so the map stays.
+- **One look for Mr. Scott's eye in the game:** the storm rod's mast is painted across the lower road run, so creatures on that run will walk over the mast. If that looks wrong once the level is built, the fix is a small repaint (a shorter mast). Nothing in the balance depends on it.
+
+**Health on the real map is unchanged: Easy 0.22, Normal 0.36, Hard 0.34, Expert 0.29.** Raw results: `tools/power-plan/step9w6l4/results/traced/`.
+
+| | Easy 0.22 | Normal 0.36 | Hard 0.34 | Expert 0.29 |
+|---|---|---|---|---|
+| Plan A (`smart/A_traced.json`, no buy had to move) | 8 / 8, Anchor 20 | 8 / 8, Anchor 15.8 | 8 / 8, Anchor 19.3 | **8 / 8, Anchor 20** (0.31 and 0.33: 20; 0.37: 8 / 8, 19.3) |
+| Plan C, no Silo (`smart/C_traced.json`) | | | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 (0.33: 6 / 8) |
+| Third style (four Plasma Cannons, one Silo) | | | | 8 / 8, Anchor 20 (0.33: 8 / 8, 19) |
+| Careless plan B (`smart/B_traced.json`) | 8 / 8, Anchor 15.8 (0.20: 16.8; 0.25: 6 / 8; 0.30: 3 / 8) | 0 / 8 (0.30: 0 / 8) | | |
+| Robot: winning plans | 99% | 61% (0.34: 63) | 40% | 30% (0.31: 22) |
+| Target | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+
+- The robot is in its band on Normal, Hard and Expert. Easy stays above the band, as on the sketch and on Skyport Docks; the careless plan sets Easy.
+- **Expert 0.33 is still the tested next step** if Expert plays easy (plan A 8 of 8 with a full Anchor).
+- **Ten Silos alone** lose Expert 0 of 8, with or without a Radar Tower. No field limit.
+- **Rule 3 on Hard 0.34** (2 seeds): control 40%. Without the Plasma Cannon 30, Sonic Cannon 37, Frost Totem 40, Rocket Launcher 40, Missile Silo 41, Harpoon Gun 42, Radar Tower 43, Tesla Spire 43; Radar and Lens both out 30. Worst 10 under (limit 15). **Passes.** The Plasma Cannon stays on the watch list for stage 6.
+- **Ground-hold check at full trap power:** all 12 walls (moved to legal deck) lose 10 of 10 with the Anchor at 0; biggest trap share 16% (Shock Trap, limit 35); plan A 8 of 8, Anchor 20, top tower Missile Silo 33% (limit 60). **Passes. No trap power setting.**
+- **Test Plans at Normal 0.36** (the run stage 1 did not have): every fixed plan wins Easy except Kill box (1 of 8) and loses Normal, except Intel cards (8 of 8 on Normal, 1 of 8 on Hard, 3 of 8 on Expert). Random plans 35 of 40 on Easy, 3 of 40 on Normal. The Normal losses are the camo gate, as on Cloud Deck: a plan with no Radar Tower and no Lens lets the rays through. With the rays in sight at the same health, Frost ambush, Gravity cluster, Intel cards and Rift max stack win Normal 8 of 8, Build only 7 of 8, Last stand 6 of 8, and random plans win 12 of 40, so Normal 0.36 is fair apart from the gate. Alarms: "required tower: Frost Totem on Hard" (rule 3 shows 0 under), the unused-tower list, and the two "no Intel entry" warnings that stage 2 removes.
+
+**Next:** stage 2 (the code, Words and World batches) on this map.
 
 ## 2. How the openings come in
 
@@ -200,6 +231,8 @@ Set by the smart plans and the fixed Test Plans (sections 8 and 9); the robot is
 4. **Fixes and balance** from stage 6.
 
 ## 13. Questions for Mr. Scott
+
+**Answered Dec 20: yes to all three.** The map keeps the shared cross beam, the jam is 2 seconds every 6, and the creature is named Hornet Drone (Intel card, Level Report and scout reports; cards still say "the hornet"). The map is painted (section 1b).
 
 1. **The map.** My pick: keep it as sketched ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L4-map-sketch.png)), with both roads walking one cross beam in opposite directions before they join. Creatures will pass each other on that beam. The other way: each road gets its own beam, which is easier to read at a glance and loses the one spot every creature crosses.
 2. **The jam.** A Gun Drone stops the nearest tower beside the road for 2 seconds, once every 6 seconds, and the tower shows a "Jam" badge while it is stopped. My pick: keep it at 2 seconds. In the Lab it costs about 5 points of winning plans on Hard, enough to notice and too little to lose a game alone. The other ways: a longer jam (3 seconds, more bite), or no jam at all, with the drone as a plain quick flier. You know how your students take a tower that stops working for a moment.

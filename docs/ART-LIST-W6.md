@@ -275,7 +275,7 @@ Reading lesson: long words (fan-tas-tic, hel-i-cop-ter) and two vowels that spli
 
 **Order for W6-L4 (map first):** the map (W6-L4-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W6-L4-B to D) can be banked any time before the World sitting.
 
-### [ ] W6-L4-A. Map: Storm Gantry
+### [x] W6-L4-A. Map: Storm Gantry (banked Dec 20, Studio 8e2a4af)
 
 - **Where used:** the battlefield of W6-L4. Claude traces the two roads, the open sky and the tower ground on it (stage 1b), so the road and sky shapes must follow the layout below and the sketch [docs/W6-L4-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L4-map-sketch.png) (grey = gantry floor, blue = open sky).
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -301,7 +301,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w6_l4_storm_gantry_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W6-L4-B. Missile Silo (tower sprite)
+### [x] W6-L4-B. Missile Silo (tower sprite) (banked Dec 20, Studio 8e2a4af)
 
 - **Where used:** the new tower (code id `missile`, cost 200). Tower bar, Loadout, Level Report, Intel and the map. It can stand anywhere on the floor and hit a target anywhere on the map, slowly, with a blast.
 - **Must show:** a low, wide round steel silo on the usual barrel base with iron bands and one purple rift gem, its two hatch doors open at the top, and the red-tipped nose of one large missile rising out of it. Dark steel, brass and one red tip.
@@ -314,7 +314,7 @@ Save as src/assets/images/map_w6_l4_storm_gantry_<number>.jpg, 1400 x 782 JPG, u
 Make a game sprite of a Missile Silo defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A low, wide round silo of dark riveted steel on a barrel base with iron bands and one small purple gem. Two heavy hatch doors stand open at the top, and the nose of one large missile with a red tip rises straight up out of the silo. Brass trim, dark steel and one red tip. Only one missile, no rack of small rockets, no long gun barrel, no drones. Seen from the front and a little above. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_missile_silo_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W6-L4-C. Airship (creature sprite)
+### [x] W6-L4-C. Airship (creature sprite) (banked Dec 20, Studio 8e2a4af)
 
 - **Where used:** the new huge flier (code id `airship`, health 1300, slow, drawn 1.2 times a normal creature). Called "the airship" in the battle orders. It has a metal coat, and when it is shot down three Jet Troopers drop out of it.
 - **Must show:** a heavy armored airship: a long gas bag covered in dark steel plates with brass ribs, a gondola slung under it with three round hatches in a row, one propeller at the back, and one purple glowing porthole at the front. Facing right, seen from the side and a little above.
@@ -327,7 +327,7 @@ Make a game sprite of a Missile Silo defender for a teen fantasy tower defense g
 Make a game sprite of an Airship creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A heavy armored war airship: a long, fat gas bag covered in dark steel plates with brass ribs and rivets, a steel gondola slung under it with three round hatches in a row along its side, one propeller at the back, and one purple glowing porthole at the front. Facing right, seen from the side and a little above. Menacing, not cute, not a toy, not a party balloon. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_airship_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W6-L4-D. Gun Drone (creature sprite)
+### [x] W6-L4-D. Gun Drone (creature sprite) (banked Dec 20, Studio 8e2a4af; named Hornet Drone from Dec 20)
 
 - **Where used:** the new small fast flier (code id `gundrone`, health 220). Called "the hornet" in the battle orders. It jams the nearest tower beside the road for a moment.
 - **Must show:** a small flying machine shaped like a hornet: a narrow body in bands of dark steel and amber, two pairs of thin blurred wings, a short stinger barrel at the front with one small white-blue spark on its tip, and one purple glowing eye-lens. Facing right, seen from the side and a little above.

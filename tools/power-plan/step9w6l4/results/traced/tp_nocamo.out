@@ -1,0 +1,115 @@
+{
+ "level": "w6-l4",
+ "ms": 284569,
+ "alarms": [
+  "WARNING no Intel entry: Gun Drone (Intel cards plan skips it)",
+  "WARNING no Intel entry: Airship (Intel cards plan skips it)",
+  "ALARM too strong alone: Prism Tower on Hard (6/8)",
+  "ALARM required tower: Tesla Spire on Hard",
+  "ALARM required tower: Rocket Launcher on Hard",
+  "ALARM required tower: Plasma Cannon on Hard",
+  "ALARM unused tower: Spike Pit",
+  "ALARM unused tower: Stone Golem",
+  "ALARM unused tower: Rift Crystal Launcher",
+  "ALARM unused tower: Poison Fog",
+  "ALARM unused tower: Shock Trap"
+ ],
+ "rows": {
+  "Kill box": {
+   "easy": "1/8 a1 FAIL",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 info"
+  },
+  "Golem trap": {
+   "easy": "8/8 a85 PASS",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL (hopeless)"
+  },
+  "Frost ambush": {
+   "easy": "8/8 a100 PASS",
+   "normal": "8/8 a90 PASS",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL (hopeless)"
+  },
+  "Gravity cluster": {
+   "easy": "8/8 a100 PASS",
+   "normal": "8/8 a96 PASS",
+   "hard": "7/8 a44 PASS",
+   "expert": "3/8 a2 info"
+  },
+  "Rail sniper": {
+   "easy": "8/8 a98 PASS",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 info",
+   "expert": "0/8 a0 PASS"
+  },
+  "Two lines": {
+   "easy": "8/8 a100 info",
+   "normal": "0/8 a0 info",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL"
+  },
+  "Last stand": {
+   "easy": "8/8 a100 info",
+   "normal": "6/8 a45 info",
+   "hard": "0/8 a0 info",
+   "expert": "0/8 a0 PASS"
+  },
+  "Air heavy": {
+   "easy": "8/8 a100 info",
+   "normal": "0/8 a0 info",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Ground heavy": {
+   "easy": "7/8 a15 info",
+   "normal": "0/8 a0 info",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Counter plan": {
+   "easy": "8/8 a100 PASS",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL (hopeless)"
+  },
+  "Intel cards": {
+   "easy": "8/8 a100 PASS",
+   "normal": "8/8 a100 PASS",
+   "hard": "7/8 a58 FAIL (easy)",
+   "expert": "6/8 a39 info"
+  },
+  "One of each": {
+   "easy": "8/8 a100 PASS",
+   "normal": "4/8 a29 info",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Build only": {
+   "easy": "8/8 a100 FAIL",
+   "normal": "7/8 a73 FAIL",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Random": {
+   "easy": "35/40 a0 PASS",
+   "normal": "12/40 a0 FAIL",
+   "hard": "0/40 a0 PASS",
+   "expert": "0/40 a0 PASS"
+  },
+  "Strong and weak pairs": {
+   "easy": "8/8 a100 PASS",
+   "normal": "1/8 a4 FAIL",
+   "hard": "0/8 a0 FAIL (hopeless)",
+   "expert": "0/8 a0 info"
+  },
+  "Rift max stack": {
+   "easy": "8/8 a100 PASS",
+   "normal": "8/8 a71 PASS",
+   "hard": "0/8 a0 info",
+   "expert": "0/8 a0 PASS"
+  }
+ }
+}

@@ -509,9 +509,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mr. Scott: listen to the 6 (Changed only); send Copy my list only if something is still wrong
   - [x] Mr. Scott: listened to the 6 S-325 clips (Dec 20): they sound right
   - [x] W6-L4 stage 1 (Claude, Opus, Dec 20): brief written (docs/BRIEF-W6-L4.md); pool 64 words and 12 runes, 0 flags; 48 orders and 6 scout reports, 0 flags; draft health 0.22 / 0.36 / 0.34 / 0.29 on the sketch; rule 3 and ground-hold pass
-  - [ ] Mr. Scott: answer the three questions in the brief (section 13) in one message
-  - [ ] Mr. Scott: paint the Storm Gantry map (docs/ART-LIST-W6.md, W6-L4-A) and sync
-  - [ ] W6-L4 stage 1b (Claude, Opus): trace the map, set health on it, Test Plans at the final Normal number
+  - [x] Mr. Scott (Dec 20): yes to all three questions (shared cross beam, 2 second jam, the name Hornet Drone)
+  - [x] Mr. Scott (Dec 20): Storm Gantry map and three sprites banked (Studio 8e2a4af)
+  - [x] W6-L4 stage 1b (Claude, Opus, Dec 20): map traced (1,363 spots), health unchanged 0.22 / 0.36 / 0.34 / 0.29, rule 3 and ground-hold pass, Test Plans run at Normal 0.36
   - [ ] W6-L4 stage 2 (Claude): prewrite and three batches (code, words, world); settle the one-beat readings of fuel, cruel, duel, poem on the mic
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list

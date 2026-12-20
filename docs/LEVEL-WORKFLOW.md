@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 20, 2026 (W6-L4 brief written).
+Updated December 20, 2026 (W6-L4 map traced).
 
 | Level | Where it is |
 |---|---|
@@ -104,7 +104,7 @@ Updated December 20, 2026 (W6-L4 brief written).
 | W6-L1 Skyport Docks | **Closed Dec 19** (Mr. Scott; Test 139, Studio c77e4ae). Health 0.12 / 0.20 / 0.24 / 0.22; full trap power; he beat Expert. Golden set saved (tools/studio-tests/golden_c77e4ae_w6l1.json) |
 | W6-L2 Hangar Nine | **Closed Dec 19** (Mr. Scott played Hard and Expert, "play was good"; Test 142, Studio 6ead68e). Health 0.20 / 0.26 / 0.42 / 0.42. S-311 Anchor badge in. Golden set saved (tools/studio-tests/golden_6ead68e_w6l2.json). Listening check still in his batch |
 | W6-L3 Cloud Deck | **Closed on play Dec 20** (Mr. Scott played Normal and Expert, game test passed; Test 146, Studio 08937e4). Health 0.20 / 0.30 / 0.32 / 0.30. Golden set saved (tools/studio-tests/golden_08937e4_w6l3.json). S-325 (6 tap choice clips) tested Dec 20, Test 147, Studio 2465d63; Mr. Scott heard the 6 and they sound right (Dec 20) |
-| W6-L4 Storm Gantry | **Stage 1 done Dec 20** (docs/BRIEF-W6-L4.md). Draft health on the sketch 0.22 / 0.36 / 0.34 / 0.29. Waiting: Mr. Scott's answers (brief, section 13) and the painted map (stage 1b) |
+| W6-L4 Storm Gantry | **Stage 1b done Dec 20** (docs/BRIEF-W6-L4.md, section 1b; Studio 8e2a4af). Mr. Scott: yes to all three questions; map painted and traced (1,363 spots); health unchanged 0.22 / 0.36 / 0.34 / 0.29. Next: stage 2 (Claude) |
 
 ## Proposed order from here
 

@@ -1055,6 +1055,7 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Speech.** Every part must be heard, now for three and four parts ("fantas" must miss for fantastic; a natural "animal" must pass). Open for stage 2: fuel, cruel, duel and poem are often said in one beat, which is a correct reading; the mic must accept it or the four become tap only or leave the pool.
 - **Names in the reading text:** the Airship is "the airship", the Gun Drone "the hornet", the Missile Silo "the silo", the Rift Anchor "the storm rod", the level "the gantry" or "the base". No card says "gun", "tower", "mech", "missile" or "drone". riot is now a pool word, so the Riot Mech's name can be read; cards still say "the tank".
 - **Game calls made with the reading in mind (Claude):** the first Gun Drone and the first Airship each come alone; only World 6 machines come, four kinds in Waves 2 to 5, so a scout report can be held in mind with the report hidden; an Easy wave list at 0.6; no trap power setting. The Missile Silo fights as a blast with whole-map reach and has no field limit (ten alone lose every game). The Gun Drone jams the nearest tower beside the road for 2 seconds every 6 and never a road defender (draft; Mr. Scott's call on feel).
+- **Stage 1b (Dec 20):** Mr. Scott said yes to the shared cross beam, the 2 second jam and the name **Hornet Drone** for the creature (cards still say "the hornet"). Health is unchanged on the traced map.
 
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 
