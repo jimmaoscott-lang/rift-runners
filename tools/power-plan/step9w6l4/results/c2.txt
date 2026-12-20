@@ -1,0 +1,2 @@
+{"levelId":"w6-l4","diff":"easy","h":0.22,"seeds":2,"win":100,"rnd":99,"best":[100,100],"winBySeed":[100,99]}
+{"levelId":"w6-l4","diff":"normal","h":0.36,"seeds":2,"win":66,"rnd":62,"best":[100,100],"winBySeed":[67,64]}

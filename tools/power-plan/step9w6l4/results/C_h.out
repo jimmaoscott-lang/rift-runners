@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.34,"acc":0.8,"wins":"8/8","anchorAvg":18,"wavesAvg":7,"leaksPerRun":{"airship":0.3,"riotmech":0.1},"dmg":{"plasma":44,"rocket":43,"flame":6,"frost":5,"meteor":2}}

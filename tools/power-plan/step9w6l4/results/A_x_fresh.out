@@ -1,0 +1,3 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.29,"acc":0.95,"wins":"8/8","anchorAvg":20,"wavesAvg":7,"leaksPerRun":{},"dmg":{"missile":29,"rocket":24,"tesla":19,"plasma":12,"harpoon":7,"sonic":4,"radar":3,"meteor":1,"fog":0,"golem":0}}
+{"diff":"expert","h":0.33,"acc":0.95,"wins":"8/8","anchorAvg":20,"wavesAvg":7,"leaksPerRun":{},"dmg":{"missile":29,"rocket":23,"tesla":19,"plasma":13,"harpoon":6,"sonic":5,"radar":3,"meteor":1,"fog":0,"golem":0}}

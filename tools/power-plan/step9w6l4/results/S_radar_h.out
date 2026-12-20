@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.34,"acc":0.8,"wins":"0/8","anchorAvg":0,"wavesAvg":3.8,"leaksPerRun":{"hoverbot":2.1,"skyglider":2,"cloudray":1.8,"jettrooper":1.4,"gundrone":1,"stormmech":0.8},"dmg":{"missile":93,"radar":5,"meteor":2}}

@@ -1,0 +1,6 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.29,"acc":0.95,"wins":"8/8","anchorAvg":20,"wavesAvg":7,"leaksPerRun":{},"dmg":{"missile":29,"rocket":23,"tesla":20,"plasma":12,"harpoon":7,"sonic":4,"radar":3,"meteor":1,"fog":0,"golem":0}}
+{"diff":"expert","h":0.31,"acc":0.95,"wins":"8/8","anchorAvg":20,"wavesAvg":7,"leaksPerRun":{},"dmg":{"missile":29,"rocket":22,"tesla":20,"plasma":13,"harpoon":6,"sonic":5,"radar":3,"meteor":1,"fog":0,"golem":0}}
+{"diff":"expert","h":0.33,"acc":0.95,"wins":"8/8","anchorAvg":20,"wavesAvg":7,"leaksPerRun":{},"dmg":{"missile":30,"rocket":22,"tesla":20,"plasma":12,"harpoon":6,"sonic":5,"radar":3,"meteor":1,"fog":0,"golem":0}}
+{"diff":"expert","h":0.37,"acc":0.95,"wins":"8/8","anchorAvg":19,"wavesAvg":7,"leaksPerRun":{"jettrooper":0.5},"dmg":{"missile":29,"rocket":21,"tesla":19,"plasma":14,"sonic":6,"harpoon":5,"radar":3,"meteor":1,"golem":0,"fog":0}}
+{"diff":"expert","h":0.41,"acc":0.95,"wins":"7/8","anchorAvg":14.3,"wavesAvg":7,"leaksPerRun":{"jettrooper":1,"airship":0.4,"riotmech":0.3,"cloudray":0.1,"stormmech":0.1},"dmg":{"missile":30,"rocket":21,"tesla":19,"plasma":14,"sonic":6,"harpoon":5,"radar":3,"meteor":1,"golem":0,"fog":0}}

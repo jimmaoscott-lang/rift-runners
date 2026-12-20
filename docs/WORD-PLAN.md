@@ -456,18 +456,18 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 
 ### W6-L4 Storm Gantry
 
-- **Map:** Stand-in: The Furnace Core (w2-l5)
+- **Map:** Storm Gantry (own map, brief Dec 20)
 - **Locks:** three or more syllables, V/V (li-on)
-- **Rune share 0.32.** At least 49 reads: needs 47 real words and 22 runes. Pool: 61 real words, 24 runes.
-- Three-syllable words with teams and r-control, and two vowels split between them (li-on, cre-ate).
+- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 64 real words, 12 runes (all tap only).
+- Long words: find the vowels, split with the rules already taught one split at a time, read each part, then say the word the way you know it (fan-tas-tic). Two vowels side by side that are not a team: split between them and the first is long (li-on). In a long word, i before a vowel can say ee (ra-di-o). Rune share 0.15; runes are tap only (noSpeak).
+- Pool rewritten Dec 20 in the level brief (docs/BRIEF-W6-L4.md, section 10); this section was edited by hand to match `docs/word-plan.json`.
 
 | Pattern | Real words |
 |---|---|
-| three or more syllables | fam-i-ly*, dif-fer-ent*, how-ev-er [ow_cow], gen-er-al*, to-geth-er, pres-i-dent*, im-por-tant*, sev-er-al, un-der-stand, ex-am-ple, en-er-gy*, per-so-nal*, in-du-stry*, av-er-age, med-i-cal*, sep-tem-ber*, ev-i-dence*, fed-er-al*, oc-to-ber*, prop-er-ty*, no-vem-ber*, de-cem-ber*, dif-fi-cult*, hos-pit-al*, cap-i-tal*, com-mit-tee, con-fer-ence*, con-sid-er*, pos-i-tive*, sig-nif-i-cant*, en-e-my, an-i-mal*, ben-e-fit, de-vel-op, strat-e-gy*, af-ter-noon, fan-tas-tic*, fes-ti-val*, doc-u-ment*, el-e-ment*, es-tab-lish*, i-de-a*, ra-di-o*, vid-e-o*, me-di-a*, pa-tri-ot*, mu-se-um*, sta-di-um*, stu-di-o*, pi-an-o*, vi-o-lin* |
-| V/V (li-on) | li-on, di-et*, gi-ant*, qui-et, po-em*, cru-el*, fu-el, tri-al, cli-ent* |
-| review: flex VC/V (cam-el) | cre-ate* |
+| three or more syllables | fan-tas-tic*, gi-gan-tic*, mag-net-ic*, e-lec-tric*, ro-bot-ic*, in-ter-cept*, re-mem-ber, gen-er-ate*, in-ter-rupt*, cap-i-tal*, hel-i-cop-ter*, pro-pel-ler, sky-scra-per, sat-el-lite*, as-ter-oid*, al-ti-tude*, hur-ri-cane*, tor-na-do*, vol-ca-no*, un-der-stand, un-der-ground, o-ver-load, o-ver-head, af-ter-noon, an-i-mal*, en-e-my*, fam-i-ly*, en-er-gy*, dif-fer-ent*, dif-fi-cult*, im-por-tant*, pres-i-dent*, doc-u-ment*, ben-e-fit*, es-tab-lish*, ex-am-ple*, hos-pit-al*, nav-i-gate*, cal-cu-late*, en-gi-neer*, vol-un-teer*, in-ter-net*, dis-as-ter*, vid-e-o*, i-de-a*, vi-o-lin*, pi-o-neer*, ra-di-o*, stu-di-o*, au-di-o* |
+| V/V (li-on) | li-on*, di-et*, qui-et*, gi-ant*, po-em*, po-et*, cru-el*, fu-el, du-el, ne-on*, ri-ot, ru-in*, flu-id*, re-act* |
 
-Runes: three or more syllables: thed-ro-pub, thim-zo-rog, lut-fe-pad, thob-na-thep, kun-lu-sup, nup-mu-tip, jot-ro-hed, hid-ha-vig, tib-tho-jig, ton-thi-tob, had-re-mep, hag-bo-shab, jut-tha-kit, chut-the-zab, shun-sha-meb, sid-pi-pid, pom-ne-nep, jem-ro-bun, tag-the-ron, shan-da-hog, met-pu-seb, shud-zu-kib, nem-ba-lip, ved-ki-kog
+Runes (tap only): blin-fa-tep, mos-ti-vun, frad-mu-lesh, zin-ko-deb, trel-ba-zom, crun-ti-fesp, sken-ti-vap, plom-pe-rist, vo-em, fli-ad, gri-om, bru-en
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 

@@ -266,3 +266,80 @@ Make a game sprite of a Storm Mech creature for a teen fantasy tower defense gam
 ### Effects drawn by code (written with the World prompt)
 
 The Radar Tower's ring shown faintly while it is selected or being placed, a slow sweep line inside it (still with Reduced Motion), the Cloud Ray drawn faint until a Radar Tower or a Sentinel Lens sees it (the same look the Pirate Wraith and the Smoke Phantom use), and a small spark that fades when a zap hits the Storm Mech and does nothing.
+
+---
+
+## Level 4: Storm Gantry
+
+Reading lesson: long words (fan-tas-tic, hel-i-cop-ter) and two vowels that split (li-on, ra-di-o). The map: a steel gantry frame high in a storm sky. Two rifts open at the top. Each road comes down one side of the frame, both walk the cross beam in the middle (in opposite directions), then each comes down the far leg and they join at the foot. One road runs on round a last loop to the Rift Anchor, a storm rod. No tower can stand in the two open top corners or the low south-west corner. New tower: Missile Silo. New creatures: Airship and Gun Drone. Brief: [docs/BRIEF-W6-L4.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L4.md) (sections 1, 3, 4 and 11).
+
+**Order for W6-L4 (map first):** the map (W6-L4-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W6-L4-B to D) can be banked any time before the World sitting.
+
+### [ ] W6-L4-A. Map: Storm Gantry
+
+- **Where used:** the battlefield of W6-L4. Claude traces the two roads, the open sky and the tower ground on it (stage 1b), so the road and sky shapes must follow the layout below and the sketch [docs/W6-L4-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L4-map-sketch.png) (grey = gantry floor, blue = open sky).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The gantry floor:** the whole picture is steel and plank floor, except the three open sky areas.
+  - **The north-west corner (open sky):** from the left edge to 0.24 wide, from the top edge down to 0.26 high.
+  - **The north-east corner (open sky):** from 0.76 wide to the right edge, from the top edge down to 0.26 high.
+  - **The low corner (open sky):** from the left edge to 0.30 wide, from 0.80 high to the bottom edge. The Rift Locks bar covers most of it.
+  - **Rift A** on the top edge at (0.36, 0.03). **Rift B** on the top edge at (0.64, 0.03).
+  - **Road A:** from rift A south to (0.36, 0.36), east along the cross beam to (0.64, 0.36), south to (0.64, 0.66), west to the join at (0.50, 0.66).
+  - **Road B:** from rift B south to (0.64, 0.36), west along the same cross beam to (0.36, 0.36), south to (0.36, 0.66), east to the join at (0.50, 0.66).
+  - So the roads draw a box: two lines down from the top, one cross beam, two legs, and a bottom line with the join in its middle.
+  - **The one road:** from the join south to (0.50, 0.78), east to (0.82, 0.78), south to (0.82, 0.91), west to the Anchor at (0.60, 0.91).
+  - **The Rift Anchor** at (0.60, 0.91): a storm rod, a tall copper rod on a steel base with a glass globe near the top.
+- **Must show:** a wide floor of worn steel plates and weathered planks high in a dark storm sky, with heavy steel frame beams, bolts, chains, cable drums and a few crates near the edges; storm clouds far below past the three corners. Keep the floor open for towers (no painted pads, no large objects in the middle of the floor, no crane arm lying across the floor, no parked airships).
+- **Keep clear of:** road, rift or Anchor in the bottom-left corner (the Rift Locks bar sits there). That corner is open sky in this layout.
+- **Spec:** `src/assets/images/map_w6_l4_storm_gantry_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** two rifts on the top edge; the roads make a box with one cross beam; the join in the middle of the bottom line of the box; one road from there round a loop to the storm rod; three open sky corners that clearly read as a drop; no road crosses open sky; no lightning bolt painted across the floor; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Storm Gantry in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg) and the same sky city as the Cloud Deck map (src/assets/images/map_w6_l3_cloud_deck_1797725024372.jpg), but this is the top of a great steel gantry frame high in a dark storm sky, seen from above: a wide floor of worn steel plates and weathered wooden planks that fills the picture. Positions are fractions of the picture's width and height, from the top left. Three areas of open sky with rough, broken edges, each showing dark layered storm clouds far below, clearly a drop: the north-west corner from the left edge to 0.24 of the width and from the top edge down to 0.26 of the height; the north-east corner from 0.76 of the width to the right edge and from the top edge down to 0.26 of the height; the low south-west corner from the left edge to 0.30 of the width and from 0.80 of the height to the bottom edge. Everything else is floor. Two purple swirling rifts on the top edge, one at (0.36, 0.03) and one at (0.64, 0.03). The road is a plank walkway a little lighter than the floor, the same width as Saltglass Shore's road. Road A starts in the left rift, runs south to (0.36, 0.36), east to (0.64, 0.36), south to (0.64, 0.66), then west to (0.50, 0.66). Road B starts in the right rift, runs south to (0.64, 0.36), west to (0.36, 0.36), south to (0.36, 0.66), then east to (0.50, 0.66), where it meets road A. So the two roads together draw a box: a line down from each rift, one cross beam from (0.36, 0.36) to (0.64, 0.36) that both roads use, a leg down each side, and a bottom line from (0.36, 0.66) to (0.64, 0.66). From the middle of the bottom line at (0.50, 0.66) one road runs south to (0.50, 0.78), east to (0.82, 0.78), south to (0.82, 0.91), and west to (0.60, 0.91). No road crosses open sky. At (0.60, 0.91) stands a storm rod: a tall copper rod on a steel base with a glass globe near the top that glows soft amber. Heavy steel frame beams, bolts, chains, cable drums and crates sit near the edges only. Keep the floor open: no painted pads, no large objects in the middle of the floor, no crane arm across the floor, no parked airships, no lightning bolt, no text.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with a sky city gantry instead of a beach. A detailed hand-inked illustration with real texture everywhere: worn steel plates with rivets and rust streaks, weathered wood planks with grain and nail heads, iron rails, chains and crates, and dark layered storm clouds far below in the open sky. Natural, slightly muted colors, a little darker and cooler than Cloud Deck, but the road and the floor stay easy to tell apart. Every open sky edge is irregular (broken plank ends, jutting beams), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. No buildings except the storm rod. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w6_l4_storm_gantry_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W6-L4-B. Missile Silo (tower sprite)
+
+- **Where used:** the new tower (code id `missile`, cost 200). Tower bar, Loadout, Level Report, Intel and the map. It can stand anywhere on the floor and hit a target anywhere on the map, slowly, with a blast.
+- **Must show:** a low, wide round steel silo on the usual barrel base with iron bands and one purple rift gem, its two hatch doors open at the top, and the red-tipped nose of one large missile rising out of it. Dark steel, brass and one red tip.
+- **Different from:** the Rocket Launcher (a rack of several small rockets on a swivel, src/assets/images/sprite_rocket_launcher_1797364207663.jpg), the Plasma Cannon (a long barrel with a glow), the Drone Bay (an open hatch with two small drones): this one is low and round with one big missile pointing straight up.
+- **Spec:** `src/assets/images/sprite_missile_silo_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Seen from the front and a little above. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a round silo with one missile nose pointing up; not a rack of rockets, not a barrel; closed dark outline; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of a Missile Silo defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A low, wide round silo of dark riveted steel on a barrel base with iron bands and one small purple gem. Two heavy hatch doors stand open at the top, and the nose of one large missile with a red tip rises straight up out of the silo. Brass trim, dark steel and one red tip. Only one missile, no rack of small rockets, no long gun barrel, no drones. Seen from the front and a little above. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_missile_silo_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W6-L4-C. Airship (creature sprite)
+
+- **Where used:** the new huge flier (code id `airship`, health 1300, slow, drawn 1.2 times a normal creature). Called "the airship" in the battle orders. It has a metal coat, and when it is shot down three Jet Troopers drop out of it.
+- **Must show:** a heavy armored airship: a long gas bag covered in dark steel plates with brass ribs, a gondola slung under it with three round hatches in a row, one propeller at the back, and one purple glowing porthole at the front. Facing right, seen from the side and a little above.
+- **Different from:** the Cloud Ray (flat and wide like a manta, src/assets/images/sprite_cloud_ray_1797726443490.jpg), the Sky Glider (a narrow gray glider), the Jet Trooper (a robot shaped like a person): this one is a long, fat, plated balloon ship with a gondola.
+- **Spec:** `src/assets/images/sprite_airship_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 90% of the square (it is long).
+- **Check it:** at 64 pixels you see a long plated balloon with a gondola under it; three hatches can be counted at full size; clearly not a ray or a glider; not cute, not a toy, not a party balloon.
+- **Art request:**
+
+```
+Make a game sprite of an Airship creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A heavy armored war airship: a long, fat gas bag covered in dark steel plates with brass ribs and rivets, a steel gondola slung under it with three round hatches in a row along its side, one propeller at the back, and one purple glowing porthole at the front. Facing right, seen from the side and a little above. Menacing, not cute, not a toy, not a party balloon. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_airship_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W6-L4-D. Gun Drone (creature sprite)
+
+- **Where used:** the new small fast flier (code id `gundrone`, health 220). Called "the hornet" in the battle orders. It jams the nearest tower beside the road for a moment.
+- **Must show:** a small flying machine shaped like a hornet: a narrow body in bands of dark steel and amber, two pairs of thin blurred wings, a short stinger barrel at the front with one small white-blue spark on its tip, and one purple glowing eye-lens. Facing right, seen from the side and a little above.
+- **Different from:** the Drone Bay's own drones (square, four rotors, blue sparks: those belong to the player, so this one must not look like them), the Sky Glider, the Jet Trooper: this one is narrow, banded dark steel and amber, with insect wings and a stinger.
+- **Spec:** `src/assets/images/sprite_gun_drone_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square. Drawn at normal creature size.
+- **Check it:** at 64 pixels you see a banded hornet shape with wings and a stinger; clearly not one of the Drone Bay's square drones; not cute, not a toy, not a real insect.
+- **Art request:**
+
+```
+Make a game sprite of a Gun Drone creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A small flying machine shaped like a hornet: a narrow body in bands of dark steel and amber, two pairs of thin wings shown slightly blurred, a short stinger barrel at the front with one small white-blue spark on its tip, and one purple glowing eye-lens. A machine, with rivets and plates, not a real insect. No square body, no four rotors. Facing right, seen from the side and a little above. Menacing, not cute, not a toy. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_gun_drone_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+The missile: it rises from the silo, arcs across the map with a thin smoke trail and ends in one round burst ring (no flash; with Reduced Motion the burst ring alone shows). The jam: a short spark line from the Gun Drone to the tower, then the tower is drawn dimmed with a small crossed-bolt badge and the word "Jam" above it until it works again, so color is never the only signal. The Airship: when it is shot down it sinks a little and three Jet Troopers step out where it was.
