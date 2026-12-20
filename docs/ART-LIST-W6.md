@@ -199,7 +199,7 @@ Rings of pale blue sound that spread from the Sonic Cannon to the edge of its ri
 
 Reading lesson: consonant-le (can-dle, ta-ble) and three consonants in the middle (hun-dred, mon-ster). The map: the open top deck of the skyport, a ring of deck around one big open well. Two roads come in from the west edge. One runs round the north and east sides of the well, the other round the west and south sides; they meet at the south-east corner and one road runs on to the Rift Anchor, a beacon. No tower can stand in the well, the broken north-east corner or the low south-west corner. New tower: Radar Tower. New creatures: Cloud Ray and Storm Mech. Brief: [docs/BRIEF-W6-L3.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L3.md) (sections 1, 3, 4 and 12).
 
-### [ ] W6-L3-A. Map: Cloud Deck
+### [x] W6-L3-A. Map: Cloud Deck
 
 - **Where used:** the battlefield of W6-L3. Claude traces the two roads, the open sky and the tower ground on it (stage 1b), so the road and sky shapes must follow the layout below and the sketch [docs/W6-L3-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L3-map-sketch.png) (grey = deck, blue = open sky).
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -224,7 +224,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w6_l3_cloud_deck_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W6-L3-B. Radar Tower (tower sprite)
+### [x] W6-L3-B. Radar Tower (tower sprite)
 
 - **Where used:** the new tower (code id `radar`, cost 120). Tower bar, Loadout, Level Report, Intel and the map. It stands beside the road; every tower can aim at a hidden Cloud Ray inside its ring, and it fires a small bolt of its own.
 - **Must show:** a slim steel and brass mast on a round base with one purple rift gem, a wide open-frame radar dish on top tilted to one side, and one thin pale green arc of signal leaving the dish. Brass, steel and pale green.
@@ -237,7 +237,7 @@ Save as src/assets/images/map_w6_l3_cloud_deck_<number>.jpg, 1400 x 782 JPG, und
 Make a game sprite of a Radar Tower defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A slim steel and brass mast on a round iron base with one small purple gem. On top sits a wide radar dish made of an open brass frame, tilted to one side. One thin arc of pale green signal leaves the dish. Brass, steel and pale green. No glass lens, no horn, no gun barrel. Seen from the front and a little above. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_radar_tower_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W6-L3-C. Cloud Ray (creature sprite)
+### [x] W6-L3-C. Cloud Ray (creature sprite)
 
 - **Where used:** the new hidden flier (code id `cloudray`, health 240, quick). Called "the ray" in the battle orders. Towers cannot aim at it until a Radar Tower or a Sentinel Lens sees it; the game draws it faint until then.
 - **Must show:** a flat flying machine shaped like a manta ray: wide curved wings of pale steel with brass ribs, a long thin tail, one purple glowing eye-lens on the front, and soft wisps of white cloud trailing from the wing tips. Facing right, seen from the side and a little above.
@@ -250,7 +250,7 @@ Make a game sprite of a Radar Tower defender for a teen fantasy tower defense ga
 Make a game sprite of a Cloud Ray creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A flat flying machine shaped like a manta ray: wide curved wings of pale steel with brass ribs, a long thin tail, and one purple glowing eye-lens on the front. Soft wisps of white cloud trail from the wing tips. Facing right, seen from the side and a little above. Menacing, not cute, not a toy. Hand-inked dark outline, rich painterly color. The outline is dark and closed all the way around, so the pale body stands out from the background. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_cloud_ray_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W6-L3-D. Storm Mech (creature sprite)
+### [x] W6-L3-D. Storm Mech (creature sprite)
 
 - **Where used:** the new heavy ground creature (code id `stormmech`, health 480, drawn 1.2 times a normal creature). Called "the storm brute" in the battle orders. It has a metal coat, and a zap does nothing to it.
 - **Must show:** a tall walking machine on two legs with dark blue-gray steel plates and copper coils on its shoulders, a short copper rod rising from each shoulder with a small white-blue spark held between them, a narrow head with one purple glowing eye-lens, and heavy fists. No shield plate.

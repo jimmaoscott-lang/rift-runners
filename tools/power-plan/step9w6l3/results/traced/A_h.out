@@ -1,0 +1,5 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.32,"acc":0.8,"wins":"8/8","anchorAvg":20,"wavesAvg":7,"leaksPerRun":{},"dmg":{"plasma":38,"rocket":19,"fog":12,"harpoon":12,"prism":8,"flame":4,"radar":4,"meteor":2,"golem":1,"tesla":1,"ember":0,"gravity":0}}
+{"diff":"hard","h":0.36,"acc":0.8,"wins":"8/8","anchorAvg":19,"wavesAvg":7,"leaksPerRun":{"cloudray":0.4,"jettrooper":0.1},"dmg":{"plasma":36,"rocket":20,"fog":12,"harpoon":11,"prism":9,"flame":5,"radar":4,"meteor":2,"golem":1,"tesla":1,"gravity":0,"ember":0}}
+{"diff":"hard","h":0.4,"acc":0.8,"wins":"8/8","anchorAvg":17.8,"wavesAvg":7,"leaksPerRun":{"cloudray":0.5,"jettrooper":0.4,"riotmech":0.1},"dmg":{"plasma":35,"rocket":19,"fog":12,"harpoon":10,"prism":9,"flame":7,"radar":3,"meteor":2,"golem":1,"tesla":1,"gravity":0,"ember":0}}
+{"diff":"hard","h":0.44,"acc":0.8,"wins":"7/8","anchorAvg":16.8,"wavesAvg":7,"leaksPerRun":{"jettrooper":0.6,"cloudray":0.4,"riotmech":0.3,"skyglider":0.1,"hoverbot":0.1},"dmg":{"plasma":34,"rocket":19,"fog":12,"harpoon":10,"prism":10,"flame":7,"radar":3,"meteor":1,"golem":1,"tesla":1,"gravity":0,"ember":0}}
