@@ -34,14 +34,14 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 <h2>What happens when a student speaks</h2>
 <ol>
 <li>The student taps a speak button. The browser asks for permission to use the microphone.</li>
-<li>The game listens only while the student is reading the word, and stops a moment after the voice stops. One recording lasts a few seconds. Longer passages, such as a Rift Seal, are a bit longer.</li>
+<li>The game records only while the student is reading the word, and the recording stops a moment after the voice stops. The microphone light may stay on for up to a minute afterward, so the start of the next word is not cut off. Nothing heard in that time is recorded or sent. One recording lasts a few seconds. Longer passages, such as a Rift Seal, are a bit longer.</li>
 <li>The short recording goes over a secure connection to a small scoring program run by Mr. Scott on Cloudflare. That program passes it to Microsoft Azure Speech, which scores how the word was said, and sends the score back.</li>
 <li>The scoring program stores no audio, no words and no logs of who spoke. The game stores no audio. Microsoft's own terms for Azure Speech cover what Microsoft does with audio it receives.</li>
 </ol>
 <p>The browser's own built-in speech recognizer sends audio to Google. It is off in the game. Only a teacher can turn it on, in a locked setting, and it is meant for a class that needs a backup when the scoring program is busy.</p>
 
 <h2>Where the game loads from</h2>
-<p>The game and its fonts, pictures and sounds load from <b>jimmaoscott-lang.github.io</b>, a GitHub Pages site. The speech scorer is at <b>rift-runners-speech.jimmaoscott.workers.dev</b>. The game contacts no other address.</p>
+<p>The game and its fonts, pictures and sounds load from <b>jimmaoscott-lang.github.io</b>, a GitHub Pages site. The speech scorer is at <b>rift-runners-speech.jimmaoscott.workers.dev</b>. Level records go to the teacher's Google Sheet at <b>script.google.com</b>. The game contacts no other address.</p>
 
 <table>
 <tr><th>Information</th><th>Where it goes</th></tr>

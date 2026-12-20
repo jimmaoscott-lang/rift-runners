@@ -11,7 +11,7 @@
    "tapOnly": false,
    "outcome": "nothing",
    "engine": "azure",
-   "heard": "Pig, And, And it, And it sort, And it sort of, And it sort of time",
+   "heard": "",
    "note": "too quiet",
    "diagnostic": {
     "kind": "quiet"

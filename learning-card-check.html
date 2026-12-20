@@ -64,7 +64,10 @@ const PAUSES=[700, 350, 200];
 const BUILT="December 20, 2026, Studio build 47e50c4";
 
 const q=new URLSearchParams(location.search);
-const BASE=q.get('base')||'https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/';
+const DEFAULT_BASE='https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/';
+const qBase=q.get('base')||'';
+// Only this project's own site, or a folder on the same site as this page, may supply the audio.
+const BASE=/^(https:\/\/jimmaoscott-lang\.github\.io\/|\/(?![\/\\]))/.test(qBase)?qBase:DEFAULT_BASE;
 let ctx,uiBuf,uiMan={},wBuf=null,wMan={},wLoading=null,seq=0,src=null,info={},marks={};
 const sep={};
 async function decode(ab){
@@ -181,7 +184,7 @@ function clipText(c){
 function cardHtml(c,ci){
   const m=mk(c),old=stale(c),s=m?m.s:'';
   const names=c.pats.map(p=>esc(p.label)).join(' &middot; ');
-  let h='<div class="card '+s+'" id="c'+ci+'"><div class="names">'+names+'</div><div class="line">'+esc(c.line)+'</div>';
+  let h='<div class="card '+esc(s)+'" id="c'+ci+'"><div class="names">'+names+'</div><div class="line">'+esc(c.line)+'</div>';
   h+='<div class="ex">'+c.pats.map((p,pi)=>p.rows.map((r,ri)=>'<div class="chip'+(p.levels.length?'':' unused')+'"><b>'+esc(r[0].replace(/_/g,''))+'</b><span class="show">'+esc(r[1])+'</span><span class="w">'+esc(r[2])+'</span><button class="play" onclick="playCard('+ci+','+pi+','+ri+')" title="Play the whole card">&#9654;</button></div>').join('')).join('')+'</div>';
   const where=c.pats.filter(p=>p.levels.length).map(p=>esc(p.label)+': '+p.levels.map(l=>l[0]).join(', '));
   const unused=c.pats.filter(p=>!p.levels.length).map(p=>esc(p.label));

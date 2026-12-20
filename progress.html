@@ -53,11 +53,12 @@ fetch('progress.json', { cache: 'no-cache' }).then(r => r.json()).then(p => {
   document.getElementById('updated').textContent = 'Updated ' + p.updated + ' after ' + p.sessionsSoFar + ' sessions';
   document.getElementById('left').textContent = 'About ' + lo + ' to ' + hi + ' sessions left for the whole game.';
   document.getElementById('demo').textContent = p.levelsBuilt + ' of ' + p.levelsPlanned + ' levels are built and playable. Finished rows are approximate; session counts come from the session log.';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const firstOpen = left[0];
   document.getElementById('list').innerHTML = p.milestones.map(m => {
     const cls = m.done ? 'done' : (m === firstOpen ? 'next' : '');
     const est = m.done ? 'Done' : (m.sessions[0] === m.sessions[1] ? m.sessions[0] : m.sessions[0] + ' to ' + m.sessions[1]) + ' sessions';
-    return '<li class="' + cls + '"><span class="id">' + m.id + '</span><span class="name">' + m.name +
+    return '<li class="' + cls + '"><span class="id">' + esc(m.id) + '</span><span class="name">' + esc(m.name) +
       (m === firstOpen ? '<span class="tag">Next</span>' : '') +
       '</span><span class="est">' + est + '</span></li>';
   }).join('');
