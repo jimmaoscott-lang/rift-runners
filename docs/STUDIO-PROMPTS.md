@@ -121,6 +121,374 @@ The 2 edits apply after S-339; tools/studio-tests/s340_342.py parts B and E pass
 
 ---
 
+## Stability batch (Dec 20, from the code audit)
+
+Order: S-343, S-344, then sync once. Run after the tap batch (S-340 to S-342). All use prewritten code and touch no sound files and no art.
+
+---
+
+## S-343: Battle art tries again when a picture fails to load
+
+Status: ready
+Prewritten code: yes (studio-code/S-343, 2 edits, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
+Goes with: the Dec 20 code audit. Why: all 118 battle pictures load as one group, and the game remembered a failed group until the page was reloaded. One dropped picture on school Wi-Fi left every battle on plain circles.
+
+What changes for students: a short Wi-Fi drop no longer costs a student the art. If the art cannot load at all, that battle shows the plain stand-in shapes as it does today, and the next battle tries again.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-343: battle art tries again when a picture fails to load. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-343/README.md in the rift-runners repo. Then apply studio-code/S-343/edits.txt: 2 edits, in order, to src/game/sprites.ts. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/game/sprites.ts, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: src/game/CanvasBattleEngine.ts, the picture files, the white-background cut-out, tower skins, the layout.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "A battle picture that fails to load is tried two more times, and a failed load is not remembered, so the next battle tries again. (Claude, Dec 20, S-343)"
+
+Must keep working: normal art loading with no added wait; tower skins; creature portraits on intel cards; the stand-in shapes when art is missing.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-343: battle art tries again when a picture fails to load (studio-code/S-343)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync with S-344 below.
+3. Play one level. The map, towers and creatures look the same as before.
+
+CLAUDE TESTS AFTER:
+The 2 edits apply; s343_352.py checks 343 pass on the built Studio code at both sizes (a picture that fails twice still loads; a picture that keeps failing gives stand-in art, then real art in the next battle).
+
+---
+
+## S-344: A battle error shows a message in place of a frozen board
+
+Status: ready
+Prewritten code: yes (studio-code/S-344, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
+Goes with: the Dec 20 code audit. Why: an error inside the battle code repeated on every frame and left a frozen or half-drawn board with no message and no way to tell what to do.
+
+What changes for students: nothing in a normal battle. If the battle code ever fails, the student sees "Something went wrong in this battle. Press Stop, then start the level again." and the Stop button works.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-344: a battle error shows a message in place of a frozen board. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-344/README.md in the rift-runners repo. Then apply studio-code/S-344/edits.txt: 1 edit, in order, to src/game/CanvasBattleEngine.ts. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/game/CanvasBattleEngine.ts, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: everything inside the frame (stepSimulation, stepEffects, render), the HUD, the Stop button, the layout.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "If the battle loop fails, the game shows "Something went wrong in this battle. Press Stop, then start the level again." and keeps trying, so a student is never left on a frozen board with no message. (Claude, Dec 20, S-344)"
+
+Must keep working: pause, the speed button, the end screens (the loop still stops there), resize, every tower and creature.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-344: a battle error shows a message in place of a frozen board (studio-code/S-344)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now (once, after S-343).
+3. Play one level to the end. Nothing looks different, and no "Something went wrong" message shows.
+
+CLAUDE TESTS AFTER:
+The edit applies; s343_352.py checks 344 pass at both sizes (a forced error shows the message, nothing is thrown at the page, the battle carries on after, Stop works).
+
+---
+
+## Speech reliability batch (Dec 20, from the code audit)
+
+Order: S-345, S-346, S-347, then sync once. S-346 needs S-341 in first. All use prewritten code and touch no sound files and no art.
+
+---
+
+## S-345: A scorer that cannot be reached rests for 30 seconds
+
+Status: ready
+Prewritten code: yes (studio-code/S-345, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
+Goes with: the Dec 20 code audit. Why: a "too busy" answer already rested the scorer, but a request that never arrived (Wi-Fi drop, scorer down) did not. Every word then waited the full listen plus up to 5 seconds, for the rest of the session.
+
+What changes for students: when the Wi-Fi or the scorer drops, the second failed speak try turns speak mode off for 30 seconds and the student taps. Before, each word kept waiting on the scorer.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-345: a scorer that cannot be reached rests for 30 seconds. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-345/README.md in the rift-runners repo. Then apply studio-code/S-345/edits.txt: 1 edit, in order, to src/lib/speech.ts. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/lib/speech.ts, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: the scoring rules, the listen time, the 429 and 5xx handling, the speech worker address, every screen file.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "A speech scorer request that fails or times out counts as a failure. Two in a row rest the scorer for 30 seconds and the student taps. (Claude, Dec 20, S-345)"
+
+Must keep working: a normal spoken word; the 60 second rest after a busy answer; the Chrome backup switch (S-339); Tap only mode.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-345: a scorer that cannot be reached rests for 30 seconds (studio-code/S-345)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync with S-346 and S-347 below.
+3. In a level, turn the Chromebook's Wi-Fi off, press SAY IT and read a word, twice. After the second try the SAY IT button goes away and the sound choices work. Turn the Wi-Fi back on; within about a minute SAY IT is back on a new word.
+
+CLAUDE TESTS AFTER:
+The edit applies; s343_352.py checks 345 pass at both sizes (after two failed requests a third speak press sends nothing, and the tap choices are there).
+
+---
+
+## S-346: The Forge closes the mic when the word changes or the battle ends
+
+Status: ready
+Prewritten code: yes (studio-code/S-346, 3 edits, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
+Goes with: the Dec 20 code audit. Why: a listen kept running for up to 9 seconds after the word changed or the battle ended. Game sound stayed muted for that time, and a late match could count for a word no longer on screen.
+
+What changes for students: nothing in normal play. When a battle ends or the word changes mid-read, the sound comes back right away.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-346: the Forge closes the mic when the word changes or the battle ends. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-346/README.md in the rift-runners repo. Then apply studio-code/S-346/edits.txt: 3 edits, in order, to src/components/RuneForgePanel.tsx. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/components/RuneForgePanel.tsx, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: src/lib/speech.ts, payouts, the tap check, the Voice Check, the layout.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "The Forge cancels an open mic when its word changes or it closes, and drops that result. (Claude, Dec 20, S-346)"
+
+Must keep working: a normal spoken word (match, miss, tap check); pressing SAY IT again to send early; Speak First Tries; S-341's choices after two tries with nothing to score.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-346: the Forge closes the mic when the word changes or the battle ends (studio-code/S-346)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync with S-345 and S-347.
+3. In a level, read three words with SAY IT. Each scores as usual.
+
+CLAUDE TESTS AFTER:
+The 3 edits apply after S-341; s343_352.py checks 346 pass at both sizes (the word is swapped with the mic open: SAY IT is back within a second and nothing is sent to the scorer).
+
+---
+
+## S-347: A line with no saved clip is looked up once
+
+Status: ready
+Prewritten code: yes (studio-code/S-347, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
+Goes with: the Dec 20 code audit. Why: every spoken line with no saved clip asked the server for two to four files before speaking, on every tap, which delays the voice on slow school Wi-Fi.
+
+What changes for students: a line they tap to hear a second time starts sooner on slow Wi-Fi. Nothing else changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-347: a line with no saved clip is looked up once. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-347/README.md in the rift-runners repo. Then apply studio-code/S-347/edits.txt: 1 edit, in order, to src/lib/audio.ts. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/lib/audio.ts, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: the word and rule clip sprites (S-336), the voice choice, the fallback computer voice, every other function in audio.ts.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "The game remembers whether a line has a saved clip, so it asks the server once per line, not on every tap. (Claude, Dec 20, S-347)"
+
+Must keep working: saved clips still play when they exist; the computer voice still speaks when they do not; word clips; cutscene voice lines.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-347: a line with no saved clip is looked up once (studio-code/S-347)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now (once, after S-345 and S-346).
+3. In a level, tap the speaker on a message at the top of the screen twice. It speaks both times.
+
+CLAUDE TESTS AFTER:
+The edit applies; s343_352.py check 347 passes at both sizes (three presses of a toast speaker: 2 lookups for 2 files; the build before made 6).
+
+---
+
+## Small bugs batch (Dec 20, from the code audit)
+
+Order: S-348, S-349, S-350, then sync once. Each is a one or two line change. All use prewritten code and touch no sound files and no art.
+
+---
+
+## S-348: A meteor waits while the battle is paused
+
+Status: ready
+Prewritten code: yes (studio-code/S-348, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
+Goes with: the Dec 20 code audit. Why: a meteor already in flight kept falling and did its damage while the game was paused or a reading card was open.
+
+What changes for students: a meteor cast just before a pause or a reading card hangs in the air and lands when the battle goes on.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-348: a meteor waits while the battle is paused. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-348/README.md in the rift-runners repo. Then apply studio-code/S-348/edits.txt: 1 edit, in order, to src/game/CanvasBattleEngine.ts. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/game/CanvasBattleEngine.ts, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: meteor damage, aim and charge cost, every other effect, the layout.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "A meteor in flight waits while the battle is paused or held for a reading card. (Claude, Dec 20, S-348)"
+
+Must keep working: a normal meteor strike; Rally and Freeze; pause and resume.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-348: a meteor waits while the battle is paused (studio-code/S-348)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync with S-349 and S-350 below.
+3. In a level with the meteor charged, cast it and press P at once. The meteor stops in the air. Press P again and it lands.
+
+CLAUDE TESTS AFTER:
+The edit applies; s343_352.py check 348 passes at both sizes (the meteor's age does not change while paused, then it lands).
+
+---
+
+## S-349: Remove the stray 0 on the Basic Training results screen
+
+Status: ready
+Prewritten code: yes (studio-code/S-349, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
+Goes with: the Dec 20 code audit. Why: Basic Training has 0 bonus waves, and React printed that 0 on its results screen after a win.
+
+What changes for students: the lone "0" under the results on Basic Training is gone.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-349: remove the stray 0 on the Basic Training results screen. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-349/README.md in the rift-runners repo. Then apply studio-code/S-349/edits.txt: 1 edit, in order, to src/components/ResultsScreen.tsx. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/components/ResultsScreen.tsx, docs/SESSION-LOG.md.
+Leave alone: the bonus summary box itself, every other part of the results screen.
+
+Must keep working: the bonus summary after a level with bonus waves.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-349: remove the stray 0 on the Basic Training results screen (studio-code/S-349)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync with S-348 and S-350.
+3. Win Basic Training. No lone "0" shows on the results screen.
+
+CLAUDE TESTS AFTER:
+The edit applies; lint and build pass. Claude reads the Basic Training results screen for a lone 0 after the sync.
+
+---
+
+## S-350: Battle shortcut keys stay quiet behind a card or with Ctrl held
+
+Status: ready
+Prewritten code: yes (studio-code/S-350, 2 edits, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
+Goes with: the Dec 20 code audit. Why: S sent a wave and P paused behind those cards, and Ctrl+S (the browser's save) sent a wave too.
+
+What changes for students: a student typing or pressing keys while a card is open no longer sends a wave or pauses by accident.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-350: battle shortcut keys stay quiet behind a card or with Ctrl held. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-350/README.md in the rift-runners repo. Then apply studio-code/S-350/edits.txt: 2 edits, in order, to src/App.tsx. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/App.tsx, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: the Forge's own keys (1, 2, 3, F, M, H), the Settings, Seal, Loadout and Intel key handling, the layout.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "Battle shortcut keys (Escape, P, S) do nothing while a card is open over the battle or while Ctrl, Alt or the search key is held. (Claude, Dec 20, S-350)"
+
+Must keep working: S sends a wave, P pauses and Escape clears a selection or pauses when no card is open.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-350: battle shortcut keys stay quiet behind a card or with Ctrl held (studio-code/S-350)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now (once, after S-348 and S-349).
+3. In a level, press Ctrl+S. No wave starts. Press S. The wave starts.
+
+CLAUDE TESTS AFTER:
+The 2 edits apply; s343_352.py checks 350 pass at both sizes (Ctrl+S sends no wave, S sends one).
+
+---
+
+## Speed batch (Dec 20, from the code audit)
+
+Order: S-351, S-352, then sync once. Run after S-344, which changes the same file. Neither changes what a student sees; how much they help needs a real Chromebook. All use prewritten code and touch no sound files and no art.
+
+---
+
+## S-351: Ask for the reduced-motion setting once
+
+Status: ready
+Prewritten code: yes (studio-code/S-351, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
+Goes with: the Dec 20 code audit. Why: in one second of battle the game asked the browser for that setting 524 times in the test, which is wasted work on a weak Chromebook.
+
+What changes for students: nothing to see. It is meant to leave a little more of a weak Chromebook's power for drawing.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-351: ask for the reduced-motion setting once. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-351/README.md in the rift-runners repo. Then apply studio-code/S-351/edits.txt: 1 edit, in order, to src/game/CanvasBattleEngine.ts. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/game/CanvasBattleEngine.ts, docs/SESSION-LOG.md.
+Leave alone: every caller of isCalmMotion, Focus Mode, the reduced motion setting in Settings.
+
+Must keep working: Focus Mode and reduced motion still calm the effects; a Chromebook set to reduce motion is still respected, also when the setting changes mid-battle.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-351: ask for the reduced-motion setting once (studio-code/S-351)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync with S-352 below.
+3. Play one level. Effects look the same. Turn Focus Mode on; effects calm down as before.
+
+CLAUDE TESTS AFTER:
+The edit applies; s343_352.py checks 351 pass at both sizes (asked 0 times in a second of battle; the answer is off normally and on with reduced motion).
+
+---
+
+## S-352: Send the screen a battle update only when a number changed
+
+Status: ready
+Prewritten code: yes (studio-code/S-352, 2 edits, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
+Goes with: the Dec 20 code audit. Why: the whole screen was redrawn about 7 times a second during battle even when no number had changed, which competes with the battle drawing on a weak Chromebook.
+
+What changes for students: nothing to see. Crystals, waves, health and buttons update as before.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-352: send the screen a battle update only when a number changed. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-352/README.md in the rift-runners repo. Then apply studio-code/S-352/edits.txt: 2 edits, in order, to src/game/CanvasBattleEngine.ts. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/game/CanvasBattleEngine.ts, docs/SESSION-LOG.md.
+Leave alone: the fields in the snapshot, every place that calls emitSnapshot, App.tsx, BattleHUD.tsx.
+
+Must keep working: every HUD number and button; the tutorial steps; Battle Orders and Scout Reports; the end screens.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-352: send the screen a battle update only when a number changed (studio-code/S-352)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now (once, after S-351).
+3. Play one level to the end, with one tower built, one upgrade and one wave sent early. Crystals, wave count, anchor health and the power buttons all keep up.
+
+CLAUDE TESTS AFTER:
+The 2 edits apply; s343_352.py checks 352 pass at both sizes (0 updates in 2 quiet seconds where the build before sent 13; a crystal change still reaches the screen); the level-play scripts still pass.
+
+---
+
 ## Privacy batch: fonts built in, Chrome backup checker switch (Dec 20)
 
 Order: S-338, then S-339, then sync once. Both are small and touch no sound files. They do not depend on the words pack split (S-337), so they can run any time, but not in the middle of S-330 to S-332.

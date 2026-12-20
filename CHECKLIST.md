@@ -379,6 +379,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] After S-338 and S-339 are synced and verified: confirm the privacy page line that Chrome's recognizer is off (the Sheet and mic light sentences were fixed Dec 20) (audit, Dec 20)
   - [ ] Spanish teacher reviews the reworded choice paragraph in the parent letter (Dec 20)
   - [ ] Tap is always reachable batch: Mr. Scott runs S-340, S-341, S-342 and syncs; Claude tests with tools/studio-tests/s340_342.py (written and prewritten Dec 20)
+  - [ ] Four more audit batches, run in number order after S-342, one sync per batch: stability (S-343, S-344), speech reliability (S-345, S-346, S-347), small bugs (S-348, S-349, S-350), speed (S-351, S-352); Claude tests with tools/studio-tests/s343_352.py (prewritten Dec 20)
   - [ ] Audit follow-ups (Dec 20, report with Mr. Scott): mic tester and voice-fit saving behind Teacher Mode; start-up save check; art loading; crash screen; speech checker and Sheet hardening (Mr. Scott: not now)
   - [x] Parent mic letter, English and Spanish with a yes or no slip: https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html
   - [ ] Mr. Scott: have the Spanish teacher read the Spanish page; decide what an unreturned slip means (the letter says tap mode only)

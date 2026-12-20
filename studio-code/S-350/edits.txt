@@ -1,0 +1,32 @@
+S-350 edits. Apply in order. Each FIND text appears exactly once in its file. Replace it with the REPLACE text exactly, keeping every space.
+
+===== EDIT 1 of 2: src/App.tsx =====
+----- FIND -----
+      if (tutorialIdx !== null) return;
+      if (ev.key === 'Escape') {
+        if (snap.buildSel || snap.selectedDef) {
+----- REPLACE -----
+      if (tutorialIdx !== null) return;
+      // S-350: no battle shortcut with Ctrl, Alt or the search key held (Ctrl+S is the browser's), or behind a card.
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (ellOpen || killCapTipOpen || activeOrder || activeScout) return;
+      if (ev.key === 'Escape') {
+        if (snap.buildSel || snap.selectedDef) {
+
+===== EDIT 2 of 2: src/App.tsx =====
+----- FIND -----
+    tutorialIdx,
+    snap.buildSel,
+    snap.selectedDef,
+    snap.paused,
+  ]);
+----- REPLACE -----
+    tutorialIdx,
+    ellOpen,
+    killCapTipOpen,
+    activeOrder,
+    activeScout,
+    snap.buildSel,
+    snap.selectedDef,
+    snap.paused,
+  ]);

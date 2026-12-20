@@ -1,0 +1,10 @@
+S-349 edits. Apply in order. Each FIND text appears exactly once in its file. Replace it with the REPLACE text exactly, keeping every space.
+
+===== EDIT 1 of 1: src/components/ResultsScreen.tsx =====
+----- FIND -----
+        {result.win &&
+          result.bonusTotal &&
+          result.bonusTotal > 0 &&
+----- REPLACE -----
+        {result.win &&
+          (result.bonusTotal ?? 0) > 0 &&

@@ -1,0 +1,22 @@
+S-351 edits. Apply in order. Each FIND text appears exactly once in its file. Replace it with the REPLACE text exactly, keeping every space.
+
+===== EDIT 1 of 1: src/game/CanvasBattleEngine.ts =====
+----- FIND -----
+  private isCalmMotion(): boolean {
+    return (
+      this.focusMode ||
+      this.reducedMotion ||
+      (typeof window !== 'undefined' &&
+        Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches))
+    );
+  }
+----- REPLACE -----
+  // S-351: ask the browser for the reduced-motion setting once. The answer object stays up to date by itself.
+  private calmMotionQuery: MediaQueryList | null =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+
+  private isCalmMotion(): boolean {
+    return this.focusMode || this.reducedMotion || Boolean(this.calmMotionQuery?.matches);
+  }
