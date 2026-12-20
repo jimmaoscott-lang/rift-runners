@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 149: no tap-to-read sound plays in any world; S-336 loads each clip on its own (Studio 47e50c4, December 20)
+
+Mr. Scott, Dec 20: the Cloud Deck sound rule card (an | gle = angle) plays nothing when he taps the parts or the word, and "none of the tap to read sounds are working anymore on any world."
+
+- **Not the files:** the live site serves the same words sound file as GitHub (33,162,477 bytes, same clip list; cached 10 minutes, no service worker). Cloud Deck's angle, an and gle sit inside the file. On Claude's computer, tapping "Hear the word" plays the right clip on World 1, World 4 and Cloud Deck, on the live site too.
+- **The cause (sure about the mechanism, not yet seen on his device):** every word clip plays from one sound file, and the game downloads and decodes all of it before it plays any word. That file is now 69 minutes long. Decoded it needs 731 MB at 44,100 samples a second and 796 MB at 48,000 (measured in headless Chrome: 4.5 seconds on a fast machine). A school laptop or Chromebook cannot give that, the decode fails, and the game stays silent (it does not fall back to the robot voice). The file grew by about 3 MB a level, so the last levels pushed it past his device's limit. The UI file (rule card lines) needs about 230 MB the same way.
+- **Fix, S-336 (prewritten, [studio-code/S-336](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-336)):** both sound files have a simple layout: a 237-byte header, then frames of exactly 192 bytes and 24 ms each (172,719 and 49,246 frames, every one in place). The game reads the header once, then fetches only the frames of the clip it plays, plus 4 frames of lead-in: about 10 KB a word instead of 33 MB, and about 2 seconds of sound decoded instead of 69 minutes. The live site answers these byte requests (checked). A file with any other layout plays the old way.
+- **Tests on a scratch copy of 47e50c4:** lint and build pass; `s336.test.mts` 6 of 6; [s336_play.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/s336/s336_play.py) 16 of 16 at 1366 x 768, 15 of 15 at 1093 x 614, 12 of 12 at the browser's own rate: taps play, only small pieces are fetched, every played piece equals the full decode sample for sample, and 345 random clips from both files differ by 0. `w6l3_play.py` 32 of 32; `w6l4/s327_words_play.py` 9 of 11 (the same two Test 148 misses).
+- **Not tested:** a real Chromebook, real speakers. Mr. Scott's check after S-336 is the real test.
+
+**Problems:**
+1. **Rank 1 (sure it is silent; very likely this cause):** no student hears any tap-to-read word, part or rune, in any world. Reading support depends on it, and "every word can be heard" is a hard rule. [S-336](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), first.
+2. Test 148's two rank 2 problems stay (Storm Gantry clips not in the file; the S-329 choices). S-335 and S-329 after S-336.
+3. Test 148 rank 3 changes: with S-336 the words file's size no longer costs memory, so the split before World 7 is only needed if GitHub sync keeps dropping the big file.
+
+**By hand (Mr. Scott):** after S-336 syncs, on the device that was silent: "Hear the word" in a World 1 level and in Cloud Deck, and the angle rule card's parts.
+
+---
+
 ## Test 148: Storm Gantry Code and Words batches: code passes, the words sound file did not sync (Studio 47e50c4, December 20)
 
 Mr. Scott ran S-326 to S-329 and synced (b86a8db S-326; 47e50c4 S-327 and S-328 in one commit). Lint and build pass. This is the W6-L4 stage 4 test.

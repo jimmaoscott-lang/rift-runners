@@ -4,12 +4,57 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## Fix batch: word sounds silent everywhere, Storm Gantry clips (Dec 20, Tests 148 and 149)
+
+Run in this order, before the World batch:
+1. **S-336**, then Sync now. This brings back every tap-to-read sound in every world.
+2. **S-335**, then Sync now.
+3. **S-329** again (same prompt, unchanged), then Sync now.
+4. Tell Claude. Then the World batch (S-330 to S-334) may run.
+
+---
+
+## S-336: Play each word clip from its own small piece of the sound file
+
+Status: ready
+Prewritten code: yes (studio-code/S-336)
+Goes with: Test 149, problem 1 (rank 1). Run first. Sync now.
+
+Why: No tap-to-read sound plays in any world (Mr. Scott, Dec 20). Every word clip is in one 69-minute sound file, and the game unpacks all of it, about 800 MB of memory, before it plays any word. A school laptop or Chromebook cannot do that. This change loads only the few kilobytes around each clip.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-336: play word and rule clips from small pieces of their sound files. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-336/README.md in the rift-runners repo. Then apply studio-code/S-336/audio.ts.edits.txt to src/lib/audio.ts: 5 edits, in order. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in the file, stop and tell Mr. Scott.
+
+Files to change: src/lib/audio.ts, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: both sound files (public/assets/audio/words/sprite.mp3, public/assets/audio/ui/sprite.mp3) and both manifests, every other file in src/, speech checking, volumes, save data.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "Word and rule clips play from small pieces of their sound files: the game fetches only a clip's own frames (byte ranges) and never decodes a whole sound file, which needs about 800 MB and fails on school laptops. New clips are still appended to the end of the sprite at 24 kHz, 64 kbps, mono, as now; a sound file made another way plays the old whole-file way. (Claude, Dec 20, S-336)"
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; the Voice Check; Spanish clips; cutscene voices; sound effects; speech checking; save data.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-336: word clips play from small pieces of the sound file (studio-code/S-336)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now. Wait about 5 minutes for the site to update, then open the play link on the laptop or Chromebook where the sounds were silent: https://jimmaoscott-lang.github.io/rift-runners-studio/ (reload the page once).
+3. In a World 1 level and in Cloud Deck, tap "Hear the word" in the Forge: you hear the word. Miss a word on purpose: the rule card plays, and tapping "an" and "gle" on the angle card plays each part.
+4. Storm Gantry words stay silent until S-335; that is expected.
+
+The AI Studio preview window may still be silent if its server does not answer byte ranges (it then uses the old way). Judge on the play link.
+
+CLAUDE TESTS AFTER:
+audio.ts equals studio-code/S-336 applied to 47e50c4; s336.test.mts 6 of 6; s336/s336_play.py at both sizes against the live site; w6l3_play.py 32 of 32.
+
+---
+
 ## W6-L4 Storm Gantry: Words batch fix (stage 4, Dec 20, Test 148)
 
-Run before the World batch, in this order:
-1. **S-335**, then Sync now.
-2. **S-329** again (same prompt, unchanged), then Sync now.
-3. Tell Claude. Then the World batch (S-330 to S-334) may run.
+Run after S-336 (see the fix batch above): S-335, Sync now; then S-329 again, Sync now.
 
 ---
 
@@ -17,7 +62,7 @@ Run before the World batch, in this order:
 
 Status: ready
 Prewritten code: no (audio only)
-Goes with: Test 148, problem 1. Run before S-329. Sync now.
+Goes with: Test 148, problem 1. Run after S-336 and before S-329. Sync now.
 
 Why: The S-328 sync carried the manifest with 185 new clips but not the sound file itself. On GitHub the file still ends at 4,145.3 seconds and every new clip starts after that, so every Storm Gantry word, rune and part plays nothing. The same thing happened to S-319 on Cloud Deck. The two rule lines are fine (the UI sound file did sync).
 
