@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Rift Runners: privacy</title>
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:Lexend;font-weight:700;src:url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2')}
+body{margin:0;background:#0b0e24;color:#e8ecff;font-family:Lexend,sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:24px 18px 70px}
+h1{color:#ffd76a;font-size:28px;margin:0 0 4px}h2{color:#ffd76a;font-size:20px;margin:30px 0 6px}
+p,li{margin:6px 0}ul{padding-left:22px}.small{color:#aab3e8;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3a4590;padding:8px 10px;text-align:left;vertical-align:top}th{background:#141a33}
+</style></head><body><main>
+<h1>Rift Runners privacy page</h1>
+<p class="small">Updated December 20, 2026. Rift Runners is a reading game made by Mr. Scott, a special education co-teacher. It is designed to supplement reading instruction.</p>
+
+<h2>The short version</h2>
+<ul>
+<li>The game has no accounts, no sign-in and no ads.</li>
+<li>It never asks for a student's name, school ID, email or birthday.</li>
+<li>It uses the microphone only when a student taps a speak button. Tapping to answer always works in place of speaking.</li>
+<li>The game does not save recordings. The program that scores a reading keeps nothing.</li>
+<li>No analytics or tracking tools are in the game.</li>
+</ul>
+
+<h2>What stays on the student's device</h2>
+<p>Progress, settings, the nickname a student picks, and the student's practice history are saved in the browser on that device. The nickname never leaves the device. Clearing the browser data erases them.</p>
+
+<h2>The student code</h2>
+<p>The teacher gives each student a short random code, such as RR-7K4M. The code holds no initials, ID numbers or class period. The list that matches codes to names stays with the teacher, outside the game and outside the game's public code.</p>
+
+<h2>What goes to the teacher</h2>
+<p>At the end of a level, the game sends one small record to the teacher's own Google Sheet in the teacher's school Google account. The record holds the student code, the date, the level, counts of words read right and wrong, the missed words from the game's own word lists, which supports were on, and how each word was checked. It holds no names, no audio and no typed text. Only the teacher can open the Sheet.</p>
+
+<h2>What happens when a student speaks</h2>
+<ol>
+<li>The student taps a speak button. The browser asks for permission to use the microphone.</li>
+<li>The game listens only while the student is reading the word, and stops a moment after the voice stops. One recording lasts a few seconds. Longer passages, such as a Rift Seal, are a bit longer.</li>
+<li>The short recording goes over a secure connection to a small scoring program run by Mr. Scott on Cloudflare. That program passes it to Microsoft Azure Speech, which scores how the word was said, and sends the score back.</li>
+<li>The scoring program stores no audio, no words and no logs of who spoke. The game stores no audio. Microsoft's own terms for Azure Speech cover what Microsoft does with audio it receives.</li>
+</ol>
+<p>The browser's own built-in speech recognizer, which sends audio to Google, is turned off in the game.</p>
+
+<h2>Where the game loads from</h2>
+<p>The game and its fonts, pictures and sounds load from <b>jimmaoscott-lang.github.io</b>, a GitHub Pages site. The speech scorer is at <b>rift-runners-speech.jimmaoscott.workers.dev</b>. The game contacts no other address.</p>
+
+<table>
+<tr><th>Information</th><th>Where it goes</th></tr>
+<tr><td>Progress, settings, nickname</td><td>Stays on the device</td></tr>
+<tr><td>Student code and level records</td><td>The teacher's Google Sheet</td></tr>
+<tr><td>A few seconds of voice, only after a speak tap</td><td>The scoring program, then Microsoft Azure Speech for scoring. Not saved by the game.</td></tr>
+<tr><td>Names, IDs, emails, locations</td><td>Never collected</td></tr>
+</table>
+
+<h2>Choices families have</h2>
+<ul>
+<li>A student can use the whole game by tapping, with no microphone at all. A teacher can turn the microphone off for a student.</li>
+<li>A family can ask the teacher to remove their child's records from the Sheet.</li>
+<li>A family can ask any question about the game through the child's teacher.</li>
+</ul>
+
+<h2>Open source</h2>
+<p>The game's code is public. It holds no student information. The code and this page are at <a style="color:#7dd3ff" href="https://github.com/jimmaoscott-lang/rift-runners">github.com/jimmaoscott-lang/rift-runners</a>.</p>
+
+<p class="small">This page describes how the game is designed to work. It is not legal advice.</p>
+</main></body></html>

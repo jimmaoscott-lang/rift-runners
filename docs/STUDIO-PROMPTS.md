@@ -4,6 +4,101 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## Privacy batch: fonts built in, Chrome's backup checker off (Dec 20)
+
+Order: S-338, then S-339, then sync once. Both are small and touch no sound files. They do not depend on the words pack split (S-337), so they can run any time, but not in the middle of S-330 to S-332.
+
+---
+
+## S-338: Put Cinzel and JetBrains Mono inside the game
+
+Status: ready
+Prewritten code: no (Claude tested the same steps on a scratch copy of Studio cc62619: lint and build pass, both fonts load, the page contacts no Google font address)
+Goes with: docs/IT-PROPOSAL.md, "Owed before Stage 1", item 4. Why: the game asks Google's font servers for these two fonts on every load. With them inside the game, the only addresses left are the game's own site and the speech scorer, which is simpler for school IT and for the privacy page: https://jimmaoscott-lang.github.io/rift-runners/privacy.html
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-338: bundle the two Google fonts so the game stops calling Google. Do only this task.
+
+Steps, in order:
+1. In package.json add two dependencies, both licensed OFL-1.1: @fontsource/cinzel and @fontsource/jetbrains-mono (latest versions). Install with npm install --legacy-peer-deps.
+2. In src/main.tsx, directly above the line import './index.css';, add exactly these five lines:
+import '@fontsource/cinzel/latin-600.css';
+import '@fontsource/cinzel/latin-700.css';
+import '@fontsource/cinzel/latin-800.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-600.css';
+3. In index.html delete these three lines and nothing else: the two <link rel="preconnect"> lines for fonts.googleapis.com and fonts.gstatic.com, and the <link href="https://fonts.googleapis.com/css2?family=Cinzel..."> line.
+4. Add this line to docs/SESSION-LOG.md: "Cinzel and JetBrains Mono (SIL Open Font License 1.1, from the @fontsource packages) are now bundled in the build."
+
+Files to change: package.json, package-lock.json, src/main.tsx, index.html, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: src/index.css (the --display-font and --mono-font names stay as they are), the Lexend and OpenDyslexic files in public/assets/fonts, every other file.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "Cinzel and JetBrains Mono are bundled with the game (@fontsource packages, OFL). The game loads no fonts from Google. Do not add a Google Fonts link back. (Claude, Dec 20, S-338)"
+
+Must keep working: Lexend and OpenDyslexic text; every heading and number that uses Cinzel or JetBrains Mono looks the same as before.
+
+Run npm run lint and npm run build. Then check the built site in dist: no file may mention fonts.googleapis.com or fonts.gstatic.com.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The game looks the same: titles and number readouts keep their usual fonts.
+3. Sync with S-339 below.
+
+CLAUDE TESTS AFTER:
+Built site contains the Cinzel 600, 700 and 800 files and JetBrains Mono 500 and 600 files; a page load at both sizes contacts only jimmaoscott-lang.github.io and the speech worker; document.fonts reports Cinzel and JetBrains Mono loaded; w6l3_play.py still passes.
+
+---
+
+## S-339: Turn off Chrome's backup checker
+
+Status: ready
+Prewritten code: yes, one edit (below), tested on a scratch copy of Studio cc62619
+Goes with: docs/IT-PROPOSAL.md, "Owed before Stage 1", item 3. Why: Chrome's own speech engine sends audio to Google. Azure already judges every spoken word, and the Chrome engine only backs it up (Mr. Scott, Dec 7). With it off, no student audio can reach Google from the game.
+
+What changes for students: if the speech scorer is busy, down or on a cool-down, the speak button shows the existing "Tap mode still works for everything" message and the student taps instead. Before, Chrome's looser check would take over. Tap mode is unchanged and always works.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-339: turn off the Chrome speech engine for good. Do only this task.
+
+In src/lib/speech.ts, find this text (it appears exactly once):
+
+  private getSpeechRecCtor(): any {
+    if (typeof window === 'undefined') return null;
+    return (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition || null;
+  }
+
+Replace it with exactly:
+
+  private getSpeechRecCtor(): any {
+    // S-339: Chrome's own speech engine sends audio to Google, so it stays off.
+    return null;
+  }
+
+If that text is not in the file, stop and tell Mr. Scott. Change nothing else in the file. Do not delete the Chrome backup code that uses this function; it simply never runs now.
+
+Files to change: src/lib/speech.ts, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: Azure scoring, the speech worker address, tap mode, Tap only mode, voice fits, the teacher report fields (the "checker" field may still hold "chrome" in old records).
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "Chrome's built-in speech engine is off. Azure is the only speech checker; when it is unavailable the student taps. No audio goes to Google. Do not turn it back on. (Mr. Scott, Dec 20, S-339)"
+
+Must keep working: tap mode for every word and rune; Azure speaking; the Voice Check; Spanish supports; save data.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-339: Chrome speech engine turned off (getSpeechRecCtor returns null)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now (once, after S-338).
+3. On the play link, a speak tap still scores with the Azure scorer. Turn the Wi-Fi off for a moment and tap Speak: the game says speaking is unavailable and tap mode still works.
+
+CLAUDE TESTS AFTER:
+speech.ts equals Studio cc62619 plus this one edit; with a stubbed SpeechRecognition on the page, engine() is never "chrome" and the stub is never constructed; the stage 1 address check (tools/studio-tests/stage1_network_check.py) lists only the game's site and the speech worker.
+
 ## Fix batch: word sounds silent everywhere, Storm Gantry clips (Dec 20, Tests 148 and 149)
 
 Updated Dec 20 evening (Test 150):

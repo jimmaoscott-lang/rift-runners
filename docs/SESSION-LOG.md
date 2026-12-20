@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 20, 2026: privacy page, parent mic letter, S-338 and S-339 (Sonnet)
+
+Wrote `privacy.html` and `parent-letter.html` (English and Spanish, yes or no slip), added both to the deploy copy list and `test-links.html`. Wrote S-338 (bundle Cinzel and JetBrains Mono with @fontsource) and S-339 (Chrome backup checker off: getSpeechRecCtor returns null). Both tested on a scratch copy of Studio cc62619: lint and build pass, built site has no Google font address, Cinzel 700 and JetBrains Mono 500 load, page contacts only its own site and the speech worker. Not tested: a real mic, Azure, the Spanish page wording (needs the Spanish teacher). Privacy page says no Chrome engine and no Google fonts, true once S-338 and S-339 are synced. Retention claim kept to what the repo shows: the game and the worker store no audio; Microsoft's terms for Azure Speech are cited, not summarized.
+
+---
+
 ## Dec 20, 2026: Test 150, S-336 synced, S-335 sound file dropped again (Opus)
 
 Studio pulled: 7758a29 (S-336; audio.ts cmp equal to /home/claude/scratch), cc62619 (S-335: manifest only, 185 W6-L4 "en" entries moved to 4,145.5 to 4,363.3 s, 0 others; AI Studio log says step 2, 34,910,637 bytes; GitHub sprite.mp3 still 33,162,477). Conclusion: the AI Studio sync drops the words sprite above about 33 MB. Checked S-330 to S-332 edit files against cc62619: 37 edits, each FIND once. Statuses: S-335 built, not fixed; S-329 and S-333 on hold. Next session (Opus): prewrite S-337, the words pack split, then retarget S-329 and S-333. Docs: Test 150, STATUS, CHECKLIST, prompts.

@@ -374,6 +374,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Voice fit: cover dropped final consonants; count Spanish fits apart from personal voice profiles in the teacher note
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")
 - [x] IT Stage 1 prompts written with prewritten code (Dec 6; S-121 and S-122 run, synced and passed, Test 63, Dec 7): S-121 (Tap only mode, no microphone) and S-122 (safer teacher code change). Mr. Scott confirmed the decisions Dec 6 (tap only OFF by default, changed later Dec 6: the mic stays on and a teacher turns it off if IT asks; no in-game code reset; Builder code off once a custom code is set). Run S-121 first, then S-122. Address check done: today's only extra address is one /health call to the speech worker at page load
+- [ ] Privacy batch (Dec 20): S-338 (bundle Cinzel and JetBrains Mono) and S-339 (Chrome backup checker off), then sync once. Mr. Scott runs both, Claude tests (docs/STUDIO-PROMPTS.md)
+  - [x] Privacy page written: https://jimmaoscott-lang.github.io/rift-runners/privacy.html. Accurate once S-338 and S-339 are synced
+  - [x] Parent mic letter, English and Spanish with a yes or no slip: https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html
+  - [ ] Mr. Scott: have the Spanish teacher read the Spanish page; decide what an unreturned slip means (the letter says tap mode only)
 - [ ] IT proposal (docs/IT-PROPOSAL.md, Dec 6): before it goes to IT, a teacher-locked Stage 1 setting (speak buttons hidden, no speech worker check), a changeable teacher lock code, Mr. Scott's call on the Chrome backup engine, and a live browser check of the addresses
   - [x] Stage 1 setting, changeable teacher code and the address check done (S-121, S-122, Test 63: with Tap only on, the game reaches only its own address and Google Fonts). Left: Mr. Scott's call on the Chrome backup engine
 - [ ] Dashboards (plan in docs/IT-PROPOSAL.md, Dec 6): on-device teacher report first, then Google Sheet reports and an admin totals sheet once the district approves

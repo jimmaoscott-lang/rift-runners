@@ -63,8 +63,9 @@ The full proposal is the Claude doc linked above ("Rift Runners: Proposal for IT
 **Owed before Stage 1 (from the code check above):**
 1. A teacher-locked Stage 1 setting: speak buttons hidden and no `/health` call to the speech worker. Prompt written Dec 6: S-121 (waits for Mr. Scott to confirm the default).
 2. Teacher can change the teacher lock code. A bare change box already exists in Settings; S-122 (written Dec 6) makes it safe and closes the public Builder code on devices with a custom code.
-3. Mr. Scott decides: Chrome backup engine off when Azure is online, or off entirely.
-4. Optional: bundle Cinzel and JetBrains Mono in the game to drop the two font addresses.
+3. Chrome backup engine: Mr. Scott chose off entirely (Dec 20). Prompt S-339 written.
+4. Bundle Cinzel and JetBrains Mono in the game to drop the two font addresses: prompt S-338 written Dec 20.
+6. Families: privacy page https://jimmaoscott-lang.github.io/rift-runners/privacy.html and parent letter https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html (Dec 20).
 5. A live browser test that only the Stage 1 addresses are contacted. Baseline run Dec 6 (docs/IT-STAGE1-CHECK.md): today the only extra address is one `/health` call to the speech worker at page load. Rerun with `tools/studio-tests/stage1_network_check.py` after S-121.
 
 ## Dashboard plan

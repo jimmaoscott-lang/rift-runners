@@ -6,6 +6,7 @@ Every outside asset used in the game. Only CC0, OFL or similarly open licenses.
 |---|---|---|---|
 | Lexend font | `assets/fonts/lexend-*.woff2` | The Lexend Project Authors | SIL Open Font License 1.1 (`assets/fonts/LEXEND-OFL.txt`) |
 | OpenDyslexic font | `assets/fonts/opendyslexic-*.woff2` | Abbie Gonzalez | SIL Open Font License 1.1 (`assets/fonts/OPENDYSLEXIC-OFL.txt`) |
+| Cinzel and JetBrains Mono fonts | Studio build, from the `@fontsource/cinzel` and `@fontsource/jetbrains-mono` packages (S-338) | The Cinzel Project Authors; JetBrains | SIL Open Font License 1.1 |
 | Voice audio | `assets/audio/` | Made with Azure AI Speech neural voices | Generated for this project (see DESIGN.md open question 4) |
 | Cut scene videos (3 per level) | `assets/video/` | Generated with Google Gemini, by Mr. Scott | Generated for this project; subject to Google's Gemini terms of use (DESIGN.md section 4.4) |
 | Painted maps, character pictures and level card stills | `assets/art/` | Generated with Google Gemini, by Mr. Scott, for this project (copied from his Studio build; backgrounds removed and files resized by Claude) | Generated for this project; subject to Google's Gemini terms of use |
