@@ -16,7 +16,7 @@ Run in this order, before the World batch:
 
 ## S-336: Play each word clip from its own small piece of the sound file
 
-Status: ready
+Status: built, checked (Studio 7758a29: audio.ts equals the tested file; Mr. Scott, Dec 20: words play again in the earlier levels)
 Prewritten code: yes (studio-code/S-336)
 Goes with: Test 149, problem 1 (rank 1). Run first. Sync now.
 
