@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 150: S-335 recorded the clips, but the words sound file did not sync again (Studio cc62619, December 20)
+
+Mr. Scott ran S-336 (7758a29) and S-335 (cc62619). He is out of AI Studio time until the morning of Dec 21; S-329 was not run.
+
+- **S-336:** src/lib/audio.ts at 7758a29 is byte for byte the tested scratch file. Mr. Scott: words play again in the earlier levels. Rank 1 from Test 149 closed.
+- **S-335:** AI Studio took step 2 (recorded all 185 again) and reports its file as 4,363.80 seconds, 34,910,637 bytes. On GitHub only the manifest changed: all 185 Storm Gantry entries moved (4,145.5 to 4,363.3 seconds), no other clip moved, no Spanish clip moved. **sprite.mp3 is unchanged** (33,162,477 bytes, 4,145.28 seconds), so all 185 still point past its end and Storm Gantry stays silent.
+- **Why (fairly sure):** this is the third time the words sound file has not synced. Every version up to 33,162,477 bytes reached GitHub (S-314, S-315, S-324, S-325); the two versions of about 34.8 MB (S-328, S-335) did not, and the sync gives no error. A size limit in AI Studio's GitHub sync near 33 to 34 MB fits (the file goes up as text, about a third larger, so near 45 MB). S-319 at 32.6 MB also failed once, so the limit is not certain, but appending more clips to this file will not work.
+- **Fix: split the words pack (S-337, to be written by Claude, Opus).** Storm Gantry and later clips go into a second sound file (for example public/assets/audio/words2/, its own manifest), each file kept well under 30 MB. AI Studio's own copy of words/sprite.mp3 starts with the GitHub file byte for byte (append only), so it is cut back to exactly 33,162,477 bytes and matches GitHub again. With S-336, a second file costs no memory; audio.ts needs only to read the second manifest and know which file each clip is in. Then S-329 (151 choices) and S-333 (9 card clips) are rewritten to add to the new file.
+- **Still fine to run now:** S-330, S-331, S-332 (code only; all 37 edits checked against cc62619: each FIND appears exactly once).
+- **Not tested:** audio by ear, a Chromebook.
+
+**Problems:**
+1. Rank 2 (sure): every Storm Gantry word, rune and part is still silent; the 151 tap choices are not recorded. S-337, then S-329 and S-333 retargeted.
+2. Rank 2 (fairly sure): the words sound file cannot grow any more through the GitHub sync. Every new level needs the split.
+
+---
+
 ## Test 149: no tap-to-read sound plays in any world; S-336 loads each clip on its own (Studio 47e50c4, December 20)
 
 Mr. Scott, Dec 20: the Cloud Deck sound rule card (an | gle = angle) plays nothing when he taps the parts or the word, and "none of the tap to read sounds are working anymore on any world."

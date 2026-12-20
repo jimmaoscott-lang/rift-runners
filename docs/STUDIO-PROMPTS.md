@@ -6,11 +6,12 @@ Newest at the top.
 
 ## Fix batch: word sounds silent everywhere, Storm Gantry clips (Dec 20, Tests 148 and 149)
 
-Run in this order, before the World batch:
-1. **S-336**, then Sync now. This brings back every tap-to-read sound in every world.
-2. **S-335**, then Sync now.
-3. **S-329** again (same prompt, unchanged), then Sync now.
-4. Tell Claude. Then the World batch (S-330 to S-334) may run.
+Updated Dec 20 evening (Test 150):
+1. **S-336**: done (Studio 7758a29). Words play again in every earlier level.
+2. **S-335**: run, but its sound file did not reach GitHub (the third time). AI Studio's GitHub sync drops the words sound file once it grows past about 33 MB.
+3. **Next, Mr. Scott (any time, code only, no sound):** S-330, S-331, S-332, then Sync now. Checked: all 37 edits still apply after S-336.
+4. **Next, Claude (Opus):** write S-337, the words pack split (Storm Gantry and later clips go into a second, smaller sound file). Then S-329 and S-333 are rewritten for the new pack.
+5. **Do not run** S-329, S-333 or S-334 until then.
 
 ---
 
@@ -54,13 +55,13 @@ audio.ts equals studio-code/S-336 applied to 47e50c4; s336.test.mts 6 of 6; s336
 
 ## W6-L4 Storm Gantry: Words batch fix (stage 4, Dec 20, Test 148)
 
-Run after S-336 (see the fix batch above): S-335, Sync now; then S-329 again, Sync now.
+S-335 ran (Test 150) and did not fix the sound file. See the fix batch above for the order now.
 
 ---
 
 ## S-335: Storm Gantry clips: the words sound file did not reach GitHub
 
-Status: ready
+Status: built; the sound file did not sync again (Test 150, Studio cc62619: manifest moved, sprite.mp3 unchanged at 33,162,477 bytes; AI Studio's copy is 34,910,637). Replaced by the words pack split (S-337, to be written)
 Prewritten code: no (audio only)
 Goes with: Test 148, problem 1. Run after S-336 and before S-329. Sync now.
 
@@ -145,7 +146,7 @@ Diff is drawing only; s330_332.test.mts; w6l4_play.py at both sizes; stage 6 tes
 
 ## S-333: Nine new clips for the Storm Gantry cards
 
-Status: ready
+Status: on hold: do not run. Same reason as S-329; retargeted after S-337
 Prewritten code: no (audio only)
 Goes with: W6-L4 stage 5. Run after S-332. Sync now.
 
@@ -287,7 +288,7 @@ Studio equals studio-code/S-330; s330_332.test.mts after S-332.
 
 ## S-329: Storm Gantry clips: tap choices
 
-Status: ready (not in the 47e50c4 sync; run again after S-335)
+Status: on hold: do not run. It appends to the words sound file, which can no longer sync; it will be retargeted to the new words pack after S-337
 Prewritten code: no (audio only)
 Goes with: W6-L4 stage 3. Run after S-328. Sync now.
 

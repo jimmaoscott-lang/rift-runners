@@ -4,6 +4,10 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 20, 2026: Test 150, S-336 synced, S-335 sound file dropped again (Opus)
+
+Studio pulled: 7758a29 (S-336; audio.ts cmp equal to /home/claude/scratch), cc62619 (S-335: manifest only, 185 W6-L4 "en" entries moved to 4,145.5 to 4,363.3 s, 0 others; AI Studio log says step 2, 34,910,637 bytes; GitHub sprite.mp3 still 33,162,477). Conclusion: the AI Studio sync drops the words sprite above about 33 MB. Checked S-330 to S-332 edit files against cc62619: 37 edits, each FIND once. Statuses: S-335 built, not fixed; S-329 and S-333 on hold. Next session (Opus): prewrite S-337, the words pack split, then retarget S-329 and S-333. Docs: Test 150, STATUS, CHECKLIST, prompts.
+
 ## Dec 20, 2026: Test 149, word sounds silent everywhere; S-336 prewritten (Opus)
 
 Mr. Scott: no tap-to-read sound in any world (Cloud Deck rule card first). Moved this session to the rift-runners environment and added jimmaoscott-lang.github.io (his approval). Live words sprite equals GitHub's (33,162,477 bytes, max-age 600, no service worker). Headless taps play on w1-l2, w4-l1, w6-l3 locally and live, so the code path works; `decodeAudioData` of the whole words sprite needs 731 MB at 44.1 kHz and 796 MB at 48 kHz, which a school laptop cannot give. Both sprites: ID3 45 bytes, Info frame (LAME tag delay 576) to byte 237, then constant 192-byte 24 ms frames (checked every frame). Calibrated on the live site: a byte-range slice decodes to the full decode exactly with sample offset 1,105 (576 + 529). Wrote S-336 on a scratch worktree of 47e50c4 (/home/claude/scratch, tags s336base, s336): `parseMp3Layout`, `mp3ClipRange` (4 frames lead-in; 2 gave a 1.7% miss from the bit reservoir), `loadSpriteLayout`, `loadSpriteClip` (80 kept), fallback to the whole file only for other layouts or no range support. Tests: `tools/studio-tests/s336/s336.test.mts` 6 of 6; `s336/s336_play.py` 16 of 16, 15 of 15, 12 of 12 (RATE=0), bulk 345 clips exact; w6l3_play 32 of 32; s327_words_play 9 of 11 (as Test 148). studio-code/S-336 made with mkedits_all and checked. Prompt S-336 runs first, before S-335 and S-329.
