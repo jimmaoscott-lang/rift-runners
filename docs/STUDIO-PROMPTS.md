@@ -4,6 +4,61 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## W6-L3 Cloud Deck: close fix (stage 9, Dec 20)
+
+One prompt: S-325, then Sync now. Then tell Claude.
+
+---
+
+## S-325: Six tap choices still sound like the real word
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: Mr. Scott's stage 8 listening list, Dec 20 (twentigh, dirtigh, sixtigh, windigh, fiftigh, and the empty row). Sync now.
+
+Why: S-323 re-recorded the five Hangar Nine "igh" choices, and the voice still read them as twenty, dirty, sixty, windy and fifty. Claude measured the takes: the last vowel of sixtigh and fiftigh stays "ee" from start to end, with no "eye" in it. The plain spelling has now failed twice, so this time the voice reads the hint spelling only. Mr. Scott's list also named "embty"; that clip is no longer used (S-322 made it "emply"), so the take for emply is redone the same way.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-325: re-record 6 clips in public/assets/audio/words/sprite.mp3. Audio only: change no code. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json (the "en" entries of these 6 clips only), docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, the "es" Spanish audio, UI sounds and rule clips.
+
+The last two takes of these words came out as the real word. This time do NOT give the voice the key spelling at all. Give the voice ONLY the text in the "Say this" column, exactly as written. Save the clip under the key name in the first column, exactly as it is.
+
+Voice Leda, American English, one word, normal speed, no pause in the middle.
+
+| Key name | Say this | Must sound like | Must NOT sound like |
+| twentigh | twen-tie | TWEN + tie (as in "neck tie") | twenty |
+| dirtigh | dir-tie | DIR + tie | dirty |
+| sixtigh | six-tie | SIX + tie | sixty |
+| windigh | win-dye | WIN + dye (rhymes with "high") | windy |
+| fiftigh | fif-tie | FIF + tie | fifty |
+| emply | emp-lee | EMP + lee (an l, no t) | empty |
+
+The last sound of the first five must be the "eye" sound in "high", "my" and "tie", held to the end. If it ends in "ee", it is wrong: record it again.
+
+Check each take before packing: have the model write down what it hears. Reject any take it writes as twenty, dirty, sixty, windy, fifty or empty, and record it again. In your reply, list each key with what the model heard.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Append the new takes to the end of the sprite; do not move any other clip. Afterwards, check that every clip in the manifest ends before the end of sprite.mp3, and say so in your reply.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-325: re-recorded twentigh, dirtigh, sixtigh, windigh, fiftigh and emply from hint spellings (Mr. Scott's stage 8 list)" with the check:audio output and what the model heard for each.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. AI Studio's reply lists all 6 keys, and none was heard as the real word.
+3. Sync now. Then tell Claude.
+
+CLAUDE TESTS AFTER:
+Only those 6 "en" entries move; the sound file changed and starts with the old one byte for byte; every clip ends inside it; the last vowel of each "igh" take glides from "ah" to "ee" (first formant falls) and is not a flat "ee" like twenty; listening page rebuilt with the 6 under Changed only.
+
+---
+
 ## W6-L3 Cloud Deck: Fixes batch (stage 7, Dec 20)
 
 Run in this order: S-321 (the ear card trim, if not run yet), S-322, then S-323 (Sync now), then S-324 (Sync now). Then tell Claude. Then play Cloud Deck (stage 8).

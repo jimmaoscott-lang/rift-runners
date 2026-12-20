@@ -501,8 +501,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W6-L3 stage 6 (Claude, Dec 20, Test 144): World batch passes (code match, browser 32 of 32, looks 10 of 10, Lab equals stage 2, golden 0 moved); two rank 2: S-319's five clips are not in the sound file, and 31 clips from the listening list (embty replaced by emply)
   - [x] Mr. Scott: run the Fixes batch S-322, S-323 (Sync now), S-324 (Sync now); tell Claude (Studio ee5a73d, 08937e4)
   - [x] W6-L3 stage 7 check (Claude, Dec 20, Test 145): exactly the 36 clips moved, the sound file changed and holds every clip, S-322 equals studio-code, browser 32 of 32; listening page rebuilt with the 36 under Changed only
-  - [ ] Mr. Scott: listen to the 36 (Changed only) and the ear card; send Copy my list only if something is wrong
-  - [ ] W6-L3 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic (first real test of the le speech rule)
+  - [x] Mr. Scott: listen to the 36 (Changed only) and the ear card (Dec 20: ear card OK; 6 still wrong: twentigh, dirtigh, sixtigh, windigh, fiftigh and the empty row)
+  - [x] W6-L3 stage 8 (Mr. Scott, Dec 20): played Normal and Expert with the mic; the game test passed
+  - [x] W6-L3 stage 9 (Claude, Dec 20, Test 146): closed on play; golden set saved (golden_08937e4_w6l3.json); w6-l2 and w6-l1 golden 0 moved; S-325 written (6 clips from hint spellings)
+  - [ ] Mr. Scott: run S-325, Sync now, tell Claude
+  - [ ] Claude: check S-325 and rebuild the listening page (6 under Changed only); Mr. Scott listens to the 6
+  - [ ] W6-L4 brief (Claude, Opus): starts when S-325 passes (rank 2 rule)
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list
 - [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):

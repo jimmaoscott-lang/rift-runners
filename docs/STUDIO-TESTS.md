@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 146: Cloud Deck closed on play; six tap choices still sound like the real word (Studio 08937e4, December 20)
+
+Mr. Scott played Cloud Deck on Normal and Expert with the mic (stage 8): the game test passed. He listened to the 36 changed clips and the ear card: the ear card is OK; six clips still sound just like the correct word. No new sync since Test 145.
+
+- **Golden set saved** for Cloud Deck on Studio 08937e4 ([golden_08937e4_w6l3.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/golden_08937e4_w6l3.json), seed 101): Easy best 20 of 20, Normal best 20 of 20, Hard best 20 of 20, Expert best 19 of 20 (90% Anchor). Hangar Nine and Skyport Docks golden sets: 0 plans moved.
+- **The five "igh" choices (Hangar Nine):** twentigh, dirtigh, sixtigh, windigh and fiftigh were re-taken in S-323 and still read as twenty, dirty, sixty, windy and fifty. Measured on the sound file with Praat: the last vowel of sixtigh and fiftigh stays a flat "ee" from start to end (first formant about 400 Hz the whole way); a real "eye" starts much higher and falls. dirtigh and windigh are less clear on the meter, and his ear says the same thing. The voice turns the made-up spelling into the real word, and the hint in S-323 was only a fallback. S-325 makes the hint spelling the only text the voice gets.
+- **"embty" on his list:** that clip is no longer used anywhere: S-322 made the choice "emply", and the listening page's empty row shows ampty and emply. The meter does find an l-like stretch in the emply take, but his ear is the final check, so S-325 redoes emply from "emp-lee" too. If he heard "embty" itself somewhere in the game, he should say where.
+- **Not tested:** how the clips sound, the real mic, the speech worker, a Chromebook. No browser run this session (no new sync).
+- **How sure:** sure about the golden set; fairly sure about sixtigh and fiftigh from the meter; the rest rests on his ear.
+
+**Problems:**
+1. Rank 2 (sure): five Hangar Nine tap choices and the empty row's choice sound like the right answer, so a student hears two right answers. [S-325](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). The W6-L4 brief waits until it passes.
+2. Rank 3 (carried): the words sound pack is 33.1 MB of the 50 MB file limit; it must split before World 7 Level 2.
+
+**By hand (Mr. Scott):** run S-325 and sync; after Claude rebuilds the listening page, listen to the 6 under Changed only.
+
+---
+
 ## Test 145: Cloud Deck Fixes batch passes, S-321 to S-324 (Studio ee5a73d and 08937e4, December 20)
 
 Mr. Scott ran S-321 to S-324 and synced twice (ee5a73d: S-321, S-322, S-323; 08937e4: S-324). Lint and build pass. This is the W6-L3 stage 7 check.
