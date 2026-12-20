@@ -4,6 +4,46 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-321: Trim the silent end of the ear rule card
+
+Status: ready
+Prewritten code: none needed (one number in a sound list)
+Goes with: Mr. Scott's learning card check, Dec 20 (rule.ear.v1 marked Fix timing). Run any time, before or after the Cloud Deck World batch. Sync with the next sync.
+
+Why: Claude measured the clip. Leda's voice ends at 12.72 seconds, but the clip runs to 13.86 seconds, so the card sits through more than a second of silence before it goes on (the other rule cards end about 0.3 seconds after the voice). Shortening the clip's length to 12.87 seconds keeps 0.15 seconds of quiet after the voice and cuts the rest. No new recording.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-321: shorten one rule card clip. Do only this task. Change one number.
+
+File to change: public/assets/audio/ui/manifest.json, the "rule.ear.v1" entry only. Also add a docs/SESSION-LOG.md entry.
+Leave alone: the sprite file public/assets/audio/ui/sprite.mp3 (do not re-record or re-pack anything), every other entry in the manifest, everything in src/, the words sound pack, and every level.
+
+In public/assets/audio/ui/manifest.json find this exact text (it appears once):
+    "rule.ear.v1": [
+      1023.8971,
+      13.8555
+    ],
+and replace it with:
+    "rule.ear.v1": [
+      1023.8971,
+      12.87
+    ],
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-321: trimmed the silent end of rule.ear.v1 (13.8555 to 12.87 seconds) from Mr. Scott's learning card check."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync (with the next sync of the batch).
+3. On the learning card page, the ear card says "Re-recorded since you marked it: check again". Play it: the line ends with "the same sound." and the card goes on with no long silence.
+
+CLAUDE TESTS AFTER:
+Only the rule.ear.v1 entry changed, to [1023.8971, 12.87]; the sprite bytes are the same; the clip's last 0.15 seconds are quiet and the voice is not cut; learning card page test passes.
+
+---
+
 ## W6-L3 Cloud Deck: the three batches (stage 2, Dec 20)
 
 Run in this order. Each batch ends with a sync.

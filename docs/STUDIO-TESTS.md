@@ -23,6 +23,8 @@ Mr. Scott ran the Code and Words batches and synced (9b88231 S-312, 7d67940 S-31
 
 **By hand (Mr. Scott):** on the listening page, tick Changed only, Play changed, mark wrong clips, and Copy my list. On the learning card page, play the two new cards.
 
+**Learning card check (Mr. Scott, Dec 20):** 54 cards OK, including rule.cle.v1 and rule.vcccv.v1. One marked Fix timing: rule.ear.v1 (Charger Ridge). Claude measured it: the voice ends at 12.72 s and the clip runs to 13.86 s, so more than a second of silence plays at the end (other rule cards end about 0.3 s after the voice); a 0.9 s pause between its two sentences is a little long but sits at a sentence break. Rank 3, fix [S-321](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md): the clip length becomes 12.87 s, no new recording.
+
 ---
 
 ## Test 142: S-311 passes, Hangar Nine is closed (Studio 6ead68e, December 19)

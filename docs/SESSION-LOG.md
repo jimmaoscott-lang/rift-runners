@@ -4,6 +4,10 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 20, 2026 (Opus): learning card check, S-321
+
+Mr. Scott's learning card list: 54 OK (both Cloud Deck cards among them), rule.ear.v1 Fix timing. Cut the clip from the Studio ui sprite (c5eee7d) and measured it with ffmpeg: voice ends at 12.72 s (silencedetect -38 dB), clip length 13.8555 s, tail -45.9 dB after 12.87 s; one 0.88 s pause between sentences (eer and air have none over 0.73 s). Wrote S-321: the manifest length becomes 12.87, no re-record. Test 143 note added; CHECKLIST and STATUS updated.
+
 ## Dec 20, 2026 (Opus): W6-L3 Cloud Deck stage 4, Test 143 (Studio c5eee7d)
 
 Mr. Scott synced S-312 to S-315. Studio pulled (read only), lint and build pass. Code files byte for byte the scratch copy; BUILD.md lines in. Clips: 315 words, runes, parts and choices plus 2 rule lines, 0 older moved, check:audio only "extra key" on new clips. s313.test CLIPS=1 7 of 7; s312.test 6 of 7 (expected: its older-level check predates S-313's Hangar Nine link). New `tools/studio-tests/w6l3/s313_words_play.py` 10 of 10 at both sizes. Merged both drafts into docs/word-ipa.json (3,906). Listening page rebuilt with `NEW_AS_CHANGED=1`; `tools/word-sound-check/build.py` now takes "tags" in an extra file, used for a new Cloud Deck word parts section (88 syl: clips); the extra section files are saved in `tools/word-sound-check/extras/` (x09 to x00 is the order to pass them). Changed only 547. Learning card page rebuilt, test ALL PASS. Watches: syl:ea 1.49 s; words sound pack 32.6 MB of 50 MB (rank 3). Prompt statuses: S-312 to S-315 tested; S-316 to S-320 ready.

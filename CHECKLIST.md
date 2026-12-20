@@ -494,7 +494,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: run the Code batch S-312, Sync now (Studio 9b88231)
   - [x] Mr. Scott: run the Words batch S-313, S-314 (Sync now), S-315 (Sync now); tell Claude (Studio c5eee7d)
   - [x] W6-L3 stage 4 (Claude, Dec 20, Test 143): Words batch passes; listening page (Cloud Deck section and parts section) and learning card page rebuilt
-  - [ ] Mr. Scott: listen (Changed only, 547 clips with Hangar Nine's) and send Copy my list; play the two new learning cards
+  - [x] Mr. Scott: learning card check (Dec 20): 54 OK, rule.ear.v1 Fix timing (S-321 trims its silent end)
+  - [ ] Mr. Scott: run S-321 (one number), sync with the next sync
+  - [ ] Mr. Scott: listen (Changed only, 547 clips with Hangar Nine's) and send Copy my list
   - [ ] Mr. Scott: run the World batch S-316, S-317, S-318, S-319 (Sync now), S-320 (Sync now); tell Claude
   - [ ] W6-L3 stage 6 (Claude): test the World batch, ranked problem list
   - [ ] W6-L3 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic (first real test of the le speech rule)
