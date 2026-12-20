@@ -23627,24 +23627,24 @@
      "targetTileIdx": 0
     },
     {
-     "w": "asteroid",
+     "w": "telescope",
      "kind": "real",
-     "syl": "as-ter-oid",
+     "syl": "tel-e-scope",
      "cognate": true,
      "pattern": "multi3",
      "keys": [
-      "a",
-      "er",
+      "blend2",
+      "e",
       "multi",
       "multi3",
-      "oi",
-      "vccv",
+      "o_e",
+      "open",
       "vcv_flex"
      ],
      "tiles": [
-      "as",
-      "ter",
-      "oid"
+      "tel",
+      "e",
+      "scope"
      ],
      "targetTileIdx": 0
     },
@@ -24227,24 +24227,25 @@
      "targetTileIdx": 0
     },
     {
-     "w": "disaster",
+     "w": "thunderstorm",
      "kind": "real",
-     "syl": "dis-as-ter",
-     "cognate": true,
+     "syl": "thun-der-storm",
      "pattern": "multi3",
      "keys": [
-      "a",
       "er",
-      "i",
       "multi",
       "multi3",
-      "vccv",
-      "vcv_flex"
+      "or",
+      "st",
+      "th",
+      "u",
+      "vcccv",
+      "vccv"
      ],
      "tiles": [
-      "dis",
-      "as",
-      "ter"
+      "thun",
+      "der",
+      "storm"
      ],
      "targetTileIdx": 0
     },
@@ -24877,9 +24878,9 @@
      "noSpeak": true
     },
     {
-     "w": "bruen",
+     "w": "druen",
      "kind": "rune",
-     "syl": "bru-en",
+     "syl": "dru-en",
      "pattern": "v_v",
      "keys": [
       "blend2",
@@ -24889,7 +24890,7 @@
       "v_v"
      ],
      "tiles": [
-      "bru",
+      "dru",
       "en"
      ],
      "targetTileIdx": 0,

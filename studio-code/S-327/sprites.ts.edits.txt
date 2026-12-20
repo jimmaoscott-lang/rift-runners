@@ -1,0 +1,23 @@
+EDITS FOR src/game/sprites.ts  (1 edit)
+Written and tested by Claude on Studio commit S-327. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 127; inside: export const MAP_URLS: Record<LevelId, string> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w6-l1': '/src/assets/images/map_w6_l1_skyport_docks_1797555230096.jpg', // S-291
+  'w6-l2': '/src/assets/images/map_w6_l2_hangar_nine_1797714623253.jpg', // S-307
+  'w6-l3': '/src/assets/images/map_w6_l3_cloud_deck_1797725024372.jpg', // S-317
+};
+
+export const SPRITE_URLS: Record<SpriteKey, string> = {
+----- REPLACE it with this exact text -----
+  'w6-l1': '/src/assets/images/map_w6_l1_skyport_docks_1797555230096.jpg', // S-291
+  'w6-l2': '/src/assets/images/map_w6_l2_hangar_nine_1797714623253.jpg', // S-307
+  'w6-l3': '/src/assets/images/map_w6_l3_cloud_deck_1797725024372.jpg', // S-317
+  'w6-l4': '/src/assets/images/map_w6_l3_cloud_deck_1797725024372.jpg', // S-327: Cloud Deck's map until the World batch
+};
+
+export const SPRITE_URLS: Record<SpriteKey, string> = {
+----- END EDIT -----

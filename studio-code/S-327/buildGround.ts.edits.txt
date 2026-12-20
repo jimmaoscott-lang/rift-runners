@@ -1,0 +1,25 @@
+EDITS FOR src/data/buildGround.ts  (1 edit)
+Written and tested by Claude on Studio commit S-327. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2790; inside: export const BUILD_GROUND: Record<string, number[][]> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    [92, 122],
+  ];
+
+// Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+  'w2-l5': [
+----- REPLACE it with this exact text -----
+    [92, 122],
+  ];
+
+// S-327: Storm Gantry (W6-L4) uses Cloud Deck's map until its own painting is wired in (S-331); it shares its ground.
+BUILD_GROUND['w6-l4'] = BUILD_GROUND['w6-l3'];
+
+// Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+  'w2-l5': [
+----- END EDIT -----

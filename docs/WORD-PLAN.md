@@ -461,13 +461,14 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 - **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 64 real words, 12 runes (all tap only).
 - Long words: find the vowels, split with the rules already taught one split at a time, read each part, then say the word the way you know it (fan-tas-tic). Two vowels side by side that are not a team: split between them and the first is long (li-on). In a long word, i before a vowel can say ee (ra-di-o). Rune share 0.15; runes are tap only (noSpeak).
 - Pool rewritten Dec 20 in the level brief (docs/BRIEF-W6-L4.md, section 10); this section was edited by hand to match `docs/word-plan.json`.
+- Stage 2 (Dec 20, S-327): telescope replaces asteroid and thunderstorm replaces disaster (the part "as" said alone is caught by the classroom-safe check); the rune druen replaces bruen (a family name in the word lists). 52 cognates.
 
 | Pattern | Real words |
 |---|---|
-| three or more syllables | fan-tas-tic*, gi-gan-tic*, mag-net-ic*, e-lec-tric*, ro-bot-ic*, in-ter-cept*, re-mem-ber, gen-er-ate*, in-ter-rupt*, cap-i-tal*, hel-i-cop-ter*, pro-pel-ler, sky-scra-per, sat-el-lite*, as-ter-oid*, al-ti-tude*, hur-ri-cane*, tor-na-do*, vol-ca-no*, un-der-stand, un-der-ground, o-ver-load, o-ver-head, af-ter-noon, an-i-mal*, en-e-my*, fam-i-ly*, en-er-gy*, dif-fer-ent*, dif-fi-cult*, im-por-tant*, pres-i-dent*, doc-u-ment*, ben-e-fit*, es-tab-lish*, ex-am-ple*, hos-pit-al*, nav-i-gate*, cal-cu-late*, en-gi-neer*, vol-un-teer*, in-ter-net*, dis-as-ter*, vid-e-o*, i-de-a*, vi-o-lin*, pi-o-neer*, ra-di-o*, stu-di-o*, au-di-o* |
+| three or more syllables | fan-tas-tic*, gi-gan-tic*, mag-net-ic*, e-lec-tric*, ro-bot-ic*, in-ter-cept*, re-mem-ber, gen-er-ate*, in-ter-rupt*, cap-i-tal*, hel-i-cop-ter*, pro-pel-ler, sky-scra-per, sat-el-lite*, tel-e-scope*, al-ti-tude*, hur-ri-cane*, tor-na-do*, vol-ca-no*, un-der-stand, un-der-ground, o-ver-load, o-ver-head, af-ter-noon, an-i-mal*, en-e-my*, fam-i-ly*, en-er-gy*, dif-fer-ent*, dif-fi-cult*, im-por-tant*, pres-i-dent*, doc-u-ment*, ben-e-fit*, es-tab-lish*, ex-am-ple*, hos-pit-al*, nav-i-gate*, cal-cu-late*, en-gi-neer*, vol-un-teer*, in-ter-net*, thun-der-storm, vid-e-o*, i-de-a*, vi-o-lin*, pi-o-neer*, ra-di-o*, stu-di-o*, au-di-o* |
 | V/V (li-on) | li-on*, di-et*, qui-et*, gi-ant*, po-em*, po-et*, cru-el*, fu-el, du-el, ne-on*, ri-ot, ru-in*, flu-id*, re-act* |
 
-Runes (tap only): blin-fa-tep, mos-ti-vun, frad-mu-lesh, zin-ko-deb, trel-ba-zom, crun-ti-fesp, sken-ti-vap, plom-pe-rist, vo-em, fli-ad, gri-om, bru-en
+Runes (tap only): blin-fa-tep, mos-ti-vun, frad-mu-lesh, zin-ko-deb, trel-ba-zom, crun-ti-fesp, sken-ti-vap, plom-pe-rist, vo-em, fli-ad, gri-om, dru-en
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 

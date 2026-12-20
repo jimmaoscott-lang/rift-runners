@@ -3,21 +3,24 @@
 # spare); pool 64 and 12. Long words are split with the rules already taught, one split at a time. V/V: two vowels side
 # by side that are not a team are split between them and the first is long (li-on); five words carry the "i before a
 # vowel says ee" note (ra-di-o). Runes: 8 with three parts and 4 V/V; no part is a real word; every one noSpeak.
+# Stage 2 (Dec 20, Claude): telescope (tel-e-scope) replaces asteroid and thunderstorm (thun-der-storm) replaces
+# disaster, because the part "as" said alone is caught by the classroom-safe sound check (the same reason humble
+# replaced rumble on Cloud Deck). The rune druen replaces bruen (a family name in the word lists).
 import json, os, sys
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 sys.path.insert(0, os.path.join(R, 'tools', 'word_plan')); sys.path.insert(0, os.path.join(R, 'tools'))
 import build as B
 M3 = os.environ.get('M3') or ('fan-tas-tic gi-gan-tic mag-net-ic e-lec-tric ro-bot-ic in-ter-cept re-mem-ber gen-er-ate in-ter-rupt cap-i-tal '
-      'hel-i-cop-ter pro-pel-ler sky-scra-per sat-el-lite as-ter-oid al-ti-tude hur-ri-cane tor-na-do vol-ca-no '
+      'hel-i-cop-ter pro-pel-ler sky-scra-per sat-el-lite tel-e-scope al-ti-tude hur-ri-cane tor-na-do vol-ca-no '
       'un-der-stand un-der-ground o-ver-load o-ver-head af-ter-noon an-i-mal en-e-my fam-i-ly en-er-gy dif-fer-ent '
       'dif-fi-cult im-por-tant pres-i-dent doc-u-ment ben-e-fit es-tab-lish ex-am-ple hos-pit-al nav-i-gate '
-      'cal-cu-late en-gi-neer vol-un-teer in-ter-net dis-as-ter')
+      'cal-cu-late en-gi-neer vol-un-teer in-ter-net thun-der-storm')
 VV = os.environ.get('VV') or ('li-on di-et qui-et gi-ant po-em po-et cru-el fu-el du-el ne-on ri-ot ru-in flu-id re-act vid-e-o '
       'i-de-a vi-o-lin pi-o-neer ra-di-o stu-di-o au-di-o')
-RUNES = os.environ.get('RUNES') or 'blin-fa-tep mos-ti-vun frad-mu-lesh zin-ko-deb trel-ba-zom crun-ti-fesp sken-ti-vap plom-pe-rist vo-em fli-ad gri-om bru-en'
-COG = set(('fantastic gigantic magnetic electric robotic intercept generate interrupt capital helicopter satellite asteroid altitude '
+RUNES = os.environ.get('RUNES') or 'blin-fa-tep mos-ti-vun frad-mu-lesh zin-ko-deb trel-ba-zom crun-ti-fesp sken-ti-vap plom-pe-rist vo-em fli-ad gri-om dru-en'
+COG = set(('fantastic gigantic magnetic electric robotic intercept generate interrupt capital helicopter satellite telescope altitude '
            'hurricane tornado volcano animal enemy family energy different difficult important president document benefit '
-           'establish example hospital navigate calculate engineer volunteer internet disaster lion diet quiet giant poem '
+           'establish example hospital navigate calculate engineer volunteer internet lion diet quiet giant poem '
            'cruel poet react pioneer video idea violin radio studio audio fluid ruin neon').split())
 P = os.path.join(R, 'docs', 'word-plan.json')
 d = json.load(open(P))

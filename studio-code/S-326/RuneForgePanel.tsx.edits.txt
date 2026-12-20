@@ -1,0 +1,44 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (2 edits)
+Written and tested by Claude on Studio commit S-326. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 19) =====
+----- FIND this exact text (it appears once; keep every space) -----
+} from '../data/level1';
+import { readingPayScale } from '../data/battleOrders';
+import { getWordGloss } from '../data/ellSpanish';
+import { isSilentETile, isSyllablePattern, sound, tileSoundKey } from '../lib/audio';
+import { ComebackQueue, focusCandidates, lockKeyFor, usesComeback } from '../lib/lockRule';
+import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+import { speech } from '../lib/speech';
+----- REPLACE it with this exact text -----
+} from '../data/level1';
+import { readingPayScale } from '../data/battleOrders';
+import { getWordGloss } from '../data/ellSpanish';
+import { isMultiPartPattern, isSilentETile, isSyllablePattern, sound, tileSoundKey } from '../lib/audio';
+import { ComebackQueue, focusCandidates, lockKeyFor, usesComeback } from '../lib/lockRule';
+import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+import { speech } from '../lib/speech';
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 1033; inside: export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  const isBlendingNow = blendTileIdx === idx;
+                  return (
+                    <React.Fragment key={idx}>
+                    {syllableTiles && idx === (cur.targetTileIdx ?? 1) && (
+                      <span
+                        aria-hidden="true"
+                        data-split-mark="true"
+----- REPLACE it with this exact text -----
+                  const isBlendingNow = blendTileIdx === idx;
+                  return (
+                    <React.Fragment key={idx}>
+                    {/* S-326: a long word (fan | tas | tic) has a split mark before every part after the first. */}
+                    {syllableTiles && (idx === (cur.targetTileIdx ?? 1) || (idx > 0 && isMultiPartPattern(curPat))) && (
+                      <span
+                        aria-hidden="true"
+                        data-split-mark="true"
+----- END EDIT -----
