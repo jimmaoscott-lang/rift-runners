@@ -12,7 +12,7 @@ One prompt: S-325, then Sync now. Then tell Claude.
 
 ## S-325: Six tap choices still sound like the real word
 
-Status: ready
+Status: built, tested (Test 147, Dec 20, Studio 2465d63)
 Prewritten code: no (audio only)
 Goes with: Mr. Scott's stage 8 listening list, Dec 20 (twentigh, dirtigh, sixtigh, windigh, fiftigh, and the empty row). Sync now.
 

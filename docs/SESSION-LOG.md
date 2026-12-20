@@ -4,6 +4,10 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 20, 2026: Test 147, S-325 passes (Studio 2465d63), listening page rebuilt
+
+Studio pulled read only (2465d63, S-325, audio only: manifest, sprite.mp3, SESSION-LOG). Manifest diff against 08937e4: exactly the 6 "en" keys moved, 0 Spanish. Sprite grew 4,136.9 to 4,145.3 s, old file is its first bytes; every clip ends inside it. ffmpeg: tails 0.14 to 0.16 s, peaks -2.1 to -4.5 dB. last_vowel.py: the five "igh" takes open at F1 830 to 1,000 Hz and rise (eye); twenty and fifty near 330; emply has an l-like start. dump_words.ts run (needs /home/claude/jimmaoscott-lang/rift-runners-studio linked to the clone and node_modules linked from the scratch copy). Listening page rebuilt with CHANGED_SINCE the 08937e4 manifest and extras x09 to x01, x00a, x00 in that order: LEVELS unchanged, 6 changed. wsc_check.js (needs /home/user/jimmaoscott-lang/rift-runners-studio linked and the screenshot folder made) at both sizes: 6 changed, 0 console errors. S-325 marked tested. Not tested: the clips by ear, mic, Chromebook.
+
 ## Dec 20, 2026: W6-L3 Cloud Deck stage 8 report, closed on play, Test 146, S-325
 
 Mr. Scott: game test passed (Normal and Expert, mic), ear card OK, six clips still sound like the correct word (twentigh, dirtigh, sixtigh, windigh, fiftigh, embty). Studio 08937e4 cloned read only (no new sync). Golden set saved for w6-l3 (tools/studio-tests/golden_08937e4_w6l3.json and .log; scratch copy at /home/claude/tests/scratch with bot.ts returning allEvaluated); w6-l2 and w6-l1 golden 0 moved. Cut the six clips and their real words from sprite.mp3 and measured the last vowel with praat-parselmouth: sixtigh and fiftigh end in a flat "ee" (F1 about 400 Hz), so the S-323 takes are the real word again. embty is unused since S-322; the empty row's choice is emply, which S-325 re-takes too. S-325 written: the voice gets only hint spellings (twen-tie, dir-tie, six-tie, win-dye, fif-tie, emp-lee) and the model must write down what it hears. Level closed on play; the W6-L4 brief waits for S-325 (rank 2). Not tested: audio by ear, mic, speech worker, Chromebook, browser (no new sync).

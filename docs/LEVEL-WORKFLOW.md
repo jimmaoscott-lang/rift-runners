@@ -103,7 +103,7 @@ Updated December 20, 2026 (W6-L3 closed on play, Test 146).
 | W5-L5 Titan Forge (boss) | **Closed Dec 18** (Test 133, Studio fe5bebc). Expert 0.20; boss video in (S-283); Mr. Scott: "Titan is great". Golden set saved. World 5 complete. Listening check still in his batch |
 | W6-L1 Skyport Docks | **Closed Dec 19** (Mr. Scott; Test 139, Studio c77e4ae). Health 0.12 / 0.20 / 0.24 / 0.22; full trap power; he beat Expert. Golden set saved (tools/studio-tests/golden_c77e4ae_w6l1.json) |
 | W6-L2 Hangar Nine | **Closed Dec 19** (Mr. Scott played Hard and Expert, "play was good"; Test 142, Studio 6ead68e). Health 0.20 / 0.26 / 0.42 / 0.42. S-311 Anchor badge in. Golden set saved (tools/studio-tests/golden_6ead68e_w6l2.json). Listening check still in his batch |
-| W6-L3 Cloud Deck | **Closed on play Dec 20** (Mr. Scott played Normal and Expert, game test passed; Test 146, Studio 08937e4). Health 0.20 / 0.30 / 0.32 / 0.30. Golden set saved (tools/studio-tests/golden_08937e4_w6l3.json). Open: S-325, 6 tap choice clips (5 Hangar Nine, emply); the W6-L4 brief waits for it |
+| W6-L3 Cloud Deck | **Closed on play Dec 20** (Mr. Scott played Normal and Expert, game test passed; Test 146, Studio 08937e4). Health 0.20 / 0.30 / 0.32 / 0.30. Golden set saved (tools/studio-tests/golden_08937e4_w6l3.json). S-325 (6 tap choice clips) tested Dec 20, Test 147, Studio 2465d63; Mr. Scott listens to the 6, then the W6-L4 brief |
 
 ## Proposed order from here
 

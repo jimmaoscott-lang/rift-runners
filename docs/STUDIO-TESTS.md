@@ -4,6 +4,26 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 147: S-325 passes, the six choices now glide to "eye" (Studio 2465d63, December 20)
+
+Mr. Scott ran S-325 and synced (2465d63). Audio only; no code changed, so no build or browser run.
+
+- **Manifest:** exactly the 6 "en" entries moved (twentigh, dirtigh, sixtigh, windigh, fiftigh, emply); 0 other clips, 0 Spanish.
+- **Sound file:** changed (4,136.9 to 4,145.3 seconds) and starts with the old file byte for byte, so no older clip moved. Every clip ends inside it (last end 4,144.58 s).
+- **Measured, all 6 takes:** sound starts at once, 0.14 to 0.16 seconds of quiet at the end, none cut, peaks -2.1 to -4.5 dB (dirtigh a little quiet; fine).
+- **Last vowel** ([last_vowel.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w6l3/last_vowel.py)): the five "igh" takes now open high (first formant about 830 to 1,000 Hz) and rise toward "ee", the shape of "eye" (army's "ar" reads 930). twenty and fifty stay near 330 Hz. The old takes stayed near 400. emply starts with an l-like stretch (second formant 1,310 Hz), then "ee"; empty has no such stretch. AI Studio's own blind check heard TWEN-tye, DER-tye, SIX-tye, WIN-dye, FIF-tye and EM-plee.
+- **[Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt** (CHANGED_SINCE the 08937e4 manifest): Changed only shows exactly the 6 (18 clips with their rows). Every section is the same as before. [wsc_check.js](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w6l3/wsc_check.js) at both sizes: 6 changed, emply shown, embty gone, 0 console errors.
+- **Not tested:** how they sound to a person (Mr. Scott's ear is the last check), mic, Chromebook.
+- **How sure:** sure about the clip list and the file; fairly sure from the meter that the "igh" takes end in "eye".
+
+**Problems:**
+1. No rank 1 or 2 once Mr. Scott's ear agrees.
+2. Rank 3 (carried): the words sound pack is now 33.2 MB of the 50 MB file limit; it must split before World 7 Level 2.
+
+**By hand (Mr. Scott):** on the listening page, tick Changed only, play the 6, and send Copy my list only if something is still wrong.
+
+---
+
 ## Test 146: Cloud Deck closed on play; six tap choices still sound like the real word (Studio 08937e4, December 20)
 
 Mr. Scott played Cloud Deck on Normal and Expert with the mic (stage 8): the game test passed. He listened to the 36 changed clips and the ear card: the ear card is OK; six clips still sound just like the correct word. No new sync since Test 145.
