@@ -16,3 +16,7 @@ Used for `docs/BRIEF-W6-L4.md`. Runs on a scratch copy of the Studio (2465d63), 
 - `waves_traced.json`: the same waves and health as `waves_draft.json`. Nothing changed.
 - `smart/A_traced.json`, `smart/B_traced.json`, `smart/C_traced.json`: the draft plans through `plan.mts FIX=1` (plan A: no buy moved).
 - `results/traced/`: `A_*.out`, `B_*.out`, `C_*.out`, `S_*.out`, `R404_x.out` (plans), `c1/` and `c1.txt` (robot), `r3/` and `r3.txt` (rule 3, Hard 0.34, 2 seeds), `tp.out` (Test Plans at Normal 0.36), `tp_nocamo.out` (the same with `RAY_JSON='{"camo":false}'`), `gh/` (walls moved to legal deck with `plan.mts FIX=1 FIXR=0.3`, then `gh_now.txt` or `gh_full.txt`).
+
+## Stage 2 (Dec 20, 2026, Opus): the built level
+- `simpatch.py` is replaced by the real rule in S-330 (`jam` on the creature, the same code in the game and the Lab). Do not run it on a copy that has S-330.
+- `results/built/`: `plan.mts` with `BUILT=1 ROOT=<scratch with S-326 to S-332>` (no setup): plan A Expert 0.29 and 0.33, Hard, Normal, Easy; plan C Expert and Hard; plan B Easy and Normal. Every line equals `results/traced/`. Run each with the scratch copy's own `node_modules/.bin/tsx`; several `npx tsx` at once collide.

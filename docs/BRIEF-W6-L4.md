@@ -230,6 +230,27 @@ Set by the smart plans and the fixed Test Plans (sections 8 and 9); the robot is
 3. **World:** the traced map with its open sky, Missile Silo, Airship, Gun Drone and the jam, waves and health, Intel and Spanish, orders and scout reports. Sync.
 4. **Fixes and balance** from stage 6.
 
+## 13b. Stage 2 (Dec 20, Claude, Opus): the code, Words and World batches
+
+**Nine prompts are ready** in [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md): Code S-326 (sync), Words S-327 to S-329 (S-328 and S-329 sync), World S-330 to S-334 (S-333 and S-334 sync). Five are prewritten and tested on a scratch copy of Studio 8e2a4af (`studio-code/S-326`, `S-327`, `S-330`, `S-331`, `S-332`); the edit files applied in order to 8e2a4af give exactly the tested copy.
+
+**Code (S-326):** `multi3` and `v_v` syllable tiles with a split mark before every part of a long word, two rule cards (lines as in section 10), lock colors and Spanish tips (drafts for the Spanish teacher review).
+- **Part clips:** a vowel alone in the middle of a long word plays a soft clip (`syl:i_soft` in animal, capital, family, president, navigate, helicopter; `syl:e_soft` in enemy, benefit, telescope; `syl:u_soft` in document; `syl:o_soft` in violin, pioneer; `syl:a_soft` at the end of idea), and the "ee" i plays `syl:di_ee` (radio, studio, audio). Every other part plays as spelled, so a part like the ri in hurricane or the ti in altitude says its long sound and the student flexes to the word they know (section 28 of DESIGN.md).
+- **Speech:** the S-287 two-part check now takes any number of parts. Every part must be heard; a final vowel that is not relaxed must be heard; relaxed vowels inside are not judged. For two vowels that split, the second vowel must be heard ("line" misses for lion, "quite" for quiet). **The open question from stage 1 is settled:** fuel, cruel, duel and poem pass when read in one beat ("fyool", "pome"), and "few" for fuel still misses, so all four stay speakable. `s326.test.mts` 9 of 9; every built level's 1,697 words score and sound the same; 1,551 replayed mic lines (4 fixture sets, plain, grace and Spanish) unchanged. No saved tries of these words exist, so the real mic is untested.
+
+**Words (S-327 to S-329):** 64 words and 12 runes, made by `tools/studio-tests/w6l4_list.py`. **Three changes from section 10:** telescope (tel | e | scope, a cognate) replaces asteroid, and thunderstorm (thun | der | storm) replaces disaster, because the part "as" said alone is caught by the classroom-safe sound check; the rune druen replaces bruen, which the checker holds as a real word. Cognates are now 52. The same changes are in `docs/word-plan.json` (by `tools/power-plan/step9w6l4/mkpool.py`) and [docs/WORD-PLAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/WORD-PLAN.md); the two orders that used asteroid now use telescope. Decodable check, planned-level word check, the word check on the built words and the tap choice check: 0 flags (152 choices, 157 parts). Clips: 185 words, runes and parts and 2 rule lines (S-328); 151 choices (S-329; "rot" is already recorded). Until S-331 the level borrows Cloud Deck's map.
+
+**World (S-330 to S-334):** the Missile Silo, Airship and Hornet Drone (planned numbers), the traced map, 1,363 tower spots, the waves and health from `waves_traced.json`, 48 orders and 6 scout reports, 9 new clips, and the looks.
+- **The Missile Silo in the game** fires the Rocket Launcher's code with its own numbers (reach 30, a higher arc); the Lab fights it as an Ember Cannon shot, as it does the Rocket Launcher. A Silo 755 px away hit two flying jets with one blast in the browser.
+- **The jam** is one typed rule on the creature (`jam: { range 3.5, every 6, seconds 2 }`), written the same way in the game and the Lab, from the scratch draft `simpatch.py`. A jammed tower is dimmed and wears a small badge with the word "Jam".
+- **The Anchor badge** goes above the crystal in S-331 (the storm rod sits low, as on Cloud Deck).
+- **Card clips:** buzz, disaster, fix, gantry, hornet, lose, silo, until, whole (S-333). disaster stays as a whole word on one order card.
+- **Lab on the built level** (`BUILT=1`, `tools/power-plan/step9w6l4/results/built/`): plan A Expert 0.29 and 0.33 8 of 8 with a 95% reader (Anchor 20), Hard 8 of 8 (19.3), Normal 8 of 8 (15.8), Easy 8 of 8 (20); plan C Expert and Hard 8 of 8 (20); plan B Easy 8 of 8 (15.8), Normal 0 of 8. Every line equals stage 1b.
+- **Browser** (`tools/studio-tests/w6l4/w6l4_play.py`): 31 of 31 at 1366 x 768 and 1093 x 614 (map, corners, storm rod, plan A spots, the Silo's reach and blast, the Airship's coat and its three jets, the jam on the tower beside the road and never on the Spike Pit or the far Rocket Launcher, the tower firing again after 2 seconds, Waves 1 and 2 on Normal and Easy, the bonus scout card, a Battle Order, console clean). `s330_332.test.mts` 7 of 7.
+- **Older levels:** golden plans for Cloud Deck, Hangar Nine, Skyport Docks and Titan Forge: 0 plans moved.
+
+Not tested: audio, the real mic, the speech worker (blocked from Claude's computer), a Chromebook. The ground-hold check was not rerun (stage 1b passed it on the same map, waves and health).
+
 ## 13. Questions for Mr. Scott
 
 **Answered Dec 20: yes to all three.** The map keeps the shared cross beam, the jam is 2 seconds every 6, and the creature is named Hornet Drone (Intel card, Level Report and scout reports; cards still say "the hornet"). The map is painted (section 1b).

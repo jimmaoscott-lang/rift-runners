@@ -1,0 +1,37 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit S-330. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 347; inside: export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    esDoes: 'Un tanque robot con una capa de metal. Absorbe las descargas, así que una descarga no le hace daño.',
+    esBeats: 'Golpéalo con hielo, fuego o una explosión.',
+  },
+  // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+  // New Spanish lines for the Spanish teacher review.
+  magmaslug: {
+----- REPLACE it with this exact text -----
+    esDoes: 'Un tanque robot con una capa de metal. Absorbe las descargas, así que una descarga no le hace daño.',
+    esBeats: 'Golpéalo con hielo, fuego o una explosión.',
+  },
+  // S-330 (Claude, W6-L4 brief). New Spanish lines for the Spanish teacher review.
+  airship: {
+    id: 'airship',
+    does: 'A giant ship that can fly. It is slow and has a metal coat. Shoot it down, and each jet in it will drop to the road.',
+    beats: 'Hit it far from the base.',
+    esDoes: 'Una nave gigante que puede volar. Es lenta y tiene una capa de metal. Si la derribas, cada jet que lleva cae al camino.',
+    esBeats: 'Golpéala lejos de la base.',
+  },
+  gundrone: {
+    id: 'gundrone',
+    does: 'A little robot that can fly fast. It will sting a cannon near the road and jam it for a moment.',
+    beats: 'It can not jam a trap on the road.',
+    esDoes: 'Un pequeño robot que vuela rápido. Pica un cañón cerca del camino y lo bloquea un momento.',
+    esBeats: 'No puede bloquear una trampa en el camino.',
+  },
+  // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+  // New Spanish lines for the Spanish teacher review.
+  magmaslug: {
+----- END EDIT -----

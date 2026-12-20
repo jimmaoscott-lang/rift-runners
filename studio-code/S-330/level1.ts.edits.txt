@@ -1,0 +1,184 @@
+EDITS FOR src/data/level1.ts  (6 edits)
+Written and tested by Claude on Studio commit S-330. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 141; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'plasma'
+  | 'drone'
+  | 'sonic'
+  | 'radar';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'plasma'
+  | 'drone'
+  | 'sonic'
+  | 'radar'
+  | 'missile';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 223; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'jettrooper'
+  | 'riotmech'
+  | 'cloudray'
+  | 'stormmech';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'jettrooper'
+  | 'riotmech'
+  | 'cloudray'
+  | 'stormmech'
+  | 'airship'
+  | 'gundrone';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 269; inside: export interface CreatureDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  healer?: number;
+  regen?: number;
+  splitsInto?: { type: CreatureType; count: number };
+  // S-152B: Frost Witch. Casts Frost Ward on nearby creatures (FROSTFANG_RULES).
+  frostWard?: boolean;
+}
+----- REPLACE it with this exact text -----
+  healer?: number;
+  regen?: number;
+  splitsInto?: { type: CreatureType; count: number };
+  /** S-330: the Hornet Drone. Every `every` seconds it jams the closest tower (kind 'tower', never a road defender)
+   *  within `range` (tower reach units) for `seconds`; a jammed tower does nothing. JAM in the game and the Lab. */
+  jam?: { range: number; every: number; seconds: number };
+  // S-152B: Frost Witch. Casts Frost Ward on nearby creatures (FROSTFANG_RULES).
+  frostWard?: boolean;
+}
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 2238; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-330: Missile Silo (World 6 Level 4). Whole-map reach (30), a slow shot and a big blast, ground and air, plain
+  // damage (a metal coat cuts it, a blast passes a shell). It fires the Rocket Launcher's rocket code with its own
+  // numbers and look. It cannot aim at a hidden Cloud Ray until a Radar Tower or a Sentinel Lens sees it. Both
+  // specialties open with the tower. The planned numbers (Power Plan, locked Dec 9). The Balance Lab fights it as an
+  // Ember Cannon shot (behavior 'ember'), as it does the Rocket Launcher. Do not change without Claude.
+  missile: {
+    id: 'missile',
+    name: 'Missile Silo',
+    shortName: 'Missile',
+    desc: 'Set it far from the road. It can hit a target at the far end of the map. It is slow, but the blast is big.',
+    kind: 'tower',
+    cost: 200,
+    up: [135, 200],
+    behavior: 'ember',
+    damageType: 'physical',
+    levels: [
+      { dmg: 72, range: 30.0, rate: 0.3, splash: 2.4 },
+      { dmg: 103.7, range: 30.0, rate: 0.3, splash: 2.4 },
+      { dmg: 144, range: 30.0, rate: 0.3, splash: 2.4 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Cluster Missiles',
+        desc: 'A wide blast. It can hit a whole pack.',
+        cost: 270,
+        stats: { dmg: 144, range: 30.0, rate: 0.3, splash: 3.6 },
+      },
+      b: {
+        id: 'b',
+        name: 'Bunker Missiles',
+        desc: 'A huge blast for a giant target.',
+        cost: 270,
+        stats: { dmg: 271.1, range: 30.0, rate: 0.27, splash: 1.8 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 2406; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'drone',
+  'sonic',
+  'radar',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'drone',
+  'sonic',
+  'radar',
+  'missile',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 3071; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    size: 1.2,
+    armor: 0.35,
+    electricResist: 1,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    size: 1.2,
+    armor: 0.35,
+    electricResist: 1,
+  },
+  // S-330: World 6 Level 4 creatures, the planned numbers (Power Plan, locked Dec 9). The Airship flies, is slow and
+  // has a metal coat (30% off every hit); when it is shot down, 3 Jet Troopers drop out where it was (the split rule).
+  // The Hornet Drone (planned id gundrone; Mr. Scott named it Dec 20) flies fast and jams the closest tower beside the
+  // road for 2 seconds every 6 (jam; Mr. Scott said yes Dec 20). Do not change without Claude.
+  airship: {
+    id: 'airship',
+    name: 'Airship',
+    hp: 1300,
+    speed: 0.6,
+    anchor: 6,
+    shards: 25,
+    hit: 18,
+    size: 1.2,
+    flying: true,
+    armor: 0.3,
+    splitsInto: { type: 'jettrooper', count: 3 },
+  },
+  gundrone: {
+    id: 'gundrone',
+    name: 'Hornet Drone',
+    hp: 220,
+    speed: 1.6,
+    anchor: 2,
+    shards: 6,
+    hit: 18,
+    size: 1.0,
+    flying: true,
+    jam: { range: 3.5, every: 6, seconds: 2 },
+  },
+};
+
+----- END EDIT -----

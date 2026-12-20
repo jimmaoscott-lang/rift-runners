@@ -4,6 +4,337 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## W6-L4 Storm Gantry: the three batches (stage 2, Dec 20)
+
+Run in this order. Each batch ends with a sync.
+1. **Code batch:** S-326, then Sync now. Nothing a student sees changes yet.
+2. **Words batch:** S-327, then S-328 (Sync now), then S-329 (Sync now). Then tell Claude, so the listening page can be rebuilt (stage 4).
+3. **World batch:** S-330, S-331, S-332, then S-333 (Sync now), then S-334 (Sync now). Then tell Claude for the stage 6 test.
+
+The World batch does not wait for the listening page; it may run the same day.
+
+---
+
+## S-334: Storm Gantry looks
+
+Status: ready
+Prewritten code: no
+Goes with: W6-L4 stage 5 (Build B, World). Run after S-333. Sync now.
+
+Why: Claude's code fires the Missile Silo with the Rocket Launcher's look and marks a jammed tower with a plain badge. The look is your job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-334: Storm Gantry looks. Do only this task. S-332 must already be built.
+
+All drawing is in src/game/CanvasBattleEngine.ts.
+1. Missile Silo. It stands on its banked picture (src/assets/images/sprite_missile_silo_1797795611966.jpg, white background removed the same way as other towers). When it fires, its hatch opens for a moment and the missile rises before it arcs over. The missile is longer and paler than a Rocket Launcher's rocket, with a thin smoke trail. Cluster Missiles: the blast shows three small bursts close together. Bunker Missiles: a dark red nose and one heavy, deep orange blast.
+2. Airship. It flies on its banked picture (sprite_airship_1797795752833.jpg), slow, with a gentle bob. When it is shot down, it tips and breaks apart over about 0.4 seconds before the three Jet Troopers drop out. No flash.
+3. Hornet Drone. It flies on its banked picture (sprite_gun_drone_1797795899870.jpg), with small fast wings. When it jams a tower, draw a thin yellow line from the drone to the tower that fades in about 0.3 seconds.
+4. A jammed tower. Claude's code dims it and shows a small yellow badge with the word "Jam" above it while the jam lasts. You may restyle both, but the word "Jam" must stay readable (Lexend, dark text on a light badge), so color is never the only signal.
+No flashing: nothing may blink or flash the screen. Follow the calm motion setting (this.isCalmMotion()): no smoke trails, no bob and no wing motion in calm motion. Keep it light enough for a school Chromebook.
+Do not change any damage, range, timing, target, number, creature, sound or word. Leave every other file alone.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-334: Storm Gantry looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Storm Gantry on Normal and build a Missile Silo far from the road: its missile rises and arcs across the map, and the blast is easy to see. Nothing flashes.
+3. Put an Archer Tower right beside the road in Wave 1: when the Hornet Drone reaches it, the tower dims and shows "Jam" for about 2 seconds, then fires again.
+4. Shoot down an Airship: it breaks apart and three jets drop out.
+5. Sync now. Then tell Claude.
+
+CLAUDE TESTS AFTER:
+Diff is drawing only; s330_332.test.mts; w6l4_play.py at both sizes; stage 6 test report with the ranked problem list.
+
+---
+
+## S-333: Nine new clips for the Storm Gantry cards
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W6-L4 stage 5. Run after S-332. Sync now.
+
+Why: Nine words in the orders, scout reports and Intel cards have no clip yet. Every card word can be tapped and heard.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-333: nine word clips. Audio only: change no code. Do only this task.
+
+Voice Leda, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip. Check afterwards that sprite.mp3 itself changed and the nine clips play; S-319's manifest once synced without its sound file.
+1. buzz: /bʌz/.
+2. disaster: /dɪˈzæstɚ/, stress on sas.
+3. fix: /fɪks/.
+4. gantry: /ˈɡæntɹi/, stress on gan.
+5. hornet: /ˈhɔɹnɪt/, stress on hor.
+6. lose: /luz/ (rhymes with news).
+7. silo: /ˈsaɪloʊ/, stress on si.
+8. until: /ənˈtɪl/, stress on til.
+9. whole: /hoʊl/.
+The same list is docs/drafts/w6l4-card-ipa.json in the rift-runners repo.
+Then run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-333: nine clips for the Storm Gantry cards."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In a Storm Gantry scout report, tap "hornet": you hear it in the recorded voice.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Manifest has all nine and sprite.mp3 changed, no older clip moved; w6l4/clipgap.mts shows no word without a clip.
+
+---
+
+## S-332: Storm Gantry battle orders and scout reports
+
+Status: ready
+Prewritten code: yes (studio-code/S-332)
+Goes with: W6-L4 stage 5. Run after S-331.
+
+Why: 48 battle orders and six scout reports, each with its own question and the hide-the-report bonus.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-332: Storm Gantry battle orders and scout reports. Do only this task. S-331 must already be built.
+
+This is prewritten code: copy studio-code/S-332 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy S-332.patch.
+Leave alone: every other file. Every older level's orders and scout reports must stay as they are.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Storm Gantry cards call the Airship "the airship", the Hornet Drone "the hornet", the Missile Silo "the silo", the Rift Anchor "the storm rod" or "the rod", and the level "the gantry" or "the base". No card says gun, tower, mech or missile. (Claude, Dec 20, S-332)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-332: Storm Gantry battle orders and scout reports (studio-code/S-332)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Storm Gantry to Wave 2: a scout report opens and asks "What will the storm brute follow?". Before Wave 3 a Battle Order opens.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-332; s330_332.test.mts 7 of 7; w6l4_play.py at both sizes.
+
+---
+
+## S-331: Storm Gantry map, waves and health
+
+Status: ready
+Prewritten code: yes (studio-code/S-331)
+Goes with: W6-L4 stage 5. Run after S-330.
+
+Why: The traced map, its tower ground, seven waves and the health the smart plans set. The Rift Anchor badge goes above the crystal from the start, since the storm rod sits low on the map.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-331: Storm Gantry map, waves and health. Do only this task. S-330 must already be built.
+
+This is prewritten code: copy studio-code/S-331 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/buildGround.ts, src/game/sprites.ts, src/game/CanvasBattleEngine.ts: use the .edits.txt file with the same name.
+Do not copy S-331.patch.
+Leave alone: every other file. The Storm Gantry painting is already in src/assets/images; do not change it. Every older level must play as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Storm Gantry (W6-L4) map, as sketched and painted (Mr. Scott, Dec 20): the top of a steel frame. Two roads from the two rifts walk the one cross beam in opposite directions, join at the foot, and run to the storm rod (the Rift Anchor). The three broken corners take no tower ("No tower can stand in open sky"). No bridges.
+- Storm Gantry health: Easy 0.22, Normal 0.36, Hard 0.34, Expert 0.29; 700 start crystals; full trap power. Easy has its own wave list at 0.6 of every count. The Rift Anchor badge sits above the crystal. (Claude, Dec 20, smart plans on the traced map, S-331)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-331: Storm Gantry map, waves and health (studio-code/S-331)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Storm Gantry: you see the steel frame with the cross beam, three broken corners and the storm rod. "Rift Anchor 20/20" shows above the storm rod's crystal. Try to place a tower in a top corner: it says "No tower can stand in open sky".
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-331; Lab BUILT=1 plan A Expert 8 of 8; w6l4_play.py.
+
+---
+
+## S-330: Missile Silo, Airship and Hornet Drone
+
+Status: ready
+Prewritten code: yes (studio-code/S-330)
+Goes with: W6-L4 stage 5 (Build B, World). Run after the Words batch (S-327 to S-329) is synced.
+
+Why: World 6's fourth new tower and two new creatures. The Missile Silo reaches the whole map; the Airship drops three jets when it falls; the Hornet Drone jams a tower that stands beside the road.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-330: Missile Silo, Airship and Hornet Drone. Do only this task. S-327 must already be built.
+
+This is prewritten code: copy studio-code/S-330 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/game/CanvasBattleEngine.ts, src/balance/sim.ts, src/game/sprites.ts, src/data/intel.ts, src/data/ellSpanish.ts, src/components/BattleHUD.tsx, src/balance/testPlans.ts, src/balance/planned/plannedLevels.ts: use the .edits.txt file with the same name.
+Do not copy S-330.patch or s330_332.test.mts.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before. The three pictures are already in src/assets/images; do not change them.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Missile Silo reaches the whole map (reach 30) and fires a slow missile with a big blast, ground and air, plain damage. Cluster Missiles and Bunker Missiles both open with the tower. No field limit. (Claude, W6-L4 brief, S-330)
+- The Gun Drone is named Hornet Drone (Mr. Scott, Dec 20). Every 6 seconds it jams the closest tower within 3.5 for 2 seconds (Mr. Scott, Dec 20), never a road defender, and the same rule runs in the Balance Lab. A jammed tower shows the word "Jam". The Airship has a metal coat (30%) and drops 3 Jet Troopers when it is shot down. (Claude, Dec 20, S-330)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-330: Missile Silo, Airship and Hornet Drone (studio-code/S-330)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Storm Gantry still looks like Cloud Deck until S-331. That is fine.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-330; s330_332.test.mts after S-332.
+
+---
+
+## S-329: Storm Gantry clips: tap choices
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W6-L4 stage 3. Run after S-328. Sync now.
+
+Why: Students hear each tap choice beside the real word, so every made-up choice needs a voice that differs from the word.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-329: Storm Gantry tap choice clips. Audio only: change no code. Do only this task. S-328 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every clip, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip. Check afterwards that sprite.mp3 itself changed.
+1. Choice clips, 151. The full list and how each one sounds is docs/drafts/w6l4-choice-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file. Watch these:
+   - Each choice is made up and must sound different from its real word. Say exactly the sound spelling.
+   - Many long-word choices change one vowel in one part: fantostic is /fænˈtɑstɪk/ ("fan-TOSS-tick"), never "fantastic". talescope is /ˈtæləskoʊp/.
+   - Two-vowel choices often read the pair as one sound: quite is /kwaɪt/ (the real word quite), lin is /lɪn/, dite is /daɪt/, crel is /kɹɛl/. Say one beat, never the two-part word.
+   - Stress the part after the mark ˈ.
+2. Run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-329: Storm Gantry tap choice clips."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows no new clip with a reason other than "extra key".
+2. In Storm Gantry, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
+3. Sync now. Then tell Claude, so the listening page can be rebuilt.
+
+CLAUDE TESTS AFTER:
+Manifest holds all 151 choices, no older clip moved; s327.test.mts with CLIPS=1; merge both drafts into docs/word-ipa.json; rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-328: Storm Gantry clips: words, runes, parts and rule lines
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W6-L4 stage 3. Run after S-327. Sync now.
+
+Why: Every word, rune and part needs a recorded voice, plus two rule lines.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-328: Storm Gantry clips (words, runes, parts, rule lines). Audio only: change no code. Do only this task. S-327 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every clip, as in BUILD.md section 5. Pack word and part clips into public/assets/audio/words/sprite.mp3 and its manifest; the rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip. Check afterwards that both sprite.mp3 files changed.
+1. Word, rune and part clips, 185. The full list and how each one sounds is docs/drafts/w6l4-word-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file except _note, using the key exactly as the clip name (syl:i_soft is a clip named syl:i_soft). Watch these:
+   - Six clips are soft or special sounds, each very short: syl:i_soft is /ɪ/ (a quick "ih"), syl:e_soft, syl:o_soft and syl:a_soft are /ə/ (a quick "uh"), syl:u_soft is /jə/ ("yuh"), syl:di_ee is /di/ ("dee").
+   - A part that ends in a vowel says the long sound: syl:gi is /dʒaɪ/ ("jye"), syl:qui is /kwaɪ/, syl:ri is /ɹaɪ/, syl:po is /poʊ/, syl:fu is /fju/. A part that ends in a consonant says the short sound: syl:fan is /fæn/, syl:tas is /tæs/, syl:cop is /kɑp/.
+   - Every part alone is short and clear, the same loudness as a one-syllable word clip.
+   - Long words: stress the part after the mark ˈ. These stress a later part: fantastic, gigantic, magnetic, electric, robotic, remember, propeller, volcano, tornado, understand, afternoon, engineer, volunteer, establish, important, example, intercept, interrupt, overhead, idea, violin, pioneer, react.
+   - Two vowels that split are two clear beats: lion is /ˈlaɪən/ ("LIE-un"), quiet is /ˈkwaɪət/, poem is /ˈpoʊəm/.
+   - Runes (blinfatep, mostivun, voem, druen and the rest) are made up. Say exactly the sound spelling.
+2. Rule clips, 2, with exactly this text:
+   rule.multi3.v1: "A long word? Find the vowels. Split the word into parts with the rules you know. Read each part, then put them together: fan, tas, tic, fantastic. A vowel alone in the middle can be soft and quick: an, i, mal, animal."
+   rule.v_v.v1: "Two vowels side by side that are not a team? Split between them. The first vowel is long: li, on, lion. In a long word, i before a vowel can say ee: ra, di, o, radio."
+3. Run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-328: Storm Gantry word, rune and part clips and two rule lines."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows no new clip with a reason other than "extra key".
+2. In Storm Gantry, tap the three parts of animal: you hear "an", a quick "ih", then "mal", in the recorded voice.
+3. Miss a word on purpose: the rule card plays its recorded line.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+Manifests hold all 185 keys and 2 rule ids, no older clip moved; s327.test.mts with CLIPS=1 after S-329.
+
+---
+
+## S-327: Storm Gantry words
+
+Status: ready
+Prewritten code: yes (studio-code/S-327)
+Goes with: W6-L4 stage 3 (Build A, Words). Run after S-326 is synced.
+
+Why: World 6 Level 4 teaches long words of three or four parts (fan | tas | tic) and two vowels that split (li | on).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-327: Storm Gantry words. Do only this task. S-326 must already be built.
+
+This is prewritten code: copy studio-code/S-327 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/ellSpanish.ts, src/data/buildGround.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-327.patch, w6l4-words.ts or s327.test.mts.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 6 Level 4 is Storm Gantry: long words of three or four parts (fan | tas | tic) and two vowels that split (li | on). Words and runes from Claude's list only. Runes are tap only. telescope and thunderstorm replace asteroid and disaster (the part "as" said alone is caught by the classroom-safe check), and the rune druen replaces bruen. (Claude, Dec 20, S-327)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-327: Storm Gantry words (studio-code/S-327)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. World 6 shows Level 4, Storm Gantry. It still looks like Cloud Deck until the World batch.
+3. Play a wave. Long words show three parts with a mark before each (fan | tas | tic); helicopter shows four. Until S-328 some parts use the device voice.
+4. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-327; s327.test.mts 6 of 6.
+
+---
+
+## S-326: Storm Gantry reading code
+
+Status: ready
+Prewritten code: yes (studio-code/S-326)
+Goes with: W6-L4 stage 2 (the Code batch). Sync now.
+
+Why: The code Storm Gantry needs before its words: tiles for long words and for two vowels that split, soft part clips, two rule cards and a speech check for any number of parts. No level uses it yet, so nothing a student sees changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-326: Storm Gantry reading code. Do only this task.
+
+This is prewritten code: copy studio-code/S-326 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/audio.ts, src/lib/speech.ts, src/data/level1.ts, src/components/RuneForgePanel.tsx, src/components/SoundRuleModal.tsx, src/components/BattleHUD.tsx, src/data/ellSpanish.ts: use the .edits.txt file with the same name.
+Do not copy S-326.patch or s326.test.mts.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Long words of three or four parts and two vowels that split use syllable tiles, with a split mark before every part of a long word. A vowel alone in the middle of a long word plays a soft, quick clip (an | i | mal), and the i that says "ee" plays its own clip (ra | di | o); every other part plays as spelled. (Claude, Dec 20, S-326)
+- The mic checks that every part of a long word is heard, and the second vowel of two vowels that split. fuel, cruel, duel and poem may be read in one beat. (Claude, Dec 20, S-326)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-326: Storm Gantry reading code (studio-code/S-326)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play one Cloud Deck wave with the mic: words are checked as before.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-326; s326.test.mts 9 of 9; mic replay of saved tries unchanged.
+
+---
+
 ## W6-L3 Cloud Deck: close fix (stage 9, Dec 20)
 
 One prompt: S-325, then Sync now. Then tell Claude.
@@ -582,563 +913,6 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 Studio equals studio-code/S-312; s312.test.mts 7 of 7; mic replay of saved tries unchanged.
-
----
-
-## W6-L2 Hangar Nine: the three batches (stage 2, Dec 19)
-
-Run in this order. Each batch ends with a sync.
-1. **Code batch:** S-302, then Sync now. Nothing a student sees changes yet.
-2. **Words batch:** S-303, then S-304 (Sync now), then S-305 (Sync now). Then tell Claude, so the listening page can be rebuilt (stage 4).
-3. **World batch:** S-306, S-307, S-308, then S-309 (Sync now), then S-310 (Sync now). Then tell Claude for the stage 6 test.
-
-The World batch does not wait for the listening page; it may run the same day.
-
----
-
-## S-311: Rift Anchor badge above the crystal on Hangar Nine
-
-Status: tested (Studio 6ead68e, Test 142, Dec 19)
-Prewritten code: yes (studio-code/S-311)
-Goes with: W6-L2 stage 7 (Build C, fixes). Test 141, problem 1. One line. Sync after it.
-
-Why: on Hangar Nine the radar post sits near the bottom of the map, so at Chromebook size the "Rift Anchor 20/20" badge lands under the Rift Locks bar and a student cannot see the Anchor's health. Skyport Docks had the same problem (S-300). Here too the badge now goes above the crystal.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-311: show the Rift Anchor badge above the crystal on Hangar Nine. Do only this task.
-
-This is prewritten code: copy studio-code/S-311 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists one FIND and REPLACE block; the FIND appears once. Do not retype, reorder or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
-Leave alone: every other file and every other level. The Anchor, its health, the Rift Locks bar, Skyport Docks and Charger Ridge must work as before.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-311: Rift Anchor badge above the crystal on Hangar Nine (studio-code/S-311)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Hangar Nine: "Rift Anchor 20/20" shows in full above the crystal at the radar post, not under the Locks bar. Check it at Chromebook size (125% zoom).
-3. Skyport Docks still shows its badge above the crystal.
-4. Sync. Then play Hangar Nine (stage 8).
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-311 (apply_edits_check); s311_badge.py screenshots at both sizes; w6l2_play.py 42 of 42.
-
----
-
-## S-310: Hangar Nine looks and the bonus card's look
-
-Status: built, tested (Test 141, Dec 19, Studio 157c4c2)
-Prewritten code: no
-Goes with: W6-L2 stage 5 (Build B, World). Run after S-309. Sync now.
-
-Why: Claude's code gives the Sonic Cannon plain pale blue rings and the bonus card a plain look. The look is your job. One fix from Claude's test: at 1093 x 614 the returned "Look back" report pushes the answer buttons below the edge of the panel.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-310: Hangar Nine looks and the scout report bonus card's look. Do only this task. S-308 must already be built.
-
-1. Sonic Cannon (drawing only, in src/game/CanvasBattleEngine.ts). It stands on the road using its banked picture (src/assets/images/sprite_sonic_cannon_1797714828016.jpg, white background removed the same way as other towers). When it pushes (the moment its ring code pushes creatures), draw two or three pale blue rings of sound that spread out from the horn to the edge of its ring and fade. Shockwave: rings a little wider and brighter. Resonator: a thin sharp inner ring. While a creature is in its ring, a faint pale blue ring on the road shows the range.
-2. Knock-back: when a creature is pushed, it slides back along the road over about 0.2 seconds instead of jumping. This is drawing only: the creature's real place on the road changes at the same moment it does now.
-3. Riot Mech: when its shell halves a hit, a quick pale blue flicker on the shell (the Hover Bot's shimmer). Jet Trooper: two small blue jet flames under it, and a slight tilt on turns.
-4. Scout report bonus card (src/components/ScoutReportCard.tsx). Restyle the new steps to match the card: the "Keep the report" and "Hide the report: +N bonus" buttons (Hide is the bold one, with a small gem), the dare message box with its speaker button, the "Look back" report (a different color from the first report so a student sees it came back), the "You get one more chance" line, and the crossed-out wrong pick. At 1093 x 614 (a Chromebook at 125% zoom) every answer button must show without scrolling when the report comes back: make the returned report's text smaller or let it scroll inside its own box. Keep every data-testid, every word and every number exactly as they are. Keep the rule that the report never shows while it is hidden, and that nothing on the returned report points at the answer.
-No flashing: nothing may blink or flash the screen. Follow the calm motion setting (this.isCalmMotion()). Keep it light enough for a school Chromebook.
-Do not change any damage, range, timing, push, target, pay, number, creature, sound or word. Leave every other file alone.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-310: Hangar Nine looks and the bonus card's look."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Hangar Nine: a Sonic Cannon sends out rings of sound, and creatures slide back a short way. The Riot Mech's shell flickers when hit. Nothing flashes.
-3. On a scout report, tap Ready, then Hide, then pick a wrong answer on purpose: the report comes back in a new color, and you can see all three answers without scrolling.
-4. Sync now. Then tell Claude.
-
-CLAUDE TESTS AFTER:
-Diff is drawing and card styling only; s306_308.test.mts; w6l2_play.py at both sizes; stage 6 test report with the ranked problem list.
-
----
-
-## S-309: Twelve new clips for the Hangar Nine cards
-
-Status: built, tested (Test 141, Dec 19, Studio 157c4c2)
-Prewritten code: no (audio only)
-Goes with: W6-L2 stage 5. Run after S-308. Sync now.
-
-Why: Twelve words in the orders, scout reports and bonus card have no clip yet.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-309: twelve word clips. Audio only: change no code. Do only this task.
-
-Voice Leda, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
-1. answer: /ˈænsɚ/, the w is silent.
-2. damp: /dæmp/.
-3. door: /dɔɹ/.
-4. frozen: /ˈfɹoʊzən/.
-5. hid: /hɪd/.
-6. pull: /pʊl/.
-7. push: /pʊʃ/, rhymes with bush.
-8. report: /ɹɪˈpɔɹt/, stress on port.
-9. runway: /ˈɹʌnweɪ/.
-10. so: /soʊ/.
-11. who: /hu/.
-12. zoom: /zum/.
-Then run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
-Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-309: twelve clips for the Hangar Nine cards."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. In a Hangar Nine scout report, tap "zoom": you hear it in the recorded voice.
-3. Sync now.
-
-CLAUDE TESTS AFTER:
-Manifest has all twelve, no older clip moved; clipgap.mts for w6-l2 shows no word without a clip.
-
----
-
-## S-308: Hangar Nine battle orders and scout reports
-
-Status: built, tested (Test 141, Dec 19, Studio 157c4c2)
-Prewritten code: yes (studio-code/S-308)
-Goes with: W6-L2 stage 5. Run after S-307.
-
-Why: 48 battle orders and six scout reports, each with its own question. These are the first scout reports with the bonus.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-308: Hangar Nine battle orders and scout reports. Do only this task. S-307 must already be built.
-
-This is prewritten code: copy studio-code/S-308 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/battleOrders.ts, src/data/scoutReports.ts: use the .edits.txt file with the same name.
-Do not copy S-308.patch.
-Leave alone: every other file. Every older level's orders and scout reports must stay as they are.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Hangar Nine cards call the Jet Trooper "the jet", the Riot Mech "the tank", the Rift Anchor "the radar post", the hangar "the base" and the straight road "the runway". Scout reports there are short enough to hold in mind: 4 to 6 creatures, 2 to 4 sentences. (Claude, Dec 19, S-308)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-308: Hangar Nine battle orders and scout reports (studio-code/S-308)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Hangar Nine to Wave 2: a scout report opens. The first time, a message offers a dare. Tap Ready, then Hide the report, and answer.
-3. Do not sync yet.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-308; s306_308.test.mts; w6l2_play.py at both sizes.
-
----
-
-## S-307: Hangar Nine map, waves and health
-
-Status: built, tested (Test 141, Dec 19, Studio 157c4c2)
-Prewritten code: yes (studio-code/S-307)
-Goes with: W6-L2 stage 5. Run after S-306.
-
-Why: The traced map, its tower ground, seven waves and the health the smart plans set.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-307: Hangar Nine map, waves and health. Do only this task. S-306 must already be built.
-
-This is prewritten code: copy studio-code/S-307 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/level1.ts, src/data/buildGround.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-307.patch.
-Leave alone: every other file. The Hangar Nine painting is already in src/assets/images; do not change it. Every older level must play as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Hangar Nine (W6-L2) map, as sketched and painted (Mr. Scott, Dec 19): two roads from the two hangar doors join at the runway, which ends at the radar post (the Rift Anchor). The three open pits take no tower ("No tower can stand in open sky"). No bridges.
-- Hangar Nine health: Easy 0.20, Normal 0.26, Hard 0.42, Expert 0.42; 700 start crystals; full trap power. Easy has its own wave list at 0.6 of every count. (Claude, Dec 19, smart plans on the traced map, S-307)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-307: Hangar Nine map, waves and health (studio-code/S-307)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open Hangar Nine: you see the hangar floor with three open pits and the radar post. Try to place a tower in a pit: it says "No tower can stand in open sky".
-3. Do not sync yet.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-307; Lab BUILT=1 plan A Expert 8 of 8; w6l2_play.py.
-
----
-
-## S-306: Sonic Cannon, Jet Trooper and Riot Mech
-
-Status: built, tested (Test 141, Dec 19, Studio 157c4c2)
-Prewritten code: yes (studio-code/S-306)
-Goes with: W6-L2 stage 5 (Build B, World). Run after the Words batch (S-303 to S-305) is synced.
-
-Why: World 6's second new tower and two new creatures. The Sonic Cannon sits on the road and pushes creatures back.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-306: Sonic Cannon, Jet Trooper and Riot Mech. Do only this task. S-303 must already be built.
-
-This is prewritten code: copy studio-code/S-306 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/level1.ts, src/game/CanvasBattleEngine.ts, src/balance/sim.ts, src/game/sprites.ts, src/data/intel.ts, src/data/ellSpanish.ts, src/balance/testPlans.ts, src/balance/planned/plannedLevels.ts: use the .edits.txt file with the same name.
-Do not copy S-306.patch or s306_308.test.mts.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before. The three pictures are already in src/assets/images; do not change them.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The Sonic Cannon sits on the road like a Gravity Snare and sends out rings of sound (Mr. Scott, Dec 19). It slows and pushes back everything in its ring, ground and air. Its damage is plain, so a shell halves it and a metal coat cuts it. Ember Hounds do not leap it. At most 2 on the field. Shockwave and Resonator both open with the tower; the Resonator cracks the metal coat for 3 seconds. (Claude, W6-L2 brief, S-306)
-- The Riot Mech has a metal coat and the Hover Bot's shell. The Jet Trooper flies, with a metal coat. (Claude, Dec 19, S-306)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-306: Sonic Cannon, Jet Trooper and Riot Mech (studio-code/S-306)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Hangar Nine still looks like Skyport Docks until S-307. That is fine.
-3. Do not sync yet.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-306; s306_308.test.mts after S-308.
-
----
-
-## S-305: Hangar Nine clips: tap choices
-
-Status: built, tested (Test 140, Dec 19, Studio 19f5337)
-Prewritten code: no (audio only)
-Goes with: W6-L2 stage 3. Run after S-304. Sync now.
-
-Why: Students hear each tap choice beside the real word, so every made-up choice needs a voice that differs from the word.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-305: Hangar Nine tap choice clips. Audio only: change no code. Do only this task. S-304 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
-
-Voice Leda for every clip, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
-1. Choice clips, 142. The full list and how each one sounds is docs/drafts/w6l2-choice-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file. Watch these:
-   - Each choice is made up and must sound different from its real word. Say exactly the sound spelling. robbot is /ˈɹɑbɑt/ (o as in hot), never "robot". oppen is /ˈɑpən/. romot is /ˈɹoʊmɑt/. herro is /ˈhɛɹoʊ/ (e as in bed). loccal is /ˈlɑkəl/.
-   - A y choice swaps the two y sounds: say exactly the sound spelling.
-   - Stress the part after the mark ˈ.
-2. Run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-305: Hangar Nine tap choice clips."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; check:audio shows no new clip with a reason other than "extra key".
-2. In Hangar Nine, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
-3. Sync now. Then tell Claude, so the listening page can be rebuilt.
-
-CLAUDE TESTS AFTER:
-Manifest holds all 142 choices, no older clip moved; s303.test.mts with CLIPS=1; merge both drafts into docs/word-ipa.json; rebuild the listening page and the learning card page (stage 4).
-
----
-
-## S-304: Hangar Nine clips: words, runes, parts, rule lines and the dare
-
-Status: built, tested (Test 140, Dec 19, Studio 19f5337)
-Prewritten code: no (audio only)
-Goes with: W6-L2 stage 3. Run after S-303. Sync now.
-
-Why: Every word, rune and part needs a recorded voice, plus four rule lines and the bonus message.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-304: Hangar Nine clips (words, runes, parts, rule lines, the dare). Audio only: change no code. Do only this task. S-303 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
-
-Voice Leda for every clip, as in BUILD.md section 5. Pack word and part clips into public/assets/audio/words/sprite.mp3 and its manifest; the rule clips and the dare into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
-1. Word, rune and part clips, 175. The full list and how each one sounds is docs/drafts/w6l2-word-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file, using the key exactly as the clip name (syl:ro is a clip named syl:ro). Watch these:
-   - A part that ends in a vowel says the long sound: syl:ro is /ɹoʊ/ (like row), syl:ti is /taɪ/ (like tie), syl:o is /oʊ/ (the letter o), syl:mu is /mju/. A part that ends in a consonant says the short sound: syl:cab is /kæb/, syl:lev is /lɛv/.
-   - Parts at the end of a y word say long e: syl:py is /pi/, syl:ty is /ti/, syl:my is /mi/.
-   - syl:six is the part six, said like the number.
-   - Every part alone is short and clear, the same loudness as a one-syllable word clip.
-   - Two-part words stress the part after the mark ˈ. Most stress the first part (RO-bot). protect, defend and begin stress the second part.
-   - Runes (prufeg, glachab, gly and the rest) are made up. Say exactly the sound spelling.
-2. Rule clips, 4, with exactly this text:
-   rule.open.v1: "One consonant in the middle? Split the word in front of it. The first part ends in a vowel, so the vowel is long: ro, bot, robot."
-   rule.flex.v1: "If the long sound does not make a word you know, flex it. Split after the consonant and try the short sound: cab, in, cabin."
-   rule.y_i.v1: "At the end of a short word, y says long i, like in fly."
-   rule.y_e.v1: "At the end of a longer word, y says long e, like in happy."
-3. The dare clip, 1, with exactly this text:
-   scout.dare.v1: "You made it this far, so you get a new dare. Hide the report, then answer, and win a bonus. If you miss, the report will come back and you get one more chance."
-4. Run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-304: Hangar Nine word, rune and part clips, four rule lines, scout.dare.v1."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; check:audio shows no new clip with a reason other than "extra key".
-2. In Hangar Nine, tap the two parts of robot: you hear "ro" (like row), then "bot", in the recorded voice.
-3. Miss a word on purpose: the rule card plays its recorded line.
-4. Sync now.
-
-CLAUDE TESTS AFTER:
-Manifests hold all 175 keys, 4 rule ids and the dare, no older clip moved; s303.test.mts with CLIPS=1 after S-305.
-
----
-
-## S-303: Hangar Nine words
-
-Status: built, tested (Test 140, Dec 19, Studio 19f5337)
-Prewritten code: yes (studio-code/S-303)
-Goes with: W6-L2 stage 3 (Build A, Words). Run after S-302 is synced.
-
-Why: World 6 Level 2 teaches open syllables (ro | bot), the flex (cab | in) and y as a vowel (fly, happy).
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-303: Hangar Nine words. Do only this task. S-302 must already be built.
-
-This is prewritten code: copy studio-code/S-303 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/level1.ts, src/data/ellSpanish.ts, src/data/buildGround.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-303.patch, w6l2-words.ts or s303.test.mts.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- World 6 Level 2 is Hangar Nine: open syllables (ro | bot), the flex (cab | in), y says long i (fly) and y says long e (happy). Words and runes from Claude's list only. Runes are tap only. (Claude, Dec 19, S-303)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-303: Hangar Nine words (studio-code/S-303)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. World 6 shows Level 2, Hangar Nine. It still looks like Skyport Docks until the World batch.
-3. Play a wave. Words show two parts (ro | bot) or sound tiles (fl | y). Until S-304 some parts use the device voice.
-4. Do not sync yet.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-303; s303.test.mts.
-
----
-
-## S-302: Hangar Nine reading code and the scout report bonus
-
-Status: built, tested (Test 140, Dec 19, Studio 19f5337)
-Prewritten code: yes (studio-code/S-302)
-Goes with: W6-L2 stage 2 (the Code batch). Sync now.
-
-Why: The code Hangar Nine needs before its words: open syllable and flex tiles, y as a vowel, four rule cards, a speech check for words that end in a vowel, and the scout report bonus (Mr. Scott's idea, Dec 19). No level uses it yet, so nothing a student sees changes.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-302: Hangar Nine reading code and the scout report bonus. Do only this task.
-
-This is prewritten code: copy studio-code/S-302 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/lib/audio.ts, src/lib/speech.ts, src/data/level1.ts, src/components/BattleHUD.tsx, src/components/SoundRuleModal.tsx, src/data/ellSpanish.ts, src/balance/readingExtras.ts, src/balance/sim.ts, src/lib/scoutReport.ts, src/lib/teacherReport.ts, src/components/ScoutReportCard.tsx: use the .edits.txt file with the same name.
-Do not copy S-302.patch or s302.test.mts.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data, the teacher report and every older level must work as before. Skyport Docks and World 5 scout reports keep their card and pay.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Scout report bonus, from W6-L2 on (Mr. Scott's idea, Dec 19; pay Claude's call): after Ready the student may keep the report or hide it for a bonus. Hidden and right on the first pick pays one more Forge word. A miss brings the report back as "Look back" with "You get one more chance". Pay in Forge words: Ready 0.75, right with the report showing 2.25, right hidden 3.25, right on the second chance 1.5, a miss the help share. The dare message shows once per device; a speaker button replays it on every card. (S-302)
-- The level record adds two scout report counts: cards answered with the report hidden, and how many of those were right on the first pick (Mr. Scott, Dec 19). No names, no text. (S-302)
-- Open syllable, flex and y long e words are two-part words with syllable tiles; a part that ends in a vowel plays its own syl: clip with the long sound. y at the end of a one-part word (fly) is a sound tile that plays long i. (Claude, Dec 19, S-302)
-- For a two-part word that ends in a vowel (hero, happy), the second part counts only as well as its last vowel is heard. (Claude, Dec 19, S-302)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-302: Hangar Nine reading code and the scout report bonus (studio-code/S-302)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Skyport Docks to Wave 2: the scout report works as before (Ready, then the question, no Hide button).
-3. Play one Skyport Docks wave with the mic: words are checked as before.
-4. Sync now.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-302; s302.test.mts 13 of 13; mic replay of saved tries unchanged; golden plans 0 moved.
-
----
-
-## S-301: Quick Voice Check ends with a clear "done" message in the Forge
-
-Status: built, tested (Test 139, Dec 19, Studio c77e4ae)
-Prewritten code: no (screen only)
-Goes with: Mr. Scott's playtest report, Dec 19 ("the voice adapter is not clear enough for a student: after it does a voice check it gives the test the word again without making it clear that it is done"). Run it with the batch; sync once after the batch.
-
-Why: after a missed word the Forge can open the Quick Voice Check. The student taps "Back to Battle" and the same word is simply there again, with no sign that the check is finished or that the next try is a normal try. Now the Forge says so: the check is done, whether it was saved, and what to do next. Only the Forge route changes; the check opened from Settings stays as it is.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-301: make the end of the Quick Voice Check clear in the Forge. Do only this task.
-
-Edit only src/components/QuickVoiceCheckModal.tsx (the footer button when source is 'forge') and src/components/RuneForgePanel.tsx (the onClose of QuickVoiceCheckModal, near the voiceCheckModal block). Leave alone: the check itself (listening, scoring, grace, profiles, word overrides), src/lib/speech.ts, the Settings route (source 'settings' keeps its "Done" button and no new message), the tap path and every other file.
-
-1. In the Forge route the footer button now reads "Done: try the word again" instead of "Back to Battle" (Spanish caption when Spanish captions are on: "Listo: prueba la palabra otra vez", matching how other buttons in this modal handle Spanish; if none do, leave Spanish out).
-2. When that button is tapped and the check passed or something was saved (the value onClose already receives as passedOrCalibrated), the Forge feedback line (the {feedback} in RuneForgePanel.tsx) shows, in the green success style the panel already uses: "Voice check done. Your voice is saved. Now say [the missed word] again." Use the real word, spelled as the Forge shows it.
-3. When it was closed with nothing saved, the same line shows in the amber style the panel already uses: "Voice check closed. Say [the missed word] again, or use Listen & Pick." Never red.
-4. The message stays until the student starts the next try (taps SAY IT or a Listen & Pick choice), then clears the way other feedback does.
-5. The word on screen does not change and nothing is scored by closing the check. Do not play a sound that sounds like a pass or a miss.
-
-Protect: speech checking, the voice fit and grace settings, Spanish supports, the "Use Listen & Pick for now" button, the miss counter reset in onClose, save data and the Forge's pay.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-301: Quick Voice Check ends with a clear done message in the Forge." Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Quick Voice Check ends clearly (Dec 19, S-301): in the Forge the button says "Done: try the word again" and the Forge line says the check is done, whether the voice was saved, and which word to say again.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Miss a word on the mic until the Forge offers the voice check. Open it, finish it, tap the bottom button: it says "Done: try the word again".
-3. The Forge now says "Voice check done. Your voice is saved. Now say [word] again." in green.
-4. Close the check without saving anything: the line is amber and says "Voice check closed. Say [word] again, or use Listen & Pick."
-5. Tap SAY IT: the message clears and the try counts like any other try.
-6. Open the voice check from Settings: its button still says "Done" and nothing new appears.
-
-CLAUDE TESTS AFTER:
-Only the two components, BUILD.md and SESSION-LOG.md changed; the Forge route at both sizes with a faked mic (button text, green and amber messages with the real word, cleared by the next try, miss counter reset as before); Settings route unchanged. The real mic is not tested here; Mr. Scott checks it by hand.
-
----
-
-## S-300: Rift Anchor badge above the crystal on Skyport Docks
-
-Status: built, tested (Test 139, Dec 19, Studio c77e4ae)
-Prewritten code: yes (studio-code/S-300)
-Goes with: Mr. Scott's playtest report, Dec 19 ("you can't see the anchor points at the bottom of the screen"). One line; run it with S-298 and S-299 and sync once after the batch.
-
-Why: on Skyport Docks the Anchor crystal sits near the bottom of the map, so its "Rift Anchor 20/20" badge lands under the Rift Locks bar and the student cannot see how much health the Anchor has. Charger Ridge had the same problem (S-272). On Skyport Docks the badge now goes above the crystal.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-300: show the Rift Anchor badge above the crystal on Skyport Docks. Do only this task.
-
-This is prewritten code: copy studio-code/S-300 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists one FIND and REPLACE block; the FIND appears once. Do not retype, reorder or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
-Leave alone: every other file and every other level. The Anchor, its health, the Rift Locks bar and Charger Ridge must work as before.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-300: Rift Anchor badge above the crystal on Skyport Docks (studio-code/S-300)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Skyport Docks: "Rift Anchor 20/20" shows in full above the crystal, not under the Locks bar. Check it on the big screen and at Chromebook size (125% zoom).
-3. Charger Ridge still shows its badge above the crystal; Frozen Peaks or any older level still shows it below.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-300 (apply_edits_check); screenshots of Skyport Docks at 1366 x 768 and 1093 x 614; w6l1_play.py unchanged.
-
----
-
-## S-298: The Rift Seal result is private until the student asks
-
-Status: built, tested (Test 139, Dec 19, Studio c77e4ae)
-Prewritten code: no (screen only)
-Goes with: Mr. Scott's Rift Seal talk, Dec 19 (DESIGN.md, "Rift Seal: practice, privacy and the tap path", step 1). Run before S-299; sync once after S-299.
-
-Why: students often will not read aloud in front of others. Today the screen shows words right, words per minute and the amber missed words the moment the read ends, so anyone nearby sees how the read went. Now the screen first says only "Seal closed". The student taps a button to see the score. Nothing about pay, the saved record or Words to practice changes.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-298: the Rift Seal result is private until the student asks. Do only this task.
-
-Edit only src/components/RiftSealScreen.tsx (the 'aloud-result' stage). Leave alone: src/data/riftSeal.ts, src/lib/sealReading.ts, the tap path, the Rift Scan, and every other file.
-
-When a read aloud ends (stage 'aloud-result'):
-1. Show only a heading "Seal closed" (Spanish caption when Spanish captions are on: "Sello cerrado") and these three buttons: "Show my score" (Spanish: "Ver mi resultado"), "Read it again" and "Continue". Do not show the words right count, the words per minute, the personal best line, the amber marks on the passage or the "Tap the amber words" line yet. Do not show the crystal amount yet either.
-2. "Show my score" reveals exactly what the screen shows today: words right, the words per minute lines, "New personal best!" when it applies, the amber words (tap an amber word to hear it), the "Tap the amber words to hear them. Then read it again." line when the result is help, and the crystals line. After it is tapped, the button goes away.
-3. "Read it again" starts a new read and hides the score again. "Continue" works with the score shown or hidden.
-4. The record must be saved exactly as now, whether or not the student taps "Show my score": recordSealRead, logSealRead, onPayOnce (pay once per battle, same amount), and onRecordMissed (the missed words still go to Words to practice). Only what is drawn on the screen changes.
-5. Nothing in this stage may flash or move. No sound that tells the result (the select or soft sound that plays at the end of the read now plays only when the student taps "Show my score").
-
-Protect: the tap path and its screens, the "too quiet" and mic fallbacks, Read it again pay (still nothing more), the Seal length setting, the teacher report, Spanish captions, and keyboard use.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-298: Rift Seal result is private until the student taps Show my score." Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Rift Seal result is private (Dec 19, S-298): after a read aloud the screen says "Seal closed" and the student taps "Show my score" to see words right, words per minute, the personal best and the amber words. Pay, the saved record and Words to practice do not depend on the tap.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Stormspire Keep, mic on: read the Seal. The screen says "Seal closed" with Show my score, Read it again and Continue. No numbers, no amber words, no crystal amount.
-3. Tap Show my score: you see words right, words per minute, the amber words and the crystals. Tap an amber word: you hear it.
-4. Tap Read it again: the score is hidden again after the next read.
-5. Open Words to practice: the missed words are there even if you never tapped Show my score.
-
-CLAUDE TESTS AFTER:
-Only RiftSealScreen.tsx and BUILD.md and SESSION-LOG.md changed; faked mic path at both sizes (heading, hidden then shown, the same pay and record either way, missed words recorded, no sound before the tap); tap path and Rift Scan unchanged.
-
----
-
-## S-299: The Rift Seal tap path asks every check, not one
-
-Status: built, tested (Test 139, Dec 19, Studio c77e4ae)
-Prewritten code: yes (studio-code/S-299)
-Goes with: Mr. Scott's Rift Seal talk, Dec 19 (DESIGN.md, step 2). Run after S-298, then sync.
-
-Why: the tap path asks one question, so a blind guess pays the full 60 crystals (World 3) one time in three. Each passage already has 3 checks (short and normal length) or 4 (long). The tap path now asks all of them, one at a time, in reading order. A full read needs 2 right on the first pick out of 3, or 3 out of 4. A blind guesser earns it about 26% and 11% of the time. The pay amounts do not change. There is still no timer and no tap number called words per minute. Rules and numbers: studio-code/S-299/README.md.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-299: the Rift Seal tap path asks every check. Do only this task.
-
-Step 1, prewritten code: copy studio-code/S-299 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists one FIND and REPLACE block; the FIND appears once. Do not retype, reorder or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
-- src/data/riftSeal.ts: use riftSeal.ts.edits.txt.
-
-Step 2, yours: change the tap path in src/components/RiftSealScreen.tsx (handleEnterTapCheck, handlePickTapChoice and the 'tap-check' and 'tap-result' stages) to use the new functions:
-1. When the student taps Done, get the questions with sealCheckSet(seal, length). Ask them one at a time in that order. Above each, show "Question 1 of 3" (Spanish caption: "Pregunta 1 de 3"; use the real number of questions).
-2. Each question looks exactly as the single check does today: the sentence with one word hidden, three choices in random order (sealCheckChoices), every word can be tapped to hear it.
-3. After a pick, show the sentence with the word filled in. A right pick shows it in green with a check mark; a wrong pick shows the right word in amber (never red). Then a "Next" button (Spanish: "Siguiente"), or "See result" (Spanish: "Ver resultado") after the last question. A second pick on the same question is not allowed; the first pick is the one that counts.
-4. After the last question, count the first picks that were right and call sealTapSetResult(right, total). Pay once with sealPay(level, false, result) through onPayOnce, the same call as today. Show "N of M right" with the existing "+amount Rift Seal" line (or "Practice read. No crystals." when it was already paid this battle).
-5. Call logSealRead once at the end with mode 'tap', right = the count right, total = the number of questions, wcpm null.
-6. No timer, no clock, no speed shown. Do not call the tap result "words per minute" anywhere.
-
-Leave alone: pickSealCheck and sealTapResult (leave them in the file, unused is fine), sealPay, the read aloud path and its screens, the Seal length setting, the Rift Scan, the Balance Lab (the Lab pays the Seal as a fixed number of word reads and does not change), and every other file. Speech checking, voice fits, Spanish supports and save data must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Rift Seal tap path asks every check (Dec 19, S-299): all 3 checks (4 on long) one at a time in reading order; a full read needs 2 of 3 or 3 of 4 right on the first pick. Pay amounts do not change. No tap fluency score, no timer; a tap read is never called words per minute.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-299: Rift Seal tap path asks every check (studio-code/S-299)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Stormspire Keep with Tap only on, Seal length Normal: Done brings "Question 1 of 3", then 2 of 3, then 3 of 3, each with one word hidden and three choices. Tap a word in the sentence: you hear it.
-3. Pick right, right, wrong: the result says "2 of 3 right" and pays 60. Pick right, wrong, wrong: "1 of 3 right" and pays 18.
-4. A wrong pick shows the right word in amber, not red. There is no clock anywhere.
-5. Seal length Long asks 4 questions; Short asks 3.
-6. Sync now.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-299 (apply_edits_check); s299.test.mts 6 of 6; faked tap path at both sizes for short, normal and long (question count, order, pay for 3, 2, 1 and 0 right, once per battle, log record, no red, console clean); read aloud path unchanged.
-
----
-
-## S-297: World 5 scout reports ask their own questions
-
-Status: built, tested (Test 138, Dec 19, Studio d645685)
-Prewritten code: yes (studio-code/S-297)
-Goes with: Mr. Scott's note, Dec 18 ("every report asks What will come first?"). One prompt; sync after it.
-
-Why: in World 5 every scout report asks "What will come first?" and most open with "First up is...", so a student can find the answer without reading the report. World 6 already asks a new question on each card (S-292). This gives the 25 World 5 reports the same treatment: four kinds of question (first, last, which one will not come, which one does an action), no kind twice in a row, and text that never says "first" or "last" or opens with the answer. Text and questions: docs/W5-SCOUT-QUESTIONS.md. No new audio: every word already has a clip.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-297: World 5 scout reports ask their own questions. Do only this task.
-
-This is prewritten code: copy studio-code/S-297 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists one FIND and REPLACE block; the FIND appears once. Do not retype, reorder or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
-- src/data/scoutReports.ts: use scoutReports.ts.edits.txt.
-Leave alone: every other file, including src/components/ScoutReportCard.tsx, src/lib/scoutReport.ts and the Skyport Docks ('w6-l1') reports. Card pay, the card schedule, the creature pictures, battle orders, Rift Seals, speech checking, voice fits, Spanish supports, save data and every level must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- World 5 scout reports ask their own questions too (Dec 19, S-297): what comes first, what comes last, which one will not come in this wave, or which one does an action named in the report. No two in a row ask the same kind, and the report never says "first" or "last" or opens with the answer. Text source: docs/W5-SCOUT-QUESTIONS.md in jimmaoscott-lang/rift-runners.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-297: World 5 scout reports ask their own questions (studio-code/S-297)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Charger Ridge on Normal: before Wave 3 the scout report reads "To start this wave, the rock beast will charge out..." and asks "What will charge out?" Tap a word of the question: you hear it. Pick hound: the card shows "Answer: beast".
-3. Titan Forge: before Wave 3 the question is "What will not come in this wave?" (right answer: mite).
-4. Sync.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-297 (apply_edits_check); s297.test.mts; w5scout_play.py and w5l5_play.py at both sizes; Skyport Docks w6l1_play.py unchanged.
 
 ---
 

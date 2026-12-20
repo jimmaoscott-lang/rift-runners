@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.34,"acc":0.8,"wins":"8/8","anchorAvg":19.3,"wavesAvg":7,"leaksPerRun":{"cloudray":0.4},"dmg":{"missile":29,"rocket":21,"tesla":19,"plasma":14,"harpoon":10,"sonic":3,"radar":2,"meteor":1,"fog":0,"golem":0}}
