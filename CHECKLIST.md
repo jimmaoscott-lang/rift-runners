@@ -491,9 +491,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: paint the Cloud Deck map (docs/ART-LIST-W6.md, W6-L3-A) and sync; the three sprites (W6-L3-B to D) banked in the same sync (Studio db307c4)
   - [x] W6-L3 stage 1b (Claude, Opus, Dec 20): map traced (follows the sketch, no redo, 1,100 spots, docs/W6-L3-map-traced.jpg); health unchanged 0.20 / 0.30 / 0.32 / 0.30, robot in band on all four; plan A Expert 8 of 8 Anchor 20; second style plan C (Tesla, Cryo, Flak) Expert 7 of 8, Hard 8 of 8; rule 3 passes (worst 4 under); ground-hold passes at full trap power; Test Plans at Normal 0.30 run (camo gate holds). Brief section 1b
   - [x] W6-L3 stage 2 (Claude, Opus, Dec 20): nine prompts S-312 to S-320; S-312, S-313, S-316, S-317, S-318 prewritten (studio-code); humble replaces rumble; browser 32 of 32 at both sizes; Lab on the built level equals stage 1b; golden plans 0 moved. Brief section 13b
-  - [ ] Mr. Scott: run the Code batch S-312, Sync now
-  - [ ] Mr. Scott: run the Words batch S-313, S-314 (Sync now), S-315 (Sync now); tell Claude
-  - [ ] W6-L3 stage 4 (Claude): test the Words batch, rebuild the listening page and learning card page; Mr. Scott listens (Changed only, Copy my list)
+  - [x] Mr. Scott: run the Code batch S-312, Sync now (Studio 9b88231)
+  - [x] Mr. Scott: run the Words batch S-313, S-314 (Sync now), S-315 (Sync now); tell Claude (Studio c5eee7d)
+  - [x] W6-L3 stage 4 (Claude, Dec 20, Test 143): Words batch passes; listening page (Cloud Deck section and parts section) and learning card page rebuilt
+  - [ ] Mr. Scott: listen (Changed only, 547 clips with Hangar Nine's) and send Copy my list; play the two new learning cards
   - [ ] Mr. Scott: run the World batch S-316, S-317, S-318, S-319 (Sync now), S-320 (Sync now); tell Claude
   - [ ] W6-L3 stage 6 (Claude): test the World batch, ranked problem list
   - [ ] W6-L3 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic (first real test of the le speech rule)

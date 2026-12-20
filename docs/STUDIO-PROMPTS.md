@@ -17,7 +17,7 @@ The World batch does not wait for the listening page; it may run the same day.
 
 ## S-320: Cloud Deck looks
 
-Status: ready
+Status: ready (the Words batch is synced; run next)
 Prewritten code: no
 Goes with: W6-L3 stage 5 (Build B, World). Run after S-319. Sync now.
 
@@ -51,7 +51,7 @@ Diff is drawing only; s316_318.test.mts; w6l3_play.py at both sizes; stage 6 tes
 
 ## S-319: Five new clips for the Cloud Deck cards
 
-Status: ready
+Status: ready (the Words batch is synced; run next)
 Prewritten code: no (audio only)
 Goes with: W6-L3 stage 5. Run after S-318. Sync now.
 
@@ -84,7 +84,7 @@ Manifest has all five, no older clip moved; w6l3/clipgap.mts shows no word witho
 
 ## S-318: Cloud Deck battle orders and scout reports
 
-Status: ready
+Status: ready (the Words batch is synced; run next)
 Prewritten code: yes (studio-code/S-318)
 Goes with: W6-L3 stage 5. Run after S-317.
 
@@ -119,7 +119,7 @@ Studio equals studio-code/S-318; s316_318.test.mts 6 of 6; w6l3_play.py at both 
 
 ## S-317: Cloud Deck map, waves and health
 
-Status: ready
+Status: ready (the Words batch is synced; run next)
 Prewritten code: yes (studio-code/S-317)
 Goes with: W6-L3 stage 5. Run after S-316.
 
@@ -154,7 +154,7 @@ Studio equals studio-code/S-317; Lab BUILT=1 plan A Expert 8 of 8; w6l3_play.py.
 
 ## S-316: Radar Tower, Cloud Ray and Storm Mech
 
-Status: ready
+Status: ready (the Words batch is synced; run next)
 Prewritten code: yes (studio-code/S-316)
 Goes with: W6-L3 stage 5 (Build B, World). Run after the Words batch (S-313 to S-315) is synced.
 
@@ -189,7 +189,7 @@ Studio equals studio-code/S-316; s316_318.test.mts after S-318.
 
 ## S-315: Cloud Deck clips: tap choices
 
-Status: ready
+Status: built, tested (Test 143, Dec 20, Studio c5eee7d)
 Prewritten code: no (audio only)
 Goes with: W6-L3 stage 3. Run after S-314. Sync now.
 
@@ -222,7 +222,7 @@ Manifest holds all 152 choices, no older clip moved; s313.test.mts with CLIPS=1;
 
 ## S-314: Cloud Deck clips: words, runes, parts and rule lines
 
-Status: ready
+Status: built, tested (Test 143, Dec 20, Studio c5eee7d)
 Prewritten code: no (audio only)
 Goes with: W6-L3 stage 3. Run after S-313. Sync now.
 
@@ -261,7 +261,7 @@ Manifests hold all 163 keys and 2 rule ids, no older clip moved; s313.test.mts w
 
 ## S-313: Cloud Deck words
 
-Status: ready
+Status: built, tested (Test 143, Dec 20, Studio c5eee7d)
 Prewritten code: yes (studio-code/S-313)
 Goes with: W6-L3 stage 3 (Build A, Words). Run after S-312 is synced.
 
@@ -296,7 +296,7 @@ Studio equals studio-code/S-313; s313.test.mts 6 of 6.
 
 ## S-312: Cloud Deck reading code
 
-Status: ready
+Status: built, tested (Test 143, Dec 20, Studio c5eee7d)
 Prewritten code: yes (studio-code/S-312)
 Goes with: W6-L3 stage 2 (the Code batch). Sync now.
 

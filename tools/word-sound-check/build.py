@@ -8,6 +8,7 @@ Set RECHECK_LEVELS=w4-l1,... to take those levels' words out of BASELINE too, so
 (Dec 11: Saltglass Shore's level words had never been on the page).
 EXTRA_WORDS_JSON (optional, Dec 10): {"title": "...", "words": [...]} for words that are in no level list
 (battle order and Rift Seal words; make it with tools/studio-tests/keepwords.mts). They get their own section at the top.
+An extra file may carry "tags" (Dec 20), e.g. ["word parts"] for a section of syl: part clips.
 Set NEW_AS_CHANGED=1 to keep the page's old BASELINE as it is (new clips stay out of it), so brand-new clips
 and earlier re-cuts not yet checked show under "Changed only" (use it right after a prompt that records new words).
 STUDIO_WORDS_JSON is the dump made by tools/studio-tests/dump_words.ts.
@@ -49,7 +50,7 @@ for xp in sys.argv[3:]:
     rows = [[w, [], "real"] for w in sorted(set(extra["words"])) if w not in have]
     if rows:
         xid = extra.get("id", "w3-l6")
-        tags = ["Rift Scan"] if xid == "scan" else ["battle orders"] + (["Rift Seal"] if xid == "w3-l6" else [])
+        tags = extra.get("tags") or (["Rift Scan"] if xid == "scan" else ["battle orders"] + (["Rift Seal"] if xid == "w3-l6" else []))
         levels.append([xid, tags, rows, extra["title"]])
 
 levels.reverse()  # newest first

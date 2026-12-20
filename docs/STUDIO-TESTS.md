@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 143: S-312 to S-315 pass, Cloud Deck words are in (Studio c5eee7d, December 20)
+
+Mr. Scott ran the Code and Words batches and synced (9b88231 S-312, 7d67940 S-313 and S-314, c5eee7d S-315). Lint and build pass. This is the W6-L3 stage 4 test.
+
+- **Code match:** the Studio's audio.ts, speech.ts, level1.ts, BattleHUD.tsx, ellSpanish.ts, buildGround.ts and sprites.ts are byte for byte the tested scratch copy after S-313. The three BUILD.md decision lines are in, word for word.
+- **Clips:** the words manifest grew by 315 (163 words, runes and parts from S-314; 152 tap choices from S-315), the UI manifest by 2 (rule.cle.v1 15.0 s, rule.vcccv.v1 8.1 s). Every key in both drafts is there; 0 older clips moved, in English or Spanish. `npm run check:audio`: the new clips show only "extra key not in docs/word-ipa.json"; the other failures are older clips, as before. Lengths: parts 0.62 to 1.49 s, words and runes 0.68 to 1.45 s, choices 0.69 to 1.56 s.
+- **Unit:** `s313.test.mts` with CLIPS=1 7 of 7 (tiles, choices, swap sets, older levels, Spanish, every clip). `s312.test.mts` 6 of 7: the one miss is expected, since that check compares older levels with the code before S-313, and S-313 gives Hangar Nine its link to Cloud Deck. The speech checks all pass ("can", "ta" and "lit" miss; "candl" passes).
+- **Browser** ([s313_words_play.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w6l3/s313_words_play.py)): 10 of 10 at 1366 x 768 and 1093 x 614 (Cloud Deck opens after Hangar Nine with 76 words and runes, every word split in two tiles, humble in and rumble out, the lock bar shows c + le and vcccv, the live manifests hold the clips, Hangar Nine keeps its map and its Keep and Hide card, console clean).
+- **Done:** both W6-L3 drafts merged into [docs/word-ipa.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/word-ipa.json) (3,906 spellings). [Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt: a Cloud Deck level section and, new, a **Cloud Deck word parts** section at the top (all 88 parts, such as "dle" and "ta", which the page never listed before). Changed only shows 547: Cloud Deck's 315 plus 232 Hangar Nine clips not yet checked. The order and Rift Scan sections are kept (their word files are now saved in `tools/word-sound-check/extras/`). [Learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) rebuilt with the two new cards; its page test passes (ALL PASS).
+- **Not tested:** how the clips sound (the listening page is for that), the real mic, the speech worker, a Chromebook.
+- **How sure:** sure about the code match, the clip list and the pages.
+
+**Problems:**
+1. No rank 1 or 2.
+2. Watch (new): syl:ea (the "ea" in eagle) is 1.49 s, the longest part; the next longest is 1.27 s. It may be drawn out. Listen to it on the parts section.
+3. Rank 3 (sure): the words sound pack is now 32.6 MB, and every file must stay under 50 MB. Each level adds about 3.3 MB, so about five more levels fit. Before World 7 Level 2, the pack needs to split in two (for example, World 6 on into its own pack). I will write that prompt before it is needed.
+
+**By hand (Mr. Scott):** on the listening page, tick Changed only, Play changed, mark wrong clips, and Copy my list. On the learning card page, play the two new cards.
+
+---
+
 ## Test 142: S-311 passes, Hangar Nine is closed (Studio 6ead68e, December 19)
 
 Mr. Scott ran S-311 and synced (6ead68e). He played Hangar Nine on Hard and Expert: "play was good." His listening list comes later. Lint and build pass. This is the W6-L2 stage 9 close.
