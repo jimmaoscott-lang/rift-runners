@@ -38,7 +38,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 <li>The short recording goes over a secure connection to a small scoring program run by Mr. Scott on Cloudflare. That program passes it to Microsoft Azure Speech, which scores how the word was said, and sends the score back.</li>
 <li>The scoring program stores no audio, no words and no logs of who spoke. The game stores no audio. Microsoft's own terms for Azure Speech cover what Microsoft does with audio it receives.</li>
 </ol>
-<p>The browser's own built-in speech recognizer, which sends audio to Google, is turned off in the game.</p>
+<p>The browser's own built-in speech recognizer sends audio to Google. It is off in the game. Only a teacher can turn it on, in a locked setting, and it is meant for a class that needs a backup when the scoring program is busy.</p>
 
 <h2>Where the game loads from</h2>
 <p>The game and its fonts, pictures and sounds load from <b>jimmaoscott-lang.github.io</b>, a GitHub Pages site. The speech scorer is at <b>rift-runners-speech.jimmaoscott.workers.dev</b>. The game contacts no other address.</p>

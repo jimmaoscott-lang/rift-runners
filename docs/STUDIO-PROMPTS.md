@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-## Privacy batch: fonts built in, Chrome's backup checker off (Dec 20)
+## Privacy batch: fonts built in, Chrome backup checker switch (Dec 20)
 
 Order: S-338, then S-339, then sync once. Both are small and touch no sound files. They do not depend on the words pack split (S-337), so they can run any time, but not in the middle of S-330 to S-332.
 
@@ -52,61 +52,39 @@ Built site contains the Cinzel 600, 700 and 800 files and JetBrains Mono 500 and
 
 ---
 
-## S-339: Turn off Chrome's backup checker
+## S-339: Chrome backup checker becomes a teacher switch, off by default
 
 Status: ready
-Prewritten code: yes, one edit (below), tested on a scratch copy of Studio cc62619
-Goes with: docs/IT-PROPOSAL.md, "Owed before Stage 1", item 3. Why: Chrome's own speech engine sends audio to Google. Azure already judges every spoken word, and the Chrome engine only backs it up (Mr. Scott, Dec 7). With it off, no student audio can reach Google from the game.
+Prewritten code: yes (studio-code/S-339, 7 edits, tested on a scratch copy of Studio cc62619)
+Goes with: docs/IT-PROPOSAL.md, "Owed before Stage 1", item 3. Why: Chrome's own speech engine sends audio to Google. Azure already judges every spoken word. The switch is off, so no audio goes to Google, and a teacher can turn it on if a class needs the backup.
 
-What changes for students: if the speech scorer is busy, down or on a cool-down, the speak button shows the existing "Tap mode still works for everything" message and the student taps instead. Before, Chrome's looser check would take over. Tap mode is unchanged and always works.
+What changes for students: with the switch off, if the speech scorer is busy, down or on a cool-down, the student taps instead. Tap mode is unchanged and always works. With the switch on, the game works as it does today.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-339: turn off the Chrome speech engine for good. Do only this task.
+Task S-339: make Chrome's backup speech checker a teacher switch that starts off. Prewritten code: copy it exactly. Do only this task.
 
-In src/lib/speech.ts, find this text (it appears exactly once):
+Read studio-code/S-339/README.md in the rift-runners repo. Then apply studio-code/S-339/edits.txt: 7 edits, in order, to src/lib/metrics.ts, src/lib/speech.ts, src/App.tsx and src/components/SettingsModal.tsx. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
 
-  private getSpeechRecCtor(): any {
-    if (typeof window === 'undefined') return null;
-    return (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition || null;
-  }
+Files to change: the four files above, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: Azure scoring, the speech worker address, tap mode, Tap only mode, voice fits, the teacher report fields.
 
-Replace it with exactly:
+Add this line to "Mr. Scott's decisions" in BUILD.md: "Chrome's built-in speech engine is a teacher switch in Settings (Chrome backup checker), off by default. It sends audio to Google, so it stays off unless a teacher turns it on. (Mr. Scott, Dec 20, S-339)"
 
-  private getSpeechRecCtor(): any {
-    // S-339: Chrome's own speech engine sends audio to Google, so it stays off.
-    return null;
-  }
+Must keep working: tap mode for every word and rune; Azure speaking; the Voice Check; Spanish supports; save data; Tap only mode hides the new switch along with the other microphone settings.
 
-If that text is not in the file, stop and tell Mr. Scott. Change nothing else in the file. Do not delete the Chrome backup code that uses this function; it simply never runs now.
-
-Files to change: src/lib/speech.ts, BUILD.md (one line), docs/SESSION-LOG.md.
-Leave alone: Azure scoring, the speech worker address, tap mode, Tap only mode, voice fits, the teacher report fields (the "checker" field may still hold "chrome" in old records).
-
-Add this line to "Mr. Scott's decisions" in BUILD.md: "Chrome's built-in speech engine is off. Azure is the only speech checker; when it is unavailable the student taps. No audio goes to Google. Do not turn it back on. (Mr. Scott, Dec 20, S-339)"
-
-Must keep working: tap mode for every word and rune; Azure speaking; the Voice Check; Spanish supports; save data.
-
-Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-339: Chrome speech engine turned off (getSpeechRecCtor returns null)."
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-339: Chrome backup checker is a teacher switch, off by default (studio-code/S-339)."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
 2. Sync now (once, after S-338).
-3. On the play link, a speak tap still scores with the Azure scorer. Turn the Wi-Fi off for a moment and tap Speak: the game says speaking is unavailable and tap mode still works.
+3. Settings, Teacher Mode, Voice Verification: a row "Chrome backup checker" shows Off.
+4. A speak tap still scores with the Azure scorer. Turn the Wi-Fi off for a moment and tap Speak: with the switch Off the game says speaking is unavailable and tap mode works. Turn the switch On and try again: the Chrome backup answers.
 
 CLAUDE TESTS AFTER:
-speech.ts equals Studio cc62619 plus this one edit; with a stubbed SpeechRecognition on the page, engine() is never "chrome" and the stub is never constructed; the stage 1 address check (tools/studio-tests/stage1_network_check.py) lists only the game's site and the speech worker.
-
-## Fix batch: word sounds silent everywhere, Storm Gantry clips (Dec 20, Tests 148 and 149)
-
-Updated Dec 20 evening (Test 150):
-1. **S-336**: done (Studio 7758a29). Words play again in every earlier level.
-2. **S-335**: run, but its sound file did not reach GitHub (the third time). AI Studio's GitHub sync drops the words sound file once it grows past about 33 MB.
-3. **Next, Mr. Scott (any time, code only, no sound):** S-330, S-331, S-332, then Sync now. Checked: all 37 edits still apply after S-336.
-4. **Next, Claude (Opus):** write S-337, the words pack split (Storm Gantry and later clips go into a second, smaller sound file). Then S-329 and S-333 are rewritten for the new pack.
-5. **Do not run** S-329, S-333 or S-334 until then.
+The 7 edits apply to the Studio build after S-338; with the switch off and a stubbed SpeechRecognition on the page, the stub is never constructed; with it on, it is; the switch survives a reload; tools/studio-tests/stage1_network_check.py lists only the game's site and the speech worker.
 
 ---
 
