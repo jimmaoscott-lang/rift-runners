@@ -14,7 +14,11 @@ Mr. Scott's decisions (Dec 20) and what was done:
 - **Public docs say "the district".** District, school and staff names and the approval status lines were replaced in the current files. Earlier versions remain in the repo history.
 - **Hardening the speech checker and the Sheet script: not now.**
 
-Open from the audit, for coming batches (details in the report): tap choices must always be reachable in the Rift Scan word check, in the Forge with Speak First Tries above 0, and while the mic permission bubble is open; the mic tester and voice-fit saving belong behind Teacher Mode; a start-up check that the device can save; art loading that survives one failed picture; an error screen for crashes. The privacy page still needs three sentences reworded after S-338 and S-339 are synced and verified.
+Later the same day (Mr. Scott chose both):
+- **Small fixes, pushed.** Privacy page: the Sheet address is named and the mic light sentence is accurate. Showcase page uses local fonts (Cinzel added to `assets/fonts`, OFL). The learning card page takes its audio only from this project's site or the same site as the page. Two pages escape saved values. Background speech blanked in 8 mic test rows. The site rebuild no longer voices lines for the frozen old game, so it no longer uses the Azure key, and its repo permission dropped to read.
+- **Tap is always reachable batch written: S-340, S-341, S-342** (prewritten, `studio-code/S-340` to `S-342`). Tested on a scratch copy of cc62619 with S-339 applied: lint, build, and `tools/studio-tests/s340_342.py` 22 of 22 at 1366 x 768 and 1093 x 614. Found while testing: the second word of the scan word check ("baf") is tap only by design, with or without the edits. Not tested: a real mic or a real permission bubble.
+
+Open from the audit, for coming batches (details in the report): the mic tester and voice-fit saving belong behind Teacher Mode; a start-up check that the device can save; art loading that survives one failed picture; an error screen for crashes. The privacy page still needs its Chrome recognizer line confirmed after S-338 and S-339 are synced and verified.
 
 ---
 

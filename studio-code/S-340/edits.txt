@@ -1,0 +1,38 @@
+S-340 edits. Apply in order. Each FIND text appears exactly once in its file. Replace it with the REPLACE text exactly, keeping every space.
+
+===== EDIT 1 of 3: src/components/RiftScanScreen.tsx =====
+----- FIND -----
+  const [forceTapForWord, setForceTapForWord] = useState(false);
+----- REPLACE -----
+  const [forceTapForWord, setForceTapForWord] = useState(false);
+  // S-340: how many times the mic gave no usable answer on this word. At 2 the tap choices show.
+  const againCountRef = useRef(0);
+
+===== EDIT 2 of 3: src/components/RiftScanScreen.tsx =====
+----- FIND -----
+    setForceTapForWord(false);
+    setSelectedWordChoiceIdx(null);
+    setAgainNotice(false);
+----- REPLACE -----
+    setForceTapForWord(false);
+    againCountRef.current = 0;
+    setSelectedWordChoiceIdx(null);
+    setAgainNotice(false);
+
+===== EDIT 3 of 3: src/components/RiftScanScreen.tsx =====
+----- FIND -----
+      } else if (out === 'again') {
+        sound.sfx('tap');
+        setAgainNotice(true);
+      } else {
+----- REPLACE -----
+      } else if (out === 'again') {
+        sound.sfx('tap');
+        againCountRef.current += 1;
+        if (againCountRef.current >= 2) {
+          // S-340: speech is never required. After two tries with no usable answer, show the tap choices.
+          setForceTapForWord(true);
+        } else {
+          setAgainNotice(true);
+        }
+      } else {

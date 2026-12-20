@@ -4,6 +4,123 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## Tap is always reachable batch (Dec 20, from the code audit)
+
+Order: S-340, S-341, S-342, then sync once. Run them after S-338 and S-339. All three are small, touch no sound files and no art, and each changes different files, so one can run without the others.
+
+---
+
+## S-340: Rift Scan word check shows tap choices after two tries with no usable answer
+
+Status: ready
+Prewritten code: yes (studio-code/S-340, 3 edits, tested on a scratch copy of Studio cc62619 with S-339 applied)
+Goes with: the Dec 20 code audit. Why: in the Rift Scan word check, a quiet student or a checker outage got "I did not catch that" again and again, with no tap choices and no way forward except the teacher's End button. Speech recognition is never required.
+
+What changes for students: on a Rift Scan word, the first mic try with nothing usable shows "I did not catch that. Say the word again." as today. The second shows the three tap choices for that word. The next word starts on the mic again.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-340: the Rift Scan word check shows tap choices after two tries with no usable answer. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-340/README.md in the rift-runners repo. Then apply studio-code/S-340/edits.txt: 3 edits, in order, to src/components/RiftScanScreen.tsx. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/components/RiftScanScreen.tsx, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: src/lib/riftScan.ts, the scan text, the story and question parts of the scan, the record that is sent, the layout.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "In the Rift Scan word check, two mic tries on one word with no usable answer switch that word to the three tap choices. The next word starts on the mic again. Speech is never required. (Claude, Dec 20, S-340)"
+
+Must keep working: the mic path for a clear reading; the tap path in Tap only mode; "heard first" marking; the stop rule after 8 misses; the teacher End and Skip buttons; no right or wrong shown during the scan.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-340: Rift Scan word check shows tap choices after two tries with no usable answer (studio-code/S-340)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync with S-341 and S-342 below.
+3. Teacher Mode, Start a Rift Scan. On a word with the mic button, press it and stay silent. The line "I did not catch that. Say the word again." shows.
+4. Press it again and stay silent. Three sound buttons and Next show for the same word.
+5. Tap a sound and Next. A later word shows the mic button again.
+
+CLAUDE TESTS AFTER:
+The 3 edits apply after S-339; tools/studio-tests/s340_342.py part A passes at 1366 x 768 and 1093 x 614 on the built Studio code; tools/studio-tests/s219_221.py still passes.
+
+---
+
+## S-341: Forge shows the sound choices when the mic cannot score the word
+
+Status: ready
+Prewritten code: yes (studio-code/S-341, 3 edits, tested on a scratch copy of Studio cc62619 with S-339 applied)
+Goes with: the Dec 20 code audit. Why: with Speak First Tries set to 1, 2 or 3, the sound choices stayed hidden until a scored miss. A quiet read, a checker error or a mic that was down never counted, so the choices could stay hidden while the line said tap mode works.
+
+What changes for students: only when a teacher has set Speak First Tries above 0. If the mic is down or cannot check the word, the sound choices show at once. After two tries in a row on one word with nothing heard or a checker error, the choices show and the line says "Use the sound choices below". SAY IT keeps working. With Speak First Tries at 0 nothing changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-341: the Forge shows the sound choices when the mic cannot score the word. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-341/README.md in the rift-runners repo. Then apply studio-code/S-341/edits.txt: 3 edits, in order, to src/components/RuneForgePanel.tsx. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/components/RuneForgePanel.tsx, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: src/lib/speech.ts, payouts, the tap check (two sound buttons), the Voice Check, the Sound Rule card, the layout.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "In the Forge, when the mic is down, cannot check the word, or gives two tries in a row with nothing to score, the sound choices show even if Speak First Tries is above 0. Speech is never required. (Claude, Dec 20, S-341)"
+
+Must keep working: a scored miss still counts one try toward Speak First Tries; a spoken match still forges; the tap check; voice fits; Spanish supports; payouts; Tap only mode.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-341: Forge shows the sound choices when the mic cannot score the word (studio-code/S-341)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync with S-340 and S-342.
+3. Settings: set Speak First Tries to 3. Start a level. The Forge shows "Choices in 3" and no sound buttons.
+4. Press SAY IT and stay silent. The line "The mic caught no word. Press SAY IT and read it clearly." shows, still no sound buttons.
+5. Press SAY IT and stay silent again. Three sound buttons show, with the line "The mic caught no word. Use the sound choices below, or press SAY IT to try again."
+6. Set Speak First Tries back to what you use.
+
+CLAUDE TESTS AFTER:
+The 3 edits apply after S-339; tools/studio-tests/s340_342.py parts C, D and F pass at both sizes on the built Studio code; tools/studio-tests/s128_tapcheck_e2e.py still shows the tap check for ship and peg.
+
+---
+
+## S-342: The mic open gives up after 10 seconds so a student can tap
+
+Status: ready
+Prewritten code: yes (studio-code/S-342, 2 edits, tested on a scratch copy of Studio cc62619 with S-339 applied)
+Goes with: the Dec 20 code audit. Why: while the browser's microphone permission bubble sat unanswered, the Forge stayed on "Opening mic..." with taps locked, and the Rift Seal and Rift Scan story stayed on "Opening microphone...". Nothing ended the wait.
+
+What changes for students: if the microphone has not opened 10 seconds after a speak press, the game stops waiting. The Forge and the Rift Scan word check show the line "The microphone did not turn on. Tap mode still works for everything." and the tap choices. The Rift Seal and the Rift Scan story show their usual mic-failed line and the tap path. A student who answers the bubble later can press the speak button again and it works.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-342: the mic open gives up after 10 seconds so a student can tap. Prewritten code: copy it exactly. Do only this task.
+
+Read studio-code/S-342/README.md in the rift-runners repo. Then apply studio-code/S-342/edits.txt: 2 edits, in order, to src/lib/speech.ts and src/lib/sealReading.ts. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. Do not retype from memory, do not reformat, do not change anything else. If any FIND text is not in its file, stop and tell Mr. Scott.
+
+Files to change: src/lib/speech.ts and src/lib/sealReading.ts, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: Azure scoring, the speech worker address, the listen time for a word, the warm mic (60 seconds), every screen file, the layout.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "A microphone that has not opened 10 seconds after a speak press counts as unavailable for that try, and the student taps. A mic that arrives late is let go. Speech is never required. (Claude, Dec 20, S-342)"
+
+Must keep working: a normal speak press when the mic is already allowed (no added wait); the first-time permission bubble answered within 10 seconds; Tap only mode; the Rift Seal read-aloud; the Chrome backup switch from S-339.
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-342: the mic open gives up after 10 seconds so a student can tap (studio-code/S-342)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now (once, after S-340 and S-341).
+3. On a Chromebook where the game has never used the mic (or after resetting the mic permission for the site): press SAY IT and leave the permission bubble unanswered. Within about 10 seconds the line "The microphone did not turn on. Tap mode still works for everything." shows and you can tap a sound.
+4. Click Allow on the bubble, press SAY IT again and read the word. It scores as usual.
+
+CLAUDE TESTS AFTER:
+The 2 edits apply after S-339; tools/studio-tests/s340_342.py parts B and E pass at both sizes on the built Studio code (choices show 9 to 12 seconds after the press); a normal fake-mic listen still scores.
+
+---
+
 ## Privacy batch: fonts built in, Chrome backup checker switch (Dec 20)
 
 Order: S-338, then S-339, then sync once. Both are small and touch no sound files. They do not depend on the words pack split (S-337), so they can run any time, but not in the middle of S-330 to S-332.
