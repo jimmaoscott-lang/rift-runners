@@ -495,12 +495,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: run the Words batch S-313, S-314 (Sync now), S-315 (Sync now); tell Claude (Studio c5eee7d)
   - [x] W6-L3 stage 4 (Claude, Dec 20, Test 143): Words batch passes; listening page (Cloud Deck section and parts section) and learning card page rebuilt
   - [x] Mr. Scott: learning card check (Dec 20): 54 OK, rule.ear.v1 Fix timing (S-321 trims its silent end)
-  - [ ] Mr. Scott: run S-321 (one number), sync with the next sync (first in the Fixes batch, before S-322)
+  - [x] Mr. Scott: run S-321 (one number), synced with S-322 and S-323 (Studio ee5a73d)
   - [x] Mr. Scott: listen (Changed only, 547 clips with Hangar Nine's) and send Copy my list (Dec 20: 31 wrong, 22 Hangar Nine and 9 Cloud Deck; Test 144)
   - [x] Mr. Scott: run the World batch S-316, S-317, S-318, S-319 (Sync now), S-320 (Sync now); tell Claude (Studio 0989016, 331ad25)
   - [x] W6-L3 stage 6 (Claude, Dec 20, Test 144): World batch passes (code match, browser 32 of 32, looks 10 of 10, Lab equals stage 2, golden 0 moved); two rank 2: S-319's five clips are not in the sound file, and 31 clips from the listening list (embty replaced by emply)
-  - [ ] Mr. Scott: run the Fixes batch S-322, S-323 (Sync now), S-324 (Sync now); tell Claude
-  - [ ] W6-L3 stage 7 check (Claude): the clips moved, the sound file changed, listening page rebuilt with the 36 under Changed only
+  - [x] Mr. Scott: run the Fixes batch S-322, S-323 (Sync now), S-324 (Sync now); tell Claude (Studio ee5a73d, 08937e4)
+  - [x] W6-L3 stage 7 check (Claude, Dec 20, Test 145): exactly the 36 clips moved, the sound file changed and holds every clip, S-322 equals studio-code, browser 32 of 32; listening page rebuilt with the 36 under Changed only
+  - [ ] Mr. Scott: listen to the 36 (Changed only) and the ear card; send Copy my list only if something is wrong
   - [ ] W6-L3 stage 8 (Mr. Scott): play Normal and Expert, 10 words on the mic (first real test of the le speech rule)
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list

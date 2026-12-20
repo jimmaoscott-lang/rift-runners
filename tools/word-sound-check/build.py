@@ -9,6 +9,7 @@ Set RECHECK_LEVELS=w4-l1,... to take those levels' words out of BASELINE too, so
 EXTRA_WORDS_JSON (optional, Dec 10): {"title": "...", "words": [...]} for words that are in no level list
 (battle order and Rift Seal words; make it with tools/studio-tests/keepwords.mts). They get their own section at the top.
 An extra file may carry "tags" (Dec 20), e.g. ["word parts"] for a section of syl: part clips.
+Set CHANGED_SINCE=OLD_MANIFEST.json (Dec 20) to show every clip whose start or length moved since that build.
 Set NEW_AS_CHANGED=1 to keep the page's old BASELINE as it is (new clips stay out of it), so brand-new clips
 and earlier re-cuts not yet checked show under "Changed only" (use it right after a prompt that records new words).
 STUDIO_WORDS_JSON is the dump made by tools/studio-tests/dump_words.ts.
@@ -68,6 +69,14 @@ if os.environ.get("ONLY_NEW_SINCE"):
     prev = json.load(open(os.environ["ONLY_NEW_SINCE"], encoding="utf-8"))["en"]
     baseline = {k: round(v[1], 3) for k, v in sorted(man.items()) if k in prev}
     print("ONLY_NEW_SINCE:", len([k for k in man if k not in prev]), "clips show as changed")
+if os.environ.get("CHANGED_SINCE"):
+    # Dec 20 (W6-L3 stage 7): path to the Studio manifest.json of the last checked build. Any clip whose start or
+    # length moved since (or that is new) is left out of BASELINE, so it shows under "Changed only" even when a
+    # re-take happens to have nearly the same length (meetal 0.716 to 0.714, beacon 1.027 to 1.0265).
+    prev = json.load(open(os.environ["CHANGED_SINCE"], encoding="utf-8"))["en"]
+    moved = sorted(k for k, v in man.items() if prev.get(k) != v)
+    baseline = {k: v for k, v in baseline.items() if k not in moved}
+    print("CHANGED_SINCE:", len(moved), "clips show as changed:", moved)
 recheck = [x for x in os.environ.get("RECHECK_LEVELS", "").split(",") if x]
 if recheck:
     rw = {x for l in levels if l[0] in recheck for r in l[2] for x in [r[0]] + r[1]}

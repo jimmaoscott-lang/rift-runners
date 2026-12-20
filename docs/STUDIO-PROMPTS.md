@@ -12,7 +12,7 @@ Run in this order: S-321 (the ear card trim, if not run yet), S-322, then S-323 
 
 ## S-321: Trim the silent end of the ear rule card
 
-Status: ready (first in the Cloud Deck Fixes batch)
+Status: built, tested (Test 145, Dec 20, Studio ee5a73d)
 Prewritten code: none needed (one number in a sound list)
 Goes with: Mr. Scott's learning card check, Dec 20 (rule.ear.v1 marked Fix timing). Run any time, before or after the Cloud Deck World batch. Sync with the next sync.
 
@@ -52,7 +52,7 @@ Only the rule.ear.v1 entry changed, to [1023.8971, 12.87]; the sprite bytes are 
 
 ## S-322: Cloud Deck: a new tap choice for "empty"
 
-Status: ready
+Status: built, tested (Test 145, Dec 20, Studio ee5a73d)
 Prewritten code: yes (studio-code/S-322)
 Goes with: Test 144 (W6-L3 stage 7) and Mr. Scott's listening list, Dec 20.
 
@@ -84,7 +84,7 @@ Studio equals studio-code/S-322; s313.test.mts.
 
 ## S-323: Re-record 22 Hangar Nine clips from the listening list
 
-Status: ready
+Status: built, tested (Test 145, Dec 20, Studio ee5a73d)
 Prewritten code: no (audio only)
 Goes with: Mr. Scott's listening list, Dec 20. Run after S-322. Sync now.
 
@@ -148,7 +148,7 @@ Only those 22 "en" entries move; every other clip's start and length is unchange
 
 ## S-324: Cloud Deck clips: 8 new takes, emply, and the five card words again
 
-Status: ready
+Status: built, tested (Test 145, Dec 20, Studio 08937e4)
 Prewritten code: no (audio only)
 Goes with: Test 144 and Mr. Scott's listening list, Dec 20. Run after S-323 is synced. Sync now.
 

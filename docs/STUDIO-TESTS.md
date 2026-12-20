@@ -4,6 +4,30 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 145: Cloud Deck Fixes batch passes, S-321 to S-324 (Studio ee5a73d and 08937e4, December 20)
+
+Mr. Scott ran S-321 to S-324 and synced twice (ee5a73d: S-321, S-322, S-323; 08937e4: S-324). Lint and build pass. This is the W6-L3 stage 7 check.
+
+- **S-321 (ear card):** only the rule.ear.v1 entry changed, to 1023.8971 and 12.87. The UI sound file is the same file (same Git hash). Measured: the last 0.15 seconds are quiet (40 dB under the peak) and Leda's voice is not cut. [Learning card page test](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/rule-card-check/test_page.py): all pass at both sizes, no console errors.
+- **S-322 (emply):** the one level1.ts line equals [studio-code/S-322](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-322) exactly; nothing else in src/ changed. The BUILD.md decision line is in, word for word. `s313.test.mts` 7 of 7 with CLIPS=1 (every word, choice, rune, part and rule line has a clip, so emply does too).
+- **S-323 (22 Hangar Nine takes):** exactly those 22 "en" entries moved; 0 other clips, 0 Spanish clips.
+- **S-324 (14 Cloud Deck clips):** exactly those 14 "en" entries moved or were added (emply is new); 0 other clips. **The sound file itself changed both times** (4,080.7 to 4,118.3 to 4,136.9 seconds) and each new file starts with the old one byte for byte, so no older clip can have moved. Every clip in the manifest ends inside the file. beacon, check, drift, rumble and seek now play (they had pointed past the end).
+- **Measured, all 36 new takes:** sound starts at 0.02 to 0.03 seconds, 0.12 to 0.26 seconds of quiet at the end, none cut, peaks -1.4 to -3.6 dB (sepret is a little loud at -1.4; no clipping, no fix needed).
+- **Browser** ([w6l3_play.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w6l3/w6l3_play.py)): 32 of 32 at 1366 x 768 and 1093 x 614.
+- **[Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt:** Changed only shows exactly the 36 (22 Hangar Nine, 14 Cloud Deck). New section at the top: Cloud Deck battle order, scout report and card words (beacon, check, drift, rumble and seek are in it). emply replaces embty in the empty row. Checked headless at both sizes with [wsc_check.js](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w6l3/wsc_check.js): 36 changed, 0 console errors.
+- **Tool fix:** the plan was to build the page with ONLY_NEW_SINCE, but that option only shows brand-new clips, so 35 of the 36 re-takes would have been hidden. Some re-takes also have nearly the old length (meetal 0.716 to 0.714, beacon 1.027 to 1.0265), which the page's length check misses. New option CHANGED_SINCE in [build.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/word-sound-check/build.py) shows any clip whose start or length moved.
+- **Not tested:** how the clips sound (the listening page is for that), the real mic, the speech worker, a Chromebook.
+- **How sure:** sure about the clip list, the sound file, the code match and the page.
+
+**Problems:**
+1. No rank 1 or 2.
+2. Rank 3 (carried): the words sound pack is now 33.1 MB of the 50 MB file limit. The pack must split before World 7 Level 2.
+3. Watch: the old "embty" clip stays in the sound file, unused (harmless).
+
+**By hand (Mr. Scott):** the 36 under Changed only on the listening page; the ear card on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html); then stage 8: play Cloud Deck on Normal and Expert with 10 words on the mic.
+
+---
+
 ## Test 144: Cloud Deck World batch passes; five card clips play nothing; listening list (Studio 331ad25, December 20)
 
 Mr. Scott ran S-316 to S-320 and synced (0989016 S-316 to S-319, 331ad25 S-320), and sent his listening list (31 clips). Lint and build pass. This is the W6-L3 stage 6 test.
