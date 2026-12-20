@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 20, 2026: code audit of both repos, three decisions carried out (Fable)
+
+Read-only audit of the Studio game (cc62619) and this repo: speech and mic code, save data and the teacher lock, the battle engine, the published pages, the speech checker, the Sheet script and the workflows. No student data, no committed keys, no known dependency vulnerabilities. The full ranked report went to Mr. Scott in chat and is kept out of this public repo because it lists open weaknesses; ask him for it.
+
+Mr. Scott's decisions (Dec 20) and what was done:
+- **Parent letter reworded.** The mic keeps starting on. The letter now says he sets tap mode on the child's school Chromebook for a No or an unreturned slip, and tells families to choose Block on any other device. The Spanish wording is Claude's and needs the Spanish teacher's review.
+- **Old game no longer published.** `deploy.yml` stops copying `game/` and the all-in-one file to the site, and the home page sends visitors to the Studio game. The files stay in the repo as an archive.
+- **Public docs say "the district".** District, school and staff names and the approval status lines were replaced in the current files. Earlier versions remain in the repo history.
+- **Hardening the speech checker and the Sheet script: not now.**
+
+Open from the audit, for coming batches (details in the report): tap choices must always be reachable in the Rift Scan word check, in the Forge with Speak First Tries above 0, and while the mic permission bubble is open; the mic tester and voice-fit saving belong behind Teacher Mode; a start-up check that the device can save; art loading that survives one failed picture; an error screen for crashes. The privacy page still needs three sentences reworded after S-338 and S-339 are synced and verified.
+
+---
+
 ## Dec 20, 2026: privacy page, parent mic letter, S-338 and S-339 (Sonnet)
 
 Wrote `privacy.html` and `parent-letter.html` (English and Spanish, yes or no slip), added both to the deploy copy list and `test-links.html`. Wrote S-338 (bundle Cinzel and JetBrains Mono with @fontsource) and S-339 (Chrome backup checker as a teacher switch, off by default; 7 edits in studio-code/S-339). Both tested on a scratch copy of Studio cc62619: lint and build pass, built site has no Google font address, Cinzel 700 and JetBrains Mono 500 load, page contacts only its own site and the speech worker. Not tested: a real mic, Azure, the Spanish page wording (needs the Spanish teacher). Privacy page says no Chrome engine and no Google fonts, true once S-338 and S-339 are synced. Retention claim kept to what the repo shows: the game and the worker store no audio; Microsoft's terms for Azure Speech are cited, not summarized.
@@ -634,7 +648,7 @@ Opus. Studio read at 1f0bd4c; Studio repo only read.
 ## December 13, 2026: Sheet check result, signed-in send (Opus)
 
 - Mr. Scott: the work account Sheet check worked from his district sign-in; Error 404 from incognito and his personal Google account. Read as the district blocking outsiders (deploy setting still to confirm).
-- Added the signed-in send: Code.gs doGet takes `callback` and `d` and answers through a script tag, so a district-only script ("Anyone within Brazosport ISD") can take records from students' signed-in school Chromebooks. The script never reads who is signed in. Fake Sheet check 25 of 25; sheet-check.html has a "Send as a signed-in student" button (tested against a faked script, working and 404).
+- Added the signed-in send: Code.gs doGet takes `callback` and `d` and answers through a script tag, so a district-only script ("Anyone within the district") can take records from students' signed-in school Chromebooks. The script never reads who is signed in. Fake Sheet check 25 of 25; sheet-check.html has a "Send as a signed-in student" button (tested against a faked script, working and 404).
 - Setup part E written. S-216 to S-218 still run as written; records wait on the device until S-221.
 
 ---
@@ -653,8 +667,8 @@ Opus. Studio read at 1f0bd4c; Studio repo only read.
 
 ## December 13, 2026: Teacher report brainstorm (Fable)
 
-- Mr. Scott has not heard from Cameron and is going ahead. Plan written to docs/TEACHER-REPORT.md: student codes, records to a Sheet in his work Drive, the Rift Scan baseline, the Sheet as the hub.
-- His answers: mic on at home, codes only, 3 to 5 highest-needs students first, other teachers maybe this year, school Chromebooks at home, a new computer restarts game progress.
+- Mr. Scott is going ahead. Plan written to docs/TEACHER-REPORT.md: student codes, records to a Sheet in his work Drive, the Rift Scan baseline, the Sheet as the hub.
+- His answers: mic on at home, codes only, a small group of students first, other teachers maybe this year, school Chromebooks at home, a new computer restarts game progress.
 - His work account's Apps Script menu offers "Anyone" (screenshots). A real send from outside the district is still unproven; first test of the first batch.
 - Claude's calls: receiving address built into the game with a roster check in the Sheet; Rift Scan in place of reusing the World 3 Seal (practice would inflate it); earliest scan is the baseline.
 - Read-only look at Studio f69237a: battles, pattern accuracy, supports and placement are saved; missed words, wrong choices, comprehension answers and minutes are missing.

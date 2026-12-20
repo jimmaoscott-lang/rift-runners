@@ -4,12 +4,12 @@ Started December 13, 2026 (brainstorm with Mr. Scott). This is the working plan 
 
 ## Decisions (Mr. Scott, Dec 13)
 
-1. **Going ahead now.** He has not heard back from Cameron (district technology). He is building anyway and will square it afterwards.
-2. **Accounts.** The game is built on the Hayden Google account. The report Sheet lives in his work Google Drive (Brazosport ISD).
+1. **Going ahead now.** The build continues.
+2. **Accounts.** The game is built on his personal Google account. The report Sheet lives in his work Google Drive (the district).
 3. **Students start from home**, most likely on their school Chromebooks, until he can meet with technology. Each gets a code and the website address.
 4. **Mic on at home.**
 5. **Codes only in the Sheet.** No names. His code-to-name list stays with him, outside the Sheet, the game and both repos.
-6. **First group: 3 to 5 of his highest-needs students.** He will warn them that two students on the mic at once can collide on the free speech plan, and that this is not a glitch.
+6. **First group: a small group of students.** He will warn them that two students on the mic at once can collide on the free speech plan, and that this is not a glitch.
 7. **A new computer means game progress starts over.** Accepted.
 8. **Other teachers may use it this year.**
 9. **The baseline is read at the very start**, before any level, so later comparisons are honest. **Changed Dec 17 (Mr. Scott):** the student plays Level 1 first; the baseline is read in three short pieces, one after each of World 1 Levels 1, 2 and 3 (docs/RIFT-SCAN.md). Built (S-261 to S-263, Studio e9dde1c). **Also Dec 17:** only one more scan, at the end, the same test, compared with the baseline; no re-scans after boss levels; fluency in between from the Rift Seals (S-264, S-265).
@@ -18,13 +18,13 @@ Rule change that follows from these: "progress stays on the student's device" no
 
 ## Checked so far
 
-- His work account's Apps Script "Who has access" menu offers: Only myself, Anyone within Brazosport ISD, Anyone with Google account, Anyone (his screenshots, Dec 13). His separate game hub project runs on "Anyone within Brazosport ISD" and works on the district network with a Google login. Leave that project alone.
+- His work account's Apps Script "Who has access" menu offers: Only myself, Anyone within the district, Anyone with Google account, Anyone (his screenshots, Dec 13). His separate game hub project runs on "Anyone within the district" and works on the district network with a Google login. Leave that project alone.
 - **Proven Dec 13:** a script set to "Anyone" on his work account takes a record from a device with no sign-in (fourth check below).
 - Why "Anyone": the game sends in the background from GitHub Pages and cannot show a Google sign-in page, so a district-only script may refuse it even at school.
 - **Sheet check result (Mr. Scott, Dec 13):** the work account script worked from his district sign-in, and gave Error 404 in an incognito window and from his personal Google account. Most likely the district lets only its own accounts use a script even when it is set to "Anyone" (404 is what Google shows outsiders then). Still to rule out: the deploy setting itself.
-- **Third check (Mr. Scott, Dec 13, screenshots):** the script he tested runs as the Hayden Gmail account (a personal account, set to Anyone). From an incognito window, Send a test record worked and reached the Checks tab. So the whole path (game page, POST, Sheet row, answer) is proven on a personal account. The work account is still unproven: its first check gave Error 404 outside the district. The signed-in send failed, most likely because the deployment still ran the old code (no new version); not needed if the work account passes.
+- **Third check (Mr. Scott, Dec 13, screenshots):** the script he tested runs as his personal Google account (set to Anyone). From an incognito window, Send a test record worked and reached the Checks tab. So the whole path (game page, POST, Sheet row, answer) is proven on a personal account. The work account is still unproven: its first check gave Error 404 outside the district. The signed-in send failed, most likely because the deployment still ran the old code (no new version); not needed if the work account passes.
 - **Fourth check, the answer (Mr. Scott, Dec 13, screenshots):** the work account Sheet ("Rift Runners Teacher Data", new deployment, Anyone) took both Send a test record and the signed-in send from an incognito window; both rows are on its Checks tab. Mr. Scott confirmed the Sheet is in his work Google Drive. "Anyone" works on the work account. Plan A stands: the game posts to this Sheet. The signed-in send stays in the script as a spare. Next: S-221 puts this address in the game (Mr. Scott pastes the full address to Claude at the start of that session).
-- **Plan B (Claude, Dec 13): the signed-in send.** Students use school Chromebooks signed in to their district accounts, at school and at home. The script is set to "Anyone within Brazosport ISD" (like his game hub), and the game sends through a script tag that carries the student's own district sign-in (`doGet` with `callback` and `d`, added to `tools/apps-script/report/Code.gs`; test button "Send as a signed-in student" on `sheet-check.html`). The script never reads who is signed in; records still carry only the code. A personal device sends nothing and uses "Copy my report". Unproven: a managed Chromebook may block it; his Chromebook test answers that. If it works, the game's sender gets this path in a prewritten prompt (S-221). If it fails, the choices are a Sheet on the Hayden account (codes only, outside the district, his call) or "Copy my report" only.
+- **Plan B (Claude, Dec 13): the signed-in send.** Students use school Chromebooks signed in to their district accounts, at school and at home. The script is set to "Anyone within the district" (like his game hub), and the game sends through a script tag that carries the student's own district sign-in (`doGet` with `callback` and `d`, added to `tools/apps-script/report/Code.gs`; test button "Send as a signed-in student" on `sheet-check.html`). The script never reads who is signed in; records still carry only the code. A personal device sends nothing and uses "Copy my report". Unproven: a managed Chromebook may block it; his Chromebook test answers that. If it works, the game's sender gets this path in a prewritten prompt (S-221). If it fails, the choices are a Sheet on his personal account (codes only, outside the district, his call) or "Copy my report" only.
 
 ## How it works (Claude's design)
 
@@ -106,7 +106,7 @@ Class board (last played, minutes this week, level, flags for 7 days idle or stu
 ## Build order
 
 1. Done (Opus, Dec 13): the record format (above), the Rift Scan design and text (`docs/RIFT-SCAN.md`), the Sheet script, the Sheet check page, and the first batch: S-217 (the report logic, prewritten) and S-218 (the code question and the report settings).
-2. Mr. Scott, before or beside the batch: set up a test Sheet on the Hayden account and send a test record from `sheet-check.html` (`docs/TEACHER-SHEET-SETUP.md`). Then the same on the work account, including the check from a device with no district sign-in. That answers the "Anyone" question.
+2. Mr. Scott, before or beside the batch: set up a test Sheet on his personal account and send a test record from `sheet-check.html` (`docs/TEACHER-SHEET-SETUP.md`). Then the same on the work account, including the check from a device with no district sign-in. That answers the "Anyone" question.
 3. Next batch (written Dec 13, Test 104): S-219 (Rift Scan logic and data, prewritten, plus its 12 word clips), S-220 (the Rift Scan screen and 10 voice lines), S-221 (Mr. Scott's work Sheet address in the game, prewritten). Claude's calls in this batch: while a scan is due no level starts; no right or wrong shown during the scan; a teacher can start, skip or end a scan in Teacher Mode.
 4. Students do not start until the code entry, sending and Rift Scan are in, or their baseline is lost.
 5. Hub tabs, designed with Mr. Scott once real rows arrive.
@@ -114,4 +114,4 @@ Class board (last played, minutes this week, level, flags for 7 days idle or stu
 ## Claude's cautions (said once, his call)
 
 - Records with codes going to a district Sheet is the low-risk part.
-- Voice clips from home go through his personal Cloudflare and Azure accounts, which nobody at the district has approved. He chose mic on.
+- Voice clips from home go through his personal Cloudflare and Azure accounts. He chose mic on.

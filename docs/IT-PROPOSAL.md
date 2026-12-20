@@ -90,7 +90,7 @@ Decisions still open for Mr. Scott: who the admin is and what they want to see; 
 
 Offered to IT in the proposal as a choice for Stage 3 (Mr. Scott, Dec 6). Stage 1 stays without sign-in.
 
-- Students sign in with their district Google account in place of a student code. IT can limit it to Brazoswood students in the Google admin console, and ideally registers the sign-in inside the district's own Google account.
+- Students sign in with their district Google account in place of a student code. IT can limit it to the school's students in the Google admin console, and ideally registers the sign-in inside the district's own Google account.
 - Gains: progress follows the student across Chromebooks; no code-to-name list; the reports sheet accepts records only from signed-in district accounts.
 - Costs: the game then handles a school email (a direct identifier), so "no accounts, no names" holds for Stages 1 and 2 only; IT must approve the sign-in for student accounts; the email may go only to Google and the district sheet, never to the speech worker or either repo.
 - If IT picks sign-in, the rule "progress stays on the student's device" changes and goes on Mr. Scott's decisions list.

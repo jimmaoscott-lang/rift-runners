@@ -1,6 +1,6 @@
 # Setting up the teacher report Sheet
 
-For Mr. Scott (or any teacher). About 15 minutes. Do it first on the Hayden account as a test, then again on the work account (Brazosport ISD) for the real Sheet. Nothing here touches the game.
+For Mr. Scott (or any teacher). About 15 minutes. Do it first on a personal Google account as a test, then again on the work account (the district) for the real Sheet. Nothing here touches the game.
 
 ## A. Make the Sheet and paste the script
 
@@ -40,7 +40,7 @@ If the work account will not let you pick "Anyone" or the deploy fails, stop and
 
 1. Open the Apps Script page. **Deploy**, **Manage deployments**. Check that "Who has access" says **Anyone** and that the address you tested is this deployment's Web app URL. If it was already Anyone, the district is blocking outsiders. Go on to step 2.
 2. Paste the newest script (same as A4 and A5; it adds the signed-in send).
-3. **Deploy**, **Manage deployments**, the pencil. Version: **New version**. Who has access: **Anyone within Brazosport ISD**. **Deploy**. The address stays the same.
+3. **Deploy**, **Manage deployments**, the pencil. Version: **New version**. Who has access: **Anyone within the district**. **Deploy**. The address stays the same.
 4. On a **school Chromebook signed in with a district account** (a student test account, or yours), open the Sheet check page, paste the address, press **Send as a signed-in student**. Then try it on your phone or an incognito window: there it should fail.
 5. Tell Claude which worked.
 

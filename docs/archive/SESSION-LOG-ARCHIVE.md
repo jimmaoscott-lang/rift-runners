@@ -592,7 +592,7 @@ Newest at the top. Fix in a real session; move each one into a session entry whe
 - Word audio: Mr. Scott reports the "extra word at the start" clips ("on job") were awkward timing during playback, not bad files. No fix needed.
 - Checked the chat and pin fix in the Studio (5dd3f6f): neither is marked as a cognate now. Reviewed all 24 cognate tags. Two more slips: clip (Spanish shown looked nothing like clip) and mix (mezclar too far from mix). Wrote S-24 (word data only).
 - S-23: no full student playthrough needed after it, since it changes only the Builder Mode Lab. Claude checks that only Lab files changed, lint and build pass, and the game still loads; Mr. Scott pastes the Copy results.
-- Wrote the school guest login checklist for Nov 30 (five addresses, what to test on each, what to send Cameron Clark).
+- Wrote the school guest login checklist for Nov 30 (five addresses, what to test on each, what to send district IT).
 - S-24 tested (f68e967): only clip and mix changed. S-23 was already built (324e92d); waiting on his Lab Copy results.
 - Mr. Scott reports baf and yit, read right, miss and open Voice Check. Cause: Azure cannot judge those two (B5). Spoken Runes is on by default by Mr. Scott's choice (speech was balanced well enough); recorded as a decision. Wrote S-25: baf and yit tap only; rune misses never count toward Voice Check.
 - Decision (Mr. Scott): Voice Check and voice fits stay on; the benefit outweighs the risk of a student training a wrong reading. Added to AI-STUDIO.md and S-25.

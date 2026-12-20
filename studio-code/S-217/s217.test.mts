@@ -89,7 +89,7 @@ ok(T.pendingCount() === 2, 'two waiting');
 ok(T.cleanAddress('https://evil.example/exec') === '', 'other hosts refused');
 const addr = 'https://script.google.com/macros/s/AKfycbx1234567890abcdefghijklmnop/exec';
 ok(T.cleanAddress(addr) === addr, 'script address ok');
-ok(T.cleanAddress('https://script.google.com/a/macros/brazosportisd.net/s/AKfycbx1234567890abcdefghijk/exec') !== '', 'domain address ok');
+ok(T.cleanAddress('https://script.google.com/a/macros/exampleisd.net/s/AKfycbx1234567890abcdefghijk/exec') !== '', 'domain address ok');
 
 // sending: no address
 let r = await T.sendPending(async () => { throw new Error('should not call'); });
