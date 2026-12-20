@@ -1,0 +1,130 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (6 edits)
+Written and tested by Claude on Studio commit S-316 Cloud Deck tower and creatures. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 3832; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      const st = this.getDefenderStats(def);
+
+      // S-290: the Drone Bay fires like the Archer Tower (two targets), with zap damage and its own shot look.
+      if (def.type === 'archer' || def.type === 'lens' || def.type === 'drone') {
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 6.8) * this.RANGE_UNIT_PX;
+----- REPLACE it with this exact text -----
+      const st = this.getDefenderStats(def);
+
+      // S-290: the Drone Bay fires like the Archer Tower (two targets), with zap damage and its own shot look.
+      // S-316: the Radar Tower fires like the Archer Tower too (one plain shot, pale green); its ring is a Lens ring.
+      if (def.type === 'archer' || def.type === 'lens' || def.type === 'drone' || def.type === 'radar') {
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 6.8) * this.RANGE_UNIT_PX;
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 3857; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            const isLens = def.type === 'lens';
+            const shotLook: ProjectileRuntime['look'] = def.type === 'drone'
+              ? 'drone'
+              : isLens
+              ? def.spec === 'a'
+                ? 'lens_a'
+----- REPLACE it with this exact text -----
+            const isLens = def.type === 'lens';
+            const shotLook: ProjectileRuntime['look'] = def.type === 'drone'
+              ? 'drone'
+              : def.type === 'radar'
+              ? undefined
+              : isLens
+              ? def.spec === 'a'
+                ? 'lens_a'
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 3876; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              : def.level === 2
+              ? 'archer_l2'
+              : undefined;
+            const shotColor = isLens
+              ? def.spec === 'b'
+                ? '#f59e0b'
+                : def.spec === 'a'
+----- REPLACE it with this exact text -----
+              : def.level === 2
+              ? 'archer_l2'
+              : undefined;
+            const shotColor = def.type === 'radar'
+              ? def.spec === 'b'
+                ? '#4ade80'
+                : '#86efac'
+              : isLens
+              ? def.spec === 'b'
+                ? '#f59e0b'
+                : def.spec === 'a'
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 6958; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          if (p.target.alive) {
+            this.damageCreature(p.target, p.dmg, {
+              // S-290: a drone's shot is a zap (it passes a Hover Bot's shell). The Balance Lab does the same.
+              damageType: p.sourceDef?.type === 'drone' ? 'electric' : 'arrow',
+              // S-211: the Sentinel Lens shoots the same arrow; book its kills to the Lens. S-290: and the Drone Bay's.
+              source: p.sourceDef?.type === 'lens' ? 'lens' : p.sourceDef?.type === 'drone' ? 'drone' : 'archer',
+              sourceDef: p.sourceDef,
+            });
+          }
+----- REPLACE it with this exact text -----
+          if (p.target.alive) {
+            this.damageCreature(p.target, p.dmg, {
+              // S-290: a drone's shot is a zap (it passes a Hover Bot's shell). The Balance Lab does the same.
+              // S-316: a Radar Tower's shot is plain damage (not an arrow), as in the Balance Lab.
+              damageType: p.sourceDef?.type === 'drone' ? 'electric' : p.sourceDef?.type === 'radar' ? 'physical' : 'arrow',
+              // S-211: the Sentinel Lens shoots the same arrow; book its kills to the Lens. S-290: and the Drone Bay's.
+              // S-316: and the Radar Tower's.
+              source: p.sourceDef?.type === 'lens' ? 'lens' : p.sourceDef?.type === 'drone' ? 'drone' : p.sourceDef?.type === 'radar' ? 'radar' : 'archer',
+              sourceDef: p.sourceDef,
+            });
+          }
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 7806; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      if (ghostSprite) {
+        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog' || this.buildSel === 'shocktrap';
+        const targetH =
+          this.buildSel === 'archer' || this.buildSel === 'lens'
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+            ? 104
+----- REPLACE it with this exact text -----
+      if (ghostSprite) {
+        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog' || this.buildSel === 'shocktrap';
+        const targetH =
+          this.buildSel === 'archer' || this.buildSel === 'lens' || this.buildSel === 'radar'
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+            ? 104
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 8786; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        : 0;
+
+    const targetH =
+      def.type === 'archer' || def.type === 'lens'
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+        ? 104
+----- REPLACE it with this exact text -----
+        : 0;
+
+    const targetH =
+      def.type === 'archer' || def.type === 'lens' || def.type === 'radar'
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+        ? 104
+----- END EDIT -----

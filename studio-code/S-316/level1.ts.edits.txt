@@ -1,0 +1,165 @@
+EDITS FOR src/data/level1.ts  (5 edits)
+Written and tested by Claude on Studio commit S-316 Cloud Deck tower and creatures. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 140; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'shocktrap'
+  | 'plasma'
+  | 'drone'
+  | 'sonic';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'shocktrap'
+  | 'plasma'
+  | 'drone'
+  | 'sonic'
+  | 'radar';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 220; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'skyglider'
+  | 'hoverbot'
+  | 'jettrooper'
+  | 'riotmech';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'skyglider'
+  | 'hoverbot'
+  | 'jettrooper'
+  | 'riotmech'
+  | 'cloudray'
+  | 'stormmech';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 2180; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-316: Radar Tower (World 6 Level 3). It fires like the Archer Tower (one plain shot, ground and air) and has the
+  // Sentinel Lens's seeing ring (detects): while a hidden creature is inside its ring, every tower can aim at it. Its
+  // ring is big (reach 11 against the Lens's 8). A helper by design: it does little damage of its own. Both
+  // specialties open with the tower. The planned numbers (Power Plan, locked Dec 9); the Balance Lab reads the same
+  // behavior and damage type. Do not change without Claude.
+  radar: {
+    id: 'radar',
+    name: 'Radar Tower',
+    shortName: 'Radar',
+    desc: 'Set it by the road. If a ray is in the ring, you can see it and hit it. The radar can hit, too.',
+    kind: 'tower',
+    cost: 120,
+    up: [80, 120],
+    behavior: 'archer',
+    damageType: 'physical',
+    detects: true,
+    levels: [
+      { dmg: 9, range: 11.0, rate: 1.0 },
+      { dmg: 12.96, range: 11.0, rate: 1.0 },
+      { dmg: 18, range: 11.0, rate: 1.0 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Wide Radar',
+        desc: 'A wide ring. It can see far.',
+        cost: 180,
+        stats: { dmg: 18, range: 14.0, rate: 1.0 },
+      },
+      b: {
+        id: 'b',
+        name: 'Target Lock',
+        desc: 'A hard hit on a single target.',
+        cost: 180,
+        stats: { dmg: 60, range: 12.0, rate: 0.9 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 2347; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'plasma',
+  'drone',
+  'sonic',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'plasma',
+  'drone',
+  'sonic',
+  'radar',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 2983; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    size: 1.2,
+    armor: 0.4,
+    shielded: true,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    size: 1.2,
+    armor: 0.4,
+    shielded: true,
+  },
+  // S-316: World 6 Level 3 creatures, the planned numbers (Power Plan, locked Dec 9). The Cloud Ray flies and is hidden
+  // (camo): towers can aim at it only inside a Radar Tower's or a Sentinel Lens's ring. It is plainly visible on Easy
+  // (Mr. Scott, Dec 20), as the Pirate Wraith and the Smoke Phantom. The Storm Mech has a metal coat (35% off every hit)
+  // and a zap does nothing to it (zapCannotHurt). Do not change without Claude.
+  cloudray: {
+    id: 'cloudray',
+    name: 'Cloud Ray',
+    hp: 240,
+    speed: 1.5,
+    anchor: 2,
+    shards: 6,
+    hit: 18,
+    size: 1.0,
+    flying: true,
+    camo: true,
+    camoEasyVisible: true,
+  },
+  stormmech: {
+    id: 'stormmech',
+    name: 'Storm Mech',
+    hp: 480,
+    speed: 1.0,
+    anchor: 4,
+    shards: 11,
+    hit: 18,
+    size: 1.2,
+    armor: 0.35,
+    electricResist: 1,
+  },
+};
+
+----- END EDIT -----

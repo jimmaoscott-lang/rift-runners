@@ -22137,9 +22137,10 @@
      "targetTileIdx": 1
     },
     {
-     "w": "rumble",
+     "w": "humble",
      "kind": "real",
-     "syl": "rum-ble",
+     "syl": "hum-ble",
+     "cognate": true,
      "pattern": "cle",
      "keys": [
       "cle",
@@ -22148,7 +22149,7 @@
       "vccv"
      ],
      "tiles": [
-      "rum",
+      "hum",
       "ble"
      ],
      "targetTileIdx": 1

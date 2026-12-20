@@ -1,0 +1,306 @@
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index c4252c4..b92bd07 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -194,7 +194,7 @@ export function reachRatio(r: number | undefined): number {
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+ // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh), the Rocket Launcher the ninth (S-248), the Prism Tower the tenth (S-255).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar'
+ );
+ 
+ /**
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index c52bf4f..34c17b3 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -80,6 +80,7 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   plasma: 'b',
+   drone: 'b',
+   sonic: 'b',
++  radar: 'a',
+   shocktrap: 'a',
+ };
+ 
+@@ -141,6 +142,9 @@ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   // S-306: the Jet's card says it flies; the Mech's card says a zap or a big blast passes its shell.
+   jettrooper: ['drone', 'rocket', 'tesla'],
+   riotmech: ['tesla', 'plasma', 'rocket'],
++  // S-316: the Ray's card says a radar sees it and a big blast still harms it; the Storm Mech's says frost, a flame or a blast.
++  cloudray: ['radar', 'lens', 'rocket'],
++  stormmech: ['frost', 'flame', 'rocket'],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index 75bbe0a..1992c1f 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -1088,7 +1088,7 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index c9e9f4f..3a32c33 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1888,6 +1888,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-316 (Claude). New lines for the Spanish teacher review.
++  radar: {
++    nameEs: 'Torre de Radar',
++    descEs: 'Ponla junto al camino. Si una raya está en el anillo, puedes verla y golpearla. El radar también golpea.',
++    spec: {
++      a: {
++        nameEs: 'Radar Amplio',
++        descEs: 'Un anillo grande. Puede ver lejos.',
++      },
++      b: {
++        nameEs: 'Fijar Blanco',
++        descEs: 'Un golpe fuerte a un solo blanco.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index 0eb1518..90a6a90 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -332,6 +332,21 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esDoes: 'Un robot pesado con una capa de metal y un caparazón duro. Es lento, pero aguanta un golpe fuerte y sigue adelante.',
+     esBeats: 'Una descarga o una gran explosión atraviesa el caparazón.',
+   },
++  // S-316 (Claude, W6-L3 brief). New Spanish lines for the Spanish teacher review.
++  cloudray: {
++    id: 'cloudray',
++    does: 'A robot that can fly and hide in a cloud. No one can aim at it until a radar can see it.',
++    beats: 'A big blast can still harm it.',
++    esDoes: 'Un robot que puede volar y esconderse en una nube. Nadie puede apuntarle hasta que un radar lo vea.',
++    esBeats: 'Una gran explosión todavía puede dañarlo.',
++  },
++  stormmech: {
++    id: 'stormmech',
++    does: 'A robot tank with a metal coat. It can soak up a zap, so a zap will not harm it.',
++    beats: 'Hit it with frost, a flame or a blast.',
++    esDoes: 'Un tanque robot con una capa de metal. Absorbe las descargas, así que una descarga no le hace daño.',
++    esBeats: 'Golpéalo con hielo, fuego o una explosión.',
++  },
+   // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+   // New Spanish lines for the Spanish teacher review.
+   magmaslug: {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 929b896..e4e8d62 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -140,7 +140,8 @@ export type DefenderType =
+   | 'shocktrap'
+   | 'plasma'
+   | 'drone'
+-  | 'sonic';
++  | 'sonic'
++  | 'radar';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -220,7 +221,9 @@ export type CreatureType =
+   | 'skyglider'
+   | 'hoverbot'
+   | 'jettrooper'
+-  | 'riotmech';
++  | 'riotmech'
++  | 'cloudray'
++  | 'stormmech';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -2180,6 +2183,44 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-316: Radar Tower (World 6 Level 3). It fires like the Archer Tower (one plain shot, ground and air) and has the
++  // Sentinel Lens's seeing ring (detects): while a hidden creature is inside its ring, every tower can aim at it. Its
++  // ring is big (reach 11 against the Lens's 8). A helper by design: it does little damage of its own. Both
++  // specialties open with the tower. The planned numbers (Power Plan, locked Dec 9); the Balance Lab reads the same
++  // behavior and damage type. Do not change without Claude.
++  radar: {
++    id: 'radar',
++    name: 'Radar Tower',
++    shortName: 'Radar',
++    desc: 'Set it by the road. If a ray is in the ring, you can see it and hit it. The radar can hit, too.',
++    kind: 'tower',
++    cost: 120,
++    up: [80, 120],
++    behavior: 'archer',
++    damageType: 'physical',
++    detects: true,
++    levels: [
++      { dmg: 9, range: 11.0, rate: 1.0 },
++      { dmg: 12.96, range: 11.0, rate: 1.0 },
++      { dmg: 18, range: 11.0, rate: 1.0 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Wide Radar',
++        desc: 'A wide ring. It can see far.',
++        cost: 180,
++        stats: { dmg: 18, range: 14.0, rate: 1.0 },
++      },
++      b: {
++        id: 'b',
++        name: 'Target Lock',
++        desc: 'A hard hit on a single target.',
++        cost: 180,
++        stats: { dmg: 60, range: 12.0, rate: 0.9 },
++      },
++    },
++  },
+ };
+ 
+ // S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+@@ -2347,6 +2388,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'plasma',
+   'drone',
+   'sonic',
++  'radar',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -2984,6 +3026,35 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     armor: 0.4,
+     shielded: true,
+   },
++  // S-316: World 6 Level 3 creatures, the planned numbers (Power Plan, locked Dec 9). The Cloud Ray flies and is hidden
++  // (camo): towers can aim at it only inside a Radar Tower's or a Sentinel Lens's ring. It is plainly visible on Easy
++  // (Mr. Scott, Dec 20), as the Pirate Wraith and the Smoke Phantom. The Storm Mech has a metal coat (35% off every hit)
++  // and a zap does nothing to it (zapCannotHurt). Do not change without Claude.
++  cloudray: {
++    id: 'cloudray',
++    name: 'Cloud Ray',
++    hp: 240,
++    speed: 1.5,
++    anchor: 2,
++    shards: 6,
++    hit: 18,
++    size: 1.0,
++    flying: true,
++    camo: true,
++    camoEasyVisible: true,
++  },
++  stormmech: {
++    id: 'stormmech',
++    name: 'Storm Mech',
++    hp: 480,
++    speed: 1.0,
++    anchor: 4,
++    shards: 11,
++    hit: 18,
++    size: 1.2,
++    armor: 0.35,
++    electricResist: 1,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 35b5e23..6fa0884 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -3832,7 +3832,8 @@ export class BattleEngine {
+       const st = this.getDefenderStats(def);
+ 
+       // S-290: the Drone Bay fires like the Archer Tower (two targets), with zap damage and its own shot look.
+-      if (def.type === 'archer' || def.type === 'lens' || def.type === 'drone') {
++      // S-316: the Radar Tower fires like the Archer Tower too (one plain shot, pale green); its ring is a Lens ring.
++      if (def.type === 'archer' || def.type === 'lens' || def.type === 'drone' || def.type === 'radar') {
+         def.cd -= dt * rateBoost;
+         if (def.cd <= 0) {
+           const rangePx = (st.range || 6.8) * this.RANGE_UNIT_PX;
+@@ -3857,6 +3858,8 @@ export class BattleEngine {
+             const isLens = def.type === 'lens';
+             const shotLook: ProjectileRuntime['look'] = def.type === 'drone'
+               ? 'drone'
++              : def.type === 'radar'
++              ? undefined
+               : isLens
+               ? def.spec === 'a'
+                 ? 'lens_a'
+@@ -3876,7 +3879,11 @@ export class BattleEngine {
+               : def.level === 2
+               ? 'archer_l2'
+               : undefined;
+-            const shotColor = isLens
++            const shotColor = def.type === 'radar'
++              ? def.spec === 'b'
++                ? '#4ade80'
++                : '#86efac'
++              : isLens
+               ? def.spec === 'b'
+                 ? '#f59e0b'
+                 : def.spec === 'a'
+@@ -6958,9 +6965,11 @@ export class BattleEngine {
+           if (p.target.alive) {
+             this.damageCreature(p.target, p.dmg, {
+               // S-290: a drone's shot is a zap (it passes a Hover Bot's shell). The Balance Lab does the same.
+-              damageType: p.sourceDef?.type === 'drone' ? 'electric' : 'arrow',
++              // S-316: a Radar Tower's shot is plain damage (not an arrow), as in the Balance Lab.
++              damageType: p.sourceDef?.type === 'drone' ? 'electric' : p.sourceDef?.type === 'radar' ? 'physical' : 'arrow',
+               // S-211: the Sentinel Lens shoots the same arrow; book its kills to the Lens. S-290: and the Drone Bay's.
+-              source: p.sourceDef?.type === 'lens' ? 'lens' : p.sourceDef?.type === 'drone' ? 'drone' : 'archer',
++              // S-316: and the Radar Tower's.
++              source: p.sourceDef?.type === 'lens' ? 'lens' : p.sourceDef?.type === 'drone' ? 'drone' : p.sourceDef?.type === 'radar' ? 'radar' : 'archer',
+               sourceDef: p.sourceDef,
+             });
+           }
+@@ -7806,7 +7815,7 @@ export class BattleEngine {
+       if (ghostSprite) {
+         const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog' || this.buildSel === 'shocktrap';
+         const targetH =
+-          this.buildSel === 'archer' || this.buildSel === 'lens'
++          this.buildSel === 'archer' || this.buildSel === 'lens' || this.buildSel === 'radar'
+             ? 106
+             : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+             ? 104
+@@ -8786,7 +8795,7 @@ export class BattleEngine {
+         : 0;
+ 
+     const targetH =
+-      def.type === 'archer' || def.type === 'lens'
++      def.type === 'archer' || def.type === 'lens' || def.type === 'radar'
+         ? 106
+         : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+         ? 104
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 691988a..506de44 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -32,6 +32,9 @@ export type SpriteKey =
+   | 'sonic'
+   | 'jettrooper'
+   | 'riotmech'
++  | 'radar'
++  | 'cloudray'
++  | 'stormmech'
+   | 'ashtitan'
+   | 'fireelemental'
+   | 'thornback'
+@@ -156,6 +159,9 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   sonic: '/src/assets/images/sprite_sonic_cannon_1797714828016.jpg', // S-306
+   jettrooper: '/src/assets/images/sprite_jet_trooper_1797714912478.jpg',
+   riotmech: '/src/assets/images/sprite_riot_mech_1797714983074.jpg',
++  radar: '/src/assets/images/sprite_radar_tower_1797726016668.jpg', // S-316
++  cloudray: '/src/assets/images/sprite_cloud_ray_1797726443490.jpg',
++  stormmech: '/src/assets/images/sprite_storm_mech_1797726560912.jpg',
+   ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+   fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+   shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',

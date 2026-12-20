@@ -1,0 +1,26 @@
+EDITS FOR src/lib/audio.ts  (1 edit)
+Written and tested by Claude on Studio commit db307c4. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 58; inside: export function isSilentETile(tiles: string[], idx: number, pattern?: string): b) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// S-302 (Claude, Dec 19): Hangar Nine adds open syllables (ro | bot), the flex (cab | in) and y as long e at the end of
+// a two-part word (hap | py). Their parts are syl: clips, read alone: an open first part says its long vowel (ro), and
+// a part that ends in y says long e (py).
+export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e'];
+
+export function isSyllablePattern(pattern?: string): boolean {
+  return SYLLABLE_PATTERNS.includes(String(pattern || ''));
+----- REPLACE it with this exact text -----
+// S-302 (Claude, Dec 19): Hangar Nine adds open syllables (ro | bot), the flex (cab | in) and y as long e at the end of
+// a two-part word (hap | py). Their parts are syl: clips, read alone: an open first part says its long vowel (ro), and
+// a part that ends in y says long e (py).
+// S-312 (Claude, Dec 20): Cloud Deck adds consonant-le (can | dle, ta | ble) and three middle consonants (hun | dred).
+// The le part plays its own syl: clip (syl:dle says "dul"); an open first part says its long vowel (ta).
+export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv'];
+
+export function isSyllablePattern(pattern?: string): boolean {
+  return SYLLABLE_PATTERNS.includes(String(pattern || ''));
+----- END EDIT -----

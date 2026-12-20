@@ -1,0 +1,379 @@
+diff --git a/src/data/buildGround.ts b/src/data/buildGround.ts
+index 405268e..ed663b0 100644
+--- a/src/data/buildGround.ts
++++ b/src/data/buildGround.ts
+@@ -2695,8 +2695,100 @@ BUILD_GROUND['w6-l2'] = [
+     [0, 76, 87, 144],
+   ];
+ 
+-// S-313: Cloud Deck (W6-L3) uses Hangar Nine's map until its own painting is wired in (S-317); it shares its ground.
+-BUILD_GROUND['w6-l3'] = BUILD_GROUND['w6-l2'];
++// S-317: Cloud Deck (W6-L3) tower ground, made from the traced map: the whole deck minus the three open sky holes,
++// the beacon and the thirteen prop spots (1,100 spots on a 20 px grid).
++BUILD_GROUND['w6-l3'] = [
++    [22, 38, 58, 65, 99, 118],
++    [22, 39, 58, 66, 99, 119],
++    [22, 39, 58, 66, 79, 80, 99, 119],
++    [22, 82, 99, 119],
++    [22, 83, 99, 119],
++    [2, 3, 21, 83, 99, 119],
++    [0, 1, 2, 5, 19, 119],
++    [0, 6, 12, 119],
++    [0, 119],
++    [0, 119],
++    [0, 119],
++    [0, 119],
++    [0, 119],
++    [0, 120],
++    [0, 120],
++    [0, 120],
++    [0, 120],
++    [0, 120],
++    [0, 120],
++    [0, 120],
++    [0, 120],
++    [3, 120],
++    [3, 120],
++    [3, 55, 97, 120],
++    [3, 55, 97, 120],
++    [3, 55, 97, 121],
++    [3, 55, 97, 121],
++    [3, 55, 97, 121],
++    [3, 55, 97, 121],
++    [0, 54, 97, 121],
++    [0, 54, 97, 122],
++    [0, 54, 97, 123],
++    [0, 54, 97, 123, 128, 142],
++    [0, 54, 97, 145],
++    [0, 54, 97, 148],
++    [0, 54, 97, 149],
++    [0, 54, 97, 149],
++    [0, 54, 97, 150, 151, 152],
++    [0, 54, 97, 150, 151, 153],
++    [0, 54, 97, 153],
++    [0, 54, 97, 153],
++    [0, 55, 97, 153],
++    [0, 55, 97, 153],
++    [2, 55, 97, 153],
++    [2, 55, 97, 153],
++    [2, 55, 97, 153],
++    [2, 55, 97, 153],
++    [2, 55, 97, 153],
++    [10, 55, 97, 153],
++    [10, 55, 97, 153],
++    [10, 55, 97, 153],
++    [10, 55, 96, 153],
++    [10, 56, 96, 153],
++    [10, 56, 96, 159],
++    [10, 160],
++    [10, 160],
++    [10, 160],
++    [10, 160],
++    [10, 160],
++    [10, 160],
++    [2, 160],
++    [2, 160],
++    [2, 160],
++    [2, 160],
++    [2, 160],
++    [2, 159],
++    [7, 151],
++    [7, 151],
++    [7, 151],
++    [7, 151],
++    [2, 102, 109, 151],
++    [1, 102, 109, 151],
++    [2, 102, 109, 151],
++    [14, 101, 109, 151],
++    [52, 101, 109, 151],
++    [52, 101, 109, 151],
++    [53, 101, 109, 151],
++    [53, 101, 109, 151],
++    [53, 101, 110, 151],
++    [53, 101, 110, 151],
++    [54, 101, 110, 151],
++    [54, 101, 110, 151],
++    [54, 101, 110, 151],
++    [56, 57, 73, 101, 110, 151],
++    [73, 102, 110, 150],
++    [73, 74, 75, 78, 92, 102, 109, 123],
++    [75, 76, 92, 123],
++    [92, 123],
++    [92, 123],
++    [92, 122],
++  ];
+ 
+ // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+ export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index e4e8d62..a60d42d 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -11783,8 +11783,7 @@ export const W6_LEVEL2: LevelConfig = {
+ // S-313 (Claude, Dec 20): World 6 Level 3, Cloud Deck. Consonant-le (can | dle, ta | ble) and three consonants in the
+ // middle (hun | dred). Every word is a two-part word with syllable tiles and the split before tile 1; the le part plays
+ // its own syl: clip. Runes are tap only (noSpeak). Rows written by tools/studio-tests/w6l3_list.py in the director's
+-// repo: do not add, drop or change a row without Claude. Until S-317 the level borrows Hangar Nine's map, towers,
+-// waves and health.
++// repo: do not add, drop or change a row without Claude. S-317 gives it its own map, towers, waves and health.
+ // ---------------------------------------------------------------------------
+ export const W6_L3_REAL_WORDS: WordEntry[] = [
+   { w: 'little', kind: 'real', pattern: 'cle', tiles: ['lit', 'tle'], targetTileIdx: 1, options: ['litle', 'lipple'], es: 'pequeño' },
+@@ -11928,6 +11927,147 @@ export const W6_L3_CUTSCENES: Record<CutsceneId, CutsceneScript> = {
+   },
+ };
+ 
++// S-317 (Claude, Dec 20): Cloud Deck waves. No wave starts with the same creature as the wave before (the scout
++// question needs a fresh answer); the first Cloud Ray comes alone at the end of Wave 1 from rift A, the first Storm
++// Mech alone at the end of Wave 2 from rift B. Only World 6 machines. Four creature kinds in Waves 2 to 5, so a scout
++// report is short enough to hold in mind. Easy has its own list: every count times 0.6, the lone scouts kept. Source:
++// tools/power-plan/step9w6l3/waves_traced.json in the director's repo. Do not change without Claude.
++export const W6_L3_WAVES: WaveDef[] = [
++  {
++    hp: 1,
++    groups: [
++      { type: 'skyglider', count: 8, gap: 0.5, path: 'both' },
++      { type: 'hoverbot', count: 4, gap: 1.1, delay: 2.2, path: 'both' },
++      { type: 'cloudray', count: 1, gap: 0.7, delay: 10.4, path: 0 },
++    ],
++  },
++  {
++    hp: 1.18,
++    groups: [
++      { type: 'jettrooper', count: 4, gap: 0.6, path: 'both' },
++      { type: 'hoverbot', count: 3, gap: 1.1, delay: 2.2, path: 'both' },
++      { type: 'cloudray', count: 4, gap: 0.7, delay: 4.4, path: 'both' },
++      { type: 'stormmech', count: 1, gap: 1.4, delay: 12.6, path: 1 },
++    ],
++  },
++  {
++    hp: 1.4,
++    groups: [
++      { type: 'stormmech', count: 2, gap: 1.4, path: 'both' },
++      { type: 'cloudray', count: 5, gap: 0.7, delay: 2.2, path: 'both' },
++      { type: 'skyglider', count: 6, gap: 0.5, delay: 4.4, path: 'both' },
++      { type: 'riotmech', count: 1, gap: 1.6, delay: 6.6, path: 'both' },
++    ],
++  },
++  {
++    hp: 1.65,
++    groups: [
++      { type: 'cloudray', count: 6, gap: 0.7, path: 'both' },
++      { type: 'jettrooper', count: 5, gap: 0.6, delay: 2.2, path: 'both' },
++      { type: 'stormmech', count: 3, gap: 1.4, delay: 4.4, path: 'both' },
++      { type: 'hoverbot', count: 3, gap: 1.1, delay: 6.6, path: 'both' },
++    ],
++  },
++  {
++    hp: 1.95,
++    groups: [
++      { type: 'riotmech', count: 2, gap: 1.6, path: 'both' },
++      { type: 'stormmech', count: 3, gap: 1.4, delay: 2.2, path: 'both' },
++      { type: 'cloudray', count: 7, gap: 0.7, delay: 4.4, path: 'both' },
++      { type: 'skyglider', count: 7, gap: 0.5, delay: 6.6, path: 'both' },
++    ],
++  },
++  {
++    hp: 2.25,
++    groups: [
++      { type: 'hoverbot', count: 4, gap: 1.1, path: 'both' },
++      { type: 'cloudray', count: 8, gap: 0.7, delay: 2.2, path: 'both' },
++      { type: 'stormmech', count: 4, gap: 1.4, delay: 4.4, path: 'both' },
++      { type: 'jettrooper', count: 6, gap: 0.6, delay: 6.6, path: 'both' },
++      { type: 'riotmech', count: 2, gap: 1.6, delay: 8.8, path: 'both' },
++    ],
++  },
++  {
++    hp: 2.6,
++    groups: [
++      { type: 'stormmech', count: 5, gap: 1.4, path: 'both' },
++      { type: 'skyglider', count: 8, gap: 0.5, delay: 2.2, path: 'both' },
++      { type: 'cloudray', count: 9, gap: 0.7, delay: 4.4, path: 'both' },
++      { type: 'riotmech', count: 3, gap: 1.6, delay: 6.6, path: 'both' },
++      { type: 'jettrooper', count: 7, gap: 0.6, delay: 8.8, path: 'both' },
++      { type: 'hoverbot', count: 4, gap: 1.1, delay: 11, path: 'both' },
++    ],
++  },
++];
++
++export const W6_L3_WAVES_EASY: WaveDef[] = [
++  {
++    hp: 1,
++    groups: [
++      { type: 'skyglider', count: 5, gap: 0.5, path: 'both' },
++      { type: 'hoverbot', count: 2, gap: 1.1, delay: 2.2, path: 'both' },
++      { type: 'cloudray', count: 1, gap: 0.7, delay: 10.4, path: 0 },
++    ],
++  },
++  {
++    hp: 1.18,
++    groups: [
++      { type: 'jettrooper', count: 2, gap: 0.6, path: 'both' },
++      { type: 'hoverbot', count: 2, gap: 1.1, delay: 2.2, path: 'both' },
++      { type: 'cloudray', count: 2, gap: 0.7, delay: 4.4, path: 'both' },
++      { type: 'stormmech', count: 1, gap: 1.4, delay: 12.6, path: 1 },
++    ],
++  },
++  {
++    hp: 1.4,
++    groups: [
++      { type: 'stormmech', count: 1, gap: 1.4, path: 'both' },
++      { type: 'cloudray', count: 3, gap: 0.7, delay: 2.2, path: 'both' },
++      { type: 'skyglider', count: 4, gap: 0.5, delay: 4.4, path: 'both' },
++      { type: 'riotmech', count: 1, gap: 1.6, delay: 6.6, path: 'both' },
++    ],
++  },
++  {
++    hp: 1.65,
++    groups: [
++      { type: 'cloudray', count: 4, gap: 0.7, path: 'both' },
++      { type: 'jettrooper', count: 3, gap: 0.6, delay: 2.2, path: 'both' },
++      { type: 'stormmech', count: 2, gap: 1.4, delay: 4.4, path: 'both' },
++      { type: 'hoverbot', count: 2, gap: 1.1, delay: 6.6, path: 'both' },
++    ],
++  },
++  {
++    hp: 1.95,
++    groups: [
++      { type: 'riotmech', count: 1, gap: 1.6, path: 'both' },
++      { type: 'stormmech', count: 2, gap: 1.4, delay: 2.2, path: 'both' },
++      { type: 'cloudray', count: 4, gap: 0.7, delay: 4.4, path: 'both' },
++      { type: 'skyglider', count: 4, gap: 0.5, delay: 6.6, path: 'both' },
++    ],
++  },
++  {
++    hp: 2.25,
++    groups: [
++      { type: 'hoverbot', count: 2, gap: 1.1, path: 'both' },
++      { type: 'cloudray', count: 5, gap: 0.7, delay: 2.2, path: 'both' },
++      { type: 'stormmech', count: 2, gap: 1.4, delay: 4.4, path: 'both' },
++      { type: 'jettrooper', count: 4, gap: 0.6, delay: 6.6, path: 'both' },
++      { type: 'riotmech', count: 1, gap: 1.6, delay: 8.8, path: 'both' },
++    ],
++  },
++  {
++    hp: 2.6,
++    groups: [
++      { type: 'stormmech', count: 3, gap: 1.4, path: 'both' },
++      { type: 'skyglider', count: 5, gap: 0.5, delay: 2.2, path: 'both' },
++      { type: 'cloudray', count: 5, gap: 0.7, delay: 4.4, path: 'both' },
++      { type: 'riotmech', count: 2, gap: 1.6, delay: 6.6, path: 'both' },
++      { type: 'jettrooper', count: 4, gap: 0.6, delay: 8.8, path: 'both' },
++      { type: 'hoverbot', count: 2, gap: 1.1, delay: 11, path: 'both' },
++    ],
++  },
++];
++
+ export const W6_LEVEL3: LevelConfig = {
+   ...W6_LEVEL2,
+   id: 'w6-l3',
+@@ -11944,6 +12084,78 @@ export const W6_LEVEL3: LevelConfig = {
+   realWords: W6_L3_REAL_WORDS,
+   runes: W6_L3_RUNES,
+   cutscenes: W6_L3_CUTSCENES,
++  // S-317: the Cloud Deck map, traced from the painting (Dec 20). Two roads come in from the two rifts on the west edge
++  // and run round the open well on opposite sides (road A over the top, road B along the bottom); they join south-east
++  // of the well, and one road loops east, south and back west to the beacon (the Rift Anchor). The
++  // well and the two broken corners are open sky, no-build for every tower ("No tower can stand in open sky"), and so is
++  // the beacon. No bridges: a road trap may sit anywhere on the road. Do not change a point without Claude.
++  backdropImage: '/src/assets/images/map_w6_l3_cloud_deck_1797725024372.jpg',
++  pathUv: [
++    [0.0321, 0.1707], [0.1646, 0.1707], [0.2209, 0.1707], [0.2396, 0.1492], [0.2396, 0.1206], [0.2584, 0.0991],
++    [0.3146, 0.0991], [0.5954, 0.0991], [0.6516, 0.0991], [0.6704, 0.1324], [0.6704, 0.2324], [0.6704, 0.5572],
++    [0.6704, 0.6572], [0.6891, 0.6905], [0.7454, 0.6905], [0.805, 0.6905], [0.8612, 0.6905], [0.88, 0.7239],
++    [0.88, 0.8682], [0.8612, 0.9015], [0.805, 0.9015], [0.6843, 0.9015],
++  ],
++  extraPathsUv: [
++    [
++      [0.0321, 0.4003], [0.1954, 0.4003], [0.2516, 0.4003], [0.2704, 0.4336], [0.2704, 0.5336], [0.2704, 0.6275],
++      [0.2704, 0.7275], [0.2891, 0.7609], [0.3454, 0.7609], [0.445, 0.7609], [0.5012, 0.7609], [0.52, 0.7398],
++      [0.52, 0.7116], [0.5387, 0.6905], [0.6516, 0.6905], [0.6891, 0.6905], [0.7454, 0.6905], [0.805, 0.6905],
++      [0.8612, 0.6905], [0.88, 0.7239], [0.88, 0.8682], [0.8612, 0.9015], [0.805, 0.9015], [0.6843, 0.9015],
++    ],
++  ],
++  riftUv: [0.0321, 0.1707],
++  extraRiftsUv: [[0.0321, 0.4003]],
++  campUv: [0.6843, 0.9015],
++  wardenUv: [0.59, 0.88],
++  riverUv: [],
++  noBuildZones: [],
++  noBuildPolys: [
++    {
++      label: "No tower can stand in open sky",
++      points: [
++        [0.3414, 0.2583], [0.4286, 0.2558], [0.5143, 0.2558], [0.6071, 0.2583], [0.6086, 0.3836], [0.6043, 0.5371],
++        [0.6014, 0.601], [0.5, 0.6036], [0.4, 0.6036], [0.35, 0.601], [0.3414, 0.5371], [0.34, 0.3836],
++      ],
++    },
++    {
++      label: "No tower can stand in open sky",
++      points: [
++        [0.7464, 0], [1, 0], [1, 0.3197], [0.9893, 0.3606], [0.95, 0.3645], [0.94, 0.4348],
++        [0.9257, 0.3836], [0.8857, 0.3581], [0.8429, 0.3529], [0.8, 0.3606], [0.7714, 0.3657], [0.7586, 0.3261],
++        [0.75, 0.2558], [0.7464, 0.1279],
++      ],
++    },
++    {
++      label: "No tower can stand in open sky",
++      points: [
++        [0, 0.8031], [0.0429, 0.8133], [0.1429, 0.821], [0.2143, 0.8184], [0.2643, 0.8184], [0.325, 0.8248],
++        [0.3357, 0.8951], [0.3414, 1], [0, 1],
++      ],
++    },
++    {
++      label: "Beacon",
++      points: [
++        [0.6357, 0.7826], [0.6786, 0.7826], [0.6857, 0.8824], [0.6893, 0.9399], [0.6714, 0.9565], [0.6357, 0.9527],
++        [0.6314, 0.8824],
++      ],
++    },
++  ],
++  bridgePolys: [],
++  waterPolys: [],
++  separateRoads: false,
++  minWaves: 7,
++  startCrystals: 700,
++  defenders: [...W6_LEVEL2.defenders, 'radar'],
++  // Drone Swarm still waits for World 7. Both Radar Tower specialties open with the tower (W6-L3 brief).
++  lockedSpecs: { drone: 'a' },
++  waves: W6_L3_WAVES,
++  wavesByDifficulty: { easy: W6_L3_WAVES_EASY },
++  // S-317: health from the smart plans on the traced map (Dec 20; Expert judged with a 95% reader). Full trap power
++  // (the ground-hold check passes). Do not change without Claude.
++  balance: { easy: 0.2, normal: 0.3, hard: 0.32, expert: 0.3 },
++  enemiesSummary: 'Cloud Rays and Storm Mechs, with Hangar Nine and Skyport Docks machines',
++  trapPower: undefined,
+ };
+ 
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 6fa0884..020c6a7 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -13504,11 +13504,12 @@ export class BattleEngine {
+ 
+     // 2. "Rift Anchor 20/20" badge neatly below the Anchor Crystal. On Charger Ridge the Anchor sits at the very bottom
+     // of the painting, so there the badge goes above it and the Rift Locks bar cannot cover it. (S-272)
++    // S-317: Cloud Deck's beacon sits low too, so its badge goes above the crystal from the start (as S-300 and S-311).
+     const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+     this.drawWorldPill(
+       ctx,
+       this.campPos.x,
+-      this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' ? this.campPos.y - 66 : this.campPos.y + 44,
++      this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' ? this.campPos.y - 66 : this.campPos.y + 44,
+       anchorLabel,
+       this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+       '#ecfeff'
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 506de44..eaae0c9 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -126,7 +126,7 @@ export const MAP_URLS: Record<LevelId, string> = {
+   'w5-l5': '/src/assets/images/map_w5_l5_titan_forge_1797526636604.jpg', // S-280: Titan Forge's own painting
+   'w6-l1': '/src/assets/images/map_w6_l1_skyport_docks_1797555230096.jpg', // S-291
+   'w6-l2': '/src/assets/images/map_w6_l2_hangar_nine_1797714623253.jpg', // S-307
+-  'w6-l3': '/src/assets/images/map_w6_l2_hangar_nine_1797714623253.jpg', // S-313: Hangar Nine's map until the World batch
++  'w6-l3': '/src/assets/images/map_w6_l3_cloud_deck_1797725024372.jpg', // S-317
+ };
+ 
+ export const SPRITE_URLS: Record<SpriteKey, string> = {

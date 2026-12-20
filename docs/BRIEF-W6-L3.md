@@ -234,6 +234,26 @@ Set by the smart plans and the fixed Test Plans (sections 8 and 9); the robot is
 3. **World:** the traced map with its open sky, Radar Tower, Cloud Ray, Storm Mech, waves and health, Intel and Spanish, orders and scout reports. Sync.
 4. **Fixes and balance** from stage 6.
 
+## 13b. Stage 2 (Dec 20, Claude, Opus): the code, Words and World batches
+
+**Nine prompts are ready** in [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md): Code S-312 (sync), Words S-313 to S-315 (S-314 and S-315 sync), World S-316 to S-320 (S-319 and S-320 sync). Five are prewritten and tested on a scratch copy of Studio db307c4 (`studio-code/S-312`, `S-313`, `S-316`, `S-317`, `S-318`); the edit files applied in order to db307c4 give exactly the tested copy.
+
+**Code (S-312):** `cle` and `vcccv` syllable tiles, two rule cards (lines as in section 10), lock colors and Spanish tips (drafts for the Spanish teacher review).
+- **Speech, new rule:** a consonant-le word splits before the consonant of the le part, and that part counts only as well as its final l is heard. Without it "lit" passed for little (the t is shared by both parts). "can" alone misses for candle; a plain "candl" passes; the le part's weak vowel is relaxed. `vcccv` words that end in a vowel (empty, angry, entry) use the S-302 rule. Every built level's words score the same, and 1,551 replayed mic lines (4 fixture sets, plain, grace and Spanish) are unchanged. No saved le tries exist yet, so the le rule is untested on a real mic.
+
+**Words (S-313 to S-315):** the 64 words and 12 runes from section 10, made by `tools/studio-tests/w6l3_list.py`. **One change: humble replaces rumble** in the pool (tiles hum | ble, cognate humilde), because the part "rum" is caught by the classroom-safe check; rumble stays as a whole word on one order card and gets its own clip (S-319). The same swap is made in `docs/word-plan.json` and `docs/WORD-PLAN.md`. Planned-level word check 0 flags; `check_decodable.py --plan` passes; tap choice check 0 flags (152 choices, 102 parts). Clips: 163 words, runes and parts and 2 rule lines (S-314); 152 choices (S-315). Until S-317 the level borrows Hangar Nine's map.
+
+**World (S-316 to S-320):** the Radar Tower, Cloud Ray and Storm Mech (planned numbers), the traced map with the beacon no-build, 1,100 tower spots, the waves and health from `waves_traced.json`, 48 orders and 6 scout reports, 5 new clips, and the looks.
+- **The Radar Tower in the game** runs the Archer Tower's code (as the Sentinel Lens does) with `detects: true`, so the game's seeing rule and the Lab's are the same code path. Its bolt does plain damage.
+- **The Anchor badge** goes above the crystal in S-317 (the beacon sits low, as on Hangar Nine before S-311).
+- **Card clips:** beacon, check, drift, rumble and seek (S-319). until is no longer on any card.
+- **Answer list note:** "brute" in the shared scout answer list still names the World 4 Barnacle Brute; nothing reads that list (the pictures come from each report's own list), so it is left alone and "ray" is added.
+- **Lab on the built level** (`BUILT=1`, `tools/power-plan/step9w6l3/results/built/`): plan A Expert 8 of 8 with a 95% reader (Anchor 20), Hard 8 of 8 (Anchor 20), Normal 8 of 8; plan B Easy 8 of 8 (Anchor 16.8), Normal 0 of 8; plan C Expert 7 of 8 (Anchor 13.8). Every number equals stage 1b.
+- **Browser** (`tools/studio-tests/w6l3/w6l3_play.py`): 32 of 32 at 1366 x 768 and 1093 x 614 (map, holes, beacon, plan A spots, the ray hidden on Normal and seen inside a Radar ring, the Radar hits it alone, the ray seen on Easy, the zap-proof Storm Mech, waves 1 and 2 on Normal and Easy, the bonus card path and its pay, a Battle Order). The low sky corner sits under the Rift Locks bar, so the game refuses it with "Keep HUD clear" first. `s316_318.test.mts` 6 of 6.
+- **Older levels:** golden plans for Hangar Nine, Skyport Docks and Titan Forge: 0 plans moved.
+
+Not tested: audio, the real mic, the speech worker (blocked from Claude's computer), a Chromebook. The ground-hold check was not rerun (stage 1b passed it on the same map, waves and health).
+
 ## 13. Questions for Mr. Scott
 
 **Answered Dec 20: yes to all three** (section 14).

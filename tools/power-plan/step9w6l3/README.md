@@ -15,3 +15,6 @@ Used for `docs/BRIEF-W6-L3.md`. Runs on a scratch copy of the Studio (6ead68e), 
 - `waves_traced.json`: the same waves and health as `waves_draft.json` (Easy 0.20, Normal 0.30, Hard 0.32, Expert 0.30). Nothing changed.
 - `smart/A_traced.json` (plan A on legal deck: 6 of 19 buys moved, `FIX=1`), `smart/B_traced.json` (careless plan B, 4 of 11 moved, `FIX=1 FIXR=0.3`), **`smart/C_traced.json`** (second style: the robot's seed 404 plan on legal deck, Tesla, Cryo and Flak with one Radar), `smart/C2_traced.json` (seed 101, a Lens in place of the Radar).
 - `results/traced/`: `A_*.out`, `B_*.out` (plans; `A_x_sweep.out` Expert 0.30 to 0.40, `A_x_fresh.out` seeds 11 to 88), `R101_*`, `R303_*`, `R404_*` (the robot's other plans, Expert and Hard), `c1/` (robot sweep), `r3/` and `r3.txt` (rule 3, Hard 0.32, 2 seeds), `tp.out` (Test Plans), `tp_nocamo.out` (Test Plans with `RAY_JSON='{"camo":false}'`), `gh/` (walls moved to legal deck with `plan.mts FIX=1 FIXR=0.3`, then `gh_full.txt`).
+
+## Stage 2 (Dec 20, 2026, Opus): the built level
+- `results/built/`: `plan.mts` with `BUILT=1 ROOT=<scratch with S-312 to S-318>`: `A_x.out` (Expert 0.30, `ACC=0.95`), `A_h.out`, `A_n.out`, `B_e.out`, `B_n.out`, `C_x.out` (Expert 0.30, `ACC=0.95`). Every number equals stage 1b. Golden checks on the same scratch: Hangar Nine, Skyport Docks and Titan Forge 0 plans moved.

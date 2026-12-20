@@ -1,0 +1,39 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit db307c4. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1100; inside: export const PATTERN_RULES: Record<string, PatternRule> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    word: 'happy',
+    ruleAudioId: 'rule.y_e.v1',
+    ruleLine: 'At the end of a longer word, y says long e, like in happy.',
+  },
+  br: {
+    label: 'br blend',
+----- REPLACE it with this exact text -----
+    word: 'happy',
+    ruleAudioId: 'rule.y_e.v1',
+    ruleLine: 'At the end of a longer word, y says long e, like in happy.',
+  },
+  // S-312 (Claude, Dec 20): Cloud Deck. Count back three letters for a consonant-le word; keep a blend whole.
+  cle: {
+    label: 'Consonant-le',
+    shortLabel: 'c + le',
+    show: 'can | dle',
+    word: 'candle',
+    ruleAudioId: 'rule.cle.v1',
+    ruleLine: 'A consonant and le at the end? Count back three letters and split there. If the first part ends in a vowel, the vowel is long: ta, ble, table. If it ends in a consonant, the vowel is short: can, dle, candle.',
+  },
+  vcccv: {
+    label: 'Three consonants in the middle',
+    shortLabel: 'vcccv',
+    show: 'hun | dred',
+    word: 'hundred',
+    ruleAudioId: 'rule.vcccv.v1',
+    ruleLine: 'Three consonants in the middle? Two of them stay together. Split so they stay in one part: hun, dred, hundred.',
+  },
+  br: {
+    label: 'br blend',
+----- END EDIT -----

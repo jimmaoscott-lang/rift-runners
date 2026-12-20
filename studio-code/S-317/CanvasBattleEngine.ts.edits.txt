@@ -1,0 +1,33 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (1 edit)
+Written and tested by Claude on Studio commit S-317 Cloud Deck map, waves and health. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 13504; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+    // 2. "Rift Anchor 20/20" badge neatly below the Anchor Crystal. On Charger Ridge the Anchor sits at the very bottom
+    // of the painting, so there the badge goes above it and the Rift Locks bar cannot cover it. (S-272)
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      this.campPos.x,
+      this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' ? this.campPos.y - 66 : this.campPos.y + 44,
+      anchorLabel,
+      this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+      '#ecfeff'
+----- REPLACE it with this exact text -----
+
+    // 2. "Rift Anchor 20/20" badge neatly below the Anchor Crystal. On Charger Ridge the Anchor sits at the very bottom
+    // of the painting, so there the badge goes above it and the Rift Locks bar cannot cover it. (S-272)
+    // S-317: Cloud Deck's beacon sits low too, so its badge goes above the crystal from the start (as S-300 and S-311).
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      this.campPos.x,
+      this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' ? this.campPos.y - 66 : this.campPos.y + 44,
+      anchorLabel,
+      this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+      '#ecfeff'
+----- END EDIT -----

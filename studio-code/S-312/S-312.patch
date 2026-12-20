@@ -1,0 +1,153 @@
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index 4e727a4..75bbe0a 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -177,6 +177,8 @@ const VOWEL_LOCK_STYLES: Record<string, { icon: string; filled: string; btn: str
+   flex: LOCK_STYLE_PALETTE[2], // S-302
+   y_i: LOCK_STYLE_PALETTE[4], // S-302
+   y_e: LOCK_STYLE_PALETTE[1], // S-302
++  cle: LOCK_STYLE_PALETTE[2], // S-312
++  vcccv: LOCK_STYLE_PALETTE[0], // S-312
+ };
+ 
+ function getLockStyle(pattern: PatternKey, index: number) {
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index 0e48070..c3d6a03 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -382,6 +382,17 @@ export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {
+     tipEs: 'Al final de una palabra más larga, la "y" suena como la "i" en español, como en "happy".',
+     bridgeEs: 'Es el sonido de la "i" en "sí". No digas "ai" al final de "happy".',
+   },
++  // S-312 (Claude, Dec 20): consonant-le and three middle consonants. New lines for the Spanish teacher review.
++  cle: {
++    labelEs: 'Consonante + le',
++    tipEs: 'Si la palabra termina en consonante + "le", cuenta tres letras desde el final y separa ahí: "can" y "dle", "ta" y "ble". Si la primera parte termina en vocal, la vocal dice su nombre: "table".',
++    bridgeEs: 'En español no hay palabras que terminen así. La parte "dle" suena casi como "dul", sin "e" al final: no digas "dleh".',
++  },
++  vcccv: {
++    labelEs: 'Tres consonantes en el medio',
++    tipEs: 'Si hay tres consonantes en el medio, dos de ellas van juntas. Separa para que queden en la misma parte: "hun" y "dred", "hundred".',
++    bridgeEs: 'Grupos como "dr", "tr" y "pl" también existen en español (dragón, tren, plato). No los separes.',
++  },
+ 
+   long_closed: {
+     labelEs: 'Vocal larga sin "e" final',
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 8ccb94a..32af564 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -1101,6 +1101,23 @@ export const PATTERN_RULES: Record<string, PatternRule> = {
+     ruleAudioId: 'rule.y_e.v1',
+     ruleLine: 'At the end of a longer word, y says long e, like in happy.',
+   },
++  // S-312 (Claude, Dec 20): Cloud Deck. Count back three letters for a consonant-le word; keep a blend whole.
++  cle: {
++    label: 'Consonant-le',
++    shortLabel: 'c + le',
++    show: 'can | dle',
++    word: 'candle',
++    ruleAudioId: 'rule.cle.v1',
++    ruleLine: 'A consonant and le at the end? Count back three letters and split there. If the first part ends in a vowel, the vowel is long: ta, ble, table. If it ends in a consonant, the vowel is short: can, dle, candle.',
++  },
++  vcccv: {
++    label: 'Three consonants in the middle',
++    shortLabel: 'vcccv',
++    show: 'hun | dred',
++    word: 'hundred',
++    ruleAudioId: 'rule.vcccv.v1',
++    ruleLine: 'Three consonants in the middle? Two of them stay together. Split so they stay in one part: hun, dred, hundred.',
++  },
+   br: {
+     label: 'br blend',
+     shortLabel: 'br',
+diff --git a/src/lib/audio.ts b/src/lib/audio.ts
+index 5431fe8..1d03b86 100644
+--- a/src/lib/audio.ts
++++ b/src/lib/audio.ts
+@@ -58,7 +58,9 @@ export function isSilentETile(tiles: string[], idx: number, pattern?: string): b
+ // S-302 (Claude, Dec 19): Hangar Nine adds open syllables (ro | bot), the flex (cab | in) and y as long e at the end of
+ // a two-part word (hap | py). Their parts are syl: clips, read alone: an open first part says its long vowel (ro), and
+ // a part that ends in y says long e (py).
+-export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e'];
++// S-312 (Claude, Dec 20): Cloud Deck adds consonant-le (can | dle, ta | ble) and three middle consonants (hun | dred).
++// The le part plays its own syl: clip (syl:dle says "dul"); an open first part says its long vowel (ta).
++export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv'];
+ 
+ export function isSyllablePattern(pattern?: string): boolean {
+   return SYLLABLE_PATTERNS.includes(String(pattern || ''));
+diff --git a/src/lib/speech.ts b/src/lib/speech.ts
+index 4fe3b20..5e9ae12 100644
+--- a/src/lib/speech.ts
++++ b/src/lib/speech.ts
+@@ -704,9 +704,14 @@ export function inferWordPatterns(target: string, explicitPattern?: string): str
+ // least the consonant floor, and the word score must pass.
+ // S-302 (Claude, Dec 19): open (robot), flex (cabin) and y as long e (happy) words are two-part words too. A first
+ // part that is one vowel (o in open) has no consonant, so that part is judged by its vowel score.
+-export const TWO_SYLLABLE_KEYS = ['compound', 'vccv', 'open', 'flex', 'y_e'];
++// S-312 (Claude, Dec 20): consonant-le (candle) and three middle consonants (hundred) are two-part words too. An le
++// word is split in front of the consonant before its final l (can | dle, ta | ble), so "can" alone is a miss and a
++// plain "candl" passes. A word that ends in a relaxed vowel (extra) keeps the relaxed-vowel rule.
++export const TWO_SYLLABLE_KEYS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv'];
+ /** S-302: two-part keys where a final vowel must be heard (World 5 and Skyport Docks words keep their rule). */
+-export const VOWEL_END_KEYS = ['open', 'flex', 'y_e'];
++export const VOWEL_END_KEYS = ['open', 'flex', 'y_e', 'vcccv'];
++/** S-312: two-part keys split in front of the consonant before a final l (candle, table). */
++export const LE_END_KEYS = ['cle'];
+ 
+ export function scoreTwoSyllableWord(
+   w: { accuracy?: number },
+@@ -715,7 +720,8 @@ export function scoreTwoSyllableWord(
+   consAvgMin: number,
+   graceActive: boolean,
+   usedProfile: boolean,
+-  vowelEndHeard = false
++  vowelEndHeard = false,
++  leEnd = false
+ ): { outcome: 'match' | 'miss'; note: string; diagnostic: SpeechDiagnostic } {
+   const acc = Math.round(w.accuracy || 0);
+   const vi = ph.map((q, i) => (VOWELS.includes(q.p) ? i : -1)).filter((i) => i >= 0);
+@@ -723,19 +729,30 @@ export function scoreTwoSyllableWord(
+   const avg = (xs: Array<{ score: number }>) => (xs.length ? xs.reduce((a, q) => a + (q.score || 0), 0) / xs.length : 100);
+   let part1 = 100;
+   let part2 = 100;
+-  if (vi.length >= 2) {
+-    const between = vi[1] - vi[0] - 1;
+-    const split = vi[0] + 1 + Math.floor(between / 2);
++  // S-312: an le word splits in front of the consonant before the final l (k æ n | d ə l), whether or not a vowel
++  // is heard before the l.
++  let leSplit = -1;
++  if (leEnd && ph.length >= 3 && ph[ph.length - 1].p === 'l') {
++    let j = ph.length - 2;
++    if (VOWELS.includes(ph[j].p)) j -= 1;
++    if (j >= 1 && !VOWELS.includes(ph[j].p)) leSplit = j;
++  }
++  if (vi.length >= 2 || leSplit > 0) {
++    const between = vi.length >= 2 ? vi[1] - vi[0] - 1 : 0;
++    const split = leSplit > 0 ? leSplit : vi[0] + 1 + Math.floor(between / 2);
+     const cons = (xs: Array<{ p: string; score: number }>) => xs.filter((q) => !VOWELS.includes(q.p));
+     const c1 = cons(ph.slice(0, split));
+     // S-302: with vowelEndHeard, a word that ends in a vowel (happy, hero, tiny) needs that vowel heard: the second
+     // part's score is at most the end vowel's, so "hap" for happy is a miss (its p is in both).
+     const tail = ph[ph.length - 1];
+     const c2 = cons(ph.slice(split));
+-    const endVowel = vowelEndHeard && tail && VOWELS.includes(tail.p) && ph.length - 1 >= split ? tail : null;
++    // S-312: a final relaxed vowel (the a in extra) is not judged on its own, as in every two-part word.
++    const endVowel = vowelEndHeard && tail && VOWELS.includes(tail.p) && tail.p !== 'ə' && ph.length - 1 >= split ? tail : null;
+     part1 = Math.round(c1.length ? avg(c1) : avg(ph.slice(0, split)));
+     part2 = Math.round(c2.length ? avg(c2) : avg(ph.slice(split)));
+     if (endVowel) part2 = Math.min(part2, Math.round(endVowel.score || 0));
++    // S-312: the le part counts only as well as its final l is heard, so "lit" for little is a miss (the t is in both).
++    if (leSplit > 0) part2 = Math.min(part2, Math.round(tail.score || 0));
+   }
+   const pass = acc >= wordMin && part1 >= consAvgMin && part2 >= consAvgMin;
+   const firstOnly = !pass && part1 >= consAvgMin && part2 < consAvgMin;
+@@ -1010,7 +1027,7 @@ export function scoreAzureWord(
+ 
+   // S-287: compound and VC/CV words are checked as whole words in two parts.
+   if (TWO_SYLLABLE_KEYS.includes(explicitKey)) {
+-    return scoreTwoSyllableWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), VOWEL_END_KEYS.includes(explicitKey));
++    return scoreTwoSyllableWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), VOWEL_END_KEYS.includes(explicitKey), LE_END_KEYS.includes(explicitKey));
+   }
+ 
+   const vi = ph.findIndex((p) => VOWELS.includes(p.p));

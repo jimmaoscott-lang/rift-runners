@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.3,"acc":0.95,"wins":"7/8","anchorAvg":13.8,"wavesAvg":7,"leaksPerRun":{"cloudray":1.6,"stormmech":0.5,"riotmech":0.3,"jettrooper":0.1},"dmg":{"rocket":26,"tesla":21,"cryo":15,"harpoon":11,"flak":8,"archer":8,"radar":4,"ember":3,"meteor":2,"golem":2,"sonic":1}}

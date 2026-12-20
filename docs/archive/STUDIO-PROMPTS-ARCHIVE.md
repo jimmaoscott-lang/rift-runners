@@ -4,6 +4,420 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 
 <!-- Moved December 19, 2026 (W6-L2 stage 2): finished prompts S-284 and older. -->
+<!-- Moved December 20, 2026 (W6-L3 stage 2): the W6-L1 Skyport Docks prompts, S-282 to S-296, all tested. -->
+
+## W6-L1 Skyport Docks: the three batches (stage 2, Dec 18)
+
+1. **Words:** S-286 (one line of text, left from Test 133), S-287, S-288, S-289. S-288 and S-289 each say "Sync now". Built and synced Dec 18 (Test 135).
+2. **World:** S-290 (Drone Bay, Sky Glider, Hover Bot), S-291 (map, ground, waves, health), S-292 (battle orders and scout reports), S-293 (three clips, Sync now), S-294 (looks, Sync now). Built and synced Dec 18 (Test 136).
+3. **Fixes and balance:** S-295 (re-record jorth, from Mr. Scott's listening list; Sync now) and S-296 (Swarm Rockets fire three rockets; Sync now). Built and synced Dec 18 (Test 137).
+
+---
+
+## S-296: Swarm Rockets fire three rockets (Fixes batch)
+
+Status: built, tested (Test 137, Dec 18, Studio 43f93f1)
+Prewritten code: yes (studio-code/S-296)
+Goes with: Mr. Scott's report, Dec 18 ("Swarm Rockets sends one rocket instead of three"). Run after S-295, then sync.
+
+Why: the Rocket Launcher's firing code ignored the "three rockets" setting. Now each shot sends one rocket at each of up to three different creatures. With two creatures in range it sends two; with one, one. Damage, range and rate do not change.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-296: Swarm Rockets fire three rockets. Do only this task.
+
+This is prewritten code: copy studio-code/S-296 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts and src/balance/sim.ts: use the .edits.txt file with the same name.
+Leave alone: every other file. The base Rocket Launcher and the Bunker Buster still fire one rocket. Every damage, range, rate and splash number stays as it is. Speech checking, voice fits, Spanish supports, save data and every level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Swarm Rockets send one rocket at each of up to three different creatures per shot (fewer creatures in range, fewer rockets). The Balance Lab fights it the same way. (Mr. Scott, Dec 18, S-296)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-296: Swarm Rockets fire three rockets (studio-code/S-296)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Skyport Docks: build a Rocket Launcher, buy Swarm Rockets, and watch a wave. Each shot sends three rockets at three different creatures. The base launcher and Bunker Buster still send one.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-296 (apply_edits_check); s296_rocket.py at both sizes; the Lab on Skyport Docks unchanged for plan A.
+
+---
+
+## S-295: Re-record jorth (Fixes batch)
+
+Status: built, tested (Test 137, Dec 18, Studio 43f93f1)
+Prewritten code: none needed (audio only)
+Goes with: Mr. Scott's listening list, Dec 18 ("jorth sounds like jort"). Sync now.
+
+Why: the jorth clip ends in a short sharp t sound. Claude measured the ending: a loud burst of about 60 ms, where the clips for north and jurth end in a long soft hiss. The word is a Cinder Gate rune choice for jarth, so students hear it as a wrong answer that sounds like "jort".
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-295: re-record 1 clip in public/assets/audio/words/sprite.mp3. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json ("en" section, the "jorth" entry only), docs/SESSION-LOG.md.
+Leave alone: everything in src/, scripts/, all other word and sound clips, the "es" Spanish audio, UI sounds and rule clips, word lists and levels.
+
+Record in Leda's voice, American English, from a new take.
+1. "jorth" /dʒɔɹθ/. A made-up word. j as in "jam", then the or of "north", then th as in "north" and "forth": the tongue tip between the teeth, soft breathy air, about 0.15 seconds long. Rhymes with "north" and "forth". One syllable. It must end in soft air and have no t sound. It must not sound like "jort", "jot", "jaw" or "jorf".
+
+If the voice keeps the t with the plain spelling, give it a hint spelling for the take (for example "jorrth" or "jawrth") and keep the clip's key name exactly "jorth".
+
+Clean it the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Append the new take to the end of the sprite and point the "jorth" manifest entry at it; do not move any other clip.
+
+Before packing, listen back to the new take (or have the model write down what it hears). If the end sounds like t, record it again. In your reply, say how you checked it.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-295: re-recorded jorth from Mr. Scott's listening list" with the check:audio output.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now.
+3. After Claude rebuilds the listening page: Changed only shows jorth, and it ends in soft air like "north".
+
+CLAUDE TESTS AFTER:
+Only the jorth manifest entry moves; its ending is a quiet hiss of at least 80 ms with no loud burst after the vowel (compare north and jurth); check:audio does not report it; listening page rebuilt with jorth under Changed only.
+
+---
+
+## S-290: Drone Bay, Sky Glider and Hover Bot
+
+Status: built, tested (Test 136, Dec 18, Studio e88f2d6)
+Prewritten code: yes (studio-code/S-290)
+Goes with: W6-L1 stage 5 (Build B, World). Run after the Words batch (S-286 to S-289) is synced.
+
+Why: World 6's new tower and two new creatures. The Drone Bay's drones zap, so they pass the Hover Bot's shell.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-290: Drone Bay, Sky Glider and Hover Bot. Do only this task. S-287 must already be built.
+
+This is prewritten code: copy studio-code/S-290 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/components/BattleHUD.tsx, src/data/intel.ts, src/data/ellSpanish.ts, src/balance/testPlans.ts, src/balance/planned/plannedLevels.ts: use the .edits.txt file with the same name.
+Do not copy S-290.patch or s290_292.test.mts.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before. The three pictures are already in src/assets/images; do not change them.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Drone Bay's drones zap (electric damage), so a Hover Bot's shell does not halve them. Two drones, each hits one creature, ground or air, range 14. Drone Swarm opens in World 7. (Claude, W6-L1 brief; Mr. Scott chose visible drones, Dec 18)
+- The Hover Bot is a ground creature (traps and ground towers hit it) with a shell that halves every hit except zaps, beams of light and blasts. (Claude, Dec 18, S-290)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-290: Drone Bay, Sky Glider and Hover Bot (studio-code/S-290)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The Intel button on Skyport Docks shows nothing new yet (the waves come in S-291). That is fine.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-290 (apply_edits_check); s290_292.test.mts after S-292.
+
+---
+
+## S-291: Skyport Docks map, waves and health
+
+Status: built, tested (Test 136, Dec 18, Studio e88f2d6)
+Prewritten code: yes (studio-code/S-291)
+Goes with: W6-L1 stage 5. Run after S-290.
+
+Why: Skyport Docks gets your painting, its roads, open sky, bridges, waves and health. It stops borrowing Charger Ridge.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-291: Skyport Docks map, tower ground, waves and health. Do only this task. S-290 must already be built.
+
+This is prewritten code: copy studio-code/S-291 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/data/buildGround.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-291.patch.
+Leave alone: every other file. Do not move any point on the map.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Skyport Docks (W6-L1): towers stand only on the four docks; open sky is no-build with the message "No tower can stand in open sky"; no road trap or Golem on the three bridges. Health Easy 0.12, Normal 0.2, Hard 0.24, Expert 0.22, 700 start crystals, road traps at full power. Do not change without Claude. (Mr. Scott chose a map that is mostly open sky, Dec 18; numbers Claude, S-291)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-291: Skyport Docks map, waves and health (studio-code/S-291)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Skyport Docks shows your painting with two roads that meet at the hub, and the Drone Bay is on the tower bar.
+3. Try to put a tower out in the sky: it says "No tower can stand in open sky".
+4. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-291; Lab on the built level (plan A 8 of 8 on Expert, Anchor 19.4); w6l1_play.py at both sizes.
+
+---
+
+## S-292: Skyport Docks battle orders and scout reports
+
+Status: built, tested (Test 136, Dec 18, Studio e88f2d6)
+Prewritten code: yes (studio-code/S-292)
+Goes with: W6-L1 stage 5; CHECKLIST "Scout report questions all ask the same thing". Run after S-291.
+
+Why: 48 orders and six scout reports. From World 6 every report asks its own question (what comes last, what follows the bot, what the shade follows, which one will not come), so students have to read the whole report.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-292: Skyport Docks battle orders and scout reports. Do only this task. S-291 must already be built.
+
+This is prewritten code: copy studio-code/S-292 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/scoutReports.ts, src/components/ScoutReportCard.tsx: use the .edits.txt file with the same name.
+Do not copy S-292.patch.
+Leave alone: every other file. World 5 scout reports must still ask "What will come first?".
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- From World 6 each scout report asks its own question, so students read the whole report instead of looking for the word after "first". No two reports in a row ask the same kind, and the report never opens with the answer. (Mr. Scott, Dec 18; questions Claude, S-292)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-292: Skyport Docks battle orders and scout reports (studio-code/S-292)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Skyport Docks to the end of Wave 1. A scout report opens. It asks "What will come last?" and you can tap each word of the question to hear it.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-292; s290_292.test.mts 7 of 7; w6l1_play.py at both sizes.
+
+---
+
+## S-293: Three new clips: bot, crash, blow
+
+Status: built, tested (Test 136, Dec 18, Studio e88f2d6)
+Prewritten code: no (audio only)
+Goes with: W6-L1 stage 5. Run after S-292. Sync now.
+
+Why: Three words in the orders and scout reports have no clip yet.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-293: three word clips. Audio only: change no code. Do only this task.
+
+Voice Leda, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. bot: /bɑt/, rhymes with hot.
+2. crash: /kræʃ/.
+3. blow: /bloʊ/, rhymes with snow.
+Then run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-293: clips bot, crash, blow."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In a Skyport Docks scout report, tap "bot": you hear it in the recorded voice.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Manifest has bot, crash and blow, no older clip moved; orderwords check for w6-l1 shows no word without a clip.
+
+---
+
+## S-294: Skyport Docks looks
+
+Status: built, tested (Test 136, Dec 18, Studio e88f2d6)
+Prewritten code: no
+Goes with: W6-L1 stage 5. Run after S-293. Sync now.
+
+Why: Claude's code draws a drone's shot as a plain arrow. The look is your job: two drones you can see fly out, zap and fly back.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-294: Skyport Docks looks. Do only this task. S-292 must already be built.
+
+1. Drone Bay picture. The banked picture (src/assets/images/sprite_drone_bay_1797556112105.jpg) has two drones painted above the open hatch. Make a copy of it with the two drones removed: same barrel, lids, gem and style, same 512 x 512 size, white background, under 60 KB. Save it as a new file in src/assets/images and use it for the Drone Bay on the map. Keep the old picture for the tower button and cards.
+2. Drones (drawing only, in src/game/CanvasBattleEngine.ts). Every Drone Bay has two small drones drawn in code, hovering just above its open hatch, rotors spinning. When it fires, each drone flies out to its target (the shots marked look 'drone'), gives a small blue zap spark when the shot lands, and flies back to the hatch. Never more than two drones per bay on screen. A Hunter Drones bay shows one bigger drone.
+3. Hover Bot: draw it floating a little above the road with a soft blue glow and a small shadow on the road under it. When its shell halves a hit, a quick blue shimmer on the shell.
+4. Sky Glider: glides with a gentle tilt on turns (no flapping).
+No flashing: nothing may blink or flash the screen. Follow the calm motion setting (this.isCalmMotion()) for particles, spin and trails. Keep it light enough for a school Chromebook.
+Do not change any damage, range, timing, target, number, creature, sound or word. A drone's flight is drawing only: the shot still lands when it does now. Leave every other file alone.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-294: Skyport Docks looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Skyport Docks: each Drone Bay shows two drones that fly out, zap and come back, never four. The Hover Bot floats and the Glider glides. Nothing flashes.
+3. Sync now. Then tell Claude.
+
+CLAUDE TESTS AFTER:
+Diff is drawing and one picture only; s290_292.test.mts; w6l1_play.py at both sizes; stage 6 test report with the ranked problem list.
+
+---
+
+## S-287: Skyport Docks words and syllable tiles
+
+Status: built, tested (Test 135, Dec 18, Studio 0d272ff)
+Prewritten code: yes (studio-code/S-287)
+Goes with: W6-L1 stage 3 (Build A, Words). Run after S-286.
+
+Why: World 6 teaches words in two parts. Students see two tiles (sun | set, bas | ket), hear each part, and blend them.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-287: Skyport Docks words and syllable tiles. Do only this task.
+
+This is prewritten code: copy studio-code/S-287 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts, src/lib/audio.ts, src/lib/speech.ts, src/components/SoundRuleModal.tsx, src/components/RuneForgePanel.tsx, src/components/BattleHUD.tsx, src/components/TitleScreen.tsx, src/data/ellSpanish.ts, src/data/buildGround.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-287.patch, w6l1-words.ts or s287.test.mts.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 6 words are split into two syllable tiles. A compound part (sun, set) plays its syl: clip if one is recorded, else its own word clip. A VC/CV part or rune part (bas, ket) plays only its own syl: clip, read the way it is spelled. Slow blend: part, 320 ms, part, then the whole word. (Claude, Dec 18, S-287)
+- A two-part word counts as read only when both parts are heard. (Claude, Dec 18, S-287)
+- World 6 runes are tap only. (Claude, Dec 18, S-287)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-287: Skyport Docks words and syllable tiles (studio-code/S-287)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The title screen shows a World 6 tab (the tabs may wrap to two rows). World 6 Level 1 is Skyport Docks. It still looks like Charger Ridge until the World batch.
+3. Play a wave. Words show two parts. Tap a part to hear it (until S-288 some parts use the device voice).
+4. Miss a word on purpose: the rule card shows a thin line between the two parts and reads the rule.
+5. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-287; s287.test.mts; s287_skyport.py at both sizes; w5l5_play.py.
+
+---
+
+## S-288: Skyport Docks clips: words, runes, syllables and rule lines
+
+Status: built, tested (Test 135, Dec 18, Studio 0d272ff)
+Prewritten code: no (audio only)
+Goes with: W6-L1 stage 3. Run after S-287. Sync now.
+
+Why: Every word, rune and syllable part needs a recorded voice, plus the two new rule lines.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-288: Skyport Docks clips (words, runes, syllables, rule lines). Audio only: change no code. Do only this task. S-287 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every clip, as in BUILD.md section 5. Pack word and syllable clips into public/assets/audio/words/sprite.mp3 and its manifest; rule clips into public/assets/audio/ui/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Word and syllable clips, 164. The full list and how each one sounds is docs/drafts/w6l1-word-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file, using the key exactly as the clip name (syl:bas is a clip named syl:bas). Watch these:
+   - A syl: clip is one part said alone, the way it is spelled, short and clear: syl:ton is /tɑn/ (rhymes with on), never the word "ton". syl:mon is /mɑn/. syl:ter is /tɝ/. syl:cue is /kju/. syl:low is /loʊ/. Same loudness as a one-syllable word clip.
+   - Two-part words stress the part after the mark ˈ. Most stress the first part (SUN-set, BAS-ket). attack, forget, escape, collect and connect stress the second part.
+   - Runes (hupjen, chetchen and the rest) are made up. Say exactly the sound spelling.
+2. Rule clips, 2, with exactly this text:
+   rule.compound.v1: "Two small words can join to make one big word. Find the two words. Read each one, then put them together: sun, set, sunset."
+   rule.vccv.v1: "Two consonants in the middle? Split the word between them. Read each part, then put them together: bas, ket, basket. If it does not sound quite right, say it the way you know it."
+3. Run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json" (Claude adds those spellings after). Any other reason on a new clip must be fixed.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-288: Skyport Docks word, rune and syllable clips, rule.compound.v1, rule.vccv.v1."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows no new clip with a reason other than "extra key".
+2. In Skyport Docks, tap the two parts of a word such as basket: you hear "bas", then "ket", in the recorded voice.
+3. Miss a word on purpose: the rule card plays its recorded line.
+4. Sync now.
+
+CLAUDE TESTS AFTER:
+Manifests hold all 164 keys and 2 rule ids, no older clip moved; s287.test.mts with CLIPS=1 after S-289.
+
+---
+
+## S-289: Skyport Docks clips: tap choices
+
+Status: built, tested (Test 135, Dec 18, Studio 0d272ff)
+Prewritten code: no (audio only)
+Goes with: W6-L1 stage 3. Run after S-288. Sync now.
+
+Why: Students hear each tap choice beside the real word, so every made-up choice needs a voice that differs from the word in one part.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-289: Skyport Docks tap choice clips. Audio only: change no code. Do only this task. S-288 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every clip, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip.
+1. Choice clips, 152. The full list and how each one sounds is docs/drafts/w6l1-choice-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file. Watch these:
+   - Each choice is made up and must sound different from its real word. Say exactly the sound spelling. sonset is /ˈsɑnsɛt/ (o as in hot), never "sunset". earport is /ˈɪɹpɔɹt/ (ear as in near). cantact is /ˈkæntækt/ (a as in cat). dawntown is /ˈdɔntaʊn/.
+   - Stress the part after the mark ˈ, the same as the real word.
+2. Run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-289: Skyport Docks tap choice clips."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows no new clip with a reason other than "extra key".
+2. In Skyport Docks, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
+3. Sync now. Then tell Claude, so the listening page can be rebuilt.
+
+CLAUDE TESTS AFTER:
+Manifest holds all 152 choices, no older clip moved; s287.test.mts with CLIPS=1; merge both drafts into docs/word-ipa.json; rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-286: One old line in BUILD.md (Charger Ridge Expert health)
+
+Status: built, tested (Test 135, Dec 18, Studio 0d272ff)
+Prewritten code: no (one line of text)
+Goes with: Test 133 problem 1. Run it with the next batch; no sync of its own.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-286: fix one old line in BUILD.md. Do only this task. Change no code, no number in src, no picture, no sound.
+
+In BUILD.md, in "Mr. Scott's decisions", find this line:
+- Charger Ridge (W5-L4) Expert health is 0.17, from Mr. Scott's dial play at 130% (Dec 17).
+Replace it with this line, copied exactly:
+- Charger Ridge (W5-L4) Expert health is 0.14 and Titan Forge (W5-L5) Expert health is 0.2 (S-284, Dec 18, set with the road trap retune; Mr. Scott played both and they feel good). The older 0.17 is replaced. Do not change without Claude.
+
+Leave alone: every other line of BUILD.md and every other file. src/data/level1.ts already has 0.14 and 0.2; do not touch it.
+
+Add a docs/SESSION-LOG.md entry: "S-286: BUILD.md Charger Ridge Expert health line updated to 0.14 (text only)."
+```
+
+Done when (Mr. Scott checks):
+1. AI Studio says it changed one line in BUILD.md and nothing else.
+
+CLAUDE TESTS AFTER:
+BUILD.md has the new line and no line saying 0.17 for Charger Ridge; src unchanged from fe5bebc.
+
+---
+
+## S-282: Close the white gap on the Ashfall Titan
+
+Status: ready
+Prewritten code: yes (studio-code/S-282)
+Goes with: Test 130, problem 2. Run by itself. Sync now.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-282: close the white gap on the Ashfall Titan. Do only this task. S-281 must already be built.
+
+This is prewritten code: copy studio-code/S-282 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has three FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/sprites.ts: use sprites.ts.edits.txt.
+Leave alone: every other file and every picture file. Change no number.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-282: white gap on the Ashfall Titan cut out (studio-code/S-282)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On Titan Forge, the Titan has no white patch beside its arm.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Studio sprites.ts equals studio-code/S-282 applied to 2124dab.
+
+---
+
+Finished and cancelled prompts are in `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`. Do not run them again.
+Archived: S-269 (folded into S-268, Dec 17), S-174, S-171, S-172, S-173, S-166, S-167, S-168, S-169, S-170, S-165, S-159, S-160, S-161, S-162, S-163, S-164, S-157, S-158, S-156, S-155, S-154, S-153, S-152B, S-152, S-151, S-150, S-149, S-148, S-147, S-146, S-145, S-144, S-143, S-142, S-141, S-139, S-140, S-138, S-137, S-136, S-134, S-135, S-131, S-130, S-129, S-128, S-127, S-126, S-125, S-124, S-123, S-122, S-121, S-120, S-119, S-111, S-112, S-113 (moved Dec 12), S-117, S-108, S-109, S-110, S-100, S-99, S-98, S-97, S-96, S-95, S-94, S-92, S-91, S-90 and every older prompt that was still in this file (moved Dec 6), S-114, S-115, S-116, S-106, S-107, S-101, S-102, S-103 (both versions), S-104, S-105, S-01, S-02, S-03, S-04, S-05, S-06, S-07, S-08, S-09, S-10, S-11, S-12, S-13, S-14, S-15, S-16, S-21, S-22, S-24, S-26, S-27, S-28, S-30, S-31, S-32, S-33, S-34, S-36, S-37, S-38, S-39, S-40, S-41, S-42, S-56, S-56b, S-57, S-58, S-59, S-60, S-61, S-62, S-63, S-64, S-65, S-66, S-67, S-77, S-78, S-79, S-80, S-81, S-82, S-83, S-84, S-85, S-86, S-87.
+
 ## S-284: Road traps retuned (Charger Ridge and Titan Forge)
 
 Status: tested (Test 133, Dec 18, Studio fe5bebc)

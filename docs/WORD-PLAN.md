@@ -444,7 +444,7 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 
 | Pattern | Real words |
 |---|---|
-| consonant-le (can-dle) | lit-tle, mid-dle, bat-tle*, bot-tle*, set-tle, puz-zle, sim-ple*, sin-gle, han-dle, can-dle, jun-gle*, tem-ple*, an-gle*, tum-ble, rum-ble, scram-ble, strug-gle, shut-tle, throt-tle, top-ple, hud-dle, ta-ble, ca-ble*, sta-ble*, no-ble*, ti-tle*, a-ble, i-dle, mar-ble, cir-cle*, pur-ple, star-tle, spar-kle, ea-gle*, nee-dle, bee-tle |
+| consonant-le (can-dle) | lit-tle, mid-dle, bat-tle*, bot-tle*, set-tle, puz-zle, sim-ple*, sin-gle, han-dle, can-dle, jun-gle*, tem-ple*, an-gle*, tum-ble, hum-ble*, scram-ble, strug-gle, shut-tle, throt-tle, top-ple, hud-dle, ta-ble, ca-ble*, sta-ble*, no-ble*, ti-tle*, a-ble, i-dle, mar-ble, cir-cle*, pur-ple, star-tle, spar-kle, ea-gle*, nee-dle, bee-tle |
 | VCC/CV and VC/CCV (hun-dred) | hun-dred, chil-dren, mon-ster*, com-plete*, com-plex*, dis-trict*, ex-tra*, ad-dress, ex-plain, con-flict*, ex-treme*, emp-ty, in-stant*, con-trast*, hun-gry, an-gry, ex-plore*, ex-plode*, in-spect*, for-tress*, sen-try, en-try*, trans-mit*, in-struct*, con-struct*, part-ner, sur-prise*, sand-wich |
 
 Runes (tap only): blup-ple, prug-gle, plap-ple, flud-dle, blib-ble, fla-dle, smi-ble, tem-frop, snin-drid, tril-stot, crun-blen, min-plim
