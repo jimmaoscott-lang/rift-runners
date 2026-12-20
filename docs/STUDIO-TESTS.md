@@ -4,6 +4,28 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 148: Storm Gantry Code and Words batches: code passes, the words sound file did not sync (Studio 47e50c4, December 20)
+
+Mr. Scott ran S-326 to S-329 and synced (b86a8db S-326; 47e50c4 S-327 and S-328 in one commit). Lint and build pass. This is the W6-L4 stage 4 test.
+
+- **Code match:** the S-326 edit files applied to 8e2a4af give exactly the Studio's seven files at b86a8db. The S-327 edit files applied to b86a8db give exactly buildGround.ts, ellSpanish.ts and sprites.ts at 47e50c4; level1.ts differs only by one missing blank line before `WORLD_ORDER` (no effect). The BUILD.md decision lines are in.
+- **Unit:** `s327.test.mts` 6 of 6. `s326.test.mts` 8 of 9 with BASE = 8e2a4af: the one miss is expected (Cloud Deck now links to Storm Gantry, which that older-level check predates, as in Test 143). Every speech check passes (fantas, heli, line for lion, quite for quiet miss; fuel, cruel, duel and poem pass in one beat).
+- **Clips, rank 2 (sure):** the words manifest gained exactly the 185 S-328 keys (0 older clips moved, 0 Spanish). The manifest was saved in one-line form, which changes nothing. **The words sound file itself did not change in the sync:** it is still 4,145.3 seconds (33,162,477 bytes), and all 185 new clips start at 4,145.6 seconds or later. So every Storm Gantry word, rune and syllable part plays nothing when tapped. This is the S-319 failure again (Test 144). The UI sound file did sync: rule.multi3.v1 (18.0 s) and rule.v_v.v1 (14.6 s) end inside it.
+- **S-329 is not in the sync:** none of its 151 tap choices are in the manifest, and the Studio's log has no S-329 entry. `s327.test.mts` with CLIPS=1: 6 of 7, missing exactly those 151.
+- **Browser** (new [s327_words_play.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w6l4/s327_words_play.py)): 9 of 11 at 1366 x 768 and 1093 x 614. Pass: Storm Gantry opens after Cloud Deck with 76 words and runes, locks multi3 and v_v; tiles spell each word in 2 to 4 parts (helicopter 4); telescope, thunderstorm and druen in, asteroid, disaster and bruen out; the lock bar shows "long word" and "v | v"; no sideways scroll; both rule lines play; Cloud Deck keeps its map and words; console clean. Fail: the choice clips are missing; all 76 words and runes point past the end of the sound file. The test now checks every clip against the sound file's real length, so this failure cannot hide again.
+- **Done:** the word draft merged into [docs/word-ipa.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/word-ipa.json) (4,097 spellings); the choice draft waits for S-329. [Learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) rebuilt with the two new cards; its page test passes (ALL PASS). **The listening page is not rebuilt:** the new clips cannot play from the live sound file yet.
+- **Not tested:** how the clips sound, the real mic, the speech worker, a Chromebook.
+- **How sure:** sure about the code match, the missing sound and the missing choices. Not sure why the sound file did not sync; it may still be correct inside AI Studio, so S-335 checks that first and records again only if needed.
+
+**Problems:**
+1. Rank 2 (sure): every Storm Gantry word, rune and part plays nothing. Every word must be hearable, and the level is open after Cloud Deck. [S-335](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+2. Rank 2 (sure): the 151 tap choices are not recorded, so the choices play nothing. Run S-329 again after S-335.
+3. Rank 3 (raised): the words sound file has now failed to sync twice (S-319 at 32.6 MB, S-328 at 33.2 MB). After S-335 and S-329 it will be about 36 MB of the 50 MB limit. If it fails a third time, Claude prewrites the split of the words pack (new levels into their own, smaller pack) before W6-L5 stage 2.
+
+**By hand (Mr. Scott):** after S-335 and S-329, tap animal's three parts and the word lion in Storm Gantry; then the listening page (Changed only) once Claude rebuilds it. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), play the two new cards (long word, v | v).
+
+---
+
 ## Test 147: S-325 passes, the six choices now glide to "eye" (Studio 2465d63, December 20)
 
 Mr. Scott ran S-325 and synced (2465d63). Audio only; no code changed, so no build or browser run.

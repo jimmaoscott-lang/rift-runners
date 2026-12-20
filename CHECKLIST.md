@@ -513,10 +513,14 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott (Dec 20): Storm Gantry map and three sprites banked (Studio 8e2a4af)
   - [x] W6-L4 stage 1b (Claude, Opus, Dec 20): map traced (1,363 spots), health unchanged 0.22 / 0.36 / 0.34 / 0.29, rule 3 and ground-hold pass, Test Plans run at Normal 0.36
   - [x] W6-L4 stage 2 (Claude, Opus, Dec 20): nine prompts S-326 to S-334; S-326, S-327, S-330, S-331, S-332 prewritten (studio-code); fuel, cruel, duel, poem pass in one beat; telescope, thunderstorm, druen replace asteroid, disaster, bruen; browser 31 of 31 at both sizes; Lab on the built level equals stage 1b; golden plans 0 moved. Brief section 13b
-  - [ ] Mr. Scott: Code batch: run S-326, Sync now
-  - [ ] Mr. Scott: Words batch: S-327, S-328 (Sync now), S-329 (Sync now); then tell Claude
-  - [ ] W6-L4 stage 4 (Claude): test the Words batch; merge the clip drafts into docs/word-ipa.json; rebuild the listening page and learning card page
-  - [ ] Mr. Scott: World batch: S-330, S-331, S-332, S-333 (Sync now), S-334 (Sync now); then tell Claude
+  - [x] Mr. Scott: Code batch: run S-326, Sync now (Studio b86a8db)
+  - [x] Mr. Scott: Words batch synced (Studio 47e50c4): S-327 and S-328 are in; S-329 is not
+  - [x] W6-L4 stage 4 test (Claude, Dec 20, Test 148): S-326 and S-327 code match; lint, build, unit pass; learning card page rebuilt (two new cards); word draft merged into docs/word-ipa.json (4,097). Rank 2: the words sound file did not sync, so all 185 new clips play nothing; the 151 S-329 choices are missing. Fix S-335
+  - [ ] Mr. Scott: S-335 (Sync now), then S-329 again (Sync now); then tell Claude
+  - [ ] Claude (Sonnet): check S-335 and S-329 (sound file changed, every clip inside it, s327_words_play.py 11 of 11, CLIPS=1); merge the choice draft; rebuild the listening page
+  - [ ] Mr. Scott: listening page, Changed only; Copy my list (stage 4 listen)
+  - [ ] Claude, before W6-L5 stage 2: if the words sound file fails to sync again, prewrite the split of the words sound pack (new levels into their own pack)
+  - [ ] Mr. Scott: World batch, after S-335 and S-329 are synced: S-330, S-331, S-332, S-333 (Sync now), S-334 (Sync now); then tell Claude
   - [ ] W6-L4 stage 6 (Claude): test the World batch
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list

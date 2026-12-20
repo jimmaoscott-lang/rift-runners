@@ -4,6 +4,53 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## W6-L4 Storm Gantry: Words batch fix (stage 4, Dec 20, Test 148)
+
+Run before the World batch, in this order:
+1. **S-335**, then Sync now.
+2. **S-329** again (same prompt, unchanged), then Sync now.
+3. Tell Claude. Then the World batch (S-330 to S-334) may run.
+
+---
+
+## S-335: Storm Gantry clips: the words sound file did not reach GitHub
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: Test 148, problem 1. Run before S-329. Sync now.
+
+Why: The S-328 sync carried the manifest with 185 new clips but not the sound file itself. On GitHub the file still ends at 4,145.3 seconds and every new clip starts after that, so every Storm Gantry word, rune and part plays nothing. The same thing happened to S-319 on Cloud Deck. The two rule lines are fine (the UI sound file did sync).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-335: make the 185 Storm Gantry word, rune and part clips play. Audio only: change no code. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json (only the "en" entries of the 185 keys in docs/drafts/w6l4-word-ipa.json in the rift-runners repo), docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, the "es" Spanish audio, the UI sounds and rule clips (rule.multi3.v1 and rule.v_v.v1 are already in and play).
+
+1. Measure the length in seconds of public/assets/audio/words/sprite.mp3 as it is now in this project.
+   - On GitHub it is 4,145.3 seconds long (33,162,477 bytes). The manifest's 185 Storm Gantry clips sit at 4,145.6 to 4,344.9 seconds, past its end.
+   - If the file here is at least 4,344.9 seconds long and "fantastic" and "syl:tas" play, the clips are already in it and only the sync missed it. Record nothing; go to step 3.
+   - Otherwise go to step 2.
+2. Record the 185 again, exactly as in S-328 step 1 (voice Leda, the sound spellings in docs/drafts/w6l4-word-ipa.json, the soft parts, the stress marks). Append them to the end of sprite.mp3; do not move any other clip. Change only those 185 manifest entries to their new places. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB.
+3. Check that every clip in the words manifest ends before the end of sprite.mp3. In your reply, give the file's length in seconds and its size in bytes, and say which step you took (1 or 2).
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-335: Storm Gantry word clips in the sound file" with the file length and size.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. AI Studio's reply gives a length of at least 4,344.9 seconds.
+2. In Storm Gantry, tap the three parts of animal: you hear "an", a quick "ih", then "mal". Tap the word "lion": you hear it.
+3. Sync now. Then run S-329 again (unchanged) and Sync now.
+
+CLAUDE TESTS AFTER:
+sprite.mp3 itself changed on GitHub and starts with the old file byte for byte; every manifest clip ends inside it; only the 185 Storm Gantry entries moved (if step 2 ran); then after S-329, `w6l4/s327_words_play.py` at both sizes and s327.test.mts with CLIPS=1; merge the choice draft; rebuild the listening page.
+
+---
+
 ## W6-L4 Storm Gantry: the three batches (stage 2, Dec 20)
 
 Run in this order. Each batch ends with a sync.
@@ -195,7 +242,7 @@ Studio equals studio-code/S-330; s330_332.test.mts after S-332.
 
 ## S-329: Storm Gantry clips: tap choices
 
-Status: ready
+Status: ready (not in the 47e50c4 sync; run again after S-335)
 Prewritten code: no (audio only)
 Goes with: W6-L4 stage 3. Run after S-328. Sync now.
 
@@ -228,7 +275,7 @@ Manifest holds all 151 choices, no older clip moved; s327.test.mts with CLIPS=1;
 
 ## S-328: Storm Gantry clips: words, runes, parts and rule lines
 
-Status: ready
+Status: built; manifest and rule lines in, the words sound file did not sync (Test 148, Studio 47e50c4); S-335 fixes it
 Prewritten code: no (audio only)
 Goes with: W6-L4 stage 3. Run after S-327. Sync now.
 
@@ -267,7 +314,7 @@ Manifests hold all 185 keys and 2 rule ids, no older clip moved; s327.test.mts w
 
 ## S-327: Storm Gantry words
 
-Status: ready
+Status: built, tested (Test 148, Dec 20, Studio 47e50c4)
 Prewritten code: yes (studio-code/S-327)
 Goes with: W6-L4 stage 3 (Build A, Words). Run after S-326 is synced.
 
@@ -302,7 +349,7 @@ Studio equals studio-code/S-327; s327.test.mts 6 of 6.
 
 ## S-326: Storm Gantry reading code
 
-Status: ready
+Status: built, tested (Test 148, Dec 20, Studio b86a8db)
 Prewritten code: yes (studio-code/S-326)
 Goes with: W6-L4 stage 2 (the Code batch). Sync now.
 
