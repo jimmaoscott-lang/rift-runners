@@ -4,9 +4,15 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## W6-L3 Cloud Deck: Fixes batch (stage 7, Dec 20)
+
+Run in this order: S-321 (the ear card trim, if not run yet), S-322, then S-323 (Sync now), then S-324 (Sync now). Then tell Claude. Then play Cloud Deck (stage 8).
+
+---
+
 ## S-321: Trim the silent end of the ear rule card
 
-Status: ready
+Status: ready (first in the Cloud Deck Fixes batch)
 Prewritten code: none needed (one number in a sound list)
 Goes with: Mr. Scott's learning card check, Dec 20 (rule.ear.v1 marked Fix timing). Run any time, before or after the Cloud Deck World batch. Sync with the next sync.
 
@@ -44,6 +50,161 @@ Only the rule.ear.v1 entry changed, to [1023.8971, 12.87]; the sprite bytes are 
 
 ---
 
+## S-322: Cloud Deck: a new tap choice for "empty"
+
+Status: ready
+Prewritten code: yes (studio-code/S-322)
+Goes with: Test 144 (W6-L3 stage 7) and Mr. Scott's listening list, Dec 20.
+
+Why: The tap choice "embty" sounds the same as "empty" even when read perfectly, because the p in "empty" is barely spoken. A student hears two right answers. It becomes "emply", which also changes the part the card asks about ("ty").
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-322: one tap choice for the Cloud Deck word "empty". Do only this task.
+
+This is prewritten code: copy studio-code/S-322 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists one FIND and REPLACE block; the FIND appears once. Do not retype or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: use level1.ts.edits.txt. The choice "embty" becomes "emply".
+
+Leave alone: every other word, choice and level, all audio (S-324 records "emply"), speech checking, Spanish, save data.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "- The Cloud Deck word empty has the tap choices ampty and emply. embty is out: it sounds the same as empty. (Claude, Dec 20, S-322)"
+
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-322: empty's tap choice embty becomes emply (studio-code/S-322)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-322; s313.test.mts.
+
+---
+
+## S-323: Re-record 22 Hangar Nine clips from the listening list
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: Mr. Scott's listening list, Dec 20. Run after S-322. Sync now.
+
+Why: Mr. Scott marked these clips wrong; some sound exactly like another clip. Most are made-up tap choices next to a real word (leevel next to level). If the voice reads the real word, the student hears two right answers. Each sound spelling was checked and is right, so these are new takes only.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-323: re-record 22 clips in public/assets/audio/words/sprite.mp3. Audio only: change no code. Do only this task.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json (the "en" entries of these 22 clips only), docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda, American English, a new take for each. Mr. Scott marked every one wrong. Most are made-up words. Read each exactly as spelled, by its letter sounds. The voice must never say the real word in the "must not sound like" note.
+
+Runes:
+1. "smojod" /ˈsmoʊdʒɑd/. smo (long o, as in "go") + jod (as in "job" with d). Stress on smo. Must not sound like "smajod" or "smudge".
+2. "vidramp" /ˈvaɪdɹæmp/. vi (long i, as in "hi") + dramp (rhymes with "camp"). Stress on vi. Must not sound like "vid ramp" with a short i.
+3. "bly" /blaɪ/. Rhymes with "fly" and "sky". Must not sound like "blee" or "bry".
+4. "smy" /smaɪ/. Rhymes with "fly" and "sky". Must not sound like "smee" or "swy".
+
+Made-up tap choices (the real word is beside each one on screen):
+5. "zerro" /ˈzɛɹoʊ/. Short e as in "bed": "ZEH-roh". Must not sound like "zero".
+6. "sepret" /ˈsipɹət/. "SEE-prit", with a clear p. Must not sound like "secret".
+7. "prottect" /ˈpɹɑtɛkt/. "PRAH-tekt", stress on the first part. Must not sound like "protect".
+8. "tinny" /ˈtɪni/. Short i as in "tin": "TIN-ee". Must not sound like "tiny".
+9. "dutty" /ˈdʌti/. Short u as in "cup": "DUH-tee". Must not sound like "duty".
+10. "neever" /ˈnivɚ/. Long e: "NEE-ver". Must not sound like "never".
+11. "leevel" /ˈlivəl/. Long e: "LEE-vul". Must not sound like "level".
+12. "ryver" /ˈɹaɪvɚ/. Long i: "RYE-ver". Must not sound like "river".
+13. "moadel" /ˈmoʊdəl/. Long o: "MOH-dul". Must not sound like "model".
+14. "lymit" /ˈlaɪmɪt/. Long i: "LYE-mit". Must not sound like "limit".
+15. "caibin" /ˈkeɪbɪn/. Long a: "KAY-bin". Must not sound like "cabin".
+16. "meetal" /ˈmitəl/. Long e: "MEE-tul". Must not sound like "metal".
+17. "armigh" /ˈɑɹmaɪ/. "AR-my" with the last part rhyming with "high". Must not sound like "army".
+18. "twentigh" /ˈtwɛntaɪ/. "TWEN-tie", last part rhymes with "high". Must not sound like "twenty".
+19. "dirtigh" /ˈdɝtaɪ/. "DIR-tie", last part rhymes with "high". Must not sound like "dirty".
+20. "sixtigh" /ˈsɪkstaɪ/. "SIX-tie", last part rhymes with "high". Must not sound like "sixty".
+21. "windigh" /ˈwɪndaɪ/. "WIN-die", last part rhymes with "high". Must not sound like "windy".
+22. "fiftigh" /ˈfɪftaɪ/. "FIF-tie", last part rhymes with "high". Must not sound like "fifty".
+
+If the voice keeps saying the real word with the plain spelling, give it the hint spelling in quotes above (for example "ZEH-roh", "TWEN-tie") and keep the clip's key name exactly as it is.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Append the new takes to the end of the sprite; do not move any other clip.
+
+Before packing, listen back to each new take (or have the model write down what it hears). If it does not match the note, record it again. In your reply, say how you checked each one.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-323: re-recorded 22 Hangar Nine clips from Mr. Scott's listening list" with the check:audio output.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now.
+
+CLAUDE TESTS AFTER:
+Only those 22 "en" entries move; every other clip's start and length is unchanged; the sprite file itself changed on GitHub; listening page rebuilt with the 22 under Changed only.
+
+---
+
+## S-324: Cloud Deck clips: 8 new takes, emply, and the five card words again
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: Test 144 and Mr. Scott's listening list, Dec 20. Run after S-323 is synced. Sync now.
+
+Why: Two jobs, both Cloud Deck sound. (a) Mr. Scott marked 8 Cloud Deck clips wrong, and S-322 needs a clip for "emply". (b) S-319's five card words (beacon, check, drift, rumble, seek) are in the manifest, but the sound file on GitHub never got them: their places start after the end of the file, so tapping them plays nothing.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-324: 14 clips in public/assets/audio/words/sprite.mp3. Audio only: change no code. Do only this task. S-322 must already be built.
+
+Files to change: public/assets/audio/words/sprite.mp3, public/assets/audio/words/manifest.json (the "en" entries of these 14 clips only), docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda, American English, a new take for each. Read each exactly as spelled.
+
+A. Re-record (Mr. Scott marked these wrong; several sounded exactly like their partner):
+1. "tumble" /ˈtʌmbəl/. The real word, with a clear b: "TUM-bul".
+2. "tumple" /ˈtʌmpəl/. A clear p: "TUM-pul", rhymes with "rumple". Must not sound like "tumble".
+3. "scrample" /ˈskɹæmpəl/. A clear p: "SCRAM-pul", rhymes with "sample". Must not sound like "scramble".
+4. "caple" /ˈkeɪpəl/. Long a and a clear p: "KAY-pul", rhymes with "maple". Must not sound like "cable".
+5. "throbble" /ˈθɹɑbəl/. th as in "throw", then "ROB-bul": "THRAH-bul". Must not sound like "throttle".
+6. "syngle" /ˈsaɪŋɡəl/. Long i: "SYE-ngul". Must not sound like "single".
+7. "aingle" /ˈeɪŋɡəl/. Long a: "AY-ngul". Must not sound like "angle".
+8. "ampty" /ˈæmpti/. Short a as in "cat": "AMP-tee". Must not sound like "empty".
+
+B. New (from S-322):
+9. "emply" /ˈɛmpli/. "EMP-lee", rhymes with "simply" with an e. Must not sound like "empty".
+
+C. The five card words from S-319. Their manifest entries point past the end of the sprite, so they play nothing. Record them, append them, and change their five manifest entries to the new places:
+10. "beacon" /ˈbikən/, stress on bea.
+11. "check" /tʃɛk/.
+12. "drift" /dɹɪft/.
+13. "rumble" /ˈɹʌmbəl/.
+14. "seek" /sik/.
+
+If the voice keeps the wrong sound with the plain spelling, give it the hint spelling in quotes above and keep the clip's key name exactly as it is.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Append the new takes to the end of the sprite; do not move any other clip. Afterwards, check that every clip in the manifest ends before the end of sprite.mp3 (the length of the sound file), and say so in your reply.
+
+Before packing, listen back to each new take (or have the model write down what it hears). If it does not match the note, record it again. In your reply, say how you checked each one.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio, npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-324: Cloud Deck clips: 8 new takes, emply, and beacon, check, drift, rumble, seek" with the check:audio output.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Cloud Deck to Wave 2. In the scout report, tap "drift": you hear it.
+3. Sync now. Then tell Claude.
+
+CLAUDE TESTS AFTER:
+Only those 14 "en" entries move; every manifest clip ends inside the sprite; the empty card offers ampty and emply, both with clips; listening page rebuilt with the 14 under Changed only.
+
+---
+
 ## W6-L3 Cloud Deck: the three batches (stage 2, Dec 20)
 
 Run in this order. Each batch ends with a sync.
@@ -57,7 +218,7 @@ The World batch does not wait for the listening page; it may run the same day.
 
 ## S-320: Cloud Deck looks
 
-Status: ready (the Words batch is synced; run next)
+Status: built, tested (Test 144, Dec 20, Studio 331ad25)
 Prewritten code: no
 Goes with: W6-L3 stage 5 (Build B, World). Run after S-319. Sync now.
 
@@ -91,7 +252,7 @@ Diff is drawing only; s316_318.test.mts; w6l3_play.py at both sizes; stage 6 tes
 
 ## S-319: Five new clips for the Cloud Deck cards
 
-Status: ready (the Words batch is synced; run next)
+Status: built, tested (Test 144, Dec 20, Studio 0989016): the manifest synced but the sound file did not; the five clips are redone in S-324
 Prewritten code: no (audio only)
 Goes with: W6-L3 stage 5. Run after S-318. Sync now.
 
@@ -124,7 +285,7 @@ Manifest has all five, no older clip moved; w6l3/clipgap.mts shows no word witho
 
 ## S-318: Cloud Deck battle orders and scout reports
 
-Status: ready (the Words batch is synced; run next)
+Status: built, tested (Test 144, Dec 20, Studio 0989016)
 Prewritten code: yes (studio-code/S-318)
 Goes with: W6-L3 stage 5. Run after S-317.
 
@@ -159,7 +320,7 @@ Studio equals studio-code/S-318; s316_318.test.mts 6 of 6; w6l3_play.py at both 
 
 ## S-317: Cloud Deck map, waves and health
 
-Status: ready (the Words batch is synced; run next)
+Status: built, tested (Test 144, Dec 20, Studio 0989016)
 Prewritten code: yes (studio-code/S-317)
 Goes with: W6-L3 stage 5. Run after S-316.
 
@@ -194,7 +355,7 @@ Studio equals studio-code/S-317; Lab BUILT=1 plan A Expert 8 of 8; w6l3_play.py.
 
 ## S-316: Radar Tower, Cloud Ray and Storm Mech
 
-Status: ready (the Words batch is synced; run next)
+Status: built, tested (Test 144, Dec 20, Studio 0989016)
 Prewritten code: yes (studio-code/S-316)
 Goes with: W6-L3 stage 5 (Build B, World). Run after the Words batch (S-313 to S-315) is synced.
 

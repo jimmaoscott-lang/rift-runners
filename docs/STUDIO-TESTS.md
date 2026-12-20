@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 144: Cloud Deck World batch passes; five card clips play nothing; listening list (Studio 331ad25, December 20)
+
+Mr. Scott ran S-316 to S-320 and synced (0989016 S-316 to S-319, 331ad25 S-320), and sent his listening list (31 clips). Lint and build pass. This is the W6-L3 stage 6 test.
+
+- **Code match (S-316 to S-318):** the edit files applied in order to c5eee7d give exactly the Studio files at 0989016 (11 files, byte for byte). The six BUILD.md decision lines are in, word for word.
+- **S-319 clips: not in the sound file (rank 2).** The manifest gained beacon, check, drift, rumble and seek, but sprite.mp3 did not change in that sync. The file is 4,080.7 seconds long and the five clips start at 4,081.1 to 4,086.1 seconds, past its end, so tapping those card words plays nothing. 0 older clips moved. The clip gap check passed only because it reads the manifest. S-324 records the five again.
+- **S-320 looks:** read line by line. Drawing and timers only: the radar ring and sweep, the lock mark, the Cloud Ray's 0.3 second fade, the Storm Mech's spark and "No effect" (at most once every 2 seconds), and a pretend spark from an idle Tesla Spire. Real damage, targeting and cooldowns are unchanged. New [s320_look.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w6l3/s320_look.py): 10 of 10 at both sizes, with calm motion on and off (the ray is faint at 0.35 outside the ring and fades in to full inside it; a Tesla by the Storm Mech shows "No effect" and does 0 damage; console clean).
+- **Unit:** `s316_318.test.mts` 6 of 6.
+- **Browser** ([w6l3_play.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w6l3/w6l3_play.py)): 32 of 32 at 1366 x 768 and 1093 x 614. The Anchor badge shows in full above the crystal at both sizes.
+- **Lab on the built level** (`BUILT=1`): all six runs equal stage 2 exactly (plan A Expert 8 of 8 with a 95% reader, Anchor 20; Hard and Normal 8 of 8; plan B Easy 8 of 8, Normal 0 of 8; plan C Expert 7 of 8).
+- **Older levels:** golden plans for Hangar Nine, Skyport Docks and Titan Forge: 0 plans moved. Hangar Nine `w6l2_play.py`: 42 of 42 at both sizes.
+- **Listening list (31 clips):** 22 Hangar Nine (the runes smojod, vidramp, bly, smy and 18 made-up tap choices such as leevel, twentigh, caibin) and 9 Cloud Deck (tumble, tumple, scrample, caple, throbble, syngle, aingle, ampty, embty). Every sound spelling was checked and is right. Mr. Scott: "some of the sounds just sounded exactly like another one." Most are made-up choices that the voice read as the real word beside them, so the student hears two right answers. New takes: S-323 (Hangar Nine) and S-324 (Cloud Deck).
+- **One choice was Claude's error:** "embty" /ˈɛmbti/ cannot be heard apart from "empty", even in a perfect take, because the p or b between m and t is barely spoken. Scan of every W6-L2 and W6-L3 choice: it is the only choice that changes only voicing between two consonants. It becomes "emply" (S-322, prewritten), and the choice check now flags this case. The other b and p pairs (tumble and tumple, cable and caple, scramble and scrample) are real sound differences next to a vowel and stay.
+- **Not tested:** how the clips sound, the real mic, the speech worker (blocked from Claude's computer), a Chromebook, how the new looks feel in a real wave.
+- **How sure:** sure about the code match, the missing sound, the Lab and the embty call.
+
+**Problems:**
+1. Rank 2 (sure): five card words (beacon, check, drift, rumble, seek) play nothing when tapped. Every word on a card must be hearable. S-324.
+2. Rank 2 (sure): 31 clips marked wrong on the listening page; several tap choices sound like the right answer. S-322, S-323, S-324.
+3. Rank 3 (carried): the words sound pack is 32.6 MB of the 50 MB file limit. The S-319 sync may be a first sign that big sound files do not always sync; check that the file itself changes after S-323 and S-324.
+
+**By hand (Mr. Scott):** after S-324, the listening page (Changed only) and his stage 8 play: Normal and Expert, 10 words on the mic (the first real test of the le speech rule).
+
+---
+
 ## Test 143: S-312 to S-315 pass, Cloud Deck words are in (Studio c5eee7d, December 20)
 
 Mr. Scott ran the Code and Words batches and synced (9b88231 S-312, 7d67940 S-313 and S-314, c5eee7d S-315). Lint and build pass. This is the W6-L3 stage 4 test.

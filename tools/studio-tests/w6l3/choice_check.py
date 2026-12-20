@@ -29,6 +29,18 @@ for e in real + runes:
         ipa_o = L.CHOICE_IPA.get(o) or L.RUNE_CHOICE_IPA[o]
         if ipa_o.replace('ˈ', '') == ipa_w.replace('ˈ', ''):
             flags.append((w, o, 'choice IPA equals the word'))
+# Stage 7 (Dec 20, Test 144): a choice that changes only voicing (p/b, t/d, k/g) between two consonants cannot be
+# heard apart from the word (embty and empty). Flag it.
+V = set('aeiouɑæɛɪʊʌɔəɚɝ'); VOICE = {'p': 'b', 'b': 'p', 't': 'd', 'd': 't', 'k': 'ɡ', 'ɡ': 'k'}
+for e in real + runes:
+    w = e['w']; iw = (L.WORDS[w][3] if w in L.WORDS else L.RUNES[w][1]).replace('ˈ', '').replace('ˌ', '')
+    for o in e['options']:
+        io = (L.CHOICE_IPA.get(o) or L.RUNE_CHOICE_IPA[o]).replace('ˈ', '').replace('ˌ', '')
+        d = [i for i in range(len(iw)) if len(io) == len(iw) and iw[i] != io[i]]
+        if len(d) == 1 and VOICE.get(iw[d[0]]) == io[d[0]]:
+            i = d[0]; l = iw[i - 1] if i else '#'; r = iw[i + 1] if i + 1 < len(iw) else '#'
+            if l not in V and r not in V:
+                flags.append((w, o, 'only voicing changes, between consonants (cannot be heard)'))
 # Parts reviewed by Claude and kept (none yet for Cloud Deck).
 REVIEWED = set()
 for t in L.syl_parts(real, runes):
