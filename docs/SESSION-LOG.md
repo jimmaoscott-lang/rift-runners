@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026 (later): S-337 tested, passes (Opus)
+
+Studio 1538da6. Test 152. Code equals studio-code/S-337; words/sprite.mp3 is the closed file by SHA-256; words2 holds exactly the 185 Storm Gantry clips (1,764,717 bytes) and reached the live site; check:audio flags none of them. s337.test.mts 11 of 11; on the live site s337_play.py 19 of 20 and 18 of 19, the misses being the made-up tap choices (S-329). This session moved to the saved rift-runners environment to reach the live site. Next: S-329, S-333, S-334.
+
+---
+
 ## Dec 21, 2026: S-330 to S-352 tested; S-337 words pack split written; S-329 and S-333 rewritten (Opus)
 
 Studio 2b5d32c (six syncs since cc62619). Test 151.

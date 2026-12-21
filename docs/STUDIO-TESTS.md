@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 152: S-337 passes; Storm Gantry words play from words2 (Studio 1538da6, December 21)
+
+Mr. Scott ran S-337 and synced. Nothing else ran.
+
+- **Code:** src/lib/audio.ts equals studio-code/S-337 applied to 2b5d32c; scripts/check-audio.mjs equals the prewritten file. Lint and build pass.
+- **Sound files:** this time the sound file synced. words/sprite.mp3 is the closed file (33,162,477 bytes, SHA-256 7935828b...). words2/sprite.mp3 is new: 1,764,717 bytes, 220.56 seconds, all 185 Storm Gantry clips, nothing else; the 185 left the words manifest and every other words entry and every Spanish clip is unchanged.
+- **check:audio:** both packs listed, words closed; 211 lines, exactly the older ones from before; none of the 185 is flagged (AI Studio's clips are clean).
+- **Tests:** `s337.test.mts` 11 of 11. `s327.test.mts` CLIPS=1 6 of 7 (only the 151 S-329 choices missing). On the live site (it serves words2 byte for byte and answers byte ranges) and on a local build, `s337/s337_play.py` 19 of 20 at 1366 x 768 and 18 of 19 at 1093 x 614: Storm Gantry's word plays from words2, every piece equals a full decode sample for sample, World 1 and Cloud Deck unchanged, older words still play without words2. The one miss at each size is the made-up tap choices falling back to the robot voice (S-329). `w6l4/s327_words_play.py` 10 of 11 at both sizes (the same S-329 miss).
+- **Not tested:** a Chromebook, audio by ear.
+
+**Problems:**
+1. Rank 2 from Test 148 to 151 closed: Storm Gantry's words, runes and parts play.
+2. Rank 3 (sure, expected): the 151 tap choices play the robot voice until S-329, and the 9 card words until S-333. Next: [S-329](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), Sync now; then S-333, Sync now; then S-334, Sync now.
+
+**By hand (Mr. Scott):** on the Chromebook, in Storm Gantry, tap "Hear the word" and the parts of a long word.
+
+---
+
 ## Test 151: S-330 to S-352 pass; S-337 (the words pack split) written and tested (Studio 2b5d32c, December 21)
 
 Mr. Scott ran every prompt dated Dec 20 that was ready, in six syncs: S-330 to S-332 (cbdde15), S-338 to S-342 (214a4b3), S-343 and S-344 (f4cdfa2), S-345 to S-347 (1fc915b), S-348 to S-350 (ff27e6b), S-351 and S-352 (2b5d32c). S-329, S-333 and S-334 were held, as asked.

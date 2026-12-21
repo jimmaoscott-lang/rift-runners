@@ -530,8 +530,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: S-335 run (Studio cc62619, Dec 20): manifest only; the sound file did not sync (Test 150)
   - [x] Claude (Opus, Dec 21, Test 151): S-337 written and tested (studio-code/S-337: words closed at 33,162,477 bytes, Storm Gantry and later in words2; s337.test.mts 11 of 11, s337_play.py 20 of 20 and 19 of 19); S-329 and S-333 rewritten for words2; listening page reads words2
   - [x] Mr. Scott: S-330, S-331, S-332, Sync now (Studio cbdde15; Test 151: byte for byte, w6l4_play.py 31 of 31 at both sizes)
-  - [ ] Mr. Scott: S-337 (Sync now), then the rewritten S-329 (Sync now), then S-333 (Sync now), then S-334 (Sync now)
-  - [ ] Claude (Sonnet): check S-337 (code byte for byte; words/ is the closed file by SHA-256; words2 185 clips; check:audio), S-329 and S-333 (in words2, nothing moved); s337_play.py and s327_words_play.py 11 of 11 on the live site, s327.test.mts CLIPS=1; merge the choice and card drafts; rebuild the listening page
+  - [x] Mr. Scott: S-337, Sync now (Studio 1538da6; Test 152: passes, Storm Gantry words play on the live site)
+  - [ ] Mr. Scott: the rewritten S-329 (Sync now), then S-333 (Sync now), then S-334 (Sync now)
+  - [ ] Claude (Sonnet): check S-329 and S-333 (in words2, nothing moved); s337_play.py and s327_words_play.py 11 of 11 on the live site, s327.test.mts CLIPS=1; merge the choice and card drafts; rebuild the listening page
   - [ ] Mr. Scott: listening page, Changed only; Copy my list (stage 4 listen)
   - [x] Claude: the words pack split is S-337 (Dec 21). From W6-L5 on, new clips go to words2; check:audio fails when words2 passes 20 MB, then Claude starts words3 (a one-line WORD_PACKS change plus a PACKS entry in check-audio.mjs)
   - [ ] Mr. Scott: after S-337 is live, in Storm Gantry tap "Hear the word" and the parts of a long word on the Chromebook

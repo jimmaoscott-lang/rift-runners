@@ -72,7 +72,7 @@ async def tap(b, wd, lv, slow=False, block_words2=False):
   await pg.evaluate(HOOK); await pg.wait_for_timeout(1200)
   lid = await pg.evaluate("() => window.__eng.level.id")
   await pg.locator('button[aria-label="Hear the word"]').first.click(); await pg.wait_for_timeout(2500)
-  if slow:  # long words have no Slow blend; their parts are the Sound 1 to 4 tiles
+  if slow:  # long words have no Slow blend; Sound 1 to 3 are the tap choices (the real word and two made-up ones)
     for i in range(1, 5):
       t = pg.locator(f'button[aria-label="Sound {i}"]')
       if await t.count(): await t.first.click(); await pg.wait_for_timeout(1500)

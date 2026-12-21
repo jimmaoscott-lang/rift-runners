@@ -18,7 +18,7 @@ Why the order: S-329 and S-333 add to the new file that S-337 makes. If S-337 is
 
 ## S-337: Split the words sound into two files
 
-Status: ready
+Status: built, checked (Test 152, Studio 1538da6: code equals studio-code/S-337; words/ is the closed file; words2 holds the 185; Storm Gantry words play on the live site)
 Prewritten code: yes (studio-code/S-337)
 Goes with: Test 150 and Test 151, problem 1 (rank 2). Run first. Sync now.
 
@@ -73,7 +73,7 @@ audio.ts and check-audio.mjs equal studio-code/S-337 applied to 2b5d32c; words/s
 
 ## S-329: Storm Gantry clips: tap choices
 
-Status: ready (rewritten Dec 21 for words2; run after S-337 is synced)
+Status: ready (rewritten Dec 21 for words2; S-337 is synced, run it now)
 Prewritten code: no (audio only)
 Goes with: W6-L4 stage 3. Run after S-337. Sync now.
 
