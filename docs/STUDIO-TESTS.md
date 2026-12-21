@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 153: S-329 passes; the listening page is rebuilt for Storm Gantry (Studio 576c04b, December 21)
+
+Mr. Scott ran S-329 and synced. Nothing else ran.
+
+- **Sound files:** words2 grew from 185 to 336 clips (1,764,717 to 3,484,461 bytes, 435.5 seconds): all 151 choices, after the 185, nothing else. The 185 did not move. AI Studio rewrote the file's header (its frame count, from byte 68); every other byte of the old file is the same and the 185 clips decode identically, sample for sample. words/ and src/ unchanged; words/sprite.mp3 is still the closed file.
+- **check:audio:** both packs listed, words closed; each of the 151 shows only "extra key" (before the merge); the older 211 lines are the same.
+- **Tests:** `s337.test.mts` 11 of 11; `s327.test.mts` CLIPS=1 7 of 7; lint and build pass. On the live site: `s337/s337_play.py` 20 of 20 at 1366 x 768 and 19 of 19 at 1093 x 614 (the tap choices now play recorded clips from words2, no robot voice); `w6l4/s327_words_play.py` 11 of 11 at both sizes.
+- **Stage 4:** the choice draft is merged into docs/word-ipa.json (4,248). The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) is rebuilt: it reads both sound files, Storm Gantry and a Storm Gantry word parts section (109 parts) are added, and Changed only shows exactly the 336 Storm Gantry clips (185 words, runes and parts, 151 choices). Checked at both sizes: 4,268 sounds load, every word on the page has a clip, no console errors. The learning card page needs no rebuild (no new rule lines).
+- **Not tested:** the clips by ear, a Chromebook.
+
+**Problems:**
+1. Rank 3 (sure, expected): the 9 card words play the robot voice until S-333.
+2. No rank 1 or 2 open.
+
+**By hand (Mr. Scott):** the listening page, Changed only (336), Copy my list.
+
+---
+
 ## Test 152: S-337 passes; Storm Gantry words play from words2 (Studio 1538da6, December 21)
 
 Mr. Scott ran S-337 and synced. Nothing else ran.

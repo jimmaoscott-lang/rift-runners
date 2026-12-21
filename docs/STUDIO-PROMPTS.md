@@ -73,7 +73,7 @@ audio.ts and check-audio.mjs equal studio-code/S-337 applied to 2b5d32c; words/s
 
 ## S-329: Storm Gantry clips: tap choices
 
-Status: ready (rewritten Dec 21 for words2; S-337 is synced, run it now)
+Status: built, checked (Test 153, Studio 576c04b: 151 choices in words2, nothing moved; live site 20 of 20)
 Prewritten code: no (audio only)
 Goes with: W6-L4 stage 3. Run after S-337. Sync now.
 
@@ -108,7 +108,7 @@ words2 holds all 151 choices after the 185, no clip before them moved, words/ un
 
 ## S-333: Nine new clips for the Storm Gantry cards
 
-Status: ready (rewritten Dec 21 for words2; run after S-329 is synced)
+Status: ready (S-329 is synced, run it now)
 Prewritten code: no (audio only)
 Goes with: W6-L4 stage 5. Run after S-329. Sync now.
 

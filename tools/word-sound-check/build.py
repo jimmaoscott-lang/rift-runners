@@ -9,7 +9,7 @@ Set RECHECK_LEVELS=w4-l1,... to take those levels' words out of BASELINE too, so
 EXTRA_WORDS_JSON (optional, Dec 10): {"title": "...", "words": [...]} for words that are in no level list
 (battle order and Rift Seal words; make it with tools/studio-tests/keepwords.mts). They get their own section at the top.
 An extra file may carry "tags" (Dec 20), e.g. ["word parts"] for a section of syl: part clips.
-Set CHANGED_SINCE=OLD_MANIFEST.json (Dec 20) to show every clip whose start or length moved since that build.
+Set CHANGED_SINCE=OLD_MANIFEST.json (Dec 20; since S-337 give a merged file whose words2 clips carry the third item 2, as man does) to show every clip whose start or length moved since that build.
 Set NEW_AS_CHANGED=1 to keep the page's old BASELINE as it is (new clips stay out of it), so brand-new clips
 and earlier re-cuts not yet checked show under "Changed only" (use it right after a prompt that records new words).
 STUDIO_WORDS_JSON is the dump made by tools/studio-tests/dump_words.ts.
@@ -27,6 +27,10 @@ root = os.path.normpath(os.path.join(here, "..", ".."))
 dump = json.load(open(sys.argv[1], encoding="utf-8"))
 studio = sys.argv[2]
 man = json.load(open(os.path.join(studio, "public/assets/audio/words/manifest.json"), encoding="utf-8"))["en"]
+# Dec 21 (S-337): Storm Gantry and later clips are in a second sound file, words2. A words2 clip carries a third item, 2.
+_w2 = os.path.join(studio, "public/assets/audio/words2/manifest.json")
+if os.path.exists(_w2):
+    man.update({k: [v[0], v[1], 2] for k, v in json.load(open(_w2, encoding="utf-8"))["en"].items()})
 
 levels = []
 for lid in dump["order"]:

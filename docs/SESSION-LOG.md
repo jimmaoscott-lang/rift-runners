@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026 (later still): S-329 tested; listening page rebuilt (Opus)
+
+Studio 576c04b. Test 153. 151 choices in words2 after the 185, none moved (only the file header's frame count changed; the 185 decode identically). check:audio, s337.test.mts 11 of 11, s327.test.mts CLIPS=1 7 of 7; live site s337_play.py 20 of 20 and 19 of 19, s327_words_play.py 11 of 11. Choice draft merged (docs/word-ipa.json 4,248). tools/word-sound-check/build.py reads words2; listening page rebuilt with CHANGED_SINCE the 2465d63 manifest (the last listening build), its 11 extra sections kept and a Storm Gantry word parts section added: 336 under Changed only. Needs /home/claude/jimmaoscott-lang/rift-runners-studio linked to the clone for dump_words.ts. Next: S-333, S-334; Mr. Scott listens.
+
+---
+
 ## Dec 21, 2026 (later): S-337 tested, passes (Opus)
 
 Studio 1538da6. Test 152. Code equals studio-code/S-337; words/sprite.mp3 is the closed file by SHA-256; words2 holds exactly the 185 Storm Gantry clips (1,764,717 bytes) and reached the live site; check:audio flags none of them. s337.test.mts 11 of 11; on the live site s337_play.py 19 of 20 and 18 of 19, the misses being the made-up tap choices (S-329). This session moved to the saved rift-runners environment to reach the live site. Next: S-329, S-333, S-334.
