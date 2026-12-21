@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 156: his full listening check; 13 clips to S-355, kagdeb swapped in S-356; the listening page now shows every clip (Studio 18fda22, December 21)
+
+Mr. Scott checked every clip on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) in his jimmaoscott browser (from now on all listening checks happen in that browser). Wrong: rairm, plastic, sangstorm, ansect, ampact, chelter, collact, jondig, kagdeb, prottect, soalid, cruntifesp, skyscroper, alkitude, anergy. He was running S-354 at the time.
+
+- **Where they are:** cruntifesp and anergy are already swapped (S-354, S-356). skyscroper and alkitude (Storm Gantry) are in words2. The other 11 are in the closed words file: rairm (Charger Ridge, beside the rune reerm), plastic, sangstorm, ansect, ampact, chelter, collact, jondig, kagdeb (Skyport Docks), prottect and soalid (Hangar Nine). Nine are choices one sound from a real word, so the voice likely read the real word (the S-325 and S-353 problem).
+- **kagdeb (reading call):** after g, the t of kagteb and the d of kagdeb blur, so the two cannot be heard apart. Re-recording will not fix that, so S-356 makes the choice kagleb (a consonant change). A scan of every level found 18 other voicing-only choices after a consonant (sink and sing, mind and mint, tumble and tumple and others); his ear passed all of them, so they stay. Future choices avoid a voicing swap at a split after a consonant (DESIGN.md section 30).
+- **S-355** re-records the other 12 from hint spellings into words2 and takes the 10 closed-file keys out of the words manifest (the S-337 rule: the closed sound file never changes). **S-356** (was S-355) now has 3 edits; re-tested on a scratch copy of 18fda22: lint and build pass, w6l4_play.py 31 of 31 and w6l1_play.py 29 of 29 at both sizes. docs/word-ipa.json gains kagleb.
+- **"304 not checked" he could not find (fixed):** the page counted every clip in the sound files, but only showed clips that sit on a level's word card. 319 clips had no section: 131 words from scout cards, orders and intel cards (archer, tower, through, your...) and 188 word parts from older levels (syl: clips). The page now ends with two sections, "Other words (cards, orders and intel)" and "Other word parts", so every counted clip can be checked and the count can reach 0. "can't" also could not be marked (the apostrophe broke its buttons); fixed. Checked headless at both sizes: every clip in both sound files has a button, marking "can't" works, no console errors.
+- **Not tested:** audio by ear.
+
+**Problems:**
+1. Rank 2 (sure, his ear): 12 clips sound wrong, kagdeb cannot be heard apart from kagteb. Fix: [S-355 and S-356](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+---
+
 ## Test 155: S-353 is in; two made-up words the voice cannot say are swapped (S-354, S-355); stage 8 set up (Studio 18fda22, December 21)
 
 Mr. Scott ran S-353 and synced (18fda22). His listening: cruntifesp still says "tee", and anergy was not redone. He also pasted his second browser's list (embty, volcano, cruntifesp, volpano, anergy, prasident, hosfital, vaolin), noting most are fixed.

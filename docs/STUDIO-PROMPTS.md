@@ -4,12 +4,13 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-## Storm Gantry: swap two made-up words (stage 7, Dec 21, Test 155)
+## Storm Gantry: swap three made-up words, 13 clips from the full listening check (stage 7, Dec 21, Tests 155 and 156)
 
 Run in this order, one at a time:
 1. **S-354** (four new clips and one BUILD.md decision). Sync now.
-2. **S-355** (two word rows change; prewritten). Sync now.
-3. About 5 minutes later, open the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only, Copy my list, and tell Claude.
+2. **S-355** (13 clips from the full listening check). Sync now.
+3. **S-356** (three word rows change; prewritten). Sync now.
+4. About 5 minutes later, open the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only, Copy my list, and tell Claude.
 
 ---
 
@@ -19,7 +20,7 @@ Status: ready
 Prewritten code: no (audio and one BUILD.md line)
 Goes with: Mr. Scott's listening after S-353, Dec 21 (cruntifesp still says "tee"; anergy was not redone). W6-L4 stage 7. Sync now.
 
-Why: the voice could not say two made-up words. Claude replaces them (S-355): the rune crundofesp takes the place of cruntifesp, and the choice onergy takes the place of anergy. This prompt records their four clips first, so the game never has a word without a clip. It also writes Mr. Scott's Dec 21 decision on clip voices into BUILD.md.
+Why: the voice could not say two made-up words. Claude replaces them (S-356): the rune crundofesp takes the place of cruntifesp, and the choice onergy takes the place of anergy. This prompt records their four clips first, so the game never has a word without a clip. It also writes Mr. Scott's Dec 21 decision on clip voices into BUILD.md.
 
 PASTE INTO AI STUDIO:
 
@@ -62,40 +63,96 @@ words2 manifest gains exactly the 4 keys, no other clip moved, words/ unchanged;
 
 ---
 
-## S-355: Storm Gantry swaps two made-up words
+## S-355: Re-record 12 clips from Mr. Scott's full listening check, and record kagleb
 
 Status: ready
-Prewritten code: yes, [studio-code/S-355](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-355) (tested on a scratch copy of 18fda22)
-Goes with: S-354 (clips first). W6-L4 stage 7. Sync now.
+Prewritten code: no (audio only)
+Goes with: Mr. Scott's listening list, Dec 21 (his check of every clip, in the jimmaoscott browser). Sync now.
 
-Why: the voice kept saying "tee" in cruntifesp and read anergy as energy. Reading call (Claude): the rune becomes crundofesp (crun | do | fesp), whose open part o says its name in every voice; the energy choice becomes onergy, which still changes the strong first part.
+Why: Mr. Scott marked these Wrong. Most are tap choices one sound away from a real word (ansect, ampact, chelter, collact, prottect, soalid, skyscroper, alkitude, sangstorm), so the voice likely read the real word, as in S-325 and S-353. The voice reads a hint spelling only, and the model checks each take. Ten of them are in the closed words file: their new takes go to words2, and their entries leave the words manifest (BUILD.md, S-337). kagleb is new: S-356 makes it kagteb's choice in place of kagdeb.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-355: swap two Storm Gantry word rows. Prewritten: copy studio-code/S-355/edits.txt from jimmaoscott-lang/rift-runners exactly. Do only this task.
+Task S-355: re-record 12 word clips and record 1 new clip, all into words2. Audio only: change no code. Do only this task.
 
-File to change: src/data/level1.ts (two rows in W6_L4_REAL_WORDS and W6_L4_RUNES), docs/SESSION-LOG.md.
-Leave alone: every other row, every other level, all audio, src/lib/, src/game/, the Lab, save data.
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/words/manifest.json (remove 10 entries only), docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, the "es" Spanish audio, UI sounds and rule clips. Never change public/assets/audio/words/sprite.mp3: it is closed (S-337).
 
-Apply the 2 edits in studio-code/S-355/edits.txt in order. Each FIND text appears exactly once in src/data/level1.ts; replace it with the REPLACE text exactly. If a FIND text is not found exactly once, stop and tell Mr. Scott.
+Give the voice ONLY the text in the "Say this" column, exactly as written, never the key spelling. Capital letters mark the loud part. Save each clip under the key name in the first column, exactly as it is.
+
+Voice Leda, American English, one word, normal speed, no pause in the middle. All 13 use Leda: each sits on a card beside a Leda clip (BUILD.md, word clip voices).
+
+| Key name | Now in | Say this | Must sound like | Must NOT sound like |
+| rairm | words | RARE-m | RARE (as in "rare") + m, one beat | reerm, rarm |
+| plastic | words | plastic | PLASS + tick | plostic |
+| sangstorm | words | SANG-storm | SANG (as in "sang a song") + storm | sandstorm |
+| ansect | words | AN-sekt | AN (as in "and") + sekt | insect |
+| ampact | words | AM-pakt | AM (as in "ham") + pakt | impact |
+| chelter | words | CHELL-ter | CH (as in "chair") + ELL + ter | shelter |
+| collact | words | kuh-LAKT | kuh + LAKT (rhymes with "act") | collect |
+| jondig | words | JAHN-dig | JAHN (as in "John") + dig | jundig |
+| prottect | words | PRAHT-ekt | PRAHT (rhymes with "hot") + ekt | protect |
+| soalid | words | SOLE-id | SOLE (as in "shoe sole") + id | solid |
+| skyscroper | words2 | SKY-skroh-per | SKY + skroh (as in "grow") + per | skyscraper |
+| alkitude | words2 | AL-kih-tood | AL + kih + tood (as in "food") | altitude |
+| kagleb | new | KAG-leb | KAG (as in "bag") + leb (as in "web") | kagteb, kagdeb |
+
+Check each take before packing: have the model write down what it hears. Reject any take it writes as a word in the "Must NOT sound like" column, and record it again. In your reply, list each key with what the model heard.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append the 13 new takes to the end of public/assets/audio/words2/sprite.mp3. For skyscroper and alkitude, point their words2 entries at the new takes. For the 10 keys marked "words", add words2 entries and delete their entries from public/assets/audio/words/manifest.json (a key may be in only one manifest). Add kagleb to words2. Do not move any other clip. Old takes stay in the files, unused.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3922 "en" clips" and "words2/sprite.mp3: 360 "en" clips". None of the 13 keys may appear on a FAIL line, and no line may say a key is in both manifests.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-355: re-recorded rairm, plastic, sangstorm, ansect, ampact, chelter, collact, jondig, prottect, soalid, skyscroper and alkitude in words2 (10 moved out of the words manifest) and recorded kagleb (Mr. Scott's full listening check)" with the check:audio summary and what the model heard for each.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 360 clips and words/ closed.
+2. AI Studio's reply lists all 13 keys, none heard as a "Must NOT" word.
+3. Sync now. Then run S-356.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 10 moved keys and kagleb, and skyscroper and alkitude point at new takes; the words manifest lost exactly those 10; words/sprite.mp3 unchanged; check:audio; clipsim.py on the 12 re-takes against their real words.
+
+---
+
+## S-356: Swap three made-up tap words the voice could not say
+
+Status: ready
+Prewritten code: yes, [studio-code/S-356](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-356) (tested on a scratch copy of 18fda22)
+Goes with: S-354 and S-355 (clips first). W6-L4 stage 7. Sync now.
+
+Why: the voice kept saying "tee" in cruntifesp and read anergy as energy; in Skyport Docks, kagdeb could not be heard apart from kagteb (t and d blur after g). Reading call (Claude): the rune becomes crundofesp (crun | do | fesp), whose open part o says its name in every voice; the energy choice becomes onergy, which still changes the strong first part; kagteb's choice kagdeb becomes kagleb.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-356: swap three word rows (two in Storm Gantry, one in Skyport Docks). Prewritten: copy studio-code/S-356/edits.txt from jimmaoscott-lang/rift-runners exactly. Do only this task.
+
+File to change: src/data/level1.ts (one row each in W6_L4_REAL_WORDS, W6_L4_RUNES and W6_L1_RUNES), docs/SESSION-LOG.md.
+Leave alone: every other row, all audio, src/lib/, src/game/, the Lab, save data.
+
+Apply the 3 edits in studio-code/S-356/edits.txt in order. Each FIND text appears exactly once in src/data/level1.ts; replace it with the REPLACE text exactly. If a FIND text is not found exactly once, stop and tell Mr. Scott.
 
 After the edits:
 - energy's choices are onergy and enerby.
 - The rune crundofesp (tiles crun, do, fesp) has choices crandofesp and crunlofesp, and azureRef crundofesp.
-- cruntifesp and anergy appear nowhere in src/.
+- kagteb's choices are kogteb and kagleb.
+- cruntifesp, anergy and kagdeb appear nowhere in src/.
 
 Must keep working: every Storm Gantry word, rune, tile and tap choice plays its clip; speech checking; Spanish supports; save data; every other level unchanged.
 
-Run npm run check:audio (no FAIL line may name onergy, crundofesp, crandofesp or crunlofesp), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-355: Storm Gantry rune crundofesp replaces cruntifesp and choice onergy replaces anergy (studio-code/S-355)".
+Run npm run check:audio (no FAIL line may name onergy, crundofesp, crandofesp, crunlofesp or kagleb), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-356: rune crundofesp replaces cruntifesp, choice onergy replaces anergy (Storm Gantry), choice kagleb replaces kagdeb (Skyport Docks) (studio-code/S-356)".
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Sync now. About 5 minutes later, open the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only: crundofesp, crandofesp, crunlofesp and onergy show. Mark any that sound wrong, Copy my list, and tell Claude.
+2. Sync now. About 5 minutes later, open the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only: crundofesp, crandofesp, crunlofesp, onergy, kagleb and the 12 re-takes from S-355 show. Mark any that sound wrong, Copy my list, and tell Claude.
 
 CLAUDE TESTS AFTER:
-level1.ts equals the scratch copy (only the two rows); s327.test.mts CLIPS=1; clipgap.mts; w6l4_play.py, s327_words_play.py and s333_play.py at both sizes; rebuild the listening page.
+level1.ts equals the scratch copy (only the three rows); s327.test.mts CLIPS=1; clipgap.mts; w6l1_play.py, w6l4_play.py, s327_words_play.py and s333_play.py at both sizes; rebuild the listening page.
 
 ---
 
@@ -107,7 +164,7 @@ One prompt: S-353, then Sync now. Then open the [listening page](https://jimmaos
 
 ## S-353: Seven Storm Gantry clips sound wrong
 
-Status: built and tested (Studio 18fda22, Dec 21; five pass by ear, anergy was skipped and cruntifesp still says "tee": both words are swapped in S-354 and S-355)
+Status: built and tested (Studio 18fda22, Dec 21; five pass by ear, anergy was skipped and cruntifesp still says "tee": both words are swapped in S-354 and S-356)
 Prewritten code: no (audio only)
 Goes with: Mr. Scott's stage 4 listening list, Dec 21 (volcano, volpano, cruntifesp, anergy, prasident, hosfital, vaolin). W6-L4 stage 7. Sync now.
 

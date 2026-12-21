@@ -73,7 +73,7 @@ function play(w){
 }
 async function playRow(words){const my=++seq;for(const w of words){if(my!==seq)return;await play(w);await new Promise(r=>setTimeout(r,350));}}
 function mark(w,v){if(st(w)===v)delete marks[w];else marks[w]={s:v,fp:fp[w]};save();render();}
-function clip(w,cls){const miss=man[w]?'':' (no sound file)';const m=st(w);return '<div class="clip '+cls+(changed(w)?' changed':'')+(m==='bad'?' bad':m==='ok'?' good':'')+'" data-w="'+w+'"><button class="play" onclick="play(\''+w+'\')">&#9654;</button><span>'+w+miss+'</span><button class="ok" onclick="mark(\''+w+'\',\'ok\')">OK</button><button class="flag" onclick="mark(\''+w+'\',\'bad\')">Wrong</button></div>';}
+function clip(w,cls){const miss=man[w]?'':' (no sound file)';const q=w.replace(/'/g,"\\'");const m=st(w);return '<div class="clip '+cls+(changed(w)?' changed':'')+(m==='bad'?' bad':m==='ok'?' good':'')+'" data-w="'+w+'"><button class="play" onclick="play(\''+q+'\')">&#9654;</button><span>'+w+miss+'</span><button class="ok" onclick="mark(\''+q+'\',\'ok\')">OK</button><button class="flag" onclick="mark(\''+q+'\',\'bad\')">Wrong</button></div>';}
 function render(){
   const co=document.getElementById('chgOnly').checked,ro=document.getElementById('runesOnly').checked,hd=document.getElementById('hideDone').checked;let h='';
   for(const [lid,pats,rows,name] of LEVELS){
@@ -87,6 +87,11 @@ function render(){
   }
   const snd=Object.keys(man).filter(k=>k.startsWith('snd:')&&(!co||changed(k))).sort();
   if(!ro&&snd.length){h+='<h2>Sound tiles</h2><div class="row">'+snd.map(k=>clip(k,'choice')).join('')+'</div>';}
+  // Dec 21 (Test 156): every clip that is in no section above (card and intel words, word parts of older levels), so the count of clips not checked can reach 0.
+  if(!ro){const inRows=new Set();for(const [,,rows] of LEVELS)for(const [w,opts] of rows){inRows.add(w);opts.forEach(o=>inRows.add(o));}
+    const other=Object.keys(man).filter(k=>!k.startsWith('snd:')&&!inRows.has(k)&&(!co||changed(k))&&!(hd&&st(k)==='ok')).sort();
+    const grp=[['Other words (cards, orders and intel)',other.filter(k=>!k.includes(':'))],['Other word parts',other.filter(k=>k.includes(':'))]];
+    for(const [t,ks] of grp){if(!ks.length)continue;h+='<h2>'+t+' &middot; '+ks.length+'</h2>';for(let i=0;i<ks.length;i+=8)h+='<div class="row">'+ks.slice(i,i+8).map(k=>clip(k,'choice')).join('')+'</div>';}}
   document.getElementById('list').innerHTML=h;
   const keys=Object.keys(man),ok=keys.filter(k=>st(k)==='ok').length,bd=keys.filter(k=>st(k)==='bad').length;
   document.getElementById('count').textContent=bd+' wrong';document.getElementById('chg').textContent=keys.filter(changed).length+' changed';document.getElementById('left').textContent=ok+' of '+keys.length+' OK, '+(keys.length-ok-bd)+' not checked';

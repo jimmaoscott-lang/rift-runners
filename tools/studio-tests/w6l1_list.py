@@ -84,7 +84,7 @@ WORDS = {
 RUNES = {
  'hupjen': ['hipjen', 'hupken'], 'vumfom': ['vimfom', 'vumtom'], 'rinfup': ['ranfup', 'rindup'],
  'jundig': ['jondig', 'junbig'], 'bibvig': ['babvig', 'bibdig'], 'natfop': ['notfop', 'natpop'],
- 'kagteb': ['kogteb', 'kagdeb'], 'rigmin': ['ragmin', 'rigpin'], 'dopshob': ['dapshob', 'dopchob'],
+ 'kagteb': ['kogteb', 'kagleb'], 'rigmin': ['ragmin', 'rigpin'], 'dopshob': ['dapshob', 'dopchob'],
  'leddond': ['laddond', 'legdond'], 'chetchen': ['chatchen', 'chetjen'], 'fitsheg': ['fatsheg', 'fitseg'],
 }
 # How each VC/CV and rune syllable clip is said (IPA for the recording, read alone with the sounds it spells).

@@ -1,0 +1,19 @@
+S-356 edits. Apply in order. Each FIND text appears exactly once in its file. Replace it with the REPLACE text exactly, keeping every space.
+
+===== EDIT 1 of 3: src/data/level1.ts =====
+----- FIND -----
+options: ['anergy', 'enerby']
+----- REPLACE -----
+options: ['onergy', 'enerby']
+
+===== EDIT 2 of 3: src/data/level1.ts =====
+----- FIND -----
+  { w: 'cruntifesp', kind: 'rune', pattern: 'multi3', tiles: ['crun', 'ti', 'fesp'], targetTileIdx: 1, options: ['crantifesp', 'crunlifesp'], azureRef: 'cruntifesp', noSpeak: true },
+----- REPLACE -----
+  { w: 'crundofesp', kind: 'rune', pattern: 'multi3', tiles: ['crun', 'do', 'fesp'], targetTileIdx: 1, options: ['crandofesp', 'crunlofesp'], azureRef: 'crundofesp', noSpeak: true },
+
+===== EDIT 3 of 3: src/data/level1.ts =====
+----- FIND -----
+  { w: 'kagteb', kind: 'rune', pattern: 'vccv', tiles: ['kag', 'teb'], targetTileIdx: 1, options: ['kogteb', 'kagdeb'], azureRef: 'kagteb', noSpeak: true },
+----- REPLACE -----
+  { w: 'kagteb', kind: 'rune', pattern: 'vccv', tiles: ['kag', 'teb'], targetTileIdx: 1, options: ['kogteb', 'kagleb'], azureRef: 'kagteb', noSpeak: true },

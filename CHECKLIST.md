@@ -541,8 +541,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W6-L4 stage 6 (Claude, Dec 21, Test 154): World batch tested; w6l4_play.py 31 of 31 at both sizes; Lab on the real build equals stage 2; S-334 drawing only
   - [x] Mr. Scott: S-353 (Studio 18fda22), Sync now; listened (Dec 21): five fixed, cruntifesp still says "tee", anergy was skipped. His second browser's list was the old list (all accounted for)
   - [x] Claude (Opus, Dec 21, Test 155): S-353 checked (6 clips moved, anergy left, words/ unchanged); the rune crundofesp replaces cruntifesp and the choice onergy replaces anergy (DESIGN.md section 30); S-354 (4 clips, BUILD.md voices decision) and S-355 (prewritten, studio-code/S-355) written; docs/word-ipa.json gains the 4 keys and the 12 Hangar Nine card words S-309 left out
-  - [ ] Mr. Scott: S-354, Sync now; S-355, Sync now; then the listening page, Changed only (the 4 new clips), Copy my list
-  - [ ] Claude (Sonnet): check S-354 and S-355; rebuild the listening page; then his list
+  - [x] Mr. Scott: checked every clip in the jimmaoscott browser (Dec 21; all listening checks happen there from now on). 15 wrong (Test 156)
+  - [x] Claude (Opus, Dec 21, Test 156): S-355 (12 re-takes into words2, 10 out of the closed manifest, kagleb) written; S-356 (was S-355) gains kagteb's choice kagleb; the listening page shows every clip (Other words, Other word parts) and "can't" can be marked
+  - [ ] Mr. Scott: S-354, Sync now; S-355, Sync now; S-356, Sync now; then the listening page, Changed only, Copy my list; also check the two new "Other" sections at the bottom
+  - [ ] Claude (Sonnet): check S-354 to S-356; rebuild the listening page; then his list
   - [ ] W6-L4 stage 8 (set up Dec 21; starts when the list is clean): Mr. Scott plays Storm Gantry on Normal, then Expert, reading 10 words on the mic; reports only problems
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list

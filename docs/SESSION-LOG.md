@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026 (late night): his full listening check; S-355 written, swap moved to S-356; listening page shows every clip (Opus)
+
+Studio 18fda22. Test 156. His list (jimmaoscott browser, where all listening happens from now on): 15 wrong. S-355 re-records 12 into words2 (10 leave the closed words manifest) and records kagleb; S-356 (was S-355) adds kagteb's choice kagleb (w6l1_list.py); re-tested on a scratch copy: lint, build, w6l4_play 31/31 and w6l1_play 29/29 both sizes. word-sound-check.html: an Other words and Other word parts section (319 clips that had no section, the "304 not checked") and apostrophe-safe buttons; checked headless at both sizes. Next: S-354 to S-356, then his list, then stage 8.
+
+---
+
 ## Dec 21, 2026 (night): S-353 checked; crundofesp and onergy swap in; S-354 and S-355 written; stage 8 set up (Opus)
 
 Studio 18fda22. Test 155. S-353 moved 6 entries (anergy skipped), words/ unchanged. His second browser's list is the pre-S-353 list, all accounted for. Reading call: rune crundofesp replaces cruntifesp, choice onergy replaces anergy (word-plan.json, w6l4_list.py, DESIGN.md section 30). docs/word-ipa.json 4,273: the 4 new keys and 12 S-309 card words. S-355 prewritten and tested on a scratch copy of 18fda22 (lint, build, s327.test.mts word checks, choice_check 0 flags, w6l4_play.py 31/31 both sizes). S-354 records the 4 clips and adds the Dec 21 clip voices decision to BUILD.md. Next: Mr. Scott runs S-354 and S-355, listens; then stage 8.
