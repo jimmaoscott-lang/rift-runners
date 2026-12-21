@@ -1058,6 +1058,10 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Stage 1b (Dec 20):** Mr. Scott said yes to the shared cross beam, the 2 second jam and the name **Hornet Drone** for the creature (cards still say "the hornet"). Health is unchanged on the traced map.
 - **Stage 2 (Dec 20):** fuel, cruel, duel and poem stay speakable: a one-beat reading passes, "few" for fuel still misses. Soft clips play only for a vowel alone in the middle of a long word and for the "ee" i; every other part plays as spelled, and the student flexes (the ri in hurricane, the ti in altitude). telescope and thunderstorm replace asteroid and disaster (the part "as" said alone is caught by the classroom-safe sound check); the rune druen replaces bruen. 52 cognates. Every long word's target is its second part.
 
+## Word clip voices (Dec 21, 2026)
+
+Word clip voices (Mr. Scott, Dec 21; S-353): a word clip may use a voice other than Leda if it sounds good and is easy to understand. Claude's rule for reading: on one word card, the word and its tap choices use the same voice, so a student cannot pick the answer by the voice. A re-take of one choice therefore uses the voice of the word beside it (Leda for every clip recorded so far).
+
 ## Cutscenes (Claude, Dec 13, with Mr. Scott's instructions)
 
 - **Shape.** Every level has an opening (two beats; W1-L1 three), a victory (two beats) and a defeat (one beat). One speaker, the Rift Warden (Leda). Each beat is one voice line of about 25 to 50 words with two captions that follow the voice, and one Spanish line per caption. The words are 3rd to 4th grade level, plain, and written for a teenage recruit (no baby talk, no reading-deficit wording).
