@@ -823,7 +823,7 @@ Task S-334: Storm Gantry looks. Do only this task. S-332 must already be built.
 
 All drawing is in src/game/CanvasBattleEngine.ts.
 1. Missile Silo. It stands on its banked picture (src/assets/images/sprite_missile_silo_1797795611966.jpg, white background removed the same way as other towers). When it fires, its hatch opens for a moment and the missile rises before it arcs over. The missile is longer and paler than a Rocket Launcher's rocket, with a thin smoke trail. Cluster Missiles: the blast shows three small bursts close together. Bunker Missiles: a dark red nose and one heavy, deep orange blast.
-2. Airship. It flies on its banked picture (sprite_airship_1797795752833.jpg), slow, with a gentle bob. When it is shot down, it tips and breaks apart over about 0.4 seconds before the three Jet Troopers drop out. No flash.
+2. Airship. It flies on its banked picture (sprite_airship_1797795752833.jpg), slow, with a gentle bob. Draw it 60% bigger than now (Mr. Scott, Dec 21): in drawCreatureSprite, the drawH list has no Airship line, so it uses the default 58; add an Airship line with 93 (58 x 1.6), next to the Storm Mech's 94. This is size on screen only: it changes no aim, hit, health or Lab number. Keep its health bar and the shot-down breakup the same distance above and around the bigger picture. When it is shot down, it tips and breaks apart over about 0.4 seconds before the three Jet Troopers drop out. No flash.
 3. Hornet Drone. It flies on its banked picture (sprite_gun_drone_1797795899870.jpg), with small fast wings. When it jams a tower, draw a thin yellow line from the drone to the tower that fades in about 0.3 seconds.
 4. A jammed tower. Claude's code dims it and shows a small yellow badge with the word "Jam" above it while the jam lasts. You may restyle both, but the word "Jam" must stay readable (Lexend, dark text on a light badge), so color is never the only signal.
 No flashing: nothing may blink or flash the screen. Follow the calm motion setting (this.isCalmMotion()): no smoke trails, no bob and no wing motion in calm motion. Keep it light enough for a school Chromebook.
@@ -836,7 +836,7 @@ Done when (Mr. Scott checks):
 1. Lint and build pass.
 2. Play Storm Gantry on Normal and build a Missile Silo far from the road: its missile rises and arcs across the map, and the blast is easy to see. Nothing flashes.
 3. Put an Archer Tower right beside the road in Wave 1: when the Hornet Drone reaches it, the tower dims and shows "Jam" for about 2 seconds, then fires again.
-4. Shoot down an Airship: it breaks apart and three jets drop out.
+4. The Airship is clearly bigger than the Jet Troopers, about the size of a Storm Mech. Shoot one down: it breaks apart and three jets drop out.
 5. Sync now. Then tell Claude.
 
 CLAUDE TESTS AFTER:
