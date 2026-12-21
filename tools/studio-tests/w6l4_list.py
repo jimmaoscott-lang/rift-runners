@@ -1,7 +1,8 @@
 """W6-L4 Storm Gantry word list (Claude, Dec 20, stage 2, prompt S-327). Locks multi3 (long words of three or four
 parts) and v_v (two vowels that split). Pool from docs/word-plan.json (level w6-l4): 64 real words, 12 runes (all
 tap only). telescope replaces asteroid and thunderstorm replaces disaster at stage 2 (the part "as" said alone is caught by
-the classroom-safe check). Tiles: the plan's parts, with the first split mark before tile 1 (targetTileIdx 1) and one before every
+the classroom-safe check). Dec 21 (S-355): the rune crundofesp replaces cruntifesp and the choice onergy
+replaces anergy (the voice could not say either). Tiles: the plan's parts, with the first split mark before tile 1 (targetTileIdx 1) and one before every
 later part (S-326). Tap choices are sound buttons (the spelling is only the clip's key). docs/DESIGN.md section 30:
   long word: near = a vowel changed in one part (the strong part where it can be), far = a consonant changed at a
     split (fantastic -> fantostic, fanpastic);
@@ -52,7 +53,7 @@ WORDS = {
  'animal': (['onimal', 'anigal'], 'animal', 'A living thing that can move, like a dog or a bird.', 'ˈænɪməl'),
  'enemy': (['anemy', 'enely'], 'enemigo', 'Someone who fights against you.', 'ˈɛnəmi'),
  'family': (['fomily', 'fasily'], 'familia', 'The people you are related to.', 'ˈfæmɪli'),
- 'energy': (['anergy', 'enerby'], 'energía', 'The power to move or to work.', 'ˈɛnɚdʒi'),
+ 'energy': (['onergy', 'enerby'], 'energía', 'The power to move or to work.', 'ˈɛnɚdʒi'),
  'president': (['prasident', 'presibent'], 'presidente', 'The leader of a country or a club.', 'ˈpɹɛzɪdənt'),
  'document': (['dacument', 'dopument'], 'documento', 'A paper or a file with facts on it.', 'ˈdɑkjəmənt'),
  'benefit': (['venefit', 'bonefit'], 'beneficio', 'Something good you get.', 'ˈbɛnəfɪt'),
@@ -106,7 +107,7 @@ CHOICE_IPA = {
  'volcono': 'vɑlˈkoʊnoʊ', 'volpano': 'vɑlˈpeɪnoʊ', 'tornodo': 'tɔɹˈnoʊdoʊ', 'tormado': 'tɔɹˈmeɪdoʊ',
  'skyscroper': 'ˈskaɪskɹoʊpɚ', 'skyscrater': 'ˈskaɪskɹeɪtɚ', 'overlood': 'ˈoʊvɚlud', 'overnoad': 'ˈoʊvɚnoʊd',
  'overhid': 'ˌoʊvɚˈhɪd', 'overfead': 'ˌoʊvɚˈfɛd', 'onimal': 'ˈɑnɪməl', 'anigal': 'ˈænɪɡəl',
- 'anemy': 'ˈænəmi', 'enely': 'ˈɛnəli', 'fomily': 'ˈfɑmɪli', 'fasily': 'ˈfæsɪli', 'anergy': 'ˈænɚdʒi',
+ 'anemy': 'ˈænəmi', 'enely': 'ˈɛnəli', 'fomily': 'ˈfɑmɪli', 'fasily': 'ˈfæsɪli', 'onergy': 'ˈɑnɚdʒi',
  'enerby': 'ˈɛnɚbi', 'prasident': 'ˈpɹæzɪdənt', 'presibent': 'ˈpɹɛzɪbənt', 'dacument': 'ˈdækjəmənt',
  'dopument': 'ˈdɑpjəmənt', 'venefit': 'ˈvɛnəfɪt', 'bonefit': 'ˈbɑnəfɪt', 'copital': 'ˈkɑpɪtəl',
  'casital': 'ˈkæsɪtəl', 'haspital': 'ˈhæspɪtəl', 'hosfital': 'ˈhɑsfɪtəl', 'generote': 'ˈdʒɛnəɹoʊt',
@@ -128,7 +129,7 @@ CHOICE_IPA = {
 RUNES = {
  'blinfatep': (['blanfatep', 'blinpatep'], 'ˈblɪnfeɪtɛp'), 'mostivun': (['mastivun', 'mospivun'], 'ˈmɑstaɪvʌn'),
  'fradmulesh': (['fredmulesh', 'fradnulesh'], 'ˈfɹædmjulɛʃ'), 'zinkodeb': (['zankodeb', 'zintodeb'], 'ˈzɪnkoʊdɛb'),
- 'trelbazom': (['trolbazom', 'trelfazom'], 'ˈtɹɛlbeɪzɑm'), 'cruntifesp': (['crantifesp', 'crunlifesp'], 'ˈkɹʌntaɪfɛsp'),
+ 'trelbazom': (['trolbazom', 'trelfazom'], 'ˈtɹɛlbeɪzɑm'), 'crundofesp': (['crandofesp', 'crunlofesp'], 'ˈkɹʌndoʊfɛsp'),
  'skentivap': (['skantivap', 'skenlivap'], 'ˈskɛntaɪvæp'), 'plomperist': (['plamperist', 'plomkerist'], 'ˈplɑmpiɹɪst'),
  'voem': (['vom', 'voen'], 'ˈvoʊəm'), 'fliad': (['flid', 'fliab'], 'ˈflaɪæd'), 'griom': (['grom', 'griop'], 'ˈɡɹaɪɑm'),
  'druen': (['dren', 'druet'], 'ˈdɹuɛn'),
@@ -136,7 +137,7 @@ RUNES = {
 RUNE_CHOICE_IPA = {
  'blanfatep': 'ˈblænfeɪtɛp', 'blinpatep': 'ˈblɪnpeɪtɛp', 'mastivun': 'ˈmæstaɪvʌn', 'mospivun': 'ˈmɑspaɪvʌn',
  'fredmulesh': 'ˈfɹɛdmjulɛʃ', 'fradnulesh': 'ˈfɹædnulɛʃ', 'zankodeb': 'ˈzænkoʊdɛb', 'zintodeb': 'ˈzɪntoʊdɛb',
- 'trolbazom': 'ˈtɹɑlbeɪzɑm', 'trelfazom': 'ˈtɹɛlfeɪzɑm', 'crantifesp': 'ˈkɹæntaɪfɛsp', 'crunlifesp': 'ˈkɹʌnlaɪfɛsp',
+ 'trolbazom': 'ˈtɹɑlbeɪzɑm', 'trelfazom': 'ˈtɹɛlfeɪzɑm', 'crandofesp': 'ˈkɹændoʊfɛsp', 'crunlofesp': 'ˈkɹʌnloʊfɛsp',
  'skantivap': 'ˈskæntaɪvæp', 'skenlivap': 'ˈskɛnlaɪvæp', 'plamperist': 'ˈplæmpiɹɪst', 'plomkerist': 'ˈplɑmkiɹɪst',
  'vom': 'vɑm', 'voen': 'ˈvoʊən', 'flid': 'flɪd', 'fliab': 'ˈflaɪæb', 'grom': 'ɡɹɑm', 'griop': 'ˈɡɹaɪɑp',
  'dren': 'dɹɛn', 'druet': 'ˈdɹuɛt',

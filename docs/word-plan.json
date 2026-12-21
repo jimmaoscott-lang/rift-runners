@@ -24754,9 +24754,9 @@
      "noSpeak": true
     },
     {
-     "w": "cruntifesp",
+     "w": "crundofesp",
      "kind": "rune",
-     "syl": "crun-ti-fesp",
+     "syl": "crun-do-fesp",
      "pattern": "multi3",
      "keys": [
       "blend2",
@@ -24770,7 +24770,7 @@
      ],
      "tiles": [
       "crun",
-      "ti",
+      "do",
       "fesp"
      ],
      "targetTileIdx": 0,

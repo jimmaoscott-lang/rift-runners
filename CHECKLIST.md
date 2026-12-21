@@ -539,9 +539,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude: the words pack split is S-337 (Dec 21). From W6-L5 on, new clips go to words2; check:audio fails when words2 passes 20 MB, then Claude starts words3 (a one-line WORD_PACKS change plus a PACKS entry in check-audio.mjs)
   - [ ] Mr. Scott: after S-337 is live, in Storm Gantry tap "Hear the word" and the parts of a long word on the Chromebook
   - [x] W6-L4 stage 6 (Claude, Dec 21, Test 154): World batch tested; w6l4_play.py 31 of 31 at both sizes; Lab on the real build equals stage 2; S-334 drawing only
-  - [ ] Mr. Scott: S-353 (seven clips re-recorded), Sync now; then the listening page, Changed only (stage 7)
-  - [ ] Claude (Sonnet): check S-353; then his listening list
-  - [ ] W6-L4 stage 8: Mr. Scott plays Normal and Expert, 10 words on the mic; reports only problems
+  - [x] Mr. Scott: S-353 (Studio 18fda22), Sync now; listened (Dec 21): five fixed, cruntifesp still says "tee", anergy was skipped. His second browser's list was the old list (all accounted for)
+  - [x] Claude (Opus, Dec 21, Test 155): S-353 checked (6 clips moved, anergy left, words/ unchanged); the rune crundofesp replaces cruntifesp and the choice onergy replaces anergy (DESIGN.md section 30); S-354 (4 clips, BUILD.md voices decision) and S-355 (prewritten, studio-code/S-355) written; docs/word-ipa.json gains the 4 keys and the 12 Hangar Nine card words S-309 left out
+  - [ ] Mr. Scott: S-354, Sync now; S-355, Sync now; then the listening page, Changed only (the 4 new clips), Copy my list
+  - [ ] Claude (Sonnet): check S-354 and S-355; rebuild the listening page; then his list
+  - [ ] W6-L4 stage 8 (set up Dec 21; starts when the list is clean): Mr. Scott plays Storm Gantry on Normal, then Expert, reading 10 words on the mic; reports only problems
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list
 - [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):

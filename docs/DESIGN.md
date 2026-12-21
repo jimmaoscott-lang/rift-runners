@@ -1058,6 +1058,8 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Stage 1b (Dec 20):** Mr. Scott said yes to the shared cross beam, the 2 second jam and the name **Hornet Drone** for the creature (cards still say "the hornet"). Health is unchanged on the traced map.
 - **Stage 2 (Dec 20):** fuel, cruel, duel and poem stay speakable: a one-beat reading passes, "few" for fuel still misses. Soft clips play only for a vowel alone in the middle of a long word and for the "ee" i; every other part plays as spelled, and the student flexes (the ri in hurricane, the ti in altitude). telescope and thunderstorm replace asteroid and disaster (the part "as" said alone is caught by the classroom-safe sound check); the rune druen replaces bruen. 52 cognates. Every long word's target is its second part.
 
+- **Stage 7 (Dec 21):** the voice could not say two made-up words, so they are swapped. The rune cruntifesp becomes crundofesp (crun | do | fesp; choices crandofesp, crunlofesp): the voice kept saying "tee" for the open part ti, and an open o says its name in every voice. crun, do and fesp already have part clips. The energy choice anergy becomes onergy: the voice read anergy as energy, and onergy still changes the strong first part. mostivun and skentivap keep ti; they passed his ear.
+
 ## Word clip voices (Dec 21, 2026)
 
 Word clip voices (Mr. Scott, Dec 21; S-353): a word clip may use a voice other than Leda if it sounds good and is easy to understand. Claude's rule for reading: on one word card, the word and its tap choices use the same voice, so a student cannot pick the answer by the voice. A re-take of one choice therefore uses the voice of the word beside it (Leda for every clip recorded so far).

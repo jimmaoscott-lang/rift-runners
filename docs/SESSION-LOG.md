@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026 (night): S-353 checked; crundofesp and onergy swap in; S-354 and S-355 written; stage 8 set up (Opus)
+
+Studio 18fda22. Test 155. S-353 moved 6 entries (anergy skipped), words/ unchanged. His second browser's list is the pre-S-353 list, all accounted for. Reading call: rune crundofesp replaces cruntifesp, choice onergy replaces anergy (word-plan.json, w6l4_list.py, DESIGN.md section 30). docs/word-ipa.json 4,273: the 4 new keys and 12 S-309 card words. S-355 prewritten and tested on a scratch copy of 18fda22 (lint, build, s327.test.mts word checks, choice_check 0 flags, w6l4_play.py 31/31 both sizes). S-354 records the 4 clips and adds the Dec 21 clip voices decision to BUILD.md. Next: Mr. Scott runs S-354 and S-355, listens; then stage 8.
+
+---
+
 ## Dec 21, 2026 (evening): S-333 and S-334 tested; W6-L4 stage 6; S-353 written (Opus)
 
 Studio af975d9 (f88ac26 S-333, af975d9 S-334). Test 154. words2 336 to 345: exactly the nine card words, nothing older moved (header frame count only), words/ closed by SHA-256; check:audio as the prompt says. S-334 diff read in full: drawing and look timers only; src/balance unchanged. Unit: s337 11/11, s326 9/9, s327 CLIPS=1 7/7, s330_332 7/7 (Jam badge line loosened for the allowed restyle), clipgap none. Browser on vite preview (the live site is not in this session's network): w6l4_play 31/31 both sizes, s337_play 20/20 and 19/19, s327_words_play 11/11, new w6l4/s333_play.py 13/13, new w6l4/s334_looks.py. Lab BUILT=1 on the Studio: A Expert 8/8, B Normal 0/8, same as stage 2. Card draft merged (docs/word-ipa.json 4,257). Listening page rebuilt (CHANGED_SINCE the 576c04b merged manifest; new extras x000 Storm Gantry parts, saved from the page, and x00b Storm Gantry card words from new w6l4/cardwords.mts): 9 under Changed only; new w6l4/wsc_check.js serves both packs locally, 0 errors. His list: seven Storm Gantry clips wrong, measured with new w6l4/clipsim.py; S-353 re-records them from hint spellings; embty is unused. Python Playwright 1.63.0 installed by pip to match the browser. Moved to the saved rift-runners environment; on the live site s337_play 20/20 and 19/19, s333_play 13/13 and s327_words_play 11/11 at both sizes. check:audio after the word-ipa push: 211 lines, the older ones only. Next: S-353, then his listening list, then stage 8.

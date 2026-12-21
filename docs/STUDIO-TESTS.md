@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 155: S-353 is in; two made-up words the voice cannot say are swapped (S-354, S-355); stage 8 set up (Studio 18fda22, December 21)
+
+Mr. Scott ran S-353 and synced (18fda22). His listening: cruntifesp still says "tee", and anergy was not redone. He also pasted his second browser's list (embty, volcano, cruntifesp, volpano, anergy, prasident, hosfital, vaolin), noting most are fixed.
+
+- **S-353 as built:** the words2 manifest moved exactly 6 entries (volcano, cruntifesp, volpano, prasident, hosfital, vaolin); anergy is unchanged, as AI Studio's log says ("anergy left on its previous clip"). 345 clips, 3,653,421 bytes; every other clip and the "es" part unchanged; words/ unchanged. The model heard cruntifesp as "kɹʌnti fɛsp" (tee), which matches his ear.
+- **check:audio:** words closed at 33,162,477 bytes, words2 345. The 211 older "end not quiet" lines are unchanged. 12 "extra key" lines were the Hangar Nine card words from S-309 (answer, damp, door, frozen, hid, pull, push, report, runway, so, who, zoom), never added to docs/word-ipa.json; they are added now, so those lines go away.
+- **His second browser's list, sorted:** it is the Dec 21 list from before S-353 (that browser still held the old marks). embty is used nowhere (S-322 made it emply; Test 154). volcano, volpano, prasident, hosfital and vaolin were re-recorded in S-353 and he passed them in the first browser. cruntifesp and anergy are the two below. Nothing new. When he opens the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) in that browser after S-355, the re-recorded clips' marks clear by themselves; embty and anergy on that list can be ignored.
+- **Reading call (Claude), DESIGN.md section 30:** the rune cruntifesp becomes crundofesp (crun | do | fesp; choices crandofesp near, crunlofesp far). An open o says its name in every voice; crun, do and fesp already have part clips (0 new part clips). The energy choice anergy becomes onergy: it still changes the strong first part and is easy to hear apart. Checks: word plan 7 older flags, none in Storm Gantry; choice_check.py 0 flags (152 choices, 157 parts).
+- **S-355 prewritten** ([studio-code/S-355](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-355)) on a scratch copy of 18fda22: the 2 edits apply once each, only two rows change; lint and build pass; s327.test.mts passes its word checks; w6l4_play.py 31 of 31 at 1366 x 768 and 1093 x 614 (vite preview).
+- **Not tested:** audio by ear (the 4 new clips do not exist yet), the real mic, a Chromebook.
+
+**Problems:**
+1. Rank 2 (sure, his ear and the model agree): cruntifesp says "tee"; anergy was never redone. Fix: [S-354 then S-355](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+**By hand (Mr. Scott):** S-354, Sync now; S-355, Sync now; the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), Changed only. Then stage 8: Storm Gantry on Normal and Expert, 10 words on the mic.
+
+---
+
 ## Test 154: S-333 and S-334 pass; W6-L4 stage 6; seven clips from the listening list go to S-353 (Studio af975d9, December 21)
 
 Mr. Scott ran S-333 (f88ac26) and S-334 (af975d9), syncing after each, and sent his listening list: embty, volcano, cruntifesp, volpano, anergy, prasident, hosfital, vaolin. This session tested the build served locally, then moved to the saved rift-runners environment and repeated the word sound tests on the live site.
