@@ -827,7 +827,7 @@ All drawing is in src/game/CanvasBattleEngine.ts.
 3. Hornet Drone. It flies on its banked picture (sprite_gun_drone_1797795899870.jpg), with small fast wings. When it jams a tower, draw a thin yellow line from the drone to the tower that fades in about 0.3 seconds.
 4. A jammed tower. Claude's code dims it and shows a small yellow badge with the word "Jam" above it while the jam lasts. You may restyle both, but the word "Jam" must stay readable (Lexend, dark text on a light badge), so color is never the only signal.
 No flashing: nothing may blink or flash the screen. Follow the calm motion setting (this.isCalmMotion()): no smoke trails, no bob and no wing motion in calm motion. Keep it light enough for a school Chromebook.
-Do not change any damage, range, timing, target, number, creature, sound or word. Leave every other file alone.
+Do not change any damage, range, timing, target, number, creature, sound or word, except the Airship's drawn height in item 2. Leave every other file alone, except BUILD.md and docs/SESSION-LOG.md below.
 
 Add this line to "Mr. Scott's decisions" in BUILD.md: "The Airship is drawn 60% bigger: height 93 in drawCreatureSprite (was the default 58). Size on screen only. (Mr. Scott, Dec 21, S-334)"
 Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-334: Storm Gantry looks."
