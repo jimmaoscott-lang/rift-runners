@@ -1,7 +1,7 @@
 """S-326 to S-329 in headless Chrome (Words batch as built): Storm Gantry opens after Cloud Deck with its 76 words and
 runes, long words split in 2 to 4 tiles, the lock bar shows the two new locks, the live manifests hold the new clips and
 rule lines, and every new clip ends inside its sound file (the S-319 and S-328 failure: a manifest synced without its
-sound file). Cloud Deck keeps its own map and words. Console clean.
+sound file). S-337: clips may be in words/ or words2/; each is checked against its own file. Cloud Deck keeps its own map and words. Console clean.
 Usage: python3 -I s327_words_play.py WIDTH HEIGHT [PORT]"""
 import asyncio, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -30,16 +30,20 @@ async def main():
     ck("the lock bar shows long word and v | v", 'long word' in txt and 'v | v' in txt)
     await pg.screenshot(path=f"{OUT}/w6l4_words_{Wd}.png")
     m = await pg.evaluate("""async () => {
-      const wm = await (await fetch('assets/audio/words/manifest.json')).json(), um = await (await fetch('assets/audio/ui/manifest.json')).json();
+      // S-337: word clips may live in words/ or words2/; each clip is checked against its own sound file.
+      const w1 = await (await fetch('assets/audio/words/manifest.json')).json(), um = await (await fetch('assets/audio/ui/manifest.json')).json();
+      const w2r = await fetch('assets/audio/words2/manifest.json'); const w2 = await w2r.json().catch(() => null) || { en: {} }; const has2 = Object.keys(w2.en).length > 0;
+      const wm = { en: Object.assign({}, w1.en, w2.en) }, packOf = k => (k in w2.en ? 'words2' : 'words');
       const dur = src => new Promise(r => { const a = new Audio(); a.preload = 'metadata'; a.onloadedmetadata = () => r(a.duration); a.onerror = () => r(-1); a.src = src; });
       const want = ['fantastic','syl:fan','syl:tas','syl:tic','helicopter','lion','syl:li','syl:on','telescope','druen','syl:i_soft','syl:di_ee','fantostic','fanpastic','gigontic'];
       const L = window.__eng.level, keys = L.realWords.concat(L.runes).map(w => w.w);
       const wd = await dur('assets/audio/words/sprite.mp3'), ud = await dur('assets/audio/ui/sprite.mp3');
-      const past = keys.filter(k => wm.en[k] && wm.en[k][0] + wm.en[k][1] > wd + 0.05);
+      const w2d = has2 ? await dur('assets/audio/words2/sprite.mp3') : 0, end = { words: wd, words2: w2d };
+      const past = keys.filter(k => wm.en[k] && wm.en[k][0] + wm.en[k][1] > end[packOf(k)] + 0.05);
       return { miss: want.filter(k => !wm.en[k]).concat(['rule.multi3.v1','rule.v_v.v1'].filter(k => !um.en[k])), wd, ud, past: past.length, sample: past.slice(0, 6),
         rulePast: ['rule.multi3.v1','rule.v_v.v1'].filter(k => um.en[k] && um.en[k][0] + um.en[k][1] > ud + 0.05) }; }""")
     ck("the live manifests have the new clips and both rule lines (sample of 17)", m['miss'] == [], m['miss'])
-    ck("every Storm Gantry word and rune clip ends inside the words sound file", m['past'] == 0, f"{m['past']} past the end of {m['wd']:.1f} s, e.g. {m['sample']}")
+    ck("every Storm Gantry word and rune clip ends inside its own words sound file (words or words2)", m['past'] == 0, f"{m['past']} past the end of {m['wd']:.1f} s, e.g. {m['sample']}")
     ck("both rule lines end inside the UI sound file", m['rulePast'] == [], m['rulePast'])
     ck("console clean", not errs_of(pg), errs_of(pg)[:4])
     await pg.context.close()

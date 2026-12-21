@@ -374,12 +374,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Voice fit: cover dropped final consonants; count Spanish fits apart from personal voice profiles in the teacher note
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")
 - [x] IT Stage 1 prompts written with prewritten code (Dec 6; S-121 and S-122 run, synced and passed, Test 63, Dec 7): S-121 (Tap only mode, no microphone) and S-122 (safer teacher code change). Mr. Scott confirmed the decisions Dec 6 (tap only OFF by default, changed later Dec 6: the mic stays on and a teacher turns it off if IT asks; no in-game code reset; Builder code off once a custom code is set). Run S-121 first, then S-122. Address check done: today's only extra address is one /health call to the speech worker at page load
-- [ ] Privacy batch (Dec 20): S-338 (bundle Cinzel and JetBrains Mono) and S-339 (Chrome backup checker switch, off by default), then sync once. Mr. Scott runs both, Claude tests (docs/STUDIO-PROMPTS.md)
+- [x] Privacy batch (Dec 20): S-338 (bundle Cinzel and JetBrains Mono) and S-339 (Chrome backup checker switch, off by default), then sync once. Mr. Scott runs both, Claude tests (docs/STUDIO-PROMPTS.md) (Test 151, Studio 214a4b3: pass)
   - [x] Privacy page written: https://jimmaoscott-lang.github.io/rift-runners/privacy.html. Accurate once S-338 and S-339 are synced
-  - [ ] After S-338 and S-339 are synced and verified: confirm the privacy page line that Chrome's recognizer is off (the Sheet and mic light sentences were fixed Dec 20) (audit, Dec 20)
+  - [x] (Test 151, Dec 21: true; the built game reaches only the Sheet and the speech scorer) After S-338 and S-339 are synced and verified: confirm the privacy page line that Chrome's recognizer is off (the Sheet and mic light sentences were fixed Dec 20) (audit, Dec 20)
   - [ ] Spanish teacher reviews the reworded choice paragraph in the parent letter (Dec 20)
-  - [ ] Tap is always reachable batch: Mr. Scott runs S-340, S-341, S-342 and syncs; Claude tests with tools/studio-tests/s340_342.py (written and prewritten Dec 20)
-  - [ ] Four more audit batches, run in number order after S-342, one sync per batch: stability (S-343, S-344), speech reliability (S-345, S-346, S-347), small bugs (S-348, S-349, S-350), speed (S-351, S-352); Claude tests with tools/studio-tests/s343_352.py (prewritten Dec 20)
+  - [x] (Test 151, Studio 214a4b3: byte for byte, 22 of 22 at both sizes) Tap is always reachable batch: Mr. Scott runs S-340, S-341, S-342 and syncs; Claude tests with tools/studio-tests/s340_342.py (written and prewritten Dec 20)
+  - [x] (Test 151, Studio f4cdfa2 to 2b5d32c: byte for byte, s343_352.py 20 of 20 at both sizes) Four more audit batches, run in number order after S-342, one sync per batch: stability (S-343, S-344), speech reliability (S-345, S-346, S-347), small bugs (S-348, S-349, S-350), speed (S-351, S-352); Claude tests with tools/studio-tests/s343_352.py (prewritten Dec 20)
   - [ ] Audit follow-ups (Dec 20, report with Mr. Scott): mic tester and voice-fit saving behind Teacher Mode; start-up save check; art loading; crash screen; speech checker and Sheet hardening (Mr. Scott: not now)
   - [x] Parent mic letter, English and Spanish with a yes or no slip: https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html
   - [ ] Mr. Scott: have the Spanish teacher read the Spanish page; decide what an unreturned slip means (the letter says tap mode only)
@@ -528,13 +528,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Test 149 (Claude, Dec 20): no tap-to-read sound in any world (whole-file decode needs about 800 MB); S-336 prewritten and tested (rank 1)
   - [x] Mr. Scott: S-336 synced (Studio 7758a29, audio.ts byte for byte the tested file); words play again in earlier levels (Dec 20)
   - [x] Mr. Scott: S-335 run (Studio cc62619, Dec 20): manifest only; the sound file did not sync (Test 150)
-  - [ ] Claude (Opus): S-337, split the words pack (Storm Gantry and later in a second sound file); then rewrite S-329 and S-333 for it
-  - [ ] Mr. Scott: S-330, S-331, S-332, Sync now (code only; may run before S-337)
-  - [ ] Mr. Scott: S-337 (Sync now), then the rewritten S-329 (Sync now)
-  - [ ] Claude (Sonnet): check S-336 (byte for byte; s336_play.py on the live site), S-335 and S-329 (sound file changed, every clip inside it, s327_words_play.py 11 of 11, CLIPS=1); merge the choice draft; rebuild the listening page
+  - [x] Claude (Opus, Dec 21, Test 151): S-337 written and tested (studio-code/S-337: words closed at 33,162,477 bytes, Storm Gantry and later in words2; s337.test.mts 11 of 11, s337_play.py 20 of 20 and 19 of 19); S-329 and S-333 rewritten for words2; listening page reads words2
+  - [x] Mr. Scott: S-330, S-331, S-332, Sync now (Studio cbdde15; Test 151: byte for byte, w6l4_play.py 31 of 31 at both sizes)
+  - [ ] Mr. Scott: S-337 (Sync now), then the rewritten S-329 (Sync now), then S-333 (Sync now), then S-334 (Sync now)
+  - [ ] Claude (Sonnet): check S-337 (code byte for byte; words/ is the closed file by SHA-256; words2 185 clips; check:audio), S-329 and S-333 (in words2, nothing moved); s337_play.py and s327_words_play.py 11 of 11 on the live site, s327.test.mts CLIPS=1; merge the choice and card drafts; rebuild the listening page
   - [ ] Mr. Scott: listening page, Changed only; Copy my list (stage 4 listen)
-  - [ ] Claude, before W6-L5 stage 2: if the words sound file fails to sync again, prewrite the split of the words sound pack (new levels into their own pack); memory is no longer a reason after S-336
-  - [ ] Mr. Scott: rest of the World batch after S-337: the rewritten S-333 (Sync now), S-334 (Sync now); then tell Claude
+  - [x] Claude: the words pack split is S-337 (Dec 21). From W6-L5 on, new clips go to words2; check:audio fails when words2 passes 20 MB, then Claude starts words3 (a one-line WORD_PACKS change plus a PACKS entry in check-audio.mjs)
+  - [ ] Mr. Scott: after S-337 is live, in Storm Gantry tap "Hear the word" and the parts of a long word on the Chromebook
   - [ ] W6-L4 stage 6 (Claude): test the World batch
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list

@@ -46,7 +46,7 @@ async function playChanged(){const my=++seq;const ws=[...new Set(LEVELS.flatMap(
  if(!ws.length){document.getElementById('chg').textContent='No changed sounds.';return;}
  for(const w of ws){if(my!==seq)break;document.querySelectorAll('.clip.now').forEach(e=>e.classList.remove('now'));const el=document.querySelector('.clip[data-w="'+w+'"]');if(el){el.classList.add('now');el.scrollIntoView({block:'center',behavior:'smooth'});}await play(w);await new Promise(r=>setTimeout(r,700));}
  document.querySelectorAll('.clip.now').forEach(e=>e.classList.remove('now'));}
-let ctx,buf,man={},seq=0,fp={},marks={};
+let ctx,buf,buf2=null,man={},seq=0,fp={},marks={};
 try{marks=JSON.parse(localStorage.getItem('wscMarks')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('wscMarks',JSON.stringify(marks))}catch(e){}}
 function st(w){const m=marks[w];return m&&m.fp===fp[w]?m.s:'';}
@@ -55,7 +55,11 @@ async function load(){
     man=(await (await fetch(BASE+'manifest.json',{cache:'no-store'})).json()).en;
     ctx=new (window.AudioContext||window.webkitAudioContext)();
     buf=await ctx.decodeAudioData(await (await fetch(BASE+'sprite.mp3',{cache:'no-store'})).arrayBuffer());
-    const d=buf.getChannelData(0);for(const [k,v] of Object.entries(man)){let a=0;const i0=Math.floor(v[0]*buf.sampleRate),i1=Math.floor((v[0]+v[1])*buf.sampleRate);for(let i=i0;i<i1;i+=37)a+=Math.abs(d[i]||0);fp[k]=v[1].toFixed(3)+':'+a.toFixed(2);}
+    // S-337: Storm Gantry and later clips are in a second sound file, words2 (skipped until it exists).
+    try{const B2=BASE.replace(/words\/$/,'words2/');const m2=(await (await fetch(B2+'manifest.json',{cache:'no-store'})).json()).en;
+      buf2=await ctx.decodeAudioData(await (await fetch(B2+'sprite.mp3',{cache:'no-store'})).arrayBuffer());
+      for(const [k,v] of Object.entries(m2))man[k]=[v[0],v[1],2];}catch(e){}
+    for(const [k,v] of Object.entries(man)){const b=v[2]===2?buf2:buf,d=b.getChannelData(0);let a=0;const i0=Math.floor(v[0]*b.sampleRate),i1=Math.floor((v[0]+v[1])*b.sampleRate);for(let i=i0;i<i1;i+=37)a+=Math.abs(d[i]||0);fp[k]=v[1].toFixed(3)+':'+a.toFixed(2);}
     document.getElementById('status').textContent='Ready. '+Object.keys(man).length+' sounds loaded.';
   }catch(e){document.getElementById('status').textContent='Could not load the game sounds: '+e;}
   render();
@@ -64,7 +68,7 @@ function play(w){
   return new Promise(res=>{
     const m=man[w]; if(!m||!buf){res();return;}
     if(ctx.state==='suspended')ctx.resume();
-    const s=ctx.createBufferSource();s.buffer=buf;s.connect(ctx.destination);s.onended=res;s.start(0,m[0],m[1]);
+    const s=ctx.createBufferSource();s.buffer=m[2]===2?buf2:buf;s.connect(ctx.destination);s.onended=res;s.start(0,m[0],m[1]);
   });
 }
 async function playRow(words){const my=++seq;for(const w of words){if(my!==seq)return;await play(w);await new Promise(r=>setTimeout(r,350));}}

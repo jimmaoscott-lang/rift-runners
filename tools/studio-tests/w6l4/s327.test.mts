@@ -80,7 +80,7 @@ ok('Spanish: 64 meanings, three caption lines', () => {
   assert.equal(lv.realWords.filter((e: any) => E.WORD_GLOSSES[e.w]).length, 64);
 });
 if (process.env.CLIPS) ok('clips: every word, choice, rune, part and the two rule lines are recorded', () => {
-  const man = JSON.parse(fs.readFileSync('public/assets/audio/words/manifest.json', 'utf8')).en;
+  const man = { ...JSON.parse(fs.readFileSync('public/assets/audio/words/manifest.json', 'utf8')).en, ...(fs.existsSync('public/assets/audio/words2/manifest.json') ? JSON.parse(fs.readFileSync('public/assets/audio/words2/manifest.json', 'utf8')).en : {}) }; // S-337: words and words2
   const ui = JSON.parse(fs.readFileSync('public/assets/audio/ui/manifest.json', 'utf8')).en;
   const missing: string[] = [];
   for (const e of all()) {

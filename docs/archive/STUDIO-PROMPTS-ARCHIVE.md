@@ -13357,4 +13357,78 @@ Done when (Mr. Scott checks):
 CLAUDE TESTS AFTER:
 Studio equals studio-code/S-269; Lab chargecheck (the trap stuns a charging beast); browser placement on both roads.
 
+---
+
+# Replaced Dec 21, 2026: the first S-329 and S-333 (they added to words/sprite.mp3, which no longer syncs; rewritten for words2 after S-337)
+
+## Old S-329 (replaced): Storm Gantry clips: tap choices
+
+Status: on hold: do not run. It appends to the words sound file, which can no longer sync; it will be retargeted to the new words pack after S-337
+Prewritten code: no (audio only)
+Goes with: W6-L4 stage 3. Run after S-328. Sync now.
+
+Why: Students hear each tap choice beside the real word, so every made-up choice needs a voice that differs from the word.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-329: Storm Gantry tap choice clips. Audio only: change no code. Do only this task. S-328 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every clip, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip. Check afterwards that sprite.mp3 itself changed.
+1. Choice clips, 151. The full list and how each one sounds is docs/drafts/w6l4-choice-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file. Watch these:
+   - Each choice is made up and must sound different from its real word. Say exactly the sound spelling.
+   - Many long-word choices change one vowel in one part: fantostic is /fænˈtɑstɪk/ ("fan-TOSS-tick"), never "fantastic". talescope is /ˈtæləskoʊp/.
+   - Two-vowel choices often read the pair as one sound: quite is /kwaɪt/ (the real word quite), lin is /lɪn/, dite is /daɪt/, crel is /kɹɛl/. Say one beat, never the two-part word.
+   - Stress the part after the mark ˈ.
+2. Run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-329: Storm Gantry tap choice clips."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows no new clip with a reason other than "extra key".
+2. In Storm Gantry, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
+3. Sync now. Then tell Claude, so the listening page can be rebuilt.
+
+CLAUDE TESTS AFTER:
+Manifest holds all 151 choices, no older clip moved; s327.test.mts with CLIPS=1; merge both drafts into docs/word-ipa.json; rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## Old S-333 (replaced): Nine new clips for the Storm Gantry cards
+
+Status: on hold: do not run. Same reason as S-329; retargeted after S-337
+Prewritten code: no (audio only)
+Goes with: W6-L4 stage 5. Run after S-332. Sync now.
+
+Why: Nine words in the orders, scout reports and Intel cards have no clip yet. Every card word can be tapped and heard.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-333: nine word clips. Audio only: change no code. Do only this task.
+
+Voice Leda, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip. Check afterwards that sprite.mp3 itself changed and the nine clips play; S-319's manifest once synced without its sound file.
+1. buzz: /bʌz/.
+2. disaster: /dɪˈzæstɚ/, stress on sas.
+3. fix: /fɪks/.
+4. gantry: /ˈɡæntɹi/, stress on gan.
+5. hornet: /ˈhɔɹnɪt/, stress on hor.
+6. lose: /luz/ (rhymes with news).
+7. silo: /ˈsaɪloʊ/, stress on si.
+8. until: /ənˈtɪl/, stress on til.
+9. whole: /hoʊl/.
+The same list is docs/drafts/w6l4-card-ipa.json in the rift-runners repo.
+Then run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-333: nine clips for the Storm Gantry cards."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In a Storm Gantry scout report, tap "hornet": you hear it in the recorded voice.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+Manifest has all nine and sprite.mp3 changed, no older clip moved; w6l4/clipgap.mts shows no word without a clip.
+
+---
 

@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026: S-330 to S-352 tested; S-337 words pack split written; S-329 and S-333 rewritten (Opus)
+
+Studio 2b5d32c (six syncs since cc62619). Test 151.
+- **Tested what Mr. Scott synced:** S-330 to S-332 and S-338 to S-352. The 17 prewritten prompts replay byte for byte; S-338 bundles the two fonts and drops Google Fonts. Lint and build pass; w6l4_play.py 31 of 31, s340_342.py 22 of 22, s343_352.py 20 of 20, s336_play.py 16 and 15, at 1366 x 768 and 1093 x 614. Privacy page confirmed (the build reaches only the Sheet and the speech scorer).
+- **S-337 written and tested** (studio-code/S-337): words/sprite.mp3 closed at the GitHub file (33,162,477 bytes, SHA-256 checked by check:audio); a new words2 pack for Storm Gantry and later (24,000 Hz, mono, 64 kbps CBR, so S-336's byte ranges work). AI Studio moves its 185 recorded clips into words2; nothing is recorded again. audio.ts merges the packs (later pack wins, missing pack skipped); check-audio.mjs checks both. Scratch tests with stand-in packs (185, then 160 appended): s337.test.mts 11 of 11, s337_play.py 20 of 20 and 19 of 19, s327_words_play.py 11 of 11, s327.test.mts CLIPS=1 7 of 7.
+- **S-329 and S-333 rewritten** to add to words2 (old versions in docs/archive/STUDIO-PROMPTS-ARCHIVE.md). New order: S-337, S-329, S-333, S-334, each with Sync now.
+- **Tools made pack-aware:** the listening page (word-sound-check.html) reads words2 as well; s327_words_play.py, s327.test.mts and clipgap.mts read both packs; w3l2_open.open_level takes before_goto. New: tools/studio-tests/s337/.
+- Decision recorded (AI-STUDIO.md, and BUILD.md through S-337): the words file is closed; new and re-recorded clips go in words2; Claude starts words3 when check:audio says words2 passed 20 MB.
+- Not tested: AI Studio's own cut and encode, the real sync, a Chromebook, audio by ear.
+
+---
+
 ## Dec 20, 2026: code audit of both repos, three decisions carried out (Fable)
 
 Read-only audit of the Studio game (cc62619) and this repo: speech and mic code, save data and the teacher lock, the battle engine, the published pages, the speech checker, the Sheet script and the workflows. No student data, no committed keys, no known dependency vulnerabilities. The full ranked report went to Mr. Scott in chat and is kept out of this public repo because it lists open weaknesses; ask him for it.

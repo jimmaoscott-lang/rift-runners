@@ -4,6 +4,146 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## Storm Gantry sound batch: the words pack split (Dec 21, Test 151)
+
+Run in this order, one at a time, and **Sync now after each one**:
+1. **S-337** (the split; no new recording). Sync now. Wait about 5 minutes, then check the play link.
+2. **S-329** (151 tap choices, into the new file). Sync now.
+3. **S-333** (9 card words, into the new file). Sync now.
+4. **S-334** (Storm Gantry looks, unchanged, further down this file). Sync now. Then tell Claude for the stage 6 test.
+
+Why the order: S-329 and S-333 add to the new file that S-337 makes. If S-337 is not on GitHub yet, they would have nowhere to go. All other prompts dated Dec 20 (S-330 to S-352) are in and checked.
+
+---
+
+## S-337: Split the words sound into two files
+
+Status: ready
+Prewritten code: yes (studio-code/S-337)
+Goes with: Test 150 and Test 151, problem 1 (rank 2). Run first. Sync now.
+
+Why: The GitHub sync stops carrying the words sound file once it is past about 33 MB. It failed three times (S-319 once, S-328, S-335) and gave no error, so every Storm Gantry word, rune and part still plays nothing on the live game. This task closes the big file and starts a second, small one (words2) for Storm Gantry and every later level. Your copy already has the 185 clips, so nothing is recorded again.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-337: split the words sound into two files (words and words2). Prewritten code plus moving 185 clips you already recorded. Do only this task.
+
+Read studio-code/S-337/README.md in the rift-runners repo first.
+
+Code (copy exactly):
+1. Apply studio-code/S-337/audio.ts.edits.txt to src/lib/audio.ts: 4 edits, in order. Each FIND text appears exactly once; replace it with the REPLACE text exactly, keeping every space. If any FIND text is not in the file, stop and tell Mr. Scott.
+2. Replace scripts/check-audio.mjs with studio-code/S-337/check-audio.mjs, the whole file, exactly.
+
+Sound files:
+3. Make the new folder public/assets/audio/words2/ with two files, sprite.mp3 and manifest.json, holding exactly the 185 Storm Gantry clips: every key in docs/drafts/w6l4-word-ipa.json in the rift-runners repo except _note.
+   - Do not record them again. Your own words/sprite.mp3 already holds them (4,363.80 seconds, 34,910,637 bytes; the 185 sit at 4,145.5 to 4,363.3 seconds by your words manifest). Decode each clip by its manifest start and length.
+   - Join them in the order of that draft list: 0.3 seconds of quiet first, then each clip followed by 0.3 seconds of quiet. Save the joined sound as one WAV at 24,000 Hz, mono.
+   - Encode it once with exactly this command: ffmpeg -i joined.wav -ar 24000 -ac 1 -c:a libmp3lame -b:a 64k public/assets/audio/words2/sprite.mp3
+   - Only if a clip is missing or damaged in your copy, record that one clip again exactly as in S-328 (voice Leda, its sound spelling) and tell Mr. Scott which.
+   - Write public/assets/audio/words2/manifest.json in the same form as the words manifest: {"sprite":"/assets/audio/words2/sprite.mp3","en":{ key: [start seconds, length seconds], ... },"es":{}}, with each clip's start and length in the new file.
+4. In public/assets/audio/words/manifest.json, remove those same 185 keys from "en". Change nothing else in that file.
+5. Cut your public/assets/audio/words/sprite.mp3 back to its first 33,162,477 bytes. It must then be exactly the file on GitHub: 33,162,477 bytes and SHA-256 7935828b0108e52549410ffd7cbce4cafe59f39f5caa41f7b7b158956213f2d2. If it does not match, replace it with the GitHub copy: https://raw.githubusercontent.com/jimmaoscott-lang/rift-runners-studio/main/public/assets/audio/words/sprite.mp3
+6. From now on public/assets/audio/words/sprite.mp3 is closed: never add, move or re-record anything in it. New word, part, rune and choice clips go at the end of public/assets/audio/words2/sprite.mp3, in its manifest, with the same settings (24,000 Hz, mono, 64 kbps constant bit rate). A clip recorded again goes into words2 and its old entry leaves the words manifest.
+
+Files to change: src/lib/audio.ts, scripts/check-audio.mjs, public/assets/audio/words/manifest.json, public/assets/audio/words/sprite.mp3 (back to the GitHub file), public/assets/audio/words2/sprite.mp3 (new), public/assets/audio/words2/manifest.json (new), BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: every other file in src/, the "es" Spanish clips, the UI sound file and its manifest, every older word clip, speech checking, save data.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md: "Word clips live in two sound files. public/assets/audio/words/sprite.mp3 is closed at 33,162,477 bytes (the GitHub sync drops a sound file past about 33 MB) and is never changed again. Storm Gantry and every later clip goes at the end of public/assets/audio/words2/sprite.mp3 and its manifest (24,000 Hz, mono, 64 kbps constant bit rate); a clip recorded again goes there too and leaves the words manifest. npm run check:audio checks both. (Claude, Dec 21, S-337)"
+
+Then run npm run check:audio. Its summary must show these two lines:
+   words/sprite.mp3: 3932 "en" clips, 4145.23s, 33162477 bytes (31.63 MB), closed
+   words2/sprite.mp3: 185 "en" clips, ...
+No FAIL line may begin "FAIL words:" or "FAIL words2:", and none may name a Storm Gantry key or say "out of bounds", "in both" or "missing from every words manifest". The other FAIL lines (about 211, on older clips) were there before this task; leave them.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-337: words sound split into words and words2 (studio-code/S-337)" with the size in bytes of words2/sprite.mp3.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. AI Studio's reply shows the two check:audio lines above, and words/sprite.mp3 is 33,162,477 bytes.
+2. Sync now. Wait about 5 minutes, then open https://jimmaoscott-lang.github.io/rift-runners-studio/ and reload once.
+3. In Storm Gantry, tap "Hear the word" in the Forge: you hear the word in the recorded voice. Tap the three parts of animal (or any long word): each part plays.
+4. In a World 1 level and in Cloud Deck, "Hear the word" still plays.
+
+The AI Studio preview window may play the old way; judge on the play link.
+
+CLAUDE TESTS AFTER:
+audio.ts and check-audio.mjs equal studio-code/S-337 applied to 2b5d32c; words/sprite.mp3 on GitHub is the closed file (size and SHA-256); words2 has 185 clips, none in both manifests, every clip inside its file; check:audio on the synced repo; tools/studio-tests/s337/s337.test.mts; s337_play.py and w6l4/s327_words_play.py at both sizes on the live site.
+
+---
+
+## S-329: Storm Gantry clips: tap choices
+
+Status: ready (rewritten Dec 21 for words2; run after S-337 is synced)
+Prewritten code: no (audio only)
+Goes with: W6-L4 stage 3. Run after S-337. Sync now.
+
+Why: Students hear each tap choice beside the real word, so every made-up choice needs a voice that differs from the word. These go in the new words2 file, because the old words file no longer syncs.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-329: Storm Gantry tap choice clips, into words2. Audio only: change no code. Do only this task. S-337 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Voice Leda for every clip, as in BUILD.md section 5. Add them at the end of public/assets/audio/words2/sprite.mp3 and to public/assets/audio/words2/manifest.json, with the same settings as the rest of that file (24,000 Hz, mono, 64 kbps constant bit rate). Never touch public/assets/audio/words/: it is closed (S-337). Do not move or re-record any existing clip.
+1. Choice clips, 151. The full list and how each one sounds is docs/drafts/w6l4-choice-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file. Watch these:
+   - Each choice is made up and must sound different from its real word. Say exactly the sound spelling.
+   - Many long-word choices change one vowel in one part: fantostic is /fænˈtɑstɪk/ ("fan-TOSS-tick"), never "fantastic". talescope is /ˈtæləskoʊp/.
+   - Two-vowel choices often read the pair as one sound: quite is /kwaɪt/ (the real word quite), lin is /lɪn/, dite is /daɪt/, crel is /kɹɛl/. Say one beat, never the two-part word.
+   - Stress the part after the mark ˈ.
+   - Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB.
+2. Run npm run check:audio. The summary must show "words/sprite.mp3: ... 33162477 bytes ..., closed" and "words2/sprite.mp3: 336 "en" clips". A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed. No FAIL line may begin "FAIL words:" or "FAIL words2:".
+3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-329: Storm Gantry tap choice clips (words2)" with the size in bytes of words2/sprite.mp3.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 336 clips and no new clip with a reason other than "extra key".
+2. Sync now. Wait about 5 minutes, open the play link and reload once.
+3. In Storm Gantry, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
+4. Tell Claude, so the listening page can be rebuilt.
+
+CLAUDE TESTS AFTER:
+words2 holds all 151 choices after the 185, no clip before them moved, words/ unchanged; check:audio; s327.test.mts with CLIPS=1 (both packs); s337_play.py; merge the choice draft into docs/word-ipa.json; rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-333: Nine new clips for the Storm Gantry cards
+
+Status: ready (rewritten Dec 21 for words2; run after S-329 is synced)
+Prewritten code: no (audio only)
+Goes with: W6-L4 stage 5. Run after S-329. Sync now.
+
+Why: Nine words in the orders, scout reports and Intel cards have no clip yet. Every card word can be tapped and heard.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-333: nine word clips, into words2. Audio only: change no code. Do only this task. S-337 and S-329 must already be synced.
+
+Voice Leda, as in BUILD.md section 5. Add them at the end of public/assets/audio/words2/sprite.mp3 and to public/assets/audio/words2/manifest.json, with the same settings as the rest of that file (24,000 Hz, mono, 64 kbps constant bit rate). Never touch public/assets/audio/words/: it is closed (S-337). Do not move or re-record any existing clip.
+1. buzz: /bʌz/.
+2. disaster: /dɪˈzæstɚ/, stress on sas.
+3. fix: /fɪks/.
+4. gantry: /ˈɡæntɹi/, stress on gan.
+5. hornet: /ˈhɔɹnɪt/, stress on hor.
+6. lose: /luz/ (rhymes with news).
+7. silo: /ˈsaɪloʊ/, stress on si.
+8. until: /ənˈtɪl/, stress on til.
+9. whole: /hoʊl/.
+The same list is docs/drafts/w6l4-card-ipa.json in the rift-runners repo. Clean them the same way as the other word clips.
+Then run npm run check:audio. The summary must show words/ closed at 33162477 bytes and "words2/sprite.mp3: 345 "en" clips". A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed. No FAIL line may begin "FAIL words:" or "FAIL words2:".
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-333: nine clips for the Storm Gantry cards (words2)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 345 clips.
+2. Sync now. On the play link, in a Storm Gantry scout report, tap "hornet": you hear it in the recorded voice.
+3. Run S-334 next.
+
+CLAUDE TESTS AFTER:
+words2 holds all nine after the choices, nothing before them moved, words/ unchanged; w6l4/clipgap.mts (both packs) shows no card word without a clip.
+
+---
+
 ## Tap is always reachable batch (Dec 20, from the code audit)
 
 Order: S-340, S-341, S-342, then sync once. Run them after S-338 and S-339. All three are small, touch no sound files and no art, and each changes different files, so one can run without the others.
@@ -12,7 +152,7 @@ Order: S-340, S-341, S-342, then sync once. Run them after S-338 and S-339. All 
 
 ## S-340: Rift Scan word check shows tap choices after two tries with no usable answer
 
-Status: ready
+Status: built, checked (Test 151, Studio 214a4b3: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-340, 3 edits, tested on a scratch copy of Studio cc62619 with S-339 applied)
 Goes with: the Dec 20 code audit. Why: in the Rift Scan word check, a quiet student or a checker outage got "I did not catch that" again and again, with no tap choices and no way forward except the teacher's End button. Speech recognition is never required.
 
@@ -49,7 +189,7 @@ The 3 edits apply after S-339; tools/studio-tests/s340_342.py part A passes at 1
 
 ## S-341: Forge shows the sound choices when the mic cannot score the word
 
-Status: ready
+Status: built, checked (Test 151, Studio 214a4b3: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-341, 3 edits, tested on a scratch copy of Studio cc62619 with S-339 applied)
 Goes with: the Dec 20 code audit. Why: with Speak First Tries set to 1, 2 or 3, the sound choices stayed hidden until a scored miss. A quiet read, a checker error or a mic that was down never counted, so the choices could stay hidden while the line said tap mode works.
 
@@ -87,7 +227,7 @@ The 3 edits apply after S-339; tools/studio-tests/s340_342.py parts C, D and F p
 
 ## S-342: The mic open gives up after 10 seconds so a student can tap
 
-Status: ready
+Status: built, checked (Test 151, Studio 214a4b3: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-342, 2 edits, tested on a scratch copy of Studio cc62619 with S-339 applied)
 Goes with: the Dec 20 code audit. Why: while the browser's microphone permission bubble sat unanswered, the Forge stayed on "Opening mic..." with taps locked, and the Rift Seal and Rift Scan story stayed on "Opening microphone...". Nothing ended the wait.
 
@@ -129,7 +269,7 @@ Order: S-343, S-344, then sync once. Run after the tap batch (S-340 to S-342). A
 
 ## S-343: Battle art tries again when a picture fails to load
 
-Status: ready
+Status: built, checked (Test 151, Studio f4cdfa2: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-343, 2 edits, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
 Goes with: the Dec 20 code audit. Why: all 118 battle pictures load as one group, and the game remembered a failed group until the page was reloaded. One dropped picture on school Wi-Fi left every battle on plain circles.
 
@@ -164,7 +304,7 @@ The 2 edits apply; s343_352.py checks 343 pass on the built Studio code at both 
 
 ## S-344: A battle error shows a message in place of a frozen board
 
-Status: ready
+Status: built, checked (Test 151, Studio f4cdfa2: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-344, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
 Goes with: the Dec 20 code audit. Why: an error inside the battle code repeated on every frame and left a frozen or half-drawn board with no message and no way to tell what to do.
 
@@ -205,7 +345,7 @@ Order: S-345, S-346, S-347, then sync once. S-346 needs S-341 in first. All use 
 
 ## S-345: A scorer that cannot be reached rests for 30 seconds
 
-Status: ready
+Status: built, checked (Test 151, Studio 1fc915b: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-345, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
 Goes with: the Dec 20 code audit. Why: a "too busy" answer already rested the scorer, but a request that never arrived (Wi-Fi drop, scorer down) did not. Every word then waited the full listen plus up to 5 seconds, for the rest of the session.
 
@@ -240,7 +380,7 @@ The edit applies; s343_352.py checks 345 pass at both sizes (after two failed re
 
 ## S-346: The Forge closes the mic when the word changes or the battle ends
 
-Status: ready
+Status: built, checked (Test 151, Studio 1fc915b: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-346, 3 edits, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
 Goes with: the Dec 20 code audit. Why: a listen kept running for up to 9 seconds after the word changed or the battle ended. Game sound stayed muted for that time, and a late match could count for a word no longer on screen.
 
@@ -275,7 +415,7 @@ The 3 edits apply after S-341; s343_352.py checks 346 pass at both sizes (the wo
 
 ## S-347: A line with no saved clip is looked up once
 
-Status: ready
+Status: built, checked (Test 151, Studio 1fc915b: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-347, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
 Goes with: the Dec 20 code audit. Why: every spoken line with no saved clip asked the server for two to four files before speaking, on every tap, which delays the voice on slow school Wi-Fi.
 
@@ -316,7 +456,7 @@ Order: S-348, S-349, S-350, then sync once. Each is a one or two line change. Al
 
 ## S-348: A meteor waits while the battle is paused
 
-Status: ready
+Status: built, checked (Test 151, Studio ff27e6b: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-348, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
 Goes with: the Dec 20 code audit. Why: a meteor already in flight kept falling and did its damage while the game was paused or a reading card was open.
 
@@ -351,7 +491,7 @@ The edit applies; s343_352.py check 348 passes at both sizes (the meteor's age d
 
 ## S-349: Remove the stray 0 on the Basic Training results screen
 
-Status: ready
+Status: built, checked (Test 151, Studio ff27e6b: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-349, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
 Goes with: the Dec 20 code audit. Why: Basic Training has 0 bonus waves, and React printed that 0 on its results screen after a win.
 
@@ -384,7 +524,7 @@ The edit applies; lint and build pass. Claude reads the Basic Training results s
 
 ## S-350: Battle shortcut keys stay quiet behind a card or with Ctrl held
 
-Status: ready
+Status: built, checked (Test 151, Studio ff27e6b: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-350, 2 edits, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
 Goes with: the Dec 20 code audit. Why: S sent a wave and P paused behind those cards, and Ctrl+S (the browser's save) sent a wave too.
 
@@ -425,7 +565,7 @@ Order: S-351, S-352, then sync once. Run after S-344, which changes the same fil
 
 ## S-351: Ask for the reduced-motion setting once
 
-Status: ready
+Status: built, checked (Test 151, Studio 2b5d32c: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-351, 1 edit, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
 Goes with: the Dec 20 code audit. Why: in one second of battle the game asked the browser for that setting 524 times in the test, which is wasted work on a weak Chromebook.
 
@@ -458,7 +598,7 @@ The edit applies; s343_352.py checks 351 pass at both sizes (asked 0 times in a 
 
 ## S-352: Send the screen a battle update only when a number changed
 
-Status: ready
+Status: built, checked (Test 151, Studio 2b5d32c: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-352, 2 edits, tested on a scratch copy of Studio cc62619 with S-339 to S-342 applied)
 Goes with: the Dec 20 code audit. Why: the whole screen was redrawn about 7 times a second during battle even when no number had changed, which competes with the battle drawing on a weak Chromebook.
 
@@ -497,7 +637,7 @@ Order: S-338, then S-339, then sync once. Both are small and touch no sound file
 
 ## S-338: Put Cinzel and JetBrains Mono inside the game
 
-Status: ready
+Status: built, checked (Test 151, Studio 214a4b3: fonts bundled, the Google Fonts links are gone)
 Prewritten code: no (Claude tested the same steps on a scratch copy of Studio cc62619: lint and build pass, both fonts load, the page contacts no Google font address)
 Goes with: docs/IT-PROPOSAL.md, "Owed before Stage 1", item 4. Why: the game asks Google's font servers for these two fonts on every load. With them inside the game, the only addresses left are the game's own site and the speech scorer, which is simpler for school IT and for the privacy page: https://jimmaoscott-lang.github.io/rift-runners/privacy.html
 
@@ -539,7 +679,7 @@ Built site contains the Cinzel 600, 700 and 800 files and JetBrains Mono 500 and
 
 ## S-339: Chrome backup checker becomes a teacher switch, off by default
 
-Status: ready
+Status: built, checked (Test 151, Studio 214a4b3: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-339, 7 edits, tested on a scratch copy of Studio cc62619)
 Goes with: docs/IT-PROPOSAL.md, "Owed before Stage 1", item 3. Why: Chrome's own speech engine sends audio to Google. Azure already judges every spoken word. The switch is off, so no audio goes to Google, and a teacher can turn it on if a class needs the backup.
 
@@ -613,13 +753,13 @@ audio.ts equals studio-code/S-336 applied to 47e50c4; s336.test.mts 6 of 6; s336
 
 ## W6-L4 Storm Gantry: Words batch fix (stage 4, Dec 20, Test 148)
 
-S-335 ran (Test 150) and did not fix the sound file. See the fix batch above for the order now.
+S-335 ran (Test 150) and did not fix the sound file. Replaced by S-337 (the Storm Gantry sound batch at the top).
 
 ---
 
 ## S-335: Storm Gantry clips: the words sound file did not reach GitHub
 
-Status: built; the sound file did not sync again (Test 150, Studio cc62619: manifest moved, sprite.mp3 unchanged at 33,162,477 bytes; AI Studio's copy is 34,910,637). Replaced by the words pack split (S-337, to be written)
+Status: built; the sound file did not sync again (Test 150, Studio cc62619: manifest moved, sprite.mp3 unchanged at 33,162,477 bytes; AI Studio's copy is 34,910,637). Replaced by S-337 (do not run S-335 again)
 Prewritten code: no (audio only)
 Goes with: Test 148, problem 1. Run after S-336 and before S-329. Sync now.
 
@@ -662,6 +802,8 @@ Run in this order. Each batch ends with a sync.
 2. **Words batch:** S-327, then S-328 (Sync now), then S-329 (Sync now). Then tell Claude, so the listening page can be rebuilt (stage 4).
 3. **World batch:** S-330, S-331, S-332, then S-333 (Sync now), then S-334 (Sync now). Then tell Claude for the stage 6 test.
 
+Dec 21: S-326 to S-328 and S-330 to S-332 are in. S-329 and S-333 were rewritten for the new words2 sound file; they are in the Storm Gantry sound batch at the top of this file, after S-337. The first versions are in docs/archive/STUDIO-PROMPTS-ARCHIVE.md.
+
 The World batch does not wait for the listening page; it may run the same day.
 
 ---
@@ -702,47 +844,9 @@ Diff is drawing only; s330_332.test.mts; w6l4_play.py at both sizes; stage 6 tes
 
 ---
 
-## S-333: Nine new clips for the Storm Gantry cards
-
-Status: on hold: do not run. Same reason as S-329; retargeted after S-337
-Prewritten code: no (audio only)
-Goes with: W6-L4 stage 5. Run after S-332. Sync now.
-
-Why: Nine words in the orders, scout reports and Intel cards have no clip yet. Every card word can be tapped and heard.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-333: nine word clips. Audio only: change no code. Do only this task.
-
-Voice Leda, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip. Check afterwards that sprite.mp3 itself changed and the nine clips play; S-319's manifest once synced without its sound file.
-1. buzz: /bʌz/.
-2. disaster: /dɪˈzæstɚ/, stress on sas.
-3. fix: /fɪks/.
-4. gantry: /ˈɡæntɹi/, stress on gan.
-5. hornet: /ˈhɔɹnɪt/, stress on hor.
-6. lose: /luz/ (rhymes with news).
-7. silo: /ˈsaɪloʊ/, stress on si.
-8. until: /ənˈtɪl/, stress on til.
-9. whole: /hoʊl/.
-The same list is docs/drafts/w6l4-card-ipa.json in the rift-runners repo.
-Then run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
-Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-333: nine clips for the Storm Gantry cards."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. In a Storm Gantry scout report, tap "hornet": you hear it in the recorded voice.
-3. Sync now.
-
-CLAUDE TESTS AFTER:
-Manifest has all nine and sprite.mp3 changed, no older clip moved; w6l4/clipgap.mts shows no word without a clip.
-
----
-
 ## S-332: Storm Gantry battle orders and scout reports
 
-Status: ready
+Status: built, checked (Test 151, Studio cbdde15: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-332)
 Goes with: W6-L4 stage 5. Run after S-331.
 
@@ -776,7 +880,7 @@ Studio equals studio-code/S-332; s330_332.test.mts 7 of 7; w6l4_play.py at both 
 
 ## S-331: Storm Gantry map, waves and health
 
-Status: ready
+Status: built, checked (Test 151, Studio cbdde15: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-331)
 Goes with: W6-L4 stage 5. Run after S-330.
 
@@ -811,7 +915,7 @@ Studio equals studio-code/S-331; Lab BUILT=1 plan A Expert 8 of 8; w6l4_play.py.
 
 ## S-330: Missile Silo, Airship and Hornet Drone
 
-Status: ready
+Status: built, checked (Test 151, Studio cbdde15: equals the prewritten code byte for byte)
 Prewritten code: yes (studio-code/S-330)
 Goes with: W6-L4 stage 5 (Build B, World). Run after the Words batch (S-327 to S-329) is synced.
 
@@ -841,39 +945,6 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 Studio equals studio-code/S-330; s330_332.test.mts after S-332.
-
----
-
-## S-329: Storm Gantry clips: tap choices
-
-Status: on hold: do not run. It appends to the words sound file, which can no longer sync; it will be retargeted to the new words pack after S-337
-Prewritten code: no (audio only)
-Goes with: W6-L4 stage 3. Run after S-328. Sync now.
-
-Why: Students hear each tap choice beside the real word, so every made-up choice needs a voice that differs from the word.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-329: Storm Gantry tap choice clips. Audio only: change no code. Do only this task. S-328 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
-
-Voice Leda for every clip, as in BUILD.md section 5. Pack them into public/assets/audio/words/sprite.mp3 and its manifest. Do not move or re-record any existing clip. Check afterwards that sprite.mp3 itself changed.
-1. Choice clips, 151. The full list and how each one sounds is docs/drafts/w6l4-choice-ipa.json in the rift-runners repo (sound spellings in IPA). Record every key in that file. Watch these:
-   - Each choice is made up and must sound different from its real word. Say exactly the sound spelling.
-   - Many long-word choices change one vowel in one part: fantostic is /fænˈtɑstɪk/ ("fan-TOSS-tick"), never "fantastic". talescope is /ˈtæləskoʊp/.
-   - Two-vowel choices often read the pair as one sound: quite is /kwaɪt/ (the real word quite), lin is /lɪn/, dite is /daɪt/, crel is /kɹɛl/. Say one beat, never the two-part word.
-   - Stress the part after the mark ˈ.
-2. Run npm run check:audio. A new clip may show only one reason: "extra key not in docs/word-ipa.json". Any other reason on a new clip must be fixed.
-3. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-329: Storm Gantry tap choice clips."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; check:audio shows no new clip with a reason other than "extra key".
-2. In Storm Gantry, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
-3. Sync now. Then tell Claude, so the listening page can be rebuilt.
-
-CLAUDE TESTS AFTER:
-Manifest holds all 151 choices, no older clip moved; s327.test.mts with CLIPS=1; merge both drafts into docs/word-ipa.json; rebuild the listening page and the learning card page (stage 4).
 
 ---
 

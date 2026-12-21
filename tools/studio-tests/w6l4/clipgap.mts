@@ -3,7 +3,7 @@
 import * as fs from 'fs';
 const REPO = process.env.REPO || '/home/user/rift-runners';
 const B: any = await import(process.cwd() + '/src/data/battleOrders.ts');
-const m = JSON.parse(fs.readFileSync('public/assets/audio/words/manifest.json', 'utf8')).en;
+const m = { ...JSON.parse(fs.readFileSync('public/assets/audio/words/manifest.json', 'utf8')).en, ...(fs.existsSync('public/assets/audio/words2/manifest.json') ? JSON.parse(fs.readFileSync('public/assets/audio/words2/manifest.json', 'utf8')).en : {}) }; // S-337: words and words2
 const d1 = JSON.parse(fs.readFileSync(REPO + '/docs/drafts/w6l4-word-ipa.json', 'utf8'));
 const d2 = JSON.parse(fs.readFileSync(REPO + '/docs/drafts/w6l4-choice-ipa.json', 'utf8'));
 const S = fs.readFileSync('src/data/scoutReports.ts', 'utf8'); const blk = S.slice(S.indexOf("'w6-l4': ["));

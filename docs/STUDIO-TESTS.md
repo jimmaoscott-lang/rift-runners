@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 151: S-330 to S-352 pass; S-337 (the words pack split) written and tested (Studio 2b5d32c, December 21)
+
+Mr. Scott ran every prompt dated Dec 20 that was ready, in six syncs: S-330 to S-332 (cbdde15), S-338 to S-342 (214a4b3), S-343 and S-344 (f4cdfa2), S-345 to S-347 (1fc915b), S-348 to S-350 (ff27e6b), S-351 and S-352 (2b5d32c). S-329, S-333 and S-334 were held, as asked.
+
+- **Code match:** each of the 17 prewritten prompts, replayed on the commit before its sync, gives the synced files byte for byte (every file in src/). The only other change is S-338, written by AI Studio: the three Google Fonts lines are gone from index.html and Cinzel (600, 700, 800) and JetBrains Mono (500, 600) are bundled from @fontsource (OFL).
+- **Lint, build:** pass. Unit: `s330_332.test.mts` 7 of 7, `s336.test.mts` 6 of 6.
+- **Browser, 1366 x 768 and 1093 x 614:** `w6l4/w6l4_play.py` 31 of 31 both (Silo, Airship, Hornet Drone jam and "Jam" badge, scout report Hide and Look back, Battle Order); `s340_342.py` 22 of 22 both; `s343_352.py` 20 of 20 both; `s336/s336_play.py` 16 of 16 and 15 of 15; `w6l4/s327_words_play.py` 9 of 11 both (the two known misses: Storm Gantry clips past the end of the words file, S-329 not run).
+- **Privacy page:** accurate. The built game names only two outside addresses, the teacher's Sheet (script.google.com) and the speech scorer; no Google Fonts. The Chrome backup checker is off by default and shows only in Teacher Mode.
+- **S-337 (new, prewritten, [studio-code/S-337](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-337)):** words/sprite.mp3 is closed at exactly the GitHub file (33,162,477 bytes, SHA-256 7935828b...); Storm Gantry and later clips go into a new, small words2/sprite.mp3. AI Studio's copy has always grown by appending (the file's header still holds its old frame count), so cutting its copy to 33,162,477 bytes gives the GitHub file; check:audio confirms by SHA-256. AI Studio moves its own 185 recorded clips into words2, so no new voice credits. audio.ts reads both manifests (a missing words2 is skipped); check-audio.mjs checks both files and refuses an append to words/, a key in both, a wrong layout, or words2 past 20 MB.
+- **S-337 tests on a scratch copy of 2b5d32c** with a stand-in words2 (185 real clips cut and re-encoded the way AI Studio is told to, then 160 more appended as S-329 and S-333 will): edit file gives the tested audio.ts; lint, build; `s337.test.mts` 11 of 11; [s337_play.py](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/s337/s337_play.py) 20 of 20 and 19 of 19 (Storm Gantry's word and parts play from words2 and equal a full decode sample for sample; World 1 and Cloud Deck unchanged; no words2: older words still play); `s327_words_play.py` 11 of 11 both; `s327.test.mts` CLIPS=1 7 of 7; `clipgap.mts` no gap. check:audio's lines for the words file are the same 211 older ones as before, key for key; re-encoding added no new failure.
+- **Rewritten:** S-329 and S-333 now add to words2 (old versions moved to the prompts archive). The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) now reads words2 too (checked with and without it).
+- **Not tested:** AI Studio's own cut and encode, the real sync, a real Chromebook, audio by ear, a real mic or permission bubble. S-349 (the stray 0) has no browser check.
+
+**Problems:**
+1. Rank 2 (sure, unchanged): every Storm Gantry word, rune and part is still silent on the live game, and the 151 tap choices and 9 card words are not recorded. Fix: [S-337](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), then S-329, then S-333, each with Sync now.
+2. Rank 4 (note, not new): check:audio already lists about 211 older clips (mostly "end not quiet") that predate this work. They play; nothing to do now.
+
+**By hand (Mr. Scott):** after S-337 is live, Storm Gantry "Hear the word" and the parts of a long word on the Chromebook. When convenient: the Basic Training results screen has no stray 0 (S-349); titles still look the same (S-338); in Teacher Mode, Settings shows the Chrome backup checker set to Off (S-339).
+
+---
+
 ## Test 150: S-335 recorded the clips, but the words sound file did not sync again (Studio cc62619, December 20)
 
 Mr. Scott ran S-336 (7758a29) and S-335 (cc62619). He is out of AI Studio time until the morning of Dec 21; S-329 was not run.
