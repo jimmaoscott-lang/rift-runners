@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026 (later still): AI Studio's voice process reviewed (Opus)
+
+Studio 6eb057f (docs/VOICE-RECORDING.md). Sound method: blind check, phonetic text only, live voice with coaching for look-alikes, byte-exact append. Two gaps fixed in S-355 and AI-STUDIO.md: the blind check now must match the "Must sound like" column part by part (it passed crundofesp heard as "kroon"), and look-alikes skip the standard voice. Watch: the live Leda may not match the standard Leda on one card; Mr. Scott uses Play row.
+
+---
+
 ## Dec 21, 2026 (later): S-354 checked (Opus)
 
 Studio a38bd0c. Test 157: exactly the 4 clips appended in Leda, BUILD.md voices line word for word, words/ unchanged; inner gaps measured. crundofesp heard by AI Studio as "kroon": his ear decides. The new voice process is not in the repo; asked for AI Studio's reply.

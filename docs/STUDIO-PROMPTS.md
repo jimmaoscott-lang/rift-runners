@@ -98,7 +98,10 @@ Voice Leda, American English, one word, normal speed, no pause in the middle. Al
 | alkitude | words2 | AL-kih-tood | AL + kih + tood (as in "food") | altitude |
 | kagleb | new | KAG-leb | KAG (as in "bag") + leb (as in "web") | kagteb, kagdeb |
 
-Check each take before packing: have the model write down what it hears. Reject any take it writes as a word in the "Must NOT sound like" column, and record it again. In your reply, list each key with what the model heard.
+Record with the process in docs/VOICE-RECORDING.md (S-354), with these changes:
+- Skip Step 1 for these 13. The standard voice already misread most of them, so go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column).
+- Step 3, stricter: the blind check must match the "Must sound like" column part by part, not only avoid the "Must NOT" words. Reject a take if any part has a different vowel (for example "kroon" where the column says KRUN, or "uh" where it says AM), a missing or extra consonant, or a pause in the middle. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+In your reply, list each key with the blind check's spelling and IPA, which step recorded it, and how many tries it took.
 
 Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append the 13 new takes to the end of public/assets/audio/words2/sprite.mp3. For skyscroper and alkitude, point their words2 entries at the new takes. For the 10 keys marked "words", add words2 entries and delete their entries from public/assets/audio/words/manifest.json (a key may be in only one manifest). Add kagleb to words2. Do not move any other clip. Old takes stay in the files, unused.
 
