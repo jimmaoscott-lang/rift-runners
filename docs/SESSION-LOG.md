@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026 (night, last): W6-L4 closed (Opus)
+
+Mr. Scott playtested Storm Gantry and approved. Golden set saved on Studio 98a714c (scratch bot.ts returning allEvaluated): Expert best 20/20, Hard best 19/20; W6-L1 to W6-L3 golden 0 moved. His AI Studio time is out for about 11 hours; S-357 and S-358 wait. Next: the W6-L5 Overlord Spire brief in a fresh Opus chat.
+
+---
+
 ## Dec 21, 2026 (night, later): his full recheck; four new tap choices; rune speech probe; unused clips hidden (Opus)
 
 Studio 98a714c. Test 159. His list: sangstorm, chelter, collact, soalid still wrong; kagdeb, cruntifesp, anergy unused. New choices sankstorm, shelper, colluct, sohlid (w6l1_list.py, w6l2_list.py, word-plan.json drops the shelter sh/ch set in w6-l1 and w6-boss, DESIGN.md). S-357 (record) and S-358 (prewritten, scratch-tested: lint, build, choice checks 0 flags, w6l1_play 29/29, w6l2_play 42/42 both sizes). The speech worker is reachable from this session: new rune_speak_check.mts on 15 World 6 runes passed every misread too; runes stay tap only, folded into the robot voice mic test. build.py writes UNUSED (17 clips) and the page hides them; w6l1_clips.py gains sank, luct, per and leb. Next: S-357, S-358.
