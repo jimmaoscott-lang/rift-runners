@@ -65,7 +65,7 @@ words2 manifest gains exactly the 4 keys, no other clip moved, words/ unchanged;
 
 ## S-355: Re-record 12 clips from Mr. Scott's full listening check, and record kagleb
 
-Status: ready
+Status: built in part (Studio 3a49fc1, Dec 21, Test 158: 7 of 13 in; sangstorm, chelter, collact, prottect, soalid and skyscroper failed 5 tries and get new choices instead)
 Prewritten code: no (audio only)
 Goes with: Mr. Scott's listening list, Dec 21 (his check of every clip, in the jimmaoscott browser). Sync now.
 
@@ -123,7 +123,7 @@ words2 gains exactly the 10 moved keys and kagleb, and skyscroper and alkitude p
 
 ## S-356: Swap three made-up tap words the voice could not say
 
-Status: ready
+Status: built and tested (Studio 98a714c, Dec 21, Test 158)
 Prewritten code: yes, [studio-code/S-356](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-356) (tested on a scratch copy of 18fda22)
 Goes with: S-354 and S-355 (clips first). W6-L4 stage 7. Sync now.
 

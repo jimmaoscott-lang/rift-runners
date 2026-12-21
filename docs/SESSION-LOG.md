@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026 (night, late): S-355 and S-356 checked; listening page rebuilt (Opus)
+
+Studio 98a714c. Test 158. S-355 in part: rairm, plastic, ansect, ampact, jondig (moved out of words), kagleb and alkitude in words2; sangstorm, chelter, collact, prottect, soalid and skyscroper failed 5 tries. S-356 equals its edits exactly. check:audio, s327 CLIPS=1 7/7, clipgap none, w6l1_play 29/29, w6l4_play 31/31, s327_words_play 11/11, s333_play 13/13 (needs vite preview for byte ranges) at both sizes. Listening page rebuilt with CHANGED_SINCE the merged 18fda22 manifest and extras in the order x09 to x01, x00a, x00, x00b, x000 (keeps the old section order): 11 under Changed only. Next: his list, plus new choices for the six.
+
+---
+
 ## Dec 21, 2026 (later still): AI Studio's voice process reviewed (Opus)
 
 Studio 6eb057f (docs/VOICE-RECORDING.md). Sound method: blind check, phonetic text only, live voice with coaching for look-alikes, byte-exact append. Two gaps fixed in S-355 and AI-STUDIO.md: the blind check now must match the "Must sound like" column part by part (it passed crundofesp heard as "kroon"), and look-alikes skip the standard voice. Watch: the live Leda may not match the standard Leda on one card; Mr. Scott uses Play row.

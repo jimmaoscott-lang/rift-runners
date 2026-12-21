@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 158: S-356 passes; S-355 in part, 7 of 13 clips (Studio 98a714c, December 21)
+
+- S-355 (3a49fc1): words2 349 to 355. In: rairm, plastic, ansect, ampact, jondig (all five moved out of the words manifest, none in both), kagleb, and alkitude re-pointed to a new take. Nothing else moved; words/sprite.mp3 unchanged (closed at 33,162,477 bytes). AI Studio left out six after 5 failed tries each: sangstorm, chelter, collact (Skyport Docks), prottect, soalid (Hangar Nine), skyscroper (Storm Gantry). Those six still play their old takes, which he marked Wrong.
+- S-356 (98a714c): level1.ts equals the studio-code/S-356 edits applied to 6eb057f, byte for byte; cruntifesp, anergy and kagdeb appear nowhere in src/.
+- check:audio: words 3,927, words2 355; no line names a new key; the 199 older lines only. Lint and build pass.
+- Tests: s327.test.mts CLIPS=1 7 of 7; clipgap.mts none missing; w6l1_play.py 29 of 29, w6l4_play.py 31 of 31, s327_words_play.py 11 of 11, s333_play.py 13 of 13 (vite preview), all at 1366 x 768 and 1093 x 614.
+- Measured (log-spectrum distance, higher means less alike): ansect, ampact and jondig moved further from insect, impact and jundig than the old takes (3.24 vs 2.58, 3.73 vs 2.95, 3.72 vs 2.50); alkitude a little (2.83 vs 3.03 is closer: his ear decides).
+- Listening page rebuilt (CHANGED_SINCE the 18fda22 manifests, the last page build): 11 under Changed only (the 7 S-355 clips plus the 4 S-354 clips), same 43 sections in the same order, only the three S-356 rows changed; checked headless at both sizes, 0 console errors.
+
+Ranked problems:
+1. Six tap choices still sound like the real word (sangstorm, chelter, collact, prottect, soalid, skyscroper). A student who taps one hears "sandstorm" or "shelter" and loses the point of the choice. Sure: he marked them Wrong and the voice could not say them in 5 tries. Fix (Claude's reading call, next session, with his list): swap each for a choice the voice can say, as S-356 did for kagdeb.
+- Not tested: audio by ear, the live site (not in this session's network).
+
+---
+
 ## Test 157: S-354 passes (Studio a38bd0c, December 21)
 
 - words2 345 to 349: exactly onergy, crundofesp, crandofesp and crunlofesp, appended; no other clip moved, Spanish unchanged; words/, src/ and scripts/ unchanged. All four in Leda (the voice rule holds: the rune and its choices share one voice).
