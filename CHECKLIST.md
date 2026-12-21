@@ -534,7 +534,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: the rewritten S-329, Sync now (Studio 576c04b; Test 153: passes)
   - [x] Mr. Scott: S-333 (Sync now), then S-334 (Sync now) (Studio f88ac26, af975d9; Test 154: both pass)
   - [x] Claude (Dec 21, Test 153): S-329 checked; choice draft merged (docs/word-ipa.json 4,248); listening page rebuilt (reads words2; 336 under Changed only)
-  - [x] Claude (Dec 21, Test 154): S-333 checked (in words2, nothing moved); s337_play.py, s327_words_play.py, s327.test.mts CLIPS=1 and new s333_play.py pass (served locally; the live site was blocked); card draft merged (docs/word-ipa.json 4,257); listening page rebuilt with a Storm Gantry card words section
+  - [x] Claude (Dec 21, Test 154): S-333 checked (in words2, nothing moved); s337_play.py, s327_words_play.py, s327.test.mts CLIPS=1 and new s333_play.py pass, locally and on the live site; card draft merged (docs/word-ipa.json 4,257); listening page rebuilt with a Storm Gantry card words section
   - [x] Mr. Scott: listening page, Changed only; Copy my list (stage 4 listen; Dec 21: seven wrong, plus embty, which is no longer used)
   - [x] Claude: the words pack split is S-337 (Dec 21). From W6-L5 on, new clips go to words2; check:audio fails when words2 passes 20 MB, then Claude starts words3 (a one-line WORD_PACKS change plus a PACKS entry in check-audio.mjs)
   - [ ] Mr. Scott: after S-337 is live, in Storm Gantry tap "Hear the word" and the parts of a long word on the Chromebook
