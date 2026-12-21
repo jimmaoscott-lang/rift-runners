@@ -8,7 +8,7 @@ Written December 21, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 |---|---|
 | Level number | **W6-L5 is the World 6 boss level** (`plannedLevels.ts`: Overlord Spire, the Orbital Laser, the Skyport Overlord, the Escort Gunship). The Studio already lists w6-l5 as a Rift Seal level (`readingExtras.ts`). |
 | Words, runes | Pool in `docs/word-plan.json` (entry `w6-boss`): 64 real words and 12 runes, every one from W6-L1 to W6-L4, 4 Spanish swap sets, 0 flags in both checkers. Locks: the four ways to split, grouped (section 10). |
-| Map | Sketched (section 1). Mr. Scott paints it next (stage 1b). |
+| Map | Sketched (section 1); Mr. Scott said yes to it (Dec 21) and paints it on Dec 22 (stage 1b). |
 | Tower and creatures | Orbital Laser at its planned numbers, with "aim at the strong one" as its default. Escort Gunship at its planned numbers. **The Overlord at 3,600 health** (planned 6,200), with a new boss rule, Escort Call (section 4). |
 | Waves and balance | Draft waves with the Overlord near the end of the Final Wave and a pack of jets right behind it (**Mr. Scott's idea**, section 5). Draft health on the sketch: Easy 0.20, Normal 0.38, Hard 0.33, Expert 0.33. |
 | Checks | On the sketch: rule 3 passes on Hard (worst tower 9 under, limit 15). Ground-hold check passes at full trap power. |
@@ -185,6 +185,8 @@ World 6 split its patterns finer than this, so the boss uses lock groups: the co
 3. **Fixes and balance** from stage 6, and the victory video when it is ready.
 
 ## 13. Questions for Mr. Scott
+
+**Answered Dec 21: yes to all three.** The map as sketched, Escort Call with 2 Escort Gunships at two thirds and one third (no shell pulse), and the Overlord at 3,600 health. He paints the map on Dec 22; the level is on hold until then.
 
 1. **The map.** My pick: keep it as sketched ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L5-map-sketch.png)), one road down four terraces from the boss's gate, with the best ground in the middle. The other way: two rifts like Storm Gantry. A boss level reads better with one road and one door.
 2. **Escort Call.** My pick: at two thirds and one third of its health, the Overlord sends out 2 Escort Gunships. The other way: it also puts a shell on the creatures close to it for a few seconds (harder, and not tested yet).
