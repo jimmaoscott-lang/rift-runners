@@ -552,7 +552,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Claude (Sonnet): check S-357 and S-358; rebuild the listening page; he listens to the four
   - [x] W6-L4 stage 8: Mr. Scott playtested Storm Gantry and approved (Dec 21)
   - [x] W6-L4 stage 9 (Claude, Dec 21): closed; golden set saved on Studio 98a714c (tools/studio-tests/golden_98a714c_w6l4.json); W6-L1 to W6-L3 golden 0 moved
-  - [ ] W6-L5 Overlord Spire (boss) stage 1 brief (Claude, Opus; no AI Studio needed)
+  - [x] W6-L5 Overlord Spire (boss) stage 1 brief (Claude, Opus, Dec 21): docs/BRIEF-W6-L5.md, map sketch, orders, scout reports and Seal (docs/W6-L5-ORDERS-AND-SEAL.md), pool in word-plan.json (w6-boss), art list Level 5. Boss order near the end of the Final Wave (Mr. Scott's idea)
+  - [ ] Mr. Scott: answer the three W6-L5 questions (brief, section 13: map, Escort Call, Overlord health 3,600)
+  - [ ] Mr. Scott: paint the W6-L5 map (art list W6-L5-A) and sync; sprites W6-L5-B to D in the same sitting or later
+  - [ ] W6-L5 stage 1b (Claude, Opus): trace the map; set health again on the real map; Test Plans at the final Normal number
+  - [ ] W6-L5 boss victory video (Mr. Scott, when convenient; no flashes)
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list
 - [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):

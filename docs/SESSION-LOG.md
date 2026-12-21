@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026 (night, after close): W6-L5 Overlord Spire stage 1 brief (Opus)
+
+Studio 98a714c, read only; Lab on a scratch copy. Brief docs/BRIEF-W6-L5.md, sketch docs/W6-L5-map-sketch.png, docs/W6-L5-ORDERS-AND-SEAL.md, art list Level 5, DESIGN.md section 31, word-plan.json w6-boss rewritten (4 locks with lockGroups, reuseRunes, 64 words, 12 runes). check_decodable.py reads lockGroups and reuseRunes (plan check: same 7 older flags). Lab tools in tools/power-plan/step9w6l5 (patch_overlord.py adds Escort Call and laser damage for the orbital beam to the scratch sim). Findings: a boss crosses any road in about 37 s on Normal, so road length buys no time; at 6,200 no plan beat the Overlord, so 3,600. Mr. Scott asked mid-session to move the boss later in the wave, near the end with a big group behind it: adopted (5th of 6 groups, jets behind). Draft health 0.20 / 0.38 / 0.33 / 0.33; plan A (planopt search) Expert 8/8 Anchor 20 (95% reader); rule 3 worst 9 under; ground-hold passes. Three questions in brief section 13. Next: he answers and paints the map; stage 1b (Opus).
+
+---
+
 ## Dec 21, 2026 (night, last): W6-L4 closed (Opus)
 
 Mr. Scott playtested Storm Gantry and approved. Golden set saved on Studio 98a714c (scratch bot.ts returning allEvaluated): Expert best 20/20, Hard best 19/20; W6-L1 to W6-L3 golden 0 moved. His AI Studio time is out for about 11 hours; S-357 and S-358 wait. Next: the W6-L5 Overlord Spire brief in a fresh Opus chat.

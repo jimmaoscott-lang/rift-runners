@@ -343,3 +343,75 @@ Make a game sprite of a Gun Drone creature for a teen fantasy tower defense game
 ### Effects drawn by code (written with the World prompt)
 
 The missile: it rises from the silo, arcs across the map with a thin smoke trail and ends in one round burst ring (no flash; with Reduced Motion the burst ring alone shows). The jam: a short spark line from the Gun Drone to the tower, then the tower is drawn dimmed with a small crossed-bolt badge and the word "Jam" above it until it works again, so color is never the only signal. The Airship: when it is shot down it sinks a little and three Jet Troopers step out where it was.
+
+## Level 5: Overlord Spire (World 6 boss)
+
+Reading lesson: the boss review of every way to split a word (bas-ket, ro-bot, can-dle, fan-tas-tic). The map: the Skyport Overlord's spire stands at the top middle of a floating sky fortress. The rift opens at the spire's gate, and one road comes down four terraces as switchbacks (west, east, west, east) to the Rift Anchor, a signal beacon, at the foot. Open sky on both flanks and on both sides of the spire. New tower: Orbital Laser. New creatures: Escort Gunship and the boss, the Skyport Overlord. Brief: [docs/BRIEF-W6-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L5.md) (sections 1, 3, 4 and 11).
+
+**Order for W6-L5 (map first):** the map (W6-L5-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W6-L5-B to D) can be banked in the same sync or any time before the World sitting.
+
+### [ ] W6-L5-A. Map: Overlord Spire
+
+- **Where used:** the battlefield of W6-L5. Claude traces the road, the open sky and the tower ground on it (stage 1b), so the road and sky shapes must follow the layout below and the sketch [docs/W6-L5-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L5-map-sketch.png) (grey = fortress floor, blue = open sky, dark = the spire).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The spire:** the base of a tall dark tower at the top middle, from 0.42 to 0.58 wide and from the top edge down to 0.08. Seen from above, so only its wide base and lower walls show, with a great gate facing south. No tower can stand on it.
+  - **The rift** in the gate at (0.50, 0.10).
+  - **Open sky, west:** from the left edge to 0.42 wide and from the top edge down to 0.14, and the west flank from the left edge to 0.12 wide, from 0.14 down to 0.80.
+  - **Open sky, east:** from 0.58 wide to the right edge and from the top edge down to 0.14, and the east flank from 0.88 wide to the right edge, from 0.14 down to 0.80.
+  - **The fortress floor:** everything else, including the whole bottom band from 0.80 down (the Rift Locks bar sits in its left part).
+  - **The road:** from the rift south to (0.50, 0.20), west to (0.30, 0.20), south to (0.30, 0.36), east to (0.70, 0.36), south to (0.70, 0.52), west to (0.30, 0.52), south to (0.30, 0.68), east to (0.50, 0.68), south to the Anchor at (0.50, 0.78). Four terraces, each one step lower than the one above.
+  - **The Rift Anchor** at (0.50, 0.78): a signal beacon, a steel mast with a glass lamp that glows amber.
+- **Must show:** a floating sky fortress of dark steel and pale stone in a clear high sky, with the four terraces as low steps of the floor, short railings at the terrace edges, vents, cable runs and a few crates near the flanks. Keep the floor open for towers (no painted pads, no large objects between the terraces).
+- **Keep clear of:** road, rift or Anchor in the bottom-left corner (the Rift Locks bar sits there).
+- **Spec:** `src/assets/images/map_w6_l5_overlord_spire_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** the spire's base at the top middle with the rift in its gate; one road that zigzags down four terraces to the beacon; open sky on both sides of the spire and down both flanks, clearly a drop; no road crosses open sky; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Overlord Spire in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg) and the same sky city as the Cloud Deck map (src/assets/images/map_w6_l3_cloud_deck_1797725024372.jpg) and the Storm Gantry map (src/assets/images/map_w6_l4_storm_gantry_1797795462228.jpg), but this is a floating sky fortress of dark steel and pale stone, seen from above, high in a clear sky. Positions are fractions of the picture's width and height, from the top left. At the top middle, from 0.42 to 0.58 of the width and from the top edge down to 0.08 of the height, stands the wide base of a tall dark spire with a great gate facing south. A purple swirling rift fills the gate at (0.50, 0.10). Open sky with rough, broken edges, showing layered clouds far below, clearly a drop: on the west from the left edge to 0.42 of the width and from the top edge down to 0.14 of the height, and down the west flank from the left edge to 0.12 of the width, from 0.14 down to 0.80 of the height; on the east the same, mirrored (from 0.58 of the width to the right edge at the top, and from 0.88 of the width to the right edge down the flank). Everything else is fortress floor, including the whole bottom band below 0.80. The road is a stone walkway a little lighter than the floor, the same width as Saltglass Shore's road. It starts in the rift, runs south to (0.50, 0.20), west to (0.30, 0.20), south to (0.30, 0.36), east to (0.70, 0.36), south to (0.70, 0.52), west to (0.30, 0.52), south to (0.30, 0.68), east to (0.50, 0.68), and south to (0.50, 0.78). So it zigzags down four terraces, each one a low step below the one above, with short steel railings along the terrace edges. No road crosses open sky. At (0.50, 0.78) stands a signal beacon: a steel mast with a glass lamp that glows soft amber. Vents, cable runs and a few crates sit near the flanks only. Keep the floor open: no painted pads, no large objects between the terraces, no parked ships, no text.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with a sky fortress instead of a beach. A detailed hand-inked illustration with real texture everywhere: worn steel plates with rivets, pale stone blocks with cracks, iron railings and cable runs, and layered clouds far below in the open sky. Natural, slightly muted colors, cooler and a little brighter than Storm Gantry, but the road and the floor stay easy to tell apart. Every open sky edge is irregular (broken stone, jutting beams), never a neat geometric shape. Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. No buildings except the spire's base and the beacon. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w6_l5_overlord_spire_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W6-L5-B. Orbital Laser (tower sprite)
+
+- **Where used:** the new tower (code id `orbital`, cost 230). Tower bar, Loadout, Level Report, Intel and the map. A beam comes down from the sky onto one target anywhere on the map and grows stronger the longer it stays on it.
+- **Must show:** a ground dish that aims at the sky: a round steel dish on the usual barrel base with iron bands and one purple rift gem, its face turned straight up, a thin white-blue beam of light rising from its center into the air, and a small ring of three focusing lenses held above the dish on thin arms.
+- **Different from:** the Radar Tower (a dish that scans sideways, no beam), the Prism (a crystal that splits light), the Missile Silo (a low silo with a missile): this one is a dish facing up with a thin beam going straight up.
+- **Spec:** `src/assets/images/sprite_orbital_laser_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Seen from the front and a little above. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see an upturned dish with a thin beam going up; not a radar dish turned sideways; closed dark outline; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of an Orbital Laser defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A round steel dish on a barrel base with iron bands and one small purple gem. The dish faces straight up at the sky. Three small glass focusing lenses are held in a ring above the dish on thin brass arms, and a thin white-blue beam of light rises from the center of the dish straight up and out of the top of the picture. Brass trim and dark steel. No sideways radar dish, no crystal, no missile. Seen from the front and a little above. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_orbital_laser_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W6-L5-C. Escort Gunship (creature sprite)
+
+- **Where used:** the new flier (code id `gunship`, health 600, metal coat). Called "the escort" in the battle orders. It flies with the Overlord, and the Overlord sends more when it is hurt.
+- **Must show:** a compact armored flying ship: a wedge-shaped steel hull with brass trim, two short swept wings each with a round turbine, one purple glowing cockpit window at the front, and a small banner fin at the back in the Overlord's dark purple. Facing right, seen from the side and a little above.
+- **Different from:** the Airship (a long plated balloon), the Jet Trooper (a robot shaped like a person), the Hornet Drone (a small banded insect shape), the Sky Glider (a narrow gray glider): this one is a short, heavy wedge with two turbines.
+- **Spec:** `src/assets/images/sprite_escort_gunship_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a heavy wedge ship with two turbines; not a balloon, not a person, not an insect; not cute, not a toy.
+- **Art request:**
+
+```
+Make a game sprite of an Escort Gunship creature for a teen fantasy tower defense game, in the same style as the Airship sprite (src/assets/images/sprite_airship_1797795752833.jpg). A compact armored flying war ship: a wedge-shaped hull of dark riveted steel with brass trim, two short swept wings each holding one round turbine, one purple glowing cockpit window at the front, and a small fin at the back painted dark purple. No balloon, no person shape, no insect wings. Facing right, seen from the side and a little above. Menacing, not cute, not a toy. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_escort_gunship_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W6-L5-D. The Skyport Overlord (boss sprite)
+
+- **Where used:** the World 6 boss (code id `overlord`, drawn 1.6 times a normal creature). Called "the overlord" in the battle orders. It walks the road with a metal coat and a shell (shield) that only beams of light and zaps pass.
+- **Must show:** a towering war robot that rules the sky fortress: a heavy steel body with brass trim, a high crowned head with one wide purple visor, a glowing blue-white shield ring around its chest, wide shoulder plates, and a long dark purple cape of armored plates. It walks. As impressive as the Ashfall Titan and the Leviathan.
+- **Different from:** the Riot Mech (a squat tank robot), the Storm Mech (a broad robot with storm coils): this one is tall, crowned and caped, clearly a ruler.
+- **Spec:** `src/assets/images/sprite_skyport_overlord_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 90% of the square. Facing right, seen from the front and a little above.
+- **Check it:** at 64 pixels you see a tall crowned robot with a cape and a glowing ring on its chest; not cute, not a toy.
+- **Art request:**
+
+```
+Make a game sprite of the Skyport Overlord, the boss of a sky world in a teen fantasy tower defense game, in the same style as the Ashfall Titan sprite (src/assets/images/sprite_ash_titan_1797526822645.jpg). A towering war robot that rules a floating sky fortress: a heavy body of dark riveted steel with brass trim, a high crowned head with one wide glowing purple visor, broad shoulder plates, a glowing blue-white shield ring floating around its chest, and a long cape of dark purple armored plates. It is walking, facing right, seen from the front and a little above. Tall, crowned and commanding, clearly a ruler, not a squat tank. Menacing, not cute, not a toy. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_skyport_overlord_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+The Orbital beam: a thin white-blue line comes down from the top of the screen onto its target and grows a little wider and brighter each second it stays on the same target (no flash; with Reduced Motion the line keeps one width and a small number shows the charge). The Overlord's shell: a soft blue ring around it; a hit that the shell halves shows a small ring flicker, a beam or a zap passes through it. Escort Call: when the Overlord is hurt to two thirds and to one third, two Escort Gunships fly out of its back. The boss victory video (as for the other bosses): Mr. Scott makes it when convenient; no flashes.

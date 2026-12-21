@@ -1,0 +1,19 @@
+Ground-hold check, w6-l5, Expert health 0.33, trapPower {}
+PASS wall  wall_flame.fix: wins 0/10, Anchor 0
+PASS share wall_flame.fix: top trap fog 12%  {"flame":78,"fog":12,"shocktrap":9,"spike":1}
+PASS wall  wall_flame_lens.fix: wins 0/10, Anchor 0
+PASS share wall_flame_lens.fix: top trap fog 12%  {"flame":78,"fog":12,"shocktrap":9,"spike":1}
+PASS wall  wall_prism.fix: wins 0/10, Anchor 0
+PASS share wall_prism.fix: top trap fog 4%  {"prism":89,"fog":4,"shocktrap":4,"meteor":2,"spike":1}
+PASS wall  wall_prism_lens.fix: wins 0/10, Anchor 0
+PASS share wall_prism_lens.fix: top trap fog 4%  {"prism":90,"fog":4,"shocktrap":4,"meteor":2,"spike":1}
+PASS wall  wall_rocket.fix: wins 0/10, Anchor 0
+PASS share wall_rocket.fix: top trap fog 5%  {"rocket":90,"fog":5,"shocktrap":4,"meteor":1,"spike":1}
+PASS wall  wall_rocket_lens.fix: wins 0/10, Anchor 0
+PASS share wall_rocket_lens.fix: top trap fog 5%  {"rocket":90,"fog":5,"shocktrap":4,"meteor":1,"spike":1}
+PASS wall  wall_tesla.fix: wins 0/10, Anchor 0
+PASS share wall_tesla.fix: top trap fog 8%  {"tesla":87,"fog":8,"shocktrap":4,"spike":1}
+PASS wall  wall_tesla_lens.fix: wins 0/10, Anchor 0
+PASS share wall_tesla_lens.fix: top trap fog 8%  {"tesla":87,"fog":8,"shocktrap":4,"spike":1}
+PASS plan A A_draft: wins 8/8, Anchor 20, top tower missile 24%  {"missile":24,"rocket":21,"harpoon":19,"plasma":13,"orbital":12,"sonic":4,"radar":2,"cryo":2,"meteor":1,"spike":1,"acid":1}
+GROUND-HOLD CHECK PASSES

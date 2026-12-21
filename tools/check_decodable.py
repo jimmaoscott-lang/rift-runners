@@ -275,7 +275,8 @@ def check_plan(path):
             continue
         taught = taught_at(lid)
         heart = hearts(world)
-        locks = set(lv["locks"])
+        # Dec 21 (W6-L5 boss): a level's lockGroups count more patterns toward its locks (as the game's lockKeyFor does).
+        locks = set(lv["locks"]) | set((lv.get("lockGroups") or {}).keys())
         prev = taught_at(order[order.index(lid) - 1]) if order.index(lid) > 0 else set(BASE)
         n_real = len(lv["realWords"])
         if n_real < lv["need"]["real"]:
@@ -332,7 +333,8 @@ def check_plan(path):
             count += 1
             w = e["w"]
             syl = e.get("syl")
-            if w in seen_runes:
+            # Dec 21 (W6-L5 boss): a boss level that reviews its world (reuseRunes) takes runes from the built levels.
+            if w in seen_runes and not lv.get("reuseRunes"):
                 flags.append(f"{lid} rune '{w}': also a rune in {seen_runes[w]}")
             seen_runes[w] = lid
             if w in all_real or P.cmu_has(w) or z(w, "en") >= 1.5:
