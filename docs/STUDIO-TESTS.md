@@ -4,6 +4,18 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 157: S-354 passes (Studio a38bd0c, December 21)
+
+- words2 345 to 349: exactly onergy, crundofesp, crandofesp and crunlofesp, appended; no other clip moved, Spanish unchanged; words/, src/ and scripts/ unchanged. All four in Leda (the voice rule holds: the rune and its choices share one voice).
+- BUILD.md: the Dec 21 word clip voices line, word for word.
+- check:audio: words closed, words2 349. Only new line: kagleb missing (expected until S-355). The older lines are unchanged (199).
+- Measured: each clip is one piece of sound (longest inner gap 110 ms in crandofesp, shorter than blinfatep's 250 ms, which he passed). crandofesp is slower (1.7 s of sound).
+- Watch (for his ear): AI Studio's own check wrote crundofesp as "kroon-doe-fesp" (uː). If it sounds like "croon", mark it Wrong.
+- AI Studio's new voice process is not in the repo: the commit holds only the clips, the BUILD.md line and the log. Claude asked Mr. Scott for AI Studio's reply.
+- Not tested: audio by ear.
+
+---
+
 ## Test 156: his full listening check; 13 clips to S-355, kagdeb swapped in S-356; the listening page now shows every clip (Studio 18fda22, December 21)
 
 Mr. Scott checked every clip on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) in his jimmaoscott browser (from now on all listening checks happen in that browser). Wrong: rairm, plastic, sangstorm, ansect, ampact, chelter, collact, jondig, kagdeb, prottect, soalid, cruntifesp, skyscroper, alkitude, anergy. He was running S-354 at the time.

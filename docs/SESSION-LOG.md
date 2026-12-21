@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026 (later): S-354 checked (Opus)
+
+Studio a38bd0c. Test 157: exactly the 4 clips appended in Leda, BUILD.md voices line word for word, words/ unchanged; inner gaps measured. crundofesp heard by AI Studio as "kroon": his ear decides. The new voice process is not in the repo; asked for AI Studio's reply.
+
+---
+
 ## Dec 21, 2026 (late night): his full listening check; S-355 written, swap moved to S-356; listening page shows every clip (Opus)
 
 Studio 18fda22. Test 156. His list (jimmaoscott browser, where all listening happens from now on): 15 wrong. S-355 re-records 12 into words2 (10 leave the closed words manifest) and records kagleb; S-356 (was S-355) adds kagteb's choice kagleb (w6l1_list.py); re-tested on a scratch copy: lint, build, w6l4_play 31/31 and w6l1_play 29/29 both sizes. word-sound-check.html: an Other words and Other word parts section (319 clips that had no section, the "304 not checked") and apostrophe-safe buttons; checked headless at both sizes. Next: S-354 to S-356, then his list, then stage 8.
