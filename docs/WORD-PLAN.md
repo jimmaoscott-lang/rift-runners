@@ -409,7 +409,7 @@ Runes (tap only): VC/CV (bas-ket): hup-jen, vum-fom, rin-fup, jun-dig, bib-vig, 
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 
-- sh/ch: spaceship: spacechip, spiceship; shipwreck: chipwreck, shapwreck; chapter: shapter, chipter; shelter: chelter, sholter
+- sh/ch: spaceship: spacechip, spiceship; shipwreck: chipwreck, shapwreck; chapter: shapter, chipter
 - b/v: bedroom: vedroom, bodroom; background: vackground, bickground; bottom: vottom, bittom; border: vorder, berder
 
 ### W6-L2 Hangar Nine
@@ -492,7 +492,7 @@ Runes: VC/CV (bas-ket): mub-vom, nab-ble, vat-me-dun, sim-jan, frup-ple, lab-li-
 
 Spanish swap tap sets (word: choice that shows the swap, far choice):
 
-- sh/ch: chapter: shapter, chipter; shelter: chelter, sholter
+- sh/ch: chapter: shapter, chipter
 - b/v: border: vorder, berder; broken: vroken, briken; battle: vattle, buttle; bottle: vottle, bettle
 
 ### World 6 heart words

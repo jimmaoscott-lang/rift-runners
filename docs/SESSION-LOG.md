@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 21, 2026 (night, later): his full recheck; four new tap choices; rune speech probe; unused clips hidden (Opus)
+
+Studio 98a714c. Test 159. His list: sangstorm, chelter, collact, soalid still wrong; kagdeb, cruntifesp, anergy unused. New choices sankstorm, shelper, colluct, sohlid (w6l1_list.py, w6l2_list.py, word-plan.json drops the shelter sh/ch set in w6-l1 and w6-boss, DESIGN.md). S-357 (record) and S-358 (prewritten, scratch-tested: lint, build, choice checks 0 flags, w6l1_play 29/29, w6l2_play 42/42 both sizes). The speech worker is reachable from this session: new rune_speak_check.mts on 15 World 6 runes passed every misread too; runes stay tap only, folded into the robot voice mic test. build.py writes UNUSED (17 clips) and the page hides them; w6l1_clips.py gains sank, luct, per and leb. Next: S-357, S-358.
+
+---
+
 ## Dec 21, 2026 (night, late): S-355 and S-356 checked; listening page rebuilt (Opus)
 
 Studio 98a714c. Test 158. S-355 in part: rairm, plastic, ansect, ampact, jondig (moved out of words), kagleb and alkitude in words2; sangstorm, chelter, collact, prottect, soalid and skyscroper failed 5 tries. S-356 equals its edits exactly. check:audio, s327 CLIPS=1 7/7, clipgap none, w6l1_play 29/29, w6l4_play 31/31, s327_words_play 11/11, s333_play 13/13 (needs vite preview for byte ranges) at both sizes. Listening page rebuilt with CHANGED_SINCE the merged 18fda22 manifest and extras in the order x09 to x01, x00a, x00, x00b, x000 (keeps the old section order): 11 under Changed only. Next: his list, plus new choices for the six.

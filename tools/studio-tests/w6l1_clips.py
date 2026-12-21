@@ -48,7 +48,7 @@ CHOICE_SYL = {
  'plos': 'plɑs', 'pob': 'pɑb', 'pop': 'pɑp', 'preb': 'pɹɛb', 'pud': 'pʌd', 'rag': 'ɹæɡ', 'ras': 'ɹæs',
  'roil': 'ɹɔɪl', 'sen': 'sɛn', 'ses': 'sɛs', 'shap': 'ʃæp', 'shen': 'ʃɛn', 'shol': 'ʃɑl', 'sid': 'sɪd',
  'spice': 'spaɪs', 'sul': 'sʌl', 'tade': 'teɪd', 'tect': 'tɛkt', 'tike': 'taɪk', 'tur': 'tɝ', 'vack': 'væk',
- 'vim': 'vɪm', 'vor': 'vɔɹ', 'vot': 'vɑt', 'wil': 'wɪl', 'seg': 'sɛɡ',
+ 'vim': 'vɪm', 'vor': 'vɔɹ', 'vot': 'vɑt', 'wil': 'wɪl', 'seg': 'sɛɡ', 'sank': 'sæŋk', 'luct': 'lʌkt', 'per': 'pɚ', 'leb': 'lɛb',
  'son': 'sɑn',  # sonset: the o says /ɑ/ as a closed syllable, so the choice changes one vowel of sunset
 }
 
@@ -58,7 +58,7 @@ CHOICE_FIX = {
  'cammon': 'ˈkæmən', 'cotmon': 'ˈkɑtmən', 'hoppen': 'ˈhɑpən', 'hapten': 'ˈhæptɛn', 'vottom': 'ˈvɑtəm',
  'bittom': 'ˈbɪtəm', 'bitton': 'ˈbɪtən', 'bupton': 'ˈbʌptɑn', 'connon': 'ˈkɑnən', 'candon': 'ˈkændɑn',
  'pottern': 'ˈpɑtɚn', 'pactern': 'ˈpæktɚn', 'fillow': 'ˈfɪloʊ', 'folrow': 'ˈfɑlɹoʊ',
- 'attock': 'əˈtɑk', 'aptack': 'æpˈtæk', 'collact': 'kəˈlækt', 'colpect': 'kəlˈpɛkt',
+ 'attock': 'əˈtɑk', 'aptack': 'æpˈtæk', 'colluct': 'kəˈlʌkt', 'colpect': 'kəlˈpɛkt',
  'connact': 'kəˈnækt', 'condect': 'kənˈdɛkt', 'escope': 'ɪˈskoʊp', 'espape': 'ɪˈspeɪp', 'lattop': 'ˈlætɑp', 'wanter': 'ˈwɑntɚ',
 }
 

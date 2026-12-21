@@ -1,0 +1,25 @@
+S-358 edits. Apply in order. Each FIND text appears exactly once in its file. Replace it with the REPLACE text exactly, keeping every space.
+
+===== EDIT 1 of 4: src/data/level1.ts =====
+----- FIND -----
+  { w: 'sandstorm', kind: 'real', pattern: 'compound', tiles: ['sand', 'storm'], targetTileIdx: 1, options: ['sondstorm', 'sangstorm'], es: 'tormenta de arena' },
+----- REPLACE -----
+  { w: 'sandstorm', kind: 'real', pattern: 'compound', tiles: ['sand', 'storm'], targetTileIdx: 1, options: ['sondstorm', 'sankstorm'], es: 'tormenta de arena' },
+
+===== EDIT 2 of 4: src/data/level1.ts =====
+----- FIND -----
+  { w: 'shelter', kind: 'real', pattern: 'vccv', tiles: ['shel', 'ter'], targetTileIdx: 1, options: ['chelter', 'sholter'], es: 'refugio' },
+----- REPLACE -----
+  { w: 'shelter', kind: 'real', pattern: 'vccv', tiles: ['shel', 'ter'], targetTileIdx: 1, options: ['sholter', 'shelper'], es: 'refugio' },
+
+===== EDIT 3 of 4: src/data/level1.ts =====
+----- FIND -----
+  { w: 'collect', kind: 'real', pattern: 'vccv', tiles: ['col', 'lect'], targetTileIdx: 1, options: ['collact', 'colpect'], es: 'coleccionar o recoger', cognate: true },
+----- REPLACE -----
+  { w: 'collect', kind: 'real', pattern: 'vccv', tiles: ['col', 'lect'], targetTileIdx: 1, options: ['colluct', 'colpect'], es: 'coleccionar o recoger', cognate: true },
+
+===== EDIT 4 of 4: src/data/level1.ts =====
+----- FIND -----
+  { w: 'solid', kind: 'real', pattern: 'flex', tiles: ['sol', 'id'], targetTileIdx: 1, options: ['soalid', 'sobid'], es: 'sólido', cognate: true },
+----- REPLACE -----
+  { w: 'solid', kind: 'real', pattern: 'flex', tiles: ['sol', 'id'], targetTileIdx: 1, options: ['sohlid', 'sobid'], es: 'sólido', cognate: true },

@@ -20492,14 +20492,6 @@
      ]
     },
     {
-     "type": "sh/ch",
-     "w": "shelter",
-     "options": [
-      "chelter",
-      "sholter"
-     ]
-    },
-    {
      "type": "b/v",
      "w": "bedroom",
      "options": [
@@ -26467,14 +26459,6 @@
      "options": [
       "shapter",
       "chipter"
-     ]
-    },
-    {
-     "type": "sh/ch",
-     "w": "shelter",
-     "options": [
-      "chelter",
-      "sholter"
      ]
     },
     {

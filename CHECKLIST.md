@@ -348,7 +348,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 
 ## Features still to come
 
-- [ ] **Robot voice mic test: run it when every level's words are built** (Mr. Scott, Dec 17). Remind Mr. Scott as soon as the last world's words are synced. The Dec 17 pilot worked (tools/robot-voice-test/README.md): the mic accepts some wrong readings (job for jab, flarth for flerth) and refuses some right ones (th, ng and tch endings, clipped first sounds; his 48-row mic list of Dec 17). Steps then: count the risky words, tell him whether the free Azure plan covers it, run the test, fix the mic rules in one batch of prompts. No mic rule prompts before that run.
+- [ ] **Robot voice mic test: run it when every level's words are built** (Mr. Scott, Dec 17). Remind Mr. Scott as soon as the last world's words are synced. The Dec 17 pilot worked (tools/robot-voice-test/README.md): the mic accepts some wrong readings (job for jab, flarth for flerth) and refuses some right ones (th, ng and tch endings, clipped first sounds; his 48-row mic list of Dec 17). Include World 6 runes (Dec 21, Test 159: tools/studio-tests/rune_speak_check.mts passed misreads as well as right readings, so they stay tap only until this run decides). Steps then: count the risky words, tell him whether the free Azure plan covers it, run the test, fix the mic rules in one batch of prompts. No mic rule prompts before that run.
 
 - [x] S-67 win badges by difficulty on the title page level cards (passed, Test 41)
 - [ ] Level report (Mr. Scott, Dec 5; full plan in docs/LEVEL-REPORT.md): after every win or loss, before the cutscene, a short report with kills per weapon ("Kills", "Slow", "Stop") and what got past; Hide report button (default on, saved) and Show level report button; weapon Totals in the side panel; tap a tower for its kills. Mockups approved Dec 5 (Design canvas "Rift Runners Wave Report Mockups"). Display only, no balance change
@@ -546,8 +546,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: S-354 (Studio a38bd0c, Dec 21; Test 157 passes)
   - [x] Mr. Scott: S-355, Sync now (Studio 3a49fc1, 7 of 13); S-356, Sync now (98a714c)
   - [x] Claude (Opus, Dec 21, Test 158): S-355 in part (six failed 5 tries), S-356 passes; listening page rebuilt (11 under Changed only)
-  - [ ] Mr. Scott: the listening page, Changed only, Copy my list; also the two "Other" sections at the bottom
-  - [ ] Claude (Opus): swap the six choices the voice could not say (sangstorm, chelter, collact, prottect, soalid, skyscroper) and handle his list
+  - [x] Mr. Scott: checked every clip (Dec 21): sangstorm, chelter, collact, soalid still wrong; prottect and skyscroper pass
+  - [x] Claude (Opus, Dec 21, Test 159): new choices sankstorm, shelper, colluct, sohlid; S-357 and S-358 written (S-358 prewritten); listening page hides unused clips
+  - [ ] Mr. Scott: S-357, Sync now; S-358, Sync now; tell Claude
+  - [ ] Claude (Sonnet): check S-357 and S-358; rebuild the listening page; he listens to the four
   - [ ] W6-L4 stage 8 (set up Dec 21; starts when the list is clean): Mr. Scott plays Storm Gantry on Normal, then Expert, reading 10 words on the mic; reports only problems
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list

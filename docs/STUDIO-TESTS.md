@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 159: his full recheck; four new tap choices; World 6 rune speech; unused clips hidden (Studio 98a714c, December 21)
+
+- His list (every clip now checked): sangstorm, chelter, collact, soalid still sound like the real word; kagdeb, cruntifesp and anergy are still wrong but no longer in the game (S-356). prottect and skyscroper passed on recheck.
+- Reading call: sankstorm, shelper, colluct, sohlid replace them (DESIGN.md, Stage 7 notes). S-357 records the four; S-358 is prewritten (studio-code/S-358) and tested on a scratch copy of 98a714c: lint, build, rows equal the word list scripts, classroom-safe and sound checks pass, w6l2/choice_check.py 0 flags, w6l1_play.py 29 of 29 and w6l2_play.py 42 of 42 at both sizes. shelter leaves the sh/ch Spanish swap sets (word-plan.json, Skyport Docks and the World 6 boss plan).
+- World 6 runes, spoken: new tools/studio-tests/rune_speak_check.mts sent 15 Skyport Docks and Hangar Nine runes' own clips to the speech worker, with each rune's two tap choices as misreads. Every correct reading passed, and so did 29 of 30 misreads (kogteb and kagleb both pass as kagteb). Turning spoken runes on now would accept wrong readings. They stay tap only; the robot voice mic test (CHECKLIST) takes this up with every word. The test was stopped at 15 runes at Mr. Scott's word (the full check happens at the end).
+- Listening page: build.py now lists clips the game no longer uses (in no section and not a word anywhere in the Studio's src/): 17, including kagdeb, cruntifesp, anergy, embty and lenth. The page hides them from every section, the counts and Copy my list. Checked headless: with his seven marks, Copy my list gives only sangstorm, chelter, collact and soalid (gone after S-358 and the next rebuild); 0 console errors at both sizes. Rebuilt with nothing under Changed only (he has checked every clip).
+
+Ranked problems:
+1. The four tap choices above still play a clip that sounds like the real word until S-357 and S-358 are in. Sure (his ear, twice).
+- Not tested: audio by ear; the live site.
+
+---
+
 ## Test 158: S-356 passes; S-355 in part, 7 of 13 clips (Studio 98a714c, December 21)
 
 - S-355 (3a49fc1): words2 349 to 355. In: rairm, plastic, ansect, ampact, jondig (all five moved out of the words manifest, none in both), kagleb, and alkitude re-pointed to a new take. Nothing else moved; words/sprite.mp3 unchanged (closed at 33,162,477 bytes). AI Studio left out six after 5 failed tries each: sangstorm, chelter, collact (Skyport Docks), prottect, soalid (Hangar Nine), skyscroper (Storm Gantry). Those six still play their old takes, which he marked Wrong.

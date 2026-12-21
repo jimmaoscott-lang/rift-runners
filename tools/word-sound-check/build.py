@@ -87,8 +87,23 @@ if recheck:
     baseline = {k: v for k, v in baseline.items() if k not in rw}
     print("RECHECK_LEVELS", recheck, len(rw), "words and choices left out of BASELINE")
 
+# Dec 21 (Test 159): clips the game no longer uses (in no section and not a word anywhere in the Studio's src/, such as
+# kagdeb and cruntifesp after S-356) are listed in UNUSED; the page hides them from every section, count and Copy my list.
+import glob, re
+_src = ""
+for _f in glob.glob(os.path.join(studio, "src", "**", "*.*"), recursive=True):
+    if _f.endswith((".ts", ".tsx", ".json")):
+        _src += open(_f, encoding="utf-8", errors="ignore").read().lower() + "\n"
+_srcwords = set(re.findall(r"[a-z]+(?:'[a-z]+)?", _src))
+_rowwords = {x for l in levels for r in l[2] for x in [r[0]] + r[1]}
+unused = sorted(k for k in man if not k.startswith(("snd:", "syl:")) and k not in _rowwords and k.lower() not in _srcwords)
+print("UNUSED (hidden on the page):", unused)
+
 p = os.path.join(root, "word-sound-check.html")
 s = open(p, encoding="utf-8").read()
+if "const UNUSED=" not in s:
+    s = s.replace("const LEVELS=[", "const UNUSED=[];\nconst LEVELS=[", 1)
+_u = s.index("const UNUSED="); s = s[:_u] + "const UNUSED=" + json.dumps(unused) + ";" + s[s.index("\n", _u):]
 BASE = "const BASE='https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/words/';\n"
 i = s.index("const LEVELS=["); j = s.index("const BASELINE=", i); k = s.index("};", j) + 2
 s = s[:i] + "const LEVELS=" + json.dumps(levels, ensure_ascii=False) + ";\n" + BASE + \

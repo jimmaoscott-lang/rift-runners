@@ -4,6 +4,102 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## Skyport Docks and Hangar Nine: four new tap choices (Dec 21, Test 159)
+
+Run in this order, one at a time:
+1. **S-357** (four new clips). Sync now.
+2. **S-358** (four word rows change; prewritten). Sync now.
+3. Tell Claude. Claude checks both and rebuilds the listening page; then you listen to the four under Changed only.
+
+---
+
+## S-357: Record four new tap choice clips
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: S-358 (the rows that use them). Mr. Scott's listening list, Dec 21. Sync now.
+
+Why: sangstorm, chelter, collact and soalid still sound like the real word after 5 tries each in S-355. Reading call (Claude): each gets a new choice that keeps its level's choice rule and has no real word close by for the voice to slide into. The key spelling is never shown to students (tap choices are sound buttons), so only the sound matters.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-357: record 4 new word clips into words2. Audio only: change no code. Do only this task.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Give the voice ONLY the text in the "Say this" column, exactly as written, never the key spelling. Capital letters mark the loud part. Save each clip under the key name in the first column, exactly as it is.
+
+Voice Leda, American English, one word, normal speed, no pause in the middle. All 4 use Leda: each sits on a card beside a Leda clip (BUILD.md, word clip voices).
+
+| Key name | Say this | Must sound like | Must NOT sound like |
+| sankstorm | SANK-storm | SANK (as in "the ship sank") + storm | sandstorm, sondstorm |
+| shelper | SHELL-per | SHELL (as in "sea shell") + per (as in "paper") | shelter, helper |
+| colluct | kuh-LUKT | kuh + LUKT (LUCK, as in "good luck", + t) | collect |
+| sohlid | SOH-lid | SOH (as in "so") + lid (as in "a box lid") | solid, salad |
+
+Record with the process in docs/VOICE-RECORDING.md, with these changes:
+- Skip Step 1. Go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column).
+- Step 3, strict: the blind check must match the "Must sound like" column part by part. Reject a take if any part has a different vowel, a missing or extra consonant, or a pause in the middle. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+In your reply, list each key with the blind check's spelling and IPA and how many tries it took.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append the 4 takes to the end of public/assets/audio/words2/sprite.mp3 and add their 4 entries to public/assets/audio/words2/manifest.json. Do not move any other clip.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 359 "en" clips". None of the 4 keys may appear on a FAIL line.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-357: recorded sankstorm, shelper, colluct and sohlid in words2 (new tap choices for S-358)" with the check:audio summary and what the blind check heard for each.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 359 clips and words/ closed.
+2. AI Studio's reply lists all 4 keys, none heard as a "Must NOT" word.
+3. Sync now. Then run S-358.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 4 keys at its end, nothing else moved; words/ unchanged; check:audio.
+
+---
+
+## S-358: Swap four tap choices the voice could not say
+
+Status: ready
+Prewritten code: yes, [studio-code/S-358](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-358) (tested on a scratch copy of 98a714c)
+Goes with: S-357 (clips first). Sync now.
+
+Why: see S-357. sandstorm, shelter and collect are in Skyport Docks; solid is in Hangar Nine.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-358: swap four tap choices (three in Skyport Docks, one in Hangar Nine). Prewritten: copy studio-code/S-358/edits.txt from jimmaoscott-lang/rift-runners exactly. Do only this task.
+
+File to change: src/data/level1.ts (one row each for sandstorm, shelter and collect in W6_L1_REAL_WORDS and for solid in the Hangar Nine real words), docs/SESSION-LOG.md.
+Leave alone: every other row, all audio, src/lib/, src/game/, the Lab, save data.
+
+Apply the 4 edits in studio-code/S-358/edits.txt in order. Each FIND text appears exactly once in src/data/level1.ts; replace it with the REPLACE text exactly. If a FIND text is not found exactly once, stop and tell Mr. Scott.
+
+After the edits:
+- sandstorm's choices are sondstorm and sankstorm.
+- shelter's choices are sholter and shelper.
+- collect's choices are colluct and colpect.
+- solid's choices are sohlid and sobid.
+- sangstorm, chelter, collact and soalid appear nowhere in src/.
+
+Must keep working: every Skyport Docks and Hangar Nine word and tap choice plays its clip; speech checking; Spanish supports; save data; every other level unchanged.
+
+Run npm run check:audio (no FAIL line may name sankstorm, shelper, colluct or sohlid), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-358: tap choices sankstorm, shelper, colluct (Skyport Docks) and sohlid (Hangar Nine) replace sangstorm, chelter, collact and soalid (studio-code/S-358)".
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync now, then tell Claude.
+
+CLAUDE TESTS AFTER:
+level1.ts equals the edits applied to the S-357 build (only the four rows); check:audio; w6l1_play.py and w6l2_play.py at both sizes; rebuild the listening page (the four new clips show under Changed only; the four old ones are hidden as unused).
+
+---
 ## Storm Gantry: swap three made-up words, 13 clips from the full listening check (stage 7, Dec 21, Tests 155 and 156)
 
 Run in this order, one at a time:
