@@ -57,7 +57,7 @@ ok('S-330 the jam: same rule in the game and the Lab; towers only; a dimmed towe
   const sim = fs.readFileSync(path.join(here, 'src/balance/sim.ts'), 'utf8');
   assert.ok(sim.includes("} else if (cr.cfg.jam) {") && sim.includes("this.getDefenderDef(d.type)?.kind !== 'tower'") && sim.includes('best.frozenUntil = this.simClock + jam.seconds;'));
   assert.ok(eng.includes("} else if (crCfg.jam) {") && eng.includes("DEFENDERS[d.type]?.kind !== 'tower' || (d.jamTimer || 0) > 0") && eng.includes('best.jamTimer = jam.seconds;'));
-  assert.ok(eng.includes("if ((def.jamTimer || 0) > 0) {") && eng.includes("ctx.fillText('Jam', x, y - 94);"));
+  assert.ok(eng.includes("if ((def.jamTimer || 0) > 0) {") && /ctx\.fillText\('Jam', x, y - \d+\);/.test(eng) && /bold 13px Lexend[^\n]*\n[^\n]*\n[^\n]*\n\s*ctx\.fillText\('Jam'/.test(eng)); // S-334 restyled the badge (still the word Jam in Lexend)
   for (const t of ['spike', 'golem', 'gravity', 'fog', 'shocktrap', 'sonic']) assert.notEqual(L.DEFENDERS[t].kind, 'tower', t + ' is a road defender');
   // The jam changes a battle: plan A on Hard, seed 101, with and without the jam.
   const plan = JSON.parse(fs.readFileSync(path.join(REPO, 'tools/power-plan/step9w6l4/smart/A_traced.json'), 'utf8'));

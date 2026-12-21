@@ -532,13 +532,16 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: S-330, S-331, S-332, Sync now (Studio cbdde15; Test 151: byte for byte, w6l4_play.py 31 of 31 at both sizes)
   - [x] Mr. Scott: S-337, Sync now (Studio 1538da6; Test 152: passes, Storm Gantry words play on the live site)
   - [x] Mr. Scott: the rewritten S-329, Sync now (Studio 576c04b; Test 153: passes)
-  - [ ] Mr. Scott: S-333 (Sync now), then S-334 (Sync now)
+  - [x] Mr. Scott: S-333 (Sync now), then S-334 (Sync now) (Studio f88ac26, af975d9; Test 154: both pass)
   - [x] Claude (Dec 21, Test 153): S-329 checked; choice draft merged (docs/word-ipa.json 4,248); listening page rebuilt (reads words2; 336 under Changed only)
-  - [ ] Claude (Sonnet): check S-333 (in words2, nothing moved); s337_play.py and s327_words_play.py 11 of 11 on the live site, s327.test.mts CLIPS=1; merge the choice and card drafts; rebuild the listening page
-  - [ ] Mr. Scott: listening page, Changed only; Copy my list (stage 4 listen)
+  - [x] Claude (Dec 21, Test 154): S-333 checked (in words2, nothing moved); s337_play.py, s327_words_play.py, s327.test.mts CLIPS=1 and new s333_play.py pass (served locally; the live site was blocked); card draft merged (docs/word-ipa.json 4,257); listening page rebuilt with a Storm Gantry card words section
+  - [x] Mr. Scott: listening page, Changed only; Copy my list (stage 4 listen; Dec 21: seven wrong, plus embty, which is no longer used)
   - [x] Claude: the words pack split is S-337 (Dec 21). From W6-L5 on, new clips go to words2; check:audio fails when words2 passes 20 MB, then Claude starts words3 (a one-line WORD_PACKS change plus a PACKS entry in check-audio.mjs)
   - [ ] Mr. Scott: after S-337 is live, in Storm Gantry tap "Hear the word" and the parts of a long word on the Chromebook
-  - [ ] W6-L4 stage 6 (Claude): test the World batch
+  - [x] W6-L4 stage 6 (Claude, Dec 21, Test 154): World batch tested; w6l4_play.py 31 of 31 at both sizes; Lab on the real build equals stage 2; S-334 drawing only
+  - [ ] Mr. Scott: S-353 (seven clips re-recorded), Sync now; then the listening page, Changed only (stage 7)
+  - [ ] Claude (Sonnet): check S-353; then his listening list
+  - [ ] W6-L4 stage 8: Mr. Scott plays Normal and Expert, 10 words on the mic; reports only problems
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list
 - [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):

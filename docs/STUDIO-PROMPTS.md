@@ -4,6 +4,61 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## Storm Gantry fixes (stage 7, Dec 21, Test 154)
+
+One prompt: S-353, then Sync now. Then open the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only, and listen.
+
+---
+
+## S-353: Seven Storm Gantry clips sound wrong
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: Mr. Scott's stage 4 listening list, Dec 21 (volcano, volpano, cruntifesp, anergy, prasident, hosfital, vaolin). W6-L4 stage 7. Sync now.
+
+Why: Mr. Scott marked these seven Wrong on the listening page. Claude compared each take with the real word beside it. hosfital and prasident sit close to hospital and president, so the voice likely read the real word (the S-325 problem). anergy and the rune cruntifesp are far from their neighbors, so those takes are likely misread another way. Every sound spelling was checked and is right. As in S-325, the voice reads a hint spelling only, and the model checks each take before it is packed.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-353: re-record 7 clips in words2. Audio only: change no code. Do only this task.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json (the "en" entries of these 7 clips only), docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, the "es" Spanish audio, UI sounds and rule clips. Never touch public/assets/audio/words/: it is closed (S-337).
+
+Do NOT give the voice the key spelling. Give the voice ONLY the text in the "Say this" column, exactly as written. Capital letters mark the loud part. Save the clip under the key name in the first column, exactly as it is.
+
+Voice Leda, American English, one word, normal speed, no pause in the middle.
+
+| Key name | Say this | Must sound like | Must NOT sound like |
+| volcano | vol-KAY-no | vol + KAY (as in "okay") + no | volcono, volpano |
+| volpano | vol-PAY-no | vol + PAY (as in "pay day") + no | volcano |
+| cruntifesp | krun-tie-fesp | KRUN (rhymes with "run") + tie (as in "neck tie") + fesp | crantifesp, crunlifesp |
+| anergy | AN-er-jee | AN (as in "and") + er + jee | energy |
+| prasident | PRAZZ-ih-dent | PRAZZ (rhymes with "jazz") + ih + dent | president |
+| hosfital | HOSS-fit-ul | HOSS + fit + ul | hospital |
+| vaolin | vay-uh-LIN | vay (as in "day") + uh + LIN | violin |
+
+Check each take before packing: have the model write down what it hears. Reject any take it writes as a word in the "Must NOT sound like" column, and record it again. In your reply, list each key with what the model heard.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append the new takes to the end of public/assets/audio/words2/sprite.mp3 and point the 7 manifest entries at them; do not move any other clip. The old takes stay in the file, unused.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio. The summary must show words/ closed at 33162477 bytes and "words2/sprite.mp3: 345 "en" clips". None of the 7 keys may appear on any FAIL line. No FAIL line may begin "FAIL words:" or "FAIL words2:".
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-353: re-recorded volcano, volpano, cruntifesp, anergy, prasident, hosfital and vaolin in words2 from hint spellings (Mr. Scott's Storm Gantry listening list)" with the check:audio summary and what the model heard for each.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 345 clips.
+2. AI Studio's reply lists all 7 keys, and none was heard as a "Must NOT" word.
+3. Sync now. About 5 minutes later, on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only: the 7 redone clips show with the 9 new card words. Mark any that are still wrong, Copy my list, and tell Claude.
+
+CLAUDE TESTS AFTER:
+Exactly the 7 manifest entries moved; every other clip and words/ unchanged; check:audio; clipsim.py (tools/studio-tests/w6l4) on the 7 against their real words; s333_play.py and s327_words_play.py at both sizes.
+
+---
+
 ## Storm Gantry sound batch: the words pack split (Dec 21, Test 151)
 
 Run in this order, one at a time, and **Sync now after each one**:
@@ -108,7 +163,7 @@ words2 holds all 151 choices after the 185, no clip before them moved, words/ un
 
 ## S-333: Nine new clips for the Storm Gantry cards
 
-Status: ready (S-329 is synced, run it now)
+Status: built, tested (Test 154, Dec 21, Studio f88ac26)
 Prewritten code: no (audio only)
 Goes with: W6-L4 stage 5. Run after S-329. Sync now.
 
@@ -810,7 +865,7 @@ The World batch does not wait for the listening page; it may run the same day.
 
 ## S-334: Storm Gantry looks
 
-Status: ready
+Status: built, tested (Test 154, Dec 21, Studio af975d9)
 Prewritten code: no
 Goes with: W6-L4 stage 5 (Build B, World). Run after S-333. Sync now.
 
