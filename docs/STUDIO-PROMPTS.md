@@ -829,6 +829,7 @@ All drawing is in src/game/CanvasBattleEngine.ts.
 No flashing: nothing may blink or flash the screen. Follow the calm motion setting (this.isCalmMotion()): no smoke trails, no bob and no wing motion in calm motion. Keep it light enough for a school Chromebook.
 Do not change any damage, range, timing, target, number, creature, sound or word. Leave every other file alone.
 
+Add this line to "Mr. Scott's decisions" in BUILD.md: "The Airship is drawn 60% bigger: height 93 in drawCreatureSprite (was the default 58). Size on screen only. (Mr. Scott, Dec 21, S-334)"
 Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-334: Storm Gantry looks."
 ```
 
