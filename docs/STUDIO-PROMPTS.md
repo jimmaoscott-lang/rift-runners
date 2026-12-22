@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-## Vault Gate: the Fixes batch (stage 7, Dec 22, Test 165)
+## Vault Gate: the Fixes batch (stage 7, Dec 22; done, Test 166)
 
-One small fix, then play the level.
+The level is closed (Dec 22).
 
 1. **S-379** (the Chrono Tower's specks drift slowly). **Sync now.**
 
@@ -14,7 +14,7 @@ One small fix, then play the level.
 
 ## S-379: The Chrono Tower's specks drift slowly
 
-Status: ready
+Status: built, tested (Test 166, Studio 23d825a). Do not run again.
 Prewritten code: yes, [studio-code/S-379](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-379)
 Goes with: W7-L1 stage 7 (Build C, Fixes). Sync now.
 

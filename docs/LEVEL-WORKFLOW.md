@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 22, 2026 (W7-L1 stage 2 done).
+Updated December 22, 2026 (W7-L1 closed).
 
 | Level | Where it is |
 |---|---|
@@ -106,7 +106,7 @@ Updated December 22, 2026 (W7-L1 stage 2 done).
 | W6-L3 Cloud Deck | **Closed on play Dec 20** (Mr. Scott played Normal and Expert, game test passed; Test 146, Studio 08937e4). Health 0.20 / 0.30 / 0.32 / 0.30. Golden set saved (tools/studio-tests/golden_08937e4_w6l3.json). S-325 (6 tap choice clips) tested Dec 20, Test 147, Studio 2465d63; Mr. Scott heard the 6 and they sound right (Dec 20) |
 | W6-L4 Storm Gantry | **Closed Dec 21** (Mr. Scott played and approved; Tests 158 and 159, Studio 98a714c). Health 0.22 / 0.36 / 0.34 / 0.29. Golden set saved (tools/studio-tests/golden_98a714c_w6l4.json); W6-L1 to W6-L3 golden 0 moved. Four Skyport Docks and Hangar Nine tap choices wait for S-357 and S-358 |
 | W6-L5 Overlord Spire (boss) | **Closed Dec 22** (Mr. Scott played Normal and Expert; Test 163, Studio cfc7afe). Health 0.20 / 0.42 / 0.38 / 0.38; Overlord 3,600. Golden set saved (tools/studio-tests/golden_cfc7afe_w6l5.json); older sets 0 moved. World 6 complete. Five clips wait for his listening check; the victory video waits for his clips |
-| W7-L1 Vault Gate | World 7 gate done and brief written Dec 22 (docs/BRIEF-W7-L1.md). Map painted and traced (stage 1b, Studio 8f84675): 738 tower spots, health 0.20 / 0.30 / 0.36 / 0.32, Chrono Tower at most 2 and a 50% slow. Stage 2 done: S-368 to S-376 ready. Next: stage 3, the Words batch (Mr. Scott) |
+| W7-L1 Vault Gate | **Closed Dec 22** (Mr. Scott played Hard and Expert, first-try wins; Test 166, Studio 23d825a). Health 0.20 / 0.30 / 0.36 / 0.32; Chrono Tower at most 2. Golden set saved (tools/studio-tests/golden_23d825a_w7l1.json); older sets 0 moved. Every clip checked. Next level: W7-L2 |
 
 ## Proposed order from here
 

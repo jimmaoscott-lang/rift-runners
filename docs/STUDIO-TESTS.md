@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 166: S-379 passes, Vault Gate is closed (Studio 23d825a, December 22); W7-L1 stage 9
+
+Mr. Scott won Vault Gate on his first try on Hard (Rift Anchor 20/20) and on Expert (Rift Anchor 12/20), and reported no problems.
+
+- **Code:** the synced `src` folder equals the build Claude tested for S-379, byte for byte. The BUILD.md line is in. Lint and build pass. The live site serves this build.
+- **The specks:** each falls 0.4 to 0.6 times a second at 1x and 2x (before: 3 and 6), and none show in calm motion, at both sizes. The rank 2 problem from Test 165 is closed. w7l1_play.py part b 8 of 8.
+- **Golden set saved:** golden_23d825a_w7l1.json. Robot's best plan out of 20 rolls: Easy 20, Normal 19, Hard 20, Expert 20.
+- **Older levels:** S-379 changed drawing only, so the 0 moved result from Test 165 stands.
+- **Health stays** 0.20 / 0.30 / 0.36 / 0.32. Expert cost him 8 of 20 Anchor points, which is a fair fight. Plan A stays the Lab's saved best plan: a screenshot shows where his towers stand but not when he bought them.
+- **"Total 0" on the Chrono Tower's button** (his screenshots): correct. The number adds up finished battles and changes only when a battle ends; both screenshots are from the bonus screen. The Chrono counts creatures slowed.
+
+**Ranked problems:** none ranked 1 or 2.
+
+- **Still open:** the five World 7 learning cards (he has not said whether he checked them); the Spanish teacher review of the new lines.
+- **Not tested:** audio by ear, a Chromebook. His report did not mention Normal.
+
+---
+
 ## Test 165: Vault Gate is built, S-377, S-378 and S-373 to S-376 (Studio ffe90cd, December 22); W7-L1 stage 6
 
 Vault Gate works. One flicker needs a small fix before Mr. Scott plays it.
