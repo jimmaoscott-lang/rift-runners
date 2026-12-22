@@ -12,7 +12,7 @@ Newest at the top.
 
 ## S-380: Vault Gate Expert gets harder
 
-Status: ready
+Status: built, code checked (Studio f7ab2cb equals the tested build). Do not run again.
 Prewritten code: yes, [studio-code/S-380](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-380)
 Goes with: Vault Gate, after his play. Sync now.
 
