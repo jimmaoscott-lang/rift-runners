@@ -24,7 +24,7 @@ Vault Gate opens World 7, The Sunken Vault. It is the first level where words ca
 | New creatures | Vault Guardian (stone giant; arrows and Rail slugs do nothing), Tomb Swarm (packs of small fast bugs) |
 | Waves | 7, creatures alternate west road and east road |
 | Start | 760 crystals |
-| Health | **On the traced map (section 1b): Easy 0.20, Normal 0.30, Hard 0.36, Expert 0.32** (sketch draft 0.20, 0.30, 0.33, 0.32) |
+| Health | **Final (Mr. Scott's play, S-380): Expert 0.384 with 10% more creatures.** On the traced map (section 1b): Easy 0.20, Normal 0.30, Hard 0.36, Expert 0.32 (sketch draft 0.20, 0.30, 0.33, 0.32) |
 | Level-only settings | None. The sketch's Shock Trap at 0.7 is dropped (section 1b) |
 
 ## 1. The map (sketch)

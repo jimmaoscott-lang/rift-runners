@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 167: Vault Gate Expert at Mr. Scott's dials (Lab and scratch copy, Studio 23d825a, December 22)
+
+He found the first Expert win a little easy. He played again with the dials at 120% health and 110% creatures, won with 8 of 20 Anchor, and said it felt better. **Decision: those numbers become the level's Expert** ([S-380](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
+
+- **Same fight, proven:** on the scratch build, Expert sends the same creatures with the same health as the old build with his dials, in all 7 waves (16, 20, 27, 40, 43, 56, 71). Easy, Normal and Hard did not move.
+- **Fair for a 95% reader:** plan A as it was wins 7 of 8, and 5 of 8 on fresh rolls, so it needed work. Two improved plans of different styles (`smart/A_s380.json`, two Chronos with Prisms; `smart/C_s380.json`, one Chrono with Teslas and Flamethrowers) each win 8 of 8, and 16 of 16 on fresh rolls. A_s380 is the new saved best plan for Expert.
+- **Tighter for a careless plan:** 7 to 14% of the robot's plans win Expert (about 30% before). The old plan with no Chrono drops to 3 of 8, so Expert now wants the new tower or a well built plan.
+- **Ground-hold check passes** (13 walls lose).
+- **Golden set** replaced: golden_s380_w7l1.json (Expert best 19 of 20; the other rows are unchanged from 23d825a). It matches the Studio only after S-380 is in.
+- **Not tested:** rule 3 on Expert (it is judged on Hard, which did not change). He played at half speed.
+
+---
+
 ## Test 166: S-379 passes, Vault Gate is closed (Studio 23d825a, December 22); W7-L1 stage 9
 
 Mr. Scott won Vault Gate on his first try on Hard (Rift Anchor 20/20) and on Expert (Rift Anchor 12/20), and reported no problems.

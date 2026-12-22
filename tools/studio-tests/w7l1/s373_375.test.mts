@@ -45,7 +45,7 @@ ok('map, ground, waves, health, crystals, towers as the Lab files', () => {
   assert.deepEqual(J(BG.BUILD_GROUND['w7-l1']), J(want));
   const clean = (x: any) => J(x).map((v: any) => ({ hp: v.hp, groups: v.groups }));
   assert.deepEqual(clean(lv.waves), clean(w.waves)); assert.deepEqual(clean(lv.wavesByDifficulty.easy), clean(w.wavesEasy)); assert.deepEqual(Object.keys(lv.wavesByDifficulty), ['easy']);
-  assert.deepEqual(lv.balance, w.balance); assert.equal(lv.startCrystals, 760); assert.equal(lv.trapPower, undefined); assert.deepEqual(lv.lockedSpecs, {}); assert.deepEqual(lv.defenders, [...l5.defenders, 'chrono']);
+  assert.deepEqual(lv.balance, w.balance); assert.deepEqual(lv.countScale, { expert: 1.1 }); /* S-380 */ assert.equal(lv.startCrystals, 760); assert.equal(lv.trapPower, undefined); assert.deepEqual(lv.lockedSpecs, {}); assert.deepEqual(lv.defenders, [...l5.defenders, 'chrono']);
   for (const list of [lv.waves, lv.wavesByDifficulty.easy]) for (let i = 1; i < 7; i++) assert.notEqual(list[i].groups[0].type, list[i - 1].groups[0].type);
 });
 function order(wave: any): string[] { const out: string[] = []; for (const g of [...wave.groups].sort((a: any, b: any) => (a.delay || 0) - (b.delay || 0))) if (!out.includes(g.type)) out.push(g.type); return out; }

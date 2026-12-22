@@ -588,7 +588,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mr. Scott: check the five World 7 learning cards
   - [x] Mr. Scott (Dec 22): S-379 synced; first-try wins on Hard (20/20) and Expert (12/20)
   - [x] W7-L1 stage 9 (Claude, Dec 22, Test 166): S-379 passes, golden set saved, **Vault Gate closed**
-  - [ ] W7-L2 stage 1 brief (Claude, Opus)
+  - [ ] Mr. Scott: S-380 (Vault Gate Expert at his dials, Sync now), then press Reset to default on the Builder Mode dials
+  - [ ] Claude: check S-380 at the start of the W7-L2 session
+  - [ ] W7-L2 stage 1 brief (Claude, Opus). Expert at 0.32 felt a little easy to Mr. Scott on W7-L1, so aim W7-L2's Expert higher (improve the smart plans with planopt.mts before judging). If W7-L2 copies W7_LEVEL1, set its own countScale
   - [x] W7-L1 stage 6 (Claude, Opus): test both batches; flicker and drawing cost of the Chrono ring; Rift Anchor at the camp
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan

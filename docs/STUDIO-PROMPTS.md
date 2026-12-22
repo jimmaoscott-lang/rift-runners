@@ -4,6 +4,45 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## Vault Gate: Expert gets harder (Dec 22, Test 167)
+
+1. **S-380** (Mr. Scott's own Expert dials become the level's numbers). **Sync now**, then reset the dials.
+
+---
+
+## S-380: Vault Gate Expert gets harder
+
+Status: ready
+Prewritten code: yes, [studio-code/S-380](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-380)
+Goes with: Vault Gate, after his play. Sync now.
+
+Why: Expert was a little easy. With his dials at 120% health and 110% creatures it felt better, so those become the level's own Expert numbers.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-380: Vault Gate Expert gets harder. Do only this task. S-379 must already be built.
+
+This is prewritten code: copy studio-code/S-380 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has one FIND and REPLACE block; the FIND appears once. Do not retype or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: use level1.ts.edits.txt.
+Leave alone: every other file, every other level, and Easy, Normal and Hard on this level. Do not change the Builder Mode dials.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Vault Gate Expert is harder: health 0.384 (was 0.32) and 10% more creatures, the numbers Mr. Scott played with his dials. Easy 0.20, Normal 0.30 and Hard 0.36 stay. This replaces the Expert number in the S-374 line. (Mr. Scott, Dec 22, S-380)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-380: Vault Gate Expert gets harder (studio-code/S-380)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. **Sync now.**
+3. In Settings, Builder Mode, press **Reset to default** above the difficulty table, so every row reads 100, 100, 100, 0. If the dials stay at 120 and 110, Expert gets both increases at once, in every level.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-380; s373_375.test.mts 7 of 7; s380_dials.py against a 23d825a build; replay golden_s380_w7l1.json.
+
+---
+
 ## Vault Gate: the Fixes batch (stage 7, Dec 22; done, Test 166)
 
 The level is closed (Dec 22).
