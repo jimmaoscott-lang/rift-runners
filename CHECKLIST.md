@@ -577,7 +577,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L1 stage 1b (Claude, Opus, Dec 22): map traced (738 spots); health 0.20 / 0.30 / 0.36 / 0.32; Chrono Tower at most 2 with a 50% slow (three or four held Expert alone); rule 3 and ground-hold pass; Test Plans run
   - [ ] Watch, no change now: Hangar Nine (W6-L2, closed). A wall of 4 Teslas, 2 Sonic Cannons and every road trap, shooters bought first, wins Expert 20 of 30 in the Lab (limit 3 of 10). The other World 6 levels hold. Look at it if students find that wall
   - [x] W7-L1 stage 2 word stretch (Claude, Dec 22): 12 of the 64 real words are middle school words; 0 flags
-  - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third, W7-L3 and L4 half middle school words; W7-L4 drops graph and ph; W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
+  - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third (done Dec 22, 21 of 64), W7-L3 and L4 half middle school words; W7-L4 drops graph and ph; W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
   - [x] W7-L1 stage 2 (Claude, Opus, Dec 22): code prewritten and tested (studio-code S-368, S-369, S-373, S-374, S-375); prompts S-368 to S-376 ready
   - [x] Mr. Scott (Dec 22, Studio a43feec, Test 164): Vault Gate Words batch, in order: S-368, S-369, S-370 (Sync now), S-371 (Sync now), S-372 (Sync now)
   - [x] Mr. Scott: Vault Gate World batch, in order: S-373, S-374, S-375 (Sync now), S-376 (Sync now); it can start once S-369 is built
@@ -590,7 +590,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L1 stage 9 (Claude, Dec 22, Test 166): S-379 passes, golden set saved, **Vault Gate closed**
   - [x] Mr. Scott: S-380 synced (Dec 22, Studio f7ab2cb); src equals the build Claude tested, byte for byte
   - [x] Mr. Scott (Dec 22): won Expert after S-380 at 1x speed, Anchor 17/20, "not too hard"; Expert is final. (The dials go back to 100 by themselves when the page reloads)
-  - [ ] W7-L2 stage 1 brief (Claude, Opus). Expert at 0.32 felt a little easy to Mr. Scott on W7-L1, so aim W7-L2's Expert higher (improve the smart plans with planopt.mts before judging). If W7-L2 copies W7_LEVEL1, set its own countScale
+  - [x] W7-L2 stage 1 brief (Claude, Dec 22): [docs/BRIEF-W7-L2.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md); draft health 0.22 / 0.26 / 0.30 / 0.36, Expert countScale 1.1; Lab in tools/power-plan/step9w7l2/
+  - [ ] Mr. Scott: answer the four Rune Hall questions (brief, section 13)
+  - [ ] Mr. Scott: paint map W7-L2-A and sync (stage 1b); bank the Arc Lance, Rune Golem and Glyph Wisp sprites when convenient ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md))
+  - [ ] W7-L2 stage 1b (Claude, Opus): trace the map, set health on it. Open: the compact plan (two Chronos, two Arc Lances, a Lens, every trap) wins Expert 9 of 10 on the sketch; fix order: more hornets in Waves 5 and 6, a slower Decay Field on this level only, then Expert health
+  - [ ] W7-L2 stage 2 notes: the mic rules for the new endings (DESIGN section 34); about 225 new clips; the rune shield needs game and Lab code (the scratch patch is tools/power-plan/step9w7l2/patch_rune.py)
   - [x] W7-L1 stage 6 (Claude, Opus): test both batches; flicker and drawing cost of the Chrono ring; Rift Anchor at the camp
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan

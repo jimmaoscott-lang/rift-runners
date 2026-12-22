@@ -1,0 +1,4 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.36,"acc":0.95,"wins":"8/8","anchorAvg":20,"wavesAvg":7,"leaksPerRun":{},"dmg":{"prism":28,"chrono":17,"fog":15,"arclance":13,"cryo":12,"ember":7,"tesla":4,"sonic":3,"meteor":1}}
+{"diff":"expert","h":0.4,"acc":0.95,"wins":"8/8","anchorAvg":19.9,"wavesAvg":7,"leaksPerRun":{"glyphwisp":0.1},"dmg":{"prism":28,"chrono":17,"fog":15,"arclance":13,"cryo":12,"ember":7,"tesla":5,"sonic":3,"meteor":1}}
+{"diff":"expert","h":0.44,"acc":0.95,"wins":"8/8","anchorAvg":18.4,"wavesAvg":7,"leaksPerRun":{"glyphwisp":0.9,"gundrone":0.4},"dmg":{"prism":27,"chrono":16,"fog":15,"arclance":13,"cryo":13,"ember":7,"tesla":5,"sonic":3,"meteor":1}}

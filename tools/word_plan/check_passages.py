@@ -88,12 +88,13 @@ NOT_INFLECTED = {"this"}
 
 # Endings a word may carry once their key is taught (World 7): ending -> pattern key in tools/word_plan/levels.py.
 ENDING_KEY = {"s": "s_es", "es": "s_es", "ed": "ed", "d": "ed", "ing": "ing", "er": "er_est", "est": "er_est",
-              "ly": "ly"}
+              "ly": "ly", "ful": "ful_less", "less": "ful_less", "ness": "ness_ment", "ment": "ness_ment"}
 
 
 
-def ending_morphs(w):
-    """Every way to read w as a word plus an ending (name+ed before nam+ed is not assumed: all are tried)."""
+def ending_morphs(w, y_to_i=False):
+    """Every way to read w as a word plus an ending (name+ed before nam+ed is not assumed: all are tried).
+    y_to_i (taught at W7-L2 Rune Hall): a stem that ends in i may be a base that ends in y (happi+ness = happy+ness)."""
     from wordfreq import zipf_frequency as z
     out = []
     for sfx in P.INFLECT:
@@ -107,6 +108,8 @@ def ending_morphs(w):
             cands.insert(0, stem + "e")
         if len(stem) > 3 and stem[-1] == stem[-2]:
             cands.insert(0, stem[:-1])
+        if y_to_i and len(stem) > 2 and stem.endswith("i") and stem[-2] not in "aeiou" and not sfx.startswith("i"):
+            cands.insert(0, stem[:-1] + "y")
         for b in cands:
             if len(b) >= 2 and re.search(r"[aeiouy]", b) and P.cmu_has(b) and z(b, "en") >= 2.3:
                 out.append(b + "+" + sfx)
@@ -128,6 +131,15 @@ def check_word(w, taught, world, heart):
         return "classroom-safe check: on or sounds like the blocked list"
     if w in heart:
         return None
+    # From W7-L2 (Dec 22): a regular ending on a word the dictionary does not list with it (golems, wisps), or on a
+    # heart word (doors), passes when the base passes and the ending is taught. Earlier levels read as before.
+    if "er_est" in taught and world >= 7 and w not in NOT_INFLECTED:
+        for m in ending_morphs(w, "y_to_i" in taught):
+            b, sfx = m.split("+")
+            if ENDING_KEY.get(sfx) in taught and (b in heart or not P.cmu_has(w)) and \
+                    check_word(b, taught, world, heart) is None:
+                LAST_KEYS[w] = {ENDING_KEY[sfx]}
+                return None
     if not P.cmu_has(w):
         return "not in the pronouncing dictionary"
     if z(w, "en") < 2.3:
@@ -139,7 +151,7 @@ def check_word(w, taught, world, heart):
     # it, base + ending, when the base word passes this same check (or is a heart word) and the ending's key is taught.
     morphs = [None]
     if world >= 7 and w not in NOT_INFLECTED:
-        morphs = [m for m in ending_morphs(w)
+        morphs = [m for m in ending_morphs(w, "y_to_i" in taught)
                   if ENDING_KEY.get(m.split("+")[1]) in taught
                   and check_word(m.split("+")[0], taught, world, heart) is None] + [None]
         LAST_KEYS[w] = set()

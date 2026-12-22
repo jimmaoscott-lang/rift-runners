@@ -1,6 +1,6 @@
 # World 7 Art List (the art bank)
 
-Written December 22, 2026 (Claude, Opus), with the W7-L1 brief ([docs/BRIEF-W7-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L1.md)). Checked against Studio cfc7afe (`src/assets/images/`). This list starts with Level 1 (Vault Gate). Later World 7 levels are added here at their own brief.
+Written December 22, 2026 (Claude, Opus), with the W7-L1 brief ([docs/BRIEF-W7-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L1.md)). Checked against Studio cfc7afe (`src/assets/images/`). Level 1 (Vault Gate) and Level 2 (Rune Hall) are here. Later World 7 levels are added at their own brief.
 
 The how-to and the banking rules are the same as Worlds 5 and 6. The short version is below.
 
@@ -118,3 +118,83 @@ Make a game sprite of one Tomb Swarm beetle for a teen fantasy tower defense gam
 - Chrono ring: a faint ring at the tower's reach and one slow clock hand that turns inside it; creatures in the ring get a pale tint. Time Lock: frozen creatures hold still with a stronger pale tint. Decay Field: small rust-colored flecks on creatures in the ring. No flash. Calm motion: a plain ring, no turning hand.
 - Vault Guardian: a small grey spark and the hit bouncing away when an arrow or a Rail shot does nothing (the Obsidian Knight's shimmer idea).
 - Flooded floor: the message "No tower can stand on the sunken floor" when a student taps it.
+
+---
+
+## Level 2: Rune Hall
+
+Added December 22, 2026 (Claude, Opus), with the W7-L2 brief ([docs/BRIEF-W7-L2.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md), sections 1, 3, 4 and 11). Reading lesson: the endings -er, -est, -ly, -ful, -less, -ness and -ment. The map: a long hall of carved rune pillars. Two doors (two rifts), one in the west wall and one in the north wall. The two roads cross once in the hall, go their own ways, join, and run one last road to the Rift Anchor. No tower can stand on a rune stone or on the fallen floor. New tower: Arc Lance. New creatures: Rune Golem and Glyph Wisp.
+
+**Order for W7-L2 (map first):** the map (W7-L2-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W7-L2-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files.
+
+### [ ] W7-L2-A. Map: Rune Hall
+
+- **Where used:** the battlefield of W7-L2. Claude traces the roads, the pillars and the tower ground on it (stage 1b), so the road shapes must follow the layout below and the sketch [docs/W7-L2-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L2-map-sketch.png) (grey = stone floor, dark grey = the north wall, bronze squares = rune pillars, dark teal = the fallen floor).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The north wall:** a thick wall of huge stone blocks along the top edge, from the top down to 0.08 high, seen from above. In it, from 0.35 to 0.49 wide, **the north door**: an open doorway with a bronze frame. A rift glows purple inside it at (0.42, 0.07).
+  - **The west door:** an open doorway in the left edge of the picture at 0.34 high, with a bronze frame. A rift glows purple inside it at (0.03, 0.34).
+  - **West road:** from the west door east to (0.20, 0.34), north to (0.20, 0.26), east to (0.58, 0.26), south to (0.58, 0.44), east to (0.74, 0.44), south to (0.74, 0.60), west to (0.58, 0.60).
+  - **North road:** from the north door straight south to (0.42, 0.42), west to (0.26, 0.42), south to (0.26, 0.60), east to (0.58, 0.60).
+  - **The crossing** at (0.42, 0.26): the north road runs straight across the west road. A plain crossing of two paths, no bridge.
+  - **The join** at (0.58, 0.60). From there one road runs south to (0.58, 0.74), east to (0.78, 0.74), south to (0.78, 0.88), and west to the Anchor at (0.60, 0.88).
+  - **Seven rune pillars**, each a square stone pillar seen from above, about 0.045 wide and 0.08 high, with one carved rune that glows faint teal on its top. Centers at (0.34, 0.51), (0.66, 0.52), (0.10, 0.17), (0.70, 0.16), (0.90, 0.30), (0.90, 0.64) and (0.12, 0.58). No pillar touches a road.
+  - **The fallen floor** fills the bottom-left corner, from the left edge to 0.34 wide and from 0.80 high to the bottom edge: the slabs have dropped away and dark teal water shows below.
+  - **Stone floor** everywhere else: open, dry, for towers.
+  - **The Rift Anchor** at (0.60, 0.88): the explorers' camp beacon, a short bronze post with a glass lamp that glows amber, on a round stone base, with two supply crates beside it.
+- **Must show:** worn stone slabs with runes carved in a few of them (flat, part of the floor), moss, iron torch stands by the two doors, the seven pillars, the water in the corner. Keep the stone floor open for towers (no painted pads, no rubble in the middle of a floor, and none close to a road).
+- **Keep clear of:** road, rift or Anchor in the bottom-left corner (34% wide by 20% high; the Rift Locks bar sits there). That corner is the fallen floor in this layout.
+- **Spec:** `src/assets/images/map_w7_l2_rune_hall_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** two doors with a purple glow, one on the left edge and one in the top wall; the two roads cross once; they join and bend twice to the lamp at the end; seven pillars, none on a road; no sky; no text and no readable letters (runes are simple marks).
+- **Art request:**
+
+```
+Make a battle map painting for a level called Rune Hall in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Vault Gate map (the file in src/assets/images/ whose name starts with map_w7_l1_vault_gate), and the same place: a great stone hall of an ancient vault deep under the ground. Positions are fractions of the picture's width and height, from the top left. Along the top edge, from the top down to 0.08 of the height, a thick wall of huge stone blocks seen from above. In that wall, from 0.35 to 0.49 of the width, the north door: an open doorway with a heavy bronze frame, and a purple swirling rift glowing inside it at (0.42, 0.07). In the left edge of the picture, at 0.34 of the height, the west door: a second open doorway with a bronze frame, and a purple swirling rift glowing inside it at (0.03, 0.34). The floor of the hall is big worn stone slabs. The roads are paths of paler, smoother stone, the same width as the Vault Gate road. The west road runs from the west door east to (0.20, 0.34), north to (0.20, 0.26), east to (0.58, 0.26), south to (0.58, 0.44), east to (0.74, 0.44), south to (0.74, 0.60), and west to (0.58, 0.60). The north road runs from the north door straight south to (0.42, 0.42), west to (0.26, 0.42), south to (0.26, 0.60), and east to (0.58, 0.60). The north road crosses straight over the west road at (0.42, 0.26): a plain flat crossing of two paths, no bridge. The two roads join at (0.58, 0.60). From there one road runs south to (0.58, 0.74), east to (0.78, 0.74), south to (0.78, 0.88), and west to (0.60, 0.88), where it ends at the explorers' camp beacon: a short bronze post with a glass lamp that glows amber, on a round stone base, with two supply crates beside it. Seven rune pillars stand in the hall: each is a square stone pillar seen from above, about 0.045 of the width wide and 0.08 of the height high, with one simple carved rune glowing faint teal on its top. Their centers are at (0.34, 0.51), (0.66, 0.52), (0.10, 0.17), (0.70, 0.16), (0.90, 0.30), (0.90, 0.64) and (0.12, 0.58). No pillar touches a road. The bottom-left corner, from the left edge to 0.34 of the width and from 0.80 of the height to the bottom edge, is a fallen floor: the slabs have dropped away and dark teal water with broken slabs shows below. No road goes into that corner. Everywhere else is open, dry stone floor with moss in the joints and a few flat runes carved in the slabs. Iron torch stands with small warm flames by the two doors. Keep the floor open: no painted pads, no rubble in the middle of a floor and none close to a road. No text, no readable letters, no numbers.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with an ancient flooded stone vault instead of a beach. A detailed hand-inked illustration with real texture everywhere: big worn stone slabs with cracks and chipped edges, moss in the joints, fallen blocks, broken pillars, old chains, iron torch stands with small warm flames, and dark teal water in the sunken parts with broken slabs just under the surface. Natural, slightly muted colors: greys, old bronze, moss green, teal. Every edge of the water and of the stone floor is irregular (broken slabs, rubble), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. No sky. No buildings except the ones named. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w7_l2_rune_hall_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W7-L2-B. Arc Lance (tower sprite)
+
+- **Where used:** the new tower (code id `arclance`, cost 190). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws its bolt.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, one long bronze lance that points up and to the right, like a spear on a swivel mount, with three glass rings round its shaft and a forked tip with a small blue-white spark between the two points. Bronze, glass and blue-white.
+- **Different from:** the Tesla Spire (a coil with a ball on top, no point), the Rail Turret (a thick gun barrel), the Harpoon Gun (a barbed hook and rope): this one is a thin, long lance with a forked sparking tip.
+- **Spec:** `src/assets/images/sprite_arc_lance_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a tower with one long thin lance and a spark at its tip; closed dark outline; pure white background.
+- **Art request:**
+
+```
+Make a game sprite of an Arc Lance defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A wooden barrel base with iron bands and one small purple gem. On top, a swivel mount that holds one long, thin bronze lance pointing up and to the right, with three glass rings round its shaft and a forked tip with a small blue-white electric spark between the two points. Bronze, glass and blue-white. No thick gun barrel, no coil, no ball on top, no hook, no rope. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_arc_lance_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W7-L2-C. Rune Golem (creature sprite)
+
+- **Where used:** the new heavy ground creature (code id `runegolem`, health 700, slow, drawn 1.2 times a normal creature). Called "the rune golem" on the cards. The game draws its rune shield around it.
+- **Must show:** a heavy golem built of dark slate-blue stone slabs held by bronze bands, round shoulders, short legs, long arms, no neck. Teal glowing runes are carved all over its chest, arms and back (simple marks, no real letters). Two small purple glowing eyes. Walking, facing right, seen from the side and a little above.
+- **Different from:** the Vault Guardian (pale grey statue with a helmet head and a bronze collar, purple cracks): this one is darker and blue, rounder, and covered in teal runes. Different from the Stone Golem defender (friendly side, sits on the road).
+- **Spec:** `src/assets/images/sprite_rune_golem_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a dark blue stone golem with teal glowing marks; you can tell it apart from the pale Vault Guardian at a glance; not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Rune Golem creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A heavy golem built of dark slate-blue stone slabs held together by old bronze bands: round shoulders, no neck, long thick arms, short legs. Teal glowing runes are carved all over its chest, arms and back; the runes are simple marks, not real letters. Two small purple glowing eyes. No weapon. Walking, seen from the side and a little above, facing right. Menacing and heavy, not cute: no smile, no cartoon eyes. It must look clearly different from a pale grey stone statue: darker, bluer, rounder, covered in teal runes. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_rune_golem_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W7-L2-D. Glyph Wisp (creature sprite)
+
+- **Where used:** the new small, very fast, hidden ground creature (code id `glyphwisp`, health 140). Called "the wisp" on the cards. Drawn faint until it is inside the ring of a Sentinel Lens or a Radar Tower.
+- **Must show:** a small floating flame of pale teal light with a darker core, a short trailing tail, and one simple purple rune mark glowing in its middle like an eye. No face, no arms. Moving right, the tail streaming left.
+- **Different from:** the Rift Wisp of World 1 (purple) and the Ice Wisp (white and blue ice): this one is pale teal with a purple rune in its core.
+- **Spec:** `src/assets/images/sprite_glyph_wisp_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 80% of the square. Drawn small in the game, so the shape must be simple and bold. The outline must stay dark and closed even though the body is light.
+- **Check it:** at 48 pixels you still see a teal flame shape with a purple mark; it does not vanish against white; not cute, no smiling face.
+- **Art request:**
+
+```
+Make a game sprite of one Glyph Wisp creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A small floating flame of pale teal light with a darker teal core and a short tail that streams to the left, as if it is rushing to the right. In its middle, one simple purple glowing rune mark, like a single eye; the rune is a simple mark, not a real letter. No face, no mouth, no arms, no legs. A simple, bold shape that still reads when drawn very small. Eerie, not cute. Hand-inked dark outline that stays dark and closed all the way round, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_glyph_wisp_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- Arc Lance: a thin blue-white bolt from the lance tip to its target, drawn for a moment, with a small spark where it lands. Arc Spear: the bolt carries on in a straight line through the creatures behind. No screen flash. Calm motion: a plain line, no flicker.
+- Rune shield: a faint teal ring of runes round the Rune Golem while the shield is up. A zap breaks it: the ring fades out and stays gone for 4 seconds, then fades back in. A hit on a whole shield shows a small teal glint. No flash, no blink.
+- Glyph Wisp: faint (about one third visible) while hidden; plain inside a Lens or Radar ring; plain on Easy.
+- Rune pillars and the fallen floor: the messages "No tower can stand on a rune stone" and "No tower can stand on the sunken floor" when a student taps them.

@@ -531,6 +531,8 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 
 ### W7-L2 Rune Hall
 
+**Rewritten Dec 22, 2026 at the brief: the words below are the Dec 6 draft.** The current pool (64 real, 12 made-up, share 0.15, own map; 21 of the real words are middle school words) is in `docs/word-plan.json` and in [the brief, section 10](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md).
+
 - **Map:** Stand-in: Dawnbreak Terrace (w3-l1)
 - **Locks:** -er and -est, -ly, -ful and -less, -ness and -ment
 - **Taught, no lock:** change y to i (happiness)

@@ -199,7 +199,7 @@ A structured literacy sequence built for older readers. Each world adds to every
 | W6-L4 Storm Gantry | three or more syllables, V/V (li-on) | | 0.32 |
 | W6 boss Overlord Spire | VC/CV, open, consonant-le, three syllables | | 0.30 |
 | W7-L1 Vault Gate | -s/-es, -ed (three sounds), -ing | doubling, drop e | 0.25 |
-| W7-L2 Rune Hall | -er/-est, -ly, -ful/-less, -ness/-ment | y to i | 0.28 |
+| W7-L2 Rune Hall | -er/-est, -ly, -ful/-less, -ness/-ment | y to i | 0.15 (section 34; the Dec 6 draft had 0.28) |
 | W7-L3 Gilded Crypt | un-, re-, pre-, dis-/mis- | | 0.30 |
 | W7-L4 Shifting Sands | -tion/-sion, -ture, -able/-ible, Latin roots (port, struct, ject, rupt, spect, dict, tract, form); graph and ph moved to W8-L2 (section 33) | | 0.32 |
 | W7 boss Keeper Throne | -ed, -tion/-sion, re-, roots | | 0.30 |
@@ -1127,6 +1127,22 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 **Difficulty and grade level.** Easy, Normal, Hard and Expert use the same words. The Lab tunes them for a reader who gets about 40%, 60%, 80% and 95 to 100% of a level's words right on the first try. As a rough guide, Hard fits a student at the world's level, Normal about half a grade below, Easy a grade or more below, and Expert a grade or more above. The world sets the grade level of the words: World 1 kindergarten to early 1st, World 2 1st, World 3 late 1st to early 2nd, Worlds 4 and 5 2nd, World 6 late 2nd to 3rd, Worlds 7 and 8 3rd to 6th with this section.
 
 **The end test.** The Rift Scan grows so it can see Worlds 5 to 8: `docs/RIFT-SCAN.md`, "Decided Dec 22".
+
+## 34. W7-L2 Rune Hall: endings that build longer words (decided December 22, 2026, Claude; brief `docs/BRIEF-W7-L2.md`)
+
+- **Locks (4):** -er and -est; -ly; -ful and -less; -ness and -ment. Change y to i (happy, happier, happily, happiness) is taught on a rule card and has no lock. Doubling and drop e carry on from Vault Gate (bigger, safer).
+- **Pool:** 64 real words, 16 for each lock, and 12 made-up words (share 0.15). 21 of the 64 are middle school words, the one third section 33 asks for (defender, completely, successful, regardless, development, emptiness and others).
+- **-er has two jobs in one lock:** "more" (faster) and "one who does it" (teacher, defender). Same spelling and sound; the rule card says both.
+- **One ending for each pool word.** Words with two endings (carefully) wait; the passage checker can read them, and no card uses one yet.
+- **Tiles:** base, then ending (dark | ness). The changed i sits with the base (happi | ness) and that tile plays "happy".
+- **Made-up words** are Vault Gate made-up bases, whose clips already work, with the new endings: zumpest flimper cluggest shogly zockly plishly vumpful jeshless blapful chibness flotchment spoitment. Tap only.
+- **Tap choices keep the base and change the ending.** Choice 1 is the same base with another ending, a real word where there is one (darkness: darkest). Choice 2 is the base alone, a rule misread (safer: "saffer") or -ly read as "lie". Choices are heard, so each must sound different; a spelling slip that sounds the same (happyly) cannot be a choice.
+- **The mic:** a base-only read opens the Sound check and never counts as a miss by itself (the Vault Gate rule). For stage 2: accept both weak vowels in -est, -less, -ness and -ment, "full" for -ful, and send a dropped final t in -est to the Sound check when the Spanish voice fit is on.
+- **Rule cards:** five (-er and -est, -ly, -ful and -less, -ness and -ment, change y to i), each with a one-line Spanish note (-mente, -miento, más and el más, sin, feliz and felices). Draft text in the brief, section 10.
+- **The passage checker** reads -er, -est, -ly, -ful, -less, -ness, -ment and y to i from W7-L2. From this level it also accepts a taught ending on a heart word (doors) and on a made name (golems, wisps). Still waiting: prefixes (Gilded Crypt).
+- **Names in the reading text:** Arc Lance "the lance", Rune Golem "the rune golem" or "the golem", its shield "the rune shell", Glyph Wisp "the wisp", the pillars "the rune stones", the level "the vault", "the west door", "the north door", "the crossing", a Lens or Radar ring "a ring of light", Rift Anchor "the camp". No card says hall, pillar, shield, armor, glyph, breaker, straight or quarter.
+- **Left the Dec 6 draft:** fastest, stronger, farmer, speaker, mainly, slightly, badly, freely, openly, firmly, faithful, homeless, restless, goodness and a few more, to make room for the middle school words.
+- **Game calls made with the reading and the balance in mind (Claude):** two doors whose roads cross once (the first crossing); the rune shield (a hit that is not a zap does a third of its harm; a zap breaks the shield for 4 seconds), which pairs with Vault Gate's stone rule; the Arc Lance at one bolt a second (planned 0.7) so the Tesla is no must-have; Arc Spear locked until W8-L1 as planned; the wisp plainly visible on Easy (Mr. Scott's Dec 20 rule); a third of the wave health flies; Expert sends 10% more creatures as on Vault Gate; draft health on the sketch Easy 0.22, Normal 0.26, Hard 0.30, Expert 0.36. Four questions are with Mr. Scott (brief, section 13).
 
 ## Word clip voices (Dec 21, 2026)
 

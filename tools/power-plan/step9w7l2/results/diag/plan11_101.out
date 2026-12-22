@@ -1,0 +1,5 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.36,"acc":0.95,"wins":"8/8","anchorAvg":17,"wavesAvg":7,"leaksPerRun":{"jettrooper":1.4,"glyphwisp":0.3},"dmg":{"plasma":24,"tesla":19,"cryo":17,"chrono":17,"mortar":13,"missile":5,"prism":4,"radar":1,"meteor":0,"fog":0}}
+{"diff":"expert","h":0.4,"acc":0.95,"wins":"8/8","anchorAvg":15,"wavesAvg":7,"leaksPerRun":{"jettrooper":1.5,"glyphwisp":1,"vaultguardian":0.3},"dmg":{"plasma":23,"tesla":19,"chrono":17,"cryo":17,"mortar":13,"missile":5,"prism":4,"fog":1,"radar":1,"meteor":0}}
+{"diff":"expert","h":0.44,"acc":0.95,"wins":"8/8","anchorAvg":11.9,"wavesAvg":7,"leaksPerRun":{"jettrooper":2.3,"vaultguardian":0.8,"glyphwisp":0.6},"dmg":{"plasma":24,"tesla":18,"chrono":17,"cryo":16,"mortar":13,"prism":5,"missile":5,"fog":1,"radar":1,"meteor":0}}
+{"diff":"expert","h":0.48,"acc":0.95,"wins":"5/8","anchorAvg":3.6,"wavesAvg":7,"leaksPerRun":{"jettrooper":2.9,"vaultguardian":2.3,"glyphwisp":0.6,"runegolem":0.3,"stormmech":0.1,"gundrone":0.1},"dmg":{"plasma":23,"tesla":18,"chrono":18,"cryo":16,"mortar":13,"prism":5,"missile":4,"fog":1,"radar":1,"meteor":0}}

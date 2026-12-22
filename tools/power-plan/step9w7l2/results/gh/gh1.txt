@@ -1,0 +1,33 @@
+Ground-hold check, w7-l2, Expert health 0.42, trapPower {}
+PASS wall  arclance: wins 0/10, Anchor 0
+PASS share arclance: top trap fog 12%  {"arclance":81,"fog":12,"shocktrap":4,"spike":2,"meteor":1}
+PASS wall  arclance_lens: wins 0/10, Anchor 0
+PASS share arclance_lens: top trap fog 7%  {"arclance":88,"fog":7,"shocktrap":3,"spike":2,"meteor":1}
+PASS wall  chrono2_decay: wins 0/10, Anchor 0
+PASS share chrono2_decay: top trap fog 21%  {"chrono":67,"fog":21,"shocktrap":11,"meteor":1,"spike":0}
+PASS wall  chrono2_decay_lens: wins 0/10, Anchor 0
+PASS share chrono2_decay_lens: top trap fog 19%  {"chrono":73,"fog":19,"shocktrap":7,"meteor":1,"spike":0}
+PASS wall  chrono2_lock: wins 0/10, Anchor 0
+PASS share chrono2_lock: top trap fog 23%  {"chrono":64,"fog":23,"shocktrap":12,"meteor":1,"spike":0}
+PASS wall  flame: wins 0/10, Anchor 0
+PASS share flame: top trap fog 9%  {"flame":85,"fog":9,"shocktrap":6}
+PASS wall  flame_lens: wins 0/10, Anchor 0
+PASS share flame_lens: top trap fog 6%  {"flame":89,"fog":6,"shocktrap":5}
+PASS wall  prism: wins 0/10, Anchor 0
+PASS share prism: top trap fog 9%  {"prism":84,"fog":9,"shocktrap":5,"meteor":1,"spike":1}
+PASS wall  prism_lens: wins 0/10, Anchor 0
+PASS share prism_lens: top trap fog 5%  {"prism":92,"fog":5,"shocktrap":2,"spike":1}
+PASS wall  rocket: wins 0/10, Anchor 0
+PASS share rocket: top trap fog 2%  {"rocket":97,"fog":2,"shocktrap":1,"spike":0}
+PASS wall  tesla: wins 0/10, Anchor 0
+PASS share tesla: top trap fog 7%  {"tesla":88,"fog":7,"shocktrap":5,"spike":0}
+PASS wall  tesla_lens: wins 0/10, Anchor 0
+PASS share tesla_lens: top trap fog 3%  {"tesla":94,"shocktrap":3,"fog":3}
+PASS wall  trapsfirst_flame: wins 0/10, Anchor 0
+PASS share trapsfirst_flame: top trap fog 21%  {"flame":67,"fog":21,"shocktrap":12,"spike":1}
+PASS wall  trapsfirst_prism: wins 0/10, Anchor 0
+PASS share trapsfirst_prism: top trap fog 11%  {"prism":76,"fog":11,"shocktrap":11,"spike":2}
+PASS wall  trapsfirst_tesla: wins 0/10, Anchor 0
+PASS share trapsfirst_tesla: top trap fog 18%  {"tesla":69,"fog":18,"shocktrap":12,"spike":1}
+PASS plan A A_opt: wins 8/8, Anchor 20, top tower prism 28%  {"prism":28,"chrono":18,"fog":17,"arclance":16,"cryo":13,"tesla":4,"sonic":2,"spike":1,"golem":1,"meteor":1,"laser":0}
+GROUND-HOLD CHECK PASSES

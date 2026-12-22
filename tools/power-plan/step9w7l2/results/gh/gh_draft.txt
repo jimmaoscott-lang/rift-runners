@@ -1,0 +1,37 @@
+Ground-hold check, w7-l2, Expert health 0.36, trapPower {}
+PASS wall  arclance: wins 0/10, Anchor 0
+PASS share arclance: top trap fog 10%  {"arclance":83,"fog":10,"shocktrap":3,"spike":2,"meteor":2}
+PASS wall  arclance_lens: wins 0/10, Anchor 0
+PASS share arclance_lens: top trap fog 7%  {"arclance":88,"fog":7,"shocktrap":2,"spike":1,"meteor":1}
+FAIL wall  chrono2_arc2_lens: wins 9/10, Anchor 8.2
+PASS share chrono2_arc2_lens: top trap fog 14%  {"chrono":52,"arclance":26,"fog":14,"shocktrap":5,"spike":1,"meteor":1}
+PASS wall  chrono2_decay: wins 0/10, Anchor 0
+PASS share chrono2_decay: top trap fog 17%  {"chrono":72,"fog":17,"shocktrap":11,"spike":1}
+PASS wall  chrono2_decay_lens: wins 0/10, Anchor 0
+PASS share chrono2_decay_lens: top trap fog 17%  {"chrono":77,"fog":17,"shocktrap":5,"spike":1}
+PASS wall  chrono2_lock: wins 0/10, Anchor 0
+PASS share chrono2_lock: top trap fog 17%  {"chrono":72,"fog":17,"shocktrap":11,"spike":1}
+PASS wall  flame: wins 0/10, Anchor 0
+PASS share flame: top trap fog 1%  {"flame":98,"shocktrap":1,"fog":1}
+PASS wall  flame_lens: wins 0/10, Anchor 0
+PASS share flame_lens: top trap spike 0%  {"flame":100}
+PASS wall  prism: wins 0/10, Anchor 0
+PASS share prism: top trap fog 7%  {"prism":90,"fog":7,"shocktrap":3,"spike":1}
+PASS wall  prism_lens: wins 0/10, Anchor 0
+PASS share prism_lens: top trap fog 6%  {"prism":91,"fog":6,"shocktrap":2,"spike":1}
+PASS wall  rocket: wins 0/10, Anchor 0
+PASS share rocket: top trap fog 8%  {"rocket":89,"fog":8,"shocktrap":3,"spike":0}
+PASS wall  tesla: wins 0/10, Anchor 0
+PASS share tesla: top trap fog 12%  {"tesla":83,"fog":12,"shocktrap":6,"spike":0}
+PASS wall  tesla_lens: wins 0/10, Anchor 0
+PASS share tesla_lens: top trap fog 7%  {"tesla":89,"fog":7,"shocktrap":4,"spike":0}
+PASS wall  trapsfirst_flame: wins 0/10, Anchor 0
+PASS share trapsfirst_flame: top trap fog 17%  {"flame":70,"fog":17,"shocktrap":13,"spike":0}
+PASS wall  trapsfirst_prism: wins 0/10, Anchor 0
+PASS share trapsfirst_prism: top trap fog 10%  {"prism":79,"fog":10,"shocktrap":10,"spike":1}
+PASS wall  trapsfirst_tesla: wins 0/10, Anchor 0
+PASS share trapsfirst_tesla: top trap fog 14%  {"tesla":74,"fog":14,"shocktrap":11,"spike":1}
+FAIL wall  c2a2: wins 9/10, Anchor 10.4
+PASS share c2a2: top trap fog 15%  {"chrono":50,"arclance":28,"fog":15,"shocktrap":5,"spike":2,"meteor":1}
+PASS plan A A_draft: wins 8/8, Anchor 20, top tower chrono 34%  {"chrono":34,"fog":20,"arclance":19,"prism":11,"tesla":9,"ember":3,"flak":2,"plasma":1,"harpoon":1,"meteor":0,"foam":0}
+GROUND-HOLD CHECK FAILS
