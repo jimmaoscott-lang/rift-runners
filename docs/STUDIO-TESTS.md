@@ -15,7 +15,7 @@ Vault Gate works. One flicker needs a small fix before Mr. Scott plays it.
 - **Unit:** s368 10 of 10, s373_375 7 of 7. s369 5 of 6; the one miss is its check for the borrowed Storm Gantry map, which S-374 replaced (run it with WORLD=1 from now on).
 - **Lab on the built level equals the plan:** plan A 8 of 8 on Easy, Normal, Hard and Expert (Expert Anchor 19.5); the plan with no Chrono 8 of 8 on Expert; the careless plan wins Easy and loses Normal. All 13 ground-hold walls lose. Health stays 0.20 / 0.30 / 0.36 / 0.32.
 - **Older levels:** saved plans 0 moved (Overlord Spire, Storm Gantry, Cloud Deck, Titan Forge).
-- **Listening:** Mr. Scott says every word on the earlier lists passed. The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) is rebuilt: Changed only shows the 11 new clips. Checked at both sizes, 0 console errors.
+- **Listening:** Mr. Scott says every word on the earlier lists passed. The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) is rebuilt: Changed only shows the 11 new clips. Checked at both sizes, 0 console errors. He then listened to the 11: all sound right (Dec 22).
 
 **Ranked problems:**
 1. **Rank 2 (sure, measured): the specks around slowed creatures flicker.** Each falls and fades 3 times a second, 6 times at 2x speed. The prompt asked for a slow drift. Fix: [S-379](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), one line, prewritten; on a scratch copy each speck falls about once every 2 seconds at any speed.

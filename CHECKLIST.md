@@ -584,7 +584,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L1 stage 4 (Claude, Opus, Dec 22): Words batch checked; listening page and learning card page rebuilt; 15 clips the voice could not say
   - [x] Mr. Scott: S-377 (11 clips, Sync now), then S-378 (the swap, Sync now); before, between or after the World batch
   - [x] Mr. Scott listened to the earlier clips (Dec 22): every word passed
-  - [ ] Mr. Scott: listen to the 11 new clips (Changed only) and the five World 7 learning cards
+  - [x] Mr. Scott (Dec 22): all 11 new clips sound right; every Vault Gate clip is now checked
+  - [ ] Mr. Scott: check the five World 7 learning cards
   - [ ] Mr. Scott: S-379 (Sync now), then W7-L1 stage 8: play Vault Gate on Normal and Expert, 10 words on the mic
   - [ ] W7-L1 stage 9 (Claude, Sonnet): check S-379, save the golden set, close the level; then the W7-L2 brief (Opus)
   - [x] W7-L1 stage 6 (Claude, Opus): test both batches; flicker and drawing cost of the Chrono ring; Rift Anchor at the camp

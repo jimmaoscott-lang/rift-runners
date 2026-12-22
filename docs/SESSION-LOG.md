@@ -8,7 +8,7 @@ Newest entry at the top. Each session adds one entry.
 
 Studio ffe90cd. Test 165. S-373, S-374, S-375, S-378 byte for byte; S-376 read in full, drawing only; 11 clips added, none moved. w7l1_play 29/29 and w7l1_words_play 16/16 at both sizes; Lab equals stage 1b; ground-hold 13 walls pass; golden 0 moved on w6-l5, w6-l4, w6-l3, w5-l5. Found: S-376's specks use animPhase (8.5 a second), so they fell 3 times a second (6 at 2x); S-379 gives each creature a fixed offset (0.4 to 0.6 a second), tested on a scratch build at both sizes. New tools: w7l1/s376_looks.py, range_server.py (python's http.server has no byte ranges, so clips in the big words file stay silent in tests). Listening page: CHANGED_SINCE the merged a43feec manifests, 11 under Changed only; Mr. Scott said every earlier word passed. Not run again: rule 3, the fixed Test Plans. Golden set for w7-l1 waits for stage 9. Next: S-379, his listening and play, then close (Sonnet).
 
-Afterward: Mr. Scott could not find the 11 clips; with Changed only ticked they sat under 16 empty section headings. The listening page now hides empty sections (word-sound-check.html, render).
+Afterward: Mr. Scott could not find the 11 clips; with Changed only ticked they sat under 16 empty section headings. The listening page now hides empty sections (word-sound-check.html, render). He then listened: all 11 sound right.
 
 ## Dec 22, 2026 (evening): Vault Gate Words batch checked, both pages rebuilt, S-377 and S-378 written (Opus)
 
