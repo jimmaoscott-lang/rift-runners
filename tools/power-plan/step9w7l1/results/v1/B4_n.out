@@ -1,0 +1,3 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"normal","h":0.3,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":3.6,"leaksPerRun":{"gundrone":2.3,"vaultguardian":2.1,"cloudray":2.1,"jettrooper":0.6,"stormmech":0.6},"dmg":{"tesla":36,"flame":27,"ember":18,"archer":9,"meteor":3,"prism":3,"rail":3,"golem":1}}
+{"diff":"normal","h":0.33,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":2.4,"leaksPerRun":{"gundrone":3.3,"vaultguardian":1.6,"stormmech":1.1,"jettrooper":1,"cloudray":0.6},"dmg":{"tesla":38,"flame":25,"ember":20,"archer":12,"meteor":3,"golem":1}}

@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 22, 2026 (night): World 7 gate and the W7-L1 Vault Gate brief (Opus)
+
+Studio cfc7afe, unchanged since Test 163 (lint and build pass; no new browser test). Lab on a scratch copy: `tools/power-plan/step9w7l1/` (README). Gate: Power Plan World 7 numbers kept; W7-L1 pool rewritten by mkpool.py (64 real, 12 runes, share 0.15; wordcheck 0 flags; check_decodable --plan still shows only the 7 older W5/W6 flags); docs/ART-LIST-W7.md started. check_passages.py reads endings from World 7 (ending_morphs). Map: fork sketch, coverage 0.99 (40 tries). Waves K 1.105 with six World 6 creatures. Stone rule (railProof) in the scratch sim via patch_stone.py. Health 0.20 / 0.30 / 0.33 / 0.32; robot 90 / 67 / 42 / 24 to 27; plan A 8/8 Expert 0.30 to 0.42; rule 3 worst 12 under (Chrono); ground-hold fails at full Shock Trap (40 to 42%), passes at 0.7. Test Plans: Kill box and four others lose Normal even at 0.28 (open item for stage 1b). Plan B reaches Wave 7 on Normal 0.33. Cards: docs/W7-L1-ORDERS.md and tools/battle-orders/w7l1_orders.py, 0 flags; 35 card words need clips. DESIGN.md section 32. Mr. Scott's Overlord Spire win: layout read off his screenshot into step9w6l5/smart/scott_*.json; four replays (his buy order: Drone Bays and two Sonic Cannons first, Orbital Laser next, Golems last) all lose 0/8 at Expert 0.38, Storm Mechs and Cloud Rays leak; the Lab likely misreads his upgrades and timing. Not done: legal_spots.mts errors on the sketch (count comes from the map score: 1,331 spots).
+
+---
+
 ## Dec 22, 2026 (later): S-367 checked, W6-L5 Overlord Spire closed, World 6 complete (Opus)
 
 Studio cfc7afe. Test 163. S-367 byte for byte; ring 1.0 a second at 1x and 2x, 0 in calm motion; w6l5_play 36/36 both sizes; unit 6/6 and 9/9; golden 0 moved on seven older sets; golden_cfc7afe_w6l5.json saved. golden_plans.ts save now takes env DIFFS, so the four difficulties run at once (about a minute), and golden_merge.py joins the parts. Mr. Scott played Normal and Expert, no problems reported; plan A stays the saved best plan. Open: his ear on the five new clips, the 10 mic words, the victory video. Next (Opus): the World 7 gate (Power Plan numbers, word plan, art list), then the W7-L1 Vault Gate brief.

@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.33,"acc":0.8,"wins":"0/8","anchorAvg":0,"wavesAvg":2,"leaksPerRun":{"jettrooper":3.1,"hoverbot":2.3,"gundrone":1.4,"vaultguardian":0.8,"stormmech":0.5},"dmg":{"missile":32,"flame":26,"tesla":24,"ember":11,"laser":6,"golem":1}}

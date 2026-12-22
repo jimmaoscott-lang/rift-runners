@@ -86,6 +86,33 @@ def hearts(plan, world):
 # They are not: "this" is th + short i + s (World 2). Keep this list short and explain each entry.
 NOT_INFLECTED = {"this"}
 
+# Endings a word may carry once their key is taught (World 7): ending -> pattern key in tools/word_plan/levels.py.
+ENDING_KEY = {"s": "s_es", "es": "s_es", "ed": "ed", "d": "ed", "ing": "ing", "er": "er_est", "est": "er_est",
+              "ly": "ly"}
+
+
+
+def ending_morphs(w):
+    """Every way to read w as a word plus an ending (name+ed before nam+ed is not assumed: all are tried)."""
+    from wordfreq import zipf_frequency as z
+    out = []
+    for sfx in P.INFLECT:
+        if not w.endswith(sfx) or len(w) - len(sfx) < 2:
+            continue
+        stem = w[:-len(sfx)]
+        if len(stem) < 2 or (sfx == "s" and stem.endswith("s")):
+            continue
+        cands = [] if (sfx[0] == "e" and stem.endswith("e")) else [stem]
+        if sfx[0] in "aeiouy":
+            cands.insert(0, stem + "e")
+        if len(stem) > 3 and stem[-1] == stem[-2]:
+            cands.insert(0, stem[:-1])
+        for b in cands:
+            if len(b) >= 2 and re.search(r"[aeiouy]", b) and P.cmu_has(b) and z(b, "en") >= 2.3:
+                out.append(b + "+" + sfx)
+    return out
+
+
 SILENT_E = {"a_e", "i_e", "o_e", "u_e", "e_e"}
 W3_OTHER = {"ng", "nk", "tch", "floss", "blendF", "blend2", "blend3", "soft_c", "soft_g", "emark", "long_closed"}
 
@@ -108,22 +135,35 @@ def check_word(w, taught, world, heart):
     nv = min(len(P.vowels_of(p)) for p in P.cmu()[w])
     if nv > 1 and world < 6:
         return f"{nv} syllables (longer words wait for World 6)"
-    syl = P.syllabify(w, None, taught) if nv > 1 else None
-    if nv > 1 and not syl:
-        return "no syllable split the analyzer can read"
-    ok = sound_ok = None
-    for a in P.analyze(w, syl if nv > 1 else None, None):
-        if a.probs or not a.keys <= taught:
+    # World 7 (Dec 22, W7-L1 brief): a word plus a taught ending (stops, marched, running) is read as the pool reads
+    # it, base + ending, when the base word passes this same check (or is a heart word) and the ending's key is taught.
+    morphs = [None]
+    if world >= 7 and w not in NOT_INFLECTED:
+        morphs = [m for m in ending_morphs(w)
+                  if ENDING_KEY.get(m.split("+")[1]) in taught
+                  and check_word(m.split("+")[0], taught, world, heart) is None] + [None]
+        LAST_KEYS[w] = set()
+    ok = sound_ok = syl = morph = None
+    for morph in morphs:
+        syl = P.syllabify(w, morph, taught) if nv > 1 else None
+        if nv > 1 and not syl:
             continue
-        sound_ok = sound_ok or a
-        if P.sound_matches(a, w):
-            ok = a
+        for a in P.analyze(w, syl if nv > 1 else None, morph):
+            if a.probs or not a.keys <= taught:
+                continue
+            sound_ok = sound_ok or a
+            if P.sound_matches(a, w):
+                ok = a
+                break
+        if ok:
             break
+    if nv > 1 and not syl and not ok:
+        return "no syllable split the analyzer can read"
     if not ok:
         if sound_ok:
             return f"spelling does not match how it sounds ({P.pron_of(w)})"
         missing = set()
-        for c in P.analyze(w, syl if nv > 1 else None, None):
+        for c in P.analyze(w, syl if nv > 1 else None, morph):
             if not c.probs:
                 missing |= c.keys - taught
         return ("uses " + ", ".join(sorted(missing)) + " before it is taught") if missing \

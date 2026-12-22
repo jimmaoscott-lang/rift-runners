@@ -566,8 +566,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: S-367, Sync now (stage 7; Studio cfc7afe, Dec 22)
   - [x] W6-L5 stage 8: Mr. Scott played Overlord Spire on Normal and Expert, no problems reported (Dec 22)
   - [x] W6-L5 stage 9 (Claude, Dec 22, Test 163): S-367 passes; closed; golden set saved on Studio cfc7afe (tools/studio-tests/golden_cfc7afe_w6l5.json); older golden sets 0 moved; plan A stays the saved best plan. World 6 complete
-  - [ ] World 7 gate (Claude, Opus): Power Plan numbers locked, word plan checked, art list started (docs/ART-LIST-W7.md)
-  - [ ] W7-L1 Vault Gate stage 1 brief (Claude, Opus; after the gate)
+  - [x] World 7 gate (Claude, Opus, Dec 22): Power Plan numbers locked as planned, W7-L1 pool rewritten and checked (0 flags), art list started (docs/ART-LIST-W7.md)
+  - [x] W7-L1 Vault Gate stage 1 brief (Claude, Opus, Dec 22): docs/BRIEF-W7-L1.md; draft health 0.20 / 0.30 / 0.33 / 0.32; cards in docs/W7-L1-ORDERS.md
+  - [ ] Mr. Scott: answer the four Vault Gate questions (brief, section 13)
+  - [ ] Mr. Scott: paint the Vault Gate map (W7-L1-A in docs/ART-LIST-W7.md) and sync; sprites W7-L1-B to D any time before the World batch
+  - [ ] W7-L1 stage 1b (Claude, Sonnet): trace the map; re-run health, plan B at Normal 0.30 and 0.28, rule 3 (Chrono is 12 under) and the Test Plans (Kill box loses Normal on the sketch)
+  - [ ] W7-L1 stage 2 (Claude): confirm the game can run two roads from one rift; prewrite the stone rule, word-part tiles, the base-only Sound check, five rule cards, the four scout question kinds
+  - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan
   - [ ] Spanish teacher review: the new Overlord Spire lines (intel, scenes, scout questions)
   - [ ] W6-L5 boss victory video (Mr. Scott, when convenient; no flashes)
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards

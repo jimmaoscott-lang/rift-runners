@@ -1,0 +1,6 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.3,"acc":0.95,"wins":"8/8","anchorAvg":18.3,"wavesAvg":7,"leaksPerRun":{"jettrooper":0.9},"dmg":{"chrono":35,"sonic":14,"rocket":11,"fog":10,"ember":8,"tesla":8,"mortar":7,"laser":3,"gravity":2,"meteor":1,"flame":0}}
+{"diff":"expert","h":0.32,"acc":0.95,"wins":"8/8","anchorAvg":18,"wavesAvg":7,"leaksPerRun":{"jettrooper":1},"dmg":{"chrono":34,"sonic":14,"rocket":11,"fog":11,"ember":8,"tesla":8,"mortar":7,"laser":3,"gravity":2,"meteor":1,"flame":0}}
+{"diff":"expert","h":0.34,"acc":0.95,"wins":"8/8","anchorAvg":17,"wavesAvg":7,"leaksPerRun":{"jettrooper":1.1,"hoverbot":0.3},"dmg":{"chrono":34,"sonic":14,"fog":12,"rocket":11,"ember":8,"tesla":8,"mortar":7,"laser":3,"gravity":2,"meteor":1,"flame":0}}
+{"diff":"expert","h":0.36,"acc":0.95,"wins":"8/8","anchorAvg":15.1,"wavesAvg":7,"leaksPerRun":{"jettrooper":1.9,"hoverbot":0.4},"dmg":{"chrono":34,"sonic":15,"fog":13,"rocket":10,"ember":8,"tesla":8,"mortar":7,"laser":3,"gravity":2,"meteor":1,"flame":0,"golem":0}}
+{"diff":"expert","h":0.38,"acc":0.95,"wins":"8/8","anchorAvg":12.9,"wavesAvg":7,"leaksPerRun":{"jettrooper":2.6,"hoverbot":0.6},"dmg":{"chrono":33,"sonic":15,"fog":13,"rocket":11,"ember":8,"tesla":7,"mortar":7,"laser":3,"gravity":2,"meteor":1,"flame":0,"golem":0}}

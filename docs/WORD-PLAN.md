@@ -508,6 +508,8 @@ busy, build, built, listen, island, answer, through, though, thought, enough, to
 
 ### W7-L1 Vault Gate
 
+**Rewritten Dec 22, 2026 at the brief: the words below are the Dec 6 draft.** The current pool (64 real, 12 made-up, share 0.15, own map) is in `docs/word-plan.json` and in [the brief, section 10](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L1.md).
+
 - **Map:** Stand-in: The Furnace Core (w2-l5)
 - **Locks:** -s and -es, -ed (three sounds), -ing
 - **Taught, no lock:** doubling (stopping), drop e (hoping)

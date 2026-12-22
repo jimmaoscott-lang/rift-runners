@@ -1,0 +1,11 @@
+Ground-hold check, w7-l1, Expert health 0.32, trapPower {"shocktrap":0.7}
+PASS wall  hand_prism: wins 0/10, Anchor 0
+PASS share hand_prism: top trap shocktrap 32%  {"prism":67,"shocktrap":32,"spike":2}
+PASS wall  hand_tesla: wins 0/10, Anchor 0
+PASS share hand_tesla: top trap shocktrap 34%  {"tesla":61,"shocktrap":34,"spike":5}
+PASS wall  hand_flame: wins 0/10, Anchor 0
+PASS share hand_flame: top trap shocktrap 24%  {"flame":73,"shocktrap":24,"spike":3,"fog":1}
+PASS wall  hand_chrono: wins 0/10, Anchor 0
+PASS share hand_chrono: top trap shocktrap 24%  {"chrono":67,"shocktrap":24,"spike":5,"fog":4}
+PASS plan A A_draft: wins 8/8, Anchor 20, top tower chrono 34%  {"chrono":34,"prism":27,"laser":17,"missile":11,"cryo":6,"fog":3,"meteor":1,"rocket":1}
+GROUND-HOLD CHECK PASSES

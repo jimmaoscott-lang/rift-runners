@@ -1074,6 +1074,22 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Mr. Scott, Dec 21: yes to all three questions:** the map as sketched, Escort Call with Gunships only (no shell pulse), the Overlord at 3,600.
 - **Stage 1b (Dec 22, Claude):** the Rift Anchor sits at the beacon's lamp, where the painted road ends (no last leg south). Health on the traced map: Easy 0.20, Normal 0.42, Hard 0.38, Expert 0.38. A tower may stand right behind a terrace railing; terrace edges and steps are no tower ground.
 
+## 32. W7-L1 Vault Gate: the first endings, and how World 7 words work (decided December 22, 2026, Claude; brief `docs/BRIEF-W7-L1.md`)
+
+- **Locks:** -s and -es, -ed (three sounds), -ing. Doubling (stop, stopped) and drop e (hope, hoping) are taught on rule cards and have no lock; they live inside the -ed and -ing words.
+- **Made-up word share for World 7: 0.15** (the World 6 number; the Dec 6 draft had 0.25 to 0.32). Pool: 64 real words, 12 made-up words.
+- **Tiles are word parts from World 7 on:** base, then ending (jump | ing). The base tile plays the base word (hope for hoping), the ending tile plays the ending's sound in that word (/t/, /d/ or /id/). A doubled letter sits with the base (stopp | ed); a dropped e is simply gone (hop | ing).
+- **Made-up words** are a made-up closed base plus a real ending, tap only. No base may be a real or unsafe word. Choices for an -ed word can be its three sounds.
+- **Tap choices for real words:** one with the wrong -ed sound or the ending left off, one with another ending. Pairs like hoping and hopping are wanted.
+- **The mic:** when it hears only the base (jump for jumped), the game shows the two-choice Sound check (the word against its base) in place of a plain miss. Final -ed and -s are quiet, many dialects drop them, and Spanish has no final clusters like /mpt/. The student still has to show they read the ending.
+- **Rule cards:** five (-s and -es, -ed, -ing, doubling, drop e). Draft text in the brief, section 10.
+- **Words that left the Dec 6 draft:** rights, facts, asked, traded, raised, trading, spending (hard final clusters or an untaught base).
+- **The passage checker** (`tools/word_plan/check_passages.py`) reads endings from World 7: a word passes when its base passes and its ending is taught. So cards may now say giants, marched, running. Still waiting: -er, -est, -ly (Rune Hall), prefixes (Gilded Crypt).
+- **World 7 scout reports ask cause and effect:** 3 to 4 sentences, four kinds of question (why, what will happen, which one, so what), no kind twice in a row, three kinds on the three cards a student sees. Hide for bonus as in World 6.
+- **Names in the reading text:** Vault Guardian "the stone giant", Tomb Swarm "the swarm", Chrono Tower "the clock", Rift Anchor "the camp", the level "the gate" or "the vault", "the fork", "the west road", "the east road", "the sunken floor". No card says gun, tower, mech, missile, drone, arrow, guard, half, its or lens.
+- **World 7 heart words:** special, ancient, women, question, machine, science, government, colonel, measure, treasure, soldier.
+- **Game calls made with the reading and the balance in mind (Claude):** one rift whose road forks and joins (the first fork); the stone rule (arrows and Rail slugs do nothing to a Vault Guardian); Shock Trap at trap power 0.7 on this level; six World 6 creatures carried over (no Airship, no Escort Gunship); draft health Easy 0.20, Normal 0.30, Hard 0.33, Expert 0.32. Four questions are with Mr. Scott (brief, section 13).
+
 ## Word clip voices (Dec 21, 2026)
 
 Word clip voices (Mr. Scott, Dec 21; S-353): a word clip may use a voice other than Leda if it sounds good and is easy to understand. Claude's rule for reading: on one word card, the word and its tap choices use the same voice, so a student cannot pick the answer by the voice. A re-take of one choice therefore uses the voice of the word beside it (Leda for every clip recorded so far).

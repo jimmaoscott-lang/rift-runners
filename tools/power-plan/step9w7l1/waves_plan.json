@@ -1,0 +1,267 @@
+{
+ "waves": [
+  {
+   "hp": 1,
+   "groups": [
+    {
+     "type": "stormmech",
+     "count": 2,
+     "gap": 1.3
+    },
+    {
+     "type": "airship",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 2.2
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 1,
+     "delay": 6
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "airship",
+     "count": 1,
+     "gap": 1.8
+    },
+    {
+     "type": "gundrone",
+     "count": 4,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "gunship",
+     "count": 1,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "tombswarm",
+     "count": 1,
+     "gap": 1,
+     "delay": 6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8
+    },
+    {
+     "type": "tombswarm",
+     "count": 14,
+     "gap": 0.5,
+     "delay": 2.2
+    },
+    {
+     "type": "stormmech",
+     "count": 1,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "airship",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 3,
+     "gap": 0.9,
+     "delay": 8.8
+    },
+    {
+     "type": "gunship",
+     "count": 1,
+     "gap": 1.3,
+     "delay": 11
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8
+    },
+    {
+     "type": "tombswarm",
+     "count": 18,
+     "gap": 0.5,
+     "delay": 2.2
+    },
+    {
+     "type": "stormmech",
+     "count": 2,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "airship",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 4,
+     "gap": 0.9,
+     "delay": 8.8
+    },
+    {
+     "type": "gunship",
+     "count": 1,
+     "gap": 1.3,
+     "delay": 11
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "vaultguardian",
+     "count": 3,
+     "gap": 1.8
+    },
+    {
+     "type": "tombswarm",
+     "count": 22,
+     "gap": 0.5,
+     "delay": 2.2
+    },
+    {
+     "type": "stormmech",
+     "count": 2,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "airship",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 5,
+     "gap": 0.9,
+     "delay": 8.8
+    },
+    {
+     "type": "gunship",
+     "count": 1,
+     "gap": 1.3,
+     "delay": 11
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "vaultguardian",
+     "count": 3,
+     "gap": 1.8
+    },
+    {
+     "type": "tombswarm",
+     "count": 24,
+     "gap": 0.5,
+     "delay": 2.2
+    },
+    {
+     "type": "stormmech",
+     "count": 3,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "airship",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 6,
+     "gap": 0.9,
+     "delay": 8.8
+    },
+    {
+     "type": "gunship",
+     "count": 1,
+     "gap": 1.3,
+     "delay": 11
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "vaultguardian",
+     "count": 4,
+     "gap": 1.8
+    },
+    {
+     "type": "tombswarm",
+     "count": 24,
+     "gap": 0.5,
+     "delay": 2.2
+    },
+    {
+     "type": "stormmech",
+     "count": 3,
+     "gap": 1.3,
+     "delay": 4.4
+    },
+    {
+     "type": "airship",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 7,
+     "gap": 0.9,
+     "delay": 8.8
+    },
+    {
+     "type": "gunship",
+     "count": 2,
+     "gap": 1.3,
+     "delay": 11
+    }
+   ]
+  }
+ ],
+ "balance": {
+  "easy": 0.25,
+  "normal": 0.4,
+  "hard": 0.423,
+  "expert": 0.451
+ },
+ "start": 760
+}

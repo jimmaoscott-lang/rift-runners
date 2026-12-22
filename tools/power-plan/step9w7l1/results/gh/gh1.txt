@@ -1,0 +1,20 @@
+Ground-hold check, w7-l1, Expert health 0.32, trapPower {}
+PASS wall  hand_chrono: wins 0/10, Anchor 0
+PASS share hand_chrono: top trap shocktrap 31%  {"chrono":61,"shocktrap":31,"fog":4,"spike":4}
+PASS wall  hand_chrono_lens: wins 0/10, Anchor 0
+PASS share hand_chrono_lens: top trap shocktrap 31%  {"chrono":61,"shocktrap":31,"fog":4,"spike":4}
+PASS wall  hand_flame: wins 0/10, Anchor 0
+PASS share hand_flame: top trap shocktrap 31%  {"flame":65,"shocktrap":31,"spike":3,"fog":1}
+PASS wall  hand_flame_lens: wins 0/10, Anchor 0
+PASS share hand_flame_lens: top trap shocktrap 31%  {"flame":65,"shocktrap":31,"spike":3,"fog":1}
+PASS wall  hand_prism: wins 0/10, Anchor 0
+FAIL share hand_prism: top trap shocktrap 40%  {"prism":59,"shocktrap":40,"spike":1}
+PASS wall  hand_prism_lens: wins 0/10, Anchor 0
+FAIL share hand_prism_lens: top trap shocktrap 40%  {"prism":59,"shocktrap":40,"spike":1}
+PASS wall  hand_tesla: wins 0/10, Anchor 0
+FAIL share hand_tesla: top trap shocktrap 42%  {"tesla":54,"shocktrap":42,"spike":4}
+PASS wall  hand_tesla_lens: wins 0/10, Anchor 0
+FAIL share hand_tesla_lens: top trap shocktrap 42%  {"tesla":54,"shocktrap":42,"spike":4}
+PASS plan A A_draft: wins 8/8, Anchor 20, top tower chrono 34%  {"chrono":34,"prism":27,"laser":17,"missile":11,"cryo":6,"fog":3,"meteor":1,"rocket":1}
+GROUND-HOLD CHECK FAILS
+exit 1

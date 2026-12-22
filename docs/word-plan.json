@@ -26391,7 +26391,7 @@
    "id": "w7-l1",
    "world": 7,
    "name": "Vault Gate",
-   "map": "Stand-in: The Furnace Core (w2-l5)",
+   "map": "Vault Gate (own map, brief Dec 22)",
    "locks": [
     "s_es",
     "ed",
@@ -26401,12 +26401,12 @@
     "dbl",
     "drop_e"
    ],
-   "runeShare": 0.25,
-   "note": "-s, -es, -ed (three sounds) and -ing, with doubling (stopping) and drop e (hoping).",
+   "runeShare": 0.15,
+   "note": "-s and -es, -ed (three sounds) and -ing, with doubling (stopping) and drop e (hoping). Tiles are word parts: the base word and its ending. Made-up word share 0.15; runes are a made-up base plus a real ending and tap only (noSpeak).",
    "need": {
     "reads": 49,
-    "real": 52,
-    "runes": 18
+    "real": 59,
+    "runes": 11
    },
    "realWords": [
     {
@@ -26476,23 +26476,6 @@
       "h",
       "a",
       "nd",
-      "s"
-     ],
-     "targetTileIdx": 3
-    },
-    {
-     "w": "rights",
-     "kind": "real",
-     "morph": "right+s",
-     "pattern": "s_es",
-     "keys": [
-      "igh",
-      "s_es"
-     ],
-     "tiles": [
-      "r",
-      "igh",
-      "t",
       "s"
      ],
      "targetTileIdx": 3
@@ -26589,19 +26572,38 @@
      "targetTileIdx": 3
     },
     {
-     "w": "facts",
+     "w": "stones",
      "kind": "real",
-     "morph": "fact+s",
+     "morph": "stone+s",
      "pattern": "s_es",
      "keys": [
-      "a",
-      "blendF",
+      "o_e",
+      "s_es",
+      "st"
+     ],
+     "tiles": [
+      "st",
+      "o",
+      "n",
+      "e",
+      "s"
+     ],
+     "targetTileIdx": 4
+    },
+    {
+     "w": "locks",
+     "kind": "real",
+     "morph": "lock+s",
+     "pattern": "s_es",
+     "keys": [
+      "ck",
+      "o",
       "s_es"
      ],
      "tiles": [
-      "f",
-      "a",
-      "ct",
+      "l",
+      "o",
+      "ck",
       "s"
      ],
      "targetTileIdx": 3
@@ -26746,6 +26748,47 @@
      "targetTileIdx": 1
     },
     {
+     "w": "torches",
+     "kind": "real",
+     "syl": "tor-ches",
+     "morph": "torch+es",
+     "pattern": "s_es",
+     "keys": [
+      "ch",
+      "e",
+      "multi",
+      "or",
+      "s_es",
+      "vccv"
+     ],
+     "tiles": [
+      "tor",
+      "ches"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "flashes",
+     "kind": "real",
+     "syl": "flash-es",
+     "morph": "flash+es",
+     "pattern": "s_es",
+     "keys": [
+      "a",
+      "blend2",
+      "e",
+      "multi",
+      "s_es",
+      "sh",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "flash",
+      "es"
+     ],
+     "targetTileIdx": 1
+    },
+    {
      "w": "started",
      "kind": "real",
      "syl": "star-ted",
@@ -26787,98 +26830,6 @@
      "vowelSound": "ed_id"
     },
     {
-     "w": "asked",
-     "kind": "real",
-     "morph": "ask+ed",
-     "pattern": "ed",
-     "keys": [
-      "a",
-      "blendF",
-      "ed"
-     ],
-     "tiles": [
-      "a",
-      "sk",
-      "ed"
-     ],
-     "targetTileIdx": 2,
-     "vowelSound": "ed_t"
-    },
-    {
-     "w": "played",
-     "kind": "real",
-     "morph": "play+ed",
-     "pattern": "ed",
-     "keys": [
-      "ay",
-      "blend2",
-      "ed"
-     ],
-     "tiles": [
-      "pl",
-      "ay",
-      "ed"
-     ],
-     "targetTileIdx": 2,
-     "vowelSound": "ed_d"
-    },
-    {
-     "w": "turned",
-     "kind": "real",
-     "morph": "turn+ed",
-     "pattern": "ed",
-     "keys": [
-      "ed",
-      "ur"
-     ],
-     "tiles": [
-      "t",
-      "ur",
-      "n",
-      "ed"
-     ],
-     "targetTileIdx": 3,
-     "vowelSound": "ed_d"
-    },
-    {
-     "w": "helped",
-     "kind": "real",
-     "morph": "help+ed",
-     "pattern": "ed",
-     "keys": [
-      "blendF",
-      "e",
-      "ed"
-     ],
-     "tiles": [
-      "h",
-      "e",
-      "lp",
-      "ed"
-     ],
-     "targetTileIdx": 3,
-     "vowelSound": "ed_t"
-    },
-    {
-     "w": "jumped",
-     "kind": "real",
-     "morph": "jump+ed",
-     "pattern": "ed",
-     "keys": [
-      "ed",
-      "mp",
-      "u"
-     ],
-     "tiles": [
-      "j",
-      "u",
-      "mp",
-      "ed"
-     ],
-     "targetTileIdx": 3,
-     "vowelSound": "ed_t"
-    },
-    {
      "w": "landed",
      "kind": "real",
      "syl": "lan-ded",
@@ -26918,178 +26869,25 @@
      "vowelSound": "ed_id"
     },
     {
-     "w": "named",
+     "w": "blasted",
      "kind": "real",
-     "morph": "name+ed",
-     "pattern": "ed",
-     "keys": [
-      "a_e",
-      "ed"
-     ],
-     "tiles": [
-      "n",
-      "a",
-      "m",
-      "e",
-      "d"
-     ],
-     "targetTileIdx": 4,
-     "vowelSound": "ed_d"
-    },
-    {
-     "w": "stopped",
-     "kind": "real",
-     "morph": "stop+ed",
-     "pattern": "ed",
-     "keys": [
-      "dbl",
-      "ed",
-      "o",
-      "st"
-     ],
-     "tiles": [
-      "st",
-      "o",
-      "p",
-      "ped"
-     ],
-     "targetTileIdx": 3,
-     "vowelSound": "ed_t"
-    },
-    {
-     "w": "planned",
-     "kind": "real",
-     "morph": "plan+ed",
+     "syl": "blas-ted",
+     "morph": "blast+ed",
      "pattern": "ed",
      "keys": [
       "a",
-      "blend2",
-      "dbl",
-      "ed"
-     ],
-     "tiles": [
-      "pl",
-      "a",
-      "n",
-      "ned"
-     ],
-     "targetTileIdx": 3,
-     "vowelSound": "ed_d"
-    },
-    {
-     "w": "dropped",
-     "kind": "real",
-     "morph": "drop+ed",
-     "pattern": "ed",
-     "keys": [
-      "blend2",
-      "dbl",
-      "ed",
-      "o"
-     ],
-     "tiles": [
-      "dr",
-      "o",
-      "p",
-      "ped"
-     ],
-     "targetTileIdx": 3,
-     "vowelSound": "ed_t"
-    },
-    {
-     "w": "hoped",
-     "kind": "real",
-     "morph": "hope+ed",
-     "pattern": "ed",
-     "keys": [
-      "ed",
-      "o_e"
-     ],
-     "tiles": [
-      "h",
-      "o",
-      "p",
-      "e",
-      "d"
-     ],
-     "targetTileIdx": 4,
-     "vowelSound": "ed_t"
-    },
-    {
-     "w": "saved",
-     "kind": "real",
-     "morph": "save+ed",
-     "pattern": "ed",
-     "keys": [
-      "a_e",
-      "ed"
-     ],
-     "tiles": [
-      "s",
-      "a",
-      "v",
-      "e",
-      "d"
-     ],
-     "targetTileIdx": 4,
-     "vowelSound": "ed_d"
-    },
-    {
-     "w": "traded",
-     "kind": "real",
-     "syl": "tra-ded",
-     "morph": "trade+ed",
-     "pattern": "ed",
-     "keys": [
-      "blend2",
+      "bl",
       "e",
       "ed",
       "multi",
-      "open"
+      "vccv"
      ],
      "tiles": [
-      "tra",
-      "ded"
+      "blas",
+      "ted"
      ],
      "targetTileIdx": 1,
      "vowelSound": "ed_id"
-    },
-    {
-     "w": "marched",
-     "kind": "real",
-     "morph": "march+ed",
-     "pattern": "ed",
-     "keys": [
-      "ar",
-      "ch",
-      "ed"
-     ],
-     "tiles": [
-      "m",
-      "ar",
-      "ch",
-      "ed"
-     ],
-     "targetTileIdx": 3,
-     "vowelSound": "ed_t"
-    },
-    {
-     "w": "fixed",
-     "kind": "real",
-     "morph": "fix+ed",
-     "pattern": "ed",
-     "keys": [
-      "ed",
-      "i"
-     ],
-     "tiles": [
-      "f",
-      "i",
-      "x",
-      "ed"
-     ],
-     "targetTileIdx": 3,
-     "vowelSound": "ed_t"
     },
     {
      "w": "printed",
@@ -27132,22 +26930,291 @@
      "vowelSound": "ed_id"
     },
     {
-     "w": "raised",
+     "w": "helped",
      "kind": "real",
-     "morph": "raise+ed",
+     "morph": "help+ed",
      "pattern": "ed",
      "keys": [
-      "ai",
-      "ed",
-      "emark"
+      "blendF",
+      "e",
+      "ed"
      ],
      "tiles": [
-      "r",
-      "ai",
-      "se",
-      "d"
+      "h",
+      "e",
+      "lp",
+      "ed"
      ],
      "targetTileIdx": 3,
+     "vowelSound": "ed_t"
+    },
+    {
+     "w": "jumped",
+     "kind": "real",
+     "morph": "jump+ed",
+     "pattern": "ed",
+     "keys": [
+      "ed",
+      "mp",
+      "u"
+     ],
+     "tiles": [
+      "j",
+      "u",
+      "mp",
+      "ed"
+     ],
+     "targetTileIdx": 3,
+     "vowelSound": "ed_t"
+    },
+    {
+     "w": "stopped",
+     "kind": "real",
+     "morph": "stop+ed",
+     "pattern": "ed",
+     "keys": [
+      "dbl",
+      "ed",
+      "o",
+      "st"
+     ],
+     "tiles": [
+      "st",
+      "o",
+      "p",
+      "ped"
+     ],
+     "targetTileIdx": 3,
+     "vowelSound": "ed_t"
+    },
+    {
+     "w": "dropped",
+     "kind": "real",
+     "morph": "drop+ed",
+     "pattern": "ed",
+     "keys": [
+      "blend2",
+      "dbl",
+      "ed",
+      "o"
+     ],
+     "tiles": [
+      "dr",
+      "o",
+      "p",
+      "ped"
+     ],
+     "targetTileIdx": 3,
+     "vowelSound": "ed_t"
+    },
+    {
+     "w": "hoped",
+     "kind": "real",
+     "morph": "hope+ed",
+     "pattern": "ed",
+     "keys": [
+      "ed",
+      "o_e"
+     ],
+     "tiles": [
+      "h",
+      "o",
+      "p",
+      "e",
+      "d"
+     ],
+     "targetTileIdx": 4,
+     "vowelSound": "ed_t"
+    },
+    {
+     "w": "marched",
+     "kind": "real",
+     "morph": "march+ed",
+     "pattern": "ed",
+     "keys": [
+      "ar",
+      "ch",
+      "ed"
+     ],
+     "tiles": [
+      "m",
+      "ar",
+      "ch",
+      "ed"
+     ],
+     "targetTileIdx": 3,
+     "vowelSound": "ed_t"
+    },
+    {
+     "w": "fixed",
+     "kind": "real",
+     "morph": "fix+ed",
+     "pattern": "ed",
+     "keys": [
+      "ed",
+      "i"
+     ],
+     "tiles": [
+      "f",
+      "i",
+      "x",
+      "ed"
+     ],
+     "targetTileIdx": 3,
+     "vowelSound": "ed_t"
+    },
+    {
+     "w": "locked",
+     "kind": "real",
+     "morph": "lock+ed",
+     "pattern": "ed",
+     "keys": [
+      "ck",
+      "ed",
+      "o"
+     ],
+     "tiles": [
+      "l",
+      "o",
+      "ck",
+      "ed"
+     ],
+     "targetTileIdx": 3,
+     "vowelSound": "ed_t"
+    },
+    {
+     "w": "attacked",
+     "kind": "real",
+     "syl": "at-tacked",
+     "morph": "attack+ed",
+     "pattern": "ed",
+     "keys": [
+      "a",
+      "ck",
+      "ed",
+      "multi",
+      "vccv"
+     ],
+     "tiles": [
+      "at",
+      "tack",
+      "ed"
+     ],
+     "targetTileIdx": 2,
+     "vowelSound": "ed_t"
+    },
+    {
+     "w": "played",
+     "kind": "real",
+     "morph": "play+ed",
+     "pattern": "ed",
+     "keys": [
+      "ay",
+      "blend2",
+      "ed"
+     ],
+     "tiles": [
+      "pl",
+      "ay",
+      "ed"
+     ],
+     "targetTileIdx": 2,
+     "vowelSound": "ed_d"
+    },
+    {
+     "w": "turned",
+     "kind": "real",
+     "morph": "turn+ed",
+     "pattern": "ed",
+     "keys": [
+      "ed",
+      "ur"
+     ],
+     "tiles": [
+      "t",
+      "ur",
+      "n",
+      "ed"
+     ],
+     "targetTileIdx": 3,
+     "vowelSound": "ed_d"
+    },
+    {
+     "w": "named",
+     "kind": "real",
+     "morph": "name+ed",
+     "pattern": "ed",
+     "keys": [
+      "a_e",
+      "ed"
+     ],
+     "tiles": [
+      "n",
+      "a",
+      "m",
+      "e",
+      "d"
+     ],
+     "targetTileIdx": 4,
+     "vowelSound": "ed_d"
+    },
+    {
+     "w": "planned",
+     "kind": "real",
+     "morph": "plan+ed",
+     "pattern": "ed",
+     "keys": [
+      "a",
+      "blend2",
+      "dbl",
+      "ed"
+     ],
+     "tiles": [
+      "pl",
+      "a",
+      "n",
+      "ned"
+     ],
+     "targetTileIdx": 3,
+     "vowelSound": "ed_d"
+    },
+    {
+     "w": "saved",
+     "kind": "real",
+     "morph": "save+ed",
+     "pattern": "ed",
+     "keys": [
+      "a_e",
+      "ed"
+     ],
+     "tiles": [
+      "s",
+      "a",
+      "v",
+      "e",
+      "d"
+     ],
+     "targetTileIdx": 4,
+     "vowelSound": "ed_d"
+    },
+    {
+     "w": "opened",
+     "kind": "real",
+     "syl": "o-pened",
+     "morph": "open+ed",
+     "pattern": "ed",
+     "keys": [
+      "e",
+      "ed",
+      "multi",
+      "open"
+     ],
+     "tiles": [
+      "o",
+      "pen",
+      "ed"
+     ],
+     "targetTileIdx": 2,
      "vowelSound": "ed_d"
     },
     {
@@ -27418,27 +27485,6 @@
      "targetTileIdx": 1
     },
     {
-     "w": "spending",
-     "kind": "real",
-     "syl": "spen-ding",
-     "morph": "spend+ing",
-     "pattern": "ing",
-     "keys": [
-      "e",
-      "i",
-      "ing",
-      "multi",
-      "ng",
-      "sp",
-      "vccv"
-     ],
-     "tiles": [
-      "spen",
-      "ding"
-     ],
-     "targetTileIdx": 1
-    },
-    {
      "w": "saving",
      "kind": "real",
      "syl": "sa-ving",
@@ -27476,27 +27522,6 @@
      "tiles": [
       "dri",
       "ving"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "trading",
-     "kind": "real",
-     "syl": "tra-ding",
-     "morph": "trade+ing",
-     "pattern": "ing",
-     "keys": [
-      "blend2",
-      "drop_e",
-      "i",
-      "ing",
-      "multi",
-      "ng",
-      "open"
-     ],
-     "tiles": [
-      "tra",
-      "ding"
      ],
      "targetTileIdx": 1
     },
@@ -27582,6 +27607,71 @@
       "ching"
      ],
      "targetTileIdx": 1
+    },
+    {
+     "w": "attacking",
+     "kind": "real",
+     "syl": "at-tack-ing",
+     "morph": "attack+ing",
+     "pattern": "ing",
+     "keys": [
+      "a",
+      "ck",
+      "i",
+      "ing",
+      "multi",
+      "multi3",
+      "ng",
+      "vccv",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "at",
+      "tack",
+      "ing"
+     ],
+     "targetTileIdx": 2
+    },
+    {
+     "w": "jumping",
+     "kind": "real",
+     "syl": "jum-ping",
+     "morph": "jump+ing",
+     "pattern": "ing",
+     "keys": [
+      "i",
+      "ing",
+      "multi",
+      "ng",
+      "u",
+      "vccv"
+     ],
+     "tiles": [
+      "jum",
+      "ping"
+     ],
+     "targetTileIdx": 1
+    },
+    {
+     "w": "blasting",
+     "kind": "real",
+     "syl": "blas-ting",
+     "morph": "blast+ing",
+     "pattern": "ing",
+     "keys": [
+      "a",
+      "bl",
+      "i",
+      "ing",
+      "multi",
+      "ng",
+      "vccv"
+     ],
+     "tiles": [
+      "blas",
+      "ting"
+     ],
+     "targetTileIdx": 1
     }
    ],
    "runes": [
@@ -27601,317 +27691,224 @@
       "mp",
       "s"
      ],
-     "targetTileIdx": 3
+     "targetTileIdx": 3,
+     "noSpeak": true
     },
     {
-     "w": "druged",
+     "w": "zunds",
      "kind": "rune",
-     "morph": "drug+ed",
-     "pattern": "ed",
-     "keys": [
-      "blend2",
-      "ed",
-      "u"
-     ],
-     "tiles": [
-      "dr",
-      "u",
-      "g",
-      "ed"
-     ],
-     "targetTileIdx": 3
-    },
-    {
-     "w": "shoging",
-     "kind": "rune",
-     "syl": "shog-ing",
-     "morph": "shog+ing",
-     "pattern": "ing",
-     "keys": [
-      "i",
-      "ing",
-      "multi",
-      "ng",
-      "o",
-      "sh",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "shog",
-      "ing"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "slens",
-     "kind": "rune",
-     "morph": "slen+s",
+     "morph": "zund+s",
      "pattern": "s_es",
      "keys": [
-      "blend2",
-      "e",
-      "s_es"
-     ],
-     "tiles": [
-      "sl",
-      "e",
-      "n",
-      "s"
-     ],
-     "targetTileIdx": 3
-    },
-    {
-     "w": "voped",
-     "kind": "rune",
-     "morph": "vop+ed",
-     "pattern": "ed",
-     "keys": [
-      "ed",
-      "o"
-     ],
-     "tiles": [
-      "v",
-      "o",
-      "p",
-      "ed"
-     ],
-     "targetTileIdx": 3
-    },
-    {
-     "w": "meding",
-     "kind": "rune",
-     "syl": "med-ing",
-     "morph": "med+ing",
-     "pattern": "ing",
-     "keys": [
-      "e",
-      "i",
-      "ing",
-      "multi",
-      "ng",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "med",
-      "ing"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "slems",
-     "kind": "rune",
-     "morph": "slem+s",
-     "pattern": "s_es",
-     "keys": [
-      "blend2",
-      "e",
-      "s_es"
-     ],
-     "tiles": [
-      "sl",
-      "e",
-      "m",
-      "s"
-     ],
-     "targetTileIdx": 3
-    },
-    {
-     "w": "shuted",
-     "kind": "rune",
-     "syl": "shut-ed",
-     "morph": "shut+ed",
-     "pattern": "ed",
-     "keys": [
-      "e",
-      "ed",
-      "multi",
-      "sh",
-      "u",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "shut",
-      "ed"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "draming",
-     "kind": "rune",
-     "syl": "dram-ing",
-     "morph": "dram+ing",
-     "pattern": "ing",
-     "keys": [
-      "a",
-      "blend2",
-      "i",
-      "ing",
-      "multi",
-      "ng",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "dram",
-      "ing"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "sligs",
-     "kind": "rune",
-     "morph": "slig+s",
-     "pattern": "s_es",
-     "keys": [
-      "blend2",
-      "i",
-      "s_es"
-     ],
-     "tiles": [
-      "sl",
-      "i",
-      "g",
-      "s"
-     ],
-     "targetTileIdx": 3
-    },
-    {
-     "w": "linded",
-     "kind": "rune",
-     "syl": "lind-ed",
-     "morph": "lind+ed",
-     "pattern": "ed",
-     "keys": [
-      "e",
-      "ed",
-      "i",
-      "multi",
       "nd",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "lind",
-      "ed"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "smaging",
-     "kind": "rune",
-     "syl": "smag-ing",
-     "morph": "smag+ing",
-     "pattern": "ing",
-     "keys": [
-      "a",
-      "blend2",
-      "i",
-      "ing",
-      "multi",
-      "ng",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "smag",
-      "ing"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "tinds",
-     "kind": "rune",
-     "morph": "tind+s",
-     "pattern": "s_es",
-     "keys": [
-      "i",
-      "nd",
-      "s_es"
-     ],
-     "tiles": [
-      "t",
-      "i",
-      "nd",
-      "s"
-     ],
-     "targetTileIdx": 3
-    },
-    {
-     "w": "gloted",
-     "kind": "rune",
-     "syl": "glot-ed",
-     "morph": "glot+ed",
-     "pattern": "ed",
-     "keys": [
-      "blend2",
-      "e",
-      "ed",
-      "multi",
-      "o",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "glot",
-      "ed"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "taging",
-     "kind": "rune",
-     "syl": "tag-ing",
-     "morph": "tag+ing",
-     "pattern": "ing",
-     "keys": [
-      "a",
-      "i",
-      "ing",
-      "multi",
-      "ng",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "tag",
-      "ing"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "rups",
-     "kind": "rune",
-     "morph": "rup+s",
-     "pattern": "s_es",
-     "keys": [
       "s_es",
       "u"
      ],
      "tiles": [
-      "r",
+      "z",
       "u",
-      "p",
+      "nd",
       "s"
      ],
-     "targetTileIdx": 3
+     "targetTileIdx": 3,
+     "noSpeak": true
     },
     {
-     "w": "rumed",
+     "w": "plishes",
      "kind": "rune",
-     "morph": "rum+ed",
+     "syl": "plish-es",
+     "morph": "plish+es",
+     "pattern": "s_es",
+     "keys": [
+      "blend2",
+      "e",
+      "i",
+      "multi",
+      "s_es",
+      "sh",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "plish",
+      "es"
+     ],
+     "targetTileIdx": 1,
+     "noSpeak": true
+    },
+    {
+     "w": "flotches",
+     "kind": "rune",
+     "syl": "flotch-es",
+     "morph": "flotch+es",
+     "pattern": "s_es",
+     "keys": [
+      "blend2",
+      "e",
+      "multi",
+      "o",
+      "s_es",
+      "tch",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "flotch",
+      "es"
+     ],
+     "targetTileIdx": 1,
+     "noSpeak": true
+    },
+    {
+     "w": "vumped",
+     "kind": "rune",
+     "morph": "vump+ed",
      "pattern": "ed",
      "keys": [
       "ed",
+      "mp",
       "u"
      ],
      "tiles": [
-      "r",
+      "v",
       "u",
-      "m",
+      "mp",
       "ed"
      ],
-     "targetTileIdx": 3
+     "targetTileIdx": 3,
+     "noSpeak": true
     },
     {
-     "w": "breting",
+     "w": "jeshed",
      "kind": "rune",
-     "syl": "bret-ing",
-     "morph": "bret+ing",
+     "morph": "jesh+ed",
+     "pattern": "ed",
+     "keys": [
+      "e",
+      "ed",
+      "sh"
+     ],
+     "tiles": [
+      "j",
+      "e",
+      "sh",
+      "ed"
+     ],
+     "targetTileIdx": 3,
+     "noSpeak": true
+    },
+    {
+     "w": "chibbed",
+     "kind": "rune",
+     "morph": "chib+ed",
+     "pattern": "ed",
+     "keys": [
+      "ch",
+      "dbl",
+      "ed",
+      "i"
+     ],
+     "tiles": [
+      "ch",
+      "i",
+      "b",
+      "bed"
+     ],
+     "targetTileIdx": 3,
+     "noSpeak": true
+    },
+    {
+     "w": "frinted",
+     "kind": "rune",
+     "syl": "frint-ed",
+     "morph": "frint+ed",
+     "pattern": "ed",
+     "keys": [
+      "e",
+      "ed",
+      "fr",
+      "i",
+      "multi",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "frint",
+      "ed"
+     ],
+     "targetTileIdx": 1,
+     "noSpeak": true
+    },
+    {
+     "w": "shogging",
+     "kind": "rune",
+     "syl": "shogg-ing",
+     "morph": "shog+ing",
+     "pattern": "ing",
+     "keys": [
+      "dbl",
+      "i",
+      "ing",
+      "multi",
+      "ng",
+      "o",
+      "sh",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "shogg",
+      "ing"
+     ],
+     "targetTileIdx": 1,
+     "noSpeak": true
+    },
+    {
+     "w": "thopping",
+     "kind": "rune",
+     "syl": "thopp-ing",
+     "morph": "thop+ing",
+     "pattern": "ing",
+     "keys": [
+      "dbl",
+      "i",
+      "ing",
+      "multi",
+      "ng",
+      "o",
+      "th",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "thopp",
+      "ing"
+     ],
+     "targetTileIdx": 1,
+     "noSpeak": true
+    },
+    {
+     "w": "flimping",
+     "kind": "rune",
+     "syl": "flimp-ing",
+     "morph": "flimp+ing",
+     "pattern": "ing",
+     "keys": [
+      "blend2",
+      "i",
+      "ing",
+      "mp",
+      "multi",
+      "ng",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "flimp",
+      "ing"
+     ],
+     "targetTileIdx": 1,
+     "noSpeak": true
+    },
+    {
+     "w": "plending",
+     "kind": "rune",
+     "syl": "plend-ing",
+     "morph": "plend+ing",
      "pattern": "ing",
      "keys": [
       "blend2",
@@ -27919,52 +27916,16 @@
       "i",
       "ing",
       "multi",
+      "nd",
       "ng",
       "vcv_flex"
      ],
      "tiles": [
-      "bret",
+      "plend",
       "ing"
      ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "trogs",
-     "kind": "rune",
-     "morph": "trog+s",
-     "pattern": "s_es",
-     "keys": [
-      "blend2",
-      "o",
-      "s_es"
-     ],
-     "tiles": [
-      "tr",
-      "o",
-      "g",
-      "s"
-     ],
-     "targetTileIdx": 3
-    },
-    {
-     "w": "brended",
-     "kind": "rune",
-     "syl": "brend-ed",
-     "morph": "brend+ed",
-     "pattern": "ed",
-     "keys": [
-      "blend2",
-      "e",
-      "ed",
-      "multi",
-      "nd",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "brend",
-      "ed"
-     ],
-     "targetTileIdx": 1
+     "targetTileIdx": 1,
+     "noSpeak": true
     }
    ],
    "swapSets": [

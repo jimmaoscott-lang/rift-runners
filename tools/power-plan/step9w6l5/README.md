@@ -18,3 +18,7 @@ Used for `docs/BRIEF-W6-L5.md`. Runs on a scratch copy of the Studio (98a714c), 
 
 ## Stage 2 (Dec 22, 2026, Opus): the built code
 - `BUILT=1 ROOT=<scratch with S-359 to S-364>` scores the level as built, in `plan.mts` and now `tp.mts`. Plans A, A4orbital, N_noorbital and B, the ground-hold check and rule 3 on Hard (orbital, missile, rocket left out) read as at stage 1b. Test Plans show the same general picture with small shifts (random plans win Normal 5 of 40, before 6 of 40), and the two "no Intel entry" warnings are gone.
+
+## Mr. Scott's winning Expert plan (Dec 22, 2026, Opus)
+- `smart/scott_raw.json`: his layout read off his screenshot (3 Teslas, 2 Golems and 2 Sonic Cannons on the road, 3 Drone Bays, 2 Prisms, Radar, Orbital Laser). `scott_x.json`: moved to legal ground. `scott_x2` to `scott_x4`: buy orders tried; `scott_x4.json` follows what he said (Drone Bays and both Sonic Cannons first, then upgrades and the Orbital Laser, Golems last).
+- With `BUILT=1` at Expert 0.38 and a 95% reader every replay loses 0 of 8 (x4 around Wave 5.8, Storm Mechs leak). The upgrades and their timing are guesses. Next: a Level Report screenshot from him, or `planopt.mts` started from `scott_x4.json`. Plan A stays the saved best plan until a replay wins.
