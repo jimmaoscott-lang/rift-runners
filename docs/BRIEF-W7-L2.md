@@ -205,3 +205,5 @@ Robot sweeps, 2 seeds (`results/draft/c`, `c2`; Hard at 0.30 also 4 seeds). "Win
 2. **The rune shield.** While a golem's shield is up, every hit that is not a zap does a third of its harm. A zap (Tesla, Shock Trap or the new Arc Lance) breaks the shield for 4 seconds, then it grows back. Fair, or should light still pass the shield as it does on a Riot Mech?
 3. **Expert sends 10% more creatures here too**, the way you set Vault Gate with your dials. Keep that for the rest of World 7, or only where you ask for it?
 4. **Rune stones.** Seven tall carved pillars where no tower can stand, two of them on the best ground. Fine, or fewer?
+
+**Answers (Mr. Scott, Dec 22):** 1. The crossing map is good. 2. Only a zap breaks the rune shield; light is cut too. 3. Claude's call: every World 7 Expert starts with 10% more creatures, and Mr. Scott turns a level up with his dials after he plays it if it feels easy. 4. Claude's call: seven rune stones stay in the painting request; stage 1b may add or remove stones if the numbers on the real map ask for it.

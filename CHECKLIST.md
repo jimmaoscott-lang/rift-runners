@@ -591,7 +591,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: S-380 synced (Dec 22, Studio f7ab2cb); src equals the build Claude tested, byte for byte
   - [x] Mr. Scott (Dec 22): won Expert after S-380 at 1x speed, Anchor 17/20, "not too hard"; Expert is final. (The dials go back to 100 by themselves when the page reloads)
   - [x] W7-L2 stage 1 brief (Claude, Dec 22): [docs/BRIEF-W7-L2.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md); draft health 0.22 / 0.26 / 0.30 / 0.36, Expert countScale 1.1; Lab in tools/power-plan/step9w7l2/
-  - [ ] Mr. Scott: answer the four Rune Hall questions (brief, section 13)
+  - [x] Mr. Scott answered the four Rune Hall questions (Dec 22): map good; only a zap breaks the shield; Expert count and rune stones are Claude's call
   - [ ] Mr. Scott: paint map W7-L2-A and sync (stage 1b); bank the Arc Lance, Rune Golem and Glyph Wisp sprites when convenient ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md))
   - [ ] W7-L2 stage 1b (Claude, Opus): trace the map, set health on it. Open: the compact plan (two Chronos, two Arc Lances, a Lens, every trap) wins Expert 9 of 10 on the sketch; fix order: more hornets in Waves 5 and 6, a slower Decay Field on this level only, then Expert health
   - [ ] W7-L2 stage 2 notes: the mic rules for the new endings (DESIGN section 34); about 225 new clips; the rune shield needs game and Lab code (the scratch patch is tools/power-plan/step9w7l2/patch_rune.py)
