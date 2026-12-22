@@ -14,6 +14,7 @@ He found the first Expert win a little easy. He played again with the dials at 1
 - **Ground-hold check passes** (13 walls lose).
 - **Golden set** replaced: golden_s380_w7l1.json (Expert best 19 of 20; the other rows are unchanged from 23d825a). It matches the Studio only after S-380 is in.
 - **Not tested:** rule 3 on Expert (it is judged on Hard, which did not change). He played at half speed.
+- **After S-380 synced (Studio f7ab2cb):** Mr. Scott won Expert at 1x speed with 17 of 20 Anchor and said it is not too hard, "at least not if you put a couple of golems out to help." His towers: Prisms, Drone Bays, two Sonic Cannons, two Shock Traps, a Radar, an Orbital Laser, one Decay Field Chrono and two Stone Golems. **Expert 0.384 with 10% more creatures is final.** The screenshot does not show his dials.
 
 ---
 

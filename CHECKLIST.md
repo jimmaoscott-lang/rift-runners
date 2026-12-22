@@ -589,7 +589,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott (Dec 22): S-379 synced; first-try wins on Hard (20/20) and Expert (12/20)
   - [x] W7-L1 stage 9 (Claude, Dec 22, Test 166): S-379 passes, golden set saved, **Vault Gate closed**
   - [x] Mr. Scott: S-380 synced (Dec 22, Studio f7ab2cb); src equals the build Claude tested, byte for byte
-  - [ ] Mr. Scott: press Reset to default on the Builder Mode dials
+  - [x] Mr. Scott (Dec 22): won Expert after S-380 at 1x speed, Anchor 17/20, "not too hard"; Expert is final. (The dials go back to 100 by themselves when the page reloads)
   - [ ] W7-L2 stage 1 brief (Claude, Opus). Expert at 0.32 felt a little easy to Mr. Scott on W7-L1, so aim W7-L2's Expert higher (improve the smart plans with planopt.mts before judging). If W7-L2 copies W7_LEVEL1, set its own countScale
   - [x] W7-L1 stage 6 (Claude, Opus): test both batches; flicker and drawing cost of the Chrono ring; Rift Anchor at the camp
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)
