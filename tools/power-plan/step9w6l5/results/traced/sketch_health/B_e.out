@@ -1,0 +1,7 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"easy","h":0.18,"acc":0.4,"wins":"8/8","anchorAvg":17.8,"wavesAvg":11,"leaksPerRun":{"overlord":0.1},"dmg":{"archer":31,"ember":26,"rail":22,"flame":18,"meteor":2}}
+{"diff":"easy","h":0.2,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":11,"leaksPerRun":{},"dmg":{"archer":32,"ember":26,"rail":21,"flame":19,"meteor":3}}
+{"diff":"easy","h":0.22,"acc":0.4,"wins":"8/8","anchorAvg":17.8,"wavesAvg":11,"leaksPerRun":{"overlord":0.1},"dmg":{"archer":32,"ember":26,"rail":22,"flame":19,"meteor":3}}
+{"diff":"easy","h":0.24,"acc":0.4,"wins":"7/8","anchorAvg":13,"wavesAvg":11,"leaksPerRun":{"overlord":0.4,"jettrooper":0.1},"dmg":{"archer":33,"ember":25,"rail":21,"flame":19,"meteor":3}}
+{"diff":"easy","h":0.26,"acc":0.4,"wins":"5/8","anchorAvg":5.8,"wavesAvg":11,"leaksPerRun":{"overlord":0.9,"jettrooper":0.5,"gunship":0.3,"airship":0.1},"dmg":{"archer":33,"ember":25,"rail":21,"flame":18,"meteor":3}}
+{"diff":"easy","h":0.3,"acc":0.4,"wins":"2/8","anchorAvg":2.8,"wavesAvg":11,"leaksPerRun":{"jettrooper":1.9,"gunship":1.1,"overlord":0.6,"airship":0.5,"gundrone":0.1},"dmg":{"archer":34,"ember":25,"rail":20,"flame":18,"meteor":2}}

@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 22, 2026: W6-L5 Overlord Spire stage 1b, the traced map (Opus)
+
+Studio pulled read only (d98aaf4: the map and three sprites, art only; lint and build pass). Trace in `tools/placement/w6l5/` (README there): corners from colour runs, sky and props by hand on 2x crops; the Anchor moved to the lamp, where the painted road ends; terrace railings cut at the foot of the posts (cutting the whole drawing left 552 spots); 650 legal spots (docs/W6-L5-map-traced.jpg). Scratch copy: `BUILD_GROUND['w6-l5']` added, patch_overlord.py run. Coverage 1.15. At the sketch health the robot read 99 / 84 / 54 / 45, too easy, so health was swept again: 0.20 / 0.42 / 0.38 / 0.38 (robot 99 / 75 / 43 / 30). Plan A searched again on the real map (planopt.mts, 4 seeds): Expert 8 of 8 on the report seeds and on fresh ones. Rule 3 worst 5 under (Harpoon). Ground-hold passes. Test Plans at Normal 0.42 are fair apart from the camo gate; watch for stage 6: a plan of only Rocket Launchers, or only Plasma Cannons, wins Hard 6 of 8. Not tested: any browser play, audio, the real mic, a Chromebook. Next: stage 2.
+
+---
+
 ## Dec 22, 2026: S-357 and S-358 checked (Opus)
 
 Studio f02d5b6. Test 160. words2 355 to 359, exactly the four appended (header frame count only); words/ unchanged; level1.ts equals studio-code/S-358 applied to 98a714c; check:audio 199 older lines only; lint, build; w6l1_play 29/29, w6l2_play 42/42 at both sizes (vite preview; pip playwright 1.63.0 to match the installed browser). Listening page: BASELINE was already the 98a714c manifest, so only the four rows and UNUSED changed (4 under Changed only, 21 hidden). Watch: sohlid heard "soul lid" on try 5. Mr. Scott is generating the World 6 art; next is W6-L5 stage 1b once the map syncs.

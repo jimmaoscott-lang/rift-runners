@@ -1,0 +1,4 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.38,"acc":0.95,"wins":"8/8","anchorAvg":18.8,"wavesAvg":7.5,"leaksPerRun":{"jettrooper":0.4,"gundrone":0.1,"skyglider":0.1},"dmg":{"rocket":22,"missile":19,"orbital":18,"plasma":17,"harpoon":15,"sonic":4,"radar":2,"cryo":2,"meteor":1,"spike":1,"gravity":0}}
+{"diff":"expert","h":0.4,"acc":0.95,"wins":"8/8","anchorAvg":18.3,"wavesAvg":7.5,"leaksPerRun":{"jettrooper":0.6,"gundrone":0.1,"skyglider":0.1},"dmg":{"rocket":22,"missile":19,"orbital":18,"plasma":16,"harpoon":15,"sonic":4,"radar":2,"cryo":2,"meteor":1,"spike":1,"gravity":0}}
+{"diff":"expert","h":0.42,"acc":0.95,"wins":"5/8","anchorAvg":10.5,"wavesAvg":7.5,"leaksPerRun":{"jettrooper":1.9,"overlord":0.4,"stormmech":0.1,"gunship":0.1,"hoverbot":0.1},"dmg":{"rocket":21,"missile":19,"orbital":18,"plasma":17,"harpoon":15,"sonic":5,"radar":2,"cryo":2,"meteor":1,"spike":1,"gravity":0}}

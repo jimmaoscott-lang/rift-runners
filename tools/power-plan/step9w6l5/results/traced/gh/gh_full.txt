@@ -1,0 +1,19 @@
+Ground-hold check, w6-l5, Expert health 0.38, trapPower {}
+PASS wall  wall_flame: wins 0/10, Anchor 0
+PASS share wall_flame: top trap fog 15%  {"flame":73,"fog":15,"shocktrap":11,"spike":1}
+PASS wall  wall_flame_lens: wins 0/10, Anchor 0
+PASS share wall_flame_lens: top trap fog 15%  {"flame":73,"fog":15,"shocktrap":11,"spike":1}
+PASS wall  wall_prism: wins 0/10, Anchor 0
+PASS share wall_prism: top trap fog 5%  {"prism":90,"fog":5,"shocktrap":4,"spike":1}
+PASS wall  wall_prism_lens: wins 0/10, Anchor 0
+PASS share wall_prism_lens: top trap fog 5%  {"prism":90,"fog":5,"shocktrap":4,"spike":1}
+PASS wall  wall_rocket: wins 0/10, Anchor 0
+PASS share wall_rocket: top trap fog 5%  {"rocket":90,"fog":5,"shocktrap":4,"spike":1}
+PASS wall  wall_rocket_lens: wins 0/10, Anchor 0
+PASS share wall_rocket_lens: top trap fog 5%  {"rocket":90,"fog":5,"shocktrap":4,"spike":1}
+PASS wall  wall_tesla: wins 0/10, Anchor 0
+PASS share wall_tesla: top trap fog 9%  {"tesla":84,"fog":9,"shocktrap":6,"spike":1}
+PASS wall  wall_tesla_lens: wins 0/10, Anchor 0
+PASS share wall_tesla_lens: top trap fog 9%  {"tesla":84,"fog":9,"shocktrap":6,"spike":1}
+PASS plan A A_traced: wins 8/8, Anchor 20, top tower missile 24%  {"missile":24,"rocket":24,"harpoon":16,"plasma":13,"orbital":11,"sonic":3,"cryo":2,"gravity":2,"radar":2,"meteor":1,"spike":1,"acid":1}
+GROUND-HOLD CHECK PASSES

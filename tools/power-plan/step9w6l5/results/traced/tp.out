@@ -1,0 +1,126 @@
+{
+ "level": "w6-l5",
+ "ms": 188451,
+ "alarms": [
+  "WARNING no Intel entry: Escort Gunship (Intel cards plan skips it)",
+  "WARNING no Intel entry: The Skyport Overlord (Intel cards plan skips it)",
+  "ALARM too strong alone: Rocket Launcher on Hard (6/8)",
+  "ALARM too strong alone: Plasma Cannon on Hard (6/8)",
+  "ALARM required tower: Spike Pit on Normal",
+  "ALARM required tower: Frost Totem on Normal",
+  "ALARM required tower: Rocket Launcher on Normal",
+  "ALARM required tower: Missile Silo on Normal",
+  "ALARM required tower: Tesla Spire on Hard",
+  "ALARM required tower: Rift Crystal Launcher on Hard",
+  "ALARM required tower: Harpoon Gun on Hard",
+  "ALARM required tower: Prism Tower on Hard",
+  "ALARM required tower: Plasma Cannon on Hard",
+  "ALARM required tower: Missile Silo on Hard",
+  "ALARM unused tower: Archer Tower",
+  "ALARM unused tower: Rail Turret",
+  "ALARM unused tower: Gravity Snare",
+  "ALARM unused tower: Laser Turret",
+  "ALARM unused tower: Cryo Cannon",
+  "ALARM unused tower: Shock Trap",
+  "ALARM unused tower: Sonic Cannon",
+  "ALARM unused tower: Orbital Laser"
+ ],
+ "rows": {
+  "Kill box": {
+   "easy": "8/8 a100 PASS",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 info"
+  },
+  "Golem trap": {
+   "easy": "8/8 a100 PASS",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL (hopeless)"
+  },
+  "Frost ambush": {
+   "easy": "8/8 a100 PASS",
+   "normal": "5/8 a15 FAIL",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL (hopeless)"
+  },
+  "Gravity cluster": {
+   "easy": "8/8 a100 PASS",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 FAIL (hopeless)",
+   "expert": "0/8 a0 info"
+  },
+  "Rail sniper": {
+   "easy": "8/8 a100 PASS",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 info",
+   "expert": "0/8 a0 PASS"
+  },
+  "Two lines": {
+   "easy": "8/8 a100 info",
+   "normal": "0/8 a0 info",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL"
+  },
+  "Last stand": {
+   "easy": "8/8 a100 info",
+   "normal": "0/8 a0 info",
+   "hard": "0/8 a0 info",
+   "expert": "0/8 a0 PASS"
+  },
+  "Air heavy": {
+   "easy": "8/8 a100 info",
+   "normal": "2/8 a4 info",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Ground heavy": {
+   "easy": "6/8 a43 info",
+   "normal": "0/8 a0 info",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Counter plan": {
+   "easy": "8/8 a98 PASS",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 FAIL",
+   "expert": "0/8 a0 FAIL (hopeless)"
+  },
+  "Intel cards": {
+   "easy": "8/8 a100 PASS",
+   "normal": "6/8 a18 PASS",
+   "hard": "0/8 a0 FAIL (hopeless)",
+   "expert": "0/8 a0 info"
+  },
+  "One of each": {
+   "easy": "8/8 a100 PASS",
+   "normal": "0/8 a0 info",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Build only": {
+   "easy": "4/8 a50 FAIL",
+   "normal": "0/8 a0 PASS",
+   "hard": "0/8 a0 PASS",
+   "expert": "0/8 a0 PASS"
+  },
+  "Random": {
+   "easy": "36/40 a0 PASS",
+   "normal": "6/40 a0 FAIL",
+   "hard": "0/40 a0 PASS",
+   "expert": "0/40 a0 PASS"
+  },
+  "Strong and weak pairs": {
+   "easy": "8/8 a100 PASS",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 FAIL (hopeless)",
+   "expert": "0/8 a0 info"
+  },
+  "Rift max stack": {
+   "easy": "8/8 a100 PASS",
+   "normal": "0/8 a0 FAIL",
+   "hard": "0/8 a0 info",
+   "expert": "0/8 a0 PASS"
+  }
+ }
+}

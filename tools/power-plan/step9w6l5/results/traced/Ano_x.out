@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.38,"acc":0.95,"wins":"7/8","anchorAvg":8.4,"wavesAvg":7.5,"leaksPerRun":{"hoverbot":2.3,"jettrooper":0.9,"skyglider":0.8,"gundrone":0.1,"overlord":0.1,"riotmech":0.1},"dmg":{"missile":32,"rocket":24,"harpoon":18,"plasma":14,"sonic":3,"cryo":3,"gravity":2,"radar":2,"meteor":1,"spike":1,"acid":1}}

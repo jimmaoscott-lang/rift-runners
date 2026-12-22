@@ -1,0 +1,10 @@
+{"levelId":"w6-l5","diff":"easy","h":0.2,"seeds":2,"win":99,"rnd":100,"best":[100,91],"winBySeed":[100,97]}
+{"levelId":"w6-l5","diff":"easy","h":0.24,"seeds":2,"win":98,"rnd":99,"best":[90,81],"winBySeed":[100,96]}
+{"levelId":"w6-l5","diff":"expert","h":0.3,"seeds":2,"win":53,"rnd":22,"best":[100,100],"winBySeed":[55,52]}
+{"levelId":"w6-l5","diff":"expert","h":0.33,"seeds":2,"win":45,"rnd":13,"best":[100,89],"winBySeed":[47,44]}
+{"levelId":"w6-l5","diff":"expert","h":0.35,"seeds":2,"win":40,"rnd":9,"best":[90,62],"winBySeed":[42,39]}
+{"levelId":"w6-l5","diff":"hard","h":0.33,"seeds":2,"win":54,"rnd":29,"best":[100,99],"winBySeed":[43,66]}
+{"levelId":"w6-l5","diff":"hard","h":0.36,"seeds":2,"win":48,"rnd":19,"best":[100,100],"winBySeed":[42,53]}
+{"levelId":"w6-l5","diff":"normal","h":0.36,"seeds":2,"win":85,"rnd":79,"best":[90,90],"winBySeed":[82,88]}
+{"levelId":"w6-l5","diff":"normal","h":0.38,"seeds":2,"win":84,"rnd":72,"best":[90,90],"winBySeed":[80,88]}
+{"levelId":"w6-l5","diff":"normal","h":0.42,"seeds":2,"win":75,"rnd":61,"best":[90,90],"winBySeed":[71,80]}

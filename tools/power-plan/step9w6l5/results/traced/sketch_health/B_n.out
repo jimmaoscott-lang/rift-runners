@@ -1,0 +1,3 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"normal","h":0.32,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":4.6,"leaksPerRun":{"cloudray":6.8,"gunship":1.6,"gundrone":0.1},"dmg":{"archer":39,"flame":27,"ember":24,"rail":5,"meteor":4}}
+{"diff":"normal","h":0.38,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":3.3,"leaksPerRun":{"cloudray":5.3,"gunship":2.3,"jettrooper":0.1,"skyglider":0.1},"dmg":{"archer":46,"flame":30,"ember":21,"meteor":3,"rail":1}}

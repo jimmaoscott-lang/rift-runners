@@ -1072,6 +1072,7 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Rift Seal: "The Fortress Went Dark"** in three lengths (40, 78, 111 words), 0 flags.
 - **Game calls made with the reading and the balance in mind (Claude):** the Overlord comes near the end of the Final Wave with Jet Troopers right behind it (**Mr. Scott's idea, Dec 21**: "not last but towards the end with a big wave so he is not alone"); Overlord health 3,600 (planned 6,200), because a boss crosses any road in the same time and no plan beat 6,200; Escort Call (2 Escort Gunships at two thirds and one third) as the boss rule; the Orbital Laser does laser damage, which passes the shell, and aims at the strong one by default; an Easy wave list at 0.6; no trap power setting.
 - **Mr. Scott, Dec 21: yes to all three questions:** the map as sketched, Escort Call with Gunships only (no shell pulse), the Overlord at 3,600.
+- **Stage 1b (Dec 22, Claude):** the Rift Anchor sits at the beacon's lamp, where the painted road ends (no last leg south). Health on the traced map: Easy 0.20, Normal 0.42, Hard 0.38, Expert 0.38. A tower may stand right behind a terrace railing; terrace edges and steps are no tower ground.
 
 ## Word clip voices (Dec 21, 2026)
 

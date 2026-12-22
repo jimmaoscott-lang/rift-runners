@@ -350,7 +350,7 @@ Reading lesson: the boss review of every way to split a word (bas-ket, ro-bot, c
 
 **Order for W6-L5 (map first):** the map (W6-L5-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W6-L5-B to D) can be banked in the same sync or any time before the World sitting.
 
-### [ ] W6-L5-A. Map: Overlord Spire
+### [x] W6-L5-A. Map: Overlord Spire (banked Dec 22, Studio d98aaf4)
 
 - **Where used:** the battlefield of W6-L5. Claude traces the road, the open sky and the tower ground on it (stage 1b), so the road and sky shapes must follow the layout below and the sketch [docs/W6-L5-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L5-map-sketch.png) (grey = fortress floor, blue = open sky, dark = the spire).
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -373,7 +373,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w6_l5_overlord_spire_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W6-L5-B. Orbital Laser (tower sprite)
+### [x] W6-L5-B. Orbital Laser (tower sprite) (banked Dec 22, Studio d98aaf4)
 
 - **Where used:** the new tower (code id `orbital`, cost 230). Tower bar, Loadout, Level Report, Intel and the map. A beam comes down from the sky onto one target anywhere on the map and grows stronger the longer it stays on it.
 - **Must show:** a ground dish that aims at the sky: a round steel dish on the usual barrel base with iron bands and one purple rift gem, its face turned straight up, a thin white-blue beam of light rising from its center into the air, and a small ring of three focusing lenses held above the dish on thin arms.
@@ -386,7 +386,7 @@ Save as src/assets/images/map_w6_l5_overlord_spire_<number>.jpg, 1400 x 782 JPG,
 Make a game sprite of an Orbital Laser defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A round steel dish on a barrel base with iron bands and one small purple gem. The dish faces straight up at the sky. Three small glass focusing lenses are held in a ring above the dish on thin brass arms, and a thin white-blue beam of light rises from the center of the dish straight up and out of the top of the picture. Brass trim and dark steel. No sideways radar dish, no crystal, no missile. Seen from the front and a little above. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_orbital_laser_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W6-L5-C. Escort Gunship (creature sprite)
+### [x] W6-L5-C. Escort Gunship (creature sprite) (banked Dec 22, Studio d98aaf4)
 
 - **Where used:** the new flier (code id `gunship`, health 600, metal coat). Called "the escort" in the battle orders. It flies with the Overlord, and the Overlord sends more when it is hurt.
 - **Must show:** a compact armored flying ship: a wedge-shaped steel hull with brass trim, two short swept wings each with a round turbine, one purple glowing cockpit window at the front, and a small banner fin at the back in the Overlord's dark purple. Facing right, seen from the side and a little above.
@@ -399,7 +399,7 @@ Make a game sprite of an Orbital Laser defender for a teen fantasy tower defense
 Make a game sprite of an Escort Gunship creature for a teen fantasy tower defense game, in the same style as the Airship sprite (src/assets/images/sprite_airship_1797795752833.jpg). A compact armored flying war ship: a wedge-shaped hull of dark riveted steel with brass trim, two short swept wings each holding one round turbine, one purple glowing cockpit window at the front, and a small fin at the back painted dark purple. No balloon, no person shape, no insect wings. Facing right, seen from the side and a little above. Menacing, not cute, not a toy. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_escort_gunship_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W6-L5-D. The Skyport Overlord (boss sprite)
+### [x] W6-L5-D. The Skyport Overlord (boss sprite) (banked Dec 22, Studio d98aaf4)
 
 - **Where used:** the World 6 boss (code id `overlord`, drawn 1.6 times a normal creature). Called "the overlord" in the battle orders. It walks the road with a metal coat and a shell (shield) that only beams of light and zaps pass.
 - **Must show:** a towering war robot that rules the sky fortress: a heavy steel body with brass trim, a high crowned head with one wide purple visor, a glowing blue-white shield ring around its chest, wide shoulder plates, and a long dark purple cape of armored plates. It walks. As impressive as the Ashfall Titan and the Leviathan.

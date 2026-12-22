@@ -8,12 +8,12 @@ Written December 21, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 |---|---|
 | Level number | **W6-L5 is the World 6 boss level** (`plannedLevels.ts`: Overlord Spire, the Orbital Laser, the Skyport Overlord, the Escort Gunship). The Studio already lists w6-l5 as a Rift Seal level (`readingExtras.ts`). |
 | Words, runes | Pool in `docs/word-plan.json` (entry `w6-boss`): 64 real words and 12 runes, every one from W6-L1 to W6-L4, 4 Spanish swap sets, 0 flags in both checkers. Locks: the four ways to split, grouped (section 10). |
-| Map | Sketched (section 1); Mr. Scott said yes to it (Dec 21) and paints it on Dec 22 (stage 1b). |
+| Map | **Painted and traced (section 1b, Dec 22).** Health is set on the real map. |
 | Tower and creatures | Orbital Laser at its planned numbers, with "aim at the strong one" as its default. Escort Gunship at its planned numbers. **The Overlord at 3,600 health** (planned 6,200), with a new boss rule, Escort Call (section 4). |
-| Waves and balance | Draft waves with the Overlord near the end of the Final Wave and a pack of jets right behind it (**Mr. Scott's idea**, section 5). Draft health on the sketch: Easy 0.20, Normal 0.38, Hard 0.33, Expert 0.33. |
-| Checks | On the sketch: rule 3 passes on Hard (worst tower 9 under, limit 15). Ground-hold check passes at full trap power. |
+| Waves and balance | Draft waves with the Overlord near the end of the Final Wave and a pack of jets right behind it (**Mr. Scott's idea**, section 5). **Health on the traced map: Easy 0.20, Normal 0.42, Hard 0.38, Expert 0.38** (section 1b; the sketch draft was 0.20, 0.38, 0.33, 0.33). |
+| Checks | On the traced map: rule 3 passes on Hard (worst tower 5 under, limit 15). Ground-hold check passes at full trap power. |
 | Reading text | 48 orders, 6 scout reports (two texts for Wave 7), Intel and tower card text, the Rift Seal in three lengths: 0 flags. |
-| Prompts | Stage 2, after the map is painted and traced. |
+| Prompts | Stage 2, next. |
 
 Nothing was built or played in a browser this session. Every number is a Lab run on the sketch, on a scratch copy. Escort Call and the Orbital Laser's laser damage are new code that exists only on that scratch copy. Not tested: audio, the real mic, a Chromebook.
 
@@ -28,6 +28,43 @@ The Skyport Overlord's spire stands at the top middle of a floating sky fortress
 - **This level's map idea:** a march down from the boss's own door. Every creature passes the same middle ground three times, so the student learns to build in the middle and let the road come to the towers.
 - **A finding that shaped the level:** a boss walks a fixed share of its road each second, so it crosses any road in about 37 seconds on Normal, long or short. A longer road buys no time against the Overlord. What decides the fight is how hard the towers hit it on the way (sections 4 and 7).
 - Tries (`m1.json` to `m3.json`, scores in the `.out` files): 66 full-width terrace sketches ran long (3,300 to 4,700 px) and scored 0.42 to 0.81. 54 narrower ones scored 0.56 to 1.39; above 1.1 one spot reached nearly the whole road. The chosen one is a four-terrace sketch from `m2` with open sky added on the flanks (`m3`, saved as `map.json`, score 1.02).
+
+## 1b. Stage 1b: the traced map (Dec 22, Claude, Opus)
+
+Mr. Scott painted the map and banked the three sprites (Studio d98aaf4, art only: the map 1400 x 782, 161 KB; Orbital Laser, Escort Gunship and the Skyport Overlord at 512 x 512, 28 to 46 KB). Lint and build pass. The sprites match their art requests: a dish facing up with a thin beam, a heavy wedge ship with two turbines and a purple fin, and a tall crowned robot with a cape and a glowing ring.
+
+- **The painting follows the sketch; no redo.** Every run and leg of the road is within 0.01 of its sketched place.
+- **One difference, the last short leg.** The sketch ended with a turn south to (0.50, 0.78). In the painting the road stops at the beacon's lamp (0.50, 0.68), and the beacon's mast and base stand where the last leg would be. **Claude's call: the Rift Anchor sits at the lamp, where the painted road ends**, so no creature walks down over the beacon. The road is about 7% shorter for it.
+- **Traced road** (painting px): rift (700, 88); runs at y 154, 281, 407 and 534.5; west legs near x 420 and 417, east leg x 977 to 985; Anchor (700, 534.5). 2,347 world px (the sketch's corners add up to 2,532), worst turn 45 degrees in 20 px (limit 180).
+- **No tower:** both open sky flanks with their broken rims and low parapets ("No tower can stand in open sky"), the spire, and the beacon. Three terrace edges and ten prop spots (crates, bollards, vents, cables) are cut from the tower ground.
+- **The railings.** They are drawn standing up, so the floor runs to the foot of the posts. A tower may stand right behind a railing and will cover a piece of it. Cutting the whole railing drawing left almost no ground on the middle terraces, the level's best spot.
+- **650 tower spots, all on floor** (picture: [docs/W6-L5-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-L5-map-traced.jpg)). Storm Gantry has 1,363: the terrace edges make each middle terrace a strip one or two towers deep. The plans below, with about 30 buys, all fit. Warden at (0.59, 0.77).
+- **Coverage score 1.15** (sketch 1.02; target 0.9 to 1.1), a little over: the good ground sits close around the west side of the middle terraces, near (0.41, 0.40). That made the level easier than the sketch, so health goes up.
+
+**Health on the real map: Easy 0.20, Normal 0.42, Hard 0.38, Expert 0.38** (sketch 0.20, 0.38, 0.33, 0.33). The Overlord stays at 3,600. Raw results: `tools/power-plan/step9w6l5/results/traced/`.
+
+| | Easy 0.20 | Normal 0.42 | Hard 0.38 | Expert 0.38 |
+|---|---|---|---|---|
+| Plan A (`smart/A_traced.json`, one Orbital) | 8 / 8, Anchor 20 | 8 / 8, Anchor 18.5 | 8 / 8, Anchor 20 | **8 / 8, Anchor 20; fresh seeds 8 / 8, 19.8** (0.40: 8 / 8 twice; 0.42: 7 / 8 twice; 0.44: 5 / 8 and 7 / 8) |
+| Four-Orbital plan (`smart/A4orbital_traced.json`) | | | | 8 / 8, Anchor 18.8; fresh 7 / 8 |
+| Plan with no Orbital (`smart/N_noorbital_traced.json`) | | | | 8 / 8, Anchor 18.9; fresh 7 / 8 |
+| Sketch plan A, moved to legal ground (`smart/A_moved.json`) | | | | 4 / 8 (at the old 0.33: 8 / 8, Anchor 19.6) |
+| Careless plan B (`smart/B_traced.json`) | 8 / 8, Anchor 20; fresh 7 / 8 (0.22: 8 / 8 and 6 / 8; 0.26: 5 / 8) | 0 / 8 | | |
+| Robot: winning plans | 99% | 75% (0.38: 84, 0.46: 68, 0.50: 62) | 43% (0.33: 54, 0.36: 48, 0.40: 38) | 30% (0.33: 45, 0.35: 40, 0.40: 27) |
+| Target | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+
+- **Easy 0.20 stays:** at 0.22 the careless plan starts to lose on fresh seeds.
+- **Normal 0.42:** the robot reads 5 points over its band. Same call as on the sketch: a boss level should not be harsher on Normal than the levels before it. **0.46 is the tested next step** if Mr. Scott finds Normal easy (robot 68%).
+- **Hard 0.38 and Expert 0.38:** the robot is in both bands. **Expert 0.40 is the tested next step** (plan A 8 of 8 on both seed sets).
+- **The Orbital Laser helps and is not required.** Plan A gets 11% of its damage from one. A plan built without any wins Expert too.
+- **Rule 3 on Hard 0.38** (2 seeds): control 43%. Without the Harpoon Gun 38, Plasma Cannon 40, Radar Tower 43, Orbital Laser 44, Rocket Launcher 45, Sonic Cannon 45, Tesla Spire 46, Missile Silo 48, Prism 48. Worst 5 under (limit 15). **Passes.**
+- **Ground-hold check at full trap power** (Expert 0.38): all eight walls (moved to legal ground) lose 10 of 10 with the Anchor at 0; biggest trap share 15% (Fog, limit 35); plan A 8 of 8, Anchor 20, top tower Missile Silo 24% (limit 60). **Passes. No trap power setting.**
+- **Test Plans at the final health** (`tp.out`; `tp_nocamo.out` with the rays in sight): every fixed plan wins Easy except Ground heavy (6 of 8) and Build only (4 of 8); random plans win 36 of 40 on Easy and 6 of 40 on Normal. With the rays hidden, Intel cards (6 of 8) and Frost ambush (5 of 8) win Normal; the rest meet the camo gate, as on the other World 6 levels. With the rays in sight, Frost ambush 8, Intel cards 7, Air heavy 6, Gravity cluster, Last stand and Rift max 5 of 8 win Normal, about the share the sketch showed at 0.36, so Normal 0.42 is fair apart from the gate. No fixed plan wins Expert.
+- **Watch at stage 6, "too strong alone":** a plan of only Rocket Launchers wins Hard 6 of 8, and so does one of only Plasma Cannons; neither wins 6 of 8 on Expert. Storm Gantry raised the same Plasma alarm. Rule 3 shows no tower is needed, so no change now. The "required tower" and "unused tower" alarms come from the fixed plans (they never buy an Orbital); the two "no Intel entry" warnings go away at stage 2.
+
+**For stage 2:** the lamp is where creatures arrive, so the Anchor badge must not cover it; check that the badge and the boss bar stay clear of the spire's gate at the top. **For Mr. Scott's eye once it is built:** towers behind a railing cover a piece of it, and the middle terraces are narrow.
+
+**Next:** stage 2 (the Words and World batches) on this map. Nothing was built or played this session. Not tested: audio, the real mic, a Chromebook.
 
 ## 2. How the waves come in
 
@@ -102,7 +139,7 @@ New for stage 2:
 - **Locks with groups:** World 6 split its patterns finer than the boss needs, so a boss lock can count more than one pattern (section 10). The lock code reads a level's lock groups (S-276 added them for World 5's boss), so this is word data only.
 - **Boss victory video:** Mr. Scott makes it when convenient, as for the other bosses; no flashes.
 
-## 7. Health (draft, on the sketched road)
+## 7. Health (draft, on the sketched road; replaced by section 1b)
 
 Set by the smart plans and the fixed Test Plans (sections 8 and 9); the robot is the floor alarm. 2 Lab seeds for sweeps, 8 rolls for plans. Expert judged with a 95% reader. Overlord at 3,600.
 

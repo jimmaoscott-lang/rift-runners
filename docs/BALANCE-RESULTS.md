@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W6-L5 Overlord Spire on the traced map (December 22, 2026; stage 1b, scratch copy of Studio d98aaf4)
+
+Health: Easy 0.20, Normal 0.42, Hard 0.38, Expert 0.38; Overlord 3,600. Smart plan A 8 of 8 on all four (Anchor 20, 18.5, 20, 20; Expert with a 95% reader, fresh seeds 8 of 8). Careless plan wins Easy, loses Normal. Robot winning plans 99 / 75 / 43 / 30. Rule 3 on Hard: control 43, worst Harpoon Gun 38. Ground-hold passes. Full story: [BRIEF-W6-L5 section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L5.md).
+
 ## W5-L4 Charger Ridge and W5-L5 Titan Forge after the trap retune (December 18, 2026; S-284 on a scratch copy of 006d90b)
 
 Rules: Ember Hounds leap road traps and the Golem; Shock Trap damage 18%; Spike Pit and Poison Fog at trap power 0.5 on these two levels. Raw output: `tools/power-plan/trap-retune/results/`. Report: Test 132.
