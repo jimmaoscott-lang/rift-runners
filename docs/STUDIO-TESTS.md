@@ -4,6 +4,26 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 163: S-367 passes, Overlord Spire is closed (Studio cfc7afe, December 22); W6-L5 stage 9
+
+Mr. Scott synced S-367 and played Overlord Spire on Normal and Expert. He reported no problems.
+
+- **Code:** studio-code/S-367 applied to 68072c6 equals the Studio's battle engine byte for byte. Only that file, BUILD.md (the decision line, word for word) and the Studio log changed. Lint and build pass. The live site serves this build.
+- **The Overlord's ring:** with 14 towers firing it brightens 1.0 time a second at normal speed, 1.0 at 2x speed, and 0 in calm motion (before: 2, 4.2, and it also ran in calm motion). The rank 2 problem from Test 162 is closed.
+- **Browser:** w6l5_play.py 36 of 36 at 1366 x 768 and at 1093 x 614. Unit: s362_364.test.mts 6 of 6, s359_360.test.mts 9 of 9 with clips. check:audio: the same 199 older lines.
+- **Older levels:** saved plans 0 moved (Skyport Docks to Storm Gantry, Charger Ridge, Titan Forge, The Leviathan Deep).
+- **Golden set saved:** golden_cfc7afe_w6l5.json. Robot's best plan out of 20 rolls: Easy 18, Normal 20, Hard 16, Expert 15. These are the robot's own plans, kept to spot surprise changes; they do not set health.
+- **Health stays** 0.20 / 0.42 / 0.38 / 0.38, Overlord 3,600. Plan A stays the saved best plan (he sent no plan of his own).
+
+**Ranked problems:**
+1. None ranked 1 or 2.
+2. Rank 4, carried over (look only): the two gunships from Escort Call fly almost on top of each other. Left as it is; he did not mention it.
+
+- **Still open:** Mr. Scott has not said whether he listened to alone, behind, escort, overlord and zigzag ([listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), Changed only) or read the 10 words on the mic. The boss victory video waits for his clips. The Spanish teacher review of the new lines is open.
+- **Not tested:** audio by ear, the real mic, a Chromebook.
+
+---
+
 ## Test 162: Overlord Spire is built, S-362 to S-366 (Studio 68072c6, December 22); W6-L5 stage 6
 
 - **Code:** S-362, S-363 and S-364 applied to 302a0b8 equal the Studio byte for byte (11 files). All six BUILD.md lines are in. S-365 changed only the battle engine; I read the whole diff and it is drawing and look-only timers. S-366 changed only the three card files. No audio or picture changed. Lint and build pass.

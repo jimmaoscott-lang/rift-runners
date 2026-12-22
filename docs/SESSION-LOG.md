@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 22, 2026 (later): S-367 checked, W6-L5 Overlord Spire closed, World 6 complete (Opus)
+
+Studio cfc7afe. Test 163. S-367 byte for byte; ring 1.0 a second at 1x and 2x, 0 in calm motion; w6l5_play 36/36 both sizes; unit 6/6 and 9/9; golden 0 moved on seven older sets; golden_cfc7afe_w6l5.json saved. golden_plans.ts save now takes env DIFFS, so the four difficulties run at once (about a minute), and golden_merge.py joins the parts. Mr. Scott played Normal and Expert, no problems reported; plan A stays the saved best plan. Open: his ear on the five new clips, the 10 mic words, the victory video. Next (Opus): the World 7 gate (Power Plan numbers, word plan, art list), then the W7-L1 Vault Gate brief.
+
+---
+
 ## Dec 22, 2026: W6-L5 Overlord Spire stage 6 test (Opus)
 
 Studio 68072c6 (9e35815 = S-362 to S-364, 68072c6 = S-365 and S-366). Test 162. 11 files byte for byte; S-365 diff read in full, drawing only. w6l5_play 36/36 both sizes, w6l4_play 31/31 both, w5l5_play 28/28, s362_364 6/6, golden 0 moved (W6-L1 to W6-L4, W5-L4, W5-L5, W4-L5). Lab BUILT=1 equals stage 1b line for line; ground-hold passes; rule 3 worst 2 under. Test Plans alarms kept (only-Rocket and only-Plasma win Hard 6 of 8). New tools: marks/ (lone mark check on every card), w6l5/s365_looks.py (frames, ring rate, drawing cost). Found: the Overlord's ring brightens 2 a second under heavy fire, 4.2 at 2x speed, also in calm motion; S-367 prewritten (once a second by the real clock, none in calm motion), tested on a scratch copy. Listening page rebuilt with the scout report words; when rebuilding, pass the extras in the page's own section order (x09 to x01, x00a, x00, x00b, x000, x0000), or words change sections. Next: he runs S-367 and plays (stage 8); then close (Sonnet).

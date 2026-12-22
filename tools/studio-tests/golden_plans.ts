@@ -33,7 +33,9 @@ function replay(levelId: string, diff: string, plan: any, save: boolean) {
 if (mode === 'save') {
   const levels = levelsArg ? levelsArg.split(',') : LEVEL_ORDER.filter((id: string) => id !== 'placement' && (LEVELS as any)[id]);
   const out: any[] = [];
-  for (const levelId of levels) for (const diff of DIFFICULTY_ORDER) {
+  // Env DIFFS=easy,hard saves only those difficulties, so four saves can run at once (golden_merge.py joins them).
+  const diffs = process.env.DIFFS ? DIFFICULTY_ORDER.filter((d: string) => process.env.DIFFS!.split(',').includes(d)) : DIFFICULTY_ORDER;
+  for (const levelId of levels) for (const diff of diffs) {
     const acc = (TARGET_ACCURACY_BY_DIFF as any)[diff];
     const seed = getLabCellSeed(101, levelId, DIFFICULTY_ORDER.indexOf(diff), LAB_ACCURACIES.indexOf(acc));
     const r: any = runBalanceBot({ levelId, difficulty: diff, readingAccuracy: acc, randomPlans: MAIN_RANDOM_PLANS, topK: MAIN_TOP_K,

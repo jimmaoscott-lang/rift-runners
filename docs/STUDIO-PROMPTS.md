@@ -20,16 +20,16 @@ The World 6 boss level. Run one prompt at a time, in this order.
 4. **S-365** (how the beam, the boss and the gunships look). **Sync now.**
 5. **S-366** (a full stop never drops to a line by itself). **Sync now.**
 
-**Fixes batch (Build C)**
+**Fixes batch (done, Test 163, Dec 22)**
 1. **S-367** (the Overlord's ring stops flickering). **Sync now.**
 
-Then play the level (stage 8). The boss victory video comes later, when Mr. Scott has clips for it.
+The level is closed (Dec 22). The boss victory video comes later, when Mr. Scott has clips for it.
 
 ---
 
 ## S-367: The Overlord's shell ring stops flickering
 
-Status: ready
+Status: built, tested (Test 163, Studio cfc7afe). Do not run again.
 Prewritten code: yes, [studio-code/S-367](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-367)
 Goes with: W6-L5 stage 7 (Build C, Fixes). Sync now.
 
