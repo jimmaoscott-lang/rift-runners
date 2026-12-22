@@ -1,0 +1,438 @@
+{
+ "_note": "S-371: Vault Gate tap choices and base words. ipa = how it sounds; say = help for the voice.",
+ "dayiz": {
+  "ipa": "ˈdeɪɪz",
+  "say": "DAY-iz",
+  "kind": "tap choice"
+ },
+ "thingiz": {
+  "ipa": "ˈθɪŋɪz",
+  "say": "THING-iz",
+  "kind": "tap choice"
+ },
+ "handed": {
+  "ipa": "ˈhændɪd",
+  "say": "HAN-did",
+  "kind": "tap choice"
+ },
+ "pointed": {
+  "ipa": "ˈpɔɪntɪd",
+  "say": "POYN-tid",
+  "kind": "tap choice"
+ },
+ "ruled": {
+  "ipa": "ɹuld",
+  "say": "roold",
+  "kind": "tap choice"
+ },
+ "stepped": {
+  "ipa": "stɛpt",
+  "say": "stept",
+  "kind": "tap choice"
+ },
+ "stoniz": {
+  "ipa": "ˈstoʊnɪz",
+  "say": "STONE-iz",
+  "kind": "tap choice"
+ },
+ "boxing": {
+  "ipa": "ˈbɑksɪŋ",
+  "say": "BOK-sing",
+  "kind": "tap choice"
+ },
+ "classed": {
+  "ipa": "klæst",
+  "say": "klast",
+  "kind": "tap choice"
+ },
+ "wished": {
+  "ipa": "wɪʃt",
+  "say": "wisht",
+  "kind": "tap choice"
+ },
+ "matched": {
+  "ipa": "mætʃt",
+  "say": "macht",
+  "kind": "tap choice"
+ },
+ "branch": {
+  "ipa": "bɹæntʃ",
+  "say": "branch",
+  "kind": "tap choice"
+ },
+ "branched": {
+  "ipa": "bɹæntʃt",
+  "say": "brancht",
+  "kind": "tap choice"
+ },
+ "torched": {
+  "ipa": "tɔɹtʃt",
+  "say": "torcht",
+  "kind": "tap choice"
+ },
+ "flashed": {
+  "ipa": "flæʃt",
+  "say": "flasht",
+  "kind": "tap choice"
+ },
+ "planetiz": {
+  "ipa": "ˈplænɪtɪz",
+  "say": "PLAN-et-iz",
+  "kind": "tap choice"
+ },
+ "limited": {
+  "ipa": "ˈlɪmɪtɪd",
+  "say": "LIM-i-tid",
+  "kind": "tap choice"
+ },
+ "signaled": {
+  "ipa": "ˈsɪgnəld",
+  "say": "SIG-nuld",
+  "kind": "tap choice"
+ },
+ "established": {
+  "ipa": "ɪˈstæblɪʃt",
+  "say": "es-TAB-lisht",
+  "kind": "tap choice"
+ },
+ "starting": {
+  "ipa": "ˈstɑɹtɪŋ",
+  "say": "STAR-ting",
+  "kind": "tap choice"
+ },
+ "wanting": {
+  "ipa": "ˈwɑntɪŋ",
+  "say": "WAHN-ting",
+  "kind": "tap choice"
+ },
+ "landing": {
+  "ipa": "ˈlændɪŋ",
+  "say": "LAN-ding",
+  "kind": "tap choice"
+ },
+ "melting": {
+  "ipa": "ˈmɛltɪŋ",
+  "say": "MEL-ting",
+  "kind": "tap choice"
+ },
+ "collecting": {
+  "ipa": "kəˈlɛktɪŋ",
+  "say": "kuh-LEK-ting",
+  "kind": "tap choice"
+ },
+ "invent": {
+  "ipa": "ɪnˈvɛnt",
+  "say": "in-VENT",
+  "kind": "tap choice"
+ },
+ "inventing": {
+  "ipa": "ɪnˈvɛntɪŋ",
+  "say": "in-VEN-ting",
+  "kind": "tap choice"
+ },
+ "protecting": {
+  "ipa": "pɹəˈtɛktɪŋ",
+  "say": "pruh-TEK-ting",
+  "kind": "tap choice"
+ },
+ "helpid": {
+  "ipa": "ˈhɛlpɪd",
+  "say": "HELP-id",
+  "kind": "tap choice"
+ },
+ "helping": {
+  "ipa": "ˈhɛlpɪŋ",
+  "say": "HEL-ping",
+  "kind": "tap choice"
+ },
+ "jumpid": {
+  "ipa": "ˈdʒʌmpɪd",
+  "say": "JUMP-id",
+  "kind": "tap choice"
+ },
+ "stoped": {
+  "ipa": "stoʊpt",
+  "say": "STOHPT, one beat (rhymes with hoped)",
+  "kind": "tap choice"
+ },
+ "droped": {
+  "ipa": "dɹoʊpt",
+  "say": "DROHPT, one beat (rhymes with hoped)",
+  "kind": "tap choice"
+ },
+ "dropping": {
+  "ipa": "ˈdɹɑpɪŋ",
+  "say": "DROP-ing",
+  "kind": "tap choice"
+ },
+ "hopped": {
+  "ipa": "hɑpt",
+  "say": "hopt",
+  "kind": "tap choice"
+ },
+ "marchid": {
+  "ipa": "ˈmɑɹtʃɪd",
+  "say": "MARCH-id",
+  "kind": "tap choice"
+ },
+ "finishid": {
+  "ipa": "ˈfɪnɪʃɪd",
+  "say": "FIN-ish-id",
+  "kind": "tap choice"
+ },
+ "lockid": {
+  "ipa": "ˈlɑkɪd",
+  "say": "LOCK-id",
+  "kind": "tap choice"
+ },
+ "locking": {
+  "ipa": "ˈlɑkɪŋ",
+  "say": "LOK-ing",
+  "kind": "tap choice"
+ },
+ "attackid": {
+  "ipa": "əˈtækɪd",
+  "say": "uh-TACK-id",
+  "kind": "tap choice"
+ },
+ "playid": {
+  "ipa": "ˈpleɪɪd",
+  "say": "PLAY-id",
+  "kind": "tap choice"
+ },
+ "turnid": {
+  "ipa": "ˈtɝnɪd",
+  "say": "TURN-id",
+  "kind": "tap choice"
+ },
+ "turning": {
+  "ipa": "ˈtɝnɪŋ",
+  "say": "TUR-ning",
+  "kind": "tap choice"
+ },
+ "nameid": {
+  "ipa": "ˈneɪmɪd",
+  "say": "NAME-id",
+  "kind": "tap choice"
+ },
+ "naming": {
+  "ipa": "ˈneɪmɪŋ",
+  "say": "NAY-ming",
+  "kind": "tap choice"
+ },
+ "planed": {
+  "ipa": "pleɪnd",
+  "say": "playnd, one beat",
+  "kind": "tap choice"
+ },
+ "saveid": {
+  "ipa": "ˈseɪvɪd",
+  "say": "SAVE-id",
+  "kind": "tap choice"
+ },
+ "openid": {
+  "ipa": "ˈoʊpənɪd",
+  "say": "OH-pen-id",
+  "kind": "tap choice"
+ },
+ "opening": {
+  "ipa": "ˈoʊpənɪŋ",
+  "say": "OH-pen-ing",
+  "kind": "tap choice"
+ },
+ "takes": {
+  "ipa": "teɪks",
+  "say": "tayks",
+  "kind": "tap choice"
+ },
+ "used": {
+  "ipa": "juzd",
+  "say": "yoozd",
+  "kind": "tap choice"
+ },
+ "writes": {
+  "ipa": "ɹaɪts",
+  "say": "rites",
+  "kind": "tap choice"
+ },
+ "gets": {
+  "ipa": "gɛts",
+  "say": "gets",
+  "kind": "tap choice"
+ },
+ "stoping": {
+  "ipa": "ˈstoʊpɪŋ",
+  "say": "STOH-ping",
+  "kind": "tap choice"
+ },
+ "hopping": {
+  "ipa": "ˈhɑpɪŋ",
+  "say": "HOP-ing",
+  "kind": "tap choice"
+ },
+ "sleeps": {
+  "ipa": "slips",
+  "say": "sleeps",
+  "kind": "tap choice"
+ },
+ "thinks": {
+  "ipa": "θɪŋks",
+  "say": "thinks",
+  "kind": "tap choice"
+ },
+ "stands": {
+  "ipa": "stændz",
+  "say": "standz",
+  "kind": "tap choice"
+ },
+ "drives": {
+  "ipa": "dɹaɪvz",
+  "say": "dryvz",
+  "kind": "tap choice"
+ },
+ "planing": {
+  "ipa": "ˈpleɪnɪŋ",
+  "say": "PLAY-ning",
+  "kind": "tap choice"
+ },
+ "expand": {
+  "ipa": "ɪkˈspænd",
+  "say": "eks-PAND",
+  "kind": "tap choice"
+ },
+ "expanded": {
+  "ipa": "ɪkˈspændɪd",
+  "say": "eks-PAN-did",
+  "kind": "tap choice"
+ },
+ "connected": {
+  "ipa": "kəˈnɛktɪd",
+  "say": "kuh-NEK-tid",
+  "kind": "tap choice"
+ },
+ "exploded": {
+  "ipa": "ɪkˈsploʊdɪd",
+  "say": "eks-PLOH-did",
+  "kind": "tap choice"
+ },
+ "jamps": {
+  "ipa": "dʒæmps",
+  "say": "jamps",
+  "kind": "made-up tap choice"
+ },
+ "jomp": {
+  "ipa": "dʒɑmp",
+  "say": "jomp",
+  "kind": "made-up tap choice"
+ },
+ "zands": {
+  "ipa": "zændz",
+  "say": "zandz",
+  "kind": "made-up tap choice"
+ },
+ "zund": {
+  "ipa": "zʌnd",
+  "say": "zund",
+  "kind": "made-up tap choice"
+ },
+ "plashes": {
+  "ipa": "ˈplæʃɪz",
+  "say": "PLASH-iz",
+  "kind": "made-up tap choice"
+ },
+ "plish": {
+  "ipa": "plɪʃ",
+  "say": "plish",
+  "kind": "made-up tap choice"
+ },
+ "flatches": {
+  "ipa": "ˈflætʃɪz",
+  "say": "FLATCH-iz",
+  "kind": "made-up tap choice"
+ },
+ "flotch": {
+  "ipa": "flɑtʃ",
+  "say": "flotch",
+  "kind": "made-up tap choice"
+ },
+ "vemped": {
+  "ipa": "vɛmpt",
+  "say": "vempt, one beat",
+  "kind": "made-up tap choice"
+ },
+ "vumpid": {
+  "ipa": "ˈvʌmpɪd",
+  "say": "VUMP-id",
+  "kind": "made-up tap choice"
+ },
+ "vump": {
+  "ipa": "vʌmp",
+  "say": "vump",
+  "kind": "made-up tap choice"
+ },
+ "jashed": {
+  "ipa": "dʒæʃt",
+  "say": "jasht, one beat",
+  "kind": "made-up tap choice"
+ },
+ "jeshid": {
+  "ipa": "ˈdʒɛʃɪd",
+  "say": "JESH-id",
+  "kind": "made-up tap choice"
+ },
+ "chabbed": {
+  "ipa": "tʃæbd",
+  "say": "chabd, one beat",
+  "kind": "made-up tap choice"
+ },
+ "chibid": {
+  "ipa": "ˈtʃɪbɪd",
+  "say": "CHIB-id",
+  "kind": "made-up tap choice"
+ },
+ "franted": {
+  "ipa": "ˈfɹæntɪd",
+  "say": "FRAN-tid",
+  "kind": "made-up tap choice"
+ },
+ "frint": {
+  "ipa": "fɹɪnt",
+  "say": "frint",
+  "kind": "made-up tap choice"
+ },
+ "shugging": {
+  "ipa": "ˈʃʌgɪŋ",
+  "say": "SHUG-ing",
+  "kind": "made-up tap choice"
+ },
+ "thapping": {
+  "ipa": "ˈθæpɪŋ",
+  "say": "THAP-ing",
+  "kind": "made-up tap choice"
+ },
+ "thop": {
+  "ipa": "θɑp",
+  "say": "thop",
+  "kind": "made-up tap choice"
+ },
+ "flumping": {
+  "ipa": "ˈflʌmpɪŋ",
+  "say": "FLUM-ping",
+  "kind": "made-up tap choice"
+ },
+ "flimp": {
+  "ipa": "flɪmp",
+  "say": "flimp",
+  "kind": "made-up tap choice"
+ },
+ "planding": {
+  "ipa": "ˈplændɪŋ",
+  "say": "PLAN-ding",
+  "kind": "made-up tap choice"
+ },
+ "plend": {
+  "ipa": "plɛnd",
+  "say": "plend",
+  "kind": "made-up tap choice"
+ }
+}

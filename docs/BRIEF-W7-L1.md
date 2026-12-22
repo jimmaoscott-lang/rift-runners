@@ -210,11 +210,26 @@ Robot sweeps, 2 seeds, on the sketch (`results/c1`, `c2`, `c3`). "Winning plans"
 
 [docs/ART-LIST-W7.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md): W7-L1-A the map (first, then sync so Claude can trace it), W7-L1-B Chrono Tower, W7-L1-C Vault Guardian, W7-L1-D Tomb Swarm. Effects are drawn by code.
 
-## 12. Prompts (written at stage 2, after the map is traced)
+## 12. Stage 2: the prewritten code and the prompts (Dec 22, Claude, Opus)
 
-- **Batch A, Words:** the level on a stand-in map, the pool, word-part tiles, the five rule cards, the base-only Sound check, orders and the Rift Seal; then the audio prompt. Sync now.
-- **Batch B, World:** Chrono Tower, Vault Guardian with the stone rule, Tomb Swarm, the fork (one rift, two roads), traced map and ground, waves and health, Shock Trap 0.7, scout reports with the four new kinds, Intel and Spanish, Test Plans lists, Drone Swarm unlocked.
-- **Batch C:** fixes and balance after the stage 6 test.
+Nine prompts are ready at the top of [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Five are prewritten and tested on a scratch copy of Studio 8f84675 (studio-code S-368, S-369, S-373, S-374, S-375).
+
+- **Words batch:** S-368 (ending tiles, five rule cards, the ending Sound check), S-369 (the level, words, locks, 48 orders), S-370 (77 clips and 5 rule lines), S-371 (87 tap choices), S-372 (36 card words).
+- **World batch:** S-373 (tower and creatures), S-374 (map, waves, health), S-375 (scout reports), S-376 (looks, by AI Studio).
+
+**What changed from the plan above**
+- **Words:** 12 of the 64 real words are now middle school words (DESIGN section 33).
+- **Stone rule:** plain blasts do only 28% to a Vault Guardian. Its card says to use light, flames or a zap.
+- **Scout reports:** Waves 2, 3, 5 and 7 were rewritten so they are true on Easy, which sends fewer creatures. Wave 7 now asks why the jets pass the giants.
+- **No Rift Seal** in this level. The passage belongs to the World 7 boss.
+- **The Chrono ring** never makes a creature blink. Its plain clock face gets its finished look in S-376.
+
+**Checks (scratch copy)**
+- Words play 15 of 15 and world play 29 of 29, at 1366 x 768 and 1093 x 614, console clean. Unit tests pass. The mic replay changed 0 of 1,551 saved lines.
+- The Lab on the built level equals stage 1b: plan A 8 of 8 on every difficulty (Expert Anchor 19.5), no-Chrono plan 8 of 8 on Expert. All 13 ground-hold walls lose 10 of 10. The rule 3 result is from stage 1b, on the same rules; it was not run again.
+- Test Plans on Normal 0.30, now with a Lens and a Chrono Tower: Kill box wins 8 of 8, so the open item is closed and Normal stays 0.30. One of each wins 2 of 8, Random 6 of 40, the others 0 of 8. On Easy every fixed plan wins 8 of 8 except Build only (5 of 8). On Hard and Expert every fixed plan loses, as in stage 1b (Expert).
+- Older levels: golden plans for Overlord Spire, Storm Gantry, Cloud Deck and Titan Forge 0 moved; Overlord Spire and Storm Gantry browser plays pass.
+- Not tested: a real mic, the recorded clips, a Chromebook.
 
 ## 13. Questions for Mr. Scott
 

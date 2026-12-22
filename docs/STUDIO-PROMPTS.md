@@ -4,6 +4,371 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## W7-L1 Vault Gate: the Words batch and the World batch (stage 2, Dec 22)
+
+The first World 7 level. Run one prompt at a time, in this order. The code was tested on Studio 8f84675.
+
+**Words batch**
+1. **S-368** (ending tiles, five rule cards, the ending Sound check). No sync.
+2. **S-369** (the level, its words, locks and battle orders). No sync.
+3. **S-370** (77 word clips and 5 rule lines). **Sync now.**
+4. **S-371** (87 tap choice clips). **Sync now.**
+5. **S-372** (36 card word clips). **Sync now.**
+
+**World batch** (can start as soon as S-369 is built; it does not wait for the clips)
+1. **S-373** (Chrono Tower, Vault Guardian, Tomb Swarm). No sync.
+2. **S-374** (map, waves and health). No sync.
+3. **S-375** (scout reports). **Sync now.**
+4. **S-376** (how the clock, the giant and the swarm look). **Sync now.**
+
+Then tell Claude for the stage 6 test. The listening check (stage 4) can wait until all three audio prompts are in.
+
+---
+
+## S-368: ending tiles, ending rule cards and the ending Sound check
+
+Status: ready
+Prewritten code: yes, [studio-code/S-368](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-368)
+Goes with: W7-L1 stage 3 (Build A, Words). First in the batch. No sync.
+
+Why: World 7 teaches endings. The tiles, the rule cards and the mic need to know a base word from its ending.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-368: ending tiles, ending rule cards and the ending Sound check. Do only this task.
+
+This is prewritten code: copy studio-code/S-368 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/endingWords.ts: a new file. Copy it whole.
+- src/components/BattleHUD.tsx, src/components/RuneForgePanel.tsx, src/data/ellSpanish.ts, src/data/level1.ts, src/lib/audio.ts, src/lib/speech.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
+Do not copy S-368.patch or s368.test.mts.
+Leave alone: every other file. Speech checking, tiles, tap choices and cards of every older level must work as before. Do not change voice fits or save data.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 7 words are split into a base and an ending (jump | ing). The base tile plays the base word (hope for hoping). The ending tile plays the ending as it sounds in that word: -ed is /t/, /d/ or /id/, and -s and -es are /s/, /z/ or /iz/. A doubled letter stays with the base (stopp | ed). (Claude, Dec 22, S-368)
+- When the mic hears the base of a World 7 word but not its ending, the game shows the Sound check (the word or its base) and does not count a miss. Dropping a final -s or -ed is often how a student talks, not how they read. (Claude, Dec 22, S-368)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-368: ending tiles, ending rule cards and the ending Sound check (studio-code/S-368)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing new shows yet. Open any World 6 level and read one word: tiles, choices and the mic work as before.
+3. Do not sync yet. Run S-369.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-368; s368.test.mts 10 of 10; the mic replay gives the same answer on all 1,551 saved lines.
+
+---
+
+## S-369: Vault Gate words, locks and battle orders
+
+Status: ready
+Prewritten code: yes, [studio-code/S-369](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-369)
+Goes with: W7-L1 stage 3 (Build A, Words). Run after S-368. No sync.
+
+Why: The first World 7 level: its words, three locks, scene captions and 48 battle orders.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-369: Vault Gate words, locks and battle orders. Do only this task. S-368 must already be built.
+
+This is prewritten code: copy studio-code/S-369 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/TitleScreen.tsx, src/data/battleOrders.ts, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-369.patch or s369.test.mts.
+Leave alone: every other file. Every older level must stay as it is. The Vault Gate painting and its three sprites are already in src/assets/images; do not change them.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 7 is The Sunken Vault. Its first level is Vault Gate, with 64 real words and 12 made-up words from Claude's list only, and three Rift Locks: -s and -es, -ed, -ing. Doubling (stopped) and drop e (hoping) are taught on rule cards and have no lock. (Claude, Dec 22, S-369)
+- Vault Gate cards call the Vault Guardian "the stone giant", the Tomb Swarm "the swarm", the Chrono Tower "the clock", the Rift Anchor "the camp", and the level "the gate" or "the vault". (Claude, Dec 22, S-369)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-369: Vault Gate words, locks and battle orders (studio-code/S-369)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The title page shows World 7, The Sunken Vault, with Level 1, Vault Gate. It looks like Storm Gantry until S-374. That is fine.
+3. Start it: the three locks say -s, -es, then -ed, then -ing.
+4. Do not sync yet. Some words use the robot voice until S-370 to S-372.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-369; s369.test.mts; tools/studio-tests/w7l1/w7l1_words_play.py 15 of 15 at both sizes.
+
+---
+
+## S-370: Vault Gate clips: words, runes, two endings and five rule lines
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W7-L1 stage 3 (Build A, Words). Run after S-369. Sync now.
+
+Why: Every word and made-up word needs a recorded voice, plus the lines on the five new rule cards.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-370: record 77 new clips into words2 and 5 rule lines into ui. Audio only: change no code. Do only this task. S-369 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio and UI sounds.
+
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w7l1-word-ipa.json in the rift-runners repo: 77 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound. "say", when it is there, is a hint for the voice.
+   Watch these:
+   - The ending decides the word, so it must be heard. -ed is one of three sounds: /t/ with no extra beat (helped, jumped, stopped, dropped, hoped, marched, finished, locked, attacked), /d/ with no extra beat (played, turned, named, planned, saved, opened), or /ɪd/ as its own beat (started, wanted, landed, melted, collected, invented, protected).
+   - -es is its own beat, /ɪz/: boxes, classes, wishes, matches, branches, torches, flashes, establishes.
+   - The twelve kinds "made up" (jomps, zunds, plishes, flotches, vumped, jeshed, chibbed, frinted, shogging, thopping, flimping, plending) are not real words. Say exactly the ipa.
+   - syl:iz and syl:ing are the endings alone, short and clear: /ɪz/ as at the end of boxes, /ɪŋ/ as at the end of jumping. No word before them.
+2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Rule clips, 5, recorded and packed into public/assets/audio/ui/sprite.mp3 and its manifest like the other rule clips, with exactly this text. Where the text shows /id/, /t/ or /d/, say the sound (/ɪd/ like the end of landed, a quick /t/, a quick /d/), never the letter names:
+   rule.s_es.v1: "Add -s for more than one, or for what he or she does: plan, plans. If the base ends in s, x, z, ch or sh, add -es. It adds a beat: box, boxes."
+   rule.ed.v1: "The ending -ed means it has happened. It has three sounds. After t or d it says /id/ and adds a beat: landed. After a quiet sound like p, k, s, ch, sh or x it says /t/: jumped. After the rest it says /d/: played."
+   rule.ing.v1: "The ending -ing means it is going on now. It adds a beat: jumping."
+   rule.dbl.v1: "One beat, one short vowel, one last letter: double that letter, then add -ed or -ing. Stop, stopped, stopping. The twin letters keep the vowel short."
+   rule.drop_e.v1: "If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long."
+5. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 441 "en" clips" (it was 364). None of the 77 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-371 and S-372 record.
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-370: Vault Gate word and rune clips (words2) and five rule lines" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 441 clips and words/ closed.
+2. In Vault Gate, tap a word: you hear the recorded voice. Miss a word on purpose: its rule card plays a recorded line.
+3. **Sync now.** Then run S-371.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 77 keys at its end, nothing else moved; ui gains the 5 rule ids; words/ unchanged; check:audio.
+
+---
+
+## S-371: Vault Gate clips: tap choices
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W7-L1 stage 3 (Build A, Words). Run after S-370. Sync now.
+
+Why: Students hear each tap choice beside the real word. In World 7 the choices test the ending, so each ending must be easy to hear.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-371: record 87 new clips into words2. Audio only: change no code. Do only this task. S-370 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w7l1-choice-ipa.json in the rift-runners repo: 87 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound. "say", when it is there, is a hint for the voice.
+   Watch these. Each choice sits beside a word that differs only in its ending, so the ending must be clear:
+   - Some are wrong on purpose: an ending said as its own beat where the real word has none. jumpid is JUMP-id, playid is PLAY-id, helpid is HELP-id, dayiz is DAY-iz, stoniz is STONE-iz. Two beats (three for finishid, attackid, openid and planetiz). Never jumped, played, helped, days or stones.
+   - stoped and droped rhyme with hoped, one beat. stoping is STOH-ping. planed is one beat and planing is PLAY-ning. Never stopped, dropped, stopping, planned or planning.
+   - hopped rhymes with stopped, and hopping with stopping. Never hoped or hoping.
+   - The real words (handed, boxing, writes, exploded and the rest) are said the normal way.
+   - The kinds "made-up tap choice" are not real words. Say exactly the ipa.
+2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 528 "en" clips" (it was 441). None of the 87 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-372 records.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-371: Vault Gate tap choice clips (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 528 clips and words/ closed.
+2. In Vault Gate, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
+3. **Sync now.** Then run S-372.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 87 keys, nothing else moved; words/ unchanged; check:audio; s369.test.mts with CLIPS=1.
+
+---
+
+## S-372: Vault Gate clips: words on the cards
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W7-L1 stage 3 (Build A, Words). Run after S-371. Sync now.
+
+Why: Every word on a battle order, scout report or creature card can be tapped and heard. These 36 have no clip yet.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-372: record 36 new clips into words2. Audio only: change no code. Do only this task. S-371 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w7l1-card-ipa.json in the rift-runners repo: 36 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound. "say", when it is there, is a hint for the voice.
+   All 36 are real words, said the normal way. Watch these:
+   - bow is /boʊ/ and bows is /boʊz/ (the bow that shoots; rhymes with go). Never the bow that rhymes with cow.
+   - uses is /ˈjuzɪz/ (YOO-ziz, the action: "she uses it").
+   - jammed and slowed are one beat.
+2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 564 "en" clips" (it was 528). None of the 36 new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest".
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-372: Vault Gate card word clips (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 564 clips and words/ closed.
+2. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 36 keys; words/ unchanged; check:audio; every card word has a clip; rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-373: Chrono Tower, Vault Guardian and Tomb Swarm
+
+Status: ready
+Prewritten code: yes, [studio-code/S-373](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-373)
+Goes with: W7-L1 stage 5 (Build B, World). First in the batch. No sync.
+
+Why: The new tower and the two new creatures of World 7, the same in the game and in the Balance Lab.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-373: Chrono Tower, Vault Guardian and Tomb Swarm. Do only this task. S-369 must already be built.
+
+This is prewritten code: copy studio-code/S-373 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/balance/sim.ts, src/balance/testPlans.ts, src/balance/planned/plannedLevels.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts: use the .edits.txt file with the same name.
+Do not copy S-373.patch or s373_375.test.mts.
+Leave alone: every other file. The three sprites are already in src/assets/images; do not change them. Every older level, tower and creature must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Chrono Tower: at most 2 on the field. It slows ground and flying creatures in its ring to half speed and does a little damage. Its two specialties are Time Lock (stops the ring for a moment, every 5 seconds) and Decay Field (much more damage). (Claude, Dec 22, S-373)
+- The Vault Guardian is made of stone: arrows and Rail shots do nothing to it, cannons and other plain blasts do little, and light, flames and zaps work best. (Mr. Scott and Claude, Dec 22, S-373)
+- When two roads start at one rift, the game draws one rift and gives no "new rift" warning for the second road. (Claude, Dec 22, S-373)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-373: Chrono Tower, Vault Guardian and Tomb Swarm (studio-code/S-373)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play any older level for one wave: it works as before.
+3. Do not sync yet. Run S-374.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-373; s373_375.test.mts after S-375; golden plans 0 moved.
+
+---
+
+## S-374: Vault Gate map, waves and health
+
+Status: ready
+Prewritten code: yes, [studio-code/S-374](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-374)
+Goes with: W7-L1 stage 5 (Build B, World). Run after S-373. No sync.
+
+Why: The traced map, its tower ground, seven waves, and the health the smart plans set.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-374: Vault Gate map, waves and health. Do only this task. S-373 must already be built.
+
+This is prewritten code: copy studio-code/S-374 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-374.patch.
+Leave alone: every other file. The Vault Gate painting is already in src/assets/images; do not change it. Every older level must play as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Vault Gate map, as sketched and painted (Mr. Scott, Dec 22): one vault gate at the top; the road forks around a sunken floor and joins again. Creatures walk out of the gate and take turns going west and east. No tower stands on water, puddles included. (S-374)
+- Vault Gate health: Easy 0.20, Normal 0.30, Hard 0.36, Expert 0.32; 760 start crystals; full trap power. Easy has its own wave list. The Drone Swarm specialty opens here. (Claude, Dec 22, smart plans on the traced map, S-374)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-374: Vault Gate map, waves and health (studio-code/S-374)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Vault Gate: one purple rift inside the gate at the top, a road that splits around the water and joins again, and "Rift Anchor 20/20" at the bottom.
+3. Start a wave: creatures take turns, some west and some east. No "new rift" warning shows.
+4. Try to place a tower on the water: it is not allowed.
+5. Do not sync yet. Run S-375.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-374; Lab on the built level: plan A Expert 8 of 8, ground-hold passes; tools/studio-tests/w7l1/w7l1_play.py.
+
+---
+
+## S-375: Vault Gate scout reports
+
+Status: ready
+Prewritten code: yes, [studio-code/S-375](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-375)
+Goes with: W7-L1 stage 5 (Build B, World). Run after S-374. Sync now.
+
+Why: Six scout reports, each with a cause and effect question.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-375: Vault Gate scout reports. Do only this task. S-374 must already be built.
+
+This is prewritten code: copy studio-code/S-375 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy S-375.patch.
+Leave alone: every other file. Every older level's scout reports must stay as they are.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 7 scout reports ask about cause and effect: why something happens, what will happen, which creature does it, and what the reader must use. No kind comes twice in a row. Hide the report for a bonus works as in World 6. (Claude, Dec 22, S-375)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-375: Vault Gate scout reports (studio-code/S-375)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Vault Gate to Wave 2: a scout report opens and asks "Why can the swarm pass the giants? The swarm is ...".
+3. **Sync now.** Then run S-376.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-375; s373_375.test.mts 7 of 7; w7l1_play.py at both sizes.
+
+---
+
+## S-376: Vault Gate looks
+
+Status: ready
+Prewritten code: no
+Goes with: W7-L1 stage 5. Run after S-375 is synced. Sync now.
+
+Why: Mr. Scott asked for the Chrono ring to look cool. Claude's code draws a plain, faint clock face. The look is AI Studio's job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-376: Vault Gate looks. Do only this task. S-375 must already be built and synced.
+
+All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-373 look".
+1. The Chrono Tower's ring (def.type === 'chrono'). Make it look like a big old clock lying on the stone floor: a thin old-gold rim, twelve hour marks, a small gear pattern near the middle that is easy to see through, and one slow hand with a soft trail of light behind it. The hand takes 12 seconds for one full turn, the same as now. The road, the creatures and the health bars must stay easy to see through the ring. Two rings can overlap: keep both faint enough to read.
+2. Slowed creatures (cr.chronoTimer above 0): a soft pale-gold tint, with two or three tiny gold specks that drift slowly down around them.
+3. Time Lock (specialty A). A stopped creature (cr.timeLocked) stands completely still in a pale gold tint, with a thin gold ring at its feet. When the ring stops time, the clock hand rests for that moment and then moves on. No ice and no blue.
+4. Decay Field (specialty B). The rim and hand turn rust orange, and small rust flecks drift off the creatures inside.
+5. The Vault Guardian. A slow, heavy walk: a small dip at each step and a little stone dust at its feet. When an arrow or a Rail shot does nothing to it ("NO HARM"), a few grey stone chips bounce off, at most once every 0.5 seconds for each giant.
+6. The Tomb Swarm. Quick, low scuttling steps, each bug a little out of step with the others.
+No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): a plain still ring with no hand, no trail and no specks, flecks, dust or chips; the tints stay. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, and draw the clock face once to an offscreen canvas and reuse it.
+Do not change any damage, range, timing, slow, freeze, target, health, number, creature, wave, sound or word. Do not move the Rift Anchor badge or the Rift label. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-376: Vault Gate looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Vault Gate on Easy and build a Chrono Tower: a gold clock lies on the floor with one slow hand, and creatures inside move at half speed. Nothing flashes.
+3. You like how it looks. If one thing is off, tell AI Studio directly.
+4. **Sync now.** Then tell Claude.
+
+CLAUDE TESTS AFTER:
+Diff is drawing only; s373_375.test.mts; w7l1_play.py at both sizes, normal and calm motion; frames of the ring checked for flicker; drawing time.
+
+---
+
 ## W6-L5 Overlord Spire: the Words batch and the World batch (stage 2, Dec 22)
 
 The World 6 boss level. Run one prompt at a time, in this order.

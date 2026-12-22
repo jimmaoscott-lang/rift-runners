@@ -116,4 +116,4 @@ async def main():
             print(f'W{world}-L{level} {word} spanish={spanish} pick={pick} {W}x{H}')
             await run(b, world, level, word, spanish, pick, W, H)
         await b.close()
-asyncio.run(main())
+if __name__ == '__main__': asyncio.run(main())

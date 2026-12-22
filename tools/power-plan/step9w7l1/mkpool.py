@@ -4,21 +4,27 @@
 # judge it), traded, raised, trading, spending; added order words (stones, locks, torches, flashes, blasted, locked,
 # attacked, opened, attacking, jumping, blasting). Runes rewritten: a made-up closed base plus a real ending, the
 # last letter doubled where the doubling rule asks for it; every rune is noSpeak (tap only).
+# Stage 2 (Dec 22, DESIGN.md section 33): 12 words with two and three part bases from World 6 came in (planets limits signals
+# establishes, collected invented protected finished, expanding finishing connecting exploding) for games songs churches
+# taxes, voted blasted printed fixed, sitting voting landing blasting.
 import json, os, sys
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 sys.path.insert(0, os.path.join(R, 'tools', 'word_plan')); sys.path.insert(0, os.path.join(R, 'tools'))
 import build as B
-S_ES = ('days=day+s things=thing+s games=game+s hands=hand+s points=point+s plans=plan+s rules=rule+s songs=song+s '
-        'steps=step+s stones=stone+s locks=lock+s boxes=box+es classes=class+es wishes=wish+es churches=church+es '
-        'matches=match+es branches=branch+es taxes=tax+es torches=torch+es flashes=flash+es').split()
-ED = ('started=start+ed wanted=want+ed landed=land+ed voted=vote+ed blasted=blast+ed printed=print+ed melted=melt+ed '
-      'helped=help+ed jumped=jump+ed stopped=stop+ed dropped=drop+ed hoped=hope+ed marched=march+ed fixed=fix+ed '
+S_ES = ('days=day+s things=thing+s hands=hand+s points=point+s plans=plan+s rules=rule+s '
+        'steps=step+s stones=stone+s locks=lock+s boxes=box+es classes=class+es wishes=wish+es '
+        'matches=match+es branches=branch+es torches=torch+es flashes=flash+es '
+        'planets=planet+s limits=limit+s signals=signal+s establishes=establish+es').split()
+ED = ('started=start+ed wanted=want+ed landed=land+ed melted=melt+ed '
+      'collected=collect+ed invented=invent+ed protected=protect+ed '
+      'helped=help+ed jumped=jump+ed stopped=stop+ed dropped=drop+ed hoped=hope+ed marched=march+ed finished=finish+ed '
       'locked=lock+ed attacked=attack+ed played=play+ed turned=turn+ed named=name+ed planned=plan+ed saved=save+ed '
       'opened=open+ed').split()
-ING = ('making=make+ing taking=take+ing using=use+ing writing=write+ing getting=get+ing sitting=sit+ing '
+ING = ('making=make+ing taking=take+ing using=use+ing writing=write+ing getting=get+ing '
        'running=run+ing stopping=stop+ing hoping=hope+ing playing=play+ing sleeping=sleep+ing thinking=think+ing '
-       'standing=stand+ing saving=save+ing driving=drive+ing voting=vote+ing planning=plan+ing landing=land+ing '
-       'marching=march+ing attacking=attack+ing jumping=jump+ing blasting=blast+ing').split()
+       'standing=stand+ing saving=save+ing driving=drive+ing planning=plan+ing '
+       'marching=march+ing attacking=attack+ing jumping=jump+ing '
+       'expanding=expand+ing finishing=finish+ing connecting=connect+ing exploding=explode+ing').split()
 RUNES = os.environ.get('RUNES', 'jomps=jomp+s zunds=zund+s plishes=plish+es flotches=flotch+es '
          'vumped=vump+ed jeshed=jesh+ed chibbed=chib+ed frinted=frint+ed '
          'shogging=shog+ing thopping=thop+ing flimping=flimp+ing plending=plend+ing').split()
@@ -42,7 +48,7 @@ lv.update(runeShare=0.15, need={'reads': 49, 'real': 59, 'runes': 11}, realWords
           map='Vault Gate (own map, brief Dec 22)',
           note='-s and -es, -ed (three sounds) and -ing, with doubling (stopping) and drop e (hoping). Tiles are word '
                'parts: the base word and its ending. Made-up word share 0.15; runes are a made-up base plus a real ending and tap only (noSpeak).',
-          swapSets=[s for s in old.get('swapSets', []) if s['w'] in words])
+          swapSets=[])  # World 7 tap choices test the ending (DESIGN section 32)
 if not os.environ.get('DRY'):
     d['levels'] = [lv if x['id'] == 'w7-l1' else x for x in d['levels']]
     json.dump(d, open(P, 'w'), indent=1, ensure_ascii=False)

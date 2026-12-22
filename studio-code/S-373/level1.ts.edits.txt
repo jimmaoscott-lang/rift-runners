@@ -1,0 +1,206 @@
+EDITS FOR src/data/level1.ts  (7 edits)
+Written and tested by Claude on Studio commit S-373. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 7 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 7 (near line 143; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'sonic'
+  | 'radar'
+  | 'missile'
+  | 'orbital';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'sonic'
+  | 'radar'
+  | 'missile'
+  | 'orbital'
+  | 'chrono';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 7 (near line 229; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'airship'
+  | 'gundrone'
+  | 'gunship'
+  | 'overlord';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'airship'
+  | 'gundrone'
+  | 'gunship'
+  | 'overlord'
+  | 'vaultguardian'
+  | 'tombswarm';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 7 (near line 263; inside: export interface CreatureDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-204: a camo creature that is plainly visible and shootable on Easy (a faint shimmer). Normal and up: camo as usual.
+  camoEasyVisible?: boolean;
+  arrowResist?: number;
+  /** S-279: frost damage is multiplied by this (the Fire Elemental takes double). */
+  frostWeak?: number;
+  /** S-255: a shield halves every hit except zaps, beams of light, blasts and true damage. */
+----- REPLACE it with this exact text -----
+  // S-204: a camo creature that is plainly visible and shootable on Easy (a faint shimmer). Normal and up: camo as usual.
+  camoEasyVisible?: boolean;
+  arrowResist?: number;
+  /** S-373: stone. A Rail slug does nothing to it (railCannotHurt), the way arrows do nothing at arrowResist 1. */
+  railProof?: boolean;
+  /** S-373: share of plain damage it shrugs off: blasts, fists, spikes, the Chrono ring (the Vault Guardian). */
+  physResist?: number;
+  /** S-279: frost damage is multiplied by this (the Fire Elemental takes double). */
+  frostWeak?: number;
+  /** S-255: a shield halves every hit except zaps, beams of light, blasts and true damage. */
+----- END EDIT -----
+
+===== EDIT 4 of 7 (near line 2362; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-373: Chrono Tower (World 7 Level 1). Slows everything in its ring to half speed, ground and air, and wears it down a
+  // little (plain damage, dps). Time Lock stops every creature in the ring for freezeTime, once every freezeEvery seconds.
+  // Decay Field slows less and hurts more. At most 2 on the field (DEFENDER_FIELD_LIMITS). Both specialties open with the
+  // tower. The planned cost, reach and damage (Power Plan, locked Dec 9); the slow is 50, 55 and 45% (planned 55, 60 and
+  // 50; W7-L1 brief, stage 1b). The Balance Lab fights it as a Frost Totem (behavior 'frost'). Do not change without Claude.
+  chrono: {
+    id: 'chrono',
+    name: 'Chrono Tower',
+    shortName: 'Chrono',
+    desc: 'It slows time inside the ring. Beasts on the road and in the air all slow down. It does little harm, so set cannons next to it.',
+    kind: 'tower',
+    cost: 150,
+    up: [100, 150],
+    behavior: 'frost',
+    damageType: 'physical',
+    levels: [
+      { range: 9.0, slow: 0.5, dps: 6.0 },
+      { range: 9.0, slow: 0.5, dps: 8.64 },
+      { range: 9.0, slow: 0.5, dps: 12 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Time Lock',
+        desc: 'It stops time. Each beast in the ring is frozen for a moment.',
+        cost: 215,
+        stats: { range: 9.5, slow: 0.55, dps: 12, freezeEvery: 5, freezeTime: 1.6 },
+      },
+      b: {
+        id: 'b',
+        name: 'Decay Field',
+        desc: 'Time speeds up for the beasts in the ring. They rust and crack.',
+        cost: 215,
+        stats: { range: 9.5, slow: 0.45, dps: 30 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 5 of 7 (near line 2387; inside: export function zapCannotHurt(c: { electricResist?: number } | undefined): boole) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// engine and the Balance Lab both follow this. Do not change without Claude.
+export function arrowCannotHurt(c: { arrowResist?: number } | undefined): boolean {
+  return (c?.arrowResist || 0) >= 1;
+}
+
+// S-268 (Claude, W5-L4 brief section 8): the charge. The first SHOT that hurts a creature with charges set makes it lower
+----- REPLACE it with this exact text -----
+// engine and the Balance Lab both follow this. Do not change without Claude.
+export function arrowCannotHurt(c: { arrowResist?: number } | undefined): boolean {
+  return (c?.arrowResist || 0) >= 1;
+}
+
+// S-373 (Claude, W7-L1 brief; Mr. Scott, Dec 22): the stone rule. A Rail slug does nothing to a creature with railProof
+// (the Vault Guardian). Rail Turrets still shoot it, so the student sees NO HARM and picks another tower. The game engine
+// and the Balance Lab both follow this. Do not change without Claude.
+export function railCannotHurt(c: { railProof?: boolean } | undefined): boolean {
+  return Boolean(c?.railProof);
+}
+
+// S-268 (Claude, W5-L4 brief section 8): the charge. The first SHOT that hurts a creature with charges set makes it lower
+----- END EDIT -----
+
+===== EDIT 6 of 7 (near line 2546; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'radar',
+  'missile',
+  'orbital',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'radar',
+  'missile',
+  'orbital',
+  'chrono',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 7 of 7 (near line 3272; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    armor: 0.4,
+    shielded: true,
+    noHold: true,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    armor: 0.4,
+    shielded: true,
+    noHold: true,
+  },
+  // S-373: World 7 Level 1 creatures, the planned numbers (Power Plan, locked Dec 9). The Vault Guardian is stone: arrows
+  // and Rail slugs do nothing to it, and it shrugs off 60% of plain damage. Do not change without Claude.
+  vaultguardian: {
+    id: 'vaultguardian',
+    name: 'Vault Guardian',
+    hp: 620,
+    speed: 0.9,
+    anchor: 4,
+    shards: 13,
+    hit: 18,
+    size: 1.2,
+    armor: 0.3,
+    arrowResist: 1,
+    railProof: true,
+    physResist: 0.6,
+  },
+  tombswarm: {
+    id: 'tombswarm',
+    name: 'Tomb Swarm',
+    hp: 80,
+    speed: 2.2,
+    anchor: 1,
+    shards: 1,
+    hit: 10,
+    size: 1.0,
+  },
+};
+
+----- END EDIT -----

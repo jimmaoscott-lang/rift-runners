@@ -1092,6 +1092,12 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **World 7 heart words:** special, ancient, women, question, machine, science, government, colonel, measure, treasure, soldier.
 - **Game calls made with the reading and the balance in mind (Claude):** one rift whose road forks and joins (the first fork); the stone rule (arrows and Rail slugs do nothing to a Vault Guardian); full trap power (stage 1b dropped the sketch's Shock Trap 0.7); the Chrono Tower at most 2 on the field, with a 50% slow (stage 1b); six World 6 creatures carried over (no Airship, no Escort Gunship); health on the traced map Easy 0.20, Normal 0.30, Hard 0.36, Expert 0.32. **Mr. Scott, Dec 22: yes to the fork, the stone rule and the gate; the Chrono ring should "look cool".**
 
+- **Settled at stage 2 (Claude, Dec 22; S-368, S-369, S-375):**
+  - Both tap choices of a real Vault Gate word change its ending or its vowel rule (jumped: jumpid; stopped: stoped). The base stays the same, so the student has to read to the end of the word.
+  - A dropped ending on the mic opens the Sound check and never counts as a miss by itself.
+  - The upward stretch is in: 12 of the 64 real words have bases of two or more beats (collected, invented, protected, establishes, expanding, finishing and others).
+  - Scout reports are true on every difficulty, so they say "a stone giant or two" and "a tank or two" where Easy sends fewer.
+
 ## 33. The upward stretch: Worlds 7 and 8 reach toward middle school words (decided December 22, 2026, Claude; Mr. Scott approved)
 
 **Why.** Mr. Scott's goal is a 9th grade reading level. The skill sequence ends with the decoding taught through about 5th grade, so the game alone tops out near a 4th to 5th grade level of word reading. Reading growth from 6th to 9th grade comes mostly from vocabulary, background knowledge and time spent in real text, which a decoding game does not teach. What the game can aim for: a student who finishes World 8 can decode the long words in 9th grade text. With the three changes below the estimate is word reading near a 6th grade level. These are estimates; nothing has been tested with students, and the game has no norms. Educator-facing wording stays "designed to".

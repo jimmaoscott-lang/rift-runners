@@ -1,0 +1,519 @@
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index 0c8e09a..9e90c22 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -181,6 +181,9 @@ const VOWEL_LOCK_STYLES: Record<string, { icon: string; filled: string; btn: str
+   vcccv: LOCK_STYLE_PALETTE[0], // S-312
+   multi3: LOCK_STYLE_PALETTE[2], // S-326
+   v_v: LOCK_STYLE_PALETTE[1], // S-326
++  s_es: LOCK_STYLE_PALETTE[1], // S-368
++  ed: LOCK_STYLE_PALETTE[4], // S-368
++  ing: LOCK_STYLE_PALETTE[2], // S-368
+ };
+ 
+ function getLockStyle(pattern: PatternKey, index: number) {
+diff --git a/src/components/RuneForgePanel.tsx b/src/components/RuneForgePanel.tsx
+index 4ca4603..1d830bd 100644
+--- a/src/components/RuneForgePanel.tsx
++++ b/src/components/RuneForgePanel.tsx
+@@ -24,6 +24,7 @@ import { ComebackQueue, focusCandidates, lockKeyFor, usesComeback } from '../lib
+ import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+ import { speech } from '../lib/speech';
+ import { TapCheck, tapCheckChoices } from '../lib/tapCheck';
++import { endingOf, isEndingPattern } from '../data/endingWords'; // S-368
+ import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+ import { SoundRuleModal } from './SoundRuleModal';
+ import { logForgedWord, logHeardWord, logWrongPick } from '../lib/teacherReport';
+@@ -104,6 +105,7 @@ function hintSoundName(entry: WordEntry, pat: string): string {
+ }
+ 
+ function hintSoundPhrase(entry: WordEntry, pat: string): string {
++  if (isEndingPattern(pat)) return 'base word and its ending'; // S-368
+   if (isSyllablePattern(pat)) return 'split between the parts'; // S-287
+   if (pat === 'soft_c') return 'soft c';
+   if (pat === 'soft_g') return 'soft g';
+@@ -618,7 +620,10 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+   };
+ 
+   const openRuleForCurrent = (forceFull = false) => {
+-    const p = getWordPattern(cur, level.vowels[0]);
++    const lockPat = getWordPattern(cur, level.vowels[0]);
++    // S-368: the ending's own card first. Once that has been seen, a word that doubles a letter or drops an e shows that card.
++    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : undefined;
++    const p: PatternKey = spelling && ruleSeenRef.current[lockPat] ? spelling : lockPat;
+     const isFull = forceFull || !ruleSeenRef.current[p];
+     ruleSeenRef.current[p] = true;
+     onRuleHold(true);
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index b017e33..5fed079 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -404,6 +404,32 @@ export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {
+     tipEs: 'Si dos vocales juntas no forman un equipo, sepáralas. La primera vocal dice su nombre: "li" y "on", "lion".',
+     bridgeEs: 'En español "radio" e "idea" se dicen casi igual. En inglés "io" se separa: "ra-di-o", y la "i" suena como la "i" en español.',
+   },
++  // S-368 (Claude, Dec 22): endings. New lines for the Spanish teacher review.
++  s_es: {
++    labelEs: 'Terminaciones -s y -es',
++    tipEs: 'La -s dice que hay más de uno: "plan", "plans". Después de s, x, z, ch o sh se escribe -es y se añade un golpe de voz: "box", "boxes".',
++    bridgeEs: 'Como en español: plan, planes. En inglés la -s también se pone en el verbo con él o ella. Di la última consonante, aunque sea suave.',
++  },
++  ed: {
++    labelEs: 'Terminación -ed',
++    tipEs: 'La -ed dice que ya pasó. Tiene tres sonidos: "id" después de t o d ("landed"), "t" después de un sonido sordo ("jumped") y "d" en las demás ("played").',
++    bridgeEs: 'La -ed marca el pasado, como -ó y -aba en español: saltó, jugaba. En "jumped" la e no suena: es un solo golpe de voz.',
++  },
++  ing: {
++    labelEs: 'Terminación -ing',
++    tipEs: 'La -ing dice que pasa ahora. Añade un golpe de voz: "jump", "jumping".',
++    bridgeEs: 'Es como -ando y -iendo en español: saltando, corriendo.',
++  },
++  dbl: {
++    labelEs: 'Doblar la última letra',
++    tipEs: 'Un golpe de voz, una vocal corta y una consonante al final: dobla esa letra y añade -ed o -ing: "stop", "stopped", "stopping".',
++    bridgeEs: 'Las letras dobles no se dicen dos veces. Solo avisan que la vocal es corta.',
++  },
++  drop_e: {
++    labelEs: 'Quitar la e muda',
++    tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
++    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
++  },
+ 
+   long_closed: {
+     labelEs: 'Vocal larga sin "e" final',
+diff --git a/src/data/endingWords.ts b/src/data/endingWords.ts
+new file mode 100644
+index 0000000..c142edb
+--- /dev/null
++++ b/src/data/endingWords.ts
+@@ -0,0 +1,112 @@
++// S-368 (Claude, Dec 22): words with an ending (-s and -es, -ed, -ing), from World 7. One row per word: its base word, the
++// sound its ending makes, and the base word's own reading pattern (so the mic checks the base the way its earlier level did).
++// rule: the spelling change its rule card teaches (dbl: stop, stopped. drop_e: hope, hoping).
++// Built by Claude (tools/studio-tests/w7l1_list.py in the director's repo). Copy exactly; do not add or change a row.
++
++export const ENDING_PATTERNS = ['s_es', 'ed', 'ing'];
++/** Rule cards for the two spelling changes. They are never locks. */
++export const ENDING_SPELLING_RULES = ['dbl', 'drop_e'];
++
++export type EndingSound = 's' | 'z' | 'iz' | 't' | 'd' | 'id' | 'ing';
++
++export interface EndingWord {
++  base: string;
++  end: EndingSound;
++  basePattern?: string;
++  baseSound?: string;
++  rule?: 'dbl' | 'drop_e';
++}
++
++export const ENDING_WORDS: Record<string, EndingWord> = {
++  // W7-L1 Vault Gate
++  days: { base: 'day', end: 'z', basePattern: 'ay', baseSound: 'a_e' },
++  things: { base: 'thing', end: 'z', basePattern: 'ng' },
++  hands: { base: 'hand', end: 'z', basePattern: 'nd' },
++  points: { base: 'point', end: 's', basePattern: 'oi', baseSound: 'oi' },
++  plans: { base: 'plan', end: 'z', basePattern: 'a' },
++  rules: { base: 'rule', end: 'z', basePattern: 'u_e', baseSound: 'u_e_oo' },
++  steps: { base: 'step', end: 's', basePattern: 'st' },
++  stones: { base: 'stone', end: 'z', basePattern: 'o_e' },
++  locks: { base: 'lock', end: 's', basePattern: 'ck' },
++  boxes: { base: 'box', end: 'iz', basePattern: 'o' },
++  classes: { base: 'class', end: 'iz', basePattern: 'floss' },
++  wishes: { base: 'wish', end: 'iz', basePattern: 'sh' },
++  matches: { base: 'match', end: 'iz', basePattern: 'tch' },
++  branches: { base: 'branch', end: 'iz', basePattern: 'ch' },
++  torches: { base: 'torch', end: 'iz', basePattern: 'or', baseSound: 'or' },
++  flashes: { base: 'flash', end: 'iz', basePattern: 'sh' },
++  planets: { base: 'planet', end: 's', basePattern: 'flex' },
++  limits: { base: 'limit', end: 's', basePattern: 'flex' },
++  signals: { base: 'signal', end: 'z', basePattern: 'vccv' },
++  establishes: { base: 'establish', end: 'iz', basePattern: 'multi3' },
++  started: { base: 'start', end: 'id', basePattern: 'ar', baseSound: 'ar' },
++  wanted: { base: 'want', end: 'id', basePattern: 'w_rule', baseSound: 'o' },
++  landed: { base: 'land', end: 'id', basePattern: 'nd' },
++  melted: { base: 'melt', end: 'id', basePattern: 'lt' },
++  collected: { base: 'collect', end: 'id', basePattern: 'vccv' },
++  invented: { base: 'invent', end: 'id', basePattern: 'vccv' },
++  protected: { base: 'protect', end: 'id', basePattern: 'open' },
++  helped: { base: 'help', end: 't', basePattern: 'lp' },
++  jumped: { base: 'jump', end: 't', basePattern: 'mp' },
++  stopped: { base: 'stop', end: 't', basePattern: 'st', rule: 'dbl' },
++  dropped: { base: 'drop', end: 't', basePattern: 'dr', rule: 'dbl' },
++  hoped: { base: 'hope', end: 't', basePattern: 'o_e', rule: 'drop_e' },
++  marched: { base: 'march', end: 't', basePattern: 'ar', baseSound: 'ar' },
++  finished: { base: 'finish', end: 't', basePattern: 'flex' },
++  locked: { base: 'lock', end: 't', basePattern: 'ck' },
++  attacked: { base: 'attack', end: 't', basePattern: 'vccv' },
++  played: { base: 'play', end: 'd', basePattern: 'ay', baseSound: 'a_e' },
++  turned: { base: 'turn', end: 'd', basePattern: 'ur', baseSound: 'er' },
++  named: { base: 'name', end: 'd', basePattern: 'a_e', rule: 'drop_e' },
++  planned: { base: 'plan', end: 'd', basePattern: 'a', rule: 'dbl' },
++  saved: { base: 'save', end: 'd', basePattern: 'a_e', rule: 'drop_e' },
++  opened: { base: 'open', end: 'd', basePattern: 'open' },
++  making: { base: 'make', end: 'ing', basePattern: 'a_e', rule: 'drop_e' },
++  taking: { base: 'take', end: 'ing', basePattern: 'a_e', rule: 'drop_e' },
++  using: { base: 'use', end: 'ing', basePattern: 'u_e', rule: 'drop_e' },
++  writing: { base: 'write', end: 'ing', basePattern: 'kn_wr', baseSound: 'i_e', rule: 'drop_e' },
++  getting: { base: 'get', end: 'ing', basePattern: 'e', rule: 'dbl' },
++  running: { base: 'run', end: 'ing', basePattern: 'u', rule: 'dbl' },
++  stopping: { base: 'stop', end: 'ing', basePattern: 'st', rule: 'dbl' },
++  hoping: { base: 'hope', end: 'ing', basePattern: 'o_e', rule: 'drop_e' },
++  playing: { base: 'play', end: 'ing', basePattern: 'ay', baseSound: 'a_e' },
++  sleeping: { base: 'sleep', end: 'ing', basePattern: 'ee', baseSound: 'e_e' },
++  thinking: { base: 'think', end: 'ing', basePattern: 'nk' },
++  standing: { base: 'stand', end: 'ing', basePattern: 'nd' },
++  saving: { base: 'save', end: 'ing', basePattern: 'a_e', rule: 'drop_e' },
++  driving: { base: 'drive', end: 'ing', basePattern: 'i_e', rule: 'drop_e' },
++  planning: { base: 'plan', end: 'ing', basePattern: 'a', rule: 'dbl' },
++  marching: { base: 'march', end: 'ing', basePattern: 'ar', baseSound: 'ar' },
++  attacking: { base: 'attack', end: 'ing', basePattern: 'vccv' },
++  jumping: { base: 'jump', end: 'ing', basePattern: 'mp' },
++  expanding: { base: 'expand', end: 'ing', basePattern: 'vccv' },
++  finishing: { base: 'finish', end: 'ing', basePattern: 'flex' },
++  connecting: { base: 'connect', end: 'ing', basePattern: 'vccv' },
++  exploding: { base: 'explode', end: 'ing', basePattern: 'vcccv', rule: 'drop_e' },
++  jomps: { base: 'jomp', end: 's' },
++  zunds: { base: 'zund', end: 'z' },
++  plishes: { base: 'plish', end: 'iz' },
++  flotches: { base: 'flotch', end: 'iz' },
++  vumped: { base: 'vump', end: 't' },
++  jeshed: { base: 'jesh', end: 't' },
++  chibbed: { base: 'chib', end: 'd', rule: 'dbl' },
++  frinted: { base: 'frint', end: 'id' },
++  shogging: { base: 'shog', end: 'ing', rule: 'dbl' },
++  thopping: { base: 'thop', end: 'ing', rule: 'dbl' },
++  flimping: { base: 'flimp', end: 'ing' },
++  plending: { base: 'plend', end: 'ing' },
++};
++
++export function endingOf(word?: string): EndingWord | null {
++  return ENDING_WORDS[String(word || '').toLowerCase()] || null;
++}
++
++/** The sound key an ending tile plays: one sound (snd:s, snd:z, snd:t, snd:d) or a small part (syl:id, syl:iz, syl:ing). */
++export function endingSoundKey(end: EndingSound): string {
++  return end === 'id' || end === 'iz' || end === 'ing' ? `syl:${end}` : end;
++}
++
++export function isEndingPattern(pattern?: string): boolean {
++  const p = String(pattern || '');
++  return ENDING_PATTERNS.includes(p) || ENDING_SPELLING_RULES.includes(p);
++}
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index dd5efcd..1537717 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -1147,6 +1147,47 @@ export const PATTERN_RULES: Record<string, PatternRule> = {
+     ruleAudioId: 'rule.v_v.v1',
+     ruleLine: 'Two vowels side by side that are not a team? Split between them. The first vowel is long: li, on, lion. In a long word, i before a vowel can say ee: ra, di, o, radio.',
+   },
++  // S-368 (Claude, Dec 22): Vault Gate. Endings -s and -es, -ed, -ing, and the two spelling changes (cards only, no lock).
++  s_es: {
++    label: '-s and -es endings',
++    shortLabel: '-s, -es',
++    show: 'box | es',
++    word: 'boxes',
++    ruleAudioId: 'rule.s_es.v1',
++    ruleLine: 'Add -s for more than one, or for what he or she does: plan, plans. If the base ends in s, x, z, ch or sh, add -es. It adds a beat: box, boxes.',
++  },
++  ed: {
++    label: '-ed ending',
++    shortLabel: '-ed',
++    show: 'jump | ed',
++    word: 'jumped',
++    ruleAudioId: 'rule.ed.v1',
++    ruleLine: 'The ending -ed means it has happened. It has three sounds. After t or d it says /id/ and adds a beat: landed. After a quiet sound like p, k, s, ch, sh or x it says /t/: jumped. After the rest it says /d/: played.',
++  },
++  ing: {
++    label: '-ing ending',
++    shortLabel: '-ing',
++    show: 'jump | ing',
++    word: 'jumping',
++    ruleAudioId: 'rule.ing.v1',
++    ruleLine: 'The ending -ing means it is going on now. It adds a beat: jumping.',
++  },
++  dbl: {
++    label: 'Double the last letter',
++    shortLabel: 'double',
++    show: 'stopp | ed',
++    word: 'stopped',
++    ruleAudioId: 'rule.dbl.v1',
++    ruleLine: 'One beat, one short vowel, one last letter: double that letter, then add -ed or -ing. Stop, stopped, stopping. The twin letters keep the vowel short.',
++  },
++  drop_e: {
++    label: 'Drop the silent e',
++    shortLabel: 'drop e',
++    show: 'hop | ing',
++    word: 'hoping',
++    ruleAudioId: 'rule.drop_e.v1',
++    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
++  },
+   br: {
+     label: 'br blend',
+     shortLabel: 'br',
+diff --git a/src/lib/audio.ts b/src/lib/audio.ts
+index 30ae32a..6c86bf8 100644
+--- a/src/lib/audio.ts
++++ b/src/lib/audio.ts
+@@ -1,4 +1,5 @@
+ import { assetUrl, isStaticHosting } from './assetUrl';
++import { endingOf, endingSoundKey, isEndingPattern } from '../data/endingWords';
+ 
+ // S-337: a clip from a later words pack carries its own sound file as a third item.
+ type ManifestEntry = string | [number, number] | [number, number, string];
+@@ -150,7 +151,9 @@ export function isSilentETile(tiles: string[], idx: number, pattern?: string): b
+ // two vowels that split (li | on). Each part plays its own syl: clip, read as spelled, with the parts in
+ // PART_SOUNDS said the way they sound in the word: a vowel alone in the middle is soft and quick (the i in animal),
+ // and i before a vowel says ee (the di in radio).
+-export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v'];
++// S-368 (Claude, Dec 22): Vault Gate adds endings. The tiles are the base and the ending (jump | s, stopp | ed, hop | ing).
++// The base tile plays the base word (base:hope for hoping, the word's own clip); the ending tile plays its sound in that word.
++export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e'];
+ /** S-326: patterns with a split mark before every part after the first. */
+ export const MULTI_PART_PATTERNS = ['multi3', 'v_v'];
+ export function isMultiPartPattern(pattern?: string): boolean {
+@@ -181,7 +184,7 @@ export function isSyllablePattern(pattern?: string): boolean {
+ }
+ 
+ export function isSyllableSoundKey(key?: string): boolean {
+-  return /^(syl|part):/.test(String(key || ''));
++  return /^(syl|part|base):/.test(String(key || '')); // S-368: base
+ }
+ 
+ export function tileSoundKey(
+@@ -198,6 +201,9 @@ export function tileSoundKey(
+ 
+   // S-287: a syllable tile plays the whole syllable.
+   if (isSyllablePattern(pat)) {
++    // S-368: base | ending.
++    const ending = isEndingPattern(pat) ? endingOf(tiles.join('')) : null;
++    if (ending) return idx === 0 ? `base:${ending.base}` : endingSoundKey(ending.end);
+     // S-326: a part said the way it sounds in the word (an | i | mal plays syl:i_soft).
+     const said = isMultiPartPattern(pat) ? PART_SOUNDS[tiles.join('').toLowerCase()]?.[idx] : undefined;
+     if (said) return `syl:${said}`;
+@@ -1079,9 +1085,10 @@ class SoundManager {
+   // recorded, else the word clip <x>. Undefined when there is no clip (the computer voice then says the part).
+   private syllableClip(key: string): ManifestEntry | undefined {
+     const k = String(key || '').toLowerCase();
+-    const m = /^(syl|part):(.+)$/.exec(k);
++    const m = /^(syl|part|base):(.+)$/.exec(k);
+     if (!m) return undefined;
+     const map = this.wordManifest.en || {};
++    if (m[1] === 'base') return map[m[2]]; // S-368: the base word's own clip, never a syl: clip
+     return map[`syl:${m[2]}`] || (m[1] === 'part' ? map[m[2]] : undefined);
+   }
+ 
+@@ -1096,7 +1103,7 @@ class SoundManager {
+       await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken);
+       return;
+     }
+-    const text = String(key).replace(/^(syl|part):/, '');
++    const text = String(key).replace(/^(syl|part|base):/, '');
+     await this.playNeuralOrFallback(
+       `syl-${text.replace(/[^a-z0-9_-]/g, '-')}`,
+       text,
+diff --git a/src/lib/speech.ts b/src/lib/speech.ts
+index f1f2e96..ce50b83 100644
+--- a/src/lib/speech.ts
++++ b/src/lib/speech.ts
+@@ -1,6 +1,7 @@
+ import { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';
+ import { isStaticHosting } from './assetUrl';
+-import { decideTapCheck, TapCheck, AIR_EAR_PARTNERS } from './tapCheck';
++import { decideTapCheck, decideEndingCheck, TapCheck, AIR_EAR_PARTNERS } from './tapCheck';
++import { endingOf, isEndingPattern, EndingWord } from '../data/endingWords'; // S-368
+ import { NoiseFloor } from './noiseFloor';
+ 
+ const DIRECT_SPEECH_WORKER_URL = 'https://rift-runners-speech.jimmaoscott.workers.dev';
+@@ -15,7 +16,7 @@ export interface ObservedPhoneme {
+ }
+ 
+ export interface SpeechDiagnostic {
+-  kind: 'pass' | 'quiet' | 'vowel_swap' | 'digraph_swap' | 'borderline' | 'consonant' | 'unclear';
++  kind: 'pass' | 'quiet' | 'vowel_swap' | 'digraph_swap' | 'borderline' | 'consonant' | 'unclear' | 'ending'; // S-368: base heard, ending not
+   expected?: string;
+   heard?: string;
+   score?: number;
+@@ -644,7 +645,7 @@ export function inferWordPatterns(target: string, explicitPattern?: string): str
+   const explicit = normalizePatternKey(explicitPattern);
+   if (explicit) keys.add(explicit);
+   // S-287: a two-syllable word (compound, VC/CV) is checked as a whole word; no single-sound key applies.
+-  if (TWO_SYLLABLE_KEYS.includes(explicit) || MULTI_PART_KEYS.includes(explicit)) return Array.from(keys);
++  if (TWO_SYLLABLE_KEYS.includes(explicit) || MULTI_PART_KEYS.includes(explicit) || isEndingPattern(explicit)) return Array.from(keys); // S-368
+   const t = String(target || '').toLowerCase();
+   if (t.includes('sh')) keys.add('sh');
+   if (t.includes('ch')) keys.add('ch');
+@@ -989,6 +990,65 @@ const BLEND_LEAD_NEAR_SWAPS: Record<string, string[]> = {
+   b: ['p', 'd'], p: ['b'], d: ['b', 't'], t: ['d'], k: ['g'], g: ['k'], f: ['v', 'θ'], s: ['ʃ', 'z'],
+ };
+ 
++// S-368 (Claude, Dec 22): Vault Gate. A word with an ending (jumped, boxes, hoping) is scored in two pieces. The base's
++// sounds go through the base word's own rule from its earlier level, so hoped and hopped are told apart by the vowel. The
++// ending is one sound (s, z, t, d) or a beat (iz, id, ing). It counts as heard when it scores, or when the checker's first
++// guess is its twin (t and d, s and z sound alike at the end of a word). In a beat, either sound is enough, so "runnin'"
++// passes. A clear base with no ending heard is a miss of the kind 'ending', which the Forge turns into a Sound check: a
++// quiet or dropped ending is often how a student talks, and the mic alone cannot call it a reading miss.
++const ENDING_TAILS: Record<string, string[][]> = {
++  s: [['s', 'z']],
++  z: [['z', 's']],
++  t: [['t', 'd']],
++  d: [['d', 't']],
++  iz: [['ɪ', 'ə', 'ɨ', 'ɛ'], ['z', 's']],
++  id: [['ɪ', 'ə', 'ɨ', 'ɛ'], ['d', 't']],
++  ing: [['ɪ', 'i', 'ə', 'ɨ'], ['ŋ', 'n']],
++};
++const ENDING_BEAT_ONE_SOUND = 60;
++
++function scoreEndingWord(
++  res: any,
++  target: string,
++  isRune: boolean,
++  info: EndingWord,
++  endMin: number,
++  wordMin: number,
++  graceActive: boolean,
++  profile: PatternVoiceProfile | null,
++  spanishL1?: boolean
++): ReturnType<typeof scoreAzureWord> | null {
++  const w = res.word;
++  const raw: Array<{ p: string; score: number; best?: Array<{ p: string; score: number }> }> = w.phonemes || [];
++  const tail = ENDING_TAILS[info.end];
++  const cut = raw.length - tail.length;
++  if (cut < 2 || !tail.every((oks, i) => oks.includes(raw[cut + i].p))) return null; // the checker split the word another way
++  const acc = Math.round(w.accuracy || 0);
++  const end = raw.slice(cut);
++  const avg = end.reduce((a, q) => a + (q.score || 0), 0) / end.length;
++  const twin = tail.length === 1 && Boolean(end[0].best?.[0] && tail[0].includes(end[0].best[0].p));
++  const endHeard = avg >= endMin || twin || (tail.length === 2 && end.some((q) => (q.score || 0) >= ENDING_BEAT_ONE_SOUND));
++  // "hopping" heard for hoping is "hop" for hope: the base check already knows that slip.
++  const suffix = target.toLowerCase().endsWith('ing') ? 'ing' : 'ed';
++  const short = info.rule === 'drop_e' ? info.base.slice(0, -1) : '';
++  const heard = short
++    ? normTokens(res.heard || '').map((t) => (t === short + short.slice(-1) + suffix ? short : t)).join(' ')
++    : '';
++  const base = scoreAzureWord(
++    { ...res, heard, word: { ...w, phonemes: raw.slice(0, cut) } },
++    info.base,
++    isRune,
++    { pattern: info.basePattern, vowelSound: info.baseSound, spanishL1, ...(graceActive ? { grace: true } : {}), ...(profile ? { profile } : {}) }
++  );
++  const note = `base ${info.base} [${base.note}], ending ${info.end} ${end.map((q) => Math.round(q.score || 0)).join('/')}${endHeard ? '' : ' (ending not heard)'}, word ${acc}`;
++  if (base.outcome !== 'match') return { ...base, note };
++  if (!endHeard) {
++    return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'ending', expected: target, heard: info.base, score: Math.round(avg) } };
++  }
++  if (acc < wordMin) return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'unclear', score: acc } };
++  return { ...base, note };
++}
++
+ export function scoreAzureWord(
+   res: any,
+   target: string,
+@@ -1085,6 +1145,12 @@ export function scoreAzureWord(
+     ? Math.max(32, s.wordMin - 8)
+     : s.wordMin;
+ 
++  // S-368: a word with an ending: its base by the base's own rule, then the ending.
++  if (isEndingPattern(explicitKey)) {
++    const info = endingOf(target);
++    const scored = info ? scoreEndingWord(res, target, isRune, info, consAvgMin, wordMin, graceActive, activeProfile, opts?.spanishL1) : null;
++    return scored || scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile));
++  }
+   // S-326: long words and two vowels that split are checked part by part.
+   if (MULTI_PART_KEYS.includes(explicitKey)) {
+     const splitVowel = explicitKey === 'v_v' && !ONE_BEAT_OK_WORDS.includes(String(target || '').toLowerCase());
+@@ -2862,16 +2928,26 @@ class SpeechVerifier {
+             scoreAzureWord(json, word.w, word.kind === 'rune', { pattern: word.pattern, spanishL1: false, vowelSound: word.vowelSound }).outcome !==
+               'match';
+           // S-128: tap check (Spanish voice fit on, Forge only).
++          // S-368: a clear base with no ending heard is a Sound check for everyone, not only with the Spanish voice fit.
++          const ending = isEndingPattern(word.pattern) ? endingOf(word.w) : null;
++          const endingR = ending && ['er', 'ir', 'ur', 'w_rule'].includes(String(ending.basePattern)) ? ending : null;
++          const endingMissed = scored.outcome === 'miss' && scored.diagnostic.kind === 'ending' && Boolean(ending);
++          const endingConfirmed = endingMissed && chromeMatched && word.kind !== 'rune';
++          const endingCheck =
++            endingMissed && ending && !endingConfirmed && Array.isArray(options?.taughtPatterns)
++              ? decideEndingCheck(word.w, ending.base, chromeHeard)
++              : null;
+           const tapCheck =
+-            Array.isArray(options?.taughtPatterns) && getSpanishL1Mode()
++            endingCheck ||
++            (Array.isArray(options?.taughtPatterns) && getSpanishL1Mode()
+               ? decideTapCheck({
+                   target: word.w,
+                   isRune: word.kind === 'rune',
+-                  pattern: word.pattern,
++                  pattern: endingR ? endingR.basePattern : word.pattern, // S-368: turned is checked like turn
+                   // S-246: the word's own ar or or choice, for er, ir and ur words.
+                   // S-253: a w-rule word's partner is its first choice (the plain vowel: want, pant).
+                   // S-266: an air, are, ear or eer word's partner is the word that shows the other sound (AIR_EAR_PARTNERS).
+-                  partner: AIR_EAR_PARTNERS[word.w] || (word.pattern === 'w_rule' ? word.options?.[0] : word.options?.find((o) => /ar|or/.test(o))),
++                  partner: endingR?.base || AIR_EAR_PARTNERS[word.w] || (word.pattern === 'w_rule' ? word.options?.[0] : word.options?.find((o) => /ar|or/.test(o))),
+                   taughtPatterns: options?.taughtPatterns,
+                   spanishL1: true,
+                   fitScore: scored,
+@@ -2880,7 +2956,7 @@ class SpeechVerifier {
+                       ? scoreAzureWord(json, word.w, word.kind === 'rune', { pattern: word.pattern, spanishL1: false, vowelSound: word.vowelSound })
+                       : null,
+                 })
+-              : null;
++              : null);
+           if (scored.outcome === 'match' && tapCheck) {
+             this.azureFailures = 0;
+             finish({
+@@ -2942,7 +3018,7 @@ class SpeechVerifier {
+           } else if (
+             chromeMatched &&
+             word.kind !== 'rune' &&
+-            (scored.alignmentDrop || scored.nasalSchwa)
++            (scored.alignmentDrop || scored.nasalSchwa || endingConfirmed)
+           ) {
+             this.azureFailures = 0;
+             finish({
+diff --git a/src/lib/tapCheck.ts b/src/lib/tapCheck.ts
+index af1da57..ce43941 100644
+--- a/src/lib/tapCheck.ts
++++ b/src/lib/tapCheck.ts
+@@ -10,9 +10,11 @@
+ //      or short i for short e (or e for i). Never before m or n (pin and pen sound alike).
+ //   3. S-246: er, ir and ur words: Azure heard a clear vowel (the way Spanish says e, i or u before a tapped r).
+ //      The student taps the word or its ar or or choice. It is never a plain miss.
++//   4. S-368, for every student (Spanish voice fit on or off): a word with an ending (jumped) whose base was clear but
++//      whose ending was not heard. The student taps the word or its base (jump).
+ // Outside these cases the fit works as before.
+ 
+-export type TapCheckReason = 'sh_ch' | 'th' | 'short_a_o' | 'short_i_e' | 'r_vowel';
++export type TapCheckReason = 'sh_ch' | 'th' | 'short_a_o' | 'short_i_e' | 'r_vowel' | 'ending';
+ 
+ export interface TapCheck {
+   target: string;
+@@ -181,6 +183,20 @@ export function decideTapCheck(input: TapCheckInput): TapCheck | null {
+   return null;
+ }
+ 
++// S-368 (Claude, Dec 22): the base was heard and the ending was not. When the browser clearly wrote the same base with a
++// different ending (jumping for jumped), that is a reading miss, so there is no Sound check.
++export function decideEndingCheck(target: string, base: string, heard: string[]): TapCheck | null {
++  const t = String(target || '').toLowerCase();
++  const b = String(base || '').toLowerCase();
++  if (!t || !b || t === b) return null;
++  const stems = [b, b + b.slice(-1), b.endsWith('e') ? b.slice(0, -1) : b];
++  const forms = new Set(stems.flatMap((s) => ['s', 'es', 'd', 'ed', 'ing'].map((e) => s + e)));
++  forms.delete(t);
++  const words = heard.join(' ').toLowerCase().split(/[^a-z]+/).filter(Boolean);
++  if (words.some((x) => forms.has(x))) return null;
++  return { target, partner: base, reason: 'ending', expected: t, heard: b };
++}
++
+ // Partner words Claude checked for this use (Dec 7, levels W1-L1 to W3-L6): each has a Leda clip,
+ // is classroom safe, does not sound like its word, and is never a pin and pen pair.
+ // Only Claude adds to this list, when a new level's words are checked.
+@@ -268,6 +284,7 @@ export function tapCheckChoices(
+   wordOptions: [string, string],
+   hasClip: (word: string) => boolean
+ ): string[] {
+-  if (PARTNER_SET.has(tc.partner) && hasClip(tc.partner)) return [tc.target, tc.partner];
++  // S-368: the base of an ending word is always one of Claude's checked words.
++  if ((tc.reason === 'ending' || PARTNER_SET.has(tc.partner)) && hasClip(tc.partner)) return [tc.target, tc.partner];
+   return [tc.target, wordOptions[0], wordOptions[1]];
+ }

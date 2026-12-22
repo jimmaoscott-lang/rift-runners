@@ -20,3 +20,7 @@ Used for `docs/BRIEF-W7-L1.md`. Runs on a scratch copy of the Studio (cfc7afe), 
 - Plans in `smart/`: **`A_traced.json`** (the sketch plan A on legal ground), `B_traced.json` (careless), `N_nochrono_traced.json` (robot seed 101 with `EXCLUDE=chrono`).
 - `results/traced/`: plans (`A_*`, `B_*`, `N_x`; `_fresh` = seeds 2101 to 2808), `c1/` (robot sweep), `r3/` (Hard 0.36; `none_*` and `chrono_*` are seeds 101,202 and 303,404), `gh/` (13 walls and `gh_full.txt`), `tp*.out`. `tp.out` was run with Expert at 0.34; `tp_expert_032.out` is Expert at the final health.
 - `results/traced/tries/`: the road to the fix. `gh_search/` (walls against the unlimited Chrono), `c1_decay20_nolimit/`, `slow55/` (limit 2 with the plan's slow: sweep, rule 3, tries in `r3x/`, Test Plans at Normal 0.26 to 0.34 in `tpn/`), `tools/` (`multi.mts`, one plan at several health numbers; `oldw.mts`, World 6 walls with shooters first). `sketch_health/`: the first sweep, before any change.
+
+## Stage 2 (Dec 22, 2026, Opus): the built level
+- `tp_built.mts DIFF HEALTH`: Test Plans on the built level (scratch copy with S-368 to S-375), one difficulty at a time.
+- `mkpool.py` now holds the middle school words (DESIGN section 33).

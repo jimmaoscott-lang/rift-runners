@@ -1,0 +1,63 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit S-368. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1146; inside: export const PATTERN_RULES: Record<string, PatternRule> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    word: 'lion',
+    ruleAudioId: 'rule.v_v.v1',
+    ruleLine: 'Two vowels side by side that are not a team? Split between them. The first vowel is long: li, on, lion. In a long word, i before a vowel can say ee: ra, di, o, radio.',
+  },
+  br: {
+    label: 'br blend',
+----- REPLACE it with this exact text -----
+    word: 'lion',
+    ruleAudioId: 'rule.v_v.v1',
+    ruleLine: 'Two vowels side by side that are not a team? Split between them. The first vowel is long: li, on, lion. In a long word, i before a vowel can say ee: ra, di, o, radio.',
+  },
+  // S-368 (Claude, Dec 22): Vault Gate. Endings -s and -es, -ed, -ing, and the two spelling changes (cards only, no lock).
+  s_es: {
+    label: '-s and -es endings',
+    shortLabel: '-s, -es',
+    show: 'box | es',
+    word: 'boxes',
+    ruleAudioId: 'rule.s_es.v1',
+    ruleLine: 'Add -s for more than one, or for what he or she does: plan, plans. If the base ends in s, x, z, ch or sh, add -es. It adds a beat: box, boxes.',
+  },
+  ed: {
+    label: '-ed ending',
+    shortLabel: '-ed',
+    show: 'jump | ed',
+    word: 'jumped',
+    ruleAudioId: 'rule.ed.v1',
+    ruleLine: 'The ending -ed means it has happened. It has three sounds. After t or d it says /id/ and adds a beat: landed. After a quiet sound like p, k, s, ch, sh or x it says /t/: jumped. After the rest it says /d/: played.',
+  },
+  ing: {
+    label: '-ing ending',
+    shortLabel: '-ing',
+    show: 'jump | ing',
+    word: 'jumping',
+    ruleAudioId: 'rule.ing.v1',
+    ruleLine: 'The ending -ing means it is going on now. It adds a beat: jumping.',
+  },
+  dbl: {
+    label: 'Double the last letter',
+    shortLabel: 'double',
+    show: 'stopp | ed',
+    word: 'stopped',
+    ruleAudioId: 'rule.dbl.v1',
+    ruleLine: 'One beat, one short vowel, one last letter: double that letter, then add -ed or -ing. Stop, stopped, stopping. The twin letters keep the vowel short.',
+  },
+  drop_e: {
+    label: 'Drop the silent e',
+    shortLabel: 'drop e',
+    show: 'hop | ing',
+    word: 'hoping',
+    ruleAudioId: 'rule.drop_e.v1',
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+  },
+  br: {
+    label: 'br blend',
+----- END EDIT -----

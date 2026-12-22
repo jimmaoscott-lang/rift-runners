@@ -1,0 +1,166 @@
+EDITS FOR src/balance/testPlans.ts  (6 edits)
+Written and tested by Claude on Studio commit S-373. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 83; inside: const SPEC: Record<DefenderType, 'a' | 'b'> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  radar: 'a',
+  missile: 'a',
+  orbital: 'b',
+  shocktrap: 'a',
+};
+
+----- REPLACE it with this exact text -----
+  radar: 'a',
+  missile: 'a',
+  orbital: 'b',
+  chrono: 'b',
+  shocktrap: 'a',
+};
+
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 153; inside: const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-362: the Gunship is a flier with a metal coat (the orders say a blast or a beam); the boss card names the beam only.
+  gunship: ['missile', 'rocket', 'orbital'],
+  overlord: [],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- REPLACE it with this exact text -----
+  // S-362: the Gunship is a flier with a metal coat (the orders say a blast or a beam); the boss card names the beam only.
+  gunship: ['missile', 'rocket', 'orbital'],
+  overlord: [],
+  // S-373: the Guardian's card says light, flames or a zap; the Swarm's says slow them down, then blast them.
+  vaultguardian: ['prism', 'laser', 'tesla', 'flame'],
+  tombswarm: ['chrono', 'rocket', 'mortar'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 543; inside: export function plansFor() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    w.groups.some((g) => Boolean(getCr(g.type)?.flying))
+  );
+
+  return [
+    {
+      num: 1,
+      name: 'Kill box',
+      wants: has('golem') && aoe.length ? [{ type: 'golem', at: 'choke' }, ...cyc(aoe, 13, 'choke')] : null,
+      wantSpec: 'W W W -',
+      noUp: false,
+    },
+----- REPLACE it with this exact text -----
+    w.groups.some((g) => Boolean(getCr(g.type)?.flying))
+  );
+
+  // S-373: on a level with the Chrono Tower, the plans that only list damage towers also buy what the cards ask for: a
+  // Chrono second, and a Sentinel Lens fourth when a hidden creature comes. Same number of towers. Older levels: no change.
+  const hidden = getLevelWaves(L, difficulty).some((w) => w.groups.some((g) => Boolean(getCr(g.type)?.camo)));
+  const helped = (wants: PlanWant[]): PlanWant[] => {
+    if (!has('chrono') || wants.length < 5) return wants;
+    const out = [...wants];
+    out.splice(1, 0, { type: 'chrono', at: wants[0].at });
+    if (hidden && has('lens')) out.splice(3, 0, { type: 'lens', at: wants[0].at });
+    return out.slice(0, wants.length);
+  };
+
+  return [
+    {
+      num: 1,
+      name: 'Kill box',
+      wants: has('golem') && aoe.length ? helped([{ type: 'golem', at: 'choke' }, ...cyc(aoe, 13, 'choke')]) : null,
+      wantSpec: 'W W W -',
+      noUp: false,
+    },
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 555; inside: export function plansFor() =====
+----- FIND this exact text (it appears once; keep every space) -----
+      num: 2,
+      name: 'Golem trap',
+      wants: has('golem', 'gravity', 'spike')
+        ? [...cyc(['golem', 'golem', 'gravity', 'spike', 'spike'], 5, 'choke'), ...cyc(dmg, 9, 'choke')]
+        : null,
+      wantSpec: 'W W W C',
+      noUp: false,
+----- REPLACE it with this exact text -----
+      num: 2,
+      name: 'Golem trap',
+      wants: has('golem', 'gravity', 'spike')
+        ? helped([...cyc(['golem', 'golem', 'gravity', 'spike', 'spike'], 5, 'choke'), ...cyc(dmg, 9, 'choke')])
+        : null,
+      wantSpec: 'W W W C',
+      noUp: false,
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 563; inside: export function plansFor() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    {
+      num: 3,
+      name: 'Frost ambush',
+      wants: has('frost') ? [{ type: 'frost', at: 'rift' }, ...cyc(dmg, 13, 'rift')] : null,
+      wantSpec: 'W W W C',
+      noUp: false,
+    },
+    {
+      num: 4,
+      name: 'Gravity cluster',
+      wants: has('gravity') ? [{ type: 'gravity', at: 'mid' }, ...cyc(dmg, 13, 'mid')] : null,
+      wantSpec: 'W W C -',
+      noUp: false,
+    },
+----- REPLACE it with this exact text -----
+    {
+      num: 3,
+      name: 'Frost ambush',
+      wants: has('frost') ? helped([{ type: 'frost', at: 'rift' }, ...cyc(dmg, 13, 'rift')]) : null,
+      wantSpec: 'W W W C',
+      noUp: false,
+    },
+    {
+      num: 4,
+      name: 'Gravity cluster',
+      wants: has('gravity') ? helped([{ type: 'gravity', at: 'mid' }, ...cyc(dmg, 13, 'mid')]) : null,
+      wantSpec: 'W W C -',
+      noUp: false,
+    },
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 589; inside: export function plansFor() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    {
+      num: 6,
+      name: 'Two lines',
+      wants: [...cyc(dmg, 7, 'rift'), ...cyc(dmg, 7, 'anchor')],
+      wantSpec: '- - B B',
+      noUp: false,
+    },
+    {
+      num: 7,
+      name: 'Last stand',
+      wants: cyc(dmg, 14, 'anchor'),
+      wantSpec: '- - - L',
+      noUp: false,
+    },
+----- REPLACE it with this exact text -----
+    {
+      num: 6,
+      name: 'Two lines',
+      wants: helped([...cyc(dmg, 7, 'rift'), ...cyc(dmg, 7, 'anchor')]),
+      wantSpec: '- - B B',
+      noUp: false,
+    },
+    {
+      num: 7,
+      name: 'Last stand',
+      wants: helped(cyc(dmg, 14, 'anchor')),
+      wantSpec: '- - - L',
+      noUp: false,
+    },
+----- END EDIT -----

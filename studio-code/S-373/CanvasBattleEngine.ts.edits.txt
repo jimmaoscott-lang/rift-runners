@@ -1,0 +1,631 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (27 edits)
+Written and tested by Claude on Studio commit S-373. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 27 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 27 (near line 27) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  zapCannotHurt,
+  fireCannotHurt,
+  arrowCannotHurt,
+  CHARGE_RULES,
+  MAGMA_RULES,
+  WaveDef,
+----- REPLACE it with this exact text -----
+  zapCannotHurt,
+  fireCannotHurt,
+  arrowCannotHurt,
+  railCannotHurt,
+  CHARGE_RULES,
+  MAGMA_RULES,
+  WaveDef,
+----- END EDIT -----
+
+===== EDIT 2 of 27 (near line 287; inside: interface CreatureRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  stasisLocked?: boolean;
+  /** S-275 look-only flag: true when current freezeTimer comes from a Shock Trap (electric sparks vs Glacier ice block). */
+  shockStunned?: boolean;
+  /** S-255 look-only timer: brief volcanic-glass shield shimmer when an Obsidian Knight's shield halves a hit (skipped in calm motion). */
+  shieldShimmerTimer?: number;
+  /** S-367 look only: when the Overlord's shell ring last brightened (this.clock, real seconds at any battle speed). */
+----- REPLACE it with this exact text -----
+  stasisLocked?: boolean;
+  /** S-275 look-only flag: true when current freezeTimer comes from a Shock Trap (electric sparks vs Glacier ice block). */
+  shockStunned?: boolean;
+  /** S-373 Time Lock: this freeze is a stop in time (drawn as a still, pale figure, no ice). */
+  timeLocked?: boolean;
+  /** S-373: seconds left of the Chrono Tower's pale tint. */
+  chronoTimer?: number;
+  /** S-255 look-only timer: brief volcanic-glass shield shimmer when an Obsidian Knight's shield halves a hit (skipped in calm motion). */
+  shieldShimmerTimer?: number;
+  /** S-367 look only: when the Overlord's shell ring last brightened (this.clock, real seconds at any battle speed). */
+----- END EDIT -----
+
+===== EDIT 3 of 27 (near line 807; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        return { x: r[0] * MAP_W, y: r[1] * MAP_H };
+      }),
+    ];
+    this.riftOpened = this.paths.map((_p, k) => k === 0);
+    this.riftOpenLineAt = 0;
+    this.campPos = { x: level.campUv[0] * MAP_W, y: level.campUv[1] * MAP_H };
+    this.wardenPos = { x: level.wardenUv[0] * MAP_W, y: level.wardenUv[1] * MAP_H };
+----- REPLACE it with this exact text -----
+        return { x: r[0] * MAP_W, y: r[1] * MAP_H };
+      }),
+    ];
+    // S-373: a road that starts at the first rift (Vault Gate) is open from the start: no second swirl, burst or warning.
+    this.riftOpened = this.paths.map((_p, k) => k === 0 || this.sharesFirstRift(k));
+    this.riftOpenLineAt = 0;
+    this.campPos = { x: level.campUv[0] * MAP_W, y: level.campUv[1] * MAP_H };
+    this.wardenPos = { x: level.wardenUv[0] * MAP_W, y: level.wardenUv[1] * MAP_H };
+----- END EDIT -----
+
+===== EDIT 4 of 27 (near line 2364; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    return best;
+  }
+
+  // S-161: a rift opening for the first time. S-161 look: AI Studio may restyle.
+  private flashRift(k: number) {
+    const rp = this.riftsPos[k];
+----- REPLACE it with this exact text -----
+    return best;
+  }
+
+  // S-373: road k comes out of the first rift (one gate, two roads).
+  private sharesFirstRift(k: number): boolean {
+    const rp = this.riftsPos[k];
+    return Boolean(rp) && Math.hypot(rp.x - this.riftPos.x, rp.y - this.riftPos.y) < 40;
+  }
+
+  // S-161: a rift opening for the first time. S-161 look: AI Studio may restyle.
+  private flashRift(k: number) {
+    const rp = this.riftsPos[k];
+----- END EDIT -----
+
+===== EDIT 5 of 27 (near line 2490; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // S-236: fire does nothing to a fireproof creature: no damage, no burn (fireCannotHurt).
+    // S-255: and arrows do nothing to a knight (a Harpoon is not an arrow).
+    const hitBy: string = opts?.sourceDef?.type ?? opts?.source ?? '';
+    if ((dType === 'fire' && fireCannotHurt(cfg)) || (dType === 'arrow' && hitBy !== 'harpoon' && arrowCannotHurt(cfg))) {
+      // S-236 look: AI Studio may restyle (a small gray "no harm" puff and the words NO HARM, at most every 1.6 s)
+      if (cr.resistTextCd <= 0) {
+        cr.resistTextCd = 1.6;
+----- REPLACE it with this exact text -----
+    // S-236: fire does nothing to a fireproof creature: no damage, no burn (fireCannotHurt).
+    // S-255: and arrows do nothing to a knight (a Harpoon is not an arrow).
+    const hitBy: string = opts?.sourceDef?.type ?? opts?.source ?? '';
+    // S-373: and a Rail slug does nothing to stone.
+    if (
+      (dType === 'fire' && fireCannotHurt(cfg)) ||
+      (dType === 'arrow' && hitBy !== 'harpoon' && arrowCannotHurt(cfg)) ||
+      (dType === 'rail' && railCannotHurt(cfg))
+    ) {
+      // S-236 look: AI Studio may restyle (a small gray "no harm" puff and the words NO HARM, at most every 1.6 s)
+      if (cr.resistTextCd <= 0) {
+        cr.resistTextCd = 1.6;
+----- END EDIT -----
+
+===== EDIT 6 of 27 (near line 2536; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      typeResist = cfg.laserResist || 0;
+      resistLabel = 'LASER RESIST';
+      if (laserCannotHurt(cfg)) return;
+    }
+    // S-198: zap does nothing to a Jelly Drifter (a Tesla never aims or chains to it anyway).
+    if (dType === 'electric' && zapCannotHurt(cfg)) {
+----- REPLACE it with this exact text -----
+      typeResist = cfg.laserResist || 0;
+      resistLabel = 'LASER RESIST';
+      if (laserCannotHurt(cfg)) return;
+    } else if (dType === 'physical' || dType === 'rail') {
+      // S-373: stone shrugs off part of a plain hit (physResist), as in the Balance Lab.
+      typeResist = cfg.physResist || 0;
+      resistLabel = 'TOUGH STONE';
+    }
+    // S-198: zap does nothing to a Jelly Drifter (a Tesla never aims or chains to it anyway).
+    if (dType === 'electric' && zapCannotHurt(cfg)) {
+----- END EDIT -----
+
+===== EDIT 7 of 27 (near line 2582; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      if (cr.dotAccum >= 6) {
+        const shown = Math.round(cr.dotAccum);
+        cr.dotAccum = 0;
+        cr.hitFlash = Math.max(cr.hitFlash, 0.08);
+        const dmgColor = heavilyResisted
+          ? '#94a3b8'
+          : dType === 'frost'
+----- REPLACE it with this exact text -----
+      if (cr.dotAccum >= 6) {
+        const shown = Math.round(cr.dotAccum);
+        cr.dotAccum = 0;
+        // S-373: no blink from the Chrono ring (Decay Field would blink about five times a second).
+        if (hitBy !== 'chrono') cr.hitFlash = Math.max(cr.hitFlash, 0.08);
+        const dmgColor = heavilyResisted
+          ? '#94a3b8'
+          : dType === 'frost'
+----- END EDIT -----
+
+===== EDIT 8 of 27 (near line 3176; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private stepSimulation(dt: number) {
+    if (this.rallyTimer > 0) this.rallyTimer = Math.max(0, this.rallyTimer - dt);
+    if (this.freezeTimer > 0) this.freezeTimer = Math.max(0, this.freezeTimer - dt);
+    if (this.wardenCastTimer > 0) this.wardenCastTimer = Math.max(0, this.wardenCastTimer - dt);
+
+    if (this.phase === 'between' && this.autoWaveTimer > 0 && this.freezeTimer <= 0) {
+----- REPLACE it with this exact text -----
+  private stepSimulation(dt: number) {
+    if (this.rallyTimer > 0) this.rallyTimer = Math.max(0, this.rallyTimer - dt);
+    if (this.freezeTimer > 0) this.freezeTimer = Math.max(0, this.freezeTimer - dt);
+    for (const cr of this.creatures) if (cr.chronoTimer) cr.chronoTimer = Math.max(0, cr.chronoTimer - dt);
+    if (this.wardenCastTimer > 0) this.wardenCastTimer = Math.max(0, this.wardenCastTimer - dt);
+
+    if (this.phase === 'between' && this.autoWaveTimer > 0 && this.freezeTimer <= 0) {
+----- END EDIT -----
+
+===== EDIT 9 of 27 (near line 3516; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+      if (cr.freezeTimer > 0) {
+        cr.freezeTimer = Math.max(0, cr.freezeTimer - dt);
+        if (cr.freezeTimer <= 0) cr.shockStunned = false;
+        continue;
+      }
+
+----- REPLACE it with this exact text -----
+
+      if (cr.freezeTimer > 0) {
+        cr.freezeTimer = Math.max(0, cr.freezeTimer - dt);
+        if (cr.freezeTimer <= 0) {
+          cr.shockStunned = false;
+          cr.timeLocked = false;
+        }
+        continue;
+      }
+
+----- END EDIT -----
+
+===== EDIT 10 of 27 (near line 6397; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            life: 0.55,
+          });
+        }
+      } else if (def.type === 'frost') {
+        const rangePx = (st.range || 3.8) * this.RANGE_UNIT_PX;
+        let slowedAny = false;
+----- REPLACE it with this exact text -----
+            life: 0.55,
+          });
+        }
+      } else if (def.type === 'chrono') {
+        // S-373 Chrono Tower: slows every creature in the ring, ground and air, and wears it down a little. Time Lock stops
+        // them for freezeTime once every freezeEvery seconds (a boss for less time). The Balance Lab fights the same way
+        // (sim.ts, behavior 'frost').
+        const rangePx = (st.range || 9) * this.RANGE_UNIT_PX;
+        const inRing = this.creatures.filter(
+          (cr) => cr.alive && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+        );
+        for (const cr of inRing) {
+          const crCfg = CREATURES[cr.type];
+          if (!crCfg.frostproof) {
+            const resist = crCfg.slowResist || 0;
+            const mult = 1 - (st.slow || 0.5) * (1 - resist);
+            if (mult < cr.slowMult) cr.slowMult = mult;
+            cr.slowTimer = Math.max(cr.slowTimer, 0.45 * (1 - resist * 0.5));
+            cr.chronoTimer = 0.45;
+            if (mult < 1) this.recordSupportEffect(cr, def.type, def);
+          }
+          if (st.dps) {
+            this.damageCreature(cr, st.dps * rateBoost * dt, {
+              damageType: 'physical',
+              isDot: true,
+              source: def.type,
+              sourceDef: def,
+            });
+          }
+        }
+        if (st.freezeEvery) {
+          def.freezeCd -= dt * rateBoost;
+          if (def.freezeCd <= 0) {
+            const victims = inRing.filter((c) => c.alive && !CREATURES[c.type].frostproof);
+            if (victims.length > 0) {
+              def.freezeCd = st.freezeEvery;
+              for (const v of victims) {
+                const vCfg = CREATURES[v.type];
+                const slowRes = vCfg.slowResist || 0;
+                if (slowRes >= 0.75 || v.freezeImmuneTimer > 0) continue;
+                const dur = (st.freezeTime || 1.6) * (1 - slowRes * 0.65) * (vCfg.isBoss ? 0.45 : 1);
+                if (dur >= 0.25) {
+                  v.freezeTimer = Math.max(v.freezeTimer, dur);
+                  v.freezeImmuneTimer = dur + 3.5;
+                  v.stasisLocked = false;
+                  v.shockStunned = false;
+                  v.timeLocked = true;
+                  this.recordSupportEffect(v, def.type, def);
+                }
+              }
+            }
+          }
+        }
+      } else if (def.type === 'frost') {
+        const rangePx = (st.range || 3.8) * this.RANGE_UNIT_PX;
+        let slowedAny = false;
+----- END EDIT -----
+
+===== EDIT 11 of 27 (near line 6471; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  v.freezeImmuneTimer = dur + 3.5;
+                  v.stasisLocked = false;
+                  v.shockStunned = false;
+                  this.recordSupportEffect(v, def.type, def);
+                }
+              }
+----- REPLACE it with this exact text -----
+                  v.freezeImmuneTimer = dur + 3.5;
+                  v.stasisLocked = false;
+                  v.shockStunned = false;
+                  v.timeLocked = false;
+                  this.recordSupportEffect(v, def.type, def);
+                }
+              }
+----- END EDIT -----
+
+===== EDIT 12 of 27 (near line 8052; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    this.drawRiftPortal(ctx);
+    // S-161: a second rift shows once it has opened. S-161 look: AI Studio may restyle.
+    for (let k = 1; k < this.riftsPos.length; k++) {
+      if (this.riftOpened[k]) this.drawRiftPortal(ctx, this.riftsPos[k]);
+    }
+
+    // 4. Warm golden Anchor Sanctuary rune pad
+----- REPLACE it with this exact text -----
+    this.drawRiftPortal(ctx);
+    // S-161: a second rift shows once it has opened. S-161 look: AI Studio may restyle.
+    for (let k = 1; k < this.riftsPos.length; k++) {
+      if (this.riftOpened[k] && !this.sharesFirstRift(k)) this.drawRiftPortal(ctx, this.riftsPos[k]);
+    }
+
+    // 4. Warm golden Anchor Sanctuary rune pad
+----- END EDIT -----
+
+===== EDIT 13 of 27 (near line 8380; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      if (ghostSprite) {
+        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog' || this.buildSel === 'shocktrap';
+        const targetH =
+          this.buildSel === 'archer' || this.buildSel === 'lens' || this.buildSel === 'radar' || this.buildSel === 'orbital'
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+            ? 104
+----- REPLACE it with this exact text -----
+      if (ghostSprite) {
+        const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog' || this.buildSel === 'shocktrap';
+        const targetH =
+          this.buildSel === 'archer' || this.buildSel === 'lens' || this.buildSel === 'radar' || this.buildSel === 'orbital' || this.buildSel === 'chrono'
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+            ? 104
+----- END EDIT -----
+
+===== EDIT 14 of 27 (near line 9221; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ctx.restore();
+    }
+
+    // S-244 look: Frost Totem ground rings (L2 subtle, L3 frost ring, Glacier ice rim, Blizzard swirling snow & wind; kept faint so they never overpower the map)
+    if (def.type === 'frost' && (def.level >= 2 || def.spec)) {
+      const frostR = (this.getDefenderStats(def).range || 3.8) * this.RANGE_UNIT_PX;
+----- REPLACE it with this exact text -----
+      ctx.restore();
+    }
+
+    // S-373 look: the Chrono Tower's ring: a faint clock face on the ground with one slow hand (12 seconds a turn). Calm
+    // motion: a plain ring. No flashing. AI Studio may restyle.
+    if (def.type === 'chrono') {
+      const chronoR = (this.getDefenderStats(def).range || 9) * this.RANGE_UNIT_PX;
+      const decay = def.spec === 'b';
+      const ink = (a: number) => (decay ? `rgba(251, 146, 60, ${a})` : `rgba(253, 230, 138, ${a})`);
+      ctx.save();
+      const face = ctx.createRadialGradient(0, 0, chronoR * 0.3, 0, 0, chronoR);
+      face.addColorStop(0, ink(0));
+      face.addColorStop(1, ink(0.09));
+      ctx.fillStyle = face;
+      ctx.beginPath();
+      ctx.arc(0, 0, chronoR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = ink(0.38);
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+      if (!this.isCalmMotion()) {
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = ink(0.32);
+        for (let h = 0; h < 12; h++) {
+          const a = (h * Math.PI) / 6;
+          ctx.lineWidth = h % 3 === 0 ? 4 : 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * chronoR * (h % 3 === 0 ? 0.9 : 0.94), Math.sin(a) * chronoR * (h % 3 === 0 ? 0.9 : 0.94));
+          ctx.lineTo(Math.cos(a) * chronoR * 0.98, Math.sin(a) * chronoR * 0.98);
+          ctx.stroke();
+        }
+        const hand = (this.clock * Math.PI * 2) / 12 - Math.PI / 2;
+        ctx.strokeStyle = ink(0.4);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(hand) * 34, Math.sin(hand) * 34);
+        ctx.lineTo(Math.cos(hand) * chronoR * 0.88, Math.sin(hand) * chronoR * 0.88);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // S-244 look: Frost Totem ground rings (L2 subtle, L3 frost ring, Glacier ice rim, Blizzard swirling snow & wind; kept faint so they never overpower the map)
+    if (def.type === 'frost' && (def.level >= 2 || def.spec)) {
+      const frostR = (this.getDefenderStats(def).range || 3.8) * this.RANGE_UNIT_PX;
+----- END EDIT -----
+
+===== EDIT 15 of 27 (near line 9451; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        : 0;
+
+    const targetH =
+      def.type === 'archer' || def.type === 'lens' || def.type === 'radar' || def.type === 'orbital'
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+        ? 104
+----- REPLACE it with this exact text -----
+        : 0;
+
+    const targetH =
+      def.type === 'archer' || def.type === 'lens' || def.type === 'radar' || def.type === 'orbital' || def.type === 'chrono'
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+        ? 104
+----- END EDIT -----
+
+===== EDIT 16 of 27 (near line 10315; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 34
+        : cr.type === 'airship'
+        ? 42
+        : cr.type === 'gunship'
+        ? 34
+        : cr.type === 'gundrone'
+        ? 20
+        : cr.type === 'cloudray'
+----- REPLACE it with this exact text -----
+        ? 34
+        : cr.type === 'airship'
+        ? 42
+        : cr.type === 'gunship' || cr.type === 'vaultguardian'
+        ? 34
+        : cr.type === 'tombswarm'
+        ? 15
+        : cr.type === 'gundrone'
+        ? 20
+        : cr.type === 'cloudray'
+----- END EDIT -----
+
+===== EDIT 17 of 27 (near line 10393; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 'rgba(28, 12, 8, 0.62)'
+        : cr.type === 'fireelemental'
+        ? 'rgba(154, 52, 18, 0.42)'
+        : cr.type === 'obsidianknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord'
+        ? 'rgba(15, 10, 24, 0.56)'
+        : cr.type === 'emberhound'
+        ? 'rgba(28, 14, 10, 0.42)'
+----- REPLACE it with this exact text -----
+        ? 'rgba(28, 12, 8, 0.62)'
+        : cr.type === 'fireelemental'
+        ? 'rgba(154, 52, 18, 0.42)'
+        : cr.type === 'obsidianknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultguardian'
+        ? 'rgba(15, 10, 24, 0.56)'
+        : cr.type === 'emberhound'
+        ? 'rgba(28, 14, 10, 0.42)'
+----- END EDIT -----
+
+===== EDIT 18 of 27 (near line 10531; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? -24
+        : -26 + Math.sin(cr.animPhase * 1.15) * 6.5
+      : cr.type === 'cinderswarm'
+      ? calmLocomotion
+        ? 0
+        : -Math.abs(Math.sin(cr.animPhase * 1.65)) * 3.5
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? -24
+        : -26 + Math.sin(cr.animPhase * 1.15) * 6.5
+      : cr.type === 'cinderswarm' || cr.type === 'tombswarm'
+      ? calmLocomotion
+        ? 0
+        : -Math.abs(Math.sin(cr.animPhase * 1.65)) * 3.5
+----- END EDIT -----
+
+===== EDIT 19 of 27 (near line 10539; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? -9
+        : -10 + Math.sin(cr.animPhase * 1.05) * 4.5
+      : cr.type === 'obsidianknight'
+      ? calmLocomotion
+        ? 0
+        : -Math.abs(Math.sin(cr.animPhase * 0.6)) * 3.2
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? -9
+        : -10 + Math.sin(cr.animPhase * 1.05) * 4.5
+      : cr.type === 'obsidianknight' || cr.type === 'vaultguardian'
+      ? calmLocomotion
+        ? 0
+        : -Math.abs(Math.sin(cr.animPhase * 0.6)) * 3.2
+----- END EDIT -----
+
+===== EDIT 20 of 27 (near line 10629; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.85) * 0.06
+      : cr.type === 'cinderswarm'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 1.65) * 0.06
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.85) * 0.06
+      : cr.type === 'cinderswarm' || cr.type === 'tombswarm'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 1.65) * 0.06
+----- END EDIT -----
+
+===== EDIT 21 of 27 (near line 10637; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.7) * 0.05
+      : cr.type === 'obsidianknight'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.6) * 0.03
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.7) * 0.05
+      : cr.type === 'obsidianknight' || cr.type === 'vaultguardian'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.6) * 0.03
+----- END EDIT -----
+
+===== EDIT 22 of 27 (near line 10704; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 66
+        : cr.type === 'cinderimp' || cr.type === 'ashimp'
+        ? 64
+        : cr.type === 'obsidianknight'
+        ? 102
+        : cr.type === 'rockcharger'
+        ? 96
+----- REPLACE it with this exact text -----
+        ? 66
+        : cr.type === 'cinderimp' || cr.type === 'ashimp'
+        ? 64
+        : cr.type === 'obsidianknight' || cr.type === 'vaultguardian'
+        ? 102
+        : cr.type === 'rockcharger'
+        ? 96
+----- END EDIT -----
+
+===== EDIT 23 of 27 (near line 10714; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 82
+        : cr.type === 'cinderswarm'
+        ? 48
+        : cr.type === 'lavadrake'
+        ? 108
+        : cr.type === 'magmaslug'
+----- REPLACE it with this exact text -----
+        ? 82
+        : cr.type === 'cinderswarm'
+        ? 48
+        : cr.type === 'tombswarm'
+        ? 42
+        : cr.type === 'lavadrake'
+        ? 108
+        : cr.type === 'magmaslug'
+----- END EDIT -----
+
+===== EDIT 24 of 27 (near line 10872; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      let tintFilter = '';
+      if (cr.hitFlash > 0) {
+        tintFilter = 'brightness(1.85) saturate(1.4)';
+      } else if (isFrozen && !cr.shockStunned) {
+        tintFilter = 'hue-rotate(155deg) brightness(1.35) saturate(1.5)';
+      } else if ((cr.cooledTimer || 0) > 0) {
+----- REPLACE it with this exact text -----
+      let tintFilter = '';
+      if (cr.hitFlash > 0) {
+        tintFilter = 'brightness(1.85) saturate(1.4)';
+      } else if (isFrozen && cr.timeLocked) {
+        // S-373 look: a still, pale figure while time is stopped (no ice, no flash). AI Studio may restyle.
+        tintFilter = 'grayscale(0.75) sepia(0.3) brightness(1.3)';
+      } else if (isFrozen && !cr.shockStunned) {
+        tintFilter = 'hue-rotate(155deg) brightness(1.35) saturate(1.5)';
+      } else if ((cr.cooledTimer || 0) > 0) {
+----- END EDIT -----
+
+===== EDIT 25 of 27 (near line 10880; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        tintFilter = 'grayscale(0.95) sepia(0.35) hue-rotate(178deg) saturate(1.45) brightness(0.56) contrast(1.12)';
+      } else if (cr.corrodeTimer > 0) {
+        tintFilter = 'sepia(0.35) hue-rotate(65deg) saturate(1.75) brightness(1.08)';
+      } else if (isSlowed && !cfg.frostproof) {
+        tintFilter = 'hue-rotate(115deg) brightness(1.12)';
+      } else if (cr.type === 'galewraith' && cr.dashTimer > 0) {
+----- REPLACE it with this exact text -----
+        tintFilter = 'grayscale(0.95) sepia(0.35) hue-rotate(178deg) saturate(1.45) brightness(0.56) contrast(1.12)';
+      } else if (cr.corrodeTimer > 0) {
+        tintFilter = 'sepia(0.35) hue-rotate(65deg) saturate(1.75) brightness(1.08)';
+      } else if ((cr.chronoTimer || 0) > 0) {
+        // S-373 look: a pale old-gold tint in the Chrono ring. AI Studio may restyle.
+        tintFilter = 'sepia(0.45) brightness(1.12)';
+      } else if (isSlowed && !cfg.frostproof) {
+        tintFilter = 'hue-rotate(115deg) brightness(1.12)';
+      } else if (cr.type === 'galewraith' && cr.dashTimer > 0) {
+----- END EDIT -----
+
+===== EDIT 26 of 27 (near line 11178; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+
+    // Crisp frozen crystal diamond sheath (skipped for Shock Trap stuns, which draw electric sparks instead)
+    if (isFrozen && !cr.shockStunned) {
+      const sheathW = cfg.isBoss ? 36 : 24;
+      ctx.strokeStyle = '#bae6fd';
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.28)';
+----- REPLACE it with this exact text -----
+    }
+
+    // Crisp frozen crystal diamond sheath (skipped for Shock Trap stuns, which draw electric sparks instead)
+    if (isFrozen && !cr.shockStunned && !cr.timeLocked) {
+      const sheathW = cfg.isBoss ? 36 : 24;
+      ctx.strokeStyle = '#bae6fd';
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.28)';
+----- END EDIT -----
+
+===== EDIT 27 of 27 (near line 14775; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (cr.freezeTimer > 0) {
+        // Glacier Totem (S-244): translucent faceted ice block encasing frozen creatures that visibly melts away
+        const melt = Math.min(1, cr.freezeTimer / 0.65);
+----- REPLACE it with this exact text -----
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (cr.freezeTimer > 0 && cr.timeLocked) {
+        // S-373 look: a still, thin ring at the feet of a creature stopped in time. AI Studio may restyle (no flashing).
+        ctx.save();
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.8)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(cr.x, cr.y + 3, 22 * scale, 8 * scale, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (cr.freezeTimer > 0) {
+        // Glacier Totem (S-244): translucent faceted ice block encasing frozen creatures that visibly melts away
+        const melt = Math.min(1, cr.freezeTimer / 0.65);
+----- END EDIT -----

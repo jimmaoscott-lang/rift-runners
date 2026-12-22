@@ -1,0 +1,313 @@
+{
+ "_note": "S-370: Vault Gate words, made-up words and two ending sounds. ipa = how it sounds; say = help for the voice.",
+ "days": {
+  "ipa": "deɪz",
+  "kind": "real word"
+ },
+ "things": {
+  "ipa": "θɪŋz",
+  "kind": "real word"
+ },
+ "hands": {
+  "ipa": "hændz",
+  "kind": "real word"
+ },
+ "points": {
+  "ipa": "pɔɪnts",
+  "kind": "real word"
+ },
+ "plans": {
+  "ipa": "plænz",
+  "kind": "real word"
+ },
+ "steps": {
+  "ipa": "stɛps",
+  "kind": "real word"
+ },
+ "stones": {
+  "ipa": "stoʊnz",
+  "kind": "real word"
+ },
+ "locks": {
+  "ipa": "lɑks",
+  "kind": "real word"
+ },
+ "boxes": {
+  "ipa": "ˈbɑksɪz",
+  "kind": "real word"
+ },
+ "classes": {
+  "ipa": "ˈklæsɪz",
+  "kind": "real word"
+ },
+ "wishes": {
+  "ipa": "ˈwɪʃɪz",
+  "kind": "real word"
+ },
+ "matches": {
+  "ipa": "ˈmætʃɪz",
+  "kind": "real word"
+ },
+ "branches": {
+  "ipa": "ˈbɹæntʃɪz",
+  "kind": "real word"
+ },
+ "torches": {
+  "ipa": "ˈtɔɹtʃɪz",
+  "kind": "real word"
+ },
+ "flashes": {
+  "ipa": "ˈflæʃɪz",
+  "kind": "real word"
+ },
+ "planets": {
+  "ipa": "ˈplænɪts",
+  "kind": "real word"
+ },
+ "limits": {
+  "ipa": "ˈlɪmɪts",
+  "kind": "real word"
+ },
+ "signals": {
+  "ipa": "ˈsɪgnəlz",
+  "kind": "real word"
+ },
+ "establishes": {
+  "ipa": "ɪˈstæblɪʃɪz",
+  "kind": "real word"
+ },
+ "started": {
+  "ipa": "ˈstɑɹtɪd",
+  "kind": "real word"
+ },
+ "wanted": {
+  "ipa": "ˈwɑntɪd",
+  "kind": "real word"
+ },
+ "landed": {
+  "ipa": "ˈlændɪd",
+  "kind": "real word"
+ },
+ "melted": {
+  "ipa": "ˈmɛltɪd",
+  "kind": "real word"
+ },
+ "collected": {
+  "ipa": "kəˈlɛktɪd",
+  "kind": "real word"
+ },
+ "invented": {
+  "ipa": "ɪnˈvɛntɪd",
+  "kind": "real word"
+ },
+ "protected": {
+  "ipa": "pɹəˈtɛktɪd",
+  "kind": "real word"
+ },
+ "helped": {
+  "ipa": "hɛlpt",
+  "kind": "real word"
+ },
+ "jumped": {
+  "ipa": "dʒʌmpt",
+  "kind": "real word"
+ },
+ "stopped": {
+  "ipa": "stɑpt",
+  "kind": "real word"
+ },
+ "dropped": {
+  "ipa": "dɹɑpt",
+  "kind": "real word"
+ },
+ "hoped": {
+  "ipa": "hoʊpt",
+  "kind": "real word"
+ },
+ "marched": {
+  "ipa": "mɑɹtʃt",
+  "kind": "real word"
+ },
+ "finished": {
+  "ipa": "ˈfɪnɪʃt",
+  "kind": "real word"
+ },
+ "locked": {
+  "ipa": "lɑkt",
+  "kind": "real word"
+ },
+ "attacked": {
+  "ipa": "əˈtækt",
+  "kind": "real word"
+ },
+ "played": {
+  "ipa": "pleɪd",
+  "kind": "real word"
+ },
+ "turned": {
+  "ipa": "tɝnd",
+  "kind": "real word"
+ },
+ "named": {
+  "ipa": "neɪmd",
+  "kind": "real word"
+ },
+ "planned": {
+  "ipa": "plænd",
+  "kind": "real word"
+ },
+ "saved": {
+  "ipa": "seɪvd",
+  "kind": "real word"
+ },
+ "opened": {
+  "ipa": "ˈoʊpənd",
+  "kind": "real word"
+ },
+ "making": {
+  "ipa": "ˈmeɪkɪŋ",
+  "kind": "real word"
+ },
+ "taking": {
+  "ipa": "ˈteɪkɪŋ",
+  "kind": "real word"
+ },
+ "using": {
+  "ipa": "ˈjuzɪŋ",
+  "kind": "real word"
+ },
+ "writing": {
+  "ipa": "ˈɹaɪtɪŋ",
+  "kind": "real word"
+ },
+ "getting": {
+  "ipa": "ˈgɛtɪŋ",
+  "kind": "real word"
+ },
+ "running": {
+  "ipa": "ˈɹʌnɪŋ",
+  "kind": "real word"
+ },
+ "stopping": {
+  "ipa": "ˈstɑpɪŋ",
+  "kind": "real word"
+ },
+ "hoping": {
+  "ipa": "ˈhoʊpɪŋ",
+  "kind": "real word"
+ },
+ "playing": {
+  "ipa": "ˈpleɪɪŋ",
+  "kind": "real word"
+ },
+ "sleeping": {
+  "ipa": "ˈslipɪŋ",
+  "kind": "real word"
+ },
+ "thinking": {
+  "ipa": "ˈθɪŋkɪŋ",
+  "kind": "real word"
+ },
+ "standing": {
+  "ipa": "ˈstændɪŋ",
+  "kind": "real word"
+ },
+ "saving": {
+  "ipa": "ˈseɪvɪŋ",
+  "kind": "real word"
+ },
+ "driving": {
+  "ipa": "ˈdɹaɪvɪŋ",
+  "kind": "real word"
+ },
+ "planning": {
+  "ipa": "ˈplænɪŋ",
+  "kind": "real word"
+ },
+ "marching": {
+  "ipa": "ˈmɑɹtʃɪŋ",
+  "kind": "real word"
+ },
+ "attacking": {
+  "ipa": "əˈtækɪŋ",
+  "kind": "real word"
+ },
+ "jumping": {
+  "ipa": "ˈdʒʌmpɪŋ",
+  "kind": "real word"
+ },
+ "expanding": {
+  "ipa": "ɪkˈspændɪŋ",
+  "kind": "real word"
+ },
+ "finishing": {
+  "ipa": "ˈfɪnɪʃɪŋ",
+  "kind": "real word"
+ },
+ "connecting": {
+  "ipa": "kəˈnɛktɪŋ",
+  "kind": "real word"
+ },
+ "exploding": {
+  "ipa": "ɪkˈsploʊdɪŋ",
+  "kind": "real word"
+ },
+ "jomps": {
+  "ipa": "dʒɑmps",
+  "kind": "made up"
+ },
+ "zunds": {
+  "ipa": "zʌndz",
+  "kind": "made up"
+ },
+ "plishes": {
+  "ipa": "ˈplɪʃɪz",
+  "kind": "made up"
+ },
+ "flotches": {
+  "ipa": "ˈflɑtʃɪz",
+  "kind": "made up"
+ },
+ "vumped": {
+  "ipa": "vʌmpt",
+  "kind": "made up"
+ },
+ "jeshed": {
+  "ipa": "dʒɛʃt",
+  "kind": "made up"
+ },
+ "chibbed": {
+  "ipa": "tʃɪbd",
+  "kind": "made up"
+ },
+ "frinted": {
+  "ipa": "ˈfɹɪntɪd",
+  "kind": "made up"
+ },
+ "shogging": {
+  "ipa": "ˈʃɑgɪŋ",
+  "kind": "made up"
+ },
+ "thopping": {
+  "ipa": "ˈθɑpɪŋ",
+  "kind": "made up"
+ },
+ "flimping": {
+  "ipa": "ˈflɪmpɪŋ",
+  "kind": "made up"
+ },
+ "plending": {
+  "ipa": "ˈplɛndɪŋ",
+  "kind": "made up"
+ },
+ "syl:iz": {
+  "ipa": "ɪz",
+  "say": "iz, as at the end of boxes",
+  "kind": "ending"
+ },
+ "syl:ing": {
+  "ipa": "ɪŋ",
+  "say": "ing, as at the end of jumping",
+  "kind": "ending"
+ }
+}

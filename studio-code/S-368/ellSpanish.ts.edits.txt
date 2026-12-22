@@ -1,0 +1,48 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit S-368. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 403; inside: export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    labelEs: 'Dos vocales que se separan',
+    tipEs: 'Si dos vocales juntas no forman un equipo, sepáralas. La primera vocal dice su nombre: "li" y "on", "lion".',
+    bridgeEs: 'En español "radio" e "idea" se dicen casi igual. En inglés "io" se separa: "ra-di-o", y la "i" suena como la "i" en español.',
+  },
+
+  long_closed: {
+----- REPLACE it with this exact text -----
+    labelEs: 'Dos vocales que se separan',
+    tipEs: 'Si dos vocales juntas no forman un equipo, sepáralas. La primera vocal dice su nombre: "li" y "on", "lion".',
+    bridgeEs: 'En español "radio" e "idea" se dicen casi igual. En inglés "io" se separa: "ra-di-o", y la "i" suena como la "i" en español.',
+  },
+  // S-368 (Claude, Dec 22): endings. New lines for the Spanish teacher review.
+  s_es: {
+    labelEs: 'Terminaciones -s y -es',
+    tipEs: 'La -s dice que hay más de uno: "plan", "plans". Después de s, x, z, ch o sh se escribe -es y se añade un golpe de voz: "box", "boxes".',
+    bridgeEs: 'Como en español: plan, planes. En inglés la -s también se pone en el verbo con él o ella. Di la última consonante, aunque sea suave.',
+  },
+  ed: {
+    labelEs: 'Terminación -ed',
+    tipEs: 'La -ed dice que ya pasó. Tiene tres sonidos: "id" después de t o d ("landed"), "t" después de un sonido sordo ("jumped") y "d" en las demás ("played").',
+    bridgeEs: 'La -ed marca el pasado, como -ó y -aba en español: saltó, jugaba. En "jumped" la e no suena: es un solo golpe de voz.',
+  },
+  ing: {
+    labelEs: 'Terminación -ing',
+    tipEs: 'La -ing dice que pasa ahora. Añade un golpe de voz: "jump", "jumping".',
+    bridgeEs: 'Es como -ando y -iendo en español: saltando, corriendo.',
+  },
+  dbl: {
+    labelEs: 'Doblar la última letra',
+    tipEs: 'Un golpe de voz, una vocal corta y una consonante al final: dobla esa letra y añade -ed o -ing: "stop", "stopped", "stopping".',
+    bridgeEs: 'Las letras dobles no se dicen dos veces. Solo avisan que la vocal es corta.',
+  },
+  drop_e: {
+    labelEs: 'Quitar la e muda',
+    tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+  },
+
+  long_closed: {
+----- END EDIT -----

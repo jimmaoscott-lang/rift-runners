@@ -26445,24 +26445,6 @@
      "targetTileIdx": 3
     },
     {
-     "w": "games",
-     "kind": "real",
-     "morph": "game+s",
-     "pattern": "s_es",
-     "keys": [
-      "a_e",
-      "s_es"
-     ],
-     "tiles": [
-      "g",
-      "a",
-      "m",
-      "e",
-      "s"
-     ],
-     "targetTileIdx": 4
-    },
-    {
      "w": "hands",
      "kind": "real",
      "morph": "hand+s",
@@ -26534,24 +26516,6 @@
      ],
      "targetTileIdx": 4,
      "vowelSound": "u_e_oo"
-    },
-    {
-     "w": "songs",
-     "kind": "real",
-     "morph": "song+s",
-     "pattern": "s_es",
-     "keys": [
-      "ng",
-      "o",
-      "s_es"
-     ],
-     "tiles": [
-      "s",
-      "o",
-      "ng",
-      "s"
-     ],
-     "targetTileIdx": 3
     },
     {
      "w": "steps",
@@ -26668,26 +26632,6 @@
      "targetTileIdx": 1
     },
     {
-     "w": "churches",
-     "kind": "real",
-     "syl": "chur-ches",
-     "morph": "church+es",
-     "pattern": "s_es",
-     "keys": [
-      "ch",
-      "e",
-      "multi",
-      "s_es",
-      "ur",
-      "vccv"
-     ],
-     "tiles": [
-      "chur",
-      "ches"
-     ],
-     "targetTileIdx": 1
-    },
-    {
      "w": "matches",
      "kind": "real",
      "syl": "match-es",
@@ -26725,25 +26669,6 @@
      "tiles": [
       "bran",
       "ches"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "taxes",
-     "kind": "real",
-     "syl": "tax-es",
-     "morph": "tax+es",
-     "pattern": "s_es",
-     "keys": [
-      "a",
-      "e",
-      "multi",
-      "s_es",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "tax",
-      "es"
      ],
      "targetTileIdx": 1
     },
@@ -26787,6 +26712,90 @@
       "es"
      ],
      "targetTileIdx": 1
+    },
+    {
+     "w": "planets",
+     "kind": "real",
+     "syl": "plan-ets",
+     "morph": "planet+s",
+     "pattern": "s_es",
+     "keys": [
+      "a",
+      "blend2",
+      "e",
+      "multi",
+      "s_es",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "plan",
+      "et",
+      "s"
+     ],
+     "targetTileIdx": 2
+    },
+    {
+     "w": "limits",
+     "kind": "real",
+     "syl": "lim-its",
+     "morph": "limit+s",
+     "pattern": "s_es",
+     "keys": [
+      "i",
+      "multi",
+      "s_es",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "lim",
+      "it",
+      "s"
+     ],
+     "targetTileIdx": 2
+    },
+    {
+     "w": "signals",
+     "kind": "real",
+     "syl": "sig-nals",
+     "morph": "signal+s",
+     "pattern": "s_es",
+     "keys": [
+      "a",
+      "i",
+      "multi",
+      "s_es",
+      "vccv"
+     ],
+     "tiles": [
+      "sig",
+      "nal",
+      "s"
+     ],
+     "targetTileIdx": 2
+    },
+    {
+     "w": "establishes",
+     "kind": "real",
+     "syl": "es-tab-li-shes",
+     "morph": "establish+es",
+     "pattern": "s_es",
+     "keys": [
+      "a",
+      "e",
+      "multi",
+      "multi3",
+      "open",
+      "s_es",
+      "sh",
+      "vccv"
+     ],
+     "tiles": [
+      "es",
+      "tab",
+      "li",
+      "shes"
+     ],
+     "targetTileIdx": 3
     },
     {
      "w": "started",
@@ -26850,67 +26859,6 @@
      "vowelSound": "ed_id"
     },
     {
-     "w": "voted",
-     "kind": "real",
-     "syl": "vo-ted",
-     "morph": "vote+ed",
-     "pattern": "ed",
-     "keys": [
-      "e",
-      "ed",
-      "multi",
-      "open"
-     ],
-     "tiles": [
-      "vo",
-      "ted"
-     ],
-     "targetTileIdx": 1,
-     "vowelSound": "ed_id"
-    },
-    {
-     "w": "blasted",
-     "kind": "real",
-     "syl": "blas-ted",
-     "morph": "blast+ed",
-     "pattern": "ed",
-     "keys": [
-      "a",
-      "bl",
-      "e",
-      "ed",
-      "multi",
-      "vccv"
-     ],
-     "tiles": [
-      "blas",
-      "ted"
-     ],
-     "targetTileIdx": 1,
-     "vowelSound": "ed_id"
-    },
-    {
-     "w": "printed",
-     "kind": "real",
-     "syl": "prin-ted",
-     "morph": "print+ed",
-     "pattern": "ed",
-     "keys": [
-      "blend2",
-      "e",
-      "ed",
-      "i",
-      "multi",
-      "vccv"
-     ],
-     "tiles": [
-      "prin",
-      "ted"
-     ],
-     "targetTileIdx": 1,
-     "vowelSound": "ed_id"
-    },
-    {
      "w": "melted",
      "kind": "real",
      "syl": "mel-ted",
@@ -26927,6 +26875,73 @@
       "ted"
      ],
      "targetTileIdx": 1,
+     "vowelSound": "ed_id"
+    },
+    {
+     "w": "collected",
+     "kind": "real",
+     "syl": "col-lec-ted",
+     "morph": "collect+ed",
+     "pattern": "ed",
+     "keys": [
+      "e",
+      "ed",
+      "multi",
+      "multi3",
+      "o",
+      "vccv"
+     ],
+     "tiles": [
+      "col",
+      "lec",
+      "ted"
+     ],
+     "targetTileIdx": 2,
+     "vowelSound": "ed_id"
+    },
+    {
+     "w": "invented",
+     "kind": "real",
+     "syl": "in-ven-ted",
+     "morph": "invent+ed",
+     "pattern": "ed",
+     "keys": [
+      "e",
+      "ed",
+      "i",
+      "multi",
+      "multi3",
+      "vccv"
+     ],
+     "tiles": [
+      "in",
+      "ven",
+      "ted"
+     ],
+     "targetTileIdx": 2,
+     "vowelSound": "ed_id"
+    },
+    {
+     "w": "protected",
+     "kind": "real",
+     "syl": "pro-tec-ted",
+     "morph": "protect+ed",
+     "pattern": "ed",
+     "keys": [
+      "blend2",
+      "e",
+      "ed",
+      "multi",
+      "multi3",
+      "open",
+      "vccv"
+     ],
+     "tiles": [
+      "pro",
+      "tec",
+      "ted"
+     ],
+     "targetTileIdx": 2,
      "vowelSound": "ed_id"
     },
     {
@@ -27046,21 +27061,24 @@
      "vowelSound": "ed_t"
     },
     {
-     "w": "fixed",
+     "w": "finished",
      "kind": "real",
-     "morph": "fix+ed",
+     "syl": "fin-ished",
+     "morph": "finish+ed",
      "pattern": "ed",
      "keys": [
       "ed",
-      "i"
+      "i",
+      "multi",
+      "sh",
+      "vcv_flex"
      ],
      "tiles": [
-      "f",
-      "i",
-      "x",
+      "fin",
+      "ish",
       "ed"
      ],
-     "targetTileIdx": 3,
+     "targetTileIdx": 2,
      "vowelSound": "ed_t"
     },
     {
@@ -27320,26 +27338,6 @@
      "targetTileIdx": 1
     },
     {
-     "w": "sitting",
-     "kind": "real",
-     "syl": "sit-ting",
-     "morph": "sit+ing",
-     "pattern": "ing",
-     "keys": [
-      "dbl",
-      "i",
-      "ing",
-      "multi",
-      "ng",
-      "vccv"
-     ],
-     "tiles": [
-      "sit",
-      "ting"
-     ],
-     "targetTileIdx": 1
-    },
-    {
      "w": "running",
      "kind": "real",
      "syl": "run-ning",
@@ -27526,26 +27524,6 @@
      "targetTileIdx": 1
     },
     {
-     "w": "voting",
-     "kind": "real",
-     "syl": "vo-ting",
-     "morph": "vote+ing",
-     "pattern": "ing",
-     "keys": [
-      "drop_e",
-      "i",
-      "ing",
-      "multi",
-      "ng",
-      "open"
-     ],
-     "tiles": [
-      "vo",
-      "ting"
-     ],
-     "targetTileIdx": 1
-    },
-    {
      "w": "planning",
      "kind": "real",
      "syl": "plan-ning",
@@ -27564,26 +27542,6 @@
      "tiles": [
       "plan",
       "ning"
-     ],
-     "targetTileIdx": 1
-    },
-    {
-     "w": "landing",
-     "kind": "real",
-     "syl": "lan-ding",
-     "morph": "land+ing",
-     "pattern": "ing",
-     "keys": [
-      "a",
-      "i",
-      "ing",
-      "multi",
-      "ng",
-      "vccv"
-     ],
-     "tiles": [
-      "lan",
-      "ding"
      ],
      "targetTileIdx": 1
     },
@@ -27653,25 +27611,98 @@
      "targetTileIdx": 1
     },
     {
-     "w": "blasting",
+     "w": "expanding",
      "kind": "real",
-     "syl": "blas-ting",
-     "morph": "blast+ing",
+     "syl": "ex-pan-ding",
+     "morph": "expand+ing",
      "pattern": "ing",
      "keys": [
       "a",
-      "bl",
+      "e",
       "i",
       "ing",
       "multi",
+      "multi3",
       "ng",
       "vccv"
      ],
      "tiles": [
-      "blas",
+      "ex",
+      "pan",
+      "ding"
+     ],
+     "targetTileIdx": 2
+    },
+    {
+     "w": "finishing",
+     "kind": "real",
+     "syl": "fin-i-shing",
+     "morph": "finish+ing",
+     "pattern": "ing",
+     "keys": [
+      "i",
+      "ing",
+      "multi",
+      "multi3",
+      "ng",
+      "open",
+      "sh",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "fin",
+      "i",
+      "shing"
+     ],
+     "targetTileIdx": 2
+    },
+    {
+     "w": "connecting",
+     "kind": "real",
+     "syl": "con-nec-ting",
+     "morph": "connect+ing",
+     "pattern": "ing",
+     "keys": [
+      "e",
+      "i",
+      "ing",
+      "multi",
+      "multi3",
+      "ng",
+      "o",
+      "vccv"
+     ],
+     "tiles": [
+      "con",
+      "nec",
       "ting"
      ],
-     "targetTileIdx": 1
+     "targetTileIdx": 2
+    },
+    {
+     "w": "exploding",
+     "kind": "real",
+     "syl": "ex-plo-ding",
+     "morph": "explode+ing",
+     "pattern": "ing",
+     "keys": [
+      "blend2",
+      "drop_e",
+      "e",
+      "i",
+      "ing",
+      "multi",
+      "multi3",
+      "ng",
+      "open",
+      "vcccv"
+     ],
+     "tiles": [
+      "ex",
+      "plo",
+      "ding"
+     ],
+     "targetTileIdx": 2
     }
    ],
    "runes": [
@@ -27928,80 +27959,7 @@
      "noSpeak": true
     }
    ],
-   "swapSets": [
-    {
-     "type": "sh/ch",
-     "w": "wishes",
-     "options": [
-      "wiches",
-      "washes"
-     ]
-    },
-    {
-     "type": "sh/ch",
-     "w": "churches",
-     "options": [
-      "shurches",
-      "chirches"
-     ]
-    },
-    {
-     "type": "sh/ch",
-     "w": "branches",
-     "options": [
-      "branshes",
-      "brinches"
-     ]
-    },
-    {
-     "type": "sh/ch",
-     "w": "marched",
-     "options": [
-      "marshed",
-      "mirched"
-     ]
-    },
-    {
-     "type": "sh/ch",
-     "w": "marching",
-     "options": [
-      "marshing",
-      "mirching"
-     ]
-    },
-    {
-     "type": "b/v",
-     "w": "boxes",
-     "options": [
-      "voxes",
-      "bixes"
-     ]
-    },
-    {
-     "type": "b/v",
-     "w": "branches",
-     "options": [
-      "vranches",
-      "brinches"
-     ]
-    },
-    {
-     "type": "b/v",
-     "w": "voted",
-     "options": [
-      "boted",
-      "vited"
-     ]
-    },
-    {
-     "type": "b/v",
-     "w": "voting",
-     "options": [
-      "boting",
-      "viting"
-     ]
-    }
-   ]
+   "swapSets": []
   },
   {
    "id": "w7-l2",
