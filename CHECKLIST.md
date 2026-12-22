@@ -561,8 +561,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: Words batch: S-359, S-360, S-361, Sync now (Studio 302a0b8, Dec 22)
   - [x] Claude (Opus, Dec 22, Test 161): Words batch passes; listening page rebuilt (5 under Changed only)
   - [ ] Mr. Scott: listen to the five (alone, behind, escort, overlord, zigzag), Changed only
-  - [ ] Mr. Scott: World batch: S-362, S-363, S-364, Sync now; S-365, Sync now; S-366, Sync now
-  - [ ] Claude (Opus): W6-L5 stage 6 test; look again at the only-Rocket and only-Plasma plans on Hard
+  - [x] Mr. Scott: World batch: S-362 to S-366 (Studio 68072c6, Dec 22)
+  - [x] Claude (Opus, Dec 22, Test 162): W6-L5 stage 6 test passes with one fix (S-367); only-Rocket and only-Plasma plans on Hard kept as they are
+  - [ ] Mr. Scott: S-367, Sync now (stage 7)
+  - [ ] Mr. Scott: W6-L5 stage 8: play Overlord Spire on Normal and Expert, 10 words on the mic
+  - [ ] Claude (Sonnet): check S-367; W6-L5 stage 9 close: his winning plan, golden set
   - [ ] Spanish teacher review: the new Overlord Spire lines (intel, scenes, scout questions)
   - [ ] W6-L5 boss victory video (Mr. Scott, when convenient; no flashes)
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards

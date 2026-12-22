@@ -13,14 +13,50 @@ The World 6 boss level. Run one prompt at a time, in this order.
 2. **S-360** (battle orders and the Rift Seal). No sync.
 3. **S-361** (five new word clips). **Sync now.**
 
-**World batch** (it may run the same day; it does not wait for the listening check)
+**World batch (done, Test 162, Dec 22)**
 1. **S-362** (Orbital Laser, Escort Gunship, the Overlord). No sync.
 2. **S-363** (map, waves and health). No sync.
 3. **S-364** (scout reports). **Sync now.**
 4. **S-365** (how the beam, the boss and the gunships look). **Sync now.**
 5. **S-366** (a full stop never drops to a line by itself). **Sync now.**
 
-Then tell Claude for the stage 6 test. The boss victory video comes later, when Mr. Scott has clips for it.
+**Fixes batch (Build C)**
+1. **S-367** (the Overlord's ring stops flickering). **Sync now.**
+
+Then play the level (stage 8). The boss victory video comes later, when Mr. Scott has clips for it.
+
+---
+
+## S-367: The Overlord's shell ring stops flickering
+
+Status: ready
+Prewritten code: yes, [studio-code/S-367](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-367)
+Goes with: W6-L5 stage 7 (Build C, Fixes). Sync now.
+
+Why: With many towers firing, the blue ring around the Overlord brightens over and over, up to 4 times a second at 2x speed. Flicker can bother students, and the game's rule is no flashing.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-367: the Overlord's shell ring brightens at most once a second. Do only this task. S-366 must already be built.
+
+This is prewritten code: copy studio-code/S-367 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
+Leave alone: every other file and every other look. No damage, health, timing, target, word or sound changes.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Overlord's shell ring brightens softly at most once a second of real time, at any battle speed, and stays steady in calm motion. (Claude, Dec 22, S-367)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-367: the Overlord's shell ring brightens at most once a second (studio-code/S-367)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. **Sync now.** Then play Overlord Spire on Normal and on Expert, and read 10 words on the mic.
+3. In the Final Wave, the blue ring around the Overlord stays calm while your towers fire.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-367; w6l5/s365_looks.py part r; w6l5_play.py part b.
 
 ---
 
@@ -141,7 +177,7 @@ words2 gains exactly the 5 words at its end, nothing else moved; words/ unchange
 
 ## S-362: Orbital Laser, Escort Gunship and the Skyport Overlord
 
-Status: ready
+Status: tested (Test 162, Studio 68072c6). Do not run again.
 Prewritten code: yes, [studio-code/S-362](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-362)
 Goes with: W6-L5 stage 5 (Build B, World). Run after S-361 is synced.
 
@@ -176,7 +212,7 @@ Studio equals studio-code/S-362; s362_364.test.mts after S-364; golden plans 0 m
 
 ## S-363: Overlord Spire map, waves and health
 
-Status: ready
+Status: tested (Test 162, Studio 68072c6). Do not run again.
 Prewritten code: yes, [studio-code/S-363](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-363)
 Goes with: W6-L5 stage 5. Run after S-362.
 
@@ -213,7 +249,7 @@ Studio equals studio-code/S-363; Lab BUILT=1 plan A Expert 8 of 8; w6l5_play.py.
 
 ## S-364: Overlord Spire scout reports
 
-Status: ready
+Status: tested (Test 162, Studio 68072c6). Do not run again.
 Prewritten code: yes, [studio-code/S-364](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-364)
 Goes with: W6-L5 stage 5. Run after S-363. Sync now.
 
@@ -247,7 +283,7 @@ Studio equals studio-code/S-364; s362_364.test.mts 6 of 6; w6l5_play.py at both 
 
 ## S-365: Overlord Spire looks
 
-Status: ready
+Status: tested (Test 162, Studio 68072c6; S-367 fixes the shell ring). Do not run again.
 Prewritten code: no
 Goes with: W6-L5 stage 5. Run after S-364 is synced. Sync now.
 
@@ -284,7 +320,7 @@ Diff is drawing only; s362_364.test.mts; w6l5_play.py at both sizes, normal and 
 
 ## S-366: A full stop never drops to a line by itself
 
-Status: ready
+Status: tested (Test 162, Studio 68072c6). Do not run again.
 Prewritten code: no (small display change)
 Goes with: found while testing Overlord Spire; it helps every level. Run last. Sync now.
 

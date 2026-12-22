@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 162: Overlord Spire is built, S-362 to S-366 (Studio 68072c6, December 22); W6-L5 stage 6
+
+- **Code:** S-362, S-363 and S-364 applied to 302a0b8 equal the Studio byte for byte (11 files). All six BUILD.md lines are in. S-365 changed only the battle engine; I read the whole diff and it is drawing and look-only timers. S-366 changed only the three card files. No audio or picture changed. Lint and build pass.
+- **Unit:** s362_364.test.mts 6 of 6. check:audio: the same 199 older lines.
+- **Browser:** w6l5_play.py 36 of 36 at 1366 x 768 and at 1093 x 614, console clean. s359_words_play.py 11 of 11 at both sizes (every word on a Battle Order still plays its own clip when tapped). Older levels: w6l4_play.py 31 of 31 at both sizes, w5l5_play.py 28 of 28 at 1366 x 768.
+- **Looks (S-365), from pictures:** the sky beam is steady and widens, the jumps are thinner, a faint line shows which tower owns the beam, the gunships fly out from behind the boss, the turbines sit on the engines, and the boss kneels and breaks apart in about a second with no white screen. Calm motion holds. Drawing a boss, 4 gunships and 4 full Orbital Lasers adds under 1 ms a frame on this computer.
+- **Full stops (S-366):** new check in [tools/studio-tests/marks](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/marks/README.md). On Overlord Spire at 1093 x 614 the old cards had 36 marks alone on a line; the new cards have 0. Zero on every level with cards (World 3 Level 5 to World 6 Level 5), all three text sizes, both window sizes. Every text and every word button is unchanged.
+- **Balance Lab on the built level:** the same as the plan, line for line. Plan A: Expert 8 of 8 with a 95% reader (Anchor 20), 8 of 8 on fresh rolls (19.8), Hard 8 of 8, Normal 8 of 8 (18.5), Easy 8 of 8. A plan with no Orbital Laser wins Expert 8 of 8 (18.9). The careless plan wins Easy and loses Normal. Ground-hold check passes. Rule 3 on Hard passes (worst tower 2 under, Harpoon Gun; 2 Lab seeds).
+- **Saved plans from older levels:** 0 moved (Skyport Docks to Storm Gantry, Charger Ridge, Titan Forge, The Leviathan Deep).
+- **"Too strong alone" (the watch item), Claude's call: keep the health.** A plan of only Rocket Launchers, or only Plasma Cannons, still wins Hard 6 of 8. Neither fires on Expert, no tower is needed to win, and Storm Gantry closed with the same Plasma alarm.
+- The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) was rebuilt with the scout report words. All of them were already on the page, so it came out the same: 5 under Changed only.
+
+**Ranked problems:**
+1. **Rank 2 (sure, measured): the Overlord's shell ring flickers under heavy fire.** 2 brightenings a second with 14 towers firing, 4.2 a second at 2x speed, and it also happens in calm motion. The ring is thin and small, but the rule is no flashing. My S-365 wording allowed it. Fix: [S-367](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), prewritten and tested (1 a second at any speed, none in calm motion).
+2. Rank 4 (sure, look only): after Escort Call the two gunships fly almost on top of each other, because they share one spot on the road. No change unless it bothers Mr. Scott in play.
+
+- The live site is serving this same build (same file name as my build).
+- **Not tested:** audio by ear, the real mic, a Chromebook, a whole battle played by hand from Wave 1 to the end.
+
+---
+
 ## Test 161: the Overlord Spire Words batch passes (S-359, S-360, S-361; Studio 302a0b8, December 22)
 
 - Code: all seven files equal the studio-code edits applied to d98aaf4, byte for byte. Both decision lines are in BUILD.md, word for word. Lint and build pass.

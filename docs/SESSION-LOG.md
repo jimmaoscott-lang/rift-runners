@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 22, 2026: W6-L5 Overlord Spire stage 6 test (Opus)
+
+Studio 68072c6 (9e35815 = S-362 to S-364, 68072c6 = S-365 and S-366). Test 162. 11 files byte for byte; S-365 diff read in full, drawing only. w6l5_play 36/36 both sizes, w6l4_play 31/31 both, w5l5_play 28/28, s362_364 6/6, golden 0 moved (W6-L1 to W6-L4, W5-L4, W5-L5, W4-L5). Lab BUILT=1 equals stage 1b line for line; ground-hold passes; rule 3 worst 2 under. Test Plans alarms kept (only-Rocket and only-Plasma win Hard 6 of 8). New tools: marks/ (lone mark check on every card), w6l5/s365_looks.py (frames, ring rate, drawing cost). Found: the Overlord's ring brightens 2 a second under heavy fire, 4.2 at 2x speed, also in calm motion; S-367 prewritten (once a second by the real clock, none in calm motion), tested on a scratch copy. Listening page rebuilt with the scout report words; when rebuilding, pass the extras in the page's own section order (x09 to x01, x00a, x00, x00b, x000, x0000), or words change sections. Next: he runs S-367 and plays (stage 8); then close (Sonnet).
+
+---
+
 ## Dec 22, 2026: Overlord Spire Words batch checked; listening page rebuilt (Opus)
 
 Studio 302a0b8 (S-359 to S-361 in one sync). Test 161: passes. Code byte for byte; only w6-l4 nextLevelId changed in older levels; words2 359 to 364, the five appended. New tools: w6l5/s359_words_play.py (needs vite preview), w6l5/cardwords.mts, extras/x0000.json (pass it last to build.py). Listening page: CHANGED_SINCE the merged d98aaf4 manifests, 5 under Changed only. cardwords.mts reads the scout reports once S-364 is in: run it again at stage 6 and rebuild. No new rule card, so the learning card page is unchanged. Next: he listens to the five and runs the World batch; then stage 6 (Opus).

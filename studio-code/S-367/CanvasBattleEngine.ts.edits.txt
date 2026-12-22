@@ -1,0 +1,31 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (2 edits)
+Written and tested by Claude on Studio commit 68072c6. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 291; inside: interface CreatureRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  shieldShimmerTimer?: number;
+  /** S-268 Rock Charger
+----- REPLACE it with this exact text -----
+  shieldShimmerTimer?: number;
+  /** S-367 look only: when the Overlord's shell ring last brightened (this.clock, real seconds at any battle speed). */
+  shellRingAt?: number;
+  /** S-268 Rock Charger
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 2555; inside: damageCreature() =====
+----- FIND this exact text (it appears once; keep every space) -----
+        // S-365 look: soften and brighten the Overlord's shell ring for ~0.3s; never restart until the last brightening ends.
+        if ((cr.shieldShimmerTimer || 0) <= 0) {
+          cr.shieldShimmerTimer = 0.3;
+        }
+----- REPLACE it with this exact text -----
+        // S-365 and S-367 look: brighten the Overlord's shell ring softly for ~0.3s, at most once a second of real time at
+        // any battle speed, however many towers hit it. In calm motion the ring stays steady.
+        if (!this.isCalmMotion() && this.clock - (cr.shellRingAt ?? -9) >= 1) {
+          cr.shellRingAt = this.clock;
+          cr.shieldShimmerTimer = 0.3;
+        }
+----- END EDIT -----
