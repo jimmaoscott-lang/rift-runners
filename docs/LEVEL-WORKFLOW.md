@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 22, 2026 (W7-L1 closed; W7-L2 brief written).
+Updated December 22, 2026 (W7-L1 closed; W7-L2 stage 1b done).
 
 | Level | Where it is |
 |---|---|
@@ -107,7 +107,7 @@ Updated December 22, 2026 (W7-L1 closed; W7-L2 brief written).
 | W6-L4 Storm Gantry | **Closed Dec 21** (Mr. Scott played and approved; Tests 158 and 159, Studio 98a714c). Health 0.22 / 0.36 / 0.34 / 0.29. Golden set saved (tools/studio-tests/golden_98a714c_w6l4.json); W6-L1 to W6-L3 golden 0 moved. Four Skyport Docks and Hangar Nine tap choices wait for S-357 and S-358 |
 | W6-L5 Overlord Spire (boss) | **Closed Dec 22** (Mr. Scott played Normal and Expert; Test 163, Studio cfc7afe). Health 0.20 / 0.42 / 0.38 / 0.38; Overlord 3,600. Golden set saved (tools/studio-tests/golden_cfc7afe_w6l5.json); older sets 0 moved. World 6 complete. Five clips wait for his listening check; the victory video waits for his clips |
 | W7-L1 Vault Gate | **Closed Dec 22** (Mr. Scott played Hard and Expert, first-try wins; Test 166, Studio 23d825a). Health 0.20 / 0.30 / 0.36 / 0.384 with 10% more creatures on Expert (S-380, his dials); Chrono Tower at most 2. Golden set saved (tools/studio-tests/golden_s380_w7l1.json); older sets 0 moved. Every clip checked. Next level: W7-L2 |
-| W7-L2 Rune Hall | **Stage 1 done Dec 22** ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md)). Draft health on the sketch 0.22 / 0.26 / 0.30 / 0.36 with 10% more creatures on Expert. Waits for Mr. Scott's four answers and the map (stage 1b). Open for 1b: one compact plan (two Chronos, two Arc Lances, a Lens, every trap) wins Expert 9 of 10 |
+| W7-L2 Rune Hall | **Stage 1b done Dec 22** ([brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md)). Health on the traced map 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert; ground-hold and rule 3 pass. Next: stage 2 (prewrite). Three sprites still to bank |
 
 ## Proposed order from here
 

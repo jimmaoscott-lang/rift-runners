@@ -1,0 +1,9 @@
+waves_traced C_traced 0.36:40/40 a19.9 0.38:40/40 a19.5 0.4:40/40 a19.2
+waves_traced A_traced 0.36:40/40 a18.3 0.38:40/40 a16.2 0.4:40/40 a13.9
+waves_traced chrono2_arc2_lens 0.36:24/40 a3.5 0.38:2/40 a0.1 0.4:0/40 a0.0
+waves_traced c2a2 0.36:29/40 a4.2 0.38:9/40 a1.3 0.4:4/40 a0.4
+waves_traced c2a2_search_d 0.36:31/40 a6.9 0.38:18/40 a3.2 0.4:12/40 a1.2
+waves_traced c2a2_search_e 0.36:28/40 a6.9 0.38:19/40 a2.9 0.4:6/40 a0.8
+waves_traced c2a2_search_f 0.36:37/40 a11.3 0.38:26/40 a5.2 0.4:7/40 a1.2
+waves_traced c2a2_search_e2 0.36:32/40 a6.6 0.38:20/40 a3.1 0.4:6/40 a0.9
+waves_traced c2a2_search_f2 0.36:29/40 a9.0 0.38:16/40 a3.2 0.4:3/40 a0.3

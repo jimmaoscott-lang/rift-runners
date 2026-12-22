@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W7-L2 Rune Hall on the traced map (December 22, 2026; stage 1b, scratch copy of Studio 0c465c4)
+
+Health: Easy 0.22, Normal 0.26, Hard 0.30, Expert 0.40 with 10% more creatures. Smart plan A 8 of 8 on all four (Anchor 20, 20, 20, 14; Expert with a 95% reader, 40 of 40 on fresh seeds). Plan C with no Arc Lance 8 of 8 and 40 of 40 on Expert. Careless plan wins Easy, loses Normal 5 of 8. Robot winning plans 91 / 66 / 44 / 0. Rule 3 on Hard: worst tower 7 under, limit 15 (Radar Tower; Arc Lance and Chrono 4, Tesla 1). Ground-hold passes: 22 walls, best 2 of 10; the compact plan won 10 of 10 before Waves 5 and 6 got more Hornet Drones and Expert went from 0.36 to 0.40. Full story: [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md).
+
 ## W7-L1 Vault Gate on the traced map (December 22, 2026; stage 1b, scratch copy of Studio 8f84675)
 
 Health: Easy 0.20, Normal 0.30, Hard 0.36, Expert 0.32. Chrono Tower at most 2, slow 50%. Smart plan A 8 of 8 on all four (Anchor 20, 20, 20, 19.5; Expert with a 95% reader, fresh seeds 8 of 8). A plan with no Chrono wins Expert 8 of 8. Careless plan wins Easy, loses Normal. Robot winning plans 88 / 70 / 45 / 30. Rule 3 on Hard: control 44, worst Chrono 32 (12 under). Ground-hold passes at full trap power with walls that buy shooters first. Open: Kill box loses Normal (hidden Cloud Rays), checked again at stage 2. Full story: [BRIEF-W7-L1 section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L1.md).

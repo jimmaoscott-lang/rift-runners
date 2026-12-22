@@ -10,14 +10,14 @@ Rune Hall is the second level of World 7, The Sunken Vault. Its words grow at th
 |---|---|
 | Level | W7-L2 Rune Hall, World 7: The Sunken Vault |
 | Reading lesson | The endings -er and -est, -ly, -ful and -less, -ness and -ment, with change y to i (happy, happiness) |
-| Map | Own map, sketch below. **Two doors, and the two roads cross once.** The first crossing in the game. |
+| Map | **Painted and traced (section 1b).** Own map, sketch below. **Two doors, and the two roads cross once.** The first crossing in the game. |
 | New tower | Arc Lance (a long-reach bolt of sparks; a zap) |
 | New creatures | Rune Golem (a rune shield only a zap can break), Glyph Wisp (small, very fast, hidden) |
 | Waves | 7, creatures take turns at the west door and the north door |
 | Start | 760 crystals |
-| Draft health (on the sketch) | Easy 0.22, Normal 0.26, Hard 0.30, Expert 0.36 with 10% more creatures |
+| Health | **On the traced map (section 1b): Easy 0.22, Normal 0.26, Hard 0.30, Expert 0.40 with 10% more creatures** (sketch draft: the same, Expert 0.36) |
 | Level-only settings | None. Full trap power |
-| Open for stage 1b | One compact plan wins Expert too easily (section 8) |
+| Compact Expert plan | **Settled at stage 1b:** more Hornet Drones in Waves 5 and 6, and Expert 0.40 |
 
 ## 1. The map (sketch)
 
@@ -35,6 +35,63 @@ Picture: [docs/W7-L2-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - **Each creature takes one road.** Groups take turns: first creature west, next north. Two scouts come alone so the student sees which door is which (Wave 1: one Rune Golem from the west door; Wave 2: five Glyph Wisps from the north door).
 - Tries: 128 sketches of a first family with no shared last road scored 0.65 to 0.72 (too little cover); 8 and then 6 hand sketches with a shared last road scored 0.88 to 1.02. The chosen one is candidate N.
 - **For stage 2 to confirm:** the game has never drawn two roads that cross. The Lab accepts it as is. Stage 2 checks how the game draws the roads, and that a road trap on the crossing works for both roads.
+
+## 1b. Stage 1b: the traced map (Dec 22, Claude, Opus)
+
+Mr. Scott painted the map and synced it (Studio 0c465c4, art only: one picture, 1400 x 782, 143 KB). Lint and build pass. The three sprites are not banked yet; they are needed only for the World sitting.
+
+- **The painting follows the sketch; no redo.** Every road corner is within 0.01 of its sketched place. Roads 2,209 px (west) and 1,763 px (north) by the Lab, a tenth shorter than the sketch, whose curves swung wide at the corners. Coverage score **1.06** (sketch 1.02; band 0.9 to 1.1). The strongest ground is around (0.69, 0.67), between the join and the last road.
+- **1,234 tower spots, all on dry floor** (picture: [docs/W7-L2-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L2-map-traced.jpg), drawn on a slightly shifted grid). The Lab's own rule and the trace agree on every spot.
+- **No tower:** the sunken floor (water, the dark hole and the loose slabs beside it), the seven rune stones, the wall, both doors, four torches, the crates and the lighthouse. The faint floor carvings and moss are floor.
+- **Seven rune stones stay.** The numbers did not ask for more or fewer.
+- **Three small differences from the sketch, all kept:** the broken edge of the sunken floor climbs higher (to 0.67 of the height), the rune stones are drawn taller, and the lighthouse lantern stands in front of the last road's first corner. **For stage 2 to look at:** creatures will walk across the front of the lantern there, and the west swirl sits a little below the spot where the road leaves the door.
+
+### The compact Expert plan is settled
+
+On the painted map the compact plan (two Chronos, two Arc Lances, a Lens and every trap) won Expert 0.36 **10 of 10** with the draft waves. Two changes fix it, the first and third on the brief's list. The second (a slower Decay Field on this level only) was not needed, so the Chrono Tower works here exactly as on Vault Gate.
+
+1. **More Hornet Drones.** Wave 5: the 12 Jet Troopers become 11 Hornet Drones. Wave 6: the 2 Vault Guardians become 6 more Hornet Drones (14 to 20). Total creature health stays within half a percent. Hornets jam a tower for 2 seconds, which hurts a plan with only a few towers most.
+2. **Expert 0.40** (draft 0.36), still with 10% more creatures.
+
+The compact plan and versions of it searched for better spots, against the smart plans, 40 fresh rolls each with a 95% reader:
+
+| Wins of 40 | Expert 0.36 | 0.38 | **0.40** |
+|---|---|---|---|
+| Plan A | 40 | 40 | **40** |
+| Plan C (no Arc Lance) | 40 | 40 | **40** |
+| Compact plan from the brief, two versions | 24 and 29 | 2 and 9 | **0 and 4** |
+| Compact plan, five searched versions | 28 to 37 | 16 to 26 | **3 to 12** |
+
+The best searched version wins 12 of 40, right at the limit of 3 in 10, with about 1 of 20 Anchor left. No student will find those exact spots first.
+
+### Health on the real map
+
+Raw results: `tools/power-plan/step9w7l2/results/traced/`.
+
+| | Easy 0.22 | Normal 0.26 | Hard 0.30 | Expert 0.40, 10% more |
+|---|---|---|---|---|
+| Plan A | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 | **8 / 8, Anchor 14; second set of 8 rolls 7 / 8** |
+| Plan C (no Arc Lance) | | | | 8 / 8, Anchor 19.3; second set 8 / 8 |
+| Careless plan B | 8 / 8, Anchor 20 | 3 / 8 (wisps and a golem) | 0 / 8 | |
+| Robot: winning plans (2 seeds) | 91% | 66% | 44% | 0% (0.36 on the draft waves: 0) |
+| Target | 85 to 95 | 60 to 70 | 40 to 50 | set by the smart plans |
+
+- **Easy, Normal and Hard keep the draft health**, and all three are now in band (Normal was a point under on the sketch).
+- **Expert is above the robot** (it wins 7% on Vault Gate's final Expert and none here, so this Expert may play a step harder). It is set by two different plans that each win 40 of 40.
+
+**Ground-hold check: passes.** 22 walls: the 15 from the rule, the brief's compact plan and its searched versions. The best wins 2 of 10. Top trap share 17% (limit 35). Plan A 8 of 8, top tower 35% (limit 60).
+
+**Rule 3** (Hard 0.30): **passes with room.** On four seeds the control wins 44; without the Arc Lance 40, without the Chrono 40, without the Tesla 43 (it was 13 under on the sketch). On two seeds, control 44: Radar 37 (**7 under, the worst**; limit 15), Rocket 40, Flamethrower 42, Prism 42, Sonic 43, Shock Trap 44, Plasma 44, Laser 44, Cryo 46, Fog 47, Missile 48, Lens 50.
+
+**Test Plans** (8 rolls each). Easy: every fixed plan wins 5 to 8 of 8, random plans 30 of 40. Normal: Kill box, Gravity cluster, Last stand, Intel cards and One of each win 8 of 8, Golem trap 3, Frost ambush 2, the rest lose, mostly for want of a Lens or Radar; random plans 9 of 40. Hard: Last stand 4 of 8, Gravity cluster 1, the rest lose. Expert: none. The alarms list from the brief's run holds only "no Intel entry" for the two new creatures (stage 2 adds them).
+
+**Smart plans.** `smart/A_traced.json` (two Arc Lances, two Chronos, a Tesla, a Prism, a Fog, then a spread of late towers; 16 pieces) and `smart/C_traced.json` (no Arc Lance: Plasma, Teslas, two Chronos, a Sonic Cannon and Rockets; 16 pieces). Two different styles, so Expert has more than one answer. Plan B is the brief's careless plan on legal ground.
+
+**Scout reports** follow the new waves (`docs/W7-L2-ORDERS.md`, 0 flags). Two older lines were also wrong and are fixed: three golems in Waves 4 and 6 are more than "a golem or two", and Easy has one stone giant in Wave 4.
+
+**Waves 5 and 6 now:** 5: 8 Glyph Wisps, 3 Storm Mechs, 3 Rune Golems, 11 Hornet Drones, 3 Hover Bots. 6: 3 Rune Golems, 12 Tomb Swarm, 8 Glyph Wisps, 20 Hornet Drones. All waves: `tools/power-plan/step9w7l2/waves_traced.json`.
+
+**Not tested:** nothing is built, so no browser, audio, mic or Chromebook check. The Lab cannot say how Expert feels; Mr. Scott's play decides. If it is too hard, 0.38 is the tested step down (the compact plan then wins 1 in 4, up to 6 in 10 with its best spots).
 
 ## 2. Openings
 
@@ -67,7 +124,7 @@ Picture: [docs/W7-L2-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - Carried over: Vault Guardian and Tomb Swarm from Vault Gate; Jet Trooper, Hornet Drone, Storm Mech and Hover Bot from World 6. Six old faces and two new ones, as on Vault Gate. No Cloud Ray, Riot Mech, Airship or Gunship.
 - The Storm Mech is in on purpose. A zap is the answer to the golem and useless on the Storm Mech beside it, so a plan of nothing but zaps fails.
 
-## 5. The waves (draft)
+## 5. The waves (draft; Waves 5 and 6 changed at stage 1b, see section 1b)
 
 `tools/power-plan/step9w7l2/waves_draft.json`. Total creature health equals the locked Power Plan's W7-L2 waves (95,745 at health 1). By health: fliers 34%, Rune Golems 25%, Storm Mechs and Hover Bots 13%, Vault Guardians 11%, Glyph Wisps 10%, Tomb Swarm 7%. Easy runs the same waves at 0.6 of the counts. Expert sends 10% more creatures, as on Vault Gate.
 
@@ -195,7 +252,7 @@ Robot sweeps, 2 seeds (`results/draft/c`, `c2`; Hard at 0.30 also 4 seeds). "Win
 
 - Nothing was built or played in a browser. Not tested: audio, the real mic, a Chromebook.
 - Every number is on the sketch. The open ground-hold item (section 8) waits for the real map.
-- The Test Plans alarms list was not produced.
+- The Test Plans alarms list arrived after this brief was written: only "no Intel entry" for the two new creatures, which stage 2 adds.
 - The crossing has never been drawn by the game (stage 2).
 - Tap choices are designed (the rule and seven sample rows) but not all written.
 
