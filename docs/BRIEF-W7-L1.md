@@ -176,6 +176,8 @@ Robot sweeps, 2 seeds, on the sketch (`results/c1`, `c2`, `c3`). "Winning plans"
 
 ## 13. Questions for Mr. Scott
 
+**Mr. Scott answered, Dec 22: yes to all.** The fork stays on this map. Arrows and Rail shots both bounce off the stone giant. Creatures walk out of the vault gate. The Chrono ring: "just make it look cool" (Claude's design at stage 2: the clock hand and ring, with no flash and a plain ring in calm motion).
+
 1. **The fork.** One gate, and the road splits around a flooded floor and joins again; creatures take turns going west and east. Good for the first World 7 map, or would you keep one plain road here and save the fork for a later level?
 2. **The stone giant.** Arrows and Rail shots both bounce off it, so students need light, fire, zaps or blasts. Is that fair for the first level of the world, or should the Rail still hurt it?
 3. **Creatures walk out of the vault gate** (the purple rift glows inside the doorway). Fine, or do you want the usual open rift swirl on the floor?

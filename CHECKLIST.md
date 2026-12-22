@@ -568,7 +568,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W6-L5 stage 9 (Claude, Dec 22, Test 163): S-367 passes; closed; golden set saved on Studio cfc7afe (tools/studio-tests/golden_cfc7afe_w6l5.json); older golden sets 0 moved; plan A stays the saved best plan. World 6 complete
   - [x] World 7 gate (Claude, Opus, Dec 22): Power Plan numbers locked as planned, W7-L1 pool rewritten and checked (0 flags), art list started (docs/ART-LIST-W7.md)
   - [x] W7-L1 Vault Gate stage 1 brief (Claude, Opus, Dec 22): docs/BRIEF-W7-L1.md; draft health 0.20 / 0.30 / 0.33 / 0.32; cards in docs/W7-L1-ORDERS.md
-  - [ ] Mr. Scott: answer the four Vault Gate questions (brief, section 13)
+  - [x] Mr. Scott answered the four Vault Gate questions (Dec 22): yes to the fork, the stone rule and the gate; the Chrono ring should look cool
   - [ ] Mr. Scott: paint the Vault Gate map (W7-L1-A in docs/ART-LIST-W7.md) and sync; sprites W7-L1-B to D any time before the World batch
   - [ ] W7-L1 stage 1b (Claude, Sonnet): trace the map; re-run health, plan B at Normal 0.30 and 0.28, rule 3 (Chrono is 12 under) and the Test Plans (Kill box loses Normal on the sketch)
   - [ ] W7-L1 stage 2 (Claude): confirm the game can run two roads from one rift; prewrite the stone rule, word-part tiles, the base-only Sound check, five rule cards, the four scout question kinds

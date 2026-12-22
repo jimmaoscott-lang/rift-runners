@@ -1088,7 +1088,7 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **World 7 scout reports ask cause and effect:** 3 to 4 sentences, four kinds of question (why, what will happen, which one, so what), no kind twice in a row, three kinds on the three cards a student sees. Hide for bonus as in World 6.
 - **Names in the reading text:** Vault Guardian "the stone giant", Tomb Swarm "the swarm", Chrono Tower "the clock", Rift Anchor "the camp", the level "the gate" or "the vault", "the fork", "the west road", "the east road", "the sunken floor". No card says gun, tower, mech, missile, drone, arrow, guard, half, its or lens.
 - **World 7 heart words:** special, ancient, women, question, machine, science, government, colonel, measure, treasure, soldier.
-- **Game calls made with the reading and the balance in mind (Claude):** one rift whose road forks and joins (the first fork); the stone rule (arrows and Rail slugs do nothing to a Vault Guardian); Shock Trap at trap power 0.7 on this level; six World 6 creatures carried over (no Airship, no Escort Gunship); draft health Easy 0.20, Normal 0.30, Hard 0.33, Expert 0.32. Four questions are with Mr. Scott (brief, section 13).
+- **Game calls made with the reading and the balance in mind (Claude):** one rift whose road forks and joins (the first fork); the stone rule (arrows and Rail slugs do nothing to a Vault Guardian); Shock Trap at trap power 0.7 on this level; six World 6 creatures carried over (no Airship, no Escort Gunship); draft health Easy 0.20, Normal 0.30, Hard 0.33, Expert 0.32. **Mr. Scott, Dec 22: yes to the fork, the stone rule and the gate; the Chrono ring should "look cool".**
 
 ## Word clip voices (Dec 21, 2026)
 
