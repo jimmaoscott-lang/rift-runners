@@ -550,14 +550,19 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude (Opus, Dec 21, Test 159): new choices sankstorm, shelper, colluct, sohlid; S-357 and S-358 written (S-358 prewritten); listening page hides unused clips
   - [x] Mr. Scott: S-357, Sync now; S-358, Sync now (Studio 9265f23, f02d5b6, Dec 22)
   - [x] Claude (Opus, Dec 22, Test 160): S-357 and S-358 pass; listening page shows the four under Changed only
-  - [ ] Mr. Scott: listen to the four (sankstorm, shelper, colluct, sohlid) on the listening page, Changed only
+  - [x] Mr. Scott: listen to the four (sankstorm, shelper, colluct, sohlid): all sound fine (Dec 22)
   - [x] W6-L4 stage 8: Mr. Scott playtested Storm Gantry and approved (Dec 21)
   - [x] W6-L4 stage 9 (Claude, Dec 21): closed; golden set saved on Studio 98a714c (tools/studio-tests/golden_98a714c_w6l4.json); W6-L1 to W6-L3 golden 0 moved
   - [x] W6-L5 Overlord Spire (boss) stage 1 brief (Claude, Opus, Dec 21): docs/BRIEF-W6-L5.md, map sketch, orders, scout reports and Seal (docs/W6-L5-ORDERS-AND-SEAL.md), pool in word-plan.json (w6-boss), art list Level 5. Boss order near the end of the Final Wave (Mr. Scott's idea)
   - [x] Mr. Scott: answer the three W6-L5 questions (Dec 21: yes to all three; map as sketched, Escort Call with Gunships only, Overlord 3,600)
   - [x] Mr. Scott (Dec 22): Overlord Spire map and three sprites banked (Studio d98aaf4)
   - [x] W6-L5 stage 1b (Claude, Opus, Dec 22): map traced (650 spots), health set on it 0.20 / 0.42 / 0.38 / 0.38, rule 3 and ground-hold pass, Test Plans run at Normal 0.42
-  - [ ] W6-L5 stage 2 (Claude): prewrite the code and write the Words and World batches on the traced map
+  - [x] W6-L5 stage 2 (Claude, Opus, Dec 22): code prewritten and tested (studio-code/S-359, S-360, S-362, S-363, S-364); prompts S-359 to S-366 written
+  - [ ] Mr. Scott: Words batch: S-359, S-360, S-361, Sync now
+  - [ ] Claude: check the Words batch, rebuild the listening page (5 new clips under Changed only)
+  - [ ] Mr. Scott: World batch: S-362, S-363, S-364, Sync now; S-365, Sync now; S-366, Sync now
+  - [ ] Claude (Opus): W6-L5 stage 6 test; look again at the only-Rocket and only-Plasma plans on Hard
+  - [ ] Spanish teacher review: the new Overlord Spire lines (intel, scenes, scout questions)
   - [ ] W6-L5 boss victory video (Mr. Scott, when convenient; no flashes)
   - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
   - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list

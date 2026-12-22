@@ -13,7 +13,7 @@ Written December 21, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 | Waves and balance | Draft waves with the Overlord near the end of the Final Wave and a pack of jets right behind it (**Mr. Scott's idea**, section 5). **Health on the traced map: Easy 0.20, Normal 0.42, Hard 0.38, Expert 0.38** (section 1b; the sketch draft was 0.20, 0.38, 0.33, 0.33). |
 | Checks | On the traced map: rule 3 passes on Hard (worst tower 5 under, limit 15). Ground-hold check passes at full trap power. |
 | Reading text | 48 orders, 6 scout reports (two texts for Wave 7), Intel and tower card text, the Rift Seal in three lengths: 0 flags. |
-| Prompts | Stage 2, next. |
+| Prompts | **Written Dec 22 (stage 2): S-359 to S-366** (section 12). |
 
 Nothing was built or played in a browser this session. Every number is a Lab run on the sketch, on a scratch copy. Escort Call and the Orbital Laser's laser damage are new code that exists only on that scratch copy. Not tested: audio, the real mic, a Chromebook.
 
@@ -215,11 +215,25 @@ World 6 split its patterns finer than this, so the boss uses lock groups: the co
 5. Effects in code: the beam from the top of the screen that grows wider while it stays on one target, the shell ring, gunships flying out of the boss (no flash).
 6. **Boss victory video,** as for the other bosses: Mr. Scott makes it when convenient; no flashes.
 
-## 12. Prompts (written at stage 2)
+## 12. Prompts (stage 2, Dec 22, Claude, Opus)
 
-1. **Words:** the boss pool, locks with groups, orders, scout reports, the Seal, the few new clips. No new tile or speech code. Sync.
-2. **World:** the traced map with its open sky, Orbital Laser (laser damage, aim strong), Escort Gunship, the Overlord with Escort Call, waves with the boss near the end, health, Intel and Spanish. Sync.
+All in [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), newest at the top.
+
+1. **Words:** S-359 (level, words, locks), S-360 (orders and Seal), S-361 (five clips: alone, behind, escort, overlord, zigzag). Sync.
+2. **World:** S-362 (Orbital Laser, Escort Gunship, the Overlord), S-363 (map, waves, health), S-364 (scout reports), sync; S-365 (looks, AI Studio's own drawing), sync; S-366 (punctuation stays with its word, every level), sync.
 3. **Fixes and balance** from stage 6, and the victory video when it is ready.
+
+**Tested on a scratch copy of d98aaf4:** the edit files rebuild the tested code exactly. Unit tests 8 of 9 and 6 of 6 (the ninth waits for the five clips). Browser 36 of 36 at 1366 x 768 and at 1093 x 614, console clean. Storm Gantry (31 of 31) and Titan Forge (28 of 28) play as before; Golden plans for W6-L2 to W6-L4 and W5-L5: 0 moved.
+
+**Lab on the built code, same as section 1b:** plan A Expert 8 of 8 (Anchor 20), Hard 8 of 8 (20), Normal 8 of 8 (18.5), Easy 8 of 8 (20); no Orbital Laser, Expert 8 of 8 (18.9); the careless plan wins Easy and loses Normal. Ground-hold passes. Rule 3 was run again on Hard for the Orbital Laser, Missile Silo and Rocket Launcher only (47, 49 and 49 against 48): passes.
+
+**Changed from the draft while testing:**
+- One Seal tap check had "dark" as a wrong choice in a sentence that also says "dark". The choices are now cold and clear.
+- The Rift Anchor badge sits below the lamp. The "The Rift" label moved to the right of the gate, because it covered the Overlord's name bar on the second terrace.
+- The white gaps between the Orbital Laser's struts are cleared.
+- A full stop could drop alone to the next line in the Seal at the small window size. S-366 fixes it on all reading cards.
+
+**Not tested:** audio, the real mic, a Chromebook, S-365 and S-366 (AI Studio builds those). **Watch at stage 6:** the gunships overlap the boss and each other at Escort Call until S-365 spreads them.
 
 ## 13. Questions for Mr. Scott
 

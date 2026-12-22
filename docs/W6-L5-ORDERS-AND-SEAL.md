@@ -1,6 +1,6 @@
 # W6-L5 Overlord Spire: battle orders, scout reports, Intel text and the World 6 Rift Seal (draft)
 
-Written December 21, 2026 (Claude, Opus), with the W6-L5 brief ([docs/BRIEF-W6-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L5.md)). Checked with `tools/word_plan/check_passages.py` at level `w6-boss` (every World 6 pattern plus the World 1 to 6 heart words). Keys and tap choices for the orders are written at stage 2.
+Written December 21, 2026 (Claude, Opus), with the W6-L5 brief ([docs/BRIEF-W6-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L5.md)). Checked with `tools/word_plan/check_passages.py` at level `w6-boss` (every World 6 pattern plus the World 1 to 6 heart words). Keys and tap choices for the orders are in `tools/battle-orders/w6l5_orders.py` (stage 2, Dec 22; S-360).
 
 Overlord Spire reviews every way to split a word, so orders may use any World 6 word (robot, battle, enemy, fantastic). Endings still wait for World 7 (no -s, -es, -ed, -ing; irregular past forms only). Names on the cards: the Skyport Overlord is "the overlord" (o-ver-lord), the Escort Gunship "the escort", the Orbital Laser "the sky beam" or "the beam", the Rift Anchor "the beacon", the level "the fortress" (spire and laser do not pass the checker: spire is not readable with the sequence, and laser reads as las plus -er). The Overlord's shield is "a shell", as the cards already call the Riot Mech's shield. Older names stay: the airship, the hornet, the ray, the storm brute, the tank, the jet, the wing, the bot, the silo. No card says "gun", "tower", "mech", "missile", "drone" or "orbital".
 
@@ -92,14 +92,14 @@ Answer words on the buttons: jet, bot, tank, ray, brute, airship, hornet, escort
 The names (The Skyport Overlord, Escort Gunship, Orbital Laser, Sweeping Orbit, Focused Orbit) are titles, shown as on every card; the text under each is checked.
 
 - **The Skyport Overlord:** The robot in charge of the fortress. It is huge and slow, with a metal coat and a shell. A beam can pass the shell. No one can hold it in place. Hurt it, and it will send an escort to fly next to it.
-- **Escort Gunship:** A big ship that can fly. It has a metal coat. It will protect the overlord.
+- **Escort Gunship:** A big ship that can fly. It has a metal coat. It will protect the overlord. (What beats it: A blast or a beam will help.)
 - **Orbital Laser:** A beam from up high. It can hit a target at the far end of the map. Keep the beam on one target, and it will burn more and more. Aim it at the strong one to hit the overlord.
 - **Sweeping Orbit (specialty A):** The beam can jump from one target to the next, three in a row.
 - **Focused Orbit (specialty B):** One strong beam. It can melt the overlord.
 
 <!-- check: w6-boss -->
 > The robot in charge of the fortress. It is huge and slow, with a metal coat and a shell. A beam can pass the shell. No one can hold it in place. Hurt it, and it will send an escort to fly next to it.
-> A big ship that can fly. It has a metal coat. It will protect the overlord.
+> A big ship that can fly. It has a metal coat. It will protect the overlord. A blast or a beam will help.
 > A beam from up high. It can hit a target at the far end of the map. Keep the beam on one target, and it will burn more and more. Aim it at the strong one to hit the overlord.
 > The beam can jump from one target to the next, three in a row.
 > One strong beam. It can melt the overlord.
@@ -153,4 +153,4 @@ Tap checks (one is picked at random; sentence numbers count from 1):
 | Long | 2 | metal | steel, stone |
 | Long | 6 | far | close, high |
 | Long | 7 | foot | top, gate |
-| Long | 10 | quiet | dark, cold |
+| Long | 10 | quiet | cold, clear |

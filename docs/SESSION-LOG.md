@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 22, 2026: W6-L5 Overlord Spire stage 2, code and prompts (Opus)
+
+Studio d98aaf4, read only; all code on a scratch copy. Prewritten: S-359 (level, words, runes, lock groups, scenes, stand-in on Storm Gantry's map), S-360 (48 orders, Seal "The Fortress Went Dark"), S-362 (Orbital Laser, Escort Gunship, Overlord with OVERLORD_RULES in game and Lab, Sweeping Orbit as real jumps), S-363 (traced map, ground, waves, health), S-364 (seven scout texts). Audio prompt S-361 (alone, behind, escort, overlord, zigzag; added to word-ipa.json, so check:audio lists those five as missing until it runs). S-365 is AI Studio's drawing. S-366 (new, every level): punctuation stays with its word; a lone full stop showed in the Seal at 1093 x 614; the no-break span took it from 10 to 0 cases on a sample page (a word-joiner character did not help). Edits applied in order equal the tested tree. Tests: unit 8/9 (ninth = the five clips) and 6/6, browser 36/36 at both sizes, W6-L4 31/31, W5-L5 28/28, golden W6-L2 to W6-L4 and W5-L5 0 moved, Lab same as stage 1b. The Rift label moved right of the gate on this level (it covered the boss's name bar). Mr. Scott: the four S-357 clips sound fine; closed. Not tested: audio, real mic, Chromebook, S-365, S-366. Next: he runs the Words batch; then Sonnet checks it and rebuilds the listening page.
+
+---
+
 ## Dec 22, 2026: W6-L5 Overlord Spire stage 1b, the traced map (Opus)
 
 Studio pulled read only (d98aaf4: the map and three sprites, art only; lint and build pass). Trace in `tools/placement/w6l5/` (README there): corners from colour runs, sky and props by hand on 2x crops; the Anchor moved to the lamp, where the painted road ends; terrace railings cut at the foot of the posts (cutting the whole drawing left 552 spots); 650 legal spots (docs/W6-L5-map-traced.jpg). Scratch copy: `BUILD_GROUND['w6-l5']` added, patch_overlord.py run. Coverage 1.15. At the sketch health the robot read 99 / 84 / 54 / 45, too easy, so health was swept again: 0.20 / 0.42 / 0.38 / 0.38 (robot 99 / 75 / 43 / 30). Plan A searched again on the real map (planopt.mts, 4 seeds): Expert 8 of 8 on the report seeds and on fresh ones. Rule 3 worst 5 under (Harpoon). Ground-hold passes. Test Plans at Normal 0.42 are fair apart from the camo gate; watch for stage 6: a plan of only Rocket Launchers, or only Plasma Cannons, wins Hard 6 of 8. Not tested: any browser play, audio, the real mic, a Chromebook. Next: stage 2.

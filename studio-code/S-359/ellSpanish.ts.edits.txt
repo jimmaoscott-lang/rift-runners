@@ -1,0 +1,32 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit d98aaf4. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2377; inside: export const SPANISH_CUTSCENE_CAPTIONS: Record<string, string[]> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w6-l04-def-v1-1': [
+    'Las criaturas del rift tomaron la grúa. Reagrúpate e inténtalo de nuevo.',
+  ],
+  'w5-l04-def-v1-1': [
+    'Las criaturas del rift tomaron la cresta. Reagrúpate e inténtalo de nuevo.',
+  ],
+----- REPLACE it with this exact text -----
+  'w6-l04-def-v1-1': [
+    'Las criaturas del rift tomaron la grúa. Reagrúpate e inténtalo de nuevo.',
+  ],
+  // S-359 (Claude). New lines for the Spanish teacher review.
+  'w6-l05-open-v1-1': [
+    'La Torre del Supremo. El robot que manda en la fortaleza del cielo espera detrás de la puerta. Usa todas las formas que conoces de separar una palabra y defiende el faro.',
+  ],
+  'w6-l05-vic-v1-1': [
+    'La fortaleza quedó a oscuras. El puerto aéreo está a salvo.',
+  ],
+  'w6-l05-def-v1-1': [
+    'Las criaturas del rift tomaron el faro. Reagrúpate e inténtalo de nuevo.',
+  ],
+  'w5-l04-def-v1-1': [
+    'Las criaturas del rift tomaron la cresta. Reagrúpate e inténtalo de nuevo.',
+  ],
+----- END EDIT -----

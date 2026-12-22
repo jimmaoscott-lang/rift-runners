@@ -1,0 +1,134 @@
+EDITS FOR src/balance/sim.ts  (5 edits)
+Written and tested by Claude on Studio commit d98aaf4 with S-359 and S-360. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 27) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  HERO_POWER_ORDER,
+  LEVIATHAN_RULES,
+  ERUPTION_RULES,
+  HERO_POWERS,
+  HeroPowerId,
+  LevelConfig,
+----- REPLACE it with this exact text -----
+  HERO_POWER_ORDER,
+  LEVIATHAN_RULES,
+  ERUPTION_RULES,
+  OVERLORD_RULES,
+  startTargetMode,
+  HERO_POWERS,
+  HeroPowerId,
+  LevelConfig,
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 1637; inside: constructor(input: SimInput) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      pad,
+      level: 1,
+      spec: null,
+      // S-209: aim like the game (CanvasBattleEngine): only the Rail Turret starts on Strongest. The Harpoon Gun shares the rail behavior but starts on First.
+      targetMode: targetMode ?? (type === 'rail' ? 'strong' : 'first'),
+      spent: cfg.cost,
+      cd: 0,
+      freezeCd: 4,
+----- REPLACE it with this exact text -----
+      pad,
+      level: 1,
+      spec: null,
+      // S-209: aim like the game (CanvasBattleEngine): the Rail Turret and the Orbital Laser (S-362) start on Strongest. The Harpoon Gun shares the rail behavior but starts on First.
+      targetMode: targetMode ?? startTargetMode(type),
+      spent: cfg.cost,
+      cd: 0,
+      freezeCd: 4,
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 2450; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            }
+          }
+        }
+      } else if (cr.type === 'ironwarden') {
+        // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
+        cr.abilityCd -= dt;
+----- REPLACE it with this exact text -----
+            }
+          }
+        }
+      } else if (cr.type === 'overlord') {
+        // S-362 Escort Call (as in the game): under each share in OVERLORD_RULES.callAt it sends out Escort Gunships.
+        const frac = cr.hp / Math.max(1, cr.maxHp);
+        const k = cr.summonsUsed / Math.max(1, OVERLORD_RULES.callCount);
+        if (k < OVERLORD_RULES.callAt.length && frac < OVERLORD_RULES.callAt[k]) {
+          cr.summonsUsed += OVERLORD_RULES.callCount;
+          for (let j = 0; j < OVERLORD_RULES.callCount; j++) {
+            this.spawnCreature('gunship', OVERLORD_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 0.5) * 22);
+          }
+        }
+      } else if (cr.type === 'ironwarden') {
+        // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
+        cr.abilityCd -= dt;
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 2781; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              def.cd = 1 / (st.rate || 1.5);
+              def.facingLeft = target.x < def.pad.x;
+              // S-258: Twin Laser's second beam (as in the game): the next creature in range takes 86%.
+              const twinSecond =
+                isLaser && def.spec === 'a'
+                  ? this.sortTargetsByPriority(
+                      this.creatures.filter(
+                        (cr) =>
+----- REPLACE it with this exact text -----
+              def.cd = 1 / (st.rate || 1.5);
+              def.facingLeft = target.x < def.pad.x;
+              // S-258: Twin Laser's second beam (as in the game): the next creature in range takes 86%.
+              // S-362: Sweeping Orbit has its own hops (below), so it takes no Twin Laser beam.
+              const twinSecond =
+                isLaser && def.type !== 'orbital' && def.spec === 'a'
+                  ? this.sortTargetsByPriority(
+                      this.creatures.filter(
+                        (cr) =>
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 2800; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                armorPierce: this.powerPlanRules && def.type === 'tesla',
+              });
+              if (twinSecond) this.damageCreature(twinSecond, Math.round(hitDmg * 0.86), { damageType: 'electric' });
+            } else {
+              def.beamTargetId = null;
+              def.beamStacks = 0;
+----- REPLACE it with this exact text -----
+                armorPierce: this.powerPlanRules && def.type === 'tesla',
+              });
+              if (twinSecond) this.damageCreature(twinSecond, Math.round(hitDmg * 0.86), { damageType: 'electric' });
+              // S-362 Sweeping Orbit (as in the game): the beam jumps to the closest creature within chainRange, up to
+              // chain creatures, each hop 86% of the one before.
+              if (def.type === 'orbital' && (st.chain || 1) > 1) {
+                const struck: CreatureRuntime[] = [target];
+                while (struck.length < (st.chain || 1)) {
+                  const prev = struck[struck.length - 1];
+                  let next: CreatureRuntime | null = null;
+                  let best = (st.chainRange || 4.5) * RANGE_UNIT_PX;
+                  for (const cand of this.creatures) {
+                    if (!cand.alive || struck.includes(cand) || !this.canTarget(cand) || laserCannotHurt(cand.cfg)) continue;
+                    const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                    if (d <= best) {
+                      best = d;
+                      next = cand;
+                    }
+                  }
+                  if (!next) break;
+                  struck.push(next);
+                }
+                struck.slice(1).forEach((cr, i) => {
+                  this.damageCreature(cr, Math.round(hitDmg * Math.max(0.55, Math.pow(0.86, i + 1))), { damageType: 'electric' });
+                });
+              }
+            } else {
+              def.beamTargetId = null;
+              def.beamStacks = 0;
+----- END EDIT -----

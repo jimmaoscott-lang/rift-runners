@@ -1,0 +1,240 @@
+EDITS FOR src/data/level1.ts  (7 edits)
+Written and tested by Claude on Studio commit d98aaf4. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 7 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 7 (near line 1; inside: export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6';) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6';
+export type VowelKey = 'a' | 'e' | 'i' | 'o' | 'u';
+export type PatternKey = VowelKey | (string & {});
+export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | 'w6-l2' | 'w6-l3' | 'w6-l4' | (string & {});
+export type DifficultyId = 'easy' | 'normal' | 'hard' | 'expert';
+
+export interface DifficultyConfig {
+----- REPLACE it with this exact text -----
+export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6';
+export type VowelKey = 'a' | 'e' | 'i' | 'o' | 'u';
+export type PatternKey = VowelKey | (string & {});
+export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | 'w6-l2' | 'w6-l3' | 'w6-l4' | 'w6-l5' | (string & {});
+export type DifficultyId = 'easy' | 'normal' | 'hard' | 'expert';
+
+export interface DifficultyConfig {
+----- END EDIT -----
+
+===== EDIT 2 of 7 (near line 10797; inside: function pickWords(pool: WordEntry[], names: string[]): WordEntry[] {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+function pickWords(pool: WordEntry[], names: string[]): WordEntry[] {
+  return names.map((n) => {
+    const e = pool.find((x) => x.w === n);
+    if (!e) throw new Error('W5-L5 word is not in an earlier bank: ' + n);
+    return e;
+  });
+}
+----- REPLACE it with this exact text -----
+function pickWords(pool: WordEntry[], names: string[]): WordEntry[] {
+  return names.map((n) => {
+    const e = pool.find((x) => x.w === n);
+    if (!e) throw new Error('Boss level word is not in an earlier bank: ' + n);
+    return e;
+  });
+}
+----- END EDIT -----
+
+===== EDIT 3 of 7 (near line 12548; inside: export const W6_LEVEL4: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    'The top of a steel frame in a storm, with one cross beam both roads must walk. Hold the storm rod while you read long words.',
+  wordsSummary: 'long words in three or four parts (fan|tas|tic) and two vowels that split (li|on), plus runes',
+  rewardSummary: 'Storm Gantry held',
+  nextLevelId: undefined,
+  vowels: ['multi3', 'v_v'],
+  runeRate: 0.15,
+  realWords: W6_L4_REAL_WORDS,
+----- REPLACE it with this exact text -----
+    'The top of a steel frame in a storm, with one cross beam both roads must walk. Hold the storm rod while you read long words.',
+  wordsSummary: 'long words in three or four parts (fan|tas|tic) and two vowels that split (li|on), plus runes',
+  rewardSummary: 'Storm Gantry held',
+  nextLevelId: 'w6-l5', // S-359
+  vowels: ['multi3', 'v_v'],
+  runeRate: 0.15,
+  realWords: W6_L4_REAL_WORDS,
+----- END EDIT -----
+
+===== EDIT 4 of 7 (near line 12627; inside: export const W6_LEVEL4: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  trapPower: undefined,
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+  { hp: 1.0, groups: [
+----- REPLACE it with this exact text -----
+  trapPower: undefined,
+};
+
+// ---------------------------------------------------------------------------
+// S-359 (Claude, Dec 22): World 6 · Level 5, Overlord Spire, the World 6 boss level. The boss review: every way to split
+// a word. Four locks by the split (lockGroups): two consonants in the middle (vccv, compound, vcccv); one consonant
+// (open, flex); consonant-le (cle); long words (multi3, v_v). Every word and rune comes from W6-L1 to W6-L4 with the
+// same tiles, tap choices, speech rule and clip, so they are picked from those banks by name (sky, fly, happy and heavy
+// are review and fill no lock). Do not add, drop or change a word without Claude. Until the World batch it borrows Storm
+// Gantry's map, towers, waves and health (stand-in, like S-276).
+// ---------------------------------------------------------------------------
+export const W6_L5_REAL_WORDS: WordEntry[] = pickWords(
+  [...W6_L1_REAL_WORDS, ...W6_L2_REAL_WORDS, ...W6_L3_REAL_WORDS, ...W6_L4_REAL_WORDS],
+  [
+  'target', 'signal', 'magnet', 'helmet', 'cannon', 'rescue', 'attack', 'impact', 'airship', 'lookout', 'takeoff', 'spaceship',
+  'monster', 'fortress', 'explode', 'hundred', 'robot', 'pilot', 'hero', 'zero', 'final', 'secret', 'broken', 'bonus',
+  'radar', 'program', 'protect', 'planet', 'comet', 'metal', 'level', 'finish', 'battle', 'puzzle', 'simple', 'single',
+  'handle', 'temple', 'jungle', 'struggle', 'shuttle', 'throttle', 'table', 'cable', 'noble', 'eagle', 'fantastic', 'gigantic',
+  'magnetic', 'electric', 'satellite', 'helicopter', 'altitude', 'hurricane', 'volcano', 'enemy', 'giant', 'lion', 'riot', 'fuel',
+  'sky', 'fly', 'happy', 'heavy',
+  ]
+);
+
+export const W6_L5_RUNES: WordEntry[] = pickWords(
+  [...W6_L1_RUNES, ...W6_L2_RUNES, ...W6_L3_RUNES, ...W6_L4_RUNES],
+  [
+  'hupjen', 'vumfom', 'natfop', 'prufeg', 'smojod', 'frodib', 'blupple', 'pruggle', 'fluddle', 'blinfatep', 'zinkodeb', 'voem',
+  ]
+);
+
+export const W6_L5_CUTSCENES: Record<CutsceneId, CutsceneScript> = {
+  opening: {
+    id: 'opening',
+    title: 'Overlord Spire',
+    subtitle: 'World 6 · Level 5 Opening',
+    beats: [
+      {
+        id: 'w6-l05-open-v1-1',
+        image: '/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg',
+        motion: 'zoom',
+        durationMs: 8000,
+        speaker: 'The Rift Warden',
+        voiceText: '',
+        captions: [
+          'Overlord Spire. The robot in charge of the sky fortress waits behind the gate. Use every way you know to split a word, and hold the beacon.',
+        ],
+        accent: 'cyan',
+      },
+    ],
+  },
+  victory: {
+    id: 'victory',
+    title: 'The Fortress Went Dark',
+    subtitle: 'World 6 · Level 5 Victory',
+    beats: [
+      {
+        id: 'w6-l05-vic-v1-1',
+        image: '/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg',
+        motion: 'lift',
+        durationMs: 8000,
+        speaker: 'The Rift Warden',
+        voiceText: '',
+        captions: [
+          'The fortress went dark. The skyport is safe.',
+        ],
+        accent: 'cyan',
+      },
+    ],
+  },
+  defeat: {
+    id: 'defeat',
+    title: 'The Beacon Fell',
+    subtitle: 'World 6 · Level 5 Defeat',
+    beats: [
+      {
+        id: 'w6-l05-def-v1-1',
+        image: '/src/assets/images/cutscene_defeat_breach_1795457392970.jpg',
+        motion: 'zoom',
+        durationMs: 8000,
+        speaker: 'The Rift Warden',
+        voiceText: '',
+        captions: [
+          'Rift creatures took the beacon. Regroup and try again.',
+        ],
+        accent: 'crimson',
+      },
+    ],
+  },
+};
+
+export const W6_LEVEL5: LevelConfig = {
+  ...W6_LEVEL4,
+  id: 'w6-l5',
+  num: 5,
+  name: 'Overlord Spire',
+  headline: 'Hold Overlord Spire',
+  description:
+    'A fortress high in the sky, with one road down four terraces from the gate. Hold the beacon while you read words split every way you know.',
+  wordsSummary: 'every way to split a word: tar|get, ro|bot, met|al, bat|tle, fan|tas|tic, li|on, plus review words and runes',
+  rewardSummary: 'The fortress went dark. World 6 complete',
+  nextLevelId: undefined,
+  vowels: ['vccv', 'open', 'cle', 'multi3'],
+  lockGroups: { compound: 'vccv', vcccv: 'vccv', flex: 'open', v_v: 'multi3' },
+  runeRate: 0.15,
+  realWords: W6_L5_REAL_WORDS,
+  runes: W6_L5_RUNES,
+  cutscenes: W6_L5_CUTSCENES,
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+  { hp: 1.0, groups: [
+----- END EDIT -----
+
+===== EDIT 5 of 7 (near line 12691; inside: export const LEVELS: Record<string, LevelConfig> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w6-l2': W6_LEVEL2,
+  'w6-l3': W6_LEVEL3,
+  'w6-l4': W6_LEVEL4,
+};
+
+export const LEVEL_ORDER: LevelId[] = [
+----- REPLACE it with this exact text -----
+  'w6-l2': W6_LEVEL2,
+  'w6-l3': W6_LEVEL3,
+  'w6-l4': W6_LEVEL4,
+  'w6-l5': W6_LEVEL5,
+};
+
+export const LEVEL_ORDER: LevelId[] = [
+----- END EDIT -----
+
+===== EDIT 6 of 7 (near line 12724; inside: export const LEVEL_ORDER: LevelId[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w6-l2',
+  'w6-l3',
+  'w6-l4',
+];
+
+export interface WorldDef {
+----- REPLACE it with this exact text -----
+  'w6-l2',
+  'w6-l3',
+  'w6-l4',
+  'w6-l5',
+];
+
+export interface WorldDef {
+----- END EDIT -----
+
+===== EDIT 7 of 7 (near line 12776; inside: export const WORLDS: Record<string, WorldDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    num: 6,
+    name: 'World 6: Skyport Zero',
+    subtitle: 'Words in Two Parts (compound words, VC/CV and more) · Open Sky',
+    levelIds: ['w6-l1', 'w6-l2', 'w6-l3', 'w6-l4'],
+  },
+};
+export const WORLD_ORDER: WorldId[] = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'];
+----- REPLACE it with this exact text -----
+    num: 6,
+    name: 'World 6: Skyport Zero',
+    subtitle: 'Words in Two Parts (compound words, VC/CV and more) · Open Sky',
+    levelIds: ['w6-l1', 'w6-l2', 'w6-l3', 'w6-l4', 'w6-l5'],
+  },
+};
+export const WORLD_ORDER: WorldId[] = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'];
+----- END EDIT -----

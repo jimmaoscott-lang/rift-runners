@@ -1,0 +1,53 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (1 edit)
+Written and tested by Claude on Studio commit d98aaf4 with S-359, S-360 and S-362. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 14555; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 'The Rift · final wave ready'
+        : 'The Rift · quiet';
+    const riftLabelY = this.riftPos.y - 62 < 130 ? this.riftPos.y + 74 : this.riftPos.y - 62;
+    this.drawWorldPill(ctx, this.riftPos.x + 28, riftLabelY, riftLabel, '#d946ef', '#fdf4ff');
+
+    // 2. "Rift Anchor 20/20" badge neatly below the Anchor Crystal. On Charger Ridge the Anchor sits at the very bottom
+    // of the painting, so there the badge goes above it and the Rift Locks bar cannot cover it. (S-272)
+    // S-317: Cloud Deck's beacon sits low too, so its badge goes above the crystal from the start (as S-300 and S-311).
+    // S-331: and Storm Gantry's storm rod.
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      this.campPos.x,
+      this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.campPos.y + 44,
+      anchorLabel,
+      this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+      '#ecfeff'
+----- REPLACE it with this exact text -----
+        ? 'The Rift · final wave ready'
+        : 'The Rift · quiet';
+    const riftLabelY = this.riftPos.y - 62 < 130 ? this.riftPos.y + 74 : this.riftPos.y - 62;
+    // S-363: on Overlord Spire the label sits to the right of the gate, clear of the road and the boss's name bar.
+    const riftBesideGate = this.level.id === 'w6-l5';
+    this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : this.riftPos.x + 28,
+      riftBesideGate ? this.riftPos.y + 20 : riftLabelY,
+      riftLabel,
+      '#d946ef',
+      '#fdf4ff'
+    );
+
+    // 2. "Rift Anchor 20/20" badge neatly below the Anchor Crystal. On Charger Ridge the Anchor sits at the very bottom
+    // of the painting, so there the badge goes above it and the Rift Locks bar cannot cover it. (S-272)
+    // S-317: Cloud Deck's beacon sits low too, so its badge goes above the crystal from the start (as S-300 and S-311).
+    // S-331: and Storm Gantry's storm rod. S-363: Overlord Spire's lamp is tall, so its badge goes below the lamp's foot.
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      this.campPos.x,
+      this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
+      anchorLabel,
+      this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+      '#ecfeff'
+----- END EDIT -----

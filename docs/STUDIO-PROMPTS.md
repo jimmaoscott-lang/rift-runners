@@ -4,6 +4,324 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## W6-L5 Overlord Spire: the Words batch and the World batch (stage 2, Dec 22)
+
+The World 6 boss level. Run one prompt at a time, in this order.
+
+**Words batch**
+1. **S-359** (the level, its words and locks). No sync.
+2. **S-360** (battle orders and the Rift Seal). No sync.
+3. **S-361** (five new word clips). **Sync now.**
+
+**World batch** (it may run the same day; it does not wait for the listening check)
+1. **S-362** (Orbital Laser, Escort Gunship, the Overlord). No sync.
+2. **S-363** (map, waves and health). No sync.
+3. **S-364** (scout reports). **Sync now.**
+4. **S-365** (how the beam, the boss and the gunships look). **Sync now.**
+5. **S-366** (a full stop never drops to a line by itself). **Sync now.**
+
+Then tell Claude for the stage 6 test. The boss victory video comes later, when Mr. Scott has clips for it.
+
+---
+
+## S-359: Overlord Spire words and locks
+
+Status: ready
+Prewritten code: yes, [studio-code/S-359](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-359)
+Goes with: W6-L5 stage 3 (Build A, Words). First in the batch.
+
+Why: World 6 taught one way to split a word in each level. The boss mixes all four, with words students have already met.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-359: Overlord Spire words and locks. Do only this task.
+
+This is prewritten code: copy studio-code/S-359 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/TitleScreen.tsx, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-359.patch.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before. The Overlord Spire painting and its three sprites are already in src/assets/images; do not change them.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 6 Level 5 is Overlord Spire, the World 6 boss. It reviews every way to split a word. Its 64 words and 12 runes all come from W6-L1 to W6-L4, from Claude's list only. Four Rift Locks: VC/CV (with compounds and VCCCV words), open (with the flex), c + le, and long word (with V/V). (Claude, Dec 22, S-359)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-359: Overlord Spire words and locks (studio-code/S-359)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. World 6 shows Level 5, Overlord Spire, as a boss level. It looks like Storm Gantry until S-363. That is fine.
+3. Start it: the four locks say VC/CV, open, c + le and long word. Read one word: its lock fills by one.
+4. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-359; s359_360.test.mts after S-360.
+
+---
+
+## S-360: Overlord Spire battle orders and Rift Seal
+
+Status: ready
+Prewritten code: yes, [studio-code/S-360](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-360)
+Goes with: W6-L5 stage 3. Run after S-359.
+
+Why: 48 battle orders, and the World 6 passage students read to close the rift.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-360: Overlord Spire battle orders and Rift Seal. Do only this task. S-359 must already be built.
+
+This is prewritten code: copy studio-code/S-360 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/riftSeal.ts: use the .edits.txt file with the same name.
+Do not copy S-360.patch or s359_360.test.mts.
+Leave alone: every other file. Every older level's orders and Seals must stay as they are.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Overlord Spire cards call the Skyport Overlord "the overlord", the Escort Gunship "the escort", the Orbital Laser "the sky beam" or "the beam", the Rift Anchor "the beacon", and the level "the fortress". No card says gun, tower, mech, missile, drone or orbital. The World 6 Rift Seal is "The Fortress Went Dark". (Claude, Dec 22, S-360)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-360: Overlord Spire battle orders and Rift Seal (studio-code/S-360)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Overlord Spire to Wave 3: a Battle Order opens, and its words can be tapped and heard.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-360; s359_360.test.mts.
+
+---
+
+## S-361: Five new clips for the Overlord Spire cards
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W6-L5 stage 3. Run after S-360. Sync now.
+
+Why: Every card word can be tapped and heard. Five words in the orders, scout reports, Intel cards and the Seal have no clip yet. Everything else is recorded already.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-361: record 5 new word clips into words2. Audio only: change no code. Do only this task. S-360 must already be built.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda, American English, one word, normal speed, no pause in the middle. Give the voice the real word in the first column. Save each clip under that word.
+
+| Word | How it sounds | IPA | Must NOT sound like |
+| alone | uh-LOHN (LOHN rhymes with bone) | /əˈloʊn/ | along, a loan (two words) |
+| behind | bih-HYND (HYND rhymes with find) | /bɪˈhaɪnd/ | be hind (two words), beyond |
+| escort | ESS-kort, stress on the first part (the noun, "an escort") | /ˈɛskɔɹt/ | ess-KORT (stress on the second part) |
+| overlord | OH-ver-lord, stress on the first part | /ˈoʊvɚlɔɹd/ | over lord (two words), overload |
+| zigzag | ZIG-zag, stress on the first part | /ˈzɪgzæg/ | zig zag (two words) |
+
+Record with the process in docs/VOICE-RECORDING.md. The blind check must hear the word itself with the stress shown. Up to 5 tries per word; if a word still fails, leave it out, finish the rest and name it in your reply.
+In your reply, list each word with what the blind check heard and how many tries it took.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append the 5 takes to the end of public/assets/audio/words2/sprite.mp3 and add their 5 entries to public/assets/audio/words2/manifest.json. Do not move any other clip.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 364 "en" clips". None of the 5 words may appear on a FAIL line.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-361: recorded alone, behind, escort, overlord and zigzag in words2 (Overlord Spire cards)" with the check:audio summary and what the blind check heard for each.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 364 clips and words/ closed.
+2. AI Studio's reply lists all 5 words.
+3. **Sync now.** Then go on to S-362.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 5 words at its end, nothing else moved; words/ unchanged; check:audio; s359_360.test.mts with CLIPS=1, 9 of 9; rebuild the listening page (5 under Changed only).
+
+---
+
+## S-362: Orbital Laser, Escort Gunship and the Skyport Overlord
+
+Status: ready
+Prewritten code: yes, [studio-code/S-362](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-362)
+Goes with: W6-L5 stage 5 (Build B, World). Run after S-361 is synced.
+
+Why: World 6's last tower, a heavy flier and the World 6 boss.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-362: Orbital Laser, Escort Gunship and the Skyport Overlord. Do only this task. S-360 must already be built.
+
+This is prewritten code: copy studio-code/S-362 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/balance/planned/plannedLevels.ts, src/balance/sim.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
+Do not copy S-362.patch or s362_364.test.mts.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before. The pictures are already in src/assets/images; do not change them.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Orbital Laser reaches the whole map (reach 30), ground and air, laser damage (it passes a shell; a metal coat cuts it). It holds one target and burns harder with each hit, and it starts on "strong". Sweeping Orbit and Focused Orbit both open with the tower. (Claude, W6-L5 brief, S-362)
+- The Skyport Overlord has 3,600 health, a metal coat and a shell, and nothing can hold it in place. Escort Call: at two thirds and at one third of its health it sends out 2 Escort Gunships; no shell pulse. The same rule runs in the Balance Lab. (Mr. Scott, Dec 21, S-362)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-362: Orbital Laser, Escort Gunship and the Skyport Overlord (studio-code/S-362)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Overlord Spire still looks like Storm Gantry until S-363. That is fine.
+3. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-362; s362_364.test.mts after S-364; golden plans 0 moved.
+
+---
+
+## S-363: Overlord Spire map, waves and health
+
+Status: ready
+Prewritten code: yes, [studio-code/S-363](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-363)
+Goes with: W6-L5 stage 5. Run after S-362.
+
+Why: The traced map, its tower ground, seven waves, and the health the smart plans set.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-363: Overlord Spire map, waves and health. Do only this task. S-362 must already be built.
+
+This is prewritten code: copy studio-code/S-363 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts, src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-363.patch.
+Leave alone: every other file. The Overlord Spire painting is already in src/assets/images; do not change it. Every older level must play as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Overlord Spire (W6-L5) map, as sketched and painted (Mr. Scott, Dec 21 and 22): one road from the gate down four terraces to the signal lamp (the Rift Anchor). The open sky, the fortress and the lamp take no tower. No bridges.
+- The Overlord comes near the end of the Final Wave, fifth of six groups, with Jet Troopers right behind it. (Mr. Scott, Dec 21, S-363)
+- Overlord Spire health: Easy 0.20, Normal 0.42, Hard 0.38, Expert 0.38; 820 start crystals; full trap power. Easy has its own wave list at 0.6 of every count. The Rift Anchor badge sits below the lamp and the Rift label sits to the right of the gate. (Claude, Dec 22, smart plans on the traced map, S-363)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-363: Overlord Spire map, waves and health (studio-code/S-363)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Overlord Spire: you see the fortress gate at the top, one road back and forth down four terraces, and the lamp at the bottom with "Rift Anchor 20/20" below it.
+3. Try to place a tower on the clouds: it says "No tower can stand in open sky".
+4. Do not sync yet.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-363; Lab BUILT=1 plan A Expert 8 of 8; w6l5_play.py.
+
+---
+
+## S-364: Overlord Spire scout reports
+
+Status: ready
+Prewritten code: yes, [studio-code/S-364](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-364)
+Goes with: W6-L5 stage 5. Run after S-363. Sync now.
+
+Why: Six scout reports a battle, each with its own question. Wave 7 has two texts, with and without the Overlord.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-364: Overlord Spire scout reports. Do only this task. S-363 must already be built.
+
+This is prewritten code: copy studio-code/S-364 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy S-364.patch.
+Leave alone: every other file. Every older level's scout reports must stay as they are.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Overlord Spire scout reports use the World 6 question kinds. Wave 7 has two texts (with the overlord when the locks are full, without it when they are not) that share one question and one answer. (Claude, Dec 22, S-364)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-364: Overlord Spire scout reports (studio-code/S-364)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Overlord Spire to Wave 2: a scout report opens and asks "What will the escort follow?".
+3. **Sync now.** Then run S-365.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-364; s362_364.test.mts 6 of 6; w6l5_play.py at both sizes.
+
+---
+
+## S-365: Overlord Spire looks
+
+Status: ready
+Prewritten code: no
+Goes with: W6-L5 stage 5. Run after S-364 is synced. Sync now.
+
+Why: Claude's code draws a plain beam and stands the boss on its picture. The look is AI Studio's job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-365: Overlord Spire looks. Do only this task. S-364 must already be built and synced.
+
+All drawing is in src/game/CanvasBattleEngine.ts.
+1. The sky beam (drawSkyBeams). It comes straight down from the top of the screen onto the creature it holds, and it follows that creature. Make it look like one strong blue and white beam with a soft glow and a small ring of light where it lands. It must keep getting wider as def.beamStacks goes up, and stay thin enough to see the creature under it. The jumps of Sweeping Orbit (hop 1 and 2) stay thinner than the first beam. The beam is steady: it never blinks, and it never fades in and out over and over.
+2. The Orbital Laser. While its beam is on, the dish glows softly in the same blue. It must be easy to tell which tower owns the beam: draw a thin, faint blue line from the dish straight up to the top of the screen.
+3. The Skyport Overlord (sprite_skyport_overlord_1797947532384.jpg). It walks slowly and heavily, and its cape sways a little. Draw a thin blue shell ring around its body, like the other shelled creatures, so a student can see it has a shell. When a hit is cut by the shell, the ring brightens softly for about 0.3 seconds. Do not start a new brightening until the last one has ended.
+4. Escort Call. When the Overlord sends out its two Escort Gunships, they fly out from behind its back, one to each side, and reach their places in about 0.6 seconds. This is drawing only: use a drawing offset that shrinks to zero, and change no creature's place, path or speed. Keep the words "ESCORT CALL!" above the boss.
+5. The Escort Gunship (sprite_escort_gunship_1797947531530.jpg). It hovers with a gentle bob, and its two turbines spin.
+6. When the Overlord falls, it drops to one knee and breaks apart over about 1 second with a soft blue glow. No white screen and no flash.
+No flashing: nothing may blink or flash the screen. Follow the calm motion setting (this.isCalmMotion()): one beam width, no cape sway, no bob, no turbine spin, and the gunships appear in their places. Keep it light enough for a school Chromebook: no new blur filters, and no new shadowBlur on anything drawn every frame.
+Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not move the Rift Anchor badge, the Rift label or the boss's name bar. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-365: Overlord Spire looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Overlord Spire on Easy and build an Orbital Laser: a steady beam comes down from the sky onto a creature and slowly gets wider. Nothing flashes.
+3. Fill the four locks and reach the Final Wave: the Overlord has a thin blue ring. As its health drops, "ESCORT CALL!" shows and two gunships fly out, twice.
+4. **Sync now.** Then run S-366.
+
+CLAUDE TESTS AFTER:
+Diff is drawing only; s362_364.test.mts; w6l5_play.py at both sizes, normal and calm motion.
+
+---
+
+## S-366: A full stop never drops to a line by itself
+
+Status: ready
+Prewritten code: no (small display change)
+Goes with: found while testing Overlord Spire; it helps every level. Run last. Sync now.
+
+Why: A lone full stop at the start of a line is confusing for a student who is learning to track text. Claude tested this way of fixing it on a sample page: 10 lone marks at 107 widths before, none after.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-366: a full stop or comma never drops to a line by itself. Do only this task.
+
+The problem: on the reading cards each word is a button and the mark after it is a separate piece of text. When a line is full, the browser can put the full stop alone on the next line. It shows now in the Overlord Spire Rift Seal: "Then the overlord came out of the gate, huge and slow" and then "." on its own line, at the 1093 x 614 window size.
+
+Files to change: src/components/RiftSealScreen.tsx, src/components/BattleOrderCard.tsx, src/components/ScoutReportCard.tsx, docs/SESSION-LOG.md.
+In each place where these files draw the tokens of a sentence (toks.map, checkSentenceTokens.map, tokens.map and the same pattern elsewhere in the three files):
+- When the token after a word starts with punctuation, split that token into the marks before its first space and the rest.
+- Wrap the word and those marks together in one <span> with the class "whitespace-nowrap". Draw the rest, with its space, right after the span.
+- Do the same for a blank ("_____") and for a filled-in word, so their full stop stays with them too.
+- When the marks come before a word (an opening quote mark), leave them as they are.
+Change only how the pieces are grouped on the screen. Keep every word its own button, and keep every key, click handler, data-testid, color, size, highlight and missed-word mark.
+
+Leave alone: every other file, all passage text, sealTokens and the other token functions, speech checking, scoring, Spanish supports, save data.
+
+Must keep working: tapping any word to hear it; the reading highlight; the missed-word underline after reading aloud; the missing-word checks; the hide-the-report bonus.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-366: punctuation stays with its word on the Seal, order and scout cards."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open any Battle Order or scout report: tap a word and hear it, as before.
+3. **Sync now.** Then tell Claude.
+
+CLAUDE TESTS AFTER:
+No mark sits alone at the start of a line on any World 6 card or the W6-L5 Seal, at both window sizes; taps, highlights and tap checks as before; w6l5_play.py, w6l4_play.py.
+
+---
+
 ## Skyport Docks and Hangar Nine: four new tap choices (Dec 21, Test 159)
 
 Run in this order, one at a time:
@@ -15,7 +333,7 @@ Run in this order, one at a time:
 
 ## S-357: Record four new tap choice clips
 
-Status: built (Studio 9265f23, Dec 22, Test 160 passes)
+Status: built, tested (Studio 9265f23, Dec 22, Test 160 passes; Mr. Scott listened Dec 22: all four sound fine)
 Prewritten code: no (audio only)
 Goes with: S-358 (the rows that use them). Mr. Scott's listening list, Dec 21. Sync now.
 
@@ -64,7 +382,7 @@ words2 gains exactly the 4 keys at its end, nothing else moved; words/ unchanged
 
 ## S-358: Swap four tap choices the voice could not say
 
-Status: built (Studio f02d5b6, Dec 22, Test 160 passes)
+Status: built, tested (Studio f02d5b6, Dec 22, Test 160 passes; Mr. Scott listened Dec 22: all four sound fine)
 Prewritten code: yes, [studio-code/S-358](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-358) (tested on a scratch copy of 98a714c)
 Goes with: S-357 (clips first). Sync now.
 
@@ -112,7 +430,7 @@ Run in this order, one at a time:
 
 ## S-354: Four clips for the swapped Storm Gantry words, and the clip voices decision
 
-Status: ready
+Status: built, tested (Studio a38bd0c, Dec 21, Test 157)
 Prewritten code: no (audio and one BUILD.md line)
 Goes with: Mr. Scott's listening after S-353, Dec 21 (cruntifesp still says "tee"; anergy was not redone). W6-L4 stage 7. Sync now.
 

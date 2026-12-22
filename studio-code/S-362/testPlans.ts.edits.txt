@@ -1,0 +1,43 @@
+EDITS FOR src/balance/testPlans.ts  (2 edits)
+Written and tested by Claude on Studio commit d98aaf4 with S-359 and S-360. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 82; inside: const SPEC: Record<DefenderType, 'a' | 'b'> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  sonic: 'b',
+  radar: 'a',
+  missile: 'a',
+  shocktrap: 'a',
+};
+
+----- REPLACE it with this exact text -----
+  sonic: 'b',
+  radar: 'a',
+  missile: 'a',
+  orbital: 'b',
+  shocktrap: 'a',
+};
+
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 149; inside: const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-330: the Airship's card says hit it far from the base (the Silo reaches far); the Hornet's says it can not jam a trap.
+  airship: ['missile', 'rocket', 'drone'],
+  gundrone: ['spike', 'fog', 'shocktrap'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- REPLACE it with this exact text -----
+  // S-330: the Airship's card says hit it far from the base (the Silo reaches far); the Hornet's says it can not jam a trap.
+  airship: ['missile', 'rocket', 'drone'],
+  gundrone: ['spike', 'fog', 'shocktrap'],
+  // S-362: the Gunship is a flier with a metal coat (the orders say a blast or a beam); the boss card names the beam only.
+  gunship: ['missile', 'rocket', 'orbital'],
+  overlord: [],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- END EDIT -----

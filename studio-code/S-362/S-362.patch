@@ -1,0 +1,668 @@
+diff --git a/src/balance/planned/plannedLevels.ts b/src/balance/planned/plannedLevels.ts
+index 2b6fc7e..4e2ebb3 100644
+--- a/src/balance/planned/plannedLevels.ts
++++ b/src/balance/planned/plannedLevels.ts
+@@ -194,7 +194,7 @@ export function reachRatio(r: number | undefined): number {
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+ // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh), the Rocket Launcher the ninth (S-248), the Prism Tower the tenth (S-255).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital'
+ );
+ 
+ /**
+diff --git a/src/balance/sim.ts b/src/balance/sim.ts
+index aee8b3b..d4cad0d 100644
+--- a/src/balance/sim.ts
++++ b/src/balance/sim.ts
+@@ -27,6 +27,8 @@ import {
+   HERO_POWER_ORDER,
+   LEVIATHAN_RULES,
+   ERUPTION_RULES,
++  OVERLORD_RULES,
++  startTargetMode,
+   HERO_POWERS,
+   HeroPowerId,
+   LevelConfig,
+@@ -1637,8 +1639,8 @@ class HeadlessBattleSim {
+       pad,
+       level: 1,
+       spec: null,
+-      // S-209: aim like the game (CanvasBattleEngine): only the Rail Turret starts on Strongest. The Harpoon Gun shares the rail behavior but starts on First.
+-      targetMode: targetMode ?? (type === 'rail' ? 'strong' : 'first'),
++      // S-209: aim like the game (CanvasBattleEngine): the Rail Turret and the Orbital Laser (S-362) start on Strongest. The Harpoon Gun shares the rail behavior but starts on First.
++      targetMode: targetMode ?? startTargetMode(type),
+       spent: cfg.cost,
+       cd: 0,
+       freezeCd: 4,
+@@ -2450,6 +2452,16 @@ class HeadlessBattleSim {
+             }
+           }
+         }
++      } else if (cr.type === 'overlord') {
++        // S-362 Escort Call (as in the game): under each share in OVERLORD_RULES.callAt it sends out Escort Gunships.
++        const frac = cr.hp / Math.max(1, cr.maxHp);
++        const k = cr.summonsUsed / Math.max(1, OVERLORD_RULES.callCount);
++        if (k < OVERLORD_RULES.callAt.length && frac < OVERLORD_RULES.callAt[k]) {
++          cr.summonsUsed += OVERLORD_RULES.callCount;
++          for (let j = 0; j < OVERLORD_RULES.callCount; j++) {
++            this.spawnCreature('gunship', OVERLORD_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 0.5) * 22);
++          }
++        }
+       } else if (cr.type === 'ironwarden') {
+         // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
+         cr.abilityCd -= dt;
+@@ -2781,8 +2793,9 @@ class HeadlessBattleSim {
+               def.cd = 1 / (st.rate || 1.5);
+               def.facingLeft = target.x < def.pad.x;
+               // S-258: Twin Laser's second beam (as in the game): the next creature in range takes 86%.
++              // S-362: Sweeping Orbit has its own hops (below), so it takes no Twin Laser beam.
+               const twinSecond =
+-                isLaser && def.spec === 'a'
++                isLaser && def.type !== 'orbital' && def.spec === 'a'
+                   ? this.sortTargetsByPriority(
+                       this.creatures.filter(
+                         (cr) =>
+@@ -2800,6 +2813,29 @@ class HeadlessBattleSim {
+                 armorPierce: this.powerPlanRules && def.type === 'tesla',
+               });
+               if (twinSecond) this.damageCreature(twinSecond, Math.round(hitDmg * 0.86), { damageType: 'electric' });
++              // S-362 Sweeping Orbit (as in the game): the beam jumps to the closest creature within chainRange, up to
++              // chain creatures, each hop 86% of the one before.
++              if (def.type === 'orbital' && (st.chain || 1) > 1) {
++                const struck: CreatureRuntime[] = [target];
++                while (struck.length < (st.chain || 1)) {
++                  const prev = struck[struck.length - 1];
++                  let next: CreatureRuntime | null = null;
++                  let best = (st.chainRange || 4.5) * RANGE_UNIT_PX;
++                  for (const cand of this.creatures) {
++                    if (!cand.alive || struck.includes(cand) || !this.canTarget(cand) || laserCannotHurt(cand.cfg)) continue;
++                    const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
++                    if (d <= best) {
++                      best = d;
++                      next = cand;
++                    }
++                  }
++                  if (!next) break;
++                  struck.push(next);
++                }
++                struck.slice(1).forEach((cr, i) => {
++                  this.damageCreature(cr, Math.round(hitDmg * Math.max(0.55, Math.pow(0.86, i + 1))), { damageType: 'electric' });
++                });
++              }
+             } else {
+               def.beamTargetId = null;
+               def.beamStacks = 0;
+diff --git a/src/balance/testPlans.ts b/src/balance/testPlans.ts
+index dcade52..a10da53 100644
+--- a/src/balance/testPlans.ts
++++ b/src/balance/testPlans.ts
+@@ -82,6 +82,7 @@ const SPEC: Record<DefenderType, 'a' | 'b'> = {
+   sonic: 'b',
+   radar: 'a',
+   missile: 'a',
++  orbital: 'b',
+   shocktrap: 'a',
+ };
+ 
+@@ -149,6 +150,9 @@ const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {
+   // S-330: the Airship's card says hit it far from the base (the Silo reaches far); the Hornet's says it can not jam a trap.
+   airship: ['missile', 'rocket', 'drone'],
+   gundrone: ['spike', 'fog', 'shocktrap'],
++  // S-362: the Gunship is a flier with a metal coat (the orders say a blast or a beam); the boss card names the beam only.
++  gunship: ['missile', 'rocket', 'orbital'],
++  overlord: [],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index e866145..0c8e09a 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -1090,7 +1090,7 @@ export const BattleHUD: React.FC<BattleHUDProps> = ({
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar', 'missile'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar', 'missile', 'orbital'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index 7ea7466..b017e33 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1994,6 +1994,21 @@ export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {
+       },
+     },
+   },
++  // S-362 (Claude). New lines for the Spanish teacher review.
++  orbital: {
++    nameEs: 'Láser Orbital',
++    descEs: 'Un rayo desde lo alto. Puede golpear un blanco al otro extremo del mapa. Mantén el rayo en un blanco y quemará cada vez más. Apunta al más fuerte para golpear al jefe supremo.',
++    spec: {
++      a: {
++        nameEs: 'Órbita de Barrido',
++        descEs: 'El rayo puede saltar de un blanco al siguiente, tres seguidos.',
++      },
++      b: {
++        nameEs: 'Órbita Enfocada',
++        descEs: 'Un solo rayo fuerte. Puede derretir al jefe supremo.',
++      },
++    },
++  },
+ };
+ 
+ export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+diff --git a/src/data/intel.ts b/src/data/intel.ts
+index 6d3c08c..50558d5 100644
+--- a/src/data/intel.ts
++++ b/src/data/intel.ts
+@@ -362,6 +362,21 @@ export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {
+     esDoes: 'Un pequeño robot que vuela rápido. Pica un cañón cerca del camino y lo bloquea un momento.',
+     esBeats: 'No puede bloquear una trampa en el camino.',
+   },
++  // S-362 (Claude, W6-L5 brief). New Spanish lines for the Spanish teacher review.
++  gunship: {
++    id: 'gunship',
++    does: 'A big ship that can fly. It has a metal coat. It will protect the overlord.',
++    beats: 'A blast or a beam will help.',
++    esDoes: 'Una nave grande que puede volar. Tiene una capa de metal. Protege al jefe supremo.',
++    esBeats: 'Una explosión o un rayo ayudan.',
++  },
++  overlord: {
++    id: 'overlord',
++    does: 'The robot in charge of the fortress. It is huge and slow, with a metal coat and a shell. Hurt it, and it will send an escort to fly next to it.',
++    beats: 'A beam can pass the shell. No one can hold it in place.',
++    esDoes: 'El robot que manda en la fortaleza. Es enorme y lento, con una capa de metal y un escudo. Si lo hieres, envía una escolta que vuela a su lado.',
++    esBeats: 'Un rayo puede atravesar el escudo. Nadie puede sujetarlo.',
++  },
+   // S-236 (Claude, W5-L1 brief). From World 5 the cards have no audio, so the words stay easy to read.
+   // New Spanish lines for the Spanish teacher review.
+   magmaslug: {
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 8af473d..c2ae668 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -142,7 +142,8 @@ export type DefenderType =
+   | 'drone'
+   | 'sonic'
+   | 'radar'
+-  | 'missile';
++  | 'missile'
++  | 'orbital';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -226,7 +227,9 @@ export type CreatureType =
+   | 'cloudray'
+   | 'stormmech'
+   | 'airship'
+-  | 'gundrone';
++  | 'gundrone'
++  | 'gunship'
++  | 'overlord';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -2281,6 +2284,43 @@ export const DEFENDERS: Record<DefenderType, DefenderDef> = {
+       },
+     },
+   },
++  // S-362: Orbital Laser (World 6 Level 5). A beam from the sky with whole-map reach (30), ground and air, laser damage
++  // (it passes a shell, S-255; a metal coat cuts it). It holds one creature and burns harder with each hit (beamRamp, up
++  // to 7 steps); a new target starts cold. It starts on "strong" so it aims at the boss. Sweeping Orbit's beam jumps to
++  // up to three creatures close together (chain, chainRange). Both specialties open with the tower. The planned numbers
++  // (Power Plan, locked Dec 9). The Balance Lab fights it as a Laser Turret (behavior 'tesla'). Do not change without Claude.
++  orbital: {
++    id: 'orbital',
++    name: 'Orbital Laser',
++    shortName: 'Orbital',
++    desc: 'A beam from up high. It can hit a target at the far end of the map. Keep the beam on one target, and it will burn more and more. Aim it at the strong one to hit the overlord.',
++    kind: 'tower',
++    cost: 230,
++    up: [155, 230],
++    behavior: 'tesla',
++    damageType: 'laser',
++    levels: [
++      { dmg: 11.9, range: 30.0, rate: 1.0, chain: 1, beamRamp: 0.5 },
++      { dmg: 17.1, range: 30.0, rate: 1.0, chain: 1, beamRamp: 0.5 },
++      { dmg: 23.7, range: 30.0, rate: 1.0, chain: 1, beamRamp: 0.5 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Sweeping Orbit',
++        desc: 'The beam can jump from one target to the next, three in a row.',
++        cost: 300,
++        stats: { dmg: 23.7, range: 30.0, rate: 1.0, chain: 3, chainRange: 4.5, beamRamp: 0.5 },
++      },
++      b: {
++        id: 'b',
++        name: 'Focused Orbit',
++        desc: 'One strong beam. It can melt the overlord.',
++        cost: 300,
++        stats: { dmg: 31.6, range: 30.0, rate: 1.0, chain: 1, beamRamp: 0.8 },
++      },
++    },
++  },
+ };
+ 
+ // S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+@@ -2401,6 +2441,20 @@ export const ERUPTION_RULES = {
+   freezeSeconds: 2,
+ } as const;
+ 
++// S-362 (Claude, W6-L5 brief; Mr. Scott, Dec 21): the Skyport Overlord's Escort Call. Under each of these shares of its
++// health it sends out callCount Escort Gunships beside it. The game engine and the Balance Lab both read this. Do not
++// change without Claude.
++export const OVERLORD_RULES = {
++  callAt: [0.66, 0.33],
++  callCount: 2,
++  callHp: 1,
++} as const;
++
++/** S-362: towers that start on "strong" (the biggest creature). Every other tower starts on "first". Game and Lab. */
++export function startTargetMode(type: string): 'strong' | 'first' {
++  return type === 'rail' || type === 'orbital' ? 'strong' : 'first';
++}
++
+ // S-144 reward rule (Mr. Scott, Dec 9): each new tower's first specialty opens at Level 1 of the next world.
+ // Where it is still locked, the specialty shows this label in place of its price and cannot be bought.
+ export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {
+@@ -2450,6 +2504,7 @@ export const ALL_DEFENDER_ORDER: DefenderType[] = [
+   'sonic',
+   'radar',
+   'missile',
++  'orbital',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -3145,6 +3200,38 @@ export const CREATURES: Record<CreatureType, CreatureDef> = {
+     flying: true,
+     jam: { range: 3.5, every: 6, seconds: 2 },
+   },
++  // S-362: World 6 Level 5 creatures. The Escort Gunship flies and has a metal coat (40% off every hit), the planned
++  // numbers (Power Plan, locked Dec 9). The Skyport Overlord is the World 6 boss: a metal coat, a shell (shielded, the
++  // S-255 rule) and Escort Call (OVERLORD_RULES); no Golem or net can hold it. Health 3,600 from the smart plans (planned
++  // 6,200; Mr. Scott said yes Dec 21). Do not change without Claude.
++  gunship: {
++    id: 'gunship',
++    name: 'Escort Gunship',
++    hp: 600,
++    speed: 1.0,
++    anchor: 4,
++    shards: 14,
++    hit: 18,
++    size: 1.2,
++    flying: true,
++    armor: 0.4,
++  },
++  overlord: {
++    id: 'overlord',
++    name: 'The Skyport Overlord',
++    hp: 3600,
++    speed: 0.45,
++    anchor: 18,
++    shards: 130,
++    hit: 18,
++    size: 1.6,
++    isBoss: true,
++    slowResist: 0.6,
++    gravityResist: 0.95,
++    armor: 0.4,
++    shielded: true,
++    noHold: true,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+diff --git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+index 817f60d..686a9ec 100644
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -18,6 +18,8 @@ import {
+   FROSTFANG_RULES,
+   LEVIATHAN_RULES,
+   ERUPTION_RULES,
++  OVERLORD_RULES,
++  startTargetMode,
+   HARPOON_RULES,
+   HEALER_RULES,
+   isHealer,
+@@ -195,6 +197,8 @@ interface DefenderRuntime {
+   pulsePhase: number;
+   beamTargetId?: string | null;
+   beamStacks?: number;
++  /** S-362 Orbital Laser: the creatures under the sky beam right now (one, or up to three with Sweeping Orbit), for drawing. */
++  skyBeamIds?: string[];
+   pullCd?: number;
+   zapCd?: number;
+   kills: number;
+@@ -2196,7 +2200,7 @@ export class BattleEngine {
+       pad,
+       level: 1,
+       spec: null,
+-      targetMode: type === 'rail' ? 'strong' : 'first',
++      targetMode: startTargetMode(type),
+       spent: cfg.cost,
+       cd: 0,
+       freezeCd: 4,
+@@ -2751,6 +2755,8 @@ export class BattleEngine {
+             ? 'THE LEVIATHAN FALLS!'
+             : cr.type === 'ashtitan'
+             ? 'THE TITAN FALLS!'
++            : cr.type === 'overlord'
++            ? 'THE OVERLORD FALLS!'
+             : 'THORNKING FALLS!';
+         this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+         this.rings.push({
+@@ -3656,6 +3662,20 @@ export class BattleEngine {
+           this.spawnBurst(cr.x, cr.y - 10, '#38bdf8', 14);
+           this.spawnFloatingText(cr.x, cr.y - 124, 'DEEP CALL!', '#7dd3fc', 1.1);
+         }
++      } else if (cr.type === 'overlord') {
++        // S-362 The Skyport Overlord. Escort Call: under each share of its health in OVERLORD_RULES.callAt it sends out
++        // callCount Escort Gunships beside it. Same rule as the Balance Lab.
++        const frac = cr.hp / Math.max(1, cr.maxHp);
++        const k = cr.summonsUsed / Math.max(1, OVERLORD_RULES.callCount);
++        if (k < OVERLORD_RULES.callAt.length && frac < OVERLORD_RULES.callAt[k]) {
++          cr.summonsUsed += OVERLORD_RULES.callCount;
++          for (let j = 0; j < OVERLORD_RULES.callCount; j++) {
++            this.spawnCreature('gunship', OVERLORD_RULES.callHp, Math.max(0.01, cr.s - 0.02), (j - 0.5) * 22, false, cr.pathIdx);
++          }
++          // S-362 look: AI Studio may restyle (no flashing)
++          this.spawnBurst(cr.x, cr.y - 60, '#93c5fd', 14);
++          this.spawnFloatingText(cr.x, cr.y - 124, 'ESCORT CALL!', '#bfdbfe', 1.1);
++        }
+       } else if (cr.type === 'ashtitan') {
+         // S-279 The Ashfall Titan. Eruption: under each share of its health in ERUPTION_RULES.callAt it slams the ground.
+         // Fire Elementals climb out beside it, and every tower (not traps) close by freezes.
+@@ -5046,6 +5066,61 @@ export class BattleEngine {
+             sound.sfx('zap', 35);
+           }
+         }
++      } else if (def.type === 'orbital') {
++        // S-362 Orbital Laser: a beam from the sky. It holds one creature anywhere on the map; each hit on the same
++        // creature adds beamRamp (up to 7 steps); a new target starts cold. Sweeping Orbit: the beam jumps to the closest
++        // creature within chainRange, up to chain creatures, each hop 86% of the one before (the Tesla chain's steps).
++        // Laser damage. The beam is drawn every frame in drawSkyBeams. The Balance Lab fights the same way (sim.ts).
++        def.cd -= dt * rateBoost;
++        const skyRangePx = (st.range || 30) * this.RANGE_UNIT_PX;
++        const skyCanHit = (cr: CreatureRuntime) => cr.alive && this.canTarget(cr) && !laserCannotHurt(CREATURES[cr.type]);
++        if (def.cd <= 0) {
++          const inRange = (cr: CreatureRuntime) =>
++            skyCanHit(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= skyRangePx;
++          let target: CreatureRuntime | null = def.beamTargetId
++            ? this.creatures.find((cr) => cr.id === def.beamTargetId && inRange(cr)) || null
++            : null;
++          if (!target) {
++            target = this.sortTargetsByPriority(this.creatures.filter(inRange), def.targetMode)[0] || null;
++          }
++          if (!target) {
++            def.beamTargetId = null;
++            def.beamStacks = 0;
++            def.skyBeamIds = [];
++          } else {
++            def.beamStacks = def.beamTargetId === target.id ? Math.min(7, (def.beamStacks || 0) + 1) : 0;
++            def.beamTargetId = target.id;
++            const hitDmg = Math.round((st.dmg || 11.9) * (1 + (def.beamStacks || 0) * (st.beamRamp || 0.5)));
++            def.cd = 1 / (st.rate || 1);
++            def.recoil = 0.12;
++            const struck: CreatureRuntime[] = [target];
++            const hopPx = (st.chainRange || 4.5) * this.RANGE_UNIT_PX;
++            while (struck.length < Math.max(1, st.chain || 1)) {
++              const prev = struck[struck.length - 1];
++              let next: CreatureRuntime | null = null;
++              let best = hopPx;
++              for (const cand of this.creatures) {
++                if (struck.includes(cand) || !skyCanHit(cand)) continue;
++                const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
++                if (d <= best) {
++                  best = d;
++                  next = cand;
++                }
++              }
++              if (!next) break;
++              struck.push(next);
++            }
++            def.skyBeamIds = struck.map((cr) => cr.id);
++            struck.forEach((cr, hop) => {
++              this.damageCreature(cr, Math.round(hitDmg * Math.max(0.55, Math.pow(0.86, hop))), {
++                damageType: 'laser',
++                source: def.type,
++                sourceDef: def,
++              });
++            });
++            sound.sfx('zap', 35);
++          }
++        }
+       } else if (def.type === 'laser') {
+         // S-169 Laser Turret: locks a beam on one creature. Each hit on the same creature adds beamRamp (up to 7
+         // steps); a new target starts cold. Laser damage, never aimed at a creature it cannot hurt (laserCannotHurt,
+@@ -7921,6 +7996,7 @@ export class BattleEngine {
+     this.drawProjectiles(ctx);
+     this.drawDrones(ctx);
+     this.drawNetCasts(ctx);
++    this.drawSkyBeams(ctx);
+     this.drawLightningArcs(ctx);
+     this.drawMeteors(ctx);
+     this.drawExplosions(ctx);
+@@ -8225,7 +8301,7 @@ export class BattleEngine {
+       if (ghostSprite) {
+         const isFlatTrap = this.buildSel === 'spike' || this.buildSel === 'gravity' || this.buildSel === 'fog' || this.buildSel === 'shocktrap';
+         const targetH =
+-          this.buildSel === 'archer' || this.buildSel === 'lens' || this.buildSel === 'radar'
++          this.buildSel === 'archer' || this.buildSel === 'lens' || this.buildSel === 'radar' || this.buildSel === 'orbital'
+             ? 106
+             : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser'
+             ? 104
+@@ -9291,7 +9367,7 @@ export class BattleEngine {
+         : 0;
+ 
+     const targetH =
+-      def.type === 'archer' || def.type === 'lens' || def.type === 'radar'
++      def.type === 'archer' || def.type === 'lens' || def.type === 'radar' || def.type === 'orbital'
+         ? 106
+         : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser'
+         ? 104
+@@ -9948,7 +10024,7 @@ export class BattleEngine {
+     const isSlowed = cr.slowTimer > 0;
+ 
+     const shadowR =
+-      cr.type === 'ashtitan'
++      cr.type === 'ashtitan' || cr.type === 'overlord'
+         ? 52
+         : cr.type === 'thornking' || cr.type === 'ironwarden'
+         ? 46
+@@ -9982,6 +10058,8 @@ export class BattleEngine {
+         ? 34
+         : cr.type === 'airship'
+         ? 42
++        : cr.type === 'gunship'
++        ? 34
+         : cr.type === 'gundrone'
+         ? 20
+         : cr.type === 'cloudray'
+@@ -10020,6 +10098,8 @@ export class BattleEngine {
+       ctx.strokeStyle =
+         cr.type === 'ironwarden'
+           ? `rgba(251, 146, 60, ${pulse.toFixed(2)})`
++          : cr.type === 'overlord'
++          ? 'rgba(147, 197, 253, 0.8)' // S-362: a steady pale blue ring
+           : `rgba(192, 132, 252, ${pulse.toFixed(2)})`;
+       ctx.lineWidth = 4;
+       ctx.beginPath();
+@@ -10048,7 +10128,7 @@ export class BattleEngine {
+ 
+     // Ground contact shadow
+     ctx.fillStyle =
+-      cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone'
++      cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone' || cr.type === 'gunship'
+         ? 'rgba(35, 18, 60, 0.28)'
+         : cr.type === 'smokephantom'
+         ? 'rgba(30, 41, 59, 0.30)'
+@@ -10056,7 +10136,7 @@ export class BattleEngine {
+         ? 'rgba(28, 12, 8, 0.62)'
+         : cr.type === 'fireelemental'
+         ? 'rgba(154, 52, 18, 0.42)'
+-        : cr.type === 'obsidianknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech'
++        : cr.type === 'obsidianknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord'
+         ? 'rgba(15, 10, 24, 0.56)'
+         : cr.type === 'emberhound'
+         ? 'rgba(28, 14, 10, 0.42)'
+@@ -10135,7 +10215,7 @@ export class BattleEngine {
+ 
+     // Animated locomotion by archetype
+     const bobY = isFrozen
+-      ? cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'lavadrake' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone'
++      ? cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'lavadrake' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone' || cr.type === 'gunship'
+         ? cr.type === 'airship'
+           ? -28
+           : -22
+@@ -10148,6 +10228,14 @@ export class BattleEngine {
+       ? calmLocomotion
+         ? -28
+         : -28 + Math.sin(cr.animPhase * 0.42) * 3.4
++      : cr.type === 'gunship'
++      ? calmLocomotion
++        ? -26
++        : -26 + Math.sin(cr.animPhase * 0.6) * 2.6
++      : cr.type === 'overlord'
++      ? calmLocomotion
++        ? 0
++        : -Math.abs(Math.sin(cr.animPhase * 0.55)) * 4.2
+       : cr.type === 'gundrone'
+       ? calmLocomotion
+         ? -25
+@@ -10240,6 +10328,10 @@ export class BattleEngine {
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.35) * 0.025
++      : cr.type === 'gunship' || cr.type === 'overlord'
++      ? calmLocomotion
++        ? 0
++        : Math.sin(cr.animPhase * 0.5) * 0.025
+       : cr.type === 'gundrone'
+       ? calmLocomotion
+         ? 0
+@@ -10317,8 +10409,10 @@ export class BattleEngine {
+     const drawH =
+       cr.type === 'frostwyrm' || cr.type === 'leviathan'
+         ? 144
+-        : cr.type === 'ashtitan'
++        : cr.type === 'ashtitan' || cr.type === 'overlord'
+         ? 150
++        : cr.type === 'gunship'
++        ? 82
+         : cr.type === 'fireelemental'
+         ? 92
+         : cr.type === 'ironwarden'
+@@ -10585,7 +10679,7 @@ export class BattleEngine {
+       if ((cr.shieldShimmerTimer || 0) > 0 && !calmLocomotion) {
+         const progress = 1 - Math.max(0, Math.min(1, (cr.shieldShimmerTimer || 0) / 0.36));
+         const fade = Math.sin(progress * Math.PI);
+-        if (cr.type === 'hoverbot' || cr.type === 'riotmech') {
++        if (cr.type === 'hoverbot' || cr.type === 'riotmech' || cr.type === 'overlord') {
+           // S-294 / S-310 look: quick pale blue shimmer sweeping across the Hover Bot / Riot Mech energy shell when it halves a hit (no flashing; off in calm motion)
+           const sx = 0;
+           const sy = -drawH * 0.46;
+@@ -10807,7 +10901,7 @@ export class BattleEngine {
+     // Crisp HP bar (elevated for flying creatures, wider & golden-rimmed for bosses)
+     const barW = cfg.isBoss
+       ? 84
+-      : cr.type === 'airship'
++      : cr.type === 'airship' || cr.type === 'gunship'
+       ? 66
+       : cr.type === 'brute' || cr.type === 'shieldbearer' || cr.type === 'cragtroll' || cr.type === 'shellback' || cr.type === 'riotmech' || cr.type === 'stormmech'
+       ? 60
+@@ -10821,7 +10915,7 @@ export class BattleEngine {
+       -drawH -
+       12 -
+       hopLift +
+-      (cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone'
++      (cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone' || cr.type === 'gunship'
+         ? -22
+         : cr.type === 'wisp' || cr.type === 'weaver' || cr.type === 'hoverbot'
+         ? -12
+@@ -12715,6 +12809,47 @@ export class BattleEngine {
+     return pts;
+   }
+ 
++  /**
++   * S-362 look: AI Studio may restyle. The Orbital Laser's beam comes straight down from the top of the screen onto each
++   * creature it holds, and it follows the creature. It gets wider as the beam holds one target (one width in calm
++   * motion). It is drawn steady: no flashing and no fading in and out.
++   */
++  private drawSkyBeams(ctx: CanvasRenderingContext2D) {
++    const calm = this.isCalmMotion();
++    for (const def of this.defenders) {
++      if (def.type !== 'orbital' || !def.skyBeamIds?.length) continue;
++      if ((def.frozenTimer || 0) > 0 || (def.jamTimer || 0) > 0) continue;
++      const stacks = def.beamStacks || 0;
++      def.skyBeamIds.forEach((id, hop) => {
++        const cr = this.creatures.find((c) => c.id === id && c.alive);
++        if (!cr) return;
++        const w = Math.max(3, (calm ? 7 : 4 + stacks * 0.9) - hop * 1.6);
++        const ty = cr.y - (this.isFlying(cr) ? 34 : 18);
++        ctx.save();
++        ctx.lineCap = 'round';
++        ctx.shadowBlur = 0;
++        const line = (color: string, width: number, alpha: number) => {
++          ctx.globalAlpha = alpha;
++          ctx.strokeStyle = color;
++          ctx.lineWidth = width;
++          ctx.beginPath();
++          ctx.moveTo(cr.x, -20);
++          ctx.lineTo(cr.x, ty);
++          ctx.stroke();
++        };
++        line('#3b82f6', w * 2.6, 0.26);
++        line('#93c5fd', w, 0.8);
++        line('#ffffff', Math.max(1.5, w * 0.42), 0.95);
++        ctx.globalAlpha = 0.5;
++        ctx.fillStyle = '#bfdbfe';
++        ctx.beginPath();
++        ctx.ellipse(cr.x, ty, w * 2.1, w * 0.95, 0, 0, Math.PI * 2);
++        ctx.fill();
++        ctx.restore();
++      });
++    }
++  }
++
+   private drawLightningArcs(ctx: CanvasRenderingContext2D) {
+     if (!this.lightningArcs.length) return;
+     ctx.save();
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 82d0ba4..229f82e 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -38,6 +38,9 @@ export type SpriteKey =
+   | 'missile'
+   | 'airship'
+   | 'gundrone'
++  | 'orbital'
++  | 'gunship'
++  | 'overlord'
+   | 'ashtitan'
+   | 'fireelemental'
+   | 'thornback'
+@@ -170,6 +173,9 @@ export const SPRITE_URLS: Record<SpriteKey, string> = {
+   missile: '/src/assets/images/sprite_missile_silo_1797795611966.jpg', // S-330
+   airship: '/src/assets/images/sprite_airship_1797795752833.jpg',
+   gundrone: '/src/assets/images/sprite_gun_drone_1797795899870.jpg', // the Hornet Drone
++  orbital: '/src/assets/images/sprite_orbital_laser_1797947532316.jpg', // S-362
++  gunship: '/src/assets/images/sprite_escort_gunship_1797947531530.jpg',
++  overlord: '/src/assets/images/sprite_skyport_overlord_1797947532384.jpg',
+   ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+   fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+   shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
+@@ -247,6 +253,8 @@ function loadImage(url: string): Promise<HTMLImageElement> {
+  *  Each point is [across, down] as a share of the picture, inside the gap. */
+ const SPRITE_HOLES: Partial<Record<SpriteKey, [number, number][]>> = {
+   ashtitan: [[0.4004, 0.543]],
++  // S-362: the six gaps between the Orbital Laser's struts.
++  orbital: [[0.4372, 0.2274], [0.5612, 0.2275], [0.3359, 0.2783], [0.6622, 0.2781], [0.4149, 0.5303], [0.5832, 0.5342]],
+ };
+ 
+ function cutoutWhiteBackground(img: HTMLImageElement, maxDim = 320, holes: [number, number][] = []): SpriteAsset {
