@@ -1,0 +1,5 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.32,"acc":0.95,"wins":"8/8","anchorAvg":19.5,"wavesAvg":7,"leaksPerRun":{"vaultguardian":0.1},"dmg":{"chrono":36,"prism":26,"laser":16,"missile":11,"cryo":6,"fog":3,"rocket":1,"meteor":1}}
+{"diff":"expert","h":0.34,"acc":0.95,"wins":"8/8","anchorAvg":19.5,"wavesAvg":7,"leaksPerRun":{"vaultguardian":0.1},"dmg":{"chrono":37,"prism":26,"laser":16,"missile":11,"cryo":6,"fog":3,"rocket":1,"meteor":1}}
+{"diff":"expert","h":0.36,"acc":0.95,"wins":"8/8","anchorAvg":19,"wavesAvg":7,"leaksPerRun":{"vaultguardian":0.3},"dmg":{"chrono":37,"prism":26,"laser":15,"missile":11,"cryo":6,"fog":3,"meteor":1,"rocket":1}}
+{"diff":"expert","h":0.38,"acc":0.95,"wins":"8/8","anchorAvg":17,"wavesAvg":7,"leaksPerRun":{"vaultguardian":0.8},"dmg":{"chrono":38,"prism":25,"laser":15,"missile":12,"cryo":6,"fog":3,"meteor":1,"rocket":1}}

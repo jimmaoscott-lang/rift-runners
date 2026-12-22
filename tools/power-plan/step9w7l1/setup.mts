@@ -13,6 +13,12 @@ export async function apply(root: string, wavesFile?: string) {
   const PL: any = await import(`${root}/src/balance/planned/plannedLevels.ts`);
   if (!L.DEFENDERS.chrono) {
     const r = JSON.parse(JSON.stringify(PD.PLANNED_DEFENDERS.chrono)); delete r.reward; delete r.first; delete r.problem;
+    // Stage 1b (Dec 22): at most 2 on the field. Three or four Chronos plus the road traps held Expert with nothing else,
+    // with either specialty, so the slow is the cause and a lower Decay Field damage did not fix it. CHRONO_LIM=9 lifts it.
+    // Slow 50% (plan 55%), Time Lock 55 (60), Decay Field 45 (50): at the plan's slow, rule 3 on Hard was 19 to 20 under
+    // without the Chrono (limit 15); Decay Field damage 20 only brought it to 18. CHRONO_PLAN=1 keeps the plan's slow.
+    if (!process.env.CHRONO_PLAN) { r.levels.forEach((x: any) => { x.slow = 0.5; }); r.spec.a.stats.slow = 0.55; r.spec.b.stats.slow = 0.45; }
+    r.fieldLimit = Number(process.env.CHRONO_LIM || 2);
     L.DEFENDERS.chrono = r;
   }
   if (process.env.CHRONO_JSON) { const o = JSON.parse(process.env.CHRONO_JSON); if (o.levels) { o.levels.forEach((x: any, i: number) => Object.assign(L.DEFENDERS.chrono.levels[i], x)); delete o.levels; } if (o.spec) { for (const k of Object.keys(o.spec)) Object.assign(L.DEFENDERS.chrono.spec[k].stats, o.spec[k]); delete o.spec; } Object.assign(L.DEFENDERS.chrono, o); }
@@ -39,5 +45,8 @@ export async function apply(root: string, wavesFile?: string) {
   if (wavesFile) { const w = JSON.parse(fs.readFileSync(wavesFile, 'utf8')); lv.waves = w.waves; lv.wavesByDifficulty = w.wavesEasy ? { easy: w.wavesEasy } : undefined; if (w.balance) lv.balance = w.balance; if (w.start) lv.startCrystals = w.start; if (w.trapPower) lv.trapPower = w.trapPower; }
   if (process.env.EXCLUDE) lv.defenders = lv.defenders.filter((d: string) => !process.env.EXCLUDE!.split(',').includes(d));
   L.LEVELS['w7-l1'] = lv;
+  if (process.env.NOCAMO) L.CREATURES.cloudray.camo = false; // what-if: the rays in sight, as W6-L5's Test Plans
+  // The Test Plans read the limit from this list; the game will too (stage 2).
+  (await import(`${root}/src/balance/sim.ts`)).DEFENDER_FIELD_LIMITS.chrono = L.DEFENDERS.chrono.fieldLimit;
   return L;
 }

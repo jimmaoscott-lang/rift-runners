@@ -1,0 +1,489 @@
+{
+ "waves": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "hoverbot",
+     "count": 7,
+     "gap": 1.1,
+     "path": "both"
+    },
+    {
+     "type": "jettrooper",
+     "count": 6,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 1.8,
+     "path": 0,
+     "delay": 10.4
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "stormmech",
+     "count": 3,
+     "gap": 1.4,
+     "path": "both"
+    },
+    {
+     "type": "gundrone",
+     "count": 6,
+     "gap": 0.7,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "tombswarm",
+     "count": 6,
+     "gap": 0.4,
+     "path": 1,
+     "delay": 12.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 15,
+     "gap": 0.4,
+     "path": "both"
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "cloudray",
+     "count": 4,
+     "gap": 0.7,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "riotmech",
+     "count": 2,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "vaultguardian",
+     "count": 3,
+     "gap": 1.8,
+     "path": "both"
+    },
+    {
+     "type": "jettrooper",
+     "count": 8,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tombswarm",
+     "count": 18,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "stormmech",
+     "count": 3,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "gundrone",
+     "count": 7,
+     "gap": 0.7,
+     "path": "both"
+    },
+    {
+     "type": "tombswarm",
+     "count": 22,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "vaultguardian",
+     "count": 3,
+     "gap": 1.8,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "riotmech",
+     "count": 3,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "cloudray",
+     "count": 7,
+     "gap": 0.7,
+     "path": "both"
+    },
+    {
+     "type": "vaultguardian",
+     "count": 4,
+     "gap": 1.8,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tombswarm",
+     "count": 24,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "stormmech",
+     "count": 3,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "jettrooper",
+     "count": 8,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 29,
+     "gap": 0.4,
+     "path": "both"
+    },
+    {
+     "type": "vaultguardian",
+     "count": 6,
+     "gap": 1.8,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "gundrone",
+     "count": 8,
+     "gap": 0.7,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "riotmech",
+     "count": 3,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "cloudray",
+     "count": 6,
+     "gap": 0.7,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "jettrooper",
+     "count": 7,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  }
+ ],
+ "start": 760,
+ "wavesEasy": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "hoverbot",
+     "count": 4,
+     "gap": 1.1,
+     "path": "both"
+    },
+    {
+     "type": "jettrooper",
+     "count": 3,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 1.8,
+     "path": 0,
+     "delay": 10.4
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "stormmech",
+     "count": 2,
+     "gap": 1.4,
+     "path": "both"
+    },
+    {
+     "type": "gundrone",
+     "count": 3,
+     "gap": 0.7,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 1.8,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "tombswarm",
+     "count": 6,
+     "gap": 0.4,
+     "path": 1,
+     "delay": 12.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 9,
+     "gap": 0.4,
+     "path": "both"
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 1.8,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "cloudray",
+     "count": 3,
+     "gap": 0.7,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "riotmech",
+     "count": 1,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "path": "both"
+    },
+    {
+     "type": "jettrooper",
+     "count": 5,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tombswarm",
+     "count": 11,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "stormmech",
+     "count": 2,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "gundrone",
+     "count": 4,
+     "gap": 0.7,
+     "path": "both"
+    },
+    {
+     "type": "tombswarm",
+     "count": 13,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "riotmech",
+     "count": 2,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "cloudray",
+     "count": 4,
+     "gap": 0.7,
+     "path": "both"
+    },
+    {
+     "type": "vaultguardian",
+     "count": 3,
+     "gap": 1.8,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "tombswarm",
+     "count": 15,
+     "gap": 0.4,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "stormmech",
+     "count": 2,
+     "gap": 1.4,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "jettrooper",
+     "count": 5,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 17,
+     "gap": 0.4,
+     "path": "both"
+    },
+    {
+     "type": "vaultguardian",
+     "count": 3,
+     "gap": 1.8,
+     "path": "both",
+     "delay": 2.2
+    },
+    {
+     "type": "gundrone",
+     "count": 5,
+     "gap": 0.7,
+     "path": "both",
+     "delay": 4.4
+    },
+    {
+     "type": "riotmech",
+     "count": 2,
+     "gap": 1.6,
+     "path": "both",
+     "delay": 6.6
+    },
+    {
+     "type": "cloudray",
+     "count": 3,
+     "gap": 0.7,
+     "path": "both",
+     "delay": 8.8
+    },
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6,
+     "path": "both",
+     "delay": 11.0
+    }
+   ]
+  }
+ ],
+ "balance": {
+  "easy": 0.2,
+  "normal": 0.3,
+  "hard": 0.36,
+  "expert": 0.32
+ }
+}

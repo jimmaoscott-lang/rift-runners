@@ -52,7 +52,7 @@ Between sittings he does not need Claude unless something breaks. He comes back 
 - **Mr. Scott's play is the final check.** His winning plan becomes the level's saved best plan in the Lab.
 - **Expert is judged with a 95% reader**, not 100%.
 - **The robot is a floor alarm only:** no single tower carries a level (rule 3), and Easy is checked with random plans.
-- **No tower holds the ground alone (Mr. Scott, Dec 18): the ground-hold check.** Rule 3 asks whether the level can be won without a tower. This asks the opposite: whether a few traps can win it with almost nothing else. Run at stage 1b, stage 2 and stage 6 with `tools/power-plan/trap-retune/groundhold.mts`, on Expert at the level's health with a 95% reader. A "wall" is every road trap at its limit with its best specialty plus four of one shooter, with and without Lenses, placed the best way Claude can find. It passes when (1) each wall wins at most 3 of 10, (2) no road trap type deals more than 35% of a wall's damage, and (3) smart plan A wins 8 of 8 with no tower type above 60% of its damage. When it fails, fix it in this order: a creature in the level that leaps traps or flies in numbers, then the level's road trap power (`trapPower`: Spike Pit, Poison Fog, Shock Trap), then health. Started with W5-L4 and W5-L5 (Test 132, S-284). Every brief from W6-L1 on sets the level's trap power and shows the check.
+- **No tower holds the ground alone (Mr. Scott, Dec 18): the ground-hold check.** Rule 3 asks whether the level can be won without a tower. This asks the opposite: whether a few traps can win it with almost nothing else. Run at stage 1b, stage 2 and stage 6 with `tools/power-plan/trap-retune/groundhold.mts`, on Expert at the level's health with a 95% reader. A "wall" is every road trap at its limit with its best specialty plus four of one shooter, with and without Lenses, placed the best way Claude can find. It passes when (1) each wall wins at most 3 of 10, (2) no road trap type deals more than 35% of a wall's damage, and (3) smart plan A wins 8 of 8 with no tower type above 60% of its damage. When it fails, fix it in this order: a creature in the level that leaps traps or flies in numbers, then the level's road trap power (`trapPower`: Spike Pit, Poison Fog, Shock Trap), then health. Started with W5-L4 and W5-L5 (Test 132, S-284). Every brief from W6-L1 on sets the level's trap power and shows the check. **From W7-L1 stage 1b (Dec 22): every wall buys its four shooters first and its traps after, and the best one is improved with `search.mts`.** Walls that bought traps first died in Wave 1 or 2 and hid a Chrono wall that held Expert alone. When the shooter is what holds, fix the shooter (a field limit first), then the list above.
 
 ## Stay one level ahead, never two
 
@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 22, 2026 (W6-L5 closed).
+Updated December 22, 2026 (W7-L1 stage 1b done).
 
 | Level | Where it is |
 |---|---|
@@ -106,7 +106,7 @@ Updated December 22, 2026 (W6-L5 closed).
 | W6-L3 Cloud Deck | **Closed on play Dec 20** (Mr. Scott played Normal and Expert, game test passed; Test 146, Studio 08937e4). Health 0.20 / 0.30 / 0.32 / 0.30. Golden set saved (tools/studio-tests/golden_08937e4_w6l3.json). S-325 (6 tap choice clips) tested Dec 20, Test 147, Studio 2465d63; Mr. Scott heard the 6 and they sound right (Dec 20) |
 | W6-L4 Storm Gantry | **Closed Dec 21** (Mr. Scott played and approved; Tests 158 and 159, Studio 98a714c). Health 0.22 / 0.36 / 0.34 / 0.29. Golden set saved (tools/studio-tests/golden_98a714c_w6l4.json); W6-L1 to W6-L3 golden 0 moved. Four Skyport Docks and Hangar Nine tap choices wait for S-357 and S-358 |
 | W6-L5 Overlord Spire (boss) | **Closed Dec 22** (Mr. Scott played Normal and Expert; Test 163, Studio cfc7afe). Health 0.20 / 0.42 / 0.38 / 0.38; Overlord 3,600. Golden set saved (tools/studio-tests/golden_cfc7afe_w6l5.json); older sets 0 moved. World 6 complete. Five clips wait for his listening check; the victory video waits for his clips |
-| W7-L1 Vault Gate | World 7 gate done and brief written Dec 22 (docs/BRIEF-W7-L1.md). Draft health 0.20 / 0.30 / 0.33 / 0.32. Next: Mr. Scott answers four questions and paints the map (stage 1b) |
+| W7-L1 Vault Gate | World 7 gate done and brief written Dec 22 (docs/BRIEF-W7-L1.md). Map painted and traced (stage 1b, Studio 8f84675): 738 tower spots, health 0.20 / 0.30 / 0.36 / 0.32, Chrono Tower at most 2 and a 50% slow. Next: stage 2 (Claude) |
 
 ## Proposed order from here
 

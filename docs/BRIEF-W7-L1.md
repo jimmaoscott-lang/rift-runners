@@ -19,13 +19,13 @@ Vault Gate opens World 7, The Sunken Vault. It is the first level where words ca
 |---|---|
 | Level | W7-L1 Vault Gate, World 7: The Sunken Vault |
 | Reading lesson | The endings -s, -es, -ed (three sounds) and -ing, with doubling (stop, stopped) and drop e (hope, hoping) |
-| Map | Own map, sketch below. **One rift, and the road forks around a sunken floor and joins again.** The first fork in the game. |
+| Map | **Painted and traced (section 1b).** Own map, sketch below. **One rift, and the road forks around a sunken floor and joins again.** The first fork in the game. |
 | New tower | Chrono Tower (slows everything in its ring, ground and air) |
 | New creatures | Vault Guardian (stone giant; arrows and Rail slugs do nothing), Tomb Swarm (packs of small fast bugs) |
 | Waves | 7, creatures alternate west road and east road |
 | Start | 760 crystals |
-| Draft health | Easy 0.20, Normal 0.30, Hard 0.33, Expert 0.32 |
-| Level-only settings | Shock Trap at trap power 0.7 (ground-hold check) |
+| Health | **On the traced map (section 1b): Easy 0.20, Normal 0.30, Hard 0.36, Expert 0.32** (sketch draft 0.20, 0.30, 0.33, 0.32) |
+| Level-only settings | None. The sketch's Shock Trap at 0.7 is dropped (section 1b) |
 
 ## 1. The map (sketch)
 
@@ -41,6 +41,46 @@ Picture: [docs/W7-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - Tries: 40 sketches (`m1.json`, `m2.json`): fork at 0.20 to 0.30, court 0.18 to 0.26 from the edge, three tail shapes. Scores 0.94 to 1.14. The chosen one keeps the court wide enough to matter and the tail short.
 - **For stage 2 to confirm:** the built game has run two roads only from two rifts. The Lab accepts two roads from one rift as is. Stage 2 checks the game's drawing of the road and the rift, and prewrites what is missing.
 
+## 1b. Stage 1b: the traced map (Dec 22, Claude, Opus)
+
+Mr. Scott painted the map and banked the three sprites (Studio 8f84675, art only: the map 1400 x 782, 201 KB; Chrono Tower, Vault Guardian and Tomb Swarm at 512 x 512, 33 to 58 KB). Lint and build pass. The sprites match their art requests: a bronze clock with gears and an hourglass and no numbers on its face, a mossy stone giant with purple eyes and a bronze collar, and a dark bronze beetle with a purple line down its shell.
+
+- **The painting follows the sketch; no redo.** Every corner of both roads is within 0.01 of its sketched place.
+- **One difference, the gate wall.** The sketch took it down to 0.09 of the height; the painting takes it to 0.20, with the purple swirl at 0.13. The road starts lower, so both roads are about 12% shorter (2,285 and 2,283 world px), and no tower fits between the wall and the first run of road. A student guards the gate from the strip north of the water.
+- **No tower:** the water in the court and the corner pool ("No tower can stand on the sunken floor"), the wall, the gate, the lighthouse and its crates, the torches, fallen blocks and chains. **The puddles are cut too (Claude's call):** one rule for a student, water is never tower ground. The flat slab tops round the pools are floor.
+- **738 tower spots, all on dry floor** (picture: [docs/W7-L1-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L1-map-traced.jpg)). The Lab's own placement rule gives the same 738. Rift (0.50, 0.13), Rift Anchor (0.50, 0.86) at the lighthouse, Warden (0.42, 0.90). Worst turn 44 degrees in 20 px (limit 180).
+- **Coverage score 1.11** (sketch 0.99; target 0.9 to 1.1), a hair over, from the shorter road. The strongest ground is around (0.63, 0.78), inside the last bend, as sketched.
+
+**Health on the real map: Easy 0.20, Normal 0.30, Hard 0.36, Expert 0.32** (sketch 0.20, 0.30, 0.33, 0.32). Raw results: `tools/power-plan/step9w7l1/results/traced/`.
+
+| | Easy 0.20 | Normal 0.30 | Hard 0.36 | Expert 0.32 |
+|---|---|---|---|---|
+| Plan A (`smart/A_traced.json`, two Chronos) | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 | **8 / 8, Anchor 19.5; fresh seeds 8 / 8, 20** (0.34 and 0.36: 8 / 8 on both sets) |
+| Plan with no Chrono (`smart/N_nochrono_traced.json`) | | | | 8 / 8, Anchor 13.6 |
+| Careless plan B (`smart/B_traced.json`) | 8 / 8, Anchor 20; fresh 8 / 8 | 0 / 8 (0.28: 1 / 8), lost in the last wave | | |
+| Robot: winning plans | 88% | 70% (0.34: 65) | 45% (0.38 not run on the final rules) | 30% (0.34: 22, 0.36: 18) |
+| Target | 85 to 95 | 60 to 70 | 40 to 50 | 25 to 30 |
+
+### The Chrono Tower was too strong, and changed
+
+- **A wall of Chronos held Expert alone.** The brief's walls bought their traps first and died in Wave 1 or 2, so they never tested much. Bought the smart way, shooters first, four Chronos with the road traps won Expert 9 of 10 at 0.36, and three won 10 of 10 after a short search of tower spots. Time Lock won as well as Decay Field, so the slow is the cause. Cutting Decay Field from 30 to 20 damage did not fix it (10 of 10 with better spots).
+- **Fix 1: at most 2 Chrono Towers on the field**, the limit the Sonic Cannon, Poison Fog and Shock Trap have. Two Chronos with every road trap lose 10 of 10, also after about 200 to 300 more search tries from each start.
+- **Fix 2: the slow is 50%** (planned 55), Time Lock 55% (60), Decay Field 45% (50). At the planned slow, plans without the Chrono on Hard won 19 to 20 points less often (limit 15, four seeds). "Half speed" is also easy to say to a student. Cost, reach and damage stay as planned.
+- The limit is still needed with the gentler slow: four Chronos would win 10 of 10.
+
+### Checks on the final rules
+
+- **Rule 3 on Hard 0.36:** control 44% (four seeds). Without the Chrono 32 (**12 under, limit 15**; four seeds). Two seeds each: Fog 39, Rocket 42, Tesla 42, Prism 43, Missile 44, Ember 46, Laser 46, Flamethrower 47. **Passes.**
+- **Ground-hold check at full trap power** (Expert 0.32): 13 walls, each loses 10 of 10; biggest trap share 27% (Fog, limit 35); plan A 8 of 8, top tower the Chrono at 37% (limit 60). **Passes. The sketch's Shock Trap 0.7 setting is dropped:** on the sketch one Poison Fog had no legal spot, which made the Shock Trap's share look too big.
+- **Test Plans** (`tp.out`; `tp_nocamo_normal.out` with the Cloud Rays in sight; Expert at 0.32 in `tp_expert_032.out`): every fixed plan wins Easy except Build only (5 of 8); random plans win 33 of 40 on Easy and 5 of 40 on Normal. On Normal only Intel cards wins (8 of 8), with One of each 2 of 8. No fixed plan wins Expert.
+- **Kill box still loses Normal, and health is not the reason.** The brief said to lower Normal if it did. It also loses 0 of 8 at 0.26, and so do most of the others (a try before the slow changed). With the hidden Cloud Rays in sight at 0.30, Gravity cluster, Last stand and Intel cards win 8 of 8, One of each 7 of 8, and Kill box 1 of 8. The fixed plans own no Sentinel Lens for the rays, and they do not know the stone rule or the Chrono. **Claude's call: Normal stays at 0.30**, where the robot is in band. **Stage 2 gives the plans a Lens and the Chrono and runs them again; if Kill box still loses, Normal goes to 0.26 or 0.28 before the level ships.** Normal is the difficulty to watch in Mr. Scott's play.
+- **Expert next steps** if he finds it easy: 0.34, then 0.36 (plan A wins both).
+- Alarms: "required tower: Chrono Tower on Hard" (rule 3 says 12 under) and unused towers in the fixed plans. The two "no Intel entry" warnings go away at stage 2.
+
+**For stage 2:** (1) The game treats the second road as a second rift: it draws the swirl twice at the gate and plays a "new rift" burst with a screen shake when the east road opens. Both must be off on this level. (2) The painting already has a swirl in the gate, so check how the drawn rift sits on it. (3) `chrono: 2` goes into `DEFENDER_FIELD_LIMITS`, which the game, the Lab and the Test Plans all read. (4) A Lens hint for the rays belongs in the Intel or an order early in the level.
+
+**Next:** stage 2 (the Words and World batches) on this map. Nothing was built or played this session. Not tested: audio, the real mic, a Chromebook.
+
 ## 2. Openings
 
 - Start 760 crystals buys about five towers before Wave 1 (the plan's number; kept).
@@ -48,7 +88,9 @@ Picture: [docs/W7-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 
 ## 3. The Chrono Tower
 
-Planned numbers, kept:
+**Changed at stage 1b: at most 2 on the field, and a slow of 50% (Time Lock 55%, Decay Field 45%). Costs, reach and damage stay.** The table shows the plan's numbers; its "slow" is how much speed is taken away.
+
+Planned numbers:
 
 | | Cost | Ring | Slow | Damage a second | Special |
 |---|---|---|---|---|---|
@@ -91,7 +133,7 @@ Planned numbers, kept:
 1. **The fork.** One rift, two roads, creatures alternate. No new student rule to learn beyond what they see.
 2. **The stone rule (`railProof`).** A Rail slug does nothing to a Vault Guardian, the same way arrows do nothing. Reason: the plan gave the Guardian "Pierce does nothing" ([docs/ARSENAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ARSENAL.md)); arrows alone left the Rail Turret as the easy answer to every heavy creature since World 3. With the rule, the level asks for light, fire, zaps or blasts. The Intel card says it in one sentence. Prewritten for game and Lab at stage 2 (the Lab line is in `patch_stone.py`).
 3. **The sunken floor.** A no-build shape with its own message, as open sky in World 6.
-4. **Shock Trap at 0.7 on this level** (`trapPower`, the S-284 setting). After the join every creature walks one road, so two Shock Traps there did 40 to 42% of a wall's damage (limit 35%). At 0.7 the largest share is 34%.
+4. **(Dropped at stage 1b; the traced map passes at full power.)** **Shock Trap at 0.7 on this level** (`trapPower`, the S-284 setting). After the join every creature walks one road, so two Shock Traps there did 40 to 42% of a wall's damage (limit 35%). At 0.7 the largest share is 34%.
 
 ## 7. Health
 

@@ -49,7 +49,7 @@ When Claude writes a map layout, it names shapes by what they are (a stone floor
 
 Reading lesson: the endings -s, -es, -ed and -ing. The map: the great hall in front of the vault's gate. One rift glows inside the gate in the north wall. The road leaves the gate, forks around a flooded court, joins again, and bends twice to the Rift Anchor. No tower can stand on the flooded floor. New tower: Chrono Tower. New creatures: Vault Guardian and Tomb Swarm. Brief: [docs/BRIEF-W7-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L1.md) (sections 1, 3, 4 and 11).
 
-### [ ] W7-L1-A. Map: Vault Gate
+### [x] W7-L1-A. Map: Vault Gate (banked Dec 22, Studio 8f84675)
 
 - **Where used:** the battlefield of W7-L1. Claude traces the roads, the flooded floor and the tower ground on it (stage 1b), so the road and water shapes must follow the layout below and the sketch [docs/W7-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L1-map-sketch.png) (grey = stone floor, dark teal = flooded floor, dark grey = the gate wall).
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -74,7 +74,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w7_l1_vault_gate_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W7-L1-B. Chrono Tower (tower sprite)
+### [x] W7-L1-B. Chrono Tower (tower sprite) (banked Dec 22, Studio 8f84675)
 
 - **Where used:** the new tower (code id `chrono`, cost 150). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws its ring and a slow clock hand around it.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, an old bronze clockwork machine: a large round clock face with no numbers (plain tick marks and two hands), open gears at its sides, and a glass hourglass set on top with pale teal sand. Bronze, glass and teal.
@@ -87,7 +87,7 @@ Save as src/assets/images/map_w7_l1_vault_gate_<number>.jpg, 1400 x 782 JPG, und
 Make a game sprite of a Chrono Tower defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A wooden barrel base with iron bands and one small purple gem. On top, an old bronze clockwork machine: a large round clock face with plain tick marks and two hands, no numbers and no letters, open bronze gears at its sides, and a glass hourglass on top with pale teal glowing sand. Bronze, glass and teal. No gun barrel, no dish, no ice. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_chrono_tower_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W7-L1-C. Vault Guardian (creature sprite)
+### [x] W7-L1-C. Vault Guardian (creature sprite) (banked Dec 22, Studio 8f84675)
 
 - **Where used:** the new heavy ground creature (code id `vaultguardian`, health 620, slow, drawn 1.2 times a normal creature). Called "the stone giant" on the cards. Arrows and Rail shots bounce off it.
 - **Must show:** a giant statue that has come alive: a broad, heavy body of grey carved stone blocks, thick arms and legs, a square head like a carved helmet with two purple glowing eye slits, purple light in the cracks at its joints, patches of moss, and a wide bronze collar. Walking, facing right, seen from the side and a little above.
@@ -100,7 +100,7 @@ Make a game sprite of a Chrono Tower defender for a teen fantasy tower defense g
 Make a game sprite of a Vault Guardian creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A giant ancient statue that has come alive: a broad, heavy body made of pale grey carved stone blocks, thick arms and legs, a square head shaped like a carved helmet with two purple glowing eye slits, purple light shining from the cracks at its joints, patches of moss on its shoulders, and a wide old bronze collar. No weapon, no shield. Walking, seen from the side and a little above, facing right. Menacing and heavy, not cute: no smile, no cartoon eyes. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_vault_guardian_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W7-L1-D. Tomb Swarm (creature sprite)
+### [x] W7-L1-D. Tomb Swarm (creature sprite) (banked Dec 22, Studio 8f84675)
 
 - **Where used:** the new small fast ground creature (code id `tombswarm`, health 80, comes in packs of 15 to 29). Called "the swarm" on the cards. The sprite is one bug; the game draws many.
 - **Must show:** one beetle the size of a hand, like a scarab: a hard shell of dark bronze and black with a thin teal sheen, six sharp legs, short jagged jaws, two small purple glowing eyes and one purple glowing line down the middle of its shell. Running, facing right, seen from above and a little to the side.

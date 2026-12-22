@@ -11,3 +11,12 @@ Used for `docs/BRIEF-W7-L1.md`. Runs on a scratch copy of the Studio (cfc7afe), 
 - Plans: `plan.mts PLAN DIFF H1,H2 WAVES` (8 seeds; `FIX=1` moves buys to legal ground and prints the plan on line 1), `planopt.mts`. `smart/A_draft.json` (robot seed 404), `smart/B_draft.json` (= `B5.json`, the careless plan), `B_raw` to `B4` (earlier careless tries that lost Normal in Wave 2), `robot_x032_*.json`. Results in `results/v1/`.
 - Ground-hold: `WAVES=./waves_draft.json tsx w7wrap.mts groundhold w7-l1 smart/A_draft.json results/gh/walls/*.json` (`TPOW=shocktrap:0.7` tries a trap power). `results/gh/gh1.txt` (full power, fails on share), `gh2.txt` (0.7, passes).
 - Test Plans: `tp.mts WAVES` (`results/tp1.txt` at Normal 0.33, `tp_n28.txt` at Normal 0.28).
+
+## Stage 1b (Dec 22, 2026, Opus): the traced map
+- Scratch copy of Studio 8f84675 with the rows of `tools/placement/w7l1/buildGround_w7l1.ts` added to its `src/data/buildGround.ts` as `BUILD_GROUND['w7-l1'] = [...]` (before `BUILD_PADS`), then `patch_stone.py`. Every tool runs with `MAP=./map_traced.json` (from `tools/placement/w7l1/make_map.py`).
+- **`setup.mts` now holds the final Chrono:** at most 2 on the field, slow 50 / 55 / 45. `CHRONO_LIM=9` lifts the limit, `CHRONO_PLAN=1` brings back the plan's slow, `NOCAMO=1` puts the Cloud Rays in sight. Stage 1 results in `results/` were made with the plan's Chrono.
+- **`waves_traced.json`**: the draft waves, health 0.20 / 0.30 / 0.36 / 0.32, no trap power setting.
+- `tp_one.mts WAVES DIFF HEALTH`: Test Plans for one difficulty, so several can run side by side (alarms need `tp.mts`).
+- Plans in `smart/`: **`A_traced.json`** (the sketch plan A on legal ground), `B_traced.json` (careless), `N_nochrono_traced.json` (robot seed 101 with `EXCLUDE=chrono`).
+- `results/traced/`: plans (`A_*`, `B_*`, `N_x`; `_fresh` = seeds 2101 to 2808), `c1/` (robot sweep), `r3/` (Hard 0.36; `none_*` and `chrono_*` are seeds 101,202 and 303,404), `gh/` (13 walls and `gh_full.txt`), `tp*.out`. `tp.out` was run with Expert at 0.34; `tp_expert_032.out` is Expert at the final health.
+- `results/traced/tries/`: the road to the fix. `gh_search/` (walls against the unlimited Chrono), `c1_decay20_nolimit/`, `slow55/` (limit 2 with the plan's slow: sweep, rule 3, tries in `r3x/`, Test Plans at Normal 0.26 to 0.34 in `tpn/`), `tools/` (`multi.mts`, one plan at several health numbers; `oldw.mts`, World 6 walls with shooters first). `sketch_health/`: the first sweep, before any change.

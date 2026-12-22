@@ -1,0 +1,3 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"normal","h":0.3,"acc":0.6,"wins":"8/8","anchorAvg":20,"wavesAvg":8.6,"leaksPerRun":{},"dmg":{"prism":36,"chrono":28,"laser":18,"missile":9,"cryo":4,"rocket":4,"meteor":1,"fog":0}}
+{"diff":"normal","h":0.34,"acc":0.6,"wins":"8/8","anchorAvg":20,"wavesAvg":8.6,"leaksPerRun":{},"dmg":{"prism":35,"chrono":28,"laser":17,"missile":9,"cryo":4,"rocket":4,"fog":1,"meteor":1}}

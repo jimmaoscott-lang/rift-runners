@@ -573,11 +573,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] World 7 gate (Claude, Opus, Dec 22): Power Plan numbers locked as planned, W7-L1 pool rewritten and checked (0 flags), art list started (docs/ART-LIST-W7.md)
   - [x] W7-L1 Vault Gate stage 1 brief (Claude, Opus, Dec 22): docs/BRIEF-W7-L1.md; draft health 0.20 / 0.30 / 0.33 / 0.32; cards in docs/W7-L1-ORDERS.md
   - [x] Mr. Scott answered the four Vault Gate questions (Dec 22): yes to the fork, the stone rule and the gate; the Chrono ring should look cool
-  - [ ] Mr. Scott: paint the Vault Gate map (W7-L1-A in docs/ART-LIST-W7.md) and sync; sprites W7-L1-B to D any time before the World batch
-  - [ ] W7-L1 stage 1b (Claude, Sonnet): trace the map; re-run health, plan B at Normal 0.30 and 0.28, rule 3 (Chrono is 12 under) and the Test Plans (Kill box loses Normal on the sketch)
+  - [x] Mr. Scott (Dec 22): Vault Gate map and all three sprites banked (Studio 8f84675)
+  - [x] W7-L1 stage 1b (Claude, Opus, Dec 22): map traced (738 spots); health 0.20 / 0.30 / 0.36 / 0.32; Chrono Tower at most 2 with a 50% slow (three or four held Expert alone); rule 3 and ground-hold pass; Test Plans run
+  - [ ] Watch, no change now: Hangar Nine (W6-L2, closed). A wall of 4 Teslas, 2 Sonic Cannons and every road trap, shooters bought first, wins Expert 20 of 30 in the Lab (limit 3 of 10). The other World 6 levels hold. Look at it if students find that wall
   - [ ] W7-L1 stage 2 word stretch (DESIGN section 33): swap about 12 of the 64 real words for words with two-syllable bases in mkpool.py; rerun wordcheck_w7l1.py, check_decodable and the orders tool
   - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third, W7-L3 and L4 half middle school words; W7-L4 drops graph and ph; W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
-  - [ ] W7-L1 stage 2 (Claude): confirm the game can run two roads from one rift; prewrite the stone rule, word-part tiles, the base-only Sound check, five rule cards, the four scout question kinds
+  - [ ] W7-L1 stage 2 (Claude): two roads from one rift (the game plays a "new rift opens" burst for the second road and draws the rift twice: turn both off here); Chrono limit 2 in DEFENDER_FIELD_LIMITS; Chrono and a Lens in the Test Plans lists; prewrite the stone rule, word-part tiles, the base-only Sound check, five rule cards, the four scout question kinds
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan
   - [ ] Spanish teacher review: the new Overlord Spire lines (intel, scenes, scout questions)
   - [ ] W6-L5 boss victory video (Mr. Scott, when convenient; no flashes)

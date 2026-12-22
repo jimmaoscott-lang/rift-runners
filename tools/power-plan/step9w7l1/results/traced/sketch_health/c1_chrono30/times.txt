@@ -1,0 +1,6 @@
+expert 0.32 55s
+hard 0.33 62s
+normal 0.30 90s
+expert 0.36 45s
+easy 0.20 72s
+hard 0.36 50s

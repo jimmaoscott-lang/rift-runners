@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W7-L1 Vault Gate on the traced map (December 22, 2026; stage 1b, scratch copy of Studio 8f84675)
+
+Health: Easy 0.20, Normal 0.30, Hard 0.36, Expert 0.32. Chrono Tower at most 2, slow 50%. Smart plan A 8 of 8 on all four (Anchor 20, 20, 20, 19.5; Expert with a 95% reader, fresh seeds 8 of 8). A plan with no Chrono wins Expert 8 of 8. Careless plan wins Easy, loses Normal. Robot winning plans 88 / 70 / 45 / 30. Rule 3 on Hard: control 44, worst Chrono 32 (12 under). Ground-hold passes at full trap power with walls that buy shooters first. Open: Kill box loses Normal (hidden Cloud Rays), checked again at stage 2. Full story: [BRIEF-W7-L1 section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L1.md).
+
 ## W6-L5 Overlord Spire on the traced map (December 22, 2026; stage 1b, scratch copy of Studio d98aaf4)
 
 Health: Easy 0.20, Normal 0.42, Hard 0.38, Expert 0.38; Overlord 3,600. Smart plan A 8 of 8 on all four (Anchor 20, 18.5, 20, 20; Expert with a 95% reader, fresh seeds 8 of 8). Careless plan wins Easy, loses Normal. Robot winning plans 99 / 75 / 43 / 30. Rule 3 on Hard: control 43, worst Harpoon Gun 38. Ground-hold passes. Full story: [BRIEF-W6-L5 section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L5.md).
