@@ -558,8 +558,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott (Dec 22): Overlord Spire map and three sprites banked (Studio d98aaf4)
   - [x] W6-L5 stage 1b (Claude, Opus, Dec 22): map traced (650 spots), health set on it 0.20 / 0.42 / 0.38 / 0.38, rule 3 and ground-hold pass, Test Plans run at Normal 0.42
   - [x] W6-L5 stage 2 (Claude, Opus, Dec 22): code prewritten and tested (studio-code/S-359, S-360, S-362, S-363, S-364); prompts S-359 to S-366 written
-  - [ ] Mr. Scott: Words batch: S-359, S-360, S-361, Sync now
-  - [ ] Claude: check the Words batch, rebuild the listening page (5 new clips under Changed only)
+  - [x] Mr. Scott: Words batch: S-359, S-360, S-361, Sync now (Studio 302a0b8, Dec 22)
+  - [x] Claude (Opus, Dec 22, Test 161): Words batch passes; listening page rebuilt (5 under Changed only)
+  - [ ] Mr. Scott: listen to the five (alone, behind, escort, overlord, zigzag), Changed only
   - [ ] Mr. Scott: World batch: S-362, S-363, S-364, Sync now; S-365, Sync now; S-366, Sync now
   - [ ] Claude (Opus): W6-L5 stage 6 test; look again at the only-Rocket and only-Plasma plans on Hard
   - [ ] Spanish teacher review: the new Overlord Spire lines (intel, scenes, scout questions)

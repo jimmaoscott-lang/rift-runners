@@ -4,6 +4,22 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 161: the Overlord Spire Words batch passes (S-359, S-360, S-361; Studio 302a0b8, December 22)
+
+- Code: all seven files equal the studio-code edits applied to d98aaf4, byte for byte. Both decision lines are in BUILD.md, word for word. Lint and build pass.
+- Older levels: a field by field comparison of every level and every battle order bank finds one change, Storm Gantry's link to Level 5.
+- S-361: words2 grew from 359 to 364 clips (3,858,285 to 3,910,509 bytes): exactly alone, behind, escort, overlord and zigzag, after the last clip. No older clip moved (only the header's frame count changed). words/ unchanged (33,162,477 bytes). AI Studio's blind check heard all five on try 1 with the stress on the right part. They peak at -3.3 to -3.7 dB.
+- check:audio: the five words left the missing list; the 199 older lines are the same.
+- Unit: s359_360.test.mts with CLIPS=1, 9 of 9. s326.test.mts and s327.test.mts report 2 fails each: they compare with the build before Storm Gantry, or expect it to be the last level. The comparison above covers what they check.
+- Browser (vite preview): new w6l5/s359_words_play.py 11 of 11 at 1366 x 768 and 1093 x 614: boss level opens after Storm Gantry, 64 words and 12 runes, four locks named VC/CV, open, c + le and long word, all 233 words and tap choices have a clip, a Battle Order opens before Wave 3 and every word on it plays its own clip. s337_play.py 20 of 20 at 1366 (150 words2 clips match sample for sample). w6l4_play.py 31 of 31 at both sizes.
+- The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) is rebuilt: a new Overlord Spire section on top, 5 under Changed only, no console errors at both sizes. Older sections are the same.
+
+Ranked problems:
+1. None. The level still looks and plays like Storm Gantry until S-363; that is planned.
+- Not tested: audio by ear, the real mic, the live site, a Chromebook.
+
+---
+
 ## Test 160: S-357 and S-358 pass (Studio f02d5b6, December 22)
 
 - S-357 (9265f23): words2 grew from 355 to 359 clips (3,809,325 to 3,858,285 bytes): exactly sankstorm, shelper, colluct and sohlid, appended after the last clip. No older clip moved; in the old part of the file only the header's frame count changed (bytes 68 to 73). words/ unchanged (closed at 33,162,477 bytes). AI Studio's blind check heard sankstorm "sæŋk stɔɹm" (try 2), shelper "shelper" (try 1), colluct "kuh-luct" (try 1), sohlid "soul lid" (try 5).

@@ -8,7 +8,7 @@ Newest at the top.
 
 The World 6 boss level. Run one prompt at a time, in this order.
 
-**Words batch**
+**Words batch (done, Test 161, Dec 22)**
 1. **S-359** (the level, its words and locks). No sync.
 2. **S-360** (battle orders and the Rift Seal). No sync.
 3. **S-361** (five new word clips). **Sync now.**
@@ -26,7 +26,7 @@ Then tell Claude for the stage 6 test. The boss victory video comes later, when 
 
 ## S-359: Overlord Spire words and locks
 
-Status: ready
+Status: tested (Test 161, Studio 302a0b8). Do not run again.
 Prewritten code: yes, [studio-code/S-359](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-359)
 Goes with: W6-L5 stage 3 (Build A, Words). First in the batch.
 
@@ -61,7 +61,7 @@ Studio equals studio-code/S-359; s359_360.test.mts after S-360.
 
 ## S-360: Overlord Spire battle orders and Rift Seal
 
-Status: ready
+Status: tested (Test 161, Studio 302a0b8). Do not run again.
 Prewritten code: yes, [studio-code/S-360](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-360)
 Goes with: W6-L5 stage 3. Run after S-359.
 
@@ -95,7 +95,7 @@ Studio equals studio-code/S-360; s359_360.test.mts.
 
 ## S-361: Five new clips for the Overlord Spire cards
 
-Status: ready
+Status: tested (Test 161, Studio 302a0b8). Do not run again.
 Prewritten code: no (audio only)
 Goes with: W6-L5 stage 3. Run after S-360. Sync now.
 

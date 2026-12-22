@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 22, 2026: Overlord Spire Words batch checked; listening page rebuilt (Opus)
+
+Studio 302a0b8 (S-359 to S-361 in one sync). Test 161: passes. Code byte for byte; only w6-l4 nextLevelId changed in older levels; words2 359 to 364, the five appended. New tools: w6l5/s359_words_play.py (needs vite preview), w6l5/cardwords.mts, extras/x0000.json (pass it last to build.py). Listening page: CHANGED_SINCE the merged d98aaf4 manifests, 5 under Changed only. cardwords.mts reads the scout reports once S-364 is in: run it again at stage 6 and rebuild. No new rule card, so the learning card page is unchanged. Next: he listens to the five and runs the World batch; then stage 6 (Opus).
+
+---
+
 ## Dec 22, 2026: W6-L5 Overlord Spire stage 2, code and prompts (Opus)
 
 Studio d98aaf4, read only; all code on a scratch copy. Prewritten: S-359 (level, words, runes, lock groups, scenes, stand-in on Storm Gantry's map), S-360 (48 orders, Seal "The Fortress Went Dark"), S-362 (Orbital Laser, Escort Gunship, Overlord with OVERLORD_RULES in game and Lab, Sweeping Orbit as real jumps), S-363 (traced map, ground, waves, health), S-364 (seven scout texts). Audio prompt S-361 (alone, behind, escort, overlord, zigzag; added to word-ipa.json, so check:audio lists those five as missing until it runs). S-365 is AI Studio's drawing. S-366 (new, every level): punctuation stays with its word; a lone full stop showed in the Seal at 1093 x 614; the no-break span took it from 10 to 0 cases on a sample page (a word-joiner character did not help). Edits applied in order equal the tested tree. Tests: unit 8/9 (ninth = the five clips) and 6/6, browser 36/36 at both sizes, W6-L4 31/31, W5-L5 28/28, golden W6-L2 to W6-L4 and W5-L5 0 moved, Lab same as stage 1b. The Rift label moved right of the gate on this level (it covered the boss's name bar). Mr. Scott: the four S-357 clips sound fine; closed. Not tested: audio, real mic, Chromebook, S-365, S-366. Next: he runs the Words batch; then Sonnet checks it and rebuilds the listening page.

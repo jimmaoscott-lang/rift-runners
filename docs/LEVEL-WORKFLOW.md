@@ -105,7 +105,7 @@ Updated December 22, 2026 (W6-L5 stage 2 done).
 | W6-L2 Hangar Nine | **Closed Dec 19** (Mr. Scott played Hard and Expert, "play was good"; Test 142, Studio 6ead68e). Health 0.20 / 0.26 / 0.42 / 0.42. S-311 Anchor badge in. Golden set saved (tools/studio-tests/golden_6ead68e_w6l2.json). Listening check still in his batch |
 | W6-L3 Cloud Deck | **Closed on play Dec 20** (Mr. Scott played Normal and Expert, game test passed; Test 146, Studio 08937e4). Health 0.20 / 0.30 / 0.32 / 0.30. Golden set saved (tools/studio-tests/golden_08937e4_w6l3.json). S-325 (6 tap choice clips) tested Dec 20, Test 147, Studio 2465d63; Mr. Scott heard the 6 and they sound right (Dec 20) |
 | W6-L4 Storm Gantry | **Closed Dec 21** (Mr. Scott played and approved; Tests 158 and 159, Studio 98a714c). Health 0.22 / 0.36 / 0.34 / 0.29. Golden set saved (tools/studio-tests/golden_98a714c_w6l4.json); W6-L1 to W6-L3 golden 0 moved. Four Skyport Docks and Hangar Nine tap choices wait for S-357 and S-358 |
-| W6-L5 Overlord Spire (boss) | **Stage 2 done Dec 22: prompts S-359 to S-366 ready** ([BRIEF-W6-L5](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L5.md), section 1b; Studio d98aaf4). Map painted and traced (650 spots); health 0.20 / 0.42 / 0.38 / 0.38; Overlord 3,600. Next: Mr. Scott runs the Words batch (stage 3) |
+| W6-L5 Overlord Spire (boss) | **Words batch in and passes, Dec 22 (Test 161, Studio 302a0b8)** ([BRIEF-W6-L5](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W6-L5.md), section 1b). Map painted and traced (650 spots); health 0.20 / 0.42 / 0.38 / 0.38; Overlord 3,600. Next: Mr. Scott listens to the five new clips (stage 4) and runs the World batch, S-362 to S-366 (stage 5) |
 
 ## Proposed order from here
 
