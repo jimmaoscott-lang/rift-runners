@@ -1,0 +1,12 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (1 edit)
+Written and tested by Claude on Studio commit ffe90cd. It says: find this text (it appears exactly once), replace it with
+the new text. Keep the spaces exactly. Do not retype from memory. If the FIND text is not in the file, stop and tell
+Mr. Scott.
+
+===== EDIT 1 of 1 (near line 15278; the "S-376 look: drifting pale-gold specks" block) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const t = (this.clock * (isDecay ? 0.56 : 0.42) + cr.animPhase * 0.37 + i * 0.333) % 1;
+----- REPLACE it with this exact text -----
+          // S-379: a fixed offset for each creature. (animPhase moves 8.5 a second, so the specks raced and flickered.)
+          const t = (this.clock * (isDecay ? 0.56 : 0.42) + (parseInt(cr.id.slice(3), 10) || 0) * 0.37 + i * 0.333) % 1;
+----- END EDIT -----

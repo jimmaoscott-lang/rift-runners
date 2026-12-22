@@ -5,7 +5,7 @@ Reusable scripts for testing the AI Studio build. Use these instead of writing n
 Setup (once per session):
 1. Clone `jimmaoscott-lang/rift-runners-studio` read only, `npm install --legacy-peer-deps`, `npm run lint`.
 2. `VITE_BASE_PATH=/rift-runners-studio/ npm run build`
-3. Copy `dist` to `/home/claude/srv/rift-runners-studio` and serve `/home/claude/srv` on port 8765 (`python3 -m http.server 8765`).
+3. Copy `dist` to `/home/claude/srv/rift-runners-studio` and serve `/home/claude/srv` on port 8765 (`python3 -I range_server.py /home/claude/srv 8765`; python's own http.server has no byte ranges, so words stay silent).
 
 Scripts (run with `python3 -I`, Playwright plus `/usr/bin/google-chrome`):
 - `screen_check.py WIDTH HEIGHT TAG`: opens Level 1, screenshots the battle, lists visible buttons, measures frame rate. Use 1366 768 and 1093 614.
@@ -145,3 +145,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `marks/` (Dec 22, Test 162): finds punctuation alone on a line on every reading card; see its README.
 - `w6l5/s365_looks.py W H [PORT] [frc]` (Dec 22, Test 162): Overlord Spire looks: f pictures of Escort Call and the fall, r how often the shell ring brightens (1x, 2x, calm), c drawing cost (run c alone).
 - W7-L1 stage 4 (Dec 22, Test 164): `w7l1/cardwords.mts OUT.json` makes `tools/word-sound-check/extras/x00000.json`; `x00000a.json` is the two ending clips. Extras order for `tools/word-sound-check/build.py`: x09 to x01, x00a, x00, x00b, x000, x0000, x00000a, x00000. `rule-card-check/dump_rules.mts` now also places the World 7 spelling cards (dbl, drop_e). `dump_words.ts` reads the folder it runs in.
+- `w7l1/s376_looks.py W H PORT PARTS` (Dec 22, Test 165): the Chrono Tower's look. s = how often each speck falls and fades, h = the clock hand and close-up pictures, c = drawing cost (run alone).

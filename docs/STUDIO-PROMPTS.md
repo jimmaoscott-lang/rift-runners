@@ -4,7 +4,48 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-## Vault Gate: eleven new clips and a swap (stage 4, Dec 22, Test 164)
+## Vault Gate: the Fixes batch (stage 7, Dec 22, Test 165)
+
+One small fix, then play the level.
+
+1. **S-379** (the Chrono Tower's specks drift slowly). **Sync now.**
+
+---
+
+## S-379: The Chrono Tower's specks drift slowly
+
+Status: ready
+Prewritten code: yes, [studio-code/S-379](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-379)
+Goes with: W7-L1 stage 7 (Build C, Fixes). Sync now.
+
+Why: The tiny gold specks around a slowed creature fall and fade 3 times a second, and 6 times at 2x speed. That reads as flicker, and the game's rule is no flashing.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-379: the Chrono Tower's specks drift slowly. Do only this task. S-376 must already be built.
+
+This is prewritten code: copy studio-code/S-379 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has one FIND and REPLACE block; the FIND appears once. Do not retype or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
+Leave alone: every other file and every other look. No damage, health, timing, target, word or sound changes.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Specks and flecks around a creature in the Chrono Tower's ring drift slowly: each takes about 2 seconds to fall, at any battle speed, and calm motion shows none. (Claude, Dec 22, S-379)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-379: the Chrono Tower's specks drift slowly (studio-code/S-379)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. **Sync now.** Then play Vault Gate on Normal and on Expert, and read 10 words on the mic.
+3. Build a Chrono Tower: the specks around slowed creatures drift down gently.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-379; w7l1/s376_looks.py part s at both sizes; w7l1_play.py part b.
+
+---
+
+## Vault Gate: eleven new clips and a swap (stage 4, Dec 22; done, Test 165)
 
 The voice could not say 15 of the Vault Gate sounds after 5 tries each. These two prompts give the level sounds it can say. Run S-377, then S-378. They can run before, between or after the World batch prompts (S-373 to S-376); the code was tested in both orders.
 
@@ -15,7 +56,7 @@ The voice could not say 15 of the Vault Gate sounds after 5 tries each. These tw
 
 ## S-377: Eleven new clips for Vault Gate
 
-Status: ready
+Status: built, tested (Test 165, Studio ffe90cd). Do not run again.
 Prewritten code: no (audio only)
 Goes with: S-378 (the rows that use them). Run after S-372. Sync now.
 
@@ -71,7 +112,7 @@ words2 gains exactly the 11 keys at its end, nothing else moved; words/ unchange
 
 ## S-378: Swap five made-up words and six tap choices in Vault Gate
 
-Status: ready
+Status: built, tested (Test 165, Studio ffe90cd). Do not run again.
 Prewritten code: yes, [studio-code/S-378](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-378)
 Goes with: S-377 (clips first). Sync now.
 
@@ -113,14 +154,14 @@ The two files equal the edits applied; s369.test.mts with CLIPS=1 all pass; w7l1
 
 The first World 7 level. Run one prompt at a time, in this order. The code was tested on Studio 8f84675.
 
-**Words batch**
+**Words batch (done, Tests 164 and 165, Dec 22)**
 1. **S-368** (ending tiles, five rule cards, the ending Sound check). No sync.
 2. **S-369** (the level, its words, locks and battle orders). No sync.
 3. **S-370** (77 word clips and 5 rule lines). **Sync now.**
 4. **S-371** (87 tap choice clips). **Sync now.**
 5. **S-372** (36 card word clips). **Sync now.**
 
-**World batch** (can start as soon as S-369 is built; it does not wait for the clips)
+**World batch (done, Test 165, Dec 22)** (can start as soon as S-369 is built; it does not wait for the clips)
 1. **S-373** (Chrono Tower, Vault Guardian, Tomb Swarm). No sync.
 2. **S-374** (map, waves and health). No sync.
 3. **S-375** (scout reports). **Sync now.**
@@ -332,7 +373,7 @@ words2 gains exactly the 36 keys; words/ unchanged; check:audio; every card word
 
 ## S-373: Chrono Tower, Vault Guardian and Tomb Swarm
 
-Status: ready
+Status: built, tested (Test 165, Studio ffe90cd). Do not run again.
 Prewritten code: yes, [studio-code/S-373](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-373)
 Goes with: W7-L1 stage 5 (Build B, World). First in the batch. No sync.
 
@@ -368,7 +409,7 @@ Studio equals studio-code/S-373; s373_375.test.mts after S-375; golden plans 0 m
 
 ## S-374: Vault Gate map, waves and health
 
-Status: ready
+Status: built, tested (Test 165, Studio ffe90cd). Do not run again.
 Prewritten code: yes, [studio-code/S-374](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-374)
 Goes with: W7-L1 stage 5 (Build B, World). Run after S-373. No sync.
 
@@ -405,7 +446,7 @@ Studio equals studio-code/S-374; Lab on the built level: plan A Expert 8 of 8, g
 
 ## S-375: Vault Gate scout reports
 
-Status: ready
+Status: built, tested (Test 165, Studio ffe90cd). Do not run again.
 Prewritten code: yes, [studio-code/S-375](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-375)
 Goes with: W7-L1 stage 5 (Build B, World). Run after S-374. Sync now.
 
@@ -439,7 +480,7 @@ Studio equals studio-code/S-375; s373_375.test.mts 7 of 7; w7l1_play.py at both 
 
 ## S-376: Vault Gate looks
 
-Status: ready
+Status: built, tested (Test 165, Studio ffe90cd). Do not run again. One fix follows: S-379
 Prewritten code: no
 Goes with: W7-L1 stage 5. Run after S-375 is synced. Sync now.
 

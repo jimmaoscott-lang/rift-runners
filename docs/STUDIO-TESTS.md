@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 165: Vault Gate is built, S-377, S-378 and S-373 to S-376 (Studio ffe90cd, December 22); W7-L1 stage 6
+
+Vault Gate works. One flicker needs a small fix before Mr. Scott plays it.
+
+- **Code:** S-373, S-374, S-375 and S-378 applied to a43feec equal the Studio byte for byte, apart from S-376's drawing. The seven BUILD.md lines are in, word for word. Lint and build pass. The S-376 diff was read in full: drawing only, no damage, timing or health change.
+- **Clips (S-377):** all 11 are in words2 (549 to 560). No other clip moved, and words/ is unchanged. check:audio: the same 199 older lines, 0 missing. No Vault Gate sound uses the robot voice now.
+- **Browser, both sizes:** w7l1_play.py 29 of 29, w7l1_words_play.py 16 of 16. One rift in the gate, creatures take the west and east roads, no tower on water or road, the stone rule, half speed in the ring, Time Lock, Decay Field, the scout card, clean console.
+- **Looks (s376_looks.py, new):** the clock hand takes 12.0 seconds a turn at 1x and 2x and rests while time is stopped. Calm motion shows a plain ring. Two rings add 0.4 ms to a drawn frame (p95) on Claude's computer. The Rift Anchor sits on the camp's stone circle and its badge shows in full.
+- **Unit:** s368 10 of 10, s373_375 7 of 7. s369 5 of 6; the one miss is its check for the borrowed Storm Gantry map, which S-374 replaced (run it with WORLD=1 from now on).
+- **Lab on the built level equals the plan:** plan A 8 of 8 on Easy, Normal, Hard and Expert (Expert Anchor 19.5); the plan with no Chrono 8 of 8 on Expert; the careless plan wins Easy and loses Normal. All 13 ground-hold walls lose. Health stays 0.20 / 0.30 / 0.36 / 0.32.
+- **Older levels:** saved plans 0 moved (Overlord Spire, Storm Gantry, Cloud Deck, Titan Forge).
+- **Listening:** Mr. Scott says every word on the earlier lists passed. The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) is rebuilt: Changed only shows the 11 new clips. Checked at both sizes, 0 console errors.
+
+**Ranked problems:**
+1. **Rank 2 (sure, measured): the specks around slowed creatures flicker.** Each falls and fades 3 times a second, 6 times at 2x speed. The prompt asked for a slow drift. Fix: [S-379](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), one line, prewritten; on a scratch copy each speck falls about once every 2 seconds at any speed.
+
+- **Test tool note:** the base tile (stop) first looked silent. The cause was the plain test web server, which cannot send part of a file. Use tools/studio-tests/range_server.py for any test that plays words.
+- **Not tested:** audio by ear, the real mic, a Chromebook. Rule 3 was not run again (stage 1b has it, on the same rules).
+
+---
+
 ## Test 164: the Vault Gate Words batch, S-368 to S-372 (Studio a43feec, December 22); W7-L1 stage 4
 
 The code passes. 185 of the 200 clips are in, plus all five rule lines. 15 clips are missing.

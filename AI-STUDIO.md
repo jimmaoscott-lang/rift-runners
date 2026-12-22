@@ -204,6 +204,7 @@ Settled. Do not change them unless Mr. Scott says so.
 - Vault Gate names (Claude, Dec 22; S-369): cards say "the stone giant", "the swarm", "the clock", "the camp", "the gate" or "the vault".
 - Vault Gate swap (Claude, Dec 22; S-377, S-378): zumps, clugs, spoited, blapping and zocking replace jomps, zunds, frinted, thopping and plending, and six tap choices changed. Do not record the 15 clips left out of S-370 and S-371.
 - Vault Gate world (Claude, Dec 22; S-373 to S-375): arrows and Rail shots do nothing to a Vault Guardian and plain blasts do little; light, flames and zaps work best. Two roads from one rift show one rift and no "new rift" warning. World 7 scout reports ask about cause and effect.
+- Specks and flecks around a creature in the Chrono Tower's ring drift slowly: each takes about 2 seconds to fall, at any battle speed, and calm motion shows none. (Claude, Dec 22; S-379)
 - Overlord Spire locks and names (Claude, Dec 22; S-359, S-360): four locks, one for each way to split a word (VC/CV, open, c + le, long word). Cards say "the overlord", "the escort", "the sky beam" or "the beam", "the beacon" and "the fortress".
 - Orbital Laser (Claude, Dec 22; S-362): reaches the whole map, ground and air, laser damage, starts on "strong". Its beam is steady: it never blinks.
 - The Overlord's shell ring brightens softly at most once a second of real time, at any battle speed, and stays steady in calm motion. (Claude, Dec 22; S-367)
