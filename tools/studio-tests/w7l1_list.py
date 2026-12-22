@@ -6,9 +6,11 @@ dropped e is gone. The base tile plays the base word (hope for hoping); the endi
 Tap choices are sound buttons (the spelling is only the clip's key):
   -s and -es: the base alone, and another ending (or an extra beat, dayiz).
   -ed that says /id/: the base alone, and -ing. -ed that says /t/ or /d/: the extra beat (jumpid, "JUMP-id"; the most
-  common misreading), and -ing. Doubling and drop e words: the other vowel (hopped for hoped, stoped "STOHPT" for stopped).
-  -ing: the base alone and another ending; stopping, planning and hoping get the other vowel.
-  No choice may sound like a blocked word: stopid (stupid) is out, so stopped uses stoped.
+  common misreading) or the base alone, and -ing. hoped gets hopped, planned gets planed, stopped gets stepped.
+  -ing: the base alone and another ending; planning and hoping get the other vowel.
+  No choice may sound like a blocked word: stopid (stupid) is out.
+  S-377 and S-378 (Dec 22): six choices and five runes the voice could not say after 5 tries were swapped (stoniz, stoped,
+  droped, finishid, attackid, stoping; jomps, zunds, frinted, thopping, plending).
 Made-up words: near = the base's vowel changed, far = the ending changed or gone.
 Run: python3 -I tools/studio-tests/w7l1_list.py [--ts OUT] [--table OUT] [--gloss OUT] [--ipa OUT.json] [--words OUT.txt]
 """
@@ -26,7 +28,7 @@ WORDS = {
  'plans': ('plan', 'z', ['plan', 'planned'], 'planes', 'Ideas for what to do next.', 'plænz'),
  'rules': ('rule', 'z', ['rule', 'ruled'], 'reglas', 'What you must and must not do.', 'ɹulz'),
  'steps': ('step', 's', ['step', 'stepped'], 'pasos o escalones', 'Moves you make with your feet; or stairs.', 'stɛps'),
- 'stones': ('stone', 'z', ['stone', 'stoniz'], 'piedras', 'Pieces of rock.', 'stoʊnz'),
+ 'stones': ('stone', 'z', ['stone', 'stains'], 'piedras', 'Pieces of rock.', 'stoʊnz'),
  'locks': ('lock', 's', ['lock', 'locked'], 'cerraduras', 'Things that keep a door or box shut.', 'lɑks'),
  'boxes': ('box', 'iz', ['box', 'boxing'], 'cajas', 'More than one box.', 'ˈbɑksɪz'),
  'classes': ('class', 'iz', ['class', 'classed'], 'clases', 'Groups of students that learn together.', 'ˈklæsɪz'),
@@ -48,13 +50,13 @@ WORDS = {
  'protected': ('protect', 'id', ['protect', 'protecting'], 'protegió', 'Kept safe from harm.', 'pɹəˈtɛktɪd'),
  'helped': ('help', 't', ['helpid', 'helping'], 'ayudó', 'Did something to make it easier for someone.', 'hɛlpt'),
  'jumped': ('jump', 't', ['jumpid', 'jumping'], 'saltó', 'Pushed off the ground into the air.', 'dʒʌmpt'),
- 'stopped': ('stop', 't', ['stoped', 'stopping'], 'paró', 'Did not go any more.', 'stɑpt'),
- 'dropped': ('drop', 't', ['droped', 'dropping'], 'dejó caer', 'Let something fall.', 'dɹɑpt'),
+ 'stopped': ('stop', 't', ['stepped', 'stopping'], 'paró', 'Did not go any more.', 'stɑpt'),
+ 'dropped': ('drop', 't', ['drop', 'dropping'], 'dejó caer', 'Let something fall.', 'dɹɑpt'),
  'hoped': ('hope', 't', ['hopped', 'hoping'], 'esperaba', 'Wanted something to happen.', 'hoʊpt'),
  'marched': ('march', 't', ['marchid', 'marching'], 'marchó', 'Walked in step with a group.', 'mɑɹtʃt'),
- 'finished': ('finish', 't', ['finishid', 'finishing'], 'terminó', 'Came to the end; got it done.', 'ˈfɪnɪʃt'),
+ 'finished': ('finish', 't', ['finish', 'finishing'], 'terminó', 'Came to the end; got it done.', 'ˈfɪnɪʃt'),
  'locked': ('lock', 't', ['lockid', 'locking'], 'cerró con llave', 'Shut with a lock.', 'lɑkt'),
- 'attacked': ('attack', 't', ['attackid', 'attacking'], 'atacó', 'Started a fight against.', 'əˈtækt'),
+ 'attacked': ('attack', 't', ['attack', 'attacking'], 'atacó', 'Started a fight against.', 'əˈtækt'),
  'played': ('play', 'd', ['playid', 'playing'], 'jugó', 'Did something for fun; took part in a game.', 'pleɪd'),
  'turned': ('turn', 'd', ['turnid', 'turning'], 'giró', 'Moved to face a new way.', 'tɝnd'),
  'named': ('name', 'd', ['nameid', 'naming'], 'nombró', 'Gave a name to.', 'neɪmd'),
@@ -67,7 +69,7 @@ WORDS = {
  'writing': ('write', 'ing', ['write', 'writes'], 'escribiendo', 'Putting words on paper or a screen now.', 'ˈɹaɪtɪŋ'),
  'getting': ('get', 'ing', ['get', 'gets'], 'obteniendo', 'Starting to have something now.', 'ˈɡɛtɪŋ'),
  'running': ('run', 'ing', ['run', 'runs'], 'corriendo', 'Moving fast on foot now.', 'ˈɹʌnɪŋ'),
- 'stopping': ('stop', 'ing', ['stoping', 'stopped'], 'parando', 'Coming to an end now.', 'ˈstɑpɪŋ'),
+ 'stopping': ('stop', 'ing', ['stop', 'stopped'], 'parando', 'Coming to an end now.', 'ˈstɑpɪŋ'),
  'hoping': ('hope', 'ing', ['hopping', 'hoped'], 'esperando', 'Wanting something to happen.', 'ˈhoʊpɪŋ'),
  'playing': ('play', 'ing', ['play', 'played'], 'jugando', 'Having fun or taking part in a game now.', 'ˈpleɪɪŋ'),
  'sleeping': ('sleep', 'ing', ['sleep', 'sleeps'], 'durmiendo', 'Resting with eyes closed now.', 'ˈslipɪŋ'),
@@ -89,18 +91,18 @@ COGNATE = {'points', 'plans', 'classes', 'planets', 'limits', 'signals', 'establ
 
 # made-up word: (base, ending sound, [near, far], IPA)
 RUNES = {
- 'jomps': ('jomp', 's', ['jamps', 'jomp'], 'dʒɑmps'),
- 'zunds': ('zund', 'z', ['zands', 'zund'], 'zʌndz'),
+ 'zumps': ('zump', 's', ['zamps', 'zump'], 'zʌmps'),
+ 'clugs': ('clug', 'z', ['clogs', 'clug'], 'klʌɡz'),
  'plishes': ('plish', 'iz', ['plashes', 'plish'], 'ˈplɪʃɪz'),
  'flotches': ('flotch', 'iz', ['flatches', 'flotch'], 'ˈflɑtʃɪz'),
  'vumped': ('vump', 't', ['vemped', 'vumpid'], 'vʌmpt'),
  'jeshed': ('jesh', 't', ['jashed', 'jeshid'], 'dʒɛʃt'),
  'chibbed': ('chib', 'd', ['chabbed', 'chibid'], 'tʃɪbd'),
- 'frinted': ('frint', 'id', ['franted', 'frint'], 'ˈfɹɪntɪd'),
+ 'spoited': ('spoit', 'id', ['spouted', 'spoit'], 'ˈspɔɪtɪd'),
  'shogging': ('shog', 'ing', ['shugging', 'shog'], 'ˈʃɑɡɪŋ'),
- 'thopping': ('thop', 'ing', ['thapping', 'thop'], 'ˈθɑpɪŋ'),
+ 'blapping': ('blap', 'ing', ['blopping', 'blap'], 'ˈblæpɪŋ'),
  'flimping': ('flimp', 'ing', ['flumping', 'flimp'], 'ˈflɪmpɪŋ'),
- 'plending': ('plend', 'ing', ['planding', 'plend'], 'ˈplɛndɪŋ'),
+ 'zocking': ('zock', 'ing', ['zacking', 'zock'], 'ˈzɑkɪŋ'),
 }
 
 # The base word's own pattern (and vowelSound), as its row in an earlier level has it, so the mic checks the base with that
@@ -121,13 +123,14 @@ BASE_RULE = {
 
 # How each choice that has no clip yet sounds: (hint, IPA). Real words need no hint.
 CHOICE_IPA = {
- 'dayiz': ('DAY-iz', 'ˈdeɪɪz'), 'thingiz': ('THING-iz', 'ˈθɪŋɪz'), 'stoniz': ('STONE-iz', 'ˈstoʊnɪz'),
+ 'stains': ('staynz', 'steɪnz'),
+ 'dayiz': ('DAY-iz', 'ˈdeɪɪz'), 'thingiz': ('THING-iz', 'ˈθɪŋɪz'), 
  'planetiz': ('PLAN-et-iz', 'ˈplænɪtɪz'), 'helpid': ('HELP-id', 'ˈhɛlpɪd'), 'jumpid': ('JUMP-id', 'ˈdʒʌmpɪd'),
- 'stoped': ('STOHPT, one beat (rhymes with hoped)', 'stoʊpt'), 'droped': ('DROHPT, one beat (rhymes with hoped)', 'dɹoʊpt'),
- 'marchid': ('MARCH-id', 'ˈmɑɹtʃɪd'), 'finishid': ('FIN-ish-id', 'ˈfɪnɪʃɪd'), 'lockid': ('LOCK-id', 'ˈlɑkɪd'),
- 'attackid': ('uh-TACK-id', 'əˈtækɪd'), 'playid': ('PLAY-id', 'ˈpleɪɪd'), 'turnid': ('TURN-id', 'ˈtɝnɪd'),
+ 
+ 'marchid': ('MARCH-id', 'ˈmɑɹtʃɪd'), 'lockid': ('LOCK-id', 'ˈlɑkɪd'),
+ 'playid': ('PLAY-id', 'ˈpleɪɪd'), 'turnid': ('TURN-id', 'ˈtɝnɪd'),
  'nameid': ('NAME-id', 'ˈneɪmɪd'), 'saveid': ('SAVE-id', 'ˈseɪvɪd'), 'openid': ('OH-pen-id', 'ˈoʊpənɪd'),
- 'stoping': ('STOH-ping', 'ˈstoʊpɪŋ'),
+ 
  'planed': ('playnd, one beat', 'pleɪnd'), 'planing': ('PLAY-ning', 'ˈpleɪnɪŋ'),
  'hopped': ('hopt', 'hɑpt'), 'hopping': ('HOP-ing', 'ˈhɑpɪŋ'),
  'branch': ('branch', 'bɹæntʃ'), 'invent': ('in-VENT', 'ɪnˈvɛnt'),
@@ -145,15 +148,19 @@ CHOICE_IPA = {
  'expanded': ('eks-PAN-did', 'ɪkˈspændɪd'), 'connected': ('kuh-NEK-tid', 'kəˈnɛktɪd'), 'exploded': ('eks-PLOH-did', 'ɪkˈsploʊdɪd'),
 }
 RUNE_CHOICE_IPA = {
- 'jamps': ('jamps', 'dʒæmps'), 'jomp': ('jomp', 'dʒɑmp'), 'zands': ('zandz', 'zændz'), 'zund': ('zund', 'zʌnd'),
+ 'zamps': ('zamps', 'zæmps'), 'clogs': ('klogz', 'klɑɡz'), 'spouted': ('SPOW-tid', 'ˈspaʊtɪd'),
+ 'blopping': ('BLOP-ing', 'ˈblɑpɪŋ'), 'zacking': ('ZAK-ing', 'ˈzækɪŋ'),
+ 
  'plashes': ('PLASH-iz', 'ˈplæʃɪz'), 'plish': ('plish', 'plɪʃ'), 'flatches': ('FLATCH-iz', 'ˈflætʃɪz'), 'flotch': ('flotch', 'flɑtʃ'),
  'vemped': ('vempt, one beat', 'vɛmpt'), 'vumpid': ('VUMP-id', 'ˈvʌmpɪd'), 'jashed': ('jasht, one beat', 'dʒæʃt'),
  'jeshid': ('JESH-id', 'ˈdʒɛʃɪd'), 'chabbed': ('chabd, one beat', 'tʃæbd'), 'chibid': ('CHIB-id', 'ˈtʃɪbɪd'),
- 'franted': ('FRAN-tid', 'ˈfɹæntɪd'), 'frint': ('frint', 'fɹɪnt'), 'shugging': ('SHUG-ing', 'ˈʃʌɡɪŋ'), 'shog': ('shog', 'ʃɑɡ'),
- 'thapping': ('THAP-ing', 'ˈθæpɪŋ'), 'thop': ('thop', 'θɑp'), 'flumping': ('FLUM-ping', 'ˈflʌmpɪŋ'), 'flimp': ('flimp', 'flɪmp'),
- 'planding': ('PLAN-ding', 'ˈplændɪŋ'), 'plend': ('plend', 'plɛnd'),
+ 'shugging': ('SHUG-ing', 'ˈʃʌɡɪŋ'), 'shog': ('shog', 'ʃɑɡ'),
+ 'flumping': ('FLUM-ping', 'ˈflʌmpɪŋ'), 'flimp': ('flimp', 'flɪmp'),
+ 
 }
-RUNE_BASE_IPA = {'vump': ('vump', 'vʌmp'), 'jesh': ('jesh', 'dʒɛʃ'), 'chib': ('chib', 'tʃɪb')}
+# S-378: the bases zump, clug, blap and zock (World 2) and spoit (World 4) are older runes that already have clips.
+RUNE_BASE_IPA = {'zump': ('zump', 'zʌmp'), 'clug': ('clug', 'klʌɡ'), 'spoit': ('spoyt', 'spɔɪt'), 'blap': ('blap', 'blæp'), 'zock': ('zock', 'zɑk'),
+                 'vump': ('vump', 'vʌmp'), 'jesh': ('jesh', 'dʒɛʃ'), 'chib': ('chib', 'tʃɪb')}
 # Ending clips that do not exist yet. syl:id (/ɪd/) was recorded for Skyport Docks (sol | id).
 END_KEY = {'s': 'snd:s', 'z': 'snd:z', 't': 'snd:t', 'd': 'snd:d', 'id': 'syl:id', 'iz': 'syl:iz', 'ing': 'syl:ing'}
 SYL_IPA = {'syl:iz': ('iz, as at the end of boxes', 'ɪz'), 'syl:ing': ('ing, as at the end of jumping', 'ɪŋ')}

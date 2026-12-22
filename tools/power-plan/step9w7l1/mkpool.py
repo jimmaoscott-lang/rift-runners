@@ -7,6 +7,8 @@
 # Stage 2 (Dec 22, DESIGN.md section 33): 12 words with two and three part bases from World 6 came in (planets limits signals
 # establishes, collected invented protected finished, expanding finishing connecting exploding) for games songs churches
 # taxes, voted blasted printed fixed, sitting voting landing blasting.
+# Dec 22 (S-377, S-378): zumps clugs spoited blapping zocking for jomps zunds frinted thopping plending (the voice could not say
+# them); their bases are older runes that already have clips.
 import json, os, sys
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 sys.path.insert(0, os.path.join(R, 'tools', 'word_plan')); sys.path.insert(0, os.path.join(R, 'tools'))
@@ -25,9 +27,9 @@ ING = ('making=make+ing taking=take+ing using=use+ing writing=write+ing getting=
        'standing=stand+ing saving=save+ing driving=drive+ing planning=plan+ing '
        'marching=march+ing attacking=attack+ing jumping=jump+ing '
        'expanding=expand+ing finishing=finish+ing connecting=connect+ing exploding=explode+ing').split()
-RUNES = os.environ.get('RUNES', 'jomps=jomp+s zunds=zund+s plishes=plish+es flotches=flotch+es '
-         'vumped=vump+ed jeshed=jesh+ed chibbed=chib+ed frinted=frint+ed '
-         'shogging=shog+ing thopping=thop+ing flimping=flimp+ing plending=plend+ing').split()
+RUNES = os.environ.get('RUNES', 'zumps=zump+s clugs=clug+s plishes=plish+es flotches=flotch+es '
+         'vumped=vump+ed jeshed=jesh+ed chibbed=chib+ed spoited=spoit+ed '
+         'shogging=shog+ing blapping=blap+ing flimping=flimp+ing zocking=zock+ing').split()
 P = os.path.join(R, 'docs', 'word-plan.json')
 d = json.load(open(P))
 idx = [k for k, x in enumerate(B.LEVELS) if x['id'] == 'w7-l1'][0]

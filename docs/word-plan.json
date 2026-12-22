@@ -27707,18 +27707,18 @@
    ],
    "runes": [
     {
-     "w": "jomps",
+     "w": "zumps",
      "kind": "rune",
-     "morph": "jomp+s",
+     "morph": "zump+s",
      "pattern": "s_es",
      "keys": [
       "mp",
-      "o",
-      "s_es"
+      "s_es",
+      "u"
      ],
      "tiles": [
-      "j",
-      "o",
+      "z",
+      "u",
       "mp",
       "s"
      ],
@@ -27726,19 +27726,19 @@
      "noSpeak": true
     },
     {
-     "w": "zunds",
+     "w": "clugs",
      "kind": "rune",
-     "morph": "zund+s",
+     "morph": "clug+s",
      "pattern": "s_es",
      "keys": [
-      "nd",
+      "cl",
       "s_es",
       "u"
      ],
      "tiles": [
-      "z",
+      "cl",
       "u",
-      "nd",
+      "g",
       "s"
      ],
      "targetTileIdx": 3,
@@ -27847,21 +27847,21 @@
      "noSpeak": true
     },
     {
-     "w": "frinted",
+     "w": "spoited",
      "kind": "rune",
-     "syl": "frint-ed",
-     "morph": "frint+ed",
+     "syl": "spoit-ed",
+     "morph": "spoit+ed",
      "pattern": "ed",
      "keys": [
       "e",
       "ed",
-      "fr",
-      "i",
       "multi",
+      "oi",
+      "sp",
       "vcv_flex"
      ],
      "tiles": [
-      "frint",
+      "spoit",
       "ed"
      ],
      "targetTileIdx": 1,
@@ -27891,23 +27891,23 @@
      "noSpeak": true
     },
     {
-     "w": "thopping",
+     "w": "blapping",
      "kind": "rune",
-     "syl": "thopp-ing",
-     "morph": "thop+ing",
+     "syl": "blapp-ing",
+     "morph": "blap+ing",
      "pattern": "ing",
      "keys": [
+      "a",
+      "bl",
       "dbl",
       "i",
       "ing",
       "multi",
       "ng",
-      "o",
-      "th",
       "vcv_flex"
      ],
      "tiles": [
-      "thopp",
+      "blapp",
       "ing"
      ],
      "targetTileIdx": 1,
@@ -27936,23 +27936,22 @@
      "noSpeak": true
     },
     {
-     "w": "plending",
+     "w": "zocking",
      "kind": "rune",
-     "syl": "plend-ing",
-     "morph": "plend+ing",
+     "syl": "zock-ing",
+     "morph": "zock+ing",
      "pattern": "ing",
      "keys": [
-      "blend2",
-      "e",
+      "ck",
       "i",
       "ing",
       "multi",
-      "nd",
       "ng",
+      "o",
       "vcv_flex"
      ],
      "tiles": [
-      "plend",
+      "zock",
       "ing"
      ],
      "targetTileIdx": 1,

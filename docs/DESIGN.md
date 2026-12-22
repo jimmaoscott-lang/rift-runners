@@ -1093,7 +1093,8 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Game calls made with the reading and the balance in mind (Claude):** one rift whose road forks and joins (the first fork); the stone rule (arrows and Rail slugs do nothing to a Vault Guardian); full trap power (stage 1b dropped the sketch's Shock Trap 0.7); the Chrono Tower at most 2 on the field, with a 50% slow (stage 1b); six World 6 creatures carried over (no Airship, no Escort Gunship); health on the traced map Easy 0.20, Normal 0.30, Hard 0.36, Expert 0.32. **Mr. Scott, Dec 22: yes to the fork, the stone rule and the gate; the Chrono ring should "look cool".**
 
 - **Settled at stage 2 (Claude, Dec 22; S-368, S-369, S-375):**
-  - Both tap choices of a real Vault Gate word change its ending or its vowel rule (jumped: jumpid; stopped: stoped). The base stays the same, so the student has to read to the end of the word.
+  - Both tap choices of a real Vault Gate word change its ending or its vowel rule (jumped: jumpid; hoped: hopped). The base stays the same, so the student has to read to the end of the word. Two rows change the vowel of the base (stopped: stepped; stones: stains), since the voice could not say stoped or stoniz (S-378).
+  - Made-up words after S-378 (Claude, Dec 22): zumps clugs plishes flotches vumped jeshed chibbed spoited shogging blapping flimping zocking. New made-up words with endings are best built on older made-up words whose clips already work.
   - A dropped ending on the mic opens the Sound check and never counts as a miss by itself.
   - The upward stretch is in: 12 of the 64 real words have bases of two or more beats (collected, invented, protected, establishes, expanding, finishing and others).
   - Scout reports are true on every difficulty, so they say "a stone giant or two" and "a tank or two" where Easy sends fewer.

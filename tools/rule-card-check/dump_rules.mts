@@ -5,12 +5,14 @@ import { pathToFileURL } from 'url';
 const studio = process.env.STUDIO || process.cwd();
 const L: any = await import(pathToFileURL(`${studio}/src/data/level1.ts`).href);
 const E: any = await import(pathToFileURL(`${studio}/src/data/ellSpanish.ts`).href);
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 // The card picks its rule the way SoundRuleModal.tsx does: its own pattern for the patterns listed there, else the vowel sound.
 const modal = readFileSync(`${studio}/src/components/SoundRuleModal.tsx`, 'utf8');
 const ownBlock = modal.slice(modal.indexOf('const useOwnPattern'), modal.indexOf('const rule = getPatternRule'));
 const own = [...ownBlock.matchAll(/pattern === '([^']+)'/g)].map((m) => m[1]);
 if (own.length < 5) throw new Error('could not read useOwnPattern from SoundRuleModal.tsx');
+// Dec 22 (S-368): a World 7 word that doubles a letter or drops an e also shows that spelling card (RuneForgePanel.tsx).
+const EW: any = existsSync(`${studio}/src/data/endingWords.ts`) ? await import(pathToFileURL(`${studio}/src/data/endingWords.ts`).href) : null;
 const out: any = { own, order: L.LEVEL_ORDER, rules: L.PATTERN_RULES, tips: E.SPANISH_RULE_TIPS, levels: {} };
 for (const [id, lv] of Object.entries(L.LEVELS as Record<string, any>)) {
   out.levels[id] = { worldId: lv.worldId, num: lv.num, name: lv.name, worldName: lv.worldName, vowels: lv.vowels,
@@ -20,6 +22,10 @@ for (const [id, lv] of Object.entries(L.LEVELS as Record<string, any>)) {
       const p = String(w.pattern || (w.w.match(/[aeiou]/) || [lv.vowels[0]])[0]);
       return { w: w.w, kind: w.kind, pattern: p, vowelSound: w.vowelSound || null, rule: own.includes(p) ? p : w.vowelSound || p };
     }) };
+  if (EW) for (const w of [...lv.realWords, ...lv.runes]) {
+    const r = EW.isEndingPattern(w.pattern) ? EW.endingOf(w.w)?.rule : null;
+    if (r) out.levels[id].words.push({ w: w.w, kind: w.kind, pattern: r, vowelSound: null, rule: r });
+  }
 }
 writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
 console.log(Object.keys(out.rules).length, 'rules,', Object.keys(out.levels).length, 'levels');

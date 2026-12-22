@@ -43,7 +43,7 @@ ok('every built level: words, tile sounds and speech keys unchanged', () => {
   if (!LB) throw new Error('set BASE');
   let words = 0;
   for (const id of LB.LEVEL_ORDER) {
-    const a = L.LEVELS[id], b = LB.LEVELS[id]; assert.equal(js(a), js(b), id);
+    const a = { ...L.LEVELS[id] }, b = { ...LB.LEVELS[id] }; if (id === 'w6-l5') { delete a.nextLevelId; delete b.nextLevelId; } assert.equal(js(a), js(b), id);
     for (const e of [...a.realWords, ...a.runes]) {
       words++; const o = { pattern: e.pattern || a.vowels[0], vowelSound: e.vowelSound, targetTileIdx: e.targetTileIdx }, t = e.tiles || e.w.split('');
       assert.deepEqual(t.map((_: string, i: number) => A.tileSoundKey(t, i, o)), t.map((_: string, i: number) => AB.tileSoundKey(t, i, o)), e.w);

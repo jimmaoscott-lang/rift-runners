@@ -579,9 +579,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L1 stage 2 word stretch (Claude, Dec 22): 12 of the 64 real words are middle school words; 0 flags
   - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third, W7-L3 and L4 half middle school words; W7-L4 drops graph and ph; W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
   - [x] W7-L1 stage 2 (Claude, Opus, Dec 22): code prewritten and tested (studio-code S-368, S-369, S-373, S-374, S-375); prompts S-368 to S-376 ready
-  - [ ] Mr. Scott: Vault Gate Words batch, in order: S-368, S-369, S-370 (Sync now), S-371 (Sync now), S-372 (Sync now)
+  - [x] Mr. Scott (Dec 22, Studio a43feec, Test 164): Vault Gate Words batch, in order: S-368, S-369, S-370 (Sync now), S-371 (Sync now), S-372 (Sync now)
   - [ ] Mr. Scott: Vault Gate World batch, in order: S-373, S-374, S-375 (Sync now), S-376 (Sync now); it can start once S-369 is built
-  - [ ] W7-L1 stage 4 (Claude, Sonnet): rebuild the listening page and the learning card page after S-372
+  - [x] W7-L1 stage 4 (Claude, Opus, Dec 22): Words batch checked; listening page and learning card page rebuilt; 15 clips the voice could not say
+  - [ ] Mr. Scott: S-377 (11 clips, Sync now), then S-378 (the swap, Sync now); before, between or after the World batch
+  - [ ] Mr. Scott: listen to the 190 clips (Changed only) and the five World 7 learning cards; paste the lists to Claude
   - [ ] W7-L1 stage 6 (Claude, Opus): test both batches; flicker and drawing cost of the Chrono ring; Rift Anchor at the camp
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan

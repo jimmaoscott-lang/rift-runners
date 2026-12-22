@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 164: the Vault Gate Words batch, S-368 to S-372 (Studio a43feec, December 22); W7-L1 stage 4
+
+The code passes. 185 of the 200 clips are in, plus all five rule lines. 15 clips are missing.
+
+- **Code:** S-368 and S-369 applied to 8f84675 equal the Studio's `src` folder byte for byte. All four BUILD.md lines are in, word for word. Lint and build pass.
+- **Clips:** words2 went from 364 to 549. Nothing older moved, and words/ is unchanged. All five rule lines are in. S-370: 74 of 77. S-371: 75 of 87. S-372: 36 of 36. check:audio: 214 lines, which are the same 199 older lines plus the 15 missing clips. No new clip fails its loudness, start or ending check.
+- **Unit:** s368.test.mts 9 of 10. The one miss is expected: Overlord Spire now names Vault Gate as its next level, which S-369 adds. The test is fixed to allow it. s369.test.mts with clips 5 of 6 (the 15).
+- **Browser (built game, both sizes):** w7l1_words_play.py 15 of 16; the one miss is the 15 clips. Tiles split as stopp | ed, the base tile plays stop, the ending tile plays the t sound, the -ed and doubling cards open and fit, "jump" for jumped opens the Sound check with no miss, a Battle Order opens, and the console is clean.
+- **[Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt:** Vault Gate, its card words and its two ending clips are new sections. Changed only shows 190: the 185 new clips and the five Overlord Spire words he has not reported on. Checked at both sizes, 0 console errors.
+- **[Learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) rebuilt:** 62 rule lines, with World 7's five new cards. Page test: all pass at both sizes. The tool did not know where to place the doubling and drop e cards (no word has them as its own pattern); fixed.
+
+**Ranked problems:**
+1. **Rank 2 (sure): 15 Vault Gate sounds have no clip, so students would hear the robot voice.** Made-up words jomps, zunds, thopping. Tap choices stoniz, stoped, droped, finishid, attackid, stoping, jomp, zands, thapping, thop. frint and plend matter twice, because they are also the base tiles of frinted and plending. The voice slid into real words 5 times each. Fix: [S-377 and S-378](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), 11 new clips and a prewritten swap, tested on a scratch copy.
+
+- **Not tested:** audio by ear, the real mic, a Chromebook. Vault Gate still borrows Storm Gantry's map until S-374.
+
+---
+
 ## Test 163: S-367 passes, Overlord Spire is closed (Studio cfc7afe, December 22); W6-L5 stage 9
 
 Mr. Scott synced S-367 and played Overlord Spire on Normal and Expert. He reported no problems.

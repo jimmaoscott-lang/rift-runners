@@ -177,7 +177,7 @@ Robot sweeps, 2 seeds, on the sketch (`results/c1`, `c2`, `c3`). "Winning plans"
 - **-s and -es (20):** days things games hands points plans rules songs steps stones locks boxes classes wishes churches matches branches taxes torches flashes
 - **-ed (22):** says /id/: started wanted landed voted blasted printed melted. Says /t/: helped jumped stopped dropped hoped marched fixed locked attacked. Says /d/: played turned named planned saved opened
 - **-ing (22):** making taking using writing getting sitting running stopping hoping playing sleeping thinking standing saving driving voting planning landing marching attacking jumping blasting
-- **Made-up words (12, tap only):** jomps zunds plishes flotches vumped jeshed chibbed frinted shogging thopping flimping plending
+- **Made-up words (12, tap only):** jomps zunds plishes flotches vumped jeshed chibbed frinted shogging thopping flimping plending. Changed Dec 22 (S-378, the voice could not say them): zumps clugs spoited blapping zocking replace jomps zunds frinted thopping plending
 - Every base word uses only patterns from Worlds 1 to 6. Pairs that carry the lesson are in on purpose: hoped and hoping against stopped and stopping, planned and planning, saved and saving.
 - Changed from the Dec 6 draft: rights, facts, asked, traded, raised, trading and spending left (hard final clusters for Spanish speakers, or a base not yet taught); eleven words that fit the level's story came in (stones, locks, torches, attacked, opened and others). The made-up words were rewritten so that no base is a real or unsafe word.
 

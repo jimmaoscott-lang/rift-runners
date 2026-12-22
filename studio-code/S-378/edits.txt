@@ -1,0 +1,97 @@
+S-378 edits. Apply in order. Each FIND text appears exactly once in its file. Replace it with the REPLACE text exactly, keeping every space.
+
+===== EDIT 1 of 16: src/data/endingWords.ts =====
+----- FIND -----
+  jomps: { base: 'jomp', end: 's' },
+----- REPLACE -----
+  zumps: { base: 'zump', end: 's' },
+
+===== EDIT 2 of 16: src/data/endingWords.ts =====
+----- FIND -----
+  zunds: { base: 'zund', end: 'z' },
+----- REPLACE -----
+  clugs: { base: 'clug', end: 'z' },
+
+===== EDIT 3 of 16: src/data/endingWords.ts =====
+----- FIND -----
+  frinted: { base: 'frint', end: 'id' },
+----- REPLACE -----
+  spoited: { base: 'spoit', end: 'id' },
+
+===== EDIT 4 of 16: src/data/endingWords.ts =====
+----- FIND -----
+  thopping: { base: 'thop', end: 'ing', rule: 'dbl' },
+----- REPLACE -----
+  blapping: { base: 'blap', end: 'ing', rule: 'dbl' },
+
+===== EDIT 5 of 16: src/data/endingWords.ts =====
+----- FIND -----
+  plending: { base: 'plend', end: 'ing' },
+----- REPLACE -----
+  zocking: { base: 'zock', end: 'ing' },
+
+===== EDIT 6 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'stones', kind: 'real', pattern: 's_es', tiles: ['stone', 's'], targetTileIdx: 1, options: ['stone', 'stoniz'], es: 'piedras' },
+----- REPLACE -----
+  { w: 'stones', kind: 'real', pattern: 's_es', tiles: ['stone', 's'], targetTileIdx: 1, options: ['stone', 'stains'], es: 'piedras' },
+
+===== EDIT 7 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'stopped', kind: 'real', pattern: 'ed', tiles: ['stopp', 'ed'], targetTileIdx: 1, options: ['stoped', 'stopping'], es: 'paró' },
+----- REPLACE -----
+  { w: 'stopped', kind: 'real', pattern: 'ed', tiles: ['stopp', 'ed'], targetTileIdx: 1, options: ['stepped', 'stopping'], es: 'paró' },
+
+===== EDIT 8 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'dropped', kind: 'real', pattern: 'ed', tiles: ['dropp', 'ed'], targetTileIdx: 1, options: ['droped', 'dropping'], es: 'dejó caer' },
+----- REPLACE -----
+  { w: 'dropped', kind: 'real', pattern: 'ed', tiles: ['dropp', 'ed'], targetTileIdx: 1, options: ['drop', 'dropping'], es: 'dejó caer' },
+
+===== EDIT 9 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'finished', kind: 'real', pattern: 'ed', tiles: ['finish', 'ed'], targetTileIdx: 1, options: ['finishid', 'finishing'], es: 'terminó' },
+----- REPLACE -----
+  { w: 'finished', kind: 'real', pattern: 'ed', tiles: ['finish', 'ed'], targetTileIdx: 1, options: ['finish', 'finishing'], es: 'terminó' },
+
+===== EDIT 10 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'attacked', kind: 'real', pattern: 'ed', tiles: ['attack', 'ed'], targetTileIdx: 1, options: ['attackid', 'attacking'], es: 'atacó', cognate: true },
+----- REPLACE -----
+  { w: 'attacked', kind: 'real', pattern: 'ed', tiles: ['attack', 'ed'], targetTileIdx: 1, options: ['attack', 'attacking'], es: 'atacó', cognate: true },
+
+===== EDIT 11 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'stopping', kind: 'real', pattern: 'ing', tiles: ['stopp', 'ing'], targetTileIdx: 1, options: ['stoping', 'stopped'], es: 'parando' },
+----- REPLACE -----
+  { w: 'stopping', kind: 'real', pattern: 'ing', tiles: ['stopp', 'ing'], targetTileIdx: 1, options: ['stop', 'stopped'], es: 'parando' },
+
+===== EDIT 12 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'jomps', kind: 'rune', pattern: 's_es', tiles: ['jomp', 's'], targetTileIdx: 1, options: ['jamps', 'jomp'], azureRef: 'jomps', noSpeak: true },
+----- REPLACE -----
+  { w: 'zumps', kind: 'rune', pattern: 's_es', tiles: ['zump', 's'], targetTileIdx: 1, options: ['zamps', 'zump'], azureRef: 'zumps', noSpeak: true },
+
+===== EDIT 13 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'zunds', kind: 'rune', pattern: 's_es', tiles: ['zund', 's'], targetTileIdx: 1, options: ['zands', 'zund'], azureRef: 'zunds', noSpeak: true },
+----- REPLACE -----
+  { w: 'clugs', kind: 'rune', pattern: 's_es', tiles: ['clug', 's'], targetTileIdx: 1, options: ['clogs', 'clug'], azureRef: 'clugs', noSpeak: true },
+
+===== EDIT 14 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'frinted', kind: 'rune', pattern: 'ed', tiles: ['frint', 'ed'], targetTileIdx: 1, options: ['franted', 'frint'], azureRef: 'frinted', noSpeak: true },
+----- REPLACE -----
+  { w: 'spoited', kind: 'rune', pattern: 'ed', tiles: ['spoit', 'ed'], targetTileIdx: 1, options: ['spouted', 'spoit'], azureRef: 'spoited', noSpeak: true },
+
+===== EDIT 15 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'thopping', kind: 'rune', pattern: 'ing', tiles: ['thopp', 'ing'], targetTileIdx: 1, options: ['thapping', 'thop'], azureRef: 'thopping', noSpeak: true },
+----- REPLACE -----
+  { w: 'blapping', kind: 'rune', pattern: 'ing', tiles: ['blapp', 'ing'], targetTileIdx: 1, options: ['blopping', 'blap'], azureRef: 'blapping', noSpeak: true },
+
+===== EDIT 16 of 16: src/data/level1.ts =====
+----- FIND -----
+  { w: 'plending', kind: 'rune', pattern: 'ing', tiles: ['plend', 'ing'], targetTileIdx: 1, options: ['planding', 'plend'], azureRef: 'plending', noSpeak: true },
+----- REPLACE -----
+  { w: 'zocking', kind: 'rune', pattern: 'ing', tiles: ['zock', 'ing'], targetTileIdx: 1, options: ['zacking', 'zock'], azureRef: 'zocking', noSpeak: true },

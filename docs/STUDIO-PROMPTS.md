@@ -4,6 +4,111 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## Vault Gate: eleven new clips and a swap (stage 4, Dec 22, Test 164)
+
+The voice could not say 15 of the Vault Gate sounds after 5 tries each. These two prompts give the level sounds it can say. Run S-377, then S-378. They can run before, between or after the World batch prompts (S-373 to S-376); the code was tested in both orders.
+
+1. **S-377** (11 clips). **Sync now.**
+2. **S-378** (swap the words that use them). **Sync now.**
+
+---
+
+## S-377: Eleven new clips for Vault Gate
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: S-378 (the rows that use them). Run after S-372. Sync now.
+
+Why: 15 clips were left out of S-370 and S-371 because the voice kept sliding into a real word (jomps came out as jumps). These 11 replace them. The five new made-up words are built on older ones whose clips are already in the game (zump, clug, blap, zock, spoit).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-377: record 11 new word clips into words2. Audio only: change no code. Do only this task. S-372 must already be synced.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips. Do not try again the 15 clips left out of S-370 and S-371; they are being replaced.
+
+Give the voice ONLY the text in the "Say this" column, exactly as written, never the key spelling. Capital letters mark the loud part. Save each clip under the key name in the first column, exactly as it is.
+
+Voice Leda, American English, one word, normal speed, no pause in the middle.
+
+| Key name | Say this | Must sound like | Must NOT sound like |
+| zumps | zumps | zump + s: Z as in "zoo", UMP as in "jump", then a quiet s. One beat /zʌmps/ | jumps, zamps, zump |
+| zamps | zamps | Z as in "zoo", AMPS as in "lamps". One beat /zæmps/ | zumps, lamps |
+| clugs | klugz | clug + z: CL as in "club", UG as in "bug", then a buzzing z. One beat /klʌgz/ | clogs, clubs, clug |
+| clogs | clogs | the real word clogs, rhymes with dogs /klɑgz/ | clugs, clocks |
+| spoited | SPOY-tid | SPOIT (rhymes with "Detroit") + id. Two beats /ˈspɔɪtɪd/ | spotted, spouted, spoiled |
+| spouted | SPOW-tid | the real word spouted: SPOUT (rhymes with "out") + id. Two beats /ˈspaʊtɪd/ | spoited, spotted |
+| blapping | BLAP-ing | BLAP (rhymes with "clap") + ing. Two beats /ˈblæpɪŋ/ | blopping, slapping, blabbing |
+| blopping | BLOP-ing | BLOP (rhymes with "stop") + ing. Two beats /ˈblɑpɪŋ/ | blapping, plopping |
+| zocking | ZOCK-ing | ZOCK (rhymes with "rock") + ing. Two beats /ˈzɑkɪŋ/ | zacking, shocking, socking |
+| zacking | ZACK-ing | ZACK (rhymes with "back") + ing. Two beats /ˈzækɪŋ/ | zocking, sacking |
+| stains | stains | the real word stains, rhymes with trains /steɪnz/ | stones, stain |
+
+Record with the process in docs/VOICE-RECORDING.md, with these changes:
+- For the made-up words (zumps, zamps, clugs, spoited, blapping, blopping, zocking, zacking) skip Step 1. Go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column).
+- Step 3, strict: the blind check must match the "Must sound like" column part by part. Reject a take if any part has a different vowel, a missing or extra consonant, a missing ending, or a pause in the middle. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+In your reply, list each key with the blind check's spelling and IPA and how many tries it took.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append the 11 takes to the end of public/assets/audio/words2/sprite.mp3 and add their 11 entries to public/assets/audio/words2/manifest.json. Do not move any other clip.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 560 "en" clips" (it was 549). None of the 11 keys may appear on a FAIL line, and no line may say "missing from every words manifest".
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-377: recorded 11 Vault Gate clips in words2 (zumps, zamps, clugs, clogs, spoited, spouted, blapping, blopping, zocking, zacking, stains)" with the check:audio summary and what the blind check heard for each.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 560 clips and words/ closed.
+2. AI Studio's reply lists all 11 keys, none heard as a "Must NOT" word. If it left any out, stop and tell Claude before S-378.
+3. **Sync now.** Then run S-378.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 11 keys at its end, nothing else moved; words/ unchanged; check:audio (199 older lines, 0 missing).
+
+---
+
+## S-378: Swap five made-up words and six tap choices in Vault Gate
+
+Status: ready
+Prewritten code: yes, [studio-code/S-378](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-378)
+Goes with: S-377 (clips first). Sync now.
+
+Why: see S-377. Until this is in, those sounds use the robot voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-378: swap five made-up words and six tap choices in Vault Gate. Prewritten: copy studio-code/S-378/edits.txt from jimmaoscott-lang/rift-runners exactly. Do only this task. All 11 clips from S-377 must already be in words2.
+
+Files to change: src/data/endingWords.ts (5 rows), src/data/level1.ts (11 rows in W7_L1_REAL_WORDS and W7_L1_RUNES), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other row, all audio, src/lib/, src/game/, src/components/, the Lab, save data.
+
+Apply the 16 edits in studio-code/S-378/edits.txt in order. Each FIND text appears exactly once in the file it names; replace it with the REPLACE text exactly. If a FIND text is not found exactly once, stop and tell Mr. Scott.
+
+After the edits:
+- The made-up words zumps, clugs, spoited, blapping and zocking replace jomps, zunds, frinted, thopping and plending.
+- stones has the choices stone and stains; stopped has stepped and stopping; dropped has drop and dropping; finished has finish and finishing; attacked has attack and attacking; stopping has stop and stopped.
+- Vault Gate still has 64 real words and 12 made-up words.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Vault Gate's made-up words zumps, clugs, spoited, blapping and zocking replace jomps, zunds, frinted, thopping and plending, and six tap choices changed, because the voice could not say the old ones. (Claude, Dec 22, S-378)
+
+Must keep working: every Vault Gate word, tile and tap choice plays its clip; speech checking; Spanish supports; save data; every other level unchanged.
+
+Run npm run check:audio (no line may say "missing from every words manifest"), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-378: five made-up words and six tap choices swapped in Vault Gate (studio-code/S-378)".
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. **Sync now**, then tell Claude.
+
+CLAUDE TESTS AFTER:
+The two files equal the edits applied; s369.test.mts with CLIPS=1 all pass; w7l1_words_play.py with CLIPS=1, 16 of 16 at both sizes; rebuild the listening page (the 11 new clips show under Changed only, the unused ones are hidden).
+
+---
+
 ## W7-L1 Vault Gate: the Words batch and the World batch (stage 2, Dec 22)
 
 The first World 7 level. Run one prompt at a time, in this order. The code was tested on Studio 8f84675.
@@ -27,7 +132,7 @@ Then tell Claude for the stage 6 test. The listening check (stage 4) can wait un
 
 ## S-368: ending tiles, ending rule cards and the ending Sound check
 
-Status: ready
+Status: built, tested (Studio f0f73f0, Dec 22, Test 164 passes)
 Prewritten code: yes, [studio-code/S-368](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-368)
 Goes with: W7-L1 stage 3 (Build A, Words). First in the batch. No sync.
 
@@ -63,7 +168,7 @@ Studio equals studio-code/S-368; s368.test.mts 10 of 10; the mic replay gives th
 
 ## S-369: Vault Gate words, locks and battle orders
 
-Status: ready
+Status: built, tested (Studio f0f73f0, Dec 22, Test 164 passes)
 Prewritten code: yes, [studio-code/S-369](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-369)
 Goes with: W7-L1 stage 3 (Build A, Words). Run after S-368. No sync.
 
@@ -99,7 +204,7 @@ Studio equals studio-code/S-369; s369.test.mts; tools/studio-tests/w7l1/w7l1_wor
 
 ## S-370: Vault Gate clips: words, runes, two endings and five rule lines
 
-Status: ready
+Status: built, tested in part (Studio f0f73f0, Dec 22, Test 164): 74 of 77 word clips and all 5 rule lines are in. Do not run it again; S-377 and S-378 replace the 3 left out
 Prewritten code: no (audio only)
 Goes with: W7-L1 stage 3 (Build A, Words). Run after S-369. Sync now.
 
@@ -146,7 +251,7 @@ words2 gains exactly the 77 keys at its end, nothing else moved; ui gains the 5 
 
 ## S-371: Vault Gate clips: tap choices
 
-Status: ready
+Status: built, tested in part (Studio 3f4e3ad, Dec 22, Test 164): 75 of 87 clips are in. Do not run it again; S-377 and S-378 replace the 12 left out
 Prewritten code: no (audio only)
 Goes with: W7-L1 stage 3 (Build A, Words). Run after S-370. Sync now.
 
@@ -188,7 +293,7 @@ words2 gains exactly the 87 keys, nothing else moved; words/ unchanged; check:au
 
 ## S-372: Vault Gate clips: words on the cards
 
-Status: ready
+Status: built, tested (Studio a43feec, Dec 22, Test 164 passes: 36 of 36)
 Prewritten code: no (audio only)
 Goes with: W7-L1 stage 3 (Build A, Words). Run after S-371. Sync now.
 
