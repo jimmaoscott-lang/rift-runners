@@ -79,12 +79,13 @@ function render(){
   const co=document.getElementById('chgOnly').checked,ro=document.getElementById('runesOnly').checked,hd=document.getElementById('hideDone').checked;let h='';
   for(const [lid,pats,rows,name] of LEVELS){
     const rs=rows.filter(r=>!ro||r[2]==='rune'); if(!rs.length)continue;
-    h+='<h2>'+lid.toUpperCase()+(name?' '+name:'')+' &middot; '+pats.join(', ')+'</h2>';
+    let sec=''; // Dec 22: a section with nothing to show gets no heading (the 11 Vault Gate clips sat under 16 empty ones)
     for(const [w,opts,kind] of rs){
       const done=[w,...opts].every(x=>st(x)==='ok'); if(hd&&done)continue; if(co&&![w,...opts].some(changed))continue;
       const all=JSON.stringify([w,...opts]).replace(/"/g,"'");
-      h+='<div class="row'+(done?' done':'')+'"><span class="tag">'+(kind==='rune'?'rune':'')+'</span>'+clip(w,'target')+opts.map(o=>clip(o,'choice')).join('')+'<button class="play" onclick="playRow('+all+')">Play row</button></div>';
+      sec+='<div class="row'+(done?' done':'')+'"><span class="tag">'+(kind==='rune'?'rune':'')+'</span>'+clip(w,'target')+opts.map(o=>clip(o,'choice')).join('')+'<button class="play" onclick="playRow('+all+')">Play row</button></div>';
     }
+    if(sec)h+='<h2>'+lid.toUpperCase()+(name?' '+name:'')+' &middot; '+pats.join(', ')+'</h2>'+sec;
   }
   const snd=Object.keys(man).filter(k=>k.startsWith('snd:')&&(!co||changed(k))).sort();
   if(!ro&&snd.length){h+='<h2>Sound tiles</h2><div class="row">'+snd.map(k=>clip(k,'choice')).join('')+'</div>';}
