@@ -401,7 +401,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott ran S-224 and S-225, synced (Studio 95d4557); Claude tested them (Test 107, Dec 13): s224_225 82 of 82 and 103 of 103, no rank 1 or 2
   - [x] S-226 written (Dec 13): visible scrollbar and larger More below (Test 107 problem 1, rank 3)
   - [x] Mr. Scott runs S-226 (sync now); passed, Test 108 (Studio 7dd3418, bar 10 px at 13.4 to 1, cue 14 px)
-  - [ ] The first 3 to 5 students start
+  - [ ] Gate before the first tracked student (Dec 22): the Rift Scan is grown to 16 groups, a fourth story, unpracticed words and a fourth piece after W1-L4 (docs/RIFT-SCAN.md, "Decided Dec 22"), built, synced and listened to
+    - [ ] World 5 and 6 scan groups and the unpracticed words for groups 1 to 12 (Claude, Opus; any quiet session)
+    - [ ] World 7 group at the W7 boss brief; World 8 group and the fourth story at the W8-L2 brief
+    - [ ] Prewrite and prompts for the grown scan (logic, clips, the fourth piece)
+  - [ ] The first tracked students start only when the game is complete (Mr. Scott, Dec 22). A student may try a level with no student code: no scan, no records
   - [x] W5-L1 brief (stage 1, Opus, Dec 15): docs/BRIEF-W5-L1.md, orders, World 5 art list
   - [x] Mr. Scott answered the three W5-L1 questions (Dec 15: yes to all three)
   - [x] Mr. Scott paints the W5-L1 map (1b); Claude traces it and reruns the numbers (Dec 15: traced, new draft health 0.08, 0.17, 0.24, 0.28; brief section 1b)
@@ -571,6 +575,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott answered the four Vault Gate questions (Dec 22): yes to the fork, the stone rule and the gate; the Chrono ring should look cool
   - [ ] Mr. Scott: paint the Vault Gate map (W7-L1-A in docs/ART-LIST-W7.md) and sync; sprites W7-L1-B to D any time before the World batch
   - [ ] W7-L1 stage 1b (Claude, Sonnet): trace the map; re-run health, plan B at Normal 0.30 and 0.28, rule 3 (Chrono is 12 under) and the Test Plans (Kill box loses Normal on the sketch)
+  - [ ] W7-L1 stage 2 word stretch (DESIGN section 33): swap about 12 of the 64 real words for words with two-syllable bases in mkpool.py; rerun wordcheck_w7l1.py, check_decodable and the orders tool
+  - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third, W7-L3 and L4 half middle school words; W7-L4 drops graph and ph; W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
   - [ ] W7-L1 stage 2 (Claude): confirm the game can run two roads from one rift; prewrite the stone rule, word-part tiles, the base-only Sound check, five rule cards, the four scout question kinds
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan
   - [ ] Spanish teacher review: the new Overlord Spire lines (intel, scenes, scout questions)

@@ -46,6 +46,20 @@ Mr. Scott's worry (Dec 17): a test before any play may turn students off before 
 
 **Only two scans (Mr. Scott, Dec 17, later the same day):** the baseline above and one end scan, the same test, compared with each other. No re-scans after boss levels (S-264 empties the boss list). The end scan runs whole: it is the last thing a student does, so there are no later levels to split it across. Fluency in between: every Rift Seal record now keeps the cold first read, the read count, the best re-read, the missed words and whether it was the first read of that passage (S-265). Seals start at the World 3 boss level.
 
+## Decided Dec 22: the scan grows before any student takes it (Claude, with Mr. Scott)
+
+Mr. Scott asked whether the same test at the end is a fair measure. Claude's answer: fair for growth on early skills, with four limits. (1) The scan stops at World 4 words and World 3 stories, so growth in Worlds 5 to 8 cannot show. (2) All 48 words come from the game's own lists, so a gain shows a student learned what the game drilled. (3) The scan has no norms and gives no grade level. (4) Growth between two scans is not proof the game caused it. Facts that make a fix possible (Mr. Scott, Dec 22): no student has taken the baseline, and no tracked student plays until the game is complete. A student who tries a level with no student code gets no scan and sends no records.
+
+**Decisions:**
+- Mr. Scott's Dec 17 decision stands: two scans, the same test at both ends.
+- **Four more word groups**, one each for Worlds 5, 6, 7 and 8 (r-controlled vowels; syllable types; endings and prefixes; Greek and Latin parts). The word check goes from 12 groups and 48 words to 16 groups and 64 words.
+- **Unpracticed words in every group**, old and new: one of the two real words and one of the two made-up words appear in no level, order, card or passage. This is a change to the 48 words above; the new words need clips and tap choices.
+- **A fourth cold read** at about a 5th to 6th grade level, decodable through World 8, with one detail and one inference question. It gives its own words-per-minute number and is kept out of `wcpmMiddle`, which stays the middle of the three matched stories.
+- **A fourth piece** after World 1 Level 4 holds groups 13 to 16 and the fourth story, so no piece gets longer. The stop rules carry on: most students will not reach the last groups at the start, and a blank at the start with a score at the end is growth.
+- **When:** each new group is written with its world (World 5 and 6 groups can be written now; World 7 and 8 groups at those worlds' briefs). The whole scan must be built, synced and listened to before the first tracked student gets a code. CHECKLIST carries this as a gate.
+- **Grade level claims** come only from the school's own reading test, given before and after by the teacher. Those scores never go in either repo.
+- The record format does not change (new group ids, one more passage, one more entry in `pieces`).
+
 ## Rules for both parts (structured literacy practice)
 
 - **Every word can be heard** (hard rule). Tapping a word to hear it is always allowed. A word heard before it was answered counts as not right, and the record says it was heard.

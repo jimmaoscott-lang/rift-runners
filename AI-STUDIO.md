@@ -36,6 +36,8 @@ Rules:
 
 Settled. Do not change them unless Mr. Scott says so.
 
+- Worlds 7 and 8 word plan (Claude, Dec 22; Mr. Scott approved): World 7 pools carry more middle school words; W7-L4 teaches Latin roots without graph and ph; W8-L1 teaches Latin prefixes and W8-L2 Greek parts. Each world keeps 4 levels and a boss. Word lists come only from the director's prompts.
+- Rift Scan (Claude with Mr. Scott, Dec 22): still two scans, the same test. It will grow to 16 word groups, four stories and a fourth piece after W1-L4. Change nothing in the scan until a prompt says so. No tracked student plays until the game is complete.
 - Mic rules stay as they are until the robot voice mic test runs on the finished game (Mr. Scott, Dec 17). Do not change speech scoring in src/lib/speech.ts unless a prompt says so.
 - Cutscenes (Mr. Scott, Dec 13): every level has an opening (two scenes; W1-L1 three), a victory (two scenes) and a defeat (one scene), all spoken by the Rift Warden. The words live in src/data/cutsceneScripts.ts (S-228); the director's docs/CUTSCENE-SCRIPTS.md is the source. The four boss levels (W1-L5, W2-L5, W3-L6, W4-L5) have no victory scene: a short video plays after a boss win instead (W1-L5, W2-L5, W3-L6 in since Dec 14; W4-L5 to come; no flashing). Do not add a victory scene to a boss level. The pictures are stand-ins and stay AI Studio's job.
 - Skin shop look (Mr. Scott, Dec 13): AI Studio designs the shop screen, cards, title button, Level Report cog line and rare banner. Every rule, number and word comes from src/lib/shop.ts and src/data/skins.ts (S-213).

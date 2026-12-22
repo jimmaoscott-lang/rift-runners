@@ -201,9 +201,11 @@ A structured literacy sequence built for older readers. Each world adds to every
 | W7-L1 Vault Gate | -s/-es, -ed (three sounds), -ing | doubling, drop e | 0.25 |
 | W7-L2 Rune Hall | -er/-est, -ly, -ful/-less, -ness/-ment | y to i | 0.28 |
 | W7-L3 Gilded Crypt | un-, re-, pre-, dis-/mis- | | 0.30 |
-| W7-L4 Shifting Sands | -tion/-sion, -ture, -able/-ible, roots (port, struct, ject, rupt, spect, dict, tract, form, graph) | ph | 0.32 |
+| W7-L4 Shifting Sands | -tion/-sion, -ture, -able/-ible, Latin roots (port, struct, ject, rupt, spect, dict, tract, form); graph and ph moved to W8-L2 (section 33) | | 0.32 |
 | W7 boss Keeper Throne | -ed, -tion/-sion, re-, roots | | 0.30 |
-| W8-L1 to L4 | phrase reading, punctuation, dialogue and expression, short passages read again | all patterns | 0.15 |
+| W8-L1 | Latin prefixes inter-, trans-, sub-, con-/com-, ex-, in-/im- (section 33); phrase reading | all patterns | 0.15 |
+| W8-L2 | Greek parts bio, geo, tele, photo, micro, auto, graph, -ology, -meter; ph; ch says k (section 33); phrase reading | all patterns | 0.15 |
+| W8-L3 and L4 | phrase reading, punctuation, dialogue and expression, short passages read again; they reuse the W8-L1 and L2 word parts | all patterns | 0.15 |
 
 **Made-up word share for Worlds 6 and 7 (Claude, Dec 17, 2026; replaces the Rune share column above for those two worlds):** about 0.15 in every W6 and W7 level and boss. Worlds 1 to 5 keep their shares. Reasons: (1) runes earn their place where real words may be known by sight, which is true of short one-syllable words and much less true of multisyllable and prefix or suffix words for these students; (2) real words build meaning and spelling memory, which matters most for emergent bilingual students; (3) made-up words with several syllables or word parts have no single right reading, so neither the mic nor a tap choice can judge them fairly. Mr. Scott's Dec 17 mic test and the robot voice pilot showed the mic is weakest on runes. Any rune the mic cannot judge becomes tap-only or is replaced, decided after the robot voice run. `docs/word-plan.json` and the pool size rule (runes needed = 49 x rune share x 1.4) follow this at each level's brief.
 | W8 boss Heart of the Rift | story cards and the last Seal | all patterns | 0.10 |
@@ -1089,6 +1091,35 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 - **Names in the reading text:** Vault Guardian "the stone giant", Tomb Swarm "the swarm", Chrono Tower "the clock", Rift Anchor "the camp", the level "the gate" or "the vault", "the fork", "the west road", "the east road", "the sunken floor". No card says gun, tower, mech, missile, drone, arrow, guard, half, its or lens.
 - **World 7 heart words:** special, ancient, women, question, machine, science, government, colonel, measure, treasure, soldier.
 - **Game calls made with the reading and the balance in mind (Claude):** one rift whose road forks and joins (the first fork); the stone rule (arrows and Rail slugs do nothing to a Vault Guardian); Shock Trap at trap power 0.7 on this level; six World 6 creatures carried over (no Airship, no Escort Gunship); draft health Easy 0.20, Normal 0.30, Hard 0.33, Expert 0.32. **Mr. Scott, Dec 22: yes to the fork, the stone rule and the gate; the Chrono ring should "look cool".**
+
+## 33. The upward stretch: Worlds 7 and 8 reach toward middle school words (decided December 22, 2026, Claude; Mr. Scott approved)
+
+**Why.** Mr. Scott's goal is a 9th grade reading level. The skill sequence ends with the decoding taught through about 5th grade, so the game alone tops out near a 4th to 5th grade level of word reading. Reading growth from 6th to 9th grade comes mostly from vocabulary, background knowledge and time spent in real text, which a decoding game does not teach. What the game can aim for: a student who finishes World 8 can decode the long words in 9th grade text. With the three changes below the estimate is word reading near a 6th grade level. These are estimates; nothing has been tested with students, and the game has no norms. Educator-facing wording stays "designed to".
+
+**1. World 7 word pools reach up.** Each level keeps its patterns from the table above. The share of middle school words (grades 4 to 8 academic and content words built only from taught patterns) grows by level:
+
+| Level | Share of the real words | Examples |
+|---|---|---|
+| W7-L1 Vault Gate | about 12 of 64, bases of two syllables from World 6 | collected, invented, protected, expanding, finishing, establishes |
+| W7-L2 Rune Hall | about one third | suddenly, harmless, settlement, darkness |
+| W7-L3 Gilded Crypt | about half | reconstruct, disrupt, misjudge, prevent, unexpected |
+| W7-L4 Shifting Sands and the boss | about half | inspection, contradict, structure, erupted, predictable (transport waits for trans- in W8-L1) |
+
+W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop e rules are heard most clearly on short bases. The W7-L1 swap is made at stage 2 with `mkpool.py`, and the battle orders are checked again after it. The examples are a direction; every final word passes `check_decodable.py --plan` and the classroom-safe check at its level's brief.
+
+**2. Greek and Latin word parts, with no new maps.** Each world keeps 4 levels and a boss, so the maps, the art lists and the locked Power Plan are unchanged.
+- W7-L4 was overloaded. It keeps -tion/-sion, -ture, -able/-ible and eight Latin roots (port, struct, ject, rupt, spect, dict, tract, form).
+- W8-L1 gains word locks for Latin prefixes: inter-, trans-, sub-, con-/com-, ex-, in-/im-.
+- W8-L2 gains word locks for Greek parts: bio, geo, tele, photo, micro, auto, graph, -ology, -meter, with ph and ch says k (chemist).
+- W8-L3 and L4 stay phrase and passage levels and reuse these words. The boss is unchanged.
+- Tiles stay word parts (section 32). Each part's meaning goes on its rule card in one line (tele: far), with a Spanish note; most of these parts are close cognates in Spanish, which helps emergent bilingual students.
+- The made-up word share and the tap only rule for World 8 are decided at the W8-L1 brief.
+
+**3. World 8 passages reach up.** Rift Seals stay at Mr. Scott's 150 words (Dec 6). The text is written at about a 5th to 6th grade level: longer sentences, academic words from Worlds 7 and 8, and still fully decodable (`check_passages.py`, 0 flags). Scout reports keep inference questions.
+
+**Difficulty and grade level.** Easy, Normal, Hard and Expert use the same words. The Lab tunes them for a reader who gets about 40%, 60%, 80% and 95 to 100% of a level's words right on the first try. As a rough guide, Hard fits a student at the world's level, Normal about half a grade below, Easy a grade or more below, and Expert a grade or more above. The world sets the grade level of the words: World 1 kindergarten to early 1st, World 2 1st, World 3 late 1st to early 2nd, Worlds 4 and 5 2nd, World 6 late 2nd to 3rd, Worlds 7 and 8 3rd to 6th with this section.
+
+**The end test.** The Rift Scan grows so it can see Worlds 5 to 8: `docs/RIFT-SCAN.md`, "Decided Dec 22".
 
 ## Word clip voices (Dec 21, 2026)
 
