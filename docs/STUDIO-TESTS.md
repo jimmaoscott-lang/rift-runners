@@ -4,6 +4,20 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 160: S-357 and S-358 pass (Studio f02d5b6, December 22)
+
+- S-357 (9265f23): words2 grew from 355 to 359 clips (3,809,325 to 3,858,285 bytes): exactly sankstorm, shelper, colluct and sohlid, appended after the last clip. No older clip moved; in the old part of the file only the header's frame count changed (bytes 68 to 73). words/ unchanged (closed at 33,162,477 bytes). AI Studio's blind check heard sankstorm "sæŋk stɔɹm" (try 2), shelper "shelper" (try 1), colluct "kuh-luct" (try 1), sohlid "soul lid" (try 5).
+- S-358 (f02d5b6): level1.ts equals the studio-code/S-358 edits applied to 98a714c, byte for byte; sangstorm, chelter, collact and soalid appear nowhere in src/.
+- check:audio: words 3,927, words2 359; no line names a new key; the 199 older lines only. Lint and build pass.
+- Browser (vite preview): w6l1_play.py 29 of 29 and w6l2_play.py 42 of 42, at 1366 x 768 and 1093 x 614.
+- [Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) updated: the four new choices are on their word rows and show under Changed only (4); the four old ones join the hidden unused list (21).
+
+Ranked problems:
+1. None ranked 1 or 2. **Watch (rank 3):** sohlid took 5 tries and the blind check heard "soul lid", with an l at the end of the first part, which may drift toward solid. His ear decides. Sure: AI Studio's own report.
+- Not tested: audio by ear; a Chromebook.
+
+---
+
 ## Test 159: his full recheck; four new tap choices; World 6 rune speech; unused clips hidden (Studio 98a714c, December 21)
 
 - His list (every clip now checked): sangstorm, chelter, collact, soalid still sound like the real word; kagdeb, cruntifesp and anergy are still wrong but no longer in the game (S-356). prottect and skyscroper passed on recheck.

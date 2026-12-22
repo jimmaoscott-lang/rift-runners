@@ -15,7 +15,7 @@ Run in this order, one at a time:
 
 ## S-357: Record four new tap choice clips
 
-Status: ready
+Status: built (Studio 9265f23, Dec 22, Test 160 passes)
 Prewritten code: no (audio only)
 Goes with: S-358 (the rows that use them). Mr. Scott's listening list, Dec 21. Sync now.
 
@@ -64,7 +64,7 @@ words2 gains exactly the 4 keys at its end, nothing else moved; words/ unchanged
 
 ## S-358: Swap four tap choices the voice could not say
 
-Status: ready
+Status: built (Studio f02d5b6, Dec 22, Test 160 passes)
 Prewritten code: yes, [studio-code/S-358](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-358) (tested on a scratch copy of 98a714c)
 Goes with: S-357 (clips first). Sync now.
 

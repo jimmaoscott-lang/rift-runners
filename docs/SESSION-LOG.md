@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 22, 2026: S-357 and S-358 checked (Opus)
+
+Studio f02d5b6. Test 160. words2 355 to 359, exactly the four appended (header frame count only); words/ unchanged; level1.ts equals studio-code/S-358 applied to 98a714c; check:audio 199 older lines only; lint, build; w6l1_play 29/29, w6l2_play 42/42 at both sizes (vite preview; pip playwright 1.63.0 to match the installed browser). Listening page: BASELINE was already the 98a714c manifest, so only the four rows and UNUSED changed (4 under Changed only, 21 hidden). Watch: sohlid heard "soul lid" on try 5. Mr. Scott is generating the World 6 art; next is W6-L5 stage 1b once the map syncs.
+
+---
+
 ## Dec 21, 2026 (night, after close): W6-L5 Overlord Spire stage 1 brief (Opus)
 
 Studio 98a714c, read only; Lab on a scratch copy. Brief docs/BRIEF-W6-L5.md, sketch docs/W6-L5-map-sketch.png, docs/W6-L5-ORDERS-AND-SEAL.md, art list Level 5, DESIGN.md section 31, word-plan.json w6-boss rewritten (4 locks with lockGroups, reuseRunes, 64 words, 12 runes). check_decodable.py reads lockGroups and reuseRunes (plan check: same 7 older flags). Lab tools in tools/power-plan/step9w6l5 (patch_overlord.py adds Escort Call and laser damage for the orbital beam to the scratch sim). Findings: a boss crosses any road in about 37 s on Normal, so road length buys no time; at 6,200 no plan beat the Overlord, so 3,600. Mr. Scott asked mid-session to move the boss later in the wave, near the end with a big group behind it: adopted (5th of 6 groups, jets behind). Draft health 0.20 / 0.38 / 0.33 / 0.33; plan A (planopt search) Expert 8/8 Anchor 20 (95% reader); rule 3 worst 9 under; ground-hold passes. Three questions in brief section 13; he answered yes to all three the same night (map, Escort Call with Gunships only, Overlord 3,600), recorded in the brief, DESIGN 31, STATUS, CHECKLIST, AI-STUDIO.md. On hold: he paints the map Dec 22; then stage 1b (Opus).

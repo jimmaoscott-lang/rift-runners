@@ -548,8 +548,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude (Opus, Dec 21, Test 158): S-355 in part (six failed 5 tries), S-356 passes; listening page rebuilt (11 under Changed only)
   - [x] Mr. Scott: checked every clip (Dec 21): sangstorm, chelter, collact, soalid still wrong; prottect and skyscroper pass
   - [x] Claude (Opus, Dec 21, Test 159): new choices sankstorm, shelper, colluct, sohlid; S-357 and S-358 written (S-358 prewritten); listening page hides unused clips
-  - [ ] Mr. Scott: S-357, Sync now; S-358, Sync now; tell Claude
-  - [ ] Claude (Sonnet): check S-357 and S-358; rebuild the listening page; he listens to the four
+  - [x] Mr. Scott: S-357, Sync now; S-358, Sync now (Studio 9265f23, f02d5b6, Dec 22)
+  - [x] Claude (Opus, Dec 22, Test 160): S-357 and S-358 pass; listening page shows the four under Changed only
+  - [ ] Mr. Scott: listen to the four (sankstorm, shelper, colluct, sohlid) on the listening page, Changed only
   - [x] W6-L4 stage 8: Mr. Scott playtested Storm Gantry and approved (Dec 21)
   - [x] W6-L4 stage 9 (Claude, Dec 21): closed; golden set saved on Studio 98a714c (tools/studio-tests/golden_98a714c_w6l4.json); W6-L1 to W6-L3 golden 0 moved
   - [x] W6-L5 Overlord Spire (boss) stage 1 brief (Claude, Opus, Dec 21): docs/BRIEF-W6-L5.md, map sketch, orders, scout reports and Seal (docs/W6-L5-ORDERS-AND-SEAL.md), pool in word-plan.json (w6-boss), art list Level 5. Boss order near the end of the Final Wave (Mr. Scott's idea)
