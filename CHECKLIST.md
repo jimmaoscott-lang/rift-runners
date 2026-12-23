@@ -355,6 +355,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] World 6 mic rule (Claude, Dec 23, [Test 169](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): wrong readings of real words that pass fall from 39 of 40 to 11 on saved answers; prompt S-390 written
   - [x] Speech checker answers azure-400: the free hours for December are used up (Mr. Scott's Azure chart: 17,600 seconds since the evening of Dec 1; the free limit is 18,000 a month). Pricing tier not yet read off the page
   - [ ] On or after Jan 1: send one clip to see that the checker is back
+  - [ ] After the checker is back: Mr. Scott reads 10 Rune Hall words on the mic (the part of W7-L2 stage 8 that waits; the rest of the level does not wait, Claude, Dec 23)
   - [ ] When the checker answers again, after Mr. Scott's 60 words (Claude): run the other 635 World 6 clips as the fair check of S-390 ([list](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-23-world6))
   - [ ] The mic page and the game say "connected" when the key works but every check fails (found Dec 23). Decide whether the health check should send a tiny real check
   - [ ] Mr. Scott records the real-voice set: [60 words, picked by Claude](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md), once each on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) with a headset. No student voices

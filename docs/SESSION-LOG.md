@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (fifth session): does the Azure limit stop the build? (Opus)
+
+Mr. Scott asked where the build is while the last Rune Hall sprite was being made. Read only on the Studio (still 0c465c4: no sprite and no Rune Hall prompt synced).
+
+- **Answer:** no. S-381 to S-390 need no Azure. Only mic checks wait until about Jan 1: 10 words of stage 8, the 60 real-voice words, the W7-L3 robot voice test, the fair check of S-390.
+- **Claude's call:** the outage is ranked 1 in Test 169, but it is a monthly limit and not a fault in a level, so the W7-L3 brief may start while Rune Hall is being built. Rune Hall can finish everything except its mic words.
+- **Corrected:** Test 169 said real words fall back to Chrome. The Chrome backup is off by default (S-339), so the student gets the tap choices after two tries, and no miss is counted. Read in the code, not played.
+- **Next:** Mr. Scott syncs the sprites, then runs the Words batch and the World batch. Claude: stage 4 and stage 6 (Sonnet), or the W7-L3 brief (Opus).
+
 ## Dec 23, 2026 (fourth session): the World 6 mic rule and the 60 real-voice words (Opus)
 
 Studio 0c465c4 read only; nothing there changed.
