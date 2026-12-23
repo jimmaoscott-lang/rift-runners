@@ -33,7 +33,7 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
 
 1. Read this file, `docs/STATUS.md`, `CHECKLIST.md`, the newest SESSION-LOG entry, the newest test report, and the "Mr. Scott's decisions" section of the Studio `BUILD.md`.
 2. **Get the latest Studio build:** clone or pull `jimmaoscott-lang/rift-runners-studio` (read only), then run `npm install --legacy-peer-deps`, `npm run lint` and a build with `VITE_BASE_PATH=/rift-runners-studio/`.
-3. **Test it** the way students will meet it: serve the built `dist` folder under `/rift-runners-studio/`, play it in headless Chrome at 1366 x 768 and at 1093 x 614 (a Chromebook at 125% zoom), check the console, and play through what the last prompt changed. Keep test scripts outside the Studio folder (for example `/home/claude/tests/`).
+3. **Test it** the way students will meet it: serve the built `dist` folder under `/rift-runners-studio/`, play it in headless Chrome at 1366 x 768 and at 1093 x 614 (a Chromebook at 125% zoom), look at the edges of the map again at 1366 x 650 and 1093 x 500 (the same screens with the browser bars showing; Test 172), check the console, and play through what the last prompt changed. Keep test scripts outside the Studio folder (for example `/home/claude/tests/`).
 4. **Check the last prompt's results** against its "Done when" list. Mark it done, or write a follow-up fix prompt.
 5. **Write a ranked problem list** into `docs/STUDIO-TESTS.md` (newest at the top): what broke, why it matters for students, and how sure Claude is.
 6. **Write the next batch of prompts** (2 to 4) in `docs/STUDIO-PROMPTS.md` and give them to Mr. Scott in chat, ready to copy, in order. Test scripts are in `tools/studio-tests/`; reuse them.

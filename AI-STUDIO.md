@@ -215,3 +215,4 @@ Settled. Do not change them unless Mr. Scott says so.
 - Drone Bay and Hover Bot (Claude, Dec 18; S-290): the drones zap (electric), so the Hover Bot's shell does not halve them. The Hover Bot is a ground creature: traps and ground towers hit it.
 - Swarm Rockets (Mr. Scott, Dec 18; S-296): one shot sends one rocket at each of up to three different creatures. The Lab fights it the same way.
 - Mic rules (Mr. Scott, Dec 23): Claude runs a small robot voice test of each new level's mic rules before its Words batch, so prewritten speech code arrives already tested against the real speech checker. Copy it exactly.
+- Rift Anchor badge (Mr. Scott found it, Dec 23; S-393): the badge must never sit under the Rift Locks bar, also in a short browser window.

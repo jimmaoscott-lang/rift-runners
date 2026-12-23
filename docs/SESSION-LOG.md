@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (fifth session, fourth part): Rune Hall stage 6 finished, S-393 and S-394 written (Opus)
+
+Studio 012d996, read only. [Test 172](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Mr. Scott:** all Rune Hall words passed; cards not heard yet; play not finished, good so far. He found the covered Anchor badge and asked if Arc Spear's "four beasts" stays true. It does.
+- **New rule for tests:** also check 1366 x 650 and 1093 x 500 (a Chromebook with the browser bars showing). Added to CLAUDE.md, step 3. New tools: `anchor_badge_all.py`, `sprite_holes.py`, `w7l2/s389_looks.py`.
+- **For the W7-L3, L4 and L5 briefs:** keep Arc Spear locked (`lockedSpecs`), and place the Anchor badge clear of the bar at 1366 x 650 in stage 2.
+- **Next:** he runs S-393 and S-394, checks the cards and finishes his play. The W7-L3 brief can start after S-393 is synced (a rank 2 is open until then).
+
 ## Dec 23, 2026 (fifth session, third part): World batch first tests, and a one-page list for Mr. Scott (Opus)
 
 He said he was lost in the back and forth. Studio a62c8f1, read only. Test 171: S-386 to S-389 pass the code, unit and browser checks; S-391 and S-392 were skipped and still fit.

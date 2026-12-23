@@ -1,0 +1,22 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (1 edit)
+Written and tested by Claude on Studio commit 012d996. The edit says: find this text (it appears exactly once), replace it with the
+new text. Keep the spaces exactly. Do not retype from memory. If the FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 1 =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      this.campPos.x,
+      this.level.id === 'w5-l4'
+----- REPLACE it with this exact text -----
+    // S-393: on Rune Hall the Rift Locks bar is right under the lantern, so the badge sits to the left of the lamp post,
+    // on open floor, clear of the bar, the crystal, the keeper and both roads. Three older levels had the same trouble in a
+    // short browser window (650 or 500 px tall): World 3 Level 2, World 5 Level 2 and Vault Gate now use the spot above.
+    const anchorBesideLamp = this.level.id === 'w7-l2';
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      anchorBesideLamp ? this.campPos.x - 140 : this.campPos.x,
+      anchorBesideLamp ? this.campPos.y - 92 : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4'
+----- END EDIT -----

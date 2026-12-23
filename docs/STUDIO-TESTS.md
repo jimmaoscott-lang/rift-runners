@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 172: S-391 and S-392, Mr. Scott's two questions, and the rest of stage 6 (Studio 012d996, December 23); W7-L2 stage 6, last part
+
+- **S-391 and S-392 pass.** The code equals studio-code/S-392 byte for byte. words2 went from 747 to 753 clips, nothing older moved. Lint and build pass. check:audio: only the 199 older lines. s382 5 of 5, s386_388 6 of 6, w7l2_words_play.py 20 of 20 at both sizes.
+- **Mr. Scott listened: every Rune Hall word passed.**
+- **Arc Spear, "goes through up to four beasts": true, and it stays true.** The plan (Dec 9), the game, the Balance Lab, the card and the Spanish card all say four. In the built game, with six creatures in a line, every bolt hit exactly four. It is locked here and opens at World 8 Level 1. (My older check would also have passed with no shot fired; it now counts each bolt.)
+- **Balance on the built level equals the plan:** Expert (95% reader) plan A 6 of 8, plan C 8 of 8; Normal and Hard plan A 8 of 8. Golden plans for Vault Gate and Overlord Spire: 0 moved.
+- **Looks:** the shell glints at most once a second at 1x and 2x and not at all with calm motion; its break plays once and does not pop back. Golems, wisps and lances add no drawing time.
+
+**Ranked problems:**
+1. **Rank 2 (sure, found by Mr. Scott): the Rift Locks bar covers the Rift Anchor badge on Rune Hall**, for students and in Teacher Mode. It was fully hidden in a 1366 x 650 window, which is a Chromebook with the browser bars showing. My tests used the full screen height and missed it. The same check on all 32 levels found World 3 Level 2, World 5 Level 2 and Vault Gate covered in short windows. Fix: [S-393](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), tested on a scratch copy.
+2. **Rank 3 (sure): white patches** under the Rune Golem's arms and in the Arc Lance's fork. Fix: [S-394](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+3. **Rank 4: Teacher Mode only, 1093 x 500:** the wider bar touches the badge on World 1 Level 4, World 3 Level 4 and World 5 Level 1. Students never see it. Left as is.
+
+- **Not tested:** audio by ear, the real mic, a Chromebook. The Arc Lance bolt was checked in pictures and in the code, with no frame-by-frame count.
+
+---
+
 ## Test 171: the Rune Hall World batch, S-386 to S-389 (Studio a62c8f1, December 23); W7-L2 stage 6, first part
 
 - **Code:** S-386, S-387 and S-388 equal the prewritten files byte for byte, apart from the three sprite lines, which point at the real pictures. S-389 changed only the battle engine; I read the whole diff and it is drawing and look-only timers. Lint and build pass.

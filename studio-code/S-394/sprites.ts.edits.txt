@@ -1,0 +1,13 @@
+EDITS FOR src/game/sprites.ts  (1 edit)
+Written and tested by Claude on Studio commit 012d996. The edit says: find this text (it appears exactly once), replace it with the
+new text. Keep the spaces exactly. Do not retype from memory. If the FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 1 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-373: the ten gaps in the Chrono Tower's gears and beside its hourglass.
+----- REPLACE it with this exact text -----
+  // S-394: under the Rune Golem's two arms; inside the Arc Lance's fork and beside its two lower rings.
+  runegolem: [[0.313, 0.51], [0.675, 0.563]],
+  arclance: [[0.84, 0.14], [0.49, 0.428], [0.401, 0.463]],
+  // S-373: the ten gaps in the Chrono Tower's gears and beside its hourglass.
+----- END EDIT -----

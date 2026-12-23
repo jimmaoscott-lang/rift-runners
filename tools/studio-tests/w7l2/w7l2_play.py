@@ -101,8 +101,12 @@ async def part_b(b):
     await pg.evaluate(CLEAR); await pg.evaluate(AT, ['arclance', .3, .34, 'a'])
     await pg.evaluate("""() => { const e = window.__eng; window.__c = {}; e.spawnQueue.push({ at: 1e9, type: 'wisp', hpMult: 1, path: 0 }); }""")
     for i in range(6): await pg.evaluate(SPAWN, [f'l{i}', 'tombswarm', .5])
-    pts = await pg.evaluate("() => { const C = window.__c, d = window.__d; let i = 0; for (const k in C) { const c = C[k]; c.x = d.pad.x + 26 + 90 + 28 * i; c.y = d.pad.y - 62 + 24; i++; } window.__eng.update && 0; const hit = []; const e = window.__eng; const o = e.damageCreature; e.damageCreature = function (c, ...a) { hit.push(Object.keys(C).find(k => C[k] === c)); return o.call(this, c, ...a); }; window.__hit = hit; window.__undo = () => { e.damageCreature = o; }; return i; }")
-    await pg.wait_for_timeout(500); hits = await pg.evaluate("() => { window.__undo(); return window.__hit; }"); ck("Arc Spear never hits more than four with one bolt", 1 <= len(hits) and len(hits) % 4 == 0 or len(hits) <= 4, hits); await shot(pg, 'spear')
+    hits = await pg.evaluate("""async () => { const e = window.__eng, C = window.__c, d = window.__d, o = e.damageCreature, s = e.sortTargetsByPriority, bolts = [];
+      const put = () => { let i = 0; for (const k in C) { const c = C[k]; c.x = d.pad.x + 116 + 40 * i; c.y = d.pad.y - 38; c.hp = 1e5; i++; } };
+      e.sortTargetsByPriority = function (list, ...a) { put(); bolts.push([]); return s.call(this, this.creatures.filter(c => c.alive), ...a); };
+      e.damageCreature = function (c, ...a) { if (bolts.length) bolts[bolts.length - 1].push(Object.keys(C).find(k => C[k] === c)); return o.call(this, c, ...a); };
+      await new Promise(r => setTimeout(r, 3500)); e.damageCreature = o; e.sortTargetsByPriority = s; return bolts.filter(x => x.length); }""")
+    ck("Arc Spear: with six creatures in a line, every bolt hits exactly four", len(hits) >= 2 and all(h == ['l0', 'l1', 'l2', 'l3'] for h in hits), hits); await shot(pg, 'spear')
     # The wisp
     await pg.evaluate(CLEAR); await pg.evaluate(SPAWN, ['w', 'glyphwisp', .5]); await pg.wait_for_timeout(600); v = await pg.evaluate("() => { const c = window.__c.w; return [window.__eng.canTarget(c), c.camoVisAlpha]; }"); await shot(pg, 'wisp_hidden'); ck("a wisp is hidden: faint, and no tower can aim at it", v[0] is False and abs(v[1] - .35) < .01, v)
     await pg.evaluate(AT, ['radar', *spot]); await pg.wait_for_timeout(900); v = await pg.evaluate("() => { const c = window.__c.w; return [window.__eng.canTarget(c), c.camoVisAlpha]; }"); await shot(pg, 'wisp_seen'); ck("inside a ring of light it is plain and can be hit", v[0] is True and v[1] > .95, v)

@@ -8,9 +8,9 @@ Newest at the top.
 
 Run one prompt at a time, in this order. The code was tested on Studio 0c465c4. **Corrected later on Dec 23, before any prompt was run:** S-381 (fastest no longer passes for faster), S-382 (battle order 19) and S-388 (the Wave 2 report).
 
-**Do next (Dec 23):** S-386 to S-389 are built. Two prompts are left:
-1. **S-391** (6 clips). **Sync now.**
-2. **S-392** (swaps the words that use them). **Sync now.**
+**Do next (Dec 23):** S-381 to S-392 are built. Two small prompts are left:
+1. **S-393** (the Rift Anchor badge). No sync.
+2. **S-394** (white gaps in two pictures). **Sync now.**
 
 **Words batch** (done, Test 170)
 1. **S-381** (seven more endings, seven rule cards, the ending Sound check). No sync.
@@ -30,9 +30,72 @@ Then tell Claude for the stage 6 test. The listening check (stage 4) waits until
 
 ---
 
-## S-391: six new clips for Rune Hall
+## S-393: move the Rift Anchor badge clear of the Rift Locks bar
 
 Status: ready
+Prewritten code: yes, [studio-code/S-393](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-393)
+Goes with: S-394. No sync.
+
+Why: in a normal Chromebook window the Rift Locks bar covers the Rift Anchor number on Rune Hall, so students cannot see how much Anchor is left. Three older levels had the same trouble in short windows (found by Mr. Scott, Dec 23).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-393: move the Rift Anchor badge clear of the Rift Locks bar. Do only this task.
+
+This is prewritten code: copy studio-code/S-393 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has one FIND and REPLACE block; the FIND appears once. Do not retype or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use the .edits.txt file with the same name.
+Leave alone: every other file, the Rift Locks bar, and the badge on every other level.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Rift Anchor badge must never sit under the Rift Locks bar. Rune Hall: left of the lamp post. World 3 Level 2, World 5 Level 2 and Vault Gate: above the crystal. (Mr. Scott found it, Claude, Dec 23, S-393)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-393: the Rift Anchor badge clear of the Rift Locks bar on four levels (studio-code/S-393)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Rune Hall. "Rift Anchor 20/20" shows to the left of the lamp post, and nothing covers it.
+3. Do not sync yet. Run S-394.
+
+CLAUDE TESTS AFTER:
+The file equals studio-code/S-393 applied; anchor_badge_all.py at 1366 x 650 and 1093 x 500 shows no COVERED; s389_looks.py part a.
+
+---
+
+## S-394: clear the white gaps in the Rune Golem and the Arc Lance
+
+Status: ready
+Prewritten code: yes, [studio-code/S-394](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-394)
+Goes with: S-393. Sync now, after both.
+
+Why: white patches show under the golem's arms and inside the lance's fork.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-394: clear the white gaps in the Rune Golem and the Arc Lance. Do only this task.
+
+This is prewritten code: copy studio-code/S-394 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has one FIND and REPLACE block; the FIND appears once. Do not retype or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
+- src/game/sprites.ts: use the .edits.txt file with the same name.
+Leave alone: every other file, and every picture file.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-394: white gaps cleared in the Rune Golem and the Arc Lance (studio-code/S-394)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Build an Arc Lance on Rune Hall. No white shows inside its fork.
+3. **Sync now**, then tell Claude.
+
+CLAUDE TESTS AFTER:
+The file equals studio-code/S-394 applied; sprite_holes.py points all cleared in a close-up; w7l2_play.py 37 of 37 at both sizes.
+
+---
+
+## S-391: six new clips for Rune Hall
+
+Status: built, tested (Test 172, Studio 012d996). Do not run again.
 Prewritten code: no (audio only)
 Goes with: S-392 (the rows that use them). Sync now.
 
@@ -79,7 +142,7 @@ words2 gains exactly the 6 keys at its end, nothing else moved; words/ unchanged
 
 ## S-392: swap three made-up words and one tap choice in Rune Hall
 
-Status: ready
+Status: built, tested (Test 172, Studio 012d996). Do not run again.
 Prewritten code: yes, [studio-code/S-392](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-392)
 Goes with: S-391 (clips first). Sync now. It fits after S-386 to S-389 (checked on Studio a62c8f1).
 
