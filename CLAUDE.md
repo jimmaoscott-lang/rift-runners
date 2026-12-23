@@ -37,7 +37,7 @@ Read this file first in every session. Then read `docs/STATUS.md` (where we are 
 4. **Check the last prompt's results** against its "Done when" list. Mark it done, or write a follow-up fix prompt.
 5. **Write a ranked problem list** into `docs/STUDIO-TESTS.md` (newest at the top): what broke, why it matters for students, and how sure Claude is.
 6. **Write the next batch of prompts** (2 to 4) in `docs/STUDIO-PROMPTS.md` and give them to Mr. Scott in chat, ready to copy, in order. Test scripts are in `tools/studio-tests/`; reuse them.
-7. Update `docs/STATUS.md` and `CHECKLIST.md`, and add a SESSION-LOG entry. When files grow long, move finished prompts, old entries, old tests, old balance runs and checked-off items into `docs/archive/` (move, never delete). Commit and push this repo.
+7. Update `docs/STATUS.md`, `CHECKLIST.md` and `docs/MR-SCOTT-LIST.md` (his one-page to-do list, in order), and add a SESSION-LOG entry. When files grow long, move finished prompts, old entries, old tests, old balance runs and checked-off items into `docs/archive/` (move, never delete). Commit and push this repo.
 8. End by telling him which model to start the next chat with, plus a one-line starting message. **Every message where Claude hands work back to Mr. Scott ends this way** (Mr. Scott, Dec 6), even a short follow-up, using this exact layout as the last thing in the message:
 
    **Next session**

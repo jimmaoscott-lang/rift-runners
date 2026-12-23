@@ -4,6 +4,20 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 171: the Rune Hall World batch, S-386 to S-389 (Studio a62c8f1, December 23); W7-L2 stage 6, first part
+
+- **Code:** S-386, S-387 and S-388 equal the prewritten files byte for byte, apart from the three sprite lines, which point at the real pictures. S-389 changed only the battle engine; I read the whole diff and it is drawing and look-only timers. Lint and build pass.
+- **Unit:** s386_388.test.mts with ART=1, 6 of 6; older levels unchanged.
+- **Browser:** w7l2_play.py 37 of 37 at 1366 x 768 and at 1093 x 614. From the pictures: both doors, the crossing, the bolt, the golem and the wisp read well.
+
+**Ranked problems:**
+1. **Rank 2 (sure): S-391 and S-392 were not run**, so plishly, jeshless, flotchment and zackly still have no clip. S-392 still fits the build.
+
+- **Still to do in stage 6:** flicker frames for the shell and the bolt, drawing time, sprite cut-out gaps up close, the Lab on the built level, golden plans, the clip tests after S-392.
+- **Not tested:** audio, the real mic, a Chromebook.
+
+---
+
 ## Test 170: the Rune Hall Words batch, S-381 to S-385 and S-390 (Studio e39e063, December 23); W7-L2 stage 4
 
 The batch passes. 187 of 191 clips and all seven rule lines are in. Four clips are missing.

@@ -8,10 +8,9 @@ Newest at the top.
 
 Run one prompt at a time, in this order. The code was tested on Studio 0c465c4. **Corrected later on Dec 23, before any prompt was run:** S-381 (fastest no longer passes for faster), S-382 (battle order 19) and S-388 (the Wave 2 report).
 
-**Do next (Dec 23): S-391, sync, then S-392 and the World batch S-386 to S-389 below.**
+**Do next (Dec 23):** S-386 to S-389 are built. Two prompts are left:
 1. **S-391** (6 clips). **Sync now.**
-2. **S-392** (swaps the words that use them). No sync; S-388's sync takes it.
-3. **S-386, S-387, S-388.** Sync after S-388. Then **S-389**, sync.
+2. **S-392** (swaps the words that use them). **Sync now.**
 
 **Words batch** (done, Test 170)
 1. **S-381** (seven more endings, seven rule cards, the ending Sound check). No sync.
@@ -82,7 +81,7 @@ words2 gains exactly the 6 keys at its end, nothing else moved; words/ unchanged
 
 Status: ready
 Prewritten code: yes, [studio-code/S-392](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-392)
-Goes with: S-391 (clips first). Run before S-386. No sync.
+Goes with: S-391 (clips first). Sync now. It fits after S-386 to S-389 (checked on Studio a62c8f1).
 
 Why: see S-391. Until this is in, four sounds use the robot voice.
 
@@ -103,7 +102,7 @@ Then run npm run check:audio (no line may say "missing from every words manifest
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Do not sync yet. Run S-386.
+2. **Sync now**, then tell Claude.
 
 CLAUDE TESTS AFTER:
 The two files equal studio-code/S-392 applied; s382.test.mts with CLIPS=1 all pass; w7l2_words_play.py with CLIPS=1, 20 of 20 at both sizes.
@@ -382,7 +381,7 @@ words2 gains exactly the 38 keys; words/ unchanged; check:audio; every card word
 
 ## S-386: Arc Lance, Rune Golem and Glyph Wisp
 
-Status: ready
+Status: built, first tests pass (Test 171, Studio a62c8f1). Do not run again.
 Prewritten code: yes, [studio-code/S-386](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-386)
 Goes with: W7-L2 stage 5 (Build B, World). First in the batch. Needs the three sprites synced first. No sync.
 
@@ -423,7 +422,7 @@ Studio equals studio-code/S-386 except the three sprite lines; s386_388.test.mts
 
 ## S-387: Rune Hall map, waves and health
 
-Status: ready
+Status: built, first tests pass (Test 171, Studio a62c8f1). Do not run again.
 Prewritten code: yes, [studio-code/S-387](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-387)
 Goes with: W7-L2 stage 5 (Build B, World). Run after S-386. No sync.
 
@@ -460,7 +459,7 @@ Studio equals studio-code/S-387; the Lab on the built level (plan A Expert 6 of 
 
 ## S-388: Rune Hall scout reports
 
-Status: ready
+Status: built, first tests pass (Test 171, Studio a62c8f1). Do not run again.
 Prewritten code: yes, [studio-code/S-388](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-388)
 Goes with: W7-L2 stage 5 (Build B, World). Run after S-387. Sync now.
 
@@ -494,7 +493,7 @@ Studio equals studio-code/S-388; s386_388.test.mts 6 of 6; w7l2_play.py at both 
 
 ## S-389: Rune Hall looks
 
-Status: ready
+Status: built, first tests pass (Test 171, Studio a62c8f1). Do not run again.
 Prewritten code: no
 Goes with: W7-L2 stage 5. Run after S-388 is synced. Sync now.
 

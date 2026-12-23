@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (fifth session, third part): World batch first tests, and a one-page list for Mr. Scott (Opus)
+
+He said he was lost in the back and forth. Studio a62c8f1, read only. Test 171: S-386 to S-389 pass the code, unit and browser checks; S-391 and S-392 were skipped and still fit.
+
+- **New: [docs/MR-SCOTT-LIST.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md)**, his to-do list on one page. Update it at the end of every session (added to CLAUDE.md, step 7).
+- **Checklist:** 16 stale items closed from the Studio log and his Dec 22 word that every earlier clip passed.
+- **Next:** the rest of stage 6 (listed in Test 171), then the W7-L3 brief (Opus).
+
 ## Dec 23, 2026 (fifth session, second part): Rune Hall Words batch checked, both pages rebuilt, S-391 and S-392 written (Opus)
 
 Studio e39e063, read only. Test 170.
