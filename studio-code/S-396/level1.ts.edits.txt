@@ -1,0 +1,281 @@
+EDITS FOR src/data/level1.ts  (6 edits)
+Written and tested by Claude on Studio commit Studio ea4c66b with the Gilded Crypt code prompts before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 1; inside: export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6' | 'w7) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6' | 'w7';
+export type VowelKey = 'a' | 'e' | 'i' | 'o' | 'u';
+export type PatternKey = VowelKey | (string & {});
+export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | 'w6-l2' | 'w6-l3' | 'w6-l4' | 'w6-l5' | 'w7-l1' | 'w7-l2' | (string & {});
+export type DifficultyId = 'easy' | 'normal' | 'hard' | 'expert';
+
+export interface DifficultyConfig {
+----- REPLACE it with this exact text -----
+export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6' | 'w7';
+export type VowelKey = 'a' | 'e' | 'i' | 'o' | 'u';
+export type PatternKey = VowelKey | (string & {});
+export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | 'w6-l2' | 'w6-l3' | 'w6-l4' | 'w6-l5' | 'w7-l1' | 'w7-l2' | 'w7-l3' | (string & {});
+export type DifficultyId = 'easy' | 'normal' | 'hard' | 'expert';
+
+export interface DifficultyConfig {
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 14017; inside: export const W7_LEVEL2: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    'Two doors stand open in a hall of carved rune stones, and their roads cross. Hold the camp while you read longer words, built from a base and an ending.',
+  wordsSummary: 'base words with endings: fast|er, quick|ly, care|less, dark|ness, plus runes',
+  rewardSummary: 'Rune Hall held',
+  nextLevelId: undefined,
+  vowels: ['er_est', 'ly', 'ful_less', 'ness_ment'],
+  runeRate: 0.15,
+  realWords: W7_L2_REAL_WORDS,
+----- REPLACE it with this exact text -----
+    'Two doors stand open in a hall of carved rune stones, and their roads cross. Hold the camp while you read longer words, built from a base and an ending.',
+  wordsSummary: 'base words with endings: fast|er, quick|ly, care|less, dark|ness, plus runes',
+  rewardSummary: 'Rune Hall held',
+  nextLevelId: 'w7-l3', // S-396
+  vowels: ['er_est', 'ly', 'ful_less', 'ness_ment'],
+  runeRate: 0.15,
+  realWords: W7_L2_REAL_WORDS,
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 14142; inside: export const W7_LEVEL2: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  enemiesSummary: 'Rune Golems and hidden Glyph Wisps',
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+  { hp: 1.0, groups: [
+----- REPLACE it with this exact text -----
+  enemiesSummary: 'Rune Golems and hidden Glyph Wisps',
+};
+
+// ---------------------------------------------------------------------------
+// S-396 (Claude, Dec 23): World 7 · Level 3, Gilded Crypt. Prefixes: un-, re-, pre-, dis- and mis- (S-395). The first tile is
+// the prefix; the base is one tile (un | lock) or its beats (un | ex | pect | ed). The sounds come from src/data/prefixWords.ts.
+// Runes are tap only (noSpeak). Rows written by tools/studio-tests/w7l3_list.py in the director's repo: do not add, drop or
+// change a row without Claude. Until the World batch it borrows Rune Hall's map, towers, waves and health (stand-in).
+// ---------------------------------------------------------------------------
+export const W7_L3_REAL_WORDS: WordEntry[] = [
+  { w: 'unlock', kind: 'real', pattern: 'un', tiles: ['un', 'lock'], targetTileIdx: 1, options: ['lock', 'unpack'], es: 'abrir con llave' },
+  { w: 'unfair', kind: 'real', pattern: 'un', tiles: ['un', 'fair'], targetTileIdx: 1, options: ['fair', 'unfold'], es: 'injusto' },
+  { w: 'unsafe', kind: 'real', pattern: 'un', tiles: ['un', 'safe'], targetTileIdx: 1, options: ['safe', 'unseen'], es: 'peligroso' },
+  { w: 'unclear', kind: 'real', pattern: 'un', tiles: ['un', 'clear'], targetTileIdx: 1, options: ['clear', 'uncommon'], es: 'confuso o poco claro' },
+  { w: 'unseen', kind: 'real', pattern: 'un', tiles: ['un', 'seen'], targetTileIdx: 1, options: ['seen', 'unsafe'], es: 'sin ser visto' },
+  { w: 'unpack', kind: 'real', pattern: 'un', tiles: ['un', 'pack'], targetTileIdx: 1, options: ['repack', 'unlock'], es: 'desempacar' },
+  { w: 'unfold', kind: 'real', pattern: 'un', tiles: ['un', 'fold'], targetTileIdx: 1, options: ['fold', 'unfair'], es: 'desdoblar' },
+  { w: 'unhappy', kind: 'real', pattern: 'un', tiles: ['un', 'hap', 'py'], targetTileIdx: 1, options: ['happy', 'uneven'], es: 'infeliz' },
+  { w: 'uncommon', kind: 'real', pattern: 'un', tiles: ['un', 'com', 'mon'], targetTileIdx: 1, options: ['common', 'unclear'], es: 'poco común' },
+  { w: 'unexpected', kind: 'real', pattern: 'un', tiles: ['un', 'ex', 'pect', 'ed'], targetTileIdx: 1, options: ['expected', 'unprotected'], es: 'inesperado' },
+  { w: 'unfinished', kind: 'real', pattern: 'un', tiles: ['un', 'fin', 'ish', 'ed'], targetTileIdx: 1, options: ['finished', 'unlimited'], es: 'sin terminar' },
+  { w: 'unprotected', kind: 'real', pattern: 'un', tiles: ['un', 'pro', 'tect', 'ed'], targetTileIdx: 1, options: ['protected', 'unexpected'], es: 'sin protección' },
+  { w: 'unlimited', kind: 'real', pattern: 'un', tiles: ['un', 'lim', 'it', 'ed'], targetTileIdx: 1, options: ['limited', 'unfinished'], es: 'ilimitado' },
+  { w: 'unstable', kind: 'real', pattern: 'un', tiles: ['un', 'sta', 'ble'], targetTileIdx: 1, options: ['stable', 'unbroken'], es: 'inestable', cognate: true },
+  { w: 'unbroken', kind: 'real', pattern: 'un', tiles: ['un', 'bro', 'ken'], targetTileIdx: 1, options: ['broken', 'unstable'], es: 'intacto o sin interrupción' },
+  { w: 'uneven', kind: 'real', pattern: 'un', tiles: ['un', 'e', 'ven'], targetTileIdx: 1, options: ['even', 'unhappy'], es: 'desigual' },
+  { w: 'restart', kind: 'real', pattern: 're', tiles: ['re', 'start'], targetTileIdx: 1, options: ['start', 'restore'], es: 'empezar de nuevo' },
+  { w: 'refill', kind: 'real', pattern: 're', tiles: ['re', 'fill'], targetTileIdx: 1, options: ['fill', 'replay'], es: 'volver a llenar' },
+  { w: 'rewrite', kind: 'real', pattern: 're', tiles: ['re', 'write'], targetTileIdx: 1, options: ['write', 'reuse'], es: 'volver a escribir' },
+  { w: 'replay', kind: 'real', pattern: 're', tiles: ['re', 'play'], targetTileIdx: 1, options: ['play', 'replace'], es: 'volver a jugar o ver' },
+  { w: 'reuse', kind: 'real', pattern: 're', tiles: ['re', 'use'], targetTileIdx: 1, options: ['misuse', 'rewrite'], es: 'volver a usar' },
+  { w: 'repay', kind: 'real', pattern: 're', tiles: ['re', 'pay'], targetTileIdx: 1, options: ['prepay', 'replay'], es: 'devolver dinero' },
+  { w: 'return', kind: 'real', pattern: 're', tiles: ['re', 'turn'], targetTileIdx: 1, options: ['turn', 'rejoin'], es: 'regresar o devolver' },
+  { w: 'rejoin', kind: 'real', pattern: 're', tiles: ['re', 'join'], targetTileIdx: 1, options: ['join', 'return'], es: 'volver a unirse' },
+  { w: 'replace', kind: 'real', pattern: 're', tiles: ['re', 'place'], targetTileIdx: 1, options: ['misplace', 'replay'], es: 'reemplazar' },
+  { w: 'recharge', kind: 'real', pattern: 're', tiles: ['re', 'charge'], targetTileIdx: 1, options: ['charge', 'reconnect'], es: 'recargar' },
+  { w: 'reconnect', kind: 'real', pattern: 're', tiles: ['re', 'con', 'nect'], targetTileIdx: 1, options: ['disconnect', 'reconsider'], es: 'volver a conectar' },
+  { w: 'reconsider', kind: 'real', pattern: 're', tiles: ['re', 'con', 'sid', 'er'], targetTileIdx: 1, options: ['consider', 'reconstruct'], es: 'reconsiderar', cognate: true },
+  { w: 'reconstruct', kind: 'real', pattern: 're', tiles: ['re', 'con', 'struct'], targetTileIdx: 1, options: ['construct', 'reconnect'], es: 'reconstruir', cognate: true },
+  { w: 'reinvent', kind: 'real', pattern: 're', tiles: ['re', 'in', 'vent'], targetTileIdx: 1, options: ['invent', 'reappear'], es: 'reinventar', cognate: true },
+  { w: 'reappear', kind: 'real', pattern: 're', tiles: ['re', 'ap', 'pear'], targetTileIdx: 1, options: ['disappear', 'reinvent'], es: 'reaparecer', cognate: true },
+  { w: 'restore', kind: 'real', pattern: 're', tiles: ['re', 'store'], targetTileIdx: 1, options: ['store', 'restart'], es: 'restaurar', cognate: true },
+  { w: 'preset', kind: 'real', pattern: 'pre', tiles: ['pre', 'set'], targetTileIdx: 1, options: ['reset', 'prepaid'], es: 'programar de antemano' },
+  { w: 'prepaid', kind: 'real', pattern: 'pre', tiles: ['pre', 'paid'], targetTileIdx: 1, options: ['repaid', 'prepay'], es: 'pagado por adelantado' },
+  { w: 'preteen', kind: 'real', pattern: 'pre', tiles: ['pre', 'teen'], targetTileIdx: 1, options: ['teen', 'predate'], es: 'preadolescente' },
+  { w: 'precook', kind: 'real', pattern: 'pre', tiles: ['pre', 'cook'], targetTileIdx: 1, options: ['cook', 'prepay'], es: 'cocinar de antemano' },
+  { w: 'predate', kind: 'real', pattern: 'pre', tiles: ['pre', 'date'], targetTileIdx: 1, options: ['date', 'preteen'], es: 'ser anterior a' },
+  { w: 'prepay', kind: 'real', pattern: 'pre', tiles: ['pre', 'pay'], targetTileIdx: 1, options: ['repay', 'prepaid'], es: 'pagar por adelantado' },
+  { w: 'predawn', kind: 'real', pattern: 'pre', tiles: ['pre', 'dawn'], targetTileIdx: 1, options: ['dawn', 'predate'], es: 'antes del amanecer' },
+  { w: 'presale', kind: 'real', pattern: 'pre', tiles: ['pre', 'sale'], targetTileIdx: 1, options: ['sale', 'preset'], es: 'preventa' },
+  { w: 'prewar', kind: 'real', pattern: 'pre', tiles: ['pre', 'war'], targetTileIdx: 1, options: ['war', 'precook'], es: 'de antes de la guerra' },
+  { w: 'preseason', kind: 'real', pattern: 'pre', tiles: ['pre', 'sea', 'son'], targetTileIdx: 1, options: ['season', 'prehistoric'], es: 'pretemporada' },
+  { w: 'prefix', kind: 'real', pattern: 'pre', tiles: ['pre', 'fix'], targetTileIdx: 1, options: ['fix', 'prevent'], es: 'prefijo', cognate: true },
+  { w: 'prevent', kind: 'real', pattern: 'pre', tiles: ['pre', 'vent'], targetTileIdx: 1, options: ['invent', 'prepare'], es: 'prevenir', cognate: true },
+  { w: 'prepare', kind: 'real', pattern: 'pre', tiles: ['pre', 'pare'], targetTileIdx: 1, options: ['repair', 'prevent'], es: 'preparar', cognate: true },
+  { w: 'prejudge', kind: 'real', pattern: 'pre', tiles: ['pre', 'judge'], targetTileIdx: 1, options: ['misjudge', 'precook'], es: 'juzgar de antemano' },
+  { w: 'prehistoric', kind: 'real', pattern: 'pre', tiles: ['pre', 'his', 'tor', 'ic'], targetTileIdx: 1, options: ['historic', 'preseason'], es: 'prehistórico', cognate: true },
+  { w: 'prepayment', kind: 'real', pattern: 'pre', tiles: ['pre', 'pay', 'ment'], targetTileIdx: 1, options: ['payment', 'prepaid'], es: 'pago por adelantado' },
+  { w: 'dislike', kind: 'real', pattern: 'dis_mis', tiles: ['dis', 'like'], targetTileIdx: 1, options: ['unlike', 'distrust'], es: 'no gustar' },
+  { w: 'disagree', kind: 'real', pattern: 'dis_mis', tiles: ['dis', 'a', 'gree'], targetTileIdx: 1, options: ['agree', 'disappear'], es: 'no estar de acuerdo' },
+  { w: 'distrust', kind: 'real', pattern: 'dis_mis', tiles: ['dis', 'trust'], targetTileIdx: 1, options: ['mistrust', 'dislike'], es: 'desconfiar' },
+  { w: 'disarm', kind: 'real', pattern: 'dis_mis', tiles: ['dis', 'arm'], targetTileIdx: 1, options: ['arm', 'disorder'], es: 'desarmar', cognate: true },
+  { w: 'disorder', kind: 'real', pattern: 'dis_mis', tiles: ['dis', 'or', 'der'], targetTileIdx: 1, options: ['order', 'disarm'], es: 'desorden', cognate: true },
+  { w: 'disconnect', kind: 'real', pattern: 'dis_mis', tiles: ['dis', 'con', 'nect'], targetTileIdx: 1, options: ['reconnect', 'disrespect'], es: 'desconectar', cognate: true },
+  { w: 'disappear', kind: 'real', pattern: 'dis_mis', tiles: ['dis', 'ap', 'pear'], targetTileIdx: 1, options: ['reappear', 'disagree'], es: 'desaparecer', cognate: true },
+  { w: 'disrespect', kind: 'real', pattern: 'dis_mis', tiles: ['dis', 're', 'spect'], targetTileIdx: 1, options: ['respect', 'disconnect'], es: 'falta de respeto' },
+  { w: 'mistake', kind: 'real', pattern: 'dis_mis', tiles: ['mis', 'take'], targetTileIdx: 1, options: ['retake', 'misplace'], es: 'error' },
+  { w: 'misplace', kind: 'real', pattern: 'dis_mis', tiles: ['mis', 'place'], targetTileIdx: 1, options: ['replace', 'mistake'], es: 'extraviar' },
+  { w: 'misspell', kind: 'real', pattern: 'dis_mis', tiles: ['mis', 'spell'], targetTileIdx: 1, options: ['spell', 'mislead'], es: 'escribir mal' },
+  { w: 'mislead', kind: 'real', pattern: 'dis_mis', tiles: ['mis', 'lead'], targetTileIdx: 1, options: ['lead', 'mistreat'], es: 'engañar' },
+  { w: 'misjudge', kind: 'real', pattern: 'dis_mis', tiles: ['mis', 'judge'], targetTileIdx: 1, options: ['prejudge', 'misspell'], es: 'juzgar mal' },
+  { w: 'mistreat', kind: 'real', pattern: 'dis_mis', tiles: ['mis', 'treat'], targetTileIdx: 1, options: ['treat', 'mislead'], es: 'maltratar' },
+  { w: 'misinform', kind: 'real', pattern: 'dis_mis', tiles: ['mis', 'in', 'form'], targetTileIdx: 1, options: ['inform', 'misunderstand'], es: 'dar información falsa' },
+  { w: 'misunderstand', kind: 'real', pattern: 'dis_mis', tiles: ['mis', 'un', 'der', 'stand'], targetTileIdx: 1, options: ['understand', 'misinform'], es: 'entender mal' },
+];
+
+export const W7_L3_RUNES: WordEntry[] = [
+  { w: 'unzump', kind: 'rune', pattern: 'un', tiles: ['un', 'zump'], targetTileIdx: 1, options: ['rezump', 'unshog'], azureRef: 'unzump', noSpeak: true },
+  { w: 'unshog', kind: 'rune', pattern: 'un', tiles: ['un', 'shog'], targetTileIdx: 1, options: ['reshog', 'unblap'], azureRef: 'unshog', noSpeak: true },
+  { w: 'unblap', kind: 'rune', pattern: 'un', tiles: ['un', 'blap'], targetTileIdx: 1, options: ['preblap', 'unzump'], azureRef: 'unblap', noSpeak: true },
+  { w: 'reflimp', kind: 'rune', pattern: 're', tiles: ['re', 'flimp'], targetTileIdx: 1, options: ['unflimp', 'rezock'], azureRef: 'reflimp', noSpeak: true },
+  { w: 'rezock', kind: 'rune', pattern: 're', tiles: ['re', 'zock'], targetTileIdx: 1, options: ['prezock', 'rechib'], azureRef: 'rezock', noSpeak: true },
+  { w: 'rechib', kind: 'rune', pattern: 're', tiles: ['re', 'chib'], targetTileIdx: 1, options: ['unchib', 'reflimp'], azureRef: 'rechib', noSpeak: true },
+  { w: 'prevump', kind: 'rune', pattern: 'pre', tiles: ['pre', 'vump'], targetTileIdx: 1, options: ['disvump', 'precraim'], azureRef: 'prevump', noSpeak: true },
+  { w: 'precraim', kind: 'rune', pattern: 'pre', tiles: ['pre', 'craim'], targetTileIdx: 1, options: ['recraim', 'preploon'], azureRef: 'precraim', noSpeak: true },
+  { w: 'preploon', kind: 'rune', pattern: 'pre', tiles: ['pre', 'ploon'], targetTileIdx: 1, options: ['unploon', 'prevump'], azureRef: 'preploon', noSpeak: true },
+  { w: 'disclug', kind: 'rune', pattern: 'dis_mis', tiles: ['dis', 'clug'], targetTileIdx: 1, options: ['misclug', 'disflotch'], azureRef: 'disclug', noSpeak: true },
+  { w: 'misplish', kind: 'rune', pattern: 'dis_mis', tiles: ['mis', 'plish'], targetTileIdx: 1, options: ['displish', 'misclug'], azureRef: 'misplish', noSpeak: true },
+  { w: 'disflotch', kind: 'rune', pattern: 'dis_mis', tiles: ['dis', 'flotch'], targetTileIdx: 1, options: ['misflotch', 'disclug'], azureRef: 'disflotch', noSpeak: true },
+];
+
+export const W7_L3_CUTSCENES: Record<CutsceneId, CutsceneScript> = {
+  opening: {
+    id: 'opening',
+    title: 'Gilded Crypt',
+    subtitle: 'World 7 · Level 3 Opening',
+    beats: [
+      {
+        id: 'w7-l03-open-v1-1',
+        image: '/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg',
+        motion: 'zoom',
+        durationMs: 8000,
+        speaker: 'The Rift Warden',
+        voiceText: '',
+        captions: [
+          'Under the vault is a hall of gold, and three doors stand open. Now a word part goes first: un-, re-, pre-, dis- or mis-. Read the prefix, then the base, and hold the camp.',
+        ],
+        accent: 'cyan',
+      },
+    ],
+  },
+  victory: {
+    id: 'victory',
+    title: 'Gilded Crypt Held',
+    subtitle: 'World 7 · Level 3 Victory',
+    beats: [
+      {
+        id: 'w7-l03-vic-v1-1',
+        image: '/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg',
+        motion: 'lift',
+        durationMs: 8000,
+        speaker: 'The Rift Warden',
+        voiceText: '',
+        captions: [
+          'All three doors are shut, and the hall of gold is quiet. The camp is safe.',
+        ],
+        accent: 'cyan',
+      },
+    ],
+  },
+  defeat: {
+    id: 'defeat',
+    title: 'The Camp Fell',
+    subtitle: 'World 7 · Level 3 Defeat',
+    beats: [
+      {
+        id: 'w7-l03-def-v1-1',
+        image: '/src/assets/images/cutscene_defeat_breach_1795457392970.jpg',
+        motion: 'zoom',
+        durationMs: 8000,
+        speaker: 'The Rift Warden',
+        voiceText: '',
+        captions: [
+          'Rift creatures took the camp. Regroup and try again.',
+        ],
+        accent: 'crimson',
+      },
+    ],
+  },
+};
+
+export const W7_LEVEL3: LevelConfig = {
+  ...W7_LEVEL2,
+  id: 'w7-l3',
+  num: 3,
+  name: 'Gilded Crypt',
+  headline: 'Hold Gilded Crypt',
+  description:
+    'Three doors stand open in a hall of gold statues, and three roads run to the camp. Hold it while you read words that start with a prefix.',
+  wordsSummary: 'words with a prefix: un|lock, re|start, pre|paid, dis|agree, mis|take, plus runes',
+  rewardSummary: 'Gilded Crypt held',
+  nextLevelId: undefined,
+  vowels: ['un', 're', 'pre', 'dis_mis'],
+  runeRate: 0.15,
+  realWords: W7_L3_REAL_WORDS,
+  runes: W7_L3_RUNES,
+  cutscenes: W7_L3_CUTSCENES,
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+  { hp: 1.0, groups: [
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 14209; inside: export const LEVELS: Record<string, LevelConfig> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w6-l5': W6_LEVEL5,
+  'w7-l1': W7_LEVEL1,
+  'w7-l2': W7_LEVEL2,
+};
+
+export const LEVEL_ORDER: LevelId[] = [
+----- REPLACE it with this exact text -----
+  'w6-l5': W6_LEVEL5,
+  'w7-l1': W7_LEVEL1,
+  'w7-l2': W7_LEVEL2,
+  'w7-l3': W7_LEVEL3,
+};
+
+export const LEVEL_ORDER: LevelId[] = [
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 14245; inside: export const LEVEL_ORDER: LevelId[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w6-l5',
+  'w7-l1',
+  'w7-l2',
+];
+
+export interface WorldDef {
+----- REPLACE it with this exact text -----
+  'w6-l5',
+  'w7-l1',
+  'w7-l2',
+  'w7-l3',
+];
+
+export interface WorldDef {
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 14305; inside: export const WORLDS: Record<string, WorldDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    num: 7,
+    name: 'World 7: The Sunken Vault',
+    subtitle: 'Words with Endings (-s, -ed, -ing and more) · The Old Vault',
+    levelIds: ['w7-l1', 'w7-l2'],
+  },
+};
+export const WORLD_ORDER: WorldId[] = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7'];
+----- REPLACE it with this exact text -----
+    num: 7,
+    name: 'World 7: The Sunken Vault',
+    subtitle: 'Words with Endings (-s, -ed, -ing and more) · The Old Vault',
+    levelIds: ['w7-l1', 'w7-l2', 'w7-l3'],
+  },
+};
+export const WORLD_ORDER: WorldId[] = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7'];
+----- END EDIT -----

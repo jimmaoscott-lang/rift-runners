@@ -4,6 +4,24 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (eighth session): Gilded Crypt prewritten and tested, W7-L3 stage 2 (Opus)
+
+Studio ea4c66b (the three sprites, art only), read only. Full story: [brief, section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md).
+
+- **Prompts S-395 to S-398 (Words) and S-400 to S-403 (World) are ready**, top of [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). There is no S-399. S-404 (the prefix mic rule) waits for the robot voice test.
+- **A change from the plan:** the robot voice test was meant to come before the Words batch. The mic rule is now its own prompt, so the words and the world do not wait for January.
+- **Balance** on the built level matches stage 1b. No health or wave changed.
+- **Found and fixed before any prompt was run:** Wave 4 report count, a blink from the glow damage, the Rift Anchor badge in short windows.
+- **Housekeeping:** finished Vault Gate and Overlord Spire prompts moved to `docs/archive/STUDIO-PROMPTS-ARCHIVE.md`; Dec 19 to 22 news moved to `docs/archive/STATUS-news-2026-12-23.md`.
+- Not tested: a real mic, audio by ear, a Chromebook.
+
+**Start here once S-395 to S-398 are synced (Sonnet, stage 4).**
+- Compare the Studio's `src` with the packages (`tools/studio-tests/apply_edits_check.py`), then `s395.test.mts`, `s396.test.mts`, lint, build, check:audio (words2 should be 893).
+- `CLIPS=1` with `w7l3_words_play.py`. Rebuild the listening page and the learning card page. Swap any clip the voice could not say.
+- If the World batch is in too: `s400_402.test.mts`, `w7l3_play.py`, `anchor_badge_all.py`, `s396.test.mts` with WORLD=1, then save a golden set at stage 9.
+
+**Start here about Jan 1 (Opus):** the [robot voice test](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/robot-voice-test/w7l3/README.md) for S-404.
+
 ## Dec 23, 2026 (seventh session): the Gilded Crypt map traced, W7-L3 stage 1b (Opus)
 
 Studio 88eb4c1, read only: lint and build pass. No browser test (the sync is one picture and a log line; no game code changed since Test 173). Full story: [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md).

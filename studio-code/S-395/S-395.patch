@@ -1,0 +1,350 @@
+diff --git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+index 464267e..a3a9b72 100644
+--- a/src/components/BattleHUD.tsx
++++ b/src/components/BattleHUD.tsx
+@@ -188,6 +188,10 @@ const VOWEL_LOCK_STYLES: Record<string, { icon: string; filled: string; btn: str
+   ly: LOCK_STYLE_PALETTE[4], // S-381
+   ful_less: LOCK_STYLE_PALETTE[2], // S-381
+   ness_ment: LOCK_STYLE_PALETTE[0], // S-381
++  un: LOCK_STYLE_PALETTE[1], // S-395
++  re: LOCK_STYLE_PALETTE[4], // S-395
++  pre: LOCK_STYLE_PALETTE[2], // S-395
++  dis_mis: LOCK_STYLE_PALETTE[0], // S-395
+ };
+ 
+ function getLockStyle(pattern: PatternKey, index: number) {
+diff --git a/src/components/RuneForgePanel.tsx b/src/components/RuneForgePanel.tsx
+index 1d830bd..db280f6 100644
+--- a/src/components/RuneForgePanel.tsx
++++ b/src/components/RuneForgePanel.tsx
+@@ -25,6 +25,7 @@ import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+ import { speech } from '../lib/speech';
+ import { TapCheck, tapCheckChoices } from '../lib/tapCheck';
+ import { endingOf, isEndingPattern } from '../data/endingWords'; // S-368
++import { isPrefixPattern, PREFIX_CARD } from '../data/prefixWords'; // S-395
+ import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+ import { SoundRuleModal } from './SoundRuleModal';
+ import { logForgedWord, logHeardWord, logWrongPick } from '../lib/teacherReport';
+@@ -106,6 +107,7 @@ function hintSoundName(entry: WordEntry, pat: string): string {
+ 
+ function hintSoundPhrase(entry: WordEntry, pat: string): string {
+   if (isEndingPattern(pat)) return 'base word and its ending'; // S-368
++  if (isPrefixPattern(pat)) return 'prefix and its base'; // S-395
+   if (isSyllablePattern(pat)) return 'split between the parts'; // S-287
+   if (pat === 'soft_c') return 'soft c';
+   if (pat === 'soft_g') return 'soft g';
+@@ -623,7 +625,9 @@ export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({
+     const lockPat = getWordPattern(cur, level.vowels[0]);
+     // S-368: the ending's own card first. Once that has been seen, a word that doubles a letter or drops an e shows that card.
+     const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : undefined;
+-    const p: PatternKey = spelling && ruleSeenRef.current[lockPat] ? spelling : lockPat;
++    // S-395: a prefix word shows the card that says what a prefix is once, before its own card.
++    const firstPrefix = isPrefixPattern(lockPat) && !ruleSeenRef.current[PREFIX_CARD];
++    const p: PatternKey = firstPrefix ? PREFIX_CARD : spelling && ruleSeenRef.current[lockPat] ? spelling : lockPat;
+     const isFull = forceFull || !ruleSeenRef.current[p];
+     ruleSeenRef.current[p] = true;
+     onRuleHold(true);
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index 387ff58..2b00d05 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -430,6 +430,32 @@ export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {
+     tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+     bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+   },
++  // S-395 (Claude, Dec 23): Gilded Crypt. New lines for the Spanish teacher review.
++  prefix: {
++    labelEs: 'Qué es un prefijo',
++    tipEs: 'Un prefijo es una parte de la palabra que va primero. Lee el prefijo, lee la palabra base y luego júntalos.',
++    bridgeEs: 'El español también tiene prefijos: hacer, rehacer; aparecer, desaparecer.',
++  },
++  un: {
++    labelEs: 'Prefijo un-',
++    tipEs: 'El prefijo un- quiere decir "no" o "lo contrario": "fair" (justo), "unfair" (injusto); "lock", "unlock".',
++    bridgeEs: 'Es como in- o des- en español: infeliz, desbloquear.',
++  },
++  re: {
++    labelEs: 'Prefijo re-',
++    tipEs: 'El prefijo re- quiere decir "otra vez" o "de vuelta": "start", "restart"; "turn", "return". Suena "ri".',
++    bridgeEs: 'Es igual en español: rehacer, reconstruir.',
++  },
++  pre: {
++    labelEs: 'Prefijo pre-',
++    tipEs: 'El prefijo pre- quiere decir "antes": "paid" (pagado), "prepaid" (pagado antes). Suena "pri". A veces la base no es una palabra que conoces: "prevent".',
++    bridgeEs: 'Es igual en español: prevenir, prehistórico.',
++  },
++  dis_mis: {
++    labelEs: 'Prefijos dis- y mis-',
++    tipEs: 'El prefijo dis- quiere decir "no" o "separar": "agree", "disagree". El prefijo mis- quiere decir "mal": "spell", "misspell".',
++    bridgeEs: 'La dis- es como des-: desaparecer. La mis- es como mal-: malentender.',
++  },
+   // S-381 (Claude, Dec 23): Rune Hall. New lines for the Spanish teacher review.
+   er_est: {
+     labelEs: 'Terminaciones -er y -est',
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 3619e17..e83123a 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -1200,6 +1200,47 @@ export const PATTERN_RULES: Record<string, PatternRule> = {
+     ruleAudioId: 'rule.drop_e.v1',
+     ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+   },
++  // S-395 (Claude, Dec 23): Gilded Crypt. Prefixes, and one card that says what a prefix is (card only, no lock).
++  prefix: {
++    label: 'What a prefix is',
++    shortLabel: 'prefix',
++    show: 'pre | fix',
++    word: 'prefix',
++    ruleAudioId: 'rule.prefix.v1',
++    ruleLine: 'A prefix is a word part that goes first. Read the prefix, read the base, then put them together.',
++  },
++  un: {
++    label: 'un- prefix',
++    shortLabel: 'un-',
++    show: 'un | lock',
++    word: 'unlock',
++    ruleAudioId: 'rule.un.v1',
++    ruleLine: 'The prefix un- means not, or the other way: fair, unfair. Lock, unlock.',
++  },
++  re: {
++    label: 're- prefix',
++    shortLabel: 're-',
++    show: 're | start',
++    word: 'restart',
++    ruleAudioId: 'rule.re.v1',
++    ruleLine: 'The prefix re- means again or back: start, restart. Turn, return.',
++  },
++  pre: {
++    label: 'pre- prefix',
++    shortLabel: 'pre-',
++    show: 'pre | paid',
++    word: 'prepaid',
++    ruleAudioId: 'rule.pre.v1',
++    ruleLine: 'The prefix pre- means before: paid, prepaid. In some words the base is not a word you know: prevent.',
++  },
++  dis_mis: {
++    label: 'dis- and mis- prefixes',
++    shortLabel: 'dis-, mis-',
++    show: 'dis | agree',
++    word: 'disagree',
++    ruleAudioId: 'rule.dis_mis.v1',
++    ruleLine: 'The prefix dis- means not or apart: agree, disagree. The prefix mis- means wrong: spell, misspell.',
++  },
+   // S-381 (Claude, Dec 23): Rune Hall. Endings that build longer words, and three spelling cards (cards only, no lock).
+   er_est: {
+     label: '-er and -est endings',
+diff --git a/src/data/prefixWords.ts b/src/data/prefixWords.ts
+new file mode 100644
+index 0000000..ea16a2a
+--- /dev/null
++++ b/src/data/prefixWords.ts
+@@ -0,0 +1,111 @@
++// S-395 (Claude, Dec 23): words with a prefix (un-, re-, pre-, dis-, mis-), from World 7 Level 3. One row per word: its prefix and
++// its base. A word whose base is one tile (un | lock) plays the prefix, then the base word. A longer base is split into its beats
++// (un | ex | pect | ed); parts then lists the sound key of every tile.
++// Built by Claude (tools/studio-tests/w7l3_list.py in the director's repo). Copy exactly; do not add or change a row.
++
++/** The four prefix locks. dis- and mis- share one. */
++export const PREFIX_PATTERNS = ['un', 're', 'pre', 'dis_mis'];
++/** The rule card that says what a prefix is. It is never a lock; the Forge shows it once, before the first prefix card. */
++export const PREFIX_CARD = 'prefix';
++
++export type Prefix = 'un' | 're' | 'pre' | 'dis' | 'mis';
++
++export interface PrefixWord {
++  prefix: Prefix;
++  base: string;
++  parts?: string[];
++}
++
++export const PREFIX_WORDS: Record<string, PrefixWord> = {
++  // W7-L3 Gilded Crypt
++  unlock: { prefix: 'un', base: 'lock' },
++  unfair: { prefix: 'un', base: 'fair' },
++  unsafe: { prefix: 'un', base: 'safe' },
++  unclear: { prefix: 'un', base: 'clear' },
++  unseen: { prefix: 'un', base: 'seen' },
++  unpack: { prefix: 'un', base: 'pack' },
++  unfold: { prefix: 'un', base: 'fold' },
++  unhappy: { prefix: 'un', base: 'happy', parts: ['syl:un', 'syl:hap', 'syl:py'] },
++  uncommon: { prefix: 'un', base: 'common', parts: ['syl:un', 'syl:com', 'syl:mon'] },
++  unexpected: { prefix: 'un', base: 'expected', parts: ['syl:un', 'syl:ex', 'syl:pect', 'syl:id'] },
++  unfinished: { prefix: 'un', base: 'finished', parts: ['syl:un', 'syl:fin', 'syl:ish', 't'] },
++  unprotected: { prefix: 'un', base: 'protected', parts: ['syl:un', 'syl:pro', 'syl:tect', 'syl:id'] },
++  unlimited: { prefix: 'un', base: 'limited', parts: ['syl:un', 'syl:lim', 'syl:it', 'syl:id'] },
++  unstable: { prefix: 'un', base: 'stable', parts: ['syl:un', 'syl:sta', 'syl:ble'] },
++  unbroken: { prefix: 'un', base: 'broken', parts: ['syl:un', 'syl:bro', 'syl:ken'] },
++  uneven: { prefix: 'un', base: 'even', parts: ['syl:un', 'syl:e', 'syl:ven'] },
++  restart: { prefix: 're', base: 'start' },
++  refill: { prefix: 're', base: 'fill' },
++  rewrite: { prefix: 're', base: 'write' },
++  replay: { prefix: 're', base: 'play' },
++  reuse: { prefix: 're', base: 'use' },
++  repay: { prefix: 're', base: 'pay' },
++  return: { prefix: 're', base: 'turn' },
++  rejoin: { prefix: 're', base: 'join' },
++  replace: { prefix: 're', base: 'place' },
++  recharge: { prefix: 're', base: 'charge' },
++  reconnect: { prefix: 're', base: 'connect', parts: ['syl:re', 'syl:con', 'syl:nect'] },
++  reconsider: { prefix: 're', base: 'consider', parts: ['syl:re', 'syl:con', 'syl:sid', 'syl:er'] },
++  reconstruct: { prefix: 're', base: 'construct', parts: ['syl:re', 'syl:con', 'syl:struct'] },
++  reinvent: { prefix: 're', base: 'invent', parts: ['syl:re', 'syl:in', 'base:vent'] },
++  reappear: { prefix: 're', base: 'appear', parts: ['syl:re', 'syl:ap', 'syl:pear'] },
++  restore: { prefix: 're', base: 'store' },
++  preset: { prefix: 'pre', base: 'set' },
++  prepaid: { prefix: 'pre', base: 'paid' },
++  preteen: { prefix: 'pre', base: 'teen' },
++  precook: { prefix: 'pre', base: 'cook' },
++  predate: { prefix: 'pre', base: 'date' },
++  prepay: { prefix: 'pre', base: 'pay' },
++  predawn: { prefix: 'pre', base: 'dawn' },
++  presale: { prefix: 'pre', base: 'sale' },
++  prewar: { prefix: 'pre', base: 'war' },
++  preseason: { prefix: 'pre', base: 'season', parts: ['syl:pre', 'base:sea', 'syl:son'] },
++  prefix: { prefix: 'pre', base: 'fix' },
++  prevent: { prefix: 'pre', base: 'vent' },
++  prepare: { prefix: 'pre', base: 'pare' },
++  prejudge: { prefix: 'pre', base: 'judge' },
++  prehistoric: { prefix: 'pre', base: 'historic', parts: ['syl:pre', 'syl:his', 'syl:tor', 'syl:ic'] },
++  prepayment: { prefix: 'pre', base: 'payment', parts: ['syl:pre', 'base:pay', 'syl:ment'] },
++  dislike: { prefix: 'dis', base: 'like' },
++  disagree: { prefix: 'dis', base: 'agree', parts: ['syl:dis', 'syl:a_soft', 'syl:gree'] },
++  distrust: { prefix: 'dis', base: 'trust' },
++  disarm: { prefix: 'dis', base: 'arm' },
++  disorder: { prefix: 'dis', base: 'order', parts: ['syl:dis', 'base:or', 'syl:der'] },
++  disconnect: { prefix: 'dis', base: 'connect', parts: ['syl:dis', 'syl:con', 'syl:nect'] },
++  disappear: { prefix: 'dis', base: 'appear', parts: ['syl:dis', 'syl:ap', 'syl:pear'] },
++  disrespect: { prefix: 'dis', base: 'respect', parts: ['syl:dis', 'syl:re', 'syl:spect'] },
++  mistake: { prefix: 'mis', base: 'take' },
++  misplace: { prefix: 'mis', base: 'place' },
++  misspell: { prefix: 'mis', base: 'spell' },
++  mislead: { prefix: 'mis', base: 'lead' },
++  misjudge: { prefix: 'mis', base: 'judge' },
++  mistreat: { prefix: 'mis', base: 'treat' },
++  misinform: { prefix: 'mis', base: 'inform', parts: ['syl:mis', 'syl:in', 'base:form'] },
++  misunderstand: { prefix: 'mis', base: 'understand', parts: ['syl:mis', 'syl:un', 'syl:der', 'syl:stand'] },
++  unzump: { prefix: 'un', base: 'zump' },
++  unshog: { prefix: 'un', base: 'shog' },
++  unblap: { prefix: 'un', base: 'blap' },
++  reflimp: { prefix: 're', base: 'flimp' },
++  rezock: { prefix: 're', base: 'zock' },
++  rechib: { prefix: 're', base: 'chib' },
++  prevump: { prefix: 'pre', base: 'vump' },
++  precraim: { prefix: 'pre', base: 'craim' },
++  preploon: { prefix: 'pre', base: 'ploon' },
++  disclug: { prefix: 'dis', base: 'clug' },
++  misplish: { prefix: 'mis', base: 'plish' },
++  disflotch: { prefix: 'dis', base: 'flotch' },
++};
++
++export function prefixOf(word?: string): PrefixWord | null {
++  return PREFIX_WORDS[String(word || '').toLowerCase()] || null;
++}
++
++export function isPrefixPattern(pattern?: string): boolean {
++  const p = String(pattern || '');
++  return PREFIX_PATTERNS.includes(p) || p === PREFIX_CARD;
++}
++
++/** The sound key a tile of a prefix word plays: syl:un, then base:lock or the beat's own key. */
++export function prefixTileKey(info: PrefixWord, idx: number): string {
++  return info.parts?.[idx] || (idx === 0 ? `syl:${info.prefix}` : `base:${info.base}`);
++}
+diff --git a/src/lib/audio.ts b/src/lib/audio.ts
+index f58bcd2..2654cb4 100644
+--- a/src/lib/audio.ts
++++ b/src/lib/audio.ts
+@@ -1,5 +1,6 @@
+ import { assetUrl, isStaticHosting } from './assetUrl';
+ import { endingOf, endingSoundKey, isEndingPattern } from '../data/endingWords';
++import { isPrefixPattern, prefixOf, prefixTileKey } from '../data/prefixWords'; // S-395
+ 
+ // S-337: a clip from a later words pack carries its own sound file as a third item.
+ type ManifestEntry = string | [number, number] | [number, number, string];
+@@ -153,7 +154,7 @@ export function isSilentETile(tiles: string[], idx: number, pattern?: string): b
+ // and i before a vowel says ee (the di in radio).
+ // S-368 (Claude, Dec 22): Vault Gate adds endings. The tiles are the base and the ending (jump | s, stopp | ed, hop | ing).
+ // The base tile plays the base word (base:hope for hoping, the word's own clip); the ending tile plays its sound in that word.
+-export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e', 'er_est', 'ly', 'ful_less', 'ness_ment', 'dbl_er', 'drop_e_er', 'y_to_i']; // S-381: Rune Hall (dark | ness)
++export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e', 'er_est', 'ly', 'ful_less', 'ness_ment', 'dbl_er', 'drop_e_er', 'y_to_i', 'un', 're', 'pre', 'dis_mis', 'prefix']; // S-381: Rune Hall (dark | ness). S-395: Gilded Crypt (un | lock)
+ /** S-326: patterns with a split mark before every part after the first. */
+ export const MULTI_PART_PATTERNS = ['multi3', 'v_v'];
+ export function isMultiPartPattern(pattern?: string): boolean {
+@@ -204,6 +205,9 @@ export function tileSoundKey(
+     // S-368: base | ending.
+     const ending = isEndingPattern(pat) ? endingOf(tiles.join('')) : null;
+     if (ending) return idx === 0 ? `base:${ending.base}` : endingSoundKey(ending.end);
++    // S-395: prefix | base, or prefix | the beats of a longer base.
++    const prefixed = isPrefixPattern(pat) ? prefixOf(tiles.join('')) : null;
++    if (prefixed) return prefixTileKey(prefixed, idx);
+     // S-326: a part said the way it sounds in the word (an | i | mal plays syl:i_soft).
+     const said = isMultiPartPattern(pat) ? PART_SOUNDS[tiles.join('').toLowerCase()]?.[idx] : undefined;
+     if (said) return `syl:${said}`;
+diff --git a/src/lib/speech.ts b/src/lib/speech.ts
+index 10ca99d..793b1ab 100644
+--- a/src/lib/speech.ts
++++ b/src/lib/speech.ts
+@@ -2,6 +2,7 @@ import { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';
+ import { isStaticHosting } from './assetUrl';
+ import { decideTapCheck, decideEndingCheck, TapCheck, AIR_EAR_PARTNERS } from './tapCheck';
+ import { endingOf, isEndingPattern, EndingWord, BEAT_ENDINGS } from '../data/endingWords'; // S-368
++import { isPrefixPattern } from '../data/prefixWords'; // S-395
+ import { NoiseFloor } from './noiseFloor';
+ 
+ const DIRECT_SPEECH_WORKER_URL = 'https://rift-runners-speech.jimmaoscott.workers.dev';
+@@ -645,7 +646,7 @@ export function inferWordPatterns(target: string, explicitPattern?: string): str
+   const explicit = normalizePatternKey(explicitPattern);
+   if (explicit) keys.add(explicit);
+   // S-287: a two-syllable word (compound, VC/CV) is checked as a whole word; no single-sound key applies.
+-  if (TWO_SYLLABLE_KEYS.includes(explicit) || MULTI_PART_KEYS.includes(explicit) || isEndingPattern(explicit)) return Array.from(keys); // S-368
++  if (TWO_SYLLABLE_KEYS.includes(explicit) || MULTI_PART_KEYS.includes(explicit) || isEndingPattern(explicit) || isPrefixPattern(explicit)) return Array.from(keys); // S-368, S-395
+   const t = String(target || '').toLowerCase();
+   if (t.includes('sh')) keys.add('sh');
+   if (t.includes('ch')) keys.add('ch');
+@@ -878,10 +879,12 @@ export function scoreMultiPartWord(
+   graceActive: boolean,
+   usedProfile: boolean,
+   splitVowelHeard = false,
+-  spanishL1 = false
++  spanishL1 = false,
++  rVowels = false // S-395: a vowel with its r in one sound (clear, fair) makes a beat too. Prefix words only.
+ ): { outcome: 'match' | 'miss'; note: string; diagnostic: SpeechDiagnostic } {
+   const acc = Math.round(w.accuracy || 0);
+-  const vi = ph.map((q, i) => (VOWELS.includes(q.p) ? i : -1)).filter((i) => i >= 0);
++  const isBeat = (p: string) => VOWELS.includes(p) || (rVowels && p.length > 1 && p.endsWith('ɹ'));
++  const vi = ph.map((q, i) => (isBeat(q.p) ? i : -1)).filter((i) => i >= 0);
+   const tag = usedProfile ? ' [adapted]' : graceActive ? ' [grace]' : '';
+   const avg = (xs: Array<{ score: number }>) => (xs.length ? xs.reduce((a, q) => a + (q.score || 0), 0) / xs.length : 100);
+   const cuts: number[] = [];
+@@ -890,7 +893,7 @@ export function scoreMultiPartWord(
+   const parts: number[] = [];
+   for (let k = 0; k + 1 < bounds.length; k++) {
+     const seg = ph.slice(bounds[k], bounds[k + 1]);
+-    const cons = seg.filter((q) => !VOWELS.includes(q.p));
++    const cons = seg.filter((q) => !isBeat(q.p));
+     let score = Math.round(cons.length ? avg(cons) : avg(seg));
+     // Two vowels that split: the part that starts with the second vowel needs that vowel heard.
+     if (splitVowelHeard && k > 0 && vi[k] === vi[k - 1] + 1 && bounds[k] === vi[k]) {
+@@ -899,7 +902,7 @@ export function scoreMultiPartWord(
+     parts.push(score);
+   }
+   const tail = ph[ph.length - 1];
+-  if (parts.length > 1 && tail && VOWELS.includes(tail.p) && tail.p !== 'ə') {
++  if (parts.length > 1 && tail && isBeat(tail.p) && tail.p !== 'ə') {
+     parts[parts.length - 1] = Math.min(parts[parts.length - 1], Math.round(tail.score || 0));
+   }
+   const missing = parts.findIndex((p) => p < consAvgMin);
+@@ -1330,10 +1333,10 @@ export function scoreAzureWord(
+     const scored = info ? scoreEndingWord(res, target, isRune, info, consAvgMin, wordMin, graceActive, activeProfile, opts?.spanishL1) : null;
+     return scored || scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), false, opts?.spanishL1 ?? getSpanishL1Mode());
+   }
+-  // S-326: long words and two vowels that split are checked part by part.
+-  if (MULTI_PART_KEYS.includes(explicitKey)) {
++  // S-326: long words and two vowels that split are checked part by part. S-395: a word with a prefix too.
++  if (MULTI_PART_KEYS.includes(explicitKey) || isPrefixPattern(explicitKey)) {
+     const splitVowel = explicitKey === 'v_v' && !ONE_BEAT_OK_WORDS.includes(String(target || '').toLowerCase());
+-    return scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), splitVowel, opts?.spanishL1 ?? getSpanishL1Mode());
++    return scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), splitVowel, opts?.spanishL1 ?? getSpanishL1Mode(), isPrefixPattern(explicitKey));
+   }
+   // S-287: compound and VC/CV words are checked as whole words in two parts.
+   if (TWO_SYLLABLE_KEYS.includes(explicitKey)) {

@@ -1,0 +1,143 @@
+{
+ "_note": "S-398: Gilded Crypt tap choices and base words. ipa = how it sounds; say = the text to give the voice.",
+ "expected": {
+  "ipa": "ɪkˈspɛktɪd",
+  "kind": "base word"
+ },
+ "even": {
+  "ipa": "ˈivən",
+  "kind": "base word"
+ },
+ "fold": {
+  "ipa": "foʊld",
+  "kind": "base word"
+ },
+ "historic": {
+  "ipa": "hɪˈstɔɹɪk",
+  "kind": "base word"
+ },
+ "inform": {
+  "ipa": "ɪnˈfɔɹm",
+  "kind": "base word"
+ },
+ "order": {
+  "ipa": "ˈɔɹdɚ",
+  "kind": "base word"
+ },
+ "season": {
+  "ipa": "ˈsizən",
+  "kind": "base word"
+ },
+ "consider": {
+  "ipa": "kənˈsɪdɚ",
+  "kind": "base word"
+ },
+ "appear": {
+  "ipa": "əˈpɪɹ",
+  "kind": "base word"
+ },
+ "pare": {
+  "ipa": "pɛɹ",
+  "kind": "base word"
+ },
+ "vent": {
+  "ipa": "vɛnt",
+  "kind": "base word"
+ },
+ "sale": {
+  "ipa": "seɪl",
+  "kind": "base word"
+ },
+ "repack": {
+  "ipa": "ɹiˈpæk",
+  "kind": "tap choice"
+ },
+ "misuse": {
+  "ipa": "ˌmɪsˈjuz",
+  "kind": "tap choice"
+ },
+ "reset": {
+  "ipa": "ˌɹiˈsɛt",
+  "kind": "tap choice"
+ },
+ "repaid": {
+  "ipa": "ɹiˈpeɪd",
+  "kind": "tap choice"
+ },
+ "repair": {
+  "ipa": "ɹɪˈpɛɹ",
+  "kind": "tap choice"
+ },
+ "unlike": {
+  "ipa": "ʌnˈlaɪk",
+  "kind": "tap choice"
+ },
+ "mistrust": {
+  "ipa": "ˌmɪsˈtɹʌst",
+  "kind": "tap choice"
+ },
+ "retake": {
+  "ipa": "ˌɹiˈteɪk",
+  "kind": "tap choice"
+ },
+ "rezump": {
+  "ipa": "ɹiˈzʌmp",
+  "say": "ree-ZUMP",
+  "kind": "made-up tap choice"
+ },
+ "reshog": {
+  "ipa": "ɹiˈʃɑɡ",
+  "say": "ree-SHOG",
+  "kind": "made-up tap choice"
+ },
+ "preblap": {
+  "ipa": "pɹiˈblæp",
+  "say": "pree-BLAP",
+  "kind": "made-up tap choice"
+ },
+ "unflimp": {
+  "ipa": "ʌnˈflɪmp",
+  "say": "un-FLIMP",
+  "kind": "made-up tap choice"
+ },
+ "prezock": {
+  "ipa": "pɹiˈzɑk",
+  "say": "pree-ZOCK",
+  "kind": "made-up tap choice"
+ },
+ "unchib": {
+  "ipa": "ʌnˈtʃɪb",
+  "say": "un-CHIB",
+  "kind": "made-up tap choice"
+ },
+ "disvump": {
+  "ipa": "dɪsˈvʌmp",
+  "say": "diss-VUMP",
+  "kind": "made-up tap choice"
+ },
+ "recraim": {
+  "ipa": "ɹiˈkɹeɪm",
+  "say": "ree-CRAIM",
+  "kind": "made-up tap choice"
+ },
+ "unploon": {
+  "ipa": "ʌnˈplun",
+  "say": "un-PLOON",
+  "kind": "made-up tap choice"
+ },
+ "misclug": {
+  "ipa": "mɪsˈklʌɡ",
+  "say": "miss-CLUG",
+  "kind": "made-up tap choice"
+ },
+ "displish": {
+  "ipa": "dɪsˈplɪʃ",
+  "say": "diss-PLISH",
+  "kind": "made-up tap choice"
+ },
+ "misflotch": {
+  "ipa": "mɪsˈflɑtʃ",
+  "say": "miss-FLOTCH",
+  "kind": "made-up tap choice"
+ }
+}

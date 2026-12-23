@@ -1,0 +1,364 @@
+{
+ "_note": "S-397: Gilded Crypt words, made-up words and nine word parts. ipa = how it sounds; say = the text to give the voice.",
+ "unlock": {
+  "ipa": "ʌnˈlɑk",
+  "kind": "real word"
+ },
+ "unfair": {
+  "ipa": "ʌnˈfɛɹ",
+  "kind": "real word"
+ },
+ "unsafe": {
+  "ipa": "ʌnˈseɪf",
+  "kind": "real word"
+ },
+ "unclear": {
+  "ipa": "ʌnˈklɪɹ",
+  "kind": "real word"
+ },
+ "unseen": {
+  "ipa": "ʌnˈsin",
+  "kind": "real word"
+ },
+ "unpack": {
+  "ipa": "ʌnˈpæk",
+  "kind": "real word"
+ },
+ "unfold": {
+  "ipa": "ʌnˈfoʊld",
+  "kind": "real word"
+ },
+ "unhappy": {
+  "ipa": "ʌnˈhæpi",
+  "kind": "real word"
+ },
+ "uncommon": {
+  "ipa": "ʌnˈkɑmən",
+  "kind": "real word"
+ },
+ "unexpected": {
+  "ipa": "ˌʌnɪkˈspɛktɪd",
+  "kind": "real word"
+ },
+ "unfinished": {
+  "ipa": "ʌnˈfɪnɪʃt",
+  "kind": "real word"
+ },
+ "unprotected": {
+  "ipa": "ˌʌnpɹəˈtɛktɪd",
+  "kind": "real word"
+ },
+ "unlimited": {
+  "ipa": "ʌnˈlɪmɪtɪd",
+  "kind": "real word"
+ },
+ "unstable": {
+  "ipa": "ʌnˈsteɪbəl",
+  "kind": "real word"
+ },
+ "unbroken": {
+  "ipa": "ʌnˈbɹoʊkən",
+  "kind": "real word"
+ },
+ "uneven": {
+  "ipa": "ʌnˈivən",
+  "kind": "real word"
+ },
+ "restart": {
+  "ipa": "ɹiˈstɑɹt",
+  "kind": "real word"
+ },
+ "refill": {
+  "ipa": "ɹiˈfɪl",
+  "kind": "real word"
+ },
+ "rewrite": {
+  "ipa": "ɹiˈɹaɪt",
+  "kind": "real word"
+ },
+ "replay": {
+  "ipa": "ɹiˈpleɪ",
+  "kind": "real word"
+ },
+ "reuse": {
+  "ipa": "ɹiˈjuz",
+  "kind": "real word"
+ },
+ "repay": {
+  "ipa": "ɹiˈpeɪ",
+  "kind": "real word"
+ },
+ "return": {
+  "ipa": "ɹɪˈtɝn",
+  "kind": "real word"
+ },
+ "rejoin": {
+  "ipa": "ɹiˈdʒɔɪn",
+  "kind": "real word"
+ },
+ "replace": {
+  "ipa": "ɹɪˈpleɪs",
+  "kind": "real word"
+ },
+ "recharge": {
+  "ipa": "ɹiˈtʃɑɹdʒ",
+  "kind": "real word"
+ },
+ "reconnect": {
+  "ipa": "ˌɹikəˈnɛkt",
+  "kind": "real word"
+ },
+ "reconsider": {
+  "ipa": "ˌɹikənˈsɪdɚ",
+  "kind": "real word"
+ },
+ "reconstruct": {
+  "ipa": "ˌɹikənˈstɹʌkt",
+  "kind": "real word"
+ },
+ "reinvent": {
+  "ipa": "ˌɹiɪnˈvɛnt",
+  "kind": "real word"
+ },
+ "reappear": {
+  "ipa": "ˌɹiəˈpɪɹ",
+  "kind": "real word"
+ },
+ "restore": {
+  "ipa": "ɹɪˈstɔɹ",
+  "kind": "real word"
+ },
+ "preset": {
+  "ipa": "ˌpɹiˈsɛt",
+  "kind": "real word"
+ },
+ "prepaid": {
+  "ipa": "ˌpɹiˈpeɪd",
+  "kind": "real word"
+ },
+ "preteen": {
+  "ipa": "ˌpɹiˈtin",
+  "kind": "real word"
+ },
+ "precook": {
+  "ipa": "ˌpɹiˈkʊk",
+  "kind": "real word"
+ },
+ "predate": {
+  "ipa": "ˌpɹiˈdeɪt",
+  "kind": "real word"
+ },
+ "prepay": {
+  "ipa": "ˌpɹiˈpeɪ",
+  "kind": "real word"
+ },
+ "predawn": {
+  "ipa": "ˌpɹiˈdɔn",
+  "kind": "real word"
+ },
+ "presale": {
+  "ipa": "ˈpɹiseɪl",
+  "kind": "real word"
+ },
+ "prewar": {
+  "ipa": "ˌpɹiˈwɔɹ",
+  "kind": "real word"
+ },
+ "preseason": {
+  "ipa": "ˌpɹiˈsizən",
+  "kind": "real word"
+ },
+ "prefix": {
+  "ipa": "ˈpɹifɪks",
+  "kind": "real word"
+ },
+ "prevent": {
+  "ipa": "pɹɪˈvɛnt",
+  "kind": "real word"
+ },
+ "prepare": {
+  "ipa": "pɹɪˈpɛɹ",
+  "kind": "real word"
+ },
+ "prejudge": {
+  "ipa": "ˌpɹiˈdʒʌdʒ",
+  "kind": "real word"
+ },
+ "prehistoric": {
+  "ipa": "ˌpɹihɪˈstɔɹɪk",
+  "kind": "real word"
+ },
+ "prepayment": {
+  "ipa": "ˌpɹiˈpeɪmənt",
+  "kind": "real word"
+ },
+ "dislike": {
+  "ipa": "dɪˈslaɪk",
+  "kind": "real word"
+ },
+ "disagree": {
+  "ipa": "ˌdɪsəˈɡɹi",
+  "kind": "real word"
+ },
+ "distrust": {
+  "ipa": "dɪsˈtɹʌst",
+  "kind": "real word"
+ },
+ "disarm": {
+  "ipa": "dɪˈsɑɹm",
+  "kind": "real word"
+ },
+ "disorder": {
+  "ipa": "dɪˈsɔɹdɚ",
+  "kind": "real word"
+ },
+ "disconnect": {
+  "ipa": "ˌdɪskəˈnɛkt",
+  "kind": "real word"
+ },
+ "disappear": {
+  "ipa": "ˌdɪsəˈpɪɹ",
+  "kind": "real word"
+ },
+ "disrespect": {
+  "ipa": "ˌdɪsɹɪˈspɛkt",
+  "kind": "real word"
+ },
+ "mistake": {
+  "ipa": "mɪˈsteɪk",
+  "kind": "real word"
+ },
+ "misplace": {
+  "ipa": "ˌmɪsˈpleɪs",
+  "kind": "real word"
+ },
+ "misspell": {
+  "ipa": "ˌmɪsˈspɛl",
+  "kind": "real word"
+ },
+ "mislead": {
+  "ipa": "ˌmɪsˈlid",
+  "kind": "real word"
+ },
+ "misjudge": {
+  "ipa": "ˌmɪsˈdʒʌdʒ",
+  "kind": "real word"
+ },
+ "mistreat": {
+  "ipa": "ˌmɪsˈtɹit",
+  "kind": "real word"
+ },
+ "misinform": {
+  "ipa": "ˌmɪsɪnˈfɔɹm",
+  "kind": "real word"
+ },
+ "misunderstand": {
+  "ipa": "ˌmɪsʌndɚˈstænd",
+  "kind": "real word"
+ },
+ "unzump": {
+  "ipa": "ʌnˈzʌmp",
+  "say": "un-ZUMP",
+  "kind": "made up"
+ },
+ "unshog": {
+  "ipa": "ʌnˈʃɑɡ",
+  "say": "un-SHOG",
+  "kind": "made up"
+ },
+ "unblap": {
+  "ipa": "ʌnˈblæp",
+  "say": "un-BLAP",
+  "kind": "made up"
+ },
+ "reflimp": {
+  "ipa": "ɹiˈflɪmp",
+  "say": "ree-FLIMP",
+  "kind": "made up"
+ },
+ "rezock": {
+  "ipa": "ɹiˈzɑk",
+  "say": "ree-ZOCK",
+  "kind": "made up"
+ },
+ "rechib": {
+  "ipa": "ɹiˈtʃɪb",
+  "say": "ree-CHIB",
+  "kind": "made up"
+ },
+ "prevump": {
+  "ipa": "pɹiˈvʌmp",
+  "say": "pree-VUMP",
+  "kind": "made up"
+ },
+ "precraim": {
+  "ipa": "pɹiˈkɹeɪm",
+  "say": "pree-CRAIM",
+  "kind": "made up"
+ },
+ "preploon": {
+  "ipa": "pɹiˈplun",
+  "say": "pree-PLOON",
+  "kind": "made up"
+ },
+ "disclug": {
+  "ipa": "dɪsˈklʌɡ",
+  "say": "diss-CLUG",
+  "kind": "made up"
+ },
+ "misplish": {
+  "ipa": "mɪsˈplɪʃ",
+  "say": "miss-PLISH",
+  "kind": "made up"
+ },
+ "disflotch": {
+  "ipa": "dɪsˈflɑtʃ",
+  "say": "diss-FLOTCH",
+  "kind": "made up"
+ },
+ "syl:pre": {
+  "ipa": "pɹi",
+  "say": "pree, as at the start of preset",
+  "kind": "word part"
+ },
+ "syl:mis": {
+  "ipa": "mɪs",
+  "say": "miss, as at the start of mistake",
+  "kind": "word part"
+ },
+ "syl:ap": {
+  "ipa": "æp",
+  "say": "app, as in the middle of disappear",
+  "kind": "word part"
+ },
+ "syl:gree": {
+  "ipa": "ɡɹi",
+  "say": "gree, as at the end of agree",
+  "kind": "word part"
+ },
+ "syl:his": {
+  "ipa": "hɪs",
+  "say": "hiss, as in the middle of prehistoric",
+  "kind": "word part"
+ },
+ "syl:pear": {
+  "ipa": "pɪɹ",
+  "say": "peer, as at the end of appear",
+  "kind": "word part"
+ },
+ "syl:pect": {
+  "ipa": "pɛkt",
+  "say": "pect, as in the middle of expected",
+  "kind": "word part"
+ },
+ "syl:sid": {
+  "ipa": "sɪd",
+  "say": "sid, as in the middle of consider",
+  "kind": "word part"
+ },
+ "syl:ven": {
+  "ipa": "vən",
+  "say": "vin, as at the end of even",
+  "kind": "word part"
+ }
+}

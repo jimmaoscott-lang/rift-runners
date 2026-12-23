@@ -1,0 +1,37 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit Studio ea4c66b with the Gilded Crypt code prompts before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2307; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+  // S-386 (Claude). New lines for the Spanish teacher review.
+  arclance: {
+    nameEs: 'Lanza Eléctrica',
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-400 (Claude). New lines for the Spanish teacher review.
+  gammaray: {
+    nameEs: 'Rayo Gamma',
+    descEs: 'Dispara un rayo que ninguna capa puede detener. La bestia que toca se queda brillando, y el brillo le sigue haciendo daño mientras corre. Un segundo rayo no hace más fuerte el brillo. También les da a las bestias que vuelan.',
+    spec: {
+      a: {
+        nameEs: 'Explosión Gamma',
+        descEs: 'El rayo estalla. Cada bestia cerca del golpe también empieza a brillar.',
+      },
+      b: {
+        nameEs: 'Rayo Central',
+        descEs: 'Un rayo mucho más fuerte. El brillo dura más.',
+      },
+    },
+  },
+  // S-386 (Claude). New lines for the Spanish teacher review.
+  arclance: {
+    nameEs: 'Lanza Eléctrica',
+----- END EDIT -----

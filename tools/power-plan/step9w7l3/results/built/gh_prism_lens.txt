@@ -1,0 +1,15 @@
+Ground-hold check, w7-l3, Expert health 0.38, trapPower {"chrono":0.4}
+PASS wall  prism: wins 0/10, Anchor 0
+PASS share prism: top trap fog 14%  {"prism":73,"fog":14,"shocktrap":6,"meteor":4,"spike":3}
+PASS wall  prism_lens: wins 0/10, Anchor 0
+PASS share prism_lens: top trap fog 12%  {"prism":78,"fog":12,"shocktrap":4,"meteor":4,"spike":2}
+PASS wall  rocket: wins 0/10, Anchor 0
+PASS share rocket: top trap fog 5%  {"rocket":91,"fog":5,"shocktrap":2,"meteor":1,"spike":0}
+PASS wall  rocket_lens: wins 0/10, Anchor 0
+PASS share rocket_lens: top trap fog 2%  {"rocket":97,"fog":2,"shocktrap":1,"spike":0}
+PASS wall  tesla: wins 0/10, Anchor 0
+PASS share tesla: top trap fog 10%  {"tesla":83,"fog":10,"shocktrap":5,"meteor":1,"spike":1}
+PASS wall  tesla_lens: wins 0/10, Anchor 0
+PASS share tesla_lens: top trap fog 8%  {"tesla":85,"fog":8,"shocktrap":4,"meteor":2,"spike":2}
+PASS plan A A_traced: wins 8/8, Anchor 16.9, top tower arclance 31%  {"arclance":31,"plasma":22,"missile":15,"cryo":6,"flame":6,"gammaray":5,"fog":5,"sonic":5,"chrono":3,"meteor":1,"gravity":0,"golem":0}
+GROUND-HOLD CHECK PASSES

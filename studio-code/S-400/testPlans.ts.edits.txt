@@ -1,0 +1,43 @@
+EDITS FOR src/balance/testPlans.ts  (2 edits)
+Written and tested by Claude on Studio commit Studio ea4c66b with the Gilded Crypt code prompts before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 85; inside: const SPEC: Record<DefenderType, 'a' | 'b'> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  orbital: 'b',
+  chrono: 'b',
+  arclance: 'b',
+  shocktrap: 'a',
+};
+
+----- REPLACE it with this exact text -----
+  orbital: 'b',
+  chrono: 'b',
+  arclance: 'b',
+  gammaray: 'b',
+  shocktrap: 'a',
+};
+
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 161; inside: const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-386: the Golem's card says a zap cracks its shell; the Wisp's says a ring of light.
+  runegolem: ['arclance', 'tesla', 'shocktrap'],
+  glyphwisp: ['lens', 'radar', 'tesla'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- REPLACE it with this exact text -----
+  // S-386: the Golem's card says a zap cracks its shell; the Wisp's says a ring of light.
+  runegolem: ['arclance', 'tesla', 'shocktrap'],
+  glyphwisp: ['lens', 'radar', 'tesla'],
+  // S-400: the Beetle's card says the ray goes past its coat; the Spider's says light does nothing and it splits.
+  gildedbeetle: ['gammaray', 'acid', 'fog'],
+  crystalspider: ['rocket', 'mortar', 'gammaray'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- END EDIT -----

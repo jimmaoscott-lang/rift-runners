@@ -1,0 +1,223 @@
+EDITS FOR src/balance/sim.ts  (9 edits)
+Written and tested by Claude on Studio commit Studio ea4c66b with the Gilded Crypt code prompts before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 9 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 9 (near line 24) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  arrowCannotHurt,
+  railCannotHurt,
+  RUNE_RULES,
+  CHARGE_RULES,
+  MAGMA_RULES,
+  HERO_POWER_ORDER,
+----- REPLACE it with this exact text -----
+  arrowCannotHurt,
+  railCannotHurt,
+  RUNE_RULES,
+  GLOW_RULES,
+  CHARGE_RULES,
+  MAGMA_RULES,
+  HERO_POWER_ORDER,
+----- END EDIT -----
+
+===== EDIT 2 of 9 (near line 360; inside: interface CreatureRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  armorShredTimer: number;
+  corrodeTimer: number;
+  burnTimer: number;
+  foamTimer: number;
+  foamSlow: number;
+  foamBurnDps: number;
+----- REPLACE it with this exact text -----
+  armorShredTimer: number;
+  corrodeTimer: number;
+  burnTimer: number;
+  /** S-400 Gamma Ray: seconds of glow left, and its harm a second. */
+  glowT?: number;
+  glowDps?: number;
+  glowOwner?: string;
+  foamTimer: number;
+  foamSlow: number;
+  foamBurnDps: number;
+----- END EDIT -----
+
+===== EDIT 3 of 9 (near line 393; inside: interface ProjectileRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  foam?: number;
+  foamSlow?: number;
+  burnDps?: number;
+  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+  chill?: number;
+  owner?: DefenderRuntime;
+----- REPLACE it with this exact text -----
+  foam?: number;
+  foamSlow?: number;
+  burnDps?: number;
+  glowDps?: number;
+  glowSec?: number;
+  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+  chill?: number;
+  owner?: DefenderRuntime;
+----- END EDIT -----
+
+===== EDIT 4 of 9 (near line 2077; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        const childHpMult = Math.max(1, cr.maxHp / Math.max(1, cfg.hp));
+        const count = cfg.splitsInto.count;
+        for (let i = 0; i < count; i++) {
+          const offset = count === 1 ? 0 : i === 0 ? -18 : 18;
+          this.spawnCreature(
+            cfg.splitsInto.type as CreatureType,
+            childHpMult,
+----- REPLACE it with this exact text -----
+        const childHpMult = Math.max(1, cr.maxHp / Math.max(1, cfg.hp));
+        const count = cfg.splitsInto.count;
+        for (let i = 0; i < count; i++) {
+          const offset = cr.type === 'crystalspider' ? (i - 1) * 18 : count === 1 ? 0 : i === 0 ? -18 : 18; // S-400, as in the game
+          this.spawnCreature(
+            cfg.splitsInto.type as CreatureType,
+            childHpMult,
+----- END EDIT -----
+
+===== EDIT 5 of 9 (near line 2313; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      }
+      if (cr.burnTimer > 0) {
+        cr.burnTimer = Math.max(0, cr.burnTimer - dt);
+      }
+      const crCfg = cr.cfg;
+      if (crCfg.regen && crCfg.regen > 0 && cr.corrodeTimer <= 0 && cr.burnTimer <= 0) {
+----- REPLACE it with this exact text -----
+      }
+      if (cr.burnTimer > 0) {
+        cr.burnTimer = Math.max(0, cr.burnTimer - dt);
+      }
+      // S-400: the Gamma Ray's glow goes on hurting a creature wherever it walks. No armor stops it.
+      if ((cr.glowT || 0) > 0) {
+        cr.glowT = Math.max(0, (cr.glowT || 0) - dt);
+        this.damageCreature(cr, (cr.glowDps || 0) * dt, { damageType: 'true', isDot: true, source: cr.glowOwner });
+        if (!cr.alive) continue;
+      }
+      const crCfg = cr.cfg;
+      if (crCfg.regen && crCfg.regen > 0 && cr.corrodeTimer <= 0 && cr.burnTimer <= 0) {
+----- END EDIT -----
+
+===== EDIT 6 of 9 (near line 2693; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              (cr) =>
+                cr.alive &&
+                this.canTarget(cr) &&
+                !this.isCreatureFlying(cr) &&
+                within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+            ),
+            def.targetMode
+          );
+          const target = inRange[0] || null;
+          if (target) {
+            def.cd = 1 / (st.rate || 1.2);
+            def.facingLeft = target.x < def.pad.x;
+----- REPLACE it with this exact text -----
+              (cr) =>
+                cr.alive &&
+                this.canTarget(cr) &&
+                (Boolean(st.glowDps) || !this.isCreatureFlying(cr)) &&
+                within(cr.x - def.pad.x, cr.y - def.pad.y, rangePx)
+            ),
+            def.targetMode
+          );
+          // S-400: the Gamma Ray hits ground and air, and aims first at a creature that is not glowing.
+          const target =
+            (st.glowDps ? inRange.find((c) => (c.glowT || 0) <= GLOW_RULES.aimAgainSeconds) : undefined) || inRange[0] || null;
+          if (target) {
+            def.cd = 1 / (st.rate || 1.2);
+            def.facingLeft = target.x < def.pad.x;
+----- END EDIT -----
+
+===== EDIT 7 of 9 (near line 2710; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              ty: target.y - 16,
+              target,
+              progress: 0,
+              duration: Math.max(
+                0.28,
+                Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)
+              ),
+              dmg: st.dmg || 6,
+              splashRadius: st.splash ? st.splash * RANGE_UNIT_PX : undefined,
+              armorShred: st.armorShred || 2.5,
+            });
+          }
+        }
+----- REPLACE it with this exact text -----
+              ty: target.y - 16,
+              target,
+              progress: 0,
+              duration: st.glowDps
+                ? 0.01 // S-400: a ray lands at once
+                : Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
+              dmg: st.dmg || 6,
+              splashRadius: st.splash ? st.splash * RANGE_UNIT_PX : undefined,
+              armorShred: st.glowDps ? 0 : st.armorShred || 2.5,
+              ...(st.glowDps ? { glowDps: st.glowDps, glowSec: st.glowSec || 5, owner: def } : {}),
+            });
+          }
+        }
+----- END EDIT -----
+
+===== EDIT 8 of 9 (near line 3172; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              this.recordSupport(def.type, cr);
+            }
+            if (st.dps) {
+              this.damageCreature(cr, st.dps * rateBoost * dt, {
+                damageType: 'frost',
+                isDot: true,
+              });
+----- REPLACE it with this exact text -----
+              this.recordSupport(def.type, cr);
+            }
+            if (st.dps) {
+              // S-400: a level may weaken the Chrono Tower's harm (trapPower.chrono). Its slow stays.
+              const harm = def.type === 'chrono' ? trapPowerFor(this.level, 'chrono') : 1;
+              this.damageCreature(cr, st.dps * harm * rateBoost * dt, {
+                damageType: 'frost',
+                isDot: true,
+              });
+----- END EDIT -----
+
+===== EDIT 9 of 9 (near line 3239; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            }
+          }
+        } else if (p.kind === 'acid') {
+          const shredSec = p.armorShred || 2.5;
+          if (p.splashRadius) {
+            for (const cr of this.creatures) {
+              if (!cr.alive || this.isCreatureFlying(cr)) continue;
+              if (within(cr.x - p.tx, cr.y - p.ty, p.splashRadius)) {
+----- REPLACE it with this exact text -----
+            }
+          }
+        } else if (p.kind === 'acid') {
+          const shredSec = p.glowDps ? 0 : p.armorShred || 2.5;
+          if (p.glowDps) {
+            // S-400: the ray's hit, then the glow. One glow at a time: the strongest harm and the longest time count.
+            const hits = p.splashRadius
+              ? this.creatures.filter((cr) => cr.alive && within(cr.x - p.tx, cr.y - p.ty, p.splashRadius!))
+              : p.target.alive
+              ? [p.target]
+              : [];
+            for (const cr of hits) {
+              this.damageCreature(cr, p.dmg, { damageType: 'acid' });
+              if (!cr.alive) continue;
+              cr.glowDps = Math.max((cr.glowT || 0) > 0 ? cr.glowDps || 0 : 0, p.glowDps);
+              cr.glowT = Math.max(cr.glowT || 0, p.glowSec || 5);
+              cr.glowOwner = p.owner?.type;
+            }
+          } else if (p.splashRadius) {
+            for (const cr of this.creatures) {
+              if (!cr.alive || this.isCreatureFlying(cr)) continue;
+              if (within(cr.x - p.tx, cr.y - p.ty, p.splashRadius)) {
+----- END EDIT -----

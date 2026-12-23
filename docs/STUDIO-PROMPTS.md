@@ -4,11 +4,409 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## W7-L3 Gilded Crypt: the Words batch and the World batch (stage 2, Dec 23)
+
+Run one prompt at a time, in this order. The code was tested on Studio ea4c66b.
+
+**Words batch**
+1. **S-395** (prefix tiles and five rule cards). No sync.
+2. **S-396** (the level, its words, locks and battle orders). No sync.
+3. **S-397** (85 word clips and 5 rule lines). **Sync now.**
+4. **S-398** (55 clips: tap choices, base words, card words). **Sync now.**
+
+**World batch** (needs S-396 built. The three pictures are already in the Studio. It does not wait for the clips)
+1. **S-400** (Gamma Ray, Gilded Beetle, Crystal Spider). No sync.
+2. **S-401** (map, three rifts, waves and health). No sync.
+3. **S-402** (scout reports). **Sync now.**
+4. **S-403** (how the ray, the glow and the spider look). **Sync now.**
+
+**Do not run yet:** **S-404** (the mic rule for prefixes). It waits for a robot voice test after about January 1. Until then a student who says "lock" for "unlock" gets no credit and tries again; after it, the Sound check opens.
+
+There is no S-399.
+
+Then tell Claude for the stage 6 test. The listening check (stage 4) waits until S-397 and S-398 are in.
+
+---
+
+## S-395: prefix tiles and five rule cards
+
+Status: ready, not sent
+Prewritten code: yes, [studio-code/S-395](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-395)
+Goes with: W7-L3 stage 3 (Build A, Words). First in the batch. No sync.
+
+Why: Gilded Crypt teaches the prefixes un-, re-, pre-, dis- and mis-. The tiles, the rule cards and the mic need to know them.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-395: prefix tiles and five rule cards. Do only this task.
+
+This is prewritten code: copy studio-code/S-395 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/prefixWords.ts: a new file. Copy prefixWords.ts there, whole.
+- src/components/BattleHUD.tsx, src/components/RuneForgePanel.tsx, src/data/ellSpanish.ts, src/data/level1.ts, src/lib/audio.ts, src/lib/speech.ts: use the .edits.txt file with the same name.
+Do not copy S-395.patch or s395.test.mts.
+Leave alone: every other file. Speech checking, tiles, tap choices and cards of every older level must work as before, Vault Gate and Rune Hall too. Do not change voice fits or save data.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Gilded Crypt (W7-L3) has three doors (west, north, east), two joins and one last road. The new tower is named the Gamma Ray. The Crystal Spider is a clear crystal spider. The gold statues are old vault keepers, with nothing grim anywhere: no bones, skulls or coffins. (Mr. Scott, Dec 23)
+- World 7 words may start with a prefix: un-, re-, pre-, dis- or mis-. The prefix is always its own tile and plays the prefix. A base of one beat is one tile and plays the base word; a longer base is split into its beats (un, ex, pect, ed). (Claude, Dec 23, S-395)
+- Five new rule cards: what a prefix is, un-, re-, pre-, and dis- with mis-. The first one shows once, before the first prefix card. (Claude, Dec 23, S-395)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-395: prefix tiles and five rule cards (studio-code/S-395)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing new shows yet. Open Rune Hall and read one word: tiles, choices and the mic work as before.
+3. Do not sync yet. Run S-396.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-395; s395.test.mts 5 of 5; the mic replay gives the same answer on all 1,551 saved lines.
+
+---
+
+## S-396: Gilded Crypt words, locks and battle orders
+
+Status: ready, not sent
+Prewritten code: yes, [studio-code/S-396](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-396)
+Goes with: W7-L3 stage 3 (Build A, Words). Run after S-395. No sync.
+
+Why: The third World 7 level: its words, four locks, scene captions and 48 battle orders.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-396: Gilded Crypt words, locks and battle orders. Do only this task. S-395 must already be built.
+
+This is prewritten code: copy studio-code/S-396 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-396.patch or s396.test.mts.
+Leave alone: every other file. Every older level must stay as it is. The Gilded Crypt painting is already in src/assets/images; do not change it.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 7 Level 3 is Gilded Crypt, with 64 real words and 12 made-up words from Claude's list only, and four Rift Locks: un-, re-, pre-, and dis- with mis-. (Claude, Dec 23, S-396)
+- Gilded Crypt cards call the Gamma Ray "the ray", its lasting harm "the glow", the Gilded Beetle "the gold beetle", its armor "the coat of gold", the Crystal Spider "the glass spider", and the level "the vault". (Claude, Dec 23, S-396)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-396: Gilded Crypt words, locks and battle orders (studio-code/S-396)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The title page shows World 7 with Level 3, Gilded Crypt. It looks like Rune Hall until S-401. That is fine.
+3. Start it: the four locks say un-, then re-, then pre-, then dis-, mis-.
+4. Miss a word on purpose: a card says "A prefix is a word part that goes first."
+5. Do not sync yet. Some words use the robot voice until S-397 and S-398.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-396; s396.test.mts 5 of 5; tools/studio-tests/w7l3/w7l3_words_play.py 23 of 23 at both sizes.
+
+---
+
+## S-397: Gilded Crypt clips: words, made-up words, nine word parts and five rule lines
+
+Status: ready, not sent
+Prewritten code: no (audio only)
+Goes with: W7-L3 stage 3 (Build A, Words). Run after S-396. Sync now.
+
+Why: Every word and made-up word needs a recorded voice, plus the lines on the five new rule cards.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-397: record 85 new clips into words2 and 5 rule lines into ui. Audio only: change no code. Do only this task. S-396 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio and UI sounds.
+
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w7l3-word-ipa.json in the rift-runners repo: 85 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound; "say" is a hint for how to say it.
+   Watch these:
+   - The prefix must be heard clearly at the start of every word. Never drop it, never swap it.
+   - reuse is the action, ree-YOOZ, with a buzzing z at the end. Never YOOSS.
+   - misspell keeps a long s: MISS-SPELL.
+   - unfinished ends in a clear t sound (/ʌnˈfɪnɪʃt/).
+   - predate is pree-DATE. prefix is PREE-fix. presale is PREE-sale.
+   - mislead is miss-LEED.
+   - syl:pre, syl:mis, syl:ap, syl:gree, syl:his, syl:pear, syl:pect, syl:sid and syl:ven are word parts alone, short and clear. The "say" line shows the sound. syl:his is "hiss", never "hiz". syl:pear is "peer", never the fruit. No word before or after them.
+   For the made-up words in this table skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column). Give the voice ONLY the "Say this" text, never the key spelling. Capital letters mark the loud part.
+   | Key name | Say this | Must sound like | Must NOT sound like |
+   | unzump | un-ZUMP | UN as in "under", then ZUMP: UMP as in "jump" /ʌnˈzʌmp/ | zump alone, rezump, unzamp |
+   | unshog | un-SHOG | UN as in "under", then SHOG: SHOG rhymes with "dog" /ʌnˈʃɑɡ/ | shog alone, reshog, unshug |
+   | unblap | un-BLAP | UN as in "under", then BLAP: BLAP rhymes with "clap" /ʌnˈblæp/ | blap alone, reblap, unblop |
+   | reflimp | ree-FLIMP | a long REE, as in "restart", then FLIMP: IMP as in "limp" /ɹiˈflɪmp/ | flimp alone, unflimp, reflump |
+   | rezock | ree-ZOCK | a long REE, as in "restart", then ZOCK: ZOCK rhymes with "rock" /ɹiˈzɑk/ | zock alone, unzock, rezack |
+   | rechib | ree-CHIB | a long REE, as in "restart", then CHIB: CHIB rhymes with "rib" /ɹiˈtʃɪb/ | chib alone, unchib, rechab |
+   | prevump | pree-VUMP | a long PREE, as in "prepaid", then VUMP: UMP as in "jump" /pɹiˈvʌmp/ | vump alone, unvump, prevamp |
+   | precraim | pree-CRAIM | a long PREE, as in "prepaid", then CRAIM: CRAIM rhymes with "game" /pɹiˈkɹeɪm/ | craim alone, uncraim, precrime |
+   | preploon | pree-PLOON | a long PREE, as in "prepaid", then PLOON: PLOON rhymes with "moon" /pɹiˈplun/ | ploon alone, unploon, preplun |
+   | disclug | diss-CLUG | DISS as in "dislike", then CLUG: CLUG rhymes with "bug" /dɪsˈklʌɡ/ | clug alone, unclug, disclog |
+   | misplish | miss-PLISH | MISS as in "mistake", then PLISH: PLISH rhymes with "wish" /mɪsˈplɪʃ/ | plish alone, unplish, misplash |
+   | disflotch | diss-FLOTCH | DISS as in "dislike", then FLOTCH: FLOTCH rhymes with "watch" /dɪsˈflɑtʃ/ | flotch alone, unflotch, disflatch |
+2. The blind check must match the "ipa" part by part: the same vowels, the same prefix, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/ or /ɪ/. In return, replace, restore, prevent, prepare and repair the first vowel may be a clear or a quick one. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Rule clips, 5, recorded and packed into public/assets/audio/ui/sprite.mp3 and its manifest like the other rule clips, with exactly this text. Say each prefix as it sounds in a word, never the letter names: un-, re- is "ree", pre- is "pree", dis- is "diss", mis- is "miss".
+   rule.prefix.v1: "A prefix is a word part that goes first. Read the prefix, read the base, then put them together."
+   rule.un.v1: "The prefix un- means not, or the other way: fair, unfair. Lock, unlock."
+   rule.re.v1: "The prefix re- means again or back: start, restart. Turn, return."
+   rule.pre.v1: "The prefix pre- means before: paid, prepaid. In some words the base is not a word you know: prevent."
+   rule.dis_mis.v1: "The prefix dis- means not or apart: agree, disagree. The prefix mis- means wrong: spell, misspell."
+5. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 838 "en" clips" (it was 753). None of the 85 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-398 records.
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-397: Gilded Crypt clips: words, made-up words, nine word parts and five rule lines (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 838 clips and words/ closed. If AI Studio left any clip out, the number is lower by that many: tell Claude which ones.
+2. In Gilded Crypt, tap a word: you hear the recorded voice. Miss a word on purpose: its rule card plays a recorded line.
+3. **Sync now.** Then run S-398.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 85 keys at its end, nothing else moved; ui gains the 5 rule ids; words/ unchanged; check:audio.
+
+---
+
+## S-398: Gilded Crypt clips: tap choices, base words and card words
+
+Status: ready, not sent
+Prewritten code: no (audio only)
+Goes with: W7-L3 stage 3 (Build A, Words). Run after S-397. Sync now.
+
+Why: Students hear each tap choice beside the real word, and can tap any word on a card.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-398: record 55 new clips into words2. Audio only: change no code. Do only this task. S-397 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. There are two lists in the rift-runners repo: docs/drafts/w7l3-choice-ipa.json (32 keys) and docs/drafts/w7l3-card-ipa.json (23 keys). Record every key in both files except _note, using the key exactly as the clip name. "ipa" is how it must sound; "say" is a hint for how to say it.
+   Watch these:
+   - Tap choices differ from the real word only in the prefix or the base, so both parts must be clear.
+   - misuse is the action, miss-YOOZ, with a buzzing z. reset is ree-SET. retake is ree-TAKE.
+   - pare sounds the same as pear and pair. vent is one beat.
+   - leaves is LEEVZ. doors, holds and spiders end in a z sound. healed is one beat.
+   For the made-up words in this table skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column). Give the voice ONLY the "Say this" text, never the key spelling. Capital letters mark the loud part.
+   | Key name | Say this | Must sound like | Must NOT sound like |
+   | rezump | ree-ZUMP | a long REE, as in "restart", then ZUMP: UMP as in "jump" /ɹiˈzʌmp/ | zump alone, unzump, rezamp |
+   | reshog | ree-SHOG | a long REE, as in "restart", then SHOG: SHOG rhymes with "dog" /ɹiˈʃɑɡ/ | shog alone, unshog, reshug |
+   | preblap | pree-BLAP | a long PREE, as in "prepaid", then BLAP: BLAP rhymes with "clap" /pɹiˈblæp/ | blap alone, unblap, preblop |
+   | unflimp | un-FLIMP | UN as in "under", then FLIMP: IMP as in "limp" /ʌnˈflɪmp/ | flimp alone, reflimp, unflump |
+   | prezock | pree-ZOCK | a long PREE, as in "prepaid", then ZOCK: ZOCK rhymes with "rock" /pɹiˈzɑk/ | zock alone, unzock, prezack |
+   | unchib | un-CHIB | UN as in "under", then CHIB: CHIB rhymes with "rib" /ʌnˈtʃɪb/ | chib alone, rechib, unchab |
+   | disvump | diss-VUMP | DISS as in "dislike", then VUMP: UMP as in "jump" /dɪsˈvʌmp/ | vump alone, unvump, disvamp |
+   | recraim | ree-CRAIM | a long REE, as in "restart", then CRAIM: CRAIM rhymes with "game" /ɹiˈkɹeɪm/ | craim alone, uncraim, recrime |
+   | unploon | un-PLOON | UN as in "under", then PLOON: PLOON rhymes with "moon" /ʌnˈplun/ | ploon alone, reploon, unplun |
+   | misclug | miss-CLUG | MISS as in "mistake", then CLUG: CLUG rhymes with "bug" /mɪsˈklʌɡ/ | clug alone, unclug, misclog |
+   | displish | diss-PLISH | DISS as in "dislike", then PLISH: PLISH rhymes with "wish" /dɪsˈplɪʃ/ | plish alone, unplish, displash |
+   | misflotch | miss-FLOTCH | MISS as in "mistake", then FLOTCH: FLOTCH rhymes with "watch" /mɪsˈflɑtʃ/ | flotch alone, unflotch, misflatch |
+2. The blind check must match the "ipa" part by part: the same vowels, the same prefix, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/ or /ɪ/. In return, replace, restore, prevent, prepare and repair the first vowel may be a clear or a quick one. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 893 "en" clips" (it was 838). None of the 55 new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest", except a key S-397 left out.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-398: Gilded Crypt clips: tap choices, base words and card words (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 893 clips and words/ closed. If AI Studio left any clip out, the number is lower by that many: tell Claude which ones.
+2. In Gilded Crypt, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
+3. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 55 keys, nothing else moved; words/ unchanged; check:audio; every card word has a clip (CLIPS=1 w7l3_words_play.py); rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-400: Gamma Ray, Gilded Beetle and Crystal Spider
+
+Status: ready, not sent
+Prewritten code: yes, [studio-code/S-400](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-400)
+Goes with: W7-L3 stage 5 (Build B, World). First in the batch. No sync.
+
+Why: The new tower and the two new creatures, the same in the game and in the Balance Lab.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-400: Gamma Ray, Gilded Beetle and Crystal Spider. Do only this task. S-396 must already be built.
+
+This is prewritten code: copy studio-code/S-400 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/balance/bot.ts, src/balance/planned/plannedLevels.ts, src/balance/sim.ts, src/balance/testPlans.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-400.patch or s400_402.test.mts.
+The three pictures (sprite_gamma_ray_1798047890041.jpg, sprite_gilded_beetle_1798048031098.jpg, sprite_crystal_spider_1798048180983.jpg) are already in src/assets/images, and the code points at them. If one is missing, stop and tell Mr. Scott.
+Leave alone: every other file. Do not change any picture. Every older level, tower and creature must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Gamma Ray shoots one ray a second at one creature, on the ground or in the air. No coat stops it. The creature glows a steady yellow-green for 5 seconds, and the glow keeps hurting it wherever it walks. A second ray does not make the glow stronger. The glow never blinks. (Mr. Scott and Claude, Dec 23, S-400)
+- The Gamma Ray's Core Ray specialty is open now; Gamma Burst opens in World 8. (Claude, Dec 23, S-400)
+- The Gilded Beetle's coat of gold stops most of each hit. Light (Laser Turret, Prism Tower, Orbital Laser) does nothing to a Crystal Spider, and a beaten spider leaves three Tomb Swarm. (Claude, Dec 23, S-400)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-400: Gamma Ray, Gilded Beetle and Crystal Spider (studio-code/S-400)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play any older level for one wave: it works as before.
+3. Do not sync yet. Run S-401.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-400; s400_402.test.mts after S-402; golden plans 0 moved; check each sprite for gaps where the background was taken away.
+
+---
+
+## S-401: Gilded Crypt map, three rifts, waves and health
+
+Status: ready, not sent
+Prewritten code: yes, [studio-code/S-401](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-401)
+Goes with: W7-L3 stage 5 (Build B, World). Run after S-400. No sync.
+
+Why: The traced map with three rifts, its tower ground, seven waves, and the health the smart plans set.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-401: Gilded Crypt map, three rifts, waves and health. Do only this task. S-400 must already be built.
+
+This is prewritten code: copy studio-code/S-401 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/buildGround.ts, src/data/level1.ts, src/game/CanvasBattleEngine.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-401.patch.
+Leave alone: every other file. The Gilded Crypt painting is already in src/assets/images; do not change it. Every older level must play as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Gilded Crypt has three rifts, the first level with more than two. The east door opens at the end of Wave 2. No tower stands on the five gold statues or the sunken floor. (Claude, Dec 23, S-401)
+- Gilded Crypt health: Easy 0.14, Normal 0.28, Hard 0.30, Expert 0.38 with 10% more creatures; 760 start crystals. Easy has its own wave list. The Chrono Tower does two fifths of its harm on this level only; its slow is unchanged. (Claude, Dec 23, smart plans on the traced map, S-401)
+- On Gilded Crypt the Rift Anchor badge sits to the left of the lamp post, as on Rune Hall. (Claude, Dec 23, S-401)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-401: Gilded Crypt map, three rifts, waves and health (studio-code/S-401)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Gilded Crypt: a purple rift in the door at the top, purple glows at the left and right edges, three cream roads, five gold statues, and "Rift Anchor 20/20" beside the lamp post.
+3. Start Wave 1: creatures come from the west and north doors.
+4. Try to place a tower on a gold statue: it is not allowed.
+5. Do not sync yet. Run S-402.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-401; the Lab on the built level (plan A Expert 38 of 40, plan C 35, plan D 40, plan E 35); tools/studio-tests/w7l3/w7l3_play.py; the Anchor badge at 1366 x 650 and 1093 x 500.
+
+---
+
+## S-402: Gilded Crypt scout reports
+
+Status: ready, not sent
+Prewritten code: yes, [studio-code/S-402](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-402)
+Goes with: W7-L3 stage 5 (Build B, World). Run after S-401. Sync now.
+
+Why: Six scout reports, each with a cause and effect question.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-402: Gilded Crypt scout reports. Do only this task. S-401 must already be built.
+
+This is prewritten code: copy studio-code/S-402 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy S-402.patch.
+Leave alone: every other file. Every older level's scout reports must stay as they are.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Gilded Crypt scout reports ask about cause and effect, as at Rune Hall: why light does not hurt a glass spider, what passes the coat of gold, what the glow does, why rays go apart. (Claude, Dec 23, S-402)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-402: Gilded Crypt scout reports (studio-code/S-402)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Gilded Crypt to Wave 2: a scout report opens and asks "Why will a beam of light not hurt a glass spider? The light ...".
+3. **Sync now.** Then run S-403.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-402; s400_402.test.mts 7 of 7; w7l3_play.py 35 of 35 at both sizes.
+
+---
+
+## S-403: Gilded Crypt looks
+
+Status: ready, not sent
+Prewritten code: no (look only)
+Goes with: W7-L3 stage 5. Run after S-402 is synced. Sync now.
+
+Why: Claude's code draws a plain ray and a plain outline. The look is AI Studio's job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-403: Gilded Crypt looks. Do only this task. S-402 must already be built and synced.
+
+All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-400 look".
+1. The Gamma Ray's ray. One thin, straight yellow-green ray from the glass tube of the tower to the creature it hits. It fades out in under 0.2 seconds. Soft edges, no white flash, nothing that lights up the screen.
+2. Core Ray (specialty B). The same ray, a little thicker.
+3. Gamma Burst (specialty A, opens in World 8). The same ray, with a soft yellow-green ring that spreads once where it lands and fades.
+4. The glow on a creature. A soft, steady yellow-green edge around the creature, the same as now, a little softer. It must stay steady the whole time, and the glow must never set off the white hit flash (the line marked S-400 near hitFlash). It fades out over the last half second. The creature and its health bar must stay easy to see.
+5. The Gilded Beetle's walk. Slow and heavy, with a small dip at each step.
+6. The Crystal Spider's walk. Quick and light, low to the ground.
+7. The spider breaking. Six to eight small clear crystal chips that fall and fade in 0.5 seconds. Keep the word "SPLIT!".
+No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): no chips, no spreading ring and no dip; the ray still shows, and the glow stays steady. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, and reuse offscreen pictures for the glow edge.
+Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not move the Rift Anchor badge or the Rift label. Do not change the three pictures. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-403: Gilded Crypt looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Gilded Crypt on Easy and build a Gamma Ray: a thin yellow-green ray jumps to one creature at a time, and each one it hits keeps a steady glow. Nothing flashes.
+3. You like how it looks. If one thing is off, tell AI Studio directly.
+4. **Sync now.** Then tell Claude.
+
+CLAUDE TESTS AFTER:
+Diff is drawing only; s400_402.test.mts; w7l3_play.py at both sizes, normal and calm motion; frames of the glow checked for flicker; drawing time.
+
+---
+
+## S-404: the mic rule for prefixes
+
+Status: **waiting. Do not run** until Claude has run the robot voice test (about Jan 1) and changed this line to "ready"
+Prewritten code: yes, [studio-code/S-404](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-404)
+Goes with: W7-L3. After the robot voice test (about Jan 1). Its place in a batch is set then.
+
+Why: When a student says only the base (lock for unlock), the game should ask which word they meant and count no miss. A wrong prefix should be a miss.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-404: the mic rule for prefixes. Do only this task. S-396 must already be built.
+
+This is prewritten code: copy studio-code/S-404 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/prefixWords.ts, src/lib/speech.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
+Do not copy S-404.patch or s404.test.mts.
+Leave alone: every other file. Speech checking in every older level, the ending Sound check, voice fits, the Spanish voice fit, tap choices and save data must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- When the mic hears only the base of a prefix word (lock for unlock), the game shows the Sound check and does not count a miss. Another prefix (dislike read as mislike) is a miss. (Claude, Dec 23, S-404)
+- The mic accepts the clear and the quick way to say re- and pre- (ree-turn and rih-turn). (Claude, Dec 23, S-404)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-404: the mic rule for prefixes (studio-code/S-404)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Gilded Crypt with the mic on, say "lock" for unlock: the Sound check opens with two choices. Say "unlock": it passes.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-404; s404.test.mts 12 of 12; w7l3_words_play.py with S404=1, 24 of 24; the mic replay gives the same answer on all 1,551 saved lines.
+
+---
+
 ## W7-L2 Rune Hall: the Words batch and the World batch (stage 2, Dec 23)
 
 Run one prompt at a time, in this order. The code was tested on Studio 0c465c4. **Corrected later on Dec 23, before any prompt was run:** S-381 (fastest no longer passes for faster), S-382 (battle order 19) and S-388 (the Wave 2 report).
 
-**Nothing to run right now (Dec 23):** S-381 to S-394 are built and Rune Hall is closed. The next prompts come with W7-L3 Gilded Crypt.
+S-381 to S-394 are built and Rune Hall is closed. Do not run them again.
 
 **Words batch** (done, Test 170)
 1. **S-381** (seven more endings, seven rule cards, the ending Sound check). No sync.
@@ -587,910 +985,6 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 Diff is drawing only; s386_388.test.mts; w7l2_play.py at both sizes, normal and calm motion; frames of the ring checked for flicker; drawing time.
-
----
-
-## Vault Gate: Expert gets harder (Dec 22, Test 167)
-
-1. **S-380** (Mr. Scott's own Expert dials become the level's numbers). **Sync now**, then reset the dials.
-
----
-
-## S-380: Vault Gate Expert gets harder
-
-Status: built, code checked (Studio f7ab2cb equals the tested build). Do not run again.
-Prewritten code: yes, [studio-code/S-380](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-380)
-Goes with: Vault Gate, after his play. Sync now.
-
-Why: Expert was a little easy. With his dials at 120% health and 110% creatures it felt better, so those become the level's own Expert numbers.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-380: Vault Gate Expert gets harder. Do only this task. S-379 must already be built.
-
-This is prewritten code: copy studio-code/S-380 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has one FIND and REPLACE block; the FIND appears once. Do not retype or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
-- src/data/level1.ts: use level1.ts.edits.txt.
-Leave alone: every other file, every other level, and Easy, Normal and Hard on this level. Do not change the Builder Mode dials.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Vault Gate Expert is harder: health 0.384 (was 0.32) and 10% more creatures, the numbers Mr. Scott played with his dials. Easy 0.20, Normal 0.30 and Hard 0.36 stay. This replaces the Expert number in the S-374 line. (Mr. Scott, Dec 22, S-380)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-380: Vault Gate Expert gets harder (studio-code/S-380)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. **Sync now.**
-3. In Settings, Builder Mode, press **Reset to default** above the difficulty table, so every row reads 100, 100, 100, 0. If the dials stay at 120 and 110, Expert gets both increases at once, in every level.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-380; s373_375.test.mts 7 of 7; s380_dials.py against a 23d825a build; replay golden_s380_w7l1.json.
-
----
-
-## Vault Gate: the Fixes batch (stage 7, Dec 22; done, Test 166)
-
-The level is closed (Dec 22).
-
-1. **S-379** (the Chrono Tower's specks drift slowly). **Sync now.**
-
----
-
-## S-379: The Chrono Tower's specks drift slowly
-
-Status: built, tested (Test 166, Studio 23d825a). Do not run again.
-Prewritten code: yes, [studio-code/S-379](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-379)
-Goes with: W7-L1 stage 7 (Build C, Fixes). Sync now.
-
-Why: The tiny gold specks around a slowed creature fall and fade 3 times a second, and 6 times at 2x speed. That reads as flicker, and the game's rule is no flashing.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-379: the Chrono Tower's specks drift slowly. Do only this task. S-376 must already be built.
-
-This is prewritten code: copy studio-code/S-379 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has one FIND and REPLACE block; the FIND appears once. Do not retype or change anything. If the FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
-Leave alone: every other file and every other look. No damage, health, timing, target, word or sound changes.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Specks and flecks around a creature in the Chrono Tower's ring drift slowly: each takes about 2 seconds to fall, at any battle speed, and calm motion shows none. (Claude, Dec 22, S-379)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-379: the Chrono Tower's specks drift slowly (studio-code/S-379)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. **Sync now.** Then play Vault Gate on Normal and on Expert, and read 10 words on the mic.
-3. Build a Chrono Tower: the specks around slowed creatures drift down gently.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-379; w7l1/s376_looks.py part s at both sizes; w7l1_play.py part b.
-
----
-
-## Vault Gate: eleven new clips and a swap (stage 4, Dec 22; done, Test 165)
-
-The voice could not say 15 of the Vault Gate sounds after 5 tries each. These two prompts give the level sounds it can say. Run S-377, then S-378. They can run before, between or after the World batch prompts (S-373 to S-376); the code was tested in both orders.
-
-1. **S-377** (11 clips). **Sync now.**
-2. **S-378** (swap the words that use them). **Sync now.**
-
----
-
-## S-377: Eleven new clips for Vault Gate
-
-Status: built, tested (Test 165, Studio ffe90cd). Do not run again.
-Prewritten code: no (audio only)
-Goes with: S-378 (the rows that use them). Run after S-372. Sync now.
-
-Why: 15 clips were left out of S-370 and S-371 because the voice kept sliding into a real word (jomps came out as jumps). These 11 replace them. The five new made-up words are built on older ones whose clips are already in the game (zump, clug, blap, zock, spoit).
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-377: record 11 new word clips into words2. Audio only: change no code. Do only this task. S-372 must already be synced.
-
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips. Do not try again the 15 clips left out of S-370 and S-371; they are being replaced.
-
-Give the voice ONLY the text in the "Say this" column, exactly as written, never the key spelling. Capital letters mark the loud part. Save each clip under the key name in the first column, exactly as it is.
-
-Voice Leda, American English, one word, normal speed, no pause in the middle.
-
-| Key name | Say this | Must sound like | Must NOT sound like |
-| zumps | zumps | zump + s: Z as in "zoo", UMP as in "jump", then a quiet s. One beat /zʌmps/ | jumps, zamps, zump |
-| zamps | zamps | Z as in "zoo", AMPS as in "lamps". One beat /zæmps/ | zumps, lamps |
-| clugs | klugz | clug + z: CL as in "club", UG as in "bug", then a buzzing z. One beat /klʌgz/ | clogs, clubs, clug |
-| clogs | clogs | the real word clogs, rhymes with dogs /klɑgz/ | clugs, clocks |
-| spoited | SPOY-tid | SPOIT (rhymes with "Detroit") + id. Two beats /ˈspɔɪtɪd/ | spotted, spouted, spoiled |
-| spouted | SPOW-tid | the real word spouted: SPOUT (rhymes with "out") + id. Two beats /ˈspaʊtɪd/ | spoited, spotted |
-| blapping | BLAP-ing | BLAP (rhymes with "clap") + ing. Two beats /ˈblæpɪŋ/ | blopping, slapping, blabbing |
-| blopping | BLOP-ing | BLOP (rhymes with "stop") + ing. Two beats /ˈblɑpɪŋ/ | blapping, plopping |
-| zocking | ZOCK-ing | ZOCK (rhymes with "rock") + ing. Two beats /ˈzɑkɪŋ/ | zacking, shocking, socking |
-| zacking | ZACK-ing | ZACK (rhymes with "back") + ing. Two beats /ˈzækɪŋ/ | zocking, sacking |
-| stains | stains | the real word stains, rhymes with trains /steɪnz/ | stones, stain |
-
-Record with the process in docs/VOICE-RECORDING.md, with these changes:
-- For the made-up words (zumps, zamps, clugs, spoited, blapping, blopping, zocking, zacking) skip Step 1. Go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column).
-- Step 3, strict: the blind check must match the "Must sound like" column part by part. Reject a take if any part has a different vowel, a missing or extra consonant, a missing ending, or a pause in the middle. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
-In your reply, list each key with the blind check's spelling and IPA and how many tries it took.
-
-Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append the 11 takes to the end of public/assets/audio/words2/sprite.mp3 and add their 11 entries to public/assets/audio/words2/manifest.json. Do not move any other clip.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
-
-Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 560 "en" clips" (it was 549). None of the 11 keys may appear on a FAIL line, and no line may say "missing from every words manifest".
-Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-377: recorded 11 Vault Gate clips in words2 (zumps, zamps, clugs, clogs, spoited, spouted, blapping, blopping, zocking, zacking, stains)" with the check:audio summary and what the blind check heard for each.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; check:audio shows words2 with 560 clips and words/ closed.
-2. AI Studio's reply lists all 11 keys, none heard as a "Must NOT" word. If it left any out, stop and tell Claude before S-378.
-3. **Sync now.** Then run S-378.
-
-CLAUDE TESTS AFTER:
-words2 gains exactly the 11 keys at its end, nothing else moved; words/ unchanged; check:audio (199 older lines, 0 missing).
-
----
-
-## S-378: Swap five made-up words and six tap choices in Vault Gate
-
-Status: built, tested (Test 165, Studio ffe90cd). Do not run again.
-Prewritten code: yes, [studio-code/S-378](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-378)
-Goes with: S-377 (clips first). Sync now.
-
-Why: see S-377. Until this is in, those sounds use the robot voice.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-378: swap five made-up words and six tap choices in Vault Gate. Prewritten: copy studio-code/S-378/edits.txt from jimmaoscott-lang/rift-runners exactly. Do only this task. All 11 clips from S-377 must already be in words2.
-
-Files to change: src/data/endingWords.ts (5 rows), src/data/level1.ts (11 rows in W7_L1_REAL_WORDS and W7_L1_RUNES), BUILD.md, docs/SESSION-LOG.md.
-Leave alone: every other row, all audio, src/lib/, src/game/, src/components/, the Lab, save data.
-
-Apply the 16 edits in studio-code/S-378/edits.txt in order. Each FIND text appears exactly once in the file it names; replace it with the REPLACE text exactly. If a FIND text is not found exactly once, stop and tell Mr. Scott.
-
-After the edits:
-- The made-up words zumps, clugs, spoited, blapping and zocking replace jomps, zunds, frinted, thopping and plending.
-- stones has the choices stone and stains; stopped has stepped and stopping; dropped has drop and dropping; finished has finish and finishing; attacked has attack and attacking; stopping has stop and stopped.
-- Vault Gate still has 64 real words and 12 made-up words.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Vault Gate's made-up words zumps, clugs, spoited, blapping and zocking replace jomps, zunds, frinted, thopping and plending, and six tap choices changed, because the voice could not say the old ones. (Claude, Dec 22, S-378)
-
-Must keep working: every Vault Gate word, tile and tap choice plays its clip; speech checking; Spanish supports; save data; every other level unchanged.
-
-Run npm run check:audio (no line may say "missing from every words manifest"), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-378: five made-up words and six tap choices swapped in Vault Gate (studio-code/S-378)".
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. **Sync now**, then tell Claude.
-
-CLAUDE TESTS AFTER:
-The two files equal the edits applied; s369.test.mts with CLIPS=1 all pass; w7l1_words_play.py with CLIPS=1, 16 of 16 at both sizes; rebuild the listening page (the 11 new clips show under Changed only, the unused ones are hidden).
-
----
-
-## W7-L1 Vault Gate: the Words batch and the World batch (stage 2, Dec 22)
-
-The first World 7 level. Run one prompt at a time, in this order. The code was tested on Studio 8f84675.
-
-**Words batch (done, Tests 164 and 165, Dec 22)**
-1. **S-368** (ending tiles, five rule cards, the ending Sound check). No sync.
-2. **S-369** (the level, its words, locks and battle orders). No sync.
-3. **S-370** (77 word clips and 5 rule lines). **Sync now.**
-4. **S-371** (87 tap choice clips). **Sync now.**
-5. **S-372** (36 card word clips). **Sync now.**
-
-**World batch (done, Test 165, Dec 22)** (can start as soon as S-369 is built; it does not wait for the clips)
-1. **S-373** (Chrono Tower, Vault Guardian, Tomb Swarm). No sync.
-2. **S-374** (map, waves and health). No sync.
-3. **S-375** (scout reports). **Sync now.**
-4. **S-376** (how the clock, the giant and the swarm look). **Sync now.**
-
-Then tell Claude for the stage 6 test. The listening check (stage 4) can wait until all three audio prompts are in.
-
----
-
-## S-368: ending tiles, ending rule cards and the ending Sound check
-
-Status: built, tested (Studio f0f73f0, Dec 22, Test 164 passes)
-Prewritten code: yes, [studio-code/S-368](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-368)
-Goes with: W7-L1 stage 3 (Build A, Words). First in the batch. No sync.
-
-Why: World 7 teaches endings. The tiles, the rule cards and the mic need to know a base word from its ending.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-368: ending tiles, ending rule cards and the ending Sound check. Do only this task.
-
-This is prewritten code: copy studio-code/S-368 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/endingWords.ts: a new file. Copy it whole.
-- src/components/BattleHUD.tsx, src/components/RuneForgePanel.tsx, src/data/ellSpanish.ts, src/data/level1.ts, src/lib/audio.ts, src/lib/speech.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
-Do not copy S-368.patch or s368.test.mts.
-Leave alone: every other file. Speech checking, tiles, tap choices and cards of every older level must work as before. Do not change voice fits or save data.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- World 7 words are split into a base and an ending (jump | ing). The base tile plays the base word (hope for hoping). The ending tile plays the ending as it sounds in that word: -ed is /t/, /d/ or /id/, and -s and -es are /s/, /z/ or /iz/. A doubled letter stays with the base (stopp | ed). (Claude, Dec 22, S-368)
-- When the mic hears the base of a World 7 word but not its ending, the game shows the Sound check (the word or its base) and does not count a miss. Dropping a final -s or -ed is often how a student talks, not how they read. (Claude, Dec 22, S-368)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-368: ending tiles, ending rule cards and the ending Sound check (studio-code/S-368)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Nothing new shows yet. Open any World 6 level and read one word: tiles, choices and the mic work as before.
-3. Do not sync yet. Run S-369.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-368; s368.test.mts 10 of 10; the mic replay gives the same answer on all 1,551 saved lines.
-
----
-
-## S-369: Vault Gate words, locks and battle orders
-
-Status: built, tested (Studio f0f73f0, Dec 22, Test 164 passes)
-Prewritten code: yes, [studio-code/S-369](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-369)
-Goes with: W7-L1 stage 3 (Build A, Words). Run after S-368. No sync.
-
-Why: The first World 7 level: its words, three locks, scene captions and 48 battle orders.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-369: Vault Gate words, locks and battle orders. Do only this task. S-368 must already be built.
-
-This is prewritten code: copy studio-code/S-369 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/TitleScreen.tsx, src/data/battleOrders.ts, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-369.patch or s369.test.mts.
-Leave alone: every other file. Every older level must stay as it is. The Vault Gate painting and its three sprites are already in src/assets/images; do not change them.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- World 7 is The Sunken Vault. Its first level is Vault Gate, with 64 real words and 12 made-up words from Claude's list only, and three Rift Locks: -s and -es, -ed, -ing. Doubling (stopped) and drop e (hoping) are taught on rule cards and have no lock. (Claude, Dec 22, S-369)
-- Vault Gate cards call the Vault Guardian "the stone giant", the Tomb Swarm "the swarm", the Chrono Tower "the clock", the Rift Anchor "the camp", and the level "the gate" or "the vault". (Claude, Dec 22, S-369)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-369: Vault Gate words, locks and battle orders (studio-code/S-369)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. The title page shows World 7, The Sunken Vault, with Level 1, Vault Gate. It looks like Storm Gantry until S-374. That is fine.
-3. Start it: the three locks say -s, -es, then -ed, then -ing.
-4. Do not sync yet. Some words use the robot voice until S-370 to S-372.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-369; s369.test.mts; tools/studio-tests/w7l1/w7l1_words_play.py 15 of 15 at both sizes.
-
----
-
-## S-370: Vault Gate clips: words, runes, two endings and five rule lines
-
-Status: built, tested in part (Studio f0f73f0, Dec 22, Test 164): 74 of 77 word clips and all 5 rule lines are in. Do not run it again; S-377 and S-378 replace the 3 left out
-Prewritten code: no (audio only)
-Goes with: W7-L1 stage 3 (Build A, Words). Run after S-369. Sync now.
-
-Why: Every word and made-up word needs a recorded voice, plus the lines on the five new rule cards.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-370: record 77 new clips into words2 and 5 rule lines into ui. Audio only: change no code. Do only this task. S-369 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
-
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio and UI sounds.
-
-Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
-1. The list is docs/drafts/w7l1-word-ipa.json in the rift-runners repo: 77 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound. "say", when it is there, is a hint for the voice.
-   Watch these:
-   - The ending decides the word, so it must be heard. -ed is one of three sounds: /t/ with no extra beat (helped, jumped, stopped, dropped, hoped, marched, finished, locked, attacked), /d/ with no extra beat (played, turned, named, planned, saved, opened), or /ɪd/ as its own beat (started, wanted, landed, melted, collected, invented, protected).
-   - -es is its own beat, /ɪz/: boxes, classes, wishes, matches, branches, torches, flashes, establishes.
-   - The twelve kinds "made up" (jomps, zunds, plishes, flotches, vumped, jeshed, chibbed, frinted, shogging, thopping, flimping, plending) are not real words. Say exactly the ipa.
-   - syl:iz and syl:ing are the endings alone, short and clear: /ɪz/ as at the end of boxes, /ɪŋ/ as at the end of jumping. No word before them.
-2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
-3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
-4. Rule clips, 5, recorded and packed into public/assets/audio/ui/sprite.mp3 and its manifest like the other rule clips, with exactly this text. Where the text shows /id/, /t/ or /d/, say the sound (/ɪd/ like the end of landed, a quick /t/, a quick /d/), never the letter names:
-   rule.s_es.v1: "Add -s for more than one, or for what he or she does: plan, plans. If the base ends in s, x, z, ch or sh, add -es. It adds a beat: box, boxes."
-   rule.ed.v1: "The ending -ed means it has happened. It has three sounds. After t or d it says /id/ and adds a beat: landed. After a quiet sound like p, k, s, ch, sh or x it says /t/: jumped. After the rest it says /d/: played."
-   rule.ing.v1: "The ending -ing means it is going on now. It adds a beat: jumping."
-   rule.dbl.v1: "One beat, one short vowel, one last letter: double that letter, then add -ed or -ing. Stop, stopped, stopping. The twin letters keep the vowel short."
-   rule.drop_e.v1: "If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long."
-5. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 441 "en" clips" (it was 364). None of the 77 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-371 and S-372 record.
-6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-370: Vault Gate word and rune clips (words2) and five rule lines" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; check:audio shows words2 with 441 clips and words/ closed.
-2. In Vault Gate, tap a word: you hear the recorded voice. Miss a word on purpose: its rule card plays a recorded line.
-3. **Sync now.** Then run S-371.
-
-CLAUDE TESTS AFTER:
-words2 gains exactly the 77 keys at its end, nothing else moved; ui gains the 5 rule ids; words/ unchanged; check:audio.
-
----
-
-## S-371: Vault Gate clips: tap choices
-
-Status: built, tested in part (Studio 3f4e3ad, Dec 22, Test 164): 75 of 87 clips are in. Do not run it again; S-377 and S-378 replace the 12 left out
-Prewritten code: no (audio only)
-Goes with: W7-L1 stage 3 (Build A, Words). Run after S-370. Sync now.
-
-Why: Students hear each tap choice beside the real word. In World 7 the choices test the ending, so each ending must be easy to hear.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-371: record 87 new clips into words2. Audio only: change no code. Do only this task. S-370 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
-
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
-
-Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
-1. The list is docs/drafts/w7l1-choice-ipa.json in the rift-runners repo: 87 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound. "say", when it is there, is a hint for the voice.
-   Watch these. Each choice sits beside a word that differs only in its ending, so the ending must be clear:
-   - Some are wrong on purpose: an ending said as its own beat where the real word has none. jumpid is JUMP-id, playid is PLAY-id, helpid is HELP-id, dayiz is DAY-iz, stoniz is STONE-iz. Two beats (three for finishid, attackid, openid and planetiz). Never jumped, played, helped, days or stones.
-   - stoped and droped rhyme with hoped, one beat. stoping is STOH-ping. planed is one beat and planing is PLAY-ning. Never stopped, dropped, stopping, planned or planning.
-   - hopped rhymes with stopped, and hopping with stopping. Never hoped or hoping.
-   - The real words (handed, boxing, writes, exploded and the rest) are said the normal way.
-   - The kinds "made-up tap choice" are not real words. Say exactly the ipa.
-2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
-3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
-4. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 528 "en" clips" (it was 441). None of the 87 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-372 records.
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-371: Vault Gate tap choice clips (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; check:audio shows words2 with 528 clips and words/ closed.
-2. In Vault Gate, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
-3. **Sync now.** Then run S-372.
-
-CLAUDE TESTS AFTER:
-words2 gains exactly the 87 keys, nothing else moved; words/ unchanged; check:audio; s369.test.mts with CLIPS=1.
-
----
-
-## S-372: Vault Gate clips: words on the cards
-
-Status: built, tested (Studio a43feec, Dec 22, Test 164 passes: 36 of 36)
-Prewritten code: no (audio only)
-Goes with: W7-L1 stage 3 (Build A, Words). Run after S-371. Sync now.
-
-Why: Every word on a battle order, scout report or creature card can be tapped and heard. These 36 have no clip yet.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-372: record 36 new clips into words2. Audio only: change no code. Do only this task. S-371 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
-
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
-
-Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
-1. The list is docs/drafts/w7l1-card-ipa.json in the rift-runners repo: 36 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound. "say", when it is there, is a hint for the voice.
-   All 36 are real words, said the normal way. Watch these:
-   - bow is /boʊ/ and bows is /boʊz/ (the bow that shoots; rhymes with go). Never the bow that rhymes with cow.
-   - uses is /ˈjuzɪz/ (YOO-ziz, the action: "she uses it").
-   - jammed and slowed are one beat.
-2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
-3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
-4. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 564 "en" clips" (it was 528). None of the 36 new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest".
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-372: Vault Gate card word clips (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; check:audio shows words2 with 564 clips and words/ closed.
-2. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
-
-CLAUDE TESTS AFTER:
-words2 gains exactly the 36 keys; words/ unchanged; check:audio; every card word has a clip; rebuild the listening page and the learning card page (stage 4).
-
----
-
-## S-373: Chrono Tower, Vault Guardian and Tomb Swarm
-
-Status: built, tested (Test 165, Studio ffe90cd). Do not run again.
-Prewritten code: yes, [studio-code/S-373](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-373)
-Goes with: W7-L1 stage 5 (Build B, World). First in the batch. No sync.
-
-Why: The new tower and the two new creatures of World 7, the same in the game and in the Balance Lab.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-373: Chrono Tower, Vault Guardian and Tomb Swarm. Do only this task. S-369 must already be built.
-
-This is prewritten code: copy studio-code/S-373 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/balance/sim.ts, src/balance/testPlans.ts, src/balance/planned/plannedLevels.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts: use the .edits.txt file with the same name.
-Do not copy S-373.patch or s373_375.test.mts.
-Leave alone: every other file. The three sprites are already in src/assets/images; do not change them. Every older level, tower and creature must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The Chrono Tower: at most 2 on the field. It slows ground and flying creatures in its ring to half speed and does a little damage. Its two specialties are Time Lock (stops the ring for a moment, every 5 seconds) and Decay Field (much more damage). (Claude, Dec 22, S-373)
-- The Vault Guardian is made of stone: arrows and Rail shots do nothing to it, cannons and other plain blasts do little, and light, flames and zaps work best. (Mr. Scott and Claude, Dec 22, S-373)
-- When two roads start at one rift, the game draws one rift and gives no "new rift" warning for the second road. (Claude, Dec 22, S-373)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-373: Chrono Tower, Vault Guardian and Tomb Swarm (studio-code/S-373)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play any older level for one wave: it works as before.
-3. Do not sync yet. Run S-374.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-373; s373_375.test.mts after S-375; golden plans 0 moved.
-
----
-
-## S-374: Vault Gate map, waves and health
-
-Status: built, tested (Test 165, Studio ffe90cd). Do not run again.
-Prewritten code: yes, [studio-code/S-374](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-374)
-Goes with: W7-L1 stage 5 (Build B, World). Run after S-373. No sync.
-
-Why: The traced map, its tower ground, seven waves, and the health the smart plans set.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-374: Vault Gate map, waves and health. Do only this task. S-373 must already be built.
-
-This is prewritten code: copy studio-code/S-374 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-374.patch.
-Leave alone: every other file. The Vault Gate painting is already in src/assets/images; do not change it. Every older level must play as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Vault Gate map, as sketched and painted (Mr. Scott, Dec 22): one vault gate at the top; the road forks around a sunken floor and joins again. Creatures walk out of the gate and take turns going west and east. No tower stands on water, puddles included. (S-374)
-- Vault Gate health: Easy 0.20, Normal 0.30, Hard 0.36, Expert 0.32; 760 start crystals; full trap power. Easy has its own wave list. The Drone Swarm specialty opens here. (Claude, Dec 22, smart plans on the traced map, S-374)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-374: Vault Gate map, waves and health (studio-code/S-374)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open Vault Gate: one purple rift inside the gate at the top, a road that splits around the water and joins again, and "Rift Anchor 20/20" at the bottom.
-3. Start a wave: creatures take turns, some west and some east. No "new rift" warning shows.
-4. Try to place a tower on the water: it is not allowed.
-5. Do not sync yet. Run S-375.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-374; Lab on the built level: plan A Expert 8 of 8, ground-hold passes; tools/studio-tests/w7l1/w7l1_play.py.
-
----
-
-## S-375: Vault Gate scout reports
-
-Status: built, tested (Test 165, Studio ffe90cd). Do not run again.
-Prewritten code: yes, [studio-code/S-375](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-375)
-Goes with: W7-L1 stage 5 (Build B, World). Run after S-374. Sync now.
-
-Why: Six scout reports, each with a cause and effect question.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-375: Vault Gate scout reports. Do only this task. S-374 must already be built.
-
-This is prewritten code: copy studio-code/S-375 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/scoutReports.ts: use the .edits.txt file with the same name.
-Do not copy S-375.patch.
-Leave alone: every other file. Every older level's scout reports must stay as they are.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- World 7 scout reports ask about cause and effect: why something happens, what will happen, which creature does it, and what the reader must use. No kind comes twice in a row. Hide the report for a bonus works as in World 6. (Claude, Dec 22, S-375)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-375: Vault Gate scout reports (studio-code/S-375)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Vault Gate to Wave 2: a scout report opens and asks "Why can the swarm pass the giants? The swarm is ...".
-3. **Sync now.** Then run S-376.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-375; s373_375.test.mts 7 of 7; w7l1_play.py at both sizes.
-
----
-
-## S-376: Vault Gate looks
-
-Status: built, tested (Test 165, Studio ffe90cd). Do not run again. One fix follows: S-379
-Prewritten code: no
-Goes with: W7-L1 stage 5. Run after S-375 is synced. Sync now.
-
-Why: Mr. Scott asked for the Chrono ring to look cool. Claude's code draws a plain, faint clock face. The look is AI Studio's job.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-376: Vault Gate looks. Do only this task. S-375 must already be built and synced.
-
-All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-373 look".
-1. The Chrono Tower's ring (def.type === 'chrono'). Make it look like a big old clock lying on the stone floor: a thin old-gold rim, twelve hour marks, a small gear pattern near the middle that is easy to see through, and one slow hand with a soft trail of light behind it. The hand takes 12 seconds for one full turn, the same as now. The road, the creatures and the health bars must stay easy to see through the ring. Two rings can overlap: keep both faint enough to read.
-2. Slowed creatures (cr.chronoTimer above 0): a soft pale-gold tint, with two or three tiny gold specks that drift slowly down around them.
-3. Time Lock (specialty A). A stopped creature (cr.timeLocked) stands completely still in a pale gold tint, with a thin gold ring at its feet. When the ring stops time, the clock hand rests for that moment and then moves on. No ice and no blue.
-4. Decay Field (specialty B). The rim and hand turn rust orange, and small rust flecks drift off the creatures inside.
-5. The Vault Guardian. A slow, heavy walk: a small dip at each step and a little stone dust at its feet. When an arrow or a Rail shot does nothing to it ("NO HARM"), a few grey stone chips bounce off, at most once every 0.5 seconds for each giant.
-6. The Tomb Swarm. Quick, low scuttling steps, each bug a little out of step with the others.
-No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): a plain still ring with no hand, no trail and no specks, flecks, dust or chips; the tints stay. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, and draw the clock face once to an offscreen canvas and reuse it.
-Do not change any damage, range, timing, slow, freeze, target, health, number, creature, wave, sound or word. Do not move the Rift Anchor badge or the Rift label. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-376: Vault Gate looks."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Vault Gate on Easy and build a Chrono Tower: a gold clock lies on the floor with one slow hand, and creatures inside move at half speed. Nothing flashes.
-3. You like how it looks. If one thing is off, tell AI Studio directly.
-4. **Sync now.** Then tell Claude.
-
-CLAUDE TESTS AFTER:
-Diff is drawing only; s373_375.test.mts; w7l1_play.py at both sizes, normal and calm motion; frames of the ring checked for flicker; drawing time.
-
----
-
-## W6-L5 Overlord Spire: the Words batch and the World batch (stage 2, Dec 22)
-
-The World 6 boss level. Run one prompt at a time, in this order.
-
-**Words batch (done, Test 161, Dec 22)**
-1. **S-359** (the level, its words and locks). No sync.
-2. **S-360** (battle orders and the Rift Seal). No sync.
-3. **S-361** (five new word clips). **Sync now.**
-
-**World batch (done, Test 162, Dec 22)**
-1. **S-362** (Orbital Laser, Escort Gunship, the Overlord). No sync.
-2. **S-363** (map, waves and health). No sync.
-3. **S-364** (scout reports). **Sync now.**
-4. **S-365** (how the beam, the boss and the gunships look). **Sync now.**
-5. **S-366** (a full stop never drops to a line by itself). **Sync now.**
-
-**Fixes batch (done, Test 163, Dec 22)**
-1. **S-367** (the Overlord's ring stops flickering). **Sync now.**
-
-The level is closed (Dec 22). The boss victory video comes later, when Mr. Scott has clips for it.
-
----
-
-## S-367: The Overlord's shell ring stops flickering
-
-Status: built, tested (Test 163, Studio cfc7afe). Do not run again.
-Prewritten code: yes, [studio-code/S-367](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-367)
-Goes with: W6-L5 stage 7 (Build C, Fixes). Sync now.
-
-Why: With many towers firing, the blue ring around the Overlord brightens over and over, up to 4 times a second at 2x speed. Flicker can bother students, and the game's rule is no flashing.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-367: the Overlord's shell ring brightens at most once a second. Do only this task. S-366 must already be built.
-
-This is prewritten code: copy studio-code/S-367 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
-Leave alone: every other file and every other look. No damage, health, timing, target, word or sound changes.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The Overlord's shell ring brightens softly at most once a second of real time, at any battle speed, and stays steady in calm motion. (Claude, Dec 22, S-367)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-367: the Overlord's shell ring brightens at most once a second (studio-code/S-367)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. **Sync now.** Then play Overlord Spire on Normal and on Expert, and read 10 words on the mic.
-3. In the Final Wave, the blue ring around the Overlord stays calm while your towers fire.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-367; w6l5/s365_looks.py part r; w6l5_play.py part b.
-
----
-
-## S-359: Overlord Spire words and locks
-
-Status: tested (Test 161, Studio 302a0b8). Do not run again.
-Prewritten code: yes, [studio-code/S-359](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-359)
-Goes with: W6-L5 stage 3 (Build A, Words). First in the batch.
-
-Why: World 6 taught one way to split a word in each level. The boss mixes all four, with words students have already met.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-359: Overlord Spire words and locks. Do only this task.
-
-This is prewritten code: copy studio-code/S-359 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/TitleScreen.tsx, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-359.patch.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before. The Overlord Spire painting and its three sprites are already in src/assets/images; do not change them.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- World 6 Level 5 is Overlord Spire, the World 6 boss. It reviews every way to split a word. Its 64 words and 12 runes all come from W6-L1 to W6-L4, from Claude's list only. Four Rift Locks: VC/CV (with compounds and VCCCV words), open (with the flex), c + le, and long word (with V/V). (Claude, Dec 22, S-359)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-359: Overlord Spire words and locks (studio-code/S-359)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. World 6 shows Level 5, Overlord Spire, as a boss level. It looks like Storm Gantry until S-363. That is fine.
-3. Start it: the four locks say VC/CV, open, c + le and long word. Read one word: its lock fills by one.
-4. Do not sync yet.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-359; s359_360.test.mts after S-360.
-
----
-
-## S-360: Overlord Spire battle orders and Rift Seal
-
-Status: tested (Test 161, Studio 302a0b8). Do not run again.
-Prewritten code: yes, [studio-code/S-360](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-360)
-Goes with: W6-L5 stage 3. Run after S-359.
-
-Why: 48 battle orders, and the World 6 passage students read to close the rift.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-360: Overlord Spire battle orders and Rift Seal. Do only this task. S-359 must already be built.
-
-This is prewritten code: copy studio-code/S-360 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/battleOrders.ts, src/data/riftSeal.ts: use the .edits.txt file with the same name.
-Do not copy S-360.patch or s359_360.test.mts.
-Leave alone: every other file. Every older level's orders and Seals must stay as they are.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Overlord Spire cards call the Skyport Overlord "the overlord", the Escort Gunship "the escort", the Orbital Laser "the sky beam" or "the beam", the Rift Anchor "the beacon", and the level "the fortress". No card says gun, tower, mech, missile, drone or orbital. The World 6 Rift Seal is "The Fortress Went Dark". (Claude, Dec 22, S-360)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-360: Overlord Spire battle orders and Rift Seal (studio-code/S-360)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Overlord Spire to Wave 3: a Battle Order opens, and its words can be tapped and heard.
-3. Do not sync yet.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-360; s359_360.test.mts.
-
----
-
-## S-361: Five new clips for the Overlord Spire cards
-
-Status: tested (Test 161, Studio 302a0b8). Do not run again.
-Prewritten code: no (audio only)
-Goes with: W6-L5 stage 3. Run after S-360. Sync now.
-
-Why: Every card word can be tapped and heard. Five words in the orders, scout reports, Intel cards and the Seal have no clip yet. Everything else is recorded already.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-361: record 5 new word clips into words2. Audio only: change no code. Do only this task. S-360 must already be built.
-
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
-
-Voice Leda, American English, one word, normal speed, no pause in the middle. Give the voice the real word in the first column. Save each clip under that word.
-
-| Word | How it sounds | IPA | Must NOT sound like |
-| alone | uh-LOHN (LOHN rhymes with bone) | /əˈloʊn/ | along, a loan (two words) |
-| behind | bih-HYND (HYND rhymes with find) | /bɪˈhaɪnd/ | be hind (two words), beyond |
-| escort | ESS-kort, stress on the first part (the noun, "an escort") | /ˈɛskɔɹt/ | ess-KORT (stress on the second part) |
-| overlord | OH-ver-lord, stress on the first part | /ˈoʊvɚlɔɹd/ | over lord (two words), overload |
-| zigzag | ZIG-zag, stress on the first part | /ˈzɪgzæg/ | zig zag (two words) |
-
-Record with the process in docs/VOICE-RECORDING.md. The blind check must hear the word itself with the stress shown. Up to 5 tries per word; if a word still fails, leave it out, finish the rest and name it in your reply.
-In your reply, list each word with what the blind check heard and how many tries it took.
-
-Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, words peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append the 5 takes to the end of public/assets/audio/words2/sprite.mp3 and add their 5 entries to public/assets/audio/words2/manifest.json. Do not move any other clip.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
-
-Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 364 "en" clips". None of the 5 words may appear on a FAIL line.
-Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-361: recorded alone, behind, escort, overlord and zigzag in words2 (Overlord Spire cards)" with the check:audio summary and what the blind check heard for each.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; check:audio shows words2 with 364 clips and words/ closed.
-2. AI Studio's reply lists all 5 words.
-3. **Sync now.** Then go on to S-362.
-
-CLAUDE TESTS AFTER:
-words2 gains exactly the 5 words at its end, nothing else moved; words/ unchanged; check:audio; s359_360.test.mts with CLIPS=1, 9 of 9; rebuild the listening page (5 under Changed only).
-
----
-
-## S-362: Orbital Laser, Escort Gunship and the Skyport Overlord
-
-Status: tested (Test 162, Studio 68072c6). Do not run again.
-Prewritten code: yes, [studio-code/S-362](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-362)
-Goes with: W6-L5 stage 5 (Build B, World). Run after S-361 is synced.
-
-Why: World 6's last tower, a heavy flier and the World 6 boss.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-362: Orbital Laser, Escort Gunship and the Skyport Overlord. Do only this task. S-360 must already be built.
-
-This is prewritten code: copy studio-code/S-362 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/balance/planned/plannedLevels.ts, src/balance/sim.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
-Do not copy S-362.patch or s362_364.test.mts.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before. The pictures are already in src/assets/images; do not change them.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The Orbital Laser reaches the whole map (reach 30), ground and air, laser damage (it passes a shell; a metal coat cuts it). It holds one target and burns harder with each hit, and it starts on "strong". Sweeping Orbit and Focused Orbit both open with the tower. (Claude, W6-L5 brief, S-362)
-- The Skyport Overlord has 3,600 health, a metal coat and a shell, and nothing can hold it in place. Escort Call: at two thirds and at one third of its health it sends out 2 Escort Gunships; no shell pulse. The same rule runs in the Balance Lab. (Mr. Scott, Dec 21, S-362)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-362: Orbital Laser, Escort Gunship and the Skyport Overlord (studio-code/S-362)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Overlord Spire still looks like Storm Gantry until S-363. That is fine.
-3. Do not sync yet.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-362; s362_364.test.mts after S-364; golden plans 0 moved.
-
----
-
-## S-363: Overlord Spire map, waves and health
-
-Status: tested (Test 162, Studio 68072c6). Do not run again.
-Prewritten code: yes, [studio-code/S-363](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-363)
-Goes with: W6-L5 stage 5. Run after S-362.
-
-Why: The traced map, its tower ground, seven waves, and the health the smart plans set.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-363: Overlord Spire map, waves and health. Do only this task. S-362 must already be built.
-
-This is prewritten code: copy studio-code/S-363 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts, src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-363.patch.
-Leave alone: every other file. The Overlord Spire painting is already in src/assets/images; do not change it. Every older level must play as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Overlord Spire (W6-L5) map, as sketched and painted (Mr. Scott, Dec 21 and 22): one road from the gate down four terraces to the signal lamp (the Rift Anchor). The open sky, the fortress and the lamp take no tower. No bridges.
-- The Overlord comes near the end of the Final Wave, fifth of six groups, with Jet Troopers right behind it. (Mr. Scott, Dec 21, S-363)
-- Overlord Spire health: Easy 0.20, Normal 0.42, Hard 0.38, Expert 0.38; 820 start crystals; full trap power. Easy has its own wave list at 0.6 of every count. The Rift Anchor badge sits below the lamp and the Rift label sits to the right of the gate. (Claude, Dec 22, smart plans on the traced map, S-363)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-363: Overlord Spire map, waves and health (studio-code/S-363)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open Overlord Spire: you see the fortress gate at the top, one road back and forth down four terraces, and the lamp at the bottom with "Rift Anchor 20/20" below it.
-3. Try to place a tower on the clouds: it says "No tower can stand in open sky".
-4. Do not sync yet.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-363; Lab BUILT=1 plan A Expert 8 of 8; w6l5_play.py.
-
----
-
-## S-364: Overlord Spire scout reports
-
-Status: tested (Test 162, Studio 68072c6). Do not run again.
-Prewritten code: yes, [studio-code/S-364](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-364)
-Goes with: W6-L5 stage 5. Run after S-363. Sync now.
-
-Why: Six scout reports a battle, each with its own question. Wave 7 has two texts, with and without the Overlord.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-364: Overlord Spire scout reports. Do only this task. S-363 must already be built.
-
-This is prewritten code: copy studio-code/S-364 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/scoutReports.ts: use the .edits.txt file with the same name.
-Do not copy S-364.patch.
-Leave alone: every other file. Every older level's scout reports must stay as they are.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Overlord Spire scout reports use the World 6 question kinds. Wave 7 has two texts (with the overlord when the locks are full, without it when they are not) that share one question and one answer. (Claude, Dec 22, S-364)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-364: Overlord Spire scout reports (studio-code/S-364)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Overlord Spire to Wave 2: a scout report opens and asks "What will the escort follow?".
-3. **Sync now.** Then run S-365.
-
-CLAUDE TESTS AFTER:
-Studio equals studio-code/S-364; s362_364.test.mts 6 of 6; w6l5_play.py at both sizes.
-
----
-
-## S-365: Overlord Spire looks
-
-Status: tested (Test 162, Studio 68072c6; S-367 fixes the shell ring). Do not run again.
-Prewritten code: no
-Goes with: W6-L5 stage 5. Run after S-364 is synced. Sync now.
-
-Why: Claude's code draws a plain beam and stands the boss on its picture. The look is AI Studio's job.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-365: Overlord Spire looks. Do only this task. S-364 must already be built and synced.
-
-All drawing is in src/game/CanvasBattleEngine.ts.
-1. The sky beam (drawSkyBeams). It comes straight down from the top of the screen onto the creature it holds, and it follows that creature. Make it look like one strong blue and white beam with a soft glow and a small ring of light where it lands. It must keep getting wider as def.beamStacks goes up, and stay thin enough to see the creature under it. The jumps of Sweeping Orbit (hop 1 and 2) stay thinner than the first beam. The beam is steady: it never blinks, and it never fades in and out over and over.
-2. The Orbital Laser. While its beam is on, the dish glows softly in the same blue. It must be easy to tell which tower owns the beam: draw a thin, faint blue line from the dish straight up to the top of the screen.
-3. The Skyport Overlord (sprite_skyport_overlord_1797947532384.jpg). It walks slowly and heavily, and its cape sways a little. Draw a thin blue shell ring around its body, like the other shelled creatures, so a student can see it has a shell. When a hit is cut by the shell, the ring brightens softly for about 0.3 seconds. Do not start a new brightening until the last one has ended.
-4. Escort Call. When the Overlord sends out its two Escort Gunships, they fly out from behind its back, one to each side, and reach their places in about 0.6 seconds. This is drawing only: use a drawing offset that shrinks to zero, and change no creature's place, path or speed. Keep the words "ESCORT CALL!" above the boss.
-5. The Escort Gunship (sprite_escort_gunship_1797947531530.jpg). It hovers with a gentle bob, and its two turbines spin.
-6. When the Overlord falls, it drops to one knee and breaks apart over about 1 second with a soft blue glow. No white screen and no flash.
-No flashing: nothing may blink or flash the screen. Follow the calm motion setting (this.isCalmMotion()): one beam width, no cape sway, no bob, no turbine spin, and the gunships appear in their places. Keep it light enough for a school Chromebook: no new blur filters, and no new shadowBlur on anything drawn every frame.
-Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not move the Rift Anchor badge, the Rift label or the boss's name bar. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-365: Overlord Spire looks."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Overlord Spire on Easy and build an Orbital Laser: a steady beam comes down from the sky onto a creature and slowly gets wider. Nothing flashes.
-3. Fill the four locks and reach the Final Wave: the Overlord has a thin blue ring. As its health drops, "ESCORT CALL!" shows and two gunships fly out, twice.
-4. **Sync now.** Then run S-366.
-
-CLAUDE TESTS AFTER:
-Diff is drawing only; s362_364.test.mts; w6l5_play.py at both sizes, normal and calm motion.
-
----
-
-## S-366: A full stop never drops to a line by itself
-
-Status: tested (Test 162, Studio 68072c6). Do not run again.
-Prewritten code: no (small display change)
-Goes with: found while testing Overlord Spire; it helps every level. Run last. Sync now.
-
-Why: A lone full stop at the start of a line is confusing for a student who is learning to track text. Claude tested this way of fixing it on a sample page: 10 lone marks at 107 widths before, none after.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-366: a full stop or comma never drops to a line by itself. Do only this task.
-
-The problem: on the reading cards each word is a button and the mark after it is a separate piece of text. When a line is full, the browser can put the full stop alone on the next line. It shows now in the Overlord Spire Rift Seal: "Then the overlord came out of the gate, huge and slow" and then "." on its own line, at the 1093 x 614 window size.
-
-Files to change: src/components/RiftSealScreen.tsx, src/components/BattleOrderCard.tsx, src/components/ScoutReportCard.tsx, docs/SESSION-LOG.md.
-In each place where these files draw the tokens of a sentence (toks.map, checkSentenceTokens.map, tokens.map and the same pattern elsewhere in the three files):
-- When the token after a word starts with punctuation, split that token into the marks before its first space and the rest.
-- Wrap the word and those marks together in one <span> with the class "whitespace-nowrap". Draw the rest, with its space, right after the span.
-- Do the same for a blank ("_____") and for a filled-in word, so their full stop stays with them too.
-- When the marks come before a word (an opening quote mark), leave them as they are.
-Change only how the pieces are grouped on the screen. Keep every word its own button, and keep every key, click handler, data-testid, color, size, highlight and missed-word mark.
-
-Leave alone: every other file, all passage text, sealTokens and the other token functions, speech checking, scoring, Spanish supports, save data.
-
-Must keep working: tapping any word to hear it; the reading highlight; the missed-word underline after reading aloud; the missing-word checks; the hide-the-report bonus.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-366: punctuation stays with its word on the Seal, order and scout cards."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open any Battle Order or scout report: tap a word and hear it, as before.
-3. **Sync now.** Then tell Claude.
-
-CLAUDE TESTS AFTER:
-No mark sits alone at the start of a line on any World 6 card or the W6-L5 Seal, at both window sizes; taps, highlights and tap checks as before; w6l5_play.py, w6l4_play.py.
 
 ---
 

@@ -1,0 +1,239 @@
+EDITS FOR src/data/level1.ts  (9 edits)
+Written and tested by Claude on Studio commit Studio ea4c66b with the Gilded Crypt code prompts before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 9 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 9 (near line 102; inside: export interface DefenderLevelStats {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  maxHits?: number;
+  foam?: number;
+  burnDps?: number;
+  // S-205: Net Boat. Grounding Nets pull a flier to the ground for groundsAir seconds, at most once every groundEvery seconds per flier.
+  groundsAir?: number;
+  groundEvery?: number;
+----- REPLACE it with this exact text -----
+  maxHits?: number;
+  foam?: number;
+  burnDps?: number;
+  // S-400: Gamma Ray. A creature it hits glows: it loses glowDps health a second for glowSec seconds, wherever it walks.
+  glowDps?: number;
+  glowSec?: number;
+  // S-205: Net Boat. Grounding Nets pull a flier to the ground for groundsAir seconds, at most once every groundEvery seconds per flier.
+  groundsAir?: number;
+  groundEvery?: number;
+----- END EDIT -----
+
+===== EDIT 2 of 9 (near line 145; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'missile'
+  | 'orbital'
+  | 'chrono'
+  | 'arclance';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'missile'
+  | 'orbital'
+  | 'chrono'
+  | 'arclance'
+  | 'gammaray';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 3 of 9 (near line 235; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'vaultguardian'
+  | 'tombswarm'
+  | 'runegolem'
+  | 'glyphwisp';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'vaultguardian'
+  | 'tombswarm'
+  | 'runegolem'
+  | 'glyphwisp'
+  | 'gildedbeetle'
+  | 'crystalspider';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 4 of 9 (near line 390; inside: export interface LevelConfig {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // Per-level creature count scale for one difficulty. 1.0 = no change. Bosses are never scaled.
+  countScale?: Partial<Record<DifficultyId, number>>;
+  // S-284: road trap power on this level. Multiplies the damage over time of a road trap (Spike Pit, Poison Fog, Shock
+  // Trap) on this level only. The game and the Balance Lab both read it through trapPowerFor. Missing = 1 (no change).
+  // Claude sets it from the ground-hold check (docs/LEVEL-WORKFLOW.md). Do not change without Claude.
+  trapPower?: Partial<Record<DefenderType, number>>;
+  // Optional wave list for one difficulty. Uses only creature types already in waves. Missing = use waves.
+----- REPLACE it with this exact text -----
+  // Per-level creature count scale for one difficulty. 1.0 = no change. Bosses are never scaled.
+  countScale?: Partial<Record<DifficultyId, number>>;
+  // S-284: road trap power on this level. Multiplies the damage over time of a road trap (Spike Pit, Poison Fog, Shock
+  // Trap) on this level only. S-400: a 'chrono' row does the same to the Chrono Tower's harm; its slow never changes. The game and the Balance Lab both read it through trapPowerFor. Missing = 1 (no change).
+  // Claude sets it from the ground-hold check (docs/LEVEL-WORKFLOW.md). Do not change without Claude.
+  trapPower?: Partial<Record<DefenderType, number>>;
+  // Optional wave list for one difficulty. Uses only creature types already in waves. Missing = use waves.
+----- END EDIT -----
+
+===== EDIT 5 of 9 (near line 2546; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-400: Gamma Ray (World 7 Level 3), in the place of the planned Nanite Hive (Mr. Scott, Dec 12 and 23). One straight
+  // ray at one creature, ground or air. The hit and the glow both pass armor in full; the ray strips no armor. The glow
+  // hurts the creature for glowSec seconds wherever it walks. A second ray does not stack: the strongest glow and the
+  // longest time count. The ray aims first at a creature that is not glowing. Gamma Burst is locked on Gilded Crypt
+  // (lockedSpecs) and opens in World 8. The Balance Lab fights it as behavior 'acid' with a glow. Do not change without Claude.
+  gammaray: {
+    id: 'gammaray',
+    name: 'Gamma Ray',
+    shortName: 'Gamma',
+    desc: 'It shoots a ray that no coat can stop. A beast it hits keeps glowing, and the glow keeps hurting the beast while it runs on. A second ray will not make the glow stronger. It can hit a jet, too.',
+    kind: 'tower',
+    cost: 180,
+    up: [120, 180],
+    behavior: 'acid',
+    damageType: 'acid',
+    levels: [
+      { dmg: 16, range: 8.0, rate: 1.0, glowDps: 14, glowSec: 5, hitsAir: true },
+      { dmg: 23, range: 8.0, rate: 1.0, glowDps: 20, glowSec: 5, hitsAir: true },
+      { dmg: 32, range: 8.0, rate: 1.0, glowDps: 28, glowSec: 5, hitsAir: true },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Gamma Burst',
+        desc: 'The ray bursts. Each beast near the hit starts glowing, too.',
+        cost: 250,
+        stats: { dmg: 32, range: 8.5, rate: 1.0, splash: 2.5, glowDps: 28, glowSec: 5, hitsAir: true },
+      },
+      b: {
+        id: 'b',
+        name: 'Core Ray',
+        desc: 'A much stronger ray. The glow lasts longer.',
+        cost: 250,
+        stats: { dmg: 52, range: 8.5, rate: 1.0, glowDps: 42, glowSec: 6, hitsAir: true },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 6 of 9 (near line 2586; inside: export function railCannotHurt(c: { railProof?: boolean } | undefined): boolean ) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// sprint at once and starts the rest. Damage over time (Shock Trap field, Poison Fog, Spike Pit, burn, Frost Totem) never
+// starts a sprint. The game engine and the Balance Lab both follow this. Do not change without Claude.
+export const CHARGE_RULES = { sprintSeconds: 2, speedMult: 2, restSeconds: 3 };
+
+// S-386 (Claude, W7-L2 brief; Mr. Scott, Dec 22: only a zap breaks it): the rune shell of a creature with runeShield (the
+// Rune Golem). While the shell is up, every hit that is not a zap does passShare of its harm, light and blasts too. A zap
+----- REPLACE it with this exact text -----
+// sprint at once and starts the rest. Damage over time (Shock Trap field, Poison Fog, Spike Pit, burn, Frost Totem) never
+// starts a sprint. The game engine and the Balance Lab both follow this. Do not change without Claude.
+export const CHARGE_RULES = { sprintSeconds: 2, speedMult: 2, restSeconds: 3 };
+
+// S-400 (Claude, W7-L3 brief): the Gamma Ray aims first at a creature whose glow has this many seconds or less left. The game
+// engine and the Balance Lab both read this. Do not change without Claude.
+export const GLOW_RULES = { aimAgainSeconds: 0.5 } as const;
+
+// S-386 (Claude, W7-L2 brief; Mr. Scott, Dec 22: only a zap breaks it): the rune shell of a creature with runeShield (the
+// Rune Golem). While the shell is up, every hit that is not a zap does passShare of its harm, light and blasts too. A zap
+----- END EDIT -----
+
+===== EDIT 7 of 9 (near line 2707; inside: export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  plasma: 'World 6',
+  drone: 'World 7',
+  arclance: 'World 8', // S-386
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- REPLACE it with this exact text -----
+  plasma: 'World 6',
+  drone: 'World 7',
+  arclance: 'World 8', // S-386
+  gammaray: 'World 8', // S-400
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- END EDIT -----
+
+===== EDIT 8 of 9 (near line 2746; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'orbital',
+  'chrono',
+  'arclance',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'orbital',
+  'chrono',
+  'arclance',
+  'gammaray',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 9 of 9 (near line 3525; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    size: 1.0,
+    camo: true,
+    camoEasyVisible: true,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    size: 1.0,
+    camo: true,
+    camoEasyVisible: true,
+  },
+  // S-400: World 7 Level 3 creatures, the planned numbers (Power Plan, locked Dec 9). The Gilded Beetle's coat of gold is
+  // plain armor, the most the game allows. The Crystal Spider is glass: light does nothing to it, and it splits into three
+  // Tomb Swarm. Do not change without Claude.
+  gildedbeetle: {
+    id: 'gildedbeetle',
+    name: 'Gilded Beetle',
+    hp: 560,
+    speed: 0.9,
+    anchor: 4,
+    shards: 12,
+    hit: 18,
+    size: 1.2,
+    armor: 0.65,
+  },
+  crystalspider: {
+    id: 'crystalspider',
+    name: 'Crystal Spider',
+    hp: 260,
+    speed: 1.6,
+    anchor: 2,
+    shards: 6,
+    hit: 18,
+    size: 1.2,
+    laserResist: 1.0,
+    splitsInto: { type: 'tombswarm', count: 3 },
+  },
+};
+
+----- END EDIT -----

@@ -18,3 +18,7 @@ Used for `docs/BRIEF-W7-L3.md`. Runs on a scratch copy of the Studio (e17936f), 
 - Plans in `smart/`: **`A_traced.json`** (one Gamma Ray), **`C_traced.json`** (none), `D_traced.json` (no Plasma), `E_traced.json` (no Arc Lance), `B_traced.json` (careless, on legal ground).
 - `results/traced/`: `c/` (robot, one file a seed; `hard030_*` is the final Hard, `r3/none_*` Hard 0.32), `r3/` (rule 3 at 0.32), `r3_h030/` (the closest three at 0.30), `gh/` (27 walls, `gh_traced.txt`), `tp/` (Test Plans), `plans.txt`, `plans40.txt`, `tries/` (README there).
 - New tools: `r3seed.sh` (rule 3, one seed a run, shares four cores evenly), `tp_plan.mts` (where a fixed Test Plan stands and what leaks; much quicker than `tp_one.mts`, which takes about three minutes for each difficulty). `planopt.mts` now refuses a locked specialty: the Lab plays it as the other one.
+
+## Stage 2 (Dec 23): the built level
+
+`BUILT=1` runs every tool on the level as the game file has it (no `patch_rad.py`, no `patch_chrono.py`). `ROOT` is a Studio copy with S-395 to S-402. Output: `results/built/`.

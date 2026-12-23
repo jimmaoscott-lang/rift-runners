@@ -8,6 +8,12 @@
 import * as fs from 'fs';
 export async function apply(root: string, wavesFile?: string) {
   const L: any = await import(`${root}/src/data/level1.ts`);
+  // BUILT=1 (stage 2, Dec 23): the level as the game file has it. Only EXCLUDE still works (rule 3).
+  if (process.env.BUILT) {
+    const lv = L.LEVELS['w7-l3'], ex = (process.env.EXCLUDE || '').split(',').filter(Boolean);
+    if (ex.length) lv.defenders = lv.defenders.filter((d: string) => !ex.includes(d));
+    return L;
+  }
   const PD: any = await import(`${root}/src/balance/planned/plannedDefs.ts`);
   const PC: any = await import(`${root}/src/balance/planned/plannedCreatures.ts`);
   const PL: any = await import(`${root}/src/balance/planned/plannedLevels.ts`);

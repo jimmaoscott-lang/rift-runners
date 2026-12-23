@@ -1,0 +1,85 @@
+EDITS FOR src/data/prefixWords.ts  (1 edit)
+Written and tested by Claude on Studio commit Studio ea4c66b with the Gilded Crypt code prompts before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 105; inside: export function isPrefixPattern(pattern?: string): boolean {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  return PREFIX_PATTERNS.includes(p) || p === PREFIX_CARD;
+}
+
+/** The sound key a tile of a prefix word plays: syl:un, then base:lock or the beat's own key. */
+export function prefixTileKey(info: PrefixWord, idx: number): string {
+  return info.parts?.[idx] || (idx === 0 ? `syl:${info.prefix}` : `base:${info.base}`);
+----- REPLACE it with this exact text -----
+  return PREFIX_PATTERNS.includes(p) || p === PREFIX_CARD;
+}
+
+/** S-404: each real base word's own reading pattern (and vowel sound), as an earlier level has it. The mic checks the base by it. */
+export const PREFIX_BASE_RULES: Record<string, { pattern: string; vowelSound?: string }> = {
+  lock: { pattern: 'ck' },
+  fair: { pattern: 'air', vowelSound: 'air' },
+  safe: { pattern: 'a_e' },
+  clear: { pattern: 'ear', vowelSound: 'ear' },
+  seen: { pattern: 'ee', vowelSound: 'e_e' },
+  pack: { pattern: 'ck' },
+  fold: { pattern: 'long_closed', vowelSound: 'o_e' },
+  happy: { pattern: 'y_e' },
+  common: { pattern: 'vccv' },
+  expected: { pattern: 'multi3' },
+  finished: { pattern: 'ed' },
+  protected: { pattern: 'ed' },
+  limited: { pattern: 'multi3' },
+  stable: { pattern: 'cle' },
+  broken: { pattern: 'open' },
+  even: { pattern: 'open' },
+  start: { pattern: 'ar', vowelSound: 'ar' },
+  fill: { pattern: 'floss', vowelSound: 'll' },
+  write: { pattern: 'kn_wr', vowelSound: 'i_e' },
+  play: { pattern: 'ay', vowelSound: 'a_e' },
+  use: { pattern: 'u_e' },
+  pay: { pattern: 'ay', vowelSound: 'a_e' },
+  turn: { pattern: 'ur', vowelSound: 'er' },
+  join: { pattern: 'oi', vowelSound: 'oi' },
+  place: { pattern: 'soft_c', vowelSound: 's' },
+  charge: { pattern: 'ar', vowelSound: 'ar' },
+  connect: { pattern: 'vccv' },
+  consider: { pattern: 'multi3' },
+  construct: { pattern: 'vcccv' },
+  invent: { pattern: 'vccv' },
+  appear: { pattern: 'open' },
+  store: { pattern: 'ore', vowelSound: 'or' },
+  set: { pattern: 'e' },
+  paid: { pattern: 'ai', vowelSound: 'a_e' },
+  teen: { pattern: 'ee', vowelSound: 'e_e' },
+  cook: { pattern: 'oo', vowelSound: 'oo_book' },
+  date: { pattern: 'a_e' },
+  dawn: { pattern: 'aw', vowelSound: 'aw' },
+  sale: { pattern: 'a_e' },
+  war: { pattern: 'w_rule', vowelSound: 'or' },
+  season: { pattern: 'open' },
+  fix: { pattern: 'i' },
+  vent: { pattern: 'nt' },
+  pare: { pattern: 'are', vowelSound: 'air' },
+  judge: { pattern: 'soft_g', vowelSound: 'j' },
+  historic: { pattern: 'multi3' },
+  payment: { pattern: 'ness_ment' },
+  like: { pattern: 'i_e' },
+  agree: { pattern: 'open' },
+  trust: { pattern: 'st' },
+  arm: { pattern: 'ar', vowelSound: 'ar' },
+  order: { pattern: 'vccv' },
+  respect: { pattern: 'open' },
+  take: { pattern: 'a_e' },
+  spell: { pattern: 'floss', vowelSound: 'll' },
+  lead: { pattern: 'ea', vowelSound: 'e_e' },
+  treat: { pattern: 'ea', vowelSound: 'e_e' },
+  inform: { pattern: 'vccv' },
+  understand: { pattern: 'multi3' },
+};
+
+/** The sound key a tile of a prefix word plays: syl:un, then base:lock or the beat's own key. */
+export function prefixTileKey(info: PrefixWord, idx: number): string {
+  return info.parts?.[idx] || (idx === 0 ? `syl:${info.prefix}` : `base:${info.base}`);
+----- END EDIT -----

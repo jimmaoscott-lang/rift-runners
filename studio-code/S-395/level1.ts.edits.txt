@@ -1,0 +1,63 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit Studio ea4c66b. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1199; inside: export const PATTERN_RULES: Record<string, PatternRule> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    word: 'hoping',
+    ruleAudioId: 'rule.drop_e.v1',
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+  },
+  // S-381 (Claude, Dec 23): Rune Hall. Endings that build longer words, and three spelling cards (cards only, no lock).
+  er_est: {
+----- REPLACE it with this exact text -----
+    word: 'hoping',
+    ruleAudioId: 'rule.drop_e.v1',
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+  },
+  // S-395 (Claude, Dec 23): Gilded Crypt. Prefixes, and one card that says what a prefix is (card only, no lock).
+  prefix: {
+    label: 'What a prefix is',
+    shortLabel: 'prefix',
+    show: 'pre | fix',
+    word: 'prefix',
+    ruleAudioId: 'rule.prefix.v1',
+    ruleLine: 'A prefix is a word part that goes first. Read the prefix, read the base, then put them together.',
+  },
+  un: {
+    label: 'un- prefix',
+    shortLabel: 'un-',
+    show: 'un | lock',
+    word: 'unlock',
+    ruleAudioId: 'rule.un.v1',
+    ruleLine: 'The prefix un- means not, or the other way: fair, unfair. Lock, unlock.',
+  },
+  re: {
+    label: 're- prefix',
+    shortLabel: 're-',
+    show: 're | start',
+    word: 'restart',
+    ruleAudioId: 'rule.re.v1',
+    ruleLine: 'The prefix re- means again or back: start, restart. Turn, return.',
+  },
+  pre: {
+    label: 'pre- prefix',
+    shortLabel: 'pre-',
+    show: 'pre | paid',
+    word: 'prepaid',
+    ruleAudioId: 'rule.pre.v1',
+    ruleLine: 'The prefix pre- means before: paid, prepaid. In some words the base is not a word you know: prevent.',
+  },
+  dis_mis: {
+    label: 'dis- and mis- prefixes',
+    shortLabel: 'dis-, mis-',
+    show: 'dis | agree',
+    word: 'disagree',
+    ruleAudioId: 'rule.dis_mis.v1',
+    ruleLine: 'The prefix dis- means not or apart: agree, disagree. The prefix mis- means wrong: spell, misspell.',
+  },
+  // S-381 (Claude, Dec 23): Rune Hall. Endings that build longer words, and three spelling cards (cards only, no lock).
+  er_est: {
+----- END EDIT -----

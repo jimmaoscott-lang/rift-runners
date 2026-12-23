@@ -1,0 +1,48 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit Studio ea4c66b. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 429; inside: export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    labelEs: 'Quitar la e muda',
+    tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+  },
+  // S-381 (Claude, Dec 23): Rune Hall. New lines for the Spanish teacher review.
+  er_est: {
+----- REPLACE it with this exact text -----
+    labelEs: 'Quitar la e muda',
+    tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+  },
+  // S-395 (Claude, Dec 23): Gilded Crypt. New lines for the Spanish teacher review.
+  prefix: {
+    labelEs: 'Qué es un prefijo',
+    tipEs: 'Un prefijo es una parte de la palabra que va primero. Lee el prefijo, lee la palabra base y luego júntalos.',
+    bridgeEs: 'El español también tiene prefijos: hacer, rehacer; aparecer, desaparecer.',
+  },
+  un: {
+    labelEs: 'Prefijo un-',
+    tipEs: 'El prefijo un- quiere decir "no" o "lo contrario": "fair" (justo), "unfair" (injusto); "lock", "unlock".',
+    bridgeEs: 'Es como in- o des- en español: infeliz, desbloquear.',
+  },
+  re: {
+    labelEs: 'Prefijo re-',
+    tipEs: 'El prefijo re- quiere decir "otra vez" o "de vuelta": "start", "restart"; "turn", "return". Suena "ri".',
+    bridgeEs: 'Es igual en español: rehacer, reconstruir.',
+  },
+  pre: {
+    labelEs: 'Prefijo pre-',
+    tipEs: 'El prefijo pre- quiere decir "antes": "paid" (pagado), "prepaid" (pagado antes). Suena "pri". A veces la base no es una palabra que conoces: "prevent".',
+    bridgeEs: 'Es igual en español: prevenir, prehistórico.',
+  },
+  dis_mis: {
+    labelEs: 'Prefijos dis- y mis-',
+    tipEs: 'El prefijo dis- quiere decir "no" o "separar": "agree", "disagree". El prefijo mis- quiere decir "mal": "spell", "misspell".',
+    bridgeEs: 'La dis- es como des-: desaparecer. La mis- es como mal-: malentender.',
+  },
+  // S-381 (Claude, Dec 23): Rune Hall. New lines for the Spanish teacher review.
+  er_est: {
+----- END EDIT -----

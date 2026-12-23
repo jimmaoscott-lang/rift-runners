@@ -233,7 +233,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w7_l3_gilded_crypt_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W7-L3-B. Gamma Ray (tower sprite)
+### [x] W7-L3-B. Gamma Ray (tower sprite)
 
 - **Where used:** the new tower (code id `gammaray`, cost 180). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws its ray and the glow it leaves on a creature.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a short, wide bronze dish like a lamp reflector on a swivel mount, pointing up and to the right, with a thick glass rod in its center that glows soft yellow-green. Bronze, glass and yellow-green.
@@ -246,7 +246,7 @@ Save as src/assets/images/map_w7_l3_gilded_crypt_<number>.jpg, 1400 x 782 JPG, u
 Make a game sprite of a Gamma Ray defender for a teen fantasy tower defense game, in the same style as the Arc Lance sprite (the file in src/assets/images/ whose name starts with sprite_arc_lance). A wooden barrel base with iron bands and one small purple gem. On top, a swivel mount that holds a short, wide bronze dish like an old lamp reflector, pointing up and to the right. In the center of the dish, a thick glass rod that glows soft yellow-green. Bronze, glass and yellow-green. No long lance, no spark, no coil, no rainbow, no warning signs, no symbols, no letters. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_gamma_ray_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W7-L3-C. Gilded Beetle (creature sprite)
+### [x] W7-L3-C. Gilded Beetle (creature sprite)
 
 - **Where used:** the new heavy ground creature (code id `gildedbeetle`, health 560, slow, drawn 1.2 times a normal creature). Called "the gold beetle" on the cards.
 - **Must show:** a big scarab beetle with a thick, domed shell of dull worn gold, dented and scratched, with dark seams between the plates. Six short dark legs, two short horns. Purple rift glow in the two small eyes and in one crack of the shell. Walking, facing right, seen from the side and a little above.
@@ -259,7 +259,7 @@ Make a game sprite of a Gamma Ray defender for a teen fantasy tower defense game
 Make a game sprite of a Gilded Beetle creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. One big scarab beetle with a thick, domed shell of dull, worn gold, dented and scratched, with dark seams between the shell plates. Six short dark legs and two short horns. Purple glow in its two small eyes and in one crack of the shell. Walking, seen from the side and a little above, facing right. Heavy and menacing, not cute: no smile, no cartoon eyes, not shiny like a toy. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_gilded_beetle_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W7-L3-D. Crystal Spider (creature sprite)
+### [x] W7-L3-D. Crystal Spider (creature sprite)
 
 - **Where used:** the new fast ground creature (code id `crystalspider`, health 260). Called "the glass spider" on the cards. When it is beaten, three Tomb Swarm creatures appear in its place (their sprite is already banked).
 - **Must show:** a spider whose body and eight legs are made of clear, pale blue-white crystal with sharp flat faces, like cut glass. A small dark core inside the body with a purple rift glow. Walking, facing right, seen from the side and a little above. Thin legs, but a bold body shape.

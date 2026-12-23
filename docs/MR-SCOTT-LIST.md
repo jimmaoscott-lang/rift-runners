@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 23, 2026 (Studio 88eb4c1).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 23, 2026 (Studio ea4c66b).
 
 **Where the game is:** 33 of 41 levels are built. Rune Hall (World 7 Level 2) is closed. 8 levels are left: three in World 7, five in World 8.
 
@@ -8,8 +8,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 - [x] 1. Done Dec 23 (yes to all). Answer the four questions at the end of the [Gilded Crypt brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md) (section 13): the three doors, the Gamma Ray's name, the spider, the gold statues. The map sketch is [here](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L3-map-sketch.png).
 - [x] 1a. Done Dec 23. Paint the map and sync. It follows the sketch, so nothing needs repainting. The green dots on [this picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L3-map-traced.jpg) are where towers can stand.
-- [ ] 1b. **Next for you, when you have spare time:** the three sprites W7-L3-B, C and D in the [World 7 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md) (Gamma Ray, Gilded Beetle, Crystal Spider). Copy each request into AI Studio, then sync once.
-- [ ] 1c. Wait for Claude's Words batch (stage 2). Nothing to run until then.
+- [x] 1b. Done Dec 23. The three sprites are in. They all look good.
+- [ ] 1c. **Next for you: the Words batch.** In AI Studio say "Run S-395", then S-396, S-397 and S-398, one at a time. The prompts are at the top of [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Sync after S-397 and again after S-398. Then tell Claude.
+- [ ] 1d. The World batch: S-400, S-401, S-402, S-403. Sync after S-402 and after S-403. You can run it before or after the clips, as long as S-396 is in.
+- [ ] 1e. Do not run S-404 yet. Claude tests it with robot voices about January 1 and tells you when it is ready.
 
 ## On or after January 1 (the speech checker's free hours come back)
 
@@ -31,7 +33,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Claude's jobs (nothing for you to do)
 
-- Gilded Crypt stage 2: write and test the code and the prompts.
+- Gilded Crypt: check the Words batch and rebuild the listening page, then the robot voice test for S-404 about January 1.
 - Mic rules still to fix: World 5 r vowels, sh for ch, World 1 short vowels after j.
 - Small wording fixes in older scout reports, and one Vault Gate report that is wrong on Easy.
 

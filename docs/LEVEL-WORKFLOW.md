@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 23, 2026 (W7-L2 closed; W7-L3 brief written, map painting is next).
+Updated December 23, 2026 (W7-L3 stage 2 done; the Words batch is next).
 
 | Level | Where it is |
 |---|---|
@@ -108,7 +108,7 @@ Updated December 23, 2026 (W7-L2 closed; W7-L3 brief written, map painting is ne
 | W6-L5 Overlord Spire (boss) | **Closed Dec 22** (Mr. Scott played Normal and Expert; Test 163, Studio cfc7afe). Health 0.20 / 0.42 / 0.38 / 0.38; Overlord 3,600. Golden set saved (tools/studio-tests/golden_cfc7afe_w6l5.json); older sets 0 moved. World 6 complete. Five clips wait for his listening check; the victory video waits for his clips |
 | W7-L1 Vault Gate | **Closed Dec 22** (Mr. Scott played Hard and Expert, first-try wins; Test 166, Studio 23d825a). Health 0.20 / 0.30 / 0.36 / 0.384 with 10% more creatures on Expert (S-380, his dials); Chrono Tower at most 2. Golden set saved (tools/studio-tests/golden_s380_w7l1.json); older sets 0 moved. Every clip checked. Next level: W7-L2 |
 | W7-L2 Rune Hall | **Closed Dec 23** (Mr. Scott closed it after playing, "seems good so far"; Test 173, Studio e17936f). Health 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert. Every word passed his listening. Golden set saved (tools/studio-tests/golden_e17936f_w7l2.json); Vault Gate and Overlord Spire sets 0 moved. Open, not holding it: the seven new cards, and 10 words on the mic after Jan 1. Next level: W7-L3 |
-| W7-L3 Gilded Crypt | **Stage 1b done Dec 23** ([brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md)). Map traced on Studio 88eb4c1, no redo. Health 0.14 / 0.28 / 0.30 / 0.38 with 10% more creatures on Expert; Chrono Tower harm 0.4 on this level. Next: stage 2, the prewrite. The three sprites wait for Mr. Scott |
+| W7-L3 Gilded Crypt | **Stage 2 done Dec 23** (prompts S-395 to S-404 at the top of [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); S-404 waits for the robot voice test). Health 0.14 / 0.28 / 0.30 / 0.38 with 10% more creatures on Expert; Chrono Tower harm 0.4 on this level. Next: stage 3, the Words batch (Mr. Scott) |
 
 ## Proposed order from here
 

@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W7-L3 Gilded Crypt on the built level (December 23, 2026; stage 2, scratch copy with S-395 to S-402)
+
+Health unchanged: 0.14 / 0.28 / 0.30 / 0.38 with 10% more creatures on Expert. Plan A 8 of 8 on Easy, Normal and Hard, Expert 38 of 40 fresh rolls; plans C 35, D 40, E 35. Careless plan wins Easy, loses Normal (2 of 8) and Hard. Robot winning plans 84 / 64 / 46 / 3. Ground-hold: 27 walls, all lose. Rule 3 on Hard, two seeds, control 45.5: worst Sonic 38.5 (7 under, limit 15). Golden plans of eight older levels: 0 moved. Raw output: `tools/power-plan/step9w7l3/results/built/`. Full story: [brief, section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md).
+
 ## W7-L3 Gilded Crypt on the traced map (December 23, 2026; stage 1b, scratch copy of Studio 88eb4c1)
 
 Health: Easy 0.14 at half counts, Normal 0.28, Hard 0.30, Expert 0.38 with 10% more creatures. Chrono Tower harm 0.4 on this level. Smart plan A 8 of 8 on all four (Anchor 20, 20, 20, 16.9; Expert with a 95% reader, 39 of 40 on fresh seeds). Plan C with no Gamma Ray 38 of 40, no Plasma 40 of 40, no Arc Lance 35 of 40. Compact two-Chrono plan 0 of 40 (39 of 40 with normal Chrono harm). Careless plan wins Easy, loses Normal 6 of 8. Robot winning plans 82 / 61 / 46 / 0 to 1. Rule 3 on Hard: worst 4 under (Prism, at 0.32), 3 under at 0.30 (Gamma Ray). Ground-hold: 27 walls, all 0 of 10. Raw output: `tools/power-plan/step9w7l3/results/traced/`.

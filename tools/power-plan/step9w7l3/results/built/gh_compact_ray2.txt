@@ -1,0 +1,17 @@
+Ground-hold check, w7-l3, Expert health 0.38, trapPower {"chrono":0.4}
+PASS wall  compact_plasma2: wins 0/10, Anchor 0
+PASS share compact_plasma2: top trap fog 10%  {"plasma":56,"chrono":26,"fog":10,"shocktrap":5,"spike":2,"meteor":1}
+PASS wall  compact_ray2: wins 0/10, Anchor 0
+PASS share compact_ray2: top trap fog 15%  {"gammaray":47,"chrono":27,"fog":15,"shocktrap":7,"spike":3,"meteor":1}
+PASS wall  compact_ray2_timelock: wins 0/10, Anchor 0
+PASS share compact_ray2_timelock: top trap fog 18%  {"gammaray":51,"fog":18,"chrono":17,"shocktrap":10,"spike":3,"meteor":1}
+PASS wall  compact_s45_8: wins 0/10, Anchor 0
+PASS share compact_s45_8: top trap fog 18%  {"arclance":42,"chrono":29,"fog":18,"shocktrap":8,"spike":2,"meteor":1}
+PASS wall  compact_s45_8_timelock: wins 0/10, Anchor 0
+PASS share compact_s45_8_timelock: top trap fog 23%  {"arclance":47,"fog":23,"chrono":17,"shocktrap":11,"spike":2,"meteor":1}
+PASS wall  compact_s5_3: wins 0/10, Anchor 0
+PASS share compact_s5_3: top trap fog 15%  {"arclance":44,"chrono":31,"fog":15,"shocktrap":7,"spike":3,"meteor":1}
+PASS wall  compact_s5_3_timelock: wins 0/10, Anchor 0
+PASS share compact_s5_3_timelock: top trap fog 19%  {"arclance":49,"fog":19,"chrono":18,"shocktrap":10,"spike":4,"meteor":1}
+PASS plan A A_traced: wins 8/8, Anchor 16.9, top tower arclance 31%  {"arclance":31,"plasma":22,"missile":15,"cryo":6,"flame":6,"gammaray":5,"fog":5,"sonic":5,"chrono":3,"meteor":1,"gravity":0,"golem":0}
+GROUND-HOLD CHECK PASSES

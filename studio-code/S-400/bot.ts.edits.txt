@@ -1,0 +1,24 @@
+EDITS FOR src/balance/bot.ts  (1 edit)
+Written and tested by Claude on Studio commit Studio ea4c66b with the Gilded Crypt code prompts before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1229; inside: function towerPowerPerCrystal(t: DefenderType, pack: boolean): number {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (st.dps) dps = st.dps * (def.kind === 'trail' ? 0.5 : 1);
+  else if (st.dmg && st.rate) dps = st.dmg * st.rate;
+  if (st.burnDps) dps += st.burnDps * 0.5;
+  let area = 1;
+  if (pack) {
+    if (st.chain && st.chain > 1) area = 1 + (st.chain - 1) * 0.35;
+----- REPLACE it with this exact text -----
+  if (st.dps) dps = st.dps * (def.kind === 'trail' ? 0.5 : 1);
+  else if (st.dmg && st.rate) dps = st.dmg * st.rate;
+  if (st.burnDps) dps += st.burnDps * 0.5;
+  // S-400: the Gamma Ray's glow, worth more against a pack (it marks one creature after another).
+  if (st.glowDps) dps += st.glowDps * (st.glowSec || 5) * (st.rate || 1) * (pack ? 0.4 : 0.3);
+  let area = 1;
+  if (pack) {
+    if (st.chain && st.chain > 1) area = 1 + (st.chain - 1) * 0.35;
+----- END EDIT -----

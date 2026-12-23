@@ -99,6 +99,28 @@ Raw results: `tools/power-plan/step9w7l3/results/traced/`.
 
 **Not tested:** nothing is built, so no browser, audio, mic or Chromebook check. The Test Plans alarms list was not run.
 
+## 1c. Stage 2: the prewrite (Dec 23, Claude, Opus)
+
+Everything below was built and tested on a scratch copy of Studio ea4c66b. Code: `studio-code/S-395` to `S-404`. Prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), top.
+
+- **Words:** 64 real words, 12 made-up words, two tap choices each, four locks, five rule cards. 140 clips to record: 64 words, 12 made-up words, 9 word parts, 32 choices and base words, 23 card words. Five rule lines.
+- **The mic, in two steps.** S-395 checks a prefix word part by part, so a base alone is not a pass. S-404 adds the Sound check for a base alone and makes another prefix a miss. S-404 waits for the robot voice test (about Jan 1), and [the test is ready to run](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/robot-voice-test/w7l3/README.md). The 1,551 saved mic lines give the same answer with both.
+- **The built level plays like stage 1b:**
+
+| Built level | Easy 0.14 | Normal 0.28 | Hard 0.30 | Expert 0.38 |
+|---|---|---|---|---|
+| Plan A | 8 / 8 | 8 / 8 | 8 / 8 | 38 of 40 |
+| Plans C, D, E | | | C 8 / 8 | 35, 40, 35 of 40 |
+| Careless plan B | 8 / 8 | 2 / 8 | 0 / 8 | |
+| Robot: winning plans | 84% (2 seeds) | 64% (2 seeds) | 46% (2 seeds) | 3% (6 seeds) |
+
+- **Ground-hold:** all 27 walls lose. **Rule 3** (Hard 0.30, two seeds, control 45.5%): Sonic 38.5 (**7 under, the worst**; limit 15), Chrono 39, Gamma Ray 39.5, Radar 40, Tesla 44, Prism and Arc Lance 44.5; Plasma, Missile and Orbital at or near the control.
+- **Older levels:** golden plans of eight levels (Titan Forge to Rune Hall), 0 moved.
+- **Three rifts work in the game.** Groups walk the east road, and all three roads end at the Anchor. Creatures cross in front of the lantern's road cleanly.
+- **Found and fixed on the way:** the Wave 4 scout report said "a gold beetle or two" while Normal and up send three (now "one or more gold beetles"); the glow set off the white hit flash several times a second (now never); the Rift Anchor badge was under the Rift Locks bar in short windows (now beside the lamp post, clear at 1366 x 650 and 1093 x 500).
+- **Browser play:** words 23 of 23, world 35 of 35, at 1366 x 768 and 1093 x 614. With S-404 on top: 24 of 24.
+- **Not tested:** a real mic, audio by ear, a Chromebook, the real speech checker on these words.
+
 ## 2. Openings
 
 - Start 760 crystals buys about four towers before Wave 1 (the Gamma Ray costs 180).

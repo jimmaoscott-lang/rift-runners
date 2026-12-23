@@ -1,0 +1,17 @@
+Ground-hold check, w7-l3, Expert health 0.38, trapPower {"chrono":0.4}
+PASS wall  arclance: wins 0/10, Anchor 0
+PASS share arclance: top trap fog 7%  {"arclance":86,"fog":7,"shocktrap":4,"spike":2,"meteor":1}
+PASS wall  arclance_lens: wins 0/10, Anchor 0
+PASS share arclance_lens: top trap fog 6%  {"arclance":88,"fog":6,"shocktrap":3,"spike":2,"meteor":1}
+PASS wall  chrono2: wins 0/10, Anchor 0
+PASS share chrono2: top trap shocktrap 18%  {"chrono":70,"shocktrap":18,"fog":11,"spike":0}
+PASS wall  chrono2_lens: wins 0/10, Anchor 0
+PASS share chrono2_lens: top trap fog 15%  {"chrono":80,"fog":15,"shocktrap":4,"spike":1}
+PASS wall  compact_arc2: wins 0/10, Anchor 0
+PASS share compact_arc2: top trap fog 14%  {"arclance":48,"chrono":27,"fog":14,"shocktrap":7,"spike":3,"meteor":1}
+PASS wall  compact_arc2_timelock: wins 0/10, Anchor 0
+PASS share compact_arc2_timelock: top trap fog 19%  {"arclance":48,"fog":19,"chrono":18,"shocktrap":10,"spike":4,"meteor":1}
+PASS wall  compact_missile2: wins 0/10, Anchor 0
+PASS share compact_missile2: top trap fog 11%  {"missile":55,"chrono":25,"fog":11,"shocktrap":5,"spike":3,"meteor":1}
+PASS plan A A_traced: wins 8/8, Anchor 16.9, top tower arclance 31%  {"arclance":31,"plasma":22,"missile":15,"cryo":6,"flame":6,"gammaray":5,"fog":5,"sonic":5,"chrono":3,"meteor":1,"gravity":0,"golem":0}
+GROUND-HOLD CHECK PASSES
