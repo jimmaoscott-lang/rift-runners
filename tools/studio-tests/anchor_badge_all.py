@@ -6,7 +6,7 @@ import w3l2_open as W
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'w7l2', 's389_looks.py')).read()
 exec(src[src.index('BOX = '):src.index('async def badge')])
 Wd, Ht = int(sys.argv[1]), int(sys.argv[2]); W.URL = f"http://localhost:{sys.argv[3]}/rift-runners-studio/"
-N = {1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 5, 7: 3}; OUT = os.environ.get('SHOTS')
+N = {1: 5, 2: 5, 3: 6, 4: 5, 5: 5, 6: 5, 7: 3}; OUT = os.environ.get('SHOTS')
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch()

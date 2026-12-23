@@ -14,6 +14,8 @@ Run one prompt at a time, in this order. The code was tested on Studio ea4c66b.
 3. **S-397** (85 word clips and 5 rule lines). **Sync now.**
 4. **S-398** (55 clips: tap choices, base words, card words). **Sync now.**
 
+**Where it stands (Dec 23, [Test 174](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)):** S-395, S-396 and S-400 to S-403 are built and pass. S-397 is recording. Left to run: S-398, then S-405.
+
 **World batch** (needs S-396 built. The three pictures are already in the Studio. It does not wait for the clips)
 1. **S-400** (Gamma Ray, Gilded Beetle, Crystal Spider). No sync.
 2. **S-401** (map, three rifts, waves and health). No sync.
@@ -28,9 +30,44 @@ Then tell Claude for the stage 6 test. The listening check (stage 4) waits until
 
 ---
 
-## S-395: prefix tiles and five rule cards
+## S-405: Gamma Ray and Crystal Spider clean-up (stage 7, Dec 23, Test 174)
 
 Status: ready, not sent
+Prewritten code: yes, [studio-code/S-405](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-405)
+Goes with: W7-L3 stage 7. Run it after S-398 has finished, then sync.
+
+Why: Test 174 found three small things. The ray's hit blinks a creature white, the glow piles up damage numbers on a crowd, and a burst of light hides the spider's crystal chips.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-405: Gamma Ray and Crystal Spider clean-up. Do only this task. S-403 must already be built.
+
+This is prewritten code: copy studio-code/S-405 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
+Do not copy S-405.patch.
+Leave alone: every other file. Do not change any damage, range, timing, health, wave, sound, picture or word. Every older level, tower and creature must look and play as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Gamma Ray never blinks a creature white, and its glow shows one damage number about once a second. A beaten Crystal Spider has no burst of light, so its clear chips show. (Claude, Dec 23, S-405)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-405: Gamma Ray and Crystal Spider clean-up (studio-code/S-405)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Gilded Crypt on Easy with a Gamma Ray: a creature keeps its steady glow, never blinks white from the ray, and one small number rises from it each second.
+3. Beat a Crystal Spider: small clear chips fall, with no bright burst.
+4. **Sync now.** Then tell Claude.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-405; s400_402.test.mts 7 of 7; tools/studio-tests/w7l3/s403_looks.py parts r and s; w7l3_play.py part b.
+
+---
+
+## S-395: prefix tiles and five rule cards
+
+Status: built, tested (Test 174, Studio bd431ac). Do not run again.
 Prewritten code: yes, [studio-code/S-395](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-395)
 Goes with: W7-L3 stage 3 (Build A, Words). First in the batch. No sync.
 
@@ -67,7 +104,7 @@ Studio equals studio-code/S-395; s395.test.mts 5 of 5; the mic replay gives the 
 
 ## S-396: Gilded Crypt words, locks and battle orders
 
-Status: ready, not sent
+Status: built, tested (Test 174, Studio bd431ac). Do not run again.
 Prewritten code: yes, [studio-code/S-396](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-396)
 Goes with: W7-L3 stage 3 (Build A, Words). Run after S-395. No sync.
 
@@ -104,7 +141,7 @@ Studio equals studio-code/S-396; s396.test.mts 5 of 5; tools/studio-tests/w7l3/w
 
 ## S-397: Gilded Crypt clips: words, made-up words, nine word parts and five rule lines
 
-Status: ready, not sent
+Status: sent, still recording (Dec 23)
 Prewritten code: no (audio only)
 Goes with: W7-L3 stage 3 (Build A, Words). Run after S-396. Sync now.
 
@@ -223,7 +260,7 @@ words2 gains exactly the 55 keys, nothing else moved; words/ unchanged; check:au
 
 ## S-400: Gamma Ray, Gilded Beetle and Crystal Spider
 
-Status: ready, not sent
+Status: built, tested (Test 174, Studio bd431ac). Do not run again.
 Prewritten code: yes, [studio-code/S-400](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-400)
 Goes with: W7-L3 stage 5 (Build B, World). First in the batch. No sync.
 
@@ -260,7 +297,7 @@ Studio equals studio-code/S-400; s400_402.test.mts after S-402; golden plans 0 m
 
 ## S-401: Gilded Crypt map, three rifts, waves and health
 
-Status: ready, not sent
+Status: built, tested (Test 174, Studio bd431ac). Do not run again.
 Prewritten code: yes, [studio-code/S-401](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-401)
 Goes with: W7-L3 stage 5 (Build B, World). Run after S-400. No sync.
 
@@ -298,7 +335,7 @@ Studio equals studio-code/S-401; the Lab on the built level (plan A Expert 38 of
 
 ## S-402: Gilded Crypt scout reports
 
-Status: ready, not sent
+Status: built, tested (Test 174, Studio bd431ac). Do not run again.
 Prewritten code: yes, [studio-code/S-402](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-402)
 Goes with: W7-L3 stage 5 (Build B, World). Run after S-401. Sync now.
 
@@ -332,7 +369,7 @@ Studio equals studio-code/S-402; s400_402.test.mts 7 of 7; w7l3_play.py 35 of 35
 
 ## S-403: Gilded Crypt looks
 
-Status: ready, not sent
+Status: built, tested (Test 174, Studio bd431ac). Do not run again.
 Prewritten code: no (look only)
 Goes with: W7-L3 stage 5. Run after S-402 is synced. Sync now.
 

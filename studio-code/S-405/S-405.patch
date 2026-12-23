@@ -1,0 +1,32 @@
+--- a/src/game/CanvasBattleEngine.ts
++++ b/src/game/CanvasBattleEngine.ts
+@@ -2689,7 +2689,8 @@
+     if (opts?.isDot) {
+       cr.hp -= mitigated;
+       cr.dotAccum += mitigated;
+-      if (cr.dotAccum >= 6) {
++      // S-405: the Gamma Ray's glow shows one number about once a second, so a glowing crowd stays easy to see.
++      if (cr.dotAccum >= (hitBy === 'gammaray' ? Math.max(6, (cr.glowDps || 0) * 0.98) : 6)) {
+         const shown = Math.round(cr.dotAccum);
+         cr.dotAccum = 0;
+         // S-373: no blink from the Chrono ring (Decay Field would blink about five times a second).
+@@ -2713,7 +2714,8 @@
+     } else {
+       const rounded = Math.max(1, Math.round(mitigated));
+       cr.hp -= rounded;
+-      cr.hitFlash = 0.14;
++      // S-405: the Gamma Ray's own hit does not blink the creature white; the ray and the steady glow show the hit.
++      if (hitBy !== 'gammaray') cr.hitFlash = 0.14;
+ 
+       if (typeResist >= 0.4 && resistLabel && cr.resistTextCd <= 0) {
+         cr.resistTextCd = 2.6;
+@@ -2967,7 +2969,8 @@
+           });
+           this.spawnFloatingText(cr.x, cr.y - 96, bossTitle, '#fbbf24', 1.45);
+         }
+-      } else {
++      } else if (cr.type !== 'crystalspider') {
++        // S-405: a Crystal Spider breaks into its clear chips (S-403), so the light burst does not cover them.
+         this.spawnExplosion(cr.x, cr.y - 14, 34, cr.type === 'cinderimp' ? 'fire' : 'plasma', {
+           shake: 0,
+           crater: false,

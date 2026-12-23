@@ -1,0 +1,30 @@
+EDITS FOR src/game/CanvasBattleEngine.ts
+3 edits. Apply them in order. Each FIND text appears exactly once at the time its edit is applied. Change nothing else.
+
+===== EDIT 1 of 3 =====
+----- FIND this exact text (appears once) -----
+      cr.hp -= rounded;
+      cr.hitFlash = 0.14;
+----- REPLACE it with this exact text -----
+      cr.hp -= rounded;
+      // S-405: the Gamma Ray's own hit does not blink the creature white; the ray and the steady glow show the hit.
+      if (hitBy !== 'gammaray') cr.hitFlash = 0.14;
+----- END EDIT -----
+
+===== EDIT 2 of 3 =====
+----- FIND this exact text (appears once) -----
+      if (cr.dotAccum >= 6) {
+----- REPLACE it with this exact text -----
+      // S-405: the Gamma Ray's glow shows one number about once a second, so a glowing crowd stays easy to see.
+      if (cr.dotAccum >= (hitBy === 'gammaray' ? Math.max(6, (cr.glowDps || 0) * 0.98) : 6)) {
+----- END EDIT -----
+
+===== EDIT 3 of 3 =====
+----- FIND this exact text (appears once) -----
+      } else {
+        this.spawnExplosion(cr.x, cr.y - 14, 34, cr.type === 'cinderimp' ? 'fire' : 'plasma', {
+----- REPLACE it with this exact text -----
+      } else if (cr.type !== 'crystalspider') {
+        // S-405: a Crystal Spider breaks into its clear chips (S-403), so the light burst does not cover them.
+        this.spawnExplosion(cr.x, cr.y - 14, 34, cr.type === 'cinderimp' ? 'fire' : 'plasma', {
+----- END EDIT -----

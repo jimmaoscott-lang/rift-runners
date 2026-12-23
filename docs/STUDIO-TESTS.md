@@ -4,6 +4,37 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 174: Gilded Crypt, everything but the clips (Studio bd431ac, December 23); W7-L3 stage 6, first part
+
+S-395, S-396 and S-400 to S-403 pass. No rank 1 or 2 problem is open. S-397 and S-398 are not in yet, as expected.
+
+- **Code:** S-395, S-396, S-400, S-401 and S-402 equal the `studio-code` folders byte for byte. S-403 changed only the battle engine; I read the whole diff and it is drawing only. All 12 BUILD.md lines are in. Lint and build pass.
+- **Clips:** 140 word clips and 5 rule lines are missing, which is exactly the S-397 and S-398 lists. The other 199 check:audio lines are the old ones.
+- **Unit:** s395 5 of 5, s396 4 of 4, s400_402 7 of 7.
+- **Browser:** w7l3_play.py 35 of 35 at 1366 x 768 and 1093 x 614. Short windows, 1366 x 650 and 1093 x 500: map and cards (parts a and c) 22 of 22. Words 23 of 23 at both sizes and at 1093 x 500. Console clean.
+- **Older levels: nothing moved.** All 33: the level data is the same, and 1,056 battles replayed on the old build (ea4c66b) and this one gave the same result, down to the last number. Rune Hall in the browser: 37 of 37.
+- **Rift Anchor badge:** clear of the Rift Locks bar for students on all 34 levels in both short windows.
+- **Balance on the built level:** Expert (95% reader, 40 rolls each) plan A 39, C 38, D 40, E 35. Plan A wins Easy, Normal and Hard 8 of 8. Careless plan B: Easy 8 of 8, Normal 2 of 8, Hard 0 of 8. As planned.
+- **Flashing in the S-403 looks** (brightness measured on every drawn frame):
+  - The glow is steady at 1x, 2x and with calm motion, and fades once.
+  - The ray does not light up the screen. The Gamma Burst ring spreads once, and not at all with calm motion.
+  - The spider drops seven chips, gone in half a second; none with calm motion.
+  - A real Wave 7 against plan A fully built: the largest joined patch that flashed more than three times in a second was 14,222 pixels with the plan's Gamma Ray, 11,130 without it. The web safety rule (WCAG 2.3.1) allows 21,824. My patch count is an estimate of that rule, not a certified test. In that run the ray fired only once or twice, so the standing crowd is the better test of the ray: under four Core Rays its flickering spots add up to 13,913 pixels.
+- **Drawing time:** 14 glowing creatures and four rays draw as fast as the older ones (0.7 ms a frame on this computer).
+
+**Ranked problems:**
+1. **Rank 3 (sure): the ray's hit blinks the creature white.** Once a second for one ray; 8 times a second with four Core Rays on one creature at 2x. The area is one creature, so it is under the limit, but the plan for this tower was no blinking. The rule came from my S-400 code, which covered the glow and missed the hit. Fix: [S-405](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+2. **Rank 3 (sure): the glow piles up damage numbers.** Core Ray shows 6 or 7 a second on each creature, so a glowing crowd and its health bars are hard to see. Also my S-400 code. Fix: S-405, one number a second, same harm.
+3. **Rank 3 (sure): a white-blue burst hides the spider's crystal chips** for the first quarter second. It is the burst nearly every creature has had for a long time, so S-403 did not add it. Fix: S-405.
+4. **Rank 4 (sure, older): every tower's hit blinks a creature white.** Four Archers on one creature at 2x blink it 8 times a second. Small area, under the limit. A cap for the whole game would change how every level looks, so it is Mr. Scott's choice.
+5. **Rank 4 (sure, layout not changed by these prompts): at 1093 x 500 the pause, speed and Stop buttons drop to a second row during a wave** and cover part of the top road.
+
+- **S-405 is tested on a scratch copy:** white blinks from the ray 0, numbers 1 a second, damage unchanged (14 and 42 a second), chips visible, 35 of 35 at 1366 x 768.
+- **Not tested:** audio by ear, the real mic, a Chromebook.
+- **New tools:** `tools/studio-tests/w7l3/s403_looks.py`, `wave7_flash.py`, `s405_patch.py`, and `tools/studio-tests/old_new_replay.mts` (exact replay of the saved plans on two builds).
+
+---
+
 ## Test 173: S-393 and S-394 pass, Rune Hall closed (Studio e17936f, December 23); W7-L2 stage 9
 
 - **Code:** the `src` folder equals my tested copy byte for byte. Lint and build pass. The BUILD.md line and both log lines are in.

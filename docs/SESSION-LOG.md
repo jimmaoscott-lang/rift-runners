@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (ninth session): Gilded Crypt tested, W7-L3 stage 6 without the clips (Opus)
+
+Studio bd431ac, read only. Full report: [Test 174](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **S-395, S-396 and S-400 to S-403 pass.** Five equal my code byte for byte; S-403 is drawing only.
+- **No rank 1 or 2 problem.** Three rank 3 look problems, all in one function, are fixed in [S-405](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Two of them came from my S-400 code.
+- **Flashing:** measured on real pixels. The new looks stay under the limit.
+- **Older levels:** 1,056 battles replayed on the old and new builds, 0 different. This replay does not depend on how old a saved plan set is, so it also covers World 4, whose sets are stale.
+- **Test mistakes caught:** the first Wave 7 run was stopped by a tip card and measured nothing; the ring check counted after the ring had faded; the crowd check first used a cutoff I had picked myself, and now uses the web safety limit.
+
+**Start here once S-397, S-398 and S-405 are synced (Sonnet, stage 4).**
+- S-405: `apply_edits_check.py` against bd431ac; `s403_looks.py` parts r and s; `w7l3_play.py` part b.
+- Clips: `s396.test.mts` with WORLD=1 CLIPS=1, `w7l3_words_play.py` with CLIPS=1, check:audio (words2 should be 893).
+- Rebuild the listening page and the learning card page. Swap any clip the voice could not say.
+- At stage 9: save a golden set, close the level, then the W7-L4 brief (Opus).
+
 ## Dec 23, 2026 (eighth session): Gilded Crypt prewritten and tested, W7-L3 stage 2 (Opus)
 
 Studio ea4c66b (the three sprites, art only), read only. Full story: [brief, section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md).
