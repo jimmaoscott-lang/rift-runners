@@ -597,6 +597,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L2 stage 1b (Claude, Dec 22): map traced, health 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert; the compact plan now wins at most 2 of 10 ([brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md))
   - [x] W7-L2 stage 2 (Claude, Dec 23): code prewritten and tested, prompts S-381 to S-389 written ([STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [x] Rune Hall corrections before the batch (Claude, Dec 23): the -er mic rule, battle order 19, the Wave 2 report, the "fasses" and "flying" notes, rule 3 on the four-lock level
+  - [x] S-381 mic fix from the 300-clip robot voice test (Claude, Dec 23): "quick-lie" for quickly, plus "explore" for explorer and "big" for bigger; tested on 453 real checker replies
   - [ ] Mr. Scott: run the Rune Hall Words batch, S-381 to S-385 (sync after S-383, S-384 and S-385)
   - [ ] Mr. Scott: make and sync the sprites W7-L2-B, C and D ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)), then run the World batch S-386 to S-389 (sync after S-388 and S-389)
   - [ ] W7-L2 stage 4 (Claude): listening page and learning card page after S-385. Stage 6 (Claude): test after S-389, w7l2_play.py, s386_388.test.mts with ART=1, sprites checked for gaps

@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (second session, follow-up): the S-381 mic rule against real checker replies (Opus)
+
+Mr. Scott passed on a 300-clip robot voice test of S-381 with three findings. Its replies are not in this repo, so about 400 new clips were made and sent to the speech worker (Leda splices, espeak-ng, five Piper LibriTTS voices). The Studio is still 0c465c4 and S-381 has not been run, so it was corrected in place.
+
+- **"Fastest" for faster and "happy" for happier:** already stopped by the correction pushed earlier today (a912ec2), and confirmed on the new clips. New: "happy" now offers happy and happier in the Sound check, where it had offered happiest.
+- **"Quick-lie" for quickly:** confirmed, 24 of 49 Piper "lie" readings passed and the long e scored up to 79. The rule now uses the checker's long i guess and ignores the score. No right -ly reading in the set has a long i guess.
+- **Found on the way:** "explore" passed for explorer, and "big" and "safe" could pass for bigger and safer in the easier mic modes. Fixed.
+- **Tests on the scratch copy:** s381 20 of 20 (the earlier code fails four of the real-reply tests), s382 5 of 5, s386_388 6 of 6, lint and build, mic replay 1,551 lines with 0 changed, words play 19 of 19 at both sizes. The edit files applied in order give exactly the tested build. World play and scout report play were not rerun (only speech.ts changed).
+- **Known limits:** one Piper voice's "explore" gets the same reply as explorer, so it passes. Two right "explorer" readings (one British, one Piper) get the Sound check, no miss counted. Right "leader" is refused for all five Piper voices because they say "lay-der"; the espeak "leader" clips pass the same vowel check. espeak "exactly" is refused as unclear for three voices; all Piper readings of it pass.
+- **Test fix:** the words play now waits for the first sound file (6 MB) before it checks the ending tile.
+
 ## Dec 23, 2026 (second session): Rune Hall corrections before the Words batch (Opus)
 
 Studio still 0c465c4, read only. No prompt had been run, so S-381, S-382 and S-388 were corrected in place.

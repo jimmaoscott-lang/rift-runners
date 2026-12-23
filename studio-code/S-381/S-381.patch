@@ -266,7 +266,7 @@ index 6c86bf8..f58bcd2 100644
  export const MULTI_PART_PATTERNS = ['multi3', 'v_v'];
  export function isMultiPartPattern(pattern?: string): boolean {
 diff --git a/src/lib/speech.ts b/src/lib/speech.ts
-index ce50b83..87125a2 100644
+index ce50b83..af3ee50 100644
 --- a/src/lib/speech.ts
 +++ b/src/lib/speech.ts
 @@ -1,7 +1,7 @@
@@ -278,7 +278,7 @@ index ce50b83..87125a2 100644
  import { NoiseFloor } from './noiseFloor';
  
  const DIRECT_SPEECH_WORKER_URL = 'https://rift-runners-speech.jimmaoscott.workers.dev';
-@@ -1007,6 +1007,76 @@ const ENDING_TAILS: Record<string, string[][]> = {
+@@ -1007,6 +1007,82 @@ const ENDING_TAILS: Record<string, string[][]> = {
  };
  const ENDING_BEAT_ONE_SOUND = 60;
  
@@ -305,12 +305,17 @@ index ce50b83..87125a2 100644
 +// (and -ly) puts a front vowel or an s, t or l first, or "uh" with a front vowel or s right behind it.
 +const FRONT_VOWELS = ['ɪ', 'ɨ', 'ɛ', 'i', 'e', 'eɪ', 'æ'];
 +const ER_RIVAL_CLOSE = 60;
-+function erHeard(q: HeardSound, endMin: number): boolean {
++// "explore" for explorer: the base ends in r, so an r there proves nothing. The er vowel itself must be among the guesses.
++// The easier mic modes lower endMin; a score alone, with a consonant guessed first ("big" for bigger), still needs the full 35.
++const ER_SCORE_ALONE = 35;
++const soundGuess = (q: HeardSound, p: string) => (q.best || []).some((b) => b.p === p && b.score >= ER_RIVAL_CLOSE);
++function erHeard(q: HeardSound, endMin: number, afterR: boolean): boolean {
 +  const top = topSound(q);
++  if (afterR && !['ə', 'ʌ'].includes(top)) return soundGuess(q, 'ɚ') || soundGuess(q, 'ɝ');
 +  if (/[ɹɚɝɜ]$/.test(top)) return true;
 +  if ([...FRONT_VOWELS, 's', 'z', 't', 'l'].includes(top)) return false;
 +  if ((q.best || []).some((b) => [...FRONT_VOWELS, 's'].includes(b.p) && b.score >= ER_RIVAL_CLOSE)) return false;
-+  return ['ə', 'ʌ'].includes(top) || (q.score || 0) >= endMin;
++  return ['ə', 'ʌ'].includes(top) || (q.score || 0) >= (VOWELS.includes(top) ? endMin : Math.max(endMin, ER_SCORE_ALONE));
 +}
 +
 +/** S-381: how many sounds the ending takes, whether it was heard, and whether -ly was read "lie". Null: another shape. */
@@ -322,13 +327,14 @@ index ce50b83..87125a2 100644
 +  const tail = raw.slice(raw.length - row.shape.length);
 +  const ok = (q: HeardSound, also: string[] = []) => (q.score || 0) >= endMin || topSound(q) === q.p || also.includes(topSound(q));
 +  const key = tail[row.key];
-+  let heard = end === 'er' ? erHeard(key, endMin) || (tail.length === 2 && /[ɹɚɝ]$/.test(topSound(tail[1]))) : ok(key);
++  let heard = end === 'er' ? erHeard(key, endMin, /ɹ$/.test(raw[raw.length - tail.length - 1].p)) || (tail.length === 2 && /[ɹɚɝ]$/.test(topSound(tail[1]))) : ok(key);
 +  let lie = false;
 +  if (end === 'est') {
 +    // "fast" for fastest: the s can be the base word's own s, so the beat before it must be there too.
 +    heard = heard && ok(tail[0], WEAK_VOWELS);
 +  } else if (end === 'ly') {
-+    lie = heard && topSound(tail[1]) === 'aɪ' && (tail[1].score || 0) < ENDING_BEAT_ONE_SOUND;
++    // "quick-lie": the checker can score the long e up to 79 there. A right -ly never brings a long i guess, so the guess decides.
++    lie = soundGuess(tail[1], 'aɪ');
 +    heard = heard && !lie && ok(tail[1], ['i', 'ɪ', 'e', 'eɪ']);
 +  } else if (end !== 'er') {
 +    // The rest of the beat: its vowel or its next consonant, so a base that ends in the same sound is not enough.
@@ -355,7 +361,7 @@ index ce50b83..87125a2 100644
  function scoreEndingWord(
    res: any,
    target: string,
-@@ -1020,28 +1090,38 @@ function scoreEndingWord(
+@@ -1020,28 +1096,40 @@ function scoreEndingWord(
  ): ReturnType<typeof scoreAzureWord> | null {
    const w = res.word;
    const raw: Array<{ p: string; score: number; best?: Array<{ p: string; score: number }> }> = w.phonemes || [];
@@ -394,13 +400,15 @@ index ce50b83..87125a2 100644
 +  // S-381: quickly read "quick-lie" is a reading slip, so it is a plain miss.
 +  if (beat?.lie) return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'vowel_swap', expected: 'long e', heard: 'long i' } };
 +  // S-381: when -er sounded like -est, the Sound check offers the -est word if the word has one (faster or fastest).
-+  if (!endHeard && info.end === 'er' && [...FRONT_VOWELS, 'ə', 'ʌ', 's'].includes(topSound(end[0]))) {
++  // "happy" for happier leaves a long e there: that is the base, so the choice is happy.
++  const baseY = info.rule === 'y_to_i' && topSound(end[0]) === 'i';
++  if (!endHeard && info.end === 'er' && !baseY && [...FRONT_VOWELS, 'ə', 'ʌ', 's'].includes(topSound(end[0]))) {
 +    return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'ending', expected: target, heard: '-est', score: Math.round(avg) } };
 +  }
    if (!endHeard) {
      return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'ending', expected: target, heard: info.base, score: Math.round(avg) } };
    }
-@@ -2930,13 +3010,16 @@ class SpeechVerifier {
+@@ -2930,13 +3018,16 @@ class SpeechVerifier {
            // S-128: tap check (Spanish voice fit on, Forge only).
            // S-368: a clear base with no ending heard is a Sound check for everyone, not only with the Spanish voice fit.
            const ending = isEndingPattern(word.pattern) ? endingOf(word.w) : null;

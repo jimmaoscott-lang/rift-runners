@@ -47,6 +47,7 @@ Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
 - World 7 words may also end in -er, -est, -ly, -ful, -less, -ness and -ment. The base tile plays the base word, also when its spelling changes (bigg plays big, saf plays safe, happi plays happy). The ending tile plays the ending. (Claude, Dec 23, S-381)
 - When the mic hears only the base of one of these words, the game shows the Sound check and does not count a miss. A soft or dropped last t in -est or -ment passes. (Claude, Dec 23, S-381)
 - When an -er word sounds like its -est word (fastest for faster), it does not pass. The Sound check offers both words and does not count a miss. (Claude, Dec 23, S-381)
+- When an -ly word is read with a long i (quick-lie for quickly), it is a miss, whatever the checker scores. (Claude, Dec 23, S-381)
 - Seven new rule cards: -er and -est; -ly; -ful and -less; -ness and -ment; double the letter; drop e; change y to i. (Claude, Dec 23, S-381)
 
 Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-381: seven more endings, seven rule cards and the ending Sound check (studio-code/S-381)."
@@ -58,7 +59,7 @@ Done when (Mr. Scott checks):
 3. Do not sync yet. Run S-382.
 
 CLAUDE TESTS AFTER:
-Studio equals studio-code/S-381; s381.test.mts 17 of 17; the mic replay gives the same answer on all 1,551 saved lines.
+Studio equals studio-code/S-381; s381.test.mts 20 of 20; the mic replay gives the same answer on all 1,551 saved lines.
 
 ---
 

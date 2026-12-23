@@ -92,6 +92,7 @@ ok('mic: Spanish voice fit on: a clear e in -est passes, a clear e in -er is a S
 const RR = JSON.parse(fs.readFileSync(new URL('./ending_replies.json', import.meta.url), 'utf8')).rows as any[];
 const asReply = (r: any) => ({ status: 'Success', heard: r.heard, word: { word: r.heard, accuracy: r.accuracy, error: 'None', phonemes: r.phonemes } });
 const lastOn = (r: any) => { const x: any = reply('faster', 88, say('faster')); x.word.phonemes[x.word.phonemes.length - 1] = r.phonemes.at(-1); return x; };
+const id = (r: any) => `${r.said} ${r.voice}`;
 const MODES = [{}, { grace: true }, { spanishL1: true }, { grace: true, spanishL1: true }];
 ok('real replies: -est (or -ly) read for -er never passes, in any mode, by its own reply or by its last sound', () => {
   const wrong = RR.filter((r) => r.ref.endsWith('er') && /(est|\+test|ily)$/.test(r.said)); assert.ok(wrong.length >= 18, String(wrong.length));
@@ -100,11 +101,33 @@ ok('real replies: -est (or -ly) read for -er never passes, in any mode, by its o
 });
 ok('real replies: a real -er still passes (Leda clips, American and British robot voices)', () => {
   const right = RR.filter((r) => r.ref.endsWith('er') && (r.said === r.ref || r.said === 'fast+er')); assert.ok(right.length >= 24, String(right.length));
-  for (const r of right) for (const m of MODES) assert.equal(kind(sc('faster', lastOn(r), m)), 'match:pass', `${r.said} ${r.voice} ${js(m)}`);
+  // British "explorer" ends in "uh" with a clear e close behind: Sound check, the price of stopping -est.
+  for (const r of right) for (const m of MODES) assert.equal(kind(sc('faster', lastOn(r), m)), id(r) === 'explorer en-gb' ? 'miss:ending' : 'match:pass', `${r.said} ${r.voice} ${js(m)}`);
   console.log('     ' + right.length + ' replies');
 });
 ok('real replies: another ending never passes for the other endings', () => {
   for (const r of RR.filter((x) => NEW.includes(x.ref) && !x.ref.endsWith('er') && x.said !== x.ref && x.said !== 'payments')) for (const m of MODES) assert.notEqual(sc(r.ref, asReply(r), m).outcome, 'match', r.said + ' for ' + r.ref);
+});
+// Later on Dec 23. "quick-lie" scored the long e up to 79; "explore" gave explorer an r; "happy" and "big" slipped by for -er.
+const passes = (r: any) => MODES.some((m) => sc(r.ref, asReply(r), m).outcome === 'match');
+const lyOn = (r: any) => { const x: any = reply('quickly', 88, say('quickly')); x.word.phonemes.splice(-2, 2, ...r.phonemes.slice(-2)); return x; };
+ok('real replies: -ly read "lie" never passes and is a long i miss; a real -ly always passes', () => {
+  const lie = RR.filter((r) => r.said.endsWith('-lie')), right = RR.filter((r) => r.ref.endsWith('ly') && r.said === r.ref);
+  assert.ok(lie.length >= 120 && right.length >= 75, lie.length + ' ' + right.length); assert.ok(lie.some((r) => r.phonemes.at(-1).score >= 79));
+  assert.deepEqual(lie.filter(passes).map(id), []);
+  for (const r of right) for (const m of MODES) assert.equal(kind(sc('quickly', lyOn(r), m)), 'match:pass', id(r));
+  const slip = lie.filter((r) => kind(sc('quickly', lyOn(r))) === 'miss:vowel_swap').length; assert.equal(slip, lie.length);
+  console.log(`     ${lie.length} lie (${slip} named as long i), ${right.length} right`);
+});
+ok('real replies: the base read for -er never passes (one "explore" sounds the same to the checker); happy for happier offers happy', () => {
+  const base = RR.filter((r) => r.ref.endsWith('er') && (r.said.endsWith('(base)') || r.said === W.ENDING_WORDS[r.ref]?.base)); assert.ok(base.length >= 75, String(base.length));
+  assert.deepEqual(base.filter(passes).map(id), ['explor(base) libri87']);
+  const happy = base.filter((r) => r.ref === 'happier'); assert.ok(happy.length >= 10); for (const r of happy) assert.notEqual(sc('happier', asReply(r)).diagnostic.heard, '-est', id(r));
+  console.log(`     ${base.length} base readings`);
+});
+ok('real replies: explorer passes, except two voices that get the Sound check', () => {
+  const x = RR.filter((r) => r.said === 'explorer'); assert.ok(x.length >= 10);
+  const no = x.filter((r) => sc('explorer', asReply(r)).outcome !== 'match'); assert.deepEqual(no.map(id).sort(), ['explorer en-gb', 'explorer libri12']); for (const r of no) assert.equal(kind(sc('explorer', asReply(r))), 'miss:ending');
 });
 ok('Sound check choices: fastest read for faster offers faster and fastest; the base alone offers the base', () => {
   const est = sc('faster', lastOn(RR.find((r) => r.said === 'fastest'))), only = sc('faster', reply('fast', 60, [...say('faster').slice(0, 4), ['ɚ', 3, 't']] as P[]));

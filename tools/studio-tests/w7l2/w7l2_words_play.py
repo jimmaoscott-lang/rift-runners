@@ -73,7 +73,11 @@ async def main():
     ck("Forge tiles are happi | ness with one split mark", tiles == ['happi', 'ness'] and await pg.locator('[data-split-mark]').count() == 1, tiles)
     await pg.screenshot(path=f"{OUT}/w7l2_forge_{Wd}.png"); await swap(pg, 'quickly'); await pg.evaluate(HOOK); got = []
     for k in range(2):
-      await pg.evaluate("() => { window.__played = []; }"); await pg.locator('button[title="Tap to hear this part"]').nth(k).click(); await pg.wait_for_timeout(900); got.append(await pg.evaluate("() => window.__played"))
+      await pg.evaluate("() => { window.__played = []; }"); await pg.locator('button[title="Tap to hear this part"]').nth(k).click(); 
+      for _ in range(25):  # the first tap loads a 6 MB sound file
+        await pg.wait_for_timeout(200); g = await pg.evaluate("() => window.__played")
+        if g: break
+      got.append(g)
     want = [await pg.evaluate(DUR, 'quick'), await pg.evaluate(DUR, 'syl:ly')]
     ck("the base tile plays quick, the ending tile plays ly", all(any(abs((x or -1) - w) < 1e-3 for x in g) for g, w in zip(got, want)), (got, want))
     if os.environ.get('CLIPS'):
