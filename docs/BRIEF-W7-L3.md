@@ -115,7 +115,7 @@ Everything below was built and tested on a scratch copy of Studio ea4c66b. Code:
 | Robot: winning plans | 84% (2 seeds) | 64% (2 seeds) | 46% (2 seeds) | 3% (6 seeds) |
 
 - **Ground-hold:** all 27 walls lose. **Rule 3** (Hard 0.30, two seeds, control 45.5%): Sonic 38.5 (**7 under, the worst**; limit 15), Chrono 39, Gamma Ray 39.5, Radar 40, Tesla 44, Prism and Arc Lance 44.5; Plasma, Missile and Orbital at or near the control.
-- **Test Plans** match stage 1b, and no Intel card is missing. One alarm: "required tower: Tesla Spire on Hard". It comes from the fixed plans only. Plans A and C hold no Tesla and win Hard 8 of 8, and Rule 3 without the Tesla is 1.5 under, so nothing changes.
+- **Test Plans** match stage 1b, and no Intel card is missing. One alarm: "required tower: Tesla Spire on Hard". It comes from the fixed plans only. Plan A holds no Tesla and wins Hard 8 of 8, and Rule 3 without the Tesla is 1.5 under, so nothing changes.
 - **Older levels:** golden plans of eight levels (Titan Forge to Rune Hall), 0 moved.
 - **Three rifts work in the game.** Groups walk the east road, and all three roads end at the Anchor. Creatures cross in front of the lantern's road cleanly.
 - **Found and fixed on the way:** the Wave 4 scout report said "a gold beetle or two" while Normal and up send three (now "one or more gold beetles"); the glow set off the white hit flash several times a second (now never); the Rift Anchor badge was under the Rift Locks bar in short windows (now beside the lamp post, clear at 1366 x 650 and 1093 x 500).
