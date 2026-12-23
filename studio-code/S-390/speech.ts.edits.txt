@@ -1,0 +1,250 @@
+EDITS FOR src/lib/speech.ts  (6 edits)
+Written and tested by Claude on Studio commit 0c465c4 plus S-381 (also fits 0c465c4 alone). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 698; inside: export function inferWordPatterns(target: string, explicitPattern?: string): str) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  return Array.from(keys);
+}
+
+// S-287 (Claude, Dec 18): two-syllable words (World 6). The whole word is checked: the relaxed second vowel and
+// natural stress are accepted (button said "butn", common said "comun"), so no syllable's vowel is judged on its own.
+// Both parts must be there: reading only the first part ("bas" for basket) is a miss. The phonemes are split between
+----- REPLACE it with this exact text -----
+  return Array.from(keys);
+}
+
+// S-390 (Claude, Dec 23): wrong readings of World 6 words ("zemo" for zero, "sparple" for sparkle, "furtress" for fortress)
+// passed, because the part checks average each part's scores and one wrong sound inside a part hardly moves the average. The
+// checker does name the sound it heard, so this looks at its first guess for every sound of the word. A sound is swapped when
+// the first guess is clearly another sound and the word's own sound is neither well scored nor a close second. Left alone, on
+// purpose: a guess that is only the sound next door (sounds run together in long words), relaxed vowels (any weak vowel after
+// the first beat, and every uh), pairs that talk blurs (t and d, s and z, j and ch, l and w, short e and short i), and with the Spanish
+// voice fit the pairs Spanish does not keep apart. All limits come from saved checker replies (tools/robot-voice-test).
+const LONG_SAME_CONS: string[][] = [['s', 'z'], ['dʒ', 'tʃ'], ['t', 'd'], ['θ', 'ð'], ['l', 'w']];
+const LONG_SAME_CONS_ES: string[][] = [['b', 'v'], ['d', 'ð'], ['t', 'θ'], ['s', 'θ'], ['ʃ', 'tʃ']];
+const LONG_NEAR_VOWEL: Record<string, string[]> = {
+  'æ': ['a'], 'ɑ': ['ɔ', 'a', 'ʌ'], 'ɔ': ['ɑ', 'o', 'oʊ'], 'ʌ': ['ə', 'ɑ', 'ʊ'], 'ɛ': ['e', 'ɪ', 'ə'],
+  'ɪ': ['i', 'ɨ', 'ə', 'ɛ'], 'i': ['ɪ', 'ɨ'], 'u': ['ʊ', 'ju'], 'ju': ['u', 'ʊ', 'ə'], 'eɪ': ['e', 'ɛ'], 'aɪ': ['a', 'ɔɪ', 'eɪ'],
+  'oʊ': ['o', 'ɔ', 'ə'], 'aʊ': ['a'], 'ʊ': ['ə', 'u', 'ʌ'], 'ɑɹ': ['ɑ'], 'ɔɹ': ['ɔ', 'oʊ'], 'ɛɹ': ['ɛ', 'eɪ', 'æ'],
+  'ɪɹ': ['ɪ', 'i'], 'ɝ': ['ɚ', 'ɜ', 'ə', 'ɹ'],
+};
+const LONG_NEAR_VOWEL_ES: Record<string, string[]> = {
+  'æ': ['ɑ', 'ɛ', 'ʌ'], 'ɑ': ['æ', 'oʊ'], 'ʌ': ['æ', 'a'], 'ɛ': ['eɪ', 'æ'], 'eɪ': ['ɪ'], 'ɝ': ['ɛ', 'ɪ', 'i', 'u', 'ʊ', 'ɛɹ', 'ɪɹ'],
+};
+const LONG_WEAK_VOWELS = ['ə', 'ɨ', 'ɪ', 'ɛ', 'ʌ', 'ʊ'];
+// After the first beat, a quick long i or ow is often heard as only a piece of its glide (sunlight, downtown).
+const LONG_GLIDE_PIECES: Record<string, string[]> = { 'aɪ': ['ɪ', 'i', 'ɛ'], 'aʊ': ['ɔ', 'ɑ', 'ə', 'ʌ', 'oʊ'] };
+const LONG_CAN_WEAKEN = ['æ', 'ɑ', 'ɔ', 'ʌ', 'ɛ', 'ɪ', 'ʊ', 'i'];
+const LONG_R_RIVALS = ['ɑɹ', 'ɔɹ', 'ɛɹ', 'ɪɹ', 'ɝ', 'ɔ', 'ɑ', 'ɛ', 'ɪ', 'i', 'oʊ', 'æ'];
+
+/** S-390: the first clearly swapped sound of a World 6 word, or null. easier: the student has a voice fit or the easier mic. */
+export function clearSoundSwap(
+  ph: Array<{ p: string; score: number; best?: Array<{ p: string; score: number }> }>,
+  easier: boolean,
+  spanishL1: boolean
+): { want: string; heard: string; score: number; vowel: boolean } | null {
+  const rVowel = (p: string) => p.length > 1 && p.endsWith('ɹ');
+  const isVowel = (p: string) => VOWELS.includes(p) || p === 'ɨ' || p === 'ɜ' || p === 'ju' || rVowel(p);
+  const pairs = spanishL1 ? [...LONG_SAME_CONS, ...LONG_SAME_CONS_ES] : LONG_SAME_CONS;
+  const sameCons = (a: string, b: string) => a === b || pairs.some((x) => x.includes(a) && x.includes(b));
+  const ease = easier ? 15 : 0;
+  const firstVowel = ph.findIndex((q) => isVowel(q.p));
+  for (let i = 0; i < ph.length; i++) {
+    const q = ph[i];
+    const list = Array.isArray(q.best) ? q.best : [];
+    const top = list[0];
+    if (!top || !top.p) continue;
+    const score = q.score || 0;
+    const topScore = top.score || 0;
+    const nextDoor = [ph[i - 1]?.p, ph[i + 1]?.p];
+    const swap = (heard: string, vowel: boolean) => ({ want: q.p, heard, score: Math.round(score), vowel });
+    const bestOf = (ok: (p: string) => boolean) => Math.max(0, ...list.filter((b) => ok(b.p)).map((b) => b.score || 0));
+
+    if (!isVowel(q.p)) {
+      if (nextDoor.includes(top.p) || isVowel(top.p) || sameCons(q.p, top.p) || topScore < 85) continue;
+      if (['ʃ', 'tʃ'].includes(q.p) && ['ʃ', 'tʃ'].includes(top.p)) {
+        if (score < (i === 0 ? 50 : 82) - ease) return swap(top.p, false);
+        continue;
+      }
+      // The mic clips first sounds and last sounds are often said softly, so both need a lower score to count. m for n at the
+      // end (poen for poem) is a clear swap, so it keeps the higher limit.
+      const last = i === ph.length - 1;
+      const afterS = ph[i - 1]?.p === 's' && ['p', 't', 'k'].includes(q.p); // the hiss of the s blurs the p, t or k after it
+      const limit = i === 0 ? 25 : afterS ? 30 : last && !(NASAL.includes(q.p) && NASAL.includes(top.p)) ? 40 : 60;
+      if (score < limit - ease && bestOf((p) => sameCons(q.p, p)) < 60) return swap(top.p, false);
+      continue;
+    }
+
+    const near = [q.p, ...(LONG_NEAR_VOWEL[q.p] || []), ...(spanishL1 ? LONG_NEAR_VOWEL_ES[q.p] || [] : []), ...(i !== firstVowel ? LONG_GLIDE_PIECES[q.p] || [] : [])];
+    if (rVowel(q.p)) {
+      // "zemo" for zero: a clear other consonant and no r anywhere in the guesses.
+      const cons = list.find((b) => !isVowel(b.p) && b.p !== 'ɹ' && !nextDoor.includes(b.p) && (b.score || 0) >= 85);
+      if (cons && score < 45 - ease && !list.some((b) => /ɹ$/.test(b.p))) return swap(cons.p, false);
+      if (nextDoor.includes(top.p) || near.includes(top.p) || topScore < 95 || !LONG_R_RIVALS.includes(top.p)) continue;
+      const limit = q.p === 'ɪɹ' && ['ɛɹ', 'ɛ'].includes(top.p) ? 98 : top.p === 'ɝ' ? 60 : 80;
+      if (score < limit - ease && bestOf((p) => near.includes(p)) < 60) return swap(top.p, true);
+      continue;
+    }
+    if (q.p === 'ə' || q.p === 'ɚ' || !isVowel(top.p) || nextDoor.includes(top.p) || near.includes(top.p) || topScore < 95) continue;
+    if (i !== firstVowel && LONG_WEAK_VOWELS.includes(top.p) && LONG_CAN_WEAKEN.includes(q.p)) continue;
+    const own = bestOf((p) => near.includes(p));
+    if ((score < 60 - ease && own < 80) || (score < 80 - ease && own < 50)) return swap(top.p, true);
+  }
+  return null;
+}
+
+const plainSwapSound = (p: string) => (R_VOWEL_AS[p] && R_CONTROLLED_NAME[R_VOWEL_AS[p]]) || CONS_PLAIN[p] || ipaToPlainSound(p) || p;
+const swapNote = (x: { want: string; heard: string; score: number } | null) => (x ? `, swap ${x.want}>${x.heard} ${x.score}` : '');
+
+// S-287 (Claude, Dec 18): two-syllable words (World 6). The whole word is checked: the relaxed second vowel and
+// natural stress are accepted (button said "butn", common said "comun"), so no syllable's vowel is judged on its own.
+// Both parts must be there: reading only the first part ("bas" for basket) is a miss. The phonemes are split between
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 722; inside: export function scoreTwoSyllableWord() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  graceActive: boolean,
+  usedProfile: boolean,
+  vowelEndHeard = false,
+  leEnd = false
+): { outcome: 'match' | 'miss'; note: string; diagnostic: SpeechDiagnostic } {
+  const acc = Math.round(w.accuracy || 0);
+  const vi = ph.map((q, i) => (VOWELS.includes(q.p) ? i : -1)).filter((i) => i >= 0);
+----- REPLACE it with this exact text -----
+  graceActive: boolean,
+  usedProfile: boolean,
+  vowelEndHeard = false,
+  leEnd = false,
+  spanishL1 = false
+): { outcome: 'match' | 'miss'; note: string; diagnostic: SpeechDiagnostic } {
+  const acc = Math.round(w.accuracy || 0);
+  const vi = ph.map((q, i) => (VOWELS.includes(q.p) ? i : -1)).filter((i) => i >= 0);
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 755; inside: export function scoreTwoSyllableWord() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // S-312: the le part counts only as well as its final l is heard, so "lit" for little is a miss (the t is in both).
+    if (leSplit > 0) part2 = Math.min(part2, Math.round(tail.score || 0));
+  }
+  const pass = acc >= wordMin && part1 >= consAvgMin && part2 >= consAvgMin;
+  const firstOnly = !pass && part1 >= consAvgMin && part2 < consAvgMin;
+  return {
+    outcome: pass ? 'match' : 'miss',
+    note: `two parts ${part1}/${part2} word ${acc}${firstOnly ? ' (second part missing)' : ''}${tag}`,
+    diagnostic: {
+      kind: pass ? 'pass' : 'unclear',
+      score: acc,
+      usedGrace: graceActive,
+      usedProfile,
+----- REPLACE it with this exact text -----
+    // S-312: the le part counts only as well as its final l is heard, so "lit" for little is a miss (the t is in both).
+    if (leSplit > 0) part2 = Math.min(part2, Math.round(tail.score || 0));
+  }
+  const partsPass = acc >= wordMin && part1 >= consAvgMin && part2 >= consAvgMin;
+  const swap = partsPass ? clearSoundSwap(ph, graceActive || usedProfile, spanishL1) : null; // S-390
+  const pass = partsPass && !swap;
+  const firstOnly = !partsPass && part1 >= consAvgMin && part2 < consAvgMin;
+  return {
+    outcome: pass ? 'match' : 'miss',
+    note: `two parts ${part1}/${part2} word ${acc}${firstOnly ? ' (second part missing)' : ''}${swapNote(swap)}${tag}`,
+    diagnostic: {
+      kind: pass ? 'pass' : swap ? (swap.vowel ? 'vowel_swap' : 'consonant') : 'unclear',
+      ...(swap ? { expected: plainSwapSound(swap.want), heard: plainSwapSound(swap.heard) } : {}),
+      score: acc,
+      usedGrace: graceActive,
+      usedProfile,
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 790; inside: export function scoreMultiPartWord() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  consAvgMin: number,
+  graceActive: boolean,
+  usedProfile: boolean,
+  splitVowelHeard = false
+): { outcome: 'match' | 'miss'; note: string; diagnostic: SpeechDiagnostic } {
+  const acc = Math.round(w.accuracy || 0);
+  const vi = ph.map((q, i) => (VOWELS.includes(q.p) ? i : -1)).filter((i) => i >= 0);
+----- REPLACE it with this exact text -----
+  consAvgMin: number,
+  graceActive: boolean,
+  usedProfile: boolean,
+  splitVowelHeard = false,
+  spanishL1 = false
+): { outcome: 'match' | 'miss'; note: string; diagnostic: SpeechDiagnostic } {
+  const acc = Math.round(w.accuracy || 0);
+  const vi = ph.map((q, i) => (VOWELS.includes(q.p) ? i : -1)).filter((i) => i >= 0);
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 815; inside: export function scoreMultiPartWord() =====
+----- FIND this exact text (it appears once; keep every space) -----
+    parts[parts.length - 1] = Math.min(parts[parts.length - 1], Math.round(tail.score || 0));
+  }
+  const missing = parts.findIndex((p) => p < consAvgMin);
+  const pass = acc >= wordMin && missing < 0;
+  const partMissing = !pass && missing > 0 && parts.slice(0, missing).every((p) => p >= consAvgMin);
+  return {
+    outcome: pass ? 'match' : 'miss',
+    note: `${parts.length} parts ${parts.join('/')} word ${acc}${partMissing ? ` (part ${missing + 1} missing)` : ''}${tag}`,
+    diagnostic: {
+      kind: pass ? 'pass' : 'unclear',
+      score: acc,
+      usedGrace: graceActive,
+      usedProfile,
+----- REPLACE it with this exact text -----
+    parts[parts.length - 1] = Math.min(parts[parts.length - 1], Math.round(tail.score || 0));
+  }
+  const missing = parts.findIndex((p) => p < consAvgMin);
+  const partsPass = acc >= wordMin && missing < 0;
+  const swap = partsPass ? clearSoundSwap(ph, graceActive || usedProfile, spanishL1) : null; // S-390
+  const pass = partsPass && !swap;
+  const partMissing = !partsPass && missing > 0 && parts.slice(0, missing).every((p) => p >= consAvgMin);
+  return {
+    outcome: pass ? 'match' : 'miss',
+    note: `${parts.length} parts ${parts.join('/')} word ${acc}${partMissing ? ` (part ${missing + 1} missing)` : ''}${swapNote(swap)}${tag}`,
+    diagnostic: {
+      kind: pass ? 'pass' : swap ? (swap.vowel ? 'vowel_swap' : 'consonant') : 'unclear',
+      ...(swap ? { expected: plainSwapSound(swap.want), heard: plainSwapSound(swap.heard) } : {}),
+      score: acc,
+      usedGrace: graceActive,
+      usedProfile,
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 1237; inside: export function scoreAzureWord() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (isEndingPattern(explicitKey)) {
+    const info = endingOf(target);
+    const scored = info ? scoreEndingWord(res, target, isRune, info, consAvgMin, wordMin, graceActive, activeProfile, opts?.spanishL1) : null;
+    return scored || scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile));
+  }
+  // S-326: long words and two vowels that split are checked part by part.
+  if (MULTI_PART_KEYS.includes(explicitKey)) {
+    const splitVowel = explicitKey === 'v_v' && !ONE_BEAT_OK_WORDS.includes(String(target || '').toLowerCase());
+    return scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), splitVowel);
+  }
+  // S-287: compound and VC/CV words are checked as whole words in two parts.
+  if (TWO_SYLLABLE_KEYS.includes(explicitKey)) {
+    return scoreTwoSyllableWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), VOWEL_END_KEYS.includes(explicitKey), LE_END_KEYS.includes(explicitKey));
+  }
+
+  const vi = ph.findIndex((p) => VOWELS.includes(p.p));
+----- REPLACE it with this exact text -----
+  if (isEndingPattern(explicitKey)) {
+    const info = endingOf(target);
+    const scored = info ? scoreEndingWord(res, target, isRune, info, consAvgMin, wordMin, graceActive, activeProfile, opts?.spanishL1) : null;
+    return scored || scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), false, opts?.spanishL1 ?? getSpanishL1Mode());
+  }
+  // S-326: long words and two vowels that split are checked part by part.
+  if (MULTI_PART_KEYS.includes(explicitKey)) {
+    const splitVowel = explicitKey === 'v_v' && !ONE_BEAT_OK_WORDS.includes(String(target || '').toLowerCase());
+    return scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), splitVowel, opts?.spanishL1 ?? getSpanishL1Mode());
+  }
+  // S-287: compound and VC/CV words are checked as whole words in two parts.
+  if (TWO_SYLLABLE_KEYS.includes(explicitKey)) {
+    return scoreTwoSyllableWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), VOWEL_END_KEYS.includes(explicitKey), LE_END_KEYS.includes(explicitKey), opts?.spanishL1 ?? getSpanishL1Mode());
+  }
+
+  const vi = ph.findIndex((p) => VOWELS.includes(p.p));
+----- END EDIT -----

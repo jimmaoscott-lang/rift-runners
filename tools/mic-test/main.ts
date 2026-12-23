@@ -3,6 +3,7 @@
 import { speech } from '@studio/lib/speech';
 import { LEVELS, LEVEL_ORDER } from '@studio/data/level1';
 import { PLACEMENT_STAGE_WORDS } from '@studio/data/placement';
+import { VOICE_SET } from './voice-set';
 
 declare const GAME_BUILD: string;
 const KEY = 'rr-miclab-v1';
@@ -37,6 +38,13 @@ function addGroup(group: string, groupName: string, entries: any[], fallback: st
     const id = `${group}:${entry.kind}:${entry.w}`;
     if (!items.some((x) => x.id === id)) items.push({ id, group, groupName, entry, pattern: patternOf(entry, fallback) });
   }
+}
+// The real-voice set comes first, so it is what the page opens on. Each word uses its own first level's sound rule.
+for (const w of VOICE_SET) {
+  const lid = (LEVEL_ORDER as string[]).find((l) => [...(LEVELS as any)[l].realWords, ...(LEVELS as any)[l].runes].some((e: any) => e.w === w));
+  const lv: any = lid && (LEVELS as any)[lid];
+  if (!lv) throw new Error('voice set word not in any level: ' + w);
+  addGroup('voice60', 'Real-voice set (60 words)', [[...lv.realWords, ...lv.runes].find((e: any) => e.w === w)], lv.vowels[0]);
 }
 for (const lid of LEVEL_ORDER as string[]) {
   const lv: any = (LEVELS as any)[lid];

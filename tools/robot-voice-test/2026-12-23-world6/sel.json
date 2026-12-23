@@ -1,0 +1,1199 @@
+[
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "bedroom",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "bedroom",
+"noSpeak": false,
+"options": [
+"vedroom",
+"bodroom"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "sunlight",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "sunlight",
+"noSpeak": false,
+"options": [
+"senlight",
+"sunbight"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "downtown",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "downtown",
+"noSpeak": false,
+"options": [
+"dawntown",
+"downcown"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "lighthouse",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "lighthouse",
+"noSpeak": false,
+"options": [
+"lothouse",
+"lightmouse"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "moonlight",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "moonlight",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "sunburn",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "sunburn",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "network",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "network",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "background",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "background",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "takeoff",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "takeoff",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "shipwreck",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "shipwreck",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "midnight",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "midnight",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "border",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "border",
+"noSpeak": false,
+"options": [
+"vorder",
+"berder"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "problem",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "problem",
+"noSpeak": false,
+"options": [
+"preblem",
+"prodlem"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "escape",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "escape",
+"noSpeak": false,
+"options": [
+"escope",
+"espape"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "rescue",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "rescue",
+"noSpeak": false,
+"options": [
+"rascue",
+"repcue"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "target",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "target",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "common",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "common",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "button",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "button",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "contact",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "contact",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "magnet",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "magnet",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "perfect",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "perfect",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "shelter",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "shelter",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "secret",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "secret",
+"noSpeak": false,
+"options": [
+"seccret",
+"sepret"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "student",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "student",
+"noSpeak": false,
+"options": [
+"studdent",
+"stubent"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "robot",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "robot",
+"noSpeak": false,
+"options": [
+"robbot",
+"romot"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "music",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "music",
+"noSpeak": false,
+"options": [
+"muzzic",
+"mupic"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "program",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "program",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "focus",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "focus",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "crazy",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "crazy",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "tiger",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "tiger",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "hero",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "hero",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "silent",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "silent",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "radar",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "radar",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "travel",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "travel",
+"noSpeak": false,
+"options": [
+"traivel",
+"trabel"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "planet",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "planet",
+"noSpeak": false,
+"options": [
+"plainet",
+"plamet"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "cabin",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "cabin",
+"noSpeak": false,
+"options": [
+"caibin",
+"camin"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "finish",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "finish",
+"noSpeak": false,
+"options": [
+"finich",
+"fanish"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "visit",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "visit",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "second",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "second",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "metal",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "metal",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "model",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "model",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "seven",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "seven",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "solid",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "solid",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "limit",
+"kind": "real",
+"pattern": "flex",
+"vowelSound": null,
+"ref": "limit",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "happy",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "happy",
+"noSpeak": false,
+"options": [
+"happigh",
+"haffy"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "dirty",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "dirty",
+"noSpeak": false,
+"options": [
+"dirtigh",
+"dirpy"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "plenty",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "plenty",
+"noSpeak": false,
+"options": [
+"plentigh",
+"plenky"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "fifty",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "fifty",
+"noSpeak": false,
+"options": [
+"fiftigh",
+"fifky"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "funny",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "funny",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "heavy",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": "ea_short",
+"ref": "heavy",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "party",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "party",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "twenty",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "twenty",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "sunny",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "sunny",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "sixty",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "sixty",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "windy",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "windy",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "middle",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "middle",
+"noSpeak": false,
+"options": [
+"midle",
+"mibble"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "beetle",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "beetle",
+"noSpeak": false,
+"options": [
+"baitle",
+"beeple"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "simple",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "simple",
+"noSpeak": false,
+"options": [
+"symple",
+"simkle"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "cable",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "cable",
+"noSpeak": false,
+"options": [
+"cabble",
+"caple"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "table",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "table",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "purple",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "purple",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "temple",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "temple",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "circle",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "circle",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "battle",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "battle",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "topple",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "topple",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "tumble",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "tumble",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "hundred",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "hundred",
+"noSpeak": false,
+"options": [
+"hondred",
+"hunbred"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "angry",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "angry",
+"noSpeak": false,
+"options": [
+"ongry",
+"anbry"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "instant",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "instant",
+"noSpeak": false,
+"options": [
+"anstant",
+"inspant"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "construct",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "construct",
+"noSpeak": false,
+"options": [
+"canstruct",
+"conscruct"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "address",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "address",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "complete",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "complete",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "children",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "children",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "hungry",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "hungry",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "entry",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "entry",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "instruct",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "instruct",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "district",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "district",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "document",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "document",
+"noSpeak": false,
+"options": [
+"dacument",
+"dopument"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "understand",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "understand",
+"noSpeak": false,
+"options": [
+"understond",
+"underspand"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "difficult",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "difficult",
+"noSpeak": false,
+"options": [
+"dafficult",
+"diffipult"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "satellite",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "satellite",
+"noSpeak": false,
+"options": [
+"sotellite",
+"sabellite"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "hospital",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "hospital",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "interrupt",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "interrupt",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "underground",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "underground",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "volcano",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "volcano",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "capital",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "capital",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "overhead",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "overhead",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "benefit",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "benefit",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "riot",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "riot",
+"noSpeak": false,
+"options": [
+"rot",
+"riok"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "react",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "react",
+"noSpeak": false,
+"options": [
+"rect",
+"reapt"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "quiet",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "quiet",
+"noSpeak": false,
+"options": [
+"quite",
+"quiek"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "fuel",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "fuel",
+"noSpeak": false,
+"options": [
+"fel",
+"fuet"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "poet",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "poet",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "diet",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "diet",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "neon",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "neon",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "giant",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "giant",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "lion",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "lion",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "fluid",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "fluid",
+"noSpeak": false,
+"options": []
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "ruin",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "ruin",
+"noSpeak": false,
+"options": []
+}
+]

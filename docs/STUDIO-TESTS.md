@@ -4,6 +4,36 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 169: the World 6 mic rule (scratch copy, Studio 0c465c4 with S-381 to S-388, December 23)
+
+The rule from [Test 168](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) is fixed on a scratch copy, tested on the saved checker answers first, and written as [S-390](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Code: [studio-code/S-390](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-390).
+
+**Cause:** the World 6 check averages the scores inside each part of a word. For "zemo" the checker says plainly that it heard m, but the game never read that guess. The new step reads it for every sound.
+
+**World 6 real words (mic words; made-up ones are tap only):**
+
+| | Before | After |
+|---|---|---|
+| Wrong readings that pass (2 or more of 5 voices), Test 168's words | 19 of 20 | 5 of 20 |
+| The same, 10 more words recorded today | 20 of 20 | 6 of 20 |
+| Right readings credited, both sets | 169 of 171 | 163 of 171 |
+
+- **Now stopped:** zemo, zerro, oxplore, sparple, sporkle, arny, armigh, poom, starmight, storlight, furtress, forpress, dafferent and earship each pass in one voice or none.
+- **Still pass:** shapter for chapter, exflore for explore, vorder for border and downcown for downtown (5 of 5 voices each); vedroom for bedroom and prodlem for problem (4); senlight for sunlight (3); chipter, poen, airchip and rascue (2). In many of these the checker itself guessed the right sound first, so the game has nothing to go on.
+- **Easier mic and voice fit:** 18 of 40 wrong readings pass (39 before). They are looser on purpose.
+- **Nothing else moved:** Worlds 1 to 5, 0 answers changed; Mr. Scott's saved mic tries, 0 of 1,551; Rune Hall, 106 right and 3 wrong as before. One "expanding" (World 7) read right is now refused.
+
+**How the rule was checked, plainly:** the first version did well on Test 168's words, then refused 13 of 119 right readings on words it had not seen. It was loosened until only 4 of those 119 were lost, and a Rune Hall test caught one more fault ("explorer"), also fixed. So the final numbers come from words that helped set the rule. A fresh check on new words is still owed; the list is ready ([2026-12-23-world6](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-23-world6)).
+
+### Problems, ranked
+
+1. **The speech checker stopped answering during this test (sure).** After about 220 clips (4.8 minutes of audio) every clip came back "azure-400", also clips that had passed minutes before, and it was still failing at the last try. The health check still says the key works, so the game and the mic test page say "connected" while every check fails. Cause not confirmed; the free plan's 5 hours a month may be used up. In the game, real words fall back to Chrome and made-up words to tap. Mr. Scott can see the use in the Azure portal, on the Speech resource's Metrics page.
+2. **Right readings refused on World 6 (medium).** 6 of 169 that passed before (starlight, explore, bedroom, moonlight, takeoff, shelter, one voice each). Mr. Scott's real voice decides whether that is robot noise: [the 60 words](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md).
+
+**Not tested:** any real voice, a Chromebook, S-390 inside the Studio itself.
+
+---
+
 ## Test 168: robot voice mic test, a sample of every built world (scratch copy, Studio 0c465c4 with S-381 to S-388, December 23)
 
 Mr. Scott asked for a spot check of the Rune Hall code, then for a look at where the mic stands in every world. Free robot voices read words right and wrong, the clips went to the game's own speech checker, and the game's rules gave the verdict. Files and how to rerun: [tools/robot-voice-test/2026-12-23](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-23).

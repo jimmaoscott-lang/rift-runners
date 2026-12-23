@@ -11,9 +11,10 @@ Run one prompt at a time, in this order. The code was tested on Studio 0c465c4. 
 **Words batch** (ready now)
 1. **S-381** (seven more endings, seven rule cards, the ending Sound check). No sync.
 2. **S-382** (the level, its words, locks and battle orders). No sync.
-3. **S-383** (79 word clips and 7 rule lines). **Sync now.**
-4. **S-384** (74 tap choice clips). **Sync now.**
-5. **S-385** (38 card word clips). **Sync now.**
+3. **S-390** (World 6 mic rule; added later on Dec 23). No sync.
+4. **S-383** (79 word clips and 7 rule lines). **Sync now.**
+5. **S-384** (74 tap choice clips). **Sync now.**
+6. **S-385** (38 card word clips). **Sync now.**
 
 **World batch** (needs S-382 built, and the three sprites W7-L2-B, C and D from the [art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md) made and synced. It does not wait for the clips)
 1. **S-386** (Arc Lance, Rune Golem, Glyph Wisp). No sync.
@@ -96,6 +97,42 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 Studio equals studio-code/S-382; s382.test.mts 5 of 5; tools/studio-tests/w7l2/w7l2_words_play.py 19 of 19 at both sizes.
+
+---
+
+## S-390: World 6 mic rule, a clearly wrong sound no longer passes
+
+Status: ready
+Prewritten code: yes, [studio-code/S-390](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-390)
+Goes with: the Rune Hall Words batch. Run after S-382 and before S-383. No sync.
+
+Why: On World 6 words the mic passed almost any wrong reading ("zemo" for zero). A student could earn credit without reading the word right.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-390: World 6 mic rule, a clearly wrong sound no longer passes. Do only this task.
+
+This is prewritten code: copy studio-code/S-390 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/speech.ts: use speech.ts.edits.txt.
+Do not copy S-390.patch or s390.test.mts.
+Leave alone: every other file. Speech checking in Worlds 1 to 5, the ending Sound check, voice fits, the Spanish voice fit, tap choices and save data must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- In a World 6 word, one sound that the checker clearly hears as another sound makes the reading a miss (zemo for zero, sparple for sparkle), even when the rest of the word is clear. (Claude, Dec 23, S-390)
+- Weak vowels, blurred pairs (t and d, s and z, j and ch, l and w, short e and short i), clipped first sounds and soft last sounds in World 6 words are not judged by that rule. (Claude, Dec 23, S-390)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-390: World 6 mic rule, a clearly wrong sound no longer passes (studio-code/S-390)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Hangar Nine (World 6 Level 2) with the mic on. Read "zero" the right way: it passes. Say "zemo" for zero: it is a miss.
+3. Read five more World 6 words the right way. If a word you read right is refused twice, write it down for Claude.
+4. Do not sync yet. Run S-383.
+
+CLAUDE TESTS AFTER:
+speech.ts equals S-381 plus S-390; s390.test.mts 7 of 7; s381.test.mts 20 of 20; the mic replay gives the same answer on all 1,551 saved lines.
 
 ---
 

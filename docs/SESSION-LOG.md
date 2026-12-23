@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (fourth session): the World 6 mic rule and the 60 real-voice words (Opus)
+
+Studio 0c465c4 read only; nothing there changed.
+
+- **Rule (S-390):** `clearSoundSwap` in speech.ts reads the checker's first guess for each sound of a World 6 word. Built on the saved answers of Test 168. 220 more robot clips (25 new words, 20 wrong readings) showed the first version refused 13 of 119 right readings, so it was loosened. Final: 39 to 11 of 40 wrong readings pass, 169 to 163 of 171 right readings credited ([Test 169](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+- **Checks:** s390 7 of 7, s381 20 of 20, lint and build, 1,551 mic lines and Worlds 1 to 5 with 0 changed, edits fit after S-381 and before S-382. s382 was run without WORLD=1 on a copy that has the World batch in, so its stand-in map check fails there with or without S-390.
+- **Speech checker down:** azure-400 for every clip after about 220. 635 clips of the new set were not sent. Cause not confirmed.
+- **Real-voice set:** 60 words picked ([list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md)); the mic test page is rebuilt from the scratch copy (S-381, S-382, S-390) and opens on them. Page checked at both sizes; no real mic.
+- **Next:** Mr. Scott runs the Words batch and looks at the Azure use. Claude: stage 4 after S-385 (Sonnet), or the 60-word results and World 5 r vowels (Opus).
+
 ## Dec 23, 2026 (third session): spot check of the Rune Hall code and a robot voice test of every world
 
 Mr. Scott asked for a spot check of the Rune Hall code written earlier in the day, with no pushes until the other session was done. Studio 0c465c4 read only; nothing there changed.

@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 23, 2026 (Rune Hall, W7-L2: stage 2 done and corrected, the code is prewritten and tested and nine prompts are ready; next is the Words batch in AI Studio; Studio 0c465c4). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 23, 2026 (Rune Hall, W7-L2: stage 2 done and corrected, the code is prewritten and tested and nine prompts are ready, plus the World 6 mic rule S-390; next is the Words batch in AI Studio; Studio 0c465c4). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 23, 2026 (Rune Hall, W7-L2: stage 2 done and corrected, the cod
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 23 (Opus, [Test 169](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): **The World 6 mic rule is fixed and tested on saved answers; prompt [S-390](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) is in the Words batch, after S-382.** Wrong readings of real words that pass fall from 39 of 40 to 11; right readings credited go from 169 to 163 of 171. Worlds 1 to 5 do not change. **The 60 words for Mr. Scott's real voice are picked** ([list and steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md)) and are on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). **Problem:** the speech checker began refusing every clip (azure-400) during the test; the free monthly hours may be used up. The final rule still needs a check on new words.
 - Dec 23 (third session, [Test 168](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): **Robot voice mic test, a sample of every built world.** 2,010 clips, 134 words. Wrong readings that pass: World 6 36 of 40 (almost any wrong reading of a longer word passes), World 5 17 of 40 (r vowels, sh for ch), World 1 14 of 40 (short vowels after j); Worlds 2, 3, 4 and Vault Gate 3 to 5. Rune Hall's S-381 passes 0 of 36 after the two corrections, so the Words batch is safe. Scripts and saved checker answers: [tools/robot-voice-test/2026-12-23](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-23). Robot voices only; no real mic. **Mr. Scott approved the plan changes:** a small run for each new level before its Words batch, ending words on the risky list, saved checker answers.
 - Dec 23 (Opus, second session): **Rune Hall corrected before the batch.** "Fastest" no longer passes for faster on the mic; it opens the Sound check. Battle order 19 and the Wave 2 scout report now say only what is true on every difficulty. Rule 3 passes on the four-lock level (worst tower 5 under, limit 15). The prompts keep their numbers and clip counts ([STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Not tested: a real voice on the mic.
 - Dec 23 (Opus): **The S-381 mic rule is corrected against 453 real checker replies.** "Quick-lie" for quickly, "explore" for explorer and "big" for bigger no longer pass (one robot voice's "explore" still does). S-381 is ready to run ([session log](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SESSION-LOG.md)).
@@ -74,7 +75,7 @@ Updated December 23, 2026 (Rune Hall, W7-L2: stage 2 done and corrected, the cod
 ## Do next
 - **Mr. Scott, in spare time:** bank the Arc Lance, Rune Golem and Glyph Wisp ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md), Level 2, W7-L2-B to D) and sync. They are needed before the World batch.
 - **Claude, next (Opus):** the World 6 mic rule fix from [Test 168](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), tested against the saved checker answers.
-- **Mr. Scott, next:** run the Rune Hall Words batch, S-381 to S-385 ([STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), top). Sync after S-383, S-384 and S-385.
+- **Mr. Scott, next:** run the Rune Hall Words batch in this order: S-381, S-382, S-390, S-383, S-384, S-385 ([STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), top). Sync after S-383, S-384 and S-385.
 - **Claude, after S-385 (Sonnet):** W7-L2 stage 4, the listening page and the learning card page.
 - **Mr. Scott, when convenient:** check the five World 7 learning cards.
 - **Mr. Scott, when convenient:** clips for the Overlord Spire victory video (no flashes).
