@@ -2,6 +2,8 @@
 
 Picked by Claude, December 23, 2026. Robot voices are good at showing which wrong readings pass. They are a weak test of the other side: right readings the game refuses. These 60 words, read once each by a person, test that side. Mr. Scott's voice only, never a student's.
 
+**Wait until about January 1, 2027.** December's free speech checker hours are used up.
+
 ## Steps
 
 1. Open the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) in Chrome with a headset on. It opens on "Real-voice set (60 words)".
