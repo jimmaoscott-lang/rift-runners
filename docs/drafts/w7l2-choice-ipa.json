@@ -1,0 +1,311 @@
+{
+ "_note": "S-384: Rune Hall tap choices and base words. ipa = how it sounds; say = the text to give the voice.",
+ "fastest": {
+  "ipa": "ˈfæstəst",
+  "kind": "tap choice"
+ },
+ "stronger": {
+  "ipa": "ˈstɹɔŋɡɚ",
+  "kind": "tap choice"
+ },
+ "hardest": {
+  "ipa": "ˈhɑɹdəst",
+  "kind": "tap choice"
+ },
+ "deepest": {
+  "ipa": "ˈdipəst",
+  "kind": "tap choice"
+ },
+ "longer": {
+  "ipa": "ˈlɔŋɡɚ",
+  "kind": "tap choice"
+ },
+ "safest": {
+  "ipa": "ˈseɪfəst",
+  "kind": "tap choice"
+ },
+ "darkest": {
+  "ipa": "ˈdɑɹkəst",
+  "kind": "tap choice"
+ },
+ "happiest": {
+  "ipa": "ˈhæpiəst",
+  "kind": "tap choice"
+ },
+ "easy": {
+  "ipa": "ˈizi",
+  "kind": "base word"
+ },
+ "easier": {
+  "ipa": "ˈiziɚ",
+  "kind": "tap choice"
+ },
+ "teaching": {
+  "ipa": "ˈtitʃɪŋ",
+  "kind": "tap choice"
+ },
+ "leading": {
+  "ipa": "ˈlidɪŋ",
+  "kind": "tap choice"
+ },
+ "defended": {
+  "ipa": "dɪˈfɛndɪd",
+  "kind": "tap choice"
+ },
+ "exploring": {
+  "ipa": "ɪkˈsplɔɹɪŋ",
+  "kind": "tap choice"
+ },
+ "invade": {
+  "ipa": "ɪnˈveɪd",
+  "kind": "base word"
+ },
+ "invaded": {
+  "ipa": "ɪnˈveɪdɪd",
+  "kind": "tap choice"
+ },
+ "quicker": {
+  "ipa": "ˈkwɪkɚ",
+  "kind": "tap choice"
+ },
+ "clearest": {
+  "ipa": "ˈklɪɹəst",
+  "kind": "tap choice"
+ },
+ "nearest": {
+  "ipa": "ˈnɪɹəst",
+  "kind": "tap choice"
+ },
+ "sadder": {
+  "ipa": "ˈsædɚ",
+  "kind": "tap choice"
+ },
+ "slower": {
+  "ipa": "ˈsloʊɚ",
+  "kind": "tap choice"
+ },
+ "later": {
+  "ipa": "ˈleɪtɚ",
+  "kind": "tap choice"
+ },
+ "sudden": {
+  "ipa": "ˈsʌdən",
+  "kind": "base word"
+ },
+ "suddenness": {
+  "ipa": "ˈsʌdənnəs",
+  "kind": "tap choice"
+ },
+ "completed": {
+  "ipa": "kəmˈplitɪd",
+  "kind": "tap choice"
+ },
+ "exact": {
+  "ipa": "ɪɡˈzækt",
+  "kind": "base word"
+ },
+ "exactness": {
+  "ipa": "ɪɡˈzæktnəs",
+  "kind": "tap choice"
+ },
+ "direct": {
+  "ipa": "dəˈɹɛkt",
+  "kind": "base word"
+ },
+ "directed": {
+  "ipa": "dəˈɹɛktɪd",
+  "kind": "tap choice"
+ },
+ "instants": {
+  "ipa": "ˈɪnstənts",
+  "kind": "tap choice"
+ },
+ "perfected": {
+  "ipa": "pɚˈfɛktɪd",
+  "kind": "tap choice"
+ },
+ "hopeless": {
+  "ipa": "ˈhoʊpləs",
+  "kind": "tap choice"
+ },
+ "useless": {
+  "ipa": "ˈjusləs",
+  "kind": "tap choice"
+ },
+ "thankless": {
+  "ipa": "ˈθæŋkləs",
+  "kind": "tap choice"
+ },
+ "painless": {
+  "ipa": "ˈpeɪnləs",
+  "kind": "tap choice"
+ },
+ "ending": {
+  "ipa": "ˈɛndɪŋ",
+  "kind": "tap choice"
+ },
+ "fearful": {
+  "ipa": "ˈfɪɹfəl",
+  "kind": "tap choice"
+ },
+ "harmful": {
+  "ipa": "ˈhɑɹmfəl",
+  "kind": "tap choice"
+ },
+ "power": {
+  "ipa": "ˈpaʊɚ",
+  "kind": "base word"
+ },
+ "respect": {
+  "ipa": "ɹɪˈspɛkt",
+  "kind": "base word"
+ },
+ "respected": {
+  "ipa": "ɹɪˈspɛktɪd",
+  "kind": "tap choice"
+ },
+ "success": {
+  "ipa": "səkˈsɛs",
+  "kind": "base word"
+ },
+ "successes": {
+  "ipa": "səkˈsɛsɪz",
+  "kind": "tap choice"
+ },
+ "regard": {
+  "ipa": "ɹɪˈɡɑɹd",
+  "kind": "base word"
+ },
+ "regarded": {
+  "ipa": "ɹɪˈɡɑɹdɪd",
+  "kind": "tap choice"
+ },
+ "kindest": {
+  "ipa": "ˈkaɪndəst",
+  "kind": "tap choice"
+ },
+ "sicker": {
+  "ipa": "ˈsɪkɚ",
+  "kind": "tap choice"
+ },
+ "weaker": {
+  "ipa": "ˈwikɚ",
+  "kind": "tap choice"
+ },
+ "paying": {
+  "ipa": "ˈpeɪɪŋ",
+  "kind": "tap choice"
+ },
+ "shipping": {
+  "ipa": "ˈʃɪpɪŋ",
+  "kind": "tap choice"
+ },
+ "stated": {
+  "ipa": "ˈsteɪtɪd",
+  "kind": "tap choice"
+ },
+ "treated": {
+  "ipa": "ˈtɹitɪd",
+  "kind": "tap choice"
+ },
+ "agree": {
+  "ipa": "əˈɡɹi",
+  "kind": "base word"
+ },
+ "agreed": {
+  "ipa": "əˈɡɹid",
+  "kind": "tap choice"
+ },
+ "punish": {
+  "ipa": "ˈpʌnɪʃ",
+  "kind": "base word"
+ },
+ "punished": {
+  "ipa": "ˈpʌnɪʃt",
+  "kind": "tap choice"
+ },
+ "settled": {
+  "ipa": "ˈsɛtəld",
+  "kind": "tap choice"
+ },
+ "amend": {
+  "ipa": "əˈmɛnd",
+  "kind": "base word"
+ },
+ "amended": {
+  "ipa": "əˈmɛndɪd",
+  "kind": "tap choice"
+ },
+ "develop": {
+  "ipa": "dɪˈvɛləp",
+  "kind": "base word"
+ },
+ "developed": {
+  "ipa": "dɪˈvɛləpt",
+  "kind": "tap choice"
+ },
+ "emptier": {
+  "ipa": "ˈɛmptiɚ",
+  "kind": "tap choice"
+ },
+ "zampest": {
+  "ipa": "ˈzæmpəst",
+  "say": "ZAMP-est",
+  "kind": "made-up tap choice"
+ },
+ "flumper": {
+  "ipa": "ˈflʌmpɚ",
+  "say": "FLUMP-er",
+  "kind": "made-up tap choice"
+ },
+ "cloggest": {
+  "ipa": "ˈklɑɡəst",
+  "say": "CLOG-est",
+  "kind": "made-up tap choice"
+ },
+ "shugly": {
+  "ipa": "ˈʃʌɡli",
+  "say": "SHUG-lee",
+  "kind": "made-up tap choice"
+ },
+ "zackly": {
+  "ipa": "ˈzækli",
+  "say": "ZACK-lee",
+  "kind": "made-up tap choice"
+ },
+ "plashly": {
+  "ipa": "ˈplæʃli",
+  "say": "PLASH-lee",
+  "kind": "made-up tap choice"
+ },
+ "vempful": {
+  "ipa": "ˈvɛmpfəl",
+  "say": "VEMP-ful",
+  "kind": "made-up tap choice"
+ },
+ "jashless": {
+  "ipa": "ˈdʒæʃləs",
+  "say": "JASH-less",
+  "kind": "made-up tap choice"
+ },
+ "blopful": {
+  "ipa": "ˈblɑpfəl",
+  "say": "BLOP-ful",
+  "kind": "made-up tap choice"
+ },
+ "chabness": {
+  "ipa": "ˈtʃæbnəs",
+  "say": "CHAB-ness",
+  "kind": "made-up tap choice"
+ },
+ "flatchment": {
+  "ipa": "ˈflætʃmənt",
+  "say": "FLATCH-ment",
+  "kind": "made-up tap choice"
+ },
+ "spoutment": {
+  "ipa": "ˈspaʊtmənt",
+  "say": "SPOUT-ment",
+  "kind": "made-up tap choice"
+ }
+}

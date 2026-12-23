@@ -1,0 +1,58 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit S-381 (Claude, Dec 23). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 429; inside: export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    labelEs: 'Quitar la e muda',
+    tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+  },
+
+  long_closed: {
+----- REPLACE it with this exact text -----
+    labelEs: 'Quitar la e muda',
+    tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+  },
+  // S-381 (Claude, Dec 23): Rune Hall. New lines for the Spanish teacher review.
+  er_est: {
+    labelEs: 'Terminaciones -er y -est',
+    tipEs: 'La -er quiere decir "más" y la -est "el más": "fast", "faster", "fastest". La -er también nombra a quien hace algo: "teach", "teacher".',
+    bridgeEs: 'En español usamos otra palabra: más rápido, el más rápido. Y -er es como -dor: defender, defensor; explorar, explorador.',
+  },
+  ly: {
+    labelEs: 'Terminación -ly',
+    tipEs: 'La -ly dice cómo se hace algo. Añade un golpe de voz que suena "li": "quick", "quickly".',
+    bridgeEs: 'Es como -mente en español: rápida, rápidamente.',
+  },
+  ful_less: {
+    labelEs: 'Terminaciones -ful y -less',
+    tipEs: 'La -ful quiere decir "lleno de" y la -less "sin": "careful" (con cuidado), "careless" (sin cuidado).',
+    bridgeEs: 'La -ful se parece a -oso: "painful", doloroso. Para -less, en español usamos la palabra sin: "endless", sin fin.',
+  },
+  ness_ment: {
+    labelEs: 'Terminaciones -ness y -ment',
+    tipEs: 'Convierten una palabra en el nombre de una cosa: "dark", "darkness"; "pay", "payment". Cada una añade un golpe de voz.',
+    bridgeEs: 'La -ness es como -dad o -eza: oscuridad, tristeza. La -ment es como -miento: tratamiento.',
+  },
+  dbl_er: {
+    labelEs: 'Doblar la última letra',
+    tipEs: 'Un golpe de voz, una vocal corta y una consonante al final: dobla esa letra y añade -er o -est: "big", "bigger", "biggest".',
+    bridgeEs: 'Las letras dobles no se dicen dos veces. Solo avisan que la vocal es corta.',
+  },
+  drop_e_er: {
+    labelEs: 'Quitar la e muda',
+    tipEs: 'Si la palabra termina en e muda, quita la e y añade -er o -est: "safe", "safer". Con -ly, -ful y -less la e se queda: "safely", "hopeful".',
+    bridgeEs: 'La vocal sigue siendo larga aunque quites la e: "safer" viene de "safe".',
+  },
+  y_to_i: {
+    labelEs: 'Cambiar la y por i',
+    tipEs: 'Si la palabra termina en consonante e y, cambia la y por i y añade la terminación: "happy", "happier", "happily", "happiness".',
+    bridgeEs: 'En español también cambia una letra a veces: feliz, felices.',
+  },
+
+  long_closed: {
+----- END EDIT -----

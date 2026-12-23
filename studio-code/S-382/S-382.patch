@@ -1,0 +1,414 @@
+diff --git a/src/data/battleOrders.ts b/src/data/battleOrders.ts
+index cbe1215..822f6a1 100644
+--- a/src/data/battleOrders.ts
++++ b/src/data/battleOrders.ts
+@@ -966,6 +966,61 @@ export const W7_L1_BATTLE_ORDERS: BattleOrder[] = [
+   { id: 'w7a48', text: "Flashes of light hit the stone giants.", key: 'flashes', others: ['branches', 'classes'] },
+ ];
+ 
++// S-382 (Claude, Dec 23): Rune Hall battle orders, from docs/W7-L2-ORDERS.md (48, checked decodable for W7-L2 with
++// tools/word_plan/check_passages.py; keys from tools/battle-orders/w7l2_orders.py). The Arc Lance is "the lance", the Rune
++// Golem "the golem" and its shield "the rune shell", the Glyph Wisp "the wisp", the Rift Anchor "the camp". Do not change
++// an order, key or choice without Claude.
++export const W7_L2_BATTLE_ORDERS: BattleOrder[] = [
++  { id: 'w7b01', text: "The rune golems are slower than the stone giants.", key: 'slower', others: ['faster', 'safer'] },
++  { id: 'w7b02', text: "A wisp is the fastest beast in the vault.", key: 'fastest', others: ['biggest', 'easiest'] },
++  { id: 'w7b03', text: "The lance reaches far, so set it back safely.", key: 'safely', others: ['sadly', 'slowly'] },
++  { id: 'w7b04', text: "A zap makes the rune shell useless for a moment.", key: 'useless', others: ['useful', 'endless'] },
++  { id: 'w7b05', text: "The rune shell grows back quickly.", key: 'quickly', others: ['sadly', 'lately'] },
++  { id: 'w7b06', text: "With the shell up, most hits are harmless.", key: 'harmless', others: ['helpless', 'careless'] },
++  { id: 'w7b07', text: "A golem with no shell is helpless. Hit it hard.", key: 'helpless', others: ['hopeful', 'harmless'] },
++  { id: 'w7b08', text: "The wisps are hidden in the darkness.", key: 'darkness', others: ['sickness', 'kindness'] },
++  { id: 'w7b09', text: "A ring of light makes a wisp clearly seen.", key: 'clearly', others: ['nearly', 'slowly'] },
++  { id: 'w7b10', text: "Be careful. Wisps slip past in a flash.", key: 'careful', others: ['painful', 'thankful'] },
++  { id: 'w7b11', text: "A careless plan will not stop a wisp.", key: 'careless', others: ['fearless', 'endless'] },
++  { id: 'w7b12', text: "The roads cross in the middle of the vault.", key: 'middle', others: ['candle', 'little'] },
++  { id: 'w7b13', text: "The crossing is a useful spot for a strong cannon.", key: 'useful', others: ['painful', 'hopeful'] },
++  { id: 'w7b14', text: "No cannon can stand on a rune stone.", key: 'stone', others: ['store', 'stole'] },
++  { id: 'w7b15', text: "Beasts march in from the west door.", key: 'west', others: ['nest', 'vest'] },
++  { id: 'w7b16', text: "More beasts slip in from the north door.", key: 'north', others: ['forth', 'porch'] },
++  { id: 'w7b17', text: "The darker the vault, the bolder the wisps.", key: 'darker', others: ['harder', 'deeper'] },
++  { id: 'w7b18', text: "The golems are the strongest beasts here.", key: 'strongest', others: ['longest', 'fastest'] },
++  { id: 'w7b19', text: "One kind of lance bolt can go through four beasts in a line.", key: 'line', others: ['lane', 'lime'] },
++  { id: 'w7b20', text: "One kind of lance hits much harder.", key: 'harder', others: ['darker', 'faster'] },
++  { id: 'w7b21', text: "A zap will not hurt a storm brute.", key: 'zap', others: ['zip', 'tap'] },
++  { id: 'w7b22', text: "The camp is thankful for each rune you read.", key: 'thankful', others: ['careful', 'helpful'] },
++  { id: 'w7b23', text: "Reading runes is the safest plan.", key: 'safest', others: ['fastest', 'deepest'] },
++  { id: 'w7b24', text: "Sadly, a bow does little to a rune shell.", key: 'sadly', others: ['badly', 'safely'] },
++  { id: 'w7b25', text: "The treatment for a rune shell is a zap.", key: 'treatment', others: ['shipment', 'payment'] },
++  { id: 'w7b26', text: "A shipment of traps just landed at the camp.", key: 'shipment', others: ['statement', 'payment'] },
++  { id: 'w7b27', text: "The scouts sent a statement. More golems are near.", key: 'statement', others: ['settlement', 'agreement'] },
++  { id: 'w7b28', text: "This vault was a settlement long ago.", key: 'settlement', others: ['punishment', 'statement'] },
++  { id: 'w7b29', text: "The stone giants show no weakness to a bow.", key: 'weakness', others: ['sickness', 'sadness'] },
++  { id: 'w7b30', text: "Kindness will not stop a golem. A zap will.", key: 'kindness', others: ['darkness', 'weakness'] },
++  { id: 'w7b31', text: "Happiness is a full camp and an empty road.", key: 'happiness', others: ['emptiness', 'sickness'] },
++  { id: 'w7b32', text: "The swarm is easily blasted when it is slow.", key: 'easily', others: ['happily', 'safely'] },
++  { id: 'w7b33', text: "The crew happily set up the lance.", key: 'happily', others: ['easily', 'sadly'] },
++  { id: 'w7b34', text: "The golems march slowly, but they never stop.", key: 'slowly', others: ['safely', 'deeply'] },
++  { id: 'w7b35', text: "Suddenly, a pack of wisps is at the crossing.", key: 'suddenly', others: ['exactly', 'directly'] },
++  { id: 'w7b36', text: "Aim the lance directly down the road.", key: 'directly', others: ['instantly', 'perfectly'] },
++  { id: 'w7b37', text: "The zap instantly cracked the shell.", key: 'instantly', others: ['suddenly', 'exactly'] },
++  { id: 'w7b38', text: "You timed that blast perfectly.", key: 'perfectly', others: ['completely', 'directly'] },
++  { id: 'w7b39', text: "The shell is completely back. Zap it again.", key: 'completely', others: ['perfectly', 'suddenly'] },
++  { id: 'w7b40', text: "A powerful blast is wasted on a rune shell.", key: 'powerful', others: ['respectful', 'successful'] },
++  { id: 'w7b41', text: "The camp is not powerless. It has you.", key: 'powerless', others: ['regardless', 'fearless'] },
++  { id: 'w7b42', text: "Be fearless. Hold the crossing.", key: 'fearless', others: ['careless', 'helpless'] },
++  { id: 'w7b43', text: "Hold the camp regardless of the swarm.", key: 'regardless', others: ['powerless', 'endless'] },
++  { id: 'w7b44', text: "A successful plan uses a zap, then a blast.", key: 'successful', others: ['respectful', 'powerful'] },
++  { id: 'w7b45', text: "The defender who reads the most wins.", key: 'defender', others: ['invader', 'explorer'] },
++  { id: 'w7b46', text: "An explorer carved runes on these stones.", key: 'explorer', others: ['defender', 'teacher'] },
++  { id: 'w7b47', text: "Each invader must pass the crossing.", key: 'invader', others: ['leader', 'defender'] },
++  { id: 'w7b48', text: "The line of golems seems endless.", key: 'endless', others: ['helpless', 'harmless'] },
++];
++
+ export const BATTLE_ORDER_BANKS: Partial<Record<LevelId, BattleOrder[]>> = {
+   'w3-l5': W3_BATTLE_ORDERS,
+   'w3-l6': W3_L6_BATTLE_ORDERS,
+@@ -985,6 +1040,7 @@ export const BATTLE_ORDER_BANKS: Partial<Record<LevelId, BattleOrder[]>> = {
+   'w6-l4': W6_L4_BATTLE_ORDERS,
+   'w6-l5': W6_L5_BATTLE_ORDERS,
+   'w7-l1': W7_L1_BATTLE_ORDERS,
++  'w7-l2': W7_L2_BATTLE_ORDERS,
+ };
+ 
+ /**
+diff --git a/src/data/buildGround.ts b/src/data/buildGround.ts
+index 35f3768..d4cc523 100644
+--- a/src/data/buildGround.ts
++++ b/src/data/buildGround.ts
+@@ -3075,6 +3075,9 @@ BUILD_GROUND['w7-l1'] = [
+     [53, 159],
+   ];
+ 
++// S-382: Rune Hall (W7-L2) stands in on Vault Gate's map until the World batch, so it shares that ground.
++BUILD_GROUND['w7-l2'] = BUILD_GROUND['w7-l1'];
++
+ // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+ export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+   'w2-l5': [
+diff --git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+index db961e5..49b5ee3 100644
+--- a/src/data/ellSpanish.ts
++++ b/src/data/ellSpanish.ts
+@@ -1287,6 +1287,71 @@ export const WORD_GLOSSES: Record<string, WordGloss> = {
+   collect: { es: 'coleccionar o recoger', enDef: 'To pick up and keep things.' },
+   connect: { es: 'conectar', enDef: 'To join or link things.' },
+   follow: { es: 'seguir', enDef: 'To go after someone.' },
++  // S-382: World 7 Level 2, Rune Hall (Claude, Dec 23). New lines for the Spanish teacher review.
++  faster: { es: 'más rápido', enDef: 'With more speed.' },
++  strongest: { es: 'el más fuerte', enDef: 'With the most power.' },
++  harder: { es: 'más duro o más difícil', enDef: 'More solid; or not as easy.' },
++  bigger: { es: 'más grande', enDef: 'Larger in size.' },
++  biggest: { es: 'el más grande', enDef: 'Largest of all.' },
++  deeper: { es: 'más profundo', enDef: 'Going farther down.' },
++  longest: { es: 'el más largo', enDef: 'Taking the most time or space.' },
++  safer: { es: 'más seguro', enDef: 'With less danger.' },
++  darker: { es: 'más oscuro', enDef: 'With less light.' },
++  happier: { es: 'más feliz', enDef: 'More glad.' },
++  easiest: { es: 'el más fácil', enDef: 'Needing the least work.' },
++  teacher: { es: 'maestro o maestra', enDef: 'A person who helps others learn.' },
++  leader: { es: 'líder', enDef: 'A person others follow.' },
++  defender: { es: 'defensor', enDef: 'One who keeps others safe from attack.' },
++  explorer: { es: 'explorador', enDef: 'One who travels to find new places.' },
++  invader: { es: 'invasor', enDef: 'One who enters a place by force.' },
++  quickly: { es: 'rápidamente', enDef: 'With speed.' },
++  clearly: { es: 'claramente', enDef: 'In a way that is easy to see or hear.' },
++  nearly: { es: 'casi', enDef: 'Almost.' },
++  sadly: { es: 'tristemente', enDef: 'In a way that shows you are not happy.' },
++  deeply: { es: 'profundamente', enDef: 'Far down; or very much.' },
++  safely: { es: 'de forma segura', enDef: 'Without getting hurt.' },
++  happily: { es: 'felizmente', enDef: 'In a glad way.' },
++  easily: { es: 'fácilmente', enDef: 'With no trouble.' },
++  slowly: { es: 'lentamente', enDef: 'At a low speed.' },
++  lately: { es: 'últimamente', enDef: 'In the days just before now.' },
++  suddenly: { es: 'de repente', enDef: 'Quickly, when no one expects it.' },
++  completely: { es: 'completamente', enDef: 'In every way; all the way.' },
++  exactly: { es: 'exactamente', enDef: 'With no mistake; just right.' },
++  directly: { es: 'directamente', enDef: 'In a straight way, with no stops.' },
++  instantly: { es: 'al instante', enDef: 'Right away.' },
++  perfectly: { es: 'perfectamente', enDef: 'With no mistakes at all.' },
++  careful: { es: 'cuidadoso', enDef: 'Trying not to make a mistake or get hurt.' },
++  helpful: { es: 'servicial o útil', enDef: 'Making things easier for someone.' },
++  hopeful: { es: 'esperanzado', enDef: 'Thinking something good will happen.' },
++  useful: { es: 'útil', enDef: 'Good for getting a job done.' },
++  thankful: { es: 'agradecido', enDef: 'Glad about what someone did for you.' },
++  painful: { es: 'doloroso', enDef: 'Hurting a lot.' },
++  endless: { es: 'sin fin', enDef: 'Going on and on.' },
++  helpless: { es: 'indefenso', enDef: 'Not able to take care of yourself.' },
++  careless: { es: 'descuidado', enDef: 'Not thinking about what you do.' },
++  fearless: { es: 'sin miedo', enDef: 'Not afraid of anything.' },
++  harmless: { es: 'inofensivo', enDef: 'Not able to hurt anyone.' },
++  powerful: { es: 'poderoso', enDef: 'Very strong.' },
++  respectful: { es: 'respetuoso', enDef: 'Polite; showing that others matter.' },
++  successful: { es: 'exitoso', enDef: 'Getting the result you wanted.' },
++  powerless: { es: 'sin poder', enDef: 'Not able to do anything about it.' },
++  regardless: { es: 'a pesar de todo', enDef: 'No matter what.' },
++  darkness: { es: 'oscuridad', enDef: 'A time or place with no light.' },
++  kindness: { es: 'amabilidad', enDef: 'Being good to others.' },
++  sickness: { es: 'enfermedad', enDef: 'Being ill.' },
++  weakness: { es: 'debilidad', enDef: 'A lack of strength; or a weak spot.' },
++  sadness: { es: 'tristeza', enDef: 'The feeling of not being happy.' },
++  happiness: { es: 'felicidad', enDef: 'The feeling of being glad.' },
++  payment: { es: 'pago', enDef: 'Money given for something.' },
++  shipment: { es: 'envío', enDef: 'A load of goods sent somewhere.' },
++  statement: { es: 'declaración', enDef: 'Something a person says or writes.' },
++  treatment: { es: 'tratamiento', enDef: 'Care that helps you get well.' },
++  agreement: { es: 'acuerdo', enDef: 'When people decide on the same thing.' },
++  punishment: { es: 'castigo', enDef: 'What happens to you for breaking a rule.' },
++  settlement: { es: 'asentamiento o acuerdo', enDef: 'A place where people come to live; or a deal.' },
++  amendment: { es: 'enmienda', enDef: 'A change made to a law.' },
++  development: { es: 'desarrollo', enDef: 'Growth or change over time.' },
++  emptiness: { es: 'vacío', enDef: 'Having nothing inside.' },
+   // S-369: World 7 Level 1, Vault Gate (Claude, Dec 22). New lines for the Spanish teacher review.
+   days: { es: 'días', enDef: 'More than one day.' },
+   things: { es: 'cosas', enDef: 'More than one object.' },
+@@ -2554,6 +2619,16 @@ export const SPANISH_CUTSCENE_CAPTIONS: Record<string, string[]> = {
+   'w7-l01-def-v1-1': [
+     'Las criaturas del rift tomaron el campamento. Reagrúpate e inténtalo de nuevo.',
+   ],
++  // S-382 (Claude). New lines for the Spanish teacher review.
++  'w7-l02-open-v1-1': [
++    'En lo profundo de la bóveda hay dos puertas abiertas, y entran golems de runas. Ahora las terminaciones forman palabras más largas: -er, -est, -ly, -ful, -less, -ness y -ment. Lee la palabra base, luego su terminación, y defiende el campamento.',
++  ],
++  'w7-l02-vic-v1-1': [
++    'Las runas se apagaron y las dos puertas están cerradas. El campamento está a salvo.',
++  ],
++  'w7-l02-def-v1-1': [
++    'Las criaturas del rift tomaron el campamento. Reagrúpate e inténtalo de nuevo.',
++  ],
+   'w5-l04-def-v1-1': [
+     'Las criaturas del rift tomaron la cresta. Reagrúpate e inténtalo de nuevo.',
+   ],
+diff --git a/src/data/level1.ts b/src/data/level1.ts
+index 34e5dd3..3a2d483 100644
+--- a/src/data/level1.ts
++++ b/src/data/level1.ts
+@@ -1,7 +1,7 @@
+ export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6' | 'w7';
+ export type VowelKey = 'a' | 'e' | 'i' | 'o' | 'u';
+ export type PatternKey = VowelKey | (string & {});
+-export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | 'w6-l2' | 'w6-l3' | 'w6-l4' | 'w6-l5' | 'w7-l1' | (string & {});
++export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | 'w6-l2' | 'w6-l3' | 'w6-l4' | 'w6-l5' | 'w7-l1' | 'w7-l2' | (string & {});
+ export type DifficultyId = 'easy' | 'normal' | 'hard' | 'expert';
+ 
+ export interface DifficultyConfig {
+@@ -13505,7 +13505,7 @@ export const W7_LEVEL1: LevelConfig = {
+     'An ancient gate has opened, and its road splits around a sunken floor. Hold the camp while you read words with endings.',
+   wordsSummary: 'base words with endings: plan|s, box|es, jump|ed, hop|ing, plus runes',
+   rewardSummary: 'Vault Gate held',
+-  nextLevelId: undefined,
++  nextLevelId: 'w7-l2', // S-382
+   vowels: ['s_es', 'ed', 'ing'],
+   runeRate: 0.15,
+   realWords: W7_L1_REAL_WORDS,
+@@ -13598,6 +13598,173 @@ export const W7_LEVEL1: LevelConfig = {
+   trapPower: undefined,
+ };
+ 
++// ---------------------------------------------------------------------------
++// S-382 (Claude, Dec 23): World 7 · Level 2, Rune Hall. Endings that build longer words: -er and -est, -ly, -ful and -less,
++// -ness and -ment (S-381). The tiles are the base and the ending (dark | ness, bigg | er, happi | ness); the sounds come from
++// src/data/endingWords.ts. Runes are tap only (noSpeak). Rows written by tools/studio-tests/w7l2_list.py in the director's
++// repo: do not add, drop or change a row without Claude. Until the World batch it borrows Vault Gate's map, towers, waves
++// and health (stand-in).
++// ---------------------------------------------------------------------------
++export const W7_L2_REAL_WORDS: WordEntry[] = [
++  { w: 'faster', kind: 'real', pattern: 'er_est', tiles: ['fast', 'er'], targetTileIdx: 1, options: ['fastest', 'fast'], es: 'más rápido' },
++  { w: 'strongest', kind: 'real', pattern: 'er_est', tiles: ['strong', 'est'], targetTileIdx: 1, options: ['stronger', 'strong'], es: 'el más fuerte' },
++  { w: 'harder', kind: 'real', pattern: 'er_est', tiles: ['hard', 'er'], targetTileIdx: 1, options: ['hardest', 'hard'], es: 'más duro o más difícil' },
++  { w: 'bigger', kind: 'real', pattern: 'er_est', tiles: ['bigg', 'er'], targetTileIdx: 1, options: ['biggest', 'big'], es: 'más grande' },
++  { w: 'biggest', kind: 'real', pattern: 'er_est', tiles: ['bigg', 'est'], targetTileIdx: 1, options: ['bigger', 'big'], es: 'el más grande' },
++  { w: 'deeper', kind: 'real', pattern: 'er_est', tiles: ['deep', 'er'], targetTileIdx: 1, options: ['deepest', 'deep'], es: 'más profundo' },
++  { w: 'longest', kind: 'real', pattern: 'er_est', tiles: ['long', 'est'], targetTileIdx: 1, options: ['longer', 'long'], es: 'el más largo' },
++  { w: 'safer', kind: 'real', pattern: 'er_est', tiles: ['saf', 'er'], targetTileIdx: 1, options: ['safest', 'safe'], es: 'más seguro' },
++  { w: 'darker', kind: 'real', pattern: 'er_est', tiles: ['dark', 'er'], targetTileIdx: 1, options: ['darkest', 'dark'], es: 'más oscuro' },
++  { w: 'happier', kind: 'real', pattern: 'er_est', tiles: ['happi', 'er'], targetTileIdx: 1, options: ['happiest', 'happy'], es: 'más feliz' },
++  { w: 'easiest', kind: 'real', pattern: 'er_est', tiles: ['easi', 'est'], targetTileIdx: 1, options: ['easier', 'easy'], es: 'el más fácil' },
++  { w: 'teacher', kind: 'real', pattern: 'er_est', tiles: ['teach', 'er'], targetTileIdx: 1, options: ['teaching', 'teach'], es: 'maestro o maestra' },
++  { w: 'leader', kind: 'real', pattern: 'er_est', tiles: ['lead', 'er'], targetTileIdx: 1, options: ['leading', 'lead'], es: 'líder', cognate: true },
++  { w: 'defender', kind: 'real', pattern: 'er_est', tiles: ['defend', 'er'], targetTileIdx: 1, options: ['defended', 'defend'], es: 'defensor', cognate: true },
++  { w: 'explorer', kind: 'real', pattern: 'er_est', tiles: ['explor', 'er'], targetTileIdx: 1, options: ['exploring', 'explore'], es: 'explorador', cognate: true },
++  { w: 'invader', kind: 'real', pattern: 'er_est', tiles: ['invad', 'er'], targetTileIdx: 1, options: ['invaded', 'invade'], es: 'invasor', cognate: true },
++  { w: 'quickly', kind: 'real', pattern: 'ly', tiles: ['quick', 'ly'], targetTileIdx: 1, options: ['quicker', 'quick'], es: 'rápidamente' },
++  { w: 'clearly', kind: 'real', pattern: 'ly', tiles: ['clear', 'ly'], targetTileIdx: 1, options: ['clearest', 'clear'], es: 'claramente', cognate: true },
++  { w: 'nearly', kind: 'real', pattern: 'ly', tiles: ['near', 'ly'], targetTileIdx: 1, options: ['nearest', 'near'], es: 'casi' },
++  { w: 'sadly', kind: 'real', pattern: 'ly', tiles: ['sad', 'ly'], targetTileIdx: 1, options: ['sadder', 'sad'], es: 'tristemente' },
++  { w: 'deeply', kind: 'real', pattern: 'ly', tiles: ['deep', 'ly'], targetTileIdx: 1, options: ['deepest', 'deep'], es: 'profundamente' },
++  { w: 'safely', kind: 'real', pattern: 'ly', tiles: ['safe', 'ly'], targetTileIdx: 1, options: ['safest', 'safe'], es: 'de forma segura' },
++  { w: 'happily', kind: 'real', pattern: 'ly', tiles: ['happi', 'ly'], targetTileIdx: 1, options: ['happiest', 'happy'], es: 'felizmente' },
++  { w: 'easily', kind: 'real', pattern: 'ly', tiles: ['easi', 'ly'], targetTileIdx: 1, options: ['easier', 'easy'], es: 'fácilmente' },
++  { w: 'slowly', kind: 'real', pattern: 'ly', tiles: ['slow', 'ly'], targetTileIdx: 1, options: ['slower', 'slow'], es: 'lentamente' },
++  { w: 'lately', kind: 'real', pattern: 'ly', tiles: ['late', 'ly'], targetTileIdx: 1, options: ['later', 'late'], es: 'últimamente' },
++  { w: 'suddenly', kind: 'real', pattern: 'ly', tiles: ['sudden', 'ly'], targetTileIdx: 1, options: ['suddenness', 'sudden'], es: 'de repente' },
++  { w: 'completely', kind: 'real', pattern: 'ly', tiles: ['complete', 'ly'], targetTileIdx: 1, options: ['completed', 'complete'], es: 'completamente', cognate: true },
++  { w: 'exactly', kind: 'real', pattern: 'ly', tiles: ['exact', 'ly'], targetTileIdx: 1, options: ['exactness', 'exact'], es: 'exactamente', cognate: true },
++  { w: 'directly', kind: 'real', pattern: 'ly', tiles: ['direct', 'ly'], targetTileIdx: 1, options: ['directed', 'direct'], es: 'directamente', cognate: true },
++  { w: 'instantly', kind: 'real', pattern: 'ly', tiles: ['instant', 'ly'], targetTileIdx: 1, options: ['instants', 'instant'], es: 'al instante', cognate: true },
++  { w: 'perfectly', kind: 'real', pattern: 'ly', tiles: ['perfect', 'ly'], targetTileIdx: 1, options: ['perfected', 'perfect'], es: 'perfectamente', cognate: true },
++  { w: 'careful', kind: 'real', pattern: 'ful_less', tiles: ['care', 'ful'], targetTileIdx: 1, options: ['careless', 'care'], es: 'cuidadoso' },
++  { w: 'helpful', kind: 'real', pattern: 'ful_less', tiles: ['help', 'ful'], targetTileIdx: 1, options: ['helpless', 'help'], es: 'servicial o útil' },
++  { w: 'hopeful', kind: 'real', pattern: 'ful_less', tiles: ['hope', 'ful'], targetTileIdx: 1, options: ['hopeless', 'hope'], es: 'esperanzado' },
++  { w: 'useful', kind: 'real', pattern: 'ful_less', tiles: ['use', 'ful'], targetTileIdx: 1, options: ['useless', 'use'], es: 'útil', cognate: true },
++  { w: 'thankful', kind: 'real', pattern: 'ful_less', tiles: ['thank', 'ful'], targetTileIdx: 1, options: ['thankless', 'thank'], es: 'agradecido' },
++  { w: 'painful', kind: 'real', pattern: 'ful_less', tiles: ['pain', 'ful'], targetTileIdx: 1, options: ['painless', 'pain'], es: 'doloroso' },
++  { w: 'endless', kind: 'real', pattern: 'ful_less', tiles: ['end', 'less'], targetTileIdx: 1, options: ['ending', 'end'], es: 'sin fin' },
++  { w: 'helpless', kind: 'real', pattern: 'ful_less', tiles: ['help', 'less'], targetTileIdx: 1, options: ['helpful', 'help'], es: 'indefenso' },
++  { w: 'careless', kind: 'real', pattern: 'ful_less', tiles: ['care', 'less'], targetTileIdx: 1, options: ['careful', 'care'], es: 'descuidado' },
++  { w: 'fearless', kind: 'real', pattern: 'ful_less', tiles: ['fear', 'less'], targetTileIdx: 1, options: ['fearful', 'fear'], es: 'sin miedo' },
++  { w: 'harmless', kind: 'real', pattern: 'ful_less', tiles: ['harm', 'less'], targetTileIdx: 1, options: ['harmful', 'harm'], es: 'inofensivo' },
++  { w: 'powerful', kind: 'real', pattern: 'ful_less', tiles: ['power', 'ful'], targetTileIdx: 1, options: ['powerless', 'power'], es: 'poderoso' },
++  { w: 'respectful', kind: 'real', pattern: 'ful_less', tiles: ['respect', 'ful'], targetTileIdx: 1, options: ['respected', 'respect'], es: 'respetuoso', cognate: true },
++  { w: 'successful', kind: 'real', pattern: 'ful_less', tiles: ['success', 'ful'], targetTileIdx: 1, options: ['successes', 'success'], es: 'exitoso' },
++  { w: 'powerless', kind: 'real', pattern: 'ful_less', tiles: ['power', 'less'], targetTileIdx: 1, options: ['powerful', 'power'], es: 'sin poder' },
++  { w: 'regardless', kind: 'real', pattern: 'ful_less', tiles: ['regard', 'less'], targetTileIdx: 1, options: ['regarded', 'regard'], es: 'a pesar de todo' },
++  { w: 'darkness', kind: 'real', pattern: 'ness_ment', tiles: ['dark', 'ness'], targetTileIdx: 1, options: ['darkest', 'dark'], es: 'oscuridad' },
++  { w: 'kindness', kind: 'real', pattern: 'ness_ment', tiles: ['kind', 'ness'], targetTileIdx: 1, options: ['kindest', 'kind'], es: 'amabilidad' },
++  { w: 'sickness', kind: 'real', pattern: 'ness_ment', tiles: ['sick', 'ness'], targetTileIdx: 1, options: ['sicker', 'sick'], es: 'enfermedad' },
++  { w: 'weakness', kind: 'real', pattern: 'ness_ment', tiles: ['weak', 'ness'], targetTileIdx: 1, options: ['weaker', 'weak'], es: 'debilidad' },
++  { w: 'sadness', kind: 'real', pattern: 'ness_ment', tiles: ['sad', 'ness'], targetTileIdx: 1, options: ['sadly', 'sad'], es: 'tristeza' },
++  { w: 'happiness', kind: 'real', pattern: 'ness_ment', tiles: ['happi', 'ness'], targetTileIdx: 1, options: ['happily', 'happy'], es: 'felicidad' },
++  { w: 'payment', kind: 'real', pattern: 'ness_ment', tiles: ['pay', 'ment'], targetTileIdx: 1, options: ['paying', 'pay'], es: 'pago' },
++  { w: 'shipment', kind: 'real', pattern: 'ness_ment', tiles: ['ship', 'ment'], targetTileIdx: 1, options: ['shipping', 'ship'], es: 'envío' },
++  { w: 'statement', kind: 'real', pattern: 'ness_ment', tiles: ['state', 'ment'], targetTileIdx: 1, options: ['stated', 'state'], es: 'declaración' },
++  { w: 'treatment', kind: 'real', pattern: 'ness_ment', tiles: ['treat', 'ment'], targetTileIdx: 1, options: ['treated', 'treat'], es: 'tratamiento', cognate: true },
++  { w: 'agreement', kind: 'real', pattern: 'ness_ment', tiles: ['agree', 'ment'], targetTileIdx: 1, options: ['agreed', 'agree'], es: 'acuerdo' },
++  { w: 'punishment', kind: 'real', pattern: 'ness_ment', tiles: ['punish', 'ment'], targetTileIdx: 1, options: ['punished', 'punish'], es: 'castigo' },
++  { w: 'settlement', kind: 'real', pattern: 'ness_ment', tiles: ['settle', 'ment'], targetTileIdx: 1, options: ['settled', 'settle'], es: 'asentamiento o acuerdo' },
++  { w: 'amendment', kind: 'real', pattern: 'ness_ment', tiles: ['amend', 'ment'], targetTileIdx: 1, options: ['amended', 'amend'], es: 'enmienda' },
++  { w: 'development', kind: 'real', pattern: 'ness_ment', tiles: ['develop', 'ment'], targetTileIdx: 1, options: ['developed', 'develop'], es: 'desarrollo' },
++  { w: 'emptiness', kind: 'real', pattern: 'ness_ment', tiles: ['empti', 'ness'], targetTileIdx: 1, options: ['emptier', 'empty'], es: 'vacío' },
++];
++
++export const W7_L2_RUNES: WordEntry[] = [
++  { w: 'zumpest', kind: 'rune', pattern: 'er_est', tiles: ['zump', 'est'], targetTileIdx: 1, options: ['zampest', 'zump'], azureRef: 'zumpest', noSpeak: true },
++  { w: 'flimper', kind: 'rune', pattern: 'er_est', tiles: ['flimp', 'er'], targetTileIdx: 1, options: ['flumper', 'flimp'], azureRef: 'flimper', noSpeak: true },
++  { w: 'cluggest', kind: 'rune', pattern: 'er_est', tiles: ['clugg', 'est'], targetTileIdx: 1, options: ['cloggest', 'clug'], azureRef: 'cluggest', noSpeak: true },
++  { w: 'shogly', kind: 'rune', pattern: 'ly', tiles: ['shog', 'ly'], targetTileIdx: 1, options: ['shugly', 'shog'], azureRef: 'shogly', noSpeak: true },
++  { w: 'zockly', kind: 'rune', pattern: 'ly', tiles: ['zock', 'ly'], targetTileIdx: 1, options: ['zackly', 'zock'], azureRef: 'zockly', noSpeak: true },
++  { w: 'plishly', kind: 'rune', pattern: 'ly', tiles: ['plish', 'ly'], targetTileIdx: 1, options: ['plashly', 'plish'], azureRef: 'plishly', noSpeak: true },
++  { w: 'vumpful', kind: 'rune', pattern: 'ful_less', tiles: ['vump', 'ful'], targetTileIdx: 1, options: ['vempful', 'vump'], azureRef: 'vumpful', noSpeak: true },
++  { w: 'jeshless', kind: 'rune', pattern: 'ful_less', tiles: ['jesh', 'less'], targetTileIdx: 1, options: ['jashless', 'jesh'], azureRef: 'jeshless', noSpeak: true },
++  { w: 'blapful', kind: 'rune', pattern: 'ful_less', tiles: ['blap', 'ful'], targetTileIdx: 1, options: ['blopful', 'blap'], azureRef: 'blapful', noSpeak: true },
++  { w: 'chibness', kind: 'rune', pattern: 'ness_ment', tiles: ['chib', 'ness'], targetTileIdx: 1, options: ['chabness', 'chib'], azureRef: 'chibness', noSpeak: true },
++  { w: 'flotchment', kind: 'rune', pattern: 'ness_ment', tiles: ['flotch', 'ment'], targetTileIdx: 1, options: ['flatchment', 'flotch'], azureRef: 'flotchment', noSpeak: true },
++  { w: 'spoitment', kind: 'rune', pattern: 'ness_ment', tiles: ['spoit', 'ment'], targetTileIdx: 1, options: ['spoutment', 'spoit'], azureRef: 'spoitment', noSpeak: true },
++];
++
++export const W7_L2_CUTSCENES: Record<CutsceneId, CutsceneScript> = {
++  opening: {
++    id: 'opening',
++    title: 'Rune Hall',
++    subtitle: 'World 7 · Level 2 Opening',
++    beats: [
++      {
++        id: 'w7-l02-open-v1-1',
++        image: '/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Deep in the vault, two old doors stand open, and rune golems are marching in. Now endings build longer words: -er, -est, -ly, -ful, -less, -ness and -ment. Read the base word, then its ending, and hold the camp.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  victory: {
++    id: 'victory',
++    title: 'Rune Hall Held',
++    subtitle: 'World 7 · Level 2 Victory',
++    beats: [
++      {
++        id: 'w7-l02-vic-v1-1',
++        image: '/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg',
++        motion: 'lift',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'The runes are dark, and both doors are shut. The camp is safe.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  defeat: {
++    id: 'defeat',
++    title: 'The Camp Fell',
++    subtitle: 'World 7 · Level 2 Defeat',
++    beats: [
++      {
++        id: 'w7-l02-def-v1-1',
++        image: '/src/assets/images/cutscene_defeat_breach_1795457392970.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Rift creatures took the camp. Regroup and try again.',
++        ],
++        accent: 'crimson',
++      },
++    ],
++  },
++};
++
++export const W7_LEVEL2: LevelConfig = {
++  ...W7_LEVEL1,
++  id: 'w7-l2',
++  num: 2,
++  name: 'Rune Hall',
++  headline: 'Hold Rune Hall',
++  description:
++    'Two doors stand open in a hall of carved rune stones, and their roads cross. Hold the camp while you read longer words, built from a base and an ending.',
++  wordsSummary: 'base words with endings: fast|er, quick|ly, care|less, dark|ness, plus runes',
++  rewardSummary: 'Rune Hall held',
++  nextLevelId: undefined,
++  vowels: ['er_est', 'ly', 'ful_less', 'ness_ment'],
++  runeRate: 0.15,
++  realWords: W7_L2_REAL_WORDS,
++  runes: W7_L2_RUNES,
++  cutscenes: W7_L2_CUTSCENES,
++};
++
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+ W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+   { hp: 1.0, groups: [
+@@ -13664,6 +13831,7 @@ export const LEVELS: Record<string, LevelConfig> = {
+   'w6-l4': W6_LEVEL4,
+   'w6-l5': W6_LEVEL5,
+   'w7-l1': W7_LEVEL1,
++  'w7-l2': W7_LEVEL2,
+ };
+ 
+ export const LEVEL_ORDER: LevelId[] = [
+@@ -13699,6 +13867,7 @@ export const LEVEL_ORDER: LevelId[] = [
+   'w6-l4',
+   'w6-l5',
+   'w7-l1',
++  'w7-l2',
+ ];
+ 
+ export interface WorldDef {
+@@ -13759,7 +13928,7 @@ export const WORLDS: Record<string, WorldDef> = {
+     num: 7,
+     name: 'World 7: The Sunken Vault',
+     subtitle: 'Words with Endings (-s, -ed, -ing and more) · The Old Vault',
+-    levelIds: ['w7-l1'],
++    levelIds: ['w7-l1', 'w7-l2'],
+   },
+ };
+ export const WORLD_ORDER: WorldId[] = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7'];
+diff --git a/src/game/sprites.ts b/src/game/sprites.ts
+index 2a18ad5..5ec725f 100644
+--- a/src/game/sprites.ts
++++ b/src/game/sprites.ts
+@@ -139,6 +139,7 @@ export const MAP_URLS: Record<LevelId, string> = {
+   'w6-l4': '/src/assets/images/map_w6_l4_storm_gantry_1797795462228.jpg', // S-331
+   'w6-l5': '/src/assets/images/map_w6_l5_overlord_spire_1797947591203.jpg', // S-363
+   'w7-l1': '/src/assets/images/map_w7_l1_vault_gate_1797957830090.jpg', // S-374
++  'w7-l2': '/src/assets/images/map_w7_l1_vault_gate_1797957830090.jpg', // S-382: stand-in until the World batch
+ };
+ 
+ export const SPRITE_URLS: Record<SpriteKey, string> = {

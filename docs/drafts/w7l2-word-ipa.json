@@ -1,0 +1,335 @@
+{
+ "_note": "S-383: Rune Hall words, made-up words and four endings. ipa = how it sounds; say = the text to give the voice.",
+ "faster": {
+  "ipa": "ˈfæstɚ",
+  "kind": "real word"
+ },
+ "strongest": {
+  "ipa": "ˈstɹɔŋɡəst",
+  "kind": "real word"
+ },
+ "harder": {
+  "ipa": "ˈhɑɹdɚ",
+  "kind": "real word"
+ },
+ "bigger": {
+  "ipa": "ˈbɪɡɚ",
+  "kind": "real word"
+ },
+ "biggest": {
+  "ipa": "ˈbɪɡəst",
+  "kind": "real word"
+ },
+ "deeper": {
+  "ipa": "ˈdipɚ",
+  "kind": "real word"
+ },
+ "longest": {
+  "ipa": "ˈlɔŋɡəst",
+  "kind": "real word"
+ },
+ "safer": {
+  "ipa": "ˈseɪfɚ",
+  "kind": "real word"
+ },
+ "darker": {
+  "ipa": "ˈdɑɹkɚ",
+  "kind": "real word"
+ },
+ "happier": {
+  "ipa": "ˈhæpiɚ",
+  "kind": "real word"
+ },
+ "easiest": {
+  "ipa": "ˈiziəst",
+  "kind": "real word"
+ },
+ "teacher": {
+  "ipa": "ˈtitʃɚ",
+  "kind": "real word"
+ },
+ "leader": {
+  "ipa": "ˈlidɚ",
+  "kind": "real word"
+ },
+ "defender": {
+  "ipa": "dɪˈfɛndɚ",
+  "kind": "real word"
+ },
+ "explorer": {
+  "ipa": "ɪkˈsplɔɹɚ",
+  "kind": "real word"
+ },
+ "invader": {
+  "ipa": "ɪnˈveɪdɚ",
+  "kind": "real word"
+ },
+ "clearly": {
+  "ipa": "ˈklɪɹli",
+  "kind": "real word"
+ },
+ "nearly": {
+  "ipa": "ˈnɪɹli",
+  "kind": "real word"
+ },
+ "sadly": {
+  "ipa": "ˈsædli",
+  "kind": "real word"
+ },
+ "deeply": {
+  "ipa": "ˈdipli",
+  "kind": "real word"
+ },
+ "safely": {
+  "ipa": "ˈseɪfli",
+  "kind": "real word"
+ },
+ "happily": {
+  "ipa": "ˈhæpəli",
+  "kind": "real word"
+ },
+ "easily": {
+  "ipa": "ˈizəli",
+  "kind": "real word"
+ },
+ "slowly": {
+  "ipa": "ˈsloʊli",
+  "kind": "real word"
+ },
+ "lately": {
+  "ipa": "ˈleɪtli",
+  "kind": "real word"
+ },
+ "suddenly": {
+  "ipa": "ˈsʌdənli",
+  "kind": "real word"
+ },
+ "completely": {
+  "ipa": "kəmˈplitli",
+  "kind": "real word"
+ },
+ "exactly": {
+  "ipa": "ɪɡˈzæktli",
+  "kind": "real word"
+ },
+ "directly": {
+  "ipa": "dəˈɹɛktli",
+  "kind": "real word"
+ },
+ "instantly": {
+  "ipa": "ˈɪnstəntli",
+  "kind": "real word"
+ },
+ "perfectly": {
+  "ipa": "ˈpɝfɪktli",
+  "kind": "real word"
+ },
+ "careful": {
+  "ipa": "ˈkɛɹfəl",
+  "kind": "real word"
+ },
+ "helpful": {
+  "ipa": "ˈhɛlpfəl",
+  "kind": "real word"
+ },
+ "hopeful": {
+  "ipa": "ˈhoʊpfəl",
+  "kind": "real word"
+ },
+ "useful": {
+  "ipa": "ˈjusfəl",
+  "kind": "real word"
+ },
+ "thankful": {
+  "ipa": "ˈθæŋkfəl",
+  "kind": "real word"
+ },
+ "painful": {
+  "ipa": "ˈpeɪnfəl",
+  "kind": "real word"
+ },
+ "endless": {
+  "ipa": "ˈɛndləs",
+  "kind": "real word"
+ },
+ "helpless": {
+  "ipa": "ˈhɛlpləs",
+  "kind": "real word"
+ },
+ "careless": {
+  "ipa": "ˈkɛɹləs",
+  "kind": "real word"
+ },
+ "fearless": {
+  "ipa": "ˈfɪɹləs",
+  "kind": "real word"
+ },
+ "harmless": {
+  "ipa": "ˈhɑɹmləs",
+  "kind": "real word"
+ },
+ "powerful": {
+  "ipa": "ˈpaʊɚfəl",
+  "kind": "real word"
+ },
+ "respectful": {
+  "ipa": "ɹɪˈspɛktfəl",
+  "kind": "real word"
+ },
+ "successful": {
+  "ipa": "səkˈsɛsfəl",
+  "kind": "real word"
+ },
+ "powerless": {
+  "ipa": "ˈpaʊɚləs",
+  "kind": "real word"
+ },
+ "regardless": {
+  "ipa": "ɹɪˈɡɑɹdləs",
+  "kind": "real word"
+ },
+ "darkness": {
+  "ipa": "ˈdɑɹknəs",
+  "kind": "real word"
+ },
+ "kindness": {
+  "ipa": "ˈkaɪndnəs",
+  "kind": "real word"
+ },
+ "sickness": {
+  "ipa": "ˈsɪknəs",
+  "kind": "real word"
+ },
+ "weakness": {
+  "ipa": "ˈwiknəs",
+  "kind": "real word"
+ },
+ "sadness": {
+  "ipa": "ˈsædnəs",
+  "kind": "real word"
+ },
+ "happiness": {
+  "ipa": "ˈhæpinəs",
+  "kind": "real word"
+ },
+ "payment": {
+  "ipa": "ˈpeɪmənt",
+  "kind": "real word"
+ },
+ "shipment": {
+  "ipa": "ˈʃɪpmənt",
+  "kind": "real word"
+ },
+ "statement": {
+  "ipa": "ˈsteɪtmənt",
+  "kind": "real word"
+ },
+ "treatment": {
+  "ipa": "ˈtɹitmənt",
+  "kind": "real word"
+ },
+ "agreement": {
+  "ipa": "əˈɡɹimənt",
+  "kind": "real word"
+ },
+ "punishment": {
+  "ipa": "ˈpʌnɪʃmənt",
+  "kind": "real word"
+ },
+ "settlement": {
+  "ipa": "ˈsɛtəlmənt",
+  "kind": "real word"
+ },
+ "amendment": {
+  "ipa": "əˈmɛndmənt",
+  "kind": "real word"
+ },
+ "development": {
+  "ipa": "dɪˈvɛləpmənt",
+  "kind": "real word"
+ },
+ "emptiness": {
+  "ipa": "ˈɛmptinəs",
+  "kind": "real word"
+ },
+ "zumpest": {
+  "ipa": "ˈzʌmpəst",
+  "say": "ZUMP-est",
+  "kind": "made up"
+ },
+ "flimper": {
+  "ipa": "ˈflɪmpɚ",
+  "say": "FLIMP-er",
+  "kind": "made up"
+ },
+ "cluggest": {
+  "ipa": "ˈklʌɡəst",
+  "say": "CLUG-est",
+  "kind": "made up"
+ },
+ "shogly": {
+  "ipa": "ˈʃɑɡli",
+  "say": "SHOG-lee",
+  "kind": "made up"
+ },
+ "zockly": {
+  "ipa": "ˈzɑkli",
+  "say": "ZOCK-lee",
+  "kind": "made up"
+ },
+ "plishly": {
+  "ipa": "ˈplɪʃli",
+  "say": "PLISH-lee",
+  "kind": "made up"
+ },
+ "vumpful": {
+  "ipa": "ˈvʌmpfəl",
+  "say": "VUMP-ful",
+  "kind": "made up"
+ },
+ "jeshless": {
+  "ipa": "ˈdʒɛʃləs",
+  "say": "JESH-less",
+  "kind": "made up"
+ },
+ "blapful": {
+  "ipa": "ˈblæpfəl",
+  "say": "BLAP-ful",
+  "kind": "made up"
+ },
+ "chibness": {
+  "ipa": "ˈtʃɪbnəs",
+  "say": "CHIB-ness",
+  "kind": "made up"
+ },
+ "flotchment": {
+  "ipa": "ˈflɑtʃmənt",
+  "say": "FLOTCH-ment",
+  "kind": "made up"
+ },
+ "spoitment": {
+  "ipa": "ˈspɔɪtmənt",
+  "say": "SPOYT-ment",
+  "kind": "made up"
+ },
+ "syl:est": {
+  "ipa": "əst",
+  "say": "est, as at the end of fastest",
+  "kind": "ending"
+ },
+ "syl:ful": {
+  "ipa": "fəl",
+  "say": "full, as at the end of careful",
+  "kind": "ending"
+ },
+ "syl:less": {
+  "ipa": "ləs",
+  "say": "less, as at the end of endless",
+  "kind": "ending"
+ },
+ "syl:ness": {
+  "ipa": "nəs",
+  "say": "ness, as at the end of darkness",
+  "kind": "ending"
+ }
+}

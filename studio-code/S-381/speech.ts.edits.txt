@@ -1,0 +1,185 @@
+EDITS FOR src/lib/speech.ts  (4 edits)
+Written and tested by Claude on Studio commit S-381 (Claude, Dec 23). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 1) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';
+import { isStaticHosting } from './assetUrl';
+import { decideTapCheck, decideEndingCheck, TapCheck, AIR_EAR_PARTNERS } from './tapCheck';
+import { endingOf, isEndingPattern, EndingWord } from '../data/endingWords'; // S-368
+import { NoiseFloor } from './noiseFloor';
+
+const DIRECT_SPEECH_WORKER_URL = 'https://rift-runners-speech.jimmaoscott.workers.dev';
+----- REPLACE it with this exact text -----
+import { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';
+import { isStaticHosting } from './assetUrl';
+import { decideTapCheck, decideEndingCheck, TapCheck, AIR_EAR_PARTNERS } from './tapCheck';
+import { endingOf, isEndingPattern, EndingWord, BEAT_ENDINGS } from '../data/endingWords'; // S-368
+import { NoiseFloor } from './noiseFloor';
+
+const DIRECT_SPEECH_WORKER_URL = 'https://rift-runners-speech.jimmaoscott.workers.dev';
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 1007; inside: const ENDING_TAILS: Record<string, string[][]> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+};
+const ENDING_BEAT_ONE_SOUND = 60;
+
+function scoreEndingWord(
+  res: any,
+  target: string,
+----- REPLACE it with this exact text -----
+};
+const ENDING_BEAT_ONE_SOUND = 60;
+
+// S-381 (Claude, Dec 23): Rune Hall. -er, -est, -ly, -ful, -less, -ness and -ment are beats with a weak vowel, which English
+// speakers say in more than one way (darkness with "niss" or "nuss", careful with "ful" or "full"), so that vowel is never
+// judged by itself. What decides is the ending's own sound: the r vowel of -er, the s of -est, the l and long e of -ly, the f,
+// l, n or m that starts the rest. Each row lists the shapes the checker may write, longest first. key: the place of the sound
+// that must be heard. A soft last t (-est, -ment) or l (-ful) is how many people talk, so it is never asked for alone.
+const ER_FORMS = ['ɚ', 'ɝ', 'ɜ', 'əɹ', 'ɜɹ', 'ɝɹ', 'ɚɹ'];
+const WEAK_VOWELS = ['ə', 'ɪ', 'ɨ', 'ɛ', 'ʌ', 'ʊ', 'e', 'i'];
+const BEAT_TAILS: Record<string, Array<{ shape: string[][]; key: number }>> = {
+  er: [{ shape: [['ə', 'ɛ', 'ɪ'], ['ɹ']], key: 0 }, { shape: [[...ER_FORMS, 'ə']], key: 0 }],
+  est: [{ shape: [WEAK_VOWELS, ['s'], ['t']], key: 1 }],
+  ly: [{ shape: [['l'], ['i', 'ɪ']], key: 0 }],
+  ful: [{ shape: [['f'], [...WEAK_VOWELS, 'u'], ['l']], key: 0 }, { shape: [['f'], ['l']], key: 0 }],
+  less: [{ shape: [['l'], WEAK_VOWELS, ['s']], key: 0 }],
+  ness: [{ shape: [['n'], WEAK_VOWELS, ['s']], key: 0 }],
+  ment: [{ shape: [['m'], WEAK_VOWELS, ['n'], ['t']], key: 0 }],
+};
+type HeardSound = { p: string; score: number; best?: Array<{ p: string; score: number }> };
+const topSound = (q?: HeardSound) => (q?.best?.[0] ? q.best[0].p : '');
+
+/** S-381: how many sounds the ending takes, whether it was heard, and whether -ly was read "lie". Null: another shape. */
+function readBeatEnding(raw: HeardSound[], end: string, endMin: number): { len: number; heard: boolean; lie: boolean } | null {
+  const row = (BEAT_TAILS[end] || []).find(
+    ({ shape }) => raw.length - shape.length >= 2 && shape.every((oks, i) => oks.includes(raw[raw.length - shape.length + i].p))
+  );
+  if (!row) return null;
+  const tail = raw.slice(raw.length - row.shape.length);
+  const ok = (q: HeardSound, also: string[] = []) => (q.score || 0) >= endMin || topSound(q) === q.p || also.includes(topSound(q));
+  const key = tail[row.key];
+  let heard = ok(key, end === 'er' ? [...ER_FORMS, ...WEAK_VOWELS] : []);
+  let lie = false;
+  if (end === 'est') {
+    // "fast" for fastest: the s can be the base word's own s, so the beat before it must be there too.
+    heard = heard && ok(tail[0], WEAK_VOWELS);
+  } else if (end === 'ly') {
+    lie = heard && topSound(tail[1]) === 'aɪ' && (tail[1].score || 0) < ENDING_BEAT_ONE_SOUND;
+    heard = heard && !lie && ok(tail[1], ['i', 'ɪ', 'e', 'eɪ']);
+  } else if (end !== 'er') {
+    // The rest of the beat: its vowel or its next consonant, so a base that ends in the same sound is not enough.
+    heard = heard && tail.slice(1).some((q, i) => ok(q, VOWELS.includes(row.shape[i + 1][0]) ? WEAK_VOWELS : []));
+  }
+  return { len: tail.length, heard, lie };
+}
+
+/** S-381: the base's sounds as its own level's check expects them. */
+function baseSoundsBeforeBeat(sounds: HeardSound[], info: EndingWord): HeardSound[] {
+  const out = sounds.map((q) => ({ ...q }));
+  const lift = (q: HeardSound, to: number) => { q.score = Math.max(q.score || 0, to); q.best = [{ p: q.p, score: 100 }]; };
+  const last = () => out[out.length - 1];
+  // longer and strongest say a g that long and strong do not.
+  if (/ng$/.test(info.base) && out.length > 2 && ['g', 'ɡ'].includes(last().p) && out[out.length - 2].p === 'ŋ') out.pop();
+  // happily and happiness: the changed y is a weak vowel (hap-uh-lee, hap-ee-ness). Any weak vowel there is a right reading.
+  if (info.rule === 'y_to_i' && VOWELS.includes(last().p) && WEAK_VOWELS.includes(topSound(last()))) lift(last(), 75);
+  // exactly, kindness, endless: people drop the t or d between two consonants when they talk.
+  const before = out[out.length - 2];
+  if (/^[lfnm]/.test(info.end) && before && ['t', 'd'].includes(last().p) && !VOWELS.includes(before.p) && !/ɹ$/.test(before.p)) lift(last(), 75);
+  return out;
+}
+
+function scoreEndingWord(
+  res: any,
+  target: string,
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 1020; inside: function scoreEndingWord() =====
+----- FIND this exact text (it appears once; keep every space) -----
+): ReturnType<typeof scoreAzureWord> | null {
+  const w = res.word;
+  const raw: Array<{ p: string; score: number; best?: Array<{ p: string; score: number }> }> = w.phonemes || [];
+  const tail = ENDING_TAILS[info.end];
+  const cut = raw.length - tail.length;
+  if (cut < 2 || !tail.every((oks, i) => oks.includes(raw[cut + i].p))) return null; // the checker split the word another way
+  const acc = Math.round(w.accuracy || 0);
+  const end = raw.slice(cut);
+  const avg = end.reduce((a, q) => a + (q.score || 0), 0) / end.length;
+  const twin = tail.length === 1 && Boolean(end[0].best?.[0] && tail[0].includes(end[0].best[0].p));
+  const endHeard = avg >= endMin || twin || (tail.length === 2 && end.some((q) => (q.score || 0) >= ENDING_BEAT_ONE_SOUND));
+  // "hopping" heard for hoping is "hop" for hope: the base check already knows that slip.
+  const suffix = target.toLowerCase().endsWith('ing') ? 'ing' : 'ed';
+  const short = info.rule === 'drop_e' ? info.base.slice(0, -1) : '';
+  const heard = short
+    ? normTokens(res.heard || '').map((t) => (t === short + short.slice(-1) + suffix ? short : t)).join(' ')
+    : '';
+  const base = scoreAzureWord(
+    { ...res, heard, word: { ...w, phonemes: raw.slice(0, cut) } },
+    info.base,
+    isRune,
+    { pattern: info.basePattern, vowelSound: info.baseSound, spanishL1, ...(graceActive ? { grace: true } : {}), ...(profile ? { profile } : {}) }
+  );
+  const note = `base ${info.base} [${base.note}], ending ${info.end} ${end.map((q) => Math.round(q.score || 0)).join('/')}${endHeard ? '' : ' (ending not heard)'}, word ${acc}`;
+  if (base.outcome !== 'match') return { ...base, note };
+  if (!endHeard) {
+    return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'ending', expected: target, heard: info.base, score: Math.round(avg) } };
+  }
+----- REPLACE it with this exact text -----
+): ReturnType<typeof scoreAzureWord> | null {
+  const w = res.word;
+  const raw: Array<{ p: string; score: number; best?: Array<{ p: string; score: number }> }> = w.phonemes || [];
+  // S-381: a beat ending (-er, -est, -ly, -ful, -less, -ness, -ment) has its own reader.
+  const isBeat = BEAT_ENDINGS.includes(info.end);
+  const beat = isBeat ? readBeatEnding(raw, info.end, endMin) : null;
+  if (isBeat && !beat) return null;
+  const tail = ENDING_TAILS[info.end] || [];
+  const cut = raw.length - (beat ? beat.len : tail.length);
+  if (cut < 2 || !tail.every((oks, i) => oks.includes(raw[cut + i].p))) return null; // the checker split the word another way
+  const acc = Math.round(w.accuracy || 0);
+  const end = raw.slice(cut);
+  const avg = end.reduce((a, q) => a + (q.score || 0), 0) / end.length;
+  const twin = tail.length === 1 && Boolean(end[0].best?.[0] && tail[0].includes(end[0].best[0].p));
+  const endHeard = beat ? beat.heard : avg >= endMin || twin || (tail.length === 2 && end.some((q) => (q.score || 0) >= ENDING_BEAT_ONE_SOUND));
+  // "hopping" heard for hoping is "hop" for hope: the base check already knows that slip.
+  const suffix = isBeat ? info.end : target.toLowerCase().endsWith('ing') ? 'ing' : 'ed';
+  const short = info.rule === 'drop_e' || info.rule === 'drop_e_er' ? info.base.slice(0, -1) : '';
+  const heard = short
+    ? normTokens(res.heard || '').map((t) => (t === short + short.slice(-1) + suffix ? short : t)).join(' ')
+    : '';
+  const base = scoreAzureWord(
+    { ...res, heard, word: { ...w, phonemes: beat ? baseSoundsBeforeBeat(raw.slice(0, cut), info) : raw.slice(0, cut) } },
+    info.base,
+    isRune,
+    { pattern: info.basePattern, vowelSound: info.baseSound, spanishL1, ...(graceActive ? { grace: true } : {}), ...(profile ? { profile } : {}) }
+  );
+  const note = `base ${info.base} [${base.note}], ending ${info.end} ${end.map((q) => Math.round(q.score || 0)).join('/')}${endHeard ? '' : ' (ending not heard)'}, word ${acc}`;
+  if (base.outcome !== 'match') return { ...base, note };
+  // S-381: quickly read "quick-lie" is a reading slip, so it is a plain miss.
+  if (beat?.lie) return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'vowel_swap', expected: 'long e', heard: 'long i' } };
+  if (!endHeard) {
+    return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'ending', expected: target, heard: info.base, score: Math.round(avg) } };
+  }
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 2930; inside: stop() {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          // S-128: tap check (Spanish voice fit on, Forge only).
+          // S-368: a clear base with no ending heard is a Sound check for everyone, not only with the Spanish voice fit.
+          const ending = isEndingPattern(word.pattern) ? endingOf(word.w) : null;
+          const endingR = ending && ['er', 'ir', 'ur', 'w_rule'].includes(String(ending.basePattern)) ? ending : null;
+          const endingMissed = scored.outcome === 'miss' && scored.diagnostic.kind === 'ending' && Boolean(ending);
+          const endingConfirmed = endingMissed && chromeMatched && word.kind !== 'rune';
+          const endingCheck =
+----- REPLACE it with this exact text -----
+          // S-128: tap check (Spanish voice fit on, Forge only).
+          // S-368: a clear base with no ending heard is a Sound check for everyone, not only with the Spanish voice fit.
+          const ending = isEndingPattern(word.pattern) ? endingOf(word.w) : null;
+          const endingR = ending && ['er', 'ir', 'ur', 'w_rule', 'are', 'ear'].includes(String(ending.basePattern)) ? ending : null; // S-381: careful, nearly
+          const endingMissed = scored.outcome === 'miss' && scored.diagnostic.kind === 'ending' && Boolean(ending);
+          const endingConfirmed = endingMissed && chromeMatched && word.kind !== 'rune';
+          const endingCheck =
+----- END EDIT -----

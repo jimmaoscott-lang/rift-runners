@@ -1,0 +1,79 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit S-381 (Claude, Dec 23). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1194; inside: export const PATTERN_RULES: Record<string, PatternRule> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    word: 'hoping',
+    ruleAudioId: 'rule.drop_e.v1',
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+  },
+  br: {
+    label: 'br blend',
+----- REPLACE it with this exact text -----
+    word: 'hoping',
+    ruleAudioId: 'rule.drop_e.v1',
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+  },
+  // S-381 (Claude, Dec 23): Rune Hall. Endings that build longer words, and three spelling cards (cards only, no lock).
+  er_est: {
+    label: '-er and -est endings',
+    shortLabel: '-er, -est',
+    show: 'fast | er',
+    word: 'faster',
+    ruleAudioId: 'rule.er_est.v1',
+    ruleLine: 'Add -er for more and -est for most: fast, faster, fastest. The ending -er can also name one who does it: teach, teacher.',
+  },
+  ly: {
+    label: '-ly ending',
+    shortLabel: '-ly',
+    show: 'quick | ly',
+    word: 'quickly',
+    ruleAudioId: 'rule.ly.v1',
+    ruleLine: 'The ending -ly tells how. It adds a beat, and the y says long e: quick, quickly.',
+  },
+  ful_less: {
+    label: '-ful and -less endings',
+    shortLabel: '-ful, -less',
+    show: 'care | ful',
+    word: 'careful',
+    ruleAudioId: 'rule.ful_less.v1',
+    ruleLine: 'The ending -ful means full of. The ending -less means with none. Care, careful, careless. Each one adds a beat.',
+  },
+  ness_ment: {
+    label: '-ness and -ment endings',
+    shortLabel: '-ness, -ment',
+    show: 'dark | ness',
+    word: 'darkness',
+    ruleAudioId: 'rule.ness_ment.v1',
+    ruleLine: 'The endings -ness and -ment turn a word into a thing you can name: dark, darkness. Pay, payment. Each one adds a beat.',
+  },
+  dbl_er: {
+    label: 'Double the last letter',
+    shortLabel: 'double',
+    show: 'bigg | er',
+    word: 'bigger',
+    ruleAudioId: 'rule.dbl_er.v1',
+    ruleLine: 'One beat, one short vowel, one last letter: double that letter, then add -er or -est. Big, bigger, biggest. The twin letters keep the vowel short.',
+  },
+  drop_e_er: {
+    label: 'Drop the silent e',
+    shortLabel: 'drop e',
+    show: 'saf | er',
+    word: 'safer',
+    ruleAudioId: 'rule.drop_e_er.v1',
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -er or -est. Safe, safer, safest. Keep the e when you add -ly, -ful or -less: safely, hopeful, careless.',
+  },
+  y_to_i: {
+    label: 'Change y to i',
+    shortLabel: 'y to i',
+    show: 'happi | er',
+    word: 'happier',
+    ruleAudioId: 'rule.y_to_i.v1',
+    ruleLine: 'If the base ends in a consonant and y, change the y to i, then add the ending. Happy, happier, happily, happiness.',
+  },
+  br: {
+    label: 'br blend',
+----- END EDIT -----

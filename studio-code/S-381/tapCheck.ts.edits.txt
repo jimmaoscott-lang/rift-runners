@@ -1,0 +1,46 @@
+EDITS FOR src/lib/tapCheck.ts  (2 edits)
+Written and tested by Claude on Studio commit S-381 (Claude, Dec 23). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 183; inside: export function decideTapCheck(input: TapCheckInput): TapCheck | null {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  return null;
+}
+
+// S-368 (Claude, Dec 22): the base was heard and the ending was not. When the browser clearly wrote the same base with a
+// different ending (jumping for jumped), that is a reading miss, so there is no Sound check.
+export function decideEndingCheck(target: string, base: string, heard: string[]): TapCheck | null {
+----- REPLACE it with this exact text -----
+  return null;
+}
+
+// S-381: from Rune Hall a word can also be read with one of these endings (darker for darkness).
+const MORE_ENDINGS = ['er', 'est', 'ly', 'ful', 'less', 'ness', 'ment'];
+
+// S-368 (Claude, Dec 22): the base was heard and the ending was not. When the browser clearly wrote the same base with a
+// different ending (jumping for jumped), that is a reading miss, so there is no Sound check.
+export function decideEndingCheck(target: string, base: string, heard: string[]): TapCheck | null {
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 190; inside: export function decideEndingCheck(target: string, base: string, heard: string[])) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const b = String(base || '').toLowerCase();
+  if (!t || !b || t === b) return null;
+  const stems = [b, b + b.slice(-1), b.endsWith('e') ? b.slice(0, -1) : b];
+  const forms = new Set(stems.flatMap((s) => ['s', 'es', 'd', 'ed', 'ing'].map((e) => s + e)));
+  forms.delete(t);
+  const words = heard.join(' ').toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  if (words.some((x) => forms.has(x))) return null;
+----- REPLACE it with this exact text -----
+  const b = String(base || '').toLowerCase();
+  if (!t || !b || t === b) return null;
+  const stems = [b, b + b.slice(-1), b.endsWith('e') ? b.slice(0, -1) : b];
+  const more = MORE_ENDINGS.some((e) => t.endsWith(e) && !b.endsWith(e));
+  if (more && b.endsWith('y')) stems.push(b.slice(0, -1) + 'i');
+  const forms = new Set(stems.flatMap((s) => ['s', 'es', 'd', 'ed', 'ing', ...(more ? MORE_ENDINGS : [])].map((e) => s + e)));
+  forms.delete(t);
+  const words = heard.join(' ').toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  if (words.some((x) => forms.has(x))) return null;
+----- END EDIT -----

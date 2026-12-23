@@ -63,10 +63,10 @@ World 7 rule (DESIGN.md section 32): each report gives a reason for something ("
 
 <!-- check: w7-l2 -->
 > Wave 2. A swarm will rush in to start this wave. A stone giant or two will march in next, and hornets will buzz in after them. A little pack of wisps will slip in from the north door at the end. A wisp is hidden, so you will not see it without a ring of light.
-> Wave 3. A rune golem or two will lead this wave. A shell of runes glows on each golem, so most hits do little harm. A zap cracks the shell. Wisps will slip in next. The storm brute pack and jets will close it out.
+> Wave 3. A rune golem or two will lead this wave. A shell of runes glows on each golem, so most hits do little harm. A zap cracks the shell. Wisps will slip in next. The storm brute pack and jets will come last.
 > Wave 4. A stone giant or two will lead, so this wave starts slowly. A swarm will rush in next. Rune golems will march in after it, and hornets will be at the back. The rune shell grows back quickly, so keep a lance on the golems.
 > Wave 5. Wisps will lead this wave, and they are the fastest beasts in the vault. The storm brute pack will march in next. A zap is useless on a storm brute, so do not plan on a zap alone. Rune golems, hornets and bots will come after them.
-> Wave 6. Rune golems will lead this wave, and a swarm will rush in behind them. The golems are slower, so the swarm will pass them. Wisps will slip in next. A big pack of hornets will close it out.
+> Wave 6. Rune golems will lead this wave, and a swarm will rush in behind them. The golems are slower, so the swarm will pass them. Wisps will slip in next. A big pack of hornets will come last.
 > Wave 7. Jets will lead the last wave. A line of rune golems will march in behind them. The golems are the strongest beasts in this wave, so they will take the longest to stop. Wisps, the storm brute pack, hornets, stone giants and a swarm will come next.
 > Why can you not see a wisp? The wisp is
 > What will a zap do to the rune shell?
