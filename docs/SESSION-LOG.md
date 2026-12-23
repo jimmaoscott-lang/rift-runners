@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (third session): spot check of the Rune Hall code and a robot voice test of every world
+
+Mr. Scott asked for a spot check of the Rune Hall code written earlier in the day, with no pushes until the other session was done. Studio 0c465c4 read only; nothing there changed.
+
+- **Spot check:** the 68 edits fit and give the tested files; lint, build and tests pass; the reading text is decodable and true. Found: the -er mic rule passed "fastest" for faster (made-up cases, then confirmed with 300 real clips), a "flying" wisp in the S-386 note, order 19 about a locked tower, a Wave 2 report untrue on Easy, rule 3 not rerun on four locks. The second session fixed these (a912ec2, 6709925); my 300 clips now give 3 of 180 wrong passes.
+- **All worlds:** 2,010 robot voice clips, 134 words, 40 Azure minutes ([Test 168](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). World 6 is the weak spot (36 of 40 wrong readings pass), then World 5 (17) and World 1 (14).
+- **Saved:** scripts, the checker's raw answers and the verdicts in tools/robot-voice-test/2026-12-23/, so later mic rule changes replay for free.
+- **Not done:** no mic rule was changed. No real mic, audio or Chromebook check. The Balance Lab counts and browser play of Rune Hall were not rerun.
+- **Next:** Opus, the World 6 mic rule fix. Mr. Scott decides on the proposed plan changes (checklist, robot voice item).
+
+---
+
 ## Dec 23, 2026 (second session, follow-up): the S-381 mic rule against real checker replies (Opus)
 
 Mr. Scott passed on a 300-clip robot voice test of S-381 with three findings. Its replies are not in this repo, so about 400 new clips were made and sent to the speech worker (Leda splices, espeak-ng, five Piper LibriTTS voices). The Studio is still 0c465c4 and S-381 has not been run, so it was corrected in place.

@@ -1,0 +1,2433 @@
+[
+{
+"level": "w1-l1",
+"world": "w1",
+"w": "jab",
+"kind": "real",
+"pattern": "a",
+"vowelSound": null,
+"ref": "jab",
+"noSpeak": false,
+"options": [
+"jib",
+"jub"
+],
+"why": [
+"first sound"
+]
+},
+{
+"level": "w1-l1",
+"world": "w1",
+"w": "mix",
+"kind": "real",
+"pattern": "a",
+"vowelSound": null,
+"ref": "mix",
+"noSpeak": false,
+"options": [
+"max",
+"mux"
+],
+"why": [
+"x/z"
+]
+},
+{
+"level": "w1-l1",
+"world": "w1",
+"w": "zim",
+"kind": "rune",
+"pattern": "a",
+"vowelSound": null,
+"ref": "zim",
+"noSpeak": false,
+"options": [
+"zam",
+"zum"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"x/z"
+]
+},
+{
+"level": "w1-l1",
+"world": "w1",
+"w": "jat",
+"kind": "rune",
+"pattern": "a",
+"vowelSound": null,
+"ref": "jat",
+"noSpeak": false,
+"options": [
+"jit",
+"jut"
+],
+"why": [
+"made-up",
+"first sound"
+]
+},
+{
+"level": "w1-l2",
+"world": "w1",
+"w": "box",
+"kind": "real",
+"pattern": "o",
+"vowelSound": null,
+"ref": "box",
+"noSpeak": false,
+"options": [
+"bax",
+"bux"
+],
+"why": [
+"x/z"
+]
+},
+{
+"level": "w1-l2",
+"world": "w1",
+"w": "job",
+"kind": "real",
+"pattern": "o",
+"vowelSound": null,
+"ref": "job",
+"noSpeak": false,
+"options": [
+"jab",
+"jub"
+],
+"why": [
+"first sound"
+]
+},
+{
+"level": "w1-l2",
+"world": "w1",
+"w": "jub",
+"kind": "rune",
+"pattern": "o",
+"vowelSound": null,
+"ref": "jub",
+"noSpeak": false,
+"options": [
+"jab",
+"jib"
+],
+"why": [
+"made-up",
+"first sound"
+]
+},
+{
+"level": "w1-l2",
+"world": "w1",
+"w": "zup",
+"kind": "rune",
+"pattern": "o",
+"vowelSound": null,
+"ref": "zup",
+"noSpeak": false,
+"options": [
+"zap",
+"zip"
+],
+"why": [
+"made-up",
+"x/z"
+]
+},
+{
+"level": "w1-l3",
+"world": "w1",
+"w": "jet",
+"kind": "real",
+"pattern": "e",
+"vowelSound": null,
+"ref": "jet",
+"noSpeak": false,
+"options": [
+"jit",
+"jut"
+],
+"why": [
+"first sound"
+]
+},
+{
+"level": "w1-l3",
+"world": "w1",
+"w": "pin",
+"kind": "real",
+"pattern": "e",
+"vowelSound": null,
+"ref": "pin",
+"noSpeak": false,
+"options": [
+"pan",
+"pun"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w1-l3",
+"world": "w1",
+"w": "zem",
+"kind": "rune",
+"pattern": "e",
+"vowelSound": null,
+"ref": "zem",
+"noSpeak": false,
+"options": [
+"zum",
+"zam"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"x/z"
+]
+},
+{
+"level": "w1-l3",
+"world": "w1",
+"w": "yit",
+"kind": "rune",
+"pattern": "e",
+"vowelSound": null,
+"ref": "yit",
+"noSpeak": true,
+"options": [
+"yet",
+"yat"
+],
+"why": [
+"made-up",
+"first sound"
+]
+},
+{
+"level": "w1-l4",
+"world": "w1",
+"w": "pen",
+"kind": "real",
+"pattern": "a",
+"vowelSound": null,
+"ref": "pen",
+"noSpeak": false,
+"options": [
+"pun",
+"pan"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w1-l4",
+"world": "w1",
+"w": "win",
+"kind": "real",
+"pattern": "a",
+"vowelSound": null,
+"ref": "win",
+"noSpeak": false,
+"options": [
+"wan",
+"wun"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w1-l4",
+"world": "w1",
+"w": "baf",
+"kind": "rune",
+"pattern": "a",
+"vowelSound": null,
+"ref": "baf",
+"noSpeak": true,
+"options": [
+"bif",
+"buf"
+],
+"why": [
+"made-up"
+]
+},
+{
+"level": "w1-l4",
+"world": "w1",
+"w": "feb",
+"kind": "rune",
+"pattern": "a",
+"vowelSound": null,
+"ref": "feb",
+"noSpeak": false,
+"options": [
+"fib",
+"fub"
+],
+"why": [
+"made-up"
+]
+},
+{
+"level": "w1-l5",
+"world": "w1",
+"w": "den",
+"kind": "real",
+"pattern": "a",
+"vowelSound": null,
+"ref": "den",
+"noSpeak": false,
+"options": [
+"dan",
+"dug"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w1-l5",
+"world": "w1",
+"w": "fin",
+"kind": "real",
+"pattern": "a",
+"vowelSound": null,
+"ref": "fin",
+"noSpeak": false,
+"options": [
+"fan",
+"fun"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w1-l5",
+"world": "w1",
+"w": "mux",
+"kind": "rune",
+"pattern": "a",
+"vowelSound": null,
+"ref": "mux",
+"noSpeak": false,
+"options": [
+"max",
+"mix"
+],
+"why": [
+"made-up",
+"x/z"
+]
+},
+{
+"level": "w1-l5",
+"world": "w1",
+"w": "dag",
+"kind": "rune",
+"pattern": "a",
+"vowelSound": null,
+"ref": "dag",
+"noSpeak": false,
+"options": [
+"dig",
+"dug"
+],
+"why": [
+"made-up"
+]
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chin",
+"kind": "real",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chin",
+"noSpeak": false,
+"options": [
+"shin",
+"fin"
+],
+"why": [
+"first sound",
+"e/i + n,m"
+]
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shin",
+"kind": "real",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shin",
+"noSpeak": false,
+"options": [
+"chin",
+"pin"
+],
+"why": [
+"first sound",
+"e/i + n,m"
+]
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chab",
+"kind": "rune",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chabb",
+"noSpeak": false,
+"options": [
+"shab",
+"cab"
+],
+"why": [
+"made-up",
+"first sound"
+]
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shab",
+"kind": "rune",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shabb",
+"noSpeak": false,
+"options": [
+"chab",
+"cab"
+],
+"why": [
+"made-up",
+"first sound"
+]
+},
+{
+"level": "w2-l2",
+"world": "w2",
+"w": "bath",
+"kind": "real",
+"pattern": "th",
+"vowelSound": null,
+"ref": "bath",
+"noSpeak": false,
+"options": [
+"bat",
+"bag"
+],
+"why": [
+"th/ng/tch end"
+]
+},
+{
+"level": "w2-l2",
+"world": "w2",
+"w": "when",
+"kind": "real",
+"pattern": "wh",
+"vowelSound": null,
+"ref": "when",
+"noSpeak": false,
+"options": [
+"hen",
+"pen"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w2-l2",
+"world": "w2",
+"w": "zock",
+"kind": "rune",
+"pattern": "ck",
+"vowelSound": null,
+"ref": "zock",
+"noSpeak": false,
+"options": [
+"zot",
+"zod"
+],
+"why": [
+"made-up",
+"x/z"
+]
+},
+{
+"level": "w2-l2",
+"world": "w2",
+"w": "thab",
+"kind": "rune",
+"pattern": "th",
+"vowelSound": null,
+"ref": "thabb",
+"noSpeak": false,
+"options": [
+"tab",
+"cab"
+],
+"why": [
+"made-up"
+]
+},
+{
+"level": "w2-l3",
+"world": "w2",
+"w": "grin",
+"kind": "real",
+"pattern": "gr",
+"vowelSound": null,
+"ref": "grin",
+"noSpeak": false,
+"options": [
+"fin",
+"grip"
+],
+"why": [
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w2-l3",
+"world": "w2",
+"w": "black",
+"kind": "real",
+"pattern": "bl",
+"vowelSound": null,
+"ref": "black",
+"noSpeak": false,
+"options": [
+"back",
+"block"
+],
+"why": [
+"blend"
+]
+},
+{
+"level": "w2-l3",
+"world": "w2",
+"w": "grem",
+"kind": "rune",
+"pattern": "gr",
+"vowelSound": null,
+"ref": "gremm",
+"noSpeak": false,
+"options": [
+"grin",
+"grub"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w2-l3",
+"world": "w2",
+"w": "blap",
+"kind": "rune",
+"pattern": "bl",
+"vowelSound": null,
+"ref": "blapp",
+"noSpeak": false,
+"options": [
+"bap",
+"blip"
+],
+"why": [
+"made-up",
+"blend"
+]
+},
+{
+"level": "w2-l4",
+"world": "w2",
+"w": "spin",
+"kind": "real",
+"pattern": "sp",
+"vowelSound": null,
+"ref": "spin",
+"noSpeak": false,
+"options": [
+"pin",
+"sin"
+],
+"why": [
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w2-l4",
+"world": "w2",
+"w": "stem",
+"kind": "real",
+"pattern": "st",
+"vowelSound": null,
+"ref": "stem",
+"noSpeak": false,
+"options": [
+"hem",
+"set"
+],
+"why": [
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w2-l4",
+"world": "w2",
+"w": "zump",
+"kind": "rune",
+"pattern": "mp",
+"vowelSound": null,
+"ref": "zump",
+"noSpeak": false,
+"options": [
+"zup",
+"zum"
+],
+"why": [
+"made-up",
+"x/z"
+]
+},
+{
+"level": "w2-l4",
+"world": "w2",
+"w": "spab",
+"kind": "rune",
+"pattern": "sp",
+"vowelSound": null,
+"ref": "spabb",
+"noSpeak": false,
+"options": [
+"pab",
+"sab"
+],
+"why": [
+"made-up",
+"blend"
+]
+},
+{
+"level": "w2-l5",
+"world": "w2",
+"w": "blend",
+"kind": "real",
+"pattern": "bl",
+"vowelSound": null,
+"ref": "blend",
+"noSpeak": false,
+"options": [
+"bend",
+"lend"
+],
+"why": [
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w2-l5",
+"world": "w2",
+"w": "jump",
+"kind": "real",
+"pattern": "mp",
+"vowelSound": null,
+"ref": "jump",
+"noSpeak": false,
+"options": [
+"jug",
+"jut"
+],
+"why": [
+"first sound"
+]
+},
+{
+"level": "w2-l5",
+"world": "w2",
+"w": "shib",
+"kind": "rune",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shibb",
+"noSpeak": false,
+"options": [
+"sib",
+"chib"
+],
+"why": [
+"made-up",
+"first sound"
+]
+},
+{
+"level": "w2-l5",
+"world": "w2",
+"w": "bleg",
+"kind": "rune",
+"pattern": "bl",
+"vowelSound": null,
+"ref": "blegg",
+"noSpeak": false,
+"options": [
+"beg",
+"leg"
+],
+"why": [
+"made-up",
+"blend"
+]
+},
+{
+"level": "w3-l1",
+"world": "w3",
+"w": "dime",
+"kind": "real",
+"pattern": "i_e",
+"vowelSound": null,
+"ref": "dime",
+"noSpeak": false,
+"options": [
+"dim",
+"dam"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w3-l1",
+"world": "w3",
+"w": "cake",
+"kind": "real",
+"pattern": "a_e",
+"vowelSound": null,
+"ref": "cake",
+"noSpeak": false,
+"options": [
+"cap",
+"bike"
+],
+"why": []
+},
+{
+"level": "w3-l1",
+"world": "w3",
+"w": "zime",
+"kind": "rune",
+"pattern": "i_e",
+"vowelSound": null,
+"ref": "zime",
+"noSpeak": false,
+"options": [
+"zame",
+"zim"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"x/z"
+]
+},
+{
+"level": "w3-l1",
+"world": "w3",
+"w": "zate",
+"kind": "rune",
+"pattern": "a_e",
+"vowelSound": null,
+"ref": "zate",
+"noSpeak": false,
+"options": [
+"zite",
+"zat"
+],
+"why": [
+"made-up",
+"x/z"
+]
+},
+{
+"level": "w3-l2",
+"world": "w3",
+"w": "froze",
+"kind": "real",
+"pattern": "o_e",
+"vowelSound": null,
+"ref": "froze",
+"noSpeak": false,
+"options": [
+"frog",
+"frill"
+],
+"why": [
+"x/z",
+"blend"
+]
+},
+{
+"level": "w3-l2",
+"world": "w3",
+"w": "time",
+"kind": "real",
+"pattern": "i_e",
+"vowelSound": null,
+"ref": "time",
+"noSpeak": false,
+"options": [
+"tame",
+"tin"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w3-l2",
+"world": "w3",
+"w": "jome",
+"kind": "rune",
+"pattern": "o_e",
+"vowelSound": null,
+"ref": "jome",
+"noSpeak": false,
+"options": [
+"jom",
+"jime"
+],
+"why": [
+"made-up",
+"first sound"
+]
+},
+{
+"level": "w3-l2",
+"world": "w3",
+"w": "bape",
+"kind": "rune",
+"pattern": "a_e",
+"vowelSound": null,
+"ref": "bape",
+"noSpeak": false,
+"options": [
+"bipe",
+"bap"
+],
+"why": [
+"made-up"
+]
+},
+{
+"level": "w3-l3",
+"world": "w3",
+"w": "theme",
+"kind": "real",
+"pattern": "e_e",
+"vowelSound": null,
+"ref": "theme",
+"noSpeak": false,
+"options": [
+"them",
+"thin"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w3-l3",
+"world": "w3",
+"w": "stone",
+"kind": "real",
+"pattern": "o_e",
+"vowelSound": null,
+"ref": "stone",
+"noSpeak": false,
+"options": [
+"stun",
+"stem"
+],
+"why": [
+"blend"
+]
+},
+{
+"level": "w3-l3",
+"world": "w3",
+"w": "zeme",
+"kind": "rune",
+"pattern": "e_e",
+"vowelSound": null,
+"ref": "zeme",
+"noSpeak": false,
+"options": [
+"zem",
+"zome"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"x/z"
+]
+},
+{
+"level": "w3-l3",
+"world": "w3",
+"w": "hube",
+"kind": "rune",
+"pattern": "u_e",
+"vowelSound": null,
+"ref": "hube",
+"noSpeak": false,
+"options": [
+"hub",
+"hike"
+],
+"why": [
+"made-up"
+]
+},
+{
+"level": "w3-l4",
+"world": "w3",
+"w": "cling",
+"kind": "real",
+"pattern": "ng",
+"vowelSound": null,
+"ref": "cling",
+"noSpeak": false,
+"options": [
+"clin",
+"clip"
+],
+"why": [
+"e/i + n,m",
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w3-l4",
+"world": "w3",
+"w": "blink",
+"kind": "real",
+"pattern": "nk",
+"vowelSound": null,
+"ref": "blink",
+"noSpeak": false,
+"options": [
+"vlink",
+"blank"
+],
+"why": [
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w3-l4",
+"world": "w3",
+"w": "freng",
+"kind": "rune",
+"pattern": "ng",
+"vowelSound": null,
+"ref": "freng",
+"noSpeak": true,
+"options": [
+"fren",
+"frog"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w3-l4",
+"world": "w3",
+"w": "jetch",
+"kind": "rune",
+"pattern": "tch",
+"vowelSound": null,
+"ref": "jetch",
+"noSpeak": false,
+"options": [
+"jesh",
+"jet"
+],
+"why": [
+"made-up",
+"first sound",
+"th/ng/tch end"
+]
+},
+{
+"level": "w3-l5",
+"world": "w3",
+"w": "spring",
+"kind": "real",
+"pattern": "blend3",
+"vowelSound": null,
+"ref": "spring",
+"noSpeak": false,
+"options": [
+"sprang",
+"sing"
+],
+"why": [
+"e/i + n,m",
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w3-l5",
+"world": "w3",
+"w": "prince",
+"kind": "real",
+"pattern": "soft_c",
+"vowelSound": "s",
+"ref": "prince",
+"noSpeak": false,
+"options": [
+"prink",
+"print"
+],
+"why": [
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w3-l5",
+"world": "w3",
+"w": "brence",
+"kind": "rune",
+"pattern": "soft_c",
+"vowelSound": "s",
+"ref": "brence",
+"noSpeak": false,
+"options": [
+"brenk",
+"brend"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w3-l5",
+"world": "w3",
+"w": "shrab",
+"kind": "rune",
+"pattern": "blend3",
+"vowelSound": null,
+"ref": "shrab",
+"noSpeak": false,
+"options": [
+"shab",
+"shrag"
+],
+"why": [
+"made-up",
+"first sound"
+]
+},
+{
+"level": "w3-l6",
+"world": "w3",
+"w": "blaze",
+"kind": "real",
+"pattern": "a_e",
+"vowelSound": null,
+"ref": "blaze",
+"noSpeak": false,
+"options": [
+"vlaze",
+"blize"
+],
+"why": [
+"x/z",
+"blend"
+]
+},
+{
+"level": "w3-l6",
+"world": "w3",
+"w": "prime",
+"kind": "real",
+"pattern": "i_e",
+"vowelSound": null,
+"ref": "prime",
+"noSpeak": false,
+"options": [
+"prim",
+"price"
+],
+"why": [
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w3-l6",
+"world": "w3",
+"w": "joze",
+"kind": "rune",
+"pattern": "o_e",
+"vowelSound": null,
+"ref": "joze",
+"noSpeak": false,
+"options": [
+"jaze",
+"joz"
+],
+"why": [
+"made-up",
+"first sound",
+"x/z"
+]
+},
+{
+"level": "w3-l6",
+"world": "w3",
+"w": "fluze",
+"kind": "rune",
+"pattern": "u_e",
+"vowelSound": "u_e_oo",
+"ref": "fluze",
+"noSpeak": false,
+"options": [
+"flaze",
+"fluz"
+],
+"why": [
+"made-up",
+"x/z",
+"blend"
+]
+},
+{
+"level": "w4-l1",
+"world": "w4",
+"w": "chain",
+"kind": "real",
+"pattern": "ai",
+"vowelSound": "a_e",
+"ref": "chain",
+"noSpeak": false,
+"options": [
+"chin",
+"chant"
+],
+"why": [
+"first sound",
+"e/i + n,m"
+]
+},
+{
+"level": "w4-l1",
+"world": "w4",
+"w": "green",
+"kind": "real",
+"pattern": "ee",
+"vowelSound": "e_e",
+"ref": "green",
+"noSpeak": false,
+"options": [
+"grin",
+"grain"
+],
+"why": [
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w4-l1",
+"world": "w4",
+"w": "cleem",
+"kind": "rune",
+"pattern": "ee",
+"vowelSound": "e_e",
+"ref": "cleem",
+"noSpeak": false,
+"options": [
+"clim",
+"clam"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w4-l1",
+"world": "w4",
+"w": "craim",
+"kind": "rune",
+"pattern": "ai",
+"vowelSound": "a_e",
+"ref": "craim",
+"noSpeak": false,
+"options": [
+"cram",
+"crum"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w4-l2",
+"world": "w4",
+"w": "mouth",
+"kind": "real",
+"pattern": "ou",
+"vowelSound": "ow_cow",
+"ref": "mouth",
+"noSpeak": false,
+"options": [
+"moath",
+"math"
+],
+"why": [
+"th/ng/tch end"
+]
+},
+{
+"level": "w4-l2",
+"world": "w4",
+"w": "show",
+"kind": "real",
+"pattern": "ow",
+"vowelSound": "o_e",
+"ref": "show",
+"noSpeak": false,
+"options": [
+"chow",
+"shai"
+],
+"why": [
+"first sound"
+]
+},
+{
+"level": "w4-l2",
+"world": "w4",
+"w": "chight",
+"kind": "rune",
+"pattern": "igh",
+"vowelSound": "i_e",
+"ref": "chight",
+"noSpeak": false,
+"options": [
+"chit",
+"chat"
+],
+"why": [
+"made-up",
+"first sound"
+]
+},
+{
+"level": "w4-l2",
+"world": "w4",
+"w": "bround",
+"kind": "rune",
+"pattern": "ou",
+"vowelSound": "ow_cow",
+"ref": "bround",
+"noSpeak": false,
+"options": [
+"brond",
+"brand"
+],
+"why": [
+"made-up",
+"blend"
+]
+},
+{
+"level": "w4-l3",
+"world": "w4",
+"w": "join",
+"kind": "real",
+"pattern": "oi",
+"vowelSound": "oi",
+"ref": "join",
+"noSpeak": false,
+"options": [
+"jone",
+"jean"
+],
+"why": [
+"first sound",
+"e/i + n,m"
+]
+},
+{
+"level": "w4-l3",
+"world": "w4",
+"w": "wrong",
+"kind": "real",
+"pattern": "kn_wr",
+"vowelSound": null,
+"ref": "wrong",
+"noSpeak": false,
+"options": [
+"wring",
+"wrang"
+],
+"why": [
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w4-l3",
+"world": "w4",
+"w": "ploin",
+"kind": "rune",
+"pattern": "oi",
+"vowelSound": "oi",
+"ref": "ploin",
+"noSpeak": false,
+"options": [
+"plone",
+"plane"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w4-l3",
+"world": "w4",
+"w": "bauth",
+"kind": "rune",
+"pattern": "au",
+"vowelSound": "aw",
+"ref": "bauth",
+"noSpeak": false,
+"options": [
+"bouth",
+"baith"
+],
+"why": [
+"made-up",
+"th/ng/tch end"
+]
+},
+{
+"level": "w4-l4",
+"world": "w4",
+"w": "breath",
+"kind": "real",
+"pattern": "ea_short",
+"vowelSound": "e",
+"ref": "breath",
+"noSpeak": false,
+"options": [
+"breeth",
+"brath"
+],
+"why": [
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w4-l4",
+"world": "w4",
+"w": "smooth",
+"kind": "real",
+"pattern": "oo",
+"vowelSound": "u_e_oo",
+"ref": "smooth",
+"noSpeak": false,
+"options": [
+"smoath",
+"smeeth"
+],
+"why": [
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w4-l4",
+"world": "w4",
+"w": "glaim",
+"kind": "rune",
+"pattern": "ai",
+"vowelSound": null,
+"ref": "glaim",
+"noSpeak": false,
+"options": [
+"glam",
+"glom"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w4-l4",
+"world": "w4",
+"w": "gloin",
+"kind": "rune",
+"pattern": "oi",
+"vowelSound": null,
+"ref": "gloin",
+"noSpeak": false,
+"options": [
+"glone",
+"glane"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w4-l5",
+"world": "w4",
+"w": "point",
+"kind": "real",
+"pattern": "oi",
+"vowelSound": "oi",
+"ref": "point",
+"noSpeak": false,
+"options": [
+"pont",
+"paint"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w4-l5",
+"world": "w4",
+"w": "shook",
+"kind": "real",
+"pattern": "oo",
+"vowelSound": "oo_book",
+"ref": "shook",
+"noSpeak": false,
+"options": [
+"shoke",
+"shake"
+],
+"why": [
+"first sound"
+]
+},
+{
+"level": "w4-l5",
+"world": "w4",
+"w": "sleen",
+"kind": "rune",
+"pattern": "ee",
+"vowelSound": "e_e",
+"ref": "sleen",
+"noSpeak": false,
+"options": [
+"slin",
+"slan"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w4-l5",
+"world": "w4",
+"w": "joat",
+"kind": "rune",
+"pattern": "oa",
+"vowelSound": "o_e",
+"ref": "joat",
+"noSpeak": false,
+"options": [
+"jot",
+"jat"
+],
+"why": [
+"made-up",
+"first sound"
+]
+},
+{
+"level": "w5-l1",
+"world": "w5",
+"w": "charge",
+"kind": "real",
+"pattern": "ar",
+"vowelSound": "ar",
+"ref": "charge",
+"noSpeak": false,
+"options": [
+"sharge",
+"churge"
+],
+"why": [
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l1",
+"world": "w5",
+"w": "forth",
+"kind": "real",
+"pattern": "or",
+"vowelSound": "or",
+"ref": "forth",
+"noSpeak": false,
+"options": [
+"farth",
+"furth"
+],
+"why": [
+"r vowel",
+"th/ng/tch end"
+]
+},
+{
+"level": "w5-l1",
+"world": "w5",
+"w": "jarth",
+"kind": "rune",
+"pattern": "ar",
+"vowelSound": "ar",
+"ref": "jarth",
+"noSpeak": false,
+"options": [
+"jorth",
+"jurth"
+],
+"why": [
+"made-up",
+"r vowel",
+"first sound",
+"th/ng/tch end"
+]
+},
+{
+"level": "w5-l1",
+"world": "w5",
+"w": "shork",
+"kind": "rune",
+"pattern": "or",
+"vowelSound": "or",
+"ref": "shork",
+"noSpeak": false,
+"options": [
+"chork",
+"shurk"
+],
+"why": [
+"made-up",
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l2",
+"world": "w5",
+"w": "birth",
+"kind": "real",
+"pattern": "ir",
+"vowelSound": "er",
+"ref": "birth",
+"noSpeak": false,
+"options": [
+"virth",
+"barth"
+],
+"why": [
+"r vowel",
+"th/ng/tch end"
+]
+},
+{
+"level": "w5-l2",
+"world": "w5",
+"w": "church",
+"kind": "real",
+"pattern": "ur",
+"vowelSound": "er",
+"ref": "church",
+"noSpeak": false,
+"options": [
+"shursh",
+"charch"
+],
+"why": [
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l2",
+"world": "w5",
+"w": "flerth",
+"kind": "rune",
+"pattern": "er",
+"vowelSound": "er",
+"ref": "flerth",
+"noSpeak": false,
+"options": [
+"flarth",
+"fleth"
+],
+"why": [
+"made-up",
+"r vowel",
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w5-l2",
+"world": "w5",
+"w": "grurth",
+"kind": "rune",
+"pattern": "ur",
+"vowelSound": "er",
+"ref": "grurth",
+"noSpeak": false,
+"options": [
+"grarth",
+"gruth"
+],
+"why": [
+"made-up",
+"r vowel",
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w5-l3",
+"world": "w5",
+"w": "chore",
+"kind": "real",
+"pattern": "ore",
+"vowelSound": "or",
+"ref": "chore",
+"noSpeak": false,
+"options": [
+"shore",
+"chire"
+],
+"why": [
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l3",
+"world": "w5",
+"w": "watch",
+"kind": "real",
+"pattern": "w_rule",
+"vowelSound": "o",
+"ref": "watch",
+"noSpeak": false,
+"options": [
+"match",
+"wash"
+],
+"why": [
+"r vowel",
+"th/ng/tch end"
+]
+},
+{
+"level": "w5-l3",
+"world": "w5",
+"w": "joarf",
+"kind": "rune",
+"pattern": "oar",
+"vowelSound": "or",
+"ref": "joarf",
+"noSpeak": false,
+"options": [
+"jarf",
+"jeef"
+],
+"why": [
+"made-up",
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l3",
+"world": "w5",
+"w": "jore",
+"kind": "rune",
+"pattern": "ore",
+"vowelSound": "or",
+"ref": "jore",
+"noSpeak": false,
+"options": [
+"jar",
+"jee"
+],
+"why": [
+"made-up",
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l4",
+"world": "w5",
+"w": "chair",
+"kind": "real",
+"pattern": "air",
+"vowelSound": "air",
+"ref": "chair",
+"noSpeak": false,
+"options": [
+"shair",
+"chur"
+],
+"why": [
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l4",
+"world": "w5",
+"w": "cheer",
+"kind": "real",
+"pattern": "eer",
+"vowelSound": "ear",
+"ref": "cheer",
+"noSpeak": false,
+"options": [
+"sheer",
+"char"
+],
+"why": [
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l4",
+"world": "w5",
+"w": "cheerf",
+"kind": "rune",
+"pattern": "eer",
+"vowelSound": "ear",
+"ref": "cheerf",
+"noSpeak": false,
+"options": [
+"chairf",
+"charf"
+],
+"why": [
+"made-up",
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l4",
+"world": "w5",
+"w": "shairt",
+"kind": "rune",
+"pattern": "air",
+"vowelSound": "air",
+"ref": "shairt",
+"noSpeak": false,
+"options": [
+"sheert",
+"shart"
+],
+"why": [
+"made-up",
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l5",
+"world": "w5",
+"w": "chart",
+"kind": "real",
+"pattern": "ar",
+"vowelSound": "ar",
+"ref": "chart",
+"noSpeak": false,
+"options": [
+"chort",
+"churt"
+],
+"why": [
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l5",
+"world": "w5",
+"w": "churn",
+"kind": "real",
+"pattern": "ur",
+"vowelSound": "er",
+"ref": "churn",
+"noSpeak": false,
+"options": [
+"charn",
+"chin"
+],
+"why": [
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w5-l5",
+"world": "w5",
+"w": "plarth",
+"kind": "rune",
+"pattern": "ar",
+"vowelSound": "ar",
+"ref": "plarth",
+"noSpeak": false,
+"options": [
+"plorth",
+"plurth"
+],
+"why": [
+"made-up",
+"r vowel",
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w5-l5",
+"world": "w5",
+"w": "sherb",
+"kind": "rune",
+"pattern": "er",
+"vowelSound": "er",
+"ref": "sherb",
+"noSpeak": false,
+"options": [
+"sharb",
+"sheb"
+],
+"why": [
+"made-up",
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "chapter",
+"kind": "real",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "chapter",
+"noSpeak": false,
+"options": [
+"shapter",
+"chipter"
+],
+"why": [
+"r vowel",
+"first sound"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "starlight",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "starlight",
+"noSpeak": false,
+"options": [
+"storlight",
+"starmight"
+],
+"why": [
+"r vowel",
+"blend"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "chetchen",
+"kind": "rune",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "chetchen",
+"noSpeak": true,
+"options": [
+"chatchen",
+"chetjen"
+],
+"why": [
+"made-up",
+"first sound",
+"e/i + n,m"
+]
+},
+{
+"level": "w6-l1",
+"world": "w6",
+"w": "hupjen",
+"kind": "rune",
+"pattern": "vccv",
+"vowelSound": null,
+"ref": "hupjen",
+"noSpeak": true,
+"options": [
+"hipjen",
+"hupken"
+],
+"why": [
+"made-up",
+"e/i + n,m"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "zero",
+"kind": "real",
+"pattern": "open",
+"vowelSound": null,
+"ref": "zero",
+"noSpeak": false,
+"options": [
+"zerro",
+"zemo"
+],
+"why": [
+"r vowel",
+"x/z"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "army",
+"kind": "real",
+"pattern": "y_e",
+"vowelSound": null,
+"ref": "army",
+"noSpeak": false,
+"options": [
+"armigh",
+"arny"
+],
+"why": [
+"r vowel"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "plirimp",
+"kind": "rune",
+"pattern": "open",
+"vowelSound": null,
+"ref": "plirimp",
+"noSpeak": true,
+"options": [
+"plarimp",
+"plilimp"
+],
+"why": [
+"made-up",
+"r vowel",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w6-l2",
+"world": "w6",
+"w": "bly",
+"kind": "rune",
+"pattern": "y_i",
+"vowelSound": null,
+"ref": "bly",
+"noSpeak": true,
+"options": [
+"blee",
+"bry"
+],
+"why": [
+"made-up",
+"blend"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "explore",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "explore",
+"noSpeak": false,
+"options": [
+"oxplore",
+"exflore"
+],
+"why": [
+"r vowel",
+"x/z"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "sparkle",
+"kind": "real",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "sparkle",
+"noSpeak": false,
+"options": [
+"sporkle",
+"sparple"
+],
+"why": [
+"r vowel",
+"blend"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "crunblen",
+"kind": "rune",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "crunblen",
+"noSpeak": true,
+"options": [
+"cranblen",
+"crunflen"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w6-l3",
+"world": "w6",
+"w": "blibble",
+"kind": "rune",
+"pattern": "cle",
+"vowelSound": null,
+"ref": "blibble",
+"noSpeak": true,
+"options": [
+"blobble",
+"bliddle"
+],
+"why": [
+"made-up",
+"blend"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "different",
+"kind": "real",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "different",
+"noSpeak": false,
+"options": [
+"dafferent",
+"dillerent"
+],
+"why": [
+"r vowel",
+"e/i + n,m"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "poem",
+"kind": "real",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "poem",
+"noSpeak": false,
+"options": [
+"poom",
+"poen"
+],
+"why": [
+"e/i + n,m"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "plomperist",
+"kind": "rune",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "plomperist",
+"noSpeak": true,
+"options": [
+"plamperist",
+"plomkerist"
+],
+"why": [
+"made-up",
+"r vowel",
+"blend"
+]
+},
+{
+"level": "w6-l4",
+"world": "w6",
+"w": "druen",
+"kind": "rune",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "druen",
+"noSpeak": true,
+"options": [
+"dren",
+"druet"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"blend"
+]
+},
+{
+"level": "w6-l5",
+"world": "w6",
+"w": "airship",
+"kind": "real",
+"pattern": "compound",
+"vowelSound": null,
+"ref": "airship",
+"noSpeak": false,
+"options": [
+"earship",
+"airchip"
+],
+"why": [
+"r vowel"
+]
+},
+{
+"level": "w6-l5",
+"world": "w6",
+"w": "fortress",
+"kind": "real",
+"pattern": "vcccv",
+"vowelSound": null,
+"ref": "fortress",
+"noSpeak": false,
+"options": [
+"furtress",
+"forpress"
+],
+"why": [
+"r vowel"
+]
+},
+{
+"level": "w6-l5",
+"world": "w6",
+"w": "zinkodeb",
+"kind": "rune",
+"pattern": "multi3",
+"vowelSound": null,
+"ref": "zinkodeb",
+"noSpeak": true,
+"options": [
+"zankodeb",
+"zintodeb"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"x/z"
+]
+},
+{
+"level": "w6-l5",
+"world": "w6",
+"w": "voem",
+"kind": "rune",
+"pattern": "v_v",
+"vowelSound": null,
+"ref": "voem",
+"noSpeak": true,
+"options": [
+"vom",
+"voen"
+],
+"why": [
+"made-up",
+"e/i + n,m"
+]
+},
+{
+"level": "w7-l1",
+"world": "w7",
+"w": "marching",
+"kind": "real",
+"pattern": "ing",
+"vowelSound": null,
+"ref": "marching",
+"noSpeak": false,
+"options": [
+"march",
+"marched"
+],
+"why": [
+"r vowel",
+"e/i + n,m",
+"th/ng/tch end"
+]
+},
+{
+"level": "w7-l1",
+"world": "w7",
+"w": "expanding",
+"kind": "real",
+"pattern": "ing",
+"vowelSound": null,
+"ref": "expanding",
+"noSpeak": false,
+"options": [
+"expand",
+"expanded"
+],
+"why": [
+"e/i + n,m",
+"x/z",
+"th/ng/tch end"
+]
+},
+{
+"level": "w7-l1",
+"world": "w7",
+"w": "exploding",
+"kind": "real",
+"pattern": "ing",
+"vowelSound": null,
+"ref": "exploding",
+"noSpeak": false,
+"options": [
+"explode",
+"exploded"
+],
+"why": [
+"e/i + n,m",
+"x/z",
+"th/ng/tch end"
+]
+},
+{
+"level": "w7-l1",
+"world": "w7",
+"w": "jumping",
+"kind": "real",
+"pattern": "ing",
+"vowelSound": null,
+"ref": "jumping",
+"noSpeak": false,
+"options": [
+"jump",
+"jumped"
+],
+"why": [
+"first sound",
+"e/i + n,m",
+"th/ng/tch end"
+]
+},
+{
+"level": "w7-l1",
+"world": "w7",
+"w": "driving",
+"kind": "real",
+"pattern": "ing",
+"vowelSound": null,
+"ref": "driving",
+"noSpeak": false,
+"options": [
+"drive",
+"drives"
+],
+"why": [
+"e/i + n,m",
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w7-l1",
+"world": "w7",
+"w": "planning",
+"kind": "real",
+"pattern": "ing",
+"vowelSound": null,
+"ref": "planning",
+"noSpeak": false,
+"options": [
+"planing",
+"planned"
+],
+"why": [
+"e/i + n,m",
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w7-l1",
+"world": "w7",
+"w": "shogging",
+"kind": "rune",
+"pattern": "ing",
+"vowelSound": null,
+"ref": "shogging",
+"noSpeak": true,
+"options": [
+"shugging",
+"shog"
+],
+"why": [
+"made-up",
+"first sound",
+"e/i + n,m",
+"th/ng/tch end"
+]
+},
+{
+"level": "w7-l1",
+"world": "w7",
+"w": "zocking",
+"kind": "rune",
+"pattern": "ing",
+"vowelSound": null,
+"ref": "zocking",
+"noSpeak": true,
+"options": [
+"zacking",
+"zock"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"x/z",
+"th/ng/tch end"
+]
+},
+{
+"level": "w7-l1",
+"world": "w7",
+"w": "blapping",
+"kind": "rune",
+"pattern": "ing",
+"vowelSound": null,
+"ref": "blapping",
+"noSpeak": true,
+"options": [
+"blopping",
+"blap"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"th/ng/tch end",
+"blend"
+]
+},
+{
+"level": "w7-l1",
+"world": "w7",
+"w": "flimping",
+"kind": "rune",
+"pattern": "ing",
+"vowelSound": null,
+"ref": "flimping",
+"noSpeak": true,
+"options": [
+"flumping",
+"flimp"
+],
+"why": [
+"made-up",
+"e/i + n,m",
+"th/ng/tch end",
+"blend"
+]
+}
+]

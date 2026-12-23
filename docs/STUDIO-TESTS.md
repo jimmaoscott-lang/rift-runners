@@ -4,6 +4,50 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 168: robot voice mic test, a sample of every built world (scratch copy, Studio 0c465c4 with S-381 to S-388, December 23)
+
+Mr. Scott asked for a spot check of the Rune Hall code, then for a look at where the mic stands in every world. Free robot voices read words right and wrong, the clips went to the game's own speech checker, and the game's rules gave the verdict. Files and how to rerun: [tools/robot-voice-test/2026-12-23](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-23).
+
+**All worlds: 134 words (4 per level, 10 for Vault Gate), 2,010 clips, 5 voices, 40 minutes of Azure audio.** Each word was read right once and wrong twice (its two tap choices). A wrong reading counts as accepted when 2 or more of the 5 voices pass it.
+
+| World | Right readings credited | Wrong readings that pass (2 or more voices) |
+|---|---|---|
+| 1 | 80 of 100 | 14 of 40 |
+| 2 | 69 of 100 | 5 of 40 |
+| 3 | 94 of 120 | 5 of 48 |
+| 4 | 78 of 100 | 4 of 40 |
+| 5 | 72 of 100 | 17 of 40 |
+| 6 | 94 of 100 | **36 of 40** |
+| 7, Vault Gate | 39 of 50 | 3 of 20 |
+| 7, Rune Hall (300 clips of its own) | 106 of 120 | 0 of 36 |
+
+### Problems, ranked
+
+1. **World 6: almost any wrong reading of a longer word passes.** "Zemo" for zero, "oxplore" for explore, "sparple" for sparkle, "arny" for army, "poom" for poem, "starmight" for starlight, "furtress" for fortress, each in 5 of 5 voices. Why: the check for words with beats trusts the checker's score for each beat, and that score stays at 100 when one sound inside the beat is wrong (zero read "zemo": the middle sound scored 26, both beats scored 100). A student can earn mic credit on most World 6 words without reading them right. World 6 made-up words are tap only, so this is about the real words. Sure: high.
+2. **World 5: wrong r vowels pass.** "Charch" for church 5 of 5, "sheer" for cheer 5 of 5, "sharge" for charge 5 of 5, "virth" for birth 4, "jar" for jore 4, "jorth" for jarth 4. The checker scores the vowel 100 even when its own best guess is another vowel ("ar" for church), and sh passes for ch. Sure: medium to high.
+3. **World 1: short vowels after j and before n or m.** "Jit" for jet 5 of 5, "zam" for zem 5 of 5, "jab" for job 4, "wan" for win 3, "dan" for den 3. The Dec 17 pilot saw the same. Robot vowels are part of it, so a person's voice may do better. Sure: medium.
+4. **World 2: sh passes for ch.** "Shin" for chin 5 of 5, "cab" for chab 4, "zum" for zump 3. Sure: medium.
+5. **World 4: two vowel teams.** "Brath" for breath 5 of 5, "moath" for mouth 3. Sure: medium.
+6. **Worlds 3 and 7 are in good shape.** A handful of wrong readings pass in 2 of 5 voices. "Blopping" for blapping (4) and "shugging" for shogging (3) are tap only words.
+7. **Right readings refused (rough signal only).** 526 of 670 were credited. Refused by 3 or more voices: baf, shib, bape, gloin, bly and five more made-up words, and the real words cling (0 of 5), stem, blink, smooth, churn and marching (2 of 5 each). Clean robot voices are a weak test of this side; Mr. Scott's own voice is the real one.
+
+### Rune Hall (S-381), checked three times
+
+The first S-381 passed 34 of 180 wrong readings ("fastest" for faster, "happy" for happier, "quick-lie" for quickly). After the two corrections of Dec 23 (a912ec2 and 6709925) it passes 3 of 180, each in one voice only, and credits 106 of 120 right readings. The Words batch is safe to run.
+
+The spot check of the code itself: all 68 copy-and-replace edits fit Studio 0c465c4 exactly once and give the tested files; lint, build and the three test files pass; all 61 lines of reading text are decodable (0 flags) and true to the game's numbers. Open and small: the Balance Lab win counts and the browser play were not rerun here.
+
+### Limits
+
+Robot voices, clean and adult. Four words per level. The wrong readings are each word's tap choices, so other slips are untested. No real mic, no Chromebook, no student voice.
+
+### What comes next
+
+- A mic rule fix for World 6 first, then r vowels and ch or sh, each tested for free against the saved checker answers before any prompt is written.
+- Mr. Scott records a small real-voice set (about 60 words, once each) for the "right readings credited" side.
+
+---
+
 ## Test 167: Vault Gate Expert at Mr. Scott's dials (Lab and scratch copy, Studio 23d825a, December 22)
 
 He found the first Expert win a little easy. He played again with the dials at 120% health and 110% creatures, won with 8 of 20 Anchor, and said it felt better. **Decision: those numbers become the level's Expert** ([S-380](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
