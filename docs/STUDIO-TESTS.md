@@ -4,6 +4,17 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 173: S-393 and S-394 pass, Rune Hall closed (Studio e17936f, December 23); W7-L2 stage 9
+
+- **Code:** the `src` folder equals my tested copy byte for byte. Lint and build pass. The BUILD.md line and both log lines are in.
+- **Rift Anchor badge:** clear of the Rift Locks bar for students on every level of Worlds 3, 5 and 7, at 1366 x 650 and 1093 x 500. The other worlds have the same code and passed in Test 172.
+- **Rune Hall:** part b of w7l2_play.py 14 of 14 on this build; parts a and c passed on the same code in Test 172.
+- **Golden set saved** (`tools/studio-tests/golden_e17936f_w7l2.json`). Wins of 20: Easy best 9 and first try 20, Normal 20 and 13, Hard 19 and 9, Expert 19 and 0. The Easy "best" is a thin six-tower plan read at 40% right; plans A, B (careless) and C each win Easy 20 of 20, so Easy stays.
+- **No rank 1 or 2 problem is open in Rune Hall.**
+- **Not tested:** audio by ear, the real mic, a Chromebook.
+
+---
+
 ## Test 172: S-391 and S-392, Mr. Scott's two questions, and the rest of stage 6 (Studio 012d996, December 23); W7-L2 stage 6, last part
 
 - **S-391 and S-392 pass.** The code equals studio-code/S-392 byte for byte. words2 went from 747 to 753 clips, nothing older moved. Lint and build pass. check:audio: only the 199 older lines. s382 5 of 5, s386_388 6 of 6, w7l2_words_play.py 20 of 20 at both sizes.

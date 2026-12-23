@@ -1,43 +1,34 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 23, 2026 (Studio 012d996).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 23, 2026 (Studio e17936f).
 
-**Where the game is:** 33 of 41 levels are built. Rune Hall (World 7 Level 2) is in and playable; it needs steps 1 to 3 to close. 8 levels are left: three in World 7, five in World 8.
+**Where the game is:** 33 of 41 levels are built. Rune Hall (World 7 Level 2) is closed. 8 levels are left: three in World 7, five in World 8.
 
-## Now: finish Rune Hall
+## Now: World 7 Level 3, Gilded Crypt
 
-- [ ] 1. In AI Studio, run **S-393** (the Rift Anchor number moves out from under the Locks bar), then **S-394** (clears white patches on the golem and the lance). Sync once, after both. ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
-- [ ] 2. Listen to the seven new Rune Hall cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
-- [ ] 3. Finish playing [Rune Hall](https://jimmaoscott-lang.github.io/rift-runners-studio/), once on Normal and once on Expert. Tell Claude only what felt wrong.
-
-Done: all Rune Hall words passed your listening check (Dec 23).
-
-## Next: the next level
-
-- [ ] 4. Claude writes the brief for World 7 Level 3, Gilded Crypt. You answer a few questions, then paint the map.
+- [ ] 1. Claude writes the brief for World 7 Level 3, Gilded Crypt. You answer a few questions, then paint the map.
 
 ## On or after January 1 (the speech checker's free hours come back)
 
-- [ ] 5. Read 10 Rune Hall words on the mic in the game.
-- [ ] 6. Read the [60 real-voice words](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md) once each on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). Give Claude the downloaded file.
+- [ ] 2. Read 10 Rune Hall words on the mic in the game.
+- [ ] 3. Read the [60 real-voice words](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md) once each on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). Give Claude the downloaded file.
 
 ## Any time, not holding anything up
 
-- [ ] 7. The older learning cards you have not marked yet (Worlds 5, 6 and Vault Gate), same [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
-- [ ] 8. Send the Spanish teacher the [Spanish review page](https://jimmaoscott-lang.github.io/rift-runners/spanish-review.html) if you have not. It was last built December 20, so World 7 and Overlord Spire lines are not on it yet; ask Claude to rebuild it first.
-- [ ] 9. Email IT about the blocked addresses, a student login and a test Chromebook, if you have not. Details: [IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md).
-- [ ] 10. Clips for the Overlord Spire victory video.
-- [ ] 11. Read the [cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) and say what to change.
+- [ ] 4. Learning cards you have not marked yet: the seven new Rune Hall cards first, then Worlds 5, 6 and Vault Gate, on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
+- [ ] 5. Send the Spanish teacher the [Spanish review page](https://jimmaoscott-lang.github.io/rift-runners/spanish-review.html) if you have not. It was last built December 20, so World 7 and Overlord Spire lines are not on it yet; ask Claude to rebuild it first.
+- [ ] 6. Email IT about the blocked addresses, a student login and a test Chromebook, if you have not. Details: [IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md).
+- [ ] 7. Clips for the Overlord Spire victory video.
+- [ ] 8. Read the [cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) and say what to change.
 
 ## Before students use it
 
-- [ ] 12. Try the game on a real student Chromebook: sound, mic, Spanish voice, and whether progress is still there after signing out and back in.
-- [ ] 13. Decide on the paid speech plan if a whole class will use the mic.
+- [ ] 9. Try the game on a real student Chromebook: sound, mic, Spanish voice, and whether progress is still there after signing out and back in.
+- [ ] 10. Decide on the paid speech plan if a whole class will use the mic.
 
 ## Claude's jobs (nothing for you to do)
 
-- Check S-393 and S-394 after you sync.
-- After you play: save the level's records and close it.
+- Write the Gilded Crypt brief.
 - Mic rules still to fix: World 5 r vowels, sh for ch, World 1 short vowels after j.
 - Small wording fixes in older scout reports, and one Vault Gate report that is wrong on Easy.
 

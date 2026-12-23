@@ -8,9 +8,7 @@ Newest at the top.
 
 Run one prompt at a time, in this order. The code was tested on Studio 0c465c4. **Corrected later on Dec 23, before any prompt was run:** S-381 (fastest no longer passes for faster), S-382 (battle order 19) and S-388 (the Wave 2 report).
 
-**Do next (Dec 23):** S-381 to S-392 are built. Two small prompts are left:
-1. **S-393** (the Rift Anchor badge). No sync.
-2. **S-394** (white gaps in two pictures). **Sync now.**
+**Nothing to run right now (Dec 23):** S-381 to S-394 are built and Rune Hall is closed. The next prompts come with W7-L3 Gilded Crypt.
 
 **Words batch** (done, Test 170)
 1. **S-381** (seven more endings, seven rule cards, the ending Sound check). No sync.
@@ -32,7 +30,7 @@ Then tell Claude for the stage 6 test. The listening check (stage 4) waits until
 
 ## S-393: move the Rift Anchor badge clear of the Rift Locks bar
 
-Status: ready
+Status: built, tested (Test 173, Studio e17936f). Do not run again.
 Prewritten code: yes, [studio-code/S-393](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-393)
 Goes with: S-394. No sync.
 
@@ -65,7 +63,7 @@ The file equals studio-code/S-393 applied; anchor_badge_all.py at 1366 x 650 and
 
 ## S-394: clear the white gaps in the Rune Golem and the Arc Lance
 
-Status: ready
+Status: built, tested (Test 173, Studio e17936f). Do not run again.
 Prewritten code: yes, [studio-code/S-394](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-394)
 Goes with: S-393. Sync now, after both.
 

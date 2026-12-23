@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (fifth session, fifth part): Rune Hall closed (Opus)
+
+Studio e17936f, read only. [Test 173](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-393 and S-394 pass. Mr. Scott said to close the level. Still his, not holding it: the seven new cards, and 10 words on the mic after Jan 1. Golden set saved on a scratch copy (bot.ts returning allEvaluated).
+
+**Start here for the W7-L3 Gilded Crypt brief (Opus, stage 1).** Copy the shape of [BRIEF-W7-L2.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md); Lab tools are in `tools/power-plan/step9w7l2/`.
+- **Lesson:** the prefixes un-, re-, pre-, dis- and mis-; runes 0.30; about half middle school words ([DESIGN section 33](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md)). Pool draft: [WORD-PLAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/WORD-PLAN.md), W7-L3.
+- **Fix in that draft:** some machine splits ignore the prefix (res-tart, rew-rite, rep-lay, ret-reat, di-strust, di-splace, mi-suse, u-na-ble). Split at the prefix. Some words have re-, pre- or dis- with no base a student can use (repeat, prefix, prepare, disgrace); decide which stay.
+- **Tower:** the Power Plan's Nanite Hive became the radiation beam (Mr. Scott's idea, Dec 12; [ARSENAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ARSENAL.md)). The Lab must count damage that goes on after the tower. Nanite Cloud (W8-L1) needs its new name too.
+- **Creatures:** Gilded Beetle (heavy metal coat) and Crystal Spider (lasers do nothing; splits in three). The plan calls for three openings on the map.
+- **Keep from Rune Hall:** Arc Spear stays locked (`lockedSpecs`); the Anchor badge clear of the bar at 1366 x 650; check sprites with `sprite_holes.py`; count four locks from the start.
+- **Waits for Jan 1:** the robot voice test of the new mic rules.
+
 ## Dec 23, 2026 (fifth session, fourth part): Rune Hall stage 6 finished, S-393 and S-394 written (Opus)
 
 Studio 012d996, read only. [Test 172](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

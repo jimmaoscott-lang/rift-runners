@@ -614,13 +614,15 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: listen to Rune Hall: every word passed (Dec 23)
   - [ ] Mr. Scott: check the seven new Rune Hall cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html)
   - [x] Mr. Scott: run S-391 and S-392 (synced Dec 23, Test 172)
-  - [ ] Mr. Scott: run S-393 (Rift Anchor badge) and S-394 (white gaps), then sync
+  - [x] Mr. Scott: run S-393 and S-394 (synced Dec 23, Test 173)
   - [x] Mr. Scott: the three sprites are synced (Dec 23)
   - [x] Mr. Scott: the sprites W7-L2-B, C and D are in ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)), then run the World batch S-386 to S-389 (sync after S-388 and S-389) (S-386 to S-389 synced Dec 23, Studio a62c8f1)
   - [x] W7-L2 stage 4 (Claude, Dec 23, Test 170): Words batch checked, both pages rebuilt
   - [x] W7-L2 stage 6, first part (Claude, Dec 23, Test 171): code, unit 6 of 6, w7l2_play.py 37 of 37 at both sizes
   - [x] W7-L2 stage 6, the rest (Claude, Dec 23, Test 172): clips, looks, drawing time, cut-out gaps, Lab on the built level, golden plans
-  - [ ] Claude: check S-393 and S-394 after the sync (anchor_badge_all.py)
+  - [x] Claude: check S-393 and S-394 (Test 173)
+  - [x] W7-L2 stage 9 (Claude, Dec 23, Test 173): golden set saved, **Rune Hall closed** (Mr. Scott)
+  - [ ] W7-L3 Gilded Crypt stage 1 brief (Claude, Opus); start notes in the Dec 23 session log, fifth part
   - [ ] Saved plan sets for W4-L1, W4-L2 and W4-L3 are stale (Claude, found Dec 23): `golden_c5ed3b8_w4l1.json`, `golden_eff4008_w4l2.json` and `golden_19b5501_w4l3.json` in tools/studio-tests move on the untouched Studio 0c465c4 too, so they cannot show whether a new change broke those levels. Save new sets on the current Studio with `golden_plans.ts save` (four runs at once, one per difficulty, then `golden_merge.py`), check them once, and move the old ones to docs/archive
   - [ ] Vault Gate's Wave 6 report (w7a06) says a ray hides until light shines on it. Rays are plainly visible on Easy, so the line is false there. Reword it in the same small prompt as the next item (Claude, found Dec 23)
   - [ ] Older scout reports (Worlds 5 to 7) say "close it out", but the recorded clip for close is the "near" one. Reword those lines in a later small prompt (Claude, found Dec 23)
