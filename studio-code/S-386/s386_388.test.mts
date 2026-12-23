@@ -53,7 +53,7 @@ ok('scout reports: the pictures match the waves on both lists, and what each tex
     assert.ok(doc.includes(`> Wave ${r.wave}. ${r.text}`), r.id); assert.equal(new Set([r.answer, ...r.others]).size, 3); assert.ok(r.questionEs);
     const s = r.text.split(/[.!?]/).filter((x: string) => x.trim()).length; assert.ok(s >= 3 && s <= 5, r.id + ' ' + s); assert.ok(/\b(so|because|until|can)\b/.test(r.text), r.id);
   }
-  const C = L.CREATURES, sp = (t: string) => C[t].speed;
+  const r2 = rs[0], C = L.CREATURES, sp = (t: string) => C[t].speed;
   const here2 = new Set([...lv.waves, ...lv.wavesByDifficulty.easy].flatMap((w: any) => w.groups.map((g: any) => g.type)));
   for (const t of here2 as Set<string>) if (t !== 'glyphwisp') assert.ok(sp('glyphwisp') > sp(t), 'fastest: ' + t);
   assert.ok(sp('runegolem') < sp('vaultguardian')); assert.equal(C.stormmech.electricResist, 1); assert.ok(C.glyphwisp.camo);
@@ -65,6 +65,9 @@ ok('scout reports: the pictures match the waves on both lists, and what each tex
     // Wave 6: the swarm (2.2 s behind) catches the golems long before the end of either road (1,763 px; speed 1 is about 50 px a second).
     const lag = g(6, 'tombswarm')[0].delay || 0, meet = (lag * 50 * sp('runegolem') * sp('tombswarm')) / (sp('tombswarm') - sp('runegolem')); assert.ok(meet < 600, 'pass ' + meet);
   }
+  // Easy: the wisp is plainly visible, so no report may say it is hidden, only what happens if one hides.
+  if (C.glyphwisp.camoEasyVisible) for (const r of rs) assert.ok(!/hidden/.test(r.text + r.question + r.answer), r.id + ' says hidden');
+  assert.ok(sp('glyphwisp') > 2 && r2.answer === 'fast');
   const rule = RX.getReadingExtrasRule(lv), got: any = {}; for (let w = 1; w <= 8; w++) { const x = RX.getGapExtra(rule, w, 7); if (x) got[w] = x; }
   assert.deepEqual(got, { 2: 'scout', 3: 'order', 4: 'scout', 5: 'order', 6: 'scout', 7: 'order' });
 });

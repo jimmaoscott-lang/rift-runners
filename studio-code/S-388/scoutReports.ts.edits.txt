@@ -38,9 +38,9 @@ export const SCOUT_REPORTS: Record<string, ScoutReport[]> = {
   // S-388 (Claude, Dec 23): Rune Hall. Text source: docs/W7-L2-ORDERS.md. Cause and effect, as at Vault Gate. True on every
   // difficulty.
   'w7-l2': [
-    { id: 'w7b02', wave: 2, question: 'Why can you not see a wisp? The wisp is ...', questionEs: '¿Por qué no puedes ver a «a wisp»?',
-      answer: 'hidden', others: ['slower', 'harmless'],
-      text: 'A swarm will rush in to start this wave. A stone giant or two will march in next, and hornets will buzz in after them. A little pack of wisps will slip in from the north door at the end. A wisp is hidden, so you will not see it without a ring of light.',
+    { id: 'w7b02', wave: 2, question: 'Why can the wisps slip past you? The wisps are ...', questionEs: '¿Por qué pueden «the wisps» pasar sin que los detengas?',
+      answer: 'fast', others: ['slow', 'harmless'],
+      text: 'A swarm will rush in to start. A stone giant or two will march in next, with hornets after them. A little pack of wisps will come in the north door at the end. Wisps are fast, so they can slip past you. If a wisp hides, you will not see it without a ring of light.',
       named: ['tombswarm', 'vaultguardian', 'gundrone', 'glyphwisp'] },
     { id: 'w7b03', wave: 3, question: 'What will a zap do to the rune shell?', questionEs: '¿Qué le hará una descarga eléctrica a «the rune shell»?',
       answer: 'crack', others: ['grow', 'hide'],

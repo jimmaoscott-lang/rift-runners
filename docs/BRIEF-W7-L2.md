@@ -115,6 +115,7 @@ Code S-381, S-382, S-386, S-387 and S-388, tested on a scratch copy of Studio 0c
 - **Expert stays 0.40.** At 0.38 a small cluster of towers already wins more than half its games, and the limit is 12 of 40. Two different full plans win at 0.40. If Mr. Scott finds Expert unfair, the first thing to change is the wave list, before the health.
 - **Report seeds:** plan A 8 of 8 on Easy, Normal and Hard (Anchor 20) and 6 of 8 on Expert; plan C 8 of 8 on Expert (Anchor 19). The careless plan loses Normal 6 of 8.
 - **Robot, winning plans, built level:** Normal 82, 59 and 75 on three seed sets (average 72, target 60 to 70); Hard 33, 50 and 37 (average 40, target 40 to 50); Easy 92 (one set); Expert 6 and 0. One set swings by 20, so read averages. The robot is only a floor alarm here, so health stays.
+- **Rule 3 again, on the built level with four locks (Dec 23, Hard 0.30, seeds 101, 202, 303 and 404): passes with room.** Control 41% (33, 50, 37, 45). The most missed towers are the Tesla (36, **5 under, the worst; limit 15**), the Chrono (36.5, 5 under), the Arc Lance (38, 3 under) and the Plasma (39, 2.5 under). The other ten towers score at or above the control. The robot never builds a Shock Trap here, so its row equals the control and proves nothing by itself; plans A and C hold no Shock Trap, and plan A wins Hard 8 of 8. One seed alone swings (the Tesla is 13 under on seed 202), so read the four together. Results: `tools/power-plan/step9w7l2/results/built/r3/`.
 - **The crossing:** a road trap just beside it works on both roads. Its exact center counts as too close to the north rift.
 - **The west rift** sits at the wall, so its purple swirl shows as a glow at the left edge on a Chromebook screen, as in Worlds 4 to 6. Creatures pass beside the lighthouse lantern and stay easy to see.
 - **The Arc Lance and Storm Mechs:** set to "first" it will fire at a Storm Mech with no effect. That is the lesson of the level (Battle Order: "A zap will not hurt a storm brute"), and the student can change its target.
@@ -241,7 +242,7 @@ Robot sweeps, 2 seeds (`results/draft/c`, `c2`; Hard at 0.30 also 4 seeds). "Win
    | careful | careless | care |
    | defender | defended | defend |
 
-5. **The mic:** a base-only read (dark for darkness) opens the two-choice Sound check and never counts as a miss by itself, as on Vault Gate. For stage 2: accept both weak vowels in -est, -less, -ness and -ment, accept "full" for -ful, and send a dropped final t in -est to the Sound check when the Spanish voice fit is on.
+5. **The mic:** a base-only read (dark for darkness) opens the two-choice Sound check and never counts as a miss by itself, as on Vault Gate. For stage 2: accept both weak vowels in -est, -less, -ness and -ment, accept "full" for -ful, and send a dropped final t in -est to the Sound check when the Spanish voice fit is on. **As built (Dec 23):** a soft or dropped last t passes for everyone, and "fastest" for faster opens the Sound check (DESIGN.md section 34).
 6. **Spanish supports** carry on; each rule card gets a one-line Spanish note.
 
 **Rule cards (draft text, checked at stage 2)**

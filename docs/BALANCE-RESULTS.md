@@ -4,7 +4,7 @@ Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE
 
 ## W7-L2 Rune Hall on the built level (December 23, 2026; stage 2, scratch copy with S-381 to S-388)
 
-Health unchanged: 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert. Plan A 8 of 8 on Easy, Normal and Hard, Expert 6 of 8 (32 of 40 fresh rolls). Plan C Expert 8 of 8 (38 of 40). Best compact plan 4 of 40, limit 12. Expert is harder than the stage 1b numbers below, because the built level has four Rift Locks and the stage 1b copy had three. Robot averages over three seed sets: Normal 72, Hard 40; Easy 92 (one set), Expert 3 (two sets). Golden plans of 13 older levels: 0 moved. Full table: [brief, section 2b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md).
+Health unchanged: 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert. Plan A 8 of 8 on Easy, Normal and Hard, Expert 6 of 8 (32 of 40 fresh rolls). Plan C Expert 8 of 8 (38 of 40). Best compact plan 4 of 40, limit 12. Expert is harder than the stage 1b numbers below, because the built level has four Rift Locks and the stage 1b copy had three. Robot averages over three seed sets: Normal 72, Hard 40; Easy 92 (one set), Expert 3 (two sets). Golden plans of 13 older levels: 0 moved. **Rule 3 on the built level (Hard, 4 seeds): passes.** Control 41%; without the Tesla 36 (5 under, the worst; limit 15), Chrono 36.5, Arc Lance 38, Plasma 39; every other tower at or above the control. Full table: [brief, section 2b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md).
 
 ## W7-L2 Rune Hall on the traced map (December 22, 2026; stage 1b, scratch copy of Studio 0c465c4)
 

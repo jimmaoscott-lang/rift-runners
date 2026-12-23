@@ -83,10 +83,35 @@ ok('mic: -ly read "lie" is a plain vowel miss; a wrong base stays a miss (hopefu
   assert.equal(sc('weakness', reply('wickedness', 40, [['w', 90], ['i', 6, 'ɪ'], ['k', 60], ['n', 80], ['ə', 80], ['s', 88]])).outcome, 'miss');
   for (const w of REAL) assert.equal(sc(w, reply('x', 14, say(w, (p) => [p, 6, 'z']))).outcome, 'miss', w);
 });
-ok('mic: Spanish voice fit on: a clear e in -er and -est passes; careful read with a clear e before r is not a flat miss', () => {
-  assert.equal(kind(sc('faster', reply('faster', 74, [...say('faster').slice(0, 4), ['ɚ', 12, 'ɛ']] as P[]), { spanishL1: true })), 'match:pass');
+ok('mic: Spanish voice fit on: a clear e in -est passes, a clear e in -er is a Sound check (it sounds like -est); careful read with a clear e before r is not a flat miss', () => {
+  assert.equal(kind(sc('faster', reply('faster', 74, [...say('faster').slice(0, 4), ['ɚ', 12, 'ɛ']] as P[]), { spanishL1: true })), 'miss:ending');
   assert.equal(kind(sc('strongest', reply('strongest', 74, say('strongest', (p, i, n) => (i === n - 3 ? [p, 12, 'ɛ'] : [p, 86]))), { spanishL1: true })), 'match:pass');
   assert.ok(fs.readFileSync('src/lib/speech.ts', 'utf8').includes("'w_rule', 'are', 'ear']"));
+});
+// Real worker replies (ending_replies.json). A reply to another word gives its last sound to a clear reading of "faster".
+const RR = JSON.parse(fs.readFileSync(new URL('./ending_replies.json', import.meta.url), 'utf8')).rows as any[];
+const asReply = (r: any) => ({ status: 'Success', heard: r.heard, word: { word: r.heard, accuracy: r.accuracy, error: 'None', phonemes: r.phonemes } });
+const lastOn = (r: any) => { const x: any = reply('faster', 88, say('faster')); x.word.phonemes[x.word.phonemes.length - 1] = r.phonemes.at(-1); return x; };
+const MODES = [{}, { grace: true }, { spanishL1: true }, { grace: true, spanishL1: true }];
+ok('real replies: -est (or -ly) read for -er never passes, in any mode, by its own reply or by its last sound', () => {
+  const wrong = RR.filter((r) => r.ref.endsWith('er') && /(est|\+test|ily)$/.test(r.said)); assert.ok(wrong.length >= 18, String(wrong.length));
+  for (const r of wrong) for (const m of MODES) { assert.notEqual(sc(r.ref, asReply(r), m).outcome, 'match', `${r.said} ${r.voice} ${js(m)}`); assert.equal(kind(sc('faster', lastOn(r), m)), 'miss:ending', `${r.said} ${r.voice} ${js(m)}`); }
+  console.log('     ' + wrong.length + ' replies');
+});
+ok('real replies: a real -er still passes (Leda clips, American and British robot voices)', () => {
+  const right = RR.filter((r) => r.ref.endsWith('er') && (r.said === r.ref || r.said === 'fast+er')); assert.ok(right.length >= 24, String(right.length));
+  for (const r of right) for (const m of MODES) assert.equal(kind(sc('faster', lastOn(r), m)), 'match:pass', `${r.said} ${r.voice} ${js(m)}`);
+  console.log('     ' + right.length + ' replies');
+});
+ok('real replies: another ending never passes for the other endings', () => {
+  for (const r of RR.filter((x) => NEW.includes(x.ref) && !x.ref.endsWith('er') && x.said !== x.ref && x.said !== 'payments')) for (const m of MODES) assert.notEqual(sc(r.ref, asReply(r), m).outcome, 'match', r.said + ' for ' + r.ref);
+});
+ok('Sound check choices: fastest read for faster offers faster and fastest; the base alone offers the base', () => {
+  const est = sc('faster', lastOn(RR.find((r) => r.said === 'fastest'))), only = sc('faster', reply('fast', 60, [...say('faster').slice(0, 4), ['ɚ', 3, 't']] as P[]));
+  assert.equal(est.diagnostic.heard, '-est'); assert.equal(only.diagnostic.heard, 'fast');
+  assert.ok(fs.readFileSync('src/lib/speech.ts', 'utf8').includes("scored.diagnostic.heard === '-est' ? word.options?.find((o) => o.endsWith('est'))"));
+  assert.deepEqual(T.tapCheckChoices({ ...T.decideEndingCheck('faster', 'fast', []), partner: 'fastest' }, ['fastest', 'fast'], () => true), ['faster', 'fastest']);
+  assert.equal(T.decideEndingCheck('faster', 'fast', ['fastest']), null);
 });
 ok('mic: a word the checker splits another way falls back to the part check, never a crash', () => {
   for (const w of REAL) for (const cut of [1, 2, 3]) assert.ok(['match', 'miss', 'nothing'].includes(sc(w, reply(w, 60, say(w).slice(0, -cut))).outcome), w);

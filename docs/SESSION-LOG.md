@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (second session): Rune Hall corrections before the Words batch (Opus)
+
+Studio still 0c465c4, read only. No prompt had been run, so S-381, S-382 and S-388 were corrected in place.
+
+- **Mic (S-381):** the -er check took any weak vowel, so "fastest" passed for faster. Sent about 60 short robot voice and Leda clips to the speech worker (about 1.5 minutes of the free Azure time). It writes "faster" for both and scores the last sound up to 63 for "biggest", so neither the transcript nor the score can tell them apart. Its guesses can: `erHeard()` in speech.ts. -est evidence is a Sound check with the -est word as a choice, never a pass and never a counted miss. 19 of 19 wrong readings stopped, 25 of 25 real -er last sounds pass, in all four modes (each put on the end of a clear "faster"). A Spanish clear e in -er now gets the Sound check with the fit on (it passed before); the checker cannot tell it from -est. The other six endings already told each other apart on real replies.
+- **Text:** order 19 promised a bolt through four beasts (Arc Spear, locked until World 8). The Wave 2 report and question said the wisp is hidden, false on Easy. Both reworded, 0 flags, clip lists still 79, 74 and 38.
+- **Notes:** a dropped last t in -est passes (the notes said Sound check). The Glyph Wisp walks on the ground (the S-386 note said flying).
+- **Rule 3 on the built level:** passes, Tesla worst at 5 under ([brief, section 2b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md)). The robot never builds a Shock Trap here.
+- **Tests on the scratch copy:** lint and build; s381 17 of 17, s382 5 of 5, s386_388 6 of 6; mic replay 1,551 lines, 0 changed; words play 19 of 19 and scout report play 5 of 5 at both sizes; the edit files in order give exactly the tested build. World play parts a and b were not rerun (no change to the map, waves, towers or creatures).
+- **Added to the checklist:** the stale W4-L1 to L3 plan sets, and Vault Gate's Wave 6 report, false on Easy in the same way.
+- **Left as they are:** order 8 and the wisp's Intel card say the wisps are hidden in the darkness, and the wave banner says hidden Glyph Wisps, on Easy too. "Payments" for payment would still pass. Robot voices are clean adult voices; a real student's -er still needs the real mic.
+
+Next: Mr. Scott runs S-381 to S-385. Claude: stage 4 after S-385, Sonnet.
+
 ## Dec 23, 2026: W7-L2 Rune Hall stage 2, the code and nine prompts (Opus)
 
 Studio 0c465c4 read only; nothing there changed. Prewritten and tested on a scratch copy: S-381 (seven endings, seven rule cards, Sound check), S-382 (level, words, four locks, 48 orders), S-386 (Arc Lance, Rune Golem, Glyph Wisp, game and Lab), S-387 (map, waves, health), S-388 (six scout reports). Audio prompts S-383 to S-385: 191 clips (79, 74, 38) and 7 rule lines; words2 goes from 560 to 751. S-389 is the looks prompt. The three sprites are not made yet, so S-386 carries stand-in pictures and its prompt has AI Studio point three lines at the real files.

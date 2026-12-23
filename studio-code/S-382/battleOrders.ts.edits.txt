@@ -39,7 +39,7 @@ export const W7_L2_BATTLE_ORDERS: BattleOrder[] = [
   { id: 'w7b16', text: "More beasts slip in from the north door.", key: 'north', others: ['forth', 'porch'] },
   { id: 'w7b17', text: "The darker the vault, the bolder the wisps.", key: 'darker', others: ['harder', 'deeper'] },
   { id: 'w7b18', text: "The golems are the strongest beasts here.", key: 'strongest', others: ['longest', 'fastest'] },
-  { id: 'w7b19', text: "One kind of lance bolt can go through four beasts in a line.", key: 'line', others: ['lane', 'lime'] },
+  { id: 'w7b19', text: "The lance shoots in a line and hits one beast at a time.", key: 'line', others: ['lane', 'lime'] },
   { id: 'w7b20', text: "One kind of lance hits much harder.", key: 'harder', others: ['darker', 'faster'] },
   { id: 'w7b21', text: "A zap will not hurt a storm brute.", key: 'zap', others: ['zip', 'tap'] },
   { id: 'w7b22', text: "The camp is thankful for each rune you read.", key: 'thankful', others: ['careful', 'helpful'] },

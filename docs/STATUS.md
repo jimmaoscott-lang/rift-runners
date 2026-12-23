@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 23, 2026 (Rune Hall, W7-L2: stage 2 done, the code is prewritten and tested and nine prompts are ready; next is the Words batch in AI Studio; Studio 0c465c4). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 23, 2026 (Rune Hall, W7-L2: stage 2 done and corrected, the code is prewritten and tested and nine prompts are ready; next is the Words batch in AI Studio; Studio 0c465c4). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 23, 2026 (Rune Hall, W7-L2: stage 2 done, the code is prewritte
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 23 (Opus, second session): **Rune Hall corrected before the batch.** "Fastest" no longer passes for faster on the mic; it opens the Sound check. Battle order 19 and the Wave 2 scout report now say only what is true on every difficulty. Rule 3 passes on the four-lock level (worst tower 5 under, limit 15). The prompts keep their numbers and clip counts ([STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Not tested: a real voice on the mic.
 - Dec 23 (Opus): **Rune Hall stage 2 is done: the code is prewritten and tested, and nine prompts are ready** ([STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), top). Words batch S-381 to S-385 can run now. World batch S-386 to S-389 needs the three sprites first ([art list, W7-L2-B to D](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)). On a scratch copy: words play 15 of 15 and world play 37 of 37 at both sizes; older levels unchanged. Health stays 0.22 / 0.26 / 0.30 / 0.40. Expert is a step harder than stage 1b said: plan A wins 32 of 40, plan C 38 of 40 ([brief, section 2b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md)).
 - Dec 22 (Opus): **The Rune Hall map is traced and health is set (W7-L2 stage 1b).** The painting follows the sketch, no redo ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L2-map-traced.jpg): green dots are tower spots). Health: Easy 0.22, Normal 0.26, Hard 0.30, **Expert 0.40 with 10% more creatures**. The compact Expert plan is settled: more Hornet Drones in Waves 5 and 6 plus the higher Expert health take it from 10 of 10 wins to 2 of 10 at most, while two different smart plans win 40 of 40. No tower is a must-have on Hard. Seven rune stones stay. Full story: [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md). Nothing is built yet; no audio, mic or Chromebook check.
 - Dec 22: **Mr. Scott answered the Rune Hall questions** ([brief, section 13](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md)). The crossing map is good and only a zap breaks the rune shield. Expert count and the rune stones are Claude's call: World 7 Experts start with 10% more creatures, and seven stones stay unless the real map's numbers say otherwise. Next: he paints the map.
@@ -70,7 +71,8 @@ Updated December 23, 2026 (Rune Hall, W7-L2: stage 2 done, the code is prewritte
 
 ## Do next
 - **Mr. Scott, in spare time:** bank the Arc Lance, Rune Golem and Glyph Wisp ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md), Level 2, W7-L2-B to D) and sync. They are needed before the World batch.
-- **Claude, next (Opus):** W7-L2 stage 2: prewrite and test the code (words, mic rules for the new endings, rune shield, Arc Lance, creatures, map, waves, health) and write the Words and World batches. The numbers are in the [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md).
+- **Mr. Scott, next:** run the Rune Hall Words batch, S-381 to S-385 ([STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), top). Sync after S-383, S-384 and S-385.
+- **Claude, after S-385 (Sonnet):** W7-L2 stage 4, the listening page and the learning card page.
 - **Mr. Scott, when convenient:** check the five World 7 learning cards.
 - **Mr. Scott, when convenient:** clips for the Overlord Spire victory video (no flashes).
 - **Mr. Scott, by hand (Test 139):** read one Seal aloud on the mic with a headset and tap Show my score; do the tap path once on Normal; on the real mic miss a word three times in the Forge and finish the voice check once with a saved fit and once closed with nothing saved. Report only problems.

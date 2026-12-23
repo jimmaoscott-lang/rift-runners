@@ -6,7 +6,7 @@ Newest at the top.
 
 ## W7-L2 Rune Hall: the Words batch and the World batch (stage 2, Dec 23)
 
-Run one prompt at a time, in this order. The code was tested on Studio 0c465c4.
+Run one prompt at a time, in this order. The code was tested on Studio 0c465c4. **Corrected later on Dec 23, before any prompt was run:** S-381 (fastest no longer passes for faster), S-382 (battle order 19) and S-388 (the Wave 2 report).
 
 **Words batch** (ready now)
 1. **S-381** (seven more endings, seven rule cards, the ending Sound check). No sync.
@@ -40,12 +40,13 @@ Task S-381: seven more endings, seven rule cards and the ending Sound check. Do 
 
 This is prewritten code: copy studio-code/S-381 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
 - src/components/BattleHUD.tsx, src/lib/audio.ts, src/data/ellSpanish.ts, src/data/endingWords.ts, src/data/level1.ts, src/lib/speech.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
-Do not copy S-381.patch or s381.test.mts.
+Do not copy S-381.patch, s381.test.mts or ending_replies.json.
 Leave alone: every other file. Speech checking, tiles, tap choices and cards of every older level must work as before, Vault Gate too. Do not change voice fits or save data.
 
 Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
 - World 7 words may also end in -er, -est, -ly, -ful, -less, -ness and -ment. The base tile plays the base word, also when its spelling changes (bigg plays big, saf plays safe, happi plays happy). The ending tile plays the ending. (Claude, Dec 23, S-381)
-- When the mic hears only the base of one of these words, or an -est word without its final t, the game shows the Sound check and does not count a miss. (Claude, Dec 23, S-381)
+- When the mic hears only the base of one of these words, the game shows the Sound check and does not count a miss. A soft or dropped last t in -est or -ment passes. (Claude, Dec 23, S-381)
+- When an -er word sounds like its -est word (fastest for faster), it does not pass. The Sound check offers both words and does not count a miss. (Claude, Dec 23, S-381)
 - Seven new rule cards: -er and -est; -ly; -ful and -less; -ness and -ment; double the letter; drop e; change y to i. (Claude, Dec 23, S-381)
 
 Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-381: seven more endings, seven rule cards and the ending Sound check (studio-code/S-381)."
@@ -57,7 +58,7 @@ Done when (Mr. Scott checks):
 3. Do not sync yet. Run S-382.
 
 CLAUDE TESTS AFTER:
-Studio equals studio-code/S-381; s381.test.mts 13 of 13; the mic replay gives the same answer on all 1,551 saved lines.
+Studio equals studio-code/S-381; s381.test.mts 17 of 17; the mic replay gives the same answer on all 1,551 saved lines.
 
 ---
 
@@ -93,7 +94,7 @@ Done when (Mr. Scott checks):
 4. Do not sync yet. Some words use the robot voice until S-383 to S-385.
 
 CLAUDE TESTS AFTER:
-Studio equals studio-code/S-382; s382.test.mts 5 of 5; tools/studio-tests/w7l2/w7l2_words_play.py 15 of 15 at both sizes.
+Studio equals studio-code/S-382; s382.test.mts 5 of 5; tools/studio-tests/w7l2/w7l2_words_play.py 19 of 19 at both sizes.
 
 ---
 

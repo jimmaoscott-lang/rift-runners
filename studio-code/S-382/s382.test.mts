@@ -39,6 +39,8 @@ ok('every word: base and ending tiles spell it, the ending row matches, two diff
 ok('48 battle orders: the key is in the order, the choices are not', () => {
   const o = B.BATTLE_ORDER_BANKS['w7-l2']; assert.equal(o.length, 48); assert.equal(new Set(o.map((x: any) => x.id)).size, 48);
   for (const x of o) { const w = x.text.toLowerCase().match(/[a-z']+/g); assert.ok(w.includes(x.key) && !x.others.some((y: string) => w.includes(y)), x.id); }
+  // Arc Spear (four beasts in a line) is locked until World 8, so no order may promise it.
+  assert.ok(!o.some((x: any) => /through|four beasts/.test(x.text)));
 });
 ok('older levels and their orders unchanged (Vault Gate only gains its next level)', () => {
   for (const id of LB.LEVEL_ORDER) {

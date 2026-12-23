@@ -9,7 +9,7 @@ doc = open(os.path.join(HERE, '../../../docs/W7-L2-ORDERS.md'), encoding='utf8')
 text = {int(a): b for a, b in re.findall(r'^> Wave (\d)\. (.*)$', doc, re.M)}
 G, W, V, S, H, J, B, T = 'runegolem', 'glyphwisp', 'vaultguardian', 'tombswarm', 'gundrone', 'jettrooper', 'stormmech', 'hoverbot'
 ROWS = [
-    (2, 'Why can you not see a wisp? The wisp is ...', '¿Por qué no puedes ver a «a wisp»?', 'hidden', ['slower', 'harmless'], [S, V, H, W]),
+    (2, 'Why can the wisps slip past you? The wisps are ...', '¿Por qué pueden «the wisps» pasar sin que los detengas?', 'fast', ['slow', 'harmless'], [S, V, H, W]),
     (3, 'What will a zap do to the rune shell?', '¿Qué le hará una descarga eléctrica a «the rune shell»?', 'crack', ['grow', 'hide'], [G, W, B, J]),
     (4, 'What will keep the rune shell down?', '¿Qué hará que «the rune shell» no vuelva a crecer?', 'lance', ['bow', 'clock'], [V, S, G, H]),
     (5, 'Which beast will a zap not hurt?', '¿A qué bestia no le hace daño una descarga eléctrica?', 'brutes', ['golems', 'wisps'], [W, B, G, H, T]),

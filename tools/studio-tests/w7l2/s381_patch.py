@@ -38,7 +38,7 @@ rep(R, S, "const ENDING_BEAT_ONE_SOUND = 60;\n", """const ENDING_BEAT_ONE_SOUND 
 
 // S-381 (Claude, Dec 23): Rune Hall. -er, -est, -ly, -ful, -less, -ness and -ment are beats with a weak vowel, which English
 // speakers say in more than one way (darkness with "niss" or "nuss", careful with "ful" or "full"), so that vowel is never
-// judged by itself. What decides is the ending's own sound: the r vowel of -er, the s of -est, the l and long e of -ly, the f,
+// judged by itself. What decides is the ending's own sound: the r vowel of -er (see erHeard), the s of -est, the l and long e of -ly, the f,
 // l, n or m that starts the rest. Each row lists the shapes the checker may write, longest first. key: the place of the sound
 // that must be heard. A soft last t (-est, -ment) or l (-ful) is how many people talk, so it is never asked for alone.
 const ER_FORMS = ['ɚ', 'ɝ', 'ɜ', 'əɹ', 'ɜɹ', 'ɝɹ', 'ɚɹ'];
@@ -54,6 +54,18 @@ const BEAT_TAILS: Record<string, Array<{ shape: string[][]; key: number }>> = {
 };
 type HeardSound = { p: string; score: number; best?: Array<{ p: string; score: number }> };
 const topSound = (q?: HeardSound) => (q?.best?.[0] ? q.best[0].p : '');
+// -er against -est. The checker listens for "faster", writes "faster" and can score the last sound 60 when the student read
+// "fastest". Its own guesses tell the two apart: a real -er is an r vowel first, or a plain "uh" with nothing else close; -est
+// (and -ly) puts a front vowel or an s, t or l first, or "uh" with a front vowel or s right behind it.
+const FRONT_VOWELS = ['ɪ', 'ɨ', 'ɛ', 'i', 'e', 'eɪ', 'æ'];
+const ER_RIVAL_CLOSE = 60;
+function erHeard(q: HeardSound, endMin: number): boolean {
+  const top = topSound(q);
+  if (/[ɹɚɝɜ]$/.test(top)) return true;
+  if ([...FRONT_VOWELS, 's', 'z', 't', 'l'].includes(top)) return false;
+  if ((q.best || []).some((b) => [...FRONT_VOWELS, 's'].includes(b.p) && b.score >= ER_RIVAL_CLOSE)) return false;
+  return ['ə', 'ʌ'].includes(top) || (q.score || 0) >= endMin;
+}
 
 /** S-381: how many sounds the ending takes, whether it was heard, and whether -ly was read "lie". Null: another shape. */
 function readBeatEnding(raw: HeardSound[], end: string, endMin: number): { len: number; heard: boolean; lie: boolean } | null {
@@ -64,7 +76,7 @@ function readBeatEnding(raw: HeardSound[], end: string, endMin: number): { len: 
   const tail = raw.slice(raw.length - row.shape.length);
   const ok = (q: HeardSound, also: string[] = []) => (q.score || 0) >= endMin || topSound(q) === q.p || also.includes(topSound(q));
   const key = tail[row.key];
-  let heard = ok(key, end === 'er' ? [...ER_FORMS, ...WEAK_VOWELS] : []);
+  let heard = end === 'er' ? erHeard(key, endMin) || (tail.length === 2 && /[ɹɚɝ]$/.test(topSound(tail[1]))) : ok(key);
   let lie = false;
   if (end === 'est') {
     // "fast" for fastest: the s can be the base word's own s, so the beat before it must be there too.
@@ -110,9 +122,26 @@ rep(R, S, "    { ...res, heard, word: { ...w, phonemes: raw.slice(0, cut) } },",
 rep(R, S, "  if (base.outcome !== 'match') return { ...base, note };\n  if (!endHeard) {", """  if (base.outcome !== 'match') return { ...base, note };
   // S-381: quickly read "quick-lie" is a reading slip, so it is a plain miss.
   if (beat?.lie) return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'vowel_swap', expected: 'long e', heard: 'long i' } };
+  // S-381: when -er sounded like -est, the Sound check offers the -est word if the word has one (faster or fastest).
+  if (!endHeard && info.end === 'er' && [...FRONT_VOWELS, 'ə', 'ʌ', 's'].includes(topSound(end[0]))) {
+    return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'ending', expected: target, heard: '-est', score: Math.round(avg) } };
+  }
   if (!endHeard) {""")
 rep(R, S, "const endingR = ending && ['er', 'ir', 'ur', 'w_rule'].includes(String(ending.basePattern)) ? ending : null;",
     "const endingR = ending && ['er', 'ir', 'ur', 'w_rule', 'are', 'ear'].includes(String(ending.basePattern)) ? ending : null; // S-381: careful, nearly")
+
+rep(R, S, """          const endingCheck =
+            endingMissed && ending && !endingConfirmed && Array.isArray(options?.taughtPatterns)
+              ? decideEndingCheck(word.w, ending.base, chromeHeard)
+              : null;
+""", """          const endingBase =
+            endingMissed && ending && !endingConfirmed && Array.isArray(options?.taughtPatterns)
+              ? decideEndingCheck(word.w, ending.base, chromeHeard)
+              : null;
+          // S-381: faster read as "fastest": the choices are faster and fastest, when fastest is one of the word's own choices.
+          const estWord = scored.diagnostic.heard === '-est' ? word.options?.find((o) => o.endsWith('est')) : undefined;
+          const endingCheck = endingBase && estWord ? { ...endingBase, partner: estWord, heard: estWord } : endingBase;
+""")
 
 # --- tapCheck.ts
 T = 'src/lib/tapCheck.ts'

@@ -103,6 +103,27 @@ async def main():
         await pg.get_by_role('button', name=re.compile('^Forge')).first.click(); await pg.wait_for_timeout(800); c1 = await crystals(pg)
         ck("the right tap pays like a read word", (c1 or 0) - (c0 or 0) >= 18, (c0, c1))
       ck("console clean on the mic run", not errs_of(pg), errs_of(pg)[:4]); await pg.context.close()
+    # The checker's own replies (ending_replies.json): it writes "faster" for both.
+    rows = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ending_replies.json'), encoding='utf8'))['rows']
+    for said in ('fastest', 'faster'):
+      x = dict(next(q for q in rows if q['said'] == said and q['ref'] == 'faster' and q['voice'] == 'en-us')); ph = [dict(p=q, score=90, best=[dict(p=q, score=100)]) for q in ('f', 'æ', 's', 't')] + x['phonemes'][-1:]
+      body = dict(status='Success', heard=x['heard'], word=dict(word='faster', accuracy=x['accuracy'], error='None', phonemes=ph))
+      async def route2(r, _q=None, body=body):
+        u = r.request.url
+        if u.endswith('/health'): await r.fulfill(status=200, content_type='application/json', body=json.dumps({'ok': True, 'region': 'test'}))
+        elif '/check' in u: await r.fulfill(status=200, content_type='application/json', body=json.dumps(body))
+        else: await r.continue_()
+      async def bg2(ctx): await ctx.route(re.compile(r'.*rift-runners-speech.*'), route2)
+      pg = await W.open_level(b, Wd, Ht, world=7, level=2, diff='Normal', extra_settings={'spanishL1Voice': False, 'speakFirst': 2}, before_goto=bg2); await pg.wait_for_timeout(1200)
+      ok = await swap(pg, 'faster'); await pg.get_by_role('button', name=re.compile('SAY IT')).first.click(); st = {}
+      for _ in range(40):
+        await pg.wait_for_timeout(300); st = await pg.evaluate(STATE)
+        if st['label'] or await pg.evaluate(WORD) != 'faster': break
+      ch = await pg.evaluate(CHOICES)
+      if said == 'faster': ck('a real "faster" passes on the mic', ok and not st['label'] and await pg.evaluate(WORD) != 'faster')
+      else:  # before S-384 fastest has no clip, so the word's three choices show
+        ck('"fastest" for faster opens the Sound check with fastest as a choice, no pass', ok and st['label'] and {'faster', 'fastest'} <= set(ch), ch); await pg.screenshot(path=f"{OUT}/w7l2_fastest_{Wd}.png")
+      ck(f"console clean ({said})", not errs_of(pg), errs_of(pg)[:4]); await pg.context.close()
     await b.close()
   bad = [n for n, ok in R if not ok]; print(f"{len(R) - len(bad)} of {len(R)} passed"); sys.exit(1 if bad else 0)
 asyncio.run(main())

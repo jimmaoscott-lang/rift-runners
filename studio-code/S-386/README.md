@@ -5,7 +5,7 @@ Written and tested by Claude (Dec 23, 2026) on a scratch copy of the Studio. Bas
 ## What it adds
 - **Arc Lance:** cost 190, upgrades 130 and 190, range 12, one zap bolt a second at one creature, ground or air, damage 38.7 / 55.8 / 77.4. Breaker Lance hits harder and strips a metal coat. Arc Spear (up to four in a line) stays locked until World 8. A zap does nothing to a Storm Mech.
 - **Rune Golem:** a rune shell cuts every hit to a third. Any zap (Tesla Spire, Shock Trap, Arc Lance) breaks the shell for 4 seconds; that zap and every hit in the 4 seconds do full harm.
-- **Glyph Wisp:** small, fast, flying and hidden, seen inside a Sentinel Lens or Radar ring. Plainly visible on Easy.
+- **Glyph Wisp:** small, fast and hidden, seen inside a Sentinel Lens or Radar ring. Plainly visible on Easy. It moves on the ground, so road traps work on it, and so do towers that cannot aim at the sky once it is seen (the picture floats, the creature does not fly).
 - The game and the Balance Lab (`sim.ts`) use the same rules. Intel cards, Spanish, sprite sizes, Test Plan counters.
 - **Sprites are stand-ins.** Three lines in `sprites.ts` marked "stand-in" point at older pictures. The prompt has AI Studio point them at the real ones. The finished look is S-389.
 
