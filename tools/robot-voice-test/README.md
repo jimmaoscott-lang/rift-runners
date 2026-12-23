@@ -2,7 +2,7 @@
 
 Checks the game's speech rules without a person at the mic. Free offline voices say each word correctly and with planned mistakes, the clips go to the game's own speech checker, and the Studio's `scoreAzureWord` rules give the verdict.
 
-**Status: pilot only. The full run waits until every level's words are built (Mr. Scott, Dec 17).** See the checklist item "Robot voice mic test".
+**Status (Mr. Scott, Dec 23): a small run for each new level before its Words batch**, in place of one big run at the end. A sample of every built world ran Dec 23 (`2026-12-23/`, Test 168). Keep the checker's raw answers from every run so later mic rule changes replay for free. See the checklist item "Robot voice mic test".
 
 ## Steps the pilot used
 
@@ -19,7 +19,7 @@ Wrong readings the game accepted: job for jab 2 of 8, jib for jab 4, flarth for 
 
 ## Rules for the full run
 
-- Test the risky words only: every made-up word; er, ir, ur, ar and or words; words starting with j, ch, sh or y; short e or i before n, m or ng; x words and blends; z and j words; th, ng and tch endings.
+- Test the risky words only: every word with an ending (planned mistakes: another ending, the base alone, "lie" for -ly, a wrong vowel in the base); every made-up word; er, ir, ur, ar and or words; words starting with j, ch, sh or y; short e or i before n, m or ng; x words and blends; z and j words; th, ng and tch endings.
 - Send one clip per made-up word first and read the sounds Azure expects, to catch misread spellings (baf as letters, chot as shot).
 - Planned mistakes come from each word's own tap `options`, plus one vowel swap.
 - Count a wrong word as accepted only when 2 or more voices agree (a voice sometimes says the word wrong itself).
