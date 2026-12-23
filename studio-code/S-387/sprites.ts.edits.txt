@@ -1,0 +1,24 @@
+EDITS FOR src/game/sprites.ts  (1 edit)
+Written and tested by Claude on Studio commit S-387 (Claude, Dec 23). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 142; inside: export const MAP_URLS: Record<LevelId, string> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'w6-l4': '/src/assets/images/map_w6_l4_storm_gantry_1797795462228.jpg', // S-331
+  'w6-l5': '/src/assets/images/map_w6_l5_overlord_spire_1797947591203.jpg', // S-363
+  'w7-l1': '/src/assets/images/map_w7_l1_vault_gate_1797957830090.jpg', // S-374
+  'w7-l2': '/src/assets/images/map_w7_l1_vault_gate_1797957830090.jpg', // S-382: stand-in until the World batch
+};
+
+export const SPRITE_URLS: Record<SpriteKey, string> = {
+----- REPLACE it with this exact text -----
+  'w6-l4': '/src/assets/images/map_w6_l4_storm_gantry_1797795462228.jpg', // S-331
+  'w6-l5': '/src/assets/images/map_w6_l5_overlord_spire_1797947591203.jpg', // S-363
+  'w7-l1': '/src/assets/images/map_w7_l1_vault_gate_1797957830090.jpg', // S-374
+  'w7-l2': '/src/assets/images/map_w7_l2_rune_hall_1797982119678.jpg', // S-387
+};
+
+export const SPRITE_URLS: Record<SpriteKey, string> = {
+----- END EDIT -----

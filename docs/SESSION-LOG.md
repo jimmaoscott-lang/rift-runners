@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026: W7-L2 Rune Hall stage 2, the code and nine prompts (Opus)
+
+Studio 0c465c4 read only; nothing there changed. Prewritten and tested on a scratch copy: S-381 (seven endings, seven rule cards, Sound check), S-382 (level, words, four locks, 48 orders), S-386 (Arc Lance, Rune Golem, Glyph Wisp, game and Lab), S-387 (map, waves, health), S-388 (six scout reports). Audio prompts S-383 to S-385: 191 clips (79, 74, 38) and 7 rule lines; words2 goes from 560 to 751. S-389 is the looks prompt. The three sprites are not made yet, so S-386 carries stand-in pictures and its prompt has AI Studio point three lines at the real files.
+
+Tests: unit 13, 5 and 6, all pass; mic replay of 1,551 lines, 0 changed; words play 15 of 15 and world play 37 of 37 at both sizes; golden plans of 13 older levels, 0 moved (W4-L1 to L3 sets are stale and move on the untouched Studio too). The edit files applied in order give exactly the tested build. A first export of S-387 used the wrong starting commit; the apply check caught it and it was redone.
+
+Finding: the built level's Expert is harder than stage 1b measured (four Rift Locks, not three). Plan A 32 of 40, plan C 38 of 40, best compact plan 4 of 40. Expert stays 0.40, since 0.38 lets a compact plan win 23 of 40 ([brief, section 2b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md)).
+
+Not tested: real mic, audio by ear, a Chromebook, the real sprites. Found and left for later: older scout reports say "close it out", while the clip for close is the "near" one.
+
+Next: Mr. Scott runs S-381 to S-385 and makes the three sprites; then S-386 to S-389. Claude: stage 4 (listening page) after S-385, Sonnet.
+
 ## Dec 22, 2026 (last of the day, 2): W7-L2 Rune Hall stage 1b, the map traced and health set (Opus)
 
 Studio 0c465c4 pulled read only (one new picture; lint and build pass; no browser test, no game code changed). Trace in tools/placement/w7l2/ (1,234 spots; Lab and Python rule differ on 0; coverage 1.06; corners within 0.01 of the sketch). Lab on a scratch copy, tools/power-plan/step9w7l2/ (README, "Stage 1b"). The draft waves on the real map: robot 92 / 63 / 47 at 0.22 / 0.26 / 0.30, but the compact plan won Expert 0.36 10 of 10. Fix: Wave 5 Jet Troopers become 11 Hornet Drones, Wave 6 Vault Guardians become 6 more Hornet Drones, Expert 0.40; the slower Decay Field was not needed. A first try that thinned every wave (tries/waves_v7.json) was dropped because it made scout lines untrue on Easy. 0.38 and 0.39 were not enough: a searched compact plan still won 25 and 17 of 40. Final: compact plan at most 2 of 10 in the check (12 of 40 for the best searched version); plans A and C 40 of 40; robot 91 / 66 / 44 / 0; rule 3 on Hard worst tower 7 under, limit 15 (Radar Tower; Arc Lance and Chrono 4, Tesla 1); Test Plans in results/traced/tp/. Scout reports for Waves 4, 5 and 6 rewritten (0 flags); two older lines were untrue ("a golem or two" with three golems, "stone giants" with one on Easy). tp.mts is not broken, it takes over six minutes. Not tested: audio, mic, Chromebook; nothing is built. Next: W7-L2 stage 2.

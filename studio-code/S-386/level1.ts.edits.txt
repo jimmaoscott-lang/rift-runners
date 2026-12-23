@@ -1,0 +1,222 @@
+EDITS FOR src/data/level1.ts  (8 edits)
+Written and tested by Claude on Studio commit S-386 (Claude, Dec 23). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 8 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 8 (near line 144; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'radar'
+  | 'missile'
+  | 'orbital'
+  | 'chrono';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'radar'
+  | 'missile'
+  | 'orbital'
+  | 'chrono'
+  | 'arclance';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 8 (near line 232; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'gunship'
+  | 'overlord'
+  | 'vaultguardian'
+  | 'tombswarm';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'gunship'
+  | 'overlord'
+  | 'vaultguardian'
+  | 'tombswarm'
+  | 'runegolem'
+  | 'glyphwisp';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 8 (near line 274; inside: export interface CreatureDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  frostWeak?: number;
+  /** S-255: a shield halves every hit except zaps, beams of light, blasts and true damage. */
+  shielded?: boolean;
+  /** S-268: the first shot that hurts it starts a charge (CHARGE_RULES): double speed for a few seconds (the Rock Charger). */
+  charges?: boolean;
+  // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+----- REPLACE it with this exact text -----
+  frostWeak?: number;
+  /** S-255: a shield halves every hit except zaps, beams of light, blasts and true damage. */
+  shielded?: boolean;
+  /** S-386: a rune shell (the Rune Golem). A zap breaks it for a few seconds; any other hit does a third (RUNE_RULES). */
+  runeShield?: boolean;
+  /** S-268: the first shot that hurts it starts a charge (CHARGE_RULES): double speed for a few seconds (the Rock Charger). */
+  charges?: boolean;
+  // S-169: share of laser damage it shrugs off. 1 = lasers do nothing (the Mirror Crab), so a laser never aims at it.
+----- END EDIT -----
+
+===== EDIT 4 of 8 (near line 2463; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-386: Arc Lance (World 7 Level 2). One straight bolt at one creature, ground or air, far down the road, like a Rail
+  // Turret, and the bolt is a zap: it cracks a rune shell and does nothing to a Storm Mech. The planned cost, reach and
+  // damage (Power Plan, locked Dec 9); it fires once a second (planned 0.7; W7-L2 brief), Breaker Lance 0.9. Arc Spear is
+  // locked on Rune Hall (lockedSpecs) and opens in World 8. The Balance Lab fights it as a Rail Turret with zap damage
+  // (behavior 'rail', damageType 'electric'). Do not change without Claude.
+  arclance: {
+    id: 'arclance',
+    name: 'Arc Lance',
+    shortName: 'Arc',
+    desc: 'It shoots a bolt of sparks far down the road. The bolt is a zap, so it cracks a rune shell. It hits one beast at a time, so aim it at the strongest beast.',
+    kind: 'tower',
+    cost: 190,
+    up: [130, 190],
+    behavior: 'rail',
+    damageType: 'electric',
+    levels: [
+      { dmg: 38.7, range: 12.0, rate: 1.0 },
+      { dmg: 55.8, range: 12.0, rate: 1.0 },
+      { dmg: 77.4, range: 12.0, rate: 1.0 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Arc Spear',
+        desc: 'The bolt goes through up to four beasts in a line.',
+        cost: 260,
+        stats: { dmg: 84.4, range: 12.5, rate: 1.0, pierceCount: 4 },
+      },
+      b: {
+        id: 'b',
+        name: 'Breaker Lance',
+        desc: 'A much harder bolt. It strips the metal coat from a beast, too.',
+        cost: 260,
+        stats: { dmg: 126.6, range: 12.5, rate: 0.9, armorShred: 4 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 5 of 8 (near line 2503; inside: export function railCannotHurt(c: { railProof?: boolean } | undefined): boolean ) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// sprint at once and starts the rest. Damage over time (Shock Trap field, Poison Fog, Spike Pit, burn, Frost Totem) never
+// starts a sprint. The game engine and the Balance Lab both follow this. Do not change without Claude.
+export const CHARGE_RULES = { sprintSeconds: 2, speedMult: 2, restSeconds: 3 };
+
+export function fireCannotHurt(c: { fireResist?: number } | undefined): boolean {
+  return (c?.fireResist || 0) >= 1;
+----- REPLACE it with this exact text -----
+// sprint at once and starts the rest. Damage over time (Shock Trap field, Poison Fog, Spike Pit, burn, Frost Totem) never
+// starts a sprint. The game engine and the Balance Lab both follow this. Do not change without Claude.
+export const CHARGE_RULES = { sprintSeconds: 2, speedMult: 2, restSeconds: 3 };
+
+// S-386 (Claude, W7-L2 brief; Mr. Scott, Dec 22: only a zap breaks it): the rune shell of a creature with runeShield (the
+// Rune Golem). While the shell is up, every hit that is not a zap does passShare of its harm, light and blasts too. A zap
+// does full harm and breaks the shell for downSeconds; each zap starts that time again. Then the shell grows back. The
+// game engine and the Balance Lab both read this. Do not change without Claude.
+export const RUNE_RULES = { passShare: 0.33, downSeconds: 4 } as const;
+
+export function fireCannotHurt(c: { fireResist?: number } | undefined): boolean {
+  return (c?.fireResist || 0) >= 1;
+----- END EDIT -----
+
+===== EDIT 6 of 8 (near line 2617; inside: export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  prism: 'World 6',
+  plasma: 'World 6',
+  drone: 'World 7',
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- REPLACE it with this exact text -----
+  prism: 'World 6',
+  plasma: 'World 6',
+  drone: 'World 7',
+  arclance: 'World 8', // S-386
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- END EDIT -----
+
+===== EDIT 7 of 8 (near line 2655; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'missile',
+  'orbital',
+  'chrono',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'missile',
+  'orbital',
+  'chrono',
+  'arclance',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 8 of 8 (near line 3407; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    shards: 1,
+    hit: 10,
+    size: 1.0,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    shards: 1,
+    hit: 10,
+    size: 1.0,
+  },
+  // S-386: World 7 Level 2 creatures, the planned numbers (Power Plan, locked Dec 9). The Rune Golem has a rune shell
+  // (RUNE_RULES) in place of the planned plain shield. The Glyph Wisp walks the road and is hidden (camo); it is plainly
+  // visible on Easy, as every hidden creature is (Mr. Scott, Dec 20). Do not change without Claude.
+  runegolem: {
+    id: 'runegolem',
+    name: 'Rune Golem',
+    hp: 700,
+    speed: 0.8,
+    anchor: 5,
+    shards: 15,
+    hit: 18,
+    size: 1.2,
+    armor: 0.3,
+    runeShield: true,
+  },
+  glyphwisp: {
+    id: 'glyphwisp',
+    name: 'Glyph Wisp',
+    hp: 140,
+    speed: 2.6,
+    anchor: 1,
+    shards: 3,
+    hit: 10,
+    size: 1.0,
+    camo: true,
+    camoEasyVisible: true,
+  },
+};
+
+----- END EDIT -----

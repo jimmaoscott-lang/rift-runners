@@ -1,0 +1,63 @@
+EDITS FOR src/balance/sim.ts  (3 edits)
+Written and tested by Claude on Studio commit S-386 (Claude, Dec 23). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 23) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  fireCannotHurt,
+  arrowCannotHurt,
+  railCannotHurt,
+  CHARGE_RULES,
+  MAGMA_RULES,
+  HERO_POWER_ORDER,
+----- REPLACE it with this exact text -----
+  fireCannotHurt,
+  arrowCannotHurt,
+  railCannotHurt,
+  RUNE_RULES,
+  CHARGE_RULES,
+  MAGMA_RULES,
+  HERO_POWER_ORDER,
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 90; inside: export interface SimExtraCreatureDef extends Omit<CreatureDef, 'id' | 'splitsInt) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  healer?: number;
+  camo?: boolean;
+  shielded?: boolean;
+  phase?: boolean;
+}
+
+----- REPLACE it with this exact text -----
+  healer?: number;
+  camo?: boolean;
+  shielded?: boolean;
+  runeShield?: boolean;
+  phase?: boolean;
+}
+
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 1970; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+    // S-373: a Rail slug does nothing to stone (railCannotHurt), as in the game.
+    if (dType === 'rail' && railCannotHurt(cfg)) return;
+
+    let typeResist = 0;
+    if (dType === 'fire') {
+----- REPLACE it with this exact text -----
+
+    // S-373: a Rail slug does nothing to stone (railCannotHurt), as in the game.
+    if (dType === 'rail' && railCannotHurt(cfg)) return;
+    // S-386: the rune shell (Rune Golem). A zap breaks it for a few seconds; any other hit is cut while it is up. As in the game.
+    if (cfg.runeShield) {
+      if (dType === 'electric') (cr as any).runeDownUntil = this.simClock + RUNE_RULES.downSeconds;
+      else if (!((cr as any).runeDownUntil > this.simClock)) dmg = dmg * RUNE_RULES.passShare;
+    }
+
+    let typeResist = 0;
+    if (dType === 'fire') {
+----- END EDIT -----

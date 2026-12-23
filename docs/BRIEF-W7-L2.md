@@ -99,6 +99,26 @@ Raw results: `tools/power-plan/step9w7l2/results/traced/`.
 - Wave 1 ends with one Rune Golem alone. A first buy with no zap in it barely scratches the golem, and the student sees why on the first scout card and on the Intel card.
 - Wave 2 ends with five Glyph Wisps. A plan with no Sentinel Lens and no Radar Tower lets them walk through on Normal and above. On Easy the wisps are plainly visible (Mr. Scott's Dec 20 rule for hidden creatures).
 
+## 2b. Stage 2: the built level (Dec 23, Claude, Opus)
+
+Code S-381, S-382, S-386, S-387 and S-388, tested on a scratch copy of Studio 0c465c4. Prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **Expert is a step harder than stage 1b said.** The stage 1b scratch level still used Vault Gate's three Rift Locks. Rune Hall has four, so its locks fill later and some battles run an extra wave. Every battle number is the same. Wins of 40 fresh rolls on the built level, Expert with a 95% reader:
+
+| Health | Plan A | Plan C | Best of five compact plans |
+|---|---|---|---|
+| **0.40 (kept)** | 32 | 38 | 4 |
+| 0.38 | 34 | 40 | 23 |
+| 0.36 | 35 | 40 | 25 |
+| 0.34 | 38 | 40 | 35 |
+
+- **Expert stays 0.40.** At 0.38 a small cluster of towers already wins more than half its games, and the limit is 12 of 40. Two different full plans win at 0.40. If Mr. Scott finds Expert unfair, the first thing to change is the wave list, before the health.
+- **Report seeds:** plan A 8 of 8 on Easy, Normal and Hard (Anchor 20) and 6 of 8 on Expert; plan C 8 of 8 on Expert (Anchor 19). The careless plan loses Normal 6 of 8.
+- **Robot, winning plans, built level:** Normal 82, 59 and 75 on three seed sets (average 72, target 60 to 70); Hard 33, 50 and 37 (average 40, target 40 to 50); Easy 92 (one set); Expert 6 and 0. One set swings by 20, so read averages. The robot is only a floor alarm here, so health stays.
+- **The crossing:** a road trap just beside it works on both roads. Its exact center counts as too close to the north rift.
+- **The west rift** sits at the wall, so its purple swirl shows as a glow at the left edge on a Chromebook screen, as in Worlds 4 to 6. Creatures pass beside the lighthouse lantern and stay easy to see.
+- **The Arc Lance and Storm Mechs:** set to "first" it will fire at a Storm Mech with no effect. That is the lesson of the level (Battle Order: "A zap will not hurt a storm brute"), and the student can change its target.
+
 ## 3. The Arc Lance
 
 | | Cost | Reach | Damage | Bolts a second | Special |

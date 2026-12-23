@@ -595,8 +595,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: map W7-L2-A painted and synced (Dec 22, Studio 0c465c4)
   - [ ] Mr. Scott: bank the Arc Lance, Rune Golem and Glyph Wisp sprites before the World batch ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md))
   - [x] W7-L2 stage 1b (Claude, Dec 22): map traced, health 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert; the compact plan now wins at most 2 of 10 ([brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md))
-  - [ ] W7-L2 stage 2 (Claude, Opus): prewrite and test the code, write the Words and World batches. Look at: how the game draws two crossing roads, a trap on the crossing, creatures passing the lighthouse lantern at the last road's first corner, the west rift's place, Intel entries for the two creatures
-  - [ ] W7-L2 stage 2 notes: the mic rules for the new endings (DESIGN section 34); about 225 new clips; the rune shield needs game and Lab code (the scratch patch is tools/power-plan/step9w7l2/patch_rune.py)
+  - [x] W7-L2 stage 2 (Claude, Dec 23): code prewritten and tested, prompts S-381 to S-389 written ([STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [ ] Mr. Scott: run the Rune Hall Words batch, S-381 to S-385 (sync after S-383, S-384 and S-385)
+  - [ ] Mr. Scott: make and sync the sprites W7-L2-B, C and D ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)), then run the World batch S-386 to S-389 (sync after S-388 and S-389)
+  - [ ] W7-L2 stage 4 (Claude): listening page and learning card page after S-385. Stage 6 (Claude): test after S-389, w7l2_play.py, s386_388.test.mts with ART=1, sprites checked for gaps
+  - [ ] Older scout reports (Worlds 5 to 7) say "close it out", but the recorded clip for close is the "near" one. Reword those lines in a later small prompt (Claude, found Dec 23)
+  - [x] Stage 2 plan as first written: prewrite and test the code, write the Words and World batches. Look at: how the game draws two crossing roads, a trap on the crossing, creatures passing the lighthouse lantern at the last road's first corner, the west rift's place, Intel entries for the two creatures
+  - [x] W7-L2 stage 2 notes: the mic rules for the new endings (DESIGN section 34); about 225 new clips; the rune shield needs game and Lab code (the scratch patch is tools/power-plan/step9w7l2/patch_rune.py)
   - [x] W7-L1 stage 6 (Claude, Opus): test both batches; flicker and drawing cost of the Chrono ring; Rift Anchor at the camp
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan

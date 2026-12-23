@@ -1,0 +1,45 @@
+EDITS FOR src/game/sprites.ts  (2 edits)
+Written and tested by Claude on Studio commit S-386 (Claude, Dec 23). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 44; inside: export type SpriteKey =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'chrono'
+  | 'vaultguardian'
+  | 'tombswarm'
+  | 'ashtitan'
+  | 'fireelemental'
+  | 'thornback'
+----- REPLACE it with this exact text -----
+  | 'chrono'
+  | 'vaultguardian'
+  | 'tombswarm'
+  | 'arclance'
+  | 'runegolem'
+  | 'glyphwisp'
+  | 'ashtitan'
+  | 'fireelemental'
+  | 'thornback'
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 184; inside: export const SPRITE_URLS: Record<SpriteKey, string> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  chrono: '/src/assets/images/sprite_chrono_tower_1797956967631.jpg', // S-373
+  vaultguardian: '/src/assets/images/sprite_vault_guardian_1797956975732.jpg',
+  tombswarm: '/src/assets/images/sprite_tomb_swarm_1797956969337.jpg',
+  ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+  fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+  shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
+----- REPLACE it with this exact text -----
+  chrono: '/src/assets/images/sprite_chrono_tower_1797956967631.jpg', // S-373
+  vaultguardian: '/src/assets/images/sprite_vault_guardian_1797956975732.jpg',
+  tombswarm: '/src/assets/images/sprite_tomb_swarm_1797956969337.jpg',
+  arclance: '/src/assets/images/sprite_harpoon_gun_1796921119202.jpg', // S-386: stand-in, wants sprite_arc_lance_
+  runegolem: '/src/assets/images/sprite_vault_guardian_1797956975732.jpg', // S-386: stand-in, wants sprite_rune_golem_
+  glyphwisp: '/src/assets/images/sprite_rift_wisp_1795459979373.jpg', // S-386: stand-in, wants sprite_glyph_wisp_
+  ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+  fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+  shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
+----- END EDIT -----

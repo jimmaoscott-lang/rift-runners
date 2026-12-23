@@ -4,6 +4,409 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## W7-L2 Rune Hall: the Words batch and the World batch (stage 2, Dec 23)
+
+Run one prompt at a time, in this order. The code was tested on Studio 0c465c4.
+
+**Words batch** (ready now)
+1. **S-381** (seven more endings, seven rule cards, the ending Sound check). No sync.
+2. **S-382** (the level, its words, locks and battle orders). No sync.
+3. **S-383** (79 word clips and 7 rule lines). **Sync now.**
+4. **S-384** (74 tap choice clips). **Sync now.**
+5. **S-385** (38 card word clips). **Sync now.**
+
+**World batch** (needs S-382 built, and the three sprites W7-L2-B, C and D from the [art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md) made and synced. It does not wait for the clips)
+1. **S-386** (Arc Lance, Rune Golem, Glyph Wisp). No sync.
+2. **S-387** (map, waves and health). No sync.
+3. **S-388** (scout reports). **Sync now.**
+4. **S-389** (how the lance, the shell and the wisp look). **Sync now.**
+
+Then tell Claude for the stage 6 test. The listening check (stage 4) waits until all three audio prompts are in.
+
+---
+
+## S-381: seven more endings, seven rule cards and the ending Sound check
+
+Status: ready
+Prewritten code: yes, [studio-code/S-381](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-381)
+Goes with: W7-L2 stage 3 (Build A, Words). First in the batch. No sync.
+
+Why: Rune Hall teaches seven new endings. The tiles, the rule cards and the mic need to know them.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-381: seven more endings, seven rule cards and the ending Sound check. Do only this task.
+
+This is prewritten code: copy studio-code/S-381 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/BattleHUD.tsx, src/lib/audio.ts, src/data/ellSpanish.ts, src/data/endingWords.ts, src/data/level1.ts, src/lib/speech.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
+Do not copy S-381.patch or s381.test.mts.
+Leave alone: every other file. Speech checking, tiles, tap choices and cards of every older level must work as before, Vault Gate too. Do not change voice fits or save data.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 7 words may also end in -er, -est, -ly, -ful, -less, -ness and -ment. The base tile plays the base word, also when its spelling changes (bigg plays big, saf plays safe, happi plays happy). The ending tile plays the ending. (Claude, Dec 23, S-381)
+- When the mic hears only the base of one of these words, or an -est word without its final t, the game shows the Sound check and does not count a miss. (Claude, Dec 23, S-381)
+- Seven new rule cards: -er and -est; -ly; -ful and -less; -ness and -ment; double the letter; drop e; change y to i. (Claude, Dec 23, S-381)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-381: seven more endings, seven rule cards and the ending Sound check (studio-code/S-381)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing new shows yet. Open Vault Gate and read one word: tiles, choices and the mic work as before.
+3. Do not sync yet. Run S-382.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-381; s381.test.mts 13 of 13; the mic replay gives the same answer on all 1,551 saved lines.
+
+---
+
+## S-382: Rune Hall words, locks and battle orders
+
+Status: ready
+Prewritten code: yes, [studio-code/S-382](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-382)
+Goes with: W7-L2 stage 3 (Build A, Words). Run after S-381. No sync.
+
+Why: The second World 7 level: its words, four locks, scene captions and 48 battle orders.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-382: Rune Hall words, locks and battle orders. Do only this task. S-381 must already be built.
+
+This is prewritten code: copy studio-code/S-382 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-382.patch or s382.test.mts.
+Leave alone: every other file. Every older level must stay as it is. The Rune Hall painting is already in src/assets/images; do not change it.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 7 Level 2 is Rune Hall, with 64 real words and 12 made-up words from Claude's list only, and four Rift Locks: -er and -est, -ly, -ful and -less, -ness and -ment. Doubling (bigger), drop e (safer) and change y to i (happier) are taught on rule cards and have no lock. (Claude, Dec 23, S-382)
+- Rune Hall cards call the Arc Lance "the lance", the Rune Golem "the rune golem" or "the golem", its shield "the rune shell", the Glyph Wisp "the wisp", and a Lens or Radar ring "a ring of light". (Claude, Dec 23, S-382)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-382: Rune Hall words, locks and battle orders (studio-code/S-382)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The title page shows World 7 with Level 2, Rune Hall. It looks like Vault Gate until S-387. That is fine.
+3. Start it: the four locks say -er, -est, then -ly, then -ful, -less, then -ness, -ment.
+4. Do not sync yet. Some words use the robot voice until S-383 to S-385.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-382; s382.test.mts 5 of 5; tools/studio-tests/w7l2/w7l2_words_play.py 15 of 15 at both sizes.
+
+---
+
+## S-383: Rune Hall clips: words, made-up words, four endings and seven rule lines
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W7-L2 stage 3 (Build A, Words). Run after S-382. Sync now.
+
+Why: Every word and made-up word needs a recorded voice, plus the lines on the seven new rule cards.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-383: record 79 new clips into words2 and 7 rule lines into ui. Audio only: change no code. Do only this task. S-382 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio and UI sounds.
+
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w7l2-word-ipa.json in the rift-runners repo: 79 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound.
+   Watch these:
+   - Each ending must be heard to its very end. -est ends in a clear t (strongest, longest, biggest, easiest). -ment ends in a clear t (payment, shipment, development).
+   - strongest and longest have a hard g after the ng: STRONG-gest, LONG-gest.
+   - useful starts with YOOS, a quiet s (/ˈjusfəl/). Never YOOZ.
+   - happily is HAP-uh-lee and easily is EE-zuh-lee, three beats each.
+   - syl:est, syl:ful, syl:less and syl:ness are the endings alone, short and clear, as at the end of fastest, careful, endless and darkness. No word before them. Save only the ending.
+   For the made-up words in this table skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column). Give the voice ONLY the "Say this" text, never the key spelling. Capital letters mark the loud part.
+   | Key name | Say this | Must sound like | Must NOT sound like |
+   | zumpest | ZUMP-est | Z as in "zoo", UMP as in "jump", then est /ˈzʌmpəst/ | jumpiest, zampest, zumpest with no t |
+   | flimper | FLIMP-er | FL, IMP as in "limp", then er /ˈflɪmpɚ/ | flumper, limper, whimper |
+   | cluggest | CLUG-est | CL as in "club", UG as in "bug", then est /ˈklʌɡəst/ | cloggest, clubbest, biggest |
+   | shogly | SHOG-lee | SHOG rhymes with "dog", then lee /ˈʃɑɡli/ | shugly, ugly, shockly |
+   | zockly | ZOCK-lee | ZOCK rhymes with "rock", then lee /ˈzɑkli/ | zackly, shockly, exactly |
+   | plishly | PLISH-lee | PLISH rhymes with "wish", then lee /ˈplɪʃli/ | plashly, publicly |
+   | vumpful | VUMP-ful | V, UMP as in "jump", then ful /ˈvʌmpfəl/ | vempful, bumpful |
+   | jeshless | JESH-less | JESH rhymes with "fresh", then less /ˈdʒɛʃləs/ | jashless, just less |
+   | blapful | BLAP-ful | BLAP rhymes with "clap", then ful /ˈblæpfəl/ | blopful, playful |
+   | chibness | CHIB-ness | CHIB rhymes with "rib", then ness /ˈtʃɪbnəs/ | chabness, chipness |
+   | flotchment | FLOTCH-ment | FLOTCH rhymes with "watch", then ment /ˈflɑtʃmənt/ | flatchment, flushment |
+   | spoitment | SPOYT-ment | SPOIT rhymes with "Detroit", then ment /ˈspɔɪtmənt/ | spoutment, appointment |
+2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel in an ending may be /ə/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Rule clips, 7, recorded and packed into public/assets/audio/ui/sprite.mp3 and its manifest like the other rule clips, with exactly this text. Where the text shows an ending such as -er, -ly or -ness, say the ending as it sounds in a word, never the letter names. "the y" and "the i" are letter names. "long e" is said "long E":
+   rule.er_est.v1: "Add -er for more and -est for most: fast, faster, fastest. The ending -er can also name one who does it: teach, teacher."
+   rule.ly.v1: "The ending -ly tells how. It adds a beat, and the y says long e: quick, quickly."
+   rule.ful_less.v1: "The ending -ful means full of. The ending -less means with none. Care, careful, careless. Each one adds a beat."
+   rule.ness_ment.v1: "The endings -ness and -ment turn a word into a thing you can name: dark, darkness. Pay, payment. Each one adds a beat."
+   rule.dbl_er.v1: "One beat, one short vowel, one last letter: double that letter, then add -er or -est. Big, bigger, biggest. The twin letters keep the vowel short."
+   rule.drop_e_er.v1: "If the base ends in a silent e, drop the e, then add -er or -est. Safe, safer, safest. Keep the e when you add -ly, -ful or -less: safely, hopeful, careless."
+   rule.y_to_i.v1: "If the base ends in a consonant and y, change the y to i, then add the ending. Happy, happier, happily, happiness."
+5. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 639 "en" clips" (it was 560). None of the 79 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-384 and S-385 record.
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-383: Rune Hall clips: words, made-up words, four endings and seven rule lines (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 639 clips and words/ closed. If AI Studio left any clip out, the number is lower by that many: tell Claude which ones.
+2. In Rune Hall, tap a word: you hear the recorded voice. Miss a word on purpose: its rule card plays a recorded line.
+3. **Sync now.** Then run S-384.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 79 keys at its end, nothing else moved; ui gains the 7 rule ids; words/ unchanged; check:audio.
+
+---
+
+## S-384: Rune Hall clips: tap choices and base words
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W7-L2 stage 3 (Build A, Words). Run after S-383. Sync now.
+
+Why: Students hear each tap choice beside the real word. Here the choices test the ending, so each ending must be easy to hear.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-384: record 74 new clips into words2. Audio only: change no code. Do only this task. S-383 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w7l2-choice-ipa.json in the rift-runners repo: 74 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound.
+   Each choice sits beside a word that differs only in its ending, so the ending must be clear. Watch these:
+   - -est and -ness end clearly; -er is a plain er.
+   - perfected is the action, per-FEC-tid. The loud part is the middle.
+   - useless starts with YOOS, a quiet s (/ˈjusləs/). Never YOOZ.
+   - stronger and longer have a hard g after the ng.
+   - suddenness and exactness keep their last part whole: SUD-un-ness, eg-ZAKT-ness.
+   For the made-up words in this table skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column). Give the voice ONLY the "Say this" text, never the key spelling. Capital letters mark the loud part.
+   | Key name | Say this | Must sound like | Must NOT sound like |
+   | zampest | ZAMP-est | Z, AMP as in "lamp", then est /ˈzæmpəst/ | zumpest, dampest |
+   | flumper | FLUMP-er | FL, UMP as in "jump", then er /ˈflʌmpɚ/ | flimper, plumper |
+   | cloggest | CLOG-est | CLOG rhymes with "dog", then est /ˈklɑɡəst/ | cluggest, closest |
+   | shugly | SHUG-lee | SHUG rhymes with "bug", then lee. It keeps the SH /ˈʃʌɡli/ | shogly, ugly, snugly |
+   | zackly | ZACK-lee | ZACK rhymes with "back", then lee /ˈzækli/ | zockly, exactly |
+   | plashly | PLASH-lee | PLASH rhymes with "flash", then lee /ˈplæʃli/ | plishly, splashy |
+   | vempful | VEMP-ful | V, EMP as in "temple", then ful /ˈvɛmpfəl/ | vumpful, tempful |
+   | jashless | JASH-less | JASH rhymes with "flash", then less /ˈdʒæʃləs/ | jeshless, cashless |
+   | blopful | BLOP-ful | BLOP rhymes with "stop", then ful /ˈblɑpfəl/ | blapful, plopful |
+   | chabness | CHAB-ness | CHAB rhymes with "cab", then ness /ˈtʃæbnəs/ | chibness, shabbiness |
+   | flatchment | FLATCH-ment | FLATCH rhymes with "match", then ment /ˈflætʃmənt/ | flotchment, attachment |
+   | spoutment | SPOUT-ment | SPOUT rhymes with "out", then ment /ˈspaʊtmənt/ | spoitment, spotment |
+2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel in an ending may be /ə/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 713 "en" clips" (it was 639). None of the 74 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-385 records, and for any key S-383 left out.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-384: Rune Hall clips: tap choices and base words (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 713 clips and words/ closed. If AI Studio left any clip out, the number is lower by that many: tell Claude which ones.
+2. In Rune Hall, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
+3. **Sync now.** Then run S-385.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 74 keys, nothing else moved; words/ unchanged; check:audio.
+
+---
+
+## S-385: Rune Hall clips: words on the cards
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W7-L2 stage 3 (Build A, Words). Run after S-384. Sync now.
+
+Why: Every word on a battle order, scout report or creature card can be tapped and heard. These 38 have no clip yet.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-385: record 38 new clips into words2. Audio only: change no code. Do only this task. S-384 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w7l2-card-ipa.json in the rift-runners repo: 38 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound.
+   All 38 are real words, said the normal way. Watch these:
+   - reading is REE-ding and reads is /ɹidz/ (she reads now). Never "red".
+   - than is a clear "than" /ðæn/. Never then.
+   - golem is GOH-lum.
+   - full is /fʊl/. Never fool or fall.
+2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel in an ending may be /ə/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 751 "en" clips" (it was 713). None of the 38 new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest", except a key S-383 or S-384 left out.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-385: Rune Hall clips: words on the cards (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 751 clips and words/ closed. If AI Studio left any clip out, the number is lower by that many: tell Claude which ones.
+2. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 38 keys; words/ unchanged; check:audio; every card word has a clip; rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-386: Arc Lance, Rune Golem and Glyph Wisp
+
+Status: ready
+Prewritten code: yes, [studio-code/S-386](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-386)
+Goes with: W7-L2 stage 5 (Build B, World). First in the batch. Needs the three sprites synced first. No sync.
+
+Why: The new tower and the two new creatures, the same in the game and in the Balance Lab.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-386: Arc Lance, Rune Golem and Glyph Wisp. Do only this task. S-382 must already be built, and the sprites W7-L2-B, W7-L2-C and W7-L2-D must already be in src/assets/images.
+
+This is prewritten code: copy studio-code/S-386 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/balance/planned/plannedLevels.ts, src/balance/sim.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
+Do not copy S-386.patch or s386_388.test.mts.
+After copying the code, change three lines in src/game/sprites.ts and nothing else in it. Each line ends with a comment that says "stand-in". Point each one at the real picture, which is already in src/assets/images, and take away the words "stand-in, wants ..." from its comment:
+- arclance: the newest file whose name starts with sprite_arc_lance_
+- runegolem: the newest file whose name starts with sprite_rune_golem_
+- glyphwisp: the newest file whose name starts with sprite_glyph_wisp_
+If one of the three files is not there, leave its line as it is and tell Mr. Scott which one is missing.
+Leave alone: every other file. Do not change any picture. Every older level, tower and creature must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Only a zap (Tesla Spire, Shock Trap, Arc Lance) breaks a Rune Golem's rune shell. It stays broken for 4 seconds, then grows back. While it is up, every other hit does a third of its harm. (Mr. Scott and Claude, Dec 22, S-386)
+- The Arc Lance shoots one zap bolt a second at one creature, on the ground or in the air. Its Breaker Lance specialty is open now; Arc Spear opens in World 8. A zap does nothing to a Storm Mech. (Claude, Dec 23, S-386)
+- The Glyph Wisp is hidden until a Sentinel Lens or Radar ring shows it. It is plainly visible on Easy. (Mr. Scott's Easy rule, Dec 20; S-386)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-386: Arc Lance, Rune Golem and Glyph Wisp (studio-code/S-386)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. AI Studio says it found all three pictures.
+2. Play any older level for one wave: it works as before.
+3. Do not sync yet. Run S-387.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-386 except the three sprite lines; s386_388.test.mts with ART=1 after S-388; golden plans 0 moved; check each sprite for gaps where the background was taken away.
+
+---
+
+## S-387: Rune Hall map, waves and health
+
+Status: ready
+Prewritten code: yes, [studio-code/S-387](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-387)
+Goes with: W7-L2 stage 5 (Build B, World). Run after S-386. No sync.
+
+Why: The traced map, its tower ground, seven waves, and the health the smart plans set.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-387: Rune Hall map, waves and health. Do only this task. S-386 must already be built.
+
+This is prewritten code: copy studio-code/S-387 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-387.patch.
+Leave alone: every other file. The Rune Hall painting is already in src/assets/images; do not change it. Every older level must play as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Rune Hall map, as sketched and painted (Mr. Scott, Dec 22): a west door and a north door, two roads that cross once and join for the end. No tower stands on the seven rune stones or the sunken floor. (S-387)
+- Rune Hall health: Easy 0.22, Normal 0.26, Hard 0.30, Expert 0.40 with 10% more creatures; 760 start crystals. Easy has its own wave list. (Claude, Dec 23, smart plans on the traced map, S-387)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-387: Rune Hall map, waves and health (studio-code/S-387)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Rune Hall: a purple rift inside the door at the top, a purple glow at the left edge, two cream roads that cross once, and "Rift Anchor 20/20" at the bottom.
+3. Start a wave: creatures come from both doors.
+4. Try to place a tower on a rune stone: it is not allowed.
+5. Do not sync yet. Run S-388.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-387; the Lab on the built level (plan A Expert 6 of 8, plan C 8 of 8); tools/studio-tests/w7l2/w7l2_play.py.
+
+---
+
+## S-388: Rune Hall scout reports
+
+Status: ready
+Prewritten code: yes, [studio-code/S-388](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-388)
+Goes with: W7-L2 stage 5 (Build B, World). Run after S-387. Sync now.
+
+Why: Six scout reports, each with a cause and effect question.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-388: Rune Hall scout reports. Do only this task. S-387 must already be built.
+
+This is prewritten code: copy studio-code/S-388 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy S-388.patch.
+Leave alone: every other file. Every older level's scout reports must stay as they are.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Rune Hall scout reports ask about cause and effect, as at Vault Gate: why a wisp cannot be seen, what a zap does to the rune shell, what keeps the shell down, which beast a zap will not hurt. (Claude, Dec 23, S-388)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-388: Rune Hall scout reports (studio-code/S-388)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Rune Hall to Wave 2: a scout report opens and asks "Why can you not see a wisp? The wisp is ...".
+3. **Sync now.** Then run S-389.
+
+CLAUDE TESTS AFTER:
+Studio equals studio-code/S-388; s386_388.test.mts 6 of 6; w7l2_play.py at both sizes.
+
+---
+
+## S-389: Rune Hall looks
+
+Status: ready
+Prewritten code: no
+Goes with: W7-L2 stage 5. Run after S-388 is synced. Sync now.
+
+Why: Claude's code draws a plain bolt and a plain ring of runes. The look is AI Studio's job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-389: Rune Hall looks. Do only this task. S-388 must already be built and synced.
+
+All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-386 look".
+1. The Arc Lance's bolt. One thin, jagged blue-white bolt from the tip of the lance to the creature it hits, gone in under 0.2 seconds, with a small spark where it lands. Soft edges, no white flash, nothing that lights up the screen.
+2. Breaker Lance (specialty B). The same bolt, a little thicker, with two or three small metal chips that fall off a creature with a metal coat.
+3. Arc Spear (specialty A, opens in World 8). The same bolt as one straight line through the creatures it hits.
+4. The Rune Golem's shell. A ring of eight small carved teal runes that floats around its body, with a very faint teal skin between them. The ring turns slowly, one full turn in 16 seconds, the same as now. The golem, its health bar and the road must stay easy to see through it.
+5. The shell breaking. The eight runes crack apart and drift down while they fade, over 0.4 seconds. When the shell grows back, the runes fade in over 0.8 seconds, the same as now. Keep the words "SHELL CRACKED!" and "RUNE SHELL".
+6. The Rune Golem's walk. Slow and heavy, with a small dip at each step.
+7. The Glyph Wisp. A slow, smooth float with a short, soft teal trail. While it is hidden, it stays as faint as it is now and has no trail, so a student cannot spot it by the trail.
+No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Keep the rule that the ring glints at most once a second. Follow the calm motion setting (this.isCalmMotion()): the ring stands still, with no glint, no trail, no chips and no drifting runes; the shell still fades out and in. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, and draw the runes once to an offscreen canvas and reuse it.
+Do not change any damage, range, timing, target, health, number, creature, wave, sound or word, or how faint a hidden wisp is. Do not move the Rift Anchor badge or the Rift label. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-389: Rune Hall looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Rune Hall on Easy and build an Arc Lance: a thin blue bolt jumps to one creature at a time. The rune golem's ring breaks apart when the bolt hits it. Nothing flashes.
+3. You like how it looks. If one thing is off, tell AI Studio directly.
+4. **Sync now.** Then tell Claude.
+
+CLAUDE TESTS AFTER:
+Diff is drawing only; s386_388.test.mts; w7l2_play.py at both sizes, normal and calm motion; frames of the ring checked for flicker; drawing time.
+
+---
+
 ## Vault Gate: Expert gets harder (Dec 22, Test 167)
 
 1. **S-380** (Mr. Scott's own Expert dials become the level's numbers). **Sync now**, then reset the dials.

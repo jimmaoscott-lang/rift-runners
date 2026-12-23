@@ -1,0 +1,37 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit S-386 (Claude, Dec 23). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2216; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-386 (Claude). New lines for the Spanish teacher review.
+  arclance: {
+    nameEs: 'Lanza Eléctrica',
+    descEs: 'Dispara un rayo de chispas muy lejos por el camino. El rayo es una descarga eléctrica, así que rompe un caparazón de runas. Le da a una bestia a la vez, así que apunta a la más fuerte.',
+    spec: {
+      a: {
+        nameEs: 'Lanza Perforante',
+        descEs: 'El rayo atraviesa hasta cuatro bestias en fila.',
+      },
+      b: {
+        nameEs: 'Lanza Rompedora',
+        descEs: 'Un rayo mucho más fuerte. También le quita la capa de metal a una bestia.',
+      },
+    },
+  },
+};
+
+export const SPANISH_HERO_POWERS: Record<HeroPowerId, { nameEs: string; descEs: string }> = {
+----- END EDIT -----
