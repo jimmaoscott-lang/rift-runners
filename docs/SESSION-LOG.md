@@ -16,7 +16,7 @@ Studio e17936f, read only: lint and build pass. No browser test (no game code ch
 - Not done: no commit touched the Studio; tap choices, clip count, the alarms list, a search for the best compact plan.
 
 **Start here for W7-L3 stage 1b (Opus), once the painted map is in the Studio repo.**
-- Record Mr. Scott's four answers (brief section 13) in the brief, DESIGN section 35 and the decisions list in `AI-STUDIO.md`. If he renames the tower or changes the spider, the orders page, the art list and the cards change with it.
+- Mr. Scott answered yes to all four questions (Dec 23); recorded in the brief, DESIGN section 35 and `AI-STUDIO.md`. The first Gilded Crypt prompt tells AI Studio to add them to its `BUILD.md` decisions.
 - Trace the map as on Rune Hall (`tools/placement/w7l2/` is the model), three roads this time.
 - **The open item:** two Chronos (Decay Field) with two Arc Lances or two Gamma Rays, a Lens and all six road traps, bunched by the last road, win Expert 0.38 10 of 10 and 9 of 10 on the sketch. Fix order: a middle amount of Hornet Drones in Waves 4 to 6, then a slower Decay Field on this level only, then Expert health. Search the plan with `search.mts` and use 40 rolls to compare.
 - Find a plan A that wins 8 of 8 (the draft wins 7).

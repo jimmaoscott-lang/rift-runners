@@ -229,6 +229,8 @@ Robot sweeps, 2 seeds (`results/c6`, `c7`, `draft/c`; Hard also 4 seeds in `draf
 
 ## 13. Questions for Mr. Scott
 
+**Answered Dec 23: yes to all four.** The three-door map, the name Gamma Ray, the crystal spider, and the gold statues with nothing grim all stand as written.
+
 1. **Three doors.** West, north and east. The west and north roads join in the middle, the east road joins late, and one last road runs to the camp. Good for this map?
 2. **The Gamma Ray.** Your radiation beam: a beast it hits keeps glowing yellow-green and keeps losing health for 5 seconds wherever it walks. I let it hit fliers too, because ground only it was a weak buy. Is the name Gamma Ray right, or would you call it something else?
 3. **Spiders.** The Crystal Spider is a spider made of clear crystal, drawn eerie but with no hair or fangs. Fine for your students, or should it be another crystal creature (a crystal scorpion or crab does the same job)?
