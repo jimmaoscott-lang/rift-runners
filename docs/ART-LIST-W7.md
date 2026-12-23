@@ -153,7 +153,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w7_l2_rune_hall_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W7-L2-B. Arc Lance (tower sprite)
+### [x] W7-L2-B. Arc Lance (tower sprite)
 
 - **Where used:** the new tower (code id `arclance`, cost 190). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws its bolt.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, one long bronze lance that points up and to the right, like a spear on a swivel mount, with three glass rings round its shaft and a forked tip with a small blue-white spark between the two points. Bronze, glass and blue-white.
@@ -166,7 +166,7 @@ Save as src/assets/images/map_w7_l2_rune_hall_<number>.jpg, 1400 x 782 JPG, unde
 Make a game sprite of an Arc Lance defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A wooden barrel base with iron bands and one small purple gem. On top, a swivel mount that holds one long, thin bronze lance pointing up and to the right, with three glass rings round its shaft and a forked tip with a small blue-white electric spark between the two points. Bronze, glass and blue-white. No thick gun barrel, no coil, no ball on top, no hook, no rope. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_arc_lance_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W7-L2-C. Rune Golem (creature sprite)
+### [x] W7-L2-C. Rune Golem (creature sprite)
 
 - **Where used:** the new heavy ground creature (code id `runegolem`, health 700, slow, drawn 1.2 times a normal creature). Called "the rune golem" on the cards. The game draws its rune shield around it.
 - **Must show:** a heavy golem built of dark slate-blue stone slabs held by bronze bands, round shoulders, short legs, long arms, no neck. Teal glowing runes are carved all over its chest, arms and back (simple marks, no real letters). Two small purple glowing eyes. Walking, facing right, seen from the side and a little above.
@@ -179,7 +179,7 @@ Make a game sprite of an Arc Lance defender for a teen fantasy tower defense gam
 Make a game sprite of a Rune Golem creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A heavy golem built of dark slate-blue stone slabs held together by old bronze bands: round shoulders, no neck, long thick arms, short legs. Teal glowing runes are carved all over its chest, arms and back; the runes are simple marks, not real letters. Two small purple glowing eyes. No weapon. Walking, seen from the side and a little above, facing right. Menacing and heavy, not cute: no smile, no cartoon eyes. It must look clearly different from a pale grey stone statue: darker, bluer, rounder, covered in teal runes. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_rune_golem_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W7-L2-D. Glyph Wisp (creature sprite)
+### [x] W7-L2-D. Glyph Wisp (creature sprite)
 
 - **Where used:** the new small, very fast, hidden ground creature (code id `glyphwisp`, health 140). Called "the wisp" on the cards. Drawn faint until it is inside the ring of a Sentinel Lens or a Radar Tower.
 - **Must show:** a small floating flame of pale teal light with a darker core, a short trailing tail, and one simple purple rune mark glowing in its middle like an eye. No face, no arms. Moving right, the tail streaming left.

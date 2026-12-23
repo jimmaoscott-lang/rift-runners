@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (fifth session, second part): Rune Hall Words batch checked, both pages rebuilt, S-391 and S-392 written (Opus)
+
+Studio e39e063, read only. Test 170.
+
+- **Checked:** code byte for byte, 187 of 191 clips, 7 rule lines, nothing older moved; unit and browser pass apart from the 4 missing clips.
+- **Reading call:** craimly, snoadless and ploonment replace plishly, jeshless and flotchment; zockly's choice is zocking. Changed in w7l2_list.py, mkpool.py, word-plan.json, word-ipa.json, DESIGN section 34; 0 flags. The mic test page still lists the old three (tap only words); rebuild it with the next mic change.
+- **Listening page:** built from the swapped word list, so the six new clips show up by themselves after S-391. New extras x000000 (card words) and x000000a (four endings); pass them last. build.py's check updated for the Dec 22 page edit.
+- **Next:** he listens, runs S-391, S-392 and the World batch; then stage 6 (Sonnet).
+
 ## Dec 23, 2026 (fifth session): does the Azure limit stop the build? (Opus)
 
 Mr. Scott asked where the build is while the last Rune Hall sprite was being made. Read only on the Studio (still 0c465c4: no sprite and no Rune Hall prompt synced).

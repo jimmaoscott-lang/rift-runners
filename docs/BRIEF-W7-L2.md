@@ -222,7 +222,7 @@ Robot sweeps, 2 seeds (`results/draft/c`, `c2`; Hard at 0.30 also 4 seeds). "Win
 - **-ly (16):** quickly clearly nearly sadly deeply safely happily easily slowly lately suddenly completely exactly directly instantly perfectly
 - **-ful and -less (16):** careful helpful hopeful useful thankful painful endless helpless careless fearless harmless powerful respectful successful powerless regardless
 - **-ness and -ment (16):** darkness kindness sickness weakness sadness happiness payment shipment statement treatment agreement punishment settlement amendment development emptiness
-- **Made-up words (12, tap only):** zumpest flimper cluggest, shogly zockly plishly, vumpful jeshless blapful, chibness flotchment spoitment. Every base is a Vault Gate made-up base whose clip already works (the S-378 lesson).
+- **Made-up words (12, tap only):** zumpest flimper cluggest, shogly zockly craimly, vumpful snoadless blapful, chibness ploonment spoitment (three swapped Dec 23, S-392). Every base is a Vault Gate made-up base whose clip already works (the S-378 lesson).
 - **Middle school words: 21 of 64, one third** (DESIGN section 33): defender explorer invader, suddenly completely exactly directly instantly perfectly, powerful respectful successful powerless regardless, statement agreement punishment settlement amendment development emptiness.
 - **Left the Dec 6 draft** to make room: fastest, stronger, farmer, speaker, mainly, slightly, badly, freely, openly, firmly, faithful, homeless, restless, goodness and a few more. effortless failed the checker; regardless took its place. The stars on treatment and amendment in the old draft were Spanish cognate marks, and both words pass.
 

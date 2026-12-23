@@ -113,7 +113,7 @@ old = "h+='<h2>'+lid.toUpperCase()+' &middot; '+pats.join(', ')+'</h2>';"
 new = "h+='<h2>'+lid.toUpperCase()+(name?' '+name:'')+' &middot; '+pats.join(', ')+'</h2>';"
 if old in s:
     s = s.replace(old, new).replace("for(const [lid,pats,rows] of LEVELS){", "for(const [lid,pats,rows,name] of LEVELS){")
-assert new in s and "for(const [lid,pats,rows,name] of LEVELS){" in s
+assert "(name?' '+name:'')" in s and "for(const [lid,pats,rows,name] of LEVELS){" in s
 open(p, "w", encoding="utf-8").write(s)
 words = {x for l in levels for r in l[2] for x in [r[0]] + r[1]}
 print(len(levels), "levels,", sum(len(l[2]) for l in levels), "rows,", len(words), "different words and choices,",

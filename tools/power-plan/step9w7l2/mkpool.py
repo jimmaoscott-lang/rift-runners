@@ -7,7 +7,7 @@
 # sound, two meanings; the rule card says both.
 # About one third of the real words are middle school words (DESIGN.md section 33): bases of two or more beats from
 # Worlds 5 and 6. Runes: a made-up closed base plus a real ending, tap only (noSpeak). Every base is a W7-L1 rune base,
-# so the base clips already work (the S-378 lesson). Env: DRY=1 (do not write), V=1 (print every entry), REAL / RUNES.
+# or a World 4 rune (craim, snoad, ploon: S-392, Dec 23), so the base clips already work (the S-378 lesson). Env: DRY=1 (do not write), V=1 (print every entry), REAL / RUNES.
 import json, os, sys
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 sys.path.insert(0, os.path.join(R, 'tools', 'word_plan')); sys.path.insert(0, os.path.join(R, 'tools'))
@@ -29,9 +29,9 @@ NESS_MENT = ('darkness=dark+ness kindness=kind+ness sickness=sick+ness weakness=
              'development=develop+ment emptiness=empty+ness').split()
 REAL = os.environ['REAL'].split() if os.environ.get('REAL') else ER_EST + LY + FUL_LESS + NESS_MENT
 RUNES = os.environ.get('RUNES', 'zumpest=zump+est flimper=flimp+er cluggest=clug+est '
-         'shogly=shog+ly zockly=zock+ly plishly=plish+ly '
-         'vumpful=vump+ful jeshless=jesh+less blapful=blap+ful '
-         'chibness=chib+ness flotchment=flotch+ment spoitment=spoit+ment').split()
+         'shogly=shog+ly zockly=zock+ly craimly=craim+ly '
+         'vumpful=vump+ful snoadless=snoad+less blapful=blap+ful '
+         'chibness=chib+ness ploonment=ploon+ment spoitment=spoit+ment').split()
 # The middle school words (DESIGN.md section 33), for the count the brief reports.
 MIDDLE = set('defender explorer invader suddenly completely exactly directly instantly perfectly powerful respectful '
              'successful powerless regardless agreement punishment settlement amendment development emptiness '

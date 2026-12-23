@@ -8,7 +8,12 @@ Newest at the top.
 
 Run one prompt at a time, in this order. The code was tested on Studio 0c465c4. **Corrected later on Dec 23, before any prompt was run:** S-381 (fastest no longer passes for faster), S-382 (battle order 19) and S-388 (the Wave 2 report).
 
-**Words batch** (ready now)
+**Do next (Dec 23): S-391, sync, then S-392 and the World batch S-386 to S-389 below.**
+1. **S-391** (6 clips). **Sync now.**
+2. **S-392** (swaps the words that use them). No sync; S-388's sync takes it.
+3. **S-386, S-387, S-388.** Sync after S-388. Then **S-389**, sync.
+
+**Words batch** (done, Test 170)
 1. **S-381** (seven more endings, seven rule cards, the ending Sound check). No sync.
 2. **S-382** (the level, its words, locks and battle orders). No sync.
 3. **S-390** (World 6 mic rule; added later on Dec 23). No sync.
@@ -26,9 +31,88 @@ Then tell Claude for the stage 6 test. The listening check (stage 4) waits until
 
 ---
 
-## S-381: seven more endings, seven rule cards and the ending Sound check
+## S-391: six new clips for Rune Hall
 
 Status: ready
+Prewritten code: no (audio only)
+Goes with: S-392 (the rows that use them). Sync now.
+
+Why: the voice could not say plishly, jeshless, flotchment and zackly. New made-up words replace them, built on World 4 words whose clips already work.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-391: record 6 new word clips into words2. Audio only: change no code. Do only this task. S-385 must already be synced.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips. Do not try again plishly, jeshless, flotchment or zackly; they are being replaced.
+
+Voice Leda, American English, one word, normal speed, no pause in the middle. Give the voice ONLY the text in the "Say this" column, never the key spelling. Capital letters mark the loud part. Save each clip under its key name.
+
+| Key name | Say this | Must sound like | Must NOT sound like |
+| craimly | CRAYM-lee | CRAIM rhymes with "game", then lee /ˈkreɪmli/ | croamly, creamily, grimly |
+| croamly | CROHM-lee | CROAM rhymes with "home", then lee /ˈkroʊmli/ | craimly, calmly |
+| snoadless | SNOHD-less | SNOAD rhymes with "road", then less /ˈsnoʊdləs/ | snaidless, snowless |
+| snaidless | SNAYD-less | SNAID rhymes with "made", then less /ˈsneɪdləs/ | snoadless, needless |
+| ploonment | PLOON-ment | PLOON rhymes with "moon", then ment with a clear t /ˈplunmənt/ | plainment, ploomment |
+| plainment | PLAYN-ment | PLAIN, then ment with a clear t /ˈpleɪnmənt/ | ploonment, payment |
+
+All six are made-up words: skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column).
+The blind check must match the "Must sound like" column part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel in an ending may be /ə/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+
+Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+
+Run npm run check:audio. The summary must show words/ closed at 33162477 bytes, "words/sprite.mp3: 3927 "en" clips" and "words2/sprite.mp3: 753 "en" clips" (it was 747). None of the 6 keys may appear on a FAIL line, and no line may say "missing from every words manifest".
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-391: six Rune Hall clips (words2)" with the check:audio summary and what the blind check heard for each key.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; check:audio shows words2 with 753 clips.
+2. AI Studio's reply lists all 6 keys. If it left any out, stop and tell Claude before S-392.
+3. **Sync now.** Then run S-392.
+
+CLAUDE TESTS AFTER:
+words2 gains exactly the 6 keys at its end, nothing else moved; words/ unchanged; check:audio (199 older lines, 0 missing).
+
+---
+
+## S-392: swap three made-up words and one tap choice in Rune Hall
+
+Status: ready
+Prewritten code: yes, [studio-code/S-392](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-392)
+Goes with: S-391 (clips first). Run before S-386. No sync.
+
+Why: see S-391. Until this is in, four sounds use the robot voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-392: swap three made-up words and one tap choice in Rune Hall. Do only this task. All 6 clips from S-391 must already be in words2.
+
+This is prewritten code: copy studio-code/S-392 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/endingWords.ts, src/data/level1.ts: use the .edits.txt file with the same name.
+Leave alone: every other file, all audio, save data.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Rune Hall's made-up words craimly, snoadless and ploonment replace plishly, jeshless and flotchment, and zockly has the choice zocking, because the voice could not say the old ones. (Claude, Dec 23, S-392)
+
+Then run npm run check:audio (no line may say "missing from every words manifest"), npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-392: three made-up words and one tap choice swapped in Rune Hall (studio-code/S-392)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Do not sync yet. Run S-386.
+
+CLAUDE TESTS AFTER:
+The two files equal studio-code/S-392 applied; s382.test.mts with CLIPS=1 all pass; w7l2_words_play.py with CLIPS=1, 20 of 20 at both sizes.
+
+---
+
+## S-381: seven more endings, seven rule cards and the ending Sound check
+
+Status: built, tested (Test 170, Studio e39e063). Do not run again.
 Prewritten code: yes, [studio-code/S-381](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-381)
 Goes with: W7-L2 stage 3 (Build A, Words). First in the batch. No sync.
 
@@ -66,7 +150,7 @@ Studio equals studio-code/S-381; s381.test.mts 20 of 20; the mic replay gives th
 
 ## S-382: Rune Hall words, locks and battle orders
 
-Status: ready
+Status: built, tested (Test 170, Studio e39e063). Do not run again.
 Prewritten code: yes, [studio-code/S-382](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-382)
 Goes with: W7-L2 stage 3 (Build A, Words). Run after S-381. No sync.
 
@@ -102,7 +186,7 @@ Studio equals studio-code/S-382; s382.test.mts 5 of 5; tools/studio-tests/w7l2/w
 
 ## S-390: World 6 mic rule, a clearly wrong sound no longer passes
 
-Status: ready
+Status: built, tested (Test 170, Studio e39e063). Do not run again.
 Prewritten code: yes, [studio-code/S-390](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-390)
 Goes with: the Rune Hall Words batch. Run after S-382 and before S-383. No sync.
 
@@ -138,7 +222,7 @@ speech.ts equals S-381 plus S-390; s390.test.mts 7 of 7; s381.test.mts 20 of 20;
 
 ## S-383: Rune Hall clips: words, made-up words, four endings and seven rule lines
 
-Status: ready
+Status: built, tested (Test 170, Studio e39e063). Do not run again.
 Prewritten code: no (audio only)
 Goes with: W7-L2 stage 3 (Build A, Words). Run after S-382. Sync now.
 
@@ -202,7 +286,7 @@ words2 gains exactly the 79 keys at its end, nothing else moved; ui gains the 7 
 
 ## S-384: Rune Hall clips: tap choices and base words
 
-Status: ready
+Status: built, tested (Test 170, Studio e39e063). Do not run again.
 Prewritten code: no (audio only)
 Goes with: W7-L2 stage 3 (Build A, Words). Run after S-383. Sync now.
 
@@ -258,7 +342,7 @@ words2 gains exactly the 74 keys, nothing else moved; words/ unchanged; check:au
 
 ## S-385: Rune Hall clips: words on the cards
 
-Status: ready
+Status: built, tested (Test 170, Studio e39e063). Do not run again.
 Prewritten code: no (audio only)
 Goes with: W7-L2 stage 3 (Build A, Words). Run after S-384. Sync now.
 

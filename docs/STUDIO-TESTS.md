@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 170: the Rune Hall Words batch, S-381 to S-385 and S-390 (Studio e39e063, December 23); W7-L2 stage 4
+
+The batch passes. 187 of 191 clips and all seven rule lines are in. Four clips are missing.
+
+- **Code:** S-381, S-382 and S-390 applied to 0c465c4 equal the Studio's `src` folder byte for byte (plus the three sprites). All nine BUILD.md lines are in. Lint and build pass.
+- **Clips:** words2 went from 560 to 747. Nothing older moved; words/ is unchanged. check:audio: the same 199 older lines plus the 4 missing clips.
+- **Unit:** s381 20 of 20, s390 7 of 7, s382 5 of 6 (the 4 clips).
+- **Browser (built game, both sizes):** w7l2_words_play.py 19 of 20; the one miss is the 4 clips. Tiles, rule cards, the Sound check, a Battle Order and a stand-in mic all work, console clean.
+- **Sprites:** Arc Lance, Rune Golem and Glyph Wisp match their art requests and read well at 64 pixels. Gaps in the cut-out are checked at stage 6, once S-386 wires them in.
+- **[Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt:** Rune Hall is at the top, 184 clips under Changed only. Both sizes, 0 console errors.
+- **[Learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) rebuilt** with the seven new cards. Page test: all pass.
+
+**Ranked problems:**
+1. **Rank 2 (sure): plishly, jeshless, flotchment and zackly have no clip, so students would hear the robot voice.** Fix: [S-391 and S-392](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), six clips and a prewritten swap, tested on a scratch copy.
+
+- **Not tested:** audio by ear, the real mic (free speech checker hours are used up until about Jan 1), a Chromebook.
+
+---
+
 ## Test 169: the World 6 mic rule (scratch copy, Studio 0c465c4 with S-381 to S-388, December 23)
 
 The rule from [Test 168](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) is fixed on a scratch copy, tested on the saved checker answers first, and written as [S-390](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Code: [studio-code/S-390](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-390).

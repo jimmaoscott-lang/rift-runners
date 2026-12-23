@@ -29442,22 +29442,21 @@
      "noSpeak": true
     },
     {
-     "w": "plishly",
+     "w": "craimly",
      "kind": "rune",
-     "syl": "plish-ly",
-     "morph": "plish+ly",
+     "syl": "craim-ly",
+     "morph": "craim+ly",
      "pattern": "ly",
      "keys": [
+      "ai",
       "blend2",
-      "i",
       "ly",
       "multi",
-      "sh",
       "vccv",
       "y_i"
      ],
      "tiles": [
-      "plish",
+      "craim",
       "ly"
      ],
      "targetTileIdx": 1,
@@ -29484,21 +29483,22 @@
      "noSpeak": true
     },
     {
-     "w": "jeshless",
+     "w": "snoadless",
      "kind": "rune",
-     "syl": "jesh-less",
-     "morph": "jesh+less",
+     "syl": "snoad-less",
+     "morph": "snoad+less",
      "pattern": "ful_less",
      "keys": [
+      "blend2",
       "e",
       "floss",
       "ful_less",
       "multi",
-      "sh",
+      "oa",
       "vccv"
      ],
      "tiles": [
-      "jesh",
+      "snoad",
       "less"
      ],
      "targetTileIdx": 1,
@@ -29548,10 +29548,10 @@
      "noSpeak": true
     },
     {
-     "w": "flotchment",
+     "w": "ploonment",
      "kind": "rune",
-     "syl": "flotch-ment",
-     "morph": "flotch+ment",
+     "syl": "ploon-ment",
+     "morph": "ploon+ment",
      "pattern": "ness_ment",
      "keys": [
       "blend2",
@@ -29559,12 +29559,11 @@
       "e",
       "multi",
       "ness_ment",
-      "o",
-      "tch",
-      "vcccv"
+      "oo",
+      "vccv"
      ],
      "tiles": [
-      "flotch",
+      "ploon",
       "ment"
      ],
      "targetTileIdx": 1,

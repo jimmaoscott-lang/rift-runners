@@ -88,20 +88,20 @@ COGNATE = {'leader', 'defender', 'explorer', 'invader', 'clearly', 'completely',
 RUNES = {
  'zumpest': ('zump', 'est', 'zampest', 'ˈzʌmpəst'), 'flimper': ('flimp', 'er', 'flumper', 'ˈflɪmpɚ'),
  'cluggest': ('clug', 'est', 'cloggest', 'ˈklʌɡəst'), 'shogly': ('shog', 'ly', 'shugly', 'ˈʃɑɡli'),
- 'zockly': ('zock', 'ly', 'zackly', 'ˈzɑkli'), 'plishly': ('plish', 'ly', 'plashly', 'ˈplɪʃli'),
- 'vumpful': ('vump', 'ful', 'vempful', 'ˈvʌmpfəl'), 'jeshless': ('jesh', 'less', 'jashless', 'ˈdʒɛʃləs'),
+ 'zockly': ('zock', 'ly', 'zocking', 'ˈzɑkli'), 'craimly': ('craim', 'ly', 'croamly', 'ˈkɹeɪmli'),
+ 'vumpful': ('vump', 'ful', 'vempful', 'ˈvʌmpfəl'), 'snoadless': ('snoad', 'less', 'snaidless', 'ˈsnoʊdləs'),
  'blapful': ('blap', 'ful', 'blopful', 'ˈblæpfəl'), 'chibness': ('chib', 'ness', 'chabness', 'ˈtʃɪbnəs'),
- 'flotchment': ('flotch', 'ment', 'flatchment', 'ˈflɑtʃmənt'), 'spoitment': ('spoit', 'ment', 'spoutment', 'ˈspɔɪtmənt'),
+ 'ploonment': ('ploon', 'ment', 'plainment', 'ˈplunmənt'), 'spoitment': ('spoit', 'ment', 'spoutment', 'ˈspɔɪtmənt'),
 }
 RUNE_NEAR = {  # key: (say this, IPA, must sound like, must not sound like)
  'zampest': ('ZAMP-est', 'ˈzæmpəst'), 'flumper': ('FLUMP-er', 'ˈflʌmpɚ'), 'cloggest': ('CLOG-est', 'ˈklɑɡəst'),
- 'shugly': ('SHUG-lee', 'ˈʃʌɡli'), 'zackly': ('ZACK-lee', 'ˈzækli'), 'plashly': ('PLASH-lee', 'ˈplæʃli'),
- 'vempful': ('VEMP-ful', 'ˈvɛmpfəl'), 'jashless': ('JASH-less', 'ˈdʒæʃləs'), 'blopful': ('BLOP-ful', 'ˈblɑpfəl'),
- 'chabness': ('CHAB-ness', 'ˈtʃæbnəs'), 'flatchment': ('FLATCH-ment', 'ˈflætʃmənt'), 'spoutment': ('SPOUT-ment', 'ˈspaʊtmənt'),
+ 'shugly': ('SHUG-lee', 'ˈʃʌɡli'), 'zocking': ('ZOCK-ing', 'ˈzɑkɪŋ'), 'croamly': ('CROAM-lee', 'ˈkɹoʊmli'),
+ 'vempful': ('VEMP-ful', 'ˈvɛmpfəl'), 'snaidless': ('SNAYD-less', 'ˈsneɪdləs'), 'blopful': ('BLOP-ful', 'ˈblɑpfəl'),
+ 'chabness': ('CHAB-ness', 'ˈtʃæbnəs'), 'plainment': ('PLAYN-ment', 'ˈpleɪnmənt'), 'spoutment': ('SPOUT-ment', 'ˈspaʊtmənt'),
 }
 RUNE_SAY = {'zumpest': 'ZUMP-est', 'flimper': 'FLIMP-er', 'cluggest': 'CLUG-est', 'shogly': 'SHOG-lee', 'zockly': 'ZOCK-lee',
-            'plishly': 'PLISH-lee', 'vumpful': 'VUMP-ful', 'jeshless': 'JESH-less', 'blapful': 'BLAP-ful', 'chibness': 'CHIB-ness',
-            'flotchment': 'FLOTCH-ment', 'spoitment': 'SPOYT-ment'}
+            'craimly': 'CRAYM-lee', 'vumpful': 'VUMP-ful', 'snoadless': 'SNOHD-less', 'blapful': 'BLAP-ful', 'chibness': 'CHIB-ness',
+            'ploonment': 'PLOON-ment', 'spoitment': 'SPOYT-ment'}
 
 # The base word's own pattern (and vowelSound), as its row in an earlier level has it, so the mic checks the base with that
 # level's rule. The base words of World 7 that never had a row get the rule their parts follow.

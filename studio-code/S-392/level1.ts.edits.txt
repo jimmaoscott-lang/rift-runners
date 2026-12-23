@@ -1,0 +1,32 @@
+EDITS FOR src/data/level1.ts  (4 edits)
+Written and tested by Claude on Studio commit e39e063 (fits before or after S-386 to S-388). Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory. If any FIND text is not in the file,
+stop and tell Mr. Scott.
+
+===== EDIT 1 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'zockly', kind: 'rune', pattern: 'ly', tiles: ['zock', 'ly'], targetTileIdx: 1, options: ['zackly', 'zock'], azureRef: 'zockly', noSpeak: true },
+----- REPLACE it with this exact text -----
+  { w: 'zockly', kind: 'rune', pattern: 'ly', tiles: ['zock', 'ly'], targetTileIdx: 1, options: ['zocking', 'zock'], azureRef: 'zockly', noSpeak: true },
+----- END EDIT -----
+
+===== EDIT 2 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'plishly', kind: 'rune', pattern: 'ly', tiles: ['plish', 'ly'], targetTileIdx: 1, options: ['plashly', 'plish'], azureRef: 'plishly', noSpeak: true },
+----- REPLACE it with this exact text -----
+  { w: 'craimly', kind: 'rune', pattern: 'ly', tiles: ['craim', 'ly'], targetTileIdx: 1, options: ['croamly', 'craim'], azureRef: 'craimly', noSpeak: true },
+----- END EDIT -----
+
+===== EDIT 3 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'jeshless', kind: 'rune', pattern: 'ful_less', tiles: ['jesh', 'less'], targetTileIdx: 1, options: ['jashless', 'jesh'], azureRef: 'jeshless', noSpeak: true },
+----- REPLACE it with this exact text -----
+  { w: 'snoadless', kind: 'rune', pattern: 'ful_less', tiles: ['snoad', 'less'], targetTileIdx: 1, options: ['snaidless', 'snoad'], azureRef: 'snoadless', noSpeak: true },
+----- END EDIT -----
+
+===== EDIT 4 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'flotchment', kind: 'rune', pattern: 'ness_ment', tiles: ['flotch', 'ment'], targetTileIdx: 1, options: ['flatchment', 'flotch'], azureRef: 'flotchment', noSpeak: true },
+----- REPLACE it with this exact text -----
+  { w: 'ploonment', kind: 'rune', pattern: 'ness_ment', tiles: ['ploon', 'ment'], targetTileIdx: 1, options: ['plainment', 'ploon'], azureRef: 'ploonment', noSpeak: true },
+----- END EDIT -----
