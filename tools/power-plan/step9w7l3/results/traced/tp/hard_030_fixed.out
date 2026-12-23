@@ -1,0 +1,24 @@
+Kill box tall 0/8 towers 14 u 0.32 0.74 v 0.39 0.81 {"gildedbeetle":1,"glyphwisp":2.375,"crystalspider":4,"jettrooper":2.625,"gundrone":0.5}
+Kill box wide 0/8 towers 14 u 0.32 0.74 v 0.39 0.81 {"jettrooper":4.25,"gundrone":1.75,"crystalspider":3,"vaultguardian":0.375,"gildedbeetle":0.125}
+Golem trap tall 0/8 towers 14 u 0.32 0.67 v 0.39 0.81 {"tombswarm":1.25,"jettrooper":2,"glyphwisp":2.875,"vaultguardian":0.75,"crystalspider":3.625,"gundrone":1}
+Golem trap wide 0/8 towers 14 u 0.32 0.67 v 0.39 0.81 {"gundrone":3.25,"crystalspider":3.5,"jettrooper":3,"gildedbeetle":0.125}
+Frost ambush tall 0/8 towers 14 u 0.21 0.85 v 0.25 0.56 {"tombswarm":2.875,"jettrooper":2,"gildedbeetle":1,"glyphwisp":3,"vaultguardian":1,"crystalspider":0.625,"gundrone":0.5}
+Frost ambush wide 0/8 towers 14 u 0.21 0.85 v 0.25 0.56 {"tombswarm":2.375,"jettrooper":4.875,"gildedbeetle":1,"glyphwisp":2.375,"vaultguardian":0.75}
+Gravity cluster tall 2/8 towers 14 u 0.67 0.86 v 0.37 0.83 {"tombswarm":3.875,"jettrooper":1.5,"glyphwisp":4.25,"vaultguardian":1,"gildedbeetle":0.75,"gundrone":0.25,"crystalspider":0.125}
+Gravity cluster wide 1/8 towers 14 u 0.67 0.86 v 0.37 0.83 {"jettrooper":3.75,"glyphwisp":0.75,"gundrone":2.125,"tombswarm":1.375,"gildedbeetle":1.125,"vaultguardian":0.25}
+Rail sniper tall 0/8 towers 14 u 0.21 0.86 v 0.34 0.83 {"tombswarm":6.125,"jettrooper":2.5,"glyphwisp":4.375,"vaultguardian":1,"gundrone":0.25}
+Rail sniper wide 0/8 towers 14 u 0.21 0.86 v 0.34 0.83 {"jettrooper":2.625,"glyphwisp":5.75,"vaultguardian":1,"gildedbeetle":1,"tombswarm":1,"crystalspider":0.125}
+Two lines tall 0/8 towers 14 u 0.21 0.86 v 0.25 0.83 {"jettrooper":3.75,"glyphwisp":3,"gundrone":2.25,"vaultguardian":0.875,"crystalspider":0.5,"tombswarm":0.875}
+Two lines wide 0/8 towers 14 u 0.21 0.86 v 0.25 0.83 {"jettrooper":4.25,"gildedbeetle":0.875,"glyphwisp":3,"vaultguardian":0.875,"tombswarm":1,"gundrone":0.75}
+Last stand tall 3/8 towers 14 u 0.40 0.86 v 0.53 0.89 {"tombswarm":4.5,"jettrooper":1.375,"vaultguardian":1.25,"gundrone":1.875,"glyphwisp":1.5,"gildedbeetle":0.25}
+Last stand wide 7/8 towers 14 u 0.40 0.86 v 0.53 0.89 {"gundrone":1,"jettrooper":1.75,"glyphwisp":0.125,"runegolem":0.125,"gildedbeetle":0.125}
+Air heavy tall 0/8 towers 14 u 0.48 0.86 v 0.37 0.83 {"jettrooper":1.25,"gildedbeetle":2.375,"glyphwisp":6.5,"runegolem":0.25,"vaultguardian":0.5}
+Air heavy wide 0/8 towers 14 u 0.48 0.86 v 0.37 0.83 {"glyphwisp":8.75,"gildedbeetle":3.125,"tombswarm":0.375}
+Ground heavy tall 0/8 towers 14 u 0.44 0.86 v 0.62 0.83 {"jettrooper":5,"glyphwisp":3,"gundrone":4}
+Ground heavy wide 0/8 towers 14 u 0.44 0.86 v 0.62 0.83 {"jettrooper":6.375,"gundrone":3.625}
+Counter plan tall 0/8 towers 14 u 0.48 0.86 v 0.37 0.83 {"jettrooper":3,"tombswarm":3.125,"glyphwisp":3.25,"vaultguardian":0.875,"gundrone":2.25,"crystalspider":0.125}
+Counter plan wide 0/8 towers 14 u 0.48 0.86 v 0.37 0.83 {"tombswarm":1.25,"jettrooper":3.875,"glyphwisp":3,"vaultguardian":0.875,"runegolem":0.625,"gundrone":1.125}
+Intel cards tall 0/8 towers 14 u 0.44 0.86 v 0.48 0.83 {"glyphwisp":5,"gundrone":4.375,"gildedbeetle":1.375,"jettrooper":1}
+Intel cards wide 0/8 towers 14 u 0.44 0.86 v 0.48 0.83 {"glyphwisp":9.5,"jettrooper":3.5,"gundrone":0.75,"gildedbeetle":0.375,"crystalspider":0.125,"tombswarm":0.875}
+One of each tall 0/8 towers 30 u 0.21 0.86 v 0.34 0.89 {"jettrooper":3,"gildedbeetle":1.625,"glyphwisp":3.125,"gundrone":1,"vaultguardian":1,"runegolem":0.125}
+One of each wide 0/8 towers 30 u 0.21 0.86 v 0.34 0.89 {"tombswarm":0.5,"jettrooper":4.75,"gildedbeetle":1,"glyphwisp":3,"vaultguardian":0.5,"gundrone":1,"crystalspider":0.125}

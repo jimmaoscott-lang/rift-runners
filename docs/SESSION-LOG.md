@@ -4,6 +4,27 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (seventh session): the Gilded Crypt map traced, W7-L3 stage 1b (Opus)
+
+Studio 88eb4c1, read only: lint and build pass. No browser test (the sync is one picture and a log line; no game code changed since Test 173). Full story: [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md).
+
+- **Trace:** no redo. Three roads, 957 tower spots, score 0.96 ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L3-map-traced.jpg)). Tools in `tools/placement/w7l3/`. The Lab and the trace agree on every spot.
+- **Compact plan settled:** more Hornet Drones did not separate it from the full plans. Chrono Tower harm 0.4 on this level only does: 0 of 40, against 39 of 40 before. Full plans keep 35 to 40 of 40.
+- **Health:** 0.14 / 0.28 / 0.30 / 0.38. Hard moved from 0.32. Waves are the draft waves, so the scout reports hold.
+- **Normal stays 0.28:** the fixed plans that lose there lose at 0.20 too.
+- **Found:** Kill box and Golem trap lose Easy now, because the Lab builds them at the first join and the east road never passes it. Kept; it is the map's idea.
+- **Tool fix:** `planopt.mts` no longer lets a plan buy a locked specialty (the Lab quietly swaps it for the other one, so older saved plans show an "a" that was played as "b").
+- Not done: the Test Plans alarms list. The three sprites are not banked.
+
+**Start here for W7-L3 stage 2 (Opus).** Read the brief, sections 1b, 6, 10 and 12.
+- Scratch copy: the Studio plus `tools/placement/w7l3/buildGround_w7l3.ts`, then `patch_rad.py`, then `patch_chrono.py` (`step9w7l3` README).
+- Prewrite the Chrono harm rule (`trapPower.chrono`, read by the ring in the game and the Lab), the glow in game, Lab and robot, and three rifts with groups on road 2 (path 2). Prove the older levels do not move.
+- Write the tap choices for 76 words, count the clips, check the rule cards.
+- The robot voice test waits for the Azure hours (about Jan 1). It comes before the Words batch.
+- Look at: creatures crossing the lighthouse lantern, the west and east swirls below their roads, the Anchor badge at 1366 x 650, `sprite_holes.py` on the three sprites once banked.
+
+---
+
 ## Dec 23, 2026 (sixth session): the Gilded Crypt brief, W7-L3 stage 1 (Opus)
 
 Studio e17936f, read only: lint and build pass. No browser test (no game code changed since Test 173). Wrote [docs/BRIEF-W7-L3.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md), [docs/W7-L3-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L3-ORDERS.md), the pool in `docs/word-plan.json`, the Level 3 part of [ART-LIST-W7.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md), [DESIGN section 35](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md). Lab tools: `tools/power-plan/step9w7l3/` (README).

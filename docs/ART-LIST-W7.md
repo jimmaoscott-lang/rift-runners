@@ -205,7 +205,7 @@ Added December 23, 2026 (Claude, Opus), with the W7-L3 brief ([docs/BRIEF-W7-L3.
 
 **Order for W7-L3 (map first):** the map (W7-L3-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W7-L3-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files.
 
-### [ ] W7-L3-A. Map: Gilded Crypt
+### [x] W7-L3-A. Map: Gilded Crypt
 
 - **Where used:** the battlefield of W7-L3. Claude traces the roads, the statues and the tower ground on it (stage 1b), so the road shapes must follow the layout below and the sketch [docs/W7-L3-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L3-map-sketch.png) (grey = stone floor, dark grey = the north wall, gold squares = gold statues, dark teal = the sunken floor).
 - **Layout (fractions of width and height, 0,0 is the top left):**

@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W7-L3 Gilded Crypt on the traced map (December 23, 2026; stage 1b, scratch copy of Studio 88eb4c1)
+
+Health: Easy 0.14 at half counts, Normal 0.28, Hard 0.30, Expert 0.38 with 10% more creatures. Chrono Tower harm 0.4 on this level. Smart plan A 8 of 8 on all four (Anchor 20, 20, 20, 16.9; Expert with a 95% reader, 39 of 40 on fresh seeds). Plan C with no Gamma Ray 38 of 40, no Plasma 40 of 40, no Arc Lance 35 of 40. Compact two-Chrono plan 0 of 40 (39 of 40 with normal Chrono harm). Careless plan wins Easy, loses Normal 6 of 8. Robot winning plans 82 / 61 / 46 / 0 to 1. Rule 3 on Hard: worst 4 under (Prism, at 0.32), 3 under at 0.30 (Gamma Ray). Ground-hold: 27 walls, all 0 of 10. Raw output: `tools/power-plan/step9w7l3/results/traced/`.
+
 ## W7-L2 Rune Hall on the built level (December 23, 2026; stage 2, scratch copy with S-381 to S-388)
 
 Health unchanged: 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert. Plan A 8 of 8 on Easy, Normal and Hard, Expert 6 of 8 (32 of 40 fresh rolls). Plan C Expert 8 of 8 (38 of 40). Best compact plan 4 of 40, limit 12. Expert is harder than the stage 1b numbers below, because the built level has four Rift Locks and the stage 1b copy had three. Robot averages over three seed sets: Normal 72, Hard 40; Easy 92 (one set), Expert 3 (two sets). Golden plans of 13 older levels: 0 moved. **Rule 3 on the built level (Hard, 4 seeds): passes.** Control 41%; without the Tesla 36 (5 under, the worst; limit 15), Chrono 36.5, Arc Lance 38, Plasma 39; every other tower at or above the control. Full table: [brief, section 2b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md).

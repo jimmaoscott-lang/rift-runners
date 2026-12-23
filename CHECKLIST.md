@@ -624,9 +624,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L2 stage 9 (Claude, Dec 23, Test 173): golden set saved, **Rune Hall closed** (Mr. Scott)
   - [x] W7-L3 Gilded Crypt stage 1 brief (Claude, Dec 23): `docs/BRIEF-W7-L3.md`
   - [x] Mr. Scott answered the four Gilded Crypt questions (Dec 23: yes to all)
-  - [ ] Mr. Scott: paint map W7-L3-A (`docs/ART-LIST-W7.md`) and sync
-  - [ ] W7-L3 stage 1b (Claude, Opus): trace the map, set health on it, settle the compact plan (brief, section 8), find a plan A that wins 8 of 8, look at Normal against the Test Plans
-  - [ ] W7-L3 stage 2 notes (Claude): the game has never drawn three rifts; the real Lab's robot must learn the glow; tap choices and clip count still to write
+  - [x] Mr. Scott: map W7-L3-A painted and synced (Dec 23, Studio 88eb4c1)
+  - [x] W7-L3 stage 1b (Claude, Dec 23): map traced, health 0.14 / 0.28 / 0.30 / 0.38, compact plan settled with Chrono harm 0.4 on this level, plan A 8 of 8, Normal stays 0.28 (brief, section 1b)
+  - [ ] Mr. Scott: bank the three sprites W7-L3-B, C and D (needed before the World sitting)
+  - [ ] W7-L3 stage 2 (Claude): prewrite and test the Words and World batches; run the small robot voice test after about Jan 1, before the Words batch
+  - [ ] W7-L3 stage 2 notes (Claude): the game and the Lab must read `trapPower.chrono` for the Chrono ring (0.4 on this level); the game has never drawn three rifts; the real Lab's robot must learn the glow; tap choices and clip count still to write
   - [ ] Saved plan sets for W4-L1, W4-L2 and W4-L3 are stale (Claude, found Dec 23): `golden_c5ed3b8_w4l1.json`, `golden_eff4008_w4l2.json` and `golden_19b5501_w4l3.json` in tools/studio-tests move on the untouched Studio 0c465c4 too, so they cannot show whether a new change broke those levels. Save new sets on the current Studio with `golden_plans.ts save` (four runs at once, one per difficulty, then `golden_merge.py`), check them once, and move the old ones to docs/archive
   - [ ] Vault Gate's Wave 6 report (w7a06) says a ray hides until light shines on it. Rays are plainly visible on Easy, so the line is false there. Reword it in the same small prompt as the next item (Claude, found Dec 23)
   - [ ] Older scout reports (Worlds 5 to 7) say "close it out", but the recorded clip for close is the "near" one. Reword those lines in a later small prompt (Claude, found Dec 23)

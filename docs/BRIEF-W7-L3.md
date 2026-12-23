@@ -15,9 +15,9 @@ Gilded Crypt is the third level of World 7, The Sunken Vault. Its words grow at 
 | New creatures | Gilded Beetle (a thick coat of gold), Crystal Spider (light does nothing; splits into three) |
 | Waves | 7, creatures dealt round the west, north and east doors in turn |
 | Start | 760 crystals |
-| Health (draft, on the sketch) | Easy 0.14 with half the creatures, Normal 0.28, Hard 0.32, Expert 0.38 with 10% more creatures |
-| Level-only settings | None. Full trap power |
-| Open for stage 1b | One compact plan wins Expert too easily (section 8) |
+| Health (set on the painted map, section 1b) | Easy 0.14 with half the creatures, Normal 0.28, Hard 0.30, Expert 0.38 with 10% more creatures |
+| Level-only settings | The Chrono Tower's harm is 0.4 of normal here (it still slows by half). Full road trap power |
+| Open for stage 1b | Nothing. The compact plan is settled (section 1b) |
 
 ## 1. The map (sketch)
 
@@ -38,6 +38,66 @@ Picture: [docs/W7-L3-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - The Anchor sits at 0.88 of the height, as on Rune Hall, so the S-393 Anchor badge fix carries over. Stage 2 checks it again at 1366 x 650.
 - Tries: six hand sketches (`m1.json`). Four with two joins scored 0.91 to 0.94 before the last small moves; one where all three roads meet in a single hall scored 0.83 (too little cover); one with a long straight north road scored 1.13 (too much). The chosen one is sketch A.
 - **For stage 2 to confirm:** the game and the Lab send a group down two roads with the word "both". A third road needs each group written as three groups, one a road (the Lab's draft waves are written that way and run). Stage 2 checks that the game draws three rifts and three roads, and that the scout cards and the wave bar read right.
+
+## 1b. Stage 1b: the traced map (Dec 23, Claude, Opus)
+
+Mr. Scott painted the map and synced it (Studio 88eb4c1, art only: one picture, 1400 x 782, 168 KB). Lint and build pass. The three sprites are not banked yet; they are needed only for the World sitting.
+
+- **The painting follows the sketch; no redo.** Every road corner is within 0.01 of its sketched place except one: the last road bends at 0.78 of the width (sketch 0.84), so the last road is a little shorter. Roads 2,220 px (west), 1,692 px (north) and 1,781 px (east) by the Lab. Coverage score **0.96** (sketch 0.93; band 0.9 to 1.1). The strongest ground is around (0.69, 0.69), just east of the second join.
+- **957 tower spots, all on open floor** (picture: [docs/W7-L3-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L3-map-traced.jpg), drawn on a slightly shifted grid). The Lab's own rule and the trace agree on every spot.
+- **No tower:** the sunken floor (water, dark hole and loose slabs), the five gold statues, the wall, the three doors, six torches, the crates, the lighthouse and three big loose rocks at the edges. Cracks, moss, gold trim and chains are floor.
+- **Small differences, all kept:** the broken edge of the sunken floor climbs to 0.67 of the height, the statues are drawn taller, and the west statue stands a little further in.
+- **For stage 2 to look at:** the lighthouse lantern stands in front of the road between the two joins, so creatures walk across it; the west and east swirls sit below the spot where their roads leave the doors.
+
+### The compact Expert plan is settled
+
+On the painted map the compact plan (two Chronos, two Arc Lances or two Gamma Rays, a Lens, every trap) was stronger than on the sketch: 39 of 40 at Expert 0.38, and still 33 of 40 at 0.46. The fixes ran in the order section 8 gives.
+
+1. **More Hornet Drones: tried and dropped.** Three wave mixes moved the compact plan and plan C down together (`results/traced/tries/`). They cannot tell the two apart.
+2. **The Chrono Tower does 0.4 of its normal harm on this level only. This is the fix.** The two Chronos dealt about half of the compact plan's damage. The tower still slows everything in its ring by half, which is its job, and its card already says "It does little harm". It works on Vault Gate and Rune Hall exactly as before.
+3. **Expert health stays 0.38.** Not needed.
+
+40 fresh rolls each, Expert 0.38, 95% reader:
+
+| Wins of 40 | Harm 1 | 0.5 | 0.45 | **0.4** |
+|---|---|---|---|---|
+| Compact plan, two Arc Lances | 39 | 0 (20 rolls) | | **0** |
+| Compact plan, two Gamma Rays | 39 | 0 (20 rolls) | | **0** |
+| Best searched version of it | | 24 | 9 | **0** |
+| Plan C as it stood (no Gamma Ray) | 37 | 36 | | **34** |
+
+### Health on the real map
+
+Raw results: `tools/power-plan/step9w7l3/results/traced/`.
+
+| | Easy 0.14 | Normal 0.28 | Hard 0.30 | Expert 0.38, 10% more |
+|---|---|---|---|---|
+| Plan A (one Gamma Ray) | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 | 8 / 8, Anchor 20 | **8 / 8, Anchor 16.9; 40 fresh rolls: 39** |
+| Plan C (no Gamma Ray) | | | 8 / 8, Anchor 18.9 | 8 / 8, Anchor 17.5; 40 fresh rolls: 38 |
+| Plan D (no Plasma; Teslas) | | | | 8 / 8, Anchor 17.9; 40 fresh rolls: 40 |
+| Plan E (no Arc Lance) | | | | 8 / 8, Anchor 13.6; 40 fresh rolls: 35 |
+| Careless plan B | 8 / 8, Anchor 20 | 2 / 8 (wisps and hornets) | 0 / 8 | |
+| Robot: winning plans | 82% (4 seeds) | 61% (4 seeds) | 46% (4 seeds) | 0 to 1% (2 seeds) |
+| Target | 85 to 95 | 60 to 70 | 40 to 50 | set by the smart plans |
+
+- **Hard comes down from 0.32 to 0.30.** At 0.32 the robot wins 41%, right on the edge of its band; at 0.30 it wins 46%.
+- **Easy is 3 points under its band,** and the brief already found that health does not move it. Left as is.
+- **Expert is above the robot,** as on Rune Hall. Four plans that differ in their main tower win 35 to 40 of 40, so Expert has more than one answer. All four hold the same ground, around the last road, with 26 to 30 pieces and tight timing. Mr. Scott's play decides how it feels. The tested step up is 0.42 (plan A wins 33 of 40, plan C 21).
+
+**Ground-hold check: passes.** 27 walls (the brief's walls, the compact plans, their searched versions, and versions with Time Lock, Teslas, Plasma or Missile Silos): all lose 10 of 10. Top trap share 22% (limit 35). Plan A 8 of 8, top tower 31% (limit 60).
+
+**Rule 3** (Hard): **passes with room.** At 0.32, control 41%: Prism 37 (**4 under, the worst**; limit 15), Sonic 37, Radar 38, Tesla 38, Chrono 39, Plasma 39, Gamma Ray 39, Arc Lance 40; no other tower is under the control. Chrono, Gamma Ray and Arc Lance on four seeds, the rest on two. At the final 0.30, four seeds, control 46%: Gamma Ray 43 (3 under), Chrono 45, Prism 45.
+
+**Test Plans** (8 rolls each). Easy: ten of the twelve fixed plans win 8 of 8, random plans 35 of 40. Normal: Gravity cluster, Last stand and Intel cards win 8 of 8, One of each 7, Air heavy 3; the rest lose; random plans 1 of 40. Hard 0.30: Last stand 7 of 8, Gravity cluster 2; the rest lose. Expert: none.
+
+- **Two plans now lose Easy: Kill box (2 of 8) and Golem trap (0 of 8).** The Chrono change is not the cause; they lose the same way without it. The Lab picks the busiest spot for them, and on the painted map that is the first join. **The east road never passes the first join,** so its creatures walk to the camp. This is the map's idea working, and a student who guards only the middle will learn it on Easy too. The east door opens by itself at the end of Wave 2, and the Wave 2 scout report names it.
+- **Normal stays 0.28.** Section 8 asked whether it should come down to 0.24. The plans that lose at 0.28 also lose at 0.20: hidden wisps, fliers and the open east road beat them, and health does not change that. If Mr. Scott finds Normal too hard, fewer wisps is the fix to try first.
+
+**The waves are the draft waves, unchanged** (`waves_traced.json`), so the scout reports in `docs/W7-L3-ORDERS.md` still hold.
+
+**For stage 2 (Chrono harm):** the game and the Lab read a level's road trap power through `trapPowerFor` for road traps only. Both must read it for the Chrono Tower's ring as well (`trapPower: { chrono: 0.4 }`). Older levels set no value, so nothing changes there; the older-level Lab check proves it.
+
+**Not tested:** nothing is built, so no browser, audio, mic or Chromebook check. The Test Plans alarms list was not run.
 
 ## 2. Openings
 

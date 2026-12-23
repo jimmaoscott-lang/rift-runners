@@ -1,0 +1,57 @@
+GROUND-HOLD CHECK PASSES
+Ground-hold check, w7-l3, Expert health 0.38, trapPower {"chrono":0.4}
+PASS plan A A_traced: wins 8/8, Anchor 16.9, top tower arclance 31%  {"arclance":31,"plasma":22,"missile":15,"cryo":6,"flame":6,"fog":5,"gammaray":5,"sonic":5,"chrono":3,"meteor":1,"gravity":0,"golem":0}
+PASS share arclance: top trap fog 7%  {"arclance":86,"fog":7,"shocktrap":4,"spike":2,"meteor":1}
+PASS share arclance_lens: top trap fog 6%  {"arclance":88,"fog":6,"shocktrap":3,"spike":2,"meteor":1}
+PASS share chrono2: top trap shocktrap 18%  {"chrono":70,"shocktrap":18,"fog":11,"spike":0}
+PASS share chrono2_lens: top trap fog 15%  {"chrono":80,"fog":15,"shocktrap":4,"spike":1}
+PASS share compact_arc2: top trap fog 14%  {"arclance":48,"chrono":27,"fog":14,"shocktrap":7,"spike":3,"meteor":1}
+PASS share compact_arc2_timelock: top trap fog 19%  {"arclance":48,"fog":19,"chrono":18,"shocktrap":10,"spike":4,"meteor":1}
+PASS share compact_missile2: top trap fog 11%  {"missile":55,"chrono":25,"fog":11,"shocktrap":5,"spike":3,"meteor":1}
+PASS share compact_plasma2: top trap fog 10%  {"plasma":56,"chrono":26,"fog":10,"shocktrap":5,"spike":2,"meteor":1}
+PASS share compact_ray2: top trap fog 15%  {"gammaray":45,"chrono":28,"fog":15,"shocktrap":7,"spike":3,"meteor":1}
+PASS share compact_ray2_timelock: top trap fog 17%  {"gammaray":50,"chrono":20,"fog":17,"shocktrap":9,"spike":3,"meteor":1}
+PASS share compact_s45_8: top trap fog 17%  {"arclance":42,"chrono":29,"fog":17,"shocktrap":8,"spike":2,"meteor":1}
+PASS share compact_s45_8_timelock: top trap fog 22%  {"arclance":47,"fog":22,"chrono":17,"shocktrap":11,"spike":2,"meteor":1}
+PASS share compact_s5_3: top trap fog 15%  {"arclance":44,"chrono":31,"fog":15,"shocktrap":7,"spike":3,"meteor":1}
+PASS share compact_s5_3_timelock: top trap fog 19%  {"arclance":49,"fog":19,"chrono":18,"shocktrap":10,"spike":4,"meteor":1}
+PASS share compact_s6ray: top trap fog 15%  {"gammaray":42,"chrono":31,"fog":15,"shocktrap":7,"spike":3,"meteor":2}
+PASS share compact_s6ray_timelock: top trap fog 18%  {"gammaray":47,"chrono":21,"fog":18,"shocktrap":9,"spike":4,"meteor":1}
+PASS share compact_tesla2: top trap fog 15%  {"tesla":41,"chrono":33,"fog":15,"shocktrap":7,"spike":3,"meteor":1}
+PASS share flame: top trap fog 12%  {"flame":82,"fog":12,"shocktrap":5,"spike":1}
+PASS share flame_lens: top trap fog 4%  {"flame":92,"fog":4,"shocktrap":3,"spike":0}
+PASS share gammaray: top trap fog 7%  {"gammaray":89,"fog":7,"shocktrap":2,"spike":1,"meteor":1}
+PASS share gammaray_lens: top trap fog 4%  {"gammaray":93,"fog":4,"shocktrap":2,"spike":1}
+PASS share prism: top trap fog 14%  {"prism":73,"fog":14,"shocktrap":6,"meteor":4,"spike":3}
+PASS share prism_lens: top trap fog 12%  {"prism":78,"fog":12,"shocktrap":4,"meteor":4,"spike":2}
+PASS share rocket: top trap fog 5%  {"rocket":91,"fog":5,"shocktrap":2,"meteor":1,"spike":0}
+PASS share rocket_lens: top trap fog 2%  {"rocket":97,"fog":2,"shocktrap":1,"spike":0}
+PASS share tesla: top trap fog 10%  {"tesla":83,"fog":10,"shocktrap":5,"meteor":1,"spike":1}
+PASS share tesla_lens: top trap fog 8%  {"tesla":85,"fog":8,"shocktrap":4,"meteor":2,"spike":2}
+PASS wall  arclance: wins 0/10, Anchor 0
+PASS wall  arclance_lens: wins 0/10, Anchor 0
+PASS wall  chrono2: wins 0/10, Anchor 0
+PASS wall  chrono2_lens: wins 0/10, Anchor 0
+PASS wall  compact_arc2: wins 0/10, Anchor 0
+PASS wall  compact_arc2_timelock: wins 0/10, Anchor 0
+PASS wall  compact_missile2: wins 0/10, Anchor 0
+PASS wall  compact_plasma2: wins 0/10, Anchor 0
+PASS wall  compact_ray2: wins 0/10, Anchor 0
+PASS wall  compact_ray2_timelock: wins 0/10, Anchor 0
+PASS wall  compact_s45_8: wins 0/10, Anchor 0
+PASS wall  compact_s45_8_timelock: wins 0/10, Anchor 0
+PASS wall  compact_s5_3: wins 0/10, Anchor 0
+PASS wall  compact_s5_3_timelock: wins 0/10, Anchor 0
+PASS wall  compact_s6ray: wins 0/10, Anchor 0
+PASS wall  compact_s6ray_timelock: wins 0/10, Anchor 0
+PASS wall  compact_tesla2: wins 0/10, Anchor 0
+PASS wall  flame: wins 0/10, Anchor 0
+PASS wall  flame_lens: wins 0/10, Anchor 0
+PASS wall  gammaray: wins 0/10, Anchor 0
+PASS wall  gammaray_lens: wins 0/10, Anchor 0
+PASS wall  prism: wins 0/10, Anchor 0
+PASS wall  prism_lens: wins 0/10, Anchor 0
+PASS wall  rocket: wins 0/10, Anchor 0
+PASS wall  rocket_lens: wins 0/10, Anchor 0
+PASS wall  tesla: wins 0/10, Anchor 0
+PASS wall  tesla_lens: wins 0/10, Anchor 0

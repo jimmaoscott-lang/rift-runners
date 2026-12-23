@@ -1,0 +1,1108 @@
+{
+ "waves": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 4,
+     "gap": 0.8,
+     "path": 0
+    },
+    {
+     "type": "tombswarm",
+     "count": 4,
+     "gap": 0.8,
+     "path": 1,
+     "delay": 0.4
+    },
+    {
+     "type": "jettrooper",
+     "count": 3,
+     "gap": 1.2,
+     "path": 1,
+     "delay": 2.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 1.2,
+     "path": 0,
+     "delay": 2.8
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 1.9,
+     "path": 0,
+     "delay": 10.4
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 3.6,
+     "path": 0
+    },
+    {
+     "type": "gundrone",
+     "count": 3,
+     "gap": 1.4,
+     "path": 1,
+     "delay": 2.2
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 1.4,
+     "path": 0,
+     "delay": 2.9
+    },
+    {
+     "type": "glyphwisp",
+     "count": 2,
+     "gap": 1.0,
+     "path": 0,
+     "delay": 4.4
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.0,
+     "path": 1,
+     "delay": 4.9
+    },
+    {
+     "type": "crystalspider",
+     "count": 3,
+     "gap": 0.9,
+     "path": 2,
+     "delay": 12.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 2
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 0,
+     "delay": 1.9
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 0,
+     "delay": 2.2
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 1,
+     "delay": 3.1
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 2,
+     "delay": 4.0
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 6.0,
+     "path": 1,
+     "delay": 4.4
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 1.8,
+     "path": 2,
+     "delay": 6.6
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 1.8,
+     "path": 0,
+     "delay": 7.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 1.8,
+     "path": 1,
+     "delay": 7.8
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 2.7,
+     "path": 0
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 2.7,
+     "path": 1,
+     "delay": 0.9
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 2,
+     "delay": 1.8
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 1,
+     "delay": 2.2
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 2,
+     "delay": 4.1
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 0,
+     "delay": 6.0
+    },
+    {
+     "type": "gundrone",
+     "count": 4,
+     "gap": 2.1,
+     "path": 0,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 3,
+     "gap": 2.1,
+     "path": 1,
+     "delay": 7.3
+    },
+    {
+     "type": "gundrone",
+     "count": 3,
+     "gap": 2.1,
+     "path": 2,
+     "delay": 8.0
+    },
+    {
+     "type": "glyphwisp",
+     "count": 2,
+     "gap": 1.5,
+     "path": 1,
+     "delay": 8.8
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 2,
+     "delay": 9.3
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 0,
+     "delay": 9.8
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 2
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 0,
+     "delay": 1.9
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 1,
+     "delay": 3.8
+    },
+    {
+     "type": "tombswarm",
+     "count": 4,
+     "gap": 1.2,
+     "path": 0,
+     "delay": 2.2
+    },
+    {
+     "type": "tombswarm",
+     "count": 3,
+     "gap": 1.2,
+     "path": 1,
+     "delay": 2.6
+    },
+    {
+     "type": "tombswarm",
+     "count": 3,
+     "gap": 1.2,
+     "path": 2,
+     "delay": 3.0
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 2.7,
+     "path": 1,
+     "delay": 4.4
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 2.7,
+     "path": 2,
+     "delay": 5.3
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 0,
+     "delay": 6.2
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 6.0,
+     "path": 2,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 3,
+     "gap": 2.1,
+     "path": 0,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 2.1,
+     "path": 1,
+     "delay": 7.3
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 2.1,
+     "path": 2,
+     "delay": 8.0
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "crystalspider",
+     "count": 3,
+     "gap": 2.7,
+     "path": 1
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 2.7,
+     "path": 2,
+     "delay": 0.9
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 2.7,
+     "path": 0,
+     "delay": 1.8
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 2,
+     "gap": 5.7,
+     "path": 2,
+     "delay": 2.2
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 0,
+     "delay": 4.1
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 1,
+     "delay": 6.0
+    },
+    {
+     "type": "glyphwisp",
+     "count": 2,
+     "gap": 1.5,
+     "path": 0,
+     "delay": 4.4
+    },
+    {
+     "type": "glyphwisp",
+     "count": 2,
+     "gap": 1.5,
+     "path": 1,
+     "delay": 4.9
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 2,
+     "delay": 5.4
+    },
+    {
+     "type": "gundrone",
+     "count": 5,
+     "gap": 2.1,
+     "path": 2,
+     "delay": 8.8
+    },
+    {
+     "type": "gundrone",
+     "count": 5,
+     "gap": 2.1,
+     "path": 0,
+     "delay": 9.5
+    },
+    {
+     "type": "gundrone",
+     "count": 4,
+     "gap": 2.1,
+     "path": 1,
+     "delay": 10.2
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "gildedbeetle",
+     "count": 2,
+     "gap": 5.7,
+     "path": 0
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 2,
+     "gap": 5.7,
+     "path": 1,
+     "delay": 1.9
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 2,
+     "delay": 3.8
+    },
+    {
+     "type": "crystalspider",
+     "count": 3,
+     "gap": 2.7,
+     "path": 1,
+     "delay": 2.2
+    },
+    {
+     "type": "crystalspider",
+     "count": 3,
+     "gap": 2.7,
+     "path": 2,
+     "delay": 3.1
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 2.7,
+     "path": 0,
+     "delay": 4.0
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 6.0,
+     "path": 2,
+     "delay": 4.4
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 6.0,
+     "path": 0,
+     "delay": 6.4
+    },
+    {
+     "type": "jettrooper",
+     "count": 3,
+     "gap": 1.8,
+     "path": 0,
+     "delay": 6.6
+    },
+    {
+     "type": "jettrooper",
+     "count": 3,
+     "gap": 1.8,
+     "path": 1,
+     "delay": 7.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 1.8,
+     "path": 2,
+     "delay": 7.8
+    },
+    {
+     "type": "gundrone",
+     "count": 3,
+     "gap": 2.1,
+     "path": 1,
+     "delay": 8.8
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 2.1,
+     "path": 2,
+     "delay": 9.5
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 2.1,
+     "path": 0,
+     "delay": 10.2
+    },
+    {
+     "type": "glyphwisp",
+     "count": 2,
+     "gap": 1.5,
+     "path": 2,
+     "delay": 11.0
+    },
+    {
+     "type": "glyphwisp",
+     "count": 2,
+     "gap": 1.5,
+     "path": 0,
+     "delay": 11.5
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 1,
+     "delay": 12.0
+    },
+    {
+     "type": "tombswarm",
+     "count": 4,
+     "gap": 1.2,
+     "path": 0,
+     "delay": 13.2
+    },
+    {
+     "type": "tombswarm",
+     "count": 3,
+     "gap": 1.2,
+     "path": 1,
+     "delay": 13.6
+    },
+    {
+     "type": "tombswarm",
+     "count": 3,
+     "gap": 1.2,
+     "path": 2,
+     "delay": 14.0
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 5.4,
+     "path": 1,
+     "delay": 15.4
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 5.4,
+     "path": 2,
+     "delay": 17.2
+    }
+   ]
+  }
+ ],
+ "start": 760,
+ "wavesEasy": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 2,
+     "gap": 0.8,
+     "path": 0
+    },
+    {
+     "type": "tombswarm",
+     "count": 2,
+     "gap": 0.8,
+     "path": 1,
+     "delay": 0.4
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 1.2,
+     "path": 1,
+     "delay": 2.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 1,
+     "gap": 1.2,
+     "path": 0,
+     "delay": 2.8
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 1.9,
+     "path": 0,
+     "delay": 10.4
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 3.6,
+     "path": 0
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 1.4,
+     "path": 1,
+     "delay": 2.2
+    },
+    {
+     "type": "gundrone",
+     "count": 1,
+     "gap": 1.4,
+     "path": 0,
+     "delay": 2.9
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.0,
+     "path": 0,
+     "delay": 4.4
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.0,
+     "path": 1,
+     "delay": 4.9
+    },
+    {
+     "type": "crystalspider",
+     "count": 3,
+     "gap": 0.9,
+     "path": 2,
+     "delay": 12.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 2
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 0,
+     "delay": 2.2
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 1,
+     "delay": 3.1
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 6.0,
+     "path": 1,
+     "delay": 4.4
+    },
+    {
+     "type": "jettrooper",
+     "count": 1,
+     "gap": 1.8,
+     "path": 2,
+     "delay": 6.6
+    },
+    {
+     "type": "jettrooper",
+     "count": 1,
+     "gap": 1.8,
+     "path": 0,
+     "delay": 7.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 1,
+     "gap": 1.8,
+     "path": 1,
+     "delay": 7.8
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 0
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 1,
+     "delay": 0.9
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 1,
+     "delay": 2.2
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 2.1,
+     "path": 0,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 2.1,
+     "path": 1,
+     "delay": 7.3
+    },
+    {
+     "type": "gundrone",
+     "count": 1,
+     "gap": 2.1,
+     "path": 2,
+     "delay": 8.0
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 1,
+     "delay": 8.8
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 2,
+     "delay": 9.3
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 2
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 0,
+     "delay": 1.9
+    },
+    {
+     "type": "tombswarm",
+     "count": 2,
+     "gap": 1.2,
+     "path": 0,
+     "delay": 2.2
+    },
+    {
+     "type": "tombswarm",
+     "count": 2,
+     "gap": 1.2,
+     "path": 1,
+     "delay": 2.6
+    },
+    {
+     "type": "tombswarm",
+     "count": 1,
+     "gap": 1.2,
+     "path": 2,
+     "delay": 3.0
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 1,
+     "delay": 4.4
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 2,
+     "delay": 5.3
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 0,
+     "delay": 6.2
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 6.0,
+     "path": 2,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 2.1,
+     "path": 0,
+     "delay": 6.6
+    },
+    {
+     "type": "gundrone",
+     "count": 1,
+     "gap": 2.1,
+     "path": 1,
+     "delay": 7.3
+    },
+    {
+     "type": "gundrone",
+     "count": 1,
+     "gap": 2.1,
+     "path": 2,
+     "delay": 8.0
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 1
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 2,
+     "delay": 0.9
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 0,
+     "delay": 1.8
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 2,
+     "delay": 2.2
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 0,
+     "delay": 4.1
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 0,
+     "delay": 4.4
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 1,
+     "delay": 4.9
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 2,
+     "delay": 5.4
+    },
+    {
+     "type": "gundrone",
+     "count": 3,
+     "gap": 2.1,
+     "path": 2,
+     "delay": 8.8
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 2.1,
+     "path": 0,
+     "delay": 9.5
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 2.1,
+     "path": 1,
+     "delay": 10.2
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 0
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 1,
+     "delay": 1.9
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 5.7,
+     "path": 2,
+     "delay": 3.8
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 2.7,
+     "path": 1,
+     "delay": 2.2
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 2,
+     "delay": 3.1
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 2.7,
+     "path": 0,
+     "delay": 4.0
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 6.0,
+     "path": 2,
+     "delay": 4.4
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 1.8,
+     "path": 0,
+     "delay": 6.6
+    },
+    {
+     "type": "jettrooper",
+     "count": 1,
+     "gap": 1.8,
+     "path": 1,
+     "delay": 7.2
+    },
+    {
+     "type": "jettrooper",
+     "count": 1,
+     "gap": 1.8,
+     "path": 2,
+     "delay": 7.8
+    },
+    {
+     "type": "gundrone",
+     "count": 1,
+     "gap": 2.1,
+     "path": 1,
+     "delay": 8.8
+    },
+    {
+     "type": "gundrone",
+     "count": 1,
+     "gap": 2.1,
+     "path": 2,
+     "delay": 9.5
+    },
+    {
+     "type": "gundrone",
+     "count": 1,
+     "gap": 2.1,
+     "path": 0,
+     "delay": 10.2
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 2,
+     "delay": 11.0
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 0,
+     "delay": 11.5
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 1.5,
+     "path": 1,
+     "delay": 12.0
+    },
+    {
+     "type": "tombswarm",
+     "count": 2,
+     "gap": 1.2,
+     "path": 0,
+     "delay": 13.2
+    },
+    {
+     "type": "tombswarm",
+     "count": 2,
+     "gap": 1.2,
+     "path": 1,
+     "delay": 13.6
+    },
+    {
+     "type": "tombswarm",
+     "count": 1,
+     "gap": 1.2,
+     "path": 2,
+     "delay": 14.0
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 5.4,
+     "path": 1,
+     "delay": 15.4
+    }
+   ]
+  }
+ ],
+ "balance": {
+  "easy": 0.14,
+  "normal": 0.28,
+  "hard": 0.32,
+  "expert": 0.38
+ },
+ "countScale": {
+  "expert": 1.1
+ }
+}

@@ -1,0 +1,4 @@
+waves_traced A_traced 0.38:39/40 a16.5 0.42:33/40 a9.9
+waves_traced C_traced 0.38:38/40 a14.4 0.42:21/40 a4.4
+waves_traced D_traced 0.38:40/40 a18.8 0.42:39/40 a14.3
+waves_traced E_traced 0.38:35/40 a12.7 0.42:24/40 a5.4

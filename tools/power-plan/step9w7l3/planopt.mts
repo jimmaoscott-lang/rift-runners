@@ -23,7 +23,9 @@ const legal = (plan: any[]) => S.simulateBattle({ levelId: 'w7-l3', difficulty: 
 const seeds = process.env.SEEDS ? process.env.SEEDS.split(',').map(Number) : TP.TEST_PLAN_REPORT_SEEDS;
 function score(plan: any[]) { let w = 0, a = 0; for (const seed of seeds) { const r = S.simulateBattle({ levelId: 'w7-l3', difficulty: diff, towerPlan: JSON.parse(JSON.stringify(plan)), readingAccuracy: acc, dt: 0.05, seed, readMode: 'speak', playBonusSurge: false, maxWaves: 25, strictBuildOrder: false, validatePlacement: true, useHeroPowers: true, buyDuringWaves: true, spendLeftoverCrystals: true, preservePlanOrder: true, saveHeroPowersForFinal: false, overrideBalanceScale: h }); if (r.win) w++; a += r.finalAnchor; } return w * 100 + a / seeds.length; }
 const must = process.env.MUST ? process.env.MUST.split(',') : [];
-const ok = (p: any[]) => must.every((m) => p.some((t) => t.type === m)) && legal(p);
+// A plan may not buy a specialty the level locks (stage 1b, Dec 23).
+const lockOk = (p: any[]) => !p.some((t) => (t.upgrades || []).some((u: any) => u.spec && lv.lockedSpecs?.[t.type] === u.spec));
+const ok = (p: any[]) => lockOk(p) && must.every((m) => p.some((t) => t.type === m)) && legal(p);
 let P = JSON.parse(fs.readFileSync(startPath, 'utf8')); let best = score(P); let n = 1000;
 console.log('start', best.toFixed(1));
 const ITER = Number(process.env.ITER || 400);

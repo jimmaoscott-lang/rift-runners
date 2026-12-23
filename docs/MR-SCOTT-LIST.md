@@ -1,14 +1,15 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 23, 2026 (Studio e17936f).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 23, 2026 (Studio 88eb4c1).
 
 **Where the game is:** 33 of 41 levels are built. Rune Hall (World 7 Level 2) is closed. 8 levels are left: three in World 7, five in World 8.
 
 ## Now: World 7 Level 3, Gilded Crypt
 
 - [x] 1. Done Dec 23 (yes to all). Answer the four questions at the end of the [Gilded Crypt brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md) (section 13): the three doors, the Gamma Ray's name, the spider, the gold statues. The map sketch is [here](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L3-map-sketch.png).
-- [ ] 1a. Paint the map: in the [World 7 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md) find "Level 3: Gilded Crypt", copy the W7-L3-A request into AI Studio, save the picture it asks for, and sync. Then come back to Claude.
-- [ ] 1b. When you have spare time: the three sprites W7-L3-B, C and D from the same list (Gamma Ray, Gilded Beetle, Crystal Spider).
+- [x] 1a. Done Dec 23. Paint the map and sync. It follows the sketch, so nothing needs repainting. The green dots on [this picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L3-map-traced.jpg) are where towers can stand.
+- [ ] 1b. **Next for you, when you have spare time:** the three sprites W7-L3-B, C and D in the [World 7 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md) (Gamma Ray, Gilded Beetle, Crystal Spider). Copy each request into AI Studio, then sync once.
+- [ ] 1c. Wait for Claude's Words batch (stage 2). Nothing to run until then.
 
 ## On or after January 1 (the speech checker's free hours come back)
 
@@ -30,7 +31,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Claude's jobs (nothing for you to do)
 
-- After your map is synced: trace it and set Gilded Crypt's health on it.
+- Gilded Crypt stage 2: write and test the code and the prompts.
 - Mic rules still to fix: World 5 r vowels, sh for ch, World 1 short vowels after j.
 - Small wording fixes in older scout reports, and one Vault Gate report that is wrong on Easy.
 
