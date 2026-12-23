@@ -294,7 +294,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Claude, a quiet session (long background job): fresh golden sets for W2-L2 to W4-L3 on the current ground (W1-L1 to W2-L1, W4-L4, W4-L5 saved Dec 13) (about 20 minutes per World 4 cell)
     - [x] W4-L5 stage 4 listening (Mr. Scott, parked Dec 13): Changed only list of the 114 new clips, whenever he is ready (closed Dec 23: he reported on Dec 22 that every earlier word passed)
     - [ ] W4-L5 stage 6 leftovers: Golem trap and Frost-ambush checks with Lenses; robot water spots for the Net Boat (health assumes no boat)
-    - [ ] Later briefs: on maps where roads join, give leaping creatures a bigger share or use a Dec 12 map type; weaken the Golem only if a joined-road trap still wins 8 of 8. Later: pond-bridge crossings, radiation beam at W7-L3. Anchor healer dropped
+    - [ ] Later briefs: on maps where roads join, give leaping creatures a bigger share or use a Dec 12 map type; weaken the Golem only if a joined-road trap still wins 8 of 8. Later: pond-bridge crossings, radiation beam at W7-L3 (done in the Dec 23 brief: the Gamma Ray). Anchor healer dropped
     - [x] Claude (look prompt, Dec 12): S-187 makes the laser (4 to 9.6 px with a glow), the Flamethrower (a flickering cone of fire) and Flak shots (dark shell, bright trail, smoke puff) easy to see; look only. Claude read the drawing code for these three; screenshots of every tower firing come with the S-187 test
     - [x] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11) (closed Dec 23: he reported on Dec 22 that every earlier word passed)
     - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
@@ -589,7 +589,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L1 stage 1b (Claude, Opus, Dec 22): map traced (738 spots); health 0.20 / 0.30 / 0.36 / 0.32; Chrono Tower at most 2 with a 50% slow (three or four held Expert alone); rule 3 and ground-hold pass; Test Plans run
   - [ ] Watch, no change now: Hangar Nine (W6-L2, closed). A wall of 4 Teslas, 2 Sonic Cannons and every road trap, shooters bought first, wins Expert 20 of 30 in the Lab (limit 3 of 10). The other World 6 levels hold. Look at it if students find that wall
   - [x] W7-L1 stage 2 word stretch (Claude, Dec 22): 12 of the 64 real words are middle school words; 0 flags
-  - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third (done Dec 22, 21 of 64), W7-L3 and L4 half middle school words; W7-L4 drops graph and ph; W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
+  - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third (done Dec 22, 21 of 64), W7-L3 half (done Dec 23, 33 of 64), W7-L4 half middle school words; W7-L4 drops graph and ph; W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
   - [x] W7-L1 stage 2 (Claude, Opus, Dec 22): code prewritten and tested (studio-code S-368, S-369, S-373, S-374, S-375); prompts S-368 to S-376 ready
   - [x] Mr. Scott (Dec 22, Studio a43feec, Test 164): Vault Gate Words batch, in order: S-368, S-369, S-370 (Sync now), S-371 (Sync now), S-372 (Sync now)
   - [x] Mr. Scott: Vault Gate World batch, in order: S-373, S-374, S-375 (Sync now), S-376 (Sync now); it can start once S-369 is built
@@ -622,7 +622,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L2 stage 6, the rest (Claude, Dec 23, Test 172): clips, looks, drawing time, cut-out gaps, Lab on the built level, golden plans
   - [x] Claude: check S-393 and S-394 (Test 173)
   - [x] W7-L2 stage 9 (Claude, Dec 23, Test 173): golden set saved, **Rune Hall closed** (Mr. Scott)
-  - [ ] W7-L3 Gilded Crypt stage 1 brief (Claude, Opus); start notes in the Dec 23 session log, fifth part
+  - [x] W7-L3 Gilded Crypt stage 1 brief (Claude, Dec 23): `docs/BRIEF-W7-L3.md`
+  - [ ] Mr. Scott: answer the four Gilded Crypt questions (brief, section 13), then paint map W7-L3-A (`docs/ART-LIST-W7.md`) and sync
+  - [ ] W7-L3 stage 1b (Claude, Opus): trace the map, set health on it, settle the compact plan (brief, section 8), find a plan A that wins 8 of 8, look at Normal against the Test Plans
+  - [ ] W7-L3 stage 2 notes (Claude): the game has never drawn three rifts; the real Lab's robot must learn the glow; tap choices and clip count still to write
   - [ ] Saved plan sets for W4-L1, W4-L2 and W4-L3 are stale (Claude, found Dec 23): `golden_c5ed3b8_w4l1.json`, `golden_eff4008_w4l2.json` and `golden_19b5501_w4l3.json` in tools/studio-tests move on the untouched Studio 0c465c4 too, so they cannot show whether a new change broke those levels. Save new sets on the current Studio with `golden_plans.ts save` (four runs at once, one per difficulty, then `golden_merge.py`), check them once, and move the old ones to docs/archive
   - [ ] Vault Gate's Wave 6 report (w7a06) says a ray hides until light shines on it. Rays are plainly visible on Easy, so the line is false there. Reword it in the same small prompt as the next item (Claude, found Dec 23)
   - [ ] Older scout reports (Worlds 5 to 7) say "close it out", but the recorded clip for close is the "near" one. Reword those lines in a later small prompt (Claude, found Dec 23)

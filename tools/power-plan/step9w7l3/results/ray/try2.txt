@@ -1,0 +1,4 @@
+R2 12 {"levelId":"w7-l3","diff":"hard","h":0.28,"seeds":2,"win":38,"rnd":5,"best":[100,100],"winBySeed":[43,32]}
+R2 34 {"levelId":"w7-l3","diff":"hard","h":0.28,"seeds":2,"win":48,"rnd":6,"best":[100,95],"winBySeed":[46,50]}
+R3 34 {"levelId":"w7-l3","diff":"hard","h":0.28,"seeds":2,"win":44,"rnd":6,"best":[100,96],"winBySeed":[38,49]}
+R3 12 {"levelId":"w7-l3","diff":"hard","h":0.28,"seeds":2,"win":42,"rnd":6,"best":[100,95],"winBySeed":[46,37]}

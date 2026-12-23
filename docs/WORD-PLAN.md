@@ -555,6 +555,8 @@ Spanish swap tap sets (word: choice that shows the swap, far choice):
 
 ### W7-L3 Gilded Crypt
 
+**Replaced Dec 23 (brief):** the final pool is in `docs/word-plan.json` and `docs/BRIEF-W7-L3.md` section 10 (64 real words, 12 made-up words, share 0.15, split at the prefix). The list below is the Dec 6 draft.
+
 - **Map:** Stand-in: Stonewatch Pass (w3-l2)
 - **Locks:** un-, re-, pre-, dis- and mis-
 - **Rune share 0.30.** At least 49 reads: needs 49 real words and 21 runes. Pool: 60 real words, 23 runes.

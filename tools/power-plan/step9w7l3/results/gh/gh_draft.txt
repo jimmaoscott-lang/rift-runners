@@ -1,0 +1,35 @@
+Ground-hold check, w7-l3, Expert health 0.38, trapPower {}
+PASS wall  arclance: wins 0/10, Anchor 0
+PASS share arclance: top trap fog 6%  {"arclance":88,"fog":6,"shocktrap":3,"spike":2,"meteor":1}
+PASS wall  arclance_lens: wins 0/10, Anchor 0
+PASS share arclance_lens: top trap fog 5%  {"arclance":89,"fog":5,"shocktrap":3,"spike":2,"meteor":1}
+PASS wall  chrono2: wins 0/10, Anchor 0
+PASS share chrono2: top trap fog 16%  {"chrono":72,"fog":16,"shocktrap":10,"meteor":1,"spike":1}
+FAIL wall  chrono2_arc2_lens: wins 10/10, Anchor 19
+PASS share chrono2_arc2_lens: top trap fog 9%  {"chrono":48,"arclance":36,"fog":9,"shocktrap":5,"spike":2,"meteor":1}
+PASS wall  chrono2_lens: wins 0/10, Anchor 0
+PASS share chrono2_lens: top trap fog 17%  {"chrono":73,"fog":17,"shocktrap":6,"meteor":3,"spike":1}
+FAIL wall  chrono2_ray2_lens: wins 9/10, Anchor 15.9
+PASS share chrono2_ray2_lens: top trap fog 12%  {"chrono":53,"gammaray":27,"fog":12,"shocktrap":5,"spike":2,"meteor":1}
+PASS wall  flame: wins 0/10, Anchor 0
+PASS share flame: top trap fog 11%  {"flame":84,"fog":11,"shocktrap":5,"spike":1}
+PASS wall  flame_lens: wins 0/10, Anchor 0
+PASS share flame_lens: top trap fog 4%  {"flame":92,"fog":4,"shocktrap":3,"spike":0}
+PASS wall  gammaray: wins 0/10, Anchor 0
+PASS share gammaray: top trap fog 10%  {"gammaray":81,"fog":10,"shocktrap":4,"meteor":3,"spike":2}
+PASS wall  gammaray_lens: wins 0/10, Anchor 0
+PASS share gammaray_lens: top trap fog 6%  {"gammaray":85,"fog":6,"shocktrap":4,"meteor":2,"spike":2}
+PASS wall  prism: wins 0/10, Anchor 0
+PASS share prism: top trap fog 10%  {"prism":78,"fog":10,"shocktrap":5,"meteor":4,"spike":2}
+PASS wall  prism_lens: wins 0/10, Anchor 0
+PASS share prism_lens: top trap fog 9%  {"prism":81,"fog":9,"shocktrap":4,"meteor":3,"spike":2}
+PASS wall  rocket: wins 0/10, Anchor 0
+PASS share rocket: top trap fog 6%  {"rocket":89,"fog":6,"meteor":2,"shocktrap":2,"spike":1}
+PASS wall  rocket_lens: wins 0/10, Anchor 0
+PASS share rocket_lens: top trap fog 4%  {"rocket":91,"fog":4,"meteor":2,"shocktrap":2,"spike":1}
+PASS wall  tesla: wins 0/10, Anchor 0
+PASS share tesla: top trap fog 7%  {"tesla":90,"fog":7,"shocktrap":3,"spike":0}
+PASS wall  tesla_lens: wins 0/10, Anchor 0
+PASS share tesla_lens: top trap fog 4%  {"tesla":94,"fog":4,"shocktrap":2,"spike":0,"meteor":0}
+FAIL plan A A_draft: wins 7/8, Anchor 12, top tower arclance 18%  {"arclance":18,"prism":15,"gammaray":15,"mortar":13,"fog":12,"chrono":11,"harpoon":10,"cryo":6,"meteor":1}
+GROUND-HOLD CHECK FAILS

@@ -90,6 +90,8 @@ NOT_INFLECTED = {"this"}
 ENDING_KEY = {"s": "s_es", "es": "s_es", "ed": "ed", "d": "ed", "ing": "ing", "er": "er_est", "est": "er_est",
               "ly": "ly", "ful": "ful_less", "less": "ful_less", "ness": "ness_ment", "ment": "ness_ment"}
 
+# Prefixes a word may carry once their key is taught (W7-L3 Gilded Crypt): prefix -> pattern key.
+PREFIX_KEY = {"un": "un", "re": "re", "pre": "pre", "dis": "dis_mis", "mis": "dis_mis"}
 
 
 def ending_morphs(w, y_to_i=False):
@@ -139,6 +141,14 @@ def check_word(w, taught, world, heart):
             if ENDING_KEY.get(sfx) in taught and (b in heart or not P.cmu_has(w)) and \
                     check_word(b, taught, world, heart) is None:
                 LAST_KEYS[w] = {ENDING_KEY[sfx]}
+                return None
+    # From W7-L3 (Dec 23, Gilded Crypt): a taught prefix on a word the dictionary does not list with it (reglow,
+    # unglowing) passes when the rest of the word passes. Words the dictionary lists are read by the analyzer below.
+    if world >= 7 and not P.cmu_has(w):
+        for pre, key in PREFIX_KEY.items():
+            if key in taught and w.startswith(pre) and len(w) - len(pre) >= 3 and \
+                    check_word(w[len(pre):], taught, world, heart) is None:
+                LAST_KEYS[w] = {key}
                 return None
     if not P.cmu_has(w):
         return "not in the pronouncing dictionary"
@@ -245,6 +255,21 @@ def ipa(w):
     return "".join(ARPA_IPA.get(re.sub(r"\d", "", ph), "?") for ph in p[0])
 
 
+_POOL_UPTO = {}
+
+
+def pool_upto(plan, level):
+    """Real words of the World 7 and 8 pools up to and including this level (empty before World 7)."""
+    if level not in _POOL_UPTO:
+        out = set()
+        ids = [lv["id"] for lv in LEVELS]
+        for lv in plan["levels"]:
+            if lv["world"] >= 7 and lv["id"] in ids and level in ids and ids.index(lv["id"]) <= ids.index(level):
+                out |= {e["w"].lower() for e in lv["realWords"]}
+        _POOL_UPTO[level] = out
+    return _POOL_UPTO[level]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("draft")
@@ -279,6 +304,10 @@ def main():
             for raw in ws:
                 w = raw.lower()
                 why = check_word(w, taught, world, heart)
+                # From W7-L3 (Dec 23): a word in this level's own pool, or an earlier World 7 or 8 pool, has passed the
+                # pool check (check_decodable.py --plan), so a card may use it even when it is rare (misinform).
+                if why and not why.startswith("classroom-safe") and w in pool_upto(plan, b["level"]):
+                    why = None
                 if why:
                     flags.append(f"line {n} [{b['label']}] '{raw}': {why}")
                 keys = LAST_KEYS.get(w, set())

@@ -1,0 +1,1 @@
+waves_draft chrono2_ray2_lens 0.42:15/20 a8.2 0.46:6/20 a1.4 0.5:0/20 a0.0

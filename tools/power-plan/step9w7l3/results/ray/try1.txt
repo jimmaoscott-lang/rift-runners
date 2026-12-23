@@ -1,0 +1,4 @@
+diag16 {"diff":"hard","h":"0.28","randomLost":169,"randomLeaks":{"jettrooper":4.1,"gundrone":1.8,"glyphwisp":1.6,"tombswarm":1.4,"crystalspider":0.7,"gildedbeetle":0.6,"vaultguardian":0.4,"runegolem":0.1},"win":52,"best":[100,92],"out":"win","waves":7,"anchor":[20,20],"leaked":{},"mostLeaked":{"type":"jettrooper","name":"Jet Trooper","count":4,"anchorDmg":8},"dmg":{"plasma":32,"arclance":14,"chrono":12,"missile":10,"acid":9,"ember":7,"fog":6,"flame":4,"sonic":2,"radar":2,"meteor":1},"towers":{"plasma":3,"acid":2,"frost":1,"chrono":1,"radar":1,"arclance":1,"ember":1,"flame":1,"sonic":2,"fog":2,"cryo":1,"rocket":1,"missile":1}}
+noray {"levelId":"w7-l3","diff":"hard","h":0.28,"seeds":2,"win":46,"rnd":7,"best":[100,100],"winBySeed":[46,45]}
+ray16 {"levelId":"w7-l3","diff":"hard","h":0.28,"seeds":2,"win":46,"rnd":8,"best":[100,96],"winBySeed":[52,41]}
+control {"levelId":"w7-l3","diff":"hard","h":0.28,"seeds":2,"win":45,"rnd":7,"best":[100,100],"winBySeed":[46,45]}

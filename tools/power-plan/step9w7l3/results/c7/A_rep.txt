@@ -1,0 +1,2 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.4,"acc":0.95,"wins":"5/8","anchorAvg":8.5,"wavesAvg":7,"leaksPerRun":{"glyphwisp":3.8,"gundrone":1.4,"tombswarm":1.1,"jettrooper":0.6,"crystalspider":0.4,"gildedbeetle":0.4,"runegolem":0.1},"dmg":{"arclance":19,"gammaray":15,"prism":15,"mortar":13,"fog":13,"chrono":12,"harpoon":8,"cryo":6,"meteor":1}}

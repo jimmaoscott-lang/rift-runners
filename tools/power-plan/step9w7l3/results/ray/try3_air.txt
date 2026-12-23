@@ -1,0 +1,4 @@
+{"diff":"normal","h":0.2,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":7,"leaksPerRun":{"glyphwisp":16.6,"tombswarm":3.4},"dmg":{"gammaray":99,"meteor":1}}
+count ray use 165 share 21.8 arc 6.3 with [24, 165] without [5, 35]
+air 12 {"levelId":"w7-l3","diff":"hard","h":0.28,"seeds":2,"win":50,"rnd":9,"best":[100,100],"winBySeed":[53,47]}
+air 34 {"levelId":"w7-l3","diff":"hard","h":0.28,"seeds":2,"win":50,"rnd":10,"best":[100,92],"winBySeed":[42,57]}

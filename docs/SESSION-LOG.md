@@ -4,6 +4,26 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 23, 2026 (sixth session): the Gilded Crypt brief, W7-L3 stage 1 (Opus)
+
+Studio e17936f, read only: lint and build pass. No browser test (no game code changed since Test 173). Wrote [docs/BRIEF-W7-L3.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md), [docs/W7-L3-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L3-ORDERS.md), the pool in `docs/word-plan.json`, the Level 3 part of [ART-LIST-W7.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md), [DESIGN section 35](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md). Lab tools: `tools/power-plan/step9w7l3/` (README).
+
+- **Reading:** four locks (un-; re-; pre-; dis- and mis-), 64 real words and 12 made-up words at 0.15 (the start notes said 0.30; World 7 has used 0.15 since Vault Gate), 33 middle school words, every word split at the prefix. 48 orders and 6 scout reports, 0 flags. `check_passages.py` now reads prefixes and allows a level's own pool words; four older order files give the same counts.
+- **Tower:** Gamma Ray (the radiation beam). Glow 5 seconds, one at a time, no armor stops it. Changed from the plan: it hits fliers too (ground only it was a weak buy). The robot must be taught to count the glow or it never buys the ray.
+- **Map sketch:** three doors, two joins, score 0.93. Waves 40% lighter than the locked plan (which was unwinnable on three roads), a quarter fliers.
+- **Draft health on the sketch:** Easy 0.14 at half counts, Normal 0.28, Hard 0.32, Expert 0.38 with 10% more creatures. Rule 3 passes (worst: Chrono 9 under).
+- **A mistake caught:** `tools/word_plan/build.py` rebuilds the word plan from the Dec 6 sources and wipes the pools the level briefs wrote. It was run once, the two files were restored with git, and the pool was written again and rechecked. Never run it; the step9w7l3 README says so.
+- Not done: no commit touched the Studio; tap choices, clip count, the alarms list, a search for the best compact plan.
+
+**Start here for W7-L3 stage 1b (Opus), once the painted map is in the Studio repo.**
+- Record Mr. Scott's four answers (brief section 13) in the brief, DESIGN section 35 and the decisions list in `AI-STUDIO.md`. If he renames the tower or changes the spider, the orders page, the art list and the cards change with it.
+- Trace the map as on Rune Hall (`tools/placement/w7l2/` is the model), three roads this time.
+- **The open item:** two Chronos (Decay Field) with two Arc Lances or two Gamma Rays, a Lens and all six road traps, bunched by the last road, win Expert 0.38 10 of 10 and 9 of 10 on the sketch. Fix order: a middle amount of Hornet Drones in Waves 4 to 6, then a slower Decay Field on this level only, then Expert health. Search the plan with `search.mts` and use 40 rolls to compare.
+- Find a plan A that wins 8 of 8 (the draft wins 7).
+- **Normal:** the robot's plans win 66% at 0.28 but most fixed Test Plans lose and random plans win 1 of 40. Decide between 0.28 and 0.24, or thin the wisps.
+- For stage 2: the game has never drawn three rifts or a group on road 2; the glow needs prewritten sim and robot code (`patch_rad.py` is the tested model); tap choices for 76 words; count the clips; `sprite_holes.py` on the three sprites; the Anchor badge at 1366 x 650.
+- Waits for Jan 1: the robot voice test of the prefix mic rules.
+
 ## Dec 23, 2026 (fifth session, fifth part): Rune Hall closed (Opus)
 
 Studio e17936f, read only. [Test 173](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-393 and S-394 pass. Mr. Scott said to close the level. Still his, not holding it: the seven new cards, and 10 words on the mic after Jan 1. Golden set saved on a scratch copy (bot.ts returning allEvaluated).

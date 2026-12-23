@@ -29598,7 +29598,7 @@
    "id": "w7-l3",
    "world": 7,
    "name": "Gilded Crypt",
-   "map": "Stand-in: Stonewatch Pass (w3-l2)",
+   "map": "Gilded Crypt (own map, brief Dec 23)",
    "locks": [
     "un",
     "re",
@@ -29606,12 +29606,12 @@
     "dis_mis"
    ],
    "teaches": [],
-   "runeShare": 0.3,
-   "note": "Prefixes un-, re-, pre-, dis-, mis-.",
+   "runeShare": 0.15,
+   "note": "Prefixes un-, re-, pre-, dis- and mis-. Every word is split at the prefix. The prefix is always the first tile; a one-beat base is one tile and a longer base is split into its beats. Made-up word share 0.15; runes are a prefix plus a made-up base and tap only (noSpeak). About half of the real words are middle school words.",
    "need": {
     "reads": 49,
-    "real": 49,
-    "runes": 21
+    "real": 59,
+    "runes": 11
    },
    "realWords": [
     {
@@ -29635,26 +29635,6 @@
      "targetTileIdx": 0
     },
     {
-     "w": "unknown",
-     "kind": "real",
-     "syl": "un-known",
-     "morph": "un+known",
-     "pattern": "un",
-     "keys": [
-      "kn_wr",
-      "multi",
-      "ow",
-      "u",
-      "un",
-      "vcccv"
-     ],
-     "tiles": [
-      "un",
-      "known"
-     ],
-     "targetTileIdx": 0
-    },
-    {
      "w": "unfair",
      "kind": "real",
      "syl": "un-fair",
@@ -29670,6 +29650,103 @@
      "tiles": [
       "un",
       "fair"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "unsafe",
+     "kind": "real",
+     "syl": "un-safe",
+     "morph": "un+safe",
+     "pattern": "un",
+     "keys": [
+      "a_e",
+      "multi",
+      "u",
+      "un",
+      "vccv"
+     ],
+     "tiles": [
+      "un",
+      "safe"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "unclear",
+     "kind": "real",
+     "syl": "un-clear",
+     "morph": "un+clear",
+     "pattern": "un",
+     "keys": [
+      "cl",
+      "ear",
+      "multi",
+      "u",
+      "un",
+      "vcccv"
+     ],
+     "tiles": [
+      "un",
+      "clear"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "unseen",
+     "kind": "real",
+     "syl": "un-seen",
+     "morph": "un+seen",
+     "pattern": "un",
+     "keys": [
+      "ee",
+      "multi",
+      "u",
+      "un",
+      "vccv"
+     ],
+     "tiles": [
+      "un",
+      "seen"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "unpack",
+     "kind": "real",
+     "syl": "un-pack",
+     "morph": "un+pack",
+     "pattern": "un",
+     "keys": [
+      "a",
+      "ck",
+      "multi",
+      "u",
+      "un",
+      "vccv"
+     ],
+     "tiles": [
+      "un",
+      "pack"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "unfold",
+     "kind": "real",
+     "syl": "un-fold",
+     "morph": "un+fold",
+     "pattern": "un",
+     "keys": [
+      "long_closed",
+      "multi",
+      "u",
+      "un",
+      "vccv"
+     ],
+     "tiles": [
+      "un",
+      "fold"
      ],
      "targetTileIdx": 0
     },
@@ -29696,25 +29773,6 @@
      "targetTileIdx": 0
     },
     {
-     "w": "unsafe",
-     "kind": "real",
-     "syl": "un-safe",
-     "morph": "un+safe",
-     "pattern": "un",
-     "keys": [
-      "a_e",
-      "multi",
-      "u",
-      "un",
-      "vccv"
-     ],
-     "tiles": [
-      "un",
-      "safe"
-     ],
-     "targetTileIdx": 0
-    },
-    {
      "w": "uncommon",
      "kind": "real",
      "syl": "un-com-mon",
@@ -29736,314 +29794,193 @@
      "targetTileIdx": 0
     },
     {
-     "w": "unclear",
+     "w": "unexpected",
      "kind": "real",
-     "syl": "un-clear",
-     "morph": "un+clear",
+     "syl": "un-ex-pect-ed",
+     "morph": "un+expect+ed",
      "pattern": "un",
      "keys": [
-      "cl",
-      "ear",
-      "multi",
-      "u",
-      "un",
-      "vcccv"
-     ],
-     "tiles": [
-      "un",
-      "clear"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "unlike",
-     "kind": "real",
-     "syl": "un-like",
-     "morph": "un+like",
-     "pattern": "un",
-     "keys": [
-      "i_e",
-      "multi",
-      "u",
-      "un",
-      "vccv"
-     ],
-     "tiles": [
-      "un",
-      "like"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "unpaid",
-     "kind": "real",
-     "syl": "un-paid",
-     "morph": "un+paid",
-     "pattern": "un",
-     "keys": [
-      "ai",
-      "multi",
-      "u",
-      "un",
-      "vccv"
-     ],
-     "tiles": [
-      "un",
-      "paid"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "unseen",
-     "kind": "real",
-     "syl": "un-seen",
-     "morph": "un+seen",
-     "pattern": "un",
-     "keys": [
-      "ee",
-      "multi",
-      "u",
-      "un",
-      "vccv"
-     ],
-     "tiles": [
-      "un",
-      "seen"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "unreal",
-     "kind": "real",
-     "syl": "un-real",
-     "morph": "un+real",
-     "pattern": "un",
-     "keys": [
-      "ea",
-      "multi",
-      "u",
-      "un",
-      "vccv"
-     ],
-     "tiles": [
-      "un",
-      "real"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "unlucky",
-     "kind": "real",
-     "syl": "un-luck-y",
-     "morph": "un+lucky",
-     "pattern": "un",
-     "keys": [
-      "ck",
+      "e",
+      "ed",
       "multi",
       "multi3",
       "u",
       "un",
       "vccv",
-      "vcv_flex",
-      "y_e"
+      "vcv_flex"
      ],
      "tiles": [
       "un",
-      "luck",
-      "y"
+      "ex",
+      "pect",
+      "ed"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "vowelSound": "ed_id"
     },
     {
-     "w": "untold",
+     "w": "unfinished",
      "kind": "real",
-     "syl": "un-told",
-     "morph": "un+told",
+     "syl": "un-fin-ished",
+     "morph": "un+finish+ed",
      "pattern": "un",
      "keys": [
-      "long_closed",
+      "ed",
+      "i",
       "multi",
+      "multi3",
+      "sh",
       "u",
       "un",
-      "vccv"
+      "vccv",
+      "vcv_flex"
      ],
      "tiles": [
       "un",
-      "told"
+      "fin",
+      "ish",
+      "ed"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "vowelSound": "ed_t"
     },
     {
-     "w": "unfold",
+     "w": "unprotected",
      "kind": "real",
-     "syl": "un-fold",
-     "morph": "un+fold",
+     "syl": "un-pro-tect-ed",
+     "morph": "un+protect+ed",
      "pattern": "un",
      "keys": [
-      "long_closed",
+      "blend2",
+      "e",
+      "ed",
       "multi",
+      "multi3",
+      "open",
       "u",
       "un",
-      "vccv"
+      "vcccv",
+      "vcv_flex"
      ],
      "tiles": [
       "un",
-      "fold"
+      "pro",
+      "tect",
+      "ed"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "vowelSound": "ed_id"
     },
     {
-     "w": "unable",
+     "w": "unlimited",
      "kind": "real",
-     "syl": "u-na-ble",
-     "morph": "un+able",
+     "syl": "un-lim-it-ed",
+     "morph": "un+limit+ed",
+     "pattern": "un",
+     "keys": [
+      "e",
+      "ed",
+      "i",
+      "multi",
+      "multi3",
+      "u",
+      "un",
+      "vccv",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "un",
+      "lim",
+      "it",
+      "ed"
+     ],
+     "targetTileIdx": 0,
+     "vowelSound": "ed_id"
+    },
+    {
+     "w": "unstable",
+     "kind": "real",
+     "syl": "un-sta-ble",
+     "morph": "un+stable",
      "pattern": "un",
      "keys": [
       "cle",
       "multi",
       "multi3",
       "open",
-      "un"
-     ],
-     "tiles": [
-      "u",
-      "na",
-      "ble"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "unpack",
-     "kind": "real",
-     "syl": "un-pack",
-     "morph": "un+pack",
-     "pattern": "un",
-     "keys": [
-      "a",
-      "ck",
-      "multi",
-      "u",
-      "un",
-      "vccv"
-     ],
-     "tiles": [
-      "un",
-      "pack"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "unload",
-     "kind": "real",
-     "syl": "un-load",
-     "morph": "un+load",
-     "pattern": "un",
-     "keys": [
-      "multi",
-      "oa",
-      "u",
-      "un",
-      "vccv"
-     ],
-     "tiles": [
-      "un",
-      "load"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "unwrap",
-     "kind": "real",
-     "syl": "un-wrap",
-     "morph": "un+wrap",
-     "pattern": "un",
-     "keys": [
-      "a",
-      "kn_wr",
-      "multi",
+      "st",
       "u",
       "un",
       "vcccv"
      ],
      "tiles": [
       "un",
-      "wrap"
+      "sta",
+      "ble"
      ],
      "targetTileIdx": 0
     },
     {
-     "w": "return",
+     "w": "unbroken",
      "kind": "real",
-     "syl": "re-turn",
-     "morph": "re+turn",
-     "pattern": "re",
+     "syl": "un-bro-ken",
+     "morph": "un+broken",
+     "pattern": "un",
      "keys": [
-      "multi",
-      "open",
-      "re",
-      "ur"
-     ],
-     "tiles": [
-      "re",
-      "turn"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "replace",
-     "kind": "real",
-     "syl": "re-place",
-     "morph": "re+place",
-     "pattern": "re",
-     "keys": [
-      "a_e",
       "blend2",
+      "e",
       "multi",
+      "multi3",
       "open",
-      "re",
-      "soft_c"
+      "u",
+      "un",
+      "vcccv"
      ],
      "tiles": [
-      "re",
-      "place"
+      "un",
+      "bro",
+      "ken"
      ],
      "targetTileIdx": 0
     },
     {
-     "w": "repeat",
+     "w": "uneven",
      "kind": "real",
-     "syl": "re-peat",
-     "morph": "re+peat",
-     "cognate": true,
-     "pattern": "re",
+     "syl": "un-e-ven",
+     "morph": "un+even",
+     "pattern": "un",
      "keys": [
-      "ea",
+      "e",
       "multi",
+      "multi3",
       "open",
-      "re"
+      "u",
+      "un",
+      "vcv_flex"
      ],
      "tiles": [
-      "re",
-      "peat"
+      "un",
+      "e",
+      "ven"
      ],
      "targetTileIdx": 0
     },
     {
      "w": "restart",
      "kind": "real",
-     "syl": "res-tart",
+     "syl": "re-start",
      "morph": "re+start",
      "pattern": "re",
      "keys": [
       "ar",
-      "e",
       "multi",
+      "open",
       "re",
-      "vccv"
+      "st"
      ],
      "tiles": [
-      "res",
-      "tart"
+      "re",
+      "start"
      ],
      "targetTileIdx": 0
     },
@@ -30067,20 +30004,40 @@
      "targetTileIdx": 0
     },
     {
-     "w": "reset",
+     "w": "rewrite",
      "kind": "real",
-     "syl": "re-set",
-     "morph": "re+set",
+     "syl": "re-write",
+     "morph": "re+write",
      "pattern": "re",
      "keys": [
-      "e",
+      "i_e",
+      "kn_wr",
       "multi",
       "open",
       "re"
      ],
      "tiles": [
       "re",
-      "set"
+      "write"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "replay",
+     "kind": "real",
+     "syl": "re-play",
+     "morph": "re+play",
+     "pattern": "re",
+     "keys": [
+      "ay",
+      "blend2",
+      "multi",
+      "open",
+      "re"
+     ],
+     "tiles": [
+      "re",
+      "play"
      ],
      "targetTileIdx": 0
     },
@@ -30089,7 +30046,6 @@
      "kind": "real",
      "syl": "re-use",
      "morph": "re+use",
-     "cognate": true,
      "pattern": "re",
      "keys": [
       "multi",
@@ -30101,43 +30057,6 @@
      "tiles": [
       "re",
       "use"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "remake",
-     "kind": "real",
-     "syl": "re-make",
-     "morph": "re+make",
-     "pattern": "re",
-     "keys": [
-      "a_e",
-      "multi",
-      "open",
-      "re"
-     ],
-     "tiles": [
-      "re",
-      "make"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "rewrite",
-     "kind": "real",
-     "syl": "rew-rite",
-     "morph": "re+write",
-     "pattern": "re",
-     "keys": [
-      "ew",
-      "i_e",
-      "multi",
-      "re",
-      "vccv"
-     ],
-     "tiles": [
-      "rew",
-      "rite"
      ],
      "targetTileIdx": 0
     },
@@ -30160,57 +30079,58 @@
      "targetTileIdx": 0
     },
     {
-     "w": "regain",
+     "w": "return",
      "kind": "real",
-     "syl": "re-gain",
-     "morph": "re+gain",
+     "syl": "re-turn",
+     "morph": "re+turn",
      "pattern": "re",
      "keys": [
-      "ai",
       "multi",
+      "open",
+      "re",
+      "ur"
+     ],
+     "tiles": [
+      "re",
+      "turn"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "rejoin",
+     "kind": "real",
+     "syl": "re-join",
+     "morph": "re+join",
+     "pattern": "re",
+     "keys": [
+      "multi",
+      "oi",
       "open",
       "re"
      ],
      "tiles": [
       "re",
-      "gain"
+      "join"
      ],
      "targetTileIdx": 0
     },
     {
-     "w": "renew",
+     "w": "replace",
      "kind": "real",
-     "syl": "re-new",
-     "morph": "re+new",
+     "syl": "re-place",
+     "morph": "re+place",
      "pattern": "re",
      "keys": [
-      "ew",
+      "a_e",
+      "blend2",
       "multi",
       "open",
-      "re"
+      "re",
+      "soft_c"
      ],
      "tiles": [
       "re",
-      "new"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "retreat",
-     "kind": "real",
-     "syl": "ret-reat",
-     "morph": "re+treat",
-     "pattern": "re",
-     "keys": [
-      "e",
-      "ea",
-      "multi",
-      "re",
-      "vccv"
-     ],
-     "tiles": [
-      "ret",
-      "reat"
+      "place"
      ],
      "targetTileIdx": 0
     },
@@ -30236,61 +30156,140 @@
      "targetTileIdx": 0
     },
     {
-     "w": "replay",
+     "w": "reconnect",
      "kind": "real",
-     "syl": "rep-lay",
-     "morph": "re+play",
-     "pattern": "re",
-     "keys": [
-      "ay",
-      "e",
-      "multi",
-      "re",
-      "vccv"
-     ],
-     "tiles": [
-      "rep",
-      "lay"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "recount",
-     "kind": "real",
-     "syl": "re-count",
-     "morph": "re+count",
+     "syl": "re-con-nect",
+     "morph": "re+connect",
      "pattern": "re",
      "keys": [
       "blendF",
+      "e",
       "multi",
+      "multi3",
+      "o",
       "open",
-      "ou",
-      "re"
+      "re",
+      "vccv"
      ],
      "tiles": [
       "re",
-      "count"
+      "con",
+      "nect"
      ],
      "targetTileIdx": 0
     },
     {
-     "w": "prefix",
+     "w": "reconsider",
      "kind": "real",
-     "syl": "pre-fix",
-     "morph": "pre+fix",
-     "cognate": true,
-     "pattern": "pre",
+     "syl": "re-con-sid-er",
+     "morph": "re+consider",
+     "pattern": "re",
      "keys": [
-      "blend2",
+      "er",
       "i",
       "multi",
+      "multi3",
+      "o",
       "open",
-      "pre",
+      "re",
+      "vccv",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "re",
+      "con",
+      "sid",
+      "er"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "reconstruct",
+     "kind": "real",
+     "syl": "re-con-struct",
+     "morph": "re+construct",
+     "pattern": "re",
+     "keys": [
+      "blend3",
+      "blendF",
+      "multi",
+      "multi3",
+      "o",
+      "open",
+      "re",
+      "u",
+      "vcccv"
+     ],
+     "tiles": [
+      "re",
+      "con",
+      "struct"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "reinvent",
+     "kind": "real",
+     "syl": "re-in-vent",
+     "morph": "re+invent",
+     "pattern": "re",
+     "keys": [
+      "blendF",
+      "e",
+      "i",
+      "multi",
+      "multi3",
+      "open",
+      "re",
+      "v_v",
       "vccv"
      ],
      "tiles": [
-      "pre",
-      "fix"
+      "re",
+      "in",
+      "vent"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "reappear",
+     "kind": "real",
+     "syl": "re-ap-pear",
+     "morph": "re+appear",
+     "pattern": "re",
+     "keys": [
+      "a",
+      "ear",
+      "multi",
+      "multi3",
+      "open",
+      "re",
+      "v_v",
+      "vccv"
+     ],
+     "tiles": [
+      "re",
+      "ap",
+      "pear"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "restore",
+     "kind": "real",
+     "syl": "re-store",
+     "morph": "re+store",
+     "pattern": "re",
+     "keys": [
+      "multi",
+      "open",
+      "ore",
+      "re",
+      "st"
+     ],
+     "tiles": [
+      "re",
+      "store"
      ],
      "targetTileIdx": 0
     },
@@ -30355,6 +30354,107 @@
      "targetTileIdx": 0
     },
     {
+     "w": "precook",
+     "kind": "real",
+     "syl": "pre-cook",
+     "morph": "pre+cook",
+     "pattern": "pre",
+     "keys": [
+      "blend2",
+      "multi",
+      "oo",
+      "open",
+      "pre",
+      "vccv"
+     ],
+     "tiles": [
+      "pre",
+      "cook"
+     ],
+     "targetTileIdx": 0,
+     "vowelSound": "oo_book"
+    },
+    {
+     "w": "predate",
+     "kind": "real",
+     "syl": "pre-date",
+     "morph": "pre+date",
+     "pattern": "pre",
+     "keys": [
+      "a_e",
+      "blend2",
+      "multi",
+      "open",
+      "pre",
+      "vccv"
+     ],
+     "tiles": [
+      "pre",
+      "date"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "prepay",
+     "kind": "real",
+     "syl": "pre-pay",
+     "morph": "pre+pay",
+     "pattern": "pre",
+     "keys": [
+      "ay",
+      "blend2",
+      "multi",
+      "open",
+      "pre",
+      "vccv"
+     ],
+     "tiles": [
+      "pre",
+      "pay"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "predawn",
+     "kind": "real",
+     "syl": "pre-dawn",
+     "morph": "pre+dawn",
+     "pattern": "pre",
+     "keys": [
+      "aw",
+      "blend2",
+      "multi",
+      "open",
+      "pre",
+      "vccv"
+     ],
+     "tiles": [
+      "pre",
+      "dawn"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "presale",
+     "kind": "real",
+     "syl": "pre-sale",
+     "morph": "pre+sale",
+     "pattern": "pre",
+     "keys": [
+      "a_e",
+      "blend2",
+      "multi",
+      "open",
+      "pre",
+      "vccv"
+     ],
+     "tiles": [
+      "pre",
+      "sale"
+     ],
+     "targetTileIdx": 0
+    },
+    {
      "w": "prewar",
      "kind": "real",
      "syl": "pre-war",
@@ -30398,11 +30498,30 @@
      "targetTileIdx": 0
     },
     {
+     "w": "prefix",
+     "kind": "real",
+     "syl": "pre-fix",
+     "morph": "pre+fix",
+     "pattern": "pre",
+     "keys": [
+      "blend2",
+      "i",
+      "multi",
+      "open",
+      "pre",
+      "vccv"
+     ],
+     "tiles": [
+      "pre",
+      "fix"
+     ],
+     "targetTileIdx": 0
+    },
+    {
      "w": "prevent",
      "kind": "real",
      "syl": "pre-vent",
      "morph": "pre+vent",
-     "cognate": true,
      "pattern": "pre",
      "keys": [
       "blend2",
@@ -30420,77 +30539,10 @@
      "targetTileIdx": 0
     },
     {
-     "w": "present",
-     "kind": "real",
-     "syl": "pre-sent",
-     "morph": "pre+sent",
-     "cognate": true,
-     "pattern": "pre",
-     "keys": [
-      "blend2",
-      "blendF",
-      "e",
-      "multi",
-      "open",
-      "pre",
-      "vccv"
-     ],
-     "tiles": [
-      "pre",
-      "sent"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "preserve",
-     "kind": "real",
-     "syl": "pre-serve",
-     "morph": "pre+serve",
-     "cognate": true,
-     "pattern": "pre",
-     "keys": [
-      "blend2",
-      "emark",
-      "er",
-      "multi",
-      "open",
-      "pre",
-      "vccv"
-     ],
-     "tiles": [
-      "pre",
-      "serve"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "pretend",
-     "kind": "real",
-     "syl": "pre-tend",
-     "morph": "pre+tend",
-     "cognate": true,
-     "pattern": "pre",
-     "keys": [
-      "blend2",
-      "e",
-      "multi",
-      "nd",
-      "open",
-      "pre",
-      "vccv"
-     ],
-     "tiles": [
-      "pre",
-      "tend"
-     ],
-     "targetTileIdx": 0
-    },
-    {
      "w": "prepare",
      "kind": "real",
      "syl": "pre-pare",
      "morph": "pre+pare",
-     "cognate": true,
      "pattern": "pre",
      "keys": [
       "are",
@@ -30503,6 +30555,77 @@
      "tiles": [
       "pre",
       "pare"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "prejudge",
+     "kind": "real",
+     "syl": "pre-judge",
+     "morph": "pre+judge",
+     "pattern": "pre",
+     "keys": [
+      "blend2",
+      "multi",
+      "open",
+      "pre",
+      "soft_g",
+      "u",
+      "vccv"
+     ],
+     "tiles": [
+      "pre",
+      "judge"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "prehistoric",
+     "kind": "real",
+     "syl": "pre-his-tor-ic",
+     "morph": "pre+historic",
+     "pattern": "pre",
+     "keys": [
+      "blend2",
+      "i",
+      "multi",
+      "multi3",
+      "open",
+      "or",
+      "pre",
+      "vccv",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "pre",
+      "his",
+      "tor",
+      "ic"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "prepayment",
+     "kind": "real",
+     "syl": "pre-pay-ment",
+     "morph": "pre+pay+ment",
+     "pattern": "pre",
+     "keys": [
+      "ay",
+      "blend2",
+      "blendF",
+      "e",
+      "multi",
+      "multi3",
+      "ness_ment",
+      "open",
+      "pre",
+      "vccv"
+     ],
+     "tiles": [
+      "pre",
+      "pay",
+      "ment"
      ],
      "targetTileIdx": 0
     },
@@ -30528,176 +30651,139 @@
     {
      "w": "disagree",
      "kind": "real",
-     "syl": "di-sag-ree",
+     "syl": "dis-a-gree",
      "morph": "dis+agree",
      "pattern": "dis_mis",
      "keys": [
-      "a",
       "dis_mis",
       "ee",
+      "gr",
+      "i",
       "multi",
       "multi3",
       "open",
-      "vccv"
-     ],
-     "tiles": [
-      "di",
-      "sag",
-      "ree"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "disarm",
-     "kind": "real",
-     "syl": "di-sarm",
-     "morph": "dis+arm",
-     "pattern": "dis_mis",
-     "keys": [
-      "ar",
-      "dis_mis",
-      "multi",
-      "open"
-     ],
-     "tiles": [
-      "di",
-      "sarm"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "discount",
-     "kind": "real",
-     "syl": "dis-count",
-     "morph": "dis+count",
-     "pattern": "dis_mis",
-     "keys": [
-      "blendF",
-      "dis_mis",
-      "i",
-      "multi",
-      "ou",
-      "vccv"
+      "vcv_flex"
      ],
      "tiles": [
       "dis",
-      "count"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "disorder",
-     "kind": "real",
-     "syl": "di-sor-der",
-     "morph": "dis+order",
-     "cognate": true,
-     "pattern": "dis_mis",
-     "keys": [
-      "dis_mis",
-      "er",
-      "multi",
-      "multi3",
-      "open",
-      "or",
-      "vccv"
-     ],
-     "tiles": [
-      "di",
-      "sor",
-      "der"
+      "a",
+      "gree"
      ],
      "targetTileIdx": 0
     },
     {
      "w": "distrust",
      "kind": "real",
-     "syl": "di-strust",
+     "syl": "dis-trust",
      "morph": "dis+trust",
      "pattern": "dis_mis",
      "keys": [
-      "blend3",
+      "blend2",
       "dis_mis",
-      "multi",
-      "open",
-      "st",
-      "u"
-     ],
-     "tiles": [
-      "di",
-      "strust"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "displace",
-     "kind": "real",
-     "syl": "di-splace",
-     "morph": "dis+place",
-     "pattern": "dis_mis",
-     "keys": [
-      "a_e",
-      "blend3",
-      "dis_mis",
-      "multi",
-      "open",
-      "soft_c"
-     ],
-     "tiles": [
-      "di",
-      "splace"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "disgrace",
-     "kind": "real",
-     "syl": "dis-grace",
-     "morph": "dis+grace",
-     "cognate": true,
-     "pattern": "dis_mis",
-     "keys": [
-      "a_e",
-      "dis_mis",
-      "gr",
       "i",
       "multi",
-      "soft_c",
+      "st",
+      "u",
       "vcccv"
      ],
      "tiles": [
       "dis",
-      "grace"
+      "trust"
      ],
      "targetTileIdx": 0
     },
     {
-     "w": "disloyal",
+     "w": "disarm",
      "kind": "real",
-     "syl": "dis-loy-al",
-     "morph": "dis+loyal",
-     "cognate": true,
+     "syl": "dis-arm",
+     "morph": "dis+arm",
      "pattern": "dis_mis",
      "keys": [
-      "a",
+      "ar",
       "dis_mis",
       "i",
       "multi",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "dis",
+      "arm"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "disorder",
+     "kind": "real",
+     "syl": "dis-or-der",
+     "morph": "dis+order",
+     "pattern": "dis_mis",
+     "keys": [
+      "dis_mis",
+      "er",
+      "i",
+      "multi",
       "multi3",
-      "oy",
-      "v_v",
+      "or",
+      "vccv",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "dis",
+      "or",
+      "der"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "disconnect",
+     "kind": "real",
+     "syl": "dis-con-nect",
+     "morph": "dis+connect",
+     "pattern": "dis_mis",
+     "keys": [
+      "blendF",
+      "dis_mis",
+      "e",
+      "i",
+      "multi",
+      "multi3",
+      "o",
       "vccv"
      ],
      "tiles": [
       "dis",
-      "loy",
-      "al"
+      "con",
+      "nect"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "disappear",
+     "kind": "real",
+     "syl": "dis-ap-pear",
+     "morph": "dis+appear",
+     "pattern": "dis_mis",
+     "keys": [
+      "a",
+      "dis_mis",
+      "ear",
+      "i",
+      "multi",
+      "multi3",
+      "vccv",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "dis",
+      "ap",
+      "pear"
      ],
      "targetTileIdx": 0
     },
     {
      "w": "disrespect",
      "kind": "real",
-     "syl": "dis-res-pect",
+     "syl": "dis-re-spect",
      "morph": "dis+respect",
      "pattern": "dis_mis",
      "keys": [
@@ -30707,12 +30793,14 @@
       "i",
       "multi",
       "multi3",
+      "open",
+      "sp",
       "vccv"
      ],
      "tiles": [
       "dis",
-      "res",
-      "pect"
+      "re",
+      "spect"
      ],
      "targetTileIdx": 0
     },
@@ -30736,6 +30824,48 @@
      "targetTileIdx": 0
     },
     {
+     "w": "misplace",
+     "kind": "real",
+     "syl": "mis-place",
+     "morph": "mis+place",
+     "pattern": "dis_mis",
+     "keys": [
+      "a_e",
+      "blend2",
+      "dis_mis",
+      "i",
+      "multi",
+      "soft_c",
+      "vcccv"
+     ],
+     "tiles": [
+      "mis",
+      "place"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "misspell",
+     "kind": "real",
+     "syl": "mis-spell",
+     "morph": "mis+spell",
+     "pattern": "dis_mis",
+     "keys": [
+      "dis_mis",
+      "e",
+      "floss",
+      "i",
+      "multi",
+      "sp",
+      "vcccv"
+     ],
+     "tiles": [
+      "mis",
+      "spell"
+     ],
+     "targetTileIdx": 0
+    },
+    {
      "w": "mislead",
      "kind": "real",
      "syl": "mis-lead",
@@ -30755,151 +30885,147 @@
      "targetTileIdx": 0
     },
     {
-     "w": "misuse",
+     "w": "misjudge",
      "kind": "real",
-     "syl": "mi-suse",
-     "morph": "mis+use",
+     "syl": "mis-judge",
+     "morph": "mis+judge",
      "pattern": "dis_mis",
      "keys": [
       "dis_mis",
+      "i",
       "multi",
-      "open",
-      "u_e"
+      "soft_g",
+      "u",
+      "vccv"
      ],
      "tiles": [
-      "mi",
-      "suse"
+      "mis",
+      "judge"
      ],
      "targetTileIdx": 0
     },
     {
-     "w": "mismatch",
+     "w": "mistreat",
      "kind": "real",
-     "syl": "mis-match",
-     "morph": "mis+match",
+     "syl": "mis-treat",
+     "morph": "mis+treat",
+     "pattern": "dis_mis",
+     "keys": [
+      "blend2",
+      "dis_mis",
+      "ea",
+      "i",
+      "multi",
+      "vcccv"
+     ],
+     "tiles": [
+      "mis",
+      "treat"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "misinform",
+     "kind": "real",
+     "syl": "mis-in-form",
+     "morph": "mis+inform",
+     "pattern": "dis_mis",
+     "keys": [
+      "dis_mis",
+      "i",
+      "multi",
+      "multi3",
+      "or",
+      "vccv",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "mis",
+      "in",
+      "form"
+     ],
+     "targetTileIdx": 0
+    },
+    {
+     "w": "misunderstand",
+     "kind": "real",
+     "syl": "mis-un-der-stand",
+     "morph": "mis+understand",
      "pattern": "dis_mis",
      "keys": [
       "a",
       "dis_mis",
+      "er",
       "i",
       "multi",
-      "tch",
-      "vccv"
+      "multi3",
+      "nd",
+      "st",
+      "u",
+      "vcccv",
+      "vccv",
+      "vcv_flex"
      ],
      "tiles": [
       "mis",
-      "match"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "misfit",
-     "kind": "real",
-     "syl": "mis-fit",
-     "morph": "mis+fit",
-     "pattern": "dis_mis",
-     "keys": [
-      "dis_mis",
-      "i",
-      "multi",
-      "vccv"
-     ],
-     "tiles": [
-      "mis",
-      "fit"
+      "un",
+      "der",
+      "stand"
      ],
      "targetTileIdx": 0
     }
    ],
    "runes": [
     {
-     "w": "unkom",
+     "w": "unzump",
      "kind": "rune",
-     "syl": "un-kom",
-     "morph": "un+kom",
+     "syl": "un-zump",
+     "morph": "un+zump",
+     "pattern": "un",
+     "keys": [
+      "mp",
+      "multi",
+      "u",
+      "un",
+      "vccv"
+     ],
+     "tiles": [
+      "un",
+      "zump"
+     ],
+     "targetTileIdx": 0,
+     "noSpeak": true
+    },
+    {
+     "w": "unshog",
+     "kind": "rune",
+     "syl": "un-shog",
+     "morph": "un+shog",
      "pattern": "un",
      "keys": [
       "multi",
       "o",
+      "sh",
       "u",
       "un",
       "vccv"
      ],
      "tiles": [
       "un",
-      "kom"
+      "shog"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "noSpeak": true
     },
     {
-     "w": "rethud",
+     "w": "unblap",
      "kind": "rune",
-     "syl": "re-thud",
-     "morph": "re+thud",
-     "pattern": "re",
-     "keys": [
-      "multi",
-      "open",
-      "re",
-      "th",
-      "u"
-     ],
-     "tiles": [
-      "re",
-      "thud"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "prenund",
-     "kind": "rune",
-     "syl": "pre-nund",
-     "morph": "pre+nund",
-     "pattern": "pre",
-     "keys": [
-      "blend2",
-      "multi",
-      "nd",
-      "open",
-      "pre",
-      "u",
-      "vccv"
-     ],
-     "tiles": [
-      "pre",
-      "nund"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "discrut",
-     "kind": "rune",
-     "syl": "dis-crut",
-     "morph": "dis+crut",
-     "pattern": "dis_mis",
-     "keys": [
-      "blend2",
-      "dis_mis",
-      "i",
-      "multi",
-      "u",
-      "vcccv"
-     ],
-     "tiles": [
-      "dis",
-      "crut"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "unplat",
-     "kind": "rune",
-     "syl": "un-plat",
-     "morph": "un+plat",
+     "syl": "un-blap",
+     "morph": "un+blap",
      "pattern": "un",
      "keys": [
       "a",
-      "blend2",
+      "bl",
       "multi",
       "u",
       "un",
@@ -30907,375 +31033,202 @@
      ],
      "tiles": [
       "un",
-      "plat"
+      "blap"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "noSpeak": true
     },
     {
-     "w": "reland",
+     "w": "reflimp",
      "kind": "rune",
-     "syl": "re-land",
-     "morph": "re+land",
+     "syl": "re-flimp",
+     "morph": "re+flimp",
      "pattern": "re",
-     "keys": [
-      "a",
-      "multi",
-      "nd",
-      "open",
-      "re"
-     ],
-     "tiles": [
-      "re",
-      "land"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "predrid",
-     "kind": "rune",
-     "syl": "pre-drid",
-     "morph": "pre+drid",
-     "pattern": "pre",
      "keys": [
       "blend2",
       "i",
-      "multi",
-      "open",
-      "pre",
-      "vcccv"
-     ],
-     "tiles": [
-      "pre",
-      "drid"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "disseb",
-     "kind": "rune",
-     "syl": "dis-seb",
-     "morph": "dis+seb",
-     "pattern": "dis_mis",
-     "keys": [
-      "dis_mis",
-      "e",
-      "i",
-      "multi",
-      "vccv"
-     ],
-     "tiles": [
-      "dis",
-      "seb"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "unsnug",
-     "kind": "rune",
-     "syl": "un-snug",
-     "morph": "un+snug",
-     "pattern": "un",
-     "keys": [
-      "blend2",
-      "multi",
-      "u",
-      "un",
-      "vcccv"
-     ],
-     "tiles": [
-      "un",
-      "snug"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "refreg",
-     "kind": "rune",
-     "syl": "re-freg",
-     "morph": "re+freg",
-     "pattern": "re",
-     "keys": [
-      "e",
-      "fr",
+      "mp",
       "multi",
       "open",
       "re"
      ],
      "tiles": [
       "re",
-      "freg"
+      "flimp"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "noSpeak": true
     },
     {
-     "w": "prekog",
+     "w": "rezock",
      "kind": "rune",
-     "syl": "pre-kog",
-     "morph": "pre+kog",
-     "pattern": "pre",
+     "syl": "re-zock",
+     "morph": "re+zock",
+     "pattern": "re",
      "keys": [
-      "blend2",
+      "ck",
       "multi",
       "o",
       "open",
-      "pre",
-      "vccv"
+      "re"
      ],
      "tiles": [
-      "pre",
-      "kog"
+      "re",
+      "zock"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "noSpeak": true
     },
     {
-     "w": "dishund",
+     "w": "rechib",
      "kind": "rune",
-     "syl": "dis-hund",
-     "morph": "dis+hund",
-     "pattern": "dis_mis",
+     "syl": "re-chib",
+     "morph": "re+chib",
+     "pattern": "re",
      "keys": [
-      "dis_mis",
+      "ch",
       "i",
       "multi",
-      "nd",
-      "u",
-      "vccv"
+      "open",
+      "re"
      ],
      "tiles": [
-      "dis",
-      "hund"
+      "re",
+      "chib"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "noSpeak": true
     },
     {
-     "w": "unprind",
+     "w": "prevump",
      "kind": "rune",
-     "syl": "un-prind",
-     "morph": "un+prind",
-     "pattern": "un",
+     "syl": "pre-vump",
+     "morph": "pre+vump",
+     "pattern": "pre",
      "keys": [
       "blend2",
-      "i",
+      "mp",
       "multi",
-      "nd",
+      "open",
+      "pre",
       "u",
-      "un",
+      "vccv"
+     ],
+     "tiles": [
+      "pre",
+      "vump"
+     ],
+     "targetTileIdx": 0,
+     "noSpeak": true
+    },
+    {
+     "w": "precraim",
+     "kind": "rune",
+     "syl": "pre-craim",
+     "morph": "pre+craim",
+     "pattern": "pre",
+     "keys": [
+      "ai",
+      "blend2",
+      "multi",
+      "open",
+      "pre",
       "vcccv"
      ],
      "tiles": [
-      "un",
-      "prind"
+      "pre",
+      "craim"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "noSpeak": true
     },
     {
-     "w": "relud",
+     "w": "preploon",
      "kind": "rune",
-     "syl": "re-lud",
-     "morph": "re+lud",
-     "pattern": "re",
-     "keys": [
-      "multi",
-      "open",
-      "re",
-      "u"
-     ],
-     "tiles": [
-      "re",
-      "lud"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "preclan",
-     "kind": "rune",
-     "syl": "pre-clan",
-     "morph": "pre+clan",
+     "syl": "pre-ploon",
+     "morph": "pre+ploon",
      "pattern": "pre",
      "keys": [
-      "a",
       "blend2",
+      "multi",
+      "oo",
+      "open",
+      "pre",
+      "vcccv"
+     ],
+     "tiles": [
+      "pre",
+      "ploon"
+     ],
+     "targetTileIdx": 0,
+     "noSpeak": true
+    },
+    {
+     "w": "disclug",
+     "kind": "rune",
+     "syl": "dis-clug",
+     "morph": "dis+clug",
+     "pattern": "dis_mis",
+     "keys": [
       "cl",
-      "multi",
-      "open",
-      "pre",
-      "vcccv"
-     ],
-     "tiles": [
-      "pre",
-      "clan"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "disstind",
-     "kind": "rune",
-     "syl": "dis-stind",
-     "morph": "dis+stind",
-     "pattern": "dis_mis",
-     "keys": [
       "dis_mis",
       "i",
       "multi",
-      "nd",
-      "st",
+      "u",
       "vcccv"
      ],
      "tiles": [
       "dis",
-      "stind"
+      "clug"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "noSpeak": true
     },
     {
-     "w": "untemp",
+     "w": "misplish",
      "kind": "rune",
-     "syl": "un-temp",
-     "morph": "un+temp",
-     "pattern": "un",
-     "keys": [
-      "e",
-      "mp",
-      "multi",
-      "u",
-      "un",
-      "vccv"
-     ],
-     "tiles": [
-      "un",
-      "temp"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "rethump",
-     "kind": "rune",
-     "syl": "re-thump",
-     "morph": "re+thump",
-     "pattern": "re",
-     "keys": [
-      "mp",
-      "multi",
-      "open",
-      "re",
-      "th",
-      "u"
-     ],
-     "tiles": [
-      "re",
-      "thump"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "prepug",
-     "kind": "rune",
-     "syl": "pre-pug",
-     "morph": "pre+pug",
-     "pattern": "pre",
-     "keys": [
-      "blend2",
-      "multi",
-      "open",
-      "pre",
-      "u",
-      "vccv"
-     ],
-     "tiles": [
-      "pre",
-      "pug"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "misspet",
-     "kind": "rune",
-     "syl": "mis-spet",
-     "morph": "mis+spet",
+     "syl": "mis-plish",
+     "morph": "mis+plish",
      "pattern": "dis_mis",
      "keys": [
+      "blend2",
       "dis_mis",
-      "e",
       "i",
       "multi",
-      "sp",
+      "sh",
       "vcccv"
      ],
      "tiles": [
       "mis",
-      "spet"
+      "plish"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "noSpeak": true
     },
     {
-     "w": "unlib",
+     "w": "disflotch",
      "kind": "rune",
-     "syl": "un-lib",
-     "morph": "un+lib",
-     "pattern": "un",
+     "syl": "dis-flotch",
+     "morph": "dis+flotch",
+     "pattern": "dis_mis",
      "keys": [
+      "blend2",
+      "dis_mis",
       "i",
       "multi",
-      "u",
-      "un",
-      "vccv"
-     ],
-     "tiles": [
-      "un",
-      "lib"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "repad",
-     "kind": "rune",
-     "syl": "re-pad",
-     "morph": "re+pad",
-     "pattern": "re",
-     "keys": [
-      "a",
-      "multi",
-      "open",
-      "re"
-     ],
-     "tiles": [
-      "re",
-      "pad"
-     ],
-     "targetTileIdx": 0
-    },
-    {
-     "w": "preclat",
-     "kind": "rune",
-     "syl": "pre-clat",
-     "morph": "pre+clat",
-     "pattern": "pre",
-     "keys": [
-      "a",
-      "blend2",
-      "cl",
-      "multi",
-      "open",
-      "pre",
+      "o",
+      "tch",
       "vcccv"
      ],
      "tiles": [
-      "pre",
-      "clat"
+      "dis",
+      "flotch"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 0,
+     "noSpeak": true
     }
    ],
-   "swapSets": [
-    {
-     "type": "sh/ch",
-     "w": "recharge",
-     "options": [
-      "resharge",
-      "rocharge"
-     ]
-    }
-   ]
+   "swapSets": []
   },
   {
    "id": "w7-l4",

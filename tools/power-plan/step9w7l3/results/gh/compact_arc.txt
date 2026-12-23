@@ -1,0 +1,1 @@
+waves_draft chrono2_arc2_lens 0.42:17/20 a12.4 0.46:9/20 a4.6 0.5:3/20 a0.5

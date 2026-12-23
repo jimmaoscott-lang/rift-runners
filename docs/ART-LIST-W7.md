@@ -1,6 +1,6 @@
 # World 7 Art List (the art bank)
 
-Written December 22, 2026 (Claude, Opus), with the W7-L1 brief ([docs/BRIEF-W7-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L1.md)). Checked against Studio cfc7afe (`src/assets/images/`). Level 1 (Vault Gate) and Level 2 (Rune Hall) are here. Later World 7 levels are added at their own brief.
+Written December 22, 2026 (Claude, Opus), with the W7-L1 brief ([docs/BRIEF-W7-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L1.md)). Checked against Studio cfc7afe (`src/assets/images/`). Level 1 (Vault Gate), Level 2 (Rune Hall) and Level 3 (Gilded Crypt) are here. Later World 7 levels are added at their own brief.
 
 The how-to and the banking rules are the same as Worlds 5 and 6. The short version is below.
 
@@ -198,3 +198,83 @@ Make a game sprite of one Glyph Wisp creature for a teen fantasy tower defense g
 - Rune shield: a faint teal ring of runes round the Rune Golem while the shield is up. A zap breaks it: the ring fades out and stays gone for 4 seconds, then fades back in. A hit on a whole shield shows a small teal glint. No flash, no blink.
 - Glyph Wisp: faint (about one third visible) while hidden; plain inside a Lens or Radar ring; plain on Easy.
 - Rune pillars and the fallen floor: the messages "No tower can stand on a rune stone" and "No tower can stand on the sunken floor" when a student taps them.
+
+## Level 3: Gilded Crypt
+
+Added December 23, 2026 (Claude, Opus), with the W7-L3 brief ([docs/BRIEF-W7-L3.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md), sections 1, 3, 4 and 11). Reading lesson: the prefixes un-, re-, pre-, dis- and mis-. The map: a crypt trimmed with old gold. Three doors (three rifts): west, north and east. The west and north roads join first; the east road joins them late; one last road runs to the Rift Anchor. No tower can stand on a gold statue or on the sunken floor. New tower: Gamma Ray. New creatures: Gilded Beetle and Crystal Spider.
+
+**Order for W7-L3 (map first):** the map (W7-L3-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W7-L3-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files.
+
+### [ ] W7-L3-A. Map: Gilded Crypt
+
+- **Where used:** the battlefield of W7-L3. Claude traces the roads, the statues and the tower ground on it (stage 1b), so the road shapes must follow the layout below and the sketch [docs/W7-L3-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L3-map-sketch.png) (grey = stone floor, dark grey = the north wall, gold squares = gold statues, dark teal = the sunken floor).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The north wall** along the top edge, from the top down to 0.08 high. In it, from 0.41 to 0.55 wide, **the north door**, with a rift at (0.48, 0.07).
+  - **The west door** in the left edge at 0.30 high, rift at (0.03, 0.30). **The east door** in the right edge at 0.30 high, rift at (0.97, 0.30).
+  - **West road:** from the west door east to (0.16, 0.30), north to (0.16, 0.16), east to (0.32, 0.16), south to (0.32, 0.44), west to (0.20, 0.44), south to (0.20, 0.60), east to (0.44, 0.60).
+  - **North road:** from the north door south to (0.48, 0.32), east to (0.60, 0.32), south to (0.60, 0.46), west to (0.44, 0.46), south to (0.44, 0.60).
+  - **The first join** at (0.44, 0.60). One road goes on south to (0.44, 0.74) and east to (0.64, 0.74).
+  - **East road:** from the east door west to (0.84, 0.30), north to (0.84, 0.16), west to (0.70, 0.16), south to (0.70, 0.46), east to (0.80, 0.46), south to (0.80, 0.60), west to (0.64, 0.60), south to (0.64, 0.74).
+  - **The second join** at (0.64, 0.74). One last road runs east to (0.84, 0.74), south to (0.84, 0.88), and west to the Anchor at (0.62, 0.88).
+  - **No road crosses another.** (Rune Hall had the crossing; this map has two joins.)
+  - **Five gold statues**, each on a square stone base about 0.045 wide and 0.08 high. Centers at (0.26, 0.30), (0.54, 0.62), (0.08, 0.50), (0.92, 0.52) and (0.76, 0.30). No statue touches a road.
+  - **The sunken floor** fills the bottom-left corner, from the left edge to 0.34 wide and from 0.80 high to the bottom edge.
+  - **Stone floor** everywhere else: open, dry, for towers.
+  - **The Rift Anchor** at (0.62, 0.88): the explorers' camp beacon, as on Rune Hall.
+- **Must show:** worn stone slabs with thin lines of old gold in some joints, moss, iron torch stands by the three doors, the five gold statues, the water in the corner. Keep the stone floor open for towers (no painted pads, no heaps of treasure, no rubble in the middle of a floor, and none close to a road).
+- **Keep clear of:** road, rift or Anchor in the bottom-left corner (34% wide by 20% high; the Rift Locks bar sits there). That corner is the sunken floor in this layout.
+- **Spec:** `src/assets/images/map_w7_l3_gilded_crypt_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** three doors with a purple glow (left edge, top wall, right edge); the west and north roads join in the middle; the east road joins lower down; the last road bends twice to the lamp; no road crosses another; five gold statues, none on a road; no sky; no text and no readable letters. Nothing grim: no bones, no skulls, no coffins.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Gilded Crypt in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Rune Hall map (the file in src/assets/images/ whose name starts with map_w7_l2_rune_hall), and the same place: an ancient vault deep under the ground. This room is a treasure crypt trimmed with old, worn gold. Positions are fractions of the picture's width and height, from the top left. Along the top edge, from the top down to 0.08 of the height, a thick wall of huge stone blocks seen from above, with a band of worn gold leaf along it. In that wall, from 0.41 to 0.55 of the width, the north door: an open doorway with a heavy gold frame, and a purple swirling rift glowing inside it at (0.48, 0.07). In the left edge of the picture, at 0.30 of the height, the west door: an open doorway with a gold frame, and a purple swirling rift glowing inside it at (0.03, 0.30). In the right edge of the picture, at 0.30 of the height, the east door: a third open doorway with a gold frame, and a purple swirling rift glowing inside it at (0.97, 0.30). The floor is big worn stone slabs with thin lines of old gold set into some of the joints. The roads are paths of paler, smoother stone, the same width as the Rune Hall roads. The west road runs from the west door east to (0.16, 0.30), north to (0.16, 0.16), east to (0.32, 0.16), south to (0.32, 0.44), west to (0.20, 0.44), south to (0.20, 0.60), and east to (0.44, 0.60). The north road runs from the north door south to (0.48, 0.32), east to (0.60, 0.32), south to (0.60, 0.46), west to (0.44, 0.46), and south to (0.44, 0.60), where it joins the west road. From that join one road runs south to (0.44, 0.74) and east to (0.64, 0.74). The east road runs from the east door west to (0.84, 0.30), north to (0.84, 0.16), west to (0.70, 0.16), south to (0.70, 0.46), east to (0.80, 0.46), south to (0.80, 0.60), west to (0.64, 0.60), and south to (0.64, 0.74), where it joins the other road. From that second join one last road runs east to (0.84, 0.74), south to (0.84, 0.88), and west to (0.62, 0.88), where it ends at the explorers' camp beacon: a short bronze post with a glass lamp that glows amber, on a round stone base, with two supply crates beside it. No road crosses another road. Five gold statues stand in the crypt: each is a tall statue of a robed vault keeper, covered in worn gold leaf, on a square stone base about 0.045 of the width wide and 0.08 of the height high, seen from above and a little to the front. Their centers are at (0.26, 0.30), (0.54, 0.62), (0.08, 0.50), (0.92, 0.52) and (0.76, 0.30). No statue touches a road. The bottom-left corner, from the left edge to 0.34 of the width and from 0.80 of the height to the bottom edge, is a sunken floor: the slabs have dropped away and dark teal water with broken slabs and a few gold coins shows below. No road goes into that corner. Everywhere else is open, dry stone floor with moss in the joints. Iron torch stands with small warm flames by the three doors. Keep the floor open: no painted pads, no heaps of treasure, no rubble in the middle of a floor and none close to a road. No text, no readable letters, no numbers. Nothing grim: no bones, no skulls, no coffins.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with an ancient flooded stone vault instead of a beach. A detailed hand-inked illustration with real texture everywhere: big worn stone slabs with cracks and chipped edges, moss in the joints, fallen blocks, broken pillars, old chains, iron torch stands with small warm flames, and dark teal water in the sunken parts with broken slabs just under the surface. Natural, slightly muted colors: greys, old bronze, moss green, teal. Every edge of the water and of the stone floor is irregular (broken slabs, rubble), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. No sky. No buildings except the ones named. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w7_l3_gilded_crypt_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W7-L3-B. Gamma Ray (tower sprite)
+
+- **Where used:** the new tower (code id `gammaray`, cost 180). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws its ray and the glow it leaves on a creature.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a short, wide bronze dish like a lamp reflector on a swivel mount, pointing up and to the right, with a thick glass rod in its center that glows soft yellow-green. Bronze, glass and yellow-green.
+- **Different from:** the Arc Lance (a long thin lance with a blue-white spark), the Laser Turret and the Prism Tower (clear glass, white or rainbow light), the Radar Tower (a dish with no glowing rod): this one is a wide dish with one yellow-green glowing rod.
+- **Spec:** `src/assets/images/sprite_gamma_ray_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a tower with a dish and a yellow-green glow; closed dark outline; pure white background. No warning signs, no symbols, no letters.
+- **Art request:**
+
+```
+Make a game sprite of a Gamma Ray defender for a teen fantasy tower defense game, in the same style as the Arc Lance sprite (the file in src/assets/images/ whose name starts with sprite_arc_lance). A wooden barrel base with iron bands and one small purple gem. On top, a swivel mount that holds a short, wide bronze dish like an old lamp reflector, pointing up and to the right. In the center of the dish, a thick glass rod that glows soft yellow-green. Bronze, glass and yellow-green. No long lance, no spark, no coil, no rainbow, no warning signs, no symbols, no letters. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_gamma_ray_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W7-L3-C. Gilded Beetle (creature sprite)
+
+- **Where used:** the new heavy ground creature (code id `gildedbeetle`, health 560, slow, drawn 1.2 times a normal creature). Called "the gold beetle" on the cards.
+- **Must show:** a big scarab beetle with a thick, domed shell of dull worn gold, dented and scratched, with dark seams between the plates. Six short dark legs, two short horns. Purple rift glow in the two small eyes and in one crack of the shell. Walking, facing right, seen from the side and a little above.
+- **Different from:** the Granite Shellback (grey stone shell), the Rune Golem (blue stone, upright), the Tomb Swarm (many tiny dark beetles): this one is one large beetle, and gold.
+- **Spec:** `src/assets/images/sprite_gilded_beetle_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see one big gold beetle; you can tell it apart from the small dark swarm beetles at a glance; not cute, not shiny like a toy.
+- **Art request:**
+
+```
+Make a game sprite of a Gilded Beetle creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. One big scarab beetle with a thick, domed shell of dull, worn gold, dented and scratched, with dark seams between the shell plates. Six short dark legs and two short horns. Purple glow in its two small eyes and in one crack of the shell. Walking, seen from the side and a little above, facing right. Heavy and menacing, not cute: no smile, no cartoon eyes, not shiny like a toy. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_gilded_beetle_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W7-L3-D. Crystal Spider (creature sprite)
+
+- **Where used:** the new fast ground creature (code id `crystalspider`, health 260). Called "the glass spider" on the cards. When it is beaten, three Tomb Swarm creatures appear in its place (their sprite is already banked).
+- **Must show:** a spider whose body and eight legs are made of clear, pale blue-white crystal with sharp flat faces, like cut glass. A small dark core inside the body with a purple rift glow. Walking, facing right, seen from the side and a little above. Thin legs, but a bold body shape.
+- **Different from:** the Mirror Crab (a wide crab with a mirror shell) and the small dark Tomb Swarm beetles: this one is a long-legged spider of clear crystal with flat faces. No built creature is a spider yet.
+- **Spec:** `src/assets/images/sprite_crystal_spider_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square. The body is pale, so the outline must stay dark and closed.
+- **Check it:** at 64 pixels you see a pale crystal spider that does not vanish against white; not cute; no realistic hairy spider detail.
+- **Art request:**
+
+```
+Make a game sprite of a Crystal Spider creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A spider whose body and eight legs are made of clear, pale blue-white crystal with sharp flat faces, like cut glass. Inside the body, a small dark core with a purple glow. No hair, no fangs dripping, no web. Walking, seen from the side and a little above, facing right. Eerie, not cute: no smile, no cartoon eyes. Hand-inked dark outline that stays dark and closed all the way round even though the body is pale, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_crystal_spider_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- Gamma Ray: a thin yellow-green ray from the dish to its target, drawn for a moment. Gamma Burst: a soft ring spreads from the hit. No screen flash. Calm motion: a plain line, no flicker.
+- The glow: a creature the ray has hit shows a soft, steady yellow-green outline for as long as the glow lasts (5 seconds), then it fades out. Steady, never blinking.
+- Gilded Beetle: a small gold glint where a hit is cut by the coat. Crystal Spider: a beam of light that reaches it stops at the spider with a small white glint, and three swarm beetles appear where it is beaten.
+- Gold statues and the sunken floor: the messages "No tower can stand on a gold statue" and "No tower can stand on the sunken floor" when a student taps them.
