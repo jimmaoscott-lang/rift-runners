@@ -17,7 +17,7 @@ Shifting Sands is the fourth level of World 7, The Sunken Vault, and the last on
 | Start | 760 crystals |
 | Draft health (on the sketch) | Easy 0.20 with half the creatures, Normal 0.28, Hard 0.38, Expert 0.40 with 10% more creatures |
 | Level-only settings | The Chrono Tower's harm is 0.4 of normal here, as on Gilded Crypt (it still slows by half). Full road trap power |
-| Open for stage 1b | Three things, section 12: the Ion Beam is close to a must-have on Hard, the Prism Tower does half the damage of the best plans, and simple fixed plans lose Normal |
+| Open for stage 1b | Settled Dec 24, section 1b: health unchanged, a plan without the Prism wins Expert, and Normal sends one Sand Wraith fewer in Waves 3 to 7 |
 
 ## 1. The map (sketch)
 
@@ -36,6 +36,38 @@ Picture: [docs/W7-L4-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - The Anchor sits at 0.88 of the height, as on Rune Hall and Gilded Crypt, so the Anchor badge fix carries over. Stage 2 checks it again at 1366 x 650 and 1093 x 500.
 - **The game can already draw this.** Vault Gate has one rift and two roads (`sharesFirstRift`). New here: the two roads do not join again before the Anchor.
 - Tries: six hand sketches (`m1.json`). A scored 0.92 and is the pick. C scored 0.94 but has a long straight (0.23 of the road). E scored 0.96 but its two ends are very unequal (1,808 and 2,715 px). B, D and F scored 0.79 to 0.87 (too little cover).
+
+## 1b. Stage 1b: the traced map (Dec 24, Claude, Opus)
+
+Mr. Scott painted the map and synced it (Studio c5ff105, art only: one picture, 1400 x 782, 162 KB).
+
+- **The painting follows the sketch; no redo.** Coverage score **0.98** (sketch 0.92; band 0.9 to 1.1). Roads 1,913 px (west) and 1,982 px (east) by the Lab; the shared road is 56% of each. Longest straight 0.14. The strongest ground is around (0.51, 0.33), inside the bend of the shared road.
+- **1,201 tower spots, all on open floor** (picture: [docs/W7-L4-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-map-traced.jpg)). The Lab's own rule and the trace agree on every spot.
+- **No tower:** the sunken floor, the sand pit with the loose slabs round it, the wall and door, the fallen sand in the corner, the lamp, the crates and two torches.
+- **One oddity, kept:** two supply crates stand on the last bit of the west road, so creatures cross them just before the camp.
+
+### Health on the real map
+
+| | Easy 0.20, half the creatures | Normal 0.28 | Hard 0.38 | Expert 0.40, 10% more |
+|---|---|---|---|---|
+| Plan A (one Ion Beam) | 8 / 8, Anchor 20 | 8 / 8, Anchor 17 | 8 / 8, Anchor 18.5 | **8 / 8, Anchor 16.5; 40 fresh rolls: 38** |
+| Plan C (no Ion Beam) | | 8 / 8, Anchor 19 | 8 / 8 | 40 fresh rolls: 40 |
+| Plan E (no Prism Tower) | | | | 40 fresh rolls: 40 |
+| Careless plan B | 6 / 8 | 0 / 8 | 0 / 8 | |
+| Robot: winning plans | 90.5% (2 seeds) | 69% (4 seeds) | 48.5% (4 seeds) | 0% (2 seeds; best plan 80%) |
+| Target | 85 to 95 | 60 to 70 | 40 to 50 | set by the smart plans |
+
+Health is unchanged from the draft. All three robot bands are met.
+
+### The three open points
+
+1. **The Ion Beam on Hard: settled.** Rule 3 passes: without the Ion Beam 13.2 points under the control on four seeds (**the worst; limit 15**), Chrono 4.5, Prism 2.5, Radar, Gamma Ray and Laser about 2. It is the tower the level teaches, so it should matter, and plan C wins every difficulty tried without it.
+2. **The Prism Tower: settled.** Plan E holds no Prism and wins Expert 40 of 40 (Arc Lance 35% of the damage, Ion Beam 21%). The solid time stays 3 seconds.
+3. **Normal for simple plans: eased.** Normal now sends **one Sand Wraith fewer in Waves 3 to 7** (it gets its own wave list). Gravity cluster goes from 0 to 5 of 8 and One of each from 2 to 4 of 8; the other fixed plans still lose, because they hold no ring of light for the twins and stand in one spot. Tried and dropped: wraith Anchor damage 2 instead of 3 (no gain) and Normal health down to 0.20 (little gain, and the robot leaves its band). If Mr. Scott finds Normal too hard, fewer Shadow Twins is the next fix.
+
+**Ground-hold check: passes.** All 26 walls lose 10 of 10. `search.mts` tried 150 versions of each of the six compact walls and none wins a battle. Top trap share 27% (Poison Fog; limit 35). Plan A's top tower, the Prism, deals 52% (limit 60).
+
+**Test Plans** (8 rolls each). Easy: ten fixed plans win 6 to 8 of 8; Kill box, Golem trap, Two lines and Intel cards lose; random plans 21 of 40. Normal: above; random plans 1 of 40. Hard: none. Stage 2 runs them again once the new Intel cards exist.
 
 ## 2. Openings
 

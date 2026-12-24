@@ -29,3 +29,11 @@ Everything the brief (`docs/BRIEF-W7-L4.md`) ran. The Studio repo is never chang
 ## Not done here
 
 `search.mts` (the wide ground-hold search) waits for the traced map in stage 1b.
+
+## Stage 1b (Dec 24, 2026): the traced map
+
+- Scratch copy of Studio c5ff105 with the rows of `tools/placement/w7l4/buildGround_w7l4.ts` added to `src/data/buildGround.ts` as `BUILD_GROUND['w7-l4']`, then `patch_phase.py`. The Chrono rule (S-400) is already in the game, so no patch for it. Every tool runs with `MAP=./map_traced.json`.
+- **`waves_traced.json`**: the draft waves, health 0.20 / 0.28 / 0.38 / 0.40, Expert count 1.1, Chrono harm 0.4, start 760. **New: `wavesNormal`**, the same waves with one Sand Wraith fewer in Waves 3 to 7. `setup.mts` reads it.
+- Plans in `smart/`: `A_traced` (one Ion Beam), `C_traced` (no Ion Beam), **`E_traced` (no Prism Tower; 40 of 40 at Expert)**, `B_traced` (careless). The files ending in `_traced0` are the draft plans moved to legal ground, before any tuning.
+- `results/traced/`: `c/` (robot, the draft waves), `c_normal/` (robot, the final Normal), `r3/` (Rule 3 on Hard), `gh/` (26 walls and `search.mts`), `tp/` (Test Plans; `normal.out` is the final Normal), `tries/` (what was tried for Normal and for plan E).
+- New tool: `sw.sh WAVES OUTDIR "SEEDS" "diff:health ..."`, a robot sweep that shares four cores.
