@@ -10,7 +10,9 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 | Result | Today | With S-404 |
 |---|---|---|
-| Base only (lock, safe, finished, turn, paid, like, agree, take, spell) | miss | Sound check in 36 of 45 clips, miss in 9; never a pass without a tap |
+| Base only: lock, safe, finished, turn, paid, like, agree, take, spell | miss | Sound check in 39 of 45 clips, miss in 6 |
+| Base only: vent | miss | Sound check 2, miss 3 |
+| Base only: play, start, zump, chib, plish | miss | miss |
 | Another prefix, miss wanted: mislike, displish | miss 10 of 10 | miss 10 of 10 |
 | relock, repaid, revent | miss (1 pass) | Sound check 12, miss 3 |
 | Right readings credited in 4 or 5 of 5 voices (16 words) | all but prevump | all but prevump |
