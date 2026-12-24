@@ -315,7 +315,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w7_l4_shifting_sands_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W7-L4-B. Ion Beam (tower sprite)
+### [x] W7-L4-B. Ion Beam (tower sprite)
 
 - **Where used:** the new tower (code id `ion`, cost 210). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws its beam.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a tall bronze frame that holds three glass rings in a row, each smaller than the one before, pointing up and to the right like a spyglass with no tube, with a steady violet-white light in the rings. Bronze, glass and violet-white.
@@ -328,7 +328,7 @@ Save as src/assets/images/map_w7_l4_shifting_sands_<number>.jpg, 1400 x 782 JPG,
 Make a game sprite of an Ion Beam defender for a teen fantasy tower defense game, in the same style as the Gamma Ray sprite (the file in src/assets/images/ whose name starts with sprite_gamma_ray). A wooden barrel base with iron bands and one small purple gem. On top, a tall bronze frame on a swivel mount that holds three glass rings in a row, each ring smaller than the one before it, pointing up and to the right like a spyglass with no tube. A steady violet-white light shines in the rings. Bronze, glass and violet-white. No dish, no lance, no spark, no rainbow, no symbols, no letters. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_ion_beam_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W7-L4-C. Sand Wraith (creature sprite)
+### [x] W7-L4-C. Sand Wraith (creature sprite)
 
 - **Where used:** the new fast ground creature (code id `sandwraith`, health 300, drawn 1.2 times a normal creature). Called "the sand wraith" or "the wraith" on the cards. Shots pass through it until an Ion Beam makes it solid for a moment.
 - **Must show:** a tall, hooded shape made of pale blowing sand, with two long arms and no legs: the body trails away into a stream of sand near the ground. Two small purple rift lights for eyes inside the hood. The edges break up into loose grains. Drifting, facing right, seen from the side and a little above.
@@ -341,7 +341,7 @@ Make a game sprite of an Ion Beam defender for a teen fantasy tower defense game
 Make a game sprite of a Sand Wraith creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A tall, hooded shape made of pale blowing sand, with two long arms and no legs: below the waist the body trails away into a stream of sand. Inside the hood, only darkness and two small purple glowing eyes: no face, no skull, no bones. The edges of the body break up into loose grains of sand. Drifting, seen from the side and a little above, facing right. Eerie, not cute: no smile, no cartoon eyes. Hand-inked dark outline that stays dark and closed all the way round even though the body is pale, rich painterly color, warm sand tones. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_sand_wraith_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W7-L4-D. Shadow Twin (creature sprite)
+### [x] W7-L4-D. Shadow Twin (creature sprite)
 
 - **Where used:** the new fast, hidden ground creature (code id `shadowtwin`, health 280). Called "the shadow twin" or "the twin" on the cards. When it is beaten, two Glyph Wisps appear in its place (their sprite is already banked).
 - **Must show:** two thin, dark figures joined at the shoulder and hip like one figure and its shadow, leaning forward as they run. Deep blue-black, with a thin purple rift glow along the line where the two join and in the eyes. Running, facing right, seen from the side and a little above.

@@ -2,7 +2,7 @@
 
 One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 24, 2026 (Studio ae3b413).
 
-**Where the game is:** 35 of 41 levels are built. Shifting Sands (World 7 Level 4) is in the game and passed Claude's test. 6 levels are left: one in World 7, five in World 8.
+**Where the game is:** 35 of 41 levels are built. Shifting Sands (World 7 Level 4) is closed. 6 levels are left: one in World 7, five in World 8.
 
 ## Now: World 7 Level 4, Shifting Sands
 
@@ -15,8 +15,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] 1g. (Done Dec 24, [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's stage 6 test: passes, no balance change.
 - [x] 1i, 1j. (Done Dec 24, all pass, [Test 190](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-424, S-425 and S-431 to S-433.
 - [ ] 1m. With a headset in Shifting Sands, if you have not yet: export read as "expert" does not forge straight away; action read as "auction" lights the ac tile, and the tile goes dark when you press SAY IT; miss a word near the end of a wave and no Battle Order covers it. Tell Claude only what is wrong.
-- [ ] 1n. Pick one for the vowel slips the mic cannot hear ([Test 190](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): **(a)** leave the mic as it is (Claude's pick); **(b)** one Sound check after every spoken root word; **(c)** a slightly stricter mic that catches about 1 slip in 4 and gives about 4 more right readings in 100 a Sound check.
-- [ ] 1k. **Play Shifting Sands** once on Normal and once on Expert, and read 10 of its words on the mic. Tell Claude only what is wrong.
+- [x] 1n. (Done Dec 24) The mic stays as it is. Shifting Sands is closed ([Test 191](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+- [ ] **Next: start a new chat for the World 7 Level 5 boss brief.** Claude writes it and brings you one list of questions.
+- [ ] 1k. Optional now: play Shifting Sands on Normal and Expert and read 10 of its words on the mic. Tell Claude only what is wrong.
 - [ ] 1l. The page is rebuilt. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the two-letter blend card again.
 
 ## Learning cards and mic checks

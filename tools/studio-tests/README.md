@@ -151,3 +151,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `settings_behavior.py W H` (Dec 24, Test 186): uses the Settings screen: saved values, an old voice choice, Tap only mode, Builder dials, difficulty in a battle, a level scene. Needs PYTHONPATH=pyshim and dist on 8765.
 - W7-L4 stage 4 (Dec 24, Test 186): `extras/x00000000.json` (card words) and `x00000000a.json` (word parts) go last, in that order, for `tools/word-sound-check/build.py`. Rebuild after listening with CHANGED_SINCE set to the merged 45606ff manifests.
 - `settings_check.py W H [CODE]` (Dec 24, Test 180; S-408 to S-410): opens Settings as a new student and in Teacher Mode. Checks the five student sections and their order, text a student must never see, text under 14 px, the teacher groups, and the screen height.
+- `golden_ae3b413_w7l4.json` and `.log` (Dec 24, W7-L4 close, Test 191): Shifting Sands golden plans at the final health. Use with the other sets for `check`.

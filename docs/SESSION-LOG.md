@@ -17,7 +17,9 @@ Studio ae3b413, read only. [Test 190](https://github.com/jimmaoscott-lang/rift-r
 - **Asked Mr. Scott:** (a) leave the mic, Claude's pick, (b) a Sound check after every spoken root word, (c) a slightly stricter doubt rule.
 - Not tested: a real mic, a student voice, a Chromebook, audio by ear.
 
-**Start here next:** if Mr. Scott has played Shifting Sands, close it (stage 9), then write the W7-L5 boss brief ([LEVEL-WORKFLOW.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md)).
+**After his answer:** he chose (a), leave the mic as it is, and closed Shifting Sands ([Test 191](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Golden set saved: `golden_ae3b413_w7l4`. His play results were not reported.
+
+**Start here next (Opus):** the W7-L5 boss brief, stage 1 ([LEVEL-WORKFLOW.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md)).
 
 ## Dec 24, 2026 (twentieth part): Mr. Scott's mic testing of S-430, three fixes (S-431 to S-433)
 

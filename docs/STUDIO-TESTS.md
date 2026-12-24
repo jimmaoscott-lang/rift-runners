@@ -4,6 +4,16 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 191: Shifting Sands closed (Studio ae3b413, December 24); W7-L4 stage 9
+
+- **Mr. Scott closed the level** and chose to leave the mic as it is (choice (a) in Test 190). He did not report his Normal and Expert results, so no winning plan of his is saved; if he finds a problem in play, it reopens as a fix prompt.
+- **The changed-vowel problem (rank 2 in Test 190) is accepted by his decision.** Tap mode is the firm check. Do not flag it again.
+- **Golden set saved** (`tools/studio-tests/golden_ae3b413_w7l4.json`). Wins of 20, best plan and first try: Easy 18 and 20, Normal 20 and 20, Hard 20 and 17, Expert 15 and 0.
+- **No rank 1 or 2 problem is open.** The Studio has not changed since Test 190, so nothing else was replayed.
+- **Open, not holding the level:** the two-letter blend card by ear, 10 words on the real mic, a Chromebook.
+
+---
+
 ## Test 190: S-424, S-425 and S-431 to S-433 in the Studio, and the one-check look-alike trial (Studio ae3b413, December 24)
 
 All five prompts pass. The look-alike mic trial is a **no-go**: it missed both numbers we set. No new problem was found, and no prompt is needed. Limits: robot voices only, no real mic, no student voice, no Chromebook, no audio by ear.

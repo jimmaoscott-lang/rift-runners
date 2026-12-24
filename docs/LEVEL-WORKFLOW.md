@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 24, 2026 (W7-L3 closed; W7-L4 passed stage 6, Build C is ready for Mr. Scott).
+Updated December 24, 2026 (W7-L4 closed; W7-L5, the World 7 boss, is next at stage 1).
 
 | Level | Where it is |
 |---|---|
@@ -109,7 +109,7 @@ Updated December 24, 2026 (W7-L3 closed; W7-L4 passed stage 6, Build C is ready 
 | W7-L1 Vault Gate | **Closed Dec 22** (Mr. Scott played Hard and Expert, first-try wins; Test 166, Studio 23d825a). Health 0.20 / 0.30 / 0.36 / 0.384 with 10% more creatures on Expert (S-380, his dials); Chrono Tower at most 2. Golden set saved (tools/studio-tests/golden_s380_w7l1.json); older sets 0 moved. Every clip checked. Next level: W7-L2 |
 | W7-L2 Rune Hall | **Closed Dec 23** (Mr. Scott closed it after playing, "seems good so far"; Test 173, Studio e17936f). Health 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert. Every word passed his listening. Golden set saved (tools/studio-tests/golden_e17936f_w7l2.json); Vault Gate and Overlord Spire sets 0 moved. Open, not holding it: the seven new cards, and 10 words on the mic after Jan 1. Next level: W7-L3 |
 | W7-L3 Gilded Crypt | **Closed Dec 24** (Mr. Scott played it and won Expert on his third try, Anchor 13 of 20; Tests 174 to 176, Studio dfa11ff). Health 0.14 / 0.28 / 0.30 / 0.38 with 10% more creatures on Expert. Every clip passed his listening. S-405 skipped. Golden set saved (tools/studio-tests/golden_dfa11ff_w7l3.json); all 33 older levels unchanged. Open, not holding it: S-404 (the prefix mic rule, about Jan 1), the five prefix cards, and 10 words on the mic after Jan 1. Next level: W7-L4 |
-| W7-L4 Shifting Sands | **Stages 1, 1b and 2 done Dec 24** ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md), [Test 185](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Health on the real map 0.20 / 0.28 / 0.38 / 0.40 with 10% more creatures on Expert. Stages 3 and 5 are in (Studio 45606ff); the Words batch passes ([Test 186](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Stage 4 listening done. **Stage 6 passed Dec 24** ([Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio b196000): health unchanged, smart plans 38 to 40 of 40 on Expert. Build C is S-424 and S-425. Next: he runs them, then plays (stage 8) |
+| W7-L4 Shifting Sands | **Closed Dec 24** (Mr. Scott closed it; Tests 185 to 191, Studio ae3b413). Health 0.20 / 0.28 / 0.38 / 0.40 with 10% more creatures on Expert. The mic stays as it is (his decision). [Brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md) |
 
 ## Proposed order from here
 
