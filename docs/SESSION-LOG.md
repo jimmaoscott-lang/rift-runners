@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (ninth part): a look at the Settings screen
+
+Mr. Scott asked how to organize the Settings screen better, mostly the part students see; he finds it confusing and some parts are no longer used. Studio dfa11ff, read only: code read, lint and build pass, screen opened as a new student at both sizes. [Test 180](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/settings-student-2026-12-24.jpg).
+
+- **Found:** almost three screens of scrolling at Chromebook size; the voice picker is dead (only Leda has recorded lines); the mic tester lets a student save a wrong reading as right with no lock (rank 2); three teacher or developer rows on the student screen; out-of-date help lines.
+- **Claude's calls (reading instruction):** Speak First Tries, Spoken Runes, the mic tester and Reset All Voice Fits go behind the teacher lock.
+- **Waiting for Mr. Scott:** a go-ahead on the new order and on removing the voice picker. No prompt is written yet. On a yes: two or three small prompts (remove and move first, then reorder and rename), Sonnet.
+- Not tested: audio by ear, a real mic, a Chromebook.
+
+---
+
 ## Dec 24, 2026 (eighth part): the S-404 robot voice test
 
 Mr. Scott asked for the test (after asking whether the Fable session had covered it: it had not; no prefix words in any saved answer). [Test 179](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): 240 clips, 5.3 minutes, all answered. Studio dfa11ff, read only; scratch copies for S-404.

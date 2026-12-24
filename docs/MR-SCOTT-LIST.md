@@ -20,6 +20,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] M5. Tell Claude it is synced. Claude rebuilds the learning card page, then you listen to the three cards again.
 - [ ] M6. In AI Studio say "Run S-404" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It helps the mic with prefix words (unlock, restart). In Gilded Crypt, say "lock" for unlock: a Sound check should open. Sync and tell Claude.
 
+## Settings screen
+
+- [ ] S1. Say yes or no to Claude's plan for the Settings screen ([Test 180](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [picture of today's screen](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/settings-student-2026-12-24.jpg)). On a yes, Claude writes the prompts.
+
 ## Learning cards
 
 - [x] C1 to C3. (Done Dec 24) 71 OK, 3 to redo. The redo is M4 and M5 above.

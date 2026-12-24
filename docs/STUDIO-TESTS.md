@@ -4,6 +4,39 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 180: the Settings screen, student view (Studio dfa11ff, December 24)
+
+Mr. Scott asked for a look at the Settings screen: it is confusing, and parts are no longer used. Read `src/components/SettingsModal.tsx` and opened the screen as a new student in headless Chrome at 1366 x 768 and 1093 x 614. Picture of the whole student screen: [settings-student-2026-12-24.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/settings-student-2026-12-24.jpg). Lint and build pass. Not tested: audio by ear, a real mic, a Chromebook. Points 2 and 3 come from reading the code; nothing was heard or spoken.
+
+**Size.** The student screen is 1,581 pixels tall. A Chromebook at 125% zoom shows 551 of them, so it is almost three screens of scrolling. The first screen is filled by the voice picker; Reading Font, Text Size and Spanish help start below it.
+
+**Ranked problems**
+
+1. **(Rank 2) A student can teach the mic a wrong reading, with no teacher lock.** In "Microphone & Nonsense Rune Tester", after a miss the screen offers Save "heard" for "word". One tap and that wrong reading counts as right for that word from then on. Fairly sure (code read; not tried on a real mic). The tester also shows raw PASS and MISS lines with the engine name, which is a developer tool on a student screen.
+2. **(Rank 3) The voice picker no longer does anything useful.** "Rift Warden Voice Audition" offers six voices. The game holds 189 recorded lines for Leda and one sample line for each of the other five. Choosing another voice still plays Leda in cutscenes and tips, and four intel lines would fall back to the computer voice. Its text also says "recorded Azure voice library"; the clips are recorded with Gemini. The title screen's "Voice: Leda" button belongs to the same dead feature.
+3. **(Rank 3) Student rows that are support decisions or developer words.** "Speak First Tries", "Spoken Runes (Azure)" and "Engine: Azure Pronunciation Assessment (Connected)" sit on the student screen. The first two change how reading is checked and belong to the teacher. "Reset All Voice Fits" is also open to students.
+4. **(Rank 3) Order and names.** The title is "Settings, Voices & Reading Support". Sections run: voice picker, "Gameplay & Reading Display" (seven mixed rows), "Voice Verification", "Audio Volumes". Reading supports, battle choices and the tutorial button share one section. In Teacher Mode the teacher tools sit in three places (top, middle, bottom) in four colors.
+5. **(Rank 4) Out-of-date help lines.** Text Size says it scales "the target word inside the Rune Forge"; it also sizes battle orders and scout reports. Reduced Motion says it steadies cutscenes; it also calms battle effects. "Ambient Music" controls the hum (music is still on hold). "Nonsense" should read "made-up".
+6. **(Rank 4) Small grey help text.** Every help line is 12 pixel grey text.
+
+**Claude's plan (waiting for Mr. Scott's go-ahead; no prompt written yet)**
+
+Student screen, titled "Settings", in this order:
+- **Reading:** Reading Font, Text Size, Spanish help.
+- **Battle:** Difficulty, Half Speed, Less Motion.
+- **Sound:** the three sliders ("Ambient Music" becomes "Background sound").
+- **Microphone** (hidden in Tap only mode, as now): one plain status line and the "Check a sound" buttons.
+- **Help:** Replay tutorial; My report when a runner code is saved.
+- Bottom: Teacher Tools, Done.
+
+Removed for everyone: the voice picker and the title screen's "Voice: Leda" button (the voice stays Leda).
+
+Moved behind the teacher lock: Speak First Tries, Spoken Runes, the mic tester with its Save button, Reset All Voice Fits, the Engine line.
+
+Teacher Mode: all teacher tools in one block under the student rows, in three groups: Class setup, Reports, Testing.
+
+---
+
 ## Test 179: the S-404 robot voice test (Studio dfa11ff, December 24)
 
 48 readings of Gilded Crypt words, 5 robot voices, 240 clips, 5.3 minutes of audio; 240 of 240 answered. Scored on the Studio with and without S-404 (scratch copies). Files: [tools/robot-voice-test/w7l3](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/w7l3). Robot voices only; no real mic, no Chromebook. The browser's own speech text, which the game also reads for the Sound check, is not part of this test.
