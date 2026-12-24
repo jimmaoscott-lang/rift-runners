@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (fifteenth part, Opus): real speech costs from the Azure bill
+
+Documents only. Mr. Scott sent his Azure bill and usage chart.
+
+- **Measured:** $1.00 per billed audio hour, and Azure rounds each clip up to a whole second. Robot runs cost $1 per 1,800 clips. Rule in the [robot voice README](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/robot-voice-test/README.md).
+- **Correction:** the Worlds 1 and 5 run (3,870 clips) cost about $2.07, not the $1.25 reported in the tenth part and Test 181.
+- **Students (estimate):** 10 students about $12 to $18 a month, 25 students about $30 to $45, at 100 mic checks a day. This replaces $7 to $8 and $18 to $20. Details in [DESIGN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md), "Speech costs, measured".
+- Not known: the final December invoice (January 9), and how many checks a real student makes.
+
+---
+
 ## Dec 24, 2026 (fourteenth part, Opus): Shifting Sands traced and prewritten (stages 1b and 2)
 
 Studio c5ff105 (map), then 1e670fa, read only. [Test 185](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

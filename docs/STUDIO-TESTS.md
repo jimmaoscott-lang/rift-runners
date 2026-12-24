@@ -121,7 +121,7 @@ Mr. Scott asked for scout report questions that do not all ask "What will come f
 
 ## Test 181: the mic rule for Worlds 1 and 5, a new robot voice run (Studio dfa11ff, December 24); prompt S-411
 
-Mr. Scott asked for the open mic rules to be fixed: World 5 r vowels, sh for ch, and World 1 short vowels after j. New clips: 3,870 (236 words that the Dec 23 run did not use, each read right and wrong by 5 robot voices; 74.5 minutes of Azure audio, about $1.25; 0 failed answers). Files and saved answers: [tools/robot-voice-test/2026-12-24-w1-w5](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-24-w1-w5). Half of the words were held back and used once, as the fair check. Not tested: a real student voice, a Chromebook, audio by ear. Robot voices show "accepts wrong words" well and "refuses right words" only roughly.
+Mr. Scott asked for the open mic rules to be fixed: World 5 r vowels, sh for ch, and World 1 short vowels after j. New clips: 3,870 (236 words that the Dec 23 run did not use, each read right and wrong by 5 robot voices; 74.5 minutes of audio, about $2.07 (corrected Dec 24: Azure rounds each clip up to a whole second); 0 failed answers). Files and saved answers: [tools/robot-voice-test/2026-12-24-w1-w5](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-24-w1-w5). Half of the words were held back and used once, as the fair check. Not tested: a real student voice, a Chromebook, audio by ear. Robot voices show "accepts wrong words" well and "refuses right words" only roughly.
 
 **How big the problem is today** (a wrong reading counts as passing when 2 or more of 5 voices pass it):
 

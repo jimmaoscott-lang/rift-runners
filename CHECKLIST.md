@@ -196,7 +196,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 
 ## Fluency and comprehension checks (Mr. Scott's decisions, Dec 6)
 - [ ] Mr. Scott says peg, bike, jetch and next, then "nest" for next, on the mic test page (rebuilt from 8eddb92 Dec 7)
-- [ ] Before a full class uses speak mode: Mr. Scott decides whether to move the Speech resource (reading-fluency-speech, East US) to Standard S0 with a budget alert, and whether the district pays. Until then, plan on speak mode for one or two students at a time. For 8 to 10 students at once: about $7 to $8 a month on S0; Claude recommends S0 with a $15 budget alert
+- [ ] Before a full class uses speak mode: Mr. Scott decides whether to move the Speech resource (reading-fluency-speech, East US) to Standard S0 with a budget alert, and whether the district pays. Until then, plan on speak mode for one or two students at a time. For 10 students: about $12 to $18 a month on S0, 25 students about $30 to $45 (measured rate, Dec 24, DESIGN.md "Speech costs, measured"); use a $25 budget alert for 10 students, $50 for a class of 25
 - [ ] Mr. Scott on the mic test page: 5 correct tries each of jut, jab, jog, chop, shut and shop, plus 2 vowel misreads of each, so Claude can decide the vowel-after-j rule (Test 61 problem 6)
 - [ ] Watch (Test 61): grip (g swallowed into r, 50), moth (th heard as t, 49), chib, chot, thab, one try each
 - [ ] Watch: grong. If students read it right and miss often, attach a mic test download and Claude checks the Azure numbers or makes it tap only
