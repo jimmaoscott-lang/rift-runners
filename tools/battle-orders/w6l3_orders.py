@@ -8,21 +8,21 @@ import os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 KEYS = [
     ('battle', ['bottle', 'table']), ('hide', ['seek', 'jump']), ('radar', ['robot', 'pilot']),
-    ('middle', ['little', 'single']), ('open', ['broken', 'secret']), ('little', ['middle', 'simple']),
+    ('middle', ['border', 'end']), ('open', ['broken', 'secret']), ('little', ['middle', 'simple']),
     ('zap', ['blast', 'dart']), ('simple', ['single', 'purple']), ('single', ['simple', 'little']),
-    ('circle', ['cable', 'candle']), ('handle', ['candle', 'huddle']), ('purple', ['marble', 'simple']),
-    ('rumble', ['tumble', 'puzzle']), ('tumble', ['rumble', 'huddle']), ('startle', ['sparkle', 'settle']),
-    ('surprise', ['sandwich', 'sentry']), ('throttle', ['bottle', 'battle']), ('shuttle', ['settle', 'puzzle']),
-    ('eagle', ['beetle', 'needle']), ('puzzle', ['battle', 'bottle']), ('able', ['idle', 'table']),
-    ('idle', ['able', 'angle']), ('noble', ['stable', 'table']), ('stable', ['table', 'cable']),
+    ('circle', ['cross', 'follow']), ('handle', ['attack', 'follow']), ('purple', ['marble', 'simple']),
+    ('rumble', ['tumble', 'puzzle']), ('tumble', ['rumble', 'huddle']), ('startle', ['topple', 'attack']),
+    ('surprise', ['sandwich', 'sentry']), ('throttle', ['bottle', 'battle']), ('shuttle', ['pilot', 'jet']),
+    ('base', ['fortress', 'airport']), ('puzzle', ['battle', 'bottle']), ('able', ['set', 'slow']),
+    ('idle', ['still', 'silent']), ('noble', ['stable', 'table']), ('stable', ['solid', 'simple']),
     ('angle', ['eagle', 'table']), ('topple', ['settle', 'tumble']), ('scramble', ['struggle', 'startle']),
     ('struggle', ['scramble', 'shuttle']), ('settle', ['shuttle', 'sparkle']), ('hundred', ['seven', 'twenty']),
-    ('monster', ['partner', 'fortress']), ('complete', ['complex', 'explain']), ('complex', ['complete', 'empty']),
-    ('district', ['fortress', 'address']), ('extra', ['empty', 'entry']), ('partner', ['monster', 'sentry']),
+    ('monster', ['partner', 'fortress']), ('complete', ['finish', 'begin']), ('complex', ['complete', 'simple']),
+    ('district', ['fortress', 'address']), ('extra', ['more', 'bonus']), ('partner', ['monster', 'sentry']),
     ('conflict', ['contrast', 'construct']), ('extreme', ['extra', 'empty']), ('empty', ['angry', 'hungry']),
-    ('instant', ['inspect', 'instruct']), ('angry', ['hungry', 'empty']), ('hungry', ['angry', 'sentry']),
-    ('explore', ['explode', 'explain']), ('explode', ['explore', 'extreme']), ('inspect', ['instruct', 'instant']),
-    ('fortress', ['district', 'monster']), ('sentry', ['entry', 'empty']), ('transmit', ['construct', 'instruct']),
+    ('here', ['near', 'angry']), ('angry', ['hungry', 'empty']), ('hungry', ['angry', 'sentry']),
+    ('explore', ['explode', 'explain']), ('explode', ['land', 'rumble']), ('inspect', ['follow', 'check']),
+    ('fortress', ['district', 'monster']), ('sentry', ['pilot', 'scout']), ('transmit', ['send', 'follow']),
 ]
 
 def orders():

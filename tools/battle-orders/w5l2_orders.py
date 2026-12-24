@@ -8,14 +8,14 @@ import os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 KEYS = [
     ('shrine', ['gate', 'ledge']), ('burst', ['shot', 'dart']), ('skin', ['shell', 'hide']),
-    ('hurt', ['stop', 'slow']), ('herd', ['flock', 'pack']), ('bridge', ['road', 'step']),
+    ('hurt', ['stop', 'slow']), ('herd', ['flock', 'pack']), ('trap', ['net', 'torch']),
     ('cliff', ['pool', 'gate']), ('edge', ['pool', 'path']), ('first', ['third', 'last']),
     ('third', ['first', 'last']), ('drake', ['slug', 'brute']), ('swirl', ['creep', 'dash']),
     ('herd', ['flock', 'pack']), ('curve', ['dive', 'glide']), ('firm', ['still', 'fast']),
     ('burn', ['melt', 'glow']), ('first', ['last', 'next']), ('frost', ['flame', 'zap']),
     ('fog', ['frost', 'flame']), ('bird', ['bat', 'hawk']), ('turn', ['run', 'hide']),
     ('dirt', ['rock', 'road']), ('imp', ['mite', 'drake']), ('harm', ['slow', 'stop']),
-    ('start', ['end', 'top']), ('rune', ['note', 'card']), ('slick', ['hot', 'safe']),
+    ('start', ['end', 'top']), ('cash', ['time', 'luck']), ('slick', ['hot', 'safe']),
     ('back', ['top', 'end']), ('turn', ['bridge', 'gate']), ('lurk', ['hide', 'wait']),
     ('churn', ['stir', 'dig']), ('shell', ['skin', 'hide']), ('pool', ['cliff', 'gate']),
     ('surge', ['storm', 'herd']), ('hurl', ['aim', 'lob']), ('third', ['first', 'last']),

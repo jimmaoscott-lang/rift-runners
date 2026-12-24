@@ -1,0 +1,26 @@
+EDITS FOR src/data/battleOrders.ts (S-413). Apply in order. Each FIND text appears exactly once.
+
+===== EDIT 1 =====
+----- FIND this exact text (it appears once) -----
+import { getGapExtra, getReadingExtrasRule, ORDER_WORD_EQ } from '../balance/readingExtras';
+----- REPLACE it with this exact text -----
+import { getGapExtra, getReadingExtrasRule, ORDER_WORD_EQ } from '../balance/readingExtras';
+import { withCheckFixes } from './battleOrderCheckFixes';
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text (it appears once) -----
+export const BATTLE_ORDER_BANKS: Partial<Record<LevelId, BattleOrder[]>> = {
+----- REPLACE it with this exact text -----
+// S-413: the check choices in battleOrderCheckFixes.ts replace the ones written in the banks above.
+export const BATTLE_ORDER_BANKS: Partial<Record<LevelId, BattleOrder[]>> = withCheckFixes<LevelId>({
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text (it appears once) -----
+  'w7-l3': W7_L3_BATTLE_ORDERS,
+};
+----- REPLACE it with this exact text -----
+  'w7-l3': W7_L3_BATTLE_ORDERS,
+});
+----- END EDIT -----

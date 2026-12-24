@@ -13,16 +13,16 @@ KEYS = [
     ('high', ['low', 'out']), ('night', ['day', 'light']), ('mist', ['snow', 'cloud']),
     ('net', ['rock', 'rope']), ('boat', ['ship', 'dock']), ('hound', ['gull', 'crow']),
     ('scout', ['count', 'show']), ('town', ['house', 'coast']), ('right', ['left', 'south']),
-    ('freeze', ['soak', 'slow']), ('load', ['show', 'throw']), ('zap', ['shout', 'throw']),
+    ('freeze', ['soak', 'slow']), ('load', ['show', 'throw']), ('zap', ['rock', 'ice']),
     ('rock', ['road', 'boat']), ('down', ['out', 'low']), ('light', ['beam', 'flame']),
     ('flock', ['crowd', 'load']), ('cloud', ['snow', 'mist']), ('count', ['scout', 'shout']),
-    ('reach', ['load', 'show']), ('main', ['south', 'high']), ('soak', ['roast', 'toast']),
+    ('reach', ['cross', 'block']), ('main', ['south', 'high']), ('soak', ['roast', 'toast']),
     ('crow', ['gull', 'hound']), ('dock', ['coast', 'road']), ('clean', ['bright', 'tight']),
-    ('loud', ['proud', 'slow']), ('show', ['throw', 'count']), ('gate', ['house', 'town']),
+    ('loud', ['proud', 'slow']), ('show', ['tell', 'find']), ('gate', ['house', 'town']),
     ('deep', ['brown', 'gray']), ('gap', ['mouth', 'bowl']), ('tight', ['low', 'proud']),
     ('coast', ['south', 'main']), ('spot', ['count', 'scout']), ('round', ['count', 'load']),
     ('shine', ['throw', 'load']), ('off', ['out', 'down']), ('stray', ['sway', 'grow']),
-    ('snow', ['rain', 'mist']), ('proud', ['loud', 'slow']), ('sun', ['tide', 'light']),
+    ('snow', ['rain', 'mist']), ('proud', ['still', 'strong']), ('sun', ['tide', 'light']),
 ]
 
 def orders():

@@ -10,7 +10,7 @@ import os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 DOC = os.path.join(ROOT, 'docs', 'W4-L5-ORDERS-AND-SEAL.md')
 KEYS = [
-    ('east', ['west', 'south']), ('bell', ['boat', 'reef']), ('flew', ['grew', 'threw']), ('see', ['spot', 'find']),
+    ('east', ['west', 'south']), ('bell', ['boat', 'reef']), ('flew', ['ran', 'fell']), ('see', ['spot', 'find']),
     ('deep', ['cool', 'slow']), ('drag', ['sink', 'toss']), ('leap', ['seal', 'loop']), ('quick', ['slow', 'weak']),
     ('west', ['south', 'main']), ('pack', ['crew', 'wave']), ('next', ['last', 'then']), ('line', ['gate', 'post']),
 ]

@@ -4,6 +4,41 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-413: battle orders that need the whole sentence (Dec 24, Test 183)
+
+Status: **ready, on the wait list. It can run at any time, before or after the others**
+Prewritten code: yes, [studio-code/S-413](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-413)
+Goes with: nothing. It can share a sync with any other prompt.
+
+Why: in some battle orders only one of the three choices fits the words right next to the blank, so a student can pick it without reading the order. A few cards also show the answer a second time, or give it away with "a" or "an".
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-413: battle order check choices. Do only this task.
+
+This is prewritten code: copy studio-code/S-413 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrderCheckFixes.ts: new file, copy battleOrderCheckFixes.ts.
+- src/data/battleOrders.ts: use battleOrders.ts.edits.txt (3 edits, in order; each FIND appears once).
+Leave alone: every other file. Do not change the words of any battle order, the battle order card, its pay, its schedule, the Rift Seal or any sound clip.
+
+Must keep working: battle orders in every level from World 3 Level 5, tapping any word or choice to hear it, the second try on Expert, scout reports, the Rift Seal, save data.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Battle order choices (Claude, Dec 24, S-413): all three choices fit the words next to the blank, so a student has to read the order. The answer shows only once on the card, and "a" or "an" never gives it away. The choices in src/data/battleOrderCheckFixes.ts win over the ones in the banks. Do not change them without Claude.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-413: battle order check choices (studio-code/S-413)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and AI Studio reports one new file and 3 edits found.
+2. Play any World 6 or World 7 level to the first battle order. Tap Ready. All three choices could fit the blank, and the right one is the word you read.
+3. Sync with your next batch, or now if this is the only prompt.
+
+Claude tests after: `tools/studio-tests/s413/s413.test.mts` 7 of 7 and `s413_play.py` 42 of 42 at both sizes on the synced code.
+
+---
+
 ## S-412: scout report wording, and World 6 questions in a new order (Dec 24, Test 182)
 
 Status: **ready, on the wait list. It can run at any time, before or after the others**

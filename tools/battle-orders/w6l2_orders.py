@@ -7,22 +7,22 @@ Run: python3 -I tools/battle-orders/w6l2_orders.py [--ts | --check OUT.md]
 import os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 KEYS = [
-    ('defend', ['attack', 'forget']), ('fly', ['try', 'cry']), ('heavy', ['tiny', 'happy']),
+    ('defend', ['attack', 'forget']), ('fly', ['dive', 'drop']), ('heavy', ['tiny', 'happy']),
     ('sonic', ['solid', 'silent']), ('protect', ['forget', 'collect']), ('runway', ['railway', 'railroad']),
-    ('open', ['broken', 'secret']), ('pilot', ['tiger', 'hero']), ('try', ['cry', 'fly']),
-    ('metal', ['model', 'planet']), ('zap', ['dart', 'burn']), ('push', ['pull', 'lift']),
+    ('open', ['broken', 'secret']), ('pilot', ['tiger', 'hero']), ('try', ['race', 'plan']),
+    ('metal', ['solid', 'plastic']), ('zap', ['dart', 'burn']), ('push', ['pull', 'lift']),
     ('begin', ['finish', 'forget']), ('final', ['first', 'next']), ('radar', ['music', 'robot']),
-    ('silent', ['sunny', 'funny']), ('never', ['seven', 'river']), ('bonus', ['basket', 'button']),
+    ('silent', ['sunny', 'funny']), ('never', ['not', 'soon']), ('bonus', ['basket', 'button']),
     ('seven', ['twenty', 'fifty']), ('solid', ['silent', 'sunny']), ('visit', ['finish', 'limit']),
-    ('focus', ['music', 'bonus']), ('second', ['seven', 'sixty']), ('twenty', ['sixty', 'fifty']),
+    ('big', ['hard', 'solid']), ('second', ['final', 'first']), ('twenty', ['sixty', 'fifty']),
     ('wing', ['bot', 'jet']), ('shell', ['wing', 'tail']), ('jump', ['stop', 'miss']),
-    ('frost', ['flame', 'zap']), ('limit', ['level', 'model']), ('windy', ['sunny', 'dirty']),
-    ('sunny', ['windy', 'funny']), ('dry', ['wet', 'damp']), ('why', ['who', 'what']),
+    ('blaze', ['rock', 'storm']), ('limit', ['level', 'model']), ('windy', ['sunny', 'dirty']),
+    ('sunny', ['windy', 'funny']), ('dry', ['wet', 'damp']), ('cash', ['help', 'set']),
     ('tiny', ['heavy', 'happy']), ('navy', ['army', 'party']), ('army', ['navy', 'party']),
-    ('duty', ['party', 'plenty']), ('plenty', ['twenty', 'sixty']), ('crazy', ['funny', 'dirty']),
-    ('broken', ['open', 'frozen']), ('secret', ['signal', 'second']), ('human', ['hero', 'tiger']),
-    ('travel', ['level', 'model']), ('moment', ['model', 'metal']), ('comet', ['planet', 'cabin']),
-    ('cabin', ['comet', 'planet']), ('finish', ['begin', 'visit']), ('hero', ['zero', 'robot']),
+    ('duty', ['job', 'plan']), ('plenty', ['short', 'out']), ('crazy', ['funny', 'dirty']),
+    ('broken', ['silent', 'frozen']), ('secret', ['signal', 'second']), ('human', ['hero', 'tiger']),
+    ('travel', ['dive', 'attack']), ('moment', ['model', 'metal']), ('comet', ['planet', 'cabin']),
+    ('cabin', ['comet', 'planet']), ('finish', ['begin', 'visit']), ('hero', ['pilot', 'human']),
 ]
 
 def orders():

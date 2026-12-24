@@ -29,7 +29,7 @@ Tap choices (the key word is hidden; two wrong choices, never words of that card
 |---|---|---|
 | 1 | east | west, south |
 | 2 | bell | boat, reef |
-| 3 | flew | grew, threw |
+| 3 | flew | ran, fell |
 | 4 | see | spot, find |
 | 5 | deep | cool, slow |
 | 6 | drag | sink, toss |

@@ -8,22 +8,22 @@ Run: python3 -I tools/battle-orders/w6l5_orders.py [--ts | --check OUT.md]
 import os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 KEYS = [
-    ('beacon', ['basket', 'hornet']), ('huge', ['hug', 'cage']), ('metal', ['magnet', 'level']),
+    ('beacon', ['basket', 'hornet']), ('huge', ['heavy', 'angry']), ('metal', ['solid', 'plastic']),
     ('shell', ['shed', 'smell']), ('target', ['magnet', 'basket']), ('burn', ['turn', 'born']),
-    ('escort', ['airship', 'hornet']), ('protect', ['program', 'pilot']), ('hold', ['cold', 'gold']),
-    ('fortress', ['monster', 'hundred']), ('swarm', ['storm', 'sharp']), ('strong', ['string', 'song']),
-    ('zigzag', ['zero', 'signal']), ('twice', ['price', 'wait']), ('cannon', ['cabin', 'helmet']),
-    ('silo', ['zero', 'hero']), ('radar', ['radio', 'robot']), ('brute', ['flute', 'blue']),
-    ('crack', ['black', 'crash']), ('airship', ['spaceship', 'takeoff']), ('far', ['fur', 'farm']),
-    ('slip', ['slap', 'skip']), ('float', ['flat', 'boat']), ('robot', ['radar', 'zero']),
-    ('remember', ['understand', 'important']), ('share', ['shore', 'sharp']), ('cash', ['cast', 'crash']),
-    ('spare', ['spark', 'space']), ('scout', ['shout', 'south']), ('giant', ['lion', 'quiet']),
-    ('skyscraper', ['helicopter', 'satellite']), ('charge', ['chart', 'chance']), ('enemy', ['energy', 'animal']),
-    ('propeller', ['helicopter', 'gigantic']), ('hope', ['hop', 'home']), ('sharp', ['shark', 'share']),
+    ('escort', ['airship', 'enemy']), ('protect', ['program', 'pilot']), ('hold', ['keep', 'lock']),
+    ('fortress', ['monster', 'hundred']), ('swarm', ['storm', 'sharp']), ('strong', ['single', 'second']),
+    ('zigzag', ['bend', 'circle']), ('twice', ['first', 'hard']), ('cannon', ['cabin', 'helmet']),
+    ('far', ['back', 'down']), ('radar', ['radio', 'robot']), ('brute', ['robot', 'ray']),
+    ('crack', ['black', 'crash']), ('airship', ['spaceship', 'takeoff']), ('far', ['back', 'down']),
+    ('slip', ['run', 'fly']), ('float', ['drift', 'stop']), ('robot', ['radar', 'zero']),
+    ('remember', ['understand', 'important']), ('share', ['finish', 'begin']), ('cash', ['time', 'fuel']),
+    ('spare', ['secret', 'bonus']), ('scout', ['final', 'next']), ('giant', ['lion', 'quiet']),
+    ('skyscraper', ['helicopter', 'satellite']), ('robot', ['monster', 'pilot']), ('enemy', ['energy', 'animal']),
+    ('propeller', ['helicopter', 'gigantic']), ('hope', ['hop', 'home']), ('sharp', ['silent', 'strong']),
     ('hurt', ['hunt', 'hot']), ('brave', ['grave', 'brain']), ('quiet', ['quick', 'giant']),
-    ('coat', ['coast', 'cost']), ('melt', ['belt', 'met']), ('rift', ['lift', 'raft']),
-    ('wave', ['cave', 'save']), ('duel', ['fuel', 'cruel']), ('fantastic', ['gigantic', 'magnetic']),
-    ('near', ['next', 'clear']), ('end', ['and', 'send']), ('shut', ['shot', 'hut']),
+    ('coat', ['shell', 'skin']), ('melt', ['crack', 'pass']), ('rift', ['lift', 'raft']),
+    ('wave', ['cave', 'save']), ('duel', ['battle', 'puzzle']), ('fantastic', ['gigantic', 'magnetic']),
+    ('near', ['over', 'by']), ('end', ['beacon', 'rift']), ('shut', ['end', 'drop']),
 ]
 
 def orders():

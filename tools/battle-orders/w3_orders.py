@@ -17,7 +17,7 @@ ORDERS = [
  ("Drive them back to the cliff.", "cliff", "gate", "bend"),
  ("Stun the troll, then strike.", "stun", "trap", "chase"),
  ("Hit the troll with flame.", "flame", "stone", "rock"),
- ("Shake it off. Get back in line.", "line", "bend", "ridge"),
+ ("Shake it off. Get back in line.", "line", "time", "step"),
  ("Scan the cliff on the left.", "scan", "spot", "stun"),
  ("Chase them up the ridge.", "ridge", "bridge", "ledge"),
  ("Fling a rock at the imp.", "rock", "stone", "flame"),
@@ -50,7 +50,7 @@ ORDERS = [
  ("Bolt the gate and hold it.", "bolt", "block", "lock"),
  ("Spot the gap, then shut it.", "spot", "scan", "find"),
  ("Pack them in at the bend.", "pack", "lock", "block"),
- ("Kind of a mess. Hold the line.", "kind", "mind", "find"),
+ ("Kind of a mess. Hold the line.", "mess", "trap", "plan"),
  ("Hit the troll in the back.", "back", "gate", "end"),
 ]
 words = lambda t: re.findall(r"[A-Za-z]+", t)

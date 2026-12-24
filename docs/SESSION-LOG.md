@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (twelfth part, Opus): battle orders and reading the whole sentence
+
+Mr. Scott asked whether any battle order can be answered without reading the whole sentence, with the fixes as a prompt. Studio dfa11ff, read only. [Test 183](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Found:** yes, mostly in Worlds 6 and 7, where wrong choices were sound-alikes that do not fit the sentence.
+- **Claude's calls (reading instruction):** every choice must fit the words next to the blank. This replaces "sound-alikes where possible" from Dec 10. Recorded in [DESIGN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md) and stage 1 of [LEVEL-WORKFLOW.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md).
+- **Prompt [S-413](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)** is ready, prewritten: 173 orders, no new clips. The key lists in `tools/battle-orders/` hold the new choices, except six World 3 boss and Saltglass Shore orders that have no key list there. Shifting Sands: 16 orders fixed at the source.
+- **Left open:** the Rift Seal checks have not been looked at this way.
+- Not tested: audio by ear, a Chromebook, students.
+
+---
+
 ## Dec 24, 2026 (eleventh part, Opus): scout report questions and wording
 
 Mr. Scott asked for the scout report questions to stop all asking "What will come first?", and for the older wording to be fixed. Studio dfa11ff, read only. [Test 182](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

@@ -8,21 +8,21 @@ import os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 KEYS = [
     ('flare', ['gate', 'wall']), ('charge', ['crawl', 'sleep']), ('shock', ['blast', 'burn']),
-    ('stun', ['heal', 'feed']), ('care', ['cheer', 'dare']), ('fast', ['slow', 'late']),
+    ('stun', ['heal', 'feed']), ('care', ['hold', 'charge']), ('fast', ['slow', 'late']),
     ('burn', ['zap', 'shock']), ('near', ['far', 'lost']), ('west', ['east', 'north']),
     ('east', ['west', 'north']), ('long', ['short', 'steep']), ('bend', ['end', 'top']),
     ('care', ['luck', 'speed']), ('hide', ['horn', 'tail']), ('stare', ['sleep', 'sit']),
-    ('spare', ['last', 'big']), ('rune', ['note', 'card']), ('air', ['smoke', 'dust']),
+    ('spare', ['last', 'big']), ('read', ['find', 'get']), ('air', ['smoke', 'dust']),
     ('bear', ['deer', 'hare']), ('dash', ['crawl', 'creep']), ('cheer', ['groan', 'sneer']),
     ('soar', ['sink', 'crawl']), ('herd', ['flock', 'pack']), ('fear', ['hope', 'pain']),
     ('deep', ['flat', 'wide']), ('smoke', ['ash', 'dust']), ('dart', ['zap', 'beam']),
-    ('clear', ['dim', 'lost']), ('share', ['hoard', 'skip']), ('glare', ['grin', 'nap']),
+    ('clear', ['dim', 'lost']), ('share', ['hoard', 'skip']), ('glare', ['roar', 'charge']),
     ('slip', ['jump', 'stop']), ('snare', ['net', 'pit']), ('sharp', ['dull', 'soft']),
-    ('clear', ['fill', 'block']), ('veer', ['stop', 'spin']), ('hope', ['wish', 'plan']),
+    ('road', ['ridge', 'bend']), ('veer', ['stop', 'spin']), ('hope', ['wish', 'plan']),
     ('pack', ['herd', 'flock']), ('freeze', ['melt', 'run']), ('steep', ['flat', 'low']),
-    ('strike', ['miss', 'skip']), ('trap', ['beam', 'dart']), ('move', ['wait', 'nap']),
-    ('quick', ['slow', 'big']), ('first', ['last', 'next']), ('win', ['quit', 'flee']),
-    ('deer', ['bear', 'hare']), ('air', ['road', 'ground']), ('safe', ['lost', 'hit']),
+    ('strike', ['miss', 'skip']), ('trap', ['beam', 'dart']), ('first', ['next', 'best']),
+    ('quick', ['slow', 'big']), ('first', ['last', 'next']), ('hold', ['light', 'watch']),
+    ('deer', ['bear', 'hare']), ('air', ['road', 'ground']), ('flare', ['ridge', 'road']),
 ]
 
 def orders():

@@ -9,11 +9,11 @@ KEYS = [
     ('torch', ['trap', 'net']), ('scorch', ['skip', 'cool']), ('turn', ['top', 'stop']), ('curl', ['wall', 'hole']),
     ('heart', ['back', 'top']), ('rise', ['drop', 'sleep']), ('freeze', ['melt', 'heal']), ('road', ['gate', 'cliff']),
     ('slow', ['fast', 'quick']), ('big', ['thin', 'weak']), ('strike', ['skip', 'miss']), ('smoke', ['rain', 'snow']),
-    ('spare', ['lost', 'wet']), ('rune', ['note', 'card']), ('firm', ['back', 'still']), ('share', ['skip', 'hoard']),
-    ('past', ['back', 'home']), ('soar', ['sink', 'swim']), ('hide', ['sing', 'heal']), ('shell', ['wing', 'tail']),
-    ('charge', ['sleep', 'crawl']), ('heal', ['sing', 'swim']), ('swarm', ['storm', 'cart']), ('watch', ['run', 'road']),
+    ('spare', ['big', 'safe']), ('rune', ['map', 'plan']), ('firm', ['back', 'still']), ('work', ['load', 'cash']),
+    ('past', ['back', 'home']), ('drake', ['imp', 'shade']), ('hide', ['sing', 'heal']), ('shell', ['wing', 'tail']),
+    ('rock', ['sea', 'blaze']), ('slug', ['blaze', 'knight']), ('swarm', ['storm', 'cart']), ('watch', ['run', 'road']),
     ('plan', ['map', 'job']), ('safe', ['lost', 'hot']), ('roar', ['hiss', 'song']), ('spot', ['time', 'tool']),
-    ('first', ['last', 'next']), ('spark', ['stone', 'bird']), ('win', ['flee', 'quit']), ('hurt', ['lost', 'well']),
+    ('here', ['next', 'near']), ('spark', ['stone', 'bird']), ('win', ['flee', 'quit']), ('hurt', ['lost', 'well']),
     ('heat', ['frost', 'light']), ('near', ['far', 'west']), ('still', ['loud', 'red']), ('shut', ['grow', 'glow']),
 ]
 

@@ -4,6 +4,37 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 183: can a battle order be answered without reading it all? (Studio dfa11ff, December 24); prompt S-413
+
+Yes, some can. Claude read all 902 battle orders in the game, plus the 48 written for Shifting Sands. Blind AI readers then saw only the one or two words on each side of the blank and the three choices, with no answers.
+
+**Problems found, ranked**
+
+1. **(Rank 2, sure) Only one choice fits the words next to the blank.** The blind readers found 91 of 902. Example: "Short on ____?" with cash, cast, crash. Claude's own reading agreed on 85 and added more the readers let pass, such as "The jet will ____ in" with fly, try, cry.
+2. **(Rank 3, sure) The answer shows twice on 4 cards.** Example: "The west road and the east road join. Hold the join."
+3. **(Rank 3, sure) "a" or "an" rules out a choice on 15 cards.** Example: "An ____ can fix a cannon" with engineer, volunteer, pioneer.
+4. **(Rank 3, sure) Stock lines hide the same word every time.** "Short on cash? Read a rune." hid rune in six levels.
+
+| World | Orders | Blind readers: one choice fits | Changed by S-413 |
+|---|---|---|---|
+| 3 | 82 | 2 | 3 |
+| 4 | 204 | 14 | 25 |
+| 5 | 232 | 7 | 28 |
+| 6 | 240 | 42 | 80 |
+| 7 (Levels 1 to 3) | 144 | 26 | 37 |
+
+Why Worlds 6 and 7 are worst: their wrong choices were picked because they look or sound like the answer (hold, cold, gold), so many are the wrong kind of word for the sentence.
+
+**The fix: prompt [S-413](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), prewritten ([studio-code/S-413](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-413)).** 173 orders get new choices. The words of the orders stay the same and no clip is recorded. The blind test on the new choices (with the Shifting Sands ones) found 0 of 186 where only one choice fits; four small swaps came after that run and were checked by eye only (w6a18, w7d03, w7d11, w7d15). Six orders the readers flagged stay as they are, because Claude judged that a second choice fits ("Fight on all day").
+
+- **Shifting Sands (not built yet):** 16 orders changed in its source, `tools/battle-orders/w7l4_orders.py`.
+- **Tests on a scratch copy:** lint and build pass; `s413.test.mts` 7 of 7; `s413_play.py` 42 of 42 at 1366 x 768 and 1093 x 614 (six cards, one or more from each world). Every new choice decodes at its level, is classroom-safe and has a clip.
+- **Trade-off:** choices that fit the sentence look less like the answer than before, so these checks test reading for meaning and memory more, and close spelling less. The Forge still covers close spelling.
+- **Still true:** a student can tap Ready without reading and guess, right about 1 time in 3. A miss pays 5 crystals against 18 or 27 in World 3, so guessing pays poorly.
+- Not checked: the Rift Seal checks use the same kind of blank. Not tested: audio by ear, a Chromebook, students. The blind readers were AI, so the counts are a guide.
+
+---
+
 ## Test 182: scout reports, every question and line checked (Studio dfa11ff, December 24); prompt S-412
 
 Mr. Scott asked for scout report questions that do not all ask "What will come first?", and for the older wording to be fixed. All 74 reports were read and checked against their waves on all four difficulties.

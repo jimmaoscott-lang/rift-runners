@@ -8,21 +8,21 @@ import os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 KEYS = [
     ('throne', ['gate', 'wall']), ('beam', ['burst', 'dart']), ('smoke', ['ash', 'dust']),
-    ('eye', ['hand', 'foot']), ('join', ['bend', 'end']), ('dart', ['zap', 'beam']),
-    ('jump', ['slip', 'hop']), ('first', ['third', 'last']), ('west', ['east', 'north']),
+    ('see', ['find', 'stop']), ('west', ['north', 'south']), ('dart', ['zap', 'beam']),
+    ('jump', ['slip', 'hop']), ('wave', ['squad', 'shade']), ('west', ['east', 'north']),
     ('east', ['west', 'north']), ('swarm', ['skip', 'pass']), ('horn', ['bell', 'drum']),
     ('more', ['less', 'few']), ('score', ['miss', 'drop']), ('slow', ['quick', 'big']),
-    ('quick', ['slow', 'big']), ('store', ['bit', 'scrap']), ('rune', ['note', 'card']),
+    ('quick', ['slow', 'big']), ('store', ['bit', 'scrap']), ('short', ['low', 'light']),
     ('worm', ['bug', 'snake']), ('read', ['run', 'hide']), ('soar', ['sink', 'crawl']),
-    ('roar', ['hiss', 'growl']), ('burst', ['dart', 'zap']), ('frost', ['flame', 'zap']),
+    ('roar', ['hiss', 'growl']), ('burst', ['dart', 'zap']), ('slug', ['mite', 'drake']),
     ('mite', ['knight', 'drake']), ('glass', ['stone', 'sand']), ('swap', ['save', 'lock']),
-    ('worst', ['best', 'last']), ('wore', ['lost', 'had']), ('wall', ['pool', 'gate']),
-    ('pool', ['wall', 'road']), ('herd', ['flock', 'pack']), ('three', ['two', 'five']),
-    ('worth', ['lost', 'cheap']), ('slip', ['jump', 'stop']), ('join', ['bend', 'end']),
-    ('wear', ['lift', 'help']), ('war', ['bell', 'drum']), ('fell', ['fled', 'won']),
-    ('beam', ['burst', 'dart']), ('move', ['wait', 'nap']), ('thick', ['thin', 'dim']),
+    ('worst', ['best', 'last']), ('wore', ['chose', 'saw']), ('wall', ['pool', 'gate']),
+    ('pool', ['wall', 'road']), ('mite', ['imp', 'beast']), ('three', ['two', 'five']),
+    ('keep', ['make', 'hold']), ('slip', ['jump', 'stop']), ('join', ['bend', 'end']),
+    ('wear', ['knock', 'bring']), ('war', ['bell', 'drum']), ('fell', ['fled', 'won']),
+    ('beam', ['burst', 'dart']), ('move', ['shot', 'trap']), ('thick', ['thin', 'dim']),
     ('back', ['top', 'end']), ('knight', ['mite', 'drake']), ('win', ['quit', 'flee']),
-    ('wasp', ['bat', 'hawk']), ('work', ['sleep', 'game']), ('safe', ['lost', 'hit']),
+    ('wasp', ['bat', 'hawk']), ('work', ['part', 'best']), ('throne', ['gate', 'road']),
 ]
 
 def orders():

@@ -8,21 +8,21 @@ import os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 KEYS = [
     ('airport', ['market', 'garden']), ('west', ['east', 'north']), ('shell', ['wing', 'tail']),
-    ('bridge', ['ledge', 'ridge']), ('dock', ['shore', 'gate']), ('hub', ['top', 'end']),
+    ('bridge', ['ledge', 'ridge']), ('west', ['north', 'south']), ('hub', ['top', 'end']),
     ('build', ['stand', 'sit']), ('attack', ['follow', 'forget']), ('drone', ['bot', 'wing']),
     ('target', ['signal', 'problem']), ('zap', ['dart', 'burn']), ('dart', ['zap', 'blast']),
     ('signal', ['target', 'button']), ('first', ['last', 'next']), ('reach', ['miss', 'stop']),
-    ('forget', ['follow', 'collect']), ('slow', ['fast', 'quick']), ('rune', ['note', 'card']),
+    ('forget', ['follow', 'collect']), ('slow', ['fast', 'quick']), ('short', ['low', 'light']),
     ('basket', ['bottom', 'cannon']), ('best', ['worst', 'last']), ('bottom', ['border', 'basket']),
     ('sunlight', ['moonlight', 'midnight']), ('plastic', ['silver', 'garden']), ('escape', ['attack', 'rescue']),
-    ('hound', ['bot', 'wing']), ('charge', ['crawl', 'sleep']), ('smoke', ['ash', 'dust']),
+    ('hound', ['bot', 'wing']), ('hit', ['trap', 'stop']), ('shade', ['bot', 'wing']),
     ('frost', ['flame', 'zap']), ('follow', ['forget', 'attack']), ('wing', ['bot', 'shade']),
     ('midnight', ['sunset', 'sunlight']), ('storm', ['wind', 'rain']), ('airship', ['airport', 'spaceship']),
     ('collect', ['forget', 'connect']), ('cannon', ['magnet', 'basket']), ('common', ['normal', 'perfect']),
     ('kind', ['wave', 'spot']), ('border', ['bottom', 'pattern']), ('sunset', ['sunrise', 'midnight']),
     ('dive', ['crawl', 'sleep']), ('problem', ['contest', 'pattern']), ('crash', ['wait', 'nap']),
-    ('magnet', ['cannon', 'helmet']), ('first', ['last', 'next']), ('win', ['quit', 'flee']),
-    ('long', ['short', 'thin']), ('trap', ['drone', 'dart']), ('safe', ['lost', 'hit']),
+    ('magnet', ['cannon', 'helmet']), ('first', ['last', 'next']), ('dock', ['hub', 'bridge']),
+    ('long', ['short', 'thin']), ('trap', ['drone', 'dart']), ('airport', ['dock', 'bridge']),
 ]
 
 def orders():

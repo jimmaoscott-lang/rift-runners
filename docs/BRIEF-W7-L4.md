@@ -185,7 +185,7 @@ Robot sweeps, 2 seeds (`results/c_k06`, `results/draft`; Hard on 4 seeds in `res
 - **A root:** "A root is the main part of a word. Find the root, then read the parts round it." Spanish note: la raíz es la parte principal.
 
 **Cards a student reads** ([docs/W7-L4-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-ORDERS.md); `check_passages.py` 0 flags, 237 distinct words; order tool `tools/battle-orders/w7l4_orders.py`, 48 orders ok)
-- 48 battle orders, 5 a battle, 12 for each lock. Every pool word is a key or a tap choice.
+- 48 battle orders, 5 a battle, 12 for each lock. Every pool word is a key or a tap choice, except perform (dropped as a choice Dec 24, Test 183, because it never fit a sentence).
 - 6 scout reports, cause and effect, four kinds of question, Hide for bonus (the World 7 rules). They follow the draft waves and say "a sand wraith or two" where Easy sends one.
 - **Names on the cards:** "the ion beam", "the sand wraith" or "the wraith", "solid", "the shadow twin" or "the twin", "two wisps", "the fork", "the west road", "the east road", "the sand pit", "the vault", "the camp", "a ring of light". No card says laser, prism, phase or crystal. The level's title, Shifting Sands, is a name on the map screen, as every level title is.
 - Intel and tower cards (no audio in World 7; the teacher read-aloud setting still works):
