@@ -166,6 +166,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Mic test of later levels (blends, digraphs, long vowels) as they are built
 - [ ] Level card story paragraph gets a speaker: moved to the final static story pass, since its audio and text are redone then
 
+- [ ] Test 174: in a 1093 x 500 window the pause, speed and Stop buttons drop to a second row during a wave and cover part of the top road
+- [ ] Test 71: make the kill crystal gauge text larger (label 12 px, number 14 px today)
+- [ ] Test 71: record a Leda line for the kill crystal tip; it uses the computer voice today
+- [ ] Test 68: the Forge shows students "Voice check: Azure sound scoring"; reword it in a later Forge text pass
+- [ ] Optional, paused (Mr. Scott, Dec 15): the Leda clip trial (`tools/leda-trial/make_clips.py`, written and not run; the saved key needs its header changed to x-goog-api-key first). He records with AI Studio as usual for now
+
 ## Code cleanup (one prompt at a time, game must play the same after each)
 
 - [ ] C-1: Speech scoring rule table. Today `scoreAzureWord` in `src/lib/speech.ts` is one 750-line function with a hand-written block per sound family. Turn it into one shared checker plus a table of rules, so new sounds (Worlds 4 to 8) are new table rows (Opus designs the table)
@@ -206,5 +212,6 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 The old Claude build stays live at https://jimmaoscott-lang.github.io/rift-runners/ as a backup. No new work goes into it. Its unfinished steps (painted battlefield 3c to 3g, art work orders, Boot Camp, difficulty dials) are replaced by the Studio build, which already has those features.
 
 - [ ] Rift Seal (Dec 19 talk, DESIGN.md "Rift Seal: practice, privacy and the tap path")
+  - [ ] Held until the records show a need, and ask Mr. Scott for a go-ahead first: the read again list and the teacher scoring screen
   - [ ] By hand: a headset mic with a low voice on a Chromebook (the "too quiet" fallback may need tuning)
   - [ ] Check the Anchor badge on every new map in its brief (S-272 Charger Ridge, S-300 Skyport Docks)
