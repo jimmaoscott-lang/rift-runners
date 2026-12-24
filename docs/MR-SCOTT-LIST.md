@@ -45,6 +45,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] 6. Email IT about the blocked addresses, a student login and a test Chromebook, if you have not. Details: [IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md).
 - [ ] 7. Clips for the Overlord Spire victory video.
 - [ ] 8. Read the [cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) and say what to change.
+- [ ] 8a. By hand, report only problems ([Test 139](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): read one Rift Seal aloud on the mic with a headset and tap Show my score; do the tap path once on Normal; miss a word three times in the Forge on the real mic and finish the voice check once with a saved fit and once closed with nothing saved.
+- [ ] 8b. On a part screen, listen to the five new Rift Scan clips; read one Rift Seal aloud twice on the mic.
+- [ ] 8c. Play Mistveil Gorge on Easy at about half right and check locks no longer close beside "Now 50%". Check the bonus waves choice after a boss level win.
 
 ## Before students use it
 
