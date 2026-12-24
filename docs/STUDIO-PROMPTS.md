@@ -4,6 +4,360 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## W7-L4 Shifting Sands: the Words batch and the World batch (stage 2, Dec 24)
+
+Run one prompt at a time, in this order. The code was tested on Studio 1e670fa, alone and together with S-404, S-412, S-413 and S-414.
+
+**Words batch**
+1. **S-415** (tiles, eight rule cards, mic rule). No sync.
+2. **S-416** (the level, its words, locks and battle orders). S-413 must be in first. No sync.
+3. **S-417** (89 word clips and 8 rule lines). **Sync now.**
+4. **S-418** (63 clips: tap choices, base words, card words). **Sync now.**
+
+**World batch** (needs S-416 and the three pictures W7-L4-B, C and D from the [art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md). It does not wait for the clips)
+1. **S-420** (Ion Beam, Sand Wraith, Shadow Twin). No sync.
+2. **S-421** (map, waves and health). No sync.
+3. **S-422** (scout reports). **Sync now.**
+4. **S-423** (how the beam, the wraith and the twin look). **Sync now.**
+
+Then tell Claude for the stage 6 test. The third batch (Build C, fixes and balance) is written after that test. There is no S-419.
+
+---
+
+## S-415: longer endings and roots: tiles, eight rule cards and the mic rule
+
+Status: ready
+Prewritten code: yes, [studio-code/S-415](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-415)
+Goes with: W7-L4 stage 3 (Build A, Words). First in the batch. S-406 must be built (it is). No sync.
+
+Why: Shifting Sands teaches -tion, -sion, -ture, -able, -ible and eight Latin roots. The tiles, the rule cards and the mic need to know them.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-415: longer endings and roots. Do only this task. S-406 must already be built: if src/lib/speech.ts has no function named clearSoundDoubt, stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-415 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/partWords.ts: a new file. Copy partWords.ts there, whole.
+- src/components/BattleHUD.tsx, src/components/RuneForgePanel.tsx, src/lib/audio.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/lib/speech.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
+Do not copy S-415.patch or s415.test.mts.
+Leave alone: every other file. Speech checking, tiles, tap choices and cards of every older level must work as before. Do not change voice fits or save data.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 7 words may end in -tion, -sion, -ture, -able or -ible, or hold a root (port, struct, ject, rupt, spect, dict, tract, form). The ending is always one tile and plays the ending; a root is one tile and plays the root. The rest of the word is split into its beats (in, spec, tion). (Claude, Dec 24, S-415)
+- Eight new rule cards: -tion and -sion, -ture, -able and -ible, what a root is, and four cards with two roots each. A root word shows the card that says what a root is once, then the card for its own root. (Claude, Dec 24, S-415)
+- When the mic hears the first part of a Shifting Sands word clearly and no ending (inspect for inspection), the Forge asks a Sound check and does not count a miss. Another ending (reader for readable) is a miss. (Claude, Dec 24, S-415)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-415: longer endings and roots (studio-code/S-415)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and AI Studio reports one new file and every edit found.
+2. Nothing new shows yet. Open Gilded Crypt and read one word: tiles, choices and the mic work as before.
+3. Do not sync yet. Run S-416.
+
+Claude tests after: Studio equals studio-code/S-415; s415.test.mts 6 of 6; `mic_same.mts` 0 different on 7,792 saved lines.
+
+---
+
+## S-416: Shifting Sands words, locks and battle orders
+
+Status: ready
+Prewritten code: yes, [studio-code/S-416](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-416)
+Goes with: W7-L4 stage 3 (Build A, Words). Run after S-415. S-413 must be built before it. No sync.
+
+Why: The fourth World 7 level: its words, four locks, scene captions and 48 battle orders.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-416: Shifting Sands words, locks and battle orders. Do only this task. S-415 and S-413 must already be built: if src/data/partWords.ts or src/data/battleOrderCheckFixes.ts is missing, stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-416 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-416.patch or s416.test.mts.
+Leave alone: every other file. Every older level must stay as it is. The Shifting Sands painting is already in src/assets/images; do not change it.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 7 Level 4 is Shifting Sands, with 64 real words and 12 made-up words from Claude's list only, and four Rift Locks: -tion with -sion, -ture, -able with -ible, and roots. (Claude, Dec 24, S-416)
+- Shifting Sands cards call the Ion Beam "the ion beam", the Sand Wraith "the sand wraith" or "the wraith", what the beam does to it "solid", the Shadow Twin "the shadow twin" or "the twin", and the level "the vault". (Claude, Dec 24, S-416)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-416: Shifting Sands words, locks and battle orders (studio-code/S-416)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The title page shows World 7 with Level 4, Shifting Sands. It looks like Gilded Crypt until S-421. That is fine.
+3. Start it: the four locks say -tion, -sion, then -ture, then -able, -ible, then roots.
+4. Miss a word on purpose: its card opens.
+5. Do not sync yet. Some words use the robot voice until S-417 and S-418.
+
+Claude tests after: Studio equals studio-code/S-416; s416.test.mts 5 of 5; `tools/studio-tests/w7l4/w7l4_words_play.py` 31 of 31 at both sizes.
+
+---
+
+## S-417: Shifting Sands clips: words, made-up words, twenty word parts and eight rule lines
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W7-L4 stage 3 (Build A, Words). Run after S-416. **Sync now.** Uses voice credits.
+
+Why: Every word and made-up word needs a recorded voice, plus the lines on the eight new rule cards.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-417: record 89 new clips into words2 and 8 rule lines into ui. Audio only: change no code. Do only this task. S-416 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio and UI sounds.
+
+Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has (893, or 915 when S-407 is done).
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w7l4-word-ipa.json in the rift-runners repo: 89 keys. Record every key in that file except _note, using the key exactly as the clip name. "ipa" is how it must sound; "say" is a hint for how to say it.
+   Watch these:
+   - The ending must be heard clearly at the end of every word. Never drop it.
+   - tension, expansion and extension end in SHUN. invasion, explosion and version end in ZHUN, with the buzzing sound in the middle of "measure".
+   - picture is PIK-cher, with a clear k. Never "pitcher". capture keeps its p, structure its k (never "stricture"), fracture its k.
+   - readable is REE-duh-bul. washable, fixable and portable have three beats; the ending is quick, never "able" as in "I am able".
+   - export is EKS-port, loud at the start. perform is per-FORM, never "preform". contradict is kahn-truh-DIKT.
+   - The 20 keys that start with syl: are word parts alone, short and clear. The "say" line shows the sound. No word before or after them. syl:fea is "fee". syl:ni is "nih", never "nye". syl:able is "uh-bul", never "able".
+   For the made-up words in this table skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column). Give the voice ONLY the "Say this" text, never the key spelling. Capital letters mark the loud part.
+   | Key name | Say this | Must sound like | Must NOT sound like |
+   | zumption | ZUMP-shun | ZUMP, then SHUN as at the end of "action": UMP as in "jump" /ˈzʌmpʃən/ | zumpture, zump alone, zamption |
+   | zumpable | ZUMP-uh-bul | ZUMP, then UH-BUL as at the end of "readable": UMP as in "jump" /ˈzʌmpəbəl/ | zumption, zump alone |
+   | zockture | ZOCK-cher | ZOCK, then CHER as at the end of "picture": ZOCK rhymes with "rock" /ˈzɑktʃɚ/ | zoction, zock alone, zacture |
+   | zockable | ZOCK-uh-bul | ZOCK, then UH-BUL as at the end of "readable": ZOCK rhymes with "rock" /ˈzɑkəbəl/ | zocture, zock alone |
+   | flimption | FLIMP-shun | FLIMP, then SHUN as at the end of "action": IMP as in "limp" /ˈflɪmpʃən/ | flimpture, flimp alone, flumption |
+   | blaption | BLAP-shun | BLAP, then SHUN as at the end of "action": BLAP rhymes with "clap" /ˈblæpʃən/ | blapture, blap alone, bloption |
+   | vumpture | VUMP-cher | VUMP, then CHER as at the end of "picture": UMP as in "jump" /ˈvʌmptʃɚ/ | vumption, vump alone, vampture |
+   | shogture | SHOG-cher | SHOG, then CHER as at the end of "picture": SHOG rhymes with "dog" /ˈʃɑɡtʃɚ/ | shogment, shog alone |
+   | plishible | PLISH-uh-bul | PLISH, then UH-BUL as at the end of "visible": PLISH rhymes with "wish" /ˈplɪʃəbəl/ | plishture, plish alone |
+   | prestruct | pree-STRUCT | a long PREE, as in "prepaid", then STRUCT as in "construct" /pɹiˈstɹʌkt/ | construct, unstruct, struct alone |
+   | misrupt | miss-RUPT | MISS as in "mistake", then RUPT as in "erupt" /mɪsˈɹʌpt/ | disrupt, erupt, rupt alone |
+   | unject | un-JECT | UN as in "under", then JECT as in "reject" /ʌnˈdʒɛkt/ | inject, eject, ject alone |
+2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Rule clips, 8, recorded and packed into public/assets/audio/ui/sprite.mp3 and its manifest like the other rule clips. The text to say is below. Say each ending and root as it sounds in a word, never the letter names: -tion is "shun", -sion is "shun", -ture is "cher", -able and -ible are "uh-bul".
+   rule.tion_sion.v1: "T, I, O, N says shun: action, station. S, I, O, N says shun or zhun: tension, invasion." (here only, say the four letter names)
+   rule.ture.v1: "T, U, R, E says cher: picture, future." (here only, say the four letter names)
+   rule.able.v1: "The endings -able and -ible mean can be: read, readable. You can see it, so it is visible."
+   rule.roots.v1: "A root is the main part of a word. Find the root, then read the parts round it."
+   rule.port_struct.v1: "Port means carry: a report carries news back. struct means build: construct."
+   rule.ject_rupt.v1: "Ject means throw: reject, throw back. rupt means break: erupt, break out."
+   rule.spect_dict.v1: "Spect means look: inspect, look into. dict means say: predict, say before."
+   rule.tract_form.v1: "Tract means pull: subtract, pull away. form means shape: inform."
+   In the root lines say each root as one clear beat: struct, jekt, rupt, spekt, dikt, trakt.
+5. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 89 more "en" clips than before you started (982, or 1004 when S-407 is done). None of the 89 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-418 records.
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-417: Shifting Sands clips: words, made-up words, twenty word parts and eight rule lines (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words2 has 89 more clips and words/ is closed. If it left any clip out, tell Claude which ones.
+2. In Shifting Sands, tap a word: you hear the recorded voice. Miss a word on purpose: its rule card plays a recorded line.
+3. **Sync now.** Then run S-418.
+
+Claude tests after: words2 gains exactly the 89 keys at its end, nothing else moved; ui gains the 8 rule ids; words/ unchanged; check:audio.
+
+---
+
+## S-418: Shifting Sands clips: tap choices, base words and card words
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W7-L4 stage 3 (Build A, Words). Run after S-417. **Sync now.** Uses voice credits.
+
+Why: Students hear each tap choice beside the real word, and can tap any word on a card.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-418: record 63 new clips into words2. Audio only: change no code. Do only this task. S-417 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has.
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. There are two lists in the rift-runners repo: docs/drafts/w7l4-choice-ipa.json (44 keys) and docs/drafts/w7l4-card-ipa.json (19 keys). Record every key in both files except _note, using the key exactly as the clip name. If words2 already has the key twin (S-407 records it too), skip it. "ipa" is how it must sound; "say" is a hint for how to say it.
+   Watch these:
+   - Tap choices differ from the real word only in one part, so every part must be clear.
+   - contract is KAHN-tract, the paper. subject is SUB-ject, the school kind. Both are loud at the start. permit is per-MIT, loud at the end.
+   - fusion ends in ZHUN. caption, fraction and nation end in SHUN.
+   - create has two beats, kree-ATE. feat sounds the same as feet. ion is EYE-un.
+   - sense and tense end in a clear s, never z. fears, cards, turns, stays and twins end in a z sound. wraiths is RAYTHS.
+   For the made-up words in this table skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column). Give the voice ONLY the "Say this" text, never the key spelling. Capital letters mark the loud part.
+   | Key name | Say this | Must sound like | Must NOT sound like |
+   | flimpture | FLIMP-cher | FLIMP, then CHER as at the end of "picture": IMP as in "limp" /ˈflɪmptʃɚ/ | flimption, flimp alone |
+   | blapture | BLAP-cher | BLAP, then CHER as at the end of "picture": BLAP rhymes with "clap" /ˈblæptʃɚ/ | blaption, blap alone |
+   | vumption | VUMP-shun | VUMP, then SHUN as at the end of "action": UMP as in "jump" /ˈvʌmpʃən/ | vumpture, vump alone |
+   | shogment | SHOG-ment | SHOG, then MENT as at the end of "shipment": SHOG rhymes with "dog" /ˈʃɑɡmənt/ | shogture, shog alone |
+   | plishture | PLISH-cher | PLISH, then CHER as at the end of "picture": PLISH rhymes with "wish" /ˈplɪʃtʃɚ/ | plishible, plish alone |
+   | preject | pree-JECT | a long PREE, as in "prepaid", then JECT as in "reject" /pɹiˈdʒɛkt/ | project, reject, unject |
+   | unstruct | un-STRUCT | UN as in "under", then STRUCT as in "construct" /ʌnˈstɹʌkt/ | instruct, prestruct |
+   | misject | miss-JECT | MISS as in "mistake", then JECT as in "reject" /mɪsˈdʒɛkt/ | eject, unject |
+   | unrupt | un-RUPT | UN as in "under", then RUPT as in "erupt" /ʌnˈɹʌpt/ | erupt, misrupt |
+2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 63 more "en" clips than before you started (62 when twin was already there). None of the new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest", except a key S-417 left out.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-418: Shifting Sands clips: tap choices, base words and card words (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words2 has 63 more clips (62 if S-407 was done first). If it left any clip out, tell Claude which ones.
+2. In Shifting Sands, tap the choices on a word: each plays a recorded voice, and none sounds like the real word.
+3. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
+
+Claude tests after: words2 gains exactly the new keys, nothing else moved; every card word has a clip (CLIPS=1 `w7l4_words_play.py`); rebuild the listening page and the learning card page (stage 4).
+
+---
+
+## S-420: Ion Beam, Sand Wraith and Shadow Twin
+
+Status: ready
+Prewritten code: yes, [studio-code/S-420](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-420)
+Goes with: W7-L4 stage 5 (Build B, World). First in the batch. S-416 must be built. No sync.
+
+Why: The new tower and the two new creatures, the same in the game and in the Balance Lab.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-420: Ion Beam, Sand Wraith and Shadow Twin. Do only this task. S-416 must already be built.
+
+This is prewritten code: copy studio-code/S-420 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/balance/bot.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/balance/planned/plannedLevels.ts, src/balance/sim.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
+Do not copy S-420.patch or s420_422.test.mts.
+The pictures: after the edits, open src/game/sprites.ts. Three lines are marked "S-420 stand-in". In src/assets/images find the files whose names start with sprite_ion_beam_, sprite_sand_wraith_ and sprite_shadow_twin_, and point the lines ion, sandwraith and shadowtwin at them. That is the only change to the copied code you may make. If one of the three files is missing, leave its line as it is and tell Mr. Scott which one.
+Leave alone: every other file. Do not change any picture. Every older level, tower and creature must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Only light (Laser Turret, Prism Tower, Orbital Laser, Ion Beam), Meteor and the Mega Rune Forge hurt a Sand Wraith. Other towers do not aim at it. An Ion Beam hit makes it solid for 3 seconds, and then every tower can hit it. (Mr. Scott and Claude, Dec 24, S-420)
+- The Ion Beam holds one creature, on the ground or in the air, and gets stronger the longer it stays. The beam is steady and never blinks. Ion Spear is open now; Ion Storm opens in World 8. (Claude, Dec 24, S-420)
+- The Shadow Twin is hidden until it is inside a ring of light, except on Easy. A beaten twin leaves two Glyph Wisps. (Claude, Dec 24, S-420)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-420: Ion Beam, Sand Wraith and Shadow Twin (studio-code/S-420)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and AI Studio names the three picture files it used.
+2. Play any older level for one wave: it works as before.
+3. Do not sync yet. Run S-421.
+
+Claude tests after: Studio equals studio-code/S-420 except the three picture lines; s420_422.test.mts after S-422; golden plans 0 moved; check each sprite for gaps where the background was taken away.
+
+---
+
+## S-421: Shifting Sands map, waves and health
+
+Status: ready
+Prewritten code: yes, [studio-code/S-421](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-421)
+Goes with: W7-L4 stage 5 (Build B, World). Run after S-420. No sync.
+
+Why: The traced map with its fork, its tower ground, seven waves, and the health the smart plans set.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-421: Shifting Sands map, waves and health. Do only this task. S-420 must already be built.
+
+This is prewritten code: copy studio-code/S-421 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts, src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-421.patch.
+Leave alone: every other file. The Shifting Sands painting is already in src/assets/images; do not change it. Every older level must play as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Shifting Sands has one rift and one road that splits in two at the fork. No tower stands on the sand pit or the sunken floor. (Mr. Scott and Claude, Dec 24, S-421)
+- Shifting Sands health: Easy 0.20, Normal 0.28, Hard 0.38, Expert 0.40 with 10% more creatures; 760 start crystals. Easy and Normal have their own wave lists. The Chrono Tower does two fifths of its harm here, as at Gilded Crypt. (Claude, Dec 24, smart plans on the traced map, S-421)
+- On Shifting Sands the Rift Anchor badge sits to the left of the lamp post, as at Gilded Crypt. (Claude, Dec 24, S-421)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-421: Shifting Sands map, waves and health (studio-code/S-421)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Shifting Sands: one purple rift at the top left, one cream road that splits round a swirl of sand, and "Rift Anchor 20/20" beside the lamp post.
+3. Try to place a tower on the sand pit: the game says "No tower can stand on the sand pit".
+4. Start Wave 1: creatures take both roads after the fork.
+5. Do not sync yet. Run S-422.
+
+Claude tests after: Studio equals studio-code/S-421; `built_vs_draft.mts` 0 different; `tools/studio-tests/w7l4/w7l4_play.py`; the Anchor badge at 1366 x 650 and 1093 x 500.
+
+---
+
+## S-422: Shifting Sands scout reports
+
+Status: ready
+Prewritten code: yes, [studio-code/S-422](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-422)
+Goes with: W7-L4 stage 5 (Build B, World). Run after S-421. **Sync now.**
+
+Why: Six scout reports, each with a cause and effect question.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-422: Shifting Sands scout reports. Do only this task. S-421 must already be built.
+
+This is prewritten code: copy studio-code/S-422 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy S-422.patch.
+Leave alone: every other file. Every older level's scout reports must stay as they are.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Shifting Sands scout reports ask about cause and effect, as at Gilded Crypt: why to plan for more beasts, what hurts a sand wraith, what the ion beam does to it, why one kind of cannon is not enough. (Claude, Dec 24, S-422)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-422: Shifting Sands scout reports (studio-code/S-422)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Shifting Sands to Wave 2: a scout report opens and asks "Why must you plan for more beasts than you see? A shadow twin ...".
+3. **Sync now.** Then run S-423.
+
+Claude tests after: Studio equals studio-code/S-422; s420_422.test.mts 8 of 8; w7l4_play.py 39 of 39 at both sizes.
+
+---
+
+## S-423: Shifting Sands looks
+
+Status: ready
+Prewritten code: no (look only)
+Goes with: W7-L4 stage 5. Run after S-422 is synced. **Sync now.**
+
+Why: Claude's code draws a plain beam and a plain see-through wraith. The look is AI Studio's job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-423: Shifting Sands looks. Do only this task. S-422 must already be built and synced.
+
+All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-420 look".
+1. The Ion Beam's beam (drawIonBeams). A smooth, steady violet-white beam from the smallest glass ring of the tower to the creature it holds. It starts thin and grows a little wider as beamStacks goes up, never more than twice as wide. Soft edges, no white flash, nothing that lights up the screen.
+2. Ion Spear (specialty B). The same beam, a little thicker with a brighter core.
+3. The Sand Wraith while it is sand. A little see-through, with a few loose grains of sand that trail behind it and fade in 0.6 seconds.
+4. The Sand Wraith while it is solid. Plain and full, with a soft, steady violet-white edge. Use solidVis (0 to 1) to fade between the two looks. Keep the word "SOLID!".
+5. The Sand Wraith's drift. Smooth and gliding, with no steps.
+6. The Shadow Twin's run. Quick and low. When it breaks, a soft puff of dark smoke that fades in 0.5 seconds. Keep the word "SPLIT!".
+No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): no grains, no smoke and no drift; the beam and the solid edge still show, and stay steady. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, at most 4 grains on each wraith, and reuse offscreen pictures for the solid edge (getGammaGlowSprite shows how).
+Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not change how faint a hidden Shadow Twin is. Do not move the Rift Anchor badge or the Rift label. Do not change the three pictures. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-423: Shifting Sands looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Shifting Sands on Easy and build an Ion Beam: a steady violet-white beam stays on one creature. A Sand Wraith it hits turns plain and solid, then fades back to sand. Nothing flashes.
+3. You like how it looks. If one thing is off, tell AI Studio directly.
+4. **Sync now.** Then tell Claude.
+
+Claude tests after: diff is drawing only; s420_422.test.mts; w7l4_play.py at both sizes, normal and calm motion; frames of the beam and the solid edge checked for flicker; drawing time.
+
+---
+
 ## S-414: Rift Seal questions that need the passage (Dec 24, Test 184)
 
 Status: **ready, on the wait list. It can run at any time, before or after the others**
@@ -40,7 +394,7 @@ Claude tests after: `tools/studio-tests/s414/s414.test.mts` 7 of 7 and `s414_pla
 
 ## S-413: battle orders that need the whole sentence (Dec 24, Test 183)
 
-Status: **ready, on the wait list. It can run at any time, before or after the others**
+Status: **ready, on the wait list. Run it before S-416**
 Prewritten code: yes, [studio-code/S-413](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-413)
 Goes with: nothing. It can share a sync with any other prompt.
 
@@ -110,7 +464,7 @@ Claude tests after: `tools/studio-tests/s412/s412.test.mts` 7 of 7 and `s412_pla
 
 ## S-411: Worlds 1 to 5 mic rule, a doubtful vowel opens the Sound check (Dec 24, Test 181)
 
-Status: **ready, on the wait list. Run it after S-406, never before**
+Status: built (Studio 1e670fa, Dec 24): the code equals studio-code/S-411 exactly. Mr. Scott checks the Done when list with a headset. Do not run again.
 Prewritten code: yes, [studio-code/S-411](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-411)
 Goes with: S-406 (must be built first). It can run before or after S-404. Sync after it.
 
@@ -350,7 +704,7 @@ Claude tests after: clip lengths and cut edges (`tools/rule-card-check/clip_chec
 
 ## S-406: World 6 mic rule, second pass (Dec 24, Test 178)
 
-Status: **ready, on the wait list** (Mr. Scott, Dec 24: no AI Studio time now; run it when time opens up)
+Status: built (Studio 1e670fa, Dec 24): the code equals studio-code/S-406 exactly. Mr. Scott checks the Done when list with a headset. Do not run again.
 Prewritten code: yes, [studio-code/S-406](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-406)
 Goes with: nothing else. Run it any time, alone, then sync. It does not wait for S-404, and S-404 can still run after it.
 

@@ -1,0 +1,405 @@
+diff -ruN -x assets n415/src/data/battleOrders.ts n416/src/data/battleOrders.ts
+--- a/src/data/battleOrders.ts	2026-12-24 08:56:34.620056871 +0000
++++ b/src/data/battleOrders.ts	2026-12-24 08:56:34.977589533 +0000
+@@ -1021,6 +1021,61 @@
+   { id: 'w7b48', text: "The line of golems seems endless.", key: 'endless', others: ['helpless', 'harmless'] },
+ ];
+ 
++// S-416 (Claude, Dec 24): Shifting Sands battle orders, from docs/W7-L4-ORDERS.md (48, checked decodable for W7-L4 with
++// tools/word_plan/check_passages.py; keys from tools/battle-orders/w7l4_orders.py). The Ion Beam is "the ion beam", the Sand
++// Wraith "the wraith", what the beam does to it "solid", the Shadow Twin "the twin", the Rift Anchor "the camp". Do not
++// change an order, key or choice without Claude.
++export const W7_L4_BATTLE_ORDERS: BattleOrder[] = [
++  { id: 'w7d01', text: "Take action before the first wave.", key: 'action', others: ['aim', 'direction'] },
++  { id: 'w7d02', text: "Hold your station by the fork.", key: 'station', others: ['ground', 'cannon'] },
++  { id: 'w7d03', text: "Any motion in the sand can be a wraith.", key: 'motion', others: ['action', 'version'] },
++  { id: 'w7d04', text: "The road splits, so each beast picks a direction.", key: 'direction', others: ['protection', 'prediction'] },
++  { id: 'w7d05', text: "A ring of light is your protection from hidden twins.", key: 'protection', others: ['escape', 'defender'] },
++  { id: 'w7d06', text: "Make an inspection of each road after each wave.", key: 'inspection', others: ['example', 'enemy'] },
++  { id: 'w7d07', text: "The construction of a new cannon takes just a moment.", key: 'construction', others: ['inspection', 'eruption'] },
++  { id: 'w7d08', text: "The prediction was right. Wraiths led the wave.", key: 'prediction', others: ['protection', 'direction'] },
++  { id: 'w7d09', text: "An eruption of sand hid the west road.", key: 'eruption', others: ['explosion', 'expansion'] },
++  { id: 'w7d10', text: "Each scout card has information on the next wave.", key: 'information', others: ['inspection', 'construction'] },
++  { id: 'w7d11', text: "The invasion will end at the camp if you do not stop it.", key: 'invasion', others: ['explosion', 'departure'] },
++  { id: 'w7d12', text: "An explosion goes right past a wraith until the ion beam makes it solid.", key: 'explosion', others: ['invasion', 'extension'] },
++  { id: 'w7d13', text: "Picture the fork in your mind before you plan.", key: 'picture', others: ['capture', 'inspect'] },
++  { id: 'w7d14', text: "The future of the vault rests on this fight.", key: 'future', others: ['nature', 'feature'] },
++  { id: 'w7d15', text: "It is the nature of sand to shift.", key: 'nature', others: ['tension', 'culture'] },
++  { id: 'w7d16', text: "Do not let the wraiths capture the camp.", key: 'capture', others: ['fracture', 'inspect'] },
++  { id: 'w7d17', text: "A mixture of light and blasts is the best plan.", key: 'mixture', others: ['picture', 'moisture'] },
++  { id: 'w7d18', text: "A wraith is a creature made of sand.", key: 'creature', others: ['feature', 'furniture'] },
++  { id: 'w7d19', text: "An adventure in the vault is never safe.", key: 'adventure', others: ['explosion', 'invasion'] },
++  { id: 'w7d20', text: "The camp is the last structure left standing.", key: 'structure', others: ['texture', 'fracture'] },
++  { id: 'w7d21', text: "The sand has a soft texture, but the wraiths are not soft.", key: 'texture', others: ['structure', 'mixture'] },
++  { id: 'w7d22', text: "A fracture in the wall let the sand spill in.", key: 'fracture', others: ['capture', 'structure'] },
++  { id: 'w7d23', text: "The runes tell of a lost culture.", key: 'culture', others: ['nature', 'lecture'] },
++  { id: 'w7d24', text: "The best feature of the ion beam is that it makes a wraith solid.", key: 'feature', others: ['creature', 'future'] },
++  { id: 'w7d25', text: "Each rune on the wall is readable.", key: 'readable', others: ['washable', 'fixable'] },
++  { id: 'w7d26', text: "A lost wave is fixable. Plan again.", key: 'fixable', others: ['readable', 'portable'] },
++  { id: 'w7d27', text: "The ion beam is affordable after you read a few runes.", key: 'affordable', others: ['enjoyable', 'dependable'] },
++  { id: 'w7d28', text: "Wraiths are predictable. They take turns at the fork.", key: 'predictable', others: ['portable', 'remarkable'] },
++  { id: 'w7d29', text: "A dependable plan has light on each road.", key: 'dependable', others: ['reasonable', 'flexible'] },
++  { id: 'w7d30', text: "It is reasonable to plan for two roads.", key: 'reasonable', others: ['remarkable', 'dependable'] },
++  { id: 'w7d31', text: "A ring of light makes a hidden twin visible.", key: 'visible', others: ['solid', 'slow'] },
++  { id: 'w7d32', text: "Is it possible to stop a wraith with no light? No.", key: 'possible', others: ['visible', 'sensible'] },
++  { id: 'w7d33', text: "If a twin is invisible, set up a ring of light.", key: 'invisible', others: ['incredible', 'enjoyable'] },
++  { id: 'w7d34', text: "A flexible plan can shift when the road splits.", key: 'flexible', others: ['sensible', 'visible'] },
++  { id: 'w7d35', text: "It is sensible to set the ion beam near the fork.", key: 'sensible', others: ['flexible', 'possible'] },
++  { id: 'w7d36', text: "The ion beam has incredible reach.", key: 'incredible', others: ['invisible', 'remarkable'] },
++  { id: 'w7d37', text: "Read each scout report before the wave.", key: 'report', others: ['card', 'map'] },
++  { id: 'w7d38', text: "It takes just a moment to construct a cannon.", key: 'construct', others: ['instruct', 'inspect'] },
++  { id: 'w7d39', text: "The scout cards instruct you on what to expect.", key: 'instruct', others: ['construct', 'inform'] },
++  { id: 'w7d40', text: "Do not reject the ion beam. Wraiths fear it.", key: 'reject', others: ['inject', 'respect'] },
++  { id: 'w7d41', text: "Sand will erupt from the pit when the wraiths rise.", key: 'erupt', others: ['drift', 'escape'] },
++  { id: 'w7d42', text: "A hornet can interrupt a cannon for a moment.", key: 'interrupt', others: ['erupt', 'instruct'] },
++  { id: 'w7d43', text: "Inspect the fork. Which road is weak?", key: 'inspect', others: ['respect', 'inject'] },
++  { id: 'w7d44', text: "Respect the wraiths. Blasts go right past them.", key: 'respect', others: ['inspect', 'reject'] },
++  { id: 'w7d45', text: "Can you predict which road a beast will take?", key: 'predict', others: ['report', 'remember'] },
++  { id: 'w7d46', text: "The scouts contradict each other on the east road.", key: 'contradict', others: ['respect', 'distrust'] },
++  { id: 'w7d47', text: "Each beast that slips past will subtract from the camp.", key: 'subtract', others: ['distract', 'export'] },
++  { id: 'w7d48', text: "Do not let the hornets distract you from the wraiths.", key: 'distract', others: ['subtract', 'interrupt'] },
++];
++
+ // S-396 (Claude, Dec 23): Gilded Crypt battle orders, from docs/W7-L3-ORDERS.md (48, checked decodable for W7-L3 with
+ // tools/word_plan/check_passages.py; keys from tools/battle-orders/w7l3_orders.py). The Gamma Ray is "the ray" and what it
+ // leaves "the glow", the Gilded Beetle "the gold beetle", the Crystal Spider "the glass spider", the Rift Anchor "the
+@@ -1097,6 +1152,7 @@
+   'w7-l1': W7_L1_BATTLE_ORDERS,
+   'w7-l2': W7_L2_BATTLE_ORDERS,
+   'w7-l3': W7_L3_BATTLE_ORDERS,
++  'w7-l4': W7_L4_BATTLE_ORDERS,
+ };
+ 
+ /**
+diff -ruN -x assets n415/src/data/buildGround.ts n416/src/data/buildGround.ts
+--- a/src/data/buildGround.ts	2026-12-24 08:56:34.619956454 +0000
++++ b/src/data/buildGround.ts	2026-12-24 08:56:34.944352885 +0000
+@@ -3265,6 +3265,9 @@
+     [57, 159],
+   ];
+ 
++// S-416: Shifting Sands (W7-L4) stands in on Gilded Crypt's map until the World batch, so it shares that ground.
++BUILD_GROUND['w7-l4'] = BUILD_GROUND['w7-l3'];
++
+ // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+ export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+   'w2-l5': [
+diff -ruN -x assets n415/src/data/ellSpanish.ts n416/src/data/ellSpanish.ts
+--- a/src/data/ellSpanish.ts	2026-12-24 08:56:34.729169888 +0000
++++ b/src/data/ellSpanish.ts	2026-12-24 08:56:34.946176892 +0000
+@@ -1354,6 +1354,67 @@
+   collect: { es: 'coleccionar o recoger', enDef: 'To pick up and keep things.' },
+   connect: { es: 'conectar', enDef: 'To join or link things.' },
+   follow: { es: 'seguir', enDef: 'To go after someone.' },
++  // S-416: World 7 Level 4, Shifting Sands (Claude, Dec 24). New lines for the Spanish teacher review.
++  action: { es: 'acción', enDef: 'Something that is done.' },
++  station: { es: 'estación', enDef: 'A place built for one job, like a train stop.' },
++  motion: { es: 'movimiento', enDef: 'The act of moving.' },
++  direction: { es: 'dirección', enDef: 'The way something points or goes.' },
++  protection: { es: 'protección', enDef: 'Something that keeps you safe.' },
++  inspection: { es: 'inspección', enDef: 'A close look to check something.' },
++  construction: { es: 'construcción', enDef: 'The work of building something.' },
++  prediction: { es: 'predicción', enDef: 'What you say will happen next.' },
++  eruption: { es: 'erupción', enDef: 'When something bursts out, like a volcano.' },
++  information: { es: 'información', enDef: 'Facts about something.' },
++  tension: { es: 'tensión', enDef: 'A tight pull; or a nervous feeling.' },
++  expansion: { es: 'expansión', enDef: 'When something grows bigger.' },
++  extension: { es: 'extensión', enDef: 'An added part; or more time.' },
++  invasion: { es: 'invasión', enDef: 'When an army enters a place by force.' },
++  explosion: { es: 'explosión', enDef: 'When something blows up.' },
++  version: { es: 'versión', enDef: 'One form of something that has other forms.' },
++  picture: { es: 'imagen o foto', enDef: 'A drawing or a photo.' },
++  future: { es: 'futuro', enDef: 'The time that is still to come.' },
++  nature: { es: 'naturaleza', enDef: 'Plants, animals and land, not made by people.' },
++  capture: { es: 'capturar', enDef: 'To catch and hold.' },
++  mixture: { es: 'mezcla', enDef: 'Two or more things put together.' },
++  creature: { es: 'criatura', enDef: 'A living thing, real or made up.' },
++  adventure: { es: 'aventura', enDef: 'An exciting trip or event.' },
++  structure: { es: 'estructura', enDef: 'Something built from parts.' },
++  texture: { es: 'textura', enDef: 'How something feels when you touch it.' },
++  fracture: { es: 'fractura', enDef: 'A crack or a break.' },
++  culture: { es: 'cultura', enDef: 'The way a group of people lives.' },
++  feature: { es: 'característica', enDef: 'A part that stands out.' },
++  lecture: { es: 'conferencia', enDef: 'A long talk that teaches.' },
++  moisture: { es: 'humedad', enDef: 'A little bit of water in or on something.' },
++  departure: { es: 'salida o partida', enDef: 'The act of leaving.' },
++  furniture: { es: 'muebles', enDef: 'Chairs, tables and beds.' },
++  readable: { es: 'legible', enDef: 'Easy to read.' },
++  washable: { es: 'lavable', enDef: 'Safe to wash.' },
++  enjoyable: { es: 'agradable', enDef: 'Fun; giving joy.' },
++  fixable: { es: 'que se puede arreglar', enDef: 'Able to be fixed.' },
++  portable: { es: 'portátil', enDef: 'Easy to carry.' },
++  predictable: { es: 'predecible', enDef: 'Easy to guess before it happens.' },
++  affordable: { es: 'económico', enDef: 'Not too high in price.' },
++  remarkable: { es: 'extraordinario', enDef: 'So good or odd that people talk about it.' },
++  dependable: { es: 'confiable', enDef: 'Able to be trusted.' },
++  reasonable: { es: 'razonable', enDef: 'Fair; making sense.' },
++  visible: { es: 'visible', enDef: 'Able to be seen.' },
++  possible: { es: 'posible', enDef: 'Able to happen or be done.' },
++  invisible: { es: 'invisible', enDef: 'Not able to be seen.' },
++  flexible: { es: 'flexible', enDef: 'Able to bend; or easy to change.' },
++  sensible: { es: 'sensato', enDef: 'Showing good judgment.' },
++  incredible: { es: 'increíble', enDef: 'So amazing it is hard to believe.' },
++  report: { es: 'informe o informar', enDef: 'To tell what happened.' },
++  export: { es: 'exportar', enDef: 'To send things out to sell in another country.' },
++  reject: { es: 'rechazar', enDef: 'To say no to something; to throw it back.' },
++  inject: { es: 'inyectar', enDef: 'To push something in.' },
++  erupt: { es: 'hacer erupción', enDef: 'To burst out.' },
++  respect: { es: 'respeto', enDef: 'To show that someone matters.' },
++  predict: { es: 'predecir', enDef: 'To say what will happen next.' },
++  contradict: { es: 'contradecir', enDef: 'To say the opposite.' },
++  subtract: { es: 'restar', enDef: 'To take away a number.' },
++  distract: { es: 'distraer', enDef: 'To pull your mind away from something.' },
++  inform: { es: 'informar', enDef: 'To give someone facts.' },
++  perform: { es: 'actuar o realizar', enDef: 'To do something in front of people.' },
+   // S-396: World 7 Level 3, Gilded Crypt (Claude, Dec 23). New lines for the Spanish teacher review.
+   unlock: { es: 'abrir con llave', enDef: 'To open something that was locked.' },
+   unfair: { es: 'injusto', enDef: 'Not right or equal for everyone.' },
+@@ -2791,6 +2852,16 @@
+   'w7-l02-def-v1-1': [
+     'Las criaturas del rift tomaron el campamento. Reagrúpate e inténtalo de nuevo.',
+   ],
++  // S-416 (Claude). New lines for the Spanish teacher review.
++  'w7-l04-open-v1-1': [
++    'Más allá de la sala de oro, la bóveda se llena de arena y hay una puerta abierta. Aquí las palabras tienen terminaciones más largas: -tion, -ture y -able. Algunas tienen una raíz adentro. Busca las partes, léelas en orden y defiende el campamento.',
++  ],
++  'w7-l04-vic-v1-1': [
++    'La puerta está cerrada y la arena está quieta. El campamento está a salvo.',
++  ],
++  'w7-l04-def-v1-1': [
++    'Las criaturas del rift tomaron el campamento. Reagrúpate e inténtalo de nuevo.',
++  ],
+   // S-396 (Claude). New lines for the Spanish teacher review.
+   'w7-l03-open-v1-1': [
+     'Debajo de la bóveda hay una sala de oro con tres puertas abiertas. Ahora una parte de la palabra va primero: un-, re-, pre-, dis- o mis-. Lee el prefijo, luego la palabra base, y defiende el campamento.',
+diff -ruN -x assets n415/src/data/level1.ts n416/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-24 08:56:34.728317430 +0000
++++ b/src/data/level1.ts	2026-12-24 08:56:34.943442076 +0000
+@@ -1,7 +1,7 @@
+ export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6' | 'w7';
+ export type VowelKey = 'a' | 'e' | 'i' | 'o' | 'u';
+ export type PatternKey = VowelKey | (string & {});
+-export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | 'w6-l2' | 'w6-l3' | 'w6-l4' | 'w6-l5' | 'w7-l1' | 'w7-l2' | 'w7-l3' | (string & {});
++export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | 'w6-l2' | 'w6-l3' | 'w6-l4' | 'w6-l5' | 'w7-l1' | 'w7-l2' | 'w7-l3' | 'w7-l4' | (string & {});
+ export type DifficultyId = 'easy' | 'normal' | 'hard' | 'expert';
+ 
+ export interface DifficultyConfig {
+@@ -14673,7 +14673,7 @@
+     'Three doors stand open in a hall of gold statues, and three roads run to the camp. Hold it while you read words that start with a prefix.',
+   wordsSummary: 'words with a prefix: un|lock, re|start, pre|paid, dis|agree, mis|take, plus runes',
+   rewardSummary: 'Gilded Crypt held',
+-  nextLevelId: undefined,
++  nextLevelId: 'w7-l4', // S-416
+   vowels: ['un', 're', 'pre', 'dis_mis'],
+   runeRate: 0.15,
+   realWords: W7_L3_REAL_WORDS,
+@@ -14799,6 +14799,173 @@
+   enemiesSummary: 'Gilded Beetles in gold armor and Crystal Spiders that split',
+ };
+ 
++// ---------------------------------------------------------------------------
++// S-416 (Claude, Dec 24): World 7 · Level 4, Shifting Sands. Longer endings (-tion, -sion, -ture, -able, -ible) and eight roots
++// (S-415). An ending is one tile and a root is one tile; the rest of the word is split into its beats (in | spec | tion). The
++// sounds come from src/data/partWords.ts. Runes are tap only (noSpeak). Rows written by tools/studio-tests/w7l4_list.py in the
++// director's repo: do not add, drop or change a row without Claude. Until the World batch it borrows Gilded Crypt's map, towers,
++// waves and health (stand-in).
++// ---------------------------------------------------------------------------
++export const W7_L4_REAL_WORDS: WordEntry[] = [
++  { w: 'action', kind: 'real', pattern: 'tion_sion', tiles: ['ac', 'tion'], targetTileIdx: 1, options: ['act', 'station'], es: 'acción', cognate: true },
++  { w: 'station', kind: 'real', pattern: 'tion_sion', tiles: ['sta', 'tion'], targetTileIdx: 1, options: ['state', 'action'], es: 'estación', cognate: true },
++  { w: 'motion', kind: 'real', pattern: 'tion_sion', tiles: ['mo', 'tion'], targetTileIdx: 1, options: ['motor', 'station'], es: 'movimiento' },
++  { w: 'direction', kind: 'real', pattern: 'tion_sion', tiles: ['di', 'rec', 'tion'], targetTileIdx: 2, options: ['direct', 'protection'], es: 'dirección', cognate: true },
++  { w: 'protection', kind: 'real', pattern: 'tion_sion', tiles: ['pro', 'tec', 'tion'], targetTileIdx: 2, options: ['protect', 'prediction'], es: 'protección', cognate: true },
++  { w: 'inspection', kind: 'real', pattern: 'tion_sion', tiles: ['in', 'spec', 'tion'], targetTileIdx: 2, options: ['inspect', 'construction'], es: 'inspección', cognate: true },
++  { w: 'construction', kind: 'real', pattern: 'tion_sion', tiles: ['con', 'struc', 'tion'], targetTileIdx: 2, options: ['construct', 'inspection'], es: 'construcción', cognate: true },
++  { w: 'prediction', kind: 'real', pattern: 'tion_sion', tiles: ['predic', 'tion'], targetTileIdx: 1, options: ['predict', 'direction'], es: 'predicción', cognate: true },
++  { w: 'eruption', kind: 'real', pattern: 'tion_sion', tiles: ['e', 'rup', 'tion'], targetTileIdx: 2, options: ['erupt', 'construction'], es: 'erupción', cognate: true },
++  { w: 'information', kind: 'real', pattern: 'tion_sion', tiles: ['in', 'for', 'ma', 'tion'], targetTileIdx: 3, options: ['inform', 'prediction'], es: 'información', cognate: true },
++  { w: 'tension', kind: 'real', pattern: 'tion_sion', tiles: ['ten', 'sion'], targetTileIdx: 1, options: ['tense', 'extension'], es: 'tensión', cognate: true },
++  { w: 'expansion', kind: 'real', pattern: 'tion_sion', tiles: ['ex', 'pan', 'sion'], targetTileIdx: 2, options: ['expand', 'extension'], es: 'expansión', cognate: true },
++  { w: 'extension', kind: 'real', pattern: 'tion_sion', tiles: ['ex', 'ten', 'sion'], targetTileIdx: 2, options: ['extend', 'expansion'], es: 'extensión', cognate: true },
++  { w: 'invasion', kind: 'real', pattern: 'tion_sion', tiles: ['in', 'va', 'sion'], targetTileIdx: 2, options: ['invade', 'explosion'], es: 'invasión', cognate: true },
++  { w: 'explosion', kind: 'real', pattern: 'tion_sion', tiles: ['ex', 'plo', 'sion'], targetTileIdx: 2, options: ['explode', 'invasion'], es: 'explosión', cognate: true },
++  { w: 'version', kind: 'real', pattern: 'tion_sion', tiles: ['ver', 'sion'], targetTileIdx: 1, options: ['verse', 'tension'], es: 'versión', cognate: true },
++  { w: 'picture', kind: 'real', pattern: 'ture', tiles: ['pic', 'ture'], targetTileIdx: 1, options: ['picnic', 'mixture'], es: 'imagen o foto' },
++  { w: 'future', kind: 'real', pattern: 'ture', tiles: ['fu', 'ture'], targetTileIdx: 1, options: ['fusion', 'feature'], es: 'futuro', cognate: true },
++  { w: 'nature', kind: 'real', pattern: 'ture', tiles: ['na', 'ture'], targetTileIdx: 1, options: ['nation', 'creature'], es: 'naturaleza', cognate: true },
++  { w: 'capture', kind: 'real', pattern: 'ture', tiles: ['cap', 'ture'], targetTileIdx: 1, options: ['caption', 'picture'], es: 'capturar', cognate: true },
++  { w: 'mixture', kind: 'real', pattern: 'ture', tiles: ['mix', 'ture'], targetTileIdx: 1, options: ['mixing', 'texture'], es: 'mezcla' },
++  { w: 'creature', kind: 'real', pattern: 'ture', tiles: ['crea', 'ture'], targetTileIdx: 1, options: ['create', 'feature'], es: 'criatura', cognate: true },
++  { w: 'adventure', kind: 'real', pattern: 'ture', tiles: ['ad', 'ven', 'ture'], targetTileIdx: 2, options: ['venture', 'departure'], es: 'aventura', cognate: true },
++  { w: 'structure', kind: 'real', pattern: 'ture', tiles: ['struc', 'ture'], targetTileIdx: 1, options: ['instruct', 'fracture'], es: 'estructura', cognate: true },
++  { w: 'texture', kind: 'real', pattern: 'ture', tiles: ['tex', 'ture'], targetTileIdx: 1, options: ['text', 'mixture'], es: 'textura', cognate: true },
++  { w: 'fracture', kind: 'real', pattern: 'ture', tiles: ['frac', 'ture'], targetTileIdx: 1, options: ['fraction', 'structure'], es: 'fractura', cognate: true },
++  { w: 'culture', kind: 'real', pattern: 'ture', tiles: ['cul', 'ture'], targetTileIdx: 1, options: ['cultivate', 'capture'], es: 'cultura', cognate: true },
++  { w: 'feature', kind: 'real', pattern: 'ture', tiles: ['fea', 'ture'], targetTileIdx: 1, options: ['feat', 'future'], es: 'característica' },
++  { w: 'lecture', kind: 'real', pattern: 'ture', tiles: ['lec', 'ture'], targetTileIdx: 1, options: ['collect', 'texture'], es: 'conferencia' },
++  { w: 'moisture', kind: 'real', pattern: 'ture', tiles: ['mois', 'ture'], targetTileIdx: 1, options: ['moist', 'culture'], es: 'humedad' },
++  { w: 'departure', kind: 'real', pattern: 'ture', tiles: ['de', 'par', 'ture'], targetTileIdx: 2, options: ['depart', 'adventure'], es: 'salida o partida' },
++  { w: 'furniture', kind: 'real', pattern: 'ture', tiles: ['fur', 'ni', 'ture'], targetTileIdx: 2, options: ['furnish', 'departure'], es: 'muebles' },
++  { w: 'readable', kind: 'real', pattern: 'able', tiles: ['read', 'able'], targetTileIdx: 1, options: ['reader', 'washable'], es: 'legible' },
++  { w: 'washable', kind: 'real', pattern: 'able', tiles: ['wash', 'able'], targetTileIdx: 1, options: ['washing', 'fixable'], es: 'lavable' },
++  { w: 'enjoyable', kind: 'real', pattern: 'able', tiles: ['en', 'joy', 'able'], targetTileIdx: 2, options: ['enjoy', 'affordable'], es: 'agradable' },
++  { w: 'fixable', kind: 'real', pattern: 'able', tiles: ['fix', 'able'], targetTileIdx: 1, options: ['fix', 'portable'], es: 'que se puede arreglar' },
++  { w: 'portable', kind: 'real', pattern: 'able', tiles: ['port', 'able'], targetTileIdx: 1, options: ['port', 'washable'], es: 'portátil' },
++  { w: 'predictable', kind: 'real', pattern: 'able', tiles: ['pre', 'dict', 'able'], targetTileIdx: 2, options: ['predict', 'dependable'], es: 'predecible' },
++  { w: 'affordable', kind: 'real', pattern: 'able', tiles: ['af', 'ford', 'able'], targetTileIdx: 2, options: ['afford', 'enjoyable'], es: 'económico' },
++  { w: 'remarkable', kind: 'real', pattern: 'able', tiles: ['re', 'mark', 'able'], targetTileIdx: 2, options: ['remark', 'reasonable'], es: 'extraordinario' },
++  { w: 'dependable', kind: 'real', pattern: 'able', tiles: ['de', 'pend', 'able'], targetTileIdx: 2, options: ['depend', 'predictable'], es: 'confiable' },
++  { w: 'reasonable', kind: 'real', pattern: 'able', tiles: ['rea', 'son', 'able'], targetTileIdx: 2, options: ['reason', 'remarkable'], es: 'razonable', cognate: true },
++  { w: 'visible', kind: 'real', pattern: 'able', tiles: ['vis', 'ible'], targetTileIdx: 1, options: ['visit', 'possible'], es: 'visible', cognate: true },
++  { w: 'possible', kind: 'real', pattern: 'able', tiles: ['poss', 'ible'], targetTileIdx: 1, options: ['impossible', 'visible'], es: 'posible', cognate: true },
++  { w: 'invisible', kind: 'real', pattern: 'able', tiles: ['in', 'vis', 'ible'], targetTileIdx: 2, options: ['visible', 'incredible'], es: 'invisible', cognate: true },
++  { w: 'flexible', kind: 'real', pattern: 'able', tiles: ['flex', 'ible'], targetTileIdx: 1, options: ['flex', 'sensible'], es: 'flexible', cognate: true },
++  { w: 'sensible', kind: 'real', pattern: 'able', tiles: ['sens', 'ible'], targetTileIdx: 1, options: ['sense', 'flexible'], es: 'sensato' },
++  { w: 'incredible', kind: 'real', pattern: 'able', tiles: ['in', 'cred', 'ible'], targetTileIdx: 2, options: ['credible', 'invisible'], es: 'increíble', cognate: true },
++  { w: 'report', kind: 'real', pattern: 'roots', tiles: ['re', 'port'], targetTileIdx: 1, options: ['reject', 'export'], es: 'informe o informar' },
++  { w: 'export', kind: 'real', pattern: 'roots', tiles: ['ex', 'port'], targetTileIdx: 1, options: ['extract', 'report'], es: 'exportar', cognate: true },
++  { w: 'construct', kind: 'real', pattern: 'roots', tiles: ['con', 'struct'], targetTileIdx: 1, options: ['contract', 'instruct'], es: 'construir', cognate: true },
++  { w: 'instruct', kind: 'real', pattern: 'roots', tiles: ['in', 'struct'], targetTileIdx: 1, options: ['inspect', 'construct'], es: 'instruir', cognate: true },
++  { w: 'reject', kind: 'real', pattern: 'roots', tiles: ['re', 'ject'], targetTileIdx: 1, options: ['respect', 'inject'], es: 'rechazar' },
++  { w: 'inject', kind: 'real', pattern: 'roots', tiles: ['in', 'ject'], targetTileIdx: 1, options: ['inspect', 'reject'], es: 'inyectar', cognate: true },
++  { w: 'erupt', kind: 'real', pattern: 'roots', tiles: ['e', 'rupt'], targetTileIdx: 1, options: ['eject', 'interrupt'], es: 'hacer erupción' },
++  { w: 'interrupt', kind: 'real', pattern: 'roots', tiles: ['in', 'ter', 'rupt'], targetTileIdx: 2, options: ['interject', 'erupt'], es: 'interrumpir', cognate: true },
++  { w: 'inspect', kind: 'real', pattern: 'roots', tiles: ['in', 'spect'], targetTileIdx: 1, options: ['inject', 'respect'], es: 'inspeccionar', cognate: true },
++  { w: 'respect', kind: 'real', pattern: 'roots', tiles: ['re', 'spect'], targetTileIdx: 1, options: ['report', 'inspect'], es: 'respeto', cognate: true },
++  { w: 'predict', kind: 'real', pattern: 'roots', tiles: ['pre', 'dict'], targetTileIdx: 1, options: ['prevent', 'contradict'], es: 'predecir', cognate: true },
++  { w: 'contradict', kind: 'real', pattern: 'roots', tiles: ['con', 'tra', 'dict'], targetTileIdx: 2, options: ['contrast', 'predict'], es: 'contradecir', cognate: true },
++  { w: 'subtract', kind: 'real', pattern: 'roots', tiles: ['sub', 'tract'], targetTileIdx: 1, options: ['subject', 'distract'], es: 'restar' },
++  { w: 'distract', kind: 'real', pattern: 'roots', tiles: ['dis', 'tract'], targetTileIdx: 1, options: ['disrupt', 'subtract'], es: 'distraer', cognate: true },
++  { w: 'inform', kind: 'real', pattern: 'roots', tiles: ['in', 'form'], targetTileIdx: 1, options: ['inspect', 'perform'], es: 'informar', cognate: true },
++  { w: 'perform', kind: 'real', pattern: 'roots', tiles: ['per', 'form'], targetTileIdx: 1, options: ['permit', 'inform'], es: 'actuar o realizar' },
++];
++
++export const W7_L4_RUNES: WordEntry[] = [
++  { w: 'zumption', kind: 'rune', pattern: 'tion_sion', tiles: ['zump', 'tion'], targetTileIdx: 1, options: ['zumpable', 'flimption'], azureRef: 'zumption', noSpeak: true },
++  { w: 'flimption', kind: 'rune', pattern: 'tion_sion', tiles: ['flimp', 'tion'], targetTileIdx: 1, options: ['flimpture', 'blaption'], azureRef: 'flimption', noSpeak: true },
++  { w: 'blaption', kind: 'rune', pattern: 'tion_sion', tiles: ['blap', 'tion'], targetTileIdx: 1, options: ['blapture', 'zumption'], azureRef: 'blaption', noSpeak: true },
++  { w: 'zockture', kind: 'rune', pattern: 'ture', tiles: ['zock', 'ture'], targetTileIdx: 1, options: ['zockable', 'vumpture'], azureRef: 'zockture', noSpeak: true },
++  { w: 'vumpture', kind: 'rune', pattern: 'ture', tiles: ['vump', 'ture'], targetTileIdx: 1, options: ['vumption', 'shogture'], azureRef: 'vumpture', noSpeak: true },
++  { w: 'shogture', kind: 'rune', pattern: 'ture', tiles: ['shog', 'ture'], targetTileIdx: 1, options: ['shogment', 'zockture'], azureRef: 'shogture', noSpeak: true },
++  { w: 'zumpable', kind: 'rune', pattern: 'able', tiles: ['zump', 'able'], targetTileIdx: 1, options: ['zumption', 'zockable'], azureRef: 'zumpable', noSpeak: true },
++  { w: 'zockable', kind: 'rune', pattern: 'able', tiles: ['zock', 'able'], targetTileIdx: 1, options: ['zockture', 'plishible'], azureRef: 'zockable', noSpeak: true },
++  { w: 'plishible', kind: 'rune', pattern: 'able', tiles: ['plish', 'ible'], targetTileIdx: 1, options: ['plishture', 'zumpable'], azureRef: 'plishible', noSpeak: true },
++  { w: 'prestruct', kind: 'rune', pattern: 'roots', tiles: ['pre', 'struct'], targetTileIdx: 1, options: ['preject', 'unstruct'], azureRef: 'prestruct', noSpeak: true },
++  { w: 'misrupt', kind: 'rune', pattern: 'roots', tiles: ['mis', 'rupt'], targetTileIdx: 1, options: ['misject', 'unrupt'], azureRef: 'misrupt', noSpeak: true },
++  { w: 'unject', kind: 'rune', pattern: 'roots', tiles: ['un', 'ject'], targetTileIdx: 1, options: ['unrupt', 'misject'], azureRef: 'unject', noSpeak: true },
++];
++
++export const W7_L4_CUTSCENES: Record<CutsceneId, CutsceneScript> = {
++  opening: {
++    id: 'opening',
++    title: 'Shifting Sands',
++    subtitle: 'World 7 · Level 4 Opening',
++    beats: [
++      {
++        id: 'w7-l04-open-v1-1',
++        image: '/src/assets/images/cutscene_w3_l1_opening_1795720712774.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Past the hall of gold, the vault is filling with sand, and one door is open. Words get longer endings here: -tion, -ture and -able. Some have a root inside. Find the parts, read them in order, and hold the camp.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  victory: {
++    id: 'victory',
++    title: 'Shifting Sands Held',
++    subtitle: 'World 7 · Level 4 Victory',
++    beats: [
++      {
++        id: 'w7-l04-vic-v1-1',
++        image: '/src/assets/images/cutscene_w3_l1_victory_1795720712044.jpg',
++        motion: 'lift',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'The door is shut, and the sand is still. The camp is safe.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  defeat: {
++    id: 'defeat',
++    title: 'The Camp Fell',
++    subtitle: 'World 7 · Level 4 Defeat',
++    beats: [
++      {
++        id: 'w7-l04-def-v1-1',
++        image: '/src/assets/images/cutscene_defeat_breach_1795457392970.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Rift creatures took the camp. Regroup and try again.',
++        ],
++        accent: 'crimson',
++      },
++    ],
++  },
++};
++
++export const W7_LEVEL4: LevelConfig = {
++  ...W7_LEVEL3,
++  id: 'w7-l4',
++  num: 4,
++  name: 'Shifting Sands',
++  headline: 'Hold Shifting Sands',
++  description:
++    'One road splits in two round a pit of sand, and both roads run to the camp. Hold it while you read words with longer endings and roots.',
++  wordsSummary: 'words with longer endings and roots: ac|tion, pic|ture, read|able, re|port, plus runes',
++  rewardSummary: 'Shifting Sands held',
++  nextLevelId: undefined,
++  vowels: ['tion_sion', 'ture', 'able', 'roots'],
++  runeRate: 0.15,
++  realWords: W7_L4_REAL_WORDS,
++  runes: W7_L4_RUNES,
++  cutscenes: W7_L4_CUTSCENES,
++};
++
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+ W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+   { hp: 1.0, groups: [
+@@ -14867,6 +15034,7 @@
+   'w7-l1': W7_LEVEL1,
+   'w7-l2': W7_LEVEL2,
+   'w7-l3': W7_LEVEL3,
++  'w7-l4': W7_LEVEL4,
+ };
+ 
+ export const LEVEL_ORDER: LevelId[] = [
+@@ -14904,6 +15072,7 @@
+   'w7-l1',
+   'w7-l2',
+   'w7-l3',
++  'w7-l4',
+ ];
+ 
+ export interface WorldDef {
+@@ -14964,7 +15133,7 @@
+     num: 7,
+     name: 'World 7: The Sunken Vault',
+     subtitle: 'Words with Endings (-s, -ed, -ing and more) · The Old Vault',
+-    levelIds: ['w7-l1', 'w7-l2', 'w7-l3'],
++    levelIds: ['w7-l1', 'w7-l2', 'w7-l3', 'w7-l4'],
+   },
+ };
+ export const WORLD_ORDER: WorldId[] = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7'];
+diff -ruN -x assets n415/src/game/sprites.ts n416/src/game/sprites.ts
+--- a/src/game/sprites.ts	2026-12-24 08:56:34.618962041 +0000
++++ b/src/game/sprites.ts	2026-12-24 08:56:34.944688844 +0000
+@@ -147,6 +147,7 @@
+   'w7-l1': '/src/assets/images/map_w7_l1_vault_gate_1797957830090.jpg', // S-374
+   'w7-l2': '/src/assets/images/map_w7_l2_rune_hall_1797982119678.jpg', // S-387
+   'w7-l3': '/src/assets/images/map_w7_l3_gilded_crypt_1798047647733.jpg', // S-401
++  'w7-l4': '/src/assets/images/map_w7_l3_gilded_crypt_1798047647733.jpg', // S-416: stand-in until the World batch
+ };
+ 
+ export const SPRITE_URLS: Record<SpriteKey, string> = {

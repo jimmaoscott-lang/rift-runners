@@ -1,0 +1,77 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit 1e670fa. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1208) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+----- REPLACE it with this exact text -----
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+  },
+  // S-415 (Claude, Dec 24): Shifting Sands. Longer endings and roots. The four root pairs are cards only, no lock.
+  tion_sion: {
+    label: '-tion and -sion',
+    shortLabel: '-tion, -sion',
+    show: 'ac | tion',
+    word: 'action',
+    ruleAudioId: 'rule.tion_sion.v1',
+    ruleLine: '-tion says shun: action, station. -sion says shun or zhun: tension, invasion.',
+  },
+  ture: {
+    label: '-ture ending',
+    shortLabel: '-ture',
+    show: 'pic | ture',
+    word: 'picture',
+    ruleAudioId: 'rule.ture.v1',
+    ruleLine: '-ture says cher: picture, future.',
+  },
+  able: {
+    label: '-able and -ible',
+    shortLabel: '-able, -ible',
+    show: 'read | able',
+    word: 'readable',
+    ruleAudioId: 'rule.able.v1',
+    ruleLine: '-able and -ible mean can be: read, readable. You can see it, so it is visible.',
+  },
+  roots: {
+    label: 'Roots',
+    shortLabel: 'roots',
+    show: 're | port',
+    word: 'report',
+    ruleAudioId: 'rule.roots.v1',
+    ruleLine: 'A root is the main part of a word. Find the root, then read the parts round it.',
+  },
+  port_struct: {
+    label: 'Roots port and struct',
+    shortLabel: 'port, struct',
+    show: 're | port',
+    word: 'report',
+    ruleAudioId: 'rule.port_struct.v1',
+    ruleLine: 'port means carry: a report carries news back. struct means build: construct.',
+  },
+  ject_rupt: {
+    label: 'Roots ject and rupt',
+    shortLabel: 'ject, rupt',
+    show: 're | ject',
+    word: 'reject',
+    ruleAudioId: 'rule.ject_rupt.v1',
+    ruleLine: 'ject means throw: reject, throw back. rupt means break: erupt, break out.',
+  },
+  spect_dict: {
+    label: 'Roots spect and dict',
+    shortLabel: 'spect, dict',
+    show: 'in | spect',
+    word: 'inspect',
+    ruleAudioId: 'rule.spect_dict.v1',
+    ruleLine: 'spect means look: inspect, look into. dict means say: predict, say before.',
+  },
+  tract_form: {
+    label: 'Roots tract and form',
+    shortLabel: 'tract, form',
+    show: 'sub | tract',
+    word: 'subtract',
+    ruleAudioId: 'rule.tract_form.v1',
+    ruleLine: 'tract means pull: subtract, pull away. form means shape: inform.',
+----- END -----

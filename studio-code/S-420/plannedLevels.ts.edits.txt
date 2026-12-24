@@ -1,0 +1,16 @@
+EDITS FOR src/balance/planned/plannedLevels.ts  (1 edit)
+Written and tested by Claude on Studio commit 1e670fa with the W7-L4 folders before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 196) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital' && t !== 'chrono' && t !== 'arclance' && t !== 'gammaray'
+);
+----- REPLACE it with this exact text -----
+export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital' && t !== 'chrono' && t !== 'arclance' && t !== 'gammaray' && t !== 'ion'
+);
+----- END -----

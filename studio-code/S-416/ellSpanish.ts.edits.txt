@@ -1,0 +1,92 @@
+EDITS FOR src/data/ellSpanish.ts  (2 edits)
+Written and tested by Claude on Studio commit 1e670fa with the W7-L4 folders before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 1356) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  follow: { es: 'seguir', enDef: 'To go after someone.' },
+----- REPLACE it with this exact text -----
+  follow: { es: 'seguir', enDef: 'To go after someone.' },
+  // S-416: World 7 Level 4, Shifting Sands (Claude, Dec 24). New lines for the Spanish teacher review.
+  action: { es: 'acción', enDef: 'Something that is done.' },
+  station: { es: 'estación', enDef: 'A place built for one job, like a train stop.' },
+  motion: { es: 'movimiento', enDef: 'The act of moving.' },
+  direction: { es: 'dirección', enDef: 'The way something points or goes.' },
+  protection: { es: 'protección', enDef: 'Something that keeps you safe.' },
+  inspection: { es: 'inspección', enDef: 'A close look to check something.' },
+  construction: { es: 'construcción', enDef: 'The work of building something.' },
+  prediction: { es: 'predicción', enDef: 'What you say will happen next.' },
+  eruption: { es: 'erupción', enDef: 'When something bursts out, like a volcano.' },
+  information: { es: 'información', enDef: 'Facts about something.' },
+  tension: { es: 'tensión', enDef: 'A tight pull; or a nervous feeling.' },
+  expansion: { es: 'expansión', enDef: 'When something grows bigger.' },
+  extension: { es: 'extensión', enDef: 'An added part; or more time.' },
+  invasion: { es: 'invasión', enDef: 'When an army enters a place by force.' },
+  explosion: { es: 'explosión', enDef: 'When something blows up.' },
+  version: { es: 'versión', enDef: 'One form of something that has other forms.' },
+  picture: { es: 'imagen o foto', enDef: 'A drawing or a photo.' },
+  future: { es: 'futuro', enDef: 'The time that is still to come.' },
+  nature: { es: 'naturaleza', enDef: 'Plants, animals and land, not made by people.' },
+  capture: { es: 'capturar', enDef: 'To catch and hold.' },
+  mixture: { es: 'mezcla', enDef: 'Two or more things put together.' },
+  creature: { es: 'criatura', enDef: 'A living thing, real or made up.' },
+  adventure: { es: 'aventura', enDef: 'An exciting trip or event.' },
+  structure: { es: 'estructura', enDef: 'Something built from parts.' },
+  texture: { es: 'textura', enDef: 'How something feels when you touch it.' },
+  fracture: { es: 'fractura', enDef: 'A crack or a break.' },
+  culture: { es: 'cultura', enDef: 'The way a group of people lives.' },
+  feature: { es: 'característica', enDef: 'A part that stands out.' },
+  lecture: { es: 'conferencia', enDef: 'A long talk that teaches.' },
+  moisture: { es: 'humedad', enDef: 'A little bit of water in or on something.' },
+  departure: { es: 'salida o partida', enDef: 'The act of leaving.' },
+  furniture: { es: 'muebles', enDef: 'Chairs, tables and beds.' },
+  readable: { es: 'legible', enDef: 'Easy to read.' },
+  washable: { es: 'lavable', enDef: 'Safe to wash.' },
+  enjoyable: { es: 'agradable', enDef: 'Fun; giving joy.' },
+  fixable: { es: 'que se puede arreglar', enDef: 'Able to be fixed.' },
+  portable: { es: 'portátil', enDef: 'Easy to carry.' },
+  predictable: { es: 'predecible', enDef: 'Easy to guess before it happens.' },
+  affordable: { es: 'económico', enDef: 'Not too high in price.' },
+  remarkable: { es: 'extraordinario', enDef: 'So good or odd that people talk about it.' },
+  dependable: { es: 'confiable', enDef: 'Able to be trusted.' },
+  reasonable: { es: 'razonable', enDef: 'Fair; making sense.' },
+  visible: { es: 'visible', enDef: 'Able to be seen.' },
+  possible: { es: 'posible', enDef: 'Able to happen or be done.' },
+  invisible: { es: 'invisible', enDef: 'Not able to be seen.' },
+  flexible: { es: 'flexible', enDef: 'Able to bend; or easy to change.' },
+  sensible: { es: 'sensato', enDef: 'Showing good judgment.' },
+  incredible: { es: 'increíble', enDef: 'So amazing it is hard to believe.' },
+  report: { es: 'informe o informar', enDef: 'To tell what happened.' },
+  export: { es: 'exportar', enDef: 'To send things out to sell in another country.' },
+  reject: { es: 'rechazar', enDef: 'To say no to something; to throw it back.' },
+  inject: { es: 'inyectar', enDef: 'To push something in.' },
+  erupt: { es: 'hacer erupción', enDef: 'To burst out.' },
+  respect: { es: 'respeto', enDef: 'To show that someone matters.' },
+  predict: { es: 'predecir', enDef: 'To say what will happen next.' },
+  contradict: { es: 'contradecir', enDef: 'To say the opposite.' },
+  subtract: { es: 'restar', enDef: 'To take away a number.' },
+  distract: { es: 'distraer', enDef: 'To pull your mind away from something.' },
+  inform: { es: 'informar', enDef: 'To give someone facts.' },
+  perform: { es: 'actuar o realizar', enDef: 'To do something in front of people.' },
+----- END -----
+
+===== EDIT 2 of 2 (near line 2793) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  ],
+  // S-396 (Claude). New lines for the Spanish teacher review.
+----- REPLACE it with this exact text -----
+  ],
+  // S-416 (Claude). New lines for the Spanish teacher review.
+  'w7-l04-open-v1-1': [
+    'Más allá de la sala de oro, la bóveda se llena de arena y hay una puerta abierta. Aquí las palabras tienen terminaciones más largas: -tion, -ture y -able. Algunas tienen una raíz adentro. Busca las partes, léelas en orden y defiende el campamento.',
+  ],
+  'w7-l04-vic-v1-1': [
+    'La puerta está cerrada y la arena está quieta. El campamento está a salvo.',
+  ],
+  'w7-l04-def-v1-1': [
+    'Las criaturas del rift tomaron el campamento. Reagrúpate e inténtalo de nuevo.',
+  ],
+  // S-396 (Claude). New lines for the Spanish teacher review.
+----- END -----

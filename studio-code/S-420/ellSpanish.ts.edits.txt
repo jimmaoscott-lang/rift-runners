@@ -1,0 +1,29 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit 1e670fa with the W7-L4 folders before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2411) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  },
+  // S-400 (Claude). New lines for the Spanish teacher review.
+----- REPLACE it with this exact text -----
+  },
+  // S-420 (Claude). New lines for the Spanish teacher review.
+  ion: {
+    nameEs: 'Rayo de Iones',
+    descEs: 'Fija un rayo de luz en una sola bestia. El rayo se hace más fuerte mientras más tiempo sigue en esa bestia. Un espectro de arena que toca se vuelve sólido por un momento. También les da a las bestias que vuelan.',
+    spec: {
+      a: {
+        nameEs: 'Tormenta de Iones',
+        descEs: 'El rayo salta a dos bestias más.',
+      },
+      b: {
+        nameEs: 'Lanza de Iones',
+        descEs: 'Un rayo mucho más fuerte y con más alcance.',
+      },
+    },
+  },
+  // S-400 (Claude). New lines for the Spanish teacher review.
+----- END -----

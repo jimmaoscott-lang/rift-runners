@@ -1,0 +1,349 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (23 edits)
+Written and tested by Claude on Studio commit 1e670fa with the W7-L4 folders before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 23 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 23 (near line 32) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  GLOW_RULES,
+  CHARGE_RULES,
+----- REPLACE it with this exact text -----
+  GLOW_RULES,
+  phaseStops,
+  CHARGE_RULES,
+----- END -----
+
+===== EDIT 2 of 23 (near line 204) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  skyBeamIds?: string[];
+----- REPLACE it with this exact text -----
+  skyBeamIds?: string[];
+  /** S-420 Ion Beam: the creatures the beam is on now, in hop order. */
+  ionBeamIds?: string[];
+----- END -----
+
+===== EDIT 3 of 23 (near line 297) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  timeLocked?: boolean;
+----- REPLACE it with this exact text -----
+  timeLocked?: boolean;
+  /** S-420: seconds a creature of sand stays solid after an Ion Beam hit (0 or none = sand). solidVis is the look, 0 to 1. */
+  solidT?: number;
+  solidVis?: number;
+----- END -----
+
+===== EDIT 4 of 23 (near line 2175) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // Use this at EVERY place a defender picks a target. Area effects (splash, auras, pools, trail defenders) do not call it.
+----- REPLACE it with this exact text -----
+  // Use this at EVERY place a defender picks a target. Area effects (splash, auras, pools, trail defenders) do not call it.
+  // S-420: the tower whose turn it is, or null outside the tower loop. A tower that cannot hurt a creature of sand skips it.
+  private aimingDef: DefenderRuntime | null = null;
+
+----- END -----
+
+===== EDIT 5 of 23 (near line 2176) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private canTarget(cr: CreatureRuntime): boolean {
+----- REPLACE it with this exact text -----
+  private canTarget(cr: CreatureRuntime): boolean {
+    if (this.aimingDef && phaseStops(CREATURES[cr.type], DEFENDERS[this.aimingDef.type]?.damageType, (cr.solidT || 0) > 0)) return false;
+----- END -----
+
+===== EDIT 6 of 23 (near line 2539) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      (dType === 'arrow' && hitBy !== 'harpoon' && arrowCannotHurt(cfg)) ||
+      (dType === 'rail' && railCannotHurt(cfg))
+    ) {
+----- REPLACE it with this exact text -----
+      (dType === 'arrow' && hitBy !== 'harpoon' && arrowCannotHurt(cfg)) ||
+      (dType === 'rail' && railCannotHurt(cfg)) ||
+      phaseStops(cfg, dType, (cr.solidT || 0) > 0) // S-420: sand
+    ) {
+----- END -----
+
+===== EDIT 7 of 23 (near line 2590) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        }
+      }
+      return;
+    }
+
+    let typeResist = 0;
+----- REPLACE it with this exact text -----
+        }
+      }
+      return;
+    }
+
+    // S-420: an Ion Beam hit makes a creature of sand solid for a few seconds. The Balance Lab does the same.
+    const breaksPhase = cfg.phase && opts?.sourceDef ? DEFENDERS[opts.sourceDef.type]?.breaksPhase : undefined;
+    if (breaksPhase) {
+      if (!((cr.solidT || 0) > 0)) this.spawnFloatingText(cr.x, cr.y - 74, 'SOLID!', '#ddd6fe', 0.95);
+      cr.solidT = Math.max(cr.solidT || 0, breaksPhase);
+    }
+
+    let typeResist = 0;
+----- END -----
+
+===== EDIT 8 of 23 (near line 3449) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      }
+      // S-386: the broken rune shell grows back. The ring fades out in about 0.4 s and in again in about 0.8 s.
+----- REPLACE it with this exact text -----
+      }
+      // S-420: a solid creature of sand turns back to sand. The look follows in about 0.3 s, so nothing blinks.
+      if (CREATURES[cr.type].phase) {
+        if ((cr.solidT || 0) > 0) cr.solidT = Math.max(0, (cr.solidT || 0) - dt);
+        cr.solidVis = Math.max(0, Math.min(1, (cr.solidVis || 0) + ((cr.solidT || 0) > 0 ? dt / 0.3 : -dt / 0.3)));
+      }
+      // S-386: the broken rune shell grows back. The ring fades out in about 0.4 s and in again in about 0.8 s.
+----- END -----
+
+===== EDIT 9 of 23 (near line 3578) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      // trail only while visible (no trail when hidden or in calm motion).
+      if (cr.type === 'cloudray' || cr.type === 'glyphwisp') {
+        const canSee = this.canTarget(cr);
+----- REPLACE it with this exact text -----
+      // trail only while visible (no trail when hidden or in calm motion).
+      if (cr.type === 'cloudray' || cr.type === 'glyphwisp' || cr.type === 'shadowtwin') {
+        const canSee = this.canTarget(cr);
+----- END -----
+
+===== EDIT 10 of 23 (near line 4285) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    for (const def of this.defenders) {
+      def.pulsePhase += dt * 3;
+----- REPLACE it with this exact text -----
+    for (const def of this.defenders) {
+      this.aimingDef = def;
+      def.pulsePhase += dt * 3;
+----- END -----
+
+===== EDIT 11 of 23 (near line 5905) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        }
+      } else if (def.type === 'gammaray') {
+----- REPLACE it with this exact text -----
+        }
+      } else if (def.type === 'ion') {
+        // S-420 Ion Beam: it holds one creature, ground or air; each hit in a row on the same creature adds beamRamp (up to 7
+        // steps); a new creature starts cold. Ion Storm hops to the closest creature within chainRange, up to chain creatures,
+        // each hop 86% of the one before. Light damage; it makes a Sand Wraith solid (damageCreature). The beam is drawn every
+        // frame in drawIonBeams. The Balance Lab fights the same way (sim.ts). Change no number here without Claude.
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 10) * this.RANGE_UNIT_PX;
+          const canHit = (cr: CreatureRuntime) => cr.alive && this.canTarget(cr) && !laserCannotHurt(CREATURES[cr.type]);
+          const inRange = (cr: CreatureRuntime) => canHit(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx;
+          const held = def.beamTargetId ? this.creatures.find((cr) => cr.id === def.beamTargetId && inRange(cr)) : undefined;
+          const target = held || this.sortTargetsByPriority(this.creatures.filter(inRange), def.targetMode)[0] || null;
+          if (!target) {
+            def.beamTargetId = null;
+            def.beamStacks = 0;
+            def.ionBeamIds = [];
+          } else {
+            def.beamStacks = def.beamTargetId === target.id ? Math.min(7, (def.beamStacks || 0) + 1) : 0;
+            def.beamTargetId = target.id;
+            def.cd = 1 / (st.rate || 1.4);
+            def.recoil = 0.12;
+            def.facingLeft = target.x < def.pad.x;
+            const hitDmg = Math.round((st.dmg || 14.1) * (1 + (def.beamStacks || 0) * (st.beamRamp || 0.45)));
+            const struck: CreatureRuntime[] = [target];
+            const hopPx = (st.chainRange || 4.5) * this.RANGE_UNIT_PX;
+            while (struck.length < Math.max(1, st.chain || 1)) {
+              const prev = struck[struck.length - 1];
+              let next: CreatureRuntime | null = null;
+              let best = hopPx;
+              for (const cand of this.creatures) {
+                if (struck.includes(cand) || !canHit(cand)) continue;
+                const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                if (d <= best) {
+                  best = d;
+                  next = cand;
+                }
+              }
+              if (!next) break;
+              struck.push(next);
+            }
+            def.ionBeamIds = struck.map((cr) => cr.id);
+            struck.forEach((cr, hop) => {
+              this.damageCreature(cr, Math.round(hitDmg * Math.max(0.55, Math.pow(0.86, hop))), { damageType: 'laser', source: def.type, sourceDef: def });
+            });
+            sound.sfx('zap', 35);
+          }
+        }
+      } else if (def.type === 'gammaray') {
+----- END -----
+
+===== EDIT 12 of 23 (near line 5963) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              this.damageCreature(cr, st.dmg || 16, { damageType: 'acid', source: def.type, sourceDef: def });
+----- REPLACE it with this exact text -----
+              this.damageCreature(cr, st.dmg || 16, { damageType: 'acid', source: def.type, sourceDef: def });
+              if (phaseStops(CREATURES[cr.type], 'acid', (cr.solidT || 0) > 0)) continue; // S-420: no glow on sand
+----- END -----
+
+===== EDIT 13 of 23 (near line 6951) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      }
+    }
+
+    // Update arrows & ember cannon shells
+----- REPLACE it with this exact text -----
+      }
+    }
+    this.aimingDef = null; // S-420
+
+    // Update arrows & ember cannon shells
+----- END -----
+
+===== EDIT 14 of 23 (near line 8545) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    this.drawSkyBeams(ctx);
+----- REPLACE it with this exact text -----
+    this.drawSkyBeams(ctx);
+    this.drawIonBeams(ctx);
+----- END -----
+
+===== EDIT 15 of 23 (near line 8851) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray'
+            ? 104
+----- REPLACE it with this exact text -----
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray' || this.buildSel === 'ion'
+            ? 104
+----- END -----
+
+===== EDIT 16 of 23 (near line 10003) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray'
+        ? 104
+----- REPLACE it with this exact text -----
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion'
+        ? 104
+----- END -----
+
+===== EDIT 17 of 23 (near line 10055) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      if (
+        (def.facingLeft && (def.type === 'golem' || def.type === 'rail' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'foam' || def.type === 'net')) ||
+        (!def.facingLeft && def.type === 'acid')
+----- REPLACE it with this exact text -----
+      if (
+        (def.facingLeft && (def.type === 'golem' || def.type === 'rail' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion' || def.type === 'foam' || def.type === 'net')) ||
+        (!def.facingLeft && def.type === 'acid')
+----- END -----
+
+===== EDIT 18 of 23 (near line 11044) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // Cloud Ray fades in smoothly over ~0.3s on Normal and up, and is plainly visible on Easy.
+    if (cr.type === 'cloudray' || cr.type === 'glyphwisp') {
+      if (!(CREATURES[cr.type].camoEasyVisible && this.difficulty === 'easy')) {
+----- REPLACE it with this exact text -----
+    // Cloud Ray fades in smoothly over ~0.3s on Normal and up, and is plainly visible on Easy.
+    if (CREATURES[cr.type].phase) {
+      // S-420 look: AI Studio may restyle. Sand is a little see-through; a solid wraith is plain.
+      ctx.globalAlpha = 0.66 + 0.34 * (cr.solidVis || 0);
+    } else if (cr.type === 'cloudray' || cr.type === 'glyphwisp' || cr.type === 'shadowtwin') {
+      if (!(CREATURES[cr.type].camoEasyVisible && this.difficulty === 'easy')) {
+----- END -----
+
+===== EDIT 19 of 23 (near line 11098) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 28
+        : cr.type === 'glyphwisp'
+----- REPLACE it with this exact text -----
+        ? 28
+        : cr.type === 'sandwraith' || cr.type === 'shadowtwin'
+        ? 24
+        : cr.type === 'glyphwisp'
+----- END -----
+
+===== EDIT 20 of 23 (near line 11340) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        : 1.5 - Math.abs(Math.sin(cr.animPhase * 2.2)) * 1.35
+----- REPLACE it with this exact text -----
+        : 1.5 - Math.abs(Math.sin(cr.animPhase * 2.2)) * 1.35
+      : cr.type === 'sandwraith'
+      ? calmLocomotion
+        ? 0
+        : -3 + Math.sin(cr.animPhase * 0.6) * 2.6
+      : cr.type === 'shadowtwin'
+      ? calmLocomotion
+        ? 0
+        : -Math.abs(Math.sin(cr.animPhase * 1.2)) * 3
+----- END -----
+
+===== EDIT 21 of 23 (near line 11462) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        : Math.sin(cr.animPhase * 2.2) * 0.032
+----- REPLACE it with this exact text -----
+        : Math.sin(cr.animPhase * 2.2) * 0.032
+      : cr.type === 'sandwraith' || cr.type === 'shadowtwin'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.6) * 0.035
+----- END -----
+
+===== EDIT 22 of 23 (near line 11545) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 72
+        : cr.type === 'glyphwisp'
+----- REPLACE it with this exact text -----
+        ? 72
+        : cr.type === 'sandwraith'
+        ? 88
+        : cr.type === 'shadowtwin'
+        ? 80
+        : cr.type === 'glyphwisp'
+----- END -----
+
+===== EDIT 23 of 23 (near line 14147) =====
+----- FIND this exact text (it appears once; keep every space) -----
+   */
+  private drawSkyBeams(ctx: CanvasRenderingContext2D) {
+----- REPLACE it with this exact text -----
+   */
+  // S-420 look: AI Studio may restyle. The Ion Beam's steady violet-white beam from its rings to the creature it is on, drawn
+  // every frame so it follows the creature. It gets a little wider as it gets stronger. It never blinks and has no flash.
+  private drawIonBeams(ctx: CanvasRenderingContext2D) {
+    for (const def of this.defenders) {
+      if (def.type !== 'ion' || !def.ionBeamIds?.length || (def.frozenTimer || 0) > 0 || (def.jamTimer || 0) > 0) continue;
+      const reach = ((this.getDefenderStats(def).range || 10) + 0.6) * this.RANGE_UNIT_PX;
+      let px = def.pad.x + (def.facingLeft ? -26 : 26);
+      let py = def.pad.y - 84;
+      const width = (def.spec === 'b' ? 3.4 : 2.4) + (def.beamStacks || 0) * 0.35;
+      for (let hop = 0; hop < def.ionBeamIds.length; hop++) {
+        const cr = this.creatures.find((c) => c.id === def.ionBeamIds![hop] && c.alive);
+        if (!cr || (hop === 0 && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) > reach)) break;
+        const vis = this.getCreatureVisualOffset(cr);
+        const tx = cr.x + vis.ox;
+        const ty = cr.y + vis.oy - (this.isFlying(cr) ? 34 : 24);
+        const w = Math.max(1.8, width * Math.pow(0.8, hop));
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (const [color, k, alpha] of [['#7c3aed', 2.8, 0.2], ['#a78bfa', 1.5, 0.55], ['#faf5ff', 0.6, 0.95]] as const) {
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = w * k;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+        }
+        ctx.restore();
+        px = tx;
+        py = ty;
+      }
+    }
+  }
+
+  private drawSkyBeams(ctx: CanvasRenderingContext2D) {
+----- END -----

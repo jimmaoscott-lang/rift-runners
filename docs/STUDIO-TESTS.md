@@ -4,6 +4,37 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 185: S-406 and S-411 in the Studio, and the Shifting Sands prewrite (Studio 1e670fa, December 24); prompts S-415 to S-423
+
+**1. The newest Studio (1e670fa).** S-406 and S-411 are in. Both are exactly the tested code. No other prompt is synced yet.
+
+**2. The Shifting Sands code, tested on a scratch copy of 1e670fa**, alone and together with the waiting S-404, S-412, S-413 and S-414.
+
+| Check | Result |
+|---|---|
+| Lint and build | pass, both copies |
+| Unit tests | words 6 of 6, level 4 of 4, world 8 of 8, both copies |
+| Order of the prompts | any order gives the same code, with one rule: S-413 before S-416 |
+| Older words on the mic (7,792 saved answers, 3 modes) | 0 different, with and without the waiting prompts |
+| Older levels (34 level sets of saved plans, 1,088 battles on the old and the new build) | 0 different |
+| The built level against the Lab draft from stage 1b (64 battles) | 0 different, so the health numbers hold |
+| Robot voices, 180 right readings | 168 pass, 8 get the Sound check, 4 miss |
+| Robot voices, 290 wrong readings | 6 pass, 166 miss, 118 get the Sound check |
+| The same with the Spanish voice fit on | right: 171 pass, 5 Sound check, 4 miss; wrong: 6 pass, 161 miss, 123 Sound check |
+| Played in headless Chrome, world part | 39 of 39 at 1366 x 768 and 1093 x 614; map and cards 22 of 22 at 1366 x 650 and 1093 x 500 |
+| Played in headless Chrome, words part | 31 of 31 at 1366 x 768 and 1093 x 614 |
+
+The Test Plans on the built level (a student who follows the Intel cards): Easy 8 of 8, Normal 6 of 8, Hard 2 of 8, Expert 0 of 8.
+
+**Ranked, none of them holds the build**
+
+1. **(Rank 3, sure) A few close readings pass in some voices:** "stricture" for structure and "pitcher" for picture, 2 of 5 voices each. The planned limit was fewer than 2. Azure's answer does not show the difference. Tap mode is the firm check.
+2. **(Rank 3, likely) Normal is hard for plans that skip the Intel cards.** Gravity cluster wins 5 of 8, One of each 4 of 8, a random plan 1 of 40. Watch it when Mr. Scott plays.
+
+**Not tested:** audio by ear (the clips are not recorded yet), a real mic, a Chromebook, the three real sprites (stand-in pictures were used).
+
+---
+
 ## Test 184: can a Rift Seal question be answered without reading the passage? (Studio dfa11ff, December 24); prompt S-414
 
 Yes, most of them. Claude checked all 40 tap path questions (four Seals, three lengths each). Blind AI readers saw first only the words next to each blank, as in Test 183, then the whole sentence with its three choices. They never saw the passage or its title.

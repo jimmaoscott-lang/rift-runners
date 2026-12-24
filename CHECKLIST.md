@@ -135,8 +135,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mr. Scott: after S-337 is live, in Storm Gantry tap "Hear the word" and the parts of a long word on the Chromebook
   - [ ] Watch, no change now: Hangar Nine (W6-L2, closed). A wall of 4 Teslas, 2 Sonic Cannons and every road trap, shooters bought first, wins Expert 20 of 30 in the Lab (limit 3 of 10). The other World 6 levels hold. Look at it if students find that wall
   - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third (done Dec 22, 21 of 64), W7-L3 half (done Dec 23, 33 of 64), W7-L4 half middle school words (done Dec 24, 39 of 64); W7-L4 drops graph and ph (done Dec 24); W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
-  - [ ] Mr. Scott: paint and sync the Shifting Sands map (art list W7-L4-A), then the three sprites (W7-L4-B to D)
-  - [ ] W7-L4 stage 1b (Claude, Opus): trace the map, set health on it; settle the three open items (Ion Beam 14 under on Rule 3, the Prism Tower's share, Normal for simple plans); run `search.mts`
+  - [x] Mr. Scott: paint and sync the Shifting Sands map (done Dec 24)
+  - [ ] Mr. Scott: the three Shifting Sands sprites (art list W7-L4-B to D), before S-420
+  - [x] W7-L4 stage 1b and stage 2 (Claude, Opus, done Dec 24, [Test 185](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): map traced, health set, code prewritten
+  - [ ] Mr. Scott: W7-L4 Words batch, S-415 to S-418, after S-413. Then Claude rebuilds the listening page and the learning card page (stage 4)
+  - [ ] Mr. Scott: W7-L4 World batch, S-420 to S-423. Then Claude tests it (stage 6)
+  - [ ] Claude: test S-407 to S-410, S-412, S-413 and S-414 when they are synced
   - [ ] (Wait list) Mr. Scott: run S-404 and sync. Then Claude (Sonnet) tests the synced code
   - [ ] Saved plan sets for W4-L1, W4-L2 and W4-L3 are stale (Claude, found Dec 23): `golden_c5ed3b8_w4l1.json`, `golden_eff4008_w4l2.json` and `golden_19b5501_w4l3.json` in tools/studio-tests move on the untouched Studio 0c465c4 too, so they cannot show whether a new change broke those levels. Save new sets on the current Studio with `golden_plans.ts save` (four runs at once, one per difficulty, then `golden_merge.py`), check them once, and move the old ones to docs/archive
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)

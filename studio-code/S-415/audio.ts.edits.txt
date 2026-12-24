@@ -1,0 +1,34 @@
+EDITS FOR src/lib/audio.ts  (3 edits)
+Written and tested by Claude on Studio commit 1e670fa. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 3) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { isPrefixPattern, prefixOf, prefixTileKey } from '../data/prefixWords'; // S-395
+----- REPLACE it with this exact text -----
+import { isPrefixPattern, prefixOf, prefixTileKey } from '../data/prefixWords'; // S-395
+import { isPartPattern, partOf, PART_PATTERNS, ROOT_CARDS } from '../data/partWords'; // S-415
+----- END -----
+
+===== EDIT 2 of 3 (near line 156) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// The base tile plays the base word (base:hope for hoping, the word's own clip); the ending tile plays its sound in that word.
+export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e', 'er_est', 'ly', 'ful_less', 'ness_ment', 'dbl_er', 'drop_e_er', 'y_to_i', 'un', 're', 'pre', 'dis_mis', 'prefix']; // S-381: Rune Hall (dark | ness). S-395: Gilded Crypt (un | lock)
+/** S-326: patterns with a split mark before every part after the first. */
+----- REPLACE it with this exact text -----
+// The base tile plays the base word (base:hope for hoping, the word's own clip); the ending tile plays its sound in that word.
+export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e', 'er_est', 'ly', 'ful_less', 'ness_ment', 'dbl_er', 'drop_e_er', 'y_to_i', 'un', 're', 'pre', 'dis_mis', 'prefix', ...PART_PATTERNS, ...ROOT_CARDS]; // S-381: Rune Hall (dark | ness). S-395: Gilded Crypt (un | lock)
+/** S-326: patterns with a split mark before every part after the first. */
+----- END -----
+
+===== EDIT 3 of 3 (near line 210) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (prefixed) return prefixTileKey(prefixed, idx);
+----- REPLACE it with this exact text -----
+    if (prefixed) return prefixTileKey(prefixed, idx);
+    // S-415: a longer ending or a root (in | spec | tion, re | port): every tile has its own sound key.
+    const part = isPartPattern(pat) ? partOf(tiles.join('')) : null;
+    if (part && part.sounds.length === tiles.length) return part.sounds[idx];
+----- END -----

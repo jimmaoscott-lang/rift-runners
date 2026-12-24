@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (fourteenth part, Opus): Shifting Sands traced and prewritten (stages 1b and 2)
+
+Studio c5ff105 (map), then 1e670fa, read only. [Test 185](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Stage 1b:** the painted map follows the sketch, no redo. Traced: 1,201 tower spots. Health stays 0.20 / 0.28 / 0.38 / 0.40 with 10% more creatures on Expert; Normal sends one Sand Wraith fewer in Waves 3 to 7. The brief's three open points are settled ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md), section 1b).
+- **Stage 2:** five code folders (S-415, S-416, S-420, S-421, S-422) and eight [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Tested alone and with the waiting prompts.
+- **Claude's calls (reading instruction):** root words show a "what a root is" card first; another ending is a miss; "shun" and "zhun" count as one sound. In [DESIGN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md), section 36.
+- **Checked in the Studio:** S-406 and S-411 are exactly the tested code. Nothing newer was synced when this session ended.
+- **One order rule:** S-413 runs before S-416.
+- Not tested: audio by ear, a real mic, a Chromebook, the three real sprites.
+
+---
+
 ## Dec 24, 2026 (office tidy): finished items moved to the archive
 
 Documents only. No game code, no prompts, no decisions.

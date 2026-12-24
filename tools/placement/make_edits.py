@@ -8,9 +8,12 @@ for rel in sys.argv[5:]:
     ops = [o for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o[0] != 'equal']
     edits = []
     for tag, i1, i2, j1, j2 in ops:
+        # A pure insertion needs only the line before it when that line is unique, so two prompts that add lines next to each
+        # other can run in either order (Dec 24, S-413 and S-416).
+        solo = tag == 'insert' and i1 > 0 and len(a[i1 - 1].strip()) > 12 and '\n'.join(a).count(a[i1 - 1]) == 1
         ctx = 1
         while True:
-            s, e = max(0, i1 - ctx), min(len(a), i2 + ctx)
+            s, e = (i1 - 1, i1) if solo else (max(0, i1 - ctx), min(len(a), i2 + ctx))
             find = '\n'.join(a[s:e])
             if '\n'.join(a).count(find) == 1 and find.strip(): break
             ctx += 1

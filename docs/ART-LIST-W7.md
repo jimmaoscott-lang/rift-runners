@@ -288,7 +288,9 @@ Added December 24, 2026 (Claude, Opus), with the W7-L4 brief ([docs/BRIEF-W7-L4.
 
 **Order for W7-L4 (map first):** the map (W7-L4-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W7-L4-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files.
 
-### [ ] W7-L4-A. Map: Shifting Sands
+### [x] W7-L4-A. Map: Shifting Sands
+
+**Done Dec 24** (synced, Studio c5ff105; traced, no redo needed). The three sprites below are the last art this level needs.
 
 - **Where used:** the battlefield of W7-L4. Claude traces the roads, the sand pit and the tower ground on it (stage 1b), so the road shapes must follow the layout below and the sketch [docs/W7-L4-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-map-sketch.png) (grey = stone floor, dark grey = the north wall, sand yellow = the sand pit, dark teal = the sunken floor).
 - **Layout (fractions of width and height, 0,0 is the top left):**

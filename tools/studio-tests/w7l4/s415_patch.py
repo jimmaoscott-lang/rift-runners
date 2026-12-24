@@ -76,7 +76,8 @@ rep(R, F, "    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule
     "    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : lockPat === 'roots' ? rootCardOf(cur.w) : undefined;\n")
 
 S = 'src/lib/speech.ts'
-rep(R, S, "import { NoiseFloor } from './noiseFloor';\n", "import { NoiseFloor } from './noiseFloor';\nimport { isPartPattern, partOf, type PartEnd, type PartWord } from '../data/partWords'; // S-415\nimport { decidePartCheck } from './tapCheck'; // S-415\n")
+# every place below stays clear of the lines S-404 looks for, so the two can run in either order
+rep(R, S, "import { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';\n", "import { isPartPattern, partOf, type PartEnd, type PartWord } from '../data/partWords'; // S-415\nimport { decidePartCheck } from './tapCheck'; // S-415\nimport { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';\n")
 rep(R, S, "|| isEndingPattern(explicit) || isPrefixPattern(explicit)) return Array.from(keys); // S-368, S-395", "|| isEndingPattern(explicit) || isPrefixPattern(explicit) || isPartPattern(explicit)) return Array.from(keys); // S-368, S-395, S-415")
 rep(R, S, "function scoreEndingWord(\n", open(f'{HERE}/partscore.ts.txt', encoding='utf8').read() + "\nfunction scoreEndingWord(\n")
 rep(R, S, "  // S-368: a word with an ending: its base by the base's own rule, then the ending.\n", """  // S-415: a word with a longer ending or a root (inspection, readable, report).
@@ -88,15 +89,14 @@ rep(R, S, "  // S-368: a word with an ending: its base by the base's own rule, t
   }
   // S-368: a word with an ending: its base by the base's own rule, then the ending.
 """)
-rep(R, S, "          const tapCheck =\n            endingCheck ||\n", """          // S-415: inspection read as "inspect": the base was clear and the ending was not heard, so it is a Sound check.
+A = "          // S-368: a clear base with no ending heard is a Sound check for everyone, not only with the Spanish voice fit.\n"
+rep(R, S, A, """          // S-415: inspection read as "inspect": the base was clear and the ending was not heard, so it is a Sound check.
           const part = isPartPattern(word.pattern) ? partOf(word.w) : null;
           const partMissed = Boolean(part) && scored.outcome === 'miss' && scored.diagnostic.kind === 'ending';
           const partConfirmed = partMissed && chromeMatched && word.kind !== 'rune';
           const partCheck = part && partMissed && !partConfirmed && Array.isArray(options?.taughtPatterns) ? decidePartCheck(word.w, part, chromeHeard) : null;
-          const tapCheck =
-            partCheck ||
-            endingCheck ||
-""")
+""" + A)
+rep(R, S, "            doubtCheck; // S-406\n", "            doubtCheck || // S-406\n            partCheck; // S-415\n")
 rep(R, S, "(scored.alignmentDrop || scored.nasalSchwa || endingConfirmed)", "(scored.alignmentDrop || scored.nasalSchwa || endingConfirmed || partConfirmed)")
 
 rep(R, 'src/lib/tapCheck.ts', "// S-381: from Rune Hall a word can also be read with one of these endings (darker for darkness).\n", """// S-415 (Claude, Dec 24): Shifting Sands. The first part of the word was heard and its ending was not (inspect for inspection). When

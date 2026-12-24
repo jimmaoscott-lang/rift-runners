@@ -1,0 +1,29 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit 1e670fa with the W7-L4 folders before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 379) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  },
+  // S-400 (Claude, W7-L3 brief). New Spanish lines for the Spanish teacher review.
+----- REPLACE it with this exact text -----
+  },
+  // S-420 (Claude, W7-L4 brief). New Spanish lines for the Spanish teacher review.
+  sandwraith: {
+    id: 'sandwraith',
+    does: 'A fast wraith made of sand. Shots and blasts go right past it.',
+    beats: 'Light can hurt it. The ion beam makes it solid for a moment, and then each cannon can hit it.',
+    esDoes: 'Un espectro rápido hecho de arena. Los disparos y las explosiones lo atraviesan sin hacerle daño.',
+    esBeats: 'La luz sí le hace daño. El rayo de iones lo vuelve sólido por un momento, y entonces todos los cañones le dan.',
+  },
+  shadowtwin: {
+    id: 'shadowtwin',
+    does: 'A fast shadow that is hidden in the darkness. You can not hit it until it is inside a ring of light.',
+    beats: 'When it breaks, it splits into two wisps.',
+    esDoes: 'Una sombra rápida escondida en la oscuridad. No puedes darle hasta que esté dentro de un anillo de luz.',
+    esBeats: 'Cuando se rompe, se divide en dos fuegos fatuos.',
+  },
+  // S-400 (Claude, W7-L3 brief). New Spanish lines for the Spanish teacher review.
+----- END -----

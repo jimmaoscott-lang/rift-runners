@@ -1,0 +1,164 @@
+EDITS FOR src/data/level1.ts  (9 edits)
+Written and tested by Claude on Studio commit 1e670fa with the W7-L4 folders before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 9 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 9 (near line 151) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'arclance'
+  | 'gammaray';
+
+----- REPLACE it with this exact text -----
+  | 'arclance'
+  | 'gammaray'
+  | 'ion';
+
+----- END -----
+
+===== EDIT 2 of 9 (near line 176) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+----- REPLACE it with this exact text -----
+  damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+  // S-420: a hit from this tower makes a creature of sand (phase) solid for this many seconds (the Ion Beam).
+  breaksPhase?: number;
+----- END -----
+
+===== EDIT 3 of 9 (near line 243) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'gildedbeetle'
+  | 'crystalspider';
+
+----- REPLACE it with this exact text -----
+  | 'gildedbeetle'
+  | 'crystalspider'
+  | 'sandwraith'
+  | 'shadowtwin';
+
+----- END -----
+
+===== EDIT 4 of 9 (near line 276) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  camoEasyVisible?: boolean;
+----- REPLACE it with this exact text -----
+  camoEasyVisible?: boolean;
+  // S-420: made of sand (the Sand Wraith). Only light or true damage hurts it until an Ion Beam makes it solid (phaseStops).
+  phase?: boolean;
+----- END -----
+
+===== EDIT 5 of 9 (near line 2656) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    },
+  },
+};
+
+----- REPLACE it with this exact text -----
+    },
+  },
+  // S-420: Ion Beam (World 7 Level 4). A beam of light that stays on one creature, ground or air. Each hit in a row on the same
+  // creature is stronger (beamRamp, up to 7 steps); a new creature starts cold. A hit makes a Sand Wraith solid for breaksPhase
+  // seconds. Light damage, so a creature lasers cannot hurt is never aimed at. Ion Storm is locked on Shifting Sands (lockedSpecs)
+  // and opens in World 8. The Balance Lab fights it as behavior 'tesla' with laser damage. Do not change without Claude.
+  ion: {
+    id: 'ion',
+    name: 'Ion Beam',
+    shortName: 'Ion',
+    desc: 'It locks a beam of light on one beast. The beam gets stronger the longer it stays on that beast. A sand wraith it hits turns solid for a moment. It can hit a jet, too.',
+    kind: 'tower',
+    cost: 210,
+    up: [140, 210],
+    behavior: 'tesla',
+    damageType: 'laser',
+    breaksPhase: 3,
+    levels: [
+      { dmg: 14.1, range: 10, rate: 1.4, chain: 1, beamRamp: 0.45, hitsAir: true },
+      { dmg: 20.3, range: 10, rate: 1.4, chain: 1, beamRamp: 0.45, hitsAir: true },
+      { dmg: 28.1, range: 10, rate: 1.4, chain: 1, beamRamp: 0.45, hitsAir: true },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Ion Storm',
+        desc: 'The beam jumps on to two more beasts.',
+        cost: 280,
+        stats: { dmg: 28.1, range: 10.5, rate: 1.4, chain: 3, chainRange: 4.5, beamRamp: 0.45, hitsAir: true },
+      },
+      b: {
+        id: 'b',
+        name: 'Ion Spear',
+        desc: 'A much stronger beam with a longer reach.',
+        cost: 280,
+        stats: { dmg: 36.3, range: 11, rate: 1.5, chain: 1, beamRamp: 0.75, hitsAir: true },
+      },
+    },
+  },
+};
+
+----- END -----
+
+===== EDIT 6 of 9 (near line 2697) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export const CHARGE_RULES = { sprintSeconds: 2, speedMult: 2, restSeconds: 3 };
+----- REPLACE it with this exact text -----
+export const CHARGE_RULES = { sprintSeconds: 2, speedMult: 2, restSeconds: 3 };
+
+// S-420 (Claude, W7-L4 brief): the sand rule. A creature made of sand (phase) that is not solid is hurt only by light or true
+// damage (Meteor, the Mega Rune Forge). Other towers do not aim at it. The game engine and the Balance Lab both read this.
+// Do not change without Claude.
+export function phaseStops(c: { phase?: boolean } | undefined, damageType: string | undefined, solid: boolean): boolean {
+  return Boolean(c?.phase) && !solid && damageType !== 'laser' && damageType !== 'true';
+}
+----- END -----
+
+===== EDIT 7 of 9 (near line 2823) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  gammaray: 'World 8', // S-400
+----- REPLACE it with this exact text -----
+  gammaray: 'World 8', // S-400
+  ion: 'World 8', // S-420
+----- END -----
+
+===== EDIT 8 of 9 (near line 2863) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'gammaray',
+];
+----- REPLACE it with this exact text -----
+  'gammaray',
+  'ion',
+];
+----- END -----
+
+===== EDIT 9 of 9 (near line 3668) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    splitsInto: { type: 'tombswarm', count: 3 },
+----- REPLACE it with this exact text -----
+    splitsInto: { type: 'tombswarm', count: 3 },
+  },
+  // S-420: World 7 Level 4 creatures, the planned numbers (Power Plan, locked Dec 9). The Sand Wraith is sand (phase): only light
+  // or true damage hurts it until an Ion Beam makes it solid. The Shadow Twin is hidden outside a ring of light (plain to see on
+  // Easy) and splits into two Glyph Wisps. Do not change without Claude.
+  sandwraith: {
+    id: 'sandwraith',
+    name: 'Sand Wraith',
+    hp: 300,
+    speed: 1.4,
+    anchor: 3,
+    shards: 8,
+    hit: 18,
+    size: 1.2,
+    phase: true,
+  },
+  shadowtwin: {
+    id: 'shadowtwin',
+    name: 'Shadow Twin',
+    hp: 280,
+    speed: 1.5,
+    anchor: 2,
+    shards: 7,
+    hit: 18,
+    size: 1.2,
+    camo: true,
+    camoEasyVisible: true,
+    splitsInto: { type: 'glyphwisp', count: 2 },
+----- END -----

@@ -1,0 +1,107 @@
+EDITS FOR src/balance/sim.ts  (9 edits)
+Written and tested by Claude on Studio commit 1e670fa with the W7-L4 folders before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 9 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 9 (near line 27) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  GLOW_RULES,
+  CHARGE_RULES,
+----- REPLACE it with this exact text -----
+  GLOW_RULES,
+  phaseStops,
+  CHARGE_RULES,
+----- END -----
+
+===== EDIT 2 of 9 (near line 1741) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  private canTarget(cr: CreatureRuntime): boolean {
+----- REPLACE it with this exact text -----
+
+  /** S-420: the tower whose turn it is, so canTarget can skip a creature of sand that this tower cannot hurt. */
+  private aimingDef: DefenderRuntime | null = null;
+
+  private canTarget(cr: CreatureRuntime): boolean {
+----- END -----
+
+===== EDIT 3 of 9 (near line 1742) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private canTarget(cr: CreatureRuntime): boolean {
+----- REPLACE it with this exact text -----
+  private canTarget(cr: CreatureRuntime): boolean {
+    if (cr.cfg.phase && this.aimingDef && phaseStops(cr.cfg, this.getDefenderDef(this.aimingDef.type)?.damageType, cr.phaseBrokenUntil > this.simClock)) return false;
+----- END -----
+
+===== EDIT 4 of 9 (near line 1960) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+    if (
+      this.powerPlanRules &&
+      cfg.phase &&
+      dType !== 'laser' &&
+      dType !== 'true' &&
+      !(cr.phaseBrokenUntil > this.simClock)
+    ) {
+      return;
+    }
+    // Fix round 3: an Ion Beam hit makes a phase creature solid for a few seconds (Phase Break).
+----- REPLACE it with this exact text -----
+    }
+    // S-420: only light or true damage hurts a creature of sand until it is solid, as in the game.
+    if (phaseStops(cfg, dType, cr.phaseBrokenUntil > this.simClock)) return;
+    // Fix round 3: an Ion Beam hit makes a phase creature solid for a few seconds (Phase Break).
+----- END -----
+
+===== EDIT 5 of 9 (near line 1970) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // Fix round 3: an Ion Beam hit makes a phase creature solid for a few seconds (Phase Break).
+    if (this.powerPlanRules && cfg.phase && ownerCfg?.breaksPhase) {
+      cr.phaseBrokenUntil = Math.max(cr.phaseBrokenUntil, this.simClock + ownerCfg.breaksPhase);
+----- REPLACE it with this exact text -----
+    // Fix round 3: an Ion Beam hit makes a phase creature solid for a few seconds (Phase Break).
+    if (cfg.phase && ownerCfg?.breaksPhase) {
+      cr.phaseBrokenUntil = Math.max(cr.phaseBrokenUntil, this.simClock + ownerCfg.breaksPhase);
+----- END -----
+
+===== EDIT 6 of 9 (near line 2602) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    for (const def of this.defenders) {
+      const st = this.getDefenderStats(def);
+----- REPLACE it with this exact text -----
+    for (const def of this.defenders) {
+      this.aimingDef = def;
+      const st = this.getDefenderStats(def);
+----- END -----
+
+===== EDIT 7 of 9 (near line 2826) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              const twinSecond =
+                isLaser && def.type !== 'orbital' && def.spec === 'a'
+                  ? this.sortTargetsByPriority(
+----- REPLACE it with this exact text -----
+              const twinSecond =
+                isLaser && def.type !== 'orbital' && def.type !== 'ion' && def.spec === 'a'
+                  ? this.sortTargetsByPriority(
+----- END -----
+
+===== EDIT 8 of 9 (near line 2846) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              // chain creatures, each hop 86% of the one before.
+              if (def.type === 'orbital' && (st.chain || 1) > 1) {
+                const struck: CreatureRuntime[] = [target];
+----- REPLACE it with this exact text -----
+              // chain creatures, each hop 86% of the one before.
+              // S-420: Ion Storm hops the same way.
+              if ((def.type === 'orbital' || def.type === 'ion') && (st.chain || 1) > 1) {
+                const struck: CreatureRuntime[] = [target];
+----- END -----
+
+===== EDIT 9 of 9 (near line 3267) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            for (const cr of hits) {
+----- REPLACE it with this exact text -----
+            for (const cr of hits) {
+              if (phaseStops(cr.cfg, 'acid', cr.phaseBrokenUntil > this.simClock)) continue; // S-420: no glow on sand
+----- END -----

@@ -1,0 +1,532 @@
+diff -ruN -x assets n0/src/components/BattleHUD.tsx n415/src/components/BattleHUD.tsx
+--- a/src/components/BattleHUD.tsx	2026-12-24 08:11:22.000000000 +0000
++++ b/src/components/BattleHUD.tsx	2026-12-24 08:56:34.717323649 +0000
+@@ -192,6 +192,10 @@
+   re: LOCK_STYLE_PALETTE[4], // S-395
+   pre: LOCK_STYLE_PALETTE[2], // S-395
+   dis_mis: LOCK_STYLE_PALETTE[0], // S-395
++  tion_sion: LOCK_STYLE_PALETTE[1], // S-415
++  ture: LOCK_STYLE_PALETTE[4], // S-415
++  able: LOCK_STYLE_PALETTE[2], // S-415
++  roots: LOCK_STYLE_PALETTE[0], // S-415
+ };
+ 
+ function getLockStyle(pattern: PatternKey, index: number) {
+diff -ruN -x assets n0/src/components/RuneForgePanel.tsx n415/src/components/RuneForgePanel.tsx
+--- a/src/components/RuneForgePanel.tsx	2026-12-24 08:11:22.000000000 +0000
++++ b/src/components/RuneForgePanel.tsx	2026-12-24 08:56:34.718340223 +0000
+@@ -26,6 +26,7 @@
+ import { TapCheck, tapCheckChoices } from '../lib/tapCheck';
+ import { endingOf, isEndingPattern } from '../data/endingWords'; // S-368
+ import { isPrefixPattern, PREFIX_CARD } from '../data/prefixWords'; // S-395
++import { isPartPattern, rootCardOf } from '../data/partWords'; // S-415
+ import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+ import { SoundRuleModal } from './SoundRuleModal';
+ import { logForgedWord, logHeardWord, logWrongPick } from '../lib/teacherReport';
+@@ -108,6 +109,7 @@
+ function hintSoundPhrase(entry: WordEntry, pat: string): string {
+   if (isEndingPattern(pat)) return 'base word and its ending'; // S-368
+   if (isPrefixPattern(pat)) return 'prefix and its base'; // S-395
++  if (isPartPattern(pat)) return pat === 'roots' ? 'root of the word' : 'ending of the word'; // S-415
+   if (isSyllablePattern(pat)) return 'split between the parts'; // S-287
+   if (pat === 'soft_c') return 'soft c';
+   if (pat === 'soft_g') return 'soft g';
+@@ -624,7 +626,8 @@
+   const openRuleForCurrent = (forceFull = false) => {
+     const lockPat = getWordPattern(cur, level.vowels[0]);
+     // S-368: the ending's own card first. Once that has been seen, a word that doubles a letter or drops an e shows that card.
+-    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : undefined;
++    // S-415: a root word shows the card for its own root once the roots card has been seen.
++    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : lockPat === 'roots' ? rootCardOf(cur.w) : undefined;
+     // S-395: a prefix word shows the card that says what a prefix is once, before its own card.
+     const firstPrefix = isPrefixPattern(lockPat) && !ruleSeenRef.current[PREFIX_CARD];
+     const p: PatternKey = firstPrefix ? PREFIX_CARD : spelling && ruleSeenRef.current[lockPat] ? spelling : lockPat;
+diff -ruN -x assets n0/src/data/ellSpanish.ts n415/src/data/ellSpanish.ts
+--- a/src/data/ellSpanish.ts	2026-12-24 08:11:22.000000000 +0000
++++ b/src/data/ellSpanish.ts	2026-12-24 08:56:34.729169888 +0000
+@@ -430,6 +430,47 @@
+     tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+     bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+   },
++  // S-415 (Claude, Dec 24): Shifting Sands. New lines for the Spanish teacher review.
++  tion_sion: {
++    labelEs: 'Terminaciones -tion y -sion',
++    tipEs: 'La terminación -tion suena "shon", con una vocal muy corta: "action", "station". La terminación -sion suena igual en "tension". En "invasion" suena más suave, como una "sh" con voz.',
++    bridgeEs: 'Es como -ción y -sión en español: acción, estación, invasión.',
++  },
++  ture: {
++    labelEs: 'Terminación -ture',
++    tipEs: 'La terminación -ture suena "cher": "picture", "future". La e final no suena.',
++    bridgeEs: 'Es como -tura en español: cultura, aventura.',
++  },
++  able: {
++    labelEs: 'Terminaciones -able e -ible',
++    tipEs: 'Las terminaciones -able e -ible quieren decir "que se puede": "read" (leer), "readable" (que se puede leer). Las dos suenan igual en inglés.',
++    bridgeEs: 'Es igual en español: lavable, visible, posible.',
++  },
++  roots: {
++    labelEs: 'Raíces',
++    tipEs: 'La raíz es la parte principal de la palabra. Busca la raíz y luego lee las partes que están a los lados.',
++    bridgeEs: 'Muchas raíces son iguales en español: importar, exportar, transportar.',
++  },
++  port_struct: {
++    labelEs: 'Raíces port y struct',
++    tipEs: 'La raíz port quiere decir "llevar": "report". La raíz struct quiere decir "construir": "construct".',
++    bridgeEs: 'En español: portátil, exportar; construir, estructura.',
++  },
++  ject_rupt: {
++    labelEs: 'Raíces ject y rupt',
++    tipEs: 'La raíz ject quiere decir "lanzar": "reject". La raíz rupt quiere decir "romper": "erupt".',
++    bridgeEs: 'En español: inyectar; interrumpir, erupción.',
++  },
++  spect_dict: {
++    labelEs: 'Raíces spect y dict',
++    tipEs: 'La raíz spect quiere decir "mirar": "inspect". La raíz dict quiere decir "decir": "predict".',
++    bridgeEs: 'En español: inspeccionar; predecir, dictar.',
++  },
++  tract_form: {
++    labelEs: 'Raíces tract y form',
++    tipEs: 'La raíz tract quiere decir "jalar": "subtract". La raíz form quiere decir "dar forma": "inform".',
++    bridgeEs: 'En español: extraer, tractor; formar, informar.',
++  },
+   // S-395 (Claude, Dec 23): Gilded Crypt. New lines for the Spanish teacher review.
+   prefix: {
+     labelEs: 'Qué es un prefijo',
+diff -ruN -x assets n0/src/data/level1.ts n415/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-24 08:11:22.000000000 +0000
++++ b/src/data/level1.ts	2026-12-24 08:56:34.728317430 +0000
+@@ -1207,6 +1207,71 @@
+     ruleAudioId: 'rule.drop_e.v1',
+     ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+   },
++  // S-415 (Claude, Dec 24): Shifting Sands. Longer endings and roots. The four root pairs are cards only, no lock.
++  tion_sion: {
++    label: '-tion and -sion',
++    shortLabel: '-tion, -sion',
++    show: 'ac | tion',
++    word: 'action',
++    ruleAudioId: 'rule.tion_sion.v1',
++    ruleLine: '-tion says shun: action, station. -sion says shun or zhun: tension, invasion.',
++  },
++  ture: {
++    label: '-ture ending',
++    shortLabel: '-ture',
++    show: 'pic | ture',
++    word: 'picture',
++    ruleAudioId: 'rule.ture.v1',
++    ruleLine: '-ture says cher: picture, future.',
++  },
++  able: {
++    label: '-able and -ible',
++    shortLabel: '-able, -ible',
++    show: 'read | able',
++    word: 'readable',
++    ruleAudioId: 'rule.able.v1',
++    ruleLine: '-able and -ible mean can be: read, readable. You can see it, so it is visible.',
++  },
++  roots: {
++    label: 'Roots',
++    shortLabel: 'roots',
++    show: 're | port',
++    word: 'report',
++    ruleAudioId: 'rule.roots.v1',
++    ruleLine: 'A root is the main part of a word. Find the root, then read the parts round it.',
++  },
++  port_struct: {
++    label: 'Roots port and struct',
++    shortLabel: 'port, struct',
++    show: 're | port',
++    word: 'report',
++    ruleAudioId: 'rule.port_struct.v1',
++    ruleLine: 'port means carry: a report carries news back. struct means build: construct.',
++  },
++  ject_rupt: {
++    label: 'Roots ject and rupt',
++    shortLabel: 'ject, rupt',
++    show: 're | ject',
++    word: 'reject',
++    ruleAudioId: 'rule.ject_rupt.v1',
++    ruleLine: 'ject means throw: reject, throw back. rupt means break: erupt, break out.',
++  },
++  spect_dict: {
++    label: 'Roots spect and dict',
++    shortLabel: 'spect, dict',
++    show: 'in | spect',
++    word: 'inspect',
++    ruleAudioId: 'rule.spect_dict.v1',
++    ruleLine: 'spect means look: inspect, look into. dict means say: predict, say before.',
++  },
++  tract_form: {
++    label: 'Roots tract and form',
++    shortLabel: 'tract, form',
++    show: 'sub | tract',
++    word: 'subtract',
++    ruleAudioId: 'rule.tract_form.v1',
++    ruleLine: 'tract means pull: subtract, pull away. form means shape: inform.',
++  },
+   // S-395 (Claude, Dec 23): Gilded Crypt. Prefixes, and one card that says what a prefix is (card only, no lock).
+   prefix: {
+     label: 'What a prefix is',
+diff -ruN -x assets n0/src/data/partWords.ts n415/src/data/partWords.ts
+--- a/src/data/partWords.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/src/data/partWords.ts	2026-12-24 08:56:34.714976910 +0000
+@@ -0,0 +1,114 @@
++// S-415 (Claude, Dec 24): words with a longer ending (-tion, -sion, -ture, -able, -ible) or a root (port, struct, ject, rupt, spect,
++// dict, tract, form), from World 7 Level 4. One row per word: its ending or its root, the word it comes from when that is a word
++// a student may read in its place (inspect for inspection), and the sound key of every tile.
++// Built by Claude (tools/studio-tests/w7l4_list.py in the director's repo). Copy exactly; do not add or change a row.
++
++/** The four locks of Shifting Sands. roots is also the card that says what a root is. */
++export const PART_PATTERNS = ['tion_sion', 'ture', 'able', 'roots'];
++/** Two roots a card. These are never locks: a root word shows its own card once the roots card has been seen. */
++export const ROOT_CARDS = ['port_struct', 'ject_rupt', 'spect_dict', 'tract_form'];
++
++/** How the ending sounds: action, invasion, picture, readable. */
++export type PartEnd = 'shun' | 'zhun' | 'cher' | 'able';
++
++export interface PartWord {
++  end?: PartEnd;
++  root?: string;
++  base?: string;
++  sounds: string[];
++}
++
++export const PART_WORDS: Record<string, PartWord> = {
++  // W7-L4 Shifting Sands
++  action: { end: 'shun', base: 'act', sounds: ['syl:ac', 'syl:tion'] },
++  station: { end: 'shun', sounds: ['syl:sta', 'syl:tion'] },
++  motion: { end: 'shun', sounds: ['syl:mo', 'syl:tion'] },
++  direction: { end: 'shun', base: 'direct', sounds: ['syl:di', 'base:wreck', 'syl:tion'] },
++  protection: { end: 'shun', base: 'protect', sounds: ['syl:pro', 'base:teck', 'syl:tion'] },
++  inspection: { end: 'shun', base: 'inspect', sounds: ['syl:in', 'syl:spec', 'syl:tion'] },
++  construction: { end: 'shun', base: 'construct', sounds: ['syl:con', 'syl:struc', 'syl:tion'] },
++  prediction: { end: 'shun', base: 'predict', sounds: ['base:predict', 'syl:tion'] },
++  eruption: { end: 'shun', base: 'erupt', sounds: ['syl:e', 'base:rup', 'syl:tion'] },
++  information: { end: 'shun', base: 'inform', sounds: ['syl:in', 'syl:for', 'base:may', 'syl:tion'] },
++  tension: { end: 'shun', base: 'tense', sounds: ['base:ten', 'syl:tion'] },
++  expansion: { end: 'shun', base: 'expand', sounds: ['syl:ex', 'base:pan', 'syl:tion'] },
++  extension: { end: 'shun', base: 'extend', sounds: ['syl:ex', 'base:ten', 'syl:tion'] },
++  invasion: { end: 'zhun', base: 'invade', sounds: ['syl:in', 'base:vay', 'syl:zhun'] },
++  explosion: { end: 'zhun', base: 'explode', sounds: ['syl:ex', 'base:ploe', 'syl:zhun'] },
++  version: { end: 'zhun', sounds: ['syl:ver', 'syl:zhun'] },
++  picture: { end: 'cher', sounds: ['base:pick', 'syl:ture'] },
++  future: { end: 'cher', sounds: ['syl:fu', 'syl:ture'] },
++  nature: { end: 'cher', sounds: ['syl:na', 'syl:ture'] },
++  capture: { end: 'cher', sounds: ['syl:cap', 'syl:ture'] },
++  mixture: { end: 'cher', sounds: ['base:mix', 'syl:ture'] },
++  creature: { end: 'cher', sounds: ['base:cree', 'syl:ture'] },
++  adventure: { end: 'cher', sounds: ['syl:ad', 'base:ven', 'syl:ture'] },
++  structure: { end: 'cher', sounds: ['syl:struc', 'syl:ture'] },
++  texture: { end: 'cher', base: 'text', sounds: ['syl:tex', 'syl:ture'] },
++  fracture: { end: 'cher', sounds: ['syl:frac', 'syl:ture'] },
++  culture: { end: 'cher', sounds: ['base:cull', 'syl:ture'] },
++  feature: { end: 'cher', base: 'feat', sounds: ['syl:fea', 'syl:ture'] },
++  lecture: { end: 'cher', sounds: ['syl:lec', 'syl:ture'] },
++  moisture: { end: 'cher', base: 'moist', sounds: ['syl:mois', 'syl:ture'] },
++  departure: { end: 'cher', base: 'depart', sounds: ['syl:de', 'syl:par', 'syl:ture'] },
++  furniture: { end: 'cher', sounds: ['base:fur', 'syl:ni', 'syl:ture'] },
++  readable: { end: 'able', sounds: ['base:read', 'syl:able'] },
++  washable: { end: 'able', sounds: ['base:wash', 'syl:able'] },
++  enjoyable: { end: 'able', base: 'enjoy', sounds: ['syl:en', 'base:joy', 'syl:able'] },
++  fixable: { end: 'able', base: 'fix', sounds: ['base:fix', 'syl:able'] },
++  portable: { end: 'able', base: 'port', sounds: ['base:port', 'syl:able'] },
++  predictable: { end: 'able', base: 'predict', sounds: ['syl:pre', 'syl:dict', 'syl:able'] },
++  affordable: { end: 'able', base: 'afford', sounds: ['syl:af', 'syl:ford', 'syl:able'] },
++  remarkable: { end: 'able', base: 'remark', sounds: ['syl:re', 'base:mark', 'syl:able'] },
++  dependable: { end: 'able', base: 'depend', sounds: ['syl:de', 'syl:pend', 'syl:able'] },
++  reasonable: { end: 'able', base: 'reason', sounds: ['syl:re', 'syl:zun', 'syl:able'] },
++  visible: { end: 'able', sounds: ['syl:vis', 'syl:able'] },
++  possible: { end: 'able', sounds: ['syl:poss', 'syl:able'] },
++  invisible: { end: 'able', sounds: ['syl:in', 'syl:vis', 'syl:able'] },
++  flexible: { end: 'able', base: 'flex', sounds: ['base:flex', 'syl:able'] },
++  sensible: { end: 'able', base: 'sense', sounds: ['base:sense', 'syl:able'] },
++  incredible: { end: 'able', sounds: ['syl:in', 'syl:cred', 'syl:able'] },
++  report: { root: 'port', sounds: ['syl:re', 'base:port'] },
++  export: { root: 'port', sounds: ['syl:ex', 'base:port'] },
++  construct: { root: 'struct', sounds: ['syl:con', 'syl:struct'] },
++  instruct: { root: 'struct', sounds: ['syl:in', 'syl:struct'] },
++  reject: { root: 'ject', sounds: ['syl:re', 'syl:ject'] },
++  inject: { root: 'ject', sounds: ['syl:in', 'syl:ject'] },
++  erupt: { root: 'rupt', sounds: ['syl:e', 'syl:rupt'] },
++  interrupt: { root: 'rupt', sounds: ['syl:in', 'syl:ter', 'syl:rupt'] },
++  inspect: { root: 'spect', sounds: ['syl:in', 'syl:spect'] },
++  respect: { root: 'spect', sounds: ['syl:re', 'syl:spect'] },
++  predict: { root: 'dict', sounds: ['syl:pre', 'syl:dict'] },
++  contradict: { root: 'dict', sounds: ['syl:con', 'syl:tra', 'syl:dict'] },
++  subtract: { root: 'tract', sounds: ['base:sub', 'syl:tract'] },
++  distract: { root: 'tract', sounds: ['syl:dis', 'syl:tract'] },
++  inform: { root: 'form', sounds: ['syl:in', 'base:form'] },
++  perform: { root: 'form', sounds: ['syl:per', 'base:form'] },
++  zumption: { end: 'shun', sounds: ['base:zump', 'syl:tion'] },
++  flimption: { end: 'shun', sounds: ['base:flimp', 'syl:tion'] },
++  blaption: { end: 'shun', sounds: ['base:blap', 'syl:tion'] },
++  zockture: { end: 'cher', sounds: ['base:zock', 'syl:ture'] },
++  vumpture: { end: 'cher', sounds: ['base:vump', 'syl:ture'] },
++  shogture: { end: 'cher', sounds: ['base:shog', 'syl:ture'] },
++  zumpable: { end: 'able', sounds: ['base:zump', 'syl:able'] },
++  zockable: { end: 'able', sounds: ['base:zock', 'syl:able'] },
++  plishible: { end: 'able', sounds: ['base:plish', 'syl:able'] },
++  prestruct: { root: 'struct', sounds: ['syl:pre', 'syl:struct'] },
++  misrupt: { root: 'rupt', sounds: ['syl:mis', 'syl:rupt'] },
++  unject: { root: 'ject', sounds: ['syl:un', 'syl:ject'] },
++};
++
++export function partOf(word?: string): PartWord | null {
++  return PART_WORDS[String(word || '').toLowerCase()] || null;
++}
++
++export function isPartPattern(pattern?: string): boolean {
++  const p = String(pattern || '');
++  return PART_PATTERNS.includes(p) || ROOT_CARDS.includes(p);
++}
++
++/** The card for a word's own root, or undefined. */
++export function rootCardOf(word?: string): string | undefined {
++  const root = partOf(word)?.root;
++  return root ? ROOT_CARDS.find((c) => c.split('_').includes(root)) : undefined;
++}
+diff -ruN -x assets n0/src/lib/audio.ts n415/src/lib/audio.ts
+--- a/src/lib/audio.ts	2026-12-24 08:11:22.000000000 +0000
++++ b/src/lib/audio.ts	2026-12-24 08:56:34.717074770 +0000
+@@ -1,6 +1,7 @@
+ import { assetUrl, isStaticHosting } from './assetUrl';
+ import { endingOf, endingSoundKey, isEndingPattern } from '../data/endingWords';
+ import { isPrefixPattern, prefixOf, prefixTileKey } from '../data/prefixWords'; // S-395
++import { isPartPattern, partOf, PART_PATTERNS, ROOT_CARDS } from '../data/partWords'; // S-415
+ 
+ // S-337: a clip from a later words pack carries its own sound file as a third item.
+ type ManifestEntry = string | [number, number] | [number, number, string];
+@@ -154,7 +155,7 @@
+ // and i before a vowel says ee (the di in radio).
+ // S-368 (Claude, Dec 22): Vault Gate adds endings. The tiles are the base and the ending (jump | s, stopp | ed, hop | ing).
+ // The base tile plays the base word (base:hope for hoping, the word's own clip); the ending tile plays its sound in that word.
+-export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e', 'er_est', 'ly', 'ful_less', 'ness_ment', 'dbl_er', 'drop_e_er', 'y_to_i', 'un', 're', 'pre', 'dis_mis', 'prefix']; // S-381: Rune Hall (dark | ness). S-395: Gilded Crypt (un | lock)
++export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e', 'er_est', 'ly', 'ful_less', 'ness_ment', 'dbl_er', 'drop_e_er', 'y_to_i', 'un', 're', 'pre', 'dis_mis', 'prefix', ...PART_PATTERNS, ...ROOT_CARDS]; // S-381: Rune Hall (dark | ness). S-395: Gilded Crypt (un | lock)
+ /** S-326: patterns with a split mark before every part after the first. */
+ export const MULTI_PART_PATTERNS = ['multi3', 'v_v'];
+ export function isMultiPartPattern(pattern?: string): boolean {
+@@ -208,6 +209,9 @@
+     // S-395: prefix | base, or prefix | the beats of a longer base.
+     const prefixed = isPrefixPattern(pat) ? prefixOf(tiles.join('')) : null;
+     if (prefixed) return prefixTileKey(prefixed, idx);
++    // S-415: a longer ending or a root (in | spec | tion, re | port): every tile has its own sound key.
++    const part = isPartPattern(pat) ? partOf(tiles.join('')) : null;
++    if (part && part.sounds.length === tiles.length) return part.sounds[idx];
+     // S-326: a part said the way it sounds in the word (an | i | mal plays syl:i_soft).
+     const said = isMultiPartPattern(pat) ? PART_SOUNDS[tiles.join('').toLowerCase()]?.[idx] : undefined;
+     if (said) return `syl:${said}`;
+diff -ruN -x assets n0/src/lib/speech.ts n415/src/lib/speech.ts
+--- a/src/lib/speech.ts	2026-12-24 08:55:33.000000000 +0000
++++ b/src/lib/speech.ts	2026-12-24 08:56:34.724355181 +0000
+@@ -1,3 +1,5 @@
++import { isPartPattern, partOf, type PartEnd, type PartWord } from '../data/partWords'; // S-415
++import { decidePartCheck } from './tapCheck'; // S-415
+ import { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';
+ import { isStaticHosting } from './assetUrl';
+ import { decideTapCheck, decideEndingCheck, TapCheck, AIR_EAR_PARTNERS } from './tapCheck';
+@@ -647,7 +649,7 @@
+   const explicit = normalizePatternKey(explicitPattern);
+   if (explicit) keys.add(explicit);
+   // S-287: a two-syllable word (compound, VC/CV) is checked as a whole word; no single-sound key applies.
+-  if (TWO_SYLLABLE_KEYS.includes(explicit) || MULTI_PART_KEYS.includes(explicit) || isEndingPattern(explicit) || isPrefixPattern(explicit)) return Array.from(keys); // S-368, S-395
++  if (TWO_SYLLABLE_KEYS.includes(explicit) || MULTI_PART_KEYS.includes(explicit) || isEndingPattern(explicit) || isPrefixPattern(explicit) || isPartPattern(explicit)) return Array.from(keys); // S-368, S-395, S-415
+   const t = String(target || '').toLowerCase();
+   if (t.includes('sh')) keys.add('sh');
+   if (t.includes('ch')) keys.add('ch');
+@@ -1247,6 +1249,125 @@
+   return out;
+ }
+ 
++// S-415 (Claude, Dec 24): Shifting Sands. A word with a longer ending (action, invasion, picture, readable) is scored in two
++// pieces: the ending's own sounds, and the part before it beat by beat. The weak vowels of these endings are never judged by
++// themselves. sh and zh count as the same sound here, because many right readers mix them (vershun, verzhun). A clear first part
++// with no ending heard is a miss of the kind 'ending', which the Forge turns into a Sound check (inspection or inspect). Another
++// ending that is clearly there (fraction for fracture, reader for readable) is a plain miss. A root word (report, inspect) is
++// checked beat by beat with no ending.
++const PART_SH = ['ʃ', 'ʒ', 'tʃ', 'dʒ'];
++const PART_WEAK = [...WEAK_VOWELS, 'æ', 'ɑ', 'a'];
++const PART_ENDS: Record<PartEnd, string[][][]> = {
++  shun: [[PART_SH, WEAK_VOWELS, ['n']], [PART_SH, ['n']]],
++  zhun: [[PART_SH, WEAK_VOWELS, ['n']], [PART_SH, ['n']]],
++  cher: [[PART_SH, WEAK_VOWELS, ['ɹ']], [PART_SH, [...ER_FORMS, 'ə']]],
++  able: [[[...PART_WEAK, 'eɪ'], ['b'], WEAK_VOWELS, ['l']], [[...PART_WEAK, 'eɪ'], ['b'], ['l']]],
++};
++const topScore = (q?: HeardSound) => q?.best?.[0]?.score || 0;
++
++/** S-415: how many sounds the ending takes, whether it was heard, and a clearly different sound in its place. Null: another shape. */
++export function readPartEnding(
++  raw: HeardSound[],
++  end: PartEnd,
++  endMin: number,
++  spanishL1: boolean
++): { len: number; heard: boolean; wrong: { want: string; heard: string } | null } | null {
++  const shape = PART_ENDS[end].find((s) => raw.length - s.length >= 1 && s.every((oks, i) => oks.includes(raw[raw.length - s.length + i].p)));
++  if (!shape) return null;
++  const tail = raw.slice(raw.length - shape.length);
++  const last = tail[tail.length - 1];
++  const clear = (q: HeardSound, list: string[]) => list.includes(topSound(q)) && topScore(q) >= 85;
++  const none = { len: tail.length, heard: false, wrong: null };
++  if (end === 'able') {
++    // The b is the ending's own sound; its l or its first weak vowel must be there too ("read-able" with a long a is right).
++    const b = tail[1];
++    const bOk = ['b', 'v', 'p'].includes(topSound(b)) || (b.score || 0) >= Math.max(endMin, 50);
++    const rest = ['l', 'oʊ', 'w', 'ʊ'].includes(topSound(last)) || (last.score || 0) >= endMin || clear(tail[0], [...PART_WEAK, 'eɪ']);
++    if (bOk && rest) return { len: tail.length, heard: true, wrong: null };
++    // reader for readable, washing for washable.
++    if ((last.score || 0) < 20 && (clear(last, ['ɹ', 'ɚ', 'ɝ']) || clear(last, ['ŋ']))) return { ...none, wrong: { want: 'b', heard: topSound(last) } };
++    return none;
++  }
++  const key = tail[0];
++  const keyOk = PART_SH.includes(topSound(key)) || ((key.score || 0) >= Math.max(endMin, 50) && topScore(key) < 85);
++  const rest = tail.slice(1);
++  if (end === 'cher') {
++    const r = rest.some((q) => /[ɹɚɝɜ]$/.test(topSound(q)) || (q.score || 0) >= Math.max(endMin, 50));
++    if (keyOk && r) return { len: tail.length, heard: true, wrong: null };
++    // fraction for fracture, pictoor for picture.
++    if (clear(last, ['n']) && (last.score || 0) < 20) return { ...none, wrong: { want: 'ɹ', heard: 'n' } };
++    if (!keyOk && r && clear(key, ['t']) && (key.score || 0) < 50) return { ...none, wrong: { want: 'tʃ', heard: 't' } };
++    return none;
++  }
++  const n = ['n', 'm', 'ŋ'].includes(topSound(last)) || (last.score || 0) >= Math.max(endMin, 50);
++  if (keyOk && n) return { len: tail.length, heard: true, wrong: null };
++  // inspector for inspection.
++  if (clear(last, ['ɹ', 'ɚ', 'ɝ']) && (last.score || 0) < 20) return { ...none, wrong: { want: 'ʃ', heard: 't' } };
++  // "ac-see-on": the Spanish -ción. With the Spanish voice fit it is a Sound check, so it is never called wrong there.
++  if (!spanishL1 && !keyOk && clear(key, ['s']) && rest.some((q) => clear(q, ['i', 'j', 'oʊ']))) return { ...none, wrong: { want: 'ʃ', heard: 's' } };
++  return none;
++}
++
++/**
++ * S-415: what the parts' averages hide. lost: the first part read as another one (instruct for construct), or one consonant that is
++ * plainly not there: a miss. doubt: a consonant that scored, while the checker's clear first guess is the sound next to it
++ * (facture for fracture, pitcher for picture). A few right readings do that too, so it is a Sound check, as in S-406.
++ */
++export function lostPartSound(ph: HeardSound[]): { want: string; heard: string; lost: boolean } | null {
++  const vowel = (p?: string) => VOWELS.includes(p || '') || /.ɹ$/.test(p || '');
++  const gone = (q?: HeardSound) => Boolean(q && topSound(q) && topSound(q) !== q.p && (q.score || 0) < 15 && topScore(q) >= 85);
++  // The first consonant is not there at all (instruct for construct): a clear vowel sits in its place.
++  const noStart = gone(ph[0]) && !vowel(ph[0].p) && vowel(topSound(ph[0])) && (ph[0].score || 0) < 10 && topScore(ph[0]) >= 95 && !(ph[0].best || []).some((b) => b.p === ph[0].p && b.score >= 20);
++  if (ph.length > 3 && (noStart || (gone(ph[0]) && gone(ph[1])))) return { want: ph[0].p, heard: topSound(ph[0]), lost: true };
++  let doubt: { want: string; heard: string; lost: boolean } | null = null;
++  for (let i = 1; i < ph.length; i++) {
++    const q = ph[i];
++    const top = topSound(q);
++    if (!top || top === q.p || vowel(q.p)) continue;
++    if (['t', 'd'].includes(q.p) && !vowel(ph[i + 1]?.p)) continue; // people drop a t or d between consonants
++    const own = Math.max(0, ...(q.best || []).filter((b) => b.p === q.p).map((b) => b.score || 0));
++    if (topScore(q) < 95 || own >= 40) continue;
++    if ((q.score || 0) < 15) return { want: q.p, heard: top, lost: true };
++    if (topScore(q) >= 98) doubt = doubt || { want: q.p, heard: top, lost: false };
++  }
++  return doubt;
++}
++
++function scorePartWord(
++  w: { accuracy?: number },
++  ph: HeardSound[],
++  info: PartWord,
++  endMin: number,
++  wordMin: number,
++  graceActive: boolean,
++  usedProfile: boolean,
++  spanishL1: boolean
++): ReturnType<typeof scoreMultiPartWord> | null {
++  const ending = info.end ? readPartEnding(ph, info.end, endMin, spanishL1) : null;
++  if (info.end && !ending) return null; // the checker split the word another way
++  const acc = Math.round(w.accuracy || 0);
++  // The base alone pulls the scores near its end down (act for action: the k scores 0, but k is the checker's first guess).
++  const lift = Boolean(ending && !ending.heard);
++  const sounds = (ending ? ph.slice(0, ph.length - ending.len) : ph).map((q) => (lift && topSound(q) === q.p && topScore(q) >= 85 ? { ...q, score: Math.max(q.score || 0, 60) } : q));
++  const own = Math.round(sounds.reduce((a, q) => a + (q.score || 0), 0) / Math.max(1, sounds.length));
++  const base = scoreMultiPartWord({ accuracy: ending ? own : acc }, sounds, wordMin, endMin, graceActive, usedProfile, false, spanishL1, true);
++  const tail = ending ? ph.slice(ph.length - ending.len).map((q) => Math.round(q.score || 0)).join('/') : '';
++  const note = ending ? `first part [${base.note}], ending ${info.end} ${tail}${ending.wrong ? ` (sounded like ${ending.wrong.heard})` : ending.heard ? '' : ' (ending not heard)'}, word ${acc}` : base.note;
++  const miss = (kind: SpeechDiagnostic['kind'], more: Partial<SpeechDiagnostic> = {}, tag = '') => ({ outcome: 'miss' as const, note: note + tag, diagnostic: { ...base.diagnostic, kind, score: acc, ...more } });
++  if (base.outcome !== 'match') return { ...base, note };
++  const lost = lostPartSound(sounds);
++  if (lost?.lost) return miss('consonant', { expected: plainSwapSound(lost.want), heard: plainSwapSound(lost.heard) }, `, lost ${lost.want}`);
++  if (ending?.wrong) return miss('consonant', { expected: plainSwapSound(ending.wrong.want), heard: plainSwapSound(ending.wrong.heard) });
++  if (ending && !ending.heard) return miss('ending', { expected: 'ending', heard: '' });
++  if (acc < wordMin) return miss('unclear');
++  const doubt = lost || clearSoundDoubt(sounds, spanishL1); // S-406's doubt: the word passes, and the Forge asks one Sound check
++  return {
++    ...base,
++    note: note + doubtNote(doubt ? { ...doubt, score: acc } : null),
++    diagnostic: { ...base.diagnostic, score: acc, ...(doubt ? { doubt: { expected: plainSwapSound(doubt.want), heard: plainSwapSound(doubt.heard) } } : {}) },
++  };
++}
++
+ function scoreEndingWord(
+   res: any,
+   target: string,
+@@ -1397,6 +1518,13 @@
+     ? Math.max(32, s.wordMin - 8)
+     : s.wordMin;
+ 
++  // S-415: a word with a longer ending or a root (inspection, readable, report).
++  if (isPartPattern(explicitKey)) {
++    const info = partOf(target);
++    const spanish = opts?.spanishL1 ?? getSpanishL1Mode();
++    const scored = info ? scorePartWord(w, ph, info, consAvgMin, wordMin, graceActive, Boolean(activeProfile), spanish) : null;
++    return scored || scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), false, spanish, true);
++  }
+   // S-368: a word with an ending: its base by the base's own rule, then the ending.
+   if (isEndingPattern(explicitKey)) {
+     const info = endingOf(target);
+@@ -3194,6 +3322,11 @@
+             scoreAzureWord(json, word.w, word.kind === 'rune', { pattern: word.pattern, spanishL1: false, vowelSound: word.vowelSound }).outcome !==
+               'match';
+           // S-128: tap check (Spanish voice fit on, Forge only).
++          // S-415: inspection read as "inspect": the base was clear and the ending was not heard, so it is a Sound check.
++          const part = isPartPattern(word.pattern) ? partOf(word.w) : null;
++          const partMissed = Boolean(part) && scored.outcome === 'miss' && scored.diagnostic.kind === 'ending';
++          const partConfirmed = partMissed && chromeMatched && word.kind !== 'rune';
++          const partCheck = part && partMissed && !partConfirmed && Array.isArray(options?.taughtPatterns) ? decidePartCheck(word.w, part, chromeHeard) : null;
+           // S-368: a clear base with no ending heard is a Sound check for everyone, not only with the Spanish voice fit.
+           const ending = isEndingPattern(word.pattern) ? endingOf(word.w) : null;
+           const endingR = ending && ['er', 'ir', 'ur', 'w_rule', 'are', 'ear'].includes(String(ending.basePattern)) ? ending : null; // S-381: careful, nearly
+@@ -3226,7 +3359,8 @@
+                       : null,
+                 })
+               : null) ||
+-            doubtCheck; // S-406
++            doubtCheck || // S-406
++            partCheck; // S-415
+           if (scored.outcome === 'match' && tapCheck) {
+             this.azureFailures = 0;
+             finish({
+@@ -3288,7 +3422,7 @@
+           } else if (
+             chromeMatched &&
+             word.kind !== 'rune' &&
+-            (scored.alignmentDrop || scored.nasalSchwa || endingConfirmed)
++            (scored.alignmentDrop || scored.nasalSchwa || endingConfirmed || partConfirmed)
+           ) {
+             this.azureFailures = 0;
+             finish({
+diff -ruN -x assets n0/src/lib/tapCheck.ts n415/src/lib/tapCheck.ts
+--- a/src/lib/tapCheck.ts	2026-12-24 08:55:33.000000000 +0000
++++ b/src/lib/tapCheck.ts	2026-12-24 08:56:34.724504560 +0000
+@@ -185,6 +185,22 @@
+   return null;
+ }
+ 
++// S-415 (Claude, Dec 24): Shifting Sands. The first part of the word was heard and its ending was not (inspect for inspection). When
++// the browser clearly wrote the same word part with another ending (inspector, fraction for fracture), that is a reading miss, so
++// there is no Sound check. The partner is the base when the base is a word (inspect). Otherwise it is empty, and the word's own
++// three choices show.
++const PART_TAILS: Record<string, string> = { shun: '[ts]ion', zhun: 'sion', cher: 'ture', able: '[ai]ble' };
++export function decidePartCheck(target: string, info: { end?: string; base?: string }, heard: string[]): TapCheck | null {
++  const t = String(target || '').toLowerCase();
++  if (!t || !info.end) return null;
++  const stem = t.replace(new RegExp(PART_TAILS[info.end] + '$'), '');
++  const words = heard.join(' ').toLowerCase().split(/[^a-z]+/).filter(Boolean);
++  const other = /(tion|sion|ture|able|ible|ing|ed|or|er|ive|al|ment)$/;
++  const long = /(tion|sion|ture|able|ible)$/; // nation for nature: two letters are enough when the other ending is a long one
++  if (words.some((x) => x !== t && x !== info.base && x.startsWith(stem) && (stem.length > 2 ? other : long).test(x))) return null;
++  return { target, partner: info.base || '', reason: 'ending', expected: t, heard: info.base || '' };
++}
++
+ // S-381: from Rune Hall a word can also be read with one of these endings (darker for darkness).
+ const MORE_ENDINGS = ['er', 'est', 'ly', 'ful', 'less', 'ness', 'ment'];
+ 

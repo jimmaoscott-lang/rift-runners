@@ -69,6 +69,18 @@ Health is unchanged from the draft. All three robot bands are met.
 
 **Test Plans** (8 rolls each). Easy: ten fixed plans win 6 to 8 of 8; Kill box, Golem trap, Two lines and Intel cards lose; random plans 21 of 40. Normal: above; random plans 1 of 40. Hard: none. Stage 2 runs them again once the new Intel cards exist.
 
+## 1c. Stage 2: the prewrite (Dec 24, Claude, Opus)
+
+The code is written and tested. [Prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md): S-415 to S-418 (Words), S-420 to S-423 (World). Results: [Test 185](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **The built level equals the draft.** 64 battles, none different, so every number in section 1b holds.
+- **Clips:** 89 for words, made-up words and word parts, 8 rule lines, 63 for tap choices and card words. Lists: `docs/drafts/w7l4-word-ipa.json`, `w7l4-choice-ipa.json`, `w7l4-card-ipa.json`.
+- **The robot voice test is done** (Azure is on the Standard plan), so the mic rule goes in with the words.
+- **Root words show two cards the first time:** what a root is, then the card for the word's own root.
+- **prediction has two tiles,** predic | tion. The first plays the whole base word, predict, and the second plays shun.
+- **The pictures of the tower and the two creatures are stand-ins** until Mr. Scott makes W7-L4-B, C and D ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)).
+- Not tested: audio by ear, a real mic, a Chromebook.
+
 ## 2. Openings
 
 - Start 760 crystals buys three or four towers before Wave 1 (the Ion Beam costs 210).

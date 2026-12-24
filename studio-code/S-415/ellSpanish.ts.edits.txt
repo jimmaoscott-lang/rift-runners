@@ -1,0 +1,53 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit 1e670fa. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 431) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+----- REPLACE it with this exact text -----
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+  },
+  // S-415 (Claude, Dec 24): Shifting Sands. New lines for the Spanish teacher review.
+  tion_sion: {
+    labelEs: 'Terminaciones -tion y -sion',
+    tipEs: 'La terminación -tion suena "shon", con una vocal muy corta: "action", "station". La terminación -sion suena igual en "tension". En "invasion" suena más suave, como una "sh" con voz.',
+    bridgeEs: 'Es como -ción y -sión en español: acción, estación, invasión.',
+  },
+  ture: {
+    labelEs: 'Terminación -ture',
+    tipEs: 'La terminación -ture suena "cher": "picture", "future". La e final no suena.',
+    bridgeEs: 'Es como -tura en español: cultura, aventura.',
+  },
+  able: {
+    labelEs: 'Terminaciones -able e -ible',
+    tipEs: 'Las terminaciones -able e -ible quieren decir "que se puede": "read" (leer), "readable" (que se puede leer). Las dos suenan igual en inglés.',
+    bridgeEs: 'Es igual en español: lavable, visible, posible.',
+  },
+  roots: {
+    labelEs: 'Raíces',
+    tipEs: 'La raíz es la parte principal de la palabra. Busca la raíz y luego lee las partes que están a los lados.',
+    bridgeEs: 'Muchas raíces son iguales en español: importar, exportar, transportar.',
+  },
+  port_struct: {
+    labelEs: 'Raíces port y struct',
+    tipEs: 'La raíz port quiere decir "llevar": "report". La raíz struct quiere decir "construir": "construct".',
+    bridgeEs: 'En español: portátil, exportar; construir, estructura.',
+  },
+  ject_rupt: {
+    labelEs: 'Raíces ject y rupt',
+    tipEs: 'La raíz ject quiere decir "lanzar": "reject". La raíz rupt quiere decir "romper": "erupt".',
+    bridgeEs: 'En español: inyectar; interrumpir, erupción.',
+  },
+  spect_dict: {
+    labelEs: 'Raíces spect y dict',
+    tipEs: 'La raíz spect quiere decir "mirar": "inspect". La raíz dict quiere decir "decir": "predict".',
+    bridgeEs: 'En español: inspeccionar; predecir, dictar.',
+  },
+  tract_form: {
+    labelEs: 'Raíces tract y form',
+    tipEs: 'La raíz tract quiere decir "jalar": "subtract". La raíz form quiere decir "dar forma": "inform".',
+    bridgeEs: 'En español: extraer, tractor; formar, informar.',
+----- END -----

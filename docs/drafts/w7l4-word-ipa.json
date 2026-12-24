@@ -1,0 +1,391 @@
+{
+ "_note": "S-417: Shifting Sands words, made-up words and twenty word parts. ipa = how it sounds; say = the text to give the voice.",
+ "action": {
+  "ipa": "ˈækʃən",
+  "kind": "real word"
+ },
+ "station": {
+  "ipa": "ˈsteɪʃən",
+  "kind": "real word"
+ },
+ "motion": {
+  "ipa": "ˈmoʊʃən",
+  "kind": "real word"
+ },
+ "direction": {
+  "ipa": "dɪˈɹɛkʃən",
+  "kind": "real word"
+ },
+ "protection": {
+  "ipa": "pɹəˈtɛkʃən",
+  "kind": "real word"
+ },
+ "inspection": {
+  "ipa": "ɪnˈspɛkʃən",
+  "kind": "real word"
+ },
+ "construction": {
+  "ipa": "kənˈstɹʌkʃən",
+  "kind": "real word"
+ },
+ "prediction": {
+  "ipa": "pɹɪˈdɪkʃən",
+  "kind": "real word"
+ },
+ "eruption": {
+  "ipa": "ɪˈɹʌpʃən",
+  "kind": "real word"
+ },
+ "information": {
+  "ipa": "ˌɪnfɚˈmeɪʃən",
+  "kind": "real word"
+ },
+ "tension": {
+  "ipa": "ˈtɛnʃən",
+  "kind": "real word"
+ },
+ "expansion": {
+  "ipa": "ɪkˈspænʃən",
+  "kind": "real word"
+ },
+ "extension": {
+  "ipa": "ɪkˈstɛnʃən",
+  "kind": "real word"
+ },
+ "invasion": {
+  "ipa": "ɪnˈveɪʒən",
+  "kind": "real word"
+ },
+ "explosion": {
+  "ipa": "ɪkˈsploʊʒən",
+  "kind": "real word"
+ },
+ "version": {
+  "ipa": "ˈvɝʒən",
+  "kind": "real word"
+ },
+ "picture": {
+  "ipa": "ˈpɪktʃɚ",
+  "kind": "real word"
+ },
+ "future": {
+  "ipa": "ˈfjutʃɚ",
+  "kind": "real word"
+ },
+ "nature": {
+  "ipa": "ˈneɪtʃɚ",
+  "kind": "real word"
+ },
+ "capture": {
+  "ipa": "ˈkæptʃɚ",
+  "kind": "real word"
+ },
+ "mixture": {
+  "ipa": "ˈmɪkstʃɚ",
+  "kind": "real word"
+ },
+ "creature": {
+  "ipa": "ˈkɹitʃɚ",
+  "kind": "real word"
+ },
+ "adventure": {
+  "ipa": "ədˈvɛntʃɚ",
+  "kind": "real word"
+ },
+ "structure": {
+  "ipa": "ˈstɹʌktʃɚ",
+  "kind": "real word"
+ },
+ "texture": {
+  "ipa": "ˈtɛkstʃɚ",
+  "kind": "real word"
+ },
+ "fracture": {
+  "ipa": "ˈfɹæktʃɚ",
+  "kind": "real word"
+ },
+ "culture": {
+  "ipa": "ˈkʌltʃɚ",
+  "kind": "real word"
+ },
+ "feature": {
+  "ipa": "ˈfitʃɚ",
+  "kind": "real word"
+ },
+ "lecture": {
+  "ipa": "ˈlɛktʃɚ",
+  "kind": "real word"
+ },
+ "moisture": {
+  "ipa": "ˈmɔɪstʃɚ",
+  "kind": "real word"
+ },
+ "departure": {
+  "ipa": "dɪˈpɑɹtʃɚ",
+  "kind": "real word"
+ },
+ "furniture": {
+  "ipa": "ˈfɝnɪtʃɚ",
+  "kind": "real word"
+ },
+ "readable": {
+  "ipa": "ˈɹidəbəl",
+  "kind": "real word"
+ },
+ "washable": {
+  "ipa": "ˈwɑʃəbəl",
+  "kind": "real word"
+ },
+ "enjoyable": {
+  "ipa": "ɪnˈdʒɔɪəbəl",
+  "kind": "real word"
+ },
+ "fixable": {
+  "ipa": "ˈfɪksəbəl",
+  "kind": "real word"
+ },
+ "portable": {
+  "ipa": "ˈpɔɹtəbəl",
+  "kind": "real word"
+ },
+ "predictable": {
+  "ipa": "pɹɪˈdɪktəbəl",
+  "kind": "real word"
+ },
+ "affordable": {
+  "ipa": "əˈfɔɹdəbəl",
+  "kind": "real word"
+ },
+ "remarkable": {
+  "ipa": "ɹɪˈmɑɹkəbəl",
+  "kind": "real word"
+ },
+ "dependable": {
+  "ipa": "dɪˈpɛndəbəl",
+  "kind": "real word"
+ },
+ "reasonable": {
+  "ipa": "ˈɹizənəbəl",
+  "kind": "real word"
+ },
+ "visible": {
+  "ipa": "ˈvɪzəbəl",
+  "kind": "real word"
+ },
+ "possible": {
+  "ipa": "ˈpɑsəbəl",
+  "kind": "real word"
+ },
+ "invisible": {
+  "ipa": "ɪnˈvɪzəbəl",
+  "kind": "real word"
+ },
+ "flexible": {
+  "ipa": "ˈflɛksəbəl",
+  "kind": "real word"
+ },
+ "sensible": {
+  "ipa": "ˈsɛnsəbəl",
+  "kind": "real word"
+ },
+ "incredible": {
+  "ipa": "ɪnˈkɹɛdəbəl",
+  "kind": "real word"
+ },
+ "export": {
+  "ipa": "ˈɛkspɔɹt",
+  "kind": "real word"
+ },
+ "reject": {
+  "ipa": "ɹɪˈdʒɛkt",
+  "kind": "real word"
+ },
+ "inject": {
+  "ipa": "ɪnˈdʒɛkt",
+  "kind": "real word"
+ },
+ "erupt": {
+  "ipa": "ɪˈɹʌpt",
+  "kind": "real word"
+ },
+ "predict": {
+  "ipa": "pɹɪˈdɪkt",
+  "kind": "real word"
+ },
+ "contradict": {
+  "ipa": "ˌkɑntɹəˈdɪkt",
+  "kind": "real word"
+ },
+ "subtract": {
+  "ipa": "səbˈtɹækt",
+  "kind": "real word"
+ },
+ "distract": {
+  "ipa": "dɪˈstɹækt",
+  "kind": "real word"
+ },
+ "perform": {
+  "ipa": "pɚˈfɔɹm",
+  "kind": "real word"
+ },
+ "zumption": {
+  "ipa": "ˈzʌmpʃən",
+  "say": "ZUMP-shun",
+  "kind": "made up"
+ },
+ "zumpable": {
+  "ipa": "ˈzʌmpəbəl",
+  "say": "ZUMP-uh-bul",
+  "kind": "made up"
+ },
+ "zockture": {
+  "ipa": "ˈzɑktʃɚ",
+  "say": "ZOCK-cher",
+  "kind": "made up"
+ },
+ "zockable": {
+  "ipa": "ˈzɑkəbəl",
+  "say": "ZOCK-uh-bul",
+  "kind": "made up"
+ },
+ "flimption": {
+  "ipa": "ˈflɪmpʃən",
+  "say": "FLIMP-shun",
+  "kind": "made up"
+ },
+ "blaption": {
+  "ipa": "ˈblæpʃən",
+  "say": "BLAP-shun",
+  "kind": "made up"
+ },
+ "vumpture": {
+  "ipa": "ˈvʌmptʃɚ",
+  "say": "VUMP-cher",
+  "kind": "made up"
+ },
+ "shogture": {
+  "ipa": "ˈʃɑɡtʃɚ",
+  "say": "SHOG-cher",
+  "kind": "made up"
+ },
+ "plishible": {
+  "ipa": "ˈplɪʃəbəl",
+  "say": "PLISH-uh-bul",
+  "kind": "made up"
+ },
+ "prestruct": {
+  "ipa": "pɹiˈstɹʌkt",
+  "say": "pree-STRUCT",
+  "kind": "made up"
+ },
+ "misrupt": {
+  "ipa": "mɪsˈɹʌpt",
+  "say": "miss-RUPT",
+  "kind": "made up"
+ },
+ "unject": {
+  "ipa": "ʌnˈdʒɛkt",
+  "say": "un-JECT",
+  "kind": "made up"
+ },
+ "syl:tion": {
+  "ipa": "ʃən",
+  "say": "shun, as at the end of action",
+  "kind": "word part"
+ },
+ "syl:zhun": {
+  "ipa": "ʒən",
+  "say": "zhun, as at the end of vision",
+  "kind": "word part"
+ },
+ "syl:ture": {
+  "ipa": "tʃɚ",
+  "say": "cher, as at the end of picture",
+  "kind": "word part"
+ },
+ "syl:able": {
+  "ipa": "əbəl",
+  "say": "uh-bul, as at the end of readable",
+  "kind": "word part"
+ },
+ "syl:ject": {
+  "ipa": "dʒɛkt",
+  "say": "jekt, as at the end of reject",
+  "kind": "word part"
+ },
+ "syl:dict": {
+  "ipa": "dɪkt",
+  "say": "dikt, as at the end of predict",
+  "kind": "word part"
+ },
+ "syl:tract": {
+  "ipa": "tɹækt",
+  "say": "trakt, as at the end of subtract",
+  "kind": "word part"
+ },
+ "syl:spec": {
+  "ipa": "spɛk",
+  "say": "speck, as in the middle of inspection",
+  "kind": "word part"
+ },
+ "syl:struc": {
+  "ipa": "stɹʌk",
+  "say": "struck, as at the start of structure",
+  "kind": "word part"
+ },
+ "syl:tex": {
+  "ipa": "tɛks",
+  "say": "teks, as at the start of texture",
+  "kind": "word part"
+ },
+ "syl:frac": {
+  "ipa": "fɹæk",
+  "say": "frack, as at the start of fracture",
+  "kind": "word part"
+ },
+ "syl:fea": {
+  "ipa": "fi",
+  "say": "fee, as at the start of feature",
+  "kind": "word part"
+ },
+ "syl:mois": {
+  "ipa": "mɔɪs",
+  "say": "moyce, as at the start of moisture",
+  "kind": "word part"
+ },
+ "syl:ni": {
+  "ipa": "nɪ",
+  "say": "nih, as in the middle of furniture",
+  "kind": "word part"
+ },
+ "syl:ford": {
+  "ipa": "fɔɹd",
+  "say": "ford, as in the middle of affordable",
+  "kind": "word part"
+ },
+ "syl:pend": {
+  "ipa": "pɛnd",
+  "say": "pend, as in the middle of dependable",
+  "kind": "word part"
+ },
+ "syl:zun": {
+  "ipa": "zən",
+  "say": "zun, as at the end of reason",
+  "kind": "word part"
+ },
+ "syl:poss": {
+  "ipa": "pɑs",
+  "say": "poss, as at the start of possible",
+  "kind": "word part"
+ },
+ "syl:ac": {
+  "ipa": "æk",
+  "say": "ack, as at the start of action",
+  "kind": "word part"
+ },
+ "syl:cred": {
+  "ipa": "kɹɛd",
+  "say": "kred, as in the middle of incredible",
+  "kind": "word part"
+ }
+}

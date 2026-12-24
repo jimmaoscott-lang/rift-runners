@@ -1,0 +1,668 @@
+diff -ruN -x assets n416/src/balance/bot.ts n420/src/balance/bot.ts
+--- a/src/balance/bot.ts	2026-12-24 08:56:34.814695817 +0000
++++ b/src/balance/bot.ts	2026-12-24 08:56:35.152619640 +0000
+@@ -1179,7 +1179,7 @@
+   if (cfg.flying && !towerHitsAir(t)) return 0;
+   if (!cfg.flying && def?.airOnly) return 0;
+   const dType = getTowerDamageType(t);
+-  if (activePowerPlanCtx && cfg.phase && dType !== 'laser' && dType !== 'true') return 0;
++  if (cfg.phase && dType !== 'laser' && dType !== 'true') return 0; // S-420: on built levels too
+   if (def?.damageType === 'laser' && (cfg.laserResist || 0) >= 1) return 0;
+   // S-255: arrows do nothing to a knight (a Harpoon is not an arrow).
+   if (dType === 'arrow' && t !== 'harpoon' && (cfg.arrowResist || 0) >= 1) return 0;
+@@ -1256,7 +1256,7 @@
+     const m = towerDamageMult(t, c);
+     let v = m > 0 ? towerPowerPerCrystal(t, pack) * m : 0;
+     // Fix round 3: a phase breaker lets every other tower hit phase creatures.
+-    if (m > 0 && activePowerPlanCtx && cfg.phase && (getDef(t) as any)?.breaksPhase) v *= 2;
++    if (m > 0 && cfg.phase && (getDef(t) as any)?.breaksPhase) v *= 2;
+     // Armor shred lets every other tower hit at full power: worth the armor share of an average tower.
+     if (m > 0 && towerShredsArmor(t)) v += 0.09 * Math.min(0.65, cfg.armor || 0);
+     // Regen stops under fire or acid (sim rule): damage that stops healing counts extra.
+diff -ruN -x assets n416/src/balance/planned/plannedLevels.ts n420/src/balance/planned/plannedLevels.ts
+--- a/src/balance/planned/plannedLevels.ts	2026-12-24 08:56:34.814894061 +0000
++++ b/src/balance/planned/plannedLevels.ts	2026-12-24 08:56:35.153147455 +0000
+@@ -194,7 +194,7 @@
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+ // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh), the Rocket Launcher the ninth (S-248), the Prism Tower the tenth (S-255).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital' && t !== 'chrono' && t !== 'arclance' && t !== 'gammaray'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital' && t !== 'chrono' && t !== 'arclance' && t !== 'gammaray' && t !== 'ion'
+ );
+ 
+ /**
+diff -ruN -x assets n416/src/balance/sim.ts n420/src/balance/sim.ts
+--- a/src/balance/sim.ts	2026-12-24 08:56:34.814953161 +0000
++++ b/src/balance/sim.ts	2026-12-24 08:56:35.152071655 +0000
+@@ -25,6 +25,7 @@
+   railCannotHurt,
+   RUNE_RULES,
+   GLOW_RULES,
++  phaseStops,
+   CHARGE_RULES,
+   MAGMA_RULES,
+   HERO_POWER_ORDER,
+@@ -1739,7 +1740,11 @@
+     return cfg.levels[Math.min(def.level - 1, cfg.levels.length - 1)];
+   }
+ 
++  /** S-420: the tower whose turn it is, so canTarget can skip a creature of sand that this tower cannot hurt. */
++  private aimingDef: DefenderRuntime | null = null;
++
+   private canTarget(cr: CreatureRuntime): boolean {
++    if (cr.cfg.phase && this.aimingDef && phaseStops(cr.cfg, this.getDefenderDef(this.aimingDef.type)?.damageType, cr.phaseBrokenUntil > this.simClock)) return false;
+     // S-204: on Easy a Pirate Wraith is plainly visible (camoEasyVisible), as in the game.
+     if ((cr.cfg as any).camoEasyVisible && this.difficulty === 'easy') return true;
+     return camoVisible(cr, this.detectRings);
+@@ -1958,17 +1963,10 @@
+     if (cfg.charges && !opts?.isDot && !((cr as any).chargeT > 0) && !((cr as any).chargeRest > 0) && !(cr.freezeTimer > 0) && !cr.heldBy) {
+       (cr as any).chargeT = CHARGE_RULES.sprintSeconds;
+     }
+-    if (
+-      this.powerPlanRules &&
+-      cfg.phase &&
+-      dType !== 'laser' &&
+-      dType !== 'true' &&
+-      !(cr.phaseBrokenUntil > this.simClock)
+-    ) {
+-      return;
+-    }
++    // S-420: only light or true damage hurts a creature of sand until it is solid, as in the game.
++    if (phaseStops(cfg, dType, cr.phaseBrokenUntil > this.simClock)) return;
+     // Fix round 3: an Ion Beam hit makes a phase creature solid for a few seconds (Phase Break).
+-    if (this.powerPlanRules && cfg.phase && ownerCfg?.breaksPhase) {
++    if (cfg.phase && ownerCfg?.breaksPhase) {
+       cr.phaseBrokenUntil = Math.max(cr.phaseBrokenUntil, this.simClock + ownerCfg.breaksPhase);
+     }
+     if (ownerCfg?.airBonus && isFlying) dmg = dmg * ownerCfg.airBonus;
+@@ -2600,6 +2598,7 @@
+     let prevDef: DefenderRuntime | null = null;
+     let projStartIdx = this.projectiles.length;
+     for (const def of this.defenders) {
++      this.aimingDef = def;
+       const st = this.getDefenderStats(def);
+       this.mergeSplitChildren(allCreatures);
+       this.tagNewProjectiles(prevDef, projStartIdx);
+@@ -2824,7 +2823,7 @@
+               // S-258: Twin Laser's second beam (as in the game): the next creature in range takes 86%.
+               // S-362: Sweeping Orbit has its own hops (below), so it takes no Twin Laser beam.
+               const twinSecond =
+-                isLaser && def.type !== 'orbital' && def.spec === 'a'
++                isLaser && def.type !== 'orbital' && def.type !== 'ion' && def.spec === 'a'
+                   ? this.sortTargetsByPriority(
+                       this.creatures.filter(
+                         (cr) =>
+@@ -2844,7 +2843,8 @@
+               if (twinSecond) this.damageCreature(twinSecond, Math.round(hitDmg * 0.86), { damageType: 'electric' });
+               // S-362 Sweeping Orbit (as in the game): the beam jumps to the closest creature within chainRange, up to
+               // chain creatures, each hop 86% of the one before.
+-              if (def.type === 'orbital' && (st.chain || 1) > 1) {
++              // S-420: Ion Storm hops the same way.
++              if ((def.type === 'orbital' || def.type === 'ion') && (st.chain || 1) > 1) {
+                 const struck: CreatureRuntime[] = [target];
+                 while (struck.length < (st.chain || 1)) {
+                   const prev = struck[struck.length - 1];
+@@ -3265,6 +3265,7 @@
+               ? [p.target]
+               : [];
+             for (const cr of hits) {
++              if (phaseStops(cr.cfg, 'acid', cr.phaseBrokenUntil > this.simClock)) continue; // S-420: no glow on sand
+               this.damageCreature(cr, p.dmg, { damageType: 'acid' });
+               if (!cr.alive) continue;
+               cr.glowDps = Math.max((cr.glowT || 0) > 0 ? cr.glowDps || 0 : 0, p.glowDps);
+diff -ruN -x assets n416/src/balance/testPlans.ts n420/src/balance/testPlans.ts
+--- a/src/balance/testPlans.ts	2026-12-24 08:56:34.815041029 +0000
++++ b/src/balance/testPlans.ts	2026-12-24 08:56:35.153052064 +0000
+@@ -86,6 +86,7 @@
+   chrono: 'b',
+   arclance: 'b',
+   gammaray: 'b',
++  ion: 'b',
+   shocktrap: 'a',
+ };
+ 
+@@ -165,6 +166,9 @@
+   // S-400: the Beetle's card says the ray goes past its coat; the Spider's says light does nothing and it splits.
+   gildedbeetle: ['gammaray', 'acid', 'fog'],
+   crystalspider: ['rocket', 'mortar', 'gammaray'],
++  // S-420: the Wraith's card says light and the ion beam; the Twin's says a ring of light.
++  sandwraith: ['ion', 'laser', 'prism'],
++  shadowtwin: ['lens', 'radar', 'ion'],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff -ruN -x assets n416/src/components/BattleHUD.tsx n420/src/components/BattleHUD.tsx
+--- a/src/components/BattleHUD.tsx	2026-12-24 08:56:34.814027719 +0000
++++ b/src/components/BattleHUD.tsx	2026-12-24 08:56:35.147455300 +0000
+@@ -1105,7 +1105,7 @@
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar', 'missile', 'orbital', 'arclance', 'gammaray'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar', 'missile', 'orbital', 'arclance', 'gammaray', 'ion'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff -ruN -x assets n416/src/data/ellSpanish.ts n420/src/data/ellSpanish.ts
+--- a/src/data/ellSpanish.ts	2026-12-24 08:56:34.946176892 +0000
++++ b/src/data/ellSpanish.ts	2026-12-24 08:56:35.153623980 +0000
+@@ -2409,6 +2409,21 @@
+       },
+     },
+   },
++  // S-420 (Claude). New lines for the Spanish teacher review.
++  ion: {
++    nameEs: 'Rayo de Iones',
++    descEs: 'Fija un rayo de luz en una sola bestia. El rayo se hace más fuerte mientras más tiempo sigue en esa bestia. Un espectro de arena que toca se vuelve sólido por un momento. También les da a las bestias que vuelan.',
++    spec: {
++      a: {
++        nameEs: 'Tormenta de Iones',
++        descEs: 'El rayo salta a dos bestias más.',
++      },
++      b: {
++        nameEs: 'Lanza de Iones',
++        descEs: 'Un rayo mucho más fuerte y con más alcance.',
++      },
++    },
++  },
+   // S-400 (Claude). New lines for the Spanish teacher review.
+   gammaray: {
+     nameEs: 'Rayo Gamma',
+diff -ruN -x assets n416/src/data/intel.ts n420/src/data/intel.ts
+--- a/src/data/intel.ts	2026-12-24 08:56:34.815109686 +0000
++++ b/src/data/intel.ts	2026-12-24 08:56:35.153267535 +0000
+@@ -377,6 +377,21 @@
+     esDoes: 'El robot que manda en la fortaleza. Es enorme y lento, con una capa de metal y un escudo. Si lo hieres, envía una escolta que vuela a su lado.',
+     esBeats: 'Un rayo puede atravesar el escudo. Nadie puede sujetarlo.',
+   },
++  // S-420 (Claude, W7-L4 brief). New Spanish lines for the Spanish teacher review.
++  sandwraith: {
++    id: 'sandwraith',
++    does: 'A fast wraith made of sand. Shots and blasts go right past it.',
++    beats: 'Light can hurt it. The ion beam makes it solid for a moment, and then each cannon can hit it.',
++    esDoes: 'Un espectro rápido hecho de arena. Los disparos y las explosiones lo atraviesan sin hacerle daño.',
++    esBeats: 'La luz sí le hace daño. El rayo de iones lo vuelve sólido por un momento, y entonces todos los cañones le dan.',
++  },
++  shadowtwin: {
++    id: 'shadowtwin',
++    does: 'A fast shadow that is hidden in the darkness. You can not hit it until it is inside a ring of light.',
++    beats: 'When it breaks, it splits into two wisps.',
++    esDoes: 'Una sombra rápida escondida en la oscuridad. No puedes darle hasta que esté dentro de un anillo de luz.',
++    esBeats: 'Cuando se rompe, se divide en dos fuegos fatuos.',
++  },
+   // S-400 (Claude, W7-L3 brief). New Spanish lines for the Spanish teacher review.
+   gildedbeetle: {
+     id: 'gildedbeetle',
+diff -ruN -x assets n416/src/data/level1.ts n420/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-24 08:56:34.943442076 +0000
++++ b/src/data/level1.ts	2026-12-24 08:56:35.147074700 +0000
+@@ -149,7 +149,8 @@
+   | 'orbital'
+   | 'chrono'
+   | 'arclance'
+-  | 'gammaray';
++  | 'gammaray'
++  | 'ion';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -174,6 +175,8 @@
+   airBonus?: number;
+   behavior?: DefenderType;
+   damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
++  // S-420: a hit from this tower makes a creature of sand (phase) solid for this many seconds (the Ion Beam).
++  breaksPhase?: number;
+   levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+   spec: {
+     a: DefenderSpec;
+@@ -241,7 +244,9 @@
+   | 'runegolem'
+   | 'glyphwisp'
+   | 'gildedbeetle'
+-  | 'crystalspider';
++  | 'crystalspider'
++  | 'sandwraith'
++  | 'shadowtwin';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -274,6 +279,8 @@
+   noHold?: boolean;
+   // S-204: a camo creature that is plainly visible and shootable on Easy (a faint shimmer). Normal and up: camo as usual.
+   camoEasyVisible?: boolean;
++  // S-420: made of sand (the Sand Wraith). Only light or true damage hurts it until an Ion Beam makes it solid (phaseStops).
++  phase?: boolean;
+   arrowResist?: number;
+   /** S-373: stone. A Rail slug does nothing to it (railCannotHurt), the way arrows do nothing at arrowResist 1. */
+   railProof?: boolean;
+@@ -2655,6 +2662,43 @@
+       },
+     },
+   },
++  // S-420: Ion Beam (World 7 Level 4). A beam of light that stays on one creature, ground or air. Each hit in a row on the same
++  // creature is stronger (beamRamp, up to 7 steps); a new creature starts cold. A hit makes a Sand Wraith solid for breaksPhase
++  // seconds. Light damage, so a creature lasers cannot hurt is never aimed at. Ion Storm is locked on Shifting Sands (lockedSpecs)
++  // and opens in World 8. The Balance Lab fights it as behavior 'tesla' with laser damage. Do not change without Claude.
++  ion: {
++    id: 'ion',
++    name: 'Ion Beam',
++    shortName: 'Ion',
++    desc: 'It locks a beam of light on one beast. The beam gets stronger the longer it stays on that beast. A sand wraith it hits turns solid for a moment. It can hit a jet, too.',
++    kind: 'tower',
++    cost: 210,
++    up: [140, 210],
++    behavior: 'tesla',
++    damageType: 'laser',
++    breaksPhase: 3,
++    levels: [
++      { dmg: 14.1, range: 10, rate: 1.4, chain: 1, beamRamp: 0.45, hitsAir: true },
++      { dmg: 20.3, range: 10, rate: 1.4, chain: 1, beamRamp: 0.45, hitsAir: true },
++      { dmg: 28.1, range: 10, rate: 1.4, chain: 1, beamRamp: 0.45, hitsAir: true },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Ion Storm',
++        desc: 'The beam jumps on to two more beasts.',
++        cost: 280,
++        stats: { dmg: 28.1, range: 10.5, rate: 1.4, chain: 3, chainRange: 4.5, beamRamp: 0.45, hitsAir: true },
++      },
++      b: {
++        id: 'b',
++        name: 'Ion Spear',
++        desc: 'A much stronger beam with a longer reach.',
++        cost: 280,
++        stats: { dmg: 36.3, range: 11, rate: 1.5, chain: 1, beamRamp: 0.75, hitsAir: true },
++      },
++    },
++  },
+ };
+ 
+ // S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+@@ -2696,6 +2740,13 @@
+ // starts a sprint. The game engine and the Balance Lab both follow this. Do not change without Claude.
+ export const CHARGE_RULES = { sprintSeconds: 2, speedMult: 2, restSeconds: 3 };
+ 
++// S-420 (Claude, W7-L4 brief): the sand rule. A creature made of sand (phase) that is not solid is hurt only by light or true
++// damage (Meteor, the Mega Rune Forge). Other towers do not aim at it. The game engine and the Balance Lab both read this.
++// Do not change without Claude.
++export function phaseStops(c: { phase?: boolean } | undefined, damageType: string | undefined, solid: boolean): boolean {
++  return Boolean(c?.phase) && !solid && damageType !== 'laser' && damageType !== 'true';
++}
++
+ // S-400 (Claude, W7-L3 brief): the Gamma Ray aims first at a creature whose glow has this many seconds or less left. The game
+ // engine and the Balance Lab both read this. Do not change without Claude.
+ export const GLOW_RULES = { aimAgainSeconds: 0.5 } as const;
+@@ -2821,6 +2872,7 @@
+   drone: 'World 7',
+   arclance: 'World 8', // S-386
+   gammaray: 'World 8', // S-400
++  ion: 'World 8', // S-420
+ };
+ 
+ export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+@@ -2861,6 +2913,7 @@
+   'chrono',
+   'arclance',
+   'gammaray',
++  'ion',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -3667,6 +3720,33 @@
+     laserResist: 1.0,
+     splitsInto: { type: 'tombswarm', count: 3 },
+   },
++  // S-420: World 7 Level 4 creatures, the planned numbers (Power Plan, locked Dec 9). The Sand Wraith is sand (phase): only light
++  // or true damage hurts it until an Ion Beam makes it solid. The Shadow Twin is hidden outside a ring of light (plain to see on
++  // Easy) and splits into two Glyph Wisps. Do not change without Claude.
++  sandwraith: {
++    id: 'sandwraith',
++    name: 'Sand Wraith',
++    hp: 300,
++    speed: 1.4,
++    anchor: 3,
++    shards: 8,
++    hit: 18,
++    size: 1.2,
++    phase: true,
++  },
++  shadowtwin: {
++    id: 'shadowtwin',
++    name: 'Shadow Twin',
++    hp: 280,
++    speed: 1.5,
++    anchor: 2,
++    shards: 7,
++    hit: 18,
++    size: 1.2,
++    camo: true,
++    camoEasyVisible: true,
++    splitsInto: { type: 'glyphwisp', count: 2 },
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+diff -ruN -x assets n416/src/game/CanvasBattleEngine.ts n420/src/game/CanvasBattleEngine.ts
+--- a/src/game/CanvasBattleEngine.ts	2026-12-24 08:56:34.814324727 +0000
++++ b/src/game/CanvasBattleEngine.ts	2026-12-24 08:56:35.204002581 +0000
+@@ -30,6 +30,7 @@
+   railCannotHurt,
+   RUNE_RULES,
+   GLOW_RULES,
++  phaseStops,
+   CHARGE_RULES,
+   MAGMA_RULES,
+   WaveDef,
+@@ -202,6 +203,8 @@
+   beamStacks?: number;
+   /** S-362 Orbital Laser: the creatures under the sky beam right now (one, or up to three with Sweeping Orbit), for drawing. */
+   skyBeamIds?: string[];
++  /** S-420 Ion Beam: the creatures the beam is on now, in hop order. */
++  ionBeamIds?: string[];
+   pullCd?: number;
+   zapCd?: number;
+   kills: number;
+@@ -295,6 +298,9 @@
+   shockStunned?: boolean;
+   /** S-373 Time Lock: this freeze is a stop in time (drawn as a still, pale figure, no ice). */
+   timeLocked?: boolean;
++  /** S-420: seconds a creature of sand stays solid after an Ion Beam hit (0 or none = sand). solidVis is the look, 0 to 1. */
++  solidT?: number;
++  solidVis?: number;
+   /** S-400 Gamma Ray: seconds of glow left, its harm a second, and the tower that made it. */
+   glowT?: number;
+   glowDps?: number;
+@@ -2173,7 +2179,11 @@
+   }
+ 
+   // Use this at EVERY place a defender picks a target. Area effects (splash, auras, pools, trail defenders) do not call it.
++  // S-420: the tower whose turn it is, or null outside the tower loop. A tower that cannot hurt a creature of sand skips it.
++  private aimingDef: DefenderRuntime | null = null;
++
+   private canTarget(cr: CreatureRuntime): boolean {
++    if (this.aimingDef && phaseStops(CREATURES[cr.type], DEFENDERS[this.aimingDef.type]?.damageType, (cr.solidT || 0) > 0)) return false;
+     // S-204: on Easy a Pirate Wraith is plainly visible and shootable (camoEasyVisible).
+     const cd = CREATURES[cr.type];
+     return isTargetable(cd.camo && !(cd.camoEasyVisible && this.difficulty === 'easy'), cr.x, cr.y, this.lensRings);
+@@ -2537,7 +2547,8 @@
+     if (
+       (dType === 'fire' && fireCannotHurt(cfg)) ||
+       (dType === 'arrow' && hitBy !== 'harpoon' && arrowCannotHurt(cfg)) ||
+-      (dType === 'rail' && railCannotHurt(cfg))
++      (dType === 'rail' && railCannotHurt(cfg)) ||
++      phaseStops(cfg, dType, (cr.solidT || 0) > 0) // S-420: sand
+     ) {
+       // S-376 look: grey stone chips bounce off a Vault Guardian when an arrow or Rail shot does nothing (at most every 0.5s per giant, off in calm motion).
+       if (
+@@ -2592,6 +2603,13 @@
+       return;
+     }
+ 
++    // S-420: an Ion Beam hit makes a creature of sand solid for a few seconds. The Balance Lab does the same.
++    const breaksPhase = cfg.phase && opts?.sourceDef ? DEFENDERS[opts.sourceDef.type]?.breaksPhase : undefined;
++    if (breaksPhase) {
++      if (!((cr.solidT || 0) > 0)) this.spawnFloatingText(cr.x, cr.y - 74, 'SOLID!', '#ddd6fe', 0.95);
++      cr.solidT = Math.max(cr.solidT || 0, breaksPhase);
++    }
++
+     let typeResist = 0;
+     let resistLabel = '';
+     if (dType === 'fire') {
+@@ -3447,6 +3465,11 @@
+       if (cr.armorShredTimer > 0) {
+         cr.armorShredTimer = Math.max(0, cr.armorShredTimer - dt);
+       }
++      // S-420: a solid creature of sand turns back to sand. The look follows in about 0.3 s, so nothing blinks.
++      if (CREATURES[cr.type].phase) {
++        if ((cr.solidT || 0) > 0) cr.solidT = Math.max(0, (cr.solidT || 0) - dt);
++        cr.solidVis = Math.max(0, Math.min(1, (cr.solidVis || 0) + ((cr.solidT || 0) > 0 ? dt / 0.3 : -dt / 0.3)));
++      }
+       // S-386: the broken rune shell grows back. The ring fades out in about 0.4 s and in again in about 0.8 s.
+       if (CREATURES[cr.type].runeShield) {
+         if ((cr.runeDown || 0) > 0) cr.runeDown = Math.max(0, (cr.runeDown || 0) - dt);
+@@ -3576,7 +3599,7 @@
+       }
+       // S-320 / S-389 look-only: Cloud Ray and Glyph Wisp fade in smoothly over ~0.3s; Glyph Wisp keeps a short soft teal
+       // trail only while visible (no trail when hidden or in calm motion).
+-      if (cr.type === 'cloudray' || cr.type === 'glyphwisp') {
++      if (cr.type === 'cloudray' || cr.type === 'glyphwisp' || cr.type === 'shadowtwin') {
+         const canSee = this.canTarget(cr);
+         const targetAlpha = canSee ? 1 : 0.35;
+         if (cr.camoVisAlpha === undefined) {
+@@ -4283,6 +4306,7 @@
+     const rateBoost = this.rallyTimer > 0 ? 2 : 1;
+     this.lensRings = this.getLensRings();
+     for (const def of this.defenders) {
++      this.aimingDef = def;
+       def.pulsePhase += dt * 3;
+       if (def.recoil > 0) def.recoil = Math.max(0, def.recoil - dt * 2.6);
+       if ((def.siloHatchT || 0) > 0) def.siloHatchT = Math.max(0, (def.siloHatchT || 0) - dt);
+@@ -5903,6 +5927,53 @@
+             sound.sfx('rail', 70);
+           }
+         }
++      } else if (def.type === 'ion') {
++        // S-420 Ion Beam: it holds one creature, ground or air; each hit in a row on the same creature adds beamRamp (up to 7
++        // steps); a new creature starts cold. Ion Storm hops to the closest creature within chainRange, up to chain creatures,
++        // each hop 86% of the one before. Light damage; it makes a Sand Wraith solid (damageCreature). The beam is drawn every
++        // frame in drawIonBeams. The Balance Lab fights the same way (sim.ts). Change no number here without Claude.
++        def.cd -= dt * rateBoost;
++        if (def.cd <= 0) {
++          const rangePx = (st.range || 10) * this.RANGE_UNIT_PX;
++          const canHit = (cr: CreatureRuntime) => cr.alive && this.canTarget(cr) && !laserCannotHurt(CREATURES[cr.type]);
++          const inRange = (cr: CreatureRuntime) => canHit(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx;
++          const held = def.beamTargetId ? this.creatures.find((cr) => cr.id === def.beamTargetId && inRange(cr)) : undefined;
++          const target = held || this.sortTargetsByPriority(this.creatures.filter(inRange), def.targetMode)[0] || null;
++          if (!target) {
++            def.beamTargetId = null;
++            def.beamStacks = 0;
++            def.ionBeamIds = [];
++          } else {
++            def.beamStacks = def.beamTargetId === target.id ? Math.min(7, (def.beamStacks || 0) + 1) : 0;
++            def.beamTargetId = target.id;
++            def.cd = 1 / (st.rate || 1.4);
++            def.recoil = 0.12;
++            def.facingLeft = target.x < def.pad.x;
++            const hitDmg = Math.round((st.dmg || 14.1) * (1 + (def.beamStacks || 0) * (st.beamRamp || 0.45)));
++            const struck: CreatureRuntime[] = [target];
++            const hopPx = (st.chainRange || 4.5) * this.RANGE_UNIT_PX;
++            while (struck.length < Math.max(1, st.chain || 1)) {
++              const prev = struck[struck.length - 1];
++              let next: CreatureRuntime | null = null;
++              let best = hopPx;
++              for (const cand of this.creatures) {
++                if (struck.includes(cand) || !canHit(cand)) continue;
++                const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
++                if (d <= best) {
++                  best = d;
++                  next = cand;
++                }
++              }
++              if (!next) break;
++              struck.push(next);
++            }
++            def.ionBeamIds = struck.map((cr) => cr.id);
++            struck.forEach((cr, hop) => {
++              this.damageCreature(cr, Math.round(hitDmg * Math.max(0.55, Math.pow(0.86, hop))), { damageType: 'laser', source: def.type, sourceDef: def });
++            });
++            sound.sfx('zap', 35);
++          }
++        }
+       } else if (def.type === 'gammaray') {
+         // S-400 Gamma Ray: one ray at one creature, ground or air, aimed first at one that is not glowing. The hit passes armor
+         // and strips none. Then the creature glows (glowDps for glowSec seconds). One glow at a time: the strongest harm and
+@@ -5961,6 +6032,7 @@
+             }
+             for (const cr of hits) {
+               this.damageCreature(cr, st.dmg || 16, { damageType: 'acid', source: def.type, sourceDef: def });
++              if (phaseStops(CREATURES[cr.type], 'acid', (cr.solidT || 0) > 0)) continue; // S-420: no glow on sand
+               if (!cr.alive) continue;
+               const stronger = !((cr.glowT || 0) > 0) || (st.glowDps || 0) >= (cr.glowDps || 0);
+               if (stronger) {
+@@ -6950,6 +7022,7 @@
+         }
+       }
+     }
++    this.aimingDef = null; // S-420
+ 
+     // Update arrows & ember cannon shells
+     for (let i = this.projectiles.length - 1; i >= 0; i--) {
+@@ -8543,6 +8616,7 @@
+     this.drawDrones(ctx);
+     this.drawNetCasts(ctx);
+     this.drawSkyBeams(ctx);
++    this.drawIonBeams(ctx);
+     this.drawLightningArcs(ctx);
+     this.drawMeteors(ctx);
+     this.drawExplosions(ctx);
+@@ -8849,7 +8923,7 @@
+         const targetH =
+           this.buildSel === 'archer' || this.buildSel === 'lens' || this.buildSel === 'radar' || this.buildSel === 'orbital' || this.buildSel === 'chrono'
+             ? 106
+-            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray'
++            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray' || this.buildSel === 'ion'
+             ? 104
+             : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'drone'
+             ? 108
+@@ -10001,7 +10075,7 @@
+     const targetH =
+       def.type === 'archer' || def.type === 'lens' || def.type === 'radar' || def.type === 'orbital' || def.type === 'chrono'
+         ? 106
+-        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray'
++        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion'
+         ? 104
+         : def.type === 'tesla' || def.type === 'prism'
+         ? 108
+@@ -10053,7 +10127,7 @@
+         ctx.rotate(boatTilt);
+       }
+       if (
+-        (def.facingLeft && (def.type === 'golem' || def.type === 'rail' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'foam' || def.type === 'net')) ||
++        (def.facingLeft && (def.type === 'golem' || def.type === 'rail' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion' || def.type === 'foam' || def.type === 'net')) ||
+         (!def.facingLeft && def.type === 'acid')
+       ) {
+         ctx.scale(-recoilSquash, recoilStretch);
+@@ -11042,7 +11116,10 @@
+     }
+     // S-134 / S-320 look: Hidden (camo) creatures outside every Lens/Radar ring are drawn faint.
+     // Cloud Ray fades in smoothly over ~0.3s on Normal and up, and is plainly visible on Easy.
+-    if (cr.type === 'cloudray' || cr.type === 'glyphwisp') {
++    if (CREATURES[cr.type].phase) {
++      // S-420 look: AI Studio may restyle. Sand is a little see-through; a solid wraith is plain.
++      ctx.globalAlpha = 0.66 + 0.34 * (cr.solidVis || 0);
++    } else if (cr.type === 'cloudray' || cr.type === 'glyphwisp' || cr.type === 'shadowtwin') {
+       if (!(CREATURES[cr.type].camoEasyVisible && this.difficulty === 'easy')) {
+         ctx.globalAlpha = cr.camoVisAlpha ?? (this.canTarget(cr) ? 1 : 0.35);
+       }
+@@ -11096,6 +11173,8 @@
+         ? 34
+         : cr.type === 'crystalspider'
+         ? 28
++        : cr.type === 'sandwraith' || cr.type === 'shadowtwin'
++        ? 24
+         : cr.type === 'glyphwisp'
+         ? 15
+         : cr.type === 'tombswarm'
+@@ -11338,6 +11417,14 @@
+       ? calmLocomotion
+         ? 0
+         : 1.5 - Math.abs(Math.sin(cr.animPhase * 2.2)) * 1.35
++      : cr.type === 'sandwraith'
++      ? calmLocomotion
++        ? 0
++        : -3 + Math.sin(cr.animPhase * 0.6) * 2.6
++      : cr.type === 'shadowtwin'
++      ? calmLocomotion
++        ? 0
++        : -Math.abs(Math.sin(cr.animPhase * 1.2)) * 3
+       : cr.type === 'gildedbeetle'
+       ? calmLocomotion
+         ? 0
+@@ -11460,6 +11547,10 @@
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 2.2) * 0.032
++      : cr.type === 'sandwraith' || cr.type === 'shadowtwin'
++      ? calmLocomotion
++        ? 0
++        : Math.sin(cr.animPhase * 0.6) * 0.035
+       : cr.type === 'gildedbeetle'
+       ? calmLocomotion
+         ? 0
+@@ -11543,6 +11634,10 @@
+         ? 86
+         : cr.type === 'crystalspider'
+         ? 72
++        : cr.type === 'sandwraith'
++        ? 88
++        : cr.type === 'shadowtwin'
++        ? 80
+         : cr.type === 'glyphwisp'
+         ? 54
+         : cr.type === 'rockcharger'
+@@ -14145,6 +14240,40 @@
+    * blue uplink line runs straight up from the firing dish to the top of the screen so ownership is clear. No blinking,
+    * no fading in and out, no blur filters, and no shadowBlur.
+    */
++  // S-420 look: AI Studio may restyle. The Ion Beam's steady violet-white beam from its rings to the creature it is on, drawn
++  // every frame so it follows the creature. It gets a little wider as it gets stronger. It never blinks and has no flash.
++  private drawIonBeams(ctx: CanvasRenderingContext2D) {
++    for (const def of this.defenders) {
++      if (def.type !== 'ion' || !def.ionBeamIds?.length || (def.frozenTimer || 0) > 0 || (def.jamTimer || 0) > 0) continue;
++      const reach = ((this.getDefenderStats(def).range || 10) + 0.6) * this.RANGE_UNIT_PX;
++      let px = def.pad.x + (def.facingLeft ? -26 : 26);
++      let py = def.pad.y - 84;
++      const width = (def.spec === 'b' ? 3.4 : 2.4) + (def.beamStacks || 0) * 0.35;
++      for (let hop = 0; hop < def.ionBeamIds.length; hop++) {
++        const cr = this.creatures.find((c) => c.id === def.ionBeamIds![hop] && c.alive);
++        if (!cr || (hop === 0 && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) > reach)) break;
++        const vis = this.getCreatureVisualOffset(cr);
++        const tx = cr.x + vis.ox;
++        const ty = cr.y + vis.oy - (this.isFlying(cr) ? 34 : 24);
++        const w = Math.max(1.8, width * Math.pow(0.8, hop));
++        ctx.save();
++        ctx.lineCap = 'round';
++        for (const [color, k, alpha] of [['#7c3aed', 2.8, 0.2], ['#a78bfa', 1.5, 0.55], ['#faf5ff', 0.6, 0.95]] as const) {
++          ctx.globalAlpha = alpha;
++          ctx.strokeStyle = color;
++          ctx.lineWidth = w * k;
++          ctx.beginPath();
++          ctx.moveTo(px, py);
++          ctx.lineTo(tx, ty);
++          ctx.stroke();
++        }
++        ctx.restore();
++        px = tx;
++        py = ty;
++      }
++    }
++  }
++
+   private drawSkyBeams(ctx: CanvasRenderingContext2D) {
+     const calm = this.isCalmMotion();
+     for (const def of this.defenders) {
+diff -ruN -x assets n416/src/game/sprites.ts n420/src/game/sprites.ts
+--- a/src/game/sprites.ts	2026-12-24 08:56:34.944688844 +0000
++++ b/src/game/sprites.ts	2026-12-24 08:56:35.205016662 +0000
+@@ -48,6 +48,9 @@
+   | 'runegolem'
+   | 'glyphwisp'
+   | 'gammaray'
++  | 'ion'
++  | 'sandwraith'
++  | 'shadowtwin'
+   | 'gildedbeetle'
+   | 'crystalspider'
+   | 'ashtitan'
+@@ -198,6 +201,10 @@
+   gammaray: '/src/assets/images/sprite_gamma_ray_1798047890041.jpg', // S-400
+   gildedbeetle: '/src/assets/images/sprite_gilded_beetle_1798048031098.jpg', // S-400
+   crystalspider: '/src/assets/images/sprite_crystal_spider_1798048180983.jpg', // S-400
++  // S-420 stand-ins until Mr. Scott's three pictures are in: point each one at its own file then.
++  ion: '/src/assets/images/sprite_prism_tower_1797435515243.jpg', // S-420 stand-in for sprite_ion_beam_
++  sandwraith: '/src/assets/images/sprite_gale_wraith_1795720707207.jpg', // S-420 stand-in for sprite_sand_wraith_
++  shadowtwin: '/src/assets/images/sprite_glyph_wisp_1798033017423.jpg', // S-420 stand-in for sprite_shadow_twin_
+   ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+   fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+   shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',

@@ -26,6 +26,10 @@ Everything the brief (`docs/BRIEF-W7-L4.md`) ran. The Studio repo is never chang
 | `smart/` | Plans. `A_draft` (one Ion Beam), `C_draft` (no Ion Beam), `E_draft` (no Prism), `B_draft` (careless) |
 | `results/` | Raw output of every run quoted in the brief |
 
+## Stage 2 (Dec 24)
+
+`tp.mts` runs the Test Plans on the built level; `results/built/` holds its output and the alarms list. `tools/studio-tests/w7l4/built_vs_draft.mts` shows the built level equals this draft.
+
 ## Not done here
 
 `search.mts` (the wide ground-hold search) waits for the traced map in stage 1b.

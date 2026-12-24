@@ -1,0 +1,28 @@
+EDITS FOR src/game/sprites.ts  (2 edits)
+Written and tested by Claude on Studio commit 1e670fa with the W7-L4 folders before this one. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 50) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'gammaray'
+  | 'gildedbeetle'
+----- REPLACE it with this exact text -----
+  | 'gammaray'
+  | 'ion'
+  | 'sandwraith'
+  | 'shadowtwin'
+  | 'gildedbeetle'
+----- END -----
+
+===== EDIT 2 of 2 (near line 200) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  crystalspider: '/src/assets/images/sprite_crystal_spider_1798048180983.jpg', // S-400
+----- REPLACE it with this exact text -----
+  crystalspider: '/src/assets/images/sprite_crystal_spider_1798048180983.jpg', // S-400
+  // S-420 stand-ins until Mr. Scott's three pictures are in: point each one at its own file then.
+  ion: '/src/assets/images/sprite_prism_tower_1797435515243.jpg', // S-420 stand-in for sprite_ion_beam_
+  sandwraith: '/src/assets/images/sprite_gale_wraith_1795720707207.jpg', // S-420 stand-in for sprite_sand_wraith_
+  shadowtwin: '/src/assets/images/sprite_glyph_wisp_1798033017423.jpg', // S-420 stand-in for sprite_shadow_twin_
+----- END -----

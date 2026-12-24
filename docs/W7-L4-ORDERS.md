@@ -1,6 +1,6 @@
 # W7-L4 Shifting Sands: battle orders, scout reports and Intel text
 
-Written December 24, 2026 (Claude, Opus), with the W7-L4 brief ([docs/BRIEF-W7-L4.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md)). Checked with `tools/word_plan/check_passages.py` (0 flags). Keys and tap choices: `tools/battle-orders/w7l4_orders.py`.
+Written December 24, 2026 (Claude, Opus), with the W7-L4 brief ([docs/BRIEF-W7-L4.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md)). Checked with `tools/word_plan/check_passages.py` (0 flags). Keys and tap choices: `tools/battle-orders/w7l4_orders.py`. Prewrite (Dec 24): the scout reports are true on the final wave lists of every difficulty.
 
 Shifting Sands teaches -tion and -sion, -ture, -able and -ible, and eight Latin roots, so from this level cards may say action, creature, invisible and inspect. Names on the cards: the Ion Beam is "the ion beam", the Sand Wraith "the sand wraith" or "the wraith", what the beam does to it "solid", the Shadow Twin "the shadow twin" or "the twin", the two wisps it leaves "two wisps", the place where the road splits "the fork", the two ends "the west road" and "the east road", the deep sand between them "the sand pit", the Rift Anchor "the camp", the level "the vault". Light means the Laser Turret, the Prism Tower, the Orbital Laser and the Ion Beam. No card says gun, tower, mech, missile, drone, arrow, guard, half, its, lens, shield, laser, prism, phase or crystal.
 

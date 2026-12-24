@@ -1,27 +1,30 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 24, 2026 (Studio dfa11ff).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 24, 2026 (Studio 1e670fa).
 
-**Where the game is:** 34 of 41 levels are built. Gilded Crypt (World 7 Level 3) is closed and the plan for Shifting Sands (Level 4) is written. 7 levels are left: two in World 7, five in World 8.
+**Where the game is:** 34 of 41 levels are built. Gilded Crypt (World 7 Level 3) is closed and the code for Shifting Sands (Level 4) is written and tested, ready for AI Studio. 7 levels are left: two in World 7, five in World 8.
 
 ## Now: World 7 Level 4, Shifting Sands
 
 - [x] 1. Answer Claude's four questions about Shifting Sands (done Dec 24: yes to all).
-- [ ] 1a. When you have AI Studio time again, paint the map: say "Make art W7-L4-A" ([art list, Level 4](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md); the [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-map-sketch.png) shows the road). Sync to GitHub.
-- [ ] 1b. Tell Claude the map is synced (Opus). Claude traces it and sets the health numbers.
-- [ ] 1c. Any time before the World sitting: the three sprites, W7-L4-B (Ion Beam), W7-L4-C (Sand Wraith) and W7-L4-D (Shadow Twin). Sync.
+- [x] 1a. Paint the map, sync, tell Claude (done Dec 24; traced, no redo needed).
+- [ ] 1b. Finish the prompts in the next section. S-413 must be in before Shifting Sands starts. The others can wait.
+- [ ] 1c. **Words batch.** In AI Studio, one at a time: "Run S-415", "Run S-416", "Run S-417", then **sync**, "Run S-418", then **sync** ([the prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). S-417 and S-418 use voice credits.
+- [ ] 1d. Tell Claude (Sonnet). Claude rebuilds the listening page, and you listen to the new clips.
+- [ ] 1e. Make the three sprites, one at a time: "Make art W7-L4-B" (Ion Beam), "Make art W7-L4-C" (Sand Wraith), "Make art W7-L4-D" (Shadow Twin) ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)). Sync. Any time before 1f.
+- [ ] 1f. **World batch.** "Run S-420", "Run S-421", "Run S-422", then **sync**, "Run S-423", then **sync**. Tell Claude (Opus).
 
 ## Wait list: when you have AI Studio time again
 
-- [ ] M1. In AI Studio say "Run S-406" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It makes the mic ask a one-tap Sound check when it is unsure about a World 6 word.
-- [ ] M2. Check its short Done when list with a headset, then sync to GitHub.
-- [ ] M3. Tell Claude it is synced (Sonnet).
-- [ ] M3a. After S-406 is in, say "Run S-411" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It does the same for Worlds 1 to 5: a doubtful vowel opens the one-tap Sound check. Check its Done when list with a headset, sync, tell Claude (Sonnet).
+- [x] M1. (Done, synced Dec 24) In AI Studio say "Run S-406" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It makes the mic ask a one-tap Sound check when it is unsure about a World 6 word.
+- [ ] M2. Check its short Done when list with a headset.
+- [x] M3. (Done Dec 24: the code matches) Tell Claude it is synced (Sonnet).
+- [ ] M3a. (S-411 is synced and the code matches. Only your headset check is left.) After S-406 is in, say "Run S-411" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It does the same for Worlds 1 to 5: a doubtful vowel opens the one-tap Sound check. Check its Done when list with a headset, sync, tell Claude (Sonnet).
 - [ ] M4. In AI Studio say "Run S-407" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It records the blend sounds and the short o again, plus glad, crab, snap and twin. Sync to GitHub.
 - [ ] M5. Tell Claude it is synced. Claude rebuilds the learning card page, then you listen to the three cards again.
 - [ ] M6. In AI Studio say "Run S-404" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It helps the mic with prefix words (unlock, restart). In Gilded Crypt, say "lock" for unlock: a Sound check should open. Sync and tell Claude.
 - [ ] M7. In AI Studio say "Run S-412" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It fixes older scout report wording and mixes up the World 6 questions. It can run at any time and share a sync with the others. Tell Claude (Sonnet).
-- [ ] M8. In AI Studio say "Run S-413" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It gives 173 battle orders better choices, so a student has to read the order. It can run at any time and share a sync with the others. Tell Claude (Sonnet).
+- [ ] M8. In AI Studio say "Run S-413" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It gives 173 battle orders better choices, so a student has to read the order. Run it before S-416. It can share a sync with the others. Tell Claude (Sonnet).
 - [ ] M9. In AI Studio say "Run S-414" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It gives the Rift Seal questions better choices, so a student has to read the passage. It can run at any time and share a sync with the others. Tell Claude (Sonnet).
 
 ## Settings screen

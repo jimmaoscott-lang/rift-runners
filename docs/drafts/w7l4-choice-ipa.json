@@ -1,0 +1,188 @@
+{
+ "_note": "S-418: Shifting Sands tap choices and base words. ipa = how it sounds; say = the text to give the voice.",
+ "afford": {
+  "ipa": "əˈfɔɹd",
+  "kind": "tap choice"
+ },
+ "caption": {
+  "ipa": "ˈkæpʃən",
+  "kind": "tap choice"
+ },
+ "contract": {
+  "ipa": "ˈkɑntɹækt",
+  "kind": "tap choice"
+ },
+ "create": {
+  "ipa": "kɹiˈeɪt",
+  "kind": "tap choice"
+ },
+ "credible": {
+  "ipa": "ˈkɹɛdəbəl",
+  "kind": "tap choice"
+ },
+ "cultivate": {
+  "ipa": "ˈkʌltəveɪt",
+  "kind": "tap choice"
+ },
+ "depart": {
+  "ipa": "dɪˈpɑɹt",
+  "kind": "tap choice"
+ },
+ "depend": {
+  "ipa": "dɪˈpɛnd",
+  "kind": "tap choice"
+ },
+ "disrupt": {
+  "ipa": "dɪsˈɹʌpt",
+  "kind": "tap choice"
+ },
+ "eject": {
+  "ipa": "ɪˈdʒɛkt",
+  "kind": "tap choice"
+ },
+ "enjoy": {
+  "ipa": "ɪnˈdʒɔɪ",
+  "kind": "tap choice"
+ },
+ "extend": {
+  "ipa": "ɪkˈstɛnd",
+  "kind": "tap choice"
+ },
+ "extract": {
+  "ipa": "ɪkˈstɹækt",
+  "kind": "tap choice"
+ },
+ "feat": {
+  "ipa": "fit",
+  "kind": "tap choice"
+ },
+ "flex": {
+  "ipa": "flɛks",
+  "kind": "tap choice"
+ },
+ "fraction": {
+  "ipa": "ˈfɹækʃən",
+  "kind": "tap choice"
+ },
+ "furnish": {
+  "ipa": "ˈfɝnɪʃ",
+  "kind": "tap choice"
+ },
+ "fusion": {
+  "ipa": "ˈfjuʒən",
+  "kind": "tap choice"
+ },
+ "impossible": {
+  "ipa": "ɪmˈpɑsəbəl",
+  "kind": "tap choice"
+ },
+ "interject": {
+  "ipa": "ˌɪntɚˈdʒɛkt",
+  "kind": "tap choice"
+ },
+ "mixing": {
+  "ipa": "ˈmɪksɪŋ",
+  "kind": "tap choice"
+ },
+ "moist": {
+  "ipa": "mɔɪst",
+  "kind": "tap choice"
+ },
+ "motor": {
+  "ipa": "ˈmoʊtɚ",
+  "kind": "tap choice"
+ },
+ "nation": {
+  "ipa": "ˈneɪʃən",
+  "kind": "tap choice"
+ },
+ "permit": {
+  "ipa": "pɚˈmɪt",
+  "kind": "tap choice"
+ },
+ "picnic": {
+  "ipa": "ˈpɪknɪk",
+  "kind": "tap choice"
+ },
+ "reader": {
+  "ipa": "ˈɹidɚ",
+  "kind": "tap choice"
+ },
+ "reason": {
+  "ipa": "ˈɹizən",
+  "kind": "tap choice"
+ },
+ "remark": {
+  "ipa": "ɹɪˈmɑɹk",
+  "kind": "tap choice"
+ },
+ "sense": {
+  "ipa": "sɛns",
+  "kind": "tap choice"
+ },
+ "subject": {
+  "ipa": "ˈsʌbdʒɛkt",
+  "kind": "tap choice"
+ },
+ "tense": {
+  "ipa": "tɛns",
+  "kind": "tap choice"
+ },
+ "text": {
+  "ipa": "tɛkst",
+  "kind": "tap choice"
+ },
+ "venture": {
+  "ipa": "ˈvɛntʃɚ",
+  "kind": "tap choice"
+ },
+ "washing": {
+  "ipa": "ˈwɑʃɪŋ",
+  "kind": "tap choice"
+ },
+ "flimpture": {
+  "ipa": "ˈflɪmptʃɚ",
+  "say": "FLIMP-cher",
+  "kind": "made-up tap choice"
+ },
+ "blapture": {
+  "ipa": "ˈblæptʃɚ",
+  "say": "BLAP-cher",
+  "kind": "made-up tap choice"
+ },
+ "vumption": {
+  "ipa": "ˈvʌmpʃən",
+  "say": "VUMP-shun",
+  "kind": "made-up tap choice"
+ },
+ "shogment": {
+  "ipa": "ˈʃɑɡmənt",
+  "say": "SHOG-ment",
+  "kind": "made-up tap choice"
+ },
+ "plishture": {
+  "ipa": "ˈplɪʃtʃɚ",
+  "say": "PLISH-cher",
+  "kind": "made-up tap choice"
+ },
+ "preject": {
+  "ipa": "pɹiˈdʒɛkt",
+  "say": "pree-JECT",
+  "kind": "made-up tap choice"
+ },
+ "unstruct": {
+  "ipa": "ʌnˈstɹʌkt",
+  "say": "un-STRUCT",
+  "kind": "made-up tap choice"
+ },
+ "misject": {
+  "ipa": "mɪsˈdʒɛkt",
+  "say": "miss-JECT",
+  "kind": "made-up tap choice"
+ },
+ "unrupt": {
+  "ipa": "ʌnˈɹʌpt",
+  "say": "un-RUPT",
+  "kind": "made-up tap choice"
+ }
+}
