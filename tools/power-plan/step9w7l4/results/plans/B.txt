@@ -1,0 +1,3 @@
+{"diff":"easy","h":0.1,"acc":0.4,"wins":"8/8","anchorAvg":8.4,"wavesAvg":10.9,"leaksPerRun":{"sandwraith":3.9},"dmg":{"prism":40,"tesla":24,"missile":20,"laser":14,"meteor":2,"ember":0}}
+{"diff":"normal","h":0.16,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":4.8,"leaksPerRun":{"shadowtwin":5.8,"glyphwisp":5,"sandwraith":1.5},"dmg":{"tesla":25,"prism":24,"missile":22,"laser":13,"golem":7,"meteor":6,"ember":2,"archer":0}}
+{"diff":"hard","h":0.24,"acc":0.8,"wins":"0/8","anchorAvg":0,"wavesAvg":3.9,"leaksPerRun":{"shadowtwin":3.6,"glyphwisp":3,"sandwraith":2.1,"jettrooper":1.6,"gildedbeetle":0.3},"dmg":{"missile":38,"tesla":20,"laser":15,"prism":13,"ember":5,"golem":4,"meteor":3,"archer":1,"flame":0}}

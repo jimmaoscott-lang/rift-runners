@@ -278,3 +278,83 @@ Make a game sprite of a Crystal Spider creature for a teen fantasy tower defense
 - The glow: a creature the ray has hit shows a soft, steady yellow-green outline for as long as the glow lasts (5 seconds), then it fades out. Steady, never blinking.
 - Gilded Beetle: a small gold glint where a hit is cut by the coat. Crystal Spider: a beam of light that reaches it stops at the spider with a small white glint, and three swarm beetles appear where it is beaten.
 - Gold statues and the sunken floor: the messages "No tower can stand on a gold statue" and "No tower can stand on the sunken floor" when a student taps them.
+
+
+---
+
+## Level 4: Shifting Sands
+
+Added December 24, 2026 (Claude, Opus), with the W7-L4 brief ([docs/BRIEF-W7-L4.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md), sections 1, 3, 4 and 11). Reading lesson: -tion and -sion, -ture, -able and -ible, and eight Latin roots. The map: a vault hall where the roof has cracked and desert sand has poured in. One door (one rift) in the north wall. One shared road, then a fork: the west road and the east road run round a sand pit and reach the Rift Anchor from two sides. No tower can stand on the sand pit or on the sunken floor. New tower: Ion Beam. New creatures: Sand Wraith and Shadow Twin.
+
+**Order for W7-L4 (map first):** the map (W7-L4-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W7-L4-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files.
+
+### [ ] W7-L4-A. Map: Shifting Sands
+
+- **Where used:** the battlefield of W7-L4. Claude traces the roads, the sand pit and the tower ground on it (stage 1b), so the road shapes must follow the layout below and the sketch [docs/W7-L4-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-map-sketch.png) (grey = stone floor, dark grey = the north wall, sand yellow = the sand pit, dark teal = the sunken floor).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The north wall** along the top edge, from the top down to 0.08 high. In it, from 0.13 to 0.27 wide, **the door**, with a rift at (0.20, 0.07). It is the only door.
+  - **The shared road:** from the door south to (0.20, 0.30), east to (0.40, 0.30), north to (0.40, 0.16), east to (0.62, 0.16), south to (0.62, 0.46).
+  - **The fork** at (0.62, 0.46). The road splits in two here.
+  - **West road:** from the fork west to (0.42, 0.46), south to (0.42, 0.74), east to (0.50, 0.74), south to (0.50, 0.88), east to the Anchor at (0.62, 0.88).
+  - **East road:** from the fork east to (0.84, 0.46), south to (0.84, 0.88), west to the Anchor at (0.62, 0.88).
+  - **The sand pit** between the two roads: deep, soft sand with a slow swirl in it. It runs from 0.52 to 0.74 wide and from 0.54 to 0.66 high, and its east part goes on down to 0.78 high (from 0.60 to 0.74 wide). It touches no road.
+  - **The sunken floor** fills the bottom-left corner, from the left edge to 0.34 wide and from 0.80 high to the bottom edge.
+  - **Stone floor** everywhere else: open, dry, for towers. A thin dusting of sand on the slabs is fine; it must still read as stone floor.
+  - **The Rift Anchor** at (0.62, 0.88): the explorers' camp beacon, as on Gilded Crypt. The two roads reach it from the left and from the right.
+- **Must show:** worn stone slabs with a thin dusting of sand, a crack in the wall or roof edge where sand has poured in, the one sand pit, iron torch stands by the door, the water in the corner. Keep the stone floor open for towers (no painted pads, no dunes or rubble in the middle of a floor, and none close to a road).
+- **Keep clear of:** road, rift or Anchor in the bottom-left corner (34% wide by 20% high; the Rift Locks bar sits there). That corner is the sunken floor in this layout.
+- **Spec:** `src/assets/images/map_w7_l4_shifting_sands_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** one door with a purple glow in the top wall, at the left; one road that bends four times and then splits in two; the two roads go round the sand pit and meet again only at the lamp; the sand pit looks like deep sand, plainly different from the stone floor; no sky; no text and no readable letters. Nothing grim: no bones, no skulls.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Shifting Sands in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Gilded Crypt map (the file in src/assets/images/ whose name starts with map_w7_l3_gilded_crypt), and the same place: an ancient vault deep under the ground. In this hall the wall has cracked and pale desert sand has poured in. Positions are fractions of the picture's width and height, from the top left. Along the top edge, from the top down to 0.08 of the height, a thick wall of huge stone blocks seen from above. In that wall, from 0.13 to 0.27 of the width, the door: an open doorway with a heavy bronze frame, and a purple swirling rift glowing inside it at (0.20, 0.07). It is the only door. The floor is big worn stone slabs with a thin dusting of pale sand in the joints. The roads are paths of paler, smoother stone, the same width as the Gilded Crypt roads. The road runs from the door south to (0.20, 0.30), east to (0.40, 0.30), north to (0.40, 0.16), east to (0.62, 0.16), and south to (0.62, 0.46). At (0.62, 0.46) the road splits in two, like the letter T. The west road runs from the split west to (0.42, 0.46), south to (0.42, 0.74), east to (0.50, 0.74), south to (0.50, 0.88), and east to (0.62, 0.88). The east road runs from the split east to (0.84, 0.46), south to (0.84, 0.88), and west to (0.62, 0.88). The two roads meet again only at (0.62, 0.88), where they end at the explorers' camp beacon: a short bronze post with a glass lamp that glows amber, on a round stone base, with two supply crates beside it. Between the two roads lies a sand pit: a hollow in the floor filled with deep, soft, pale sand with a slow swirl drawn in it, and broken slab edges all round it. The sand pit runs from 0.52 to 0.74 of the width and from 0.54 to 0.66 of the height, and its right part goes on down to 0.78 of the height (from 0.60 to 0.74 of the width). The sand pit touches no road. A wide crack in the top wall near the right corner, with a fan of sand spilling from it on to the floor, no further down than 0.14 of the height. The bottom-left corner, from the left edge to 0.34 of the width and from 0.80 of the height to the bottom edge, is a sunken floor: the slabs have dropped away and dark teal water with broken slabs shows below. No road goes into that corner. Everywhere else is open, dry stone floor. Iron torch stands with small warm flames by the door. Keep the floor open: no painted pads, no dunes, no rubble in the middle of a floor and none close to a road. No text, no readable letters, no numbers. Nothing grim: no bones, no skulls, no coffins.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with an ancient flooded stone vault instead of a beach. A detailed hand-inked illustration with real texture everywhere: big worn stone slabs with cracks and chipped edges, moss in the joints, fallen blocks, broken pillars, old chains, iron torch stands with small warm flames, and dark teal water in the sunken parts with broken slabs just under the surface. Natural, slightly muted colors: greys, old bronze, moss green, teal. Every edge of the water and of the stone floor is irregular (broken slabs, rubble), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. No sky. No buildings except the ones named. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w7_l4_shifting_sands_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W7-L4-B. Ion Beam (tower sprite)
+
+- **Where used:** the new tower (code id `ion`, cost 210). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws its beam.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a tall bronze frame that holds three glass rings in a row, each smaller than the one before, pointing up and to the right like a spyglass with no tube, with a steady violet-white light in the rings. Bronze, glass and violet-white.
+- **Different from:** the Gamma Ray (a wide dish with a yellow-green rod), the Arc Lance (a long thin lance with a blue-white spark), the Laser Turret and the Prism Tower (one lens or a prism, white or rainbow light), the Sentinel Lens (one big lens, no light beam): this one is three rings in a row with violet-white light.
+- **Spec:** `src/assets/images/sprite_ion_beam_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a tower with a row of rings and a violet-white light; closed dark outline; pure white background. No symbols, no letters.
+- **Art request:**
+
+```
+Make a game sprite of an Ion Beam defender for a teen fantasy tower defense game, in the same style as the Gamma Ray sprite (the file in src/assets/images/ whose name starts with sprite_gamma_ray). A wooden barrel base with iron bands and one small purple gem. On top, a tall bronze frame on a swivel mount that holds three glass rings in a row, each ring smaller than the one before it, pointing up and to the right like a spyglass with no tube. A steady violet-white light shines in the rings. Bronze, glass and violet-white. No dish, no lance, no spark, no rainbow, no symbols, no letters. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_ion_beam_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W7-L4-C. Sand Wraith (creature sprite)
+
+- **Where used:** the new fast ground creature (code id `sandwraith`, health 300, drawn 1.2 times a normal creature). Called "the sand wraith" or "the wraith" on the cards. Shots pass through it until an Ion Beam makes it solid for a moment.
+- **Must show:** a tall, hooded shape made of pale blowing sand, with two long arms and no legs: the body trails away into a stream of sand near the ground. Two small purple rift lights for eyes inside the hood. The edges break up into loose grains. Drifting, facing right, seen from the side and a little above.
+- **Different from:** the Pirate Wraith and the Gale Wraith (cloth and wind, dark or blue-white): this one is sand colored and grainy. The Glyph Wisp is a small pale flame.
+- **Spec:** `src/assets/images/sprite_sand_wraith_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square. The body is pale, so the outline must stay dark and closed.
+- **Check it:** at 64 pixels you see a sand colored hooded shape that does not vanish against white; no face, no skull; eerie, not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Sand Wraith creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A tall, hooded shape made of pale blowing sand, with two long arms and no legs: below the waist the body trails away into a stream of sand. Inside the hood, only darkness and two small purple glowing eyes: no face, no skull, no bones. The edges of the body break up into loose grains of sand. Drifting, seen from the side and a little above, facing right. Eerie, not cute: no smile, no cartoon eyes. Hand-inked dark outline that stays dark and closed all the way round even though the body is pale, rich painterly color, warm sand tones. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_sand_wraith_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W7-L4-D. Shadow Twin (creature sprite)
+
+- **Where used:** the new fast, hidden ground creature (code id `shadowtwin`, health 280). Called "the shadow twin" or "the twin" on the cards. When it is beaten, two Glyph Wisps appear in its place (their sprite is already banked).
+- **Must show:** two thin, dark figures joined at the shoulder and hip like one figure and its shadow, leaning forward as they run. Deep blue-black, with a thin purple rift glow along the line where the two join and in the eyes. Running, facing right, seen from the side and a little above.
+- **Different from:** the Glyph Wisp (a small pale flame) and the Sand Wraith (pale sand, hooded): this one is dark, and plainly two figures in one.
+- **Spec:** `src/assets/images/sprite_shadow_twin_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a dark double figure; you can tell it is two in one; not cute, not gory.
+- **Art request:**
+
+```
+Make a game sprite of a Shadow Twin creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. Two thin, dark figures joined at the shoulder and the hip, like a runner and its shadow moving as one, both leaning forward as they run. Deep blue-black bodies with soft edges, a thin purple glow along the line where the two join, and small purple glowing eyes. No faces, no weapons. Running, seen from the side and a little above, facing right. Eerie, not cute: no smile, no cartoon eyes. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow on the ground, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_shadow_twin_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- Ion Beam: a thin, steady violet-white line from the rings to its target for as long as it holds that target. It grows a little thicker as the beam gets stronger. Ion Storm: two thinner lines jump on to two more creatures. No screen flash. Calm motion: a plain line, no flicker.
+- Sand Wraith: drawn a little see-through while shots pass it. A shot that passes it shows a small puff of sand and no hit number. After an Ion Beam hit it is drawn solid, with a clear dark outline, for as long as it stays solid, then it fades back. The change is a slow fade, never a blink.
+- Shadow Twin: hidden like the Glyph Wisp (and plainly visible on Easy). Two wisps appear where it is beaten.
+- The sand pit and the sunken floor: the messages "No tower can stand on the sand pit" and "No tower can stand on the sunken floor" when a student taps them.

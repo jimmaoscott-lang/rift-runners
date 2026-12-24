@@ -1,0 +1,17 @@
+Ground-hold check, w7-l4, Expert health 0.4, trapPower {"chrono":0.4}
+PASS wall  arclance: wins 0/10, Anchor 0
+PASS share arclance: top trap fog 10%  {"arclance":84,"fog":10,"shocktrap":4,"spike":2,"meteor":1}
+PASS wall  arclance_lens: wins 0/10, Anchor 0
+PASS share arclance_lens: top trap fog 3%  {"arclance":93,"fog":3,"shocktrap":2,"spike":1,"meteor":1}
+PASS wall  chrono2: wins 0/10, Anchor 0
+PASS share chrono2: top trap fog 25%  {"chrono":58,"fog":25,"shocktrap":14,"spike":3}
+PASS wall  chrono2_arc2: wins 0/10, Anchor 0
+PASS share chrono2_arc2: top trap fog 10%  {"arclance":59,"chrono":18,"fog":10,"shocktrap":6,"meteor":5,"spike":2}
+PASS wall  chrono2_arc2_lens: wins 0/10, Anchor 0
+PASS share chrono2_arc2_lens: top trap fog 7%  {"arclance":67,"chrono":17,"fog":7,"shocktrap":4,"meteor":3,"spike":2}
+PASS wall  chrono2_ion2: wins 0/10, Anchor 0
+PASS share chrono2_ion2: top trap fog 13%  {"ion":45,"chrono":28,"fog":13,"shocktrap":8,"spike":4,"meteor":2}
+PASS wall  chrono2_ion2_lens: wins 0/10, Anchor 0
+PASS share chrono2_ion2_lens: top trap fog 12%  {"ion":47,"chrono":27,"fog":12,"shocktrap":8,"spike":4,"meteor":2}
+PASS plan A A_draft: wins 8/8, Anchor 16, top tower prism 49%  {"prism":49,"arclance":22,"ember":6,"mortar":5,"ion":4,"frost":3,"radar":3,"rocket":2,"acid":2,"meteor":1,"tesla":1}
+GROUND-HOLD CHECK PASSES

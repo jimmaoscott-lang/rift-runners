@@ -1,0 +1,3 @@
+{"diff":"easy","h":0.1,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":10.9,"leaksPerRun":{},"dmg":{"prism":47,"arclance":39,"ember":7,"chrono":2,"radar":2,"tesla":2,"frost":1,"mortar":0,"meteor":0}}
+{"diff":"normal","h":0.16,"acc":0.6,"wins":"8/8","anchorAvg":15.4,"wavesAvg":8.8,"leaksPerRun":{"glyphwisp":1.6,"shadowtwin":1.5},"dmg":{"prism":49,"arclance":25,"ember":10,"chrono":9,"radar":2,"tesla":2,"frost":2,"mortar":1,"meteor":1,"acid":0}}
+{"diff":"hard","h":0.24,"acc":0.8,"wins":"8/8","anchorAvg":17.4,"wavesAvg":7.1,"leaksPerRun":{"glyphwisp":1.1,"shadowtwin":0.8},"dmg":{"prism":47,"arclance":21,"chrono":16,"ember":7,"radar":3,"frost":2,"meteor":1,"tesla":1,"acid":1,"mortar":1,"ion":0}}

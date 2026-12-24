@@ -1,0 +1,17 @@
+Ground-hold check, w7-l4, Expert health 0.4, trapPower {"chrono":0.4}
+PASS wall  chrono2_lens: wins 0/10, Anchor 0
+PASS share chrono2_lens: top trap fog 23%  {"chrono":67,"fog":23,"shocktrap":7,"spike":3}
+PASS wall  chrono2_prism2: wins 0/10, Anchor 0
+PASS share chrono2_prism2: top trap fog 16%  {"prism":44,"chrono":26,"fog":16,"shocktrap":8,"spike":4,"meteor":2}
+PASS wall  chrono2_prism2_lens: wins 0/10, Anchor 0
+PASS share chrono2_prism2_lens: top trap fog 14%  {"prism":47,"chrono":26,"fog":14,"shocktrap":8,"spike":4,"meteor":2}
+PASS wall  flame: wins 0/10, Anchor 0
+PASS share flame: top trap fog 21%  {"flame":72,"fog":21,"shocktrap":5,"spike":2}
+PASS wall  flame_lens: wins 0/10, Anchor 0
+PASS share flame_lens: top trap fog 14%  {"flame":80,"fog":14,"shocktrap":4,"spike":1}
+PASS wall  gammaray: wins 0/10, Anchor 0
+PASS share gammaray: top trap fog 12%  {"gammaray":77,"fog":12,"meteor":4,"shocktrap":4,"spike":3}
+PASS wall  gammaray_lens: wins 0/10, Anchor 0
+PASS share gammaray_lens: top trap fog 7%  {"gammaray":85,"fog":7,"shocktrap":4,"meteor":3,"spike":2}
+PASS plan A A_draft: wins 8/8, Anchor 16, top tower prism 49%  {"prism":49,"arclance":22,"ember":6,"mortar":5,"ion":4,"frost":3,"radar":3,"rocket":2,"acid":2,"meteor":1,"tesla":1}
+GROUND-HOLD CHECK PASSES

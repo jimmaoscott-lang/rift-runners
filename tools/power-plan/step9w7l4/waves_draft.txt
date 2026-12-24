@@ -1,0 +1,8 @@
+total 60186 fliers 0.23 wraiths 0.17 twins 0.26 beetles 0.13 spiders 0.08 golems 0.07 wisps 0.02 swarm 0.04
+1 {'tombswarm': 5, 'jettrooper': 3, 'sandwraith': 1}
+2 {'gildedbeetle': 1, 'gundrone': 3, 'glyphwisp': 2, 'shadowtwin': 2}
+3 {'sandwraith': 2, 'runegolem': 1, 'jettrooper': 4, 'shadowtwin': 1}
+4 {'shadowtwin': 2, 'sandwraith': 2, 'gildedbeetle': 2, 'gundrone': 4}
+5 {'sandwraith': 3, 'tombswarm': 6, 'crystalspider': 2, 'runegolem': 1, 'jettrooper': 5, 'shadowtwin': 2}
+6 {'shadowtwin': 3, 'sandwraith': 4, 'gildedbeetle': 2, 'glyphwisp': 2, 'gundrone': 6}
+7 {'sandwraith': 5, 'shadowtwin': 4, 'crystalspider': 2, 'runegolem': 1, 'gildedbeetle': 2, 'jettrooper': 5, 'gundrone': 4, 'tombswarm': 6}

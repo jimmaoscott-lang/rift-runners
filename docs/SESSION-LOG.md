@@ -4,6 +4,25 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (third part): the Shifting Sands brief, W7-L4 stage 1 (Opus)
+
+Studio dfa11ff, read only (lint and build pass; nothing played in a browser). Brief: [docs/BRIEF-W7-L4.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md). Orders: [docs/W7-L4-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-ORDERS.md). Sketch: [docs/W7-L4-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-map-sketch.png). S-404 was not run.
+
+- **Words:** 64 real and 12 made-up, 0 flags. graph, ph, transport and transform are out. Other prefixes with the roots (con-, in-, ex-, sub-, inter-) stay as plain syllables until W8-L1 teaches what they mean.
+- **Map:** one door, one shared road, then the road splits in two round a sand pit and stays split. Score 0.92.
+- **New rule:** only light hurts a Sand Wraith; an Ion Beam hit makes it solid for 3 seconds. The game has no code for it yet.
+- **Waves:** the first mix was too many weak creatures (Easy stuck near 78%, the Ion Beam useless in the best plans). The draft has 60% of those counts and health like Gilded Crypt's.
+- **The compact two-Chrono plan won Expert again** (7 to 9 of 10). Chrono harm 0.4 on this level settles it, as on Gilded Crypt.
+- **Checker:** `check_passages.py` now knows the word wraith. Four older order pages still give 0 flags.
+- **Tools:** `tools/power-plan/step9w7l4/` (README there). `docs/word-plan.json` has the new pool; **do not run `tools/word_plan/build.py`.**
+
+**Start here once Mr. Scott has answered and the map is synced (Opus, stage 1b).**
+- Record his four answers in the brief (section 13), [AI-STUDIO.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/AI-STUDIO.md) and DESIGN section 36.
+- Trace the map (`tools/placement/README.md`; copy `tools/placement/w7l3/`). Scratch copy: add the traced ground, run `patch_phase.py`, set `MAP=./map_traced.json`.
+- Repeat on the traced map: robot sweeps, plans A, C and E on 40 rolls, Rule 3 on four seeds, the 26 walls plus `search.mts`, Test Plans.
+- Settle the three open items in the brief, section 12, in the order given there.
+- If a scout report stops being true after a wave change, fix it and run `check_passages.py` again.
+
 ## Dec 24, 2026 (second part): Gilded Crypt closed (Opus)
 
 Studio dfa11ff, read only. [Test 176](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). His listening and play passed. Golden set saved. His Expert plan is saved as one way to win; the Lab does not repeat it with a guessed buying order. He will do all the learning cards in one batch later.

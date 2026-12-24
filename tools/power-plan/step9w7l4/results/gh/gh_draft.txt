@@ -1,0 +1,38 @@
+Ground-hold check, w7-l4, Expert health 0.4, trapPower {"chrono":0.4}
+PASS wall  arclance: wins 0/10, Anchor 0
+PASS wall  arclance_lens: wins 0/10, Anchor 0
+PASS wall  chrono2: wins 0/10, Anchor 0
+PASS wall  chrono2_arc2: wins 0/10, Anchor 0
+PASS wall  chrono2_arc2_lens: wins 0/10, Anchor 0
+PASS wall  chrono2_ion2: wins 0/10, Anchor 0
+PASS wall  chrono2_ion2_lens: wins 0/10, Anchor 0
+PASS plan A A_draft: wins 8/8, Anchor 16, top tower prism 49%  {"prism":49,"arclance":22,"ember":6,"mortar":5,"ion":4,"frost":3,"radar":3,"rocket":2,"acid":2,"meteor":1,"tesla":1}
+GROUND-HOLD CHECK PASSES
+Ground-hold check, w7-l4, Expert health 0.4, trapPower {"chrono":0.4}
+PASS wall  chrono2_lens: wins 0/10, Anchor 0
+PASS wall  chrono2_prism2: wins 0/10, Anchor 0
+PASS wall  chrono2_prism2_lens: wins 0/10, Anchor 0
+PASS wall  flame: wins 0/10, Anchor 0
+PASS wall  flame_lens: wins 0/10, Anchor 0
+PASS wall  gammaray: wins 0/10, Anchor 0
+PASS wall  gammaray_lens: wins 0/10, Anchor 0
+PASS plan A A_draft: wins 8/8, Anchor 16, top tower prism 49%  {"prism":49,"arclance":22,"ember":6,"mortar":5,"ion":4,"frost":3,"radar":3,"rocket":2,"acid":2,"meteor":1,"tesla":1}
+GROUND-HOLD CHECK PASSES
+Ground-hold check, w7-l4, Expert health 0.4, trapPower {"chrono":0.4}
+PASS wall  ion: wins 0/10, Anchor 0
+PASS wall  ion_lens: wins 0/10, Anchor 0
+PASS wall  laser: wins 0/10, Anchor 0
+PASS wall  laser_lens: wins 0/10, Anchor 0
+PASS wall  prism: wins 0/10, Anchor 0
+PASS wall  prism2_arc2: wins 0/10, Anchor 0
+PASS wall  prism2_arc2_lens: wins 0/10, Anchor 0
+PASS plan A A_draft: wins 8/8, Anchor 16, top tower prism 49%  {"prism":49,"arclance":22,"ember":6,"mortar":5,"ion":4,"frost":3,"radar":3,"rocket":2,"acid":2,"meteor":1,"tesla":1}
+GROUND-HOLD CHECK PASSES
+Ground-hold check, w7-l4, Expert health 0.4, trapPower {"chrono":0.4}
+PASS wall  prism2_ion2: wins 0/10, Anchor 0
+PASS wall  prism2_ion2_lens: wins 0/10, Anchor 0
+PASS wall  prism_lens: wins 0/10, Anchor 0
+PASS wall  tesla: wins 0/10, Anchor 0
+PASS wall  tesla_lens: wins 0/10, Anchor 0
+PASS plan A A_draft: wins 8/8, Anchor 16, top tower prism 49%  {"prism":49,"arclance":22,"ember":6,"mortar":5,"ion":4,"frost":3,"radar":3,"rocket":2,"acid":2,"meteor":1,"tesla":1}
+GROUND-HOLD CHECK PASSES

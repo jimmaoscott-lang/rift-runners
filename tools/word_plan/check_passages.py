@@ -86,6 +86,12 @@ def hearts(plan, world):
 # They are not: "this" is th + short i + s (World 2). Keep this list short and explain each entry.
 NOT_INFLECTED = {"this"}
 
+# From W7-L4 (Dec 24, Shifting Sands): real words the CMU dictionary does not list, with their sounds, so the analyzer
+# can check the spelling against the sound as it does for every other word. wraith = wr (W4-L3) + ai (W4-L1) + th.
+EXTRA_SOUNDS = {"wraith": [["R", "EY1", "TH"]]}
+for _w, _p in EXTRA_SOUNDS.items():
+    P.cmu().setdefault(_w, _p)
+
 # Endings a word may carry once their key is taught (World 7): ending -> pattern key in tools/word_plan/levels.py.
 ENDING_KEY = {"s": "s_es", "es": "s_es", "ed": "ed", "d": "ed", "ing": "ing", "er": "er_est", "est": "er_est",
               "ly": "ly", "ful": "ful_less", "less": "ful_less", "ness": "ness_ment", "ment": "ness_ment"}

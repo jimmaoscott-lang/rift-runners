@@ -1,0 +1,13 @@
+Ground-hold check, w7-l4, Expert health 0.4, trapPower {"chrono":0.4}
+PASS wall  prism2_ion2: wins 0/10, Anchor 0
+PASS share prism2_ion2: top trap fog 7%  {"prism":43,"ion":41,"fog":7,"shocktrap":4,"spike":3,"meteor":2}
+PASS wall  prism2_ion2_lens: wins 0/10, Anchor 0
+PASS share prism2_ion2_lens: top trap fog 6%  {"prism":45,"ion":41,"fog":6,"shocktrap":4,"spike":2,"meteor":2}
+PASS wall  prism_lens: wins 0/10, Anchor 0
+PASS share prism_lens: top trap fog 7%  {"prism":85,"fog":7,"shocktrap":4,"meteor":2,"spike":2}
+PASS wall  tesla: wins 0/10, Anchor 0
+PASS share tesla: top trap fog 13%  {"tesla":78,"fog":13,"shocktrap":6,"meteor":2,"spike":1}
+PASS wall  tesla_lens: wins 0/10, Anchor 0
+PASS share tesla_lens: top trap fog 9%  {"tesla":85,"fog":9,"shocktrap":4,"meteor":1,"spike":1}
+PASS plan A A_draft: wins 8/8, Anchor 16, top tower prism 49%  {"prism":49,"arclance":22,"ember":6,"mortar":5,"ion":4,"frost":3,"radar":3,"rocket":2,"acid":2,"meteor":1,"tesla":1}
+GROUND-HOLD CHECK PASSES

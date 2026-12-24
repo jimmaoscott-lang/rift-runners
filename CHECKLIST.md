@@ -589,7 +589,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L1 stage 1b (Claude, Opus, Dec 22): map traced (738 spots); health 0.20 / 0.30 / 0.36 / 0.32; Chrono Tower at most 2 with a 50% slow (three or four held Expert alone); rule 3 and ground-hold pass; Test Plans run
   - [ ] Watch, no change now: Hangar Nine (W6-L2, closed). A wall of 4 Teslas, 2 Sonic Cannons and every road trap, shooters bought first, wins Expert 20 of 30 in the Lab (limit 3 of 10). The other World 6 levels hold. Look at it if students find that wall
   - [x] W7-L1 stage 2 word stretch (Claude, Dec 22): 12 of the 64 real words are middle school words; 0 flags
-  - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third (done Dec 22, 21 of 64), W7-L3 half (done Dec 23, 33 of 64), W7-L4 half middle school words; W7-L4 drops graph and ph; W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
+  - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third (done Dec 22, 21 of 64), W7-L3 half (done Dec 23, 33 of 64), W7-L4 half middle school words (done Dec 24, 39 of 64); W7-L4 drops graph and ph (done Dec 24); W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
   - [x] W7-L1 stage 2 (Claude, Opus, Dec 22): code prewritten and tested (studio-code S-368, S-369, S-373, S-374, S-375); prompts S-368 to S-376 ready
   - [x] Mr. Scott (Dec 22, Studio a43feec, Test 164): Vault Gate Words batch, in order: S-368, S-369, S-370 (Sync now), S-371 (Sync now), S-372 (Sync now)
   - [x] Mr. Scott: Vault Gate World batch, in order: S-373, S-374, S-375 (Sync now), S-376 (Sync now); it can start once S-369 is built
@@ -635,7 +635,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: the 140 Gilded Crypt clips all passed (Dec 24)
   - [x] **W7-L3 Gilded Crypt closed (Dec 24, Test 176)**
   - [ ] Mr. Scott: the five prefix cards, in one batch with the other learning cards
-  - [ ] W7-L4 Shifting Sands stage 1 brief (Claude, Opus)
+  - [x] W7-L4 Shifting Sands stage 1 brief (Claude, Dec 24): docs/BRIEF-W7-L4.md, docs/W7-L4-ORDERS.md, art list Level 4, DESIGN section 36; draft health 0.20 / 0.28 / 0.38 / 0.40
+  - [ ] Mr. Scott: answer the four W7-L4 questions (brief, section 13)
+  - [ ] Mr. Scott: paint and sync the Shifting Sands map (art list W7-L4-A), then the three sprites (W7-L4-B to D)
+  - [ ] W7-L4 stage 1b (Claude, Opus): trace the map, set health on it; settle the three open items (Ion Beam 14 under on Rule 3, the Prism Tower's share, Normal for simple plans); run `search.mts`
   - [x] Mr. Scott decided (Dec 24): leave the white hit blink on the other towers
   - [x] W7-L3 stage 4 (Claude, Dec 24, Test 175): Words batch checked, rebuilt the listening page and the learning card page
   - [ ] Robot voice test for S-404 (Claude, about Jan 1): `tools/robot-voice-test/w7l3/`, about 5 minutes of audio; then set S-404 to ready

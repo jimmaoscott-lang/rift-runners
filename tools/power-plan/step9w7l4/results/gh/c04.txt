@@ -1,0 +1,11 @@
+Ground-hold check, w7-l4, Expert health 0.3, trapPower {"chrono":0.4}
+PASS wall  chrono2_ion2: wins 0/10, Anchor 0
+PASS share chrono2_ion2: top trap fog 17%  {"ion":34,"chrono":32,"fog":17,"shocktrap":10,"spike":5,"meteor":2}
+PASS wall  chrono2_ion2_lens: wins 0/10, Anchor 0
+PASS share chrono2_ion2_lens: top trap fog 13%  {"ion":43,"chrono":29,"fog":13,"shocktrap":8,"spike":5,"meteor":3}
+PASS wall  chrono2_prism2: wins 0/10, Anchor 0
+PASS share chrono2_prism2: top trap fog 18%  {"prism":35,"chrono":31,"fog":18,"shocktrap":11,"spike":4,"meteor":2}
+PASS wall  chrono2_prism2_lens: wins 0/10, Anchor 0
+PASS share chrono2_prism2_lens: top trap fog 16%  {"prism":37,"chrono":30,"fog":16,"shocktrap":10,"spike":5,"meteor":1}
+FAIL plan A A_opt: wins 0/8, Anchor 0, top tower prism 48%  {"prism":48,"arclance":19,"chrono":9,"ember":7,"frost":5,"ion":4,"radar":3,"acid":2,"tesla":1,"mortar":1,"meteor":1}
+GROUND-HOLD CHECK FAILS

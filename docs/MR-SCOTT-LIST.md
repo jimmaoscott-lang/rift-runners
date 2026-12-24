@@ -2,15 +2,18 @@
 
 One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 24, 2026 (Studio dfa11ff).
 
-**Where the game is:** 34 of 41 levels are built. Gilded Crypt (World 7 Level 3) is closed. 7 levels are left: two in World 7, five in World 8.
+**Where the game is:** 34 of 41 levels are built. Gilded Crypt (World 7 Level 3) is closed and the plan for Shifting Sands (Level 4) is written. 7 levels are left: two in World 7, five in World 8.
 
 ## Now: World 7 Level 4, Shifting Sands
 
-- [ ] 1. Start a new Claude chat (Opus) for the brief. The starting message is at the end of Claude's last message. Claude will come back with a few questions and a map sketch.
+- [ ] 1. Answer Claude's four questions about Shifting Sands. They are at the end of Claude's last message and in the [brief, section 13](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md). One message is enough.
+- [ ] 1a. Paint the map in AI Studio: say "Make art W7-L4-A" ([art list, Level 4](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md); the [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-map-sketch.png) shows the road). Sync to GitHub.
+- [ ] 1b. Tell Claude the map is synced (Opus). Claude traces it and sets the health numbers.
+- [ ] 1c. Any time before the World sitting: the three sprites, W7-L4-B (Ion Beam), W7-L4-C (Sand Wraith) and W7-L4-D (Shadow Twin). Sync.
 
 ## On or after January 1 (the speech checker's free hours come back)
 
-- [ ] 1b. Do not run S-404 (the mic rule for prefixes) yet. Claude tests it with robot voices first and tells you when it is ready.
+- [ ] 2a. Do not run S-404 (the mic rule for prefixes) yet. Claude tests it with robot voices first and tells you when it is ready.
 - [ ] 2. Read 10 Rune Hall words and 10 Gilded Crypt words on the mic in the game.
 - [ ] 3. Read the [60 real-voice words](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md) once each on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). Give Claude the downloaded file.
 

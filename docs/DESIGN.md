@@ -201,7 +201,7 @@ A structured literacy sequence built for older readers. Each world adds to every
 | W7-L1 Vault Gate | -s/-es, -ed (three sounds), -ing | doubling, drop e | 0.25 |
 | W7-L2 Rune Hall | -er/-est, -ly, -ful/-less, -ness/-ment | y to i | 0.15 (section 34; the Dec 6 draft had 0.28) |
 | W7-L3 Gilded Crypt | un-, re-, pre-, dis-/mis- | | 0.30 |
-| W7-L4 Shifting Sands | -tion/-sion, -ture, -able/-ible, Latin roots (port, struct, ject, rupt, spect, dict, tract, form); graph and ph moved to W8-L2 (section 33) | | 0.32 |
+| W7-L4 Shifting Sands | -tion/-sion, -ture, -able/-ible, Latin roots (port, struct, ject, rupt, spect, dict, tract, form); graph and ph moved to W8-L2 (section 33); pool and tiles in section 36 | | 0.15 |
 | W7 boss Keeper Throne | -ed, -tion/-sion, re-, roots | | 0.30 |
 | W8-L1 | Latin prefixes inter-, trans-, sub-, con-/com-, ex-, in-/im- (section 33); phrase reading | all patterns | 0.15 |
 | W8-L2 | Greek parts bio, geo, tele, photo, micro, auto, graph, -ology, -meter; ph; ch says k (section 33); phrase reading | all patterns | 0.15 |
@@ -1164,6 +1164,28 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **Left the Dec 6 draft**, besides the six above: unknown, unlike, unpaid, unreal, unlucky, untold, unable, unload, unwrap, reset, remake, regain, renew, recount, discount, displace, disloyal, misuse, mismatch, misfit.
 - **No new heart words and no Rift Seal** on this level.
 - **Game calls made with the reading and the balance in mind (Claude):** three doors (west, north, east) with two joins, no crossing and one last road; five gold statues where no tower can stand; the radiation beam is named the Gamma Ray and takes the Nanite Hive's place (its specialties Gamma Burst, locked until W8-L1, and Core Ray take the places of Nanite Cloud and Devourer Hive); the ray hits ground and air, no armor stops it, it strips none, and a creature it hits glows for 5 seconds (one glow at a time); the waves carry 40% less health than the locked plan and a quarter of it flies; Easy sends half the creatures; draft health on the sketch Easy 0.14, Normal 0.28, Hard 0.32, Expert 0.38 with 10% more creatures. Open for stage 1b: a compact plan of two Chronos wins Expert too easily. **Settled at stages 1b and 2:** Hard is 0.30, and the Chrono Tower does 0.4 of its harm on this level. **Mr. Scott, Dec 23: yes to the three doors, the name Gamma Ray, the crystal spider and the gold statues.**
+
+## 36. W7-L4 Shifting Sands: endings and Latin roots (decided December 24, 2026, Claude; brief `docs/BRIEF-W7-L4.md`)
+
+- **Locks (4):** -tion and -sion; -ture; -able and -ible; roots (port, struct, ject, rupt, spect, dict, tract, form).
+- **Pool:** 64 real words, 16 for each lock (two for each root), and 12 made-up words (share 0.15, the World 7 number; the Dec 6 draft had 0.32). 39 of the 64 are middle school words, a little over the half section 33 asks for (inspection, construction, predictable, contradict and others).
+- **Out, as section 33 says:** graph, photograph and "ph says f" (W8-L2); transport and transform (trans- waits for W8-L1).
+- **Prefixes with the roots.** con-, in-, ex-, sub-, per-, inter-, e- and contra- stay as plain syllables a student has read since World 6. On this level they are read by sound only and the cards teach the root. W8-L1 teaches what they mean and reuses the words. Each root that takes a Gilded Crypt prefix has one such word (report, reject, respect, predict, distract).
+- **Every word is split at its word parts,** never where a machine would split it (rea-dab-le, tran-sport, res-pect).
+- **Tiles:** an ending is one tile (-tion, -sion, -ture, -able, -ible) and plays the ending; a root is one tile and plays the root. The rest is split into beats: in | spec | tion, struc | ture, pre | dict | able, con | struct, in | ter | rupt. With -ible the base keeps its letters (poss | ible).
+- **-sion has two sounds,** "shun" (tension) and "zhun" (invasion, version); the tile plays the one its word uses. No pool word has a short i before the ending (vision, decision), so the vowel before -tion and -sion is long whenever it ends its beat (sta-tion, in-va-sion).
+- **-able or -ible:** the card gives the useful half of the rule (a base you know most often takes -able). No tap choice asks for the spelling, since the two sound the same.
+- **Root cards give the meaning in one line,** with a Spanish note: port carry, struct build, ject throw, rupt break, spect look, dict say, tract pull, form shape. Eight cards in all: three for the endings, four for the roots (two roots a card) and one "what a root is" card. Draft text in the brief, section 10.
+- **Roots repeat across the locks** (inspect, inspection; construct, construction, structure; predict, prediction, predictable), so each root is met more than once.
+- **Made-up words:** nine are an older made-up base with a new ending (zumption flimption blaption, zockture vumpture shogture, zumpable zockable plishible); three are a real prefix on a real root that make no word (prestruct misrupt unject). Tap only.
+- **Tap choices keep one part and change the other** (the Gilded Crypt rule). For a real word every choice is a real word.
+- **The mic:** a read with the ending left off (inspect for inspection) opens the Sound check and never counts as a miss by itself (the World 7 rule). The new rules wait for the robot voice test (about Jan 1, 2027), with S-404.
+- **Spanish partners** are close on this level and the cards use them: -ción, -sión, -tura, -able, -ible.
+- **The passage checker** reads the word wraith from W7-L4 (the pronouncing dictionary does not list it; the checker carries its sounds).
+- **Names in the reading text:** Ion Beam "the ion beam", Sand Wraith "the sand wraith" or "the wraith", what the beam does to it "solid", Shadow Twin "the shadow twin" or "the twin", "the fork", "the west road", "the east road", "the sand pit", the level "the vault", Rift Anchor "the camp". No card says laser, prism, phase or crystal.
+- **Left the Dec 6 draft:** nation, section, mention, fiction, option, election, attention, vacation, agreeable, teachable, import, contract, extract, subject and a few more, to make room for the root families and the middle school words. terrible is out (its er does not say er); invisible is in.
+- **No new heart words and no Rift Seal** on this level.
+- **Game calls made with the reading and the balance in mind (Claude):** one door; one shared road that splits in two round a sand pit and stays split to the camp; the Sand Wraith rule (only light hurts it; a tower that cannot hurt it does not aim at it; an Ion Beam hit makes it solid for 3 seconds); the Shadow Twin hidden and plainly visible on Easy; Ion Storm locked until W8-L1 as planned; a few Crystal Spiders stay so that a plan of all light loses too; the waves carry fewer, tougher creatures than the locked plan and almost a quarter of the health flies; the Chrono Tower does 0.4 of its harm here, as on Gilded Crypt; Easy sends half the creatures; draft health on the sketch Easy 0.20, Normal 0.28, Hard 0.38, Expert 0.40 with 10% more creatures. Open for stage 1b: the Ion Beam is 14 under on Rule 3 (limit 15), the Prism Tower does half the damage of the best plans, and simple fixed plans lose Normal. Four questions are with Mr. Scott (brief, section 13).
 
 ## Word clip voices (Dec 21, 2026)
 

@@ -1,0 +1,17 @@
+Ground-hold check, w7-l4, Expert health 0.4, trapPower {"chrono":0.4}
+PASS wall  ion: wins 0/10, Anchor 0
+PASS share ion: top trap fog 8%  {"ion":83,"fog":8,"shocktrap":4,"meteor":3,"spike":2}
+PASS wall  ion_lens: wins 0/10, Anchor 0
+PASS share ion_lens: top trap fog 5%  {"ion":87,"fog":5,"shocktrap":4,"meteor":2,"spike":2}
+PASS wall  laser: wins 0/10, Anchor 0
+PASS share laser: top trap fog 13%  {"laser":76,"fog":13,"shocktrap":4,"meteor":4,"spike":2}
+PASS wall  laser_lens: wins 0/10, Anchor 0
+PASS share laser_lens: top trap fog 7%  {"laser":83,"fog":7,"shocktrap":4,"meteor":4,"spike":2}
+PASS wall  prism: wins 0/10, Anchor 0
+PASS share prism: top trap fog 8%  {"prism":84,"fog":8,"shocktrap":4,"spike":2,"meteor":2}
+PASS wall  prism2_arc2: wins 0/10, Anchor 0
+PASS share prism2_arc2: top trap fog 9%  {"prism":44,"arclance":38,"fog":9,"shocktrap":4,"spike":3,"meteor":2}
+PASS wall  prism2_arc2_lens: wins 0/10, Anchor 0
+PASS share prism2_arc2_lens: top trap fog 7%  {"arclance":45,"prism":40,"fog":7,"shocktrap":4,"spike":2,"meteor":2}
+PASS plan A A_draft: wins 8/8, Anchor 16, top tower prism 49%  {"prism":49,"arclance":22,"ember":6,"mortar":5,"ion":4,"frost":3,"radar":3,"rocket":2,"acid":2,"meteor":1,"tesla":1}
+GROUND-HOLD CHECK PASSES

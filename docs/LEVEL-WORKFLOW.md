@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 23, 2026 (W7-L3 stage 2 done; the Words batch is next).
+Updated December 24, 2026 (W7-L3 closed; W7-L4 stage 1 done, the map is next).
 
 | Level | Where it is |
 |---|---|
@@ -109,6 +109,7 @@ Updated December 23, 2026 (W7-L3 stage 2 done; the Words batch is next).
 | W7-L1 Vault Gate | **Closed Dec 22** (Mr. Scott played Hard and Expert, first-try wins; Test 166, Studio 23d825a). Health 0.20 / 0.30 / 0.36 / 0.384 with 10% more creatures on Expert (S-380, his dials); Chrono Tower at most 2. Golden set saved (tools/studio-tests/golden_s380_w7l1.json); older sets 0 moved. Every clip checked. Next level: W7-L2 |
 | W7-L2 Rune Hall | **Closed Dec 23** (Mr. Scott closed it after playing, "seems good so far"; Test 173, Studio e17936f). Health 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert. Every word passed his listening. Golden set saved (tools/studio-tests/golden_e17936f_w7l2.json); Vault Gate and Overlord Spire sets 0 moved. Open, not holding it: the seven new cards, and 10 words on the mic after Jan 1. Next level: W7-L3 |
 | W7-L3 Gilded Crypt | **Closed Dec 24** (Mr. Scott played it and won Expert on his third try, Anchor 13 of 20; Tests 174 to 176, Studio dfa11ff). Health 0.14 / 0.28 / 0.30 / 0.38 with 10% more creatures on Expert. Every clip passed his listening. S-405 skipped. Golden set saved (tools/studio-tests/golden_dfa11ff_w7l3.json); all 33 older levels unchanged. Open, not holding it: S-404 (the prefix mic rule, about Jan 1), the five prefix cards, and 10 words on the mic after Jan 1. Next level: W7-L4 |
+| W7-L4 Shifting Sands | **Stage 1 done Dec 24** ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md)). Draft health on the sketch 0.20 / 0.28 / 0.38 / 0.40 with 10% more creatures on Expert. Waiting: Mr. Scott's four answers and the painted map (stage 1b) |
 
 ## Proposed order from here
 
