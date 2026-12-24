@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (fourth part): the speech checker answers again
+
+Mr. Scott pasted Microsoft's Azure Speech quotas page and asked whether it helps. Then he showed the game scoring the rune gloof with Azure.
+
+- **The checker works.** One clip of "map" from Claude got a full Azure answer. Claude's first clip got azure-400 because of its file header (ffmpeg's default); the same sound saved with `-c:a pcm_s16le -bitexact` passed. Claude first told him Azure was still down; that was wrong.
+- **Not known:** why every clip was refused on Dec 23. The chart then read 17,600 of 18,000 seconds, so the free limit may still be close.
+- **From the quotas page:** Free limits cannot be raised; Standard has no monthly stop and allows 100 checks at a time; the switch can take several hours; a second resource in the same region adds nothing. Advice given: switch to Standard a day before class use (already his Dec 7 decision).
+- No Studio change, no prompt. Checklist and status corrected.
+
+---
+
 ## Dec 24, 2026 (third part): the Shifting Sands brief, W7-L4 stage 1 (Opus)
 
 Studio dfa11ff, read only (lint and build pass; nothing played in a browser). Brief: [docs/BRIEF-W7-L4.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md). Orders: [docs/W7-L4-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-ORDERS.md). Sketch: [docs/W7-L4-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-map-sketch.png). S-404 was not run.
