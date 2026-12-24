@@ -1216,7 +1216,7 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 
 ## 37. W7-L5 Keeper Throne: the World 7 boss review (decided December 24, 2026, Claude; brief `docs/BRIEF-W7-L5.md`)
 
-- **Waiting for Mr. Scott:** the map idea, the boss rule, the Keeper's health, the name Phase Sniper and the looks (brief, section 13).
+- **Mr. Scott approved (Dec 24):** the map idea, the boss rule (Sand Form), Keeper health 4,400, the name Phase Sniper and both looks.
 - **Locks (4), one for each World 7 level:** -ed (Vault Gate), -ly (Rune Hall), re- (Gilded Crypt), -tion and -sion (Shifting Sands). The older table had -ed, -tion/-sion, re- and roots, which gave Shifting Sands two locks and Rune Hall none.
 - **Each lock carries its whole level.** The -ed lock also holds -s, -es and -ing words; -ly holds -er, -est, -ful, -less, -ness and -ment; re- holds un-, pre-, dis- and mis-; -tion and -sion holds -ture, -able, -ible and the roots. A lock opens on any word of its level, so a student who has the -ly words but not the -ful words still sees the gap in the lock's count.
 - **Pool:** 64 real words, 16 for each lock, and 12 made-up words (share 0.15). Every one is a word from W7-L1 to L4 as built, with its own tiles, tap choices, clip and mic rules. A boss level is cumulative review: no new word, no new card, no new mic rule. The older stand-in pool (55 words, share 0.30) is replaced.
@@ -1224,7 +1224,7 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **Level-keyed mic rules** (the loud vowel, the vowel with r) must also run on these words here; stage 2 checks it.
 - **The Rift Seal, "The Last Throne",** in three lengths (51, 93, 129 words), with battle orders, scout reports and card text in [docs/W7-L5-ORDERS-AND-SEAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L5-ORDERS-AND-SEAL.md). All pass the passage checker at `w7-boss`.
 - **Names in the reading text:** "the keeper", "the vault drake" or "the drake", "the sniper", "turns to sand", "the long stretch", "the throne room", "the camp". The checker cannot read aisle, hall, walk, statue, armor, pillar, column, guardian, ghost, pierce or mission with the patterns taught so far, so no card uses them.
-- **Game calls made with the reading and the balance in mind (Claude):** one door and one road with one long stretch; the boss reviews the Shifting Sands rule (it turns to sand for 3 seconds at two thirds and one third health); the Phase Sniper sees hidden creatures only for itself, so the Radar Tower keeps its job; Keeper health 4,400 and Vault Drake health 300, both under the plan, so that no single tower is a must-have.
+- **Game calls made with the reading and the balance in mind (Claude):** one door and one road with one long stretch; the boss reviews the Shifting Sands rule (it turns to sand for 3 seconds at two thirds and one third health); the Phase Sniper sees hidden creatures only for itself, so the Radar Tower keeps its job; Keeper health 4,400 and Vault Drake health 300, both under the plan, so that no single tower is a must-have. Stage 1b (the painted map): one Vault Drake fewer in Waves 5 to 7, for the same reason; health Easy 0.20, Normal 0.32, Hard 0.36, Expert 0.38.
 
 ## Word clip voices (Dec 21, 2026)
 

@@ -1,0 +1,12 @@
+A easy:0.22 {"diff":"easy","h":0.22,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":10.9,"leaksPerRun":{},"dmg":{"ion":38,"arclance":28,"gammaray":10,"plasma":7,
+A hard:0.36 {"diff":"hard","h":0.36,"acc":0.8,"wins":"8/8","anchorAvg":19.9,"wavesAvg":7.4,"leaksPerRun":{"glyphwisp":0.1},"dmg":{"arclance":30,"ion":26,"gammaray
+A normal:0.32 {"diff":"normal","h":0.32,"acc":0.6,"wins":"8/8","anchorAvg":19.3,"wavesAvg":9.6,"leaksPerRun":{"glyphwisp":0.8},"dmg":{"arclance":28,"ion":26,"gammar
+B easy:0.22 {"diff":"easy","h":0.22,"acc":0.4,"wins":"8/8","anchorAvg":13.6,"wavesAvg":10.9,"leaksPerRun":{"vaultdrake":1.3,"sandwraith":0.9},"dmg":{"tesla":32,"m
+B hard:0.36 {"diff":"hard","h":0.36,"acc":0.8,"wins":"0/8","anchorAvg":0,"wavesAvg":5.8,"leaksPerRun":{"vaultdrake":4.1,"glyphwisp":2,"shadowtwin":1.6,"sandwraith
+B normal:0.32 {"diff":"normal","h":0.32,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":7.1,"leaksPerRun":{"glyphwisp":4.1,"shadowtwin":3.3,"sandwraith":1.8,"vaultd
+C easy:0.22 {"diff":"easy","h":0.22,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":10.9,"leaksPerRun":{},"dmg":{"ion":39,"arclance":27,"gammaray":19,"missile":9
+C hard:0.36 {"diff":"hard","h":0.36,"acc":0.8,"wins":"8/8","anchorAvg":20,"wavesAvg":7.4,"leaksPerRun":{},"dmg":{"ion":28,"gammaray":27,"arclance":25,"missile":10
+C normal:0.32 {"diff":"normal","h":0.32,"acc":0.6,"wins":"8/8","anchorAvg":20,"wavesAvg":9.6,"leaksPerRun":{},"dmg":{"ion":29,"gammaray":28,"arclance":26,"missile":
+E easy:0.22 {"diff":"easy","h":0.22,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":10.9,"leaksPerRun":{},"dmg":{"prism":31,"arclance":30,"gammaray":18,"phasesni
+E hard:0.36 {"diff":"hard","h":0.36,"acc":0.8,"wins":"8/8","anchorAvg":20,"wavesAvg":7.4,"leaksPerRun":{},"dmg":{"arclance":33,"prism":29,"gammaray":18,"phasesnip
+E normal:0.32 {"diff":"normal","h":0.32,"acc":0.6,"wins":"8/8","anchorAvg":20,"wavesAvg":9.6,"leaksPerRun":{},"dmg":{"arclance":30,"prism":29,"gammaray":19,"phasesn

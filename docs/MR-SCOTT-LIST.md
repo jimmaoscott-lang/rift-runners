@@ -1,14 +1,15 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 24, 2026 (Studio ae3b413).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 24, 2026 (Studio 28b7d43).
 
 **Where the game is:** 35 of 41 levels are built. Shifting Sands (World 7 Level 4) is closed. 6 levels are left: one in World 7, five in World 8.
 
 ## Now: World 7 Level 5, Keeper Throne (the boss)
 
-- [ ] K1. Answer Claude's five questions in the [Keeper Throne brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md) (section 13; they are also in the chat).
-- [ ] K2. Paint the map: [art list, W7-L5-A](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md). Paste the banking rules, then the art request. Sync, then tell Claude.
-- [ ] K3. Any spare time: the three sprites, W7-L5-B to D (Phase Sniper, Vault Drake, the Vault Keeper).
+- [x] K1. (Done Dec 24: yes to all five) Claude's questions about Keeper Throne.
+- [x] K2. (Done Dec 24; traced, no redo needed) The map.
+- [ ] K3. Any spare AI Studio time: the three sprites, [art list W7-L5-B to D](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md) (Phase Sniper, Vault Drake, the Vault Keeper). Paste the banking rules, then each art request. They wait for the World batch.
+- [ ] **Next: start a new chat for the Keeper Throne prewrite (stage 2).** Claude brings you the build batches.
 
 ## Done: World 7 Level 4, Shifting Sands
 

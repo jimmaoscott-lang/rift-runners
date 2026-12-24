@@ -19,7 +19,8 @@ Keeper Throne is the fifth and last level of World 7, The Sunken Vault. It is th
 | Draft health (on the sketch) | Easy 0.20 with 0.6 of the creatures, Normal 0.36 with one Vault Drake fewer in Waves 3 to 7, Hard 0.34, Expert 0.38 with 10% more creatures |
 | Boss health | 4,400 (the plan said 8,200; no plan wins against that) |
 | Level-only settings | The Chrono Tower's harm is 0.4 of normal, as on Gilded Crypt and Shifting Sands. Vault Drake health 300 (the plan said 420) |
-| Open for stage 1b | Rule 3 for the Ion Beam passes by a hair (14.8 under, limit 15). Simple plans lose on Normal and Hard (section 8) |
+| Draft health and waves | **Replaced by section 1b (the painted map):** Easy 0.20, Normal 0.32, Hard 0.36, Expert 0.38 with 10% more creatures, and one Vault Drake fewer in Waves 5 to 7 |
+| Open for stage 1b | Settled Dec 24, section 1b: Rule 3 passes for every tower after the drake cut; the Intel cards plan wins on every difficulty |
 
 ## 1. The map (sketch)
 
@@ -34,6 +35,41 @@ Picture: [docs/W7-L5-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - The Anchor sits at 0.88 of the height, as on the last three maps, so the Anchor badge fix carries over. Stage 2 checks it again at 1366 x 650 and 1093 x 500.
 - **The game can already draw this.** One rift and one road is the oldest map shape in the game.
 - Tries: sixteen hand sketches (`m1.json`, `m2.json`). The first eight (A to H) scored 0.63 to 0.83: roads too spread out. Of the tighter set, M scored 0.92 and is the pick. K scored 0.94 and N 0.99 but neither has a long straight; I, J, L, O and P scored 0.83 to 0.91.
+
+## 1b. Stage 1b: the traced map (Dec 24, Claude, Opus)
+
+Mr. Scott painted the map and synced it (Studio 28b7d43, art only: one picture, 1400 x 782, 144 KB). Lint and build were not rerun: no code changed.
+
+- **The painting follows the sketch; no redo.** Coverage score **1.02** (sketch 0.92; band 0.9 to 1.1). Road 2,011 px by the Lab. The long stretch is 0.31 of the road. Strong ground is around (0.62, 0.59), under the east end of the long stretch, and around (0.39, 0.33), inside the first bend: the same two places as on the sketch.
+- **1,672 tower spots, all on open floor** (picture: [docs/W7-L5-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L5-map-traced.jpg)). No tower on the north wall, the throne steps with their two torches, the sunken floor, the camp lamp or the two crates. Trace tools: `tools/placement/w7l5/`.
+- **Measured centre lines (painting px):** door x 700 (the purple carpet down the steps), y 190, x 364, y 360 (the long stretch), x 1037, y 533, x 783, y 687, the camp lamp at x 950. Worst turn 89 degrees in 20 px (limit 180). The Warden moved to (0.615, 0.953); the sketch spot was on a crate.
+- **Every draft plan is legal on the painting as drawn** (0 towers moved for A, C and E; one moved for B).
+
+### Health on the real map
+
+| | Health | Robot wins (4 seeds) | Band |
+|---|---|---|---|
+| Easy | **0.20** (as drafted) | 95.0% | 85 to 95 |
+| Normal | **0.32** (draft 0.36) | 64.8% | 60 to 70 |
+| Hard | **0.36** (draft 0.34), with the drake cut | 45.8% | 40 to 50 |
+| Expert | **0.38** (as drafted), 10% more creatures | plans A, C, E win 40, 40 and 33 of 40 | set by smart plans |
+
+- Neighbors: Easy 0.21 gives 93.2% and 0.22 gives 92.5%. Normal 0.34 gives 60.5% and 0.36 gives 57.0%. Hard 0.34 gives 49.0%.
+- Easy sits at the top of its band on purpose: the careless plan wins 8 of 8 at 0.20, 7 at 0.21 and 6 at 0.22, and a boss should be winnable on Easy by a student who buys what is offered.
+- Expert on 40 fresh rolls with a 95% reader (A, C, E): at 0.38, 40, 40, 33; at 0.40, 37, 40, 13; at 0.42, 35, 40, 1. 0.38 stays.
+
+### The two open points
+
+- **Open 1, the Ion Beam on Hard: fixed.** On the painted map with the draft waves, Rule 3 failed by a little: control 42.2%, without the Ion Beam 26.0%, 16.2 under (limit 15). A lighter drake did not settle it (260 health: 18.8 under; 230: 13.0 under, on noisy seeds). **The fix: one Vault Drake fewer in Waves 5, 6 and 7** (3, 3, 4 become 2, 2, 3) on the Hard and Expert list. Then at Hard 0.36: control 45.8%, without the Ion Beam 33.0%, **12.8 under**. Every other tower on two seeds: Gamma Ray 6.8 under, Radar 6.2, Arc Lance 2.8, Tesla 1.2, Prism 0.8, Plasma 0.2, and Missile, Orbital, Laser, Chrono and Phase Sniper at or above control. Rule 3 passes for every tower.
+- **The Normal list** was one drake fewer than Hard in Waves 3 to 7. After the cut it differs from Hard only in Waves 3 and 4 (1 drake each; Hard has 2).
+- **Open 2, simple plans.** Test Plans at Normal 0.32: Intel cards 8 of 8, One of each 6 of 8, the rest 0; random plans 5 of 40. Hard 0.36: Intel cards 6 of 8, the rest 0. Easy (run at 0.22): six plans win 7 or 8 of 8, Ground heavy 5, Air heavy 4; random plans 20 of 40. A student who follows the Intel cards wins on every difficulty. A plan with no light still loses on Normal and Hard, as on Shifting Sands. Left to Mr. Scott's play (stage 8).
+
+### The other checks
+
+- **Ground-hold check (Expert 0.38): passes.** All 28 walls lose 10 of 10. `search.mts` tried 1,000 versions of each of eight compact walls and none wins a battle. Top road trap share 17% (Poison Fog; limit 35). Plan A wins 8 of 8 with the Anchor at 20; its top tower, the Arc Lance, deals 28% (limit 60).
+- **Smart plans** (`smart/*_traced.json`): A, C and E each win 8 of 8 on Easy, Normal and Hard with the Anchor at 19.3 or more. Careless plan B: Easy 8 of 8 (Anchor 14), Normal 0 of 8, Hard 0 of 8.
+- **Final waves:** `tools/power-plan/step9w7l5/waves_traced.json`. Raw output: `results/traced/`.
+- **Not done:** the Test Plans alarms list (it needs the built level; stage 6). Nothing was played in a browser.
 
 ## 2. How the waves come in
 
@@ -164,7 +200,7 @@ All in `tools/power-plan/step9w7l5/smart/`. Each wins 8 of 8 on Easy, Normal and
 
 ## 13. Questions for Mr. Scott
 
-My pick comes first in each.
+**Mr. Scott answered Dec 24: yes to all five.** The map, Sand Form, Keeper health 4,400, the name Phase Sniper and both looks are approved. He painted the map the same day.
 
 1. **The map.** One door behind the throne. One road that turns down the throne steps, crosses the whole room in one long straight stretch, and bends twice to the camp. Good for the boss map?
 2. **The boss rule.** My pick: when the Keeper is hurt to two thirds and to one third of its health, it turns to sand for 3 seconds. Only light and the sniper hurt it then, and an Ion Beam hit makes it solid, the rule from Shifting Sands. The other way: no sand, and the Keeper calls two Vault Drakes each time. Which one?

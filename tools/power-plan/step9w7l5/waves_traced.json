@@ -1,0 +1,738 @@
+{
+ "waves": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 6,
+     "gap": 0.4
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "delay": 2.2
+    },
+    {
+     "type": "vaultdrake",
+     "count": 1,
+     "gap": 0.9,
+     "delay": 10.4
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "sandwraith",
+     "count": 2,
+     "gap": 0.9
+    },
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6,
+     "delay": 2.2
+    },
+    {
+     "type": "glyphwisp",
+     "count": 2,
+     "gap": 0.5,
+     "delay": 4.4
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 1.9,
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0
+    },
+    {
+     "type": "shadowtwin",
+     "count": 2,
+     "gap": 1.0,
+     "delay": 2.2
+    },
+    {
+     "type": "vaultdrake",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 4.4
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 2,
+     "gap": 1.9,
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "sandwraith",
+     "count": 2,
+     "gap": 0.9
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "gundrone",
+     "count": 5,
+     "gap": 0.7,
+     "delay": 4.4
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "vaultdrake",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "vaultdrake",
+     "count": 2,
+     "gap": 0.9
+    },
+    {
+     "type": "shadowtwin",
+     "count": 2,
+     "gap": 1.0,
+     "delay": 2.2
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 2,
+     "gap": 1.9,
+     "delay": 4.4
+    },
+    {
+     "type": "tombswarm",
+     "count": 8,
+     "gap": 0.4,
+     "delay": 6.6
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0,
+     "delay": 8.8
+    },
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6,
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "sandwraith",
+     "count": 3,
+     "gap": 0.9
+    },
+    {
+     "type": "shadowtwin",
+     "count": 3,
+     "gap": 1.0,
+     "delay": 2.2
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 4.4
+    },
+    {
+     "type": "vaultdrake",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 6.6
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "delay": 8.8
+    },
+    {
+     "type": "gundrone",
+     "count": 5,
+     "gap": 0.7,
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "gildedbeetle",
+     "count": 3,
+     "gap": 1.9
+    },
+    {
+     "type": "sandwraith",
+     "count": 3,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0,
+     "delay": 4.4
+    },
+    {
+     "type": "shadowtwin",
+     "count": 3,
+     "gap": 1.0,
+     "delay": 6.6
+    },
+    {
+     "type": "vaultkeeper",
+     "count": 1,
+     "gap": 1,
+     "delay": 8.8,
+     "finalOnly": true
+    },
+    {
+     "type": "vaultdrake",
+     "count": 3,
+     "gap": 0.9,
+     "delay": 10.8
+    },
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6,
+     "delay": 13.2
+    }
+   ]
+  }
+ ],
+ "start": 880,
+ "wavesEasy": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 4,
+     "gap": 0.4
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 2.2
+    },
+    {
+     "type": "vaultdrake",
+     "count": 1,
+     "gap": 0.9,
+     "delay": 10.4
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "sandwraith",
+     "count": 1,
+     "gap": 0.9
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 0.6,
+     "delay": 2.2
+    },
+    {
+     "type": "glyphwisp",
+     "count": 1,
+     "gap": 0.5,
+     "delay": 4.4
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 1.9,
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0
+    },
+    {
+     "type": "shadowtwin",
+     "count": 1,
+     "gap": 1.0,
+     "delay": 2.2
+    },
+    {
+     "type": "vaultdrake",
+     "count": 1,
+     "gap": 0.9,
+     "delay": 4.4
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 1.9,
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "sandwraith",
+     "count": 1,
+     "gap": 0.9
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "gundrone",
+     "count": 3,
+     "gap": 0.7,
+     "delay": 4.4
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "vaultdrake",
+     "count": 1,
+     "gap": 0.9,
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "vaultdrake",
+     "count": 2,
+     "gap": 0.9
+    },
+    {
+     "type": "shadowtwin",
+     "count": 1,
+     "gap": 1.0,
+     "delay": 2.2
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 1.9,
+     "delay": 4.4
+    },
+    {
+     "type": "tombswarm",
+     "count": 5,
+     "gap": 0.4,
+     "delay": 6.6
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0,
+     "delay": 8.8
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 0.6,
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "sandwraith",
+     "count": 2,
+     "gap": 0.9
+    },
+    {
+     "type": "shadowtwin",
+     "count": 2,
+     "gap": 1.0,
+     "delay": 2.2
+    },
+    {
+     "type": "crystalspider",
+     "count": 1,
+     "gap": 0.9,
+     "delay": 4.4
+    },
+    {
+     "type": "vaultdrake",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 6.6
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 8.8
+    },
+    {
+     "type": "gundrone",
+     "count": 3,
+     "gap": 0.7,
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "gildedbeetle",
+     "count": 2,
+     "gap": 1.9
+    },
+    {
+     "type": "sandwraith",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0,
+     "delay": 4.4
+    },
+    {
+     "type": "shadowtwin",
+     "count": 2,
+     "gap": 1.0,
+     "delay": 6.6
+    },
+    {
+     "type": "vaultkeeper",
+     "count": 1,
+     "gap": 1,
+     "delay": 8.8,
+     "finalOnly": true
+    },
+    {
+     "type": "vaultdrake",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 10.8
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 0.6,
+     "delay": 13.2
+    }
+   ]
+  }
+ ],
+ "wavesNormal": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 6,
+     "gap": 0.4
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "delay": 2.2
+    },
+    {
+     "type": "vaultdrake",
+     "count": 1,
+     "gap": 0.9,
+     "delay": 10.4
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "sandwraith",
+     "count": 2,
+     "gap": 0.9
+    },
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6,
+     "delay": 2.2
+    },
+    {
+     "type": "glyphwisp",
+     "count": 2,
+     "gap": 0.5,
+     "delay": 4.4
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 1,
+     "gap": 1.9,
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0
+    },
+    {
+     "type": "shadowtwin",
+     "count": 2,
+     "gap": 1.0,
+     "delay": 2.2
+    },
+    {
+     "type": "vaultdrake",
+     "count": 1,
+     "gap": 0.9,
+     "delay": 4.4
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 2,
+     "gap": 1.9,
+     "delay": 6.6
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "sandwraith",
+     "count": 2,
+     "gap": 0.9
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "gundrone",
+     "count": 5,
+     "gap": 0.7,
+     "delay": 4.4
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "vaultdrake",
+     "count": 1,
+     "gap": 0.9,
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "vaultdrake",
+     "count": 2,
+     "gap": 0.9
+    },
+    {
+     "type": "shadowtwin",
+     "count": 2,
+     "gap": 1.0,
+     "delay": 2.2
+    },
+    {
+     "type": "gildedbeetle",
+     "count": 2,
+     "gap": 1.9,
+     "delay": 4.4
+    },
+    {
+     "type": "tombswarm",
+     "count": 8,
+     "gap": 0.4,
+     "delay": 6.6
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0,
+     "delay": 8.8
+    },
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6,
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "sandwraith",
+     "count": 3,
+     "gap": 0.9
+    },
+    {
+     "type": "shadowtwin",
+     "count": 3,
+     "gap": 1.0,
+     "delay": 2.2
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 4.4
+    },
+    {
+     "type": "vaultdrake",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 6.6
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "delay": 8.8
+    },
+    {
+     "type": "gundrone",
+     "count": 5,
+     "gap": 0.7,
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "gildedbeetle",
+     "count": 3,
+     "gap": 1.9
+    },
+    {
+     "type": "sandwraith",
+     "count": 3,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0,
+     "delay": 4.4
+    },
+    {
+     "type": "shadowtwin",
+     "count": 3,
+     "gap": 1.0,
+     "delay": 6.6
+    },
+    {
+     "type": "vaultkeeper",
+     "count": 1,
+     "gap": 1,
+     "delay": 8.8,
+     "finalOnly": true
+    },
+    {
+     "type": "vaultdrake",
+     "count": 3,
+     "gap": 0.9,
+     "delay": 10.8
+    },
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6,
+     "delay": 13.2
+    }
+   ]
+  }
+ ],
+ "balance": {
+  "easy": 0.2,
+  "normal": 0.32,
+  "hard": 0.36,
+  "expert": 0.38
+ },
+ "countScale": {
+  "expert": 1.1
+ },
+ "trapPower": {
+  "chrono": 0.4
+ }
+}

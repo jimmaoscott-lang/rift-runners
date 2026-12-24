@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 24, 2026. Newest Studio commit: ae3b413 (Dec 24: everything through S-433). Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 24, 2026. Newest Studio commit: 28b7d43 (Dec 24: everything through S-433, plus the Keeper Throne map picture). Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
@@ -8,7 +8,7 @@ Updated December 24, 2026. Newest Studio commit: ae3b413 (Dec 24: everything thr
 - Built: 35 of 41 levels. Worlds 1 to 6 are complete, plus World 7 Levels 1 to 4. Shifting Sands (Level 4) is closed. Left: one in World 7, five in World 8.
 
 ## Latest news
-- Dec 24: the [Keeper Throne boss brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md) is written (World 7 Level 5, stage 1). Five questions wait for Mr. Scott. Draft health 0.20 / 0.36 / 0.34 / 0.38; the Vault Keeper has 4,400 health; the words review all of World 7 in four locks.
+- Dec 24: the [Keeper Throne boss brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md) is written and Mr. Scott said yes to all five questions. He painted the map; it is traced (section 1b, no redo). Health on the real map: Easy 0.20, Normal 0.32, Hard 0.36, Expert 0.38. One Vault Drake fewer in Waves 5 to 7 so that the Ion Beam is no must-have. The Vault Keeper has 4,400 health.
 - Dec 24, [Test 191](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Shifting Sands is closed. Mr. Scott chose to leave the mic as it is.
 - Dec 24, [Test 190](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): S-424, S-425 and S-431 to S-433 are in the Studio and pass. The trial of the one-check look-alike mic check is a no-go: it refused 25 of 245 right readings (today 9) and caught 21 of the 80 wrong readings that still pass (40 were needed). The mic stays as it is. Both sound pages are rebuilt.
 - Dec 24, [Test 189](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Mr. Scott's mic testing of S-430 led to S-431 to S-433 (the vowel with r, the missed tile, a Battle Order that waits for the word).
@@ -18,6 +18,6 @@ Updated December 24, 2026. Newest Studio commit: ae3b413 (Dec 24: everything thr
 - Dec 24: S-404, S-407 to S-410 and S-412 to S-414 (Settings screen, scout reports, battle orders, Rift Seal questions, prefix mic rule) are in and pass.
 
 ## Do next
-- **Mr. Scott:** answer the five questions in the [Keeper Throne brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md) (section 13), then paint the map ([art list, W7-L5-A](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)) and sync.
-- **Claude (Opus):** after the map is synced, stage 1b: trace it and repeat the health runs.
+- **Claude (Opus):** stage 2 for Keeper Throne: the prewrite (Sand Form, the sniper's own sight, the sand flier, tower ground, word data) and the three build batches.
+- **Mr. Scott:** any spare AI Studio time: the three Keeper Throne sprites ([art list, W7-L5-B to D](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)). No prompt is waiting.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

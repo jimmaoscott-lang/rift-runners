@@ -1,0 +1,6 @@
+smart/A_traced.json expert 0.38 wins of 40: 35 Anchor left 17.0 leaks {'vaultdrake': 0.3, 'vaultkeeper': 0.1, 'glyphwisp': 0.0} dmg {'arclance': 28, 'gammaray': 26, 'ion': 24, 'phasesniper': 6, 'plasma': 3}
+smart/A_traced.json expert 0.4 wins of 40: 32 Anchor left 14.9 leaks {'vaultdrake': 0.5, 'vaultkeeper': 0.2, 'glyphwisp': 0.0} dmg {'arclance': 28, 'gammaray': 26, 'ion': 23, 'phasesniper': 6, 'plasma': 3}
+smart/C_traced.json expert 0.38 wins of 40: 40 Anchor left 19.5 leaks {'vaultdrake': 0.2, 'glyphwisp': 0.0} dmg {'gammaray': 29, 'ion': 28, 'arclance': 22, 'missile': 9, 'radar': 4}
+smart/C_traced.json expert 0.4 wins of 40: 40 Anchor left 19.0 leaks {'vaultdrake': 0.3, 'glyphwisp': 0.0, 'runegolem': 0.0} dmg {'gammaray': 28, 'ion': 28, 'arclance': 22, 'missile': 9, 'chrono': 4}
+smart/E_traced.json expert 0.38 wins of 40: 28 Anchor left 12.0 leaks {'vaultdrake': 1.5, 'vaultkeeper': 0.3} dmg {'prism': 30, 'arclance': 29, 'gammaray': 20, 'phasesniper': 14, 'radar': 3}
+smart/E_traced.json expert 0.4 wins of 40: 11 Anchor left 4.2 leaks {'vaultdrake': 2.1, 'vaultkeeper': 0.7, 'sandwraith': 0.0} dmg {'prism': 30, 'arclance': 29, 'gammaray': 20, 'phasesniper': 14, 'radar': 3}

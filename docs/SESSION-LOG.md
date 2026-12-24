@@ -21,7 +21,15 @@ Studio ae3b413, read only (lint and build pass). No test report: nothing in the 
 - Not tested: nothing was built or played in a browser; audio, a real mic, a Chromebook.
 - **Asked Mr. Scott:** the map, the boss rule, the Keeper's health, the name Phase Sniper, the looks.
 
-**Start here next (Opus):** after his answers and the synced map, W7-L5 stage 1b ([LEVEL-WORKFLOW.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md)).
+**After his answer (same session): yes to all five, and the map was painted (Studio 28b7d43, one picture).** Stage 1b done, [brief section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md).
+
+- **Trace:** `tools/placement/w7l5/`. Coverage 1.02, road 2,011 px, 1,672 tower spots, no redo. Picture: [W7-L5-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L5-map-traced.jpg).
+- **Rule 3 failed on the painted map with the draft waves** (Ion Beam 16.2 under). Fix: one Vault Drake fewer in Waves 5 to 7. Now 12.8 under at Hard 0.36; every other tower 6.8 under or better.
+- **Health:** Easy 0.20 (95.0%), Normal 0.32 (64.8%), Hard 0.36 (45.8%), Expert 0.38 (A, C, E win 40, 40, 33 of 40).
+- **Ground-hold check passes** (28 walls, 8 wide searches of 1,000). Test Plans: the Intel cards plan wins on every difficulty; plans with no light lose on Normal and Hard (left to his play).
+- Decision added to AI-STUDIO.md. Not run: the alarms list (stage 6). Nothing played in a browser.
+
+**Start here next (Opus):** W7-L5 stage 2, the prewrite and the three build batches ([LEVEL-WORKFLOW.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md)).
 
 ## Dec 24, 2026 (twenty-first part, Opus): S-424, S-425 and S-431 to S-433 pass; the look-alike mic trial is a no-go
 

@@ -148,8 +148,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] S-424 and S-425 run, synced and tested; listening and learning card pages rebuilt (Dec 24, [Test 190](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
   - [x] W7-L4 Shifting Sands closed (stage 9, Dec 24, [Test 191](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
   - [x] Claude (Opus): the W7-L5 boss brief (stage 1), Dec 24: [docs/BRIEF-W7-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md)
-  - [ ] Mr. Scott: answer the five questions in the W7-L5 brief (section 13), then paint the map (art list W7-L5-A) and sync
-  - [ ] Claude (Opus): W7-L5 stage 1b on the painted map. Open points: Rule 3 for the Ion Beam (14.8 under on the sketch), simple plans on Normal and Hard, the alarms list, `search.mts`
+  - [x] Mr. Scott: answered the five W7-L5 questions (yes to all, Dec 24) and painted the map (Studio 28b7d43)
+  - [x] Claude (Opus): W7-L5 stage 1b on the painted map (Dec 24, brief section 1b): coverage 1.02; health 0.20 / 0.32 / 0.36 / 0.38; one Vault Drake fewer in Waves 5 to 7; Rule 3 and the ground-hold check pass
+  - [ ] Claude (Opus): W7-L5 stage 2, the prewrite and the three build batches. The alarms list waits for the built level (stage 6)
+  - [ ] Mr. Scott: the three W7-L5 sprites (art list W7-L5-B to D), any time before the World batch
   - [ ] The first W7-L5 prompt adds this line to the Studio BUILD.md decisions: the Shifting Sands mic stays as it is; the vowel slips it cannot hear are left to tap mode (Mr. Scott, Dec 24)
   - [x] Accepted (Mr. Scott, Dec 24), mic only: 62 of 510 wrong robot readings of Shifting Sands words still pass (the checker shows no slip); tap mode is the firm check
   - [x] Mr. Scott: pick the replacement for dr, tr, sl, sm, sn, sk/sc, fl, zhun, frac, ni and flimption on the [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html) (made Dec 24 from the game's own voice, `tools/blend-pick/`). thr and the short o stay: he marked their cards OK (done Dec 24)

@@ -365,9 +365,11 @@ Make a game sprite of a Shadow Twin creature for a teen fantasy tower defense ga
 
 Added December 24, 2026 (Claude, Opus), with the W7-L5 brief ([docs/BRIEF-W7-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md), sections 1, 3, 4 and 11). Reading lesson: a review of every World 7 word part. The map: the throne room at the heart of the vault. One door (one rift) in the north wall behind the throne. One road that comes down the throne steps, crosses the room in one long straight stretch and bends twice to the Rift Anchor. No tower can stand on the throne steps or on the sunken floor. New tower: Phase Sniper. New creature: Vault Drake. Boss: The Vault Keeper.
 
-**Order for W7-L5 (map first):** the map (W7-L5-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W7-L5-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files. **Wait for Mr. Scott's answers to the brief's questions before painting:** the Keeper's look and the map idea are two of them.
+**Order for W7-L5 (map first):** the map (W7-L5-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W7-L5-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files. Mr. Scott approved the map idea and the looks on Dec 24.
 
-### [ ] W7-L5-A. Map: Keeper Throne
+### [x] W7-L5-A. Map: Keeper Throne
+
+**Done Dec 24** (synced, Studio 28b7d43; traced, no redo needed). The three sprites below are the last art this level needs.
 
 - **Where used:** the battlefield of W7-L5. Claude traces the road and the tower ground on it (stage 1b), so the road must follow the layout below and the sketch [docs/W7-L5-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L5-map-sketch.png) (grey = stone floor, dark grey = the north wall, gold = the throne steps, dark teal = the sunken floor).
 - **Layout (fractions of width and height, 0,0 is the top left):**
