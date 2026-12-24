@@ -120,8 +120,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] IT proposal (docs/IT-PROPOSAL.md, Dec 6): before it goes to IT, a teacher-locked Stage 1 setting (speak buttons hidden, no speech worker check), a changeable teacher lock code, Mr. Scott's call on the Chrome backup engine, and a live browser check of the addresses
 - [ ] Dashboards (plan in docs/IT-PROPOSAL.md, Dec 6): on-device teacher report first, then Google Sheet reports and an admin totals sheet once the district approves
   - [ ] Gate before the first tracked student (Dec 22): the Rift Scan is grown to 16 groups, a fourth story, unpracticed words and a fourth piece after W1-L4 (docs/RIFT-SCAN.md, "Decided Dec 22"), built, synced and listened to
-    - [ ] World 5 and 6 scan groups and the unpracticed words for groups 1 to 12 (Claude, Opus; any quiet session)
-    - [ ] World 7 group at the W7 boss brief; World 8 group and the fourth story at the W8-L2 brief
+    - [ ] World 5, 6 and 7 scan groups and the unpracticed words for groups 1 to 12 (Claude, Opus; any quiet session). The World 7 group was not written with the W7 boss brief (Dec 24)
+    - [ ] World 8 group and the fourth story at the W8-L2 brief
     - [ ] Prewrite and prompts for the grown scan (logic, clips, the fourth piece)
   - [ ] The first tracked students start only when the game is complete (Mr. Scott, Dec 22). A student may try a level with no student code: no scan, no records
 - [x] W5-L3 brief (stage 1, Opus, Dec 16): docs/BRIEF-W5-L3.md, orders and scout reports (docs/W5-L3-ORDERS.md), art list Level 3, DESIGN.md 24
@@ -147,7 +147,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude: Build C for W7-L4 written and tested on scratch copies (Dec 24): S-424 (picked sounds) and S-425 (the loud vowel on the mic)
   - [x] S-424 and S-425 run, synced and tested; listening and learning card pages rebuilt (Dec 24, [Test 190](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
   - [x] W7-L4 Shifting Sands closed (stage 9, Dec 24, [Test 191](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
-  - [ ] Claude (Opus): the W7-L5 boss brief (stage 1). Its first prompt adds this line to the Studio BUILD.md decisions: the Shifting Sands mic stays as it is; the vowel slips it cannot hear are left to tap mode (Mr. Scott, Dec 24)
+  - [x] Claude (Opus): the W7-L5 boss brief (stage 1), Dec 24: [docs/BRIEF-W7-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md)
+  - [ ] Mr. Scott: answer the five questions in the W7-L5 brief (section 13), then paint the map (art list W7-L5-A) and sync
+  - [ ] Claude (Opus): W7-L5 stage 1b on the painted map. Open points: Rule 3 for the Ion Beam (14.8 under on the sketch), simple plans on Normal and Hard, the alarms list, `search.mts`
+  - [ ] The first W7-L5 prompt adds this line to the Studio BUILD.md decisions: the Shifting Sands mic stays as it is; the vowel slips it cannot hear are left to tap mode (Mr. Scott, Dec 24)
   - [x] Accepted (Mr. Scott, Dec 24), mic only: 62 of 510 wrong robot readings of Shifting Sands words still pass (the checker shows no slip); tap mode is the firm check
   - [x] Mr. Scott: pick the replacement for dr, tr, sl, sm, sn, sk/sc, fl, zhun, frac, ni and flimption on the [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html) (made Dec 24 from the game's own voice, `tools/blend-pick/`). thr and the short o stay: he marked their cards OK (done Dec 24)
   - [x] Claude: package his picks as ready-made audio (S-424, same way as S-180) in Build C (done Dec 24, studio-code/S-424)

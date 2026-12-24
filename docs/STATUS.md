@@ -8,6 +8,7 @@ Updated December 24, 2026. Newest Studio commit: ae3b413 (Dec 24: everything thr
 - Built: 35 of 41 levels. Worlds 1 to 6 are complete, plus World 7 Levels 1 to 4. Shifting Sands (Level 4) is closed. Left: one in World 7, five in World 8.
 
 ## Latest news
+- Dec 24: the [Keeper Throne boss brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md) is written (World 7 Level 5, stage 1). Five questions wait for Mr. Scott. Draft health 0.20 / 0.36 / 0.34 / 0.38; the Vault Keeper has 4,400 health; the words review all of World 7 in four locks.
 - Dec 24, [Test 191](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Shifting Sands is closed. Mr. Scott chose to leave the mic as it is.
 - Dec 24, [Test 190](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): S-424, S-425 and S-431 to S-433 are in the Studio and pass. The trial of the one-check look-alike mic check is a no-go: it refused 25 of 245 right readings (today 9) and caught 21 of the 80 wrong readings that still pass (40 were needed). The mic stays as it is. Both sound pages are rebuilt.
 - Dec 24, [Test 189](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Mr. Scott's mic testing of S-430 led to S-431 to S-433 (the vowel with r, the missed tile, a Battle Order that waits for the word).
@@ -17,6 +18,6 @@ Updated December 24, 2026. Newest Studio commit: ae3b413 (Dec 24: everything thr
 - Dec 24: S-404, S-407 to S-410 and S-412 to S-414 (Settings screen, scout reports, battle orders, Rift Seal questions, prefix mic rule) are in and pass.
 
 ## Do next
-- **Claude (Opus):** the brief for World 7 Level 5, Keeper Throne, the World 7 boss (stage 1, [level workflow](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md)).
-- **Mr. Scott:** nothing is holding up the build. Small by-ear items are on [your list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md). No prompt is waiting.
+- **Mr. Scott:** answer the five questions in the [Keeper Throne brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md) (section 13), then paint the map ([art list, W7-L5-A](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)) and sync.
+- **Claude (Opus):** after the map is synced, stage 1b: trace it and repeat the health runs.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

@@ -1,0 +1,12 @@
+arclance [41, 32] avg 36.5 vs control -8.5
+gammaray [47, 26] avg 36.5 vs control -8.5
+prism [48, 27] avg 37.5 vs control -7.5
+tesla [49, 27] avg 38.0 vs control -7.0
+missile [46, 33] avg 39.5 vs control -5.5
+chrono [49, 32] avg 40.5 vs control -4.5
+plasma [49, 34] avg 41.5 vs control -3.5
+radar [50, 36] avg 43.0 vs control -2.0
+laser [44, 46] avg 45.0 vs control 0.0
+none [48, 42] avg 45.0 vs control 0.0
+orbital [48, 42] avg 45.0 vs control 0.0
+phasesniper [48, 42] avg 45.0 vs control 0.0

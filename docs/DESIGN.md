@@ -202,7 +202,7 @@ A structured literacy sequence built for older readers. Each world adds to every
 | W7-L2 Rune Hall | -er/-est, -ly, -ful/-less, -ness/-ment | y to i | 0.15 (section 34; the Dec 6 draft had 0.28) |
 | W7-L3 Gilded Crypt | un-, re-, pre-, dis-/mis- | | 0.30 |
 | W7-L4 Shifting Sands | -tion/-sion, -ture, -able/-ible, Latin roots (port, struct, ject, rupt, spect, dict, tract, form); graph and ph moved to W8-L2 (section 33); pool and tiles in section 36 | | 0.15 |
-| W7 boss Keeper Throne | -ed, -tion/-sion, re-, roots | | 0.30 |
+| W7 boss Keeper Throne | review: -ed, -ly, re-, -tion/-sion (one lock for each World 7 level) | | 0.15 |
 | W8-L1 | Latin prefixes inter-, trans-, sub-, con-/com-, ex-, in-/im- (section 33); phrase reading | all patterns | 0.15 |
 | W8-L2 | Greek parts bio, geo, tele, photo, micro, auto, graph, -ology, -meter; ph; ch says k (section 33); phrase reading | all patterns | 0.15 |
 | W8-L3 and L4 | phrase reading, punctuation, dialogue and expression, short passages read again; they reuse the W8-L1 and L2 word parts | all patterns | 0.15 |
@@ -1213,6 +1213,18 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 **The vowel with r, and three fixes to the missed tile (Claude, December 24, S-431 to S-433, [Test 189](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).** Mr. Scott's voice was accepted on "expert" for export. The mic now checks the vowel with r in ten words: a first guess from another family (er for or) with a very low score is a miss, a middling score is one Sound check. A word with one tile before its ending always lights that tile. A miss the mic placed before a heard ending is a reading slip and does not count toward the mic check. A Battle Order or scout report waits for the word in the Forge. Limit: where the checker scores a wrong vowel high ("perfarm", "predaction"), the mic cannot catch it; tap mode stays the firm check.
 
 **The loud vowel on the mic (Claude, December 24, S-425, [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).** In a long word the loud (stressed) vowel carries the word: construction and "constriction" differ only there. The mic's older rules treat a short first guess (ih, uh, eh) after the first beat as a weak vowel and let it pass. For the 55 Shifting Sands words whose loud vowel is a plain vowel, the mic now knows where that vowel is. When the checker's first guess there is another vowel, not a near one, at 95 or more: a score under 50 is a miss, and 50 to 84 is one Sound check. The Spanish voice fit keeps its near vowels. Right readings in the robot voice runs do not change. Most vowel slips still cannot be seen in the checker's answer, so tap mode stays the firm check.
+
+## 37. W7-L5 Keeper Throne: the World 7 boss review (decided December 24, 2026, Claude; brief `docs/BRIEF-W7-L5.md`)
+
+- **Waiting for Mr. Scott:** the map idea, the boss rule, the Keeper's health, the name Phase Sniper and the looks (brief, section 13).
+- **Locks (4), one for each World 7 level:** -ed (Vault Gate), -ly (Rune Hall), re- (Gilded Crypt), -tion and -sion (Shifting Sands). The older table had -ed, -tion/-sion, re- and roots, which gave Shifting Sands two locks and Rune Hall none.
+- **Each lock carries its whole level.** The -ed lock also holds -s, -es and -ing words; -ly holds -er, -est, -ful, -less, -ness and -ment; re- holds un-, pre-, dis- and mis-; -tion and -sion holds -ture, -able, -ible and the roots. A lock opens on any word of its level, so a student who has the -ly words but not the -ful words still sees the gap in the lock's count.
+- **Pool:** 64 real words, 16 for each lock, and 12 made-up words (share 0.15). Every one is a word from W7-L1 to L4 as built, with its own tiles, tap choices, clip and mic rules. A boss level is cumulative review: no new word, no new card, no new mic rule. The older stand-in pool (55 words, share 0.30) is replaced.
+- **A missed word opens the card of the level it came from.**
+- **Level-keyed mic rules** (the loud vowel, the vowel with r) must also run on these words here; stage 2 checks it.
+- **The Rift Seal, "The Last Throne",** in three lengths (51, 93, 129 words), with battle orders, scout reports and card text in [docs/W7-L5-ORDERS-AND-SEAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L5-ORDERS-AND-SEAL.md). All pass the passage checker at `w7-boss`.
+- **Names in the reading text:** "the keeper", "the vault drake" or "the drake", "the sniper", "turns to sand", "the long stretch", "the throne room", "the camp". The checker cannot read aisle, hall, walk, statue, armor, pillar, column, guardian, ghost, pierce or mission with the patterns taught so far, so no card uses them.
+- **Game calls made with the reading and the balance in mind (Claude):** one door and one road with one long stretch; the boss reviews the Shifting Sands rule (it turns to sand for 3 seconds at two thirds and one third health); the Phase Sniper sees hidden creatures only for itself, so the Radar Tower keeps its job; Keeper health 4,400 and Vault Drake health 300, both under the plan, so that no single tower is a must-have.
 
 ## Word clip voices (Dec 21, 2026)
 

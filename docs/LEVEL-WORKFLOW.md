@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 24, 2026 (W7-L4 closed; W7-L5, the World 7 boss, is next at stage 1).
+Updated December 24, 2026 (W7-L4 closed; the W7-L5 brief is written and waits for Mr. Scott's answers and the map).
 
 | Level | Where it is |
 |---|---|
@@ -110,6 +110,7 @@ Updated December 24, 2026 (W7-L4 closed; W7-L5, the World 7 boss, is next at sta
 | W7-L2 Rune Hall | **Closed Dec 23** (Mr. Scott closed it after playing, "seems good so far"; Test 173, Studio e17936f). Health 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert. Every word passed his listening. Golden set saved (tools/studio-tests/golden_e17936f_w7l2.json); Vault Gate and Overlord Spire sets 0 moved. Open, not holding it: the seven new cards, and 10 words on the mic after Jan 1. Next level: W7-L3 |
 | W7-L3 Gilded Crypt | **Closed Dec 24** (Mr. Scott played it and won Expert on his third try, Anchor 13 of 20; Tests 174 to 176, Studio dfa11ff). Health 0.14 / 0.28 / 0.30 / 0.38 with 10% more creatures on Expert. Every clip passed his listening. S-405 skipped. Golden set saved (tools/studio-tests/golden_dfa11ff_w7l3.json); all 33 older levels unchanged. Open, not holding it: S-404 (the prefix mic rule, about Jan 1), the five prefix cards, and 10 words on the mic after Jan 1. Next level: W7-L4 |
 | W7-L4 Shifting Sands | **Closed Dec 24** (Mr. Scott closed it; Tests 185 to 191, Studio ae3b413). Health 0.20 / 0.28 / 0.38 / 0.40 with 10% more creatures on Expert. The mic stays as it is (his decision). [Brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md) |
+| W7-L5 Keeper Throne (boss) | **Stage 1 done Dec 24** ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md)). Waiting for Mr. Scott: five answers, then the painted map (stage 1b). Draft health 0.20 / 0.36 / 0.34 / 0.38 with 10% more creatures on Expert; Vault Keeper 4,400 |
 
 ## Proposed order from here
 

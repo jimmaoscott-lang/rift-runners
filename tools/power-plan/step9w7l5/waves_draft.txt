@@ -1,0 +1,8 @@
+total 72287 keeper 0.16 fliers 0.25 drakes 0.12 wraiths 0.08 twins 0.16 beetles 0.12 spiders 0.05 golems 0.06 guardians 0.08 wisps 0.0 swarm 0.02
+1 [('tombswarm', 6, 0), ('vaultguardian', 2, 2.2), ('vaultdrake', 1, 10.4)]
+2 [('sandwraith', 2, 0), ('jettrooper', 4, 2.2), ('glyphwisp', 2, 4.4), ('gildedbeetle', 1, 6.6)]
+3 [('runegolem', 1, 0), ('shadowtwin', 2, 2.2), ('vaultdrake', 2, 4.4), ('gildedbeetle', 2, 6.6)]
+4 [('sandwraith', 2, 0), ('crystalspider', 2, 2.2), ('gundrone', 5, 4.4), ('vaultguardian', 2, 6.6), ('vaultdrake', 2, 8.8)]
+5 [('vaultdrake', 3, 0), ('shadowtwin', 2, 2.2), ('gildedbeetle', 2, 4.4), ('tombswarm', 8, 6.6), ('runegolem', 1, 8.8), ('jettrooper', 4, 11.0)]
+6 [('sandwraith', 3, 0), ('shadowtwin', 3, 2.2), ('crystalspider', 2, 4.4), ('vaultdrake', 3, 6.6), ('vaultguardian', 2, 8.8), ('gundrone', 5, 11.0)]
+7 [('gildedbeetle', 3, 0), ('sandwraith', 3, 2.2), ('runegolem', 1, 4.4), ('shadowtwin', 3, 6.6), ('vaultkeeper', 1, 8.8), ('vaultdrake', 4, 10.8), ('jettrooper', 4, 13.2)]

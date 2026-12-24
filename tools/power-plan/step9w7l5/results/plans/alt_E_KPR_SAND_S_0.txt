@@ -1,0 +1,1 @@
+[KPR_SAND_S=0] smart/E_draft.json expert 0.38 wins of 40: 38 Anchor left 14.9 leaks {'vaultdrake': 1.7, 'sandwraith': 0.0, 'vaultkeeper': 0.0} dmg {'arclance': 30, 'prism': 26, 'gammaray': 20, 'phasesniper': 13, 'orbital': 5}

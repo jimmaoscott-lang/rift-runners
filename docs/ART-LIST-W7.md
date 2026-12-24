@@ -360,3 +360,78 @@ Make a game sprite of a Shadow Twin creature for a teen fantasy tower defense ga
 - Sand Wraith: drawn a little see-through while shots pass it. A shot that passes it shows a small puff of sand and no hit number. After an Ion Beam hit it is drawn solid, with a clear dark outline, for as long as it stays solid, then it fades back. The change is a slow fade, never a blink.
 - Shadow Twin: hidden like the Glyph Wisp (and plainly visible on Easy). Two wisps appear where it is beaten.
 - The sand pit and the sunken floor: the messages "No tower can stand on the sand pit" and "No tower can stand on the sunken floor" when a student taps them.
+
+## Level 5: Keeper Throne (boss)
+
+Added December 24, 2026 (Claude, Opus), with the W7-L5 brief ([docs/BRIEF-W7-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md), sections 1, 3, 4 and 11). Reading lesson: a review of every World 7 word part. The map: the throne room at the heart of the vault. One door (one rift) in the north wall behind the throne. One road that comes down the throne steps, crosses the room in one long straight stretch and bends twice to the Rift Anchor. No tower can stand on the throne steps or on the sunken floor. New tower: Phase Sniper. New creature: Vault Drake. Boss: The Vault Keeper.
+
+**Order for W7-L5 (map first):** the map (W7-L5-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W7-L5-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files. **Wait for Mr. Scott's answers to the brief's questions before painting:** the Keeper's look and the map idea are two of them.
+
+### [ ] W7-L5-A. Map: Keeper Throne
+
+- **Where used:** the battlefield of W7-L5. Claude traces the road and the tower ground on it (stage 1b), so the road must follow the layout below and the sketch [docs/W7-L5-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L5-map-sketch.png) (grey = stone floor, dark grey = the north wall, gold = the throne steps, dark teal = the sunken floor).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The north wall** along the top edge, from the top down to 0.08 high. In it, from 0.43 to 0.57 wide, **the door**, with a rift at (0.50, 0.07). It is the only door.
+  - **The throne steps:** a raised platform of wide gold-trimmed steps in front of the door, from 0.40 to 0.60 wide and from 0.08 to 0.18 high. An empty stone throne stands at the top, to one side of the road, at about (0.44, 0.11). The road runs down the middle of the steps.
+  - **The road:** from the door south to (0.50, 0.24), west to (0.26, 0.24), south to (0.26, 0.46), east in one long straight line to (0.74, 0.46), south to (0.74, 0.68), west to (0.56, 0.68), south to (0.56, 0.88), east to the Anchor at (0.68, 0.88).
+  - **The sunken floor** fills the bottom-left corner, from the left edge to 0.34 wide and from 0.80 high to the bottom edge.
+  - **Stone floor** everywhere else: open, dry, for towers.
+  - **The Rift Anchor** at (0.68, 0.88): the explorers' camp beacon, as on Shifting Sands.
+- **Must show:** a grander hall than the other World 7 maps: big worn slabs with thin gold lines set in the joints, the throne steps, the empty throne, iron torch stands by the door, the water in the corner. Keep the stone floor open for towers (no painted pads, no pillars, statues or rubble in the middle of a floor, and none close to the road).
+- **Keep clear of:** road, rift or Anchor in the bottom-left corner (34% wide by 20% high; the Rift Locks bar sits there). That corner is the sunken floor in this layout.
+- **Spec:** `src/assets/images/map_w7_l5_keeper_throne_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** one door with a purple glow in the middle of the top wall; steps and an empty throne in front of it; one road with seven corners; the long stretch runs straight across the middle of the room; no sky; no text and no readable letters. Nothing grim: no bones, no skulls. The throne is empty: the Keeper is a sprite, never painted on the map.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Keeper Throne in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Shifting Sands map (the file in src/assets/images/ whose name starts with map_w7_l4_shifting_sands), and the same place: an ancient vault deep under the ground. This is its throne room, the grandest hall of the vault. Positions are fractions of the picture's width and height, from the top left. Along the top edge, from the top down to 0.08 of the height, a thick wall of huge stone blocks seen from above. In that wall, from 0.43 to 0.57 of the width, the door: an open doorway with a heavy bronze frame, and a purple swirling rift glowing inside it at (0.50, 0.07). It is the only door. In front of the door, from 0.40 to 0.60 of the width and from 0.08 to 0.18 of the height, a raised platform of wide stone steps with gold trim. At the top of the steps, to the left of the road at about (0.44, 0.11), an empty stone throne with gold trim. Nobody sits on it. The floor is big worn stone slabs with thin lines of old gold set in the joints. The road is a path of paler, smoother stone, the same width as the Shifting Sands roads. The road runs from the door south down the middle of the steps to (0.50, 0.24), west to (0.26, 0.24), south to (0.26, 0.46), then east in one long straight line all the way to (0.74, 0.46), south to (0.74, 0.68), west to (0.56, 0.68), south to (0.56, 0.88), and east to (0.68, 0.88), where it ends at the explorers' camp beacon: a short bronze post with a glass lamp that glows amber, on a round stone base, with two supply crates beside it. The bottom-left corner, from the left edge to 0.34 of the width and from 0.80 of the height to the bottom edge, is a sunken floor: the slabs have dropped away and dark teal water with broken slabs shows below. No road goes into that corner. Everywhere else is open, dry stone floor. Iron torch stands with small warm flames by the door and at the foot of the steps. Keep the floor open: no painted pads, no pillars, no statues, no rubble in the middle of a floor and none close to the road. No creature and no figure anywhere. No text, no readable letters, no numbers. Nothing grim: no bones, no skulls, no coffins.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with an ancient flooded stone vault instead of a beach. A detailed hand-inked illustration with real texture everywhere: big worn stone slabs with cracks and chipped edges, moss in the joints, old gold inlay, old chains, iron torch stands with small warm flames, and dark teal water in the sunken part with broken slabs just under the surface. Natural, slightly muted colors: greys, old bronze, old gold, moss green, teal. Every edge of the water and of the stone floor is irregular (broken slabs, rubble), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no glossy toy look. No sky. No buildings except the ones named. The road shape must still follow the positions given exactly.
+Save as src/assets/images/map_w7_l5_keeper_throne_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W7-L5-B. Phase Sniper (tower sprite)
+
+- **Where used:** the new tower (code id `phasesniper`, cost 220). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws its shot.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, one very long, thin bronze barrel on a swivel mount, pointing up and to the right, with a small round glass sight on top of it and a faint pale blue shimmer at the tip. Bronze, dark iron and pale blue.
+- **Different from:** the Arc Lance (a lance with a blue-white spark along it), the Ion Beam (three glass rings in a row), the Rail Turret (two rails side by side): this one is a single long thin barrel with a sight.
+- **Spec:** `src/assets/images/sprite_phase_sniper_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a tower with one long thin barrel; closed dark outline; pure white background. No symbols, no letters, no person.
+- **Art request:**
+
+```
+Make a game sprite of a Phase Sniper defender for a teen fantasy tower defense game, in the same style as the Ion Beam sprite (the file in src/assets/images/ whose name starts with sprite_ion_beam). A wooden barrel base with iron bands and one small purple gem. On top, one very long, thin bronze barrel on a swivel mount, pointing up and to the right, with a small round glass sight fixed on top of it and a faint pale blue shimmer at the tip of the barrel. Bronze, dark iron and pale blue. A machine only: no person, no hands. No rings, no dish, no spark, no symbols, no letters. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_phase_sniper_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W7-L5-C. Vault Drake (creature sprite)
+
+- **Where used:** the new fast flier (code id `vaultdrake`, health 300). Called "the vault drake" or "the drake" on the cards. Shots pass through it until an Ion Beam makes it solid for a moment.
+- **Must show:** a small, lean drake (a little dragon) with wide wings, made of pale blowing sand like the Sand Wraith: the wing edges and the tail break up into loose grains. Two small purple rift lights for eyes. Flying, facing right, seen from the side and a little above.
+- **Different from:** the Sand Wraith (hooded, no wings, on the ground), the Lava Drake and other older fliers (solid bodies, fire or metal): this one is sand colored and grainy, with wings.
+- **Spec:** `src/assets/images/sprite_vault_drake_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square. The body is pale, so the outline must stay dark and closed.
+- **Check it:** at 64 pixels you see a sand colored winged shape that does not vanish against white; no skull, no bones; fierce, not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Vault Drake creature for a teen fantasy tower defense game, in the same style as the Sand Wraith sprite (the file in src/assets/images/ whose name starts with sprite_sand_wraith). A small, lean drake, a little dragon, with wide wings spread in flight, made of pale blowing sand. The edges of its wings and the end of its tail break up into loose grains of sand. A narrow head with two small purple glowing eyes. No skull, no bones, no fire. Flying, seen from the side and a little above, facing right. Fierce, not cute: no smile, no cartoon eyes. Hand-inked dark outline that stays dark and closed all the way round even though the body is pale, rich painterly color, warm sand tones. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_vault_drake_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W7-L5-D. The Vault Keeper (boss sprite)
+
+- **Where used:** the World 7 boss (code id `vaultkeeper`, health 4,400, drawn 1.6 times a normal creature). Called "the keeper" on the cards. Twice in the fight it turns to sand for 3 seconds; the code draws that by fading the sprite.
+- **Must show:** a giant statue of old gold and stone that has stood up from the throne and walks: broad shoulders, a tall plain helm with no face (a smooth gold mask with two purple rift lights for eyes), a long robe of carved stone, and a heavy ring of keys in one hand. Thin purple rift light in the cracks of the stone. Walking, facing right, seen from the side and a little above.
+- **Different from:** the Vault Guardian (a smaller stone guard with a shield) and the Rune Golem (rough rock with glowing runes): this one is tall, robed, gold and carries keys.
+- **Spec:** `src/assets/images/sprite_vault_keeper_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 90% of the square.
+- **Check it:** at 100 pixels you see a tall gold and stone figure with a ring of keys; plainly a boss; no skull, no bones, no blood; grand and stern, not cute and not gory.
+- **Art request:**
+
+```
+Make a game sprite of the Vault Keeper, the boss creature of a teen fantasy tower defense game, in the same style as the Vault Guardian sprite (the file in src/assets/images/ whose name starts with sprite_vault_guardian) but far grander. A giant statue of old gold and grey stone that has come alive and walks: broad shoulders, a tall plain helm, a smooth gold mask with no face and two small purple glowing eyes, a long robe carved from stone with gold trim, and a heavy bronze ring of large keys held in one hand. Thin purple light glows in the cracks of the stone. No weapon. No skull, no bones, no blood. Walking, seen from the side and a little above, facing right. Grand and stern, not cute: no smile, no cartoon eyes. Hand-inked dark outline, rich painterly color: old gold, grey stone, purple glow. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_vault_keeper_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- Phase Sniper: one thin pale blue line from the barrel to its target for a moment at each shot. No screen flash.
+- Vault Drake: drawn a little see-through while shots pass it, and solid for as long as an Ion Beam hit keeps it solid (the Sand Wraith drawing rule).
+- The Vault Keeper: when it turns to sand it fades to a pale, grainy, see-through look over about half a second, stays so for 3 seconds or until an Ion Beam hits it, and fades back. A slow fade, never a blink or a flash.
+- The throne steps and the sunken floor: the messages "No tower can stand on the throne steps" and "No tower can stand on the sunken floor" when a student taps them.
+- **Boss win video:** after the level is built, Mr. Scott makes clips, Claude makes the finished video, and AI Studio only adds the file. No flashes.

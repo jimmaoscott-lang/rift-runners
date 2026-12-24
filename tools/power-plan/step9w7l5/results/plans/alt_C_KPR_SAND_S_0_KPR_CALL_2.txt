@@ -1,0 +1,1 @@
+[KPR_SAND_S=0 KPR_CALL=2] smart/C_draft.json expert 0.38 wins of 40: 39 Anchor left 13.5 leaks {'vaultdrake': 2.2, 'glyphwisp': 0.0} dmg {'ion': 30, 'gammaray': 28, 'arclance': 23, 'missile': 8, 'chrono': 3}

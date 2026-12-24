@@ -4,6 +4,25 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (twenty-second part, Opus): the W7-L5 Keeper Throne boss brief (stage 1)
+
+Studio ae3b413, read only (lint and build pass). No test report: nothing in the Studio changed.
+
+- **Written:** [docs/BRIEF-W7-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md), [docs/W7-L5-ORDERS-AND-SEAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L5-ORDERS-AND-SEAL.md) (48 orders, 6 scout reports, card text, the Rift Seal "The Last Throne"), the sketch, [art list Level 5](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md), DESIGN.md section 37, the boss pool in `docs/word-plan.json`, `tools/battle-orders/w7l5_orders.py`, Lab tools in `tools/power-plan/step9w7l5/`.
+- **Map:** sketch M of sixteen. One door behind the throne, one road, one long stretch. Coverage 0.92.
+- **Boss:** the Vault Keeper, 4,400 health (plan 8,200: no plan wins). Sand Form: sand for 3 seconds at two thirds and one third health. The other way (calls two drakes) was tested and works.
+- **Health (sketch):** Easy 0.20 (robot 91.5%), Normal 0.36 with its own list (61%), Hard 0.34 (45%), Expert 0.38 with 10% more (plans A, C, E win 38, 40, 34 of 40).
+- **Rule 3:** passes by a hair. Without the Ion Beam 14.8 under (limit 15). It took a second creature mix, Vault Drake health 300 (plan 420) and 3 seconds of sand (6 failed).
+- **Phase Sniper:** helps, never needed (plan A without it wins 39 of 40).
+- **Reading:** four locks, one for each World 7 level (-ed, -ly, re-, -tion and -sion). 64 real and 12 made-up words, all from W7-L1 to L4 as built. No new cards or mic rules. All text passes the checkers.
+- **Mr. Scott's Shifting Sands Expert win** (a screenshot): saved as a note in `tools/power-plan/step9w7l4/smart/MR-SCOTT-WIN.md`. The Stone Golem did the most damage; the Ion Beam almost none.
+- **Open for stage 1b:** the Ion Beam's Rule 3 margin; simple plans lose on Normal and Hard (Intel cards plan wins); alarms list and `search.mts` not run.
+- **Not done:** the Rift Scan's World 7 group (moved in the checklist to sit with the World 5 and 6 groups).
+- Not tested: nothing was built or played in a browser; audio, a real mic, a Chromebook.
+- **Asked Mr. Scott:** the map, the boss rule, the Keeper's health, the name Phase Sniper, the looks.
+
+**Start here next (Opus):** after his answers and the synced map, W7-L5 stage 1b ([LEVEL-WORKFLOW.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md)).
+
 ## Dec 24, 2026 (twenty-first part, Opus): S-424, S-425 and S-431 to S-433 pass; the look-alike mic trial is a no-go
 
 Studio ae3b413, read only. [Test 190](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

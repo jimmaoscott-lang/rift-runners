@@ -1,0 +1,124 @@
+{
+ "name": "Keeper Throne sketch M: one door behind the throne, one road, the long aisle across the hall",
+ "pathUv": [
+  [
+   0.5,
+   0.09
+  ],
+  [
+   0.5,
+   0.24
+  ],
+  [
+   0.26,
+   0.24
+  ],
+  [
+   0.26,
+   0.46
+  ],
+  [
+   0.74,
+   0.46
+  ],
+  [
+   0.74,
+   0.68
+  ],
+  [
+   0.56,
+   0.68
+  ],
+  [
+   0.56,
+   0.88
+  ],
+  [
+   0.68,
+   0.88
+  ]
+ ],
+ "noBuildPolys": [
+  {
+   "label": "The north wall",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0.08
+    ],
+    [
+     0,
+     0.08
+    ]
+   ]
+  },
+  {
+   "label": "No tower can stand on the sunken floor",
+   "points": [
+    [
+     0,
+     0.8
+    ],
+    [
+     0.34,
+     0.8
+    ],
+    [
+     0.34,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "label": "No tower can stand on the throne steps",
+   "points": [
+    [
+     0.4,
+     0.08
+    ],
+    [
+     0.6,
+     0.08
+    ],
+    [
+     0.6,
+     0.18
+    ],
+    [
+     0.4,
+     0.18
+    ]
+   ]
+  }
+ ],
+ "wardenUv": [
+  0.7000000000000001,
+  0.95
+ ],
+ "riftUv": [
+  0.5,
+  0.09
+ ],
+ "extraRiftsUv": [],
+ "extraPathsUv": [],
+ "campUv": [
+  0.68,
+  0.88
+ ],
+ "waterPolys": [],
+ "bridgePolys": [],
+ "noBuildZones": [],
+ "riverUv": []
+}
