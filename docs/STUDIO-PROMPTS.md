@@ -4,6 +4,134 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## The mic batch from Mr. Scott's testing of S-430 (Dec 24, Test 189)
+
+Three prompts, in this order: **S-431, S-432, S-433**. Run them after S-424 and S-425 (both are in the Studio, 80d5231). One sync, after S-433. The code was tested on Studio 80d5231, each prompt on top of the one before.
+
+---
+
+## S-431: Shifting Sands mic rule, the vowel with r (Dec 24, Test 189)
+
+Status: ready
+Prewritten code: yes, [studio-code/S-431](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-431)
+Goes with: the mic batch from Mr. Scott's testing, first of three. S-425 must be built (it is, Studio 80d5231). No sync.
+
+Why: Mr. Scott's own voice was accepted on "expert" for export. S-425 checks the loud vowel but skips the ten words whose vowel has an r. The checker scores that sound very low when it is wrong, so the mic can catch it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-431: Shifting Sands mic rule, the vowel with r. Do only this task. S-425 must already be built: if src/lib/speech.ts has no function named loudVowelSlip, stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-431 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/partWords.ts (1 block), src/lib/speech.ts (3 blocks): use the .edits.txt file with the same name.
+Do not copy S-431.patch or s431.test.mts.
+
+What a student sees after this, in Shifting Sands only, on the mic:
+- "expert" for export: the word is refused and the root card opens, as for any slip in a root.
+- "affirdable" for affordable: the word is refused, the line reads "You got the ending. Check this part, then read the word again." and the ford tile lights up.
+- When the mic is less sure, the word passes and the Forge asks one Sound check, as it already does for a doubtful sound.
+- A word read right is as before.
+
+Leave alone: every other file, the Forge screen, the Sound check screen, tap mode, every older level, the voice fits, the Spanish supports and save data. Add no clips. Change no number in the copied code.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- In Shifting Sands the mic also checks the vowel with r in ten words (export, report, perform, inform, portable, affordable, remarkable, departure, furniture, version). When the checker's clear first guess there is a sound of another family (er for or), a very low score is a miss and a middling score is one Sound check. (Claude, Dec 24, S-431)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-431: Shifting Sands mic rule, the vowel with r (studio-code/S-431)."
+```
+
+Done when (Mr. Scott checks, with a headset):
+1. Lint and build pass, and AI Studio reports all 4 edits found.
+2. Nothing to check by ear yet. Do not sync. Run S-432.
+
+Claude tests after: Studio equals studio-code/S-431; `s431.test.mts` 7 of 7; `mic_same.mts` 0 different on older words.
+
+---
+
+## S-432: the missed tile, three fixes (Dec 24, Test 189)
+
+Status: ready
+Prewritten code: yes, [studio-code/S-432](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-432)
+Goes with: the mic batch, second of three. S-431 must be built. No sync.
+
+Why: Mr. Scott's testing of S-430: "auction" and "frocture" lit no tile; a lit tile stayed on into the next try's Sound check; and the mic check opened after three misread words that the mic had heard correctly.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-432: the missed tile, three fixes. Do only this task. S-431 must already be built: if src/lib/speech.ts has no function named rVowelSlip, stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-432 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/speech.ts (2 blocks), src/components/RuneForgePanel.tsx (2 blocks): use the .edits.txt file with the same name.
+Do not copy S-432.patch or s432.test.mts.
+
+What a student sees after this, in Shifting Sands only, on the mic:
+- A word with one tile before its ending (ac | tion, frac | ture): when the ending was heard and the first part was missed, that tile always lights up and plays, with the line "You got the ending. Check this part, then read the word again."
+- The lit tile goes dark as soon as the student presses SAY IT again.
+- A miss of that kind no longer counts toward the three misses that open the Quick Sound Check or show the "Mic trouble" button. Every other miss counts as before.
+
+Leave alone: every other file. Pass and miss must not change for any word. Do not change the look of the lit tile, the Quick Sound Check screen, the Sound check, tap mode, the rule cards, the voice fits, the Spanish supports or save data. Add no clips.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- In Shifting Sands a word with one tile before its ending always lights that tile when the ending was heard and the first part was missed. The lit tile goes dark when the mic opens again. (Mr. Scott and Claude, Dec 24, S-432)
+- A miss the mic placed before a heard ending is a reading slip. It does not count toward the three misses that open the Quick Sound Check. (Mr. Scott and Claude, Dec 24, S-432)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-432: the missed tile, three fixes (studio-code/S-432)."
+```
+
+Done when (Mr. Scott checks, with a headset):
+1. Lint and build pass, and AI Studio reports all 4 edits found.
+2. Nothing to check by ear yet. Do not sync. Run S-433.
+
+Claude tests after: Studio equals studio-code/S-432; `s432.test.mts` 4 of 4; `s432_433_e2e.py` and `s430_e2e.py` all pass.
+
+---
+
+## S-433: a Battle Order waits for the word in the Forge (Dec 24, Test 189)
+
+Status: ready
+Prewritten code: yes, [studio-code/S-433](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-433)
+Goes with: the mic batch, third of three. S-432 must be built. Sync after it.
+
+Why: A Battle Order opened over the Forge while Mr. Scott was in the middle of "inspection", and the Forge kept talking under it. A student loses their place and hears help for a word they cannot see.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-433: a Battle Order or scout report waits for the word in the Forge. Do only this task. S-432 must already be built: if src/components/RuneForgePanel.tsx does not hold the text "S-432", stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-433 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/RuneForgePanel.tsx (3 blocks), src/App.tsx (4 blocks): use the .edits.txt file with the same name.
+Do not copy S-433.patch or s433.test.mts.
+
+What a student sees after this, in every level with Battle Orders or scout reports:
+- When a wave ends while the mic is open, a Sound check is up, or the word on screen has been missed and is not forged yet, the Battle Order or scout report does not open yet. The word stays on screen.
+- As soon as that word is forged, the card opens.
+- When no try is under way, the card opens at once, as before.
+- If that word is the last one before the next wave, forging it starts the wave as it always has, and the order comes at the next gap.
+
+Leave alone: every other file. Do not change which card comes, its words, its pay, its timing rules, the Rift Seal, the Forge screen, speech checking or save data. Add no clips.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- A Battle Order or scout report never covers a word in the middle of a try. It waits while the mic is open, a Sound check is up, or the word has been missed and is not forged yet, then opens. (Mr. Scott and Claude, Dec 24, S-433)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-433: a Battle Order waits for the word in the Forge (studio-code/S-433)."
+```
+
+Done when (Mr. Scott checks, with a headset):
+1. Lint and build pass, and AI Studio reports all 7 edits found.
+2. In Shifting Sands, read export as "expert". It is refused, or you get a Sound check. It does not forge straight away.
+3. Read action as "auction". The ac tile lights up and you hear "ac". Press SAY IT again: the tile goes dark.
+4. Misread three -tion words in a row, each with the ending right. The Quick Sound Check does not open.
+5. Near the end of a wave, miss a word once and leave it. When the wave ends, no Battle Order covers it. Read the word right: the Battle Order opens.
+6. Read export, action and perform right: each forges, as before.
+7. Sync. Then tell Claude.
+
+Claude tests after: Studio equals studio-code/S-433; `s433.test.mts` 3 of 3; `s432_433_e2e.py`, `w7l4_play.py`, `w7l4_words_play.py` and `s234_orders.py` all pass.
+
+---
+
 ## W7-L4 Shifting Sands: Build C, sounds and one mic rule (stage 7, Dec 24, Test 188)
 
 Two prompts, in this order: S-424, then S-425. The stage 6 test found nothing to fix in the level itself and no balance change. S-420 to S-423 and S-430 are tested and moved to the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).

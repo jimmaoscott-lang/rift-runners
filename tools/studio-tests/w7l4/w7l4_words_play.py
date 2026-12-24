@@ -82,6 +82,7 @@ async def main():
     if os.environ.get('CLIPS'):
       miss = await pg.evaluate("""async () => { const L = window.__eng.level, m = {}; for (const n of ['words', 'words2']) Object.assign(m, (await (await fetch(`assets/audio/${n}/manifest.json`)).json()).en);
         return L.realWords.concat(L.runes).flatMap(w => [w.w, ...w.options]).concat(['syl:tion', 'syl:zhun', 'syl:ture', 'syl:able', 'syl:ac']).filter(k => !m[k]); }"""); ck("every word, choice and ending has a clip", not miss, miss[:8])
+    await right(pg, 'inspection')  # S-433: a Battle Order waits for a word that has been missed; finish it first
     await pg.evaluate("() => { const e = window.__eng; e.paused = false; e.defenders = []; e.creatures = []; e.spawnQueue = []; e.wave = 2; e.phase = 'between'; }"); await pg.wait_for_timeout(1200)
     c = pg.locator('[data-testid="battle-order-card"]'); n = await c.count(); ck("a Battle Order opens before Wave 3", n == 1, (await c.inner_text())[:120].replace('\n', ' ') if n else ''); await pg.screenshot(path=f"{OUT}/w7l4_order_{Wd}.png")
     ck("console clean", not errs_of(pg), errs_of(pg)[:4]); await pg.context.close()

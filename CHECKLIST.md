@@ -139,6 +139,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude (Opus): W7-L4 stage 6 test (done Dec 24, [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): passes, health unchanged
   - [x] S-430 run, synced and tested (Dec 24, [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Open: his Done when list by ear
   - [ ] Claude, Build C: a changed vowel before the ending often passes on robot voices (constriction, incrudible, expert for export; Test 187, rank 3)
+  - [ ] Mr. Scott: run S-431, S-432, S-433, sync once ([Test 189](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); Claude (Sonnet) tests them
+  - [ ] Rank 2, open in part: the mic accepts a changed vowel in Shifting Sands. S-425 and S-431 catch what the checker scores show. Mr. Scott decides: leave the rest to tap mode, or one Sound check after each spoken root word
+  - [ ] Claude: a wrong tap in the Sound check opens the level card even when the doubt was in an earlier tile (rank 4)
   - [ ] Claude, after Mr. Scott has played S-430: the same pointing for older levels (a consonant slip in a silent e word opens the silent e card)
   - [x] Claude: Build C for W7-L4 written and tested on scratch copies (Dec 24): S-424 (picked sounds) and S-425 (the loud vowel on the mic)
   - [ ] Mr. Scott: run S-424, sync, run S-425, sync; Claude (Sonnet) tests both and rebuilds the listening and learning card pages

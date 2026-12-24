@@ -1,0 +1,58 @@
+EDITS FOR src/App.tsx  (4 edits)
+Written and tested by Claude on Studio 80d5231 with S-431 and S-432. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const [activeOrder, setActiveOrder] = useState<{
+    order: BattleOrder;
+    beforeWave: number;
+  } | null>(null);
+
+----- REPLACE it with this exact text -----
+  const [activeOrder, setActiveOrder] = useState<{
+    order: BattleOrder;
+    beforeWave: number;
+  } | null>(null);
+  // S-433: the Forge has a try under way. A Battle Order or scout report waits for it.
+  const [forgeWordBusy, setForgeWordBusy] = useState(false);
+
+----- END EDIT -----
+
+===== EDIT 2 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+    snap.bonusActive,
+    activeOrder,
+    activeScout,
+    sealOpen,
+
+----- REPLACE it with this exact text -----
+    snap.bonusActive,
+    activeOrder,
+    activeScout,
+    forgeWordBusy,
+    sealOpen,
+
+----- END EDIT -----
+
+===== EDIT 3 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  onRuleHold={handleRuleHold}
+                  onOpenEll={openEllModal}
+----- REPLACE it with this exact text -----
+                  onRuleHold={handleRuleHold}
+                  onWordBusy={setForgeWordBusy}
+                  onOpenEll={openEllModal}
+----- END EDIT -----
+
+===== EDIT 4 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (activeOrder || activeScout) return;
+    const next = nextGapCard(
+----- REPLACE it with this exact text -----
+    if (activeOrder || activeScout) return;
+    if (forgeWordBusy) return; // S-433: wait for the word in the Forge to finish
+    const next = nextGapCard(
+----- END EDIT -----

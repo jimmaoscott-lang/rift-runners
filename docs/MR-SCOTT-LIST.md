@@ -15,6 +15,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] 1g. (Done Dec 24, [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's stage 6 test: passes, no balance change.
 - [ ] 1i. **Run S-424** ([the prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): your picked sounds, ready-made. Check its Done when list. **Sync.**
 - [ ] 1j. **Run S-425**: one mic rule ("constriction" for construction no longer passes). Check its Done when list with a headset. **Sync,** then tell Claude.
+- [ ] 1m. **Run S-431, S-432, S-433** in that order ([the prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): the fixes from your mic testing. Check the Done when list under S-433 with a headset. **Sync once,** then tell Claude.
+- [ ] 1n. Answer Claude's question in [Test 189](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): leave the vowel slips the mic cannot hear to tap mode, or add one Sound check after each spoken root word.
 - [ ] 1k. **Play Shifting Sands** once on Normal and once on Expert, and read 10 of its words on the mic. Tell Claude only what is wrong.
 - [ ] 1l. After Claude rebuilds the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html): listen to the two-letter blend card again.
 

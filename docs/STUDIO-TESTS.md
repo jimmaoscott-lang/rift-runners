@@ -4,6 +4,51 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 189: Mr. Scott's mic testing of S-430, and three fixes (Studio 80d5231, December 24); prompts S-431 to S-433
+
+Mr. Scott tested S-430 on his headset in Shifting Sands and sent screenshots. S-430 does its job when the mic refuses a word. The larger problem is how many wrong words the mic accepts. One problem is ranked 2, and three prompts answer what the mic can answer. Everything below ran on scratch copies. Files: [studio-code/S-431](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-431), [S-432](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-432), [S-433](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-433), [tools/robot-voice-test/w7l4-r-vowel](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/w7l4-r-vowel). Limits: no real mic, no student voice, no Chromebook, no audio by ear. His tries were made before S-425 was in the Studio.
+
+**What Mr. Scott saw**
+
+| He said | For | What the game did | What it means |
+|---|---|---|---|
+| inspocation | inspection | lit spec and played it | S-430 works |
+| accorable | affordable | lit ford and played it | S-430 works |
+| protected | protection | Sound check | right: a clear first part and another ending |
+| taxture | texture | Sound check | the S-406 net caught it; the word had scored 90 |
+| auction, frocture | action, fracture | "Check the first part", nothing lit, no sound | a gap in S-430: fixed by S-432 |
+| inspection, second try | | Sound check with the spec tile still lit | a bug in S-430: fixed by S-432 |
+| auction, a third miss | action | the Quick Sound Check opened | a misread word is treated as mic trouble: eased by S-432 |
+| inspection, second try | | a Battle Order covered the Forge mid-try | in the game since S-146: fixed by S-433 |
+| expert | export | accepted | a vowel with r: fixed by S-431 |
+| preform | perform | accepted | partly fixed by S-431 |
+| district | distract | accepted | S-425 (now in) refuses it in 5 of 5 robot voices |
+| predaction | prediction | accepted | still passes in 3 of 5 robot voices |
+| idventure | adventure | accepted | a weak first vowel; still passes in 3 of 5 |
+| fracture, read right twice | | "network timeout" twice, then tap mode | the checker did not answer; it answered in under half a second three times when Claude tried |
+
+**New robot voice run:** 35 readings in 5 voices, 175 clips, about 10 cents, 175 of 175 answered.
+
+**The three prompts, on scratch copies**
+- **S-431, the vowel with r.** "expert" for export: 5 of 5 voices a miss (it was 5 of 5 a pass). Wrong readings that pass, of 630: 100 before, 78 after. All 275 right robot readings give the same answer as before in four modes. Older words and Mr. Scott's 579 real voice lines: 0 different.
+- **S-432, the missed tile.** "auction" lights ac in 5 of 5 voices, "frocture" lights frac in 4 and is a Sound check in 1. Across the three runs the right tile is named 170 times (it was 124), no tile 17 (it was 63), a wrong tile 3 (it was 2). The lit tile goes off when the mic opens. A miss placed before a heard ending no longer counts toward the mic check. Pass and miss the same on every saved answer.
+- **S-433, the Battle Order waits.** A gap that comes while a word has one miss shows no card; the card opens when the word is forged.
+- Unit tests 7 of 7, 4 of 4 and 3 of 3. Browser: `s432_433_e2e.py` all pass at 1366 x 768, 1093 x 614 and 1093 x 500; `s430_e2e.py` 84 of 84; `w7l4_play.py` 39 of 39; `w7l4_words_play.py` 33 of 33; `s234_orders.py` 9 of 9. Lint and build pass.
+
+**Ranked problems**
+1. (Rank 2) The mic accepts a changed vowel in a Shifting Sands word. Students are paid for a misread word on the level that teaches roots. Sure: Mr. Scott's voice on five words, and the robot voices. S-425 took out 11 passing wrong readings and S-431 takes out 22 more; 78 of 630 still pass. The rest cannot be caught from the mic: the checker gave the vowel a high score with the right sound as its first guess ("perfarm", "predaction", "tansion", "perdict"). Open question for Mr. Scott below.
+2. (Rank 3, fixed by S-432) A one-tile first part lit nothing, and a lit tile stayed on.
+3. (Rank 3, fixed by S-433) A Battle Order or scout report covers a word mid-try.
+4. (Rank 3, eased by S-432) Three misread words open the mic check. Misses the mic cannot place still count.
+5. (Rank 4, open) A wrong tap in the Sound check opens the level's card even when the doubt was in an earlier tile.
+6. (Watch) Two network timeouts in a row on one word.
+
+**Open question for Mr. Scott (game feel and his students):** the mic cannot catch every changed vowel. Two ways to firm it up, both his call: (a) leave it, since tap mode is the firm check; (b) on this level, ask one Sound check after every spoken pass of a root word, which costs every reader one tap a word.
+
+**Mr. Scott checks by hand:** the Done when list of S-433, with a headset.
+
+---
+
 ## Test 188: Shifting Sands stage 6, S-430 in the Studio, and Build C (Studio b196000, December 24); prompts S-424 and S-425
 
 Shifting Sands passes its stage 6 test. S-430 passes. No problem is ranked 1 or 2, and health does not change. Build C is two prompts: Mr. Scott's eleven picked sounds as ready-made audio ([S-424](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)) and one mic rule ([S-425](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Limits: no audio by ear, no real mic, no student voice, no Chromebook.

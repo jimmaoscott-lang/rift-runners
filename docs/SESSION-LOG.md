@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (twentieth part): Mr. Scott's mic testing of S-430, three fixes (S-431 to S-433)
+
+Studio 80d5231, read only. [Test 189](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Mr. Scott's testing:** S-430 works when the mic refuses a word. His voice was accepted on expert, predaction, district, preform and idventure. "auction" and "frocture" lit no tile. A lit tile stayed on. The mic check opened after three misread words. A Battle Order covered a word mid-try.
+- **Rank 2, open in part:** the mic accepts a changed vowel. S-425 and S-431 catch what the checker's scores show; the rest it cannot hear.
+- **Written and tested:** [S-431](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) the vowel with r, S-432 the missed tile, S-433 the Battle Order waits. Prewritten in studio-code/S-431 to S-433.
+- **Robot voice run:** 175 clips, about 10 cents.
+- **Tools:** `tools/studio-tests/w7l4/s431_patch.py` to `s433_patch.py`, `s432_433_e2e.py`; `tools/robot-voice-test/w7l4-r-vowel/`. `w7l4_words_play.py` finishes its missed word before it looks for the order.
+- **Asked Mr. Scott:** leave the uncatchable vowel slips to tap mode, or add a Sound check after spoken root words.
+- Not tested: a real mic, a student voice, a Chromebook, audio by ear. S-424 and S-425 are in the Studio and still need their own test.
+
 ## Dec 24, 2026 (nineteenth part, Opus): Shifting Sands stage 6, S-430 tested, Build C written
 
 Studio b196000, read only. [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

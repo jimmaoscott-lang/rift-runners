@@ -1,0 +1,30 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (2 edits)
+Written and tested by Claude on Studio 80d5231 with S-431. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const pat = getWordPattern(cur, level.vowels[0]);
+    sound.stopSpeaking();
+    sound.duck(2);
+    setListening(true);
+----- REPLACE it with this exact text -----
+    const pat = getWordPattern(cur, level.vowels[0]);
+    sound.stopSpeaking();
+    sound.duck(2);
+    setCheckTileIdx(null); // S-432: the lit tile is for the try before; a Sound check on this try must not keep it
+    setListening(true);
+----- END EDIT -----
+
+===== EDIT 2 of 2 =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (cur.kind !== 'rune' && res.diagnostic?.kind !== 'consonant') {
+      const nextPatMisses
+----- REPLACE it with this exact text -----
+    // S-432: the mic heard the ending and placed the slip before it, so it hears this voice. That miss is a reading slip and
+    // does not count toward the mic check.
+    if (cur.kind !== 'rune' && res.diagnostic?.kind !== 'consonant' && !(isPartPattern(pat) && res.diagnostic?.firstPart)) {
+      const nextPatMisses
+----- END EDIT -----

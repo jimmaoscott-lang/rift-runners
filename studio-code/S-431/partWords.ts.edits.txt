@@ -1,0 +1,22 @@
+EDITS FOR src/data/partWords.ts  (1 edit)
+Written and tested by Claude on Studio 80d5231. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+export function partOf(word?: string): PartWord | null {
+----- REPLACE it with this exact text -----
+
+// S-431 (Claude, Dec 24): the vowel with r that carries a Shifting Sands word or its root (export, report, perform), as
+// [its place among the checker's sounds, how many sounds the word has]. S-425 left these words out. perform has two rows:
+// the er of per- too, so "preform" is caught.
+export const PART_R_VOWEL: Record<string, [number, number][]> = {
+  version: [[1, 5]], departure: [[3, 6]], furniture: [[1, 6]], portable: [[1, 7]], affordable: [[2, 8]], remarkable: [[3, 9]],
+  report: [[3, 5]], export: [[4, 6]], inform: [[3, 5]], perform: [[3, 5], [1, 5]],
+};
+
+export function partOf(word?: string): PartWord | null {
+----- END EDIT -----

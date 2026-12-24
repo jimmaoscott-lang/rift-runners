@@ -1,0 +1,39 @@
+EDITS FOR src/lib/speech.ts  (2 edits)
+Written and tested by Claude on Studio 80d5231 with S-431. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const counts = PART_TILE_SOUNDS[String(word || '').toLowerCase()] || (info.end && info.sounds.length === 2 ? [sounds.length] : null);
+  if (!counts || counts.reduce((a, n) => a + n, 0) !== sounds.length) return undefined;
+  const isVowel
+----- REPLACE it with this exact text -----
+  // S-432: one tile before the ending (ac | tion, frac | ture): the miss can only sit there ("auction", "frocture").
+  if (info.end && info.sounds.length === 2) return 0;
+  const counts = PART_TILE_SOUNDS[String(word || '').toLowerCase()] || null;
+  if (!counts || counts.reduce((a, n) => a + n, 0) !== sounds.length) return undefined;
+  const isVowel
+----- END EDIT -----
+
+===== EDIT 2 of 2 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (tiles.length !== 1) return undefined;
+  if (!info.end && tiles[0] === counts.length - 1) return undefined; // the root itself: its card is the right help
+  return tiles[0];
+----- REPLACE it with this exact text -----
+  // S-432: no sound was plainly missed. A second, softer look: one sound under 60 whose clear first guess (95 or more) is
+  // another sound, a weak vowel and the first consonant left out as above.
+  if (!tiles.length) {
+    at = 0;
+    counts.forEach((n, t) => {
+      const soft = sounds.slice(at, at + n).some((q, i) => !weak(q) && !(at + i === 0 && !isVowel(q.p)) && (q.score || 0) < 60 && Boolean(topSound(q)) && topSound(q) !== q.p && topScore(q) >= 95);
+      if (soft) tiles.push(t);
+      at += n;
+    });
+  }
+  if (tiles.length !== 1) return undefined;
+  if (!info.end && tiles[0] === counts.length - 1) return undefined; // the root itself: its card is the right help
+  return tiles[0];
+----- END EDIT -----

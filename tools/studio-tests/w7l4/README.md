@@ -14,3 +14,4 @@
 | `s425_patch.py STUDIO [EDITS_OUT]` | S-425 (Dec 24, Test 188): the loud vowel on the mic. Base b196000. Unit test: `studio-code/S-425/s425.test.mts` |
 
 Stage 6 on the built level: `BUILT=1 ROOT=<copy of the Studio src> MAP=./map_traced.json` with `plan.mts`, `tp.mts` and `sw.sh` in `tools/power-plan/step9w7l4`, and `groundhold.mts` in `tools/power-plan/trap-retune`. S-424's audio is made by `tools/blend-pick/append.py`.
+| `s431_patch.py`, `s432_patch.py`, `s433_patch.py`, `s432_433_e2e.py` | S-431 to S-433 (Dec 24, Test 189), each on top of the one before; base 80d5231. Unit tests in `studio-code/S-431` to `S-433`. Browser: fake mic and saved replies, five cases at three sizes (`PORT` in the environment for another port) |

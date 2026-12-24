@@ -1,0 +1,53 @@
+diff -ru s431/src/components/RuneForgePanel.tsx s432/src/components/RuneForgePanel.tsx
+--- s431/src/components/RuneForgePanel.tsx	2026-12-24 20:00:45.014246062 +0000
++++ s432/src/components/RuneForgePanel.tsx	2026-12-24 20:00:51.617705966 +0000
+@@ -743,6 +743,7 @@
+     const pat = getWordPattern(cur, level.vowels[0]);
+     sound.stopSpeaking();
+     sound.duck(2);
++    setCheckTileIdx(null); // S-432: the lit tile is for the try before; a Sound check on this try must not keep it
+     setListening(true);
+     setMicReady(false);
+     setMicLevel(0);
+@@ -843,7 +844,9 @@
+     sound.sfx('soft');
+ 
+     // Cumulative genuine spoken misses for this sound in the current level (real words only; runes and consonant swaps never open Voice Check)
+-    if (cur.kind !== 'rune' && res.diagnostic?.kind !== 'consonant') {
++    // S-432: the mic heard the ending and placed the slip before it, so it hears this voice. That miss is a reading slip and
++    // does not count toward the mic check.
++    if (cur.kind !== 'rune' && res.diagnostic?.kind !== 'consonant' && !(isPartPattern(pat) && res.diagnostic?.firstPart)) {
+       const nextPatMisses = (spokenMissCountRef.current[pat] || 0) + 1;
+       spokenMissCountRef.current[pat] = nextPatMisses;
+ 
+diff -ru s431/src/lib/speech.ts s432/src/lib/speech.ts
+--- s431/src/lib/speech.ts	2026-12-24 20:00:50.015629978 +0000
++++ s432/src/lib/speech.ts	2026-12-24 20:00:51.616430094 +0000
+@@ -1345,7 +1345,9 @@
+  * undefined: the mic cannot say (the checker split the word another way, or more than one tile is weak).
+  */
+ export function missedPartTile(word: string, info: PartWord, sounds: HeardSound[]): number | undefined {
+-  const counts = PART_TILE_SOUNDS[String(word || '').toLowerCase()] || (info.end && info.sounds.length === 2 ? [sounds.length] : null);
++  // S-432: one tile before the ending (ac | tion, frac | ture): the miss can only sit there ("auction", "frocture").
++  if (info.end && info.sounds.length === 2) return 0;
++  const counts = PART_TILE_SOUNDS[String(word || '').toLowerCase()] || null;
+   if (!counts || counts.reduce((a, n) => a + n, 0) !== sounds.length) return undefined;
+   const isVowel = (p: string) => VOWELS.includes(p) || /.ɹ$/.test(p);
+   const weak = (q: HeardSound) => ['ə', 'ɚ'].includes(q.p) && (isVowel(topSound(q)) || (q.score || 0) >= 15);
+@@ -1357,6 +1359,16 @@
+     if (bad.length && !(bad.length === 1 && bad[0] === 0 && !isVowel(sounds[0].p))) tiles.push(t);
+     at += n;
+   });
++  // S-432: no sound was plainly missed. A second, softer look: one sound under 60 whose clear first guess (95 or more) is
++  // another sound, a weak vowel and the first consonant left out as above.
++  if (!tiles.length) {
++    at = 0;
++    counts.forEach((n, t) => {
++      const soft = sounds.slice(at, at + n).some((q, i) => !weak(q) && !(at + i === 0 && !isVowel(q.p)) && (q.score || 0) < 60 && Boolean(topSound(q)) && topSound(q) !== q.p && topScore(q) >= 95);
++      if (soft) tiles.push(t);
++      at += n;
++    });
++  }
+   if (tiles.length !== 1) return undefined;
+   if (!info.end && tiles[0] === counts.length - 1) return undefined; // the root itself: its card is the right help
+   return tiles[0];

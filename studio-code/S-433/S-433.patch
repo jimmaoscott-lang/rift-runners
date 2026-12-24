@@ -1,0 +1,69 @@
+diff -ru s432/src/App.tsx s433/src/App.tsx
+--- s432/src/App.tsx	2026-12-24 20:00:51.255995667 +0000
++++ s433/src/App.tsx	2026-12-24 20:00:53.138172157 +0000
+@@ -471,6 +471,8 @@
+     order: BattleOrder;
+     beforeWave: number;
+   } | null>(null);
++  // S-433: the Forge has a try under way. A Battle Order or scout report waits for it.
++  const [forgeWordBusy, setForgeWordBusy] = useState(false);
+   const battleOrderRunRef = useRef<BattleOrderRun>(newBattleOrderRun());
+   // S-250: the scout report card (some gaps between waves, World 5 on).
+   const [activeScout, setActiveScout] = useState<{ report: ScoutReport; beforeWave: number } | null>(null);
+@@ -1312,6 +1314,7 @@
+       return;
+     }
+     if (activeOrder || activeScout) return;
++    if (forgeWordBusy) return; // S-433: wait for the word in the Forge to finish
+     const next = nextGapCard(activeLevel, snap, battleOrderRunRef.current, scoutRunRef.current);
+     if (next?.kind === 'order') {
+       setActiveOrder({ order: next.order, beforeWave: next.beforeWave });
+@@ -1327,6 +1330,7 @@
+     snap.bonusActive,
+     activeOrder,
+     activeScout,
++    forgeWordBusy,
+     sealOpen,
+   ]);
+ 
+@@ -2049,6 +2053,7 @@
+                   onWordForged={handleWordForged}
+                   onMegaForge={handleMegaForge}
+                   onRuleHold={handleRuleHold}
++                  onWordBusy={setForgeWordBusy}
+                   onOpenEll={openEllModal}
+                 />
+               </div>
+diff -ru s432/src/components/RuneForgePanel.tsx s433/src/components/RuneForgePanel.tsx
+--- s432/src/components/RuneForgePanel.tsx	2026-12-24 20:00:51.617705966 +0000
++++ s433/src/components/RuneForgePanel.tsx	2026-12-24 20:00:53.135375491 +0000
+@@ -89,6 +89,7 @@
+   onWordForged: (pattern: PatternKey, firstTryClean: boolean, stats: ForgeStats) => void;
+   onMegaForge: () => void;
+   onRuleHold: (hold: boolean) => void;
++  onWordBusy?: (busy: boolean) => void; // S-433: a try is under way on this word
+   onOpenEll: () => void;
+ }
+ 
+@@ -148,6 +149,7 @@
+   onWordForged,
+   onMegaForge,
+   onRuleHold,
++  onWordBusy,
+   onOpenEll,
+ }) => {
+   const [cur, setCur] = useState<WordEntry>(() => placementGuide?.forcedWord || level.realWords[0]);
+@@ -212,6 +214,13 @@
+   const [sessionShowChoices, setSessionShowChoices] = useState(false);
+   const [graceVersion, setGraceVersion] = useState(0);
+   const [tapCheck, setTapCheck] = useState<TapCheck | null>(null);
++  // S-433: the mic is open, a Sound check is up, or this word has been missed and is not forged yet. A Battle Order or a
++  // scout report waits for this to end, so it never covers a word in the middle of a try.
++  const wordBusy = listening || tapCheck !== null || tries > 0;
++  useEffect(() => {
++    onWordBusy?.(wordBusy);
++  }, [wordBusy, onWordBusy]);
++  useEffect(() => () => onWordBusy?.(false), [onWordBusy]);
+ 
+   const statsRef = useRef<ForgeStats>({
+     forged: 0,
