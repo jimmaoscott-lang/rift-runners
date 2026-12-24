@@ -13,7 +13,7 @@ Written December 19, 2026 (Claude, Opus). Stage 1 of [docs/LEVEL-WORKFLOW.md](ht
 | Checks | On the traced map: rule 3 passes on Hard (Sonic Cannon now 3 under, was 14). Ground-hold check passes at full trap power. Watch: Tesla alone wins Hard 6 of 8 (section 1b). |
 | Reading text | 48 orders, 6 scout reports, bonus text, Intel and tower card text: 0 flags. 12 new clip words outside the pool (S-309). |
 | Scout report bonus | Designed and paid (section 11); the Lab run shows it moves no win. Prewritten and tested at stage 2 (S-302). |
-| Prompts | Stage 2 done (section 13b): S-302 to S-310, all built and tested (Test 140 and [Test 141](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio 157c4c2). Stage 6 done Dec 19; S-311 (Anchor badge above the crystal) is the stage 7 fix. |
+| Prompts | Stage 2 done (section 13b): S-302 to S-310, all built and tested (Test 140 and [Test 141](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-TESTS-ARCHIVE.md), Studio 157c4c2). Stage 6 done Dec 19; S-311 (Anchor badge above the crystal) is the stage 7 fix. |
 
 ## 1. Map: a hangar floor with open pits
 

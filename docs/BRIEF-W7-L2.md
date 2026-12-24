@@ -101,7 +101,7 @@ Raw results: `tools/power-plan/step9w7l2/results/traced/`.
 
 ## 2b. Stage 2: the built level (Dec 23, Claude, Opus)
 
-Code S-381, S-382, S-386, S-387 and S-388, tested on a scratch copy of Studio 0c465c4. Prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+Code S-381, S-382, S-386, S-387 and S-388, tested on a scratch copy of Studio 0c465c4. Prompts: [STUDIO-PROMPTS-ARCHIVE.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
 
 - **Expert is a step harder than stage 1b said.** The stage 1b scratch level still used Vault Gate's three Rift Locks. Rune Hall has four, so its locks fill later and some battles run an extra wave. Every battle number is the same. Wins of 40 fresh rolls on the built level, Expert with a 95% reader:
 

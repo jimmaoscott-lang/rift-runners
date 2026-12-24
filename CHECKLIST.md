@@ -115,7 +115,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Pictures for concrete words (Mr. Scott makes the art in AI Studio or Gemini)
   - [ ] Voice fit: cover dropped final consonants; count Spanish fits apart from personal voice profiles in the teacher note
 - [ ] Mic lessons from the old build (warm mic, pin and pen, runes Azure cannot judge, such as "baf" and "pid")
-- [x] Privacy batch (Dec 20): S-338 (bundle Cinzel and JetBrains Mono) and S-339 (Chrome backup checker switch, off by default), then sync once. Mr. Scott runs both, Claude tests (docs/STUDIO-PROMPTS.md) (Test 151, Studio 214a4b3: pass)
+- [x] Privacy batch (Dec 20): S-338 (bundle Cinzel and JetBrains Mono) and S-339 (Chrome backup checker switch, off by default), then sync once. Mr. Scott runs both, Claude tests (docs/archive/STUDIO-PROMPTS-ARCHIVE.md) (Test 151, Studio 214a4b3: pass)
   - [ ] Spanish teacher reviews the reworded choice paragraph in the parent letter (Dec 20)
   - [ ] Audit follow-ups (Dec 20, report with Mr. Scott): mic tester and voice-fit saving behind Teacher Mode; start-up save check; art loading; crash screen; speech checker and Sheet hardening (Mr. Scott: not now)
   - [ ] Mr. Scott: have the Spanish teacher read the Spanish page; decide what an unreturned slip means (the letter says tap mode only)

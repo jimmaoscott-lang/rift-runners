@@ -176,10 +176,10 @@ Studio dfa11ff, read only. [Test 175](https://github.com/jimmaoscott-lang/rift-r
 
 ## Dec 23, 2026 (ninth session): Gilded Crypt tested, W7-L3 stage 6 without the clips (Opus)
 
-Studio bd431ac, read only. Full report: [Test 174](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+Studio bd431ac, read only. Full report: [Test 174](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-TESTS-ARCHIVE.md).
 
 - **S-395, S-396 and S-400 to S-403 pass.** Five equal my code byte for byte; S-403 is drawing only.
-- **No rank 1 or 2 problem.** Three rank 3 look problems, all in one function, are fixed in [S-405](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Two of them came from my S-400 code.
+- **No rank 1 or 2 problem.** Three rank 3 look problems, all in one function, are fixed in [S-405](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). Two of them came from my S-400 code.
 - **Flashing:** measured on real pixels. The new looks stay under the limit.
 - **Older levels:** 1,056 battles replayed on the old and new builds, 0 different. This replay does not depend on how old a saved plan set is, so it also covers World 4, whose sets are stale.
 - **Test mistakes caught:** the first Wave 7 run was stopped by a tip card and measured nothing; the ring check counted after the ring had faded; the crowd check first used a cutoff I had picked myself, and now uses the web safety limit.
@@ -194,7 +194,7 @@ Studio bd431ac, read only. Full report: [Test 174](https://github.com/jimmaoscot
 
 Studio ea4c66b (the three sprites, art only), read only. Full story: [brief, section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md).
 
-- **Prompts S-395 to S-398 (Words) and S-400 to S-403 (World) are ready**, top of [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). There is no S-399. S-404 (the prefix mic rule) waits for the robot voice test.
+- **Prompts S-395 to S-398 (Words) and S-400 to S-403 (World) are ready**, in [STUDIO-PROMPTS-ARCHIVE.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). There is no S-399. S-404 (the prefix mic rule) waits for the robot voice test.
 - **A change from the plan:** the robot voice test was meant to come before the Words batch. The mic rule is now its own prompt, so the words and the world do not wait for January.
 - **Balance** on the built level matches stage 1b. No health or wave changed.
 - **Found and fixed before any prompt was run:** Wave 4 report count, a blink from the glow damage, the Rift Anchor badge in short windows.
@@ -251,7 +251,7 @@ Studio e17936f, read only: lint and build pass. No browser test (no game code ch
 
 ## Dec 23, 2026 (fifth session, fifth part): Rune Hall closed (Opus)
 
-Studio e17936f, read only. [Test 173](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-393 and S-394 pass. Mr. Scott said to close the level. Still his, not holding it: the seven new cards, and 10 words on the mic after Jan 1. Golden set saved on a scratch copy (bot.ts returning allEvaluated).
+Studio e17936f, read only. [Test 173](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-TESTS-ARCHIVE.md). S-393 and S-394 pass. Mr. Scott said to close the level. Still his, not holding it: the seven new cards, and 10 words on the mic after Jan 1. Golden set saved on a scratch copy (bot.ts returning allEvaluated).
 
 **Start here for the W7-L3 Gilded Crypt brief (Opus, stage 1).** Copy the shape of [BRIEF-W7-L2.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md); Lab tools are in `tools/power-plan/step9w7l2/`.
 - **Lesson:** the prefixes un-, re-, pre-, dis- and mis-; runes 0.30; about half middle school words ([DESIGN section 33](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md)). Pool draft: [WORD-PLAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/WORD-PLAN.md), W7-L3.
@@ -263,7 +263,7 @@ Studio e17936f, read only. [Test 173](https://github.com/jimmaoscott-lang/rift-r
 
 ## Dec 23, 2026 (fifth session, fourth part): Rune Hall stage 6 finished, S-393 and S-394 written (Opus)
 
-Studio 012d996, read only. [Test 172](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+Studio 012d996, read only. [Test 172](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-TESTS-ARCHIVE.md).
 
 - **Mr. Scott:** all Rune Hall words passed; cards not heard yet; play not finished, good so far. He found the covered Anchor badge and asked if Arc Spear's "four beasts" stays true. It does.
 - **New rule for tests:** also check 1366 x 650 and 1093 x 500 (a Chromebook with the browser bars showing). Added to CLAUDE.md, step 3. New tools: `anchor_badge_all.py`, `sprite_holes.py`, `w7l2/s389_looks.py`.
@@ -300,7 +300,7 @@ Mr. Scott asked where the build is while the last Rune Hall sprite was being mad
 
 Studio 0c465c4 read only; nothing there changed.
 
-- **Rule (S-390):** `clearSoundSwap` in speech.ts reads the checker's first guess for each sound of a World 6 word. Built on the saved answers of Test 168. 220 more robot clips (25 new words, 20 wrong readings) showed the first version refused 13 of 119 right readings, so it was loosened. Final: 39 to 11 of 40 wrong readings pass, 169 to 163 of 171 right readings credited ([Test 169](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+- **Rule (S-390):** `clearSoundSwap` in speech.ts reads the checker's first guess for each sound of a World 6 word. Built on the saved answers of Test 168. 220 more robot clips (25 new words, 20 wrong readings) showed the first version refused 13 of 119 right readings, so it was loosened. Final: 39 to 11 of 40 wrong readings pass, 169 to 163 of 171 right readings credited ([Test 169](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-TESTS-ARCHIVE.md)).
 - **Checks:** s390 7 of 7, s381 20 of 20, lint and build, 1,551 mic lines and Worlds 1 to 5 with 0 changed, edits fit after S-381 and before S-382. s382 was run without WORLD=1 on a copy that has the World batch in, so its stand-in map check fails there with or without S-390.
 - **Speech checker down:** azure-400 for every clip after about 220. 635 clips of the new set were not sent. Mr. Scott's Azure chart shows why: December's free hours are used up, about a third of them by the Dec 22 and 23 robot voice tests. New limits on test audio are in tools/robot-voice-test/README.md.
 - **Real-voice set:** 60 words picked ([list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md)); the mic test page is rebuilt from the scratch copy (S-381, S-382, S-390) and opens on them. Page checked at both sizes; no real mic.
@@ -311,7 +311,7 @@ Studio 0c465c4 read only; nothing there changed.
 Mr. Scott asked for a spot check of the Rune Hall code written earlier in the day, with no pushes until the other session was done. Studio 0c465c4 read only; nothing there changed.
 
 - **Spot check:** the 68 edits fit and give the tested files; lint, build and tests pass; the reading text is decodable and true. Found: the -er mic rule passed "fastest" for faster (made-up cases, then confirmed with 300 real clips), a "flying" wisp in the S-386 note, order 19 about a locked tower, a Wave 2 report untrue on Easy, rule 3 not rerun on four locks. The second session fixed these (a912ec2, 6709925); my 300 clips now give 3 of 180 wrong passes.
-- **All worlds:** 2,010 robot voice clips, 134 words, 40 Azure minutes ([Test 168](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). World 6 is the weak spot (36 of 40 wrong readings pass), then World 5 (17) and World 1 (14).
+- **All worlds:** 2,010 robot voice clips, 134 words, 40 Azure minutes ([Test 168](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-TESTS-ARCHIVE.md)). World 6 is the weak spot (36 of 40 wrong readings pass), then World 5 (17) and World 1 (14).
 - **Saved:** scripts, the checker's raw answers and the verdicts in tools/robot-voice-test/2026-12-23/, so later mic rule changes replay for free.
 - **Not done:** no mic rule was changed. No real mic, audio or Chromebook check. The Balance Lab counts and browser play of Rune Hall were not rerun.
 - **Next:** Opus, the World 6 mic rule fix. Mr. Scott decides on the proposed plan changes (checklist, robot voice item).

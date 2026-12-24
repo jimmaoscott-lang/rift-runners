@@ -233,7 +233,7 @@ Decided without asking (reading and balance are Claude's call): the pool and its
 
 ## Trap retune (Dec 18, Test 132)
 
-Road traps were retuned after this brief: Ember Hounds leap road traps and the Golem, Shock Trap damage is 18% of the numbers above, and Spike Pit and Poison Fog run at trap power 0.5 on Charger Ridge and Titan Forge. Skyport Docks health in this brief was set with the old Shock Trap numbers: stage 2 starts by re-running it, running the ground-hold check and setting the trap power. Details: [Test 132](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) and [docs/BALANCE-RESULTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BALANCE-RESULTS.md).
+Road traps were retuned after this brief: Ember Hounds leap road traps and the Golem, Shock Trap damage is 18% of the numbers above, and Spike Pit and Poison Fog run at trap power 0.5 on Charger Ridge and Titan Forge. Skyport Docks health in this brief was set with the old Shock Trap numbers: stage 2 starts by re-running it, running the ground-hold check and setting the trap power. Details: [Test 132](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-TESTS-ARCHIVE.md) and [docs/BALANCE-RESULTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BALANCE-RESULTS.md).
 
 ## Stage 2: Prewrite (Dec 18, Claude, Opus)
 

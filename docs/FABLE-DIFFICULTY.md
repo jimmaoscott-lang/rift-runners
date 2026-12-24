@@ -48,7 +48,7 @@ The standing target: Easy and Normal winnable by reading well, Hard and Expert n
 | How the retune works | `tools/power-plan/round4/retune_cell.mts`, `tools/placement/retune/README.md`, `at.mts`, `run.sh` |
 | Older runs and targets | `docs/BALANCE-RESULTS.md`, `docs/balance-sweeps/`, `docs/POWER-PLAN.md`, `docs/BOT-FIX-PLAN.md`, `docs/archive/` |
 | The ground rule and the Python check | `docs/PLACEMENT-FIX-PLAN.md`, `tools/placement/`, `studio-code/S-189`, `S-190`, `S-191` |
-| Test reports with Lab numbers per level | `docs/STUDIO-TESTS.md` (Tests 80 to 94), `docs/SESSION-LOG.md` |
+| Test reports with Lab numbers per level | `docs/archive/STUDIO-TESTS-ARCHIVE.md` (Tests 80 to 94), `docs/archive/SESSION-LOG-ARCHIVE.md` |
 | Mr. Scott's decisions | `AI-STUDIO.md`, "Mr. Scott's decisions" in the Studio `BUILD.md` |
 
 How to run a cell: set `BASE` to a Studio copy at da28daf (before the ground fix) and `NEW` to a copy at db7252d, then `tsx retune_cell.mts LEVEL DIFF`. `tools/placement/retune/at.mts LEVEL DIFF h1,h2` scores a level at chosen health values. A cell takes 1 to 8 minutes. Keep scratch work outside the Studio folder.

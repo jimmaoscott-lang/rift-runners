@@ -1,6 +1,6 @@
 # Smart-plan trial: The Leviathan Deep (W4-L5), Opus with helpers
 
-**Done Dec 13.** Results: `docs/STUDIO-TESTS.md`, "Smart-plan trial W4-L5".
+**Done Dec 13.** Results: `docs/archive/STUDIO-TESTS-ARCHIVE.md`, "Smart-plan trial W4-L5".
 
 Written December 13, 2026. A trial of the new way to set health (Mr. Scott's idea, Dec 13): smart plans, not the robot. Mr. Scott asked for helpers and for a try at beating his Expert win.
 
@@ -36,5 +36,5 @@ Each helper must:
 1. Run each helper's best plan and Mr. Scott's saved plan (S-210) at 0.20 in the real engine (`eng.py`), 4 runs each, to check that the Lab agrees.
 2. Find the health where the best smart plan wins about 6 of 8 with the Anchor near half. Compare it with 0.20.
 3. Say plainly whether a helper beat Mr. Scott (and by how much), or not.
-4. Report in `docs/STUDIO-TESTS.md` as "Smart-plan trial W4-L5". Save the plans in `tools/studio-tests/w4l5-expert/smart/`. Write no prompt unless the numbers argue for a change; then ask Mr. Scott first.
+4. Report in `docs/archive/STUDIO-TESTS-ARCHIVE.md` as "Smart-plan trial W4-L5". Save the plans in `tools/studio-tests/w4l5-expert/smart/`. Write no prompt unless the numbers argue for a change; then ask Mr. Scott first.
 5. Note what the trial cost (roughly) and whether it is worth doing on every level.

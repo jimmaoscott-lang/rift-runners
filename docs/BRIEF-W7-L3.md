@@ -101,7 +101,7 @@ Raw results: `tools/power-plan/step9w7l3/results/traced/`.
 
 ## 1c. Stage 2: the prewrite (Dec 23, Claude, Opus)
 
-Everything below was built and tested on a scratch copy of Studio ea4c66b. Code: `studio-code/S-395` to `S-404`. Prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), top.
+Everything below was built and tested on a scratch copy of Studio ea4c66b. Code: `studio-code/S-395` to `S-404`. Prompts: [STUDIO-PROMPTS-ARCHIVE.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md) (S-404 is still in [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
 
 - **Words:** 64 real words, 12 made-up words, two tap choices each, four locks, five rule cards. 140 clips to record: 64 words, 12 made-up words, 9 word parts, 32 choices and base words, 23 card words. Five rule lines.
 - **The mic, in two steps.** S-395 checks a prefix word part by part, so a base alone is not a pass. S-404 adds the Sound check for a base alone and makes another prefix a miss. S-404 waits for the robot voice test (about Jan 1), and [the test is ready to run](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/robot-voice-test/w7l3/README.md). The 1,551 saved mic lines give the same answer with both.

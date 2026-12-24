@@ -23,7 +23,7 @@ In `jimmaoscott-lang/rift-runners-studio` (read only, commit 46316dc):
 
 In this repo (`jimmaoscott-lang/rift-runners`):
 - `docs/BRIEF-W4-L5.md` (the level design, section 8 is the Golem trap)
-- `docs/STUDIO-TESTS.md` (Test 101 at the top; Tests 98 and 99 are Barnacle Wreck)
+- `docs/archive/STUDIO-TESTS-ARCHIVE.md` (Test 101 at the top; Tests 98 and 99 are Barnacle Wreck)
 - `docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md` (the method)
 - `tools/difficulty/` (`score.mts` and its README)
 - `tools/power-plan/step8w4l5/` (the Golem trap runs)
