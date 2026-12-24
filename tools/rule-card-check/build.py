@@ -9,7 +9,7 @@ What it bakes into the page (from page.html in this folder):
   CARDS     one entry per recorded rule line (cards that share a clip and the same text are one entry,
             so a mark covers every card that plays it), grouped by world in teaching order.
   BASELINE  each rule clip's length today, so the page can say "re-recorded since this page was built".
-The page itself loads the live game's ui and words sound packs, so clip lengths, silence checks and
+The page itself loads the live game's ui sound pack and every word pack (words, words2: PACKS), so clip lengths, silence checks and
 Play always use what students hear today. Rebuild after a sync that adds or changes rule cards.
 """
 import datetime, json, os, re, sys
@@ -115,7 +115,7 @@ for (aid, line), keys in entries.items():
         rows = EXTRA_ROWS.get(k) or [(r.get("shortLabel") or k, r["show"], r["word"], r.get("sound") or r.get("shortLabel") or k)]
         pats.append({"key": k, "label": r["label"], "rows": [list(x) for x in rows],
                      "levels": [[s["id"].upper(), s["name"]] for s in seen_in.get(k, [])],
-                     "tips": tl, "noRule": k in missing_rule})
+                     "tips": tl, "noRule": k in missing_rule, "parts": k in dump.get("syllable", [])})
     first = min((order_pos.get(k, 10**6) for k in keys))
     world = None
     for k in keys:
@@ -133,6 +133,7 @@ page = open(os.path.join(here, "page.html"), encoding="utf-8").read()
 data = ("const CARDS=" + json.dumps(cards, ensure_ascii=False) + ";\n"
         "const BASELINE=" + json.dumps(baseline, separators=(",", ":")) + ";\n"
         "const PAUSES=" + json.dumps(card_pauses()) + ";\n"
+        "const PACKS=" + json.dumps(dump.get("packs", ["words"])) + ";\n"
         "const BUILT=" + json.dumps(f"{datetime.date.today():%B} {datetime.date.today().day}, {datetime.date.today().year}, Studio build {commit}") + ";\n")
 assert page.count("/*DATA*/") == 1
 open(os.path.join(root, "learning-card-check.html"), "w", encoding="utf-8").write(page.replace("/*DATA*/", data))

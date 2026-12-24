@@ -223,4 +223,5 @@ Settled. Do not change them unless Mr. Scott says so.
 - Shifting Sands (W7-L4) answers (Mr. Scott, Dec 24): yes to all four. The map has one door and one shared road that splits in two round a sand pit and stays split. Only light hurts a Sand Wraith (Laser Turret, Prism Tower, Orbital Laser, Ion Beam), and an Ion Beam hit makes it solid for 3 seconds. The new tower is named the Ion Beam. The wraith is a tall hooded shape of blowing sand with two purple eyes, no face, no skull; the Shadow Twin is two dark figures joined like a runner and its shadow.
 - White hit blink (Mr. Scott, Dec 24): the short white blink when a tower hits a creature stays, for every tower, the Gamma Ray too.
 - S-404 (the mic rule for prefixes) waits until its Status line says "ready". Do not run it before that.
+- S-406 is on the wait list (Mr. Scott, Dec 24). Run it only when he says "Run S-406".
 - World 6 mic, second pass (Claude, Dec 24; S-406): a World 6 word that passes on the mic with one doubtful sound opens the Sound check with the word's own three choices. It is never a miss by itself. Copy the code exactly and leave the Sound check screen as it is.

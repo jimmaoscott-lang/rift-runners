@@ -33,5 +33,9 @@ if (PW) for (const lv of Object.values(out.levels) as any[]) {
   const first = lv.words.find((w: any) => PW.PREFIX_WORDS?.[w.w] || ['un', 're', 'pre', 'dis_mis'].includes(w.pattern));
   if (first) lv.words.push({ ...first, pattern: PW.PREFIX_CARD, vowelSound: null, rule: PW.PREFIX_CARD });
 }
+// Dec 24: cards for word parts (World 6 and 7) play the rule line and then the student's own word part by part: no "as in".
+const AU: any = await import(pathToFileURL(`${studio}/src/lib/audio.ts`).href);
+out.syllable = Object.keys(out.rules).filter((k) => AU.isSyllablePattern(k));
+out.packs = AU.WORD_PACKS || ['words'];
 writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
 console.log(Object.keys(out.rules).length, 'rules,', Object.keys(out.levels).length, 'levels');

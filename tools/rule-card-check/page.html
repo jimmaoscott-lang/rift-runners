@@ -43,7 +43,9 @@ details{margin-top:8px}summary{cursor:pointer;color:#7fe3ff;font-size:15px}
 <h1>Learning card check</h1>
 <p>Every learning card (Sound Rule card) in the game, by world in teaching order. These are the real game recordings. Cards that play the same recording with the same words share one box, so one mark covers all of them.</p>
 <ol>
-<li>Press <b>Play line</b> to hear the rule line. Read along with the text. Press &#9654; on an example to hear the whole card the way a student does: rule line, the sound, "as in", the word.</li>
+<li>Press <b>Play line</b> to hear only the rule line. On each example, <b>&#9654; all</b> plays the whole card the way a student hears it, <b>End</b> plays only the ending (the sound, "as in", the word), and <b>Word</b> plays only the word. Use End and Word to check many examples without hearing the line again.</li>
+<li>World 6 and 7 cards teach word parts. In the game they play the rule line and then the student's own word, part by part. They never say "as in". Here they play the rule line and the example word.</li>
+<li>A red <b>no clip</b> tag on an example means the game has no recording of that word and uses the computer's own voice for it.</li>
 <li>Mark each box <b>OK</b>, <b>Redo audio</b> (wrong words, wrong voice, bad recording) or <b>Fix timing</b> (starts late, cut off, long gaps). Type a note if it helps.</li>
 <li>Colored tags are the page's own checks of each recording's length and silence. They tell you where to listen first; your ear decides.</li>
 <li>Press <b>Copy my list</b> and paste it to Claude. Marks are saved on this computer. If the game later re-records a line, its mark clears so you check only that one again.</li>
@@ -61,7 +63,7 @@ details{margin-top:8px}summary{cursor:pointer;color:#7fe3ff;font-size:15px}
 /*DATA*/
 const q=new URLSearchParams(location.search);
 const BASE=q.get('base')||'https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/';
-let ctx,uiBuf,uiMan={},wBuf=null,wMan={},wLoading=null,seq=0,src=null,info={},marks={};
+let ctx,uiBuf,uiMan={},wBuf=null,wBufs=[],wMan={},wLoading=null,seq=0,src=null,info={},marks={};
 const sep={};
 async function decode(ab){
   try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;return await new OC(1,1,24000).decodeAudioData(ab);}
@@ -117,11 +119,18 @@ async function fetchBig(url,label){
 function loadWords(){
   if(!wLoading)wLoading=(async()=>{
     wsay('Word sounds (for \u25B6 on examples): loading...','#ffd76a');
-    wMan=(await (await fetch(BASE+'words/manifest.json',{cache:'no-store'})).json()).en;
-    const ab=await fetchBig(BASE+'words/sprite.mp3','Word sounds (for \u25B6 on examples): loading');
-    wsay('Word sounds: getting ready...','#ffd76a');
-    wBuf=await decode(ab);
-    wsay('Word sounds ready. \u25B6 on an example plays the whole card.','#9fffc8');
+    // The game keeps its word clips in more than one pack (words, words2). Load every pack; a later pack never replaces a clip.
+    const man={},bufs=[];
+    for(let n=0;n<PACKS.length;n++){
+      const m=(await (await fetch(BASE+PACKS[n]+'/manifest.json',{cache:'no-store'})).json()).en;
+      const ab=await fetchBig(BASE+PACKS[n]+'/sprite.mp3','Word sounds, pack '+(n+1)+' of '+PACKS.length+': loading');
+      wsay('Word sounds, pack '+(n+1)+' of '+PACKS.length+': getting ready...','#ffd76a');
+      bufs.push(await decode(ab));
+      for(const k in m)if(!man[k])man[k]=[m[k][0],m[k][1],n];
+    }
+    wMan=man;wBufs=bufs;wBuf=bufs[0];
+    wsay('Word sounds ready ('+PACKS.length+' packs, '+Object.keys(man).length+' clips).','#9fffc8');
+    render();
   })().catch(e=>{wBuf=null;wsay('Could not load the word sounds ('+e+'). \u25B6 plays only the rule line. Reload the page to try again.','#ff9a9a');});
   return wLoading;
 }
@@ -154,14 +163,20 @@ function playLineSeg(c,my){
 }
 function lit(c,on){const el=document.getElementById('c'+CARDS.indexOf(c));if(el)el.classList.toggle('now',on);}
 async function playLine(ci){stopAll();const my=seq,c=CARDS[ci];lit(c,true);await playLineSeg(c,my);if(my===seq)lit(c,false);}
-async function playCard(ci,pi,ri){
-  stopAll();const my=seq,c=CARDS[ci],row=c.pats[pi].rows[ri];
-  if(!wBuf){wsay('Word sounds are still loading. Press \u25B6 again when this line turns green.','#ffd76a');await loadWords();if(my!==seq||!wBuf)return;}
-  lit(c,true);await playLineSeg(c,my);await wait(PAUSES[0]);if(my!==seq)return;
-  let k=String(row[3]).toLowerCase();k=k==='ll'?'l':k==='ss'?'s':k==='ff'?'f':k==='zz'?'z':k;
-  const snd=wMan['snd:'+k];if(snd)await playSeg(wBuf,snd[0],snd[1],my);await wait(PAUSES[1]);if(my!==seq)return;
-  const asIn=uiMan['rule.asIn'];if(asIn)await playSeg(uiBuf,asIn[0],asIn[1],my);await wait(PAUSES[2]);if(my!==seq)return;
-  const w=wMan[row[2]];if(w)await playSeg(wBuf,w[0],w[1],my);
+function wseg(key,my){const w=wMan[key];return w?playSeg(wBufs[w[2]],w[0],w[1],my):Promise.resolve();}
+// what: 'all' = the whole card, 'end' = the sound, "as in", the word, 'word' = the word alone.
+// A word-part card (World 6 and 7) has no sound and no "as in" in the game: 'all' is the line and the word, 'end' is the word.
+async function playCard(ci,pi,ri,what){
+  stopAll();const my=seq,c=CARDS[ci],p=c.pats[pi],row=p.rows[ri];what=what||'all';
+  if(!wBuf){wsay('Word sounds are still loading. Press the button again when this line turns green.','#ffd76a');await loadWords();if(my!==seq||!wBuf)return;}
+  lit(c,true);
+  if(what==='all'){await playLineSeg(c,my);await wait(PAUSES[0]);if(my!==seq)return;}
+  if(what!=='word'&&!p.parts){
+    let k=String(row[3]).toLowerCase();k=k==='ll'?'l':k==='ss'?'s':k==='ff'?'f':k==='zz'?'z':k;
+    await wseg('snd:'+k,my);await wait(PAUSES[1]);if(my!==seq)return;
+    const asIn=uiMan['rule.asIn'];if(asIn)await playSeg(uiBuf,asIn[0],asIn[1],my);await wait(PAUSES[2]);if(my!==seq)return;
+  }
+  await wseg(row[2],my);
   if(my===seq)lit(c,false);
 }
 function mark(ci,v){const c=CARDS[ci],m=mk(c);if(m&&m.s===v)marks[c.id]={s:'',note:m.note||'',fp:fp(c)};else marks[c.id]={s:v,note:(marks[c.id]||{}).note||'',fp:fp(c)};save();render();}
@@ -178,7 +193,11 @@ function cardHtml(c,ci){
   const m=mk(c),old=stale(c),s=m?m.s:'';
   const names=c.pats.map(p=>esc(p.label)).join(' &middot; ');
   let h='<div class="card '+s+'" id="c'+ci+'"><div class="names">'+names+'</div><div class="line">'+esc(c.line)+'</div>';
-  h+='<div class="ex">'+c.pats.map((p,pi)=>p.rows.map((r,ri)=>'<div class="chip'+(p.levels.length?'':' unused')+'"><b>'+esc(r[0].replace(/_/g,''))+'</b><span class="show">'+esc(r[1])+'</span><span class="w">'+esc(r[2])+'</span><button class="play" onclick="playCard('+ci+','+pi+','+ri+')" title="Play the whole card">&#9654;</button></div>').join('')).join('')+'</div>';
+  h+='<div class="ex">'+c.pats.map((p,pi)=>p.rows.map((r,ri)=>'<div class="chip'+(p.levels.length?'':' unused')+'"><b>'+esc(r[0].replace(/_/g,''))+'</b><span class="show">'+esc(r[1])+'</span><span class="w">'+esc(r[2])+'</span>'+(wBuf&&!wMan[r[2]]?'<span class="flag f-bad" title="The game has no recording of this word">no clip</span>':'')+
+    '<button class="play" onclick="playCard('+ci+','+pi+','+ri+',\'all\')" title="Play the whole card">&#9654; all</button>'+
+    (p.parts?'':'<button class="play" onclick="playCard('+ci+','+pi+','+ri+',\'end\')" title="Only the ending: the sound, as in, the word">End</button>')+
+    '<button class="play" onclick="playCard('+ci+','+pi+','+ri+',\'word\')" title="Only the word">Word</button></div>').join('')).join('')+'</div>'+
+    (c.pats.some(p=>p.parts)?'<div class="where">Word-part card: in the game it plays the rule line, then the student\'s own word part by part. No "as in".</div>':'');
   const where=c.pats.filter(p=>p.levels.length).map(p=>esc(p.label)+': '+p.levels.map(l=>l[0]).join(', '));
   const unused=c.pats.filter(p=>!p.levels.length).map(p=>esc(p.label));
   h+='<div class="where">'+(where.length?'Shown in '+where.join('; '):'')+(unused.length?(where.length?'. ':'')+'In the game data, not in a built level yet: '+unused.join(', '):'')+'</div>';

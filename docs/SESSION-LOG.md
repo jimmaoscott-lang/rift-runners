@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (sixth part): the learning card page, End and Word buttons (Opus)
+
+Mr. Scott put S-406 on the wait list (no AI Studio time). He is going through the learning cards and found the word after "as in" missing on many World 6 and 7 cards. He asked for a way to hear the ending alone.
+
+- **Cause, the page and not the game:** the page loaded only `words`; since S-337 the game has two packs, and 18 example words (fantastic, lion, 16 in World 7) are in `words2`. The page also played "as in" on word-part cards (World 6 and 7), where the game plays the rule line and then the student's own word part by part.
+- **Fixed in `tools/rule-card-check`:** the page loads every pack the game lists; each example has "all", End and Word buttons; word-part cards say how the game plays them; an example word with no recording gets a red "no clip" tag. Page test: all pass at both sizes (58 checks).
+- **Real gap:** glad, crab, snap and twin (World 2 blend cards) have no recording in the game. On the checklist for the next clip prompt.
+- S-406 Status line now says "ready, on the wait list".
+- Not tested: audio by ear.
+
+---
+
 ## Dec 24, 2026 (fifth part): the World 6 mic rule, second pass (Opus)
 
 Mr. Scott asked for the second pass on the World 6 mic rule from Test 177, tested on the saved answers, and the prompt.

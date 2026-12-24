@@ -59,7 +59,7 @@ try:
             pg.wait_for_timeout(400)
             plays = pg.evaluate("window.__plays")
             check("Play line plays the separate sh file", plays[-1][2] == 0 and len(plays[-1]) == 3, plays[-1:])
-            pg.wait_for_function("document.getElementById('wstatus').textContent.startsWith('Word sounds ready')", timeout=60000)
+            pg.wait_for_function("document.getElementById('wstatus').textContent.startsWith('Word sounds ready')", timeout=120000)
             check("word sounds load on their own", True)
             pg.evaluate("window.__plays=[]")
             pg.locator(".card").nth(20).locator(".chip button").first.click()  # ee: line, snd, as in, word
@@ -67,6 +67,25 @@ try:
             plays = pg.evaluate("window.__plays")
             check("Play card plays line, sound, as in, word", len(plays) == 4, plays)
             pg.click("button.stop")
+            # Dec 24: End and Word buttons, both word packs, word-part cards, words with no clip
+            def press(card, label, n):
+                pg.evaluate("window.__plays=[]"); card.locator(".chip").first.locator(f"button:has-text('{label}')").click()
+                pg.wait_for_function(f"window.__plays.length>={n}", timeout=30000); pg.wait_for_timeout(2600)
+                r = pg.evaluate("window.__plays"); pg.click("button.stop"); return r
+            ee = pg.locator(".card").nth(20)
+            check("End plays the sound, as in, the word (no rule line)", len(press(ee, "End", 3)) == 3)
+            check("Word plays only the word", len(press(ee, "Word", 1)) == 1)
+            idx = pg.evaluate("Object.fromEntries(['rule.multi3.v1','rule.compound.v1','rule.ed.v1'].map(id=>[id,CARDS.findIndex(c=>c.audioId===id)]))")
+            fan = pg.locator(".card").nth(idx['rule.multi3.v1'])
+            r = press(fan, "all", 2)
+            check("fantastic (second word pack): the line, then the word, no as in", len(r) == 2 and r[1][0] != r[0][0], r)
+            check("a word-part card has no End button and says how the game plays it", fan.locator("button:has-text('End')").count() == 0 and "part by part" in fan.inner_text())
+            check("jumped (second word pack) plays with Word", len(press(pg.locator(".card").nth(idx['rule.ed.v1']), "Word", 1)) == 1)
+            silent = pg.evaluate("CARDS.flatMap(c=>c.pats.flatMap(p=>p.rows.map(r=>r[2]))).filter(w=>!wMan[w])")
+            tags = pg.locator(".chip .flag").count()
+            print("     example words with no clip:", silent)
+            check("every example word with no clip is tagged", tags == len(silent), (tags, len(silent)))
+            sw = pg.evaluate("document.documentElement.scrollWidth"); check("still no sideways scroll", sw <= w, sw)
             # marks
             c0 = pg.locator(".card").nth(0)
             c0.locator("text=OK").click()

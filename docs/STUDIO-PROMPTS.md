@@ -6,7 +6,7 @@ Newest at the top.
 
 ## S-406: World 6 mic rule, second pass (Dec 24, Test 178)
 
-Status: **ready**
+Status: **ready, on the wait list** (Mr. Scott, Dec 24: no AI Studio time now; run it when time opens up)
 Prewritten code: yes, [studio-code/S-406](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-406)
 Goes with: nothing else. Run it any time, alone, then sync. It does not wait for S-404, and S-404 can still run after it.
 

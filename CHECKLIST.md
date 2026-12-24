@@ -362,7 +362,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mr. Scott (optional): a $25 budget alert in Azure (search Budgets, Add, alert at 80%)
   - [x] Done Dec 24, no problems: Mr. Scott read 10 Rune Hall words on the mic (the part of W7-L2 stage 8 that waits; the rest of the level does not wait, Claude, Dec 23)
   - [x] World 6 mic rule, second pass (Claude, Dec 24, [Test 178](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): a doubtful sound opens the Sound check. Held-back words: 11 of 28 wrong readings fall to 6; 8 of 201 right readings get a tap. Prompt S-406 written
-  - [ ] Mr. Scott: run S-406, check its Done when list, sync. Then Claude (Sonnet): test the synced code
+  - [ ] Learning cards: four World 2 example words have no recording (glad, crab, snap, twin; found Dec 24 by the rebuilt learning card page). Claude writes one small clip prompt together with whatever Mr. Scott's card list asks to redo
+  - [ ] (Wait list, Mr. Scott, Dec 24: no AI Studio time now) Mr. Scott: run S-406, check its Done when list, sync. Then Claude (Sonnet): test the synced code
   - [ ] Watch (rank 2, mic only): 20 of 92 wrong readings of World 6 words still pass with no check (quite for quiet, hondred for hundred); Azure's answer does not show them. Revisit only if student records show a need
   - [x] Done Dec 24 (Test 177): ran the other 635 World 6 clips as the fair check of S-390 ([list](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-23-world6))
   - [ ] The mic page and the game say "connected" when the key works but every check fails (found Dec 23). Decide whether the health check should send a tiny real check

@@ -11,11 +11,17 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] 1b. Tell Claude the map is synced (Opus). Claude traces it and sets the health numbers.
 - [ ] 1c. Any time before the World sitting: the three sprites, W7-L4-B (Ion Beam), W7-L4-C (Sand Wraith) and W7-L4-D (Shadow Twin). Sync.
 
-## Any time: one mic prompt (about 5 minutes)
+## Wait list: when you have AI Studio time again
 
 - [ ] M1. In AI Studio say "Run S-406" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It makes the mic ask a one-tap Sound check when it is unsure about a World 6 word.
 - [ ] M2. Check its short Done when list with a headset, then sync to GitHub.
 - [ ] M3. Tell Claude it is synced (Sonnet).
+
+## Now: the learning cards
+
+- [ ] C1. Go through the cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html). It was rebuilt Dec 24: every example now has **End** (only the sound, "as in", the word) and **Word** (only the word), so you do not need to hear the rule line again. Reload the page once to get the new one. Your marks are kept.
+- [ ] C2. World 6 and 7 cards: the missing last word was the page's fault and is fixed. If you marked any of them Redo or Fix timing only for that, listen once more and change the mark.
+- [ ] C3. Press Copy my list and paste it to Claude.
 
 ## On or after January 1 (the speech checker's free hours come back)
 
