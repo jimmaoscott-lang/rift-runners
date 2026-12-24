@@ -1,0 +1,612 @@
+# Checklist: finished items (December 2026)
+
+Checked-off items moved from `CHECKLIST.md`, word for word, under the same headings.
+
+<!-- Moved December 24, 2026 (office tidy): checked-off items. -->
+
+## Do next
+
+- [x] S-298 to S-301 (Seal private result, stronger tap check, Skyport Docks Anchor badge, voice check ending) run, synced and tested (Test 139, Studio c77e4ae, Dec 19)
+- [x] Reproduce and rank the restart wave label bug (Test 110)
+- [x] S-232 run, synced and tested (Test 111, Studio 5a8080d): 15 of 15 at both sizes
+- [x] Mr. Scott checked by hand (Dec 15): Play again no longer shows FINAL WAVE
+- [x] Mr. Scott runs S-231 tomorrow (Dec 16; AI Studio's voice was unavailable) and syncs; Claude re-runs `cutscene_clip_check.py` (98 good) (done Dec 16: 98 good)
+- [x] Difficulty button fix (Test 84 problem 1, rank 2): written Dec 11 as S-172 (prewritten, studio-code/S-172, 14 of 14 browser checks) and S-173 (looks)
+- [x] Mr. Scott runs S-172 and S-173 (after S-171), syncs; Claude tests them (Test 86, Studio ff8e643, Dec 11)
+- [x] Expert lock, per level: written with the button fix in S-172 and S-173 (Dec 11)
+- [x] Scout report bonus (Mr. Scott, Dec 19): hide the report for bonus crystals, from W6-L2 forward. Written into the W6-L2 brief with the Lab run for its pay (Dec 19, docs/BRIEF-W6-L2.md section 11; built at W6-L2 stage 2). Plan: docs/DESIGN.md, "Scout report bonus from W6-L2"
+  - [x] Claude: one-page design, done Dec 12: docs/SHOP-DESIGN.md (credit amounts by difficulty and by share of words read right; shop screen; saved inventory on the device; which rare skins and their feats, such as every World 4 level won on Expert)
+  - [x] Mr. Scott (Dec 12): the six starter tower skins are banked in the Studio (f1bfa47, src/assets/images/skin_*). Not wired in; they wait for the shop prompts
+  - [x] Prompts after World 4 is complete: S-213 (prewritten logic), S-214 (shop screen), S-215 (skins in battle, cog line, banner) written Dec 13; AI Studio designs the look (Mr. Scott)
+  - [x] S-213 to S-215 synced (Studio f69237a) and passed (Test 103, Dec 13)
+  - [x] S-216: Teacher Mode Try any skin never saves (Test 103 problem 1); synced (454297f), passed Test 104
+- [x] Mr. Scott runs S-43 and syncs; Claude tests it (passed Dec 2)
+- [x] Opus (Dec 7): tap check prompt with prewritten code (S-128, studio-code/S-128/), then the first-launch language question prompt (S-129, studio-code/S-129/)
+- [x] Mr. Scott: run S-128 in AI Studio and sync now; then run S-129 and sync now. Claude tests both (Studio 99008d0 and c679c9e, Test 66: passed)
+- [x] Teacher note prompt (Opus, Dec 7): S-130 (teacher note behind Teacher Mode, neutral names, sound check and Spanish voice fit counts, caution line; studio-code/S-130/) and S-131 (Forge score readout Teacher Mode only, +18 during a sound check; studio-code/S-131/). Test 67
+- [x] Mr. Scott: run S-130 in AI Studio, then S-131, then sync once. Claude tests both (Studio 08c2f1a, Test 68: passed)
+
+## Level workflow (approved Dec 7, docs/LEVEL-WORKFLOW.md)
+
+- [x] Mr. Scott approved: nine stages, three sittings per level, art bank, play check on Normal and Expert
+- [x] Mr. Scott approved (Dec 13): map first from W5-L1 (stage 1b, four sittings per level); health set with smart plans, robot as floor alarm only
+- [x] World 3 art list written (docs/ART-LIST-W3.md): all 9 sprites can be made now; maps wait for each level brief
+- [x] Mr. Scott: bank World 3 art (all 8 Level 5 and 6 pieces synced Dec 7, Studio 877f2f2 to c80c494; Claude has not spec-checked the Level 5 and 6 pieces yet). Maps wait for each level brief
+- [x] World 3 boss decided (Mr. Scott, Dec 7): The Frostfang Wyrm, with Frost Witch helpers
+- [x] Fix round 3 run and written (Dec 7, Sonnet): report docs/balance-sweeps/2026-12-07-fix-round-3.md, prewritten code studio-code/S-127/, prompt S-127
+- [x] Mr. Scott runs S-127 (Lab only), syncs; Claude tests it (Studio f9aa406, Test 64: passed)
+- [x] Fix round 4: Hard rule 3 on W8-L3, W5-L2, W4-L4 (W8-L4 on the line). Then game-feel decisions and the Power Plan lock (done Dec 9: S-139 to S-141 built and tested; plan locked)
+  - FIRST ITEM (Test 69, Dec 7): the Rail stack. Mr. Scott and his son won Mistveil Gorge Expert with three Rails, a Lens and a Frost Totem, no Anchor lost. Add their two layouts to the Lab as fixed test plans (a "human Rail plan"); Mr. Scott chose (Dec 7): make the Rail hit less hard (not a limit or a price change). Test Rail damage cuts (for example x0.85, x0.8, x0.7, base and upgrades and specialties) on every level with the Rail (World 3 on), in the game and the Lab stand-ins; retune level health only where needed. Evidence: his win had Rail 267 kills, Tesla 69, Acid 22, Archer 11, Ember 2. Goal: the three-Rail plan lands near the ramp while plans without Rails do not move
+  - [x] Setup and pilot (Dec 7 and 8, Opus): tools/power-plan/round4/ (rail_patch.py, run_world.sh, rail_stack.mts, README). Mr. Scott (Dec 8): try the Rail damage cut alone, no change to the Lab targets. Pilot: W4-L4 Hard passes the no-Rail check at x0.8; Mistveil Gorge Expert three-Rail plans fall from Anchor 84-89 to 32-73 at x0.85
+  - [x] Helpers done (Dec 8, Sonnet, one per world, branches claude/round4-w4 to w8): factors 1.0, 0.9, 0.85, 0.8, results in tools/power-plan/round4/results/w#/SUMMARY.md
+  - [x] RANK 1, closed Dec 9 by Test 71 (Test 70, Dec 8; fixed by S-139 and S-140, built and tested on Studio b21e770): the real game has no kill cap, so a student can stop reading and coast on kill crystals (son reached Wave 13 on Mistveil Gorge Normal with 7 words read). Mr. Scott (Dec 8): do the kill cap (40 a wave, Dec 4 decision) and the Rail cut together, with one Worlds 1 to 3 health retune for both. Check reading share of crystals at every difficulty in the Lab
+  - Decided (Mr. Scott, Dec 8): option 1, the cap stops kill pay for the rest of the wave, shown by a speedometer-style gauge on the left side ("Kill crystals 32/40", full: "Read to earn more!"), plus a one-time tutorial tip the first time it fills. Gauge and tip are AI Studio's (student screen); Claude prewrites the engine numbers it reads
+  - [x] Opus: collected, Rail x0.85, cap 40 a wave (by world after World 3), 64 cells retuned once, studio-code/S-139, prompts S-139 and S-140 (report docs/balance-sweeps/2026-12-08-fix-round-4.md)
+  - [x] Mr. Scott runs S-139, then S-140 (Sync now); Claude tests both (Studio b21e770, Test 71: passed)
+  - [x] Opus (Dec 9): Power Plan starting health for Worlds 4 to 8 at Rail x0.85 and the leftovers (W4-L5 thin was the missing Sentinel Lens in World 4; W5-L2 Lava Drake x0.6; W7-L1 Gunship x0.5; W8-L4 Prism Drake x0.35; W6-L2 passes on 16 seeds). studio-code/S-141, prompt S-141, report docs/balance-sweeps/2026-12-09-power-plan-after-round4.md
+  - [x] Mr. Scott runs S-141 (Lab only) after S-139 and S-140; Claude checks the files and two Lab hashes (Studio b21e770, Test 71: passed)
+  - [x] Claude in Chrome: dropped (Mr. Scott, Dec 9). The first trial connected, but Mr. Scott still has to start each side and play each change, so it saves no time. Keep saying "Run S-##" in AI Studio by hand. Do not raise it again unless a session can run AI Studio with no one at the computer
+  - Plan (Mr. Scott, Dec 7): run it split across 4 or 5 Sonnet cloud sessions, one per world (Worlds 4 to 8), each on its own computer. Each copies the Studio, runs its world's cells and pushes results to its own branch (`claude/round4-w#`); the main Opus session collects them, decides fixes and is the only one that writes to main. Start after Mistveil Gorge is playable. Try a small run first to check setup cost
+- [x] Power Plan tab note "4-seed tune" to "8-seed tune": written as S-133 (Dec 7) so it rides in the batch
+
+## Balance and playtests
+
+  - [x] Batch A: S-108, S-109, S-110 synced (Studio 9e5f352); Claude reran the same-numbers checks, all identical (Test 57, Dec 6)
+  - [x] S-111 synced (Studio 82d82d1) and passed (Test 60, Dec 6)
+  - [x] Batch B: S-112 and S-113 synced (Studio 56466e2) and passed; files match studio-code byte for byte, same numbers, 2.0x to 3.2x faster on 4 cores (Test 62, Dec 7)
+- [x] Wave redesign (Opus): done Dec 2 (S-46 to S-51). start from docs/balance-sweeps/2026-12-02-full-run-after-S-43.md. One level at a time; Claude tests each wave list on the Lab robot (8 rolls) before writing its prompt. Each level gets its own list for that one difficulty, so its other difficulties do not move.
+  - [x] S-46 (a level can have its own wave list for one difficulty) and S-47 (W1-L4 Hard waves, 0.66): passed Dec 2
+  - [x] S-48 (W1-L2 Hard waves, 0.63; BUILD.md sync rule): passed Dec 2
+  - [x] S-49 (W1-L3 Expert 0.72): passed Dec 2
+  - [x] S-50 and S-51 (Expert W1-L5, W2-L1 health; W2-L2 to W2-L5 Expert Wave 1 lists): passed Dec 2
+  - W3-L1 Expert moved to the hero power item: random wins already on target (23 to 25%); only its Anchor is too high (90 to 97%)
+  - [x] Claude tested it on the robot (Test 30) and wrote S-52 (Dec 2)
+  - [x] Mr. Scott ran S-52 and synced; Claude ran the full Lab on seeds 101 and 202 (passed Dec 2, Test 31)
+  - [x] Retune the 8 cells 10+ points off random plans win: Claude tested on 8 rolls and wrote S-53 (Dec 2, Test 32)
+  - [x] Mr. Scott ran S-53 and synced; full Lab run passed and borderline cells left as they are (Dec 2, Test 34)
+- [x] Wave design rules written in BALANCE-RESULTS.md (Dec 2), so new levels start on target
+
+## Tutorial
+
+- [x] Mr. Scott runs S-54 (tutorial ends with "keep reading" instead of forcing Wave 1; reported Dec 2) and syncs now; Claude tests it (passed Dec 2, Test 35)
+
+## Victory finish
+
+- [x] S-55 victory finish: passed (Dec 2, Test 36)
+
+## New levels and towers
+
+- [x] Mr. Scott approved the plan (Dec 2), plus a Flamethrower for the World 3 boss level
+  - [x] S-56 new map and S-56b (Lab robot spots): passed Dec 2, Test 37
+  - [x] S-57 Acid Sprayer: passed Dec 2, Test 37 (button picture missing; S-60)
+  - [x] S-58 Crag Troll (Regen) and Granite Shellback: passed Dec 2, Test 37
+  - [x] S-59 waves and balance designed on the robot over 8 rolls (Dec 2)
+  - [x] S-59, S-60, S-61: passed Dec 3, Test 38
+  - [x] S-62 (Loadout and Intel on screen) and S-63 (Anchor label): passed Dec 3, Test 40
+  - [x] Mr. Scott plays Stonewatch Pass once on Normal (Dec 10: covered by later play): does the map feel different, and do the troll and Shellback feel fair
+  - [x] Claude wrote and checked the word list (Dec 3, 0 flags) and wrote S-64 (code for u_e and e_e) and S-65 (words, clips, level on the borrowed map)
+  - [x] Mr. Scott ran S-64 to S-67; all passed (Test 41, Dec 3)
+  - [x] S-68: speak mode checks the long u in cube, cute, use (passed Dec 3, Test 42)
+  - [x] Claude wrote S-69 (map), S-70 (Fire Foam Tower), S-71 (Rime Hound, Spire Wyvern) (Dec 3)
+  - [x] Mr. Scott ran S-69, S-70, S-71; all passed (Test 42, Dec 3)
+  - [x] Claude designed W3-L3 waves on the robot over 8 rolls (Dec 3) and wrote S-72 (robot fast-pack fix) and S-73 (waves and balance)
+  - [x] Mr. Scott ran S-72 and S-73 and synced; both passed (Test 43, Dec 3)
+  - [x] Claude tested the Rail stack on the robot and wrote S-74, S-75, S-76 (Dec 3, Test 44)
+  - [x] S-74 and S-75 cancelled (replaced by S-78); S-76 cancelled (replaced by S-79) (Dec 3 and 4)
+  - [x] Fable review of the battle simulator in and checked (docs/FABLE-RECOMMENDATIONS.md, docs/FABLE-CHECK.md, Dec 3)
+  - [x] Claude wrote the robot fix plan (docs/BOT-FIX-PLAN.md) and step 1 as S-79, Rail field limit 3 (Dec 4)
+  - [x] S-77, S-78 and S-79 run, synced and passed (Test 45)
+  - [x] Mr. Scott and his son play Skyreach Bridge Expert after S-79 (Dec 10: covered by later play)
+  - [x] Step 2 prototyped on scratch; S-80 and S-81 written; golden plans saved (Dec 4)
+  - [x] S-80 and S-81 passed; golden plans 0 moved (Test 46)
+  - [x] Claude drafted the test plans and wrote S-82 and S-83 (step 3, Dec 4)
+  - [x] Mr. Scott ran S-82 and S-83 and synced; Claude tested both (Test 47, Dec 4)
+  - [x] Claude tested step 4 on a scratch copy and wrote S-84, Rail openings out of the random plans (Dec 4)
+  - [x] Mr. Scott runs S-84 and syncs; Claude tests it (passed, Test 48)
+  - [x] Claude tested step 5 habits on a scratch copy and wrote S-85, S-86 and S-87 (Dec 4)
+  - [x] Mr. Scott runs S-85, S-86 and S-87, then syncs once; Claude tests them (passed, Test 49)
+  - [x] Robot fix plan step 6 tested on scratch and written as S-88 (creature health spread, Dec 4)
+  - [x] Mr. Scott runs S-88 and syncs; Claude tests it (passed Dec 4, Test 50)
+  - [x] Mr. Scott plays one level per world on the new build (Expert, Dec 4)
+  - [x] Robot fix plan step 7, first part: World 3 Expert, S-89 written (Dec 4)
+  - [x] Mr. Scott runs S-89, syncs, plays World 3 Expert (all three first try, Dec 4)
+  - [x] Step 1: power sheet for all 8 worlds (Opus, Sheets artifact, Dec 5): https://claude.ai/artifact/4nC1j7Xto4nPVeztX3Jn6R
+  - [x] Economy decided (Mr. Scott, Dec 4): reading 60%+ of crystals everywhere, kill cap 40 a wave, reading pay x1.15 a world from World 4
+  - [x] Step 1b: map coverage score for every built map (Dec 5, Maps tab)
+    - [x] World 4 first pass (Dec 5): ramp reachable; Rails carry, Fog must-have on L4, Net unused
+    - [x] Test range fixes (Dec 5): damage matched to time in reach (fix D) wins; price and Piercing Rail lock do not (docs/balance-sweeps/2026-12-05-step2-range-fixes.md)
+    - [x] Mr. Scott: decision A (approve fix D) (approved Dec 5)
+    - [x] Apply D to the sheet; resize planned Harpoon, Flak, Mortar; second armor plus flier answer for W2-L5 and W4-L1 (Dec 5: Overcharge Beam and Anchor Harpoon pierce armor; Grounding Nets; yardstick 15.5)
+    - [x] Rerun World 4 after the fix (Dec 5): Overcharge pierce and Grounding Nets modeled, Flamethrower in the alarm (not a must-have). Rails still the easy answer on W4-L1 and W4-L4; Mortar, Flak, Harpoon, Net nearly unused (docs/balance-sweeps/2026-12-05-step2-w4-rerun.md)
+    - [x] Size check planned towers against built ones under D (Dec 5): Flak damage x2.1, Mortar x1.8, Net price x0.88; Harpoon level (docs/balance-sweeps/2026-12-05-step2-size-check.md)
+    - [x] Rail Turret limit 2 and Barnacle Brute armor 0.4 tested (Dec 5): neither helps, both dropped. World 4 Hard and Expert rerun on 4 seeds: no-Rail rule passes 8 of 10 (fails W4-L1 and W4-L4 Expert only)
+    - [x] Rule 3 on Expert decided (Mr. Scott, Dec 5): Expert passes when a well-planned defense wins without the tower; Hard keeps the strict rule. Lab confirmed Claude's W4-L1 Expert numbers (100/87, without Rails 60/50)
+    - [x] S-94 to S-97 built (Studio d263322, Dec 5)
+    - [x] Handoff (Dec 5, saves Claude credits): Mr. Scott runs the Lab tabs from S-94 to S-97 in AI Studio (Lab Size Check, planned towers, World 4 and Worlds 5 to 8 Power Plan tabs), then pastes Copy results to a short Sonnet chat
+    - [x] Claude reviewed the Worlds 5 to 8 Lab run and wrote S-98 and S-99 (Dec 5, docs/balance-sweeps/2026-12-05-lab-w5-8.md)
+    - [x] Mr. Scott runs S-98 (sync now), then S-99 (sync); checked Dec 5, Deep Lurker Size Check passes
+    - [x] Worlds 5 to 8 rerun after S-98, run by Claude (Dec 5)
+    - [x] Opus: second fix round decided and tested on scratch (Dec 5, docs/balance-sweeps/2026-12-05-fix-round-2.md); prompt S-100
+    - [x] Mr. Scott runs S-100 (sync now); Sonnet checks it and reruns all Worlds 5 to 8 with the control rule (done Dec 6, docs/balance-sweeps/2026-12-06-lab-w5-8-s100-review.md)
+    - [x] Round 3 (Dec 7): Tune on 8 seeds; Ion Beam Phase Break; Jet Trooper speed 2.0; W7-L4, W8-L3, W8-L4 wave cuts; W7-L1 Chrono, W8-L1, W8-L2, W7-L4 now pass on Hard; Expert passes 25 of 25; World 4 rerun done (prompt S-127)
+    - [x] Round 4 leftovers (Hard rule 3): closed by fix round 4 and S-141 (Dec 9)
+    - [x] (Folded into fix round 4, Dec 9) Round 4 inputs from the second pass of round 3 (docs/archive/fix-round-3-second-pass/REPORT.md, tested on 8eddb92, not built): the robot counts a laser tower as its air answer against laser-proof fliers (fix: the air answer must do at least half damage to each flier); Drone Bay x1.6 damage to fliers as its job; Nova Bomb x0.8 and Starfall x0.95; a "Without Plasma" alarm run (Plasma does 33 to 41% of damage on four World 6 and 7 levels); with Phase Break in, check W7-L4 and W6-L3 Rail on Hard after S-127 is built
+    - [x] Mr. Scott reruns Size Check and Power Plan Worlds 5 to 8 (replaced: Claude ran them headless in fix rounds 3 and 4)
+    - [x] Paper splash credit: dropped (the Lab replaced the paper model, Dec 9). Harpoon's job moves to the W4-L1 brief
+    - [x] Worlds 5 to 8 on the robot: pass after fix round 4 (Dec 9)
+  - [x] Step 3: Mr. Scott decided game feel (Dec 9): Piercing Rail stays open from W2-L2; reward upgrades as planned (specialty A opens at the next world's Level 1); no breather waves
+  - [x] Step 4: plan locked (Dec 9, POWER-PLAN.md "Locked plan"; Locked tab in docs/power-plan.xlsx). Numbers: Studio Lab planned data at b21e770
+  - [x] Step 5: retune Worlds 1 to 3 once, to the plan
+    - [x] Claude (Opus, Dec 9): fix D and Piercing Rail pierce 3 in the game data, 64 cells retuned on 4 seeds, studio-code/S-142, prompt S-142 (docs/balance-sweeps/2026-12-09-step5-retune.md)
+    - [x] Mr. Scott: run S-142 in AI Studio and sync (Studio e7e0fa2)
+    - [x] Claude: test S-142 against its list (Test 72, passed Dec 9)
+    - [x] Mr. Scott plays one Expert level per world (Dec 9): W1-L5 about right, W2-L4 a little easy but acceptable, W3-L4 feels good. Health stays
+    - [x] World 4: W4-L1 Waves 1 and 2 use one opening each (old, then new), then both (Claude, Dec 9). Tested on the robot in the W4-L1 brief (Dec 10): two roads are not harder than one, so no power cut
+    - [x] W4-L1 Saltglass Shore brief (Opus, stage 1, Dec 10, docs/BRIEF-W4-L1.md): two-rift map S1 (coverage 0.94, roads 1,935 and 1,954 px, join at 42%), Harpoon job (fliers first, pin 1.5 s; robot air-bonus fix), Reef Crab, Gull Swarm, seven waves (18% fliers, labeled), draft health Easy 0.11, Normal 0.23, Hard 0.265, Expert 0.265, rule 3 passes on 2 seeds, World 4 rules, order bank of 48 (0 flags). Tools tools/power-plan/step8w4/
+    - [x] Mr. Scott answered (Dec 10): keep Reef Crab; keep the Harpoon pin; keep the rift B warning in a recorded voice, no computer voice
+    - [x] AI Studio fixed the Balance Lab issues (Studio bc558cd); Claude tested it (Test 82). Left for S-163: Reef Crab and Gull Swarm INTEL, the missing-INTEL warning, the Harpoon in the AIR and DMG lists
+    - [x] W4-L1 art banked (Studio e11ea87, Dec 10): map painting with both rifts and the lighthouse, Harpoon Gun, Reef Crab, Gull Swarm. The harpoon line effect is drawn in code in S-163
+    - [x] W4-L1 stage 2 prewrite (Opus, Dec 10): S-159 to S-164 written and tested on a scratch copy of Studio e11ea87 (studio-code/S-159, S-160, S-161, S-163, S-164; S-162 is AI Studio's trace). Test 82 Lab leftovers folded into S-163. Expert draft health rebased to 0.25
+    - [x] Mr. Scott, Words sitting: run S-159, S-160, sync (done Dec 10)
+    - [x] Mr. Scott: the listening page for Saltglass Shore (stage 4): done Dec 11, no changes needed
+    - [x] Mr. Scott, World sitting: run S-161, S-162, S-163, S-164, sync (done Dec 10). Claude tested all six (Test 83, Studio 65171d5: passed)
+    - [x] Mr. Scott: S-165 synced (Studio c5ed3b8) and Saltglass Shore played (stage 8, Dec 11): "everything felt good"
+    - [x] Workflow review decided (Mr. Scott, Dec 11): no sync trial and no direct delivery; the time saved is not worth the risk. The prompt workflow stays
+    - [x] Claude (stage 6, Test 83): World sitting tested, traced roads scored 0.96, final health set (S-165). Stage 9 closed Dec 11 (golden plans saved). 16-seed rule 3 and Golem killbox check not run; left for after student play
+    - [x] W4-L2 The Mirror Shoals brief (Opus, stage 1, Dec 11, docs/BRIEF-W4-L2.md): Mirror Pool map (coverage 0.93, roads 1,850 px, shared 20%), Laser Turret with the skip rule, Mirror Crab, Deep Lurker, seven waves (Reef Crabs trimmed for rule 3), draft health Easy 0.25, Normal 0.33, Hard 0.285, Expert 0.30, Kill box test plan checked, order bank of 48 (0 flags). Tools tools/power-plan/step8w4l2/
+    - [x] Mr. Scott answered (Dec 11): Laser never aims at a Mirror Crab, intel card says why; towers on the pool island; both rifts from Wave 1
+    - [x] Claude (Opus, stage 2, Dec 11): W4-L2 prewrite on Studio c5ed3b8 (S-166 to S-170; studio-code/S-166, S-167, S-169, S-170; S-168 is AI Studio's trace) and the W4-L2 art list (docs/ART-LIST-W4.md)
+    - [x] Mr. Scott: bank the four W4-L2 art pieces (synced with the World sitting, Studio eff4008)
+    - [x] Mr. Scott (stage 3, Words): run S-166, then S-167 (Studio fb4d3eb)
+    - [x] Claude rebuilt the listening page (Dec 11, 210 clips under Changed only; Saltglass Shore's level section added, Test 85 problem 2)
+    - [x] Stage 4 (Listen, Dec 11): four wrong, all ou runes (bround, clouch, houn, snoun); re-record S-174 written
+    - [x] Mr. Scott (stage 5, World): run S-168, S-169, S-170, sync (Studio eff4008)
+    - [x] Claude (stage 6, Test 85): all five passed; roads score 0.91; final health Expert 0.29 (S-171); rule 3 on 4 seeds passes on Hard (16 seeds not run: rougher balance until students play); Kill box 8, 8, 3, 0 of 8; golden plans saved
+    - [x] Mr. Scott (stage 7, Dec 11): ran S-171, S-172, S-173, S-174, synced once (Studio ff8e643); the four re-recorded runes passed his listening check
+    - [x] Mr. Scott (stage 8, Dec 12): played fine, "maybe a tiny bit easy", and he thinks every level is a tiny bit easy (see the balance note under Do soon). No mic words reported
+    - [x] Claude: tested S-171 to S-174 (Test 86, all passed)
+    - [x] Claude (stage 9, Dec 12): W4-L2 The Mirror Shoals closed. Health stays as is
+    - [x] W4-L3 Siren Reef brief (Opus, stage 1, Dec 11, docs/BRIEF-W4-L3.md): braided reef map (coverage 0.86, two equal strong areas, shared 21%), Mortar, Siren (heals like the Weaver), Tide Runner, planned waves with one Tide Runner alone first, draft health Easy 0.24, Normal 0.32, Hard 0.285, Expert 0.285, rule 3 passes (Hard 6 seeds), Kill box 8, 8, 2, 0 of 8, words 0 flags (moist dropped, six runes swapped), order bank of 48 (0 flags). Tools tools/power-plan/step8w4l3/
+    - [x] Mr. Scott answered (Dec 12): Tide Mortar; roads cross; Siren heal is a teal ring and teal flash, no sound
+    - [x] Claude (Opus, stage 2, Dec 12): Words sitting prewritten on Studio f1bfa47: S-175 (studio-code/S-175) and S-176 (studio-code/S-176 plus clips). docs/word-ipa.json now has the 409 World 4 clips of W4-L1 and W4-L2
+    - [x] Mr. Scott (stage 3, Words): run S-175 (done Dec 12), then S-176 (running Dec 12), sync (built, Studio log Dec 11)
+    - [x] Claude: S-175 and S-176 tested (Test 88, Studio ae16243): all passed; 233 Siren Reef keys added to docs/word-ipa.json; listening page and learning card page rebuilt
+    - [x] Mr. Scott (stage 4): listening check of Siren Reef done Dec 12, no wrong sounds marked
+    - [x] S-177 (tested, Test 90): split nt and nch tiles in point, joint, haunt, taunt, launch; run with the World batch
+    - [x] Claude (Opus, stage 2, World, Dec 12): art list (docs/ART-LIST-W4.md, Level 3), S-182 map trace, S-183 Tide Mortar, healer rule, Siren, Tide Runner (studio-code/S-183), S-184 waves and draft health (studio-code/S-184); unit 6 of 6, browser 10 of 10 at both sizes, golden plans 0 moved
+    - [x] Mr. Scott (stage 5, World): banked the four W4-L3 pictures, ran S-182, S-183, S-184, synced (Studio 2ad4266, 19b5501)
+    - [x] Claude (stage 6, Dec 12, Test 91): all three passed; traced roads score 0.87; final health stays Easy 0.24, Normal 0.32, Hard 0.285, Expert 0.285; rule 3 passes; kill box (World 4 level 3 of 5) wins Easy 8, Normal 8, Hard 6, Expert 4 of 8 (the Mortar joins it; without it 8, 8, 4, 0); golden plans saved, 0 moved. No Build C needed
+    - [x] Mr. Scott (stage 8, Play, Dec 12): "the play was good"; the map art was a little too cartoon (drifted that way before). No mic words or kill box result reported
+    - [x] Claude (stage 9, Dec 12): W4-L3 Siren Reef closed. Health stays Easy 0.24, Normal 0.32, Hard 0.285, Expert 0.285 (golden plans saved in Test 91). World 4 map style lock written (docs/ART-LIST-W4.md, AI-STUDIO.md decisions)
+    - [x] W4-L4 Barnacle Wreck brief (Opus, stage 1, Dec 12, docs/BRIEF-W4-L4.md): early-merge fold road past a wreck (coverage 0.90, roads 1,950 px, shared 86%, two strong areas), Poison Fog (damage x0.7: at the planned numbers it carried Hard, gap 30), Barnacle Brute, Jelly Drifter, Mist Stalkers back (question 1), one Jelly Drifter alone first, draft health Easy 0.16, Normal 0.21, Hard 0.28, Expert 0.285, rule 3 passes (Hard 6 seeds), Golem trap wins Expert 8 of 8 (question 3), words 0 flags (four runes swapped), order bank of 48 (0 flags, 14 new clips). Tools tools/power-plan/step8w4l4/
+    - [x] Mr. Scott answered (Dec 12): Mist Stalkers stay as drafted; bright yellow-green fog with bubbles; he tests the Golem trap at his play check. Water: open deep water is no-build on new maps from W4-L4 on (closed levels stay as tuned)
+    - [x] Claude (stage 2, Words, Dec 12): S-186 (oo two sounds, ew, ue, ea as in head; 60 words, 24 runes, 0 flags; 7 of 7; mic fixtures unchanged; browser 5 of 5 at both sizes) and S-188 (48 orders, 0 flags, 5 of 5; 203 word clips, 18 order clips, snd:oo_book, 4 rule clips) prewritten in studio-code/. W4-L4 art list with the style lock in docs/ART-LIST-W4.md (open sea only on two thin edges)
+    - [x] Mr. Scott (stage 3): ran S-186, S-187, S-188 and synced (Studio 6bd9bff, da28daf). Still to do in spare AI Studio time: bank the four W4-L4 pieces (docs/ART-LIST-W4.md, Level 4)
+    - [x] Claude (Test 92, Dec 12): S-186 to S-188 passed; listening page (226 changed) and learning card page rebuilt
+    - [x] Mr. Scott (stage 4): listening page done Dec 12: twow and wole wrong
+    - [x] Mr. Scott: run S-188B (re-record twow and wole), sync; Claude checks only those two clips moved (Test 94: passed; Mr. Scott's ear: no wrong sounds)
+    - [x] Claude (Opus, stage 2, World, Dec 13): S-197 map trace (AI Studio), S-198 Poison Fog, Barnacle Brute, Jelly Drifter, zap rule (studio-code/S-198), S-199 waves and draft health Easy 0.16, Normal 0.25, Hard 0.28, Expert 0.285 (studio-code/S-199); 6 of 6, browser 14 of 14 at both sizes, rule 3 passes
+    - [x] Mr. Scott (stage 5, World): banked the four W4-L4 pictures, ran S-197 to S-199, synced (Studio 359f602, d56f7c4). Reported towers can be built on the mast, crates and rocks
+    - [x] Claude (stage 6, Opus, Dec 13, Test 98): all three passed (code equals the tested copy; browser 14 of 14 at both sizes); roads shared 83 to 88% (sketch 86%); Barnacle Wreck ground traced (618 spots, game equals the rule); final health Easy 0.16, Normal 0.30, Hard 0.28, Expert 0.30; rule 3 passes (no Fog 45 to 35). S-200 prewritten (studio-code/S-200). Golem trap left to Mr. Scott's play
+    - [x] Mr. Scott (stage 7, Build C): ran S-200, synced (Studio 7722e98)
+    - [x] Mr. Scott (stage 8, Play): Barnacle Wreck on Normal, 10 words on the mic, three lines back. Expert done Dec 13 (Golem trap: easy first try; no Golem: lost to the last creature, would win next time)
+    - [x] Claude (stage 9, Dec 13, Test 99): S-200 passed (code equals studio-code; ground 618 and 618, 0 differences; 14 of 14 at both sizes; health 91, 67, 45, 29 on the live build); golden plans saved; W4-L4 closed. Mr. Scott on Normal (about a 60% reader): easy with the Golem trap; lost twice with no Golem and no Fog on the last wave. No change
+      - [x] Claude (Opus, Dec 12, Test 92): audit of all 20 maps (placement-check.html); S-189 (one ground rule, Basic Training, W1, W2) and S-190 (W3, W4, old colour test removed) prewritten in studio-code/ and tested (game equals the Python rule, Lab spots all legal)
+      - [x] Mr. Scott: run S-189, then S-190, then sync (Studio 68420c7); placement check on the live site (Dec 12: W2-L3, W2-L5, W1-L4, W3-L1, W3-L4 notes)
+      - [x] Claude (Test 93): S-189 and S-190 passed; Lab run on the new ground, 76 cells, saved in tools/placement/retune/ (health not shipped: ground fixes first)
+      - [x] Claude (Opus, Dec 12): prewrite S-191, retraced ground for W2-L3 (rift ledge, Anchor rock), W1-L4 (strip by the ruin wall), W3-L1 (inside the bends, top grass; check the traced road), W3-L4 (ledge up to the cliff foot); pictures for Mr. Scott (studio-code/S-191, placement-check.html S-191 section; 84 of 84, game equals rule)
+      - [x] Mr. Scott: run S-191, sync (done Dec 12, Studio f293026; Claude's Test 94 passed)
+      - [x] Claude (Sonnet, Dec 12): reran the Lab after side on Studio db7252d (76 cells, tools/placement/retune/retune_db7252d.jsonl); wrote S-192 (studio-code/S-192: 16 health lines, 39 of 76 cells move). W4-L2 decided: keep the water closed, cut health (Easy 0.25 to 0.114, Normal 0.33 to 0.218)
+      - [x] Fable difficulty review done and merged (docs/FABLE-DIFFICULTY-RECOMMENDATIONS.md, Dec 13). S-192 cancelled. Mr. Scott played Furnace Core Normal, Easy, Mirror Shoals Normal, Easy and Dawnbreak Expert (Section 6)
+      - [x] Mr. Scott: run S-193 (Furnace Core Normal 0.27, Mirror Shoals Easy 0.22, bonus waves on W1-L5 and W2-L5), then S-194 (Lab robot spot repair), sync once
+      - [x] Claude: test S-193 and S-194; rerun the four calibration cells on the synced build (Test 95, Studio 95f5103, Dec 13: passed, all four cells equal)
+      - [x] Mr. Scott: one play of Mirror Shoals Easy at 0.22 to confirm (Dec 15: easy, as it should be)
+      - [x] **Rift Locks on Easy and Normal (Claude, Opus, before any more health work):** locks keep asking for accuracy; the Forge focuses Easy words on the open locks from the first word (most recent misses first), missed words come back soon, and the Easy bar may drop a little. Target: an Easy level under 15 minutes for the weakest readers. At about 15 minutes with a lock still open, the student keeps playing (Mr. Scott, Dec 13). Prewrite as S-195 (docs/DESIGN.md 5.1)
+        - Written Dec 13 (Opus): studio-code/S-195, Easy 5 of 7, focus 85% Easy and 75% Normal from the first word, missed word back after 3 words; 129 of 129, browser 12 of 12, Hard and Expert Lab identical
+      - [x] Mr. Scott: run S-195, sync now (Studio 83e5000). Played Mistveil Gorge Easy at about half right: 63 words, 52%, every lock closed. His call: length does not matter, "until they get it"
+      - [x] Claude: test S-195 (Test 96: code matches) and write S-196 (Easy locks 80% of the level's window)
+      - [x] Mr. Scott: run S-196, sync now; check Mistveil Easy counters read 0/8
+      - [x] Claude (Sonnet): test S-196 (Test 97: passed, Studio 8993f1e)
+    - [x] W4-L5 brief (Dec 13, docs/BRIEF-W4-L5.md): W4-L5 is the World 4 boss level (Leviathan Deep); roads that never meet, Anchor in the middle, two deep bays; Net Boat, Eel Strike, Leviathan 1,600, wraiths east road only. Golem trap 0 of 8 on Expert on this map. Draft health Easy 0.06, Normal 0.10, Hard 0.09, Expert 0.11
+    - [x] Mr. Scott answered the W4-L5 questions (Dec 13): wraiths visible on Easy only, Net Boat anchored, Leviathan on the east road
+    - [x] W4-L5 stage 2 Words prompts (Dec 13, Sonnet): S-201 words and S-202 orders, Seal and clips written and tested, ready for Mr. Scott
+    - [x] W4-L5 stage 3 Build A (Dec 13): Mr. Scott ran S-201 and S-202, synced (Studio ae13bf5); Test 100 passed both
+    - [x] W4-L5 stage 4 listening page rebuilt (Dec 13): Changed only shows the 114 new clips
+    - [x] Mr. Scott: listen to the 114 new clips (Changed only, Play changed, Copy my list) and paste the list to Claude. Batched (Dec 15): he listens to several levels' clips in one sitting (closed Dec 23: he reported on Dec 22 that every earlier word passed)
+    - [x] W4-L5 stage 2 (Sonnet, Dec 13): World prompts written and tested on scratch copies: S-204 creatures, S-205 Net Boat and deep water, S-203 map (AI Studio traces), S-206 waves, draft health and two-road robot (studio-code/S-204 to S-206); W4-L5 art list (A map, B Net Boat, C Eel Strike, D Pirate Wraith, E Leviathan) in docs/ART-LIST-W4.md
+    - [x] W4-L5 stage 5 Build B (Dec 13): pictures banked, S-204, S-205, S-203, S-206 run, synced (Studio c231533)
+    - [x] W4-L5 stage 6 Test (Dec 13, Test 101): passed; S-207 (tower ground, final health) written
+    - [x] W4-L5 stage 7 Build C (Mr. Scott): ran S-207, synced (Studio 46316dc)
+    - [x] Fable answer and Mr. Scott's dial tests (Dec 13, docs/fable-w4l5-expert/ANSWER.md): Expert 0.115 too easy; decision 0.20
+    - [x] Claude (Dec 13): S-208 Expert 0.20, S-209 Lab Harpoon aim, S-210 his Expert win as the Lab's saved plan plus one east Lens for the robot, S-211 Lens kills on the end screen; prewritten and tested together on 46316dc
+    - [x] Claude (Test 102, Dec 13): S-208 to S-212 passed on Studio 34ea773, Lens row on the end screen checked in the browser, golden plans saved for W4-L4 and W4-L5
+    - [x] Smart-plan trial (Dec 13, Opus, docs/STUDIO-TESTS.md): two helper plans beat his Expert win (best about 10% more health); Expert 0.20 stands
+    - [x] Mr. Scott (Dec 13): W4-L5 Normal 0.16, Hard 0.14 approved
+    - [x] Mr. Scott (Dec 13): Expert is judged with a 95% reader. W4-L5 Lab at 95%: his plan reaches half the Anchor near 0.17 to 0.18 (engine estimate)
+    - [x] Mr. Scott (Dec 13): W4-L5 Expert 0.18, Lab Expert reads 95%. Claude prewrote and tested S-212 (studio-code/S-212)
+    - [x] Mr. Scott: ran S-208 to S-212, synced (Studio 34ea773); Normal play won at 77%, felt good, all three powers in the Final Wave
+    - [x] Mr. Scott (Dec 13): W4-L5 Normal with a learning reader (50% early, fluent by the end, about 70%) felt right; Expert counted from his 0.20 dial win. He reports only problems from now on (no three lines)
+    - [x] W4-L5 closed (stage 9, Test 102). World 4 complete
+    - [x] W4-L5 stage 4 listening (Mr. Scott, parked Dec 13): Changed only list of the 114 new clips, whenever he is ready (closed Dec 23: he reported on Dec 22 that every earlier word passed)
+    - [x] Claude (look prompt, Dec 12): S-187 makes the laser (4 to 9.6 px with a glow), the Flamethrower (a flickering cone of fire) and Flak shots (dark shell, bright trail, smoke puff) easy to see; look only. Claude read the drawing code for these three; screenshots of every tower firing come with the S-187 test
+    - [x] Mr. Scott, when convenient: listen to the Saltglass Shore section on the listening page (never on the page before Dec 11) (closed Dec 23: he reported on Dec 22 that every earlier word passed)
+    - [x] W3-L5 and W3-L6 World batches: Storm Flak and Firestorm show locked, "Opens in World 4" (reward upgrades, Dec 9; Tests 75 and 80)
+    - [x] W3-L5 brief (Opus, Dec 9, docs/BRIEF-W3-L5.md): map sketched and scored (coverage 0.95, 2,153 px), Flak, Storm Hawk and Ice Gargoyle numbers from the locked plan, seven waves designed on the robot (49% fliers), draft health, rule 3 passes on 16 seeds. Tools tools/power-plan/step6/
+    - [x] Mr. Scott answered (Dec 9): keep the Wave 7 hawk finale; build battle orders with W3-L5 as written (48 orders)
+    - [x] Mr. Scott: run S-143 (map; also fixes Stormspire Keep's picture, Test 73 problem 1) and sync (Studio 5f7a76a)
+    - [x] Claude (Dec 10): prewrite S-144 (Flak air-only rule, Storm Flak lock, Storm Hawk, Ice Gargoyle, sprites, intel, Lab lockedSpecs on real levels): studio-code/S-144, Test 74
+    - [x] Claude (Dec 10): prewrite S-145 (waves, health, rule 3) on the sketched road: studio-code/S-145. On hold for the trace
+    - [x] Claude (Dec 10, Test 75): trace checked (coverage 0.99); S-145 rechecked on the traced road, Hard 0.27 to 0.275, rule 3 passes on 16 seeds
+    - [x] Claude (Dec 10): prewrite S-146 battle orders (48 orders, tap the missing word, 3 a battle, Lab pay; 8 new clips): studio-code/S-146
+    - [x] Mr. Scott: run S-144, then S-146, sync (Studio 4a2a72c); Claude tested them (Test 75, passed)
+    - [x] Mr. Scott: run S-145 and sync (Studio 169eaa7)
+    - [x] Claude: test S-145 (Test 76, passed; golden plans saved)
+    - [x] Mr. Scott played The Silver Crown (Dec 10): felt ok, Flak helped, battle order cards fine. Mic words fine (every miss was his own reading); "scrape" has no click
+    - [x] Close W3-L5 (stage 9, Test 76).
+    - [x] Claude (Dec 10): S-147 prewritten (mic end-of-speech line follows room noise; Mr. Scott's TV test found 3 to 5 second waits): studio-code/S-147
+    - [x] Mr. Scott: run S-147 and sync (Studio c5b1b93). Claude tested it (Test 77, passed)
+    - [x] Mr. Scott: S-147 by hand (Dec 10: mic check ok): TV on, 5 mic words after the first; TV off, same
+    - [x] Mr. Scott's decision (Dec 10): crystal limit of 1,000. Claude: Lab check on all 64 cells (Normal to Expert under 1,000; Easy best plans pass it late, numbers unchanged with the limit on), S-148 prewritten (studio-code/S-148)
+    - [x] Mr. Scott: ran S-148 and synced (Studio 7f01bb1). Claude tested it (Test 78, passed)
+    - [x] W3-L6 Stormspire Keep brief (Opus, stage 1, Dec 10, docs/BRIEF-W3-L6.md): map K5 (coverage 0.94), Flamethrower, Frost Witch, Frostfang Wyrm (1,400, torn wing), seven waves (16% fliers), draft health, rule 3 on 8 seeds, Rift Seal plan, order bank of 47. Tools tools/power-plan/step7/
+    - [x] Mr. Scott answered (Dec 10): boss once, Iron Warden unchanged; students see WCPM with baseline and progress
+    - [x] Mr. Scott (Dec 10): keep Frost Breath
+    - [x] Claude (stage 2, Dec 10): S-149 to S-154 prewritten and tested (the tower and boss prompt split into S-152 and S-152B)
+    - [x] Mr. Scott ran S-149 to S-154 and synced (Studio c2dbbf3). Seal read aloud said "The checker is not answering" (Test 79): the preview's relay had no sentence route
+    - [x] Mr. Scott: ran S-155 and synced (Studio da2a8ca); the Seal read aloud worked
+    - [x] Claude (stage 6, Dec 10, Test 80): all eight prompts passed; traced road 0.99; health final as drafted (Easy 0.156, Normal 0.30, Hard 0.247, Expert 0.22); 16-seed rule 3 passes (Rail gap 10 on Hard, on the line); listening page rebuilt
+    - [x] Mr. Scott (stage 8, Dec 10: passed; "good for now, may change across the board once kids play it"): play Stormspire Keep on Normal and Expert, Seal aloud and Tap only, 10 mic words, listening page "Changed only" (20 words); three lines back
+    - [x] Mr. Scott: run S-156 (housekeeping) and sync (Studio 91ffe26); Claude checked it (passed, Dec 10)
+    - [x] Mr. Scott: run S-157 (new Frostfang Wyrm sprite, a four-legged ice dragon, drawn 144 tall, title FROSTFANG WYRM) and S-158 (World 3 creature drawn heights), then sync (Studio a0c78c9). The first sprite looked like a seahorse and the bar said THORNKING (Mr. Scott, Dec 10)
+    - [x] Claude: test S-157 and S-158; close W3-L6 (stage 9). Done Dec 10, Test 81: both passed; golden plans saved
+  - [x] Mr. Scott plays Skyreach Bridge once on Normal (Dec 10: covered by later play): do the hounds and wyverns feel fair, and does the foam feel useful
+- [x] W3-L4 Mistveil Gorge (closed Dec 10, Test 81): contrast pairs, Sentinel Lens, Mist Stalker (camo), Avalanche Ram
+  - [x] Mr. Scott chose Option A (Dec 7): build it now with Power Plan numbers to playtest the new balance before the plan locks
+  - [x] Mr. Scott: run S-135 (map) and sync now (Studio ff62a62; Claude checked the road and no-build zones)
+  - [x] Claude: S-134 (game code), S-136 (Lab camo) and S-137 (waves and balance, designed on the robot over 4 rolls) prewritten and tested (Dec 7)
+  - [x] Mr. Scott: run S-134, S-136, S-137; sync (Studio eee5484, one commit; every file equals studio-code). Played Expert (Dec 7): lost twice, close to winning, "pretty close to where I want it"; nothing unfair
+  - [x] Full test at both screen sizes, golden plans and close the level (stage 9): closed Dec 10, Test 81 (listening page check done by Mr. Scott)
+- [x] W3-L5 The Silver Crown (closed Dec 10, Test 76): mixed silent e with soft c and g and skipped blends, Flak Cannon, Storm Hawk, Ice Gargoyle
+- [x] W3-L6 Stormspire Keep, World 3 boss (closed Dec 10, Test 81): Flamethrower defender (Mr. Scott, Dec 2); boss creature and map planned after Level 5
+  - [x] Word list and prompts written with prewritten code (Dec 6): S-119 (code), S-120 (61 words, 23 runes, 115 clips; draft name Stormspire Keep, id w3-l6)
+  - [x] Name confirmed: Stormspire Keep (Mr. Scott, Dec 6)
+  - [x] Mr. Scott ran S-123, S-119 and S-120 and synced (Studio c36f203, Dec 7); quick check passed (list matches word for word, 115 clips present, tile keys right)
+  - [x] Claude runs the full browser test of S-123, S-119 and S-120 (passed, Test 63, Dec 7)
+- [x] Fire foam tower placed in W3-L3 (plan, Dec 2); final numbers set on the robot before its prompt
+- [x] Claude picks the reading skills for World 3 Levels 4 and 5 and Worlds 4 to 8 and writes checked candidate pools (Opus, Dec 6, docs/WORD-PLAN.md). Each level's final list and tap choices still come with its word-list prompt
+- [x] Plan the World 2 patterns the Studio build skipped (Dec 6): ng, nk, tch, floss and end blends in W3-L4; three-letter blends and the other start blends in W3-L5
+
+## Features still to come
+
+  - [x] Sample run of every built world (Claude, Dec 23, [Test 168](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): 134 words, 2,010 clips. World 6 passes 36 of 40 wrong readings, World 5 17 of 40, World 1 14 of 40; Worlds 2, 3, 4 and 7 pass 3 to 5. Scripts and the checker's saved answers: tools/robot-voice-test/2026-12-23/
+  - [x] Plan changes approved (Mr. Scott, Dec 23): a small robot voice run for each new level before its Words batch, in place of one big run at the end; ending words on the risky list; the checker's answers from every run are kept for replay. Mic rule prompts may now be written once a run has tested them
+  - [x] World 6 mic rule (Claude, Dec 23, [Test 169](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): wrong readings of real words that pass fall from 39 of 40 to 11 on saved answers; prompt S-390 written
+  - [x] Speech checker answers azure-400: the free hours for December are used up (Mr. Scott's Azure chart: 17,600 seconds since the evening of Dec 1; the free limit is 18,000 a month). Pricing tier not yet read off the page
+  - [x] The checker is back (Dec 24): Mr. Scott read the rune gloof in the game and Azure scored it; Claude then sent one clip of "map" and got a full answer. The Jan 1 wait is over. Why it refused on Dec 23 is not known; the month's total still sits near the 18,000 second free limit, so it may stop again before Jan 1. (The file header guess of that day was wrong: both kinds of clip pass.)
+  - [x] Azure Speech is on Standard (S0) (Mr. Scott, Dec 24). No monthly stop; billed by the second of audio, about $1 an hour (he confirms the price on Microsoft's page). Claude's check right after: 8 of 8 single clips answered; 6 at once gave 5 answers and 1 azure-400. The free-hours rule for robot voice runs is retired; keep each run under about 2 hours of audio without asking
+  - [x] Done Dec 24, no problems: Mr. Scott read 10 Rune Hall words on the mic (the part of W7-L2 stage 8 that waits; the rest of the level does not wait, Claude, Dec 23)
+  - [x] World 6 mic rule, second pass (Claude, Dec 24, [Test 178](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): a doubtful sound opens the Sound check. Held-back words: 11 of 28 wrong readings fall to 6; 8 of 201 right readings get a tap. Prompt S-406 written
+  - [x] Card check (Mr. Scott, Dec 24: 71 OK, 3 redo) and clip prompt S-407 written: 18 sounds recorded again, plus glad, crab, snap, twin
+  - [x] Worlds 1 to 5 mic rule (Claude, Dec 24, [Test 181](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): new robot voice run (3,870 clips, `tools/robot-voice-test/2026-12-24-w1-w5/`); a doubtful vowel opens the Sound check (S-411, prewritten, needs S-406 first). Held-back words: wrong readings that plainly pass 81 of 396 to 39. Still open, mic only: sh for ch and v for b in World 5 (Azure's answer does not show them)
+  - [x] Done Dec 24 (Test 177): ran the other 635 World 6 clips as the fair check of S-390 ([list](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-23-world6))
+  - [x] Done Dec 24, 60 of 60 accepted (Test 177): Mr. Scott records the real-voice set: [60 words, picked by Claude](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md), once each on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) with a headset. No student voices
+- [x] S-67 win badges by difficulty on the title page level cards (passed, Test 41)
+  - [x] S-90, S-91, S-92 tested and passed (Test 60, Dec 6)
+  - [x] Mr. Scott runs S-123 (Next, Map and Play again pinned to the bottom of the report; passed, Test 63)
+  - [x] Slow and Stop rows stay ranked with Kills as built (Mr. Scott, Dec 6)
+  - [x] Opus: tap check prompt with prewritten code: S-128 written Dec 7 (taught sh, ch, tch, th; short a/o and i/e anywhere, not before m or n)
+  - [x] First-launch language question, neutral preset name, each switch separate: S-129 written Dec 7; S-128 and S-129 synced and passed (Test 66)
+  - [x] (S-130, written Dec 7) Teacher note prompt: tap check counts (already kept in the Forge stats), "emergent bilingual" wording, counts worded for LPAC and ARD; put the results screen's Teacher / IEP Note box and the Settings Teacher Progress section behind the teacher lock; rename the support list items (no "Spanish L1"); Forge button +18 during a first-try tap check (Test 65 problem 1, Test 66 problems 1, 2 and 4)
+  - [x] Small prompt: show the Forge speech score detail line only in Teacher Mode (Test 65, problem 2): S-131, written Dec 7
+  - [x] Add the S-129 Spanish lines (question, buttons, "Ayuda en español") to the Spanish teacher's review (Dec 7: `docs/spanish-review/New lines Dec 7.md`, with the S-132 lines)
+  - [x] Spanish line under miss coaching and neutral miss wording: S-132 written (Dec 7, studio-code/S-132). Tap after two spoken tries at full pay not built (decision in DESIGN.md section 8)
+- [x] IT Stage 1 prompts written with prewritten code (Dec 6; S-121 and S-122 run, synced and passed, Test 63, Dec 7): S-121 (Tap only mode, no microphone) and S-122 (safer teacher code change). Mr. Scott confirmed the decisions Dec 6 (tap only OFF by default, changed later Dec 6: the mic stays on and a teacher turns it off if IT asks; no in-game code reset; Builder code off once a custom code is set). Run S-121 first, then S-122. Address check done: today's only extra address is one /health call to the speech worker at page load
+  - [x] Privacy page written: https://jimmaoscott-lang.github.io/rift-runners/privacy.html. Accurate once S-338 and S-339 are synced
+  - [x] (Test 151, Dec 21: true; the built game reaches only the Sheet and the speech scorer) After S-338 and S-339 are synced and verified: confirm the privacy page line that Chrome's recognizer is off (the Sheet and mic light sentences were fixed Dec 20) (audit, Dec 20)
+  - [x] (Test 151, Studio 214a4b3: byte for byte, 22 of 22 at both sizes) Tap is always reachable batch: Mr. Scott runs S-340, S-341, S-342 and syncs; Claude tests with tools/studio-tests/s340_342.py (written and prewritten Dec 20)
+  - [x] (Test 151, Studio f4cdfa2 to 2b5d32c: byte for byte, s343_352.py 20 of 20 at both sizes) Four more audit batches, run in number order after S-342, one sync per batch: stability (S-343, S-344), speech reliability (S-345, S-346, S-347), small bugs (S-348, S-349, S-350), speed (S-351, S-352); Claude tests with tools/studio-tests/s343_352.py (prewritten Dec 20)
+  - [x] Parent mic letter, English and Spanish with a yes or no slip: https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html
+  - [x] Stage 1 setting, changeable teacher code and the address check done (S-121, S-122, Test 63: with Tap only on, the game reaches only its own address and Google Fonts). Left: Mr. Scott's call on the Chrome backup engine
+  - [x] Teacher report brainstorm (Dec 13, docs/TEACHER-REPORT.md): Mr. Scott goes ahead now; mic on at home, codes only, 3 to 5 students first; his work account offers "Anyone" for Apps Script
+  - [x] Opus (Dec 13): record format, Rift Scan design and text (docs/RIFT-SCAN.md), Sheet script and setup steps, sheet-check.html, S-217 prewritten and tested (studio-code/S-217), S-218 written
+  - [x] Mr. Scott (Dec 13): work account Sheet check works signed in to the district; Error 404 from incognito and his personal account (outsiders blocked)
+  - [x] Mr. Scott (Dec 13): work account Sheet "Rift Runners Teacher Data" set to Anyone takes records from an incognito window (both send paths). "Anyone" proven
+  - [x] S-216 to S-218 synced (Studio f879013) and passed (Test 104, Dec 13)
+  - [x] Next batch written (Dec 13): S-219 (Rift Scan logic prewritten, 69 of 69, plus 12 word clips), S-220 (Rift Scan screen, 10 voice lines), S-221 (work Sheet address, prewritten, 10 of 10). Signed-in send not needed: Anyone works
+  - [x] Mr. Scott runs S-219, S-220, S-221; Claude tests the batch (Test 105, Studio 119cc20: one rank 2, the first S-219 file was copied)
+  - [x] Listening page rebuild after S-219 syncs (the 12 scan clips, Dec 13)
+  - [x] Batch 3 written (Dec 13): S-222 (prewritten: first scan per student code, End scan takes back a teacher scan; 20 of 20, browser 106 of 106) and S-223 (story screen fits 1093 x 614, punctuation on its word)
+  - [x] Mr. Scott ran S-222 and S-223, synced (Studio 4026d4c); Claude tested them (Test 106, Dec 13): 106 of 106 and layout 160 of 160, no rank 1 or 2 problem
+  - [x] S-224 written (Dec 13): scroll cue for the story box (Test 106 problem 1, rank 3)
+  - [x] S-225 written (Dec 13, Mr. Scott asked): Teacher Mode Pause sending / Resume sending, per device (prewritten studio-code/S-225, 15 of 15)
+  - [x] Mr. Scott ran S-224 and S-225, synced (Studio 95d4557); Claude tested them (Test 107, Dec 13): s224_225 82 of 82 and 103 of 103, no rank 1 or 2
+  - [x] S-226 written (Dec 13): visible scrollbar and larger More below (Test 107 problem 1, rank 3)
+  - [x] Mr. Scott runs S-226 (sync now); passed, Test 108 (Studio 7dd3418, bar 10 px at 13.4 to 1, cue 14 px)
+  - [x] W5-L1 brief (stage 1, Opus, Dec 15): docs/BRIEF-W5-L1.md, orders, World 5 art list
+  - [x] Mr. Scott answered the three W5-L1 questions (Dec 15: yes to all three)
+  - [x] Mr. Scott paints the W5-L1 map (1b); Claude traces it and reruns the numbers (Dec 15: traced, new draft health 0.08, 0.17, 0.24, 0.28; brief section 1b)
+  - [x] W5-L1 stage 2 prewrite (Dec 15): rule 3 on the Tesla fixed in the waves (11 to 13 points under, was 22); health 0.08, 0.17, 0.26, 0.29 from the smart plans; three batches written and prewritten (S-233 to S-239; brief section 1c)
+  - [x] W5-L1 stage 3: Mr. Scott ran the Words batch (S-233, S-234), synced (Studio 1f0bd4c); Claude checked (Test 112): files equal studio-code, s233 7 of 7, s234 8 of 8 with CLIPS=1
+  - [x] W5-L1 stage 4a: Claude rebuilt the listening page (242 under Changed only) and the learning card page (37 lines, 5 worlds; test_page ALL PASS at both sizes)
+  - [x] W5-L1 stage 4b: Mr. Scott listened (Dec 15): 15 clips wrong across older levels; S-240 re-records them
+  - [x] W5-L1 stage 5: Mr. Scott ran the World batch (S-235 to S-238), synced (Studio 6a510fe)
+  - [x] W5-L1 stage 6 (Test 113, Dec 15): files equal studio-code (engine: looks only), 9 of 9, browser 14 and 22 at both sizes, smart plans unchanged, rule 3 Tesla 14 under, too strong alone kept, placement section added
+  - [x] W5-L1 stage 7: Mr. Scott ran S-240, S-241, S-239 and synced; Claude checked (Test 114, Studio d5863cc)
+  - [x] Upgrade looks (Test 113b): S-242 to S-245 ran (Studio d5863cc); Mr. Scott checked the looks by hand ("looked great"; Claude took no screenshots)
+  - [x] W5-L1 stage 8: Mr. Scott's play check (Dec 15): nothing wrong
+  - [x] W5-L1 stage 9 closed (Dec 15, Test 115): golden set saved on Studio a10568b; World 4 map repaint moved 0 golden plans
+  - [x] W5-L2 brief (stage 1, Opus, Dec 15): docs/BRIEF-W5-L2.md, orders and scout reports (docs/W5-L2-ORDERS.md), art list Level 2, DESIGN.md 23
+  - [x] Mr. Scott answered the three W5-L2 questions (Dec 15): one road; rename to Spark Mite; words only on the scout report
+  - [x] Mr. Scott paints the W5-L2 map (1b, art W5-L2-A) and syncs; Claude traces it and reruns the numbers (Dec 15, Opus: brief section 1b; health 0.16, 0.22, 0.34, 0.34)
+  - [x] W5-L2 stage 2 (Dec 15, Sonnet): code prewritten and tested on the traced map (S-246 to S-251); Fixes batch waits for the stage 6 test
+  - [x] W5-L2 stage 3: Mr. Scott ran S-246 to S-251 and S-247B; Claude checked (Dec 16, Test 116)
+  - [x] W5-L2 stage 4: listening list in (Dec 16: grirn wrong, re-recorded in S-259)
+  - [x] W5-L2 stage 7: S-252 (scout card button) plus re-records (S-259: grirn, war); in and tested, Test 121 (Dec 17); Mr. Scott still listens to the two clips
+  - [x] W5-L2 stages 8 and 9: play passed (Dec 16); **closed Dec 17** at Mr. Scott's word; golden set tools/studio-tests/golden_409fc2f_w5l2.json
+  - [x] Mr. Scott answered the three W5-L3 questions (Dec 16): two roads into one; rename to Smoke Shade; camo on Normal
+  - [x] Mr. Scott paints the W5-L3 map (1b, art W5-L3-A) and syncs; Claude traces it and reruns the numbers (Dec 16, Opus: brief section 1b; health 0.12, 0.22, 0.25, 0.27)
+  - [x] W5-L3 sprites banked (W5-L3-B to D) (Dec 16, Studio d79e5bf; checked against the art list)
+  - [x] W5-L3 stage 2 (Sonnet): prewrite and test the code on the traced map (Words, World batches) (Dec 16: S-253 to S-257)
+  - [x] W5-L3 stage 3 (Build A): Mr. Scott runs S-253, then S-254 (clips), syncs (Dec 16)
+  - [x] W5-L3 stage 4: listening list in (Dec 16: war wrong, re-recorded in S-259)
+  - [x] W5-L3 stage 5 (Build B): S-255, S-256, S-257, sync after S-257 (Dec 16)
+  - [x] W5-L3 stages 6 to 9: tested (Test 118), fixes in (Test 121), **closed Dec 17** at Mr. Scott's word; golden set tools/studio-tests/golden_409fc2f_w5l3.json
+  - [x] Rift Scan placement decided (Mr. Scott, Dec 17): three short pieces, one after each of World 1 Levels 1, 2 and 3 (docs/RIFT-SCAN.md)
+  - [x] Rift Scan in three pieces: logic and screen prewritten and tested (Dec 17, studio-code/S-261, S-262; 79 of 79 unit, 74 of 74 browser at both sizes); prompts S-261 to S-263 written
+  - [x] Mr. Scott ran S-261, S-262, S-263 and synced (Studio e9dde1c); Test 122 passed (74 of 74 at both sizes)
+  - [x] Decided (Mr. Scott, Dec 17): only two scans, the baseline and one end scan, the same test; fluency in between from the Rift Seals
+  - [x] Mr. Scott ran S-264 and S-265 and synced (Studio c44eb54); Test 123 passed
+  - [x] W5-L4 brief (stage 1, Opus, Dec 17): reading, tower, creatures, map sketch (approved), charge rule in the Lab, waves, draft health 0.06 / 0.07 / 0.10 / 0.11, smart plans, rule 3, 48 orders, six scout reports, card text, art list
+  - [x] W5-L4 question 1 answered (Mr. Scott, Dec 17): no first-battle tip
+  - [x] W5-L4 stage 1b (Dec 17, Opus): map synced (Studio 0ae08ce), S-shaped roads kept, traced (1,299 spots); health Easy 0.06, Normal 0.09, Hard 0.12, Expert 0.13; plan A 8 of 8 on Expert (Anchor 18); rule 3 passes
+  - [x] W5-L4 sprites banked: Shock Trap, Rock Charger, Ember Hound (Dec 17)
+  - [x] W5-L4 stage 2 (Sonnet, Dec 17): code prewritten and tested (studio-code/S-266, S-268 to S-271), prompts S-266 to S-271 written
+  - [x] W5-L4 stage 3 (Mr. Scott): S-266 and S-267 run and synced; Test 124 passed
+  - [x] W5-L4 stage 4 (Mr. Scott): listening page, Changed only (closed Dec 23: he reported on Dec 22 that every earlier word passed)
+  - [x] W5-L4 stage 5 (Mr. Scott): S-268, S-270, S-271 run and synced
+  - [x] W5-L4 stage 6 (Sonnet, Dec 17): Test 125 passed
+  - [x] W5-L4 stage 7 (Mr. Scott): run S-272 (Anchor count badge), sync; Test 126 passed (Studio 3540788, Dec 17)
+  - [x] W5-L4 stage 8 (Mr. Scott; played again Dec 18 after S-284, "not bad", no problems): play Normal and Expert, 10 words on the mic. Expert played Dec 17: too easy, 130% health felt right; Shock Trap did not stop the charge; trap stun looked like ice (Test 127)
+  - [x] W5-L4 fixes (Mr. Scott ran S-273 to S-275; passed Test 128, Dec 17)
+  - [x] Trap retune (Opus, Dec 18, Test 132): road traps held Charger Ridge alone (his layout 10 of 10 on Expert, Shock Trap 69% of damage). Prewritten S-284 (hounds leap traps, Shock Trap damage 18%, trap power 0.5 for Spike Pit and Fog on W5-L4 and W5-L5, Expert 0.14 and 0.20) and S-285 (the hop, look only). Ground-hold check added to docs/LEVEL-WORKFLOW.md and passes on both levels
+  - [x] Mr. Scott: ran S-283, S-284 and S-285 and synced (Studio fe5bebc); all pass (Test 133, Dec 18); he played both levels and they feel good
+  - [x] W5-L4 and W5-L5 closed (Dec 18, Test 133); golden sets saved on fe5bebc. World 5 complete
+  - [x] Mr. Scott: run S-286 with the next batch (one old line in the Studio BUILD.md) (built, Studio log Dec 17)
+  - [x] W5-L5 brief (stage 1, Opus, Dec 17): docs/BRIEF-W5-L5.md. Spiral map out of the forge (coverage 1.06), Plasma Cannon as a blast, Fire Elemental, the Ashfall Titan with Eruption, waves, draft health 0.11 / 0.19 / 0.19 / 0.19, smart plan A 8 of 8 on Expert, locks by sound, pool from W5-L1 to L4 (0 flags), 40 orders, scout reports, Seal (0 flags), art list
+  - [x] W5-L5 questions answered (Mr. Scott, Dec 17): rift in the middle is fine; the slam also freezes nearby towers for 2 s. Expert draft 0.18 (plan A 8 of 8, Anchor 15.5)
+  - [x] W5-L5 stage 1b: map banked and synced (Dec 17, Studio 60ffa0c); traced (1,297 spots), health 0.11 / 0.23 / 0.19 / 0.19, plan A 8 of 8 on Expert (Anchor 14.6), plan B written (BRIEF-W5-L5 section 1b)
+  - [x] W5-L5 stage 2 (Sonnet, Dec 17): code prewritten and tested (studio-code/S-276, S-277, S-279, S-280), prompts S-276 to S-281 written
+  - [x] W5-L5 stage 3 (Mr. Scott, Dec 17): S-276 to S-278 run and synced, passed (Test 129, Studio c0b7be1)
+  - [x] W5-L5 stage 4 (Mr. Scott): listening page, Changed only (closed Dec 23: he reported on Dec 22 that every earlier word passed)
+  - [x] W5-L5 stage 5 (Mr. Scott, Dec 17): S-279 to S-281 run and synced
+  - [x] W5-L5 stage 6 (Sonnet, Dec 17): Test 130 passed (Studio 2124dab)
+  - [x] W5-L5 stage 7 (Mr. Scott, Dec 17): S-282 run and synced, passed (Test 131, Studio b6c337d); look once for the white patch
+  - [x] World 6 gate (Opus, Dec 17): Power Plan locked (Dec 9); W6-L1 pool rewritten at made-up word share 0.15 and checked (0 flags); World 6 art list started (docs/ART-LIST-W6.md)
+  - [x] W6-L1 brief (stage 1, Opus, Dec 17): docs/BRIEF-W6-L1.md. Floating docks in open sky (coverage 1.05), Drone Bay (drones zap), Sky Glider, Hover Bot, waves with an Easy list, draft health 0.12 / 0.19 / 0.24 / 0.22, plan A 8 of 8 on Expert (Anchor 16.5), rule 3 passes, Golem trap loses Hard and Expert, syllable tiles designed, 48 orders, six scout reports (sequence), card text (0 flags)
+  - [x] W6-L1 questions answered (Mr. Scott, Dec 18): yes to both picks, visible drones and a map that is mostly open sky
+  - [x] W6-L1 map painted and synced (Studio c21d8d8, Dec 18)
+  - [x] W6-L1 stage 1b (Opus, Dec 18): map traced (BRIEF-W6-L1 section 1b). Painting follows the sketch, 131 tower spots on the docks, health 0.12 / 0.20 / 0.24 / 0.22 (only Normal moved), plan A Expert 8 of 8 (Anchor 17.1), rule 3 passes, Golem trap and "One of each" lose Hard and Expert
+  - [x] W6-L1 stage 2, Words batch (Opus, Dec 18): S-287 (prewritten: World 6, words, syllable tiles, split mark, Slow blend, rule cards, two-part speech, runes tap only), S-288 and S-289 (316 clips, 2 rule lines). Unit 10 of 10, browser 13 of 13 at both sizes, mic replay no change, 0 word flags
+    - [x] Re-run W6-L1 health with the new Shock Trap (Dec 18): health unchanged 0.12 / 0.20 / 0.24 / 0.22, new plan A (smart/A_s2.json) Expert 8 of 8 Anchor 19.4, ground-hold check passes at full power (no trapPower), rule 3 passes (Golem 11.5 under, watch)
+  - [x] Mr. Scott runs S-286 to S-289 and syncs (Studio 0d272ff, Dec 18); Claude tested them (Test 135): pass, one rank 2 fixed by S-290
+  - [x] W6-L1 stage 2, World batch (Opus, Dec 18, Test 134): S-290 (Drone Bay, Sky Glider, Hover Bot, contact choice fix), S-291 (map, ground, waves, health), S-292 (orders, scout reports with their own questions) prewritten and tested; S-293 (clips bot, crash, blow) and S-294 (looks) written. Unit 7 of 7, browser 29 of 29 at both sizes, Lab on the built level equals stage 2
+  - [x] Mr. Scott ran S-290 to S-294 and synced (Studio e88f2d6, Dec 18)
+  - [x] W6-L1 stage 6 (Claude, Dec 18, Test 136): passes; watch the edge rifts, Drone Bay use, Golem rule 3
+  - [x] Rocket Launcher: Swarm Rockets sent one rocket (Mr. Scott, Dec 18); fix prewritten and tested: S-296
+  - [x] Mr. Scott ran S-295 and S-296 and synced (Studio 43f93f1); Claude tested them (Test 137, Dec 18) and rebuilt the listening page (jorth under Changed only)
+  - [x] Mr. Scott: listen to jorth on the listening page (Changed only), if not done yet (closed Dec 23: he reported on Dec 22 that every earlier word passed)
+  - [x] W6-L1 stage 8 and 9: Mr. Scott closed Skyport Docks (Dec 19). Golden set saved (tools/studio-tests/golden_c77e4ae_w6l1.json)
+  - [x] W6-L2 brief (stage 1, Opus, Dec 19): docs/BRIEF-W6-L2.md. Hangar floor with three open pits and one runway (coverage 1.05), Sonic Cannon (road defender, slow and push), Jet Trooper, Riot Mech, pool rewritten at made-up word share 0.15 (64 words, 12 runes, 0 flags), draft health 0.20 / 0.26 / 0.42 / 0.42, rule 3 and ground-hold pass, 48 orders and 6 scout reports (0 flags), scout report bonus pay set, art list Level 2 written
+  - [x] W6-L2 questions answered (Mr. Scott, Dec 19): yes to all three (map as sketched, Sonic Cannon on the road with rings of sound, two scout report counts in the record)
+  - [x] Mr. Scott: paint map W6-L2-A (docs/ART-LIST-W6.md), then sync (Studio a0a78ae, Dec 19)
+  - [x] W6-L2 stage 1b (Claude, Opus, Dec 19): map follows the sketch, traced (998 legal spots, docs/W6-L2-map-traced.jpg); health unchanged 0.20 / 0.26 / 0.42 / 0.42; rule 3 passes (Sonic Cannon 3 under, watch closed); ground-hold passes; new watch: Tesla alone wins Hard 6 of 8 (kept, as on W5-L1). docs/BRIEF-W6-L2.md section 1b
+  - [x] Mr. Scott, spare AI Studio time: bank the three W6-L2 sprites (Sonic Cannon, Jet Trooper, Riot Mech) (Studio a0a78ae, all match)
+  - [x] W6-L2 stage 2 (Claude, Opus, Dec 19): S-302 to S-310 in docs/STUDIO-PROMPTS.md; studio-code/S-302, S-303, S-306, S-307, S-308 tested on a scratch copy of a0a78ae (browser 42 of 42 at both sizes, Lab on the built level plan A Expert 8 of 8, older levels unchanged). docs/BRIEF-W6-L2.md section 13b
+  - [x] Mr. Scott: run S-302 (sync); S-303, S-304 (sync), S-305 (sync) (Studio 19f5337, Dec 19)
+  - [x] W6-L2 stage 4, Claude's part (Dec 19, Test 140): Words batch passes, IPA drafts merged, listening page and learning card page rebuilt
+  - [x] Mr. Scott: run S-306, S-307, S-308, S-309 (sync), S-310 (sync) (Studio 157c4c2, Dec 19)
+  - [x] W6-L2 stage 6 (Claude, Dec 19, Test 141): World batch passes (code equals studio-code, browser 42 of 42 at both sizes, Lab plan A Expert 8 of 8, older levels unchanged); listening page rebuilt (329 under Changed only); one rank 2: Anchor badge under the Locks bar, S-311 prewritten
+  - [x] Mr. Scott: run S-311, sync (stage 7) (Studio 6ead68e, Dec 19; Test 142 passes)
+  - [x] W6-L2 stage 8: Mr. Scott played Hangar Nine on Hard and Expert, "play was good" (Dec 19)
+  - [x] W6-L2 stage 9 (Claude, Dec 19, Test 142): closed; golden set saved (golden_6ead68e_w6l2.json); Skyport Docks and Titan Forge golden 0 moved
+  - [x] W6-L3 Cloud Deck brief (stage 1, Claude, Opus, Dec 19): docs/BRIEF-W6-L3.md. Ring map sketched (0.92); Radar Tower, Cloud Ray, Storm Mech at planned numbers; pool 64 words and 12 runes, 0 flags; 48 orders and 6 scout reports, 0 flags; draft health 0.20 / 0.30 / 0.32 / 0.30; rule 3 and ground-hold pass; art list Level 3 written
+  - [x] Mr. Scott: answer the three Cloud Deck questions (brief, section 13): yes to all three (Dec 20; brief section 14)
+  - [x] Mr. Scott: paint the Cloud Deck map (docs/ART-LIST-W6.md, W6-L3-A) and sync; the three sprites (W6-L3-B to D) banked in the same sync (Studio db307c4)
+  - [x] W6-L3 stage 1b (Claude, Opus, Dec 20): map traced (follows the sketch, no redo, 1,100 spots, docs/W6-L3-map-traced.jpg); health unchanged 0.20 / 0.30 / 0.32 / 0.30, robot in band on all four; plan A Expert 8 of 8 Anchor 20; second style plan C (Tesla, Cryo, Flak) Expert 7 of 8, Hard 8 of 8; rule 3 passes (worst 4 under); ground-hold passes at full trap power; Test Plans at Normal 0.30 run (camo gate holds). Brief section 1b
+  - [x] W6-L3 stage 2 (Claude, Opus, Dec 20): nine prompts S-312 to S-320; S-312, S-313, S-316, S-317, S-318 prewritten (studio-code); humble replaces rumble; browser 32 of 32 at both sizes; Lab on the built level equals stage 1b; golden plans 0 moved. Brief section 13b
+  - [x] Mr. Scott: run the Code batch S-312, Sync now (Studio 9b88231)
+  - [x] Mr. Scott: run the Words batch S-313, S-314 (Sync now), S-315 (Sync now); tell Claude (Studio c5eee7d)
+  - [x] W6-L3 stage 4 (Claude, Dec 20, Test 143): Words batch passes; listening page (Cloud Deck section and parts section) and learning card page rebuilt
+  - [x] Mr. Scott: learning card check (Dec 20): 54 OK, rule.ear.v1 Fix timing (S-321 trims its silent end)
+  - [x] Mr. Scott: run S-321 (one number), synced with S-322 and S-323 (Studio ee5a73d)
+  - [x] Mr. Scott: listen (Changed only, 547 clips with Hangar Nine's) and send Copy my list (Dec 20: 31 wrong, 22 Hangar Nine and 9 Cloud Deck; Test 144)
+  - [x] Mr. Scott: run the World batch S-316, S-317, S-318, S-319 (Sync now), S-320 (Sync now); tell Claude (Studio 0989016, 331ad25)
+  - [x] W6-L3 stage 6 (Claude, Dec 20, Test 144): World batch passes (code match, browser 32 of 32, looks 10 of 10, Lab equals stage 2, golden 0 moved); two rank 2: S-319's five clips are not in the sound file, and 31 clips from the listening list (embty replaced by emply)
+  - [x] Mr. Scott: run the Fixes batch S-322, S-323 (Sync now), S-324 (Sync now); tell Claude (Studio ee5a73d, 08937e4)
+  - [x] W6-L3 stage 7 check (Claude, Dec 20, Test 145): exactly the 36 clips moved, the sound file changed and holds every clip, S-322 equals studio-code, browser 32 of 32; listening page rebuilt with the 36 under Changed only
+  - [x] Mr. Scott: listen to the 36 (Changed only) and the ear card (Dec 20: ear card OK; 6 still wrong: twentigh, dirtigh, sixtigh, windigh, fiftigh and the empty row)
+  - [x] W6-L3 stage 8 (Mr. Scott, Dec 20): played Normal and Expert with the mic; the game test passed
+  - [x] W6-L3 stage 9 (Claude, Dec 20, Test 146): closed on play; golden set saved (golden_08937e4_w6l3.json); w6-l2 and w6-l1 golden 0 moved; S-325 written (6 clips from hint spellings)
+  - [x] Mr. Scott: run S-325, Sync now (Studio 2465d63)
+  - [x] Claude: check S-325 and rebuild the listening page (Test 147: 6 under Changed only, the "igh" takes end in "eye")
+  - [x] Mr. Scott: listen to the 6 (Changed only); send Copy my list only if something is still wrong (closed Dec 23: he reported on Dec 22 that every earlier word passed)
+  - [x] Mr. Scott: listened to the 6 S-325 clips (Dec 20): they sound right
+  - [x] W6-L4 stage 1 (Claude, Opus, Dec 20): brief written (docs/BRIEF-W6-L4.md); pool 64 words and 12 runes, 0 flags; 48 orders and 6 scout reports, 0 flags; draft health 0.22 / 0.36 / 0.34 / 0.29 on the sketch; rule 3 and ground-hold pass
+  - [x] Mr. Scott (Dec 20): yes to all three questions (shared cross beam, 2 second jam, the name Hornet Drone)
+  - [x] Mr. Scott (Dec 20): Storm Gantry map and three sprites banked (Studio 8e2a4af)
+  - [x] W6-L4 stage 1b (Claude, Opus, Dec 20): map traced (1,363 spots), health unchanged 0.22 / 0.36 / 0.34 / 0.29, rule 3 and ground-hold pass, Test Plans run at Normal 0.36
+  - [x] W6-L4 stage 2 (Claude, Opus, Dec 20): nine prompts S-326 to S-334; S-326, S-327, S-330, S-331, S-332 prewritten (studio-code); fuel, cruel, duel, poem pass in one beat; telescope, thunderstorm, druen replace asteroid, disaster, bruen; browser 31 of 31 at both sizes; Lab on the built level equals stage 1b; golden plans 0 moved. Brief section 13b
+  - [x] Mr. Scott: Code batch: run S-326, Sync now (Studio b86a8db)
+  - [x] Mr. Scott: Words batch synced (Studio 47e50c4): S-327 and S-328 are in; S-329 is not
+  - [x] W6-L4 stage 4 test (Claude, Dec 20, Test 148): S-326 and S-327 code match; lint, build, unit pass; learning card page rebuilt (two new cards); word draft merged into docs/word-ipa.json (4,097). Rank 2: the words sound file did not sync, so all 185 new clips play nothing; the 151 S-329 choices are missing. Fix S-335
+  - [x] Test 149 (Claude, Dec 20): no tap-to-read sound in any world (whole-file decode needs about 800 MB); S-336 prewritten and tested (rank 1)
+  - [x] Mr. Scott: S-336 synced (Studio 7758a29, audio.ts byte for byte the tested file); words play again in earlier levels (Dec 20)
+  - [x] Mr. Scott: S-335 run (Studio cc62619, Dec 20): manifest only; the sound file did not sync (Test 150)
+  - [x] Claude (Opus, Dec 21, Test 151): S-337 written and tested (studio-code/S-337: words closed at 33,162,477 bytes, Storm Gantry and later in words2; s337.test.mts 11 of 11, s337_play.py 20 of 20 and 19 of 19); S-329 and S-333 rewritten for words2; listening page reads words2
+  - [x] Mr. Scott: S-330, S-331, S-332, Sync now (Studio cbdde15; Test 151: byte for byte, w6l4_play.py 31 of 31 at both sizes)
+  - [x] Mr. Scott: S-337, Sync now (Studio 1538da6; Test 152: passes, Storm Gantry words play on the live site)
+  - [x] Mr. Scott: the rewritten S-329, Sync now (Studio 576c04b; Test 153: passes)
+  - [x] Mr. Scott: S-333 (Sync now), then S-334 (Sync now) (Studio f88ac26, af975d9; Test 154: both pass)
+  - [x] Claude (Dec 21, Test 153): S-329 checked; choice draft merged (docs/word-ipa.json 4,248); listening page rebuilt (reads words2; 336 under Changed only)
+  - [x] Claude (Dec 21, Test 154): S-333 checked (in words2, nothing moved); s337_play.py, s327_words_play.py, s327.test.mts CLIPS=1 and new s333_play.py pass, locally and on the live site; card draft merged (docs/word-ipa.json 4,257); listening page rebuilt with a Storm Gantry card words section
+  - [x] Mr. Scott: listening page, Changed only; Copy my list (stage 4 listen; Dec 21: seven wrong, plus embty, which is no longer used)
+  - [x] Claude: the words pack split is S-337 (Dec 21). From W6-L5 on, new clips go to words2; check:audio fails when words2 passes 20 MB, then Claude starts words3 (a one-line WORD_PACKS change plus a PACKS entry in check-audio.mjs)
+  - [x] W6-L4 stage 6 (Claude, Dec 21, Test 154): World batch tested; w6l4_play.py 31 of 31 at both sizes; Lab on the real build equals stage 2; S-334 drawing only
+  - [x] Mr. Scott: S-353 (Studio 18fda22), Sync now; listened (Dec 21): five fixed, cruntifesp still says "tee", anergy was skipped. His second browser's list was the old list (all accounted for)
+  - [x] Claude (Opus, Dec 21, Test 155): S-353 checked (6 clips moved, anergy left, words/ unchanged); the rune crundofesp replaces cruntifesp and the choice onergy replaces anergy (DESIGN.md section 30); S-354 (4 clips, BUILD.md voices decision) and S-355 (prewritten, studio-code/S-355) written; docs/word-ipa.json gains the 4 keys and the 12 Hangar Nine card words S-309 left out
+  - [x] Mr. Scott: checked every clip in the jimmaoscott browser (Dec 21; all listening checks happen there from now on). 15 wrong (Test 156)
+  - [x] Claude (Opus, Dec 21, Test 156): S-355 (12 re-takes into words2, 10 out of the closed manifest, kagleb) written; S-356 (was S-355) gains kagteb's choice kagleb; the listening page shows every clip (Other words, Other word parts) and "can't" can be marked
+  - [x] Mr. Scott: S-354 (Studio a38bd0c, Dec 21; Test 157 passes)
+  - [x] Mr. Scott: S-355, Sync now (Studio 3a49fc1, 7 of 13); S-356, Sync now (98a714c)
+  - [x] Claude (Opus, Dec 21, Test 158): S-355 in part (six failed 5 tries), S-356 passes; listening page rebuilt (11 under Changed only)
+  - [x] Mr. Scott: checked every clip (Dec 21): sangstorm, chelter, collact, soalid still wrong; prottect and skyscroper pass
+  - [x] Claude (Opus, Dec 21, Test 159): new choices sankstorm, shelper, colluct, sohlid; S-357 and S-358 written (S-358 prewritten); listening page hides unused clips
+  - [x] Mr. Scott: S-357, Sync now; S-358, Sync now (Studio 9265f23, f02d5b6, Dec 22)
+  - [x] Claude (Opus, Dec 22, Test 160): S-357 and S-358 pass; listening page shows the four under Changed only
+  - [x] Mr. Scott: listen to the four (sankstorm, shelper, colluct, sohlid): all sound fine (Dec 22)
+  - [x] W6-L4 stage 8: Mr. Scott playtested Storm Gantry and approved (Dec 21)
+  - [x] W6-L4 stage 9 (Claude, Dec 21): closed; golden set saved on Studio 98a714c (tools/studio-tests/golden_98a714c_w6l4.json); W6-L1 to W6-L3 golden 0 moved
+  - [x] W6-L5 Overlord Spire (boss) stage 1 brief (Claude, Opus, Dec 21): docs/BRIEF-W6-L5.md, map sketch, orders, scout reports and Seal (docs/W6-L5-ORDERS-AND-SEAL.md), pool in word-plan.json (w6-boss), art list Level 5. Boss order near the end of the Final Wave (Mr. Scott's idea)
+  - [x] Mr. Scott: answer the three W6-L5 questions (Dec 21: yes to all three; map as sketched, Escort Call with Gunships only, Overlord 3,600)
+  - [x] Mr. Scott (Dec 22): Overlord Spire map and three sprites banked (Studio d98aaf4)
+  - [x] W6-L5 stage 1b (Claude, Opus, Dec 22): map traced (650 spots), health set on it 0.20 / 0.42 / 0.38 / 0.38, rule 3 and ground-hold pass, Test Plans run at Normal 0.42
+  - [x] W6-L5 stage 2 (Claude, Opus, Dec 22): code prewritten and tested (studio-code/S-359, S-360, S-362, S-363, S-364); prompts S-359 to S-366 written
+  - [x] Mr. Scott: Words batch: S-359, S-360, S-361, Sync now (Studio 302a0b8, Dec 22)
+  - [x] Claude (Opus, Dec 22, Test 161): Words batch passes; listening page rebuilt (5 under Changed only)
+  - [x] Mr. Scott: listen to the five (alone, behind, escort, overlord, zigzag), Changed only (closed Dec 23: he reported on Dec 22 that every earlier word passed)
+  - [x] Mr. Scott: World batch: S-362 to S-366 (Studio 68072c6, Dec 22)
+  - [x] Claude (Opus, Dec 22, Test 162): W6-L5 stage 6 test passes with one fix (S-367); only-Rocket and only-Plasma plans on Hard kept as they are
+  - [x] Mr. Scott: S-367, Sync now (stage 7; Studio cfc7afe, Dec 22)
+  - [x] W6-L5 stage 8: Mr. Scott played Overlord Spire on Normal and Expert, no problems reported (Dec 22)
+  - [x] W6-L5 stage 9 (Claude, Dec 22, Test 163): S-367 passes; closed; golden set saved on Studio cfc7afe (tools/studio-tests/golden_cfc7afe_w6l5.json); older golden sets 0 moved; plan A stays the saved best plan. World 6 complete
+  - [x] World 7 gate (Claude, Opus, Dec 22): Power Plan numbers locked as planned, W7-L1 pool rewritten and checked (0 flags), art list started (docs/ART-LIST-W7.md)
+  - [x] W7-L1 Vault Gate stage 1 brief (Claude, Opus, Dec 22): docs/BRIEF-W7-L1.md; draft health 0.20 / 0.30 / 0.33 / 0.32; cards in docs/W7-L1-ORDERS.md
+  - [x] Mr. Scott answered the four Vault Gate questions (Dec 22): yes to the fork, the stone rule and the gate; the Chrono ring should look cool
+  - [x] Mr. Scott (Dec 22): Vault Gate map and all three sprites banked (Studio 8f84675)
+  - [x] W7-L1 stage 1b (Claude, Opus, Dec 22): map traced (738 spots); health 0.20 / 0.30 / 0.36 / 0.32; Chrono Tower at most 2 with a 50% slow (three or four held Expert alone); rule 3 and ground-hold pass; Test Plans run
+  - [x] W7-L1 stage 2 word stretch (Claude, Dec 22): 12 of the 64 real words are middle school words; 0 flags
+  - [x] W7-L1 stage 2 (Claude, Opus, Dec 22): code prewritten and tested (studio-code S-368, S-369, S-373, S-374, S-375); prompts S-368 to S-376 ready
+  - [x] Mr. Scott (Dec 22, Studio a43feec, Test 164): Vault Gate Words batch, in order: S-368, S-369, S-370 (Sync now), S-371 (Sync now), S-372 (Sync now)
+  - [x] Mr. Scott: Vault Gate World batch, in order: S-373, S-374, S-375 (Sync now), S-376 (Sync now); it can start once S-369 is built
+  - [x] W7-L1 stage 4 (Claude, Opus, Dec 22): Words batch checked; listening page and learning card page rebuilt; 15 clips the voice could not say
+  - [x] Mr. Scott: S-377 (11 clips, Sync now), then S-378 (the swap, Sync now); before, between or after the World batch
+  - [x] Mr. Scott listened to the earlier clips (Dec 22): every word passed
+  - [x] Mr. Scott (Dec 22): all 11 new clips sound right; every Vault Gate clip is now checked
+  - [x] Mr. Scott: check the five World 7 learning cards (Done Dec 24: in the 71 OK list)
+  - [x] Mr. Scott (Dec 22): S-379 synced; first-try wins on Hard (20/20) and Expert (12/20)
+  - [x] W7-L1 stage 9 (Claude, Dec 22, Test 166): S-379 passes, golden set saved, **Vault Gate closed**
+  - [x] Mr. Scott: S-380 synced (Dec 22, Studio f7ab2cb); src equals the build Claude tested, byte for byte
+  - [x] Mr. Scott (Dec 22): won Expert after S-380 at 1x speed, Anchor 17/20, "not too hard"; Expert is final. (The dials go back to 100 by themselves when the page reloads)
+  - [x] W7-L2 stage 1 brief (Claude, Dec 22): [docs/BRIEF-W7-L2.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md); draft health 0.22 / 0.26 / 0.30 / 0.36, Expert countScale 1.1; Lab in tools/power-plan/step9w7l2/
+  - [x] Mr. Scott answered the four Rune Hall questions (Dec 22): map good; only a zap breaks the shield; Expert count and rune stones are Claude's call
+  - [x] Mr. Scott: map W7-L2-A painted and synced (Dec 22, Studio 0c465c4)
+  - [x] Mr. Scott: bank the Arc Lance, Rune Golem and Glyph Wisp sprites before the World batch ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)) (synced Dec 23)
+  - [x] W7-L2 stage 1b (Claude, Dec 22): map traced, health 0.22 / 0.26 / 0.30 / 0.40 with 10% more creatures on Expert; the compact plan now wins at most 2 of 10 ([brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L2.md))
+  - [x] W7-L2 stage 2 (Claude, Dec 23): code prewritten and tested, prompts S-381 to S-389 written ([STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [x] Rune Hall corrections before the batch (Claude, Dec 23): the -er mic rule, battle order 19, the Wave 2 report, the "fasses" and "flying" notes, rule 3 on the four-lock level
+  - [x] S-381 mic fix from the 300-clip robot voice test (Claude, Dec 23): "quick-lie" for quickly, plus "explore" for explorer and "big" for bigger; tested on 453 real checker replies
+  - [x] Mr. Scott: run the Rune Hall Words batch, S-381, S-382, S-390, then S-383 to S-385 (sync after S-383, S-384 and S-385)
+  - [x] Mr. Scott: listen to Rune Hall: every word passed (Dec 23)
+  - [x] Mr. Scott: check the seven new Rune Hall cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) (Done Dec 24: in the 71 OK list)
+  - [x] Mr. Scott: run S-391 and S-392 (synced Dec 23, Test 172)
+  - [x] Mr. Scott: run S-393 and S-394 (synced Dec 23, Test 173)
+  - [x] Mr. Scott: the three sprites are synced (Dec 23)
+  - [x] Mr. Scott: the sprites W7-L2-B, C and D are in ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)), then run the World batch S-386 to S-389 (sync after S-388 and S-389) (S-386 to S-389 synced Dec 23, Studio a62c8f1)
+  - [x] W7-L2 stage 4 (Claude, Dec 23, Test 170): Words batch checked, both pages rebuilt
+  - [x] W7-L2 stage 6, first part (Claude, Dec 23, Test 171): code, unit 6 of 6, w7l2_play.py 37 of 37 at both sizes
+  - [x] W7-L2 stage 6, the rest (Claude, Dec 23, Test 172): clips, looks, drawing time, cut-out gaps, Lab on the built level, golden plans
+  - [x] Claude: check S-393 and S-394 (Test 173)
+  - [x] W7-L2 stage 9 (Claude, Dec 23, Test 173): golden set saved, **Rune Hall closed** (Mr. Scott)
+  - [x] W7-L3 Gilded Crypt stage 1 brief (Claude, Dec 23): `docs/BRIEF-W7-L3.md`
+  - [x] Mr. Scott answered the four Gilded Crypt questions (Dec 23: yes to all)
+  - [x] Mr. Scott: map W7-L3-A painted and synced (Dec 23, Studio 88eb4c1)
+  - [x] W7-L3 stage 1b (Claude, Dec 23): map traced, health 0.14 / 0.28 / 0.30 / 0.38, compact plan settled with Chrono harm 0.4 on this level, plan A 8 of 8, Normal stays 0.28 (brief, section 1b)
+  - [x] Mr. Scott: the three sprites W7-L3-B, C and D are in (Dec 23, Studio ea4c66b)
+  - [x] W7-L3 stage 2 (Claude, Dec 23): S-395 to S-404 prewritten and tested; Chrono harm, the glow and three rifts work in the game and the Lab; 140 clips counted
+  - [x] Mr. Scott: Gilded Crypt Words batch S-395 to S-398 (in, Dec 23, Studio dfa11ff)
+  - [x] Mr. Scott: Gilded Crypt World batch S-400 to S-403 (in, Dec 23, Studio bd431ac)
+  - [x] W7-L3 stage 6, all but the clips (Claude, Dec 23, Test 174): no rank 1 or 2 problem
+  - [x] S-405 skipped (Mr. Scott, Dec 24: the looks are fine)
+  - [x] Mr. Scott: the 140 Gilded Crypt clips all passed (Dec 24)
+  - [x] **W7-L3 Gilded Crypt closed (Dec 24, Test 176)**
+  - [x] Mr. Scott: the five prefix cards, in one batch with the other learning cards (Done Dec 24: in the 71 OK list)
+  - [x] W7-L4 Shifting Sands stage 1 brief (Claude, Dec 24): docs/BRIEF-W7-L4.md, docs/W7-L4-ORDERS.md, art list Level 4, DESIGN section 36; draft health 0.20 / 0.28 / 0.38 / 0.40
+  - [x] Mr. Scott answered the four Shifting Sands questions (Dec 24: yes to all)
+  - [x] Mr. Scott decided (Dec 24): leave the white hit blink on the other towers
+  - [x] W7-L3 stage 4 (Claude, Dec 24, Test 175): Words batch checked, rebuilt the listening page and the learning card page
+  - [x] Robot voice test for S-404 (Claude, Dec 24, [Test 179](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): ready
+  - [x] Vault Gate's Wave 6 report (w7a06) says a ray hides until light shines on it. Rays are plainly visible on Easy, so the line is false there. Reword it in the same small prompt as the next item (Claude, found Dec 23) Written Dec 24 as S-412 (Test 182)
+  - [x] Older scout reports (Worlds 5 to 7) say "close it out", but the recorded clip for close is the "near" one. Reword those lines in a later small prompt (Claude, found Dec 23) Written Dec 24 as S-412 (Test 182)
+  - [x] Stage 2 plan as first written: prewrite and test the code, write the Words and World batches. Look at: how the game draws two crossing roads, a trap on the crossing, creatures passing the lighthouse lantern at the last road's first corner, the west rift's place, Intel entries for the two creatures
+  - [x] W7-L2 stage 2 notes: the mic rules for the new endings (DESIGN section 34); about 225 new clips; the rune shield needs game and Lab code (the scratch patch is tools/power-plan/step9w7l2/patch_rune.py)
+  - [x] W7-L1 stage 6 (Claude, Opus): test both batches; flicker and drawing cost of the Chrono ring; Rift Anchor at the camp
+  - [x] W6-L1 stage 4: his list (Dec 18) had one wrong clip, jorth (S-295). Merge and rebuilds done (Test 135, 136). He listened: [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only (316 clips), mark Wrong, Copy my list, paste to Claude. Also glance at the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) for the two new cards
+  - [x] W6-L1 sprites banked (Studio 006d90b, Dec 18): Drone Bay, Sky Glider, Hover Bot, all match the art list
+  - [x] Claude (Opus): check the Rift Seal questions the same way (Dec 24, Test 184); fixes written as S-414
+  - [x] (World 6 kinds, Dec 18: last, what follows X, what X follows, not in this wave; DESIGN.md section 27) Write a bank of question types that each need the whole report: what comes last, what comes after the X, what comes before the X, which one is new, which one is not in this wave, how many kinds
+  - [x] Rewrite the report text so the answer is never next to a cue word ("First up is", "first", "last"), and vary where the answer sits in the sentence (W6-L1 in S-292; World 5 in S-297, Dec 19)
+  - [x] Each report carries its own question and answer; a level never asks the same type twice in a row (code in S-292, Dec 18; W6-L1 done, DESIGN.md section 27)
+  - [x] Retrofit W5-L2 to W5-L5 reports with their own questions (detail kinds for World 5) and rewrite their texts: prewritten and tested Dec 19 (studio-code/S-297, docs/W5-SCOUT-QUESTIONS.md; unit 6 of 6, browser 24 of 24 at both sizes)
+  - [x] Mr. Scott runs S-297 and syncs; Claude tests it (Test 138, Dec 19, Studio d645685: passes)
+  - [x] Run every new question, answer and wrong choice through the reading check (0 flags), prewrite the code and data, and apply it to W5-L2 to W5-L5 and the W6-L1 draft (six sequence reports there) (W6-L1 Dec 18; World 5 Dec 19: 0 flags, no new clips)
+  - [x] W5-L5 stage 8 (Mr. Scott, Dec 18): played, "Titan is great", no problems
+- [x] Test 120: 6th weapon cut off on the bottom bar. S-260 in and tested with S-259 and S-252 (Test 121, Studio 409fc2f, Dec 17)
+  - [x] W5-L2 sprites banked (W5-L2-B to D) (Dec 15, Studio ddc9d71; checked on the map)
+  - [x] Rank 3 (Test 115): re-save the ten World 4 cutscene pictures and five maps smaller (done on Studio 8364dbc, 135 to 200 KB each)
+  - [x] Cutscene scripts checked, missing ones written, boss victory scenes removed (Dec 13; docs/CUTSCENE-SCRIPTS.md); prompts S-227 to S-230 written
+  - [x] Mr. Scott runs S-227, S-228, S-229 (sync now), S-230 (sync now); Claude tests the batch (Test 109, Studio 022bd2e: 85 of 98 clips, 22 of 22 browser)
+  - [x] Mr. Scott runs S-231 (13 missing clips, 2 re-records, sync now); Claude checks with cutscene_clip_check.py (98 good) (done Dec 16: 98 good)
+
+## Check whether still needed (older items never checked off)
+
+- [x] Mr. Scott runs S-14, S-15, S-16, S-17 in order (sync after each; S-17: words read during a wave count toward the next wave, decided Nov 28 after his son won Expert easily by reading during waves), runs the Lab on World 2, pastes the results to Claude, and plays W2-L1 and W2-L4 on Hard with Fluent (all built, Studio log Nov 28)
+- [x] Mr. Scott runs S-23 and syncs (moved up to before Dec 2 by Mr. Scott, Nov 29; Lab only), checks the game still plays normally, runs the Lab on World 3 and pastes the results (built, Studio log Nov 29)
+
+## Fluency and comprehension checks (Mr. Scott's decisions, Dec 6)
+
+- [x] Battle orders start at W3-L5 (verbs must be decodable in that world; "Freeze" and "Slow" wait for World 4)
+- [x] Rift Seal starts at the W3 boss level; an optional short Seal may be retrofitted into World 1 and 2 later
+- [x] Scout reports (from W5-L2) list the creature types coming in the next wave. No tower hint, so students work out the defense themselves. Same on every difficulty
+- [x] Battle order reward (Mr. Scott, Dec 6): crystals plus cosmetics. Crystals are counted as word-equivalents in the Lab; order patches and skins change nothing in battle. No battlefield button, so the balance models stay as they are
+- [x] Rift Seal length (Mr. Scott, Dec 6): grows by world, about W3 40, W4 60, W5 80, W6 100, W7 120, W8 150 words
+- [x] Rift Seal is the boss level's final read (Mr. Scott, Dec 6): it opens when the locks are full and the minimum waves are done; the battle freezes while it is read; it pays crystals equal to a fixed number of words; finishing it makes the next wave the last one. No Mega blast or other battle effect. Accuracy and words correct per minute go to the results screen and personal best only
+- [x] Rift Seal Teacher setting (Mr. Scott, Dec 6): Seal length short, normal or long (short is about half the words)
+- [x] Scout report length (Mr. Scott, Dec 6): grows by world, W5 1 to 2 sentences, W6 2 to 3, W7 and W8 3 to 4
+- [x] Scout report question (Mr. Scott, Dec 6): one question, type rotates by world (W5 detail, W6 sequence, W7 cause and effect, W8 inference). Pays crystals as word-equivalents, never changes the battle
+- [x] Opus: word plan for W3-L4 to W8-L5 (Dec 6): docs/WORD-PLAN.md and docs/word-plan.json. Every pool 0 flags in check_decodable.py --plan and word_check.py. Includes heart words and verb and noun banks per world
+- [x] Balance Lab rule for battle orders, Seals and scout reports decided and tested on scratch (Opus, Dec 6, docs/LAB-READING-EXTRAS.md): order 1.5 word reads, scout report 2 to 3 plus a 1 word question, Seal 5 to 10
+- [x] Mr. Scott runs S-124 before fix round 3 (passed, Test 63, Dec 7; W3-L5 Lab numbers moved as planned; new golden set golden_8eddb92.json)
+- [x] Reading cards between waves start at 3 a level in World 3 and ramp up: World 4: 4, World 5: 5, Worlds 6 to 8 every gap (Mr. Scott, Dec 6); S-124 retested with this schedule
+- [x] Sonnet: W3-L4 word-list prompt from docs/WORD-PLAN.md (Dec 6): S-101 (rules, speech, Spanish for the new endings) and S-102 (words, clips, level), list checked by tools/studio-tests/w3l4_list.py
+- [x] Mr. Scott runs S-101 (any time), then S-102 once the Power Plan allows new levels; a Sonnet chat tests both (both run Dec 6; Opus tested them in Test 51: passed, three follow-ups)
+- [x] Mr. Scott runs S-104 (Forge hint names) and S-105 (drop length), then syncs once (Studio 74bf4c4; both passed, Test 52)
+- [x] S-103 stopped at step 2 (Dec 6): Opus wrote a new S-103 from the full benchmark table (Test 52: 58 of 60 correct readings pass, 0 of 32 dropped-letter readings pass on Claude's copy)
+- [x] Mr. Scott runs the new S-103 (start blends) and syncs; Claude tests it (passed Dec 6, Test 53, Studio 7c7dc69)
+- [x] Mr. Scott's real mic check after S-103 (Dec 6): played all of Mistveil Gorge on Expert; misreads were all caught; only the rune grong was marked wrong when read right
+- [x] grong on the mic test page (Mr. Scott, Dec 6): passed 4 of 5 read right. No change
+- [x] Mr. Scott's mic test of 82d82d1 (Dec 6, 294 tries): Claude found every wrong call and its cause (Test 61)
+- [x] S-125 (speech fixes: first sound limit 45, tch own sound, x needs its k, veng and freng tap only): passed, Test 63, Dec 7
+- [x] Azure busy (429) for over a minute at about 5 tries a minute (Test 61 problem 5): check the Azure plan and its limits before a full class uses speak mode (Opus or Sonnet session with whoever set up Azure)
+  - Found Dec 7: the Free (F0) plan allows 1 speech check at a time, and Microsoft does not let that be raised. Standard (S0) allows 100 at a time. Notes: DESIGN.md (Speech checker, Azure limits)
+- [x] Mr. Scott runs S-126 (re-record shash, juff, fraf, daf and jaze): synced Dec 7 (aba460f); only those five clips changed (Test 63)
+- [x] Mr. Scott listens again: listening page, "Changed only", then "Play changed" (closed Dec 23: he reported on Dec 22 that every earlier word passed)
+- [x] Sonnet: W3-L5 word-list prompts written (S-106 code, S-107 words), Dec 6
+- [x] Mr. Scott ran S-106 and S-107 and synced (Studio e34f25e); Sonnet tested both (Test 56, Dec 6): list and clips match, three follow-ups found
+- [x] S-115 and S-116 run and passed (Test 58); S-114 music made the buzz worse
+- [x] S-117 (long vowel speech check) run and passed (Test 59, Studio 1ebcb62)
+- [x] Learning card page built (Dec 12, `learning-card-check.html`, on the test links page; rebuild with `tools/rule-card-check/build.py` after a sync that adds rule cards). Mr. Scott: listen and mark each card, then paste the list to Claude for a re-record prompt.
+  - [x] Mr. Scott checked every line (Dec 12): 15 OK, 11 Fix timing. Fixes written: S-178 card pauses, S-179 nine rule lines, S-180 sung vowel sounds (Test 89).
+  - [x] S-180 replaced (Dec 12): AI Studio got stuck twice; Claude cut spoken candidates; Mr. Scott picked a1, o2, ae2, oe2; cleanup run, nothing had changed
+  - [x] S-180 (synced and tested, Test 90): AI Studio appends four ready-made frame files and sets four manifest values (studio-code/S-180), sync
+  - [x] S-181 (synced and tested, Test 90): the silent k and w card gets kn /n/ knot or wr /r/ wrap by the word (Mr. Scott found it, Dec 12)
+  - [x] S-177 to S-181 synced (Studio 54f782c) and checked (Test 90); Mr. Scott re-checks the changed boxes by hand. Claude checked them with `tools/rule-card-check/clip_check.py`; Mr. Scott re-checks the changed boxes.
+  - Was: Learning card page (Mr. Scott, Dec 12): a page on the test links page that shows every learning card (rule card) with its text and plays its recorded line, so he can check each one. Many will need the audio redone and the timing checked; the page should let him mark Redo and copy a list, like the listening page.
+- [x] Opus: World 3 battle orders (48 for W3-L5, 33 for the boss) and three Rift Seal candidates in three lengths written and checked, 0 flags (Dec 6, docs/W3-ORDERS-AND-SEAL.md)
+- [x] World 3 Rift Seal passage: B, "The Rift Froze" (Mr. Scott, Dec 6)
+
+## Old build
+
+  - [x] Write S-298 (private result) and S-299 (tap path asks every check; studio-code/S-299)
+  - [x] Mr. Scott runs S-298 then S-299 and syncs; Claude tests them (built, Studio log Dec 19)
+  - [x] Write S-300 (Skyport Docks Rift Anchor badge hidden under the Locks bar, Mr. Scott's playtest Dec 19; studio-code/S-300)
+  - [x] Write S-301 (Quick Voice Check ends with a clear done message in the Forge, Mr. Scott's playtest Dec 19)
