@@ -880,6 +880,15 @@ Full table and scratch results: `docs/LAB-READING-EXTRAS.md`.
 - **Not changed, with reasons.** The vowel after j, ch, sh and y stays exempt from the vowel swap check (Nov 30): it lets "job" pass for jab and will let "jitch" pass for jetch, but it also saves correct "jut", and the data is three tries to one. More tries asked of Mr. Scott. s and z stay the same sound (recorded decision), so "sess" passes for zess.
 
 
+
+### 18b. World 6 words on the mic: miss, doubt or pass (decided December 24, 2026, Claude; prompts S-390 and S-406)
+
+- A long word is checked in three steps. Every part must be heard. A sound that is clearly another sound is a miss (S-390). A sound the checker is unsure about is a doubt (S-406).
+- **A doubt is never a miss.** The Forge asks one Sound check with the word's own three choices. A right tap pays as a spoken read. A wrong tap is a normal miss.
+- Why: on saved answers, about half of the wrong readings that pass look the same as right readings. Calling them a miss would refuse about 1 good reading in 20, which costs a struggling reader more than a tap does. The tap is also the firmer check: the student must match print to sound.
+- The limits come from saved checker answers, with half of the newest words held back as a fair check ([Test 178](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). About 1 right reading in 30 gets the tap.
+- Known limit: some wrong readings (quite for quiet, hondred for hundred) leave no trace in the checker's answer and still pass. Tap mode and the Rift Scan stay the firm checks.
+
 ## 19. W4-L2 The Mirror Shoals reading (decided December 11, 2026, Claude; brief `docs/BRIEF-W4-L2.md`)
 
 - **Locks igh, oa, ow (snow and cow), ou**, the word plan's pool as written: 59 real words, 22 runes (8 igh, 7 oa, 7 ou), rune share 0.28. Rechecked Dec 11: 0 flags.

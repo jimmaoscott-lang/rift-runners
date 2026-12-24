@@ -4,6 +4,35 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 178: the World 6 mic rule, second pass, on the saved answers (Studio dfa11ff, December 24); prompt S-406
+
+No new Studio build. Everything ran on the saved checker answers and on a scratch copy of dfa11ff with S-406 in. Files: [studio-code/S-406](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-406), [tools/studio-tests/w6-mic](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/studio-tests/w6-mic). Limits: robot voices and Mr. Scott's voice only; no student voice, no Chromebook, no audio by ear.
+
+**What the saved answers show.** Of the wrong readings that pass today, about half look the same as a right reading in Azure's answer. A stricter pass or fail rule would refuse about 1 right reading in 20 to catch a quarter of them. So a second miss rule is the wrong tool.
+
+**The decision (Claude).** A clearly wrong sound stays a miss (S-390, unchanged). A doubtful sound opens the Sound check the game already has: the student taps one of the word's own three sounds. Right pays as a spoken read; wrong is a normal miss. A doubt is Azure's first guess naming another consonant in the middle or end of the word, or another vowel that is not close to the right one.
+
+**Fair check.** Before setting any limit, half of the Test 177 words were held back (picked by a hash of the word).
+
+| | Wrong readings that plainly pass (2 or more of 5 voices) | Right readings sent to a Sound check |
+|---|---|---|
+| Tuning words | 29 of 64, now 14 | 11 of 328 (3%) |
+| Held-back words | 11 of 28, now 6 | 8 of 201 (4%) |
+| All | 40 of 92, now 20 | 19 of 529 |
+
+- Pass and miss change for 0 saved answers in any world. Worlds 1 to 5 get no Sound check from this.
+- Mr. Scott's own 62 tries from Dec 24: 0 Sound checks. His 1,551 older lines: unchanged.
+- World 7 ending words: 0 of 135 right readings checked.
+- In the browser (fake mic, saved answers, 1366 x 768, 1093 x 614, 1093 x 500): 42 of 42. "Plamet" for planet opens the Sound check, and plamet is one of planet's own three choices. S-404 still fits with S-406 in either order.
+
+**Ranked problems**
+
+1. **20 of 92 wrong readings still pass with no check** (rank 2, mic only; was rank 1). Examples: quite for quiet, hondred for hundred, canstruct for construct, vorder for border. Azure's first guess is the right sound in these, so nothing in its answer shows the slip. This is the limit of the checker. Tap mode and the Rift Scan stay the firm checks. Sure.
+2. **Made-up World 6 words: 5 of 41 right robot readings open a Sound check** (rank 3). Robot voices read made-up words poorly (Mr. Scott passed three that all five robots failed), so the real rate is likely lower. Cost: one tap. Fairly sure; Mr. Scott's hand check will show.
+3. **At 1093 x 500 the last word of the Sound check line is cut off** (rank 3, old). The line is also spoken. Same as the Sound checks already in the game.
+
+**For Mr. Scott by hand after S-406 is synced:** the Done when list of [S-406](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
 ## Test 177: Mr. Scott's 60 real-voice words, and the fair check of the World 6 mic rule (Studio dfa11ff, December 24)
 
 Azure Speech moved to the Standard plan today (Mr. Scott). Files: [tools/robot-voice-test/2026-12-24](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-24). Nothing was played in a browser. Limits: robot voices are clean adult voices; no student voice was used.

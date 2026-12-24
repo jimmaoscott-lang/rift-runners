@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (fifth part): the World 6 mic rule, second pass (Opus)
+
+Mr. Scott asked for the second pass on the World 6 mic rule from Test 177, tested on the saved answers, and the prompt.
+
+- **Finding:** in Azure's answers about half of the passing wrong readings cannot be told from right readings. A stricter miss rule would refuse about 1 good reading in 20.
+- **Decision (Claude):** a doubtful sound opens the Sound check that already exists (the word's own three choices). It is never a miss by itself. Recorded in DESIGN.md section 18b.
+- **Method:** half of the Dec 24 words were held back by a hash of the word before any limit was set. Limits were set on the rest, then checked once on the held-back half.
+- **Result (Test 178):** held-back words 11 of 28 wrong readings fall to 6; 8 of 201 right readings get a tap. Mr. Scott's 62 real-voice tries: 0 taps. Pass and miss change nowhere. Browser test 42 of 42 at three sizes.
+- **Prompt S-406** is ready, with prewritten code in studio-code/S-406. It runs alone, any time. S-404 fits before or after it.
+- Still open: 20 of 92 wrong readings pass with no check (Azure's limit), rank 2 for the mic only.
+- Not done: the mic test page was not rebuilt (it shows pass or miss, which did not change). No Studio change yet.
+- **Next:** Mr. Scott runs S-406 and syncs; then a Sonnet session tests the synced code. Shifting Sands still waits for its map.
+
+---
+
 ## Dec 24, 2026 (fourth part): the speech checker answers again
 
 Mr. Scott pasted Microsoft's Azure Speech quotas page and asked whether it helps. Then he showed the game scoring the rune gloof with Azure.

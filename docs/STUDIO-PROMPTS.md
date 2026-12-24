@@ -4,6 +4,43 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-406: World 6 mic rule, second pass (Dec 24, Test 178)
+
+Status: **ready**
+Prewritten code: yes, [studio-code/S-406](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-406)
+Goes with: nothing else. Run it any time, alone, then sync. It does not wait for S-404, and S-404 can still run after it.
+
+Why: on new words, about half of the wrong readings of World 6 words still passed on the mic ("plamet" for planet, "traivel" for travel). The speech checker cannot tell these apart from a right reading well enough to call them a miss. So when the checker's own first guess for a sound is another sound, the Forge now asks one Sound check with the word's three choices.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-406: World 6 mic rule, second pass. Do only this task.
+
+This is prewritten code: copy studio-code/S-406 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/speech.ts: use speech.ts.edits.txt (11 blocks).
+- src/lib/tapCheck.ts: use tapCheck.ts.edits.txt (2 blocks).
+Do not copy S-406.patch or s406.test.mts.
+Leave alone: every other file. Do not change RuneForgePanel.tsx: the Sound check screen, its line ("The mic could not tell those sounds apart. Tap the sound that matches the word, then press Forge.") and its clip already exist and are used as they are. Do not change any word, tap choice, clip, score limit or payout.
+
+Must keep working: speech checking in Worlds 1 to 5 exactly as now, voice fits, the easier mic, the Spanish voice fit and its two-choice Sound check, the ending Sound check (jump or jumped), tap mode for every word, Rift Scan, Rift Seal, Voice Check and save data.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 6 mic, second pass (Claude, Dec 24, S-406): when a World 6 word passes on the mic but the checker's first guess for one sound is another sound, the Forge asks a Sound check with the word's own three choices. A right tap pays as a spoken read; a wrong tap is a normal miss. It is never a miss by itself. Prefix words wait for S-404's test.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-406: World 6 mic rule, second pass (studio-code/S-406)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and AI Studio reports that all 13 blocks were found.
+2. Play Hangar Nine or Cloud Deck with a headset. Read five words the right way: they forge as before. Now and then a right reading may open the Sound check; tap the matching sound and it pays the same.
+3. Read planet as "plamet" or travel as "traivel" two or three times: the Sound check opens on most tries, with three sound buttons.
+4. Sync now.
+
+Claude tests after: `s406.test.mts` 9 of 9 on the synced code; `tools/studio-tests/w6-mic/s406_e2e.py` 42 of 42; older levels unchanged.
+
+---
+
 ## W7-L3 Gilded Crypt: the Words batch and the World batch (stage 2, Dec 23)
 
 Run one prompt at a time, in this order. The code was tested on Studio ea4c66b.

@@ -1,0 +1,27 @@
+EDITS FOR src/lib/tapCheck.ts  (2 edits)
+Written and tested by Claude on Studio commit dfa11ff. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 =====
+----- FIND this exact text (it appears once; keep every space) -----
+//      whose ending was not heard. The student taps the word or its base (jump).
+// Outside these cases the fit works as before.
+----- REPLACE it with this exact text -----
+//      whose ending was not heard. The student taps the word or its base (jump).
+//   5. S-406, for every student: a World 6 word passed, but the checker's first guess for one sound was another sound.
+//      The partner is empty, so the student taps one of the word's own three choices.
+// Outside these cases the fit works as before.
+----- END EDIT -----
+
+===== EDIT 2 of 2 =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+export type TapCheckReason = 'sh_ch' | 'th' | 'short_a_o' | 'short_i_e' | 'r_vowel' | 'ending';
+
+----- REPLACE it with this exact text -----
+
+export type TapCheckReason = 'sh_ch' | 'th' | 'short_a_o' | 'short_i_e' | 'r_vowel' | 'ending' | 'unsure'; // S-406: unsure
+
+----- END EDIT -----

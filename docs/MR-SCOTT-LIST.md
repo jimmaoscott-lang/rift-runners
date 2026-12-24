@@ -11,6 +11,12 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] 1b. Tell Claude the map is synced (Opus). Claude traces it and sets the health numbers.
 - [ ] 1c. Any time before the World sitting: the three sprites, W7-L4-B (Ion Beam), W7-L4-C (Sand Wraith) and W7-L4-D (Shadow Twin). Sync.
 
+## Any time: one mic prompt (about 5 minutes)
+
+- [ ] M1. In AI Studio say "Run S-406" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It makes the mic ask a one-tap Sound check when it is unsure about a World 6 word.
+- [ ] M2. Check its short Done when list with a headset, then sync to GitHub.
+- [ ] M3. Tell Claude it is synced (Sonnet).
+
 ## On or after January 1 (the speech checker's free hours come back)
 
 - [ ] 2a. Do not run S-404 (the mic rule for prefixes) yet. Claude tests it with robot voices first and tells you when it is ready.
@@ -33,7 +39,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 ## Claude's jobs (nothing for you to do)
 
 - Gilded Crypt: the robot voice test for S-404 about January 1.
-- Mic rules still to fix: World 5 r vowels, sh for ch, World 1 short vowels after j.
+- World 6 mic rule: second pass written (S-406). Mic rules still to fix: World 5 r vowels, sh for ch, World 1 short vowels after j.
 - Small wording fixes in older scout reports, and one Vault Gate report that is wrong on Easy.
 
 Everything else on the long [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) is Claude's record, on hold, or for later.
