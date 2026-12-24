@@ -4,6 +4,17 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 176: Gilded Crypt closed (Studio dfa11ff, December 24); W7-L3 stage 9
+
+- **Mr. Scott:** all 140 clips passed his listening, and his play test passed. He won Expert on his third try with the Rift Anchor at 13 of 20.
+- **Golden set saved** (`tools/studio-tests/golden_dfa11ff_w7l3.json`). Wins of 20, best plan and first try: Easy 20 and 20, Normal 20 and 20, Hard 19 and 8, Expert 17 and 0.
+- **His plan, one way to win** (he does not call it the best): two Gamma Rays with Core Ray, two Arc Lances (one with its second specialty), a Chrono Tower, an Orbital Laser, an Ember Cannon and a Radar Tower. Saved as `tools/power-plan/step9w7l3/smart/scott_*.json`.
+- **The Balance Lab does not repeat his win:** 0 of 20 with each of three guessed buying orders, at 95% and at 100% reading. His picture does not show the buying order, the timing or his hero powers, and Builder Mode was on, so I cannot tell whether a dial was changed. This is no reason to change the level: plans A, C, D and E still win 35 to 40 of 40.
+- **No rank 1 or 2 problem is open.** The Studio has not changed since Test 175, so nothing was replayed.
+- **Open, not holding the level:** S-404 (the prefix mic rule) after the robot voice test about Jan 1, the five prefix cards, 10 words on the real mic, a Chromebook.
+
+---
+
 ## Test 175: the Gilded Crypt clips, S-397 and S-398 (Studio dfa11ff, December 24); W7-L3 stage 4
 
 All 140 word clips and 5 rule lines are in. The sync changed only sound files and the log.

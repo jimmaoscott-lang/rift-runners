@@ -22,3 +22,6 @@ Used for `docs/BRIEF-W7-L3.md`. Runs on a scratch copy of the Studio (e17936f), 
 ## Stage 2 (Dec 23): the built level
 
 `BUILT=1` runs every tool on the level as the game file has it (no `patch_rad.py`, no `patch_chrono.py`). `ROOT` is a Studio copy with S-395 to S-402. Output: `results/built/`.
+
+## Mr. Scott's win (Dec 24)
+`scott.py` reads his Expert win (third try, Anchor 13 of 20) from his screenshot: towers, spots and specialties. The buying order is a guess, so there are three: `smart/scott_spread.json`, `scott_ray_first.json`, `scott_lance_first.json`. The Lab wins 0 of 20 with each. Do not use them to set health.

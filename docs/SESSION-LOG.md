@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (second part): Gilded Crypt closed (Opus)
+
+Studio dfa11ff, read only. [Test 176](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). His listening and play passed. Golden set saved. His Expert plan is saved as one way to win; the Lab does not repeat it with a guessed buying order. He will do all the learning cards in one batch later.
+
+**Start here for the W7-L4 Shifting Sands brief (Opus, stage 1).** Copy the shape of [BRIEF-W7-L3.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md); Lab tools are in `tools/power-plan/step9w7l3/` (README there; `BUILT=1` runs a built level).
+- **Lesson:** -tion and -sion, -ture, -able and -ible, and eight Latin roots (port, struct, ject, rupt, spect, dict, tract, form). About half middle school words ([DESIGN section 33](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md)). Made-up word share 0.15, as in World 7 so far (the old draft says 0.32).
+- **Pool draft:** [WORD-PLAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/WORD-PLAN.md), W7-L4. Fix in it: graph, photograph and "ph says f" move to W8-L2; transport and transform use trans-, which waits for W8-L1; machine splits ignore the ending or the prefix (rea-dab-le, ag-re-eab-le, tran-sport, res-pect). Decide which prefixes with roots (con-, in-, ex-, sub-, inter-) can stay before W8-L1 teaches them.
+- **Do not run `tools/word_plan/build.py`:** it wipes the pools the briefs wrote.
+- **Tower:** the plan's newest tower is the Ion Beam (a laser that ignores shields). **Creatures:** Sand Wraith (phases) and Shadow Twin (hidden, splits). Check the numbers in the Studio's `src/balance/planned/` and [POWER-PLAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/POWER-PLAN.md): this level was once unwinnable (phasing, hidden and laser-proof creatures together) and was cut in fix round 3.
+- **Lesson from W7-L2 and L3:** the locked plan's waves were too heavy and had no fliers. Weigh them on the sketch first. Look for a small bunched plan that wins Expert too easily.
+- **Keep:** Arc Spear and Gamma Burst stay locked (`lockedSpecs`); the Anchor badge clear of the Rift Locks bar at 1366 x 650 and 1093 x 500; no flashing in any look.
+- **Also open:** the new roots need a robot voice test of their mic rules once the free hours are back (about Jan 1), with S-404.
+
 ## Dec 24, 2026: the Gilded Crypt clips, W7-L3 stage 4 (Opus)
 
 Studio dfa11ff, read only. [Test 175](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): 140 clips and 5 rule lines in, nothing older moved, both listening pages rebuilt. Mr. Scott keeps the white hit blink on the other towers. S-405 is skipped (Mr. Scott: the looks are fine).
