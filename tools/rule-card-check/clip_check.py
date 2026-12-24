@@ -1,7 +1,7 @@
 """Measures clips in the Studio's sound packs: length, quiet before and after the sound, cut-off edges, pitch.
 
 Usage: python3 -I tools/rule-card-check/clip_check.py STUDIO_FOLDER KEY [KEY ...]
-Keys starting with rule. are read from the ui pack, the rest (snd:a, words) from the words pack.
+Keys starting with rule. are read from the ui pack, the rest (snd:a, words) from words2, or words when words2 has no such key.
 Needs ffmpeg and numpy. Same 20 ms frame rules as learning-card-check.html:
   cut start   first 20 ms within 20 dB of the clip's loudest frame
   cut end     last 40 ms within 30 dB of the loudest frame
@@ -59,10 +59,13 @@ def measure(x, start, dur):
 
 packs = {}
 for key in sys.argv[2:]:
-    pack = "ui" if key.startswith("rule.") else "words"
-    if pack not in packs:
-        packs[pack] = load(pack)
-    man, x = packs[pack]
+    order = ["ui"] if key.startswith("rule.") else ["words2", "words"]
+    for pack in order:
+        if pack not in packs:
+            packs[pack] = load(pack)
+        man, x = packs[pack]
+        if key in man:
+            break
     if key not in man:
         print(f"{key:22} MISSING from {pack}/manifest.json")
         continue

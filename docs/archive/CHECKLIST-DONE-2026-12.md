@@ -4,6 +4,18 @@ Checked-off items moved from `CHECKLIST.md`, word for word, under the same headi
 
 <!-- Moved December 24, 2026 (office tidy): checked-off items. -->
 
+<!-- Moved December 24, 2026 (Test 186). -->
+
+- [x] Settings screen tidy (Test 180, Dec 24; Mr. Scott said yes): S-408 (voice picker out), S-409 (teacher rows behind the lock; rank 2, the tester's Save button), S-410 (five student sections, one teacher block) are ready. After the sync: `tools/studio-tests/settings_check.py` at both sizes. (done Dec 24, Test 186)
+- [x] (Wait list) Mr. Scott: run S-407 and sync. Then Claude (Sonnet): measure the clips, rebuild the learning card page; he re-listens to three cards (done Dec 24, Test 186)
+- [x] Mr. Scott: the three Shifting Sands sprites (art list W7-L4-B to D), before S-420 (done Dec 24, Test 186)
+- [x] Mr. Scott: W7-L4 Words batch, S-415 to S-418, after S-413. Then Claude rebuilds the listening page and the learning card page (stage 4) (done Dec 24, Test 186)
+- [x] Claude: test S-407 to S-410, S-412, S-413 and S-414 when they are synced (done Dec 24, Test 186)
+- [x] (Wait list) Mr. Scott: run S-404 and sync. Then Claude (Sonnet) tests the synced code (done Dec 24, Test 186)
+- [x] (Wait list) Mr. Scott runs S-412 (wording, World 6 question order) and syncs; Claude tests it (Sonnet): `tools/studio-tests/s412/` (done Dec 24, Test 186)
+- [x] (Wait list) Mr. Scott runs S-413 and syncs; Claude tests it (Sonnet): `tools/studio-tests/s413/` (done Dec 24, Test 186)
+- [x] (Wait list) Mr. Scott runs S-414 and syncs; Claude tests it (Sonnet): `tools/studio-tests/s414/` (done Dec 24, Test 186)
+
 ## Do next
 
 - [x] S-298 to S-301 (Seal private result, stronger tap check, Skyport Docks Anchor badge, voice check ending) run, synced and tested (Test 139, Studio c77e4ae, Dec 19)

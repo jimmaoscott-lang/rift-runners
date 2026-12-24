@@ -11,7 +11,9 @@ const seal: any = Q.getRiftSeal(L.LEVELS['w7-l4']) || { sentences: {}, checks: {
 for (const k of (Object.keys(seal.sentences))) { seal.sentences[k].forEach(add); for (const q of seal.checks[k]) { add(q.key); q.others.forEach(add); } }
 const S = fs.readFileSync('src/data/scoutReports.ts', 'utf8'), at = S.indexOf("'w7-l4': [");
 if (at > 0) for (const x of S.slice(at).match(/(text|question|answer): '([^']*)'|others: \[[^\]]*\]/g) || []) add(x.replace(/^\w+: /, ''));
-for (const l of fs.readFileSync(process.argv[3], 'utf8').split('## Intel and tower cards')[1].split('\n')) if (l.startsWith('> ')) add(l.slice(2));
+// Until S-422 is in, the scout reports are read from ORDERS.md too, so their new clips are on the page.
+const md = fs.readFileSync(process.argv[3], 'utf8');
+for (const l of (at > 0 ? md.split('## Intel and tower cards')[1] : md).split('\n')) if (l.startsWith('> ')) add(l.slice(2));
 const all = [...ws].filter((w) => m[w]).sort();
 fs.writeFileSync(process.argv[2], JSON.stringify({ id: 'w7-l4', title: 'Shifting Sands: battle order, scout report and creature card words', words: all }));
 console.log('words', all.length, 'no clip', [...ws].filter((w) => !m[w]));

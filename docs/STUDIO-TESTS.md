@@ -4,6 +4,39 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 186: S-404, S-407 to S-410, S-412 to S-414 and the Shifting Sands Words batch (Studio 8670174, then 45606ff, December 24)
+
+All of them pass, with 12 clips still to do. No problem is ranked 1 or 2. While Claude was testing, Mr. Scott synced the World batch too (S-420 to S-423, Studio 45606ff). It got a first look only; the full stage 6 test is next.
+
+| Prompt | Result |
+|---|---|
+| S-404, S-412 to S-416 | Exactly the tested code in all 15 files. Unit tests all pass (12, 7, 7, 7, 6 of each); `s416.test.mts` fails only on the two missing clips below |
+| S-404 on the mic | Rune test in Gilded Crypt 25 of 25 at both sizes ("lock" for unlock opens the Sound check) |
+| Older words on the mic, saved answers, 3 modes | S-404 with S-412 to S-414: 7,552 lines, 0 different. S-415 and S-416: 7,792 lines, 0 different |
+| S-407 | 4 new words and 8 of 18 sounds are new. 10 sounds kept the old clip |
+| S-408 to S-410, Settings | `settings_check.py` all pass and the new `settings_behavior.py` 21 of 21, both sizes. The student screen is 1,258 px tall: 2.0 screens at 614 px |
+| S-412, S-413, S-414 in the browser | 76 of 76, 42 of 42, 168 of 168, both sizes |
+| S-417 | 87 of 89 clips and all 8 rule lines |
+| S-418 | All 62 clips |
+| Shifting Sands words in the browser | 33 of 34 at both sizes; the one miss is flimption's clip |
+| Clips | No older clip moved, words/ is closed, no new check:audio failure |
+
+**Ranked**
+
+1. **(Rank 3, sure) Two Shifting Sands clips are missing:** the made-up word flimption, and the middle part "ni" of furniture. AI Studio gave up after 5 tries each. flimption falls back to the computer voice. Both go in the Build C batch; if flimption fails again, Claude swaps the word.
+2. **(Rank 3, sure) 10 sounds on the learning cards are still the old short clips:** dr, tr, sl, sm, sn, sk, sc, fl, thr and the short o. So the vowel card sounds the same as before. Claude's plan: cut them from good recorded words instead of asking AI Studio a third time.
+3. **(Rank 3, sure) A slow start on 8 clips,** about a quarter second of near silence first: fixable, inject, interject, invisible, plishible, the parts tex and zhun, and the look and say root line (spect, dict). Re-record only the ones that bother Mr. Scott.
+
+**First look at the World batch (45606ff):** S-420 to S-422 are exactly the tested code, with the three real pictures wired in. S-423 changed only drawing in the battle engine. Lint and build pass, `s420_422.test.mts` 8 of 8, `w7l4_play.py` 39 of 39 at both sizes. Still to do in stage 6: smart plans in the Lab, older levels unchanged, flicker and drawing time, calm motion, the short window sizes.
+
+**Pages rebuilt (stage 4):** the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) has Shifting Sands with its new clips under Changed only; the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) has the 8 new cards. Both load and play in headless Chrome at both sizes.
+
+**S-406 and S-411:** the saved browser tests pass on this build (S-411: 84 checks at three sizes), and their unit tests pass (9 of 9, 8 of 8). Only Mr. Scott's headset check is left.
+
+**Not tested:** audio by ear, a real mic, a Chromebook.
+
+---
+
 ## Test 185: S-406 and S-411 in the Studio, and the Shifting Sands prewrite (Studio 1e670fa, December 24); prompts S-415 to S-423
 
 **1. The newest Studio (1e670fa).** S-406 and S-411 are in. Both are exactly the tested code. No other prompt is synced yet.

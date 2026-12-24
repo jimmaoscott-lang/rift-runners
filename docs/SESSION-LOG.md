@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (sixteenth part, Opus): Words batch and the waiting prompts tested, both pages rebuilt (W7-L4 stage 4)
+
+Studio 8670174, then 45606ff, read only. [Test 186](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Pass:** S-404, S-407 (in part), S-408 to S-410, S-412 to S-418. Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+- **Left over, rank 3:** flimption and syl:ni have no clip; 10 blend and vowel sounds kept their old short clips. Planned for Build C.
+- **World batch came in during the test:** S-420 to S-423. First look passes; the full stage 6 test is next.
+- **Pages:** listening page and learning card page rebuilt from 45606ff.
+- **Tools:** new `tools/studio-tests/settings_behavior.py`; `clip_check.py` reads words2; `dump_rules.mts` places the four root cards; `cardwords.mts` for Shifting Sands reads the scout reports; `settings_check.py` no longer trips on group labels shown in capitals.
+- Not tested: audio by ear, a real mic, a Chromebook.
+
+---
+
 ## Dec 24, 2026 (fifteenth part, Opus): real speech costs from the Azure bill
 
 Documents only. Mr. Scott sent his Azure bill and usage chart.

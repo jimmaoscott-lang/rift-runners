@@ -1,41 +1,31 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 24, 2026 (Studio 1e670fa).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 24, 2026 (Studio 45606ff).
 
-**Where the game is:** 34 of 41 levels are built. Gilded Crypt (World 7 Level 3) is closed and the code for Shifting Sands (Level 4) is written and tested, ready for AI Studio. 7 levels are left: two in World 7, five in World 8.
+**Where the game is:** 35 of 41 levels are built. Shifting Sands (World 7 Level 4) is in the game and being tested. 6 levels are left: one in World 7, five in World 8.
 
 ## Now: World 7 Level 4, Shifting Sands
 
 - [x] 1. Answer Claude's four questions about Shifting Sands (done Dec 24: yes to all).
 - [x] 1a. Paint the map, sync, tell Claude (done Dec 24; traced, no redo needed).
-- [ ] 1b. Finish the prompts in the next section. S-413 must be in before Shifting Sands starts. The others can wait.
-- [ ] 1c. **Words batch.** In AI Studio, one at a time: "Run S-415", "Run S-416", "Run S-417", then **sync**, "Run S-418", then **sync** ([the prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). S-417 and S-418 use voice credits.
-- [ ] 1d. Tell Claude (Sonnet). Claude rebuilds the listening page, and you listen to the new clips.
-- [ ] 1e. Make the three sprites, one at a time: "Make art W7-L4-B" (Ion Beam), "Make art W7-L4-C" (Sand Wraith), "Make art W7-L4-D" (Shadow Twin) ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)). Sync. Any time before 1f.
-- [ ] 1f. **World batch.** "Run S-420", "Run S-421", "Run S-422", then **sync**, "Run S-423", then **sync**. Tell Claude (Opus).
+- [x] 1b, 1c, 1e, 1f. (Done Dec 24, all synced) The waiting prompts, the Words batch, the three pictures and the World batch.
+- [ ] 1d. **Listen to the Shifting Sands clips** on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): tick Changed only, press Play changed, mark bad ones Wrong, press Copy my list, paste it to Claude. About 150 clips. Two show no sound (flimption and syl:ni); Claude already has those.
+- [ ] 1g. Wait for Claude's stage 6 test before you play Shifting Sands for balance.
 
-## Wait list: when you have AI Studio time again
+## Learning cards and mic checks
 
-- [x] M1. (Done, synced Dec 24) In AI Studio say "Run S-406" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It makes the mic ask a one-tap Sound check when it is unsure about a World 6 word.
-- [ ] M2. Check its short Done when list with a headset.
-- [x] M3. (Done Dec 24: the code matches) Tell Claude it is synced (Sonnet).
-- [ ] M3a. (S-411 is synced and the code matches. Only your headset check is left.) After S-406 is in, say "Run S-411" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It does the same for Worlds 1 to 5: a doubtful vowel opens the one-tap Sound check. Check its Done when list with a headset, sync, tell Claude (Sonnet).
-- [ ] M4. In AI Studio say "Run S-407" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It records the blend sounds and the short o again, plus glad, crab, snap and twin. Sync to GitHub.
-- [ ] M5. Tell Claude it is synced. Claude rebuilds the learning card page, then you listen to the three cards again.
-- [ ] M6. In AI Studio say "Run S-404" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It helps the mic with prefix words (unlock, restart). In Gilded Crypt, say "lock" for unlock: a Sound check should open. Sync and tell Claude.
-- [ ] M7. In AI Studio say "Run S-412" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It fixes older scout report wording and mixes up the World 6 questions. It can run at any time and share a sync with the others. Tell Claude (Sonnet).
-- [ ] M8. In AI Studio say "Run S-413" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It gives 173 battle orders better choices, so a student has to read the order. Run it before S-416. It can share a sync with the others. Tell Claude (Sonnet).
-- [ ] M9. In AI Studio say "Run S-414" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It gives the Rift Seal questions better choices, so a student has to read the passage. It can run at any time and share a sync with the others. Tell Claude (Sonnet).
+- [ ] M5. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the 8 new Shifting Sands cards, then the two-letter and three-letter blend cards again. New blend sounds: br, cr, pr, gl, pl, sw, tw, str. AI Studio could not improve dr, tr, sl, sm, sn, sk, sc, fl, thr or the short o, so those and the vowel card sound the same as before. Claude will fix them another way.
+- [ ] M2. With a headset, check the short Done when lists for S-406 and S-411 ([the prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
+- [ ] M6. With a headset, in Gilded Crypt, say "lock" for unlock: a Sound check should open.
 
 ## Settings screen
 
 - [x] S1. (Done Dec 24: yes) Say yes or no to Claude's plan for the Settings screen ([Test 180](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
-- [ ] S2. When you have AI Studio time: say "Run S-408", then "Run S-409", then "Run S-410" ([the prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Check each short Done when list. No voice credits, art or audio needed.
-- [ ] S3. Sync to GitHub after S-410 and tell Claude (Sonnet).
+- [x] S2, S3. (Done Dec 24: S-408 to S-410 are synced and pass Claude's tests)
 
 ## Learning cards
 
-- [x] C1 to C3. (Done Dec 24) 71 OK, 3 to redo. The redo is M4 and M5 above.
+- [x] C1 to C3. (Done Dec 24) 71 OK, 3 to redo. The redo is M5 above.
 
 ## Mic tests (run any time: Azure is on the Standard plan, no monthly limit)
 

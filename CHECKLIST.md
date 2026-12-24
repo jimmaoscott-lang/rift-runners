@@ -15,7 +15,6 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 **Mr. Scott's own to-do list is one page: [docs/MR-SCOTT-LIST.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).**
 
 ## Do next
-- [ ] Settings screen tidy (Test 180, Dec 24; Mr. Scott said yes): S-408 (voice picker out), S-409 (teacher rows behind the lock; rank 2, the tester's Save button), S-410 (five student sections, one teacher block) are ready. After the sync: `tools/studio-tests/settings_check.py` at both sizes.
 
 **Restart "Final Wave" bug (Mr. Scott, Dec 13): reproduced Dec 15 (Test 110), rank 2, fix is S-232 (prewritten).** Cause: the wave banner effect in App.tsx reads the last attempt's snapshot on Play again.
 
@@ -96,9 +95,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mic rule fixes from the sample run, in this order: World 6 words with beats (done, S-390), World 5 r vowels, sh for ch, World 1 short vowels after j. Test each fix against the saved answers first (free replay), then write the prompts
   - [ ] Watch: one clip in a burst gets azure-400 (3 of 20 on Dec 24; then 0 of 697 sent one at a time, Test 177). Look again when a class first uses the mic; if it stays above about 1 in 20, have the checker try once more before it gives up (Claude prewrites; needs a look at the worker)
   - [ ] Mr. Scott (optional): a $25 budget alert in Azure (search Budgets, Add, alert at 80%)
-  - [ ] (Wait list) Mr. Scott: run S-407 and sync. Then Claude (Sonnet): measure the clips, rebuild the learning card page; he re-listens to three cards
-  - [ ] (Wait list) Mr. Scott: run S-411 after S-406, check its Done when list, sync. Then Claude (Sonnet): `s411.test.mts` and `tools/studio-tests/w1w5-mic/s411_e2e.py` on the synced code
-  - [ ] (Wait list, Mr. Scott, Dec 24: no AI Studio time now) Mr. Scott: run S-406, check its Done when list, sync. Then Claude (Sonnet): test the synced code
+  - [ ] Mr. Scott: check the Done when list of S-411 with a headset (built; Claude tested it, Test 186)
+  - [ ] Mr. Scott: check the Done when list of S-406 with a headset (built; Claude tested it, Test 186)
   - [ ] Watch (rank 2, mic only): 20 of 92 wrong readings of World 6 words still pass with no check (quite for quiet, hondred for hundred); Azure's answer does not show them. Revisit only if student records show a need
   - [ ] The mic page and the game say "connected" when the key works but every check fails (found Dec 23). Decide whether the health check should send a tiny real check
 
@@ -136,22 +134,18 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Watch, no change now: Hangar Nine (W6-L2, closed). A wall of 4 Teslas, 2 Sonic Cannons and every road trap, shooters bought first, wins Expert 20 of 30 in the Lab (limit 3 of 10). The other World 6 levels hold. Look at it if students find that wall
   - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third (done Dec 22, 21 of 64), W7-L3 half (done Dec 23, 33 of 64), W7-L4 half middle school words (done Dec 24, 39 of 64); W7-L4 drops graph and ph (done Dec 24); W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
   - [x] Mr. Scott: paint and sync the Shifting Sands map (done Dec 24)
-  - [ ] Mr. Scott: the three Shifting Sands sprites (art list W7-L4-B to D), before S-420
   - [x] W7-L4 stage 1b and stage 2 (Claude, Opus, done Dec 24, [Test 185](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): map traced, health set, code prewritten
-  - [ ] Mr. Scott: W7-L4 Words batch, S-415 to S-418, after S-413. Then Claude rebuilds the listening page and the learning card page (stage 4)
-  - [ ] Mr. Scott: W7-L4 World batch, S-420 to S-423. Then Claude tests it (stage 6)
-  - [ ] Claude: test S-407 to S-410, S-412, S-413 and S-414 when they are synced
-  - [ ] (Wait list) Mr. Scott: run S-404 and sync. Then Claude (Sonnet) tests the synced code
+  - [ ] Mr. Scott: listen to the Shifting Sands clips (stage 4; the page is rebuilt)
+  - [ ] Claude (Opus): W7-L4 stage 6 test. S-420 to S-423 are in (Studio 45606ff) and passed a first look ([Test 186](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
+  - [ ] Claude: Build C for W7-L4 holds the two missing clips (flimption, syl:ni; swap flimption if it fails again) and Mr. Scott's Wrong list
+  - [ ] Claude: cut dr, tr, sl, sm, sn, sk, sc, fl, thr and the short o from good recorded words (S-407 kept the old short clips)
   - [ ] Saved plan sets for W4-L1, W4-L2 and W4-L3 are stale (Claude, found Dec 23): `golden_c5ed3b8_w4l1.json`, `golden_eff4008_w4l2.json` and `golden_19b5501_w4l3.json` in tools/studio-tests move on the untouched Studio 0c465c4 too, so they cannot show whether a new change broke those levels. Save new sets on the current Studio with `golden_plans.ts save` (four runs at once, one per difficulty, then `golden_merge.py`), check them once, and move the old ones to docs/archive
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan
   - [ ] Spanish teacher review: the new Overlord Spire lines (intel, scenes, scout questions)
   - [ ] W6-L5 boss victory video (Mr. Scott, when convenient; no flashes)
 - [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):
-  - [ ] (Wait list) Mr. Scott runs S-412 (wording, World 6 question order) and syncs; Claude tests it (Sonnet): `tools/studio-tests/s412/`
 - [x] Battle orders: can any be answered without reading the whole sentence? (Claude, Dec 24, Test 183) Yes; fixes written as S-413
-  - [ ] (Wait list) Mr. Scott runs S-413 and syncs; Claude tests it (Sonnet): `tools/studio-tests/s413/`
-  - [ ] (Wait list) Mr. Scott runs S-414 and syncs; Claude tests it (Sonnet): `tools/studio-tests/s414/`
   - [ ] Check the battle orders the same way: can any be answered from one word's place without reading the sentence?
 - [ ] Idea parked (Mr. Scott, Dec 17): a point-target aiming weapon. Claude's note: for the Plasma Cannon, a tap-to-aim override on top of automatic fire keeps the Lab results valid (assume about half the shots land on a better point). Revisit when a later weapon fits, then write the Lab rule first and the prompt after.
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)

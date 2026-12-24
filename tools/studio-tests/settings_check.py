@@ -80,7 +80,7 @@ async def main():
         check("Teacher Mode on" in text, "Teacher Mode opens with the code")
         heads = [h.strip() for h in await dlg.locator("h3").all_inner_texts()]
         check(heads[:5] == STUDENT_SECTIONS, "teacher view starts with the five student sections")
-        gpos = [text.find(g) for g in TEACHER_GROUPS]
+        up = text.upper(); gpos = [up.find('\n' + g.upper() + '\n') for g in TEACHER_GROUPS]  # the labels show in capitals
         help_pos = text.find("Replay the tutorial")
         check(all(p > help_pos >= 0 for p in gpos) and gpos == sorted(gpos),
               f"teacher groups below the student rows, in order: {gpos}")
