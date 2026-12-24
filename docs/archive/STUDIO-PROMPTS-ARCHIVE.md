@@ -9,6 +9,63 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 <!-- Moved December 24, 2026 (office tidy): prompts that are built, tested, checked, skipped or cancelled, and batch introductions with no open prompt under them. -->
 
+<!-- Moved December 24, 2026 (office tidy): S-231 and its introduction; the last 8 lines were recorded as S-231B (Mr. Scott said to archive it). -->
+
+## Cutscene batch 2: S-231 (one prompt, Sync now)
+
+Test 109 (Dec 15): S-227 to S-229 passed and most of S-230 is in (38 of 51 clips; AI Studio hit its daily voice limit). S-231 finishes the last 13, re-records one World 3 line that is cut short, and re-records one World 1 line that is too loud.
+
+## S-231: Finish the cutscene voice lines (15 clips)
+
+Status: part done (Dec 15: 7 of 15 recorded; the other 8 are S-231B)
+Prewritten code: no (audio only; the words are in `studio-code/S-228/clips.json`)
+Goes with: Test 109 problems 1 and 2. Sync now.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-231: finish the Rift Warden's cutscene voice lines. Do only this task. Files: public/assets/audio/tts-cache/Leda_<id>.mp3 and a docs/SESSION-LOG.md entry. Do not change any code, cutscene words or pictures.
+
+The words for every id are in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-228/clips.json. Use the "text" and "style" of each entry exactly. Use the Leda voice, mono MP3, the same settings as the S-229 and S-230 clips.
+
+Part 1. Record these 13 missing clips (new files):
+- w3-l03-vic-v2-1
+- w3-l03-vic-v2-2
+- w3-l05-vic-v2-1
+- w3-l05-vic-v2-2
+- w4-l01-open-v2-2 (its words now say "E-E, E-A, A-I, and A-Y"; use the clips.json text)
+- w4-l02-vic-v2-1
+- w4-l02-vic-v2-2
+- w4-l03-vic-v2-1
+- w4-l03-vic-v2-2
+- w4-l04-vic-v2-1
+- w4-l04-vic-v2-2
+- w4-l04-def-v2-1
+- w4-l05-def-v2-1
+
+Part 2. Record these 2 clips again and replace the old files:
+- w3-l05-open-v2-2: the file lasts 7 seconds for 43 words, so the line is cut short. The new file should run about 14 to 18 seconds and end with "long vowels with no silent e."
+- l02-vic-v1-1: the file is too loud (it peaks at full volume). Record it again at the same loudness as the other clips.
+
+Checks before you finish:
+- Listen to every file to the end. A line of 30 words runs about 10 to 14 seconds. If a clip is cut off, silent, or the voice changes, record it again.
+- Keep each file under 250 KB. This sync adds or changes 15 files, about 2 MB.
+- If the daily voice limit stops you, stop, add a session log line naming the ids still missing, and tell Mr. Scott. Do not use a different voice.
+
+Leave alone: every other file in public/assets/audio, every code file, the cutscene words, the pictures and the videos.
+
+Then add a docs/SESSION-LOG.md entry: "S-231: last 13 cutscene clips recorded; w3-l05-open-v2-2 and l02-vic-v1-1 re-recorded. All 98 cutscene beats have a clip." Run npm run lint and npm run build.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. Play the victory of Barnacle Wreck and the opening of The Silver Crown: each speaks to the end of the line in Leda's voice. No "Voice unavailable".
+
+CLAUDE TESTS AFTER:
+`tools/studio-tests/cutscene_clip_check.py <studio folder>`: 98 good, 0 missing, 0 problems; only the 15 named files added or changed; `s228.test.mts` with CLIPS reports 98 of 98; `s227_228_cutscenes.py` 22 of 22 at both sizes.
+
+---
+
 ## W7-L3 Gilded Crypt: the Words batch and the World batch (stage 2, Dec 23)
 
 Run one prompt at a time, in this order. The code was tested on Studio ea4c66b.
