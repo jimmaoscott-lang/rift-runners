@@ -12,6 +12,7 @@ Mr. Scott pasted Microsoft's Azure Speech quotas page and asked whether it helps
 - **Not known:** why every clip was refused on Dec 23. The chart then read 17,600 of 18,000 seconds, so the free limit may still be close.
 - **From the quotas page:** Free limits cannot be raised; Standard has no monthly stop and allows 100 checks at a time; the switch can take several hours; a second resource in the same region adds nothing. Advice given: switch to Standard a day before class use (already his Dec 7 decision).
 - No Studio change, no prompt. Checklist and status corrected.
+- **Then (Test 177):** his 10 Rune Hall mic words had no problems; his 60 real-voice words were all accepted; Claude ran the 635 waiting World 6 robot clips (0 refused checks). Right readings 98% credited; 29 of 53 wrong readings still pass, so the World 6 rule needs a second pass (Opus). Answers saved in tools/robot-voice-test/2026-12-24.
 - **Later the same session: Mr. Scott switched Azure Speech to Standard.** Check: 8 of 8 single clips answered (both file headers, so the header guess above was wrong); 6 at once gave 5 answers and 1 azure-400; 3 at once gave 2 and 1. The stray azure-400 is a watch item. Robot voice free-hours rule retired.
 
 ---

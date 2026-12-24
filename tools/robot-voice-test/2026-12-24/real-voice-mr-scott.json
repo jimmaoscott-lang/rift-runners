@@ -1,0 +1,8009 @@
+{
+ "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+ "tries": [
+  {
+   "time": "2026-12-24T04:21:04.369Z",
+   "id": "voice60:real:job",
+   "level": "Real-voice set (60 words)",
+   "word": "job",
+   "kind": "real",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "again",
+   "engine": "azure",
+   "heard": "job",
+   "note": "aligner glitch (vowel oʊ 0 (heard ɪ), swap j>s, cons 0/0, word 0)",
+   "azure": {
+    "ref": "job",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "job",
+     "score": {
+      "accuracy": 0,
+      "pron": 0,
+      "completeness": 0
+     },
+     "word": {
+      "w": "job",
+      "accuracy": 0,
+      "error": "Mispronunciation",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 0,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 71
+         },
+         {
+          "p": "ə",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "oʊ",
+        "score": 0,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 68
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 0,
+        "best": [
+         {
+          "p": "b",
+          "score": 96
+         },
+         {
+          "p": "t",
+          "score": 92
+         },
+         {
+          "p": "h",
+          "score": 83
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.39,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:21:15.555Z",
+   "id": "voice60:real:job",
+   "level": "Real-voice set (60 words)",
+   "word": "job",
+   "kind": "real",
+   "pattern": "o",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "job",
+   "note": "vowel ɑ 100 (heard ɑ), cons 100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɑ",
+     "targetScore": 100,
+     "heardIpa": "ɑ",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "job",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "job",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "job",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 100,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 13
+         },
+         {
+          "p": "tʃ",
+          "score": 11
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 48
+         },
+         {
+          "p": "b",
+          "score": 19
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 100,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 27
+         },
+         {
+          "p": "v",
+          "score": 20
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:21:23.914Z",
+   "id": "voice60:real:jet",
+   "level": "Real-voice set (60 words)",
+   "word": "jet",
+   "kind": "real",
+   "pattern": "e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "jet",
+   "note": "vowel ɛ 100 (heard ɛ), cons 100/90, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɛ",
+     "targetScore": 100,
+     "heardIpa": "ɛ",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "jet",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "jet",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "jet",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 100,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "tʃ",
+          "score": 14
+         },
+         {
+          "p": "g",
+          "score": 14
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "dʒ",
+          "score": 26
+         },
+         {
+          "p": "t",
+          "score": 8
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 90,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 15
+         },
+         {
+          "p": "d",
+          "score": 14
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.77,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:21:29.102Z",
+   "id": "voice60:real:pin",
+   "level": "Real-voice set (60 words)",
+   "word": "pin",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "pin",
+   "note": "vowel ɪ 100 (heard ɪ), cons 93/80, word 91",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 91,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɪ",
+     "wordScore": 91
+    }
+   },
+   "azure": {
+    "ref": "pin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "pin",
+     "score": {
+      "accuracy": 91,
+      "pron": 94.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "pin",
+      "accuracy": 91,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 93,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 54
+         },
+         {
+          "p": "t",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 98
+         },
+         {
+          "p": "ɛ",
+          "score": 95
+         },
+         {
+          "p": "æ",
+          "score": 74
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 80,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 35
+         },
+         {
+          "p": "d",
+          "score": 31
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.37,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:21:33.058Z",
+   "id": "voice60:real:win",
+   "level": "Real-voice set (60 words)",
+   "word": "win",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "win",
+   "note": "vowel ɪ 100 (heard ɪ), cons 73/76, word 86",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 86,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɪ",
+     "wordScore": 86
+    }
+   },
+   "azure": {
+    "ref": "win",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "win",
+     "score": {
+      "accuracy": 86,
+      "pron": 91.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "win",
+      "accuracy": 86,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "w",
+        "score": 73,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "h",
+          "score": 68
+         },
+         {
+          "p": "s",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 98
+         },
+         {
+          "p": "n",
+          "score": 59
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 76,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 44
+         },
+         {
+          "p": "m",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.36,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:21:37.371Z",
+   "id": "voice60:real:mix",
+   "level": "Real-voice set (60 words)",
+   "word": "mix",
+   "kind": "real",
+   "pattern": "i",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "mix",
+   "note": "vowel ɪ 100 (heard ɪ), cons 100/100/86, word 95",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 95,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɪ",
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "mix",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mix",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mix",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 100,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 43
+         },
+         {
+          "p": "ɪ",
+          "score": 14
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 40
+         },
+         {
+          "p": "ɛ",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 43
+         },
+         {
+          "p": "t",
+          "score": 23
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 86,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 57
+         },
+         {
+          "p": "z",
+          "score": 52
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.4,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:21:41.791Z",
+   "id": "voice60:real:chin",
+   "level": "Real-voice set (60 words)",
+   "word": "chin",
+   "kind": "real",
+   "pattern": "ch",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "chin",
+   "note": "vowel ɪ 100 (heard ɪ), tʃ 99 (heard tʃ), cons 99/73, word 91",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 91,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 99,
+     "heardIpa": "tʃ",
+     "wordScore": 91
+    }
+   },
+   "azure": {
+    "ref": "chin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "chin",
+     "score": {
+      "accuracy": 91,
+      "pron": 94.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "chin",
+      "accuracy": 91,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "tʃ",
+        "score": 99,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "dʒ",
+          "score": 93
+         },
+         {
+          "p": "t",
+          "score": 41
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 95
+         },
+         {
+          "p": "i",
+          "score": 71
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 73,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 91
+         },
+         {
+          "p": "l",
+          "score": 38
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.45,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:21:46.166Z",
+   "id": "voice60:real:shin",
+   "level": "Real-voice set (60 words)",
+   "word": "shin",
+   "kind": "real",
+   "pattern": "sh",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "shin",
+   "note": "vowel ɪ 100 (heard i), ʃ 92 (heard ʃ), cons 92/69, word 90",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 90,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʃ",
+     "targetScore": 92,
+     "heardIpa": "ʃ",
+     "wordScore": 90
+    }
+   },
+   "azure": {
+    "ref": "shin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "shin",
+     "score": {
+      "accuracy": 90,
+      "pron": 94,
+      "completeness": 100
+     },
+     "word": {
+      "w": "shin",
+      "accuracy": 90,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ʃ",
+        "score": 92,
+        "best": [
+         {
+          "p": "ʃ",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 42
+         },
+         {
+          "p": "tʃ",
+          "score": 40
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "i",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 95
+         },
+         {
+          "p": "ɛ",
+          "score": 50
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 69,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 55
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.86,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:21:49.885Z",
+   "id": "voice60:real:bath",
+   "level": "Real-voice set (60 words)",
+   "word": "bath",
+   "kind": "real",
+   "pattern": "th",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "bath",
+   "note": "vowel æ 100 (heard æ), θ 79 (heard θ), cons 94/79, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 79,
+     "heardIpa": "θ",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "bath",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "bath",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "bath",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 94,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 74
+         },
+         {
+          "p": "p",
+          "score": 68
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 49
+         },
+         {
+          "p": "ə",
+          "score": 17
+         }
+        ]
+       },
+       {
+        "p": "θ",
+        "score": 79,
+        "best": [
+         {
+          "p": "θ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 73
+         },
+         {
+          "p": "f",
+          "score": 59
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.68,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:21:54.773Z",
+   "id": "voice60:real:when",
+   "level": "Real-voice set (60 words)",
+   "word": "when",
+   "kind": "real",
+   "pattern": "wh",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "when",
+   "note": "vowel ɛ 100 (heard ɪ), w 100 (heard w), cons 98/100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "w",
+     "targetScore": 100,
+     "heardIpa": "w",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "when",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "when",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "when",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "h",
+        "score": 98,
+        "best": [
+         {
+          "p": "h",
+          "score": 77
+         },
+         {
+          "p": "k",
+          "score": 71
+         },
+         {
+          "p": "p",
+          "score": 69
+         }
+        ]
+       },
+       {
+        "p": "w",
+        "score": 100,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 37
+         },
+         {
+          "p": "k",
+          "score": 32
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 38
+         },
+         {
+          "p": "oʊ",
+          "score": 37
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.83,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:21:59.228Z",
+   "id": "voice60:real:stem",
+   "level": "Real-voice set (60 words)",
+   "word": "stem",
+   "kind": "real",
+   "pattern": "st",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "stem",
+   "note": "vowel ɛ 100 (heard ɛ), st 93/100, cons 93/100/88, word 95",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 95,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "s",
+     "targetScore": 93,
+     "heardIpa": "s",
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "stem",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "stem",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "stem",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 93,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 28
+         },
+         {
+          "p": "oʊ",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 41
+         },
+         {
+          "p": "d",
+          "score": 22
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 99
+         },
+         {
+          "p": "æ",
+          "score": 97
+         },
+         {
+          "p": "ɪ",
+          "score": 94
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 88,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 42
+         },
+         {
+          "p": "n",
+          "score": 25
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.62,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:22:04.776Z",
+   "id": "voice60:real:black",
+   "level": "Real-voice set (60 words)",
+   "word": "black",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "black",
+   "note": "vowel æ 100 (heard æ), k 88 (heard k), bl 86/100 (lead g) (heard l), cons 86/100/88, word 93",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 93,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 93
+    }
+   },
+   "azure": {
+    "ref": "black",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "black",
+     "score": {
+      "accuracy": 93,
+      "pron": 95.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "black",
+      "accuracy": 93,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 86,
+        "best": [
+         {
+          "p": "g",
+          "score": 99
+         },
+         {
+          "p": "b",
+          "score": 84
+         },
+         {
+          "p": "k",
+          "score": 54
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 50
+         },
+         {
+          "p": "b",
+          "score": 19
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 37
+         },
+         {
+          "p": "ɑ",
+          "score": 10
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 88,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 55
+         },
+         {
+          "p": "oʊ",
+          "score": 37
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:22:09.089Z",
+   "id": "voice60:real:jump",
+   "level": "Real-voice set (60 words)",
+   "word": "jump",
+   "kind": "real",
+   "pattern": "mp",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "jump",
+   "note": "vowel ʌ 100 (heard ʌ), -mp 100/100, cons 100/100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "m",
+     "targetScore": 100,
+     "heardIpa": "m",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "jump",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "jump",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "jump",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "dʒ",
+        "score": 100,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "tʃ",
+          "score": 56
+         },
+         {
+          "p": "t",
+          "score": 23
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "dʒ",
+          "score": 21
+         },
+         {
+          "p": "tʃ",
+          "score": 3
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 100,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "ʌ",
+          "score": 51
+         },
+         {
+          "p": "p",
+          "score": 37
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 100,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 28
+         },
+         {
+          "p": "oʊ",
+          "score": 25
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.96,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:22:13.159Z",
+   "id": "voice60:rune:shib",
+   "level": "Real-voice set (60 words)",
+   "word": "shib",
+   "kind": "rune",
+   "pattern": "sh",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "shibb",
+   "note": "vowel ɪ 100 (heard ɪ), ʃ 100 (heard ʃ), cons 100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʃ",
+     "targetScore": 100,
+     "heardIpa": "ʃ",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "shibb",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "shibb",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "shibb",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʃ",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 37
+         },
+         {
+          "p": "tʃ",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "i",
+          "score": 93
+         },
+         {
+          "p": "ʃ",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 100,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 40
+         },
+         {
+          "p": "ɪ",
+          "score": 40
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.55,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:03.595Z",
+   "id": "voice60:real:cling",
+   "level": "Real-voice set (60 words)",
+   "word": "cling",
+   "kind": "real",
+   "pattern": "ng",
+   "tapOnly": false,
+   "outcome": "nothing",
+   "engine": "azure",
+   "heard": "",
+   "note": "too quiet",
+   "diagnostic": {
+    "kind": "quiet"
+   },
+   "azure": null,
+   "micPeak": 0.07,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:08.210Z",
+   "id": "voice60:real:cling",
+   "level": "Real-voice set (60 words)",
+   "word": "cling",
+   "kind": "real",
+   "pattern": "ng",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "cling",
+   "note": "vowel ɪ 100 (heard ɪ), ŋ 81 (heard ŋ), cl 100/100 (heard l), cons 100/100/81, word 93",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 93,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ŋ",
+     "targetScore": 81,
+     "heardIpa": "ŋ",
+     "wordScore": 93
+    }
+   },
+   "azure": {
+    "ref": "cling",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "cling",
+     "score": {
+      "accuracy": 93,
+      "pron": 95.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "cling",
+      "accuracy": 93,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 22
+         },
+         {
+          "p": "oʊ",
+          "score": 19
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "w",
+          "score": 22
+         },
+         {
+          "p": "k",
+          "score": 22
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 44
+         },
+         {
+          "p": "ɛ",
+          "score": 32
+         }
+        ]
+       },
+       {
+        "p": "ŋ",
+        "score": 81,
+        "best": [
+         {
+          "p": "ŋ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 79
+         },
+         {
+          "p": "oʊ",
+          "score": 40
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.71,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:14.266Z",
+   "id": "voice60:real:blink",
+   "level": "Real-voice set (60 words)",
+   "word": "blink",
+   "kind": "real",
+   "pattern": "nk",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "blink",
+   "note": "vowel ɪ 100 (heard ɪ), ŋ 100 (heard ŋ), bl 100/100 (heard l), -nk 100/94, cons 100/100/100/94, word 98",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 98,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "k",
+     "targetScore": 94,
+     "heardIpa": "k",
+     "wordScore": 98
+    }
+   },
+   "azure": {
+    "ref": "blink",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blink",
+     "score": {
+      "accuracy": 98,
+      "pron": 98.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blink",
+      "accuracy": 98,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 100,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 26
+         },
+         {
+          "p": "l",
+          "score": 25
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 10
+         },
+         {
+          "p": "ɪ",
+          "score": 8
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 28
+         },
+         {
+          "p": "l",
+          "score": 22
+         }
+        ]
+       },
+       {
+        "p": "ŋ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ŋ",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 49
+         },
+         {
+          "p": "ɪ",
+          "score": 38
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 94,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 44
+         },
+         {
+          "p": "oʊ",
+          "score": 30
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.46,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:20.477Z",
+   "id": "voice60:real:spring",
+   "level": "Real-voice set (60 words)",
+   "word": "spring",
+   "kind": "real",
+   "pattern": "blend3",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "spring",
+   "note": "vowel ɪ 100 (heard ɪ), ŋ 85 (heard ŋ), sp 95/100, spr 100 (heard ɹ), cons 95/100/100/85, word 95",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 95,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɹ",
+     "targetScore": 100,
+     "heardIpa": "ɹ",
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "spring",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "spring",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "spring",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 95,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 21
+         },
+         {
+          "p": "t",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 100,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 43
+         },
+         {
+          "p": "ɹ",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 57
+         },
+         {
+          "p": "p",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ŋ",
+          "score": 37
+         },
+         {
+          "p": "æ",
+          "score": 20
+         }
+        ]
+       },
+       {
+        "p": "ŋ",
+        "score": 85,
+        "best": [
+         {
+          "p": "ŋ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 36
+         },
+         {
+          "p": "oʊ",
+          "score": 25
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.92,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:25.509Z",
+   "id": "voice60:real:theme",
+   "level": "Real-voice set (60 words)",
+   "word": "theme",
+   "kind": "real",
+   "pattern": "e_e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "theme",
+   "note": "vowel i 100 (heard i), θ 94 (heard θ), cons 94/85, word 93",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 93,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 94,
+     "heardIpa": "θ",
+     "wordScore": 93
+    }
+   },
+   "azure": {
+    "ref": "theme",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "theme",
+     "score": {
+      "accuracy": 93,
+      "pron": 95.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "theme",
+      "accuracy": 93,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "θ",
+        "score": 94,
+        "best": [
+         {
+          "p": "θ",
+          "score": 98
+         },
+         {
+          "p": "t",
+          "score": 84
+         },
+         {
+          "p": "s",
+          "score": 66
+         }
+        ]
+       },
+       {
+        "p": "i",
+        "score": 100,
+        "best": [
+         {
+          "p": "i",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 53
+         },
+         {
+          "p": "eɪ",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 85,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 48
+         },
+         {
+          "p": "n",
+          "score": 42
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.48,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:30.900Z",
+   "id": "voice60:real:froze",
+   "level": "Real-voice set (60 words)",
+   "word": "froze",
+   "kind": "real",
+   "pattern": "o_e",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "froze",
+   "note": "vowel oʊ 80 (heard oʊ), fr 34/55 (heard oʊ), cons 34/55/83, word 78",
+   "diagnostic": {
+    "kind": "digraph_swap",
+    "expected": "fr",
+    "heard": "long o",
+    "score": 55,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɹ",
+     "targetScore": 55,
+     "heardIpa": "oʊ",
+     "wordScore": 78
+    }
+   },
+   "azure": {
+    "ref": "froze",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "froze",
+     "score": {
+      "accuracy": 78,
+      "pron": 86.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "froze",
+      "accuracy": 78,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 34,
+        "best": [
+         {
+          "p": "f",
+          "score": 94
+         },
+         {
+          "p": "h",
+          "score": 74
+         },
+         {
+          "p": "s",
+          "score": 59
+         }
+        ]
+       },
+       {
+        "p": "ɹ",
+        "score": 55,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 87
+         },
+         {
+          "p": "f",
+          "score": 61
+         },
+         {
+          "p": "ə",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "oʊ",
+        "score": 80,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 96
+         },
+         {
+          "p": "u",
+          "score": 93
+         },
+         {
+          "p": "h",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "z",
+        "score": 83,
+        "best": [
+         {
+          "p": "z",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 72
+         },
+         {
+          "p": "oʊ",
+          "score": 44
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.68,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:38.348Z",
+   "id": "voice60:real:froze",
+   "level": "Real-voice set (60 words)",
+   "word": "froze",
+   "kind": "real",
+   "pattern": "o_e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "froze",
+   "note": "vowel oʊ 100 (heard oʊ), fr 97/100 (heard ɹ), cons 97/100/97, word 98",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 98,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɹ",
+     "targetScore": 100,
+     "heardIpa": "ɹ",
+     "wordScore": 98
+    }
+   },
+   "azure": {
+    "ref": "froze",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "froze",
+     "score": {
+      "accuracy": 98,
+      "pron": 98.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "froze",
+      "accuracy": 98,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 97,
+        "best": [
+         {
+          "p": "f",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 43
+         },
+         {
+          "p": "θ",
+          "score": 20
+         }
+        ]
+       },
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 52
+         },
+         {
+          "p": "f",
+          "score": 9
+         }
+        ]
+       },
+       {
+        "p": "oʊ",
+        "score": 100,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 36
+         },
+         {
+          "p": "ð",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "z",
+        "score": 97,
+        "best": [
+         {
+          "p": "z",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 53
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:44.280Z",
+   "id": "voice60:real:prince",
+   "level": "Real-voice set (60 words)",
+   "word": "prince",
+   "kind": "real",
+   "pattern": "soft_c",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "prince",
+   "note": "vowel ɪ 100 (heard æ), s 89 (heard s), pr 97/100 (heard ɹ), cons 97/100/94/89, word 95",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 95,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "s",
+     "targetScore": 89,
+     "heardIpa": "s",
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "prince",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "prince",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "prince",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 97,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 53
+         },
+         {
+          "p": "ɹ",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 32
+         },
+         {
+          "p": "ɛ",
+          "score": 25
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 99
+         },
+         {
+          "p": "ɛ",
+          "score": 93
+         },
+         {
+          "p": "ɪ",
+          "score": 91
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 94,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 87
+         },
+         {
+          "p": "ɛ",
+          "score": 30
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 89,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 75
+         },
+         {
+          "p": "z",
+          "score": 55
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:49.358Z",
+   "id": "voice60:rune:bape",
+   "level": "Real-voice set (60 words)",
+   "word": "bape",
+   "kind": "rune",
+   "pattern": "a_e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "bape",
+   "note": "vowel eɪ 100 (heard eɪ), cons 100/93, word 97",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 97,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "eɪ",
+     "targetScore": 100,
+     "heardIpa": "eɪ",
+     "wordScore": 97
+    }
+   },
+   "azure": {
+    "ref": "bape",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "bape",
+     "score": {
+      "accuracy": 97,
+      "pron": 98.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "bape",
+      "accuracy": 97,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 100,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 78
+         },
+         {
+          "p": "p",
+          "score": 64
+         }
+        ]
+       },
+       {
+        "p": "eɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "eɪ",
+          "score": 100
+         },
+         {
+          "p": "i",
+          "score": 44
+         },
+         {
+          "p": "aɪ",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 93,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 49
+         },
+         {
+          "p": "oʊ",
+          "score": 37
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:54.020Z",
+   "id": "voice60:real:smooth",
+   "level": "Real-voice set (60 words)",
+   "word": "smooth",
+   "kind": "real",
+   "pattern": "oo",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "smooth",
+   "note": "vowel u 100 (heard u), ð 93 (heard ð), sm 100/100, cons 100/100/93, word 98",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 98,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ð",
+     "targetScore": 93,
+     "heardIpa": "ð",
+     "wordScore": 98
+    }
+   },
+   "azure": {
+    "ref": "smooth",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "smooth",
+     "score": {
+      "accuracy": 98,
+      "pron": 98.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "smooth",
+      "accuracy": 98,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 28
+         },
+         {
+          "p": "t",
+          "score": 23
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 100,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 39
+         },
+         {
+          "p": "u",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "u",
+        "score": 100,
+        "best": [
+         {
+          "p": "u",
+          "score": 100
+         },
+         {
+          "p": "ð",
+          "score": 29
+         },
+         {
+          "p": "m",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "ð",
+        "score": 93,
+        "best": [
+         {
+          "p": "ð",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 41
+         },
+         {
+          "p": "v",
+          "score": 33
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.51,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:24:57.782Z",
+   "id": "voice60:real:shook",
+   "level": "Real-voice set (60 words)",
+   "word": "shook",
+   "kind": "real",
+   "pattern": "oo",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "shook",
+   "note": "vowel ʊ 100 (heard ʊ), ʃ 87 (heard ʃ), cons 87/75, word 88",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 88,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ʃ",
+     "targetScore": 87,
+     "heardIpa": "ʃ",
+     "wordScore": 88
+    }
+   },
+   "azure": {
+    "ref": "shook",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "shook",
+     "score": {
+      "accuracy": 88,
+      "pron": 92.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "shook",
+      "accuracy": 88,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ʃ",
+        "score": 87,
+        "best": [
+         {
+          "p": "ʃ",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 44
+         },
+         {
+          "p": "oʊ",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "ʊ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʊ",
+          "score": 100
+         },
+         {
+          "p": "ʌ",
+          "score": 51
+         },
+         {
+          "p": "ʃ",
+          "score": 29
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 75,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 37
+         },
+         {
+          "p": "t",
+          "score": 28
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:01.808Z",
+   "id": "voice60:real:mouth",
+   "level": "Real-voice set (60 words)",
+   "word": "mouth",
+   "kind": "real",
+   "pattern": "ou",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "mouth",
+   "note": "vowel aʊ 100 (heard aʊ), θ 79 (heard θ), cons 100/79, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 79,
+     "heardIpa": "θ",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "mouth",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "mouth",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "mouth",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 100,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 40
+         },
+         {
+          "p": "n",
+          "score": 30
+         }
+        ]
+       },
+       {
+        "p": "aʊ",
+        "score": 100,
+        "best": [
+         {
+          "p": "aʊ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 88
+         },
+         {
+          "p": "l",
+          "score": 65
+         }
+        ]
+       },
+       {
+        "p": "θ",
+        "score": 79,
+        "best": [
+         {
+          "p": "θ",
+          "score": 100
+         },
+         {
+          "p": "f",
+          "score": 61
+         },
+         {
+          "p": "oʊ",
+          "score": 45
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:05.517Z",
+   "id": "voice60:real:breath",
+   "level": "Real-voice set (60 words)",
+   "word": "breath",
+   "kind": "real",
+   "pattern": "ea_short",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "breath",
+   "note": "vowel ɛ 100 (heard ɛ), θ 73 (heard θ), br 100/100 (heard ɹ), cons 100/100/73, word 90",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 90,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 73,
+     "heardIpa": "θ",
+     "wordScore": 90
+    }
+   },
+   "azure": {
+    "ref": "breath",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "breath",
+     "score": {
+      "accuracy": 90,
+      "pron": 94,
+      "completeness": 100
+     },
+     "word": {
+      "w": "breath",
+      "accuracy": 90,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 100,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 59
+         },
+         {
+          "p": "g",
+          "score": 56
+         }
+        ]
+       },
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 74
+         },
+         {
+          "p": "æ",
+          "score": 18
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 73
+         },
+         {
+          "p": "ɹ",
+          "score": 21
+         }
+        ]
+       },
+       {
+        "p": "θ",
+        "score": 73,
+        "best": [
+         {
+          "p": "θ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 63
+         },
+         {
+          "p": "f",
+          "score": 61
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.48,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:09.750Z",
+   "id": "voice60:real:wrong",
+   "level": "Real-voice set (60 words)",
+   "word": "wrong",
+   "kind": "real",
+   "pattern": "kn_wr",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "wrong",
+   "note": "vowel ɔ 100 (heard ɔ), ŋ 100 (heard ŋ), cons 100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ŋ",
+     "targetScore": 100,
+     "heardIpa": "ŋ",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "wrong",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "wrong",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "wrong",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 31
+         },
+         {
+          "p": "b",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "ɔ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɔ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 29
+         },
+         {
+          "p": "ʌ",
+          "score": 23
+         }
+        ]
+       },
+       {
+        "p": "ŋ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ŋ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 41
+         },
+         {
+          "p": "oʊ",
+          "score": 32
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.73,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:13.779Z",
+   "id": "voice60:rune:gloin",
+   "level": "Real-voice set (60 words)",
+   "word": "gloin",
+   "kind": "rune",
+   "pattern": "oi",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "gloin",
+   "note": "vowel ɔɪ 100 (heard ɔɪ), gl 100/100 (heard l), cons 100/100/76, word 94",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 94,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 94
+    }
+   },
+   "azure": {
+    "ref": "gloin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "gloin",
+     "score": {
+      "accuracy": 94,
+      "pron": 96.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "gloin",
+      "accuracy": 94,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "g",
+        "score": 100,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 23
+         },
+         {
+          "p": "oʊ",
+          "score": 21
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 21
+         },
+         {
+          "p": "oʊ",
+          "score": 18
+         }
+        ]
+       },
+       {
+        "p": "ɔɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɔɪ",
+          "score": 98
+         },
+         {
+          "p": "oʊ",
+          "score": 94
+         },
+         {
+          "p": "ɪ",
+          "score": 92
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 76,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "ŋ",
+          "score": 92
+         },
+         {
+          "p": "ɪ",
+          "score": 43
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.49,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:18.718Z",
+   "id": "voice60:real:church",
+   "level": "Real-voice set (60 words)",
+   "word": "church",
+   "kind": "real",
+   "pattern": "ur",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "church",
+   "note": "vowel ɝ 100 (heard ɝ), tʃ 100 (heard tʃ), cons 100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 100,
+     "heardIpa": "tʃ",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "church",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "church",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "church",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "tʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 28
+         },
+         {
+          "p": "dʒ",
+          "score": 18
+         }
+        ]
+       },
+       {
+        "p": "ɝ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɝ",
+          "score": 100
+         },
+         {
+          "p": "tʃ",
+          "score": 50.95
+         },
+         {
+          "p": "ɑ",
+          "score": 19
+         }
+        ]
+       },
+       {
+        "p": "tʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 30
+         },
+         {
+          "p": "ɹ",
+          "score": 26
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.89,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:24.939Z",
+   "id": "voice60:real:churn",
+   "level": "Real-voice set (60 words)",
+   "word": "churn",
+   "kind": "real",
+   "pattern": "ur",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "churn",
+   "note": "vowel ɝ 100 (heard ɑ), tʃ 100 (heard tʃ), cons 100/90, word 98",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 98,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 100,
+     "heardIpa": "tʃ",
+     "wordScore": 98
+    }
+   },
+   "azure": {
+    "ref": "churn",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "churn",
+     "score": {
+      "accuracy": 98,
+      "pron": 98.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "churn",
+      "accuracy": 98,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "tʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 47
+         },
+         {
+          "p": "dʒ",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "ɝ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑɹ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 90
+         },
+         {
+          "p": "n",
+          "score": 46
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 90,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 44
+         },
+         {
+          "p": "ŋ",
+          "score": 33
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.53,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:28.912Z",
+   "id": "voice60:real:charge",
+   "level": "Real-voice set (60 words)",
+   "word": "charge",
+   "kind": "real",
+   "pattern": "ar",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "charge",
+   "note": "vowel ɑ 100 (heard ɑ), tʃ 100 (heard tʃ), cons 100/100, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 100,
+     "heardIpa": "tʃ",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "charge",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "charge",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "charge",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "tʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "dʒ",
+          "score": 45
+         },
+         {
+          "p": "ɑ",
+          "score": 27
+         }
+        ]
+       },
+       {
+        "p": "ɑɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑɹ",
+          "score": 100
+         },
+         {
+          "p": "dʒ",
+          "score": 16
+         },
+         {
+          "p": "n",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "dʒ",
+        "score": 100,
+        "best": [
+         {
+          "p": "dʒ",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 33
+         },
+         {
+          "p": "n",
+          "score": 28
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.79,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:32.597Z",
+   "id": "voice60:real:birth",
+   "level": "Real-voice set (60 words)",
+   "word": "birth",
+   "kind": "real",
+   "pattern": "ir",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "birth",
+   "note": "vowel ɝ 100 (heard ɝ), θ 84 (heard θ), cons 100/84, word 94",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 94,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 84,
+     "heardIpa": "θ",
+     "wordScore": 94
+    }
+   },
+   "azure": {
+    "ref": "birth",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "birth",
+     "score": {
+      "accuracy": 94,
+      "pron": 96.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "birth",
+      "accuracy": 94,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 100,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "v",
+          "score": 40
+         },
+         {
+          "p": "f",
+          "score": 23
+         }
+        ]
+       },
+       {
+        "p": "ɝ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɝ",
+          "score": 100
+         },
+         {
+          "p": "θ",
+          "score": 17
+         },
+         {
+          "p": "b",
+          "score": 4
+         }
+        ]
+       },
+       {
+        "p": "θ",
+        "score": 84,
+        "best": [
+         {
+          "p": "θ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 52
+         },
+         {
+          "p": "oʊ",
+          "score": 40
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.56,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:37.145Z",
+   "id": "voice60:real:cheer",
+   "level": "Real-voice set (60 words)",
+   "word": "cheer",
+   "kind": "real",
+   "pattern": "eer",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "cheer",
+   "note": "vowel ɪ 92 (heard ɪ), tʃ 100 (heard tʃ), cons 100, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 100,
+     "heardIpa": "tʃ",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "cheer",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "cheer",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "cheer",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "tʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 48
+         },
+         {
+          "p": "dʒ",
+          "score": 35
+         }
+        ]
+       },
+       {
+        "p": "ɪɹ",
+        "score": 92,
+        "best": [
+         {
+          "p": "ɪɹ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 70
+         },
+         {
+          "p": "oʊ",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.36,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:41.613Z",
+   "id": "voice60:real:chair",
+   "level": "Real-voice set (60 words)",
+   "word": "chair",
+   "kind": "real",
+   "pattern": "air",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "chair",
+   "note": "vowel ɛ 85 (heard ɛ), tʃ 100 (heard tʃ), cons 100, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 100,
+     "heardIpa": "tʃ",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "chair",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "chair",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "chair",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "tʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "dʒ",
+          "score": 52
+         },
+         {
+          "p": "t",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "ɛɹ",
+        "score": 85,
+        "best": [
+         {
+          "p": "ɛɹ",
+          "score": 98.65517241379311
+         },
+         {
+          "p": "ə",
+          "score": 63
+         },
+         {
+          "p": "n",
+          "score": 47
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.48,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:45.514Z",
+   "id": "voice60:real:watch",
+   "level": "Real-voice set (60 words)",
+   "word": "watch",
+   "kind": "real",
+   "pattern": "w_rule",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "watch",
+   "note": "vowel ɑ 100 (heard ɑ), tʃ 98 (heard tʃ), cons 92/98, word 98",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 98,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 98,
+     "heardIpa": "tʃ",
+     "wordScore": 98
+    }
+   },
+   "azure": {
+    "ref": "watch",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "watch",
+     "score": {
+      "accuracy": 98,
+      "pron": 98.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "watch",
+      "accuracy": 98,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "w",
+        "score": 92,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "h",
+          "score": 43
+         },
+         {
+          "p": "ɑ",
+          "score": 34
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 39
+         },
+         {
+          "p": "æ",
+          "score": 9
+         }
+        ]
+       },
+       {
+        "p": "tʃ",
+        "score": 98,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 38
+         },
+         {
+          "p": "t",
+          "score": 31
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.89,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:50.111Z",
+   "id": "voice60:real:starlight",
+   "level": "Real-voice set (60 words)",
+   "word": "starlight",
+   "kind": "real",
+   "pattern": "compound",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "starlight",
+   "note": "two parts 100/100 word 98",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 98,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 98
+    }
+   },
+   "azure": {
+    "ref": "starlight",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "starlight",
+     "score": {
+      "accuracy": 98,
+      "pron": 98.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "starlight",
+      "accuracy": 98,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 94,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 36
+         },
+         {
+          "p": "oʊ",
+          "score": 18
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 5
+         },
+         {
+          "p": "d",
+          "score": 4
+         }
+        ]
+       },
+       {
+        "p": "ɑɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑɹ",
+          "score": 100
+         },
+         {
+          "p": "ɝ",
+          "score": 10
+         },
+         {
+          "p": "t",
+          "score": 10
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 30
+         },
+         {
+          "p": "t",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "aɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "aɪ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 23
+         },
+         {
+          "p": "l",
+          "score": 9
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 96,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 15
+         },
+         {
+          "p": "oʊ",
+          "score": 14
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.89,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:54.838Z",
+   "id": "voice60:real:airship",
+   "level": "Real-voice set (60 words)",
+   "word": "airship",
+   "kind": "real",
+   "pattern": "compound",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "airship",
+   "note": "two parts 100/100 word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "airship",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "airship",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "airship",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɛɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛɹ",
+          "score": 100
+         },
+         {
+          "p": "ɝ",
+          "score": 63.125
+         },
+         {
+          "p": "h",
+          "score": 39
+         }
+        ]
+       },
+       {
+        "p": "ʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʃ",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 20
+         },
+         {
+          "p": "ɪ",
+          "score": 11
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 19
+         },
+         {
+          "p": "i",
+          "score": 9
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 86,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         },
+         {
+          "p": "t",
+          "score": 27
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.75,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:25:59.384Z",
+   "id": "voice60:real:shipwreck",
+   "level": "Real-voice set (60 words)",
+   "word": "shipwreck",
+   "kind": "real",
+   "pattern": "compound",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "shipwreck",
+   "note": "two parts 100/87 word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "shipwreck",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "shipwreck",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "shipwreck",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ʃ",
+        "score": 99,
+        "best": [
+         {
+          "p": "ʃ",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 47
+         },
+         {
+          "p": "tʃ",
+          "score": 41
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 77
+         },
+         {
+          "p": "ɛ",
+          "score": 55
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 100,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 83
+         },
+         {
+          "p": "ə",
+          "score": 57
+         }
+        ]
+       },
+       {
+        "p": "ɹ",
+        "score": 90,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 41
+         },
+         {
+          "p": "l",
+          "score": 14
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 81
+         },
+         {
+          "p": "ɪ",
+          "score": 73
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 84,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 52
+         },
+         {
+          "p": "g",
+          "score": 25
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:03.967Z",
+   "id": "voice60:real:lighthouse",
+   "level": "Real-voice set (60 words)",
+   "word": "lighthouse",
+   "kind": "real",
+   "pattern": "compound",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "lighthouse",
+   "note": "two parts 92/96 word 94",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 94,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 94
+    }
+   },
+   "azure": {
+    "ref": "lighthouse",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "lighthouse",
+     "score": {
+      "accuracy": 94,
+      "pron": 96.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "lighthouse",
+      "accuracy": 94,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "l",
+        "score": 83,
+        "best": [
+         {
+          "p": "w",
+          "score": 98
+         },
+         {
+          "p": "l",
+          "score": 83
+         },
+         {
+          "p": "aɪ",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "aɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "aɪ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 27
+         },
+         {
+          "p": "g",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 93
+         },
+         {
+          "p": "aɪ",
+          "score": 72
+         }
+        ]
+       },
+       {
+        "p": "h",
+        "score": 100,
+        "best": [
+         {
+          "p": "h",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 30
+         },
+         {
+          "p": "t",
+          "score": 29
+         }
+        ]
+       },
+       {
+        "p": "aʊ",
+        "score": 100,
+        "best": [
+         {
+          "p": "aʊ",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 75
+         },
+         {
+          "p": "h",
+          "score": 50
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 91,
+        "best": [
+         {
+          "p": "z",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 86
+         },
+         {
+          "p": "oʊ",
+          "score": 22
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.82,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:08.142Z",
+   "id": "voice60:real:downtown",
+   "level": "Real-voice set (60 words)",
+   "word": "downtown",
+   "kind": "real",
+   "pattern": "compound",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "downtown",
+   "note": "two parts 100/100 word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "downtown",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "downtown",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "downtown",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "d",
+        "score": 100,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 42
+         },
+         {
+          "p": "s",
+          "score": 41
+         }
+        ]
+       },
+       {
+        "p": "aʊ",
+        "score": 100,
+        "best": [
+         {
+          "p": "aʊ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 22
+         },
+         {
+          "p": "aɪ",
+          "score": 10
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 14
+         },
+         {
+          "p": "aʊ",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 6
+         },
+         {
+          "p": "d",
+          "score": 3
+         }
+        ]
+       },
+       {
+        "p": "aʊ",
+        "score": 100,
+        "best": [
+         {
+          "p": "aʊ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 48
+         },
+         {
+          "p": "t",
+          "score": 34
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 17
+         },
+         {
+          "p": "oʊ",
+          "score": 13
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.48,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:12.552Z",
+   "id": "voice60:real:bedroom",
+   "level": "Real-voice set (60 words)",
+   "word": "bedroom",
+   "kind": "real",
+   "pattern": "compound",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "bedroom",
+   "note": "two parts 99/91 word 95",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 95,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "bedroom",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "bedroom",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "bedroom",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 97,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 79
+         },
+         {
+          "p": "s",
+          "score": 68
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 28
+         },
+         {
+          "p": "b",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 100,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 41
+         },
+         {
+          "p": "n",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "u",
+          "score": 35
+         },
+         {
+          "p": "d",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "u",
+        "score": 100,
+        "best": [
+         {
+          "p": "u",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 25
+         },
+         {
+          "p": "m",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 82,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 34
+         },
+         {
+          "p": "ə",
+          "score": 24
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.76,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:16.606Z",
+   "id": "voice60:real:sister",
+   "level": "Real-voice set (60 words)",
+   "word": "sister",
+   "kind": "real",
+   "pattern": "vccv",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "sister",
+   "note": "two parts 95/100 word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "sister",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "sister",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "sister",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 89,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 40
+         },
+         {
+          "p": "oʊ",
+          "score": 29
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 8
+         },
+         {
+          "p": "ɛ",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 43
+         },
+         {
+          "p": "ɪ",
+          "score": 10
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 14
+         },
+         {
+          "p": "p",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "ɚ",
+        "score": 83,
+        "best": [
+         {
+          "p": "ɚ",
+          "score": 99.33333333333333
+         },
+         {
+          "p": "oʊ",
+          "score": 44
+         },
+         {
+          "p": "ɝ",
+          "score": 36
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.73,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:20.699Z",
+   "id": "voice60:real:market",
+   "level": "Real-voice set (60 words)",
+   "word": "market",
+   "kind": "real",
+   "pattern": "vccv",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "market",
+   "note": "two parts 100/100 word 98",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 98,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 98
+    }
+   },
+   "azure": {
+    "ref": "market",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "market",
+     "score": {
+      "accuracy": 98,
+      "pron": 98.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "market",
+      "accuracy": 98,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 100,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 17
+         },
+         {
+          "p": "ɑ",
+          "score": 14
+         }
+        ]
+       },
+       {
+        "p": "ɑɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑɹ",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 3
+         },
+         {
+          "p": "ɔ",
+          "score": 1
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 26
+         },
+         {
+          "p": "ɪ",
+          "score": 11
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 36
+         },
+         {
+          "p": "ɛ",
+          "score": 12
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 94,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 19
+         },
+         {
+          "p": "oʊ",
+          "score": 15
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:24.555Z",
+   "id": "voice60:real:zero",
+   "level": "Real-voice set (60 words)",
+   "word": "zero",
+   "kind": "real",
+   "pattern": "open",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "zero",
+   "note": "two parts 100/100 word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "zero",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "zero",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "zero",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "z",
+        "score": 100,
+        "best": [
+         {
+          "p": "z",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 12
+         },
+         {
+          "p": "dʒ",
+          "score": 7
+         }
+        ]
+       },
+       {
+        "p": "ɪɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪɹ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 23
+         },
+         {
+          "p": "z",
+          "score": 16
+         }
+        ]
+       },
+       {
+        "p": "oʊ",
+        "score": 99,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 47
+         },
+         {
+          "p": "ɹ",
+          "score": 42
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.45,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:28.936Z",
+   "id": "voice60:real:robot",
+   "level": "Real-voice set (60 words)",
+   "word": "robot",
+   "kind": "real",
+   "pattern": "open",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "robot",
+   "note": "two parts 100/99 word 99",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 99,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 99
+    }
+   },
+   "azure": {
+    "ref": "robot",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "robot",
+     "score": {
+      "accuracy": 99,
+      "pron": 99.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "robot",
+      "accuracy": 99,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 24
+         },
+         {
+          "p": "s",
+          "score": 9
+         }
+        ]
+       },
+       {
+        "p": "oʊ",
+        "score": 100,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 55
+         },
+         {
+          "p": "b",
+          "score": 50
+         }
+        ]
+       },
+       {
+        "p": "b",
+        "score": 100,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 3
+         },
+         {
+          "p": "v",
+          "score": 1
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 12
+         },
+         {
+          "p": "ɔ",
+          "score": 9
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 97,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 20
+         },
+         {
+          "p": "k",
+          "score": 11
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.77,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:32.631Z",
+   "id": "voice60:real:finish",
+   "level": "Real-voice set (60 words)",
+   "word": "finish",
+   "kind": "real",
+   "pattern": "flex",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "finish",
+   "note": "two parts 88/100 word 97",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 97,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 97
+    }
+   },
+   "azure": {
+    "ref": "finish",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "finish",
+     "score": {
+      "accuracy": 97,
+      "pron": 98.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "finish",
+      "accuracy": 97,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 88,
+        "best": [
+         {
+          "p": "f",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 31
+         },
+         {
+          "p": "v",
+          "score": 24
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "f",
+          "score": 71
+         },
+         {
+          "p": "ə",
+          "score": 19
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "m",
+          "score": 6
+         },
+         {
+          "p": "ɪ",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ʃ",
+          "score": 52
+         },
+         {
+          "p": "ə",
+          "score": 12
+         }
+        ]
+       },
+       {
+        "p": "ʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʃ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 37
+         },
+         {
+          "p": "s",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.46,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:37.023Z",
+   "id": "voice60:real:army",
+   "level": "Real-voice set (60 words)",
+   "word": "army",
+   "kind": "real",
+   "pattern": "y_e",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "army",
+   "note": "two parts 100/100 word 99",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 99,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 99
+    }
+   },
+   "azure": {
+    "ref": "army",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "army",
+     "score": {
+      "accuracy": 99,
+      "pron": 99.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "army",
+      "accuracy": 99,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɑɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑɹ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 10
+         },
+         {
+          "p": "ɔ",
+          "score": 9
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 100,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "i",
+          "score": 47
+         },
+         {
+          "p": "n",
+          "score": 1
+         }
+        ]
+       },
+       {
+        "p": "i",
+        "score": 97,
+        "best": [
+         {
+          "p": "i",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 25
+         },
+         {
+          "p": "n",
+          "score": 24
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.86,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:41.212Z",
+   "id": "voice60:real:explore",
+   "level": "Real-voice set (60 words)",
+   "word": "explore",
+   "kind": "real",
+   "pattern": "vcccv",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "explore",
+   "note": "two parts 100/100 word 91",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 91,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 91
+    }
+   },
+   "azure": {
+    "ref": "explore",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "explore",
+     "score": {
+      "accuracy": 91,
+      "pron": 94.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "explore",
+      "accuracy": 91,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɪ",
+        "score": 88,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 99
+         },
+         {
+          "p": "ɪ",
+          "score": 95
+         },
+         {
+          "p": "t",
+          "score": 54
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 51
+         },
+         {
+          "p": "s",
+          "score": 32
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 10
+         },
+         {
+          "p": "t",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 100,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 49
+         },
+         {
+          "p": "l",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 56
+         },
+         {
+          "p": "ɔ",
+          "score": 51
+         }
+        ]
+       },
+       {
+        "p": "ɔɹ",
+        "score": 77,
+        "best": [
+         {
+          "p": "ɔɹ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 93
+         },
+         {
+          "p": "oʊ",
+          "score": 10
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.76,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:46.439Z",
+   "id": "voice60:real:fortress",
+   "level": "Real-voice set (60 words)",
+   "word": "fortress",
+   "kind": "real",
+   "pattern": "vcccv",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "fortress",
+   "note": "two parts 100/100 word 91",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 91,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 91
+    }
+   },
+   "azure": {
+    "ref": "fortress",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "fortress",
+     "score": {
+      "accuracy": 91,
+      "pron": 94.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "fortress",
+      "accuracy": 91,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "f",
+        "score": 100,
+        "best": [
+         {
+          "p": "f",
+          "score": 100
+         },
+         {
+          "p": "v",
+          "score": 18
+         },
+         {
+          "p": "ɔ",
+          "score": 18
+         }
+        ]
+       },
+       {
+        "p": "ɔɹ",
+        "score": 93,
+        "best": [
+         {
+          "p": "ɔɹ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 59.6
+         },
+         {
+          "p": "ʊ",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 71
+         },
+         {
+          "p": "k",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "ɹ",
+        "score": 88,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "ʌ",
+          "score": 66
+         },
+         {
+          "p": "ə",
+          "score": 32
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 90
+         },
+         {
+          "p": "ə",
+          "score": 75
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 75,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 50
+         },
+         {
+          "p": "z",
+          "score": 49
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.72,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:50.711Z",
+   "id": "voice60:real:sparkle",
+   "level": "Real-voice set (60 words)",
+   "word": "sparkle",
+   "kind": "real",
+   "pattern": "cle",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "sparkle",
+   "note": "two parts 99/86 word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "sparkle",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "sparkle",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "sparkle",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 96,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 23
+         },
+         {
+          "p": "oʊ",
+          "score": 23
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 100,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 25
+         },
+         {
+          "p": "s",
+          "score": 8
+         }
+        ]
+       },
+       {
+        "p": "ɑɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑɹ",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 49
+         },
+         {
+          "p": "p",
+          "score": 36
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 6
+         },
+         {
+          "p": "ɹ",
+          "score": 3
+         }
+        ]
+       },
+       {
+        "p": "ə",
+        "score": 100,
+        "best": [
+         {
+          "p": "ə",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 49
+         },
+         {
+          "p": "l",
+          "score": 24
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 86,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 48
+         },
+         {
+          "p": "ə",
+          "score": 41
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:54.734Z",
+   "id": "voice60:real:circle",
+   "level": "Real-voice set (60 words)",
+   "word": "circle",
+   "kind": "real",
+   "pattern": "cle",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "circle",
+   "note": "two parts 77/89 word 91",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 91,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 91
+    }
+   },
+   "azure": {
+    "ref": "circle",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "circle",
+     "score": {
+      "accuracy": 91,
+      "pron": 94.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "circle",
+      "accuracy": 91,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 77,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 48
+         },
+         {
+          "p": "z",
+          "score": 27
+         }
+        ]
+       },
+       {
+        "p": "ɝ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɝ",
+          "score": 100
+         },
+         {
+          "p": "ʌ",
+          "score": 52
+         },
+         {
+          "p": "k",
+          "score": 41
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 16
+         },
+         {
+          "p": "g",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "ə",
+        "score": 100,
+        "best": [
+         {
+          "p": "ə",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 40
+         },
+         {
+          "p": "l",
+          "score": 34
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 89,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 52
+         },
+         {
+          "p": "ə",
+          "score": 44
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:26:58.927Z",
+   "id": "voice60:real:different",
+   "level": "Real-voice set (60 words)",
+   "word": "different",
+   "kind": "real",
+   "pattern": "multi3",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "different",
+   "note": "3 parts 91/100/98 word 97",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 97,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 97
+    }
+   },
+   "azure": {
+    "ref": "different",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "different",
+     "score": {
+      "accuracy": 97,
+      "pron": 98.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "different",
+      "accuracy": 97,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "d",
+        "score": 91,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 7
+         },
+         {
+          "p": "t",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 38
+         },
+         {
+          "p": "f",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "f",
+        "score": 100,
+        "best": [
+         {
+          "p": "f",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 9
+         },
+         {
+          "p": "ɹ",
+          "score": 4
+         }
+        ]
+       },
+       {
+        "p": "ə",
+        "score": 100,
+        "best": [
+         {
+          "p": "ə",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 86
+         },
+         {
+          "p": "ɝ",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 60
+         },
+         {
+          "p": "ɛ",
+          "score": 1
+         }
+        ]
+       },
+       {
+        "p": "ə",
+        "score": 100,
+        "best": [
+         {
+          "p": "ə",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 47
+         },
+         {
+          "p": "n",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 76
+         },
+         {
+          "p": "ə",
+          "score": 70
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 93,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 26
+         },
+         {
+          "p": "n",
+          "score": 20
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:27:04.378Z",
+   "id": "voice60:real:poem",
+   "level": "Real-voice set (60 words)",
+   "word": "poem",
+   "kind": "real",
+   "pattern": "v_v",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "poem",
+   "note": "2 parts 68/64 word 78",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 78,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 78
+    }
+   },
+   "azure": {
+    "ref": "poem",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "poem",
+     "score": {
+      "accuracy": 78,
+      "pron": 86.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "poem",
+      "accuracy": 78,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 68,
+        "best": [
+         {
+          "p": "p",
+          "score": 92
+         },
+         {
+          "p": "oʊ",
+          "score": 64
+         },
+         {
+          "p": "t",
+          "score": 56
+         }
+        ]
+       },
+       {
+        "p": "oʊ",
+        "score": 86,
+        "best": [
+         {
+          "p": "oʊ",
+          "score": 91
+         },
+         {
+          "p": "w",
+          "score": 73
+         },
+         {
+          "p": "ə",
+          "score": 70
+         }
+        ]
+       },
+       {
+        "p": "ə",
+        "score": 66,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 94
+         },
+         {
+          "p": "m",
+          "score": 80
+         },
+         {
+          "p": "ɔɪ",
+          "score": 55
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 64,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 50
+         },
+         {
+          "p": "ə",
+          "score": 46
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.54,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:27:08.447Z",
+   "id": "voice60:real:marching",
+   "level": "Real-voice set (60 words)",
+   "word": "marching",
+   "kind": "real",
+   "pattern": "ing",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "marching",
+   "note": "base march [vowel ɑ 100 (heard ɑ), tʃ 100 (heard tʃ), cons 90/100, word 93], ending ing 100/79, word 93",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 93,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 100,
+     "heardIpa": "tʃ",
+     "wordScore": 93
+    }
+   },
+   "azure": {
+    "ref": "marching",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "marching",
+     "score": {
+      "accuracy": 93,
+      "pron": 95.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "marching",
+      "accuracy": 93,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "m",
+        "score": 90,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 70
+         },
+         {
+          "p": "t",
+          "score": 59
+         }
+        ]
+       },
+       {
+        "p": "ɑɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑɹ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 49
+         },
+         {
+          "p": "ɝ",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "tʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "dʒ",
+          "score": 78
+         },
+         {
+          "p": "t",
+          "score": 52
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ŋ",
+          "score": 10
+         },
+         {
+          "p": "ɛ",
+          "score": 9
+         }
+        ]
+       },
+       {
+        "p": "ŋ",
+        "score": 79,
+        "best": [
+         {
+          "p": "ŋ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 75
+         },
+         {
+          "p": "ɪ",
+          "score": 38
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.85,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:27:13.956Z",
+   "id": "voice60:real:stopped",
+   "level": "Real-voice set (60 words)",
+   "word": "stopped",
+   "kind": "real",
+   "pattern": "ed",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "stopped",
+   "note": "base stop [vowel ɑ 100 (heard ɑ), st 86/100, cons 86/100/100, word 94], ending t 88, word 94",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 94,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "s",
+     "targetScore": 86,
+     "heardIpa": "s",
+     "wordScore": 94
+    }
+   },
+   "azure": {
+    "ref": "stopped",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "stopped",
+     "score": {
+      "accuracy": 94,
+      "pron": 96.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "stopped",
+      "accuracy": 94,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 86,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 33
+         },
+         {
+          "p": "oʊ",
+          "score": 32
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 43
+         },
+         {
+          "p": "s",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 57
+         },
+         {
+          "p": "ɹ",
+          "score": 12
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 100,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 74
+         },
+         {
+          "p": "k",
+          "score": 46
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 88,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 41
+         },
+         {
+          "p": "oʊ",
+          "score": 28
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:27:18.638Z",
+   "id": "voice60:real:planets",
+   "level": "Real-voice set (60 words)",
+   "word": "planets",
+   "kind": "real",
+   "pattern": "s_es",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "planets",
+   "note": "base planet [two parts 96/99 word 92], ending s 77, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "planets",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "planets",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "planets",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "p",
+        "score": 91,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 32
+         },
+         {
+          "p": "ə",
+          "score": 32
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 50
+         },
+         {
+          "p": "p",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 10
+         },
+         {
+          "p": "l",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 3
+         },
+         {
+          "p": "t",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 18
+         },
+         {
+          "p": "t",
+          "score": 12
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 98,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 47
+         },
+         {
+          "p": "s",
+          "score": 21
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 77,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 66
+         },
+         {
+          "p": "z",
+          "score": 48
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.87,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:27:23.388Z",
+   "id": "voice60:real:expanding",
+   "level": "Real-voice set (60 words)",
+   "word": "expanding",
+   "kind": "real",
+   "pattern": "ing",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "expanding",
+   "note": "base expand [two parts 100/100 word 96], ending ing 100/83, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "expanding",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "expanding",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "expanding",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɪ",
+        "score": 96,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 82
+         },
+         {
+          "p": "k",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 10
+         },
+         {
+          "p": "ɛ",
+          "score": 10
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 20
+         },
+         {
+          "p": "z",
+          "score": 8
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 100,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 44
+         },
+         {
+          "p": "s",
+          "score": 35
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 3
+         },
+         {
+          "p": "p",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 42
+         },
+         {
+          "p": "d",
+          "score": 11
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 100,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 14
+         },
+         {
+          "p": "b",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ŋ",
+          "score": 5
+         },
+         {
+          "p": "ɛ",
+          "score": 0
+         }
+        ]
+       },
+       {
+        "p": "ŋ",
+        "score": 83,
+        "best": [
+         {
+          "p": "ŋ",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 25
+         },
+         {
+          "p": "oʊ",
+          "score": 22
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.55,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:27:28.922Z",
+   "id": "voice60:real:leader",
+   "level": "Real-voice set (60 words)",
+   "word": "leader",
+   "kind": "real",
+   "pattern": "er_est",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "leader",
+   "note": "base lead [vowel i 100 (heard i), cons 100/100, word 94], ending er 83, word 94",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 94,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "i",
+     "targetScore": 100,
+     "heardIpa": "i",
+     "wordScore": 94
+    }
+   },
+   "azure": {
+    "ref": "leader",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "leader",
+     "score": {
+      "accuracy": 94,
+      "pron": 96.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "leader",
+      "accuracy": 94,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 19
+         },
+         {
+          "p": "ɪ",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "i",
+        "score": 100,
+        "best": [
+         {
+          "p": "i",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 46
+         },
+         {
+          "p": "l",
+          "score": 40
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 100,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 75
+         },
+         {
+          "p": "i",
+          "score": 45
+         }
+        ]
+       },
+       {
+        "p": "ɚ",
+        "score": 83,
+        "best": [
+         {
+          "p": "ɚ",
+          "score": 100
+         },
+         {
+          "p": "ɝ",
+          "score": 50
+         },
+         {
+          "p": "oʊ",
+          "score": 38
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.28,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:27:33.974Z",
+   "id": "voice60:real:bigger",
+   "level": "Real-voice set (60 words)",
+   "word": "bigger",
+   "kind": "real",
+   "pattern": "er_est",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "bigger",
+   "note": "base big [vowel ɪ 100 (heard ɪ), cons 78/100, word 90], ending er 87, word 90",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 90,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɪ",
+     "targetScore": 100,
+     "heardIpa": "ɪ",
+     "wordScore": 90
+    }
+   },
+   "azure": {
+    "ref": "bigger",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "bigger",
+     "score": {
+      "accuracy": 90,
+      "pron": 94,
+      "completeness": 100
+     },
+     "word": {
+      "w": "bigger",
+      "accuracy": 90,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 78,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "k",
+          "score": 45
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 37
+         },
+         {
+          "p": "g",
+          "score": 7
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 100,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 15
+         },
+         {
+          "p": "ə",
+          "score": 12
+         }
+        ]
+       },
+       {
+        "p": "ɚ",
+        "score": 87,
+        "best": [
+         {
+          "p": "ɚ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 25
+         },
+         {
+          "p": "ɝ",
+          "score": 23
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.85,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:27:38.638Z",
+   "id": "voice60:real:happily",
+   "level": "Real-voice set (60 words)",
+   "word": "happily",
+   "kind": "real",
+   "pattern": "ly",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "happily",
+   "note": "base happy [two parts 81/75 word 92], ending ly 100/83, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "happily",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "happily",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "happily",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "h",
+        "score": 81,
+        "best": [
+         {
+          "p": "h",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 63
+         },
+         {
+          "p": "k",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 71
+         },
+         {
+          "p": "ɑ",
+          "score": 27
+         }
+        ]
+       },
+       {
+        "p": "p",
+        "score": 100,
+        "best": [
+         {
+          "p": "p",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 57
+         },
+         {
+          "p": "ə",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 73,
+        "best": [
+         {
+          "p": "ə",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 68
+         },
+         {
+          "p": "l",
+          "score": 36
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 76
+         },
+         {
+          "p": "ɪ",
+          "score": 16
+         }
+        ]
+       },
+       {
+        "p": "i",
+        "score": 83,
+        "best": [
+         {
+          "p": "i",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 54
+         },
+         {
+          "p": "l",
+          "score": 48
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:27:43.289Z",
+   "id": "voice60:real:exactly",
+   "level": "Real-voice set (60 words)",
+   "word": "exactly",
+   "kind": "real",
+   "pattern": "ly",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "exactly",
+   "note": "base exact [two parts 100/100 word 100], ending ly 100/99, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "exactly",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "exactly",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "exactly",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 40
+         },
+         {
+          "p": "g",
+          "score": 25
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 100,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 55
+         },
+         {
+          "p": "ɪ",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "z",
+        "score": 100,
+        "best": [
+         {
+          "p": "z",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 30
+         },
+         {
+          "p": "g",
+          "score": 8
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "z",
+          "score": 9
+         },
+         {
+          "p": "k",
+          "score": 8
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 49
+         },
+         {
+          "p": "p",
+          "score": 2
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 28
+         },
+         {
+          "p": "k",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 46
+         },
+         {
+          "p": "i",
+          "score": 1
+         }
+        ]
+       },
+       {
+        "p": "i",
+        "score": 99,
+        "best": [
+         {
+          "p": "i",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 19
+         },
+         {
+          "p": "l",
+          "score": 11
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.68,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  },
+  {
+   "time": "2026-12-24T04:27:50.269Z",
+   "id": "voice60:real:strongest",
+   "level": "Real-voice set (60 words)",
+   "word": "strongest",
+   "kind": "real",
+   "pattern": "er_est",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "strongest",
+   "note": "base strong [vowel ɔ 100 (heard ɔ), ŋ 100 (heard ŋ), st 87/100, str 100 (heard ɹ), cons 87/100/100/100, word 97], ending est 100/100/93, word 97",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 97,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "ɹ",
+     "targetScore": 100,
+     "heardIpa": "ɹ",
+     "wordScore": 97
+    }
+   },
+   "azure": {
+    "ref": "strongest",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "strongest",
+     "score": {
+      "accuracy": 97,
+      "pron": 98.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "strongest",
+      "accuracy": 97,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "s",
+        "score": 87,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 52
+         },
+         {
+          "p": "oʊ",
+          "score": 25
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 100,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "ɹ",
+          "score": 35
+         },
+         {
+          "p": "s",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "ɹ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɹ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 46
+         },
+         {
+          "p": "ɔ",
+          "score": 33
+         }
+        ]
+       },
+       {
+        "p": "ɔ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɔ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 84
+         },
+         {
+          "p": "ŋ",
+          "score": 16
+         }
+        ]
+       },
+       {
+        "p": "ŋ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ŋ",
+          "score": 100
+         },
+         {
+          "p": "ɑ",
+          "score": 24
+         },
+         {
+          "p": "ɔ",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "g",
+        "score": 100,
+        "best": [
+         {
+          "p": "g",
+          "score": 100
+         },
+         {
+          "p": "ŋ",
+          "score": 27
+         },
+         {
+          "p": "d",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɪ",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 29
+         },
+         {
+          "p": "g",
+          "score": 12
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 55
+         },
+         {
+          "p": "ɪ",
+          "score": 38
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 93,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 36
+         },
+         {
+          "p": "oʊ",
+          "score": 16
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.55,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "0c465c4 plus S-381, S-382 and S-390 (not in the game yet)",
+   "mark": "right",
+   "myNote": ""
+  }
+ ]
+}

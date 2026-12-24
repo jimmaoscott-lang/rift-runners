@@ -14,8 +14,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 ## On or after January 1 (the speech checker's free hours come back)
 
 - [ ] 2a. Do not run S-404 (the mic rule for prefixes) yet. Claude tests it with robot voices first and tells you when it is ready.
-- [ ] 2. Read 10 Rune Hall words and 10 Gilded Crypt words on the mic in the game.
-- [ ] 3. Read the [60 real-voice words](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md) once each on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). Give Claude the downloaded file.
+- [ ] 2. Read 10 Gilded Crypt words on the mic in the game (the 10 Rune Hall words are done, Dec 24, no problems).
+- [x] 3. (Done Dec 24, 60 of 60 accepted) Read the [60 real-voice words](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md) once each on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). Give Claude the downloaded file.
 
 ## Any time, not holding anything up
 
@@ -28,7 +28,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 ## Before students use it
 
 - [ ] 9. Try the game on a real student Chromebook: sound, mic, Spanish voice, and whether progress is still there after signing out and back in.
-- [ ] 10. Decide on the paid speech plan if a whole class will use the mic.
+- [x] 10. (Done Dec 24: Standard plan) Decide on the paid speech plan if a whole class will use the mic.
 
 ## Claude's jobs (nothing for you to do)
 

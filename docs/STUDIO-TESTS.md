@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 177: Mr. Scott's 60 real-voice words, and the fair check of the World 6 mic rule (Studio dfa11ff, December 24)
+
+Azure Speech moved to the Standard plan today (Mr. Scott). Files: [tools/robot-voice-test/2026-12-24](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-24). Nothing was played in a browser. Limits: robot voices are clean adult voices; no student voice was used.
+
+**Mr. Scott's 60 words (mic test page, headset): 60 of 60 right readings accepted.** Every check was Azure. Three first tries did not count and passed on the second: job (Azure returned all zeros and the page said try again), cling (too quiet), froze (the f scored 34, a clipped first sound). The made-up words shib, bape and gloin passed, though all 5 robot voices had failed them. The words that robot voices were refused on (cling and the World 6 list) passed in a real voice. 10 Rune Hall words in the game: no problems.
+
+**The other 635 World 6 clips (75 words never used to set S-390):**
+- Right readings credited: 366 of 374 clips (98%). No word was refused by 2 or more voices.
+- Wrong readings accepted by 2 or more of 5 voices: **29 of 53** (the tuning set of Test 169 showed 11 of 40).
+- Checker health: 0 azure-400 in 635 clips sent one at a time, and 0 in his 62 checks.
+
+**Ranked problems**
+
+1. **The World 6 mic rule still credits about half of the wrong readings on new words.** Why it matters: a student who says quite for quiet, caple for cable or underspand for understand is told the reading was right. Two kinds pass: one changed consonant in the middle (plamet, fifky, hunbred, riok), where Azure still scores the right sound near 100 but its own first guess is the wrong sound; and a changed vowel (hondred, dacument, happigh). Azure's first guess is a signal the rule does not use yet for long words. Sure of the count; the fix needs design (Opus), and replays free on the saved answers. Some of this is the limit of Azure's scoring: tap mode stays the firm check.
+2. **A correct first sound is now and then clipped (froze, f 34) or Azure returns zeros (job).** One miss and one try again in 63 real tries. Small; the grace rules already cover most of it. Watch only.
+3. **Stray azure-400 (seen 3 times in 20 this morning, during bursts): not seen again in 697 single checks.** It looks tied to several clips arriving at once. Watch when a class first uses the mic.
+
 ## Test 176: Gilded Crypt closed (Studio dfa11ff, December 24); W7-L3 stage 9
 
 - **Mr. Scott:** all 140 clips passed his listening, and his play test passed. He won Expert on his third try with the Rift Anchor at 13 of 20.
