@@ -27,5 +27,11 @@ for (const [id, lv] of Object.entries(L.LEVELS as Record<string, any>)) {
     if (r) out.levels[id].words.push({ w: w.w, kind: w.kind, pattern: r, vowelSound: null, rule: r });
   }
 }
+// Dec 24 (S-395): the "What a prefix is" card belongs to no lock; the Forge shows it once, before the first prefix card.
+const PW: any = existsSync(`${studio}/src/data/prefixWords.ts`) ? await import(pathToFileURL(`${studio}/src/data/prefixWords.ts`).href) : null;
+if (PW) for (const lv of Object.values(out.levels) as any[]) {
+  const first = lv.words.find((w: any) => PW.PREFIX_WORDS?.[w.w] || ['un', 're', 'pre', 'dis_mis'].includes(w.pattern));
+  if (first) lv.words.push({ ...first, pattern: PW.PREFIX_CARD, vowelSound: null, rule: PW.PREFIX_CARD });
+}
 writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
 console.log(Object.keys(out.rules).length, 'rules,', Object.keys(out.levels).length, 'levels');

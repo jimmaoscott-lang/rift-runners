@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 175: the Gilded Crypt clips, S-397 and S-398 (Studio dfa11ff, December 24); W7-L3 stage 4
+
+All 140 word clips and 5 rule lines are in. The sync changed only sound files and the log.
+
+- **Clips:** words2 went from 753 to 893 and the rule lines from 157 to 162. No older clip moved. Every word, choice, word part, card word and rule line has a clip. check:audio shows only the 199 older lines.
+- **Lint and build** pass. s396 with clips 5 of 5. **Browser:** w7l3_words_play.py 24 of 24 at both sizes; w7l3_play.py parts b and c 18 of 18.
+- **[Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt:** 140 clips under Changed only, all Gilded Crypt.
+- **[Learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) rebuilt** with the five prefix cards. Page test: all pass. The builder missed the "What a prefix is" card at first, because it belongs to no lock; fixed.
+- **S-405 is not in this build.** It is still ready to run.
+
+**Ranked problems:** none found by the checks. AI Studio needed several tries for six clips, so listen closely to **preploon and misflotch** (6 tries), **misuse and healed** (4), **misjudge and disvump** (3).
+
+- **Decided (Mr. Scott, Dec 24):** the white hit blink on every other tower stays (Test 174, problem 4).
+- **Not tested:** how the clips sound. That is his listening check. No real mic, no Chromebook.
+
+---
+
 ## Test 174: Gilded Crypt, everything but the clips (Studio bd431ac, December 23); W7-L3 stage 6, first part
 
 S-395, S-396 and S-400 to S-403 pass. No rank 1 or 2 problem is open. S-397 and S-398 are not in yet, as expected.

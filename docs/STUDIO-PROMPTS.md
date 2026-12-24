@@ -14,7 +14,7 @@ Run one prompt at a time, in this order. The code was tested on Studio ea4c66b.
 3. **S-397** (85 word clips and 5 rule lines). **Sync now.**
 4. **S-398** (55 clips: tap choices, base words, card words). **Sync now.**
 
-**Where it stands (Dec 23, [Test 174](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)):** S-395, S-396 and S-400 to S-403 are built and pass. S-397 is recording. Left to run: S-398, then S-405.
+**Where it stands (Dec 23, [Test 174](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)):** S-395, S-396 and S-400 to S-403 are built and pass. S-397 and S-398 are in and pass (Test 175). Left to run: S-405.
 
 **World batch** (needs S-396 built. The three pictures are already in the Studio. It does not wait for the clips)
 1. **S-400** (Gamma Ray, Gilded Beetle, Crystal Spider). No sync.
@@ -34,7 +34,7 @@ Then tell Claude for the stage 6 test. The listening check (stage 4) waits until
 
 Status: ready, not sent
 Prewritten code: yes, [studio-code/S-405](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-405)
-Goes with: W7-L3 stage 7. Run it after S-398 has finished, then sync.
+Goes with: W7-L3 stage 7. Run it now, then sync.
 
 Why: Test 174 found three small things. The ray's hit blinks a creature white, the glow piles up damage numbers on a crowd, and a burst of light hides the spider's crystal chips.
 
@@ -48,8 +48,9 @@ This is prewritten code: copy studio-code/S-405 from the jimmaoscott-lang/rift-r
 Do not copy S-405.patch.
 Leave alone: every other file. Do not change any damage, range, timing, health, wave, sound, picture or word. Every older level, tower and creature must look and play as before.
 
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
 - The Gamma Ray never blinks a creature white, and its glow shows one damage number about once a second. A beaten Crystal Spider has no burst of light, so its clear chips show. (Claude, Dec 23, S-405)
+- Other towers' hits keep the short white blink on a creature, as in every level so far. (Mr. Scott, Dec 24)
 
 Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-405: Gamma Ray and Crystal Spider clean-up (studio-code/S-405)."
 ```
@@ -141,7 +142,7 @@ Studio equals studio-code/S-396; s396.test.mts 5 of 5; tools/studio-tests/w7l3/w
 
 ## S-397: Gilded Crypt clips: words, made-up words, nine word parts and five rule lines
 
-Status: sent, still recording (Dec 23)
+Status: built, tested (Test 175, Studio dfa11ff). Do not run again.
 Prewritten code: no (audio only)
 Goes with: W7-L3 stage 3 (Build A, Words). Run after S-396. Sync now.
 
@@ -205,7 +206,7 @@ words2 gains exactly the 85 keys at its end, nothing else moved; ui gains the 5 
 
 ## S-398: Gilded Crypt clips: tap choices, base words and card words
 
-Status: ready, not sent
+Status: built, tested (Test 175, Studio dfa11ff). Do not run again.
 Prewritten code: no (audio only)
 Goes with: W7-L3 stage 3 (Build A, Words). Run after S-397. Sync now.
 

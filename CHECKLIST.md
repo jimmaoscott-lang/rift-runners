@@ -628,12 +628,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L3 stage 1b (Claude, Dec 23): map traced, health 0.14 / 0.28 / 0.30 / 0.38, compact plan settled with Chrono harm 0.4 on this level, plan A 8 of 8, Normal stays 0.28 (brief, section 1b)
   - [x] Mr. Scott: the three sprites W7-L3-B, C and D are in (Dec 23, Studio ea4c66b)
   - [x] W7-L3 stage 2 (Claude, Dec 23): S-395 to S-404 prewritten and tested; Chrono harm, the glow and three rifts work in the game and the Lab; 140 clips counted
-  - [ ] Mr. Scott: finish the Gilded Crypt Words batch: S-397 (recording) and S-398, a sync after each (S-395 and S-396 are in, Test 174)
+  - [x] Mr. Scott: Gilded Crypt Words batch S-395 to S-398 (in, Dec 23, Studio dfa11ff)
   - [x] Mr. Scott: Gilded Crypt World batch S-400 to S-403 (in, Dec 23, Studio bd431ac)
   - [x] W7-L3 stage 6, all but the clips (Claude, Dec 23, Test 174): no rank 1 or 2 problem
-  - [ ] Mr. Scott: run S-405 (ray and spider look fix) after S-398, then sync
-  - [ ] Mr. Scott decides: cap the white hit blink for every tower, or leave it (Test 174, rank 4)
-  - [ ] W7-L3 stage 4 (Claude): check the Words batch, rebuild the listening page and the learning card page
+  - [ ] Mr. Scott: run S-405 (ray and spider look fix), then sync
+  - [ ] Mr. Scott: listen to the 140 Gilded Crypt clips and check the five prefix cards
+  - [x] Mr. Scott decided (Dec 24): leave the white hit blink on the other towers
+  - [x] W7-L3 stage 4 (Claude, Dec 24, Test 175): Words batch checked, rebuilt the listening page and the learning card page
   - [ ] Robot voice test for S-404 (Claude, about Jan 1): `tools/robot-voice-test/w7l3/`, about 5 minutes of audio; then set S-404 to ready
   - [ ] Saved plan sets for W4-L1, W4-L2 and W4-L3 are stale (Claude, found Dec 23): `golden_c5ed3b8_w4l1.json`, `golden_eff4008_w4l2.json` and `golden_19b5501_w4l3.json` in tools/studio-tests move on the untouched Studio 0c465c4 too, so they cannot show whether a new change broke those levels. Save new sets on the current Studio with `golden_plans.ts save` (four runs at once, one per difficulty, then `golden_merge.py`), check them once, and move the old ones to docs/archive
   - [ ] Vault Gate's Wave 6 report (w7a06) says a ray hides until light shines on it. Rays are plainly visible on Easy, so the line is false there. Reword it in the same small prompt as the next item (Claude, found Dec 23)
