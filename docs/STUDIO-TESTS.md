@@ -4,6 +4,57 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 190: S-424, S-425 and S-431 to S-433 in the Studio, and the one-check look-alike trial (Studio ae3b413, December 24)
+
+All five prompts pass. The look-alike mic trial is a **no-go**: it missed both numbers we set. No new problem was found, and no prompt is needed. Limits: robot voices only, no real mic, no student voice, no Chromebook, no audio by ear.
+
+**The prompts**
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| Code against studio-code S-425, S-431, S-432, S-433 | the same, byte for byte |
+| BUILD.md lines and session log entries, S-431 to S-433 | in |
+| S-424 sounds | the sound file has the planned SHA-256; 10 clips added, 2 replaced, 8 old entries out, nothing else moved; check:audio 199 old problem clips, as planned |
+| Unit tests, each on its own step | S-425 6 of 6, S-431 7 of 7, S-432 4 of 4, S-433 3 of 3 |
+| Older words on the mic, 7,854 saved answers, 3 modes | 0 different |
+| `s432_433_e2e.py`, three sizes | all pass (missed tile, tile goes dark, no mic check after three placed misses, the Battle Order waits) |
+| `s430_e2e.py`, three sizes | 84 of 84 |
+| `w7l4_play.py` | 39 of 39 at 1366 x 768 and 1093 x 614; 22 of 22 at 1366 x 650 and 1093 x 500 |
+| `w7l4_words_play.py` with clips | 34 of 34 at both sizes (it was 33; flimption has its sound now) |
+| `s234_orders.py` | 9 of 9 at both sizes |
+
+S-425's and S-431's own tests must run on their own step. Run on the finished build they report one line for contradict, because S-432 adds the lit tile there on purpose.
+
+**The trial: one check with look-alikes in the same question**
+
+The numbers set in the Dec 24 chat: refuse no more right readings than today, and catch at least half of the wrong readings that still pass. Five robot voices read 177 Shifting Sands readings each. The checker answered 2,324 questions, about $1.29. Files: [look-alike-trial](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/look-alike-trial).
+
+| | Right readings refused (of 245) | Caught, of the 80 wrong readings that pass today |
+|---|---|---|
+| Today | 9 | 0 |
+| One check with look-alikes | **25** | **21** |
+| Needed for a go | 9 or fewer | 40 or more |
+
+- **Why the chat's number was better (100 of 120).** Claude's lists there held the exact mistakes the robot was about to make, and today's rules already refuse most of those mistakes. The chat also said the look-alikes would come from each word's tap choices. That was wrong for this level: export's choices are extract and report, and neither one is "expert". This trial made every list by rule.
+- **A perfect list would not reach the number either.** Given the exact mistakes, the check named another word for 97 of 115 wrong readings, but only for 11 of the 26 that pass today.
+- **Re-tuned, one version does reach both numbers on paper:** 8 refused, 40 caught. It gets there by asking a Sound check on 58 of 245 right readings (today 12). Making today's check that strict catches 36 with 49 Sound checks, so the look-alikes add almost nothing.
+
+**Ranked problems**
+1. (Rank 2, open, the mic only) A changed vowel in a Shifting Sands word can still pass: 80 of 625 wrong robot readings in this run. Tap mode is the firm check. Claude's advice is to leave the mic as it is, because the ways left to catch more all interrupt students who read the word right.
+2. (Rank 4, open) A wrong tap in the Sound check opens the level's card even when the doubt was in an earlier tile.
+
+**Mr. Scott's choice (from Test 189), with numbers now:**
+- (a) Leave the mic as it is. Claude's pick.
+- (b) One Sound check after every spoken root word: firm, one extra tap a word for every reader.
+- (c) New: a slightly stricter doubt rule. It catches about 19 of the 80 slips and gives a Sound check to about 4 more right readings in 100. Claude would test it on his voice first.
+
+**Pages:** the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) and the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) are rebuilt with S-424's sounds. The learning card page passes its test at both sizes (68 checks).
+
+**Mr. Scott checks by hand:** the S-433 list with a headset, if he has not yet (steps on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md)).
+
+---
+
 ## Test 189: Mr. Scott's mic testing of S-430, and three fixes (Studio 80d5231, December 24); prompts S-431 to S-433
 
 Mr. Scott tested S-430 on his headset in Shifting Sands and sent screenshots. S-430 does its job when the mic refuses a word. The larger problem is how many wrong words the mic accepts. One problem is ranked 2, and three prompts answer what the mic can answer. Everything below ran on scratch copies. Files: [studio-code/S-431](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-431), [S-432](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-432), [S-433](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-433), [tools/robot-voice-test/w7l4-r-vowel](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/w7l4-r-vowel). Limits: no real mic, no student voice, no Chromebook, no audio by ear. His tries were made before S-425 was in the Studio.

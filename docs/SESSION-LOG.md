@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (twenty-first part, Opus): S-424, S-425 and S-431 to S-433 pass; the look-alike mic trial is a no-go
+
+Studio ae3b413, read only. [Test 190](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Pass:** S-424, S-425, S-431, S-432, S-433. Code the same as the prewritten code; browser, unit and older-word tests all pass. No prompt is waiting.
+- **The trial (numbers set in the Dec 24 chat):** no-go. Right readings refused 25 of 245 (today 9). Caught 21 of the 80 wrong readings that still pass (40 needed). Re-tuning reaches the numbers only by asking a Sound check on 58 of 245 right readings.
+- **Correction:** the chat's 100 of 120 came from lists that held the test's own mistakes. The word's tap choices do not hold vowel look-alikes on this level.
+- **Robot voice run:** 2,324 checker calls, about $1.29. Saved in [look-alike-trial](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/look-alike-trial).
+- **Pages:** listening page and learning card page rebuilt from ae3b413. The learning card page passes its test at both sizes (68 checks).
+- **Moved to the archive:** S-406, S-411, S-424, S-425, S-431 to S-433.
+- **Asked Mr. Scott:** (a) leave the mic, Claude's pick, (b) a Sound check after every spoken root word, (c) a slightly stricter doubt rule.
+- Not tested: a real mic, a student voice, a Chromebook, audio by ear.
+
+**Start here next:** if Mr. Scott has played Shifting Sands, close it (stage 9), then write the W7-L5 boss brief ([LEVEL-WORKFLOW.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md)).
+
 ## Dec 24, 2026 (twentieth part): Mr. Scott's mic testing of S-430, three fixes (S-431 to S-433)
 
 Studio 80d5231, read only. [Test 189](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

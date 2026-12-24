@@ -15,3 +15,5 @@
 
 Stage 6 on the built level: `BUILT=1 ROOT=<copy of the Studio src> MAP=./map_traced.json` with `plan.mts`, `tp.mts` and `sw.sh` in `tools/power-plan/step9w7l4`, and `groundhold.mts` in `tools/power-plan/trap-retune`. S-424's audio is made by `tools/blend-pick/append.py`.
 | `s431_patch.py`, `s432_patch.py`, `s433_patch.py`, `s432_433_e2e.py` | S-431 to S-433 (Dec 24, Test 189), each on top of the one before; base 80d5231. Unit tests in `studio-code/S-431` to `S-433`. Browser: fake mic and saved replies, five cases at three sizes (`PORT` in the environment for another port) |
+
+Run `s425.test.mts` and `s431.test.mts` on a copy that stops at their own prompt (S-432 adds a tile later, on purpose). `s431.test.mts` also needs the older words' reply files in REPLIES.
