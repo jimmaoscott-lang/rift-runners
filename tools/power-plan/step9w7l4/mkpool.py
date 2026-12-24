@@ -50,6 +50,10 @@ def mk(tok, real):
     if m[-1] in ('able', 'ible') and e.get('tiles'):
         base = e['w'][:-4]; head = e['tiles'][:-2]; head[-1] = base[len(''.join(head[:-1])):]
         e['tiles'] = head + [m[-1]]; e['targetTileIdx'] = len(e['tiles']) - 1
+    # Stage 2 (Dec 24): the first part of prediction is one tile (its middle beat alone is not classroom safe), and the target
+    # tile is always the last one, the ending or the root.
+    if e['w'] == 'prediction': e['tiles'] = ['predic', 'tion']
+    if e.get('tiles'): e['targetTileIdx'] = len(e['tiles']) - 1
     return e
 real = [mk(tok, True) for tok in REAL]
 runes = []

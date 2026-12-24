@@ -31400,11 +31400,10 @@
       "vccv"
      ],
      "tiles": [
-      "pre",
-      "dic",
+      "predic",
       "tion"
      ],
-     "targetTileIdx": 2
+     "targetTileIdx": 1
     },
     {
      "w": "eruption",
@@ -32223,7 +32222,7 @@
       "re",
       "port"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "export",
@@ -32242,7 +32241,7 @@
       "ex",
       "port"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "construct",
@@ -32263,7 +32262,7 @@
       "con",
       "struct"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "instruct",
@@ -32284,7 +32283,7 @@
       "in",
       "struct"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "reject",
@@ -32304,7 +32303,7 @@
       "re",
       "ject"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "inject",
@@ -32324,7 +32323,7 @@
       "in",
       "ject"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "erupt",
@@ -32343,7 +32342,7 @@
       "e",
       "rupt"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "interrupt",
@@ -32366,7 +32365,7 @@
       "ter",
       "rupt"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 2
     },
     {
      "w": "inspect",
@@ -32387,7 +32386,7 @@
       "in",
       "spect"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "respect",
@@ -32408,7 +32407,7 @@
       "re",
       "spect"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "predict",
@@ -32430,7 +32429,7 @@
       "pre",
       "dict"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "contradict",
@@ -32454,7 +32453,7 @@
       "tra",
       "dict"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 2
     },
     {
      "w": "subtract",
@@ -32475,7 +32474,7 @@
       "sub",
       "tract"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "distract",
@@ -32497,7 +32496,7 @@
       "dis",
       "tract"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "inform",
@@ -32516,7 +32515,7 @@
       "in",
       "form"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     },
     {
      "w": "perform",
@@ -32535,7 +32534,7 @@
       "per",
       "form"
      ],
-     "targetTileIdx": 0
+     "targetTileIdx": 1
     }
    ],
    "runes": [
@@ -32745,7 +32744,7 @@
       "pre",
       "struct"
      ],
-     "targetTileIdx": 0,
+     "targetTileIdx": 1,
      "noSpeak": true
     },
     {
@@ -32767,7 +32766,7 @@
       "mis",
       "rupt"
      ],
-     "targetTileIdx": 0,
+     "targetTileIdx": 1,
      "noSpeak": true
     },
     {
@@ -32789,7 +32788,7 @@
       "un",
       "ject"
      ],
-     "targetTileIdx": 0,
+     "targetTileIdx": 1,
      "noSpeak": true
     }
    ],
