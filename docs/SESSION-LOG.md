@@ -4,6 +4,15 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (office tidy): finished items moved to the archive
+
+Documents only. No game code, no prompts, no decisions.
+
+- Moved word for word: finished prompts, test reports before Test 175, log entries before Dec 23, older balance runs and checked-off checklist items ([CHECKLIST-DONE-2026-12.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/CHECKLIST-DONE-2026-12.md)).
+- [STATUS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STATUS.md) is one page; the old page is saved as [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+- Added to [CHECKLIST.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md): open problems from Tests 68, 71 and 174, the paused Leda clip trial and the held Rift Seal items. Added to [Mr. Scott's list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md): three hand checks (8a to 8c).
+- Links to moved items now point to the archive.
+
 ## Dec 24, 2026 (thirteenth part, Opus): Rift Seal questions and reading the passage
 
 Mr. Scott asked for the Rift Seal questions to be checked the way the battle orders were, with the fixes as a prompt. Studio dfa11ff, read only. [Test 184](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
