@@ -101,7 +101,7 @@ Run one prompt at a time, in this order. The code was tested on Studio ea4c66b.
 3. **S-402** (scout reports). **Sync now.**
 4. **S-403** (how the ray, the glow and the spider look). **Sync now.**
 
-**Do not run yet:** **S-404** (the mic rule for prefixes). It waits for a robot voice test after about January 1. Until then a student who says "lock" for "unlock" gets no credit and tries again; after it, the Sound check opens.
+**Do not run yet:** **S-404** (the mic rule for prefixes). It waits for Claude's robot voice test, which can run any time now (Azure Standard plan). Until then a student who says "lock" for "unlock" gets no credit and tries again; after it, the Sound check opens.
 
 There is no S-399.
 
@@ -487,9 +487,9 @@ Diff is drawing only; s400_402.test.mts; w7l3_play.py at both sizes, normal and 
 
 ## S-404: the mic rule for prefixes
 
-Status: **waiting. Do not run** until Claude has run the robot voice test (about Jan 1) and changed this line to "ready"
+Status: **waiting. Do not run** until Claude has run the robot voice test (any time now) and changed this line to "ready"
 Prewritten code: yes, [studio-code/S-404](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-404)
-Goes with: W7-L3. After the robot voice test (about Jan 1). Its place in a batch is set then.
+Goes with: W7-L3. After the robot voice test. Its place in a batch is set then.
 
 Why: When a student says only the base (lock for unlock), the game should ask which word they meant and count no miss. A wrong prefix should be a miss.
 

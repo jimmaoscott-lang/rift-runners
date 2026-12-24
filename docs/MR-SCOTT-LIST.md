@@ -23,7 +23,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 - [x] C1 to C3. (Done Dec 24) 71 OK, 3 to redo. The redo is M4 and M5 above.
 
-## On or after January 1 (the speech checker's free hours come back)
+## Mic tests (run any time: Azure is on the Standard plan, no monthly limit)
 
 - [ ] 2a. Do not run S-404 (the mic rule for prefixes) yet. Claude tests it with robot voices first and tells you when it is ready.
 - [ ] 2. Read 10 Gilded Crypt words on the mic in the game (the 10 Rune Hall words are done, Dec 24, no problems).
@@ -43,7 +43,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Claude's jobs (nothing for you to do)
 
-- Gilded Crypt: the robot voice test for S-404 about January 1.
+- Gilded Crypt: the robot voice test for S-404. It can run now; no waiting for January.
 - World 6 mic rule: second pass written (S-406). Mic rules still to fix: World 5 r vowels, sh for ch, World 1 short vowels after j.
 - Small wording fixes in older scout reports, and one Vault Gate report that is wrong on Easy.
 

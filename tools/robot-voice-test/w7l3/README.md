@@ -2,7 +2,7 @@
 
 Why: S-404 is the mic rule for words with a prefix. It was written from how the checker answered older words. Before it goes into the Studio, five robot voices read 16 Gilded Crypt words right and wrong, so the rule is judged on real answers.
 
-**Do not run before about January 1, 2027.** December's free hours at the speech checker are used up. The run is under 10 minutes of audio, so it needs no extra yes.
+**Can run now** (Dec 24: Azure Speech is on the Standard plan, no monthly limit). The run is under 10 minutes of audio, so it needs no extra yes.
 
 ## Steps (Claude)
 

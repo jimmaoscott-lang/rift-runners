@@ -40,7 +40,7 @@ Updated December 24, 2026 (S-406, the World 6 mic second pass, is ready to run; 
 - **Wait list, when AI Studio time opens up:** run [S-406](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and then S-407 in AI Studio, check each Done when list, sync.
 - **Mr. Scott, next** (he answered yes to all four questions, Dec 24; AI Studio time ran out before the map): paint and sync the map ([art list, W7-L4-A](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)). The three sprites can follow any time before the World sitting.
 - **Claude, after the map is synced (Opus):** W7-L4 stage 1b: trace the map and set health on it.
-- **Claude, about Jan 1:** the robot voice test for S-404 ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/robot-voice-test/w7l3/README.md)).
+- **Claude, any time (Azure is on Standard):** the robot voice test for S-404 ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/robot-voice-test/w7l3/README.md)).
 - **Mr. Scott, next:** his one-page list, [docs/MR-SCOTT-LIST.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
 - **Mr. Scott, when convenient:** clips for the Overlord Spire victory video (no flashes).
 - **Mr. Scott, by hand (Test 139):** read one Seal aloud on the mic with a headset and tap Show my score; do the tap path once on Normal; on the real mic miss a word three times in the Forge and finish the voice check once with a saved fit and once closed with nothing saved. Report only problems.

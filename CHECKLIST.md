@@ -649,7 +649,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] W7-L4 stage 1b (Claude, Opus): trace the map, set health on it; settle the three open items (Ion Beam 14 under on Rule 3, the Prism Tower's share, Normal for simple plans); run `search.mts`
   - [x] Mr. Scott decided (Dec 24): leave the white hit blink on the other towers
   - [x] W7-L3 stage 4 (Claude, Dec 24, Test 175): Words batch checked, rebuilt the listening page and the learning card page
-  - [ ] Robot voice test for S-404 (Claude, about Jan 1): `tools/robot-voice-test/w7l3/`, about 5 minutes of audio; then set S-404 to ready
+  - [ ] Robot voice test for S-404 (Claude, any time now: Standard plan): `tools/robot-voice-test/w7l3/`, about 5 minutes of audio; then set S-404 to ready
   - [ ] Saved plan sets for W4-L1, W4-L2 and W4-L3 are stale (Claude, found Dec 23): `golden_c5ed3b8_w4l1.json`, `golden_eff4008_w4l2.json` and `golden_19b5501_w4l3.json` in tools/studio-tests move on the untouched Studio 0c465c4 too, so they cannot show whether a new change broke those levels. Save new sets on the current Studio with `golden_plans.ts save` (four runs at once, one per difficulty, then `golden_merge.py`), check them once, and move the old ones to docs/archive
   - [ ] Vault Gate's Wave 6 report (w7a06) says a ray hides until light shines on it. Rays are plainly visible on Easy, so the line is false there. Reword it in the same small prompt as the next item (Claude, found Dec 23)
   - [ ] Older scout reports (Worlds 5 to 7) say "close it out", but the recorded clip for close is the "near" one. Reword those lines in a later small prompt (Claude, found Dec 23)
