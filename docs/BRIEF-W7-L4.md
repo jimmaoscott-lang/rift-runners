@@ -215,6 +215,8 @@ Robot sweeps, 2 seeds (`results/c_k06`, `results/draft`; Hard on 4 seeds in `res
 
 ## 13. Questions for Mr. Scott
 
+**Mr. Scott answered Dec 24: yes to all four.** The map idea, the Sand Wraith rule, the name Ion Beam and both looks are approved.
+
 1. **The map.** One door. Every beast walks one shared road, then the road splits in two round a sand pit, and the two roads reach the camp from the left and the right. Good for this map?
 2. **The Sand Wraith rule.** Shots and blasts pass through it. Only light hurts it (Laser Turret, Prism Tower, Orbital Laser, Ion Beam), and an Ion Beam hit makes it solid for 3 seconds so every tower can hit it. Is that a rule your students will get from the scout card, and does it sound fun?
 3. **The name Ion Beam.** It is the plan's name. Keep it, or would you call it something else?

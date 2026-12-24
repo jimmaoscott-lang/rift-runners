@@ -16,8 +16,10 @@ Studio dfa11ff, read only (lint and build pass; nothing played in a browser). Br
 - **Checker:** `check_passages.py` now knows the word wraith. Four older order pages still give 0 flags.
 - **Tools:** `tools/power-plan/step9w7l4/` (README there). `docs/word-plan.json` has the new pool; **do not run `tools/word_plan/build.py`.**
 
-**Start here once Mr. Scott has answered and the map is synced (Opus, stage 1b).**
-- Record his four answers in the brief (section 13), [AI-STUDIO.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/AI-STUDIO.md) and DESIGN section 36.
+**Mr. Scott answered the same day: yes to all four questions** (recorded in the brief, AI-STUDIO.md and DESIGN section 36). He ran out of AI Studio time before painting the map.
+
+**Start here once the map is synced (Opus, stage 1b).**
+- The first stage 2 prompt tells AI Studio to add his four answers to the decisions section of its `BUILD.md`.
 - Trace the map (`tools/placement/README.md`; copy `tools/placement/w7l3/`). Scratch copy: add the traced ground, run `patch_phase.py`, set `MAP=./map_traced.json`.
 - Repeat on the traced map: robot sweeps, plans A, C and E on 40 rolls, Rule 3 on four seeds, the 26 walls plus `search.mts`, Test Plans.
 - Settle the three open items in the brief, section 12, in the order given there.

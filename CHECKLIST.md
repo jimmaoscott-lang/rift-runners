@@ -636,7 +636,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] **W7-L3 Gilded Crypt closed (Dec 24, Test 176)**
   - [ ] Mr. Scott: the five prefix cards, in one batch with the other learning cards
   - [x] W7-L4 Shifting Sands stage 1 brief (Claude, Dec 24): docs/BRIEF-W7-L4.md, docs/W7-L4-ORDERS.md, art list Level 4, DESIGN section 36; draft health 0.20 / 0.28 / 0.38 / 0.40
-  - [ ] Mr. Scott: answer the four W7-L4 questions (brief, section 13)
+  - [x] Mr. Scott answered the four Shifting Sands questions (Dec 24: yes to all)
   - [ ] Mr. Scott: paint and sync the Shifting Sands map (art list W7-L4-A), then the three sprites (W7-L4-B to D)
   - [ ] W7-L4 stage 1b (Claude, Opus): trace the map, set health on it; settle the three open items (Ion Beam 14 under on Rule 3, the Prism Tower's share, Normal for simple plans); run `search.mts`
   - [x] Mr. Scott decided (Dec 24): leave the white hit blink on the other towers

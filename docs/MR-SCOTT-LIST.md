@@ -6,8 +6,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Now: World 7 Level 4, Shifting Sands
 
-- [ ] 1. Answer Claude's four questions about Shifting Sands. They are at the end of Claude's last message and in the [brief, section 13](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md). One message is enough.
-- [ ] 1a. Paint the map in AI Studio: say "Make art W7-L4-A" ([art list, Level 4](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md); the [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-map-sketch.png) shows the road). Sync to GitHub.
+- [x] 1. Answer Claude's four questions about Shifting Sands (done Dec 24: yes to all).
+- [ ] 1a. When you have AI Studio time again, paint the map: say "Make art W7-L4-A" ([art list, Level 4](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md); the [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L4-map-sketch.png) shows the road). Sync to GitHub.
 - [ ] 1b. Tell Claude the map is synced (Opus). Claude traces it and sets the health numbers.
 - [ ] 1c. Any time before the World sitting: the three sprites, W7-L4-B (Ion Beam), W7-L4-C (Sand Wraith) and W7-L4-D (Shadow Twin). Sync.
 

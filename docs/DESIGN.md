@@ -1167,6 +1167,7 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 
 ## 36. W7-L4 Shifting Sands: endings and Latin roots (decided December 24, 2026, Claude; brief `docs/BRIEF-W7-L4.md`)
 
+- **Mr. Scott approved (Dec 24):** the map idea, the Sand Wraith rule, the name Ion Beam and both looks.
 - **Locks (4):** -tion and -sion; -ture; -able and -ible; roots (port, struct, ject, rupt, spect, dict, tract, form).
 - **Pool:** 64 real words, 16 for each lock (two for each root), and 12 made-up words (share 0.15, the World 7 number; the Dec 6 draft had 0.32). 39 of the 64 are middle school words, a little over the half section 33 asks for (inspection, construction, predictable, contradict and others).
 - **Out, as section 33 says:** graph, photograph and "ph says f" (W8-L2); transport and transform (trans- waits for W8-L1).
