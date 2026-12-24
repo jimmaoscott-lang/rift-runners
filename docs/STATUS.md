@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 24, 2026 (S-406, the World 6 mic second pass, is ready to run; Gilded Crypt is closed; the W7-L4 Shifting Sands brief is written and Mr. Scott said yes to all four questions; it waits for the painted map; Studio dfa11ff). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
+Updated December 24, 2026 (S-411, the mic rule for Worlds 1 to 5, is ready and runs after S-406; S-406, the World 6 mic second pass, is ready to run; Gilded Crypt is closed; the W7-L4 Shifting Sands brief is written and Mr. Scott said yes to all four questions; it waits for the painted map; Studio dfa11ff). Keep this to one page. Replace old facts instead of adding to them. The longer page from earlier is saved as `docs/archive/STATUS-2026-12-06.md`.
 
 ## The game
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html (listening page, mic test, sound pages, the game, progress).
@@ -11,6 +11,7 @@ Updated December 24, 2026 (S-406, the World 6 mic second pass, is ready to run; 
 - The title page shows wins by difficulty (E N H EX badges). A Level Report shows after every win or loss.
 
 ## Latest news
+- Dec 24 (Opus, [Test 181](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): **The mic rule for Worlds 1 to 5 is written: prompt [S-411](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) is ready, on the wait list after S-406.** New robot voice run: 3,870 clips, about $1.25. Today wrong readings pass 17% of the time in World 1, 21% in World 5 and 36% for a wrong vowel after j, ch, sh or y. With S-411 a doubtful vowel opens the one-tap Sound check: on held-back words, wrong readings that plainly pass fall from 81 of 396 to 39. About 4 in 100 right robot readings get the tap; in Mr. Scott's own 466 saved tries, about 3. Pass and miss change nowhere. Still open (rank 2, mic only): sh for ch and v for b in World 5, which Azure's answer does not show. Not tested: a student voice, a Chromebook, audio by ear.
 - Dec 24 ([Test 180](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): **Settings screen looked at; Mr. Scott said yes to the plan and prompts [S-408 to S-410](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) are ready.** The student screen is almost three screens long at Chromebook size ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/settings-student-2026-12-24.jpg)). The voice picker is dead (only Leda has recorded lines). Rank 2: the mic tester lets a student save a wrong reading as right, with no teacher lock. Plan: five short student sections, the voice picker removed, four rows moved behind the teacher lock. The check for the new screen is written (`tools/studio-tests/settings_check.py`). Not tested: audio, a real mic, a Chromebook.
 - Dec 24: **S-404, the prefix mic rule, passed its robot voice test well enough to run** ([Test 179](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). It is on the wait list. Weak spot: "thislike" for dislike passes.
 - Dec 24: **Learning cards checked: 71 OK, 3 to redo.** The fix is [S-407](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) (18 sounds recorded again, plus glad, crab, snap and twin), on the wait list with S-406.
@@ -40,7 +41,7 @@ Updated December 24, 2026 (S-406, the World 6 mic second pass, is ready to run; 
 
 ## Do next
 - **Mr. Scott, when AI Studio time opens up:** the Settings screen batch: run [S-408, S-409, S-410](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) in order, check each Done when list, sync after S-410, tell Claude (Sonnet).
-- **Wait list, when AI Studio time opens up:** run [S-406](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and then S-407 in AI Studio, check each Done when list, sync.
+- **Wait list, when AI Studio time opens up:** run [S-406](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), then S-411 (it needs S-406 first), then S-407 in AI Studio, check each Done when list, sync.
 - **Mr. Scott, next** (he answered yes to all four questions, Dec 24; AI Studio time ran out before the map): paint and sync the map ([art list, W7-L4-A](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md)). The three sprites can follow any time before the World sitting.
 - **Claude, after the map is synced (Opus):** W7-L4 stage 1b: trace the map and set health on it.
 - **Mr. Scott, next:** his one-page list, [docs/MR-SCOTT-LIST.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).

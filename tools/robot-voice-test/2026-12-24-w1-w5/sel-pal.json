@@ -1,0 +1,563 @@
+[
+{
+"level": "w1-l1",
+"world": "w1",
+"w": "jab",
+"kind": "real",
+"pattern": "a",
+"vowelSound": null,
+"ref": "jab",
+"noSpeak": false,
+"options": [
+"jeb",
+"jib",
+"job",
+"jub"
+],
+"set": "pal"
+},
+{
+"level": "w1-l1",
+"world": "w1",
+"w": "yat",
+"kind": "rune",
+"pattern": "a",
+"vowelSound": null,
+"ref": "yat",
+"noSpeak": false,
+"options": [
+"yet",
+"yit",
+"yot",
+"yut"
+],
+"set": "pal"
+},
+{
+"level": "w1-l1",
+"world": "w1",
+"w": "jat",
+"kind": "rune",
+"pattern": "a",
+"vowelSound": null,
+"ref": "jat",
+"noSpeak": false,
+"options": [
+"jet",
+"jit",
+"jot",
+"jut"
+],
+"set": "pal"
+},
+{
+"level": "w1-l2",
+"world": "w1",
+"w": "job",
+"kind": "real",
+"pattern": "o",
+"vowelSound": null,
+"ref": "job",
+"noSpeak": false,
+"options": [
+"jab",
+"jeb",
+"jib",
+"jub"
+],
+"set": "pal"
+},
+{
+"level": "w1-l2",
+"world": "w1",
+"w": "jut",
+"kind": "real",
+"pattern": "o",
+"vowelSound": null,
+"ref": "jut",
+"noSpeak": false,
+"options": [
+"jat",
+"jet",
+"jit",
+"jot"
+],
+"set": "pal"
+},
+{
+"level": "w1-l2",
+"world": "w1",
+"w": "jub",
+"kind": "rune",
+"pattern": "o",
+"vowelSound": null,
+"ref": "jub",
+"noSpeak": false,
+"options": [
+"jab",
+"jeb",
+"jib",
+"job"
+],
+"set": "pal"
+},
+{
+"level": "w1-l3",
+"world": "w1",
+"w": "jet",
+"kind": "real",
+"pattern": "e",
+"vowelSound": null,
+"ref": "jet",
+"noSpeak": false,
+"options": [
+"jat",
+"jit",
+"jot",
+"jut"
+],
+"set": "pal"
+},
+{
+"level": "w1-l3",
+"world": "w1",
+"w": "yit",
+"kind": "rune",
+"pattern": "e",
+"vowelSound": null,
+"ref": "yit",
+"noSpeak": true,
+"options": [
+"yat",
+"yet",
+"yot",
+"yut"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "ship",
+"kind": "real",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "ship",
+"noSpeak": false,
+"options": [
+"shap",
+"shep",
+"shop",
+"shup"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shop",
+"kind": "real",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shop",
+"noSpeak": false,
+"options": [
+"shap",
+"shep",
+"ship",
+"shup"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shut",
+"kind": "real",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shut",
+"noSpeak": false,
+"options": [
+"shat",
+"shet",
+"shit",
+"shot"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shed",
+"kind": "real",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shed",
+"noSpeak": false,
+"options": [
+"shad",
+"shid",
+"shod",
+"shud"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shot",
+"kind": "real",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shot",
+"noSpeak": false,
+"options": [
+"shat",
+"shet",
+"shit",
+"shut"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shin",
+"kind": "real",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shin",
+"noSpeak": false,
+"options": [
+"shan",
+"shen",
+"shon",
+"shun"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chip",
+"kind": "real",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chip",
+"noSpeak": false,
+"options": [
+"chap",
+"chep",
+"chop",
+"chup"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chop",
+"kind": "real",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chop",
+"noSpeak": false,
+"options": [
+"chap",
+"chep",
+"chip",
+"chup"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chat",
+"kind": "real",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chat",
+"noSpeak": false,
+"options": [
+"chet",
+"chit",
+"chot",
+"chut"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chin",
+"kind": "real",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chin",
+"noSpeak": false,
+"options": [
+"chan",
+"chen",
+"chon",
+"chun"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chug",
+"kind": "real",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chug",
+"noSpeak": false,
+"options": [
+"chag",
+"cheg",
+"chig",
+"chog"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chap",
+"kind": "real",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chap",
+"noSpeak": false,
+"options": [
+"chep",
+"chip",
+"chop",
+"chup"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chum",
+"kind": "real",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chum",
+"noSpeak": false,
+"options": [
+"cham",
+"chem",
+"chim",
+"chom"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shab",
+"kind": "rune",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shabb",
+"noSpeak": false,
+"options": [
+"sheb",
+"shib",
+"shob",
+"shub"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shep",
+"kind": "rune",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shepp",
+"noSpeak": false,
+"options": [
+"shap",
+"ship",
+"shop",
+"shup"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shib",
+"kind": "rune",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shibb",
+"noSpeak": false,
+"options": [
+"shab",
+"sheb",
+"shob",
+"shub"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shom",
+"kind": "rune",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shomm",
+"noSpeak": false,
+"options": [
+"sham",
+"shem",
+"shim",
+"shum"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "shup",
+"kind": "rune",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shupp",
+"noSpeak": false,
+"options": [
+"shap",
+"shep",
+"ship",
+"shop"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chab",
+"kind": "rune",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chabb",
+"noSpeak": false,
+"options": [
+"cheb",
+"chib",
+"chob",
+"chub"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chep",
+"kind": "rune",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chepp",
+"noSpeak": false,
+"options": [
+"chap",
+"chip",
+"chop",
+"chup"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chib",
+"kind": "rune",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chibb",
+"noSpeak": false,
+"options": [
+"chab",
+"cheb",
+"chob",
+"chub"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chot",
+"kind": "rune",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chott",
+"noSpeak": false,
+"options": [
+"chat",
+"chet",
+"chit",
+"chut"
+],
+"set": "pal"
+},
+{
+"level": "w2-l1",
+"world": "w2",
+"w": "chup",
+"kind": "rune",
+"pattern": "ch",
+"vowelSound": null,
+"ref": "chupp",
+"noSpeak": false,
+"options": [
+"chap",
+"chep",
+"chip",
+"chop"
+],
+"set": "pal"
+},
+{
+"level": "w2-l4",
+"world": "w2",
+"w": "jump",
+"kind": "real",
+"pattern": "mp",
+"vowelSound": null,
+"ref": "jump",
+"noSpeak": false,
+"options": [
+"jamp",
+"jemp",
+"jimp",
+"jomp"
+],
+"set": "pal"
+},
+{
+"level": "w2-l5",
+"world": "w2",
+"w": "shog",
+"kind": "rune",
+"pattern": "sh",
+"vowelSound": null,
+"ref": "shogg",
+"noSpeak": false,
+"options": [
+"shag",
+"sheg",
+"shig",
+"shug"
+],
+"set": "pal"
+}
+]

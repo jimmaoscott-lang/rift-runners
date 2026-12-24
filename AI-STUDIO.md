@@ -224,5 +224,6 @@ Settled. Do not change them unless Mr. Scott says so.
 - White hit blink (Mr. Scott, Dec 24): the short white blink when a tower hits a creature stays, for every tower, the Gamma Ray too.
 - S-404 (the mic rule for prefixes) waits until its Status line says "ready". Do not run it before that.
 - S-406 is on the wait list (Mr. Scott, Dec 24). Run it only when he says "Run S-406".
+- S-411 (the mic rule for Worlds 1 to 5) is on the wait list too. Run it only when he says "Run S-411", and only after S-406 is built.
 - World 6 mic, second pass (Claude, Dec 24; S-406): a World 6 word that passes on the mic with one doubtful sound opens the Sound check with the word's own three choices. It is never a miss by itself. Copy the code exactly and leave the Sound check screen as it is.
 - Settings screen (Mr. Scott, Dec 24; S-408 to S-410): the game voice is Leda and there is no voice picker. The student Settings screen has five sections in this order: Reading, Battle, Sound, Microphone, Help. Speak First Tries, Spoken Runes, the mic tester with its Save button, the saved voice fit list and Reset All Voice Fits show only in Teacher Mode. All teacher tools sit in one block below the student rows: Class setup, Reports, Testing. Run S-408, S-409, S-410 in that order.

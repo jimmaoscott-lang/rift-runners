@@ -16,6 +16,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] M1. In AI Studio say "Run S-406" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It makes the mic ask a one-tap Sound check when it is unsure about a World 6 word.
 - [ ] M2. Check its short Done when list with a headset, then sync to GitHub.
 - [ ] M3. Tell Claude it is synced (Sonnet).
+- [ ] M3a. After S-406 is in, say "Run S-411" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It does the same for Worlds 1 to 5: a doubtful vowel opens the one-tap Sound check. Check its Done when list with a headset, sync, tell Claude (Sonnet).
 - [ ] M4. In AI Studio say "Run S-407" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It records the blend sounds and the short o again, plus glad, crab, snap and twin. Sync to GitHub.
 - [ ] M5. Tell Claude it is synced. Claude rebuilds the learning card page, then you listen to the three cards again.
 - [ ] M6. In AI Studio say "Run S-404" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It helps the mic with prefix words (unlock, restart). In Gilded Crypt, say "lock" for unlock: a Sound check should open. Sync and tell Claude.
@@ -49,7 +50,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Claude's jobs (nothing for you to do)
 
-- World 6 mic rule: second pass written (S-406). Mic rules still to fix: World 5 r vowels, sh for ch, World 1 short vowels after j.
+- Mic rules: World 6 second pass written (S-406); Worlds 1 to 5 vowels written (S-411, Test 181). Still open, mic only: sh for ch and v for b in World 5. Azure's answer does not show them, so tap mode is the firm check.
 - Small wording fixes in older scout reports, and one Vault Gate report that is wrong on Easy.
 
 Everything else on the long [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) is Claude's record, on hold, or for later.

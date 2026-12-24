@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (tenth part, Opus): the mic rule for Worlds 1 to 5
+
+Mr. Scott asked what could move with no AI Studio time, then said to fix the open mic rules. Studio dfa11ff, read only. [Test 181](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **New robot voice run:** 236 new words, 3,870 clips, 74.5 minutes of Azure audio (about $1.25), 0 failed answers. Saved answers: [tools/robot-voice-test/2026-12-24-w1-w5](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-24-w1-w5).
+- **Found:** wrong readings pass 17% of the time in World 1, 21% in World 5, and 36% for a wrong vowel after j, ch, sh or y.
+- **Claude's call (reading instruction):** no new miss rule. A doubtful vowel opens the one-tap Sound check, as in S-406, because a few right readings look the same to the checker. Prompt [S-411](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), prewritten ([studio-code/S-411](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-411)); it needs S-406 built first.
+- **Result:** held-back words 81 of 396 to 39; about 4 in 100 right robot readings get the tap, about 3 in 460 of Mr. Scott's own. `s411.test.mts` 8 of 8; browser check passes at three sizes.
+- **Left open (rank 2, mic only):** sh for ch and v for b in World 5. Azure's answer does not show them; trial rules cost more taps than they caught.
+- **Next:** when AI Studio time opens: S-406, then S-411, sync; Claude tests the synced code (Sonnet). Other no-Studio jobs offered: scout report questions (Opus), Spanish review page rebuild, office tidy.
+- Not tested: a student voice, a Chromebook, audio by ear.
+
+---
+
 ## Dec 24, 2026 (ninth part): a look at the Settings screen
 
 Mr. Scott asked how to organize the Settings screen better, mostly the part students see; he finds it confusing and some parts are no longer used. Studio dfa11ff, read only: code read, lint and build pass, screen opened as a new student at both sizes. [Test 180](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/settings-student-2026-12-24.jpg).

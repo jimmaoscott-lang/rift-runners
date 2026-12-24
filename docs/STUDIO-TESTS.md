@@ -4,6 +4,46 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 181: the mic rule for Worlds 1 and 5, a new robot voice run (Studio dfa11ff, December 24); prompt S-411
+
+Mr. Scott asked for the open mic rules to be fixed: World 5 r vowels, sh for ch, and World 1 short vowels after j. New clips: 3,870 (236 words that the Dec 23 run did not use, each read right and wrong by 5 robot voices; 74.5 minutes of Azure audio, about $1.25; 0 failed answers). Files and saved answers: [tools/robot-voice-test/2026-12-24-w1-w5](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-24-w1-w5). Half of the words were held back and used once, as the fair check. Not tested: a real student voice, a Chromebook, audio by ear. Robot voices show "accepts wrong words" well and "refuses right words" only roughly.
+
+**How big the problem is today** (a wrong reading counts as passing when 2 or more of 5 voices pass it):
+
+| Group | Wrong readings that pass |
+|---|---|
+| World 1, words not starting with j, ch, sh or y | 29 of 168 (17%) |
+| Words starting with j, ch, sh or y, each wrong short vowel | 48 of 132 (36%) |
+| World 5 | 68 of 318 (21%) |
+
+Why after j, ch, sh and y: the game switches off its "the checker is sure it heard another vowel" rule after those sounds, because they blur the vowel that follows.
+
+**The fix: prompt [S-411](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), prewritten ([studio-code/S-411](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-411)).** Same idea as S-406. When a word passes but the checker's first guess for the vowel is plainly another vowel, the Forge asks one Sound check with the word's three choices. It is never a miss by itself. A second small rule covers or words read with a plain long o ("cone" for core). S-411 needs S-406 built first.
+
+| Group | Before | After S-411 |
+|---|---|---|
+| World 1 | 29 of 168 | 22 |
+| j, ch, sh, y words | 48 of 132 | 20 |
+| World 5 | 68 of 318 | 28 |
+| Held-back words, all groups (the fair check) | 81 of 396 | 39 |
+
+- **Cost to right readers:** 55 of 1,295 right robot readings get the extra tap (4 in 100). Real words: 12 of 874. Made-up words: 43 of 421, mostly because the robot voices read made-up words poorly.
+- **Mr. Scott's own voice** (all 466 of his saved passing tries): 5 new Sound checks. Two of them are his planned wrong readings, "job" for jab, which pass today. So about 3 right readings in 460 get the tap.
+- Pass and miss do not change for any saved answer, with the Spanish voice fit on or off. With the fit on, the vowel pairs Spanish does not keep apart raise no Sound check.
+- World 7 ending words gain from it too: the base word can raise the check ("blopping" for blapping: 7 of 13 passing wrong clips checked, 1 of 38 right clips).
+- Browser, fake mic, saved answers: every line passes at 1366 x 768, 1093 x 614 and 1093 x 500 in Worlds 1, 2 and 5 (Sound check opens, right tap pays, wrong tap is a miss, a clean reading forges at once, no console errors).
+
+### Problems, ranked
+
+1. **Rank 2, mic only, still open: sh for ch and v for b in World 5.** After S-411, 28 of 318 wrong World 5 readings still pass: 11 are sh and ch swaps ("sharge" for charge, "chort" for short), 6 are v for b ("vird" for bird), 11 are vowels the checker scores as right. Azure's answer does not show most of these; "sharge" comes back as a perfect "charge". Trial rules cost about 3 more Sound checks per 100 right readings and caught 2 or 3 wrong readings, so Claude left them out. Tap mode is the firm check for these. Sure.
+2. **Rank 3: World 1 improves least** (29 to 22). Close vowel pairs (short e and a, short e and i) come back with both vowels near 100. No rule on this data separates them. Sure.
+3. **Rank 3: the Sound check's three choices may not hold the word the student said** (chap read as "chop" shows chap, map, tap). The student still has to pick the right word by sound, so it works as a check, and a wrong tap is a miss. Sure.
+4. **Watch:** robot voices credited only 76 to 78 in 100 right readings in Worlds 1 and 5. Mr. Scott's real voice does far better (60 of 60 on Dec 24), so this is a limit of the robot voices. A student voice has not been tested.
+
+By hand (Mr. Scott, after S-406 and S-411 are built): the Done when list of S-411, with a headset.
+
+---
+
 ## Test 180: the Settings screen, student view (Studio dfa11ff, December 24)
 
 Mr. Scott asked for a look at the Settings screen: it is confusing, and parts are no longer used. Read `src/components/SettingsModal.tsx` and opened the screen as a new student in headless Chrome at 1366 x 768 and 1093 x 614. Picture of the whole student screen: [settings-student-2026-12-24.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/settings-student-2026-12-24.jpg). Lint and build pass. Not tested: audio by ear, a real mic, a Chromebook. Points 2 and 3 come from reading the code; nothing was heard or spoken.

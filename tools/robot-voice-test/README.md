@@ -2,7 +2,7 @@
 
 Checks the game's speech rules without a person at the mic. Free offline voices say each word correctly and with planned mistakes, the clips go to the game's own speech checker, and the Studio's `scoreAzureWord` rules give the verdict.
 
-**Status (Mr. Scott, Dec 23): a small run for each new level before its Words batch**, in place of one big run at the end. A sample of every built world ran Dec 23 (`2026-12-23/`, Test 168). Keep the checker's raw answers from every run so later mic rule changes replay for free. See the checklist item "Robot voice mic test".
+**Status (Mr. Scott, Dec 23): a small run for each new level before its Words batch**, in place of one big run at the end. A sample of every built world ran Dec 23 (`2026-12-23/`, Test 168). Keep the checker's raw answers from every run so later mic rule changes replay for free. See the checklist item "Robot voice mic test". Newest run: `2026-12-24-w1-w5/` (Worlds 1 and 5, Test 181).
 
 ## Steps the pilot used
 
