@@ -2,12 +2,12 @@
 
 Picked by Claude, December 23, 2026. Robot voices are good at showing which wrong readings pass. They are a weak test of the other side: right readings the game refuses. These 60 words, read once each by a person, test that side. Mr. Scott's voice only, never a student's.
 
-**Wait until about January 1, 2027.** December's free speech checker hours are used up.
+**Ready now (Dec 24, 2026).** The speech checker is on the Standard plan and answers.
 
 ## Steps
 
 1. Open the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) in Chrome with a headset on. It opens on "Real-voice set (60 words)".
-2. Read the first word. The small line under the result should say "checked by azure". If it says chrome, or the page says TRY AGAIN, the speech checker is not answering. Stop and try another day.
+2. Read the first word. The small line under the result should say "checked by azure". If it says chrome, or the page says TRY AGAIN, try that word once more. If it happens three times in a row, stop and tell Claude.
 3. Read each word once, the right way, in your normal voice. Press **Game got it right** if it was accepted, or **Game got it wrong** if it was not. The page moves to the next word.
 4. After the last word press **Download all data** and give the file to Claude. It holds scores only, no recording.
 
