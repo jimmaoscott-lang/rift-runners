@@ -125,17 +125,17 @@ The forge went dark, and the ash fell like snow.
 We went home at dawn.
 <!-- end check -->
 
-Tap checks (one is picked at random; sentence numbers count from 1):
+Tap checks (S-414, Dec 24: all three choices fit the whole sentence, and every question of a length is asked; sentence numbers count from 1):
 
 | Length | Sentence | Key | Wrong choices |
 |---|---|---|---|
-| Short | 1 | heart | hill, flare |
-| Short | 3 | roar | crack, storm |
-| Short | 4 | dark | dawn, red |
-| Normal | 2 | heart | hill, road |
-| Normal | 3 | roar | crack, snow |
-| Normal | 7 | snow | rain, dawn |
-| Long | 2 | hill | road, cliff |
-| Long | 3 | red | dark, gray |
-| Long | 6 | cliff | road, hill |
-| Long | 9 | snow | rain, smoke |
+| Short | 1 | heart | mouth, floor |
+| Short | 2 | torch | beam, light |
+| Short | 3 | roar | crash, hiss |
+| Normal | 2 | heart | mouth, floor |
+| Normal | 4 | flare | line, gate |
+| Normal | 6 | crack | boom, hiss |
+| Long | 2 | hill | house, ship |
+| Long | 6 | flare | line, gate |
+| Long | 8 | crack | boom, hiss |
+| Long | 10 | dawn | night, last |

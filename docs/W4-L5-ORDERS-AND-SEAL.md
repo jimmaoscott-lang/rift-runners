@@ -73,17 +73,17 @@ The sea went still, and dawn came up on the coast.
 We went home.
 <!-- end check -->
 
-Tap checks (one is picked at random; sentence numbers count from 1):
+Tap checks (S-414, Dec 24: all three choices fit the whole sentence, and every question of a length is asked; sentence numbers count from 1):
 
 | Length | Sentence | Key | Wrong choices |
 |---|---|---|---|
-| Short | 1 | deep | reef, coast |
-| Short | 3 | boom | howl, bell |
-| Short | 4 | still | deep, low |
-| Normal | 1 | reef | road, deep |
-| Normal | 3 | howl | boom, growl |
-| Normal | 6 | boom | howl, bell |
-| Long | 1 | reef | road, deep |
-| Long | 5 | gloom | foam, day |
-| Long | 6 | bell | boat, hull |
-| Long | 8 | boom | howl, bell |
+| Short | 1 | beast | mist, snake |
+| Short | 2 | sank | held, hit |
+| Short | 3 | boom | hiss, flash |
+| Normal | 1 | wave | boat, raft |
+| Normal | 4 | bell | reef, road |
+| Normal | 6 | boom | crack, flash |
+| Long | 1 | wave | boat, raft |
+| Long | 2 | ship | whale, hill |
+| Long | 6 | bell | reef, road |
+| Long | 8 | boom | crack, flash |

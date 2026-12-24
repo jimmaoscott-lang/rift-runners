@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 184: can a Rift Seal question be answered without reading the passage? (Studio dfa11ff, December 24); prompt S-414
+
+Yes, most of them. Claude checked all 40 tap path questions (four Seals, three lengths each). Blind AI readers saw first only the words next to each blank, as in Test 183, then the whole sentence with its three choices. They never saw the passage or its title.
+
+**Problems found, ranked**
+
+1. **(Rank 2, sure of the count; one reader) Common sense is enough.** The blind reader guessed 33 of 40 right. That earns the full read pay on 11 of the 12 sets with no reading. Pure luck gives about 13 of 40. Example: "The ash fell like ____" with snow, rain, dawn.
+2. **(Rank 2, sure) The title gives the answer on 7 of 40.** It stays at the top of the screen during the questions: "The Rift Froze" sits above "The rift ____, then broke like thin ice."
+3. **(Rank 3, sure) Only one choice fits the words next to the blank on 4 of 40.** Example: "we kept the silo ____ back" with far, close, high.
+4. **(Rank 3, sure) One answer shows twice** ("The sky beam hit the ____, and the shell broke"), **and one "An" rules out a choice** ("An ____ flew next to it" with hornet).
+
+**The fix: prompt [S-414](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), prewritten ([studio-code/S-414](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-414)).** All 40 questions get new choices; in 27 of them a different word is hidden. The passages and the pay stay the same, and no clip is recorded.
+
+| Blind test, whole sentence | Right of 40 | Sets of 12 that would earn the full pay |
+|---|---|---|
+| Today (one reader) | 33 | 11 |
+| S-414 (two readers) | 10 and 14 | 0 and 2 |
+
+- In the new set, two or more choices fit the words next to every blank. One small swap came after the last run (stone for shell in "broke like thin ice"); that set of choices was in the run before it, and both readers guessed wrong there.
+- **Tests on a scratch copy:** lint and build pass; `s414.test.mts` 7 of 7 (today's Studio fails three of its checks, as it should); `s414_play.py` 168 of 168 at 1366 x 768 and at 1093 x 614, every question of every Seal at every length. Every choice decodes at its level, is classroom-safe and has a clip.
+- **Trade-off:** the questions now lean on remembering the passage, so they are harder for a student who read it but forgets details. A full read still needs only 2 of 3 (3 of 4 on long), and Back lets a student reread before finishing. Watch this with real students.
+- Not tested: audio by ear, a Chromebook, students. The blind readers were AI, and the choices were tuned with readers of the same kind, so the counts are a guide.
+
+---
+
 ## Test 183: can a battle order be answered without reading it all? (Studio dfa11ff, December 24); prompt S-413
 
 Yes, some can. Claude read all 902 battle orders in the game, plus the 48 written for Shifting Sands. Blind AI readers then saw only the one or two words on each side of the blank and the three choices, with no answers.

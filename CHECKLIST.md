@@ -670,7 +670,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] (Wait list) Mr. Scott runs S-412 (wording, World 6 question order) and syncs; Claude tests it (Sonnet): `tools/studio-tests/s412/`
 - [x] Battle orders: can any be answered without reading the whole sentence? (Claude, Dec 24, Test 183) Yes; fixes written as S-413
   - [ ] (Wait list) Mr. Scott runs S-413 and syncs; Claude tests it (Sonnet): `tools/studio-tests/s413/`
-  - [ ] Claude (Opus): check the Rift Seal questions the same way
+  - [x] Claude (Opus): check the Rift Seal questions the same way (Dec 24, Test 184); fixes written as S-414
+  - [ ] (Wait list) Mr. Scott runs S-414 and syncs; Claude tests it (Sonnet): `tools/studio-tests/s414/`
   - [x] (World 6 kinds, Dec 18: last, what follows X, what X follows, not in this wave; DESIGN.md section 27) Write a bank of question types that each need the whole report: what comes last, what comes after the X, what comes before the X, which one is new, which one is not in this wave, how many kinds
   - [x] Rewrite the report text so the answer is never next to a cue word ("First up is", "first", "last"), and vary where the answer sits in the sentence (W6-L1 in S-292; World 5 in S-297, Dec 19)
   - [x] Each report carries its own question and answer; a level never asks the same type twice in a row (code in S-292, Dec 18; W6-L1 done, DESIGN.md section 27)

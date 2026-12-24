@@ -140,17 +140,17 @@ The rift shook, then shut with a crack.
 The fortress went dark, and the sky was quiet at last.
 <!-- end check -->
 
-Tap checks (one is picked at random; sentence numbers count from 1):
+Tap checks (S-414, Dec 24: all three choices fit the whole sentence, and every question of a length is asked; sentence numbers count from 1):
 
 | Length | Sentence | Key | Wrong choices |
 |---|---|---|---|
-| Short | 2 | escort | hornet, airship |
-| Short | 3 | shell | gate, road |
-| Short | 5 | dark | still, quiet |
-| Normal | 2 | gate | road, foot |
-| Normal | 3 | beam | silo, hornet |
-| Normal | 5 | beacon | gate, silo |
-| Long | 2 | metal | steel, stone |
-| Long | 6 | far | close, high |
-| Long | 7 | foot | top, gate |
-| Long | 10 | quiet | cold, clear |
+| Short | 2 | swarm | tank, hornet |
+| Short | 3 | sky | sun, light |
+| Short | 4 | fell | fled, hid |
+| Normal | 2 | gate | rift, sky |
+| Normal | 4 | escort | airship, insect |
+| Normal | 7 | crack | boom, hiss |
+| Long | 2 | gate | rift, sky |
+| Long | 6 | cannon | radar, robot |
+| Long | 7 | foot | top, back |
+| Long | 10 | quiet | clear, bright |

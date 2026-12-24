@@ -239,6 +239,23 @@ Result, Dec 6: **150 distinct words; 0 flags.** Every order is 3 to 8 words.
 
 Heart words used anywhere: the, a, is, of, was (World 1); to, one, two, for, we, where, by, go, so, be (World 3). by, go, so and be appear only in candidates A and C. Most heart word hits are "the".
 
+### Stormspire Keep Seal, tap checks as built
+
+Tap checks (S-414, Dec 24: all three choices fit the whole sentence, and every question of a length is asked; sentence numbers count from 1):
+
+| Length | Sentence | Key | Wrong choices |
+|---|---|---|---|
+| Short | 1 | white | red, big |
+| Short | 2 | ice | glass, stone |
+| Short | 3 | pass | gate, bridge |
+| Normal | 1 | gate | bridge, cliff |
+| Normal | 2 | white | red, big |
+| Normal | 5 | pass | bridge, camp |
+| Long | 1 | gate | bridge, cliff |
+| Long | 3 | stone | lake, ridge |
+| Long | 5 | ice | glass, stone |
+| Long | 6 | pass | bridge, camp |
+
 ## 5. Tap-to-hear: new clips
 
 Every word a student reads must play when tapped. Most words already have a clip in the Studio word sprite (`public/assets/audio/words/manifest.json`).

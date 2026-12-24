@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (thirteenth part, Opus): Rift Seal questions and reading the passage
+
+Mr. Scott asked for the Rift Seal questions to be checked the way the battle orders were, with the fixes as a prompt. Studio dfa11ff, read only. [Test 184](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Found:** a blind reader guessed 33 of 40 with no passage, and the title on screen gives 7 answers.
+- **Claude's calls (reading instruction):** the Seal gets a stricter rule than battle orders. All three choices fit the whole sentence, and the answer is never in the title or an earlier question. Recorded in [DESIGN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md).
+- **Prompt [S-414](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)** is ready, prewritten, no new clips. The tap check tables in the four ORDERS-AND-SEAL docs hold the new questions.
+- **Left open:** the World 7 and 8 Seals are not written yet; use the same rule and the same blind test.
+- Not tested: audio by ear, a Chromebook, students.
+
+---
+
 ## Dec 24, 2026 (twelfth part, Opus): battle orders and reading the whole sentence
 
 Mr. Scott asked whether any battle order can be answered without reading the whole sentence, with the fixes as a prompt. Studio dfa11ff, read only. [Test 183](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

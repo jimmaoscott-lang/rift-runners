@@ -4,6 +4,40 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-414: Rift Seal questions that need the passage (Dec 24, Test 184)
+
+Status: **ready, on the wait list. It can run at any time, before or after the others**
+Prewritten code: yes, [studio-code/S-414](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-414)
+Goes with: nothing. It can share a sync with any other prompt.
+
+Why: a student who taps Done without reading the Rift Seal can often pick the right words by common sense, or read the answer in the title at the top of the screen ("The Rift Froze"). The new choices all make sense, so the student has to have read the passage.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-414: Rift Seal questions. Do only this task.
+
+This is prewritten code: copy studio-code/S-414 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/riftSeal.ts: use riftSeal.ts.edits.txt (5 edits, in order; each FIND appears once).
+Leave alone: every other file. Do not change any passage or title, the Rift Seal screen, its pay, how many right answers it needs, battle orders or any sound clip.
+
+Must keep working: reading the Seal aloud, Show my score, Read it again, the tap path at every Seal length, tapping any word or choice to hear it, the Final Wave after the Seal, save data.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Rift Seal questions (Claude, Dec 24, S-414): all three choices fit the whole sentence, so a student has to read the passage. The answer is never in the title or in an earlier question, and "a" or "an" never gives it away. The questions are in src/data/riftSeal.ts. Do not change them without Claude.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-414: Rift Seal questions (studio-code/S-414)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and AI Studio reports that all 5 edits were found.
+2. If you play a boss level (World 3 Level 6 is the shortest passage), read the Seal and tap "Read it, then tap Done". The first question at normal length is "The last troll fell at the ____." with gate, bridge and cliff.
+3. Sync with your next batch, or now if this is the only prompt.
+
+Claude tests after: `tools/studio-tests/s414/s414.test.mts` 7 of 7 and `s414_play.py` 168 of 168 at both sizes on the synced code.
+
+---
+
 ## S-413: battle orders that need the whole sentence (Dec 24, Test 183)
 
 Status: **ready, on the wait list. It can run at any time, before or after the others**
