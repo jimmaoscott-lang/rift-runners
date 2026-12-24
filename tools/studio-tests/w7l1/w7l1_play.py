@@ -93,7 +93,7 @@ async def part_b(b):
     ck("Reduced Motion draws a plain ring with no error", not errs_of(pg), errs_of(pg)[:4]); await pg.context.close()
 
 async def part_c(b):
-    for wave, start, q, right in [(1, 'The storm brute pack', 'Why can the swarm pass the giants? The swarm is ...', 'fast'), (5, 'Rays will drift in', 'What will a ray do when no light shines on it?', 'hide')]:
+    for wave, start, q, right in [(1, 'The storm brute pack', 'Why can the swarm pass the giants? The swarm is ...', 'fast'), (5, 'Rays will drift in', 'What will the clock do to the swarm?', 'slow')]:
       pg = await W.open_level(b, Wd, Ht, world=7, level=1, diff='Normal'); await pg.wait_for_timeout(600)
       await pg.evaluate("(w) => { const e = window.__eng; e.defenders = []; e.creatures = []; e.spawnQueue = []; e.wave = w; e.phase = 'between'; }", wave); await pg.wait_for_timeout(900)
       card = pg.locator('[data-testid="scout-report-card"]'); t = await txt(pg.locator('[data-testid="scout-report-text"]'))

@@ -126,8 +126,8 @@ async def part_c(b):
     if await card.count():
       await pg.click('[data-testid="scout-report-ready"]'); await pg.wait_for_timeout(300)
       await pg.click('[data-testid="scout-report-hide"]'); await pg.wait_for_timeout(300)
-      q = await txt(pg.locator('[data-testid="scout-report-question"]')); ck("it asks 'What will the escort follow?'", q.strip() == 'What will the escort follow?', q)
-      await pg.click('[data-testid="scout-report-choice-tank"]'); await pg.wait_for_timeout(4800)
+      q = await txt(pg.locator('[data-testid="scout-report-question"]')); ck("it asks 'What will come last?'", q.strip() == 'What will come last?', q)
+      await pg.click('[data-testid="scout-report-choice-ray"]'); await pg.wait_for_timeout(4800)
       gi = pg.locator('[data-testid="scout-report-got-it"]')
       if await gi.count(): await gi.first.click(); await pg.wait_for_timeout(500)
       ck("the card closes after the right answer", await card.count() == 0)

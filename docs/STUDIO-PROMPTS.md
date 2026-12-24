@@ -4,6 +4,41 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-412: scout report wording, and World 6 questions in a new order (Dec 24, Test 182)
+
+Status: **ready, on the wait list. It can run at any time, before or after the others**
+Prewritten code: yes, [studio-code/S-412](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-412)
+Goes with: nothing. It can share a sync with any other prompt.
+
+Why: thirteen reports say "close it out", but the recorded word is the "near" close. One Vault Gate report is false on Easy. Four World 6 levels in a row ask the same three kinds of question in the same order, so a student can guess what is coming.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-412: scout report wording. Do only this task.
+
+This is prewritten code: copy studio-code/S-412 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. scoutReports.ts.edits.txt lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/scoutReports.ts: use scoutReports.ts.edits.txt (9 blocks).
+Do not copy S-412.patch.
+Leave alone: every other file. Do not change the scout report card, its pay, its schedule, any wave or any sound clip.
+
+Must keep working: every scout report, Hide the report and Look back, tapping any word to hear it, the Spanish line under the question, battle orders, save data.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Scout report wording (Claude, Dec 24, S-412): no report says "close it out", because the recorded word is the "near" close. Each World 6 level asks its kinds of question in its own order.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-412: scout report wording and World 6 question order (studio-code/S-412)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and AI Studio reports that all 9 blocks were found.
+2. Play Cloud Deck to Wave 2: the scout report asks "What will not come in this wave?". The right answer is wing.
+3. Sync with your next batch, or now if this is the only prompt.
+
+Claude tests after: `tools/studio-tests/s412/s412.test.mts` 7 of 7 and `s412_play.py` 76 of 76 at both sizes on the synced code.
+
+---
+
 ## S-411: Worlds 1 to 5 mic rule, a doubtful vowel opens the Sound check (Dec 24, Test 181)
 
 Status: **ready, on the wait list. Run it after S-406, never before**

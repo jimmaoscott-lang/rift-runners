@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (eleventh part, Opus): scout report questions and wording
+
+Mr. Scott asked for the scout report questions to stop all asking "What will come first?", and for the older wording to be fixed. Studio dfa11ff, read only. [Test 182](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Found:** the "What will come first?" fix was already in the game (S-292, S-297). Left over: four World 6 levels with the same three questions in the same order, "close it out" in 13 reports, and a Vault Gate report that is false on Easy.
+- **Claude's calls (reading instruction):** each World 6 level now has its own order of question kinds; Vault Gate Wave 6 asks what the clock does to the swarm. Recorded in [DESIGN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md) sections 27 and 32.
+- **Prompt [S-412](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)** is ready, prewritten ([studio-code/S-412](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-412)). It can run before or after the others. The word sources in docs/ already hold the new text.
+- **Left open:** check the battle orders the same way (can one be answered from a word's place without reading?).
+- Not tested: audio by ear, a real mic, a Chromebook.
+
+---
+
 ## Dec 24, 2026 (tenth part, Opus): the mic rule for Worlds 1 to 5
 
 Mr. Scott asked what could move with no AI Studio time, then said to fix the open mic rules. Studio dfa11ff, read only. [Test 181](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

@@ -222,6 +222,7 @@ Settled. Do not change them unless Mr. Scott says so.
 - S-405 is skipped (Mr. Scott, Dec 24): the Gamma Ray and Crystal Spider looks stay as S-403 made them. Do not run it.
 - Shifting Sands (W7-L4) answers (Mr. Scott, Dec 24): yes to all four. The map has one door and one shared road that splits in two round a sand pit and stays split. Only light hurts a Sand Wraith (Laser Turret, Prism Tower, Orbital Laser, Ion Beam), and an Ion Beam hit makes it solid for 3 seconds. The new tower is named the Ion Beam. The wraith is a tall hooded shape of blowing sand with two purple eyes, no face, no skull; the Shadow Twin is two dark figures joined like a runner and its shadow.
 - White hit blink (Mr. Scott, Dec 24): the short white blink when a tower hits a creature stays, for every tower, the Gamma Ray too.
+- Scout report wording (Claude, Dec 24, S-412): no report says "close it out", because the recorded word is the "near" close. Each World 6 level asks its kinds of question in its own order.
 - S-404 (the mic rule for prefixes) waits until its Status line says "ready". Do not run it before that.
 - S-406 is on the wait list (Mr. Scott, Dec 24). Run it only when he says "Run S-406".
 - S-411 (the mic rule for Worlds 1 to 5) is on the wait list too. Run it only when he says "Run S-411", and only after S-406 is built.

@@ -63,26 +63,26 @@ World 6 rules (DESIGN.md section 27): each report asks its own question; kinds a
 
 <!-- check: w6-l4 -->
 > Wave 2. The jet will zoom out to start this wave, and the hornet will buzz in next. Then the storm brute will march in. A new airship will float in at the end.
-> Wave 3. The tank will stomp in at the back of this wave. The airship will lead it. The hornet will buzz in next, and then the ray will drift in.
-> Wave 4. The hornet will buzz out to start this wave. The storm brute will follow it, and the airship will float in next. Then the bot will hum in to close it out.
+> Wave 3. The airship will lead this wave. The hornet will buzz in next, and then the ray will drift in. The tank will stomp in at the back.
+> Wave 4. The hornet will buzz out to start this wave. The storm brute will follow it, and the airship will float in next. Then the bot will hum in at the end.
 > Wave 5. The hornet will be at the end of this wave. The tank will lead, and the airship will float in next. Then the ray will drift in.
 > Wave 6. The storm brute will march out to start this wave. The airship will float in next. Then the hornet will buzz in, and the jet will follow it. The tank will stomp in at the end.
-> Wave 7. The airship will lead this wave, and the hornet will buzz in next. Then come the ray, the storm brute and the bot. The tank will close it out.
-> What will the storm brute follow?
-> What will not come in this wave?
+> Wave 7. The airship will lead this wave, and the hornet will buzz in next. Then come the ray, the storm brute and the bot. The tank will stomp in at the back.
+> What will follow the hornet?
 > What will come last?
+> What will not come in this wave?
 > What will follow the airship?
-> What will the bot follow?
+> What will the hornet follow?
 <!-- end check -->
 
 | Before wave | Kind | Question | Right | Wrong choices |
 |---|---|---|---|---|
-| 2 | what X follows | What will the storm brute follow? | hornet | jet, airship |
-| 3 | not in the wave | What will not come in this wave? | jet | ray, tank |
-| 4 | last | What will come last? | bot | airship, brute |
+| 2 | what follows X | What will follow the hornet? | brute | jet, airship |
+| 3 | last | What will come last? | tank | ray, hornet |
+| 4 | not in the wave | What will not come in this wave? | jet | bot, airship |
 | 5 | what follows X | What will follow the airship? | ray | hornet, tank |
-| 6 | not in the wave | What will not come in this wave? | ray | jet, tank |
-| 7 | what X follows | What will the bot follow? | brute | ray, hornet |
+| 6 | what X follows | What will the hornet follow? | airship | brute, jet |
+| 7 | last | What will come last? | tank | bot, hornet |
 
 Answer words on the buttons: jet, bot, tank, ray, brute, airship, hornet.
 

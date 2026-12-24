@@ -64,24 +64,24 @@ World 6 rules (DESIGN.md sections 27 and 28): each report asks its own question;
 <!-- check: w6-boss -->
 > Wave 2. The jet will zoom out to start this wave. The tank will stomp in next, and then the escort will fly in. A ray will drift in at the end.
 > Wave 3. The bot will hum in at the end of this wave. The storm brute will lead it. Then the hornet will buzz in, and the escort will follow it.
-> Wave 4. The ray will drift out to start this wave. Then a big airship will float in. The tank will stomp in next, and the jet will zoom in to close it out.
+> Wave 4. The ray will drift out to start this wave. Then a big airship will float in. The tank will stomp in next, and the jet will zoom in at the end.
 > Wave 5. The escort will fly out to start this wave. The storm brute will march in next. Then the hornet will buzz in, and the wing will glide in at the end.
 > Wave 6. The airship will lead this wave, and the ray will drift in next. The tank and the hornet will follow. The bot will hum in at the end.
 > Wave 7. The escort will fly out to start this wave, and the storm brute will march in next. Then come the airship and the hornet. The overlord will rise up, and the jet will zoom in right behind it.
 > Wave 7. The escort will fly out to start this wave, and the storm brute will march in next. Then come the airship and the hornet. The jet will zoom in at the end.
-> What will the escort follow?
-> What will not come in this wave?
 > What will come last?
-> What will follow the storm brute?
+> What will not come in this wave?
+> What will follow the airship?
+> What will the hornet follow?
 > What will the airship follow?
 <!-- end check -->
 
 | Before wave | Kind | Question | Right | Wrong choices |
 |---|---|---|---|---|
-| 2 | what X follows | What will the escort follow? | tank | jet, ray |
+| 2 | last | What will come last? | ray | escort, tank |
 | 3 | not in the wave | What will not come in this wave? | tank | bot, hornet |
-| 4 | last | What will come last? | jet | airship, tank |
-| 5 | what follows X | What will follow the storm brute? | hornet | escort, wing |
+| 4 | what follows X | What will follow the airship? | tank | ray, jet |
+| 5 | what X follows | What will the hornet follow? | brute | escort, wing |
 | 6 | not in the wave | What will not come in this wave? | jet | tank, bot |
 | 7 (both texts) | what X follows | What will the airship follow? | brute | escort, hornet |
 

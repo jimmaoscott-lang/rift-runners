@@ -63,16 +63,16 @@ World 7 rule (DESIGN.md section 32): each report gives a reason for something ("
 
 <!-- check: w7-l1 -->
 > Wave 2. The storm brute pack will march out to start this wave, and hornets will buzz in next. A stone giant or two will come after them. A little swarm will rush down the east road at the end. The swarm is fast, so it can pass the giants.
-> Wave 3. A big swarm will lead this wave. The road splits at the fork, so the swarm will split in two and take each road. A stone giant or two will march in next. Rays will drift in, and a tank or two will close it out.
+> Wave 3. A big swarm will lead this wave. The road splits at the fork, so the swarm will split in two and take each road. A stone giant or two will march in next. Rays will drift in, and a tank or two will be at the back.
 > Wave 4. Stone giants will lead, so this wave starts slow. Jets will zoom over them. Then a swarm will rush in, and the storm brute pack will be at the back. A bow can not hurt stone, so use light on the giants.
 > Wave 5. Hornets will buzz in to start this wave. A hornet can jam a cannon, so keep the clock back from the road. A big swarm will rush in next, and more stone giants will march in after it. Tanks will be at the end.
-> Wave 6. Rays will drift in to start this wave. A ray hides until light shines on it, so keep a ring of light on the road. Stone giants, a swarm and the storm brute pack will come next. Jets will close it out.
+> Wave 6. Rays will drift in to start this wave. Stone giants and a swarm will come next, with the storm brute pack behind them. The clock slows each beast in its ring, so the swarm will not rush past it. Jets will zoom in at the end.
 > Wave 7. A huge swarm will lead this wave. A line of stone giants will march behind it. Hornets, tanks and rays will come next. Jets will come at the end, but the giants are slow, so the jets will pass them.
 > Why can the swarm pass the giants? The swarm is
 > What will the swarm do at the fork?
 > What will hurt a stone giant?
 > What can jam the clock?
-> What will a ray do when no light shines on it?
+> What will the clock do to the swarm?
 > Why will the jets pass the giants? The giants are
 <!-- end check -->
 
@@ -82,7 +82,7 @@ World 7 rule (DESIGN.md section 32): each report gives a reason for something ("
 | 3 | what will happen | What will the swarm do at the fork? | split | stop, jam |
 | 4 | so what | What will hurt a stone giant? | light | bows, jets |
 | 5 | which one | What can jam the clock? | hornets | tanks, giants |
-| 6 | what will happen | What will a ray do when no light shines on it? | hide | jam, split |
+| 6 | what will happen | What will the clock do to the swarm? | slow | split, jam |
 | 7 | why | Why will the jets pass the giants? The giants are ... | slow | fast, weak |
 
 Answer words on the buttons: fast, slow, strong, weak, split, stop, jam, hide, light, bows, jets, hornets, tanks, giants.

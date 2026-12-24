@@ -64,10 +64,10 @@ World 6 rules (DESIGN.md section 27): each report asks its own question; kinds a
 <!-- check: w6-l2 -->
 > Wave 2. The wing will glide in to start this wave, and the bot will hum in next. Then a jet will zoom in. A new tank will stomp in at the end.
 > Wave 3. The blaze beast will be at the back of this wave. The tank will lead it. The jet will zoom in next, and then the hound pack will run in.
-> Wave 4. The jet will zoom out to start this wave. The bot will follow it, and the tank will stomp in next. Then the wing will glide in to close it out.
+> Wave 4. The jet will zoom out to start this wave. The bot will follow it, and the tank will stomp in next. Then the wing will glide in at the back.
 > Wave 5. The hound pack will be at the end of this wave. The blaze beast will lead, and the tank will stomp in next. Then the jet will zoom in.
 > Wave 6. The bot will hum in to start this wave. The jet will zoom in next. Then the tank will stomp in, and the wing will follow it. The hound pack will run in at the end.
-> Wave 7. The tank will lead this wave, and the wing will glide in next. Then come the blaze beast, the jet and the bot. The hound pack will close it out.
+> Wave 7. The tank will lead this wave, and the wing will glide in next. Then come the blaze beast, the jet and the bot. The hound pack will run in at the end.
 > What will the jet follow?
 > What will not come in this wave?
 > What will come last?

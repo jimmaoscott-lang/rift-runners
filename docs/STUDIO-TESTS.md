@@ -4,6 +4,34 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 182: scout reports, every question and line checked (Studio dfa11ff, December 24); prompt S-412
+
+Mr. Scott asked for scout report questions that do not all ask "What will come first?", and for the older wording to be fixed. All 74 reports were read and checked against their waves on all four difficulties.
+
+**Already in the game:** the "What will come first?" fix (S-292 and S-297, Dec 18 and 19). That question is left on 5 of 25 World 5 reports and on none in Worlds 6 and 7.
+
+**Problems found, ranked**
+
+1. **(Rank 3, sure) Sameness was left in World 6.** Hangar Nine, Cloud Deck, Storm Gantry and Overlord Spire all asked the same three kinds in the same order before Waves 2, 4 and 6: what it follows, what comes last, what will not come.
+2. **(Rank 3, sure) Vault Gate Wave 6 is false on Easy.** It says a ray hides until light shines on it. On Easy a ray is plainly visible.
+3. **(Rank 3, from the clip notes; not heard) "close it out" in 13 reports.** The recorded clip for close is the "near" word, so a tapped word sounds wrong.
+
+**The fix: prompt [S-412](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), prewritten ([studio-code/S-412](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-412)).** It changes 22 reports and needs no new clip.
+
+| World 6 level | Before Wave 2 | Before Wave 4 | Before Wave 6 |
+|---|---|---|---|
+| Skyport Docks (no change) | last | not in the wave | what X follows |
+| Hangar Nine (no change) | what X follows | last | not in the wave |
+| Cloud Deck | not in the wave | what follows X | last |
+| Storm Gantry | what follows X | not in the wave | what X follows |
+| Overlord Spire | last | what follows X | not in the wave |
+
+- **Tests on a scratch copy:** lint and build pass; the edit file gives exactly the tested file; `s412.test.mts` 7 of 7 (every list follows its wave on every difficulty, one right answer each in World 6, every word has a clip); `s412_play.py` 76 of 76 at 1366 x 768 and 1093 x 614 (the 11 changed cards a student sees). World 6 and Vault Gate play checks updated for the new questions and passing at 1366 x 768. Word check 0 flags.
+- One line of the older Cloud Deck unit test (`s316_318.test.mts`, Anchor badge) fails on the untouched Studio too, so S-412 did not cause it. Likely the test is out of date since S-393 moved the badge; not looked into.
+- Not tested: audio by ear, a real mic, a Chromebook.
+
+---
+
 ## Test 181: the mic rule for Worlds 1 and 5, a new robot voice run (Studio dfa11ff, December 24); prompt S-411
 
 Mr. Scott asked for the open mic rules to be fixed: World 5 r vowels, sh for ch, and World 1 short vowels after j. New clips: 3,870 (236 words that the Dec 23 run did not use, each read right and wrong by 5 robot voices; 74.5 minutes of Azure audio, about $1.25; 0 failed answers). Files and saved answers: [tools/robot-voice-test/2026-12-24-w1-w5](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-24-w1-w5). Half of the words were held back and used once, as the fair check. Not tested: a real student voice, a Chromebook, audio by ear. Robot voices show "accepts wrong words" well and "refuses right words" only roughly.

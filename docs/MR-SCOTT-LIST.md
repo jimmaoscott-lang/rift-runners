@@ -20,6 +20,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] M4. In AI Studio say "Run S-407" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It records the blend sounds and the short o again, plus glad, crab, snap and twin. Sync to GitHub.
 - [ ] M5. Tell Claude it is synced. Claude rebuilds the learning card page, then you listen to the three cards again.
 - [ ] M6. In AI Studio say "Run S-404" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It helps the mic with prefix words (unlock, restart). In Gilded Crypt, say "lock" for unlock: a Sound check should open. Sync and tell Claude.
+- [ ] M7. In AI Studio say "Run S-412" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It fixes older scout report wording and mixes up the World 6 questions. It can run at any time and share a sync with the others. Tell Claude (Sonnet).
 
 ## Settings screen
 
@@ -51,6 +52,6 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 ## Claude's jobs (nothing for you to do)
 
 - Mic rules: World 6 second pass written (S-406); Worlds 1 to 5 vowels written (S-411, Test 181). Still open, mic only: sh for ch and v for b in World 5. Azure's answer does not show them, so tap mode is the firm check.
-- Small wording fixes in older scout reports, and one Vault Gate report that is wrong on Easy.
+- Check the battle orders: can any be answered without reading the whole sentence?
 
 Everything else on the long [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) is Claude's record, on hold, or for later.

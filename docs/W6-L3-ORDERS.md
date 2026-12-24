@@ -64,24 +64,24 @@ World 6 rules (DESIGN.md section 27): each report asks its own question; kinds a
 <!-- check: w6-l3 -->
 > Wave 2. The jet will zoom out to start this wave, and the bot will hum in next. Then the ray will drift in. A new storm brute will march in at the end.
 > Wave 3. The tank will stomp in at the back of this wave. The storm brute will lead it. The ray will drift in next, and then the wing will glide in.
-> Wave 4. The ray will slip out to start this wave. The jet will follow it, and the storm brute will march in next. Then the bot will hum in to close it out.
+> Wave 4. The ray will slip out to start this wave. The jet will follow it, and the storm brute will march in next. Then the bot will hum in at the end.
 > Wave 5. The wing will be at the end of this wave. The tank will lead, and the storm brute will march in next. Then the ray will drift in.
 > Wave 6. The bot will hum in to start this wave. The ray will drift in next. Then the storm brute will march in, and the jet will follow it. The tank will stomp in at the end.
-> Wave 7. The storm brute will lead this wave, and the wing will glide in next. Then come the ray, the tank and the jet. The bot will close it out.
-> What will the ray follow?
+> Wave 7. The storm brute will lead this wave, and the wing will glide in next. Then come the ray, the tank and the jet. The bot will hum in at the back.
 > What will not come in this wave?
+> What will the wing follow?
+> What will follow the jet?
 > What will come last?
-> What will follow the storm brute?
 > What will the tank follow?
 <!-- end check -->
 
 | Before wave | Kind | Question | Right | Wrong choices |
 |---|---|---|---|---|
-| 2 | what X follows | What will the ray follow? | bot | jet, brute |
-| 3 | not in the wave | What will not come in this wave? | jet | wing, ray |
-| 4 | last | What will come last? | bot | brute, jet |
-| 5 | what follows X | What will follow the storm brute? | ray | wing, tank |
-| 6 | not in the wave | What will not come in this wave? | wing | jet, tank |
+| 2 | not in the wave | What will not come in this wave? | wing | jet, bot |
+| 3 | what X follows | What will the wing follow? | ray | brute, tank |
+| 4 | what follows X | What will follow the jet? | brute | ray, bot |
+| 5 | not in the wave | What will not come in this wave? | bot | ray, tank |
+| 6 | last | What will come last? | tank | jet, brute |
 | 7 | what X follows | What will the tank follow? | ray | wing, jet |
 
 Answer words on the buttons: wing, bot, jet, tank, ray, brute.
