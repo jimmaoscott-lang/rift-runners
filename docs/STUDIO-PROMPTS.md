@@ -4,6 +4,53 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-430: a mic miss before the ending points at the missed tile (Dec 24, Test 187)
+
+Status: ready
+Prewritten code: yes, [studio-code/S-430](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-430)
+Goes with: Shifting Sands. Runs alone, any time after S-423. It does not wait for the stage 6 test. Sync after it.
+
+Why: Mr. Scott read "espansion" for expansion. The mic was right to refuse it, but the Forge opened the -tion and -sion card, and he had read that ending correctly. The mic already knows the ending was heard. Now the Forge says so and lights the tile that was missed.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-430: a mic miss before the ending points at the missed tile. Do only this task. S-415 to S-423 must already be built: if src/lib/speech.ts has no function named scorePartWord, stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-430 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/partWords.ts (1 block), src/lib/speech.ts (6 blocks), src/components/RuneForgePanel.tsx (8 blocks): use the .edits.txt file with the same name.
+Do not copy S-430.patch or s430.test.mts.
+
+What a student sees after this, in Shifting Sands only, on the first spoken miss of a real word:
+- The ending was heard and the slip is in an earlier tile ("espansion" for expansion): the rule card stays closed. The line under the Forge button reads exactly: You got the ending. Check this part, then read the word again. The missed tile (ex) lights up in amber and plays its sound once.
+- The ending was heard and the mic is not sure which tile: the line reads exactly: You got the ending. Check the first part, then read the word again. No tile lights.
+- A root word with the slip before the root ("esport" for export): the line reads exactly: You got the root. Check this part, then read the word again.
+- Everything else is as before: a wrong ending or an ending left off, the Sound check, a tap miss, the second miss, made-up words.
+
+The look of the lit tile is yours. The edits give it the amber colours the Forge already uses plus a soft glow. You may adjust the look, but keep the data-check-tile mark on the tile button, keep the text Lexend, large and high contrast, and add no flashing.
+
+Leave alone: every other file. Pass and miss must not change for any word. Speech checking, voice fits, the Spanish supports, tap mode, the rule cards of every level and save data must work as before. Add no clips.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- In Shifting Sands, when the mic hears the ending and the slip is in an earlier tile (espansion for expansion), the ending's rule card stays closed. The Forge says "You got the ending. Check this part, then read the word again." and lights the missed tile, which plays its sound. With no sure tile it says "Check the first part" and lights nothing. A root word says "You got the root." (Mr. Scott and Claude, Dec 24, S-430)
+- The mic names a tile only when every missed sound sits in that one tile. Pass and miss never depend on it. (Claude, Dec 24, S-430)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-430: a mic miss before the ending points at the missed tile (studio-code/S-430)."
+```
+
+Done when (Mr. Scott checks, with a headset):
+1. Lint and build pass, and AI Studio reports all 15 edits found.
+2. In Shifting Sands, on a word such as expansion, extension or explosion, say it with the x as an s ("espansion"). No card opens. The line reads "You got the ending. Check this part, then read the word again." The ex tile is lit and you hear "ex".
+3. Miss the same word a second time: the word is shown and read to you, as before.
+4. On a word such as protection, say "protector". The -tion and -sion card opens, as before.
+5. Read any word right: it forges, as before.
+6. In Gilded Crypt, miss one word on the mic: its card opens, as before.
+7. Sync now. Then tell Claude.
+
+Claude tests after: Studio equals studio-code/S-430; `s430.test.mts` 7 of 7; `s430_e2e.py` 84 of 84; `mic_same.mts` 0 different on older words.
+
+---
+
 ## W7-L4 Shifting Sands: the Words batch and the World batch (stage 2, Dec 24)
 
 All eight prompts are in the Studio (45606ff). The Words batch, S-415 to S-418, is tested ([Test 186](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) and moved to the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The World batch, S-420 to S-423, waits for Claude's stage 6 test. Do not run any of them again.

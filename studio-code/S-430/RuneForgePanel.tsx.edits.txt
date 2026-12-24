@@ -1,0 +1,130 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (8 edits)
+Written and tested by Claude on Studio commit 45606ff. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 8 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 8 =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { isPartPattern, rootCardOf } from '../data/partWords'; // S-415
+----- REPLACE it with this exact text -----
+import { isPartPattern, partOf, rootCardOf } from '../data/partWords'; // S-415, S-430
+----- END EDIT -----
+
+===== EDIT 2 of 8 =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+function shuffle<T>(arr: T[]): T[] {
+----- REPLACE it with this exact text -----
+
+// S-430: a Shifting Sands mic miss that sits before a heard ending or root. The card stays closed; this line shows.
+export function firstPartLine(word: string, tileKnown: boolean): string {
+  const got = partOf(word)?.end ? 'ending' : 'root';
+  return `You got the ${got}. Check ${tileKnown ? 'this part' : 'the first part'}, then read the word again.`;
+}
+
+function shuffle<T>(arr: T[]): T[] {
+----- END EDIT -----
+
+===== EDIT 3 of 8 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const [blendTileIdx, setBlendTileIdx] = useState<number | null>(null);
+
+----- REPLACE it with this exact text -----
+  const [blendTileIdx, setBlendTileIdx] = useState<number | null>(null);
+  const [checkTileIdx, setCheckTileIdx] = useState<number | null>(null); // S-430: the tile the mic missed
+
+----- END EDIT -----
+
+===== EDIT 4 of 8 =====
+----- FIND this exact text (it appears once; keep every space) -----
+    setShowMeaning(false);
+    setBlendTileIdx(null);
+    shownAtRef.current = performance.now();
+----- REPLACE it with this exact text -----
+    setShowMeaning(false);
+    setBlendTileIdx(null);
+    setCheckTileIdx(null); // S-430
+    shownAtRef.current = performance.now();
+----- END EDIT -----
+
+===== EDIT 5 of 8 =====
+----- FIND this exact text (it appears once; keep every space) -----
+    if (nextTries === 1) {
+      setShowTiles(true);
+      setFeedback(`Let's check the ${hintSoundPhrase(cur, pat)}, then read it again.`);
+      openRuleForCurrent(false);
+    } else {
+      setRevealed(true);
+      setShowTiles(true);
+      const correctIdx = choices.indexOf(cur.w);
+      if (correctIdx >= 0) setSelectedIdx(correctIdx);
+      setFeedback(
+        tapOnlyMode ? 'Listen to the word, then tap Forge.' : 'Listen to the word, then say it or tap Forge.'
+      );
+----- REPLACE it with this exact text -----
+    // S-430: the ending (or the root) was heard and the miss sits before it. Its card would teach what the student just did
+    // right, so the card stays closed: the line says so, and the missed tile lights up and plays its sound.
+    const firstPart = isPartPattern(pat) && cur.kind !== 'rune' ? res.diagnostic?.firstPart : undefined;
+    if (nextTries === 1 && firstPart) {
+      const tileArr = cur.tiles || [];
+      const t = typeof firstPart.tile === 'number' && firstPart.tile >= 0 && firstPart.tile < tileArr.length ? firstPart.tile : null;
+      setShowTiles(true);
+      setCheckTileIdx(t);
+      setFeedback(firstPartLine(cur.w, t !== null));
+      if (t !== null) {
+        void sound.speakPhoneme(tileSoundKey(tileArr, t, { pattern: String(pat), vowelSound: cur.vowelSound, targetTileIdx: cur.targetTileIdx }));
+      }
+    } else if (nextTries === 1) {
+      setShowTiles(true);
+      setFeedback(`Let's check the ${hintSoundPhrase(cur, pat)}, then read it again.`);
+      openRuleForCurrent(false);
+    } else {
+      setCheckTileIdx(null); // S-430
+      setRevealed(true);
+      setShowTiles(true);
+      const correctIdx = choices.indexOf(cur.w);
+      if (correctIdx >= 0) setSelectedIdx(correctIdx);
+      setFeedback(
+        tapOnlyMode ? 'Listen to the word, then tap Forge.' : 'Listen to the word, then say it or tap Forge.'
+      );
+----- END EDIT -----
+
+===== EDIT 6 of 8 =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  const isBlendingNow = blendTileIdx === idx;
+
+----- REPLACE it with this exact text -----
+                  const isBlendingNow = blendTileIdx === idx;
+                  const isCheckTile = checkTileIdx === idx; // S-430: the tile the mic missed
+
+----- END EDIT -----
+
+===== EDIT 7 of 8 =====
+----- FIND this exact text (it appears once; keep every space) -----
+                    <button
+                      type="button"
+                      onClick={() =>
+                        sound.speakPhoneme(
+                          tileSoundKey(tileArr, idx, {
+----- REPLACE it with this exact text -----
+                    <button
+                      type="button"
+                      data-check-tile={isCheckTile ? 'true' : undefined}
+                      onClick={() =>
+                        sound.speakPhoneme(
+                          tileSoundKey(tileArr, idx, {
+----- END EDIT -----
+
+===== EDIT 8 of 8 =====
+----- FIND this exact text (it appears once; keep every space) -----
+                          : isSilentE
+                          ? 'border-dashed border-amber-400/75 bg-amber-500/10 text-amber-200/80'
+                          : isTarget
+----- REPLACE it with this exact text -----
+                          : isCheckTile
+                          ? 'border-amber-400 bg-amber-500/20 text-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.55)]'
+                          : isSilentE
+                          ? 'border-dashed border-amber-400/75 bg-amber-500/10 text-amber-200/80'
+                          : isTarget
+----- END EDIT -----

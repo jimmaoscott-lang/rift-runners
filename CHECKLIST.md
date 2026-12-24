@@ -137,6 +137,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L4 stage 1b and stage 2 (Claude, Opus, done Dec 24, [Test 185](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): map traced, health set, code prewritten
   - [ ] Mr. Scott: listen to the Shifting Sands clips (stage 4; the page is rebuilt)
   - [ ] Claude (Opus): W7-L4 stage 6 test. S-420 to S-423 are in (Studio 45606ff) and passed a first look ([Test 186](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
+  - [ ] Mr. Scott: run S-430 (a mic miss before the ending lights the missed tile, [Test 187](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)), sync; Claude (Sonnet) tests it
+  - [ ] Claude, Build C: a changed vowel before the ending often passes on robot voices (constriction, incrudible, expert for export; Test 187, rank 3)
+  - [ ] Claude, after Mr. Scott has played S-430: the same pointing for older levels (a consonant slip in a silent e word opens the silent e card)
   - [ ] Claude: Build C for W7-L4 holds the picked sounds (S-424) and the stage 6 fixes
   - [ ] Mr. Scott: pick the replacement for dr, tr, sl, sm, sn, sk/sc, fl, zhun, frac, ni and flimption on the [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html) (made Dec 24 from the game's own voice, `tools/blend-pick/`). thr and the short o stay: he marked their cards OK
   - [ ] Claude: package his picks as ready-made audio (S-424, same way as S-180) in Build C

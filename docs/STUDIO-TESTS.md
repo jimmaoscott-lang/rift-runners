@@ -4,6 +4,32 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 187: a miss before the ending, prompt S-430 (scratch copy of Studio 45606ff, December 24)
+
+Mr. Scott read "espansion" for expansion in Shifting Sands. The mic refused it, which is right, but the Forge opened the -tion and -sion card, and he had read that ending correctly. No new Studio build: everything ran on a scratch copy with the new code in. Files: [studio-code/S-430](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-430), [tools/robot-voice-test/w7l4-first-part](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/w7l4-first-part). Limits: robot voices only; no real mic, no student voice, no Chromebook, no audio by ear.
+
+**Cause.** The mic scores the ending apart from the rest of the word, so it knew the ending was heard. The Forge did not use that. Every first miss opened the level's card.
+
+**Fix (prompt [S-430](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), ready).** When the ending was heard and the slip sits before it, the card stays closed. The line reads "You got the ending. Check this part, then read the word again." and the missed tile lights up and plays its sound. When the mic is not sure which tile, the line says "Check the first part" and no tile lights. A root word such as export says "You got the root." Pass and miss do not change.
+
+**How it tested.**
+- New robot voice run: 52 readings, 5 voices, 260 clips, about 14 cents, 260 of 260 answered.
+- "espansion": 3 voices named the ex tile, 2 opened the Sound check. None opened the ending card.
+- 185 clips with a slip before the ending: 97 were a miss. 66 named the right tile, 28 gave the line with no tile, 1 named a wrong tile, 2 opened the card.
+- 35 clips with a wrong ending or root: 17 were a miss. 16 opened the card as they should, 1 named a tile.
+- The earlier Shifting Sands run (485 answers): a tile was named 37 times, always the right one.
+- 8,020 saved robot answers in four modes and Mr. Scott's 517 real voice lines: pass and miss the same on every line.
+- Browser, fake mic: 84 of 84 at 1366 x 768, 1093 x 614 and 1093 x 500. Lint and build pass.
+
+**Ranked problems**
+1. (Rank 3, fixed by S-430) A miss before the ending opens the ending's card. Students get help for the part they read right. Sure: seen by Mr. Scott and repeated in the browser.
+2. (Rank 3, new, for Build C) A changed vowel before the ending often passes. All 5 robot voices passed constriction for construction, rizzonable for reasonable, incrudible for incredible, perdict for predict, expert for export and destruct for distract. 57 of 185 slips before the ending passed and 31 more went to the Sound check. Fairly sure: robot voices only, and they show "accepts wrong words" well. S-430 does not touch this.
+3. (Rank 4) The same wrong-card problem exists in older levels: a consonant slip in a silent e word opens the silent e card. Left for after Mr. Scott has played S-430.
+
+**Mr. Scott checks by hand:** the Done when list of S-430, with a headset.
+
+---
+
 ## Test 186: S-404, S-407 to S-410, S-412 to S-414 and the Shifting Sands Words batch (Studio 8670174, then 45606ff, December 24)
 
 All of them pass, with 12 clips still to do. No problem is ranked 1 or 2. While Claude was testing, Mr. Scott synced the World batch too (S-420 to S-423, Studio 45606ff). It got a first look only; the full stage 6 test is next.

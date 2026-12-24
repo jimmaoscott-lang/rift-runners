@@ -11,6 +11,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] 1b, 1c, 1e, 1f. (Done Dec 24, all synced) The waiting prompts, the Words batch, the three pictures and the World batch.
 - [x] 1d. (Done Dec 24) Listened to the Shifting Sands clips: two wrong (the parts zhun and frac). Both are on the pick page in M7.
 - [ ] M7. **Pick the replacement sounds** on the [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html): 11 sounds, 2 or 3 choices each. Press Copy my picks and paste it to Claude. About 5 minutes.
+- [ ] 1h. **Run S-430** ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): your "espansion" fix. One prompt, any time, then sync. With a headset, check its short Done when list.
 - [ ] 1g. Wait for Claude's stage 6 test before you play Shifting Sands for balance.
 
 ## Learning cards and mic checks

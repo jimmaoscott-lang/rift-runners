@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (eighteenth part): the miss before the ending, S-430
+
+Scratch copy of Studio 45606ff, read only. [Test 187](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Another session was working on word card sounds at the same time; this one held its push until Mr. Scott said go.
+
+- **Mr. Scott's report:** "espansion" for expansion was refused, but the Forge opened the -tion and -sion card, which he had read right.
+- **Decided (Claude, reading instruction):** in Shifting Sands, a miss that sits before a heard ending leaves the ending's card closed. The Forge says the ending was right and lights the missed tile. [DESIGN.md section 36](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md).
+- **Written and tested:** [S-430](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), prewritten in [studio-code/S-430](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-430). Unit tests 7 of 7, browser 84 of 84.
+- **Robot voice run:** 260 clips, about 14 cents. 66 right tiles, 1 wrong, 28 with the line and no tile.
+- **New open point (rank 3):** a changed vowel before the ending often passes on robot voices. For Build C.
+- **Tools:** `tools/studio-tests/w7l4/s430_patch.py`, `s430_e2e.py`; `tools/robot-voice-test/w7l4/locate.mts`; `tools/robot-voice-test/w7l4-first-part/`.
+- Not tested: a real mic, a student voice, a Chromebook, audio by ear.
+
 ## Dec 24, 2026 (seventeenth part, Opus): Mr. Scott's listening results, replacement sounds to pick
 
 - **His results:** Shifting Sands clips fine except the parts zhun and frac. 81 learning cards OK. The two-letter blend card (rule.blend.v2) has sounds clipped short. S-406 and S-411 pass with a headset, and "lock" for unlock opens the Sound check.
