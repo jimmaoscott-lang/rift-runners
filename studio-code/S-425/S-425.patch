@@ -1,0 +1,84 @@
+--- /home/user/studio/src/lib/speech.ts	2026-12-24 19:01:24.245898621 +0000
++++ src/lib/speech.ts	2026-12-24 19:22:14.506114391 +0000
+@@ -1,4 +1,4 @@
+-import { isPartPattern, partOf, PART_TILE_SOUNDS, type PartEnd, type PartWord } from '../data/partWords'; // S-415, S-430
++import { isPartPattern, partOf, PART_LOUD_VOWEL, PART_TILE_SOUNDS, type PartEnd, type PartWord } from '../data/partWords'; // S-415, S-430, S-425
+ import { decidePartCheck } from './tapCheck'; // S-415
+ import { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';
+ import { isStaticHosting } from './assetUrl';
+@@ -1362,6 +1362,27 @@
+   return tiles[0];
+ }
+ 
++/**
++ * S-425 (Claude, Dec 24): the loud vowel of a Shifting Sands word read as another vowel (constriction for construction, destruct
++ * for distract). The older rules let it go: after the first beat they take a short first guess (ih, uh, eh) for a weak vowel,
++ * and the loud vowel is never weak. A slip is: the checker's first guess there is another vowel, not a near one, at 95 or more,
++ * while the word's own vowel scored under 85. sure (a miss): it scored under 50. Otherwise it is a doubt: a Sound check.
++ * In 210 right robot voice readings the loud vowel never scored under 74 with another vowel as the first guess.
++ */
++const LOUD_VOWEL_GUESS = 95;
++const LOUD_VOWEL_DOUBT = 85;
++const LOUD_VOWEL_MISS = 50;
++export function loudVowelSlip(word: string, ph: HeardSound[], spanishL1: boolean): { want: string; heard: string; lost: boolean; at: number } | null {
++  const spot = PART_LOUD_VOWEL[String(word || '').toLowerCase()];
++  if (!spot || ph.length !== spot[1]) return null; // not listed, or the checker split the word another way
++  const q = ph[spot[0]];
++  const top = topSound(q);
++  if (!q || !VOWELS.includes(q.p) || !top || top === q.p || !VOWELS.includes(top) || topScore(q) < LOUD_VOWEL_GUESS) return null;
++  const near = [...(LONG_NEAR_VOWEL[q.p] || []), ...(spanishL1 ? LONG_NEAR_VOWEL_ES[q.p] || [] : [])];
++  if (near.includes(top) || (q.score || 0) >= LOUD_VOWEL_DOUBT) return null;
++  return { want: q.p, heard: top, lost: (q.score || 0) < LOUD_VOWEL_MISS, at: spot[0] };
++}
++
+ function scorePartWord(
+   target: string,
+   w: { accuracy?: number },
+@@ -1391,10 +1412,23 @@
+   if (base.outcome !== 'match') return { ...base, note: note + firstTag, diagnostic: { ...base.diagnostic, ...first } };
+   const lost = lostPartSound(sounds);
+   if (lost?.lost) return miss('consonant', { expected: plainSwapSound(lost.want), heard: plainSwapSound(lost.heard), ...first }, `, lost ${lost.want}${firstTag}`);
++  // S-425: the loud vowel read as another vowel. A sure slip is a miss; the Forge points at its tile when the tile is known.
++  const loud = loudVowelSlip(target, ph, spanishL1);
++  if (loud?.lost) {
++    const counts = PART_TILE_SOUNDS[String(target || '').toLowerCase()] || (info.end && info.sounds.length === 2 ? [sounds.length] : null);
++    let loudTile: number | undefined;
++    if (counts && counts.reduce((a, n) => a + n, 0) === sounds.length) {
++      let at = 0;
++      counts.forEach((n, t) => { if (loud.at >= at && loud.at < at + n) loudTile = t; at += n; });
++      if (!info.end && loudTile === counts.length - 1) loudTile = undefined; // the root itself: its card is the right help
++    }
++    const part: Partial<SpeechDiagnostic> = ending ? (ending.heard && !ending.wrong ? { firstPart: loudTile === undefined ? {} : { tile: loudTile } } : {}) : loudTile === undefined ? {} : { firstPart: { tile: loudTile } };
++    return miss('vowel_swap', { expected: plainSwapSound(loud.want), heard: plainSwapSound(loud.heard), ...part }, `, loud vowel ${loud.want} heard as ${loud.heard}${part.firstPart ? `, miss before the ${ending ? 'ending' : 'root'}${loudTile === undefined ? '' : `, tile ${loudTile + 1}`}` : ''}`);
++  }
+   if (ending?.wrong) return miss('consonant', { expected: plainSwapSound(ending.wrong.want), heard: plainSwapSound(ending.wrong.heard) });
+   if (ending && !ending.heard) return miss('ending', { expected: 'ending', heard: '' });
+   if (acc < wordMin) return miss('unclear');
+-  const doubt = lost || clearSoundDoubt(sounds, spanishL1); // S-406's doubt: the word passes, and the Forge asks one Sound check
++  const doubt = lost || loud || clearSoundDoubt(sounds, spanishL1); // S-406's doubt: the word passes, and the Forge asks one Sound check (S-425: the loud vowel too)
+   return {
+     ...base,
+     note: note + doubtNote(doubt ? { ...doubt, score: acc } : null),
+--- /home/user/studio/src/data/partWords.ts	2026-12-24 19:01:24.237798993 +0000
++++ src/data/partWords.ts	2026-12-24 19:22:14.501934944 +0000
+@@ -110,6 +110,20 @@
+   distract: [3, 5], inform: [2, 3], perform: [2, 3],
+ };
+ 
++// S-425 (Claude, Dec 24): the loud vowel of each Shifting Sands word: [which of the checker's sounds it is, counted from 0,
++// how many sounds the word has]. Words whose loud vowel is a vowel with r (report, portable, version) are left out.
++export const PART_LOUD_VOWEL: Record<string, [number, number]> = {
++  action: [0, 5], station: [2, 6], motion: [1, 5], direction: [2, 7], protection: [4, 9], inspection: [4, 9],
++  construction: [6, 11], prediction: [4, 9], eruption: [1, 6], information: [5, 9], tension: [1, 6], expansion: [4, 9],
++  extension: [4, 9], invasion: [3, 7], explosion: [5, 9], picture: [1, 5], future: [2, 5], nature: [1, 4], capture: [1, 5],
++  mixture: [1, 6], creature: [2, 5], adventure: [3, 7], structure: [3, 7], texture: [1, 6], fracture: [2, 6], culture: [1, 5],
++  feature: [1, 4], lecture: [1, 5], moisture: [1, 5], readable: [1, 7], washable: [1, 7], enjoyable: [3, 8], fixable: [1, 8],
++  predictable: [4, 11], dependable: [3, 10], reasonable: [1, 9], visible: [1, 7], possible: [1, 7], invisible: [3, 9],
++  flexible: [2, 9], sensible: [1, 8], incredible: [4, 10], export: [0, 6], construct: [6, 9], instruct: [5, 8], reject: [3, 6],
++  inject: [3, 6], erupt: [1, 4], interrupt: [5, 8], inspect: [4, 7], respect: [4, 7], predict: [4, 7], contradict: [7, 10],
++  subtract: [5, 8], distract: [5, 8],
++};
++
+ export function partOf(word?: string): PartWord | null {
+   return PART_WORDS[String(word || '').toLowerCase()] || null;
+ }

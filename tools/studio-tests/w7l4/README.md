@@ -10,3 +10,7 @@
 | `cliplists.py`, `cardwords.mts`, `card_ipa.json` | Which clips are missing; writes `docs/drafts/w7l4-*-ipa.json` |
 | `../mic_same.mts OLD NEW FILES` | Saved checker answers on two Studios; must show 0 different |
 | `s430_patch.py STUDIO [EDITS_OUT]`, `s430_e2e.py` | S-430 (Dec 24, Test 187): a miss before the ending lights the missed tile. Base 45606ff. Unit test: `studio-code/S-430/s430.test.mts`. Browser: fake mic and saved replies, 84 checks at three sizes |
+| `s423_looks.py W H PORT PARTS` | Stage 6 (Dec 24, Test 188): flashing, calm motion and drawing time of the beam, the Sand Wraith and the Shadow Twin. Parts b, w, t, c; run k (drawing time) alone. 39 checks |
+| `s425_patch.py STUDIO [EDITS_OUT]` | S-425 (Dec 24, Test 188): the loud vowel on the mic. Base b196000. Unit test: `studio-code/S-425/s425.test.mts` |
+
+Stage 6 on the built level: `BUILT=1 ROOT=<copy of the Studio src> MAP=./map_traced.json` with `plan.mts`, `tp.mts` and `sw.sh` in `tools/power-plan/step9w7l4`, and `groundhold.mts` in `tools/power-plan/trap-retune`. S-424's audio is made by `tools/blend-pick/append.py`.

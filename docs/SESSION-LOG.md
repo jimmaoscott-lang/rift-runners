@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (nineteenth part, Opus): Shifting Sands stage 6, S-430 tested, Build C written
+
+Studio b196000, read only. [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **S-430:** in the Studio, exactly the tested code, all checks pass. His by-ear check is still open.
+- **Stage 6:** Shifting Sands passes. Health stays 0.20 / 0.28 / 0.38 / 0.40. Smart plans on Expert 38, 40 and 38 of 40. Older levels 0 different. The looks do not flash. No rank 1 or 2.
+- **His picks:** sl1, sm1, sn2, fl2, sk1 (also sc), dr2, tr2, zh1, fr1, ni3, fm2. Packaged as [S-424](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md): frame files and one script in [studio-code/S-424](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-424).
+- **Decided (Claude, reading instruction):** the mic checks a Shifting Sands word's loud vowel ([S-425](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [DESIGN.md section 36](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md)). Right readings do not change; "constriction" no longer passes.
+- **No prompt for:** the Ion Beam's white hit blink (rank 4, the same as the skipped S-405) and the late start on 8 clips (he marked none).
+- **Moved to the archive:** S-430 and S-420 to S-423.
+- **Tools:** `tools/blend-pick/append.py`, `tools/studio-tests/w7l4/s423_looks.py`, `s425_patch.py`.
+- Not tested: audio by ear, a real mic, a student voice, a Chromebook.
+
+**Start here next (Sonnet):** after his sync, compare the Studio with studio-code/S-424 (`s424-data.json` has the SHA-256) and S-425, run the "Claude tests after" lines, rebuild both pages (`tools/word-sound-check/build.py`, `tools/rule-card-check/build.py`), and close the level once he has played.
+
 ## Dec 24, 2026 (eighteenth part): the miss before the ending, S-430
 
 Scratch copy of Studio 45606ff, read only. [Test 187](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Another session was working on word card sounds at the same time; this one held its push until Mr. Scott said go.

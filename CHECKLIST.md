@@ -135,14 +135,17 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third (done Dec 22, 21 of 64), W7-L3 half (done Dec 23, 33 of 64), W7-L4 half middle school words (done Dec 24, 39 of 64); W7-L4 drops graph and ph (done Dec 24); W8-L1 Latin prefixes; W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
   - [x] Mr. Scott: paint and sync the Shifting Sands map (done Dec 24)
   - [x] W7-L4 stage 1b and stage 2 (Claude, Opus, done Dec 24, [Test 185](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): map traced, health set, code prewritten
-  - [ ] Mr. Scott: listen to the Shifting Sands clips (stage 4; the page is rebuilt)
-  - [ ] Claude (Opus): W7-L4 stage 6 test. S-420 to S-423 are in (Studio 45606ff) and passed a first look ([Test 186](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
-  - [ ] Mr. Scott: run S-430 (a mic miss before the ending lights the missed tile, [Test 187](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)), sync; Claude (Sonnet) tests it
+  - [x] Mr. Scott: listen to the Shifting Sands clips (stage 4; the page is rebuilt) (done Dec 24)
+  - [x] Claude (Opus): W7-L4 stage 6 test (done Dec 24, [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): passes, health unchanged
+  - [x] S-430 run, synced and tested (Dec 24, [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Open: his Done when list by ear
   - [ ] Claude, Build C: a changed vowel before the ending often passes on robot voices (constriction, incrudible, expert for export; Test 187, rank 3)
   - [ ] Claude, after Mr. Scott has played S-430: the same pointing for older levels (a consonant slip in a silent e word opens the silent e card)
-  - [ ] Claude: Build C for W7-L4 holds the picked sounds (S-424) and the stage 6 fixes
-  - [ ] Mr. Scott: pick the replacement for dr, tr, sl, sm, sn, sk/sc, fl, zhun, frac, ni and flimption on the [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html) (made Dec 24 from the game's own voice, `tools/blend-pick/`). thr and the short o stay: he marked their cards OK
-  - [ ] Claude: package his picks as ready-made audio (S-424, same way as S-180) in Build C
+  - [x] Claude: Build C for W7-L4 written and tested on scratch copies (Dec 24): S-424 (picked sounds) and S-425 (the loud vowel on the mic)
+  - [ ] Mr. Scott: run S-424, sync, run S-425, sync; Claude (Sonnet) tests both and rebuilds the listening and learning card pages
+  - [ ] Mr. Scott: play Shifting Sands on Normal and Expert, 10 words on the mic (stage 8); Claude closes the level (stage 9)
+  - [ ] Open, mic only: 62 of 510 wrong robot readings of Shifting Sands words still pass (the checker shows no slip); tap mode is the firm check
+  - [x] Mr. Scott: pick the replacement for dr, tr, sl, sm, sn, sk/sc, fl, zhun, frac, ni and flimption on the [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html) (made Dec 24 from the game's own voice, `tools/blend-pick/`). thr and the short o stay: he marked their cards OK (done Dec 24)
+  - [x] Claude: package his picks as ready-made audio (S-424, same way as S-180) in Build C (done Dec 24, studio-code/S-424)
   - [ ] Saved plan sets for W4-L1, W4-L2 and W4-L3 are stale (Claude, found Dec 23): `golden_c5ed3b8_w4l1.json`, `golden_eff4008_w4l2.json` and `golden_19b5501_w4l3.json` in tools/studio-tests move on the untouched Studio 0c465c4 too, so they cannot show whether a new change broke those levels. Save new sets on the current Studio with `golden_plans.ts save` (four runs at once, one per difficulty, then `golden_merge.py`), check them once, and move the old ones to docs/archive
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan

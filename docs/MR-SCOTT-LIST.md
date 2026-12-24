@@ -1,8 +1,8 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 24, 2026 (Studio 45606ff).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 24, 2026 (Studio b196000).
 
-**Where the game is:** 35 of 41 levels are built. Shifting Sands (World 7 Level 4) is in the game and being tested. 6 levels are left: one in World 7, five in World 8.
+**Where the game is:** 35 of 41 levels are built. Shifting Sands (World 7 Level 4) is in the game and passed Claude's test. 6 levels are left: one in World 7, five in World 8.
 
 ## Now: World 7 Level 4, Shifting Sands
 
@@ -10,9 +10,13 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] 1a. Paint the map, sync, tell Claude (done Dec 24; traced, no redo needed).
 - [x] 1b, 1c, 1e, 1f. (Done Dec 24, all synced) The waiting prompts, the Words batch, the three pictures and the World batch.
 - [x] 1d. (Done Dec 24) Listened to the Shifting Sands clips: two wrong (the parts zhun and frac). Both are on the pick page in M7.
-- [ ] M7. **Pick the replacement sounds** on the [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html): 11 sounds, 2 or 3 choices each. Press Copy my picks and paste it to Claude. About 5 minutes.
-- [ ] 1h. **Run S-430** ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): your "espansion" fix. One prompt, any time, then sync. With a headset, check its short Done when list.
-- [ ] 1g. Wait for Claude's stage 6 test before you play Shifting Sands for balance.
+- [x] M7. (Done Dec 24) Picked the eleven replacement sounds.
+- [x] 1h. (Done Dec 24, passes Claude's test) S-430, the "espansion" fix. Still yours: its short Done when list by ear, with a headset.
+- [x] 1g. (Done Dec 24, [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's stage 6 test: passes, no balance change.
+- [ ] 1i. **Run S-424** ([the prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): your picked sounds, ready-made. Check its Done when list. **Sync.**
+- [ ] 1j. **Run S-425**: one mic rule ("constriction" for construction no longer passes). Check its Done when list with a headset. **Sync,** then tell Claude.
+- [ ] 1k. **Play Shifting Sands** once on Normal and once on Expert, and read 10 of its words on the mic. Tell Claude only what is wrong.
+- [ ] 1l. After Claude rebuilds the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html): listen to the two-letter blend card again.
 
 ## Learning cards and mic checks
 

@@ -4,6 +4,65 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 188: Shifting Sands stage 6, S-430 in the Studio, and Build C (Studio b196000, December 24); prompts S-424 and S-425
+
+Shifting Sands passes its stage 6 test. S-430 passes. No problem is ranked 1 or 2, and health does not change. Build C is two prompts: Mr. Scott's eleven picked sounds as ready-made audio ([S-424](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)) and one mic rule ([S-425](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Limits: no audio by ear, no real mic, no student voice, no Chromebook.
+
+**S-430 (the "espansion" fix), its Done when list**
+
+| Check | Result |
+|---|---|
+| Lint and build | pass |
+| The three Studio files against studio-code/S-430 | the same, all 15 edits |
+| Both BUILD.md lines | in |
+| `s430.test.mts` | 7 of 7 |
+| Older words on the mic, 7,792 saved answers, 3 modes | 0 different |
+| Browser, fake mic, `s430_e2e.py` at 1366 x 768, 1093 x 614 and 1093 x 500 | all pass: "espansion" keeps the card closed, shows the line and lights ex; a second miss shows the word; "protector" opens the card; a right read forges |
+
+Left for Mr. Scott: the same list by ear, with a headset.
+
+**Stage 6, the level**
+
+| Check | Result |
+|---|---|
+| Code | S-420 to S-422 are the tested code (Test 186). S-423 changed drawing only; I read the whole diff |
+| Played, `w7l4_play.py` | 39 of 39 at 1366 x 768 and 1093 x 614; map and cards 22 of 22 at 1366 x 650 and 1093 x 500. Console clean |
+| Words, `w7l4_words_play.py` | 33 of 34 at both sizes; the one miss is flimption's clip, fixed by S-424 |
+| Older levels | all 34 older levels, saved plans replayed on the Gilded Crypt build (dfa11ff) and this one: 0 different, level data the same |
+| Smart plans, Expert, 95% reader, 40 fresh rolls | plan A 38, plan C 40, plan E 38 |
+| Plan A, 8 rolls | Easy 8, Normal 8, Hard 8, Expert 8; Anchor left 20, 17, 18.5, 16.5. The same numbers as stage 1b |
+| Careless plan B | Easy 6 of 8, Normal 0, Hard 0, Expert 0 |
+| Ground-hold check | passes: 31 walls win 0 of 10 each, no road trap above 35%, plan A's top tower 52% |
+| Test Plans | the same as stage 2, line for line |
+| Robot, floor alarm only | Easy 94% of plans win (2 seeds), Normal 69% (2 seeds), Hard 55% (4 seeds) |
+
+**The S-423 looks** (new script `tools/studio-tests/w7l4/s423_looks.py`, 39 of 39; brightness measured on every drawn frame)
+- The beam is steady at 1x, 2x and with calm motion. The screen does not light up. A creature under four Ion Spears at 2x flashes 0 times a second by the whole-creature measure.
+- A Sand Wraith as sand carries 1 to 4 grains, each gone in 0.6 seconds; none with calm motion.
+- Under the beam it turns solid once, shows SOLID! once, keeps a steady edge, and is sand again about 3 seconds after the last hit.
+- A Shadow Twin breaks into seven puffs, gone in half a second, one SPLIT!, two Glyph Wisps; no puffs with calm motion.
+- A standing crowd under four Ion Spears: flickering spots add up to about 6,200 pixels; the same crowd with no towers 7,700. The web safety rule (WCAG 2.3.1) allows 21,824. My count is an estimate of that rule.
+- Drawing time: 14 wraiths and twins with four beams draw as fast as older creatures (0.7 ms a frame here).
+
+**Build C, tested on scratch copies**
+- **S-424, the picked sounds.** The eleven sounds are the audio Mr. Scott heard on the pick page. After the append the older audio is the same, sample for sample. `check:audio` goes from 201 problem clips to 199 and flags none of the new ones. Words in the browser: 34 of 34.
+- **S-425, the loud vowel.** 745 saved robot answers: every right reading is the same as before in all three modes. Wrong readings that pass: 73 before, 62 after. "constriction": 4 voices a miss, 1 a Sound check. Older words: 0 different.
+
+**Ranked problems**
+1. (Rank 3, fixed by S-424) Twelve sounds: eight blend sounds cut short, zhun and frac wrong, ni and flimption missing. Sure.
+2. (Rank 3, partly fixed by S-425) A changed vowel before the ending often passes. S-425 catches the ones the checker can see. 62 of 510 wrong robot readings still pass, because the checker gave the loud vowel 100 ("tansion", "inspaction", "perdict", "expert" for export). Fairly sure; robot voices only. Tap mode stays the firm check.
+3. (Rank 4, sure) An Ion Beam hit blinks the creature white 1.5 times a second and shows 2 damage numbers a second; four Ion Spears at 2x: about 3.5 blinks and 12 numbers a second on one creature. Small area, under the limit, and every tower's hit does it. Mr. Scott skipped the same fix for the Gamma Ray (S-405), so no prompt.
+4. (Rank 4, fairly sure) The robot's Hard number is 55%, above its 40 to 50 band (stage 1b read 48.5% with other words in the level). The smart plans set health and they hold, so no change. Mr. Scott's Normal and Expert play is the final check.
+5. (Rank 4, older) Eight Shifting Sands clips start a quarter second late (Test 186). He heard them and marked none.
+
+**Mr. Scott checks by hand:** the Done when lists of S-424 and S-425, then stage 8: play Shifting Sands on Normal and Expert and read 10 words on the mic.
+
+**Not tested:** audio by ear, a real mic, a student voice, a Chromebook.
+
+**New tools:** `tools/blend-pick/append.py`, `tools/studio-tests/w7l4/s423_looks.py`, `s425_patch.py`, `studio-code/S-425/s425.test.mts`.
+
+---
+
 ## Test 187: a miss before the ending, prompt S-430 (scratch copy of Studio 45606ff, December 24)
 
 Mr. Scott read "espansion" for expansion in Shifting Sands. The mic refused it, which is right, but the Forge opened the -tion and -sion card, and he had read that ending correctly. No new Studio build: everything ran on a scratch copy with the new code in. Files: [studio-code/S-430](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-430), [tools/robot-voice-test/w7l4-first-part](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/w7l4-first-part). Limits: robot voices only; no real mic, no student voice, no Chromebook, no audio by ear.

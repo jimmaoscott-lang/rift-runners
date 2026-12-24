@@ -4,200 +4,90 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-## S-430: a mic miss before the ending points at the missed tile (Dec 24, Test 187)
+## W7-L4 Shifting Sands: Build C, sounds and one mic rule (stage 7, Dec 24, Test 188)
+
+Two prompts, in this order: S-424, then S-425. The stage 6 test found nothing to fix in the level itself and no balance change. S-420 to S-423 and S-430 are tested and moved to the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+
+---
+
+## S-424: eleven picked sounds, ready-made (no recording)
 
 Status: ready
-Prewritten code: yes, [studio-code/S-430](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-430)
-Goes with: Shifting Sands. Runs alone, any time after S-423. It does not wait for the stage 6 test. Sync after it.
+Prewritten code: yes, audio frames and one script, [studio-code/S-424](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-424)
+Goes with: W7-L4 stage 7 (Build C). First in the batch. S-430 must be built. **Sync now.**
 
-Why: Mr. Scott read "espansion" for expansion. The mic was right to refuse it, but the Forge opened the -tion and -sion card, and he had read that ending correctly. The mic already knows the ending was heard. Now the Forge says so and lights the tile that was missed.
+Why: Mr. Scott's listening found the blend sounds sl, sm, sn, fl, sk, sc, dr and tr clipped short, and the parts zhun and frac wrong. The part "ni" and the made-up word flimption had no clip. Claude cut and joined new ones from the game's own voice and Mr. Scott picked each by ear. AI Studio only adds the finished files.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-430: a mic miss before the ending points at the missed tile. Do only this task. S-415 to S-423 must already be built: if src/lib/speech.ts has no function named scorePartWord, stop and tell Mr. Scott.
+Task S-424: add eleven ready-made sounds to the words2 sound pack. Audio files only. Do only this task. Do not record, re-encode, trim, measure or decode any audio.
 
-This is prewritten code: copy studio-code/S-430 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/partWords.ts (1 block), src/lib/speech.ts (6 blocks), src/components/RuneForgePanel.tsx (8 blocks): use the .edits.txt file with the same name.
-Do not copy S-430.patch or s430.test.mts.
+Files to change: public/assets/audio/words2/sprite.mp3 (bytes added at the end), public/assets/audio/words2/manifest.json (12 values in "en"), public/assets/audio/words/manifest.json (8 entries removed from "en"), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/sprite.mp3 (closed, S-337: not one byte), every other manifest value, the "es" sections, public/assets/audio/ui/, levels and word lists.
 
-What a student sees after this, in Shifting Sands only, on the first spoken miss of a real word:
-- The ending was heard and the slip is in an earlier tile ("espansion" for expansion): the rule card stays closed. The line under the Forge button reads exactly: You got the ending. Check this part, then read the word again. The missed tile (ex) lights up in amber and plays its sound once.
-- The ending was heard and the mic is not sure which tile: the line reads exactly: You got the ending. Check the first part, then read the word again. No tile lights.
-- A root word with the slip before the root ("esport" for export): the line reads exactly: You got the root. Check this part, then read the word again.
-- Everything else is as before: a wrong ending or an ending left off, the Sound check, a tap miss, the second miss, made-up words.
+The files are in studio-code/S-424 in the jimmaoscott-lang/rift-runners repo (main branch). Read its README.md first.
 
-The look of the lit tile is yours. The edits give it the amber colours the Forge already uses plus a soft glow. You may adjust the look, but keep the data-check-tile mark on the tile button, keep the text Lexend, large and high contrast, and add no flashing.
+1. Copy the whole folder studio-code/S-424 to a temporary folder outside src/ and public/ (for example tmp-s424/). It holds s424-apply.mjs, s424-data.json and eleven .frames.mp3 files, each with a .b64.txt copy. If you can only read text, the .b64.txt files are enough: the script decodes them.
+2. From the project root run: node tmp-s424/s424-apply.mjs tmp-s424
+   The script checks every size and SHA-256 first. If it prints a line that starts with STOP, nothing was changed: tell Mr. Scott the whole line and stop.
+3. It must print: S-424 done. words2/sprite.mp3 is 11377581 bytes, SHA-256 f81b7bccfd663522d48b5c8b8eef423eeff4437a175c55828591a6571387a494.
+   words/manifest.json then has 3911 "en" clips and words2/manifest.json has 1064.
+4. Delete the temporary folder. Do not keep the script or the frame files in the project.
+5. If you cannot run the script, do the same by hand as the README's "By hand" paragraph says, and check the size and SHA-256 in step 3.
+6. Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+   - The blend sounds sl, sm, sn, fl, sk, sc, dr and tr, the word parts zhun, frac and ni, and the made-up word flimption are cut and joined from the game's own Leda clips. Mr. Scott picked each one by ear. Do not record them again. (Mr. Scott and Claude, Dec 24, S-424)
+7. Run npm run check:audio, npm run lint and npm run build. check:audio should show 199 problem clips, all older ones; none of these keys: snd:sl, snd:sm, snd:sn, snd:fl, snd:sk, snd:sc, snd:dr, snd:tr, syl:zhun, syl:frac, syl:ni, flimption. public/assets/audio/words/sprite.mp3 must still be 33162477 bytes.
+8. Add a docs/SESSION-LOG.md entry: "S-424: eleven picked sounds added from studio-code/S-424; words2/sprite.mp3 11377581 bytes, SHA-256 checked."
+```
 
-Leave alone: every other file. Pass and miss must not change for any word. Speech checking, voice fits, the Spanish supports, tap mode, the rule cards of every level and save data must work as before. Add no clips.
+Done when (Mr. Scott checks):
+1. AI Studio reports "S-424 done" with 11377581 bytes, and lint and build pass.
+2. In Shifting Sands, tap the tiles of explosion and fracture: "zhun" and "frac" sound right. Tap furniture's middle tile: you hear "ni".
+3. Miss a World 2 blend word on purpose (slip, drop or trap): its blend sound is no longer cut short.
+4. **Sync now.** Then run S-425.
 
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- In Shifting Sands, when the mic hears the ending and the slip is in an earlier tile (espansion for expansion), the ending's rule card stays closed. The Forge says "You got the ending. Check this part, then read the word again." and lights the missed tile, which plays its sound. With no sure tile it says "Check the first part" and lights nothing. A root word says "You got the root." (Mr. Scott and Claude, Dec 24, S-430)
-- The mic names a tile only when every missed sound sits in that one tile. Pass and miss never depend on it. (Claude, Dec 24, S-430)
+Claude tests after: words2/sprite.mp3 SHA-256 equals s424-data.json; the 12 values and 8 removals and nothing else; check:audio; `w7l4_words_play.py` with CLIPS=1, 34 of 34; rebuild the listening page and the learning card page.
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-430: a mic miss before the ending points at the missed tile (studio-code/S-430)."
+---
+
+## S-425: Shifting Sands mic rule, the loud vowel
+
+Status: ready
+Prewritten code: yes, [studio-code/S-425](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-425)
+Goes with: W7-L4 stage 7 (Build C). Run after S-424. S-430 must be built. Sync after it.
+
+Why: "constriction" for construction passed on the mic in all five robot voices ([Test 187](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The checker had scored the u low and named "ih" first, but an older rule took that for a weak vowel. The loud vowel of a word is never weak.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-425: Shifting Sands mic rule, the loud vowel. Do only this task. S-430 must already be built: if src/lib/speech.ts has no function named missedPartTile, stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-425 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/partWords.ts (1 block), src/lib/speech.ts (4 blocks): use the .edits.txt file with the same name.
+Do not copy S-425.patch or s425.test.mts.
+
+What a student sees after this, in Shifting Sands only, on the mic:
+- "constriction" for construction: the word is refused. The line reads "You got the ending. Check this part, then read the word again." and the struc tile lights up, as S-430 does for any miss before the ending.
+- When the mic is less sure about the loud vowel, the word passes and the Forge asks one Sound check, as it already does for a doubtful sound.
+- A word read right is as before.
+
+Leave alone: every other file, the Forge screen, the Sound check screen, tap mode, every older level, the voice fits, the Spanish supports and save data. Add no clips. Change no number in the copied code.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- In Shifting Sands the mic checks each word's loud vowel. When the checker's clear first guess there is another vowel (constriction for construction), a low score is a miss and a middling score is one Sound check. The Spanish voice fit keeps its near vowels. (Claude, Dec 24, S-425)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-425: Shifting Sands mic rule, the loud vowel (studio-code/S-425)."
 ```
 
 Done when (Mr. Scott checks, with a headset):
-1. Lint and build pass, and AI Studio reports all 15 edits found.
-2. In Shifting Sands, on a word such as expansion, extension or explosion, say it with the x as an s ("espansion"). No card opens. The line reads "You got the ending. Check this part, then read the word again." The ex tile is lit and you hear "ex".
-3. Miss the same word a second time: the word is shown and read to you, as before.
-4. On a word such as protection, say "protector". The -tion and -sion card opens, as before.
-5. Read any word right: it forges, as before.
-6. In Gilded Crypt, miss one word on the mic: its card opens, as before.
-7. Sync now. Then tell Claude.
+1. Lint and build pass, and AI Studio reports all 5 edits found.
+2. In Shifting Sands, read construction as "constriction". It is refused or you get a Sound check. It does not forge straight away.
+3. Read construction, action and picture right: each forges, as before.
+4. Sync. Then tell Claude.
 
-Claude tests after: Studio equals studio-code/S-430; `s430.test.mts` 7 of 7; `s430_e2e.py` 84 of 84; `mic_same.mts` 0 different on older words.
-
----
-
-## W7-L4 Shifting Sands: the Words batch and the World batch (stage 2, Dec 24)
-
-All eight prompts are in the Studio (45606ff). The Words batch, S-415 to S-418, is tested ([Test 186](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) and moved to the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The World batch, S-420 to S-423, waits for Claude's stage 6 test. Do not run any of them again.
-
-The third batch (Build C, fixes and balance) is written after that test. There is no S-419.
-
----
-
-## S-420: Ion Beam, Sand Wraith and Shadow Twin
-
-Status: built (Studio 45606ff, Dec 24). Claude tests it next (stage 6). Do not run again.
-Prewritten code: yes, [studio-code/S-420](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-420)
-Goes with: W7-L4 stage 5 (Build B, World). First in the batch. S-416 must be built. No sync.
-
-Why: The new tower and the two new creatures, the same in the game and in the Balance Lab.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-420: Ion Beam, Sand Wraith and Shadow Twin. Do only this task. S-416 must already be built.
-
-This is prewritten code: copy studio-code/S-420 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/balance/bot.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/balance/planned/plannedLevels.ts, src/balance/sim.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
-Do not copy S-420.patch or s420_422.test.mts.
-The pictures: after the edits, open src/game/sprites.ts. Three lines are marked "S-420 stand-in". In src/assets/images find the files whose names start with sprite_ion_beam_, sprite_sand_wraith_ and sprite_shadow_twin_, and point the lines ion, sandwraith and shadowtwin at them. That is the only change to the copied code you may make. If one of the three files is missing, leave its line as it is and tell Mr. Scott which one.
-Leave alone: every other file. Do not change any picture. Every older level, tower and creature must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Only light (Laser Turret, Prism Tower, Orbital Laser, Ion Beam), Meteor and the Mega Rune Forge hurt a Sand Wraith. Other towers do not aim at it. An Ion Beam hit makes it solid for 3 seconds, and then every tower can hit it. (Mr. Scott and Claude, Dec 24, S-420)
-- The Ion Beam holds one creature, on the ground or in the air, and gets stronger the longer it stays. The beam is steady and never blinks. Ion Spear is open now; Ion Storm opens in World 8. (Claude, Dec 24, S-420)
-- The Shadow Twin is hidden until it is inside a ring of light, except on Easy. A beaten twin leaves two Glyph Wisps. (Claude, Dec 24, S-420)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-420: Ion Beam, Sand Wraith and Shadow Twin (studio-code/S-420)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass, and AI Studio names the three picture files it used.
-2. Play any older level for one wave: it works as before.
-3. Do not sync yet. Run S-421.
-
-Claude tests after: Studio equals studio-code/S-420 except the three picture lines; s420_422.test.mts after S-422; golden plans 0 moved; check each sprite for gaps where the background was taken away.
-
----
-
-## S-421: Shifting Sands map, waves and health
-
-Status: built (Studio 45606ff, Dec 24). Claude tests it next (stage 6). Do not run again.
-Prewritten code: yes, [studio-code/S-421](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-421)
-Goes with: W7-L4 stage 5 (Build B, World). Run after S-420. No sync.
-
-Why: The traced map with its fork, its tower ground, seven waves, and the health the smart plans set.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-421: Shifting Sands map, waves and health. Do only this task. S-420 must already be built.
-
-This is prewritten code: copy studio-code/S-421 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts, src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-421.patch.
-Leave alone: every other file. The Shifting Sands painting is already in src/assets/images; do not change it. Every older level must play as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Shifting Sands has one rift and one road that splits in two at the fork. No tower stands on the sand pit or the sunken floor. (Mr. Scott and Claude, Dec 24, S-421)
-- Shifting Sands health: Easy 0.20, Normal 0.28, Hard 0.38, Expert 0.40 with 10% more creatures; 760 start crystals. Easy and Normal have their own wave lists. The Chrono Tower does two fifths of its harm here, as at Gilded Crypt. (Claude, Dec 24, smart plans on the traced map, S-421)
-- On Shifting Sands the Rift Anchor badge sits to the left of the lamp post, as at Gilded Crypt. (Claude, Dec 24, S-421)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-421: Shifting Sands map, waves and health (studio-code/S-421)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open Shifting Sands: one purple rift at the top left, one cream road that splits round a swirl of sand, and "Rift Anchor 20/20" beside the lamp post.
-3. Try to place a tower on the sand pit: the game says "No tower can stand on the sand pit".
-4. Start Wave 1: creatures take both roads after the fork.
-5. Do not sync yet. Run S-422.
-
-Claude tests after: Studio equals studio-code/S-421; `built_vs_draft.mts` 0 different; `tools/studio-tests/w7l4/w7l4_play.py`; the Anchor badge at 1366 x 650 and 1093 x 500.
-
----
-
-## S-422: Shifting Sands scout reports
-
-Status: built (Studio 45606ff, Dec 24). Claude tests it next (stage 6). Do not run again.
-Prewritten code: yes, [studio-code/S-422](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-422)
-Goes with: W7-L4 stage 5 (Build B, World). Run after S-421. **Sync now.**
-
-Why: Six scout reports, each with a cause and effect question.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-422: Shifting Sands scout reports. Do only this task. S-421 must already be built.
-
-This is prewritten code: copy studio-code/S-422 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/scoutReports.ts: use the .edits.txt file with the same name.
-Do not copy S-422.patch.
-Leave alone: every other file. Every older level's scout reports must stay as they are.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Shifting Sands scout reports ask about cause and effect, as at Gilded Crypt: why to plan for more beasts, what hurts a sand wraith, what the ion beam does to it, why one kind of cannon is not enough. (Claude, Dec 24, S-422)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-422: Shifting Sands scout reports (studio-code/S-422)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Shifting Sands to Wave 2: a scout report opens and asks "Why must you plan for more beasts than you see? A shadow twin ...".
-3. **Sync now.** Then run S-423.
-
-Claude tests after: Studio equals studio-code/S-422; s420_422.test.mts 8 of 8; w7l4_play.py 39 of 39 at both sizes.
-
----
-
-## S-423: Shifting Sands looks
-
-Status: built (Studio 45606ff, Dec 24). Claude tests it next (stage 6). Do not run again.
-Prewritten code: no (look only)
-Goes with: W7-L4 stage 5. Run after S-422 is synced. **Sync now.**
-
-Why: Claude's code draws a plain beam and a plain see-through wraith. The look is AI Studio's job.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-423: Shifting Sands looks. Do only this task. S-422 must already be built and synced.
-
-All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-420 look".
-1. The Ion Beam's beam (drawIonBeams). A smooth, steady violet-white beam from the smallest glass ring of the tower to the creature it holds. It starts thin and grows a little wider as beamStacks goes up, never more than twice as wide. Soft edges, no white flash, nothing that lights up the screen.
-2. Ion Spear (specialty B). The same beam, a little thicker with a brighter core.
-3. The Sand Wraith while it is sand. A little see-through, with a few loose grains of sand that trail behind it and fade in 0.6 seconds.
-4. The Sand Wraith while it is solid. Plain and full, with a soft, steady violet-white edge. Use solidVis (0 to 1) to fade between the two looks. Keep the word "SOLID!".
-5. The Sand Wraith's drift. Smooth and gliding, with no steps.
-6. The Shadow Twin's run. Quick and low. When it breaks, a soft puff of dark smoke that fades in 0.5 seconds. Keep the word "SPLIT!".
-No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): no grains, no smoke and no drift; the beam and the solid edge still show, and stay steady. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, at most 4 grains on each wraith, and reuse offscreen pictures for the solid edge (getGammaGlowSprite shows how).
-Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not change how faint a hidden Shadow Twin is. Do not move the Rift Anchor badge or the Rift label. Do not change the three pictures. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-423: Shifting Sands looks."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Shifting Sands on Easy and build an Ion Beam: a steady violet-white beam stays on one creature. A Sand Wraith it hits turns plain and solid, then fades back to sand. Nothing flashes.
-3. You like how it looks. If one thing is off, tell AI Studio directly.
-4. **Sync now.** Then tell Claude.
-
-Claude tests after: diff is drawing only; s420_422.test.mts; w7l4_play.py at both sizes, normal and calm motion; frames of the beam and the solid edge checked for flicker; drawing time.
+Claude tests after: Studio equals studio-code/S-425; `s425.test.mts` 6 of 6; `mic_same.mts` 0 different on older words; `s430_e2e.py` all pass.
 
 ---
 
