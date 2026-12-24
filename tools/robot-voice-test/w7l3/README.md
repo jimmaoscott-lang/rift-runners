@@ -1,4 +1,6 @@
-# Robot voice test for Gilded Crypt (ready, not run)
+# Robot voice test for Gilded Crypt (run Dec 24, Test 179)
+
+Saved answers: `replies-w7l3.jsonl`; verdicts with S-404: `scored-w7l3.json`.
 
 Why: S-404 is the mic rule for words with a prefix. It was written from how the checker answered older words. Before it goes into the Studio, five robot voices read 16 Gilded Crypt words right and wrong, so the rule is judged on real answers.
 

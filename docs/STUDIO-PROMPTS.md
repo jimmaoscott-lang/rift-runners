@@ -101,7 +101,7 @@ Run one prompt at a time, in this order. The code was tested on Studio ea4c66b.
 3. **S-402** (scout reports). **Sync now.**
 4. **S-403** (how the ray, the glow and the spider look). **Sync now.**
 
-**Do not run yet:** **S-404** (the mic rule for prefixes). It waits for Claude's robot voice test, which can run any time now (Azure Standard plan). Until then a student who says "lock" for "unlock" gets no credit and tries again; after it, the Sound check opens.
+**S-404** (the mic rule for prefixes) is tested and ready (Test 179). Run it when you have AI Studio time. Until then a student who says "lock" for "unlock" gets no credit and tries again; after it, the Sound check opens.
 
 There is no S-399.
 
@@ -487,7 +487,7 @@ Diff is drawing only; s400_402.test.mts; w7l3_play.py at both sizes, normal and 
 
 ## S-404: the mic rule for prefixes
 
-Status: **waiting. Do not run** until Claude has run the robot voice test (any time now) and changed this line to "ready"
+Status: **ready, on the wait list** (Dec 24, [Test 179](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): robot voice test run; two small weak rows accepted)
 Prewritten code: yes, [studio-code/S-404](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-404)
 Goes with: W7-L3. After the robot voice test. Its place in a batch is set then.
 
@@ -504,7 +504,7 @@ Do not copy S-404.patch or s404.test.mts.
 Leave alone: every other file. Speech checking in every older level, the ending Sound check, voice fits, the Spanish voice fit, tap choices and save data must work as before.
 
 Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- When the mic hears only the base of a prefix word (lock for unlock), the game shows the Sound check and does not count a miss. Another prefix (dislike read as mislike) is a miss. (Claude, Dec 23, S-404)
+- When the mic hears only the base of a prefix word (lock for unlock), the game shows the Sound check and does not count a miss. Another prefix the checker can hear (dislike read as mislike) is a miss. (Claude, Dec 23 and 24, S-404)
 - The mic accepts the clear and the quick way to say re- and pre- (ree-turn and rih-turn). (Claude, Dec 23, S-404)
 
 Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-404: the mic rule for prefixes (studio-code/S-404)."

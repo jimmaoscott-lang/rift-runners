@@ -18,6 +18,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] M3. Tell Claude it is synced (Sonnet).
 - [ ] M4. In AI Studio say "Run S-407" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It records the blend sounds and the short o again, plus glad, crab, snap and twin. Sync to GitHub.
 - [ ] M5. Tell Claude it is synced. Claude rebuilds the learning card page, then you listen to the three cards again.
+- [ ] M6. In AI Studio say "Run S-404" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It helps the mic with prefix words (unlock, restart). In Gilded Crypt, say "lock" for unlock: a Sound check should open. Sync and tell Claude.
 
 ## Learning cards
 
@@ -25,7 +26,6 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Mic tests (run any time: Azure is on the Standard plan, no monthly limit)
 
-- [ ] 2a. Do not run S-404 (the mic rule for prefixes) yet. Claude tests it with robot voices first and tells you when it is ready.
 - [ ] 2. Read 10 Gilded Crypt words on the mic in the game (the 10 Rune Hall words are done, Dec 24, no problems).
 - [x] 3. (Done Dec 24, 60 of 60 accepted) Read the [60 real-voice words](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/REAL-VOICE-SET.md) once each on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). Give Claude the downloaded file.
 
@@ -43,7 +43,6 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Claude's jobs (nothing for you to do)
 
-- Gilded Crypt: the robot voice test for S-404. It can run now; no waiting for January.
 - World 6 mic rule: second pass written (S-406). Mic rules still to fix: World 5 r vowels, sh for ch, World 1 short vowels after j.
 - Small wording fixes in older scout reports, and one Vault Gate report that is wrong on Easy.
 

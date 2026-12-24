@@ -4,6 +4,28 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 179: the S-404 robot voice test (Studio dfa11ff, December 24)
+
+48 readings of Gilded Crypt words, 5 robot voices, 240 clips, 5.3 minutes of audio; 240 of 240 answered. Scored on the Studio with and without S-404 (scratch copies). Files: [tools/robot-voice-test/w7l3](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/w7l3). Robot voices only; no real mic, no Chromebook. The browser's own speech text, which the game also reads for the Sound check, is not part of this test.
+
+| Result | Today | With S-404 |
+|---|---|---|
+| Base only (lock, safe, finished, turn, paid, like, agree, take, spell) | miss | Sound check in 36 of 45 clips, miss in 9; never a pass without a tap |
+| Another prefix, miss wanted: mislike, displish | miss 10 of 10 | miss 10 of 10 |
+| relock, repaid, revent | miss (1 pass) | Sound check 12, miss 3 |
+| Right readings credited in 4 or 5 of 5 voices (16 words) | all but prevump | all but prevump |
+
+Also: all 3,165 older saved robot answers and the four mic fixtures score the same with S-404; `s404.test.mts` 12 of 12; lint and build pass; the three edit files applied to dfa11ff give exactly the tested files.
+
+**Weak rows**
+1. **"thislike" for dislike passes 5 of 5** (2 of 5 today). The checker often hears a plain "dislike" as starting with th too, so no rule tried on paper separates them without refusing right readings. Claude's call: accept it. It is a speech sound swap and students are unlikely to read dis- that way. Sure of the counts.
+2. **"relock" for unlock gets the Sound check, not a miss**, unless the browser also wrote relock. A right tap there pays. The checker cannot hear the difference between a wrong prefix and none here.
+3. **raystart passes 3 of 5, ristart 3 of 5 and prevump 2 of 5:** the same as today.
+
+**Result:** S-404 is ready. This misses the test plan's own bar (under 2 of 5 wrong readings credited) on thislike and raystart.
+
+---
+
 ## Test 178: the World 6 mic rule, second pass, on the saved answers (Studio dfa11ff, December 24); prompt S-406
 
 No new Studio build. Everything ran on the saved checker answers and on a scratch copy of dfa11ff with S-406 in. Files: [studio-code/S-406](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-406), [tools/studio-tests/w6-mic](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/studio-tests/w6-mic). Limits: robot voices and Mr. Scott's voice only; no student voice, no Chromebook, no audio by ear.

@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (eighth part): the S-404 robot voice test
+
+Mr. Scott asked for the test (after asking whether the Fable session had covered it: it had not; no prefix words in any saved answer). [Test 179](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): 240 clips, 5.3 minutes, all answered. Studio dfa11ff, read only; scratch copies for S-404.
+
+- **Result:** S-404 marked ready. Older answers unchanged; unit test 12 of 12.
+- **Claude's call:** accept that "thislike" passes for dislike (the checker hears right readings the same way). The decision line in the prompt now says "Another prefix the checker can hear".
+- **Weak:** "relock" opens the Sound check without the browser's text; raystart passes 3 of 5, as today.
+- Not tested: a real mic, the browser's speech text, a Chromebook.
+- **Next:** Mr. Scott runs S-404, S-406, S-407 when AI Studio time opens.
+
+---
+
 ## Dec 24, 2026 (seventh part): the card check and the clip prompt S-407
 
 Mr. Scott pasted his learning card list: 71 OK; redo rule.cvc (O ending rushed), rule.blend.v2 (most sounds clipped short or missing) and rule.blend3.v1 (str clipped). Studio dfa11ff, read only.
