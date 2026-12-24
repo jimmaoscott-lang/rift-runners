@@ -4,6 +4,48 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## S-407: blend sounds, the short o sound and four World 2 words (Dec 24, learning card check)
+
+Status: **ready, on the wait list** (run it when AI Studio time opens up)
+Prewritten code: no (audio only)
+Goes with: nothing else. It can run before or after S-406. Sync now.
+
+Why: Mr. Scott's card check marked three cards. Most start blend sounds are cut very short (0.12 to 0.3 seconds of sound, while the good ones are about 0.4), str is clipped, and the short o sound is rushed. glad, crab, snap and twin have no recording. The three rule lines themselves are not re-recorded.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-407: record 18 sound clips again and 4 new words. Audio only: change nothing in src/ or scripts/. Do only this task. If the voice limit stops you partway, keep what passed and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/words/manifest.json (only to remove the entries named below), docs/SESSION-LOG.md.
+Leave alone: public/assets/audio/words/sprite.mp3 (closed, S-337: not one byte), the ui pack and every rule clip, every other clip, Spanish audio.
+
+Voice Leda, American English. Record with the process in docs/VOICE-RECORDING.md, and pack into words2 as in its Steps 5 and 6.
+
+1. Four new words, one word each, normal speed: glad /glæd/, crab /kɹæb/, snap /snæp/, twin /twɪn/.
+
+2. Eighteen sounds, recorded again under the same key names: snd:br, snd:cr, snd:dr, snd:tr, snd:pr, snd:gl, snd:pl, snd:sl, snd:sm, snd:sn, snd:sw, snd:sk, snd:sc, snd:fl, snd:tw, snd:str, snd:thr, snd:o.
+   - The sounds only: no word, and no vowel after them. "br" is never "bruh". str has all three sounds. thr uses the quiet th of "three".
+   - snd:o is the short o of "on" and "top" /ɑ/, held calmly, never "oh".
+   - snd:sc is the same sound as snd:sk. Record it once and give both keys the same start and length.
+   - Make each one unhurried: aim for 0.35 to 0.6 seconds of audible sound, like the good clips snd:bl and snd:gr. Hold the sounds that can be held (s, l, r, w, m, n, f, th, o). Do not stretch with software, loop a piece or count silence as length.
+   - Listen blind to each take. It passes only if every consonant is heard, no vowel follows it, and nothing is cut at either end. Up to 5 tries per key. If a key still fails, keep its old clip (leave its entry where it is) and name it in your reply.
+   - Start within 0.03 seconds, 0.12 seconds of quiet after the sound, peak -3 dB.
+
+3. For each sound that passed, remove its entry from public/assets/audio/words/manifest.json, so it lives only in words2. Do not change any other entry there.
+
+4. Run npm run check:audio. words/sprite.mp3 must still be 33162477 bytes. If all passed: words/ has 3909 "en" clips and words2/ has 915 (it was 893). No key from this task may appear on a FAIL line.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-407: 18 sounds recorded again and glad, crab, snap, twin (words2)" with the check:audio summary and, for each sound, its new length in seconds and its number of tries.
+```
+
+Done when (Mr. Scott checks):
+1. AI Studio's reply lists all 18 sounds with lengths, names any it kept old, and lint and build pass.
+2. Sync now, then tell Claude. Claude measures the clips and rebuilds the learning card page. Then listen to the three cards again (vowel, two-letter blend, three-letter blend) with the End button.
+
+Claude tests after: clip lengths and cut edges (`tools/rule-card-check/clip_check.py`, reading words2), check:audio, no other manifest entry moved, rebuild the learning card page.
+
+---
+
 ## S-406: World 6 mic rule, second pass (Dec 24, Test 178)
 
 Status: **ready, on the wait list** (Mr. Scott, Dec 24: no AI Studio time now; run it when time opens up)

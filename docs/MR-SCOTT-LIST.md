@@ -16,12 +16,12 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] M1. In AI Studio say "Run S-406" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It makes the mic ask a one-tap Sound check when it is unsure about a World 6 word.
 - [ ] M2. Check its short Done when list with a headset, then sync to GitHub.
 - [ ] M3. Tell Claude it is synced (Sonnet).
+- [ ] M4. In AI Studio say "Run S-407" ([the prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It records the blend sounds and the short o again, plus glad, crab, snap and twin. Sync to GitHub.
+- [ ] M5. Tell Claude it is synced. Claude rebuilds the learning card page, then you listen to the three cards again.
 
-## Now: the learning cards
+## Learning cards
 
-- [ ] C1. Go through the cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html). It was rebuilt Dec 24: every example now has **End** (only the sound, "as in", the word) and **Word** (only the word), so you do not need to hear the rule line again. Reload the page once to get the new one. Your marks are kept.
-- [ ] C2. World 6 and 7 cards: the missing last word was the page's fault and is fixed. If you marked any of them Redo or Fix timing only for that, listen once more and change the mark.
-- [ ] C3. Press Copy my list and paste it to Claude.
+- [x] C1 to C3. (Done Dec 24) 71 OK, 3 to redo. The redo is M4 and M5 above.
 
 ## On or after January 1 (the speech checker's free hours come back)
 
@@ -31,7 +31,6 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Any time, not holding anything up
 
-- [ ] 4. Learning cards you have not marked yet: all in one batch, as you planned: Gilded Crypt (five), Rune Hall (seven), Vault Gate, then Worlds 5 and 6, on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - [ ] 5. Send the Spanish teacher the [Spanish review page](https://jimmaoscott-lang.github.io/rift-runners/spanish-review.html) if you have not. It was last built December 20, so World 7 and Overlord Spire lines are not on it yet; ask Claude to rebuild it first.
 - [ ] 6. Email IT about the blocked addresses, a student login and a test Chromebook, if you have not. Details: [IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md).
 - [ ] 7. Clips for the Overlord Spire victory video.

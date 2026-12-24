@@ -362,7 +362,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mr. Scott (optional): a $25 budget alert in Azure (search Budgets, Add, alert at 80%)
   - [x] Done Dec 24, no problems: Mr. Scott read 10 Rune Hall words on the mic (the part of W7-L2 stage 8 that waits; the rest of the level does not wait, Claude, Dec 23)
   - [x] World 6 mic rule, second pass (Claude, Dec 24, [Test 178](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): a doubtful sound opens the Sound check. Held-back words: 11 of 28 wrong readings fall to 6; 8 of 201 right readings get a tap. Prompt S-406 written
-  - [ ] Learning cards: four World 2 example words have no recording (glad, crab, snap, twin; found Dec 24 by the rebuilt learning card page). Claude writes one small clip prompt together with whatever Mr. Scott's card list asks to redo
+  - [x] Card check (Mr. Scott, Dec 24: 71 OK, 3 redo) and clip prompt S-407 written: 18 sounds recorded again, plus glad, crab, snap, twin
+  - [ ] (Wait list) Mr. Scott: run S-407 and sync. Then Claude (Sonnet): measure the clips, rebuild the learning card page; he re-listens to three cards
   - [ ] (Wait list, Mr. Scott, Dec 24: no AI Studio time now) Mr. Scott: run S-406, check its Done when list, sync. Then Claude (Sonnet): test the synced code
   - [ ] Watch (rank 2, mic only): 20 of 92 wrong readings of World 6 words still pass with no check (quite for quiet, hondred for hundred); Azure's answer does not show them. Revisit only if student records show a need
   - [x] Done Dec 24 (Test 177): ran the other 635 World 6 clips as the fair check of S-390 ([list](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-23-world6))
@@ -604,7 +605,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: S-377 (11 clips, Sync now), then S-378 (the swap, Sync now); before, between or after the World batch
   - [x] Mr. Scott listened to the earlier clips (Dec 22): every word passed
   - [x] Mr. Scott (Dec 22): all 11 new clips sound right; every Vault Gate clip is now checked
-  - [ ] Mr. Scott: check the five World 7 learning cards
+  - [x] Mr. Scott: check the five World 7 learning cards (Done Dec 24: in the 71 OK list)
   - [x] Mr. Scott (Dec 22): S-379 synced; first-try wins on Hard (20/20) and Expert (12/20)
   - [x] W7-L1 stage 9 (Claude, Dec 22, Test 166): S-379 passes, golden set saved, **Vault Gate closed**
   - [x] Mr. Scott: S-380 synced (Dec 22, Studio f7ab2cb); src equals the build Claude tested, byte for byte
@@ -619,7 +620,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] S-381 mic fix from the 300-clip robot voice test (Claude, Dec 23): "quick-lie" for quickly, plus "explore" for explorer and "big" for bigger; tested on 453 real checker replies
   - [x] Mr. Scott: run the Rune Hall Words batch, S-381, S-382, S-390, then S-383 to S-385 (sync after S-383, S-384 and S-385)
   - [x] Mr. Scott: listen to Rune Hall: every word passed (Dec 23)
-  - [ ] Mr. Scott: check the seven new Rune Hall cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html)
+  - [x] Mr. Scott: check the seven new Rune Hall cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) (Done Dec 24: in the 71 OK list)
   - [x] Mr. Scott: run S-391 and S-392 (synced Dec 23, Test 172)
   - [x] Mr. Scott: run S-393 and S-394 (synced Dec 23, Test 173)
   - [x] Mr. Scott: the three sprites are synced (Dec 23)
@@ -641,7 +642,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] S-405 skipped (Mr. Scott, Dec 24: the looks are fine)
   - [x] Mr. Scott: the 140 Gilded Crypt clips all passed (Dec 24)
   - [x] **W7-L3 Gilded Crypt closed (Dec 24, Test 176)**
-  - [ ] Mr. Scott: the five prefix cards, in one batch with the other learning cards
+  - [x] Mr. Scott: the five prefix cards, in one batch with the other learning cards (Done Dec 24: in the 71 OK list)
   - [x] W7-L4 Shifting Sands stage 1 brief (Claude, Dec 24): docs/BRIEF-W7-L4.md, docs/W7-L4-ORDERS.md, art list Level 4, DESIGN section 36; draft health 0.20 / 0.28 / 0.38 / 0.40
   - [x] Mr. Scott answered the four Shifting Sands questions (Dec 24: yes to all)
   - [ ] Mr. Scott: paint and sync the Shifting Sands map (art list W7-L4-A), then the three sprites (W7-L4-B to D)

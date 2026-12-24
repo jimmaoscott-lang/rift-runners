@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (seventh part): the card check and the clip prompt S-407
+
+Mr. Scott pasted his learning card list: 71 OK; redo rule.cvc (O ending rushed), rule.blend.v2 (most sounds clipped short or missing) and rule.blend3.v1 (str clipped). Studio dfa11ff, read only.
+
+- **Measured:** the later blend sounds hold 0.12 to 0.3 s of sound (bl and gr hold 0.38). The audio really is that short in the sprite; the manifest does not cut it off. snd:o holds 0.28 s.
+- **Claude's call:** record the sounds again, not the three rule lines. thr is included (0.12 s, same fault), though no card he marked plays it.
+- **Prompt S-407** written: 18 sounds and glad, crab, snap, twin, into words2. The four words are added to `docs/word-ipa.json` (check:audio reads it).
+- Read "O ending" as the o example's sound, "as in on". If he meant something else, he should say.
+- Not tested: audio by ear. No browser run (audio only).
+- **Next:** Mr. Scott runs S-406 and S-407 when AI Studio time opens; then a Sonnet session tests and rebuilds the learning card page.
+
+---
+
 ## Dec 24, 2026 (sixth part): the learning card page, End and Word buttons (Opus)
 
 Mr. Scott put S-406 on the wait list (no AI Studio time). He is going through the learning cards and found the word after "as in" missing on many World 6 and 7 cards. He asked for a way to hear the ending alone.
