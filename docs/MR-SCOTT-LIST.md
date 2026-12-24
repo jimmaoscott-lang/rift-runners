@@ -41,7 +41,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Any time, not holding anything up
 
-- [ ] 5. Send the Spanish teacher the [Spanish review page](https://jimmaoscott-lang.github.io/rift-runners/spanish-review.html) if you have not. It was last built December 20, so World 7 and Overlord Spire lines are not on it yet; ask Claude to rebuild it first.
+- [ ] 5. On hold until all the worlds are finished (Mr. Scott, Dec 24): have Claude rebuild the [Spanish review page](https://jimmaoscott-lang.github.io/rift-runners/spanish-review.html) with every Spanish line, then send it to the Spanish teacher.
 - [ ] 6. Email IT about the blocked addresses, a student login and a test Chromebook, if you have not. Details: [IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md).
 - [ ] 7. Clips for the Overlord Spire victory video.
 - [ ] 8. Read the [cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) and say what to change.
