@@ -25,6 +25,7 @@ button{font:700 16px Lexend,sans-serif;border-radius:8px;border:0;padding:8px 12
 .chip b{font-size:22px;color:#ffd76a}.chip .show{font-size:18px;color:#7fe3ff}.chip .w{font-size:22px}
 .chip.unused{opacity:.6}
 .chip button{padding:4px 10px;min-height:34px;font-size:14px}
+.chip.sok{border-color:#3ddc84}.chip.sbad{border-color:#ff6b6b}
 .where{font-size:13px;color:#94a3b8;margin-top:2px}
 .clipinfo{font-size:16px;color:#cfd6ff;margin:8px 0 4px}
 .clipinfo .len{font-size:20px;font-weight:700;color:#fff}
@@ -45,6 +46,7 @@ details{margin-top:8px}summary{cursor:pointer;color:#7fe3ff;font-size:15px}
 <ol>
 <li>Press <b>Play line</b> to hear only the rule line. On each example, <b>&#9654; all</b> plays the whole card the way a student hears it, <b>End</b> plays only the ending (the sound, "as in", the word), and <b>Word</b> plays only the word. Use End and Word to check many examples without hearing the line again.</li>
 <li>World 6 and 7 cards teach word parts. In the game they play the rule line and then the student's own word, part by part. They never say "as in". Here they play the rule line and the example word.</li>
+<li><b>Sound</b> plays only the sound. Use the small <b>OK</b> and <b>Bad</b> beside it to mark that one sound, so a card with many sounds can have one bad one.</li>
 <li>A red <b>no clip</b> tag on an example means the game has no recording of that word and uses the computer's own voice for it.</li>
 <li>Mark each box <b>OK</b>, <b>Redo audio</b> (wrong words, wrong voice, bad recording) or <b>Fix timing</b> (starts late, cut off, long gaps). Type a note if it helps.</li>
 <li>Colored tags are the page's own checks of each recording's length and silence. They tell you where to listen first; your ear decides.</li>
@@ -179,6 +181,13 @@ async function playCard(ci,pi,ri,what){
   await wseg(row[2],my);
   if(my===seq)lit(c,false);
 }
+// One sound can be marked on its own (Mr. Scott, Dec 24: a card with 21 blends has 21 sounds). A mark clears when that sound's clip changes.
+function sndKey(p,row){if(p.parts)return null;let k=String(row[3]).toLowerCase();k=k==='ll'?'l':k==='ss'?'s':k==='ff'?'f':k==='zz'?'z':k;return 'snd:'+k;}
+function sfp(k){const w=wMan[k];return w?w[2]+':'+w[0]+':'+w[1]:'none';}
+function smk(k){const m=marks['s|'+k];return m&&m.fp===sfp(k)?m.s:'';}
+function markSnd(k,v){marks['s|'+k]={s:smk(k)===v?'':v,fp:sfp(k)};save();render();}
+async function playSnd(ci,k){stopAll();const my=seq,c=CARDS[ci];if(!wBuf){wsay('Word sounds are still loading. Press the button again when this line turns green.','#ffd76a');await loadWords();if(my!==seq||!wBuf)return;}
+  lit(c,true);await wseg(k,my);if(my===seq)lit(c,false);}
 function mark(ci,v){const c=CARDS[ci],m=mk(c);if(m&&m.s===v)marks[c.id]={s:'',note:m.note||'',fp:fp(c)};else marks[c.id]={s:v,note:(marks[c.id]||{}).note||'',fp:fp(c)};save();render();}
 function noteIn(ci,el){const c=CARDS[ci],m=marks[c.id]&&marks[c.id].fp===fp(c)?marks[c.id]:{s:'',fp:fp(c)};m.note=el.value;marks[c.id]=m;save();}
 function clipText(c){
@@ -193,10 +202,12 @@ function cardHtml(c,ci){
   const m=mk(c),old=stale(c),s=m?m.s:'';
   const names=c.pats.map(p=>esc(p.label)).join(' &middot; ');
   let h='<div class="card '+s+'" id="c'+ci+'"><div class="names">'+names+'</div><div class="line">'+esc(c.line)+'</div>';
-  h+='<div class="ex">'+c.pats.map((p,pi)=>p.rows.map((r,ri)=>'<div class="chip'+(p.levels.length?'':' unused')+'"><b>'+esc(r[0].replace(/_/g,''))+'</b><span class="show">'+esc(r[1])+'</span><span class="w">'+esc(r[2])+'</span>'+(wBuf&&!wMan[r[2]]?'<span class="flag f-bad" title="The game has no recording of this word">no clip</span>':'')+
+  h+='<div class="ex">'+c.pats.map((p,pi)=>p.rows.map((r,ri)=>'<div class="chip'+(p.levels.length?'':' unused')+(wBuf&&sndKey(p,r)&&smk(sndKey(p,r))?(smk(sndKey(p,r))==='ok'?' sok':' sbad'):'')+'"><b>'+esc(r[0].replace(/_/g,''))+'</b><span class="show">'+esc(r[1])+'</span><span class="w">'+esc(r[2])+'</span>'+(wBuf&&!wMan[r[2]]?'<span class="flag f-bad" title="The game has no recording of this word">no clip</span>':'')+
     '<button class="play" onclick="playCard('+ci+','+pi+','+ri+',\'all\')" title="Play the whole card">&#9654; all</button>'+
     (p.parts?'':'<button class="play" onclick="playCard('+ci+','+pi+','+ri+',\'end\')" title="Only the ending: the sound, as in, the word">End</button>')+
-    '<button class="play" onclick="playCard('+ci+','+pi+','+ri+',\'word\')" title="Only the word">Word</button></div>').join('')).join('')+'</div>'+
+    '<button class="play" onclick="playCard('+ci+','+pi+','+ri+',\'word\')" title="Only the word">Word</button>'+
+    (wBuf&&sndKey(p,r)?(sk=>'<button class="play" onclick="playSnd('+ci+',\''+sk+'\')" title="Only the sound">Sound</button>'+(wMan[sk]?'':'<span class="flag f-bad">no sound clip</span>')+
+      '<button class="m-ok'+(smk(sk)==='ok'?' on':'')+'" onclick="markSnd(\''+sk+'\',\'ok\')" title="This sound is right">OK</button><button class="m-redo'+(smk(sk)==='bad'?' on':'')+'" onclick="markSnd(\''+sk+'\',\'bad\')" title="This sound is cut off or wrong">Bad</button>')(sndKey(p,r)):'')+'</div>').join('')).join('')+'</div>'+
     (c.pats.some(p=>p.parts)?'<div class="where">Word-part card: in the game it plays the rule line, then the student\'s own word part by part. No "as in".</div>':'');
   const where=c.pats.filter(p=>p.levels.length).map(p=>esc(p.label)+': '+p.levels.map(l=>l[0]).join(', '));
   const unused=c.pats.filter(p=>!p.levels.length).map(p=>esc(p.label));
@@ -234,6 +245,9 @@ function copyList(){
     const cs=CARDS.filter(c=>(mk(c)||{}).s===s);if(!cs.length)continue;lines.push('',t+':');
     for(const c of cs){const m=mk(c),i=info[c.id]||{};lines.push('- '+(c.audioId||'no clip')+' ['+c.pats.map(p=>p.key).join(', ')+'] '+(i.dur?i.dur.toFixed(1)+' s':'')+' "'+c.line+'"'+(m.note?' Note: '+m.note:''));}
   }
+  const snds=[...new Set(CARDS.flatMap(c=>c.pats.flatMap(p=>p.rows.map(r=>sndKey(p,r)))).filter(Boolean))];
+  if(wBuf){const bad=snds.filter(k=>smk(k)==='bad'),good=snds.filter(k=>smk(k)==='ok');
+    if(bad.length)lines.push('','Bad sounds ('+bad.length+'): '+bad.join(', '));if(good.length)lines.push('','OK sounds ('+good.length+'): '+good.join(', '));}
   const ok=CARDS.filter(c=>(mk(c)||{}).s==='ok');
   lines.push('','OK ('+ok.length+'): '+(ok.map(c=>c.audioId||c.id).join(', ')||'none'));
   const todo=CARDS.filter(c=>c.world&&!(mk(c)||{}).s);

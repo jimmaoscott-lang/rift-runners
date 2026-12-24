@@ -95,8 +95,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mic rule fixes from the sample run, in this order: World 6 words with beats (done, S-390), World 5 r vowels, sh for ch, World 1 short vowels after j. Test each fix against the saved answers first (free replay), then write the prompts
   - [ ] Watch: one clip in a burst gets azure-400 (3 of 20 on Dec 24; then 0 of 697 sent one at a time, Test 177). Look again when a class first uses the mic; if it stays above about 1 in 20, have the checker try once more before it gives up (Claude prewrites; needs a look at the worker)
   - [ ] Mr. Scott (optional): a $25 budget alert in Azure (search Budgets, Add, alert at 80%)
-  - [ ] Mr. Scott: check the Done when list of S-411 with a headset (built; Claude tested it, Test 186)
-  - [ ] Mr. Scott: check the Done when list of S-406 with a headset (built; Claude tested it, Test 186)
+  - [x] Mr. Scott: S-411 with a headset (passes, Dec 24)
+  - [x] Mr. Scott: S-406 with a headset (passes, Dec 24)
   - [ ] Watch (rank 2, mic only): 20 of 92 wrong readings of World 6 words still pass with no check (quite for quiet, hondred for hundred); Azure's answer does not show them. Revisit only if student records show a need
   - [ ] The mic page and the game say "connected" when the key works but every check fails (found Dec 23). Decide whether the health check should send a tiny real check
 
@@ -137,8 +137,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L4 stage 1b and stage 2 (Claude, Opus, done Dec 24, [Test 185](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): map traced, health set, code prewritten
   - [ ] Mr. Scott: listen to the Shifting Sands clips (stage 4; the page is rebuilt)
   - [ ] Claude (Opus): W7-L4 stage 6 test. S-420 to S-423 are in (Studio 45606ff) and passed a first look ([Test 186](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
-  - [ ] Claude: Build C for W7-L4 holds the two missing clips (flimption, syl:ni; swap flimption if it fails again) and Mr. Scott's Wrong list
-  - [ ] Claude: cut dr, tr, sl, sm, sn, sk, sc, fl, thr and the short o from good recorded words (S-407 kept the old short clips)
+  - [ ] Claude: Build C for W7-L4 holds the picked sounds (S-424) and the stage 6 fixes
+  - [ ] Mr. Scott: pick the replacement for dr, tr, sl, sm, sn, sk/sc, fl, zhun, frac, ni and flimption on the [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html) (made Dec 24 from the game's own voice, `tools/blend-pick/`). thr and the short o stay: he marked their cards OK
+  - [ ] Claude: package his picks as ready-made audio (S-424, same way as S-180) in Build C
   - [ ] Saved plan sets for W4-L1, W4-L2 and W4-L3 are stale (Claude, found Dec 23): `golden_c5ed3b8_w4l1.json`, `golden_eff4008_w4l2.json` and `golden_19b5501_w4l3.json` in tools/studio-tests move on the untouched Studio 0c465c4 too, so they cannot show whether a new change broke those levels. Save new sets on the current Studio with `golden_plans.ts save` (four runs at once, one per difficulty, then `golden_merge.py`), check them once, and move the old ones to docs/archive
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan

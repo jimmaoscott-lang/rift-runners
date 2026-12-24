@@ -89,7 +89,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 24, 2026 (W7-L3 closed; W7-L4 is built, stage 4 listening and the stage 6 test are next).
+Updated December 24, 2026 (W7-L3 closed; W7-L4 is built, stage 4 listening is done, Mr. Scott picks 11 replacement sounds, and the stage 6 test is next).
 
 | Level | Where it is |
 |---|---|

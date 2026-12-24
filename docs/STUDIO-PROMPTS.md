@@ -156,7 +156,7 @@ Claude tests after: diff is drawing only; s420_422.test.mts; w7l4_play.py at bot
 
 ## S-411: Worlds 1 to 5 mic rule, a doubtful vowel opens the Sound check (Dec 24, Test 181)
 
-Status: built (Studio 1e670fa, Dec 24): the code equals studio-code/S-411 exactly. Mr. Scott checks the Done when list with a headset. Do not run again.
+Status: tested (Studio 1e670fa; Test 186, and Mr. Scott with a headset, Dec 24): the code equals studio-code/S-411 exactly. Do not run again.
 Prewritten code: yes, [studio-code/S-411](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-411)
 Goes with: S-406 (must be built first). It can run before or after S-404. Sync after it.
 
@@ -193,7 +193,7 @@ Claude tests after: `s411.test.mts` 8 of 8 on the synced code; `tools/studio-tes
 
 ## S-406: World 6 mic rule, second pass (Dec 24, Test 178)
 
-Status: built (Studio 1e670fa, Dec 24): the code equals studio-code/S-406 exactly. Mr. Scott checks the Done when list with a headset. Do not run again.
+Status: tested (Studio 1e670fa; Test 186, and Mr. Scott with a headset, Dec 24): the code equals studio-code/S-406 exactly. Do not run again.
 Prewritten code: yes, [studio-code/S-406](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-406)
 Goes with: nothing else. Run it any time, alone, then sync. It does not wait for S-404, and S-404 can still run after it.
 

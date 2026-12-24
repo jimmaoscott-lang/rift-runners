@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 24, 2026 (seventeenth part, Opus): Mr. Scott's listening results, replacement sounds to pick
+
+- **His results:** Shifting Sands clips fine except the parts zhun and frac. 81 learning cards OK. The two-letter blend card (rule.blend.v2) has sounds clipped short. S-406 and S-411 pass with a headset, and "lock" for unlock opens the Sound check.
+- **What the clips measure:** dr, tr, sl, sm, sn, sk, sc and fl hold only 0.14 to 0.26 s of sound. All 21 blends do have a clip; no cause was found for "no sounds to go with them", and the shortest ones may simply go unheard.
+- **Pick page:** [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html), 24 choices for 11 sounds, cut and joined from Leda clips already in the game (`tools/blend-pick/`). No recording. It covers the two missing clips too (ni, flimption). Claude cannot hear them: levels, joins and lengths are measured only.
+- **Learning card page:** every sound has its own Sound, OK and Bad buttons, and Copy my list names them. A mark clears when that sound changes. Tested at both sizes, all pass.
+- **Kept as they are:** thr and the short o, since he marked their cards OK.
+- **Next:** package his picks as S-424, then the W7-L4 stage 6 test.
+
+---
+
 ## Dec 24, 2026 (sixteenth part, Opus): Words batch and the waiting prompts tested, both pages rebuilt (W7-L4 stage 4)
 
 Studio 8670174, then 45606ff, read only. [Test 186](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

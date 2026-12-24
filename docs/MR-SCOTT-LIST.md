@@ -9,14 +9,16 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] 1. Answer Claude's four questions about Shifting Sands (done Dec 24: yes to all).
 - [x] 1a. Paint the map, sync, tell Claude (done Dec 24; traced, no redo needed).
 - [x] 1b, 1c, 1e, 1f. (Done Dec 24, all synced) The waiting prompts, the Words batch, the three pictures and the World batch.
-- [ ] 1d. **Listen to the Shifting Sands clips** on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): tick Changed only, press Play changed, mark bad ones Wrong, press Copy my list, paste it to Claude. About 150 clips. Two show no sound (flimption and syl:ni); Claude already has those.
+- [x] 1d. (Done Dec 24) Listened to the Shifting Sands clips: two wrong (the parts zhun and frac). Both are on the pick page in M7.
+- [ ] M7. **Pick the replacement sounds** on the [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html): 11 sounds, 2 or 3 choices each. Press Copy my picks and paste it to Claude. About 5 minutes.
 - [ ] 1g. Wait for Claude's stage 6 test before you play Shifting Sands for balance.
 
 ## Learning cards and mic checks
 
-- [ ] M5. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the 8 new Shifting Sands cards, then the two-letter and three-letter blend cards again. New blend sounds: br, cr, pr, gl, pl, sw, tw, str. AI Studio could not improve dr, tr, sl, sm, sn, sk, sc, fl, thr or the short o, so those and the vowel card sound the same as before. Claude will fix them another way.
-- [ ] M2. With a headset, check the short Done when lists for S-406 and S-411 ([the prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
-- [ ] M6. With a headset, in Gilded Crypt, say "lock" for unlock: a Sound check should open.
+- [x] M5. (Done Dec 24) 81 cards OK; the two-letter blend card needs new sounds (M7).
+- [ ] M8. Optional: each sound on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) now has its own OK and Bad button. If any other blend sounds cut off (bl, cl, fr, gr, sp, st, br, gl, cr, pr, pl, sw, tw), press Bad on it, then Copy my list.
+- [x] M2. (Done Dec 24, passes) S-406 and S-411 with a headset.
+- [x] M6. (Done Dec 24, passes) "lock" for unlock opens a Sound check.
 
 ## Settings screen
 
