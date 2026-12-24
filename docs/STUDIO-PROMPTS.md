@@ -4,6 +4,167 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+## Settings screen tidy: one batch (Dec 24, Test 180)
+
+Mr. Scott said yes to the plan in [Test 180](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) (Dec 24). Run S-408, then S-409, then S-410. Check each Done when list. Sync once, after S-410. None of them needs voice credits, art or audio. They do not wait for S-404, S-406 or S-407 and can run before or after them.
+
+---
+
+## S-408: remove the voice picker
+
+Status: **ready**
+Prewritten code: no (it changes what a student sees)
+Goes with: Test 180, problem 2. First of three. No sync yet.
+
+Why: the picker offers six voices, but only Leda has recorded lines. Picking another voice changes nothing a student can hear, and four intel lines would fall back to the computer voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-408: remove the voice picker. Do only this task.
+
+Files to change: src/components/SettingsModal.tsx, src/components/TitleScreen.tsx, src/components/CutscenePlayer.tsx, src/App.tsx, src/lib/metrics.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/lib/audio.ts, src/data/level1.ts, everything in public/, the Español button, the Skins button, the music mute button, every other Settings row.
+
+1. SettingsModal.tsx: delete the whole "Rift Warden Voice Audition" section (the six voice cards, the Sample buttons and the note line under them). Delete handleAudition and the auditioning and voiceNote state, and any import that is no longer used.
+2. TitleScreen.tsx: delete the header button that shows "Voice: Leda". Keep Español, Skins, the music note button and Settings in the same order.
+3. CutscenePlayer.tsx: delete the header button that shows "Voice: ..." and its onOpenVoicePicker prop. In App.tsx remove the onOpenVoicePicker line that passed it. Keep the wardenVoice prop; the cutscene still needs it to play lines.
+4. metrics.ts: where saved settings are loaded and merged, always set mergedSettings.wardenVoice = 'Leda', so a device where a student once picked another voice goes back to Leda. Do not rename or remove the wardenVoice field. Change no other setting.
+5. Add to "Mr. Scott's decisions" in BUILD.md: "Voice (Mr. Scott, Dec 24, S-408): the game voice is Leda. There is no voice picker for students or teachers."
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
+
+Must keep working: cutscene lines, walkthrough tips and intel lines play in the Leda voice as before; every other Settings row; saved progress.
+```
+
+Done when (Mr. Scott checks):
+1. The title screen shows Español, Skins, the music note and Settings. No Voice button.
+2. As a student, Settings opens straight onto "Gameplay & Reading Display". No voice cards.
+3. Watch Intro: the cutscene plays with the same voice as before, and its top bar has no Voice button.
+4. AI Studio says lint and build pass.
+
+Claude tests after: `tools/studio-tests/settings_check.py` (voice lines), a cutscene and the tutorial at both sizes, a save that held another voice loads as Leda, console.
+
+---
+
+## S-409: teacher rows leave the student Settings screen
+
+Status: **ready**
+Prewritten code: no (it changes what a student sees)
+Goes with: Test 180, problems 1 and 3. Second of three, after S-408. No sync yet.
+
+Why: with no teacher lock, a student can tap Save in the mic tester and make a wrong reading count as right for that word. Speak First Tries and Spoken Runes change how reading is checked, so they are the teacher's choice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-409: move teacher rows behind the teacher lock. Do only this task. S-408 must already be built.
+
+File to change: src/components/SettingsModal.tsx. Also BUILD.md and docs/SESSION-LOG.md.
+Leave alone: src/lib/speech.ts, src/lib/metrics.ts, src/components/QuickVoiceCheckModal.tsx, src/components/RuneForgePanel.tsx. Change no setting's name, default or saved value. This task only changes who can see each row.
+
+In the "Voice Verification" section, show these only when teacherMode is true. Keep each one where it is for now and keep how it works:
+1. The "Engine: ..." line beside the section heading.
+2. The "Speak First Tries" row.
+3. The "Spoken Runes (Azure)" row.
+4. The "Reset All Voice Fits" button.
+5. The "Saved Voice Adaptations (Active Across Levels)" list with its Remove buttons.
+6. The whole "Microphone & Nonsense Rune Tester" box: the Test button, the word buttons, the level bar, the PASS and MISS line, and the "Save ... for ..." row.
+
+A student (teacherMode false, Tap only mode off) still sees the "Quick Sound Check & Voice Fit" box with its "Check ..." buttons, and they still open the same Sound check.
+
+7. On the "Check ..." buttons, a student sees the tag "(Voice fit on)" in all three cases that today read "(Voice fit)", "(Adapted · number)" and "(Grace on)". In Teacher Mode the three tags stay as they are today.
+8. The rule that hides the whole section in Tap only mode for students stays as it is.
+9. Add to "Mr. Scott's decisions" in BUILD.md: "Settings, teacher rows (Mr. Scott and Claude, Dec 24, S-409): Speak First Tries, Spoken Runes, the mic tester with its Save button, the saved voice fit list and Reset All Voice Fits show only in Teacher Mode. Students keep the Sound check buttons."
+10. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
+
+Must keep working: the Sound check from Settings and from the Rune Forge, saving a voice fit inside the Sound check, the Spanish voice fit, tap mode, and every saved setting (a device keeps the Speak First Tries and Spoken Runes values it has now).
+```
+
+Done when (Mr. Scott checks):
+1. As a student, the mic part of Settings shows only the Sound check box with its Check buttons. No Speak First Tries, no Spoken Runes, no tester, no "Engine" line.
+2. Tap a Check button: the Sound check opens as before.
+3. Open Teacher Tools with your code: all the hidden rows are back and work.
+4. AI Studio says lint and build pass.
+
+Claude tests after: `tools/studio-tests/settings_check.py` (the student text list), the Sound check opens from Settings, saved values of speakFirst and speakRunes unchanged after a reload, the Forge plays the same at both sizes, console.
+
+---
+
+## S-410: the Settings screen in five student sections
+
+Status: **ready**
+Prewritten code: no (it changes what a student sees)
+Goes with: Test 180, problems 4, 5 and 6. Third of three, after S-409. Sync after this one.
+
+Why: the student screen mixes reading supports, battle choices and the tutorial in one section, some help lines are out of date, and the teacher tools sit in three places.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-410: put the Settings screen in order. Do only this task. S-408 and S-409 must already be built.
+
+Files to change: src/components/SettingsModal.tsx, src/components/ResultsScreen.tsx (one sentence), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other file. Change no setting's field name, default, saved value or behavior. This task moves rows, renames labels and restyles. Each control keeps the same handler it has now.
+
+A. Title. The screen's title reads: Settings
+
+B. Student rows. Everyone sees these five sections, in this order, each with an h3 heading with exactly this text and the data-testid shown.
+
+1. Reading (data-testid="settings-reading")
+   - "Reading Font". Help: "Changes the letters in words, captions and menus." Buttons Lexend and OpenDyslexic, as now.
+   - "Text Size". Help: "Makes the words you read bigger: Rune Forge words, battle orders and scout reports." Buttons Normal, Large, Extra Large, as now.
+   - "Spanish help (Ayuda en español)". Help text and button as now.
+
+2. Battle (data-testid="settings-battle")
+   - "Difficulty" (today "Battle Difficulty"). Everything else about this row stays: the four buttons, the Expert lock, the lines under it, and the rule that a battle can only go down.
+   - "Half Speed" (today "Focus Mode (Half Speed)"). Help: "Battles start at half speed, with calmer effects." On and Off as now.
+   - "Less Motion" (today "Reduced Motion"). Help: "Keeps cutscenes and battle effects steady." On and Off as now.
+
+3. Sound (data-testid="settings-sound")
+   - The three sliders, labeled "Voice and words", "Background sound" and "Battle effects". Same settings, same 0 to 10 range, number shown as now.
+
+4. Microphone (data-testid="settings-mic"). Hide this whole section when Tap only mode is on, for students and teachers alike.
+   - One status line: "Mic check: ready" when azureStatus is 'azure' or 'chrome'; "Mic check: getting ready" when it is 'checking'; "Mic check: off. Tap mode still works." when it is 'off'.
+   - A box headed "Check a sound" (today "Quick Sound Check & Voice Fit"). Help: "Pick a sound and say it to see if the mic hears you. You can save a voice fit for your accent or speech." Then the "Check ..." buttons, as now.
+
+5. Help (data-testid="settings-help")
+   - "Replay the tutorial" (today "Level 1 Tutorial"). Help: "Play World 1, Level 1 again with the step-by-step guide." Button "Replay tutorial", as now.
+   - The "My report" box, as now, only when a runner code is saved. Make its heading a bold label inside this section, so the section list stays at five h3 headings.
+
+Remove the old headings "Gameplay & Reading Display", "Voice Verification" and "Audio Volumes".
+
+C. Bottom bar. Keep "Teacher Tools" (or "Teacher Mode on" / "Builder Mode on") and "Done" as now. The code entry form opens just above the bottom bar, as now.
+
+D. Teacher block. Only in Teacher Mode, one block (data-testid="settings-teacher") below the Help section and above the bottom bar. Nothing a teacher uses sits above the Help section any more. Give the block one amber border and one heading style; drop the rose, emerald and purple boxes. Inside, in this order:
+   - First the row "Teacher Mode on" (or "Builder Mode on") with its "Turn off" button.
+   - Group label "Class setup": Tap only mode (no microphone); Chrome backup checker; Speak First Tries; Spoken Runes (drop "(Azure)" from the label); Rift Seal length; Read intel cards aloud; the Skin shop switch; Teacher Level Access (with its Rift Scan clear row, as now).
+   - Group label "Reports": Teacher report; Teacher Progress & Support Snapshot.
+   - Group label "Testing": Testing Tools: Rift Locks; the mic tester, headed "Microphone and made-up rune tester", with the "Engine: ..." line inside it; the saved voice fits list with "Reset All Voice Fits"; and, in Builder Mode only, Difficulty dials.
+   - Last, the change teacher code form.
+   The three group labels are plain bold labels, not h3 headings. When Tap only mode is on, the mic tester and the saved voice fits list stay hidden, with the line "Microphone settings are hidden while Tap only mode is on." in their place.
+
+E. Text size and color. In the five student sections and the bottom bar, no text is smaller than 14 px: headings, labels, help lines, button text and slider numbers. Help lines use text-slate-300 (today text-slate-400 at 12 px). Section headings are 16 px. Keep Lexend or the chosen reading font.
+
+F. ResultsScreen.tsx: the Half Speed tip says "in Settings (Focus Mode)". Change those words to "in Settings (Half Speed)". Change nothing else in that file.
+
+G. Add to "Mr. Scott's decisions" in BUILD.md: "Settings layout (Mr. Scott, Dec 24, S-410): the student Settings screen has five sections in this order: Reading, Battle, Sound, Microphone, Help. All teacher tools sit in one block below them, in the groups Class setup, Reports and Testing. A new student setting goes in one of the five sections; a new teacher setting goes in the teacher block."
+
+H. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry.
+
+Must keep working: every control does what it did before; difficulty can only go down in a battle; the Expert lock; the Español menu; the Sound check; My report and Copy my report; Teacher Tools with the code, the wrong code message and the code change form; the teacher report and Rift Scan rows; Builder Mode dials and the Balance Lab button; the existing data-testid names setting-chrome-backup, setting-seal-length and seal-length-*; saved progress and settings.
+```
+
+Done when (Mr. Scott checks):
+1. As a student, Settings reads top to bottom: Reading, Battle, Sound, Microphone, Help, then Teacher Tools and Done. It is much shorter than before.
+2. Change the font, the text size, Half Speed and one slider. Each still works.
+3. Open Settings during a battle: difficulty can go down and cannot go up.
+4. Open Teacher Tools with your code: one amber block under Help with Class setup, Reports and Testing. Turn Tap only mode on: the Microphone section goes away. Turn it off again.
+5. AI Studio says lint and build pass. Sync now, then tell Claude.
+
+Claude tests after: `tools/studio-tests/settings_check.py` at 1366 x 768 and 1093 x 614 (all lines pass), the screen height, each control changes its saved setting, Settings in a battle, tap only mode, My report with a code, Builder Mode dials, a level played at both sizes, console.
+
+---
+
 ## S-407: blend sounds, the short o sound and four World 2 words (Dec 24, learning card check)
 
 Status: **ready, on the wait list** (run it when AI Studio time opens up)

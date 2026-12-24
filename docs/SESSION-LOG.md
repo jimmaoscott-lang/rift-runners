@@ -10,7 +10,9 @@ Mr. Scott asked how to organize the Settings screen better, mostly the part stud
 
 - **Found:** almost three screens of scrolling at Chromebook size; the voice picker is dead (only Leda has recorded lines); the mic tester lets a student save a wrong reading as right with no lock (rank 2); three teacher or developer rows on the student screen; out-of-date help lines.
 - **Claude's calls (reading instruction):** Speak First Tries, Spoken Runes, the mic tester and Reset All Voice Fits go behind the teacher lock.
-- **Waiting for Mr. Scott:** a go-ahead on the new order and on removing the voice picker. No prompt is written yet. On a yes: two or three small prompts (remove and move first, then reorder and rename), Sonnet.
+- **Mr. Scott said yes.** Prompts [S-408, S-409, S-410](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) are written (no prewritten code: all three change what a student sees). New check: `tools/studio-tests/settings_check.py W H`; it fails 12 lines on today's build, as it should. The decision is in AI-STUDIO.md.
+- **Claude's calls:** students see "(Voice fit on)" in place of the three developer tags; all student text 14 px or larger; a saved non-Leda voice loads as Leda.
+- **Next:** after the sync, run the check at both sizes and the Claude tests lines of the three prompts (Sonnet).
 - Not tested: audio by ear, a real mic, a Chromebook.
 
 ---

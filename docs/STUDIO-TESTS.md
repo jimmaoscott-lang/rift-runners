@@ -19,7 +19,7 @@ Mr. Scott asked for a look at the Settings screen: it is confusing, and parts ar
 5. **(Rank 4) Out-of-date help lines.** Text Size says it scales "the target word inside the Rune Forge"; it also sizes battle orders and scout reports. Reduced Motion says it steadies cutscenes; it also calms battle effects. "Ambient Music" controls the hum (music is still on hold). "Nonsense" should read "made-up".
 6. **(Rank 4) Small grey help text.** Every help line is 12 pixel grey text.
 
-**Claude's plan (waiting for Mr. Scott's go-ahead; no prompt written yet)**
+**Claude's plan (Mr. Scott said yes, Dec 24; prompts S-408, S-409 and S-410)**
 
 Student screen, titled "Settings", in this order:
 - **Reading:** Reading Font, Text Size, Spanish help.

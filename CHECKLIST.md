@@ -15,7 +15,7 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
 **Mr. Scott's own to-do list is one page: [docs/MR-SCOTT-LIST.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).**
 
 ## Do next
-- [ ] Settings screen tidy (Test 180, Dec 24): waits for Mr. Scott's yes. Then two or three prompts: remove the voice picker; move Speak First Tries, Spoken Runes, the mic tester and Reset All Voice Fits behind the teacher lock (rank 2: the tester lets a student save a wrong reading as right); reorder and rename the student rows.
+- [ ] Settings screen tidy (Test 180, Dec 24; Mr. Scott said yes): S-408 (voice picker out), S-409 (teacher rows behind the lock; rank 2, the tester's Save button), S-410 (five student sections, one teacher block) are ready. After the sync: `tools/studio-tests/settings_check.py` at both sizes.
 
 - [x] S-298 to S-301 (Seal private result, stronger tap check, Skyport Docks Anchor badge, voice check ending) run, synced and tested (Test 139, Studio c77e4ae, Dec 19)
 

@@ -22,7 +22,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Settings screen
 
-- [ ] S1. Say yes or no to Claude's plan for the Settings screen ([Test 180](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [picture of today's screen](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/settings-student-2026-12-24.jpg)). On a yes, Claude writes the prompts.
+- [x] S1. (Done Dec 24: yes) Say yes or no to Claude's plan for the Settings screen ([Test 180](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+- [ ] S2. When you have AI Studio time: say "Run S-408", then "Run S-409", then "Run S-410" ([the prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Check each short Done when list. No voice credits, art or audio needed.
+- [ ] S3. Sync to GitHub after S-410 and tell Claude (Sonnet).
 
 ## Learning cards
 
