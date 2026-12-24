@@ -6,11 +6,11 @@ Newest entry at the top. Each session adds one entry.
 
 ## Dec 24, 2026: the Gilded Crypt clips, W7-L3 stage 4 (Opus)
 
-Studio dfa11ff, read only. [Test 175](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): 140 clips and 5 rule lines in, nothing older moved, both listening pages rebuilt. Mr. Scott keeps the white hit blink on the other towers. S-405 is not run yet.
+Studio dfa11ff, read only. [Test 175](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): 140 clips and 5 rule lines in, nothing older moved, both listening pages rebuilt. Mr. Scott keeps the white hit blink on the other towers. S-405 is skipped (Mr. Scott: the looks are fine).
 
 - **Tools:** `tools/studio-tests/w7l3/cardwords.mts`; `dump_rules.mts` now knows the "What a prefix is" card.
 
-**Start here once S-405 is synced and he pastes his listening list (Sonnet).** S-405: `apply_edits_check.py` against dfa11ff, `s403_looks.py` parts r and s, `w7l3_play.py` part b. Then fix or swap the clips he marked wrong, and close the level (golden set, stage 9).
+**Start here once he pastes his listening list (Sonnet).** Fix or swap the clips he marked wrong, then close the level (golden set, stage 9). Do not re-flag the Test 174 look problems.
 
 ## Dec 23, 2026 (ninth session): Gilded Crypt tested, W7-L3 stage 6 without the clips (Opus)
 

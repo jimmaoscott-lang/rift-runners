@@ -14,7 +14,7 @@ Run one prompt at a time, in this order. The code was tested on Studio ea4c66b.
 3. **S-397** (85 word clips and 5 rule lines). **Sync now.**
 4. **S-398** (55 clips: tap choices, base words, card words). **Sync now.**
 
-**Where it stands (Dec 23, [Test 174](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)):** S-395, S-396 and S-400 to S-403 are built and pass. S-397 and S-398 are in and pass (Test 175). Left to run: S-405.
+**Where it stands (Dec 23, [Test 174](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)):** S-395, S-396 and S-400 to S-403 are built and pass. S-397 and S-398 are in and pass (Test 175). S-405 is skipped (Mr. Scott, Dec 24). Nothing is left to run except S-404, which waits.
 
 **World batch** (needs S-396 built. The three pictures are already in the Studio. It does not wait for the clips)
 1. **S-400** (Gamma Ray, Gilded Beetle, Crystal Spider). No sync.
@@ -32,7 +32,7 @@ Then tell Claude for the stage 6 test. The listening check (stage 4) waits until
 
 ## S-405: Gamma Ray and Crystal Spider clean-up (stage 7, Dec 23, Test 174)
 
-Status: ready, not sent
+Status: **skipped. Do not run** (Mr. Scott, Dec 24: the looks are fine as they are)
 Prewritten code: yes, [studio-code/S-405](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-405)
 Goes with: W7-L3 stage 7. Run it now, then sync.
 

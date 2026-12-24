@@ -12,7 +12,7 @@ All 140 word clips and 5 rule lines are in. The sync changed only sound files an
 - **Lint and build** pass. s396 with clips 5 of 5. **Browser:** w7l3_words_play.py 24 of 24 at both sizes; w7l3_play.py parts b and c 18 of 18.
 - **[Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) rebuilt:** 140 clips under Changed only, all Gilded Crypt.
 - **[Learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) rebuilt** with the five prefix cards. Page test: all pass. The builder missed the "What a prefix is" card at first, because it belongs to no lock; fixed.
-- **S-405 is not in this build.** It is still ready to run.
+- **S-405 is skipped** (Mr. Scott, Dec 24: the looks are fine). Test 174 problems 1 to 3 are closed as they are.
 
 **Ranked problems:** none found by the checks. AI Studio needed several tries for six clips, so listen closely to **preploon and misflotch** (6 tries), **misuse and healed** (4), **misjudge and disvump** (3).
 

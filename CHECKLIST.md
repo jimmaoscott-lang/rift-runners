@@ -631,7 +631,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Mr. Scott: Gilded Crypt Words batch S-395 to S-398 (in, Dec 23, Studio dfa11ff)
   - [x] Mr. Scott: Gilded Crypt World batch S-400 to S-403 (in, Dec 23, Studio bd431ac)
   - [x] W7-L3 stage 6, all but the clips (Claude, Dec 23, Test 174): no rank 1 or 2 problem
-  - [ ] Mr. Scott: run S-405 (ray and spider look fix), then sync
+  - [x] S-405 skipped (Mr. Scott, Dec 24: the looks are fine)
   - [ ] Mr. Scott: listen to the 140 Gilded Crypt clips and check the five prefix cards
   - [x] Mr. Scott decided (Dec 24): leave the white hit blink on the other towers
   - [x] W7-L3 stage 4 (Claude, Dec 24, Test 175): Words batch checked, rebuilt the listening page and the learning card page

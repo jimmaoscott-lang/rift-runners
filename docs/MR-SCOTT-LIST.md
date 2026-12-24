@@ -11,8 +11,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] 1b. Done Dec 23. The three sprites are in. They all look good.
 - [x] 1c. Done Dec 23. All the clips are recorded and in.
 - [x] 1d. Done Dec 23. The World batch, S-400 to S-403, is in and passes.
-- [ ] 1d2. **Next for you:** in AI Studio say "Run S-405", then sync. It is a small look fix for the ray and the spider ([STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
-- [ ] 1d3. **Listen to the 140 new clips** on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): tick Changed only, press Play changed, mark the bad ones Wrong, press Copy my list, paste it to Claude. Listen closely to preploon, misflotch, misuse, healed, misjudge and disvump.
+- [x] 1d2. S-405 is skipped (Dec 24). You looked, and the ray and the spider are fine.
+- [ ] 1d3. **Next for you: listen to the 140 new clips** on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): tick Changed only, press Play changed, mark the bad ones Wrong, press Copy my list, paste it to Claude. Listen closely to preploon, misflotch, misuse, healed, misjudge and disvump.
 - [ ] 1d4. Check the five prefix cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - [ ] 1e. Do not run S-404 yet. Claude tests it with robot voices about January 1 and tells you when it is ready.
 
