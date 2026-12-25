@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 198: short e, o and u on the mic (Studio c9fefcf, December 25); prompt S-446
+
+A second real voice read 12 words right and with the long vowel. The page was one build old (a5b1dcb), so Claude ran the saved answers through the newest code. Nothing had to be read again.
+
+| Second real voice, newest code | Accepted | Not accepted |
+|---|---|---|
+| Read right, 28 | 27 | 1 (net) |
+| Read with the long vowel, 24 | 2 (seend, stope) | 22 |
+
+1. (Rank 3, sure, fixed by S-446) **A long e passes for short e and short i before n or m** ("peen" for pen, "feen" for fin). An old rule took a long e as close enough there. The checker does hear it.
+2. (Rank 4, fairly sure, no change) **A right "net" was refused once in 4.** The checker heard a short u first. A robot voice saying "nut" gives almost the same answer, so a softer rule would let "nut" pass. Watch for it with students.
+3. (Rank 4, sure, no change) "Stope" for stop passed 1 of 2, and "joamp" for jump passed 2 of 2. The checker's first guess was the right short vowel, so the game has nothing to go on. Tap mode is the firm check.
+
+| Ten robot voices, 18 words with short e or i before n or m | Pass | Sound check | Miss |
+|---|---|---|---|
+| Said with a long e (180), now | 133 | 0 | 47 |
+| Said with a long e (180), with S-446 | 43 | 35 | 102 |
+| Read right (180), now and with S-446 | 150 | 0 | 30 |
+
+S-446 against 10,923 saved answers in three mic modes: only wrong readings changed, except one right "pin" (Dec 6) that now opens a Sound check. That reading is why a close short vowel gets a Sound check in place of a miss. Lint and build pass. In the real mic page with saved answers: 5 of 5 as planned.
+
+**Left as is:** ng and nk words, made-up words, and "pin" for pen. With the Spanish voice fit, a short i word said with a long e still passes. 30 of 180 right robot readings are refused with or without the fix; this may be the robot voices.
+
+**Limits:** two real voices and robot voices. No students, no accents. The -ed ending is not tested yet. Build C is not part of this test.
+
+---
+
 ## Test 197: AI Studio's mic ideas, checked against the code (Studio c9fefcf, December 25)
 
 No game test and no change. Mr. Scott asked AI Studio for mic ideas and asked Claude to judge them. The verdict is on one page: [Parked Mic Fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md).

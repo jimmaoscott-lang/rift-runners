@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (thirtieth part, Opus): short e, o and u read; S-446 written
+
+Studio c9fefcf, read only. [Test 198](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- Mr. Scott sent a second real voice reading 12 words (`tools/studio-tests/mic-fixtures/2026-12-25b.json`, scores only). The page was one build old; the saved answers were run through the newest code, so nothing is redone.
+- **Decided (Claude):** a clear long e before n or m is a miss, or one Sound check when a short vowel is close behind. "Net" heard as "nut" stays as it is.
+- Robot voice run: 500 answers, about 28 cents, in `tools/robot-voice-test/2026-12-25-long-e/`. Three clips at a time worked with no errors on the Standard plan.
+- The parked mic list is untouched; S-446 is a separate reading rule.
+- Not tested: Build C, -ed endings, students, accents.
+
+**Start here next (Sonnet):** compare the Studio with studio-code/S-446, rebuild the mic test page, then test Build C (S-441 to S-443).
+
+---
+
 ## Dec 25, 2026 (twenty-ninth part): AI Studio's mic ideas judged and parked
 
 Studio c9fefcf, read only. [Test 197](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

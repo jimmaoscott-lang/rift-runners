@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Nothing is waiting to be run.** S-441 to S-445 are in the Studio (c9fefcf); do not run them again. S-444 and S-445 are tested ([Test 196](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); Claude still tests S-441 to S-443. Everything through S-440 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+**Waiting: one mic fix, S-446 (run now, then sync).** S-441 to S-445 are in the Studio (c9fefcf); do not run them again. S-444 and S-445 are tested ([Test 196](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); Claude still tests S-441 to S-443. Everything through S-440 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
 
 ---
 
@@ -21,6 +21,38 @@ PASTE INTO AI STUDIO:
 CLAUDE TESTS AFTER:
 <what Claude checks in the next session>
 ```
+
+---
+
+## S-446: Peen for pen is a miss
+
+Status: ready
+Prewritten code: yes, [studio-code/S-446](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-446)
+Goes with: [Test 198](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. By itself. **Sync now.**
+
+Why: "seend" for send was accepted, and robot voices show the same for pen, fin and 16 more words.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-446: Peen for pen is a miss. Do only this task.
+
+This is prewritten code: copy studio-code/S-446 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/speech.ts: use speech.ts.edits.txt.
+Leave alone: every other file and every other speech rule. Voice fits, Spanish supports, the Sound check screen, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- When a word has short e or short i before n or m and the mic clearly hears a long e (peen for pen, feen for fin), it is a miss, or one Sound check when a short e or short i is close behind. "Pin" for pen still passes, words with ng and nk keep the old rule, and with the Spanish voice fit on a short i word passes as before. (Claude, Dec 25, S-446)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-446: long e before n or m is a miss or a Sound check (studio-code/S-446)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. **Sync now.**
+3. With a headset, when send, pen or fin comes up: the right word passes, and the long e ("seend") is a miss or opens a Sound check.
+
+Claude tests after: Studio equals studio-code/S-446; `cmp.mts` on every saved answer; rebuild the mic test page.
 
 ---
 

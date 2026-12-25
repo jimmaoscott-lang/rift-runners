@@ -1,0 +1,45 @@
+EDITS FOR src/lib/speech.ts  (4 edits)
+Written and tested by Claude on Studio commit c9fefcf. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 1876) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  const vowelPass =
+----- REPLACE it with this exact text -----
+
+  // S-446: "peen" for pen, "feen" for fin. Before n or m the checker's clear first guess is a long e. It is a miss, or one Sound
+  // check when a short e or short i is close behind. Pin for pen still passes. Not before ng or nk, and with the Spanish voice
+  // fit a short i said as a long e passes as before.
+  const longEGuess =
+    !isRune && !offGuess && (want === 'ɛ' || (want === 'ɪ' && !spanishL1)) && top === 'i' && ['n', 'm'].includes(ph[vi + 1]?.p || '') && (bestList[0]?.score || 0) >= 95;
+  const longENear = longEGuess && bestList.some((b) => ['ɪ', 'ɛ'].includes(b.p) && (b.score || 0) >= 80);
+  const longEBeforeNasal = longEGuess && !longENear;
+
+  const vowelPass =
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 1888) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    !longABeforeNasal &&
+    (offGuess
+----- REPLACE it with this exact text -----
+    !longABeforeNasal &&
+    !longEBeforeNasal &&
+    (offGuess
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 2743) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const isBorderlineVowel = !topOther && vs >= 34;
+----- REPLACE it with this exact text -----
+    const isBorderlineVowel = !topOther && !longEBeforeNasal && vs >= 34;
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 2716) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ...(vowelDoubt || orDoubt ? { doubt: { expected: rControlled ? explicitKey : ipaToPlainSound(want) || want, heard: doubtHeard } } : {}),
+----- REPLACE it with this exact text -----
+      ...(vowelDoubt || orDoubt || longENear ? { doubt: { expected: rControlled ? explicitKey : ipaToPlainSound(want) || want, heard: doubtHeard } } : {}),
+----- END EDIT -----

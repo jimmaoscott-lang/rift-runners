@@ -158,7 +158,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude (Opus): W7-L5 stage 6: the test, the alarms list, sprite gaps (spots measured in [Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)), then Build C
   - [x] W7-L5 stage 6 passes ([Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Dec 25, Studio 4c4a225); Mr. Scott marked none of the 26 clips wrong
   - [x] (Done Dec 25, Studio c9fefcf, both pass, [Test 196](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: mic fixes S-444 and S-445, one sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [Test 195](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
-  - [ ] Mic: short e, o and u read with the long vowel (the Dec 25 file that arrived is the short a and i set from Test 195; the words to read are in M2 on Mr. Scott's list); -ed endings the same way
+  - [x] Claude: read the short e, o and u mic file (Dec 25, [Test 198](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); one gap found, S-446
+  - [ ] Mr. Scott: mic fix S-446, then sync ([prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [ ] Mic: -ed endings read right and wrong (Mr. Scott records, Claude reads the file)
   - [x] Mr. Scott: W7-L5 Build C, S-441, S-442 and S-443, one sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [x] Claude: the speech checker takes words up to 20 letters, so misunderstand works ([Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Dec 25)
   - [ ] Mr. Scott: play Keeper Throne on Normal and Expert, 10 words on the mic (stage 8)
