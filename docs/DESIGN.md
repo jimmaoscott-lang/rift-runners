@@ -1243,7 +1243,7 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **Scout reports in World 8 ask inference questions.** Each report leaves one thing unsaid; the question asks the student to work it out from the clues. 3 to 4 sentences.
 - **Names in the reading text:** Photon Cannon "the light cannon" (ph waits for W8-L2), "the rift wraith", "the void hulk" or "the hulk", "the outside road", "the inside road", "the crack", "the rift edge", "the camp". The checker cannot read armor, danger, covered or narrow with the patterns taught, so no card uses them.
 - **Reading text:** [docs/W8-L1-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-ORDERS.md): 48 battle orders, 16 phrases, 6 scout reports, card text. 0 flags.
-- **Game calls made with the reading and the balance in mind (Claude):** two roads side by side with a crack between them, so one wide blast can reach both; the planned Photon Cannon, Rift Wraith and Void Hulk numbers kept; one Rift Wraith and one Vault Drake fewer in most waves than the first mix, so a plan with little light still has a chance on Easy. Not approved yet: the map, the phrase share, the card name and the looks wait for Mr. Scott's answers (brief, section 13).
+- **Game calls made with the reading and the balance in mind (Claude):** two roads side by side with a crack between them, so one wide blast can reach both; the planned Photon Cannon, Rift Wraith and Void Hulk numbers kept; one Rift Wraith and one Vault Drake fewer in most waves than the first mix, so a plan with little light still has a chance on Easy. Mr. Scott approved the map idea, the phrase share, the card name and both looks (Dec 25).
 
 ## Word clip voices (Dec 21, 2026)
 

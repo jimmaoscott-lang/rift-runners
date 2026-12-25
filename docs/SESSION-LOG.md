@@ -15,7 +15,9 @@ Studio 41341d5, read only, unchanged since Test 199.
 - **Balance on the sketch:** 0.12 / 0.28 / 0.32 / 0.36. Expert can be won with no Photon Cannon and with no Ion Beam. Rule 3 and the ground-hold check pass.
 - Not tested: nothing was built or played; phrase cards are new code and new to students; the Ion Beam row of Rule 3 is noisy.
 
-**Start here next (Opus):** read his four answers, then stage 1b on the painted map.
+- **Mr. Scott answered all four questions yes (Dec 25):** the map, phrase cards at about 1 in 4, "the light cannon", both looks.
+
+**Start here next (Opus):** stage 1b on the painted map.
 
 ---
 

@@ -2,11 +2,11 @@
 
 One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 41341d5).
 
-**Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and waits for you.
+**Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and approved. It needs your painted map.
 
 ## Now: World 8 Level 1, Rift Edge
 
-- [ ] R1. Answer Claude's four questions about Rift Edge ([brief, section 13](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)).
+- [x] R1. (Done Dec 25: yes to all four) Claude's questions about Rift Edge ([brief, section 13](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)).
 - [ ] R2. Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L1-A), sync, and tell Claude.
 - [ ] R3. Any time after that: the three pictures ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-B to D): Photon Cannon, Rift Wraith, Void Hulk.
 

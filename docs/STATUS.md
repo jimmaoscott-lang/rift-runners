@@ -26,6 +26,6 @@ Updated December 25, 2026. Newest Studio commit: 41341d5 (Dec 25: everything thr
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott:** answer the four Rift Edge questions ([brief, section 13](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)), then paint and sync the map ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-A).
+- **Mr. Scott:** paint and sync the Rift Edge map (all four Rift Edge questions answered yes, Dec 25) ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-A).
 - **Claude (Opus), after the map:** Rift Edge stage 1b (trace the map, rerun the balance), then stage 2 (the code).
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

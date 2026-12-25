@@ -199,6 +199,8 @@ The world is dark, so the art request asks for middle grey brown rock, never bla
 
 ## 13. Questions for Mr. Scott
 
+**Mr. Scott answered Dec 25: yes to all four.** The map idea, phrase cards at about 1 Forge card in 4 (paying for two words), "the light cannon" on the reading cards, and both creature looks are approved.
+
 1. **The map.** Two roads side by side, like the two lanes of a highway, with a glowing crack between them. They meet only at the camp. Good for the first World 8 map?
 2. **Phrase cards.** About 1 Forge card in 4 is a short phrase instead of a word. It pays for two words. Mic: read it aloud. Tap: hear three phrases and pick the match. No timer. Good, or would you want more or fewer than 1 in 4 for your students?
 3. **The name on the cards.** The tower button says Photon Cannon. The reading cards say "the light cannon", because ph is taught on the next level. Fine?
