@@ -1,0 +1,61 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (2 edits)
+Written and tested by Claude on Studio commit 28b7d43. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 16632; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const riftLabelY = this.riftPos.y - 62 < 130 ? this.riftPos.y + 74 : this.riftPos.y - 62;
+    // S-363: on Overlord Spire the label sits to the right of the gate, clear of the road and the boss's name bar.
+    const riftBesideGate = this.level.id === 'w6-l5';
+    this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : this.riftPos.x + 28,
+      riftBesideGate ? this.riftPos.y + 20 : riftLabelY,
+      riftLabel,
+      '#d946ef',
+      '#fdf4ff'
+----- REPLACE it with this exact text -----
+    const riftLabelY = this.riftPos.y - 62 < 130 ? this.riftPos.y + 74 : this.riftPos.y - 62;
+    // S-363: on Overlord Spire the label sits to the right of the gate, clear of the road and the boss's name bar.
+    const riftBesideGate = this.level.id === 'w6-l5';
+    // S-438: on Keeper Throne it sits on the wall to the right of the door, clear of the steps, the road and the boss's name bar.
+    const riftOnWall = this.level.id === 'w7-l5';
+    this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : this.riftPos.x + 28,
+      riftBesideGate ? this.riftPos.y + 20 : riftOnWall ? this.riftPos.y + 42 : riftLabelY,
+      riftLabel,
+      '#d946ef',
+      '#fdf4ff'
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 16651; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // S-401: Gilded Crypt has the same lantern; its road runs closer above, so the badge sits a little lower beside the post.
+    // S-421: Shifting Sands has the lantern too; the badge sits beside it, as at Gilded Crypt.
+    const anchorBesideLamp = this.level.id === 'w7-l2' || this.level.id === 'w7-l3' || this.level.id === 'w7-l4';
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      anchorBesideLamp ? this.campPos.x - 140 : this.campPos.x,
+      anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
+      anchorLabel,
+      this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+      '#ecfeff'
+----- REPLACE it with this exact text -----
+    // S-401: Gilded Crypt has the same lantern; its road runs closer above, so the badge sits a little lower beside the post.
+    // S-421: Shifting Sands has the lantern too; the badge sits beside it, as at Gilded Crypt.
+    const anchorBesideLamp = this.level.id === 'w7-l2' || this.level.id === 'w7-l3' || this.level.id === 'w7-l4';
+    // S-438: Keeper Throne's road comes in from the left, so there the badge sits to the right of the lamp, over the crates.
+    const anchorRightOfLamp = this.level.id === 'w7-l5';
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : this.campPos.x,
+      anchorRightOfLamp ? this.campPos.y - 54 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
+      anchorLabel,
+      this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+      '#ecfeff'
+----- END EDIT -----

@@ -1,0 +1,443 @@
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' s437/src/data/buildGround.ts s438/src/data/buildGround.ts
+--- s437/src/data/buildGround.ts	2026-12-25 00:05:23.000000000 +0000
++++ s438/src/data/buildGround.ts	2026-12-25 00:05:24.357524706 +0000
+@@ -3360,8 +3360,100 @@
+     [53, 159],
+   ];
+ 
+-// S-434: Keeper Throne (W7-L5) stands in on Shifting Sands' map until the World batch, so it shares that ground.
+-BUILD_GROUND['w7-l5'] = BUILD_GROUND['w7-l4'];
++// S-438: Keeper Throne (W7-L5) tower ground, made from the traced map: the stone floor minus the wall, the throne steps and the
++// sunken floor (20 px grid).
++BUILD_GROUND['w7-l5'] = [
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [0, 60, 100, 159],
++    [0, 61, 100, 160],
++    [0, 61, 100, 160],
++    [0, 61, 100, 160],
++    [0, 61, 100, 160],
++    [0, 61, 100, 160],
++    [0, 61, 100, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 15, 16, 21, 22, 30, 31, 160],
++    [0, 14, 18, 19, 23, 30, 31, 160],
++    [0, 12, 23, 29, 32, 106, 111, 160],
++    [0, 11, 25, 27, 32, 106, 111, 160],
++    [3, 8, 32, 106, 111, 160],
++    [33, 106, 111, 160],
++    [34, 106, 111, 160],
++    [34, 106, 111, 119, 121, 160],
++    [35, 106, 111, 117, 122, 160],
++    [37, 106, 113, 115, 123, 160],
++    [41, 106, 123, 160],
++    [43, 106, 123, 160],
++    [43, 105, 123, 160],
++    [44, 104, 123, 160],
++    [45, 103, 123, 160],
++    [46, 102, 123, 160],
++    [49, 102, 123, 160],
++    [51, 102, 122, 160],
++    [52, 102, 121, 160],
++    [53, 102, 122, 160],
++    [54, 102, 122, 160],
++    [54, 103, 121, 160],
++    [54, 104, 121, 160],
++    [54, 112, 121, 160],
++    [54, 113, 121, 160],
++    [54, 112, 121, 159],
++  ];
+ 
+ // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+ export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' s437/src/data/level1.ts s438/src/data/level1.ts
+--- s437/src/data/level1.ts	2026-12-25 00:05:24.094022457 +0000
++++ s438/src/data/level1.ts	2026-12-25 00:05:24.356995575 +0000
+@@ -15518,6 +15518,229 @@
+   },
+ };
+ 
++// S-438 (Claude, Dec 24): Keeper Throne waves. The first Vault Drake comes alone at the end of Wave 1. The Vault Keeper walks in
++// Wave 7 only when it is the Final Wave (finalOnly), with Vault Drakes right behind it. Easy has its own list (0.6 of the counts),
++// and so has Normal (one Vault Drake in Waves 3 and 4). Source: tools/power-plan/step9w7l5/waves_traced.json in the director's
++// repo. Do not change without Claude.
++export const W7_L5_WAVES: WaveDef[] = [
++  {
++    hp: 1,
++    groups: [
++      { type: 'tombswarm', count: 6, gap: 0.4 },
++      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 2.2 },
++      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 10.4 },
++    ],
++  },
++  {
++    hp: 1.18,
++    groups: [
++      { type: 'sandwraith', count: 2, gap: 0.9 },
++      { type: 'jettrooper', count: 4, gap: 0.6, delay: 2.2 },
++      { type: 'glyphwisp', count: 2, gap: 0.5, delay: 4.4 },
++      { type: 'gildedbeetle', count: 1, gap: 1.9, delay: 6.6 },
++    ],
++  },
++  {
++    hp: 1.4,
++    groups: [
++      { type: 'runegolem', count: 1, gap: 2 },
++      { type: 'shadowtwin', count: 2, gap: 1, delay: 2.2 },
++      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 4.4 },
++      { type: 'gildedbeetle', count: 2, gap: 1.9, delay: 6.6 },
++    ],
++  },
++  {
++    hp: 1.65,
++    groups: [
++      { type: 'sandwraith', count: 2, gap: 0.9 },
++      { type: 'crystalspider', count: 2, gap: 0.9, delay: 2.2 },
++      { type: 'gundrone', count: 5, gap: 0.7, delay: 4.4 },
++      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 6.6 },
++      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 1.95,
++    groups: [
++      { type: 'vaultdrake', count: 2, gap: 0.9 },
++      { type: 'shadowtwin', count: 2, gap: 1, delay: 2.2 },
++      { type: 'gildedbeetle', count: 2, gap: 1.9, delay: 4.4 },
++      { type: 'tombswarm', count: 8, gap: 0.4, delay: 6.6 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
++      { type: 'jettrooper', count: 4, gap: 0.6, delay: 11 },
++    ],
++  },
++  {
++    hp: 2.25,
++    groups: [
++      { type: 'sandwraith', count: 3, gap: 0.9 },
++      { type: 'shadowtwin', count: 3, gap: 1, delay: 2.2 },
++      { type: 'crystalspider', count: 2, gap: 0.9, delay: 4.4 },
++      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 6.6 },
++      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 8.8 },
++      { type: 'gundrone', count: 5, gap: 0.7, delay: 11 },
++    ],
++  },
++  {
++    hp: 2.6,
++    groups: [
++      { type: 'gildedbeetle', count: 3, gap: 1.9 },
++      { type: 'sandwraith', count: 3, gap: 0.9, delay: 2.2 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 4.4 },
++      { type: 'shadowtwin', count: 3, gap: 1, delay: 6.6 },
++      { type: 'vaultkeeper', count: 1, gap: 1, delay: 8.8, finalOnly: true },
++      { type: 'vaultdrake', count: 3, gap: 0.9, delay: 10.8 },
++      { type: 'jettrooper', count: 4, gap: 0.6, delay: 13.2 },
++    ],
++  },
++];
++
++export const W7_L5_WAVES_EASY: WaveDef[] = [
++  {
++    hp: 1,
++    groups: [
++      { type: 'tombswarm', count: 4, gap: 0.4 },
++      { type: 'vaultguardian', count: 1, gap: 1.8, delay: 2.2 },
++      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 10.4 },
++    ],
++  },
++  {
++    hp: 1.18,
++    groups: [
++      { type: 'sandwraith', count: 1, gap: 0.9 },
++      { type: 'jettrooper', count: 2, gap: 0.6, delay: 2.2 },
++      { type: 'glyphwisp', count: 1, gap: 0.5, delay: 4.4 },
++      { type: 'gildedbeetle', count: 1, gap: 1.9, delay: 6.6 },
++    ],
++  },
++  {
++    hp: 1.4,
++    groups: [
++      { type: 'runegolem', count: 1, gap: 2 },
++      { type: 'shadowtwin', count: 1, gap: 1, delay: 2.2 },
++      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 4.4 },
++      { type: 'gildedbeetle', count: 1, gap: 1.9, delay: 6.6 },
++    ],
++  },
++  {
++    hp: 1.65,
++    groups: [
++      { type: 'sandwraith', count: 1, gap: 0.9 },
++      { type: 'crystalspider', count: 1, gap: 0.9, delay: 2.2 },
++      { type: 'gundrone', count: 3, gap: 0.7, delay: 4.4 },
++      { type: 'vaultguardian', count: 1, gap: 1.8, delay: 6.6 },
++      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 1.95,
++    groups: [
++      { type: 'vaultdrake', count: 2, gap: 0.9 },
++      { type: 'shadowtwin', count: 1, gap: 1, delay: 2.2 },
++      { type: 'gildedbeetle', count: 1, gap: 1.9, delay: 4.4 },
++      { type: 'tombswarm', count: 5, gap: 0.4, delay: 6.6 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
++      { type: 'jettrooper', count: 2, gap: 0.6, delay: 11 },
++    ],
++  },
++  {
++    hp: 2.25,
++    groups: [
++      { type: 'sandwraith', count: 2, gap: 0.9 },
++      { type: 'shadowtwin', count: 2, gap: 1, delay: 2.2 },
++      { type: 'crystalspider', count: 1, gap: 0.9, delay: 4.4 },
++      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 6.6 },
++      { type: 'vaultguardian', count: 1, gap: 1.8, delay: 8.8 },
++      { type: 'gundrone', count: 3, gap: 0.7, delay: 11 },
++    ],
++  },
++  {
++    hp: 2.6,
++    groups: [
++      { type: 'gildedbeetle', count: 2, gap: 1.9 },
++      { type: 'sandwraith', count: 2, gap: 0.9, delay: 2.2 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 4.4 },
++      { type: 'shadowtwin', count: 2, gap: 1, delay: 6.6 },
++      { type: 'vaultkeeper', count: 1, gap: 1, delay: 8.8, finalOnly: true },
++      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 10.8 },
++      { type: 'jettrooper', count: 2, gap: 0.6, delay: 13.2 },
++    ],
++  },
++];
++
++export const W7_L5_WAVES_NORMAL: WaveDef[] = [
++  {
++    hp: 1,
++    groups: [
++      { type: 'tombswarm', count: 6, gap: 0.4 },
++      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 2.2 },
++      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 10.4 },
++    ],
++  },
++  {
++    hp: 1.18,
++    groups: [
++      { type: 'sandwraith', count: 2, gap: 0.9 },
++      { type: 'jettrooper', count: 4, gap: 0.6, delay: 2.2 },
++      { type: 'glyphwisp', count: 2, gap: 0.5, delay: 4.4 },
++      { type: 'gildedbeetle', count: 1, gap: 1.9, delay: 6.6 },
++    ],
++  },
++  {
++    hp: 1.4,
++    groups: [
++      { type: 'runegolem', count: 1, gap: 2 },
++      { type: 'shadowtwin', count: 2, gap: 1, delay: 2.2 },
++      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 4.4 },
++      { type: 'gildedbeetle', count: 2, gap: 1.9, delay: 6.6 },
++    ],
++  },
++  {
++    hp: 1.65,
++    groups: [
++      { type: 'sandwraith', count: 2, gap: 0.9 },
++      { type: 'crystalspider', count: 2, gap: 0.9, delay: 2.2 },
++      { type: 'gundrone', count: 5, gap: 0.7, delay: 4.4 },
++      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 6.6 },
++      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 1.95,
++    groups: [
++      { type: 'vaultdrake', count: 2, gap: 0.9 },
++      { type: 'shadowtwin', count: 2, gap: 1, delay: 2.2 },
++      { type: 'gildedbeetle', count: 2, gap: 1.9, delay: 4.4 },
++      { type: 'tombswarm', count: 8, gap: 0.4, delay: 6.6 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
++      { type: 'jettrooper', count: 4, gap: 0.6, delay: 11 },
++    ],
++  },
++  {
++    hp: 2.25,
++    groups: [
++      { type: 'sandwraith', count: 3, gap: 0.9 },
++      { type: 'shadowtwin', count: 3, gap: 1, delay: 2.2 },
++      { type: 'crystalspider', count: 2, gap: 0.9, delay: 4.4 },
++      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 6.6 },
++      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 8.8 },
++      { type: 'gundrone', count: 5, gap: 0.7, delay: 11 },
++    ],
++  },
++  {
++    hp: 2.6,
++    groups: [
++      { type: 'gildedbeetle', count: 3, gap: 1.9 },
++      { type: 'sandwraith', count: 3, gap: 0.9, delay: 2.2 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 4.4 },
++      { type: 'shadowtwin', count: 3, gap: 1, delay: 6.6 },
++      { type: 'vaultkeeper', count: 1, gap: 1, delay: 8.8, finalOnly: true },
++      { type: 'vaultdrake', count: 3, gap: 0.9, delay: 10.8 },
++      { type: 'jettrooper', count: 4, gap: 0.6, delay: 13.2 },
++    ],
++  },
++];
++
+ export const W7_LEVEL5: LevelConfig = {
+   ...W7_LEVEL4,
+   id: 'w7-l5',
+@@ -15535,6 +15758,57 @@
+   realWords: W7_L5_REAL_WORDS,
+   runes: W7_L5_RUNES,
+   cutscenes: W7_L5_CUTSCENES,
++  // S-438: the Keeper Throne map, traced from the painting (Dec 24). One rift, the door behind the throne, and one road: down the
++  // throne steps, across the room in one long stretch, and round two bends to the camp (the Rift Anchor). The north wall, the
++  // throne steps and the sunken floor are no-build. Do not change a point without Claude.
++  backdropImage: '/src/assets/images/map_w7_l5_keeper_throne_1798154550000.jpg',
++  pathUv: [
++    [0.5, 0.0639], [0.5, 0.2096], [0.4812, 0.243], [0.425, 0.243], [0.335, 0.243], [0.2788, 0.243],
++    [0.26, 0.2763], [0.26, 0.427], [0.2788, 0.4604], [0.335, 0.4604], [0.6657, 0.4604], [0.722, 0.4604],
++    [0.7407, 0.4937], [0.7407, 0.6483], [0.722, 0.6816], [0.578, 0.6816], [0.5593, 0.7149], [0.5593, 0.8452],
++    [0.578, 0.8785], [0.6786, 0.8785],
++  ],
++  extraPathsUv: [],
++  riftUv: [0.5, 0.0639],
++  extraRiftsUv: [],
++  campUv: [0.6786, 0.8785],
++  wardenUv: [0.615, 0.953],
++  noBuildPolys: [
++    {
++      label: "No tower can stand on the sunken floor",
++      points: [
++        [0, 0.7545], [0.0214, 0.7621], [0.0429, 0.7673], [0.0714, 0.7481], [0.0964, 0.7136], [0.1179, 0.7315],
++        [0.1357, 0.7136], [0.15, 0.7545], [0.1786, 0.7647], [0.1914, 0.7072], [0.2036, 0.7647], [0.2143, 0.7992],
++        [0.2357, 0.8184], [0.2643, 0.8312], [0.275, 0.8593], [0.2857, 0.8824], [0.3143, 0.9015], [0.3321, 0.9271],
++        [0.3414, 0.9527], [0.3357, 1], [0, 1],
++      ],
++    },
++    {
++      label: "The north wall",
++      points: [
++        [0, 0], [1, 0], [1, 0.1381], [0, 0.1381],
++      ],
++    },
++    {
++      label: "No tower can stand on the throne steps",
++      points: [
++        [0.3807, 0.1279], [0.6229, 0.1279], [0.6229, 0.2123], [0.3807, 0.2123],
++      ],
++    },
++  ],
++  startCrystals: 880,
++  defenders: [...W7_LEVEL4.defenders, 'phasesniper'],
++  // The first specialty of the Arc Lance, the Gamma Ray, the Ion Beam and the Phase Sniper opens in World 8 (S-144 reward rule).
++  lockedSpecs: { arclance: 'a', gammaray: 'a', ion: 'a', phasesniper: 'a' },
++  // The Chrono Tower does two fifths of its harm here, as at Gilded Crypt and Shifting Sands. Its slow is unchanged.
++  trapPower: { chrono: 0.4 },
++  waves: W7_L5_WAVES,
++  wavesByDifficulty: { easy: W7_L5_WAVES_EASY, normal: W7_L5_WAVES_NORMAL },
++  // S-438: health from the smart plans on the traced map (Dec 24; Expert judged with a 95% reader), and 10% more creatures
++  // on Expert (Mr. Scott's rule for World 7). Do not change without Claude.
++  balance: { easy: 0.2, normal: 0.32, hard: 0.36, expert: 0.38 },
++  countScale: { expert: 1.1 },
++  enemiesSummary: 'Vault Drakes that shots go past, and the Vault Keeper that turns to sand',
+ };
+ 
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' s437/src/game/CanvasBattleEngine.ts s438/src/game/CanvasBattleEngine.ts
+--- s437/src/game/CanvasBattleEngine.ts	2026-12-25 00:05:24.165051486 +0000
++++ s438/src/game/CanvasBattleEngine.ts	2026-12-25 00:05:24.364946563 +0000
+@@ -16632,10 +16632,12 @@
+     const riftLabelY = this.riftPos.y - 62 < 130 ? this.riftPos.y + 74 : this.riftPos.y - 62;
+     // S-363: on Overlord Spire the label sits to the right of the gate, clear of the road and the boss's name bar.
+     const riftBesideGate = this.level.id === 'w6-l5';
++    // S-438: on Keeper Throne it sits on the wall to the right of the door, clear of the steps, the road and the boss's name bar.
++    const riftOnWall = this.level.id === 'w7-l5';
+     this.drawWorldPill(
+       ctx,
+-      riftBesideGate ? this.riftPos.x + 400 : this.riftPos.x + 28,
+-      riftBesideGate ? this.riftPos.y + 20 : riftLabelY,
++      riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : this.riftPos.x + 28,
++      riftBesideGate ? this.riftPos.y + 20 : riftOnWall ? this.riftPos.y + 42 : riftLabelY,
+       riftLabel,
+       '#d946ef',
+       '#fdf4ff'
+@@ -16651,11 +16653,13 @@
+     // S-401: Gilded Crypt has the same lantern; its road runs closer above, so the badge sits a little lower beside the post.
+     // S-421: Shifting Sands has the lantern too; the badge sits beside it, as at Gilded Crypt.
+     const anchorBesideLamp = this.level.id === 'w7-l2' || this.level.id === 'w7-l3' || this.level.id === 'w7-l4';
++    // S-438: Keeper Throne's road comes in from the left, so there the badge sits to the right of the lamp, over the crates.
++    const anchorRightOfLamp = this.level.id === 'w7-l5';
+     const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+     this.drawWorldPill(
+       ctx,
+-      anchorBesideLamp ? this.campPos.x - 140 : this.campPos.x,
+-      anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
++      anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : this.campPos.x,
++      anchorRightOfLamp ? this.campPos.y - 54 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
+       anchorLabel,
+       this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+       '#ecfeff'
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.git' s437/src/game/sprites.ts s438/src/game/sprites.ts
+--- s437/src/game/sprites.ts	2026-12-25 00:05:24.166248589 +0000
++++ s438/src/game/sprites.ts	2026-12-25 00:05:24.357801943 +0000
+@@ -154,7 +154,7 @@
+   'w7-l2': '/src/assets/images/map_w7_l2_rune_hall_1797982119678.jpg', // S-387
+   'w7-l3': '/src/assets/images/map_w7_l3_gilded_crypt_1798047647733.jpg', // S-401
+   'w7-l4': '/src/assets/images/map_w7_l4_shifting_sands_1798099627608.jpg', // S-421
+-  'w7-l5': '/src/assets/images/map_w7_l4_shifting_sands_1798099627608.jpg', // S-434: stand-in until the World batch
++  'w7-l5': '/src/assets/images/map_w7_l5_keeper_throne_1798154550000.jpg', // S-438
+ };
+ 
+ export const SPRITE_URLS: Record<SpriteKey, string> = {

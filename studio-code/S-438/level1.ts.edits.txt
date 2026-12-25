@@ -1,0 +1,313 @@
+EDITS FOR src/data/level1.ts  (2 edits)
+Written and tested by Claude on Studio commit 28b7d43. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 15518; inside: export const W7_L5_CUTSCENES: Record<CutsceneId, CutsceneScript> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  },
+};
+
+export const W7_LEVEL5: LevelConfig = {
+  ...W7_LEVEL4,
+  id: 'w7-l5',
+----- REPLACE it with this exact text -----
+  },
+};
+
+// S-438 (Claude, Dec 24): Keeper Throne waves. The first Vault Drake comes alone at the end of Wave 1. The Vault Keeper walks in
+// Wave 7 only when it is the Final Wave (finalOnly), with Vault Drakes right behind it. Easy has its own list (0.6 of the counts),
+// and so has Normal (one Vault Drake in Waves 3 and 4). Source: tools/power-plan/step9w7l5/waves_traced.json in the director's
+// repo. Do not change without Claude.
+export const W7_L5_WAVES: WaveDef[] = [
+  {
+    hp: 1,
+    groups: [
+      { type: 'tombswarm', count: 6, gap: 0.4 },
+      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 2.2 },
+      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 10.4 },
+    ],
+  },
+  {
+    hp: 1.18,
+    groups: [
+      { type: 'sandwraith', count: 2, gap: 0.9 },
+      { type: 'jettrooper', count: 4, gap: 0.6, delay: 2.2 },
+      { type: 'glyphwisp', count: 2, gap: 0.5, delay: 4.4 },
+      { type: 'gildedbeetle', count: 1, gap: 1.9, delay: 6.6 },
+    ],
+  },
+  {
+    hp: 1.4,
+    groups: [
+      { type: 'runegolem', count: 1, gap: 2 },
+      { type: 'shadowtwin', count: 2, gap: 1, delay: 2.2 },
+      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 4.4 },
+      { type: 'gildedbeetle', count: 2, gap: 1.9, delay: 6.6 },
+    ],
+  },
+  {
+    hp: 1.65,
+    groups: [
+      { type: 'sandwraith', count: 2, gap: 0.9 },
+      { type: 'crystalspider', count: 2, gap: 0.9, delay: 2.2 },
+      { type: 'gundrone', count: 5, gap: 0.7, delay: 4.4 },
+      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 6.6 },
+      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 8.8 },
+    ],
+  },
+  {
+    hp: 1.95,
+    groups: [
+      { type: 'vaultdrake', count: 2, gap: 0.9 },
+      { type: 'shadowtwin', count: 2, gap: 1, delay: 2.2 },
+      { type: 'gildedbeetle', count: 2, gap: 1.9, delay: 4.4 },
+      { type: 'tombswarm', count: 8, gap: 0.4, delay: 6.6 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
+      { type: 'jettrooper', count: 4, gap: 0.6, delay: 11 },
+    ],
+  },
+  {
+    hp: 2.25,
+    groups: [
+      { type: 'sandwraith', count: 3, gap: 0.9 },
+      { type: 'shadowtwin', count: 3, gap: 1, delay: 2.2 },
+      { type: 'crystalspider', count: 2, gap: 0.9, delay: 4.4 },
+      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 6.6 },
+      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 8.8 },
+      { type: 'gundrone', count: 5, gap: 0.7, delay: 11 },
+    ],
+  },
+  {
+    hp: 2.6,
+    groups: [
+      { type: 'gildedbeetle', count: 3, gap: 1.9 },
+      { type: 'sandwraith', count: 3, gap: 0.9, delay: 2.2 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 4.4 },
+      { type: 'shadowtwin', count: 3, gap: 1, delay: 6.6 },
+      { type: 'vaultkeeper', count: 1, gap: 1, delay: 8.8, finalOnly: true },
+      { type: 'vaultdrake', count: 3, gap: 0.9, delay: 10.8 },
+      { type: 'jettrooper', count: 4, gap: 0.6, delay: 13.2 },
+    ],
+  },
+];
+
+export const W7_L5_WAVES_EASY: WaveDef[] = [
+  {
+    hp: 1,
+    groups: [
+      { type: 'tombswarm', count: 4, gap: 0.4 },
+      { type: 'vaultguardian', count: 1, gap: 1.8, delay: 2.2 },
+      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 10.4 },
+    ],
+  },
+  {
+    hp: 1.18,
+    groups: [
+      { type: 'sandwraith', count: 1, gap: 0.9 },
+      { type: 'jettrooper', count: 2, gap: 0.6, delay: 2.2 },
+      { type: 'glyphwisp', count: 1, gap: 0.5, delay: 4.4 },
+      { type: 'gildedbeetle', count: 1, gap: 1.9, delay: 6.6 },
+    ],
+  },
+  {
+    hp: 1.4,
+    groups: [
+      { type: 'runegolem', count: 1, gap: 2 },
+      { type: 'shadowtwin', count: 1, gap: 1, delay: 2.2 },
+      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 4.4 },
+      { type: 'gildedbeetle', count: 1, gap: 1.9, delay: 6.6 },
+    ],
+  },
+  {
+    hp: 1.65,
+    groups: [
+      { type: 'sandwraith', count: 1, gap: 0.9 },
+      { type: 'crystalspider', count: 1, gap: 0.9, delay: 2.2 },
+      { type: 'gundrone', count: 3, gap: 0.7, delay: 4.4 },
+      { type: 'vaultguardian', count: 1, gap: 1.8, delay: 6.6 },
+      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 8.8 },
+    ],
+  },
+  {
+    hp: 1.95,
+    groups: [
+      { type: 'vaultdrake', count: 2, gap: 0.9 },
+      { type: 'shadowtwin', count: 1, gap: 1, delay: 2.2 },
+      { type: 'gildedbeetle', count: 1, gap: 1.9, delay: 4.4 },
+      { type: 'tombswarm', count: 5, gap: 0.4, delay: 6.6 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
+      { type: 'jettrooper', count: 2, gap: 0.6, delay: 11 },
+    ],
+  },
+  {
+    hp: 2.25,
+    groups: [
+      { type: 'sandwraith', count: 2, gap: 0.9 },
+      { type: 'shadowtwin', count: 2, gap: 1, delay: 2.2 },
+      { type: 'crystalspider', count: 1, gap: 0.9, delay: 4.4 },
+      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 6.6 },
+      { type: 'vaultguardian', count: 1, gap: 1.8, delay: 8.8 },
+      { type: 'gundrone', count: 3, gap: 0.7, delay: 11 },
+    ],
+  },
+  {
+    hp: 2.6,
+    groups: [
+      { type: 'gildedbeetle', count: 2, gap: 1.9 },
+      { type: 'sandwraith', count: 2, gap: 0.9, delay: 2.2 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 4.4 },
+      { type: 'shadowtwin', count: 2, gap: 1, delay: 6.6 },
+      { type: 'vaultkeeper', count: 1, gap: 1, delay: 8.8, finalOnly: true },
+      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 10.8 },
+      { type: 'jettrooper', count: 2, gap: 0.6, delay: 13.2 },
+    ],
+  },
+];
+
+export const W7_L5_WAVES_NORMAL: WaveDef[] = [
+  {
+    hp: 1,
+    groups: [
+      { type: 'tombswarm', count: 6, gap: 0.4 },
+      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 2.2 },
+      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 10.4 },
+    ],
+  },
+  {
+    hp: 1.18,
+    groups: [
+      { type: 'sandwraith', count: 2, gap: 0.9 },
+      { type: 'jettrooper', count: 4, gap: 0.6, delay: 2.2 },
+      { type: 'glyphwisp', count: 2, gap: 0.5, delay: 4.4 },
+      { type: 'gildedbeetle', count: 1, gap: 1.9, delay: 6.6 },
+    ],
+  },
+  {
+    hp: 1.4,
+    groups: [
+      { type: 'runegolem', count: 1, gap: 2 },
+      { type: 'shadowtwin', count: 2, gap: 1, delay: 2.2 },
+      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 4.4 },
+      { type: 'gildedbeetle', count: 2, gap: 1.9, delay: 6.6 },
+    ],
+  },
+  {
+    hp: 1.65,
+    groups: [
+      { type: 'sandwraith', count: 2, gap: 0.9 },
+      { type: 'crystalspider', count: 2, gap: 0.9, delay: 2.2 },
+      { type: 'gundrone', count: 5, gap: 0.7, delay: 4.4 },
+      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 6.6 },
+      { type: 'vaultdrake', count: 1, gap: 0.9, delay: 8.8 },
+    ],
+  },
+  {
+    hp: 1.95,
+    groups: [
+      { type: 'vaultdrake', count: 2, gap: 0.9 },
+      { type: 'shadowtwin', count: 2, gap: 1, delay: 2.2 },
+      { type: 'gildedbeetle', count: 2, gap: 1.9, delay: 4.4 },
+      { type: 'tombswarm', count: 8, gap: 0.4, delay: 6.6 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
+      { type: 'jettrooper', count: 4, gap: 0.6, delay: 11 },
+    ],
+  },
+  {
+    hp: 2.25,
+    groups: [
+      { type: 'sandwraith', count: 3, gap: 0.9 },
+      { type: 'shadowtwin', count: 3, gap: 1, delay: 2.2 },
+      { type: 'crystalspider', count: 2, gap: 0.9, delay: 4.4 },
+      { type: 'vaultdrake', count: 2, gap: 0.9, delay: 6.6 },
+      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 8.8 },
+      { type: 'gundrone', count: 5, gap: 0.7, delay: 11 },
+    ],
+  },
+  {
+    hp: 2.6,
+    groups: [
+      { type: 'gildedbeetle', count: 3, gap: 1.9 },
+      { type: 'sandwraith', count: 3, gap: 0.9, delay: 2.2 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 4.4 },
+      { type: 'shadowtwin', count: 3, gap: 1, delay: 6.6 },
+      { type: 'vaultkeeper', count: 1, gap: 1, delay: 8.8, finalOnly: true },
+      { type: 'vaultdrake', count: 3, gap: 0.9, delay: 10.8 },
+      { type: 'jettrooper', count: 4, gap: 0.6, delay: 13.2 },
+    ],
+  },
+];
+
+export const W7_LEVEL5: LevelConfig = {
+  ...W7_LEVEL4,
+  id: 'w7-l5',
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 15535; inside: export const W7_LEVEL5: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  realWords: W7_L5_REAL_WORDS,
+  runes: W7_L5_RUNES,
+  cutscenes: W7_L5_CUTSCENES,
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+----- REPLACE it with this exact text -----
+  realWords: W7_L5_REAL_WORDS,
+  runes: W7_L5_RUNES,
+  cutscenes: W7_L5_CUTSCENES,
+  // S-438: the Keeper Throne map, traced from the painting (Dec 24). One rift, the door behind the throne, and one road: down the
+  // throne steps, across the room in one long stretch, and round two bends to the camp (the Rift Anchor). The north wall, the
+  // throne steps and the sunken floor are no-build. Do not change a point without Claude.
+  backdropImage: '/src/assets/images/map_w7_l5_keeper_throne_1798154550000.jpg',
+  pathUv: [
+    [0.5, 0.0639], [0.5, 0.2096], [0.4812, 0.243], [0.425, 0.243], [0.335, 0.243], [0.2788, 0.243],
+    [0.26, 0.2763], [0.26, 0.427], [0.2788, 0.4604], [0.335, 0.4604], [0.6657, 0.4604], [0.722, 0.4604],
+    [0.7407, 0.4937], [0.7407, 0.6483], [0.722, 0.6816], [0.578, 0.6816], [0.5593, 0.7149], [0.5593, 0.8452],
+    [0.578, 0.8785], [0.6786, 0.8785],
+  ],
+  extraPathsUv: [],
+  riftUv: [0.5, 0.0639],
+  extraRiftsUv: [],
+  campUv: [0.6786, 0.8785],
+  wardenUv: [0.615, 0.953],
+  noBuildPolys: [
+    {
+      label: "No tower can stand on the sunken floor",
+      points: [
+        [0, 0.7545], [0.0214, 0.7621], [0.0429, 0.7673], [0.0714, 0.7481], [0.0964, 0.7136], [0.1179, 0.7315],
+        [0.1357, 0.7136], [0.15, 0.7545], [0.1786, 0.7647], [0.1914, 0.7072], [0.2036, 0.7647], [0.2143, 0.7992],
+        [0.2357, 0.8184], [0.2643, 0.8312], [0.275, 0.8593], [0.2857, 0.8824], [0.3143, 0.9015], [0.3321, 0.9271],
+        [0.3414, 0.9527], [0.3357, 1], [0, 1],
+      ],
+    },
+    {
+      label: "The north wall",
+      points: [
+        [0, 0], [1, 0], [1, 0.1381], [0, 0.1381],
+      ],
+    },
+    {
+      label: "No tower can stand on the throne steps",
+      points: [
+        [0.3807, 0.1279], [0.6229, 0.1279], [0.6229, 0.2123], [0.3807, 0.2123],
+      ],
+    },
+  ],
+  startCrystals: 880,
+  defenders: [...W7_LEVEL4.defenders, 'phasesniper'],
+  // The first specialty of the Arc Lance, the Gamma Ray, the Ion Beam and the Phase Sniper opens in World 8 (S-144 reward rule).
+  lockedSpecs: { arclance: 'a', gammaray: 'a', ion: 'a', phasesniper: 'a' },
+  // The Chrono Tower does two fifths of its harm here, as at Gilded Crypt and Shifting Sands. Its slow is unchanged.
+  trapPower: { chrono: 0.4 },
+  waves: W7_L5_WAVES,
+  wavesByDifficulty: { easy: W7_L5_WAVES_EASY, normal: W7_L5_WAVES_NORMAL },
+  // S-438: health from the smart plans on the traced map (Dec 24; Expert judged with a 95% reader), and 10% more creatures
+  // on Expert (Mr. Scott's rule for World 7). Do not change without Claude.
+  balance: { easy: 0.2, normal: 0.32, hard: 0.36, expert: 0.38 },
+  countScale: { expert: 1.1 },
+  enemiesSummary: 'Vault Drakes that shots go past, and the Vault Keeper that turns to sand',
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+----- END EDIT -----

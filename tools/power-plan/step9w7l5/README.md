@@ -37,6 +37,6 @@ Known quirks: `plan.mts` prints wins as "/8" even with 40 seeds (`p40.sh` rescal
 
 - Scratch copy with the rows of `tools/placement/w7l5/buildGround_w7l5.ts` added to `src/data/buildGround.ts` as `BUILD_GROUND['w7-l5']`, then `patch_keeper.py`. Every tool runs with `MAP=./map_traced.json`.
 - **`waves_traced.json`**: the final waves. One Vault Drake fewer in Waves 5 to 7 than the draft; health 0.20 / 0.32 / 0.36 / 0.38; Expert count 1.1; Chrono harm 0.4; start 880. `waves_t2.json` is the same list with the try-out health.
-- Plans in `smart/`: `A_traced`, `C_traced`, `E_traced` (the draft plans, legal as drawn), `B_traced` (one tower moved).
+- Plans in `smart/`: `A_traced`, `C_traced` (the draft plans, legal as drawn), `E_traced` (stage 2 moved its Orbital Laser and Cryo to legal spots; the Lab had been leaving both out. Wins of 40 after: Easy, Normal and Hard 40, Expert 33), `B_traced` (one tower moved).
 - `results/traced/`: `c`, `c2`, `c_easy021`, `c_final` (robot), `r3` (draft waves: fails), `r3_d260`, `r3_d230` (lighter drakes), `r3_t2_0.34`, `r3_t2_0.36` (the drake cut: passes), `gh/` (28 walls and `search.mts`, run as `WAVES=./waves_traced.json START=wall.json tsx w7wrap.mts search w7-l5 expert 1000 out.json`), `tp/`, `plans/`.
 - The alarms list needs `tp.mts` on the built level (stage 6).

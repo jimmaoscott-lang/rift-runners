@@ -6,6 +6,8 @@
 import * as fs from 'fs';
 export async function apply(root: string, wavesFile?: string) {
   const L: any = await import(`${root}/src/data/level1.ts`);
+  // BUILT=1 (stage 6): the level as the game file has it, with no setup.
+  if (process.env.BUILT) { const lv = L.LEVELS['w7-l5']; if (process.env.EXCLUDE) lv.defenders = lv.defenders.filter((d: string) => !process.env.EXCLUDE!.split(',').includes(d)); return L; }
   const PD: any = await import(`${root}/src/balance/planned/plannedDefs.ts`);
   const PC: any = await import(`${root}/src/balance/planned/plannedCreatures.ts`);
   const PL: any = await import(`${root}/src/balance/planned/plannedLevels.ts`);

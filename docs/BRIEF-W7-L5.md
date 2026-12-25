@@ -92,7 +92,7 @@ The plan's numbers, kept as they are:
 - **It sees hidden creatures by itself** (the plan's `detects`). My call: it does not light them up for other towers, so the Radar Tower keeps its job. The Lab ran it both ways and the results were the same.
 - **Ghost Round is locked until W8-L1,** as the plan says. Void Round is open here.
 - **How much it matters:** it deals 6% of plan A's damage and 14% of plan E's. Plan A without its snipers wins Expert 39 of 40. The robot never buys it (its Rule 3 row equals control). It helps and is never needed, which is right for a tower that arrives on a boss level.
-- At most 3 on the map, like the other World 7 towers.
+- At most 3 on the map. (Stage 2 check, Dec 25: the other World 7 towers have no such limit in the code. The limit is kept here because of the very long reach; no plan wants more than 3.)
 
 ## 4. The Vault Drake and the Vault Keeper
 
@@ -178,7 +178,7 @@ All in `tools/power-plan/step9w7l5/smart/`. Each wins 8 of 8 on Easy, Normal and
 - **Checks:** `wordcheck_w7l5.py` 0 flags. The plan check shows the same 15 older flags as before this brief and none from this pool.
 - **No new rule cards.** A missed word opens the card of the level it came from.
 - **No new mic rules.** Stage 2 must make sure the rules that are keyed to a level (S-425 the loud vowel, S-431 the vowel with r) also run on these words in w7-l5.
-- **Reading text:** [docs/W7-L5-ORDERS-AND-SEAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L5-ORDERS-AND-SEAL.md). 48 battle orders (12 for each lock), 6 scout reports, the Intel and tower card text, and the World 7 Rift Seal, "The Last Throne", in three lengths (51, 93 and 129 words) with its questions. All of it passes the passage checker at the boss level with 0 flags.
+- **Reading text:** [docs/W7-L5-ORDERS-AND-SEAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L5-ORDERS-AND-SEAL.md). 48 battle orders (12 for each lock), 6 scout reports, the Intel and tower card text, and the World 7 Rift Seal, "The Last Throne", in three lengths (51, 93 and 127 words) with its questions. All of it passes the passage checker at the boss level with 0 flags.
 - **Names on the cards:** "the keeper", "the vault drake" or "the drake", "the sniper", "turns to sand", "the long stretch", "the throne room", "the camp".
 - **The skill table** in DESIGN.md said "-ed, -tion/-sion, re-, roots" for this boss. It now says -ed, -ly, re-, -tion and -sion, so that Rune Hall has a lock of its own.
 

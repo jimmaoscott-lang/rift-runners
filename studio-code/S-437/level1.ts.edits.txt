@@ -1,0 +1,227 @@
+EDITS FOR src/data/level1.ts  (8 edits)
+Written and tested by Claude on Studio commit 28b7d43. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 8 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 8 (near line 150; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'chrono'
+  | 'arclance'
+  | 'gammaray'
+  | 'ion';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'chrono'
+  | 'arclance'
+  | 'gammaray'
+  | 'ion'
+  | 'phasesniper';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 8 (near line 175; inside: export interface DefenderDef {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  airBonus?: number;
+  behavior?: DefenderType;
+  damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+  // S-420: a hit from this tower makes a creature of sand (phase) solid for this many seconds (the Ion Beam).
+  breaksPhase?: number;
+  levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+----- REPLACE it with this exact text -----
+  airBonus?: number;
+  behavior?: DefenderType;
+  damageType?: 'arrow' | 'fire' | 'electric' | 'frost' | 'gravity' | 'physical' | 'rail' | 'acid' | 'laser' | 'true';
+  // S-437: this tower can aim at a hidden creature anywhere in its reach. It lights no ring for other towers (the Phase Sniper).
+  seesHidden?: boolean;
+  // S-420: a hit from this tower makes a creature of sand (phase) solid for this many seconds (the Ion Beam).
+  breaksPhase?: number;
+  levels: [DefenderLevelStats, DefenderLevelStats, DefenderLevelStats];
+----- END EDIT -----
+
+===== EDIT 3 of 8 (near line 246; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'gildedbeetle'
+  | 'crystalspider'
+  | 'sandwraith'
+  | 'shadowtwin';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'gildedbeetle'
+  | 'crystalspider'
+  | 'sandwraith'
+  | 'shadowtwin'
+  | 'vaultdrake'
+  | 'vaultkeeper';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 4 of 8 (near line 2699; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-437: Phase Sniper (World 7 Level 5). One slow, strong shot with a very long reach, ground or air. Its damage is true
+  // damage: no coat, shield or sand takes anything off it (a Rune Golem's rune shell still cuts it). It sees hidden creatures by itself (seesHidden). Ghost Round is locked on
+  // Keeper Throne (lockedSpecs) and opens in World 8. At most 3 on the field (DEFENDER_FIELD_LIMITS). The planned numbers (Power
+  // Plan, locked Dec 9). The Balance Lab fights it as behavior 'rail' with true damage. Do not change without Claude.
+  phasesniper: {
+    id: 'phasesniper',
+    name: 'Phase Sniper',
+    shortName: 'Sniper',
+    desc: 'It has a very long reach and takes one strong shot at a time. No coat of metal or gold can stop the shot. It can hit a beast made of sand. It can see a hidden beast with no ring of light.',
+    kind: 'tower',
+    cost: 220,
+    up: [150, 220],
+    behavior: 'rail',
+    damageType: 'true',
+    seesHidden: true,
+    levels: [
+      { dmg: 41.2, range: 14, rate: 0.55, hitsAir: true },
+      { dmg: 59.4, range: 14, rate: 0.55, hitsAir: true },
+      { dmg: 82.5, range: 14, rate: 0.55, hitsAir: true },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Ghost Round',
+        desc: 'The shot goes on to hit three beasts in a row.',
+        cost: 290,
+        stats: { dmg: 88, range: 15, rate: 0.55, pierceCount: 3, hitsAir: true },
+      },
+      b: {
+        id: 'b',
+        name: 'Void Round',
+        desc: 'One huge shot. It hits the keeper hard.',
+        cost: 290,
+        stats: { dmg: 154, range: 15, rate: 0.5, hitsAir: true },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 5 of 8 (near line 2852; inside: export const OVERLORD_RULES = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  callHp: 1,
+} as const;
+
+/** S-362: towers that start on "strong" (the biggest creature). Every other tower starts on "first". Game and Lab. */
+export function startTargetMode(type: string): 'strong' | 'first' {
+  return type === 'rail' || type === 'orbital' ? 'strong' : 'first';
+----- REPLACE it with this exact text -----
+  callHp: 1,
+} as const;
+
+// S-437 (Claude, W7-L5 brief; Mr. Scott, Dec 24): the Vault Keeper's Sand Form. Under each of these shares of its health it turns
+// to sand for sandSeconds, once each. While it is sand it follows the Sand Wraith rule (phaseStops). The game engine and the
+// Balance Lab both read this. Do not change without Claude.
+export const KEEPER_RULES = {
+  sandAt: [0.66, 0.33],
+  sandSeconds: 3,
+} as const;
+
+/** S-362: towers that start on "strong" (the biggest creature). Every other tower starts on "first". Game and Lab. */
+export function startTargetMode(type: string): 'strong' | 'first' {
+  return type === 'rail' || type === 'orbital' ? 'strong' : 'first';
+----- END EDIT -----
+
+===== EDIT 6 of 8 (near line 2873; inside: export const SPEC_OPENS_IN: Partial<Record<DefenderType, string>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  arclance: 'World 8', // S-386
+  gammaray: 'World 8', // S-400
+  ion: 'World 8', // S-420
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- REPLACE it with this exact text -----
+  arclance: 'World 8', // S-386
+  gammaray: 'World 8', // S-400
+  ion: 'World 8', // S-420
+  phasesniper: 'World 8', // S-437
+};
+
+export function specOpensLabel(level: LevelConfig, type: DefenderType, spec: 'a' | 'b'): string | null {
+----- END EDIT -----
+
+===== EDIT 7 of 8 (near line 2914; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'arclance',
+  'gammaray',
+  'ion',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'arclance',
+  'gammaray',
+  'ion',
+  'phasesniper',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 8 of 8 (near line 3746; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    camo: true,
+    camoEasyVisible: true,
+    splitsInto: { type: 'glyphwisp', count: 2 },
+  },
+};
+
+----- REPLACE it with this exact text -----
+    camo: true,
+    camoEasyVisible: true,
+    splitsInto: { type: 'glyphwisp', count: 2 },
+  },  // S-437: World 7 Level 5 creatures. The Vault Drake is a flier made of sand (phase). Health 300 (planned 420, the Rule 3 fix).
+  // The Vault Keeper is the World 7 boss: a thick coat, a shell (shielded, the S-255 rule) and Sand Form (KEEPER_RULES); no Golem
+  // or net can hold it. Health 4,400 from the smart plans (planned 8,200; Mr. Scott said yes Dec 24). Do not change without Claude.
+  vaultdrake: {
+    id: 'vaultdrake',
+    name: 'Vault Drake',
+    hp: 300,
+    speed: 1.3,
+    anchor: 3,
+    shards: 10,
+    hit: 18,
+    size: 1.2,
+    flying: true,
+    phase: true,
+  },
+  vaultkeeper: {
+    id: 'vaultkeeper',
+    name: 'The Vault Keeper',
+    hp: 4400,
+    speed: 0.42,
+    anchor: 20,
+    shards: 150,
+    hit: 18,
+    size: 1.6,
+    isBoss: true,
+    slowResist: 0.65,
+    gravityResist: 0.95,
+    armor: 0.55,
+    shielded: true,
+    noHold: true,
+  },
+};
+
+----- END EDIT -----

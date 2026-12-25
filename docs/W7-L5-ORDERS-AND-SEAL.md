@@ -101,23 +101,23 @@ World 7 rule (DESIGN.md section 32): each report gives a reason for something ("
 
 The names (The Vault Keeper, Vault Drake, Phase Sniper, Ghost Round, Void Round) are titles, shown as on every card; the text under each is checked.
 
-- **The Vault Keeper:** The oldest and strongest beast in the vault. It is huge and slow, in a thick coat of gold with a shell. Light, a zap and the sniper go past the shell. No one can hold it in place. Hurt it, and it turns to sand for a moment. Then just light or the sniper can hurt it, until the ion beam makes it solid.
+- **The Vault Keeper:** The oldest and strongest beast in the vault. It is huge and slow, in a thick coat of gold with a shell. No one can hold it in place. Hurt it, and it turns to sand for a moment. Light, a zap and the sniper go past the shell. When it is sand, just light or the sniper can hurt it, until the ion beam makes it solid.
 - **Vault Drake:** A fast drake made of sand that can fly. Shots and blasts go right past it. Light can hurt it, and the sniper can, too. The ion beam makes it solid for a moment, and then each cannon can hit it.
-- **Phase Sniper:** It has a very long reach and takes one strong shot at a time. No coat or shell can stop the shot. It can hit a beast made of sand. It can see a hidden beast with no ring of light.
+- **Phase Sniper:** It has a very long reach and takes one strong shot at a time. No coat of metal or gold can stop the shot. It can hit a beast made of sand. It can see a hidden beast with no ring of light.
 - **Ghost Round (specialty A, locked until World 8):** The shot goes on to hit three beasts in a row.
 - **Void Round (specialty B):** One huge shot. It hits the keeper hard.
 
 <!-- check: w7-boss -->
-> The oldest and strongest beast in the vault. It is huge and slow, in a thick coat of gold with a shell. Light, a zap and the sniper go past the shell. No one can hold it in place. Hurt it, and it turns to sand for a moment. Then just light or the sniper can hurt it, until the ion beam makes it solid.
+> The oldest and strongest beast in the vault. It is huge and slow, in a thick coat of gold with a shell. No one can hold it in place. Hurt it, and it turns to sand for a moment. Light, a zap and the sniper go past the shell. When it is sand, just light or the sniper can hurt it, until the ion beam makes it solid.
 > A fast drake made of sand that can fly. Shots and blasts go right past it. Light can hurt it, and the sniper can, too. The ion beam makes it solid for a moment, and then each cannon can hit it.
-> It has a very long reach and takes one strong shot at a time. No coat or shell can stop the shot. It can hit a beast made of sand. It can see a hidden beast with no ring of light.
+> It has a very long reach and takes one strong shot at a time. No coat of metal or gold can stop the shot. It can hit a beast made of sand. It can see a hidden beast with no ring of light.
 > The shot goes on to hit three beasts in a row.
 > One huge shot. It hits the keeper hard.
 <!-- end check -->
 
 ## 4. The World 7 Rift Seal: "The Last Throne"
 
-Short 51 words, normal 93, long 129 (World 6: 40, 78, 111; World 5: 32, 68, 96). Read once, before the Final Wave, with the battle paused, as on every boss level. Same pay at every Teacher length. The story tells the end of the fight the student is about to play: the keeper steps down from the throne with drakes behind it, turns to sand, is made solid by the ion beam, and falls.
+Short 51 words, normal 93, long 127 (World 6: 40, 78, 111; World 5: 32, 68, 96). Read once, before the Final Wave, with the battle paused, as on every boss level. Same pay at every Teacher length. The story tells the end of the fight the student is about to play: the keeper steps down from the throne with drakes behind it, turns to sand, is made solid by the ion beam, and falls.
 
 <!-- check: w7-boss -->
 ### Short

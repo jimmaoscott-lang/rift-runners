@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (twenty-third part, Opus): W7-L5 Keeper Throne stage 2, the prewrite and the prompts
+
+Studio 28b7d43, read only. No test report: nothing in the Studio changed.
+
+- **Written:** [prompts S-434 to S-440](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Words batch: S-434 words, S-435 orders and Seal, S-436 26 card clips. World batch: S-437 tower and creatures, S-438 map, waves and health, S-439 scout reports, S-440 looks. Code in studio-code/S-434, S-435, S-437, S-438, S-439.
+- **Build C is an outline only.** It holds what the stage 6 test finds, so it is written after that test.
+- **No robot voice test:** no new words, cards or mic rules. The World 7 mic rules are kept by word, so they work here with no change.
+- **Tests, all pass:** unit 8 of 8 and 8 of 8; the edit files give exactly the tested files; the built level against the Lab draft, 64 battles, 0 different; 704 saved-plan battles on older levels, 0 different; browser 46 of 46 and every word check at 1366 x 768 and 1093 x 614; map and cards also at 1366 x 650 and 1093 x 500; lint and build.
+- **Robot on the built level:** Easy 96%, Normal 72%, Hard 37%. Expert (40 rolls): plans A, C, E win 40, 40, 33.
+- **Fixed:** plan E had two towers on spots the game refuses, and the Lab had left both out. Moved; its wins did not change. The sniper card said no shell can stop its shot, which is false for a Rune Golem, so it now says no coat of metal or gold. The long Seal is 127 words, not 129.
+- **Added:** a limit of 3 Phase Snipers in the code. The brief said the other World 7 towers have one; they do not.
+- **To look at in stage 6:** on a short screen the Keeper's name bar is under the top bar while it stands on the throne steps.
+- Not tested: audio by ear, a real mic, a Chromebook, the three real sprites (stand-ins used).
+
+**Start here next (Sonnet):** once Mr. Scott has synced S-434 to S-436, test the Words batch and rebuild the listening page (stages 3 and 4).
+
 ## Dec 24, 2026 (twenty-second part, Opus): the W7-L5 Keeper Throne boss brief (stage 1)
 
 Studio ae3b413, read only (lint and build pass). No test report: nothing in the Studio changed.

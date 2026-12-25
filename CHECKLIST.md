@@ -150,9 +150,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude (Opus): the W7-L5 boss brief (stage 1), Dec 24: [docs/BRIEF-W7-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md)
   - [x] Mr. Scott: answered the five W7-L5 questions (yes to all, Dec 24) and painted the map (Studio 28b7d43)
   - [x] Claude (Opus): W7-L5 stage 1b on the painted map (Dec 24, brief section 1b): coverage 1.02; health 0.20 / 0.32 / 0.36 / 0.38; one Vault Drake fewer in Waves 5 to 7; Rule 3 and the ground-hold check pass
-  - [ ] Claude (Opus): W7-L5 stage 2, the prewrite and the three build batches. The alarms list waits for the built level (stage 6)
+  - [x] Claude (Opus): W7-L5 stage 2 (Dec 25): code in studio-code/S-434, S-435, S-437, S-438, S-439; prompts S-434 to S-440 in [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Build C is written after the stage 6 test
+  - [ ] Mr. Scott: the W7-L5 Words batch, S-434 to S-436, one sync
+  - [ ] Claude (Sonnet): test the Words batch (`CLIPS=1`), rebuild the listening page (stage 4)
+  - [ ] Mr. Scott: the W7-L5 World batch, S-437 to S-440, after the three sprites
+  - [ ] Claude (Opus): W7-L5 stage 6: the test, the alarms list, sprite gaps, then Build C
   - [ ] Mr. Scott: the three W7-L5 sprites (art list W7-L5-B to D), any time before the World batch
-  - [ ] The first W7-L5 prompt adds this line to the Studio BUILD.md decisions: the Shifting Sands mic stays as it is; the vowel slips it cannot hear are left to tap mode (Mr. Scott, Dec 24)
+  - [x] (In S-434) The first W7-L5 prompt adds this line to the Studio BUILD.md decisions: the Shifting Sands mic stays as it is; the vowel slips it cannot hear are left to tap mode (Mr. Scott, Dec 24)
   - [x] Accepted (Mr. Scott, Dec 24), mic only: 62 of 510 wrong robot readings of Shifting Sands words still pass (the checker shows no slip); tap mode is the firm check
   - [x] Mr. Scott: pick the replacement for dr, tr, sl, sm, sn, sk/sc, fl, zhun, frac, ni and flimption on the [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html) (made Dec 24 from the game's own voice, `tools/blend-pick/`). thr and the short o stay: he marked their cards OK (done Dec 24)
   - [x] Claude: package his picks as ready-made audio (S-424, same way as S-180) in Build C (done Dec 24, studio-code/S-424)

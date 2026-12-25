@@ -1,0 +1,37 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit 28b7d43. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2409; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+  // S-420 (Claude). New lines for the Spanish teacher review.
+  ion: {
+    nameEs: 'Rayo de Iones',
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-437 (Claude). New lines for the Spanish teacher review.
+  phasesniper: {
+    nameEs: 'Francotirador de Fase',
+    descEs: 'Tiene un alcance muy largo y hace un solo disparo fuerte a la vez. Ninguna capa de metal o de oro puede parar el disparo. Puede darle a una bestia hecha de arena. Puede ver a una bestia escondida sin un anillo de luz.',
+    spec: {
+      a: {
+        nameEs: 'Disparo Fantasma',
+        descEs: 'El disparo sigue y les da a tres bestias seguidas.',
+      },
+      b: {
+        nameEs: 'Disparo del Vacío',
+        descEs: 'Un solo disparo enorme. Le pega fuerte al guardián.',
+      },
+    },
+  },
+  // S-420 (Claude). New lines for the Spanish teacher review.
+  ion: {
+    nameEs: 'Rayo de Iones',
+----- END EDIT -----
