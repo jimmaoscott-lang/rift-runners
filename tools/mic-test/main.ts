@@ -11,6 +11,20 @@ const $ = (id: string) => document.getElementById(id) as any;
 
 // Keep a copy of exactly what Azure sends back for each try.
 let lastAzure: any = null;
+// The game's check is told the word, so it writes "explorer" even for "explainer". The same recording goes to the worker's /hear,
+// which is not told the word, for a guess at what was really said (Mr. Scott, Dec 25). It never changes the game's verdict.
+let lastHear: Promise<any> | null = null;
+async function hearAgain(url: string, body: any) {
+  const ask = async () => {
+    const r = await realFetch(url.split('/check?')[0] + '/hear', { method: 'POST', headers: { 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000' }, body, signal: AbortSignal.timeout(9000) });
+    return r.json();
+  };
+  try {
+    let j = await ask();
+    if (!j.ok) { await new Promise((ok) => setTimeout(ok, 1200)); j = await ask(); } // busy: once more
+    return j.ok ? { guess: (j.guesses || [])[0] || '' } : { guess: '', error: j.error };
+  } catch (err) { return { guess: '', error: String(err) }; }
+}
 const realFetch = window.fetch.bind(window);
 window.fetch = async (input: any, init?: any) => {
   const url = String(input && input.url ? input.url : input);
@@ -22,6 +36,7 @@ window.fetch = async (input: any, init?: any) => {
       let body: any = null;
       try { body = await res.clone().json(); } catch { body = null; }
       lastAzure = { ref, httpStatus: res.status, body };
+      if (res.ok && init?.body) lastHear = hearAgain(url, init.body);
     }
     return res;
   } catch (err) {
@@ -132,6 +147,8 @@ function draw() {
     $('right').classList.toggle('on', t.mark === 'right');
     $('bad').classList.toggle('on', t.mark === 'wrong');
     $('note').value = t.myNote || '';
+    $('saidOther').value = '';
+    drawSaid();
   }
   const grid = $('grid'); grid.textContent = '';
   view.forEach((i, n) => {
@@ -146,11 +163,43 @@ function draw() {
   $('count').textContent = `${tested} of ${items.length} words tried | ${tries.length} tries | ${tries.filter((x) => x.mark === 'wrong').length} marked game wrong`;
 }
 
+// What was said: the page's guess, one-tap choices, or a typed word. The answer sets the mark, and either mark button changes it.
+const plain = (w: string) => w.toLowerCase().replace(/[^a-z' -]/g, '').trim();
+const sameWord = (item: Item, said: string) => [item.entry.w, ...(item.entry.sayAlso || [])].includes(said); // sayAlso: blue for blew
+function setSaid(said: string, by: string) {
+  const item = view[pos]; const t = item && lastTry(item.id);
+  if (!t || listening || !said) return;
+  const right = sameWord(item, said);
+  t.said = said; t.saidBy = by;
+  t.mark = t.outcome === 'match' ? (right ? 'right' : 'wrong') : t.outcome === 'miss' ? (right ? 'wrong' : 'right') : t.outcome === 'tapcheck' && !right ? 'right' : '';
+  save(); draw();
+}
+function drawSaid() {
+  const item = view[pos]; const t = item && lastTry(item.id);
+  if (!t) return;
+  const guess = t.hear && t.hear !== 'wait' ? t.hear.guess : '';
+  const line = $('heardLine'), box = $('saidChips');
+  box.textContent = '';
+  line.textContent = t.hear === 'wait' ? 'Working out what you said...' : guess ? `I think you said: "${guess}"` : 'I could not tell what you said. Pick or type it.';
+  if (guess && item.entry.kind === 'rune') line.textContent += ' (a made-up word often comes back as a real one)';
+  const add = (text: string, said: string, by: string) => {
+    const b = el('button', text, 'said' + (t.said === said ? ' on' : '')) as HTMLButtonElement;
+    b.onclick = () => setSaid(said, by); box.append(b);
+  };
+  if (guess) add(`Yes, I said "${guess}" (Y)`, guess, 'guess');
+  if (guess !== item.entry.w) add(`${guess ? 'No, ' : ''}I said "${item.entry.w}"`, item.entry.w, 'word');
+  for (const o of item.entry.options || []) if (o !== guess && o !== item.entry.w) add(`"${o}"`, o, 'choice');
+  if (t.said && t.saidBy === 'typed') add(`"${t.said}"`, t.said, 'typed');
+  $('saidLine').textContent = !t.said ? '' : t.mark
+    ? `Saved: you said "${t.said}", so the game got it ${t.mark.toUpperCase()}. Press Next, or change it below.`
+    : `Saved: you said "${t.said}". Now mark the game below.`;
+}
+
 async function say() {
   const item = view[pos];
   if (!item) return;
   if (listening) { speech.submitNow(); return; }
-  listening = true; lastAzure = null;
+  listening = true; lastAzure = null; lastHear = null;
   $('result').hidden = true;
   $('say').textContent = 'Opening mic... wait';
   let peak = 0;
@@ -167,13 +216,17 @@ async function say() {
   listening = false;
   $('say').textContent = 'SAY IT'; $('say').classList.remove('live'); $('meter').style.width = '0';
   if (res.note === 'cancelled') { draw(); return; }
-  tries.push({
+  const hearing: Promise<any> | null = lastHear;
+  const t: any = {
     time: new Date().toISOString(), id: item.id, level: item.groupName, word: item.entry.w, kind: item.entry.kind,
     pattern: item.pattern, tapOnly: Boolean(item.entry.noSpeak), outcome: res.outcome, engine: res.engine,
     heard: res.heard, note: res.note, reason: res.reason, diagnostic: res.diagnostic, azure: lastAzure,
     micPeak: Math.round(peak * 100) / 100, savedVoiceSettingsUsed: $('useSaved').checked, gameBuild: GAME_BUILD, mark: '', myNote: '',
-  });
+    hear: hearing ? 'wait' : null, said: '', saidBy: '',
+  };
+  tries.push(t);
   save(); draw();
+  if (hearing) { t.hear = await hearing; save(); if (!listening) drawSaid(); }
 }
 
 function mark(value: 'right' | 'wrong') {
@@ -188,8 +241,9 @@ const step = (d: number) => { if (!listening && view.length) { pos = (pos + d + 
 function report(onlyWrong: boolean) {
   const list = onlyWrong ? tries.filter((t) => t.mark === 'wrong') : tries;
   const head = [`Rift Runners mic test | game build ${GAME_BUILD} | ${list.length} tries${onlyWrong ? ' (game got it wrong only)' : ''}`,
-    'level | word | kind | game said | my mark | checked by | heard | game note | my note | Azure sounds: sound score [top guesses]'];
+    'level | word | kind | game said | I really said | page guessed | my mark | checked by | heard | game note | my note | Azure sounds: sound score [top guesses]'];
   return head.concat(list.map((t) => [t.level.split(' ')[0], t.word, t.kind + (t.tapOnly ? ' tap-only' : ''), verdictText(t),
+    t.said || 'not given', t.hear?.guess || '',
     t.mark ? `game ${t.mark.toUpperCase()}` : 'not marked', t.engine + (t.savedVoiceSettingsUsed ? ' +saved voice settings' : ''),
     t.heard || '', t.note, t.myNote || '', soundsText(t)].join(' | '))).join('\n');
 }
@@ -224,6 +278,8 @@ $('bad').onclick = () => mark('wrong');
 $('note').oninput = () => { const t = view[pos] && lastTry(view[pos].id); if (t) { t.myNote = $('note').value; save(); } };
 $('copyAll').onclick = () => copy(false);
 $('copyWrong').onclick = () => copy(true);
+$('saidOther').onkeydown = (e: any) => { if (e.key === 'Enter') { setSaid(plain($('saidOther').value), 'typed'); $('saidOther').blur(); } };
+$('saidSave').onclick = () => setSaid(plain($('saidOther').value), 'typed');
 $('download').onclick = download;
 let armed = 0;
 $('clear').onclick = () => {
@@ -235,6 +291,7 @@ $('useSaved').onchange = () => { location.search = $('useSaved').checked ? '?sav
 document.addEventListener('keydown', (e) => {
   if (/INPUT|TEXTAREA|SELECT/.test((e.target as any).tagName)) return;
   if (e.code === 'Space') { e.preventDefault(); if (!$('say').disabled) say(); }
+  else if (e.key === 'y') { const t = view[pos] && lastTry(view[pos].id); if (t?.hear?.guess && !$('result').hidden) setSaid(t.hear.guess, 'guess'); }
   else if (e.key === 'r') mark('right');
   else if (e.key === 'w') mark('wrong');
   else if (e.key === 'ArrowRight') step(1);
