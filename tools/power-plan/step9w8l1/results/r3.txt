@@ -1,0 +1,34 @@
+ion [22] avg 22.0 vs control -22.0
+arclance [40] avg 40.0 vs control -4.0
+chrono [41] avg 41.0 vs control -3.0
+flak [42] avg 42.0 vs control -2.0
+gammaray [43] avg 43.0 vs control -1.0
+tesla [43] avg 43.0 vs control -1.0
+none [44] avg 44.0 vs control 0.0
+orbital [44] avg 44.0 vs control 0.0
+radar [44] avg 44.0 vs control 0.0
+phasesniper [45] avg 45.0 vs control 1.0
+photon [45] avg 45.0 vs control 1.0
+prism [45] avg 45.0 vs control 1.0
+laser [46] avg 46.0 vs control 2.0
+missile [47] avg 47.0 vs control 3.0
+plasma [48] avg 48.0 vs control 4.0
+lens [49] avg 49.0 vs control 5.0
+cryo [50] avg 50.0 vs control 6.0
+ion [22, 43] avg 32.5 vs control -11.5
+chrono [41] avg 41.0 vs control -3.0
+arclance [40, 44] avg 42.0 vs control -2.0
+flak [42] avg 42.0 vs control -2.0
+tesla [43] avg 43.0 vs control -1.0
+photon [45, 42] avg 43.5 vs control -0.5
+none [44, 44] avg 44.0 vs control 0.0
+orbital [44] avg 44.0 vs control 0.0
+radar [44] avg 44.0 vs control 0.0
+phasesniper [45, 44] avg 44.5 vs control 0.5
+prism [45] avg 45.0 vs control 1.0
+laser [46] avg 46.0 vs control 2.0
+missile [47] avg 47.0 vs control 3.0
+gammaray [43, 52] avg 47.5 vs control 3.5
+plasma [48] avg 48.0 vs control 4.0
+lens [49] avg 49.0 vs control 5.0
+cryo [50] avg 50.0 vs control 6.0

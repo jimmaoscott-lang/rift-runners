@@ -1,0 +1,72 @@
+Ground-hold check, w8-l1, Expert health 0.36, trapPower {"chrono":0.4}
+Ground-hold check, w8-l1, Expert health 0.36, trapPower {"chrono":0.4}
+PASS wall  arclance: wins 0/10, Anchor 0
+PASS share arclance: top trap fog 3%  {"arclance":94,"fog":3,"meteor":2,"shocktrap":1,"spike":0}
+PASS wall  arclance_lens: wins 0/10, Anchor 0
+PASS share arclance_lens: top trap fog 2%  {"arclance":95,"meteor":2,"fog":2,"shocktrap":1,"spike":0}
+PASS wall  chrono2: wins 0/10, Anchor 0
+PASS share chrono2: top trap fog 18%  {"chrono":74,"fog":18,"shocktrap":8,"spike":0}
+PASS wall  chrono2_photon2: wins 0/10, Anchor 0
+PASS share chrono2_photon2: top trap fog 9%  {"photon":64,"chrono":20,"fog":9,"shocktrap":4,"spike":3,"meteor":1}
+PASS wall  chrono2_arc2: wins 0/10, Anchor 0
+PASS share chrono2_arc2: top trap fog 7%  {"arclance":74,"chrono":12,"fog":7,"meteor":3,"shocktrap":3,"spike":1}
+PASS wall  chrono2_photon2_lens: wins 0/10, Anchor 0
+PASS share chrono2_photon2_lens: top trap fog 9%  {"photon":63,"chrono":20,"fog":9,"shocktrap":4,"spike":3,"meteor":1}
+PASS wall  flame: wins 0/10, Anchor 0
+PASS share flame: top trap fog 8%  {"flame":91,"fog":8,"shocktrap":1,"spike":0}
+PASS wall  chrono2_arc2_lens: wins 0/10, Anchor 0
+PASS share chrono2_arc2_lens: top trap fog 6%  {"arclance":75,"chrono":12,"fog":6,"meteor":3,"shocktrap":3,"spike":1}
+PASS wall  flame_lens: wins 0/10, Anchor 0
+PASS share flame_lens: top trap fog 6%  {"flame":93,"fog":6,"shocktrap":1,"spike":0}
+PASS wall  gammaray: wins 0/10, Anchor 0
+PASS share gammaray: top trap fog 7%  {"gammaray":86,"fog":7,"meteor":3,"shocktrap":3,"spike":1}
+PASS wall  gammaray_lens: wins 0/10, Anchor 0
+PASS share gammaray_lens: top trap fog 5%  {"gammaray":90,"fog":5,"meteor":2,"shocktrap":2,"spike":1}
+PASS wall  chrono2_ion2: wins 0/10, Anchor 0
+PASS share chrono2_ion2: top trap fog 13%  {"ion":54,"chrono":23,"fog":13,"shocktrap":6,"spike":3,"meteor":1}
+PASS wall  chrono2_ion2_lens: wins 0/10, Anchor 0
+PASS share chrono2_ion2_lens: top trap fog 12%  {"ion":55,"chrono":23,"fog":12,"shocktrap":5,"spike":3,"meteor":1}
+PASS wall  ion: wins 0/10, Anchor 0
+PASS share ion: top trap fog 8%  {"ion":84,"fog":8,"shocktrap":4,"meteor":2,"spike":2}
+PASS wall  chrono2_lens: wins 0/10, Anchor 0
+PASS share chrono2_lens: top trap fog 19%  {"chrono":75,"fog":19,"shocktrap":6,"spike":0}
+PASS wall  ion_lens: wins 0/10, Anchor 0
+PASS share ion_lens: top trap fog 7%  {"ion":87,"fog":7,"shocktrap":3,"spike":2,"meteor":2}
+PASS plan A A_draft: wins 8/8, Anchor 16.6, top tower ion 34%  {"ion":34,"photon":19,"arclance":18,"phasesniper":9,"sonic":7,"gammaray":5,"radar":3,"drone":3,"chrono":2,"meteor":1,"archer":0}
+GROUND-HOLD CHECK PASSES
+PASS plan A A_draft: wins 8/8, Anchor 16.6, top tower ion 34%  {"ion":34,"photon":19,"arclance":18,"phasesniper":9,"sonic":7,"gammaray":5,"radar":3,"drone":3,"chrono":2,"meteor":1,"archer":0}
+GROUND-HOLD CHECK PASSES
+Ground-hold check, w8-l1, Expert health 0.36, trapPower {"chrono":0.4}
+Ground-hold check, w8-l1, Expert health 0.36, trapPower {"chrono":0.4}
+PASS wall  laser: wins 0/10, Anchor 0
+PASS share laser: top trap fog 9%  {"laser":82,"fog":9,"shocktrap":4,"meteor":3,"spike":1}
+PASS wall  laser_lens: wins 0/10, Anchor 0
+PASS share laser_lens: top trap fog 8%  {"laser":85,"fog":8,"meteor":3,"shocktrap":3,"spike":1}
+PASS wall  photon2_ion2_lens: wins 0/10, Anchor 0
+PASS share photon2_ion2_lens: top trap fog 5%  {"photon":49,"ion":40,"fog":5,"shocktrap":3,"spike":2,"meteor":2}
+PASS wall  phasesniper: wins 0/10, Anchor 0
+PASS share phasesniper: top trap fog 10%  {"phasesniper":82,"fog":10,"shocktrap":4,"meteor":3,"spike":2}
+PASS wall  photon_lens: wins 0/10, Anchor 0
+PASS share photon_lens: top trap fog 2%  {"photon":96,"fog":2,"shocktrap":1,"spike":1,"meteor":0}
+PASS wall  phasesniper_lens: wins 0/10, Anchor 0
+PASS share phasesniper_lens: top trap fog 7%  {"phasesniper":86,"fog":7,"shocktrap":3,"meteor":3,"spike":2}
+PASS wall  prism: wins 0/10, Anchor 0
+PASS share prism: top trap fog 10%  {"prism":81,"fog":10,"shocktrap":4,"meteor":2,"spike":2}
+PASS wall  photon: wins 0/10, Anchor 0
+PASS share photon: top trap fog 2%  {"photon":96,"fog":2,"shocktrap":1,"spike":1,"meteor":1}
+PASS wall  photon2_arc2: wins 0/10, Anchor 0
+PASS share photon2_arc2: top trap fog 5%  {"arclance":48,"photon":42,"fog":5,"shocktrap":2,"meteor":2,"spike":1}
+PASS wall  prism_lens: wins 0/10, Anchor 0
+PASS share prism_lens: top trap fog 7%  {"prism":85,"fog":7,"shocktrap":3,"meteor":2,"spike":2}
+PASS wall  tesla: wins 0/10, Anchor 0
+PASS share tesla: top trap fog 6%  {"tesla":91,"fog":6,"shocktrap":2,"spike":0}
+PASS wall  tesla_lens: wins 0/10, Anchor 0
+PASS share tesla_lens: top trap fog 5%  {"tesla":94,"fog":5,"shocktrap":1,"spike":0}
+PASS wall  photon2_arc2_lens: wins 0/10, Anchor 0
+PASS share photon2_arc2_lens: top trap fog 5%  {"arclance":49,"photon":40,"fog":5,"shocktrap":3,"meteor":2,"spike":2}
+PASS wall  photon2_ion2: wins 0/10, Anchor 0
+PASS share photon2_ion2: top trap fog 7%  {"photon":45,"ion":41,"fog":7,"shocktrap":3,"meteor":2,"spike":2}
+PASS plan A A_draft: wins 8/8, Anchor 16.6, top tower ion 34%  {"ion":34,"photon":19,"arclance":18,"phasesniper":9,"sonic":7,"gammaray":5,"radar":3,"drone":3,"chrono":2,"meteor":1,"archer":0}
+GROUND-HOLD CHECK PASSES
+PASS plan A A_draft: wins 8/8, Anchor 16.6, top tower ion 34%  {"ion":34,"photon":19,"arclance":18,"phasesniper":9,"sonic":7,"gammaray":5,"radar":3,"drone":3,"chrono":2,"meteor":1,"archer":0}
+GROUND-HOLD CHECK PASSES

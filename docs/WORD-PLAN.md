@@ -640,41 +640,19 @@ special, ancient, women, question, machine, science, government, colonel, measur
 
 ### W8-L1 Rift Edge
 
-- **Map:** Stand-in: Dawnbreak Terrace (w3-l1)
-- **Locks:** phrase reading
-- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 65 real words, 15 runes.
-- Phrase reading. Forge cards are short phrases built from this pool (written later with the Seal texts).
+- **Map:** Rift Edge (own map, brief Dec 25)
+- **Locks:** con- and com-, in- and im-, ex- and sub-, inter- and trans-
+- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 64 real words, 12 runes, tap only.
+- Rewritten Dec 25 with the W8-L1 brief ([docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)), `tools/power-plan/step9w8l1/mkpool.py`. The prefix is the first tile. 16 phrase cards are in [docs/W8-L1-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-ORDERS.md).
 
 | Pattern | Real words |
 |---|---|
-| review: ai | trail |
-| review: ar | march* |
-| review: start blends br cr dr tr pr gl pl sl sm sn sw sk sc fl tw qu | bridge |
-| review: doubling (stopping) | mapped [ed_t] |
-| review: ea | east |
-| review: -ed (three sounds) | ex-plored* [ed_d], crossed [ed_t], marched [ed_t], camped [ed_t] |
-| review: -ing | cros-sing |
-| review: mp | camp* |
-| review: three or more syllables | set-tle-ment, col-o-ny*, riv-er-bank |
-| review: open syllable V/CV (ro-bot) | be-fore, be-hind, be-low, be-side, wi-thout, wi-thin, a-long, u-pon, de-sert*, ca-nal*, de-fend*, de-feat |
-| review: or | north*, fort* |
-| review: ou | south |
-| review: -s and -es | plains |
-| review: st | west |
-| review: -ture | cap-ture* |
-| review: VCC/CV and VC/CCV (hun-dred) | ex-plore*, high-land, high-way, land-mark, coast-line, hill-side, farm-land |
-| review: VC/CV (bas-ket) | ac-ross, af-ter, un-der, in-side, out-side, un-til, es-cape, moun-tain*, king-dom, bor-der, home-land, wes-tern, eas-tern, nor-thern, dis-tance*, tun-nel*, rail-road, ret-reat, at-tack*, can-non*, sun-set |
-| review: flex VC/V (cam-el) | trav-el*, riv-er, for-est*, wag-on, cab-in* |
+| con- and com- | con-nect, con-clude, con-sult, con-fuse, con-vince, con-dense, con-crete, con-tain, com-bine, com-pare, com-plete, com-pete, com-pute, com-mand, com-mit, com-plain |
+| in- and im- | in-clude, in-vent, in-flate, in-hale, in-spect, in-ac-tive, in-di-rect, in-vis-ible, im-port, im-press, im-poss-ible, im-per-fect, im-po-lite, im-pact, im-pose, im-pulse |
+| ex- and sub- | ex-hale, ex-pand, ex-tend, ex-plode, ex-clude, ex-claim, ex-port, ex-pel, sub-ma-rine, sub-merge, sub-tract, sub-way, sub-mit, sub-ze-ro, sub-set, sub-ti-tle |
+| inter- and trans- | inter-act, inter-sect, inter-lock, inter-net, inter-cept, inter-state, inter-rupt, inter-ject, trans-port, trans-form, trans-mit, trans-late, trans-fer, trans-plant, trans-ac-tion, trans-it |
 
-Runes: VC/CV (bas-ket): dib-jib, sot-lemp; consonant-le (can-dle): chid-dle, smob-ble; three or more syllables: then-mu-thum, bon-chi-jen; -ing: frund-ing, thib-ing; -tion and -sion: snu-tion, tro-tion; un-: un-flib, un-clop; re-: re-hamp, re-spind; -ly: slon-ly
-
-Spanish swap tap sets (word: choice that shows the swap, far choice):
-
-- sh/ch: march: marsh, murch; marched: marshed, mirched
-- b/v: before: vefore, bofore; behind: vehind, bohind; below: velow, bolow; beside: veside, boside; border: vorder, berder
-- short i/short e: bridge: bredge, bradge
-- short a/short o: camp: comp, cimp
-- long e/short i: east: ist, oast
+Runes: con-flimp, com-blap, con-vump, in-shog, im-plish, in-chib, ex-clug, sub-flotch, ex-vump, inter-zump, trans-blap, inter-flimp
 
 ### W8-L2 Null Field
 

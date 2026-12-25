@@ -5,9 +5,11 @@ Updated December 25, 2026. Newest Studio commit: 41341d5 (Dec 25: everything thr
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html
-- Built: 36 of 41 levels. Worlds 1 to 7 are all in the game. Keeper Throne (World 7 Level 5) has passed every test and needs only Mr. Scott's play before it closes. Five are left, all in World 8.
+- Built: 36 of 41 levels. Worlds 1 to 7 are all in the game and closed. Five are left, all in World 8.
 
 ## Latest news
+- Dec 25: the World 8 gate is open and the [Rift Edge brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md) (World 8 Level 1) is written: Latin prefixes, the first phrase cards, two roads side by side, the Photon Cannon, the Rift Wraith and the Void Hulk. Draft health 0.12 / 0.28 / 0.32 / 0.36. The [World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md) is started.
+- Dec 25, [Test 200](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Mr. Scott played Keeper Throne on Normal and Expert and read 10 words on the mic, no problems. Keeper Throne is closed and World 7 is complete.
 - Dec 25, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): S-446 and Keeper Throne Build C (S-441 to S-443) pass. No new problems. The [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) is rebuilt and the golden set is saved.
 - Dec 25, [Test 198](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): a second real voice read short e, o and u. The mic does well (27 of 28 right readings accepted, 22 of 24 long vowel readings refused). One gap is fixed by S-446: a long e passed before n or m ("peen" for pen).
 - Dec 25, [Test 197](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Claude judged AI Studio's mic ideas. Five are worth doing and all are parked on Mr. Scott's word: [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md). No change to the game.
@@ -21,13 +23,9 @@ Updated December 25, 2026. Newest Studio commit: 41341d5 (Dec 25: everything thr
 - Dec 24, [Test 191](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Shifting Sands is closed. Mr. Scott chose to leave the mic as it is.
 - Dec 24, [Test 190](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): S-424, S-425 and S-431 to S-433 are in the Studio and pass. The trial of the one-check look-alike mic check is a no-go: it refused 25 of 245 right readings (today 9) and caught 21 of the 80 wrong readings that still pass (40 were needed). The mic stays as it is. Both sound pages are rebuilt.
 - Dec 24, [Test 189](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Mr. Scott's mic testing of S-430 led to S-431 to S-433 (the vowel with r, the missed tile, a Battle Order that waits for the word).
-- Dec 24, [Test 188](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Shifting Sands passes stage 6. Health stays as set.
-- Dec 24: Mr. Scott's listening is done. Two Shifting Sands clips are wrong (zhun, frac), 81 learning cards are OK, and the two-letter blend card has clipped sounds. S-406 and S-411 pass on his headset. Claude made replacement choices from the game's own voice: [blend sound pick page](https://jimmaoscott-lang.github.io/rift-runners/blend-sound-pick.html).
-- Dec 24, [Test 186](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the Shifting Sands Words batch passes; 2 of its clips are missing (flimption, and "ni" in furniture). The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) and the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) are rebuilt. The World batch (S-420 to S-423) is in too and passed a first look.
-- Dec 24: S-404, S-407 to S-410 and S-412 to S-414 (Settings screen, scout reports, battle orders, Rift Seal questions, prefix mic rule) are in and pass.
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott:** play Keeper Throne on Normal and Expert and read 10 words on the mic.
-- **Claude (Opus), after his play:** close Keeper Throne (stage 9), then the World 8 gate and the World 8 Level 1 brief.
+- **Mr. Scott:** answer the four Rift Edge questions ([brief, section 13](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)), then paint and sync the map ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-A).
+- **Claude (Opus), after the map:** Rift Edge stage 1b (trace the map, rerun the balance), then stage 2 (the code).
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

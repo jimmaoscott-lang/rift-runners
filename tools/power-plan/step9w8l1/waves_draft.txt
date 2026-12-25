@@ -1,0 +1,8 @@
+total 83244 {'voidhulk': 0.26, 'shadowtwin': 0.14, 'riftwraith': 0.12, 'crystalspider': 0.12, 'jettrooper': 0.08, 'runegolem': 0.06, 'gundrone': 0.05, 'vaultguardian': 0.05, 'gildedbeetle': 0.05, 'tombswarm': 0.03, 'sandwraith': 0.02, 'vaultdrake': 0.02} fliers 0.16 sand 0.17
+1 [('tombswarm', 8, 'both', 0), ('vaultguardian', 2, 'both', 2.2), ('riftwraith', 1, 0, 10.4)]
+2 [('jettrooper', 5, 'both', 0), ('gildedbeetle', 2, 'both', 2.2), ('sandwraith', 2, 'both', 4.4), ('voidhulk', 1, 1, 12.6)]
+3 [('riftwraith', 2, 'both', 0), ('runegolem', 1, 0, 2.2), ('shadowtwin', 2, 'both', 4.4), ('gundrone', 5, 'both', 6.6), ('gildedbeetle', 1, 1, 8.8)]
+4 [('voidhulk', 1, 0, 0), ('crystalspider', 3, 'both', 2.2), ('riftwraith', 2, 'both', 4.4), ('vaultdrake', 1, 1, 6.6), ('gildedbeetle', 2, 'both', 8.8)]
+5 [('riftwraith', 3, 'both', 0), ('tombswarm', 10, 'both', 2.2), ('shadowtwin', 2, 'both', 4.4), ('voidhulk', 1, 0, 6.6), ('jettrooper', 6, 'both', 8.8)]
+6 [('voidhulk', 2, 'both', 0), ('sandwraith', 2, 'both', 2.2), ('crystalspider', 3, 'both', 4.4), ('vaultguardian', 2, 'both', 6.6), ('shadowtwin', 3, 'both', 8.8), ('gundrone', 6, 'both', 11.0)]
+7 [('runegolem', 2, 'both', 0), ('riftwraith', 4, 'both', 2.2), ('crystalspider', 3, 'both', 4.4), ('voidhulk', 2, 'both', 6.6), ('shadowtwin', 3, 'both', 8.8), ('vaultdrake', 2, 'both', 11.0), ('jettrooper', 6, 'both', 13.2)]

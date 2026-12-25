@@ -43,7 +43,7 @@ Steps 3 and 4 are done. Mr. Scott made the game-feel calls (Dec 9); Claude set t
    - W5-L1: Chain Harpoon, Twin Laser, Cluster Mortar
    - W6-L1: Deep Freeze, Swarm Rockets, Rainbow Prism, Plasma Storm
    - W7-L1: Drone Swarm, Cluster Missiles, Sweeping Orbit
-   - W8-L1: Arc Spear, Nanite Cloud, Ion Storm, Ghost Round
+   - W8-L1: Arc Spear, Gamma Burst (Nanite Cloud's place), Ion Storm, Ghost Round
    Towers with no reward path: Sentinel Lens, Poison Fog, Net Launcher, Shock Trap, Sonic Cannon, Radar Tower, Chrono Tower and every World 8 tower (both paths open with the tower).
    This touches World 3: when The Silver Crown and Stormspire Keep get their own towers, Storm Flak and Firestorm show as locked with "Opens in World 4".
 3. **No breather waves.** Waves inside a level keep climbing as built. Wave labels for the robot (Gemini gap 3) are intro, normal, test, spike and boss.
@@ -141,3 +141,4 @@ Not adopted from the report: its damage-margin rule (1.15x to 1.35x), its budget
 - **Step 5 closed (Dec 9):** Mr. Scott played one Expert level per world after S-142: W1-L5 about right, W2-L4 a little easy but acceptable, W3-L4 feels good. Health stays.
 - **Step 6 started (Dec 9, Opus):** W3-L5 brief (docs/BRIEF-W3-L5.md, tools/power-plan/step6/). Map sketched to coverage 0.95 before art; Flak, Storm Hawk and Ice Gargoyle from the locked planned data; waves with 49% fliers so the Flak has a job; rule 3 passes on 16 seeds. S-143 (map) ready; S-144 (code) and S-145 (waves and health on the traced road) next.
 - **World 7 gate (Dec 22, Opus):** the World 7 numbers are locked as planned (kill cap 70, reading pay x1.15 on World 6, cards 6, Seal 9, W7-L1 start 760, planned Chrono, Vault Guardian and Tomb Swarm). New at W7-L1: the stone rule (a Rail slug does nothing to a Vault Guardian) and a fork map. Health per level by the workflow. Brief: docs/BRIEF-W7-L1.md. **Stage 1b (Dec 22) changed the Chrono Tower:** at most 2 on the field, slow 50% (Time Lock 55%, Decay Field 45%; the plan had 55, 60, 50).
+- **World 8 gate (Dec 25, Opus):** the World 8 numbers are locked as planned (kill cap 80, reading pay x1.15 on World 7, W8-L1 start 820, planned Photon Cannon, Rift Wraith and Void Hulk). New at W8-L1: two roads side by side. Health per level by the workflow. Brief: [docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md).

@@ -1,0 +1,17 @@
+ion [22, 43, 33, 43] avg 35.2 vs control -11.2
+chrono [41] avg 41.0 vs control -5.5
+arclance [40, 44] avg 42.0 vs control -4.5
+flak [42] avg 42.0 vs control -4.5
+tesla [43] avg 43.0 vs control -3.5
+photon [45, 42] avg 43.5 vs control -3.0
+orbital [44] avg 44.0 vs control -2.5
+radar [44] avg 44.0 vs control -2.5
+phasesniper [45, 44] avg 44.5 vs control -2.0
+prism [45] avg 45.0 vs control -1.5
+laser [46] avg 46.0 vs control -0.5
+none [44, 44, 47, 51] avg 46.5 vs control 0.0
+missile [47] avg 47.0 vs control 0.5
+gammaray [43, 52] avg 47.5 vs control 1.0
+plasma [48] avg 48.0 vs control 1.5
+lens [49] avg 49.0 vs control 2.5
+cryo [50] avg 50.0 vs control 3.5

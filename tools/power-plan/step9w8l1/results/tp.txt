@@ -1,0 +1,6 @@
+expert 0.36 Kill box 0/8, Golem trap 0/8, Frost ambush 0/8, Gravity cluster 0/8, Rail sniper 0/8, Two lines 0/8, Last stand 0/8, Air heavy 0/8, Ground heavy 0/8, Counter plan 0/8, Intel cards 0/8, One of each 0/8, Build only 0/8, Random 0/40, Strong and weak pairs 0/8, Rift max stack 0/8
+hard 0.32 Kill box 0/8, Golem trap 0/8, Frost ambush 0/8, Gravity cluster 0/8, Rail sniper 0/8, Two lines 0/8, Last stand 0/8, Air heavy 0/8, Ground heavy 0/8, Counter plan 0/8, Intel cards 1/8, One of each 0/8, Build only 0/8, Random 1/40, Strong and weak pairs 0/8, Rift max stack 0/8
+normal 0.28 Kill box 0/8, Golem trap 0/8, Frost ambush 0/8, Gravity cluster 0/8, Rail sniper 0/8, Two lines 0/8, Last stand 0/8, Air heavy 0/8, Ground heavy 0/8, Counter plan 0/8, Intel cards 3/8, One of each 0/8, Build only 0/8, Random 6/40, Strong and weak pairs 0/8, Rift max stack 0/8
+easy 0.12 Kill box 0/8, Golem trap 0/8, Frost ambush 8/8, Gravity cluster 8/8, Rail sniper 8/8, Two lines 0/8, Last stand 8/8, Air heavy 8/8, Ground heavy 8/8, Counter plan 0/8, Intel cards 8/8, One of each 8/8, Build only 0/8, Random 32/40, Strong and weak pairs 8/8, Rift max stack 8/8
+
+With the two new cards in the Test Plans list (riftwraith: ion, photon, prism; voidhulk: photon, phasesniper, ion): Intel cards Easy 8/8, Normal 8/8, Hard 6/8; One of each Easy 6/8, others 0.

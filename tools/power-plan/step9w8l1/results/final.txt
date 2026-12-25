@@ -1,0 +1,6 @@
+easy 0.12 win [89, 87] avg 88.0 random 81.5 best [80, 100]
+hard 0.3 win [51, 53] avg 52.0 random 8.5 best [100, 80]
+hard 0.32 win [47, 51] avg 49.0 random 6.5 best [100, 100]
+normal 0.28 win [64, 62] avg 63.0 random 27.0 best [100, 100]
+hard 0.3 win [47, 49] avg 48.0 random 8.5 best [100, 100]
+hard 0.32 win [44, 44] avg 44.0 random 6.0 best [100, 100]

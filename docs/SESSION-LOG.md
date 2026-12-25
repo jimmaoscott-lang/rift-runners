@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (thirty-second part, Opus): Keeper Throne closed; World 8 gate and the Rift Edge brief
+
+Studio 41341d5, read only, unchanged since Test 199.
+
+- **W7-L5 is closed** ([Test 200](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): Mr. Scott played Normal and Expert and read 10 words on the mic, no problems. World 7 is complete.
+- **World 8 gate open:** the Power Plan numbers stay locked, the W8-L1 pool is rewritten and checked, [docs/ART-LIST-W8.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md) exists.
+- **W8-L1 stage 1:** [docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md), [docs/W8-L1-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-ORDERS.md), [the map sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-map-sketch.png), DESIGN section 38. Tools in `tools/power-plan/step9w8l1/`.
+- **Decided (Claude):** four locks of two prefixes; made-up share 0.15, tap only, for World 8; phrase cards for about 1 Forge card in 4; inference scout questions; "the light cannon" on the cards.
+- **Balance on the sketch:** 0.12 / 0.28 / 0.32 / 0.36. Expert can be won with no Photon Cannon and with no Ion Beam. Rule 3 and the ground-hold check pass.
+- Not tested: nothing was built or played; phrase cards are new code and new to students; the Ion Beam row of Rule 3 is noisy.
+
+**Start here next (Opus):** read his four answers, then stage 1b on the painted map.
+
+---
+
 ## Dec 25, 2026 (thirty-first part, Opus): S-446 and Build C pass; mic page rebuilt
 
 Studio 41341d5, read only. [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

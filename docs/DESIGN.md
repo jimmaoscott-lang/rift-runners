@@ -203,7 +203,7 @@ A structured literacy sequence built for older readers. Each world adds to every
 | W7-L3 Gilded Crypt | un-, re-, pre-, dis-/mis- | | 0.30 |
 | W7-L4 Shifting Sands | -tion/-sion, -ture, -able/-ible, Latin roots (port, struct, ject, rupt, spect, dict, tract, form); graph and ph moved to W8-L2 (section 33); pool and tiles in section 36 | | 0.15 |
 | W7 boss Keeper Throne | review: -ed, -ly, re-, -tion/-sion (one lock for each World 7 level) | | 0.15 |
-| W8-L1 | Latin prefixes inter-, trans-, sub-, con-/com-, ex-, in-/im- (section 33); phrase reading | all patterns | 0.15 |
+| W8-L1 | Latin prefixes con-/com-, in-/im-, ex-/sub-, inter-/trans- (section 38); phrase cards | all patterns | 0.15 |
 | W8-L2 | Greek parts bio, geo, tele, photo, micro, auto, graph, -ology, -meter; ph; ch says k (section 33); phrase reading | all patterns | 0.15 |
 | W8-L3 and L4 | phrase reading, punctuation, dialogue and expression, short passages read again; they reuse the W8-L1 and L2 word parts | all patterns | 0.15 |
 
@@ -1138,7 +1138,7 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - W8-L2 gains word locks for Greek parts: bio, geo, tele, photo, micro, auto, graph, -ology, -meter, with ph and ch says k (chemist).
 - W8-L3 and L4 stay phrase and passage levels and reuse these words. The boss is unchanged.
 - Tiles stay word parts (section 32). Each part's meaning goes on its rule card in one line (tele: far), with a Spanish note; most of these parts are close cognates in Spanish, which helps emergent bilingual students.
-- The made-up word share and the tap only rule for World 8 are decided at the W8-L1 brief.
+- The made-up word share and the tap only rule for World 8 were decided at the W8-L1 brief: 0.15, tap only (section 38).
 
 **3. World 8 passages reach up.** Rift Seals stay at Mr. Scott's 150 words (Dec 6). The text is written at about a 5th to 6th grade level: longer sentences, academic words from Worlds 7 and 8, and still fully decodable (`check_passages.py`, 0 flags). Scout reports keep inference questions.
 
@@ -1229,6 +1229,21 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **The Rift Seal, "The Last Throne",** in three lengths (51, 93, 127 words), with battle orders, scout reports and card text in [docs/W7-L5-ORDERS-AND-SEAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-L5-ORDERS-AND-SEAL.md). All pass the passage checker at `w7-boss`.
 - **Names in the reading text:** "the keeper", "the vault drake" or "the drake", "the sniper", "turns to sand", "the long stretch", "the throne room", "the camp". The checker cannot read aisle, hall, walk, statue, armor, pillar, column, guardian, ghost, pierce or mission with the patterns taught so far, so no card uses them.
 - **Game calls made with the reading and the balance in mind (Claude):** one door and one road with one long stretch; the boss reviews the Shifting Sands rule (it turns to sand for 3 seconds at two thirds and one third health); the Phase Sniper sees hidden creatures only for itself, so the Radar Tower keeps its job; Keeper health 4,400 and Vault Drake health 300, both under the plan, so that no single tower is a must-have. Stage 1b (the painted map): one Vault Drake fewer in Waves 5 to 7, for the same reason; health Easy 0.20, Normal 0.32, Hard 0.36, Expert 0.38.
+
+## 38. W8-L1 Rift Edge: Latin prefixes and phrase cards (decided December 25, 2026, Claude; brief `docs/BRIEF-W8-L1.md`)
+
+- **World 8 rules (section 33 left them to this brief):** made-up word share 0.15 (the last boss keeps 0.10), and made-up words are tap only (noSpeak), both as in World 7. Tiles stay word parts.
+- **Locks (4), two prefixes each:** con- and com- (together), in- and im- (in, or not), ex- (out) and sub- (under), inter- (between) and trans- (across).
+- **Pool:** 64 real words, eight a prefix, and 12 made-up words. 42 of 64 are middle school words. The list is in the brief, section 10.
+- **Left out:** words that change their sound with their job (contract, conduct, contest, compact, compress, extract, subject, object); international, impatient and interfere (a part not taught).
+- **The prefix is the first tile, and inter- is one tile** from this level on.
+- **Rule cards:** one for each prefix pair or meaning (in- and im- get two, "in" and "not"), one for the spelling rule (n turns to m before p, b or m), one for reading a phrase. Every meaning has a Spanish note; all eight prefixes are the same or nearly the same in Spanish.
+- **Meanings are only claimed where they add up.** The cards use connect, transport and submarine. No card says that concrete or command means "together".
+- **Phrase cards (new, World 8).** About 1 Forge card in 4 is a phrase of 3 to 5 words that holds a pool word. Mic: read it aloud (the Rift Seal's check). Tap: read it, hear three recorded phrases that differ by one word, pick the match. It counts as two reads and pays for two words, toward the lock of its pool word. Every word can be tapped to hear. No timer and no words-per-minute number.
+- **Scout reports in World 8 ask inference questions.** Each report leaves one thing unsaid; the question asks the student to work it out from the clues. 3 to 4 sentences.
+- **Names in the reading text:** Photon Cannon "the light cannon" (ph waits for W8-L2), "the rift wraith", "the void hulk" or "the hulk", "the outside road", "the inside road", "the crack", "the rift edge", "the camp". The checker cannot read armor, danger, covered or narrow with the patterns taught, so no card uses them.
+- **Reading text:** [docs/W8-L1-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-ORDERS.md): 48 battle orders, 16 phrases, 6 scout reports, card text. 0 flags.
+- **Game calls made with the reading and the balance in mind (Claude):** two roads side by side with a crack between them, so one wide blast can reach both; the planned Photon Cannon, Rift Wraith and Void Hulk numbers kept; one Rift Wraith and one Vault Drake fewer in most waves than the first mix, so a plan with little light still has a chance on Easy. Not approved yet: the map, the phrase share, the card name and the looks wait for Mr. Scott's answers (brief, section 13).
 
 ## Word clip voices (Dec 21, 2026)
 

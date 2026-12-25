@@ -1,0 +1,118 @@
+# World 8 Art List (the art bank)
+
+Written December 25, 2026 (Claude, Opus), with the W8-L1 brief ([docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)). Checked against Studio 41341d5 (`src/assets/images/`). Level 1 (Rift Edge) is here. Later World 8 levels are added at their own brief.
+
+The how-to and the banking rules are the same as Worlds 5 to 7.
+
+## How to use this list (Mr. Scott)
+
+1. Open AI Studio. Paste the **Banking rules** below once at the start of the sitting.
+2. Paste one piece's **Art request**. Check the result against **Check it**. Shrink it to a thumbnail: if you cannot tell what it is at about 64 pixels high, ask for a redo and say what to fix.
+3. Make sure the file is saved under `src/assets/images/` with the name pattern shown. AI Studio adds its own number; that is fine.
+4. Sync after the sitting. All four W8-L1 pieces together are under 0.7 MB and 4 files.
+5. Tell Claude which are done. Banked art changes nothing for students until the World prompts wire it in.
+
+**Order for W8-L1 (map first):** the map (W8-L1-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W8-L1-B to D) can be banked any time before the World sitting.
+
+## Banking rules (paste this once at the start of each art sitting)
+
+```
+Art bank task. Do only this: make the picture I ask for and save it into src/assets/images/ with the file name pattern I give.
+Do NOT change any code. Do not touch any .ts or .tsx file, sprites.ts, level1.ts, App.tsx, BattleHUD.tsx, intel.ts or the Balance Lab. Do not add the picture to any level, defender list, creature list, loadout or wave. Do not replace, rename or delete any existing image. Do not make cutscene images.
+Keep every picture under the size I give. Compress it. Save as JPG.
+When you finish a piece, tell me the file name, the pixel size and the file size in KB.
+Add one line to docs/SESSION-LOG.md: "Art bank: added <file names> (not wired in)." Run npm run build to confirm it still builds. Then remind me to sync.
+```
+
+## The World 8 look (The Rift Core)
+
+The place where every rift begins. The ground is a shelf of dark basalt that has broken loose and hangs over the open rift. Glowing crystal spires grow where trees would. Past the edge there is only deep violet and red, like a sunset seen from above. It must look like nothing before it: no vault stone, no water, no bronze, no torches.
+
+- **Map:** the same 2.5D top-down hand-inked style as every world. Dark grey and brown basalt, cracked into rough plates, with dull red heat deep in a few thin cracks and small clusters of violet and pale blue crystal. The open rift past the edge is deep violet and dark red mist. Roads are paler, dusty, worn stone, the same width as World 7's roads, and must stand out clearly from the dark ground. The camp lamp glows amber.
+- **Keep the ground readable.** World 8 is the darkest world, so the tower ground is a middle grey brown, never black. Towers and creatures have dark outlines and must show up on it.
+- **Creatures:** things from inside the rift: dark outline, black and deep violet bodies with one pale glow (blue white), so they differ from World 7's stone, bronze and sand.
+- **Towers:** the usual barrel base with iron bands and one purple rift gem, with a main part on top in its own color. World 8 towers look like captured starlight: white, pale gold and dark steel.
+- **Effects are drawn by code** (written with the World prompt). No flashes anywhere.
+
+## World 8 style lock for maps
+
+Claude writes this block into every World 8 map request, so there is nothing to paste:
+
+```
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with a shelf of dark volcanic rock hanging over a glowing violet rift instead of a beach. A detailed hand-inked illustration with real texture everywhere: rough plates of grey brown basalt with chipped edges, thin cracks with dull red heat deep inside a few of them, small clusters of violet and pale blue crystal, loose stones and ash. Natural, slightly muted colors: grey brown rock, dusty pale roads, deep violet and dark red mist in the rift. The rock is a middle grey brown, never black, so that game pieces show up on it. Every edge of the rock is irregular (broken plates, rubble), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no neon, no glossy toy look. No buildings except the ones named. The road shapes must still follow the positions given exactly.
+```
+
+---
+
+## Level 1: Rift Edge
+
+Reading lesson: the Latin prefixes con- and com-, in- and im-, ex- and sub-, inter- and trans-, and reading short phrases. The map: the edge of the last world. Two rifts. Two roads run side by side, one outside and one inside, with a glowing crack between them, all the way to the camp. New tower: Photon Cannon, whose wide blast can reach both roads. New creatures: Rift Wraith and Void Hulk. Brief: [docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md) (sections 1, 3, 4 and 11).
+
+### [ ] W8-L1-A. Map: Rift Edge
+
+- **Where used:** the battlefield of W8-L1. Claude traces the two roads, the crack and the tower ground on it (stage 1b), so the road shapes must follow the layout below and the sketch [docs/W8-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-map-sketch.png) (grey brown = rock for towers, dark violet = the open rift, tan = the two roads, thin violet line = the crack).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The open rift** along the top edge, from the top down to 0.09 high: the rock ends in a broken edge and violet and dark red mist shows below. **It also fills the bottom-left corner**, from the left edge to 0.34 wide and from 0.80 high to the bottom.
+  - **The north rift** glows purple at the rock's edge at (0.24, 0.09). **The west rift** glows purple at the left edge at (0.03, 0.34).
+  - **Outside road:** from the north rift south to (0.24, 0.26), east to (0.58, 0.26), south to (0.58, 0.52), east to (0.80, 0.52), south to (0.80, 0.86), west to (0.60, 0.86), then a short curve to the camp at (0.52, 0.82).
+  - **Inside road:** from the west rift east to (0.54, 0.34), south to (0.54, 0.60), east to (0.76, 0.60), south to (0.76, 0.78), west to (0.60, 0.78), then a short curve to the same camp at (0.52, 0.82).
+  - **The crack** runs between the two roads the whole way they are side by side, from (0.24, 0.30) to (0.60, 0.82): a narrow split in the rock with a soft violet glow, never wider than half a road. The two roads never touch until the camp.
+  - **Open rock** everywhere else, for towers. The most important ground is the pocket inside the last bend, from 0.61 to 0.72 wide and from 0.65 to 0.73 high.
+  - **The Rift Anchor** at (0.52, 0.82): the explorers' camp beacon, a short metal post with a glass lamp that glows amber, on a round stone base, with two supply crates on its south side.
+- **Must show:** cracked basalt plates, a few crystal clusters near the picture's edges, the broken edge of the shelf. Keep the rock open for towers (no painted pads, no crystals in the middle of open ground, and none close to a road).
+- **Keep clear of:** road, rift or camp in the bottom-left corner (34% wide by 20% high; the Rift Locks bar sits there). That corner is open rift in this layout.
+- **Spec:** `src/assets/images/map_w8_l1_rift_edge_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** two separate roads, side by side, with a violet crack between them; three bends each; they meet only at the lamp; the roads are clearly paler than the rock; the rock is not black; no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Rift Edge in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg), but the place is a shelf of dark volcanic rock that hangs over a huge glowing rift. Positions are fractions of the picture's width and height, from the top left. Along the top edge, from the top down to 0.09 of the height, the rock ends in a rough broken edge and below it there is only deep violet and dark red mist, the open rift. The same open rift fills the bottom-left corner, from the left edge to 0.34 of the width and from 0.80 of the height to the bottom edge, with a rough broken rock edge. No road, rift swirl or beacon in that corner. There are two purple swirling rift openings: the north one on the rock's edge at (0.24, 0.09), and the west one at the left edge of the picture at (0.03, 0.34). Two separate roads of paler, dusty, worn stone, each the same width as Saltglass Shore's road, run side by side like the two lanes of one highway. The outside road starts at the north rift and runs south to (0.24, 0.26), east to (0.58, 0.26), south to (0.58, 0.52), east to (0.80, 0.52), south to (0.80, 0.86), west to (0.60, 0.86), then curves up to the camp at (0.52, 0.82). The inside road starts at the west rift and runs east to (0.54, 0.34), south to (0.54, 0.60), east to (0.76, 0.60), south to (0.76, 0.78), west to (0.60, 0.78), then curves down to the same camp at (0.52, 0.82). Between the two roads, all the way along where they run side by side, a narrow crack splits the rock and glows softly violet. The crack is never wider than half a road. The two roads never touch, cross or join until they reach the camp. The camp at (0.52, 0.82) is a short metal beacon post with a glass lamp that glows amber, on a round stone base, with two supply crates on its south side. Everywhere else is open, dry volcanic rock: keep it clear, with only a few small clusters of violet and pale blue crystal near the picture's edges, none in the middle of open ground and none close to a road. No text, no labels, no arrows, no grid, no towers, no creatures.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with a shelf of dark volcanic rock hanging over a glowing violet rift instead of a beach. A detailed hand-inked illustration with real texture everywhere: rough plates of grey brown basalt with chipped edges, thin cracks with dull red heat deep inside a few of them, small clusters of violet and pale blue crystal, loose stones and ash. Natural, slightly muted colors: grey brown rock, dusty pale roads, deep violet and dark red mist in the rift. The rock is a middle grey brown, never black, so that game pieces show up on it. Every edge of the rock is irregular (broken plates, rubble), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no neon, no glossy toy look. No buildings except the ones named. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w8_l1_rift_edge_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W8-L1-B. Photon Cannon (tower sprite)
+
+- **Where used:** the new tower (code id `photon`, cost 260). Tower bar, Loadout, Level Report, Intel and the map. Called "the light cannon" on the cards.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a short, very wide cannon of dark steel with a big round mouth, and inside the mouth a ball of white gold light. Three pale gold rings around the barrel.
+- **Different from:** the Laser Turret and the Ion Beam (long and thin), the Prism Tower (a glass prism), the Ember Cannon (orange, iron): this one is short and wide with a round white gold light in its mouth.
+- **Spec:** `src/assets/images/sprite_photon_cannon_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view, turned a little to the right. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a short, wide cannon with a round pale light; closed dark outline; the light does not melt into the white background (there is a dark rim around it).
+- **Art request:**
+
+```
+Make a game sprite of a Photon Cannon defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A wooden barrel base with iron bands and one small purple gem. On top, a short, very wide cannon of dark steel with a big round mouth and a thick dark rim. Inside the mouth sits a round ball of white and pale gold light. Three pale gold rings go around the cannon's body. No long barrel, no glass prism, no orange fire. Front view, turned a little to the right. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no glow outside the dark outline, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_photon_cannon_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W8-L1-C. Rift Wraith (creature sprite)
+
+- **Where used:** the new fast ground creature (code id `riftwraith`, health 420). Shots and blasts pass through it, the Sand Wraith rule with a new face.
+- **Must show:** a tall, thin figure made of black and deep violet mist, long torn edges trailing behind it, two pale blue white eyes, and one thin jagged line of pale blue light down its chest like a small open rift. Drifting to the right, leaning forward.
+- **Different from:** the Sand Wraith (gold sand), the Shadow Twin (a double shape), the Glyph Wisp (a small ball): this one is dark, tall and thin with a line of light down the middle.
+- **Spec:** `src/assets/images/sprite_rift_wraith_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 85% of the square.
+- **Check it:** at 64 pixels you see a dark, thin shape with a pale line down its middle; nobody would mix it up with the Sand Wraith; no skull, no bones, nothing grim.
+- **Art request:**
+
+```
+Make a game sprite of a Rift Wraith creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A tall, thin figure made of black and deep violet mist with long torn edges trailing behind it, two pale blue white glowing eyes, and one thin jagged line of pale blue light down its chest like a small open rift. It drifts to the right and leans forward, seen from the side and a little above. Eerie and fast, not cute. No skull, no bones, no blood, no weapon, no sand. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_rift_wraith_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W8-L1-D. Void Hulk (creature sprite)
+
+- **Where used:** the new heavy ground creature (code id `voidhulk`, health 1,500, very slow, drawn 1.35 times a normal creature). It is the biggest regular creature in the game.
+- **Must show:** a huge, hunched beast that walks on four thick legs, covered in overlapping plates of black rock from head to foot, with deep violet light in the gaps between the plates, a low wide head like a ram, and two small pale blue white eyes. Walking right, seen from the side and a little above.
+- **Different from:** the Vault Guardian (a pale standing statue), the Rune Golem (carved runes), the Riot Mech (a machine): this one is a black, plated beast on four legs.
+- **Spec:** `src/assets/images/sprite_void_hulk_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 90% of the square.
+- **Check it:** at 64 pixels you see a very heavy, plated four-legged beast; clearly not a statue or a machine; not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Void Hulk creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A huge, hunched beast that walks on four thick legs, covered from head to foot in overlapping plates of black volcanic rock, with deep violet light glowing in the gaps between the plates, a low wide head built like a ram, and two small pale blue white glowing eyes. Walking slowly to the right, seen from the side and a little above. Enormous and heavy, not cute: no smile, no cartoon eyes. No rider, no weapon, no carved runes, no machine parts. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_void_hulk_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- Photon Cannon: a slow ball of pale gold light, then a soft ring that opens to the size of the blast and fades over about half a second. No flash, no white screen, no shake. Calm motion: a plain thin ring.
+- Rift Wraith: the Sand Wraith's drawing rules (see-through until it is solid) in violet.
+- Void Hulk: a soft puff of dust at each step. Calm motion: none.
+- The crack: painted, with no animation.

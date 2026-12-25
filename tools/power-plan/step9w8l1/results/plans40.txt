@@ -1,0 +1,4 @@
+smart/A_draft.json expert 0.36 wins of 40: 37 Anchor left 14.2 leaks {'jettrooper': 0.6, 'riftwraith': 0.4, 'voidhulk': 0.4} dmg {'ion': 33, 'photon': 20, 'arclance': 17, 'phasesniper': 8, 'sonic': 7}
+smart/A_noion.json expert 0.36 wins of 40: 0 Anchor left 0.0 leaks {'riftwraith': 4.2, 'vaultguardian': 1.1, 'jettrooper': 0.6} dmg {'photon': 32, 'arclance': 22, 'phasesniper': 12, 'sonic': 9, 'gammaray': 9}
+smart/A_nophoton.json expert 0.36 wins of 40: 8 Anchor left 0.8 leaks {'sandwraith': 2.0, 'tombswarm': 1.9, 'jettrooper': 1.8} dmg {'ion': 43, 'arclance': 20, 'phasesniper': 11, 'sonic': 7, 'gammaray': 5}
+smart/C_draft.json expert 0.36 wins of 40: 34 Anchor left 13.0 leaks {'glyphwisp': 2.1, 'jettrooper': 0.5, 'vaultdrake': 0.4} dmg {'arclance': 38, 'ion': 34, 'gammaray': 12, 'phasesniper': 8, 'radar': 5}

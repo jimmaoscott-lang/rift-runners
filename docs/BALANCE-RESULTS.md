@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W8-L1 Rift Edge on the sketch (December 25, 2026; stage 1, scratch copy of Studio 41341d5)
+
+Draft health: Easy 0.12 at half counts, Normal 0.28, Hard 0.32, Expert 0.36 with 10% more creatures. Robot 88 / 63 / 46.5 (four seeds each). Expert, 40 fresh rolls: plan A 37, C (no Photon Cannon) 34, E (no Ion Beam) 36. Careless plan wins Easy, loses the rest. Rule 3 on Hard: worst Ion Beam 11.2 under (limit 15). Ground-hold: 30 walls, all lose. Intel cards plan with the two new card lines: 8, 8 and 6 of 8. Full story: [docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md), sections 7 to 9.
+
 ## W7-L5 Keeper Throne on the built level (December 25, 2026; stage 6, Studio 4c4a225)
 
 Health unchanged: 0.20 / 0.32 / 0.36 / 0.38 with 10% more creatures on Expert. Smart plans on Expert, 40 fresh rolls: A 40, C 40, E 33. Careless plan wins Easy, loses the rest. Robot 96 / 72 / 40. Ground-hold: 28 walls, all lose. Intel cards plan: Easy 8 of 8, Normal 18 of 24, Hard 2 of 24. Alarms list empty. Raw output: `tools/power-plan/step9w7l5/results/built/`. Full story: [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
