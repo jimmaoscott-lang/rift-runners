@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting: the Keeper Throne Words batch, S-434 to S-436 (run now), then the World batch, S-437 to S-440 (after the three sprites).** Everything through S-433 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+**Waiting: Keeper Throne Build C, S-441 and S-442 (run now, one sync).** Everything through S-440 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
 
 ---
 
@@ -24,158 +24,74 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## W7-L5 Keeper Throne, the World 7 boss (stage 2, Dec 25)
-
-Seven prompts in two batches. Build C comes later.
+## W7-L5 Keeper Throne, the World 7 boss (Build C, Dec 25)
 
 1. **Words batch: done and tested** ([Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio 1a02511). S-434 to S-436 are in the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
-2. **World batch, run now** (the three sprites are in the Studio): S-437, S-438, S-439 (sync), S-440 (sync).
-3. **Build C, fixes and balance:** written after Claude tests the World batch, because it holds what that test finds. It is expected to cover any health change, the alarms list, and sprite or look fixes.
+2. **World batch: done and tested** ([Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio 4c4a225). S-437 to S-440 are in the same archive.
+3. **Build C, run now:** S-441, then S-442, then one sync. Two small picture fixes. No health change and no re-records: Mr. Scott marked no wrong sounds.
 
 There are no new words, rule cards or mic rules in this level, so it needs no robot voice test and only 26 new clips.
 
 ---
 
-## S-437: Phase Sniper, Vault Drake and the Vault Keeper
+## S-441: Clear the white patches in the three Keeper Throne pictures
 
 Status: ready
-Prewritten code: yes, [studio-code/S-437](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-437)
-Goes with: W7-L5 stage 5 (Build B, World). First in the batch. S-436 must be synced and the three sprites banked. No sync.
+Prewritten code: yes, [studio-code/S-441](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-441)
+Goes with: W7-L5 stage 7 (Build C), [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. First in the batch. No sync.
 
-Why: The new tower, the new flier and the boss with its Sand Form, the same in the game and in the Balance Lab.
+Why: White shows beside the Keeper's left arm, inside his key ring, in the Phase Sniper's fork and by the Vault Drake's legs. The background cutter only works in from the edges, so it needs these five spots.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-437: Phase Sniper, Vault Drake and the Vault Keeper. Do only this task. S-435 must already be built.
+Task S-441: Clear the white patches in the three Keeper Throne pictures. Do only this task. S-440 must already be built.
 
-This is prewritten code: copy studio-code/S-437 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/balance/planned/plannedLevels.ts, src/balance/sim.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
-Do not copy S-437.patch.
-The pictures: after the edits, open src/game/sprites.ts. Three lines are marked "S-437 stand-in". In src/assets/images find the files whose names start with sprite_phase_sniper_, sprite_vault_drake_ and sprite_vault_keeper_, and point the lines phasesniper, vaultdrake and vaultkeeper at them. That is the only change to the copied code you may make. If one of the three files is missing, leave its line as it is and tell Mr. Scott which one.
+This is prewritten code: copy studio-code/S-441 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/sprites.ts: use sprites.ts.edits.txt.
 Leave alone: every other file. Do not change any picture. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
 
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The Phase Sniper takes one strong shot at a time, on the ground or in the air, with a very long reach. Metal and gold coats, shields and sand do not stop it. It sees hidden creatures by itself but lights no ring for other towers. At most 3 on the map. Void Round is open now; Ghost Round opens in World 8. (Mr. Scott and Claude, Dec 24, S-437)
-- The Vault Drake is a flier made of sand and follows the Sand Wraith rule: only light, the Phase Sniper and Meteor hurt it until an Ion Beam hit makes it solid for 3 seconds. Health 300. (Claude, Dec 24, S-437)
-- The Vault Keeper has 4,400 health. Under two thirds and again under one third of its health it turns to sand for 3 seconds and follows the Sand Wraith rule. The change is a slow fade, never a flash. The numbers are in KEEPER_RULES in src/data/level1.ts; the game and the Balance Lab both read them. (Mr. Scott and Claude, Dec 24, S-437)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-437: Phase Sniper, Vault Drake and the Vault Keeper (studio-code/S-437)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass, and AI Studio names the three picture files it used.
-2. Play any older level for one wave: it works as before.
-3. Do not sync yet. Run S-438.
-
-Claude tests after: Studio equals studio-code/S-437 except the three picture lines; s437_439.test.mts after S-439; saved plans of the older levels 0 moved; check each sprite for gaps where the background was taken away.
-
----
-
-## S-438: Keeper Throne map, waves and health
-
-Status: ready
-Prewritten code: yes, [studio-code/S-438](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-438)
-Goes with: W7-L5 stage 5 (Build B, World). Run after S-437. No sync.
-
-Why: The traced map, its tower ground, seven waves, and the health the smart plans set.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-438: Keeper Throne map, waves and health. Do only this task. S-437 must already be built.
-
-This is prewritten code: copy studio-code/S-438 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts, src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-438.patch.
-Leave alone: every other file. The Keeper Throne painting is already in src/assets/images; do not change it. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Keeper Throne has one rift behind the throne and one road. No tower stands on the throne steps, the north wall or the sunken floor. (Mr. Scott and Claude, Dec 24, S-438)
-- Keeper Throne health: Easy 0.20, Normal 0.32, Hard 0.36, Expert 0.38 with 10% more creatures; 880 start crystals. Easy and Normal have their own wave lists. The Chrono Tower does two fifths of its harm here. The Vault Keeper comes only in the Final Wave with full locks. (Claude, Dec 24, smart plans on the traced map, S-438)
-- On Keeper Throne the Rift label sits on the wall to the right of the door, and the Rift Anchor badge to the right of the lamp. (Claude, Dec 25, S-438)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-438: Keeper Throne map, waves and health (studio-code/S-438)."
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-441: Keeper Throne picture gaps (studio-code/S-441)."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Open Keeper Throne: one purple rift behind the throne at the top, one cream road, and "Rift Anchor 20/20" beside the crates.
-3. Try to place a tower on the throne steps: the game says "No tower can stand on the throne steps".
-4. Do not sync yet. Run S-439.
+2. Open Keeper Throne and build a Phase Sniper: you see the stone floor through its fork, with no white.
+3. Do not sync yet. Run S-442.
 
-Claude tests after: Studio equals studio-code/S-438; `built_vs_draft.mts` 0 different; `w7l5_play.py` parts a and b; both labels at 1366 x 650 and 1093 x 500.
+Claude tests after: Studio equals studio-code/S-441; `s441_holes.py` (white pixels: Keeper 1,403 before, 8 after).
 
 ---
 
-## S-439: Keeper Throne scout reports
+## S-442: Keep the Keeper's name and health bar in sight
 
 Status: ready
-Prewritten code: yes, [studio-code/S-439](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-439)
-Goes with: W7-L5 stage 5 (Build B, World). Run after S-438. **Sync now.**
+Prewritten code: yes, [studio-code/S-442](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-442)
+Goes with: W7-L5 stage 7 (Build C), [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 2. Run after S-441. **Sync now.**
 
-Why: A scout report before Waves 2 to 7, each with a cause and effect question.
+Why: On a Chromebook with the browser bars showing, the top bar covers the Keeper's name and health for about his first 12 seconds.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-439: Keeper Throne scout reports. Do only this task. S-438 must already be built.
+Task S-442: Keep the Keeper's name and health bar in sight. Do only this task. S-441 must already be built.
 
-This is prewritten code: copy studio-code/S-439 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/scoutReports.ts: use the .edits.txt file with the same name.
-Do not copy S-439.patch or s437_439.test.mts.
-Leave alone: every other file. Every older level's scout reports must stay as they are. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+This is prewritten code: copy studio-code/S-442 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data, every other creature's health bar and every older level must work as before.
 
 Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Keeper Throne scout reports ask about cause and effect, as in the rest of World 7. The Wave 7 report names the keeper only when the locks are full. (Claude, Dec 25, S-439)
+- Near the top of the map the Vault Keeper's name and health bar slide down so the top bar never covers them. (Claude, Dec 25, S-442)
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-439: Keeper Throne scout reports (studio-code/S-439)."
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-442: the Keeper's name bar stays in sight (studio-code/S-442)."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Play Keeper Throne to Wave 2: a scout report opens and asks "Why will you not see a wisp without a ring of light? It is ...".
-3. **Sync now.** Then run S-440.
+2. In the Final Wave with full locks, you can read VAULT KEEPER and see its health bar as soon as it walks in.
+3. **Sync now.** Then play the level (stage 8): Normal and Expert, and read 10 words on the mic. Tell Claude only what is wrong.
 
-Claude tests after: Studio equals studio-code/S-439; s437_439.test.mts 8 of 8; `w7l5_play.py` 46 of 46 at both sizes.
-
----
-
-## S-440: Keeper Throne looks
-
-Status: ready
-Prewritten code: no (look only)
-Goes with: W7-L5 stage 5. Run after S-439 is synced. **Sync now.**
-
-Why: Claude's code draws a plain sniper line and a plain fade to sand. The look is AI Studio's job.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-440: Keeper Throne looks. Do only this task. S-439 must already be built and synced.
-
-All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-437 look".
-1. The Phase Sniper's shot. One thin, straight pale blue line that starts at the tip of the long barrel in the new picture and ends on the creature. Move the start point so it touches the barrel tip facing left and facing right. Soft edges, fades out in under 0.3 seconds. Void Round (specialty B): the same line, a little thicker. No white flash, nothing that lights up the screen.
-2. The Vault Keeper while it is sand (sandVis, 0 to 1). It fades over half a second to a warm sand color, a little see-through, with a few loose grains that trail behind it and fade in 0.6 seconds. It fades back the same way. Keep the words "TURNS TO SAND!".
-3. The Vault Keeper when an Ion Beam makes it solid. The same soft, steady violet-white edge as the Sand Wraith (solidVis).
-4. The Vault Keeper's gold shell ring. Thin, soft and steady at its feet, sized to the new picture.
-5. The Vault Keeper's walk. Slow and heavy, with a small lean. No shaking screen.
-6. The Vault Keeper's fall. It breaks up into falling sand and settles over about 1 second, as soft as the Overlord's break-up (cr.type === 'overlord' shows how). No big flash and no bright rings. Keep the words "THE KEEPER FALLS!".
-7. The Vault Drake. Smooth wing movement in the air, the same see-through sand and grains as the Sand Wraith, and the same solid edge.
-No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): no grains, no lean and no drift; the sand color, the solid edge and the ring still show, and stay steady. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, at most 4 grains on each drake and 8 on the Keeper, and reuse offscreen pictures for tints and edges.
-Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not move the Rift Anchor badge or the Rift label. Do not change the three pictures. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-440: Keeper Throne looks."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Keeper Throne on Easy with full locks. In the Final Wave the Keeper turns to sand twice, slowly, and nothing flashes.
-3. Build a Phase Sniper: its line starts at the tip of the barrel.
-4. You like how it looks. If one thing is off, tell AI Studio directly.
-5. **Sync now.** Then tell Claude.
-
-Claude tests after: diff is drawing only; s437_439.test.mts; `w7l5_play.py` at both sizes, normal and calm motion; frames of the fade and the fall checked for flicker; drawing time.
+Claude tests after: Studio equals studio-code/S-442; `s442_namebar.py` at all four sizes; `w7l5_play.py`; `s440_looks.py` part k.
 
 ---
 

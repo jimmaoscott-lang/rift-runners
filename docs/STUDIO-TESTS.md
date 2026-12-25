@@ -4,6 +4,64 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 193: Keeper Throne stage 6, and Build C (Studio 4c4a225, December 25); prompts S-441 and S-442
+
+Keeper Throne passes its stage 6 test. S-437 to S-440 pass. No problem is ranked 1 or 2, and health does not change. Mr. Scott marked no wrong sounds, so there are no re-records. Build C is two small picture fixes ([S-441 and S-442](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Limits: no audio by ear, no real mic, no Chromebook.
+
+**The code**
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| S-437 to S-439 against studio-code | the same in every file except the three picture lines, which point at Mr. Scott's pictures |
+| BUILD.md lines (7) and session log entries | in |
+| S-440 | I read the whole diff: drawing only, one file |
+| `s437_439.test.mts` | 8 of 8 |
+| Older levels, saved plans on 1a02511 and this build | 35 levels, 1,120 battles, 0 different; level data the same |
+
+**Played in the browser**
+
+| Check | 1366 x 768 | 1093 x 614 | 1366 x 650 | 1093 x 500 |
+|---|---|---|---|---|
+| Map, waves, labels (a) | 17 of 17 | 17 of 17 | 17 of 17 | 17 of 17 |
+| Towers, drake, Keeper (b) | 20 of 20 | 20 of 20 | not run | not run |
+| Cards and the Rift Seal (c) | 9 of 9 | 9 of 9 | not run | 9 of 9 |
+
+**Balance on the built level**
+
+| Check | Result |
+|---|---|
+| Smart plans, Expert, 95% reader, 40 fresh rolls | plan A 40, plan C 40, plan E 33: the same as stage 1b |
+| Plan A, 8 rolls, Easy to Hard | 8 of 8 each, Anchor 19.3 or more |
+| Careless plan B | Easy 8 of 8 (Anchor 14); Normal, Hard and Expert 0 |
+| Ground-hold check | passes: 28 walls win 0 of 10 each, top trap share 17%, plan A's top tower 28% |
+| Robot, floor alarm only | Easy 96% (2 seeds), Normal 72% (2 seeds), Hard 40% (4 seeds) |
+| Test Plans | alarms list empty; see problem 3 |
+
+**The S-440 looks** (new script `tools/studio-tests/w7l5/s440_looks.py`; brightness measured on every drawn frame)
+- The sniper's line starts at the barrel tip facing left and right, plain and Void Round, and is gone in 0.24 seconds.
+- The Keeper fades to sand in half a second and back in half a second. "TURNS TO SAND!" shows once. Up to 8 grains, each gone in 0.6 seconds; none with calm motion. No flash.
+- The fall takes 1.08 seconds with no shake, no rings and no flash.
+- The solid edge on the Keeper and on the drake is steady.
+- 7 Keepers in sand, 7 drakes and three snipers draw as fast as older creatures (0.7 ms a frame here).
+- These ran partly on the Studio build and partly on the Build C copy; the S-440 drawing code is the same in both.
+
+**Ranked problems**
+1. (Rank 3, sure, fixed by S-441) White patches in the three new pictures. The one beside the Keeper's left arm is easy to see. White pixels on the Keeper: 1,403 before, 8 after.
+2. (Rank 3, sure, fixed by S-442) The Keeper's name and health bar sit behind the top bar when he walks in: about 3 seconds on a full screen, 12 seconds or more with the browser bars showing. A student cannot see the boss's health then. On the fixed copy the name is in sight at all four sizes.
+3. (Rank 3, fairly sure, no change) **The brief said a student who follows the Intel cards wins on every difficulty. On the built level that is not true for Hard.** The card plan wins Easy 8 of 8. On 24 fresh rolls it wins Normal 18 (its better buying order) and Hard 2. The draft had no card for the Vault Drake yet; with the card in, the plan buys in another order. Hidden Shadow Twins and their wisps are what get through. Lower health does little: on the 8 report rolls Normal at 0.28 wins 7 and Hard at 0.32 wins 2. Shifting Sands has the same shape (Normal 6 of 8, Hard 2 of 8). The smart plans set health and they hold, so nothing changes; Mr. Scott's Normal play is the check that counts.
+4. (Rank 4, sure) The robot's Hard number is 39.75%, a hair under its 40 to 50 band.
+5. (Rank 4, sure, older) The white hit blink every creature has shows about twice a second on the Keeper under an Ion Beam. Under the limit of three, and Mr. Scott skipped the same fix before (S-405).
+6. (Rank 4, sure) At 1093 x 500, when the wave label is long, the buttons wrap to a second row and cover part of "The Rift" label. Nothing a student needs is hidden.
+
+**Build C, tested on a scratch copy:** both edit files give exactly the tested files; lint and build pass; part a (1093 x 614), part b (1366 x 768) and part c (1093 x 500) pass; `s437_439.test.mts` 8 of 8; the Keeper's looks 12 of 12 at both full sizes.
+
+**Mr. Scott checks by hand:** the Done when lists of S-441 and S-442, then stage 8: Normal and Expert, and 10 words on the mic.
+
+**New tools:** `s440_looks.py`, `s441_holes.py`, `s442_namebar.py` (tools/studio-tests/w7l5), `tp.mts` and `intelplan.mts` (tools/power-plan/step9w7l5; raw output in `results/built/`).
+
+---
+
 ## Test 192: the Keeper Throne Words batch, S-434 to S-436 (Studio 1a02511, December 25); W7-L5 stages 3 and 4
 
 All three prompts pass. No problem is ranked 1, 2 or 3. The live site is on this build. Limits: no audio by ear, no real mic, no Chromebook.

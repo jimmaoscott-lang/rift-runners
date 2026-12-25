@@ -153,9 +153,14 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] Claude (Opus): W7-L5 stage 2 (Dec 25): code in studio-code/S-434, S-435, S-437, S-438, S-439; prompts S-434 to S-440 in [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Build C is written after the stage 6 test
   - [x] Mr. Scott: the W7-L5 Words batch, S-434 to S-436, one sync (Dec 25, Studio 1a02511)
   - [x] Claude: test the Words batch (`CLIPS=1`), rebuild the listening page (stage 4) (Dec 25, [Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): all pass
-  - [ ] Mr. Scott: listen to the 26 new Keeper Throne clips on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html)
-  - [ ] Mr. Scott: the W7-L5 World batch, S-437 to S-440 (the three sprites are in)
-  - [ ] Claude (Opus): W7-L5 stage 6: the test, the alarms list, sprite gaps (spots measured in [Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)), then Build C
+  - [x] Mr. Scott: listen to the 26 new Keeper Throne clips on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html)
+  - [x] Mr. Scott: the W7-L5 World batch, S-437 to S-440 (the three sprites are in)
+  - [x] Claude (Opus): W7-L5 stage 6: the test, the alarms list, sprite gaps (spots measured in [Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)), then Build C
+  - [x] W7-L5 stage 6 passes ([Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Dec 25, Studio 4c4a225); Mr. Scott marked none of the 26 clips wrong
+  - [ ] Mr. Scott: W7-L5 Build C, S-441 and S-442, one sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [ ] Mr. Scott: play Keeper Throne on Normal and Expert, 10 words on the mic (stage 8)
+  - [ ] Claude (Sonnet): test Build C, save the golden set, close W7-L5 (stage 9)
+  - [ ] W7-L5 boss victory video (Mr. Scott, when convenient; no flashes)
   - [x] Mr. Scott: the three W7-L5 sprites (art list W7-L5-B to D) (Dec 25, Studio a627dd6)
   - [x] (In S-434) The first W7-L5 prompt adds this line to the Studio BUILD.md decisions: the Shifting Sands mic stays as it is; the vowel slips it cannot hear are left to tap mode (Mr. Scott, Dec 24)
   - [x] Accepted (Mr. Scott, Dec 24), mic only: 62 of 510 wrong robot readings of Shifting Sands words still pass (the checker shows no slip); tap mode is the firm check

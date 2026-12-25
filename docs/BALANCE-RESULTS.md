@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W7-L5 Keeper Throne on the built level (December 25, 2026; stage 6, Studio 4c4a225)
+
+Health unchanged: 0.20 / 0.32 / 0.36 / 0.38 with 10% more creatures on Expert. Smart plans on Expert, 40 fresh rolls: A 40, C 40, E 33. Careless plan wins Easy, loses the rest. Robot 96 / 72 / 40. Ground-hold: 28 walls, all lose. Intel cards plan: Easy 8 of 8, Normal 18 of 24, Hard 2 of 24. Alarms list empty. Raw output: `tools/power-plan/step9w7l5/results/built/`. Full story: [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
 ## W7-L3 Gilded Crypt on the built level (December 23, 2026; stage 2, scratch copy with S-395 to S-402)
 
 Health unchanged: 0.14 / 0.28 / 0.30 / 0.38 with 10% more creatures on Expert. Plan A 8 of 8 on Easy, Normal and Hard, Expert 38 of 40 fresh rolls; plans C 35, D 40, E 35. Careless plan wins Easy, loses Normal (2 of 8) and Hard. Robot winning plans 84 / 64 / 46 / 3. Ground-hold: 27 walls, all lose. Rule 3 on Hard, two seeds, control 45.5: worst Sonic 38.5 (7 under, limit 15). Golden plans of eight older levels: 0 moved. Raw output: `tools/power-plan/step9w7l3/results/built/`. Full story: [brief, section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L3.md).

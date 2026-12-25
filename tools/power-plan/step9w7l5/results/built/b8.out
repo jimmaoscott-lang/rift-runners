@@ -1,0 +1,8 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"easy","h":0.2,"acc":0.4,"wins":"8/8","anchorAvg":14,"wavesAvg":10.9,"leaksPerRun":{"vaultdrake":1.1,"sandwraith":0.9},"dmg":{"tesla":32,"missile":24,"laser":22,"ember":9,"flame":6,"prism":4,"meteor":3,"rail":0,"archer":0}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"normal","h":0.32,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":6.8,"leaksPerRun":{"glyphwisp":3.9,"shadowtwin":3.4,"sandwraith":1.8,"vaultdrake":1.6},"dmg":{"tesla":31,"missile":25,"laser":17,"ember":11,"flame":5,"prism":4,"meteor":4,"golem":3,"archer":1,"rail":0}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.36,"acc":0.8,"wins":"0/8","anchorAvg":0,"wavesAvg":5.5,"leaksPerRun":{"vaultdrake":3.9,"glyphwisp":2.8,"shadowtwin":1.4,"sandwraith":1.1,"jettrooper":0.1,"gildedbeetle":0.1},"dmg":{"missile":27,"tesla":26,"laser":18,"ember":10,"prism":6,"flame":5,"golem":4,"meteor":2,"archer":1,"rail":1}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.38,"acc":0.95,"wins":"0/8","anchorAvg":0,"wavesAvg":4,"leaksPerRun":{"glyphwisp":2.6,"vaultdrake":2.5,"vaultguardian":1.5,"jettrooper":1,"sandwraith":0.6,"gundrone":0.3,"shadowtwin":0.3},"dmg":{"missile":30,"tesla":25,"laser":18,"ember":10,"flame":5,"prism":4,"golem":3,"meteor":3,"archer":1}}

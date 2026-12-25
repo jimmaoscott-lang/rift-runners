@@ -1,13 +1,14 @@
 # Where We Are Now
 
-Updated December 25, 2026. Newest Studio commit: 1a02511 (Dec 25: everything through S-436, plus the Keeper Throne map and its three sprites). Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 25, 2026. Newest Studio commit: 4c4a225 (Dec 25: everything through S-440). Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html
-- Built: 35 of 41 levels. Worlds 1 to 6 are complete, plus World 7 Levels 1 to 4. Keeper Throne (World 7 Level 5) has its words in and still stands on Shifting Sands' map until the World batch. Five are left in World 8.
+- Built: 36 of 41 levels. Worlds 1 to 7 are all in the game. Keeper Throne (World 7 Level 5) still needs two small fixes and Mr. Scott's play before it closes. Five are left, all in World 8.
 
 ## Latest news
+- Dec 25, [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Keeper Throne passes its stage 6 test. No problem ranked 1 or 2, no health change, no re-records. Build C is two small picture fixes, S-441 and S-442.
 - Dec 25, [Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the Keeper Throne Words batch (S-434 to S-436) passes. All 26 new clips are in. The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) is rebuilt and shows them under Changed only.
 - Dec 25: Keeper Throne stage 2 is done. The code for the words, the 48 battle orders, the Rift Seal, the Phase Sniper, the Vault Drake, the Vault Keeper with its Sand Form, the map, waves and scout reports is written and tested on a scratch copy. Seven prompts were written, S-434 to S-440. No new mic rules and only 26 new clips.
 - Dec 24: the [Keeper Throne boss brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md) is written and Mr. Scott said yes to all five questions. He painted the map; it is traced (section 1b, no redo). Health on the real map: Easy 0.20, Normal 0.32, Hard 0.36, Expert 0.38. One Vault Drake fewer in Waves 5 to 7 so that the Ion Beam is no must-have. The Vault Keeper has 4,400 health.
@@ -20,6 +21,6 @@ Updated December 25, 2026. Newest Studio commit: 1a02511 (Dec 25: everything thr
 - Dec 24: S-404, S-407 to S-410 and S-412 to S-414 (Settings screen, scout reports, battle orders, Rift Seal questions, prefix mic rule) are in and pass.
 
 ## Do next
-- **Mr. Scott:** listen to the 26 new clips on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) and keep the list. Then run the World batch in AI Studio ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): S-437, S-438, S-439, sync, then S-440, sync.
-- **Claude (Opus):** the stage 6 test after the World batch, then Build C (with any re-records and the sprite spots from [Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+- **Mr. Scott:** run S-441 and S-442 in AI Studio ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), sync once, then play Keeper Throne on Normal and Expert and read 10 words on the mic.
+- **Claude (Sonnet):** test Build C, save the golden set and close Keeper Throne (stage 9). **Then Claude (Opus):** the World 8 Level 1 brief.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

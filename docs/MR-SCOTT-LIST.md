@@ -1,8 +1,8 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 1a02511).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 4c4a225).
 
-**Where the game is:** 35 of 41 levels are built. Shifting Sands (World 7 Level 4) is closed. 6 levels are left: one in World 7, five in World 8.
+**Where the game is:** 36 of 41 levels are built. Keeper Throne (World 7 Level 5) passed its test and needs two small fixes and your play. 5 levels are left, all in World 8.
 
 ## Now: World 7 Level 5, Keeper Throne (the boss)
 
@@ -10,8 +10,11 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] K2. (Done Dec 24; traced, no redo needed) The map.
 - [x] K4. (Done Dec 25, all pass, [Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The Words batch, S-434 to S-436.
 - [x] K3. (Done Dec 25) The three sprites. All three match the art list.
-- [ ] **K6. Next: listen to the 26 new clips.** On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) tick Changed only, press Play changed, mark anything Wrong, then Copy my list. Listen for a slow start on oldest, dent, tried and beats. Keep the list and paste it to Claude with K5.
-- [ ] **K5. The World batch.** In AI Studio say "Run S-437", check its Done when list, then S-438, then S-439, and **sync**. Then S-440, and **sync** again. The prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Then tell Claude, who tests the level and writes Build C.
+- [x] K6. (Done Dec 25: none wrong) Listened to the 26 new clips.
+- [x] K5. (Done Dec 25, all pass, [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The World batch, S-437 to S-440.
+- [ ] **K7. Next: Build C.** In AI Studio say "Run S-441", check its Done when list, then "Run S-442", then **sync**. The prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- [ ] **K8. Play Keeper Throne** on Normal and Expert, and read 10 words on the mic. On Normal, notice whether it feels fair with the towers the Intel cards suggest. Tell Claude only what is wrong. If you win Expert, a screenshot of the Level Report helps.
+- [ ] K9. When convenient: clips for the Keeper Throne victory video. No flashes.
 
 ## Done: World 7 Level 4, Shifting Sands
 

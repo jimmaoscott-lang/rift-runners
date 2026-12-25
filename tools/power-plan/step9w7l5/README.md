@@ -40,3 +40,8 @@ Known quirks: `plan.mts` prints wins as "/8" even with 40 seeds (`p40.sh` rescal
 - Plans in `smart/`: `A_traced`, `C_traced` (the draft plans, legal as drawn), `E_traced` (stage 2 moved its Orbital Laser and Cryo to legal spots; the Lab had been leaving both out. Wins of 40 after: Easy, Normal and Hard 40, Expert 33), `B_traced` (one tower moved).
 - `results/traced/`: `c`, `c2`, `c_easy021`, `c_final` (robot), `r3` (draft waves: fails), `r3_d260`, `r3_d230` (lighter drakes), `r3_t2_0.34`, `r3_t2_0.36` (the drake cut: passes), `gh/` (28 walls and `search.mts`, run as `WAVES=./waves_traced.json START=wall.json tsx w7wrap.mts search w7-l5 expert 1000 out.json`), `tp/`, `plans/`.
 - The alarms list needs `tp.mts` on the built level (stage 6).
+
+## Stage 6 (Dec 25, 2026): the built level
+
+- Every tool runs on the built level with `BUILT=1 ROOT=<Studio>`. `tp.mts`: Test Plans and the alarms list (about 3.5 minutes; run it beside the others). `intelplan.mts ROOT DIFF h1,h2 N`: the Intel cards plan on N fresh rolls.
+- `results/built/`: raw output.

@@ -1,0 +1,8 @@
+{"placementWarnings":0,"warn":[]}
+{"diff":"easy","h":0.2,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":10.9,"leaksPerRun":{},"dmg":{"ion":42,"arclance":27,"gammaray":8,"plasma":7,"radar":5,"rail":4,"chrono":3,"phasesniper":3,"meteor":2,"fog":0,"ember":0}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"normal","h":0.32,"acc":0.6,"wins":"8/8","anchorAvg":19.3,"wavesAvg":9.6,"leaksPerRun":{"glyphwisp":0.8},"dmg":{"arclance":28,"ion":26,"gammaray":21,"plasma":6,"phasesniper":6,"chrono":4,"radar":4,"rail":3,"meteor":2,"fog":1,"ember":0,"sonic":0}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"hard","h":0.36,"acc":0.8,"wins":"8/8","anchorAvg":19.9,"wavesAvg":7.4,"leaksPerRun":{"glyphwisp":0.1},"dmg":{"arclance":30,"ion":26,"gammaray":24,"phasesniper":5,"plasma":4,"chrono":3,"radar":3,"rail":2,"meteor":2,"fog":1,"ember":0,"sonic":0}}
+{"placementWarnings":0,"warn":[]}
+{"diff":"expert","h":0.38,"acc":0.95,"wins":"8/8","anchorAvg":20,"wavesAvg":7.3,"leaksPerRun":{},"dmg":{"arclance":28,"gammaray":26,"ion":24,"phasesniper":6,"plasma":3,"chrono":3,"radar":3,"fog":2,"rail":2,"meteor":1,"ember":1,"sonic":0}}

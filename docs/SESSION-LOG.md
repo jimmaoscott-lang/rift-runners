@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (twenty-fifth part, Opus): Keeper Throne passes stage 6; Build C written
+
+Studio 4c4a225, read only. [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Pass:** S-437 to S-440. The code is the prewritten code; S-440 is drawing only. Older levels: 1,120 battles, 0 different. Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+- **His listening list:** no wrong sounds, so no re-records.
+- **Balance:** health stays 0.20 / 0.32 / 0.36 / 0.38. Expert plans 40, 40 and 33 of 40. Ground-hold passes. Alarms list empty.
+- **Corrected:** the brief said the Intel cards plan wins on every difficulty. On the built level it wins Normal about 3 in 4 and Hard about 1 in 12. Lower health does little, so no change; his Normal play decides.
+- **Build C:** [S-441 and S-442](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). White gaps in the three pictures, and the Keeper's name bar hidden behind the top bar for 12 seconds or more on a short screen.
+- **Tools:** `s440_looks.py`, `s441_holes.py`, `s442_namebar.py`, `intelplan.mts`, `tp.mts`.
+- Not tested: audio by ear, a real mic, a Chromebook.
+
+**Start here next (Sonnet):** after his sync, compare the Studio with studio-code/S-441 and S-442, run their "Claude tests after" lines, save the golden set, and close the level once he has played. The W8-L1 brief is an Opus session.
+
 ## Dec 25, 2026 (twenty-fourth part, Opus): the Keeper Throne Words batch passes; listening page rebuilt (W7-L5 stages 3 and 4)
 
 Studio 1a02511, read only. [Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
