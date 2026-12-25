@@ -4,6 +4,28 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 196: S-444 and S-445 are in and pass (Studio c9fefcf, December 25)
+
+No new problems found.
+
+| Check | Result |
+|---|---|
+| speech.ts against studio-code/S-444 and S-445 | the same, byte for byte |
+| Files changed since a5b1dcb | speech.ts, BUILD.md (both decision lines), the session log (both entries) |
+| Lint, build | pass; the live game serves this build |
+| Mr. Scott's saved "matchees", "boxees" and "wishees" (9) | all 9 open a Sound check (before: all passed) |
+| His saved long vowel readings of other words (24) | 23 misses, 1 pass (before: 21 and 3) |
+| His saved right readings | no change |
+| 10,423 saved answers for words in the game, three mic modes | only wrong readings changed; with the Spanish voice fit, "matchees" still passes as planned |
+| [Mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html), rebuilt from c9fefcf, in a browser with his saved answers | "matchees" Sound check, "matches" accepted, "hained" not accepted, "hand" accepted |
+| Game home screen at 1366 x 768 and 1093 x 614 | opens, no page errors |
+
+**Not done:** Mr. Scott's short e, o and u file did not reach the session, so those vowels are still not judged.
+
+**Limits:** no live mic and no audio by ear. The browser test used saved checker answers. Build C (S-441 to S-443) was not part of this test.
+
+---
+
 ## Test 195: long vowels the mic lets through (Studio a5b1dcb, December 25); prompts S-444 and S-445
 
 Mr. Scott read words right and then with the long vowel on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html).

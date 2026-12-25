@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting: two mic fixes, S-444 and S-445 (run now, one sync after S-445).** S-441 to S-443 are in the Studio (a5b1dcb); do not run them again. Everything through S-440 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+**Nothing is waiting to be run.** S-441 to S-445 are in the Studio (c9fefcf); do not run them again. S-444 and S-445 are tested ([Test 196](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); Claude still tests S-441 to S-443. Everything through S-440 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
 
 ---
 
@@ -26,13 +26,13 @@ CLAUDE TESTS AFTER:
 
 ## Mic fixes: long vowels that got through (Dec 25)
 
-From Mr. Scott's own mic tests. Run S-444, then S-445, then one sync.
+From Mr. Scott's own mic tests. Both are built and tested; do not run them again.
 
 ---
 
 ## S-444: Matchees for matches opens a Sound check
 
-Status: ready
+Status: tested (Studio c9fefcf, Test 196)
 Prewritten code: yes, [studio-code/S-444](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-444)
 Goes with: [Test 195](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. Run before S-445.
 
@@ -63,7 +63,7 @@ Claude tests after: Studio equals studio-code/S-444; `mic_same.mts` on every sav
 
 ## S-445: Haind for hand is a miss
 
-Status: ready
+Status: tested (Studio c9fefcf, Test 196)
 Prewritten code: yes, [studio-code/S-445](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-445)
 Goes with: [Test 195](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 2. Last in the batch. **Sync now.**
 

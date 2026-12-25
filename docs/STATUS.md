@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 25, 2026. Newest Studio commit: 4c4a225 (Dec 25: everything through S-440). Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 25, 2026. Newest Studio commit: c9fefcf (Dec 25: everything through S-445). Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
@@ -8,6 +8,7 @@ Updated December 25, 2026. Newest Studio commit: 4c4a225 (Dec 25: everything thr
 - Built: 36 of 41 levels. Worlds 1 to 7 are all in the game. Keeper Throne (World 7 Level 5) still needs Claude's Build C test and Mr. Scott's play before it closes. Five are left, all in World 8.
 
 ## Latest news
+- Dec 25, [Test 196](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): S-444 and S-445 are in the Studio and pass. The [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) is rebuilt. The short e, o and u mic file did not reach Claude and is still to be read.
 - Dec 25, [Test 195](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Mr. Scott's vowel tests found two long vowels the mic accepts: "matchees" for matches and "haind" for hand. Both fixes are written and tested, S-444 and S-445. Short a and short i in other words are fine.
 - Dec 25, [Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): "misunderstand" was refused by the speech checker because it has more than 12 letters. Fixed and live, no sync needed. "Explainer" for explorer becomes a miss with S-443.
 - Dec 25, [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Keeper Throne passes its stage 6 test. No problem ranked 1 or 2, no health change, no re-records. Build C is two small picture fixes, S-441 and S-442.
@@ -23,6 +24,6 @@ Updated December 25, 2026. Newest Studio commit: 4c4a225 (Dec 25: everything thr
 - Dec 24: S-404, S-407 to S-410 and S-412 to S-414 (Settings screen, scout reports, battle orders, Rift Seal questions, prefix mic rule) are in and pass.
 
 ## Do next
-- **Mr. Scott:** run S-444 and S-445 in AI Studio (S-441 to S-443 are in) ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), sync once, then play Keeper Throne on Normal and Expert and read 10 words on the mic.
+- **Mr. Scott:** send the short e, o and u mic file again, then play Keeper Throne on Normal and Expert and read 10 words on the mic.
 - **Claude (Sonnet):** test Build C, save the golden set and close Keeper Throne (stage 9). **Then Claude (Opus):** the World 8 Level 1 brief.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

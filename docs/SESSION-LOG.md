@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (twenty-eighth part, Opus): S-444 and S-445 pass; mic page rebuilt
+
+Studio c9fefcf, read only. [Test 196](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- speech.ts equals the tested code. Only wrong readings change on the saved answers.
+- `mic-test.html` is rebuilt from c9fefcf and checked in a browser.
+- **Mr. Scott's short e, o and u file was not attached** (the upload folder was empty). Nothing about those vowels is decided.
+- Build C (S-441 to S-443) is still not tested by Claude.
+
+**Start here next:** read the short e, o and u file when it arrives (compare right and long vowel readings with `cmp.mts` and add the tries to `tools/studio-tests/mic-fixtures/`). Then test Build C (Sonnet).
+
+---
+
 ## Dec 25, 2026 (twenty-seventh part, Opus): long vowels on the mic, S-444 and S-445
 
 Studio a5b1dcb, read only. [Test 195](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
