@@ -1,0 +1,23 @@
+EDITS FOR src/lib/speech.ts  (2 edits)
+Written and tested by Claude on Studio commit 4c4a225. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 730) =====
+----- FIND this exact text (it appears once; keep every space) -----
+const LONG_R_RIVALS = ['ɑɹ', 'ɔɹ', 'ɛɹ', 'ɪɹ', 'ɝ', 'ɔ', 'ɑ', 'ɛ', 'ɪ', 'i', 'oʊ', 'æ'];
+----- REPLACE it with this exact text -----
+const LONG_R_FAR = ['eɪ', 'aɪ', 'aʊ', 'ɔɪ', 'ju']; // S-443: vowels far from every r vowel
+const LONG_R_RIVALS = ['ɑɹ', 'ɔɹ', 'ɛɹ', 'ɪɹ', 'ɝ', 'ɔ', 'ɑ', 'ɛ', 'ɪ', 'i', 'oʊ', 'æ'];
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 775) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      if (nextDoor.includes(top.p) || near.includes(top.p) || topScore < 95 || !LONG_R_RIVALS.includes(top.p)) continue;
+----- REPLACE it with this exact text -----
+      // S-443: "explainer" for explorer. A long vowel in the r vowel's place, the r vowel itself at almost nothing, and no r close behind.
+      if (LONG_R_FAR.includes(top.p) && !nextDoor.includes(top.p) && !near.includes(top.p) && topScore >= 95 && score < 15 && !list.some((b) => /[ɹɚɝ]$/.test(b.p) && (b.score || 0) >= 20) && bestOf((p) => near.includes(p)) < 20) return swap(top.p, true);
+      if (nextDoor.includes(top.p) || near.includes(top.p) || topScore < 95 || !LONG_R_RIVALS.includes(top.p)) continue;
+----- END EDIT -----
+

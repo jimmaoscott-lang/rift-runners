@@ -2,7 +2,7 @@
 
 One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 4c4a225).
 
-**Where the game is:** 36 of 41 levels are built. Keeper Throne (World 7 Level 5) passed its test and needs two small fixes and your play. 5 levels are left, all in World 8.
+**Where the game is:** 36 of 41 levels are built. Keeper Throne (World 7 Level 5) passed its test and needs three small fixes and your play. 5 levels are left, all in World 8.
 
 ## Now: World 7 Level 5, Keeper Throne (the boss)
 
@@ -12,7 +12,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] K3. (Done Dec 25) The three sprites. All three match the art list.
 - [x] K6. (Done Dec 25: none wrong) Listened to the 26 new clips.
 - [x] K5. (Done Dec 25, all pass, [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The World batch, S-437 to S-440.
-- [ ] **K7. Next: Build C.** In AI Studio say "Run S-441", check its Done when list, then "Run S-442", then **sync**. The prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- [ ] **K7. Next: Build C.** In AI Studio say "Run S-441", check its Done when list, then "Run S-442", then "Run S-443", then **sync**. The prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- [ ] K7a. Read "misunderstand" on the mic again. It should pass now, with no sync ([Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - [ ] **K8. Play Keeper Throne** on Normal and Expert, and read 10 words on the mic. On Normal, notice whether it feels fair with the towers the Intel cards suggest. Tell Claude only what is wrong. If you win Expert, a screenshot of the Level Report helps.
 - [ ] K9. When convenient: clips for the Keeper Throne victory video. No flashes.
 

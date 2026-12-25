@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 194: two mic problems from Mr. Scott's play (Studio 4c4a225, December 25); worker fix and prompt S-443
+
+1. (Rank 1, sure, **fixed and live**) **"misunderstand" could never pass on the mic.** The speech checker refused every word over 12 letters before listening, and misunderstand has 13. It is the only game word that long (Gilded Crypt and Keeper Throne). Claude missed it in the tests of both levels: the robot voice samples did not include it. The limit is now 20 letters (`worker/speech-worker.js`).
+2. (Rank 3, sure, fixed by S-443) **"Explainer" for explorer could open the Sound check or pass.** The rule for a vowel with r had no line for a long vowel in its place. Mr. Scott met it; the robot voices showed 1 Sound check and 2 passes in 10.
+
+| Ten robot voices, real checker | Pass | Sound check | Miss |
+|---|---|---|---|
+| misunderstand read right (plain, slow, or with a soft last d) | 26 | 3 | 1 |
+| misunderstand said "misunnerstand" (no first d) | 5 | 2 | 3 |
+| "understand" for it | 0 | 10 | 0 |
+| "misinform" for it | 0 | 0 | 10 |
+| "explainer" for explorer, Studio now | 2 | 1 | 7 |
+| "explainer" for explorer, with S-443 | 0 | 0 | 10 |
+| explorer read right, both copies | 8 | 1 | 1 |
+
+S-443 against 11,489 answers saved from earlier tests, in three mic modes: 0 different. Lint and build pass. `s381.test.mts` (16 of 20) and `s404.test.mts` (11 of 12) give the same results with and without S-443; the failures are on the Studio as it is, in tests written for older builds.
+
+**Left as is:** "explore" for explorer still passes for 6 of 10 robot voices, because the two sound almost the same to the checker (known since S-381). "Misunnerstand" is a miss for 3 of 10; watch for it with real students. Tap mode is the firm check for both.
+
+**Limits:** robot voices only, no real mic. **Mr. Scott checks by hand:** misunderstand on the mic (now), and the S-443 Done when list.
+
+---
+
 ## Test 193: Keeper Throne stage 6, and Build C (Studio 4c4a225, December 25); prompts S-441 and S-442
 
 Keeper Throne passes its stage 6 test. S-437 to S-440 pass. No problem is ranked 1 or 2, and health does not change. Mr. Scott marked no wrong sounds, so there are no re-records. Build C is two small picture fixes ([S-441 and S-442](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Limits: no audio by ear, no real mic, no Chromebook.

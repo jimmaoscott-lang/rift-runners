@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting: Keeper Throne Build C, S-441 and S-442 (run now, one sync).** Everything through S-440 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+**Waiting: Keeper Throne Build C, S-441, S-442 and S-443 (run now, one sync after S-443).** Everything through S-440 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
 
 ---
 
@@ -28,7 +28,7 @@ CLAUDE TESTS AFTER:
 
 1. **Words batch: done and tested** ([Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio 1a02511). S-434 to S-436 are in the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
 2. **World batch: done and tested** ([Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio 4c4a225). S-437 to S-440 are in the same archive.
-3. **Build C, run now:** S-441, then S-442, then one sync. Two small picture fixes. No health change and no re-records: Mr. Scott marked no wrong sounds.
+3. **Build C, run now:** S-441, S-442, then S-443, then one sync. Two small picture fixes and one mic fix. No health change and no re-records: Mr. Scott marked no wrong sounds.
 
 There are no new words, rule cards or mic rules in this level, so it needs no robot voice test and only 26 new clips.
 
@@ -67,7 +67,7 @@ Claude tests after: Studio equals studio-code/S-441; `s441_holes.py` (white pixe
 
 Status: ready
 Prewritten code: yes, [studio-code/S-442](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-442)
-Goes with: W7-L5 stage 7 (Build C), [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 2. Run after S-441. **Sync now.**
+Goes with: W7-L5 stage 7 (Build C), [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 2. Run after S-441. Sync after S-443.
 
 Why: On a Chromebook with the browser bars showing, the top bar covers the Keeper's name and health for about his first 12 seconds.
 
@@ -89,9 +89,41 @@ Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-442
 Done when (Mr. Scott checks):
 1. Lint and build pass.
 2. In the Final Wave with full locks, you can read VAULT KEEPER and see its health bar as soon as it walks in.
-3. **Sync now.** Then play the level (stage 8): Normal and Expert, and read 10 words on the mic. Tell Claude only what is wrong.
+3. Do not sync yet. Run S-443.
 
 Claude tests after: Studio equals studio-code/S-442; `s442_namebar.py` at all four sizes; `w7l5_play.py`; `s440_looks.py` part k.
+
+---
+
+## S-443: "Explainer" for explorer is a miss
+
+Status: ready
+Prewritten code: yes, [studio-code/S-443](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-443)
+Goes with: W7-L5 stage 8 play, [Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 2. Last in the batch. **Sync now.**
+
+Why: Mr. Scott read explorer as "explainer" and got a check instead of a miss. The rule had no line for a long a in the place of "or".
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-443: "Explainer" for explorer is a miss. Do only this task.
+
+This is prewritten code: copy studio-code/S-443 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/speech.ts: use speech.ts.edits.txt.
+Leave alone: every other file and every other speech rule. Voice fits, Spanish supports, the Sound check screen, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- When a word has a vowel with r and the mic clearly hears a long vowel in its place (explainer for explorer), it is a plain miss. "Explore" for explorer still opens the Sound check. (Mr. Scott and Claude, Dec 25, S-443)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-443: a long vowel in place of a vowel with r is a miss (studio-code/S-443)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. **Sync now.**
+3. With a headset, when explorer comes up: "explainer" is a miss, and "explorer" passes.
+
+Claude tests after: Studio equals studio-code/S-443; `mic_same.mts` on every saved answer; the 105 answers in `tools/robot-voice-test/2026-12-25-long-words/`.
 
 ---
 

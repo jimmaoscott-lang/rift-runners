@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (twenty-sixth part, Opus): misunderstand works on the mic; S-443 for explorer
+
+Studio 4c4a225, read only. [Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **misunderstand:** the speech checker refused words over 12 letters. The limit is 20 now, deployed and checked live. No Studio change.
+- **explorer read "explainer":** Mr. Scott said fix both. S-443 makes it a miss; 11,489 older saved answers do not change.
+- **Robot voice run:** 105 answers, about 6 cents, saved in `tools/robot-voice-test/2026-12-25-long-words/`.
+- Not tested: a real mic.
+
+**Start here next (Sonnet):** after his sync, compare the Studio with studio-code/S-441, S-442 and S-443, run their "Claude tests after" lines, save the golden set, and close the level once he has played. The W8-L1 brief is an Opus session.
+
 ## Dec 25, 2026 (twenty-fifth part, Opus): Keeper Throne passes stage 6; Build C written
 
 Studio 4c4a225, read only. [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
