@@ -25,18 +25,20 @@ table{margin:8px auto;border-collapse:collapse}td,th{border:1px solid #3a4590;pa
 .chip.flag{box-shadow:0 0 0 3px #ffd76a}.chip.now{outline:3px solid #fff}
 pre{text-align:left;font-size:12px;white-space:pre-wrap}
 #out{width:100%;height:140px;background:#141a33;color:#fff;font:12px monospace;border-radius:8px}
+#find{width:min(320px,70vw);font-size:20px}
 .good{color:#7dffb0}.warn,#saveWarn{color:#ff9a9a;font-weight:700}
 </style></head><body><main>
 <h1>Mic test</h1>
 <ol>
-<li><b>Real-voice set (60 words):</b> the page opens on it. Wear a headset. Read each word once, the right way, then press <b>Game got it right</b> if it was accepted or <b>Game got it wrong</b> if it was not. After the last word, press <b>Download all data</b> and give the file to Claude.</li>
-<li>For any other test, pick a level. Press <b>SAY IT</b> (or the space bar), wait for <b>SPEAK NOW</b>, and say the word.</li>
-<li>The page shows what the game would do. Then press <b>Game got it right</b> or <b>Game got it wrong</b>. Wrong means it turned away a good reading, or accepted a bad one.</li>
+<li><b>To test one word,</b> type it in <b>Find a word</b>. It looks in every level. The page opens on the newest level, and you can pick any other in the Level box.</li>
+<li>Press <b>SAY IT</b> (or the space bar), wait for <b>SPEAK NOW</b>, and say the word.</li>
+<li>The page shows what the game would do. Then press <b>Game got it right</b> or <b>Game got it wrong</b>. Wrong means it turned away a good reading, or accepted a bad one. <b>SOUND CHECK</b> means the game would ask the student to pick the word by ear. It does not count a miss.</li>
 <li>If you said a word wrong on purpose, type what you said in the note box before you mark it.</li>
 <li>When done, press <b>Copy only the wrong ones</b> and paste it to Claude. Press <b>Download all data</b> to keep everything.</li>
 </ol>
 <p>For your own voice only. No audio is saved. Results stay on this computer.</p>
 <p id="status">Connecting to Azure...</p><p id="saveWarn"></p>
+<div class="row"><label>Find a word <input type="text" id="find" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="misunderstand"></label><button id="findClear">Clear</button></div>
 <div class="row"><label>Level <select id="level"></select></label>
 <label>Show <select id="show"><option value="all">All words</option><option value="untested">Not tried yet</option><option value="rejected">Last try not accepted</option><option value="wrong">Marked game wrong</option><option value="runes">Runes only</option></select></label>
 <label><input type="checkbox" id="auto" checked> Go to next word after I mark</label>
@@ -53,7 +55,7 @@ pre{text-align:left;font-size:12px;white-space:pre-wrap}
 <details><summary>Full Azure data</summary><pre id="raw"></pre></details>
 </div></div>
 <p id="count"></p><div id="grid"></div>
-<p>Green: accepted. Red: not accepted. Brown: no score. Gold ring: you marked the game wrong.</p>
+<p>Green: accepted. Red: not accepted. Brown: Sound check or no score. Gold ring: you marked the game wrong.</p>
 <div class="row"><button id="copyWrong">Copy only the wrong ones</button><button id="copyAll">Copy all tries</button><button id="download">Download all data</button><button id="clear">Erase results</button><span id="copied"></span></div>
 <textarea id="out" readonly hidden></textarea>
 <p style="font-size:12px">Uses the speech code from game build __BUILD__.</p>

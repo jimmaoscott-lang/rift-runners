@@ -30,31 +30,34 @@ window.fetch = async (input: any, init?: any) => {
   }
 };
 
-interface Item { id: string; group: string; groupName: string; entry: any; pattern: string; }
+interface Item { id: string; group: string; groupName: string; entry: any; pattern: string; taught: string[]; }
 const items: Item[] = [];
+// The same list the Forge sends, so the game's Sound checks show here too.
+const taughtIn = (lv: any): string[] => [...lv.vowels, ...Object.keys(lv.lockGroups || {})];
 const patternOf = (e: any, fallback: string) => e.pattern || (e.w.match(/[aeiou]/) || [fallback])[0];
-function addGroup(group: string, groupName: string, entries: any[], fallback: string) {
+function addGroup(group: string, groupName: string, entries: any[], fallback: string, taught: string[] = []) {
   for (const entry of entries) {
     const id = `${group}:${entry.kind}:${entry.w}`;
-    if (!items.some((x) => x.id === id)) items.push({ id, group, groupName, entry, pattern: patternOf(entry, fallback) });
+    if (!items.some((x) => x.id === id)) items.push({ id, group, groupName, entry, pattern: patternOf(entry, fallback), taught });
   }
 }
-// The real-voice set comes first, so it is what the page opens on. Each word uses its own first level's sound rule.
-for (const w of VOICE_SET) {
-  const lid = (LEVEL_ORDER as string[]).find((l) => [...(LEVELS as any)[l].realWords, ...(LEVELS as any)[l].runes].some((e: any) => e.w === w));
-  const lv: any = lid && (LEVELS as any)[lid];
-  if (!lv) throw new Error('voice set word not in any level: ' + w);
-  addGroup('voice60', 'Real-voice set (60 words)', [[...lv.realWords, ...lv.runes].find((e: any) => e.w === w)], lv.vowels[0]);
-}
-for (const lid of LEVEL_ORDER as string[]) {
+// Newest level first, so the page opens on it (Mr. Scott, Dec 25).
+for (const lid of [...(LEVEL_ORDER as string[])].reverse()) {
   const lv: any = (LEVELS as any)[lid];
   if (!lv || !lv.realWords?.length) continue;
   const tag = lid.toUpperCase();
-  addGroup(lid, `${tag} ${lv.name}`, [...lv.realWords, ...lv.runes], lv.vowels[0]);
+  addGroup(lid, `${tag} ${lv.name}`, [...lv.realWords, ...lv.runes], lv.vowels[0], taughtIn(lv));
 }
 const inLevels = new Set(items.map((i) => i.entry.kind + i.entry.w));
 const extra = Object.values(PLACEMENT_STAGE_WORDS as any).flat().filter((e: any) => !inLevels.has(e.kind + e.w));
 addGroup('basic', 'Basic Training only', extra as any[], 'a');
+// The real-voice set is last in the Level box. Each word uses its own first level's sound rule.
+for (const w of VOICE_SET) {
+  const lid = (LEVEL_ORDER as string[]).find((l) => [...(LEVELS as any)[l].realWords, ...(LEVELS as any)[l].runes].some((e: any) => e.w === w));
+  const lv: any = lid && (LEVELS as any)[lid];
+  if (!lv) throw new Error('voice set word not in any level: ' + w);
+  addGroup('voice60', 'Real-voice set (60 words)', [[...lv.realWords, ...lv.runes].find((e: any) => e.w === w)], lv.vowels[0], taughtIn(lv));
+}
 
 let tries: any[] = [];
 try { tries = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { tries = []; }
@@ -71,6 +74,16 @@ const lastTry = (id: string) => triesFor(id).slice(-1)[0];
 
 function applyFilter(keepId?: string) {
   const g = $('level').value, show = $('show').value;
+  const find = $('find').value.toLowerCase().replace(/[^a-z]/g, '');
+  $('level').disabled = $('show').disabled = Boolean(find);
+  if (find) {
+    // Every level is searched. A word that is in more than one level shows once, from its newest level. Closest match first.
+    const seen = new Set<string>();
+    const rank = (w: string) => (w === find ? 0 : w.startsWith(find) ? 1 : 2);
+    view = items.filter((i) => i.entry.w.includes(find) && !seen.has(i.entry.w) && seen.add(i.entry.w))
+      .sort((a, b) => rank(a.entry.w) - rank(b.entry.w));
+    pos = 0; draw(); return;
+  }
   view = items.filter((i) => {
     if (g !== 'all' && i.group !== g) return false;
     const t = lastTry(i.id);
@@ -89,7 +102,7 @@ const el = (tag: string, text = '', cls = '') => {
   const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n;
 };
 const verdictText = (t: any) =>
-  t.outcome === 'match' ? 'ACCEPTED' : t.outcome === 'miss' ? 'NOT ACCEPTED' :
+  t.outcome === 'match' ? 'ACCEPTED' : t.outcome === 'tapcheck' ? 'SOUND CHECK (not a miss)' : t.outcome === 'miss' ? 'NOT ACCEPTED' :
   t.outcome === 'nothing' ? 'HEARD NOTHING' : t.outcome === 'again' ? 'TRY AGAIN (no score)' : 'MIC NOT AVAILABLE';
 const soundsText = (t: any) => (t.azure?.body?.word?.phonemes || [])
   .map((p: any) => `${p.p} ${Math.round(p.score)} [${(p.best || []).map((b: any) => `${b.p} ${Math.round(b.score)}`).join(', ')}]`).join(' | ');
@@ -99,7 +112,7 @@ function draw() {
   $('word').textContent = item ? item.entry.w : 'No words here';
   $('meta').textContent = item
     ? `${item.groupName} | ${item.entry.kind === 'rune' ? 'rune (made-up word)' : 'real word'}${item.entry.noSpeak ? ' | TAP ONLY in the game' : ''} | ${pos + 1} of ${view.length}`
-    : 'Change the Level or Show boxes.';
+    : $('find').value ? 'No word in the game has those letters.' : 'Change the Level or Show boxes.';
   $('say').disabled = !item;
   const t = item ? lastTry(item.id) : null;
   $('result').hidden = !t;
@@ -144,6 +157,7 @@ async function say() {
   let res: any;
   try {
     res = await speech.listen({ ...item.entry, pattern: item.pattern }, {
+      taughtPatterns: item.taught,
       onReady: () => { $('say').textContent = 'SPEAK NOW (press again to send)'; $('say').classList.add('live'); },
       onLevel: (v: number) => { peak = Math.max(peak, v); $('meter').style.width = `${Math.round(v * 100)}%`; },
     });
@@ -199,6 +213,9 @@ for (const g of Array.from(new Set(items.map((i) => i.group)))) {
 const all = el('option', 'All levels') as HTMLOptionElement; all.value = 'all'; sel.append(all);
 sel.onchange = () => applyFilter();
 $('show').onchange = () => applyFilter();
+$('find').oninput = () => applyFilter();
+$('find').onkeydown = (e: any) => { if (e.key === 'Enter') $('find').blur(); }; // then the space bar is SAY IT again
+$('findClear').onclick = () => { const w = view[pos]?.id; $('find').value = ''; if (view[pos]) $('level').value = view[pos].group; applyFilter(w); };
 $('say').onclick = say;
 $('prev').onclick = () => step(-1);
 $('next').onclick = () => step(1);

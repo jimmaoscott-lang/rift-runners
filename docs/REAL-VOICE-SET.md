@@ -6,7 +6,7 @@ Picked by Claude, December 23, 2026. Robot voices are good at showing which wron
 
 ## Steps
 
-1. Open the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) in Chrome with a headset on. It opens on "Real-voice set (60 words)".
+1. Open the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) in Chrome with a headset on. In the Level box, pick "Real-voice set (60 words)" near the bottom.
 2. Read the first word. The small line under the result should say "checked by azure". If it says chrome, or the page says TRY AGAIN, try that word once more. If it happens three times in a row, stop and tell Claude.
 3. Read each word once, the right way, in your normal voice. Press **Game got it right** if it was accepted, or **Game got it wrong** if it was not. The page moves to the next word.
 4. After the last word press **Download all data** and give the file to Claude. It holds scores only, no recording.

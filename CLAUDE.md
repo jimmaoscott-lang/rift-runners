@@ -125,5 +125,6 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `docs/CUTSCENE-SCRIPTS.md` | Every cutscene's words (voice, captions, Spanish) and the check of each against the game. Built by `tools/cutscenes/build.py`; edit `tools/cutscenes/scripts_source.py`, never the generated files |
 | `test-links.html` | Mr. Scott's bookmark page: every listening, speaking and project page. Add any new test page here, and also to the copy list in `.github/workflows/deploy.yml` ("Put the website together"), or the page is not published |
 | `word-sound-check.html` | The listening page (rebuild with `tools/word-sound-check/build.py` after a sync that adds a level) |
+| `mic-test.html` | The mic test page with a Find a word box (rebuild with `node tools/mic-test/build.mjs <Studio folder>` after a sync that adds a level or changes speech checking) |
 | `learning-card-check.html` | The learning card page: every rule card, its recording and marks (rebuild with `tools/rule-card-check/build.py` after a sync that adds rule cards) |
 | `game/` | The frozen old build (archive) |

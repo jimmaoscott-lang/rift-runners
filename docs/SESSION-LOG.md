@@ -11,9 +11,11 @@ Studio 4c4a225, read only. [Test 194](https://github.com/jimmaoscott-lang/rift-r
 - **misunderstand:** the speech checker refused words over 12 letters. The limit is 20 now, deployed and checked live. No Studio change.
 - **explorer read "explainer":** Mr. Scott said fix both. S-443 makes it a miss; 11,489 older saved answers do not change.
 - **Robot voice run:** 105 answers, about 6 cents, saved in `tools/robot-voice-test/2026-12-25-long-words/`.
+- **Mic test page** ([page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html)), his request: rebuilt from Studio a5b1dcb with all 36 levels (it stopped at World 7 Level 1). It has a Find a word box, opens on the newest level, and shows SOUND CHECK when the game would open one. Rebuild it with `node tools/mic-test/build.mjs <Studio>` after every sync that adds a level or changes speech.ts.
+- S-443 is in the Studio (a5b1dcb) and speech.ts equals the tested file. The rest of Build C is not tested yet.
 - Not tested: a real mic.
 
-**Start here next (Sonnet):** after his sync, compare the Studio with studio-code/S-441, S-442 and S-443, run their "Claude tests after" lines, save the golden set, and close the level once he has played. The W8-L1 brief is an Opus session.
+**Start here next (Sonnet):** compare the Studio with studio-code/S-441, S-442 and S-443, run their "Claude tests after" lines, save the golden set, and close the level once he has played. The W8-L1 brief is an Opus session.
 
 ## Dec 25, 2026 (twenty-fifth part, Opus): Keeper Throne passes stage 6; Build C written
 
