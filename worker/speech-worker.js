@@ -110,7 +110,8 @@ export default {
 
     if (url.pathname === '/check' && request.method === 'POST') {
       const ref = String(url.searchParams.get('ref') || '').toLowerCase();
-      if (!/^[a-z]{1,12}$/.test(ref)) return reply({ ok: false, error: 'bad-word' }, 400, origin);
+      // 20 letters: misunderstand (13) is a game word. The old limit of 12 refused it (Dec 25).
+      if (!/^[a-z]{1,20}$/.test(ref)) return reply({ ok: false, error: 'bad-word' }, 400, origin);
       const audio = await request.arrayBuffer();
       if (audio.byteLength < 1000 || audio.byteLength > MAX_BYTES) return reply({ ok: false, error: 'bad-audio' }, 400, origin);
       const settings = {
