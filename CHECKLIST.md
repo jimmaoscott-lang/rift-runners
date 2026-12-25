@@ -169,8 +169,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] W7-L5 boss victory video (Mr. Scott, when convenient; no flashes)
   - [x] Claude (Opus): the World 8 gate (Power Plan numbers locked, W8-L1 words checked, [World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md) started) and the W8-L1 Rift Edge brief (stage 1), Dec 25: [docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)
   - [x] Mr. Scott: answered the four W8-L1 questions (yes to all, Dec 25)
-  - [ ] Mr. Scott: paint and sync the W8-L1 map ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-A)
-  - [ ] Claude (Opus): W8-L1 stage 1b on the painted map: trace, health, Rule 3 again (the Ion Beam row on more seeds), walls, plans
+  - [x] (Done Dec 25, Studio e877b5f) Mr. Scott: paint and sync the W8-L1 map ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-A)
+  - [x] (Done Dec 25, [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)) Claude (Opus): W8-L1 stage 1b on the painted map: traced with no redo, health 0.12 / 0.30 / 0.36 / 0.38, Rule 3 and the ground-hold check pass
   - [ ] Claude (Opus): W8-L1 stage 2: words, phrase cards, Photon Cannon, two creatures, the first World 8 level in the game code
   - [ ] Mr. Scott: the three W8-L1 sprites ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-B to D), any time before the World batch
   - [x] Mr. Scott: the three W7-L5 sprites (art list W7-L5-B to D) (Dec 25, Studio a627dd6)

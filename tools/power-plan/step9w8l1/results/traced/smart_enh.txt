@@ -1,0 +1,12 @@
+A easy {"diff":"easy","h":0.12,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":10.9,"leaksPerRun":{},"dmg":{"photon"
+A normal {"diff":"normal","h":0.3,"acc":0.6,"wins":"8/8","anchorAvg":20,"wavesAvg":9,"leaksPerRun":{},"dmg":{"ion":31,"
+A hard {"diff":"hard","h":0.36,"acc":0.8,"wins":"8/8","anchorAvg":20,"wavesAvg":7.3,"leaksPerRun":{},"dmg":{"ion":29,
+C easy {"diff":"easy","h":0.12,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":10.9,"leaksPerRun":{},"dmg":{"ion":38
+C normal {"diff":"normal","h":0.3,"acc":0.6,"wins":"8/8","anchorAvg":20,"wavesAvg":9,"leaksPerRun":{},"dmg":{"arclance"
+C hard {"diff":"hard","h":0.36,"acc":0.8,"wins":"8/8","anchorAvg":18.8,"wavesAvg":7.3,"leaksPerRun":{"vaultdrake":0.3
+E easy {"diff":"easy","h":0.12,"acc":0.4,"wins":"8/8","anchorAvg":20,"wavesAvg":10.9,"leaksPerRun":{},"dmg":{"photon"
+E normal {"diff":"normal","h":0.3,"acc":0.6,"wins":"8/8","anchorAvg":20,"wavesAvg":9,"leaksPerRun":{},"dmg":{"prism":32
+E hard {"diff":"hard","h":0.36,"acc":0.8,"wins":"8/8","anchorAvg":20,"wavesAvg":7.3,"leaksPerRun":{},"dmg":{"prism":3
+B easy {"diff":"easy","h":0.12,"acc":0.4,"wins":"8/8","anchorAvg":14.4,"wavesAvg":10.9,"leaksPerRun":{"riftwraith":1,
+B normal {"diff":"normal","h":0.3,"acc":0.6,"wins":"0/8","anchorAvg":0,"wavesAvg":7.4,"leaksPerRun":{"shadowtwin":4.4,"
+B hard {"diff":"hard","h":0.36,"acc":0.8,"wins":"0/8","anchorAvg":0,"wavesAvg":5.6,"leaksPerRun":{"shadowtwin":2.5,"r

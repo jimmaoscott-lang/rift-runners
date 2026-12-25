@@ -24,3 +24,13 @@ Everything the brief (`docs/BRIEF-W8-L1.md`) ran. The Studio repo is never chang
 | `results/` | `r3/`, `gh/`, `tp.txt`, `plans40.txt`; `final/`, `final2/` and `mix/` (robot); `c1` to `c3`, `easy/` and `r3_v1/` (first mix) |
 
 A 2-seed robot cell takes about a minute on one core; run four side by side.
+
+## Stage 1b (Dec 25): the traced map
+
+Set `MAP=./map_traced.json` for every tool. `map_traced.json` is written by `tools/placement/w8l1/make_map.py`.
+
+| File | What it is |
+|---|---|
+| `waves_traced.json` | **The waves and health after stage 1b:** the draft waves, health 0.12 / 0.30 / 0.36 / 0.38 |
+| `smart/*_traced.json` | The smart plans on the painting. A and E were improved with `planopt.mts` (ITER=150, SEED=7, Expert 0.38); B and C are the sketch plans moved to legal ground with `fixp.sh` |
+| `results/traced/` | `s1.txt`, `s1` to `s3` (robot sweeps), `p40_*.txt` (40 rolls; `_firstfit` is the sketch plan before the search), `r3h36/` and `r3h36.txt` (Rule 3 at Hard 0.36), `r3/` and `r3_ion.txt` (the same at 0.38), `gh_traced.txt` and `walls/` (ground-hold check), `search/` (2,000 tries on each of eight walls), `tp_*.txt` (Test Plans), `smart_enh.txt` (plans on Easy, Normal, Hard), `opt/` (plan search logs) |

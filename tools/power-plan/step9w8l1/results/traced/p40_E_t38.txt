@@ -1,0 +1,3 @@
+smart/E_t38.json expert 0.36 wins of 40: 39 Anchor left 17.5 leaks {'gildedbeetle': 0.3, 'voidhulk': 0.2, 'jettrooper': 0.1} dmg {'prism': 34, 'photon': 28, 'arclance': 24, 'gammaray': 7, 'radar': 2}
+smart/E_t38.json expert 0.38 wins of 40: 38 Anchor left 15.2 leaks {'gildedbeetle': 0.5, 'jettrooper': 0.3, 'voidhulk': 0.3} dmg {'prism': 35, 'photon': 27, 'arclance': 23, 'gammaray': 8, 'radar': 2}
+smart/E_t38.json expert 0.4 wins of 40: 33 Anchor left 12.3 leaks {'gildedbeetle': 0.8, 'glyphwisp': 0.4, 'voidhulk': 0.4} dmg {'prism': 34, 'photon': 27, 'arclance': 23, 'gammaray': 8, 'chrono': 2}

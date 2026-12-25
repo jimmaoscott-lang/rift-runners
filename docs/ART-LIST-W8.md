@@ -48,7 +48,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 
 Reading lesson: the Latin prefixes con- and com-, in- and im-, ex- and sub-, inter- and trans-, and reading short phrases. The map: the edge of the last world. Two rifts. Two roads run side by side, one outside and one inside, with a glowing crack between them, all the way to the camp. New tower: Photon Cannon, whose wide blast can reach both roads. New creatures: Rift Wraith and Void Hulk. Brief: [docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md) (sections 1, 3, 4 and 11).
 
-### [ ] W8-L1-A. Map: Rift Edge
+### [x] W8-L1-A. Map: Rift Edge (painted and synced Dec 25, Studio e877b5f; traced, no redo)
 
 - **Where used:** the battlefield of W8-L1. Claude traces the two roads, the crack and the tower ground on it (stage 1b), so the road shapes must follow the layout below and the sketch [docs/W8-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-map-sketch.png) (grey brown = rock for towers, dark violet = the open rift, tan = the two roads, thin violet line = the crack).
 - **Layout (fractions of width and height, 0,0 is the top left):**

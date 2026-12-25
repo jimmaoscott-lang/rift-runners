@@ -1,0 +1,4 @@
+ion [28, 41, 30, 40, 30, 37, 3, 47] avg 32.0 vs control -9.9
+none [36, 46, 42, 52, 48, 46, 12, 53] avg 41.9 vs control 0.0
+sh [42] avg 42.0 vs control 0.1
+alldone

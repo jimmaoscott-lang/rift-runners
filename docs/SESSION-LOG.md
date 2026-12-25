@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (thirty-third part, Opus): Rift Edge map traced (stage 1b)
+
+Studio e877b5f, read only (one new picture; lint and build pass).
+
+- **The painting follows the sketch; no redo.** Traced: two roads, 1,394 tower spots, coverage 1.06. [Brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md); [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-map-traced.jpg); tools in `tools/placement/w8l1/`.
+- **Health on the real map (Claude):** Easy 0.12, Normal 0.30, Hard 0.36, Expert 0.38. The painted map is a little kinder than the sketch, so Normal, Hard and Expert went up. The waves stay as drafted.
+- Plans A and E were improved on the real map. Expert, 40 rolls: A 39, C 36, E 38.
+- Rule 3 passes for every tower (Ion Beam 9.8 under on eight seeds). The ground-hold check passes.
+- **Worth knowing:** the Intel cards plan wins Hard only 2 of 8 at 0.36 (6 of 8 on the sketch at 0.32). Easy 8 of 8 and Normal 7 of 8.
+- Not tested: nothing was played in a browser (the picture is not in a level yet); the tower ground was checked by eye.
+
+**Start here next (Sonnet):** Rift Edge stage 2 on the traced map.
+
+---
+
 ## Dec 25, 2026 (thirty-second part, Opus): Keeper Throne closed; World 8 gate and the Rift Edge brief
 
 Studio 41341d5, read only, unchanged since Test 199.

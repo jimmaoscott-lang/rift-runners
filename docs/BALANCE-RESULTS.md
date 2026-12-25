@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W8-L1 Rift Edge on the traced map (December 25, 2026; stage 1b, scratch copy of Studio e877b5f)
+
+Health: Easy 0.12 at half counts, Normal 0.30, Hard 0.36, Expert 0.38 with 10% more creatures. Robot 88.2 / 65.8 (four seeds) / 47.2 (eight seeds). Expert, 40 fresh rolls: plan A 39, C (no Photon Cannon) 36, E (no Ion Beam) 38. Careless plan B wins Easy 8 of 8 and loses Normal and Hard. Rule 3 passes (Ion Beam 9.8 under on eight seeds). Ground-hold check passes (30 walls lose 10 of 10; top trap share 20%; plan A's top tower 29%). Coverage 1.06. Full numbers: [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md).
+
 ## W8-L1 Rift Edge on the sketch (December 25, 2026; stage 1, scratch copy of Studio 41341d5)
 
 Draft health: Easy 0.12 at half counts, Normal 0.28, Hard 0.32, Expert 0.36 with 10% more creatures. Robot 88 / 63 / 46.5 (four seeds each). Expert, 40 fresh rolls: plan A 37, C (no Photon Cannon) 34, E (no Ion Beam) 36. Careless plan wins Easy, loses the rest. Rule 3 on Hard: worst Ion Beam 11.2 under (limit 15). Ground-hold: 30 walls, all lose. Intel cards plan with the two new card lines: 8, 8 and 6 of 8. Full story: [docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md), sections 7 to 9.

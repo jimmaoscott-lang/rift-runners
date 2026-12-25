@@ -1,0 +1,4 @@
+smart/C_traced.json expert 0.36 wins of 40: 36 Anchor left 13.7 leaks {'glyphwisp': 2.4, 'vaultdrake': 0.5, 'jettrooper': 0.3} dmg {'arclance': 37, 'ion': 34, 'gammaray': 11, 'phasesniper': 9, 'radar': 5}
+smart/C_traced.json expert 0.38 wins of 40: 36 Anchor left 11.9 leaks {'glyphwisp': 2.5, 'vaultdrake': 0.5, 'shadowtwin': 0.5} dmg {'arclance': 37, 'ion': 34, 'gammaray': 13, 'phasesniper': 8, 'radar': 5}
+smart/C_traced.json expert 0.4 wins of 40: 30 Anchor left 9.5 leaks {'glyphwisp': 3.5, 'shadowtwin': 0.7, 'jettrooper': 0.6} dmg {'arclance': 36, 'ion': 34, 'gammaray': 13, 'phasesniper': 8, 'radar': 4}
+smart/C_traced.json expert 0.42 wins of 40: 25 Anchor left 5.5 leaks {'glyphwisp': 3.8, 'shadowtwin': 1.0, 'jettrooper': 0.7} dmg {'arclance': 36, 'ion': 34, 'gammaray': 14, 'phasesniper': 8, 'radar': 4}

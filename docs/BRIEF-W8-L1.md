@@ -24,10 +24,12 @@ Rift Edge opens World 8, The Rift Core, the last world. It teaches what the Lati
 | New creatures | Rift Wraith (fast; shots pass through it), Void Hulk (huge, armored, very slow, hard to slow further) |
 | Waves | 7 |
 | Start | 820 crystals |
-| Draft health (on the sketch) | Easy 0.12 with half the creatures, Normal 0.28, Hard 0.32, Expert 0.36 with 10% more creatures |
+| Health | **Replaced by section 1b (the painted map):** Easy 0.12 with half the creatures, Normal 0.30, Hard 0.36, Expert 0.38 with 10% more creatures. The waves stay as drafted |
 | Level-only settings | The Chrono Tower's harm is 0.4 of normal, as on the last three levels |
 
 ## 1. The map (sketch)
+
+**The painted map is traced: see section 1b for the real numbers.**
 
 Picture: [docs/W8-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-map-sketch.png) (grey brown = rock for towers, dark violet = the open rift, tan = the two roads, thin violet line = the crack). Data: `tools/power-plan/step9w8l1/map.json`.
 
@@ -40,6 +42,39 @@ Picture: [docs/W8-L1-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - **This level's map idea:** a road with two lanes. Every map so far with two roads made a student choose which road to guard. Here one good spot sees both, and the question changes to "which tower can hit both lanes at once?" That is the Photon Cannon's job: its blast is 78 px wide from the middle, so a shot at one lane reaches the other.
 - **The game can already draw this:** two rifts and two roads are built (Rune Hall). The two swirls are real here, so nothing has to be switched off.
 - Tries: `m1.json` (single roads far apart, 0.66 to 0.81) and `m2.json` (six pairs of lanes, 0.83 to 1.02). E is the pick because its two roads are the closest in length, so neither lane is the easy one. D (0.99) and F (1.02) scored a little higher with roads 20% apart.
+
+## 1b. Stage 1b: the traced map (Dec 25, Claude, Opus)
+
+Mr. Scott painted the map and synced it (Studio e877b5f, art only: one picture, 1400 x 782, 162 KB; lint and build pass).
+
+- **The painting follows the sketch; no redo.** Two rifts, two lanes side by side with the violet crack between them, three bends each, and they meet only at the lamp. Coverage score **1.06** (sketch 0.97; band 0.9 to 1.1). Roads by the Lab: outside 1,719 px, inside 1,671 px, 3% apart. The strongest ground is the pocket inside the last bend, around (0.68, 0.69): the same place as on the sketch.
+- **1,394 tower spots, all on open rock** (picture: [docs/W8-L1-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-map-traced.jpg)). No tower on the open rift (north edge and south-west corner), the crack, the two swirls, the four crystal clusters, the lamp or the two crates. Heat cracks and loose stones are rock. Trace tools: `tools/placement/w8l1/`.
+- **Measured centre lines (painting px):** outside road from the north rift at x 340, y 204, x 815, y 408, x 1118, y 672, then the lamp. Inside road from the west rift at y 267, x 758, y 468, x 1068, y 614, then the lamp. Camp (0.526, 0.822). Worst turn 85 degrees in 20 px (limit 180).
+- **Three small differences from the sketch, none a problem.** The lanes are about 63 px apart (sketch 74), so the Photon Cannon's blast reaches across more easily. The south-west rift climbs to 0.60 of the height (sketch 0.80); that ground was far from both roads. The Warden moved to (0.47, 0.885), left of the lamp; the sketch spot was on the crates.
+- **Dark creatures will show.** The rock is a middle grey brown (average brightness 119 of 255; Keeper Throne's floor is 131) and the roads are much paler (about 200). Nothing is black.
+- **Plans on the painting:** plan A needed no tower moved, B and C two each, E four.
+
+### Health on the real map
+
+| | Health | Robot wins | Band |
+|---|---|---|---|
+| Easy | **0.12** (as drafted), half the creatures | 88.2% (4 seeds) | 85 to 95 |
+| Normal | **0.30** (draft 0.28) | 65.8% (4 seeds) | 60 to 70 |
+| Hard | **0.36** (draft 0.32) | 47.2% (8 seeds) | 40 to 50 |
+| Expert | **0.38** (draft 0.36), 10% more creatures | plans A, C, E win 39, 36 and 38 of 40 | set by smart plans |
+
+- The painted map is a little kinder than the sketch (coverage 1.06 against 0.97), so three numbers went up.
+- Neighbors: Normal 0.28 gives 67.8%. Hard 0.32 gives 56.2%, 0.34 gives 53.2% and 0.38 gives 41.9% (8 seeds).
+- **Expert, 40 fresh rolls with a 95% reader.** The sketch plans moved onto the painting won 37, 36 and 38 at 0.36 and 30, 36 and 35 at 0.38. Plans A and E were then improved on the real map (150 search steps each at 0.38). With those (A, C, E): at 0.36, 40, 36, 39; **at 0.38, 39, 36, 38**; at 0.40, 36, 30, 33. Expert still wins without the Photon Cannon (C) and without the Ion Beam (E).
+
+### The checks
+
+- **Rule 3 (Hard 0.36): passes for every tower.** Control 47.2% on eight seeds; without the Ion Beam 37.5%, **9.8 under** (limit 15). This was the noisy row in the brief and it is settled now. Every other tower on two seeds (control 48 on those two): Photon Cannon 4 under, Radar 1.5 under, and Chrono, Orbital, Phase Sniper, Prism, Arc Lance, Lens, Tesla, Flak, Laser, Cryo, Gamma Ray, Missile and Plasma within 1 under or above.
+- **Ground-hold check (Expert 0.38): passes.** All 30 walls lose 10 of 10. `search.mts` tried 2,000 versions of each of eight compact walls and none wins a battle. Top road trap share 20% (Poison Fog; limit 35). Plan A wins 8 of 8 with the Anchor at 19.5; its top tower, the Photon Cannon, deals 29% (limit 60).
+- **Smart plans** (`smart/*_traced.json`): A, C and E each win 8 of 8 on Easy, Normal and Hard with the Anchor at 18.8 or more. Careless plan B: Easy 8 of 8 (Anchor 14.4), Normal 0 of 8, Hard 0 of 8.
+- **Test Plans** (with the two new Intel lines). Easy: ten plans win 8 of 8, random plans 31 of 40. Normal: Intel cards 7 of 8, One of each 6 of 8, the rest 0; random plans 8 of 40. Hard: Intel cards 2 of 8, the rest 0. **This is lower than on the sketch** (Hard was 6 of 8 at 0.32). A student who follows the cards wins on Easy and Normal; Hard takes more than the cards, as on Keeper Throne. Left to Mr. Scott's play (stage 8).
+- **Final waves and health:** `tools/power-plan/step9w8l1/waves_traced.json` (the draft waves, unchanged). Raw output: `results/traced/`.
+- **Not done:** the Test Plans alarms list (it needs the built level; stage 6). Nothing was played in a browser: the picture is not wired into a level yet. The tower ground was checked by eye on the picture; stage 2 runs `spot_check.py` and `engine_grid.py`.
 
 ## 2. How the waves come in
 
@@ -100,6 +135,8 @@ Normal, Hard and Expert list (Expert sends 10% more of each). `tools/power-plan/
 5. World 8 has no level yet, so stage 2 also checks the world map button, the world name on the level screen, the World 8 save slot, the reading pay (`readingPayScale`) and the kill cap for world 8.
 
 ## 7. Health (draft, on the sketch)
+
+**Replaced by section 1b:** 0.12 / 0.30 / 0.36 / 0.38.
 
 | | Health | Robot wins | Band |
 |---|---|---|---|
