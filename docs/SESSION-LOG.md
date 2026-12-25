@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (twenty-seventh part, Opus): long vowels on the mic, S-444 and S-445
+
+Studio a5b1dcb, read only. [Test 195](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Decided:** a clear long e in an -es ending is a Sound check (Mr. Scott: "matchees" is a different word). A clear long a before n or m is a miss. ng and nk words stay as they are.
+- **Robot voice run:** 720 answers, about 40 cents in all, saved in `tools/robot-voice-test/2026-12-25-long-vowels/` (`cmp.mts` there compares two copies of speech.ts). Mr. Scott's tries are in `tools/studio-tests/mic-fixtures/2026-12-25.json`.
+- S-441 to S-443 are in the Studio. Build C is still not tested by Claude.
+- Not tested: short e, o, u; -ed endings; students; accents.
+
+**Start here next:** read his short e, o and u file and compare the Studio with studio-code/S-444 and S-445. Then test Build C (Sonnet).
+
+---
+
 ## Dec 25, 2026 (twenty-sixth part, Opus): misunderstand works on the mic; S-443 for explorer
 
 Studio 4c4a225, read only. [Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

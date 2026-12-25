@@ -1,0 +1,6 @@
+import * as fs from 'node:fs';
+(globalThis as any).localStorage={getItem:()=>null,setItem(){},removeItem(){}};(globalThis as any).window=Object.assign(globalThis,{location:{hostname:'x.github.io',pathname:'/'}});
+export const L:any=await import((process.env.STUDIO||'/home/claude/studio')+'/src/data/level1.ts');
+export const E=new Map<string,any>();for(const l of Object.values<any>(L.LEVELS))for(const e of [...l.realWords,...l.runes])if(!E.has(e.w))E.set(e.w,{...e,pattern:e.pattern||(e.w.match(/[aeiou]/)||[l.vowels[0]])[0]});
+export const rows=(f:string)=>{const t=fs.readFileSync(f,'utf8');return f.endsWith('l')?t.trim().split('\n').map(x=>JSON.parse(x)).map(r=>({w:r.target||r.ref,j:r.json,ok:r.ok===undefined?null:Number(r.ok),said:r.said,voice:r.voice})):JSON.parse(t).tries.filter((t:any)=>t.azure?.body?.word).map((t:any)=>({w:t.word,j:t.azure.body,ok:t.said?(t.said===t.word?1:0):null,said:t.said||'?'+t.mark+' '+t.outcome,voice:'person'}))};
+export const verdict=(S:any,r:any,o:any={})=>{const e=E.get(r.w);if(!e||!r.j?.word)return null;const s=S.scoreAzureWord(r.j,e.w,e.kind==='rune',{pattern:e.pattern,vowelSound:e.vowelSound,profile:null,grace:false,spanishL1:false,...o});return s.outcome==='match'?(s.diagnostic.doubt?'check':'pass'):s.diagnostic.kind==='ending'?'check':s.outcome};

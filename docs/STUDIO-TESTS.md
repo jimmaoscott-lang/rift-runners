@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 195: long vowels the mic lets through (Studio a5b1dcb, December 25); prompts S-444 and S-445
+
+Mr. Scott read words right and then with the long vowel on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html).
+
+1. (Rank 3, sure, fixed by S-444) **"Matchees" for matches passes.** All 9 long e readings of matches, boxes and wishes passed. The checker did hear a long e; the ending rule accepted it because the z sound was good.
+2. (Rank 3, sure, fixed by S-445) **"Haind" for hand passes,** 2 of 3. The checker heard a long a first with short a close behind, and the vowel rule lets a close second through.
+3. **Short a and short i in other words are fine:** 20 of 20 long vowel readings refused (map, pad, back, clap, fin, whip, dish, grin, split).
+
+| Robot voices, real checker | Before | After |
+|---|---|---|
+| -es words with a long e, 80 | 72 pass, 8 miss | 12 pass, 60 Sound check, 8 miss |
+| -es words read right, 160 | 146 pass, 14 miss | the same |
+| Short a before n or m with a long a, 130 | 9 pass, 121 miss | 4 pass, 126 miss |
+| The same words read right, 130 | 102 pass, 28 miss | the same |
+
+(Four words in the robot set are not in the game's word lists and are not counted.) Both fixes against 10,934 saved answers in three mic modes: no right reading changed. Lint passes on both copies and the build passes. `s404.test.mts` 12 of 12 and `s381.test.mts` 18 of 20, the same as the Studio without the fixes. In the real mic test page with recorded clips: "matchees" opens a Sound check, "hand" passes, "haind" is a miss.
+
+**Left as is, on purpose:** ng and nk words (hang, bank, thank). With a long a, 45 of 80 robot readings pass, before and after. The checker often hears no difference there, and 6 of 80 right readings also have a long a first, so a stricter rule would refuse right readers.
+
+**Watch:** 28 of 130 right robot readings of short a before n or m are refused today, with or without these fixes. Mr. Scott's own right readings of hand pass 2 of 2 and his older saved ones 23 of 23, so this may be the robot voices.
+
+**Limits:** one real voice and robot voices. No students, no accents. Short e, o and u and the -ed ending are not tested yet.
+
+---
+
 ## Test 194: two mic problems from Mr. Scott's play (Studio 4c4a225, December 25); worker fix and prompt S-443
 
 1. (Rank 1, sure, **fixed and live**) **"misunderstand" could never pass on the mic.** The speech checker refused every word over 12 letters before listening, and misunderstand has 13. It is the only game word that long (Gilded Crypt and Keeper Throne). Claude missed it in the tests of both levels: the robot voice samples did not include it. The limit is now 20 letters (`worker/speech-worker.js`).

@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting: Keeper Throne Build C, S-441, S-442 and S-443 (run now, one sync after S-443).** Everything through S-440 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+**Waiting: two mic fixes, S-444 and S-445 (run now, one sync after S-445).** S-441 to S-443 are in the Studio (a5b1dcb); do not run them again. Everything through S-440 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
 
 ---
 
@@ -24,11 +24,80 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Mic fixes: long vowels that got through (Dec 25)
+
+From Mr. Scott's own mic tests. Run S-444, then S-445, then one sync.
+
+---
+
+## S-444: Matchees for matches opens a Sound check
+
+Status: ready
+Prewritten code: yes, [studio-code/S-444](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-444)
+Goes with: [Test 195](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. Run before S-445.
+
+Why: Mr. Scott read matches as "matchees" and the game accepted it every time.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-444: Matchees for matches opens a Sound check. Do only this task.
+
+This is prewritten code: copy studio-code/S-444 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/speech.ts: use speech.ts.edits.txt.
+Leave alone: every other file and every other speech rule. Voice fits, Spanish supports, the Sound check screen, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- When an -es word (matches, boxes) is read with a clear long e at the end (matchees), the word passes and the Forge asks one Sound check. With the Spanish voice fit on, it passes as before. (Mr. Scott and Claude, Dec 25, S-444)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-444: long e in an -es ending is a Sound check (studio-code/S-444)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. With a headset, when an -es word comes up: "matchees" opens a Sound check, and "matches" passes with no check.
+
+Claude tests after: Studio equals studio-code/S-444; `mic_same.mts` on every saved answer; the answers in `tools/robot-voice-test/2026-12-25-long-vowels/`.
+
+---
+
+## S-445: Haind for hand is a miss
+
+Status: ready
+Prewritten code: yes, [studio-code/S-445](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-445)
+Goes with: [Test 195](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 2. Last in the batch. **Sync now.**
+
+Why: Mr. Scott read hand as "haind" and the game accepted it two times out of three.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-445: Haind for hand is a miss. Do only this task.
+
+This is prewritten code: copy studio-code/S-445 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/speech.ts: use speech.ts.edits.txt.
+Leave alone: every other file and every other speech rule. Voice fits, Spanish supports, the Sound check screen, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- When a word has short a before n or m and the mic clearly hears a long a (haind for hand), it is a plain miss. Words with ng and nk (hang, bank) keep the old rule. (Mr. Scott and Claude, Dec 25, S-445)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-445: long a before n or m is a miss (studio-code/S-445)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. **Sync now.**
+3. With a headset, when hand comes up: "haind" is a miss, and "hand" passes.
+
+Claude tests after: Studio equals studio-code/S-445; `mic_same.mts` on every saved answer; the answers in `tools/robot-voice-test/2026-12-25-long-vowels/`.
+
+---
+
 ## W7-L5 Keeper Throne, the World 7 boss (Build C, Dec 25)
 
 1. **Words batch: done and tested** ([Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio 1a02511). S-434 to S-436 are in the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
 2. **World batch: done and tested** ([Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio 4c4a225). S-437 to S-440 are in the same archive.
-3. **Build C, run now:** S-441, S-442, then S-443, then one sync. Two small picture fixes and one mic fix. No health change and no re-records: Mr. Scott marked no wrong sounds.
+3. **Build C: built and synced** (S-441 to S-443, Studio a5b1dcb), Claude tests it next. Two small picture fixes and one mic fix. No health change and no re-records: Mr. Scott marked no wrong sounds.
 
 There are no new words, rule cards or mic rules in this level, so it needs no robot voice test and only 26 new clips.
 
@@ -36,7 +105,7 @@ There are no new words, rule cards or mic rules in this level, so it needs no ro
 
 ## S-441: Clear the white patches in the three Keeper Throne pictures
 
-Status: ready
+Status: built (Studio a5b1dcb)
 Prewritten code: yes, [studio-code/S-441](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-441)
 Goes with: W7-L5 stage 7 (Build C), [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. First in the batch. No sync.
 
@@ -65,7 +134,7 @@ Claude tests after: Studio equals studio-code/S-441; `s441_holes.py` (white pixe
 
 ## S-442: Keep the Keeper's name and health bar in sight
 
-Status: ready
+Status: built (Studio a5b1dcb)
 Prewritten code: yes, [studio-code/S-442](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-442)
 Goes with: W7-L5 stage 7 (Build C), [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 2. Run after S-441. Sync after S-443.
 
@@ -97,7 +166,7 @@ Claude tests after: Studio equals studio-code/S-442; `s442_namebar.py` at all fo
 
 ## S-443: "Explainer" for explorer is a miss
 
-Status: ready
+Status: built (Studio a5b1dcb)
 Prewritten code: yes, [studio-code/S-443](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-443)
 Goes with: W7-L5 stage 8 play, [Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 2. Last in the batch. **Sync now.**
 

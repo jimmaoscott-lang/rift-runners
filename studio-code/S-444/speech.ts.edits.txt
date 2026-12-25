@@ -1,0 +1,33 @@
+EDITS FOR src/lib/speech.ts  (2 edits)
+Written and tested by Claude on Studio commit a5b1dcb. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 1180) =====
+----- FIND this exact text (it appears once; keep every space) -----
+const ENDING_BEAT_ONE_SOUND = 60;
+
+----- REPLACE it with this exact text -----
+const ENDING_BEAT_ONE_SOUND = 60;
+const ES_LONG_E_GUESS = 95; // S-444
+
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 1528) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  }
+  if (acc < wordMin) return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'unclear', score: acc } };
+  return { ...base, note };
+}
+----- REPLACE it with this exact text -----
+  }
+  if (acc < wordMin) return { outcome: 'miss', note, diagnostic: { ...base.diagnostic, kind: 'unclear', score: acc } };
+  // S-444: "matchees" for matches. The checker's clear first guess for the -es vowel is a long e. The word passes with a doubt,
+  // so the Forge asks one Sound check. With the Spanish voice fit on it passes as before.
+  if (info.end === 'iz' && topSound(end[0]) === 'i' && (end[0].best?.[0]?.score || 0) >= ES_LONG_E_GUESS && !(spanishL1 ?? getSpanishL1Mode()) && !base.diagnostic.doubt) {
+    return { ...base, note: note + ', doubt short i>long e', diagnostic: { ...base.diagnostic, doubt: { expected: 'short i', heard: 'long e' } } };
+  }
+  return { ...base, note };
+}
+----- END EDIT -----
+
