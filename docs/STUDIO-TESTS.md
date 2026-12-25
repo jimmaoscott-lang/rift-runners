@@ -4,6 +4,16 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 200: Keeper Throne closed (Studio 41341d5, December 25); W7-L5 stage 9
+
+Mr. Scott played Keeper Throne on Normal and Expert and read 10 words on the mic: no problems. The Studio has not changed since Test 199, so nothing was run again. No problem ranked 1 or 2 is open. World 7 is complete.
+
+- Health stays 0.20 / 0.32 / 0.36 / 0.38, and the golden set from Test 199 stands.
+- Smart plan A stays the saved best plan, because Claude has no record of his winning build.
+- Open, not holding the level: the victory video (his clips) and the -ed endings on the mic.
+
+---
+
 ## Test 199: S-446 and Build C pass (Studio 41341d5, December 25); W7-L5 stage 7
 
 S-446 passes, and so does Build C (S-441 to S-443). No new problems found. Keeper Throne now waits only for Mr. Scott's play. The live site is on this build. Limits: no audio by ear, no live mic, no Chromebook.

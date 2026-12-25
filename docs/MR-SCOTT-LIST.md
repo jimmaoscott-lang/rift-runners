@@ -17,7 +17,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] M3. (Done Dec 25, synced, passes, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The mic fix, S-446.
 - [x] K7. (Done Dec 25, synced, all pass, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Build C, S-441 to S-443.
 - [ ] K7a. Read "misunderstand" on the mic again. It should pass now, with no sync ([Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
-- [ ] **K8. Next: play Keeper Throne** on Normal and Expert, and read 10 words on the mic. On Normal, notice whether it feels fair with the towers the Intel cards suggest. Tell Claude only what is wrong. If you win Expert, a screenshot of the Level Report helps.
+- [x] K8. (Done Dec 25, no problems) Played Keeper Throne on Normal and Expert and read 10 words on the mic. Keeper Throne is closed ([Test 200](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - [ ] K9. When convenient: clips for the Keeper Throne victory video. No flashes.
 
 ## Done: World 7 Level 4, Shifting Sands

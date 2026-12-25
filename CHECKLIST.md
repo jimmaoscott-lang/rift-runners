@@ -163,9 +163,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mic: -ed endings read right and wrong (Mr. Scott records, Claude reads the file)
   - [x] Mr. Scott: W7-L5 Build C, S-441, S-442 and S-443, one sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [x] Claude: the speech checker takes words up to 20 letters, so misunderstand works ([Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Dec 25)
-  - [ ] Mr. Scott: play Keeper Throne on Normal and Expert, 10 words on the mic (stage 8)
+  - [x] (Done Dec 25, no problems) Mr. Scott: play Keeper Throne on Normal and Expert, 10 words on the mic (stage 8)
   - [x] Claude: test Build C and save the golden set (Dec 25, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): all pass
-  - [ ] Claude (Opus): close W7-L5 after his play (stage 9)
+  - [x] W7-L5 Keeper Throne closed (stage 9, Dec 25, [Test 200](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); World 7 complete
   - [ ] W7-L5 boss victory video (Mr. Scott, when convenient; no flashes)
   - [x] Mr. Scott: the three W7-L5 sprites (art list W7-L5-B to D) (Dec 25, Studio a627dd6)
   - [x] (In S-434) The first W7-L5 prompt adds this line to the Studio BUILD.md decisions: the Shifting Sands mic stays as it is; the vowel slips it cannot hear are left to tap mode (Mr. Scott, Dec 24)
