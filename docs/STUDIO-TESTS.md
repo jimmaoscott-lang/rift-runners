@@ -4,6 +4,45 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 199: S-446 and Build C pass (Studio 41341d5, December 25); W7-L5 stage 7
+
+S-446 passes, and so does Build C (S-441 to S-443). No new problems found. Keeper Throne now waits only for Mr. Scott's play. The live site is on this build. Limits: no audio by ear, no live mic, no Chromebook.
+
+**The code**
+
+| Check | Result |
+|---|---|
+| S-441 to S-446 applied in order to 4c4a225 | every code file equals the Studio, byte for byte |
+| BUILD.md decision lines and session log entries | in |
+| Lint, build | pass |
+
+**S-446 (long e before n or m) and S-443 (explainer)**
+
+| Check | Result |
+|---|---|
+| 10,982 saved answers, three mic modes, before and after S-446 | only wrong readings changed, except the one right "pin" from Dec 6 that now opens a Sound check (known in Test 198) |
+| The same answers, before and after S-443 | only "explainer" for explorer changed, 3 readings, all now misses |
+| "Explainer" for explorer, ten robot voices | 10 of 10 are misses |
+| [Mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html), rebuilt from 41341d5, 1366 x 768 and 1093 x 614, saved answers | 6 of 6 at both sizes: "seend", "feen" and "deen" not accepted, "peen" a Sound check, "pen" and "fin" accepted |
+
+**S-441 and S-442 (the pictures)**
+
+| Check | Result |
+|---|---|
+| White pixels left, before and after | Vault Keeper 1,403 and 8; Phase Sniper 559 and 35; Vault Drake 230 and 54 (lens shine and edges) |
+| The Keeper's name clear of the top bar, four spots on the road | 4 of 4 at 1366 x 768, 1093 x 614, 1366 x 650 and 1093 x 500 |
+| Map, waves, labels (part a) | 17 of 17 at 1093 x 614, 1366 x 650 and 1093 x 500 |
+| Towers, drake, Keeper (part b) | 20 of 20 at 1366 x 768 and 1093 x 614 |
+| Cards and the Rift Seal (part c) | 9 of 9 at 1093 x 500 |
+| The Keeper turning to sand (`s440_looks.py` k) | 12 of 12 at both full sizes, no flash |
+| Unit tests | `s437_439.test.mts` 8 of 8, `s434_435.test.mts` with clips 8 of 8 |
+
+**Golden set saved** (`tools/studio-tests/golden_41341d5_w7l5.json`). Wins of 20, best plan and first try: Easy 15 and 20, Normal 20 and 20, Hard 20 and 16, Expert 3 and 0. The robot is weak on Expert here, so the set also holds the smart plans: plan A on Hard 20, plan A on Expert 20, plan C on Expert 20. Vault Gate to Shifting Sands sets: 0 plans moved. If Mr. Scott's play changes the health, save the set again.
+
+**Mr. Scott checks by hand:** Normal and Expert, 10 words on the mic, and "misunderstand" once.
+
+---
+
 ## Test 198: short e, o and u on the mic (Studio c9fefcf, December 25); prompt S-446
 
 A second real voice read 12 words right and with the long vowel. The page was one build old (a5b1dcb), so Claude ran the saved answers through the newest code. Nothing had to be read again.

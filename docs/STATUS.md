@@ -1,13 +1,14 @@
 # Where We Are Now
 
-Updated December 25, 2026. Newest Studio commit: c9fefcf (Dec 25: everything through S-445). Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 25, 2026. Newest Studio commit: 41341d5 (Dec 25: everything through S-446). Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html
-- Built: 36 of 41 levels. Worlds 1 to 7 are all in the game. Keeper Throne (World 7 Level 5) still needs Claude's Build C test and Mr. Scott's play before it closes. Five are left, all in World 8.
+- Built: 36 of 41 levels. Worlds 1 to 7 are all in the game. Keeper Throne (World 7 Level 5) has passed every test and needs only Mr. Scott's play before it closes. Five are left, all in World 8.
 
 ## Latest news
+- Dec 25, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): S-446 and Keeper Throne Build C (S-441 to S-443) pass. No new problems. The [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) is rebuilt and the golden set is saved.
 - Dec 25, [Test 198](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): a second real voice read short e, o and u. The mic does well (27 of 28 right readings accepted, 22 of 24 long vowel readings refused). One gap is fixed by S-446: a long e passed before n or m ("peen" for pen).
 - Dec 25, [Test 197](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Claude judged AI Studio's mic ideas. Five are worth doing and all are parked on Mr. Scott's word: [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md). No change to the game.
 - Dec 25, [Test 196](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): S-444 and S-445 are in the Studio and pass. The [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) is rebuilt. The short e, o and u mic file did not reach Claude and is still to be read.
@@ -27,6 +28,6 @@ Updated December 25, 2026. Newest Studio commit: c9fefcf (Dec 25: everything thr
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott:** run S-446 in AI Studio and sync, then play Keeper Throne on Normal and Expert and read 10 words on the mic.
-- **Claude (Sonnet):** test Build C, save the golden set and close Keeper Throne (stage 9). **Then Claude (Opus):** the World 8 Level 1 brief.
+- **Mr. Scott:** play Keeper Throne on Normal and Expert and read 10 words on the mic.
+- **Claude (Opus), after his play:** close Keeper Throne (stage 9), then the World 8 gate and the World 8 Level 1 brief.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

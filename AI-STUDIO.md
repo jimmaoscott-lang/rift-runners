@@ -242,4 +242,5 @@ Settled. Do not change them unless Mr. Scott says so.
 - Explorer read as "explainer" (Mr. Scott and Claude, Dec 25; S-443): when the mic clearly hears a long vowel in the place of a vowel with r, the word is a plain miss. "Explore" for explorer still opens the Sound check. Copy the code exactly.
 - Long vowels the mic let through (Mr. Scott and Claude, Dec 25; S-444 and S-445): "matchees" for matches opens one Sound check (never with the Spanish voice fit), and "haind" for hand is a miss. Built and tested; do not run S-444 or S-445 again.
 - Long e before n or m (Claude, Dec 25; S-446): "peen" for pen and "feen" for fin are a miss, or one Sound check when a short e or short i is close behind. "Pin" for pen still passes. Copy the code exactly.
+- S-441 to S-446 are built and tested (Dec 25). Do not run any of them again.
 - Shifting Sands mic, the loud vowel (Claude, Dec 24; S-425): when the checker's clear first guess at a word's loud vowel is another vowel (constriction for construction), a low score is a miss and a middling score is one Sound check. Copy the code exactly.

@@ -159,12 +159,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] W7-L5 stage 6 passes ([Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Dec 25, Studio 4c4a225); Mr. Scott marked none of the 26 clips wrong
   - [x] (Done Dec 25, Studio c9fefcf, both pass, [Test 196](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: mic fixes S-444 and S-445, one sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [Test 195](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
   - [x] Claude: read the short e, o and u mic file (Dec 25, [Test 198](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); one gap found, S-446
-  - [ ] Mr. Scott: mic fix S-446, then sync ([prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [x] (Done Dec 25, Studio 41341d5, passes, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: mic fix S-446, then sync ([prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [ ] Mic: -ed endings read right and wrong (Mr. Scott records, Claude reads the file)
   - [x] Mr. Scott: W7-L5 Build C, S-441, S-442 and S-443, one sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [x] Claude: the speech checker takes words up to 20 letters, so misunderstand works ([Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Dec 25)
   - [ ] Mr. Scott: play Keeper Throne on Normal and Expert, 10 words on the mic (stage 8)
-  - [ ] Claude (Sonnet): test Build C, save the golden set, close W7-L5 (stage 9)
+  - [x] Claude: test Build C and save the golden set (Dec 25, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): all pass
+  - [ ] Claude (Opus): close W7-L5 after his play (stage 9)
   - [ ] W7-L5 boss victory video (Mr. Scott, when convenient; no flashes)
   - [x] Mr. Scott: the three W7-L5 sprites (art list W7-L5-B to D) (Dec 25, Studio a627dd6)
   - [x] (In S-434) The first W7-L5 prompt adds this line to the Studio BUILD.md decisions: the Shifting Sands mic stays as it is; the vowel slips it cannot hear are left to tap mode (Mr. Scott, Dec 24)

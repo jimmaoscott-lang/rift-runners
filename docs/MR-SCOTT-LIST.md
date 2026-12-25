@@ -1,8 +1,8 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio c9fefcf).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 41341d5).
 
-**Where the game is:** 36 of 41 levels are built. Keeper Throne (World 7 Level 5) passed its test and needs your play. 5 levels are left, all in World 8.
+**Where the game is:** 36 of 41 levels are built. Keeper Throne (World 7 Level 5) passed all its tests and needs your play. 5 levels are left, all in World 8.
 
 ## Now: World 7 Level 5, Keeper Throne (the boss)
 
@@ -14,10 +14,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] K5. (Done Dec 25, all pass, [Test 193](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The World batch, S-437 to S-440.
 - [x] M1. (Done Dec 25, synced, both pass, [Test 196](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The two mic fixes, S-444 and S-445.
 - [x] M2. (Done Dec 25, [Test 198](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Short e, o and u on the mic. No need to read them again.
-- [ ] **M3. Next: one mic fix.** In AI Studio say "Run S-446", then **sync**. The [prompt](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
-- [x] **K7. (Done Dec 25, synced) Build C.** In AI Studio say "Run S-441", check its Done when list, then "Run S-442", then "Run S-443", then **sync**. The prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- [x] M3. (Done Dec 25, synced, passes, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The mic fix, S-446.
+- [x] K7. (Done Dec 25, synced, all pass, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Build C, S-441 to S-443.
 - [ ] K7a. Read "misunderstand" on the mic again. It should pass now, with no sync ([Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
-- [ ] **K8. Play Keeper Throne** on Normal and Expert, and read 10 words on the mic. On Normal, notice whether it feels fair with the towers the Intel cards suggest. Tell Claude only what is wrong. If you win Expert, a screenshot of the Level Report helps.
+- [ ] **K8. Next: play Keeper Throne** on Normal and Expert, and read 10 words on the mic. On Normal, notice whether it feels fair with the towers the Intel cards suggest. Tell Claude only what is wrong. If you win Expert, a screenshot of the Level Report helps.
 - [ ] K9. When convenient: clips for the Keeper Throne victory video. No flashes.
 
 ## Done: World 7 Level 4, Shifting Sands

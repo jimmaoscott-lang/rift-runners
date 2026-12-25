@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (thirty-first part, Opus): S-446 and Build C pass; mic page rebuilt
+
+Studio 41341d5, read only. [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- S-441 to S-446 equal the tested code. S-446 changes only wrong readings, except the one right "pin" already known.
+- `mic-test.html` is rebuilt from 41341d5 and checked in a browser at two sizes. New tool: `tools/mic-test/check_page.py`.
+- Build C passes at all four window sizes. No new problems and no new prompts.
+- Golden set saved with the smart plans in it: `golden_41341d5_w7l5`. Save it again if his play changes the health.
+- S-441 to S-446 are moved to the prompt archive.
+- Not tested: -ed endings on the mic, students, accents, a Chromebook.
+
+**Start here next (Opus):** read his Keeper Throne play notes. If nothing is wrong, close W7-L5 (stage 9), then the World 8 gate (Power Plan numbers, word plan, art list) and the W8-L1 brief.
+
+---
+
 ## Dec 25, 2026 (thirtieth part, Opus): short e, o and u read; S-446 written
 
 Studio c9fefcf, read only. [Test 198](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
