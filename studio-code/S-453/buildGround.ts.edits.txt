@@ -1,0 +1,117 @@
+EDITS FOR src/data/buildGround.ts  (1 edit)
+Written and tested by Claude on Studio commit 02faa1d. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 3455; inside: export const BUILD_GROUND: Record<string, number[][]> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    [54, 112, 121, 159],
+  ];
+
+// S-448: Rift Edge (W8-L1) stands in on Shifting Sands' map until the World batch, so it shares that ground.
+BUILD_GROUND['w8-l1'] = BUILD_GROUND['w7-l4'];
+
+// Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+----- REPLACE it with this exact text -----
+    [54, 112, 121, 159],
+  ];
+
+// S-453: Rift Edge (W8-L1) tower ground, made from the traced map: the rock minus the crack, the open rift and the edge (20 px grid).
+BUILD_GROUND['w8-l1'] = [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [12, 31, 45, 124, 126, 143],
+    [12, 32, 45, 144],
+    [12, 33, 45, 144],
+    [12, 33, 45, 144],
+    [12, 35, 43, 144],
+    [12, 144],
+    [12, 144],
+    [12, 144],
+    [12, 144],
+    [7, 144],
+    [6, 144],
+    [7, 144],
+    [8, 144],
+    [8, 159],
+    [9, 160],
+    [10, 160],
+    [10, 160],
+    [10, 38, 91, 160],
+    [10, 38, 91, 160],
+    [10, 88, 91, 160],
+    [10, 89, 91, 160],
+    [10, 89, 91, 160],
+    [10, 89, 91, 160],
+    [10, 89, 91, 160],
+    [10, 89, 91, 160],
+    [9, 89, 91, 160],
+    [9, 89, 91, 160],
+    [8, 89, 91, 160],
+    [8, 89, 91, 160],
+    [5, 89, 91, 160],
+    [0, 89, 91, 160],
+    [0, 89, 91, 160],
+    [0, 89, 91, 160],
+    [0, 89, 91, 160],
+    [0, 89, 91, 160],
+    [0, 89, 91, 160],
+    [9, 89, 91, 160],
+    [9, 89, 91, 160],
+    [9, 89, 91, 160],
+    [9, 89, 91, 160],
+    [9, 89, 91, 160],
+    [9, 89, 126, 160],
+    [9, 123, 126, 160],
+    [9, 124, 126, 160],
+    [9, 124, 126, 160],
+    [11, 13, 17, 124, 126, 160],
+    [21, 124, 126, 160],
+    [22, 124, 126, 160],
+    [23, 124, 126, 160],
+    [26, 31, 40, 124, 126, 160],
+    [41, 81, 87, 124, 126, 160],
+    [42, 81, 87, 124, 126, 160],
+    [43, 81, 87, 124, 126, 160],
+    [43, 81, 87, 124, 126, 160],
+    [43, 81, 87, 124, 126, 160],
+    [45, 48, 49, 81, 87, 124, 126, 160],
+    [49, 81, 87, 124, 126, 160],
+    [48, 81, 87, 124, 126, 160],
+    [48, 81, 87, 124, 126, 160],
+    [47, 81, 87, 124, 126, 160],
+    [48, 81, 87, 124, 126, 160],
+    [50, 81, 87, 124, 126, 160],
+    [52, 80, 88, 124, 126, 160],
+    [52, 79, 89, 123, 126, 160],
+    [52, 78, 91, 92, 126, 160],
+    [52, 78, 93, 160],
+    [51, 78, 92, 159],
+    [51, 78, 93, 151],
+    [50, 79, 93, 150],
+    [51, 80, 93, 150],
+    [51, 84, 93, 149],
+    [52, 85, 93, 149],
+    [52, 85, 92, 149],
+    [53, 86, 90, 148],
+    [54, 148],
+    [54, 148],
+    [54, 148],
+    [54, 148],
+    [54, 148],
+    [55, 148],
+    [55, 147],
+  ];
+
+// Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+----- END EDIT -----

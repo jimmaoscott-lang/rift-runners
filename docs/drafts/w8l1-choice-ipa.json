@@ -1,0 +1,91 @@
+{
+ "_note": "S-451: Rift Edge tap choices and tiles. ipa = how it sounds; say = the text to give the voice.",
+ "insult": {
+  "ipa": "ɪnˈsʌlt",
+  "kind": "tap choice"
+ },
+ "refuse": {
+  "ipa": "ɹɪˈfjuz",
+  "kind": "tap choice"
+ },
+ "dense": {
+  "ipa": "dɛns",
+  "kind": "tap choice"
+ },
+ "retain": {
+  "ipa": "ɹɪˈteɪn",
+  "kind": "tap choice"
+ },
+ "confine": {
+  "ipa": "kənˈfaɪn",
+  "kind": "tap choice"
+ },
+ "dispute": {
+  "ipa": "dɪˈspjut",
+  "kind": "tap choice"
+ },
+ "demand": {
+  "ipa": "dɪˈmænd",
+  "kind": "tap choice"
+ },
+ "deflate": {
+  "ipa": "dɪˈfleɪt",
+  "kind": "tap choice"
+ },
+ "active": {
+  "ipa": "ˈæktɪv",
+  "kind": "tap choice"
+ },
+ "express": {
+  "ipa": "ɪkˈspɹɛs",
+  "kind": "tap choice"
+ },
+ "polite": {
+  "ipa": "pəˈlaɪt",
+  "kind": "tap choice"
+ },
+ "pact": {
+  "ipa": "pækt",
+  "kind": "tap choice"
+ },
+ "expose": {
+  "ipa": "ɪkˈspoʊz",
+  "kind": "tap choice"
+ },
+ "intend": {
+  "ipa": "ɪnˈtɛnd",
+  "kind": "tap choice"
+ },
+ "implode": {
+  "ipa": "ɪmˈploʊd",
+  "kind": "tap choice"
+ },
+ "compel": {
+  "ipa": "kəmˈpɛl",
+  "kind": "tap choice"
+ },
+ "marine": {
+  "ipa": "məˈɹin",
+  "kind": "tap choice"
+ },
+ "concept": {
+  "ipa": "ˈkɑnsɛpt",
+  "kind": "tap choice"
+ },
+ "relate": {
+  "ipa": "ɹɪˈleɪt",
+  "kind": "tap choice"
+ },
+ "prefer": {
+  "ipa": "pɹɪˈfɝ",
+  "kind": "tap choice"
+ },
+ "plant": {
+  "ipa": "plænt",
+  "kind": "tap choice"
+ },
+ "press": {
+  "ipa": "pɹɛs",
+  "kind": "tap choice"
+ }
+}

@@ -1,0 +1,61 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (3 edits)
+Written and tested by Claude on Studio commit 02faa1d. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 27) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { endingOf, isEndingPattern } from '../data/endingWords'; // S-368
+import { isPrefixPattern, PREFIX_CARD } from '../data/prefixWords'; // S-395
+import { isPartPattern, partOf, rootCardOf } from '../data/partWords'; // S-415, S-430
+import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+import { SoundRuleModal } from './SoundRuleModal';
+import { logForgedWord, logHeardWord, logWrongPick } from '../lib/teacherReport';
+----- REPLACE it with this exact text -----
+import { endingOf, isEndingPattern } from '../data/endingWords'; // S-368
+import { isPrefixPattern, PREFIX_CARD } from '../data/prefixWords'; // S-395
+import { isPartPattern, partOf, rootCardOf } from '../data/partWords'; // S-415, S-430
+import { isLatinPattern, latinCardOf } from '../data/latinWords'; // S-447
+import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+import { SoundRuleModal } from './SoundRuleModal';
+import { logForgedWord, logHeardWord, logWrongPick } from '../lib/teacherReport';
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 109; inside: function hintSoundName(entry: WordEntry, pat: string): string {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+function hintSoundPhrase(entry: WordEntry, pat: string): string {
+  if (isEndingPattern(pat)) return 'base word and its ending'; // S-368
+  if (isPrefixPattern(pat)) return 'prefix and its base'; // S-395
+  if (isPartPattern(pat)) return pat === 'roots' ? 'root of the word' : 'ending of the word'; // S-415
+  if (isSyllablePattern(pat)) return 'split between the parts'; // S-287
+  if (pat === 'soft_c') return 'soft c';
+----- REPLACE it with this exact text -----
+
+function hintSoundPhrase(entry: WordEntry, pat: string): string {
+  if (isEndingPattern(pat)) return 'base word and its ending'; // S-368
+  if (isPrefixPattern(pat) || isLatinPattern(pat)) return 'prefix and its base'; // S-395, S-447
+  if (isPartPattern(pat)) return pat === 'roots' ? 'root of the word' : 'ending of the word'; // S-415
+  if (isSyllablePattern(pat)) return 'split between the parts'; // S-287
+  if (pat === 'soft_c') return 'soft c';
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 644; inside: export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const lockPat = getWordPattern(cur, level.vowels[0]);
+    // S-368: the ending's own card first. Once that has been seen, a word that doubles a letter or drops an e shows that card.
+    // S-415: a root word shows the card for its own root once the roots card has been seen.
+    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : lockPat === 'roots' ? rootCardOf(cur.w) : undefined;
+    // S-395: a prefix word shows the card that says what a prefix is once, before its own card.
+    const firstPrefix = isPrefixPattern(lockPat) && !ruleSeenRef.current[PREFIX_CARD];
+    const p: PatternKey = firstPrefix ? PREFIX_CARD : spelling && ruleSeenRef.current[lockPat] ? spelling : lockPat;
+----- REPLACE it with this exact text -----
+    const lockPat = getWordPattern(cur, level.vowels[0]);
+    // S-368: the ending's own card first. Once that has been seen, a word that doubles a letter or drops an e shows that card.
+    // S-415: a root word shows the card for its own root once the roots card has been seen.
+    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : lockPat === 'roots' ? rootCardOf(cur.w) : isLatinPattern(lockPat) ? latinCardOf(cur.w) : undefined; // S-447: im- that means not, n to m
+    // S-395: a prefix word shows the card that says what a prefix is once, before its own card.
+    const firstPrefix = isPrefixPattern(lockPat) && !ruleSeenRef.current[PREFIX_CARD];
+    const p: PatternKey = firstPrefix ? PREFIX_CARD : spelling && ruleSeenRef.current[lockPat] ? spelling : lockPat;
+----- END EDIT -----

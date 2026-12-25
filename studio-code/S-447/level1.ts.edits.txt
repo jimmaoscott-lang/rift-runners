@@ -1,0 +1,71 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit 02faa1d. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1218; inside: export const PATTERN_RULES: Record<string, PatternRule> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    word: 'hoping',
+    ruleAudioId: 'rule.drop_e.v1',
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+  },
+  // S-415 (Claude, Dec 24): Shifting Sands. Longer endings and roots. The four root pairs are cards only, no lock.
+  tion_sion: {
+----- REPLACE it with this exact text -----
+    word: 'hoping',
+    ruleAudioId: 'rule.drop_e.v1',
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+  },
+  // S-447 (Claude, Dec 25): Rift Edge. Latin prefixes. im_not and n_to_m are cards only, no lock.
+  con_com: {
+    label: 'con- and com-',
+    shortLabel: 'con-, com-',
+    show: 'con | nect',
+    word: 'connect',
+    ruleAudioId: 'rule.con_com.v1',
+    ruleLine: 'con- and com- mean together: connect, combine. In some words the meaning is hard to see.',
+  },
+  in_im: {
+    label: 'in- and im-',
+    shortLabel: 'in-, im-',
+    show: 'in | hale',
+    word: 'inhale',
+    ruleAudioId: 'rule.in_im.v1',
+    ruleLine: 'in- and im- can mean in: inhale, import.',
+  },
+  im_not: {
+    label: 'in- and im- for not',
+    shortLabel: 'in-, im- not',
+    show: 'in | ac | tive',
+    word: 'inactive',
+    ruleAudioId: 'rule.im_not.v1',
+    ruleLine: 'in- and im- can mean not: inactive, impossible.',
+  },
+  n_to_m: {
+    label: 'n turns to m',
+    shortLabel: 'n to m',
+    show: 'com | bine',
+    word: 'combine',
+    ruleAudioId: 'rule.n_to_m.v1',
+    ruleLine: 'Before p, b or m, the n turns to m: import, combine.',
+  },
+  ex_sub: {
+    label: 'ex- and sub-',
+    shortLabel: 'ex-, sub-',
+    show: 'ex | port',
+    word: 'export',
+    ruleAudioId: 'rule.ex_sub.v1',
+    ruleLine: 'ex- means out: exhale, export. sub- means under: submarine, subway.',
+  },
+  inter_trans: {
+    label: 'inter- and trans-',
+    shortLabel: 'inter-, trans-',
+    show: 'trans | port',
+    word: 'transport',
+    ruleAudioId: 'rule.inter_trans.v1',
+    ruleLine: 'inter- means between: intersect, interrupt. trans- means across: transport, transfer.',
+  },
+  // S-415 (Claude, Dec 24): Shifting Sands. Longer endings and roots. The four root pairs are cards only, no lock.
+  tion_sion: {
+----- END EDIT -----

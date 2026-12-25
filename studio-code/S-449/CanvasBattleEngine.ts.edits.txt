@@ -1,0 +1,27 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (1 edit)
+Written and tested by Claude on Studio commit 02faa1d. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1774; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      `${tierLabel} cleared (+${bonusCrystals} crystals)! ${openedLabel} opened!`
+    );
+    this.emitSnapshot();
+  }
+
+  public onWordRead(
+----- REPLACE it with this exact text -----
+      `${tierLabel} cleared (+${bonusCrystals} crystals)! ${openedLabel} opened!`
+    );
+    this.emitSnapshot();
+  }
+
+  /** S-449: words left before the next wave starts (0 during a wave). */
+  public wordsLeft(): number {
+    return this.phase === 'build' || this.phase === 'between' ? this.wordsUntilWave : 0;
+  }
+
+  public onWordRead(
+----- END EDIT -----

@@ -1,0 +1,9 @@
+# W8-L1 Rift Edge: stage 2 tools (Dec 25, 2026)
+
+- `mkcopies.sh BASE OUT 447 448 449 452 453 454`: chained scratch copies of the Studio, one for each prompt. The `s###_patch.py` files (with `s453_badges.py` and the `.txt` sources) make the studio-code folders (edit files from `tools/power-plan/round3/make_edits.py`, checked with `../apply_edits_check.py`).
+- `../w8l1_list.py`: the word list, tiles, sounds and clip needs (`--ts`, `--table`, `--gloss`, `--mic OUT.json`).
+- `cliplists.py STUDIO PATCHED [--write]`: `docs/drafts/w8l1-{word,choice,card,phrase}-ipa.json` and the new keys in `docs/word-ipa.json`.
+- `s447_449.test.mts` (env BASE = Studio before S-447, IPA = the `--mic` file; WORLD=1 after S-453, CLIPS=1 after S-451). `s452_454.test.mts` (env BASE = Studio with S-449 on).
+- `built_vs_draft.mts LAB_COPY BUILT_COPY`: the built level against the Lab draft (64 battles, 0 different). LAB_COPY is S-449 plus the traced ground.
+- `w8l1_words_play.py W H PORT` (PART=cards, tap or mic) and `w8l1_world_play.py W H PORT PARTS` (a map, b tower and creatures, c cards, v labels): headless Chrome, with `PYTHONPATH=tools/studio-tests/pyshim`. Run the parts side by side.
+- Lab results on the built level: `tools/power-plan/step9w8l1/results/built/` (every tool there takes `BUILT=1`).

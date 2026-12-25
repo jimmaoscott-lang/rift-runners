@@ -1,0 +1,37 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit 02faa1d. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2494; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+  // S-437 (Claude). New lines for the Spanish teacher review.
+  phasesniper: {
+    nameEs: 'Francotirador de Fase',
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-452 (Claude). New lines for the Spanish teacher review.
+  photon: {
+    nameEs: 'Cañón de Fotones',
+    descEs: 'Lanza una explosión ancha de luz que puede alcanzar dos caminos. Las placas gruesas no paran la explosión, y puede hacerle daño a un espectro o a un jet. Tarda mucho en cargar, así que ponlo donde pasan muchas bestias.',
+    spec: {
+      a: {
+        nameEs: 'Estallido de Fotones',
+        descEs: 'Una explosión mucho más ancha.',
+      },
+      b: {
+        nameEs: 'Lanza de Fotones',
+        descEs: 'Una explosión estrecha con el doble de fuerza.',
+      },
+    },
+  },
+  // S-437 (Claude). New lines for the Spanish teacher review.
+  phasesniper: {
+    nameEs: 'Francotirador de Fase',
+----- END EDIT -----

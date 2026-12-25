@@ -1,0 +1,53 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit 02faa1d. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 429; inside: export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    labelEs: 'Quitar la e muda',
+    tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+  },
+  // S-415 (Claude, Dec 24): Shifting Sands. New lines for the Spanish teacher review.
+  tion_sion: {
+----- REPLACE it with this exact text -----
+    labelEs: 'Quitar la e muda',
+    tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+  },
+  // S-447 (Claude, Dec 25): Rift Edge. New lines for the Spanish teacher review.
+  con_com: {
+    labelEs: 'Prefijos con- y com-',
+    tipEs: 'Los prefijos con- y com- quieren decir "juntos": "connect" (conectar), "combine" (combinar). La primera vocal suena muy corta en muchas palabras. En algunas palabras el significado no se ve claro.',
+    bridgeEs: 'Son iguales en español: conectar, combinar, completo.',
+  },
+  in_im: {
+    labelEs: 'Prefijos in- e im-',
+    tipEs: 'Los prefijos in- e im- pueden querer decir "adentro": "inhale" (inhalar), "import" (importar).',
+    bridgeEs: 'Son iguales en español: inhalar, importar, incluir.',
+  },
+  im_not: {
+    labelEs: 'in- e im- que quieren decir "no"',
+    tipEs: 'Los prefijos in- e im- también pueden querer decir "no": "inactive" (inactivo), "impossible" (imposible).',
+    bridgeEs: 'Es igual en español: inactivo, imposible, invisible.',
+  },
+  n_to_m: {
+    labelEs: 'La n cambia a m',
+    tipEs: 'Antes de p, b o m, la n del prefijo cambia a m: "import", "combine".',
+    bridgeEs: 'En español pasa lo mismo antes de p y b: importar, combinar.',
+  },
+  ex_sub: {
+    labelEs: 'Prefijos ex- y sub-',
+    tipEs: 'El prefijo ex- quiere decir "afuera": "exhale", "export". El prefijo sub- quiere decir "debajo": "submarine", "subway".',
+    bridgeEs: 'Son iguales en español: exhalar, exportar, submarino.',
+  },
+  inter_trans: {
+    labelEs: 'Prefijos inter- y trans-',
+    tipEs: 'El prefijo inter- quiere decir "entre": "intersect", "interrupt". El prefijo trans- quiere decir "a través" o "al otro lado": "transport", "transfer".',
+    bridgeEs: 'Son iguales en español: interrumpir, transportar, transferir.',
+  },
+  // S-415 (Claude, Dec 24): Shifting Sands. New lines for the Spanish teacher review.
+  tion_sion: {
+----- END EDIT -----

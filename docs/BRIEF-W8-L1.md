@@ -76,6 +76,37 @@ Mr. Scott painted the map and synced it (Studio e877b5f, art only: one picture, 
 - **Final waves and health:** `tools/power-plan/step9w8l1/waves_traced.json` (the draft waves, unchanged). Raw output: `results/traced/`.
 - **Not done:** the Test Plans alarms list (it needs the built level; stage 6). Nothing was played in a browser: the picture is not wired into a level yet. The tower ground was checked by eye on the picture; stage 2 runs `spot_check.py` and `engine_grid.py`.
 
+## 1c. Stage 2: the code (Dec 25, Claude, Opus)
+
+Everything is written and tested on a scratch copy of Studio 02faa1d. The Studio itself was not changed. Nine prompts are ready, S-447 to S-455: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **Words batch:** S-447 (prefix tiles, six rule cards, the mic rule), S-448 (World 8, words, locks, 48 battle orders), S-449 (phrase cards), S-450 and S-451 (**171 new clips** and 7 rule lines). The 171: 47 real words, 12 made-up words, 18 word parts, 22 tap choices, 24 card words, 48 phrases.
+- **World batch:** S-452 (Photon Cannon, Rift Wraith, Void Hulk), S-453 (map, waves, health), S-454 (scout reports), S-455 (looks, AI Studio's job).
+- **Changed from the plan:** six rule cards that match the locks, in place of one card for each prefix. The phrase card has its own one-line rule.
+
+### The mic on Latin prefix words (robot voices only)
+
+| Reading | Forges | Sound check | Miss |
+|---|---|---|---|
+| Right, 550 readings | 511 | 32 | 7 |
+| Prefix left off (port for import), 233 | 1 | 194 | 38 |
+| Another wrong reading, 1,475 | 252 | 449 | 774 |
+
+- Most of the 252 wrong readings that forge dropped only a soft last sound. The game forgives that, as it does for World 7 endings.
+- Older words: 12,483 saved readings, three mic settings each, old code against new: 0 different.
+- **Phrases:** 56 of 64 right readings pass, and 56 of 64 wrong ones are caught with the wrong word named. The mic can not split "last" from "lost".
+- **No student or real adult voice has tried either one.** Mr. Scott's mic check matters more than usual on this level.
+- Robot voice cost so far: 2,696 readings, about $1.50.
+
+### The built level
+
+- Built level against the Lab draft: 64 battles, 0 different. The game, the Lab and the map tool allow the same **1,381 tower spots** (stage 1b counted 1,394 before the crystals and crates were checked in the game).
+- Robot on the built level: Easy 86.5% (2 seeds), Normal 65.3% (6 seeds), Hard 45.5% (2 seeds). All in band, so health stays at 0.12 / 0.30 / 0.36 / 0.38.
+- Expert, 40 rolls: A 39, C 36, E 38. Careless plan B wins Normal 1 of 40. The ground-hold check passes.
+- **Test Plans alarms: one,** "required tower: Photon Cannon on Hard". Smart plan C has no Photon Cannon and still wins Hard 4 of 4 and Expert 36 of 40, so no change was made. Intel cards still win Hard only 2 of 8.
+- Headless Chrome at 1366 x 768 and 1093 x 614: words 45 of 45, world 40 of 40. Both map labels are clear at all four window sizes. Saved plans for the two levels before this one: 0 moved.
+- **Not tested:** audio (the clips are not recorded), a real mic, a Chromebook.
+
 ## 2. How the waves come in
 
 Most groups take turns: one creature on the outside road, the next on the inside road. A single big creature takes one road, and the two roads take turns at that too. Both rifts are open from Wave 1.

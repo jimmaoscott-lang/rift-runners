@@ -1,0 +1,4 @@
+smart/A_traced.json expert 0.38 wins of 40: 39 Anchor left 17.1 leaks {'riftwraith': 0.3, 'jettrooper': 0.3, 'vaultdrake': 0.2} dmg {'photon': 29, 'ion': 28, 'arclance': 15, 'phasesniper': 8, 'sonic': 6}
+smart/C_traced.json expert 0.38 wins of 40: 36 Anchor left 11.9 leaks {'glyphwisp': 2.5, 'vaultdrake': 0.5, 'shadowtwin': 0.5} dmg {'arclance': 37, 'ion': 34, 'gammaray': 13, 'phasesniper': 8, 'radar': 5}
+smart/E_traced.json expert 0.38 wins of 40: 38 Anchor left 15.2 leaks {'gildedbeetle': 0.5, 'jettrooper': 0.3, 'voidhulk': 0.3} dmg {'prism': 35, 'photon': 27, 'arclance': 23, 'gammaray': 8, 'radar': 2}
+smart/B_traced.json normal 0.3 wins of 40: 1 Anchor left 0.0 leaks {'shadowtwin': 4.2, 'glyphwisp': 2.2, 'riftwraith': 1.7} dmg {'tesla': 28, 'missile': 28, 'laser': 16, 'ember': 11, 'rail': 8}

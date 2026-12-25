@@ -184,7 +184,7 @@
   "zones": [],
   "polys": [
    {
-    "label": "The rift edge",
+    "label": "No tower can stand on the rift edge",
     "points": [
      [
       0.0,

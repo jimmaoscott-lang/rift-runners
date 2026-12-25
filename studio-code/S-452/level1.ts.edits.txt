@@ -1,0 +1,159 @@
+EDITS FOR src/data/level1.ts  (5 edits)
+Written and tested by Claude on Studio commit 02faa1d. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 151; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'arclance'
+  | 'gammaray'
+  | 'ion'
+  | 'phasesniper';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'arclance'
+  | 'gammaray'
+  | 'ion'
+  | 'phasesniper'
+  | 'photon';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 251; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'sandwraith'
+  | 'shadowtwin'
+  | 'vaultdrake'
+  | 'vaultkeeper';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'sandwraith'
+  | 'shadowtwin'
+  | 'vaultdrake'
+  | 'vaultkeeper'
+  | 'riftwraith'
+  | 'voidhulk';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 2790; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-452: Photon Cannon (World 8 Level 1). A slow, wide blast of light that can reach two roads, ground and air. Its damage is true
+  // damage: no coat, shell or sand takes anything off it. Both specialties open with the tower. The planned numbers (Power Plan,
+  // locked Dec 9). The Balance Lab fights it as behavior 'ember' with true damage. Do not change without Claude.
+  photon: {
+    id: 'photon',
+    name: 'Photon Cannon',
+    shortName: 'Photon',
+    desc: 'It sends out a wide blast of light that can reach two roads. Thick plates do not stop the blast, and it can hurt a wraith or a jet. It takes a long time to load, so set it where a lot of beasts pass.',
+    kind: 'tower',
+    cost: 260,
+    up: [175, 260],
+    behavior: 'ember',
+    damageType: 'true',
+    levels: [
+      { dmg: 47, range: 11, rate: 0.45, splash: 3.0 },
+      { dmg: 67.7, range: 11, rate: 0.45, splash: 3.0 },
+      { dmg: 94, range: 11, rate: 0.45, splash: 3.0 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Photon Burst',
+        desc: 'A much wider blast.',
+        cost: 340,
+        stats: { dmg: 94, range: 11.5, rate: 0.48, splash: 4.0 },
+      },
+      b: {
+        id: 'b',
+        name: 'Photon Lance',
+        desc: 'A tight blast with twice the power.',
+        cost: 340,
+        stats: { dmg: 188.1, range: 12, rate: 0.42, splash: 1.8 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 3015; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'gammaray',
+  'ion',
+  'phasesniper',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'gammaray',
+  'ion',
+  'phasesniper',
+  'photon',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 3877; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    armor: 0.55,
+    shielded: true,
+    noHold: true,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    armor: 0.55,
+    shielded: true,
+    noHold: true,
+  },
+  // S-452: World 8 Level 1 creatures, the planned numbers (Power Plan, locked Dec 9). The Rift Wraith follows the Sand Wraith rule
+  // (phase): only light or true damage hurts it until an Ion Beam makes it solid. The Void Hulk is slow and thickly plated, and a
+  // slow does half as much to it. Do not change without Claude.
+  riftwraith: {
+    id: 'riftwraith',
+    name: 'Rift Wraith',
+    hp: 420,
+    speed: 1.4,
+    anchor: 3,
+    shards: 9,
+    hit: 18,
+    size: 1.2,
+    phase: true,
+  },
+  voidhulk: {
+    id: 'voidhulk',
+    name: 'Void Hulk',
+    hp: 1500,
+    speed: 0.6,
+    anchor: 6,
+    shards: 26,
+    hit: 18,
+    size: 1.2,
+    slowResist: 0.5,
+    armor: 0.55,
+  },
+};
+
+----- END EDIT -----

@@ -15,7 +15,7 @@ south = [(0, 475), (25, 490), (65, 490), (80, 480), (120, 472), (172, 475), (200
          (452, 700), (475, 730), (478, 782), (0, 782)]
 crack = [(330, 229), (792, 229), (792, 431), (1099, 431), (1099, 647), (805, 647), (805, 633), (1085, 633), (1085, 445),
          (778, 445), (778, 243), (330, 243)]
-polys = [{'label': 'The rift edge', 'points': uv(north)},
+polys = [{'label': 'No tower can stand on the rift edge', 'points': uv(north)},
          {'label': 'No tower can stand over the rift', 'points': uv(south)},
          {'label': 'No tower can stand over the rift', 'points': uv(crack)}]
 m = {'name': 'Rift Edge, traced from the painting (Dec 25)', 'backdropImage': '/' + IMG,

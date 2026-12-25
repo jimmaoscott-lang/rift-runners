@@ -4,6 +4,23 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (thirty-fourth part, Opus): Rift Edge stage 2, the code and nine prompts
+
+Studio 02faa1d, read only (the three Rift Edge sprites are in; all three match the art list and have no white gaps).
+
+- **S-447 to S-455 are written** ([docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)); code in `studio-code/S-447` to `S-449` and `S-452` to `S-454`. Results: [brief, section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md).
+- **New in the game:** Latin prefix tiles and mic rule, phrase cards, World 8, the Photon Cannon, the Rift Wraith, the Void Hulk.
+- **Decided (Claude, DESIGN section 38):** six rule cards that match the locks; the base read with no prefix opens the Sound check and a wrong prefix is a miss; little words in a phrase miss only when left out; no phrase with two words left before a wave.
+- **Balance:** health stays 0.12 / 0.30 / 0.36 / 0.38 on the built level. One Test Plans alarm (Photon Cannon on Hard) is answered by smart plan C, which wins without it.
+- **Mic:** robot voices only, 2,696 readings, about $1.50. Older words unchanged on 12,483 saved readings.
+- The saved Gemini key is refused by Google in Claude's sessions, so free computer voices were used in its place.
+- Tools: `tools/studio-tests/w8l1/`, `tools/robot-voice-test/w8l1/`, `tools/studio-tests/w8l1_list.py` (READMEs there).
+- Not tested: audio, a real mic, a Chromebook.
+
+**Start here next (Sonnet):** after Mr. Scott's Words batch, stage 4: check the clips and rebuild the listening, mic test and learning card pages.
+
+---
+
 ## Dec 25, 2026 (thirty-third part, Opus): Rift Edge map traced (stage 1b)
 
 Studio e877b5f, read only (one new picture; lint and build pass).

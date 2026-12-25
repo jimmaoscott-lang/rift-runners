@@ -1,0 +1,528 @@
+diff -ruN -x node_modules -x dist -x .git a/src/components/BattleHUD.tsx b/src/components/BattleHUD.tsx
+--- a/src/components/BattleHUD.tsx	2026-12-25 20:00:54.368657033 +0000
++++ b/src/components/BattleHUD.tsx	2026-12-25 20:26:05.649878939 +0000
+@@ -196,6 +196,10 @@
+   ture: LOCK_STYLE_PALETTE[4], // S-415
+   able: LOCK_STYLE_PALETTE[2], // S-415
+   roots: LOCK_STYLE_PALETTE[0], // S-415
++  con_com: LOCK_STYLE_PALETTE[1], // S-447
++  in_im: LOCK_STYLE_PALETTE[4], // S-447
++  ex_sub: LOCK_STYLE_PALETTE[2], // S-447
++  inter_trans: LOCK_STYLE_PALETTE[0], // S-447
+ };
+ 
+ function getLockStyle(pattern: PatternKey, index: number) {
+diff -ruN -x node_modules -x dist -x .git a/src/components/RuneForgePanel.tsx b/src/components/RuneForgePanel.tsx
+--- a/src/components/RuneForgePanel.tsx	2026-12-25 20:00:54.368657033 +0000
++++ b/src/components/RuneForgePanel.tsx	2026-12-25 20:26:05.651133314 +0000
+@@ -27,6 +27,7 @@
+ import { endingOf, isEndingPattern } from '../data/endingWords'; // S-368
+ import { isPrefixPattern, PREFIX_CARD } from '../data/prefixWords'; // S-395
+ import { isPartPattern, partOf, rootCardOf } from '../data/partWords'; // S-415, S-430
++import { isLatinPattern, latinCardOf } from '../data/latinWords'; // S-447
+ import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+ import { SoundRuleModal } from './SoundRuleModal';
+ import { logForgedWord, logHeardWord, logWrongPick } from '../lib/teacherReport';
+@@ -109,7 +110,7 @@
+ 
+ function hintSoundPhrase(entry: WordEntry, pat: string): string {
+   if (isEndingPattern(pat)) return 'base word and its ending'; // S-368
+-  if (isPrefixPattern(pat)) return 'prefix and its base'; // S-395
++  if (isPrefixPattern(pat) || isLatinPattern(pat)) return 'prefix and its base'; // S-395, S-447
+   if (isPartPattern(pat)) return pat === 'roots' ? 'root of the word' : 'ending of the word'; // S-415
+   if (isSyllablePattern(pat)) return 'split between the parts'; // S-287
+   if (pat === 'soft_c') return 'soft c';
+@@ -644,7 +645,7 @@
+     const lockPat = getWordPattern(cur, level.vowels[0]);
+     // S-368: the ending's own card first. Once that has been seen, a word that doubles a letter or drops an e shows that card.
+     // S-415: a root word shows the card for its own root once the roots card has been seen.
+-    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : lockPat === 'roots' ? rootCardOf(cur.w) : undefined;
++    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : lockPat === 'roots' ? rootCardOf(cur.w) : isLatinPattern(lockPat) ? latinCardOf(cur.w) : undefined; // S-447: im- that means not, n to m
+     // S-395: a prefix word shows the card that says what a prefix is once, before its own card.
+     const firstPrefix = isPrefixPattern(lockPat) && !ruleSeenRef.current[PREFIX_CARD];
+     const p: PatternKey = firstPrefix ? PREFIX_CARD : spelling && ruleSeenRef.current[lockPat] ? spelling : lockPat;
+diff -ruN -x node_modules -x dist -x .git a/src/data/ellSpanish.ts b/src/data/ellSpanish.ts
+--- a/src/data/ellSpanish.ts	2026-12-25 20:00:54.371882539 +0000
++++ b/src/data/ellSpanish.ts	2026-12-25 20:26:05.662742563 +0000
+@@ -430,6 +430,37 @@
+     tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+     bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+   },
++  // S-447 (Claude, Dec 25): Rift Edge. New lines for the Spanish teacher review.
++  con_com: {
++    labelEs: 'Prefijos con- y com-',
++    tipEs: 'Los prefijos con- y com- quieren decir "juntos": "connect" (conectar), "combine" (combinar). La primera vocal suena muy corta en muchas palabras. En algunas palabras el significado no se ve claro.',
++    bridgeEs: 'Son iguales en español: conectar, combinar, completo.',
++  },
++  in_im: {
++    labelEs: 'Prefijos in- e im-',
++    tipEs: 'Los prefijos in- e im- pueden querer decir "adentro": "inhale" (inhalar), "import" (importar).',
++    bridgeEs: 'Son iguales en español: inhalar, importar, incluir.',
++  },
++  im_not: {
++    labelEs: 'in- e im- que quieren decir "no"',
++    tipEs: 'Los prefijos in- e im- también pueden querer decir "no": "inactive" (inactivo), "impossible" (imposible).',
++    bridgeEs: 'Es igual en español: inactivo, imposible, invisible.',
++  },
++  n_to_m: {
++    labelEs: 'La n cambia a m',
++    tipEs: 'Antes de p, b o m, la n del prefijo cambia a m: "import", "combine".',
++    bridgeEs: 'En español pasa lo mismo antes de p y b: importar, combinar.',
++  },
++  ex_sub: {
++    labelEs: 'Prefijos ex- y sub-',
++    tipEs: 'El prefijo ex- quiere decir "afuera": "exhale", "export". El prefijo sub- quiere decir "debajo": "submarine", "subway".',
++    bridgeEs: 'Son iguales en español: exhalar, exportar, submarino.',
++  },
++  inter_trans: {
++    labelEs: 'Prefijos inter- y trans-',
++    tipEs: 'El prefijo inter- quiere decir "entre": "intersect", "interrupt". El prefijo trans- quiere decir "a través" o "al otro lado": "transport", "transfer".',
++    bridgeEs: 'Son iguales en español: interrumpir, transportar, transferir.',
++  },
+   // S-415 (Claude, Dec 24): Shifting Sands. New lines for the Spanish teacher review.
+   tion_sion: {
+     labelEs: 'Terminaciones -tion y -sion',
+diff -ruN -x node_modules -x dist -x .git a/src/data/latinWords.ts b/src/data/latinWords.ts
+--- a/src/data/latinWords.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/src/data/latinWords.ts	2026-12-25 20:26:05.648298286 +0000
+@@ -0,0 +1,138 @@
++// S-447 (Claude, Dec 25): words with a Latin prefix (con-, com-, in-, im-, ex-, sub-, inter-, trans-), from World 8 Level 1. One row
++// per word: its prefix, the word that is left when the prefix comes off (only when that is a word a student may read in its place:
++// port for import), and the sound key of every tile. The prefix is always the first tile; inter- is one tile.
++// Built by Claude (tools/studio-tests/w8l1_list.py in the director's repo). Copy exactly; do not add or change a row.
++
++/** The four locks of Rift Edge, two prefixes each. */
++export const LATIN_PATTERNS = ['con_com', 'in_im', 'ex_sub', 'inter_trans'];
++/** Cards that are never locks: in- and im- that mean not, and the n that turns to m. */
++export const LATIN_CARDS = ['im_not', 'n_to_m'];
++
++export type LatinPrefix = 'con' | 'com' | 'in' | 'im' | 'ex' | 'sub' | 'inter' | 'trans';
++
++export interface LatinWord {
++  prefix: LatinPrefix;
++  base?: string;
++  /** One sound belongs to the prefix and the base (connect, command, commit, transaction, transit). */
++  shared?: boolean;
++  sounds: string[];
++}
++
++export const LATIN_WORDS: Record<string, LatinWord> = {
++  // W8-L1 Rift Edge
++  connect: { prefix: 'con', shared: true, sounds: ['syl:con', 'syl:nect'] },
++  conclude: { prefix: 'con', sounds: ['syl:con', 'syl:clude'] },
++  consult: { prefix: 'con', sounds: ['syl:con', 'syl:sult'] },
++  confuse: { prefix: 'con', base: 'fuse', sounds: ['syl:con', 'base:fuse'] },
++  convince: { prefix: 'con', sounds: ['syl:con', 'syl:vince'] },
++  condense: { prefix: 'con', base: 'dense', sounds: ['syl:con', 'base:dense'] },
++  concrete: { prefix: 'con', sounds: ['syl:con', 'syl:crete'] },
++  contain: { prefix: 'con', sounds: ['syl:con', 'syl:tain'] },
++  combine: { prefix: 'com', sounds: ['syl:com', 'syl:bine'] },
++  compare: { prefix: 'com', sounds: ['syl:com', 'base:pare'] },
++  complete: { prefix: 'com', sounds: ['syl:com', 'syl:plete'] },
++  compete: { prefix: 'com', sounds: ['syl:com', 'syl:pete'] },
++  compute: { prefix: 'com', sounds: ['syl:com', 'syl:pute'] },
++  command: { prefix: 'com', shared: true, sounds: ['syl:com', 'syl:mand'] },
++  commit: { prefix: 'com', shared: true, sounds: ['syl:com', 'syl:mit'] },
++  complain: { prefix: 'com', base: 'plain', sounds: ['syl:com', 'syl:plain'] },
++  include: { prefix: 'in', sounds: ['syl:in', 'syl:clude'] },
++  invent: { prefix: 'in', base: 'vent', sounds: ['syl:in', 'base:vent'] },
++  inflate: { prefix: 'in', sounds: ['syl:in', 'syl:flate'] },
++  inhale: { prefix: 'in', sounds: ['syl:in', 'syl:hale'] },
++  inspect: { prefix: 'in', sounds: ['syl:in', 'syl:spect'] },
++  inactive: { prefix: 'in', base: 'active', sounds: ['syl:in', 'syl:ac', 'syl:tive'] },
++  indirect: { prefix: 'in', base: 'direct', sounds: ['syl:in', 'syl:di', 'base:wreck'] },
++  invisible: { prefix: 'in', base: 'visible', sounds: ['syl:in', 'syl:vis', 'syl:able'] },
++  import: { prefix: 'im', base: 'port', sounds: ['syl:im', 'base:port'] },
++  impress: { prefix: 'im', base: 'press', sounds: ['syl:im', 'base:press'] },
++  impossible: { prefix: 'im', base: 'possible', sounds: ['syl:im', 'syl:poss', 'syl:able'] },
++  imperfect: { prefix: 'im', base: 'perfect', sounds: ['syl:im', 'syl:per', 'syl:fect'] },
++  impolite: { prefix: 'im', base: 'polite', sounds: ['syl:im', 'syl:po', 'syl:lite'] },
++  impact: { prefix: 'im', base: 'pact', sounds: ['syl:im', 'syl:pact'] },
++  impose: { prefix: 'im', sounds: ['syl:im', 'syl:pose'] },
++  impulse: { prefix: 'im', base: 'pulse', sounds: ['syl:im', 'base:pulse'] },
++  exhale: { prefix: 'ex', sounds: ['syl:ex', 'syl:hale'] },
++  expand: { prefix: 'ex', sounds: ['syl:ex', 'syl:pand'] },
++  extend: { prefix: 'ex', sounds: ['syl:ex', 'syl:tend'] },
++  explode: { prefix: 'ex', sounds: ['syl:ex', 'syl:plode'] },
++  exclude: { prefix: 'ex', sounds: ['syl:ex', 'syl:clude'] },
++  exclaim: { prefix: 'ex', base: 'claim', sounds: ['syl:ex', 'base:claim'] },
++  export: { prefix: 'ex', base: 'port', sounds: ['syl:ex', 'base:port'] },
++  expel: { prefix: 'ex', sounds: ['syl:ex', 'syl:pel'] },
++  submarine: { prefix: 'sub', base: 'marine', sounds: ['base:sub', 'syl:ma', 'syl:rine'] },
++  submerge: { prefix: 'sub', base: 'merge', sounds: ['base:sub', 'base:merge'] },
++  subtract: { prefix: 'sub', sounds: ['base:sub', 'syl:tract'] },
++  subway: { prefix: 'sub', base: 'way', sounds: ['base:sub', 'base:way'] },
++  submit: { prefix: 'sub', sounds: ['base:sub', 'syl:mit'] },
++  subzero: { prefix: 'sub', base: 'zero', sounds: ['base:sub', 'syl:ze', 'syl:ro'] },
++  subset: { prefix: 'sub', base: 'set', sounds: ['base:sub', 'base:set'] },
++  subtitle: { prefix: 'sub', base: 'title', sounds: ['base:sub', 'syl:ti', 'syl:tle'] },
++  interact: { prefix: 'inter', base: 'act', sounds: ['syl:inter', 'base:act'] },
++  intersect: { prefix: 'inter', sounds: ['syl:inter', 'syl:sect'] },
++  interlock: { prefix: 'inter', base: 'lock', sounds: ['syl:inter', 'base:lock'] },
++  internet: { prefix: 'inter', base: 'net', sounds: ['syl:inter', 'base:net'] },
++  intercept: { prefix: 'inter', sounds: ['syl:inter', 'syl:cept'] },
++  interstate: { prefix: 'inter', base: 'state', sounds: ['syl:inter', 'base:state'] },
++  interrupt: { prefix: 'inter', sounds: ['syl:inter', 'syl:rupt'] },
++  interject: { prefix: 'inter', sounds: ['syl:inter', 'syl:ject'] },
++  transport: { prefix: 'trans', base: 'port', sounds: ['syl:trans', 'base:port'] },
++  transform: { prefix: 'trans', base: 'form', sounds: ['syl:trans', 'base:form'] },
++  transmit: { prefix: 'trans', sounds: ['syl:trans', 'syl:mit'] },
++  translate: { prefix: 'trans', base: 'late', sounds: ['syl:trans', 'base:late'] },
++  transfer: { prefix: 'trans', sounds: ['syl:trans', 'syl:fer'] },
++  transplant: { prefix: 'trans', base: 'plant', sounds: ['syl:trans', 'base:plant'] },
++  transaction: { prefix: 'trans', base: 'action', shared: true, sounds: ['syl:trans', 'syl:ac', 'syl:tion'] },
++  transit: { prefix: 'trans', shared: true, sounds: ['syl:trans', 'syl:it'] },
++  conflimp: { prefix: 'con', sounds: ['syl:con', 'base:flimp'] },
++  comblap: { prefix: 'com', sounds: ['syl:com', 'base:blap'] },
++  convump: { prefix: 'con', sounds: ['syl:con', 'base:vump'] },
++  inshog: { prefix: 'in', sounds: ['syl:in', 'base:shog'] },
++  implish: { prefix: 'im', sounds: ['syl:im', 'base:plish'] },
++  inchib: { prefix: 'in', sounds: ['syl:in', 'base:chib'] },
++  exclug: { prefix: 'ex', sounds: ['syl:ex', 'base:clug'] },
++  subflotch: { prefix: 'sub', sounds: ['base:sub', 'base:flotch'] },
++  exvump: { prefix: 'ex', sounds: ['syl:ex', 'base:vump'] },
++  interzump: { prefix: 'inter', sounds: ['syl:inter', 'base:zump'] },
++  transblap: { prefix: 'trans', sounds: ['syl:trans', 'base:blap'] },
++  interflimp: { prefix: 'inter', sounds: ['syl:inter', 'base:flimp'] },
++};
++
++/** in- and im- mean not in these words. */
++export const LATIN_NOT_WORDS = ['inactive', 'indirect', 'invisible', 'impossible', 'imperfect', 'impolite'];
++
++// The loud vowel of the base, as [its place among the checker's sounds, how many sounds the word has]. The mic uses it the way
++// Shifting Sands does (S-425, S-431): a clear other vowel there is a miss or a Sound check.
++export const LATIN_LOUD_VOWEL: Record<string, [number, number]> = {
++  connect: [3, 6], conclude: [5, 7], consult: [4, 7], confuse: [4, 6], convince: [4, 7], condense: [4, 7],
++  concrete: [5, 7], contain: [4, 6], combine: [4, 6], complete: [5, 7], compete: [4, 6], compute: [4, 6],
++  command: [3, 6], commit: [3, 5], complain: [5, 7], include: [4, 6], invent: [3, 6], inflate: [4, 6],
++  inhale: [3, 5], inspect: [4, 7], inactive: [2, 7], indirect: [5, 8], invisible: [3, 9], impress: [4, 6],
++  impossible: [3, 9], impolite: [5, 7], impact: [3, 6], impose: [3, 5], impulse: [3, 6], exhale: [4, 6],
++  expand: [4, 7], extend: [4, 7], explode: [5, 7], exclude: [5, 7], exclaim: [5, 7], expel: [4, 6],
++  submarine: [6, 8], subtract: [5, 8], subway: [4, 5], submit: [4, 6], subzero: [5, 6], subset: [4, 6],
++  subtitle: [4, 8], interact: [5, 8], intersect: [5, 8], interlock: [5, 7], internet: [5, 7], intercept: [5, 8],
++  interstate: [6, 8], interrupt: [5, 8], interject: [5, 8], transmit: [6, 8], translate: [6, 8], transplant: [7, 10],
++  transaction: [5, 10], transit: [5, 7],
++};
++export const LATIN_R_VOWEL: Record<string, [number, number][]> = {
++  import: [[3, 5]], imperfect: [[3, 8]], export: [[4, 6]], submerge: [[4, 6]], transport: [[6, 8]], transform: [[6, 8]],
++  transfer: [[6, 7]],
++};
++
++export function latinOf(word?: string): LatinWord | null {
++  return LATIN_WORDS[String(word || '').toLowerCase()] || null;
++}
++
++export function isLatinPattern(pattern?: string): boolean {
++  const p = String(pattern || '');
++  return LATIN_PATTERNS.includes(p) || LATIN_CARDS.includes(p);
++}
++
++/** The second card of a word: im- that means not (impossible), or the n that turned to m (import, combine). */
++export function latinCardOf(word?: string): string | undefined {
++  const w = String(word || '').toLowerCase();
++  if (LATIN_NOT_WORDS.includes(w)) return 'im_not';
++  const p = latinOf(w)?.prefix;
++  return p === 'com' || p === 'im' ? 'n_to_m' : undefined;
++}
+diff -ruN -x node_modules -x dist -x .git a/src/data/level1.ts b/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-25 20:00:54.372305035 +0000
++++ b/src/data/level1.ts	2026-12-25 20:26:05.661877832 +0000
+@@ -1219,6 +1219,55 @@
+     ruleAudioId: 'rule.drop_e.v1',
+     ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+   },
++  // S-447 (Claude, Dec 25): Rift Edge. Latin prefixes. im_not and n_to_m are cards only, no lock.
++  con_com: {
++    label: 'con- and com-',
++    shortLabel: 'con-, com-',
++    show: 'con | nect',
++    word: 'connect',
++    ruleAudioId: 'rule.con_com.v1',
++    ruleLine: 'con- and com- mean together: connect, combine. In some words the meaning is hard to see.',
++  },
++  in_im: {
++    label: 'in- and im-',
++    shortLabel: 'in-, im-',
++    show: 'in | hale',
++    word: 'inhale',
++    ruleAudioId: 'rule.in_im.v1',
++    ruleLine: 'in- and im- can mean in: inhale, import.',
++  },
++  im_not: {
++    label: 'in- and im- for not',
++    shortLabel: 'in-, im- not',
++    show: 'in | ac | tive',
++    word: 'inactive',
++    ruleAudioId: 'rule.im_not.v1',
++    ruleLine: 'in- and im- can mean not: inactive, impossible.',
++  },
++  n_to_m: {
++    label: 'n turns to m',
++    shortLabel: 'n to m',
++    show: 'com | bine',
++    word: 'combine',
++    ruleAudioId: 'rule.n_to_m.v1',
++    ruleLine: 'Before p, b or m, the n turns to m: import, combine.',
++  },
++  ex_sub: {
++    label: 'ex- and sub-',
++    shortLabel: 'ex-, sub-',
++    show: 'ex | port',
++    word: 'export',
++    ruleAudioId: 'rule.ex_sub.v1',
++    ruleLine: 'ex- means out: exhale, export. sub- means under: submarine, subway.',
++  },
++  inter_trans: {
++    label: 'inter- and trans-',
++    shortLabel: 'inter-, trans-',
++    show: 'trans | port',
++    word: 'transport',
++    ruleAudioId: 'rule.inter_trans.v1',
++    ruleLine: 'inter- means between: intersect, interrupt. trans- means across: transport, transfer.',
++  },
+   // S-415 (Claude, Dec 24): Shifting Sands. Longer endings and roots. The four root pairs are cards only, no lock.
+   tion_sion: {
+     label: '-tion and -sion',
+diff -ruN -x node_modules -x dist -x .git a/src/lib/audio.ts b/src/lib/audio.ts
+--- a/src/lib/audio.ts	2026-12-25 20:00:54.380077100 +0000
++++ b/src/lib/audio.ts	2026-12-25 20:26:05.649689326 +0000
+@@ -2,6 +2,7 @@
+ import { endingOf, endingSoundKey, isEndingPattern } from '../data/endingWords';
+ import { isPrefixPattern, prefixOf, prefixTileKey } from '../data/prefixWords'; // S-395
+ import { isPartPattern, partOf, PART_PATTERNS, ROOT_CARDS } from '../data/partWords'; // S-415
++import { isLatinPattern, latinOf, LATIN_PATTERNS, LATIN_CARDS } from '../data/latinWords'; // S-447
+ 
+ // S-337: a clip from a later words pack carries its own sound file as a third item.
+ type ManifestEntry = string | [number, number] | [number, number, string];
+@@ -155,7 +156,7 @@
+ // and i before a vowel says ee (the di in radio).
+ // S-368 (Claude, Dec 22): Vault Gate adds endings. The tiles are the base and the ending (jump | s, stopp | ed, hop | ing).
+ // The base tile plays the base word (base:hope for hoping, the word's own clip); the ending tile plays its sound in that word.
+-export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e', 'er_est', 'ly', 'ful_less', 'ness_ment', 'dbl_er', 'drop_e_er', 'y_to_i', 'un', 're', 'pre', 'dis_mis', 'prefix', ...PART_PATTERNS, ...ROOT_CARDS]; // S-381: Rune Hall (dark | ness). S-395: Gilded Crypt (un | lock)
++export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e', 'er_est', 'ly', 'ful_less', 'ness_ment', 'dbl_er', 'drop_e_er', 'y_to_i', 'un', 're', 'pre', 'dis_mis', 'prefix', ...PART_PATTERNS, ...ROOT_CARDS, ...LATIN_PATTERNS, ...LATIN_CARDS]; // S-381: Rune Hall (dark | ness). S-395: Gilded Crypt (un | lock)
+ /** S-326: patterns with a split mark before every part after the first. */
+ export const MULTI_PART_PATTERNS = ['multi3', 'v_v'];
+ export function isMultiPartPattern(pattern?: string): boolean {
+@@ -212,6 +213,9 @@
+     // S-415: a longer ending or a root (in | spec | tion, re | port): every tile has its own sound key.
+     const part = isPartPattern(pat) ? partOf(tiles.join('')) : null;
+     if (part && part.sounds.length === tiles.length) return part.sounds[idx];
++    // S-447: a Latin prefix and its base (trans | port, sub | ma | rine): every tile has its own sound key.
++    const latin = isLatinPattern(pat) ? latinOf(tiles.join('')) : null;
++    if (latin && latin.sounds.length === tiles.length) return latin.sounds[idx];
+     // S-326: a part said the way it sounds in the word (an | i | mal plays syl:i_soft).
+     const said = isMultiPartPattern(pat) ? PART_SOUNDS[tiles.join('').toLowerCase()]?.[idx] : undefined;
+     if (said) return `syl:${said}`;
+diff -ruN -x node_modules -x dist -x .git a/src/lib/speech.ts b/src/lib/speech.ts
+--- a/src/lib/speech.ts	2026-12-25 20:00:54.380077100 +0000
++++ b/src/lib/speech.ts	2026-12-25 20:26:05.658599967 +0000
+@@ -1,5 +1,6 @@
+ import { isPartPattern, partOf, PART_LOUD_VOWEL, PART_R_VOWEL, PART_TILE_SOUNDS, type PartEnd, type PartWord } from '../data/partWords'; // S-415, S-430, S-425
+-import { decidePartCheck } from './tapCheck'; // S-415
++import { decidePartCheck, decideLatinCheck } from './tapCheck'; // S-415, S-447
++import { isLatinPattern, latinOf, LATIN_LOUD_VOWEL, LATIN_R_VOWEL, type LatinPrefix, type LatinWord } from '../data/latinWords'; // S-447
+ import { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';
+ import { isStaticHosting } from './assetUrl';
+ import { decideTapCheck, decideEndingCheck, decidePrefixCheck, TapCheck, AIR_EAR_PARTNERS } from './tapCheck';
+@@ -652,7 +653,7 @@
+   const explicit = normalizePatternKey(explicitPattern);
+   if (explicit) keys.add(explicit);
+   // S-287: a two-syllable word (compound, VC/CV) is checked as a whole word; no single-sound key applies.
+-  if (TWO_SYLLABLE_KEYS.includes(explicit) || MULTI_PART_KEYS.includes(explicit) || isEndingPattern(explicit) || isPrefixPattern(explicit) || isPartPattern(explicit)) return Array.from(keys); // S-368, S-395, S-415
++  if (TWO_SYLLABLE_KEYS.includes(explicit) || MULTI_PART_KEYS.includes(explicit) || isEndingPattern(explicit) || isPrefixPattern(explicit) || isPartPattern(explicit) || isLatinPattern(explicit)) return Array.from(keys); // S-368, S-395, S-415, S-447
+   const t = String(target || '').toLowerCase();
+   if (t.includes('sh')) keys.add('sh');
+   if (t.includes('ch')) keys.add('ch');
+@@ -1389,7 +1390,8 @@
+ const LOUD_VOWEL_DOUBT = 85;
+ const LOUD_VOWEL_MISS = 50;
+ export function loudVowelSlip(word: string, ph: HeardSound[], spanishL1: boolean): { want: string; heard: string; lost: boolean; at: number } | null {
+-  const spot = PART_LOUD_VOWEL[String(word || '').toLowerCase()];
++  const key = String(word || '').toLowerCase();
++  const spot = PART_LOUD_VOWEL[key] || LATIN_LOUD_VOWEL[key]; // S-447
+   if (!spot || ph.length !== spot[1]) return null; // not listed, or the checker split the word another way
+   const q = ph[spot[0]];
+   const top = topSound(q);
+@@ -1412,7 +1414,7 @@
+ const R_VOWEL_MISS = 30;
+ export function rVowelSlip(word: string, ph: HeardSound[]): { want: string; heard: string; lost: boolean; at: number } | null {
+   let found: { want: string; heard: string; lost: boolean; at: number } | null = null;
+-  for (const [at, len] of PART_R_VOWEL[String(word || '').toLowerCase()] || []) {
++  for (const [at, len] of PART_R_VOWEL[String(word || '').toLowerCase()] || LATIN_R_VOWEL[String(word || '').toLowerCase()] || []) {
+     const q = ph[at];
+     if (ph.length !== len || !q || !R_VOWEL_FAMILY[q.p]) continue; // the checker split the word another way
+     const top = topSound(q);
+@@ -1477,6 +1479,104 @@
+   };
+ }
+ 
++// S-447 (Claude, Dec 25): Rift Edge. A word with a Latin prefix (connect, import, submarine, interrupt, transport) is scored in two
++// pieces: the prefix's own sounds, and the base beat by beat. The weak first vowel (kun-NECT, sub-MIT) and the full one (CON-crete)
++// are both right in every word. inter- may lose its t ("innerstate"). ex- is "eks" or "iks". trans- may end in s or z. A clear base
++// with no prefix heard (port for import) is a miss of the kind 'ending', which the Forge turns into a Sound check, never a miss by
++// itself. A clearly different prefix (export for import) is a plain miss.
++const LATIN_WEAK_O = ['ə', 'ɑ', 'ɔ', 'ʌ', 'ʊ', 'ɪ', 'ɨ', 'ɛ', 'a'];
++const LATIN_WEAK_I = ['ɪ', 'i', 'ə', 'ɨ', 'ɛ', 'e'];
++const LATIN_NASAL = ['n', 'm', 'ŋ'];
++const LATIN_SHAPES: Record<LatinPrefix, string[][]> = {
++  con: [['k', 'g'], LATIN_WEAK_O, LATIN_NASAL],
++  com: [['k', 'g'], LATIN_WEAK_O, LATIN_NASAL],
++  in: [LATIN_WEAK_I, LATIN_NASAL],
++  im: [LATIN_WEAK_I, LATIN_NASAL],
++  ex: [[...LATIN_WEAK_I, 'æ', 'eɪ'], ['k', 'g'], ['s', 'z', 'ʃ']],
++  sub: [['s', 'z'], [...LATIN_WEAK_O, 'u'], ['b', 'p', 'm']],
++  inter: [LATIN_WEAK_I, LATIN_NASAL, ['t', 'd', 'n', 'ɾ', 'θ'], ['ɚ', 'ɝ', 'ə', 'ɹ', 'ɛ', 'ɪ']],
++  trans: [['t', 'tʃ', 'd'], ['ɹ', 'w'], ['æ', 'ɛ', 'ə', 'ɑ', 'a', 'eɪ', 'ʌ'], LATIN_NASAL, ['s', 'z', 'ʃ', 't']],
++};
++/** The sounds that tell a prefix from the others. The t of inter- and the vowels are never asked for alone. */
++const LATIN_KEYS: Record<LatinPrefix, number[]> = { con: [0, 2], com: [0, 2], in: [1], im: [1], ex: [1, 2], sub: [0, 2], inter: [1, 3], trans: [0, 1, 3] };
++
++/** S-447: how many sounds the prefix takes, whether it was heard, and a clearly different sound in its place. Null: another shape. */
++export function readLatinPrefix(
++  raw: HeardSound[],
++  prefix: LatinPrefix,
++  endMin: number
++): { len: number; heard: boolean; wrong: { want: string; heard: string; vowel: boolean } | null; doubt: { want: string; heard: string } | null } | null {
++  const shape = LATIN_SHAPES[prefix];
++  if (raw.length < shape.length + 1 || !shape.every((oks, i) => oks.includes(raw[i].p))) return null;
++  const own = raw.slice(0, shape.length);
++  const ok = own.map((q, i) => shape[i].includes(topSound(q)) || (q.score || 0) >= Math.max(endMin, topSound(q) ? 50 : 0));
++  const clear = (q: HeardSound, i: number) => !ok[i] && Boolean(topSound(q)) && topScore(q) >= 90 && (q.score || 0) < 20;
++  const keys = LATIN_KEYS[prefix];
++  const missing = keys.filter((i) => !ok[i]);
++  // Another prefix in its place (export for import): two different clear strange sounds, one of them where the telling sound sits.
++  // The base starting early (port for import: the p of port sits where the m should be) and a buzz are not another prefix.
++  const early = raw.slice(shape.length, shape.length + 4).map((q) => q.p);
++  const strange = own.map((q, i) => (clear(q, i) && !early.includes(topSound(q)) ? i : -1)).filter((i) => i >= 0);
++  const at = strange.find((i) => keys.includes(i));
++  const wrong = at !== undefined && new Set(strange.map((i) => topSound(own[i]))).size > 1 ? { want: own[at].p, heard: topSound(own[at]), vowel: false } : null;
++  // One strange sound can be a cough or a clipped start: the word may pass, and the Forge asks a Sound check.
++  const odd = own.findIndex((q, i) => !ok[i] && Boolean(topSound(q)) && topScore(q) >= 90 && (q.score || 0) < 40 && !(keys.length > 2 && !keys.includes(i)));
++  const doubt = odd >= 0 ? { want: own[odd].p, heard: topSound(own[odd]) } : null;
++  const n = ok.filter(Boolean).length;
++  const heard = !wrong && missing.length <= (keys.length > 2 ? 1 : 0) && n >= Math.ceil(own.length / 2);
++  return { len: own.length, heard, wrong, doubt };
++}
++
++function scoreLatinWord(
++  target: string,
++  w: { accuracy?: number },
++  ph: HeardSound[],
++  info: LatinWord,
++  endMin: number,
++  wordMin: number,
++  graceActive: boolean,
++  usedProfile: boolean,
++  spanishL1: boolean
++): ReturnType<typeof scoreMultiPartWord> | null {
++  const pre = readLatinPrefix(ph, info.prefix, endMin);
++  if (!pre) return null; // the checker split the word another way
++  const acc = Math.round(w.accuracy || 0);
++  const t = String(target || '').toLowerCase();
++  // connect, command and commit say one n or m for two letters: that sound belongs to the base too. transaction and transit: the s.
++  // Fair to every voice: an a before n or m ("plant", "mand") leans toward e, an h inside a word is only a breath,
++  // a soft d ("indirect") is close to the th of this, and a last l ("exhale") is dark and blurs into m.
++  const itself = (q: HeardSound): HeardSound => ({ ...q, best: [{ p: q.p, score: 100 }] });
++  const from = info.shared ? pre.len - 1 : pre.len;
++  const sounds = ph.slice(from).map((q, i, all) =>
++    (q.p === 'æ' && LATIN_NASAL.includes(all[i + 1]?.p) && ['ɛ', 'eɪ'].includes(topSound(q))) || (q.p === 'h' && !VOWELS.includes(topSound(q))) ||
++    (q.p === 'd' && topSound(q) === 'ð') || (q.p === 'l' && i === all.length - 1 && topSound(q) === 'm') ? { ...itself(q), score: Math.max(q.score || 0, 60) } : q
++  );
++  // The base with the prefix's last sound in front of it, so the first sound of the base is checked as strictly as a middle sound.
++  const joined = [itself(ph[from - 1]), ...sounds];
++  const own = Math.round(sounds.reduce((a, q) => a + (q.score || 0), 0) / Math.max(1, sounds.length));
++  const base = scoreMultiPartWord({ accuracy: pre.heard ? Math.min(own, acc + 15) : own }, sounds, wordMin, endMin, graceActive, usedProfile, false, spanishL1, true);
++  const head = ph.slice(0, pre.len).map((q) => Math.round(q.score || 0)).join('/');
++  const note = `prefix ${info.prefix} ${head}${pre.wrong ? ` (sounded like ${pre.wrong.heard})` : pre.heard ? '' : ' (prefix not heard)'}, base [${base.note}], word ${acc}`;
++  const miss = (kind: SpeechDiagnostic['kind'], more: Partial<SpeechDiagnostic> = {}, tag = '') => ({ outcome: 'miss' as const, note: note + tag, diagnostic: { ...base.diagnostic, kind, score: acc, ...more } });
++  if (base.outcome !== 'match') return { ...base, note };
++  const lost = lostPartSound(sounds);
++  if (lost?.lost) return miss('consonant', { expected: plainSwapSound(lost.want), heard: plainSwapSound(lost.heard) }, `, lost ${lost.want}`);
++  const loud = loudVowelSlip(t, ph, spanishL1) || rVowelSlip(t, ph);
++  if (loud?.lost) return miss('vowel_swap', { expected: plainSwapSound(loud.want), heard: plainSwapSound(loud.heard) }, `, loud vowel ${loud.want} heard as ${loud.heard}`);
++  const swap = clearSoundSwap(joined, graceActive || usedProfile, spanishL1);
++  if (swap) return miss(swap.vowel ? 'vowel_swap' : 'consonant', { expected: plainSwapSound(swap.want), heard: plainSwapSound(swap.heard) }, swapNote(swap));
++  if (pre.wrong) return miss('consonant', { expected: plainSwapSound(pre.wrong.want), heard: plainSwapSound(pre.wrong.heard) });
++  if (!pre.heard) return miss('ending', { expected: target, heard: info.base || '' });
++  if (acc < wordMin) return miss('unclear');
++  const unsure = clearSoundDoubt(joined, spanishL1);
++  const doubt = lost || loud || (unsure && !(unsure.vowel && unsure.score >= 95) ? unsure : null) || pre.doubt; // S-406's doubt: the word passes, and the Forge asks one Sound check
++  return {
++    ...base,
++    note: note + doubtNote(doubt ? { ...doubt, score: acc } : null),
++    diagnostic: { ...base.diagnostic, score: acc, ...(doubt ? { doubt: { expected: plainSwapSound(doubt.want), heard: plainSwapSound(doubt.heard) } } : {}) },
++  };
++}
++
+ function scoreEndingWord(
+   res: any,
+   target: string,
+@@ -1734,6 +1834,13 @@
+     const scored = info ? scorePartWord(target, w, ph, info, consAvgMin, wordMin, graceActive, Boolean(activeProfile), spanish) : null; // S-430: target
+     return scored || scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), false, spanish, true);
+   }
++  // S-447: a word with a Latin prefix (import, submarine, interrupt).
++  if (isLatinPattern(explicitKey)) {
++    const info = latinOf(target);
++    const spanish = opts?.spanishL1 ?? getSpanishL1Mode();
++    const scored = info ? scoreLatinWord(target, w, ph, info, consAvgMin, wordMin, graceActive, Boolean(activeProfile), spanish) : null;
++    return scored || scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), false, spanish, true);
++  }
+   // S-368: a word with an ending: its base by the base's own rule, then the ending.
+   if (isEndingPattern(explicitKey)) {
+     const info = endingOf(target);
+@@ -3554,6 +3661,11 @@
+           const part = isPartPattern(word.pattern) ? partOf(word.w) : null;
+           const partMissed = Boolean(part) && scored.outcome === 'miss' && scored.diagnostic.kind === 'ending';
+           const partConfirmed = partMissed && chromeMatched && word.kind !== 'rune';
++          // S-447: import read as "port": the base was clear and the prefix was not heard, so it is a Sound check.
++          const latin = isLatinPattern(word.pattern) ? latinOf(word.w) : null;
++          const latinMissed = Boolean(latin) && scored.outcome === 'miss' && scored.diagnostic.kind === 'ending';
++          const latinConfirmed = latinMissed && chromeMatched && word.kind !== 'rune';
++          const latinCheck = latin && latinMissed && !latinConfirmed && Array.isArray(options?.taughtPatterns) ? decideLatinCheck(word.w, latin, chromeHeard) : null;
+           const partCheck = part && partMissed && !partConfirmed && Array.isArray(options?.taughtPatterns) ? decidePartCheck(word.w, part, chromeHeard) : null;
+           // S-368: a clear base with no ending heard is a Sound check for everyone, not only with the Spanish voice fit.
+           const ending = isEndingPattern(word.pattern) ? endingOf(word.w) : null;
+@@ -3593,7 +3705,8 @@
+                 })
+               : null) ||
+             doubtCheck || // S-406
+-            partCheck; // S-415
++            partCheck || // S-415
++            latinCheck; // S-447
+           if (scored.outcome === 'match' && tapCheck) {
+             this.azureFailures = 0;
+             finish({
+@@ -3655,7 +3768,7 @@
+           } else if (
+             chromeMatched &&
+             word.kind !== 'rune' &&
+-            (scored.alignmentDrop || scored.nasalSchwa || endingConfirmed || partConfirmed)
++            (scored.alignmentDrop || scored.nasalSchwa || endingConfirmed || partConfirmed || latinConfirmed)
+           ) {
+             this.azureFailures = 0;
+             finish({
+diff -ruN -x node_modules -x dist -x .git a/src/lib/tapCheck.ts b/src/lib/tapCheck.ts
+--- a/src/lib/tapCheck.ts	2026-12-25 20:00:54.380077100 +0000
++++ b/src/lib/tapCheck.ts	2026-12-25 20:26:05.658825761 +0000
+@@ -201,6 +201,20 @@
+   return { target, partner: info.base || '', reason: 'ending', expected: t, heard: info.base || '' };
+ }
+ 
++// S-447 (Claude, Dec 25): Rift Edge. The base was heard and the prefix was not (port for import). When the browser clearly wrote the
++// same base with another prefix (export), that is a reading miss, so there is no Sound check. The partner is the base when it is a
++// word (port). Otherwise it is empty, and the word's own three choices show.
++const LATIN_LIST = ['con', 'com', 'in', 'im', 'ex', 'sub', 'inter', 'trans', 'un', 're', 'pre', 'dis', 'mis', 'de', 'e', 'pro', 'per'];
++export function decideLatinCheck(target: string, info: { prefix: string; base?: string }, heard: string[]): TapCheck | null {
++  const t = String(target || '').toLowerCase();
++  if (!t) return null;
++  const rest = t.slice(info.prefix.length);
++  const others = LATIN_LIST.map((p) => p + rest).filter((x) => x !== t && x !== info.base);
++  const words = heard.join(' ').toLowerCase().split(/[^a-z]+/).filter(Boolean);
++  if (words.some((x) => others.includes(x))) return null;
++  return { target, partner: info.base || '', reason: 'ending', expected: t, heard: info.base || '' };
++}
++
+ // S-381: from Rune Hall a word can also be read with one of these endings (darker for darkness).
+ const MORE_ENDINGS = ['er', 'est', 'ly', 'ful', 'less', 'ness', 'ment'];
+ 

@@ -1,0 +1,733 @@
+diff -ruN -x node_modules -x dist -x .git a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx	2026-12-25 20:00:54.000000000 +0000
++++ b/src/App.tsx	2026-12-25 20:26:06.354242250 +0000
+@@ -2054,6 +2054,7 @@
+                   onMegaForge={handleMegaForge}
+                   onRuleHold={handleRuleHold}
+                   onWordBusy={setForgeWordBusy}
++                  wordsLeft={() => engineRef.current?.wordsLeft() ?? 0}
+                   onOpenEll={openEllModal}
+                 />
+               </div>
+diff -ruN -x node_modules -x dist -x .git a/src/components/PhraseCard.tsx b/src/components/PhraseCard.tsx
+--- a/src/components/PhraseCard.tsx	1970-01-01 00:00:00.000000000 +0000
++++ b/src/components/PhraseCard.tsx	2026-12-25 20:26:06.341318704 +0000
+@@ -0,0 +1,360 @@
++import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
++import { Mic, Sparkles, Volume2 } from 'lucide-react';
++import type { PhraseEntry } from '../data/phrases';
++import { PHRASE_LINE, PHRASE_LINE_ES } from '../data/phrases';
++import { sound } from '../lib/audio';
++import { phraseMisses, PhraseQuiet, phraseWords } from '../lib/phraseCard';
++import { canReadSealAloud, startSealRead, type SealReader } from '../lib/sealReading';
++
++// S-449 (Claude, Dec 25): the phrase card in the Rune Forge. The student reads a phrase of 3 to 5 words. With the mic: read it aloud,
++// and a missed word turns amber. By tap: read it, hear three phrases, pick the match. No timer and no speed number, ever.
++// AI Studio may change how it looks. The rules, the words and the order of the steps are Claude's.
++
++export interface PhraseResult {
++  mode: 'speak' | 'tap';
++  tries: number;
++  usedHelp: boolean;
++  revealed: boolean;
++}
++
++interface PhraseCardProps {
++  phrase: PhraseEntry;
++  lockLabel: string;
++  disabled: boolean;
++  heat: boolean;
++  /** The Forge may use the mic right now (speaking is on and the checker is up). */
++  micAllowed: boolean;
++  /** Spoken tries before the sound choices show (the Forge's own setting). */
++  speakFirst: number;
++  textSize: string;
++  spanishRules: boolean;
++  payFor: (r: PhraseResult) => number;
++  onBusy: (busy: boolean) => void;
++  onFeedback: (line: string) => void;
++  onDetail: (line: string) => void;
++  onHelp: () => void;
++  onWrong: () => void;
++  onDone: (r: PhraseResult) => void;
++}
++
++function mix<T>(arr: T[]): T[] {
++  const a = [...arr];
++  for (let i = a.length - 1; i > 0; i--) {
++    const j = Math.floor(Math.random() * (i + 1));
++    [a[i], a[j]] = [a[j], a[i]];
++  }
++  return a;
++}
++
++export const PhraseCard: React.FC<PhraseCardProps> = ({
++  phrase,
++  lockLabel,
++  disabled,
++  heat,
++  micAllowed,
++  speakFirst,
++  textSize,
++  spanishRules,
++  payFor,
++  onBusy,
++  onFeedback,
++  onDetail,
++  onHelp,
++  onWrong,
++  onDone,
++}) => {
++  const words = useMemo(() => phraseWords(phrase.text), [phrase.text]);
++  const choices = useMemo(() => mix([phrase.text, ...phrase.others]), [phrase]);
++  const [tries, setTries] = useState(0);
++  const [speakTries, setSpeakTries] = useState(0);
++  const [noScore, setNoScore] = useState(0);
++  const [usedHelp, setUsedHelp] = useState(false);
++  const [revealed, setRevealed] = useState(false);
++  const [missed, setMissed] = useState<number[]>([]);
++  const [selected, setSelected] = useState<number | null>(null);
++  const [out, setOut] = useState<number[]>([]);
++  const [phase, setPhase] = useState<'idle' | 'opening' | 'reading' | 'checking'>('idle');
++  const [level, setLevel] = useState(0);
++  const readerRef = useRef<SealReader | null>(null);
++  const doneRef = useRef(false);
++
++  const canMic = micAllowed && canReadSealAloud();
++  const listening = phase !== 'idle';
++  const hideChoices = canMic && !revealed && speakTries < speakFirst;
++
++  useEffect(() => {
++    onFeedback(canMic ? 'Read the whole phrase aloud.' : 'Read the phrase. Tap each number to hear a phrase, and pick the match.');
++    onDetail('');
++    // eslint-disable-next-line react-hooks/exhaustive-deps
++  }, [phrase.id]);
++
++  useEffect(() => {
++    onBusy(listening || tries > 0);
++  }, [listening, tries, onBusy]);
++
++  // Leaving the card (or the battle) lets go of the mic and gives the game its sound back.
++  useEffect(
++    () => () => {
++      doneRef.current = true;
++      if (readerRef.current) {
++        readerRef.current.stop();
++        readerRef.current = null;
++        sound.duck(0);
++      }
++      onBusy(false);
++    },
++    // eslint-disable-next-line react-hooks/exhaustive-deps
++    []
++  );
++
++  const finish = useCallback(
++    (mode: 'speak' | 'tap') => {
++      if (doneRef.current) return;
++      doneRef.current = true;
++      onDone({ mode, tries, usedHelp, revealed });
++    },
++    [onDone, revealed, tries, usedHelp]
++  );
++
++  const showAnswer = () => {
++    setRevealed(true);
++    setSelected(choices.indexOf(phrase.text));
++    onFeedback(canMic ? 'Listen to the phrase, then say it or tap Forge.' : 'Listen to the phrase, then tap Forge.');
++    void sound.speakWord(phrase.text);
++  };
++
++  const hearWord = (w: string) => {
++    if (disabled || listening) return;
++    setUsedHelp(true);
++    onHelp();
++    void sound.speakWord(w);
++  };
++
++  const hearPhrase = () => {
++    if (disabled || listening) return;
++    setUsedHelp(true);
++    onHelp();
++    sound.sfx('tap');
++    void sound.speakWord(phrase.text);
++  };
++
++  const sayIt = () => {
++    if (disabled || heat || !canMic) return;
++    if (phase === 'reading') {
++      readerRef.current?.next();
++      return;
++    }
++    if (listening) return;
++    sound.stopSpeaking();
++    sound.duck(2);
++    setPhase('opening');
++    setLevel(0);
++    onFeedback('Opening mic...');
++    const quiet = new PhraseQuiet();
++    readerRef.current = startSealRead([phrase.text], {
++      onSentence: () => {
++        setPhase('reading');
++        onFeedback('Read the whole phrase. Tap the button when you are done.');
++      },
++      onLevel: (rms) => {
++        setLevel(Math.min(1, rms * 9));
++        if (quiet.hear(rms, performance.now())) readerRef.current?.next();
++      },
++      onChecking: () => {
++        setPhase('checking');
++        onFeedback('Checking...');
++      },
++      onDone: (res) => {
++        readerRef.current = null;
++        if (doneRef.current) return;
++        sound.duck(0);
++        setPhase('idle');
++        setLevel(0);
++        if (res.ok === false) {
++          onDetail(`phrase: ${res.why}`);
++          const gone = res.why === 'mic-blocked' || res.why === 'no-mic' || res.why === 'tap-only' || res.why === 'busy';
++          if (gone || noScore >= 1) {
++            setSpeakTries(speakFirst);
++            onFeedback('The mic could not check that one. Use the sound choices below.');
++          } else {
++            setNoScore((n) => n + 1);
++            onFeedback(res.why === 'quiet' ? 'The mic caught no words. Press SAY IT and read the phrase.' : 'The checker missed that one. Press SAY IT and read it again.');
++          }
++          return;
++        }
++        const marks = res.sentences[0] || [];
++        const miss = phraseMisses(marks);
++        onDetail(`phrase: ${marks.map((m) => m.w + (m.ok ? '' : m.skipped ? ' (skipped)' : ' (missed)')).join(' ')}`);
++        setMissed(miss);
++        if (miss.length === 0) {
++          finish('speak');
++          return;
++        }
++        const next = tries + 1;
++        setTries(next);
++        setSpeakTries((n) => n + 1);
++        sound.sfx('soft');
++        onWrong();
++        if (next === 1) onFeedback('Look at the amber words. Then read the whole phrase again.');
++        else showAnswer();
++      },
++    });
++  };
++
++  const pick = (i: number) => {
++    if (disabled || heat || listening || out.includes(i)) return;
++    setSelected(i);
++    sound.sfx('tap');
++    void sound.speakWord(choices[i]);
++  };
++
++  const forge = () => {
++    if (disabled || heat || listening || selected === null) return;
++    if (choices[selected] === phrase.text) {
++      finish('tap');
++      return;
++    }
++    // The one word that is different is the word to look at again.
++    const said = phraseWords(choices[selected]);
++    setMissed(words.map((w, i) => (said[i] === w ? -1 : i)).filter((i) => i >= 0));
++    setOut((o) => [...o, selected]);
++    setSelected(null);
++    const next = tries + 1;
++    setTries(next);
++    sound.sfx('soft');
++    onWrong();
++    if (next === 1) onFeedback('One word was different. Look at the amber word and read the phrase again.');
++    else showAnswer();
++  };
++
++  // The same keys as a word: 1, 2, 3, F, M and H.
++  useEffect(() => {
++    const onKey = (ev: KeyboardEvent) => {
++      if (disabled || heat) return;
++      if (ev.target instanceof HTMLInputElement || ev.target instanceof HTMLTextAreaElement) return;
++      const k = ev.key.toLowerCase();
++      if (['1', '2', '3'].includes(k)) {
++        if (!hideChoices) pick(Number(k) - 1);
++      } else if (k === 'f') {
++        if (!hideChoices) forge();
++      } else if (k === 'm') sayIt();
++      else if (k === 'h') hearPhrase();
++    };
++    window.addEventListener('keydown', onKey);
++    return () => window.removeEventListener('keydown', onKey);
++  });
++
++  const big = textSize === 'xlarge' ? 'text-3xl' : 'text-2xl';
++  const off = disabled || heat;
++
++  return (
++    <div data-phrase-card="true" className="mt-2">
++      <div className="flex flex-col items-center rounded-2xl border-2 border-cyan-400/60 bg-[#1c1540] px-3 py-2.5 shadow-inner">
++        <div className="flex w-full items-center justify-between gap-2">
++          <div className="truncate text-[11px] font-bold text-cyan-200">Phrase · {lockLabel}</div>
++          <button
++            type="button"
++            onClick={hearPhrase}
++            title="Hear the phrase. You still get crystals."
++            aria-label="Hear the phrase"
++            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-purple-400/60 bg-[#2a2159] text-cyan-300 hover:border-cyan-300 hover:text-white"
++          >
++            <Volume2 className="h-3.5 w-3.5" />
++          </button>
++        </div>
++        <div className="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-1 gap-y-0.5">
++          {words.map((w, i) => (
++            <button
++              key={`${w}-${i}`}
++              type="button"
++              data-phrase-word={missed.includes(i) ? 'missed' : 'ok'}
++              onClick={() => hearWord(w)}
++              title="Tap to hear this word"
++              className={`cursor-pointer rounded-lg px-1 font-reading ${big} font-bold leading-snug ${
++                missed.includes(i) ? 'bg-amber-500/25 text-amber-200 underline decoration-amber-400 underline-offset-4' : 'text-white hover:text-cyan-200'
++              }`}
++            >
++              {w}
++            </button>
++          ))}
++        </div>
++        <button
++          type="button"
++          onClick={() => void sound.speakUI('rule.phrase.v1', PHRASE_LINE)}
++          className="mt-1.5 inline-flex cursor-pointer items-start gap-1.5 text-left text-[11px] leading-snug text-purple-100/90 hover:text-white"
++        >
++          <Volume2 className="mt-0.5 h-3 w-3 shrink-0 text-cyan-300" />
++          <span>
++            {PHRASE_LINE}
++            {spanishRules && <span className="block text-cyan-200/95">{PHRASE_LINE_ES}</span>}
++          </span>
++        </button>
++      </div>
++
++      {canMic && (
++        <button
++          type="button"
++          disabled={off || phase === 'opening' || phase === 'checking'}
++          onClick={sayIt}
++          data-phrase-mic={phase}
++          className={`mt-2 flex w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 px-3 py-2.5 text-sm font-extrabold tracking-wide shadow-lg transition-colors ${
++            listening ? 'border-rose-300 bg-rose-600 text-white' : 'border-emerald-300/80 bg-emerald-600 text-white hover:bg-emerald-500'
++          } ${off ? 'cursor-not-allowed opacity-50' : ''}`}
++        >
++          <span className="flex items-center gap-2">
++            <Mic className="h-4 w-4" />
++            <span>{phase === 'reading' ? 'READ IT (TAP WHEN DONE)' : phase === 'checking' ? 'CHECKING...' : phase === 'opening' ? 'STARTING MIC...' : 'SAY IT'}</span>
++            {!listening && <span className="font-tabular text-xs text-cyan-200">+{payFor({ mode: 'speak', tries, usedHelp, revealed })}</span>}
++          </span>
++          {listening && (
++            <span className="mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-rose-950/70">
++              <span className="block h-full bg-amber-300" style={{ width: `${Math.max(6, Math.round(level * 100))}%` }} />
++            </span>
++          )}
++        </button>
++      )}
++
++      {!hideChoices && (
++        <div className="mt-2 space-y-2">
++          <div className="grid grid-cols-3 gap-1.5">
++            {choices.map((c, i) => (
++              <button
++                key={c}
++                type="button"
++                data-phrase-choice={i + 1}
++                disabled={off || listening || out.includes(i)}
++                onClick={() => pick(i)}
++                aria-label={`Phrase ${i + 1}`}
++                className={`flex items-center justify-center gap-1.5 rounded-xl border-2 py-2 transition-colors ${
++                  out.includes(i)
++                    ? 'cursor-not-allowed border-purple-900/50 bg-[#100c24] text-slate-600'
++                    : revealed && c === phrase.text
++                    ? 'cursor-pointer border-emerald-400 bg-emerald-500/20 text-emerald-100'
++                    : selected === i
++                    ? 'cursor-pointer border-cyan-300 bg-cyan-500/25 text-white'
++                    : 'cursor-pointer border-purple-500/50 bg-[#211947] text-slate-100 hover:border-cyan-300/70'
++                }`}
++              >
++                <Volume2 className="h-4 w-4 text-cyan-300" />
++                <span className="font-tabular text-sm font-bold">{i + 1}</span>
++              </button>
++            ))}
++          </div>
++          <button
++            type="button"
++            data-phrase-forge="true"
++            disabled={off || listening || selected === null}
++            onClick={forge}
++            className={`flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-extrabold transition-colors ${
++              selected !== null && !off && !listening ? 'cursor-pointer bg-amber-400 text-slate-950 hover:bg-amber-300' : 'cursor-not-allowed bg-[#251d4a] text-purple-300/50'
++            }`}
++          >
++            <Sparkles className="h-4 w-4" />
++            <span>Forge</span>
++            <span className="font-tabular text-xs">+{payFor({ mode: 'tap', tries, usedHelp, revealed })}</span>
++          </button>
++        </div>
++      )}
++    </div>
++  );
++};
+diff -ruN -x node_modules -x dist -x .git a/src/components/RuneForgePanel.tsx b/src/components/RuneForgePanel.tsx
+--- a/src/components/RuneForgePanel.tsx	2026-12-25 20:26:05.000000000 +0000
++++ b/src/components/RuneForgePanel.tsx	2026-12-25 20:26:06.353837034 +0000
+@@ -28,6 +28,9 @@
+ import { isPrefixPattern, PREFIX_CARD } from '../data/prefixWords'; // S-395
+ import { isPartPattern, partOf, rootCardOf } from '../data/partWords'; // S-415, S-430
+ import { isLatinPattern, latinCardOf } from '../data/latinWords'; // S-447
++import { PHRASE_BANKS, type PhraseEntry } from '../data/phrases'; // S-449
++import { PHRASE_WORDS, PhraseDeck } from '../lib/phraseCard'; // S-449
++import { PhraseCard, type PhraseResult } from './PhraseCard'; // S-449
+ import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+ import { SoundRuleModal } from './SoundRuleModal';
+ import { logForgedWord, logHeardWord, logWrongPick } from '../lib/teacherReport';
+@@ -90,7 +93,9 @@
+   onWordForged: (pattern: PatternKey, firstTryClean: boolean, stats: ForgeStats) => void;
+   onMegaForge: () => void;
+   onRuleHold: (hold: boolean) => void;
+-  onWordBusy?: (busy: boolean) => void; // S-433: a try is under way on this word
++  onWordBusy?: (busy: boolean) => void;
++  /** S-449: words left before the next wave, read at the moment a card is picked. */
++  wordsLeft?: () => number; // S-433: a try is under way on this word
+   onOpenEll: () => void;
+ }
+ 
+@@ -151,9 +156,16 @@
+   onMegaForge,
+   onRuleHold,
+   onWordBusy,
++  wordsLeft,
+   onOpenEll,
+ }) => {
+   const [cur, setCur] = useState<WordEntry>(() => placementGuide?.forcedWord || level.realWords[0]);
++  // S-449: the phrase on the card, or null for a single word. cur is then the word of the level inside the phrase.
++  const [phrase, setPhrase] = useState<PhraseEntry | null>(null);
++  const [phraseBusy, setPhraseBusy] = useState(false);
++  const phraseDeckRef = useRef(new PhraseDeck());
++  const wordsLeftRef = useRef(wordsLeft);
++  wordsLeftRef.current = wordsLeft;
+   const [choices, setChoices] = useState<string[]>([]);
+   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
+   const [eliminated, setEliminated] = useState<number[]>([]);
+@@ -217,7 +229,7 @@
+   const [tapCheck, setTapCheck] = useState<TapCheck | null>(null);
+   // S-433: the mic is open, a Sound check is up, or this word has been missed and is not forged yet. A Battle Order or a
+   // scout report waits for this to end, so it never covers a word in the middle of a try.
+-  const wordBusy = listening || tapCheck !== null || tries > 0;
++  const wordBusy = listening || tapCheck !== null || tries > 0 || phraseBusy; // S-449
+   useEffect(() => {
+     onWordBusy?.(wordBusy);
+   }, [wordBusy, onWordBusy]);
+@@ -262,6 +274,7 @@
+     recentWordsRef.current = [next.w, ...recentWordsRef.current].slice(0, 6);
+     comebackRef.current.noteShown();
+     setCur(next);
++    setPhrase(null); // S-449
+     setChoices(shuffle([next.w, next.options[0], next.options[1]]));
+     setTapCheck(null);
+     setSelectedIdx(null);
+@@ -291,6 +304,27 @@
+     if (comeback) {
+       // S-195: a missed word comes back 3 words later (Easy and Normal).
+       next = comeback;
++    } else if (!pg && PHRASE_BANKS[level.id] && phraseDeckRef.current.due() && wordsLeftRef.current?.() !== PHRASE_WORDS) {
++      // S-449: about 1 card in 4 is a phrase. With two words left before a wave it waits, so the last-word warning always shows. It leans toward the open locks the way a word does.
++      const entryOf = (p: PhraseEntry) => level.realWords.find((w) => w.w === p.word);
++      const picked = phraseDeckRef.current.take(
++        PHRASE_BANKS[level.id].filter((p) => entryOf(p)),
++        (list) => {
++          const keep = focusCandidates(
++            list.map((p) => entryOf(p)!),
++            unlockedPatternsRef.current,
++            lockMissesRef.current,
++            level.vowels.length,
++            difficultyRef.current,
++            (w) => lockKeyFor(getWordPattern(w, level.vowels[0]), level.lockGroups),
++            Math.random
++          );
++          return list.filter((p) => keep.some((w) => w.w === p.word));
++        }
++      )!;
++      loadWordEntry(entryOf(picked)!);
++      setPhrase(picked);
++      return;
+     } else if (pg && pg.settled && pg.practicePool && pg.practicePool.length > 0) {
+       const fresh = pg.practicePool.filter((w) => !recentWordsRef.current.includes(w.w));
+       const candidates = fresh.length ? fresh : pg.practicePool;
+@@ -322,6 +356,7 @@
+       next = candidates[Math.floor(Math.random() * candidates.length)];
+     }
+ 
++    phraseDeckRef.current.noteWord(); // S-449
+     loadWordEntry(next);
+   }, [level, loadWordEntry]);
+ 
+@@ -329,6 +364,7 @@
+     recentWordsRef.current = [];
+     practiceQueueRef.current = [];
+     comebackRef.current.clear();
++    phraseDeckRef.current.reset(); // S-449
+     spokenMissCountRef.current = {};
+     voiceCheckOfferedRef.current.clear();
+     setVoiceCheckOffer(null);
+@@ -578,6 +614,43 @@
+     ]
+   );
+ 
++  // S-449: a phrase is done. It pays like two words of the same result, counts as two reads toward its word's lock and as two
++  // pips of the Mega Forge streak.
++  const phrasePay = (r: PhraseResult) => PHRASE_WORDS * calcPayout(r.mode, r);
++  const completePhrase = (r: PhraseResult) => {
++    if (!phrase) return;
++    const clean = r.tries === 0 && !r.usedHelp && !r.revealed;
++    let amount = phrasePay(r);
++    const pips = clean ? streak + PHRASE_WORDS : 0;
++    const mega = pips >= FORGE_CONFIG.megaPips;
++    if (mega) amount += FORGE_CONFIG.mega;
++    setStreak(mega ? pips - FORGE_CONFIG.megaPips : pips);
++    const st = statsRef.current;
++    st.forged += PHRASE_WORDS;
++    st.crystals += amount;
++    st.misses += r.tries;
++    if (clean) st.firstTry += PHRASE_WORDS;
++    if (r.usedHelp) st.help += 1;
++    if (!clean && !st.practice.includes(cur.w)) st.practice.push(cur.w);
++    setRecent((prev) =>
++      [{ word: phrase.text, how: r.revealed ? 'shown' : r.usedHelp ? 'heard it first' : r.tries > 0 ? 'second try' : 'first try', amount }, ...prev].slice(0, 4)
++    );
++    onPay(amount);
++    const pattern = getWordPattern(cur, level.vowels[0]);
++    logForgedWord({ w: cur.w, pattern, kind: 'real', firstTry: clean, checker: r.mode === 'tap' ? 'tap' : 'azure' });
++    for (let i = 0; i < PHRASE_WORDS; i++) onWordForged(pattern, clean, { ...st, practice: [...st.practice] });
++    setFeedbackTone('default');
++    if (mega) {
++      setFeedback(`Mega Forge! Radiant light blasts every rift creature (+${FORGE_CONFIG.mega} crystals).`);
++      sound.speakUI('forge.mega', 'Mega Forge! Light blasts the rift creatures.');
++      onMegaForge();
++    } else {
++      sound.sfx(clean ? 'hit' : 'select');
++      setFeedback(clean ? 'Smooth. That phrase counts as two words.' : r.revealed ? 'Forged. You will see it again.' : 'Forged. That phrase counts as two words.');
++    }
++    pickNextWord();
++  };
++
+   const playtestMode: 'speak' | 'tap' = canUseMic ? 'speak' : 'tap';
+   const playtestPayouts = {
+     first: calcPayout(playtestMode, { tries: 0, usedHelp: false, revealed: false }),
+@@ -587,6 +660,10 @@
+ 
+   const handlePlaytestWord = (outcome: 'first' | 'second' | 'missed2') => {
+     if (disabled || listening) return;
++    if (phrase) {
++      completePhrase({ mode: playtestMode, tries: outcome === 'first' ? 0 : outcome === 'second' ? 1 : 2, usedHelp: false, revealed: outcome === 'missed2' }); // S-449
++      return;
++    }
+     if (outcome === 'second') {
+       statsRef.current.misses += Math.max(0, 1 - tries);
+       completeForge(playtestMode, false, { tries: 1, usedHelp: false, revealed: false });
+@@ -915,7 +992,7 @@
+   // Keyboard shortcuts (1, 2, 3, F, M, H)
+   useEffect(() => {
+     const onKey = (ev: KeyboardEvent) => {
+-      if (disabled || ruleModal || voiceCheckModal || heatLeft > 0) return;
++      if (disabled || ruleModal || voiceCheckModal || heatLeft > 0 || phrase) return; // S-449: the phrase card has its own keys
+       if (ev.target instanceof HTMLInputElement || ev.target instanceof HTMLTextAreaElement) return;
+       if (ev.key === '1' || ev.key === '2' || ev.key === '3') {
+         if (!hideTapChoices) handlePickSound(Number(ev.key) - 1);
+@@ -1064,6 +1141,30 @@
+ 
+         {/* Target Word Box + SAY IT + Sound Choices + Forge wrapped for spotlight tutorial Step 6 */}
+         <div data-tut="forge-controls" className="shrink-0">
++        {phrase ? (
++          <PhraseCard
++            key={phrase.id}
++            phrase={phrase}
++            lockLabel={getPatternRule(getWordPattern(cur, level.vowels[0])).label}
++            disabled={disabled || ruleModal !== null || voiceCheckModal !== null}
++            heat={heatLeft > 0}
++            micAllowed={canUseMic}
++            speakFirst={settings.speakFirst}
++            textSize={settings.textSize}
++            spanishRules={settings.spanishRules}
++            payFor={phrasePay}
++            onBusy={setPhraseBusy}
++            onFeedback={(line) => {
++              setFeedbackTone('default');
++              setFeedback(line);
++            }}
++            onDetail={setScoreDetail}
++            onHelp={() => logHeardWord(cur.w)}
++            onWrong={triggerOverheatIfSpamming}
++            onDone={completePhrase}
++          />
++        ) : (
++          <>
+         {/* Target Word Box (Zero Timers, Compact & Crisp) */}
+         <div className="mt-2 flex flex-col items-center justify-center rounded-2xl border-2 border-purple-400/60 bg-[#1c1540] px-3 py-2.5 shadow-inner shrink-0">
+           <div className="flex w-full items-center justify-between gap-2">
+@@ -1346,6 +1447,8 @@
+             </button>
+           </div>
+         )}
++          </>
++        )}
+         </div>
+ 
+         {/* Overheat Warning */}
+diff -ruN -x node_modules -x dist -x .git a/src/data/phrases.ts b/src/data/phrases.ts
+--- a/src/data/phrases.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/src/data/phrases.ts	2026-12-25 20:26:06.341361360 +0000
+@@ -0,0 +1,37 @@
++// S-449 (Claude, Dec 25): the phrases of the phrase cards, by level (docs/W8-L1-ORDERS.md in the director's repo). word: the word of the
++// level that is in the phrase; the phrase counts toward that word's Rift Lock. others: the two wrong phrases a student hears in tap
++// mode. Each one changes a single word. Every phrase has its own recorded clip, named by its text.
++// Do not add, drop or change a phrase without Claude.
++
++export interface PhraseEntry {
++  id: string;
++  word: string;
++  text: string;
++  others: [string, string];
++}
++
++export const PHRASE_LINE = 'Read the words in one group, the way you would say them.';
++export const PHRASE_LINE_ES = 'Lee las palabras juntas, en un solo grupo, como las dices al hablar.';
++
++export const W8_L1_PHRASES: PhraseEntry[] = [
++  { id: 'w8p01', word: 'connect', text: 'connect the two roads', others: ['inspect the two roads', 'connect the two runes'] },
++  { id: 'w8p02', word: 'concrete', text: 'a concrete wall', others: ['a complete wall', 'a concrete well'] },
++  { id: 'w8p03', word: 'complete', text: 'complete the last wave', others: ['compare the last wave', 'complete the lost wave'] },
++  { id: 'w8p04', word: 'compare', text: 'compare each scout report', others: ['prepare each scout report', 'compare each short report'] },
++  { id: 'w8p05', word: 'invisible', text: 'an invisible beast', others: ['an incredible beast', 'an invisible blast'] },
++  { id: 'w8p06', word: 'inspect', text: 'inspect the dark crack', others: ['expect the dark crack', 'inspect the dark track'] },
++  { id: 'w8p07', word: 'impossible', text: 'an impossible jump', others: ['an invisible jump', 'an impossible job'] },
++  { id: 'w8p08', word: 'impact', text: 'the impact of a blast', others: ['the impulse of a blast', 'the impact of a beast'] },
++  { id: 'w8p09', word: 'extend', text: 'extend the ion beam', others: ['expand the ion beam', 'extend the iron beam'] },
++  { id: 'w8p10', word: 'explode', text: 'explode near the camp', others: ['exhale near the camp', 'explode near the cliff'] },
++  { id: 'w8p11', word: 'subway', text: 'a subway under the camp', others: ['a submarine under the camp', 'a subway under the ramp'] },
++  { id: 'w8p12', word: 'submerge', text: 'submerge the low road', others: ['submit the low road', 'submerge the long road'] },
++  { id: 'w8p13', word: 'intercept', text: 'intercept the last wraith', others: ['interrupt the last wraith', 'intercept the lost wraith'] },
++  { id: 'w8p14', word: 'intersect', text: 'intersect at the camp', others: ['interlock at the camp', 'intersect at the lamp'] },
++  { id: 'w8p15', word: 'transport', text: 'transport a big cannon', others: ['transform a big cannon', 'transport a bent cannon'] },
++  { id: 'w8p16', word: 'transmit', text: 'transmit the next report', others: ['translate the next report', 'transmit the new report'] },
++];
++
++export const PHRASE_BANKS: Record<string, PhraseEntry[]> = {
++  'w8-l1': W8_L1_PHRASES,
++};
+diff -ruN -x node_modules -x dist -x .git a/src/game/CanvasBattleEngine.ts b/src/game/CanvasBattleEngine.ts
+--- a/src/game/CanvasBattleEngine.ts	2026-12-25 20:00:54.000000000 +0000
++++ b/src/game/CanvasBattleEngine.ts	2026-12-25 20:26:06.356944091 +0000
+@@ -1776,6 +1776,11 @@
+     this.emitSnapshot();
+   }
+ 
++  /** S-449: words left before the next wave starts (0 during a wave). */
++  public wordsLeft(): number {
++    return this.phase === 'build' || this.phase === 'between' ? this.wordsUntilWave : 0;
++  }
++
+   public onWordRead(
+     allLocksDone: boolean,
+     newlyLocked: Array<{ vowel: string; label: string }> = []
+diff -ruN -x node_modules -x dist -x .git a/src/lib/phraseCard.ts b/src/lib/phraseCard.ts
+--- a/src/lib/phraseCard.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/src/lib/phraseCard.ts	2026-12-25 20:26:06.341259994 +0000
+@@ -0,0 +1,92 @@
++// S-449 (Claude, Dec 25): phrase cards (from World 8 Level 1). About 1 Forge card in 4 is a phrase of 3 to 5 words that holds a word
++// of the level. This file has the rules; src/data/phrases.ts has the phrases; src/components/PhraseCard.tsx is the card.
++// Copy exactly. Do not change a number or a rule without Claude.
++import type { SealWordMark } from './sealReading';
++import type { PhraseEntry } from '../data/phrases';
++import { NoiseFloor } from './noiseFloor';
++
++/** A phrase counts as two reads and pays for two words, because it takes about twice as long. */
++export const PHRASE_WORDS = 2;
++/** Words between two phrases: 2, 3 or 4 (3 on average, so 1 card in 4 is a phrase). */
++export const PHRASE_GAP_MIN = 2;
++export const PHRASE_GAP_MAX = 4;
++/** A phrase does not come back until this many others were shown. */
++export const PHRASE_REST = 6;
++/** Little words. Right readers say them fast and light, so a low score never misses one. Leaving one out does. */
++export const PHRASE_SMALL_WORDS = ['a', 'an', 'the', 'of', 'at', 'to', 'in', 'on'];
++/** The mic sends itself after this much quiet once a voice was heard. Long, so a pause between words is safe. */
++export const PHRASE_QUIET_MS = 4000;
++
++/** Counts the words between phrases and picks the next phrase. One per battle. */
++export class PhraseDeck {
++  private left: number;
++  private recent: string[] = [];
++
++  constructor(private rng: () => number = Math.random) {
++    this.left = this.gap();
++  }
++
++  private gap(): number {
++    return PHRASE_GAP_MIN + Math.floor(this.rng() * (PHRASE_GAP_MAX - PHRASE_GAP_MIN + 1));
++  }
++
++  /** Call once for every single word put on the Forge. */
++  noteWord(): void {
++    this.left -= 1;
++  }
++
++  due(): boolean {
++    return this.left <= 0;
++  }
++
++  /**
++   * The next phrase. focus narrows the phrases to the locks that need work (the Forge's own lock rule); it gets the phrases that
++   * were not shown lately and answers some of them.
++   */
++  take(bank: PhraseEntry[], focus: (list: PhraseEntry[]) => PhraseEntry[] = (l) => l): PhraseEntry | null {
++    if (!bank.length) return null;
++    const rest = Math.min(PHRASE_REST, bank.length - 1);
++    const fresh = bank.filter((p) => !this.recent.slice(0, rest).includes(p.id));
++    const picked = focus(fresh);
++    const list = picked.length ? picked : fresh;
++    const next = list[Math.floor(this.rng() * list.length)];
++    this.recent = [next.id, ...this.recent].slice(0, PHRASE_REST);
++    this.left = this.gap();
++    return next;
++  }
++
++  reset(): void {
++    this.recent = [];
++    this.left = this.gap();
++  }
++}
++
++/** The words of a phrase, as the checker and the clips name them. */
++export function phraseWords(text: string): string[] {
++  return (String(text || '').toLowerCase().match(/[a-z]+/g) || []) as string[];
++}
++
++/** Which words the mic missed (their places). None: the phrase was read right. */
++export function phraseMisses(marks: SealWordMark[]): number[] {
++  return marks.map((m, i) => (m.ok || (!m.skipped && PHRASE_SMALL_WORDS.includes(m.w)) ? -1 : i)).filter((i) => i >= 0);
++}
++
++/** Listens to the mic's loudness and says when the reader has been quiet for a long time after speaking. */
++export class PhraseQuiet {
++  private floor = new NoiseFloor();
++  private lastVoice = 0;
++
++  /** rms: the newest loudness. now: the clock in ms. True once: send the recording. */
++  hear(rms: number, now: number): boolean {
++    if (this.floor.ready() && rms >= this.floor.voiceThreshold()) {
++      this.lastVoice = now;
++      return false;
++    }
++    this.floor.update(rms);
++    if (this.lastVoice > 0 && now - this.lastVoice >= PHRASE_QUIET_MS) {
++      this.lastVoice = 0;
++      return true;
++    }
++    return false;
++  }
++}

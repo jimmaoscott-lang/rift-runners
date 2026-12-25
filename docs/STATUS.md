@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 25, 2026. Newest Studio commit: e877b5f (Dec 25: everything through S-446, plus the Rift Edge map picture). Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 25, 2026. Newest Studio commit: 02faa1d (Dec 25: everything through S-446, plus the Rift Edge map and its three sprites). Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
@@ -8,6 +8,7 @@ Updated December 25, 2026. Newest Studio commit: e877b5f (Dec 25: everything thr
 - Built: 36 of 41 levels. Worlds 1 to 7 are all in the game and closed. Five are left, all in World 8.
 
 ## Latest news
+- Dec 25: Rift Edge stage 2 is done ([brief, section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)). The code for the words, the phrase cards, the Photon Cannon, the Rift Wraith, the Void Hulk, the map, waves and scout reports is written and tested on a scratch copy. Nine prompts are ready, S-447 to S-455 ([docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). 171 new clips and 7 rule lines to record. The new mic rule and the phrase cards have heard only robot voices.
 - Dec 25: Mr. Scott painted the Rift Edge map and it is traced, with no redo ([brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md); [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-map-traced.jpg)). 1,394 tower spots, all on open rock. Health on the real map: Easy 0.12, Normal 0.30, Hard 0.36, Expert 0.38. Rule 3 and the ground-hold check pass. The waves stay as drafted.
 - Dec 25: the World 8 gate is open and the [Rift Edge brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md) (World 8 Level 1) is written: Latin prefixes, the first phrase cards, two roads side by side, the Photon Cannon, the Rift Wraith and the Void Hulk. Draft health 0.12 / 0.28 / 0.32 / 0.36. The [World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md) is started.
 - Dec 25, [Test 200](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Mr. Scott played Keeper Throne on Normal and Expert and read 10 words on the mic, no problems. Keeper Throne is closed and World 7 is complete.
@@ -27,6 +28,6 @@ Updated December 25, 2026. Newest Studio commit: e877b5f (Dec 25: everything thr
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Claude (Sonnet):** Rift Edge stage 2: write and test the code on the traced map (words, phrase cards, Photon Cannon, two creatures, the first World 8 level) and the three prompt batches.
-- **Mr. Scott:** the three Rift Edge pictures, any time before the World batch ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-B to D).
+- **Mr. Scott:** the Rift Edge Words batch (S-447 to S-451), then the World batch (S-452 to S-455): [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- **Claude (Sonnet):** after S-451, rebuild the listening, mic test and learning card pages (stage 4). After S-455, the stage 6 test (Opus: first test of phrase cards and the Photon Cannon).
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

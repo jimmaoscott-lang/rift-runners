@@ -71,7 +71,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w8_l1_rift_edge_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W8-L1-B. Photon Cannon (tower sprite)
+### [x] (Done Dec 25, Studio 02faa1d) W8-L1-B. Photon Cannon (tower sprite)
 
 - **Where used:** the new tower (code id `photon`, cost 260). Tower bar, Loadout, Level Report, Intel and the map. Called "the light cannon" on the cards.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a short, very wide cannon of dark steel with a big round mouth, and inside the mouth a ball of white gold light. Three pale gold rings around the barrel.
@@ -84,7 +84,7 @@ Save as src/assets/images/map_w8_l1_rift_edge_<number>.jpg, 1400 x 782 JPG, unde
 Make a game sprite of a Photon Cannon defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A wooden barrel base with iron bands and one small purple gem. On top, a short, very wide cannon of dark steel with a big round mouth and a thick dark rim. Inside the mouth sits a round ball of white and pale gold light. Three pale gold rings go around the cannon's body. No long barrel, no glass prism, no orange fire. Front view, turned a little to the right. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no glow outside the dark outline, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_photon_cannon_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W8-L1-C. Rift Wraith (creature sprite)
+### [x] (Done Dec 25, Studio 02faa1d) W8-L1-C. Rift Wraith (creature sprite)
 
 - **Where used:** the new fast ground creature (code id `riftwraith`, health 420). Shots and blasts pass through it, the Sand Wraith rule with a new face.
 - **Must show:** a tall, thin figure made of black and deep violet mist, long torn edges trailing behind it, two pale blue white eyes, and one thin jagged line of pale blue light down its chest like a small open rift. Drifting to the right, leaning forward.
@@ -97,7 +97,7 @@ Make a game sprite of a Photon Cannon defender for a teen fantasy tower defense 
 Make a game sprite of a Rift Wraith creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A tall, thin figure made of black and deep violet mist with long torn edges trailing behind it, two pale blue white glowing eyes, and one thin jagged line of pale blue light down its chest like a small open rift. It drifts to the right and leans forward, seen from the side and a little above. Eerie and fast, not cute. No skull, no bones, no blood, no weapon, no sand. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_rift_wraith_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W8-L1-D. Void Hulk (creature sprite)
+### [x] (Done Dec 25, Studio 02faa1d) W8-L1-D. Void Hulk (creature sprite)
 
 - **Where used:** the new heavy ground creature (code id `voidhulk`, health 1,500, very slow, drawn 1.35 times a normal creature). It is the biggest regular creature in the game.
 - **Must show:** a huge, hunched beast that walks on four thick legs, covered in overlapping plates of black rock from head to foot, with deep violet light in the gaps between the plates, a low wide head like a ram, and two small pale blue white eyes. Walking right, seen from the side and a little above.

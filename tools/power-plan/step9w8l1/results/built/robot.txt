@@ -1,0 +1,5 @@
+easy 0.12 win [88, 85] avg 86.5 random 83.0 best [100, 100]
+expert 0.38 win [2, 22] avg 12.0 random 2.0 best [100, 100]
+hard 0.36 win [39, 52] avg 45.5 random 10.5 best [100, 100]
+normal 0.3 win [54, 61] avg 57.5 random 37.5 best [100, 100]
+normal 0.3 win [68, 80, 57, 72] avg 69.2 (seeds 101 202 303 404, the stage 1b seeds); all six seeds avg 65.3

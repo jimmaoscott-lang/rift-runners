@@ -1,0 +1,341 @@
+{
+ "_note": "S-450: Rift Edge words, made-up words and word parts. ipa = how it sounds; say = the text to give the voice.",
+ "conclude": {
+  "ipa": "kənˈklud",
+  "kind": "real word"
+ },
+ "consult": {
+  "ipa": "kənˈsʌlt",
+  "kind": "real word"
+ },
+ "confuse": {
+  "ipa": "kənˈfjuz",
+  "kind": "real word"
+ },
+ "convince": {
+  "ipa": "kənˈvɪns",
+  "kind": "real word"
+ },
+ "condense": {
+  "ipa": "kənˈdɛns",
+  "kind": "real word"
+ },
+ "concrete": {
+  "ipa": "ˈkɑnkɹit",
+  "kind": "real word"
+ },
+ "contain": {
+  "ipa": "kənˈteɪn",
+  "kind": "real word"
+ },
+ "combine": {
+  "ipa": "kəmˈbaɪn",
+  "kind": "real word"
+ },
+ "compare": {
+  "ipa": "kəmˈpɛɹ",
+  "kind": "real word"
+ },
+ "compete": {
+  "ipa": "kəmˈpit",
+  "kind": "real word"
+ },
+ "compute": {
+  "ipa": "kəmˈpjut",
+  "kind": "real word"
+ },
+ "command": {
+  "ipa": "kəˈmænd",
+  "kind": "real word"
+ },
+ "commit": {
+  "ipa": "kəˈmɪt",
+  "kind": "real word"
+ },
+ "complain": {
+  "ipa": "kəmˈpleɪn",
+  "kind": "real word"
+ },
+ "include": {
+  "ipa": "ɪnˈklud",
+  "kind": "real word"
+ },
+ "inflate": {
+  "ipa": "ɪnˈfleɪt",
+  "kind": "real word"
+ },
+ "inhale": {
+  "ipa": "ɪnˈheɪl",
+  "kind": "real word"
+ },
+ "inactive": {
+  "ipa": "ɪnˈæktɪv",
+  "kind": "real word"
+ },
+ "indirect": {
+  "ipa": "ɪndəˈɹɛkt",
+  "kind": "real word"
+ },
+ "import": {
+  "ipa": "ɪmˈpɔɹt",
+  "kind": "real word"
+ },
+ "impress": {
+  "ipa": "ɪmˈpɹɛs",
+  "kind": "real word"
+ },
+ "imperfect": {
+  "ipa": "ɪmˈpɝfɪkt",
+  "kind": "real word"
+ },
+ "impolite": {
+  "ipa": "ɪmpəˈlaɪt",
+  "kind": "real word"
+ },
+ "impose": {
+  "ipa": "ɪmˈpoʊz",
+  "kind": "real word"
+ },
+ "impulse": {
+  "ipa": "ˈɪmpʌls",
+  "kind": "real word"
+ },
+ "exhale": {
+  "ipa": "ɛksˈheɪl",
+  "kind": "real word"
+ },
+ "exclude": {
+  "ipa": "ɪkˈsklud",
+  "kind": "real word"
+ },
+ "exclaim": {
+  "ipa": "ɪkˈskleɪm",
+  "kind": "real word"
+ },
+ "expel": {
+  "ipa": "ɪkˈspɛl",
+  "kind": "real word"
+ },
+ "submarine": {
+  "ipa": "sʌbməˈɹin",
+  "kind": "real word"
+ },
+ "submerge": {
+  "ipa": "səbˈmɝdʒ",
+  "kind": "real word"
+ },
+ "subway": {
+  "ipa": "ˈsʌbweɪ",
+  "kind": "real word"
+ },
+ "submit": {
+  "ipa": "səbˈmɪt",
+  "kind": "real word"
+ },
+ "subzero": {
+  "ipa": "sʌbˈziɹoʊ",
+  "kind": "real word"
+ },
+ "subset": {
+  "ipa": "ˈsʌbsɛt",
+  "kind": "real word"
+ },
+ "subtitle": {
+  "ipa": "ˈsʌbtaɪtəl",
+  "kind": "real word"
+ },
+ "interact": {
+  "ipa": "ɪntɚˈækt",
+  "kind": "real word"
+ },
+ "intersect": {
+  "ipa": "ɪntɚˈsɛkt",
+  "kind": "real word"
+ },
+ "interlock": {
+  "ipa": "ɪntɚˈlɑk",
+  "kind": "real word"
+ },
+ "interstate": {
+  "ipa": "ˈɪntɚsteɪt",
+  "kind": "real word"
+ },
+ "transport": {
+  "ipa": "tɹænsˈpɔɹt",
+  "kind": "real word"
+ },
+ "transform": {
+  "ipa": "tɹænsˈfɔɹm",
+  "kind": "real word"
+ },
+ "translate": {
+  "ipa": "tɹænzˈleɪt",
+  "kind": "real word"
+ },
+ "transfer": {
+  "ipa": "tɹænsˈfɝ",
+  "kind": "real word"
+ },
+ "transplant": {
+  "ipa": "tɹænsˈplænt",
+  "kind": "real word"
+ },
+ "transaction": {
+  "ipa": "tɹænˈzækʃən",
+  "kind": "real word"
+ },
+ "transit": {
+  "ipa": "ˈtɹænzɪt",
+  "kind": "real word"
+ },
+ "conflimp": {
+  "ipa": "kɑnˈflɪmp",
+  "say": "con-FLIMP",
+  "kind": "made up"
+ },
+ "comblap": {
+  "ipa": "kɑmˈblæp",
+  "say": "com-BLAP",
+  "kind": "made up"
+ },
+ "convump": {
+  "ipa": "kɑnˈvʌmp",
+  "say": "con-VUMP",
+  "kind": "made up"
+ },
+ "inshog": {
+  "ipa": "ɪnˈʃɑɡ",
+  "say": "in-SHOG",
+  "kind": "made up"
+ },
+ "implish": {
+  "ipa": "ɪmˈplɪʃ",
+  "say": "im-PLISH",
+  "kind": "made up"
+ },
+ "inchib": {
+  "ipa": "ɪnˈtʃɪb",
+  "say": "in-CHIB",
+  "kind": "made up"
+ },
+ "exclug": {
+  "ipa": "ɛksˈklʌɡ",
+  "say": "eks-CLUG",
+  "kind": "made up"
+ },
+ "subflotch": {
+  "ipa": "sʌbˈflɑtʃ",
+  "say": "sub-FLOTCH",
+  "kind": "made up"
+ },
+ "exvump": {
+  "ipa": "ɛksˈvʌmp",
+  "say": "eks-VUMP",
+  "kind": "made up"
+ },
+ "interzump": {
+  "ipa": "ɪntɚˈzʌmp",
+  "say": "inter-ZUMP",
+  "kind": "made up"
+ },
+ "transblap": {
+  "ipa": "tɹænsˈblæp",
+  "say": "trans-BLAP",
+  "kind": "made up"
+ },
+ "interflimp": {
+  "ipa": "ɪntɚˈflɪmp",
+  "say": "inter-FLIMP",
+  "kind": "made up"
+ },
+ "syl:inter": {
+  "ipa": "ˈɪntɚ",
+  "say": "inter, as at the start of internet",
+  "kind": "word part"
+ },
+ "syl:clude": {
+  "ipa": "klud",
+  "say": "clood, as at the end of include",
+  "kind": "word part"
+ },
+ "syl:sult": {
+  "ipa": "sʌlt",
+  "say": "sult, as at the end of consult",
+  "kind": "word part"
+ },
+ "syl:vince": {
+  "ipa": "vɪns",
+  "say": "vinss, as at the end of convince",
+  "kind": "word part"
+ },
+ "syl:crete": {
+  "ipa": "kɹit",
+  "say": "creet, as at the end of concrete",
+  "kind": "word part"
+ },
+ "syl:tain": {
+  "ipa": "teɪn",
+  "say": "tane, as at the end of contain",
+  "kind": "word part"
+ },
+ "syl:bine": {
+  "ipa": "baɪn",
+  "say": "bine, rhymes with fine, as at the end of combine",
+  "kind": "word part"
+ },
+ "syl:pete": {
+  "ipa": "pit",
+  "say": "peet, as at the end of compete",
+  "kind": "word part"
+ },
+ "syl:pute": {
+  "ipa": "pjut",
+  "say": "pyoot, as at the end of compute",
+  "kind": "word part"
+ },
+ "syl:mand": {
+  "ipa": "mænd",
+  "say": "mand, as at the end of command",
+  "kind": "word part"
+ },
+ "syl:flate": {
+  "ipa": "fleɪt",
+  "say": "flate, rhymes with late, as at the end of inflate",
+  "kind": "word part"
+ },
+ "syl:hale": {
+  "ipa": "heɪl",
+  "say": "hale, as at the end of inhale",
+  "kind": "word part"
+ },
+ "syl:tive": {
+  "ipa": "tɪv",
+  "say": "tiv, as at the end of active",
+  "kind": "word part"
+ },
+ "syl:pose": {
+  "ipa": "poʊz",
+  "say": "poze, as at the end of impose",
+  "kind": "word part"
+ },
+ "syl:pand": {
+  "ipa": "pænd",
+  "say": "pand, as at the end of expand",
+  "kind": "word part"
+ },
+ "syl:tend": {
+  "ipa": "tɛnd",
+  "say": "tend, as at the end of extend",
+  "kind": "word part"
+ },
+ "syl:ma": {
+  "ipa": "mə",
+  "say": "muh, as in the middle of submarine",
+  "kind": "word part"
+ },
+ "syl:rine": {
+  "ipa": "ɹin",
+  "say": "reen, as at the end of submarine",
+  "kind": "word part"
+ }
+}
