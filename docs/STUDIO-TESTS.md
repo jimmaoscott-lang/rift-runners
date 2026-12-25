@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 197: AI Studio's mic ideas, checked against the code (Studio c9fefcf, December 25)
+
+No game test and no change. Mr. Scott asked AI Studio for mic ideas and asked Claude to judge them. The verdict is on one page: [Parked Mic Fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md).
+
+| Rank | Finding | How sure |
+|---|---|---|
+| 3 | The Rift Seal does not use the Spanish voice fit or saved voice fits, so the Forge and the Seal judge the same student differently | Sure (read in the code) |
+| 3 | The loudness step squashes samples above 0.85 and leaves those just below alone, which bends loud peaks | Sure of the code; its effect on scores is not measured |
+| 4 | Seal reading speed counts noise after the sentence as reading time | Sure (read in the code) |
+| 4 | Voice fits are saved per Chromebook, with no tie to the student code | Sure; whether it matters depends on shared devices |
+
+**Decided (Mr. Scott, Dec 25):** record it, change nothing yet. If students have voice trouble once the site is unblocked, Claude brings up the parked list.
+
+**Limits:** read from the code only. No audio was run through the changed steps and no student voices exist yet.
+
+---
+
 ## Test 196: S-444 and S-445 are in and pass (Studio c9fefcf, December 25)
 
 No new problems found.

@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (twenty-ninth part): AI Studio's mic ideas judged and parked
+
+Studio c9fefcf, read only. [Test 197](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- Mr. Scott pasted AI Studio's mic suggestions. Claude checked each against the code. Verdict: [Parked Mic Fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md).
+- **Decided (Mr. Scott):** record it, change nothing. If he reports student voice trouble after the site is unblocked, remind him of that page.
+- Checked again: speech.ts equals studio-code/S-444 plus S-445 applied to a5b1dcb.
+- The short e, o and u file still has not arrived.
+
+**Start here next:** the short e, o and u file when it arrives. Then test Build C (Sonnet).
+
+---
+
 ## Dec 25, 2026 (twenty-eighth part, Opus): S-444 and S-445 pass; mic page rebuilt
 
 Studio c9fefcf, read only. [Test 196](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

@@ -231,6 +231,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Opus, later: battle orders, scout reports and Seal passages for Worlds 4 to 8
 
 ## On hold
+- [ ] **Parked mic fixes (Mr. Scott, Dec 25: no changes yet).** Open when he reports student voice trouble after the site is unblocked: [MIC-PARKED-FIXES.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md). One question for him there: do students share Chromebooks across periods?
 - Phone layout and progress that follows a student between devices
 - Cut scenes and story scripts: paused until the end, then redone as static files
 - Unreal Engine move

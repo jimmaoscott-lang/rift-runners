@@ -121,6 +121,7 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `tools/` | Decodability checker and other helpers |
 | `studio-code/` | Code Claude prewrote and tested for AI Studio to copy, one folder per prompt |
 | `docs/TEACHER-REPORT.md` | The teacher report plan: student codes, records to the teacher's Sheet, the Rift Scan baseline, the hub |
+| `docs/MIC-PARKED-FIXES.md` | Mic fixes judged worth doing and parked (Dec 25). Bring them up if Mr. Scott reports student voice trouble |
 | `docs/LEVEL-WORKFLOW.md` | The stages every new level goes through (map first from W5-L1) |
 | `docs/CUTSCENE-SCRIPTS.md` | Every cutscene's words (voice, captions, Spanish) and the check of each against the game. Built by `tools/cutscenes/build.py`; edit `tools/cutscenes/scripts_source.py`, never the generated files |
 | `test-links.html` | Mr. Scott's bookmark page: every listening, speaking and project page. Add any new test page here, and also to the copy list in `.github/workflows/deploy.yml` ("Put the website together"), or the page is not published |
