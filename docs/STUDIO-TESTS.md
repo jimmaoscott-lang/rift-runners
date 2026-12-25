@@ -19,7 +19,7 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 | "explainer" for explorer, with S-443 | 0 | 0 | 10 |
 | explorer read right, both copies | 8 | 1 | 1 |
 
-S-443 against 11,489 answers saved from earlier tests, in three mic modes: 0 different. Lint and build pass. `s381.test.mts` (16 of 20) and `s404.test.mts` (11 of 12) give the same results with and without S-443; the failures are on the Studio as it is, in tests written for older builds.
+S-443 against 11,489 answers saved from earlier tests, in three mic modes: 0 different. Lint and build pass. `s404.test.mts` 12 of 12 (BASE ea4c66b). `s381.test.mts` 18 of 20 (BASE 0c465c4), the same on the Studio as it is: the other two checks expect the rule cards and the "torches" score from before later prompts changed them on purpose. Both need BASE to be that old Studio; with a new one the word list is empty and checks pass without testing anything.
 
 **Left as is:** "explore" for explorer still passes for 6 of 10 robot voices, because the two sound almost the same to the checker (known since S-381). "Misunnerstand" is a miss for 3 of 10; watch for it with real students. Tap mode is the firm check for both.
 
