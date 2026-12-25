@@ -17,6 +17,120 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 <!-- Moved December 24, 2026 (Test 190): S-406, S-411, S-424, S-425 and S-431 to S-433, all tested. -->
 
+<!-- Moved December 25, 2026 (Test 192): the Keeper Throne Words batch, S-434 to S-436, all tested. -->
+
+## S-434: Keeper Throne words, locks and scenes
+
+Status: tested (Test 192, Dec 25). Do not run again.
+Prewritten code: yes, [studio-code/S-434](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-434)
+Goes with: W7-L5 stage 3 (Build A, Words). First in the batch. No sync.
+
+Why: The boss level reviews all of World 7: its words, four locks and scene captions.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-434: Keeper Throne words, locks and scenes. Do only this task. S-433 must already be built (it is).
+
+This is prewritten code: copy studio-code/S-434 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/TitleScreen.tsx, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-434.patch.
+Leave alone: every other file. The Keeper Throne painting is already in src/assets/images; do not change it. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 7 Level 5 is Keeper Throne, the World 7 boss level, with 64 real words and 12 made-up words from Claude's list only, all from World 7 Levels 1 to 4, and four Rift Locks: -ed, -ly, re-, and -tion with -sion. (Claude, Dec 25, S-434)
+- The Shifting Sands mic stays as it is. The vowel slips it cannot hear are left to tap mode. Add no extra Sound check and no stricter rule. (Mr. Scott, Dec 24)
+- Keeper Throne: Mr. Scott approved the map, the boss rule (the Vault Keeper turns to sand for 3 seconds at two thirds and at one third of its health, and an Ion Beam hit makes it solid), Keeper health 4,400 to start, the name Phase Sniper, and both looks. No skulls, no bones. (Mr. Scott, Dec 24)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-434: Keeper Throne words, locks and scenes (studio-code/S-434)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and AI Studio reports every edit found.
+2. The title page shows World 7 with Level 5, Keeper Throne. It looks like Shifting Sands until S-438. That is fine.
+3. Start it: the four locks say -ed, -ly, re-, then -tion, -sion.
+4. Do not sync yet. Run S-435.
+
+Claude tests after: Studio equals studio-code/S-434; s434_435.test.mts after S-435; `w7l5_words_play.py` at both sizes.
+
+---
+
+## S-435: Keeper Throne battle orders and Rift Seal
+
+Status: tested (Test 192, Dec 25). Do not run again.
+Prewritten code: yes, [studio-code/S-435](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-435)
+Goes with: W7-L5 stage 3 (Build A, Words). Run after S-434. No sync.
+
+Why: 48 battle orders and the boss level's Rift Seal, "The Last Throne".
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-435: Keeper Throne battle orders and Rift Seal. Do only this task. S-434 must already be built.
+
+This is prewritten code: copy studio-code/S-435 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/riftSeal.ts: use the .edits.txt file with the same name.
+Do not copy S-435.patch or s434_435.test.mts.
+Leave alone: every other file. Every older order and Seal must stay as it is. Do not change the Rift Seal screen or its pay. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Keeper Throne cards call the Vault Keeper "the keeper", the Vault Drake "the vault drake" or "the drake", the Phase Sniper "the sniper", and the Ion Beam "the ion beam". (Claude, Dec 25, S-435)
+- The Keeper Throne Rift Seal is "The Last Throne". (Claude, Dec 25, S-435)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-435: Keeper Throne battle orders and Rift Seal (studio-code/S-435)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and AI Studio reports every edit found.
+2. Play Keeper Throne to Wave 3: a Battle Order opens. A few of its words use the robot voice until S-436.
+3. Do not sync yet. Run S-436.
+
+Claude tests after: Studio equals studio-code/S-435; s434_435.test.mts 8 of 8.
+
+---
+
+## S-436: Keeper Throne card word clips
+
+Status: tested (Test 192, Dec 25). Do not run again.
+Prewritten code: no (audio only)
+Goes with: W7-L5 stage 3 (Build A, Words). Run after S-435. **Sync now.** Uses voice credits (26 clips).
+
+Why: Students can tap any word on a card. These 26 card words have no recorded voice yet. The level's own words and tap choices all have one.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-436: record 26 new clips into words2. Audio only: change no code. Do only this task. S-435 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has (1064).
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w7l5-card-ipa.json in the rift-runners repo: 26 keys. Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound. The keys are: across, beats, corner, dent, drakes, fits, follows, fool, helper, keeper, older, oldest, powers, reports, rested, sees, slowest, sniper, spotted, strength, tried, very, waited, waiting, wings, wishing.
+   Watch these:
+   - sees, wings, powers and follows end in a z sound. drakes, beats, fits and reports end in a clear s.
+   - rested, spotted and waited have two beats and end in "id". tried has one beat and ends in d.
+   - strength keeps every sound: str, eng, k, th. The th is at the end.
+   - oldest and slowest end in a clear st. older is OHL-der.
+   - reports is ree-PORTS, loud at the end. fool rhymes with cool, never "full".
+2. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 26 more "en" clips than before you started (1090). None of the 26 new keys may appear on a FAIL line.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-436: Keeper Throne card word clips (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words2 has 26 more clips and words/ is closed. If it left any clip out, tell Claude which ones.
+2. In Keeper Throne, open a Battle Order and tap its words: each plays the recorded voice.
+3. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
+
+Claude tests after: words2 gains exactly the 26 keys at its end, nothing else moved; `CLIPS=1` s434_435.test.mts 9 of 9; `CLIPS=1` `w7l5_words_play.py`; rebuild the listening page (stage 4).
+
+---
+
 ## The mic batch from Mr. Scott's testing of S-430 (Dec 24, Test 189)
 
 Three prompts, in this order: **S-431, S-432, S-433**. Run them after S-424 and S-425 (both are in the Studio, 80d5231). One sync, after S-433. The code was tested on Studio 80d5231, each prompt on top of the one before.

@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 192: the Keeper Throne Words batch, S-434 to S-436 (Studio 1a02511, December 25); W7-L5 stages 3 and 4
+
+All three prompts pass. No problem is ranked 1, 2 or 3. The live site is on this build. Limits: no audio by ear, no real mic, no Chromebook.
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| Code against studio-code S-434 and S-435 | the same, all 7 files; no other code file changed |
+| BUILD.md lines and session log entries | in |
+| `s434_435.test.mts` with clips | 9 of 9 |
+| S-436 | all 26 clips are in words2 (1,090 now); every older word clip sounds the same as before; words/ is closed |
+| check:audio | 199 old problem clips, the same as before; none of the 26 new ones |
+| Saved mic answers, 11,036 lines, 3 modes | 0 different |
+| `w7l5_words_play.py` with clips, three parts | 75 of 75 at 1366 x 768 and 75 of 75 at 1093 x 614 |
+| The Rift Seal in the browser (`w7l5_play.py`, new part `s`) | 3 of 3 at both sizes: "The Last Throne" opens before the Final Wave |
+
+**Ranked**
+
+1. **(Rank 4, sure of the measurement) Four new clips have near silence before the word:** oldest (about a third of a second), dent and tried (a quarter), beats (a sixth). The sound is there; the word just comes late. Re-record only the ones that bother Mr. Scott when he listens.
+2. **(Rank 4, for stage 6) The three new pictures have white areas the background cutter cannot reach.** They match the art list and look right. After S-437 each one needs its spots in SPRITE_HOLES (src/game/sprites.ts), or white patches show. From `sprite_holes.py`: Phase Sniper (0.469, 0.44); Vault Drake (0.678, 0.699); Vault Keeper (0.29, 0.46), (0.896, 0.619) and (0.887, 0.766). Check them in the game at stage 6 and put them in Build C.
+
+**Page rebuilt (stage 4):** the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) has a Keeper Throne section. Changed only shows exactly the 26 new clips, all 26 play, and Copy my list works at both sizes. The level's own words and choices were heard on Levels 1 to 4. The [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) did not need a rebuild: this level adds no cards.
+
+**Not run:** the map edges at the two short window sizes, because the level still stands on Shifting Sands' map until S-438.
+
+---
+
 ## Test 191: Shifting Sands closed (Studio ae3b413, December 24); W7-L4 stage 9
 
 - **Mr. Scott closed the level** and chose to leave the mic as it is (choice (a) in Test 190). He did not report his Normal and Expert results, so no winning plan of his is saved; if he finds a problem in play, it reopens as a fix prompt.

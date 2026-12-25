@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (twenty-fourth part, Opus): the Keeper Throne Words batch passes; listening page rebuilt (W7-L5 stages 3 and 4)
+
+Studio 1a02511, read only. [Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Pass:** S-434, S-435, S-436. Code the same as the prewritten code, unit test 9 of 9, browser 75 of 75 at both sizes, 26 of 26 clips, no older clip changed. Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+- **Listening page:** rebuilt with a Keeper Throne section; Changed only shows the 26 new clips. The learning card page needed nothing.
+- **Rank 4:** oldest, dent, tried and beats start late. His ear decides.
+- **The three sprites are in the Studio** (a627dd6) and match the art list. Their white spots are measured in Test 192 for Build C.
+- **Tools:** `tools/studio-tests/w7l5/cardwords.mts`, `tools/word-sound-check/extras/x000000000.json`.
+- Not tested: audio by ear, a real mic, a Chromebook.
+
+**Start here next (Opus):** once Mr. Scott has synced S-437 to S-440, the stage 6 test, then Build C with his listening list.
+
 ## Dec 25, 2026 (twenty-third part, Opus): W7-L5 Keeper Throne stage 2, the prewrite and the prompts
 
 Studio 28b7d43, read only. No test report: nothing in the Studio changed.

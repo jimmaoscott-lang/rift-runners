@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 28b7d43).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 1a02511).
 
 **Where the game is:** 35 of 41 levels are built. Shifting Sands (World 7 Level 4) is closed. 6 levels are left: one in World 7, five in World 8.
 
@@ -8,9 +8,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 - [x] K1. (Done Dec 24: yes to all five) Claude's questions about Keeper Throne.
 - [x] K2. (Done Dec 24; traced, no redo needed) The map.
-- [ ] **K4. Next: the Words batch.** In AI Studio say "Run S-434", check its Done when list, then S-435, then S-436. Sync once, after S-436. The prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Then tell Claude, who rebuilds the listening page.
-- [ ] K3. Any spare AI Studio time, and before K5: the three sprites, [art list W7-L5-B to D](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W7.md) (Phase Sniper, Vault Drake, the Vault Keeper). Paste the banking rules, then each art request. They wait for the World batch.
-- [ ] K5. The World batch: S-437, S-438, S-439, **sync**, then S-440, **sync**. Then tell Claude, who tests the level and writes Build C.
+- [x] K4. (Done Dec 25, all pass, [Test 192](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The Words batch, S-434 to S-436.
+- [x] K3. (Done Dec 25) The three sprites. All three match the art list.
+- [ ] **K6. Next: listen to the 26 new clips.** On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) tick Changed only, press Play changed, mark anything Wrong, then Copy my list. Listen for a slow start on oldest, dent, tried and beats. Keep the list and paste it to Claude with K5.
+- [ ] **K5. The World batch.** In AI Studio say "Run S-437", check its Done when list, then S-438, then S-439, and **sync**. Then S-440, and **sync** again. The prompts: [STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Then tell Claude, who tests the level and writes Build C.
 
 ## Done: World 7 Level 4, Shifting Sands
 

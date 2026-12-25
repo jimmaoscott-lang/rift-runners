@@ -1,6 +1,6 @@
 """S-437 to S-439 in headless Chrome: Keeper Throne (W7-L5). Usage: python3 w7l5_play.py WIDTH HEIGHT [PORT] [PARTS]
 PARTS (default abc): a = map, placement, waves, badges; b = Phase Sniper, Vault Drake, the Vault Keeper and Sand Form; c = cards and
-the Rift Seal. The parts are independent, so run them at the same time. Needs dist served on PORT (default 8765). SHOTS env: where
+the Rift Seal; s = the Rift Seal alone (already part of c). The parts are independent, so run them at the same time. Needs dist served on PORT (default 8765). SHOTS env: where
 pictures go."""
 import asyncio, sys, os, json, re
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -132,6 +132,10 @@ async def part_c(b):
       await it.first.click(); await pg.wait_for_timeout(700); t = await txt(pg.locator('[role=dialog]').first) or await pg.evaluate("() => document.body.innerText")
       ck("Rift Intel shows the Keeper and the Drake", 'Vault Keeper' in t and 'Vault Drake' in t, t[:160]); await shot(pg, 'intel')
     await pg.context.close()
+    await part_s(b)
+
+async def part_s(b):
+    # the Rift Seal alone (part s): works as soon as S-435 is in
     pg = await W.open_level(b, Wd, Ht, world=7, level=5, diff='Normal'); await pg.wait_for_timeout(600)
     await pg.evaluate("() => { const e = window.__eng; e.defenders = []; e.creatures = []; e.spawnQueue = []; e.locksReady = true; e.wave = 6; e.phase = 'between'; e.emitSnapshot(); }"); await pg.wait_for_timeout(900)
     seal = pg.locator('[data-testid="rift-seal-open"]')
@@ -157,7 +161,7 @@ async def part_c(b):
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch()
-    for k, f in (('a', part_a), ('b', part_b), ('c', part_c)):
+    for k, f in (('a', part_a), ('b', part_b), ('c', part_c), ('s', part_s)):
       if k in PARTS: await f(b)
     await b.close()
   bad = [n for n, ok in R if not ok]

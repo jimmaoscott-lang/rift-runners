@@ -391,7 +391,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w7_l5_keeper_throne_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W7-L5-B. Phase Sniper (tower sprite)
+### [x] W7-L5-B. Phase Sniper (tower sprite)
 
 - **Where used:** the new tower (code id `phasesniper`, cost 220). Tower bar, Loadout, Level Report, Intel and the map. The World prompt draws its shot.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, one very long, thin bronze barrel on a swivel mount, pointing up and to the right, with a small round glass sight on top of it and a faint pale blue shimmer at the tip. Bronze, dark iron and pale blue.
@@ -404,7 +404,7 @@ Save as src/assets/images/map_w7_l5_keeper_throne_<number>.jpg, 1400 x 782 JPG, 
 Make a game sprite of a Phase Sniper defender for a teen fantasy tower defense game, in the same style as the Ion Beam sprite (the file in src/assets/images/ whose name starts with sprite_ion_beam). A wooden barrel base with iron bands and one small purple gem. On top, one very long, thin bronze barrel on a swivel mount, pointing up and to the right, with a small round glass sight fixed on top of it and a faint pale blue shimmer at the tip of the barrel. Bronze, dark iron and pale blue. A machine only: no person, no hands. No rings, no dish, no spark, no symbols, no letters. Front view. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_phase_sniper_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W7-L5-C. Vault Drake (creature sprite)
+### [x] W7-L5-C. Vault Drake (creature sprite)
 
 - **Where used:** the new fast flier (code id `vaultdrake`, health 300). Called "the vault drake" or "the drake" on the cards. Shots pass through it until an Ion Beam makes it solid for a moment.
 - **Must show:** a small, lean drake (a little dragon) with wide wings, made of pale blowing sand like the Sand Wraith: the wing edges and the tail break up into loose grains. Two small purple rift lights for eyes. Flying, facing right, seen from the side and a little above.
@@ -417,7 +417,7 @@ Make a game sprite of a Phase Sniper defender for a teen fantasy tower defense g
 Make a game sprite of a Vault Drake creature for a teen fantasy tower defense game, in the same style as the Sand Wraith sprite (the file in src/assets/images/ whose name starts with sprite_sand_wraith). A small, lean drake, a little dragon, with wide wings spread in flight, made of pale blowing sand. The edges of its wings and the end of its tail break up into loose grains of sand. A narrow head with two small purple glowing eyes. No skull, no bones, no fire. Flying, seen from the side and a little above, facing right. Fierce, not cute: no smile, no cartoon eyes. Hand-inked dark outline that stays dark and closed all the way round even though the body is pale, rich painterly color, warm sand tones. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text. Save as src/assets/images/sprite_vault_drake_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W7-L5-D. The Vault Keeper (boss sprite)
+### [x] W7-L5-D. The Vault Keeper (boss sprite)
 
 - **Where used:** the World 7 boss (code id `vaultkeeper`, health 4,400, drawn 1.6 times a normal creature). Called "the keeper" on the cards. Twice in the fight it turns to sand for 3 seconds; the code draws that by fading the sprite.
 - **Must show:** a giant statue of old gold and stone that has stood up from the throne and walks: broad shoulders, a tall plain helm with no face (a smooth gold mask with two purple rift lights for eyes), a long robe of carved stone, and a heavy ring of keys in one hand. Thin purple rift light in the cracks of the stone. Walking, facing right, seen from the side and a little above.
