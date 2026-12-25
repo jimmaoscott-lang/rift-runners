@@ -6,6 +6,9 @@
 //   GET  /health            -> { ok: true } when the Azure key works
 //   POST /check?ref=word     body: 16 kHz mono 16-bit WAV, under 6 seconds
 //                            -> { ok, status, heard, word: { accuracy, error, phonemes: [{ p, score, best: [{ p, score }] }] } }
+//   POST /hear              body: the same kind of recording as /check. Mic test page only (Dec 25); the game never calls it.
+//                            Azure is not told the word, so it writes down what it thinks was said.
+//                            -> { ok, status, guesses: ['explainer', ...] } best guess first
 //   POST /passage?ref=text   body: 16 kHz mono 16-bit WAV, under 30 seconds (one sentence read aloud,
 //                            World 8 story cards and the Rift Seal, Session 14)
 //                            -> { ok, status, heard, words: [{ w, accuracy, error, phonemes }] } in reading order,
@@ -135,6 +138,19 @@ export default {
       // 429 = free hours used up or too many at once. The game falls back to Chrome.
       if (!az.ok) return reply({ ok: false, error: 'azure-' + az.status }, az.status === 429 ? 429 : 502, origin);
       return reply(trim(await az.json()), 200, origin);
+    }
+    if (url.pathname === '/hear' && request.method === 'POST') {
+      const audio = await request.arrayBuffer();
+      if (audio.byteLength < 1000 || audio.byteLength > MAX_BYTES) return reply({ ok: false, error: 'bad-audio' }, 400, origin);
+      const az = await fetch('https://' + region + '.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed&profanity=masked', {
+        method: 'POST',
+        headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', 'Accept': 'application/json' },
+        body: audio
+      });
+      if (!az.ok) return reply({ ok: false, error: 'azure-' + az.status }, az.status === 429 ? 429 : 502, origin);
+      const j = await az.json();
+      const guesses = (j.NBest || []).map(function (n) { return String(n.Lexical || '').toLowerCase().trim(); });
+      return reply({ ok: true, status: j.RecognitionStatus || 'Unknown', guesses: guesses.filter(function (g, i) { return g && guesses.indexOf(g) === i; }) }, 200, origin);
     }
     if (url.pathname === '/passage' && request.method === 'POST') {
       const ref = String(url.searchParams.get('ref') || '').replace(/\s+/g, ' ').trim();
