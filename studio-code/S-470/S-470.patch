@@ -1,6 +1,44 @@
+diff -ru /home/user/work/s469/src/balance/sim.ts /home/user/work/s470/src/balance/sim.ts
+--- a/src/balance/sim.ts	2026-12-26 20:58:04.504837851 +0000
++++ b/src/balance/sim.ts	2026-12-26 21:07:12.211944260 +0000
+@@ -968,7 +968,7 @@
+     type: DefenderType
+   ): { x: number; y: number; s: number; valid: boolean; reason?: string; kind: 'tower' | 'trail' } {
+     const cfg = this.getDefenderDef(type);
+-    const nearest = this.nearestAny(wx, wy);
++    const nearest = cfg.kind === 'trail' ? this.laterPass(wx, wy, this.nearestAny(wx, wy)) : this.nearestAny(wx, wy);
+ 
+     if (cfg.kind === 'trail') {
+       const px = nearest.x;
+@@ -1859,6 +1859,25 @@
+     this.spawnQueue.sort((a, b) => a.at - b.at);
+   }
+ 
++  // S-470: a road that crosses itself (Null Field). When the nearest point is in the first quarter of the road and the same road comes
++  // back within 34 px, a road trap belongs to the later pass. No other level has such a spot. The game and the Balance Lab do the same.
++  private laterPass<T extends { x: number; y: number; s: number; dist: number }>(x: number, y: number, near: T): T {
++    if (near.s >= TRAIL_MIN_PROGRESS || near.dist > 68) return near;
++    const road = this.paths.find((p) => p.nearestPoint(x, y).dist === near.dist) || this.paths[0];
++    let best = near;
++    let bestDist = 34;
++    for (let s = near.s + 0.2; s <= 1; s += 0.002) {
++      if (s < TRAIL_MIN_PROGRESS) continue;
++      const p = road.pointAt(s);
++      const dist = Math.hypot(p.x - x, p.y - y);
++      if (dist < bestDist) {
++        bestDist = dist;
++        best = { ...near, x: p.x, y: p.y, s, dist };
++      }
++    }
++    return best;
++  }
++
+   // S-161: every road, the road a spawn inherits, and the wave's closest call.
+   paths: SmoothPath[] = [];
+   _spawnPathCtx = 0;
 diff -ru /home/user/work/s469/src/data/buildGround.ts /home/user/work/s470/src/data/buildGround.ts
 --- a/src/data/buildGround.ts	2026-12-26 20:51:26.000000000 +0000
-+++ b/src/data/buildGround.ts	2026-12-26 20:58:50.426417061 +0000
++++ b/src/data/buildGround.ts	2026-12-26 21:07:12.201224981 +0000
 @@ -3549,8 +3549,99 @@
      [55, 147],
    ];
@@ -105,7 +143,7 @@ diff -ru /home/user/work/s469/src/data/buildGround.ts /home/user/work/s470/src/d
  export const BUILD_PADS: Record<string, Array<[number, number]>> = {
 diff -ru /home/user/work/s469/src/data/level1.ts /home/user/work/s470/src/data/level1.ts
 --- a/src/data/level1.ts	2026-12-26 20:58:04.503752689 +0000
-+++ b/src/data/level1.ts	2026-12-26 20:58:50.421668224 +0000
++++ b/src/data/level1.ts	2026-12-26 21:07:12.197930644 +0000
 @@ -16586,6 +16586,158 @@
    },
  };
@@ -326,14 +364,49 @@ diff -ru /home/user/work/s469/src/data/level1.ts /home/user/work/s470/src/data/l
 +  // Expert. Do not change without Claude.
 +  balance: { easy: 0.16, normal: 0.4, hard: 0.52, expert: 0.56 },
 +  countScale: { expert: 1.1 },
-+  enemiesSummary: 'Fast Null Swarms that a zap can not hurt, and slow Mirror Knights that a beam can not hurt',
++  enemiesSummary: 'Fast, zap-proof Null Swarms and slow, light-proof Mirror Knights',
  };
  
  // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
 diff -ru /home/user/work/s469/src/game/CanvasBattleEngine.ts /home/user/work/s470/src/game/CanvasBattleEngine.ts
 --- a/src/game/CanvasBattleEngine.ts	2026-12-26 20:58:04.527712880 +0000
-+++ b/src/game/CanvasBattleEngine.ts	2026-12-26 20:58:50.434968797 +0000
-@@ -17629,7 +17629,8 @@
++++ b/src/game/CanvasBattleEngine.ts	2026-12-26 21:07:12.211451145 +0000
+@@ -1185,7 +1185,7 @@
+   ): { x: number; y: number; s: number; valid: boolean; reason?: string; kind: 'tower' | 'trail' } {
+     const cfg = DEFENDERS[type];
+     // S-161: check against the nearest road (a level can have two).
+-    const nearest = this.nearestRoad(wx, wy);
++    const nearest = cfg.kind === 'trail' ? this.laterPass(wx, wy, this.nearestRoad(wx, wy)) : this.nearestRoad(wx, wy);
+ 
+     if (cfg.kind === 'trail') {
+       const px = nearest.x;
+@@ -2423,6 +2423,25 @@
+     this.emitSnapshot();
+   }
+ 
++  // S-470: a road that crosses itself (Null Field). When the nearest point is in the first quarter of the road and the same road comes
++  // back within 34 px, a road trap belongs to the later pass. No other level has such a spot. The game and the Balance Lab do the same.
++  private laterPass<T extends { x: number; y: number; s: number; dist: number }>(x: number, y: number, near: T): T {
++    if (near.s >= TRAIL_MIN_PROGRESS || near.dist > 68) return near;
++    const road = this.paths.find((p) => p.nearestPoint(x, y).dist === near.dist) || this.paths[0];
++    let best = near;
++    let bestDist = 34;
++    for (let s = near.s + 0.2; s <= 1; s += 0.002) {
++      if (s < TRAIL_MIN_PROGRESS) continue;
++      const p = road.pointAt(s);
++      const dist = Math.hypot(p.x - x, p.y - y);
++      if (dist < bestDist) {
++        bestDist = dist;
++        best = { ...near, x: p.x, y: p.y, s, dist };
++      }
++    }
++    return best;
++  }
++
+   // S-161: the nearest point on any road (a level can have two). Same fields as SmoothPath.nearestPoint.
+   private nearestRoad(x: number, y: number): { x: number; y: number; s: number; dist: number; pathIdx: number } {
+     let best = { ...this.path.nearestPoint(x, y), pathIdx: 0 };
+@@ -17629,7 +17648,8 @@
      // S-438: on Keeper Throne it sits on the wall to the right of the door, clear of the steps, the road and the boss's name bar.
      const riftOnWall = this.level.id === 'w7-l5';
      // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
@@ -343,25 +416,25 @@ diff -ru /home/user/work/s469/src/game/CanvasBattleEngine.ts /home/user/work/s47
      this.drawWorldPill(
        ctx,
        riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftOnRock ? this.riftPos.x - 189 : this.riftPos.x + 28,
-@@ -17653,11 +17654,13 @@
+@@ -17653,11 +17673,13 @@
      const anchorRightOfLamp = this.level.id === 'w7-l5';
      // S-453: Rift Edge's roads come in from the right and the Warden stands on the left, so the badge sits up and to the left of both.
      const anchorLeftOfWarden = this.level.id === 'w8-l1';
-+    // S-470: on Null Field the road comes in from above and the Warden stands on the right, so the badge sits over the crates.
-+    const anchorOverCrates = this.level.id === 'w8-l2';
++    // S-470: on Null Field the road comes in from above and the Warden stands on the right, so the badge sits under the lamp's foot, a little to the left.
++    const anchorUnderLamp = this.level.id === 'w8-l2';
      const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
      this.drawWorldPill(
        ctx,
 -      anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : anchorLeftOfWarden ? this.campPos.x - 226 : this.campPos.x,
 -      anchorRightOfLamp ? this.campPos.y - 54 : anchorLeftOfWarden ? this.campPos.y - 76 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
-+      anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : anchorLeftOfWarden ? this.campPos.x - 226 : anchorOverCrates ? this.campPos.x + 134 : this.campPos.x,
-+      anchorRightOfLamp ? this.campPos.y - 54 : anchorLeftOfWarden ? this.campPos.y - 76 : anchorOverCrates ? this.campPos.y - 86 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
++      anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : anchorLeftOfWarden ? this.campPos.x - 226 : anchorUnderLamp ? this.campPos.x - 60 : this.campPos.x,
++      anchorRightOfLamp ? this.campPos.y - 54 : anchorLeftOfWarden ? this.campPos.y - 76 : anchorUnderLamp ? this.campPos.y + 90 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
        anchorLabel,
        this.anchor <= 6 ? '#fb7185' : '#38e0ff',
        '#ecfeff'
 diff -ru /home/user/work/s469/src/game/sprites.ts /home/user/work/s470/src/game/sprites.ts
 --- a/src/game/sprites.ts	2026-12-26 20:58:04.528648833 +0000
-+++ b/src/game/sprites.ts	2026-12-26 20:58:50.426679629 +0000
++++ b/src/game/sprites.ts	2026-12-26 21:07:12.201452913 +0000
 @@ -162,7 +162,7 @@
    'w7-l4': '/src/assets/images/map_w7_l4_shifting_sands_1798099627608.jpg', // S-421
    'w7-l5': '/src/assets/images/map_w7_l5_keeper_throne_1798154550000.jpg', // S-438

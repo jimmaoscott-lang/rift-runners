@@ -242,7 +242,7 @@ export const W8_LEVEL2: LevelConfig = {
   // Expert. Do not change without Claude.
   balance: { easy: 0.16, normal: 0.4, hard: 0.52, expert: 0.56 },
   countScale: { expert: 1.1 },
-  enemiesSummary: 'Fast Null Swarms that a zap can not hurt, and slow Mirror Knights that a beam can not hurt',
+  enemiesSummary: 'Fast, zap-proof Null Swarms and slow, light-proof Mirror Knights',
 };
 
 // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.

@@ -1,6 +1,6 @@
 diff -ru /home/user/work/s470/src/data/scoutReports.ts /home/user/work/s471/src/data/scoutReports.ts
 --- a/src/data/scoutReports.ts	2026-12-26 20:36:51.000000000 +0000
-+++ b/src/data/scoutReports.ts	2026-12-26 20:59:43.383696624 +0000
++++ b/src/data/scoutReports.ts	2026-12-26 21:07:12.483514506 +0000
 @@ -515,4 +515,32 @@
        text: 'A rune golem or two will lead the last wave, with rift wraiths and glass spiders behind it. A void hulk or two, shadow twins, a vault drake or two and jets will come next. The scouts packed up the tents and moved them far back from the road.',
        named: ['runegolem', 'riftwraith', 'crystalspider', 'voidhulk', 'shadowtwin', 'vaultdrake', 'jettrooper'] },

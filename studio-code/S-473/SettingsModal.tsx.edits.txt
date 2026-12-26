@@ -1,0 +1,43 @@
+EDITS FOR src/components/SettingsModal.tsx  (2 edits)
+Written and tested by Claude on Studio commit 9656c90 plus the prompts before S-473. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 59) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  baselinePartsDone,
+  skipDueScan,
+} from '../lib/riftScan';
+import {
+  copyReportText,
+  getStudentCode,
+----- REPLACE it with this exact text -----
+  baselinePartsDone,
+  skipDueScan,
+} from '../lib/riftScan';
+import { StartFreshPanel } from './StartFreshPanel';
+import {
+  copyReportText,
+  getStudentCode,
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 1914; inside: export const SettingsModal: React.FC<SettingsModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  </>
+                )}
+
+                {/* Builder-only Difficulty Dials */}
+                {builderMode && (
+                  <div className="space-y-3 rounded-xl border border-amber-400/35 bg-slate-900/75 p-3.5">
+----- REPLACE it with this exact text -----
+                  </>
+                )}
+
+                {/* S-473: Builder Mode only. */}
+                {builderMode && <StartFreshPanel />}
+
+                {/* Builder-only Difficulty Dials */}
+                {builderMode && (
+                  <div className="space-y-3 rounded-xl border border-amber-400/35 bg-slate-900/75 p-3.5">
+----- END EDIT -----
