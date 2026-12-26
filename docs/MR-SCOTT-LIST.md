@@ -22,7 +22,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R5i. (Done Dec 26: waiting for the prompt fixed the amber first word; [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 5 confirmed.) Until the fix is in, wait for "Read the whole phrase." before reading.
 - [ ] R5j. With your next batch: run S-462, the scout report hearing help. Prompt: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
 - [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
-- [x] R7. (Done Dec 26: Normal won, Anchor 20 of 20, 3 stars, 81% first try, mic words and phrases read; [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).) One question left: did the voice say "Final wave" at the last wave before the win screen, or when a bonus wave launched?
+- [x] R7. (Done Dec 26: Normal won, Anchor 20 of 20, 3 stars, 81% first try, mic words and phrases read; [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).)
 - [ ] R9. Playtest on the [published site](https://jimmaoscott-lang.github.io/rift-runners-studio/) in Chrome from now on. Tell Claude only if the music stops or weapon sounds go wrong there.
 - [ ] R8. Optional: play one World 7 level on Hard with no reading during waves. Tell Claude only if it is easy.
 
