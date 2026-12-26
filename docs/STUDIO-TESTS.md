@@ -28,6 +28,12 @@ S-459, S-460 and S-461 are synced and all three pass. Mr. Scott is playing Rift 
 
 **Decided (Mr. Scott, Dec 26):** problem 2 is closed. Hear stays word by word; no recorded clips for the reports.
 
+**Added later, Dec 26 (Mr. Scott's phrase reads; code read only, the speech checker cannot be reached from Claude's computer).** His headset is wired, so the wireless headset guess in problem 1 is ruled out. New report: three phrases marked amber words he read correctly, and every amber word was at the start of its phrase: "the impact" in "the impact of a blast", "a" in "a subway under the camp", "transmit" in "transmit the next report".
+
+5. **(Rank 2, likely, not proven) A phrase read loses its first half second or more.** After SAY IT is pressed the mic opens, then `sealReading.ts` spends 0.5 seconds learning the room noise (`settleMs: 500`) and throws that sound away. Only then does the card say "Read the whole phrase." A reader who starts speaking at the press loses the first word or part of it. This fits all three reports. "a" can only go amber when the checker did not hear it at all (`phraseMisses` lets small words pass unless they are skipped), so saying it with a short or long a could make no difference. It matters for students: a correct read is marked wrong, and they will start speaking at the press just as he did. Fix to prewrite and test with robot voices: keep the settle sound as lead-in, or hold the button on "Wait" until listening starts. The hand check: wait for "Read the whole phrase." before speaking. If the first word stops going amber, this is the cause.
+6. **(Rank 3, cause not known) The single word "invent" on the mic passed only when said with a pause, "in, vent".** This is the Forge's word check, a different path from phrases. Not tested.
+7. **(Sure, no change) Slow internet is not the cause.** The whole recording is sent after the read ends. A slow or dropped connection gives "The checker missed that one" or a switch to the sound choices; it cannot turn a word amber.
+
 **Not done:** new golden plans for Worlds 4 to 8 with robot v3.3. **New tools:** `tools/studio-tests/t206/scout_tap.py`, `tools/studio-tests/t206/loadout.py`.
 
 **Mr. Scott checks by hand:** the answers Claude asked for (headset; Hear recording).
