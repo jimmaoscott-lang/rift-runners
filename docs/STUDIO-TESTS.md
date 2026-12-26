@@ -4,6 +4,38 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 207: the mic and sound fixes are written and tested, and Rift Edge is closed (Studio 7c82bbf, December 26); prompts S-463 and S-464
+
+No new sync: the Studio is still 7c82bbf (lint and build pass). This test is about the fixes for Test 206, problems 5, 8, 9 and 10. The code was written and tested on a scratch copy and waits in [studio-code/S-463](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-463) and [studio-code/S-464](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-464). Limits: robot voices only, no real mic, no audio by ear, no Chromebook, no real TV. The speech checker was reached directly this time, so the robot readings were scored by the real checker.
+
+**Ranked (all four have a fix written; none is in the game until S-463 and S-464 are run)**
+
+1. **(Rank 2, cause proven with robot voices, fixed by S-463) A phrase read lost its first word when the reader spoke at the press** (Test 206, problem 5). Two robot voices read the 16 Rift Edge phrases through the game's own recorder and the live checker. Speaking at the press, the build in the game passes 0 of 32 and loses the first word 32 times. With the fix it passes 30 of 32 and loses the first word 0 times. The fix keeps the half second that was thrown away, and the card opens the mic when it shows, so the mic is ready before the press.
+2. **(Rank 2, a real fault found and proven; likely the cause of his two cases; fixed by S-463) "phrase: no-mic" on a good read** (Test 206, problem 9). Test 206 said this note means the mic did not open in 10 seconds. That was wrong. The 10 second alarm also fired when the mic had opened, the read was over and the checker's answer came after the 10 second mark. A phrase read that waits 4 seconds of quiet and then sends itself ends 8 to 10 seconds after the press, so a slow answer lands right on the alarm. His internet was slow that day, which makes a late answer more likely. Shown in a test: read over at 8 seconds, answer at 12, the old build says no-mic and the new one scores the read. The Rift Seal and Rift Scan had the same fault and get the same fix. S-463 also makes the phrase read borrow the Forge's open mic (no close and reopen) and ask again when a mic request gets no answer in 4 seconds.
+3. **(Rank 2, reproduced, fixed by S-464) A word whose sound fails to download was skipped in silence** (Test 206, problem 8). With the fix a failed download is tried twice more, a backup voice says the word if all three fail, and a scout report fetches its clips when the card opens. Hear on a 38 word report: one download in four failing, 38 of 38 words play (31 before); every other one failing, 38 of 38; every one failing, the browser's voice says all 38.
+4. **(Rank 3, made better by S-463, not gone) Room talk keeps a phrase read from sending itself** (Test 206, problem 10). Quiet is now judged against the reader's own voice. In the test a second voice talked the whole time: the old build sent itself only when that voice was under about 5% of the reader's loudness, the new one up to 10%. A louder room still needs the tap on the button, which the card already asks for. Claude kept the line low on purpose: a higher one could cut off a student who goes quiet on a hard word. No test read was cut off (a 3 second stop, a knock on the desk, a reader who drops to a third of the loudness, a soft reader).
+
+| Check | Result |
+|---|---|
+| Lint, build (scratch copy with both fixes) | pass |
+| The edit files against the tested files | the same, all six files (`apply_edits_check.py`) |
+| Robot voices, first word (`s463_first_word.mts`, 192 readings, about 11 cents) | at the press: old 0 of 32, new 30 of 32; 0.3 seconds after: old 1, new 30; 0.8 seconds after: old 30, new 30. The two misses are a robot's "a concrete wall" |
+| Mic opening and closing (`s463_mic.test.mts`) | new 9 of 9; the old build passes 4 of the same 9 |
+| Room talk (`s463_quiet.test.mts`) | passes; numbers in problem 4 |
+| The Rift Seal read | unchanged (same recording length), apart from the alarm fix |
+| Phrase card in headless Chrome, 1366 x 768 and 1093 x 614 | 8 of 8 at both, console clean |
+| Hear with failing downloads (`s464_hear.py`) | 38 of 38 heard in all three cases |
+
+**Decided (Claude):** when a clip cannot be downloaded after three tries, the browser's own voice says the word. A plain voice is better than a silent word, and it is the backup the game already uses for a word with no clip. The 4 second wait stays. The phrase button says "WAIT..." while the mic opens.
+
+**Rift Edge is closed (stage 9).** Mr. Scott has played Normal, Hard and Expert and read phrases and words on the mic. Health 0.12 / 0.30 / 0.40 / 0.38 with 10% more creatures on Expert. Golden set saved on Studio 7c82bbf with robot v3.3 (`tools/studio-tests/golden_7c82bbf_w8l1.json`): robot's best plan Normal 20 of 20, Hard 18, Expert 19. His exact buy order is not known, so the Lab keeps plan A as the saved best plan. **One condition:** problems 1 to 3 above are ranked 2 and stay open until S-463 and S-464 are built and tested, so the World 8 Level 2 Words batch is not run before they pass. The brief does not wait for them.
+
+**Not done:** new golden plans for Worlds 4 to 7 with robot v3.3 (the older sets were saved with the Lab's old Mega Forge pay). Test 206 problem 6 ("invent") and problem 12 ("Final wave" at a bonus wave) are open, rank 3 and 4.
+
+**Mr. Scott checks by hand, after S-463 and S-464 are in:** the short Done when lists of both prompts, with a headset. They are the first real-voice test of these fixes.
+
+---
+
 ## Test 206: S-459 to S-461, and Mr. Scott's Normal play on the published site (Studio 7c82bbf, December 26); prompt S-462
 
 S-459, S-460 and S-461 are synced and all three pass. Mr. Scott is playing Rift Edge on Normal in Chrome on the published site and sent four things about a phrase card and a scout report. Limits: no audio by ear, no real mic, no Chromebook; Claude's browser cannot hear, it can only see that a sound was started.

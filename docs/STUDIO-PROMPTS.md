@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting: S-462 (Dec 26).** S-447 to S-461 are built and tested (Tests 201 to 206). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
+**Waiting: S-462, S-463 and S-464 (Dec 26), one batch, run in that order, one sync after the last.** S-447 to S-461 are built and tested (Tests 201 to 206). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
 ---
 
@@ -24,9 +24,98 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## Mic and sound fixes (Dec 26, Tests 206 and 207)
+
+Two prompts with prewritten code, **S-463** and **S-464**. Run them after S-462 (below), in number order. Sync once after S-464.
+
+---
+
+## S-463: Phrase reads on the mic: keep the first word, share the Forge's mic, judge quiet by the reader's voice
+
+Status: ready
+Prewritten code: yes, [studio-code/S-463](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-463) (tested on Studio 7c82bbf)
+Goes with: [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problems 5, 9 and 10; [Test 207](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+Why: Mr. Scott read phrases correctly and the first word went amber every time he started speaking at the press. Twice a good read ended with "The mic could not check that one" (phrase: no-mic). With a TV on, the read never sent itself. All three would hit students.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-463: fix three faults in phrase reads on the mic, using Claude's prewritten code. Do only this task.
+
+Read studio-code/S-463/README.md in the jimmaoscott-lang/rift-runners repo (main branch) first.
+
+Files to change: src/lib/speech.ts, src/lib/sealReading.ts, src/lib/phraseCard.ts, src/components/PhraseCard.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else. Above all: scoreAzureWord and every speech rule, the word mic's listening code (listenAzureWithBackup), src/lib/noiseFloor.ts, the Rift Seal and Rift Scan screens, src/data/, src/game/, src/balance/, all words and clips, src/lib/audio.ts.
+
+1. Apply the four edit files from studio-code/S-463/ exactly, in this order. Every FIND text appears once in its file. Keep every space. Do not retype, reorder, rename or improve anything.
+   - speech.ts.edits.txt into src/lib/speech.ts (2 edits)
+   - sealReading.ts.edits.txt into src/lib/sealReading.ts (8 edits)
+   - phraseCard.ts.edits.txt into src/lib/phraseCard.ts (2 edits)
+   - PhraseCard.tsx.edits.txt into src/components/PhraseCard.tsx (5 edits)
+2. If any FIND text is not in its file, stop, change nothing more, and tell Mr. Scott which edit did not fit.
+3. Do not change the look of the phrase card. Two texts change, and both are in the edit file: while the mic opens the button says "WAIT..." and the feedback line says "Wait. The mic is opening."
+4. In BUILD.md, in the speech section, add this line:
+- Phrase reads (S-463): a phrase card borrows the Forge's mic (speech.lendMic) and never opens its own; the card opens the mic when it shows (speech.prepareMic); nothing said after the press is thrown away; the read sends itself after 4 seconds of sound softer than 0.3 of the reader's own loudness; only a mic that never opened ends a read as "no-mic". Do not change these without Claude.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-463: phrase reads keep the first word, share the Forge's mic, and judge quiet by the reader's voice (Claude's prewritten code)".
+
+Must keep working: single words on the mic exactly as before (SAY IT, the Sound check, voice fits, the Spanish voice fit); the Rift Seal and the Rift Scan read aloud; Tap only mode never opens the mic; the phrase card by tap (three choices and Forge); amber words and tapping a word to hear it; phrase pay; the keys 1, 2, 3, F, M and H; save data.
+```
+
+Done when (Mr. Scott checks, with a headset, on Rift Edge):
+1. Lint and build pass, and AI Studio reports that all 17 edits fit.
+2. On a phrase card, press SAY IT and start reading at once. The first word does not go amber on a correct read.
+3. Read three phrases in a row with a word card between them. None ends with "The mic could not check that one".
+4. Read a phrase and stop. About 4 seconds later it checks itself with no tap.
+5. A single word on the mic works as before.
+
+Claude tests after: the four files against studio-code (byte for byte); `tools/studio-tests/s463_464/s463_mic.test.mts` 9 of 9 and `s463_quiet.test.mts`; the robot voice run `s463_first_word.mts` on one voice; the phrase card in headless Chrome at both sizes; the Rift Seal read aloud in headless Chrome.
+
+---
+
+## S-464: No silent words: try a failed sound download again, and fetch a scout report's sounds when it opens
+
+Status: ready
+Prewritten code: yes, [studio-code/S-464](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-464) (tested on Studio 7c82bbf)
+Goes with: [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 8; [Test 207](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Run after S-462.
+
+Why: on a slow connection Hear dropped "faster" and "last" from a scout report, and the first tap on "Jets" was silent. A word whose sound fails to download was skipped with no second try. Every word a student must read can be heard; a weak school connection must not break that.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-464: make word sounds survive a failed download, using Claude's prewritten code. Do only this task.
+
+Read studio-code/S-464/README.md in the jimmaoscott-lang/rift-runners repo (main branch) first.
+
+Files to change: src/lib/audio.ts, src/components/ScoutReportCard.tsx, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: everything else. Above all: every sound file and manifest under public/assets/audio/, the look of the scout report card (S-462's hint line and Hear buttons stay as they are), src/lib/speech.ts, src/data/, src/game/, src/balance/.
+
+1. Apply the two edit files from studio-code/S-464/ exactly. Every FIND text appears once in its file. Keep every space. Do not retype, reorder, rename or improve anything.
+   - audio.ts.edits.txt into src/lib/audio.ts (5 edits)
+   - ScoutReportCard.tsx.edits.txt into src/components/ScoutReportCard.tsx (1 edit)
+2. If any FIND text is not in its file, stop, change nothing more, and tell Mr. Scott which edit did not fit.
+3. Add no sound, change no sound, and change nothing a student sees.
+4. In BUILD.md, in section 5 (Audio), add this line:
+- Word sounds (S-464): a clip download that fails is tried twice more (fetchRangeRetry, 0.3 and 0.9 seconds); if all three fail, the browser's voice says the word; a scout report fetches its clips when the card opens (sound.preloadWords). A word is never skipped in silence.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-464: word sounds retry a failed download, a backup voice, and scout report clips fetched when the card opens (Claude's prewritten code)".
+
+Must keep working: tapping any word plays its recorded clip; Hear and Stop on the report and on the question; Slow blend and tile sounds; rule card sounds; Spanish word clips; the voice volume setting (at 0 nothing plays); save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and AI Studio reports that all 6 edits fit.
+2. On a scout report, press Hear. Every word is read, none skipped.
+3. Tap three words. Each plays on the first tap.
+4. Sync now is not needed for this prompt alone: sync once here, after S-462, S-463 and S-464.
+
+Claude tests after: the two files against studio-code; `tools/studio-tests/s463_464/s464_hear.py` with one download in four failing, every other one failing, and all failing (38 of 38 words heard each time); a tap on a word on a fresh page; no console errors.
+
+---
+
 ## Scout report: hearing help on the question (Dec 26, Test 206)
 
-One small prompt, **S-462**. Sync with the next batch.
+One small prompt, **S-462**. Run it first, before S-463 and S-464 above. One sync after S-464.
 
 ---
 

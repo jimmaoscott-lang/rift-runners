@@ -1,0 +1,50 @@
+EDITS FOR src/lib/phraseCard.ts  (2 edits)
+Written and tested by Claude on Studio commit 7c82bbf. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 18) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export const PHRASE_QUIET_MS = 4000;
+
+----- REPLACE it with this exact text -----
+export const PHRASE_QUIET_MS = 4000;
+/**
+ * S-463: sound softer than this share of the reader's own voice counts as quiet. A TV or a classmate across the room is far
+ * softer at the mic than the reader, so the 4 seconds of quiet can still come in a noisy room.
+ */
+export const PHRASE_VOICE_SHARE = 0.3;
+/** S-463: how fast the reader's loudness is learned, per mic frame: up slowly (a knock on the desk barely moves it), down slower. */
+export const PHRASE_LOUD_UP = 0.1;
+export const PHRASE_LOUD_DOWN = 0.02;
+export const PHRASE_LOUD_FADE = 0.002;
+
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 77) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private lastVoice = 0;
+
+  /** rms: the newest loudness. now: the clock in ms. True once: send the recording. */
+  hear(rms: number, now: number): boolean {
+    if (this.floor.ready() && rms >= this.floor.voiceThreshold()) {
+      this.lastVoice = now;
+      return false;
+    }
+    this.floor.update(rms);
+----- REPLACE it with this exact text -----
+  private lastVoice = 0;
+  private loud = 0; // S-463: the reader's own loudness
+
+  /** rms: the newest loudness. now: the clock in ms. True once: send the recording. */
+  hear(rms: number, now: number): boolean {
+    const line = Math.max(this.floor.voiceThreshold(), this.loud * PHRASE_VOICE_SHARE);
+    if (this.floor.ready() && rms >= line) {
+      this.lastVoice = now;
+      this.loud += (rms - this.loud) * (rms > this.loud ? PHRASE_LOUD_UP : PHRASE_LOUD_DOWN);
+      return false;
+    }
+    this.loud -= this.loud * PHRASE_LOUD_FADE;
+    this.floor.update(rms);
+----- END EDIT -----

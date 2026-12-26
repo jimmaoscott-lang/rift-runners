@@ -90,7 +90,7 @@ One Opus session per level (the brief) is the target. Everything else should fit
 
 ## Where the build is today, in this workflow
 
-Updated December 25, 2026 (W7-L5 closed, World 7 complete; W8-L1 brief written).
+Updated December 26, 2026 (W8-L1 closed; W8-L2 brief written).
 
 | Level | Where it is |
 |---|---|
@@ -112,7 +112,8 @@ Updated December 25, 2026 (W7-L5 closed, World 7 complete; W8-L1 brief written).
 | W7-L3 Gilded Crypt | **Closed Dec 24** (Mr. Scott played it and won Expert on his third try, Anchor 13 of 20; Tests 174 to 176, Studio dfa11ff). Health 0.14 / 0.28 / 0.30 / 0.38 with 10% more creatures on Expert. Every clip passed his listening. S-405 skipped. Golden set saved (tools/studio-tests/golden_dfa11ff_w7l3.json); all 33 older levels unchanged. Open, not holding it: S-404 (the prefix mic rule, about Jan 1), the five prefix cards, and 10 words on the mic after Jan 1. Next level: W7-L4 |
 | W7-L4 Shifting Sands | **Closed Dec 24** (Mr. Scott closed it; Tests 185 to 191, Studio ae3b413). Health 0.20 / 0.28 / 0.38 / 0.40 with 10% more creatures on Expert. The mic stays as it is (his decision). [Brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L4.md) |
 | W7-L5 Keeper Throne (boss) | **Closed Dec 25** (Mr. Scott played Normal and Expert and read 10 words on the mic, no problems; Tests 192 to 200, Studio 41341d5). Health 0.20 / 0.32 / 0.36 / 0.38 with 10% more creatures on Expert; Vault Keeper 4,400. Golden set saved (tools/studio-tests/golden_41341d5_w7l5.json). World 7 complete. The victory video waits for his clips. [Brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W7-L5.md). Next level: W8-L1 |
-| W8-L1 Rift Edge | **Stage 1 done Dec 25** (World 8 gate open; [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)). Mr. Scott said yes to all four questions. **Stage 1b done Dec 25:** health 0.12 / 0.30 / 0.36 / 0.38. **Stage 2 done Dec 25:** S-447 to S-455 are written and tested ([docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). **Stage 3 and the stage 4 pages done Dec 25** ([Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio 833e47f): the code passes, S-456 fixes five clips. Next: his listening list and stage 5, the World batch **Stage 6 done Dec 25** ([Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio 25f4324): passes, no health change. The looks pass ([Test 203](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-456 and Build C (S-457) are still to run. |
+| W8-L1 Rift Edge | **Closed Dec 26** (Mr. Scott played Normal, Hard and Expert and read words and phrases on the mic; Tests 201 to 207, Studio 7c82bbf). Health 0.12 / 0.30 / 0.40 / 0.38 with 10% more creatures on Expert. Golden set saved (tools/studio-tests/golden_7c82bbf_w8l1.json, robot v3.3). Open, and holding the next level's Words batch: S-463 and S-464 (phrase mic and sound fixes) must be built and pass. [Brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md). Next level: W8-L2 |
+| W8-L2 Null Field | **Stage 1 being written Dec 26:** [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md). Next: Mr. Scott's answers, then the map (stage 1b) |
 
 ## Proposed order from here
 

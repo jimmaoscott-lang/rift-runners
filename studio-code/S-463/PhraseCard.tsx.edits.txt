@@ -1,0 +1,63 @@
+EDITS FOR src/components/PhraseCard.tsx  (5 edits)
+Written and tested by Claude on Studio commit 7c82bbf. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 7) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { canReadSealAloud, startSealRead, type SealReader } from '../lib/sealReading';
+----- REPLACE it with this exact text -----
+import { canReadSealAloud, startSealRead, type SealReader } from '../lib/sealReading';
+import { speech } from '../lib/speech';
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 85) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  useEffect(() => {
+    onBusy(listening || tries > 0);
+  }, [listening, tries, onBusy]);
+
+----- REPLACE it with this exact text -----
+  useEffect(() => {
+    onBusy(listening || tries > 0);
+  }, [listening, tries, onBusy]);
+
+  // S-463: the mic is opened when the card shows, so it is ready before SAY IT is pressed and no first word is lost.
+  useEffect(() => {
+    if (canMic) speech.prepareMic();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phrase.id, canMic]);
+
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 152) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    onFeedback('Opening mic...');
+----- REPLACE it with this exact text -----
+    onFeedback('Wait. The mic is opening.');
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 199) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        else showAnswer();
+      },
+    });
+  };
+
+  const pick = (i: number) => {
+----- REPLACE it with this exact text -----
+        else showAnswer();
+      },
+    }, { phrase: true });
+  };
+
+  const pick = (i: number) => {
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 306) =====
+----- FIND this exact text (it appears once; keep every space) -----
+phase === 'opening' ? 'STARTING MIC...' : 'SAY IT'}
+----- REPLACE it with this exact text -----
+phase === 'opening' ? 'WAIT...' : 'SAY IT'}
+----- END EDIT -----

@@ -1,0 +1,96 @@
+{"build":"old","voice":"rms","delay":0,"phrase":"connect the two roads","ok":true,"miss":[0,1],"first":true,"marks":"connect(skipped) the(skipped) two roads","wavMs":960}
+{"build":"old","voice":"rms","delay":0,"phrase":"a concrete wall","ok":true,"miss":[0,1,2],"first":true,"marks":"a(skipped) concrete(skipped) wall(missed)","wavMs":811}
+{"build":"old","voice":"rms","delay":0,"phrase":"complete the last wave","ok":true,"miss":[0],"first":true,"marks":"complete(skipped) the last wave","wavMs":1259}
+{"build":"old","voice":"rms","delay":0,"phrase":"compare each scout report","ok":true,"miss":[0],"first":true,"marks":"compare(skipped) each scout report","wavMs":1600}
+{"build":"old","voice":"rms","delay":0,"phrase":"an invisible beast","ok":true,"miss":[0,1],"first":true,"marks":"an(skipped) invisible(missed) beast","wavMs":1152}
+{"build":"old","voice":"rms","delay":0,"phrase":"inspect the dark crack","ok":true,"miss":[0],"first":true,"marks":"inspect(skipped) the dark crack","wavMs":1195}
+{"build":"old","voice":"rms","delay":0,"phrase":"an impossible jump","ok":true,"miss":[0,1],"first":true,"marks":"an(skipped) impossible(missed) jump","wavMs":1088}
+{"build":"old","voice":"rms","delay":0,"phrase":"the impact of a blast","ok":true,"miss":[0,1],"first":true,"marks":"the(skipped) impact(skipped) of a blast","wavMs":1472}
+{"build":"old","voice":"rms","delay":0,"phrase":"extend the ion beam","ok":true,"miss":[0],"first":true,"marks":"extend(skipped) the ion beam","wavMs":1131}
+{"build":"old","voice":"rms","delay":0,"phrase":"explode near the camp","ok":true,"miss":[0],"first":true,"marks":"explode(skipped) near the camp","wavMs":1088}
+{"build":"old","voice":"rms","delay":0,"phrase":"a subway under the camp","ok":true,"miss":[0,1],"first":true,"marks":"a(skipped) subway(skipped) under the camp","wavMs":1259}
+{"build":"old","voice":"rms","delay":0,"phrase":"submerge the low road","ok":true,"miss":[0],"first":true,"marks":"submerge(skipped) the low road","wavMs":1109}
+{"build":"old","voice":"rms","delay":0,"phrase":"intercept the last wraith","ok":true,"miss":[0],"first":true,"marks":"intercept(skipped) the last wraith","wavMs":1344}
+{"build":"old","voice":"rms","delay":0,"phrase":"intersect at the camp","ok":true,"miss":[0,1],"first":true,"marks":"intersect(skipped) at(skipped) the camp","wavMs":1195}
+{"build":"old","voice":"rms","delay":0,"phrase":"transport a big cannon","ok":true,"miss":[0],"first":true,"marks":"transport(missed) a big cannon","wavMs":1707}
+{"build":"old","voice":"rms","delay":0,"phrase":"transmit the next report","ok":true,"miss":[0],"first":true,"marks":"transmit(skipped) the next report","wavMs":1707}
+{"build":"old","voice":"rms","delay":300,"phrase":"connect the two roads","ok":true,"miss":[0],"first":true,"marks":"connect(skipped) the two roads","wavMs":1259}
+{"build":"old","voice":"rms","delay":300,"phrase":"a concrete wall","ok":true,"miss":[0,1,2],"first":true,"marks":"a(skipped) concrete(missed) wall(missed)","wavMs":1109}
+{"build":"old","voice":"rms","delay":300,"phrase":"complete the last wave","ok":true,"miss":[0],"first":true,"marks":"complete(missed) the last wave","wavMs":1557}
+{"build":"old","voice":"rms","delay":300,"phrase":"compare each scout report","ok":true,"miss":[0],"first":true,"marks":"compare(missed) each scout report","wavMs":1899}
+{"build":"old","voice":"rms","delay":300,"phrase":"an invisible beast","ok":true,"miss":[0],"first":true,"marks":"an(skipped) invisible beast","wavMs":1472}
+{"build":"old","voice":"rms","delay":300,"phrase":"inspect the dark crack","ok":true,"miss":[0],"first":true,"marks":"inspect(missed) the dark crack","wavMs":1493}
+{"build":"old","voice":"rms","delay":300,"phrase":"an impossible jump","ok":true,"miss":[0],"first":true,"marks":"an(skipped) impossible jump","wavMs":1387}
+{"build":"old","voice":"rms","delay":300,"phrase":"the impact of a blast","ok":true,"miss":[0],"first":true,"marks":"the(skipped) impact of a blast","wavMs":1771}
+{"build":"old","voice":"rms","delay":300,"phrase":"extend the ion beam","ok":true,"miss":[0],"first":true,"marks":"extend(missed) the ion beam","wavMs":1451}
+{"build":"old","voice":"rms","delay":300,"phrase":"explode near the camp","ok":true,"miss":[0],"first":true,"marks":"explode(missed) near the camp","wavMs":1387}
+{"build":"old","voice":"rms","delay":300,"phrase":"a subway under the camp","ok":true,"miss":[0],"first":true,"marks":"a(skipped) subway under the camp","wavMs":1579}
+{"build":"old","voice":"rms","delay":300,"phrase":"submerge the low road","ok":true,"miss":[0],"first":true,"marks":"submerge(missed) the low road","wavMs":1429}
+{"build":"old","voice":"rms","delay":300,"phrase":"intercept the last wraith","ok":true,"miss":[0],"first":true,"marks":"intercept(missed) the last wraith","wavMs":1728}
+{"build":"old","voice":"rms","delay":300,"phrase":"intersect at the camp","ok":true,"miss":[0],"first":true,"marks":"intersect(missed) at the camp","wavMs":1515}
+{"build":"old","voice":"rms","delay":300,"phrase":"transport a big cannon","ok":true,"miss":[0],"first":true,"marks":"transport(missed) a big cannon","wavMs":2027}
+{"build":"old","voice":"rms","delay":300,"phrase":"transmit the next report","ok":true,"miss":[],"first":false,"marks":"transmit the next report","wavMs":2005}
+{"build":"old","voice":"rms","delay":800,"phrase":"connect the two roads","ok":true,"miss":[],"first":false,"marks":"connect the two roads","wavMs":1771}
+{"build":"old","voice":"rms","delay":800,"phrase":"a concrete wall","ok":true,"miss":[1,2],"first":false,"marks":"a concrete(missed) wall(missed)","wavMs":1621}
+{"build":"old","voice":"rms","delay":800,"phrase":"complete the last wave","ok":true,"miss":[],"first":false,"marks":"complete the last wave","wavMs":2069}
+{"build":"old","voice":"rms","delay":800,"phrase":"compare each scout report","ok":true,"miss":[],"first":false,"marks":"compare each scout report","wavMs":2411}
+{"build":"old","voice":"rms","delay":800,"phrase":"an invisible beast","ok":true,"miss":[],"first":false,"marks":"an invisible beast","wavMs":2005}
+{"build":"old","voice":"rms","delay":800,"phrase":"inspect the dark crack","ok":true,"miss":[],"first":false,"marks":"inspect the dark crack","wavMs":2005}
+{"build":"old","voice":"rms","delay":800,"phrase":"an impossible jump","ok":true,"miss":[],"first":false,"marks":"an impossible jump","wavMs":1899}
+{"build":"old","voice":"rms","delay":800,"phrase":"the impact of a blast","ok":true,"miss":[],"first":false,"marks":"the impact of a blast","wavMs":2283}
+{"build":"old","voice":"rms","delay":800,"phrase":"extend the ion beam","ok":true,"miss":[],"first":false,"marks":"extend the ion beam","wavMs":1963}
+{"build":"old","voice":"rms","delay":800,"phrase":"explode near the camp","ok":true,"miss":[],"first":false,"marks":"explode near the camp","wavMs":1899}
+{"build":"old","voice":"rms","delay":800,"phrase":"a subway under the camp","ok":true,"miss":[],"first":false,"marks":"a subway under the camp","wavMs":2091}
+{"build":"old","voice":"rms","delay":800,"phrase":"submerge the low road","ok":true,"miss":[],"first":false,"marks":"submerge the low road","wavMs":1941}
+{"build":"old","voice":"rms","delay":800,"phrase":"intercept the last wraith","ok":true,"miss":[],"first":false,"marks":"intercept the last wraith","wavMs":2240}
+{"build":"old","voice":"rms","delay":800,"phrase":"intersect at the camp","ok":true,"miss":[],"first":false,"marks":"intersect at the camp","wavMs":2027}
+{"build":"old","voice":"rms","delay":800,"phrase":"transport a big cannon","ok":true,"miss":[],"first":false,"marks":"transport a big cannon","wavMs":2539}
+{"build":"old","voice":"rms","delay":800,"phrase":"transmit the next report","ok":true,"miss":[],"first":false,"marks":"transmit the next report","wavMs":2517}
+{"build":"old","voice":"slt","delay":0,"phrase":"connect the two roads","ok":true,"miss":[0,1],"first":true,"marks":"connect(skipped) the(skipped) two roads","wavMs":1088}
+{"build":"old","voice":"slt","delay":0,"phrase":"a concrete wall","ok":true,"miss":[0,1,2],"first":true,"marks":"a(skipped) concrete(skipped) wall(skipped)","wavMs":811}
+{"build":"old","voice":"slt","delay":0,"phrase":"complete the last wave","ok":true,"miss":[0,1],"first":true,"marks":"complete(skipped) the(skipped) last wave","wavMs":1067}
+{"build":"old","voice":"slt","delay":0,"phrase":"compare each scout report","ok":true,"miss":[0],"first":true,"marks":"compare(skipped) each scout report","wavMs":1429}
+{"build":"old","voice":"slt","delay":0,"phrase":"an invisible beast","ok":true,"miss":[0,1],"first":true,"marks":"an(skipped) invisible(skipped) beast","wavMs":917}
+{"build":"old","voice":"slt","delay":0,"phrase":"inspect the dark crack","ok":true,"miss":[0],"first":true,"marks":"inspect(skipped) the dark crack","wavMs":1152}
+{"build":"old","voice":"slt","delay":0,"phrase":"an impossible jump","ok":true,"miss":[0,1],"first":true,"marks":"an(skipped) impossible(missed) jump","wavMs":1131}
+{"build":"old","voice":"slt","delay":0,"phrase":"the impact of a blast","ok":true,"miss":[0,1],"first":true,"marks":"the(skipped) impact(skipped) of a blast","wavMs":1024}
+{"build":"old","voice":"slt","delay":0,"phrase":"extend the ion beam","ok":true,"miss":[0],"first":true,"marks":"extend(skipped) the ion beam","wavMs":1301}
+{"build":"old","voice":"slt","delay":0,"phrase":"explode near the camp","ok":true,"miss":[0],"first":true,"marks":"explode(skipped) near the camp","wavMs":1152}
+{"build":"old","voice":"slt","delay":0,"phrase":"a subway under the camp","ok":true,"miss":[0,1,2],"first":true,"marks":"a(skipped) subway(skipped) under(missed) the camp","wavMs":1109}
+{"build":"old","voice":"slt","delay":0,"phrase":"submerge the low road","ok":true,"miss":[0],"first":true,"marks":"submerge(skipped) the low road","wavMs":981}
+{"build":"old","voice":"slt","delay":0,"phrase":"intercept the last wraith","ok":true,"miss":[0],"first":true,"marks":"intercept(skipped) the last wraith","wavMs":1259}
+{"build":"old","voice":"slt","delay":0,"phrase":"intersect at the camp","ok":true,"miss":[0],"first":true,"marks":"intersect(skipped) at the camp","wavMs":1280}
+{"build":"old","voice":"slt","delay":0,"phrase":"transport a big cannon","ok":true,"miss":[0],"first":true,"marks":"transport(skipped) a big cannon","wavMs":1515}
+{"build":"old","voice":"slt","delay":0,"phrase":"transmit the next report","ok":true,"miss":[0],"first":true,"marks":"transmit(skipped) the next report","wavMs":1301}
+{"build":"old","voice":"slt","delay":300,"phrase":"connect the two roads","ok":true,"miss":[0],"first":true,"marks":"connect(skipped) the two roads","wavMs":1408}
+{"build":"old","voice":"slt","delay":300,"phrase":"a concrete wall","ok":true,"miss":[0,1,2],"first":true,"marks":"a(skipped) concrete(missed) wall(missed)","wavMs":1109}
+{"build":"old","voice":"slt","delay":300,"phrase":"complete the last wave","ok":true,"miss":[0],"first":true,"marks":"complete(skipped) the last wave","wavMs":1365}
+{"build":"old","voice":"slt","delay":300,"phrase":"compare each scout report","ok":true,"miss":[0],"first":true,"marks":"compare(missed) each scout report","wavMs":1728}
+{"build":"old","voice":"slt","delay":300,"phrase":"an invisible beast","ok":true,"miss":[0],"first":true,"marks":"an(skipped) invisible beast","wavMs":1216}
+{"build":"old","voice":"slt","delay":300,"phrase":"inspect the dark crack","ok":true,"miss":[0],"first":true,"marks":"inspect(missed) the dark crack","wavMs":1451}
+{"build":"old","voice":"slt","delay":300,"phrase":"an impossible jump","ok":true,"miss":[0],"first":true,"marks":"an(skipped) impossible jump","wavMs":1429}
+{"build":"old","voice":"slt","delay":300,"phrase":"the impact of a blast","ok":true,"miss":[0,1],"first":true,"marks":"the(skipped) impact(missed) of a blast","wavMs":1365}
+{"build":"old","voice":"slt","delay":300,"phrase":"extend the ion beam","ok":true,"miss":[0],"first":true,"marks":"extend(missed) the ion beam","wavMs":1600}
+{"build":"old","voice":"slt","delay":300,"phrase":"explode near the camp","ok":true,"miss":[0],"first":true,"marks":"explode(missed) near the camp","wavMs":1451}
+{"build":"old","voice":"slt","delay":300,"phrase":"a subway under the camp","ok":true,"miss":[0,1],"first":true,"marks":"a(skipped) subway(missed) under the camp","wavMs":1429}
+{"build":"old","voice":"slt","delay":300,"phrase":"submerge the low road","ok":true,"miss":[0],"first":true,"marks":"submerge(missed) the low road","wavMs":1280}
+{"build":"old","voice":"slt","delay":300,"phrase":"intercept the last wraith","ok":true,"miss":[0],"first":true,"marks":"intercept(missed) the last wraith","wavMs":1557}
+{"build":"old","voice":"slt","delay":300,"phrase":"intersect at the camp","ok":true,"miss":[0],"first":true,"marks":"intersect(missed) at the camp","wavMs":1579}
+{"build":"old","voice":"slt","delay":300,"phrase":"transport a big cannon","ok":true,"miss":[0],"first":true,"marks":"transport(missed) a big cannon","wavMs":1813}
+{"build":"old","voice":"slt","delay":300,"phrase":"transmit the next report","ok":true,"miss":[0],"first":true,"marks":"transmit(missed) the next report","wavMs":1600}
+{"build":"old","voice":"slt","delay":800,"phrase":"connect the two roads","ok":true,"miss":[],"first":false,"marks":"connect the two roads","wavMs":1920}
+{"build":"old","voice":"slt","delay":800,"phrase":"a concrete wall","ok":true,"miss":[1],"first":false,"marks":"a concrete(missed) wall","wavMs":1621}
+{"build":"old","voice":"slt","delay":800,"phrase":"complete the last wave","ok":true,"miss":[],"first":false,"marks":"complete the last wave","wavMs":1877}
+{"build":"old","voice":"slt","delay":800,"phrase":"compare each scout report","ok":true,"miss":[],"first":false,"marks":"compare each scout report","wavMs":2240}
+{"build":"old","voice":"slt","delay":800,"phrase":"an invisible beast","ok":true,"miss":[],"first":false,"marks":"an invisible beast","wavMs":1792}
+{"build":"old","voice":"slt","delay":800,"phrase":"inspect the dark crack","ok":true,"miss":[],"first":false,"marks":"inspect the dark crack","wavMs":1963}
+{"build":"old","voice":"slt","delay":800,"phrase":"an impossible jump","ok":true,"miss":[],"first":false,"marks":"an impossible jump","wavMs":1941}
+{"build":"old","voice":"slt","delay":800,"phrase":"the impact of a blast","ok":true,"miss":[],"first":false,"marks":"the impact of a blast","wavMs":1877}
+{"build":"old","voice":"slt","delay":800,"phrase":"extend the ion beam","ok":true,"miss":[],"first":false,"marks":"extend the ion beam","wavMs":2112}
+{"build":"old","voice":"slt","delay":800,"phrase":"explode near the camp","ok":true,"miss":[],"first":false,"marks":"explode near the camp","wavMs":1963}
+{"build":"old","voice":"slt","delay":800,"phrase":"a subway under the camp","ok":true,"miss":[],"first":false,"marks":"a subway under the camp","wavMs":1941}
+{"build":"old","voice":"slt","delay":800,"phrase":"submerge the low road","ok":true,"miss":[],"first":false,"marks":"submerge the low road","wavMs":1792}
+{"build":"old","voice":"slt","delay":800,"phrase":"intercept the last wraith","ok":true,"miss":[],"first":false,"marks":"intercept the last wraith","wavMs":2069}
+{"build":"old","voice":"slt","delay":800,"phrase":"intersect at the camp","ok":true,"miss":[],"first":false,"marks":"intersect at the camp","wavMs":2091}
+{"build":"old","voice":"slt","delay":800,"phrase":"transport a big cannon","ok":true,"miss":[],"first":false,"marks":"transport a big cannon","wavMs":2304}
+{"build":"old","voice":"slt","delay":800,"phrase":"transmit the next report","ok":true,"miss":[],"first":false,"marks":"transmit the next report","wavMs":2091}

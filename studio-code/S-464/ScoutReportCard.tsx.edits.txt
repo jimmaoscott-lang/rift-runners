@@ -1,0 +1,19 @@
+EDITS FOR src/components/ScoutReportCard.tsx  (1 edits)
+Written and tested by Claude on Studio commit 7c82bbf. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 95) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const choices = useMemo(() => scoutChoices(report), [report]);
+
+----- REPLACE it with this exact text -----
+  const choices = useMemo(() => scoutChoices(report), [report]);
+
+  // S-464: fetch every word's clip when the card opens, so Hear and a tap do not wait on the network word by word.
+  useEffect(() => {
+    void sound.preloadWords([...tokens, ...questionTokens].map((t) => t.word || '').filter(Boolean));
+  }, [tokens, questionTokens]);
+
+----- END EDIT -----
