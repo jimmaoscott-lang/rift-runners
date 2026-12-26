@@ -16,12 +16,13 @@ Studio 0aa880a, read only. [Test 205](https://github.com/jimmaoscott-lang/rift-r
 - **Decided (Claude):** Rift Edge Hard 0.40 (S-459). The Lab is changed to match the game, and the game's pay stays (S-460, code in `studio-code/S-460`). No Expert number moves until he plays. Hard gets a headroom check from W8-L2 on ([LEVEL-WORKFLOW](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md)).
 - **Asked Mr. Scott:** whether he presses Playtest during waves; whether to raise Hard on eight closed levels in Worlds 6 and 7.
 - **Later (Mr. Scott):** won Expert with the Anchor at 2 of 20, tough and about right: Expert 0.38 locked. He may have read during the wave on the Hard win. He asked for the dial numbers to try first (Hard, Creature health 111%) and for the Loadout in groups (S-461, group list in `studio-code/S-461`, test in `tools/studio-tests/s461/`).
+- **Latest (Mr. Scott):** Hard at 111% on the dials, no reading during waves: won with the Anchor at 1 of 20, "perfect". Hard 0.40 locked. Claude's advice on the eight older levels changed to leave them alone for now.
 - **Decided (Claude):** the eight Loadout groups and their members; the Gamma Ray sits under Acid because its glow does not count as light in the game's rules.
 - **Tools:** `tools/difficulty/headroom/` (README), `tools/studio-tests/s460/`, `tools/power-plan/step9w8l1/` (`planopt_types.mts`, `plan_cr.mts`, `smart/six_towers_*.json`, `results/hard040/`).
 - **Scratch-only edits to `src/balance/sim.ts` used here:** `getWordsPerWave` adds `max(0, floor(lastWaveDur / SECW) - base)` words when env SECW is set; `pay += FORGE_CONFIG.mega / payMult` when env FLATMEGA is set (the same result as S-460).
 - Not tested: a browser, audio by ear, a real mic, a Chromebook. His exact buy order is not known.
 
-**Start here next (Opus):** after S-459 and S-460 are synced, test both, save golden plans for Worlds 4 to 8, test S-461, take his answer on Hard in Worlds 6 and 7, close Rift Edge, then the W8-L2 brief.
+**Start here next (Opus):** after S-459 and S-460 are synced, test both, save golden plans for Worlds 4 to 8, test S-461, close Rift Edge, then the W8-L2 brief.
 
 ---
 

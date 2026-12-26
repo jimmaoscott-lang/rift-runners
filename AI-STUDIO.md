@@ -247,6 +247,7 @@ Settled. Do not change them unless Mr. Scott says so.
 - Rift Edge build (Claude, Dec 25; S-447 to S-455): run S-447 to S-451 in order (sync after S-450 and after S-451), then S-452 to S-455 (sync after S-454 and after S-455). S-452 can start as soon as S-449 is built. Copy the code exactly. The map and the three sprites are already in the Studio.
 - Rift Edge Hard health is 0.40 (Claude, Dec 26, S-459; was 0.36: Mr. Scott won Hard with a full Anchor). Easy 0.12, Normal 0.30 and Expert 0.38 stay.
 - A Mega Forge pays a flat 115 crystals in every world, in the game and in the Balance Lab; the world's reading pay scale never applies to it (Claude, Dec 26, S-460, Lab robot v3.3). The game already does this. Do not change the game's pay.
+- Rift Edge Hard 0.40 is played and locked (Mr. Scott, Dec 26: won on his dials with the Anchor at 1 of 20, "perfect"). S-459 puts the number in.
 - Rift Edge Expert 0.38 is played and locked (Mr. Scott, Dec 26: won with the Anchor at 2 of 20, tough and about right).
 - The Loadout window shows its defenders in groups by what they do: Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden (Mr. Scott, Dec 26, S-461). The groups live in src/data/loadoutGroups.ts; Claude adds a new defender to a group.
 - S-456 to S-458 are built and tested (Dec 26). Do not run them again. Still to run, in order: S-459, S-460, S-461.
