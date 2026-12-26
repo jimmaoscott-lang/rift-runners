@@ -25,6 +25,43 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 <!-- Moved December 25, 2026 (Test 204): S-456 and S-457, five clips and Rift Edge Build C. -->
 
+<!-- Moved December 26, 2026 (Test 205): S-458, tested. -->
+
+## S-458: The "ma" sound tile, cut from a clip the game already has
+
+Status: tested (Studio 0aa880a, Dec 26, Test 205: passes)
+Prewritten code: no (one audio clip; a sample to hear is in [studio-code/S-458](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-458))
+Goes with: Test 204, problem 1. **Sync now.** Uses no voice credits.
+
+Why: The voice could not say the short "muh" in sub-ma-rine, even after five more tries in S-456, so that tile plays in the computer's own voice. The made-up word "mub" already starts with the right sound in the right voice. This cuts it out.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-458: add the clip syl:ma to words2, cut from the "mub" clip. Audio only: change no code. Record nothing and call no voice model. Do only this task.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337; read it, never write it), every other clip, the "es" Spanish audio, UI sounds and rule clips.
+
+1. Make the clip with this exact command, from the project root:
+ffmpeg -y -i public/assets/audio/words/sprite.mp3 -af "atrim=start=268.7669:end=269.1369,asetpts=PTS-STARTPTS,afade=t=out:st=0.27:d=0.10,apad=pad_dur=0.12" -ar 24000 -ac 1 /tmp/syl_ma.wav
+The result is 0.49 seconds long: "muh", then a short quiet. Do not trim it, clean it or change its loudness.
+2. Append it to the end of public/assets/audio/words2/sprite.mp3 the same way S-456 appended its clips (24,000 Hz, mono, 64 kbps constant bit rate). Do not move any other clip.
+3. Add "syl:ma" to "en" in public/assets/audio/words2/manifest.json with its start and its length.
+4. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1261 "en" clips (1260 before). syl:ma must not appear on a FAIL line.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-458: syl:ma cut from the mub clip (words2)" with the check:audio summary.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words2 has 1261 clips.
+2. **Sync now.** In Rift Edge, when "submarine" comes up, tap the "ma" tile: a short "muh" in the game's voice.
+
+Claude tests after: `clip_scan.py` against 0fd7bfc (one new clip, none changed); `s447_449.test.mts` with CLIPS=1 passes 12 of 12.
+
+---
+
 ## S-456: Five Rift Edge clips: dispute again, and the four left out
 
 Status: tested (Studio 0fd7bfc, Dec 25, Test 204; four of five clips, syl:ma moved to S-458)

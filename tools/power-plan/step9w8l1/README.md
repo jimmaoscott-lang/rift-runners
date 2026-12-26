@@ -34,3 +34,13 @@ Set `MAP=./map_traced.json` for every tool. `map_traced.json` is written by `too
 | `waves_traced.json` | **The waves and health after stage 1b:** the draft waves, health 0.12 / 0.30 / 0.36 / 0.38 |
 | `smart/*_traced.json` | The smart plans on the painting. A and E were improved with `planopt.mts` (ITER=150, SEED=7, Expert 0.38); B and C are the sketch plans moved to legal ground with `fixp.sh` |
 | `results/traced/` | `s1.txt`, `s1` to `s3` (robot sweeps), `p40_*.txt` (40 rolls; `_firstfit` is the sketch plan before the search), `r3h36/` and `r3h36.txt` (Rule 3 at Hard 0.36), `r3/` and `r3_ion.txt` (the same at 0.38), `gh_traced.txt` and `walls/` (ground-hold check), `search/` (2,000 tries on each of eight walls), `tp_*.txt` (Test Plans), `smart_enh.txt` (plans on Easy, Normal, Hard), `opt/` (plan search logs) |
+
+## Dec 26 (Test 205): Mr. Scott's Hard win
+
+| File | What it is |
+|---|---|
+| `smart/scott_hard_guess.json` | Claude's guess at his build from his screen picture (2 Sonic Cannons and 2 Poison Fogs at the first corners, 3 Drone Bays, Radar, Gamma Ray, Ion Beam). The buy order is a guess and it loses in the Lab |
+| `planopt_types.mts` | `planopt.mts` with env TYPES=a,b,c: the search may only add those towers |
+| `smart/six_towers_80.json`, `smart/six_towers_100.json` | The best builds the search found from his six towers (80% and 100% reader). Both win Hard 0.36 with the Anchor at 19 or more |
+| `plan_cr.mts` | `plan.mts` with env CR (start crystals) and XW (extra words a wave) |
+| `results/hard040/` | Hard at 0.40: the robot's Rule 3 rows for the Ion Beam and the Photon Cannon, and plans A, C, E, B on 40 rolls |

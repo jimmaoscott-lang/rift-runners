@@ -4,6 +4,39 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 205: Mr. Scott's Hard win on Rift Edge, and a check for drift (Studio 0aa880a, December 26); prompts S-459 and S-460
+
+Mr. Scott won Rift Edge on Hard with the Anchor at 20 of 20 and said the levels are drifting easy again, or at least this one was. S-458 is synced and passes. Nothing was played in a browser this time: this is all Lab work on a scratch copy. Limits: no audio by ear, no real mic, no Chromebook, and Claude does not know his exact buy order.
+
+**Short answer.** He is right about Hard. A good build wins Hard with a full Anchor on every level of Worlds 5 to 8, and the room to spare has grown from World 5 to World 7. Rift Edge Hard goes from 0.36 to 0.40 (S-459). Expert has not drifted. A second find points the other way: the Lab pays more for a Mega Forge than the game does, so its Expert numbers in Worlds 7 and 8 were too kind (S-460 fixes the Lab).
+
+**Ranked**
+
+1. **(Rank 2, sure) The Lab pays a Mega Forge more than the game.** The game adds a flat 115 crystals in every world. The Lab multiplied it by the world's reading pay, so 231 in World 8. A reader at 95% gets about four Mega Forges a level, so the Lab's Expert reader had about 460 more crystals than a real student. Rift Edge Expert 0.38 with a 95% reader, 40 rolls: plans A, C, E win 39, 36, 38 in the Lab and **27, 9, 25 with the game's pay**. A reader who never misses (Mr. Scott) wins 37, 30, 39. Other levels hit: Overlord Spire 38 to 26, Titan Forge 37 to 33, Keeper Throne 40 to 35. Worlds 1 to 3 are not touched (their pay scale is 1). Hard and Normal barely move. Fix: S-460, Lab only. **No Expert number changes now**; Mr. Scott's own Expert plays stand, because he played the real game.
+2. **(Rank 3, sure) Hard is a walkover for a good build, and more so in Worlds 6 and 7.** Hard is set so the robot's middling plans win 40 to 50%. That number has stayed steady, so the Lab never showed a drift. A new measure does: how many times harder the creatures could be before the level's best saved plan wins only half its rolls ("headroom", 80% reader). World 5: 1.47, 1.42, 1.36, 1.70, 1.51. World 6: 1.36, 1.73, 1.67, 1.80, 1.42. World 7: 1.56, over 2, 1.92, 1.60, 1.80. Rift Edge: 1.63. The robot has more towers to choose from each world and picks among them poorly, so holding its win share steady has let Hard slide for a player who plans well. Part of the rise is that World 7 plans were tuned by a search and World 5 plans by hand; Claude cannot split the two.
+3. **(Rank 3, sure, fixed by S-459) Rift Edge Hard at 0.36 is too soft.** Claude set it at a 47% robot share; World 8 belongs at the low end of the Hard range (50 to 36%). At **0.40** the robot wins 38.2% (four seeds), smart plans A, C, E win 40, 39, 39 of 40 with the 80% reader (39, 39, 37 with the game's Mega Forge pay), the careless plan still wins 0, and Rule 3 holds (without the Ion Beam 12.2 under, limit 15; Photon Cannon 1 under). Headroom drops to 1.47, World 5's level. At 0.44 good builds lose 3 to 7 rolls of 40, which is too much for Hard.
+4. **(Rank 4, sure, no change) Expert has not drifted.** Headroom for the best plan with a 95% reader: World 5 1.10 to 1.25, World 6 1.20 to 1.58, World 7 1.15 to 1.32, Rift Edge 1.21. With the game's pay and a reader who never misses, the best plan keeps the Anchor at 17 to 20 on most levels of Worlds 6 and 7 and at 14.8 on Rift Edge, which makes Rift Edge the tightest Expert since Cinder Gate.
+5. **(Rank 4, read in the code, no change) Words read while a wave is running all pay in full**, even after the next wave is earned; the Lab reads none during a wave. Waves here last 20 to 30 seconds with a good build, so a student on the mic reads 3 to 5 words in that time and gains nothing extra. The Playtest button can add a word a second. With one press a second, Claude's guess at his build went from 0 wins of 40 to 29. If he presses during waves, his crystals run far ahead of a student's.
+
+**His build.** Read from his picture: a Poison Fog and a Sonic Cannon at the first corner of each road, three Drone Bays, a Radar Tower, a Gamma Ray and an Ion Beam. Claude's guess at the buy order loses in the Lab, so the order matters. A search limited to those six towers found builds that win Hard 0.36 on 40 of 40 and 39 of 40 fresh rolls with the Anchor at 19 or more, at 80% and at 100% reading. The Lab agrees with him: that build is strong, and Hard gives it no trouble.
+
+| Rift Edge Hard, 40 rolls | 0.36 | 0.40 | 0.44 |
+|---|---|---|---|
+| Plan A, 80% reader (game pay) | 40, Anchor 19.6 | 39, 17.5 | 37, 14.6 |
+| Plan C | 40, 13.7 | 39, 12.2 | 35, 9.4 |
+| Plan E | 40, 19.3 | 37, 17.1 | 34, 12.1 |
+| Best six-tower build, 80% reader | 39, 18.6 | 36, 14.7 | 33, 9.8 |
+| Best six-tower build, reader who never misses | 40, 20.0 | 40, 19.6 | 40, 16.1 |
+| Robot's winning plans, four seeds (Lab pay) | 46.8% | 38.2% | 29.5% |
+
+**S-458:** passes. words2 has 1,261 clips (1,260 before), the one new clip is syl:ma at 0.49 seconds, no other clip moved, no code changed, lint and build pass. Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). Not heard by ear.
+
+**Not done:** the Hard numbers of the eight levels in Worlds 6 and 7 with headroom over 1.55 are unchanged. That is a question for Mr. Scott (closed levels). Tools: `tools/difficulty/headroom/`, `tools/studio-tests/s460/`, `tools/power-plan/step9w8l1/` (README, Dec 26).
+
+**Mr. Scott checks by hand:** the "ma" tile in "submarine"; Rift Edge on Expert, and tell Claude if it is too hard or too easy.
+
+---
+
 ## Test 204: Rift Edge stage 7, S-456 and S-457 (Studio 0fd7bfc, December 25); prompt S-458
 
 Both prompts are on GitHub and live. S-457 passes. S-456 passes for four of its five clips. **Rift Edge is ready for Mr. Scott to play (stage 8).** Limits: no audio by ear, no real mic, no Chromebook.

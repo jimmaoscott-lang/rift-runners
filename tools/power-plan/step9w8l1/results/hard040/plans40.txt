@@ -1,0 +1,4 @@
+smart/A_traced.json hard 0.4 wins of 40: 40 Anchor left 19.2 leaks {'riftwraith': 0.2, 'vaultdrake': 0.1} dmg 
+smart/C_traced.json hard 0.4 wins of 40: 39 Anchor left 15.9 leaks {'glyphwisp': 0.7, 'sandwraith': 0.7, 'vaul
+smart/E_traced.json hard 0.4 wins of 40: 39 Anchor left 18.4 leaks {'gildedbeetle': 0.3, 'voidhulk': 0.1, 'gly
+smart/B_traced.json hard 0.4 wins of 40: 0 Anchor left 0.0 leaks {'riftwraith': 1.4, 'sandwraith': 1.1, 'vault

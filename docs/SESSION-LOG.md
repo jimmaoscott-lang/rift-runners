@@ -4,6 +4,25 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 26, 2026 (Opus): Mr. Scott's Hard win; Hard has drifted easy, Expert has not; the Lab's Mega Forge pay
+
+Studio 0aa880a, read only. [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Lab work only; nothing played in a browser.
+
+- **Mr. Scott:** won Rift Edge on Hard with a full Anchor; "the levels are beginning to drift back towards too easy again, or at least this one was."
+- **Pass:** S-458 (one new clip, none moved). Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+- **Found:** Hard gives a good build more room each world (headroom 1.5 in World 5, 1.8 in World 7). The robot's share hid it. Expert is steady.
+- **Found:** the Lab scaled the Mega Forge bonus by the world (231 in World 8); the game pays 115. The Lab's Expert was too kind in Worlds 7 and 8.
+- **Found, no change:** words read during a wave all pay; the Lab reads none then. It matters for the Playtest button, hardly for a student on the mic (waves last 20 to 30 seconds).
+- **Decided (Claude):** Rift Edge Hard 0.40 (S-459). The Lab is changed to match the game, and the game's pay stays (S-460, code in `studio-code/S-460`). No Expert number moves until he plays. Hard gets a headroom check from W8-L2 on ([LEVEL-WORKFLOW](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md)).
+- **Asked Mr. Scott:** whether he presses Playtest during waves; whether to raise Hard on eight closed levels in Worlds 6 and 7.
+- **Tools:** `tools/difficulty/headroom/` (README), `tools/studio-tests/s460/`, `tools/power-plan/step9w8l1/` (`planopt_types.mts`, `plan_cr.mts`, `smart/six_towers_*.json`, `results/hard040/`).
+- **Scratch-only edits to `src/balance/sim.ts` used here:** `getWordsPerWave` adds `max(0, floor(lastWaveDur / SECW) - base)` words when env SECW is set; `pay += FORGE_CONFIG.mega / payMult` when env FLATMEGA is set (the same result as S-460).
+- Not tested: a browser, audio by ear, a real mic, a Chromebook. His exact buy order is not known.
+
+**Start here next (Opus):** after S-459 and S-460 are synced, test both, save golden plans for Worlds 4 to 8, take his two answers, close Rift Edge, then the W8-L2 brief.
+
+---
+
 ## Dec 25, 2026 (thirty-seventh part, Opus): Rift Edge stage 7 passes; one sound tile left (S-458)
 
 Studio 0fd7bfc, read only. [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

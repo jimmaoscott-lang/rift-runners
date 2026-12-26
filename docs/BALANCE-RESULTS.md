@@ -2,6 +2,23 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## Hard headroom, Worlds 5 to 8, and Rift Edge Hard 0.40 (December 26, 2026; Studio 0aa880a, [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
+
+**Headroom:** how many times harder the creatures could be before the level's best saved plan wins half its rolls (16 fresh rolls, the Lab's reader for the difficulty, Lab pay before S-460). Tool and raw output: `tools/difficulty/headroom/`.
+
+| World | Hard, Levels 1 to 5 | Expert, Levels 1 to 5 |
+|---|---|---|
+| 5 | 1.47, 1.42, 1.36, 1.70, 1.51 | 1.10, 1.24, 1.25, 1.25, 1.21 |
+| 6 | 1.36, 1.73, 1.67, 1.80, 1.42 | 1.27, 1.34, 1.41, 1.58, 1.20 |
+| 7 | 1.56, over 2, 1.92, 1.60, 1.80 | 1.22, 1.23, 1.27, 1.15, 1.32 |
+| 8 | 1.63 (1.47 at 0.40) | 1.21 |
+
+Normal is 2 or more on every level. **Rule from W8-L2 on (Claude):** Hard headroom 1.35 to 1.55.
+
+**Rift Edge Hard 0.40 (S-459; was 0.36).** Robot, four seeds: 0.36 46.8%, 0.40 38.2%, 0.42 32.8%, 0.44 29.5%. Plans A, C, E on 40 rolls with the 80% reader: 40, 39, 39 (Anchor 19.2, 15.9, 18.4); careless B 0. Rule 3 at 0.40, four seeds: control 38.2, without the Ion Beam 26.0 (12.2 under, limit 15), without the Photon Cannon 37.2. Raw: `tools/power-plan/step9w8l1/results/hard040/`.
+
+**The Mega Forge pay (S-460).** Best plan at each level's own health, 40 rolls, Lab pay then game pay. Expert with a 95% reader: Rift Edge 39 then 27, Overlord Spire 38 then 26, Keeper Throne 40 then 35, Titan Forge 37 then 33; every other level of Worlds 5 to 7 moves by 2 wins or fewer. Expert with a reader who never misses: 40 of 40 everywhere but Rift Edge (37). Hard: no level moves by more than 2 wins. Rift Edge Expert with the game's pay and a 95% reader (plans A, C, E): 0.32 40, 36, 40; 0.34 37, 27, 37; 0.36 35, 21, 36; 0.38 27, 9, 25. Full table: `tools/difficulty/headroom/results/mega_pay_worlds5to8.json`.
+
 ## W8-L1 Rift Edge as built (December 25, 2026; stage 6, Studio 25f4324)
 
 Health unchanged: 0.12 / 0.30 / 0.36 / 0.38. Expert, 40 rolls: A 39, C 36, E 38, careless B 0. Robot Normal 69% (4 seeds), Hard 39% (8 seeds). Ground-hold check passes; Test Plans the same as stage 2. Details: [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

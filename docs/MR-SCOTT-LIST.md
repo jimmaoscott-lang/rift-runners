@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 0fd7bfc).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio 0aa880a).
 
 **Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and approved, and your map is traced. Its words, map, tower, creatures and waves are in the game and pass. It is ready for you to play.
 
@@ -15,9 +15,11 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R5c. (Done Dec 25, passes, [Test 203](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-455, the looks.
 - [x] R5a, R5b. (Done Dec 25, both synced, [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-456 and S-457.
 - [ ] R5d. On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), listen to four clips: dispute, insult, tents, transblap.
-- [ ] R5e. Any time: run S-458 (**sync**, no voice credits). It adds the "ma" sound in submarine. Hear it first: [sample](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-458/ma-sample.wav). It should say a short "muh". Prompt: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- [x] R5e. (Done Dec 26, passes, [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-458, the "ma" sound in submarine. Tap the "ma" tile once in the game to hear it.
+- [ ] R5f. **Do this next.** Run S-459, then S-460, then **sync**. S-459 makes Rift Edge Hard harder (you won it with a full Anchor). S-460 fixes a money mistake in the Balance Lab; nothing in the game changes. Prompts: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
 - [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
-- [ ] R7. **Do this next.** Play Rift Edge on Normal and Expert. With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong.
+- [ ] R7. Play Rift Edge on Normal and Expert. With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong, and how Expert felt.
+- [ ] R8. Two answers for Claude ([Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): (a) Do you press the Playtest button while a wave is running? (b) May Claude raise Hard on eight levels in Worlds 6 and 7, where a good build has the most room to spare?
 
 ## Done: World 7 Level 5, Keeper Throne (the boss)
 

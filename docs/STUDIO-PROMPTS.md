@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting: Rift Edge (World 8 Level 1), S-458 only.** S-447 to S-457 are built and tested (Tests 201 to 204). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
+**Waiting: S-459 and S-460 (Dec 26).** S-447 to S-458 are built and tested (Tests 201 to 205). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
 ---
 
@@ -24,44 +24,82 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## W8-L1 Rift Edge: what is left (Dec 25)
+## Rift Edge Hard and the Lab's Mega Forge pay (Dec 26, Test 205)
 
-One small prompt, **S-458**, the "ma" sound tile. It does not hold up playing Rift Edge. Run it any time. **Sync now.**
+Two small prompts, in order: **S-459**, then **S-460**. One sync after S-460. Neither adds art or audio.
 
 ---
 
-## S-458: The "ma" sound tile, cut from a clip the game already has
+## S-459: Rift Edge Hard health 0.36 to 0.40
 
 Status: ready
-Prewritten code: no (one audio clip; a sample to hear is in [studio-code/S-458](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-458))
-Goes with: Test 204, problem 1. **Sync now.** Uses no voice credits.
+Prewritten code: no (one number)
+Goes with: [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 3. Mr. Scott won Hard with a full Anchor.
 
-Why: The voice could not say the short "muh" in sub-ma-rine, even after five more tries in S-456, so that tile plays in the computer's own voice. The made-up word "mub" already starts with the right sound in the right voice. This cuts it out.
+Why: Hard on Rift Edge gives a good build no trouble. At 0.40 a good build still wins about 39 times in 40, with less to spare.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-458: add the clip syl:ma to words2, cut from the "mub" clip. Audio only: change no code. Record nothing and call no voice model. Do only this task.
+Task S-459: on Rift Edge (w8-l1) only, Hard health goes from 0.36 to 0.40. One number. Do only this task.
 
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337; read it, never write it), every other clip, the "es" Spanish audio, UI sounds and rule clips.
+Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other level, every other number on Rift Edge (Easy 0.12, Normal 0.3, Expert 0.38, countScale, startCrystals 820, trapPower, waves), src/balance/, src/game/, all words, clips and speech code.
 
-1. Make the clip with this exact command, from the project root:
-ffmpeg -y -i public/assets/audio/words/sprite.mp3 -af "atrim=start=268.7669:end=269.1369,asetpts=PTS-STARTPTS,afade=t=out:st=0.27:d=0.10,apad=pad_dur=0.12" -ar 24000 -ac 1 /tmp/syl_ma.wav
-The result is 0.49 seconds long: "muh", then a short quiet. Do not trim it, clean it or change its loudness.
-2. Append it to the end of public/assets/audio/words2/sprite.mp3 the same way S-456 appended its clips (24,000 Hz, mono, 64 kbps constant bit rate). Do not move any other clip.
-3. Add "syl:ma" to "en" in public/assets/audio/words2/manifest.json with its start and its length.
-4. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1261 "en" clips (1260 before). syl:ma must not appear on a FAIL line.
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-458: syl:ma cut from the mub clip (words2)" with the check:audio summary.
+1. In src/data/level1.ts, in the level with id 'w8-l1', find this exact line (it appears once in the file):
+  balance: { easy: 0.12, normal: 0.3, hard: 0.36, expert: 0.38 },
+Replace it with:
+  balance: { easy: 0.12, normal: 0.3, hard: 0.4, expert: 0.38 },
+Two other levels have a Hard of 0.36 (w7-l1 and w7-l5). Do not touch them.
+2. In the comment above that line, after "Do not change without Claude." add: " S-459 (Dec 26): Hard 0.40, was 0.36 (Mr. Scott won Hard with a full Anchor; Test 205)."
+3. In BUILD.md, under "Mr. Scott's decisions", replace the line that starts "- Rift Edge health:" with:
+- Rift Edge health: Easy 0.12 with half the creatures, Normal 0.30, Hard 0.40, Expert 0.38 with 10% more creatures; 820 start crystals. The Chrono Tower does two fifths of its harm here. Hard was 0.36 until Mr. Scott won it with a full Anchor. (Claude, Dec 26, S-459; replaces S-453)
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-459: Rift Edge Hard health 0.40 (was 0.36)".
 
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+Must keep working: Easy, Normal and Expert on Rift Edge exactly as now; every other level; speech checking, voice fits, Spanish supports, save data.
 ```
 
 Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words2 has 1261 clips.
-2. **Sync now.** In Rift Edge, when "submarine" comes up, tap the "ma" tile: a short "muh" in the game's voice.
+1. Lint and build pass.
+2. AI Studio says one number changed in one level.
 
-Claude tests after: `clip_scan.py` against 0fd7bfc (one new clip, none changed); `s447_449.test.mts` with CLIPS=1 passes 12 of 12.
+Claude tests after: the diff is that one line, the comment and the BUILD.md line; `headroom.mts w8-l1 hard` reads the level's own health as 0.4.
+
+---
+
+## S-460: The Lab pays a Mega Forge what the game pays
+
+Status: ready
+Prewritten code: yes, [studio-code/S-460](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-460/README.md)
+Goes with: [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Run after S-459. **Sync after this one.**
+
+Why: The game gives 115 crystals for a Mega Forge in every world. The Balance Lab gave its reader more in Worlds 4 to 8 (231 in World 8), so the Lab thought Expert was easier than it is. This changes the Lab only. Nothing a student sees or earns changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-460: the Balance Lab pays the flat Mega Forge bonus, as the game does. Lab only. Do only this task.
+
+Prewritten code is in the repo jimmaoscott-lang/rift-runners, folder studio-code/S-460/. Read its README.md first. Copy the code exactly: do not retype, reorder, rename or improve it.
+
+Files to change: src/balance/sim.ts, src/balance/labTypes.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/components/RuneForgePanel.tsx and every other file a student's game uses (the game's pay is already right), src/data/, src/game/, src/balance/bot.ts, all words, clips and speech code.
+
+1. Apply studio-code/S-460/sim.ts.edits.txt to src/balance/sim.ts (3 edits, in order). Each FIND text appears exactly once. If one is missing, stop and tell Mr. Scott.
+2. Apply studio-code/S-460/labTypes.ts.edits.txt to src/balance/labTypes.ts (1 edit). The robot version becomes 'v3.3 (S-460, Dec 26 2026)'.
+3. In BUILD.md, under "Mr. Scott's decisions", add this line:
+- A Mega Forge pays a flat 115 crystals in every world, in the game and in the Balance Lab. The world's reading pay scale applies to the word, never to the Mega Forge bonus. Lab robot v3.3. Lab numbers from before v3.3 for Worlds 4 to 8 are not compared with newer ones. (Claude, Dec 26, S-460)
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-460: the Lab pays the flat Mega Forge bonus (robot v3.3)".
+
+Must keep working: the Balance Lab screen (Builder Mode) opens and runs a level; the game's own crystals for words, runes, phrases and Mega Forges exactly as now; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. AI Studio says it changed two code files, both in src/balance/.
+3. **Sync now.**
+
+Claude tests after: the two files equal the tested ones (`apply_edits_check.py`); `tools/studio-tests/s460/s460.test.mts` passes 5 of 5; new golden plans saved for Worlds 4 to 8.
 
 ---
 
