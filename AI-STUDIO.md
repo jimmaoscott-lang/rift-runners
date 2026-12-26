@@ -247,6 +247,7 @@ Settled. Do not change them unless Mr. Scott says so.
 - Rift Edge build (Claude, Dec 25; S-447 to S-455): run S-447 to S-451 in order (sync after S-450 and after S-451), then S-452 to S-455 (sync after S-454 and after S-455). S-452 can start as soon as S-449 is built. Copy the code exactly. The map and the three sprites are already in the Studio.
 - Rift Edge Hard health is 0.40 (Claude, Dec 26, S-459; was 0.36: Mr. Scott won Hard with a full Anchor). Easy 0.12, Normal 0.30 and Expert 0.38 stay.
 - A Mega Forge pays a flat 115 crystals in every world, in the game and in the Balance Lab; the world's reading pay scale never applies to it (Claude, Dec 26, S-460, Lab robot v3.3). The game already does this. Do not change the game's pay.
+- The scout report's Hear button stays word by word, one word clip after another. No recorded clip for each report. (Mr. Scott, Dec 26)
 - Builder Mode gets a "Start fresh on this device" button that erases the game's saved data in this browser, for Mr. Scott's full play-through as a student with a code (Mr. Scott, Dec 26). Build it only from Claude's prompt, which comes with the World 8 Level 2 batch. It never shows on a student screen.
 - Rift Edge Hard 0.40 is played and locked (Mr. Scott, Dec 26: won on his dials with the Anchor at 1 of 20, "perfect"). S-459 puts the number in.
 - Rift Edge Expert 0.38 is played and locked (Mr. Scott, Dec 26: won with the Anchor at 2 of 20, tough and about right).

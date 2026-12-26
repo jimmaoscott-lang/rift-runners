@@ -19,7 +19,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R5f. (Done Dec 26: Anchor 1 of 20, "perfect") Tried Hard at 111 on the dials with no reading during waves.
 - [x] R5g. (Done Dec 26, all three pass, [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-459, S-460 and S-461.
 - [ ] R5h. Set the Hard dial back to 100 (Settings, Difficulty dials), if you have not yet.
-- [ ] R5i. Two answers for Claude ([Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): (a) Is your headset wireless (Bluetooth) or plugged in with a wire? (b) Should the scout reports get recorded clips so Hear reads them the way a person would? It uses voice credits: 93 reports, about 25 minutes of sound.
+- [ ] R5i. One answer for Claude ([Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): Is your headset wireless (Bluetooth) or plugged in with a wire?
 - [ ] R5j. With your next batch: run S-462, the scout report hearing help. Prompt: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
 - [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
 - [ ] R7. Play Rift Edge on Normal (Expert is done: Dec 26, Anchor 2 of 20, about right). With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong.

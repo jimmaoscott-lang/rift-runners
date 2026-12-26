@@ -26,6 +26,8 @@ S-459, S-460 and S-461 are synced and all three pass. Mr. Scott is playing Rift 
 | A level with six or fewer defenders (W1-L1) | no Loadout button, as before |
 | A tap on "Jets" in the scout report (fresh page) | two small fetches from words2 (both answered), the clip starts 0.12 seconds after the tap; a double tap restarts it; Hear starts a word every 0.6 to 0.9 seconds |
 
+**Decided (Mr. Scott, Dec 26):** problem 2 is closed. Hear stays word by word; no recorded clips for the reports.
+
 **Not done:** new golden plans for Worlds 4 to 8 with robot v3.3. **New tools:** `tools/studio-tests/t206/scout_tap.py`, `tools/studio-tests/t206/loadout.py`.
 
 **Mr. Scott checks by hand:** the answers Claude asked for (headset; Hear recording).
