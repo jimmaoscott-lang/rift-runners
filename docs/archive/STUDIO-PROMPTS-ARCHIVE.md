@@ -23,6 +23,87 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 <!-- Moved December 25, 2026 (Test 201): S-447 to S-451, the Rift Edge Words batch. -->
 
+<!-- Moved December 25, 2026 (Test 204): S-456 and S-457, five clips and Rift Edge Build C. -->
+
+## S-456: Five Rift Edge clips: dispute again, and the four left out
+
+Status: tested (Studio 0fd7bfc, Dec 25, Test 204; four of five clips, syl:ma moved to S-458)
+Prewritten code: no (audio only)
+Goes with: Test 201, problems 1 and 2; Test 202, problem 1. Run it any time. **Sync now.** Uses voice credits.
+
+Why: The clip for "dispute" is six seconds of the voice talking about its instructions. Four clips failed the check in S-450 and S-451, partly because Claude's check was too strict. It is easier here.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-456: five Rift Edge clips in words2. Audio only: change no code. Do only this task.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, BUILD.md (one line), docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda, American English, one word, normal speed, no pause in the middle. Skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction). Give the voice ONLY the "Say this" text.
+| Key name | Now | Say this | Must sound like | Also fine | Must NOT sound like |
+| dispute | in words2, bad | dispute | dih-SPYOOT, loud at the end /dɪˈspjut/ | | any other words |
+| insult | missing | insult | in-SULT /ɪnˈsʌlt/ | IN-sult, loud at the start | consult |
+| tents | missing | tents | TENT with an s at the end /tɛnts/ | heard as "tense" | tent, tints |
+| transblap | missing | trans-BLAP | TRANSS, then BLAP: rhymes with "clap" /tɹænsˈblæp/ | a z sound: tranz-BLAP | blap alone, interblap |
+| syl:ma | missing | muh | the start of "mother", stopped before the th: "muh", short /mə/ | /mʌ/ | "mah" as in "mama", "may" |
+
+1. The current dispute clip is 6.37 seconds long. In it the voice says it cannot fulfill the request. Record the word again and point the dispute entry at the new take. The old take stays in the file, unused.
+2. Up to 5 tries per key. If a key still fails, leave it out, finish the rest and name it in your reply.
+3. Length check, before packing: a one-word clip must be shorter than 2.2 seconds after cleaning. Throw away a longer take, or a take with any extra words, even when the blind check hears the right word in it.
+4. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3. Do not move any other clip.
+5. Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Before packing, check the length of each new clip. A one-word clip of 2.2 seconds or more, or a phrase clip of 4 seconds or more, has extra talking in it: record it again. (Claude, Dec 25, S-456)
+6. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1261 "en" clips (1257 before). None of the five keys may appear on a FAIL line.
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-456: dispute recorded again; insult, tents, transblap and syl:ma recorded (words2)" with the check:audio summary and the length in seconds and number of tries for each key.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words2 has 1261 clips and gives a length under 2.2 seconds for each of the five.
+2. **Sync now.** Then find "dispute" on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): you hear one word.
+
+Claude tests after: `clip_scan.py --hear` against 833e47f; exactly these five entries changed; `s447_449.test.mts` with CLIPS=1 passes 13 of 13.
+
+---
+
+## S-457: Rift Edge Build C: the Rift label off the road, and the green edge
+
+Status: tested (Studio 0fd7bfc, Dec 25, Test 204)
+Prewritten code: yes, [studio-code/S-457](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-457)
+Goes with: W8-L1 stage 7 (Build C); Test 202, problems 2 and 3. Run after S-456. **Sync now.**
+
+Why: The label "The Rift" sits on top of the creatures on the first road, so students cannot see them well. Worlds 6, 7 and 8 also show a strip of grass green above and below the map on a full screen.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-457: move the Rift label on Rift Edge, and give Worlds 6, 7 and 8 their own edge color. Do only this task.
+
+This is prewritten code: copy studio-code/S-457 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
+Leave alone: every other file, the Rift Anchor badge, the labels on every other level, the map paintings, every number, creature, tower, wave, sound and word. Everything S-455 changed must stay. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+In "Mr. Scott's decisions" in BUILD.md, find the line that starts "- On Rift Edge the Rift label sits to the right of the first road" and replace that whole line with this one, copied exactly:
+- On Rift Edge the Rift label sits on the bare rock to the left of the first rift, and the Rift Anchor badge up and to the left of the lamp. (Claude, Dec 25, S-457; replaces S-453)
+Then add this line:
+- Each world from World 2 on has its own dark edge color behind the map. Give a new world its own color, never World 1's green. (Claude, Dec 25, S-457)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-457: Rift label off the road, edge color for Worlds 6 to 8 (studio-code/S-457)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Rift Edge on a full screen: "The Rift" is on the rock to the left of the first rift, and no green shows above or below the map.
+3. Send Wave 1: no creature on the first road walks behind the label.
+4. **Sync now.** Then tell Claude.
+
+Claude tests after: Studio equals 788dbb5's file plus studio-code/S-457; `s457_look.py`; `w8l1_world_play.py` a to c at both full sizes, a and v at the two short sizes.
+
+---
+
 <!-- Moved December 25, 2026 (Test 203): S-455, the Rift Edge looks. -->
 
 ## S-455: Rift Edge looks

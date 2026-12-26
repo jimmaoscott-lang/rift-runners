@@ -1,8 +1,8 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 788dbb5).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 0fd7bfc).
 
-**Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and approved, and your map is traced. Its words, map, tower, creatures and waves are in the game and pass. Two short prompts are left before you play it.
+**Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and approved, and your map is traced. Its words, map, tower, creatures and waves are in the game and pass. It is ready for you to play.
 
 ## Now: World 8 Level 1, Rift Edge
 
@@ -13,10 +13,11 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R5. (S-452 to S-454 done Dec 25, all pass, [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The World batch code.
 - [x] R6. (Done Dec 25: only "dispute" is wrong; S-456 fixes it) Listened to the 167 new clips.
 - [x] R5c. (Done Dec 25, passes, [Test 203](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-455, the looks.
-- [ ] R5a. Run S-456 (**sync**): "dispute" again and four missing clips. It uses a few voice credits. Prompt: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
-- [ ] R5b. Run S-457 (**sync**): moves the label "The Rift" off the road and removes the green edge. Then tell Claude.
+- [x] R5a, R5b. (Done Dec 25, both synced, [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-456 and S-457.
+- [ ] R5d. On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), listen to four clips: dispute, insult, tents, transblap.
+- [ ] R5e. Any time: run S-458 (**sync**, no voice credits). It adds the "ma" sound in submarine. Hear it first: [sample](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-458/ma-sample.wav). It should say a short "muh". Prompt: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
 - [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
-- [ ] R7. After Claude checks S-456 and S-457: play Rift Edge on Normal and Expert. With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong.
+- [ ] R7. **Do this next.** Play Rift Edge on Normal and Expert. With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong.
 
 ## Done: World 7 Level 5, Keeper Throne (the boss)
 

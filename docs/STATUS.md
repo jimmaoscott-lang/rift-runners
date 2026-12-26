@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 25, 2026. Newest Studio commit: 788dbb5 (Dec 25: everything through S-455, the Rift Edge looks). S-456 and S-457 are not run yet. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 25, 2026. Newest Studio commit: 0fd7bfc (Dec 25: everything through S-457). S-458 is not run yet. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
@@ -8,6 +8,7 @@ Updated December 25, 2026. Newest Studio commit: 788dbb5 (Dec 25: everything thr
 - Built: 36 of 41 levels. Worlds 1 to 7 are closed. Five are left, all in World 8. The first, Rift Edge, is in the game with its words, its own map, the Photon Cannon and two new creatures.
 
 ## Latest news
+- Dec 25, [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Rift Edge passes stage 7. S-456 (four of five clips) and S-457 are in and live. One sound tile, "ma" in submarine, is left for a small prompt, S-458. **Rift Edge is ready to play.**
 - Dec 25, [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Rift Edge passes its stage 6 test. Health stays 0.12 / 0.30 / 0.36 / 0.38. The looks (S-455) pass too ([Test 203](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-456 (five clips) is not run yet, so "dispute" is still the old clip. Mr. Scott marked no other clip wrong. Build C is one small prompt, S-457: the Rift label off the road, and no green edge in Worlds 6 to 8.
 - Dec 25, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the Rift Edge Words batch (S-447 to S-451) is in. The code passes. One clip is badly wrong ("dispute" is the voice talking for six seconds) and four are missing; S-456 fixes all five. The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) and [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) are rebuilt.
 - Dec 25: Rift Edge stage 2 is done ([brief, section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)). The code for the words, the phrase cards, the Photon Cannon, the Rift Wraith, the Void Hulk, the map, waves and scout reports is written and tested on a scratch copy. Nine prompts were written, S-447 to S-455 ([docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). 171 new clips and 7 rule lines to record. The new mic rule and the phrase cards have heard only robot voices.
@@ -20,6 +21,6 @@ Updated December 25, 2026. Newest Studio commit: 788dbb5 (Dec 25: everything thr
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott:** run S-456 and sync, then S-457 and sync: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
-- **Claude (Sonnet):** test S-456 and S-457 (stage 7), then Mr. Scott plays Rift Edge.
+- **Mr. Scott:** play Rift Edge on Normal and Expert, with 10 words and 5 phrases on the mic. Run S-458 any time and sync: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- **Claude (Opus):** close Rift Edge (stage 9), then the World 8 Level 2 brief.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

@@ -4,6 +4,37 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 204: Rift Edge stage 7, S-456 and S-457 (Studio 0fd7bfc, December 25); prompt S-458
+
+Both prompts are on GitHub and live. S-457 passes. S-456 passes for four of its five clips. **Rift Edge is ready for Mr. Scott to play (stage 8).** Limits: no audio by ear, no real mic, no Chromebook.
+
+**Ranked**
+
+1. **(Rank 4, sure, fixed by S-458) The "ma" tile in "submarine" has no clip.** The voice failed "muh" five more times. It is the only missing sound in the level, and until then the computer's own voice says that one tile. S-458 cuts "muh" from the game's own "mub" clip, with no credits. The vowel measures as a steady short u; Mr. Scott's ear decides ([sample](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-458/ma-sample.wav)).
+2. **(Rank 4, known, no change) On a full screen the label still touches a hulk's shoulder** for 6.5% of the first road, as measured in Test 202. No health bar is covered.
+
+| Check | Result |
+|---|---|
+| Lint, build | pass; the live site serves this build |
+| S-457 against studio-code | the same, byte for byte; BUILD.md lines and log entries are in |
+| Clips changed | "dispute" (now 0.84 s, was 6.37); new: insult 1.15 s, tents 0.92 s, transblap 1.12 s; no other clip moved |
+| `s447_449.test.mts` with clips | 11 of 12; the miss is syl:ma |
+| `s452_454.test.mts` | 7 of 7 |
+| The Rift label over the roads | 0% on both roads at 1366 x 650 and 1093 x 500; 6.5% and 0% at the two full sizes |
+| Edge color | Worlds 6, 7 and 8 have their own dark color; World 1 keeps its green |
+
+| Played in the browser | 1366 x 768 | 1093 x 614 | 1366 x 650 | 1093 x 500 |
+|---|---|---|---|---|
+| Map, placement, waves (a) | 19 of 19 | 19 of 19 | 19 of 19 | 19 of 19 |
+| Photon Cannon, Rift Wraith, Void Hulk (b) | 15 of 15 | 15 of 15 | not run | not run |
+| Scout report and Intel cards (c) | 6 of 6 | 6 of 6 | not run | not run |
+
+The listening page plays the live sounds, so it needs no rebuild: "dispute" and the three new clips play there now. No speech code changed, so the mic test page stands. Balance was not run again; no number changed.
+
+**Mr. Scott checks by hand:** "dispute", "insult", "tents" and "transblap" by ear; then Normal and Expert, 10 words and 5 phrases on the mic.
+
+---
+
 ## Test 203: the Rift Edge looks, S-455 (Studio 788dbb5, December 25)
 
 S-455 passes with nothing to fix, and it is live. S-456 and S-457 have not been run yet (Mr. Scott). Limits: no Chromebook.

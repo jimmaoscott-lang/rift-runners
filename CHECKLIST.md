@@ -180,8 +180,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 25, Studio 788dbb5, [Test 203](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-455, the Rift Edge looks
   - [x] (Done Dec 25, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L1 stage 4 pages (listening, mic test, learning cards)
   - [x] (Done Dec 25, [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude (Opus): W8-L1 stage 6 test and Build C
-  - [ ] Mr. Scott: W8-L1 Build C, S-457, then sync
-  - [ ] Claude (Sonnet): W8-L1 stage 7, test S-456 and S-457
+  - [x] (Done Dec 25, Studio 0fd7bfc, [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: W8-L1 Build C, S-457, then sync
+  - [x] (Done Dec 25, [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L1 stage 7, test S-456 and S-457
+  - [ ] Mr. Scott: S-458, the "ma" sound tile, then sync (any time)
   - [ ] Mr. Scott: W8-L1 stage 8, play Normal and Expert
   - [ ] Mr. Scott: read 10 Rift Edge words and 5 phrases aloud on the mic (the Latin prefix mic rule and the phrase cards have only heard robot voices)
   - [x] (Done Dec 25, Studio 02faa1d) Mr. Scott: the three W8-L1 sprites ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-B to D), any time before the World batch

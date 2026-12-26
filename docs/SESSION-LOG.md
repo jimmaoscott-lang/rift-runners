@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (thirty-seventh part, Opus): Rift Edge stage 7 passes; one sound tile left (S-458)
+
+Studio 0fd7bfc, read only. [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- The sync reached GitHub a minute after the first look, so the first check showed the old commit.
+- **Pass:** S-457, the same as the prewritten code. S-456 for dispute, insult, tents and transblap. Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+- **Left out by AI Studio:** syl:ma. S-458 cuts it from the "mub" clip.
+- **Decided (Claude):** the missing tile does not hold up stage 8. It is one tile in one word.
+- `s452_454.test.mts` needs BASE=833e47f (after the Words batch), not the build before S-447.
+- Not tested: audio by ear, a real mic, a Chromebook.
+
+**Start here next (Opus):** close Rift Edge after Mr. Scott's play (stage 9), check S-458 if it is synced, then the W8-L2 brief.
+
+---
+
 ## Dec 25, 2026 (thirty-sixth part, Opus): Rift Edge stage 6 passes; Build C is one prompt; S-455 and S-456 not synced
 
 Studio 25f4324, read only. [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
