@@ -42,6 +42,8 @@ S-459, S-460 and S-461 are synced and all three pass. Mr. Scott is playing Rift 
 
 10. **(Rank 3, sure of the cause from the code, not tested) With a TV on, a phrase read does not send itself.** The card sends the recording after 4 seconds of quiet (`PHRASE_QUIET_MS`, `PhraseQuiet` in `phraseCard.ts`). TV talk counts as voice, so the quiet never comes and the reader must tap the button. A classroom has the same kind of noise. The button works, and the card says "Tap the button when you are done." Mr. Scott, later the same day: he had not known the wait was 4 seconds, so some of what he saw was the design at work. The 4 seconds stays (Claude's call: a reader who stops to work out a word must not be cut off). To look at with the other phrase fixes: judge quiet against the reader's own loudness, so sound far below the reader's voice counts as quiet.
 
+11. **(Sure from the code, no change, Claude's call) A phrase read took "explode" said with a long e at the start ("ee-xplode").** `PSAME` in `sealReading.ts` counts the long e sound as a match for short i. That is on purpose: many Spanish speakers say short i that way, and the first vowel of "explode" is weak in everyday speech. Phrase cards check smooth reading of words already taught; the single word check in the Forge is the strict one. Reopen if a phrase takes a clearly different word (for example "bit" read as "beat" where both are real words in the list).
+
 **Not done:** new golden plans for Worlds 4 to 8 with robot v3.3. **New tools:** `tools/studio-tests/t206/scout_tap.py`, `tools/studio-tests/t206/loadout.py`.
 
 **Mr. Scott checks by hand:** the answers Claude asked for (headset; Hear recording).
