@@ -1,0 +1,9 @@
+smart/tries/Ag_s21.json expert 0.46 wins of 40: 39 Anchor left 12.3 leaks {'glyphwisp': 2.3, 'riftwraith': 0.9, 'shadowtwin': 0.9} dmg {'gammaray': 30, 'mortar': 16, 'tesla': 13, 'photonspire': 11, 'plasma': 11}
+smart/tries/Ag_s21.json expert 0.5 wins of 40: 33 Anchor left 8.6 leaks {'glyphwisp': 3.0, 'shadowtwin': 1.3, 'riftwraith': 1.1} dmg {'gammaray': 30, 'mortar': 17, 'tesla': 13, 'photonspire': 11, 'plasma': 11}
+smart/tries/Ag_s21.json expert 0.54 wins of 40: 14 Anchor left 2.6 leaks {'glyphwisp': 4.8, 'shadowtwin': 1.8, 'jettrooper': 1.3} dmg {'gammaray': 30, 'mortar': 17, 'tesla': 14, 'photonspire': 11, 'plasma': 10}
+smart/tries/Cg_s22.json expert 0.46 wins of 40: 36 Anchor left 8.0 leaks {'glyphwisp': 1.4, 'riftwraith': 1.3, 'voidhulk': 1.0} dmg {'gammaray': 28, 'mortar': 23, 'flame': 16, 'tesla': 13, 'missile': 6}
+smart/tries/Cg_s22.json expert 0.5 wins of 40: 23 Anchor left 4.1 leaks {'glyphwisp': 2.2, 'riftwraith': 1.4, 'voidhulk': 1.0} dmg {'gammaray': 29, 'mortar': 24, 'flame': 15, 'tesla': 13, 'missile': 6}
+smart/tries/Cg_s22.json expert 0.54 wins of 40: 9 Anchor left 1.2 leaks {'glyphwisp': 3.8, 'mirrorknight': 1.3, 'riftwraith': 1.3} dmg {'gammaray': 29, 'mortar': 24, 'flame': 15, 'tesla': 13, 'missile': 5}
+smart/tries/Eg_s23.json expert 0.46 wins of 40: 36 Anchor left 14.8 leaks {'voidhulk': 0.4, 'jettrooper': 0.4, 'mirrorknight': 0.3} dmg {'mortar': 24, 'prism': 16, 'tesla': 16, 'plasma': 12, 'photonspire': 11}
+smart/tries/Eg_s23.json expert 0.5 wins of 40: 26 Anchor left 6.6 leaks {'jettrooper': 1.0, 'mirrorknight': 0.9, 'voidhulk': 0.8} dmg {'mortar': 25, 'tesla': 16, 'prism': 16, 'plasma': 12, 'photonspire': 10}
+smart/tries/Eg_s23.json expert 0.54 wins of 40: 3 Anchor left 0.7 leaks {'jettrooper': 3.5, 'glyphwisp': 2.1, 'mirrorknight': 1.4} dmg {'mortar': 26, 'tesla': 16, 'prism': 16, 'plasma': 12, 'photonspire': 10}

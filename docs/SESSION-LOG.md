@@ -4,6 +4,25 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 26, 2026 (second session, Opus then Fable): mic and sound fixes, Rift Edge closed, the Null Field brief
+
+Studio 7c82bbf, then e6c1ffb, read only. [Test 207](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [Test 208](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Written and tested:** S-463 (phrase reads: first word kept, the Forge's mic shared, quiet judged by the reader's voice, the 10 second alarm) and S-464 (a failed clip download tried again, a backup voice, scout report clips fetched early). Code in `studio-code/S-463` and `S-464`; tools in `tools/studio-tests/s463_464/`.
+- **Found:** "phrase: no-mic" was the 10 second mic alarm firing when the checker answered late after a finished read. Test 206 had this wrong.
+- **The speech checker can be reached from the cloud session** with curl and with node fetch (Origin header set). 192 robot readings, about 11 cents. flite and espeak-ng install with apt after `apt-get update`.
+- **Mr. Scott:** ran S-462 to S-464, synced, listen test passes. Claude's test of the sync passes.
+- **Closed:** Rift Edge (stage 9). Golden set `golden_7c82bbf_w8l1.json`, the first with robot v3.3.
+- **Written:** the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md), [W8-L2 orders](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-ORDERS.md), the pool (`tools/word_plan/w8l2_mkpool.py`), DESIGN section 39, the art list's Level 2. Two helper sessions did the Lab runs and the reading text.
+- **Decided (Claude):** the four Greek locks; ph on a card; ch says k if the checker key is small work at stage 2; the strong beat card; a backup voice after three failed downloads; draft Hard 0.46 by the headroom rule; the Gamma Ray's glow at half on Null Field (draft).
+- **Open for stage 1b:** Hard under the robot band (24%); the Intel cards plan loses Hard to Shadow Twins; 27 Rule 3 rows ran on a weak seed; the Arc Lance, Drone Bay and Shock Trap waste shots on the Null Swarm.
+- **Not done:** golden plans for Worlds 4 to 7 (v3.3); the Rift Scan's World 8 group; Test 206 problems 6 and 12. Not tested: audio by ear, a real mic, a Chromebook; the brief's numbers are on a sketch.
+- Lab scratch for the brief: `/home/claude/w8l2/scratch` (gone when the session ends; `tools/power-plan/step9w8l2/patch_scratch.sh` rebuilds it).
+
+**Start here next (Opus):** Mr. Scott's answers to the six questions, then stage 1b when the map is synced.
+
+---
+
 ## Dec 26, 2026 (Opus): Mr. Scott's Hard win; Hard has drifted easy, Expert has not; the Lab's Mega Forge pay
 
 Studio 0aa880a, read only. [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Lab work only; nothing played in a browser.

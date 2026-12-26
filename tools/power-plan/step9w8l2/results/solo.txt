@@ -1,0 +1,15 @@
+photonspire      cost   720 harm   2534 per crystal 3.52 kills 57 
+photonspire:a    cost  1070 harm   4133 per crystal 3.86 kills 87 
+photonspire:b    cost  1070 harm   3741 per crystal 3.50 kills 79 
+gammaray:a       cost   730 harm   2659 per crystal 3.64 kills 60 
+gammaray:b       cost   730 harm   2350 per crystal 3.22 kills 52 
+photon:a         cost  1035 harm   1401 per crystal 1.35 kills 35 
+photon:b         cost  1035 harm   1239 per crystal 1.20 kills 28 
+arclance:b       cost   770 harm   1133 per crystal 1.47 kills 26 
+tesla:a          cost   540 harm   1903 per crystal 3.52 kills 38 
+prism:a          cost   670 harm    931 per crystal 1.39 kills 25 
+ion:b            cost   840 harm   1111 per crystal 1.32 kills 28 
+phasesniper      cost   590 harm   1087 per crystal 1.84 kills 25 
+plasma           cost   510 harm    977 per crystal 1.92 kills 25 
+mortar           cost   370 harm    738 per crystal 1.99 kills 24 
+flame            cost   340 harm   1125 per crystal 3.31 kills 30 

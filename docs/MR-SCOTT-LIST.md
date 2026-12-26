@@ -1,10 +1,16 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio 7c82bbf).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio e6c1ffb).
 
-**Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and approved, and your map is traced. Its words, map, tower, creatures and waves are in the game and pass. It is ready for you to play.
+**Where the game is:** 36 of 41 levels are built. Rift Edge is closed. 5 levels are left, all in World 8. The next one, Null Field, has its brief and waits for your answers and your map.
 
-## Now: World 8 Level 1, Rift Edge
+## Now: World 8 Level 2, Null Field
+
+- [ ] N1. Answer Claude's six questions at the end of the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md). "Yes to all" works.
+- [ ] N2. Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L2-A), sync, and tell Claude.
+- [ ] N3. Any time before the World batch: the three pictures (W8-L2-B to D): Photon Spire, Null Swarm, Mirror Knight.
+
+## Done: World 8 Level 1, Rift Edge (closed Dec 26)
 
 - [x] R1. (Done Dec 25: yes to all four) Claude's questions about Rift Edge ([brief, section 13](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)).
 - [x] R2. (Done Dec 25; traced, no redo needed, [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L1-A), sync, and tell Claude.
@@ -19,8 +25,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R5f. (Done Dec 26: Anchor 1 of 20, "perfect") Tried Hard at 111 on the dials with no reading during waves.
 - [x] R5g. (Done Dec 26, all three pass, [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-459, S-460 and S-461.
 - [ ] R5h. Set the Hard dial back to 100 (Settings, Difficulty dials), if you have not yet.
-- [x] R5i. (Done Dec 26: waiting for the prompt fixed the amber first word; [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 5 confirmed.) Until the fix is in, wait for "Read the whole phrase." before reading.
-- [ ] R5j. With your next batch: run S-462, the scout report hearing help. Prompt: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- [x] R5i. (Done Dec 26: waiting for the prompt fixed the amber first word; [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 5 confirmed.) The fix is in (S-463): you can start reading at the press.
+- [x] R5j. (Done Dec 26, all pass, [Test 208](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-462, S-463 and S-464: scout report hearing help, phrase mic fixes, no silent words.
 - [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
 - [x] R7. (Done Dec 26: Normal won, Anchor 20 of 20, 3 stars, 81% first try, mic words and phrases read; [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).)
 - [ ] R9. Playtest on the [published site](https://jimmaoscott-lang.github.io/rift-runners-studio/) in Chrome from now on. Tell Claude only if the music stops or weapon sounds go wrong there.

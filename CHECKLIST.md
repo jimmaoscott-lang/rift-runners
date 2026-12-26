@@ -121,7 +121,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Dashboards (plan in docs/IT-PROPOSAL.md, Dec 6): on-device teacher report first, then Google Sheet reports and an admin totals sheet once the district approves
   - [ ] Gate before the first tracked student (Dec 22): the Rift Scan is grown to 16 groups, a fourth story, unpracticed words and a fourth piece after W1-L4 (docs/RIFT-SCAN.md, "Decided Dec 22"), built, synced and listened to
     - [ ] World 5, 6 and 7 scan groups and the unpracticed words for groups 1 to 12 (Claude, Opus; any quiet session). The World 7 group was not written with the W7 boss brief (Dec 24)
-    - [ ] World 8 group and the fourth story at the W8-L2 brief
+    - [ ] World 8 group and the fourth story at W8-L2 stage 2 (moved from the brief, Dec 26)
     - [ ] Prewrite and prompts for the grown scan (logic, clips, the fourth piece)
   - [ ] The first tracked students start only when the game is complete (Mr. Scott, Dec 22). A student may try a level with no student code: no scan, no records
 - [x] W5-L3 brief (stage 1, Opus, Dec 16): docs/BRIEF-W5-L3.md, orders and scout reports (docs/W5-L3-ORDERS.md), art list Level 3, DESIGN.md 24
@@ -198,7 +198,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 26, Studio e6c1ffb; his listen test passes) Mr. Scott: one batch, in order: S-462 (scout report hearing help), S-463 (phrase mic fixes), S-464 (no silent words). One sync after S-464. Then the Done when lists with a headset ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [x] (Done Dec 26, [Test 208](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): all three pass; nothing ranked 1 or 2 is open) Claude: test S-462, S-463 and S-464
   - [x] (Done Dec 26, [Test 207](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: close Rift Edge (stage 9). Golden set saved: `tools/studio-tests/golden_7c82bbf_w8l1.json`
-  - [ ] (Being written Dec 26) Claude (Opus): the W8-L2 Null Field brief ([docs/BRIEF-W8-L2.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md))
+  - [x] (Done Dec 26) Claude (Opus): the W8-L2 Null Field brief ([docs/BRIEF-W8-L2.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md))
   - [ ] Mr. Scott: answer the questions at the end of the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md), then paint the map ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L2-A) and sync
   - [x] (Dec 26: his headset is wired, so the wireless guess is out; the mic slow to open once and the silent first tap on "Jets" stay unexplained, [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. Reopen if either happens again)
   - [x] (Decided Dec 26, Mr. Scott) The scout report's Hear button stays word by word. No recorded clips for the reports

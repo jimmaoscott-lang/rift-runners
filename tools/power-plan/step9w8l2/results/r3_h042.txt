@@ -1,0 +1,12 @@
+Rule 3 rows at Hard 0.42 (the robot band health), stopped early when Hard moved to 0.46
+archer {'101': 24} avg 24.0 control on the same seeds 27.0 diff -3.0
+arclance {'101': 19, '202': 35} avg 27.0 control on the same seeds 36.5 diff -9.5
+gammaray {'101': 26, '202': 46, '303': 38, '404': 45} avg 38.8 control on the same seeds 40.8 diff -2.0
+golem {'101': 24} avg 24.0 control on the same seeds 27.0 diff -3.0
+mortar {'101': 28, '202': 48} avg 38.0 control on the same seeds 36.5 diff +1.5
+none {'101': 27, '202': 46, '303': 42, '404': 48, '505': 26, '606': 39, '707': 35, '808': 37} avg 37.5 control on the same seeds 37.5 diff +0.0
+phasesniper {'101': 19, '202': 50} avg 34.5 control on the same seeds 36.5 diff -2.0
+photon {'101': 13, '202': 48} avg 30.5 control on the same seeds 36.5 diff -6.0
+photonspire {'101': 9, '202': 46, '303': 45, '404': 45} avg 36.2 control on the same seeds 40.8 diff -4.5
+spike {'101': 27} avg 27.0 control on the same seeds 27.0 diff +0.0
+tesla {'101': 22, '202': 41} avg 31.5 control on the same seeds 36.5 diff -5.0

@@ -1,0 +1,63 @@
+Ground-hold check, w8-l2, Expert health 0.5, trapPower {"chrono":0.4,"gammaray":0.5}
+PASS wall  arclance: wins 0/10, Anchor 0
+PASS share arclance: top trap fog 13%  {"arclance":77,"fog":13,"spike":4,"shocktrap":3,"meteor":2}
+PASS wall  arclance_lens: wins 0/10, Anchor 0
+PASS share arclance_lens: top trap fog 10%  {"arclance":84,"fog":10,"shocktrap":3,"spike":2,"meteor":1}
+PASS wall  chrono2: wins 0/10, Anchor 0
+PASS share chrono2: top trap fog 27%  {"chrono":56,"fog":27,"shocktrap":14,"spike":3}
+PASS wall  chrono2_arc2: wins 0/10, Anchor 0
+PASS share chrono2_arc2: top trap fog 17%  {"arclance":37,"chrono":31,"fog":17,"spike":8,"shocktrap":6,"meteor":1}
+PASS wall  chrono2_arc2_lens: wins 0/10, Anchor 0
+PASS share chrono2_arc2_lens: top trap fog 16%  {"arclance":39,"chrono":30,"fog":16,"spike":7,"shocktrap":6,"meteor":1}
+PASS wall  chrono2_lens: wins 0/10, Anchor 0
+PASS share chrono2_lens: top trap fog 26%  {"chrono":62,"fog":26,"shocktrap":10,"spike":2}
+PASS wall  chrono2_photon2: wins 0/10, Anchor 0
+PASS share chrono2_photon2: top trap fog 13%  {"photon":51,"chrono":23,"fog":13,"spike":7,"shocktrap":6,"meteor":1}
+PASS wall  chrono2_photon2_lens: wins 0/10, Anchor 0
+PASS share chrono2_photon2_lens: top trap fog 12%  {"photon":54,"chrono":22,"fog":12,"spike":6,"shocktrap":5,"meteor":1}
+PASS wall  chrono2_spire2: wins 0/10, Anchor 0
+PASS share chrono2_spire2: top trap fog 12%  {"photonspire":57,"chrono":20,"fog":12,"spike":6,"shocktrap":5,"meteor":1}
+PASS wall  chrono2_spire2_lens: wins 0/10, Anchor 0
+PASS share chrono2_spire2_lens: top trap fog 10%  {"photonspire":60,"chrono":19,"fog":10,"spike":6,"shocktrap":5,"meteor":1}
+PASS wall  flame: wins 0/10, Anchor 0
+PASS share flame: top trap fog 10%  {"flame":82,"fog":10,"shocktrap":4,"spike":3,"meteor":1}
+PASS wall  flame_lens: wins 0/10, Anchor 0
+PASS share flame_lens: top trap fog 6%  {"flame":89,"fog":6,"shocktrap":3,"spike":2,"meteor":1}
+PASS wall  gammaray: wins 0/10, Anchor 0
+PASS share gammaray: top trap fog 11%  {"gammaray":79,"fog":11,"shocktrap":4,"spike":4,"meteor":1}
+PASS wall  gammaray_lens: wins 0/10, Anchor 0
+PASS share gammaray_lens: top trap fog 8%  {"gammaray":83,"fog":8,"shocktrap":4,"spike":3,"meteor":2}
+PASS wall  phasesniper: wins 0/10, Anchor 0
+PASS share phasesniper: top trap spike 4%  {"phasesniper":95,"spike":4,"shocktrap":1,"meteor":1}
+PASS wall  phasesniper_lens: wins 0/10, Anchor 0
+PASS share phasesniper_lens: top trap spike 3%  {"phasesniper":96,"spike":3,"meteor":1,"shocktrap":1}
+PASS wall  photon: wins 0/10, Anchor 0
+PASS share photon: top trap fog 6%  {"photon":87,"fog":6,"spike":4,"shocktrap":3,"meteor":1}
+PASS wall  photon_lens: wins 0/10, Anchor 0
+PASS share photon_lens: top trap fog 5%  {"photon":90,"fog":5,"spike":3,"shocktrap":2,"meteor":1}
+PASS wall  photonspire: wins 0/10, Anchor 0
+PASS share photonspire: top trap spike 2%  {"photonspire":94,"fog":2,"shocktrap":2,"spike":2,"meteor":0}
+PASS wall  photonspire_lens: wins 0/10, Anchor 0
+PASS share photonspire_lens: top trap spike 2%  {"photonspire":96,"spike":2,"shocktrap":1,"fog":1,"meteor":1}
+PASS wall  plasma: wins 0/10, Anchor 0
+PASS share plasma: top trap fog 8%  {"plasma":84,"fog":8,"spike":4,"shocktrap":3,"meteor":1}
+PASS wall  plasma_lens: wins 0/10, Anchor 0
+PASS share plasma_lens: top trap fog 6%  {"plasma":86,"fog":6,"spike":4,"shocktrap":3,"meteor":1}
+PASS wall  prism: wins 0/10, Anchor 0
+PASS share prism: top trap fog 10%  {"prism":82,"fog":10,"shocktrap":6,"spike":2}
+PASS wall  prism_lens: wins 0/10, Anchor 0
+PASS share prism_lens: top trap fog 7%  {"prism":88,"fog":7,"shocktrap":4,"spike":2}
+PASS wall  spire2_arc2: wins 0/10, Anchor 0
+PASS share spire2_arc2: top trap fog 10%  {"photonspire":51,"arclance":29,"fog":10,"spike":6,"shocktrap":3,"meteor":1}
+PASS wall  spire2_arc2_lens: wins 0/10, Anchor 0
+PASS share spire2_arc2_lens: top trap fog 7%  {"photonspire":53,"arclance":31,"fog":7,"spike":5,"shocktrap":3,"meteor":2}
+PASS wall  spire2_photon2: wins 0/10, Anchor 0
+PASS share spire2_photon2: top trap fog 6%  {"photonspire":47,"photon":39,"fog":6,"spike":4,"shocktrap":3,"meteor":2}
+PASS wall  spire2_photon2_lens: wins 0/10, Anchor 0
+PASS share spire2_photon2_lens: top trap spike 2%  {"photonspire":51,"photon":44,"spike":2,"fog":1,"shocktrap":1,"meteor":1}
+PASS wall  tesla: wins 0/10, Anchor 0
+PASS share tesla: top trap fog 10%  {"tesla":84,"fog":10,"shocktrap":5,"spike":1}
+PASS wall  tesla_lens: wins 0/10, Anchor 0
+PASS share tesla_lens: top trap fog 7%  {"tesla":88,"fog":7,"shocktrap":3,"spike":2}
+PASS plan A A_draft: wins 8/8, Anchor 11.6, top tower gammaray 30%  {"gammaray":30,"mortar":18,"tesla":13,"photonspire":10,"plasma":10,"photon":5,"missile":4,"orbital":3,"chrono":2,"foam":1,"archer":1,"golem":1,"radar":1,"meteor":1,"shocktrap":0}
+GROUND-HOLD CHECK PASSES

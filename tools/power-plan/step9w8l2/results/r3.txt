@@ -1,0 +1,35 @@
+arclance     {'101': 5, '202': 14, '303': 7, '404': 31} avg 14.2  control on the same seeds 25.5  diff -11.2
+acid         {'101': 0} avg 0.0  control on the same seeds 5.0  diff -5.0
+chrono       {'101': 0} avg 0.0  control on the same seeds 5.0  diff -5.0
+cryo         {'101': 0} avg 0.0  control on the same seeds 5.0  diff -5.0
+gravity      {'101': 1} avg 1.0  control on the same seeds 5.0  diff -4.0
+fog          {'101': 2} avg 2.0  control on the same seeds 5.0  diff -3.0
+frost        {'101': 2} avg 2.0  control on the same seeds 5.0  diff -3.0
+radar        {'101': 2} avg 2.0  control on the same seeds 5.0  diff -3.0
+flak         {'101': 3} avg 3.0  control on the same seeds 5.0  diff -2.0
+photon       {'101': 1, '202': 38} avg 19.5  control on the same seeds 21.5  diff -2.0
+plasma       {'101': 3} avg 3.0  control on the same seeds 5.0  diff -2.0
+rail         {'101': 3} avg 3.0  control on the same seeds 5.0  diff -2.0
+tesla        {'101': 11, '202': 28} avg 19.5  control on the same seeds 21.5  diff -2.0
+phasesniper  {'101': 2, '202': 38} avg 20.0  control on the same seeds 21.5  diff -1.5
+lens         {'101': 4} avg 4.0  control on the same seeds 5.0  diff -1.0
+drone        {'101': 5} avg 5.0  control on the same seeds 5.0  diff +0.0
+none         {'101': 5, '202': 38, '303': 21, '404': 38, '505': 14, '606': 24, '707': 26, '808': 27} avg 24.1  control on the same seeds 24.1  diff +0.0
+orbital      {'101': 5} avg 5.0  control on the same seeds 5.0  diff +0.0
+shocktrap    {'101': 5} avg 5.0  control on the same seeds 5.0  diff +0.0
+spike        {'101': 5} avg 5.0  control on the same seeds 5.0  diff +0.0
+prism        {'101': 6} avg 6.0  control on the same seeds 5.0  diff +1.0
+gammaray     {'101': 8, '202': 36, '303': 30, '404': 36} avg 27.5  control on the same seeds 25.5  diff +2.0
+photonspire  {'101': 1, '202': 38, '303': 32, '404': 39} avg 27.5  control on the same seeds 25.5  diff +2.0
+rocket       {'101': 7} avg 7.0  control on the same seeds 5.0  diff +2.0
+laser        {'101': 8} avg 8.0  control on the same seeds 5.0  diff +3.0
+sonic        {'101': 8} avg 8.0  control on the same seeds 5.0  diff +3.0
+ember        {'101': 9} avg 9.0  control on the same seeds 5.0  diff +4.0
+harpoon      {'101': 12} avg 12.0  control on the same seeds 5.0  diff +7.0
+mortar       {'101': 17, '202': 41} avg 29.0  control on the same seeds 21.5  diff +7.5
+foam         {'101': 13} avg 13.0  control on the same seeds 5.0  diff +8.0
+golem        {'101': 13} avg 13.0  control on the same seeds 5.0  diff +8.0
+archer       {'101': 15} avg 15.0  control on the same seeds 5.0  diff +10.0
+flame        {'101': 18} avg 18.0  control on the same seeds 5.0  diff +13.0
+missile      {'101': 18} avg 18.0  control on the same seeds 5.0  diff +13.0
+ion          {'101': 23} avg 23.0  control on the same seeds 5.0  diff +18.0
