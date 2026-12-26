@@ -36,7 +36,7 @@ Status: ready
 Prewritten code: no (one audio clip; a sample to hear is in [studio-code/S-458](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-458))
 Goes with: Test 204, problem 1. **Sync now.** Uses no voice credits.
 
-Why: The voice could not say the short "muh" in sub-ma-rine in ten tries, so that tile plays in the computer's own voice. The made-up word "mub" already starts with the right sound in the right voice. This cuts it out.
+Why: The voice could not say the short "muh" in sub-ma-rine, even after five more tries in S-456, so that tile plays in the computer's own voice. The made-up word "mub" already starts with the right sound in the right voice. This cuts it out.
 
 PASTE INTO AI STUDIO:
 

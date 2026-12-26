@@ -173,7 +173,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 25, [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)) Claude (Opus): W8-L1 stage 1b on the painted map: traced with no redo, health 0.12 / 0.30 / 0.36 / 0.38, Rule 3 and the ground-hold check pass
   - [x] (Done Dec 25) Claude (Opus): W8-L1 stage 2: words, phrase cards, Photon Cannon, two creatures, the first World 8 level in the game code, prompts S-447 to S-455 ([docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [x] (Done Dec 25, Studio 833e47f, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: W8-L1 Words batch, S-447 to S-451
-  - [ ] Mr. Scott: S-456, five clips (dispute again; insult, tents, transblap, syl:ma), then sync
+  - [x] (Done Dec 25, Studio 0fd7bfc, [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md); syl:ma left for S-458) Mr. Scott: S-456, five clips, then sync
   - [x] (Done Dec 25: only "dispute" wrong) Mr. Scott: listen to the 167 new Rift Edge clips
   - [ ] Mr. Scott: listen to the seven World 8 rule lines ([learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html))
   - [x] (Done Dec 25, Studio 25f4324, [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: W8-L1 World batch, S-452 to S-454
