@@ -29,6 +29,194 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 <!-- Moved December 26, 2026 (Test 208): S-462, S-463 and S-464, all tested. -->
 
+<!-- Moved December 26, 2026 (Test 211): S-465 to S-468, the Null Field Words batch. -->
+
+## S-465: Greek word parts: tiles, rule cards and the mic
+
+Status: tested (Studio a6ea232, Dec 26, Test 211)
+Prewritten code: yes, [studio-code/S-465](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-465)
+Goes with: W8-L2 stage 3 (Build A, Words). First in the batch. No sync.
+
+Why: Null Field teaches Greek word parts. The tiles, the rule cards and the mic need to know them. The strong beat moves in these words, and the mic must not punish that.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-465: Greek word parts: tiles, rule cards and the mic. Do only this task.
+
+This is prewritten code: copy studio-code/S-465 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/greekWords.ts: a new file. Copy it whole.
+- src/components/BattleHUD.tsx, src/components/RuneForgePanel.tsx, src/lib/audio.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/lib/speech.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
+Do not copy S-465.patch.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 8 words built from Greek parts split at the parts (tele | scope, bio | lo | gy, cen | ti | meter). A part tile plays its clear form; a tap on the word plays the word as it is said. (Claude, Dec 26, S-465)
+- On the mic a Greek word as said is right. Read part by part with the strong beat in the wrong place, or without its first part (scope for telescope), it opens the Sound check. Another word part (geology for biology) is a miss. (Claude, Dec 26, S-465)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-465: Greek word parts: tiles, rule cards and the mic (studio-code/S-465)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing new shows yet. Open Rift Edge and read one word: tiles, choices and the mic work as before.
+3. Do not sync yet. Run S-466.
+
+Claude tests after: Studio equals studio-code/S-465; s465_466.test.mts after S-466; the mic replay gives the same answer on all saved readings.
+
+---
+
+## S-466: Null Field words, locks, battle orders and phrases
+
+Status: tested (Studio a6ea232, Dec 26, Test 211)
+Prewritten code: yes, [studio-code/S-466](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-466)
+Goes with: W8-L2 stage 3 (Build A, Words). Run after S-465. No sync.
+
+Why: The second World 8 level: its words, four locks, scene captions, 48 battle orders and 16 phrases.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-466: Null Field words, locks, battle orders and phrases. Do only this task. S-465 must already be built.
+
+This is prewritten code: copy studio-code/S-466 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/data/phrases.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-466.patch or s465_466.test.mts.
+Leave alone: every other file. Do not change any picture. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Null Field is World 8 Level 2, with 64 real words and 12 made-up words from Claude's list only. Made-up words are tap only. Four Rift Locks: tele- and auto-, photo- and micro-, bio- and geo-, graph and -meter. (Claude, Dec 26, S-466)
+- Null Field cards say "the photon mast" for the Photon Spire and "the glass knight" for the Mirror Knight, because spire and mirror can not be read yet. (Mr. Scott and Claude, Dec 26, S-466)
+- Phrase cards stay at 3 to 5 words on Null Field. (Mr. Scott, Dec 26, S-466)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-466: Null Field words, locks, battle orders and phrases (studio-code/S-466)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. World 8 on the title screen shows a second level, Null Field.
+3. Open Null Field. It borrows the Rift Edge map for now. The words start with tele, auto, photo, micro, bio, geo or graph, or end with graph or meter.
+4. Miss a word on purpose: a rule card opens. It has no recorded voice yet.
+5. Do not sync yet. Run S-467.
+
+Claude tests after: Studio equals studio-code/S-466; s465_466.test.mts 13 of 13; `w8l2_words_play.py` cards, tap and mic at both sizes.
+
+---
+
+## S-467: Null Field clips 1: words, made-up words, word parts and eight rule lines
+
+Status: tested (Studio a6ea232, Dec 26, Test 211; 92 of 98 clips, the other six moved to S-474)
+Prewritten code: no (audio only)
+Goes with: W8-L2 stage 3 (Build A, Words). Run after S-466. **Sync now.** Uses voice credits.
+
+Why: The new words, tiles and rule cards need the recorded voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-467: record 98 new clips into words2 and 8 rule lines into ui. Audio only: change no code. Do only this task. S-466 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and older rule clips.
+
+Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has (1261 is expected).
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w8l2-word-ipa.json in the rift-runners repo (98 keys). Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound; "say" is a hint for how to say it.
+   Watch these. Capital letters mark the loud part:
+   - by-OL-uh-jee, jee-OL-uh-jee, ih-KOL-uh-jee, tek-NOL-uh-jee. by-OG-ruh-fee, jee-OG-ruh-fee, fuh-TOG-ruh-fee. jee-OM-uh-tree. aw-tuh-by-OG-ruh-fee.
+   - TELL-uh-graff and FOE-tuh-graff are loud at the start. foe-tuh-GRAFF-ik and aw-tuh-MAT-ik are loud in the middle.
+   - thur-MOM-uh-ter, spuh-DOM-uh-ter, kuh-LOM-uh-ter, dy-AM-uh-ter, puh-RIM-uh-ter. SEN-tuh-mee-ter and MIL-uh-mee-ter are loud at the start.
+   - technology and biochemist have a k sound for ch: by-oh-KEM-ist. microchip has the ch of "chip". Every ph is an f sound.
+   - microbe is MY-crobe, two beats. biomass is BY-oh-mass. bionic is by-ON-ik.
+   - The 23 keys that start with syl: are word parts alone, short and clear. The "say" line shows the sound. No word before or after them. For syl:gra, syl:ti_soft, syl:li_soft and syl:si_soft the vowel is a very short "uh". If one of these four still fails after 5 tries, leave it out: Claude will cut it from a clip the game already has.
+   For the made-up words in this table skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column). Give the voice ONLY the "Say this" text, never the key spelling.
+   | Key name | Say this | Must sound like | Must NOT sound like |
+   | teleflimp | tell-uh-FLIMP | TELL-uh as in "telephone", then FLIMP: IMP as in "limp" /tɛləˈflɪmp/ | geoflimp, flimp alone, teleflip |
+   | autoblap | aw-toe-BLAP | AW-toe as in "auto", then BLAP: rhymes with "clap" /ɔtoʊˈblæp/ | blap alone, photoblap |
+   | televump | tell-uh-VUMP | TELL-uh as in "telephone", then VUMP: UMP as in "jump" /tɛləˈvʌmp/ | biovump, vump alone |
+   | photoshog | foe-toe-SHOG | FOE-toe as in "photo", then SHOG: rhymes with "dog" /foʊtoʊˈʃɑg/ | shog alone, photozump, a p sound at the start |
+   | microplish | my-crow-PLISH | MY-crow as in "microchip", then PLISH: rhymes with "wish" /maɪkɹoʊˈplɪʃ/ | plish alone, bioplish |
+   | photozump | foe-toe-ZUMP | FOE-toe as in "photo", then ZUMP: UMP as in "jump" /foʊtoʊˈzʌmp/ | zump alone, photoshog |
+   | bioclug | by-oh-CLUG | BY-oh as in "biomass", then CLUG: rhymes with "plug" /baɪoʊˈklʌg/ | clug alone, biovump |
+   | geoflimp | jee-oh-FLIMP | JEE-oh as in "geothermal", then FLIMP: IMP as in "limp" /dʒioʊˈflɪmp/ | teleflimp, flimp alone, a hard g |
+   | biovump | by-oh-VUMP | BY-oh as in "biomass", then VUMP: UMP as in "jump" /baɪoʊˈvʌmp/ | televump, vump alone |
+   | blapgraph | BLAP-graff | BLAP: rhymes with "clap", loud, then GRAFF as in "telegraph" /ˈblæpgɹæf/ | zumpgraph, graph alone |
+   | clugmeter | CLUG-mee-ter | CLUG: rhymes with "plug", loud, then MEE-ter /ˈklʌgmitɚ/ | meter alone, clugometer |
+   | zumpgraph | ZUMP-graff | ZUMP: UMP as in "jump", loud, then GRAFF as in "telegraph" /ˈzʌmpgɹæf/ | blapgraph, graph alone |
+2. The blind check must match the "ipa" part by part: the same vowels, the same loud part, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/, /ʌ/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Length check, before packing: a one-word clip must be shorter than 2.2 seconds after cleaning. Throw away a longer take, or a take with any extra words.
+4. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+5. Rule clips, 8, recorded and packed into public/assets/audio/ui/sprite.mp3 and its manifest like the other rule clips. The text to say is below. Say each word part as it sounds in a word, never the letter names, unless the note says so.
+   rule.tele_auto.v1: "Tele means far: telephone, telescope. Auto means self: automatic, autograph." (tele is TELL-uh, auto is AW-toe)
+   rule.photo_micro.v1: "Photo means light: photograph, photon. Micro means tiny: microscope, microchip."
+   rule.bio_geo.v1: "Bio means life: biology, biography. Geo means earth: geology, geography." (bio is BY-oh, geo is JEE-oh)
+   rule.graph_meter.v1: "Graph means write or draw: telegraph, photograph. Meter means measure: thermometer, speedometer."
+   rule.ology.v1: "Ology means the study of: biology, ecology." (ology is OL-uh-jee)
+   rule.ph_f.v1: "P H says fff: photo, graph, phone." (say the letter names P and H, then the f sound, never "eff")
+   rule.strong_beat.v1: "The strong beat can move in a long word: photograph, photography." (FOE-tuh-graff, then fuh-TOG-ruh-fee)
+   rule.ch_k.v1: "C H can say kuh in Greek words: technology, chemist." (say the letter names C and H, then a short k sound)
+6. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 98 more "en" clips than before you started (1359). None of the 98 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-468 records.
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-467: Null Field clips 1: words, made-up words, word parts and eight rule lines (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words2 has 98 more clips (1359) and words/ is closed. If it left any clip out, tell Claude which ones.
+2. In Null Field, tap a word: you hear the recorded voice. Miss a word on purpose: its rule card plays a recorded line.
+3. **Sync now.** Then run S-468.
+
+Claude tests after: `clip_scan.py --hear` against the build before; words2 gains exactly the 98 keys at its end; ui gains the 8 rule ids; words/ unchanged; check:audio.
+
+---
+
+## S-468: Null Field clips 2: tap choices, card words and phrases
+
+Status: tested (Studio a6ea232, Dec 26, Test 211)
+Prewritten code: no (audio only)
+Goes with: W8-L2 stage 3 (Build A, Words). Run after S-467 is synced. **Sync now.** Uses voice credits.
+
+Why: Students hear each tap choice, each word on a card, and the three phrases on a phrase card.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-468: record 82 new clips into words2. Audio only: change no code. Do only this task. S-467 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has.
+Voice Leda for every clip, American English, normal speed. Record with the process in docs/VOICE-RECORDING.md.
+1. There are three lists in the rift-runners repo: docs/drafts/w8l2-choice-ipa.json (7 keys), docs/drafts/w8l2-card-ipa.json (27 keys) and docs/drafts/w8l2-phrase-ipa.json (48 keys). Record every key in the three files except _note, using the key exactly as the clip name. "ipa" is how it must sound.
+   Watch these:
+   - record is the thing you keep: REK-erd, loud at the start. In "autograph the last scout record" it is the same.
+   - chemist and technical have a k sound for ch. phone and photos start with an f sound.
+   - photons is FOE-tonz. diversity is dy-VUR-suh-tee. said rhymes with "red". lens ends in a z sound.
+2. The 48 phrases. The key is the whole phrase with its spaces, all lower case, for example "a telescope on the wall". One clip for each phrase.
+   - Say each one as one smooth group, the way a person would say it. Normal speed, no pause between words, every word clear.
+   - Do not make any word louder than the others. Two of the three phrases on a card differ by one word, and the voice must not give the answer away.
+   - a is said "uh" and the is said "thuh". close in "up close" ends in a clear s. wind is the wind that blows.
+   - The blind check must hear every word of the phrase, in order, with none missing or changed.
+3. The blind check for the single words must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/, /ʌ/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
+4. Length check, before packing: a one-word clip must be shorter than 2.2 seconds and a phrase clip shorter than 4 seconds after cleaning. Throw away a longer take, or a take with any extra words.
+5. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+6. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 82 more "en" clips than before you started (1441 when S-467 left none out). None of the new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest", except a key S-467 left out.
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-468: Null Field clips 2: tap choices, card words and phrases (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words2 has 82 more clips. If it left any clip out, tell Claude which ones.
+2. On a phrase card in Null Field, tap 1, 2 and 3: each plays a whole phrase in one smooth voice.
+3. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
+
+Claude tests after: `clip_scan.py --hear`; words2 gains exactly the 82 keys, nothing else moved; s465_466.test.mts with CLIPS=1; rebuild the listening page, the mic test page and the learning card page (stage 4).
+
+---
+
+
 ## Mic and sound fixes (Dec 26, Tests 206 and 207)
 
 Two prompts with prewritten code, **S-463** and **S-464**. Run them after S-462 (below), in number order. Sync once after S-464.

@@ -43,6 +43,11 @@ const LW: any = existsSync(`${studio}/src/data/latinWords.ts`) ? await import(pa
 if (LW) for (const lv of Object.values(out.levels) as any[]) for (const w of lv.words.filter((w: any) => LW.LATIN_PATTERNS.includes(w.pattern))) {
   const r = LW.latinCardOf(w.w); if (r) lv.words.push({ ...w, pattern: r, vowelSound: null, rule: r });
 }
+// Dec 26 (S-465): a Greek word also shows its second card (ph says f, ology, the strong beat, ch says k).
+const GW: any = existsSync(`${studio}/src/data/greekWords.ts`) ? await import(pathToFileURL(`${studio}/src/data/greekWords.ts`).href) : null;
+if (GW) for (const lv of Object.values(out.levels) as any[]) for (const w of lv.words.filter((w: any) => GW.GREEK_PATTERNS.includes(w.pattern))) {
+  const r = GW.greekCardOf(w.w); if (r) lv.words.push({ ...w, pattern: r, vowelSound: null, rule: r });
+}
 const PH: any = existsSync(`${studio}/src/data/phrases.ts`) ? await import(pathToFileURL(`${studio}/src/data/phrases.ts`).href) : null;
 if (PH) {
   out.rules = { ...out.rules, phrase: { label: 'Phrase cards', shortLabel: 'phrase', show: 'connect', word: 'connect', ruleAudioId: 'rule.phrase.v1', ruleLine: PH.PHRASE_LINE } };

@@ -1,16 +1,18 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio 9656c90).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio a6ea232).
 
-**Where the game is:** 36 of 41 levels are built. Rift Edge is closed. 5 levels are left, all in World 8. The next one, Null Field, is written and tested. It is ready for you to build in three batches.
+**Where the game is:** 36 of 41 levels are built. Rift Edge is closed. 5 levels are left, all in World 8. The next one, Null Field, has its words and voice clips. Six clips are missing, and its map and creatures come next.
 
 ## Now: World 8 Level 2, Null Field
 
 - [x] N1. (Done Dec 26) Answer Claude's six questions at the end of the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md). "Yes to all" works.
 - [x] N2. (Done Dec 26; traced, no redo needed, [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L2-A), sync, and tell Claude.
 - [x] N3. (Done Dec 26, all three match the art list) The three pictures: Photon Spire, Null Swarm, Mirror Knight.
-- [ ] N4. **The Words batch** on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), in order: S-465, S-466, S-467 (sync), S-468 (sync). S-467 and S-468 use voice credits. Then come back to Claude.
-- [ ] N5. Listen to the new clips on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), after Claude says it is ready.
+- [x] N4. (Done Dec 26, all pass, [Test 211](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The Words batch, S-465 to S-468.
+- [ ] N4a. S-474 on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), then sync. It adds six clips AI Studio had to leave out.
+- [ ] N5. Listen on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): tick Changed only, press Play changed, mark the wrong ones, press Copy my list, and paste it to Claude (or say "all good").
+- [ ] N5a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the eight new Null Field lines.
 - [ ] N6. **The World batch,** in order: S-469, S-470, S-471 (sync), S-472 (sync). Then come back to Claude for the test.
 - [ ] N7. S-473, the "Start fresh on this device" button, with the last batch. It erases all the game's saves on that computer, so press it only when you are ready to start over.
 

@@ -9,3 +9,5 @@ Every patch script changes a scratch copy, never the Studio. Chain them in numbe
 - `later_pass.mts BEFORE AFTER`: levels where a road trap's spot changed. Only w8-l2 may.
 - `replay.mts`, `rep.py`: older mic readings, old code against new.
 - `w8l2_words_play.py`, `w8l2_world_play.py W H PORT PARTS`, `s473_play.py W H PORT`: headless Chrome. Need `PYTHONPATH=tools/studio-tests/pyshim`, `SHOTS=<folder>` and a built copy served by `range_server.py`; `s473_play.py` also needs `STUDIO=<copy>`.
+- `cardwords.mts tools/word-sound-check/extras docs/W8-L2-ORDERS.md` (run from the Studio root; stage 4, Test 211): the listening page extras `x00000000000.json` (card words), `...a.json` (word parts), `...b.json` (phrases). Extras order for `tools/word-sound-check/build.py` (keeps every older section in place): x09 to x01, x00a, x00, x00b, x000, x0000, then for each longer name the plain file, its a, its b. After listening, rebuild with CHANGED_SINCE set to the merged a6ea232 manifests.
+- `../../mic-test/check_cases_w8l2.mts OUT.json` picks Null Field cases for `check_page.py`.

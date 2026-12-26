@@ -4,6 +4,45 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 211: the Null Field Words batch passes; six clips are missing; three sound pages rebuilt (Studio a6ea232, December 26)
+
+S-465 to S-468 are synced. All of `src/` is the same, byte for byte, as the prewritten code. Limits: no audio by ear, no real mic, no Chromebook.
+
+**Ranked**
+1. **(Rank 2, fix is S-474) Six clips are missing.** AI Studio left them out after five tries: the made-up words microplish and clugmeter (clugmeter is also a tap choice on two others), and the parts gra, ki, ther and li. The computer's own voice says them until then, and it may say them wrong. The parts are heard in photography, biography, geography, autobiography, kilometer, thermometer, geothermal and millimeter. Sure.
+2. **(Rank 4, watch) 26 of the 174 new clips have about a quarter second of near silence before the word** (photograph, auto, geology, film). The same share of older words2 and words clips has it (168 of 1,261 in words2), and Mr. Scott has not marked it wrong. If a tap ever feels slow, tell Claude: it can be fixed by changing numbers only, with no new recording. Sure of the measurement, not of how it feels.
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| Code against studio-code S-465 and S-466 | identical |
+| `s465_466.test.mts` with clips | 13 of 14; the one miss is the six clips |
+| Saved mic answers of older words | 25,946 scored, 0 different |
+| Null Field in the browser, 1366 x 768 and 1093 x 614 | phrase by tap 11 of 11, mic 10 of 10, cards 29 of 30 at both; the one miss is the six clips |
+| Phrase card, largest text, 1366 x 650 and 1093 x 500 | 11 of 11 at both |
+| S-469, S-470, S-471, S-473 on this build | every edit still fits |
+
+**The sounds**
+
+| Check | Result |
+|---|---|
+| Clips in | 92 of 98, then 82 of 82, and all 8 rule lines |
+| Older clips | none moved, none changed; words/ is closed |
+| Extra talking | none; the longest word is 1.76 seconds, the longest phrase 3.4 |
+| Offline listener, each phrase against the other choices on its card | 48 of 48 right |
+
+**Pages rebuilt (stage 4)**, each checked in a browser at both sizes, no console errors:
+
+- [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): Null Field phrases, word parts, card words and level words. Changed only shows exactly the 174 new clips. The six from S-474 will join them by themselves.
+- [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html): Null Field is on top. Seven saved robot readings gave the right answer, 7 of 7.
+- [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html): the eight new cards are on it.
+
+**Not run:** the map edges and balance. The level stands on the Rift Edge map until S-470.
+
+**Mr. Scott checks by hand:** the new clips (listening page) and the eight new rule lines (learning card page).
+
+---
+
 ## Test 210: Null Field stage 2, the code is written and tested; prompts S-465 to S-473 (Studio 9656c90, December 26)
 
 Studio 9656c90 adds the three Null Field sprites (art only). All three match the [World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md). Lint and build pass. Everything below ran on a scratch copy; nothing is in the Studio yet. Limits: robot voices only, no audio by ear, no real mic, no Chromebook.

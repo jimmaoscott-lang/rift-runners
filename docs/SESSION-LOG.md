@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 26, 2026 (fifth session, Opus): Null Field Words batch passes; three sound pages rebuilt (W8-L2 stages 3 and 4)
+
+Studio a6ea232, read only. [Test 211](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Pass:** S-465 to S-468, the same as the prewritten code. Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). 174 of 180 clips and all 8 rule lines are in.
+- **Written:** S-474 for the six missing clips: four parts cut from grub, kid, third and lub, two made-up words recorded again with an easier check. The cuts pass check:audio on a scratch copy.
+- **Pages rebuilt:** listening, mic test, learning cards. `dump_rules.mts` now places the four Greek second cards.
+- **Tools:** `tools/studio-tests/w8l2/cardwords.mts`, `tools/mic-test/check_cases_w8l2.mts`. Extras order for `word-sound-check/build.py` is in `tools/studio-tests/w8l2/README.md`.
+- Gemini still refuses Claude's sessions (the saved key is blocked for that service), so nothing could transcribe the clips; the offline listener judged the phrases.
+- Not tested: audio by ear, a real mic, a Chromebook.
+
+**Start here next (Sonnet):** after S-474, his listening list and S-469 to S-472, W8-L2 stage 6 (check S-474 first).
+
+---
+
 ## Dec 26, 2026 (fourth session, Opus): Null Field stage 2, the code and nine prompts
 
 Studio 9656c90, read only. [Test 210](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [brief section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md).
