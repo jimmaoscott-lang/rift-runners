@@ -38,6 +38,10 @@ S-459, S-460 and S-461 are synced and all three pass. Mr. Scott is playing Rift 
 
 9. **(Rank 2, seen twice, cause not proven) The mic does not open for a phrase read within 10 seconds ("phrase: no-mic").** Second time, Dec 26: "transport a big cannon", first press, wired mic. The next press opened and the phrase passed first try. Both times the mic had just been in use (a word read, or an earlier phrase read). `startSealRead` lets go of the Forge's open mic and asks the browser for a new one in the same moment; Claude's guess is that the browser sometimes stalls on that second request. Fix to prewrite: use the mic the Forge already holds open for the phrase read, with no close and reopen, and on a stall try once more before sending the student to the sound choices. **The hand check for problem 5:** on that second press he waited for "Read the whole phrase." and the first word "transport" was clean. One read, in favor of problem 5's cause.
 
+**Problem 5 is confirmed by Mr. Scott's hand check (Dec 26).** He waited for the prompt on three phrases and all passed first try ("intersect at the camp", "intercept the last wraith", "connect the two roads"). He then spoke at the press on "a subway under the camp" and got "a (skipped)". He waited on the same phrase and it passed. Cause: the discarded half second. Now ranked 2, sure.
+
+10. **(Rank 3, sure of the cause from the code, not tested) With a TV on, a phrase read does not send itself.** The card sends the recording after 4 seconds of quiet (`PHRASE_QUIET_MS`, `PhraseQuiet` in `phraseCard.ts`). TV talk counts as voice, so the quiet never comes and the reader must tap the button. A classroom has the same kind of noise. The button works, and the card says "Tap the button when you are done." To look at with the other phrase fixes: judge quiet against the reader's own loudness, so sound far below the reader's voice counts as quiet.
+
 **Not done:** new golden plans for Worlds 4 to 8 with robot v3.3. **New tools:** `tools/studio-tests/t206/scout_tap.py`, `tools/studio-tests/t206/loadout.py`.
 
 **Mr. Scott checks by hand:** the answers Claude asked for (headset; Hear recording).
