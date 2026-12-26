@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio 0aa880a).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio 7c82bbf).
 
 **Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and approved, and your map is traced. Its words, map, tower, creatures and waves are in the game and pass. It is ready for you to play.
 
@@ -17,7 +17,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] R5d. On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), listen to four clips: dispute, insult, tents, transblap.
 - [x] R5e. (Done Dec 26, passes, [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-458, the "ma" sound in submarine. Tap the "ma" tile once in the game to hear it.
 - [x] R5f. (Done Dec 26: Anchor 1 of 20, "perfect") Tried Hard at 111 on the dials with no reading during waves.
-- [ ] R5g. **Do this next.** Run S-459, S-460 and S-461, then **sync**. Then set the Hard dial back to 100. S-459 makes Rift Edge Hard harder. S-460 fixes a money mistake in the Balance Lab; nothing in the game changes. S-461 puts the Loadout window in groups. Prompts: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- [x] R5g. (Done Dec 26, all three pass, [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-459, S-460 and S-461.
+- [ ] R5h. Set the Hard dial back to 100 (Settings, Difficulty dials), if you have not yet.
+- [ ] R5i. Two answers for Claude ([Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): (a) Is your headset wireless (Bluetooth) or plugged in with a wire? (b) Should the scout reports get recorded clips so Hear reads them the way a person would? It uses voice credits: 93 reports, about 25 minutes of sound.
+- [ ] R5j. With your next batch: run S-462, the scout report hearing help. Prompt: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
 - [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
 - [ ] R7. Play Rift Edge on Normal (Expert is done: Dec 26, Anchor 2 of 20, about right). With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong.
 - [ ] R9. Playtest on the [published site](https://jimmaoscott-lang.github.io/rift-runners-studio/) in Chrome from now on. Tell Claude only if the music stops or weapon sounds go wrong there.

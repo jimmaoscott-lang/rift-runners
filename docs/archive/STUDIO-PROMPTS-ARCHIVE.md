@@ -25,6 +25,120 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 <!-- Moved December 25, 2026 (Test 204): S-456 and S-457, five clips and Rift Edge Build C. -->
 
+<!-- Moved December 26, 2026 (Test 206): S-459 to S-461, all tested. -->
+
+## S-459: Rift Edge Hard health 0.36 to 0.40
+
+Status: tested (Studio 7c82bbf, Dec 26, Test 206: passes)
+Prewritten code: no (one number)
+Goes with: [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 3. Mr. Scott won Hard with a full Anchor.
+
+Why: Hard on Rift Edge gives a good build no trouble. At 0.40 a good build still wins about 39 times in 40, with less to spare.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-459: on Rift Edge (w8-l1) only, Hard health goes from 0.36 to 0.40. One number. Do only this task.
+
+Files to change: src/data/level1.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: every other level, every other number on Rift Edge (Easy 0.12, Normal 0.3, Expert 0.38, countScale, startCrystals 820, trapPower, waves), src/balance/, src/game/, all words, clips and speech code.
+
+1. In src/data/level1.ts, in the level with id 'w8-l1', find this exact line (it appears once in the file):
+  balance: { easy: 0.12, normal: 0.3, hard: 0.36, expert: 0.38 },
+Replace it with:
+  balance: { easy: 0.12, normal: 0.3, hard: 0.4, expert: 0.38 },
+Two other levels have a Hard of 0.36 (w7-l1 and w7-l5). Do not touch them.
+2. In the comment above that line, after "Do not change without Claude." add: " S-459 (Dec 26): Hard 0.40, was 0.36 (Mr. Scott won Hard with a full Anchor; Test 205)."
+3. In BUILD.md, under "Mr. Scott's decisions", replace the line that starts "- Rift Edge health:" with:
+- Rift Edge health: Easy 0.12 with half the creatures, Normal 0.30, Hard 0.40, Expert 0.38 with 10% more creatures; 820 start crystals. The Chrono Tower does two fifths of its harm here. Hard was 0.36 until Mr. Scott won it with a full Anchor. (Claude, Dec 26, S-459; replaces S-453)
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-459: Rift Edge Hard health 0.40 (was 0.36)".
+
+Must keep working: Easy, Normal and Expert on Rift Edge exactly as now; every other level; speech checking, voice fits, Spanish supports, save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. AI Studio says one number changed in one level.
+
+Claude tests after: the diff is that one line, the comment and the BUILD.md line; `headroom.mts w8-l1 hard` reads the level's own health as 0.4.
+
+---
+
+## S-460: The Lab pays a Mega Forge what the game pays
+
+Status: tested (Studio 7c82bbf, Dec 26, Test 206: passes)
+Prewritten code: yes, [studio-code/S-460](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-460/README.md)
+Goes with: [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Run after S-459.
+
+Why: The game gives 115 crystals for a Mega Forge in every world. The Balance Lab gave its reader more in Worlds 4 to 8 (231 in World 8), so the Lab thought Expert was easier than it is. This changes the Lab only. Nothing a student sees or earns changes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-460: the Balance Lab pays the flat Mega Forge bonus, as the game does. Lab only. Do only this task.
+
+Prewritten code is in the repo jimmaoscott-lang/rift-runners, folder studio-code/S-460/. Read its README.md first. Copy the code exactly: do not retype, reorder, rename or improve it.
+
+Files to change: src/balance/sim.ts, src/balance/labTypes.ts, BUILD.md, docs/SESSION-LOG.md.
+Leave alone: src/components/RuneForgePanel.tsx and every other file a student's game uses (the game's pay is already right), src/data/, src/game/, src/balance/bot.ts, all words, clips and speech code.
+
+1. Apply studio-code/S-460/sim.ts.edits.txt to src/balance/sim.ts (3 edits, in order). Each FIND text appears exactly once. If one is missing, stop and tell Mr. Scott.
+2. Apply studio-code/S-460/labTypes.ts.edits.txt to src/balance/labTypes.ts (1 edit). The robot version becomes 'v3.3 (S-460, Dec 26 2026)'.
+3. In BUILD.md, under "Mr. Scott's decisions", add this line:
+- A Mega Forge pays a flat 115 crystals in every world, in the game and in the Balance Lab. The world's reading pay scale applies to the word, never to the Mega Forge bonus. Lab robot v3.3. Lab numbers from before v3.3 for Worlds 4 to 8 are not compared with newer ones. (Claude, Dec 26, S-460)
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-460: the Lab pays the flat Mega Forge bonus (robot v3.3)".
+
+Must keep working: the Balance Lab screen (Builder Mode) opens and runs a level; the game's own crystals for words, runes, phrases and Mega Forges exactly as now; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. AI Studio says it changed two code files, both in src/balance/.
+
+Claude tests after: the two files equal the tested ones (`apply_edits_check.py`); `tools/studio-tests/s460/s460.test.mts` passes 5 of 5; new golden plans saved for Worlds 4 to 8.
+
+---
+
+## S-461: The Loadout window in groups (Light, Blast, Zap and so on)
+
+Status: tested (Studio 7c82bbf, Dec 26, Test 206: passes)
+Prewritten code: yes for the group list, [studio-code/S-461](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-461/README.md); the look is AI Studio's
+Goes with: Mr. Scott's ask, Dec 26. Run after S-460. **Sync after this one.**
+
+Why: The Loadout window lists up to 28 defenders in one long run. Groups by what a defender does let a student find "something with light" fast.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-461: in the Loadout window, show the defenders in named groups. Do only this task.
+
+Prewritten code is in the repo jimmaoscott-lang/rift-runners, folder studio-code/S-461/. Read its README.md first. Copy loadoutGroups.ts exactly to src/data/loadoutGroups.ts: do not retype, reorder, rename or improve it. Which defender is in which group, and the group names, are Claude's.
+
+Files to change: src/data/loadoutGroups.ts (new), src/App.tsx (the Loadout window only: the block that starts with "{loadoutOpen && otherDefenders.length > 0 && ("), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: the bottom bar and its 6 most recent defenders, handleSelectFromLoadout and what a tap does, every cost and number, src/data/level1.ts, src/game/, src/balance/, all words, clips and speech code.
+
+1. In the Loadout window, replace the one grid of otherDefenders with one section for each entry of groupLoadout(otherDefenders), in the order it returns them.
+2. Each section has a heading with the group's name in large bold text (at least 16 px, Lexend, high contrast) and its hint beside or under it in small text. When settings.spanishCaptions is on, show nameEs and hintEs under them in the cyan caption style the window already uses.
+3. Under each heading, show that group's defenders with the same cards as now (picture, name, Select, cost, "Open ground" or "On trail", Total, description, Spanish line), in the same two-column grid. Do not change a card.
+4. The look is yours: give each heading a thin line or a little space so the groups are easy to tell apart, in the window's own colors. No new art, no icons that need new files, no flashing or motion.
+5. The window must still scroll inside itself and never push off the screen at 1366 x 768, 1093 x 614, 1366 x 650 and 1093 x 500. Keep the top line, the X button, the bottom note and the Close button.
+6. In BUILD.md, under "Mr. Scott's decisions", add this line:
+- The Loadout window shows its defenders in groups by what they do: Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden. The groups and their members live in src/data/loadoutGroups.ts; a new defender is added to a group there by Claude. (Mr. Scott, Dec 26, S-461)
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-461: the Loadout window in groups".
+
+Must keep working: tapping a defender in the Loadout picks it, closes the window and puts it on the bottom bar; Escape and the X close the window; the count in "Loadout (N Ready)"; Spanish supports; save data; student screens show no developer tools.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On Rift Edge, open Loadout: headings Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden (a group whose defenders are all on your bottom bar does not show).
+3. Tap a defender in any group: the window closes and it is on the bottom bar, ready to place.
+4. **Sync now.**
+
+Claude tests after: `tools/studio-tests/s461/s461.test.mts` 9 of 9; the window at the four screen sizes on Rift Edge and on a World 1 level (few defenders); a tap still selects; the file equals the prewritten one.
+
+---
+
 <!-- Moved December 26, 2026 (Test 205): S-458, tested. -->
 
 ## S-458: The "ma" sound tile, cut from a clip the game already has

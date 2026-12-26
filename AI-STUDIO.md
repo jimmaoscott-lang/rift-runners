@@ -251,7 +251,7 @@ Settled. Do not change them unless Mr. Scott says so.
 - Rift Edge Hard 0.40 is played and locked (Mr. Scott, Dec 26: won on his dials with the Anchor at 1 of 20, "perfect"). S-459 puts the number in.
 - Rift Edge Expert 0.38 is played and locked (Mr. Scott, Dec 26: won with the Anchor at 2 of 20, tough and about right).
 - The Loadout window shows its defenders in groups by what they do: Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden (Mr. Scott, Dec 26, S-461). The groups live in src/data/loadoutGroups.ts; Claude adds a new defender to a group.
-- S-456 to S-458 are built and tested (Dec 26). Do not run them again. Still to run, in order: S-459, S-460, S-461.
+- S-456 to S-461 are built and tested (Dec 26). Do not run them again. Still to run: S-462 (scout report hearing help).
 - S-447 to S-455 are built and tested (Dec 25). Do not run any of them again. Still to run: S-456 (five clips), then S-457 (the Rift label off the road, and an edge color for Worlds 6 to 8).
 - Clip length check (Claude, Dec 25; S-456): a new one-word clip of 2.2 seconds or more, or a phrase clip of 4 seconds or more, has extra talking in it. Record it again before packing.
 - Shifting Sands mic, the loud vowel (Claude, Dec 24; S-425): when the checker's clear first guess at a word's loud vowel is another vowel (constriction for construction), a low score is a miss and a middling score is one Sound check. Copy the code exactly.

@@ -4,6 +4,34 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 206: S-459 to S-461, and Mr. Scott's Normal play on the published site (Studio 7c82bbf, December 26); prompt S-462
+
+S-459, S-460 and S-461 are synced and all three pass. Mr. Scott is playing Rift Edge on Normal in Chrome on the published site and sent four things about a phrase card and a scout report. Limits: no audio by ear, no real mic, no Chromebook; Claude's browser cannot hear, it can only see that a sound was started.
+
+**Ranked**
+
+1. **(Rank 3, not reproduced, cause not known) The mic dropped one phrase read, and the first tap on "Jets" was silent.** On "the impact of a blast" his first read was scored (two words amber). His second ended with "The mic could not check that one" and the note "phrase: no-mic". In the code that note has one cause on a computer with a mic: **the mic did not open within 10 seconds.** The third read worked. Then on the scout report the first tap on "Jets" played nothing, and it played after he had used Hear. In Claude's browser the same tap starts the "jets" clip in about a tenth of a second, twice in a row, with no error, so the game's sound code is doing its job. Both troubles came right after the mic was used, and he also reported music stopping and weapon sounds going wrong "a wave or two in" (Test 205). **Claude's best guess: a wireless (Bluetooth) headset.** When a browser opens the mic, such a headset switches to its call mode: sound cuts out for a moment, music turns thin or stops, and the mic can be slow to open. A wired headset does not do this. Not proven; it needs his answer about the headset.
+2. **(Rank 3, sure, Mr. Scott decides) The report's Hear button reads at about 75 words a minute, one word at a time.** It plays each word's own clip with a short gap: 38 clips, 27.6 seconds of sound and 2.9 seconds of gaps for this report. A person reading aloud runs near 150. It works, and the lit word helps a student track. As a model of reading it is the opposite of what the phrase cards teach (read the words in one group). The real fix is one recorded clip for each report, read the way a person would say it: 93 reports in the game, about 3,400 words, about 25 minutes of sound, in a new sound pack. That costs voice credits, so it is his call. Closing the gaps alone would gain about 10% and is not worth a prompt.
+3. **(Rank 3, sure, fixed by S-462) The question screen does not say that words can be heard.** A tap on a question word works and each choice has a speaker button, but there is no hint line and no Hear button. The report's own hint line is small. S-462 makes the hint plain on both and adds a Hear button to the question.
+4. **(Rank 4, sure, no change) After the mic fails to open, the card says "Use the sound choices below" while SAY IT still works.** He pressed it a third time and it did. Left alone until the cause of problem 1 is known.
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| S-459 | one line: Rift Edge Hard 0.4; the comment and the BUILD.md line are in. Played by Mr. Scott at this number (Test 205) |
+| S-460 against studio-code | `sim.ts` and `labTypes.ts` the same, byte for byte; `s460.test.mts` 5 of 5 (base 0aa880a) |
+| S-461 against studio-code | `loadoutGroups.ts` the same; `s461.test.mts` 9 of 9 |
+| The Loadout on Rift Edge at 1366 x 768, 1093 x 614, 1366 x 650, 1093 x 500 | eight headings in order (Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden), 16 px Lexend; 27 defenders; the window stays on the screen and scrolls inside itself; no sideways scroll; no console error |
+| A tap on a defender in the Loadout | picks it, closes the window, puts it on the bottom bar |
+| A level with six or fewer defenders (W1-L1) | no Loadout button, as before |
+| A tap on "Jets" in the scout report (fresh page) | two small fetches from words2 (both answered), the clip starts 0.12 seconds after the tap; a double tap restarts it; Hear starts a word every 0.6 to 0.9 seconds |
+
+**Not done:** new golden plans for Worlds 4 to 8 with robot v3.3. **New tools:** `tools/studio-tests/t206/scout_tap.py`, `tools/studio-tests/t206/loadout.py`.
+
+**Mr. Scott checks by hand:** the answers Claude asked for (headset; Hear recording).
+
+---
+
 ## Test 205: Mr. Scott's Hard win on Rift Edge, and a check for drift (Studio 0aa880a, December 26); prompts S-459 and S-460
 
 Mr. Scott won Rift Edge on Hard with the Anchor at 20 of 20 and said the levels are drifting easy again, or at least this one was. S-458 is synced and passes. Nothing was played in a browser this time: this is all Lab work on a scratch copy. Limits: no audio by ear, no real mic, no Chromebook, and Claude does not know his exact buy order.
