@@ -1,8 +1,8 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 25f4324).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 788dbb5).
 
-**Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and approved, and your map is traced. Its words, map, tower, creatures and waves are in the game and pass. Two prompts did not reach GitHub, and one small fix prompt is ready.
+**Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and approved, and your map is traced. Its words, map, tower, creatures and waves are in the game and pass. Two short prompts are left before you play it.
 
 ## Now: World 8 Level 1, Rift Edge
 
@@ -12,10 +12,11 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R4. (Done Dec 25, the code passes, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The Words batch, S-447 to S-451.
 - [x] R5. (S-452 to S-454 done Dec 25, all pass, [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The World batch code.
 - [x] R6. (Done Dec 25: only "dispute" is wrong; S-456 fixes it) Listened to the 167 new clips.
-- [ ] R5a. S-455 (looks) and S-456 (five clips) are not on GitHub. Ask AI Studio: "Does docs/SESSION-LOG.md have an entry for S-455 and one for S-456? Do not change anything." If both are there, sync. If one is missing, run it, then sync. Prompts: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- [x] R5c. (Done Dec 25, passes, [Test 203](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-455, the looks.
+- [ ] R5a. Run S-456 (**sync**): "dispute" again and four missing clips. It uses a few voice credits. Prompt: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
 - [ ] R5b. Run S-457 (**sync**): moves the label "The Rift" off the road and removes the green edge. Then tell Claude.
 - [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
-- [ ] R7. After Claude checks S-455 to S-457: play Rift Edge on Normal and Expert. With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong.
+- [ ] R7. After Claude checks S-456 and S-457: play Rift Edge on Normal and Expert. With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong.
 
 ## Done: World 7 Level 5, Keeper Throne (the boss)
 

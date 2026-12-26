@@ -4,6 +4,26 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 203: the Rift Edge looks, S-455 (Studio 788dbb5, December 25)
+
+S-455 passes with nothing to fix, and it is live. S-456 and S-457 have not been run yet (Mr. Scott). Limits: no Chromebook.
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| The whole change, read | drawing only, one code file; no damage, range, timing, target or number moved |
+| The light (plain, Burst, Lance; normal and calm motion) | 14 of 14: leaves the cannon mouth; the ring ends at the exact blast edge in half a second; calm motion is one thin still ring; no flash, no shake |
+| Rift Wraith | 8 of 8: at most 4 wisps, none in calm motion; steady edge when solid; falls into mist in 0.63 seconds |
+| Void Hulk | 6 of 6: dust at the foot, none in calm motion; crumbles in 0.63 seconds; no shake, no flash |
+| Drawing time, 14 new creatures and 3 cannons against 14 older ones | the same (0.3 ms a frame here) |
+| S-457 on top of S-455 (scratch copy) | the edits apply; lint and build pass; map and cards 25 of 25 at 1366 x 768; tower and creatures 15 of 15 at 1366 x 768 and 1093 x 614; the label is clear as in Test 202 |
+
+Looked at by eye: right-facing cannon only. The left-facing start point is the same code mirrored.
+
+**New tool:** `tools/studio-tests/w8l1/s455_looks.py`.
+
+---
+
 ## Test 202: Rift Edge stage 6, and Build C (Studio 25f4324, December 25); prompt S-457
 
 Rift Edge passes its stage 6 test for the map, waves, new tower and creatures (S-452 to S-454). Health does not change. **S-455 and S-456 are not on GitHub or on the live site, so they are not tested.** Build C is one small picture prompt, [S-457](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Limits: no audio by ear, no real mic, no Chromebook.

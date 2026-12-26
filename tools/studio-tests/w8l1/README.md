@@ -9,3 +9,4 @@
 - Lab results on the built level: `tools/power-plan/step9w8l1/results/built/` (every tool there takes `BUILT=1`).
 - `cardwords.mts tools/word-sound-check/extras docs/W8-L1-ORDERS.md` (run from the Studio root; stage 4, Test 201): makes the listening page extras `x0000000000.json` (card words), `x0000000000a.json` (word parts) and `x0000000000b.json` (phrases), which go last to `build.py` in that order. Rebuild after listening with CHANGED_SINCE set to the merged 833e47f manifests.
 - `s457_patch.py STUDIO_COPY` (Build C) and `s457_look.py PORT SHOTS_DIR [x]`: how much of each road is under the first rift's label at four window sizes, and the color of the strip below the map on Worlds 1, 6, 7 and 8 (a third argument skips the strips).
+- `s455_looks.py W H PORT PARTS` (p light, w wraith, h hulk, c drawing cost, run alone): flashing, calm motion, ring size and falls after S-455.

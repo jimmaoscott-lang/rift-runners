@@ -23,6 +23,44 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 <!-- Moved December 25, 2026 (Test 201): S-447 to S-451, the Rift Edge Words batch. -->
 
+<!-- Moved December 25, 2026 (Test 203): S-455, the Rift Edge looks. -->
+
+## S-455: Rift Edge looks
+
+Status: tested (Studio 788dbb5, Dec 25, Test 203)
+Prewritten code: no (look only)
+Goes with: W8-L1 stage 5; Test 202, problem 1 (not on GitHub yet). **Sync now.**
+
+Why: Claude's code draws a plain ball of light, a plain ring, and simple walks. The look is AI Studio's job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-455: Rift Edge looks. Do only this task. S-454 must already be built and synced.
+
+All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-452 look".
+1. The Photon Cannon's shot. A slow, round ball of pale gold light with a soft edge and a short soft tail. Move the start point so the ball leaves the mouth of the cannon in the picture, facing left and facing right. Photon Burst (specialty A): a bigger ball. Photon Lance (specialty B): a smaller, brighter ball.
+2. The Photon Cannon's blast. One soft gold ring that opens to the exact edge of the blast and fades in half a second, with a light gold wash inside it. The size of the ring must stay the size of the blast, because it shows students what was hit. No white flash, no shaking screen.
+3. The Rift Wraith. It drifts just above the ground with a slow sway and leans into its walk. Up to 4 violet wisps trail behind it and fade in 0.6 seconds. It must stay easy to see on the grey rock and on the pale road. When an Ion Beam makes it solid it gets the same steady violet-white edge as the Sand Wraith (solidVis).
+4. The Void Hulk. A slow, heavy, four-legged walk: each step presses down, with a small puff of stone dust at the foot. It should look like the heaviest creature in the game. No shaking screen. Keep it at its present size or a little larger, never so large that it covers its own health bar.
+5. How they fall. The Rift Wraith breaks up into violet mist. The Void Hulk settles and crumbles over about 0.6 seconds. Both soft, no bright flash.
+No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): no wisps, no dust, no sway and no tail, and the blast is one thin ring that does not move. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, and reuse offscreen pictures for tints and edges.
+Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not move the Rift Anchor badge or the Rift label. Do not change the three pictures. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-455: Rift Edge looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Build a Photon Cannon on Rift Edge: the ball of light leaves the mouth of the cannon, the ring opens softly, and nothing flashes.
+3. The hulk looks heavy and the wraith is easy to see on both roads.
+4. You like how it looks. If one thing is off, tell AI Studio directly.
+5. **Sync now.** Then tell Claude for the test.
+
+Claude tests after: no number, target or timing changed (diff); flash measure on the blast and both falls; calm motion; drawing cost; the ring equals the blast; both labels where S-453 put them.
+
+---
+
 <!-- Moved December 25, 2026 (Test 202): S-452 to S-454, the Rift Edge World batch code. -->
 
 ## S-452: Photon Cannon, Rift Wraith and Void Hulk

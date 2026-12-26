@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting: Rift Edge (World 8 Level 1), S-455, S-456 and S-457.** S-447 to S-454 are built and tested (Tests 201 and 202). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
+**Waiting: Rift Edge (World 8 Level 1), S-456 and S-457.** S-447 to S-455 are built and tested (Tests 201 to 203). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
 ---
 
@@ -26,13 +26,10 @@ CLAUDE TESTS AFTER:
 
 ## W8-L1 Rift Edge: what is left (Dec 25)
 
-S-455 and S-456 are not on GitHub or on the live site (newest Studio commit: 25f4324, with S-452 to S-454). They may be built in AI Studio and not synced, or not built at all.
+Not run yet (Mr. Scott, Dec 25). Run them in this order:
 
-1. Ask AI Studio: **"Does docs/SESSION-LOG.md have an entry for S-455 and one for S-456? Do not change anything."**
-2. If both are there, sync now. If one is missing, run that prompt, then sync.
-   - **S-455** (how the light, the wraith and the hulk look). **Sync now.**
-   - **S-456** (dispute again, and the four clips left out). **Sync now.**
-3. **S-457** (Build C: the Rift label off the road, and the green edge). **Sync now.** Then tell Claude.
+1. **S-456** (dispute again, and the four clips left out). **Sync now.**
+2. **S-457** (Build C: the Rift label off the road, and the green edge). **Sync now.** Then tell Claude.
 
 ---
 
@@ -40,7 +37,7 @@ S-455 and S-456 are not on GitHub or on the live site (newest Studio commit: 25f
 
 Status: ready
 Prewritten code: no (audio only)
-Goes with: Test 201, problems 1 and 2; Test 202, problem 1 (not on GitHub yet). Run it any time. **Sync now.** Uses voice credits.
+Goes with: Test 201, problems 1 and 2; Test 202, problem 1. Run it any time. **Sync now.** Uses voice credits.
 
 Why: The clip for "dispute" is six seconds of the voice talking about its instructions. Four clips failed the check in S-450 and S-451, partly because Claude's check was too strict. It is easier here.
 
@@ -80,47 +77,11 @@ Claude tests after: `clip_scan.py --hear` against 833e47f; exactly these five en
 
 ---
 
-## S-455: Rift Edge looks
-
-Status: ready
-Prewritten code: no (look only)
-Goes with: W8-L1 stage 5; Test 202, problem 1 (not on GitHub yet). **Sync now.**
-
-Why: Claude's code draws a plain ball of light, a plain ring, and simple walks. The look is AI Studio's job.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-455: Rift Edge looks. Do only this task. S-454 must already be built and synced.
-
-All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-452 look".
-1. The Photon Cannon's shot. A slow, round ball of pale gold light with a soft edge and a short soft tail. Move the start point so the ball leaves the mouth of the cannon in the picture, facing left and facing right. Photon Burst (specialty A): a bigger ball. Photon Lance (specialty B): a smaller, brighter ball.
-2. The Photon Cannon's blast. One soft gold ring that opens to the exact edge of the blast and fades in half a second, with a light gold wash inside it. The size of the ring must stay the size of the blast, because it shows students what was hit. No white flash, no shaking screen.
-3. The Rift Wraith. It drifts just above the ground with a slow sway and leans into its walk. Up to 4 violet wisps trail behind it and fade in 0.6 seconds. It must stay easy to see on the grey rock and on the pale road. When an Ion Beam makes it solid it gets the same steady violet-white edge as the Sand Wraith (solidVis).
-4. The Void Hulk. A slow, heavy, four-legged walk: each step presses down, with a small puff of stone dust at the foot. It should look like the heaviest creature in the game. No shaking screen. Keep it at its present size or a little larger, never so large that it covers its own health bar.
-5. How they fall. The Rift Wraith breaks up into violet mist. The Void Hulk settles and crumbles over about 0.6 seconds. Both soft, no bright flash.
-No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): no wisps, no dust, no sway and no tail, and the blast is one thin ring that does not move. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, and reuse offscreen pictures for tints and edges.
-Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not move the Rift Anchor badge or the Rift label. Do not change the three pictures. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-455: Rift Edge looks."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Build a Photon Cannon on Rift Edge: the ball of light leaves the mouth of the cannon, the ring opens softly, and nothing flashes.
-3. The hulk looks heavy and the wraith is easy to see on both roads.
-4. You like how it looks. If one thing is off, tell AI Studio directly.
-5. **Sync now.** Then tell Claude for the test.
-
-Claude tests after: no number, target or timing changed (diff); flash measure on the blast and both falls; calm motion; drawing cost; the ring equals the blast; both labels where S-453 put them.
-
----
-
 ## S-457: Rift Edge Build C: the Rift label off the road, and the green edge
 
 Status: ready
 Prewritten code: yes, [studio-code/S-457](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-457)
-Goes with: W8-L1 stage 7 (Build C); Test 202, problems 2 and 3. Run after S-455 and S-456. **Sync now.**
+Goes with: W8-L1 stage 7 (Build C); Test 202, problems 2 and 3. Run after S-456. **Sync now.**
 
 Why: The label "The Rift" sits on top of the creatures on the first road, so students cannot see them well. Worlds 6, 7 and 8 also show a strip of grass green above and below the map on a full screen.
 
@@ -147,7 +108,7 @@ Done when (Mr. Scott checks):
 3. Send Wave 1: no creature on the first road walks behind the label.
 4. **Sync now.** Then tell Claude.
 
-Claude tests after: Studio equals S-455's file plus studio-code/S-457; `s457_look.py`; `w8l1_world_play.py` a to c at both full sizes, a and v at the two short sizes.
+Claude tests after: Studio equals 788dbb5's file plus studio-code/S-457; `s457_look.py`; `w8l1_world_play.py` a to c at both full sizes, a and v at the two short sizes.
 
 ---
 

@@ -173,15 +173,15 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 25, [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)) Claude (Opus): W8-L1 stage 1b on the painted map: traced with no redo, health 0.12 / 0.30 / 0.36 / 0.38, Rule 3 and the ground-hold check pass
   - [x] (Done Dec 25) Claude (Opus): W8-L1 stage 2: words, phrase cards, Photon Cannon, two creatures, the first World 8 level in the game code, prompts S-447 to S-455 ([docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [x] (Done Dec 25, Studio 833e47f, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: W8-L1 Words batch, S-447 to S-451
-  - [ ] Mr. Scott: S-456, five clips (dispute again; insult, tents, transblap, syl:ma), then sync (not on GitHub, Dec 25, Test 202)
+  - [ ] Mr. Scott: S-456, five clips (dispute again; insult, tents, transblap, syl:ma), then sync
   - [x] (Done Dec 25: only "dispute" wrong) Mr. Scott: listen to the 167 new Rift Edge clips
   - [ ] Mr. Scott: listen to the seven World 8 rule lines ([learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html))
   - [x] (Done Dec 25, Studio 25f4324, [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: W8-L1 World batch, S-452 to S-454
-  - [ ] Mr. Scott: S-455, the Rift Edge looks, then sync (not on GitHub, Dec 25)
+  - [x] (Done Dec 25, Studio 788dbb5, [Test 203](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-455, the Rift Edge looks
   - [x] (Done Dec 25, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L1 stage 4 pages (listening, mic test, learning cards)
   - [x] (Done Dec 25, [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude (Opus): W8-L1 stage 6 test and Build C
   - [ ] Mr. Scott: W8-L1 Build C, S-457, then sync
-  - [ ] Claude (Sonnet): W8-L1 stage 7, test S-455, S-456 and S-457
+  - [ ] Claude (Sonnet): W8-L1 stage 7, test S-456 and S-457
   - [ ] Mr. Scott: W8-L1 stage 8, play Normal and Expert
   - [ ] Mr. Scott: read 10 Rift Edge words and 5 phrases aloud on the mic (the Latin prefix mic rule and the phrase cards have only heard robot voices)
   - [x] (Done Dec 25, Studio 02faa1d) Mr. Scott: the three W8-L1 sprites ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-B to D), any time before the World batch

@@ -15,7 +15,9 @@ Studio 25f4324, read only. [Test 202](https://github.com/jimmaoscott-lang/rift-r
 - **Tools:** `w8l1/s457_patch.py`, `w8l1/s457_look.py`; `w8l1_words_play.py` keeps the scout report closed in its tap part.
 - Not tested: S-455, S-456, audio by ear, a real mic, a Chromebook.
 
-**Start here next (Sonnet):** after S-455, S-456 and S-457 are synced, stage 7: check the three, then hand Mr. Scott stage 8 (play Normal and Expert, 10 words and 5 phrases on the mic).
+- **Later the same session:** S-455 synced (Studio 788dbb5) and passes, [Test 203](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Mr. Scott has not run S-456 or S-457 yet. S-457 fits on top of S-455.
+
+**Start here next (Sonnet):** after S-456 and S-457 are synced, stage 7: check the two, then hand Mr. Scott stage 8 (play Normal and Expert, 10 words and 5 phrases on the mic).
 
 ---
 
