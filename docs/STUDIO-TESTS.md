@@ -34,6 +34,8 @@ S-459, S-460 and S-461 are synced and all three pass. Mr. Scott is playing Rift 
 6. **(Rank 3, cause not known) The single word "invent" on the mic passed only when said with a pause, "in, vent".** This is the Forge's word check, a different path from phrases. Not tested.
 7. **(Sure, no change) Slow internet is not the cause.** The whole recording is sent after the read ends. A slow or dropped connection gives "The checker missed that one" or a switch to the sound choices; it cannot turn a word amber.
 
+8. **(Rank 2, sure, reproduced) A word whose sound does not download is skipped with no sound and no second try.** Mr. Scott: Hear read a report and dropped "faster" and "last". Both clips exist. Each word's sound is fetched from the internet at the moment it is needed (`loadSpriteClip` in `audio.ts`), and a failed fetch returns nothing, so Hear moves on to the next word and a tap plays silence. Claude's test (`tools/studio-tests/t206/hear_drop.py`): with one in four clip downloads made to fail, Hear played 31 of 38 words and dropped 7, with no error shown and no backup voice. This also explains the silent first tap on "Jets" (problem 1). His internet was slow that day; a classroom of Chromebooks on school Wi-Fi will see the same. Breaks the rule "every word can be heard" when the connection is weak. Fix to prewrite: try a failed download again (twice, a short wait between), and fetch a report's clips when the card opens so Hear does not wait on the network word by word.
+
 **Not done:** new golden plans for Worlds 4 to 8 with robot v3.3. **New tools:** `tools/studio-tests/t206/scout_tap.py`, `tools/studio-tests/t206/loadout.py`.
 
 **Mr. Scott checks by hand:** the answers Claude asked for (headset; Hear recording).
