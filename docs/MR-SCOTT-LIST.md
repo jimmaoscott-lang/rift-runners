@@ -20,6 +20,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] R5g. **Do this next.** Run S-459, S-460 and S-461, then **sync**. Then set the Hard dial back to 100. S-459 makes Rift Edge Hard harder. S-460 fixes a money mistake in the Balance Lab; nothing in the game changes. S-461 puts the Loadout window in groups. Prompts: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
 - [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
 - [ ] R7. Play Rift Edge on Normal (Expert is done: Dec 26, Anchor 2 of 20, about right). With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong.
+- [ ] R9. Edge sound: play the same level once in Chrome on the same computer. Tell Claude if the music and weapon sounds are right there, and when the trouble starts in Edge (from Wave 1, or after a while).
 - [ ] R8. Optional: play one World 7 level on Hard with no reading during waves. Tell Claude only if it is easy.
 
 ## Done: World 7 Level 5, Keeper Throne (the boss)
