@@ -22,6 +22,6 @@ Updated December 26, 2026. Newest Studio commit: 7c82bbf (Dec 26: everything thr
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott:** finish Normal on Rift Edge, with 10 words and 5 phrases on the mic. On phrase cards, wait for "Read the whole phrase." before speaking until the fix is in. Run S-462 with the next batch: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Set the Hard dial back to 100%.
+- **Mr. Scott:** Rift Edge is played on all three settings (Normal won Dec 26, Anchor 20 of 20). Run S-462 with the next batch: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Hard dial back to 100%. On phrase cards, wait for "Read the whole phrase." before speaking until the fix is in.
 - **Claude (Opus):** prewrite and test three rank 2 fixes (a phrase read throws away its first half second; the mic sometimes does not open for a phrase read; a word whose sound fails to download is skipped in silence), then save golden plans for Worlds 4 to 8 (robot v3.3), close Rift Edge (stage 9), then the World 8 Level 2 brief with the Hard headroom rule and the "Start fresh" button.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

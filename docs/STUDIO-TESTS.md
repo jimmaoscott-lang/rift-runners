@@ -44,6 +44,10 @@ S-459, S-460 and S-461 are synced and all three pass. Mr. Scott is playing Rift 
 
 11. **(Sure from the code, no change, Claude's call) A phrase read took "explode" said with a long e at the start ("ee-xplode").** `PSAME` in `sealReading.ts` counts the long e sound as a match for short i. That is on purpose: many Spanish speakers say short i that way, and the first vowel of "explode" is weak in everyday speech. Phrase cards check smooth reading of words already taught; the single word check in the Forge is the strict one. Reopen if a phrase takes a clearly different word (for example "bit" read as "beat" where both are real words in the list).
 
+**Mr. Scott's Normal play, Rift Edge (Dec 26): a win, 3 stars, Anchor 20 of 20, all three bonus waves cleared with one upgrade and no reading.** 70 words, 81% on the first try, most on the mic. Build: Chrono, Prism, Ion Beam, Drone Bay, Radar, Orbital Laser, Sentinel Lens. He read like the Lab's Hard reader (80%); the Normal reader is 60%, so this play was easier than a Normal student's will be. **Normal stays 0.30 (Claude).** Normal is the forgiving setting by design (headroom above 2 on every level), and a full Anchor for a strong reader on Normal is the expected result. Stage 8 (Play) is done for Rift Edge: Normal, Expert and Hard are all played.
+
+12. **(Rank 4, not found in the code, needs his answer) He heard "final wave" spoken as the bonus rounds began.** The recorded "Final wave" line is tied to the real Final Wave only (`battle.finalWave`); a bonus wave speaks "Wave" and its number (`battle.waveStart.N`), so Bonus Wave 1 is announced as "Wave 1", which is a small oddity of its own. Claude cannot hear the game. Question for him: was it at the start of the last wave before the win screen, or when a bonus wave launched?
+
 **Not done:** new golden plans for Worlds 4 to 8 with robot v3.3. **New tools:** `tools/studio-tests/t206/scout_tap.py`, `tools/studio-tests/t206/loadout.py`.
 
 **Mr. Scott checks by hand:** the answers Claude asked for (headset; Hear recording).

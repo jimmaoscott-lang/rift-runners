@@ -245,6 +245,7 @@ Settled. Do not change them unless Mr. Scott says so.
 - S-441 to S-446 are built and tested (Dec 25). Do not run any of them again.
 - Rift Edge, World 8 Level 1 (Mr. Scott, Dec 25): approved the map (two roads side by side with a glowing crack between them, meeting only at the camp), phrase cards for about 1 Forge card in 4 (a phrase pays for two words, no timer, tap mode is a full path), the name "the light cannon" for the Photon Cannon on the reading cards, and the looks of the Rift Wraith and the Void Hulk. The prompts are S-447 to S-455.
 - Rift Edge build (Claude, Dec 25; S-447 to S-455): run S-447 to S-451 in order (sync after S-450 and after S-451), then S-452 to S-455 (sync after S-454 and after S-455). S-452 can start as soon as S-449 is built. Copy the code exactly. The map and the three sprites are already in the Studio.
+- Rift Edge is played on Normal, Hard and Expert (Mr. Scott, Dec 26). Its health is final: Easy 0.12, Normal 0.30, Hard 0.40, Expert 0.38. Do not change it without Claude.
 - Rift Edge Hard health is 0.40 (Claude, Dec 26, S-459; was 0.36: Mr. Scott won Hard with a full Anchor). Easy 0.12, Normal 0.30 and Expert 0.38 stay.
 - A Mega Forge pays a flat 115 crystals in every world, in the game and in the Balance Lab; the world's reading pay scale never applies to it (Claude, Dec 26, S-460, Lab robot v3.3). The game already does this. Do not change the game's pay.
 - The scout report's Hear button stays word by word, one word clip after another. No recorded clip for each report. (Mr. Scott, Dec 26)

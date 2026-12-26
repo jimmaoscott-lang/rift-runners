@@ -203,7 +203,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Claude: test S-459 and S-460; save new golden plans for Worlds 4 to 8 (robot v3.3)
   - [ ] On hold (Claude, Dec 26: his clean Hard play at 0.40 was close, so the ease came mostly from reading during waves; reopen only if he plays one of these on Hard with no reading during waves and finds it easy): raise Hard on the eight levels of Worlds 6 and 7 with headroom over 1.55 (Hangar Nine, Cloud Deck, Storm Gantry, Vault Gate, Rune Hall, Gilded Crypt, Shifting Sands, Keeper Throne) to World 5's level? If yes, Claude (Opus) sets the numbers in one prompt
   - [ ] Claude: after S-460, judge every World 5 to 8 Expert again with the game's pay; change a number only where Mr. Scott's own play disagrees with it
-  - [ ] Mr. Scott: W8-L1 stage 8, play Normal (Expert done Dec 26)
+  - [x] (Done Dec 26, [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Normal won, Anchor 20 of 20, 81% first try; Normal stays 0.30) Mr. Scott: W8-L1 stage 8, play Normal (Expert and Hard done Dec 26)
   - [ ] Mr. Scott: read 10 Rift Edge words and 5 phrases aloud on the mic (the Latin prefix mic rule and the phrase cards have only heard robot voices)
   - [x] (Done Dec 25, Studio 02faa1d) Mr. Scott: the three W8-L1 sprites ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-B to D), any time before the World batch
   - [x] Mr. Scott: the three W7-L5 sprites (art list W7-L5-B to D) (Dec 25, Studio a627dd6)
